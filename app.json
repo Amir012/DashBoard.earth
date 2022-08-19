@@ -18,13 +18,28 @@
       "**/*"
     ],
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "Allow access to your camera so that you can upload a profile picture or submit photos to demonstrate positive actions you have taken in the app.",
+        "NSPhotoLibraryAddUsageDescription": "Allow access to your camera so that you can upload a profile picture or submit photos to demonstrate positive actions you have taken in the app.",
+        "NSPhotoLibraryUsageDescription": "Allow access to your photo library so that you can upload a profile picture or submit photos to demonstrate positive actions you have taken in the app.",
+        "NSLocationWhenInUseUsageDescription": "Dashboard.Earth would like to use your location to show you actions available in your area and to validate actions you take in the app."
+      }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#FFFFFF"
       },
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "CAMERA",
+        "CAMERA_ROLL",
+        "WRITE_EXTERNAL_STORAGE",
+        "READ_EXTERNAL_STORAGE",
+        "READ_CALENDAR",
+        "WRITE_CALENDAR"
+      ],
       "package": "com.usmanzulfi1997.myapp"
     },
     "web": {
