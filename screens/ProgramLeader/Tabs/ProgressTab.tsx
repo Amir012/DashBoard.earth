@@ -1,0 +1,86 @@
+import * as React from 'react';
+import Typography from 'constants/Typography';
+import { Text, View, Image } from 'react-native';
+import { LanguageTranslation } from 'utils/LanguageData';
+import { useRecoilState } from 'recoil';
+import { LanguageData } from 'services/state';
+import { DisplayNameProfile } from 'utils/DisplayNameProfile';
+import { DaysDifference } from 'utils/DaysDifference';
+import { styles } from './styles';
+
+const ProgressTab = (userData) => {
+  const [ProgressData, setProgressData] = React.useState([]);
+  const language = useRecoilState(LanguageData);
+  const daysAgo = LanguageTranslation('DAYS_AGO', language[0]);
+
+  React.useEffect(() => {
+    let dataArr: any = [];
+    if (userData?.userData?.group?.usersByGroupMemberEntityIdAndActorId?.nodes.length > 0) {
+      userData?.userData?.group?.usersByGroupMemberEntityIdAndActorId?.nodes.map((item) => {
+        if (item?.userActions?.nodes.length > 0) {
+          item?.userActions?.nodes.map((val) => {
+            if (val?.userActionItems.nodes.length > 0) {
+              val?.userActionItems.nodes.map((data) => {
+                dataArr.push(data);
+              });
+            }
+          });
+        }
+      });
+    }
+    setProgressData(dataArr);
+  }, [userData]);
+
+  return (
+    <View style={styles.memberMain}>
+      <Text style={[styles.progressHeading, Typography.HeadingSmall]}>
+        {LanguageTranslation('MEMBER_ACTIONS_PROGRESS', language[0])}
+      </Text>
+      {ProgressData ? (
+        <View>
+          {ProgressData?.map((item) => {
+            return (
+              <View style={styles.progressContainer}>
+                {item?.user?.profilePicture?.url ? (
+                  <Image
+                    style={styles.verifyProfileImg}
+                    source={{ uri: item?.user?.profilePicture?.url }}
+                  />
+                ) : (
+                  <View style={[styles.verifyLeaderView]}>
+                    <Text style={[styles.memberLeaderText, Typography.HeadingSmall]}>
+                      {`${DisplayNameProfile(item?.user)}`}
+                    </Text>
+                  </View>
+                )}
+                <View style={styles.progressUserInfoContainer}>
+                  <Text
+                    style={[styles.progressUserName, Typography.HeadingSmall]}
+                    numberOfLines={1}
+                  >
+                    {item?.user?.displayName}
+                  </Text>
+                  <Text style={[styles.progressDes, Typography.Bodyregular]} numberOfLines={3}>
+                    {item?.action?.localeStrings?.title}
+                  </Text>
+                  <Text style={[styles.progressJoinText, Typography.Timestamp]}>
+                    {`${LanguageTranslation('STARTED', language[0])} ${DaysDifference(
+                      item
+                    )}${daysAgo.replace('(X)', '')}`}
+                  </Text>
+                </View>
+              </View>
+            );
+          })}
+        </View>
+      ) : (
+        <View style={styles.progressContainer}>
+          <Text style={[styles.progressUserName, Typography.HeadingSmall]} numberOfLines={2}>
+            {'No action exists in progress'}
+          </Text>
+        </View>
+      )}
+    </View>
+  );
+};
+export default ProgressTab;

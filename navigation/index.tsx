@@ -1,0 +1,482 @@
+import React, { useEffect, useState } from 'react';
+import { AppState, ColorSchemeName } from 'react-native';
+import { NavigationContainer, DefaultTheme, DarkTheme } from '@react-navigation/native';
+import {
+  CardStyleInterpolators,
+  createStackNavigator,
+  TransitionPresets,
+} from '@react-navigation/stack';
+import { analytics } from '../services/analytics';
+import { PhotoUploadScreen } from '../screens/PhotoUploadScreen';
+import SignUpScreen from '../screens/Auth/SignUp';
+import SignInScreen from '../screens/Auth/SignIn';
+import ForgotPasswordScreen from '../screens/Auth/ForgotPassword';
+import SendEmailScreen from '../screens/Auth/sendEmail';
+import WebViewScreen from '../screens/WebViewScreen';
+import ActionScreen from '../screens/ActionScreen';
+import AppUpdateScreen from '../screens/OnboardingScreens/AppUpdateScreen';
+import GreatJobOverlay from '../screens/MapScreen/components/WellDoneOverlay/GreatJobOverlay';
+import MoreInfoActionDetail from '../screens/ActionScreen/components/MoreInfoActionDetail';
+import DetailPhotoUpload from '../screens/ActionScreen/components/DetailPhotoUpload';
+import RegisterYourTree from '../screens/ActionScreen/components/RegisterYourTree';
+
+import { OnboardingFirstScreen, OnboardingWin } from '../screens/OnboardingScreens';
+
+import { TreesTab } from '../screens/MyDashboardScreen/tabs/TreesTab';
+import * as Linking from 'expo-linking';
+import * as Segment from 'expo-analytics-segment';
+
+import Colors from '../constants/Colors';
+import BottomTabNavigator from './tabs';
+import LinkingConfiguration from './LinkingConfiguration';
+import { MainNavigation } from './MainNavigator';
+import { UpdateUserProfile } from '../screens/UpdateUserProfile';
+import ProgramScreen from '../screens/Program/ProgramScreen';
+import ProgramDetailsScreen from '../screens/Program/components/ProgramDetailsScreen';
+import ProgramCongrats from '../screens/Program/ProgramCongrats';
+import WelcomeScreen from '../screens/Auth/WelcomeScreen';
+import OnboardingGoal from '../screens/OnboardingScreens/OnboardingGoal';
+import OnboardingLetsGo from '../screens/OnboardingScreens/onboardingLetsGo';
+import OnboardingWelcome from '../screens/OnboardingScreens/OnboardingGetStarted';
+import FormDownload from '../screens/Profile/FormDownload';
+import LeaderActionScreen from '../screens/ProgramLeader/LeaderActionScreen';
+import GardenRegisterScreen from '../screens/ActionScreen/YardTreeFlow/GardenRegisterScreen';
+import CommitCareScreen from '../screens/ActionScreen/YardTreeFlow/CommitCareScreen';
+import YardCongratsScreen from '../screens/ActionScreen/YardTreeFlow/YardCongratsScreen';
+import ChooseMultiTrees from '../screens/ActionScreen/YardTreeFlow/ChooseMultiTreeScreen';
+import GreatPicksScreen from '../screens/ActionScreen/YardTreeFlow/GreatPicksScreen';
+import RegisterSuccessScreen from '../screens/ActionScreen/components/SuccessScreen';
+import YardRightTree from '../screens/ActionScreen/YardTreeFlow/YardRightTree';
+import YardAvailableTrees from '../screens/ActionScreen/YardTreeFlow/YardAvailableTress';
+import UpdateUserLocation from '../screens/PhotoUploadScreen/UpdateUserLocation';
+import ResubmitScreen from '../screens/PhotoUploadScreen/ResubmitScreen';
+import ActionLocationNeededScreen from '../screens/PhotoUploadScreen/ActionLocationNeededScreen';
+import PhotoUploadSuccessScreen from '../screens/PhotoUploadScreen/PhotoUploadSuccessScreen';
+import FormActionScreen from '../screens/FormActionScreen';
+import NiceJobCongrats from '../screens/MapScreen/components/WellDoneOverlay/NiceJobQuantitative';
+import YardTreeHomeScreen from '../screens/ActionScreen/YardTreeFlow/YardTreeHomeScreen';
+import NiceJobModal from '../screens/MapScreen/components/WellDoneOverlay/niceJobModal';
+import PhotoLocationUpdate from '../screens/PhotoUploadScreen/PhotoLocationUpdate';
+import DeleteConfirmationScreen from '../screens/Profile/AccountDeletion/ConfirmationScreen';
+import DefaultCongratsScreen from '../screens/defaultScreen/defaultCongratsScreen';
+import NetworkErrorScreen from '../screens/defaultScreen/NetworkErrorScreen';
+
+const Stack = createStackNavigator();
+const androidWriteKey = 'EakT1zQn6Oz2PfaWa04q6ag2qhIy0sAx';
+const iosWriteKey = 'xPnNRGz1HPwQGfGM3RP9Rpe7RO4GEnQU';
+
+const RootNavigator = () => {
+  useEffect(() => {
+    Segment.initialize({
+      androidWriteKey,
+      iosWriteKey,
+    });
+    AppState.addEventListener('change', handleChange);
+
+    return () => {
+      AppState.removeEventListener('change', handleChange);
+    };
+  }, []);
+
+  const handleChange = (newState) => {
+    if (newState === 'active') {
+      Segment.trackWithProperties('Session-Started', { date: new Date() });
+      analytics.track('Session-Started', { date: new Date() });
+    } else {
+      Segment.trackWithProperties('Session-Ended', { date: new Date() });
+      analytics.track('Session-Ended', { date: new Date() });
+    }
+  };
+
+  return (
+    <Stack.Navigator
+      screenOptions={{
+        gestureEnabled: true,
+        cardOverlayEnabled: true,
+        ...TransitionPresets.SlideFromRightIOS,
+      }}
+    >
+      <Stack.Screen
+        name="Loading"
+        component={MainNavigation}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="NiceJob"
+        component={NiceJobCongrats}
+        options={() => ({
+          headerShown: false,
+        })}
+      />
+      <Stack.Screen
+        name="YardTreeHomeScreen"
+        component={YardTreeHomeScreen}
+        options={{
+          headerShown: false,
+          gestureEnabled: false,
+        }}
+      />
+      <Stack.Screen
+        name="NiceJobModal"
+        component={NiceJobModal}
+        options={() => ({
+          headerShown: false,
+          cardStyleInterpolator: CardStyleInterpolators.forVerticalIOS,
+        })}
+      />
+      <Stack.Screen
+        name="GreatJobOverlay"
+        component={GreatJobOverlay}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="FormActionScreen"
+        component={FormActionScreen}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="UpdateUserProfile"
+        component={UpdateUserProfile}
+        options={{
+          headerShown: false,
+        }}
+      />
+
+      <Stack.Screen
+        name="SignIn"
+        component={SignInScreen}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="RegisterYourTree"
+        component={RegisterYourTree}
+        options={{
+          gestureEnabled: false,
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="RegisterSuccessScreen"
+        component={RegisterSuccessScreen}
+        options={{
+          gestureEnabled: false,
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="PhotoUploadSuccessScreen"
+        component={PhotoUploadSuccessScreen}
+        options={{
+          gestureEnabled: false,
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="GardenRegisterScreen"
+        component={GardenRegisterScreen}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="PhotoUpload"
+        component={PhotoUploadScreen}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="PhotoLocationUpdate"
+        component={PhotoLocationUpdate}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="UpdateUserLocation"
+        component={UpdateUserLocation}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="ActionLocationNeededScreen"
+        component={ActionLocationNeededScreen}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="ResubmitScreen"
+        component={ResubmitScreen}
+        options={{
+          headerShown: false,
+        }}
+      />
+
+      <Stack.Screen
+        name="SendEmail"
+        component={SendEmailScreen}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="ForgotPassword"
+        component={ForgotPasswordScreen}
+        options={{
+          headerShown: false,
+        }}
+      />
+
+      <Stack.Screen
+        name="TreesTab"
+        component={TreesTab}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="DeleteConfirmationScreen"
+        component={DeleteConfirmationScreen}
+        options={{
+          headerShown: false,
+          gestureEnabled: false,
+        }}
+      />
+      <Stack.Screen name="FormDownload" component={FormDownload} options={{ headerShown: false }} />
+      <Stack.Screen
+        name="Root"
+        component={BottomTabNavigator}
+        options={{
+          gestureEnabled: false,
+          headerShown: false,
+        }}
+      />
+
+      <Stack.Screen
+        name="Onboarding1"
+        component={OnboardingFirstScreen}
+        options={{
+          gestureEnabled: false,
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="NetworkErrorScreen"
+        component={NetworkErrorScreen}
+        options={{
+          gestureEnabled: false,
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="MoreInfoActionDetail"
+        component={MoreInfoActionDetail}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="DetailPhotoUpload"
+        component={DetailPhotoUpload}
+        options={{
+          gestureEnabled: false,
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="DefaultCongratsScreen"
+        component={DefaultCongratsScreen}
+        options={{
+          gestureEnabled: false,
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="TreeActionScreen"
+        component={ActionScreen}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="SignUp"
+        component={SignUpScreen}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="WelcomeScreen"
+        component={WelcomeScreen}
+        options={{
+          headerShown: false,
+          gestureEnabled: false,
+        }}
+      />
+      <Stack.Screen
+        name="GetStarted"
+        component={OnboardingWelcome}
+        options={{
+          headerShown: false,
+          gestureEnabled: false,
+        }}
+      />
+      <Stack.Screen
+        name="OnboardingGoal"
+        component={OnboardingGoal}
+        options={{
+          headerShown: false,
+          gestureEnabled: false,
+        }}
+      />
+      <Stack.Screen
+        name="OnboardingWin"
+        component={OnboardingWin}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="OnboardingLetsGo"
+        component={OnboardingLetsGo}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="ProgramSelection"
+        component={ProgramScreen}
+        options={{
+          headerShown: false,
+          gestureEnabled: false,
+        }}
+      />
+      <Stack.Screen
+        name="ProgramDetailScreen"
+        component={ProgramDetailsScreen}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="ProgramCongrats"
+        component={ProgramCongrats}
+        options={{
+          headerShown: false,
+          gestureEnabled: false,
+        }}
+      />
+      <Stack.Screen
+        name="LeaderActionScreen"
+        component={LeaderActionScreen}
+        options={{
+          headerShown: false,
+          gestureEnabled: false,
+        }}
+      />
+      <Stack.Screen
+        name="CommitCareScreen"
+        component={CommitCareScreen}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="YardCongratsScreen"
+        component={YardCongratsScreen}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="ChooseMultiTrees"
+        component={ChooseMultiTrees}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="GreatPicksScreen"
+        component={GreatPicksScreen}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="YardRightTree"
+        component={YardRightTree}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="YardAvailableTrees"
+        component={YardAvailableTrees}
+        options={{
+          headerShown: false,
+          cardStyleInterpolator: CardStyleInterpolators.forVerticalIOS,
+        }}
+      />
+      <Stack.Screen
+        name="AppUpdateScreen"
+        component={AppUpdateScreen}
+        options={{
+          headerShown: false,
+        }}
+      />
+
+      <Stack.Screen
+        name="WebView"
+        component={WebViewScreen}
+        options={{
+          headerBackTitleVisible: false,
+          headerTintColor: Colors.mainlyGreen,
+          headerStyle: {
+            backgroundColor: Colors.lightGreen,
+          },
+          title: '',
+        }}
+      />
+    </Stack.Navigator>
+  );
+};
+
+const Navigation = ({ colorScheme }: { colorScheme: ColorSchemeName }) => {
+  const [data, setData] = useState(null);
+
+  useEffect(() => {
+    const getInitalUrl = async () => {
+      const initalUrl = await Linking.getInitialURL();
+      if (initalUrl) setData(Linking.parse(initalUrl));
+    };
+    Linking.addEventListener('url', () => null);
+    if (!data) {
+      getInitalUrl();
+    }
+
+    return () => {
+      Linking.removeEventListener('url', () => null);
+    };
+  }, []);
+
+  return (
+    <NavigationContainer
+      linking={LinkingConfiguration}
+      theme={colorScheme === 'dark' ? DarkTheme : DefaultTheme}
+    >
+      <RootNavigator />
+    </NavigationContainer>
+  );
+};
+
+export default Navigation;

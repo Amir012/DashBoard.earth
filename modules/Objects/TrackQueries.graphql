@@ -1,0 +1,30 @@
+query GetUserTrackActions($userId: UUID!) {
+  tracks(condition: { name: "LA Forest Challenge" }) {
+    nodes {
+      id
+      trackActions(orderBy: TRACK_ORDER_ASC) {
+        nodes {
+          trackOrder
+          id
+          action {
+            id
+            title
+            discoveryDescription
+            discoveryHeader
+            activityFeedText
+            userActions(condition: { userId: $userId }) {
+              nodes {
+                id
+                userId
+                complete
+                actionStarted
+              }
+            }
+            callToAction
+            photo
+          }
+        }
+      }
+    }
+  }
+}

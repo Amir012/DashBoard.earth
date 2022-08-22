@@ -1,0 +1,373 @@
+import React, { useEffect, useState } from 'react';
+import { View, StyleSheet, ScrollView, Image } from 'react-native';
+import {
+  ACTION_DETAILS,
+  INCOMPLETE_USER_ACTIONS,
+  COMPLETE_USER_ACTION,
+} from '../../modules/Actions';
+import Colors from 'constants/Colors';
+import Button from 'components/Button';
+import { useMutation } from '@apollo/client';
+import TitleText from 'components/TitleText';
+import { analytics } from 'services/analytics';
+import { useSegment } from 'hooks/useSegment';
+import { ReactNativeFile } from 'apollo-upload-client';
+import { AddAttributes, CreateObject, OBJECT_LIST, UpdateObjectPicture } from 'modules/Objects';
+import * as mime from 'react-native-mime-types';
+import { useActionSheet } from '@expo/react-native-action-sheet';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import * as ImagePicker from 'expo-image-picker';
+import * as ImageManipulator from 'expo-image-manipulator';
+import { ActivityIndicator } from 'react-native-paper';
+import { Camera } from 'expo-camera';
+import * as Location from 'expo-location';
+import { LanguageTranslation } from 'utils/LanguageData';
+import LoadingButton from 'components/LoadinButton';
+import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
+import {
+  FromYouTab,
+  LanguageData,
+  LoggedInUserId,
+  OwnerID,
+  PhotoUploadParams,
+} from 'services/state';
+import {
+  GET_PROGRAM_DISCOVERY_TRACKS,
+  GET_PROGRAM_OBJECT_CARE_ACTIONS,
+  GET_PROGRAM_TRACK_ACTIONS,
+} from 'modules/Program';
+import { CURRENT_USER_DATA_AND_TREES } from 'modules/Auth';
+import { styles } from './styles';
+
+const PhotoUploadScreen = ({ route, navigation }) => {
+  const language = useRecoilState(LanguageData);
+  const { simplePhotoUplloading } = route?.params;
+  const { Segment } = useSegment();
+  const [completeUserAction] = useMutation(COMPLETE_USER_ACTION);
+  const [file, setFile] = useState();
+  const [imageData, setImageData] = useState();
+  const [image, setImage] = useState();
+  const [loading, setLoading] = useState(false);
+  const [specificLoading, setSpecificLoading] = useState(false);
+  const [imageLoading, setImageLoading] = useState(false);
+  const { showActionSheetWithOptions } = useActionSheet();
+  const [treeId, setTreeId] = React.useState();
+
+  const [updatePicture] = useMutation(UpdateObjectPicture);
+  const [latitude, setLatitude] = useState();
+  const [longitude, setLongitude] = useState();
+  const paramValues = useRecoilValue(PhotoUploadParams);
+  const setFromYouTab = useSetRecoilState(FromYouTab);
+  const fromYouTab = useRecoilValue(FromYouTab);
+  const {
+    title,
+    treeName,
+    stepData,
+    userActionList,
+    selectedSpecies,
+    actionId,
+    objectType,
+    trackId,
+    userActionItemId,
+  } = paramValues;
+
+  const [createTree] = useMutation(CreateObject, {
+    refetchQueries: [{ query: OBJECT_LIST }],
+  });
+  const [addAtributes] = useMutation(AddAttributes, {
+    refetchQueries: [{ query: OBJECT_LIST }],
+  });
+
+  useEffect(() => {
+    OpenActionSheet();
+    (async () => {
+      const Id = await AsyncStorage.getItem('TREE_ID');
+      if (Id) {
+        setTreeId(Id);
+      }
+    })();
+  }, []);
+
+  useEffect(() => {
+    if(simplePhotoUplloading && file){
+      handleGetStarted();
+    }
+  }, [specificLoading]);
+
+  const handleGetStarted = async () => {
+    setLoading(true);
+    let treeIdIs: any = null;
+    if (!trackId) {
+      handlePress(treeIdIs);
+    } else {
+      await createTree({
+        variables: {
+          name: treeName || 'Apple',
+          typeId: objectType?.id,
+          trackId: trackId,
+        },
+      }).then((res) => {
+        treeIdIs = res?.data?.createObject?.object?.id;
+      });
+      selectedSpecies?.map(async (item) => {
+        await addAtributes({
+          variables: {
+            text: item?.name,
+            image: item?.photo,
+            description: item?.description,
+            objectId: treeIdIs,
+            attrId: item?.attributeId, // species
+            valueId: item?.id, // which species
+          },
+          refetchQueries: [CURRENT_USER_DATA_AND_TREES],
+        });
+      });
+      await completeUserAction({
+        variables: { userActionItemId },
+        refetchQueries: [GET_PROGRAM_TRACK_ACTIONS],
+      }).then((response) => {
+        handlePress(treeIdIs);
+      });
+    }
+  };
+
+  const OpenActionSheet = () => {
+    const options = [
+      LanguageTranslation('LIBRARY', language[0]),
+      LanguageTranslation('CAMERA', language[0]),
+      LanguageTranslation('cancel', language[0]),
+    ];
+    const destructiveButtonIndex = 0;
+    const cancelButtonIndex = 2;
+
+    showActionSheetWithOptions(
+      {
+        options,
+        cancelButtonIndex,
+        destructiveButtonIndex,
+      },
+      async (buttonIndex) => {
+        callSegmentForPhoto('action item - photo upload completed');
+        if (buttonIndex === 0) {
+          const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
+          if (status === 'granted') {
+            setImageLoading(true);
+            let result: any = await ImagePicker.launchImageLibraryAsync({
+              mediaTypes: ImagePicker.MediaTypeOptions.All,
+              aspect: [4, 3],
+              quality: 1,
+              exif: true,
+            });
+            if (!result?.cancelled) {
+              callSegmentForPhoto('action item - verification photo location started');
+              setDataForImage(result);
+              setLatitude(result?.exif?.GPSLatitude);
+              setLongitude(result?.exif?.GPSLongitude);
+            } else if (result?.cancelled) {
+              navigationGoBack();
+            }
+          }
+        } else if (buttonIndex === 1) {
+          const { status } = await Camera.requestPermissionsAsync();
+          if (status !== 'granted') {
+            setImageLoading(true);
+            let result: any = await ImagePicker.launchCameraAsync({
+              mediaTypes: ImagePicker.MediaTypeOptions.All,
+              allowsEditing: true,
+              aspect: [4, 3],
+              quality: 1,
+              exif: true,
+            });
+            if (!result?.cancelled) {
+              callSegmentForPhoto('action item - verification photo location started');
+              setDataForImage(result);
+            } else if (result?.cancelled) {
+              navigationGoBack();
+            }
+          } else {
+            setImageLoading(true);
+            (async () => {
+              let { status } = await Location.requestForegroundPermissionsAsync();
+              let location = await Location.getCurrentPositionAsync({});
+              setLatitude(location?.coords?.latitude);
+              setLongitude(location?.coords?.longitude);
+            })();
+            let result: any = await ImagePicker.launchCameraAsync({
+              mediaTypes: ImagePicker.MediaTypeOptions.All,
+              allowsEditing: true,
+              aspect: [4, 3],
+              quality: 1,
+              exif: true,
+            });
+            if (!result?.cancelled) {
+              callSegmentForPhoto('action item - verification photo location started');
+              setDataForImage(result);
+            } else if (result?.cancelled) {
+              navigationGoBack();
+            }
+          }
+        } else if (buttonIndex === 2) {
+          navigationGoBack();
+        }
+      }
+    );
+  };
+
+  const navigationGoBack = () => {
+    navigation.goBack();
+  };
+
+  const setDataForImage = async (result) => {
+    if (result) {
+      let manip;
+      if (result.height <= result.width) {
+        manip = await ImageManipulator.manipulateAsync(result?.uri, [{ resize: { width: 1000 } }]);
+      } else {
+        manip = await ImageManipulator.manipulateAsync(result?.uri, [{ resize: { height: 1000 } }]);
+      }
+      const fileValue = generateRNFile(manip?.uri, `picture-${Date.now()}`);
+      setFile(fileValue);
+      setImageData(result);
+      setImage(result?.uri);
+      setLoading(false);
+      if(simplePhotoUplloading){
+        setSpecificLoading(true)
+      }else{
+        setImageLoading(false);
+      }
+    }
+  };
+
+  const generateRNFile = (uri, name) => {
+    return uri
+      ? new ReactNativeFile({
+          uri,
+          type: mime.lookup(uri) || 'image',
+          name,
+        })
+      : null;
+  };
+
+  const callSegmentForPhoto = (actionName: String) => {
+    if (title) {
+      analytics.track(actionName, {
+        title: title,
+      });
+      Segment.trackWithProperties(actionName, {
+        title: title,
+      });
+    }
+  };
+
+  const handlePress = async (treeIdIs) => {
+    let finalDate = null;
+    if (imageData?.exif?.DateTimeOriginal) {
+      const dateTime = imageData?.exif?.DateTimeOriginal;
+      let substr = dateTime.substring(0, 10);
+      let orignalDate = substr.split(':').join('-');
+      finalDate = new Date(orignalDate).toISOString();
+    }
+    callSegmentForPhoto('action item - verification photo upload started');
+    const SelectedUserActionItem = userActionList?.find(
+      (item) => item?.actionItem?.id === stepData.id
+    );
+    if (treeIdIs) {
+      await updatePicture({
+        variables: { objectPicture: file, objectId: treeIdIs },
+      }).then(async (res) => {
+        await AsyncStorage.removeItem('TREE_ID');
+      });
+    }
+
+    await completeUserAction({
+      variables: {
+        userActionItemId: SelectedUserActionItem?.id || userActionItemId,
+        image: file,
+        DateTime: finalDate,
+        location: {
+          type: 'Point',
+          coordinates: [latitude, longitude],
+        },
+      },
+      refetchQueries: [
+        ACTION_DETAILS,
+        GET_PROGRAM_OBJECT_CARE_ACTIONS,
+        GET_PROGRAM_DISCOVERY_TRACKS,
+        GET_PROGRAM_TRACK_ACTIONS,
+        INCOMPLETE_USER_ACTIONS,
+      ],
+    })
+      .then((response) => {
+        setLoading(false);
+        callSegmentForPhoto('action item - verification photo upload completed');
+        if (stepData?.itemType?.name === 'update object avatar image') {
+          if(!simplePhotoUplloading){
+            if (fromYouTab) {
+              setFromYouTab(false);
+              navigation.navigate('TreeActionScreen', { id: actionId });
+            } else {
+              navigation.navigate('ActionScreen', { id: actionId });
+            }
+          }else{
+            navigation.replace('RegisterSuccessScreen', {
+              id: actionId,
+              data: response,
+              objectName: treeName,
+            });
+          }
+        } else {
+          if (fromYouTab) {
+            setFromYouTab(false);
+            navigation.navigate('TreeActionScreen', { id: actionId });
+          } else {
+            navigation.navigate('ActionScreen', { id: actionId });
+          }
+        }
+      })
+      .catch((error) => {
+        console.log('error: ', error);
+      });
+  };
+  return (
+    <ScrollView style={styles.photoUploadContainer} showsVerticalScrollIndicator={false}>
+      {!imageLoading ? (
+        <>
+          {image ? (
+            <>
+              <View style={styles.photoUploadImageView}>
+                <View style={styles.photoUploadStayTune} opacity={0.8}>
+                  <TitleText style={styles.photoUploadTitle}>
+                    {route?.params?.paramValues?.stepData?.localeStrings
+                      ?.richCompletionConfirmation ||
+                      'Stay tuned, we will notify you as soon as the image is verified.'}
+                  </TitleText>
+                </View>
+                <Image style={styles.photoUploadImage} source={{ uri: image }} />
+              </View>
+              {loading ? (
+                <LoadingButton containerStyle={styles.photoUploadLoadingBtn} />
+              ) : (
+                <Button
+                  style={styles.photoUploadButton}
+                  label={
+                    route?.params?.paramValues?.stepData?.localeStrings?.completedButtonText ||
+                    'Got it'
+                  }
+                  onPress={handleGetStarted}
+                />
+              )}
+            </>
+          ) : null}
+        </>
+      ) : (
+        <ActivityIndicator
+          style={styles.photoUploadIndicator}
+          color={Colors.lowContrastGround800}
+          size="small"
+        />
+      )}
+    </ScrollView>
+  );
+};
+
+export default PhotoUploadScreen;

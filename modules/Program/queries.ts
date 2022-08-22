@@ -1,0 +1,934 @@
+import { gql } from '@apollo/client';
+
+export const GET_USER_PROGRAM_TRACKS = gql`
+  query getUserTracks($trackId: UUID!) {
+    userTracks(condition: { trackId: $trackId }) {
+      nodes {
+        userId
+        id
+      }
+    }
+  }
+`;
+
+export const GET_GROUPS = gql`
+  query getGroups($location: GeoJSON) {
+    groups(filter: { bounds: { contains: $location } }) {
+      nodes {
+        id
+        name
+      }
+    }
+  }
+`;
+
+export const GET_PROGRAM_TRACK_MEMBERS = gql`
+  query GetProgramTrackMembers($trackId: UUID!) {
+    tracks(condition: { id: $trackId }) {
+      nodes {
+        userTracks(orderBy: CREATED_AT_DESC) {
+          totalCount
+          nodes {
+            user {
+              displayName
+              profilePicture
+            }
+          }
+        }
+      }
+    }
+  }
+`;
+
+export const GET_USER_MEMBERSHIP = gql`
+  query getUserMemberships($id: UUID!) {
+    user(id: $id) {
+      membershipsByActorId {
+        nodes {
+          entity {
+            displayName
+          }
+        }
+      }
+    }
+  }
+`;
+
+export const IS_CURRENT_USER_GROUP_LEADER = gql`
+  query IsCurrentUserLocalLeader($trackId: UUID!, $userId: UUID!) {
+    tracks(condition: { id: $trackId }) {
+      nodes {
+        name
+        groupsByTrackGroupTrackIdAndGroupId {
+          totalCount
+          nodes {
+            groupMembershipsByEntityId(condition: { isOwner: true, actorId: $userId }) {
+              nodes {
+                id
+                entity {
+                  name
+                }
+                actor {
+                  profilePicture
+                  userProfile {
+                    localLeaderInfo
+                  }
+                  displayName
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+`;
+
+export const IS_CURRENT_USER_MEMBER_OF_ANY_GROUP = gql`
+  query isCurrentUserGroupMemberOfAnyGroup($userId: UUID!) {
+    groupMemberships(condition: { actorId: $userId, isOwner: true }) {
+      nodes {
+        actor {
+          profilePicture
+          userProfile {
+            localLeaderInfo
+          }
+          displayName
+          profilePicture
+        }
+        entity {
+          name
+          description
+          id
+          tracksByTrackGroupGroupIdAndTrackId {
+            nodes {
+              name
+              id
+            }
+          }
+        }
+      }
+    }
+  }
+`;
+
+export const GET_PROGRAM_LOCALE_LEADER = gql`
+  query getLocalLeaders($trackId: UUID!, $location: GeoJSON) {
+    tracks(condition: { id: $trackId }) {
+      nodes {
+        id
+        name
+        groupsByTrackGroupTrackIdAndGroupId(filter: { bounds: { contains: $location } }) {
+          nodes {
+            id
+            name
+            groupMembershipsByEntityId(condition: { isOwner: true }) {
+              nodes {
+                id
+                entityId
+                isOwner
+                actor {
+                  id
+                  profilePicture
+                  displayName
+                  userProfile {
+                    localLeaderInfo
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+`;
+
+export const IS_USER_LIES_IN_POLYGON = gql`
+  query eventPhotoUploadValidation ($actionItemId:UUID!, $photoLocation:GeoJSON!){
+    actionItems(
+      condition: {id: $actionItemId}
+      filter: {poly: {contains: $photoLocation}}
+    ) {
+      nodes {
+        id
+        poly {
+          geojson
+        }
+        location {
+          geojson
+        }
+      }
+    }
+  }
+`;
+
+export const IS_USER_LIES_IN_POLYGON_FOR_HOME_LOCATION = gql`
+  query homePhotoUploadValidation($userId: UUID!, $photoLocation: GeoJSON!) {
+    userSettings(
+      condition: {userId: $userId}
+      filter: {bounds: {contains: $photoLocation}}
+    ) {
+      nodes {
+        createdAt
+        bounds {
+          geojson
+        }
+        location {
+          geojson
+        }
+      }
+    }
+  }
+`;
+
+export const GET_USER_LOCATION_BY_COORDS = gql`
+  query getUserLocation($userId: UUID!) {
+    userLocations(condition: { userId: $userId }, orderBy: UPDATED_AT_DESC) {
+      nodes {
+        name
+        coords {
+          geojson
+        }
+        id
+      }
+    }
+  }
+`;
+
+export const GET_USER_LOCATION = gql`
+  query userLocation($userId: UUID!) {
+    userSettings(condition: { userId: $userId }) {
+      nodes {
+        bounds{
+          geojson
+        }
+        location {
+          geojson
+        }
+      }
+    }
+  }
+`;
+
+export const GET_PROGRAM_TRACKS = gql`
+  query programTracks($userId: UUID!, $location: GeoJSON) {
+    userTracks(condition: { userId: $userId }) {
+      nodes {
+        track {
+          id
+          localeStrings {
+            name
+          }
+          owner {
+            displayName
+          }
+        }
+      }
+    }
+    boundsTrack: tracks(filter: { feedOrder: { isNull: false } }, orderBy: FEED_ORDER_ASC) {
+      totalCount
+      nodes {
+        ownerId
+        trackGroups {
+          nodes {
+            group {
+              id
+              groupMembersByEntityId {
+                nodes {
+                  isAdmin
+                  actor {
+                    displayName
+                    profilePicture
+                  }
+                }
+              }
+            }
+          }
+        }
+        bounds {
+          geojson
+        }
+        id
+        localeStrings {
+          name
+          description
+          richDescription
+        }
+        id
+        feedOrder
+        owner {
+          displayName
+        }
+        photo
+        userTracks {
+          totalCount
+        }
+        trackActions(orderBy: TRACK_ORDER_ASC) {
+          nodes {
+            action {
+              localeStrings {
+                discoveryDescription
+                discoveryHeader
+                title
+              }
+              dataTags
+              url
+              endDate
+              id
+              photo
+              timeRequired {
+                minutes
+                hours
+              }
+              callToAction
+              userActions(condition: { userId: $userId }, orderBy: UPDATED_AT_DESC, first: 10) {
+                totalCount
+                nodes {
+                  action {
+                    title
+                  }
+                  complete
+                  actionStarted
+                  updatedAt
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    TrackWithoutFilter: tracks(filter: { feedOrder: { isNull: false } }, orderBy: FEED_ORDER_ASC) {
+      totalCount
+      nodes {
+        ownerId
+        trackGroups {
+          nodes {
+            group {
+              id
+              groupMembersByEntityId {
+                nodes {
+                  isAdmin
+                  actor {
+                    displayName
+                    profilePicture
+                  }
+                }
+              }
+            }
+          }
+        }
+        id
+        localeStrings {
+          name
+          description
+          richDescription
+        }
+        id
+        feedOrder
+        owner {
+          displayName
+        }
+        photo
+        userTracks {
+          totalCount
+        }
+        trackActions(orderBy: TRACK_ORDER_ASC) {
+          nodes {
+            action {
+              localeStrings {
+                discoveryDescription
+                discoveryHeader
+                title
+              }
+              dataTags
+              url
+              endDate
+              id
+              photo
+              timeRequired {
+                minutes
+                hours
+              }
+              callToAction
+              userActions(condition: { userId: $userId }, orderBy: UPDATED_AT_DESC, first: 10) {
+                totalCount
+                nodes {
+                  action {
+                    title
+                  }
+                  complete
+                  actionStarted
+                  updatedAt
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    tracks(
+      filter: { bounds: { contains: $location }, feedOrder: { isNull: false } }
+      orderBy: FEED_ORDER_ASC
+    ) {
+      totalCount
+      nodes {
+        ownerId
+        id
+        trackGroups {
+          nodes {
+            group {
+              id
+              groupMembersByEntityId {
+                nodes {
+                  isAdmin
+                  actor {
+                    displayName
+                    profilePicture
+                  }
+                }
+              }
+            }
+          }
+        }
+        localeStrings {
+          name
+          description
+          richDescription
+        }
+        id
+        feedOrder
+        owner {
+          displayName
+        }
+        photo
+        userTracks {
+          totalCount
+        }
+        trackActions(orderBy: TRACK_ORDER_ASC) {
+          nodes {
+            action {
+              localeStrings {
+                discoveryDescription
+                discoveryHeader
+                title
+              }
+              dataTags
+              url
+              endDate
+              id
+              photo
+              timeRequired {
+                minutes
+                hours
+              }
+              callToAction
+              userActions(condition: { userId: $userId }, orderBy: UPDATED_AT_DESC, first: 10) {
+                totalCount
+                nodes {
+                  action {
+                    title
+                  }
+                  complete
+                  actionStarted
+                  updatedAt
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+`;
+
+export const GET_PROGRAM_DISCOVERY_TRACKS = gql`
+  query programDiscoveryTrack($userId: UUID!) {
+    userTracks(condition: { userId: $userId }) {
+      nodes {
+        track {
+          id
+          localeStrings {
+            name
+          }
+          owner {
+            displayName
+          }
+        }
+      }
+    }
+    userActions(condition: { userId: $userId, complete: true }, orderBy: UPDATED_AT_DESC) {
+      nodes {
+        action {
+          title
+          recurringInterval {
+            days
+          }
+          id
+          isRecurring
+        }
+        updatedAt
+      }
+    }
+    tracks(filter: { feedOrder: { isNull: false } }, orderBy: FEED_ORDER_ASC) {
+      totalCount
+      nodes {
+        objects(condition: { ownerId: $userId }) {
+          totalCount
+          nodes {
+            id
+            track {
+              name
+            }
+            createdAt
+            type {
+              name
+              tracks {
+                nodes {
+                  trackActions {
+                    nodes {
+                      trackOrder
+                      action {
+                        id
+                        title
+                        recurringInterval {
+                          days
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+        ownerId
+        id
+        localeStrings {
+          name
+          description
+          richDescription
+        }
+        id
+        feedOrder
+        owner {
+          displayName
+        }
+        photo
+        userTracks {
+          totalCount
+        }
+        trackActions(orderBy: TRACK_ORDER_ASC) {
+          nodes {
+            action {
+              localeStrings {
+                discoveryDescription
+                discoveryHeader
+                title
+              }
+              dataTags
+              url
+              endDate
+              id
+              photo
+              timeRequired {
+                minutes
+                hours
+              }
+              callToAction
+              userActions(condition: { userId: $userId }, orderBy: UPDATED_AT_DESC, first: 10) {
+                totalCount
+                nodes {
+                  action {
+                    title
+                  }
+                  complete
+                  actionStarted
+                  updatedAt
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+`;
+
+export const GET_PROGRAM_WHO_COMPLETED = gql`
+  query getProgramWhoComplete($location: GeoJSON, $trackId: UUID!) {
+    tracks(condition: { id: $trackId, bounds: $location }) {
+      nodes {
+        groupsByTrackGroupTrackIdAndGroupId(condition: { bounds: $location }) {
+          nodes {
+            groupMembersByEntityId {
+              totalCount
+              nodes {
+                actor {
+                  profilePicture
+                  displayName
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+`;
+
+export const GET_PROGRAM_MEMBERS = gql`
+  query getGroupMembers($groupId: UUID!) {
+    group(id: $groupId) {
+      name
+      usersByGroupMemberEntityIdAndActorId(orderBy: UPDATED_AT_DESC) {
+        totalCount
+        nodes {
+          displayName
+          profilePicture
+          createdAt
+        }
+      }
+    }
+  }
+`;
+
+export const GET_PROGRAM_ACTION_IN_PROGRESS = gql`
+  query getActionsInProgress($groupId: UUID!) {
+    group(id: $groupId) {
+      name
+      usersByGroupMemberEntityIdAndActorId(orderBy: UPDATED_AT_DESC) {
+        totalCount
+        nodes {
+          displayName
+          userActions(condition: { complete: false }, orderBy: UPDATED_AT_DESC) {
+            nodes {
+              complete
+              userActionItems(first: 1, condition: { complete: true }, orderBy: UPDATED_AT_DESC) {
+                nodes {
+                  id
+                  action {
+                    localeStrings {
+                      title
+                    }
+                  }
+                  complete
+                  user {
+                    displayName
+                    createdAt
+                    profilePicture
+                  }
+                  createdAt
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+`;
+
+export const GET_NEED_TO_VERIFY_ACTIONS = gql`
+  query getGroupActionsForVerification($groupId: UUID!) {
+    group(id: $groupId) {
+      usersByGroupMemberEntityIdAndActorId {
+        totalCount
+        nodes {
+          displayName
+          userActions(
+            condition: { complete: true }
+            filter: { verified: { notEqualTo: true }, or: { rejected: { notEqualTo: true } } }
+          ) {
+            nodes {
+              createdAt
+              id
+              verified
+              rejected
+              action {
+                localeStrings {
+                  title
+                  notificationText
+                }
+                photo
+              }
+              user {
+                profilePicture
+                displayName
+              }
+              userActionItems(condition: { complete: true }) {
+                nodes {
+                  createdAt
+                  id
+                  user {
+                    profilePicture
+                    displayName
+                  }
+                  actionItem {
+                    selfVerifiable
+                  }
+                  image
+                  action {
+                    localeStrings {
+                      title
+                      notificationText
+                    }
+                    photo
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+`;
+
+export const GET_PROGRAM_IMPACTS_LIST = gql`
+  query getProgramImpactsWithDataTags($trackId: UUID!) {
+    trackActions(condition: { trackId: $trackId }) {
+      nodes {
+        action {
+          title
+          userActions(condition: { trackId: $trackId }) {
+            totalCount
+          }
+          impactsByActionImpactActionIdAndImpactId {
+            nodes {
+              impactUnitValue
+              description
+              name
+              id
+              dataTags
+            }
+          }
+        }
+      }
+    }
+  }
+`;
+
+export const GET_PROGRAM_OBJECT_CARE_ACTIONS = gql`
+  query getProgramObjectCareActions($trackId: UUID!, $userId: UUID, $typeId: UUID) {
+    userActions(condition: { userId: $userId, complete: true }, orderBy: UPDATED_AT_DESC) {
+      nodes {
+        action {
+          isRecurring
+          recurringInterval {
+            days
+            minutes
+            hours
+            months
+          }
+          trackActions {
+            nodes {
+              trackOrder
+            }
+          }
+          title
+          id
+          isRecurring
+        }
+        updatedAt
+        complete
+      }
+    }
+    tracks(condition: { id: $trackId }) {
+      totalCount
+      nodes {
+        id
+        name
+        objects(condition: { ownerId: $userId }) {
+          totalCount
+          nodes {
+            createdAt
+            id
+            name
+            description
+            photo
+            track {
+              name
+            }
+            type {
+              name
+              impactsByImpactObjectTypeId {
+                nodes {
+                  name
+                  dataTags
+                  description
+                  richDescription
+                  impactUnitValue
+                  unitValue
+                }
+              }
+              tracks(condition: { typeId: $typeId }) {
+                totalCount
+                nodes {
+                  name
+                  dataTags
+                  trackActions(orderBy: TRACK_ORDER_ASC) {
+                    nodes {
+                      trackOrder
+                      action {
+                        id
+                        localeStrings {
+                          title
+                          discoveryDescription
+                        }
+                        title
+                        discoveryDescription
+                        timeRequired {
+                          days
+                          hours
+                          months
+                          minutes
+                        }
+                        description
+                        photo
+                        isRecurring
+                        recurringInterval {
+                          seconds
+                          minutes
+                          hours
+                          days
+                          months
+                          years
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+`;
+
+export const GET_PROGRAM_TRACK_ACTIONS = gql`
+  query GetFeaturedTracks($trackId: UUID!, $userId: UUID, $location: GeoJSON) {
+    impacts {
+      nodes {
+        impactUnitValue
+        description
+      }
+    }
+    track(id: $trackId) {
+      localeStrings {
+        name
+        description
+        discoveryDescription
+      }
+      groupsByTrackGroupTrackIdAndGroupId(filter: { bounds: { contains: $location } }) {
+        nodes {
+          description
+          name
+          id
+          groupMembershipsByEntityId(condition: { isOwner: true }) {
+            nodes {
+              actor {
+                profilePicture
+                userProfile {
+                  localLeaderInfo
+                }
+                displayName
+                profilePicture
+              }
+            }
+          }
+        }
+      }
+      icon
+      dataTags
+      name
+      id
+      owner {
+        displayName
+      }
+      isPrivate
+      description
+      photo
+      trackActions(orderBy: TRACK_ORDER_ASC) {
+        nodes {
+          action {
+            startDate
+            endDate
+            localeStrings {
+              title
+              discoveryDescription
+              callToAction
+            }
+            tags
+            title
+            callToAction
+            dataTags
+            url
+            discoveryDescription
+            discoveryHeader
+            id
+            photo
+            title
+            allUserActions: userActions(orderBy: UPDATED_AT_DESC, condition: { verified: true }) {
+              totalCount
+              nodes {
+                user {
+                  displayName
+                  profilePicture
+                  userSetting {
+                    zip
+                  }
+                }
+                action {
+                  title
+                }
+                complete
+                actionStarted
+                updatedAt
+              }
+            }
+            userActions(orderBy: UPDATED_AT_DESC, condition: { userId: $userId }) {
+              totalCount
+              nodes {
+                user {
+                  displayName
+                  profilePicture
+                  userSetting {
+                    zip
+                  }
+                }
+                action {
+                  title
+                }
+                complete
+                actionStarted
+                updatedAt
+              }
+            }
+
+            timeRequired {
+              minutes
+              hours
+            }
+            callToAction
+          }
+        }
+      }
+    }
+    userTracks(condition: { userId: $userId }) {
+      nodes {
+        track {
+          id
+          localeStrings {
+            name
+          }
+          owner {
+            displayName
+          }
+        }
+      }
+    }
+  }
+`;

@@ -1,0 +1,26 @@
+import React from 'react';
+import { TouchableOpacity, View } from 'react-native';
+import { styles } from './styles';
+import BackBold from 'assets/svg/BackBold.svg';
+import Setting from 'assets/svg/setting.svg';
+
+const CustomBackButton: React.FC<Props> = ({
+  onPress,
+  onPressSetting,
+  disable,
+  containerStyle,
+}) => {
+  return (
+    <View style={[styles.backButtonRowView, containerStyle]}>
+      <TouchableOpacity onPress={onPress}>
+        <BackBold width={18} />
+      </TouchableOpacity>
+      {!disable && (
+        <TouchableOpacity onPress={onPressSetting}>
+          <Setting />
+        </TouchableOpacity>
+      )}
+    </View>
+  );
+};
+export default CustomBackButton;

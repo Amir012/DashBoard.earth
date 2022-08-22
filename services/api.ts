@@ -1,0 +1,64 @@
+import { ApolloClient, InMemoryCache, from } from '@apollo/client';
+import { setContext } from '@apollo/client/link/context';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { onError } from '@apollo/client/link/error';
+import { GraphQLError } from 'graphql';
+import { ACCESS_TOKEN } from './storage';
+import { createUploadLink } from 'apollo-upload-client';
+import { offsetLimitPagination } from '@apollo/client/utilities';
+import Constants from 'expo-constants';
+
+const httpLink = createUploadLink({
+  uri:
+    Constants?.manifest?.extra?.production === true
+      ? 'https://api.dbe.la/graphql'
+      : 'https://api.stage.dbe.la/graphql', // TODO: use env vars
+});
+
+const errorLink = onError(({ response, graphQLErrors, networkError }) => {
+  // const navigation = useNavigation();
+
+  if (graphQLErrors) {
+    graphQLErrors.forEach(async ({ message, locations, path, extensions }) => {
+      if (extensions && extensions.code === 'UNAUTHENTICATED') {
+        await AsyncStorage.removeItem(ACCESS_TOKEN);
+        // navigation.navigate('SignIn');
+        // edit response so downstream can cat an error message
+        if (response) response.errors = [new GraphQLError('UNAUTHENTICATED')];
+      }
+    });
+  }
+  if (networkError) {
+    // Alert.alert('Please check your internet.Network Error');
+    console.log(`[Network error]: ${networkError}`);
+    console.log(response, graphQLErrors, networkError);
+  }
+});
+
+const authLink = setContext(async (_, { headers, isPublic }) => {
+  if (isPublic) {
+    return {};
+  }
+  const localStoreLanguage = await AsyncStorage.getItem('Language');
+  const accessToken = await AsyncStorage.getItem(ACCESS_TOKEN);
+  const USER_ID = await AsyncStorage.getItem('USER_ID');
+
+  // console.log(USER_ID, accessToken);
+
+  return {
+    headers: {
+      ...headers,
+      "Accept-Language": localStoreLanguage,
+      authorization: accessToken ? `Bearer ${accessToken}` : '',
+    },
+  };
+});
+
+export const apiClient = new ApolloClient({
+  link: from([authLink, errorLink, httpLink]),
+  cache:new InMemoryCache(),
+  onError: ({ networkError, graphQLErrors }) => {
+    console.log('graphQLErrors', graphQLErrors);
+    console.log('networkError', networkError);
+  },
+});

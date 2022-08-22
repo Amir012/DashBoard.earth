@@ -1,0 +1,242 @@
+import Duration from 'components/Duration';
+import Colors from 'constants/Colors';
+import * as React from 'react';
+import { View, TouchableOpacity, Text, Image, ScrollView, Linking } from 'react-native';
+import { default as ProgressImage } from 'react-native-image-progress';
+import Time from 'assets/svg/clockTransparent.svg';
+import Typography from 'constants/Typography';
+import CheckBox from 'react-native-check-box';
+import TitleText from 'components/TitleText';
+import { mdStyles, styles } from '../styles';
+import WhoCompleted from './WhoCompleted';
+import WebView from 'react-native-webview';
+import AudioAction from './Audio';
+import { LanguageTranslation } from 'utils/LanguageData';
+import RegularText from 'components/RegularText';
+import { IsCalenderEnabled } from './CalendarStep';
+import Markdown from 'react-native-markdown-renderer';
+import numToWords from 'utils/numToWords';
+import Step from './Step';
+import Button from 'components/Button';
+import LoadingButton from 'components/LoadinButton';
+import OpenSettingModal from 'components/OpenSettingModal';
+import { useRecoilState } from 'recoil';
+import { LanguageData } from 'services/state';
+import { useNavigation } from '@react-navigation/native';
+import { ActivityIndicator } from 'react-native-paper';
+
+const ActionScreenUI = ({
+  buttonDisabled,
+  data,
+  completors,
+  steps,
+  calendarData,
+  handlePressAddToCalender,
+  isMultiStepAction,
+  stepsCount,
+  handlePressStep,
+  completedSteps,
+  handleCheckBoxPress,
+  loader,
+  settingModal,
+  setSettingModal,
+  handlePressComplete,
+  isCompletedAllRequiredSteps,
+  handleSubmit,
+  notificationStep,
+}) => {
+  const language = useRecoilState(LanguageData);
+  const navigation = useNavigation();
+  const buttonEnabled = (isMultiSteps) => {
+    return isMultiSteps ? buttonDisabled : false;
+  };
+
+  const EnableCalender = () => {
+    return IsCalenderEnabled(calendarData);
+  };
+
+  const handleOwnerLink = React.useCallback(() => {
+    if (data) {
+      navigation.navigate('WebView', {
+        uri: data?.action?.url,
+      });
+    }
+  }, [data]);
+
+  return (
+    <ScrollView style={styles.screen} contentContainerStyle={styles.screenWrapper}>
+      <View style={styles.titleWrapper}>
+        <TitleText style={[styles.title, Typography.HeadingMedium]}>
+          {data?.action?.localeStrings?.title}
+        </TitleText>
+      </View>
+      <View style={styles.top}>
+        <WhoCompleted
+          completors={completors}
+          totalCount={data?.action?.userActions?.totalCount ?? undefined}
+        />
+        {data?.action?.timeRequired === null ||
+        (data?.action?.timeRequired?.hours === 0 &&
+          data?.action?.timeRequired?.minutes === 0) ? null : (
+          <Duration
+            textStyle={{
+              color: Colors.lightGround400,
+              fontSize: 10,
+              fontFamily: 'karla-bold',
+              lineHeight: 16,
+            }}
+            icon={<Time />}
+            duration={data?.action?.timeRequired ?? 'undefined'}
+          />
+        )}
+      </View>
+      <ProgressImage
+        renderIndicator={() => <ActivityIndicator color={Colors.boldGreenGround} />}
+        style={styles.image}
+        borderRadius={15}
+        source={{ uri: data?.action?.photo?.url }}
+      />
+      {steps?.map((step) => {
+        return (
+          <>
+            {step?.itemType?.name === 'Video' ? (
+              <WebView
+                style={styles.webView}
+                mediaPlaybackRequiresUserAction={true}
+                javaScriptEnabled
+                domStorageEnabled
+                source={{ uri: step?.url }}
+              />
+            ) : null}
+            {step?.itemType?.name === 'Audio' ? (
+              <AudioAction
+                image={data?.action?.photo?.url}
+                audio={{
+                  link: step?.url,
+                  type: 'audio/mpeg',
+                }}
+              />
+            ) : null}
+          </>
+        );
+      })}
+      <RegularText style={styles.source}>
+        {LanguageTranslation('Source', language[0])}
+        <TouchableOpacity onPress={handleOwnerLink}>
+          <RegularText style={[styles.link, Typography.hyperLink]}>
+            {data?.action?.owner?.organizationProfileByOrganizationId?.localeStrings?.name ??
+              undefined}
+          </RegularText>
+        </TouchableOpacity>
+      </RegularText>
+      {EnableCalender() === true ? (
+        <TouchableOpacity onPress={handlePressAddToCalender}>
+          <View style={styles.buttons}>
+            <Text style={styles.text}>{LanguageTranslation('CALENDAR_CTA', language[0])}</Text>
+          </View>
+        </TouchableOpacity>
+      ) : null}
+      <View
+        style={{
+          padding: 12,
+        }}
+      />
+      <Markdown style={mdStyles}>{data?.action?.localeStrings?.description ?? undefined}</Markdown>
+      <View
+        style={{
+          padding: 12,
+        }}
+      />
+      {isMultiStepAction && (
+        <View style={styles.multiStepWrapper}>
+          {stepsCount > 0 ? (
+            <TitleText style={[mdStyles.heading2, styles.multiStepCountText]}>
+              {numToWords(stepsCount)}
+              {stepsCount > 1 ? ' STEPS' : ' STEP'}
+            </TitleText>
+          ) : null}
+          {steps?.map((step) => {
+            const result = data?.userAction?.userActionItems?.nodes.find((item) => {
+              if (item.actionItemId == step.id) {
+                return item;
+              }
+            });
+            return (
+              <>
+                {step?.itemType?.name.trim() != 'Add To Calendar' &&
+                step?.itemType?.name?.trim() != 'Video' &&
+                step?.itemType?.name?.trim() != 'audio' &&
+                step?.itemType?.slug?.trim() != 'update-object-avatar-image' &&
+                step?.itemType?.slug?.trim() != 'action-congratulation-impact' &&
+                step?.itemType?.slug?.trim() != 'notification-request' &&
+                step?.itemType?.slug?.trim() != 'action-congratulation-impact-you-screen' ? (
+                  <Step
+                    key={step?.id}
+                    title={step?.localeStrings?.callToAction || 'No description'}
+                    timeRequired={step?.timeRequired}
+                    onPressItem={() => handlePressStep(step)}
+                    isActive={
+                      result.complete === false
+                        ? completedSteps.indexOf(step.id) > -1
+                        : result.complete
+                    }
+                  />
+                ) : null}
+              </>
+            );
+          })}
+        </View>
+      )}
+
+      {data?.action?.actionItems?.nodes.map((notification) => {
+        if (notification?.itemType?.name === 'notification request') {
+          const result = data?.userAction?.userActionItems?.nodes.find((item, i) => {
+            if (item.actionItemId == notification.id) {
+              return item;
+            }
+          });
+          return (
+            <View style={styles.settingModal}>
+              <CheckBox
+                disabled={result.complete}
+                onClick={() => handleCheckBoxPress(settingModal)}
+                isChecked={
+                  result === false ? completedSteps.indexOf(notification.id) > -1 : result.complete
+                }
+                checkBoxColor={Colors.boldBlue}
+              />
+              <Text style={{ marginLeft: 10, color: Colors.boldBlue }}>
+                {result?.actionItem?.localeStrings?.callToAction}
+              </Text>
+            </View>
+          );
+        }
+      })}
+      <OpenSettingModal
+        Visibility={settingModal}
+        onSubmit={() => {
+          handleSubmit();
+          setSettingModal(false);
+          Linking.openSettings();
+        }}
+        notificationData={notificationStep}
+        onPressBack={() => {
+          setSettingModal(false);
+        }}
+      />
+      {loader ? (
+        <LoadingButton containerStyle={styles.button} />
+      ) : (
+        <Button
+          style={styles.button}
+          labelStyle={styles.buttonLabel}
+          type="primary"
+          label={data?.action?.localeStrings?.completedActionText || 'OK'}
+          onPress={handlePressComplete}
+          disabled={buttonEnabled(isCompletedAllRequiredSteps)}
+        />
+      )}
+    </ScrollView>
+  );
+};
+export default ActionScreenUI;

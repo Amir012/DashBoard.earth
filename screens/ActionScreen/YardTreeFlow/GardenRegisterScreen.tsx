@@ -1,0 +1,334 @@
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { ScrollView, View, Text, Image, StyleSheet, TouchableOpacity } from 'react-native';
+import AntDesign from 'react-native-vector-icons/AntDesign';
+import { TextInput } from 'react-native-paper';
+import { Content } from 'native-base';
+import { OBJECT_CREATION_ACTION_ITEMS, OBJECT_LIST } from 'modules/Objects/queries';
+import Button from 'components/Button';
+import Colors from 'constants/Colors';
+import { RouteProp } from '@react-navigation/native';
+import { ParamList } from 'navigation/tabs/types';
+import { StackNavigationProp } from '@react-navigation/stack';
+import { ActivityIndicator } from 'react-native-paper';
+import { useMutation, useQuery } from '@apollo/client';
+import { images } from 'assets/images';
+import Screen from 'components/Screen';
+import Modal from 'react-native-modal';
+import { LanguageTranslation } from 'utils/LanguageData';
+import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
+import { default as ProgressImage } from 'react-native-image-progress';
+import {
+  LanguageData,
+  LoggedInUserId,
+  ObjectTypeData,
+  PhotoUploadParams,
+} from 'services/state';
+import Typography from 'constants/Typography';
+import { AddAttributes, CreateObject } from 'modules/Objects';
+import { CURRENT_USER_DATA_AND_TREES } from 'modules/Auth';
+import { COMPLETE_USER_ACTION } from 'modules/Actions';
+import { GET_PROGRAM_DISCOVERY_TRACKS, GET_PROGRAM_TRACK_ACTIONS } from 'modules/Program';
+import LoadingButton from 'components/LoadinButton';
+
+interface Props {
+  route: RouteProp<ParamList, 'MoreInfoActionDetail'>;
+  navigation: StackNavigationProp<ParamList, 'MoreInfoActionDetail'>;
+}
+
+const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
+  const language = useRecoilState(LanguageData);
+  const photoUploadParam = useSetRecoilState(PhotoUploadParams);
+  const objectTypeData = useRecoilValue(ObjectTypeData);
+  const paramValues = useRecoilValue(PhotoUploadParams);
+  const { stepData, id, actionId, trackId, userActionList } = paramValues;
+  const [treeName, setTreeName] = useState('');
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
+  const [visible, setVisible] = useState(false);
+  const [loadingMutation, setLoadingMutation] = useState(false);
+  const [objectType, setObjectType] = useState({});
+  const [selectedSpecies, setselectedSpecies] = useState([]);
+  const [Species, setSpecies] = useState(null);
+  const [specificSpecies, setSpecificSpecies] = useState(null);
+  const [imageAvatar, setImageAvatar] = useState(null);
+  const { loading, data } = useQuery(OBJECT_CREATION_ACTION_ITEMS, {
+    variables: { actionId: actionId },
+    fetchPolicy: 'network-only',
+  });
+
+  const [createTree] = useMutation(CreateObject, {
+    refetchQueries: [{ query: OBJECT_LIST }],
+  });
+  const [addAtributes] = useMutation(AddAttributes, {
+    refetchQueries: [{ query: OBJECT_LIST }],
+  });
+  const [completeUserAction] = useMutation(COMPLETE_USER_ACTION);
+
+  const selectSpecies = (item) => () => {
+    setVisible(false);
+    const dataIs = Species.find((specie) =>
+      specie?.values?.nodes.find((value) => value?.id === item?.id)
+    );
+    item = { ...item, attributeId: dataIs?.id };
+    if (selectedSpecies?.length > 0) {
+      selectedSpecies[dataIs?.attrOrder - 1] = item;
+      setselectedSpecies([...selectedSpecies]);
+    } else {
+      selectedSpecies[0] = item;
+      setselectedSpecies([...selectedSpecies]);
+    }
+  };
+
+  const handleValue = (attributeList) => {
+    const data = selectedSpecies.find((item) =>
+      attributeList?.nodes?.find((data) => item.id === data?.id)
+    );
+    return data?.name;
+  };
+
+  useEffect(() => {
+    if (!loading && data) {
+      const objectData = objectTypeData?.find(
+        (item) => item?.name === data?.action?.objectType?.name
+      );
+      if (objectData) {
+        setObjectType(objectData);
+      }
+      const uploadExist = data?.action?.actionItems?.nodes?.find(
+        ({ itemType: { slug } }) => slug === 'update-object-avatar-image'
+      );
+      if (uploadExist) {
+        setImageAvatar({ ...uploadExist, url: stepData?.image?.url });
+      }
+      setSpecies(
+        data?.action?.objectType?.attrs?.nodes?.filter((item) => item?.values?.nodes?.length > 0)
+      );
+    }
+  }, [data, loading]);
+
+  const updateImage = async () => {
+    if (Species?.length === selectedSpecies?.length) {
+      if (imageAvatar) {
+        const paramsValues = {
+          stepData: imageAvatar,
+          id,
+          actionId,
+          trackId,
+          userActionList,
+          treeName,
+          selectedSpecies,
+          objectType,
+          title: imageAvatar?.localeStrings?.name,
+        };
+        photoUploadParam(paramsValues);
+        navigation.navigate('DetailPhotoUpload',{simplePhotoUplloading:true});
+      } else {
+        setLoadingMutation(true);
+        let treeIdIs: any;
+        await createTree({
+          variables: {
+            name: treeName || 'Apple',
+            typeId: objectType?.id,
+            trackId: trackId,
+          },
+        }).then((res) => {
+          treeIdIs = res?.data?.createObject?.object?.id;
+        });
+        selectedSpecies?.map(async (item) => {
+          await addAtributes({
+            variables: {
+              text: item?.name,
+              image: item?.photo,
+              description: item?.description,
+              objectId: treeIdIs,
+              attrId: item?.attributeId, // species
+              valueId: item?.id, // which species
+            },
+            refetchQueries: [CURRENT_USER_DATA_AND_TREES],
+          });
+        });
+        await completeUserAction({
+          variables: { userActionItemId: userActionList[0]?.id },
+          refetchQueries: [GET_PROGRAM_TRACK_ACTIONS, GET_PROGRAM_DISCOVERY_TRACKS],
+        });
+        setLoadingMutation(false);
+        navigation.replace('RegisterSuccessScreen');
+      }
+    } else {
+      alert('Select Attributes first...');
+    }
+  };
+
+  const getAttributeOrder = (index, item) => {
+    setSpecificSpecies(item?.values?.nodes);
+    setVisible(true);
+  };
+
+  const backNavigation = () => {
+    navigation.goBack();
+  };
+  return (
+    <Screen style={styles.mainContainer}>
+      <ScrollView contentContainerStyle={styles.container}>
+        <TouchableOpacity onPress={backNavigation} style={styles.backButton}>
+          <Image source={images.backIcon} style={{ tintColor: Colors.mainlyGreen }} />
+        </TouchableOpacity>
+        <Text style={styles.title}>{stepData?.localeStrings?.richDescription}</Text>
+        <Text style={styles.des}>{stepData?.localeStrings?.richCompletionConfirmation}</Text>
+        <ProgressImage
+          renderIndicator={() => <ActivityIndicator color={Colors.boldGreenGround} />}
+          resizeMode="contain"
+          style={styles.img}
+          source={{ uri: stepData?.image?.url }}
+        />
+        {!loading && Species ? (
+          <>
+            <TextInput
+              mode="outlined"
+              label={
+                objectType?.name
+                  ? `${LanguageTranslation(
+                      'NAME_YOUR',
+                      language[0]
+                    )} ${objectType?.name.toLowerCase()}`
+                  : null
+              }
+              style={[styles.input, Typography.Bodyregular]}
+              value={treeName}
+              onChangeText={(text) => setTreeName(text)}
+              theme={{
+                colors: {
+                  primary: Colors.boldBlue,
+                  text: Colors.boldBlue,
+                  background: Colors.waterGreen,
+                  placeholder: Colors.boldBlue,
+                },
+              }}
+            />
+
+            {!loading && Species
+              ? Species?.map((item, index) => (
+                  <>
+                    <TextInput
+                      label={item?.label}
+                      onTouchStart={() => getAttributeOrder(index, item)}
+                      mode="outlined"
+                      style={[styles.inputOne, Typography.Bodyregular]}
+                      right={
+                        <TextInput.Icon
+                          name={() => <AntDesign name="caretdown" color="#5F6368" size={12} />}
+                          onPress={() => getAttributeOrder(index, item)}
+                        />
+                      }
+                      value={handleValue(item?.values)}
+                      placeholder={item?.label}
+                      placeholderTextColor={Colors.black}
+                      editable={false}
+                      theme={{
+                        colors: {
+                          primary: Colors.boldBlue,
+                          text: Colors.black,
+                          background: Colors.waterGreen,
+                          placeholder: Colors.iconGray,
+                        },
+                      }}
+                    />
+                  </>
+                ))
+              : null}
+            <Modal isVisible={visible} onDismiss={() => setVisible(false)}>
+              <View style={styles.modal}>
+                <Content keyboardShouldPersistTaps="handled">
+                  {!loading && specificSpecies ? (
+                    specificSpecies?.map((item) => (
+                      <>
+                        <TouchableOpacity
+                          style={styles.buttonSelection}
+                          onPress={selectSpecies(item)}
+                        >
+                          <Text style={styles.children}>{item?.name}</Text>
+                        </TouchableOpacity>
+                        <View style={{ borderColor: '#212121', borderWidth: 0.5 }} />
+                      </>
+                    ))
+                  ) : (
+                    <ActivityIndicator color={Colors.warmNaturalType} />
+                  )}
+                </Content>
+              </View>
+            </Modal>
+            {loadingMutation ? (
+              <LoadingButton containerStyle={styles.button} />
+            ) : (
+              <Button
+                style={styles.button}
+                label={`${LanguageTranslation('NEXT', language[0])}`}
+                onPress={() => updateImage()}
+              />
+            )}
+          </>
+        ) : (
+          <ActivityIndicator style={{ marginTop: 100 }} color={Colors.boldGreenGround} />
+        )}
+      </ScrollView>
+    </Screen>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    flexGrow: 1,
+    paddingHorizontal: 26,
+  },
+  mainContainer: {
+    paddingTop: 40,
+    backgroundColor: Colors.waterGreen,
+  },
+  backButton: {
+    marginTop: 16,
+  },
+  title: {
+    ...Typography.HeadingMedium,
+    color: Colors.primaryGround900,
+    marginTop: 13,
+    textAlign: 'center',
+  },
+  des: {
+    ...Typography.Bodyregular,
+    color: Colors.primaryGround900,
+    marginTop: 20,
+  },
+  input: {
+    marginTop: 40,
+    height: 55,
+  },
+  inputOne: {
+    marginTop: 20,
+    height: 55,
+  },
+  img: {
+    width: '100%',
+    height: 232,
+    marginTop: 40,
+  },
+  button: {
+    marginTop: 40,
+    marginBottom: 80,
+    backgroundColor: Colors.lightGreen,
+  },
+  buttonSelection: {
+    marginLeft: 13,
+    justifyContent: 'center',
+    height: 45,
+  },
+  children: {
+    ...Typography.Bodyregular,
+    color: Colors.primaryGround900,
+  },
+  modal: {
+    borderRadius: 8,
+    backgroundColor: Colors.faloralWhite,
+    height: 600,
+  },
+});
+
+export default GardenRegisterScreen;

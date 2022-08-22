@@ -1,0 +1,598 @@
+import React, { useCallback, useMemo, useState, useEffect } from 'react';
+import { Image } from 'react-native';
+import wait from 'utils/wait';
+import { RouteProp, useIsFocused } from '@react-navigation/native';
+import { ParamList } from 'navigation/tabs/types';
+import { WebView } from 'react-native-webview';
+import { useLazyQuery, useMutation, useQuery } from '@apollo/client';
+import { StackNavigationProp } from '@react-navigation/stack';
+import {
+  FromYouTab,
+  hasBranchDeepLink,
+  LoggedInUserId,
+  ObjectArrayList,
+  PhotoUploadParams,
+  TrackId,
+  UserSavedBounds,
+} from '../../services/state';
+import {
+  ActionItem,
+  ACTION_DETAILS,
+  IMPACT_DETAILS,
+  CALENDAR_TASK,
+  COMPLETE_ACTION,
+  SAVE_ACTION,
+  ACTION_QUESTIONS,
+  CREATE_USER_ACTIONS,
+  INCOMPLETE_USER_ACTIONS,
+  COMPLETE_USER_ACTION,
+  TREES_COMPLETE_ACTION,
+  DELETE_SAVE_ACTION,
+  GET_COMPLETED_ACTION_TOTAL,
+  ALL_TRACKS_BY_ACTION,
+} from 'modules/Actions';
+import { CURRENT_USER_DATA_AND_TREES, USER_ID } from 'modules/Auth';
+import Colors from 'constants/Colors';
+import Screen from 'components/Screen';
+import {
+  newUserActionState,
+  newStateActionsTab,
+  newStateSavedTab,
+  userActionState,
+} from 'services/state';
+import {
+  AnalyticsImpactActionComplete,
+  AnalyticsOnCompletionOfAction,
+  AnalyticsOnstartedOfAction,
+  getMultiStepAction,
+  HandlePressSave,
+  HandlePressShare,
+  HandlePressStep,
+  IsCompletedAllRequiredSteps,
+  NavigationHandler,
+  UserActionItemId,
+} from './components/ActionsRefactorFunctions';
+import AudioAction from './components/Audio';
+import Header, { HeaderShadow } from './components/Header';
+import { WellDoneManager } from '../MapScreen/components/WellDoneOverlay';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { ACCESS_TOKEN } from '../../services/storage';
+import { useSetRecoilState, useRecoilValue } from 'recoil';
+import { ActivityIndicator } from 'react-native-paper';
+import { styles } from './styles';
+import {
+  GET_PROGRAM_DISCOVERY_TRACKS,
+  GET_PROGRAM_OBJECT_CARE_ACTIONS,
+  GET_PROGRAM_TRACK_ACTIONS,
+} from 'modules/Program';
+import { _askForCalendarPermissions } from './components/CalendarStep';
+import ActionScreenUI from './components/ActionScreenUI';
+interface Props {
+  route: RouteProp<ParamList, 'ActionScreen'>;
+  navigation: StackNavigationProp<ParamList, 'ActionScreen'>;
+}
+
+const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
+  const getLocationForBounds = useRecoilValue(UserSavedBounds);
+  const getObjectList = useRecoilValue(ObjectArrayList);
+  const setFromYouTab = useSetRecoilState(FromYouTab);
+  const trackId = useRecoilValue(TrackId);
+  let id: any;
+  let objectId: any;
+  let objectArrayList: any;
+  let fromYouTab: any;
+  let latest: any;
+  let Saved: any;
+  let trackName: any;
+  let previousScreen: any = 'ProgramDetailScreen';
+  if (route && route.state) {
+    id = route?.state?.routes[0]?.name;
+  }
+  if (route?.params) {
+    id = getObjectList?.id || route?.params?.id;
+    latest = route?.params?.latest;
+    fromYouTab = route?.params?.tree;
+    trackName = route?.params?.trackTitle;
+    objectId = getObjectList?.objectId || route?.params?.objectId;
+    objectArrayList = getObjectList?.objectArrayList || route?.params?.objectArrayList;
+    Saved = route?.params?.Saved;
+  }
+
+  const setNewUserAction = useSetRecoilState(newUserActionState);
+  const SetuserActionState = useSetRecoilState(userActionState);
+  const userActionStateValue = useRecoilValue(userActionState);
+  const isFocused = useIsFocused();
+  const setActionsTab = useSetRecoilState(newStateActionsTab);
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
+  const setSavedActionsTab = useSetRecoilState(newStateSavedTab);
+  const SethasBranchDeepLink = useSetRecoilState(hasBranchDeepLink);
+  const [userActionId, setuserActionId] = useState<Array<string>>([]);
+  const [completeStepData, setCompleteStepData] = useState<Array<string>>([]);
+  const [userActionList, setUserActionList] = useState<Array<string>>([]);
+  const [buttonDisabled, setButton] = useState(true);
+  const [trackNameList, setTrackNameList] = useState();
+  const [notificationStep, setNotificationStep] = useState();
+  const [settingModal, setSettingModal] = React.useState(false);
+  const [checked, isChecked] = React.useState(false);
+  const [checkUserActionState, isCheckUserActionState] = React.useState(true);
+  const [oneStepComplete, setOneStepComplet] = React.useState(false);
+  const photoUploadParam = useSetRecoilState(PhotoUploadParams);
+  const [loader, setLoader] = useState(false);
+  const [isStepClicked, setStepClick] = React.useState(false);
+  const [stepsCount, setStepsCount] = React.useState(0);
+  const actionTitle = route?.params?.actionTitle;
+
+  useEffect(() => {
+    photoUploadParam({});
+    (async () => {
+      const token = await AsyncStorage.getItem(ACCESS_TOKEN);
+      if (!token) {
+        navigation.navigate('Onboarding1');
+      }
+    })();
+  }, []);
+
+  const { data: TrackListData, loading: TrackListLoading } = useQuery(ALL_TRACKS_BY_ACTION, {
+    variables: { actionId: id },
+    fetchPolicy: 'network-only',
+  });
+
+  useEffect(() => {
+    if (!TrackListLoading && TrackListData) {
+      let array: any = [];
+      TrackListData?.action?.trackActions?.nodes?.map(({ track }) => array?.push(track?.name));
+      setTrackNameList(array);
+    }
+  }, [TrackListData, TrackListLoading]);
+
+  const [actionDetailQuery, { data, loading, error }] = useLazyQuery(ACTION_DETAILS, {
+    fetchPolicy: 'network-only',
+  });
+
+  const { data: calendarData } = useQuery(CALENDAR_TASK, {
+    variables: { actionId: id },
+    fetchPolicy: 'network-only',
+  });
+
+  const { data: impactData } = useQuery(IMPACT_DETAILS, {
+    variables: { actionId: id },
+    fetchPolicy: 'network-only',
+  });
+  useEffect(() => {
+    if (!loading && data?.userAction && isMultiStepAction) {
+      setUserActionList([...data?.userAction?.userActionItems?.nodes]);
+      const stepsData = data?.userAction?.userActionItems?.nodes?.filter(
+        (item) => item?.actionItem?.itemOrder !== 0 && item?.actionItem?.itemOrder !== null
+      );
+      const buttonsDisabled = stepsData?.every((item, i) => {
+        return item.complete === true;
+      });
+      if (data?.action?.actionItems?.nodes.length > 0) {
+        let count = 0;
+        data?.action?.actionItems?.nodes.map((step) => {
+          data?.userAction?.userActionItems?.nodes.find((item, index) => {
+            if (item.actionItemId == step.id) {
+              if (item?.complete) {
+                setOneStepComplet(true);
+              }
+            }
+          });
+          if (
+            step?.itemType?.name.trim() != 'Add To Calendar' &&
+            step?.itemType?.name?.trim() != 'Video' &&
+            step?.itemType?.name?.trim() != 'audio' &&
+            step?.itemType?.slug?.trim() != 'update-object-avatar-image' &&
+            step?.itemType?.slug?.trim() != 'action-congratulation-impact' &&
+            step?.itemType?.slug?.trim() != 'notification-request' &&
+            step?.itemType?.slug?.trim() != 'action-congratulation-impact-you-screen' &&
+            step?.itemOrder !== 0 &&
+            step?.itemOrder !== null
+          ) {
+            count++;
+          } else if (step?.itemType?.name === 'notification request') {
+            setNotificationStep(step);
+          }
+          if (step?.itemType?.name === 'Video' || step?.itemType?.name === 'audio') {
+            completeMutation(step);
+          }
+          setStepsCount(count);
+        });
+      }
+      if (buttonsDisabled) {
+        setButton(false);
+      }
+    }
+  }, [loading, data]);
+
+  const checkStepCompeletion = () => {
+    if (data) {
+      data?.action?.actionItems?.nodes.map((step) => {
+        data?.userAction?.userActionItems?.nodes.find((item, index) => {
+          if (item.actionItemId == step.id) {
+            if (item?.complete) {
+              setOneStepComplet(true);
+            }
+          }
+        });
+      });
+    }
+  };
+
+  useEffect(() => {
+    if (isFocused) {
+      checkStepCompeletion();
+    }
+    if (isFocused && oneStepComplete && isStepClicked) {
+      AnalyticsOnstartedOfAction(
+        trackNameList,
+        trackName,
+        data,
+        completedUserActions,
+        previousScreen
+      );
+      setStepClick(false);
+    }
+  }, [isFocused, data, oneStepComplete]);
+
+  const { data: questionsData, loading: questionsLoading } = useQuery(ACTION_QUESTIONS, {
+    variables: { ActionQuestions1: id },
+    fetchPolicy: 'network-only',
+  });
+
+  const userActionSaveId = useMemo(() => {
+    const userSavedActions = data?.userFilterActions?.userSavedActions?.nodes.filter(
+      (node: any) => node.actionId === id
+    );
+    if (userSavedActions && userSavedActions[0]) {
+      return userSavedActions[0].id;
+    }
+    return null;
+  }, [data, id]);
+  const [complete] = useMutation(COMPLETE_ACTION);
+  const [treesCompletion] = useMutation(TREES_COMPLETE_ACTION);
+
+  const [save, { loading: saving }] = useMutation(SAVE_ACTION, {
+    variables: { userId: loggedInUserId, actionId: id },
+  });
+
+  const [completeUserAction] = useMutation(COMPLETE_USER_ACTION);
+
+  const [deleteSave, { loading: deletingSave }] = useMutation(DELETE_SAVE_ACTION, {
+    variables: { id: userActionSaveId },
+  });
+  const [createUserActions] = useMutation(CREATE_USER_ACTIONS);
+
+  const { data: InCompleteuserActionsData, loading: InCompleteuserActionsLoading } = useQuery(
+    INCOMPLETE_USER_ACTIONS,
+    {
+      variables: { actionId: id, userId: loggedInUserId },
+    }
+  );
+
+  const { data: completedUserActions } = useQuery(GET_COMPLETED_ACTION_TOTAL, {
+    variables: { userId: loggedInUserId },
+  });
+
+  useEffect(() => {
+    if (!InCompleteuserActionsLoading && InCompleteuserActionsData) {
+      if (InCompleteuserActionsData?.userActions?.nodes?.length > 0) {
+        setuserActionId(InCompleteuserActionsData?.userActions?.nodes[0].id);
+        if (objectArrayList?.length > 0) {
+          if (objectArrayList?.length > InCompleteuserActionsData?.userActions?.nodes?.length) {
+            InCompleteuserActionsData?.userActions?.nodes?.map((item) => {
+              objectArrayList?.map((value) => {
+                if (value !== item?.object?.id) {
+                  createUserAction(value);
+                }
+              });
+            });
+          } else {
+            setuserActionId(InCompleteuserActionsData?.userActions?.nodes);
+          }
+        }
+        actionDetailQuery({
+          variables: {
+            actionId: id,
+            userId: loggedInUserId,
+            userActionId: InCompleteuserActionsData?.userActions?.nodes[0].id,
+          },
+        });
+      } else {
+        if (userActionStateValue && checkUserActionState) {
+          if (
+            objectArrayList?.length > 0 &&
+            objectArrayList?.length > InCompleteuserActionsData?.userActions?.nodes?.length
+          ) {
+            objectArrayList?.map((item) => {
+              createUserAction(item);
+            });
+          } else {
+            createUserAction(objectId);
+          }
+        }
+      }
+    }
+  }, [InCompleteuserActionsData, InCompleteuserActionsLoading]);
+
+  const createUserAction = (objectID) => {
+    if (objectID) {
+      createUserActions({
+        variables: {
+          userId: loggedInUserId,
+          objectId: objectID,
+          actionId: id,
+          trackId: trackId,
+        },
+        refetchQueries: [INCOMPLETE_USER_ACTIONS],
+      });
+    } else {
+      createUserActions({
+        variables: { userId: loggedInUserId, actionId: id, trackId: trackId },
+        refetchQueries: [INCOMPLETE_USER_ACTIONS],
+      });
+    }
+  };
+
+  const [completedSteps, setCompletedSteps] = useState<Array<string>>([]);
+  const completors = useMemo(() => data?.action?.userActions?.nodes.map((a) => a.user), [data]);
+  const steps = useMemo(() => {
+    let stepData = data?.action?.actionItems?.nodes;
+    if (data?.action?.actionItems?.nodes?.length > 0) {
+      setCompleteStepData(stepData);
+      stepData = data?.action?.actionItems?.nodes?.filter(
+        (item) => item?.itemOrder !== 0 && item?.itemOrder !== null
+      );
+    }
+    return stepData;
+  }, [data]);
+
+  const isMultiStepAction = useMemo(() => {
+    return getMultiStepAction(data);
+  }, [data]);
+
+  const isCompletedAllRequiredSteps = useMemo(() => {
+    return IsCompletedAllRequiredSteps(data);
+  }, [data]);
+
+  const handlePressAddToCalender = async () => {
+    callFunction(null);
+  };
+
+  const callFunction = async (multiStepData) => {
+    _askForCalendarPermissions(multiStepData, calendarData, steps, data, completeMutation);
+  };
+
+  const callTreeMutation = async (objectId, userActionIdValue) => {
+    let responseData;
+    await treesCompletion({
+      variables: { objectId, userId: loggedInUserId, userActionId: userActionIdValue },
+      refetchQueries: [
+        GET_PROGRAM_TRACK_ACTIONS,
+        ACTION_DETAILS,
+        GET_PROGRAM_DISCOVERY_TRACKS,
+        GET_PROGRAM_OBJECT_CARE_ACTIONS,
+        CURRENT_USER_DATA_AND_TREES,
+        INCOMPLETE_USER_ACTIONS,
+      ],
+    }).then(async (response) => {
+      responseData = response;
+    });
+    return responseData;
+  };
+
+  const handlePressComplete = async () => {
+    const dataTags = route?.params?.dataTags?.find((item) => item === 'Mixpanel impact');
+    if (dataTags === 'Mixpanel impact') {
+      AnalyticsImpactActionComplete(trackName, actionTitle, userActionId, impactData);
+    }
+    setLoader(true);
+    let result: any;
+    SetuserActionState(false);
+    isCheckUserActionState(false);
+    AnalyticsOnCompletionOfAction(
+      trackNameList,
+      trackName,
+      data,
+      completedUserActions,
+      previousScreen
+    );
+    if (objectId) {
+      if (objectArrayList?.length > 0) {
+        objectArrayList?.map(async (value, index) => {
+          result = await callTreeMutation(value, userActionId[index]?.id);
+          if (index === objectArrayList?.length - 1) {
+            const { userAction } = result?.data?.updateUserAction || result?.data?.createUserAction;
+            NavigationHandler(
+              completeStepData,
+              userAction,
+              navigation,
+              data,
+              impactData,
+              trackId,
+              fromYouTab
+            );
+          }
+        });
+      } else {
+        result = await callTreeMutation(objectId, userActionId);
+      }
+    } else {
+      result = await complete({
+        variables: { userId: loggedInUserId, userActionId },
+        refetchQueries: [
+          GET_PROGRAM_TRACK_ACTIONS,
+          ACTION_DETAILS,
+          GET_PROGRAM_DISCOVERY_TRACKS,
+          GET_PROGRAM_OBJECT_CARE_ACTIONS,
+          INCOMPLETE_USER_ACTIONS,
+          CURRENT_USER_DATA_AND_TREES,
+        ],
+      });
+    }
+    const { userAction } = result?.data?.updateUserAction || result?.data?.createUserAction;
+    setNewUserAction(userAction);
+    NavigationHandler(
+      completeStepData,
+      userAction,
+      navigation,
+      data,
+      impactData,
+      trackId,
+      fromYouTab
+    );
+    setFromYouTab(false);
+    setLoader(false);
+  };
+
+  const handlePressBack = () => {
+    if (latest === true) {
+      setSavedActionsTab(false);
+      setActionsTab(true);
+    }
+    if (Saved === true) {
+      setActionsTab(false);
+      setSavedActionsTab(true);
+    }
+    if (!Saved && !latest) {
+      SethasBranchDeepLink(true);
+    }
+    navigation.goBack();
+  };
+
+  const handlePressSave = async () => {
+    HandlePressSave(userActionSaveId, deleteSave, save, data);
+  };
+
+  const handlePressShare = useCallback(async () => {
+    HandlePressShare(data, id);
+  }, [data]);
+
+  const completeMutation = async (step) => {
+    const SelectedUserActionItem = data?.userAction?.userActionItems?.nodes.find(
+      (item) => item?.actionItem?.id === step.id
+    );
+    completeUserAction({
+      variables: { userActionItemId: SelectedUserActionItem?.id },
+      refetchQueries: [GET_PROGRAM_TRACK_ACTIONS, GET_PROGRAM_OBJECT_CARE_ACTIONS],
+    }).then((response) => {
+      setCompletedSteps([...completedSteps.filter((stepId) => stepId !== step.id), step.id]);
+    });
+  };
+
+  let media = data ? (
+    <Image style={styles.image} source={{ uri: data?.action?.photo?.url }} />
+  ) : null;
+
+  if (data && !isMultiStepAction) {
+    if (data?.action?.actionItems?.nodes?.length > 0) {
+      // currently assuming only one actionItem
+      const [actionItem] = data?.action?.actionItems?.nodes;
+      if (actionItem?.itemType?.name === 'Audio') {
+        media = (
+          <AudioAction
+            image={data?.action?.photo?.url}
+            audio={{
+              link: actionItem.url,
+              type: 'audio/mpeg',
+            }}
+          />
+        );
+      } else if (actionItem?.itemType?.name === 'Video') {
+        media = (
+          <WebView
+            style={styles.webView}
+            mediaPlaybackRequiresUserAction={true}
+            javaScriptEnabled
+            domStorageEnabled
+            source={{ uri: actionItem?.url }}
+          />
+        );
+      }
+    }
+  }
+
+  const handleCheckBoxPress = (checked) => {
+    setSettingModal(!checked);
+    isChecked(checked);
+  };
+
+  const handleSubmit = () => {
+    completeUserAction({
+      variables: { text: checked, userActionItemId: NotificationId() },
+      refetchQueries: [
+        INCOMPLETE_USER_ACTIONS,
+        GET_PROGRAM_OBJECT_CARE_ACTIONS,
+        GET_PROGRAM_TRACK_ACTIONS,
+      ],
+    });
+  };
+
+  const handlePressStep = (step: ActionItem) => {
+    HandlePressStep(
+      completeStepData,
+      getLocationForBounds,
+      navigation,
+      step,
+      userActionList,
+      data,
+      id,
+      impactData,
+      trackId,
+      photoUploadParam,
+      questionsData,
+      questionsLoading,
+      completors,
+      userActionId,
+      callFunction,
+      completeMutation
+    );
+    if (!oneStepComplete) {
+      setStepClick(true);
+    }
+  };
+
+  const NotificationId = () => {
+    return UserActionItemId(data);
+  };
+
+  return (
+    <Screen style={styles.container}>
+      <Header
+        right
+        title={''}
+        isSaved={userActionSaveId !== null}
+        saveDisabled={saving || deletingSave}
+        onPressBack={handlePressBack}
+        onPressSave={handlePressSave}
+        onPressShare={handlePressShare}
+      />
+      {!data || loading ? (
+        <ActivityIndicator style={{ flex: 1 }} color={Colors.boldGreenGround} size="small" />
+      ) : (
+        <ActionScreenUI
+          buttonDisabled={buttonDisabled}
+          data={data}
+          completors={completors}
+          steps={steps}
+          calendarData={calendarData}
+          handlePressAddToCalender={handlePressAddToCalender}
+          isMultiStepAction={isMultiStepAction}
+          stepsCount={stepsCount}
+          handlePressStep={handlePressStep}
+          completedSteps={completedSteps}
+          handleCheckBoxPress={handleCheckBoxPress}
+          loader={loader}
+          settingModal={settingModal}
+          setSettingModal={setSettingModal}
+          handlePressComplete={handlePressComplete}
+          isCompletedAllRequiredSteps={isCompletedAllRequiredSteps}
+          handleSubmit={handleSubmit}
+          notificationStep={notificationStep}
+        />
+      )}
+      <HeaderShadow />
+    </Screen>
+  );
+};
+
+export default ActionScreen;

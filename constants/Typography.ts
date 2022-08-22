@@ -1,0 +1,172 @@
+export default {
+  memberText: {
+    fontSize: 12,
+    fontFamily: 'Lato_700Bold',
+    lineHeight: 13,
+  },
+  hyperLinkSmall: {
+    fontSize: 15,
+    fontFamily: 'Lato_700Bold',
+    lineHeight: 17,
+  },
+  formLinks: {
+    fontSize: 14,
+    fontFamily: 'Lato_700Bold',
+    lineHeight: 16,
+  },
+  hyperLink: {
+    fontSize: 15,
+    fontFamily: 'Lato_400Regular',
+    lineHeight: 16,
+  },
+  LineTextSmall: {
+    fontSize: 12,
+    fontFamily: 'Lato_400Regular',
+    lineHeight: 16,
+  },
+  Bodybold: {
+    fontSize: 16,
+    fontFamily: 'Lato_700Bold',
+    lineHeight: 18,
+  },
+  Bodyregular: {
+    fontSize: 15,
+    fontFamily: 'Lato_400Regular',
+    lineHeight: 17,
+  },
+  Notifications: {
+    fontSize: 21,
+    fontFamily: 'Lato_700Bold',
+    lineHeight: 23,
+  },
+  OnboardingBranding: {
+    fontSize: 20,
+    fontFamily: 'Lato_700Bold',
+    lineHeight: 23,
+  },
+  Actiontitles: {
+    fontSize: 18,
+    fontFamily: 'gilroy-bold',
+    lineHeight: 20,
+  },
+  Smallbold: {
+    fontSize: 14,
+    fontFamily: 'karla-bold',
+    lineHeight: 20,
+  },
+  ButtonCopy: {
+    fontSize: 15,
+    fontFamily: 'gilroy-bold',
+    lineHeight: 16,
+  },
+  memberNumbers: {
+    fontSize: 21,
+    fontFamily: 'karla-bold',
+  },
+  NotificationWidget: {
+    fontSize: 21,
+    fontFamily: 'karla-bold',
+    lineHeight: 22,
+  },
+  formLabel: {
+    fontSize: 11,
+    fontFamily: 'karla-bold',
+  },
+  Label: {
+    fontSize: 14,
+    fontFamily: 'karla-bold',
+    lineHeight: 16,
+  },
+  Timestamp: {
+    fontSize: 12,
+    fontFamily: 'karla-bold',
+    lineHeight: 16,
+  },
+  Caption: {
+    fontSize: 12,
+    fontFamily: 'karla-regular',
+    lineHeight: 18,
+    letterSpacing: 2,
+  },
+  InvalidEntry: {
+    fontSize: 14,
+    fontFamily: 'Lato_700Bold',
+    lineHeight: 16,
+  },
+  Display: {
+    fontSize: 64,
+    fontFamily: 'gilroy-bold',
+    lineHeight: 68,
+  },
+  Headinglarge: {
+    fontSize: 35,
+    fontFamily: 'gilroy-bold',
+    lineHeight: 36,
+  },
+  OnboardingType: {
+    fontSize: 29,
+    fontFamily: 'gilroy-bold',
+    lineHeight: 30,
+  },
+  HeadingMedium: {
+    fontSize: 24,
+    fontFamily: 'gilroy-bold',
+    lineHeight: 26,
+  },
+  HeadingSmall: {
+    fontSize: 20,
+    fontFamily: 'gilroy-bold',
+    lineHeight: 22,
+  },
+  NumericLarge: {
+    fontSize: 180,
+    fontFamily: 'gilroy-bold',
+  },
+  NumericMedium: {
+    fontSize: 125,
+    fontFamily: 'gilroy-bold',
+  },
+  NumericSmall: {
+    fontSize: 60,
+    fontFamily: 'gilroy-bold',
+    lineHeight: 90,
+  },
+  NumericOnboarding: {
+    fontSize: 40,
+    fontFamily: 'gilroy-bold',
+    lineHeight: 90,
+  },
+  ImpactNumeric: {
+    fontSize: 21,
+    fontFamily: 'DelaGothicOne-Regular',
+    lineHeight: 22,
+  },
+  NumericLeader: {
+    fontSize: 24,
+    fontFamily: 'gilroy-bold',
+  },
+  bodyCellNumeric: {
+    fontFamily: 'karla-bold',
+    fontSize: 35,
+  },
+  EventNumbers: {
+    fontSize: 30,
+    fontFamily: 'karla-bold',
+    lineHeight: 30,
+  },
+  LargeImpactNumber: {
+    fontSize: 38,
+    fontFamily: 'DelaGothicOne-Regular',
+    lineHeight: 40,
+  },
+  XLImpactNumber: {
+    fontSize: 61,
+    fontFamily: 'DelaGothicOne-Regular',
+    lineHeight: 63,
+  },
+  CongratsHeader: {
+    fontSize: 24,
+    fontFamily: 'DelaGothicOne-Regular',
+    lineHeight: 31,
+  },
+};

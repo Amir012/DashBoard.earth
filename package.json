@@ -8,6 +8,7 @@
     "ios": "expo start --ios",
     "web": "expo start --web"
   },
+  
   "dependencies": {
     "@expo-google-fonts/lato": "^0.2.2",
     "@expo/metro-config": "^0.3.22",
@@ -45,7 +46,18 @@
     "react-native": "0.69.4"
   },
   "devDependencies": {
-    "@babel/core": "^7.12.9"
+    "@graphql-codegen/typescript": "^1.21.1",
+    "@graphql-codegen/typescript-operations": "^1.17.15",
+    "@graphql-codegen/typescript-react-apollo": "^2.2.3",
+    "@types/hyphen": "^1.6.3",
+    "@types/react": "~16.9.35",
+    "react-native-svg-transformer": "1.0.0",
+    "@types/react-native": "~0.63.2",
+    "@typescript-eslint/eslint-plugin": "^4.4.1",
+    "@typescript-eslint/parser": "^4.4.1",
+    "eslint-config-airbnb-typescript": "^11.0.0",
+    "react-native-mime-types": "^2.3.0",
+    "typescript": "~4.0.0"  
   },
   "private": true
 }

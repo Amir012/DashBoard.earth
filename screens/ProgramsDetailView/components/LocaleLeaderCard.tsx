@@ -1,0 +1,76 @@
+import * as React from 'react';
+import { View, Text } from 'react-native';
+import { styles } from '../styles';
+import Typography from 'constants/Typography';
+import ProgramLeader from './ProgramLeader';
+import { analytics } from 'services/analytics';
+import { useSegment } from '../../../hooks/useSegment';
+import { LoggedInUserId } from '../../../services/state';
+import { useRecoilValue } from 'recoil';
+
+const LocaleLeaderCard = ({
+  navigation,
+  localeLeaderArray,
+  trackDetail,
+  isLeader,
+  data,
+  trackName,
+  groupName,
+}) => {
+  const { Segment } = useSegment();
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
+  const [leaderData, setLeaderData] = React.useState(null);
+
+  const navigateToProgramLeader = (item: any) => {
+    analytics.track('local leader dashboard opened', { trackName, groupName });
+    Segment.trackWithProperties('local leader dashboard opened', { trackName, groupName });
+    navigation.navigate('ProgramsLeaderDashBoard', {
+      params: trackDetail,
+      item,
+      trackName,
+      groupName,
+    });
+  };
+  React.useEffect(() => {
+    if (localeLeaderArray) {
+      localeLeaderArray[0]?.nodes?.filter((item, index) => {
+        if (item?.actor?.id === loggedInUserId) {
+          setLeaderData(item);
+        }
+      });
+    }
+  }, [localeLeaderArray]);
+
+  return (
+    <View>
+      {localeLeaderArray?.length > 0 || localeLeaderArray?.nodes?.length > 0 ? (
+        <>
+          <Text style={[styles.leaderText,{marginTop: 15}, Typography.HeadingSmall]}>
+            {isLeader ? 'Connect with your members' : 'Connect with your local leaders'}
+          </Text>
+          <Text style={[styles.leaderDes, Typography.Bodyregular]}>
+            {`${data?.track?.groupsByTrackGroupTrackIdAndGroupId?.nodes[0].description}`}
+          </Text>
+          {leaderData ? (
+            <ProgramLeader
+              isOwner={isLeader}
+              action={leaderData}
+              onPress={() => navigateToProgramLeader(leaderData)}
+            />
+          ) : (
+            <>
+              {localeLeaderArray[0]?.nodes?.map((itemData) => (
+                <ProgramLeader
+                  isOwner={isLeader}
+                  action={itemData}
+                  onPress={() => navigateToProgramLeader(itemData)}
+                />
+              ))}
+            </>
+          )}
+        </>
+      ) : null}
+    </View>
+  );
+};
+export default LocaleLeaderCard;

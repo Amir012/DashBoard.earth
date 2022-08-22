@@ -1,0 +1,32 @@
+import { UserAction } from 'modules/Actions';
+
+export type BottomTabParamList = {
+  community: undefined;
+  actions: undefined;
+  dashboard: undefined;
+};
+
+export type ActionsTabParamList = {
+  ProgramDiscoveryList: { refresh?: boolean };
+  ActionScreen: { id: string; goal: string; fromMap?: boolean };
+};
+
+export type DashboardTabParamList = {
+  MyDashboard: undefined;
+  Settings: undefined;
+  EditProfile: undefined;
+};
+
+export type CommunityParamList = {
+  Map: undefined;
+  ActionScreen: { id: string; fromMap: boolean };
+  ClapsList: { actionId: any };
+};
+
+export type CommunityTabParamList = {
+  Community: undefined;
+  MapModal: {
+    userAction: UserAction;
+    currentUserId: string;
+  };
+};

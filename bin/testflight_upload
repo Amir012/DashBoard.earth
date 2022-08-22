@@ -1,0 +1,10 @@
+#! /usr/bin/env bash
+set -e # exit entire script when command exits with non-zero status
+
+echo What to test
+echo ------------------------------------------------
+echo $@
+echo ------------------------------------------------
+
+bundle install --quiet
+bundle exec fastlane pilot upload --ipa /tmp/app.ipa --api_key_path ~/fastlane.key -d $@

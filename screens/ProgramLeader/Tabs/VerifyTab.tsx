@@ -1,0 +1,121 @@
+import React from 'react';
+import { View, TouchableOpacity, Image, Text } from 'react-native';
+import { default as ProgressImage } from 'react-native-image-progress';
+import Colors from 'constants/Colors';
+import Typography from 'constants/Typography';
+import { useRecoilState } from 'recoil';
+import { LanguageData } from 'services/state';
+import { LanguageTranslation } from 'utils/LanguageData';
+import { useNavigation } from '@react-navigation/native';
+import { ActivityIndicator } from 'react-native-paper';
+import { DisplayNameProfile } from 'utils/DisplayNameProfile';
+import { DaysDifference } from 'utils/DaysDifference';
+import { styles } from './styles';
+import { analytics } from 'services/analytics';
+import { useSegment } from '../../../hooks/useSegment';
+interface Props {
+  trackId: any;
+}
+
+const VerifyTab: React.FC<Props> = ({ userData, trackId, trackName, groupName }) => {
+  const { Segment } = useSegment();
+  const navigation = useNavigation();
+  const language = useRecoilState(LanguageData);
+  const daysAgo = LanguageTranslation('DAYS_AGO', language[0]);
+
+  const handlePress = (item) => {
+    const actionTitle = item?.action?.localeStrings?.title;
+    const userActionId = item?.id;
+    analytics.track('action verification opened', {
+      trackName,
+      groupName,
+      actionTitle,
+      userActionId,
+    });
+    Segment.trackWithProperties('action verification opened', {
+      trackName,
+      groupName,
+      actionTitle,
+      userActionId,
+    });
+    navigation.navigate('LeaderActionScreen', {
+      params: item,
+      trackId,
+      groupName,
+      trackName,
+      actionTitle,
+      userActionId,
+    });
+  };
+
+  return (
+    <View style={styles.memberMain}>
+      <View>
+        <Text style={[styles.verifyHeading, Typography.HeadingSmall]}>
+          {LanguageTranslation('ACTIONS_NEEDING_VERIFICATION', language[0])}
+        </Text>
+        <Text style={[styles.verifySubHeading, Typography.Label]}>
+          {LanguageTranslation('PLEASE_RESPOND_WITHIN_2', language[0])}
+        </Text>
+      </View>
+      {userData?.length > 0 ? (
+        <View>
+          {userData?.map((item) => {
+            return (
+              <TouchableOpacity style={styles.verifyContainer} onPress={() => handlePress(item)}>
+                <ProgressImage
+                  renderIndicator={() => <ActivityIndicator color={Colors.warmNaturalType} />}
+                  style={styles.verifyImg}
+                  borderTopLeftRadius={10}
+                  borderTopRightRadius={10}
+                  source={{ uri: item?.image ? item?.image?.url : item?.action?.photo?.url }}
+                />
+                <View style={styles.verifyRow}>
+                  {item?.user?.profilePicture?.url ? (
+                    <Image
+                      style={styles.verifyProfileImg}
+                      source={{ uri: item?.user?.profilePicture?.url }}
+                    />
+                  ) : (
+                    <View style={[styles.verifyLeaderView]}>
+                      <Text style={[styles.memberLeaderText, Typography.HeadingSmall]}>
+                        {`${DisplayNameProfile(item?.user)}`}
+                      </Text>
+                    </View>
+                  )}
+                  <View style={styles.verifyUserInfoContainer}>
+                    <Text
+                      style={[styles.verifyUserName, Typography.HeadingSmall]}
+                      numberOfLines={1}
+                    >
+                      {item?.user?.displayName}
+                    </Text>
+                    <Text
+                      style={[styles.verifyDescription, Typography.hyperLink]}
+                      numberOfLines={2}
+                    >
+                      {item?.action?.localeStrings?.title}
+                    </Text>
+                  </View>
+                </View>
+                <Text style={[styles.verifyDueDateText, Typography.Label]}>{` ${DaysDifference(
+                  item
+                )} ${daysAgo.replace('(X)', '')}  ${LanguageTranslation(
+                  'RESPONSE_DUE',
+                  language[0]
+                )} `}</Text>
+              </TouchableOpacity>
+            );
+          })}
+        </View>
+      ) : (
+        <View style={styles.verifyContainer}>
+          <Text style={[styles.verifyEmptyText, Typography.HeadingSmall]} numberOfLines={2}>
+            {'No action available for verification'}
+          </Text>
+        </View>
+      )}
+    </View>
+  );
+};
+export default VerifyTab;

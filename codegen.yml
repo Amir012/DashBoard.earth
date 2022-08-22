@@ -1,0 +1,19 @@
+overwrite: true
+schema:
+  - 'https://api.dbe.la/graphql':
+  - modules/client-schema.graphql
+
+documents:
+  - 'modules/**/*.graphql'
+  - 'modules/**/*.ts'
+  - '!*.generated.graphql'
+  - '!client-schema.graphql'
+generates:
+  modules/graphql.generated.tsx:
+    plugins:
+      - 'typescript'
+      - 'typescript-operations'
+      - 'typescript-react-apollo'
+    config:
+      withHooks: true
+      preResolveTypes: true

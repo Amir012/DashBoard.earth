@@ -1,0 +1,1 @@
+export const termsURI = 'http://www.dashboard.earth/tos';

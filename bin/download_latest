@@ -1,0 +1,4 @@
+#! /usr/bin/env bash
+set -e # exit entire script when command exits with non-zero status
+
+curl -o /tmp/app.ipa "$(expo url:ipa --non-interactive)"

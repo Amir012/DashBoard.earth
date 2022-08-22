@@ -1,0 +1,27 @@
+import moment from 'moment';
+
+export const getRecurringDay = (action,TreesData) => {
+  let actionDay = "Today";
+    const dataIs = TreesData?.userActions?.nodes?.find((value) => action?.id === value?.action?.id);
+      if (dataIs) {
+        actionDay = dateDisplaying(dataIs?.updatedAt, dataIs?.action?.recurringInterval?.days, dataIs?.action?.title);         
+      }else{
+        actionDay = dateDisplaying(action?.createdAt, action?.recurringInterval?.days, action?.title);
+      }
+  return actionDay;
+};
+
+export const dateDisplaying = (dateIs, intervalDate, title) => {
+  let display = "Today";
+  let start = moment(dateIs).format('YYYY-MM-DD');
+  let end = moment();
+  let days = end.diff(start, 'days');
+  let interval = intervalDate - days;
+  if(interval > 0){
+    display = moment().add(interval, 'days').format('MMM DD');
+  }
+  if(moment().add(interval, 'days') < moment()){
+    display = "Now";
+  }
+  return display;
+}

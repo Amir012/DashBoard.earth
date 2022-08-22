@@ -1,0 +1,52 @@
+import { gql } from '@apollo/client';
+
+export const ADD_USER_TO_PROGRAM = gql`
+  mutation addUserToProgram($trackId: UUID!, $userId: UUID!) {
+    createUserTrack(input: { userTrack: { userId: $userId, trackId: $trackId } }) {
+      userTrack {
+        id
+      }
+    }
+  }
+`;
+
+export const ADD_GROUP_MEMBERSHIP = gql`
+  mutation addGroupMembership($userId: UUID!, $groupId: UUID!) {
+    createGroupMembership(input: { groupMembership: { actorId: $userId, entityId: $groupId } }) {
+      groupMembership {
+        id
+      }
+    }
+  }
+`;
+
+export const APPROVE_LOCALE_ACTION = gql`
+  mutation createUserActionVerification($userActionId: UUID!) {
+    createUserActionVerification(
+      input: { userActionVerification: { userActionId: $userActionId, verified: true,rejected:false } }
+    ) {
+      userActionVerification {
+        id
+      }
+    }
+  }
+`;
+
+
+export const REJECT_LOCALE_ACTION = gql`
+  mutation rejectLocaleLeader($userActionId: UUID!) {
+    createUserActionVerification(
+      input: {
+        userActionVerification: {
+          userActionId: $userActionId
+          verified: false
+          rejected: true
+        }
+      }
+    ) {
+      userActionVerification {
+        id
+      }
+    }
+  }
+`;

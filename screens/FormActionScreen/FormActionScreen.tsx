@@ -1,0 +1,672 @@
+import { ScrollView, View, Text, Platform, TouchableOpacity, Dimensions } from 'react-native';
+import React, { useState, useEffect, useRef } from 'react';
+import Screen from 'components/Screen';
+import Button from 'components/Button';
+import CheckBox from 'react-native-check-box';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
+import Header from 'components/Header';
+import { useTheme, TextInput } from 'react-native-paper';
+import { Styles } from './styles';
+import Colors from '../../constants/Colors';
+import { SubmissionState } from './submissionState';
+import { useMutation, useQuery } from '@apollo/client';
+import { UserFormMutation, updateUserAnswerMutation, GET_FORM_LENGTH, updateUserFormMutation } from '../../modules/Forms';
+import { COMPLETE_USER_ACTION } from '../../modules/Actions';
+import { useRecoilValue } from 'recoil';
+import { LoggedInUserId } from '../../services/state';
+import RBSheet from 'react-native-raw-bottom-sheet';
+import BottomTermsAndCondition from '../../components/BottomTermsAndCondition';
+import { Input, Item, Icon, Content } from 'native-base';
+import Modal from 'react-native-modal';
+import { LanguageTranslation } from 'utils/LanguageData';
+import { useRecoilState } from 'recoil';
+import { LanguageData } from 'services/state';
+import Typography from 'constants/Typography';
+import { GET_PROGRAM_TRACK_ACTIONS } from 'modules/Program';
+
+interface Props {
+  questionsList: [];
+}
+
+const FormActionScreen: React.FC<Props> = ({ route }) => {
+  const language = useRecoilState(LanguageData);
+  const { userActionItemId, ownerId, questionsList, formId } = route.params;
+  const [error, setError] = useState(false);
+  const [state, setState] = useState(false);
+  const [success, setSuccess] = useState(false);
+  const [userAnswers, setuserAnswers] = useState([]);
+  const sheetRef = useRef();
+  const [textQuestion, setTextQuestions] = useState([]);
+  const [visible, setVisible] = useState(false);
+  const [userFormId, setUserFormId] = useState(null);
+  const [choiceListItems, setChoicelistItems] = useState([]);
+  const [label, setLabel] = useState('');
+  const [questionsInputValue, setquestionsInputValue] = useState('');
+  const [updateUserAnswer, { error: AnswerError }] = useMutation(updateUserAnswerMutation, {});
+  const [completeUserAction] = useMutation(COMPLETE_USER_ACTION);
+  const [completeUserFormMutation] = useMutation(updateUserFormMutation);
+  const [choiceValue, setChoiceValue] = useState([]);
+  const [checkBoxValue, setCheckBoxValue] = useState([]);
+  const [inputValue, setInputValue] = useState([]);
+  const [multipleChoiceCounter, SetmultipleChoiceCounter] = useState(0);
+  const [CheckBoxCounter, setCheckBoxCounter] = useState(0);
+  const [isCheckBox, setIsCheckBox] = useState([]);
+  const [inputError, setInputError] = useState([]);
+  const [QuestionId, setQuestionId] = useState(0);
+  const [buttonDisabled, setButtonDisabled] = useState(true);
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
+  const [TermsAndCondition, setTermsAndCondition] = useState(0);
+  const [neglectArray, setNeglectArray] = useState([]);
+
+  const [createUserForm] = useMutation(UserFormMutation, {
+    onCompleted: (response) => {
+      setuserAnswers([...response?.createUserForm?.userForm?.userAnswers.nodes]);
+    },
+  });
+
+  const {
+    error: errorValue,
+    loading,
+    data,
+  } = useQuery(GET_FORM_LENGTH, {
+    variables: { formId , userId: loggedInUserId},
+    fetchPolicy:"network-only"
+  });
+
+  const theme = useTheme();
+  const { colors } = theme;
+
+  useEffect(() => {
+    if (questionsList.length > 0) {
+      questionsList?.map((item) =>
+        item?.question?.questionType?.slug === 'agree-to-terms-and-conditions'
+          ? setTermsAndCondition(item?.question)
+          : undefined
+      );
+    }
+    const neglectData = questionsList?.filter((item) =>
+    item?.question?.questionType?.slug === 'agree-to-terms-and-conditions' ||
+    item?.question?.questionType?.slug === 'multiple-choice' ||
+    item?.question?.questionType?.slug === 'info-picture-whole-page' ||
+    item?.question?.questionType?.slug === 'terms-and-conditions-question-ui' ||
+    item?.question?.questionType?.slug === 'checkbox'
+      ? item?.question
+      : null);
+    setNeglectArray(neglectData);
+
+  }, []);
+  let count = 0;
+  let checkCount = 0;
+  useEffect(() => {
+    if (data) {
+      if (questionsList.length > 0) {
+        questionsList?.sort((a: { questionOrder: number }, b: { questionOrder: number }) => {
+          return a.questionOrder - b.questionOrder;
+        });
+      }
+      questionsList.map(({ question }) => {
+        if (question?.questionType?.slug === 'checkbox') {
+          checkBoxValue.push({
+            checked: false,
+            label: question?.label,
+          });
+          checkCount++;
+        }
+        if (question?.questionType?.slug === 'multiple-choice') {
+          count++;
+        }
+        if (
+          question?.questionType?.slug.trim() === 'text' ||
+          question?.questionType?.slug.trim() === 'email' ||
+          question?.questionType?.slug.trim() === 'phone-number' ||
+          question?.questionType?.slug.trim() === 'numeric' ||
+          question?.questionType?.slug.trim() === 'signature' ||
+          question?.questionType?.slug.trim() === 'long-text'
+        ) {
+          inputValue.push({ text: question?.values?.nodes[0]?.text, label: question?.label });
+        }
+      });
+      SetmultipleChoiceCounter(count);
+      setCheckBoxCounter(checkCount);
+      setCheckBoxValue(checkBoxValue);
+      setInputValue([...inputValue]);
+      if (data?.userForms?.totalCount > 0) {
+        setuserAnswers(data?.userForms?.nodes[0]?.userAnswers?.nodes);
+        setUserFormId(data?.userForms?.nodes[0]?.id);
+      } else {
+        if (formId) {
+          createUserForm({ variables: { formId } }).then((res)=>{
+            setUserFormId(res?.data?.createUserForm?.userForm?.id);
+          });
+        }
+      }
+      const finalData = questionsList?.filter((item) =>
+        item?.question?.questionType?.slug.trim() === 'text' ||
+        item?.question?.questionType?.slug.trim() === 'email' ||
+        item?.question?.questionType?.slug.trim() === 'phone-number' ||
+        item?.question?.questionType?.slug.trim() === 'numeric' ||
+        item?.question?.questionType?.slug.trim() === 'signature' ||
+        item?.question?.questionType?.slug.trim() === 'long-text'
+          ? item?.question
+          : null
+      );
+      setTextQuestions(finalData);
+    }
+  }, [data]);
+
+  useEffect(() => {
+      var isValid = inputError.some((val) => val != '');
+      if (
+        !isValid &&
+        inputError.length === questionsList.length - neglectArray.length &&
+        multipleChoiceCounter == 0
+      ) {
+        setButtonDisabled(false);
+      } else if (!isValid && inputError.length === questionsList.length - neglectArray.length) {
+        if (CheckBoxCounter != 0 && choiceValue.length === multipleChoiceCounter) {
+          const data = isCheckBox.filter((item) => item === true);
+          if (CheckBoxCounter === isCheckBox.length && data.length === CheckBoxCounter) {
+            setButtonDisabled(false);
+          } else {
+            setButtonDisabled(true);
+          }
+        } else if (choiceValue.length === multipleChoiceCounter) {
+          setButtonDisabled(false);
+        }
+      } else {
+        setButtonDisabled(true);
+      }
+  }, [inputError, choiceValue, checkBoxValue, isCheckBox]);
+
+  const handleQuestionsList = (questions, i) => (text) => {
+    let index = inputValue.findIndex((value) => value?.label === questions?.label);
+    if (text) {
+      if (inputValue.length > 0) {
+        inputValue.find((item) => item.label === questions?.label);
+        if (inputValue) inputValue[index].text = text;
+      }
+      setquestionsInputValue(text);
+      inputError[index] = '';
+      setInputError([...inputError]);
+    } else {
+      if (inputValue.length > 0) {
+        inputValue.find((item) => item.label === questions?.Label);
+        if (inputValue) inputValue[index].text = text;
+      }
+      setquestionsInputValue(text);
+      inputError[index] = `Please enter ${questions?.label}`;
+      setInputError([...inputError]);
+    }
+    setInputValue([...inputValue]);
+  };
+
+  const handleValue = (Label) => {
+    const data = inputValue.find((item) => item.label === Label);
+    return data?.text;
+  };
+  const handleTermsAndCondition = () => {
+    sheetRef.current.open();
+  };
+
+  const handleSubmitTerms = () => {
+    const termsCondition = questionsList.find((item) => {
+      return item?.question?.questionType?.slug === 'agree-to-terms-and-conditions';
+    });
+    const { questionValueId, questionId, id } = FilterQuestionId(
+      userAnswers,
+      termsCondition?.question?.id
+    );
+
+    updateUserAnswer({
+      variables: {
+        formId,
+        checkbox: true,
+        text: 'true',
+        userId: loggedInUserId,
+        questionValueId,
+        ownerId,
+        id,
+      },
+    });
+    completeUserAction({
+      variables: { userActionItemId },
+      refetchQueries: [GET_PROGRAM_TRACK_ACTIONS],
+    })
+      .then((res) => {
+        setSuccess(true);
+        setState(true);
+      })
+      .catch((error) => {
+        setError(true);
+      });
+      completeUserFormMutation({
+        variables: { userFormId: userFormId },
+      });
+  };
+
+  const handleSubmit = () => {
+    completeUserAction({
+      variables: { userActionItemId },
+      refetchQueries: [GET_PROGRAM_TRACK_ACTIONS],
+    })
+      .then((res) => {
+        setSuccess(true);
+        setState(true);
+      })
+      .catch((error) => {
+        setError(true);
+      });
+      completeUserFormMutation({
+        variables: { userFormId: userFormId },
+      });
+  };
+  const styles: any = Styles({ error });
+  const stateHandler = () => {
+    if (error) {
+      setError(false);
+      setState(false);
+    }
+  };
+
+  const FilterQuestionId = (answer, id) => {
+    const result = answer?.find((item) => item.questionId === id);
+    return result;
+  };
+
+  const validData = (label: any, text: any) => {
+    let check = false;
+    var mailformat = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,9})+$/;
+    var phoneNumberPattern = /^\(?(\d{3})\)?[- ]?(\d{3})[- ]?(\d{4})$/;
+    if (label === 'email' && text?.match(mailformat)) {
+      check = true;
+    } else if (label === 'phone-number' && phoneNumberPattern?.test(text)) {
+      check = true;
+    } else if (label === 'text' || label === 'signature') {
+      check = true;
+    } else if (label === 'numeric') {
+      check = true;
+    }
+    return check;
+  };
+
+  const onBlur = (answers, questions, i) => {
+    const data = inputValue.find((item) => item.label === questions?.label);
+    const { questionValueId, questionId, id } = FilterQuestionId(answers, questions?.id);
+    if (questionsInputValue || data?.text) {
+      if (
+        questions?.questionType?.slug === 'email' ||
+        questions?.questionType?.slug === 'text' ||
+        questions?.questionType?.slug === 'numeric' ||
+        questions?.questionType?.slug === 'signature' ||
+        questions?.questionType?.slug === 'phone-number'
+      ) {
+        if (validData(questions?.questionType?.slug, data?.text)) {
+          updateUserAnswer({
+            variables: {
+              formId,
+              text: data?.text ?? questionsInputValue,
+              userId: loggedInUserId,
+              questionValueId,
+              ownerId,
+              id,
+            },
+          });
+          setquestionsInputValue('');
+        } else {
+          inputError[i] = `Please enter valid ${questions?.label}`;
+          setInputError([...inputError]);
+        }
+      }
+    } else {
+      inputError[i] = `Please enter ${questions?.label}`;
+      setInputError([...inputError]);
+    }
+  };
+  const handleMultipleItems = (id, ListItems, label, order, i) => {
+    setVisible(true);
+    setQuestionId(id);
+    setChoicelistItems([...ListItems]);
+    setLabel(label);
+    choiceValue;
+  };
+  const handleItems = (text, Label, answers, questionsId) => {
+    const { questionValueId, questionId, id } = FilterQuestionId(answers, questionsId);
+
+    if (text) {
+      updateUserAnswer({
+        variables: {
+          formId,
+          text,
+          userId: loggedInUserId,
+          questionValueId,
+          ownerId,
+          id,
+        },
+      });
+      const result = choiceValue.find(({ label }, i) => {
+        if (label === Label) {
+          choiceValue[i].text = text;
+          return Label;
+        }
+      });
+      if (!result) {
+        choiceValue.push({ text, label: Label });
+      }
+      setChoiceValue([...choiceValue]);
+      setVisible(false);
+    }
+  };
+
+  const choiceValuehandling = (Label) => {
+    if (choiceValue.length > 0) {
+      const result = choiceValue.find((item) => item.label === Label);
+      return result?.text;
+    }
+  };
+
+  const CheckValuehandling = (Label) => {
+    if (checkBoxValue.length > 0) {
+      const result = checkBoxValue.find((item) => item.label === Label);
+      return result?.checked;
+    }
+  };
+
+  const handleCheckBox = (answers, questions, j) => {
+    const { questionValueId, questionId, id } = FilterQuestionId(answers, questions?.id);
+    const data: any = checkBoxValue.filter(({ checked, label }, i) => {
+      if (questions?.label === label) {
+        checkBoxValue[i].checked = !checked;
+        isCheckBox[i] = !checked;
+        setIsCheckBox(isCheckBox);
+        updateUserAnswer({
+          variables: {
+            formId,
+            checkbox: checkBoxValue[i].checked,
+            text: JSON.stringify(checkBoxValue[i].checked),
+            userId: loggedInUserId,
+            questionValueId,
+            ownerId,
+            id,
+          },
+        });
+      }
+      return label;
+    });
+
+    if (!data) {
+      updateUserAnswer({
+        variables: {
+          formId,
+          text: JSON.stringify(checkBoxValue[i].checked),
+          userId: loggedInUserId,
+          questionValueId,
+          ownerId,
+          id,
+        },
+      });
+      choiceValue.push({ text, label: Label });
+    }
+    setCheckBoxValue([...checkBoxValue]);
+  };
+
+  return (
+    <Screen style={{ backgroundColor: Colors.warmNeutralGround }}>
+      <KeyboardAwareScrollView
+        resetScrollToCoords={{ x: 0, y: 0 }}
+        contentContainerStyle={styles.keyboardSetting}
+        scrollEnabled={false}
+      >
+        <ScrollView style={styles.scrollView}>
+          <Header showBackButton titleStyle={styles.headerTitle} title={LanguageTranslation('FORM_DEFAULT_TITLE', language[0])} />
+          {state ? (
+            <>
+              {success ? (
+                <SubmissionState
+                  error={false}
+                  iconName="checkmark"
+                  buttonTitle=""
+                  stateHandler={stateHandler}
+                  title={LanguageTranslation('FORM_COMPLETION_TITLE', language[0])}
+                  description={LanguageTranslation('FORM_COMPLETION_SUBTITLE', language[0])}
+                />
+              ) : null}
+              {error ? (
+                <SubmissionState
+                  iconName="alert-circle-outline"
+                  error
+                  stateHandler={stateHandler}
+                  buttonTitle="Reload the form"
+                  title="Something went wrong."
+                  description="Please try again.."
+                />
+              ) : null}
+            </>
+          ) : (
+            <View style={{ paddingHorizontal: 20 }}>
+              <Text style={styles.subTitle}>{LanguageTranslation('FORM_DEFAULT_TITLE', language[0])}</Text>
+              {textQuestion.map((item, i) => {
+                const { questionOrder, question } = item;
+                const Error = inputError[i];
+                return (
+                  <>
+                    <TextInput
+                      onBlur={() => onBlur(userAnswers, question, i)}
+                      onSubmitEditing={() => onBlur(userAnswers, question, i)}
+                      style={[styles.input, Typography.Bodyregular]}
+                      value={handleValue(question?.label)}
+                      outlineColor={Colors.iconGray}
+                      activeOutlineColor={Colors.lightGreen}
+                      underlineColor="transparent"
+                      activeUnderlineColor="transparent"
+                      underlineColorAndroid="transparent"
+                      mode="outlined"
+                      key={i}
+                      theme={{
+                        ...theme,
+                        colors: {
+                          primary: Colors.lightGreen,
+                          text: Colors.primaryGround900,
+                          background: Colors.warmNeutralGround,
+                          placeholder: Colors.iconGray,
+                        },
+                      }}
+                      keyboardType={
+                        question?.questionType?.slug === 'phone-number' ? 'phone-pad' : 'default'
+                      }
+                      returnKeyType={Platform.OS === 'ios' ? 'next' : 'go'}
+                      error={Error}
+                      label={question?.localeStrings?.label}
+                      onChangeText={handleQuestionsList(question, i)}
+                    />
+                    <Text style={{ marginTop: 4, color: Colors.error }}>{Error || ''} </Text>
+                  </>
+                );
+              })}
+
+              {questionsList.map((item, i) => {
+                const { questionOrder, question } = item;
+                const Error = inputError[i];
+                return (
+                  <>
+                    {question?.questionType?.slug === 'checkbox' ? (
+                      <View style={styles.checked}>
+                        <CheckBox
+                          onClick={() => handleCheckBox(userAnswers, question, i)}
+                          isChecked={CheckValuehandling(question?.label)}
+                          checkBoxColor={Colors.boldGreenGround}
+                          style={styles.checkbox}
+                        />
+                        <Text
+                          style={{
+                            flex: 1,
+                            flexWrap: 'wrap',
+                            color: Colors.primaryGround900,
+                            marginTop: 20,
+                          }}
+                        >
+                          {question?.localeStrings?.questionPrompt}
+                        </Text>
+                      </View>
+                    ) : null}
+
+                    {question?.questionType?.slug === 'multiple-choice' ? (
+                      <View>
+                        <TouchableOpacity
+                          onPress={() =>
+                            handleMultipleItems(
+                              question?.id,
+                              question?.template.values?.nodes,
+                              questionOrder,
+                              i
+                            )
+                          }
+                        >
+                          <Item style={{ paddingTop: 0, margin: 0 }}>
+                            <Input
+                              editable={false}
+                              placeholder={`select ${question?.localeStrings?.label}`}
+                              onTouchStart={() =>
+                                handleMultipleItems(
+                                  question?.id,
+                                  question?.template.values?.nodes,
+                                  question?.localeStrings?.label,
+                                  questionOrder,
+                                  i
+                                )
+                              }
+                              style={{
+                                color: Colors.primaryGround900,
+                                marginTop: 10,
+                                marginBottom: 10,
+                              }}
+                              value={choiceValuehandling(question?.localeStrings?.label)}
+                            />
+                            <Icon
+                              onPress={() => {
+                                handleMultipleItems(
+                                  question?.id,
+                                  question?.template.values?.nodes,
+                                  question?.localeStrings?.label,
+                                  questionOrder,
+                                  i
+                                );
+                              }}
+                              style={styles.dropdownIcon}
+                              active
+                              type="MaterialCommunityIcons"
+                              name="menu-down"
+                            />
+                          </Item>
+                        </TouchableOpacity>
+                        <Modal
+                          onBackdropPress={() => setVisible(false)}
+                          isVisible={visible}
+                          onDismiss={() => setVisible(false)}
+                        >
+                          <View
+                            style={{
+                              borderRadius: 20,
+                              backgroundColor: Colors.boldGreenGround,
+                              height: Dimensions.get('window').height - 300,
+                              padding: 26,
+                            }}
+                          >
+                            <ScrollView>
+                              <Text
+                                style={{
+                                  fontWeight: 'bold',
+                                  color: 'white',
+                                  fontSize: 15,
+                                  alignSelf: 'center',
+                                }}
+                              >
+                                Please select {label}
+                              </Text>
+                              <View
+                                style={{
+                                  marginTop: 20,
+                                  borderColor: Colors.warmNeutralGround,
+                                  borderWidth: 0.5,
+                                }}
+                              />
+                              <Content keyboardShouldPersistTaps="handled">
+                                {choiceListItems.map(({ localeStrings }, key) => {
+                                  return (
+                                    <View>
+                                      <TouchableOpacity
+                                        style={styles.buttons}
+                                        key={key}
+                                        onPress={() =>
+                                          handleItems(
+                                            localeStrings?.text,
+                                            label,
+                                            userAnswers,
+                                            QuestionId
+                                          )
+                                        }
+                                      >
+                                        <Text style={{ color: 'white' }}>
+                                          {localeStrings?.text}
+                                        </Text>
+                                      </TouchableOpacity>
+                                      <View
+                                        style={{
+                                          borderColor: Colors.warmNeutralGround,
+                                          borderWidth: 0.5,
+                                        }}
+                                      />
+                                    </View>
+                                  );
+                                })}
+                              </Content>
+                            </ScrollView>
+                          </View>
+                        </Modal>
+                      </View>
+                    ) : null}
+                  </>
+                );
+              })}
+
+              <Button
+                disabled={buttonDisabled}
+                onPress={
+                  TermsAndCondition?.questionType?.slug === 'agree-to-terms-and-conditions'
+                    ? handleTermsAndCondition
+                    : handleSubmit
+                }
+                style={styles.buttonTitle}
+                label={
+                  TermsAndCondition?.questionType?.slug === 'agree-to-terms-and-conditions'
+                    ? `${LanguageTranslation('NEXT', language[0])}`
+                    : 'Submit' || 'undefined'
+                }
+              />
+              <RBSheet
+                ref={sheetRef}
+                height={600}
+                openDuration={400}
+                customStyles={{
+                  container: { borderRadius: 30 },
+                }}
+              >
+                <BottomTermsAndCondition
+                  onSubmit={() => {
+                    sheetRef?.current?.close();
+                    handleSubmitTerms();
+                  }}
+                  textInput={TermsAndCondition}
+                  onPressBack={() => {
+                    sheetRef?.current?.close();
+                  }}
+                />
+              </RBSheet>
+            </View>
+          )}
+        </ScrollView>
+      </KeyboardAwareScrollView>
+    </Screen>
+  );
+};
+
+export default FormActionScreen;

@@ -1,0 +1,246 @@
+import React, { useState } from 'react';
+import { ScrollView, TouchableOpacity, View, Text } from 'react-native';
+import { Content } from 'native-base';
+import { styles } from './styles';
+import BackBold from 'assets/svg/BackBold.svg';
+import { default as ProgressImage } from 'react-native-image-progress';
+import Input from 'components/Input';
+import Button from 'components/Button';
+import Screen from 'components/Screen';
+import { ActivityIndicator, TextInput } from 'react-native-paper';
+import Colors from 'constants/Colors';
+import { LanguageTranslation } from 'utils/LanguageData';
+import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
+import Modal from 'react-native-modal';
+import {
+  ImpactValue,
+  LanguageData,
+  LoggedInUserId,
+  ObjectTypeData,
+  TrackId,
+  TrackTypeData,
+} from 'services/state';
+import { useMutation, useQuery } from '@apollo/client';
+import {
+  GET_PROGRAM_DISCOVERY_TRACKS,
+  GET_PROGRAM_OBJECT_CARE_ACTIONS,
+  GET_PROGRAM_TRACK_ACTIONS,
+} from 'modules/Program';
+import {
+  ACTION_DETAILS,
+  COMPLETE_ACTION,
+  COMPLETE_USER_ACTION_FOR_COMPOST,
+  COMPLETE_USER_ACTION_FOR_COMPOST_WITHOUT_OBJECT,
+  INCOMPLETE_USER_ACTIONS,
+} from 'modules/Actions';
+import LoadingButton from 'components/LoadinButton';
+import { AntDesign } from '@expo/vector-icons';
+import { UPDATE_USER_ACTION_OBJECT } from 'modules/Objects';
+import { CURRENT_USER_DATA_AND_TREES } from 'modules/Auth';
+
+const CompostLogScreen: React.FC<Props> = ({ navigation, route }) => {
+  const setImpactValue = useSetRecoilState(ImpactValue);
+  const [visible, setVisible] = useState(false);
+  const language = useRecoilState(LanguageData);
+  const [loading, setLoading] = useState(false);
+  const { userActionId, stepData, data, impact, navigateToYou } = route?.params;
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
+  const trackTypeData = useRecoilValue(TrackTypeData);
+  const trackId = useRecoilValue(TrackId);
+  const objectTypeData = useRecoilValue(ObjectTypeData);
+  const [ObjectsData, setObjectsData] = React.useState();
+  const [object, setObject] = React.useState('');
+  const ObjectType = data?.action?.objectType?.name;
+  const [complete] = useMutation(COMPLETE_ACTION);
+  const [completeUserAction] = useMutation(COMPLETE_USER_ACTION_FOR_COMPOST, {});
+  const [completeUserActionWithoutObject] = useMutation(
+    COMPLETE_USER_ACTION_FOR_COMPOST_WITHOUT_OBJECT,
+    {}
+  );
+  const [UpdateUserAction] = useMutation(UPDATE_USER_ACTION_OBJECT, {});
+  const [compostAmount, setCompostAmount] = useState(null);
+  const { data: TreesData, loading: TreesLoading } = useQuery(GET_PROGRAM_OBJECT_CARE_ACTIONS, {
+    variables: { trackId, userId: loggedInUserId, typeId: trackTypeData?.id },
+    fetchPolicy: 'network-only',
+  });
+
+  React.useEffect(() => {
+    if (TreesData?.tracks.nodes[0]?.objects?.nodes?.length > 0 && objectTypeData?.length > 0) {
+      const ObjectData: any = [];
+      objectTypeData?.map((item) => {
+        const result = TreesData?.tracks?.nodes[0]?.objects?.nodes.filter(
+          (val) => val?.type?.name === item?.name
+        );
+        if (result.length > 0) {
+          ObjectData.push({ nodes: [...result], objectType: item?.name });
+        }
+      });
+      setObjectsData(ObjectData);
+    }
+  }, [TreesData]);
+
+  const handleNavigation = () => {
+    navigation.navigate('CompostMoreInfo', { stepData });
+  };
+
+  const handleGetStarted = async () => {
+    setImpactValue(compostAmount);
+    if (compostAmount) {
+      const SelectedUserActionItem = data?.userAction?.userActionItems?.nodes.find(
+        (item) => item?.actionItem?.id === stepData.id
+      );
+      setLoading(true);
+      if (ObjectsData) {
+        await completeUserAction({
+          variables: {
+            userActionItemId: SelectedUserActionItem?.id,
+            compostAmount,
+            objectId:
+              ObjectsData[0]?.nodes?.length === 1 ? ObjectsData[0]?.nodes[0]?.id : object?.id,
+          },
+          refetchQueries: [GET_PROGRAM_TRACK_ACTIONS],
+        });
+        await UpdateUserAction({
+          variables: {
+            userActionId,
+            objectId:
+              ObjectsData[0]?.nodes?.length === 1 ? ObjectsData[0]?.nodes[0]?.id : object?.id,
+          },
+        });
+        await complete({
+          variables: { userId: loggedInUserId, userActionId },
+          refetchQueries: [
+            GET_PROGRAM_TRACK_ACTIONS,
+            ACTION_DETAILS,
+            GET_PROGRAM_DISCOVERY_TRACKS,
+            GET_PROGRAM_OBJECT_CARE_ACTIONS,
+            INCOMPLETE_USER_ACTIONS,
+            CURRENT_USER_DATA_AND_TREES,
+          ],
+        });
+      } else {
+        await completeUserActionWithoutObject({
+          variables: {
+            userActionItemId: SelectedUserActionItem?.id,
+            compostAmount,
+          },
+          refetchQueries: [GET_PROGRAM_TRACK_ACTIONS],
+        });
+        await complete({
+          variables: { userId: loggedInUserId, userActionId },
+          refetchQueries: [
+            GET_PROGRAM_TRACK_ACTIONS,
+            ACTION_DETAILS,
+            GET_PROGRAM_DISCOVERY_TRACKS,
+            GET_PROGRAM_OBJECT_CARE_ACTIONS,
+            INCOMPLETE_USER_ACTIONS,
+            CURRENT_USER_DATA_AND_TREES,
+          ],
+        });
+      }
+      navigation.navigate('NiceJob', {
+        impact: impact,
+        navigateToYou,
+        trackId: trackId,
+      });
+      setLoading(false);
+    }
+  };
+
+  const selectObject = (item) => () => {
+    setObject(item);
+    setVisible(false);
+  };
+
+  const handleBackNavigation = () => {
+    navigation.goBack();
+  };
+  return (
+    <Screen style={{ paddingTop: 35 }}>
+      <View style={styles.compostMain}>
+        <ScrollView style={styles.compostScroll} showsVerticalScrollIndicator={false}>
+          <TouchableOpacity style={styles.compostBackButton} onPress={handleBackNavigation}>
+            <BackBold width={18} />
+          </TouchableOpacity>
+          <Text style={styles.compostTitle}>
+            {stepData?.localeStrings?.callToAction ?? `Log your compost`}
+          </Text>
+          <Text style={styles.compostDes}>
+            {stepData?.localeStrings?.richDescription ??
+              `Description text. Input the amount of material you composted this week to track the impact
+            of your composting over time.`}
+          </Text>
+          <ProgressImage
+            renderIndicator={() => <ActivityIndicator color={Colors.boldGreenGround} />}
+            resizeMode="stretch"
+            borderRadius={15}
+            style={styles.compostImg}
+            source={{ uri: stepData?.image?.url }}
+          />
+          <Input
+            label={stepData?.localeStrings?.notificationText}
+            keyboardType="decimal-pad"
+            inputStyle={styles.compostInput}
+            value={compostAmount}
+            onChangeText={setCompostAmount}
+            autoFocus
+            autoCapitalize="none"
+          />
+          {ObjectsData ? (
+            <Input
+              label={`Select ${ObjectType}`}
+              onTouchStart={ObjectsData[0]?.nodes?.length === 1 ? null : () => setVisible(true)}
+              inputStyle={styles.compostInputOne}
+              right={
+                <TextInput.Icon
+                  name={() => <AntDesign name="caretdown" color="#5F6368" size={12} />}
+                  onPress={ObjectsData[0]?.nodes?.length === 1 ? null : () => setVisible(true)}
+                />
+              }
+              value={
+                ObjectsData[0]?.nodes?.length === 1 ? ObjectsData[0]?.nodes[0]?.name : object?.name
+              }
+              placeholder={object?.name}
+              placeholderTextColor={Colors.black}
+              editable={false}
+            />
+          ) : null}
+          <Modal isVisible={visible} onDismiss={() => setVisible(false)}>
+            <View style={styles.modal}>
+              <Content keyboardShouldPersistTaps="handled">
+                {ObjectsData ? (
+                  ObjectsData[0]?.nodes.map((item) => (
+                    <>
+                      <TouchableOpacity style={styles.buttonSelection} onPress={selectObject(item)}>
+                        <Text style={styles.children}>{item?.name}</Text>
+                      </TouchableOpacity>
+                      <View style={{ borderColor: '#212121', borderWidth: 0.5 }} />
+                    </>
+                  ))
+                ) : (
+                  <ActivityIndicator color={Colors.warmNaturalType} />
+                )}
+              </Content>
+            </View>
+          </Modal>
+          <TouchableOpacity style={styles.compostMoreInfoBtn} onPress={handleNavigation}>
+            <Text style={styles.compostMoreInfo}>
+              {LanguageTranslation('more_info', language[0])}
+            </Text>
+          </TouchableOpacity>
+          {loading ? (
+            <LoadingButton containerStyle={styles.compostBtn} />
+          ) : (
+            <Button
+              disabled={!compostAmount}
+              onPress={handleGetStarted}
+              style={styles.compostBtn}
+              label={`${stepData?.localeStrings?.completedButtonText}` ?? 'SEE IMPACT'}
+            />
+          )}
+        </ScrollView>
+      </View>
+    </Screen>
+  );
+};
+export default CompostLogScreen;

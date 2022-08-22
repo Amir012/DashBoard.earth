@@ -1,0 +1,150 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import React, { useEffect, useState } from 'react';
+import { useApolloClient, useQuery } from '@apollo/client';
+import { Platform } from 'react-native';
+import { ACCESS_TOKEN } from 'services/storage';
+import * as Clipboard from 'expo-clipboard';
+import { useSetRecoilState } from 'recoil';
+import BottomTabNavigator from './tabs';
+import { BranchParamsList, LoggedInUserId } from '../services/state';
+import Branch from '../utils/Branch';
+import { VERSION_CHECK } from 'modules/Auth';
+import { analytics } from 'services/analytics';
+import {
+  GET_ACTIONS,
+  GET_ORGANISATION_ACTIONS,
+  GET_ORGANIZATION,
+  CREATE_MEMBERSHIP_MUTATION,
+} from 'modules/Actions';
+import Screen from '../components/Screen';
+import Constants from 'expo-constants';
+import CompareVersion from 'utils/VersionCheck';
+import { useMutation } from '@apollo/client';
+import { ActivityIndicator } from 'react-native-paper';
+import OnboardingWelcome from 'screens/OnboardingScreens/OnboardingGetStarted';
+import { GET_PROGRAM_TRACK_ACTIONS } from 'modules/Program';
+
+export const MainNavigation = ({ navigation }) => {
+  const client = useApolloClient();
+  const [isLoggedIn, setLoggedIn] = useState(null);
+  const [isUpdate, setUpdate] = useState(false);
+  const [loadings, setLoading] = useState(false);
+
+  const setUserId = useSetRecoilState(LoggedInUserId);
+  const setBranchParams = useSetRecoilState(BranchParamsList);
+  const [createMembership] = useMutation(CREATE_MEMBERSHIP_MUTATION, {
+    onCompleted: () => {
+      setLoading(false);
+    },
+    onError: () => {
+      setLoading(false);
+    },
+  });
+
+  const { data, error, loading } = useQuery(VERSION_CHECK, {
+    fetchPolicy: 'network-only',
+  });
+
+  useEffect(() => {
+    (async () => {
+      const token: any = await AsyncStorage.getItem(ACCESS_TOKEN);
+      const userId: any = await AsyncStorage.getItem('USER_ID');
+      const ParamsList = await Branch.getLatestReferringParams();
+      setBranchParams(ParamsList);
+      if (ParamsList?.data?.orgId || ParamsList?.orgId) {
+        setLoading(true);
+        createMembership({
+          variables: { actorId: userId, entityId: ParamsList?.data?.orgId || ParamsList?.orgId },
+          refetchQueries: [
+            GET_ORGANIZATION,
+            GET_ACTIONS,
+            GET_PROGRAM_TRACK_ACTIONS,
+            GET_ORGANISATION_ACTIONS,
+          ],
+        }).then((res) => {
+          if (res?.data?.createMembership?.membership?.entity?.displayName) {
+            analytics.people_union({
+              $org_memberships: res?.data?.createMembership?.membership?.entity?.displayName,
+            });
+          }
+        });
+      }
+      setUserId(userId);
+      setLoggedIn(token);
+    })();
+  }, [client]);
+
+  useEffect(() => {
+    (async () => {
+      let appJSONVersion = Constants?.manifest?.version;
+      let isoVersion = data?.appConstants?.nodes?.find(
+        (version) => version?.name === 'ios-version'
+      );
+      var androidVersion = data?.appConstants?.nodes?.find(
+        (version) => version?.name === 'android-version'
+      );
+      if (Platform.OS === 'ios') {
+        setUpdate(
+          CompareVersion(appJSONVersion, isoVersion?.value?.version?.replace(/[^\d.-]/g, ''))
+        );
+      } else {
+        setUpdate(
+          CompareVersion(appJSONVersion, androidVersion?.value?.version?.replace(/[^\d.-]/g, ''))
+        );
+      }
+    })();
+  }, [data, loading]);
+
+  useEffect(() => {
+    (async () => {
+      const ParamsList = await Branch.getLatestReferringParams();
+      setBranchParams(ParamsList);
+      if (!ParamsList) {
+        const branchUrl = await Clipboard.getStringAsync();
+        if (branchUrl.includes('branch.io')) {
+          const response = await fetch(
+            `https://api2.branch.io/v1/url?url=${branchUrl}&branch_key=key_live_ad7AnrH3Y90rNGVaviWH2nnbyqgLNvZH`
+          );
+          const userId: any = await AsyncStorage.getItem('USER_ID');
+          const { data } = await response.json();
+          if (data?.orgId) {
+            createMembership({
+              variables: { actorId: userId, entityId: data?.orgId },
+              refetchQueries: [GET_ORGANIZATION],
+            }).then((res) => {
+              if (res?.data?.createMembership?.membership?.entity?.displayName) {
+                analytics.people_union({
+                  $org_memberships: res?.data?.createMembership?.membership?.entity?.displayName,
+                });
+              }
+            });
+          }
+          setBranchParams(data);
+        }
+      }
+    })();
+  });
+
+  const navigteFunction = () => {
+    if (isUpdate) {
+      navigation.replace('AppUpdateScreen');
+    }
+  };
+  if (loadings) {
+    return (
+      <Screen>
+        <ActivityIndicator />
+      </Screen>
+    );
+  }
+
+  return (
+    <>
+      {isLoggedIn ? (
+        <>{isUpdate ? navigteFunction() : <BottomTabNavigator {...{ navigation }} />}</>
+      ) : (
+        <>{isUpdate ? navigteFunction() : <OnboardingWelcome {...{ navigation }} />}</>
+      )}
+    </>
+  );
+};
