@@ -67,11 +67,10 @@ const iosWriteKey = 'xPnNRGz1HPwQGfGM3RP9Rpe7RO4GEnQU';
 
 const RootNavigator = () => {
   useEffect(() => {
-    console.log('Segment',Segment)
-    // Segment.initialize({
-    //   androidWriteKey,
-    //   iosWriteKey,
-    // });
+     Segment.initialize({
+      androidWriteKey,
+      iosWriteKey,
+    });
     AppState.addEventListener('change', handleChange);
 
     return () => {
