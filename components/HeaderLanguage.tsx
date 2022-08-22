@@ -26,7 +26,7 @@ const HeaderLanguage: React.FC<Props> = ({
           <Text style={styles.titleText}>- staging DB -</Text>
         ) : null}
         <TouchableOpacity style={styles.button} onPress={onPressLangugae}>
-          {/* <Language /> */}
+          <Language />
         </TouchableOpacity>
       </View>
     </View>
