@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { ScrollView, View, ImageBackground, Image } from "react-native";
+import { ScrollView, View, ImageBackground, Image, Text } from "react-native";
 import Header from "../../components/Header";
 import HeaderLanguage from "../../components/HeaderLanguage";
 import TitleText from "../../components/TitleText";
