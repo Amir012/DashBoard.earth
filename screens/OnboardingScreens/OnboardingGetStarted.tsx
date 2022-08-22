@@ -1,30 +1,35 @@
-import React, { useEffect, useState } from 'react';
-import { ScrollView, View, ImageBackground, Image } from 'react-native';
-import Header from '../../components/Header';
-import HeaderLanguage from '../../components/HeaderLanguage';
-import TitleText from '../../components/TitleText';
-import Button from '../../components/Button';
-import Colors from '../../constants/Colors';
-import { sharedStyles } from './shared';
-import SelectLanguageModal from '../../components/SelectLanguageModal';
-import Typography from '../../constants/Typography';
-import { LanguageTranslation } from '../../utils/LanguageData';
-import { useRecoilValue, useSetRecoilState } from 'recoil';
-import { LanguageData, TrackTypeData, ObjectTypeData, LocationTypeData } from '../../services/state';
-import NetInfo from '@react-native-community/netinfo';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useLazyQuery, useQuery } from '@apollo/client';
+import React, { useEffect, useState } from "react";
+import { ScrollView, View, ImageBackground, Image } from "react-native";
+import Header from "../../components/Header";
+import HeaderLanguage from "../../components/HeaderLanguage";
+import TitleText from "../../components/TitleText";
+import Button from "../../components/Button";
+import Colors from "../../constants/Colors";
+import { sharedStyles } from "./shared";
+import SelectLanguageModal from "../../components/SelectLanguageModal";
+import Typography from "../../constants/Typography";
+import { LanguageTranslation } from "../../utils/LanguageData";
+import { useRecoilValue, useSetRecoilState } from "recoil";
+import {
+  LanguageData,
+  TrackTypeData,
+  ObjectTypeData,
+  LocationTypeData,
+} from "../../services/state";
+import NetInfo from "@react-native-community/netinfo";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useLazyQuery, useQuery } from "@apollo/client";
 import {
   GET_LANGUAGE_VARIABLES,
   GET_TRACK_TYPES,
   GET_OBJECT_TYPES,
   USER_LOCATION_TYPE,
-} from '../../modules/Actions';
-import { ActivityIndicator } from 'react-native-paper';
-import * as Localization from 'expo-localization';
+} from "../../modules/Actions";
+import { ActivityIndicator } from "react-native-paper";
+import * as Localization from "expo-localization";
 // import Localization from 'expo';
-import { analytics } from '../../services/analytics';
-import { useSegment } from '../../hooks/useSegment';
+import { analytics } from "../../services/analytics";
+import { useSegment } from "../../hooks/useSegment";
 
 interface Props {}
 
@@ -38,21 +43,33 @@ const OnboardingWelcome: React.FC<Props> = ({ navigation }) => {
   const { Segment } = useSegment();
   const [loading, setLoading] = useState(true);
 
-  const [userLanguage, { data, loading: langugaeLoading }] = useLazyQuery(GET_LANGUAGE_VARIABLES, {
-    fetchPolicy: 'network-only',
-  });
+  const [userLanguage, { data, loading: langugaeLoading }] = useLazyQuery(
+    GET_LANGUAGE_VARIABLES,
+    {
+      fetchPolicy: "network-only",
+    }
+  );
 
-  const { data: trackhTypeData, loading: trackhTypeLoading } = useQuery(GET_TRACK_TYPES, {
-    fetchPolicy: 'network-only',
-  });
+  const { data: trackhTypeData, loading: trackhTypeLoading } = useQuery(
+    GET_TRACK_TYPES,
+    {
+      fetchPolicy: "network-only",
+    }
+  );
 
-  const { data: objectTypeData, loading: objectTypeLoading } = useQuery(GET_OBJECT_TYPES, {
-    fetchPolicy: 'network-only',
-  });
+  const { data: objectTypeData, loading: objectTypeLoading } = useQuery(
+    GET_OBJECT_TYPES,
+    {
+      fetchPolicy: "network-only",
+    }
+  );
 
-  const { data: locationTypeData, loading: locationTypeLoading } = useQuery(USER_LOCATION_TYPE, {
-    fetchPolicy: 'network-only',
-  });
+  const { data: locationTypeData, loading: locationTypeLoading } = useQuery(
+    USER_LOCATION_TYPE,
+    {
+      fetchPolicy: "network-only",
+    }
+  );
 
   const callLanguageApi = (languageCode: string) => {
     userLanguage({
@@ -81,22 +98,25 @@ const OnboardingWelcome: React.FC<Props> = ({ navigation }) => {
 
   useEffect(() => {
     (async () => {
-      let selectedLanguage = await AsyncStorage.getItem('Language');
+      let selectedLanguage = await AsyncStorage.getItem("Language");
       const { locale } = await Localization.getLocalizationAsync();
       const spanish = locale.substring(0, 2);
       if (selectedLanguage) {
-        if (selectedLanguage === 'en' || selectedLanguage.toLocaleLowerCase() === 'en-us') {
-          await AsyncStorage.setItem('Language', 'en-us');
-          callLanguageApi('en-us');
+        if (
+          selectedLanguage === "en" ||
+          selectedLanguage.toLocaleLowerCase() === "en-us"
+        ) {
+          await AsyncStorage.setItem("Language", "en-us");
+          callLanguageApi("en-us");
         } else {
-          await AsyncStorage.setItem('Language', 'es-mx');
-          callLanguageApi('es-mx');
+          await AsyncStorage.setItem("Language", "es-mx");
+          callLanguageApi("es-mx");
         }
       } else {
-        if (spanish === 'es') {
-          callLanguageApi('es-mx');
+        if (spanish === "es") {
+          callLanguageApi("es-mx");
         } else {
-          callLanguageApi('en-us');
+          callLanguageApi("en-us");
         }
       }
     })();
@@ -105,14 +125,14 @@ const OnboardingWelcome: React.FC<Props> = ({ navigation }) => {
   useEffect(() => {
     if (data && !langugaeLoading) {
       setLanguageData(data);
-      setLoading(false)
+      setLoading(false);
     }
   }, [data, langugaeLoading]);
 
   useEffect(() => {
     NetInfo.fetch().then((state) => {
       if (!state.isConnected) {
-        navigation.navigate('NetworkErrorScreen');
+        navigation.navigate("NetworkErrorScreen");
       }
     });
   }, []);
@@ -125,21 +145,25 @@ const OnboardingWelcome: React.FC<Props> = ({ navigation }) => {
   };
 
   const handlePress = () => {
-    analytics.track('onboarding - start');
-    Segment.track('onboarding - start');
-    navigation.navigate('Onboarding1');
+    analytics.track("onboarding - start");
+    Segment.track("onboarding - start");
+    navigation.navigate("Onboarding1");
   };
 
   return (
     <View style={sharedStyles.getStartedContainer}>
       {loading ? (
-        <ActivityIndicator color={Colors.boldGreenGround} size="small" style={{ flex: 1 }} />
+        <ActivityIndicator
+          color={Colors.boldGreenGround}
+          size="small"
+          style={{ flex: 1 }}
+        />
       ) : (
         <>
           <View style={{ marginHorizontal: 26, marginTop: 86 }}>
             <HeaderLanguage
               right
-              title={'DASHBOARD.EARTH'}
+              title={"DASHBOARD.EARTH"}
               onPressBack={handlePressBack}
               onPressLangugae={handleLanguage}
             />
@@ -153,28 +177,31 @@ const OnboardingWelcome: React.FC<Props> = ({ navigation }) => {
             />
             <Header
               title="DASHBOARD.EARTH"
-              titleStyle={[sharedStyles.onboardingHeaderTitle, Typography.HeadingSmall]}
+              titleStyle={[
+                sharedStyles.onboardingHeaderTitle,
+                Typography.HeadingSmall,
+              ]}
             />
           </View>
           <Image
             style={sharedStyles.getStartedBackImg}
             resizeMode="cover"
-            source={require('../../assets/images/OnboardingFirst.png')}
+            source={require("../../assets/images/OnboardingFirst.png")}
           />
           <TitleText
             style={[
               sharedStyles.getStartedOnboardingText,
               sharedStyles.textMargin,
               Typography.OnboardingType,
-              { marginHorizontal: 26, textAlign: 'left' },
+              { marginHorizontal: 26, textAlign: "left" },
             ]}
           >
-            {LanguageTranslation('ONBOARDING_SCREEN_ONE', language)}
+            {LanguageTranslation("ONBOARDING_SCREEN_ONE", language)}
           </TitleText>
           <Button
             style={sharedStyles.getStartedButton}
             type="primary"
-            label={LanguageTranslation('GET_STARTED', language)}
+            label={LanguageTranslation("GET_STARTED", language)}
             onPress={() => handlePress()}
           />
         </>

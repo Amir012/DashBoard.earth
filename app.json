@@ -1,35 +1,75 @@
 {
   "expo": {
-    "name": "my-app",
-    "slug": "my-app",
-    "version": "1.0.0",
+    "name": "Dashboard.Earth",
+    "slug": "Dashboard-Earth",
+    "owner": "dashboard",
+    "version": "3.0.9",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "userInterfaceStyle": "light",
+    "scheme": "dashboard-earth",
+    "androidStatusBar": {
+      "backgroundColor": "#666666",
+      "translucent": false
+    },
+    "userInterfaceStyle": "automatic",
     "splash": {
       "image": "./assets/images/splash.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#D3E2E2"
+    },
+    "extra": {
+      "production": true,
+      "zipCodeApiKey": "HLtYzSLRcvz7Q3XoZpPwFQvUxzysFiGXJ7Bo3Gmr4jRybNomzZ8UohC81ngIG84Z",
+      "branchApiKey": "key_live_ad7AnrH3Y90rNGVaviWH2nnbyqgLNvZH"
     },
     "updates": {
+      "enabled": true,
       "fallbackToCacheTimeout": 0
     },
-    "assetBundlePatterns": [
-      "**/*"
-    ],
+    "assetBundlePatterns": ["**/*"],
     "ios": {
-      "supportsTablet": true,
+      "supportsTablet": false,
+      "bundleIdentifier": "com.dbe.dashboardearth",
+      "buildNumber": "2",
       "infoPlist": {
         "NSCameraUsageDescription": "Allow access to your camera so that you can upload a profile picture or submit photos to demonstrate positive actions you have taken in the app.",
         "NSPhotoLibraryAddUsageDescription": "Allow access to your camera so that you can upload a profile picture or submit photos to demonstrate positive actions you have taken in the app.",
         "NSPhotoLibraryUsageDescription": "Allow access to your photo library so that you can upload a profile picture or submit photos to demonstrate positive actions you have taken in the app.",
         "NSLocationWhenInUseUsageDescription": "Dashboard.Earth would like to use your location to show you actions available in your area and to validate actions you take in the app."
-      }
+      },
+      "config": {
+        "usesNonExemptEncryption": false,
+        "branch": {
+          "apiKey": "key_live_ad7AnrH3Y90rNGVaviWH2nnbyqgLNvZH"
+        }
+      },
+      "associatedDomains": ["applinks:dashboardearth.app.link"]
+    },
+    "web": {
+      "favicon": "./assets/images/favicon.png"
+    },
+    "packagerOpts": {
+      "config": "metro.config.js",
+      "sourceExts": [
+        "expo.ts",
+        "expo.tsx",
+        "expo.js",
+        "expo.jsx",
+        "ts",
+        "tsx",
+        "js",
+        "jsx",
+        "json",
+        "wasm",
+        "svg"
+      ]
     },
     "android": {
-      "adaptiveIcon": {
-        "backgroundColor": "#FFFFFF"
-      },
+      "package": "com.dbe.dashboardearth.v2",
+
+      "googleServicesFile": "./google-services.json",
+      "versionCode": 309,
+      "useNextNotificationsApi": true,
       "permissions": [
         "ACCESS_FINE_LOCATION",
         "CAMERA",
@@ -39,10 +79,23 @@
         "READ_CALENDAR",
         "WRITE_CALENDAR"
       ],
-      "package": "com.usmanzulfi1997.myapp"
-    },
-    "web": {
-      "favicon": "./assets/favicon.png"
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "data": {
+            "host": "dashboardearth.app.link"
+          },
+          "category": ["BROWSABLE", "DEFAULT"]
+        }
+      ],
+      "config": {
+        "googleMaps": {
+          "apiKey": "AIzaSyDSqH7i8R4t4ZRMK21XvyAS5e7TShO7Axc"
+        },
+        "branch": {
+          "apiKey": "key_live_ad7AnrH3Y90rNGVaviWH2nnbyqgLNvZH"
+        }
+      }
     }
   }
 }
