@@ -1,5 +1,5 @@
 import React, { useState, useCallback } from 'react';
-import { View, StyleSheet, Dimensions, TouchableOpacity } from 'react-native';
+import { View, StyleSheet, Dimensions, TouchableOpacity, ScrollView } from 'react-native';
 import Screen from 'components/Screen';
 import { Icon, Text, Thumbnail } from 'native-base';
 import TitleText from 'components/TitleText';
@@ -8,7 +8,6 @@ import Colors from 'constants/Colors';
 import { useNavigation } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useGetUserTrackActionsQuery } from 'modules/graphql.generated';
-import { ScrollView } from 'react-native-gesture-handler';
 import ActionCards from '../../ActionListScreen/ActionCard';
 import Markdown from 'react-native-markdown-renderer';
 import Header from '../../ActionScreen/components/Header';

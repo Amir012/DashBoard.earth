@@ -1,23 +1,23 @@
 import React, { useEffect } from 'react';
 import { createStackNavigator, CardStyleInterpolators } from '@react-navigation/stack';
-import ActionScreen from 'screens/ActionScreen';
+// import ActionScreen from 'screens/ActionScreen';
 import { ActionsTabParamList } from './types';
 import { useSegment } from '../../hooks/useSegment';
-import { analytics } from 'services/analytics';
-import { ProgramsDetail } from '../../screens/ProgramsDetailView';
-import FormActionScreen from '../../screens/FormActionScreen';
+import { analytics } from '../../services/analytics';
+// import { ProgramsDetail } from '../../screens/ProgramsDetailView';
+// import FormActionScreen from '../../screens/FormActionScreen';
 
-import YardTreeHome from 'screens/ActionScreen/YardTreeFlow/YardTreeHomeScreen';
+import YardTreeHome from '../../screens/ActionScreen/YardTreeFlow/YardTreeHomeScreen';
 import { useIsFocused } from '@react-navigation/native';
-import NiceJobCongrats from 'screens/MapScreen/components/WellDoneOverlay/NiceJobQuantitative';
-import NiceJobModal from 'screens/MapScreen/components/WellDoneOverlay/niceJobModal';
-import ProgramDiscoverScreen from 'screens/Program/ProgramDiscoverScreen';
-import ProgramLeaderDashboard from 'screens/ProgramLeader/ProgramLeaderDashboard';
-import LeaderActionResponse from 'screens/ProgramLeader/LeaderActionResponse';
-import CompostLogScreen from 'screens/ImpactScreens/CompostLogScreen';
-import CompostMoreInfo from 'screens/ImpactScreens/CompostMoreInfo';
-import DefaultCongratsScreen from 'screens/defaultScreen/defaultCongratsScreen';
-import GreatJobOverlay from 'screens/MapScreen/components/WellDoneOverlay/GreatJobOverlay';
+import NiceJobCongrats from '../../screens/MapScreen/components/WellDoneOverlay/NiceJobQuantitative';
+import NiceJobModal from '../../screens/MapScreen/components/WellDoneOverlay/niceJobModal';
+import ProgramDiscoverScreen from '../../screens/Program/ProgramDiscoverScreen';
+import ProgramLeaderDashboard from '../../screens/ProgramLeader/ProgramLeaderDashboard';
+import LeaderActionResponse from '../../screens/ProgramLeader/LeaderActionResponse';
+import CompostLogScreen from '../../screens/ImpactScreens/CompostLogScreen';
+import CompostMoreInfo from '../../screens/ImpactScreens/CompostMoreInfo';
+import DefaultCongratsScreen from '../../screens/defaultScreen/defaultCongratsScreen';
+import GreatJobOverlay from '../../screens/MapScreen/components/WellDoneOverlay/GreatJobOverlay';
 
 const ActionsStack = createStackNavigator<ActionsTabParamList>();
 
@@ -43,13 +43,13 @@ function ActionsNavigator({ navigation, route, ...others }) {
         {(props) => <ProgramDiscoverScreen {...props} route={route} navigation={navigation} />}
       </ActionsStack.Screen>
 
-      <ActionsStack.Screen
+      {/* <ActionsStack.Screen
         name="FormActionScreen"
         component={FormActionScreen}
         options={{
           headerShown: false,
         }}
-      />
+      /> */}
       <ActionsStack.Screen
         name="NiceJob"
         component={NiceJobCongrats}
@@ -105,21 +105,21 @@ function ActionsNavigator({ navigation, route, ...others }) {
           cardStyleInterpolator: CardStyleInterpolators.forVerticalIOS,
         })}
       />
-      <ActionsStack.Screen
+      {/* <ActionsStack.Screen
         name="ActionScreen"
         component={ActionScreen}
         options={() => ({
           headerShown: false,
         })}
-      />
-      <ActionsStack.Screen
+      /> */}
+      {/* <ActionsStack.Screen
         name="ProgramsDetail"
         component={ProgramsDetail}
         options={{
           gestureEnabled: false,
           headerShown: false,
         }}
-      />
+      /> */}
       <ActionsStack.Screen
         name="ProgramsLeaderDashBoard"
         component={ProgramLeaderDashboard}

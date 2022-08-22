@@ -1,6 +1,5 @@
 import React, { useEffect, useState, useCallback } from 'react';
-import { View, Text, TouchableOpacity, ImageBackground, Linking } from 'react-native';
-import { ScrollView } from 'react-native-gesture-handler';
+import { View, Text, TouchableOpacity, ScrollView, ImageBackground, Linking } from 'react-native';
 import { styles } from './styles';
 import { analytics } from 'services/analytics';
 import { useSegment } from 'hooks/useSegment';

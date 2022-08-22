@@ -3,7 +3,7 @@ import { Image } from 'react-native';
 import wait from 'utils/wait';
 import { RouteProp, useIsFocused } from '@react-navigation/native';
 import { ParamList } from 'navigation/tabs/types';
-import { WebView } from 'react-native-webview';
+// import { WebView } from 'react-native-webview';
 import { useLazyQuery, useMutation, useQuery } from '@apollo/client';
 import { StackNavigationProp } from '@react-navigation/stack';
 import {

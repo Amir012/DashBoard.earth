@@ -9,7 +9,6 @@ import {
   Dimensions,
   Platform,
 } from 'react-native';
-import Swiper from 'react-native-swiper';
 import { ActivityIndicator } from 'react-native-paper';
 
 import { useQuery } from '@apollo/client';

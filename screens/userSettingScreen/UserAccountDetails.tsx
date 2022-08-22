@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, Image, ImageBackground, KeyboardAvoidingView, Platform } from 'react-native';
-import { ScrollView } from 'react-native-gesture-handler';
+import { View, Text, Image, ImageBackground, ScrollView, KeyboardAvoidingView, Platform } from 'react-native';
 import { styles } from './styles';
 import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplete';
 import { useRecoilState, useRecoilValue } from 'recoil';

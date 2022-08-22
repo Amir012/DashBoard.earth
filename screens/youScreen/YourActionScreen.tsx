@@ -1,6 +1,5 @@
 import React, { useMemo } from 'react';
-import { View, Text, FlatList } from 'react-native';
-import { ScrollView } from 'react-native-gesture-handler';
+import { View, Text, FlatList, ScrollView } from 'react-native';
 import { styles } from './styles';
 import CustomBackButton from './components/CustomBackButton';
 import { useRecoilState, useRecoilValue } from 'recoil';

@@ -1,7 +1,7 @@
 import React, { useCallback, useMemo, useEffect } from 'react';
 import { TouchableOpacity, View, StyleSheet } from 'react-native';
 import { Audio } from 'expo-av';
-import Slider from '@react-native-community/slider';
+// import Slider from '@react-native-community/slider';
 import Colors from 'constants/Colors';
 import Play from 'assets/svg/play.svg';
 import Pause from 'assets/svg/pause.svg';
@@ -52,7 +52,7 @@ const AudioPlayer: React.FC<Props> = ({ track, audioStatus }) => {
 
   return (
     <View style={styles.player}>
-      <Slider
+      {/* <Slider
         style={styles.bar}
         minimumValue={0}
         maximumValue={1}
@@ -63,7 +63,7 @@ const AudioPlayer: React.FC<Props> = ({ track, audioStatus }) => {
         onTouchStart={onTouchStart}
         onTouchEnd={onTouchEnd}
         onValueChange={onSlide}
-      />
+      /> */}
       <View style={styles.controlContainer}>
         {isBuffering ? (
           <ActivityIndicator color={Colors.touchResponsiveItems} size="small" />

@@ -9,7 +9,7 @@ import CheckBox from 'react-native-check-box';
 import TitleText from 'components/TitleText';
 import { mdStyles, styles } from '../styles';
 import WhoCompleted from './WhoCompleted';
-import WebView from 'react-native-webview';
+// import WebView from 'react-native-webview';
 import AudioAction from './Audio';
 import { LanguageTranslation } from 'utils/LanguageData';
 import RegularText from 'components/RegularText';
