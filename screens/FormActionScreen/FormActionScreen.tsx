@@ -2,7 +2,7 @@ import { ScrollView, View, Text, Platform, TouchableOpacity, Dimensions } from '
 import React, { useState, useEffect, useRef } from 'react';
 import Screen from 'components/Screen';
 import Button from 'components/Button';
-import CheckBox from 'react-native-check-box';
+// import CheckBox from 'react-native-check-box';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import Header from 'components/Header';
 import { useTheme, TextInput } from 'react-native-paper';
@@ -490,12 +490,12 @@ const FormActionScreen: React.FC<Props> = ({ route }) => {
                   <>
                     {question?.questionType?.slug === 'checkbox' ? (
                       <View style={styles.checked}>
-                        <CheckBox
+                        {/* <CheckBox
                           onClick={() => handleCheckBox(userAnswers, question, i)}
                           isChecked={CheckValuehandling(question?.label)}
                           checkBoxColor={Colors.boldGreenGround}
                           style={styles.checkbox}
-                        />
+                        /> */}
                         <Text
                           style={{
                             flex: 1,

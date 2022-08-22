@@ -1,5 +1,4 @@
 import { StatusBar } from 'expo-status-bar';
-import { registerRootComponent } from 'expo';
 import { LogBox } from 'react-native';
 import { ActionSheetProvider } from '@expo/react-native-action-sheet';
 import React from 'react';
@@ -10,7 +9,7 @@ import { apiClient } from './services/api';
 import { RecoilRoot } from 'recoil';
 import useCachedResources from './hooks/useCachedResources';
 import useColorScheme from './hooks/useColorScheme';
-// import Navigation from './navigation';
+import Navigation from './navigation';
 import { useFonts, Lato_700Bold, Lato_400Regular, DelaGothicOne } from '@expo-google-fonts/lato';
 // import LogRocket from '@logrocket/react-native';
 
@@ -43,21 +42,20 @@ function App() {
 
   // LogRocket.init('vkwvfj/production-mobile-app');
 
-  return "aaaa";
-  // return (
-  //   <SafeAreaProvider>
-  //     <ActionSheetProvider>
-  //       <ApolloProvider client={apiClient}>
-  //         <RecoilRoot>
-  //           <Host>
-  //             <Navigation colorScheme={colorScheme} />
-  //           </Host>
-  //           <StatusBar />
-  //         </RecoilRoot>
-  //       </ApolloProvider>
-  //     </ActionSheetProvider>
-  //   </SafeAreaProvider>
-  // );
+  return (
+    <SafeAreaProvider>
+      <ActionSheetProvider>
+        <ApolloProvider client={apiClient}>
+          <RecoilRoot>
+            <Host>
+              <Navigation colorScheme={colorScheme} />
+            </Host>
+            <StatusBar />
+          </RecoilRoot>
+        </ApolloProvider>
+      </ActionSheetProvider>
+    </SafeAreaProvider>
+  );
 }
 
 export default App;

@@ -1,16 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import { ScrollView, View, ImageBackground, Image } from 'react-native';
-import Header from 'components/Header';
-import HeaderLanguage from 'components/HeaderLanguage';
-import TitleText from 'components/TitleText';
-import Button from 'components/Button';
-import Colors from 'constants/Colors';
+import Header from '../../components/Header';
+import HeaderLanguage from '../../components/HeaderLanguage';
+import TitleText from '../../components/TitleText';
+import Button from '../../components/Button';
+import Colors from '../../constants/Colors';
 import { sharedStyles } from './shared';
-import SelectLanguageModal from 'components/SelectLanguageModal';
-import Typography from 'constants/Typography';
-import { LanguageTranslation } from 'utils/LanguageData';
+import SelectLanguageModal from '../../components/SelectLanguageModal';
+import Typography from '../../constants/Typography';
+import { LanguageTranslation } from '../../utils/LanguageData';
 import { useRecoilValue, useSetRecoilState } from 'recoil';
-import { LanguageData, TrackTypeData, ObjectTypeData, LocationTypeData } from 'services/state';
+import { LanguageData, TrackTypeData, ObjectTypeData, LocationTypeData } from '../../services/state';
 import NetInfo from '@react-native-community/netinfo';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useLazyQuery, useQuery } from '@apollo/client';
@@ -19,12 +19,12 @@ import {
   GET_TRACK_TYPES,
   GET_OBJECT_TYPES,
   USER_LOCATION_TYPE,
-} from 'modules/Actions';
+} from '../../modules/Actions';
 import { ActivityIndicator } from 'react-native-paper';
-// import * as Localization from 'expo-localization';
-import Localization from 'expo';
-import { analytics } from 'services/analytics';
-import { useSegment } from 'hooks/useSegment';
+import * as Localization from 'expo-localization';
+// import Localization from 'expo';
+import { analytics } from '../../services/analytics';
+import { useSegment } from '../../hooks/useSegment';
 
 interface Props {}
 

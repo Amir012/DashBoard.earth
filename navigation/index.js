@@ -67,10 +67,11 @@ const iosWriteKey = 'xPnNRGz1HPwQGfGM3RP9Rpe7RO4GEnQU';
 
 const RootNavigator = () => {
   useEffect(() => {
-    Segment.initialize({
-      androidWriteKey,
-      iosWriteKey,
-    });
+    console.log('Segment',Segment)
+    // Segment.initialize({
+    //   androidWriteKey,
+    //   iosWriteKey,
+    // });
     AppState.addEventListener('change', handleChange);
 
     return () => {
@@ -469,15 +470,14 @@ const Navigation = ({ colorScheme }: { colorScheme: ColorSchemeName }) => {
     };
   }, []);
 
-  return "aaaa";
-  // return (
-  //   // <NavigationContainer
-  //   //   linking={LinkingConfiguration}
-  //   //   theme={colorScheme === 'dark' ? DarkTheme : DefaultTheme}
-  //   // >
-  //   //   <RootNavigator />
-  //   // </NavigationContainer>
-  // );
+  return (
+    <NavigationContainer
+      linking={LinkingConfiguration}
+      theme={colorScheme === 'dark' ? DarkTheme : DefaultTheme}
+    >
+      <RootNavigator />
+    </NavigationContainer>
+  );
 };
 
 export default Navigation;

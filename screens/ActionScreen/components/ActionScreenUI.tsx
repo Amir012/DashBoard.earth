@@ -5,7 +5,7 @@ import { View, TouchableOpacity, Text, Image, ScrollView, Linking } from 'react-
 import { default as ProgressImage } from 'react-native-image-progress';
 import Time from 'assets/svg/clockTransparent.svg';
 import Typography from 'constants/Typography';
-import CheckBox from 'react-native-check-box';
+// import CheckBox from 'react-native-check-box';
 import TitleText from 'components/TitleText';
 import { mdStyles, styles } from '../styles';
 import WhoCompleted from './WhoCompleted';
@@ -197,14 +197,14 @@ const ActionScreenUI = ({
           });
           return (
             <View style={styles.settingModal}>
-              <CheckBox
+              {/* <CheckBox
                 disabled={result.complete}
                 onClick={() => handleCheckBoxPress(settingModal)}
                 isChecked={
                   result === false ? completedSteps.indexOf(notification.id) > -1 : result.complete
                 }
                 checkBoxColor={Colors.boldBlue}
-              />
+              /> */}
               <Text style={{ marginLeft: 10, color: Colors.boldBlue }}>
                 {result?.actionItem?.localeStrings?.callToAction}
               </Text>
