@@ -1,6 +1,6 @@
 {
   "cli": {
-    "version": ">= 0.60.0"
+    "version": ">= 0.53.0"
   },
   "build": {
     "development": {
@@ -8,13 +8,12 @@
       "distribution": "internal"
     },
     "preview": {
+      "ios": {
+        "simulator": true
+      },
       "distribution": "internal"
     },
-    "production": {
-      // "android": {
-      //    "buildType": "apk"
-      // }
-  }
+    "production": {}
   },
   "submit": {
     "production": {}

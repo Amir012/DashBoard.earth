@@ -3,7 +3,7 @@ import { Image } from 'react-native';
 import wait from 'utils/wait';
 import { RouteProp, useIsFocused } from '@react-navigation/native';
 import { ParamList } from 'navigation/tabs/types';
-// import { WebView } from 'react-native-webview';
+import { WebView } from 'react-native-webview';
 import { useLazyQuery, useMutation, useQuery } from '@apollo/client';
 import { StackNavigationProp } from '@react-navigation/stack';
 import {
@@ -94,7 +94,8 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     fromYouTab = route?.params?.tree;
     trackName = route?.params?.trackTitle;
     objectId = getObjectList?.objectId || route?.params?.objectId;
-    objectArrayList = getObjectList?.objectArrayList || route?.params?.objectArrayList;
+    objectArrayList =
+      getObjectList?.objectArrayList || route?.params?.objectArrayList;
     Saved = route?.params?.Saved;
   }
 
@@ -132,22 +133,30 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     })();
   }, []);
 
-  const { data: TrackListData, loading: TrackListLoading } = useQuery(ALL_TRACKS_BY_ACTION, {
-    variables: { actionId: id },
-    fetchPolicy: 'network-only',
-  });
+  const { data: TrackListData, loading: TrackListLoading } = useQuery(
+    ALL_TRACKS_BY_ACTION,
+    {
+      variables: { actionId: id },
+      fetchPolicy: 'network-only',
+    }
+  );
 
   useEffect(() => {
     if (!TrackListLoading && TrackListData) {
       let array: any = [];
-      TrackListData?.action?.trackActions?.nodes?.map(({ track }) => array?.push(track?.name));
+      TrackListData?.action?.trackActions?.nodes?.map(({ track }) =>
+        array?.push(track?.name)
+      );
       setTrackNameList(array);
     }
   }, [TrackListData, TrackListLoading]);
 
-  const [actionDetailQuery, { data, loading, error }] = useLazyQuery(ACTION_DETAILS, {
-    fetchPolicy: 'network-only',
-  });
+  const [actionDetailQuery, { data, loading, error }] = useLazyQuery(
+    ACTION_DETAILS,
+    {
+      fetchPolicy: 'network-only',
+    }
+  );
 
   const { data: calendarData } = useQuery(CALENDAR_TASK, {
     variables: { actionId: id },
@@ -162,7 +171,9 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     if (!loading && data?.userAction && isMultiStepAction) {
       setUserActionList([...data?.userAction?.userActionItems?.nodes]);
       const stepsData = data?.userAction?.userActionItems?.nodes?.filter(
-        (item) => item?.actionItem?.itemOrder !== 0 && item?.actionItem?.itemOrder !== null
+        (item) =>
+          item?.actionItem?.itemOrder !== 0 &&
+          item?.actionItem?.itemOrder !== null
       );
       const buttonsDisabled = stepsData?.every((item, i) => {
         return item.complete === true;
@@ -184,7 +195,8 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
             step?.itemType?.slug?.trim() != 'update-object-avatar-image' &&
             step?.itemType?.slug?.trim() != 'action-congratulation-impact' &&
             step?.itemType?.slug?.trim() != 'notification-request' &&
-            step?.itemType?.slug?.trim() != 'action-congratulation-impact-you-screen' &&
+            step?.itemType?.slug?.trim() !=
+              'action-congratulation-impact-you-screen' &&
             step?.itemOrder !== 0 &&
             step?.itemOrder !== null
           ) {
@@ -192,7 +204,10 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
           } else if (step?.itemType?.name === 'notification request') {
             setNotificationStep(step);
           }
-          if (step?.itemType?.name === 'Video' || step?.itemType?.name === 'audio') {
+          if (
+            step?.itemType?.name === 'Video' ||
+            step?.itemType?.name === 'audio'
+          ) {
             completeMutation(step);
           }
           setStepsCount(count);
@@ -234,15 +249,19 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   }, [isFocused, data, oneStepComplete]);
 
-  const { data: questionsData, loading: questionsLoading } = useQuery(ACTION_QUESTIONS, {
-    variables: { ActionQuestions1: id },
-    fetchPolicy: 'network-only',
-  });
+  const { data: questionsData, loading: questionsLoading } = useQuery(
+    ACTION_QUESTIONS,
+    {
+      variables: { ActionQuestions1: id },
+      fetchPolicy: 'network-only',
+    }
+  );
 
   const userActionSaveId = useMemo(() => {
-    const userSavedActions = data?.userFilterActions?.userSavedActions?.nodes.filter(
-      (node: any) => node.actionId === id
-    );
+    const userSavedActions =
+      data?.userFilterActions?.userSavedActions?.nodes.filter(
+        (node: any) => node.actionId === id
+      );
     if (userSavedActions && userSavedActions[0]) {
       return userSavedActions[0].id;
     }
@@ -257,17 +276,20 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const [completeUserAction] = useMutation(COMPLETE_USER_ACTION);
 
-  const [deleteSave, { loading: deletingSave }] = useMutation(DELETE_SAVE_ACTION, {
-    variables: { id: userActionSaveId },
-  });
-  const [createUserActions] = useMutation(CREATE_USER_ACTIONS);
-
-  const { data: InCompleteuserActionsData, loading: InCompleteuserActionsLoading } = useQuery(
-    INCOMPLETE_USER_ACTIONS,
+  const [deleteSave, { loading: deletingSave }] = useMutation(
+    DELETE_SAVE_ACTION,
     {
-      variables: { actionId: id, userId: loggedInUserId },
+      variables: { id: userActionSaveId },
     }
   );
+  const [createUserActions] = useMutation(CREATE_USER_ACTIONS);
+
+  const {
+    data: InCompleteuserActionsData,
+    loading: InCompleteuserActionsLoading,
+  } = useQuery(INCOMPLETE_USER_ACTIONS, {
+    variables: { actionId: id, userId: loggedInUserId },
+  });
 
   const { data: completedUserActions } = useQuery(GET_COMPLETED_ACTION_TOTAL, {
     variables: { userId: loggedInUserId },
@@ -278,7 +300,10 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
       if (InCompleteuserActionsData?.userActions?.nodes?.length > 0) {
         setuserActionId(InCompleteuserActionsData?.userActions?.nodes[0].id);
         if (objectArrayList?.length > 0) {
-          if (objectArrayList?.length > InCompleteuserActionsData?.userActions?.nodes?.length) {
+          if (
+            objectArrayList?.length >
+            InCompleteuserActionsData?.userActions?.nodes?.length
+          ) {
             InCompleteuserActionsData?.userActions?.nodes?.map((item) => {
               objectArrayList?.map((value) => {
                 if (value !== item?.object?.id) {
@@ -301,7 +326,8 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         if (userActionStateValue && checkUserActionState) {
           if (
             objectArrayList?.length > 0 &&
-            objectArrayList?.length > InCompleteuserActionsData?.userActions?.nodes?.length
+            objectArrayList?.length >
+              InCompleteuserActionsData?.userActions?.nodes?.length
           ) {
             objectArrayList?.map((item) => {
               createUserAction(item);
@@ -334,7 +360,10 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const [completedSteps, setCompletedSteps] = useState<Array<string>>([]);
-  const completors = useMemo(() => data?.action?.userActions?.nodes.map((a) => a.user), [data]);
+  const completors = useMemo(
+    () => data?.action?.userActions?.nodes.map((a) => a.user),
+    [data]
+  );
   const steps = useMemo(() => {
     let stepData = data?.action?.actionItems?.nodes;
     if (data?.action?.actionItems?.nodes?.length > 0) {
@@ -359,13 +388,23 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const callFunction = async (multiStepData) => {
-    _askForCalendarPermissions(multiStepData, calendarData, steps, data, completeMutation);
+    _askForCalendarPermissions(
+      multiStepData,
+      calendarData,
+      steps,
+      data,
+      completeMutation
+    );
   };
 
   const callTreeMutation = async (objectId, userActionIdValue) => {
     let responseData;
     await treesCompletion({
-      variables: { objectId, userId: loggedInUserId, userActionId: userActionIdValue },
+      variables: {
+        objectId,
+        userId: loggedInUserId,
+        userActionId: userActionIdValue,
+      },
       refetchQueries: [
         GET_PROGRAM_TRACK_ACTIONS,
         ACTION_DETAILS,
@@ -381,9 +420,16 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const handlePressComplete = async () => {
-    const dataTags = route?.params?.dataTags?.find((item) => item === 'Mixpanel impact');
+    const dataTags = route?.params?.dataTags?.find(
+      (item) => item === 'Mixpanel impact'
+    );
     if (dataTags === 'Mixpanel impact') {
-      AnalyticsImpactActionComplete(trackName, actionTitle, userActionId, impactData);
+      AnalyticsImpactActionComplete(
+        trackName,
+        actionTitle,
+        userActionId,
+        impactData
+      );
     }
     setLoader(true);
     let result: any;
@@ -401,7 +447,8 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         objectArrayList?.map(async (value, index) => {
           result = await callTreeMutation(value, userActionId[index]?.id);
           if (index === objectArrayList?.length - 1) {
-            const { userAction } = result?.data?.updateUserAction || result?.data?.createUserAction;
+            const { userAction } =
+              result?.data?.updateUserAction || result?.data?.createUserAction;
             NavigationHandler(
               completeStepData,
               userAction,
@@ -429,7 +476,8 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         ],
       });
     }
-    const { userAction } = result?.data?.updateUserAction || result?.data?.createUserAction;
+    const { userAction } =
+      result?.data?.updateUserAction || result?.data?.createUserAction;
     setNewUserAction(userAction);
     NavigationHandler(
       completeStepData,
@@ -468,14 +516,21 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   }, [data]);
 
   const completeMutation = async (step) => {
-    const SelectedUserActionItem = data?.userAction?.userActionItems?.nodes.find(
-      (item) => item?.actionItem?.id === step.id
-    );
+    const SelectedUserActionItem =
+      data?.userAction?.userActionItems?.nodes.find(
+        (item) => item?.actionItem?.id === step.id
+      );
     completeUserAction({
       variables: { userActionItemId: SelectedUserActionItem?.id },
-      refetchQueries: [GET_PROGRAM_TRACK_ACTIONS, GET_PROGRAM_OBJECT_CARE_ACTIONS],
+      refetchQueries: [
+        GET_PROGRAM_TRACK_ACTIONS,
+        GET_PROGRAM_OBJECT_CARE_ACTIONS,
+      ],
     }).then((response) => {
-      setCompletedSteps([...completedSteps.filter((stepId) => stepId !== step.id), step.id]);
+      setCompletedSteps([
+        ...completedSteps.filter((stepId) => stepId !== step.id),
+        step.id,
+      ]);
     });
   };
 
@@ -567,7 +622,11 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         onPressShare={handlePressShare}
       />
       {!data || loading ? (
-        <ActivityIndicator style={{ flex: 1 }} color={Colors.boldGreenGround} size="small" />
+        <ActivityIndicator
+          style={{ flex: 1 }}
+          color={Colors.boldGreenGround}
+          size='small'
+        />
       ) : (
         <ActionScreenUI
           buttonDisabled={buttonDisabled}

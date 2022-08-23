@@ -1,15 +1,22 @@
 import Duration from 'components/Duration';
 import Colors from 'constants/Colors';
 import * as React from 'react';
-import { View, TouchableOpacity, Text, Image, ScrollView, Linking } from 'react-native';
+import {
+  View,
+  TouchableOpacity,
+  Text,
+  Image,
+  ScrollView,
+  Linking,
+} from 'react-native';
 import { default as ProgressImage } from 'react-native-image-progress';
 import Time from 'assets/svg/clockTransparent.svg';
 import Typography from 'constants/Typography';
-// import CheckBox from 'react-native-check-box';
+import CheckBox from 'react-native-check-box';
 import TitleText from 'components/TitleText';
 import { mdStyles, styles } from '../styles';
 import WhoCompleted from './WhoCompleted';
-// import WebView from 'react-native-webview';
+import WebView from 'react-native-webview';
 import AudioAction from './Audio';
 import { LanguageTranslation } from 'utils/LanguageData';
 import RegularText from 'components/RegularText';
@@ -64,7 +71,10 @@ const ActionScreenUI = ({
   }, [data]);
 
   return (
-    <ScrollView style={styles.screen} contentContainerStyle={styles.screenWrapper}>
+    <ScrollView
+      style={styles.screen}
+      contentContainerStyle={styles.screenWrapper}
+    >
       <View style={styles.titleWrapper}>
         <TitleText style={[styles.title, Typography.HeadingMedium]}>
           {data?.action?.localeStrings?.title}
@@ -91,7 +101,9 @@ const ActionScreenUI = ({
         )}
       </View>
       <ProgressImage
-        renderIndicator={() => <ActivityIndicator color={Colors.boldGreenGround} />}
+        renderIndicator={() => (
+          <ActivityIndicator color={Colors.boldGreenGround} />
+        )}
         style={styles.image}
         borderRadius={15}
         source={{ uri: data?.action?.photo?.url }}
@@ -124,15 +136,17 @@ const ActionScreenUI = ({
         {LanguageTranslation('Source', language[0])}
         <TouchableOpacity onPress={handleOwnerLink}>
           <RegularText style={[styles.link, Typography.hyperLink]}>
-            {data?.action?.owner?.organizationProfileByOrganizationId?.localeStrings?.name ??
-              undefined}
+            {data?.action?.owner?.organizationProfileByOrganizationId
+              ?.localeStrings?.name ?? undefined}
           </RegularText>
         </TouchableOpacity>
       </RegularText>
       {EnableCalender() === true ? (
         <TouchableOpacity onPress={handlePressAddToCalender}>
           <View style={styles.buttons}>
-            <Text style={styles.text}>{LanguageTranslation('CALENDAR_CTA', language[0])}</Text>
+            <Text style={styles.text}>
+              {LanguageTranslation('CALENDAR_CTA', language[0])}
+            </Text>
           </View>
         </TouchableOpacity>
       ) : null}
@@ -141,7 +155,9 @@ const ActionScreenUI = ({
           padding: 12,
         }}
       />
-      <Markdown style={mdStyles}>{data?.action?.localeStrings?.description ?? undefined}</Markdown>
+      <Markdown style={mdStyles}>
+        {data?.action?.localeStrings?.description ?? undefined}
+      </Markdown>
       <View
         style={{
           padding: 12,
@@ -156,23 +172,29 @@ const ActionScreenUI = ({
             </TitleText>
           ) : null}
           {steps?.map((step) => {
-            const result = data?.userAction?.userActionItems?.nodes.find((item) => {
-              if (item.actionItemId == step.id) {
-                return item;
+            const result = data?.userAction?.userActionItems?.nodes.find(
+              (item) => {
+                if (item.actionItemId == step.id) {
+                  return item;
+                }
               }
-            });
+            );
             return (
               <>
                 {step?.itemType?.name.trim() != 'Add To Calendar' &&
                 step?.itemType?.name?.trim() != 'Video' &&
                 step?.itemType?.name?.trim() != 'audio' &&
                 step?.itemType?.slug?.trim() != 'update-object-avatar-image' &&
-                step?.itemType?.slug?.trim() != 'action-congratulation-impact' &&
+                step?.itemType?.slug?.trim() !=
+                  'action-congratulation-impact' &&
                 step?.itemType?.slug?.trim() != 'notification-request' &&
-                step?.itemType?.slug?.trim() != 'action-congratulation-impact-you-screen' ? (
+                step?.itemType?.slug?.trim() !=
+                  'action-congratulation-impact-you-screen' ? (
                   <Step
                     key={step?.id}
-                    title={step?.localeStrings?.callToAction || 'No description'}
+                    title={
+                      step?.localeStrings?.callToAction || 'No description'
+                    }
                     timeRequired={step?.timeRequired}
                     onPressItem={() => handlePressStep(step)}
                     isActive={
@@ -190,11 +212,13 @@ const ActionScreenUI = ({
 
       {data?.action?.actionItems?.nodes.map((notification) => {
         if (notification?.itemType?.name === 'notification request') {
-          const result = data?.userAction?.userActionItems?.nodes.find((item, i) => {
-            if (item.actionItemId == notification.id) {
-              return item;
+          const result = data?.userAction?.userActionItems?.nodes.find(
+            (item, i) => {
+              if (item.actionItemId == notification.id) {
+                return item;
+              }
             }
-          });
+          );
           return (
             <View style={styles.settingModal}>
               {/* <CheckBox
@@ -230,7 +254,7 @@ const ActionScreenUI = ({
         <Button
           style={styles.button}
           labelStyle={styles.buttonLabel}
-          type="primary"
+          type='primary'
           label={data?.action?.localeStrings?.completedActionText || 'OK'}
           onPress={handlePressComplete}
           disabled={buttonEnabled(isCompletedAllRequiredSteps)}
