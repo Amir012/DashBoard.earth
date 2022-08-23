@@ -1,11 +1,11 @@
 import React, { useEffect } from 'react';
 import { createStackNavigator, CardStyleInterpolators } from '@react-navigation/stack';
-// import ActionScreen from 'screens/ActionScreen';
+import ActionScreen from 'screens/ActionScreen';
 import { ActionsTabParamList } from './types';
 import { useSegment } from '../../hooks/useSegment';
 import { analytics } from '../../services/analytics';
-// import { ProgramsDetail } from '../../screens/ProgramsDetailView';
-// import FormActionScreen from '../../screens/FormActionScreen';
+import { ProgramsDetail } from '../../screens/ProgramsDetailView';
+import FormActionScreen from '../../screens/FormActionScreen';
 
 import YardTreeHome from '../../screens/ActionScreen/YardTreeFlow/YardTreeHomeScreen';
 import { useIsFocused } from '@react-navigation/native';
@@ -43,13 +43,13 @@ function ActionsNavigator({ navigation, route, ...others }) {
         {(props) => <ProgramDiscoverScreen {...props} route={route} navigation={navigation} />}
       </ActionsStack.Screen>
 
-      {/* <ActionsStack.Screen
+      <ActionsStack.Screen
         name="FormActionScreen"
         component={FormActionScreen}
         options={{
           headerShown: false,
         }}
-      /> */}
+      />
       <ActionsStack.Screen
         name="NiceJob"
         component={NiceJobCongrats}
@@ -105,21 +105,21 @@ function ActionsNavigator({ navigation, route, ...others }) {
           cardStyleInterpolator: CardStyleInterpolators.forVerticalIOS,
         })}
       />
-      {/* <ActionsStack.Screen
+      <ActionsStack.Screen
         name="ActionScreen"
         component={ActionScreen}
         options={() => ({
           headerShown: false,
         })}
-      /> */}
-      {/* <ActionsStack.Screen
+      />
+      <ActionsStack.Screen
         name="ProgramsDetail"
         component={ProgramsDetail}
         options={{
           gestureEnabled: false,
           headerShown: false,
         }}
-      /> */}
+      />
       <ActionsStack.Screen
         name="ProgramsLeaderDashBoard"
         component={ProgramLeaderDashboard}

@@ -10,10 +10,12 @@ import { analytics } from 'services/analytics';
 import { useSegment } from 'hooks/useSegment';
 import AttentionBellIcon from 'assets/svg/AttentionBellToday.svg'
 import { styles } from './styles';
+import { useNavigation } from '@react-navigation/native';
 interface Props {}
-const ProgramActionCard: React.FC<Props> = ({ screenName, onPress, item, navigation }) => {
+const ProgramActionCard: React.FC<Props> = ({ screenName, onPress, item }) => {
   const language = useRecoilState(LanguageData);
   const {Segment} = useSegment();
+  const navigation=useNavigation();
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const setOwnerId = useSetRecoilState(OwnerID);
   const setTrackId = useSetRecoilState(TrackId);

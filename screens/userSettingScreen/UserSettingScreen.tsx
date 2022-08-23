@@ -3,7 +3,7 @@ import { View, Text, TouchableOpacity, ScrollView, ImageBackground, Linking } fr
 import { styles } from './styles';
 import { analytics } from 'services/analytics';
 import { useSegment } from 'hooks/useSegment';
-import { Restart } from 'fiction-expo-restart';
+// import { Restart } from 'fiction-expo-restart';
 import { termsURI } from 'services/links';
 import { IS_LOGGED_IN } from 'modules/Auth';
 import { useRecoilState, useRecoilValue, useResetRecoilState } from 'recoil';
@@ -67,7 +67,7 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
         $selected_language: 'en-us',
       });
       setLanguage('en-us');
-      Restart();
+      // Restart();
     })();
   };
   const handleSpenish = () => {
@@ -86,7 +86,7 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
         $selected_language: 'es-mx',
       });
       setLanguage('es-mx');
-      Restart();
+      // Restart();
     })();
   };
 

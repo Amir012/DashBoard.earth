@@ -83,15 +83,15 @@ export const MainNavigation = ({ navigation }) => {
       var androidVersion = data?.appConstants?.nodes?.find(
         (version) => version?.name === 'android-version'
       );
-      if (Platform.OS === 'ios') {
-        setUpdate(
-          CompareVersion(appJSONVersion, isoVersion?.value?.version?.replace(/[^\d.-]/g, ''))
-        );
-      } else {
-        setUpdate(
-          CompareVersion(appJSONVersion, androidVersion?.value?.version?.replace(/[^\d.-]/g, ''))
-        );
-      }
+      // if (Platform.OS === 'ios') {
+      //   setUpdate(
+      //     CompareVersion(appJSONVersion, isoVersion?.value?.version?.replace(/[^\d.-]/g, ''))
+      //   );
+      // } else {
+      //   setUpdate(
+      //     CompareVersion(appJSONVersion, androidVersion?.value?.version?.replace(/[^\d.-]/g, ''))
+      //   );
+      // }
     })();
   }, [data, loading]);
 

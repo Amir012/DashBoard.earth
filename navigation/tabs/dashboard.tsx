@@ -14,9 +14,9 @@ import Colors from 'constants/Colors';
 import YouScreen from 'screens/youScreen/YouScreen';
 import YourActionScreen from 'screens/youScreen/YourActionScreen';
 import YouSavedScreen from 'screens/youScreen/YouSavedScreen';
-// import UserSettingScreen from 'screens/userSettingScreen/UserSettingScreen';
 import ResetPasswordScreen from 'screens/userSettingScreen/ResetPasswordScreen';
 import UserAccountDetails from 'screens/userSettingScreen/UserAccountDetails';
+import UserSettingScreen from '../../screens/userSettingScreen/UserSettingScreen';
 const DashboardStack = createStackNavigator<DashboardTabParamList>();
 
 const DashboardNavigator = ({ navigation }) => {
@@ -51,13 +51,13 @@ const DashboardNavigator = ({ navigation }) => {
           headerShown: false,
         }}
       /> */}
-      {/* <DashboardStack.Screen
+      <DashboardStack.Screen
         name="UserSettingScreen"
         component={UserSettingScreen}
         options={{
           headerShown: false,
         }}
-      /> */}
+      />
       <DashboardStack.Screen
         name="ResetPasswordScreen"
         component={ResetPasswordScreen}

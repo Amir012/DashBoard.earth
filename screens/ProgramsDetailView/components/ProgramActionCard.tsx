@@ -5,7 +5,6 @@ import RegularText from 'components/RegularText';
 import Colors from 'constants/Colors';
 import { Action } from 'modules/Actions';
 import { analytics } from 'services/analytics';
-import { hyphenateSync as hyphenate } from 'hyphen/en';
 import { ActivityIndicator } from 'react-native-paper';
 import { useSegment } from '../../../hooks/useSegment';
 import Typography from 'constants/Typography';
@@ -81,7 +80,7 @@ const ProgramActionCard: React.FC<Props> = ({
   }, []);
 
   React.useEffect(() => {}, []);
-  const hyphenatedTitle = useMemo(() => hyphenate(title), [title]);
+  const hyphenatedTitle = useMemo(() => (title), [title]);
 
   const handleImage = () => {
     setImage(!imageLoad);
