@@ -15,7 +15,6 @@ import { useFonts, Lato_700Bold, Lato_400Regular, DelaGothicOne } from '@expo-go
 
 export default function App() {
   const isLoadingComplete = useCachedResources();
-  console.log(isLoadingComplete)
   const colorScheme = useColorScheme();
   let [fontsLoaded] = useFonts({
     Lato_700Bold,
