@@ -1,10 +1,16 @@
 import { StyleSheet } from 'react-native';
 import Colors from 'constants/Colors';
+import Typography from 'constants/Typography';
 
 export const sharedStyles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: Colors.boldGreenGround,
+    paddingHorizontal: 26,
+  },
+  onboaringFirstContainer: {
+    flex: 1,
+    backgroundColor: Colors.waterGreen,
     paddingHorizontal: 26,
   },
   container2: {
@@ -26,7 +32,7 @@ export const sharedStyles = StyleSheet.create({
   imgViewOne: {
     height: 312,
     width: '100%',
-    marginTop: 40,
+    marginTop: 25,
   },
   centerAlign: {
     marginTop: 42,
@@ -58,6 +64,10 @@ export const sharedStyles = StyleSheet.create({
     textAlign: 'left',
     color: Colors.warmNaturalType,
     textTransform: 'none',
+  },
+  textMarginOnboardingStated: {
+    marginTop: 40,
+    marginHorizontal: 10,
   },
   textMargin: {
     marginTop: 35,
@@ -259,5 +269,27 @@ export const sharedStyles = StyleSheet.create({
     marginHorizontal: 26,
     marginBottom: 52,
     backgroundColor: Colors.activeButtonColor,
+  },
+
+  // Onboarding First Screen
+  onboaringFirstTitle: {
+    color: Colors.primaryGround900,
+    ...Typography.HeadingSmall,
+  },
+  onboardingFirstDes: {
+    ...Typography.OnboardingType,
+    textAlign: 'left',
+    color: Colors.primaryGround900,
+    textTransform: 'none',
+  },
+  onboardingFirstBottomContent: {
+    width: '100%',
+    alignItems: 'center',
+    marginTop: 27,
+    marginBottom: 52,
+  },
+  onboardingFirstSignInBtn: {
+    marginTop: 40,
+    backgroundColor: Colors.disableButton,
   },
 });

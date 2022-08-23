@@ -8,18 +8,18 @@ import {
   TextInput,
 } from 'react-native';
 import { useMutation } from '@apollo/client';
-import Header from '../../components/Header';
-import RegularText from '../../components/RegularText';
-import Colors from '../../constants/Colors';
-import Screen from '../../components/Screen';
-import Button from '../../components/Button';
-import Input from '../../components/Input';
-import { LoginResponse, FORGOT_PASWORD } from '../../modules/Auth';
+import Header from 'components/Header';
+import RegularText from 'components/RegularText';
+import Colors from 'constants/Colors';
+import Screen from 'components/Screen';
+import Button from 'components/Button';
+import Input from 'components/Input';
+import { LoginResponse, FORGOT_PASWORD } from 'modules/Auth';
 import { isEmailValid } from './helpers';
-import { LanguageTranslation } from '../../utils/LanguageData';
+import { LanguageTranslation } from 'utils/LanguageData';
 import { useRecoilState } from 'recoil';
-import { LanguageData } from '../../services/state';
-import LoadingButton from '../../components/LoadinButton';
+import { LanguageData } from 'services/state';
+import LoadingButton from 'components/LoadinButton';
 import { styles } from './styles';
 
 const ForgotPasswordScreen: React.FC = ({ navigation }) => {

@@ -8,6 +8,7 @@ import {
   Text,
   TouchableOpacity,
   Alert,
+  Platform,
 } from 'react-native';
 import Colors from 'constants/Colors';
 import Screen from 'components/Screen';
@@ -41,13 +42,10 @@ const UpdateUserLocation: React.FC<Props> = ({ navigation, paramValues }) => {
   const setLocationForBounds = useSetRecoilState(UserSavedBounds);
   const [createUserLocation] = useMutation(CREATE_USER_LOCATION);
 
-  const { data: locationData, loading: locationLoading } = useQuery(
-    GET_USER_LOCATION,
-    {
-      variables: { userId:loggedInUserId },
-      fetchPolicy: 'no-cache',
-    }
-  );
+  const { data: locationData, loading: locationLoading } = useQuery(GET_USER_LOCATION, {
+    variables: { userId: loggedInUserId },
+    fetchPolicy: 'no-cache',
+  });
   const { data: userData } = useQuery(CURRENT_USER_DATA, {
     fetchPolicy: 'network-only',
   });
@@ -61,8 +59,8 @@ const UpdateUserLocation: React.FC<Props> = ({ navigation, paramValues }) => {
 
   useEffect(() => {
     if (!locationLoading && locationData) {
-      if(locationData?.userSettings?.nodes[0]?.bounds){
-        setLocationForBounds(locationData?.userSettings?.nodes[0]?.bounds)  
+      if (locationData?.userSettings?.nodes[0]?.bounds) {
+        setLocationForBounds(locationData?.userSettings?.nodes[0]?.bounds);
       }
     }
   }, [locationData, locationLoading]);
@@ -82,8 +80,8 @@ const UpdateUserLocation: React.FC<Props> = ({ navigation, paramValues }) => {
           name: locationTypeId?.name,
           typeId: locationTypeId?.id,
         },
-        refetchQueries:[GET_USER_LOCATION]
-      })
+        refetchQueries: [GET_USER_LOCATION],
+      });
       await UpdateUserSetting({
         variables: {
           zip: parseInt(zipCode),
@@ -112,7 +110,9 @@ const UpdateUserLocation: React.FC<Props> = ({ navigation, paramValues }) => {
   return (
     <Screen style={styles.updateLocationContainer}>
       <SafeAreaView style={styles.updateLocationContainer}>
-        <KeyboardAvoidingView style={styles.updateLocationScreen}>
+        <KeyboardAvoidingView 
+          behavior={Platform.OS === "ios" ? "padding" : "height"} 
+          style={styles.updateLocationScreen}>
           <ScrollView style={styles.updateLocationScrollView} keyboardShouldPersistTaps="handled">
             <TouchableOpacity onPress={() => navigation.goBack()}>
               <BackIcon style={styles.updateLocationBackIcon} />
@@ -233,14 +233,16 @@ const UpdateUserLocation: React.FC<Props> = ({ navigation, paramValues }) => {
                 }}
               />
             </View>
-            {loadingMutation ? <LoadingButton containerStyle={styles.updateLocationButton}/>:
-            <Button
-              style={styles.updateLocationButton}
-              type="primary"
-              label={LanguageTranslation('NEXT', language[0])}
-              onPress={() => updateUserSetting()}
-            />
-            }
+            {loadingMutation ? (
+              <LoadingButton containerStyle={styles.updateLocationButton} />
+            ) : (
+              <Button
+                style={styles.updateLocationButton}
+                type="primary"
+                label={LanguageTranslation('NEXT', language[0])}
+                onPress={() => updateUserSetting()}
+              />
+            )}
             <View />
           </ScrollView>
         </KeyboardAvoidingView>

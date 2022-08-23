@@ -2,8 +2,8 @@ import { Ionicons } from '@expo/vector-icons';
 import * as Font from 'expo-font';
 import * as SplashScreen from 'expo-splash-screen';
 import * as React from 'react';
-import { analytics } from '../services/analytics';
-import { useSegment } from './useSegment';
+import { analytics } from 'services/analytics';
+import { useSegment } from 'hooks/useSegment';
 
 export default function useCachedResources() {
   const { Segment } = useSegment();

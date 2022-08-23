@@ -6,60 +6,61 @@ import {
   createStackNavigator,
   TransitionPresets,
 } from '@react-navigation/stack';
-import { analytics } from '../services/analytics';
-import { PhotoUploadScreen } from '../screens/PhotoUploadScreen';
-import SignUpScreen from '../screens/Auth/SignUp';
-import SignInScreen from '../screens/Auth/SignIn';
-import ForgotPasswordScreen from '../screens/Auth/ForgotPassword';
-import SendEmailScreen from '../screens/Auth/sendEmail';
-import WebViewScreen from '../screens/WebViewScreen';
-import ActionScreen from '../screens/ActionScreen';
-import AppUpdateScreen from '../screens/OnboardingScreens/AppUpdateScreen';
-import GreatJobOverlay from '../screens/MapScreen/components/WellDoneOverlay/GreatJobOverlay';
-import MoreInfoActionDetail from '../screens/ActionScreen/components/MoreInfoActionDetail';
-import DetailPhotoUpload from '../screens/ActionScreen/components/DetailPhotoUpload';
-import RegisterYourTree from '../screens/ActionScreen/components/RegisterYourTree';
+import { analytics } from 'services/analytics';
+import { PhotoUploadScreen } from 'screens/PhotoUploadScreen';
+import SignUpScreen from 'screens/Auth/SignUp';
+import SignInScreen from 'screens/Auth/SignIn';
+import ForgotPasswordScreen from 'screens/Auth/ForgotPassword';
+import SendEmailScreen from 'screens/Auth/sendEmail';
+import WebViewScreen from 'screens/WebViewScreen';
+import ActionScreen from 'screens/ActionScreen';
+import AppUpdateScreen from 'screens/OnboardingScreens/AppUpdateScreen';
+import GreatJobOverlay from 'screens/MapScreen/components/WellDoneOverlay/GreatJobOverlay';
+import MoreInfoActionDetail from 'screens/ActionScreen/components/MoreInfoActionDetail';
+import DetailPhotoUpload from 'screens/ActionScreen/components/DetailPhotoUpload';
+import RegisterYourTree from 'screens/ActionScreen/components/RegisterYourTree';
 
-import { OnboardingFirstScreen, OnboardingWin } from '../screens/OnboardingScreens';
+import { OnboardingFirstScreen, OnboardingWin } from 'screens/OnboardingScreens';
 
-import { TreesTab } from '../screens/MyDashboardScreen/tabs/TreesTab';
+import { TreesTab } from 'screens/MyDashboardScreen/tabs/TreesTab';
 import * as Linking from 'expo-linking';
 import * as Segment from 'expo-analytics-segment';
 
-import Colors from '../constants/Colors';
+import Colors from 'constants/Colors';
 import BottomTabNavigator from './tabs';
 import LinkingConfiguration from './LinkingConfiguration';
 import { MainNavigation } from './MainNavigator';
 import { UpdateUserProfile } from '../screens/UpdateUserProfile';
-import ProgramScreen from '../screens/Program/ProgramScreen';
-import ProgramDetailsScreen from '../screens/Program/components/ProgramDetailsScreen';
-import ProgramCongrats from '../screens/Program/ProgramCongrats';
-import WelcomeScreen from '../screens/Auth/WelcomeScreen';
-import OnboardingGoal from '../screens/OnboardingScreens/OnboardingGoal';
-import OnboardingLetsGo from '../screens/OnboardingScreens/onboardingLetsGo';
-import OnboardingWelcome from '../screens/OnboardingScreens/OnboardingGetStarted';
-import FormDownload from '../screens/Profile/FormDownload';
-import LeaderActionScreen from '../screens/ProgramLeader/LeaderActionScreen';
-import GardenRegisterScreen from '../screens/ActionScreen/YardTreeFlow/GardenRegisterScreen';
-import CommitCareScreen from '../screens/ActionScreen/YardTreeFlow/CommitCareScreen';
-import YardCongratsScreen from '../screens/ActionScreen/YardTreeFlow/YardCongratsScreen';
-import ChooseMultiTrees from '../screens/ActionScreen/YardTreeFlow/ChooseMultiTreeScreen';
-import GreatPicksScreen from '../screens/ActionScreen/YardTreeFlow/GreatPicksScreen';
-import RegisterSuccessScreen from '../screens/ActionScreen/components/SuccessScreen';
-import YardRightTree from '../screens/ActionScreen/YardTreeFlow/YardRightTree';
-import YardAvailableTrees from '../screens/ActionScreen/YardTreeFlow/YardAvailableTress';
-import UpdateUserLocation from '../screens/PhotoUploadScreen/UpdateUserLocation';
-import ResubmitScreen from '../screens/PhotoUploadScreen/ResubmitScreen';
-import ActionLocationNeededScreen from '../screens/PhotoUploadScreen/ActionLocationNeededScreen';
-import PhotoUploadSuccessScreen from '../screens/PhotoUploadScreen/PhotoUploadSuccessScreen';
-import FormActionScreen from '../screens/FormActionScreen';
-import NiceJobCongrats from '../screens/MapScreen/components/WellDoneOverlay/NiceJobQuantitative';
-import YardTreeHomeScreen from '../screens/ActionScreen/YardTreeFlow/YardTreeHomeScreen';
-import NiceJobModal from '../screens/MapScreen/components/WellDoneOverlay/niceJobModal';
-import PhotoLocationUpdate from '../screens/PhotoUploadScreen/PhotoLocationUpdate';
-import DeleteConfirmationScreen from '../screens/Profile/AccountDeletion/ConfirmationScreen';
-import DefaultCongratsScreen from '../screens/defaultScreen/defaultCongratsScreen';
-import NetworkErrorScreen from '../screens/defaultScreen/NetworkErrorScreen';
+import ProgramScreen from 'screens/Program/ProgramScreen';
+import ProgramDetailsScreen from 'screens/Program/components/ProgramDetailsScreen';
+import ProgramCongrats from 'screens/Program/ProgramCongrats';
+import WelcomeScreen from 'screens/Auth/WelcomeScreen';
+import OnboardingGoal from 'screens/OnboardingScreens/OnboardingGoal';
+import OnboardingLetsGo from 'screens/OnboardingScreens/onboardingLetsGo';
+import OnboardingWelcome from 'screens/OnboardingScreens/OnboardingGetStarted';
+import FormDownload from 'screens/Profile/FormDownload';
+import LeaderActionScreen from 'screens/ProgramLeader/LeaderActionScreen';
+import GardenRegisterScreen from 'screens/ActionScreen/YardTreeFlow/GardenRegisterScreen';
+import CommitCareScreen from 'screens/ActionScreen/YardTreeFlow/CommitCareScreen';
+import YardCongratsScreen from 'screens/ActionScreen/YardTreeFlow/YardCongratsScreen';
+import ChooseMultiTrees from 'screens/ActionScreen/YardTreeFlow/ChooseMultiTreeScreen';
+import GreatPicksScreen from 'screens/ActionScreen/YardTreeFlow/GreatPicksScreen';
+import RegisterSuccessScreen from 'screens/ActionScreen/components/SuccessScreen';
+import YardRightTree from 'screens/ActionScreen/YardTreeFlow/YardRightTree';
+import YardAvailableTrees from 'screens/ActionScreen/YardTreeFlow/YardAvailableTress';
+import UpdateUserLocation from 'screens/PhotoUploadScreen/UpdateUserLocation';
+import ResubmitScreen from 'screens/PhotoUploadScreen/ResubmitScreen';
+import ActionLocationNeededScreen from 'screens/PhotoUploadScreen/ActionLocationNeededScreen';
+import PhotoUploadSuccessScreen from 'screens/PhotoUploadScreen/PhotoUploadSuccessScreen';
+import FormActionScreen from 'screens/FormActionScreen';
+import NiceJobCongrats from 'screens/MapScreen/components/WellDoneOverlay/NiceJobQuantitative';
+import YardTreeHomeScreen from 'screens/ActionScreen/YardTreeFlow/YardTreeHomeScreen';
+import NiceJobModal from 'screens/MapScreen/components/WellDoneOverlay/niceJobModal';
+import PhotoLocationUpdate from 'screens/PhotoUploadScreen/PhotoLocationUpdate';
+import DeleteConfirmationScreen from 'screens/Profile/AccountDeletion/ConfirmationScreen';
+import DefaultCongratsScreen from 'screens/defaultScreen/defaultCongratsScreen';
+import NetworkErrorScreen from 'screens/defaultScreen/NetworkErrorScreen';
+import CompostLogScreen from 'screens/ImpactScreens/CompostLogScreen';
 
 const Stack = createStackNavigator();
 const androidWriteKey = 'EakT1zQn6Oz2PfaWa04q6ag2qhIy0sAx';
@@ -67,7 +68,7 @@ const iosWriteKey = 'xPnNRGz1HPwQGfGM3RP9Rpe7RO4GEnQU';
 
 const RootNavigator = () => {
   useEffect(() => {
-     Segment.initialize({
+    Segment.initialize({
       androidWriteKey,
       iosWriteKey,
     });
@@ -304,6 +305,13 @@ const RootNavigator = () => {
       <Stack.Screen
         name="TreeActionScreen"
         component={ActionScreen}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="CompostLogScreen"
+        component={CompostLogScreen}
         options={{
           headerShown: false,
         }}

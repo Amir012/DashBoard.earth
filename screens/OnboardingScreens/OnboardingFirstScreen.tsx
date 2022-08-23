@@ -51,9 +51,9 @@ const OnboardingFirstScreen: React.FC<Props> = ({ navigation }) => {
   };
 
   return (
-    <View style={[sharedStyles.container, { paddingTop: 33 }]}>
+    <View style={[sharedStyles.onboaringFirstContainer, { paddingTop: 33 }]}>
       <ScrollView showsVerticalScrollIndicator={false}>
-        <View style={{ marginHorizontal: 10 }}>
+        <View style={{ marginHorizontal: 10, marginTop: 19 }}>
           <HeaderLanguage
             right
             title={'DASHBOARD.EARTH'}
@@ -69,10 +69,7 @@ const OnboardingFirstScreen: React.FC<Props> = ({ navigation }) => {
             }}
           />
         </View>
-        <Header
-          title="DASHBOARD EARTH"
-          titleStyle={[sharedStyles.onboardingFirstScreen, Typography.OnboardingBranding]}
-        />
+        <Header title="DASHBOARD EARTH" titleStyle={sharedStyles.onboaringFirstTitle} />
         <Image
           style={sharedStyles.imgViewOne}
           resizeMode="stretch"
@@ -80,16 +77,11 @@ const OnboardingFirstScreen: React.FC<Props> = ({ navigation }) => {
         />
         <View style={sharedStyles.content}>
           <TitleText
-            style={[
-              sharedStyles.onboardingText,
-              sharedStyles.textMargin,
-              Typography.OnboardingType,
-              { textAlign: 'left' },
-            ]}
+            style={[sharedStyles.onboardingFirstDes, sharedStyles.textMarginOnboardingStated]}
           >
             {LanguageTranslation('ONBOARDING_SCREEN_TWO', language)}
           </TitleText>
-          <View style={sharedStyles.bottomContent}>
+          <View style={sharedStyles.onboardingFirstBottomContent}>
             <Button
               type="primary"
               label={LanguageTranslation('SIGN_UP', language)}
@@ -97,12 +89,12 @@ const OnboardingFirstScreen: React.FC<Props> = ({ navigation }) => {
               labelStyle={[sharedStyles.btnLabel, Typography.ButtonCopy]}
               onPress={handleGetStarted}
             />
-            <RegularText
+            <Button
+              label={LanguageTranslation('SIGN_IN', language)}
+              style={sharedStyles.onboardingFirstSignInBtn}
+              labelStyle={[sharedStyles.btnLabel, Typography.ButtonCopy]}
               onPress={handleSignIn}
-              style={[sharedStyles.signInText, Typography.hyperLink]}
-            >
-              {LanguageTranslation('SIGN_IN', language)}
-            </RegularText>
+            />
           </View>
         </View>
       </ScrollView>

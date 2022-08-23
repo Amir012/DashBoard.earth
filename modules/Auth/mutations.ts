@@ -23,6 +23,18 @@ export const CREATE_USER_PHONE_NUMBER = gql`
   }
 `;
 
+export const UPDATE_USER_PHONE_NUMNER = gql`
+  mutation UpdateUserPhoneNumber($phoneNumber: String!, $userSettingId: UUID!) {
+    updatePhoneNumber(input: { id: $userSettingId, patch: { cc: "001", number: $phoneNumber } }) {
+      phoneNumber {
+        number
+        id
+        ownerId
+      }
+    }
+  }
+`;
+
 export const UPDATE_USER_PROFILE_DATA = gql`
   mutation UserSettings(
     $userSettingId: UUID!
@@ -74,9 +86,24 @@ export const LOGIN = gql`
   }
 `;
 
+export const UPDATE_USER = gql`
+  mutation UpdateUser($displayName: String!, $userId: UUID!) {
+    updateUser(input: { patch: { displayName: $displayName }, id: $userId }) {
+      clientMutationId
+    }
+  }
+`;
+
 export const CREATE_USER_SETTINGS_AND_PROFILE = gql`
-  mutation CreateUserSettings($userId: UUID!, $displayName: String!) {
-    createUserSetting(input: { userSetting: { userId: $userId } }) {
+  mutation CreateUserSettings(
+    $userId: UUID!
+    $displayName: String!
+    $firstName: String!
+    $lastName: String!
+  ) {
+    createUserSetting(
+      input: { userSetting: { firstName: $firstName, lastName: $lastName, userId: $userId } }
+    ) {
       clientMutationId
       userSetting {
         id

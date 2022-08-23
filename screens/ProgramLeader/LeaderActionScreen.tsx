@@ -8,7 +8,6 @@ import { LanguageTranslation } from 'utils/LanguageData';
 import { useRecoilState } from 'recoil';
 import { LanguageData } from 'services/state';
 import { ActivityIndicator } from 'react-native-paper';
-import { GET_USER_ACTION_ID } from 'modules/Actions';
 import { useMutation, useQuery } from '@apollo/client';
 import {
   APPROVE_LOCALE_ACTION,
@@ -21,21 +20,53 @@ import {
 import { styles } from './styles';
 import { DaysDifference } from 'utils/DaysDifference';
 import { DisplayNameProfile } from 'utils/DisplayNameProfile';
+import { analytics } from 'services/analytics';
+import { CURRENT_USER_DATA } from 'modules/Auth';
+import { useSegment } from 'hooks/useSegment';
 
 const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const data = route.params.params;
-  const trackId = route.params.trackId;
-  const groupName = route?.params?.groupName;
   const trackName = route?.params?.trackName;
+  const groupName = route?.params?.groupName;
+  const actionTitle = route?.params?.actionTitle;
+  const userActionId = route?.params?.params?.userActionId;
+  const userName = route?.params?.params?.user?.displayName;
   const language = useRecoilState(LanguageData);
   const daysAgo = LanguageTranslation('DAYS_AGO', language[0]);
+  const { Segment } = useSegment();
 
   const [approveLocaleAction] = useMutation(APPROVE_LOCALE_ACTION);
   const [rejectLocaleAction] = useMutation(REJECT_LOCALE_ACTION);
+  const { data: userData } = useQuery(CURRENT_USER_DATA);
 
-  const handleNavigation = (status: string) => {
+  const handleAnalytics = (verificationStatus, response) => {
+    const userActionVerificationId =
+      response?.data?.createUserActionVerification?.userActionVerification?.id;
+    analytics.track('action verification', {
+      trackName,
+      groupName,
+      actionTitle,
+      userActionId,
+      verificationStatus: verificationStatus,
+      userName,
+      verifierUserName: userData?.getCurrentUser?.displayName,
+      userActionVerificationId,
+    });
+    Segment.trackWithProperties('action verification', {
+      trackName,
+      groupName,
+      actionTitle,
+      userActionId,
+      verificationStatus: verificationStatus,
+      userName,
+      verifierUserName: userData?.getCurrentUser?.displayName,
+      userActionVerificationId,
+    });
+  };
+
+  const handleNavigation = async (status: string) => {
     if (status === 'Success') {
-      approveLocaleAction({
+      await approveLocaleAction({
         variables: { userActionId: data?.userActionId },
         refetchQueries: [
           GET_PROGRAM_TRACK_ACTIONS,
@@ -45,14 +76,14 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
         ],
       })
         .then((response) => {
-          console.log('Approve Response : ', response);
+          handleAnalytics('Approve', response);
           navigation.navigate('LeaderActionResponse', { params: status });
         })
         .catch((error) => {
           console.log('Approve Error : ', error);
         });
     } else {
-      rejectLocaleAction({
+      await rejectLocaleAction({
         variables: { userActionId: data?.userActionId },
         refetchQueries: [
           GET_PROGRAM_TRACK_ACTIONS,
@@ -62,7 +93,7 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
         ],
       })
         .then((response) => {
-          console.log('Reject Response : ', response);
+          handleAnalytics('Reject', response);
           navigation.navigate('LeaderActionResponse', { params: status });
         })
         .catch((error) => {

@@ -144,7 +144,7 @@ const ActionLocationNeededScreen: React.FC<Props> = ({ navigation, route }) => {
   const handleGetStarted = async () => {
     setLoading(true);
     let treeIdIs: any = null;
-    if(userLiesData?.actionItems?.nodes?.length > 0 || userLiesHomeData?.actionItems?.nodes?.length > 0){
+    if(userLiesData?.actionItems?.nodes?.length > 0 || userLiesHomeData?.userSettings?.nodes?.length > 0){
       if (!trackId) {
         handlePress(treeIdIs);
       } else {
@@ -218,7 +218,7 @@ const ActionLocationNeededScreen: React.FC<Props> = ({ navigation, route }) => {
         await AsyncStorage.removeItem('TREE_ID');
       });
     }
-    if(userLiesData?.actionItems?.nodes?.length > 0){
+    if(userLiesData?.actionItems?.nodes?.length > 0 || userLiesHomeData?.userSettings?.nodes?.length > 0){
       await completeUserActionForNumeric({
         variables: {
           userActionItemId: SelectedUserActionItem?.id,

@@ -5,6 +5,7 @@ import RegularText from 'components/RegularText';
 import Colors from 'constants/Colors';
 import { Action } from 'modules/Actions';
 import { analytics } from 'services/analytics';
+// import { hyphenateSync as hyphenate } from 'hyphen/en';
 import { ActivityIndicator } from 'react-native-paper';
 import { useSegment } from '../../../hooks/useSegment';
 import Typography from 'constants/Typography';
@@ -20,7 +21,7 @@ interface Props {
   action: Action;
   onPress(action: Action): void;
   disabled: boolean;
-  trackName: any,
+  trackName: any;
   goals: object;
   trackActions: any;
   BackgroundColor: any;
@@ -41,7 +42,14 @@ const ProgramActionCard: React.FC<Props> = ({
 }) => {
   const language = useRecoilState(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
-  let { photo, title, userActions, discoveryDescription, callToAction, allUserActions } = action;
+  let {
+    photo,
+    title,
+    userActions,
+    discoveryDescription,
+    callToAction,
+    allUserActions,
+  } = action;
   title = action?.localeStrings?.title;
   callToAction = action?.localeStrings?.callToAction;
   discoveryDescription = action?.localeStrings?.discoveryDescription;
@@ -80,7 +88,7 @@ const ProgramActionCard: React.FC<Props> = ({
   }, []);
 
   React.useEffect(() => {}, []);
-  const hyphenatedTitle = useMemo(() => (title), [title]);
+  const hyphenatedTitle = useMemo(() => title, [title]);
 
   const handleImage = () => {
     setImage(!imageLoad);
@@ -104,7 +112,11 @@ const ProgramActionCard: React.FC<Props> = ({
       <View
         style={[
           styles.programActionSubContainer,
-          { backgroundColor: BackgroundColor ? BackgroundColor : Colors.boldBlue },
+          {
+            backgroundColor: BackgroundColor
+              ? BackgroundColor
+              : Colors.boldBlue,
+          },
         ]}
       >
         <View style={{ width: '100%' }}>
@@ -115,7 +127,10 @@ const ProgramActionCard: React.FC<Props> = ({
                 { position: 'absolute', justifyContent: 'center' },
               ]}
             >
-              <ActivityIndicator color={Colors.warmNeutralGround} size="small" />
+              <ActivityIndicator
+                color={Colors.warmNeutralGround}
+                size='small'
+              />
             </View>
             <Image
               style={styles.programActionImage}
@@ -131,7 +146,8 @@ const ProgramActionCard: React.FC<Props> = ({
                 totalCount={allUserActions?.totalCount ?? 'undefined'}
               />
               {action?.timeRequired === null ||
-              (action?.timeRequired?.hours === 0 && action?.timeRequired?.minutes === 0) ? null : (
+              (action?.timeRequired?.hours === 0 &&
+                action?.timeRequired?.minutes === 0) ? null : (
                 <Duration
                   icon={<Time />}
                   textStyle={{
@@ -154,7 +170,10 @@ const ProgramActionCard: React.FC<Props> = ({
             </TitleText>
             {discoveryDescription !== null ? (
               <RegularText
-                style={[styles.programActionDescription, Typography.Bodyregular]}
+                style={[
+                  styles.programActionDescription,
+                  Typography.Bodyregular,
+                ]}
                 numberOfLines={3}
               >
                 {discoveryDescription}
@@ -163,9 +182,12 @@ const ProgramActionCard: React.FC<Props> = ({
           </View>
         </View>
       </View>
-      {userActions?.nodes[0]?.complete || userActions?.nodes[0]?.actionStarted ? (
+      {userActions?.nodes[0]?.complete ||
+      userActions?.nodes[0]?.actionStarted ? (
         <View style={{ height: 47, justifyContent: 'center' }}>
-          <RegularText style={[styles.programActionButtonText, Typography.Label]}>
+          <RegularText
+            style={[styles.programActionButtonText, Typography.Label]}
+          >
             {userActions?.nodes[0]?.complete
               ? `${LanguageTranslation('COMPLETED', language[0])}`
               : `${LanguageTranslation('RETURN_AND_FINISH', language[0])}`}

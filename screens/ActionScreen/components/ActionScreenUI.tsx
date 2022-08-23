@@ -12,7 +12,7 @@ import {
 import { default as ProgressImage } from 'react-native-image-progress';
 import Time from 'assets/svg/clockTransparent.svg';
 import Typography from 'constants/Typography';
-import CheckBox from 'react-native-check-box';
+// import CheckBox from 'react-native-check-box';
 import TitleText from 'components/TitleText';
 import { mdStyles, styles } from '../styles';
 import WhoCompleted from './WhoCompleted';

@@ -1,5 +1,12 @@
 import React, { useEffect, useState, useCallback } from 'react';
-import { View, Text, TouchableOpacity, ScrollView, ImageBackground, Linking } from 'react-native';
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  ImageBackground,
+  Linking,
+} from 'react-native';
+import { ScrollView } from 'react-native-gesture-handler';
 import { styles } from './styles';
 import { analytics } from 'services/analytics';
 import { useSegment } from 'hooks/useSegment';
@@ -16,8 +23,7 @@ import EnglishFlag from 'assets/svg/english.svg';
 import SpenishFlag from 'assets/svg/spenish.svg';
 import { ACCESS_TOKEN } from 'services/storage';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-// import * as Localization from 'expo-localization';
-import Localization from 'expo';
+import * as Localization from 'expo-localization';
 import Colors from 'constants/Colors';
 import Button from 'components/Button';
 import RegularText from 'components/RegularText';
@@ -60,8 +66,8 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
       analytics.people_set({
         $selected_language: 'en-us',
       });
-      Segment.identifyWithTraits(loggedInUserId,{
-        $selected_language: 'en-us'
+      Segment.identifyWithTraits(loggedInUserId, {
+        $selected_language: 'en-us',
       });
       Segment.trackWithProperties('selected language', {
         $selected_language: 'en-us',
@@ -79,8 +85,8 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
       analytics.people_set({
         $selected_language: 'es-mx',
       });
-      Segment.identifyWithTraits(loggedInUserId,{
-        $selected_language: 'es-mx'
+      Segment.identifyWithTraits(loggedInUserId, {
+        $selected_language: 'es-mx',
       });
       Segment.trackWithProperties('selected language', {
         $selected_language: 'es-mx',
@@ -155,13 +161,16 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
           style={styles.userSettingBackImg}
           source={require('../../assets/images/YouBackground.png')}
         >
-          {/* <View style={{ marginTop: 40 }}>
+          <View style={{ marginTop: 40 }}>
             <SettingButton
               title={LanguageTranslation('ACCOUNT_DETAILS', languages[0])}
               onPress={handleUserDetail}
-              description={LanguageTranslation('ACCOUNT_DETAILS_SUBTITLE', languages[0])}
+              description={LanguageTranslation(
+                'ACCOUNT_DETAILS_SUBTITLE',
+                languages[0]
+              )}
             />
-          </View> */}
+          </View>
           <View style={styles.languageBtnView}>
             <Text style={styles.languageBtnTitle}>
               {LanguageTranslation('LANGUAGE_PREFERENCES', languages[0])}
@@ -171,7 +180,10 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
                 style={[
                   styles.flexDirection,
                   {
-                    backgroundColor: language != 'en-us' ? Colors.waterGreen : Colors.lightGreen,
+                    backgroundColor:
+                      language != 'en-us'
+                        ? Colors.waterGreen
+                        : Colors.lightGreen,
                   },
                 ]}
                 onPress={() => handleEnglish()}
@@ -190,7 +202,10 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
                 style={[
                   styles.flexDirectionOne,
                   {
-                    backgroundColor: language === 'en-us' ? Colors.waterGreen : Colors.lightGreen,
+                    backgroundColor:
+                      language === 'en-us'
+                        ? Colors.waterGreen
+                        : Colors.lightGreen,
                   },
                 ]}
                 onPress={() => handleSpenish()}
@@ -201,7 +216,9 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
                   </View>
                   <Text style={[styles.languageTitle]}>español</Text>
                 </View>
-                <View style={{ marginRight: 10 }}>{language != 'en-us' && <CircleLanguage />}</View>
+                <View style={{ marginRight: 10 }}>
+                  {language != 'en-us' && <CircleLanguage />}
+                </View>
               </TouchableOpacity>
             </View>
           </View>
@@ -211,18 +228,27 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
                 {LanguageTranslation('NOTIFICATION_PREFERENCES', languages[0])}
               </Text>
               <View style={styles.popUpModal}>
-                <Text style={styles.popupTitle} numberOfLines={3}>
-                  {LanguageTranslation('NOTIFICATION_SETTING_PROMPT_TEXT', languages[0])}
+                <Text style={styles.popupTitle} numberOfLines={5}>
+                  {
+                    'Update your preferences in your phone settings by tapping below. In your phone  settings, go to >notifications>notification style>Dashboard.earth>toggle on Allow notifications.'
+                  }
+                  {/* {LanguageTranslation('NOTIFICATION_SETTING_PROMPT_TEXT', languages[0])} */}
                 </Text>
                 <View style={styles.popupBorder} />
                 <View style={styles.popupRowView}>
-                  <TouchableOpacity style={{ alignSelf: 'center' }} onPress={handleNotNow}>
+                  <TouchableOpacity
+                    style={styles.popupViewOne}
+                    onPress={handleNotNow}
+                  >
                     <Text style={styles.popupBtnText}>
                       {LanguageTranslation('NOT_NOW', languages[0])}
                     </Text>
                   </TouchableOpacity>
                   <View style={styles.popupVerticalBorder} />
-                  <TouchableOpacity style={{ alignSelf: 'center' }} onPress={handleGoToSetting}>
+                  <TouchableOpacity
+                    style={styles.popupView}
+                    onPress={handleGoToSetting}
+                  >
                     <Text style={styles.popupBtnText}>
                       {LanguageTranslation('GO_TO_SETTINGS', languages[0])}
                     </Text>
@@ -233,7 +259,7 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
           ) : (
             <View style={styles.notificationBtnView}>
               <Text style={styles.languageBtnTitle}>
-                {LanguageTranslation('NOTIFICATION_PREFERENCES', languages[0])}
+                {LanguageTranslation('NOTIFICATION_PREFERENCES', languages[0])}s
               </Text>
               <Button
                 label={'UPDATE'}
@@ -245,21 +271,36 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
           <SettingButton
             onPress={handleDeleteAccountNavigation}
             title={LanguageTranslation('DELETE_ACCOUNT', languages[0])}
-            description={LanguageTranslation('DELETE_ACCOUNT_TEXT', languages[0])}
+            description={LanguageTranslation(
+              'DELETE_ACCOUNT_TEXT',
+              languages[0]
+            )}
           />
           <SettingButton
             onPress={handleResetPasswordNavigation}
             title={LanguageTranslation('RESET_PASSWORD', languages[0])}
-            description={LanguageTranslation('RESET_YOUR_PASSWORD_TEXT', languages[0])}
+            description={LanguageTranslation(
+              'RESET_YOUR_PASSWORD_TEXT',
+              languages[0]
+            )}
           />
           <SettingButton
             onPress={handleFormDownload}
             title={LanguageTranslation('FORMS_DOWNLOAD_CAP', languages[0])}
-            description={LanguageTranslation('FORM_DOWNLOAD_TEXT', languages[0])}
+            description={LanguageTranslation(
+              'FORM_DOWNLOAD_TEXT',
+              languages[0]
+            )}
           />
-          <TouchableOpacity onPress={handleTermsLinkPress} style={styles.settingTermsContainer}>
+          <TouchableOpacity
+            onPress={handleTermsLinkPress}
+            style={styles.settingTermsContainer}
+          >
             <RegularText style={styles.settingTermsLinkText}>
-              {LanguageTranslation('TERMS_CONDITIONS_PRIVACY_POLICY', languages[0])}
+              {LanguageTranslation(
+                'TERMS_CONDITIONS_PRIVACY_POLICY',
+                languages[0]
+              )}
             </RegularText>
           </TouchableOpacity>
           <Button

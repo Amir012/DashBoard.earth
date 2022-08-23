@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { View, Image, Text } from 'react-native';
+import { View, Image, Text, TouchableOpacity } from 'react-native';
 import {
   ACTION_DETAILS,
   INCOMPLETE_USER_ACTIONS,
@@ -14,6 +14,7 @@ import { useSegment } from 'hooks/useSegment';
 import { ReactNativeFile } from 'apollo-upload-client';
 import { UpdateObjectPicture } from '../../modules/Objects';
 import * as mime from 'react-native-mime-types';
+import BackBold from 'assets/svg/BackBold.svg';
 import { useActionSheet } from '@expo/react-native-action-sheet';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { CreateObject, AddAttributes } from '../../modules/Objects/mutations';
@@ -33,7 +34,11 @@ import {
   OwnerID,
   PhotoUploadParams,
 } from 'services/state';
-import { GET_PROGRAM_TRACK_ACTIONS, IS_USER_LIES_IN_POLYGON_FOR_HOME_LOCATION, IS_USER_LIES_IN_POLYGON } from 'modules/Program';
+import {
+  GET_PROGRAM_TRACK_ACTIONS,
+  IS_USER_LIES_IN_POLYGON_FOR_HOME_LOCATION,
+  IS_USER_LIES_IN_POLYGON,
+} from 'modules/Program';
 import { CURRENT_USER_DATA_AND_TREES } from 'modules/Auth';
 import { styles } from './styles';
 import moment from 'moment';
@@ -81,8 +86,8 @@ const PhotoLocationUpdate = ({ route, navigation }) => {
     refetchQueries: [{ query: OBJECT_LIST }],
   });
 
-  useEffect(()=>{
-    if(stepData){
+  useEffect(() => {
+    if (stepData) {
       let start = moment(stepData?.startDate).format('YYYY-MM-DD');
       let end = moment(stepData?.endDate);
       let days = end.diff(start, 'days');
@@ -90,7 +95,7 @@ const PhotoLocationUpdate = ({ route, navigation }) => {
         intervalTime = days;
       }
     }
-  },[])
+  }, []);
 
   const [userExistInPolygon, { data: userLiesData, loading: userLiesLoading }] = useLazyQuery(
     IS_USER_LIES_IN_POLYGON,
@@ -99,12 +104,10 @@ const PhotoLocationUpdate = ({ route, navigation }) => {
     }
   );
 
-  const [userExistInPolygonForHome, { data: userLiesHomeData, loading: userLiesHomeLoading }] = useLazyQuery(
-    IS_USER_LIES_IN_POLYGON_FOR_HOME_LOCATION,
-    {
+  const [userExistInPolygonForHome, { data: userLiesHomeData, loading: userLiesHomeLoading }] =
+    useLazyQuery(IS_USER_LIES_IN_POLYGON_FOR_HOME_LOCATION, {
       fetchPolicy: 'network-only',
-    }
-  );
+    });
 
   useEffect(() => {
     (async () => {
@@ -141,7 +144,7 @@ const PhotoLocationUpdate = ({ route, navigation }) => {
             });
             if (!result?.cancelled) {
               callSegmentForPhoto('action item - verification photo location started');
-              await setDataForImage(result);
+              await setDataForImage(result,"Library");
               setLatitude(result?.exif?.GPSLatitude);
               setLongitude(result?.exif?.GPSLongitude);
               if (result?.exif?.GPSLatitude && result?.exif?.GPSLongitude) {
@@ -149,17 +152,17 @@ const PhotoLocationUpdate = ({ route, navigation }) => {
                   type: 'Point',
                   coordinates: [result?.exif?.GPSLatitude, result?.exif?.GPSLongitude],
                 };
-                if(stepData?.itemType?.slug === "verification-photo-upload-home"){
+                if (stepData?.itemType?.slug === 'verification-photo-upload-home') {
                   await userExistInPolygonForHome({
-                    variables: { userId: loggedInUserId, photoLocation: locationData},
+                    variables: { userId: loggedInUserId, photoLocation: locationData },
                   });
-                }else{
+                } else {
                   await userExistInPolygon({
-                    variables: { actionItemId: stepData?.id, photoLocation: locationData},
+                    variables: { actionItemId: stepData?.id, photoLocation: locationData },
                   });
                 }
                 setLocationFrom('Photo exif data');
-              }else{
+              } else {
                 setLocationFrom('Photo exif data');
               }
             } else if (result?.cancelled) {
@@ -179,7 +182,7 @@ const PhotoLocationUpdate = ({ route, navigation }) => {
             });
             if (!result?.cancelled) {
               callSegmentForPhoto('action item - verification photo location started');
-              await setDataForImage(result);
+              await setDataForImage(result,"Camera");
             } else if (result?.cancelled) {
               navigationGoBack();
             }
@@ -195,7 +198,7 @@ const PhotoLocationUpdate = ({ route, navigation }) => {
             if (!result?.cancelled) {
               let latitudeValue, longitudeValue, location;
               let access = await Location.requestForegroundPermissionsAsync();
-              if(access?.granted){
+              if (access?.granted) {
                 location = await Location.getCurrentPositionAsync({});
               }
               callSegmentForPhoto('action item - verification photo location started');
@@ -207,17 +210,17 @@ const PhotoLocationUpdate = ({ route, navigation }) => {
                 type: 'Point',
                 coordinates: [latitudeValue, longitudeValue],
               };
-              if(stepData?.itemType?.slug === "verification-photo-upload-home"){
+              if (stepData?.itemType?.slug === 'verification-photo-upload-home') {
                 await userExistInPolygonForHome({
-                  variables: { userId: loggedInUserId, photoLocation: locationData},
+                  variables: { userId: loggedInUserId, photoLocation: locationData },
                 });
-              }else{
+              } else {
                 await userExistInPolygon({
-                  variables: { actionItemId: stepData?.id, photoLocation: locationData},
+                  variables: { actionItemId: stepData?.id, photoLocation: locationData },
                 });
               }
               setLocationFrom('Camera device location');
-              await setDataForImage(result);
+              await setDataForImage(result, "Camera");
             } else if (result?.cancelled) {
               navigationGoBack();
             }
@@ -233,17 +236,17 @@ const PhotoLocationUpdate = ({ route, navigation }) => {
     if (userLiesData && !userLiesLoading) {
       setBtnDis(false);
     }
-  },[userLiesData, userLiesLoading]);
+  }, [userLiesData, userLiesLoading]);
 
   useEffect(() => {
     if (userLiesHomeData && !userLiesHomeLoading) {
       setBtnDis(false);
     }
-  },[userLiesHomeData, userLiesHomeLoading]);
+  }, [userLiesHomeData, userLiesHomeLoading]);
 
   const handleGetStarted = async () => {
     setLoading(true);
-    if (userLiesData?.actionItems?.nodes?.length > 0) {
+    if (userLiesData?.actionItems?.nodes?.length > 0 || userLiesHomeData?.userSettings?.nodes?.length > 0) {
       let treeIdIs: any = null;
       if (!trackId) {
         handlePress(treeIdIs);
@@ -294,7 +297,7 @@ const PhotoLocationUpdate = ({ route, navigation }) => {
     navigation.goBack();
   };
 
-  const setDataForImage = async (result) => {
+  const setDataForImage = async (result, comingFrom) => {
     if (result) {
       let location;
       let latitude, longitude;
@@ -305,21 +308,24 @@ const PhotoLocationUpdate = ({ route, navigation }) => {
       let substr = result?.exif?.DateTimeOriginal?.substring(0, 10);
       let date = substr?.split(':')?.join('-');
       let finalDate = date;
+      if(comingFrom === "Camera" && finalDate === undefined){
+        finalDate = new Date().toISOString();
+      }
       let access = await Location.requestForegroundPermissionsAsync();
-      if(!result?.exif?.GPSLatitude && access?.granted){
+      if (!result?.exif?.GPSLatitude && access?.granted) {
         location = await Location.getCurrentPositionAsync({});
         setLatitude(location?.coords?.latitude);
         setLongitude(location?.coords?.longitude);
       }
-      latitude = result?.exif?.GPSLatitude ?? location?.coords?.latitude
+      latitude = result?.exif?.GPSLatitude ?? location?.coords?.latitude;
       longitude = result?.exif?.GPSLongitude ?? location?.coords?.longitude;
-      if(finalDate >= stepData?.startDate && stepData?.endDate >= finalDate){
+      if (finalDate >= stepData?.startDate && stepData?.endDate >= finalDate) {
         setFile(files);
         setImageData(result);
         setImageLoading(false);
         setImage(result?.uri);
         setLoading(false);
-      }else{
+      } else {
         navigation.replace('ResubmitScreen', {
           params: userActionItemId,
           imageNotlie: true,
@@ -395,7 +401,7 @@ const PhotoLocationUpdate = ({ route, navigation }) => {
       variables: {
         userActionItemId: SelectedUserActionItem?.id || userActionItemId,
         image: file,
-        numeric:1,
+        numeric: 1,
         DateTime: finalDate,
         location: {
           type: 'Point',
@@ -431,6 +437,9 @@ const PhotoLocationUpdate = ({ route, navigation }) => {
   };
   return (
     <View style={styles.photoLocationContainer}>
+      <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
+        <BackBold width={18} color={Colors.touchResponsiveItems} />
+      </TouchableOpacity>
       {!imageLoading ? (
         <>
           {image ? (
@@ -470,7 +479,7 @@ const PhotoLocationUpdate = ({ route, navigation }) => {
                         label="No"
                         onPress={() =>
                           navigation.replace('ResubmitScreen', {
-                            params: userActionItemId,                          
+                            params: userActionItemId,
                             file: file,
                           })
                         }

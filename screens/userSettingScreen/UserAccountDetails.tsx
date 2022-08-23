@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, Image, ImageBackground, ScrollView, KeyboardAvoidingView, Platform } from 'react-native';
+import { View, Text, Image, ImageBackground, KeyboardAvoidingView, Platform } from 'react-native';
+import { ScrollView } from 'react-native-gesture-handler';
 import { styles } from './styles';
 import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplete';
 import { useRecoilState, useRecoilValue } from 'recoil';
@@ -7,17 +8,13 @@ import { LanguageData, UserInfo } from 'services/state';
 import { LanguageTranslation } from 'utils/LanguageData';
 import CustomBackButton from 'screens/youScreen/components/CustomBackButton';
 import Input from 'components/Input';
-import { TextInput } from 'react-native-paper';
+import { ActivityIndicator, TextInput } from 'react-native-paper';
 import Colors from 'constants/Colors';
 import * as Location from 'expo-location';
 import Button from 'components/Button';
 import Typography from 'constants/Typography';
 import { useMutation, useQuery } from '@apollo/client';
-import {
-  CREATE_USER_PHONE_NUMBER,
-  CURRENT_USER_DATA,
-  UPDATE_USER_PROFILE_DATA,
-} from 'modules/Auth';
+import { CURRENT_USER_DATA, UPDATE_USER, UPDATE_USER_PROFILE_DATA } from 'modules/Auth';
 import LoadingButton from 'components/LoadinButton';
 
 const UserAccountDetails: React.FC<Props> = ({ navigation, route }) => {
@@ -38,7 +35,7 @@ const UserAccountDetails: React.FC<Props> = ({ navigation, route }) => {
   });
 
   const [updateProfileData] = useMutation(UPDATE_USER_PROFILE_DATA);
-  const [createPhoneNumber] = useMutation(CREATE_USER_PHONE_NUMBER);
+  const [updateUser] = useMutation(UPDATE_USER);
 
   useEffect(() => {
     if (userData) {
@@ -82,199 +79,200 @@ const UserAccountDetails: React.FC<Props> = ({ navigation, route }) => {
         location: { type: 'Point', coordinates: [Coordinates?.lat, Coordinates?.lng] },
       },
     });
-    if (userData?.getCurrentUser?.phoneNumbersByOwnerId?.nodes?.length <= 0) {
-      await createPhoneNumber({
-        variables: { phoneNumber: phoneNo },
-        refetchQueries: [CURRENT_USER_DATA],
-      });
-    }
+    const displayName = `${firstName} ${lastName?.charAt(0)?.toUpperCase()}`;
+    await updateUser({
+      variables: {
+        displayName,
+        userId: userData?.getCurrentUser?.id,
+      },
+      refetchQueries: [CURRENT_USER_DATA],
+    })
+      .then((res) => console.log(res, 'Response'))
+      .catch((err) => console.log(err, 'Error'));
+    navigation.goBack();
     setLoading(false);
   };
-
   return (
     <View style={styles.resetPasswordMain}>
       <KeyboardAvoidingView
         style={styles.resetPasswordMain}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       >
-        <ScrollView
-          style={styles.resetPasswordScroll}
-          bounces={false}
-          showsVerticalScrollIndicator={false}
-        >
-          <CustomBackButton
-            onPress={handleBackNavigation}
-            onPressSetting={handleSettingNavigation}
-          />
-          <Text style={styles.resetPasswordTitle}>{`${LanguageTranslation('HEY', language[0])} ${
-            data?.getCurrentUser?.displayName
-          }`}</Text>
-          <View style={{ flex: 1 }}>
-            <ImageBackground
-              style={styles.detailBackImg}
-              source={require('../../assets/images/YouBackground.png')}
-            >
-              <Image
-                style={styles.resetPasswordUserProfile}
-                resizeMode="cover"
-                source={
-                  data?.getCurrentUser?.profilePicture
-                    ? { uri: data?.getCurrentUser?.profilePicture?.url }
-                    : require('../../assets/images/confirmation.png')
-                }
-              />
-              <Text style={styles.userDetailheading}>
-                {LanguageTranslation('UPDATE_YOUR_PERSONAL_INFO', language[0])}
-              </Text>
-              <Input
-                label={'Enter First Name'}
-                inputStyle={styles.inputOne}
-                value={firstName}
-                onChangeText={(text) => setFirstName(text)}
-                autoFocus
-              />
-              <Input
-                label={'Enter Last Name'}
-                inputStyle={styles.input}
-                value={lastName}
-                onChangeText={(text) => setLastName(text)}
-              />
-              <View style={styles.InputRowView}>
-                <TextInput
-                  mode="outlined"
-                  autoCapitalize="none"
-                  label={LanguageTranslation('APT', language[0])}
-                  value={apt}
-                  outlineColor={Colors.iconGray}
-                  activeOutlineColor={Colors.boldBlue}
-                  underlineColor="transparent"
-                  activeUnderlineColor="transparent"
-                  underlineColorAndroid="transparent"
-                  placeholderTextColor={Colors.primaryGround900}
-                  onChangeText={(text) => setApt(text)}
-                  style={[styles.welcomeInputApt, Typography.Bodyregular]}
-                  theme={{
-                    colors: {
-                      primary: Colors.lightGreen,
-                      text: Colors.primaryGround900,
-                      background: Colors.warmNeutralGround,
-                      placeholder: Colors.boldBlue,
-                    },
-                  }}
-                />
-                <TextInput
-                  mode="outlined"
-                  autoCapitalize="none"
-                  label={LanguageTranslation('ZIP', language[0])}
-                  value={zipCode === '0' ? '' : zipCode}
-                  outlineColor={Colors.iconGray}
-                  activeOutlineColor={Colors.boldBlue}
-                  underlineColor="transparent"
-                  activeUnderlineColor="transparent"
-                  underlineColorAndroid="transparent"
-                  placeholderTextColor={Colors.primaryGround900}
-                  onChangeText={(text) => setZip(text)}
-                  style={[styles.welcomeInputZip, Typography.Bodyregular]}
-                  theme={{
-                    colors: {
-                      primary: Colors.lightGreen,
-                      text: Colors.primaryGround900,
-                      background: Colors.warmNeutralGround,
-                      placeholder: Colors.boldBlue,
-                    },
-                  }}
-                />
-              </View>
-              <Input
-                right={<TextInput.Icon name={'email'} color={Colors.iconGray} />}
-                label={'Enter Email'}
-                editable={false}
-                inputStyle={styles.inputOne}
-                value={email}
-                onChangeText={setEmail}
-                keyboardType="email-address"
-              />
-              <Input
-                label={'Enter Phone Number'}
-                inputStyle={styles.input}
-                value={phoneNo}
-                onChangeText={setPhoneNo}
-                keyboardType="phone-pad"
-              />
-              <>
-                <GooglePlacesAutocomplete
-                  textInputProps={{ value: 'aaa' }}
-                  styles={{
-                    description: {
-                      fontSize: 15,
-                      fontFamily: 'Lato_400Regular',
-                      lineHeight: 17,
-                      color: Colors.primaryGround900,
-                    },
-                    separator: {
-                      backgroundColor: Colors.iconGray,
-                    },
-                    container: {
-                      marginTop: 10,
-                      width: '87%',
-                      alignSelf: 'center',
-                      borderRadius: 2,
-                    },
-                    textInput: {
-                      height: 56,
-                      borderWidth: 1,
-                      justifyContent: 'center',
-                      paddingLeft: 16,
-                      backgroundColor: Colors.warmNeutralGround,
-                      borderColor: Colors.iconGray,
-                    },
-                  }}
-                  disableScroll={false}
-                  e
-                  listViewDisplayed={true}
-                  enablePoweredByContainer={false}
-                  fetchDetails={true}
-                  placeholder={
-                    selectedAddress ?? LanguageTranslation('STREET_ADDRESS', language[0])
+        {loadingUserData ? (
+          <ActivityIndicator color={Colors.boldGreenGround} size="small" style={{ flex: 1 }} />
+        ) : (
+          <ScrollView
+            style={styles.resetPasswordScroll}
+            bounces={false}
+            showsVerticalScrollIndicator={false}
+          >
+            <CustomBackButton
+              onPress={handleBackNavigation}
+              onPressSetting={handleSettingNavigation}
+            />
+            <Text style={styles.resetPasswordTitle}>{`${LanguageTranslation('HEY', language[0])} ${
+              data?.getCurrentUser?.displayName
+            }`}</Text>
+            <View style={{ flex: 1 }}>
+              <ImageBackground
+                style={styles.detailBackImg}
+                source={require('../../assets/images/YouBackground.png')}
+              >
+                <Image
+                  style={styles.resetPasswordUserProfile}
+                  resizeMode="cover"
+                  source={
+                    data?.getCurrentUser?.profilePicture
+                      ? { uri: data?.getCurrentUser?.profilePicture?.url }
+                      : require('../../assets/images/confirmation.png')
                   }
-                  onPress={(data, details) => {
-                    const zipResult = details?.address_components.find((addressComponent) =>
-                      addressComponent.types.includes('postal_code')
-                    )?.short_name;
-                    const Coords = details?.geometry?.location;
-                    setCoordinates(Coords);
-                    if (zipResult) {
-                      setZip(zipResult);
-                    } else {
-                      setZip('');
+                />
+                <Text style={styles.userDetailheading}>
+                  {LanguageTranslation('COME_BACK_SOON', language[0])}
+                </Text>
+                <Input
+                  label={'Enter First Name'}
+                  inputStyle={styles.inputOne}
+                  value={firstName}
+                  onChangeText={(text) => setFirstName(text)}
+                  autoFocus
+                />
+                <Input
+                  label={'Enter Last Name'}
+                  inputStyle={styles.input}
+                  value={lastName}
+                  onChangeText={(text) => setLastName(text)}
+                />
+                <Input
+                  right={<TextInput.Icon name={'email'} color={Colors.iconGray} />}
+                  label={'Enter Email'}
+                  editable={false}
+                  inputStyle={styles.input}
+                  value={email}
+                  onChangeText={setEmail}
+                  keyboardType="email-address"
+                />
+                <View style={styles.InputRowView}>
+                  <TextInput
+                    mode="outlined"
+                    autoCapitalize="none"
+                    label={LanguageTranslation('APT', language[0])}
+                    value={apt}
+                    outlineColor={Colors.iconGray}
+                    activeOutlineColor={Colors.boldBlue}
+                    underlineColor="transparent"
+                    activeUnderlineColor="transparent"
+                    underlineColorAndroid="transparent"
+                    placeholderTextColor={Colors.primaryGround900}
+                    onChangeText={(text) => setApt(text)}
+                    style={[styles.welcomeInputApt, Typography.Bodyregular]}
+                    theme={{
+                      colors: {
+                        primary: Colors.lightGreen,
+                        text: Colors.primaryGround900,
+                        background: Colors.warmNeutralGround,
+                        placeholder: Colors.boldBlue,
+                      },
+                    }}
+                  />
+                  <TextInput
+                    mode="outlined"
+                    autoCapitalize="none"
+                    label={LanguageTranslation('ZIP', language[0])}
+                    value={zipCode === '0' ? '' : zipCode}
+                    outlineColor={Colors.iconGray}
+                    activeOutlineColor={Colors.boldBlue}
+                    underlineColor="transparent"
+                    activeUnderlineColor="transparent"
+                    underlineColorAndroid="transparent"
+                    placeholderTextColor={Colors.primaryGround900}
+                    onChangeText={(text) => setZip(text)}
+                    style={[styles.welcomeInputZip, Typography.Bodyregular]}
+                    theme={{
+                      colors: {
+                        primary: Colors.lightGreen,
+                        text: Colors.primaryGround900,
+                        background: Colors.warmNeutralGround,
+                        placeholder: Colors.boldBlue,
+                      },
+                    }}
+                  />
+                </View>
+                <>
+                  <GooglePlacesAutocomplete
+                    textInputProps={{ value: 'aaa' }}
+                    styles={{
+                      description: {
+                        fontSize: 15,
+                        fontFamily: 'Lato_400Regular',
+                        lineHeight: 17,
+                        color: Colors.primaryGround900,
+                      },
+                      separator: {
+                        backgroundColor: Colors.iconGray,
+                      },
+                      container: {
+                        marginTop: 10,
+                        width: '87%',
+                        alignSelf: 'center',
+                        borderRadius: 2,
+                      },
+                      textInput: {
+                        height: 56,
+                        borderWidth: 1,
+                        justifyContent: 'center',
+                        paddingLeft: 16,
+                        backgroundColor: Colors.warmNeutralGround,
+                        borderColor: Colors.iconGray,
+                      },
+                    }}
+                    disableScroll={false}
+                    e
+                    listViewDisplayed={true}
+                    enablePoweredByContainer={false}
+                    fetchDetails={true}
+                    placeholder={
+                      selectedAddress ?? LanguageTranslation('STREET_ADDRESS', language[0])
                     }
-                  }}
-                  textInputProps={{
-                    clearButtonMode: false,
-                    onChangeText: (text) => {
-                      setCoordinates(null);
-                    },
-                  }}
-                  onFail={(error) => console.log('error : ', error)}
-                  query={{
-                    key: 'AIzaSyDSqH7i8R4t4ZRMK21XvyAS5e7TShO7Axc',
-                    language: 'en',
-                    types: 'address' || 'geocode' || 'establishment' || '(cities)' || '(regions)',
-                  }}
-                />
-              </>
-              {loading ? (
-                <LoadingButton containerStyle={styles.resetPasswordBtn} />
-              ) : (
-                <Button
-                  label={LanguageTranslation('DONE', language[0])}
-                  style={styles.resetPasswordBtn}
-                  onPress={() => updateProfile()}
-                />
-              )}
-            </ImageBackground>
-          </View>
-        </ScrollView>
+                    onPress={(data, details) => {
+                      const zipResult = details?.address_components.find((addressComponent) =>
+                        addressComponent.types.includes('postal_code')
+                      )?.short_name;
+                      const Coords = details?.geometry?.location;
+                      setCoordinates(Coords);
+                      if (zipResult) {
+                        setZip(zipResult);
+                      } else {
+                        setZip('');
+                      }
+                    }}
+                    textInputProps={{
+                      clearButtonMode: false,
+                      onChangeText: (text) => {
+                        setCoordinates(null);
+                      },
+                    }}
+                    onFail={(error) => console.log('error : ', error)}
+                    query={{
+                      key: 'AIzaSyDSqH7i8R4t4ZRMK21XvyAS5e7TShO7Axc',
+                      language: 'en',
+                      types: 'address' || 'geocode' || 'establishment' || '(cities)' || '(regions)',
+                    }}
+                  />
+                </>
+                {loading ? (
+                  <LoadingButton containerStyle={styles.resetPasswordBtn} />
+                ) : (
+                  <Button
+                    label={LanguageTranslation('DONE', language[0])}
+                    style={styles.resetPasswordBtn}
+                    onPress={() => updateProfile()}
+                  />
+                )}
+              </ImageBackground>
+            </View>
+          </ScrollView>
+        )}
       </KeyboardAvoidingView>
     </View>
   );

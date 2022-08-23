@@ -1,16 +1,28 @@
-import { ScrollView, View, Text, Platform, TouchableOpacity, Dimensions } from 'react-native';
+import {
+  ScrollView,
+  View,
+  Text,
+  KeyboardAvoidingView,
+  Platform,
+  TouchableOpacity,
+  Dimensions,
+} from 'react-native';
 import React, { useState, useEffect, useRef } from 'react';
 import Screen from 'components/Screen';
 import Button from 'components/Button';
 // import CheckBox from 'react-native-check-box';
-import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 import Header from 'components/Header';
 import { useTheme, TextInput } from 'react-native-paper';
 import { Styles } from './styles';
 import Colors from '../../constants/Colors';
 import { SubmissionState } from './submissionState';
 import { useMutation, useQuery } from '@apollo/client';
-import { UserFormMutation, updateUserAnswerMutation, GET_FORM_LENGTH, updateUserFormMutation } from '../../modules/Forms';
+import {
+  UserFormMutation,
+  updateUserAnswerMutation,
+  GET_FORM_LENGTH,
+  updateUserFormMutation,
+} from '../../modules/Forms';
 import { COMPLETE_USER_ACTION } from '../../modules/Actions';
 import { useRecoilValue } from 'recoil';
 import { LoggedInUserId } from '../../services/state';
@@ -42,7 +54,10 @@ const FormActionScreen: React.FC<Props> = ({ route }) => {
   const [choiceListItems, setChoicelistItems] = useState([]);
   const [label, setLabel] = useState('');
   const [questionsInputValue, setquestionsInputValue] = useState('');
-  const [updateUserAnswer, { error: AnswerError }] = useMutation(updateUserAnswerMutation, {});
+  const [updateUserAnswer, { error: AnswerError }] = useMutation(
+    updateUserAnswerMutation,
+    {}
+  );
   const [completeUserAction] = useMutation(COMPLETE_USER_ACTION);
   const [completeUserFormMutation] = useMutation(updateUserFormMutation);
   const [choiceValue, setChoiceValue] = useState([]);
@@ -60,7 +75,9 @@ const FormActionScreen: React.FC<Props> = ({ route }) => {
 
   const [createUserForm] = useMutation(UserFormMutation, {
     onCompleted: (response) => {
-      setuserAnswers([...response?.createUserForm?.userForm?.userAnswers.nodes]);
+      setuserAnswers([
+        ...response?.createUserForm?.userForm?.userAnswers.nodes,
+      ]);
     },
   });
 
@@ -69,8 +86,8 @@ const FormActionScreen: React.FC<Props> = ({ route }) => {
     loading,
     data,
   } = useQuery(GET_FORM_LENGTH, {
-    variables: { formId , userId: loggedInUserId},
-    fetchPolicy:"network-only"
+    variables: { formId, userId: loggedInUserId },
+    fetchPolicy: 'network-only',
   });
 
   const theme = useTheme();
@@ -85,24 +102,27 @@ const FormActionScreen: React.FC<Props> = ({ route }) => {
       );
     }
     const neglectData = questionsList?.filter((item) =>
-    item?.question?.questionType?.slug === 'agree-to-terms-and-conditions' ||
-    item?.question?.questionType?.slug === 'multiple-choice' ||
-    item?.question?.questionType?.slug === 'info-picture-whole-page' ||
-    item?.question?.questionType?.slug === 'terms-and-conditions-question-ui' ||
-    item?.question?.questionType?.slug === 'checkbox'
-      ? item?.question
-      : null);
+      item?.question?.questionType?.slug === 'agree-to-terms-and-conditions' ||
+      item?.question?.questionType?.slug === 'multiple-choice' ||
+      item?.question?.questionType?.slug === 'info-picture-whole-page' ||
+      item?.question?.questionType?.slug ===
+        'terms-and-conditions-question-ui' ||
+      item?.question?.questionType?.slug === 'checkbox'
+        ? item?.question
+        : null
+    );
     setNeglectArray(neglectData);
-
   }, []);
   let count = 0;
   let checkCount = 0;
   useEffect(() => {
     if (data) {
       if (questionsList.length > 0) {
-        questionsList?.sort((a: { questionOrder: number }, b: { questionOrder: number }) => {
-          return a.questionOrder - b.questionOrder;
-        });
+        questionsList?.sort(
+          (a: { questionOrder: number }, b: { questionOrder: number }) => {
+            return a.questionOrder - b.questionOrder;
+          }
+        );
       }
       questionsList.map(({ question }) => {
         if (question?.questionType?.slug === 'checkbox') {
@@ -123,7 +143,10 @@ const FormActionScreen: React.FC<Props> = ({ route }) => {
           question?.questionType?.slug.trim() === 'signature' ||
           question?.questionType?.slug.trim() === 'long-text'
         ) {
-          inputValue.push({ text: question?.values?.nodes[0]?.text, label: question?.label });
+          inputValue.push({
+            text: question?.values?.nodes[0]?.text,
+            label: question?.label,
+          });
         }
       });
       SetmultipleChoiceCounter(count);
@@ -135,7 +158,7 @@ const FormActionScreen: React.FC<Props> = ({ route }) => {
         setUserFormId(data?.userForms?.nodes[0]?.id);
       } else {
         if (formId) {
-          createUserForm({ variables: { formId } }).then((res)=>{
+          createUserForm({ variables: { formId } }).then((res) => {
             setUserFormId(res?.data?.createUserForm?.userForm?.id);
           });
         }
@@ -155,31 +178,42 @@ const FormActionScreen: React.FC<Props> = ({ route }) => {
   }, [data]);
 
   useEffect(() => {
-      var isValid = inputError.some((val) => val != '');
+    var isValid = inputError.some((val) => val != '');
+    if (
+      !isValid &&
+      inputError.length === questionsList.length - neglectArray.length &&
+      multipleChoiceCounter == 0
+    ) {
+      setButtonDisabled(false);
+    } else if (
+      !isValid &&
+      inputError.length === questionsList.length - neglectArray.length
+    ) {
       if (
-        !isValid &&
-        inputError.length === questionsList.length - neglectArray.length &&
-        multipleChoiceCounter == 0
+        CheckBoxCounter != 0 &&
+        choiceValue.length === multipleChoiceCounter
       ) {
-        setButtonDisabled(false);
-      } else if (!isValid && inputError.length === questionsList.length - neglectArray.length) {
-        if (CheckBoxCounter != 0 && choiceValue.length === multipleChoiceCounter) {
-          const data = isCheckBox.filter((item) => item === true);
-          if (CheckBoxCounter === isCheckBox.length && data.length === CheckBoxCounter) {
-            setButtonDisabled(false);
-          } else {
-            setButtonDisabled(true);
-          }
-        } else if (choiceValue.length === multipleChoiceCounter) {
+        const data = isCheckBox.filter((item) => item === true);
+        if (
+          CheckBoxCounter === isCheckBox.length &&
+          data.length === CheckBoxCounter
+        ) {
           setButtonDisabled(false);
+        } else {
+          setButtonDisabled(true);
         }
-      } else {
-        setButtonDisabled(true);
+      } else if (choiceValue.length === multipleChoiceCounter) {
+        setButtonDisabled(false);
       }
+    } else {
+      setButtonDisabled(true);
+    }
   }, [inputError, choiceValue, checkBoxValue, isCheckBox]);
 
   const handleQuestionsList = (questions, i) => (text) => {
-    let index = inputValue.findIndex((value) => value?.label === questions?.label);
+    let index = inputValue.findIndex(
+      (value) => value?.label === questions?.label
+    );
     if (text) {
       if (inputValue.length > 0) {
         inputValue.find((item) => item.label === questions?.label);
@@ -210,7 +244,9 @@ const FormActionScreen: React.FC<Props> = ({ route }) => {
 
   const handleSubmitTerms = () => {
     const termsCondition = questionsList.find((item) => {
-      return item?.question?.questionType?.slug === 'agree-to-terms-and-conditions';
+      return (
+        item?.question?.questionType?.slug === 'agree-to-terms-and-conditions'
+      );
     });
     const { questionValueId, questionId, id } = FilterQuestionId(
       userAnswers,
@@ -239,9 +275,9 @@ const FormActionScreen: React.FC<Props> = ({ route }) => {
       .catch((error) => {
         setError(true);
       });
-      completeUserFormMutation({
-        variables: { userFormId: userFormId },
-      });
+    completeUserFormMutation({
+      variables: { userFormId: userFormId },
+    });
   };
 
   const handleSubmit = () => {
@@ -256,9 +292,9 @@ const FormActionScreen: React.FC<Props> = ({ route }) => {
       .catch((error) => {
         setError(true);
       });
-      completeUserFormMutation({
-        variables: { userFormId: userFormId },
-      });
+    completeUserFormMutation({
+      variables: { userFormId: userFormId },
+    });
   };
   const styles: any = Styles({ error });
   const stateHandler = () => {
@@ -291,7 +327,10 @@ const FormActionScreen: React.FC<Props> = ({ route }) => {
 
   const onBlur = (answers, questions, i) => {
     const data = inputValue.find((item) => item.label === questions?.label);
-    const { questionValueId, questionId, id } = FilterQuestionId(answers, questions?.id);
+    const { questionValueId, questionId, id } = FilterQuestionId(
+      answers,
+      questions?.id
+    );
     if (questionsInputValue || data?.text) {
       if (
         questions?.questionType?.slug === 'email' ||
@@ -330,7 +369,10 @@ const FormActionScreen: React.FC<Props> = ({ route }) => {
     choiceValue;
   };
   const handleItems = (text, Label, answers, questionsId) => {
-    const { questionValueId, questionId, id } = FilterQuestionId(answers, questionsId);
+    const { questionValueId, questionId, id } = FilterQuestionId(
+      answers,
+      questionsId
+    );
 
     if (text) {
       updateUserAnswer({
@@ -372,7 +414,10 @@ const FormActionScreen: React.FC<Props> = ({ route }) => {
   };
 
   const handleCheckBox = (answers, questions, j) => {
-    const { questionValueId, questionId, id } = FilterQuestionId(answers, questions?.id);
+    const { questionValueId, questionId, id } = FilterQuestionId(
+      answers,
+      questions?.id
+    );
     const data: any = checkBoxValue.filter(({ checked, label }, i) => {
       if (questions?.label === label) {
         checkBoxValue[i].checked = !checked;
@@ -411,39 +456,50 @@ const FormActionScreen: React.FC<Props> = ({ route }) => {
 
   return (
     <Screen style={{ backgroundColor: Colors.warmNeutralGround }}>
-      <KeyboardAwareScrollView
-        resetScrollToCoords={{ x: 0, y: 0 }}
-        contentContainerStyle={styles.keyboardSetting}
-        scrollEnabled={false}
+      <KeyboardAvoidingView
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        style={{ flex: 1 }}
       >
         <ScrollView style={styles.scrollView}>
-          <Header showBackButton titleStyle={styles.headerTitle} title={LanguageTranslation('FORM_DEFAULT_TITLE', language[0])} />
+          <Header
+            showBackButton
+            titleStyle={styles.headerTitle}
+            title={LanguageTranslation('FORM_DEFAULT_TITLE', language[0])}
+          />
           {state ? (
             <>
               {success ? (
                 <SubmissionState
                   error={false}
-                  iconName="checkmark"
-                  buttonTitle=""
+                  iconName='checkmark'
+                  buttonTitle=''
                   stateHandler={stateHandler}
-                  title={LanguageTranslation('FORM_COMPLETION_TITLE', language[0])}
-                  description={LanguageTranslation('FORM_COMPLETION_SUBTITLE', language[0])}
+                  title={LanguageTranslation(
+                    'FORM_COMPLETION_TITLE',
+                    language[0]
+                  )}
+                  description={LanguageTranslation(
+                    'FORM_COMPLETION_SUBTITLE',
+                    language[0]
+                  )}
                 />
               ) : null}
               {error ? (
                 <SubmissionState
-                  iconName="alert-circle-outline"
+                  iconName='alert-circle-outline'
                   error
                   stateHandler={stateHandler}
-                  buttonTitle="Reload the form"
-                  title="Something went wrong."
-                  description="Please try again.."
+                  buttonTitle='Reload the form'
+                  title='Something went wrong.'
+                  description='Please try again..'
                 />
               ) : null}
             </>
           ) : (
             <View style={{ paddingHorizontal: 20 }}>
-              <Text style={styles.subTitle}>{LanguageTranslation('FORM_DEFAULT_TITLE', language[0])}</Text>
+              <Text style={styles.subTitle}>
+                {LanguageTranslation('FORM_DEFAULT_TITLE', language[0])}
+              </Text>
               {textQuestion.map((item, i) => {
                 const { questionOrder, question } = item;
                 const Error = inputError[i];
@@ -456,10 +512,10 @@ const FormActionScreen: React.FC<Props> = ({ route }) => {
                       value={handleValue(question?.label)}
                       outlineColor={Colors.iconGray}
                       activeOutlineColor={Colors.lightGreen}
-                      underlineColor="transparent"
-                      activeUnderlineColor="transparent"
-                      underlineColorAndroid="transparent"
-                      mode="outlined"
+                      underlineColor='transparent'
+                      activeUnderlineColor='transparent'
+                      underlineColorAndroid='transparent'
+                      mode='outlined'
                       key={i}
                       theme={{
                         ...theme,
@@ -471,14 +527,18 @@ const FormActionScreen: React.FC<Props> = ({ route }) => {
                         },
                       }}
                       keyboardType={
-                        question?.questionType?.slug === 'phone-number' ? 'phone-pad' : 'default'
+                        question?.questionType?.slug === 'phone-number'
+                          ? 'phone-pad'
+                          : 'default'
                       }
                       returnKeyType={Platform.OS === 'ios' ? 'next' : 'go'}
                       error={Error}
                       label={question?.localeStrings?.label}
                       onChangeText={handleQuestionsList(question, i)}
                     />
-                    <Text style={{ marginTop: 4, color: Colors.error }}>{Error || ''} </Text>
+                    <Text style={{ marginTop: 4, color: Colors.error }}>
+                      {Error || ''}{' '}
+                    </Text>
                   </>
                 );
               })}
@@ -539,7 +599,9 @@ const FormActionScreen: React.FC<Props> = ({ route }) => {
                                 marginTop: 10,
                                 marginBottom: 10,
                               }}
-                              value={choiceValuehandling(question?.localeStrings?.label)}
+                              value={choiceValuehandling(
+                                question?.localeStrings?.label
+                              )}
                             />
                             <Icon
                               onPress={() => {
@@ -553,8 +615,8 @@ const FormActionScreen: React.FC<Props> = ({ route }) => {
                               }}
                               style={styles.dropdownIcon}
                               active
-                              type="MaterialCommunityIcons"
-                              name="menu-down"
+                              type='MaterialCommunityIcons'
+                              name='menu-down'
                             />
                           </Item>
                         </TouchableOpacity>
@@ -589,35 +651,38 @@ const FormActionScreen: React.FC<Props> = ({ route }) => {
                                   borderWidth: 0.5,
                                 }}
                               />
-                              <Content keyboardShouldPersistTaps="handled">
-                                {choiceListItems.map(({ localeStrings }, key) => {
-                                  return (
-                                    <View>
-                                      <TouchableOpacity
-                                        style={styles.buttons}
-                                        key={key}
-                                        onPress={() =>
-                                          handleItems(
-                                            localeStrings?.text,
-                                            label,
-                                            userAnswers,
-                                            QuestionId
-                                          )
-                                        }
-                                      >
-                                        <Text style={{ color: 'white' }}>
-                                          {localeStrings?.text}
-                                        </Text>
-                                      </TouchableOpacity>
-                                      <View
-                                        style={{
-                                          borderColor: Colors.warmNeutralGround,
-                                          borderWidth: 0.5,
-                                        }}
-                                      />
-                                    </View>
-                                  );
-                                })}
+                              <Content keyboardShouldPersistTaps='handled'>
+                                {choiceListItems.map(
+                                  ({ localeStrings }, key) => {
+                                    return (
+                                      <View>
+                                        <TouchableOpacity
+                                          style={styles.buttons}
+                                          key={key}
+                                          onPress={() =>
+                                            handleItems(
+                                              localeStrings?.text,
+                                              label,
+                                              userAnswers,
+                                              QuestionId
+                                            )
+                                          }
+                                        >
+                                          <Text style={{ color: 'white' }}>
+                                            {localeStrings?.text}
+                                          </Text>
+                                        </TouchableOpacity>
+                                        <View
+                                          style={{
+                                            borderColor:
+                                              Colors.warmNeutralGround,
+                                            borderWidth: 0.5,
+                                          }}
+                                        />
+                                      </View>
+                                    );
+                                  }
+                                )}
                               </Content>
                             </ScrollView>
                           </View>
@@ -631,13 +696,15 @@ const FormActionScreen: React.FC<Props> = ({ route }) => {
               <Button
                 disabled={buttonDisabled}
                 onPress={
-                  TermsAndCondition?.questionType?.slug === 'agree-to-terms-and-conditions'
+                  TermsAndCondition?.questionType?.slug ===
+                  'agree-to-terms-and-conditions'
                     ? handleTermsAndCondition
                     : handleSubmit
                 }
                 style={styles.buttonTitle}
                 label={
-                  TermsAndCondition?.questionType?.slug === 'agree-to-terms-and-conditions'
+                  TermsAndCondition?.questionType?.slug ===
+                  'agree-to-terms-and-conditions'
                     ? `${LanguageTranslation('NEXT', language[0])}`
                     : 'Submit' || 'undefined'
                 }
@@ -664,7 +731,7 @@ const FormActionScreen: React.FC<Props> = ({ route }) => {
             </View>
           )}
         </ScrollView>
-      </KeyboardAwareScrollView>
+      </KeyboardAvoidingView>
     </Screen>
   );
 };

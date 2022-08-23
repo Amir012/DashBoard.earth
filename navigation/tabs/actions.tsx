@@ -3,21 +3,21 @@ import { createStackNavigator, CardStyleInterpolators } from '@react-navigation/
 import ActionScreen from 'screens/ActionScreen';
 import { ActionsTabParamList } from './types';
 import { useSegment } from '../../hooks/useSegment';
-import { analytics } from '../../services/analytics';
+import { analytics } from 'services/analytics';
 import { ProgramsDetail } from '../../screens/ProgramsDetailView';
 import FormActionScreen from '../../screens/FormActionScreen';
 
-import YardTreeHome from '../../screens/ActionScreen/YardTreeFlow/YardTreeHomeScreen';
+import YardTreeHome from 'screens/ActionScreen/YardTreeFlow/YardTreeHomeScreen';
 import { useIsFocused } from '@react-navigation/native';
-import NiceJobCongrats from '../../screens/MapScreen/components/WellDoneOverlay/NiceJobQuantitative';
-import NiceJobModal from '../../screens/MapScreen/components/WellDoneOverlay/niceJobModal';
-import ProgramDiscoverScreen from '../../screens/Program/ProgramDiscoverScreen';
-import ProgramLeaderDashboard from '../../screens/ProgramLeader/ProgramLeaderDashboard';
-import LeaderActionResponse from '../../screens/ProgramLeader/LeaderActionResponse';
-import CompostLogScreen from '../../screens/ImpactScreens/CompostLogScreen';
-import CompostMoreInfo from '../../screens/ImpactScreens/CompostMoreInfo';
-import DefaultCongratsScreen from '../../screens/defaultScreen/defaultCongratsScreen';
-import GreatJobOverlay from '../../screens/MapScreen/components/WellDoneOverlay/GreatJobOverlay';
+import NiceJobCongrats from 'screens/MapScreen/components/WellDoneOverlay/NiceJobQuantitative';
+import NiceJobModal from 'screens/MapScreen/components/WellDoneOverlay/niceJobModal';
+import ProgramDiscoverScreen from 'screens/Program/ProgramDiscoverScreen';
+import ProgramLeaderDashboard from 'screens/ProgramLeader/ProgramLeaderDashboard';
+import LeaderActionResponse from 'screens/ProgramLeader/LeaderActionResponse';
+import CompostLogScreen from 'screens/ImpactScreens/CompostLogScreen';
+import CompostMoreInfo from 'screens/ImpactScreens/CompostMoreInfo';
+import DefaultCongratsScreen from 'screens/defaultScreen/defaultCongratsScreen';
+import GreatJobOverlay from 'screens/MapScreen/components/WellDoneOverlay/GreatJobOverlay';
 
 const ActionsStack = createStackNavigator<ActionsTabParamList>();
 

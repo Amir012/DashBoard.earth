@@ -41,12 +41,15 @@ const ProgramDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
 
   // const [createMembership] = useMutation(CREATE_MEMBERSHIP_MUTATION);
 
-  React.useEffect(()=>{
-    if(GroupsData?.groups?.nodes?.length > 0 && Data?.trackGroups?.nodes?.length > 0){
-      const data = Data?.trackGroups?.nodes?.find((item)=> GroupsData?.groups?.nodes?.find((value)=> item?.group?.id === value?.id));
+  React.useEffect(() => {
+    if (GroupsData?.groups?.nodes?.length > 0 && Data?.trackGroups?.nodes?.length > 0) {
+      const data = Data?.trackGroups?.nodes?.find((item) =>
+        GroupsData?.groups?.nodes?.find((value) => item?.group?.id === value?.id)
+      );
+
       setGroupId(data?.group?.id);
     }
-  },[])
+  }, [GroupsData]);
 
   const [GetUSerTrackQuery, { data: trackData, loading: trackLoading, error: trackError }] =
     useLazyQuery(GET_USER_PROGRAM_TRACKS, {
@@ -93,8 +96,8 @@ const ProgramDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
         .then((response) => {
           if (groupId) {
             createGroupMembership({
-              variables: { userId: UserID, groupId},
-            }).then((res)=>console.log(res));
+              variables: { userId: UserID, groupId },
+            }).then((res) => console.log('sdsdsdsdsdsddss', res));
           }
           // createMembership({
           //   variables: {

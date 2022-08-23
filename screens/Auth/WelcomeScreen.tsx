@@ -9,6 +9,7 @@ import {
   Text,
   TouchableOpacity,
   BackHandler,
+  Platform,
 } from 'react-native';
 import Header from 'components/Header';
 import Colors from 'constants/Colors';
@@ -34,7 +35,7 @@ import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplet
 import { analytics } from 'services/analytics';
 import { useSegment } from 'hooks/useSegment';
 import { CREATE_USER_LOCATION, UPDATE_USER_SETTINGS, USER_LOCATION_TYPE } from 'modules/Actions';
-// import { LogBox } from 'react-native';
+import { LogBox } from 'react-native';
 import { styles } from './styles';
 
 interface Props {}
@@ -75,9 +76,9 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   }, [locationTypeData, locationTypeLoading]);
 
-  // useEffect(() => {
-  //   LogBox.ignoreLogs(['VirtualizedLists should never be nested']);
-  // }, []);
+  useEffect(() => {
+    LogBox.ignoreLogs(['VirtualizedLists should never be nested']);
+  }, []);
 
   const [userID, setUserId] = React.useState(null);
   const [Id, setId] = React.useState(null);
@@ -245,7 +246,9 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
   return (
     <Screen style={styles.welcomeContainer}>
       <SafeAreaView style={styles.welcomeContainer}>
-        <KeyboardAvoidingView style={styles.signupScreen}>
+        <KeyboardAvoidingView 
+          behavior={Platform.OS === "ios" ? "padding" : "height"} 
+          style={styles.signupScreen}>
           <ScrollView style={styles.welcomecSrollView} keyboardShouldPersistTaps="handled">
             <Header
               title={LanguageTranslation('WELCOME', language[0])}

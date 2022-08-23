@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, Image, ScrollView, ImageBackground, TouchableOpacity } from 'react-native';
+import { View, Text, Image, ImageBackground, TouchableOpacity } from 'react-native';
+import { ScrollView } from 'react-native-gesture-handler';
 import { styles } from './styles';
 import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
 import { LanguageData, LoggedInUserId, UserInfo } from 'services/state';
@@ -10,7 +11,7 @@ import { useLazyQuery, useQuery } from '@apollo/client';
 import { CURRENT_USER_DATA } from 'modules/Auth';
 import { default as ProgressImage } from 'react-native-image-progress';
 import VersionThreeCard from './components/versionThreeCard';
-import { GET_USER_ACTIONS_TOTAL_COUNT } from 'modules/Objects';
+import { GET_ALL_USER_IMPACTS, GET_USER_ACTIONS_TOTAL_COUNT } from 'modules/Objects';
 import { ActivityIndicator } from 'react-native-paper';
 import Colors from 'constants/Colors';
 import Setting from 'assets/svg/setting.svg';
@@ -28,6 +29,12 @@ const YouScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const { data } = useQuery(CURRENT_USER_DATA);
+  const [GetUserImpact, { data: UserImpacts, loading: UserImpactLoading }] = useLazyQuery(
+    GET_ALL_USER_IMPACTS,
+    {
+      fetchPolicy: 'network-only',
+    }
+  );
   const [ActionTotalCount, { data: TotalCountData, loading: TotalCountLoading }] = useLazyQuery(
     GET_USER_ACTIONS_TOTAL_COUNT,
     {
@@ -36,6 +43,11 @@ const YouScreen: React.FC<Props> = ({ navigation, route }) => {
   );
 
   useEffect(() => {
+    GetUserImpact({
+      variables: {
+        userId: loggedInUserId,
+      },
+    });
     ActionTotalCount({
       variables: {
         first: 100,
@@ -74,7 +86,10 @@ const YouScreen: React.FC<Props> = ({ navigation, route }) => {
         style={styles.youScreenBackImg}
         source={require('../../assets/images/YouBackground.png')}
       >
-        <TouchableOpacity style={{ alignSelf: 'center' }} onPress={handleProfilePicture}>
+        <TouchableOpacity
+          style={{ alignSelf: 'center', width: 90, height: 90 }}
+          onPress={handleProfilePicture}
+        >
           {data?.getCurrentUser?.profilePicture?.url ? (
             <ProgressImage
               renderIndicator={() => <ActivityIndicator color={Colors.boldGreenGround} />}
@@ -90,24 +105,27 @@ const YouScreen: React.FC<Props> = ({ navigation, route }) => {
           )}
           <Image style={styles.plusButton} source={require('../../assets/images/plusButton.png')} />
         </TouchableOpacity>
-        <ScrollView style={{ marginTop: 100 }} bounces={false} showsVerticalScrollIndicator={false}>
+        <ScrollView style={{ marginTop: 26 }} bounces={false} showsVerticalScrollIndicator={false}>
           {TotalCountLoading ? (
             <ActivityIndicator color={Colors.boldGreenGround} />
           ) : (
             <>
               {TotalCountData?.userTracks?.totalCount === 0 &&
               TotalCountData?.user?.userSavedActions?.totalCount === 0 ? (
-                <NoProgramCard onPress={() => navigation.navigate('ProgramDiscoveryList')} />
+                <NoProgramCard
+                // onPress={() => navigation.navigate('ProgramDiscoveryList')}
+                />
               ) : TotalCountData?.userTracks?.totalCount > 0 &&
                 TotalCountData?.user?.userSavedActions?.totalCount > 0 ? (
                 <VersionThreeCard
-                  onPress={() => navigation.navigate('ProgramDiscoveryList')}
+                  impactData={UserImpacts}
+                  // onPress={() => navigation.navigate('ProgramDiscoveryList')}
                   onPressSavedAction={() => navigation.navigate('YouSavedScreen')}
                   onPressAction={() => navigation.navigate('YourActionScreen')}
                 />
               ) : (
                 <VersionTwoCard
-                  onPress={() => navigation.navigate('ProgramDiscoveryList')}
+                  // onPress={() => navigation.navigate('ProgramDiscoveryList')}
                   onPressSavedAction={() => navigation.navigate('YouSavedScreen')}
                   onPressAction={() => navigation.navigate('YourActionScreen')}
                 />

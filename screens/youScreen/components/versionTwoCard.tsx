@@ -30,11 +30,11 @@ const VersionTwoCard: React.FC<Props> = ({ onPress, onPressSavedAction, onPressA
         description={LanguageTranslation('ACTIONS_YOU_HAVE_TAKEN_SUBTITLE', language[0])}
         onPress={onPressAction}
       />
-      <Button
+      {/* <Button
         onPress={onPress}
         style={styles.versionTwoBtn}
         label={LanguageTranslation('BROWSE_PROGRAMS', language[0])}
-      />
+      /> */}
     </View>
   );
 };

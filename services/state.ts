@@ -1,4 +1,4 @@
-import { UserAction } from './../modules/Actions';
+import { UserAction } from 'modules/Actions';
 import { atom } from 'recoil';
 
 export const newUserActionState = atom<UserAction | null>({
@@ -62,7 +62,7 @@ export const BranchParamsList = atom({
 });
 
 export const userActionState = atom({
-  key: "true",
+  key: true,
   default: {},
 });
 

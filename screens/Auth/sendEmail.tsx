@@ -1,14 +1,14 @@
 import React from 'react';
 import { Image, SafeAreaView, ScrollView, KeyboardAvoidingView, Platform } from 'react-native';
-import Header from '../../components/Header';
-import RegularText from '../../components/RegularText';
-import Colors from '../../constants/Colors';
-import Screen from '../../components/Screen';
-import Button from '../../components/Button';
+import Header from 'components/Header';
+import RegularText from 'components/RegularText';
+import Colors from 'constants/Colors';
+import Screen from 'components/Screen';
+import Button from 'components/Button';
 import { images } from '../../assets/images';
-import { LanguageTranslation } from '../../utils/LanguageData';
+import { LanguageTranslation } from 'utils/LanguageData';
 import { useRecoilState } from 'recoil';
-import { LanguageData } from '../../services/state';
+import { LanguageData } from 'services/state';
 import { styles } from './styles';
 
 const SendEmailScreen: React.FC = ({ navigation }) => {

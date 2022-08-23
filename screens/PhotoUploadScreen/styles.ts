@@ -242,6 +242,12 @@ export const styles = StyleSheet.create({
     marginTop: 26,
     backgroundColor: Colors.lightGreen,
   },
+  // Back ButtonCopy
+  backButton: {
+    marginHorizontal: 26,
+    alignSelf: 'flex-start',
+    marginTop: 52,
+  },
 });
 
 export const mdStyles = StyleSheet.create({

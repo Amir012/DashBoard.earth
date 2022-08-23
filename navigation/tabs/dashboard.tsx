@@ -1,7 +1,6 @@
 import React from 'react';
 import { createStackNavigator } from '@react-navigation/stack';
 import MyDashboardScreen from 'screens/MyDashboardScreen';
-import { TreeDetailScreen } from 'screens/MyDashboardScreen/tabs/TreeDetailView';
 import { DashboardTabParamList } from './types';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { ProfileSettings } from 'screens/Profile';
@@ -14,9 +13,9 @@ import Colors from 'constants/Colors';
 import YouScreen from 'screens/youScreen/YouScreen';
 import YourActionScreen from 'screens/youScreen/YourActionScreen';
 import YouSavedScreen from 'screens/youScreen/YouSavedScreen';
+import UserSettingScreen from 'screens/userSettingScreen/UserSettingScreen';
 import ResetPasswordScreen from 'screens/userSettingScreen/ResetPasswordScreen';
 import UserAccountDetails from 'screens/userSettingScreen/UserAccountDetails';
-import UserSettingScreen from '../../screens/userSettingScreen/UserSettingScreen';
 const DashboardStack = createStackNavigator<DashboardTabParamList>();
 
 const DashboardNavigator = ({ navigation }) => {
@@ -75,13 +74,6 @@ const DashboardNavigator = ({ navigation }) => {
       <DashboardStack.Screen
         name="userAvatarScreen"
         component={UserAvatarScreen}
-        options={{
-          headerShown: false,
-        }}
-      />
-      <DashboardStack.Screen
-        name="TreeDetailView"
-        component={TreeDetailScreen}
         options={{
           headerShown: false,
         }}

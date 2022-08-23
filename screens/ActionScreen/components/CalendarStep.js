@@ -1,7 +1,6 @@
 import * as Calendar from 'expo-calendar';
 import moment from 'moment';
-// import * as Localization from 'expo-localization';
-import Localization from 'expo';
+import * as Localization from 'expo-localization';
 import * as Linking from 'expo-linking';
 
 export const _askForCalendarPermissions = async (multiStepData, calendarData, steps, data, completeUserAction) => {

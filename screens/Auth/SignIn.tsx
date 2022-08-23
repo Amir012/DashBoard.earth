@@ -10,22 +10,22 @@ import {
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useApolloClient, useMutation } from '@apollo/client';
-import Header from '../../components/Header';
-import Colors from '../../constants/Colors';
-import Screen from '../../components/Screen';
-import Button from '../../components/Button';
-import Input from '../../components/Input';
+import Header from 'components/Header';
+import Colors from 'constants/Colors';
+import Screen from 'components/Screen';
+import Button from 'components/Button';
+import Input from 'components/Input';
 import { TextInput } from 'react-native-paper';
-import { LOGIN, IS_LOGGED_IN, USER_ID, LoginResponse } from '../../modules/Auth';
-import { ACCESS_TOKEN } from '../../services/storage';
-import { analytics } from '../../services/analytics';
-import { useSegment } from '../../hooks/useSegment';
+import { LOGIN, IS_LOGGED_IN, USER_ID, LoginResponse } from 'modules/Auth';
+import { ACCESS_TOKEN } from 'services/storage';
+import { analytics } from 'services/analytics';
+import { useSegment } from 'hooks/useSegment';
 import { isEmailValid } from './helpers';
-import { LanguageTranslation } from '../../utils/LanguageData';
-import { LanguageData } from '../../services/state';
-import Typography from '../../constants/Typography';
+import { LanguageTranslation } from 'utils/LanguageData';
+import { LanguageData } from 'services/state';
+import Typography from 'constants/Typography';
 import { useRecoilValue } from 'recoil';
-import LoadingButton from '../../components/LoadinButton';
+import LoadingButton from 'components/LoadinButton';
 import { styles } from './styles';
 
 const SignInScreen: React.FC = ({ navigation }) => {

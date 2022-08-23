@@ -14,8 +14,8 @@ import Screen from 'components/Screen';
 import Markdown from 'react-native-markdown-renderer';
 import LearnMoreModal from 'components/LearnMoreModal';
 import RBSheet from 'react-native-raw-bottom-sheet';
-import { useRecoilState, useSetRecoilState } from 'recoil';
-import { ImpactValue, LanguageData, userActionState } from '../../../../services/state';
+import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
+import { FromYouTab, ImpactValue, LanguageData, userActionState } from '../../../../services/state';
 import Typography from 'constants/Typography';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { countValue } from 'screens/ProgramsDetailView/ProgramRefectorFunction';
@@ -26,6 +26,8 @@ interface Props {
 const NiceJobCongrats: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilState(LanguageData);
   const ImpactValues = useRecoilState(ImpactValue);
+  const setFromYouTab = useSetRecoilState(FromYouTab);
+  const fromYouTab = useRecoilValue(FromYouTab);
   const setUserAction = useSetRecoilState(userActionState);
   const [orderOne, setOrderOne] = useState();
   const [orderTwo, setOrderTwo] = useState();
@@ -59,12 +61,18 @@ const NiceJobCongrats: React.FC<Props> = ({ navigation, route }) => {
   const handleGetStarted = useCallback(() => {
     if (trackId || navigateToYou) {
       setUserAction(true);
-      navigation.navigate('ProgramsDetail', { trackId });
+      if (fromYouTab) {
+        navigation.goBack();
+        setFromYouTab(false);
+      } else {
+        navigation.navigate('ProgramsDetail', { trackId });
+      }
     } else {
       setUserAction(true);
       navigation.navigate('ProgramDiscoveryList');
     }
   }, []);
+
   const handleLearnMore = useCallback(() => {
     navigation.navigate('NiceJobModal', {
       Data: impactData?.action?.impactsByActionImpactActionIdAndImpactId?.nodes[0],

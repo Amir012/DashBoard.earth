@@ -66,15 +66,20 @@ const CompostLogScreen: React.FC<Props> = ({ navigation, route }) => {
 
   React.useEffect(() => {
     if (TreesData?.tracks.nodes[0]?.objects?.nodes?.length > 0 && objectTypeData?.length > 0) {
-      const ObjectData: any = [];
-      objectTypeData?.map((item) => {
-        const result = TreesData?.tracks?.nodes[0]?.objects?.nodes.filter(
-          (val) => val?.type?.name === item?.name
-        );
-        if (result.length > 0) {
-          ObjectData.push({ nodes: [...result], objectType: item?.name });
-        }
-      });
+      let ObjectData: any = [];
+      const objectType = ObjectType ?? 'Tree';
+      if (ObjectType !== undefined) {
+        objectTypeData?.map((item) => {
+          const result = TreesData?.tracks?.nodes[0]?.objects?.nodes.filter(
+            (val) => val?.type?.name === item?.name && objectType === val?.type?.name
+          );
+          if (result.length > 0) {
+            ObjectData.push({ nodes: [...result], objectType: item?.name });
+          }
+        });
+      } else {
+        ObjectData = null;
+      }
       setObjectsData(ObjectData);
     }
   }, [TreesData]);
@@ -205,7 +210,11 @@ const CompostLogScreen: React.FC<Props> = ({ navigation, route }) => {
               editable={false}
             />
           ) : null}
-          <Modal isVisible={visible} onDismiss={() => setVisible(false)}>
+          <Modal
+            onBackdropPress={() => setVisible(false)}
+            isVisible={visible}
+            onDismiss={() => setVisible(false)}
+          >
             <View style={styles.modal}>
               <Content keyboardShouldPersistTaps="handled">
                 {ObjectsData ? (

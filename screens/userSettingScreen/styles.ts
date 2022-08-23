@@ -20,7 +20,7 @@ export const styles = StyleSheet.create({
   },
   userSettingBackImg: {
     width: '100%',
-    height: 950,
+    height: 1070,
     marginTop: 40,
   },
   userSettingScroll: {
@@ -32,7 +32,6 @@ export const styles = StyleSheet.create({
     marginHorizontal: 26,
     borderBottomColor: Colors.lightBrume,
     borderBottomWidth: 2,
-    marginTop: 40,
   },
   languageBtnTitle: {
     ...Typography.HeadingSmall,
@@ -87,37 +86,48 @@ export const styles = StyleSheet.create({
     marginHorizontal: 26,
     borderBottomColor: Colors.lightBrume,
     borderBottomWidth: 2,
-    height: 135,
   },
   popUpModal: {
-    height: 135,
-    width: 226,
-    alignSelf: 'flex-end',
-    backgroundColor: Colors.waterGreen,
-    position: 'absolute',
+    marginTop: 7,
+    backgroundColor: Colors.warmNaturalType,
     borderTopLeftRadius: 25,
     borderBottomRightRadius: 25,
   },
   popupTitle: {
-    marginLeft: 21,
-    marginRight: 6,
-    marginTop: 23,
+    marginLeft: 26,
+    marginRight: 13,
+    marginTop: 22,
     ...Typography.Bodyregular,
     color: Colors.black,
   },
   popupBorder: {
     borderWidth: 1,
-    borderColor: Colors.lightGround400,
-    marginTop: 24,
+    borderColor: Colors.lightBrume,
+    marginTop: 26,
   },
   popupRowView: {
-    flex: 1,
+    width: '100%',
     flexDirection: 'row',
-    justifyContent: 'space-evenly',
+    borderBottomRightRadius: 25,
+  },
+  popupViewOne: {
+    alignSelf: 'center',
+    width: '50%',
+    backgroundColor: Colors.waterGreen,
+    paddingVertical: 19,
+  },
+  popupView: {
+    alignSelf: 'center',
+    width: '49.5%',
+    backgroundColor: Colors.lightGreen,
+    paddingVertical: 19,
+    borderBottomRightRadius: 25,
   },
   popupBtnText: {
     color: Colors.primaryGround900,
-    ...Typography.Bodyregular,
+    ...Typography.ButtonCopy,
+    textTransform: 'uppercase',
+    textAlign: 'center',
   },
   popupVerticalBorder: {
     borderWidth: 1,
@@ -185,7 +195,7 @@ export const styles = StyleSheet.create({
   resetPasswordBtn: {
     backgroundColor: Colors.lightGreen,
     marginHorizontal: 26,
-    marginVertical: 26,
+    marginBottom: 26,
   },
   loadingBtn: {
     backgroundColor: Colors.lightGreen,
@@ -215,7 +225,7 @@ export const styles = StyleSheet.create({
   },
   detailBackImg: {
     width: '100%',
-    height: 780,
+    height: 730,
     marginTop: 42,
   },
 });

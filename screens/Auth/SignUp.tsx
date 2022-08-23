@@ -8,11 +8,11 @@ import {
   Text,
   TouchableOpacity,
 } from 'react-native';
-import Colors from '../../constants/Colors';
-import BackBold from '../../assets/svg/BackBold.svg';
-import Screen from '../../components/Screen';
-import Button from '../../components/Button';
-import Input from '../../components/Input';
+import Colors from 'constants/Colors';
+import BackBold from 'assets/svg/BackBold.svg';
+import Screen from 'components/Screen';
+import Button from 'components/Button';
+import Input from 'components/Input';
 import { RouteProp } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RootStackParamList } from 'navigation/types';
@@ -24,21 +24,21 @@ import {
   RegisterResponse,
   USER_ID,
   SEND_EMAIL_VERIFICATION,
-} from '../../modules/Auth';
+} from 'modules/Auth';
 import { GET_ORGANIZATION } from '../../modules/Actions';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { ACCESS_TOKEN } from '../../services/storage';
-import RegularText from '../../components/RegularText';
-import { termsURI } from '../../services/links';
-import { analytics } from '../../services/analytics';
-import { useSegment } from '../../hooks/useSegment';
+import { ACCESS_TOKEN } from 'services/storage';
+import RegularText from 'components/RegularText';
+import { termsURI } from 'services/links';
+import { analytics } from 'services/analytics';
+import { useSegment } from 'hooks/useSegment';
 import { isEmailValid, isPasswordValid, isPasswordsMatch, isNameValid } from './helpers';
 import { TextInput } from 'react-native-paper';
 import { BranchParamsList, LanguageData, LoggedInUserId } from '../../services/state';
 import { useRecoilValue, useSetRecoilState } from 'recoil';
-import Typography from '../../constants/Typography';
-import { LanguageTranslation } from '../../utils/LanguageData';
-import LoadingButton from '../../components/LoadinButton';
+import Typography from 'constants/Typography';
+import { LanguageTranslation } from 'utils/LanguageData';
+import LoadingButton from 'components/LoadinButton';
 import { styles } from './styles';
 interface Props {
   navigation: StackNavigationProp<RootStackParamList, 'SignUp'>;
@@ -189,9 +189,11 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
           data: { getCurrentUserId: userId },
         });
         const displayName = `${firstName} ${lastName.charAt(0).toUpperCase()}`;
-        createUserSettings({ variables: { userId, displayName } }).then(async (res) => {
-          await AsyncStorage.setItem('ID', res?.data?.createUserSetting?.userSetting?.id);
-        });
+        createUserSettings({ variables: { userId, displayName, firstName, lastName } }).then(
+          async (res) => {
+            await AsyncStorage.setItem('ID', res?.data?.createUserSetting?.userSetting?.id);
+          }
+        );
         analytics.identify(userId);
         analytics.alias();
         Segment.identify(userId);

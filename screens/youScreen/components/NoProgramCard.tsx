@@ -18,11 +18,11 @@ const NoProgramCard: React.FC<Props> = ({ onPress }) => {
       <Text style={styles.noProgramTitle}>
         {LanguageTranslation('YOU_SCREEN_NO_PROGRAMS_TEXT', language[0])}
       </Text>
-      <Button
+      {/* <Button
         onPress={onPress}
         style={styles.noProgramBtn}
         label={LanguageTranslation('BROWSE_PROGRAMS', language[0])}
-      />
+      /> */}
     </View>
   );
 };

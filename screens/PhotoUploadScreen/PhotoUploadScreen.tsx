@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { View, StyleSheet, ScrollView, Image } from 'react-native';
+import { View, StyleSheet, ScrollView, Image, TouchableOpacity } from 'react-native';
 import {
   ACTION_DETAILS,
   INCOMPLETE_USER_ACTIONS,
@@ -14,6 +14,7 @@ import { useSegment } from 'hooks/useSegment';
 import { ReactNativeFile } from 'apollo-upload-client';
 import { AddAttributes, CreateObject, OBJECT_LIST, UpdateObjectPicture } from 'modules/Objects';
 import * as mime from 'react-native-mime-types';
+import BackBold from 'assets/svg/BackBold.svg';
 import { useActionSheet } from '@expo/react-native-action-sheet';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as ImagePicker from 'expo-image-picker';
@@ -89,7 +90,7 @@ const PhotoUploadScreen = ({ route, navigation }) => {
   }, []);
 
   useEffect(() => {
-    if(simplePhotoUplloading && file){
+    if (simplePhotoUplloading && file) {
       handleGetStarted();
     }
   }, [specificLoading]);
@@ -230,9 +231,9 @@ const PhotoUploadScreen = ({ route, navigation }) => {
       setImageData(result);
       setImage(result?.uri);
       setLoading(false);
-      if(simplePhotoUplloading){
-        setSpecificLoading(true)
-      }else{
+      if (simplePhotoUplloading) {
+        setSpecificLoading(true);
+      } else {
         setImageLoading(false);
       }
     }
@@ -301,14 +302,14 @@ const PhotoUploadScreen = ({ route, navigation }) => {
         setLoading(false);
         callSegmentForPhoto('action item - verification photo upload completed');
         if (stepData?.itemType?.name === 'update object avatar image') {
-          if(!simplePhotoUplloading){
+          if (!simplePhotoUplloading) {
             if (fromYouTab) {
               setFromYouTab(false);
               navigation.navigate('TreeActionScreen', { id: actionId });
             } else {
               navigation.navigate('ActionScreen', { id: actionId });
             }
-          }else{
+          } else {
             navigation.replace('RegisterSuccessScreen', {
               id: actionId,
               data: response,
@@ -330,6 +331,9 @@ const PhotoUploadScreen = ({ route, navigation }) => {
   };
   return (
     <ScrollView style={styles.photoUploadContainer} showsVerticalScrollIndicator={false}>
+      <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
+        <BackBold width={18} color={Colors.touchResponsiveItems} />
+      </TouchableOpacity>
       {!imageLoading ? (
         <>
           {image ? (

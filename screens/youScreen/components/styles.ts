@@ -46,7 +46,7 @@ export const styles = StyleSheet.create({
     marginHorizontal: 26,
     backgroundColor: Colors.lightGreen,
     marginTop: 79,
-    marginBottom: 200,
+    marginBottom: 260,
   },
 
   // You Button
@@ -112,6 +112,7 @@ export const styles = StyleSheet.create({
     marginHorizontal: 26,
     backgroundColor: Colors.warmNaturalType,
     marginTop: 13,
+    borderRadius: 15,
   },
   GifText: {
     ...Typography.HeadingSmall,
@@ -138,6 +139,7 @@ export const styles = StyleSheet.create({
     marginHorizontal: 26,
   },
   impactView: {
+    width: 350,
     marginHorizontal: 26,
     marginTop: 40,
     backgroundColor: Colors.waterGreen,
@@ -192,7 +194,11 @@ export const styles = StyleSheet.create({
     marginTop: 20,
   },
   impactImg: {
+    borderRadius: 20,
+    marginLeft: 10,
+    marginBottom: 10,
     height: 98,
+    width: 100,
   },
   impactDes: {
     flex: 1,

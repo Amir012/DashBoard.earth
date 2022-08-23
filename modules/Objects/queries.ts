@@ -280,3 +280,39 @@ export const GET_USER_ACTIONS_TOTAL_COUNT = gql`
     }
   }
 `;
+
+export const GET_ALL_USER_IMPACTS = gql`
+  query GetAllUserImpacts($userId: UUID!) {
+    userTracks(condition: { userId: $userId }) {
+      totalCount
+      nodes {
+        trackId
+        track {
+          name
+          trackActions {
+            nodes {
+              action {
+                id
+                title
+                userActions {
+                  totalCount
+                }
+                actionImpacts {
+                  nodes {
+                    impact {
+                      icon
+                      description
+                      richDescription
+                      impactUnitValue
+                      dataTags
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+`;
