@@ -10,7 +10,14 @@ import { RecoilRoot } from 'recoil';
 import useCachedResources from './hooks/useCachedResources';
 import useColorScheme from './hooks/useColorScheme';
 import Navigation from './navigation';
-import { useFonts, Lato_700Bold, Lato_400Regular, DelaGothicOne } from '@expo-google-fonts/lato';
+import { NativeBaseProvider } from 'native-base';
+
+import {
+  useFonts,
+  Lato_700Bold,
+  Lato_400Regular,
+  DelaGothicOne,
+} from '@expo-google-fonts/lato';
 // import LogRocket from '@logrocket/react-native';
 
 export default function App() {
@@ -31,7 +38,6 @@ export default function App() {
     return null;
   }
 
-
   LogBox.ignoreAllLogs();
 
   // LogBox.ignoreLogs([
@@ -45,16 +51,18 @@ export default function App() {
 
   return (
     <SafeAreaProvider>
-      <ActionSheetProvider>
-        <ApolloProvider client={apiClient}>
-          <RecoilRoot>
-            <Host>
-              <Navigation colorScheme={colorScheme} />
-            </Host>
-            <StatusBar />
-          </RecoilRoot>
-        </ApolloProvider>
-      </ActionSheetProvider>
+      <NativeBaseProvider>
+        <ActionSheetProvider>
+          <ApolloProvider client={apiClient}>
+            <RecoilRoot>
+              <Host>
+                <Navigation colorScheme={colorScheme} />
+              </Host>
+              <StatusBar />
+            </RecoilRoot>
+          </ApolloProvider>
+        </ActionSheetProvider>
+      </NativeBaseProvider>
     </SafeAreaProvider>
   );
 }

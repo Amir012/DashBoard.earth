@@ -9,7 +9,7 @@ import {
 import BackArrow from 'assets/svg/back-dark.svg';
 import Colors from 'constants/Colors';
 import { styles } from '../styles';
-// import CheckBox from 'react-native-check-box';
+import { CheckBox } from 'react-native-paper';
 import Input from 'components/Input';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { useRecoilState } from 'recoil';
@@ -44,11 +44,11 @@ const CommitCareScreen: React.FC<Props> = ({ navigation, route }) => {
           a program representative access to check on the health of my tree.
         </Text>
         <View style={styles.commitRowView}>
-          {/* <CheckBox
-            onClick={() => (checked ? setChecked(false) : setChecked(true))}
-            isChecked={checked}
+          <CheckBox
+            onPress={() => (checked ? setChecked(false) : setChecked(true))}
+            status={checked}
             checkBoxColor={Colors.boldGreenGround}
-          /> */}
+          />
           <Text style={styles.commitAgreeText}>
             Yes, I agree to the terms of care.
           </Text>

@@ -52,6 +52,7 @@
     "expo-updates": "~0.13.4",
     "expo-web-browser": "~10.2.1",
     "hyphen": "^1.6.4",
+    "lodash.get": "^4.4.2",
     "moment": "^2.29.4",
     "native-base": "^3.4.13",
     "punycode": "^2.1.1",

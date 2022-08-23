@@ -10,9 +10,8 @@ import {
 import React, { useState, useEffect, useRef } from 'react';
 import Screen from 'components/Screen';
 import Button from 'components/Button';
-// import CheckBox from 'react-native-check-box';
 import Header from 'components/Header';
-import { useTheme, TextInput } from 'react-native-paper';
+import { Checkbox, useTheme, TextInput } from 'react-native-paper';
 import { Styles } from './styles';
 import Colors from '../../constants/Colors';
 import { SubmissionState } from './submissionState';
@@ -28,7 +27,7 @@ import { useRecoilValue } from 'recoil';
 import { LoggedInUserId } from '../../services/state';
 import RBSheet from 'react-native-raw-bottom-sheet';
 import BottomTermsAndCondition from '../../components/BottomTermsAndCondition';
-import { Input, Item, Icon, Content } from 'native-base';
+import { Input, HStack, Icon } from 'native-base';
 import Modal from 'react-native-modal';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { useRecoilState } from 'recoil';
@@ -550,12 +549,14 @@ const FormActionScreen: React.FC<Props> = ({ route }) => {
                   <>
                     {question?.questionType?.slug === 'checkbox' ? (
                       <View style={styles.checked}>
-                        {/* <CheckBox
-                          onClick={() => handleCheckBox(userAnswers, question, i)}
-                          isChecked={CheckValuehandling(question?.label)}
+                        <Checkbox
+                          onPress={() =>
+                            handleCheckBox(userAnswers, question, i)
+                          }
+                          status={CheckValuehandling(question?.label)}
                           checkBoxColor={Colors.boldGreenGround}
                           style={styles.checkbox}
-                        /> */}
+                        />
                         <Text
                           style={{
                             flex: 1,
@@ -581,44 +582,42 @@ const FormActionScreen: React.FC<Props> = ({ route }) => {
                             )
                           }
                         >
-                          <Item style={{ paddingTop: 0, margin: 0 }}>
-                            <Input
-                              editable={false}
-                              placeholder={`select ${question?.localeStrings?.label}`}
-                              onTouchStart={() =>
-                                handleMultipleItems(
-                                  question?.id,
-                                  question?.template.values?.nodes,
-                                  question?.localeStrings?.label,
-                                  questionOrder,
-                                  i
-                                )
-                              }
-                              style={{
-                                color: Colors.primaryGround900,
-                                marginTop: 10,
-                                marginBottom: 10,
-                              }}
-                              value={choiceValuehandling(
-                                question?.localeStrings?.label
-                              )}
-                            />
-                            <Icon
-                              onPress={() => {
-                                handleMultipleItems(
-                                  question?.id,
-                                  question?.template.values?.nodes,
-                                  question?.localeStrings?.label,
-                                  questionOrder,
-                                  i
-                                );
-                              }}
-                              style={styles.dropdownIcon}
-                              active
-                              type='MaterialCommunityIcons'
-                              name='menu-down'
-                            />
-                          </Item>
+                          <Input
+                            editable={false}
+                            placeholder={`select ${question?.localeStrings?.label}`}
+                            onTouchStart={() =>
+                              handleMultipleItems(
+                                question?.id,
+                                question?.template.values?.nodes,
+                                question?.localeStrings?.label,
+                                questionOrder,
+                                i
+                              )
+                            }
+                            style={{
+                              color: Colors.primaryGround900,
+                              marginTop: 10,
+                              marginBottom: 10,
+                            }}
+                            value={choiceValuehandling(
+                              question?.localeStrings?.label
+                            )}
+                          />
+                          <Icon
+                            onPress={() => {
+                              handleMultipleItems(
+                                question?.id,
+                                question?.template.values?.nodes,
+                                question?.localeStrings?.label,
+                                questionOrder,
+                                i
+                              );
+                            }}
+                            style={styles.dropdownIcon}
+                            active
+                            type='MaterialCommunityIcons'
+                            name='menu-down'
+                          />
                         </TouchableOpacity>
                         <Modal
                           onBackdropPress={() => setVisible(false)}
@@ -651,39 +650,34 @@ const FormActionScreen: React.FC<Props> = ({ route }) => {
                                   borderWidth: 0.5,
                                 }}
                               />
-                              <Content keyboardShouldPersistTaps='handled'>
-                                {choiceListItems.map(
-                                  ({ localeStrings }, key) => {
-                                    return (
-                                      <View>
-                                        <TouchableOpacity
-                                          style={styles.buttons}
-                                          key={key}
-                                          onPress={() =>
-                                            handleItems(
-                                              localeStrings?.text,
-                                              label,
-                                              userAnswers,
-                                              QuestionId
-                                            )
-                                          }
-                                        >
-                                          <Text style={{ color: 'white' }}>
-                                            {localeStrings?.text}
-                                          </Text>
-                                        </TouchableOpacity>
-                                        <View
-                                          style={{
-                                            borderColor:
-                                              Colors.warmNeutralGround,
-                                            borderWidth: 0.5,
-                                          }}
-                                        />
-                                      </View>
-                                    );
-                                  }
-                                )}
-                              </Content>
+                              {choiceListItems.map(({ localeStrings }, key) => {
+                                return (
+                                  <View>
+                                    <TouchableOpacity
+                                      style={styles.buttons}
+                                      key={key}
+                                      onPress={() =>
+                                        handleItems(
+                                          localeStrings?.text,
+                                          label,
+                                          userAnswers,
+                                          QuestionId
+                                        )
+                                      }
+                                    >
+                                      <Text style={{ color: 'white' }}>
+                                        {localeStrings?.text}
+                                      </Text>
+                                    </TouchableOpacity>
+                                    <View
+                                      style={{
+                                        borderColor: Colors.warmNeutralGround,
+                                        borderWidth: 0.5,
+                                      }}
+                                    />
+                                  </View>
+                                );
+                              })}
                             </ScrollView>
                           </View>
                         </Modal>
