@@ -10,7 +10,7 @@ import { ScrollView } from 'react-native-gesture-handler';
 import { styles } from './styles';
 import { analytics } from 'services/analytics';
 import { useSegment } from 'hooks/useSegment';
-// import { Restart } from 'fiction-expo-restart';
+import * as Updates from 'expo-updates';
 import { termsURI } from 'services/links';
 import { IS_LOGGED_IN } from 'modules/Auth';
 import { useRecoilState, useRecoilValue, useResetRecoilState } from 'recoil';
@@ -73,7 +73,7 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
         $selected_language: 'en-us',
       });
       setLanguage('en-us');
-      // Restart();
+      Updates.reloadAsync();
     })();
   };
   const handleSpenish = () => {
@@ -92,7 +92,7 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
         $selected_language: 'es-mx',
       });
       setLanguage('es-mx');
-      // Restart();
+      Updates.reloadAsync();
     })();
   };
 
