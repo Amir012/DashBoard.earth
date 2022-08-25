@@ -10,12 +10,12 @@ import VersionTwoCard from './components/versionTwoCard';
 import { useLazyQuery, useQuery } from '@apollo/client';
 import { CURRENT_USER_DATA } from 'modules/Auth';
 import { default as ProgressImage } from 'react-native-image-progress';
-import VersionThreeCard from './components/versionThreeCard';
 import { GET_ALL_USER_IMPACTS, GET_USER_ACTIONS_TOTAL_COUNT } from 'modules/Objects';
 import { ActivityIndicator } from 'react-native-paper';
 import Colors from 'constants/Colors';
 import Setting from 'assets/svg/setting.svg';
 import TitleText from 'components/TitleText';
+import YouImpactDetailScreen from './components/youImpactDetailScreen';
 
 const YouScreen: React.FC<Props> = ({ navigation, route }) => {
   const setUserInfo = useSetRecoilState(UserInfo);
@@ -23,6 +23,10 @@ const YouScreen: React.FC<Props> = ({ navigation, route }) => {
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const [firstLetter, setFirstLetter] = useState();
   const [secondLetter, setSecondLetter] = useState();
+  const [filteredImpactdata, setFilteredImpactdata] = useState();
+  const [filteredImpactdata1_1, setFilteredImpactdata1_1] = useState();
+  const [filteredImpactdata1_2, setFilteredImpactdata1_2] = useState();
+  const [filteredImpactdata1_3, setFilteredImpactdata1_3] = useState();
 
   const handleSettingNavigation = () => {
     navigation.navigate('UserSettingScreen');
@@ -41,6 +45,102 @@ const YouScreen: React.FC<Props> = ({ navigation, route }) => {
       fetchPolicy: 'network-only',
     }
   );
+
+  const getImpactSeparatelist = (Tag1_1, tagStr) => {
+    let impactValue1_1:any = [];
+      Tag1_1?.map((value)=>{
+        const tagValue = value.substr(11,1);
+        UserImpacts?.userTracks?.nodes?.map((item) => {
+          item?.track?.trackActions?.nodes?.map((trackActions) => {
+            if (trackActions?.action?.actionImpacts?.nodes?.length > 0) {
+              trackActions?.action?.actionImpacts?.nodes?.map(({ impact }) =>
+                impact?.dataTags?.map((tag) => {
+                  if (tag === `you-impact-${tagValue}-${tagStr}`) {
+                    impactValue1_1.push({impact,
+                      actionTitle: trackActions?.action?.localeStrings?.title,
+                      totalCount: trackActions?.action?.userActions?.totalCount});
+                  }
+                })
+              );
+            }
+          });
+        });
+      });
+      return impactValue1_1;
+  }
+
+  useEffect(()=>{
+    if(UserImpacts?.userTracks?.nodes?.length > 0){
+      let displayData: any = [];
+      let actionAdded = false;
+      UserImpacts?.userTracks?.nodes?.map((item) => {
+        item?.track?.trackActions?.nodes?.map((trackActions) => {
+          if (trackActions?.action?.actionImpacts?.nodes?.length > 0) {
+            actionAdded = false;
+            trackActions?.action?.actionImpacts?.nodes?.map(({ impact }) =>
+              impact?.dataTags?.map((tag) => {
+                const tagValue = tag.substr(11,1);
+                if (tag === `you-impact-${tagValue}-1` && actionAdded === false) {
+                  actionAdded = true;
+                  displayData.push(trackActions?.action);
+                }
+              })
+            );
+          }
+        });
+      });
+      const TagValue1_1 = {};
+      displayData?.forEach((x) => {
+        actionAdded = false;
+        x?.actionImpacts?.nodes?.map(({impact})=>{
+          impact?.dataTags?.map((tag) => {
+            const tagValue = tag.substr(11,1);
+            if (tag === `you-impact-${tagValue}-1` && actionAdded === false) {
+              let tagIs = `you-impact-${tagValue}-1`;
+              actionAdded = true;
+              TagValue1_1[tagIs] = (TagValue1_1[tagIs] || 0) + 1;
+            }
+          })
+        });
+      });
+      const Tag1_1 = Object.keys(TagValue1_1);
+      Tag1_1?.sort();
+
+      let finalImpactArray: any = [];
+      let unitValue = 0;
+      let finalValue = 0;
+      Tag1_1?.map((value)=>{
+        unitValue = 0;
+        finalValue = 0;
+        displayData?.map((item)=>{
+          item?.actionImpacts?.nodes?.map(({impact})=>{
+            impact?.dataTags?.map((tag) => {
+              if (value === tag) {
+                unitValue = item?.userActions?.totalCount * parseInt(impact?.impactUnitValue);
+                finalValue = finalValue + unitValue;
+              }
+            })
+          })
+          let existData = finalImpactArray?.find((dataValue) =>
+            dataValue?.actionImpacts?.nodes?.find((existTag)=> existTag?.impact?.dataTags?.find((tagValue)=> value === tagValue)));
+          let existIndex = finalImpactArray?.findIndex((dataValue) => dataValue?.actionImpacts?.nodes?.find((existTag)=> existTag?.impact?.dataTags?.find((tagValue)=> value === tagValue)));
+          if(!existData && finalValue > 0){
+            finalImpactArray.push({...item,tag: value, show: false, countedUnitValue:finalValue});
+          }else{
+            if(existIndex >= 0){
+              if(finalValue > finalImpactArray[existIndex].countedUnitValue){
+                finalImpactArray[existIndex].countedUnitValue = finalValue;
+              }
+            }
+          }
+        })
+      })
+      setFilteredImpactdata1_1(getImpactSeparatelist(Tag1_1, "1"));
+      setFilteredImpactdata1_2(getImpactSeparatelist(Tag1_1, "2"));
+      setFilteredImpactdata1_3(getImpactSeparatelist(Tag1_1, "3"));
+      setFilteredImpactdata(finalImpactArray)
+    }
+  },[UserImpacts])
 
   useEffect(() => {
     GetUserImpact({
@@ -117,8 +217,12 @@ const YouScreen: React.FC<Props> = ({ navigation, route }) => {
                 />
               ) : TotalCountData?.userTracks?.totalCount > 0 &&
                 TotalCountData?.user?.userSavedActions?.totalCount > 0 ? (
-                <VersionThreeCard
-                  impactData={UserImpacts}
+                <YouImpactDetailScreen
+                  impactData={filteredImpactdata}
+                  impactData1_1={filteredImpactdata1_1}
+                  impactData1_2={filteredImpactdata1_2}
+                  impactData1_3={filteredImpactdata1_3}
+                  navigation={navigation}
                   // onPress={() => navigation.navigate('ProgramDiscoveryList')}
                   onPressSavedAction={() => navigation.navigate('YouSavedScreen')}
                   onPressAction={() => navigation.navigate('YourActionScreen')}

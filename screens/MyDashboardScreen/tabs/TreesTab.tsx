@@ -19,7 +19,6 @@ import { analytics } from 'services/analytics';
 import { useSegment } from 'hooks/useSegment';
 import TitleText from '../../../components/TitleText';
 import { OBJECT_LIST, AllUsersImpact } from '../../../modules/Objects';
-import TreesActive from '../../../assets/svg/trees-active.svg';
 import Colors from 'constants/Colors';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { useRecoilState } from 'recoil';
@@ -55,10 +54,7 @@ export const TreesList = ({ Segment, userId }) => {
   }, []);
   React.useEffect(() => {
     if (loading === false && data) {
-      const filteredTreeList = TreesActionsList(
-        data?.actions?.nodes,
-        data?.userActions?.nodes
-      );
+      const filteredTreeList = TreesActionsList(data?.actions?.nodes, data?.userActions?.nodes);
       setTreesActions(filteredTreeList);
       setList(get(data, 'objects.nodes'));
     }
@@ -68,11 +64,9 @@ export const TreesList = ({ Segment, userId }) => {
     if (Loading === false && Data) {
       let duplicate = [];
       duplicate = [...get(Data, 'objects.nodes[0].type.impacts.nodes')];
-      get(Data, 'objects.nodes[0].type.impacts.nodes').map(
-        (item: any, index: any) => {
-          duplicate.push(item);
-        }
-      );
+      get(Data, 'objects.nodes[0].type.impacts.nodes').map((item: any, index: any) => {
+        duplicate.push(item);
+      });
       setImpactsList([...duplicate]);
     }
   }, [Data, Loading]);
@@ -82,21 +76,12 @@ export const TreesList = ({ Segment, userId }) => {
       const results = filteredList.filter((Action) =>
         userActionsList?.every(({ action }) => action?.id !== Action.id)
       );
-      return results.filter(
-        ({ tags }) => tags != null && tags.includes('trees')
-      );
+      return results.filter(({ tags }) => tags != null && tags.includes('trees'));
     }
     return filteredList;
   };
 
-  const ImpactsModule = ({
-    AllUsers,
-    impactUnitValue,
-    impactUnit,
-    name,
-    perUnit,
-    ...others
-  }) => (
+  const ImpactsModule = ({ AllUsers, impactUnitValue, impactUnit, name, perUnit, ...others }) => (
     <View style={styles.impactContainershadow}>
       <TitleText style={styles.impactStyles}>
         {AllUsers
@@ -106,10 +91,7 @@ export const TreesList = ({ Segment, userId }) => {
             )} ${LanguageTranslation('trees', language[0])} `
           : `${LanguageTranslation('YOUR', language[0])} ${
               get(data, 'objects.totalCount') > 1
-                ? `${get(data, 'objects.totalCount')} ${LanguageTranslation(
-                    'trees',
-                    language[0]
-                  )}`
+                ? `${get(data, 'objects.totalCount')} ${LanguageTranslation('trees', language[0])}`
                 : `${LanguageTranslation('TREE', language[0])}`
             }`}
       </TitleText>
@@ -123,12 +105,12 @@ export const TreesList = ({ Segment, userId }) => {
             <TitleText style={styles.impactDescription}>
               <TitleText style={styles.impactDescriptions}>
                 {AllUsers
-                  ? `${(
-                      impactUnitValue * get(Data, 'objects.totalCount')
-                    ).toFixed(2)} ${impactUnit?.name} ${perUnit?.name}`
-                  : `${(
-                      impactUnitValue * get(data, 'objects.totalCount')
-                    ).toFixed(2)} ${impactUnit?.name} ${perUnit?.name}`}
+                  ? `${(impactUnitValue * get(Data, 'objects.totalCount')).toFixed(2)} ${
+                      impactUnit?.name
+                    } ${perUnit?.name}`
+                  : `${(impactUnitValue * get(data, 'objects.totalCount')).toFixed(2)} ${
+                      impactUnit?.name
+                    } ${perUnit?.name}`}
               </TitleText>
             </TitleText>
           </View>
@@ -144,9 +126,7 @@ export const TreesList = ({ Segment, userId }) => {
   }: {
     item: {
       name: '';
-      objectAttributes: {
-        nodes: [{ id: ''; data: any; image: ''; text: ''; description: '' }];
-      };
+      objectAttributes: { nodes: [{ id: ''; data: any; image: ''; text: ''; description: '' }] };
     };
   }) => {
     let object: any;
@@ -156,8 +136,7 @@ export const TreesList = ({ Segment, userId }) => {
     } else {
       get(item, 'userActions.nodes').map(({ action }) => {
         index = data?.tracks?.nodes[0]?.trackActions?.nodes?.findIndex(
-          ({ trackOrder }) =>
-            trackOrder === action?.trackActions?.nodes[0]?.trackOrder
+          ({ trackOrder }) => trackOrder === action?.trackActions?.nodes[0]?.trackOrder
         );
         if (data?.tracks?.nodes[0]?.trackActions?.nodes.length > index) {
           object = data?.tracks?.nodes[0]?.trackActions?.nodes[index + 1];
@@ -213,7 +192,7 @@ export const TreesList = ({ Segment, userId }) => {
   if (loading === true) {
     return (
       <View style={styles.loaderContainer}>
-        <ActivityIndicator color={Colors.boldBlue} size='small' />
+        <ActivityIndicator color={Colors.boldBlue} size="small" />
       </View>
     );
   }
@@ -265,7 +244,7 @@ export const TreesList = ({ Segment, userId }) => {
         data={list}
         keyExtractor={keyExtractor}
         renderItem={renderItem}
-        ListEmptyComponent={
+        ListEmptyComponent={        
           <Placeholder
             hint={`you haven't create any tree yet`}
             title={`create tree`}
@@ -374,8 +353,7 @@ const styles = StyleSheet.create({
     borderColor: 'grey',
     backgroundColor: Colors.boldBlue,
     marginTop: 10,
-    width:
-      Platform.OS === 'android' ? Dimensions.get('window').width - 20 : '88%',
+    width: Platform.OS === 'android' ? Dimensions.get('window').width - 20 : '88%',
     padding: 15,
     margin: 10,
     borderWidth: 0.5,
@@ -387,8 +365,7 @@ const styles = StyleSheet.create({
   impactShadow: {
     borderColor: 'grey',
     backgroundColor: Colors.warmNeutralGround,
-    width:
-      Platform.OS === 'android' ? Dimensions.get('window').width - 60 : '100%',
+    width: Platform.OS === 'android' ? Dimensions.get('window').width - 60 : '100%',
     padding: 20,
     borderWidth: 0.5,
     shadowOffset: { width: 20, height: 10 },
@@ -423,13 +400,7 @@ export const TreesTab = ({ route }) => {
     Segment.track('navigation - trees home page');
   }, []);
   if (userId) {
-    return (
-      <TreesList
-        refresh={get('route.params.refresh')}
-        userId={userId}
-        Segment={Segment}
-      />
-    );
+    return <TreesList refresh={get('route.params.refresh')} userId={userId} Segment={Segment} />;
   }
   return null;
 };

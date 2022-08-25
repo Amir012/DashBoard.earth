@@ -294,7 +294,10 @@ export const GET_ALL_USER_IMPACTS = gql`
               action {
                 id
                 title
-                userActions {
+                localeStrings{
+                  title
+                }
+                userActions(condition: { userId: $userId }) {
                   totalCount
                 }
                 actionImpacts {

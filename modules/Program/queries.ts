@@ -145,11 +145,8 @@ export const GET_PROGRAM_LOCALE_LEADER = gql`
 `;
 
 export const IS_USER_LIES_IN_POLYGON = gql`
-  query eventPhotoUploadValidation ($actionItemId:UUID!, $photoLocation:GeoJSON!){
-    actionItems(
-      condition: {id: $actionItemId}
-      filter: {poly: {contains: $photoLocation}}
-    ) {
+  query eventPhotoUploadValidation($actionItemId: UUID!, $photoLocation: GeoJSON!) {
+    actionItems(condition: { id: $actionItemId }, filter: { poly: { contains: $photoLocation } }) {
       nodes {
         id
         poly {
@@ -165,10 +162,7 @@ export const IS_USER_LIES_IN_POLYGON = gql`
 
 export const IS_USER_LIES_IN_POLYGON_FOR_HOME_LOCATION = gql`
   query homePhotoUploadValidation($userId: UUID!, $photoLocation: GeoJSON!) {
-    userSettings(
-      condition: {userId: $userId}
-      filter: {bounds: {contains: $photoLocation}}
-    ) {
+    userSettings(condition: { userId: $userId }, filter: { bounds: { contains: $photoLocation } }) {
       nodes {
         createdAt
         bounds {
@@ -200,7 +194,7 @@ export const GET_USER_LOCATION = gql`
   query userLocation($userId: UUID!) {
     userSettings(condition: { userId: $userId }) {
       nodes {
-        bounds{
+        bounds {
           geojson
         }
         location {
@@ -594,14 +588,14 @@ export const GET_PROGRAM_MEMBERS = gql`
 `;
 
 export const GET_PROGRAM_ACTION_IN_PROGRESS = gql`
-  query getActionsInProgress($groupId: UUID!) {
+  query getActionsInProgress($groupId: UUID!, $trackId: UUID!) {
     group(id: $groupId) {
       name
       usersByGroupMemberEntityIdAndActorId(orderBy: UPDATED_AT_DESC) {
         totalCount
         nodes {
           displayName
-          userActions(condition: { complete: false }, orderBy: UPDATED_AT_DESC) {
+          userActions(condition: { complete: false, trackId: $trackId }, orderBy: UPDATED_AT_DESC) {
             nodes {
               complete
               userActionItems(first: 1, condition: { complete: true }, orderBy: UPDATED_AT_DESC) {
@@ -630,14 +624,14 @@ export const GET_PROGRAM_ACTION_IN_PROGRESS = gql`
 `;
 
 export const GET_NEED_TO_VERIFY_ACTIONS = gql`
-  query getGroupActionsForVerification($groupId: UUID!) {
+  query getGroupActionsForVerification($groupId: UUID!, $trackId: UUID!) {
     group(id: $groupId) {
       usersByGroupMemberEntityIdAndActorId {
         totalCount
         nodes {
           displayName
           userActions(
-            condition: { complete: true }
+            condition: { complete: true, trackId: $trackId }
             filter: { verified: { notEqualTo: true }, or: { rejected: { notEqualTo: true } } }
           ) {
             nodes {
