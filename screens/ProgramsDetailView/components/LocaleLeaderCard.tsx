@@ -63,6 +63,8 @@ const LocaleLeaderCard = ({
                 <ProgramLeader
                   isOwner={isLeader}
                   action={itemData}
+                  trackName={trackName}
+                  groupName={groupName}
                   onPress={() => navigateToProgramLeader(itemData)}
                 />
               ))}

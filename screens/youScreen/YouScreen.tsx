@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, Image, ImageBackground, TouchableOpacity } from 'react-native';
-import { ScrollView } from 'react-native-gesture-handler';
+import { View, Text, Image, Platform, TouchableOpacity, ScrollView, SafeAreaView } from 'react-native';
 import { styles } from './styles';
 import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
 import { LanguageData, LoggedInUserId, UserInfo } from 'services/state';
@@ -174,18 +173,20 @@ const YouScreen: React.FC<Props> = ({ navigation, route }) => {
       loggedInUserId,
     });
   };
+  
   return (
-    <View style={styles.youScreenMain}>
-      <TouchableOpacity style={styles.youScreenBackButton} onPress={handleSettingNavigation}>
+    <SafeAreaView style={styles.youScreenMain}>
+      <ScrollView  contentContainerStyle={{flexGrow:1}} bounces={true} showsVerticalScrollIndicator={false}>
+      <TouchableOpacity style={[styles.youScreenBackButton,{marginTop: Platform.OS === "ios" ? 0 : 30}]} onPress={handleSettingNavigation}>
         <Setting />
       </TouchableOpacity>
       <Text style={styles.youScreenUserName}>{`${LanguageTranslation('HEY', language[0])} ${
         data?.getCurrentUser?.displayName
       }`}</Text>
-      <ImageBackground
+      <Image
         style={styles.youScreenBackImg}
         source={require('../../assets/images/YouBackground.png')}
-      >
+      />
         <TouchableOpacity
           style={{ alignSelf: 'center', width: 90, height: 90 }}
           onPress={handleProfilePicture}
@@ -205,7 +206,7 @@ const YouScreen: React.FC<Props> = ({ navigation, route }) => {
           )}
           <Image style={styles.plusButton} source={require('../../assets/images/plusButton.png')} />
         </TouchableOpacity>
-        <ScrollView style={{ marginTop: 26 }} bounces={false} showsVerticalScrollIndicator={false}>
+        <View style={{ marginTop: 26 }}>
           {TotalCountLoading ? (
             <ActivityIndicator color={Colors.boldGreenGround} />
           ) : (
@@ -236,9 +237,10 @@ const YouScreen: React.FC<Props> = ({ navigation, route }) => {
               )}
             </>
           )}
-        </ScrollView>
-      </ImageBackground>
-    </View>
+        </View>
+      {/* </ImageBackground> */}
+      </ScrollView>
+    </SafeAreaView>
   );
 };
 export default YouScreen;

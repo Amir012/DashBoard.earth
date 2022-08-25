@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { ScrollView, View, Text } from 'react-native';
 import { styles } from './styles';
 import Typography from 'constants/Typography';
@@ -14,7 +14,7 @@ import {
   GET_OBJECT_TYPES,
   USER_LOCATION_TYPE,
 } from 'modules/Actions';
-import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
+import { useRecoilState, useRecoilValue, useResetRecoilState, useSetRecoilState } from 'recoil';
 import {
   LanguageData,
   LocaleLedaerData,
@@ -25,7 +25,7 @@ import {
 } from 'services/state';
 import { LanguageTranslation } from 'utils/LanguageData';
 import ProgramEmptyActionCard from './components/ProgramActionEmptyCard';
-import { useLazyQuery, useQuery } from '@apollo/client';
+import { useApolloClient, useLazyQuery, useQuery } from '@apollo/client';
 import {
   GET_PROGRAM_DISCOVERY_TRACKS,
   GET_USER_LOCATION,
@@ -45,6 +45,8 @@ import { StackNavigationProp } from '@react-navigation/stack';
 import { recuringCareActionFunction } from 'screens/ProgramsDetailView/components/subComponents/RecurringCareAction';
 import { getRecurringDay } from 'screens/ProgramsDetailView/components/subComponents/DateDisplay';
 import { useSegment } from 'hooks/useSegment';
+import { ACCESS_TOKEN } from 'services/storage';
+import { IS_LOGGED_IN } from 'modules/Auth';
 
 interface Props {
   route: RouteProp<ParamList, 'ProgramDiscoverScreen'>;
@@ -69,6 +71,26 @@ const ProgramDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
   const [loadingTrack, setLoadingTrack] = useState(true);
   const [loadingNextScreen, isDataFromPreviousScreen] = useState(true);
   const mainScreen = LanguageTranslation('PROGRAMS', language[0]);
+  const client = useApolloClient();
+  const resetList = useResetRecoilState(LoggedInUserId);
+
+  const handleLogout = useCallback(async () => {
+    AsyncStorage.removeItem('pagination');
+    AsyncStorage.removeItem(ACCESS_TOKEN).then(() => {
+      navigation.reset({
+        index: 0,
+        routes: [{ name: 'GetStarted' }],
+      });
+      client.writeQuery({
+        query: IS_LOGGED_IN,
+        data: {
+          isLoggedIn: false,
+        },
+      });
+      client.resetStore();
+      resetList();
+    });
+  }, []);
 
   useEffect(() => {
     if (route?.params?.child?.trackId) {
@@ -98,6 +120,19 @@ const ProgramDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
     isDataFromPreviousScreen(false);
   }, []);
 
+  const { data: objectTypeData, loading: objectTypeLoading , error: objectTypeError} = useQuery(GET_OBJECT_TYPES, {
+    fetchPolicy: 'network-only',
+  });
+
+  useEffect(() => {
+    (async () => {
+      const token = await AsyncStorage.getItem(ACCESS_TOKEN);
+      if (!token) {
+        handleLogout();
+      }
+    })();
+  }, [objectTypeError, objectTypeData]);
+
   const [getProgramtracks, { data, loading }] = useLazyQuery(GET_PROGRAM_DISCOVERY_TRACKS, {
     fetchPolicy: 'no-cache',
   });
@@ -110,10 +145,6 @@ const ProgramDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
   );
 
   const { data: trackTypeData, loading: trackTypeLoading } = useQuery(GET_TRACK_TYPES, {
-    fetchPolicy: 'network-only',
-  });
-
-  const { data: objectTypeData, loading: objectTypeLoading } = useQuery(GET_OBJECT_TYPES, {
     fetchPolicy: 'network-only',
   });
 

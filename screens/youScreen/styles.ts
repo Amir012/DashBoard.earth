@@ -16,7 +16,6 @@ export const styles = StyleSheet.create({
     // top: 36,
   },
   youScreenBackButton: {
-    marginTop: 48,
     marginHorizontal: 26,
     alignSelf: 'flex-end',
   },
@@ -38,12 +37,14 @@ export const styles = StyleSheet.create({
     alignSelf: 'center',
     marginHorizontal: 26,
     marginTop: 22,
+    marginBottom:30,
     ...Typography.HeadingMedium,
   },
   youScreenBackImg: {
     width: '100%',
     height: 730,
-    marginTop: 42,
+    position:'absolute',
+    marginTop: 132,
   },
   youScreenUserProfile: {
     width: 90,
