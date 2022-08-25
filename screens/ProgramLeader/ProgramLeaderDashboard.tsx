@@ -88,8 +88,8 @@ const ProgramLeaderDashboard: React.FC<Props> = ({ navigation, route }) => {
           },
         });
         GetProgramMembers({ variables: { groupId } });
-        GetActionInProgrss({ variables: { groupId } });
-        GetVerificationAction({ variables: { groupId } });
+        GetActionInProgrss({ variables: { groupId, trackId } });
+        GetVerificationAction({ variables: { groupId, trackId } });
       }
     })();
   }, []);

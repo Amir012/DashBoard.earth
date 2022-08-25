@@ -13,7 +13,7 @@ import BellIconBackGround from 'assets/svg/VectorbellIcon.svg';
 import { styles } from '../styles';
 import moment from 'moment';
 import BellIcon from 'assets/svg/BellIcon.svg';
-import AttentionBellIcon from 'assets/svg/AttentionBellIcon.svg';
+import AttentionBellIcon from 'assets/svg/AttentionBellIcon.svg'
 
 interface Props {
   action: Action;
@@ -25,12 +25,7 @@ interface Props {
   trackTitle: string;
 }
 
-const ProgramRecurringCard: React.FC<Props> = ({
-  TreesData,
-  action,
-  onPress,
-  disabled,
-}) => {
+const ProgramRecurringCard: React.FC<Props> = ({ TreesData, action, onPress, disabled }) => {
   let { title, discoveryDescription } = action;
   title = action?.localeStrings?.title;
   discoveryDescription = action?.localeStrings?.discoveryDescription;
@@ -46,76 +41,48 @@ const ProgramRecurringCard: React.FC<Props> = ({
     [discoveryDescription]
   );
 
-  const getRecurringDay = (action, TreesData) => {
-    let actionDay = 'Today';
-    const dataIs = TreesData?.userActions?.nodes?.find(
-      (value) => action?.id === value?.action?.id
-    );
-    if (dataIs) {
-      actionDay = dateDisplaying(
-        dataIs?.updatedAt,
-        dataIs?.action?.recurringInterval?.days,
-        dataIs?.action?.title
-      );
-    } else {
-      actionDay = dateDisplaying(
-        action?.createdAt,
-        action?.recurringInterval?.days,
-        action?.title
-      );
-    }
+  const getRecurringDay = (action,TreesData) => {
+    let actionDay = "Today";
+      const dataIs = TreesData?.userActions?.nodes?.find((value) => action?.id === value?.action?.id);
+        if (dataIs) {
+          actionDay = dateDisplaying(dataIs?.updatedAt, dataIs?.action?.recurringInterval?.days, dataIs?.action?.title);         
+        }else{
+          actionDay = dateDisplaying(action?.createdAt, action?.recurringInterval?.days, action?.title);
+        }
     return actionDay;
   };
-
+  
   const dateDisplaying = (dateIs, intervalDate, title) => {
-    let display = 'Today';
+    let display = "Today";
     let start = moment(dateIs).format('YYYY-MM-DD');
     let end = moment();
     let days = end.diff(start, 'days');
     let interval = intervalDate - days;
-    if (interval > 0) {
+    if(interval > 0){
       display = moment().add(interval, 'days').format('MMM DD');
     }
-    if (moment().add(interval, 'days') < moment()) {
-      display = 'Now';
+    if(moment().add(interval, 'days') < moment()){
+      display = "Now";
     }
     return display;
-  };
+  }
 
   return (
-    <TouchableOpacity
-      disabled={disabled}
-      onPress={handlePress}
-      style={[styles.RecurringContainer]}
-    >
+    <TouchableOpacity disabled={disabled} onPress={handlePress} style={[styles.RecurringContainer]}>
       <View style={styles.RecurringsubContainer}>
         <View style={{ width: '100%' }}>
           <View style={styles.RecurringImageBackground}>
             <View
-              style={[
-                styles.RecurringImageBackground,
-                { position: 'absolute', justifyContent: 'center' },
-              ]}
+              style={[styles.RecurringImageBackground, { position: 'absolute', justifyContent: 'center' }]}
             >
-              <ActivityIndicator
-                color={Colors.warmNeutralGround}
-                size='small'
-              />
+              <ActivityIndicator color={Colors.warmNeutralGround} size="small" />
             </View>
             <View style={{ flexDirection: 'row' }}>
-              <View
-                style={{ width: '35%', height: 136, justifyContent: 'center' }}
-              >
-                <BellIconBackGround
-                  style={{ position: 'absolute', top: 0, left: -2 }}
-                />
-                {['Today', 'Now'].includes(
-                  getRecurringDay(action, TreesData)
-                ) ? (
-                  <AttentionBellIcon style={{ alignSelf: 'center' }} />
-                ) : (
-                  <BellIcon style={{ alignSelf: 'center' }} />
-                )}
+              <View style={{ width: '35%', height: 136, justifyContent: 'center' }}>
+                <BellIconBackGround style={{ position: 'absolute', top: 0, left: -2 }} />
+                {['Today','Now'].includes(getRecurringDay(action, TreesData)) ?
+                <AttentionBellIcon style={{ alignSelf: 'center' }} /> :
+                <BellIcon style={{ alignSelf: 'center' }} />}
               </View>
               <View
                 style={{
@@ -128,19 +95,15 @@ const ProgramRecurringCard: React.FC<Props> = ({
                 <TitleText style={[styles.headerTitle]} numberOfLines={1}>
                   {'ONGOING CARE'}
                 </TitleText>
-                <TitleText
-                  style={[styles.RecurringHeaderDate]}
-                  numberOfLines={2}
-                >
-                  {getRecurringDay(action, TreesData)}
+                <TitleText style={[styles.RecurringHeaderDate]} numberOfLines={2}>
+                  {getRecurringDay(action,TreesData)}
                 </TitleText>
               </View>
             </View>
           </View>
           <View style={styles.top}>
             {action?.timeRequired === null ||
-            (action?.timeRequired?.hours === 0 &&
-              action?.timeRequired?.minutes === 0) ? null : (
+            (action?.timeRequired?.hours === 0 && action?.timeRequired?.minutes === 0) ? null : (
               <Duration
                 icon={<Time />}
                 textStyle={{
@@ -154,16 +117,10 @@ const ProgramRecurringCard: React.FC<Props> = ({
             )}
           </View>
           <View style={{ paddingHorizontal: 16, height: 110 }}>
-            <TitleText
-              style={[styles.RecurringTitle, Typography.HeadingSmall]}
-              numberOfLines={2}
-            >
+            <TitleText style={[styles.RecurringTitle, Typography.HeadingSmall]} numberOfLines={2}>
               {hyphenatedTitle || 'undefined'}
             </TitleText>
-            <RegularText
-              style={[styles.RecurringDescription, Typography.Bodyregular]}
-              numberOfLines={3}
-            >
+            <RegularText style={[styles.RecurringDescription, Typography.Bodyregular]} numberOfLines={3}>
               {discoveryDescription ? hyphenatedDescription : 'undefined'}
             </RegularText>
           </View>

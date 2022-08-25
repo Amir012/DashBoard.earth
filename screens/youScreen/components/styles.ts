@@ -111,7 +111,6 @@ export const styles = StyleSheet.create({
     height: 180,
     marginHorizontal: 26,
     backgroundColor: Colors.warmNaturalType,
-    marginTop: 13,
     borderRadius: 15,
   },
   GifText: {
@@ -141,9 +140,36 @@ export const styles = StyleSheet.create({
   impactView: {
     width: 350,
     marginHorizontal: 26,
-    marginTop: 40,
-    backgroundColor: Colors.waterGreen,
+    paddingHorizontal:10,
+    marginTop: 30,
+    paddingTop:5,
+    paddingBottom:30,
     borderRadius: 16,
+  },
+  moreInfo: {
+    alignSelf:"center",
+    color:Colors.newGroundGreen,
+    fontSize:16,
+    lineHeight:18,
+    fontWeight:"700",
+    borderRadius: 16,
+  },
+  dropdownIcon: {
+    marginLeft:10,
+    color: Colors.lowContrastGround800,
+  },
+  moreInfoDes: {
+    marginHorizontal: 16,
+    ...Typography.Bodybold,
+    marginTop:10,
+    color:Colors.lowContrastGround800,
+  },
+  actionName: {
+    marginHorizontal: 16,
+    ...Typography.Bodybold,
+    marginVertical:10,
+    paddingTop:10,
+    color:Colors.newGroundGreen,
   },
   impactThemeText: {
     color: Colors.primaryGround900,
@@ -162,13 +188,25 @@ export const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: Colors.primaryGround900,
     marginHorizontal: 13,
-    marginTop: 15,
+    marginTop: 12,
+  },
+  impactVerticalBorderOne: {
+    borderBottomWidth: 1,
+    borderBottomColor: Colors.primaryGround900,
+    backgroundColor:Colors.primaryGround900,
+    width:1,
   },
   impactHorizontalBorderTwo: {
     borderBottomWidth: 1,
     borderBottomColor: Colors.primaryGround900,
     marginHorizontal: 13,
-    marginBottom: 45,
+    marginBottom: 20,
+  },
+  impactHorizontalBorderVersionTwo: {
+    borderBottomWidth: 1,
+    borderBottomColor: Colors.primaryGround900,
+    marginHorizontal: 13,
+    marginTop:10
   },
   impactUnitText: {
     ...Typography.XLImpactNumber,
@@ -187,11 +225,75 @@ export const styles = StyleSheet.create({
     color: Colors.newGroundGreen,
     marginHorizontal: 13,
   },
+  BoxStyle: {
+    width: '45%',
+    height: '80%',
+    margin:20
+  },
+  BoxStyle1_1: {
+    width: '45%',
+    height: '80%',
+    margin:5
+  },
+  impact1_2: {
+    ...Typography.LargeImpactNumber,
+    marginHorizontal: 13,
+    alignSelf:'center',
+    color: Colors.newGroundGreen,
+  },
+  youImpact1_2: {
+    ...Typography.LargeImpactNumber,
+    marginHorizontal: 13,
+    width:'40%',
+    textAlign:'center',
+    color: Colors.newGroundGreen,
+  },
+  impact1_3: {
+    ...Typography.LargeImpactNumber,
+    marginHorizontal: 13,
+    alignSelf:'center',
+    color: Colors.newGroundGreen,
+  },
+  smallTextTilte: {
+    textAlign: 'center',
+    paddingHorizontal: 5,
+    color: Colors.primaryGround900,
+    textTransform: 'none',
+  },
+  smallTextTilte1_1: {
+    ...Typography.Bodybold,
+    alignSelf:'center',
+    textAlign:'center',
+    width: '45%',
+    paddingHorizontal:10,
+    color: Colors.newGroundGreen,
+    textTransform: 'none',
+  },
+  sourceImpact:{
+    flexDirection:'row',
+    marginVertical:10, 
+    marginHorizontal:16,
+    alignItems:'center'
+  },
+  sourceImpactTitile: {
+    ...Typography.Bodybold,
+    marginHorizontal:6,
+    color: Colors.newGroundGreen,
+    textTransform: 'none',
+  },
   impactRowView: {
+    height:120,
+    flexDirection: 'row',
+    justifyContent: 'space-evenly',
+  },
+  impactRowViewVersionThree: {
+    flexDirection: 'row',
+    justifyContent: 'space-evenly',
+    marginTop:10
+  },
+  impactRowView1_1: {
     flex: 1,
     flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginTop: 20,
   },
   impactImg: {
     borderRadius: 20,

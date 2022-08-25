@@ -40,6 +40,7 @@ export default {
 
   accentYellow: '#FDCC59',
   lightYellow: '#EEDB31',
+  lemonGround: "#F8F278",
   popYellow: '#FBE739',
   lightGreen: '#56DAA8',
   memberYellow: '#EEDB31',

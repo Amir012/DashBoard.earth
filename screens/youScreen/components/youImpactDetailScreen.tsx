@@ -1,0 +1,252 @@
+import React, { useEffect, useState } from 'react';
+import { Text, View, Image, FlatList, TouchableOpacity } from 'react-native';
+import { styles } from './styles';
+import { LanguageTranslation } from 'utils/LanguageData';
+import { useRecoilState } from 'recoil';
+import { LanguageData } from 'services/state';
+import { AntDesign } from '@expo/vector-icons';
+import ArrowVector from 'assets/svg/arrow_vector.svg';
+import CustomYouButton from './CustomYouButton';
+import Colors from 'constants/Colors';
+import { countValue } from 'screens/ProgramsDetailView/ProgramRefectorFunction';
+import TitleText from 'components/TitleText';
+import Typography from 'constants/Typography';
+import VersionThreeCard from './versionThreeCard';
+
+const YouImpactDetailScreen: React.FC<Props> = ({
+  onPressSavedAction,
+  onPressAction,
+  impactData1_1,
+  impactData1_2,
+  impactData1_3,
+  navigation,
+  impactData,
+}) => {
+  const language = useRecoilState(LanguageData);
+  const [impactDataList, setImpactDataList] = useState([]);
+  const [moreInfo, setMoreInfo] = useState(false);
+  const [moreInfoArray, setMoreInfoArray] = useState([]);
+
+  useEffect(() => {
+    setImpactDataList(impactData);
+  }, [impactData]);
+
+  const getImpactUnitValue = (item) => {
+    let totalImpact = 0;
+    item?.actionImpacts?.nodes?.map(({ impact }) => {
+      impact?.dataTags?.map((value) => {
+        const tag = value.substr(value.length - 1);
+        if (tag === '1') {
+          totalImpact = item?.countedUnitValue;
+        }
+      });
+    });
+    return countValue(totalImpact);
+  };
+
+  const getImpactUnitValue1_2 = (item) => {
+    const checkTag = item?.tag?.substr(11 , 1);
+    let totalImpact = 0;
+    impactData1_2?.map((item) => {
+      item?.impact?.dataTags?.map((value) => {
+        const tag = value.substr(value.length - 1);
+        const compareTag = value?.substr(11 , 1);
+        if (tag === '2' && checkTag === compareTag) {
+          if (item?.impact?.impactUnitValue !== null) {
+            totalImpact = totalImpact + parseInt(item?.impact?.impactUnitValue) * item?.totalCount;
+          }
+        }
+      });
+    });
+    return countValue(totalImpact);
+  };
+  
+
+  const getImpactUnitValue1_3 = (item) => {
+    const checkTag = item?.tag?.substr(11 , 1);
+    let totalImpact = 0;
+    impactData1_3?.map((item) => {
+      item?.impact?.dataTags?.map((value) => {
+        const tag = value.substr(value.length - 1);
+        const compareTag = value?.substr(11 , 1);
+        if (tag === '3' && checkTag === compareTag) {
+          if (item?.impact?.impactUnitValue !== null) {
+            totalImpact = totalImpact + parseInt(item?.impact?.impactUnitValue) * item?.totalCount;
+          }
+        }
+      });
+    });
+    return countValue(totalImpact);
+  };
+
+  const getImpactDiscription = (item, getDiscripion) => {
+    let discription = '';
+    item?.actionImpacts?.nodes?.map(({ impact }) => {
+      impact?.dataTags?.map((value) => {
+        const tag = value.substr(value.length - 4, value.length - 1);
+        if (tag === 'text') {
+          discription =
+            getDiscripion === 'discripion' ? impact?.description : impact?.richDescription;
+        }
+      });
+    });
+    return discription;
+  };
+
+  const getIMpactTag1_1List = (item) => {
+    const checkTag = item?.tag?.substr(11 , 1);
+    let array:any = [];
+    const impact1_1 = impactData1_1?.filter((item) => {
+      item?.impact?.dataTags?.map((value) => {
+        const tag = value.substr(value.length - 1);
+        const compareTag = value?.substr(11 , 1);
+        if (tag === '1' && checkTag === compareTag) {
+          array.push(item);
+        }
+      });
+    });
+    return array;
+  };
+
+  const setMoreInfofunc = (indexValue) => {
+      if(impactData[indexValue].show === true){
+        impactData[indexValue].show = false;
+      }else{
+        impactData[indexValue].show = true;
+        impactData?.map((datais, index)=>{
+          if(index !== indexValue){
+            impactData[index].show = false;
+          }
+        })
+      }
+      setImpactDataList([...impactData]);
+  };
+
+  const getColorForThirdIndex = (index) => {
+    let ColorIs = Colors.waterGreen;
+    let indexIs = index % 3;
+    if(indexIs === 0 && index > 0){
+      ColorIs = Colors.lemonGround;
+    }
+    if(indexIs === 1){
+      ColorIs = Colors.waterGreen;
+    }
+    if(indexIs === 2 && index > 0){
+      ColorIs = Colors.secondrySkyGround;
+    }
+    return ColorIs;
+  };
+
+  return (
+    <View>
+      <View style={styles.versionThreeGifView}>
+        <Image
+          style={{ height: '100%', width: '100%', borderRadius: 15 }}
+          resizeMode="contain"
+          source={require('../../../assets/images/Gif.gif')}
+        />
+      </View>
+      <Text style={styles.versionThreeTitle}>
+        {LanguageTranslation('YOUR_IMPACTS', language[0])}
+      </Text>
+      <Text style={styles.versionThreeDes}>
+        {'Become a hero to the evironment around you. When you take action in the app, data about your impact will update below.'}
+      </Text>
+      <FlatList
+        data={impactDataList || []}
+        horizontal={true}
+        showsHorizontalScrollIndicator={false}
+        renderItem={({item, index}) => (<>
+          {getImpactUnitValue1_2(item) > 0 || getImpactUnitValue1_3(item) > 0 ?
+            <View style={[styles.impactView,{height:!item?.show ? 390 : undefined, backgroundColor: getColorForThirdIndex(index +1)}]}>
+              <Text style={styles.impactThemeText}>{'impacts Theme '}</Text>
+              <View style={styles.impactHorizontalBorder} />
+              <Text style={styles.impactUnitText}>{getImpactUnitValue(item)}</Text>
+              <Text style={styles.impectDes}>{getImpactDiscription(item, 'discripion')}</Text>
+              <View style={styles.impactHorizontalBorderOne} />
+              <Text style={styles.impactThemeText}>{LanguageTranslation('THATS_EQUIVALENT_TO', language[0])}</Text>
+              <View style={styles.impactHorizontalBorderOne} />
+              <View style={styles.impactRowView}>
+                <View style={styles.BoxStyle}>
+                  <TitleText style={[styles.impact1_2]}>
+                    {getImpactUnitValue1_2(item)}
+                  </TitleText>
+                  <TitleText style={[styles.smallTextTilte, Typography.Label]} numberOfLines={2}>
+                    {getImpactDiscription(item, 'discripion')}
+                  </TitleText>
+                </View>
+                <View style={styles.impactVerticalBorderOne} />
+                <View style={styles.BoxStyle}>
+                  <TitleText style={[styles.impact1_3]}>
+                    {getImpactUnitValue1_3(item)}
+                  </TitleText>
+                  <TitleText style={[styles.smallTextTilte, Typography.Label]} numberOfLines={2}>
+                    {getImpactDiscription(item, 'discripion')}
+                  </TitleText>
+                </View>
+              </View>
+              <View style={styles.impactHorizontalBorderTwo} />
+              <TouchableOpacity onPress={()=> setMoreInfofunc(index)} style={{flexDirection:'row', justifyContent:'center'}}>
+                <Text style={styles.moreInfo}>{LanguageTranslation('MORE_INFO', language[0])}</Text>
+                {!item?.show ?
+                  <AntDesign style={styles.dropdownIcon} name="down" size={20}/>
+                  :
+                  <AntDesign style={styles.dropdownIcon} name="up" size={20} />
+                }
+              </TouchableOpacity>
+              {item?.show?
+              <>
+              <Text style={styles.moreInfoDes}>{LanguageTranslation('YOU_PAGE_IMPACT_MORE_INFO_TEXT', language[0])}</Text>
+              {getIMpactTag1_1List(item)?.map((item)=>{
+                return(
+                  <View>
+                    <Text style={styles.actionName}>{item?.actionTitle}</Text>
+                    <View style={styles.impactRowView1_1}>
+                      <TitleText style={[styles.youImpact1_2]}>
+                          {countValue(item?.impact?.impactUnitValue * item?.totalCount)}
+                        </TitleText>
+                      <View style={styles.impactVerticalBorderOne} />
+                      <TitleText style={[styles.smallTextTilte1_1, Typography.Label]} numberOfLines={2}>
+                        {item?.impact?.description}
+                      </TitleText>
+                    </View>
+                    <View style={styles.sourceImpact}>
+                      <ArrowVector/>
+                      <Text style={[styles.sourceImpactTitile, Typography.Label]}>{item?.impact?.richDescription}</Text>
+                    </View>
+                    <View style={styles.impactHorizontalBorderOne} />
+                  </View>)
+                })}</>:null}
+            </View>:
+            <VersionThreeCard
+              impactData={item}
+              styleProp={{backgroundColor: getColorForThirdIndex(index +1)}}
+            /> 
+          }
+          </>
+        )}
+      />
+      <View style={{ backgroundColor: Colors.warmNaturalType, marginVertical: 40 }}>
+        <CustomYouButton
+          containerStyle={{ marginTop: 20 }}
+          source={require('../../../assets/images/savedAction.png')}
+          title={LanguageTranslation('saved_actions', language[0])}
+          description={LanguageTranslation('SAVED_ACTIONS_SUBTITLE', language[0])}
+          onPress={onPressSavedAction}
+        />
+        <CustomYouButton
+          containerStyle={{
+            marginTop: 39,
+            marginBottom: 130,
+            backgroundColor: Colors.secondrySkyGround,
+          }}
+          source={require('../../../assets/images/savedAction.png')}
+          title={LanguageTranslation('ACTIONS_YOU_HAVE_TAKEN', language[0])}
+          description={LanguageTranslation('ACTIONS_YOU_HAVE_TAKEN_SUBTITLE', language[0])}
+          onPress={onPressAction}
+        />
+      </View>
+    </View>
+  );
+};
+export default YouImpactDetailScreen;

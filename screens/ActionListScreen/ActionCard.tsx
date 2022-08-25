@@ -31,16 +31,8 @@ const ActionCard: React.FC<Props> = ({
   containerStyle,
   buttonStyle,
 }) => {
-  let {
-    photo,
-    title,
-    userActions,
-    discoveryDescription,
-    callToAction,
-    id,
-    actionTags,
-    ownerName,
-  } = action;
+  let { photo, title, userActions, discoveryDescription, callToAction, id, actionTags, ownerName } =
+    action;
   title =
     screenName === 'ProgramDiscoveryList' || screenName === 'ProgramDetail'
       ? action?.localeStrings?.title
@@ -172,7 +164,7 @@ const ActionCard: React.FC<Props> = ({
           />
           {!imageLoad && photo?.url ? (
             <View style={styles.loader}>
-              <ActivityIndicator color={Colors.warmNaturalType} size='small' />
+              <ActivityIndicator color={Colors.warmNaturalType} size="small" />
             </View>
           ) : null}
           {completors ? (
@@ -184,16 +176,10 @@ const ActionCard: React.FC<Props> = ({
             </View>
           ) : null}
           <View style={{ paddingHorizontal: 16 }}>
-            <TitleText
-              style={[styles.title, Typography.HeadingSmall]}
-              numberOfLines={1}
-            >
+            <TitleText style={[styles.title, Typography.HeadingSmall]} numberOfLines={1}>
               {hyphenatedTitle || 'undefined'}
             </TitleText>
-            <RegularText
-              style={[styles.description, Typography.Bodyregular]}
-              numberOfLines={2}
-            >
+            <RegularText style={[styles.description, Typography.Bodyregular]} numberOfLines={2}>
               {discoveryDescription ? hyphenatedDescription : 'undefined'}
             </RegularText>
           </View>
@@ -207,13 +193,10 @@ const ActionCard: React.FC<Props> = ({
           </View>
         </View>
       </View>
-      {userActions?.nodes[0]?.complete ||
-      userActions?.nodes[0]?.actionStarted ? (
+      {userActions?.nodes[0]?.complete || userActions?.nodes[0]?.actionStarted ? (
         <View style={{ height: 34, justifyContent: 'center' }}>
           <RegularText style={[styles.ActionButtonText, Typography.Label]}>
-            {userActions?.nodes[0]?.complete
-              ? `Completed`
-              : `RETURN AND FINISH`}
+            {userActions?.nodes[0]?.complete ? `Completed` : `RETURN AND FINISH`}
           </RegularText>
         </View>
       ) : null}
