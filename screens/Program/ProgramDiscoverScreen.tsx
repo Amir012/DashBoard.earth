@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { ScrollView, View, Text } from 'react-native';
 import { styles } from './styles';
 import Typography from 'constants/Typography';
@@ -13,8 +13,10 @@ import {
   GET_TRACK_TYPES,
   GET_OBJECT_TYPES,
   USER_LOCATION_TYPE,
+  GET_TRACK_NAME,
+  GET_USER_TRACKS,
 } from 'modules/Actions';
-import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
+import { useRecoilState, useRecoilValue, useResetRecoilState, useSetRecoilState } from 'recoil';
 import {
   LanguageData,
   LocaleLedaerData,
@@ -25,7 +27,7 @@ import {
 } from 'services/state';
 import { LanguageTranslation } from 'utils/LanguageData';
 import ProgramEmptyActionCard from './components/ProgramActionEmptyCard';
-import { useLazyQuery, useQuery } from '@apollo/client';
+import { useApolloClient, useLazyQuery, useQuery } from '@apollo/client';
 import {
   GET_PROGRAM_DISCOVERY_TRACKS,
   GET_USER_LOCATION,
@@ -45,6 +47,8 @@ import { StackNavigationProp } from '@react-navigation/stack';
 import { recuringCareActionFunction } from 'screens/ProgramsDetailView/components/subComponents/RecurringCareAction';
 import { getRecurringDay } from 'screens/ProgramsDetailView/components/subComponents/DateDisplay';
 import { useSegment } from 'hooks/useSegment';
+import { ACCESS_TOKEN } from 'services/storage';
+import { IS_LOGGED_IN } from 'modules/Auth';
 
 interface Props {
   route: RouteProp<ParamList, 'ProgramDiscoverScreen'>;
@@ -69,6 +73,26 @@ const ProgramDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
   const [loadingTrack, setLoadingTrack] = useState(true);
   const [loadingNextScreen, isDataFromPreviousScreen] = useState(true);
   const mainScreen = LanguageTranslation('PROGRAMS', language[0]);
+  const client = useApolloClient();
+  const resetList = useResetRecoilState(LoggedInUserId);
+
+  const handleLogout = useCallback(async () => {
+    AsyncStorage.removeItem('pagination');
+    AsyncStorage.removeItem(ACCESS_TOKEN).then(() => {
+      navigation.reset({
+        index: 0,
+        routes: [{ name: 'GetStarted' }],
+      });
+      client.writeQuery({
+        query: IS_LOGGED_IN,
+        data: {
+          isLoggedIn: false,
+        },
+      });
+      client.resetStore();
+      resetList();
+    });
+  }, []);
 
   useEffect(() => {
     if (route?.params?.child?.trackId) {
@@ -98,6 +122,79 @@ const ProgramDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
     isDataFromPreviousScreen(false);
   }, []);
 
+  const [trackName, { data: trackNameData, loading: TrackLoading }] = useLazyQuery(GET_TRACK_NAME, {
+    fetchPolicy: 'network-only',
+  });
+
+  const [userTracks, { data: userTracksData, loading: TrackDataLoading }] = useLazyQuery(
+    GET_USER_TRACKS,
+    {
+      fetchPolicy: 'network-only',
+    }
+  );
+
+  useEffect(() => {
+    if (hasBranchDeepLinkValue === false) {
+      (async () => {
+        if (ParamsList?.trackId && ParamsList?.actionId) {
+          await trackName({ variables: { trackId: ParamsList?.trackId } });
+        }
+      })();
+    }
+  }, [ParamsList]);
+
+  useEffect(() => {
+    if (hasBranchDeepLinkValue === false) {
+      (async () => {
+        if (ParamsList?.trackId && ParamsList?.actionId) {
+          if (userTracksData && trackNameData) {
+            if (trackNameData?.track === null) {
+              navigation.replace('ProgramSelection');
+            } else if (trackNameData?.track !== null) {
+              const trackIdExist = userTracksData?.userTracks?.nodes?.find(
+                (item) => item?.trackId == ParamsList?.trackId
+              );
+              const actionIdData = trackNameData?.trackActions?.nodes?.find(
+                (item) => item?.action?.id == ParamsList?.actionId
+              );
+              const item = programTrackList?.find((track) => track?.id == ParamsList?.trackId);
+              if (trackNameData && trackIdExist && actionIdData) {
+                navigation.navigate('ActionScreen', {
+                  trackTitle: trackNameData?.track?.name,
+                  id: actionIdData?.action?.id,
+                  trackId: ParamsList?.trackId,
+                  dataTags: trackNameData?.track?.dataTags,
+                });
+              } else if (trackIdExist?.trackId) {
+                navigation.navigate('ProgramsDetail', {
+                  ownerId: item?.ownerId,
+                  trackId: item?.id,
+                  trackItem: item,
+                });
+              } else {
+                navigation.replace('ProgramSelection');
+              }
+            }
+            SetBranchDeepLink(true);
+          }
+        }
+      })();
+    }
+  }, [trackNameData, userTracksData]);
+
+  const { data: objectTypeData, loading: objectTypeLoading , error: objectTypeError} = useQuery(GET_OBJECT_TYPES, {
+    fetchPolicy: 'network-only',
+  });
+
+  useEffect(() => {
+    (async () => {
+      const token = await AsyncStorage.getItem(ACCESS_TOKEN);
+      if (!token) {
+        handleLogout();
+      }
+    })();
+  }, [objectTypeError, objectTypeData]);
+
   const [getProgramtracks, { data, loading }] = useLazyQuery(GET_PROGRAM_DISCOVERY_TRACKS, {
     fetchPolicy: 'no-cache',
   });
@@ -110,10 +207,6 @@ const ProgramDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
   );
 
   const { data: trackTypeData, loading: trackTypeLoading } = useQuery(GET_TRACK_TYPES, {
-    fetchPolicy: 'network-only',
-  });
-
-  const { data: objectTypeData, loading: objectTypeLoading } = useQuery(GET_OBJECT_TYPES, {
     fetchPolicy: 'network-only',
   });
 
@@ -176,6 +269,7 @@ const ProgramDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
       const selectedLanguage = await AsyncStorage.getItem('Language');
       if (userId) {
         setUserID(userId);
+        userTracks({ variables: { userId } });
         isCurrentUserGroupMemberOfAnyGroup({ variables: { userId } });
         userMemberShipQuery({ variables: { id: userId } });
         getProgramtracks({ variables: { userId } });
@@ -218,43 +312,6 @@ const ProgramDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
     Segment.track('navigation - programs options');
     navigation.replace('ProgramSelection');
   };
-
-  useEffect(() => {
-    if (hasBranchDeepLinkValue === false) {
-      (async () => {
-        if (
-          ParamsList?.trackId ||
-          ParamsList?.random ||
-          ParamsList?.data?.random ||
-          ParamsList?.actionId ||
-          ParamsList?.data?.actionId
-        ) {
-          SetBranchDeepLink(true);
-          if (ParamsList?.trackId) {
-            navigation.navigate('ProgramsDetail', {
-              trackId: ParamsList?.trackId,
-              deepLink: ParamsList?.trackId,
-            });
-          }
-          if (
-            ParamsList?.random ||
-            ParamsList?.data?.random ||
-            ParamsList?.actionId ||
-            ParamsList?.data?.actionId
-          ) {
-            SetBranchDeepLink(true);
-            navigation.navigate('ActionScreen', {
-              id:
-                ParamsList?.random ||
-                ParamsList?.data?.random ||
-                ParamsList?.actionId ||
-                ParamsList?.data?.actionId,
-            });
-          }
-        }
-      })();
-    }
-  });
 
   useEffect(() => {
     if (loading) {

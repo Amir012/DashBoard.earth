@@ -137,9 +137,15 @@ export const styles = StyleSheet.create({
     marginTop: 20,
     marginHorizontal: 26,
   },
+  arrow_impact:{
+    height:390, 
+    width:20,
+    marginTop: 30, 
+    justifyContent:'center'
+  },
   impactView: {
-    width: 350,
-    marginHorizontal: 26,
+    width: 340,
+    marginLeft:26,
     paddingHorizontal:10,
     marginTop: 30,
     paddingTop:5,
@@ -298,14 +304,16 @@ export const styles = StyleSheet.create({
   impactImg: {
     borderRadius: 20,
     marginLeft: 10,
+    marginTop:8,
     marginBottom: 10,
-    height: 98,
+    height: 105,
     width: 100,
   },
   impactDes: {
     flex: 1,
     ...Typography.Bodyregular,
     color: Colors.primaryGround900,
+    marginTop:8,
     marginHorizontal: 13,
   },
   versionThreeBtn: {

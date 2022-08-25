@@ -1,16 +1,18 @@
-import React, { useEffect, useState } from 'react';
-import { Text, View, Image, FlatList, TouchableOpacity } from 'react-native';
+import React, { useCallback, useEffect, useState } from 'react';
+import { Text, View, Image, FlatList, TouchableOpacity, NativeSyntheticEvent, NativeScrollEvent } from 'react-native';
 import { styles } from './styles';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { useRecoilState } from 'recoil';
 import { LanguageData } from 'services/state';
 import { AntDesign } from '@expo/vector-icons';
-import ArrowVector from 'assets/svg/arrow_vector.svg';
+import Arrow_Vector from 'assets/svg/arrow_vector.svg';
 import CustomYouButton from './CustomYouButton';
 import Colors from 'constants/Colors';
 import { countValue } from 'screens/ProgramsDetailView/ProgramRefectorFunction';
 import TitleText from 'components/TitleText';
 import Typography from 'constants/Typography';
+import ArrowRight from 'assets/svg/arrow-right-new.svg';
+import ArrowLeft from 'assets/svg/arrow-left-new.svg';
 import VersionThreeCard from './versionThreeCard';
 
 const YouImpactDetailScreen: React.FC<Props> = ({
@@ -24,8 +26,8 @@ const YouImpactDetailScreen: React.FC<Props> = ({
 }) => {
   const language = useRecoilState(LanguageData);
   const [impactDataList, setImpactDataList] = useState([]);
-  const [moreInfo, setMoreInfo] = useState(false);
-  const [moreInfoArray, setMoreInfoArray] = useState([]);
+  const [flatlistIndex, setFlatlistIndex] = useState(0);
+  const ref = React.useRef<FlatList>(null);
 
   useEffect(() => {
     setImpactDataList(impactData);
@@ -78,6 +80,21 @@ const YouImpactDetailScreen: React.FC<Props> = ({
     });
     return countValue(totalImpact);
   };
+  
+  const getImpactDiscription1_ = (lastStr,item) => {
+    const checkTag = item?.tag?.substr(11 , 1);
+    let discription = '';
+    item?.actionImpacts?.nodes?.map(({ impact }) => {
+      impact?.dataTags?.map((value) => {
+        const tag = value.substr(value.length - 1);
+        const compareTag = value?.substr(11 , 1);
+        if (tag === lastStr && checkTag === compareTag) {
+          discription = impact?.description;
+        }
+      });
+    });
+    return discription;
+  };
 
   const getImpactDiscription = (item, getDiscripion) => {
     let discription = '';
@@ -86,7 +103,7 @@ const YouImpactDetailScreen: React.FC<Props> = ({
         const tag = value.substr(value.length - 4, value.length - 1);
         if (tag === 'text') {
           discription =
-            getDiscripion === 'discripion' ? impact?.description : impact?.richDescription;
+            getDiscripion === 'discription' ? impact?.description : impact?.richDescription;
         }
       });
     });
@@ -137,6 +154,24 @@ const YouImpactDetailScreen: React.FC<Props> = ({
     return ColorIs;
   };
 
+  const moveTonextIndex = () => {
+    if(flatlistIndex < impactDataList?.length -1 ){
+      ref.current?.scrollToIndex({
+        index: flatlistIndex + 1,
+        viewPosition: 0.4,
+        animated: true,
+      });
+      setFlatlistIndex(flatlistIndex + 1);
+    }
+  }
+
+  const onScroll = useCallback((event: NativeSyntheticEvent<NativeScrollEvent>) => {
+    const slideSize = event.nativeEvent.layoutMeasurement.width;
+    const index = event.nativeEvent.contentOffset.x / slideSize;
+    const roundIndex = Math.round(index);
+    setFlatlistIndex(roundIndex);
+  }, []);
+
   return (
     <View>
       <View style={styles.versionThreeGifView}>
@@ -152,80 +187,91 @@ const YouImpactDetailScreen: React.FC<Props> = ({
       <Text style={styles.versionThreeDes}>
         {'Become a hero to the evironment around you. When you take action in the app, data about your impact will update below.'}
       </Text>
-      <FlatList
-        data={impactDataList || []}
-        horizontal={true}
-        showsHorizontalScrollIndicator={false}
-        renderItem={({item, index}) => (<>
-          {getImpactUnitValue1_2(item) > 0 || getImpactUnitValue1_3(item) > 0 ?
-            <View style={[styles.impactView,{height:!item?.show ? 390 : undefined, backgroundColor: getColorForThirdIndex(index +1)}]}>
-              <Text style={styles.impactThemeText}>{'impacts Theme '}</Text>
-              <View style={styles.impactHorizontalBorder} />
-              <Text style={styles.impactUnitText}>{getImpactUnitValue(item)}</Text>
-              <Text style={styles.impectDes}>{getImpactDiscription(item, 'discripion')}</Text>
-              <View style={styles.impactHorizontalBorderOne} />
-              <Text style={styles.impactThemeText}>{LanguageTranslation('THATS_EQUIVALENT_TO', language[0])}</Text>
-              <View style={styles.impactHorizontalBorderOne} />
-              <View style={styles.impactRowView}>
-                <View style={styles.BoxStyle}>
-                  <TitleText style={[styles.impact1_2]}>
-                    {getImpactUnitValue1_2(item)}
-                  </TitleText>
-                  <TitleText style={[styles.smallTextTilte, Typography.Label]} numberOfLines={2}>
-                    {getImpactDiscription(item, 'discripion')}
-                  </TitleText>
-                </View>
-                <View style={styles.impactVerticalBorderOne} />
-                <View style={styles.BoxStyle}>
-                  <TitleText style={[styles.impact1_3]}>
-                    {getImpactUnitValue1_3(item)}
-                  </TitleText>
-                  <TitleText style={[styles.smallTextTilte, Typography.Label]} numberOfLines={2}>
-                    {getImpactDiscription(item, 'discripion')}
-                  </TitleText>
-                </View>
-              </View>
-              <View style={styles.impactHorizontalBorderTwo} />
-              <TouchableOpacity onPress={()=> setMoreInfofunc(index)} style={{flexDirection:'row', justifyContent:'center'}}>
-                <Text style={styles.moreInfo}>{LanguageTranslation('MORE_INFO', language[0])}</Text>
-                {!item?.show ?
-                  <AntDesign style={styles.dropdownIcon} name="down" size={20}/>
-                  :
-                  <AntDesign style={styles.dropdownIcon} name="up" size={20} />
-                }
-              </TouchableOpacity>
-              {item?.show?
-              <>
-              <Text style={styles.moreInfoDes}>{LanguageTranslation('YOU_PAGE_IMPACT_MORE_INFO_TEXT', language[0])}</Text>
-              {getIMpactTag1_1List(item)?.map((item)=>{
-                return(
-                  <View>
-                    <Text style={styles.actionName}>{item?.actionTitle}</Text>
-                    <View style={styles.impactRowView1_1}>
-                      <TitleText style={[styles.youImpact1_2]}>
-                          {countValue(item?.impact?.impactUnitValue * item?.totalCount)}
-                        </TitleText>
-                      <View style={styles.impactVerticalBorderOne} />
-                      <TitleText style={[styles.smallTextTilte1_1, Typography.Label]} numberOfLines={2}>
-                        {item?.impact?.description}
+      <View style={{flexDirection:'row'}}>
+        <FlatList
+          ref={ref}
+          onScroll={onScroll}
+          data={impactDataList || []}
+          horizontal={true}
+          showsHorizontalScrollIndicator={false}
+          renderItem={({item, index}) => (<>
+              <View style={[styles.impactView,{height:!item?.show ? 390 : undefined, backgroundColor: getColorForThirdIndex(index +1)}]}>
+                <Text style={styles.impactThemeText}>{'impacts Theme '}</Text>
+                <View style={styles.impactHorizontalBorder} />
+                <Text style={styles.impactUnitText}>{getImpactUnitValue(item)}</Text>
+                <Text style={styles.impectDes}>{getImpactDiscription(item, 'discription')}</Text>
+                <View style={styles.impactHorizontalBorderOne} />
+                {getImpactUnitValue1_2(item) > 0 || getImpactUnitValue1_3(item) > 0 ?
+                <View>
+                  <Text style={styles.impactThemeText}>{LanguageTranslation('THATS_EQUIVALENT_TO', language[0])}</Text>
+                  <View style={styles.impactHorizontalBorderOne} />
+                  <View style={styles.impactRowView}>
+                    <View style={styles.BoxStyle}>
+                      <TitleText style={[styles.impact1_2]}>
+                        {getImpactUnitValue1_2(item)}
+                      </TitleText>
+                      <TitleText style={[styles.smallTextTilte, Typography.Label]} numberOfLines={2}>
+                        {getImpactDiscription1_("2",item)}
                       </TitleText>
                     </View>
-                    <View style={styles.sourceImpact}>
-                      <ArrowVector/>
-                      <Text style={[styles.sourceImpactTitile, Typography.Label]}>{item?.impact?.richDescription}</Text>
+                    <View style={styles.impactVerticalBorderOne} />
+                    <View style={styles.BoxStyle}>
+                      <TitleText style={[styles.impact1_3]}>
+                        {getImpactUnitValue1_3(item)}
+                      </TitleText>
+                      <TitleText style={[styles.smallTextTilte, Typography.Label]} numberOfLines={2}>
+                        {getImpactDiscription1_("3",item)}
+                      </TitleText>
                     </View>
-                    <View style={styles.impactHorizontalBorderOne} />
-                  </View>)
-                })}</>:null}
-            </View>:
-            <VersionThreeCard
-              impactData={item}
-              styleProp={{backgroundColor: getColorForThirdIndex(index +1)}}
-            /> 
-          }
-          </>
-        )}
-      />
+                  </View>
+                </View>:
+                <VersionThreeCard
+                  impactData={item}
+                  styleProp={{backgroundColor: getColorForThirdIndex(index +1)}}
+                />}
+                <View style={styles.impactHorizontalBorderTwo} />
+                <TouchableOpacity onPress={()=> setMoreInfofunc(index)} style={{flexDirection:'row', justifyContent:'center'}}>
+                  <Text style={styles.moreInfo}>{LanguageTranslation('MORE_INFO', language[0])}</Text>
+                  {!item?.show ?
+                    <AntDesign style={styles.dropdownIcon} name="down" size={20}/>
+                    :
+                    <AntDesign style={styles.dropdownIcon} name="up" size={20} />
+                  }
+                </TouchableOpacity>
+                {item?.show?
+                <>
+                <Text style={styles.moreInfoDes}>{LanguageTranslation('YOU_PAGE_IMPACT_MORE_INFO_TEXT', language[0])}</Text>
+                {getIMpactTag1_1List(item)?.map((item)=>{
+                  return(
+                    <View>
+                      <Text style={styles.actionName}>{item?.actionTitle}</Text>
+                      <View style={styles.impactRowView1_1}>
+                        <TitleText style={[styles.youImpact1_2]}>
+                            {countValue(item?.impact?.impactUnitValue * item?.totalCount)}
+                          </TitleText>
+                        <View style={styles.impactVerticalBorderOne} />
+                        <TitleText style={[styles.smallTextTilte1_1, Typography.Label]} numberOfLines={2}>
+                          {item?.impact?.description}
+                        </TitleText>
+                      </View>
+                      <View style={styles.sourceImpact}>
+                        <Arrow_Vector/>
+                        <Text style={[styles.sourceImpactTitile, Typography.Label]}>{item?.impact?.richDescription}</Text>
+                      </View>
+                      <View style={styles.impactHorizontalBorderOne} />
+                    </View>)
+                  })}</>:null}
+              </View>
+            </>
+          )}
+        />
+        <View style={styles.arrow_impact}>
+          <TouchableOpacity onPress={moveTonextIndex}>
+            {flatlistIndex !== impactDataList?.length -1 &&
+            <ArrowRight />}
+          </TouchableOpacity>
+        </View>
+      </View>
       <View style={{ backgroundColor: Colors.warmNaturalType, marginVertical: 40 }}>
         <CustomYouButton
           containerStyle={{ marginTop: 20 }}
@@ -237,7 +283,6 @@ const YouImpactDetailScreen: React.FC<Props> = ({
         <CustomYouButton
           containerStyle={{
             marginTop: 39,
-            marginBottom: 130,
             backgroundColor: Colors.secondrySkyGround,
           }}
           source={require('../../../assets/images/savedAction.png')}

@@ -56,12 +56,7 @@ const VersionThreeCard: React.FC<Props> = ({
   };
 
   return (
-    <View style={[styles.impactView,{...styleProp,height:350}]}>
-      <Text style={styles.impactThemeText}>{'impacts Theme '}</Text>
-      <View style={styles.impactHorizontalBorder} />
-      <Text style={styles.impactUnitText}>{getImpactUnitValue(impactDataList)}</Text>
-      <Text style={styles.impectDes}>{getImpactDiscription(impactDataList, 'discripion')}</Text>
-      <View style={styles.impactHorizontalBorderOne} />
+    <View style={[{...styleProp,height:170}]}>
       <Text style={styles.KnowText}>{'Did you know?'}</Text>
       <View style={styles.impactRowViewVersionThree}>
         <Image
@@ -76,7 +71,6 @@ const VersionThreeCard: React.FC<Props> = ({
           {getImpactDiscription(impactData, 'richDescription')}
         </Text>
       </View>
-      <View style={styles.impactHorizontalBorderVersionTwo} />
     </View>
   );
 };

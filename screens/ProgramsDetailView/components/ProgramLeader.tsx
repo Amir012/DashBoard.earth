@@ -1,20 +1,51 @@
 import React from 'react';
-import { Image, View, TouchableOpacity, Text } from 'react-native';
+import { Image, View, TouchableOpacity, Text, Linking } from 'react-native';
 import { Action } from 'modules/Actions';
 import Typography from 'constants/Typography';
 import { mdStyles, styles } from './styles';
-import Markdown from 'react-native-markdown-renderer';
+import Markdown from 'react-native-markdown-display';
+import { analytics } from 'services/analytics';
+import { useSegment } from 'hooks/useSegment';
 
 interface Props {
   action: Action;
   isOwner: any;
+  trackName:any;
+  groupName:any;
   onPress(action: Action): void;
 }
 
-const ProgramLeader: React.FC<Props> = ({ isOwner, action, onPress }) => {
+const ProgramLeader: React.FC<Props> = ({ isOwner, action, onPress, trackName, groupName }) => {
   const array = action?.actor?.displayName.split(' ');
   const firstLetter = array[0]?.charAt(0)?.toUpperCase();
   const secondLetter = array[1]?.charAt(0)?.toUpperCase();
+  const {Segment} = useSegment();
+
+  const callAnalytics = (myCode) => {
+    analytics.track('local leader contact information clicked', { 
+      trackName, 
+      groupName,
+      md_code: myCode,
+      local_leader_display_name: action?.actor?.displayName 
+    });
+    Segment.trackWithProperties('local leader contact information clicked', { 
+      trackName, 
+      groupName,
+      md_code: myCode,
+      local_leader_display_name: action?.actor?.displayName 
+    });
+  }
+
+  const onLinkPress = (url) => {
+    if(url.includes("@")){
+      callAnalytics("mailto")
+      Linking.openURL(url);
+    }
+    else{
+      callAnalytics("tel")
+      Linking.openURL(url)
+    }
+  }
 
   return (
     <TouchableOpacity disabled={!isOwner && true} onPress={isOwner && onPress}>
@@ -40,7 +71,7 @@ const ProgramLeader: React.FC<Props> = ({ isOwner, action, onPress }) => {
           }}
         >
           {action?.actor?.userProfile ? (
-            <Markdown style={mdStyles}>
+            <Markdown style={mdStyles} onLinkPress={onLinkPress}>
               {action?.actor?.userProfile?.localLeaderInfo || 'LocalLeaderInfo is not available'}
             </Markdown>
           ) : null}
