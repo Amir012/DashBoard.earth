@@ -137,45 +137,45 @@ export const styles = StyleSheet.create({
     marginTop: 20,
     marginHorizontal: 26,
   },
-  arrow_impact:{
-    height:390, 
-    width:20,
-    marginTop: 30, 
-    justifyContent:'center'
+  arrow_impact: {
+    height: 390,
+    width: 20,
+    marginTop: 30,
+    justifyContent: 'center',
   },
   impactView: {
     width: 340,
-    marginLeft:26,
-    paddingHorizontal:10,
+    marginLeft: 26,
+    paddingHorizontal: 10,
     marginTop: 30,
-    paddingTop:5,
-    paddingBottom:30,
+    paddingTop: 5,
+    paddingBottom: 30,
     borderRadius: 16,
   },
   moreInfo: {
-    alignSelf:"center",
-    color:Colors.newGroundGreen,
-    fontSize:16,
-    lineHeight:18,
-    fontWeight:"700",
+    alignSelf: 'center',
+    color: Colors.newGroundGreen,
+    fontSize: 16,
+    lineHeight: 18,
+    fontWeight: '700',
     borderRadius: 16,
   },
   dropdownIcon: {
-    marginLeft:10,
+    marginLeft: 10,
     color: Colors.lowContrastGround800,
   },
   moreInfoDes: {
     marginHorizontal: 16,
     ...Typography.Bodybold,
-    marginTop:10,
-    color:Colors.lowContrastGround800,
+    marginTop: 10,
+    color: Colors.lowContrastGround800,
   },
   actionName: {
     marginHorizontal: 16,
     ...Typography.Bodybold,
-    marginVertical:10,
-    paddingTop:10,
-    color:Colors.newGroundGreen,
+    marginVertical: 10,
+    paddingTop: 10,
+    color: Colors.newGroundGreen,
   },
   impactThemeText: {
     color: Colors.primaryGround900,
@@ -199,8 +199,8 @@ export const styles = StyleSheet.create({
   impactVerticalBorderOne: {
     borderBottomWidth: 1,
     borderBottomColor: Colors.primaryGround900,
-    backgroundColor:Colors.primaryGround900,
-    width:1,
+    backgroundColor: Colors.primaryGround900,
+    width: 1,
   },
   impactHorizontalBorderTwo: {
     borderBottomWidth: 1,
@@ -212,7 +212,7 @@ export const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: Colors.primaryGround900,
     marginHorizontal: 13,
-    marginTop:10
+    marginTop: 10,
   },
   impactUnitText: {
     ...Typography.XLImpactNumber,
@@ -234,30 +234,30 @@ export const styles = StyleSheet.create({
   BoxStyle: {
     width: '45%',
     height: '80%',
-    margin:20
+    margin: 20,
   },
   BoxStyle1_1: {
     width: '45%',
     height: '80%',
-    margin:5
+    margin: 5,
   },
   impact1_2: {
     ...Typography.LargeImpactNumber,
     marginHorizontal: 13,
-    alignSelf:'center',
+    alignSelf: 'center',
     color: Colors.newGroundGreen,
   },
   youImpact1_2: {
     ...Typography.LargeImpactNumber,
     marginHorizontal: 13,
-    width:'40%',
-    textAlign:'center',
+    width: '40%',
+    textAlign: 'center',
     color: Colors.newGroundGreen,
   },
   impact1_3: {
     ...Typography.LargeImpactNumber,
     marginHorizontal: 13,
-    alignSelf:'center',
+    alignSelf: 'center',
     color: Colors.newGroundGreen,
   },
   smallTextTilte: {
@@ -268,34 +268,34 @@ export const styles = StyleSheet.create({
   },
   smallTextTilte1_1: {
     ...Typography.Bodybold,
-    alignSelf:'center',
-    textAlign:'center',
+    alignSelf: 'center',
+    textAlign: 'center',
     width: '45%',
-    paddingHorizontal:10,
+    paddingHorizontal: 10,
     color: Colors.newGroundGreen,
     textTransform: 'none',
   },
-  sourceImpact:{
-    flexDirection:'row',
-    marginVertical:10, 
-    marginHorizontal:16,
-    alignItems:'center'
+  sourceImpact: {
+    flexDirection: 'row',
+    marginVertical: 10,
+    marginHorizontal: 16,
+    alignItems: 'center',
   },
   sourceImpactTitile: {
     ...Typography.Bodybold,
-    marginHorizontal:6,
+    marginHorizontal: 6,
     color: Colors.newGroundGreen,
     textTransform: 'none',
   },
   impactRowView: {
-    height:120,
+    height: 120,
     flexDirection: 'row',
     justifyContent: 'space-evenly',
   },
   impactRowViewVersionThree: {
     flexDirection: 'row',
     justifyContent: 'space-evenly',
-    marginTop:10
+    marginTop: 10,
   },
   impactRowView1_1: {
     flex: 1,
@@ -304,7 +304,7 @@ export const styles = StyleSheet.create({
   impactImg: {
     borderRadius: 20,
     marginLeft: 10,
-    marginTop:8,
+    marginTop: 8,
     marginBottom: 10,
     height: 105,
     width: 100,
@@ -313,7 +313,7 @@ export const styles = StyleSheet.create({
     flex: 1,
     ...Typography.Bodyregular,
     color: Colors.primaryGround900,
-    marginTop:8,
+    marginTop: 8,
     marginHorizontal: 13,
   },
   versionThreeBtn: {
