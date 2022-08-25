@@ -13,6 +13,8 @@ import {
   GET_TRACK_TYPES,
   GET_OBJECT_TYPES,
   USER_LOCATION_TYPE,
+  GET_TRACK_NAME,
+  GET_USER_TRACKS,
 } from 'modules/Actions';
 import { useRecoilState, useRecoilValue, useResetRecoilState, useSetRecoilState } from 'recoil';
 import {
@@ -120,6 +122,66 @@ const ProgramDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
     isDataFromPreviousScreen(false);
   }, []);
 
+  const [trackName, { data: trackNameData, loading: TrackLoading }] = useLazyQuery(GET_TRACK_NAME, {
+    fetchPolicy: 'network-only',
+  });
+
+  const [userTracks, { data: userTracksData, loading: TrackDataLoading }] = useLazyQuery(
+    GET_USER_TRACKS,
+    {
+      fetchPolicy: 'network-only',
+    }
+  );
+
+  useEffect(() => {
+    if (hasBranchDeepLinkValue === false) {
+      (async () => {
+        if (ParamsList?.trackId && ParamsList?.actionId) {
+          await trackName({ variables: { trackId: ParamsList?.trackId } });
+        }
+      })();
+    }
+  }, [ParamsList]);
+
+  useEffect(() => {
+    if (hasBranchDeepLinkValue === false) {
+      (async () => {
+        if (ParamsList?.trackId && ParamsList?.actionId) {
+          if (userTracksData && trackNameData) {
+            if (trackNameData?.track === null) {
+              navigation.replace('ProgramSelection');
+            } else if (trackNameData?.track !== null) {
+              const trackIdExist = userTracksData?.userTracks?.nodes?.find(
+                (item) => item?.trackId == ParamsList?.trackId
+              );
+              const actionIdData = trackNameData?.trackActions?.nodes?.find(
+                (item) => item?.action?.id == ParamsList?.actionId
+              );
+              const item = programTrackList?.find((track) => track?.id == ParamsList?.trackId);
+              if (trackNameData && trackIdExist && actionIdData) {
+                navigation.navigate('ActionScreen', {
+                  trackTitle: trackNameData?.track?.name,
+                  id: actionIdData?.action?.id,
+                  trackId: ParamsList?.trackId,
+                  dataTags: trackNameData?.track?.dataTags,
+                });
+              } else if (trackIdExist?.trackId) {
+                navigation.navigate('ProgramsDetail', {
+                  ownerId: item?.ownerId,
+                  trackId: item?.id,
+                  trackItem: item,
+                });
+              } else {
+                navigation.replace('ProgramSelection');
+              }
+            }
+            SetBranchDeepLink(true);
+          }
+        }
+      })();
+    }
+  }, [trackNameData, userTracksData]);
+
   const { data: objectTypeData, loading: objectTypeLoading , error: objectTypeError} = useQuery(GET_OBJECT_TYPES, {
     fetchPolicy: 'network-only',
   });
@@ -207,6 +269,7 @@ const ProgramDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
       const selectedLanguage = await AsyncStorage.getItem('Language');
       if (userId) {
         setUserID(userId);
+        userTracks({ variables: { userId } });
         isCurrentUserGroupMemberOfAnyGroup({ variables: { userId } });
         userMemberShipQuery({ variables: { id: userId } });
         getProgramtracks({ variables: { userId } });
@@ -249,43 +312,6 @@ const ProgramDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
     Segment.track('navigation - programs options');
     navigation.replace('ProgramSelection');
   };
-
-  useEffect(() => {
-    if (hasBranchDeepLinkValue === false) {
-      (async () => {
-        if (
-          ParamsList?.trackId ||
-          ParamsList?.random ||
-          ParamsList?.data?.random ||
-          ParamsList?.actionId ||
-          ParamsList?.data?.actionId
-        ) {
-          SetBranchDeepLink(true);
-          if (ParamsList?.trackId) {
-            navigation.navigate('ProgramsDetail', {
-              trackId: ParamsList?.trackId,
-              deepLink: ParamsList?.trackId,
-            });
-          }
-          if (
-            ParamsList?.random ||
-            ParamsList?.data?.random ||
-            ParamsList?.actionId ||
-            ParamsList?.data?.actionId
-          ) {
-            SetBranchDeepLink(true);
-            navigation.navigate('ActionScreen', {
-              id:
-                ParamsList?.random ||
-                ParamsList?.data?.random ||
-                ParamsList?.actionId ||
-                ParamsList?.data?.actionId,
-            });
-          }
-        }
-      })();
-    }
-  });
 
   useEffect(() => {
     if (loading) {

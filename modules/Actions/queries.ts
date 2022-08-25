@@ -830,6 +830,33 @@ export const GET_OBJECT_TYPES = gql`
   }
 `;
 
+export const GET_TRACK_NAME = gql`
+  query getTrackInfo($trackId: UUID!) {
+    track(id: $trackId) {
+      name
+      dataTags
+    }
+    trackActions {
+      nodes {
+        action {
+          title
+          id
+        }
+      }
+    }
+  }
+`;
+
+export const GET_USER_TRACKS = gql`
+  query getUserTrack($userId: UUID!) {
+    userTracks(condition: { userId: $userId }) {
+      nodes {
+        trackId
+      }
+    }
+  }
+`;
+
 export const GET_TRACK_TYPES = gql`
   query getTrackTypes {
     trackTypes {
