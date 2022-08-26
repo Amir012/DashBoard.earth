@@ -91,7 +91,7 @@ export default function BottomTabNavigator({ navigation }) {
         initialRouteName='ProgramDiscoveryList'
       >
         <BottomTab.Screen
-          name={'Programs'}
+          name={'Paths'}
           component={ActionsNavigator}
           listeners={({ navigation }) => ({
             tabPress: () => {
