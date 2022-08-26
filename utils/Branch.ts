@@ -4,20 +4,19 @@
 // TypeError: null is not an object (evaluating 'RNBranch.STANDARD_EVENT_ADD_TO_CART')
 
 // When testing locally comment the import, and uncomment the const reset to disable branch.io.
-// Branch can only be tested in full expo builds.  
+// Branch can only be tested in full expo builds.
 // To test in a build, uncomment the import, and comment the const reset.
 // save, and run the build.  The ipa and apk files will have working branch.io.
 
 // TODO: find a way to auto detect expo go so we don't have to do this.
 
-
 import Constants from 'expo-constants';
 
-var branchValue= null;
+var branchValue = null;
 if (Constants.appOwnership === 'expo') {
-   branchValue =  {getLatestReferringParams:()=>null};
-}else{
-  module.exports = require('expo-branch')
+  branchValue = { getLatestReferringParams: () => null };
+} else {
+  // module.exports = require('expo-branch')
 }
 
 export default branchValue;
