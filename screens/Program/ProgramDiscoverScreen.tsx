@@ -16,12 +16,7 @@ import {
   GET_TRACK_NAME,
   GET_USER_TRACKS,
 } from 'modules/Actions';
-import {
-  useRecoilState,
-  useRecoilValue,
-  useResetRecoilState,
-  useSetRecoilState,
-} from 'recoil';
+import { useRecoilState, useRecoilValue, useResetRecoilState, useSetRecoilState } from 'recoil';
 import {
   LanguageData,
   LocaleLedaerData,
@@ -127,15 +122,16 @@ const ProgramDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
     isDataFromPreviousScreen(false);
   }, []);
 
-  const [trackName, { data: trackNameData, loading: TrackLoading }] =
-    useLazyQuery(GET_TRACK_NAME, {
-      fetchPolicy: 'network-only',
-    });
+  const [trackName, { data: trackNameData, loading: TrackLoading }] = useLazyQuery(GET_TRACK_NAME, {
+    fetchPolicy: 'network-only',
+  });
 
-  const [userTracks, { data: userTracksData, loading: TrackDataLoading }] =
-    useLazyQuery(GET_USER_TRACKS, {
+  const [userTracks, { data: userTracksData, loading: TrackDataLoading }] = useLazyQuery(
+    GET_USER_TRACKS,
+    {
       fetchPolicy: 'network-only',
-    });
+    }
+  );
 
   useEffect(() => {
     if (hasBranchDeepLinkValue === false) {
@@ -161,9 +157,7 @@ const ProgramDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
               const actionIdData = trackNameData?.trackActions?.nodes?.find(
                 (item) => item?.action?.id == ParamsList?.actionId
               );
-              const item = programTrackList?.find(
-                (track) => track?.id == ParamsList?.trackId
-              );
+              const item = programTrackList?.find((track) => track?.id == ParamsList?.trackId);
               if (trackNameData && trackIdExist && actionIdData) {
                 navigation.navigate('ActionScreen', {
                   trackTitle: trackNameData?.track?.name,
@@ -188,48 +182,37 @@ const ProgramDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   }, [trackNameData, userTracksData]);
 
-  const {
-    data: objectTypeData,
-    loading: objectTypeLoading,
-    error: objectTypeError,
-  } = useQuery(GET_OBJECT_TYPES, {
+  const { data: objectTypeData, loading: objectTypeLoading , error: objectTypeError} = useQuery(GET_OBJECT_TYPES, {
     fetchPolicy: 'network-only',
   });
 
-  // useEffect(() => {
-  //   (async () => {
-  //     const token = await AsyncStorage.getItem(ACCESS_TOKEN);
-  //     if (!token) {
-  //       handleLogout();
-  //     }
-  //   })();
-  // }, [objectTypeError, objectTypeData]);
+  useEffect(() => {
+    (async () => {
+      const token = await AsyncStorage.getItem(ACCESS_TOKEN);
+      if (!token) {
+        handleLogout();
+      }
+    })();
+  }, [objectTypeError, objectTypeData]);
 
-  const [getProgramtracks, { data, loading }] = useLazyQuery(
-    GET_PROGRAM_DISCOVERY_TRACKS,
-    {
-      fetchPolicy: 'no-cache',
-    }
-  );
+  const [getProgramtracks, { data, loading }] = useLazyQuery(GET_PROGRAM_DISCOVERY_TRACKS, {
+    fetchPolicy: 'no-cache',
+  });
 
-  const [userLanguage, { data: languageData, loading: languageLoading }] =
-    useLazyQuery(GET_LANGUAGE_VARIABLES, {
-      fetchPolicy: 'network-only',
-    });
-
-  const { data: trackTypeData, loading: trackTypeLoading } = useQuery(
-    GET_TRACK_TYPES,
+  const [userLanguage, { data: languageData, loading: languageLoading }] = useLazyQuery(
+    GET_LANGUAGE_VARIABLES,
     {
       fetchPolicy: 'network-only',
     }
   );
 
-  const { data: locationTypeData, loading: locationTypeLoading } = useQuery(
-    USER_LOCATION_TYPE,
-    {
-      fetchPolicy: 'network-only',
-    }
-  );
+  const { data: trackTypeData, loading: trackTypeLoading } = useQuery(GET_TRACK_TYPES, {
+    fetchPolicy: 'network-only',
+  });
+
+  const { data: locationTypeData, loading: locationTypeLoading } = useQuery(USER_LOCATION_TYPE, {
+    fetchPolicy: 'network-only',
+  });
   const [
     isCurrentUserGroupMemberOfAnyGroup,
     {
@@ -253,26 +236,22 @@ const ProgramDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
         setLocaleLeader(currentuserlocalLeaderData?.groupMemberships?.nodes);
       }
     }
-  }, [
-    currentuserlocalLeaderData,
-    currentuserlocalLeaderLoading,
-    currentuserlocalLeaderError,
-  ]);
+  }, [currentuserlocalLeaderData, currentuserlocalLeaderLoading, currentuserlocalLeaderError]);
 
-  const [getUserLocation, { data: locationData, loading: locationLoading }] =
-    useLazyQuery(GET_USER_LOCATION, {
+  const [getUserLocation, { data: locationData, loading: locationLoading }] = useLazyQuery(
+    GET_USER_LOCATION,
+    {
       fetchPolicy: 'no-cache',
-    });
+    }
+  );
 
   useEffect(() => {
     if (!locationLoading && locationData) {
       const location = {
         type: 'Point',
         coordinates: [
-          locationData?.userSettings?.nodes[0]?.location?.geojson
-            ?.coordinates[0],
-          locationData?.userSettings?.nodes[0]?.location?.geojson
-            ?.coordinates[1],
+          locationData?.userSettings?.nodes[0]?.location?.geojson?.coordinates[0],
+          locationData?.userSettings?.nodes[0]?.location?.geojson?.coordinates[1],
         ],
       };
       if (locationData?.userSettings?.nodes[0]?.bounds) {
@@ -312,9 +291,7 @@ const ProgramDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     if (trackTypeData && !trackTypeLoading) {
-      var careData = trackTypeData?.trackTypes?.nodes?.find(
-        (item) => item?.ref === 'CARE'
-      );
+      var careData = trackTypeData?.trackTypes?.nodes?.find((item) => item?.ref === 'CARE');
       setTrackTypeData(careData);
     }
   }, [trackTypeData, trackTypeLoading]);
@@ -342,17 +319,11 @@ const ProgramDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
     }
     if (data && data?.userTracks && !loading && objectTypeData) {
       let completeData: any = [];
-      const trackIds = [
-        ...new Set(data?.userTracks?.nodes?.map((item) => item.track.id)),
-      ];
+      const trackIds = [...new Set(data?.userTracks?.nodes?.map((item) => item.track.id))];
       for (let i = 0; i < trackIds?.length; i++) {
-        const idExist = data?.tracks?.nodes.find(
-          (item) => trackIds[i] === item?.id
-        );
+        const idExist = data?.tracks?.nodes.find((item) => trackIds[i] === item?.id);
         if (idExist) {
-          let existData = data?.tracks?.nodes.find(
-            (item) => trackIds[i] === item?.id
-          );
+          let existData = data?.tracks?.nodes.find((item) => trackIds[i] === item?.id);
           let dueDate = false;
           let careData = recuringCareActionFunction(
             objectTypeData?.objectTypes?.nodes,
@@ -362,10 +333,7 @@ const ProgramDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
           );
           const { actionsArray } = careData;
           actionsArray?.map((item) => {
-            if (
-              !dueDate &&
-              ['Now', 'Today'].includes(getRecurringDay(item, data))
-            ) {
+            if (!dueDate && ['Now', 'Today'].includes(getRecurringDay(item, data))) {
               dueDate = true;
             }
           });
@@ -384,22 +352,13 @@ const ProgramDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
             {LanguageTranslation('MY_PROGRAMS', language[0])}
           </Text>
           {loadingTrack ? (
-            <ActivityIndicator
-              style={{ flex: 1 }}
-              color={Colors.black}
-              size={'small'}
-            />
+            <ActivityIndicator style={{ flex: 1 }} color={Colors.black} size={'small'} />
           ) : (
-            <ScrollView
-              contentContainerStyle={styles.scroll}
-              showsVerticalScrollIndicator={false}
-            >
+            <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
               {programTrackList?.length > 0 ? (
                 <View style={{ marginTop: 10 }}>
                   {programTrackList?.map((item, i) => {
-                    return (
-                      <ProgramActionCard item={item} navigation={navigation} />
-                    );
+                    return <ProgramActionCard item={item} navigation={navigation} />;
                   })}
                 </View>
               ) : (
@@ -408,10 +367,7 @@ const ProgramDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
               <Button
                 onPress={() => handlePress()}
                 style={styles.btn}
-                label={LanguageTranslation(
-                  'GO_TO_MAIN_PROGRAM_LIST',
-                  language[0]
-                )}
+                label={LanguageTranslation('GO_TO_MAIN_PROGRAM_LIST', language[0])}
                 labelStyle={Typography.ButtonCopy}
               />
             </ScrollView>

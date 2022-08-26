@@ -10,13 +10,8 @@
 
 // TODO: find a way to auto detect expo go so we don't have to do this.
 
-import Constants from 'expo-constants';
+// import branch from 'react-native-branch';
 
-var branchValue = null;
-if (Constants.appOwnership === 'expo') {
-  branchValue = { getLatestReferringParams: () => null };
-} else {
-  // module.exports = require('expo-branch')
-}
+const branch =  {getLatestReferringParams:()=>null};
 
-export default branchValue;
+export default  branch ;
