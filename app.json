@@ -6,6 +6,15 @@
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "dashboard-earth",
+    "plugins": [
+      [
+        "@config-plugins/react-native-branch",
+        {
+          "apiKey": "key_live_ad7AnrH3Y90rNGVaviWH2nnbyqgLNvZH",
+          "iosAppDomain": "applinks:dashboardearth.app.link"
+        }
+      ]
+    ],
     "androidStatusBar": {
       "backgroundColor": "#666666",
       "translucent": false

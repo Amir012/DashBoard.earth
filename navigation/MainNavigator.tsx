@@ -49,6 +49,8 @@ export const MainNavigation = ({ navigation }) => {
     (async () => {
       const token: any = await AsyncStorage.getItem(ACCESS_TOKEN);
       const userId: any = await AsyncStorage.getItem('USER_ID');
+      setUserId(userId);
+      setLoggedIn(token);
       const ParamsList = await Branch.getLatestReferringParams();
       setBranchParams(ParamsList);
       if (ParamsList?.data?.orgId || ParamsList?.orgId) {
@@ -69,8 +71,6 @@ export const MainNavigation = ({ navigation }) => {
           }
         });
       }
-      setUserId(userId);
-      setLoggedIn(token);
     })();
   }, [client]);
 
