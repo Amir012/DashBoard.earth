@@ -9,10 +9,14 @@
 // save, and run the build.  The ipa and apk files will have working branch.io.
 
 // TODO: find a way to auto detect expo go so we don't have to do this.
-let branch =  {getLatestReferringParams:()=>null};
+// let branch =  {getLatestReferringParams:()=>null};
 
-if(!__DEV__){
- branch =require('react-native-branch');
-}
+// if(!__DEV__){
+//  branch =require('react-native-branch');
+// }
 
-export default  branch ;
+// export default  branch ;
+
+import branch from 'react-native-branch';
+// const branch =  {getLatestReferringParams:()=>null};
+export default branch;

@@ -20,7 +20,10 @@ import {
   userActionState,
   hasBranchDeepLink,
 } from '../../services/state';
-import { GET_ORGANIZATION, CREATE_MEMBERSHIP_MUTATION } from '../../modules/Actions';
+import {
+  GET_ORGANIZATION,
+  CREATE_MEMBERSHIP_MUTATION,
+} from '../../modules/Actions';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { useRecoilState } from 'recoil';
 import { LanguageData } from 'services/state';
@@ -78,13 +81,17 @@ export default function BottomTabNavigator({ navigation }) {
             paddingBottom: insets.bottom > 4 ? insets.bottom - 4 : 5,
           },
           tabBarIconStyle: { flex: undefined, height: 37 },
-          tabBarLabelStyle: { fontFamily: 'gilroy-bold', fontSize: 13, textTransform: 'uppercase' },
+          tabBarLabelStyle: {
+            fontFamily: 'gilroy-bold',
+            fontSize: 13,
+            textTransform: 'uppercase',
+          },
         }}
         barStyle={{ backgroundColor: 'green' }}
-        initialRouteName="ProgramDiscoveryList"
+        initialRouteName='ProgramDiscoveryList'
       >
         <BottomTab.Screen
-          name={`${LanguageTranslation('PROGRAMS', language) || 'Programs'}`}
+          name={'Programs'}
           component={ActionsNavigator}
           listeners={({ navigation }) => ({
             tabPress: () => {
@@ -96,12 +103,13 @@ export default function BottomTabNavigator({ navigation }) {
           })}
           options={{
             headerShown: false,
-            tabBarIcon: ({ focused }) => (focused ? <Program /> : <InactiveProgram />),
+            tabBarIcon: ({ focused }) =>
+              focused ? <Program /> : <InactiveProgram />,
           }}
         />
 
         <BottomTab.Screen
-          name={`${LanguageTranslation('YOU', language) || 'You'}`}
+          name={'You'}
           component={DashboardNavigator}
           listeners={{
             tabPress: () => {
@@ -114,7 +122,7 @@ export default function BottomTabNavigator({ navigation }) {
           options={{
             headerShown: false,
             tabBarIcon: ({ focused }) => (focused ? <ActiveUser /> : <User />),
-            title: LanguageTranslation('YOU', language),
+            title: 'YOU',
           }}
         />
       </BottomTab.Navigator>

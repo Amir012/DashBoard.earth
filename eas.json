@@ -1,4 +1,12 @@
 {
+  "submit": {
+    "production": {
+      "ios": {
+        "appName": "Dashboard.Earth",
+        "bundleIdentifier": "com.dbe.dashboardearth"
+      }
+    }
+  },
   "build": {
     "preview": {
       "android": {
@@ -15,6 +23,7 @@
     },
     "production": {}
   },
+
   "cli": {
     "version": ">= 0.53.0"
   }
