@@ -1,12 +1,12 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import React, { useEffect, useState } from 'react';
-import { useApolloClient, useQuery } from '@apollo/client';
+import { useApolloClient, useLazyQuery, useQuery } from '@apollo/client';
 import { Platform } from 'react-native';
 import { ACCESS_TOKEN } from 'services/storage';
 import * as Clipboard from 'expo-clipboard';
 import { useSetRecoilState } from 'recoil';
 import BottomTabNavigator from './tabs';
-import { BranchParamsList, LoggedInUserId } from '../services/state';
+import { BranchParamsList, LanguageData, LoggedInUserId } from '../services/state';
 import Branch from '../utils/Branch';
 import { VERSION_CHECK } from 'modules/Auth';
 import { analytics } from 'services/analytics';
@@ -15,6 +15,7 @@ import {
   GET_ORGANISATION_ACTIONS,
   GET_ORGANIZATION,
   CREATE_MEMBERSHIP_MUTATION,
+  GET_LANGUAGE_VARIABLES,
 } from 'modules/Actions';
 import Screen from '../components/Screen';
 import Constants from 'expo-constants';
@@ -23,15 +24,18 @@ import { useMutation } from '@apollo/client';
 import { ActivityIndicator } from 'react-native-paper';
 import OnboardingWelcome from 'screens/OnboardingScreens/OnboardingGetStarted';
 import { GET_PROGRAM_TRACK_ACTIONS } from 'modules/Program';
+import Colors from 'constants/Colors';
 
 export const MainNavigation = ({ navigation }) => {
   const client = useApolloClient();
   const [isLoggedIn, setLoggedIn] = useState(null);
   const [isUpdate, setUpdate] = useState(false);
   const [loadings, setLoading] = useState(false);
+  const [loadingsLangugaeData, setLoadingsLangugaeData] = useState(false);
 
   const setUserId = useSetRecoilState(LoggedInUserId);
   const setBranchParams = useSetRecoilState(BranchParamsList);
+  const setLanguageData = useSetRecoilState(LanguageData);
   const [createMembership] = useMutation(CREATE_MEMBERSHIP_MUTATION, {
     onCompleted: () => {
       setLoading(false);
@@ -45,10 +49,24 @@ export const MainNavigation = ({ navigation }) => {
     fetchPolicy: 'network-only',
   });
 
+  const [userLanguage, { data: languageData, loading: languageLoading }] = useLazyQuery(
+    GET_LANGUAGE_VARIABLES,
+    {
+      fetchPolicy: 'network-only',
+    }
+  );
+
   useEffect(() => {
     (async () => {
       const token: any = await AsyncStorage.getItem(ACCESS_TOKEN);
       const userId: any = await AsyncStorage.getItem('USER_ID');
+      const selectedLanguage = await AsyncStorage.getItem('Language');
+      if (selectedLanguage) {
+        setLoadingsLangugaeData(true);
+        userLanguage({
+          variables: { langCode: selectedLanguage },
+        });
+      }
       setUserId(userId);
       setLoggedIn(token);
       const ParamsList = await Branch.getLatestReferringParams();
@@ -73,6 +91,13 @@ export const MainNavigation = ({ navigation }) => {
       }
     })();
   }, [client]);
+
+  useEffect(() => {
+    if (languageData && !languageLoading) {
+      setLoadingsLangugaeData(false);
+      setLanguageData(languageData);
+    }
+  }, [languageData, languageLoading]);
 
   useEffect(() => {
     (async () => {
@@ -130,10 +155,11 @@ export const MainNavigation = ({ navigation }) => {
       navigation.replace('AppUpdateScreen');
     }
   };
-  if (loadings) {
+
+  if (loadings || loadingsLangugaeData) {
     return (
-      <Screen>
-        <ActivityIndicator />
+      <Screen style={{backgroundColor:Colors.waterGreen}}>
+        <ActivityIndicator color={Colors.boldGreenGround} size="small" style={{ flex: 1 }} />      
       </Screen>
     );
   }

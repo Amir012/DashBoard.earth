@@ -17,6 +17,12 @@
 
 // export default  branch ;
 
-import branch from 'react-native-branch';
-// const branch =  {getLatestReferringParams:()=>null};
-export default branch;
+import Constants from 'expo-constants';
+
+var branchValue= null;
+if (Constants.appOwnership === 'expo') {
+   branchValue =  {getLatestReferringParams:()=>null};
+}else{
+  module.exports = require('react-native-branch')
+}
+export default branchValue;

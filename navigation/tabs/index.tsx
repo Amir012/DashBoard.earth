@@ -91,7 +91,7 @@ export default function BottomTabNavigator({ navigation }) {
         initialRouteName='ProgramDiscoveryList'
       >
         <BottomTab.Screen
-          name={'Paths'}
+          name={`${LanguageTranslation('PROGRAMS', language) || 'Programs'}`}
           component={ActionsNavigator}
           listeners={({ navigation }) => ({
             tabPress: () => {
@@ -109,7 +109,7 @@ export default function BottomTabNavigator({ navigation }) {
         />
 
         <BottomTab.Screen
-          name={'You'}
+          name={`${LanguageTranslation('YOU', language) || 'You'}`}
           component={DashboardNavigator}
           listeners={{
             tabPress: () => {
