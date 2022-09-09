@@ -41,7 +41,7 @@ const ResubmitScreen: React.FC<Props> = ({ route, navigation }) => {
     objectType,
     userActionItemId,
   } = paramValues;
-  const {file, location, imageNotlie} = route?.params;
+  const { file, location, imageNotlie, analyticsData } = route?.params;
   const fromYouTab = useRecoilValue(FromYouTab);
   const setFromYouTab = useSetRecoilState(FromYouTab);
   const language = useRecoilValue(LanguageData);
@@ -50,13 +50,32 @@ const ResubmitScreen: React.FC<Props> = ({ route, navigation }) => {
   const [longitude, setLongitude] = useState(null);
   const [loading, setLoading] = useState(false);
 
-  useEffect(()=>{
+  useEffect(() => {
     (async () => {
       let locationData = await Location.getCurrentPositionAsync({});
       setLatitude(locationData?.coords?.latitude);
       setLongitude(locationData?.coords?.longitude);
     })();
-  },[])
+  }, []);
+
+  const analyticsCall = (actionName) => {
+    analytics.track(actionName, {
+      validationDetail: analyticsData?.validationDetail,
+      actionTitle: analyticsData?.actionTitle,
+      actionItemDescription: analyticsData?.actionItemDescription,
+      actionItemType: analyticsData?.actionItemType,
+      validationStatus: 0,
+      userActionId: analyticsData?.userActionId,
+    });
+    Segment.trackWithProperties(actionName, {
+      validationDetail: analyticsData?.validationDetail,
+      actionTitle: analyticsData?.actionTitle,
+      actionItemDescription: analyticsData?.actionItemDescription,
+      actionItemType: analyticsData?.actionItemType,
+      validationStatus: 0,
+      userActionId: analyticsData?.userActionId,
+    });
+  };
 
   const [createTree] = useMutation(CreateObject, {
     refetchQueries: [{ query: OBJECT_LIST }],
@@ -103,6 +122,7 @@ const ResubmitScreen: React.FC<Props> = ({ route, navigation }) => {
         handlePress(treeIdIs);
       });
     }
+    analyticsCall('photo validation');
   };
   const callSegmentForPhoto = (actionName: String) => {
     if (title) {
@@ -137,8 +157,8 @@ const ResubmitScreen: React.FC<Props> = ({ route, navigation }) => {
       type: 'Point',
       coordinates: [latitude, longitude],
     };
-    if(imageNotlie || !latitude || location?.coordinates[0] === undefined){
-      if(latitude === null && location?.coordinates[0] === undefined){
+    if (imageNotlie || !latitude || location?.coordinates[0] === undefined) {
+      if (latitude === null && location?.coordinates[0] === undefined) {
         locationData = null;
       }
     }
@@ -149,7 +169,7 @@ const ResubmitScreen: React.FC<Props> = ({ route, navigation }) => {
         image: file,
         numeric: 0,
         DateTime: finalDate,
-        location: locationData
+        location: locationData,
       },
       refetchQueries: [
         ACTION_DETAILS,
@@ -190,13 +210,15 @@ const ResubmitScreen: React.FC<Props> = ({ route, navigation }) => {
         <Text style={styles.resubmitTitle}>
           {LanguageTranslation('PHOTO_PLEASE_RESUBMIT', language)}
         </Text>
-        {stepData?.itemType?.slug === "verification-photo-upload-home" ? 
-        <Text style={styles.resubmitDes}>
-          {LanguageTranslation('PHOTO_RESUBMIT_TEXT_HOME', language)}
-        </Text>:
-        <Text style={styles.resubmitDes}>
-          {LanguageTranslation('PHOTO_RESUBMIT_TEXT_EVENT', language)}
-        </Text>}
+        {stepData?.itemType?.slug === 'verification-photo-upload-home' ? (
+          <Text style={styles.resubmitDes}>
+            {LanguageTranslation('PHOTO_RESUBMIT_TEXT_HOME', language)}
+          </Text>
+        ) : (
+          <Text style={styles.resubmitDes}>
+            {LanguageTranslation('PHOTO_RESUBMIT_TEXT_EVENT', language)}
+          </Text>
+        )}
         <Image
           resizeMode="contain"
           style={styles.resubmitImg}

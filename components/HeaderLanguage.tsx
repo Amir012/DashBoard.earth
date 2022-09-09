@@ -19,7 +19,7 @@ const HeaderLanguage: React.FC<Props> = ({ title, onPressBack, onPressLangugae }
       <View style={styles.container}>
         <View />
         {Constants?.manifest?.extra?.production === false ? (
-          <Text style={styles.titleText}>- staging DB -</Text>
+          <Text style={styles.titleText}>StageDB Sprint22</Text>
         ) : null}
         <TouchableOpacity style={styles.button} onPress={onPressLangugae}>
           <LanguageIcon />

@@ -1,44 +1,38 @@
-import React, { useState } from 'react';
-import { View, Text, SafeAreaView, TouchableOpacity, ScrollView, Image } from 'react-native';
-import BackArrow from 'assets/svg/back-dark.svg';
+import React from 'react';
+import { View, Text, SafeAreaView, ScrollView, Image } from 'react-native';
+import { default as ProgressImage } from 'react-native-image-progress';
 import { styles } from '../styles';
-import { LanguageTranslation } from 'utils/LanguageData';
-import { useRecoilState } from 'recoil';
-import { LanguageData } from 'services/state';
 import Button from 'components/Button';
+import { ActivityIndicator } from 'react-native-paper';
+import Colors from 'constants/Colors';
 
 interface Props {}
 
-const YardCongratsScreen: React.FC<Props> = ({ navigation }) => {
-  const language = useRecoilState(LanguageData);
-  const backNavigation = () => {
-    navigation.goBack();
-  };
+const YardCongratsScreen: React.FC<Props> = ({ route, navigation }) => {
+  const { stepData } = route.params;
   return (
     <SafeAreaView style={styles.congratsMain}>
       <ScrollView style={styles.congratsScroll}>
-        <TouchableOpacity onPress={backNavigation} style={styles.commitBackButton}>
-          <BackArrow />
-        </TouchableOpacity>
-        <Text style={styles.congratsTitle}>
-          Congrats! Your order has been placed with our partner City Plants.
-        </Text>
-        <View style={{ marginHorizontal: 26, marginTop: 38 }}>
-          <Image
-            source={require('../../../assets/images/TreeShade.png')}
-            style={styles.congratsImg}
-            resizeMode="contain"
-          />
-        </View>
+        <Text style={styles.congratsTitle}>{stepData?.localeStrings?.richDescription}</Text>
+        {stepData?.image?.url && (
+          <View style={{ marginHorizontal: 26, marginTop: 38 }}>
+            <ProgressImage
+              renderIndicator={() => <ActivityIndicator color={Colors.boldGreenGround} />}
+              style={styles.congratsImg}
+              source={{ uri: stepData?.image?.url }}
+            />
+          </View>
+        )}
         <Text style={styles.congratsDes}>
-          City Plants will reach out to you within 2-3 months when your tree order is ready for
-          delivery. While you wait, you can plan for your tree’s arrival by learning how to plant
-          and care for your tree!
+          {stepData?.localeStrings?.richCompletionConfirmation}
         </Text>
-        <Button style={styles.congratsButton} type={'primary'} label={'GOT IT'} 
-        onPress={()=> navigation.navigate("ProgramDiscoveryList")}
-         />
       </ScrollView>
+      <Button
+        style={styles.congratsButton}
+        type={'primary'}
+        label={stepData?.localeStrings?.completedButtonText || 'Got It'}
+        onPress={() => navigation.pop()}
+      />
     </SafeAreaView>
   );
 };

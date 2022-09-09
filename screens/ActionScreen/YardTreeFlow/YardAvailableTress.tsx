@@ -84,7 +84,7 @@ const YardAvailableTrees: React.FC = () => {
                 <Button
                   label="select"
                   style={styles.popupBtn}
-                  onPress={() => navigation.navigate('GreatPicksScreen')}
+                  onPress={handleBack}
                 />
               </View>
             </View>

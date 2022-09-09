@@ -58,6 +58,7 @@ const PhotoLocationUpdate = ({ route, navigation }) => {
     userActionList,
     selectedSpecies,
     actionId,
+    userActionId,
     objectType,
     trackId,
     userActionItemId,
@@ -144,7 +145,6 @@ const PhotoLocationUpdate = ({ route, navigation }) => {
             });
             if (!result?.cancelled) {
               callSegmentForPhoto('action item - verification photo location started');
-              await setDataForImage(result,"Library");
               setLatitude(result?.exif?.GPSLatitude);
               setLongitude(result?.exif?.GPSLongitude);
               if (result?.exif?.GPSLatitude && result?.exif?.GPSLongitude) {
@@ -163,8 +163,10 @@ const PhotoLocationUpdate = ({ route, navigation }) => {
                 }
                 setLocationFrom('Photo exif data');
               } else {
+                setBtnDis(false);
                 setLocationFrom('Photo exif data');
               }
+              await setDataForImage(result, 'Library');
             } else if (result?.cancelled) {
               navigationGoBack();
             }
@@ -182,7 +184,7 @@ const PhotoLocationUpdate = ({ route, navigation }) => {
             });
             if (!result?.cancelled) {
               callSegmentForPhoto('action item - verification photo location started');
-              await setDataForImage(result,"Camera");
+              await setDataForImage(result, 'Camera');
             } else if (result?.cancelled) {
               navigationGoBack();
             }
@@ -220,7 +222,7 @@ const PhotoLocationUpdate = ({ route, navigation }) => {
                 });
               }
               setLocationFrom('Camera device location');
-              await setDataForImage(result, "Camera");
+              await setDataForImage(result, 'Camera');
             } else if (result?.cancelled) {
               navigationGoBack();
             }
@@ -246,7 +248,10 @@ const PhotoLocationUpdate = ({ route, navigation }) => {
 
   const handleGetStarted = async () => {
     setLoading(true);
-    if (userLiesData?.actionItems?.nodes?.length > 0 || userLiesHomeData?.userSettings?.nodes?.length > 0) {
+    if (
+      userLiesData?.actionItems?.nodes?.length > 0 ||
+      userLiesHomeData?.userSettings?.nodes?.length > 0
+    ) {
       let treeIdIs: any = null;
       if (!trackId) {
         handlePress(treeIdIs);
@@ -281,8 +286,17 @@ const PhotoLocationUpdate = ({ route, navigation }) => {
         });
       }
     } else {
+      let dataIs = {
+        validationDetail: locationFrom,
+        actionTitle: stepData?.action?.localeStrings?.title,
+        actionItemDescription: stepData?.name,
+        actionItemType: stepData?.itemType?.name,
+        validationStatus: false,
+        userActionId: userActionId,
+      };
       navigation.replace('ResubmitScreen', {
         params: userActionItemId,
+        analyticsData: dataIs,
         location: {
           type: 'Point',
           coordinates: [latitude, longitude],
@@ -308,7 +322,7 @@ const PhotoLocationUpdate = ({ route, navigation }) => {
       let substr = result?.exif?.DateTimeOriginal?.substring(0, 10);
       let date = substr?.split(':')?.join('-');
       let finalDate = date;
-      if(comingFrom === "Camera" && finalDate === undefined){
+      if (comingFrom === 'Camera' && finalDate === undefined) {
         finalDate = new Date().toISOString();
       }
       let access = await Location.requestForegroundPermissionsAsync();
@@ -319,15 +333,27 @@ const PhotoLocationUpdate = ({ route, navigation }) => {
       }
       latitude = result?.exif?.GPSLatitude ?? location?.coords?.latitude;
       longitude = result?.exif?.GPSLongitude ?? location?.coords?.longitude;
-      if (finalDate >= stepData?.startDate && stepData?.endDate >= finalDate) {
+      if (
+        stepData?.itemType?.slug === 'verification-photo-upload-home' ||
+        (finalDate >= stepData?.startDate && stepData?.endDate >= finalDate)
+      ) {
         setFile(files);
         setImageData(result);
         setImageLoading(false);
         setImage(result?.uri);
         setLoading(false);
       } else {
+        let dataIs = {
+          validationDetail: comingFrom === 'Library' ? 'Photo exif data' : 'Camera device location',
+          actionTitle: stepData?.action?.localeStrings?.title,
+          actionItemDescription: stepData?.name,
+          actionItemType: stepData?.itemType?.name,
+          validationStatus: false,
+          userActionId: userActionId,
+        };
         navigation.replace('ResubmitScreen', {
           params: userActionItemId,
+          analyticsData: dataIs,
           imageNotlie: true,
           location: {
             type: 'Point',
@@ -360,19 +386,21 @@ const PhotoLocationUpdate = ({ route, navigation }) => {
     }
   };
 
-  const AnalyticsPhotoValidation = (actionName: string, status: boolean, userActionId: any) => {
+  const AnalyticsPhotoValidation = (actionName: string, userActionId: any) => {
     analytics.track(actionName, {
       validationDetail: locationFrom,
       actionTitle: stepData?.action?.localeStrings?.title,
-      actionItemDescription: stepData?.itemType?.name,
-      validationStatus: status,
+      actionItemDescription: stepData?.name,
+      actionItemType: stepData?.itemType?.name,
+      validationStatus: 1,
       userActionId: userActionId,
     });
     Segment.trackWithProperties(actionName, {
       validationDetail: locationFrom,
       actionTitle: stepData?.localeStrings?.title,
       actionItemDescription: stepData?.itemType?.name,
-      validationStatus: status,
+      actionItemType: stepData?.itemType?.name,
+      validationStatus: 1,
       userActionId: userActionId,
     });
   };
@@ -411,11 +439,7 @@ const PhotoLocationUpdate = ({ route, navigation }) => {
       refetchQueries: [ACTION_DETAILS, GET_PROGRAM_TRACK_ACTIONS, INCOMPLETE_USER_ACTIONS],
     })
       .then((response) => {
-        AnalyticsPhotoValidation(
-          'photo validation',
-          true,
-          SelectedUserActionItem?.id || userActionItemId
-        );
+        AnalyticsPhotoValidation('photo validation', userActionId);
         setLoading(false);
         callSegmentForPhoto('action item - verification photo upload completed');
         if (stepData?.itemType?.slug === 'update-object-avatar-image') {
@@ -477,12 +501,21 @@ const PhotoLocationUpdate = ({ route, navigation }) => {
                       <Button
                         style={styles.photoLocationApprovelBtn}
                         label="No"
-                        onPress={() =>
+                        onPress={() => {
+                          let dataIs = {
+                            validationDetail: locationFrom,
+                            actionTitle: stepData?.action?.localeStrings?.title,
+                            actionItemDescription: stepData?.name,
+                            actionItemType: stepData?.itemType?.name,
+                            validationStatus: false,
+                            userActionId: userActionId,
+                          };
                           navigation.replace('ResubmitScreen', {
                             params: userActionItemId,
+                            analyticsData: dataIs,
                             file: file,
-                          })
-                        }
+                          });
+                        }}
                       />
                     </View>
                   ) : (

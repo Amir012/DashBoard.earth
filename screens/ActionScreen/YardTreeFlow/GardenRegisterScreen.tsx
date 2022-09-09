@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ScrollView, View, Text, Image, StyleSheet, TouchableOpacity } from 'react-native';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import { TextInput } from 'react-native-paper';
-import { Content } from 'native-base';
+import { Center, Container } from 'native-base';
 import { OBJECT_CREATION_ACTION_ITEMS, OBJECT_LIST } from 'modules/Objects/queries';
 import Button from 'components/Button';
 import Colors from 'constants/Colors';
@@ -17,18 +17,15 @@ import Modal from 'react-native-modal';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
 import { default as ProgressImage } from 'react-native-image-progress';
-import {
-  LanguageData,
-  LoggedInUserId,
-  ObjectTypeData,
-  PhotoUploadParams,
-} from 'services/state';
+import { LanguageData, ObjectTypeData, PhotoUploadParams } from 'services/state';
 import Typography from 'constants/Typography';
 import { AddAttributes, CreateObject } from 'modules/Objects';
 import { CURRENT_USER_DATA_AND_TREES } from 'modules/Auth';
 import { COMPLETE_USER_ACTION } from 'modules/Actions';
 import { GET_PROGRAM_DISCOVERY_TRACKS, GET_PROGRAM_TRACK_ACTIONS } from 'modules/Program';
 import LoadingButton from 'components/LoadinButton';
+import { useSegment } from 'hooks/useSegment';
+import { analytics } from 'services/analytics';
 
 interface Props {
   route: RouteProp<ParamList, 'MoreInfoActionDetail'>;
@@ -42,7 +39,6 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
   const paramValues = useRecoilValue(PhotoUploadParams);
   const { stepData, id, actionId, trackId, userActionList } = paramValues;
   const [treeName, setTreeName] = useState('');
-  const loggedInUserId = useRecoilValue(LoggedInUserId);
   const [visible, setVisible] = useState(false);
   const [loadingMutation, setLoadingMutation] = useState(false);
   const [objectType, setObjectType] = useState({});
@@ -50,6 +46,7 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
   const [Species, setSpecies] = useState(null);
   const [specificSpecies, setSpecificSpecies] = useState(null);
   const [imageAvatar, setImageAvatar] = useState(null);
+  const { Segment } = useSegment();
   const { loading, data } = useQuery(OBJECT_CREATION_ACTION_ITEMS, {
     variables: { actionId: actionId },
     fetchPolicy: 'network-only',
@@ -80,7 +77,7 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const handleValue = (attributeList) => {
     const data = selectedSpecies.find((item) =>
-      attributeList?.nodes?.find((data) => item.id === data?.id)
+      attributeList?.nodes?.find((data) => item?.id === data?.id)
     );
     return data?.name;
   };
@@ -120,7 +117,10 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
           title: imageAvatar?.localeStrings?.name,
         };
         photoUploadParam(paramsValues);
-        navigation.navigate('DetailPhotoUpload',{simplePhotoUplloading:true});
+        navigation.navigate('DetailPhotoUpload', {
+          stepDataObject: stepData,
+          simplePhotoUplloading: true,
+        });
       } else {
         setLoadingMutation(true);
         let treeIdIs: any;
@@ -150,6 +150,22 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
           variables: { userActionItemId: userActionList[0]?.id },
           refetchQueries: [GET_PROGRAM_TRACK_ACTIONS, GET_PROGRAM_DISCOVERY_TRACKS],
         });
+        analytics.track('action item - object creation completed', {
+          actionTitle: stepData?.action?.localeStrings?.title,
+          actionItemDescription: stepData?.localeStrings?.description,
+          actionObjectTypeAssocation: objectType?.name,
+          objectAttributeOrder_1_Value: selectedSpecies[0]?.name,
+          objectAttributeOrder_2_Value: selectedSpecies[1]?.name,
+          objectAttributeOrder_3_Value: selectedSpecies[2]?.name || '',
+        });
+        Segment.trackWithProperties('action item - object creation completed', {
+          actionTitle: stepData?.action?.localeStrings?.title,
+          actionItemDescription: stepData?.localeStrings?.description,
+          actionObjectTypeAssocation: objectType?.name,
+          objectAttributeOrder_1_Value: selectedSpecies[0]?.name,
+          objectAttributeOrder_2_Value: selectedSpecies[1]?.name,
+          objectAttributeOrder_3_Value: selectedSpecies[2]?.name || '',
+        });
         setLoadingMutation(false);
         navigation.replace('RegisterSuccessScreen');
       }
@@ -166,6 +182,19 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
   const backNavigation = () => {
     navigation.goBack();
   };
+
+  useEffect(() => {
+    if (stepData?.action?.localeStrings?.title || stepData?.localeStrings?.description) {
+      analytics.track('action item - object creation started', {
+        actionTitle: stepData?.action?.localeStrings?.title,
+        actionItemDescription: stepData?.localeStrings?.description,
+      });
+      Segment.trackWithProperties('action item - object creation started', {
+        actionTitle: stepData?.action?.localeStrings?.title,
+        actionItemDescription: stepData?.localeStrings?.description,
+      });
+    }
+  }, [stepData]);
   return (
     <Screen style={styles.mainContainer}>
       <ScrollView contentContainerStyle={styles.container}>
@@ -237,7 +266,7 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
               : null}
             <Modal isVisible={visible} onDismiss={() => setVisible(false)}>
               <View style={styles.modal}>
-                <Content keyboardShouldPersistTaps="handled">
+                <Center style={{alignItems:'flex-start'}}>
                   {!loading && specificSpecies ? (
                     specificSpecies?.map((item) => (
                       <>
@@ -247,13 +276,13 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
                         >
                           <Text style={styles.children}>{item?.name}</Text>
                         </TouchableOpacity>
-                        <View style={{ borderColor: '#212121', borderWidth: 0.5 }} />
+                        <View style={{ borderColor: '#212121', borderWidth: 0.5, width:'100%' }} />
                       </>
                     ))
                   ) : (
                     <ActivityIndicator color={Colors.warmNaturalType} />
                   )}
-                </Content>
+                </Center>
               </View>
             </Modal>
             {loadingMutation ? (
@@ -316,7 +345,8 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.lightGreen,
   },
   buttonSelection: {
-    marginLeft: 13,
+    width:'100%',
+    paddingLeft: 13,
     justifyContent: 'center',
     height: 45,
   },
@@ -326,8 +356,9 @@ const styles = StyleSheet.create({
   },
   modal: {
     borderRadius: 8,
-    backgroundColor: Colors.faloralWhite,
+    backgroundColor:Colors.faloralWhite,
     height: 600,
+
   },
 });
 

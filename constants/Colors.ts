@@ -40,7 +40,7 @@ export default {
 
   accentYellow: '#FDCC59',
   lightYellow: '#EEDB31',
-  lemonGround: "#F8F278",
+  lemonGround: '#F8F278',
   popYellow: '#FBE739',
   lightGreen: '#56DAA8',
   memberYellow: '#EEDB31',
@@ -68,4 +68,5 @@ export default {
 
   //Sprint 20
   lightBrume: '#D8D6D4',
+  AccentPeach: '#EE9C95',
 };

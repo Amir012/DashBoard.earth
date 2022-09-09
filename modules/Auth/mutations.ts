@@ -11,30 +11,6 @@ export const REGISTER = gql`
   }
 `;
 
-export const CREATE_USER_PHONE_NUMBER = gql`
-  mutation createUserPhoneNumber($phoneNumber: String!) {
-    createPhoneNumber(input: { phoneNumber: { cc: "001", number: $phoneNumber } }) {
-      phoneNumber {
-        number
-        id
-        ownerId
-      }
-    }
-  }
-`;
-
-export const UPDATE_USER_PHONE_NUMNER = gql`
-  mutation UpdateUserPhoneNumber($phoneNumber: String!, $userSettingId: UUID!) {
-    updatePhoneNumber(input: { id: $userSettingId, patch: { cc: "001", number: $phoneNumber } }) {
-      phoneNumber {
-        number
-        id
-        ownerId
-      }
-    }
-  }
-`;
-
 export const UPDATE_USER_PROFILE_DATA = gql`
   mutation UserSettings(
     $userSettingId: UUID!

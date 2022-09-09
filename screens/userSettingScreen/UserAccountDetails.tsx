@@ -1,6 +1,13 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, Image, ImageBackground, KeyboardAvoidingView, Platform } from 'react-native';
-import { ScrollView } from 'react-native-gesture-handler';
+import {
+  View,
+  Text,
+  Image,
+  ImageBackground,
+  ScrollView,
+  KeyboardAvoidingView,
+  Platform,
+} from 'react-native';
 import { styles } from './styles';
 import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplete';
 import { useRecoilState, useRecoilValue } from 'recoil';
@@ -28,7 +35,6 @@ const UserAccountDetails: React.FC<Props> = ({ navigation, route }) => {
   const [Coordinates, setCoordinates] = useState(null);
   const [zipCode, setZip] = useState('');
   const [apt, setApt] = useState('');
-  const [phoneNo, setPhoneNo] = useState('');
 
   const { data: userData, loading: loadingUserData } = useQuery(CURRENT_USER_DATA, {
     fetchPolicy: 'network-only',
@@ -54,7 +60,6 @@ const UserAccountDetails: React.FC<Props> = ({ navigation, route }) => {
       setCoordinates(location);
       setFirstName(userData?.getCurrentUser?.userSetting?.firstName);
       setLastName(userData?.getCurrentUser?.userSetting?.lastName);
-      setPhoneNo(userData?.getCurrentUser?.phoneNumbersByOwnerId?.nodes[0]?.number);
       setEmail(userData?.getCurrentUser?.emailsByOwnerId?.nodes[0]?.email);
       setZip(userData?.getCurrentUser?.userSetting?.zip?.toString());
     }
@@ -105,14 +110,18 @@ const UserAccountDetails: React.FC<Props> = ({ navigation, route }) => {
             style={styles.resetPasswordScroll}
             bounces={false}
             showsVerticalScrollIndicator={false}
+            keyboardShouldPersistTaps="always"
           >
             <CustomBackButton
               onPress={handleBackNavigation}
               onPressSetting={handleSettingNavigation}
             />
-            <Text style={styles.resetPasswordTitle}>{`${LanguageTranslation('HEY', language[0])} ${
-              data?.getCurrentUser?.displayName
-            }`}</Text>
+            {userData?.getCurrentUser?.displayName && (
+              <Text style={styles.resetPasswordTitle}>{`${LanguageTranslation(
+                'HEY',
+                language[0]
+              )} ${userData?.getCurrentUser?.displayName}`}</Text>
+            )}
             <View style={{ flex: 1 }}>
               <ImageBackground
                 style={styles.detailBackImg}
@@ -127,12 +136,9 @@ const UserAccountDetails: React.FC<Props> = ({ navigation, route }) => {
                       : require('../../assets/images/confirmation.png')
                   }
                 />
-                <Text style={styles.userDetailheading}>
-                  {LanguageTranslation('COME_BACK_SOON', language[0])}
-                </Text>
                 <Input
                   label={'Enter First Name'}
-                  inputStyle={styles.inputOne}
+                  inputStyle={styles.inputTwo}
                   value={firstName}
                   onChangeText={(text) => setFirstName(text)}
                   autoFocus
@@ -264,6 +270,7 @@ const UserAccountDetails: React.FC<Props> = ({ navigation, route }) => {
                   <LoadingButton containerStyle={styles.resetPasswordBtn} />
                 ) : (
                   <Button
+                    disabled={!lastName || !firstName}
                     label={LanguageTranslation('DONE', language[0])}
                     style={styles.resetPasswordBtn}
                     onPress={() => updateProfile()}

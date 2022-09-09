@@ -12,7 +12,6 @@ const ProgramDetailActionCard = ({
   setOwnerId,
   setTrackId,
   completeActionsData,
-  objectListIDs,
   trackId,
   ownerId,
   trackDetail,
@@ -26,8 +25,7 @@ const ProgramDetailActionCard = ({
     setOwnerId(ownerId);
     setTrackId(trackId);
     if (item?.isRecurring != null) {
-      const filteredList = objectListIDs?.filter((value) => value?.objectType === item?.objectType);
-      const distinctArray = [...new Set(filteredList?.map((value) => value?.id))];
+      const distinctArray = [...new Set(item?.uniqueIds?.map((value) => value?.id))];
       let data = {
         objectId: 'treeObjectId',
         objectArrayList: distinctArray,

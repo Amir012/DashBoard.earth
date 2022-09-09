@@ -1,34 +1,75 @@
-export const recuringCareActionFunction = (objectTypeData,TreesData,trackId, trackIndex) => {
+export const MatureTreeRecuringCA = (objectTypeData,TreesData) => {
   let data={};
-  let indexNew = trackIndex;
-  TreesData?.tracks?.nodes?.map((item, index)=> {
-    if(item?.id === trackId) {
-      indexNew = index;
-    }});
-  if (TreesData?.tracks?.nodes[indexNew]?.objects?.totalCount > 0) {
-    const indexValue = indexNew;
-    let uniqueObjectsId = [];
-    let emptyObject = {};
-    let actionsArray = [];
-    objectTypeData?.map((objectType)=>{
-      TreesData?.tracks?.nodes[indexValue]?.objects?.nodes?.map((item) => 
-      {
-        if(item.id && item?.type?.name === objectType?.name){
-          emptyObject = {
-            id: item?.id,
-            objectType: objectType?.name
-          }
-          uniqueObjectsId.push(emptyObject)
-        }
-      });
-      const TreeTrackAction = TreesData?.tracks?.nodes[indexValue]?.objects?.nodes?.find((item)=> item?.type?.name === objectType?.name);
-      TreeTrackAction?.type?.tracks?.nodes[0]?.trackActions?.nodes?.map((item) => actionsArray.push({ ...item?.action,createdAt:TreeTrackAction?.createdAt, objectType: objectType?.name, tag: 'care-action' }));
-    });
+  let actionsArray = [];
+  let uniqueObjIds = [];
+  let uniqueObjIds2 = [];
+  objectTypeData?.map((objectName)=> {
+    const TreeTrackAction = TreesData?.track?.objects?.nodes?.find((item)=> item?.type?.name === objectName?.name);
+    TreesData?.track?.objects?.nodes?.map((objectData)=>{
+      if(objectData?.type?.name === objectName?.name){
+        objectData?.objectAttributes?.nodes?.map((attributeData)=>{
+          objectData?.type?.objectTypeAttributes?.nodes?.map((item)=>{
+            if(item?.name === attributeData?.objectTypeAttribute?.name){
+              item?.objectTypeValuesByAttrId?.nodes?.map((objectTypeValuesByAttrIdData)=>{
+                if(objectTypeValuesByAttrIdData?.name === attributeData?.text){
+                  if(objectTypeValuesByAttrIdData?.objectTypeValueTracks?.nodes?.length > 0){
+                    objectTypeValuesByAttrIdData?.objectTypeValueTracks?.nodes?.map((objectAttrData)=>{
+                        objectAttrData?.track?.trackActions?.nodes?.map((trackActionData)=>{
+                          uniqueObjIds = [];
+                          const treeMutationExist = actionsArray?.find((actionId)=> actionId?.id === trackActionData?.action?.id)
+                          const treeMutationExistindex = actionsArray?.findIndex((actionId)=> actionId?.id === trackActionData?.action?.id)
+                          const idAlreadyExist = treeMutationExist?.uniqueIds?.find((objectIdIs)=> objectIdIs?.id === objectData?.id);
+                          let emptyObject = [{
+                            id: objectData?.id,
+                            objectType: objectName?.name
+                          }]
+                          if(!idAlreadyExist){
+                            uniqueObjIds2 = treeMutationExist?.uniqueIds ? treeMutationExist?.uniqueIds : [];
+                            uniqueObjIds = [...uniqueObjIds2, ...emptyObject]
+                          }
+                          if(!treeMutationExist){
+                            actionsArray.push({ ...trackActionData?.action,uniqueIds: uniqueObjIds,createdAt:TreeTrackAction?.createdAt, objectType: objectName?.name,treetype:"tree", tag: 'care-action' });
+                          }else{
+                            if(treeMutationExistindex >= 0){
+                              actionsArray?.splice(treeMutationExistindex, 1, { ...trackActionData?.action,uniqueIds: uniqueObjIds,createdAt:TreeTrackAction?.createdAt, objectType: objectName?.name,treetype:"tree", tag: 'care-action' });
+                            }
+                          }
+                        })
+                      })
+                  }else{
+                    objectData?.type?.tracks?.nodes?.map((trackData)=>{
+                      trackData?.trackActions?.nodes?.map((trackActionData)=>{
+                        const treeMutationExist = actionsArray?.find((actionId)=> actionId?.id === trackActionData?.action?.id)
+                        const treeMutationExistindex = actionsArray?.findIndex((actionId)=> actionId?.id === trackActionData?.action?.id)
+                          const idAlreadyExist = treeMutationExist?.uniqueIds?.find((objectIdIs)=> objectIdIs?.id === objectData?.id);
+                          let emptyObject = [{
+                            id: objectData?.id,
+                            objectType: objectName?.name
+                          }]
+                          if(!idAlreadyExist){
+                            uniqueObjIds2 = treeMutationExist?.uniqueIds ? treeMutationExist?.uniqueIds : [];
+                            uniqueObjIds = [...uniqueObjIds2, ...emptyObject]
+                          }
+                        if(!treeMutationExist){
+                          actionsArray.push({ ...trackActionData?.action,uniqueIds: uniqueObjIds,createdAt:TreeTrackAction?.createdAt, objectType: objectName?.name,treetype:"tree", tag: 'care-action' });
+                        }else{
+                          if(treeMutationExistindex >= 0){
+                            actionsArray?.splice(treeMutationExistindex, 1, { ...trackActionData?.action,uniqueIds: uniqueObjIds,createdAt:TreeTrackAction?.createdAt, objectType: objectName?.name,treetype:"tree", tag: 'care-action' });
+                          }
+                        }
+                      })
+                    })
+                  }
+                }
+              })
+            }
+          })
+        })
+      }
+    })
+  });
     data = {
-      uniqueObjectsId,
-      TreeObjectId: TreesData?.tracks?.nodes[indexValue]?.objects?.nodes[indexValue]?.id,
-      actionsArray: [...actionsArray]
+      matureActionsArray: [...actionsArray]
     }
-  }
   return data;
 };

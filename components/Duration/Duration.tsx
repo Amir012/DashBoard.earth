@@ -1,25 +1,24 @@
 import Colors from 'constants/Colors';
 import React from 'react';
-import { View, StyleSheet, StyleProp, ViewStyle } from 'react-native';
+import { View, StyleSheet, StyleProp, ViewStyle, Image } from 'react-native';
 import { Duration } from 'modules/types';
 import TitleText from '../TitleText';
+import { images } from '../../assets/images';
 
 interface Props {
   duration: Partial<Duration>;
   style?: StyleProp<ViewStyle>;
-  textStyle?: any;
-  icon?: any;
 }
 
-const DurationComponent: React.FC<Props> = ({ duration, style, textStyle, icon }) => {
+const DurationComponent: React.FC<Props> = ({ duration, style }) => {
   if (!duration) return null;
   const { seconds, minutes, hours } = duration;
   return (
     <View style={[styles.wrapper, style]}>
-      <View style={styles.icon}>{icon}</View>
-      {!!hours && <TitleText style={[styles.text, textStyle]}>{hours}H </TitleText>}
-      {!!minutes && <TitleText style={[styles.text, textStyle]}>{minutes} MIN </TitleText>}
-      {!!seconds && <TitleText style={[styles.text, textStyle]}>{seconds} S</TitleText>}
+      <Image style={styles.icon} source={images.clockIcon} />
+      {!!hours && <TitleText style={styles.text}>{hours}H </TitleText>}
+      {!!minutes && <TitleText style={styles.text}>{minutes} MIN </TitleText>}
+      {!!seconds && <TitleText style={styles.text}>{seconds} S</TitleText>}
     </View>
   );
 };
@@ -39,4 +38,5 @@ const styles = StyleSheet.create({
     marginRight: 6,
   },
 });
+
 export default DurationComponent;

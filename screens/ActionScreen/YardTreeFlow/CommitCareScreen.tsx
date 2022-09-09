@@ -3,7 +3,7 @@ import { View, Text, SafeAreaView, TouchableOpacity, ScrollView } from 'react-na
 import BackArrow from 'assets/svg/back-dark.svg';
 import Colors from 'constants/Colors';
 import { styles } from '../styles';
-import { CheckBox } from 'react-native-paper';
+import { Checkbox } from 'react-native-paper';
 import Input from 'components/Input';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { useRecoilState } from 'recoil';
@@ -33,9 +33,9 @@ const CommitCareScreen: React.FC<Props> = ({ navigation, route }) => {
           check on the health of my tree.
         </Text>
         <View style={styles.commitRowView}>
-          <CheckBox
-            onPress={() => (checked ? setChecked(false) : setChecked(true))}
-            status={checked}
+          <Checkbox.Android
+            onPress={() => setChecked(!checked)}
+            status={checked ? 'checked' : 'unchecked'}
             checkBoxColor={Colors.boldGreenGround}
             />
           <Text style={styles.commitAgreeText}>Yes, I agree to the terms of care.</Text>

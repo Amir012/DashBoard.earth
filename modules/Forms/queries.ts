@@ -2,7 +2,7 @@ import { gql } from '@apollo/client';
 
 export const GET_FORM_LENGTH = gql`
   query form($formId: UUID!, $userId: UUID) {
-    userForms(condition: { complete: false, formId: $formId, userId:$userId }) {
+    userForms(condition: { complete: false, formId: $formId, userId: $userId }) {
       totalCount
       nodes {
         id
@@ -28,7 +28,7 @@ export const GET_FORMS_ANSWERS = gql`
           displayName
         }
         updatedAt
-        owner{
+        owner {
           displayName
         }
         id
@@ -40,6 +40,7 @@ export const GET_FORMS_ANSWERS = gql`
           nodes {
             text
             question {
+              name
               questionPrompt
             }
           }

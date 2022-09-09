@@ -29,9 +29,7 @@ const ForgotPasswordScreen: React.FC = ({ navigation }) => {
   const [emailError, setEmailError] = useState<string | undefined>(undefined);
 
   const [forgotPassword, { loading }] = useMutation<LoginResponse>(FORGOT_PASWORD);
-
   const notFilled = email.length === 0;
-
   const handleNext = useCallback(() => {
     if (!isEmailValid(email)) {
       setEmailError(`${LanguageTranslation('email_incorrect_format', language[0])}`);

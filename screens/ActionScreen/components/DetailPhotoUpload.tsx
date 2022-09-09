@@ -25,7 +25,7 @@ interface Props {
 const DetailPhotoUpload: React.FC<Props> = ({ navigation, route }) => {
   const paramValues = useRecoilValue(PhotoUploadParams);
   const photoUploadParam = useSetRecoilState(PhotoUploadParams);
-  const { simplePhotoUplloading } = route?.params;
+  const { simplePhotoUplloading, stepDataObject } = route?.params;
   const fromYouTab = useRecoilValue(FromYouTab);
   const {
     stepData,
@@ -34,6 +34,7 @@ const DetailPhotoUpload: React.FC<Props> = ({ navigation, route }) => {
     title,
     treeName,
     trackId,
+    userActionId,
     selectedSpecies,
     userActionList,
     objectType,
@@ -51,6 +52,7 @@ const DetailPhotoUpload: React.FC<Props> = ({ navigation, route }) => {
       userActionItemId: id ? id : userActionItemId,
       selectedSpecies,
       userActionList,
+      userActionId,
       actionId,
       treeName,
       objectType,
@@ -63,7 +65,7 @@ const DetailPhotoUpload: React.FC<Props> = ({ navigation, route }) => {
     if (route?.params?.userLocationSetup) {
       navigation.navigate('PhotoLocationUpdate', { paramValues });
     } else {
-      navigation.navigate('PhotoUpload', { paramValues , simplePhotoUplloading });
+      navigation.navigate('PhotoUpload', { stepDataObject, paramValues, simplePhotoUplloading });
     }
   };
 
@@ -130,6 +132,7 @@ const mdStyles = StyleSheet.create({
     color: Colors.touchResponsiveItems,
     letterSpacing: 0.5,
     marginBottom: 0,
+    textAlign: 'center',
   },
   checkbox: {
     paddingBottom: 20,
@@ -140,12 +143,15 @@ const mdStyles = StyleSheet.create({
     color: Colors.touchResponsiveItems,
     letterSpacing: 0.5,
     marginBottom: 0,
+    textAlign: 'center',
   },
   text: {
     fontSize: 15,
     lineHeight: 19,
     color: Colors.lowContrastGround800,
     marginBottom: 0,
+    textAlign: 'center',
+    paddingHorizontal: 26,
   },
 });
 
@@ -164,6 +170,7 @@ const styles = StyleSheet.create({
     lineHeight: 25,
     fontWeight: 'bold',
     color: Colors.lowContrastGround800,
+    textAlign: 'center',
   },
   containerHeader: {
     flexDirection: 'row',

@@ -10,8 +10,9 @@ import {
 import React, { useState, useEffect, useRef } from 'react';
 import Screen from 'components/Screen';
 import Button from 'components/Button';
+import { Checkbox } from 'react-native-paper';
 import Header from 'components/Header';
-import { Checkbox, useTheme, TextInput } from 'react-native-paper';
+import { useTheme, TextInput } from 'react-native-paper';
 import { Styles } from './styles';
 import Colors from '../../constants/Colors';
 import { SubmissionState } from './submissionState';
@@ -27,13 +28,15 @@ import { useRecoilValue } from 'recoil';
 import { LoggedInUserId } from '../../services/state';
 import RBSheet from 'react-native-raw-bottom-sheet';
 import BottomTermsAndCondition from '../../components/BottomTermsAndCondition';
-import { Input,Item, Icon } from 'native-base';
+import { Input, Item, Icon, Content } from 'native-base';
 import Modal from 'react-native-modal';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { useRecoilState } from 'recoil';
 import { LanguageData } from 'services/state';
 import Typography from 'constants/Typography';
 import { GET_PROGRAM_TRACK_ACTIONS } from 'modules/Program';
+import { analytics } from 'services/analytics';
+import { useSegment } from 'hooks/useSegment';
 
 interface Props {
   questionsList: [];
@@ -41,7 +44,7 @@ interface Props {
 
 const FormActionScreen: React.FC<Props> = ({ route }) => {
   const language = useRecoilState(LanguageData);
-  const { userActionItemId, ownerId, questionsList, formId } = route.params;
+  const { userActionItemId, ownerId, questionsList, formId, description, title } = route.params;
   const [error, setError] = useState(false);
   const [state, setState] = useState(false);
   const [success, setSuccess] = useState(false);
@@ -68,12 +71,17 @@ const FormActionScreen: React.FC<Props> = ({ route }) => {
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const [TermsAndCondition, setTermsAndCondition] = useState(0);
   const [neglectArray, setNeglectArray] = useState([]);
+  const {Segment} = useSegment();
 
   const [createUserForm] = useMutation(UserFormMutation, {
     onCompleted: (response) => {
       setuserAnswers([...response?.createUserForm?.userForm?.userAnswers.nodes]);
     },
   });
+
+  useEffect(()=>{
+    callAnalytics("action item - form started");
+   },[title])
 
   const {
     error: errorValue,
@@ -227,7 +235,6 @@ const FormActionScreen: React.FC<Props> = ({ route }) => {
       userAnswers,
       termsCondition?.question?.id
     );
-
     updateUserAnswer({
       variables: {
         formId,
@@ -253,7 +260,19 @@ const FormActionScreen: React.FC<Props> = ({ route }) => {
     completeUserFormMutation({
       variables: { userFormId: userFormId },
     });
+    callAnalytics("action item - form complected");
   };
+
+  const callAnalytics = (stringName) => {
+    analytics.track(stringName, { 
+      actionTitle: title,
+      actionItemDescription: description
+     });
+    Segment.trackWithProperties(stringName, {
+      actionTitle: title,
+      actionItemDescription: description
+    }); 
+  }
 
   const handleSubmit = () => {
     completeUserAction({
@@ -270,6 +289,7 @@ const FormActionScreen: React.FC<Props> = ({ route }) => {
     completeUserFormMutation({
       variables: { userFormId: userFormId },
     });
+    callAnalytics("action item - form complected");
   };
   const styles: any = Styles({ error });
   const stateHandler = () => {
@@ -378,7 +398,7 @@ const FormActionScreen: React.FC<Props> = ({ route }) => {
   const CheckValuehandling = (Label) => {
     if (checkBoxValue.length > 0) {
       const result = checkBoxValue.find((item) => item.label === Label);
-      return result?.checked;
+      return result?.checked ? 'checked' : 'unchecked';
     }
   };
 
@@ -495,6 +515,7 @@ const FormActionScreen: React.FC<Props> = ({ route }) => {
                       onChangeText={handleQuestionsList(question, i)}
                     />
                     <Text style={{ marginTop: 4, color: Colors.error }}>{Error || ''} </Text>
+                    {item?.helptext && <Text numberOfLines={1} style={{alignSelf:'center'}}>{item?.helptext}</Text>}
                   </>
                 );
               })}
@@ -506,10 +527,8 @@ const FormActionScreen: React.FC<Props> = ({ route }) => {
                   <>
                     {question?.questionType?.slug === 'checkbox' ? (
                       <View style={styles.checked}>
-                        <Checkbox
-                          onPress={() =>
-                            handleCheckBox(userAnswers, question, i)
-                          }
+                        <Checkbox.Android
+                          onPress={() => handleCheckBox(userAnswers, question, i)}
                           status={CheckValuehandling(question?.label)}
                           checkBoxColor={Colors.boldGreenGround}
                           style={styles.checkbox}
@@ -518,6 +537,7 @@ const FormActionScreen: React.FC<Props> = ({ route }) => {
                           style={{
                             flex: 1,
                             flexWrap: 'wrap',
+                            alignSelf:'center',
                             color: Colors.primaryGround900,
                             marginTop: 20,
                           }}

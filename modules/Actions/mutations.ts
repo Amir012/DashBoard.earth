@@ -59,62 +59,6 @@ export const COMPLETE_ACTION = gql`
   }
 `;
 
-export const PROGRAME_USER_ACTIONS = gql`
-  mutation programUserActions($trackId: UUID!, $userId: UUID!, $userActionId: UUID!) {
-    updateUserAction(input: { id: $userActionId, patch: { trackId: $trackId } }) {
-      clientMutationId
-      userAction {
-        id
-        verifiedDate
-        objectId
-        complete
-        location {
-          x
-          y
-        }
-        action {
-          id
-          photo
-          activityFeedText
-          location {
-            x
-            y
-          }
-        }
-        userActionReactions {
-          totalCount
-        }
-        myReactions: userActionReactions(condition: { reacterId: $userId }) {
-          totalCount
-          nodes {
-            id
-          }
-        }
-        user {
-          id
-          displayName
-          profilePicture
-          userSetting {
-            zip
-            location {
-              x
-              y
-            }
-          }
-        }
-      }
-    }
-  }
-`;
-
-export const PASS_ACTION = gql`
-  mutation CreateUserPassAction($userId: UUID!, $actionId: UUID!) {
-    createUserPassAction(input: { userPassAction: { userId: $userId, actionId: $actionId } }) {
-      clientMutationId
-    }
-  }
-`;
-
 export const DELETE_SAVE_ACTION = gql`
   mutation DeleteUserSavedAction($id: UUID!) {
     deleteUserSavedAction(input: { id: $id }) {
@@ -126,38 +70,6 @@ export const DELETE_SAVE_ACTION = gql`
 export const SAVE_ACTION = gql`
   mutation CreateUserSavedAction($userId: UUID!, $actionId: UUID!) {
     createUserSavedAction(input: { userSavedAction: { userId: $userId, actionId: $actionId } }) {
-      clientMutationId
-    }
-  }
-`;
-
-export const CREATE_ACTION_REACTION = gql`
-  mutation createUserActionReactionMutation(
-    $userActionId: UUID!
-    $userId: UUID!
-    $reacterId: UUID!
-    $actionId: UUID!
-  ) {
-    createUserActionReaction(
-      input: {
-        userActionReaction: {
-          userActionId: $userActionId
-          userId: $userId
-          reacterId: $reacterId
-          actionId: $actionId
-        }
-      }
-    ) {
-      userActionReaction {
-        id
-      }
-    }
-  }
-`;
-
-export const DELETE_ACTION_REACTION = gql`
-  mutation deleteUserActionReactionMutation($id: UUID!) {
-    deleteUserActionReaction(input: { id: $id }) {
       clientMutationId
     }
   }

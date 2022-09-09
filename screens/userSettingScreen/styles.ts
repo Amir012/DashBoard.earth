@@ -192,6 +192,7 @@ export const styles = StyleSheet.create({
     marginTop: 20,
     marginHorizontal: 26,
   },
+
   resetPasswordBtn: {
     backgroundColor: Colors.lightGreen,
     marginHorizontal: 26,
@@ -227,5 +228,9 @@ export const styles = StyleSheet.create({
     width: '100%',
     height: 730,
     marginTop: 42,
+  },
+  inputTwo: {
+    marginTop: 100,
+    marginHorizontal: 26,
   },
 });

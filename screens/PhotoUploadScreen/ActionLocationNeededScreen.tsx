@@ -43,11 +43,12 @@ const ActionLocationNeededScreen: React.FC<Props> = ({ navigation, route }) => {
     userActionList,
     selectedSpecies,
     objectType,
+    userActionId,
     actionId,
     trackId,
   } = paramValues;
   GET_USER_LOCATION_BY_COORDS;
-  const {file, locationFrom} = route?.params;
+  const { file, locationFrom } = route?.params;
   const language = useRecoilState(LanguageData);
   const { Segment } = useSegment();
   const [latitude, setLatitude] = useState('');
@@ -73,12 +74,10 @@ const ActionLocationNeededScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   );
 
-  const [userExistInPolygonForHome, { data: userLiesHomeData, loading: userLiesHomeLoading }] = useLazyQuery(
-    IS_USER_LIES_IN_POLYGON_FOR_HOME_LOCATION,
-    {
+  const [userExistInPolygonForHome, { data: userLiesHomeData, loading: userLiesHomeLoading }] =
+    useLazyQuery(IS_USER_LIES_IN_POLYGON_FOR_HOME_LOCATION, {
       fetchPolicy: 'network-only',
-    }
-  );
+    });
 
   const [updatePicture] = useMutation(UpdateObjectPicture);
   const [completeUserAction] = useMutation(COMPLETE_USER_ACTION);
@@ -88,7 +87,7 @@ const ActionLocationNeededScreen: React.FC<Props> = ({ navigation, route }) => {
     setLoading(true);
     let latitudeValue, longitudeValue, location;
     let access = await Location.requestForegroundPermissionsAsync();
-    if(access?.granted){
+    if (access?.granted) {
       location = await Location.getCurrentPositionAsync({});
     }
     setLatitude(location?.coords?.latitude);
@@ -101,13 +100,13 @@ const ActionLocationNeededScreen: React.FC<Props> = ({ navigation, route }) => {
       type: 'Point',
       coordinates: [latitudeValue, longitudeValue],
     };
-    if(stepData?.itemType?.slug === "verification-photo-upload-home"){
+    if (stepData?.itemType?.slug === 'verification-photo-upload-home') {
       await userExistInPolygonForHome({
-        variables: { userId: loggedInUserId, photoLocation: locationData},
+        variables: { userId: loggedInUserId, photoLocation: locationData },
       });
-    }else{
+    } else {
       await userExistInPolygon({
-        variables: { actionItemId: stepData?.id, photoLocation: locationData},
+        variables: { actionItemId: stepData?.id, photoLocation: locationData },
       });
     }
   };
@@ -116,13 +115,13 @@ const ActionLocationNeededScreen: React.FC<Props> = ({ navigation, route }) => {
     if (userLiesData && !userLiesLoading) {
       handleGetStarted();
     }
-  },[userLiesData, userLiesLoading]);
+  }, [userLiesData, userLiesLoading]);
 
-    useEffect(() => {
+  useEffect(() => {
     if (userLiesHomeData && !userLiesHomeLoading) {
       handleGetStarted();
     }
-  },[userLiesHomeData, userLiesHomeLoading]);
+  }, [userLiesHomeData, userLiesHomeLoading]);
 
   useEffect(() => {
     if (locationData?.userLocations?.nodes?.length > 0 && !locationLoading) {
@@ -131,20 +130,34 @@ const ActionLocationNeededScreen: React.FC<Props> = ({ navigation, route }) => {
   }, [locationData, locationLoading]);
 
   const goToResubmitScreen = () => {
-    navigation.replace('ResubmitScreen',{
+    let dataIs = {
+      validationDetail: locationFrom,
+      actionTitle: stepData?.action?.localeStrings?.title,
+      actionItemDescription: stepData?.name,
+      actionItemType: stepData?.itemType?.name,
+      validationStatus: false,
+      userActionId: userActionId,
+    };
+    navigation.replace('ResubmitScreen', {
       params: userActionItemId,
-      location: latitude ? {
-        type: 'Point',
-        coordinates: [latitude, longitude],
-      }: null,
+      analyticsData: dataIs,
+      location: latitude
+        ? {
+            type: 'Point',
+            coordinates: [latitude, longitude],
+          }
+        : null,
       file: file,
     });
-  }
+  };
 
   const handleGetStarted = async () => {
     setLoading(true);
     let treeIdIs: any = null;
-    if(userLiesData?.actionItems?.nodes?.length > 0 || userLiesHomeData?.userSettings?.nodes?.length > 0){
+    if (
+      userLiesData?.actionItems?.nodes?.length > 0 ||
+      userLiesHomeData?.userSettings?.nodes?.length > 0
+    ) {
       if (!trackId) {
         handlePress(treeIdIs);
       } else {
@@ -177,14 +190,25 @@ const ActionLocationNeededScreen: React.FC<Props> = ({ navigation, route }) => {
           handlePress(treeIdIs);
         });
       }
-    }else{
+    } else {
       setLoading(false);
-      navigation.replace('ResubmitScreen',{
+      let dataIs = {
+        validationDetail: locationFrom,
+        actionTitle: stepData?.action?.localeStrings?.title,
+        actionItemDescription: stepData?.name,
+        actionItemType: stepData?.itemType?.name,
+        validationStatus: false,
+        userActionId: userActionId,
+      };
+      navigation.replace('ResubmitScreen', {
         params: userActionItemId,
-        location: latitude ? {
-          type: 'Point',
-          coordinates: [latitude, longitude],
-        }:null,
+        analyticsData: dataIs,
+        location: latitude
+          ? {
+              type: 'Point',
+              coordinates: [latitude, longitude],
+            }
+          : null,
         file: file,
       });
     }
@@ -218,7 +242,10 @@ const ActionLocationNeededScreen: React.FC<Props> = ({ navigation, route }) => {
         await AsyncStorage.removeItem('TREE_ID');
       });
     }
-    if(userLiesData?.actionItems?.nodes?.length > 0 || userLiesHomeData?.userSettings?.nodes?.length > 0){
+    if (
+      userLiesData?.actionItems?.nodes?.length > 0 ||
+      userLiesHomeData?.userSettings?.nodes?.length > 0
+    ) {
       await completeUserActionForNumeric({
         variables: {
           userActionItemId: SelectedUserActionItem?.id,
@@ -236,43 +263,51 @@ const ActionLocationNeededScreen: React.FC<Props> = ({ navigation, route }) => {
           GET_PROGRAM_TRACK_ACTIONS,
           INCOMPLETE_USER_ACTIONS,
         ],
-      })
-        .then((response) => {
-          AnalyticsPhotoValidation(
-            'photo validation',
-            true,
-            SelectedUserActionItem?.id || userActionItemId
-          );
-          setLoading(false);
-          callSegmentForPhoto('action item - verification photo upload completed');
-          navigation.navigate('PhotoUploadSuccessScreen', { id: actionId, res: response });
-        });
-      }else{
-       navigation.replace('ResubmitScreen',{
-         params: userActionItemId,
-         location: latitude ? {
-            type: 'Point',
-            coordinates: [latitude, longitude],
-          }:null,
-         file: file,
-       });
-     } 
+      }).then((response) => {
+        AnalyticsPhotoValidation('photo validation', userActionId);
+        setLoading(false);
+        callSegmentForPhoto('action item - verification photo upload completed');
+        navigation.navigate('PhotoUploadSuccessScreen', { id: actionId, res: response });
+      });
+    } else {
+      let dataIs = {
+        validationDetail: locationFrom,
+        actionTitle: stepData?.action?.localeStrings?.title,
+        actionItemDescription: stepData?.name,
+        actionItemType: stepData?.itemType?.name,
+        validationStatus: false,
+        userActionId: userActionId,
+      };
+      navigation.replace('ResubmitScreen', {
+        params: userActionItemId,
+        analyticsData: dataIs,
+        location: latitude
+          ? {
+              type: 'Point',
+              coordinates: [latitude, longitude],
+            }
+          : null,
+        file: file,
+      });
+    }
   };
 
-  const AnalyticsPhotoValidation = (actionName: string, status: boolean, userActionId: any) => {
+  const AnalyticsPhotoValidation = (actionName: string, userActionIdIs: any) => {
     analytics.track(actionName, {
       validationDetail: locationFrom,
       actionTitle: stepData?.action?.localeStrings?.title,
-      actionItemDescription: stepData?.itemType?.name,
-      validationStatus: status,
-      userActionId: userActionId,
+      actionItemDescription: stepData?.name,
+      actionItemType: stepData?.itemType?.name,
+      validationStatus: 1,
+      userActionId: userActionIdIs,
     });
     Segment.trackWithProperties(actionName, {
       validationDetail: locationFrom,
       actionTitle: stepData?.localeStrings?.title,
-      actionItemDescription: stepData?.itemType?.name,
-      validationStatus: status,
-      userActionId: userActionId,
+      actionItemDescription: stepData?.name,
+      actionItemType: stepData?.itemType?.name,
+      validationStatus: 1,
+      userActionId: userActionIdIs,
     });
   };
 

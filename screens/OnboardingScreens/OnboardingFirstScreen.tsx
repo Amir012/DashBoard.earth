@@ -69,7 +69,7 @@ const OnboardingFirstScreen: React.FC<Props> = ({ navigation }) => {
             }}
           />
         </View>
-        <Header title="DASHBOARD EARTH" titleStyle={sharedStyles.onboaringFirstTitle} />
+        <Header title="DASHBOARD.EARTH" titleStyle={sharedStyles.onboaringFirstTitle} />
         <Image
           style={sharedStyles.imgViewOne}
           resizeMode="stretch"

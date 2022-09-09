@@ -123,7 +123,7 @@ const ChooseMultiTrees: React.FC<Props> = ({ navigation }) => {
                     right={
                       <TextInput.Icon
                         name={() => <AntDesign name="caretdown" color="#5F6368" size={12} />}
-                        onPress={() => setVisible(true)}
+                        onPress={() => navigation.navigate('YardAvailableTrees')}
                       />
                     }
                     value={selectedSpecies}
@@ -167,7 +167,7 @@ const ChooseMultiTrees: React.FC<Props> = ({ navigation }) => {
         <Button
           style={styles.multiTreeButton}
           label={'BUTTON COPY'}
-          onPress={() => navigation.navigate('YardAvailableTrees')}
+          onPress={() => navigation.navigate('GreatPicksScreen')}
         />
       </View>
     </SafeAreaView>

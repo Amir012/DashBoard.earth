@@ -1,4 +1,4 @@
-import { StyleSheet } from 'react-native';
+import { Dimensions, Platform, StyleSheet } from 'react-native';
 import Colors from 'constants/Colors';
 import Typography from 'constants/Typography';
 
@@ -72,7 +72,7 @@ export const styles = StyleSheet.create({
   objectTitle: {
     ...Typography.HeadingSmall,
     color: Colors.primaryGround900,
-    marginTop: 25,
+    marginTop: 13,
   },
   objectDes: {
     ...Typography.HeadingSmall,
@@ -233,6 +233,79 @@ export const styles = StyleSheet.create({
   whoCompltedNoAvatar: {
     alignItems: 'center',
     justifyContent: 'center',
+  },
+
+  // Social Card
+  socialMargin: {
+    marginTop: 30,
+  },
+  socialTitle: {
+    marginHorizontal: 26,
+    ...Typography.HeadingSmall,
+    color: Colors.primaryGround900,
+  },
+  socialDes: {
+    marginHorizontal: 26,
+    marginTop: 7,
+    ...Typography.Bodyregular,
+    color: Colors.primaryGround900,
+  },
+  socialCard: {
+    marginTop: 13,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginHorizontal: 26,
+    backgroundColor: Colors.newGroundGreen,
+    borderRadius: 10,
+    paddingVertical: 13,
+    marginBottom: 50,
+    height: 140,
+  },
+  socialImg: {
+    width: 70,
+    height: 70,
+    borderRadius: 100,
+  },
+  socialDisplayName: {
+    width: 70,
+    height: 70,
+    borderRadius: 100,
+    backgroundColor: Colors.contrastBlueNotForGround,
+    justifyContent: 'center',
+  },
+  socialDisplayText: {
+    alignSelf: 'center',
+    color: Colors.black,
+    ...Typography.Bodybold,
+  },
+  socialName: {
+    ...Typography.Label,
+    color: Colors.warmNaturalType,
+    alignSelf: 'center',
+    marginTop: 7,
+  },
+  socialTime: {
+    ...Typography.formLabel,
+    color: Colors.warmNaturalType,
+  },
+  socialDetail: {
+    ...Typography.Bodybold,
+    color: Colors.warmNaturalType,
+    marginTop: 7,
+  },
+  socialRowView: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    position: 'absolute',
+    bottom: 0,
+    marginBottom: 13,
+  },
+  socialImpact: {
+    ...Typography.formLabel,
+    color: Colors.lightYellow,
+    paddingRight: 13,
+    paddingLeft: 6,
+    flex: 1,
   },
 });
 

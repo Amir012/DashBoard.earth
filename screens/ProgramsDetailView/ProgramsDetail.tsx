@@ -9,6 +9,7 @@ import { ActivityIndicator } from 'react-native-paper';
 import Typography from 'constants/Typography';
 import { LanguageTranslation } from 'utils/LanguageData';
 import {
+  hasBranchDeepLink,
   LanguageData,
   ObjectArrayList,
   ObjectTypeData,
@@ -29,13 +30,16 @@ import {
   GET_USER_PROGRAM_TRACKS,
   GET_PROGRAM_OBJECT_CARE_ACTIONS,
   GET_PROGRAM_TRACK_MEMBERS,
+  GET_SOCIAL_ACTION_AND_IMPACT,
 } from 'modules/Program';
 import { LoggedInUserId } from '../../services/state';
 import { useRecoilValue } from 'recoil';
 import { countValue, ProgramImpact } from './ProgramRefectorFunction';
 import WhoCompleted from 'screens/ActionScreen/components/WhoCompleted';
 import { useFocusEffect } from '@react-navigation/native';
-import { recuringCareActionFunction } from './components/subComponents/RecurringCareAction';
+import {
+  MatureTreeRecuringCA,
+} from './components/subComponents/RecurringCareAction';
 import { getRecurringDay } from './components/subComponents/DateDisplay';
 import {
   CallDeepLinkAnalytic,
@@ -47,6 +51,7 @@ import LocaleLeaderCard from './components/LocaleLeaderCard';
 import ProgramDetailActionCard from './components/ProgramDetailActionCard';
 import ObjectCard from './components/ObjectCard';
 import { USER_INPUT_OBJECT_IMPACTS } from 'modules/Objects';
+import SocialCard from './components/SocialCard';
 interface Props {
   route: {
     params: {
@@ -61,6 +66,7 @@ interface Props {
 const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
   const { trackId, ownerId, deepLink, previousScreen } = route?.params;
   const setObjectList = useSetRecoilState(ObjectArrayList);
+  const SetBranchDeepLink = useSetRecoilState(hasBranchDeepLink);
   const setOwnerId = useSetRecoilState(OwnerID);
   const setTrackId = useSetRecoilState(TrackId);
   const SetuserActionState = useSetRecoilState(userActionState);
@@ -72,7 +78,6 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
   const [getspecificindex, setGetspecificindex] = React.useState(-1);
   const [localeLeaderArray, setLocaleLeaderArray] = React.useState([]);
   const [isLeader, setIsLeader] = React.useState(false);
-  const [objectListIDs, setObjectListIDs] = React.useState([]);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const trackTypeData = useRecoilValue(TrackTypeData);
   const objectTypeData = useRecoilValue(ObjectTypeData);
@@ -107,6 +112,13 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
     }
   );
 
+  const [socialAction, { data: socialActionData, loading: socialActionLoading }] = useLazyQuery(
+    GET_SOCIAL_ACTION_AND_IMPACT,
+    {
+      fetchPolicy: 'network-only',
+    }
+  );
+
   useFocusEffect(
     React.useCallback(() => {
       objectImpact({
@@ -115,10 +127,31 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
     }, [])
   );
 
-  const { data: TreesData, loading: TreesLoading } = useQuery(GET_PROGRAM_OBJECT_CARE_ACTIONS, {
-    variables: { trackId, userId: loggedInUserId, typeId: trackTypeData?.id },
-    fetchPolicy: 'network-only',
-  });
+  const [getObjectCareAction, { data: TreesData, loading: TreesLoading }] = useLazyQuery(
+    GET_PROGRAM_OBJECT_CARE_ACTIONS,
+    {
+      fetchPolicy: 'network-only',
+    }
+  );
+
+  React.useEffect(() => {
+    socialAction({
+      variables: { trackId },
+    });
+  }, []);
+
+  React.useEffect(() => {
+    if (!loading && data) {
+      getObjectCareAction({
+        variables: {
+          trackId,
+          userId: loggedInUserId,
+          typeId: trackTypeData?.id,
+          ownerId: data?.track?.ownerId,
+        },
+      });
+    }
+  }, [data, loading]);
 
   const { data: impactData, loading: impactLoading } = useQuery(GET_PROGRAM_IMPACTS_LIST, {
     variables: { trackId },
@@ -153,20 +186,21 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
   }, [trackId, ownerId]);
 
   const recuringCareAction = () => {
-    if (TreesData?.tracks?.nodes[0]?.objects?.totalCount > 0) {
+    if (TreesData?.track?.objects?.totalCount > 0) {
       let isToday = false;
       let array = [];
-      goodToKnowList?.map((item) => array.push(item));
-      const data = recuringCareActionFunction(objectTypeData, TreesData, null, 0);
-      const { actionsArray, uniqueObjectsId } = data;
-      actionsArray?.map((item) => array.push(item));
-      actionsArray?.map((item, index) => {
+      let combindedArray = [];
+      array = [...goodToKnowList];
+      const MatureTreeSata = MatureTreeRecuringCA(objectTypeData, TreesData);
+      const { matureActionsArray } = MatureTreeSata;
+      combindedArray = [...matureActionsArray];
+      array = [...array, ...matureActionsArray];
+      combindedArray?.map((item, index) => {
         if (!isToday && ['Now', 'Today'].includes(getRecurringDay(item, TreesData))) {
           isToday = true;
           setGetspecificindex(index);
         }
       });
-      setObjectListIDs(uniqueObjectsId);
       setCompleteActionsData([...array]);
     }
   };
@@ -219,10 +253,10 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
   );
 
   React.useEffect(() => {
-    if (TreesData?.tracks.nodes[0]?.objects?.nodes?.length > 0 && objectTypeData?.length > 0) {
+    if (TreesData?.track?.objects?.nodes?.length > 0 && objectTypeData?.length > 0) {
       const ObjectData: any = [];
       objectTypeData?.map((item) => {
-        const result = TreesData?.tracks?.nodes[0]?.objects?.nodes.filter(
+        const result = TreesData?.track?.objects?.nodes.filter(
           (val) => val?.type?.name === item?.name
         );
         if (result.length > 0) {
@@ -249,7 +283,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
   }, [trackData]);
 
   React.useEffect(() => {
-    if (!loading && data?.track?.trackActions?.nodes.length > 0 && trackId) {
+    if (!loading && data?.track && trackId) {
       let dataTags = data?.track?.dataTags;
       let color = dataTags?.find((s) => s.includes('color'));
       setColorProps(color?.substr(color.length - 7));
@@ -283,6 +317,10 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
     }
   };
 
+  React.useEffect(() => {
+    SetBranchDeepLink(true);
+  }, []);
+
   return (
     <View style={styles.containerView}>
       {!loadingData ? (
@@ -308,7 +346,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
               <BackWhite width={18} color={Colors.touchResponsiveItems} />
             </TouchableOpacity>
             <View style={styles.positionView}>
-              <Text style={[styles.titleText, Typography.OnboardingType]} numberOfLines={2}>
+              <Text style={[styles.titleText, Typography.OnboardingType]} numberOfLines={1}>
                 {trackDetail?.localeStrings?.name}
               </Text>
               <Text style={[styles.descriptionText, Typography.Label]}>{displayOwner}</Text>
@@ -390,35 +428,39 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
                 </View>
               </>
             )}
-            <View
-              style={{
-                backgroundColor: Colors.waterGreen,
-                marginTop: impactDataArray?.length > 0 ? 22 : 42,
-              }}
-            >
-              <Text style={[styles.projectTitle, Typography.HeadingSmall]}>
-                {LanguageTranslation('TAKE_ACTION', language[0])}
-              </Text>
-              <Text style={[styles.projectDes, Typography.Bodyregular]}>
-                {trackDetail?.localeStrings?.description}
-              </Text>
-              <ProgramDetailActionCard
-                reference={ref}
-                trackName={trackDetail?.localeStrings?.name}
-                navigation={navigation}
-                completeActionsData={completeActionsData}
-                objectListIDs={objectListIDs}
-                trackId={trackId}
-                ownerId={ownerId}
-                setOwnerId={setOwnerId}
-                setTrackId={setTrackId}
-                trackDetail={trackDetail}
-                data={data}
-                setInRecoil={setObjectList}
-                TreesData={TreesData}
-                colorProps={colorProps}
-              />
-            </View>
+            {completeActionsData?.length > 0 && (
+              <View
+                style={{
+                  backgroundColor: Colors.waterGreen,
+                  marginTop: impactDataArray?.length > 0 ? 22 : 42,
+                }}
+              >
+                <Text style={[styles.projectTitle, Typography.HeadingSmall]}>
+                  {LanguageTranslation('TAKE_ACTION', language[0])}
+                </Text>
+                <Text style={[styles.projectDes, Typography.Bodyregular]}>
+                  {trackDetail?.localeStrings?.description}
+                </Text>
+                <ProgramDetailActionCard
+                  reference={ref}
+                  trackName={trackDetail?.localeStrings?.name}
+                  navigation={navigation}
+                  completeActionsData={completeActionsData}
+                  trackId={trackId}
+                  ownerId={ownerId}
+                  setOwnerId={setOwnerId}
+                  setTrackId={setTrackId}
+                  trackDetail={trackDetail}
+                  data={data}
+                  setInRecoil={setObjectList}
+                  TreesData={TreesData}
+                  colorProps={colorProps}
+                />
+              </View>
+            )}
+            {socialActionData?.userActions?.nodes?.length > 0 && (
+              <SocialCard data={socialActionData} />
+            )}
             {ObjectsData?.length > 0 && (
               <View style={{ marginHorizontal: 26 }}>
                 <ObjectCard

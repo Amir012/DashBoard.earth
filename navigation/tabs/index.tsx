@@ -3,7 +3,6 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import Colors from 'constants/Colors';
 import * as Segment from 'expo-analytics-segment';
-import WellDoneOverlay from 'screens/MapScreen/components/WellDoneOverlay';
 import { useRecoilValue, useSetRecoilState } from 'recoil';
 import { useMutation, useQuery } from '@apollo/client';
 import { analytics } from 'services/analytics';
@@ -20,10 +19,7 @@ import {
   userActionState,
   hasBranchDeepLink,
 } from '../../services/state';
-import {
-  GET_ORGANIZATION,
-  CREATE_MEMBERSHIP_MUTATION,
-} from '../../modules/Actions';
+import { GET_ORGANIZATION, CREATE_MEMBERSHIP_MUTATION } from '../../modules/Actions';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { useRecoilState } from 'recoil';
 import { LanguageData } from 'services/state';
@@ -81,14 +77,10 @@ export default function BottomTabNavigator({ navigation }) {
             paddingBottom: insets.bottom > 4 ? insets.bottom - 4 : 5,
           },
           tabBarIconStyle: { flex: undefined, height: 37 },
-          tabBarLabelStyle: {
-            fontFamily: 'gilroy-bold',
-            fontSize: 13,
-            textTransform: 'uppercase',
-          },
+          tabBarLabelStyle: { fontFamily: 'gilroy-bold', fontSize: 13, textTransform: 'uppercase' },
         }}
         barStyle={{ backgroundColor: 'green' }}
-        initialRouteName='ProgramDiscoveryList'
+        initialRouteName="ProgramDiscoveryList"
       >
         <BottomTab.Screen
           name={`${LanguageTranslation('PROGRAMS', language) || 'Programs'}`}
@@ -103,8 +95,7 @@ export default function BottomTabNavigator({ navigation }) {
           })}
           options={{
             headerShown: false,
-            tabBarIcon: ({ focused }) =>
-              focused ? <Program /> : <InactiveProgram />,
+            tabBarIcon: ({ focused }) => (focused ? <Program /> : <InactiveProgram />),
           }}
         />
 
@@ -122,11 +113,10 @@ export default function BottomTabNavigator({ navigation }) {
           options={{
             headerShown: false,
             tabBarIcon: ({ focused }) => (focused ? <ActiveUser /> : <User />),
-            title: 'YOU',
+            title: LanguageTranslation('YOU', language),
           }}
         />
       </BottomTab.Navigator>
-      <WellDoneOverlay />
     </>
   );
 }

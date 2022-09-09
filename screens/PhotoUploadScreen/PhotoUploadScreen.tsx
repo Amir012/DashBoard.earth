@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { View, StyleSheet, ScrollView, Image, TouchableOpacity } from 'react-native';
+import { View, ScrollView, Image, TouchableOpacity } from 'react-native';
 import {
   ACTION_DETAILS,
   INCOMPLETE_USER_ACTIONS,
@@ -28,8 +28,6 @@ import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
 import {
   FromYouTab,
   LanguageData,
-  LoggedInUserId,
-  OwnerID,
   PhotoUploadParams,
 } from 'services/state';
 import {
@@ -42,7 +40,7 @@ import { styles } from './styles';
 
 const PhotoUploadScreen = ({ route, navigation }) => {
   const language = useRecoilState(LanguageData);
-  const { simplePhotoUplloading } = route?.params;
+  const { simplePhotoUplloading, stepDataObject } = route?.params;
   const { Segment } = useSegment();
   const [completeUserAction] = useMutation(COMPLETE_USER_ACTION);
   const [file, setFile] = useState();
@@ -123,6 +121,22 @@ const PhotoUploadScreen = ({ route, navigation }) => {
           refetchQueries: [CURRENT_USER_DATA_AND_TREES],
         });
       });
+      analytics.track("action item - object creation completed", { 
+        actionTitle: stepDataObject?.action?.localeStrings?.title,
+        actionItemDescription: stepDataObject?.localeStrings?.description,
+        actionObjectTypeAssocation: objectType?.name,
+        objectAttributeOrder_1_Value: selectedSpecies[0]?.name,
+        objectAttributeOrder_2_Value: selectedSpecies[1]?.name,
+        objectAttributeOrder_3_Value: selectedSpecies[2]?.name || ""
+       });
+      Segment.trackWithProperties("action item - object creation completed", {
+        actionTitle: stepDataObject?.action?.localeStrings?.title,
+        actionItemDescription: stepDataObject?.localeStrings?.description,
+        actionObjectTypeAssocation: objectType?.name,
+        objectAttributeOrder_1_Value: selectedSpecies[0]?.name,
+        objectAttributeOrder_2_Value: selectedSpecies[1]?.name,
+        objectAttributeOrder_3_Value: selectedSpecies[2]?.name || ""
+      }); 
       await completeUserAction({
         variables: { userActionItemId },
         refetchQueries: [GET_PROGRAM_TRACK_ACTIONS],

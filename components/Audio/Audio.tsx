@@ -16,8 +16,7 @@ interface Props {
 const AudioPlayer: React.FC<Props> = ({ track, audioStatus }) => {
   const { isPlaying, isBuffering } = audioStatus;
   const progress = useMemo(
-    () =>
-      audioStatus && audioStatus.positionMillis / audioStatus.durationMillis,
+    () => audioStatus && audioStatus.positionMillis / audioStatus.durationMillis,
     [audioStatus]
   );
 
@@ -67,7 +66,7 @@ const AudioPlayer: React.FC<Props> = ({ track, audioStatus }) => {
       />
       <View style={styles.controlContainer}>
         {isBuffering ? (
-          <ActivityIndicator color={Colors.touchResponsiveItems} size='small' />
+          <ActivityIndicator color={Colors.touchResponsiveItems} size="small" />
         ) : (
           <TouchableOpacity style={styles.control} onPress={onToggle}>
             {isPlaying ? <Pause height={23} /> : <Play height={23} />}

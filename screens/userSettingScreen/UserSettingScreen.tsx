@@ -8,7 +8,7 @@ import * as Updates from 'expo-updates';
 import { termsURI } from 'services/links';
 import { IS_LOGGED_IN } from 'modules/Auth';
 import { useRecoilState, useRecoilValue, useResetRecoilState } from 'recoil';
-import { LanguageData, LoggedInUserId } from 'services/state';
+import { BranchParamsList, LanguageData, LoggedInUserId } from 'services/state';
 import { LanguageTranslation } from 'utils/LanguageData';
 import CustomBackButton from 'screens/youScreen/components/CustomBackButton';
 import SettingButton from './components/SettingButton';
@@ -29,6 +29,7 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
   const { Segment } = useSegment();
   const client = useApolloClient();
   const [handlePopUp, setHandlePopUp] = useState(false);
+  const BranchParams = useResetRecoilState(BranchParamsList);
   const languages = useRecoilState(LanguageData);
   const [language, setLanguage] = useState('');
 
@@ -130,6 +131,7 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
       });
       client.resetStore();
       resetList();
+      BranchParams();
       analytics.track('logout', { 'logged in': false });
       Segment.trackWithProperties('logout', { 'logged in': false });
       analytics.reset();

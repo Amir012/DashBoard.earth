@@ -289,7 +289,8 @@ export const sharedStyles = StyleSheet.create({
     marginBottom: 52,
   },
   onboardingFirstSignInBtn: {
-    marginTop: 40,
+    marginTop: 13,
+    marginBottom: 26,
     backgroundColor: Colors.disableButton,
   },
 });

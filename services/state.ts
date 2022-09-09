@@ -120,3 +120,8 @@ export const PhotoUploadParams = atom({
   key: 'PhotoUploadParams',
   default: {},
 });
+
+export const deepLinkModal = atom({
+  key: 'deepLinkModal',
+  default: false,
+});

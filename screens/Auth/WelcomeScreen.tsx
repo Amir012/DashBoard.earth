@@ -22,7 +22,12 @@ import { ReactNativeFile } from 'apollo-upload-client';
 import * as mime from 'react-native-mime-types';
 import { useActionSheet } from '@expo/react-native-action-sheet';
 import * as ImageManipulator from 'expo-image-manipulator';
-import { LanguageData, LocationTypeData, ObjectTypeData } from 'services/state';
+import {
+  BranchParamsList,
+  hasBranchDeepLink,
+  LanguageData,
+  LocationTypeData,
+} from 'services/state';
 import { useRecoilState, useRecoilValue } from 'recoil';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { Camera } from 'expo-camera';
@@ -52,6 +57,8 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const [uploadingImage, setUploadingImage] = useState(false);
   const [UpdateUserSetting] = useMutation(UPDATE_USER_SETTINGS);
   const [createUserLocation] = useMutation(CREATE_USER_LOCATION);
+  const ParamsList = useRecoilValue(BranchParamsList);
+  const hasBranchDeepLinkValue = useRecoilValue(hasBranchDeepLink);
 
   const [Coordinates, setCoordinates] = useState(null);
 
@@ -152,7 +159,11 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
       }
       analytics.track('onboarding - address');
       Segment.track('onboarding - address');
-      navigation.navigate('OnboardingGoal');
+      if (ParamsList?.trackId || ParamsList?.actionId) {
+        navigation.navigate('ProgramSelection');
+      } else {
+        navigation.navigate('OnboardingGoal');
+      }
     })();
   };
 
@@ -180,7 +191,11 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
       })
         .then((response) => {
           setUploadingImage(false);
-          navigation.navigate('OnboardingGoal');
+          if (ParamsList?.trackId || ParamsList?.actionId) {
+            navigation.navigate('ProgramSelection');
+          } else {
+            navigation.navigate('OnboardingGoal');
+          }
         })
         .catch((error) => console.log('error : ', error));
     }
@@ -246,9 +261,10 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
   return (
     <Screen style={styles.welcomeContainer}>
       <SafeAreaView style={styles.welcomeContainer}>
-        <KeyboardAvoidingView 
-          behavior={Platform.OS === "ios" ? "padding" : "height"} 
-          style={styles.signupScreen}>
+        <KeyboardAvoidingView
+          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+          style={styles.signupScreen}
+        >
           <ScrollView style={styles.welcomecSrollView} keyboardShouldPersistTaps="handled">
             <Header
               title={LanguageTranslation('WELCOME', language[0])}

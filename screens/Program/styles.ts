@@ -1,5 +1,6 @@
 import { StyleSheet } from 'react-native';
 import Colors from 'constants/Colors';
+import Typography from 'constants/Typography';
 
 export const styles = StyleSheet.create({
   programMain: {
@@ -106,5 +107,26 @@ export const styles = StyleSheet.create({
     marginHorizontal: 29,
     marginBottom: 62,
     alignSelf: 'center',
+  },
+
+  // Program Screen Modal
+  modalContainer: {
+    marginHorizontal: 26,
+    backgroundColor: Colors.warmNeutralGround,
+    borderTopLeftRadius: 15,
+    borderBottomRightRadius: 15,
+  },
+  modalTitle: {
+    paddingLeft: 26,
+    paddingRight: 6,
+    paddingTop: 26,
+    ...Typography.Bodyregular,
+    color: Colors.black,
+  },
+  modalBtn: {
+    marginHorizontal: 13,
+    backgroundColor: Colors.lightGreen,
+    marginTop: 15,
+    marginBottom: 30,
   },
 });

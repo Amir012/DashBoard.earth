@@ -6,6 +6,4 @@ export const images = {
   actionActive: require('./ActionActive.png'),
   actionDeactive: require('./ActionDeactive.png'),
   backIcon: require('./back-icon.png'),
-  shareIcon: require('./share-icon.png'),
-  arrowDownIcon: require('./arrow-down.png'),
 };

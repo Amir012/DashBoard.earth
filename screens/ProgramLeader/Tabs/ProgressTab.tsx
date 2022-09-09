@@ -12,6 +12,7 @@ const ProgressTab = (userData) => {
   const [ProgressData, setProgressData] = React.useState([]);
   const language = useRecoilState(LanguageData);
   const daysAgo = LanguageTranslation('DAYS_AGO', language[0]);
+  const [sortedProgressData, setSortedProgressData] = React.useState([]);
 
   React.useEffect(() => {
     let dataArr: any = [];
@@ -31,14 +32,22 @@ const ProgressTab = (userData) => {
     setProgressData(dataArr);
   }, [userData]);
 
+  React.useEffect(() => {
+    setSortedProgressData(
+      ProgressData?.sort(function (a, b) {
+        return Number(new Date(b.createdAt) - Number(new Date(a.createdAt)));
+      })
+    );
+  }, [ProgressData]);
+
   return (
     <View style={styles.memberMain}>
       <Text style={[styles.progressHeading, Typography.HeadingSmall]}>
         {LanguageTranslation('MEMBER_ACTIONS_PROGRESS', language[0])}
       </Text>
-      {ProgressData ? (
+      {sortedProgressData ? (
         <View>
-          {ProgressData?.map((item) => {
+          {sortedProgressData?.map((item) => {
             return (
               <View style={styles.progressContainer}>
                 {item?.user?.profilePicture?.url ? (
@@ -66,7 +75,7 @@ const ProgressTab = (userData) => {
                   <Text style={[styles.progressJoinText, Typography.Timestamp]}>
                     {`${LanguageTranslation('STARTED', language[0])} ${DaysDifference(
                       item
-                    )}${daysAgo.replace('(X)', '')}`}
+                    )} ${daysAgo.replace('(X)', '')}`}
                   </Text>
                 </View>
               </View>

@@ -1,19 +1,19 @@
 import React, { useEffect } from 'react';
-import { ScrollView, Image, View } from 'react-native';
+import { ScrollView, Image, View, Text, TouchableOpacity, SafeAreaView } from 'react-native';
 import Colors from 'constants/Colors';
 import Typography from 'constants/Typography';
+import BackBold from 'assets/svg/BackBold.svg';
 import Button from 'components/Button';
 import { analytics } from 'services/analytics';
 import * as Notifications from 'expo-notifications';
 import RegularText from 'components/RegularText';
-import Header from 'components/Header';
 import Markdown from 'react-native-markdown-renderer';
 import { useSegment } from 'hooks/useSegment';
 import { ActivityIndicator } from 'react-native-paper';
 import { useLazyQuery, useMutation } from '@apollo/client';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useRecoilState } from 'recoil';
-import { LanguageData } from 'services/state';
+import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
+import { BranchParamsList, deepLinkModal, hasBranchDeepLink, LanguageData } from 'services/state';
 import { LanguageTranslation } from 'utils/LanguageData';
 
 import {
@@ -21,25 +21,27 @@ import {
   ADD_GROUP_MEMBERSHIP,
   GET_USER_PROGRAM_TRACKS,
 } from 'modules/Program';
-import { CREATE_MEMBERSHIP_MUTATION } from 'modules/Actions';
 import { mdStyles, styles } from './styles';
 
 const ProgramDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilState(LanguageData);
   const Data = route?.params?.param;
   const GroupsData = route?.params?.GroupsData;
+  const deepLinkkey = route?.params?.deepLink;
   const { Segment } = useSegment();
+  const setDeepLinkModal = useSetRecoilState(deepLinkModal);
   const [UserID, setUserID] = React.useState(null);
   const [alreadyEnrolled, setAlreadyEnrolled] = React.useState(false);
   const [loading, setLoading] = React.useState(false);
   const [groupId, setGroupId] = React.useState(null);
   const [disabledMe, setDisabledMe] = React.useState(true);
+  const ParamsList = useRecoilValue(BranchParamsList);
+  const hasBranchDeepLinkValue = useRecoilValue(hasBranchDeepLink);
+  const SetBranchDeepLink = useSetRecoilState(hasBranchDeepLink);
 
   const [createUserMembershipFortrack] = useMutation(ADD_USER_TO_PROGRAM, {});
 
   const [createGroupMembership] = useMutation(ADD_GROUP_MEMBERSHIP, {});
-
-  // const [createMembership] = useMutation(CREATE_MEMBERSHIP_MUTATION);
 
   React.useEffect(() => {
     if (GroupsData?.groups?.nodes?.length > 0 && Data?.trackGroups?.nodes?.length > 0) {
@@ -99,11 +101,6 @@ const ProgramDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
               variables: { userId: UserID, groupId },
             }).then((res) => console.log('sdsdsdsdsdsddss', res));
           }
-          // createMembership({
-          //   variables: {
-          //     actorId: UserID,
-          //     entityId: Data?.ownerId,
-          //   }});
           setLoading(false);
           setDisabledMe(false);
           analytics.track('program - membership', {
@@ -112,7 +109,13 @@ const ProgramDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
           Segment.trackWithProperties('program - membership', {
             $track_name: Data?.localeStrings?.name,
           });
-          navigation.navigate('ProgramCongrats', { data: Data });
+          if (hasBranchDeepLinkValue === false && ParamsList?.trackId) {
+            setDeepLinkModal(true);
+            navigation.navigate('ProgramCongrats', { data: Data });
+          } else {
+            setDeepLinkModal(false);
+            navigation.navigate('ProgramCongrats', { data: Data });
+          }
         })
         .catch((error) => {
           setLoading(false);
@@ -149,13 +152,17 @@ const ProgramDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
     analytics.track('splash screen');
     Segment.track('splash screen');
   }, []);
+
+  const handleBack = () => {
+    () => navigation.navigate('Root');
+    SetBranchDeepLink(true);
+  };
   return (
     <View style={styles.detailContainer}>
-      <Header
-        showBackButton
-        title={Data?.localeStrings?.name}
-        titleStyle={[styles.detailHeader, Typography.HeadingMedium]}
-      />
+      <TouchableOpacity style={styles.detailHeader} onPress={handleBack}>
+        {!deepLinkkey ? <BackBold width={18} color={Colors.touchResponsiveItems} /> : null}
+      </TouchableOpacity>
+      <Text style={styles.detailHeaderTitle}>{Data?.localeStrings?.name}</Text>
       <RegularText style={[styles.detailSubTitle, Typography.Label]}>
         {LanguageTranslation('WITH', language[0])} {Data?.owner?.displayName}
       </RegularText>

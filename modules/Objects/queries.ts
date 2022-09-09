@@ -202,48 +202,6 @@ export const OBJECT_LIST = gql`
   }
 `;
 
-export const ObjectCount = gql`
-  query ObjectCount($userId: UUID!) {
-    objects(condition: { typeId: "3b71372f-777a-5d81-ac75-7ab1616c30d5", ownerId: $userId }) {
-      totalCount
-      nodes {
-        name
-      }
-    }
-  }
-`;
-
-export const AllUsersImpact = gql`
-  query AllUsersImpact {
-    objects {
-      totalCount
-      nodes {
-        type {
-          localeStrings {
-            name
-          }
-          impacts {
-            nodes {
-              id
-              richDescription
-              name
-              unitValue
-              impactUnitValue
-              impactType
-              impactUnit {
-                name
-              }
-              perUnit {
-                name
-              }
-            }
-          }
-        }
-      }
-    }
-  }
-`;
-
 export const USER_INPUT_OBJECT_IMPACTS = gql`
   query userInputObjectImpacts($userId: UUID!) {
     objects(condition: { ownerId: $userId }) {
@@ -294,7 +252,7 @@ export const GET_ALL_USER_IMPACTS = gql`
               action {
                 id
                 title
-                localeStrings{
+                localeStrings {
                   title
                 }
                 userActions(condition: { userId: $userId }) {
@@ -303,6 +261,8 @@ export const GET_ALL_USER_IMPACTS = gql`
                 actionImpacts {
                   nodes {
                     impact {
+                      impactType
+                      type
                       icon
                       description
                       richDescription

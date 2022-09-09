@@ -222,6 +222,7 @@ export const styles = StyleSheet.create({
     marginTop: 26,
   },
   congratsImg: {
+    resizeMode:'cover',
     width: '100%',
     height: 316,
   },
@@ -230,11 +231,15 @@ export const styles = StyleSheet.create({
     color: Colors.primaryGround900,
     marginHorizontal: 26,
     marginTop: 24,
+    marginBottom: 70,
   },
   congratsButton: {
-    marginHorizontal: 26,
+    alignSelf: 'center',
+    bottom: 0,
+    position:'absolute',
+    width: "88%",
+    marginVertical:26,
     backgroundColor: Colors.activeButtonColor,
-    marginVertical: 80,
   },
   multiTreeTitle: {
     ...Typography.HeadingSmall,
@@ -356,5 +361,24 @@ export const styles = StyleSheet.create({
     backgroundColor: Colors.lightGreen,
     marginTop: 15,
     height: 29,
+  },
+  modalContainer: {
+    marginHorizontal: 26,
+    backgroundColor: Colors.warmNeutralGround,
+    borderTopLeftRadius: 15,
+    borderBottomRightRadius: 15,
+  },
+  modalTitle: {
+    paddingLeft: 26,
+    paddingRight: 6,
+    paddingTop: 26,
+    ...Typography.Bodyregular,
+    color: Colors.black,
+  },
+  modalBtn: {
+    marginHorizontal: 13,
+    backgroundColor: Colors.lightGreen,
+    marginTop: 15,
+    marginBottom: 30,
   },
 });

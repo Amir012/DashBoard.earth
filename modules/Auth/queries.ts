@@ -49,39 +49,39 @@ export const USER_EMAIL = gql`
 `;
 
 export const CURRENT_USER_DATA = gql`
-query getGetCurrentUserQuery {
-  getCurrentUser {
-    id
-    displayName
-    profilePicture
-    emailsByOwnerId{
-      nodes{
-        email
-      }
-    }
-    phoneNumbersByOwnerId{
-      nodes{
-        number
-      }
-    }
-    userActions {
-      totalCount
-    }
-    userSetting {
+  query getGetCurrentUserQuery {
+    getCurrentUser {
       id
-      location{
-        x
-        y
+      displayName
+      profilePicture
+      emailsByOwnerId {
+        nodes {
+          email
+        }
       }
-      firstName
-      lastName
-      zip
-    }
-    userSavedActions {
-      totalCount
+      phoneNumbersByOwnerId {
+        nodes {
+          number
+        }
+      }
+      userActions {
+        totalCount
+      }
+      userSetting {
+        id
+        location {
+          x
+          y
+        }
+        firstName
+        lastName
+        zip
+      }
+      userSavedActions {
+        totalCount
+      }
     }
   }
-}
 `;
 
 // move this to trees later
@@ -113,12 +113,13 @@ export const COMPLETED_USER_ACTION = gql`
   query CompletedActionsForMyDashboard($userId: UUID!, $first: Int!) {
     user(id: $userId) {
       id
-      userActions(orderBy: CREATED_AT_DESC, first: $first, condition: { complete: true }) {
+      userActions(orderBy: UPDATED_AT_DESC, first: $first, condition: { complete: true }) {
         totalCount
         nodes {
           id
           verifiedDate
           createdAt
+          updatedAt
           objectId
           action {
             localeStrings {

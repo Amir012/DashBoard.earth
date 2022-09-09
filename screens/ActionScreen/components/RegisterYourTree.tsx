@@ -9,7 +9,7 @@ import {
   StyleSheet,
   TouchableOpacity,
 } from 'react-native';
-import { Content } from 'native-base';
+import Container from 'native-base';
 import { SPECIES_LIST } from 'modules/Objects/queries';
 import RegularText from 'components/RegularText';
 import Button from 'components/Button';
@@ -304,7 +304,7 @@ const RegisterYourTree: React.FC<Props> = ({ navigation, route }) => {
             <Modal isVisible={visible} onDismiss={() => setVisible(false)}>
               <View style={styles.modal}>
                 <Text style={styles.modalTitle}>Please select a species</Text>
-                <Content keyboardShouldPersistTaps="handled">
+                <Container keyboardShouldPersistTaps="handled">
                   {loading === false && data ? (
                     get(data, 'objectType.attrs.nodes[0].values.nodes').map(
                       ({ name, id, photo, description }, key) => (
@@ -323,7 +323,7 @@ const RegisterYourTree: React.FC<Props> = ({ navigation, route }) => {
                   ) : (
                     <ActivityIndicator color={Colors.warmNaturalType} />
                   )}
-                </Content>
+                </Container>
               </View>
             </Modal>
           </View>

@@ -5,7 +5,7 @@ import { View, TouchableOpacity, Text, Image, ScrollView, Linking } from 'react-
 import { default as ProgressImage } from 'react-native-image-progress';
 import Time from 'assets/svg/clockTransparent.svg';
 import Typography from 'constants/Typography';
-import { CheckBox } from 'react-native-paper';
+import { Checkbox } from 'react-native-paper';
 import TitleText from 'components/TitleText';
 import { mdStyles, styles } from '../styles';
 import WhoCompleted from './WhoCompleted';
@@ -62,6 +62,18 @@ const ActionScreenUI = ({
       });
     }
   }, [data]);
+
+  const handleCheckBoxStatus = (resultvalue, notification) => {
+    let statusIs = 'unchecked'
+    if(resultvalue === false){
+      if(completedSteps.indexOf(notification.id) > -1){
+        statusIs = 'checked';
+      }
+    }else if(resultvalue.complete){
+      statusIs = 'checked';
+    }
+    return statusIs;
+  };
 
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.screenWrapper}>
@@ -197,17 +209,13 @@ const ActionScreenUI = ({
           });
           return (
             <View style={styles.settingModal}>
-              <CheckBox
+              <Checkbox.Android
                 disabled={result.complete}
                 onPress={() => handleCheckBoxPress(settingModal)}
-                status={
-                  result === false
-                    ? completedSteps.indexOf(notification.id) > -1
-                    : result.complete
-                }
+                status={handleCheckBoxStatus(result, notification)}
                 checkBoxColor={Colors.boldBlue}
               />
-              <Text style={{ marginLeft: 10, color: Colors.boldBlue }}>
+              <Text style={{ marginLeft: 10,alignSelf:'center', color: Colors.boldBlue }}>
                 {result?.actionItem?.localeStrings?.callToAction}
               </Text>
             </View>

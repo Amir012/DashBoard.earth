@@ -1,12 +1,14 @@
 import React, { useCallback, useMemo, useState, useEffect } from 'react';
-import { Image } from 'react-native';
+import { Image, View, Text } from 'react-native';
 import wait from 'utils/wait';
 import { RouteProp, useIsFocused } from '@react-navigation/native';
 import { ParamList } from 'navigation/tabs/types';
 import { WebView } from 'react-native-webview';
 import { useLazyQuery, useMutation, useQuery } from '@apollo/client';
 import { StackNavigationProp } from '@react-navigation/stack';
+import Modal from 'react-native-modal';
 import {
+  deepLinkModal,
   FromYouTab,
   hasBranchDeepLink,
   LoggedInUserId,
@@ -54,7 +56,6 @@ import {
 } from './components/ActionsRefactorFunctions';
 import AudioAction from './components/Audio';
 import Header, { HeaderShadow } from './components/Header';
-import { WellDoneManager } from '../MapScreen/components/WellDoneOverlay';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { ACCESS_TOKEN } from '../../services/storage';
 import { useSetRecoilState, useRecoilValue } from 'recoil';
@@ -67,6 +68,7 @@ import {
 } from 'modules/Program';
 import { _askForCalendarPermissions } from './components/CalendarStep';
 import ActionScreenUI from './components/ActionScreenUI';
+import Button from 'components/Button';
 interface Props {
   route: RouteProp<ParamList, 'ActionScreen'>;
   navigation: StackNavigationProp<ParamList, 'ActionScreen'>;
@@ -74,6 +76,7 @@ interface Props {
 
 const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const getLocationForBounds = useRecoilValue(UserSavedBounds);
+  const SetBranchDeepLink = useSetRecoilState(hasBranchDeepLink);
   const getObjectList = useRecoilValue(ObjectArrayList);
   const setFromYouTab = useSetRecoilState(FromYouTab);
   const trackId = useRecoilValue(TrackId);
@@ -98,8 +101,10 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     Saved = route?.params?.Saved;
   }
 
+  const { deepLinkData } = route?.params;
   const setNewUserAction = useSetRecoilState(newUserActionState);
   const SetuserActionState = useSetRecoilState(userActionState);
+  const [programDetailModal, setProgramDetailModal] = React.useState(false);
   const userActionStateValue = useRecoilValue(userActionState);
   const isFocused = useIsFocused();
   const setActionsTab = useSetRecoilState(newStateActionsTab);
@@ -121,6 +126,8 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const [isStepClicked, setStepClick] = React.useState(false);
   const [stepsCount, setStepsCount] = React.useState(0);
   const actionTitle = route?.params?.actionTitle;
+  const deeplinkModalValue = useRecoilValue(deepLinkModal);
+  const setDeepLinkModal = useSetRecoilState(deepLinkModal);
 
   useEffect(() => {
     photoUploadParam({});
@@ -200,6 +207,10 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
       }
       if (buttonsDisabled) {
         setButton(false);
+      }
+      if (deeplinkModalValue) {
+        setProgramDetailModal(true);
+        setDeepLinkModal(false);
       }
     }
   }, [loading, data]);
@@ -381,8 +392,10 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const handlePressComplete = async () => {
-    const dataTags = route?.params?.dataTags?.find((item) => item === 'Mixpanel impact');
-    if (dataTags === 'Mixpanel impact') {
+    const dataTags = route?.params?.dataTags?.find(
+      (item) => item.toLowerCase() === 'mixpanel impact'
+    );
+    if (dataTags?.toLowerCase() === 'mixpanel impact') {
       AnalyticsImpactActionComplete(trackName, actionTitle, userActionId, impactData);
     }
     setLoader(true);
@@ -456,7 +469,16 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     if (!Saved && !latest) {
       SethasBranchDeepLink(true);
     }
-    navigation.goBack();
+    console.log(deepLinkData);
+    if (deepLinkData) {
+      navigation.replace('ProgramsDetail', {
+        ownerId: deepLinkData?.ownerId,
+        trackId: deepLinkData?.id,
+        trackItem: deepLinkData,
+      });
+    } else {
+      navigation.goBack();
+    }
   };
 
   const handlePressSave = async () => {
@@ -555,6 +577,10 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     return UserActionItemId(data);
   };
 
+  useEffect(() => {
+    SetBranchDeepLink(true);
+  }, []);
+
   return (
     <Screen style={styles.container}>
       <Header
@@ -591,6 +617,18 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         />
       )}
       <HeaderShadow />
+      <Modal isVisible={programDetailModal}>
+        <View style={styles.modalContainer}>
+          <Text
+            style={styles.modalTitle}
+          >{`You have been added to  ${trackName} path, which includes the ${data?.action?.localeStrings?.title} `}</Text>
+          <Button
+            label="Got it"
+            style={styles.modalBtn}
+            onPress={() => setProgramDetailModal(false)}
+          />
+        </View>
+      </Modal>
     </Screen>
   );
 };

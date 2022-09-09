@@ -137,12 +137,6 @@ export const styles = StyleSheet.create({
     marginTop: 20,
     marginHorizontal: 26,
   },
-  arrow_impact: {
-    height: 390,
-    width: 20,
-    marginTop: 30,
-    justifyContent: 'center',
-  },
   impactView: {
     width: 340,
     marginLeft: 26,
@@ -321,5 +315,11 @@ export const styles = StyleSheet.create({
     backgroundColor: Colors.lightGreen,
     marginTop: 23,
     marginBottom: 200,
+  },
+  arrow_impact: {
+    height: 390,
+    width: 20,
+    marginTop: 30,
+    justifyContent: 'center',
   },
 });

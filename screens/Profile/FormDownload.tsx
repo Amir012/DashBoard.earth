@@ -63,7 +63,7 @@ const FormDownload: React.FC = ({ userId, route }) => {
       formData?.nodes?.map((item) => {
         DataIs = item?.userAnswers?.nodes;
         for (var i = 0; i < item?.userAnswers?.nodes.length; i++) {
-          result[`${DataIs[i]?.question?.questionPrompt}`] = DataIs[i]?.text;
+          result[`${DataIs[i]?.question?.name}`] = DataIs[i]?.text;
         }
         finalResult.push({
           FormName: item?.form?.name,
@@ -108,9 +108,11 @@ const FormDownload: React.FC = ({ userId, route }) => {
         onPress={handlePressBack}
         onPressSetting={handlePressSetting}
       />
-      <Text style={styles.formUserName}>{`${LanguageTranslation('HEY', language[0])} ${
-        userdata?.getCurrentUser?.displayName
-      }`}</Text>
+      <Text style={styles.formUserName}>
+        {userdata?.getCurrentUser?.displayName
+          ? `${LanguageTranslation('HEY', language[0])} ${userdata?.getCurrentUser?.displayName}`
+          : null}
+      </Text>
       <ImageBackground
         style={styles.formBackImg}
         source={require('../../assets/images/YouBackground.png')}

@@ -2,12 +2,28 @@ import React, { useEffect, useState } from 'react';
 import { ScrollView, View, Text, TouchableOpacity } from 'react-native';
 import Typography from 'constants/Typography';
 import { useLazyQuery, useQuery } from '@apollo/client';
-import { GET_PROGRAM_TRACKS, GET_GROUPS, GET_USER_LOCATION, IS_CURRENT_USER_MEMBER_OF_ANY_GROUP } from 'modules/Program';
+import {
+  GET_PROGRAM_TRACKS,
+  GET_GROUPS,
+  GET_USER_LOCATION,
+  IS_CURRENT_USER_MEMBER_OF_ANY_GROUP,
+} from 'modules/Program';
 import BackBold from 'assets/svg/BackBold.svg';
 import Colors from 'constants/Colors';
 import { ActivityIndicator } from 'react-native-paper';
 import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
-import { LanguageData, LocaleLedaerData, LocationTypeData,ObjectTypeData,UserSavedLocation, LoggedInUserId, TrackTypeData, UserSavedBounds } from 'services/state';
+import {
+  LanguageData,
+  LocaleLedaerData,
+  LocationTypeData,
+  ObjectTypeData,
+  UserSavedLocation,
+  LoggedInUserId,
+  TrackTypeData,
+  UserSavedBounds,
+  BranchParamsList,
+  hasBranchDeepLink,
+} from 'services/state';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { analytics } from 'services/analytics';
 import Screen from 'components/Screen';
@@ -15,12 +31,19 @@ import ProgramActionCard from './components/ProgramActionCard';
 import { styles } from './styles';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useSegment } from 'hooks/useSegment';
-import { GET_LANGUAGE_VARIABLES, GET_OBJECT_TYPES, GET_TRACK_TYPES, USER_LOCATION_TYPE } from 'modules/Actions';
+import Modal from 'react-native-modal';
+import {
+  GET_LANGUAGE_VARIABLES,
+  GET_OBJECT_TYPES,
+  GET_TRACK_TYPES,
+  USER_LOCATION_TYPE,
+} from 'modules/Actions';
+import Button from 'components/Button';
 
 const ProgramScreen: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilState(LanguageData);
   const localeLeader = useRecoilState(LocaleLedaerData);
-
+  const SetBranchDeepLink = useSetRecoilState(hasBranchDeepLink);
   const setLanguageData = useSetRecoilState(LanguageData);
   const setTrackTypeData = useSetRecoilState(TrackTypeData);
   const setLocationTypeData = useSetRecoilState(LocationTypeData);
@@ -29,6 +52,9 @@ const ProgramScreen: React.FC<Props> = ({ navigation, route }) => {
   const setLocation = useSetRecoilState(UserSavedLocation);
   const setLocationForBounds = useSetRecoilState(UserSavedBounds);
   const setUserID = useSetRecoilState(LoggedInUserId);
+  const ParamsList = useRecoilValue(BranchParamsList);
+  const hasBranchDeepLinkValue = useRecoilValue(hasBranchDeepLink);
+  const [selectionModal, setSelectionModal] = useState(false);
 
   const { Segment } = useSegment();
   const [programsList, setProgramsList] = useState([]);
@@ -62,14 +88,13 @@ const ProgramScreen: React.FC<Props> = ({ navigation, route }) => {
     fetchPolicy: 'no-cache',
   });
 
-  const 
-    {
-      data: currentuserlocalLeaderData,
-      loading: currentuserlocalLeaderLoading,
-      error: currentuserlocalLeaderError,
-    } = useQuery(IS_CURRENT_USER_MEMBER_OF_ANY_GROUP, {
-      variables:{ userId: loggedInUserId},
-      fetchPolicy: 'network-only',
+  const {
+    data: currentuserlocalLeaderData,
+    loading: currentuserlocalLeaderLoading,
+    error: currentuserlocalLeaderError,
+  } = useQuery(IS_CURRENT_USER_MEMBER_OF_ANY_GROUP, {
+    variables: { userId: loggedInUserId },
+    fetchPolicy: 'network-only',
   });
 
   const [userLanguage, { data: languageData, loading: languageLoading }] = useLazyQuery(
@@ -91,16 +116,16 @@ const ProgramScreen: React.FC<Props> = ({ navigation, route }) => {
     fetchPolicy: 'network-only',
   });
 
-    useEffect(() => {
-      setUserID(loggedInUserId);
-      (async () => {
-        const selectedLanguage = await AsyncStorage.getItem('Language');
-        if (selectedLanguage) {
-          userLanguage({
-            variables: { langCode: selectedLanguage },
-          });
-        }
-      })();
+  useEffect(() => {
+    setUserID(loggedInUserId);
+    (async () => {
+      const selectedLanguage = await AsyncStorage.getItem('Language');
+      if (selectedLanguage) {
+        userLanguage({
+          variables: { langCode: selectedLanguage },
+        });
+      }
+    })();
   }, []);
 
   React.useEffect(() => {
@@ -110,7 +135,6 @@ const ProgramScreen: React.FC<Props> = ({ navigation, route }) => {
       }
     }
   }, [currentuserlocalLeaderData, currentuserlocalLeaderLoading, currentuserlocalLeaderError]);
-
 
   useEffect(() => {
     if (languageData && !languageLoading) {
@@ -148,8 +172,8 @@ const ProgramScreen: React.FC<Props> = ({ navigation, route }) => {
         ],
       };
       setLocation(location);
-      if(locationData?.userSettings?.nodes[0]?.bounds){
-        setLocationForBounds(locationData?.userSettings?.nodes[0]?.bounds)  
+      if (locationData?.userSettings?.nodes[0]?.bounds) {
+        setLocationForBounds(locationData?.userSettings?.nodes[0]?.bounds);
       }
       getProgramtracks({
         variables: {
@@ -206,10 +230,30 @@ const ProgramScreen: React.FC<Props> = ({ navigation, route }) => {
           });
         }
       });
-      setProgramsList(array);
+      setProgramsList([...array]);
       setLoadingTrack(false);
     }
   }, [data, loading]);
+
+  useEffect(() => {
+    if (hasBranchDeepLinkValue === false) {
+      if (ParamsList?.trackId) {
+        if (programsList?.length > 0) {
+          const ProgramData = programsList?.find((item) => item?.id == ParamsList?.trackId);
+          if (ProgramData) {
+            navigation.navigate('ProgramDetailScreen', {
+              param: ProgramData,
+              GroupsData,
+              deepLink: true,
+            });
+          } else {
+            SetBranchDeepLink(true);
+            setSelectionModal(true);
+          }
+        }
+      }
+    }
+  }, [programsList]);
 
   return (
     <Screen style={{ paddingTop: 40, paddingBottom: 15, backgroundColor: Colors.waterGreen }}>
@@ -244,6 +288,20 @@ const ProgramScreen: React.FC<Props> = ({ navigation, route }) => {
             ) : null}
           </View>
         )}
+        <Modal isVisible={selectionModal}>
+          <View style={styles.modalContainer}>
+            <Text style={styles.modalTitle}>
+              {
+                'We’re sorry, this path is not available in your area. Please choose another path where you live.'
+              }
+            </Text>
+            <Button
+              label="browse paths"
+              style={styles.modalBtn}
+              onPress={() => setSelectionModal(false)}
+            />
+          </View>
+        </Modal>
       </ScrollView>
     </Screen>
   );

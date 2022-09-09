@@ -1,5 +1,13 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, Image, Platform, TouchableOpacity, ScrollView, SafeAreaView } from 'react-native';
+import {
+  View,
+  Text,
+  Image,
+  Platform,
+  TouchableOpacity,
+  ScrollView,
+  SafeAreaView,
+} from 'react-native';
 import { styles } from './styles';
 import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
 import { LanguageData, LoggedInUserId, UserInfo } from 'services/state';
@@ -15,6 +23,7 @@ import Colors from 'constants/Colors';
 import Setting from 'assets/svg/setting.svg';
 import TitleText from 'components/TitleText';
 import YouImpactDetailScreen from './components/youImpactDetailScreen';
+import { useFocusEffect } from '@react-navigation/native';
 
 const YouScreen: React.FC<Props> = ({ navigation, route }) => {
   const setUserInfo = useSetRecoilState(UserInfo);
@@ -46,30 +55,32 @@ const YouScreen: React.FC<Props> = ({ navigation, route }) => {
   );
 
   const getImpactSeparatelist = (Tag1_1, tagStr) => {
-    let impactValue1_1:any = [];
-      Tag1_1?.map((value)=>{
-        const tagValue = value.substr(11,1);
-        UserImpacts?.userTracks?.nodes?.map((item) => {
-          item?.track?.trackActions?.nodes?.map((trackActions) => {
-            if (trackActions?.action?.actionImpacts?.nodes?.length > 0) {
-              trackActions?.action?.actionImpacts?.nodes?.map(({ impact }) =>
-                impact?.dataTags?.map((tag) => {
-                  if (tag === `you-impact-${tagValue}-${tagStr}`) {
-                    impactValue1_1.push({impact,
-                      actionTitle: trackActions?.action?.localeStrings?.title,
-                      totalCount: trackActions?.action?.userActions?.totalCount});
-                  }
-                })
-              );
-            }
-          });
+    let impactValue1_1: any = [];
+    Tag1_1?.map((value) => {
+      const tagValue = value.substr(11, 1);
+      UserImpacts?.userTracks?.nodes?.map((item) => {
+        item?.track?.trackActions?.nodes?.map((trackActions) => {
+          if (trackActions?.action?.actionImpacts?.nodes?.length > 0) {
+            trackActions?.action?.actionImpacts?.nodes?.map(({ impact }) =>
+              impact?.dataTags?.map((tag) => {
+                if (tag === `you-impact-${tagValue}-${tagStr}`) {
+                  impactValue1_1.push({
+                    impact,
+                    actionTitle: trackActions?.action?.localeStrings?.title,
+                    totalCount: trackActions?.action?.userActions?.totalCount,
+                  });
+                }
+              })
+            );
+          }
         });
       });
-      return impactValue1_1;
-  }
+    });
+    return impactValue1_1;
+  };
 
-  useEffect(()=>{
-    if(UserImpacts?.userTracks?.nodes?.length > 0){
+  useEffect(() => {
+    if (UserImpacts?.userTracks?.nodes?.length > 0) {
       let displayData: any = [];
       let actionAdded = false;
       UserImpacts?.userTracks?.nodes?.map((item) => {
@@ -78,7 +89,7 @@ const YouScreen: React.FC<Props> = ({ navigation, route }) => {
             actionAdded = false;
             trackActions?.action?.actionImpacts?.nodes?.map(({ impact }) =>
               impact?.dataTags?.map((tag) => {
-                const tagValue = tag.substr(11,1);
+                const tagValue = tag.substr(11, 1);
                 if (tag === `you-impact-${tagValue}-1` && actionAdded === false) {
                   actionAdded = true;
                   displayData.push(trackActions?.action);
@@ -91,15 +102,15 @@ const YouScreen: React.FC<Props> = ({ navigation, route }) => {
       const TagValue1_1 = {};
       displayData?.forEach((x) => {
         actionAdded = false;
-        x?.actionImpacts?.nodes?.map(({impact})=>{
+        x?.actionImpacts?.nodes?.map(({ impact }) => {
           impact?.dataTags?.map((tag) => {
-            const tagValue = tag.substr(11,1);
+            const tagValue = tag.substr(11, 1);
             if (tag === `you-impact-${tagValue}-1` && actionAdded === false) {
               let tagIs = `you-impact-${tagValue}-1`;
               actionAdded = true;
               TagValue1_1[tagIs] = (TagValue1_1[tagIs] || 0) + 1;
             }
-          })
+          });
         });
       });
       const Tag1_1 = Object.keys(TagValue1_1);
@@ -108,56 +119,70 @@ const YouScreen: React.FC<Props> = ({ navigation, route }) => {
       let finalImpactArray: any = [];
       let unitValue = 0;
       let finalValue = 0;
-      Tag1_1?.map((value)=>{
+      Tag1_1?.map((value) => {
         unitValue = 0;
         finalValue = 0;
-        displayData?.map((item)=>{
-          item?.actionImpacts?.nodes?.map(({impact})=>{
+        displayData?.map((item) => {
+          item?.actionImpacts?.nodes?.map(({ impact }) => {
             impact?.dataTags?.map((tag) => {
               if (value === tag) {
                 unitValue = item?.userActions?.totalCount * parseInt(impact?.impactUnitValue);
                 finalValue = finalValue + unitValue;
               }
-            })
-          })
+            });
+          });
           let existData = finalImpactArray?.find((dataValue) =>
-            dataValue?.actionImpacts?.nodes?.find((existTag)=> existTag?.impact?.dataTags?.find((tagValue)=> value === tagValue)));
-          let existIndex = finalImpactArray?.findIndex((dataValue) => dataValue?.actionImpacts?.nodes?.find((existTag)=> existTag?.impact?.dataTags?.find((tagValue)=> value === tagValue)));
-          if(!existData && finalValue > 0){
-            finalImpactArray.push({...item,tag: value, show: false, countedUnitValue:finalValue});
-          }else{
-            if(existIndex >= 0){
-              if(finalValue > finalImpactArray[existIndex].countedUnitValue){
+            dataValue?.actionImpacts?.nodes?.find((existTag) =>
+              existTag?.impact?.dataTags?.find((tagValue) => value === tagValue)
+            )
+          );
+          let existIndex = finalImpactArray?.findIndex((dataValue) =>
+            dataValue?.actionImpacts?.nodes?.find((existTag) =>
+              existTag?.impact?.dataTags?.find((tagValue) => value === tagValue)
+            )
+          );
+          if (!existData && finalValue > 0) {
+            finalImpactArray.push({
+              ...item,
+              tag: value,
+              show: false,
+              countedUnitValue: finalValue,
+            });
+          } else {
+            if (existIndex >= 0) {
+              if (finalValue > finalImpactArray[existIndex].countedUnitValue) {
                 finalImpactArray[existIndex].countedUnitValue = finalValue;
               }
             }
           }
-        })
-      })
-      setFilteredImpactdata1_1(getImpactSeparatelist(Tag1_1, "1"));
-      setFilteredImpactdata1_2(getImpactSeparatelist(Tag1_1, "2"));
-      setFilteredImpactdata1_3(getImpactSeparatelist(Tag1_1, "3"));
-      setFilteredImpactdata(finalImpactArray)
+        });
+      });
+      setFilteredImpactdata1_1(getImpactSeparatelist(Tag1_1, '1'));
+      setFilteredImpactdata1_2(getImpactSeparatelist(Tag1_1, '2'));
+      setFilteredImpactdata1_3(getImpactSeparatelist(Tag1_1, '3'));
+      setFilteredImpactdata(finalImpactArray);
     }
-  },[UserImpacts])
+  }, [UserImpacts]);
 
-  useEffect(() => {
-    GetUserImpact({
-      variables: {
-        userId: loggedInUserId,
-      },
-    });
-    ActionTotalCount({
-      variables: {
-        first: 100,
-        offset: 0,
-        userId: loggedInUserId,
-      },
-    });
-    if (data) {
-      setUserInfo(data);
-    }
-  }, [data]);
+  useFocusEffect(
+    React.useCallback(() => {
+      GetUserImpact({
+        variables: {
+          userId: loggedInUserId,
+        },
+      });
+      ActionTotalCount({
+        variables: {
+          first: 100,
+          offset: 0,
+          userId: loggedInUserId,
+        },
+      });
+      if (data) {
+        setUserInfo(data);
+      }
+    }, [data])
+  );
 
   useEffect(() => {
     if (data?.getCurrentUser?.displayName) {
@@ -173,20 +198,30 @@ const YouScreen: React.FC<Props> = ({ navigation, route }) => {
       loggedInUserId,
     });
   };
-  
+
   return (
     <SafeAreaView style={styles.youScreenMain}>
-      <ScrollView  contentContainerStyle={{flexGrow:1}} bounces={true} showsVerticalScrollIndicator={false}>
-      <TouchableOpacity style={[styles.youScreenBackButton,{marginTop: Platform.OS === "ios" ? 0 : 30}]} onPress={handleSettingNavigation}>
-        <Setting />
-      </TouchableOpacity>
-      <Text style={styles.youScreenUserName}>{`${LanguageTranslation('HEY', language[0])} ${
-        data?.getCurrentUser?.displayName
-      }`}</Text>
-      <Image
-        style={styles.youScreenBackImg}
-        source={require('../../assets/images/YouBackground.png')}
-      />
+      <ScrollView
+        contentContainerStyle={{ flexGrow: 1 }}
+        bounces={true}
+        showsVerticalScrollIndicator={false}
+      >
+        <TouchableOpacity
+          style={[styles.youScreenBackButton, { marginTop: Platform.OS === 'ios' ? 0 : 30 }]}
+          onPress={handleSettingNavigation}
+        >
+          <Setting />
+        </TouchableOpacity>
+        <Text style={styles.youScreenUserName}>
+          {data?.getCurrentUser?.displayName
+            ? `${LanguageTranslation('HEY', language[0])} ${data?.getCurrentUser?.displayName}`
+            : null}
+        </Text>
+
+        <Image
+          style={styles.youScreenBackImg}
+          source={require('../../assets/images/YouBackground.png')}
+        />
         <TouchableOpacity
           style={{ alignSelf: 'center', width: 90, height: 90 }}
           onPress={handleProfilePicture}
@@ -201,7 +236,9 @@ const YouScreen: React.FC<Props> = ({ navigation, route }) => {
             />
           ) : (
             <View style={styles.youScreenNameView}>
-              <TitleText style={styles.nameTitle}>{firstLetter + secondLetter}</TitleText>
+              <TitleText style={styles.nameTitle}>
+                {firstLetter || secondLetter ? `${firstLetter}${secondLetter}` : null}
+              </TitleText>
             </View>
           )}
           <Image style={styles.plusButton} source={require('../../assets/images/plusButton.png')} />
@@ -216,21 +253,18 @@ const YouScreen: React.FC<Props> = ({ navigation, route }) => {
                 <NoProgramCard
                 // onPress={() => navigation.navigate('ProgramDiscoveryList')}
                 />
-              ) : TotalCountData?.userTracks?.totalCount > 0 &&
-                TotalCountData?.user?.userSavedActions?.totalCount > 0 ? (
+              ) : TotalCountData?.userTracks?.totalCount > 0 ? (
                 <YouImpactDetailScreen
                   impactData={filteredImpactdata}
                   impactData1_1={filteredImpactdata1_1}
                   impactData1_2={filteredImpactdata1_2}
                   impactData1_3={filteredImpactdata1_3}
                   navigation={navigation}
-                  // onPress={() => navigation.navigate('ProgramDiscoveryList')}
                   onPressSavedAction={() => navigation.navigate('YouSavedScreen')}
                   onPressAction={() => navigation.navigate('YourActionScreen')}
                 />
               ) : (
                 <VersionTwoCard
-                  // onPress={() => navigation.navigate('ProgramDiscoveryList')}
                   onPressSavedAction={() => navigation.navigate('YouSavedScreen')}
                   onPressAction={() => navigation.navigate('YourActionScreen')}
                 />
@@ -238,7 +272,6 @@ const YouScreen: React.FC<Props> = ({ navigation, route }) => {
             </>
           )}
         </View>
-      {/* </ImageBackground> */}
       </ScrollView>
     </SafeAreaView>
   );

@@ -1,6 +1,5 @@
 import React from 'react';
 import { createStackNavigator } from '@react-navigation/stack';
-import MyDashboardScreen from 'screens/MyDashboardScreen';
 import { DashboardTabParamList } from './types';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { ProfileSettings } from 'screens/Profile';
@@ -43,13 +42,6 @@ const DashboardNavigator = ({ navigation }) => {
           headerShown: false,
         }}
       />
-      {/* <DashboardStack.Screen
-        name="MyDashboard"
-        component={MyDashboardScreen}
-        options={{
-          headerShown: false,
-        }}
-      /> */}
       <DashboardStack.Screen
         name="UserSettingScreen"
         component={UserSettingScreen}

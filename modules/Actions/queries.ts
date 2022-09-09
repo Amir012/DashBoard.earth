@@ -146,7 +146,7 @@ export const ALL_TRACKS_BY_ACTION = gql`
       }
     }
   }
-`
+`;
 
 export const ACTION_DETAILS = gql`
   query ActionDetail($actionId: UUID!, $userId: UUID!, $userActionId: UUID!) {
@@ -227,9 +227,10 @@ export const ACTION_DETAILS = gql`
         nodes {
           url
           id
+          name
           media
-          action{
-            localeStrings{
+          action {
+            localeStrings {
               title
             }
           }
@@ -239,8 +240,10 @@ export const ACTION_DETAILS = gql`
           }
           localeStrings {
             callToAction
+            name
             notificationText
             richDescription
+            description
             completedButtonText
             richCompletionConfirmation
           }
@@ -300,178 +303,6 @@ export const ACTION_DETAILS = gql`
             callToAction
             isRequired
             id
-          }
-        }
-      }
-    }
-  }
-`;
-
-export const GET_COMPLETED_ACTIONS = gql`
-  query GetCompletedActions($first: Int!, $offset: Int!, $currentUserId: UUID!) {
-    userActions(first: $first, offset: $offset) {
-      totalCount
-      nodes {
-        id
-        verifiedDate
-        user {
-          id
-          displayName
-          profilePicture
-          userSetting {
-            zip
-          }
-        }
-        action {
-          id
-          photo
-          callToAction
-          activityFeedText
-        }
-        myReactions: userActionReactions(condition: { reacterId: $currentUserId }) {
-          totalCount
-          nodes {
-            id
-          }
-        }
-        userActionReactions {
-          totalCount
-        }
-      }
-    }
-  }
-`;
-
-export const GET_TOTAL_CLAPS = gql`
-  query getReactionTotals($userId: UUID!) {
-    user(id: $userId) {
-      userActionReactions {
-        totalCount
-      }
-      userActionReactionsByReacterId {
-        totalCount
-      }
-    }
-  }
-`;
-export const GET_COMPLETED_ACTIONS_OF_OTHER_USERS = gql`
-  query CompletedActionsOfOtherUsers($first: Int!, $offset: Int!, $userId: UUID!) {
-    userActions(
-      first: $first
-      offset: $offset
-      filter: { and: [{ complete: { equalTo: true } }, { not: { userId: { equalTo: $userId } } }] }
-      orderBy: VERIFIED_DATE_DESC
-    ) {
-      pageInfo {
-        hasNextPage
-      }
-      nodes {
-        id
-        verifiedDate
-        location {
-          x
-          y
-        }
-        action {
-          localeStrings {
-            callToAction
-            activityFeedText
-          }
-          id
-          photo
-          callToAction
-          activityFeedText
-          updatedAt
-        }
-        userActionReactions {
-          totalCount
-        }
-        user {
-          userProfile {
-            bio
-          }
-          id
-          displayName
-          profilePicture
-          userSetting {
-            zip
-            location {
-              x
-              y
-            }
-          }
-        }
-        myReactions: userActionReactions(condition: { reacterId: $userId }) {
-          totalCount
-          nodes {
-            id
-          }
-        }
-      }
-    }
-  }
-`;
-
-export const GET_COMPLETED_ACTIONS_OF_USER = gql`
-  query CompletedActionsOfUser($first: Int!, $offset: Int!, $userId: UUID!) {
-    userActions(
-      first: $first
-      offset: $offset
-      condition: { complete: true, userId: $userId }
-      orderBy: CREATED_AT_DESC
-    ) {
-      nodes {
-        id
-        location {
-          x
-          y
-        }
-        action {
-          id
-          photo
-          callToAction
-          activityFeedText
-          location {
-            x
-            y
-          }
-        }
-        userActionReactions {
-          totalCount
-        }
-        myReactions: userActionReactions(condition: { reacterId: $userId }) {
-          totalCount
-          nodes {
-            id
-          }
-        }
-        user {
-          id
-          displayName
-          profilePicture
-          userSetting {
-            zip
-            location {
-              x
-              y
-            }
-          }
-        }
-      }
-    }
-  }
-`;
-
-export const GET_CLAPS_FOR_USER_ACTION = gql`
-  query ClapsViewForUserAction($userActionId: UUID!, $first: Int!) {
-    userAction(id: $userActionId) {
-      updatedAt
-      userActionReactions(first: $first) {
-        totalCount
-        nodes {
-          reacter {
-            profilePicture
-            displayName
           }
         }
       }
@@ -630,6 +461,8 @@ export const ACTION_QUESTIONS = gql`
           actionItemId
           questions: formQuestions(orderBy: QUESTION_ORDER_ASC) {
             nodes {
+              pageNum
+              pageTitle
               questionOrder
               question {
                 localeStrings {
@@ -708,58 +541,6 @@ export const ACTION_QUESTIONS = gql`
   }
 `;
 
-export const COMPLETED_ACTIONS_OF_CURRENT_USER = gql`
-  query CompletedActionsOfCurrentUser($userId: UUID!) {
-    userActions(
-      filter: { and: [{ complete: { equalTo: true } }, { userId: { equalTo: $userId } }] }
-      orderBy: VERIFIED_DATE_DESC
-    ) {
-      nodes {
-        id
-        verifiedDate
-        location {
-          x
-          y
-        }
-        action {
-          localeStrings {
-            title
-            callToAction
-            activityFeedText
-          }
-          id
-          title
-          photo
-          callToAction
-          activityFeedText
-          updatedAt
-        }
-        userActionReactions {
-          totalCount
-        }
-        user {
-          id
-          displayName
-          profilePicture
-          userSetting {
-            zip
-            location {
-              x
-              y
-            }
-          }
-        }
-        myReactions: userActionReactions(condition: { reacterId: $userId }) {
-          totalCount
-          nodes {
-            id
-          }
-        }
-      }
-    }
-  }
-`;
-
 export const INCOMPLETE_USER_ACTIONS = gql`
   query CheckForIncompleteActions($actionId: UUID, $userId: UUID!) {
     userActions(
@@ -830,6 +611,17 @@ export const GET_OBJECT_TYPES = gql`
   }
 `;
 
+export const GET_TRACK_TYPES = gql`
+  query getTrackTypes {
+    trackTypes {
+      nodes {
+        ref
+        id
+      }
+    }
+  }
+`;
+
 export const GET_TRACK_NAME = gql`
   query getTrackInfo($trackId: UUID!) {
     track(id: $trackId) {
@@ -852,27 +644,6 @@ export const GET_USER_TRACKS = gql`
     userTracks(condition: { userId: $userId }) {
       nodes {
         trackId
-      }
-    }
-  }
-`;
-
-export const GET_TRACK_TYPES = gql`
-  query getTrackTypes {
-    trackTypes {
-      nodes {
-        ref
-        id
-      }
-    }
-  }
-`;
-
-export const GET_USER_ACTION_ID = gql`
-  query getUserActionId($trackId: UUID!) {
-    userActions(condition: { trackId: $trackId }) {
-      nodes {
-        id
       }
     }
   }

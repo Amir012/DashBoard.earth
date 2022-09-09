@@ -44,20 +44,6 @@ export const AddAttributes = gql`
   }
 `;
 
-export const AddNotifications = gql`
-  mutation createUserDevice($token: String, $deviceId: String, $userId: UUID!) {
-    createUserDevice(
-      input: { userDevice: { type: 1, pushToken: $token, deviceId: $deviceId, userId: $userId } }
-    ) {
-      userDevice {
-        pushToken
-        userId
-        deviceId
-      }
-    }
-  }
-`;
-
 export const UpdateObjectPicture = gql`
   mutation updateObjectPhoto($objectId: UUID!, $objectPicture: Upload!) {
     updateObject(input: { patch: { photoUpload: $objectPicture }, id: $objectId }) {

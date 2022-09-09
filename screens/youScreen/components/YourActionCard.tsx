@@ -1,7 +1,6 @@
 import React from 'react';
 import { Text, View, TouchableOpacity } from 'react-native';
 import { styles } from './styles';
-import Colors from 'constants/Colors';
 import GoArrow from 'assets/svg/GoArrow.svg';
 import moment from 'moment';
 import { useSetRecoilState } from 'recoil';
@@ -11,7 +10,7 @@ const YourActionCard: React.FC<Props> = ({ data, onPress }) => {
   const setFromYouTab = useSetRecoilState(FromYouTab);
 
   const getDate = (date: any) => {
-    const dateIs = moment(date).format('YYYY-DD-MM');
+    const dateIs = moment(date).format('YYYY-MM-DD');
     return dateIs;
   };
 
@@ -38,14 +37,6 @@ const YourActionCard: React.FC<Props> = ({ data, onPress }) => {
           <GoArrow />
         </TouchableOpacity>
       </TouchableOpacity>
-      {/* <View
-        style={{
-          borderBottomWidth: 1,
-          marginHorizontal: 26,
-          borderBottomColor: Colors.primaryGround900,
-          marginTop: 20,
-        }}
-      /> */}
     </View>
   );
 };

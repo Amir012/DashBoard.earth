@@ -10,7 +10,13 @@ import SelectLanguageModal from 'components/SelectLanguageModal';
 import Typography from 'constants/Typography';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { useRecoilValue, useSetRecoilState } from 'recoil';
-import { LanguageData, TrackTypeData, ObjectTypeData, LocationTypeData } from 'services/state';
+import {
+  LanguageData,
+  TrackTypeData,
+  ObjectTypeData,
+  LocationTypeData,
+  BranchParamsList,
+} from 'services/state';
 import NetInfo from '@react-native-community/netinfo';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useLazyQuery, useQuery } from '@apollo/client';
@@ -36,6 +42,7 @@ const OnboardingWelcome: React.FC<Props> = ({ navigation }) => {
   const language = useRecoilValue(LanguageData);
   const { Segment } = useSegment();
   const [loading, setLoading] = useState(true);
+  const ParamsList = useRecoilValue(BranchParamsList);
 
   const [userLanguage, { data, loading: langugaeLoading }] = useLazyQuery(GET_LANGUAGE_VARIABLES, {
     fetchPolicy: 'network-only',
@@ -126,7 +133,11 @@ const OnboardingWelcome: React.FC<Props> = ({ navigation }) => {
   const handlePress = () => {
     analytics.track('onboarding - start');
     Segment.track('onboarding - start');
-    navigation.navigate('Onboarding1');
+    if (ParamsList?.trackId || ParamsList?.actionId) {
+      navigation.navigate('SignUp');
+    } else {
+      navigation.navigate('Onboarding1');
+    }
   };
 
   return (

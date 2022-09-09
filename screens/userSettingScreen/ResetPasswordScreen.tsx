@@ -47,9 +47,11 @@ const ResetPasswordScreen: React.FC<Props> = ({ navigation, route }) => {
         onPressSetting={handleSettingNavigation}
         containerStyle={{ marginTop: 48 }}
       />
-      <Text style={styles.resetPasswordTitle}>{`${LanguageTranslation('HEY', language[0])} ${
-        data?.getCurrentUser?.displayName
-      }`}</Text>
+      <Text style={styles.resetPasswordTitle}>
+        {data?.getCurrentUser?.displayName
+          ? `${LanguageTranslation('HEY', language[0])} ${data?.getCurrentUser?.displayName}`
+          : null}
+      </Text>
       <ImageBackground
         style={styles.resetPasswordBackImg}
         source={require('../../assets/images/YouBackground.png')}

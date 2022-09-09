@@ -85,8 +85,15 @@ export const styles = StyleSheet.create({
   },
   detailHeader: {
     color: Colors.primaryGround900,
-    alignSelf: 'center',
-    paddingTop: 52,
+    marginHorizontal: 26,
+    marginTop: 52,
+    alignSelf: 'flex-start',
+  },
+  detailHeaderTitle: {
+    ...Typography.HeadingMedium,
+    textAlign: 'center',
+    marginTop: 13,
+    marginHorizontal: 26,
   },
   detailModalContant: {
     flexGrow: 1,
@@ -102,6 +109,7 @@ export const styles = StyleSheet.create({
     color: Colors.mainlyGreen,
     paddingVertical: 16,
     textAlign: 'center',
+    marginHorizontal: 26,
   },
   detailImage: {
     height: 170,
@@ -109,6 +117,26 @@ export const styles = StyleSheet.create({
     borderRadius: 16,
     marginTop: 20,
     marginBottom: 40,
+  },
+  // Program Detail Modal
+  modalContainer: {
+    marginHorizontal: 26,
+    backgroundColor: Colors.warmNeutralGround,
+    borderTopLeftRadius: 15,
+    borderBottomRightRadius: 15,
+  },
+  modalTitle: {
+    paddingLeft: 26,
+    paddingRight: 6,
+    paddingTop: 26,
+    ...Typography.Bodyregular,
+    color: Colors.black,
+  },
+  modalBtn: {
+    marginHorizontal: 13,
+    backgroundColor: Colors.lightGreen,
+    marginTop: 15,
+    marginBottom: 30,
   },
 });
 

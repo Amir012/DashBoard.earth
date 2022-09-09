@@ -176,7 +176,14 @@ export const HandlePressStep = (
   const navigateToImpact = completeStepData?.find(
     (step) => step?.itemType?.slug === 'impact-input-numeric'
   );
-  if (step?.itemType?.slug === 'more-info') {
+  if (step?.itemType?.slug === 'pledge') {
+    navigation.navigate('PledgeScreen',{
+      stepData: step,
+      data,
+      userActionId,
+      trackId: trackId,
+    });
+  } else if (step?.itemType?.slug === 'more-info') {
     navigation.navigate('MoreInfoActionDetail', {
       stepData: step,
       id: SelectedUserActionItem?.id,
@@ -227,6 +234,7 @@ export const HandlePressStep = (
         stepData: step,
         id: SelectedUserActionItem?.id,
         actionId: id,
+        userActionId,
         urlLink: url,
         title: data?.action?.localeStrings?.title,
         userActionList,
@@ -253,11 +261,12 @@ export const HandlePressStep = (
         !questionsLoading &&
         questionsData?.action?.forms?.nodes[0]?.questions?.nodes?.length > 0
       ) {
-        navigation.navigate('FormActionScreen', {
+        navigation.navigate('FormActionYardTree', {
           title: data?.action?.localeStrings?.title,
           description: data?.action?.localeStrings?.description,
           Image: data?.action?.photo?.url,
           completors,
+          stepData: step,
           userActionId,
           userActionItemId: SelectedUserActionItem?.id,
           formId: questionsData?.action?.forms?.nodes[0]?.id,

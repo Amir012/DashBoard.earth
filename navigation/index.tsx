@@ -21,8 +21,6 @@ import DetailPhotoUpload from 'screens/ActionScreen/components/DetailPhotoUpload
 import RegisterYourTree from 'screens/ActionScreen/components/RegisterYourTree';
 
 import { OnboardingFirstScreen, OnboardingWin } from 'screens/OnboardingScreens';
-
-import { TreesTab } from 'screens/MyDashboardScreen/tabs/TreesTab';
 import * as Linking from 'expo-linking';
 import * as Segment from 'expo-analytics-segment';
 
@@ -30,7 +28,6 @@ import Colors from 'constants/Colors';
 import BottomTabNavigator from './tabs';
 import LinkingConfiguration from './LinkingConfiguration';
 import { MainNavigation } from './MainNavigator';
-import { UpdateUserProfile } from '../screens/UpdateUserProfile';
 import ProgramScreen from 'screens/Program/ProgramScreen';
 import ProgramDetailsScreen from 'screens/Program/components/ProgramDetailsScreen';
 import ProgramCongrats from 'screens/Program/ProgramCongrats';
@@ -42,7 +39,6 @@ import FormDownload from 'screens/Profile/FormDownload';
 import LeaderActionScreen from 'screens/ProgramLeader/LeaderActionScreen';
 import GardenRegisterScreen from 'screens/ActionScreen/YardTreeFlow/GardenRegisterScreen';
 import CommitCareScreen from 'screens/ActionScreen/YardTreeFlow/CommitCareScreen';
-import YardCongratsScreen from 'screens/ActionScreen/YardTreeFlow/YardCongratsScreen';
 import ChooseMultiTrees from 'screens/ActionScreen/YardTreeFlow/ChooseMultiTreeScreen';
 import GreatPicksScreen from 'screens/ActionScreen/YardTreeFlow/GreatPicksScreen';
 import RegisterSuccessScreen from 'screens/ActionScreen/components/SuccessScreen';
@@ -61,6 +57,8 @@ import DeleteConfirmationScreen from 'screens/Profile/AccountDeletion/Confirmati
 import DefaultCongratsScreen from 'screens/defaultScreen/defaultCongratsScreen';
 import NetworkErrorScreen from 'screens/defaultScreen/NetworkErrorScreen';
 import CompostLogScreen from 'screens/ImpactScreens/CompostLogScreen';
+import PledgeScreen from 'screens/PledgeScreen/PledgeScreen';
+import PledgeSuccessScreen from 'screens/PledgeScreen/PledgeSuccessScreen';
 
 const Stack = createStackNavigator();
 const androidWriteKey = 'EakT1zQn6Oz2PfaWa04q6ag2qhIy0sAx';
@@ -137,13 +135,6 @@ const RootNavigator = () => {
       <Stack.Screen
         name="FormActionScreen"
         component={FormActionScreen}
-        options={{
-          headerShown: false,
-        }}
-      />
-      <Stack.Screen
-        name="UpdateUserProfile"
-        component={UpdateUserProfile}
         options={{
           headerShown: false,
         }}
@@ -233,14 +224,6 @@ const RootNavigator = () => {
       <Stack.Screen
         name="ForgotPassword"
         component={ForgotPasswordScreen}
-        options={{
-          headerShown: false,
-        }}
-      />
-
-      <Stack.Screen
-        name="TreesTab"
-        component={TreesTab}
         options={{
           headerShown: false,
         }}
@@ -370,6 +353,22 @@ const RootNavigator = () => {
         }}
       />
       <Stack.Screen
+        name="PledgeScreen"
+        component={PledgeScreen}
+        options={{
+          headerShown: false,
+          gestureEnabled: false,
+        }}
+      />
+      <Stack.Screen
+        name="PledgeSuccessScreen"
+        component={PledgeSuccessScreen}
+        options={{
+          headerShown: false,
+          gestureEnabled: false,
+        }}
+      />
+      <Stack.Screen
         name="ProgramDetailScreen"
         component={ProgramDetailsScreen}
         options={{
@@ -395,13 +394,6 @@ const RootNavigator = () => {
       <Stack.Screen
         name="CommitCareScreen"
         component={CommitCareScreen}
-        options={{
-          headerShown: false,
-        }}
-      />
-      <Stack.Screen
-        name="YardCongratsScreen"
-        component={YardCongratsScreen}
         options={{
           headerShown: false,
         }}
