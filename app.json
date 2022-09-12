@@ -3,6 +3,7 @@
     "name": "Dashboard.Earth",
     "slug": "Dashboard-Earth",
     "version": "3.0.9",
+    "owner": "dashboard",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "dashboard-earth",
@@ -107,3 +108,15 @@
     }
   }
 }
+
+/*
+
+1: api Kayes
+
+
+
+
+
+
+
+*/
