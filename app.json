@@ -36,9 +36,12 @@
     },
     "updates": {
       "enabled": true,
-      "fallbackToCacheTimeout": 0
+      "fallbackToCacheTimeout": 0,
+      "url": "https://u.expo.dev/1ee0b452-ba8c-42dc-8fba-95c780dca758"
     },
-    "assetBundlePatterns": ["**/*"],
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.dbe.dashboardearth",
@@ -55,7 +58,9 @@
           "apiKey": "key_live_ad7AnrH3Y90rNGVaviWH2nnbyqgLNvZH"
         }
       },
-      "associatedDomains": ["applinks:dashboardearth.app.link"]
+      "associatedDomains": [
+        "applinks:dashboardearth.app.link"
+      ]
     },
     "web": {
       "favicon": "./assets/images/favicon.png"
@@ -96,7 +101,10 @@
           "data": {
             "host": "dashboardearth.app.link"
           },
-          "category": ["BROWSABLE", "DEFAULT"]
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
         }
       ],
       "config": {
@@ -107,6 +115,9 @@
           "apiKey": "key_live_ad7AnrH3Y90rNGVaviWH2nnbyqgLNvZH"
         }
       }
+    },
+    "runtimeVersion": {
+      "policy": "sdkVersion"
     }
   }
 }
