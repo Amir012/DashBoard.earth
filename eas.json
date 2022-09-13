@@ -2,22 +2,13 @@
   "submit": {
     "production": {
       "ios": {
-        "ascAppId": "key_live_ad7AnrH3Y90rNGVaviWH2nnbyqgLNvZH",
-        "companyName": "dashboard",
         "appName": "Dashboard.Earth",
         "bundleIdentifier": "com.dbe.dashboardearth"
-      },
-      "android": {
-        "serviceAccountKeyPath": "key_live_ad7AnrH3Y90rNGVaviWH2nnbyqgLNvZH"
       }
     }
   },
   "build": {
     "preview": {
-      "channel": "staging",
-      "env": {
-        "APP_ENV": "staging"
-      },
       "android": {
         "buildType": "apk"
       }
@@ -30,26 +21,9 @@
     "preview3": {
       "developmentClient": true
     },
-    "simulator": {
-      "extends": "production",
-      "developmentClient": "true",
-      "distribution": "internal"
-    },
-    "development": {
-      "distribution": "internal",
-      "developmentClient": true,
-      "ios": {
-        "simulator": true
-      }
-    },
-    "production": {
-      "channel": "production",
-      "env": {
-        "APP_ENV": "production"
-      },
-      "credentialsSource": "local"
-    }
+    "production": {}
   },
+
   "cli": {
     "version": ">= 0.53.0"
   }
