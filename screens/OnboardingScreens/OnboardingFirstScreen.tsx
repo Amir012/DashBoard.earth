@@ -1,13 +1,11 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { ScrollView, View, Image } from 'react-native';
+import { ScrollView, View, ImageBackground } from 'react-native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RootStackParamList } from 'navigation/types';
 import Header from 'components/Header';
 import HeaderLanguage from 'components/HeaderLanguage';
 import TitleText from 'components/TitleText';
-import RegularText from 'components/RegularText';
 import Button from 'components/Button';
-import { images } from 'assets/images';
 import { analytics } from 'services/analytics';
 import { useSegment } from 'hooks/useSegment';
 import { sharedStyles } from './shared';
@@ -16,6 +14,7 @@ import Typography from 'constants/Typography';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { useRecoilValue } from 'recoil';
 import { LanguageData } from 'services/state';
+import { styles } from './styles';
 
 interface Props {
   navigation: StackNavigationProp<RootStackParamList, 'Onboarding1'>;
@@ -51,39 +50,39 @@ const OnboardingFirstScreen: React.FC<Props> = ({ navigation }) => {
   };
 
   return (
-    <View style={[sharedStyles.onboaringFirstContainer, { paddingTop: 33 }]}>
-      <ScrollView showsVerticalScrollIndicator={false}>
-        <View style={{ marginHorizontal: 10, marginTop: 19 }}>
-          <HeaderLanguage
-            right
-            title={'DASHBOARD.EARTH'}
-            onPressBack={handlePressBack}
-            onPressLangugae={handleLanguage}
+    <View style={styles.LaFirstScreenMain}>
+      <ImageBackground
+        style={styles.LaFirstScreenBackImg}
+        source={require('../../assets/images/getStartedBackground.png')}
+      >
+        <ScrollView>
+          <View style={{ marginHorizontal: 26, marginTop: 52 }}>
+            <HeaderLanguage
+              right
+              title={'DASHBOARD.EARTH'}
+              onPressBack={handlePressBack}
+              onPressLangugae={handleLanguage}
+            />
+            <SelectLanguageModal
+              Visibility={languageSelection}
+              Navigation={navigation}
+              onSubmit={() => {}}
+              onPressBack={() => {
+                setLanguageSelection(false);
+              }}
+            />
+          </View>
+          <Header
+            title='DASHBOARD.EARTH'
+            titleStyle={styles.LaFirstScreenHeader}
           />
-          <SelectLanguageModal
-            Visibility={languageSelection}
-            Navigation={navigation}
-            onSubmit={() => {}}
-            onPressBack={() => {
-              setLanguageSelection(false);
-            }}
-          />
-        </View>
-        <Header title="DASHBOARD.EARTH" titleStyle={sharedStyles.onboaringFirstTitle} />
-        <Image
-          style={sharedStyles.imgViewOne}
-          resizeMode="stretch"
-          source={images.rainwatercapture}
-        />
-        <View style={sharedStyles.content}>
-          <TitleText
-            style={[sharedStyles.onboardingFirstDes, sharedStyles.textMarginOnboardingStated]}
-          >
-            {LanguageTranslation('ONBOARDING_SCREEN_TWO', language)}
+          <TitleText style={styles.LaFirstScreenTitle}>
+            {/* {LanguageTranslation('ONBOARDING_SCREEN_TWO', language)} */}
+            {'Together, we can crowdsource climate action. '}
           </TitleText>
-          <View style={sharedStyles.onboardingFirstBottomContent}>
+          <View style={styles.LaFirstScreenButtonView}>
             <Button
-              type="primary"
+              type='primary'
               label={LanguageTranslation('SIGN_UP', language)}
               style={sharedStyles.btn}
               labelStyle={[sharedStyles.btnLabel, Typography.ButtonCopy]}
@@ -96,10 +95,9 @@ const OnboardingFirstScreen: React.FC<Props> = ({ navigation }) => {
               onPress={handleSignIn}
             />
           </View>
-        </View>
-      </ScrollView>
+        </ScrollView>
+      </ImageBackground>
     </View>
   );
 };
-
 export default OnboardingFirstScreen;

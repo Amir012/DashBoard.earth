@@ -1,0 +1,56 @@
+import Colors from 'constants/Colors';
+import React from 'react';
+import { View, Text, TouchableOpacity, ImageBackground } from 'react-native';
+import { styles } from './styles';
+import { FontAwesome } from '@expo/vector-icons';
+import { LanguageTranslation } from 'utils/LanguageData';
+import { useRecoilValue } from 'recoil';
+import { LanguageData } from 'services/state';
+import Button from 'components/Button';
+
+const LAThankYouScreen = ({ navigation }) => {
+  const language = useRecoilValue(LanguageData);
+
+  const handleGoBack = () => {
+    navigation.goBack();
+  };
+  const handleNext = () => {
+    navigation.navigate('WebView');
+  };
+  return (
+    <View style={styles.LaThankyouMain}>
+      <ImageBackground
+        style={styles.LaThankyouImg}
+        source={require('../../assets/images/OnboardingThankyouBackground.png')}
+      >
+        <TouchableOpacity
+          style={styles.LaThankyouBackBtn}
+          onPress={handleGoBack}
+        >
+          <FontAwesome
+            name='angle-left'
+            size={32}
+            color={Colors.warmNeutralGround}
+          />
+        </TouchableOpacity>
+        <Text style={styles.LaThankyouTitle}>
+          {LanguageTranslation('NON_RESIDENT_COMPLETION_TITLE', language)}
+        </Text>
+        <Text style={styles.LaThankyouDes}>
+          {LanguageTranslation('NON_RESIDENT_COMPLETION_SUB_TITLE', language)}
+        </Text>
+        <Text style={styles.LaThankyouDetail}>
+          {LanguageTranslation('NON_RESIDENT_COMPLETION_TEXT', language)}
+        </Text>
+        <Button
+          onPress={handleNext}
+          style={styles.LaThankyouBtn}
+          labelStyle={styles.LaThankyouBtnText}
+          type='primary'
+          label={LanguageTranslation('TAKE_SURVEY', language)}
+        />
+      </ImageBackground>
+    </View>
+  );
+};
+export default LAThankYouScreen;

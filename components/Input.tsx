@@ -1,5 +1,12 @@
 import React from 'react';
-import { View, StyleSheet, StyleProp, ViewStyle, TextInputProps, TextStyle } from 'react-native';
+import {
+  View,
+  StyleSheet,
+  StyleProp,
+  ViewStyle,
+  TextInputProps,
+  TextStyle,
+} from 'react-native';
 import Colors from 'constants/Colors';
 import RegularText from './RegularText';
 import Typography from 'constants/Typography';
@@ -14,11 +21,24 @@ interface Props extends TextInputProps {
   label: any;
   colorProp: any;
   errorStyle: any;
+  errorContainer: any;
 }
 
 const Input: React.FC<Props> = React.forwardRef<TextInput, Props>(
   (
-    { underline, errorStyle, style, inputStyle, error, source, right, label, colorProp, ...rest },
+    {
+      underline,
+      errorContainer,
+      errorStyle,
+      style,
+      inputStyle,
+      error,
+      source,
+      right,
+      label,
+      colorProp,
+      ...rest
+    },
     ref
   ) => {
     const styles = StyleSheet.create({
@@ -52,14 +72,14 @@ const Input: React.FC<Props> = React.forwardRef<TextInput, Props>(
         <TextInput
           ref={ref}
           right={right}
-          mode="outlined"
-          autoCapitalize="none"
+          mode='outlined'
+          autoCapitalize='none'
           label={label}
           outlineColor={Colors.iconGray}
           activeOutlineColor={Colors.boldBlue}
-          underlineColor="transparent"
-          activeUnderlineColor="transparent"
-          underlineColorAndroid="transparent"
+          underlineColor='transparent'
+          activeUnderlineColor='transparent'
+          underlineColorAndroid='transparent'
           placeholderTextColor={Colors.primaryGround900}
           style={[
             styles.input,
@@ -78,9 +98,13 @@ const Input: React.FC<Props> = React.forwardRef<TextInput, Props>(
           {...rest}
         />
         {error && (
-          <RegularText style={[styles.error, Typography.Bodyregular, errorStyle]}>
-            {error || 'undefined'}
-          </RegularText>
+          <View style={errorContainer}>
+            <RegularText
+              style={[styles.error, Typography.Bodyregular, errorStyle]}
+            >
+              {error || 'undefined'}
+            </RegularText>
+          </View>
         )}
       </View>
     );
