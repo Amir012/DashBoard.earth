@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ScrollView, View, Text, Image, StyleSheet, TouchableOpacity } from 'react-native';
+import { ScrollView, View, Text, Image, StyleSheet, TouchableOpacity, KeyboardAvoidingView, Platform, FlatList } from 'react-native';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import { TextInput } from 'react-native-paper';
 import { Center, Container } from 'native-base';
@@ -197,7 +197,10 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
   }, [stepData]);
   return (
     <Screen style={styles.mainContainer}>
-      <ScrollView contentContainerStyle={styles.container}>
+      <KeyboardAvoidingView
+          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        >
+      <ScrollView keyboardShouldPersistTaps="always" contentContainerStyle={styles.container}>
         <TouchableOpacity onPress={backNavigation} style={styles.backButton}>
           <Image source={images.backIcon} style={{ tintColor: Colors.mainlyGreen }} />
         </TouchableOpacity>
@@ -266,10 +269,15 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
               : null}
             <Modal isVisible={visible} onDismiss={() => setVisible(false)}>
               <View style={styles.modal}>
-                <Center style={{alignItems:'flex-start'}}>
+                <Center style={{flex:1}}>
                   {!loading && specificSpecies ? (
-                    specificSpecies?.map((item) => (
-                      <>
+                    <FlatList
+                      data={specificSpecies}
+                      style={{width:'100%'}}
+                      keyExtractor={(item: { id: string }) => item.id}
+                      showsVerticalScrollIndicator={false}
+                      renderItem={({ item }: any) => (
+                        <>
                         <TouchableOpacity
                           style={styles.buttonSelection}
                           onPress={selectSpecies(item)}
@@ -278,7 +286,9 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
                         </TouchableOpacity>
                         <View style={{ borderColor: '#212121', borderWidth: 0.5, width:'100%' }} />
                       </>
-                    ))
+                      )}
+                    />
+
                   ) : (
                     <ActivityIndicator color={Colors.warmNaturalType} />
                   )}
@@ -294,11 +304,12 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
                 onPress={() => updateImage()}
               />
             )}
-          </>
+            </>
         ) : (
           <ActivityIndicator style={{ marginTop: 100 }} color={Colors.boldGreenGround} />
         )}
       </ScrollView>
+      </KeyboardAvoidingView>
     </Screen>
   );
 };
