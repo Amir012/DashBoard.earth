@@ -154,8 +154,7 @@ const ProgramDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
   }, []);
 
   const handleBack = () => {
-    () => navigation.navigate('Root');
-    SetBranchDeepLink(true);
+    navigation.pop();
   };
   return (
     <View style={styles.detailContainer}>
