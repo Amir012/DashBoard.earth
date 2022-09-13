@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { View, Text } from 'react-native';
 import { styles } from './styles';
 import Trajectory from 'assets/svg/trajectory.svg';
-// import Swiper from 'react-native-swiper';
+import Swiper from 'react-native-swiper';
 import Colors from 'constants/Colors';
 import { DisplayNameProfile } from 'utils/DisplayNameProfile';
 import { LanguageTranslation } from 'utils/LanguageData';
@@ -53,7 +53,7 @@ const SocialCard = ({ data }) => {
               {'Check this space to see the latest actions your neighbors are taking on your path.'}
             </Text>
           </View>
-          {/* <Swiper activeDotColor={Colors.newGroundGreen} height="100%" autoplay={true}>
+          <Swiper activeDotColor={Colors.newGroundGreen} height="100%" autoplay={true}>
             {socialData
               ? socialData?.map((item: any, index: any) => {
                   return (
@@ -103,7 +103,7 @@ const SocialCard = ({ data }) => {
                   );
                 })
               : null}
-          </Swiper> */}
+          </Swiper>
         </>
       ) : null}
     </>
