@@ -101,7 +101,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     Saved = route?.params?.Saved;
   }
 
-  const { deepLinkData } = route?.params;
+  const { deepLinkData, ownerId } = route?.params;
   const setNewUserAction = useSetRecoilState(newUserActionState);
   const SetuserActionState = useSetRecoilState(userActionState);
   const [programDetailModal, setProgramDetailModal] = React.useState(false);
@@ -558,6 +558,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
       userActionList,
       data,
       id,
+      ownerId,
       impactData,
       trackId,
       photoUploadParam,

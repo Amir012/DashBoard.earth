@@ -68,7 +68,8 @@ export const styles = StyleSheet.create({
     height: 600,
   },
   buttonSelection: {
-    marginLeft: 13,
+    width:'100%',
+    paddingLeft: 13,
     justifyContent: 'center',
     height: 45,
   },

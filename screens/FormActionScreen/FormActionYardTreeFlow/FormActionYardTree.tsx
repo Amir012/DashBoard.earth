@@ -633,7 +633,7 @@ const FormActionYardTree: React.FC<Props> = ({ route, navigation }) => {
                             onPress={() =>
                               handleMultipleItems(
                                 question?.id,
-                                question?.template.values?.nodes,
+                                question?.template?.values?.nodes,
                                 questionOrder,
                                 i
                               )
@@ -647,7 +647,7 @@ const FormActionYardTree: React.FC<Props> = ({ route, navigation }) => {
                                 onTouchStart={() =>
                                   handleMultipleItems(
                                     question?.id,
-                                    question?.template.values?.nodes,
+                                    question?.template?.values?.nodes,
                                     question?.localeStrings?.label,
                                     questionOrder,
                                     i

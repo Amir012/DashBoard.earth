@@ -160,6 +160,7 @@ export const HandlePressStep = (
   userActionList,
   data,
   id,
+  ownerId,
   impactData,
   trackId,
   photoUploadParam,
@@ -216,6 +217,7 @@ export const HandlePressStep = (
     navigation.navigate('CompostLogScreen', {
       stepData: navigateToImpact,
       data,
+      ownerId,
       userActionId,
       impact: impactData,
       navigateToYou: true,

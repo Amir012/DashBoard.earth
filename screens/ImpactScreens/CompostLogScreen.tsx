@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ScrollView, TouchableOpacity, View, Text } from 'react-native';
-import { Content } from 'native-base';
+import { Center, Content } from 'native-base';
 import { styles } from './styles';
 import BackBold from 'assets/svg/BackBold.svg';
 import { default as ProgressImage } from 'react-native-image-progress';
@@ -43,7 +43,7 @@ const CompostLogScreen: React.FC<Props> = ({ navigation, route }) => {
   const [visible, setVisible] = useState(false);
   const language = useRecoilState(LanguageData);
   const [loading, setLoading] = useState(false);
-  const { userActionId, stepData, data, impact, navigateToYou } = route?.params;
+  const { userActionId, stepData, data, impact, navigateToYou, ownerId } = route?.params;
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const trackTypeData = useRecoilValue(TrackTypeData);
   const trackId = useRecoilValue(TrackId);
@@ -59,18 +59,18 @@ const CompostLogScreen: React.FC<Props> = ({ navigation, route }) => {
   );
   const [UpdateUserAction] = useMutation(UPDATE_USER_ACTION_OBJECT, {});
   const [compostAmount, setCompostAmount] = useState(null);
-  const { data: TreesData, loading: TreesLoading } = useQuery(GET_PROGRAM_OBJECT_CARE_ACTIONS, {
-    variables: { trackId, userId: loggedInUserId, typeId: trackTypeData?.id },
+  const { data: TreesData, loading: TreesLoading, error:TreeError } = useQuery(GET_PROGRAM_OBJECT_CARE_ACTIONS, {
+    variables: { trackId, userId: loggedInUserId, typeId: trackTypeData?.id, ownerId },
     fetchPolicy: 'network-only',
   });
 
   React.useEffect(() => {
-    if (TreesData?.tracks.nodes[0]?.objects?.nodes?.length > 0 && objectTypeData?.length > 0) {
+    if (TreesData?.track.objects?.nodes?.length > 0 && objectTypeData?.length > 0) {
       let ObjectData: any = [];
       const objectType = ObjectType ?? 'Tree';
       if (ObjectType !== undefined) {
         objectTypeData?.map((item) => {
-          const result = TreesData?.tracks?.nodes[0]?.objects?.nodes.filter(
+          const result = TreesData?.track.objects?.nodes.filter(
             (val) => val?.type?.name === item?.name && objectType === val?.type?.name
           );
           if (result.length > 0) {
@@ -216,20 +216,20 @@ const CompostLogScreen: React.FC<Props> = ({ navigation, route }) => {
             onDismiss={() => setVisible(false)}
           >
             <View style={styles.modal}>
-              <Content keyboardShouldPersistTaps="handled">
+              <Center>
                 {ObjectsData ? (
                   ObjectsData[0]?.nodes.map((item) => (
                     <>
                       <TouchableOpacity style={styles.buttonSelection} onPress={selectObject(item)}>
                         <Text style={styles.children}>{item?.name}</Text>
                       </TouchableOpacity>
-                      <View style={{ borderColor: '#212121', borderWidth: 0.5 }} />
+                      <View style={{ width:'100%', borderColor: '#212121', borderWidth: 0.5 }} />
                     </>
                   ))
                 ) : (
                   <ActivityIndicator color={Colors.warmNaturalType} />
                 )}
-              </Content>
+              </Center>
             </View>
           </Modal>
           <TouchableOpacity style={styles.compostMoreInfoBtn} onPress={handleNavigation}>

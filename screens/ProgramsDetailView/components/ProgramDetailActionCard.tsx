@@ -32,6 +32,7 @@ const ProgramDetailActionCard = ({
         trackTitle: item?.name,
         id: item?.id,
         trackId,
+        ownerId,
         dataTags,
         actionTitle,
       };
@@ -41,6 +42,7 @@ const ProgramDetailActionCard = ({
         objectArrayList: distinctArray,
         trackTitle: item?.name,
         id: item?.id,
+        ownerId,
         trackId,
         dataTags,
         actionTitle,
@@ -50,6 +52,7 @@ const ProgramDetailActionCard = ({
         trackTitle: trackDetail?.name,
         id: item?.action ? item?.action?.id : item?.id,
         trackId,
+        ownerId,
         dataTags,
         actionTitle,
       });
