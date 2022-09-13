@@ -55,7 +55,7 @@ const OnboardingFirstScreen: React.FC<Props> = ({ navigation }) => {
         style={styles.LaFirstScreenBackImg}
         source={require('../../assets/images/getStartedBackground.png')}
       >
-        <ScrollView>
+        <ScrollView bounces={false}>
           <View style={{ marginHorizontal: 26, marginTop: 52 }}>
             <HeaderLanguage
               right

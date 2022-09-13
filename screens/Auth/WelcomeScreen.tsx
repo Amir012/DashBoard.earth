@@ -173,6 +173,7 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
         style={styles.LaAddressMain}
       >
         <ScrollView
+          bounces={false}
           style={styles.LaAddressScroll}
           keyboardShouldPersistTaps='handled'
         >
