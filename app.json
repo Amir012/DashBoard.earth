@@ -3,6 +3,7 @@
     "name": "Dashboard.Earth",
     "slug": "Dashboard-Earth",
     "version": "3.0.9",
+    "owner": "dashboard",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "dashboard-earth",
@@ -37,9 +38,7 @@
       "enabled": true,
       "fallbackToCacheTimeout": 0
     },
-    "assetBundlePatterns": [
-      "**/*"
-    ],
+    "assetBundlePatterns": ["**/*"],
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.dbe.dashboardearth",
@@ -56,9 +55,7 @@
           "apiKey": "key_live_ad7AnrH3Y90rNGVaviWH2nnbyqgLNvZH"
         }
       },
-      "associatedDomains": [
-        "applinks:dashboardearth.app.link"
-      ]
+      "associatedDomains": ["applinks:dashboardearth.app.link"]
     },
     "web": {
       "favicon": "./assets/images/favicon.png"
@@ -99,10 +96,7 @@
           "data": {
             "host": "dashboardearth.app.link"
           },
-          "category": [
-            "BROWSABLE",
-            "DEFAULT"
-          ]
+          "category": ["BROWSABLE", "DEFAULT"]
         }
       ],
       "config": {
