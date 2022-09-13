@@ -322,7 +322,7 @@ const FormActionYardTree: React.FC<Props> = ({ route, navigation }) => {
         ) {
           setTermsAndCondition({ ...item?.question, pageTitle: item?.pageTitle });
         }
-        if (item?.question?.questionType?.slug === 'multiple-choice') {
+        if (item?.question?.questionType?.slug === 'multiple-choice' && item?.question?.template?.values?.nodes?.length > 0) {
           count++;
           multiplAndBoxArray.push({ ...item, pageTitle: item?.pageTitle });
         }
