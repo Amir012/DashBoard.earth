@@ -1,4 +1,5 @@
 import Colors from 'constants/Colors';
+import Typography from 'constants/Typography';
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
@@ -64,110 +65,121 @@ export const styles = StyleSheet.create({
   },
 
   // SignUp screen
-  signupScreen: {
+  LaSignupMain: {
     flex: 1,
+    backgroundColor: Colors.warmNeutralGround,
   },
-  signupScrollContainer: {
+  LaSignupScroll: {
     flexGrow: 1,
-    paddingTop: 23,
+    backgroundColor: Colors.warmNeutralGround,
   },
-  signupInputText: {
-    color: Colors.lowContrastGround800,
-  },
-  signupButton: {
-    marginTop: 119,
-    backgroundColor: Colors.activeButtonColor,
-    marginBottom: 52,
-  },
-  signupTermsText: {
-    textAlign: 'center',
-    color: Colors.primaryGround900,
-    marginHorizontal: 15,
+  LaSignupBackButton: {
     marginTop: 52,
+    marginHorizontal: 26,
+    alignSelf: 'flex-start',
   },
-  signupTermsLinkText: {
-    color: Colors.boldGreenGround,
-    textDecorationLine: 'underline',
-    marginHorizontal: 15,
-  },
-  signupHeaderTitle: {
-    color: Colors.mainlyGreen,
+  LaSignupTitle: {
+    ...Typography.Headinglarge,
+    marginHorizontal: 26,
+    marginTop: 26,
     textAlign: 'center',
-    paddingTop: 26,
-    textTransform: 'capitalize',
+    color: Colors.warmNaturalType,
   },
-  signupBackButton: {
-    paddingLeft: 41,
+  LaSignupInput: {
+    marginTop: 22,
+    marginHorizontal: 26,
+    color: Colors.primaryGround900,
   },
-  signupButtonText: {
+  LaSignupInputOne: {
+    marginHorizontal: 26,
+    color: Colors.primaryGround900,
+  },
+  LaSignupTermText: {
+    ...Typography.hyperLinkSmall,
+    marginTop: 20,
+    marginHorizontal: 26,
+    textAlign: 'center',
+    color: Colors.warmNaturalType,
+  },
+  LaSignupLinkText: {
+    ...Typography.hyperLinkSmall,
+    textDecorationLine: 'underline',
+    marginTop: 4,
+    marginHorizontal: 26,
+    textAlign: 'center',
+    color: Colors.warmNaturalType,
+  },
+  LaSignupButton: {
+    marginHorizontal: 26,
+    backgroundColor: Colors.lightGreen,
+    marginTop: 97,
+  },
+  LaSignupButtonText: {
     color: Colors.primaryGround900,
   },
 
-  // Welcome Screen
-  welcomeContainer: {
-    paddingTop: 15,
+  // WELCOME SCREEN
+  LaAddressMain: {
     flex: 1,
-    backgroundColor: Colors.warmNaturalType,
+    backgroundColor: Colors.warmNeutralGround,
   },
-  welcomeHeaderTitle: {
+  LaAddressScroll: {
+    flexGrow: 1,
+    backgroundColor: Colors.warmNeutralGround,
+  },
+  LaAddressBackButton: {
+    marginHorizontal: 26,
+    alignSelf: 'flex-start',
+  },
+  LaAddressTitle: {
+    ...Typography.Headinglarge,
+    textAlign: 'center',
+    marginTop: 26,
+    marginHorizontal: 26,
+    color: Colors.primaryGround900,
+  },
+  LaAddressDes: {
+    ...Typography.hyperLinkSmall,
+    color: Colors.primaryGround900,
+    marginHorizontal: 26,
     marginTop: 16,
-    color: Colors.mainlyGreen,
-  },
-  welcomeImgMainView: {
-    marginTop: 30,
-    height: 124,
-    width: 116,
-    borderRadius: 100,
-    backgroundColor: Colors.waterGreen,
-    alignSelf: 'center',
-  },
-  welcomeImgView: {
-    height: 116,
-    width: 116,
-    alignSelf: 'center',
-    backgroundColor: Colors.boldBlue,
-    borderRadius: 100,
-    justifyContent: 'center',
-  },
-  welcomePhotoText: {
-    color: Colors.warmNaturalType,
-    alignSelf: 'center',
-  },
-  welcomeInfoText: {
-    paddingHorizontal: 26,
     textAlign: 'center',
-    marginTop: 40,
-    marginBottom: 8,
-    color: Colors.primaryGround900,
   },
-  welcomeInfoTextOne: {
-    paddingHorizontal: 26,
-    textAlign: 'center',
-    marginTop: 72,
-    marginBottom: 8,
-    color: Colors.primaryGround900,
-  },
-  welcomeInputApt: {
-    width: '57%',
-    height: 56,
-  },
-  welcomeInputZip: {
-    height: 56,
-    width: '37%',
-  },
-  welcomeRowView: {
-    marginTop: 10,
-    marginHorizontal: 15,
+  LaAddressRowView: {
+    marginTop: 12,
+    marginHorizontal: 26,
     flexDirection: 'row',
     justifyContent: 'space-between',
   },
-  welcomecSrollView: {
-    paddingHorizontal: 28,
-    flex: 1,
+  LaAddressInputApt: {
+    ...Typography.Bodyregular,
+    width: '57%',
+    height: 56,
   },
-  welcomeButton: {
-    marginBottom: 52,
-    marginTop: 100,
-    backgroundColor: Colors.activeButtonColor,
+  LaAddressInputZip: {
+    ...Typography.Bodyregular,
+    height: 56,
+    width: '37%',
+  },
+  LaAddressSubTitle: {
+    ...Typography.Bodyregular,
+    marginHorizontal: 26,
+    marginTop: 40,
+    textAlign: 'center',
+    textDecorationLine: 'underline',
+  },
+  LaAddressImg: {
+    width: 308,
+    position: 'absolute',
+    height: 380,
+    alignSelf: 'flex-end',
+    bottom: 0,
+  },
+  LaAddressBtn: {
+    marginHorizontal: 26,
+    backgroundColor: Colors.lightGreen,
+    position: 'absolute',
+    bottom: 52,
+    width: '88%',
   },
 });

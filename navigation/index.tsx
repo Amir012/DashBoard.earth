@@ -1,6 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { AppState, ColorSchemeName } from 'react-native';
-import { NavigationContainer, DefaultTheme, DarkTheme } from '@react-navigation/native';
+import {
+  NavigationContainer,
+  DefaultTheme,
+  DarkTheme,
+} from '@react-navigation/native';
 import {
   CardStyleInterpolators,
   createStackNavigator,
@@ -20,7 +24,10 @@ import MoreInfoActionDetail from 'screens/ActionScreen/components/MoreInfoAction
 import DetailPhotoUpload from 'screens/ActionScreen/components/DetailPhotoUpload';
 import RegisterYourTree from 'screens/ActionScreen/components/RegisterYourTree';
 
-import { OnboardingFirstScreen, OnboardingWin } from 'screens/OnboardingScreens';
+import {
+  OnboardingFirstScreen,
+  OnboardingWin,
+} from 'screens/OnboardingScreens';
 import * as Linking from 'expo-linking';
 import * as Segment from 'expo-analytics-segment';
 
@@ -59,6 +66,8 @@ import NetworkErrorScreen from 'screens/defaultScreen/NetworkErrorScreen';
 import CompostLogScreen from 'screens/ImpactScreens/CompostLogScreen';
 import PledgeScreen from 'screens/PledgeScreen/PledgeScreen';
 import PledgeSuccessScreen from 'screens/PledgeScreen/PledgeSuccessScreen';
+import OnboardingCityScreen from 'screens/OnboardingScreens/OnboardingCityScreen';
+import LAThankYouScreen from 'screens/OnboardingScreens/LAThankyouScreen';
 
 const Stack = createStackNavigator();
 const androidWriteKey = 'EakT1zQn6Oz2PfaWa04q6ag2qhIy0sAx';
@@ -96,21 +105,21 @@ const RootNavigator = () => {
       }}
     >
       <Stack.Screen
-        name="Loading"
+        name='Loading'
         component={MainNavigation}
         options={{
           headerShown: false,
         }}
       />
       <Stack.Screen
-        name="NiceJob"
+        name='NiceJob'
         component={NiceJobCongrats}
         options={() => ({
           headerShown: false,
         })}
       />
       <Stack.Screen
-        name="YardTreeHomeScreen"
+        name='YardTreeHomeScreen'
         component={YardTreeHomeScreen}
         options={{
           headerShown: false,
@@ -118,7 +127,7 @@ const RootNavigator = () => {
         }}
       />
       <Stack.Screen
-        name="NiceJobModal"
+        name='NiceJobModal'
         component={NiceJobModal}
         options={() => ({
           headerShown: false,
@@ -126,14 +135,28 @@ const RootNavigator = () => {
         })}
       />
       <Stack.Screen
-        name="GreatJobOverlay"
+        name='GreatJobOverlay'
         component={GreatJobOverlay}
         options={{
           headerShown: false,
         }}
       />
       <Stack.Screen
-        name="FormActionScreen"
+        name='OnboardingCityScreen'
+        component={OnboardingCityScreen}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name='LAThankYouScreen'
+        component={LAThankYouScreen}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name='FormActionScreen'
         component={FormActionScreen}
         options={{
           headerShown: false,
@@ -141,14 +164,14 @@ const RootNavigator = () => {
       />
 
       <Stack.Screen
-        name="SignIn"
+        name='SignIn'
         component={SignInScreen}
         options={{
           headerShown: false,
         }}
       />
       <Stack.Screen
-        name="RegisterYourTree"
+        name='RegisterYourTree'
         component={RegisterYourTree}
         options={{
           gestureEnabled: false,
@@ -156,7 +179,7 @@ const RootNavigator = () => {
         }}
       />
       <Stack.Screen
-        name="RegisterSuccessScreen"
+        name='RegisterSuccessScreen'
         component={RegisterSuccessScreen}
         options={{
           gestureEnabled: false,
@@ -164,7 +187,7 @@ const RootNavigator = () => {
         }}
       />
       <Stack.Screen
-        name="PhotoUploadSuccessScreen"
+        name='PhotoUploadSuccessScreen'
         component={PhotoUploadSuccessScreen}
         options={{
           gestureEnabled: false,
@@ -172,42 +195,42 @@ const RootNavigator = () => {
         }}
       />
       <Stack.Screen
-        name="GardenRegisterScreen"
+        name='GardenRegisterScreen'
         component={GardenRegisterScreen}
         options={{
           headerShown: false,
         }}
       />
       <Stack.Screen
-        name="PhotoUpload"
+        name='PhotoUpload'
         component={PhotoUploadScreen}
         options={{
           headerShown: false,
         }}
       />
       <Stack.Screen
-        name="PhotoLocationUpdate"
+        name='PhotoLocationUpdate'
         component={PhotoLocationUpdate}
         options={{
           headerShown: false,
         }}
       />
       <Stack.Screen
-        name="UpdateUserLocation"
+        name='UpdateUserLocation'
         component={UpdateUserLocation}
         options={{
           headerShown: false,
         }}
       />
       <Stack.Screen
-        name="ActionLocationNeededScreen"
+        name='ActionLocationNeededScreen'
         component={ActionLocationNeededScreen}
         options={{
           headerShown: false,
         }}
       />
       <Stack.Screen
-        name="ResubmitScreen"
+        name='ResubmitScreen'
         component={ResubmitScreen}
         options={{
           headerShown: false,
@@ -215,30 +238,34 @@ const RootNavigator = () => {
       />
 
       <Stack.Screen
-        name="SendEmail"
+        name='SendEmail'
         component={SendEmailScreen}
         options={{
           headerShown: false,
         }}
       />
       <Stack.Screen
-        name="ForgotPassword"
+        name='ForgotPassword'
         component={ForgotPasswordScreen}
         options={{
           headerShown: false,
         }}
       />
       <Stack.Screen
-        name="DeleteConfirmationScreen"
+        name='DeleteConfirmationScreen'
         component={DeleteConfirmationScreen}
         options={{
           headerShown: false,
           gestureEnabled: false,
         }}
       />
-      <Stack.Screen name="FormDownload" component={FormDownload} options={{ headerShown: false }} />
       <Stack.Screen
-        name="Root"
+        name='FormDownload'
+        component={FormDownload}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name='Root'
         component={BottomTabNavigator}
         options={{
           gestureEnabled: false,
@@ -247,7 +274,7 @@ const RootNavigator = () => {
       />
 
       <Stack.Screen
-        name="Onboarding1"
+        name='Onboarding1'
         component={OnboardingFirstScreen}
         options={{
           gestureEnabled: false,
@@ -255,7 +282,7 @@ const RootNavigator = () => {
         }}
       />
       <Stack.Screen
-        name="NetworkErrorScreen"
+        name='NetworkErrorScreen'
         component={NetworkErrorScreen}
         options={{
           gestureEnabled: false,
@@ -263,14 +290,14 @@ const RootNavigator = () => {
         }}
       />
       <Stack.Screen
-        name="MoreInfoActionDetail"
+        name='MoreInfoActionDetail'
         component={MoreInfoActionDetail}
         options={{
           headerShown: false,
         }}
       />
       <Stack.Screen
-        name="DetailPhotoUpload"
+        name='DetailPhotoUpload'
         component={DetailPhotoUpload}
         options={{
           gestureEnabled: false,
@@ -278,7 +305,7 @@ const RootNavigator = () => {
         }}
       />
       <Stack.Screen
-        name="DefaultCongratsScreen"
+        name='DefaultCongratsScreen'
         component={DefaultCongratsScreen}
         options={{
           gestureEnabled: false,
@@ -286,28 +313,28 @@ const RootNavigator = () => {
         }}
       />
       <Stack.Screen
-        name="TreeActionScreen"
+        name='TreeActionScreen'
         component={ActionScreen}
         options={{
           headerShown: false,
         }}
       />
       <Stack.Screen
-        name="CompostLogScreen"
+        name='CompostLogScreen'
         component={CompostLogScreen}
         options={{
           headerShown: false,
         }}
       />
       <Stack.Screen
-        name="SignUp"
+        name='SignUp'
         component={SignUpScreen}
         options={{
           headerShown: false,
         }}
       />
       <Stack.Screen
-        name="WelcomeScreen"
+        name='WelcomeScreen'
         component={WelcomeScreen}
         options={{
           headerShown: false,
@@ -315,7 +342,7 @@ const RootNavigator = () => {
         }}
       />
       <Stack.Screen
-        name="GetStarted"
+        name='GetStarted'
         component={OnboardingWelcome}
         options={{
           headerShown: false,
@@ -323,7 +350,7 @@ const RootNavigator = () => {
         }}
       />
       <Stack.Screen
-        name="OnboardingGoal"
+        name='OnboardingGoal'
         component={OnboardingGoal}
         options={{
           headerShown: false,
@@ -331,21 +358,21 @@ const RootNavigator = () => {
         }}
       />
       <Stack.Screen
-        name="OnboardingWin"
+        name='OnboardingWin'
         component={OnboardingWin}
         options={{
           headerShown: false,
         }}
       />
       <Stack.Screen
-        name="OnboardingLetsGo"
+        name='OnboardingLetsGo'
         component={OnboardingLetsGo}
         options={{
           headerShown: false,
         }}
       />
       <Stack.Screen
-        name="ProgramSelection"
+        name='ProgramSelection'
         component={ProgramScreen}
         options={{
           headerShown: false,
@@ -353,7 +380,7 @@ const RootNavigator = () => {
         }}
       />
       <Stack.Screen
-        name="PledgeScreen"
+        name='PledgeScreen'
         component={PledgeScreen}
         options={{
           headerShown: false,
@@ -361,7 +388,7 @@ const RootNavigator = () => {
         }}
       />
       <Stack.Screen
-        name="PledgeSuccessScreen"
+        name='PledgeSuccessScreen'
         component={PledgeSuccessScreen}
         options={{
           headerShown: false,
@@ -369,14 +396,14 @@ const RootNavigator = () => {
         }}
       />
       <Stack.Screen
-        name="ProgramDetailScreen"
+        name='ProgramDetailScreen'
         component={ProgramDetailsScreen}
         options={{
           headerShown: false,
         }}
       />
       <Stack.Screen
-        name="ProgramCongrats"
+        name='ProgramCongrats'
         component={ProgramCongrats}
         options={{
           headerShown: false,
@@ -384,7 +411,7 @@ const RootNavigator = () => {
         }}
       />
       <Stack.Screen
-        name="LeaderActionScreen"
+        name='LeaderActionScreen'
         component={LeaderActionScreen}
         options={{
           headerShown: false,
@@ -392,35 +419,35 @@ const RootNavigator = () => {
         }}
       />
       <Stack.Screen
-        name="CommitCareScreen"
+        name='CommitCareScreen'
         component={CommitCareScreen}
         options={{
           headerShown: false,
         }}
       />
       <Stack.Screen
-        name="ChooseMultiTrees"
+        name='ChooseMultiTrees'
         component={ChooseMultiTrees}
         options={{
           headerShown: false,
         }}
       />
       <Stack.Screen
-        name="GreatPicksScreen"
+        name='GreatPicksScreen'
         component={GreatPicksScreen}
         options={{
           headerShown: false,
         }}
       />
       <Stack.Screen
-        name="YardRightTree"
+        name='YardRightTree'
         component={YardRightTree}
         options={{
           headerShown: false,
         }}
       />
       <Stack.Screen
-        name="YardAvailableTrees"
+        name='YardAvailableTrees'
         component={YardAvailableTrees}
         options={{
           headerShown: false,
@@ -428,7 +455,7 @@ const RootNavigator = () => {
         }}
       />
       <Stack.Screen
-        name="AppUpdateScreen"
+        name='AppUpdateScreen'
         component={AppUpdateScreen}
         options={{
           headerShown: false,
@@ -436,7 +463,7 @@ const RootNavigator = () => {
       />
 
       <Stack.Screen
-        name="WebView"
+        name='WebView'
         component={WebViewScreen}
         options={{
           headerBackTitleVisible: false,

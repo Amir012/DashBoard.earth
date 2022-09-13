@@ -100,7 +100,12 @@ export const CURRENT_USER_DATA_AND_TREES = gql`
         totalCount
       }
     }
-    objects(condition: { typeId: "3b71372f-777a-5d81-ac75-7ab1616c30d5", ownerId: $userId }) {
+    objects(
+      condition: {
+        typeId: "3b71372f-777a-5d81-ac75-7ab1616c30d5"
+        ownerId: $userId
+      }
+    ) {
       totalCount
       nodes {
         name
@@ -113,7 +118,11 @@ export const COMPLETED_USER_ACTION = gql`
   query CompletedActionsForMyDashboard($userId: UUID!, $first: Int!) {
     user(id: $userId) {
       id
-      userActions(orderBy: UPDATED_AT_DESC, first: $first, condition: { complete: true }) {
+      userActions(
+        orderBy: UPDATED_AT_DESC
+        first: $first
+        condition: { complete: true }
+      ) {
         totalCount
         nodes {
           id
@@ -143,9 +152,17 @@ export const COMPLETED_USER_ACTION = gql`
 `;
 
 export const SAVED_USER_ACTION = gql`
-  query SavedActionsForMyDashboard($userId: UUID!, $first: Int!, $offset: Int!) {
+  query SavedActionsForMyDashboard(
+    $userId: UUID!
+    $first: Int!
+    $offset: Int!
+  ) {
     user(id: $userId) {
-      userSavedActions(first: $first, offset: $offset, orderBy: UPDATED_AT_DESC) {
+      userSavedActions(
+        first: $first
+        offset: $offset
+        orderBy: UPDATED_AT_DESC
+      ) {
         totalCount
         nodes {
           updatedAt
@@ -166,6 +183,16 @@ export const SAVED_USER_ACTION = gql`
             callToAction
           }
         }
+      }
+    }
+  }
+`;
+
+export const GET_ZIP_CODES = gql`
+  query getZipCodes {
+    zipCodes {
+      nodes {
+        zip
       }
     }
   }
