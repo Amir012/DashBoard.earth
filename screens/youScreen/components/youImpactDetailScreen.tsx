@@ -116,7 +116,7 @@ const YouImpactDetailScreen: React.FC<Props> = ({
     return discription;
   };
 
-  const getImpactType = (item, getImpactType) => {
+  const getImpactType = (item) => {
     let impactType = '';
     item?.actionImpacts?.nodes?.map(({ impact }) => {
       impact?.dataTags?.map((value) => {
@@ -245,7 +245,7 @@ const YouImpactDetailScreen: React.FC<Props> = ({
                         <View style={styles.impactHorizontalBorderOne} />
                         <View style={styles.impactRowView}>
                           <View style={styles.BoxStyle}>
-                            <TitleText style={[styles.impact1_2]}>
+                            <TitleText style={[styles.impact1_2,{fontSize:getImpactUnitValue1_2(item)?.length >= 5 ? 24 : 35}]}>
                               {getImpactUnitValue1_2(item)}
                             </TitleText>
                             <TitleText
@@ -257,7 +257,7 @@ const YouImpactDetailScreen: React.FC<Props> = ({
                           </View>
                           <View style={styles.impactVerticalBorderOne} />
                           <View style={styles.BoxStyle}>
-                            <TitleText style={[styles.impact1_3]}>
+                            <TitleText style={[styles.impact1_3,{fontSize:getImpactUnitValue1_3(item)?.length >= 5 ? 24 : 35}]}>
                               {getImpactUnitValue1_3(item)}
                             </TitleText>
                             <TitleText
@@ -301,7 +301,7 @@ const YouImpactDetailScreen: React.FC<Props> = ({
                             <View>
                               <Text style={styles.actionName}>{item?.actionTitle}</Text>
                               <View style={styles.impactRowView1_1}>
-                                <TitleText style={[styles.youImpact1_2]}>
+                                <TitleText style={[styles.youImpact1_2,{fontSize:countValue(item?.impact?.impactUnitValue * item?.totalCount)?.length >= 5 ? 24 : 35}]}>
                                   {countValue(item?.impact?.impactUnitValue * item?.totalCount)}
                                 </TitleText>
                                 <View style={styles.impactVerticalBorderOne} />

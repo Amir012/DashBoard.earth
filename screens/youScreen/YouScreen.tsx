@@ -56,8 +56,15 @@ const YouScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const getImpactSeparatelist = (Tag1_1, tagStr) => {
     let impactValue1_1: any = [];
+    let lastDashIndex = 1;
     Tag1_1?.map((value) => {
-      const tagValue = value.substr(11, 1);
+      lastDashIndex = 1;
+      for(let i = 11; i < value?.length; i ++){
+        if(value[i]==="-" && lastDashIndex === 1){
+          lastDashIndex = i;
+        }
+      }
+      const tagValue = value.substring(11, lastDashIndex);
       UserImpacts?.userTracks?.nodes?.map((item) => {
         item?.track?.trackActions?.nodes?.map((trackActions) => {
           if (trackActions?.action?.actionImpacts?.nodes?.length > 0) {
@@ -83,13 +90,20 @@ const YouScreen: React.FC<Props> = ({ navigation, route }) => {
     if (UserImpacts?.userTracks?.nodes?.length > 0) {
       let displayData: any = [];
       let actionAdded = false;
+      let lastDashIndex = 1;
       UserImpacts?.userTracks?.nodes?.map((item) => {
         item?.track?.trackActions?.nodes?.map((trackActions) => {
           if (trackActions?.action?.actionImpacts?.nodes?.length > 0) {
             actionAdded = false;
             trackActions?.action?.actionImpacts?.nodes?.map(({ impact }) =>
               impact?.dataTags?.map((tag) => {
-                const tagValue = tag.substr(11, 1);
+                lastDashIndex = 1;
+                for(let i = 11; i < tag?.length; i ++){
+                  if(tag[i]==="-" && lastDashIndex === 1){
+                    lastDashIndex = i;
+                  }
+                }
+                const tagValue = tag.substring(11, lastDashIndex);
                 if (tag === `you-impact-${tagValue}-1` && actionAdded === false) {
                   actionAdded = true;
                   displayData.push(trackActions?.action);
@@ -104,7 +118,13 @@ const YouScreen: React.FC<Props> = ({ navigation, route }) => {
         actionAdded = false;
         x?.actionImpacts?.nodes?.map(({ impact }) => {
           impact?.dataTags?.map((tag) => {
-            const tagValue = tag.substr(11, 1);
+            lastDashIndex = 1;
+            for(let i = 11; i < tag?.length; i ++){
+              if(tag[i]==="-" && lastDashIndex === 1){
+                lastDashIndex = i;
+              }
+            }
+            const tagValue = tag.substring(11, lastDashIndex);
             if (tag === `you-impact-${tagValue}-1` && actionAdded === false) {
               let tagIs = `you-impact-${tagValue}-1`;
               actionAdded = true;
