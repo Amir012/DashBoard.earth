@@ -15,7 +15,9 @@ const LAThankYouScreen = ({ navigation }) => {
     navigation.goBack();
   };
   const handleNext = () => {
-    navigation.navigate('WebView');
+    navigation.navigate('WebView', {
+      uri: 'https://docs.google.com/forms/d/e/1FAIpQLSd7F-PS6AxgudVzs3QZhTEmlSKtnXZl7KWI1q3sQSGz6hl7BA/viewform?usp=sf_link',
+    });
   };
   return (
     <View style={styles.LaThankyouMain}>
