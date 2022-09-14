@@ -5,10 +5,12 @@ import { analytics } from 'services/analytics';
 import { useSegment } from 'hooks/useSegment';
 import Constants from 'expo-constants';
 import { Share } from 'react-native';
-
 export const getMultiStepAction = (data) => {
   if (data && data?.action?.actionItems?.totalCount) {
-    if (data?.action?.actionItems?.nodes.filter((node) => !!node?.itemOrder).length) {
+    if (
+      data?.action?.actionItems?.nodes.filter((node) => !!node?.itemOrder)
+        .length
+    ) {
       return true;
     } else if (
       data?.action?.actionItems?.totalCount === 1 &&
@@ -29,7 +31,10 @@ export const IsCompletedAllRequiredSteps = (data) => {
     (step) => step?.actionItem?.isRequired && step?.complete
   ).length;
   if (data && data?.action?.actionItems?.totalCount) {
-    if (data?.action?.actionItems?.nodes.filter((node) => !!node?.itemOrder).length) {
+    if (
+      data?.action?.actionItems?.nodes.filter((node) => !!node?.itemOrder)
+        .length
+    ) {
       if (totalRequired === stepCompleted) {
         return false;
       }
@@ -48,7 +53,12 @@ export const IsCompletedAllRequiredSteps = (data) => {
   return false;
 };
 
-export const HandlePressSave = async (userActionSaveId, deleteSave, save, data) => {
+export const HandlePressSave = async (
+  userActionSaveId,
+  deleteSave,
+  save,
+  data
+) => {
   const { Segment } = useSegment();
   if (userActionSaveId !== null) {
     await deleteSave({
@@ -94,10 +104,11 @@ export const HandlePressSave = async (userActionSaveId, deleteSave, save, data) 
   }
 };
 
-export const HandlePressShare = async (data, id) => {
+export const HandlePressShare = async (data, id, trackId) => {
   const { Segment } = useSegment();
   analytics.track('action card - share', {
     id: data?.action?.id,
+    trackId: trackId,
     title: data?.action?.localeStrings?.title,
     type: data?.action?.localeStrings?.callToAction,
     '# users completed': data?.action?.userActions?.totalCount ?? undefined,
@@ -105,6 +116,7 @@ export const HandlePressShare = async (data, id) => {
   });
   Segment.trackWithProperties('action card - share', {
     id: data?.action?.id,
+    trackId: trackId,
     title: data?.action?.localeStrings?.title,
     type: data?.action?.localeStrings?.callToAction,
     '# users completed': data?.action?.userActions?.totalCount ?? undefined,
@@ -117,7 +129,7 @@ export const HandlePressShare = async (data, id) => {
     },
     method: 'POST',
     body: JSON.stringify({
-      branch_key: Constants?.manifest?.extra?.branchApiKey,
+      branch_key: Constants?.manifest2?.extra?.expoClient?.extra?.branchApiKey,
       data: {
         $og_title: data?.action?.localeStrings?.title,
         $og_description: data?.action?.localeStrings?.description,
@@ -126,6 +138,7 @@ export const HandlePressShare = async (data, id) => {
         actionId: id,
         custom_integer: id,
         random: id,
+        trackId: trackId,
         custom_object: { random: id, actionId: id },
       },
     }),
@@ -171,14 +184,17 @@ export const HandlePressStep = (
   callFunction,
   completeMutation
 ) => {
-  const SelectedUserActionItem = userActionList.find((item) => item?.actionItem?.id === step.id);
-  const tagLink = data?.action?.owner?.organizationProfileByOrganizationId?.name ?? undefined;
+  const SelectedUserActionItem = userActionList.find(
+    (item) => item?.actionItem?.id === step.id
+  );
+  const tagLink =
+    data?.action?.owner?.organizationProfileByOrganizationId?.name ?? undefined;
   const url = data?.action?.url;
   const navigateToImpact = completeStepData?.find(
     (step) => step?.itemType?.slug === 'impact-input-numeric'
   );
   if (step?.itemType?.slug === 'pledge') {
-    navigation.navigate('PledgeScreen',{
+    navigation.navigate('PledgeScreen', {
       stepData: step,
       data,
       userActionId,
@@ -192,7 +208,9 @@ export const HandlePressStep = (
       link: tagLink,
       urlLink: url,
     });
-  } else if (['create-a-tree', 'object-creation'].includes(step?.itemType?.slug)) {
+  } else if (
+    ['create-a-tree', 'object-creation'].includes(step?.itemType?.slug)
+  ) {
     if (step?.itemType?.slug === 'create-a-tree') {
       navigation.navigate('GardenRegisterScreen', {
         stepData: step,
@@ -253,7 +271,10 @@ export const HandlePressStep = (
         ) {
           navigation.navigate('UpdateUserLocation', { paramValues });
         } else {
-          navigation.navigate('DetailPhotoUpload', { paramValues, userLocationSetup: true });
+          navigation.navigate('DetailPhotoUpload', {
+            paramValues,
+            userLocationSetup: true,
+          });
         }
       } else {
         navigation.navigate('DetailPhotoUpload', { paramValues });
@@ -275,7 +296,8 @@ export const HandlePressStep = (
           label: data?.action?.localeStrings?.callToAction,
           completorsTotalCount: data?.action?.userActions?.totalCount || 0,
           ownerId: questionsData?.action?.ownerId,
-          questionsList: questionsData?.action?.forms?.nodes[0]?.questions?.nodes,
+          questionsList:
+            questionsData?.action?.forms?.nodes[0]?.questions?.nodes,
         });
       }
     } else if (step?.itemType?.slug === 'calendar-multi-step') {
@@ -310,7 +332,8 @@ export const NavigationHandler = async (
     (step) => step?.itemType?.slug === 'action-congratulation-impact'
   );
   if (
-    impactData?.action?.impactsByActionImpactActionIdAndImpactId?.nodes.length > 0 &&
+    impactData?.action?.impactsByActionImpactActionIdAndImpactId?.nodes.length >
+      0 &&
     navigateToYou
   ) {
     navigation.replace('NiceJob', {
@@ -323,7 +346,10 @@ export const NavigationHandler = async (
       actionData: data?.action,
       trackId: trackId,
     });
-  } else if (data?.action?.actionItems?.nodes[0]?.itemType?.slug === 'impact-input-numeric') {
+  } else if (
+    data?.action?.actionItems?.nodes[0]?.itemType?.slug ===
+    'impact-input-numeric'
+  ) {
     navigation.replace('NiceJob', {
       userAction,
       impact: impactData,
@@ -357,7 +383,8 @@ export const AnalyticsOnCompletionOfAction = (
     id: data?.action?.id,
     action_program_name: trackNameList || null,
     '# users completed': data?.action?.userActions?.totalCount ?? undefined,
-    '# action completed': completedUserActions?.userActions?.totalCount ?? undefined,
+    '# action completed':
+      completedUserActions?.userActions?.totalCount ?? undefined,
     previous_screen: previousScreen,
   });
   Segment.trackWithProperties('action card - completed', {
@@ -367,7 +394,8 @@ export const AnalyticsOnCompletionOfAction = (
     id: data?.action?.id,
     action_program_name: trackNameList || null,
     '# users completed': data?.action?.userActions?.totalCount ?? undefined,
-    '# action completed': completedUserActions?.userActions?.totalCount ?? undefined,
+    '# action completed':
+      completedUserActions?.userActions?.totalCount ?? undefined,
     previous_screen: previousScreen,
   });
   analytics.people_set_once({
@@ -393,7 +421,8 @@ export const AnalyticsOnstartedOfAction = (
     id: data?.action?.id,
     action_program_name: trackNameList || null,
     '# users completed': data?.action?.userActions?.totalCount ?? undefined,
-    '# action completed': completedUserActions?.userActions?.totalCount ?? undefined,
+    '# action completed':
+      completedUserActions?.userActions?.totalCount ?? undefined,
     previous_screen: previousScreen,
   });
   Segment.trackWithProperties('action card - started', {
@@ -403,7 +432,8 @@ export const AnalyticsOnstartedOfAction = (
     id: data?.action?.id,
     action_program_name: trackNameList || null,
     '# users completed': data?.action?.userActions?.totalCount ?? undefined,
-    '# action completed': completedUserActions?.userActions?.totalCount ?? undefined,
+    '# action completed':
+      completedUserActions?.userActions?.totalCount ?? undefined,
     previous_screen: previousScreen,
   });
   analytics.people_set_once({
@@ -414,28 +444,45 @@ export const AnalyticsOnstartedOfAction = (
   });
 };
 
-export const AnalyticsImpactActionComplete = (trackName, actionTitle, userActionId, impactData) => {
+export const AnalyticsImpactActionComplete = (
+  trackName,
+  actionTitle,
+  userActionId,
+  impactData
+) => {
   const { Segment } = useSegment();
   analytics.track('action completed impact', {
     trackName,
     actionTitle,
     userActionId,
-    impactType: impactData?.action?.impactsByActionImpactActionIdAndImpactId?.nodes[0]?.impactType,
-    impactName: impactData?.action?.impactsByActionImpactActionIdAndImpactId?.nodes[0]?.name,
+    impactType:
+      impactData?.action?.impactsByActionImpactActionIdAndImpactId?.nodes[0]
+        ?.impactType,
+    impactName:
+      impactData?.action?.impactsByActionImpactActionIdAndImpactId?.nodes[0]
+        ?.name,
     impactUnitValue:
-      impactData?.action?.impactsByActionImpactActionIdAndImpactId?.nodes[0]?.impactUnitValue,
+      impactData?.action?.impactsByActionImpactActionIdAndImpactId?.nodes[0]
+        ?.impactUnitValue,
     impactUnit:
-      impactData?.action?.impactsByActionImpactActionIdAndImpactId?.nodes[0]?.impactUnit?.name,
+      impactData?.action?.impactsByActionImpactActionIdAndImpactId?.nodes[0]
+        ?.impactUnit?.name,
   });
   Segment.trackWithProperties('action completed impact', {
     trackName,
     actionTitle,
     userActionId,
-    impactType: impactData?.action?.impactsByActionImpactActionIdAndImpactId?.nodes[0]?.impactType,
-    impactName: impactData?.action?.impactsByActionImpactActionIdAndImpactId?.nodes[0]?.name,
+    impactType:
+      impactData?.action?.impactsByActionImpactActionIdAndImpactId?.nodes[0]
+        ?.impactType,
+    impactName:
+      impactData?.action?.impactsByActionImpactActionIdAndImpactId?.nodes[0]
+        ?.name,
     impactUnitValue:
-      impactData?.action?.impactsByActionImpactActionIdAndImpactId?.nodes[0]?.impactUnitValue,
+      impactData?.action?.impactsByActionImpactActionIdAndImpactId?.nodes[0]
+        ?.impactUnitValue,
     impactUnit:
-      impactData?.action?.impactsByActionImpactActionIdAndImpactId?.nodes[0]?.impactUnit?.name,
+      impactData?.action?.impactsByActionImpactActionIdAndImpactId?.nodes[0]
+        ?.impactUnit?.name,
   });
 };
