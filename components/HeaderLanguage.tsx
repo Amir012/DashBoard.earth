@@ -11,7 +11,6 @@ interface Props {
   onPressLangugae: () => void;
   right: any;
 }
-
 const HeaderLanguage: React.FC<Props> = ({
   title,
   onPressBack,
@@ -22,7 +21,7 @@ const HeaderLanguage: React.FC<Props> = ({
     <View>
       <View style={styles.container}>
         <View />
-        {Constants?.manifest?.extra?.production === false ? (
+        {Constants?.manifest?.extra?.production === false || Constants?.manifest2?.extra?.expoClient?.extra?.production === false ? (
           <Text style={styles.titleText}>StageDB Sprint23</Text>
         ) : null}
         <TouchableOpacity style={styles.button} onPress={onPressLangugae}>
