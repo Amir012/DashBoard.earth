@@ -498,6 +498,7 @@ export const ACTION_QUESTIONS = gql`
                     nodes {
                       localeStrings {
                         text
+                        richDescription
                       }
                       name
                       description

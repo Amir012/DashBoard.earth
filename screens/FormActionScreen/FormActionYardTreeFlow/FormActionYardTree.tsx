@@ -5,7 +5,7 @@ import {
   KeyboardAvoidingView,
   Platform,
   TouchableOpacity,
-  Dimensions,
+  Modal
 } from 'react-native';
 import { AntDesign } from '@expo/vector-icons';
 import React, { useState, useEffect, useRef } from 'react';
@@ -28,8 +28,7 @@ import { useRecoilValue } from 'recoil';
 import { LoggedInUserId } from 'services/state';
 import RBSheet from 'react-native-raw-bottom-sheet';
 import BottomTermsAndCondition from 'components/BottomTermsAndCondition';
-import { Input, Item, Icon, Content, Center, Container } from 'native-base';
-import Modal from 'react-native-modal';
+import { Input, Center } from 'native-base';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { useRecoilState } from 'recoil';
 import { LanguageData } from 'services/state';
@@ -37,6 +36,8 @@ import Typography from 'constants/Typography';
 import { GET_PROGRAM_TRACK_ACTIONS } from 'modules/Program';
 import { analytics } from 'services/analytics';
 import { useSegment } from 'hooks/useSegment';
+import YardAvailableTrees from 'screens/ActionScreen/YardTreeFlow/YardAvailableTress';
+import YardRightTree from 'screens/ActionScreen/YardTreeFlow/YardRightTree';
 
 interface Props {
   questionsList: [];
@@ -56,6 +57,7 @@ const FormActionYardTree: React.FC<Props> = ({ route, navigation }) => {
   const [textQuestion, setTextQuestions] = useState([]);
   const [currentPageNum, setcurrentPageNum] = useState(0);
   const [visible, setVisible] = useState(false);
+  const [visibleInfoWhole, setVisibleInfoWhole] = useState(false);
   const [userFormId, setUserFormId] = useState(null);
   const [choiceListItems, setChoicelistItems] = useState([]);
   const [label, setLabel] = useState('');
@@ -65,6 +67,7 @@ const FormActionYardTree: React.FC<Props> = ({ route, navigation }) => {
   const [completeUserFormMutation] = useMutation(updateUserFormMutation);
   const [choiceValue, setChoiceValue] = useState([]);
   const [checkBoxValue, setCheckBoxValue] = useState([]);
+  const [infoWholeImage, setInfoWholeImage] = useState(null);
   const [questionsListLenght, setQuestionsListLenght] = useState([]);
   const [inputValue, setInputValue] = useState([]);
   const [multipleChoiceCounter, SetmultipleChoiceCounter] = useState(0);
@@ -96,9 +99,7 @@ const FormActionYardTree: React.FC<Props> = ({ route, navigation }) => {
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const [TermsAndCondition, setTermsAndCondition] = useState(0);
   const [neglectArray, setNeglectArray] = useState([]);
-
   const theme = useTheme();
-
   let count = 0;
   let checkCount = 0;
   useEffect(() => {
@@ -176,7 +177,6 @@ const FormActionYardTree: React.FC<Props> = ({ route, navigation }) => {
       userAnswers,
       termsCondition?.question?.id
     );
-
     await updateUserAnswer({
       variables: {
         formId,
@@ -188,21 +188,26 @@ const FormActionYardTree: React.FC<Props> = ({ route, navigation }) => {
         id,
       },
     });
-    await completeUserAction({
-      variables: { userActionItemId },
-      refetchQueries: [GET_PROGRAM_TRACK_ACTIONS],
-    })
-      .then((res) => {
-        setState(true);
-      })
-      .catch((error) => {
-        setError(true);
-      });
-    completeUserFormMutation({
-      variables: { userFormId: userFormId },
-    });
-    callAnalytics('action item - form completed');
-    navigation.replace('YardCongratsScreen', { stepData });
+      let unique: any = [...new Set(questionsList?.map((item) => item.pageNum))];
+      if (unique?.length > currentPageNum + 1) {
+        getFormQuestions(currentPageNum + 1);
+      } else {
+        await completeUserAction({
+          variables: { userActionItemId },
+          refetchQueries: [GET_PROGRAM_TRACK_ACTIONS],
+        })
+          .then((res) => {
+            setState(true);
+          })
+          .catch((error) => {
+            setError(true);
+          });
+        completeUserFormMutation({
+          variables: { userFormId: userFormId },
+        });
+        callAnalytics('action item - form completed');
+        navigation.replace('YardCongratsScreen', { stepData });      
+      }
   };
 
   const handleSubmit = async () => {
@@ -326,6 +331,10 @@ const FormActionYardTree: React.FC<Props> = ({ route, navigation }) => {
           count++;
           multiplAndBoxArray.push({ ...item, pageTitle: item?.pageTitle });
         }
+        if(item?.question?.questionType?.slug === 'info-picture-whole-page'){
+          setInfoWholeImage({ ...item, pageTitle: item?.pageTitle });
+          setVisibleInfoWhole(true);
+        }
         if (
           ['text', 'email', 'phone-number', 'numeric', 'signature', 'long-text'].includes(
             item?.question?.questionType?.slug.trim()
@@ -427,8 +436,15 @@ const FormActionYardTree: React.FC<Props> = ({ route, navigation }) => {
     setChoicelistItems([...ListItems]);
     setLabel(label);
   };
+
+  const handleItemsValue = (item) => {
+    handleItems(item?.localeStrings?.text, label, userAnswers, QuestionId)
+  };
+
+
   const handleItems = (text, Label, answers, questionsId) => {
-    const { questionValueId, questionId, id } = FilterQuestionId(answers, questionsId);
+    const { questionValueId, id } = FilterQuestionId(answers, questionsId);
+    setLabel(text);
 
     if (text) {
       updateUserAnswer({
@@ -451,7 +467,6 @@ const FormActionYardTree: React.FC<Props> = ({ route, navigation }) => {
         choiceValue.push({ text, label: Label });
       }
       setChoiceValue([...choiceValue]);
-      setVisible(false);
     }
   };
 
@@ -507,6 +522,14 @@ const FormActionYardTree: React.FC<Props> = ({ route, navigation }) => {
     setCheckBoxValue([...checkBoxValue]);
   };
 
+  const handleBackPress = () => {
+    if(currentPageNum >= 1){
+      getFormQuestions(currentPageNum - 1)
+    }else{
+      navigation.goBack();
+    }
+  };
+
   return (
     <Screen style={{ backgroundColor: Colors.warmNeutralGround }}>
       <KeyboardAvoidingView
@@ -517,7 +540,7 @@ const FormActionYardTree: React.FC<Props> = ({ route, navigation }) => {
           <ActivityIndicator style={{ flex: 1 }} color={Colors.boldGreenGround} size="small" />
         ) : (
           <ScrollView style={styles.scrollView}>
-            <Header showBackButton titleStyle={styles.headerTitle} />
+            <Header showBackButton customBack={handleBackPress} titleStyle={styles.headerTitle} />
             {state ? (
               <>
                 {success ? (
@@ -634,6 +657,7 @@ const FormActionYardTree: React.FC<Props> = ({ route, navigation }) => {
                               handleMultipleItems(
                                 question?.id,
                                 question?.template?.values?.nodes,
+                                question?.localeStrings?.label,
                                 questionOrder,
                                 i
                               )
@@ -663,70 +687,23 @@ const FormActionYardTree: React.FC<Props> = ({ route, navigation }) => {
                             </Center>
                           </TouchableOpacity>
                           <Modal
-                            onBackdropPress={() => setVisible(false)}
-                            isVisible={visible}
-                            onDismiss={() => setVisible(false)}
+                            animationType={'slide'}
+                            transparent={false}
+                            onRequestClose={() => setVisible(false)}
+                            visible={visible}                            
                           >
                             <View
                               style={{
                                 borderRadius: 20,
-                                backgroundColor: Colors.boldGreenGround,
-                                height: Dimensions.get('window').height - 300,
-                                paddingVertical: 26,
+                                width: "100%",
+                                height:'100%',
                               }}
                             >
-                              <ScrollView>
-                                <Text
-                                  style={{
-                                    fontWeight: 'bold',
-                                    color: 'white',
-                                    fontSize: 15,
-                                    alignSelf: 'center',
-                                  }}
-                                >
-                                  Please select {label}
-                                </Text>
-                                <View
-                                  style={{
-                                    marginTop: 20,
-                                    borderColor: Colors.warmNeutralGround,
-                                    borderWidth: 0.5,
-                                  }}
+                                <YardAvailableTrees 
+                                  species={choiceListItems || []}
+                                  setVisible={setVisible}
+                                  onPress={(itemData) => handleItemsValue(itemData)}
                                 />
-                                <Center style={{alignItems:'flex-start',width:'100%'}} keyboardShouldPersistTaps="handled">
-                                  {choiceListItems.map(({ localeStrings }, key) => {
-                                    return (
-                                      <>
-                                        <TouchableOpacity
-                                          style={{paddingLeft:13, width:'100%',
-                                          justifyContent: 'center',
-                                          height: 45}}
-                                          key={key}
-                                          onPress={() =>
-                                            handleItems(
-                                              localeStrings?.text,
-                                              label,
-                                              userAnswers,
-                                              QuestionId
-                                            )
-                                          }
-                                        >
-                                          <Text style={{ color: 'white' }}>
-                                            {localeStrings?.text}
-                                          </Text>
-                                        </TouchableOpacity>
-                                        <View
-                                          style={{
-                                            width:'100%',
-                                            borderColor: Colors.warmNeutralGround,
-                                            borderWidth: 0.5,
-                                          }}
-                                        />
-                                      </>
-                                    );
-                                  })}
-                                </Center>
-                              </ScrollView>
                             </View>
                           </Modal>
                         </View>
@@ -764,6 +741,29 @@ const FormActionYardTree: React.FC<Props> = ({ route, navigation }) => {
             )}
           </ScrollView>
         )}
+        {infoWholeImage &&
+         <Modal
+          animationType={'slide'}
+          transparent={false}
+          onRequestClose={() => setVisibleInfoWhole(false)}
+          visible={visibleInfoWhole}                            
+        >
+          <View
+            style={{
+              borderRadius: 20,
+              width: "100%",
+              height:'100%',
+            }}
+          >
+              <YardRightTree 
+                infoData={infoWholeImage}
+                setVisible={setVisibleInfoWhole}
+                onPressBack={()=> getFormQuestions(currentPageNum - 1)}
+                onPress={handleSubmitTerms}
+              />
+          </View>
+        </Modal>
+        }
       </KeyboardAvoidingView>
     </Screen>
   );
