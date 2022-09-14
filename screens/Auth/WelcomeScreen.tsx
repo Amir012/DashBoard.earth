@@ -144,7 +144,7 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const imageUploading = () => {
-    const ZipData = zipCodeData?.nodes?.filter(
+    const ZipData = zipCodeData?.zipCodes?.nodes?.find(
       (item) => parseInt(zipCode) === item?.zip
     );
     (async () => {

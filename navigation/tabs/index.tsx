@@ -13,13 +13,17 @@ import ActiveUser from './icons/ActiveUser.svg';
 import User from '../../assets/svg/User.svg';
 import Program from '../../assets/svg/Program.svg';
 import InactiveProgram from '../../assets/svg/InactiveProgram.svg';
+import { useSegment } from 'hooks/useSegment';
 import {
   BranchParamsList,
   LoggedInUserId,
   userActionState,
   hasBranchDeepLink,
 } from '../../services/state';
-import { GET_ORGANIZATION, CREATE_MEMBERSHIP_MUTATION } from '../../modules/Actions';
+import {
+  GET_ORGANIZATION,
+  CREATE_MEMBERSHIP_MUTATION,
+} from '../../modules/Actions';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { useRecoilState } from 'recoil';
 import { LanguageData } from 'services/state';
@@ -29,6 +33,7 @@ import { StackActions, useNavigation } from '@react-navigation/native';
 const BottomTab = createBottomTabNavigator<BottomTabParamList>();
 
 export default function BottomTabNavigator({ navigation }) {
+  const { Segment } = useSegment();
   const language = useRecoilValue(LanguageData);
   const insets = useSafeAreaInsets();
   const hasBranchDeepLinkValue = useSetRecoilState(hasBranchDeepLink);
@@ -77,10 +82,14 @@ export default function BottomTabNavigator({ navigation }) {
             paddingBottom: insets.bottom > 4 ? insets.bottom - 4 : 5,
           },
           tabBarIconStyle: { flex: undefined, height: 37 },
-          tabBarLabelStyle: { fontFamily: 'gilroy-bold', fontSize: 13, textTransform: 'uppercase' },
+          tabBarLabelStyle: {
+            fontFamily: 'gilroy-bold',
+            fontSize: 13,
+            textTransform: 'uppercase',
+          },
         }}
         barStyle={{ backgroundColor: 'green' }}
-        initialRouteName="ProgramDiscoveryList"
+        initialRouteName='ProgramDiscoveryList'
       >
         <BottomTab.Screen
           name={`${LanguageTranslation('PROGRAMS', language) || 'Programs'}`}
@@ -89,13 +98,15 @@ export default function BottomTabNavigator({ navigation }) {
             tabPress: () => {
               navigation.navigate('ProgramDiscoveryList');
               analytics.track('navigation - programs');
+              Segment.track('navigation - programs');
               setUserAction(true);
               hasBranchDeepLinkValue(true);
             },
           })}
           options={{
             headerShown: false,
-            tabBarIcon: ({ focused }) => (focused ? <Program /> : <InactiveProgram />),
+            tabBarIcon: ({ focused }) =>
+              focused ? <Program /> : <InactiveProgram />,
           }}
         />
 
@@ -105,6 +116,7 @@ export default function BottomTabNavigator({ navigation }) {
           listeners={{
             tabPress: () => {
               analytics.track('navigation - my dashboard');
+              Segment.track('navigation - my dashboard');
               setUserAction(true);
               hasBranchDeepLinkValue(true);
               navigation.navigate('MyDashboard');
