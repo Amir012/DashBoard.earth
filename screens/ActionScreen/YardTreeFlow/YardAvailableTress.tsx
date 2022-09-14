@@ -1,61 +1,26 @@
 import React from 'react';
-import { ScrollView, TouchableOpacity, Image, Text, View, FlatList } from 'react-native';
+import { ScrollView, TouchableOpacity, Text, View, FlatList } from 'react-native';
 import Cross from 'assets/svg/cross.svg';
 import Colors from 'constants/Colors';
 import Button from 'components/Button';
-import { styles } from '../styles';
-import { useRecoilState } from 'recoil';
+import { mdStyles, styles } from '../styles';
+import { useRecoilValue } from 'recoil';
 import { LanguageData } from 'services/state';
-import { useNavigation } from '@react-navigation/native';
+import { default as ProgressImage } from 'react-native-image-progress';
+import Markdown from 'react-native-markdown-renderer';
+import { ActivityIndicator } from 'react-native-paper';
+import { LanguageTranslation } from 'utils/LanguageData';
 
-const YardAvailableTrees: React.FC = () => {
-  const language = useRecoilState(LanguageData);
-  const navigation = useNavigation();
-
-  const Data = [
-    {
-      id: '1',
-      title: 'Species Name',
-      des: 'Mature Height: 35 feet Water Use: Drought Tolerant Characteristics: Fragrant flowers in spring',
-      btn: 'Select',
-      img: require('../../../assets/images/organisation.png'),
-      clr: Colors.warmNeutralGround,
-    },
-    {
-      id: '2',
-      title: 'Species Name',
-      des: 'Mature Height: 35 feet Water Use: Drought Tolerant Characteristics: Fragrant flowers in spring',
-      btn: 'Select',
-      clr: Colors.warmNaturalType,
-    },
-    {
-      id: '3',
-      title: 'Species Name',
-      des: 'Mature Height: 35 feet Water Use: Drought Tolerant Characteristics: Fragrant flowers in spring',
-      btn: 'Select',
-      img: require('../../../assets/images/organisation.png'),
-      clr: Colors.warmNeutralGround,
-    },
-    {
-      id: '4',
-      title: 'Species Name',
-      des: 'Mature Height: 35 feet Water Use: Drought Tolerant Characteristics: Fragrant flowers in spring',
-      btn: 'Select',
-      img: require('../../../assets/images/organisation.png'),
-      clr: Colors.warmNaturalType,
-    },
-    {
-      id: '5',
-      title: 'Species Name',
-      des: 'Mature Height: 35 feet Water Use: Drought Tolerant Characteristics: Fragrant flowers in spring',
-      btn: 'Select',
-      img: require('../../../assets/images/organisation.png'),
-      clr: Colors.warmNeutralGround,
-    },
-  ];
+const YardAvailableTrees = ({species, onPress, setVisible}) => {
+  const language = useRecoilValue(LanguageData);
 
   const handleBack = () => {
-    navigation.goBack();
+    setVisible(false);
+  };
+
+  const handleSubmit = (item) => {
+    setVisible(false);
+    onPress(item);
   };
 
   return (
@@ -71,20 +36,26 @@ const YardAvailableTrees: React.FC = () => {
         contentContainerStyle={{ flexGrow: 1, backgroundColor: Colors.warmNeutralGround }}
       >
         <FlatList
-          data={Data}
+          data={species || []}
           contentContainerStyle={{ paddingBottom: 33 }}
           showsVerticalScrollIndicator={false}
           keyExtractor={(item) => item.id}
           renderItem={({ item, index }) => (
             <View style={[styles.popupInfoContainer, { backgroundColor: item?.clr }]}>
-              {item?.img ? <Image style={styles.popupImg} source={item?.img} /> : null}
+              {item?.image?.url ?
+              <ProgressImage
+                renderIndicator={() => <ActivityIndicator color={Colors.boldGreenGround} />}
+                style={styles.popupImg}
+                borderRadius={100}
+                source={{ uri: item?.image?.url }}
+              />:null}
               <View style={styles.popupDataView}>
-                <Text style={styles.popupDataTitle}>{item?.title}</Text>
-                <Text style={styles.popupDes}>{item?.des}</Text>
+                <Text style={styles.popupDataTitle}>{item?.localeStrings?.text}</Text>
+                <Markdown style={mdStyles}>{item?.localeStrings?.richDescription}</Markdown>
                 <Button
-                  label="select"
+                  label = {LanguageTranslation('SELECT', language)}
                   style={styles.popupBtn}
-                  onPress={handleBack}
+                  onPress={()=> handleSubmit(item)}
                 />
               </View>
             </View>

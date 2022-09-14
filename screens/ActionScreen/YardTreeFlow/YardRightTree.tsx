@@ -5,34 +5,37 @@ import Screen from 'components/Screen';
 import Button from 'components/Button';
 import { images } from 'assets/images';
 import { styles } from '../styles';
-import { useRecoilState } from 'recoil';
-import { LanguageData } from 'services/state';
-import { useNavigation } from '@react-navigation/native';
+import { default as ProgressImage } from 'react-native-image-progress';
+import { ActivityIndicator } from 'react-native-paper';
 
-const YardRightTree: React.FC = () => {
-  const language = useRecoilState(LanguageData);
-  const navigation = useNavigation();
+const YardRightTree = ({infoData, setVisible, onPressBack, onPress}) => {
+
+  const handleSubmit = () => {
+    onPress(infoData);
+    setVisible(false);
+  };
 
   return (
     <Screen style={styles.rightTreeContainer}>
-      <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
+      <TouchableOpacity onPress={() => {
+        onPressBack(infoData);
+        setVisible(false)
+        }} style={styles.backButton}>
         <Image source={images.backIcon} style={{ tintColor: Colors.mainlyGreen }} />
       </TouchableOpacity>
       <ScrollView style={styles.screen} contentContainerStyle={styles.rightTreeScroll}>
-        <Text style={styles.rightTreeTitle}> Choose the right tree </Text>
-        <Text style={styles.rightTreeDes}>
-          Consider the mature height of trees, and make sure that it will fit comfortably in your
-          available space. Consider the placement in relationship to your power lines, foundations,
-          and driveways.
-        </Text>
-        <Image
-          style={styles.rightTreeImage}
-          source={require('../../../assets/images/treeValues.png')}
-        />
+        <Text style={styles.rightTreeTitle}>{infoData?.question?.localeStrings?.label}</Text>
+        <Text style={styles.rightTreeDes}>{infoData?.question?.localeStrings?.richDescription}</Text>
+        {infoData?.question?.image?.url ?
+          <ProgressImage
+            renderIndicator={() => <ActivityIndicator color={Colors.boldGreenGround} />}
+            style={styles.rightTreeImage}
+            source={{ uri: infoData?.question?.image?.url }}
+          />:null}
         <Button
-          label="BROWSE TREES"
+          label={infoData?.question?.template?.label || "BROWSE TREES"}
           style={styles.rightTreeBtn}
-          onPress={() => navigation.navigate('ChooseMultiTrees')}
+          onPress={handleSubmit}
         />
       </ScrollView>
     </Screen>
