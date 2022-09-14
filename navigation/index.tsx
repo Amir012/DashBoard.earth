@@ -14,6 +14,7 @@ import { analytics } from 'services/analytics';
 import { PhotoUploadScreen } from 'screens/PhotoUploadScreen';
 import SignUpScreen from 'screens/Auth/SignUp';
 import SignInScreen from 'screens/Auth/SignIn';
+import LogRocket from '@logrocket/react-native';
 import ForgotPasswordScreen from 'screens/Auth/ForgotPassword';
 import SendEmailScreen from 'screens/Auth/sendEmail';
 import WebViewScreen from 'screens/WebViewScreen';
@@ -480,6 +481,9 @@ const RootNavigator = () => {
 
 const Navigation = ({ colorScheme }: { colorScheme: ColorSchemeName }) => {
   const [data, setData] = useState(null);
+  useEffect(() => {
+    LogRocket.init('vkwvfj/production-mobile-app');
+  }, []);
 
   useEffect(() => {
     const getInitalUrl = async () => {

@@ -18,7 +18,6 @@ import {
   Lato_400Regular,
   DelaGothicOne,
 } from '@expo-google-fonts/lato';
-// import LogRocket from '@logrocket/react-native';
 
 export default function App() {
   const isLoadingComplete = useCachedResources();
@@ -40,14 +39,12 @@ export default function App() {
 
   LogBox.ignoreAllLogs();
 
-  // LogBox.ignoreLogs([
-  //   'componentWillMount',
-  //   'Unknown',
-  //   'componentWillReceiveProps',
-  //   'VirtualizedLists',
-  // ]);
-
-  // LogRocket.init('vkwvfj/production-mobile-app');
+  LogBox.ignoreLogs([
+    'componentWillMount',
+    'Unknown',
+    'componentWillReceiveProps',
+    'VirtualizedLists',
+  ]);
 
   return (
     <SafeAreaProvider>
