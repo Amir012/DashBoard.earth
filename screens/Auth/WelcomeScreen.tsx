@@ -52,6 +52,7 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const [createUserLocation] = useMutation(CREATE_USER_LOCATION);
   const ParamsList = useRecoilValue(BranchParamsList);
   const [Coordinates, setCoordinates] = useState(null);
+  const [description, setDescription] = useState('');
 
   const { data: locationTypeData, loading: locationTypeLoading } = useQuery(
     USER_LOCATION_TYPE,
@@ -157,7 +158,10 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
           navigation.navigate('OnboardingGoal');
         }
       } else {
-        navigation.navigate('OnboardingCityScreen');
+        navigation.navigate('OnboardingCityScreen', {
+          description,
+          previousScreen: 'WelcomeScreen',
+        });
       }
     })();
   };
@@ -225,6 +229,7 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
             fetchDetails={true}
             placeholder={LanguageTranslation('STREET_ADDRESS', language[0])}
             onPress={(data, details) => {
+              setDescription(data?.description);
               const zipResult = details?.address_components.find(
                 (addressComponent) =>
                   addressComponent.types.includes('postal_code')

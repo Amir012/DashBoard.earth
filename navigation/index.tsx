@@ -1,78 +1,78 @@
-import React, { useEffect, useState } from "react";
-import { Alert, AppState, ColorSchemeName } from "react-native";
+import React, { useEffect, useState } from 'react';
+import { Alert, AppState, ColorSchemeName } from 'react-native';
 import {
   NavigationContainer,
   DefaultTheme,
   DarkTheme,
-} from "@react-navigation/native";
+} from '@react-navigation/native';
 import {
   CardStyleInterpolators,
   createStackNavigator,
   TransitionPresets,
-} from "@react-navigation/stack";
-import { analytics } from "services/analytics";
-import { PhotoUploadScreen } from "screens/PhotoUploadScreen";
-import SignUpScreen from "screens/Auth/SignUp";
-import SignInScreen from "screens/Auth/SignIn";
-import LogRocket from "@logrocket/react-native";
-import ForgotPasswordScreen from "screens/Auth/ForgotPassword";
-import SendEmailScreen from "screens/Auth/sendEmail";
-import WebViewScreen from "screens/WebViewScreen";
-import ActionScreen from "screens/ActionScreen";
-import AppUpdateScreen from "screens/OnboardingScreens/AppUpdateScreen";
-import GreatJobOverlay from "screens/MapScreen/components/WellDoneOverlay/GreatJobOverlay";
-import MoreInfoActionDetail from "screens/ActionScreen/components/MoreInfoActionDetail";
-import DetailPhotoUpload from "screens/ActionScreen/components/DetailPhotoUpload";
-import RegisterYourTree from "screens/ActionScreen/components/RegisterYourTree";
+} from '@react-navigation/stack';
+import { analytics } from 'services/analytics';
+import { PhotoUploadScreen } from 'screens/PhotoUploadScreen';
+import SignUpScreen from 'screens/Auth/SignUp';
+import SignInScreen from 'screens/Auth/SignIn';
+import LogRocket from '@logrocket/react-native';
+import ForgotPasswordScreen from 'screens/Auth/ForgotPassword';
+import SendEmailScreen from 'screens/Auth/sendEmail';
+import WebViewScreen from 'screens/WebViewScreen';
+import ActionScreen from 'screens/ActionScreen';
+import AppUpdateScreen from 'screens/OnboardingScreens/AppUpdateScreen';
+import GreatJobOverlay from 'screens/MapScreen/components/WellDoneOverlay/GreatJobOverlay';
+import MoreInfoActionDetail from 'screens/ActionScreen/components/MoreInfoActionDetail';
+import DetailPhotoUpload from 'screens/ActionScreen/components/DetailPhotoUpload';
+import RegisterYourTree from 'screens/ActionScreen/components/RegisterYourTree';
 
 import {
   OnboardingFirstScreen,
   OnboardingWin,
-} from "screens/OnboardingScreens";
-import * as Linking from "expo-linking";
-import * as Segment from "expo-analytics-segment";
+} from 'screens/OnboardingScreens';
+import * as Linking from 'expo-linking';
+import * as Segment from 'expo-analytics-segment';
 
-import Colors from "constants/Colors";
-import BottomTabNavigator from "./tabs";
-import LinkingConfiguration from "./LinkingConfiguration";
-import { MainNavigation } from "./MainNavigator";
-import ProgramScreen from "screens/Program/ProgramScreen";
-import ProgramDetailsScreen from "screens/Program/components/ProgramDetailsScreen";
-import ProgramCongrats from "screens/Program/ProgramCongrats";
-import WelcomeScreen from "screens/Auth/WelcomeScreen";
-import OnboardingGoal from "screens/OnboardingScreens/OnboardingGoal";
-import OnboardingLetsGo from "screens/OnboardingScreens/onboardingLetsGo";
-import OnboardingWelcome from "screens/OnboardingScreens/OnboardingGetStarted";
-import FormDownload from "screens/Profile/FormDownload";
-import LeaderActionScreen from "screens/ProgramLeader/LeaderActionScreen";
-import GardenRegisterScreen from "screens/ActionScreen/YardTreeFlow/GardenRegisterScreen";
-import CommitCareScreen from "screens/ActionScreen/YardTreeFlow/CommitCareScreen";
-import ChooseMultiTrees from "screens/ActionScreen/YardTreeFlow/ChooseMultiTreeScreen";
-import GreatPicksScreen from "screens/ActionScreen/YardTreeFlow/GreatPicksScreen";
-import RegisterSuccessScreen from "screens/ActionScreen/components/SuccessScreen";
-import YardRightTree from "screens/ActionScreen/YardTreeFlow/YardRightTree";
-import YardAvailableTrees from "screens/ActionScreen/YardTreeFlow/YardAvailableTress";
-import UpdateUserLocation from "screens/PhotoUploadScreen/UpdateUserLocation";
-import ResubmitScreen from "screens/PhotoUploadScreen/ResubmitScreen";
-import ActionLocationNeededScreen from "screens/PhotoUploadScreen/ActionLocationNeededScreen";
-import PhotoUploadSuccessScreen from "screens/PhotoUploadScreen/PhotoUploadSuccessScreen";
-import FormActionScreen from "screens/FormActionScreen";
-import NiceJobCongrats from "screens/MapScreen/components/WellDoneOverlay/NiceJobQuantitative";
-import YardTreeHomeScreen from "screens/ActionScreen/YardTreeFlow/YardTreeHomeScreen";
-import NiceJobModal from "screens/MapScreen/components/WellDoneOverlay/niceJobModal";
-import PhotoLocationUpdate from "screens/PhotoUploadScreen/PhotoLocationUpdate";
-import DeleteConfirmationScreen from "screens/Profile/AccountDeletion/ConfirmationScreen";
-import DefaultCongratsScreen from "screens/defaultScreen/defaultCongratsScreen";
-import NetworkErrorScreen from "screens/defaultScreen/NetworkErrorScreen";
-import CompostLogScreen from "screens/ImpactScreens/CompostLogScreen";
-import PledgeScreen from "screens/PledgeScreen/PledgeScreen";
-import PledgeSuccessScreen from "screens/PledgeScreen/PledgeSuccessScreen";
-import OnboardingCityScreen from "screens/OnboardingScreens/OnboardingCityScreen";
-import LAThankYouScreen from "screens/OnboardingScreens/LAThankyouScreen";
+import Colors from 'constants/Colors';
+import BottomTabNavigator from './tabs';
+import LinkingConfiguration from './LinkingConfiguration';
+import { MainNavigation } from './MainNavigator';
+import ProgramScreen from 'screens/Program/ProgramScreen';
+import ProgramDetailsScreen from 'screens/Program/components/ProgramDetailsScreen';
+import ProgramCongrats from 'screens/Program/ProgramCongrats';
+import WelcomeScreen from 'screens/Auth/WelcomeScreen';
+import OnboardingGoal from 'screens/OnboardingScreens/OnboardingGoal';
+import OnboardingLetsGo from 'screens/OnboardingScreens/onboardingLetsGo';
+import OnboardingWelcome from 'screens/OnboardingScreens/OnboardingGetStarted';
+import FormDownload from 'screens/Profile/FormDownload';
+import LeaderActionScreen from 'screens/ProgramLeader/LeaderActionScreen';
+import GardenRegisterScreen from 'screens/ActionScreen/YardTreeFlow/GardenRegisterScreen';
+import CommitCareScreen from 'screens/ActionScreen/YardTreeFlow/CommitCareScreen';
+import ChooseMultiTrees from 'screens/ActionScreen/YardTreeFlow/ChooseMultiTreeScreen';
+import GreatPicksScreen from 'screens/ActionScreen/YardTreeFlow/GreatPicksScreen';
+import RegisterSuccessScreen from 'screens/ActionScreen/components/SuccessScreen';
+import YardRightTree from 'screens/ActionScreen/YardTreeFlow/YardRightTree';
+import YardAvailableTrees from 'screens/ActionScreen/YardTreeFlow/YardAvailableTress';
+import UpdateUserLocation from 'screens/PhotoUploadScreen/UpdateUserLocation';
+import ResubmitScreen from 'screens/PhotoUploadScreen/ResubmitScreen';
+import ActionLocationNeededScreen from 'screens/PhotoUploadScreen/ActionLocationNeededScreen';
+import PhotoUploadSuccessScreen from 'screens/PhotoUploadScreen/PhotoUploadSuccessScreen';
+import FormActionScreen from 'screens/FormActionScreen';
+import NiceJobCongrats from 'screens/MapScreen/components/WellDoneOverlay/NiceJobQuantitative';
+import YardTreeHomeScreen from 'screens/ActionScreen/YardTreeFlow/YardTreeHomeScreen';
+import NiceJobModal from 'screens/MapScreen/components/WellDoneOverlay/niceJobModal';
+import PhotoLocationUpdate from 'screens/PhotoUploadScreen/PhotoLocationUpdate';
+import DeleteConfirmationScreen from 'screens/Profile/AccountDeletion/ConfirmationScreen';
+import DefaultCongratsScreen from 'screens/defaultScreen/defaultCongratsScreen';
+import NetworkErrorScreen from 'screens/defaultScreen/NetworkErrorScreen';
+import CompostLogScreen from 'screens/ImpactScreens/CompostLogScreen';
+import PledgeScreen from 'screens/PledgeScreen/PledgeScreen';
+import PledgeSuccessScreen from 'screens/PledgeScreen/PledgeSuccessScreen';
+import OnboardingCityScreen from 'screens/OnboardingScreens/OnboardingCityScreen';
+import LAThankYouScreen from 'screens/OnboardingScreens/LAThankyouScreen';
 
 const Stack = createStackNavigator();
-const androidWriteKey = "EakT1zQn6Oz2PfaWa04q6ag2qhIy0sAx";
-const iosWriteKey = "xPnNRGz1HPwQGfGM3RP9Rpe7RO4GEnQU";
+const androidWriteKey = 'EakT1zQn6Oz2PfaWa04q6ag2qhIy0sAx';
+const iosWriteKey = 'xPnNRGz1HPwQGfGM3RP9Rpe7RO4GEnQU';
 
 const RootNavigator = () => {
   useEffect(() => {
@@ -80,20 +80,20 @@ const RootNavigator = () => {
       androidWriteKey,
       iosWriteKey,
     });
-    AppState.addEventListener("change", handleChange);
+    AppState.addEventListener('change', handleChange);
 
     return () => {
-      AppState.removeEventListener("change", handleChange);
+      AppState.removeEventListener('change', handleChange);
     };
   }, []);
 
   const handleChange = (newState) => {
-    if (newState === "active") {
-      Segment.trackWithProperties("Session-Started", { date: new Date() });
-      analytics.track("Session-Started", { date: new Date() });
+    if (newState === 'active') {
+      Segment.trackWithProperties('Session-Started', { date: new Date() });
+      analytics.track('Session-Started', { date: new Date() });
     } else {
-      Segment.trackWithProperties("Session-Ended", { date: new Date() });
-      analytics.track("Session-Ended", { date: new Date() });
+      Segment.trackWithProperties('Session-Ended', { date: new Date() });
+      analytics.track('Session-Ended', { date: new Date() });
     }
   };
 
@@ -106,21 +106,21 @@ const RootNavigator = () => {
       }}
     >
       <Stack.Screen
-        name="Loading"
+        name='Loading'
         component={MainNavigation}
         options={{
           headerShown: false,
         }}
       />
       <Stack.Screen
-        name="NiceJob"
+        name='NiceJob'
         component={NiceJobCongrats}
         options={() => ({
           headerShown: false,
         })}
       />
       <Stack.Screen
-        name="YardTreeHomeScreen"
+        name='YardTreeHomeScreen'
         component={YardTreeHomeScreen}
         options={{
           headerShown: false,
@@ -128,7 +128,7 @@ const RootNavigator = () => {
         }}
       />
       <Stack.Screen
-        name="NiceJobModal"
+        name='NiceJobModal'
         component={NiceJobModal}
         options={() => ({
           headerShown: false,
@@ -136,28 +136,28 @@ const RootNavigator = () => {
         })}
       />
       <Stack.Screen
-        name="GreatJobOverlay"
+        name='GreatJobOverlay'
         component={GreatJobOverlay}
         options={{
           headerShown: false,
         }}
       />
       <Stack.Screen
-        name="OnboardingCityScreen"
+        name='OnboardingCityScreen'
         component={OnboardingCityScreen}
         options={{
           headerShown: false,
         }}
       />
       <Stack.Screen
-        name="LAThankYouScreen"
+        name='LAThankYouScreen'
         component={LAThankYouScreen}
         options={{
           headerShown: false,
         }}
       />
       <Stack.Screen
-        name="FormActionScreen"
+        name='FormActionScreen'
         component={FormActionScreen}
         options={{
           headerShown: false,
@@ -165,14 +165,14 @@ const RootNavigator = () => {
       />
 
       <Stack.Screen
-        name="SignIn"
+        name='SignIn'
         component={SignInScreen}
         options={{
           headerShown: false,
         }}
       />
       <Stack.Screen
-        name="RegisterYourTree"
+        name='RegisterYourTree'
         component={RegisterYourTree}
         options={{
           gestureEnabled: false,
@@ -180,7 +180,7 @@ const RootNavigator = () => {
         }}
       />
       <Stack.Screen
-        name="RegisterSuccessScreen"
+        name='RegisterSuccessScreen'
         component={RegisterSuccessScreen}
         options={{
           gestureEnabled: false,
@@ -188,7 +188,7 @@ const RootNavigator = () => {
         }}
       />
       <Stack.Screen
-        name="PhotoUploadSuccessScreen"
+        name='PhotoUploadSuccessScreen'
         component={PhotoUploadSuccessScreen}
         options={{
           gestureEnabled: false,
@@ -196,42 +196,42 @@ const RootNavigator = () => {
         }}
       />
       <Stack.Screen
-        name="GardenRegisterScreen"
+        name='GardenRegisterScreen'
         component={GardenRegisterScreen}
         options={{
           headerShown: false,
         }}
       />
       <Stack.Screen
-        name="PhotoUpload"
+        name='PhotoUpload'
         component={PhotoUploadScreen}
         options={{
           headerShown: false,
         }}
       />
       <Stack.Screen
-        name="PhotoLocationUpdate"
+        name='PhotoLocationUpdate'
         component={PhotoLocationUpdate}
         options={{
           headerShown: false,
         }}
       />
       <Stack.Screen
-        name="UpdateUserLocation"
+        name='UpdateUserLocation'
         component={UpdateUserLocation}
         options={{
           headerShown: false,
         }}
       />
       <Stack.Screen
-        name="ActionLocationNeededScreen"
+        name='ActionLocationNeededScreen'
         component={ActionLocationNeededScreen}
         options={{
           headerShown: false,
         }}
       />
       <Stack.Screen
-        name="ResubmitScreen"
+        name='ResubmitScreen'
         component={ResubmitScreen}
         options={{
           headerShown: false,
@@ -239,21 +239,21 @@ const RootNavigator = () => {
       />
 
       <Stack.Screen
-        name="SendEmail"
+        name='SendEmail'
         component={SendEmailScreen}
         options={{
           headerShown: false,
         }}
       />
       <Stack.Screen
-        name="ForgotPassword"
+        name='ForgotPassword'
         component={ForgotPasswordScreen}
         options={{
           headerShown: false,
         }}
       />
       <Stack.Screen
-        name="DeleteConfirmationScreen"
+        name='DeleteConfirmationScreen'
         component={DeleteConfirmationScreen}
         options={{
           headerShown: false,
@@ -261,12 +261,12 @@ const RootNavigator = () => {
         }}
       />
       <Stack.Screen
-        name="FormDownload"
+        name='FormDownload'
         component={FormDownload}
         options={{ headerShown: false }}
       />
       <Stack.Screen
-        name="Root"
+        name='Root'
         component={BottomTabNavigator}
         options={{
           gestureEnabled: false,
@@ -275,7 +275,7 @@ const RootNavigator = () => {
       />
 
       <Stack.Screen
-        name="Onboarding1"
+        name='Onboarding1'
         component={OnboardingFirstScreen}
         options={{
           gestureEnabled: false,
@@ -283,7 +283,7 @@ const RootNavigator = () => {
         }}
       />
       <Stack.Screen
-        name="NetworkErrorScreen"
+        name='NetworkErrorScreen'
         component={NetworkErrorScreen}
         options={{
           gestureEnabled: false,
@@ -291,14 +291,14 @@ const RootNavigator = () => {
         }}
       />
       <Stack.Screen
-        name="MoreInfoActionDetail"
+        name='MoreInfoActionDetail'
         component={MoreInfoActionDetail}
         options={{
           headerShown: false,
         }}
       />
       <Stack.Screen
-        name="DetailPhotoUpload"
+        name='DetailPhotoUpload'
         component={DetailPhotoUpload}
         options={{
           gestureEnabled: false,
@@ -306,7 +306,7 @@ const RootNavigator = () => {
         }}
       />
       <Stack.Screen
-        name="DefaultCongratsScreen"
+        name='DefaultCongratsScreen'
         component={DefaultCongratsScreen}
         options={{
           gestureEnabled: false,
@@ -314,28 +314,28 @@ const RootNavigator = () => {
         }}
       />
       <Stack.Screen
-        name="TreeActionScreen"
+        name='TreeActionScreen'
         component={ActionScreen}
         options={{
           headerShown: false,
         }}
       />
       <Stack.Screen
-        name="CompostLogScreen"
+        name='CompostLogScreen'
         component={CompostLogScreen}
         options={{
           headerShown: false,
         }}
       />
       <Stack.Screen
-        name="SignUp"
+        name='SignUp'
         component={SignUpScreen}
         options={{
           headerShown: false,
         }}
       />
       <Stack.Screen
-        name="WelcomeScreen"
+        name='WelcomeScreen'
         component={WelcomeScreen}
         options={{
           headerShown: false,
@@ -343,7 +343,7 @@ const RootNavigator = () => {
         }}
       />
       <Stack.Screen
-        name="GetStarted"
+        name='GetStarted'
         component={OnboardingWelcome}
         options={{
           headerShown: false,
@@ -351,7 +351,7 @@ const RootNavigator = () => {
         }}
       />
       <Stack.Screen
-        name="OnboardingGoal"
+        name='OnboardingGoal'
         component={OnboardingGoal}
         options={{
           headerShown: false,
@@ -359,21 +359,21 @@ const RootNavigator = () => {
         }}
       />
       <Stack.Screen
-        name="OnboardingWin"
+        name='OnboardingWin'
         component={OnboardingWin}
         options={{
           headerShown: false,
         }}
       />
       <Stack.Screen
-        name="OnboardingLetsGo"
+        name='OnboardingLetsGo'
         component={OnboardingLetsGo}
         options={{
           headerShown: false,
         }}
       />
       <Stack.Screen
-        name="ProgramSelection"
+        name='ProgramSelection'
         component={ProgramScreen}
         options={{
           headerShown: false,
@@ -381,7 +381,7 @@ const RootNavigator = () => {
         }}
       />
       <Stack.Screen
-        name="PledgeScreen"
+        name='PledgeScreen'
         component={PledgeScreen}
         options={{
           headerShown: false,
@@ -389,7 +389,7 @@ const RootNavigator = () => {
         }}
       />
       <Stack.Screen
-        name="PledgeSuccessScreen"
+        name='PledgeSuccessScreen'
         component={PledgeSuccessScreen}
         options={{
           headerShown: false,
@@ -397,14 +397,14 @@ const RootNavigator = () => {
         }}
       />
       <Stack.Screen
-        name="ProgramDetailScreen"
+        name='ProgramDetailScreen'
         component={ProgramDetailsScreen}
         options={{
           headerShown: false,
         }}
       />
       <Stack.Screen
-        name="ProgramCongrats"
+        name='ProgramCongrats'
         component={ProgramCongrats}
         options={{
           headerShown: false,
@@ -412,7 +412,7 @@ const RootNavigator = () => {
         }}
       />
       <Stack.Screen
-        name="LeaderActionScreen"
+        name='LeaderActionScreen'
         component={LeaderActionScreen}
         options={{
           headerShown: false,
@@ -420,35 +420,35 @@ const RootNavigator = () => {
         }}
       />
       <Stack.Screen
-        name="CommitCareScreen"
+        name='CommitCareScreen'
         component={CommitCareScreen}
         options={{
           headerShown: false,
         }}
       />
       <Stack.Screen
-        name="ChooseMultiTrees"
+        name='ChooseMultiTrees'
         component={ChooseMultiTrees}
         options={{
           headerShown: false,
         }}
       />
       <Stack.Screen
-        name="GreatPicksScreen"
+        name='GreatPicksScreen'
         component={GreatPicksScreen}
         options={{
           headerShown: false,
         }}
       />
       <Stack.Screen
-        name="YardRightTree"
+        name='YardRightTree'
         component={YardRightTree}
         options={{
           headerShown: false,
         }}
       />
       <Stack.Screen
-        name="YardAvailableTrees"
+        name='YardAvailableTrees'
         component={YardAvailableTrees}
         options={{
           headerShown: false,
@@ -456,7 +456,7 @@ const RootNavigator = () => {
         }}
       />
       <Stack.Screen
-        name="AppUpdateScreen"
+        name='AppUpdateScreen'
         component={AppUpdateScreen}
         options={{
           headerShown: false,
@@ -464,15 +464,16 @@ const RootNavigator = () => {
       />
 
       <Stack.Screen
-        name="WebView"
+        name='WebView'
         component={WebViewScreen}
         options={{
-          headerBackTitleVisible: false,
-          headerTintColor: Colors.mainlyGreen,
-          headerStyle: {
-            backgroundColor: Colors.lightGreen,
-          },
-          title: "",
+          headerShown: false,
+          // headerBackTitleVisible: false,
+          // headerTintColor: Colors.mainlyGreen,
+          // headerStyle: {
+          //   backgroundColor: Colors.lightGreen,
+          // },
+          // title: "",
         }}
       />
     </Stack.Navigator>
@@ -482,7 +483,7 @@ const RootNavigator = () => {
 const Navigation = ({ colorScheme }: { colorScheme: ColorSchemeName }) => {
   const [data, setData] = useState(null);
   useEffect(() => {
-    LogRocket.init("vkwvfj/production-mobile-app");
+    LogRocket.init('vkwvfj/production-mobile-app');
   }, []);
 
   useEffect(() => {
@@ -490,20 +491,20 @@ const Navigation = ({ colorScheme }: { colorScheme: ColorSchemeName }) => {
       const initalUrl = await Linking.getInitialURL();
       if (initalUrl) setData(Linking.parse(initalUrl));
     };
-    Linking.addEventListener("url", () => null);
+    Linking.addEventListener('url', () => null);
     if (!data) {
       getInitalUrl();
     }
 
     return () => {
-      Linking.removeEventListener("url", () => null);
+      Linking.removeEventListener('url', () => null);
     };
   }, []);
 
   return (
     <NavigationContainer
       linking={LinkingConfiguration}
-      theme={colorScheme === "dark" ? DarkTheme : DefaultTheme}
+      theme={colorScheme === 'dark' ? DarkTheme : DefaultTheme}
     >
       <RootNavigator />
     </NavigationContainer>
