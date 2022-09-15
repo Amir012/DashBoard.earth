@@ -284,7 +284,7 @@ export const HandlePressStep = (
         !questionsLoading &&
         questionsData?.action?.forms?.nodes[0]?.questions?.nodes?.length > 0
       ) {
-        navigation.navigate('FormActionYardTree', {
+        navigation.navigate('FormActionScreen', {
           title: data?.action?.localeStrings?.title,
           description: data?.action?.localeStrings?.description,
           Image: data?.action?.photo?.url,
