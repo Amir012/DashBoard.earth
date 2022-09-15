@@ -261,7 +261,7 @@ export const styles = StyleSheet.create({
   },
   LaCityHeader: {
     ...Typography.Headinglarge,
-    marginHorizontal: 70,
+    marginHorizontal: 26,
     marginTop: 26,
     textAlign: 'center',
     color: Colors.mainlyGreen,

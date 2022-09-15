@@ -8,8 +8,9 @@ import { useRecoilValue } from 'recoil';
 import { LanguageData } from 'services/state';
 import Button from 'components/Button';
 
-const LAThankYouScreen = ({ navigation }) => {
+const LAThankYouScreen = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
+  const key = route?.params?.key;
 
   const handleGoBack = () => {
     navigation.goBack();
@@ -17,6 +18,7 @@ const LAThankYouScreen = ({ navigation }) => {
   const handleNext = () => {
     navigation.navigate('WebView', {
       uri: 'https://docs.google.com/forms/d/e/1FAIpQLSd7F-PS6AxgudVzs3QZhTEmlSKtnXZl7KWI1q3sQSGz6hl7BA/viewform?usp=sf_link',
+      key,
     });
   };
   return (

@@ -27,6 +27,16 @@ const OnboardingCityScreen = ({ navigation, route }) => {
   const { Segment } = useSegment();
   const language = useRecoilValue(LanguageData);
   const key = route?.params?.key;
+  const description = route?.params?.description;
+  const previousScreen = route?.params?.previousScreen;
+  const waitListTitle = LanguageTranslation(
+    'ONBOARDING_WAITLIST_TITLE',
+    language
+  );
+  const waitListAlternative = LanguageTranslation(
+    'ONBOARDING_WAITLIST_ALTERNATIVE TITLE',
+    language
+  );
   const [city, setCity] = useState('');
   const [email, setEmail] = useState('');
   const [firstName, setFirstName] = useState('');
@@ -41,7 +51,6 @@ const OnboardingCityScreen = ({ navigation, route }) => {
   const handleGoBack = () => {
     navigation.goBack();
   };
-
   useEffect(() => {
     if (emailError) setEmailError(undefined);
     if (firstNameError) setFirstNameError(undefined);
@@ -49,20 +58,22 @@ const OnboardingCityScreen = ({ navigation, route }) => {
   }, [email, firstName, lastName]);
 
   const handleNext = useCallback(() => {
-    if (!isNameValid(firstName)) {
-      setFirstNameError('Name is too long');
-      return;
-    }
+    if (key) {
+      if (!isNameValid(firstName)) {
+        setFirstNameError('Name is too long');
+        return;
+      }
 
-    if (!isNameValid(lastName)) {
-      setLastNameError('Name is too long');
-      return;
-    }
-    if (!isEmailValid(email)) {
-      setEmailError(
-        `${LanguageTranslation('email_incorrect_format', language)}`
-      );
-      return;
+      if (!isNameValid(lastName)) {
+        setLastNameError('Name is too long');
+        return;
+      }
+      if (!isEmailValid(email)) {
+        setEmailError(
+          `${LanguageTranslation('email_incorrect_format', language)}`
+        );
+        return;
+      }
     }
     if (key) {
       analytics.track('joined waitlist', {
@@ -83,7 +94,11 @@ const OnboardingCityScreen = ({ navigation, route }) => {
         city: city,
       });
     }
-    navigation.navigate('LAThankYouScreen');
+    if (previousScreen) {
+      navigation.navigate('LAThankYouScreen', { key: 'NonLAFlow' });
+    } else {
+      navigation.navigate('LAThankYouScreen', { key: 'LAFlow' });
+    }
   }, [email]);
 
   const notFilled =
@@ -91,6 +106,8 @@ const OnboardingCityScreen = ({ navigation, route }) => {
     firstName.length === 0 ||
     lastName.length === 0 ||
     city?.length === 0;
+
+  const notFilledLA = city.length === 0;
 
   return (
     <View style={styles.LaCityMain}>
@@ -113,7 +130,14 @@ const OnboardingCityScreen = ({ navigation, route }) => {
               />
             </TouchableOpacity>
             <Text style={styles.LaCityHeader}>
-              {LanguageTranslation('NON_RESIDENT_CITY_SEARCH_TITLE', language)}
+              {key
+                ? waitListTitle
+                  ? waitListTitle
+                  : 'Bring us to your city'
+                : waitListAlternative
+                ? waitListAlternative
+                : `We’re almost there.
+Bring us to your city`}
             </Text>
             <Text style={styles.LaCityDes}>
               {LanguageTranslation(
@@ -151,7 +175,11 @@ const OnboardingCityScreen = ({ navigation, route }) => {
               listViewDisplayed={true}
               enablePoweredByContainer={false}
               fetchDetails={true}
-              placeholder={LanguageTranslation('Search', language)}
+              placeholder={
+                description
+                  ? description
+                  : LanguageTranslation('Search', language)
+              }
               onPress={(data, details) => {
                 setCity(details?.name);
               }}
@@ -171,41 +199,48 @@ const OnboardingCityScreen = ({ navigation, route }) => {
                 types: '(cities)',
               }}
             />
-            {city ? (
+            {key ? (
               <>
-                <Input
-                  label={LanguageTranslation('EMAIL_ADDRESS', language)}
-                  right={
-                    <TextInput.Icon name={'email'} color={Colors.iconGray} />
-                  }
-                  error={emailError}
-                  inputStyle={styles.LaCityInput}
-                  value={email}
-                  onChangeText={setEmail}
-                  autoFocus
-                  textContentType='emailAddress'
-                  keyboardType='email-address'
-                  autoCapitalize='none'
-                  errorContainer={{ marginLeft: 11 }}
-                />
-                <Input
-                  label={LanguageTranslation('FIRST_NAME', language)}
-                  error={firstNameError}
-                  inputStyle={styles.LaCityInput}
-                  value={firstName}
-                  onChangeText={setFirstName}
-                  textContentType='givenName'
-                  errorContainer={{ marginLeft: 11 }}
-                />
-                <Input
-                  label={LanguageTranslation('LAST_NAME', language)}
-                  error={lastNameError}
-                  inputStyle={styles.LaCityInput}
-                  value={lastName}
-                  onChangeText={setLastName}
-                  textContentType='givenName'
-                  errorContainer={{ marginLeft: 11 }}
-                />
+                {city ? (
+                  <>
+                    <Input
+                      label={LanguageTranslation('EMAIL_ADDRESS', language)}
+                      right={
+                        <TextInput.Icon
+                          name={'email'}
+                          color={Colors.iconGray}
+                        />
+                      }
+                      error={emailError}
+                      inputStyle={styles.LaCityInput}
+                      value={email}
+                      onChangeText={setEmail}
+                      autoFocus
+                      textContentType='emailAddress'
+                      keyboardType='email-address'
+                      autoCapitalize='none'
+                      errorContainer={{ marginLeft: 11 }}
+                    />
+                    <Input
+                      label={LanguageTranslation('FIRST_NAME', language)}
+                      error={firstNameError}
+                      inputStyle={styles.LaCityInput}
+                      value={firstName}
+                      onChangeText={setFirstName}
+                      textContentType='givenName'
+                      errorContainer={{ marginLeft: 11 }}
+                    />
+                    <Input
+                      label={LanguageTranslation('LAST_NAME', language)}
+                      error={lastNameError}
+                      inputStyle={styles.LaCityInput}
+                      value={lastName}
+                      onChangeText={setLastName}
+                      textContentType='givenName'
+                      errorContainer={{ marginLeft: 11 }}
+                    />
+                  </>
+                ) : null}
               </>
             ) : null}
           </KeyboardAvoidingView>
@@ -216,7 +251,7 @@ const OnboardingCityScreen = ({ navigation, route }) => {
           type='primary'
           label={LanguageTranslation('JOIN_THE_WAITLIST', language)}
           onPress={handleNext}
-          disabled={notFilled}
+          disabled={key ? notFilled : notFilledLA}
         />
       </ImageBackground>
     </View>
