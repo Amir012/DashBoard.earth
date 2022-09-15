@@ -1,44 +1,50 @@
 import React, { useState } from 'react';
-import { View, Text, SafeAreaView, TouchableOpacity, ScrollView } from 'react-native';
+import { View, Text, SafeAreaView, TouchableOpacity, ScrollView, StyleSheet } from 'react-native';
 import BackArrow from 'assets/svg/back-dark.svg';
 import Colors from 'constants/Colors';
 import { styles } from '../styles';
 import { Checkbox } from 'react-native-paper';
 import Input from 'components/Input';
-import { LanguageTranslation } from 'utils/LanguageData';
-import { useRecoilState } from 'recoil';
-import { LanguageData } from 'services/state';
 import Button from 'components/Button';
+import Markdown from 'react-native-markdown-renderer';
+import Typography from 'constants/Typography';
 
-interface Props {}
-
-const CommitCareScreen: React.FC<Props> = ({ navigation, route }) => {
+const CommitCareScreen = ({commitToCareData, setVisible, onPressBack, onPress}) => {
   const [checked, setChecked] = useState(false);
   const [name, setName] = useState('');
-  const language = useRecoilState(LanguageData);
-  const backNavigation = () => {
-    navigation.goBack();
+  const handleSubmit = () => {
+    onPress(commitToCareData);
+    setVisible(false);
   };
+
+  const handleDisabled = () => {
+    let disabled = true;
+    if(name !== '' && checked === true){
+      disabled = false;
+    }
+    return disabled
+  };
+
   return (
     <SafeAreaView style={styles.commitMain}>
       <ScrollView style={styles.commitScroll}>
-        <TouchableOpacity onPress={backNavigation} style={styles.commitBackButton}>
+        <TouchableOpacity onPress={() => {
+        onPressBack(commitToCareData);
+        setVisible(false)}}
+        style={styles.commitBackButton}>
           <BackArrow />
         </TouchableOpacity>
-        <Text style={styles.commitTitle}>Commit to Care</Text>
-        <Text style={styles.commitSubTitle}>I agree to care for my new tree</Text>
-        <Text style={styles.commitDes}>
-          I promise to plant, take care, and watch them grow strong and healthy! I will plant them
-          at the address I have provided, and I agree to allow a program representative access to
-          check on the health of my tree.
-        </Text>
+        <Text style={styles.commitTitle}>{commitToCareData?.pageTitle}</Text>
+        <View style={{margin:26}}>
+          <Markdown style={mdStyles}>{commitToCareData?.question?.localeStrings?.richDescription ?? undefined}</Markdown>
+        </View>
         <View style={styles.commitRowView}>
           <Checkbox.Android
             onPress={() => setChecked(!checked)}
             status={checked ? 'checked' : 'unchecked'}
             checkBoxColor={Colors.boldGreenGround}
             />
-          <Text style={styles.commitAgreeText}>Yes, I agree to the terms of care.</Text>
+          <Text style={styles.commitAgreeText}>{commitToCareData?.question?.localeStrings?.label || "Yes, I agree to the terms of care."}</Text>
         </View>
         <Input
           label={'Type your name to sign'}
@@ -49,9 +55,59 @@ const CommitCareScreen: React.FC<Props> = ({ navigation, route }) => {
           autoCapitalize="none"
         />
       </ScrollView>
-      <Button style={styles.commitButton} label={'Submit Order'} 
-       onPress={()=> navigation.navigate("YardCongratsScreen")} />
+      <Button disabled={handleDisabled()} style={styles.commitButton} label={commitToCareData?.pageCta || 'Submit Order'} 
+       onPress={handleSubmit} />
     </SafeAreaView>
   );
 };
+
+export const mdStyles = StyleSheet.create({
+  heading2: {
+    ...Typography.Actiontitles,
+    textTransform: 'uppercase',
+    color: Colors.black,
+    letterSpacing: 0.5,
+    marginBottom: 0,
+  },
+  heading1: {
+    ...Typography.Actiontitles,
+    textTransform: 'uppercase',
+    color: Colors.black,
+    letterSpacing: 0.5,
+    marginBottom: 0,
+  },
+  heading4: {
+    ...Typography.Actiontitles,
+    textTransform: 'uppercase',
+    color: Colors.black,
+    letterSpacing: 0.5,
+    marginBottom: 0,
+  },
+  heading5: {
+    ...Typography.Actiontitles,
+    textTransform: 'uppercase',
+    color: Colors.black,
+    letterSpacing: 0.5,
+    marginBottom: 0,
+  },
+  checkbox: {
+    paddingBottom: 20,
+  },
+  heading3: {
+    fontSize: 13,
+    fontWeight: 'bold',
+    color: Colors.black,
+    letterSpacing: 0.5,
+    marginBottom: 0,
+  },
+  list_item: {
+    color: 'white',
+  },
+  text: {
+    ...Typography.Bodyregular,
+    color: Colors.mainlyGreen,
+    marginBottom: 0, // DO NOT CHANGE THIS, it breaks the design
+  },
+});
+
 export default CommitCareScreen;

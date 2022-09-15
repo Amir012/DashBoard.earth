@@ -38,6 +38,7 @@ import { analytics } from 'services/analytics';
 import { useSegment } from 'hooks/useSegment';
 import YardAvailableTrees from 'screens/ActionScreen/YardTreeFlow/YardAvailableTress';
 import YardRightTree from 'screens/ActionScreen/YardTreeFlow/YardRightTree';
+import CommitCareScreen from 'screens/ActionScreen/YardTreeFlow/CommitCareScreen';
 
 interface Props {
   questionsList: [];
@@ -58,6 +59,7 @@ const FormActionYardTree: React.FC<Props> = ({ route, navigation }) => {
   const [currentPageNum, setcurrentPageNum] = useState(0);
   const [visible, setVisible] = useState(false);
   const [visibleInfoWhole, setVisibleInfoWhole] = useState(false);
+  const [visibleCommitToCare, setVisibleCommitToCare] = useState(false);
   const [userFormId, setUserFormId] = useState(null);
   const [choiceListItems, setChoicelistItems] = useState([]);
   const [label, setLabel] = useState('');
@@ -68,6 +70,7 @@ const FormActionYardTree: React.FC<Props> = ({ route, navigation }) => {
   const [choiceValue, setChoiceValue] = useState([]);
   const [checkBoxValue, setCheckBoxValue] = useState([]);
   const [infoWholeImage, setInfoWholeImage] = useState(null);
+  const [commitToCareAction, setCommitToCareAction] = useState(null);
   const [questionsListLenght, setQuestionsListLenght] = useState([]);
   const [inputValue, setInputValue] = useState([]);
   const [multipleChoiceCounter, SetmultipleChoiceCounter] = useState(0);
@@ -241,7 +244,7 @@ const FormActionYardTree: React.FC<Props> = ({ route, navigation }) => {
 
   const submitButton = () => {
     if (
-      ['agree-to-terms-and-conditions', 'terms-and-conditions-question-ui'].includes(
+      ['agree-to-terms-and-conditions'].includes(
         TermsAndCondition?.questionType?.slug
       )
     ) {
@@ -258,7 +261,7 @@ const FormActionYardTree: React.FC<Props> = ({ route, navigation }) => {
 
   const submitButtonLable = () => {
     if (
-      ['agree-to-terms-and-conditions', 'terms-and-conditions-question-ui'].includes(
+      ['agree-to-terms-and-conditions'].includes(
         TermsAndCondition?.questionType?.slug
       )
     ) {
@@ -273,6 +276,7 @@ const FormActionYardTree: React.FC<Props> = ({ route, navigation }) => {
   };
 
   const getFormQuestions = (pageNumber: any) => {
+    setLoadingData(true);
     if (questionsList.length > 0) {
       let multiplAndBoxArray: any = [];
       setcurrentPageNum(pageNumber);
@@ -303,6 +307,10 @@ const FormActionYardTree: React.FC<Props> = ({ route, navigation }) => {
             : null
         )
       );
+      setVisibleInfoWhole(false);
+      setVisibleCommitToCare(false);
+      setCommitToCareAction(null);
+      setTermsAndCondition(0)
       setQuestionsListLenght(pagesSepratingArray[pageNumber]?.nodes);
       pagesSepratingArray[pageNumber]?.nodes?.filter((item) => {
         if (
@@ -321,7 +329,7 @@ const FormActionYardTree: React.FC<Props> = ({ route, navigation }) => {
           checkCount++;
         }
         if (
-          ['agree-to-terms-and-conditions', 'terms-and-conditions-question-ui'].includes(
+          ['agree-to-terms-and-conditions'].includes(
             item?.question?.questionType?.slug
           )
         ) {
@@ -334,6 +342,10 @@ const FormActionYardTree: React.FC<Props> = ({ route, navigation }) => {
         if(item?.question?.questionType?.slug === 'info-picture-whole-page'){
           setInfoWholeImage({ ...item, pageTitle: item?.pageTitle });
           setVisibleInfoWhole(true);
+        }
+        if(item?.question?.questionType?.slug === 'terms-and-conditions-question-ui'){
+          setCommitToCareAction({ ...item, pageTitle: item?.pageTitle });
+          setVisibleCommitToCare(true);
         }
         if (
           ['text', 'email', 'phone-number', 'numeric', 'signature', 'long-text'].includes(
@@ -711,13 +723,13 @@ const FormActionYardTree: React.FC<Props> = ({ route, navigation }) => {
                     </>
                   );
                 })}
-
+                {!commitToCareAction && !infoWholeImage ?
                 <Button
                   disabled={buttonDisabled}
                   onPress={() => submitButton()}
                   style={styles.buttonTitle}
                   label={submitButtonLable()}
-                />
+                /> : null}
                 <RBSheet
                   ref={sheetRef}
                   height={600}
@@ -758,6 +770,30 @@ const FormActionYardTree: React.FC<Props> = ({ route, navigation }) => {
               <YardRightTree 
                 infoData={infoWholeImage}
                 setVisible={setVisibleInfoWhole}
+                onPressBack={()=> getFormQuestions(currentPageNum - 1)}
+                onPress={handleSubmitTerms}
+              />
+          </View>
+        </Modal>
+        }
+
+        {commitToCareAction &&
+         <Modal
+          animationType={'slide'}
+          transparent={false}
+          onRequestClose={() => setVisibleCommitToCare(false)}
+          visible={visibleCommitToCare}                            
+        >
+          <View
+            style={{
+              borderRadius: 20,
+              width: "100%",
+              height:'100%',
+            }}
+          >
+              <CommitCareScreen 
+                commitToCareData={commitToCareAction}
+                setVisible={setVisibleCommitToCare}
                 onPressBack={()=> getFormQuestions(currentPageNum - 1)}
                 onPress={handleSubmitTerms}
               />

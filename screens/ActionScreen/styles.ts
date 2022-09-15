@@ -185,7 +185,7 @@ export const styles = StyleSheet.create({
   commitRowView: {
     flexDirection: 'row',
     justifyContent: 'flex-start',
-    marginHorizontal: 26,
+    marginHorizontal: 16,
     marginTop: 20,
     alignItems: 'center',
   },
