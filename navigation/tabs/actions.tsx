@@ -18,7 +18,6 @@ import CompostLogScreen from 'screens/ImpactScreens/CompostLogScreen';
 import CompostMoreInfo from 'screens/ImpactScreens/CompostMoreInfo';
 import DefaultCongratsScreen from 'screens/defaultScreen/defaultCongratsScreen';
 import GreatJobOverlay from 'screens/MapScreen/components/WellDoneOverlay/GreatJobOverlay';
-import FormActionYardTreeFlow from 'screens/FormActionScreen/FormActionYardTreeFlow';
 import YardCongratsScreen from 'screens/ActionScreen/YardTreeFlow/YardCongratsScreen';
 
 const ActionsStack = createStackNavigator<ActionsTabParamList>();
@@ -48,13 +47,6 @@ function ActionsNavigator({ navigation, route, ...others }) {
       <ActionsStack.Screen
         name="FormActionScreen"
         component={FormActionScreen}
-        options={{
-          headerShown: false,
-        }}
-      />
-      <ActionsStack.Screen
-        name="FormActionYardTree"
-        component={FormActionYardTreeFlow}
         options={{
           headerShown: false,
         }}

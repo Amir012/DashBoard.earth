@@ -1,4 +1,4 @@
-import Colors from '../../constants/Colors';
+import Colors from 'constants/Colors';
 
 export const Styles = ({ error }) => {
   return {
@@ -122,8 +122,8 @@ export const Styles = ({ error }) => {
       flexDirection: 'row',
     },
     subTitle: {
-      marginBottom: 24,
-      marginTop: 24,
+      marginVertical:10,    
+      textAlign: 'center',
       color: Colors.boldGreenGround,
       fontWeight: '700',
       fontSize: 20,

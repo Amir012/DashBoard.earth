@@ -463,6 +463,7 @@ export const ACTION_QUESTIONS = gql`
             nodes {
               pageNum
               pageTitle
+              pageCta
               questionOrder
               question {
                 localeStrings {
