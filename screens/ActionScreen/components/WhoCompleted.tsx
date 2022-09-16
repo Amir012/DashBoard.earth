@@ -71,7 +71,7 @@ const WhoCompleted: React.FC<Props> = ({ completors, totalCount, labelStyle, mem
             );
           })}
           {moreCompletorsCount ? (
-            <TitleText style={[styles.text, Typography.Timestamp, labelStyle]}>
+            <TitleText style={[styles.text,{marginLeft: completors.length <= 1 ? 5 : completors.length === 2 ? -5 : -15}, Typography.Timestamp, labelStyle]}>
               {moreCompletorsCount > 0 && `+${moreCompletorsCount} `}
               {members
                 ? LanguageTranslation('MEMBERS_CA', language[0])
@@ -105,7 +105,6 @@ const styles = StyleSheet.create({
   },
   text: {
     color: Colors.lightGround400,
-    marginLeft: -20,
   },
   noAvatarText: {
     textAlign: 'center',
