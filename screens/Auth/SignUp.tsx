@@ -29,7 +29,7 @@ import { GET_ORGANIZATION } from '../../modules/Actions';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { ACCESS_TOKEN } from 'services/storage';
 import RegularText from 'components/RegularText';
-import { termsURI } from 'services/links';
+import { EsTermsURI, termsURI } from 'services/links';
 import { analytics } from 'services/analytics';
 import { useSegment } from 'hooks/useSegment';
 import {
@@ -83,6 +83,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
     undefined
   );
   const setUserID = useSetRecoilState(LoggedInUserId);
+  const [defaultLanguage, setDefaultLanguage] = useState();
 
   const notFilled =
     password.length === 0 ||
@@ -192,7 +193,9 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
   }, [email, password, passwordConfirm]);
 
   const handleTermsPress = () => {
-    navigation.navigate('WebView', { uri: termsURI });
+    navigation.navigate('WebView', {
+      uri: defaultLanguage == 'es-mx' ? EsTermsURI : termsURI,
+    });
   };
 
   useEffect(() => {
@@ -205,6 +208,8 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     (async () => {
+      let selectedLanguage = await AsyncStorage.getItem('Language');
+      setDefaultLanguage(selectedLanguage);
       if (registerResponse) {
         const { userId, accessToken } = registerResponse?.register?.apiToken;
         setUserID(userId);

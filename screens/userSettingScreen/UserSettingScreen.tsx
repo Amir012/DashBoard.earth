@@ -1,11 +1,17 @@
 import React, { useEffect, useState, useCallback } from 'react';
-import { View, Text, TouchableOpacity, ImageBackground, Linking } from 'react-native';
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  ImageBackground,
+  Linking,
+} from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 import { styles } from './styles';
 import { analytics } from 'services/analytics';
 import { useSegment } from 'hooks/useSegment';
 import * as Updates from 'expo-updates';
-import { termsURI } from 'services/links';
+import { termsURI, EsTermsURI } from 'services/links';
 import { IS_LOGGED_IN } from 'modules/Auth';
 import { useRecoilState, useRecoilValue, useResetRecoilState } from 'recoil';
 import { BranchParamsList, LanguageData, LoggedInUserId } from 'services/state';
@@ -32,7 +38,6 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
   const BranchParams = useResetRecoilState(BranchParamsList);
   const languages = useRecoilState(LanguageData);
   const [language, setLanguage] = useState('');
-
   useEffect(() => {
     (async () => {
       const localStoreLanguage = await AsyncStorage.getItem('Language');
@@ -95,7 +100,9 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
     navigation.goBack();
   };
   const handleTermsLinkPress = () => {
-    navigation.navigate('WebView', { uri: termsURI });
+    navigation.navigate('WebView', {
+      uri: language == 'es-mx' ? EsTermsURI : termsURI,
+    });
   };
   const handleResetPasswordNavigation = () => {
     navigation.navigate('ResetPasswordScreen');
@@ -161,7 +168,10 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
             <SettingButton
               title={LanguageTranslation('ACCOUNT_DETAILS', languages[0])}
               onPress={handleUserDetail}
-              description={LanguageTranslation('ACCOUNT_DETAILS_SUBTITLE', languages[0])}
+              description={LanguageTranslation(
+                'ACCOUNT_DETAILS_SUBTITLE',
+                languages[0]
+              )}
             />
           </View>
           <View style={styles.languageBtnView}>
@@ -173,7 +183,10 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
                 style={[
                   styles.flexDirection,
                   {
-                    backgroundColor: language != 'en-us' ? Colors.waterGreen : Colors.lightGreen,
+                    backgroundColor:
+                      language != 'en-us'
+                        ? Colors.waterGreen
+                        : Colors.lightGreen,
                   },
                 ]}
                 onPress={() => handleEnglish()}
@@ -192,7 +205,10 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
                 style={[
                   styles.flexDirectionOne,
                   {
-                    backgroundColor: language === 'en-us' ? Colors.waterGreen : Colors.lightGreen,
+                    backgroundColor:
+                      language === 'en-us'
+                        ? Colors.waterGreen
+                        : Colors.lightGreen,
                   },
                 ]}
                 onPress={() => handleSpenish()}
@@ -203,7 +219,9 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
                   </View>
                   <Text style={[styles.languageTitle]}>español</Text>
                 </View>
-                <View style={{ marginRight: 10 }}>{language != 'en-us' && <CircleLanguage />}</View>
+                <View style={{ marginRight: 10 }}>
+                  {language != 'en-us' && <CircleLanguage />}
+                </View>
               </TouchableOpacity>
             </View>
           </View>
@@ -221,13 +239,19 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
                 </Text>
                 <View style={styles.popupBorder} />
                 <View style={styles.popupRowView}>
-                  <TouchableOpacity style={styles.popupViewOne} onPress={handleNotNow}>
+                  <TouchableOpacity
+                    style={styles.popupViewOne}
+                    onPress={handleNotNow}
+                  >
                     <Text style={styles.popupBtnText}>
                       {LanguageTranslation('NOT_NOW', languages[0])}
                     </Text>
                   </TouchableOpacity>
                   <View style={styles.popupVerticalBorder} />
-                  <TouchableOpacity style={styles.popupView} onPress={handleGoToSetting}>
+                  <TouchableOpacity
+                    style={styles.popupView}
+                    onPress={handleGoToSetting}
+                  >
                     <Text style={styles.popupBtnText}>
                       {LanguageTranslation('GO_TO_SETTINGS', languages[0])}
                     </Text>
@@ -250,21 +274,36 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
           <SettingButton
             onPress={handleDeleteAccountNavigation}
             title={LanguageTranslation('DELETE_ACCOUNT', languages[0])}
-            description={LanguageTranslation('DELETE_ACCOUNT_TEXT', languages[0])}
+            description={LanguageTranslation(
+              'DELETE_ACCOUNT_TEXT',
+              languages[0]
+            )}
           />
           <SettingButton
             onPress={handleResetPasswordNavigation}
             title={LanguageTranslation('RESET_PASSWORD', languages[0])}
-            description={LanguageTranslation('RESET_YOUR_PASSWORD_TEXT', languages[0])}
+            description={LanguageTranslation(
+              'RESET_YOUR_PASSWORD_TEXT',
+              languages[0]
+            )}
           />
           <SettingButton
             onPress={handleFormDownload}
             title={LanguageTranslation('FORMS_DOWNLOAD_CAP', languages[0])}
-            description={LanguageTranslation('FORM_DOWNLOAD_TEXT', languages[0])}
+            description={LanguageTranslation(
+              'FORM_DOWNLOAD_TEXT',
+              languages[0]
+            )}
           />
-          <TouchableOpacity onPress={handleTermsLinkPress} style={styles.settingTermsContainer}>
+          <TouchableOpacity
+            onPress={handleTermsLinkPress}
+            style={styles.settingTermsContainer}
+          >
             <RegularText style={styles.settingTermsLinkText}>
-              {LanguageTranslation('TERMS_CONDITIONS_PRIVACY_POLICY', languages[0])}
+              {LanguageTranslation(
+                'TERMS_CONDITIONS_PRIVACY_POLICY',
+                languages[0]
+              )}
             </RegularText>
           </TouchableOpacity>
           <Button

@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { View, TouchableOpacity, Text } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import BackBold from 'assets/svg/BackBold.svg';
@@ -11,7 +11,7 @@ import { useApolloClient, useQuery } from '@apollo/client';
 import Input from 'components/Input';
 import Colors from 'constants/Colors';
 import { analytics } from 'services/analytics';
-import { termsURI } from 'services/links';
+import { EsTermsURI, termsURI } from 'services/links';
 import { useSegment } from 'hooks/useSegment';
 import { useResetRecoilState } from 'recoil';
 import { LoggedInUserId } from '../../services/state';
@@ -23,6 +23,7 @@ import { TextInput } from 'react-native-paper';
 import { styles } from './styles';
 
 const Logout: React.FC = ({ userId }) => {
+  const [defaultLanguage, setDefaultLanguage] = useState();
   const resetList = useResetRecoilState(LoggedInUserId); // add state logic for swiches
   const client = useApolloClient();
   const navigation = useNavigation();
@@ -31,6 +32,13 @@ const Logout: React.FC = ({ userId }) => {
   });
   const { Segment } = useSegment();
   const language = useRecoilState(LanguageData);
+
+  useEffect(() => {
+    (async () => {
+      let selectedLanguage = await AsyncStorage.getItem('Language');
+      setDefaultLanguage(selectedLanguage);
+    })();
+  }, []);
 
   const handleLogout = useCallback(async () => {
     AsyncStorage.removeItem('pagination');
@@ -55,14 +63,19 @@ const Logout: React.FC = ({ userId }) => {
   }, []);
 
   const handleTermsLinkPress = () => {
-    navigation.navigate('WebView', { uri: termsURI });
+    navigation.navigate('WebView', {
+      uri: defaultLanguage == 'es-mx' ? EsTermsURI : termsURI,
+    });
   };
 
   return (
     <View style={styles.settingContainer}>
       <View style={styles.settingInner}>
         <View>
-          <TouchableOpacity style={styles.settingBackButton} onPress={() => navigation.goBack()}>
+          <TouchableOpacity
+            style={styles.settingBackButton}
+            onPress={() => navigation.goBack()}
+          >
             <BackBold width={18} color={Colors.touchResponsiveItems} />
           </TouchableOpacity>
           <Text style={[styles.settingHeaderTitle, Typography.HeadingMedium]}>
@@ -86,7 +99,10 @@ const Logout: React.FC = ({ userId }) => {
               </>
             )}
           </View>
-          <TouchableOpacity onPress={handleTermsLinkPress} style={styles.settingTermsContainer}>
+          <TouchableOpacity
+            onPress={handleTermsLinkPress}
+            style={styles.settingTermsContainer}
+          >
             <RegularText style={styles.settingTermsLinkText}>
               {LanguageTranslation('T&C', language[0])}
             </RegularText>
