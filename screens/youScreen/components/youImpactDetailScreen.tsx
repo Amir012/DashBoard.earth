@@ -132,12 +132,18 @@ const YouImpactDetailScreen: React.FC<Props> = ({
   const getIMpactTag1_1List = (item) => {
     const checkTag = item?.tag?.substr(11, 1);
     let array: any = [];
-    const impact1_1 = impactData1_1?.filter((item) => {
+    impactData1_1?.map((item) => {
       item?.impact?.dataTags?.map((value) => {
         const tag = value.substr(value.length - 1);
         const compareTag = value?.substr(11, 1);
         if (tag === '1' && checkTag === compareTag) {
-          array.push(item);
+          const arrayExist = array?.find((dataIs)=> dataIs?.actionId === item?.actionId)
+          const arrayIndex = array?.findIndex((dataIs)=> dataIs?.actionId === item?.actionId)
+          if(!arrayExist){
+            array.push({...item,impactUnitValue: item?.impact?.impactUnitValue});
+          }else if(arrayIndex >= 0){
+            array?.splice(arrayIndex, 1, { ...item,impactUnitValue: parseInt(item?.impact?.impactUnitValue) + parseInt(arrayExist?.impactUnitValue) });
+          }
         }
       });
     });
@@ -301,8 +307,8 @@ const YouImpactDetailScreen: React.FC<Props> = ({
                             <View>
                               <Text style={styles.actionName}>{item?.actionTitle}</Text>
                               <View style={styles.impactRowView1_1}>
-                                <TitleText style={[styles.youImpact1_2,{fontSize:countValue(item?.impact?.impactUnitValue * item?.totalCount)?.length >= 5 ? 24 : 35}]}>
-                                  {countValue(item?.impact?.impactUnitValue * item?.totalCount)}
+                                <TitleText style={[styles.youImpact1_2,{fontSize:countValue(item?.impactUnitValue * item?.totalCount)?.length >= 5 ? 24 : 35}]}>
+                                  {countValue(item?.impactUnitValue * item?.totalCount)}
                                 </TitleText>
                                 <View style={styles.impactVerticalBorderOne} />
                                 <TitleText
