@@ -255,7 +255,7 @@ export const GET_ALL_USER_IMPACTS = gql`
                 localeStrings {
                   title
                 }
-                userActions(condition: { userId: $userId }) {
+                userActions(condition: {complete: true, userId: $userId }) {
                   totalCount
                 }
                 actionImpacts {
