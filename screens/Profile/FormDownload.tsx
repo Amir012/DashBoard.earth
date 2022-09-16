@@ -22,9 +22,12 @@ const FormDownload: React.FC = ({ userId, route }) => {
   const navigation = useNavigation();
   const language = useRecoilState(LanguageData);
   const [formDataList, setFormDataList] = useState(null);
-  const [getFormUserAnswers, { data, loading }] = useLazyQuery(GET_FORMS_ANSWERS, {
-    fetchPolicy: 'network-only',
-  });
+  const [getFormUserAnswers, { data, loading }] = useLazyQuery(
+    GET_FORMS_ANSWERS,
+    {
+      fetchPolicy: 'network-only',
+    }
+  );
 
   useEffect(() => {
     (async () => {
@@ -38,7 +41,9 @@ const FormDownload: React.FC = ({ userId, route }) => {
   useEffect(() => {
     if (data && !loading) {
       const finalArray: any = [];
-      const uniqueList = [...new Set(data?.userForms?.nodes?.map((value) => value?.formId))];
+      const uniqueList = [
+        ...new Set(data?.userForms?.nodes?.map((value) => value?.formId)),
+      ];
       uniqueList?.map((item) => {
         let emptyArray: any = [];
         data?.userForms?.nodes?.map((formData) => {
@@ -74,7 +79,8 @@ const FormDownload: React.FC = ({ userId, route }) => {
           Owner: item?.owner?.displayName,
         });
       });
-      formName = formData?.nodes[0]?.form?.name?.split(' ')?.join('-') || 'FormList';
+      formName =
+        formData?.nodes[0]?.form?.name?.split(' ')?.join('-') || 'FormList';
       ws = XLSX.utils.json_to_sheet(finalResult);
       wb = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(wb, ws, formName);
@@ -88,7 +94,8 @@ const FormDownload: React.FC = ({ userId, route }) => {
       });
 
       Sharing.shareAsync(uri, {
-        mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        mimeType:
+          'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
         dialogTitle: 'MyWater data',
         UTI: 'com.microsoft.excel.xlsx',
       });
@@ -110,7 +117,9 @@ const FormDownload: React.FC = ({ userId, route }) => {
       />
       <Text style={styles.formUserName}>
         {userdata?.getCurrentUser?.displayName
-          ? `${LanguageTranslation('HEY', language[0])} ${userdata?.getCurrentUser?.displayName}`
+          ? `${LanguageTranslation('HEY', language[0])} ${
+              userdata?.getCurrentUser?.displayName
+            }`
           : null}
       </Text>
       <ImageBackground
@@ -119,19 +128,24 @@ const FormDownload: React.FC = ({ userId, route }) => {
       >
         <Image
           style={styles.formUserProfile}
-          resizeMode="cover"
+          resizeMode='cover'
           source={
             userdata?.getCurrentUser?.profilePicture
               ? { uri: userdata?.getCurrentUser?.profilePicture?.url }
               : require('../../assets/images/confirmation.png')
           }
         />
-        <ScrollView style={{ marginTop: 100 }} showsVerticalScrollIndicator={false}>
+        <ScrollView
+          style={{ marginTop: 100 }}
+          showsVerticalScrollIndicator={false}
+        >
           <Text style={styles.formHeader}>
             {LanguageTranslation('FORMS_DOWNLOAD', language[0])}
           </Text>
           <View style={styles.formInner}>
-            <View style={{ flex: 1, backgroundColor: Colors.warmNeutralGround }}>
+            <View
+              style={{ flex: 1, backgroundColor: Colors.warmNeutralGround }}
+            >
               {formDataList?.length > 0 ? (
                 formDataList?.map((item) => {
                   return (
