@@ -171,7 +171,7 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   return (
-    <SafeAreaView style={styles.LaAddressMain}>
+    <View style={styles.LaAddressMain}>
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         style={styles.LaAddressMain}
@@ -326,7 +326,7 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
           onPress={() => updateUserSetting()}
         />
       )}
-    </SafeAreaView>
+    </View>
   );
 };
 export default WelcomeScreen;
