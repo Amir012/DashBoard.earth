@@ -1,5 +1,12 @@
 import React, { useState } from 'react';
-import { View, Text, SafeAreaView, ScrollView, TouchableOpacity, Image } from 'react-native';
+import {
+  View,
+  Text,
+  SafeAreaView,
+  ScrollView,
+  TouchableOpacity,
+  Image,
+} from 'react-native';
 import { styles } from './styles';
 import BackBold from 'assets/svg/BackBold.svg';
 import { default as ProgressImage } from 'react-native-image-progress';
@@ -35,25 +42,22 @@ const PledgeScreen = ({ route, navigation }) => {
 
   const completeMutation = async () => {
     setLoading(true);
-    const SelectedUserActionItem = data?.userAction?.userActionItems?.nodes.find(
-      (item) => item?.actionItem?.id === stepData.id
-    );
+    const SelectedUserActionItem =
+      data?.userAction?.userActionItems?.nodes.find(
+        (item) => item?.actionItem?.id === stepData.id
+      );
     await completeUserAction({
       variables: { userActionItemId: SelectedUserActionItem?.id },
-      refetchQueries: [GET_PROGRAM_TRACK_ACTIONS, GET_PROGRAM_OBJECT_CARE_ACTIONS],
-    });
-    await complete({
-      variables: { userId: loggedInUserId, userActionId },
       refetchQueries: [
         GET_PROGRAM_TRACK_ACTIONS,
-        ACTION_DETAILS,
-        GET_PROGRAM_DISCOVERY_TRACKS,
         GET_PROGRAM_OBJECT_CARE_ACTIONS,
-        INCOMPLETE_USER_ACTIONS,
-        CURRENT_USER_DATA_AND_TREES,
       ],
     });
-    navigation.navigate('PledgeSuccessScreen', { stepData, data, userActionId });
+    navigation.navigate('PledgeSuccessScreen', {
+      stepData,
+      data,
+      userActionId,
+    });
     setLoading(false);
   };
   const handleBack = () => {
@@ -61,7 +65,10 @@ const PledgeScreen = ({ route, navigation }) => {
   };
   return (
     <SafeAreaView style={styles.pledgeMain}>
-      <ScrollView style={styles.pledgeScroll} showsVerticalScrollIndicator={false}>
+      <ScrollView
+        style={styles.pledgeScroll}
+        showsVerticalScrollIndicator={false}
+      >
         <View style={styles.headerView}>
           <TouchableOpacity onPress={handleBack}>
             <BackBold width={18} color={Colors.touchResponsiveItems} />
@@ -79,19 +86,25 @@ const PledgeScreen = ({ route, navigation }) => {
             </TouchableOpacity>
           </View> */}
         </View>
-        <Text style={styles.pledgeTitle}>{stepData?.localeStrings?.callToAction}</Text>
+        <Text style={styles.pledgeTitle}>
+          {stepData?.localeStrings?.callToAction}
+        </Text>
         <ProgressImage
           renderIndicator={() => <ActivityIndicator color={Colors.black} />}
           style={styles.pledgeImg}
           source={{ uri: stepData?.image?.url }}
         />
-        <Text style={styles.pledgeHeading}>{stepData?.localeStrings?.description}</Text>
+        <Text style={styles.pledgeHeading}>
+          {stepData?.localeStrings?.description}
+        </Text>
         <View style={styles.pledgeContainer}>
           <Checkbox.Android
             onPress={() => setChecked(!checked)}
             status={checked ? 'checked' : 'unchecked'}
           />
-          <Text style={styles.pledgeDes}>{stepData?.localeStrings?.richDescription}</Text>
+          <Text style={styles.pledgeDes}>
+            {stepData?.localeStrings?.richDescription}
+          </Text>
         </View>
       </ScrollView>
       {loading ? (
