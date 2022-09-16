@@ -209,7 +209,11 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
           variables: { userFormId: userFormId },
         });
         callAnalytics('action item - form completed');
-        navigation.replace('YardCongratsScreen', { stepData });      
+        if(stepData?.localeStrings?.richDescription || stepData?.image?.url || stepData?.localeStrings?.richCompletionConfirmation){
+          navigation.replace('YardCongratsScreen', { stepData });
+        }else{
+          setSuccess(true);
+        }
       }
   };
 
@@ -228,7 +232,11 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
       variables: { userFormId: userFormId },
     });
     callAnalytics('action item - form completed');
-    navigation.replace('YardCongratsScreen', { stepData });
+    if(stepData?.localeStrings?.richDescription || stepData?.image?.url || stepData?.localeStrings?.richCompletionConfirmation){
+      navigation.replace('YardCongratsScreen', { stepData });
+    }else{
+      setSuccess(true);
+    }  
   };
 
   const callAnalytics = (stringName) => {
@@ -535,7 +543,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
   };
 
   const handleBackPress = () => {
-    if(currentPageNum >= 1){
+    if(currentPageNum >= 1 && !success){
       getFormQuestions(currentPageNum - 1)
     }else{
       navigation.goBack();
