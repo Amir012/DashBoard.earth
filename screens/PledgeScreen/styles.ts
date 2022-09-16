@@ -29,9 +29,8 @@ export const styles = StyleSheet.create({
     color: Colors.primaryGround900,
   },
   pledgeImg: {
-    height: 173,
-    width: '45%',
-    marginHorizontal: 26,
+    height: 200,
+    width: '50%',
     resizeMode: 'cover',
     marginTop: 40,
     alignSelf: 'center',
@@ -49,7 +48,7 @@ export const styles = StyleSheet.create({
   },
   pledgeDes: {
     ...Typography.Bodyregular,
-    alignSelf:'center',
+    alignSelf: 'center',
     marginLeft: 15,
     color: Colors.black,
   },
@@ -79,7 +78,7 @@ export const styles = StyleSheet.create({
   },
   pledgeSuccessImg: {
     height: 211,
-    marginHorizontal: 26,
+    width: '100%',
     marginTop: 40,
     alignSelf: 'center',
   },
