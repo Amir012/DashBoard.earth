@@ -69,6 +69,7 @@ import PledgeScreen from 'screens/PledgeScreen/PledgeScreen';
 import PledgeSuccessScreen from 'screens/PledgeScreen/PledgeSuccessScreen';
 import OnboardingCityScreen from 'screens/OnboardingScreens/OnboardingCityScreen';
 import LAThankYouScreen from 'screens/OnboardingScreens/LAThankyouScreen';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const Stack = createStackNavigator();
 const androidWriteKey = 'EakT1zQn6Oz2PfaWa04q6ag2qhIy0sAx';
@@ -483,7 +484,13 @@ const RootNavigator = () => {
 const Navigation = ({ colorScheme }: { colorScheme: ColorSchemeName }) => {
   const [data, setData] = useState(null);
   useEffect(() => {
-    LogRocket.init('vkwvfj/production-mobile-app');
+    (async () => {
+      const userId: any = await AsyncStorage.getItem('USER_ID');
+      if (userId) {
+        LogRocket.init('vkwvfj/production-mobile-app');
+        LogRocket.identify(userId);
+      }
+    })();
   }, []);
 
   useEffect(() => {
