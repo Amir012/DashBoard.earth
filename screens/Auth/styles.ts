@@ -129,6 +129,7 @@ export const styles = StyleSheet.create({
   },
   LaAddressBackButton: {
     marginHorizontal: 26,
+    marginTop: 52,
     alignSelf: 'flex-start',
   },
   LaAddressTitle: {

@@ -162,7 +162,7 @@ const OnboardingWelcome: React.FC<Props> = ({ navigation }) => {
   };
 
   return (
-    <SafeAreaView style={styles.LaGetStartedMain}>
+    <View style={styles.LaGetStartedMain}>
       {loading ? (
         <ActivityIndicator
           color={Colors.boldGreenGround}
@@ -171,7 +171,12 @@ const OnboardingWelcome: React.FC<Props> = ({ navigation }) => {
         />
       ) : (
         <>
-          <View style={{ marginHorizontal: 26 }}>
+          <View
+            style={{
+              marginHorizontal: 26,
+              marginTop: 52,
+            }}
+          >
             <HeaderLanguage
               right
               title={'DASHBOARD.EARTH'}
@@ -216,7 +221,7 @@ const OnboardingWelcome: React.FC<Props> = ({ navigation }) => {
           </TouchableOpacity>
         </>
       )}
-    </SafeAreaView>
+    </View>
   );
 };
 export default OnboardingWelcome;
