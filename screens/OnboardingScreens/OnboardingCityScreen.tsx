@@ -77,21 +77,23 @@ const OnboardingCityScreen = ({ navigation, route }) => {
     }
     if (key) {
       analytics.track('joined waitlist', {
-        isLAResident: false,
         city: city,
       });
       Segment.trackWithProperties('joined waitlist', {
-        isLAResident: false,
         city: city,
       });
     } else {
+      analytics.people_set({ $isLAResident: 'true' });
       analytics.track('joined waitlist', {
-        isLAResident: true,
+        isLAResident: 'true',
         city: city,
       });
       Segment.trackWithProperties('joined waitlist', {
-        isLAResident: true,
+        isLAResident: 'true',
         city: city,
+      });
+      Segment.identifyWithTraits('joined waitlist', {
+        isLAResident: 'true',
       });
     }
     if (previousScreen) {
