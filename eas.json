@@ -4,10 +4,25 @@
       "ios": {
         "appName": "Dashboard.Earth",
         "bundleIdentifier": "com.dbe.dashboardearth"
+      },
+      "android": {
+        "serviceAccountKeyPath": "./google-services.json",
+        "track": "internal"
       }
     }
   },
   "build": {
+    "development": {
+      "releaseChannel": "3.2.1",
+      "ios": {
+        "scheme": "Dashboard.Earth",
+        "simulator": false
+      },
+      "android": {
+        "buildType": "apk",
+        "gradleCommand": ":app:assembleRelease"
+      }
+    },
     "preview": {
       "android": {
         "buildType": "apk"
@@ -25,6 +40,6 @@
   },
 
   "cli": {
-    "version": ">= 2.1.0"
+    "version": ">=0.50.0"
   }
 }
