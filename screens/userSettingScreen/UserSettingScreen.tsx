@@ -125,6 +125,7 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
   };
   const handleLogout = useCallback(async () => {
     AsyncStorage.removeItem('pagination');
+    AsyncStorage.removeItem('ADDRESS');
     AsyncStorage.removeItem(ACCESS_TOKEN).then(() => {
       navigation.reset({
         index: 0,

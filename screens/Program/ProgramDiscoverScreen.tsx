@@ -82,6 +82,7 @@ const ProgramDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const handleLogout = useCallback(async () => {
     AsyncStorage.removeItem('pagination');
+    AsyncStorage.removeItem('ADDRESS');
     AsyncStorage.removeItem(ACCESS_TOKEN).then(() => {
       navigation.reset({
         index: 0,

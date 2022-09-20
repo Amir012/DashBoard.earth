@@ -72,6 +72,7 @@ const SignInScreen: React.FC = ({ navigation }) => {
         const { userId, accessToken } = loginResponse?.login?.apiToken;
         await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
         await AsyncStorage.setItem('USER_ID', userId);
+        await AsyncStorage.setItem('ADDRESS', 'true');
 
         client.writeQuery({
           query: USER_ID,

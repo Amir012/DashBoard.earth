@@ -42,6 +42,7 @@ const Logout: React.FC = ({ userId }) => {
 
   const handleLogout = useCallback(async () => {
     AsyncStorage.removeItem('pagination');
+    AsyncStorage.removeItem('ADDRESS');
     AsyncStorage.removeItem(ACCESS_TOKEN).then(() => {
       navigation.reset({
         index: 0,

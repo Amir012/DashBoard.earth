@@ -26,6 +26,7 @@ const DeleteQueryScreen: React.FC = ({ navigation }) => {
 
   const handleLogout = useCallback(async () => {
     AsyncStorage.removeItem('pagination');
+    AsyncStorage.removeItem('ADDRESS');
     AsyncStorage.removeItem(ACCESS_TOKEN).then(() => {
       client.writeQuery({
         query: IS_LOGGED_IN,
