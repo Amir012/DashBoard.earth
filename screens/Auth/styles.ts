@@ -83,7 +83,7 @@ export const styles = StyleSheet.create({
     marginHorizontal: 26,
     marginTop: 26,
     textAlign: 'center',
-    color: Colors.warmNaturalType,
+    color: Colors.primaryGround900,
   },
   LaSignupInput: {
     marginTop: 22,
@@ -99,7 +99,7 @@ export const styles = StyleSheet.create({
     marginTop: 20,
     marginHorizontal: 26,
     textAlign: 'center',
-    color: Colors.warmNaturalType,
+    color: Colors.primaryGround900,
   },
   LaSignupLinkText: {
     ...Typography.hyperLinkSmall,
@@ -107,7 +107,7 @@ export const styles = StyleSheet.create({
     marginTop: 4,
     marginHorizontal: 26,
     textAlign: 'center',
-    color: Colors.warmNaturalType,
+    color: Colors.primaryGround900,
   },
   LaSignupButton: {
     marginHorizontal: 26,
