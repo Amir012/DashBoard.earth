@@ -13,7 +13,7 @@
   },
   "build": {
     "development": {
-      "releaseChannel": "3.3.6",
+      "releaseChannel": "staging-334",
       "ios": {
         "scheme": "Dashboard.Earth",
         "simulator": false
