@@ -36,7 +36,7 @@ import {
 } from 'modules/Actions';
 import { LogBox } from 'react-native';
 import { styles } from './styles';
-import { GET_ZIP_CODES } from 'modules/Auth';
+import { CURRENT_USER_DATA, GET_ZIP_CODES } from 'modules/Auth';
 
 interface Props {}
 
@@ -60,6 +60,14 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
       fetchPolicy: 'network-only',
     }
   );
+
+  const { data: userData, loading: userDataLoading } = useQuery(
+    CURRENT_USER_DATA,
+    {
+      fetchPolicy: 'network-only',
+    }
+  );
+
   const { data: zipCodeData } = useQuery(GET_ZIP_CODES, {
     fetchPolicy: 'network-only',
   });
@@ -86,10 +94,14 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
     (async () => {
       const user_id: any = await AsyncStorage.getItem('USER_ID');
       setUserId(user_id);
-      const Id: any = await AsyncStorage.getItem('ID');
-      setId(Id);
     })();
   });
+
+  useEffect(()=>{
+    if(userData){
+      setId(userData?.getCurrentUser?.userSetting?.id);
+    }
+  },[userData])
 
   useFocusEffect(
     React.useCallback(() => {
@@ -119,6 +131,7 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
           typeId: locationTypeId?.id,
         },
       });
+      await AsyncStorage.setItem('ADDRESS', 'true' );
       await UpdateUserSetting({
         variables: {
           zip: parseInt(zipCode),

@@ -23,12 +23,14 @@ import CompareVersion from 'utils/VersionCheck';
 import { useMutation } from '@apollo/client';
 import { ActivityIndicator } from 'react-native-paper';
 import OnboardingWelcome from 'screens/OnboardingScreens/OnboardingGetStarted';
+import WelcomeScreen from 'screens/Auth/WelcomeScreen';
 import { GET_PROGRAM_TRACK_ACTIONS } from 'modules/Program';
 import Colors from 'constants/Colors';
 
 export const MainNavigation = ({ navigation }) => {
   const client = useApolloClient();
   const [isLoggedIn, setLoggedIn] = useState(null);
+  const [isAddress, setAddress] = useState(null);
   const [isUpdate, setUpdate] = useState(false);
   const [loadings, setLoading] = useState(false);
   const [loadingsLangugaeData, setLoadingsLangugaeData] = useState(false);
@@ -60,6 +62,7 @@ export const MainNavigation = ({ navigation }) => {
     (async () => {
       const token: any = await AsyncStorage.getItem(ACCESS_TOKEN);
       const userId: any = await AsyncStorage.getItem('USER_ID');
+      const address: any =await AsyncStorage.getItem('ADDRESS' );
       const selectedLanguage = await AsyncStorage.getItem('Language');
       if (selectedLanguage) {
         setLoadingsLangugaeData(true);
@@ -68,6 +71,7 @@ export const MainNavigation = ({ navigation }) => {
         });
       }
       setUserId(userId);
+      setAddress(address);
       setLoggedIn(token);
       const ParamsList = await Branch.getLatestReferringParams();
       setBranchParams(ParamsList);
@@ -167,7 +171,14 @@ export const MainNavigation = ({ navigation }) => {
   return (
     <>
       {isLoggedIn ? (
-        <>{isUpdate ? navigteFunction() : <BottomTabNavigator {...{ navigation }} />}</>
+        <>{isUpdate ? navigteFunction() : 
+          <>
+          {isAddress ? <BottomTabNavigator {...{ navigation }} />
+          :
+          <WelcomeScreen {...{ navigation }} />}
+          </>
+          }
+        </>
       ) : (
         <>{isUpdate ? navigteFunction() : <OnboardingWelcome {...{ navigation }} />}</>
       )}
