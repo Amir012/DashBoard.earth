@@ -268,7 +268,8 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
   return (
     <View style={styles.LaSignupMain}>
       <ImageBackground
-        style={{ width: '100%', height: '100%' }}
+        style={{ width: '100%', height: '102%' }}
+        resizeMode='cover'
         source={require('../../assets/images/signupBackground.png')}
       >
         <TouchableOpacity
@@ -278,11 +279,11 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
           <FontAwesome
             name='angle-left'
             size={32}
-            color={Colors.warmNeutralGround}
+            color={Colors.primaryGround900}
           />
         </TouchableOpacity>
         <Text style={styles.LaSignupTitle}>{'Join Dashboard.Earth'}</Text>
-        <ScrollView keyboardShouldPersistTaps='handled'>
+        <ScrollView keyboardShouldPersistTaps='handled' bounces={false}>
           <KeyboardAvoidingView
             behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
           >
@@ -296,7 +297,6 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
                 error={emailError}
                 inputStyle={styles.LaSignupInput}
                 colorProp={Colors.primaryGround900}
-                activeOutlineColor={Colors.lightGreen}
                 value={email}
                 onChangeText={setEmail}
                 autoFocus
@@ -311,7 +311,6 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
                 label={LanguageTranslation('FIRST_NAME', language)}
                 error={firstNameError}
                 colorProp={Colors.primaryGround900}
-                activeOutlineColor={Colors.lightGreen}
                 value={firstName}
                 inputStyle={styles.LaSignupInputOne}
                 style={styles.input}
@@ -327,7 +326,6 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
                 colorProp={Colors.primaryGround900}
                 ref={lastNameRef}
                 inputStyle={styles.LaSignupInputOne}
-                activeOutlineColor={Colors.lightGreen}
                 style={styles.input}
                 value={lastName}
                 onChangeText={setLastName}
@@ -341,7 +339,6 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
                 inputStyle={styles.LaSignupInputOne}
                 ref={passwordRef}
                 colorProp={Colors.primaryGround900}
-                activeOutlineColor={Colors.lightGreen}
                 right={
                   <TextInput.Icon
                     name={PVisible ? 'eye' : 'eye-off'}
@@ -361,7 +358,6 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
               <Input
                 errorContainer={{ marginLeft: 11 }}
                 ref={passwordConfirmRef}
-                activeOutlineColor={Colors.lightGreen}
                 inputStyle={styles.LaSignupInputOne}
                 colorProp={Colors.primaryGround900}
                 right={
