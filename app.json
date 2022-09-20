@@ -38,7 +38,7 @@
     "updates": {
       "enabled": true,
       "fallbackToCacheTimeout": 0,
-      "url": "https://u.expo.dev/1ee0b452-ba8c-42dc-8fba-95c780dca758"
+      "url": "https://u.expo.dev/995048cc-ae4b-48ea-b632-13f56cd92cac"
     },
     "assetBundlePatterns": ["**/*"],
     "ios": {

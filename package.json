@@ -8,7 +8,8 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "releaseChannel": "eas build -p all --profile development",
-    "submit": "eas submit -p ios"
+    "submit": "eas submit -p ios",
+    "update": "eas update --branch staging-334"
   },
   "dependencies": {
     "@config-plugins/react-native-branch": "^3.0.0",
