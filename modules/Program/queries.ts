@@ -62,7 +62,9 @@ export const IS_CURRENT_USER_GROUP_LEADER = gql`
         groupsByTrackGroupTrackIdAndGroupId {
           totalCount
           nodes {
-            groupMembershipsByEntityId(condition: { isOwner: true, actorId: $userId }) {
+            groupMembershipsByEntityId(
+              condition: { isOwner: true, actorId: $userId }
+            ) {
               nodes {
                 id
                 entity {
@@ -118,7 +120,9 @@ export const GET_PROGRAM_LOCALE_LEADER = gql`
       nodes {
         id
         name
-        groupsByTrackGroupTrackIdAndGroupId(filter: { bounds: { contains: $location } }) {
+        groupsByTrackGroupTrackIdAndGroupId(
+          filter: { bounds: { contains: $location } }
+        ) {
           nodes {
             id
             name
@@ -145,8 +149,14 @@ export const GET_PROGRAM_LOCALE_LEADER = gql`
 `;
 
 export const IS_USER_LIES_IN_POLYGON = gql`
-  query eventPhotoUploadValidation($actionItemId: UUID!, $photoLocation: GeoJSON!) {
-    actionItems(condition: { id: $actionItemId }, filter: { poly: { contains: $photoLocation } }) {
+  query eventPhotoUploadValidation(
+    $actionItemId: UUID!
+    $photoLocation: GeoJSON!
+  ) {
+    actionItems(
+      condition: { id: $actionItemId }
+      filter: { poly: { contains: $photoLocation } }
+    ) {
       nodes {
         id
         poly {
@@ -162,7 +172,10 @@ export const IS_USER_LIES_IN_POLYGON = gql`
 
 export const IS_USER_LIES_IN_POLYGON_FOR_HOME_LOCATION = gql`
   query homePhotoUploadValidation($userId: UUID!, $photoLocation: GeoJSON!) {
-    userSettings(condition: { userId: $userId }, filter: { bounds: { contains: $photoLocation } }) {
+    userSettings(
+      condition: { userId: $userId }
+      filter: { bounds: { contains: $photoLocation } }
+    ) {
       nodes {
         createdAt
         bounds {
@@ -220,7 +233,10 @@ export const GET_PROGRAM_TRACKS = gql`
         }
       }
     }
-    boundsTrack: tracks(filter: { feedOrder: { isNull: false } }, orderBy: FEED_ORDER_ASC) {
+    boundsTrack: tracks(
+      filter: { feedOrder: { isNull: false } }
+      orderBy: FEED_ORDER_ASC
+    ) {
       totalCount
       nodes {
         ownerId
@@ -276,7 +292,11 @@ export const GET_PROGRAM_TRACKS = gql`
                 hours
               }
               callToAction
-              userActions(condition: { userId: $userId }, orderBy: UPDATED_AT_DESC, first: 10) {
+              userActions(
+                condition: { userId: $userId }
+                orderBy: UPDATED_AT_DESC
+                first: 10
+              ) {
                 totalCount
                 nodes {
                   action {
@@ -292,7 +312,10 @@ export const GET_PROGRAM_TRACKS = gql`
         }
       }
     }
-    TrackWithoutFilter: tracks(filter: { feedOrder: { isNull: false } }, orderBy: FEED_ORDER_ASC) {
+    TrackWithoutFilter: tracks(
+      filter: { feedOrder: { isNull: false } }
+      orderBy: FEED_ORDER_ASC
+    ) {
       totalCount
       nodes {
         ownerId
@@ -345,7 +368,11 @@ export const GET_PROGRAM_TRACKS = gql`
                 hours
               }
               callToAction
-              userActions(condition: { userId: $userId }, orderBy: UPDATED_AT_DESC, first: 10) {
+              userActions(
+                condition: { userId: $userId }
+                orderBy: UPDATED_AT_DESC
+                first: 10
+              ) {
                 totalCount
                 nodes {
                   action {
@@ -417,7 +444,11 @@ export const GET_PROGRAM_TRACKS = gql`
                 hours
               }
               callToAction
-              userActions(condition: { userId: $userId }, orderBy: UPDATED_AT_DESC, first: 10) {
+              userActions(
+                condition: { userId: $userId }
+                orderBy: UPDATED_AT_DESC
+                first: 10
+              ) {
                 totalCount
                 nodes {
                   action {
@@ -458,7 +489,10 @@ export const GET_PROGRAM_DISCOVERY_TRACKS = gql`
         }
       }
     }
-    userActions(condition: { userId: $userId, complete: true }, orderBy: UPDATED_AT_DESC) {
+    userActions(
+      condition: { userId: $userId, complete: true }
+      orderBy: UPDATED_AT_DESC
+    ) {
       nodes {
         action {
           title
@@ -537,7 +571,11 @@ export const GET_PROGRAM_DISCOVERY_TRACKS = gql`
                 hours
               }
               callToAction
-              userActions(condition: { userId: $userId }, orderBy: UPDATED_AT_DESC, first: 10) {
+              userActions(
+                condition: { userId: $userId }
+                orderBy: UPDATED_AT_DESC
+                first: 10
+              ) {
                 totalCount
                 nodes {
                   action {
@@ -602,10 +640,17 @@ export const GET_PROGRAM_ACTION_IN_PROGRESS = gql`
         totalCount
         nodes {
           displayName
-          userActions(condition: { complete: false, trackId: $trackId }, orderBy: CREATED_AT_DESC) {
+          userActions(
+            condition: { complete: false, trackId: $trackId }
+            orderBy: CREATED_AT_DESC
+          ) {
             nodes {
               complete
-              userActionItems(first: 1, condition: { complete: true }, orderBy: CREATED_AT_DESC) {
+              userActionItems(
+                first: 1
+                condition: { complete: true }
+                orderBy: CREATED_AT_DESC
+              ) {
                 nodes {
                   id
                   action {
@@ -639,7 +684,10 @@ export const GET_NEED_TO_VERIFY_ACTIONS = gql`
           displayName
           userActions(
             condition: { complete: true, trackId: $trackId }
-            filter: { verified: { notEqualTo: true }, or: { rejected: { notEqualTo: true } } }
+            filter: {
+              verified: { notEqualTo: true }
+              or: { rejected: { notEqualTo: true } }
+            }
           ) {
             nodes {
               createdAt
@@ -717,7 +765,10 @@ export const GET_PROGRAM_OBJECT_CARE_ACTIONS = gql`
     $typeId: UUID
     $ownerId: UUID!
   ) {
-    userActions(condition: { userId: $userId, complete: true }, orderBy: UPDATED_AT_DESC) {
+    userActions(
+      condition: { userId: $userId, complete: true }
+      orderBy: UPDATED_AT_DESC
+    ) {
       nodes {
         action {
           isRecurring
@@ -741,84 +792,83 @@ export const GET_PROGRAM_OBJECT_CARE_ACTIONS = gql`
       }
     }
     track(id: $trackId) {
-        id
-        name
-        objects(condition: { ownerId: $userId }) {
-          totalCount
-          nodes {
-            objectAttributes {
-              nodes {
-                text
-                objectTypeAttribute {
-                  name
-                }
-                value {
-                  id
-                  name
-                }
+      id
+      name
+      objects(condition: { ownerId: $userId }) {
+        totalCount
+        nodes {
+          objectAttributes {
+            nodes {
+              text
+              objectTypeAttribute {
+                name
+              }
+              value {
+                id
+                name
               }
             }
-            createdAt
-            id
+          }
+          createdAt
+          id
+          name
+          description
+          photo
+          track {
             name
-            description
-            photo
-            track {
-              name
-            }
-            type {
-              name
-              impactsByImpactObjectTypeId {
-                nodes {
-                  name
-                  dataTags
-                  description
-                  richDescription
-                  impactUnitValue
-                  unitValue
-                }
+          }
+          type {
+            name
+            impactsByImpactObjectTypeId {
+              nodes {
+                name
+                dataTags
+                description
+                richDescription
+                impactUnitValue
+                unitValue
               }
-              objectTypeAttributes {
-                nodes {
-                  name
-                  objectTypeValuesByAttrId {
-                    nodes {
-                      name
-                      objectTypeValueTracks(condition: { ownerId: $ownerId }) {
-                        nodes {
-                          trackId
-                          track {
-                            type {
-                              name
-                            }
+            }
+            objectTypeAttributes {
+              nodes {
+                name
+                objectTypeValuesByAttrId {
+                  nodes {
+                    name
+                    objectTypeValueTracks(condition: { ownerId: $ownerId }) {
+                      nodes {
+                        trackId
+                        track {
+                          type {
                             name
-                            trackActions(orderBy: TRACK_ORDER_ASC) {
-                              nodes {
-                                action {
-                                  id
-                                  localeStrings {
-                                    title
-                                    discoveryDescription
-                                  }
+                          }
+                          name
+                          trackActions(orderBy: TRACK_ORDER_ASC) {
+                            nodes {
+                              action {
+                                id
+                                localeStrings {
                                   title
                                   discoveryDescription
-                                  timeRequired {
-                                    days
-                                    hours
-                                    months
-                                    minutes
-                                  }
-                                  description
-                                  photo
-                                  isRecurring
-                                  recurringInterval {
-                                    seconds
-                                    minutes
-                                    hours
-                                    days
-                                    months
-                                    years
-                                  }
+                                }
+                                title
+                                discoveryDescription
+                                timeRequired {
+                                  days
+                                  hours
+                                  months
+                                  minutes
+                                }
+                                description
+                                photo
+                                isRecurring
+                                recurringInterval {
+                                  seconds
+                                  minutes
+                                  hours
+                                  days
+                                  months
+                                  years
                                 }
                               }
                             }
@@ -829,39 +879,39 @@ export const GET_PROGRAM_OBJECT_CARE_ACTIONS = gql`
                   }
                 }
               }
-              tracks(condition: { typeId: $typeId, ownerId: $ownerId }) {
-                totalCount
-                nodes {
-                  name
-                  dataTags
-                  trackActions(orderBy: TRACK_ORDER_ASC) {
-                    nodes {
-                      trackOrder
-                      action {
-                        id
-                        localeStrings {
-                          title
-                          discoveryDescription
-                        }
+            }
+            tracks(condition: { typeId: $typeId, ownerId: $ownerId }) {
+              totalCount
+              nodes {
+                name
+                dataTags
+                trackActions(orderBy: TRACK_ORDER_ASC) {
+                  nodes {
+                    trackOrder
+                    action {
+                      id
+                      localeStrings {
                         title
                         discoveryDescription
-                        timeRequired {
-                          days
-                          hours
-                          months
-                          minutes
-                        }
-                        description
-                        photo
-                        isRecurring
-                        recurringInterval {
-                          seconds
-                          minutes
-                          hours
-                          days
-                          months
-                          years
-                        }
+                      }
+                      title
+                      discoveryDescription
+                      timeRequired {
+                        days
+                        hours
+                        months
+                        minutes
+                      }
+                      description
+                      photo
+                      isRecurring
+                      recurringInterval {
+                        seconds
+                        minutes
+                        hours
+                        days
+                        months
+                        years
                       }
                     }
                   }
@@ -871,6 +921,7 @@ export const GET_PROGRAM_OBJECT_CARE_ACTIONS = gql`
           }
         }
       }
+    }
   }
 `;
 
@@ -889,7 +940,9 @@ export const GET_PROGRAM_TRACK_ACTIONS = gql`
         discoveryDescription
       }
       ownerId
-      groupsByTrackGroupTrackIdAndGroupId(filter: { bounds: { contains: $location } }) {
+      groupsByTrackGroupTrackIdAndGroupId(
+        filter: { bounds: { contains: $location } }
+      ) {
         nodes {
           description
           name
@@ -938,7 +991,10 @@ export const GET_PROGRAM_TRACK_ACTIONS = gql`
             id
             photo
             title
-            allUserActions: userActions(orderBy: UPDATED_AT_DESC, condition: { verified: true }) {
+            allUserActions: userActions(
+              orderBy: UPDATED_AT_DESC
+              condition: { verified: true }
+            ) {
               totalCount
               nodes {
                 user {
@@ -956,7 +1012,10 @@ export const GET_PROGRAM_TRACK_ACTIONS = gql`
                 updatedAt
               }
             }
-            userActions(orderBy: UPDATED_AT_DESC, condition: { userId: $userId }) {
+            userActions(
+              orderBy: UPDATED_AT_DESC
+              condition: { userId: $userId }
+            ) {
               totalCount
               nodes {
                 user {
@@ -1015,7 +1074,9 @@ export const GET_SOCIAL_ACTION_AND_IMPACT = gql`
         }
         action {
           activityFeedText
-          impactsByActionImpactActionIdAndImpactId(filter: { dataTags: { contains: "order-1" } }) {
+          impactsByActionImpactActionIdAndImpactId(
+            filter: { dataTags: { contains: "order-1" } }
+          ) {
             nodes {
               description
               impactUnitValue
@@ -1023,6 +1084,14 @@ export const GET_SOCIAL_ACTION_AND_IMPACT = gql`
           }
         }
       }
+    }
+  }
+`;
+
+export const GET_SINGLE_TRACK_NAME = gql`
+  query getTrackName($trackId: UUID!) {
+    track(id: $trackId) {
+      name
     }
   }
 `;

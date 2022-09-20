@@ -16,7 +16,12 @@ import {
   GET_TRACK_NAME,
   GET_USER_TRACKS,
 } from 'modules/Actions';
-import { useRecoilState, useRecoilValue, useResetRecoilState, useSetRecoilState } from 'recoil';
+import {
+  useRecoilState,
+  useRecoilValue,
+  useResetRecoilState,
+  useSetRecoilState,
+} from 'recoil';
 import {
   deepLinkModal,
   LanguageData,
@@ -32,6 +37,7 @@ import ProgramEmptyActionCard from './components/ProgramActionEmptyCard';
 import { useApolloClient, useLazyQuery, useQuery } from '@apollo/client';
 import {
   GET_PROGRAM_DISCOVERY_TRACKS,
+  GET_SINGLE_TRACK_NAME,
   GET_USER_LOCATION,
   GET_USER_MEMBERSHIP,
   IS_CURRENT_USER_MEMBER_OF_ANY_GROUP,
@@ -144,34 +150,47 @@ const ProgramDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
     })();
   }, [objectTypeError, objectTypeData]);
 
-  const [getProgramtracks, { data, loading }] = useLazyQuery(GET_PROGRAM_DISCOVERY_TRACKS, {
-    fetchPolicy: 'no-cache',
-  });
+  const [getProgramtracks, { data, loading }] = useLazyQuery(
+    GET_PROGRAM_DISCOVERY_TRACKS,
+    {
+      fetchPolicy: 'no-cache',
+    }
+  );
 
-  const [userLanguage, { data: languageData, loading: languageLoading }] = useLazyQuery(
-    GET_LANGUAGE_VARIABLES,
+  const [getTrackName, { data: singleTrackdata }] = useLazyQuery(
+    GET_SINGLE_TRACK_NAME,
+    {
+      fetchPolicy: 'no-cache',
+    }
+  );
+
+  const [userLanguage, { data: languageData, loading: languageLoading }] =
+    useLazyQuery(GET_LANGUAGE_VARIABLES, {
+      fetchPolicy: 'network-only',
+    });
+
+  const { data: trackTypeData, loading: trackTypeLoading } = useQuery(
+    GET_TRACK_TYPES,
     {
       fetchPolicy: 'network-only',
     }
   );
+  const [trackName, { data: trackNameData, loading: TrackLoading }] =
+    useLazyQuery(GET_TRACK_NAME, {
+      fetchPolicy: 'network-only',
+    });
 
-  const { data: trackTypeData, loading: trackTypeLoading } = useQuery(GET_TRACK_TYPES, {
-    fetchPolicy: 'network-only',
-  });
-  const [trackName, { data: trackNameData, loading: TrackLoading }] = useLazyQuery(GET_TRACK_NAME, {
-    fetchPolicy: 'network-only',
-  });
+  const [userTracks, { data: userTracksData, loading: TrackDataLoading }] =
+    useLazyQuery(GET_USER_TRACKS, {
+      fetchPolicy: 'network-only',
+    });
 
-  const [userTracks, { data: userTracksData, loading: TrackDataLoading }] = useLazyQuery(
-    GET_USER_TRACKS,
+  const { data: locationTypeData, loading: locationTypeLoading } = useQuery(
+    USER_LOCATION_TYPE,
     {
       fetchPolicy: 'network-only',
     }
   );
-
-  const { data: locationTypeData, loading: locationTypeLoading } = useQuery(USER_LOCATION_TYPE, {
-    fetchPolicy: 'network-only',
-  });
   const [
     isCurrentUserGroupMemberOfAnyGroup,
     {
@@ -195,22 +214,26 @@ const ProgramDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
         setLocaleLeader(currentuserlocalLeaderData?.groupMemberships?.nodes);
       }
     }
-  }, [currentuserlocalLeaderData, currentuserlocalLeaderLoading, currentuserlocalLeaderError]);
+  }, [
+    currentuserlocalLeaderData,
+    currentuserlocalLeaderLoading,
+    currentuserlocalLeaderError,
+  ]);
 
-  const [getUserLocation, { data: locationData, loading: locationLoading }] = useLazyQuery(
-    GET_USER_LOCATION,
-    {
+  const [getUserLocation, { data: locationData, loading: locationLoading }] =
+    useLazyQuery(GET_USER_LOCATION, {
       fetchPolicy: 'no-cache',
-    }
-  );
+    });
 
   useEffect(() => {
     if (!locationLoading && locationData) {
       const location = {
         type: 'Point',
         coordinates: [
-          locationData?.userSettings?.nodes[0]?.location?.geojson?.coordinates[0],
-          locationData?.userSettings?.nodes[0]?.location?.geojson?.coordinates[1],
+          locationData?.userSettings?.nodes[0]?.location?.geojson
+            ?.coordinates[0],
+          locationData?.userSettings?.nodes[0]?.location?.geojson
+            ?.coordinates[1],
         ],
       };
       if (locationData?.userSettings?.nodes[0]?.bounds) {
@@ -250,7 +273,9 @@ const ProgramDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     if (trackTypeData && !trackTypeLoading) {
-      var careData = trackTypeData?.trackTypes?.nodes?.find((item) => item?.ref === 'CARE');
+      var careData = trackTypeData?.trackTypes?.nodes?.find(
+        (item) => item?.ref === 'CARE'
+      );
       setTrackTypeData(careData);
     }
   }, [trackTypeData, trackTypeLoading]);
@@ -278,11 +303,17 @@ const ProgramDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
     }
     if (data && data?.userTracks && !loading && objectTypeData) {
       let completeData: any = [];
-      const trackIds = [...new Set(data?.userTracks?.nodes?.map((item) => item?.track?.id))];
+      const trackIds = [
+        ...new Set(data?.userTracks?.nodes?.map((item) => item?.track?.id)),
+      ];
       for (let i = 0; i < trackIds?.length; i++) {
-        const idExist = data?.tracks?.nodes.find((item) => trackIds[i] === item?.id);
+        const idExist = data?.tracks?.nodes.find(
+          (item) => trackIds[i] === item?.id
+        );
         if (idExist) {
-          let existData = data?.tracks?.nodes.find((item) => trackIds[i] === item?.id);
+          let existData = data?.tracks?.nodes.find(
+            (item) => trackIds[i] === item?.id
+          );
           let dueDate = false;
           let careData = MatureTreeRecuringCA(
             objectTypeData?.objectTypes?.nodes,
@@ -290,7 +321,10 @@ const ProgramDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
           );
           const { matureActionsArray } = careData;
           matureActionsArray?.map((item) => {
-            if (!dueDate && ['Now', 'Today'].includes(getRecurringDay(item, data))) {
+            if (
+              !dueDate &&
+              ['Now', 'Today'].includes(getRecurringDay(item, data))
+            ) {
               dueDate = true;
             }
           });
@@ -309,6 +343,7 @@ const ProgramDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
         let trackIdIS = ParamsList?.trackId;
         if (trackIdIS) {
           await trackName({ variables: { trackId: trackIdIS } });
+          await getTrackName({ variables: { trackId: trackIdIS } });
         }
       })();
     }
@@ -330,16 +365,37 @@ const ProgramDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
               const trackIdExist = userTracksData?.userTracks?.nodes?.find(
                 (item) => item?.trackId == trackIdIS
               );
-              const item = programTrackList?.find((track) => track?.id == trackIdIS);
+              const item = programTrackList?.find(
+                (track) => track?.id == trackIdIS
+              );
               if (trackIdIS && actionIdIs) {
                 if (userTracksData && trackNameData) {
                   if (trackNameData?.track === null) {
+                    analytics.track('deep linking - taken to path preview', {
+                      trackName: singleTrackdata?.track?.name,
+                    });
+                    Segment.trackWithProperties(
+                      'deep linking - taken to path preview',
+                      {
+                        trackName: singleTrackdata?.track?.name,
+                      }
+                    );
                     navigation.replace('ProgramSelection');
                   } else if (trackNameData?.track !== null) {
-                    const actionIdData = trackNameData?.trackActions?.nodes?.find(
-                      (item) => item?.action?.id == actionIdIs
-                    );
+                    const actionIdData =
+                      trackNameData?.trackActions?.nodes?.find(
+                        (item) => item?.action?.id == actionIdIs
+                      );
                     if (trackNameData && trackIdExist && actionIdData) {
+                      analytics.track('deep linking - taken to action', {
+                        trackName: trackNameData?.track?.name,
+                      });
+                      Segment.trackWithProperties(
+                        'deep linking - taken to action',
+                        {
+                          trackName: trackNameData?.track?.name,
+                        }
+                      );
                       navigation.navigate('ActionScreen', {
                         trackTitle: trackNameData?.track?.name,
                         id: actionIdData?.action?.id,
@@ -349,6 +405,15 @@ const ProgramDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
                       });
                       SetBranchDeepLink(true);
                     } else if (trackIdExist?.trackId) {
+                      analytics.track('deep linking - taken to path detail', {
+                        trackName: trackNameData?.track?.name,
+                      });
+                      Segment.trackWithProperties(
+                        'deep linking - taken to path detail',
+                        {
+                          trackName: trackNameData?.track?.name,
+                        }
+                      );
                       navigation.navigate('ProgramsDetail', {
                         ownerId: item?.ownerId,
                         trackId: item?.id,
@@ -356,6 +421,15 @@ const ProgramDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
                       });
                       SetBranchDeepLink(true);
                     } else if (!trackIdExist) {
+                      analytics.track('deep linking - taken to path preview', {
+                        trackName: singleTrackdata?.track?.name,
+                      });
+                      Segment.trackWithProperties(
+                        'deep linking - taken to path preview',
+                        {
+                          trackName: singleTrackdata?.track?.name,
+                        }
+                      );
                       navigation.replace('ProgramSelection');
                     }
                   }
@@ -363,6 +437,15 @@ const ProgramDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
               } else if (ParamsList?.trackId) {
                 if (trackNameData?.track !== null) {
                   if (trackIdExist?.trackId) {
+                    analytics.track('deep linking - taken to path detail', {
+                      trackName: trackNameData?.track?.name,
+                    });
+                    Segment.trackWithProperties(
+                      'deep linking - taken to path detail',
+                      {
+                        trackName: trackNameData?.track?.name,
+                      }
+                    );
                     navigation.navigate('ProgramsDetail', {
                       ownerId: item?.ownerId,
                       trackId: item?.id,
@@ -370,6 +453,15 @@ const ProgramDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
                     });
                     SetBranchDeepLink(true);
                   } else if (!trackIdExist) {
+                    analytics.track('deep linking - taken to path preview', {
+                      trackName: singleTrackdata?.track?.name,
+                    });
+                    Segment.trackWithProperties(
+                      'deep linking - taken to path preview',
+                      {
+                        trackName: singleTrackdata?.track?.name,
+                      }
+                    );
                     navigation.replace('ProgramSelection');
                   }
                 }
@@ -381,6 +473,12 @@ const ProgramDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
           data?.user?.userTracks?.nodes?.length === 0 &&
           programTrackList?.length === 0
         ) {
+          analytics.track('deep linking - taken to path preview', {
+            trackName: singleTrackdata?.track?.name,
+          });
+          Segment.trackWithProperties('deep linking - taken to path preview', {
+            trackName: singleTrackdata?.track?.name,
+          });
           navigation.replace('ProgramSelection');
         }
       })();
@@ -395,13 +493,22 @@ const ProgramDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
             {LanguageTranslation('MY_PROGRAMS', language[0])}
           </Text>
           {loadingTrack ? (
-            <ActivityIndicator style={{ flex: 1 }} color={Colors.black} size={'small'} />
+            <ActivityIndicator
+              style={{ flex: 1 }}
+              color={Colors.black}
+              size={'small'}
+            />
           ) : (
-            <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
+            <ScrollView
+              contentContainerStyle={styles.scroll}
+              showsVerticalScrollIndicator={false}
+            >
               {programTrackList?.length > 0 ? (
                 <View style={{ marginTop: 10 }}>
                   {programTrackList?.map((item, i) => {
-                    return <ProgramActionCard item={item} navigation={navigation} />;
+                    return (
+                      <ProgramActionCard item={item} navigation={navigation} />
+                    );
                   })}
                 </View>
               ) : (
@@ -410,7 +517,10 @@ const ProgramDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
               <Button
                 onPress={() => handlePress()}
                 style={styles.btn}
-                label={LanguageTranslation('GO_TO_MAIN_PROGRAM_LIST', language[0])}
+                label={LanguageTranslation(
+                  'GO_TO_MAIN_PROGRAM_LIST',
+                  language[0]
+                )}
                 labelStyle={Typography.ButtonCopy}
               />
             </ScrollView>

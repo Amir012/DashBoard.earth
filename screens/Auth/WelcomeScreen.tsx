@@ -17,13 +17,14 @@ import Button from 'components/Button';
 import { TextInput } from 'react-native-paper';
 import {
   BranchParamsList,
+  hasBranchDeepLink,
   LanguageData,
   LocationTypeData,
 } from 'services/state';
 import { useRecoilState, useRecoilValue } from 'recoil';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { useFocusEffect } from '@react-navigation/native';
-import { useMutation, useQuery } from '@apollo/client';
+import { useLazyQuery, useMutation, useQuery } from '@apollo/client';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import LoadingButton from 'components/LoadinButton';
 import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplete';
@@ -37,6 +38,7 @@ import {
 import { LogBox } from 'react-native';
 import { styles } from './styles';
 import { CURRENT_USER_DATA, GET_ZIP_CODES } from 'modules/Auth';
+import { GET_SINGLE_TRACK_NAME } from 'modules/Program';
 
 interface Props {}
 
@@ -53,6 +55,7 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const ParamsList = useRecoilValue(BranchParamsList);
   const [Coordinates, setCoordinates] = useState(null);
   const [description, setDescription] = useState('');
+  const hasBranchDeepLinkValue = useRecoilValue(hasBranchDeepLink);
 
   const { data: locationTypeData, loading: locationTypeLoading } = useQuery(
     USER_LOCATION_TYPE,
@@ -65,6 +68,13 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
     CURRENT_USER_DATA,
     {
       fetchPolicy: 'network-only',
+    }
+  );
+
+  const [getTrackName, { data: singleTrackdata }] = useLazyQuery(
+    GET_SINGLE_TRACK_NAME,
+    {
+      fetchPolicy: 'no-cache',
     }
   );
 
@@ -97,11 +107,22 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
     })();
   });
 
-  useEffect(()=>{
-    if(userData){
+  useEffect(() => {
+    if (userData) {
       setId(userData?.getCurrentUser?.userSetting?.id);
     }
-  },[userData])
+  }, [userData]);
+
+  useEffect(() => {
+    if (hasBranchDeepLinkValue === false) {
+      (async () => {
+        let trackIdIS = ParamsList?.trackId;
+        if (trackIdIS) {
+          await getTrackName({ variables: { trackId: trackIdIS } });
+        }
+      })();
+    }
+  }, [ParamsList]);
 
   useFocusEffect(
     React.useCallback(() => {
@@ -131,7 +152,7 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
           typeId: locationTypeId?.id,
         },
       });
-      await AsyncStorage.setItem('ADDRESS', 'true' );
+      await AsyncStorage.setItem('ADDRESS', 'true');
       await UpdateUserSetting({
         variables: {
           zip: parseInt(zipCode),
@@ -166,6 +187,18 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
       Segment.track('onboarding - address');
       if (ZipData) {
         if (ParamsList?.trackId || ParamsList?.actionId) {
+          analytics.track(
+            'deep linking - taken through onboarding to path preview',
+            {
+              trackName: singleTrackdata?.track?.name,
+            }
+          );
+          Segment.trackWithProperties(
+            'deep linking - taken through onboarding to path preview',
+            {
+              trackName: singleTrackdata?.track?.name,
+            }
+          );
           navigation.navigate('ProgramSelection');
         } else {
           navigation.navigate('OnboardingGoal');
