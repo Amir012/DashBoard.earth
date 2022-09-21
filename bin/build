@@ -6,7 +6,7 @@ expo build:ios --non-interactive --type archive --release-channel staging-332
 
 echo "Downloading latest ipa..."
 
-curl -o /tmp/app-stage-332.ipa "$(expo url:ipa --non-interactive)"
+curl -o /tmp/app-stage-400.ipa "$(expo url:ipa --non-interactive)"
 
 expo build:android -t apk --non-interactive --release-channel staging-332
 

@@ -7,10 +7,14 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
+    "build": "eas build -p all --profile development",
+    "build-prod": "eas build -p all --profile production",
     "build-android": "eas build -p android --profile development",
     "build-ios": "eas build -p ios --profile development",
+    "build-ios-prod": "eas build -p ios --profile production",
     "submit": "eas submit -p ios",
-    "update": "eas update --branch staging-334"
+    "update": "eas update --branch staging-400",
+    "update-prod": "eas update --branch production-400"
   },
   "dependencies": {
     "@config-plugins/react-native-branch": "^3.0.0",

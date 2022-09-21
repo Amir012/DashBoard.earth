@@ -13,7 +13,7 @@
   },
   "build": {
     "development": {
-      "channel": "staging-334",
+      "channel": "staging-400",
       "ios": {
         "scheme": "Dashboard.Earth",
         "simulator": false
@@ -36,7 +36,17 @@
     "preview3": {
       "developmentClient": true
     },
-    "production": {}
+    "production": {
+      "channel": "production-400",
+      "ios": {
+        "scheme": "Dashboard.Earth",
+        "simulator": false
+      },
+      "android": {
+        "buildType": "apk",
+        "gradleCommand": ":app:assembleRelease"
+      }
+    }
   },
 
   "cli": {
