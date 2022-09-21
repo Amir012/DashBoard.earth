@@ -7,6 +7,8 @@ import {
   GET_GROUPS,
   GET_USER_LOCATION,
   IS_CURRENT_USER_MEMBER_OF_ANY_GROUP,
+  GET_SINGLE_TRACK_NAME,
+  GET_SINGLE_ACTION_NAME,
 } from 'modules/Program';
 import BackBold from 'assets/svg/BackBold.svg';
 import Colors from 'constants/Colors';
@@ -75,18 +77,24 @@ const ProgramScreen: React.FC<Props> = ({ navigation, route }) => {
     navigation.navigate('ProgramDetailScreen', { param: item, GroupsData });
   };
 
-  const [getProgramtracks, { data, loading }] = useLazyQuery(GET_PROGRAM_TRACKS, {
-    fetchPolicy: 'no-cache',
-  });
+  const [getProgramtracks, { data, loading }] = useLazyQuery(
+    GET_PROGRAM_TRACKS,
+    {
+      fetchPolicy: 'no-cache',
+    }
+  );
 
   const [getGroups, { data: GroupsData }] = useLazyQuery(GET_GROUPS, {
     fetchPolicy: 'no-cache',
   });
 
-  const { data: locationData, loading: locationLoading } = useQuery(GET_USER_LOCATION, {
-    variables: { userId: loggedInUserId },
-    fetchPolicy: 'no-cache',
-  });
+  const { data: locationData, loading: locationLoading } = useQuery(
+    GET_USER_LOCATION,
+    {
+      variables: { userId: loggedInUserId },
+      fetchPolicy: 'no-cache',
+    }
+  );
 
   const {
     data: currentuserlocalLeaderData,
@@ -97,24 +105,45 @@ const ProgramScreen: React.FC<Props> = ({ navigation, route }) => {
     fetchPolicy: 'network-only',
   });
 
-  const [userLanguage, { data: languageData, loading: languageLoading }] = useLazyQuery(
-    GET_LANGUAGE_VARIABLES,
+  const [getTrackName, { data: singleTrackdata }] = useLazyQuery(
+    GET_SINGLE_TRACK_NAME,
+    {
+      fetchPolicy: 'no-cache',
+    }
+  );
+
+  const [getActionName, { data: singleActiondata }] = useLazyQuery(
+    GET_SINGLE_ACTION_NAME,
+    {
+      fetchPolicy: 'no-cache',
+    }
+  );
+
+  const [userLanguage, { data: languageData, loading: languageLoading }] =
+    useLazyQuery(GET_LANGUAGE_VARIABLES, {
+      fetchPolicy: 'network-only',
+    });
+
+  const { data: trackTypeData, loading: trackTypeLoading } = useQuery(
+    GET_TRACK_TYPES,
     {
       fetchPolicy: 'network-only',
     }
   );
 
-  const { data: trackTypeData, loading: trackTypeLoading } = useQuery(GET_TRACK_TYPES, {
-    fetchPolicy: 'network-only',
-  });
+  const { data: objectTypeData, loading: objectTypeLoading } = useQuery(
+    GET_OBJECT_TYPES,
+    {
+      fetchPolicy: 'network-only',
+    }
+  );
 
-  const { data: objectTypeData, loading: objectTypeLoading } = useQuery(GET_OBJECT_TYPES, {
-    fetchPolicy: 'network-only',
-  });
-
-  const { data: locationTypeData, loading: locationTypeLoading } = useQuery(USER_LOCATION_TYPE, {
-    fetchPolicy: 'network-only',
-  });
+  const { data: locationTypeData, loading: locationTypeLoading } = useQuery(
+    USER_LOCATION_TYPE,
+    {
+      fetchPolicy: 'network-only',
+    }
+  );
 
   useEffect(() => {
     setUserID(loggedInUserId);
@@ -134,7 +163,11 @@ const ProgramScreen: React.FC<Props> = ({ navigation, route }) => {
         setLocaleLeader(currentuserlocalLeaderData?.groupMemberships?.nodes);
       }
     }
-  }, [currentuserlocalLeaderData, currentuserlocalLeaderLoading, currentuserlocalLeaderError]);
+  }, [
+    currentuserlocalLeaderData,
+    currentuserlocalLeaderLoading,
+    currentuserlocalLeaderError,
+  ]);
 
   useEffect(() => {
     if (languageData && !languageLoading) {
@@ -144,7 +177,9 @@ const ProgramScreen: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     if (trackTypeData && !trackTypeLoading) {
-      var careData = trackTypeData?.trackTypes?.nodes?.find((item) => item?.ref === 'CARE');
+      var careData = trackTypeData?.trackTypes?.nodes?.find(
+        (item) => item?.ref === 'CARE'
+      );
       setTrackTypeData(careData);
     }
   }, [trackTypeData, trackTypeLoading]);
@@ -167,8 +202,10 @@ const ProgramScreen: React.FC<Props> = ({ navigation, route }) => {
       const location = {
         type: 'Point',
         coordinates: [
-          locationData?.userSettings?.nodes[0]?.location?.geojson?.coordinates[0],
-          locationData?.userSettings?.nodes[0]?.location?.geojson?.coordinates[1],
+          locationData?.userSettings?.nodes[0]?.location?.geojson
+            ?.coordinates[0],
+          locationData?.userSettings?.nodes[0]?.location?.geojson
+            ?.coordinates[1],
         ],
       };
       setLocation(location);
@@ -180,9 +217,8 @@ const ProgramScreen: React.FC<Props> = ({ navigation, route }) => {
           userId: loggedInUserId,
           location: {
             type: 'Point',
-            coordinates: locationData?.userSettings?.nodes[0]?.location?.geojson?.coordinates || [
-              0, 0,
-            ],
+            coordinates: locationData?.userSettings?.nodes[0]?.location?.geojson
+              ?.coordinates || [0, 0],
           },
         },
       });
@@ -190,9 +226,8 @@ const ProgramScreen: React.FC<Props> = ({ navigation, route }) => {
         variables: {
           location: {
             type: 'Point',
-            coordinates: locationData?.userSettings?.nodes[0]?.location?.geojson?.coordinates || [
-              0, 0,
-            ],
+            coordinates: locationData?.userSettings?.nodes[0]?.location?.geojson
+              ?.coordinates || [0, 0],
           },
         },
       });
@@ -212,7 +247,8 @@ const ProgramScreen: React.FC<Props> = ({ navigation, route }) => {
       const unique = [
         ...new Set(
           localeLeader[0]?.map(
-            (item) => item?.entity?.tracksByTrackGroupGroupIdAndTrackId?.nodes[0]?.id
+            (item) =>
+              item?.entity?.tracksByTrackGroupGroupIdAndTrackId?.nodes[0]?.id
           )
         ),
       ];
@@ -237,9 +273,23 @@ const ProgramScreen: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     if (hasBranchDeepLinkValue === false) {
+      (async () => {
+        let trackIdIS = ParamsList?.trackId;
+        if (trackIdIS) {
+          await getTrackName({ variables: { trackId: trackIdIS } });
+          await getActionName({ variables: { actionId: ParamsList?.actionId }})
+        }
+      })();
+    }
+  }, [ParamsList]);
+
+  useEffect(() => {
+    if (hasBranchDeepLinkValue === false) {
       if (ParamsList?.trackId) {
         if (programsList?.length > 0) {
-          const ProgramData = programsList?.find((item) => item?.id == ParamsList?.trackId);
+          const ProgramData = programsList?.find(
+            (item) => item?.id == ParamsList?.trackId
+          );
           if (ProgramData) {
             navigation.navigate('ProgramDetailScreen', {
               param: ProgramData,
@@ -247,6 +297,20 @@ const ProgramScreen: React.FC<Props> = ({ navigation, route }) => {
               deepLink: true,
             });
           } else {
+            analytics.track(
+              'deep linking - taken through onboarding to unavailable path message',
+              {
+                trackName: singleTrackdata?.track?.name,
+                actionName: singleActiondata?.action?.title
+              }
+            );
+            Segment.trackWithProperties(
+              'deep linking - taken through onboarding to unavailable path message',
+              {
+                trackName: singleTrackdata?.track?.name,
+                actionName: singleActiondata?.action?.title
+              }
+            );
             SetBranchDeepLink(true);
             setSelectionModal(true);
           }
@@ -256,7 +320,13 @@ const ProgramScreen: React.FC<Props> = ({ navigation, route }) => {
   }, [programsList]);
 
   return (
-    <Screen style={{ paddingTop: 40, paddingBottom: 15, backgroundColor: Colors.waterGreen }}>
+    <Screen
+      style={{
+        paddingTop: 40,
+        paddingBottom: 15,
+        backgroundColor: Colors.waterGreen,
+      }}
+    >
       <ScrollView style={styles.programMain}>
         {route?.params?.Previous_Screen === 'LAWin' ? null : (
           <TouchableOpacity
@@ -270,7 +340,11 @@ const ProgramScreen: React.FC<Props> = ({ navigation, route }) => {
           {LanguageTranslation('PROGRAMS', language[0])}
         </Text>
         {loadingTrack ? (
-          <ActivityIndicator style={styles.indicator} color={Colors.black} size={'small'} />
+          <ActivityIndicator
+            style={styles.indicator}
+            color={Colors.black}
+            size={'small'}
+          />
         ) : (
           <View style={styles.programContainer}>
             {programsList.length > 0 ? (
@@ -296,7 +370,7 @@ const ProgramScreen: React.FC<Props> = ({ navigation, route }) => {
               }
             </Text>
             <Button
-              label="browse paths"
+              label='browse paths'
               style={styles.modalBtn}
               onPress={() => setSelectionModal(false)}
             />
