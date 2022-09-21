@@ -387,15 +387,29 @@ const ProgramDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
                         (item) => item?.action?.id == actionIdIs
                       );
                     if (trackNameData && trackIdExist && actionIdData) {
-                      analytics.track('deep linking - taken to action', {
-                        trackName: trackNameData?.track?.name,
-                      });
-                      Segment.trackWithProperties(
-                        'deep linking - taken to action',
-                        {
+                      if(deeplinkModalValue){
+                        analytics.track('deep linking - taken through onboarding to action', {
                           trackName: trackNameData?.track?.name,
-                        }
-                      );
+                          actionName: actionIdData?.action?.title
+                        });
+                        Segment.trackWithProperties(
+                          'deep linking - taken through onboarding to action',{
+                            trackName: trackNameData?.track?.name,
+                            actionName: actionIdData?.action?.title
+                          }
+                        );
+                      }else{
+                        analytics.track('deep linking - taken to action', {
+                          trackName: trackNameData?.track?.name,
+                          actionName: actionIdData?.action?.title
+                        });
+                        Segment.trackWithProperties(
+                          'deep linking - taken to action',{
+                            trackName: trackNameData?.track?.name,
+                            actionName: actionIdData?.action?.title
+                          }
+                        );
+                      }
                       navigation.navigate('ActionScreen', {
                         trackTitle: trackNameData?.track?.name,
                         id: actionIdData?.action?.id,

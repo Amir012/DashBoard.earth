@@ -4,7 +4,6 @@
     "slug": "Dashboard-Earth",
     "version": "3.0.9",
     "sdkVersion": "45.0.0",
-    "owner": "dashboard",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "dashboard-earth",

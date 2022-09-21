@@ -1095,3 +1095,11 @@ export const GET_SINGLE_TRACK_NAME = gql`
     }
   }
 `;
+
+export const GET_SINGLE_ACTION_NAME = gql`
+query getActionName($actionId: UUID!) {
+  action(id: $actionId) {
+    title
+  }
+}
+`;

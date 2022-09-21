@@ -8,6 +8,7 @@ import {
   GET_USER_LOCATION,
   IS_CURRENT_USER_MEMBER_OF_ANY_GROUP,
   GET_SINGLE_TRACK_NAME,
+  GET_SINGLE_ACTION_NAME,
 } from 'modules/Program';
 import BackBold from 'assets/svg/BackBold.svg';
 import Colors from 'constants/Colors';
@@ -106,6 +107,13 @@ const ProgramScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const [getTrackName, { data: singleTrackdata }] = useLazyQuery(
     GET_SINGLE_TRACK_NAME,
+    {
+      fetchPolicy: 'no-cache',
+    }
+  );
+
+  const [getActionName, { data: singleActiondata }] = useLazyQuery(
+    GET_SINGLE_ACTION_NAME,
     {
       fetchPolicy: 'no-cache',
     }
@@ -269,6 +277,7 @@ const ProgramScreen: React.FC<Props> = ({ navigation, route }) => {
         let trackIdIS = ParamsList?.trackId;
         if (trackIdIS) {
           await getTrackName({ variables: { trackId: trackIdIS } });
+          await getActionName({ variables: { actionId: ParamsList?.actionId }})
         }
       })();
     }
@@ -292,12 +301,14 @@ const ProgramScreen: React.FC<Props> = ({ navigation, route }) => {
               'deep linking - taken through onboarding to unavailable path message',
               {
                 trackName: singleTrackdata?.track?.name,
+                actionName: singleActiondata?.action?.title
               }
             );
             Segment.trackWithProperties(
               'deep linking - taken through onboarding to unavailable path message',
               {
                 trackName: singleTrackdata?.track?.name,
+                actionName: singleActiondata?.action?.title
               }
             );
             SetBranchDeepLink(true);
