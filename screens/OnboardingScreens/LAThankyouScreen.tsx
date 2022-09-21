@@ -14,6 +14,7 @@ const LAThankYouScreen = ({ navigation, route }) => {
 
   const handleGoBack = () => {
     navigation.goBack();
+    navigation.goBack();
   };
   const handleNext = () => {
     navigation.navigate('WebView', {

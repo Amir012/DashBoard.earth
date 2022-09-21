@@ -41,7 +41,7 @@ const YardAvailableTrees = ({species, onPress, setVisible}) => {
           showsVerticalScrollIndicator={false}
           keyExtractor={(item) => item.id}
           renderItem={({ item, index }) => (
-            <View style={[styles.popupInfoContainer, { backgroundColor: item?.clr }]}>
+            <View style={[styles.popupInfoContainer, { backgroundColor: index%2 === 0 ? Colors.warmNeutralGround : Colors.warmNaturalType }]}>
               {item?.image?.url ?
               <ProgressImage
                 renderIndicator={() => <ActivityIndicator color={Colors.boldGreenGround} />}

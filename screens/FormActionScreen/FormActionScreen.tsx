@@ -700,6 +700,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
                                 style={{
                                   color: Colors.primaryGround900,
                                   marginTop: 10,
+                                  fontSize:15,
                                   marginBottom: 10,
                                 }}
                                 value={choiceValuehandling(question?.localeStrings?.label)}
