@@ -20,13 +20,15 @@ const ProgramCongrats: React.FC<Props> = ({ route }) => {
 
   return (
     <View style={{ flex: 1, backgroundColor: Colors.boldBlue }}>
-      <ScrollView style={styles.congratsMain} showsVerticalScrollIndicator={false}>
-        <Text style={[styles.congratsHeaderTitle, Typography.Headinglarge]}>
-          {LanguageTranslation('SUCCESS', language[0])}
-        </Text>
-        <Text style={[styles.congratsDescription, Typography.HeadingSmall]}>
-          {LanguageTranslation('ONBOARDING_SCREEN_TEN_DESCRIPTION', language[0])}
-        </Text>
+      <View style={styles.congratsMain} showsVerticalScrollIndicator={false}>
+        <View>
+          <Text style={[styles.congratsHeaderTitle, Typography.Headinglarge]}>
+            {LanguageTranslation('SUCCESS', language[0])}
+          </Text>
+          <Text style={[styles.congratsDescription, Typography.HeadingSmall]}>
+            {LanguageTranslation('ONBOARDING_SCREEN_TEN_DESCRIPTION', language[0])}
+          </Text>
+        </View>
         <Image
           style={styles.congratsImage}
           resizeMode="cover"
@@ -50,7 +52,7 @@ const ProgramCongrats: React.FC<Props> = ({ route }) => {
             })
           }
         />
-      </ScrollView>
+      </View>
     </View>
   );
 };

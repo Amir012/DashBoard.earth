@@ -84,6 +84,7 @@ export const styles = StyleSheet.create({
   congratsMain: {
     flex: 1,
     marginTop: 25,
+    justifyContent:'space-around',
     backgroundColor: Colors.boldBlue,
   },
   congratsHeaderTitle: {

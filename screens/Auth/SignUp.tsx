@@ -6,7 +6,7 @@ import {
   Alert,
   Text,
   TouchableOpacity,
-  ImageBackground,
+  Image,
   Platform,
 } from 'react-native';
 import { FontAwesome } from '@expo/vector-icons';
@@ -170,7 +170,6 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
               Segment.trackWithProperties('create alias', {
                 'Distinct ID': response?.data?.register?.apiToken?.userId,
               });
-
               analytics.track('onboarding - account creation');
               Segment.track('onboarding - account creation');
               navigation.navigate('WelcomeScreen', {
@@ -266,12 +265,8 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   return (
-    <View style={styles.LaSignupMain}>
-      <ImageBackground
-        style={{ width: '100%', height: '102%' }}
-        resizeMode='cover'
-        source={require('../../assets/images/signupBackground.png')}
-      >
+    <ScrollView style={styles.LaSignupMain} bounces={false}>
+    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
         <TouchableOpacity
           style={styles.LaSignupBackButton}
           onPress={handleGoBack}
@@ -283,11 +278,6 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
           />
         </TouchableOpacity>
         <Text style={styles.LaSignupTitle}>{'Join Dashboard.Earth'}</Text>
-        <ScrollView keyboardShouldPersistTaps='handled' bounces={false}>
-          <KeyboardAvoidingView
-            behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-          >
-            <View>
               <Input
                 errorContainer={{ marginLeft: 11 }}
                 label={LanguageTranslation('EMAIL_ADDRESS', language)}
@@ -377,32 +367,38 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
                 secureTextEntry={CPVisible}
                 textContentType='password'
               />
-            </View>
-            <RegularText style={styles.LaSignupTermText}>
-              {`${LanguageTranslation('email_password_terms', language)} `}
-            </RegularText>
-            <RegularText
-              onPress={handleTermsPress}
-              style={styles.LaSignupLinkText}
-            >
-              {LanguageTranslation('T&C', language)}
-            </RegularText>
-            {loading ? (
-              <LoadingButton containerStyle={styles.LaSignupButton} />
-            ) : (
-              <Button
-                style={styles.LaSignupButton}
-                labelStyle={[styles.LaSignupButtonText, Typography.ButtonCopy]}
-                type='primary'
-                label={LanguageTranslation('SIGN_UP', language)}
-                onPress={handleNext}
-                disabled={notFilled}
+            <View style={{marginTop:40, width:'100%'}}>
+            <Image 
+                style={{ width:'100%', height:250}}
+                resizeMode={'cover'}
+                source={require('../../assets/images/signUpBG.png')}
               />
-            )}
-          </KeyboardAvoidingView>
-        </ScrollView>
-      </ImageBackground>
-    </View>
+              <View style={{position:'absolute', alignSelf:'center'}}>
+                <RegularText style={styles.LaSignupTermText}>
+                  {`${LanguageTranslation('email_password_terms', language)} `}
+                </RegularText>
+                <RegularText
+                  onPress={handleTermsPress}
+                  style={styles.LaSignupLinkText}
+                >
+                  {LanguageTranslation('T&C', language)}
+                </RegularText>
+              </View>
+            </View>
+            {loading ? (
+                <LoadingButton containerStyle={[styles.LaSignupButton,{width:'88%', marginTop:-100}]} />
+              ) : (
+                <Button
+                  style={[styles.LaSignupButton,{width:'88%', marginTop:-100}]}
+                  labelStyle={[styles.LaSignupButtonText, Typography.ButtonCopy]}
+                  type='primary'
+                  label={LanguageTranslation('SIGN_UP', language)}
+                  onPress={handleNext}
+                  disabled={notFilled}
+                />
+              )}
+        </KeyboardAvoidingView>
+    </ScrollView>
   );
 };
 

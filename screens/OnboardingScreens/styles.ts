@@ -13,7 +13,7 @@ export const styles = StyleSheet.create({
     color: Colors.primaryGround900,
   },
   LaGetStartedImg: {
-    height: 461,
+    height: 431,
     width: '100%',
     position: 'absolute',
     bottom: 0,
@@ -57,7 +57,7 @@ export const styles = StyleSheet.create({
   },
   LaFirstScreenBackImg: {
     height: '100%',
-    width: '100%',
+    width: '100%'
   },
   LaFirstScreenHeader: {
     ...Typography.HeadingSmall,
@@ -65,8 +65,8 @@ export const styles = StyleSheet.create({
   },
   LaFirstScreenTitle: {
     ...Typography.OnboardingType,
-    marginHorizontal: 26,
-    marginTop: 400,
+    alignSelf:'center',
+    marginHorizontal:26,
   },
   LaFirstScreenButtonView: {
     marginHorizontal: 26,
