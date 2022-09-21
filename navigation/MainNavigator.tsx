@@ -26,6 +26,7 @@ import OnboardingWelcome from 'screens/OnboardingScreens/OnboardingGetStarted';
 import WelcomeScreen from 'screens/Auth/WelcomeScreen';
 import { GET_PROGRAM_TRACK_ACTIONS } from 'modules/Program';
 import Colors from 'constants/Colors';
+import SignUpScreen from 'screens/Auth/SignUp';
 
 export const MainNavigation = ({ navigation }) => {
   const client = useApolloClient();
@@ -33,6 +34,7 @@ export const MainNavigation = ({ navigation }) => {
   const [isAddress, setAddress] = useState(null);
   const [isUpdate, setUpdate] = useState(false);
   const [loadings, setLoading] = useState(false);
+  const [signUpUser, setSignUpUser] = useState('');
   const [loadingsLangugaeData, setLoadingsLangugaeData] = useState(false);
 
   const setUserId = useSetRecoilState(LoggedInUserId);
@@ -64,6 +66,8 @@ export const MainNavigation = ({ navigation }) => {
       const userId: any = await AsyncStorage.getItem('USER_ID');
       const address: any =await AsyncStorage.getItem('ADDRESS' );
       const selectedLanguage = await AsyncStorage.getItem('Language');
+      const signUp:any = await AsyncStorage.getItem('SignUp');
+      setSignUpUser(signUp);
       if (selectedLanguage) {
         setLoadingsLangugaeData(true);
         userLanguage({
@@ -160,6 +164,10 @@ export const MainNavigation = ({ navigation }) => {
     }
   };
 
+  const navigteToSignUp = () => {
+      navigation.navigate('SignUp',{alreadyAccount: true});
+  };
+
   if (loadings || loadingsLangugaeData) {
     return (
       <Screen style={{backgroundColor:Colors.waterGreen}}>
@@ -179,9 +187,16 @@ export const MainNavigation = ({ navigation }) => {
           </>
           }
         </>
-      ) : (
-        <>{isUpdate ? navigteFunction() : <OnboardingWelcome {...{ navigation }} />}</>
-      )}
+      ) : 
+        <>
+          {isUpdate ? navigteFunction() : 
+           <>{signUpUser === "true" ? 
+           navigteToSignUp() : 
+           <OnboardingWelcome {...{ navigation }} />
+         }</>
+         }
+        </>
+        }
     </>
   );
 };

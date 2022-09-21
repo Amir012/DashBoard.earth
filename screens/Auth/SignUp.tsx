@@ -17,6 +17,7 @@ import { RouteProp } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RootStackParamList } from 'navigation/types';
 import { useApolloClient, useMutation } from '@apollo/client';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { CREATE_MEMBERSHIP_MUTATION } from '../../modules/Actions';
 import {
   REGISTER,
@@ -26,7 +27,6 @@ import {
   SEND_EMAIL_VERIFICATION,
 } from 'modules/Auth';
 import { GET_ORGANIZATION } from '../../modules/Actions';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { ACCESS_TOKEN } from 'services/storage';
 import RegularText from 'components/RegularText';
 import { EsTermsURI, termsURI } from 'services/links';
@@ -98,6 +98,14 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
     register,
     { data: registerResponse, loading: registering, error: registerError },
   ] = useMutation<RegisterResponse>(REGISTER);
+
+  useEffect(()=> {
+    setItemForSignUp();
+  },[])
+
+  const setItemForSignUp = async() => {
+    await AsyncStorage.setItem('SignUp',"true");
+  }
 
   const [
     createUserSettings,
@@ -260,8 +268,13 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
   const HandlerFirstName = (e) => {
     setFirstName(e);
   };
-  const handleGoBack = () => {
-    navigation.goBack();
+  const handleGoBack = async() => {
+    await AsyncStorage.setItem('SignUp','false');
+    if(route?.params?.alreadyAccount){
+      navigation.navigate('GetStarted');
+    }else{
+      navigation.goBack();
+    }
   };
 
   return (
