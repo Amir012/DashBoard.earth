@@ -139,7 +139,7 @@ const OnboardingCityScreen = ({ navigation, route }) => {
                 : waitListAlternative
                 ? waitListAlternative
                 : `We’re almost there.
-Bring us to your city`}
+                  Bring us to your city`}
             </Text>
             <Text style={styles.LaCityDes}>
               {LanguageTranslation(
