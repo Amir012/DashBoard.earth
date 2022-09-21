@@ -197,19 +197,19 @@ export const sharedStyles = StyleSheet.create({
   // OnboardingLetsGo
   letsGoContainer: {
     backgroundColor: Colors.boldBlue,
+    justifyContent:'space-between',
     flexGrow: 1,
   },
   letsGoBackImg: {
-    marginTop: 26,
     width: '100%',
     height: undefined,
-    aspectRatio: 0.75,
+    aspectRatio: 0.85,
     justifyContent: 'flex-end',
   },
   letsGoDesText: {
     color: Colors.warmNaturalType,
     paddingHorizontal: 26,
-    marginTop: 88,
+    marginTop: 10,
   },
   letsGoButton: {
     marginHorizontal: 26,

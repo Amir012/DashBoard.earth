@@ -96,7 +96,6 @@ export const styles = StyleSheet.create({
   },
   LaSignupTermText: {
     ...Typography.hyperLinkSmall,
-    marginTop: 20,
     marginHorizontal: 26,
     textAlign: 'center',
     color: Colors.primaryGround900,
@@ -147,8 +146,8 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
   },
   LaAddressRowView: {
-    marginTop: 12,
-    marginHorizontal: 26,
+    marginTop: 72,
+    marginHorizontal: 23,
     flexDirection: 'row',
     justifyContent: 'space-between',
   },
@@ -171,16 +170,12 @@ export const styles = StyleSheet.create({
   },
   LaAddressImg: {
     width: 308,
-    position: 'absolute',
     height: 380,
     alignSelf: 'flex-end',
-    bottom: 0,
   },
   LaAddressBtn: {
-    marginHorizontal: 26,
     backgroundColor: Colors.lightGreen,
-    position: 'absolute',
-    bottom: 52,
-    width: '88%',
+    bottom: 22,
+    width: '100%',
   },
 });

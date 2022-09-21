@@ -53,49 +53,54 @@ const OnboardingFirstScreen: React.FC<Props> = ({ navigation }) => {
     <View style={styles.LaFirstScreenMain}>
       <ImageBackground
         style={styles.LaFirstScreenBackImg}
+        resizeMode={'cover'}
         source={require('../../assets/images/getStartedBackground.png')}
       >
-        <ScrollView bounces={false}>
-          <View style={{ marginHorizontal: 26, marginTop: 52 }}>
-            <HeaderLanguage
-              right
-              title={'DASHBOARD.EARTH'}
-              onPressBack={handlePressBack}
-              onPressLangugae={handleLanguage}
-            />
-            <SelectLanguageModal
-              Visibility={languageSelection}
-              Navigation={navigation}
-              onSubmit={() => {}}
-              onPressBack={() => {
-                setLanguageSelection(false);
-              }}
-            />
-          </View>
-          <Header
-            title='DASHBOARD.EARTH'
-            titleStyle={styles.LaFirstScreenHeader}
-          />
-          <TitleText style={styles.LaFirstScreenTitle}>
-            {/* {LanguageTranslation('ONBOARDING_SCREEN_TWO', language)} */}
-            {'Together, we can crowdsource climate action. '}
-          </TitleText>
-          <View style={styles.LaFirstScreenButtonView}>
-            <Button
-              type='primary'
-              label={LanguageTranslation('SIGN_UP', language)}
-              style={sharedStyles.btn}
-              labelStyle={[sharedStyles.btnLabel, Typography.ButtonCopy]}
-              onPress={handleGetStarted}
-            />
-            <Button
-              label={LanguageTranslation('SIGN_IN', language)}
-              style={sharedStyles.onboardingFirstSignInBtn}
-              labelStyle={[sharedStyles.btnLabel, Typography.ButtonCopy]}
-              onPress={handleSignIn}
+        <View style={{ flex:1}}>
+          <View style={{flex:1.4}}>
+            <View style={{ marginHorizontal: 26, marginTop: 52 }}>
+              <HeaderLanguage
+                right
+                title={'DASHBOARD.EARTH'}
+                onPressBack={handlePressBack}
+                onPressLangugae={handleLanguage}
+              />
+              <SelectLanguageModal
+                Visibility={languageSelection}
+                Navigation={navigation}
+                onSubmit={() => {}}
+                onPressBack={() => {
+                  setLanguageSelection(false);
+                }}
+              />
+            </View>
+            <Header
+              title='DASHBOARD.EARTH'
+              titleStyle={styles.LaFirstScreenHeader}
             />
           </View>
-        </ScrollView>
+          <View style={{flex:1}}>
+            <TitleText style={styles.LaFirstScreenTitle}>
+              {/* {LanguageTranslation('ONBOARDING_SCREEN_TWO', language)} */}
+              {'Together, we can crowdsource climate action. '}
+            </TitleText>
+            <View style={styles.LaFirstScreenButtonView}>
+              <Button
+                type='primary'
+                label={LanguageTranslation('SIGN_UP', language)}
+                style={sharedStyles.btn}
+                labelStyle={[sharedStyles.btnLabel, Typography.ButtonCopy]}
+                onPress={handleGetStarted}
+              />
+              <Button
+                label={LanguageTranslation('SIGN_IN', language)}
+                style={sharedStyles.onboardingFirstSignInBtn}
+                labelStyle={[sharedStyles.btnLabel, Typography.ButtonCopy]}
+                onPress={handleSignIn}
+              />
+            </View>
+          </View>
+        </View>
       </ImageBackground>
     </View>
   );
