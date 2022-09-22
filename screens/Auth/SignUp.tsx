@@ -170,6 +170,9 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
         })();
 
         if (response) {
+          (async () => {
+            await AsyncStorage.setItem('SignUp','false');
+          })();
           sendEmail({ variables: { email } }).then((res) => {
             if (res) {
               analytics.track('create alias', {
