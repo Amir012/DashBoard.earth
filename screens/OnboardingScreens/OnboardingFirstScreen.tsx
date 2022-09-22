@@ -79,7 +79,7 @@ const OnboardingFirstScreen: React.FC<Props> = ({ navigation }) => {
               titleStyle={styles.LaFirstScreenHeader}
             />
           </View>
-          <View style={{flex:1}}>
+          <View style={{flex:1, marginTop:150}}>
             <TitleText style={styles.LaFirstScreenTitle}>
               {/* {LanguageTranslation('ONBOARDING_SCREEN_TWO', language)} */}
               {'Together, we can crowdsource climate action. '}
