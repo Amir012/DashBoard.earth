@@ -85,9 +85,7 @@ export const Styles = ({ error }) => {
       borderRadius: 20,
     },
     ButtonTitle: {
-      marginLeft: 15,
-      width: 180,
-      marginTop: 10,
+      marginTop:20,
       backgroundColor: Colors.lightGreen,
     },
     keyboardSetting: {

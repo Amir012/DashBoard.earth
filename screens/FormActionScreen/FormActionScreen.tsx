@@ -318,6 +318,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
       setVisibleInfoWhole(false);
       setVisibleCommitToCare(false);
       setCommitToCareAction(null);
+      setInfoWholeImage(null);
       setTermsAndCondition(0)
       setQuestionsListLenght(pagesSepratingArray[pageNumber]?.nodes);
       pagesSepratingArray[pageNumber]?.nodes?.filter((item) => {
@@ -737,7 +738,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
                 <Button
                   disabled={buttonDisabled}
                   onPress={() => submitButton()}
-                  style={styles.buttonTitle}
+                  style={styles.ButtonTitle}
                   label={submitButtonLable()}
                 /> : null}
                 <RBSheet
