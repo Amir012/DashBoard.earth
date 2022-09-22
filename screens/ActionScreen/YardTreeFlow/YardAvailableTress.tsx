@@ -11,7 +11,7 @@ import Markdown from 'react-native-markdown-renderer';
 import { ActivityIndicator } from 'react-native-paper';
 import { LanguageTranslation } from 'utils/LanguageData';
 
-const YardAvailableTrees = ({species, onPress, setVisible}) => {
+const YardAvailableTrees = ({label, species, onPress, setVisible}) => {
   const language = useRecoilValue(LanguageData);
 
   const handleBack = () => {
@@ -28,7 +28,7 @@ const YardAvailableTrees = ({species, onPress, setVisible}) => {
       <TouchableOpacity style={styles.popupCrossIcon} onPress={handleBack}>
         <Cross />
       </TouchableOpacity>
-      <Text style={styles.popupTitle}> Available trees</Text>
+      <Text style={styles.popupTitle}>{label}</Text>
       <ScrollView
         style={styles.screen}
         bounces={false}
@@ -41,7 +41,7 @@ const YardAvailableTrees = ({species, onPress, setVisible}) => {
           showsVerticalScrollIndicator={false}
           keyExtractor={(item) => item.id}
           renderItem={({ item, index }) => (
-            <View style={[styles.popupInfoContainer, { backgroundColor: index%2 === 0 ? Colors.warmNeutralGround : Colors.warmNaturalType }]}>
+            <TouchableOpacity onPress={()=> handleSubmit(item)} style={[styles.popupInfoContainer, { backgroundColor: index%2 === 0 ? Colors.warmNeutralGround : Colors.warmNaturalType }]}>
               {item?.image?.url ?
               <ProgressImage
                 renderIndicator={() => <ActivityIndicator color={Colors.boldGreenGround} />}
@@ -52,13 +52,14 @@ const YardAvailableTrees = ({species, onPress, setVisible}) => {
               <View style={styles.popupDataView}>
                 <Text style={styles.popupDataTitle}>{item?.localeStrings?.text}</Text>
                 <Markdown style={mdStyles}>{item?.localeStrings?.richDescription}</Markdown>
+                {item?.image?.url && item?.localeStrings?.richDescription ?
                 <Button
                   label = {LanguageTranslation('SELECT', language)}
                   style={styles.popupBtn}
                   onPress={()=> handleSubmit(item)}
-                />
+                />:null}
               </View>
-            </View>
+            </TouchableOpacity>
           )}
         />
       </ScrollView>

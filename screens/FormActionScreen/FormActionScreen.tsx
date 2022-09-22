@@ -721,6 +721,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
                               }}
                             >
                                 <YardAvailableTrees 
+                                  label={label}
                                   species={choiceListItems || []}
                                   setVisible={setVisible}
                                   onPress={(itemData) => handleItemsValue(itemData)}
