@@ -22,7 +22,7 @@ import Typography from 'constants/Typography';
 import { AddAttributes, CreateObject } from 'modules/Objects';
 import { CURRENT_USER_DATA_AND_TREES } from 'modules/Auth';
 import { COMPLETE_USER_ACTION } from 'modules/Actions';
-import { GET_PROGRAM_DISCOVERY_TRACKS, GET_PROGRAM_TRACK_ACTIONS } from 'modules/Program';
+import { GET_PROGRAM_DISCOVERY_TRACKS, GET_PROGRAM_TRACK_ACTIONS, GET_SINGLE_TRACK_NAME } from 'modules/Program';
 import LoadingButton from 'components/LoadinButton';
 import { useSegment } from 'hooks/useSegment';
 import { analytics } from 'services/analytics';
@@ -43,6 +43,7 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
   const [loadingMutation, setLoadingMutation] = useState(false);
   const [objectType, setObjectType] = useState({});
   const [selectedSpecies, setselectedSpecies] = useState([]);
+  const [selectMatureTree, setSelectMatureTree] = useState('');
   const [Species, setSpecies] = useState(null);
   const [specificSpecies, setSpecificSpecies] = useState(null);
   const [imageAvatar, setImageAvatar] = useState(null);
@@ -55,6 +56,14 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
   const [createTree] = useMutation(CreateObject, {
     refetchQueries: [{ query: OBJECT_LIST }],
   });
+
+  const { data: singleTrackdata } = useQuery(
+    GET_SINGLE_TRACK_NAME,
+    {
+      variables: {trackId},
+      fetchPolicy: 'no-cache',
+    }
+  );
   const [addAtributes] = useMutation(AddAttributes, {
     refetchQueries: [{ query: OBJECT_LIST }],
   });
@@ -66,6 +75,9 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
       specie?.values?.nodes.find((value) => value?.id === item?.id)
     );
     item = { ...item, attributeId: dataIs?.id };
+    if(dataIs?.id === "dc55d83c-87f0-4872-69a7-3e4db005c431"){
+      setSelectMatureTree(item)
+    }
     if (selectedSpecies?.length > 0) {
       selectedSpecies[dataIs?.attrOrder - 1] = item;
       setselectedSpecies([...selectedSpecies]);
@@ -113,12 +125,14 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
           userActionList,
           treeName,
           selectedSpecies,
+          selectMatureTree,
           objectType,
           title: imageAvatar?.localeStrings?.name,
         };
         photoUploadParam(paramsValues);
         navigation.navigate('DetailPhotoUpload', {
           stepDataObject: stepData,
+          selectMatureTree,
           simplePhotoUplloading: true,
         });
       } else {
@@ -166,6 +180,17 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
           objectAttributeOrder_2_Value: selectedSpecies[1]?.name,
           objectAttributeOrder_3_Value: selectedSpecies[2]?.name || '',
         });
+        if(selectMatureTree !== ''){
+          Segment.trackWithProperties('action completion - tree registered', {
+            action_program_name: singleTrackdata?.track?.name,
+            tree_maturity: selectMatureTree?.name,
+          });
+          analytics.track('action completion - tree registered', {
+            action_program_name: singleTrackdata?.track?.name,
+            tree_maturity: selectMatureTree?.name,
+          });
+        }
+        
         setLoadingMutation(false);
         navigation.replace('RegisterSuccessScreen');
       }
