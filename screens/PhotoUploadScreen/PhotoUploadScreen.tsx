@@ -7,7 +7,7 @@ import {
 } from '../../modules/Actions';
 import Colors from 'constants/Colors';
 import Button from 'components/Button';
-import { useMutation } from '@apollo/client';
+import { useMutation, useQuery } from '@apollo/client';
 import TitleText from 'components/TitleText';
 import { analytics } from 'services/analytics';
 import { useSegment } from 'hooks/useSegment';
@@ -34,6 +34,7 @@ import {
   GET_PROGRAM_DISCOVERY_TRACKS,
   GET_PROGRAM_OBJECT_CARE_ACTIONS,
   GET_PROGRAM_TRACK_ACTIONS,
+  GET_SINGLE_TRACK_NAME,
 } from 'modules/Program';
 import { CURRENT_USER_DATA_AND_TREES } from 'modules/Auth';
 import { styles } from './styles';
@@ -41,6 +42,7 @@ import { styles } from './styles';
 const PhotoUploadScreen = ({ route, navigation }) => {
   const language = useRecoilState(LanguageData);
   const { simplePhotoUplloading, stepDataObject } = route?.params;
+  const selectMatureTree = route?.params?.selectMatureTree;
   const { Segment } = useSegment();
   const [completeUserAction] = useMutation(COMPLETE_USER_ACTION);
   const [file, setFile] = useState();
@@ -76,6 +78,14 @@ const PhotoUploadScreen = ({ route, navigation }) => {
   const [addAtributes] = useMutation(AddAttributes, {
     refetchQueries: [{ query: OBJECT_LIST }],
   });
+
+  const { data: singleTrackdata } = useQuery(
+    GET_SINGLE_TRACK_NAME,
+    {
+      variables: {trackId},
+      fetchPolicy: 'no-cache',
+    }
+  );
 
   useEffect(() => {
     OpenActionSheet();
@@ -137,6 +147,16 @@ const PhotoUploadScreen = ({ route, navigation }) => {
         objectAttributeOrder_2_Value: selectedSpecies[1]?.name,
         objectAttributeOrder_3_Value: selectedSpecies[2]?.name || ""
       }); 
+      if(selectMatureTree && selectMatureTree !== ''){
+        Segment.trackWithProperties('action completion - tree registered', {
+          action_program_name: singleTrackdata?.track?.name,
+          tree_maturity: selectMatureTree?.name,
+        });
+        analytics.track('action completion - tree registered', {
+          action_program_name: singleTrackdata?.track?.name,
+          tree_maturity: selectMatureTree?.name,
+        });
+      }
       await completeUserAction({
         variables: { userActionItemId },
         refetchQueries: [GET_PROGRAM_TRACK_ACTIONS],

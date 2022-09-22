@@ -26,6 +26,7 @@ const DetailPhotoUpload: React.FC<Props> = ({ navigation, route }) => {
   const paramValues = useRecoilValue(PhotoUploadParams);
   const photoUploadParam = useSetRecoilState(PhotoUploadParams);
   const { simplePhotoUplloading, stepDataObject } = route?.params;
+  const selectMatureTreeValue = route?.params?.selectMatureTree;
   const fromYouTab = useRecoilValue(FromYouTab);
   const {
     stepData,
@@ -37,6 +38,7 @@ const DetailPhotoUpload: React.FC<Props> = ({ navigation, route }) => {
     userActionId,
     selectedSpecies,
     userActionList,
+    selectMatureTree,
     objectType,
     userActionItemId,
   } = paramValues;
@@ -53,6 +55,7 @@ const DetailPhotoUpload: React.FC<Props> = ({ navigation, route }) => {
       selectedSpecies,
       userActionList,
       userActionId,
+      selectMatureTree,
       actionId,
       treeName,
       objectType,
@@ -65,7 +68,7 @@ const DetailPhotoUpload: React.FC<Props> = ({ navigation, route }) => {
     if (route?.params?.userLocationSetup) {
       navigation.navigate('PhotoLocationUpdate', { paramValues });
     } else {
-      navigation.navigate('PhotoUpload', { stepDataObject, paramValues, simplePhotoUplloading });
+      navigation.navigate('PhotoUpload', {selectMatureTree:selectMatureTreeValue, stepDataObject, paramValues, simplePhotoUplloading });
     }
   };
 
