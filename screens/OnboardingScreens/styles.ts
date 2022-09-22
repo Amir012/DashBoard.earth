@@ -71,7 +71,6 @@ export const styles = StyleSheet.create({
   },
   LaFirstScreenButtonView: {
     marginHorizontal: 26,
-    marginTop: 52,
   },
 
   // LA RESIDENT SIGN UP
