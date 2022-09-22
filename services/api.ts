@@ -10,7 +10,7 @@ import Constants from 'expo-constants';
 
 const httpLink = createUploadLink({
   uri:
-    Constants?.manifest?.extra?.production === true
+    Constants?.manifest2?.extra?.expoClient?.extra?.production === true
       ? 'https://api.dbe.la/graphql'
       : 'https://api.stage.dbe.la/graphql', // TODO: use env vars
 });

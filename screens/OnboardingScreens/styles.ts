@@ -270,6 +270,7 @@ export const styles = StyleSheet.create({
     ...Typography.Bodybold,
     marginHorizontal: 26,
     marginTop: 20,
+    textAlign: 'center',
     color: Colors.primaryGround900,
   },
   LaCityInput: {

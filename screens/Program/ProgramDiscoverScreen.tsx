@@ -90,10 +90,6 @@ const ProgramDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
     AsyncStorage.removeItem('pagination');
     AsyncStorage.removeItem('ADDRESS');
     AsyncStorage.removeItem(ACCESS_TOKEN).then(() => {
-      navigation.reset({
-        index: 0,
-        routes: [{ name: 'GetStarted' }],
-      });
       client.writeQuery({
         query: IS_LOGGED_IN,
         data: {
@@ -102,6 +98,11 @@ const ProgramDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
       });
       client.resetStore();
       resetList();
+      alert('fdjdbfjbd')
+      navigation.reset({
+        index: 0,
+        routes: [{ name: 'GetStarted' }],
+      });
     });
   }, []);
 
