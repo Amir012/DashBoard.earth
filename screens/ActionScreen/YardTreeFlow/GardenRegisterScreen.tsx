@@ -75,7 +75,7 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
       specie?.values?.nodes.find((value) => value?.id === item?.id)
     );
     item = { ...item, attributeId: dataIs?.id };
-    if(dataIs?.id === "dc55d83c-87f0-4872-69a7-3e4db005c431"){
+    if(dataIs?.name === "tree maturity"){
       setSelectMatureTree(item)
     }
     if (selectedSpecies?.length > 0) {
