@@ -98,7 +98,6 @@ const ProgramDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
       });
       client.resetStore();
       resetList();
-      alert('fdjdbfjbd')
       navigation.reset({
         index: 0,
         routes: [{ name: 'GetStarted' }],

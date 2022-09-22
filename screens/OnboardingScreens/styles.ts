@@ -66,6 +66,7 @@ export const styles = StyleSheet.create({
   LaFirstScreenTitle: {
     ...Typography.OnboardingType,
     alignSelf:'center',
+    textTransform: 'none',
     marginHorizontal:26,
   },
   LaFirstScreenButtonView: {
