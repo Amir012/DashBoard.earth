@@ -22,6 +22,7 @@ import { isEmailValid, isNameValid } from '../Auth/helpers';
 import Button from 'components/Button';
 import Typography from 'constants/Typography';
 import { useSegment } from 'hooks/useSegment';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const OnboardingCityScreen = ({ navigation, route }) => {
   const { Segment } = useSegment();
@@ -37,7 +38,7 @@ const OnboardingCityScreen = ({ navigation, route }) => {
     'ONBOARDING_WAITLIST_ALTERNATIVE TITLE',
     language
   );
-  const [city, setCity] = useState('');
+  const [city, setCity] = useState(description);
   const [email, setEmail] = useState('');
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
@@ -101,15 +102,18 @@ const OnboardingCityScreen = ({ navigation, route }) => {
     } else {
       navigation.navigate('LAThankYouScreen', { key: 'LAFlow' });
     }
+    (async () => {
+      await AsyncStorage.setItem('ADDRESS', 'true');
+    })();
   }, [email]);
 
   const notFilled =
-    email.length === 0 ||
-    firstName.length === 0 ||
-    lastName.length === 0 ||
+    email?.length === 0 ||
+    firstName?.length === 0 ||
+    lastName?.length === 0 ||
     city?.length === 0;
 
-  const notFilledLA = city.length === 0;
+  const notFilledLA = city?.length === 0;
 
   return (
     <View style={styles.LaCityMain}>
@@ -138,8 +142,7 @@ const OnboardingCityScreen = ({ navigation, route }) => {
                   : 'Bring us to your city'
                 : waitListAlternative
                 ? waitListAlternative
-                : `We’re almost there.
-                  Bring us to your city`}
+                : `We’re almost there. Bring us to your city`}
             </Text>
             <Text style={styles.LaCityDes}>
               {LanguageTranslation(
@@ -188,7 +191,6 @@ const OnboardingCityScreen = ({ navigation, route }) => {
               textInputProps={{
                 clearButtonMode: false,
                 onChangeText: (text) => {
-                  setCity('');
                   setEmail('');
                   setFirstName('');
                   setLastName('');

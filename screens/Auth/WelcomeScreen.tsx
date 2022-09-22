@@ -54,6 +54,7 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const ParamsList = useRecoilValue(BranchParamsList);
   const [Coordinates, setCoordinates] = useState(null);
   const [description, setDescription] = useState('');
+  const [cityName, setCityName] = useState('');
   const hasBranchDeepLinkValue = useRecoilValue(hasBranchDeepLink);
 
   const { data: locationTypeData, loading: locationTypeLoading } = useQuery(
@@ -154,7 +155,6 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
           typeId: locationTypeId?.id,
         },
       });
-      await AsyncStorage.setItem('ADDRESS', 'true');
       await UpdateUserSetting({
         variables: {
           zip: parseInt(zipCode),
@@ -205,12 +205,14 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
         } else {
           navigation.navigate('OnboardingGoal');
         }
+        await AsyncStorage.setItem('ADDRESS', 'true');
       } else {
         navigation.navigate('OnboardingCityScreen', {
-          description,
+          description:cityName,
           previousScreen: 'WelcomeScreen',
         });
       }
+      setUploadingImage(false);
     })();
   };
 
@@ -351,6 +353,7 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
               placeholder={LanguageTranslation('STREET_ADDRESS', language[0])}
               onPress={(data, details) => {
                 setDescription(data?.description);
+                setCityName(data?.structured_formatting?.secondary_text);
                 const zipResult = details?.address_components.find(
                   (addressComponent) =>
                     addressComponent.types.includes('postal_code')
