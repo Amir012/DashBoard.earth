@@ -220,6 +220,10 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   };
 
+  const handleNonResident = () => {
+    navigation.navigate('OnboardingCityScreen', { key: 'NonLA' });
+  };
+
   return (
     <View style={styles.LaAddressMain}>
       <KeyboardAvoidingView
@@ -306,9 +310,13 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
                 }}
               />
             </View>
+            <TouchableOpacity
+              onPress={handleNonResident}
+            >
             <Text style={styles.LaAddressSubTitle}>
               {LanguageTranslation('NOT_AN_LA_RESIDENT', language[0])}
             </Text>
+          </TouchableOpacity>
             <GooglePlacesAutocomplete
               styles={{
                 description: {

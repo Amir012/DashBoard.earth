@@ -13,8 +13,7 @@ const LAThankYouScreen = ({ navigation, route }) => {
   const key = route?.params?.key;
 
   const handleGoBack = () => {
-    navigation.goBack();
-    navigation.goBack();
+    navigation.replace('Onboarding1')
   };
   const handleNext = () => {
     navigation.navigate('WebView', {
