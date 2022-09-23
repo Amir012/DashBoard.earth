@@ -478,22 +478,22 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
           id,
         },
       });
-      const result = choiceValue.find(({ label }, i) => {
-        if (label === Label) {
+      const result = choiceValue.find(( item, i) => {
+        if (item?.id === questionsId) {
           choiceValue[i].text = text;
           return Label;
         }
       });
       if (!result) {
-        choiceValue.push({ text, label: Label });
+        choiceValue.push({ text, label: Label ,id: QuestionId });
       }
       setChoiceValue([...choiceValue]);
     }
   };
 
-  const choiceValuehandling = (Label) => {
+  const choiceValuehandling = (question) => {
     if (choiceValue.length > 0) {
-      const result = choiceValue.find((item) => item.label === Label);
+      const result = choiceValue.find((item) => item.id === question?.id);
       return result?.text;
     }
   };
@@ -704,7 +704,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
                                   fontSize:15,
                                   marginBottom: 10,
                                 }}
-                                value={choiceValuehandling(question?.localeStrings?.label)}
+                                value={choiceValuehandling(question)}
                               />
                             </Center>
                           </TouchableOpacity>
@@ -738,7 +738,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
                 <Button
                   disabled={buttonDisabled}
                   onPress={() => submitButton()}
-                  style={styles.ButtonTitle}
+                  style={[styles.ButtonTitle,{marginBottom:20}]}
                   label={submitButtonLable()}
                 /> : null}
                 <RBSheet
