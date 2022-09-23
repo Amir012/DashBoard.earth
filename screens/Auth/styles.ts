@@ -146,7 +146,7 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
   },
   LaAddressRowView: {
-    marginTop: 72,
+    marginTop: 92,
     marginHorizontal: 23,
     flexDirection: 'row',
     justifyContent: 'space-between',

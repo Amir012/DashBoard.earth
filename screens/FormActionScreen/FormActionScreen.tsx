@@ -285,6 +285,8 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
 
   const getFormQuestions = (pageNumber: any) => {
     setLoadingData(true);
+    setCommitToCareAction(null);
+    setInfoWholeImage(null);
     if (questionsList.length > 0) {
       let multiplAndBoxArray: any = [];
       setcurrentPageNum(pageNumber);
@@ -317,8 +319,6 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
       );
       setVisibleInfoWhole(false);
       setVisibleCommitToCare(false);
-      setCommitToCareAction(null);
-      setInfoWholeImage(null);
       setTermsAndCondition(0)
       setQuestionsListLenght(pagesSepratingArray[pageNumber]?.nodes);
       pagesSepratingArray[pageNumber]?.nodes?.filter((item) => {
@@ -327,14 +327,14 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
             item?.question?.questionType?.slug.trim()
           )
         ) {
-          textQuestions.push({ ...item?.question, pageTitle: item?.pageTitle });
+          textQuestions.push({ ...item?.question, questionPrompt: item?.question?.localeStrings?.questionPrompt, pageTitle: item?.pageTitle });
         }
         if (item?.question?.questionType?.slug === 'checkbox') {
           checkBoxValue.push({
             checked: false,
             label: item?.question?.label,
           });
-          multiplAndBoxArray.push({ ...item, pageTitle: item?.pageTitle });
+          multiplAndBoxArray.push({ ...item, questionPrompt: item?.question?.localeStrings?.questionPrompt, pageTitle: item?.pageTitle });
           checkCount++;
         }
         if (
@@ -342,18 +342,18 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
             item?.question?.questionType?.slug
           )
         ) {
-          setTermsAndCondition({ ...item?.question, pageTitle: item?.pageTitle });
+          setTermsAndCondition({ ...item?.question, questionPrompt: item?.question?.localeStrings?.questionPrompt, pageTitle: item?.pageTitle });
         }
         if (item?.question?.questionType?.slug === 'multiple-choice' && item?.question?.template?.values?.nodes?.length > 0) {
           count++;
-          multiplAndBoxArray.push({ ...item, pageTitle: item?.pageTitle });
+          multiplAndBoxArray.push({ ...item, questionPrompt: item?.question?.localeStrings?.questionPrompt, pageTitle: item?.pageTitle });
         }
         if(item?.question?.questionType?.slug === 'info-picture-whole-page'){
-          setInfoWholeImage({ ...item, pageTitle: item?.pageTitle });
+          setInfoWholeImage({ ...item, questionPrompt: item?.question?.localeStrings?.questionPrompt, pageTitle: item?.pageTitle });
           setVisibleInfoWhole(true);
         }
         if(item?.question?.questionType?.slug === 'terms-and-conditions-question-ui'){
-          setCommitToCareAction({ ...item, pageTitle: item?.pageTitle });
+          setCommitToCareAction({ ...item, questionPrompt: item?.question?.localeStrings?.questionPrompt, pageTitle: item?.pageTitle });
           setVisibleCommitToCare(true);
         }
         if (
@@ -593,6 +593,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
                   return (
                     <>
                       {item?.pageTitle && <Text style={styles.subTitle}>{item?.pageTitle}</Text>}
+                      {item?.questionPrompt && <Text style={styles.questionPromptText}>{item?.questionPrompt}</Text>}
                       <TextInput
                         onBlur={() => onBlur(userAnswers, item, i)}
                         onSubmitEditing={() => onBlur(userAnswers, item, i)}
@@ -673,6 +674,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
                           {item?.pageTitle && (
                             <Text style={styles.subTitle}>{item?.pageTitle}</Text>
                           )}
+                          {item?.questionPrompt && <Text style={styles.questionPromptText}>{item?.questionPrompt}</Text>}
                           <TouchableOpacity
                             onPress={() =>
                               handleMultipleItems(
@@ -684,11 +686,11 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
                               )
                             }
                           >
-                            <Center style={{ flexDirection:'row',paddingTop: 0, margin: 0,marginTop:20 ,}}>
+                            <Center style={{borderColor: Colors.primaryGround900, borderRadius:5, borderWidth:0.9, flexDirection:'row',paddingTop: 0, margin: 0,marginTop:20 ,}}>
                               <Input
                                 editable={false}
                                 placeholder={`select ${question?.localeStrings?.label}`}
-                                InputRightElement={<AntDesign style={{marginRight:13}} name="caretdown" size={14} color={Colors.boldGreenGround} />}
+                                InputRightElement={<AntDesign style={{marginRight:13}} name="caretdown" size={12} color={Colors.primaryGround900} />}
                                 onTouchStart={() =>
                                   handleMultipleItems(
                                     question?.id,
