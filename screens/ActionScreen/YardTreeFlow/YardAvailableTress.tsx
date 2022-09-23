@@ -41,7 +41,7 @@ const YardAvailableTrees = ({label, species, onPress, setVisible}) => {
           showsVerticalScrollIndicator={false}
           keyExtractor={(item) => item.id}
           renderItem={({ item, index }) => (
-            <TouchableOpacity onPress={()=> handleSubmit(item)} style={[styles.popupInfoContainer, { backgroundColor: index%2 === 0 ? Colors.warmNeutralGround : Colors.warmNaturalType }]}>
+            <TouchableOpacity disabled={item?.image?.url && item?.localeStrings?.richDescription ? true : false} onPress={()=> handleSubmit(item)} style={[styles.popupInfoContainer, { backgroundColor: index%2 === 0 ? Colors.warmNeutralGround : Colors.warmNaturalType }]}>
               {item?.image?.url ?
               <ProgressImage
                 renderIndicator={() => <ActivityIndicator color={Colors.boldGreenGround} />}

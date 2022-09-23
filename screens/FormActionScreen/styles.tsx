@@ -122,7 +122,14 @@ export const Styles = ({ error }) => {
     subTitle: {
       marginVertical:10,    
       textAlign: 'center',
-      color: Colors.boldGreenGround,
+      color: Colors.primaryGround900,
+      fontWeight: '700',
+      fontSize: 20,
+    },
+    questionPromptText: {
+      marginTop:20,
+      marginBottom: -10,
+      color: Colors.primaryGround900,
       fontWeight: '700',
       fontSize: 20,
     },
