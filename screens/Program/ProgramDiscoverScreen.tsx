@@ -294,7 +294,7 @@ const ProgramDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
   const handlePress = () => {
     analytics.track('navigation - programs options');
     Segment.track('navigation - programs options');
-    navigation.replace('WelcomeScreen');
+    navigation.replace('ProgramSelection');
   };
 
   useEffect(() => {
