@@ -199,6 +199,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
           userAnswers,
           termsCondition?.question?.id
         );
+        setInputEnterByUserEnd(termsCondition?.question)
         await updateUserAnswer({
           variables: {
             formId,
