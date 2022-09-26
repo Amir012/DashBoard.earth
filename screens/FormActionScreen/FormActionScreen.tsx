@@ -736,7 +736,8 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
                               )
                             }
                           >
-                            <Center style={{borderColor: Colors.primaryGround900, borderRadius:5, borderWidth:0.9, flexDirection:'row',paddingTop: 0, margin: 0,marginTop:20 ,}}>
+                            <Text style={{marginBottom:3, marginTop:17}}>{question?.localeStrings?.label}</Text>
+                            <Center style={{borderColor: Colors.primaryGround900, borderRadius:5, borderWidth:0.5, flexDirection:'row',paddingTop: 0, margin: 0,}}>
                               <Input
                                 editable={false}
                                 placeholder={`select ${question?.localeStrings?.label}`}
