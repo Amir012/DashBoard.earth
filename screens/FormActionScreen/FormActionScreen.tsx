@@ -77,7 +77,11 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
   const [CheckBoxCounter, setCheckBoxCounter] = useState(0);
   const [isCheckBox, setIsCheckBox] = useState([]);
   const [inputError, setInputError] = useState([]);
+  const [inputIsRequired, setInputIsRequired] = useState([]);
+  const [compulsoryInput, setCompulsoryInput] = useState([]);
+  const [filledByUser, setFilledByUser] = useState([]);
   const [QuestionId, setQuestionId] = useState(0);
+  const [QuestionIsRequired, setQuestionIsRequired] = useState(false);
   const [loadingData, setLoadingData] = useState(true);
   const [createUserForm] = useMutation(UserFormMutation, {
     onCompleted: (response) => {
@@ -112,30 +116,43 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
   }, [data]);
 
   useEffect(() => {
-    var isValid = inputError.some((val) => val != '');
-    if (
-      !isValid &&
-      inputError.length === questionsListLenght.length - neglectArray.length &&
-      multipleChoiceCounter == 0
-    ) {
-      setButtonDisabled(false);
-    } else if (!isValid && inputError.length === questionsListLenght.length - neglectArray.length) {
-      if (CheckBoxCounter != 0 && choiceValue.length === multipleChoiceCounter) {
-        const data = isCheckBox.filter((item) => item === true);
-        if (CheckBoxCounter === isCheckBox.length && data.length === CheckBoxCounter) {
-          setButtonDisabled(false);
-        } else {
-          setButtonDisabled(true);
+    let isValid = inputError.find((val) => val !== '' && val !== undefined);
+    // if (
+    //   !isValid &&
+    //   inputError.length === questionsListLenght.length - neglectArray.length &&
+    //   multipleChoiceCounter == 0
+    // ) {
+    //   setButtonDisabled(false);
+    // } else if (!isValid && inputError.length === questionsListLenght.length - neglectArray.length) {
+    //   if (CheckBoxCounter != 0 && choiceValue.length === multipleChoiceCounter) {
+    //     const data = isCheckBox.filter((item) => item === true);
+    //     if (CheckBoxCounter === isCheckBox.length && data.length === CheckBoxCounter) {
+    //       setButtonDisabled(false);
+    //     } else {
+    //       setButtonDisabled(true);
+    //     }
+    //   } else if (choiceValue.length === multipleChoiceCounter) {
+    //     setButtonDisabled(false);
+    //   } else {
+    //     setButtonDisabled(true);
+    //   }
+    // }
+
+    let array = [];
+    compulsoryInput?.filter((item)=> 
+      filledByUser?.filter((data)=>{
+        if(data?.id === item?.id && data?.text !== ''){
+          array.push(data?.id);
         }
-      } else if (choiceValue.length === multipleChoiceCounter) {
-        setButtonDisabled(false);
-      } else {
-        setButtonDisabled(true);
-      }
-    } else {
+      })
+    )
+    if(array?.length === compulsoryInput?.length && !isValid){
+      setButtonDisabled(false);
+    }
+    else {
       setButtonDisabled(true);
     }
-  }, [inputError, choiceValue, multipleChoiceCounter, checkBoxValue, isCheckBox]);
+  }, [inputError, choiceValue, filledByUser, multipleChoiceCounter, checkBoxValue, isCheckBox]);
 
   const handleQuestionsList = (questions, i) => (text) => {
     let index = inputValue.findIndex((value) => value?.label === questions?.label);
@@ -156,6 +173,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
       inputError[index] = `Please enter ${questions?.label}`;
       setInputError([...inputError]);
     }
+    setInputEnterByUserEnd(questions);
     setInputValue([...inputValue]);
   };
 
@@ -176,21 +194,24 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
         item?.question?.questionType?.slug
       );
     });
-    const { questionValueId, questionId, id } = FilterQuestionId(
-      userAnswers,
-      termsCondition?.question?.id
-    );
-    await updateUserAnswer({
-      variables: {
-        formId,
-        checkbox: true,
-        text: 'true',
-        userId: loggedInUserId,
-        questionValueId,
-        ownerId,
-        id,
-      },
-    });
+      if(termsCondition){
+        const { questionValueId, questionId, id } = FilterQuestionId(
+          userAnswers,
+          termsCondition?.question?.id
+        );
+        setInputEnterByUserEnd(termsCondition?.question)
+        await updateUserAnswer({
+          variables: {
+            formId,
+            checkbox: true,
+            text: 'true',
+            userId: loggedInUserId,
+            questionValueId,
+            ownerId,
+            id,
+          },
+        });
+      }
       let unique: any = [...new Set(questionsList?.map((item) => item.pageNum))];
       if (unique?.length > currentPageNum + 1) {
         getFormQuestions(currentPageNum + 1);
@@ -285,10 +306,10 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
 
   const getFormQuestions = (pageNumber: any) => {
     setLoadingData(true);
-    setCommitToCareAction(null);
-    setInfoWholeImage(null);
     if (questionsList.length > 0) {
       let multiplAndBoxArray: any = [];
+      let isRequiredInput: any = [];
+      let isRequired: any = [];
       setcurrentPageNum(pageNumber);
       let tempArray: any = [];
       let textQuestions: any = [];
@@ -319,9 +340,15 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
       );
       setVisibleInfoWhole(false);
       setVisibleCommitToCare(false);
+      setCommitToCareAction(null);
+      setInfoWholeImage(null);
       setTermsAndCondition(0)
       setQuestionsListLenght(pagesSepratingArray[pageNumber]?.nodes);
       pagesSepratingArray[pageNumber]?.nodes?.filter((item) => {
+        if(item?.question?.isRequired){
+          isRequired.push({id: item?.question?.id, isRequired: item?.question?.isRequired});
+        }
+        isRequiredInput.push({id: item?.question?.id, isRequired: item?.question?.isRequired});
         if (
           ['text', 'email', 'phone-number', 'numeric', 'signature', 'long-text'].includes(
             item?.question?.questionType?.slug.trim()
@@ -369,6 +396,9 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
       });
       setChoiceValue([]);
       setInputError([]);
+      setInputIsRequired(isRequiredInput);
+      setCompulsoryInput(isRequired);
+      setFilledByUser([]);
       setTempQuestionsList(multiplAndBoxArray);
       setTextQuestions(textQuestions);
       SetmultipleChoiceCounter(count);
@@ -450,15 +480,35 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
       inputError[i] = `Please enter ${questions?.label}`;
       setInputError([...inputError]);
     }
+    setInputEnterByUserEnd(questions);
   };
-  const handleMultipleItems = (id, ListItems, label, order, i) => {
+  const handleMultipleItems = (id, ListItems, label, question, i) => {
     setVisible(true);
     setQuestionId(id);
+    setquestionsInputValue(label);
+    setQuestionIsRequired(question?.isRequired);
     setChoicelistItems([...ListItems]);
     setLabel(label);
   };
 
+  const setInputEnterByUserEnd = (questions) => {
+    let IdIs = questions?.id ?  questions?.id : QuestionId;
+    let isRequiredFiled = questions?.isRequired ?  questions?.isRequired : QuestionIsRequired
+    const data = inputValue.find((item) => item.label === questions?.label);
+    const isInputAlready = filledByUser?.find((itemValue)=> itemValue?.id === IdIs);
+    let inputIs = [{isRequired: isRequiredFiled, id: IdIs, text: data?.text ? data?.text : questionsInputValue}];
+    const inputExistIndex = filledByUser?.findIndex(({id})=> id === IdIs)
+    let combinedInput = [...inputIs, ...filledByUser];
+    if(!isInputAlready){
+      setFilledByUser([...combinedInput]);
+    }else if(isInputAlready){
+      filledByUser?.splice(inputExistIndex, 1, {isRequired: isRequiredFiled, id: IdIs, text: data?.text ? data?.text : questionsInputValue});
+      setFilledByUser([...filledByUser]);
+    }
+  }
+
   const handleItemsValue = (item) => {
+    setInputEnterByUserEnd(item);
     handleItems(item?.localeStrings?.text, label, userAnswers, QuestionId)
   };
 
@@ -544,11 +594,11 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
   };
 
   const handleBackPress = () => {
-    if(currentPageNum >= 1 && !success){
-      getFormQuestions(currentPageNum - 1)
-    }else{
+    // if(currentPageNum >= 1 && !success){
+    //   getFormQuestions(currentPageNum - 1)
+    // }else{
       navigation.goBack();
-    }
+    // }
   };
 
   return (
@@ -681,7 +731,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
                                 question?.id,
                                 question?.template?.values?.nodes,
                                 question?.localeStrings?.label,
-                                questionOrder,
+                                question,
                                 i
                               )
                             }
@@ -696,7 +746,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
                                     question?.id,
                                     question?.template?.values?.nodes,
                                     question?.localeStrings?.label,
-                                    questionOrder,
+                                    question,
                                     i
                                   )
                                 }
@@ -783,7 +833,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
               <YardRightTree 
                 infoData={infoWholeImage}
                 setVisible={setVisibleInfoWhole}
-                onPressBack={()=> getFormQuestions(currentPageNum - 1)}
+                onPressBack={()=> handleBackPress()}
                 onPress={handleSubmitTerms}
               />
           </View>
@@ -807,7 +857,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
               <CommitCareScreen 
                 commitToCareData={commitToCareAction}
                 setVisible={setVisibleCommitToCare}
-                onPressBack={()=> getFormQuestions(currentPageNum - 1)}
+                onPressBack={()=> handleBackPress()}
                 onPress={handleSubmitTerms}
               />
           </View>

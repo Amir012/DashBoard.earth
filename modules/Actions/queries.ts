@@ -477,6 +477,7 @@ export const ACTION_QUESTIONS = gql`
                 image
                 label
                 helpText
+                isRequired
                 placeholder
                 isReusable
                 isPrivate
