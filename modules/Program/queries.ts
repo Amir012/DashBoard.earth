@@ -239,6 +239,7 @@ export const GET_PROGRAM_TRACKS = gql`
     ) {
       totalCount
       nodes {
+        feedOrder
         ownerId
         trackGroups {
           nodes {
@@ -319,6 +320,7 @@ export const GET_PROGRAM_TRACKS = gql`
       totalCount
       nodes {
         ownerId
+        feedOrder
         trackGroups {
           nodes {
             group {
@@ -395,6 +397,7 @@ export const GET_PROGRAM_TRACKS = gql`
       totalCount
       nodes {
         ownerId
+        feedOrder
         id
         trackGroups {
           nodes {
