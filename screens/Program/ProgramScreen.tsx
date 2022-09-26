@@ -266,6 +266,7 @@ const ProgramScreen: React.FC<Props> = ({ navigation, route }) => {
           });
         }
       });
+      array.sort(function(a,b){return a?.feedOrder - b?.feedOrder})
       setProgramsList([...array]);
       setLoadingTrack(false);
     }
