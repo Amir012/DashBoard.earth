@@ -226,27 +226,9 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         style={styles.LaAddressMain}
       >
-        <View style={styles.LaAddressScroll}>
-          <View style={{position:'absolute',bottom:0, justifyContent:'center', alignSelf:'center'}}>
-            <Image
-              source={require('../../assets/images/addressFrame.png')}
-              style={[styles.LaAddressImg]}
-            />
-            {uploadingImage ? (
-              <LoadingButton containerStyle={styles.LaAddressBtn} />
-            ) : (
-              <Button
-                style={styles.LaAddressBtn}
-                type='primary'
-                label={LanguageTranslation('NEXT', language[0])}
-                onPress={() => updateUserSetting()}
-              />
-            )}
-          </View>
-          <View>
-            <TouchableOpacity
-              style={styles.LaAddressBackButton}
-            >
+        
+          <TouchableOpacity
+            style={styles.LaAddressBackButton}>
               <FontAwesome
                 size={32}
                 color={Colors.primaryGround900}
@@ -258,6 +240,7 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
             <Text style={styles.LaAddressDes}>
               {LanguageTranslation('ENTER_ADDRESS_SUB_TITLE', language[0])}
             </Text>
+        <View style={styles.LaAddressScroll}>
             <View style={styles.LaAddressRowView}>
               <TextInput
                 mode='outlined'
@@ -305,8 +288,7 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
               />
             </View>
             <TouchableOpacity
-              onPress={handleNonResident}
-            >
+              onPress={handleNonResident}>
             <Text style={styles.LaAddressSubTitle}>
               {LanguageTranslation('NOT_AN_LA_RESIDENT', language[0])}
             </Text>
@@ -323,7 +305,7 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
                   backgroundColor: Colors.iconGray,
                 },
                 container: {
-                  marginTop: 205,
+                  marginTop: 30,
                   width: '88%',
                   position:'absolute',
                   alignSelf: 'center',
@@ -376,9 +358,21 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
                   '(regions)',
               }}
             />
-            <View />
           </View>
-          </View>
+            <Image
+              source={require('../../assets/images/addressFrame.png')}
+              style={[styles.LaAddressImg]}
+            />
+            {uploadingImage ? (
+              <LoadingButton containerStyle={styles.LaAddressBtn} />
+            ) : (
+              <Button
+                style={styles.LaAddressBtn}
+                type='primary'
+                label={LanguageTranslation('NEXT', language[0])}
+                onPress={() => updateUserSetting()}
+              />
+            )}
       </KeyboardAvoidingView>
     </View>
   );
