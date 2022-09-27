@@ -281,8 +281,9 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   return (
-    <ScrollView style={styles.LaSignupMain} bounces={false}>
-    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
+    <View style={{flex:1,backgroundColor:Colors.warmNeutralGround}}>
+    <KeyboardAvoidingView style={{flex:1}} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
+    <ScrollView style={styles.LaSignupMain} bounces={false} showsVerticalScrollIndicator={false}>
         <TouchableOpacity
           style={styles.LaSignupBackButton}
           onPress={handleGoBack}
@@ -402,10 +403,10 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
               </View>
             </View>
             {loading ? (
-                <LoadingButton containerStyle={[styles.LaSignupButton,{width:'88%', marginTop:-100}]} />
+                <LoadingButton containerStyle={[styles.LaSignupButton,{width:'88%',bottom:60,position:'absolute'}]} />
               ) : (
                 <Button
-                  style={[styles.LaSignupButton,{width:'88%', marginTop:-100}]}
+                  style={[styles.LaSignupButton,{width:'88%',bottom:60,position:'absolute'}]}
                   labelStyle={[styles.LaSignupButtonText, Typography.ButtonCopy]}
                   type='primary'
                   label={LanguageTranslation('SIGN_UP', language)}
@@ -413,8 +414,9 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
                   disabled={notFilled}
                 />
               )}
-        </KeyboardAvoidingView>
     </ScrollView>
+    </KeyboardAvoidingView>
+    </View>
   );
 };
 
