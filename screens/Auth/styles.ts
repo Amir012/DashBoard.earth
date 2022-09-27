@@ -172,10 +172,13 @@ export const styles = StyleSheet.create({
     width: 308,
     height: 380,
     alignSelf: 'flex-end',
+    marginTop:13
   },
   LaAddressBtn: {
     backgroundColor: Colors.lightGreen,
-    bottom: 22,
-    width: '100%',
+    bottom: 40,
+    width: '88%',
+    alignSelf:'center',
+    position:'absolute'
   },
 });
