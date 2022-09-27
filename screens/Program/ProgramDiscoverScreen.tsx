@@ -334,6 +334,9 @@ const ProgramDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
       setProgramTrackList(completeData);
       setProgramTrackEntered(true);
       setLoadingTrack(false);
+      if(completeData?.length <= 0){
+        navigation.replace('ProgramSelection',{Previous_Screen: 'LAWin'});
+      }
     }
   }, [data, loading, objectTypeData]);
 
