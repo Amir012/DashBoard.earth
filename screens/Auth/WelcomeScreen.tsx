@@ -252,10 +252,8 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
           <View>
             <TouchableOpacity
               style={styles.LaAddressBackButton}
-              onPress={handleGoBack}
             >
               <FontAwesome
-                name='angle-left'
                 size={32}
                 color={Colors.primaryGround900}
               />
