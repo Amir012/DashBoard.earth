@@ -181,7 +181,7 @@ export const MainNavigation = ({ navigation }) => {
       {isLoggedIn ? (
         <>{isUpdate ? navigteFunction() : 
           <>
-          {isAddress ? <BottomTabNavigator {...{ navigation }} />
+          {isAddress === 'true' ? <BottomTabNavigator {...{ navigation }} />
           :
           <WelcomeScreen {...{ navigation }} />}
           </>

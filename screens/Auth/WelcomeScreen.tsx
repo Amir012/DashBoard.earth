@@ -188,6 +188,7 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
       analytics.track('onboarding - address');
       Segment.track('onboarding - address');
       if (ZipData) {
+        await AsyncStorage.setItem('ADDRESS', 'true');
         if (ParamsList?.trackId || ParamsList?.actionId) {
           analytics.track(
             'deep linking - taken through onboarding to path preview',
@@ -205,7 +206,6 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
         } else {
           navigation.navigate('OnboardingGoal');
         }
-        await AsyncStorage.setItem('ADDRESS', 'true');
       } else {
         navigation.navigate('OnboardingCityScreen', {
           description:cityName,
@@ -214,12 +214,6 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
       }
       setUploadingImage(false);
     })();
-  };
-
-  const handleGoBack = () => {
-    if(!userAddress){
-      navigation.navigate('Onboarding1')
-    }
   };
 
   const handleNonResident = () => {
