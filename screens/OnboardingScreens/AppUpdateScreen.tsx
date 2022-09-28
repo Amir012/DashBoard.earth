@@ -16,14 +16,13 @@ interface Props {
   route: RouteProp<ParamList, 'AppUpdateScreen'>;
   navigation: StackNavigationProp<ParamList, 'AppUpdateScreen'>;
 }
-
 const AppUpdateScreen: React.FC<Props> = ({ navigation }) => {
   const updateHandler = () => {
     if (Platform.OS === 'ios') {
       const APPLE_PACKAGE_NAME = '1444355623'; //APPLE ID HERE
       Linking.openURL(`https://apps.apple.com/us/app/apple-store/id${APPLE_PACKAGE_NAME}`);
     } else {
-      const GOOGLE_PACKAGE_NAME = Constants?.manifest?.android?.package;
+      const GOOGLE_PACKAGE_NAME = Constants?.manifest2?.extra?.expoClient?.android?.package;
       Linking.openURL(`market://details?id=${GOOGLE_PACKAGE_NAME}`);
     }
   };
