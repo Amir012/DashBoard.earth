@@ -99,7 +99,6 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
     variables: { formId },
     fetchPolicy: 'network-only',
   });
-
   const [buttonDisabled, setButtonDisabled] = useState(true);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const [TermsAndCondition, setTermsAndCondition] = useState(0);
