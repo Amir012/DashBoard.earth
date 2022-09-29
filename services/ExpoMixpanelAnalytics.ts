@@ -58,14 +58,14 @@ export class ExpoMixpanelAnalytics {
 
     Constants.getWebViewUserAgentAsync().then((userAgent) => {
       this.userAgent = userAgent;
-      this.appName = Constants.manifest.name;
-      this.appId = Constants.manifest.slug;
-      this.appVersion = Constants.manifest.version;
+      this.appName = Constants?.manifest2?.extra?.expoClient?.name;
+      this.appId = Constants?.manifest2?.extra?.expoClient?.slug;
+      this.appVersion = Constants?.manifest2?.extra?.expoClient?.version;
       this.screenSize = `${width}x${height}`;
-      this.deviceName = Constants.deviceName;
-      if (isIosPlatform && Constants.platform && Constants.platform.ios) {
-        this.platform = Constants.platform.ios.platform;
-        this.model = Constants.platform.ios.model;
+      this.deviceName = Constants?.deviceName;
+      if (isIosPlatform && Constants?.platform && Constants?.platform?.ios) {
+        this.platform = Constants?.platform?.ios?.platform;
+        this.model = Constants?.platform?.ios?.model;
       } else {
         this.platform = 'android';
       }
