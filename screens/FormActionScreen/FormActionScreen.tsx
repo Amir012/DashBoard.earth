@@ -5,7 +5,8 @@ import {
   KeyboardAvoidingView,
   Platform,
   TouchableOpacity,
-  Modal
+  Modal,
+  FlatList
 } from 'react-native';
 import { AntDesign } from '@expo/vector-icons';
 import React, { useState, useEffect, useRef } from 'react';
@@ -457,14 +458,15 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
     let IdIs = questions?.id ?  questions?.id : QuestionId;
     let isRequiredFiled = questions?.isRequired ?  questions?.isRequired : QuestionIsRequired
     const data = inputValue.find((item) => item.label === questions?.label);
+    let textInput =  data?.text ? data?.text : questionsInputValue;
     const isInputAlready = filledByUser?.find((itemValue)=> itemValue?.id === IdIs);
-    let inputIs = [{isRequired: isRequiredFiled, id: IdIs, text: data?.text ? data?.text : questionsInputValue}];
+    let inputIs = [{isRequired: isRequiredFiled, id: IdIs, text: textInput}];
     const inputExistIndex = filledByUser?.findIndex(({id})=> id === IdIs)
     let combinedInput = [...inputIs, ...filledByUser];
     if(!isInputAlready){
       setFilledByUser([...combinedInput]);
     }else if(isInputAlready){
-      filledByUser?.splice(inputExistIndex, 1, {isRequired: isRequiredFiled, id: IdIs, text: data?.text ? data?.text : questionsInputValue});
+      filledByUser?.splice(inputExistIndex, 1, {isRequired: isRequiredFiled, id: IdIs, text: textInput});
       setFilledByUser([...filledByUser]);
     }
   }
@@ -653,61 +655,42 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
                       )}
                     </>
                   );
-                })}
+                })} 
 
-                {tempQuestionsList.map((item, i) => {
-                  const { questionOrder, question } = item;
-                  const Error = inputError[i];
-                  return (
-                    <>
-                      {question?.questionType?.slug === 'checkbox' ? (
-                        <View style={styles.checked}>
-                          <Checkbox.Android
-                            onClick={() => handleCheckBox(userAnswers, question, i)}
-                            isChecked={CheckValuehandling(question?.label)}
-                            checkBoxColor={Colors.boldGreenGround}
-                            style={styles.checkbox}
-                          />
-                          <Text
-                            style={{
-                              flex: 1,
-                              flexWrap: 'wrap',
-                              color: Colors.primaryGround900,
-                              marginTop: 20,
-                            }}
-                          >
-                            {question?.localeStrings?.questionPrompt}
-                          </Text>
-                        </View>
-                      ) : null}
-
-                      {question?.questionType?.slug === 'multiple-choice' ? (
+              <FlatList
+                data={tempQuestionsList || []}
+                contentContainerStyle={{ paddingBottom: 33 }}
+                showsVerticalScrollIndicator={false}
+                keyExtractor={(item) => item.id}
+                renderItem={({item, index}) => (
+                  <>
+                    {item?.question?.questionType?.slug === 'multiple-choice' ? (
                         <View>
                           {item?.questionPrompt && <Text style={styles.questionPromptText}>{item?.questionPrompt}</Text>}
                           <TouchableOpacity
                             onPress={() =>
                               handleMultipleItems(
-                                question?.id,
-                                question?.template?.values?.nodes,
-                                question?.localeStrings?.label,
-                                question,
-                                i
+                                item?.question?.id,
+                                item?.question?.template?.values?.nodes,
+                                item?.question?.localeStrings?.label,
+                                item?.question,
+                                index
                               )
                             }
                           >
-                            <Text style={{marginBottom:3, marginTop:17}}>{question?.localeStrings?.label}</Text>
+                            <Text style={{marginBottom:3, marginTop:17}}>{item?.question?.localeStrings?.label}</Text>
                             <Center style={{borderColor: Colors.primaryGround900, borderRadius:5, borderWidth:0.5, flexDirection:'row',paddingTop: 0, margin: 0,}}>
                               <Input
                                 editable={false}
-                                placeholder={`select ${question?.localeStrings?.label}`}
+                                placeholder={`select ${item?.question?.localeStrings?.label}`}
                                 InputRightElement={<AntDesign style={{marginRight:13}} name="caretdown" size={12} color={Colors.primaryGround900} />}
                                 onTouchStart={() =>
                                   handleMultipleItems(
-                                    question?.id,
-                                    question?.template?.values?.nodes,
-                                    question?.localeStrings?.label,
-                                    question,
-                                    i
+                                    item?.question?.id,
+                                    item?.question?.template?.values?.nodes,
+                                    item?.question?.localeStrings?.label,
+                                    item?.question,
+                                    index
                                   )
                                 }
                                 style={{
@@ -716,7 +699,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
                                   fontSize:15,
                                   marginBottom: 10,
                                 }}
-                                value={choiceValuehandling(question)}
+                                value={choiceValuehandling(item?.question)}
                               />
                             </Center>
                           </TouchableOpacity>
@@ -743,9 +726,38 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
                           </Modal>
                         </View>
                       ) : null}
+                  </>
+                )}
+              />
+
+                {tempQuestionsList?.map((item, i) => {
+                  const { question } = item;
+                  return (
+                    <>
+                      {question?.questionType?.slug === 'checkbox' ? (
+                        <View style={styles.checked}>
+                          <Checkbox.Android
+                            onClick={() => handleCheckBox(userAnswers, question, i)}
+                            isChecked={CheckValuehandling(question?.label)}
+                            checkBoxColor={Colors.boldGreenGround}
+                            style={styles.checkbox}
+                          />
+                          <Text
+                            style={{
+                              flex: 1,
+                              flexWrap: 'wrap',
+                              color: Colors.primaryGround900,
+                              marginTop: 20,
+                            }}
+                          >
+                            {question?.localeStrings?.questionPrompt}
+                          </Text>
+                        </View>
+                      ) : null}
                     </>
                   );
                 })}
+                
                 {!commitToCareAction && !infoWholeImage ?
                 <Button
                   disabled={buttonDisabled}
