@@ -126,6 +126,14 @@ export const Styles = ({ error }) => {
       fontWeight: '700',
       fontSize: 20,
     },
+    pageTitle: {
+      marginTop:20,
+      marginBottom: -10,
+      textAlign: 'center',
+      color: Colors.primaryGround900,
+      fontWeight: '700',
+      fontSize: 20,
+    },
     questionPromptText: {
       marginTop:20,
       marginBottom: -10,
