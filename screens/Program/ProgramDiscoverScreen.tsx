@@ -334,8 +334,8 @@ const ProgramDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
       setProgramTrackList(completeData);
       setProgramTrackEntered(true);
       setLoadingTrack(false);
-      if(completeData?.length <= 0){
-        navigation.replace('ProgramSelection',{Previous_Screen: 'LAWin'});
+      if (completeData?.length <= 0) {
+        navigation.replace('ProgramSelection', { Previous_Screen: 'LAWin' });
       }
     }
   }, [data, loading, objectTypeData]);
@@ -390,26 +390,31 @@ const ProgramDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
                         (item) => item?.action?.id == actionIdIs
                       );
                     if (trackNameData && trackIdExist && actionIdData) {
-                      if(deeplinkModalValue){
-                        analytics.track('deep linking - taken through onboarding to action', {
-                          trackName: trackNameData?.track?.name,
-                          actionName: actionIdData?.action?.title
-                        });
-                        Segment.trackWithProperties(
-                          'deep linking - taken through onboarding to action',{
+                      if (deeplinkModalValue) {
+                        analytics.track(
+                          'deep linking - taken through onboarding to action',
+                          {
                             trackName: trackNameData?.track?.name,
-                            actionName: actionIdData?.action?.title
+                            actionName: actionIdData?.action?.title,
                           }
                         );
-                      }else{
+                        Segment.trackWithProperties(
+                          'deep linking - taken through onboarding to action',
+                          {
+                            trackName: trackNameData?.track?.name,
+                            actionName: actionIdData?.action?.title,
+                          }
+                        );
+                      } else {
                         analytics.track('deep linking - taken to action', {
                           trackName: trackNameData?.track?.name,
-                          actionName: actionIdData?.action?.title
+                          actionName: actionIdData?.action?.title,
                         });
                         Segment.trackWithProperties(
-                          'deep linking - taken to action',{
+                          'deep linking - taken to action',
+                          {
                             trackName: trackNameData?.track?.name,
-                            actionName: actionIdData?.action?.title
+                            actionName: actionIdData?.action?.title,
                           }
                         );
                       }
