@@ -28,7 +28,7 @@
       "backgroundColor": "#D3E2E2"
     },
     "extra": {
-      "production": false,
+      "production": true,
       "zipCodeApiKey": "HLtYzSLRcvz7Q3XoZpPwFQvUxzysFiGXJ7Bo3Gmr4jRybNomzZ8UohC81ngIG84Z",
       "branchApiKey": "key_live_ad7AnrH3Y90rNGVaviWH2nnbyqgLNvZH",
       "eas": {
