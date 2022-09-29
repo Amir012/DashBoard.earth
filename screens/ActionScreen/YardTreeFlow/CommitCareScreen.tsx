@@ -19,7 +19,7 @@ const CommitCareScreen = ({commitToCareData, setVisible, onPressBack, onPress}) 
 
   const handleDisabled = () => {
     let disabled = true;
-    if(name !== '' && checked === true){
+    if(checked === true){
       disabled = false;
     }
     return disabled
@@ -46,14 +46,6 @@ const CommitCareScreen = ({commitToCareData, setVisible, onPressBack, onPress}) 
             />
           <Text style={styles.commitAgreeText}>{commitToCareData?.question?.localeStrings?.label || "Yes, I agree to the terms of care."}</Text>
         </View>
-        <Input
-          label={'Type your name to sign'}
-          inputStyle={styles.commitInput}
-          value={name}
-          onChangeText={setName}
-          colorProp={Colors.black}
-          autoCapitalize="none"
-        />
       </ScrollView>
       <Button disabled={handleDisabled()} style={styles.commitButton} label={commitToCareData?.pageCta || 'Submit Order'} 
        onPress={handleSubmit} />

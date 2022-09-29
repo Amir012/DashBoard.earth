@@ -56,6 +56,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
   const { Segment } = useSegment();
   const [tempQuestionsList, setTempQuestionsList] = useState(questionsList);
   const [textQuestion, setTextQuestions] = useState([]);
+  const [pageTitileLable, setPageTitileLable] = useState('');
   const [currentPageNum, setcurrentPageNum] = useState(0);
   const [visible, setVisible] = useState(false);
   const [visibleInfoWhole, setVisibleInfoWhole] = useState(false);
@@ -71,13 +72,10 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
   const [checkBoxValue, setCheckBoxValue] = useState([]);
   const [infoWholeImage, setInfoWholeImage] = useState(null);
   const [commitToCareAction, setCommitToCareAction] = useState(null);
-  const [questionsListLenght, setQuestionsListLenght] = useState([]);
   const [inputValue, setInputValue] = useState([]);
   const [multipleChoiceCounter, SetmultipleChoiceCounter] = useState(0);
-  const [CheckBoxCounter, setCheckBoxCounter] = useState(0);
   const [isCheckBox, setIsCheckBox] = useState([]);
   const [inputError, setInputError] = useState([]);
-  const [inputIsRequired, setInputIsRequired] = useState([]);
   const [compulsoryInput, setCompulsoryInput] = useState([]);
   const [filledByUser, setFilledByUser] = useState([]);
   const [QuestionId, setQuestionId] = useState(0);
@@ -105,10 +103,8 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
   const [buttonDisabled, setButtonDisabled] = useState(true);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const [TermsAndCondition, setTermsAndCondition] = useState(0);
-  const [neglectArray, setNeglectArray] = useState([]);
   const theme = useTheme();
   let count = 0;
-  let checkCount = 0;
   useEffect(() => {
     if (data) {
       getFormQuestions(0);
@@ -117,27 +113,6 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
 
   useEffect(() => {
     let isValid = inputError.find((val) => val !== '' && val !== undefined);
-    // if (
-    //   !isValid &&
-    //   inputError.length === questionsListLenght.length - neglectArray.length &&
-    //   multipleChoiceCounter == 0
-    // ) {
-    //   setButtonDisabled(false);
-    // } else if (!isValid && inputError.length === questionsListLenght.length - neglectArray.length) {
-    //   if (CheckBoxCounter != 0 && choiceValue.length === multipleChoiceCounter) {
-    //     const data = isCheckBox.filter((item) => item === true);
-    //     if (CheckBoxCounter === isCheckBox.length && data.length === CheckBoxCounter) {
-    //       setButtonDisabled(false);
-    //     } else {
-    //       setButtonDisabled(true);
-    //     }
-    //   } else if (choiceValue.length === multipleChoiceCounter) {
-    //     setButtonDisabled(false);
-    //   } else {
-    //     setButtonDisabled(true);
-    //   }
-    // }
-
     let array = [];
     compulsoryInput?.filter((item)=> 
       filledByUser?.filter((data)=>{
@@ -313,6 +288,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
       setcurrentPageNum(pageNumber);
       let tempArray: any = [];
       let textQuestions: any = [];
+      let firstTitle = false;
       let pagesSepratingArray: any = [];
       let InputValueNew: any = [];
       let unique: any = [...new Set(questionsList?.map((item) => item.pageNum))];
@@ -325,26 +301,16 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
         });
         pagesSepratingArray.push({ nodes: [...tempArray], complete: false });
       });
-      setNeglectArray(
-        pagesSepratingArray[pageNumber]?.nodes?.filter((item) =>
-          [
-            'agree-to-terms-and-conditions',
-            'multiple-choice',
-            'checkbox',
-            'info-picture-whole-page',
-            'terms-and-conditions-question-ui',
-          ].includes(item?.question?.questionType?.slug)
-            ? item?.question
-            : null
-        )
-      );
       setVisibleInfoWhole(false);
       setVisibleCommitToCare(false);
       setCommitToCareAction(null);
       setInfoWholeImage(null);
       setTermsAndCondition(0)
-      setQuestionsListLenght(pagesSepratingArray[pageNumber]?.nodes);
       pagesSepratingArray[pageNumber]?.nodes?.filter((item) => {
+        if(!firstTitle){
+          firstTitle = true;
+          setPageTitileLable(item?.pageTitle);
+        }
         if(item?.question?.isRequired){
           isRequired.push({id: item?.question?.id, isRequired: item?.question?.isRequired});
         }
@@ -362,7 +328,6 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
             label: item?.question?.label,
           });
           multiplAndBoxArray.push({ ...item, questionPrompt: item?.question?.localeStrings?.questionPrompt, pageTitle: item?.pageTitle });
-          checkCount++;
         }
         if (
           ['agree-to-terms-and-conditions'].includes(
@@ -396,13 +361,11 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
       });
       setChoiceValue([]);
       setInputError([]);
-      setInputIsRequired(isRequiredInput);
       setCompulsoryInput(isRequired);
       setFilledByUser([]);
       setTempQuestionsList(multiplAndBoxArray);
       setTextQuestions(textQuestions);
       SetmultipleChoiceCounter(count);
-      setCheckBoxCounter(checkCount);
       setCheckBoxValue(checkBoxValue);
       setInputValue(InputValueNew);
     }
@@ -637,12 +600,12 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
               </>
             ) : (
               <View style={{ paddingHorizontal: 20 }}>
+                {pageTitileLable && <Text style={styles.pageTitle}>{pageTitileLable}</Text>}
                 {textQuestion.map((item, i) => {
                   const { questionOrder, question } = item;
                   const Error = inputError[i];
                   return (
                     <>
-                      {item?.pageTitle && <Text style={styles.subTitle}>{item?.pageTitle}</Text>}
                       {item?.questionPrompt && <Text style={styles.questionPromptText}>{item?.questionPrompt}</Text>}
                       <TextInput
                         onBlur={() => onBlur(userAnswers, item, i)}
@@ -721,9 +684,6 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
 
                       {question?.questionType?.slug === 'multiple-choice' ? (
                         <View>
-                          {item?.pageTitle && (
-                            <Text style={styles.subTitle}>{item?.pageTitle}</Text>
-                          )}
                           {item?.questionPrompt && <Text style={styles.questionPromptText}>{item?.questionPrompt}</Text>}
                           <TouchableOpacity
                             onPress={() =>
