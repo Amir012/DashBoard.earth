@@ -290,6 +290,7 @@ const ProgramScreen: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     if (hasBranchDeepLinkValue === false) {
+      analytics.identify(loggedInUserId);
       if (ParamsList?.trackId) {
         if (programsList?.length > 0) {
           const ProgramData = programsList?.find(
