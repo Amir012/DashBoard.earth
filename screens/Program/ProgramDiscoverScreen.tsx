@@ -107,6 +107,7 @@ const ProgramDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     if (route?.params?.child?.trackId && deeplinkModalValue === false) {
+      analytics.identify(loggedInUserId);
       analytics.track('program detail page - open', {
         $track_name: route?.params?.child?.trackName,
       });
@@ -354,6 +355,7 @@ const ProgramDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     if (hasBranchDeepLinkValue === false) {
+      analytics.identify(loggedInUserId);
       (async () => {
         if (
           ParamsList?.trackId &&
