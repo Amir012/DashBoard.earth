@@ -214,7 +214,7 @@ const YouImpactDetailScreen: React.FC<Props> = ({
             {LanguageTranslation('YOUR_IMPACTS', language[0])}
           </Text>
           <Text style={styles.versionThreeTitle}>
-            {LanguageTranslation('YOUR_IMPACTS_TEXT', language[0])}
+            {LanguageTranslation('YOUR_IMPACT_TEXT', language[0])}
           </Text>
           <View style={{ flexDirection: 'row' }}>
             <FlatList
