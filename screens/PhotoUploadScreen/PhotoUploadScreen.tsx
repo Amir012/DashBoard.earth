@@ -12,7 +12,12 @@ import TitleText from 'components/TitleText';
 import { analytics } from 'services/analytics';
 import { useSegment } from 'hooks/useSegment';
 import { ReactNativeFile } from 'apollo-upload-client';
-import { AddAttributes, CreateObject, OBJECT_LIST, UpdateObjectPicture } from 'modules/Objects';
+import {
+  AddAttributes,
+  CreateObject,
+  OBJECT_LIST,
+  UpdateObjectPictureWithLocation,
+} from 'modules/Objects';
 import * as mime from 'react-native-mime-types';
 import BackBold from 'assets/svg/BackBold.svg';
 import { useActionSheet } from '@expo/react-native-action-sheet';
@@ -25,11 +30,7 @@ import * as Location from 'expo-location';
 import { LanguageTranslation } from 'utils/LanguageData';
 import LoadingButton from 'components/LoadinButton';
 import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
-import {
-  FromYouTab,
-  LanguageData,
-  PhotoUploadParams,
-} from 'services/state';
+import { FromYouTab, LanguageData, PhotoUploadParams } from 'services/state';
 import {
   GET_PROGRAM_DISCOVERY_TRACKS,
   GET_PROGRAM_OBJECT_CARE_ACTIONS,
@@ -54,7 +55,7 @@ const PhotoUploadScreen = ({ route, navigation }) => {
   const { showActionSheetWithOptions } = useActionSheet();
   const [treeId, setTreeId] = React.useState();
 
-  const [updatePicture] = useMutation(UpdateObjectPicture);
+  const [updatePicture] = useMutation(UpdateObjectPictureWithLocation);
   const [latitude, setLatitude] = useState();
   const [longitude, setLongitude] = useState();
   const paramValues = useRecoilValue(PhotoUploadParams);
@@ -79,13 +80,10 @@ const PhotoUploadScreen = ({ route, navigation }) => {
     refetchQueries: [{ query: OBJECT_LIST }],
   });
 
-  const { data: singleTrackdata } = useQuery(
-    GET_SINGLE_TRACK_NAME,
-    {
-      variables: {trackId},
-      fetchPolicy: 'no-cache',
-    }
-  );
+  const { data: singleTrackdata } = useQuery(GET_SINGLE_TRACK_NAME, {
+    variables: { trackId },
+    fetchPolicy: 'no-cache',
+  });
 
   useEffect(() => {
     OpenActionSheet();
@@ -131,23 +129,23 @@ const PhotoUploadScreen = ({ route, navigation }) => {
           refetchQueries: [CURRENT_USER_DATA_AND_TREES],
         });
       });
-      analytics.track("action item - object creation completed", { 
+      analytics.track('action item - object creation completed', {
         actionTitle: stepDataObject?.action?.localeStrings?.title,
         actionItemDescription: stepDataObject?.localeStrings?.description,
         actionObjectTypeAssocation: objectType?.name,
         objectAttributeOrder_1_Value: selectedSpecies[0]?.name,
         objectAttributeOrder_2_Value: selectedSpecies[1]?.name,
-        objectAttributeOrder_3_Value: selectedSpecies[2]?.name || ""
-       });
-      Segment.trackWithProperties("action item - object creation completed", {
+        objectAttributeOrder_3_Value: selectedSpecies[2]?.name || '',
+      });
+      Segment.trackWithProperties('action item - object creation completed', {
         actionTitle: stepDataObject?.action?.localeStrings?.title,
         actionItemDescription: stepDataObject?.localeStrings?.description,
         actionObjectTypeAssocation: objectType?.name,
         objectAttributeOrder_1_Value: selectedSpecies[0]?.name,
         objectAttributeOrder_2_Value: selectedSpecies[1]?.name,
-        objectAttributeOrder_3_Value: selectedSpecies[2]?.name || ""
-      }); 
-      if(selectMatureTree && selectMatureTree !== ''){
+        objectAttributeOrder_3_Value: selectedSpecies[2]?.name || '',
+      });
+      if (selectMatureTree && selectMatureTree !== '') {
         Segment.trackWithProperties('action completion - tree registered', {
           action_program_name: singleTrackdata?.track?.name,
           tree_maturity: selectMatureTree?.name,
@@ -184,7 +182,8 @@ const PhotoUploadScreen = ({ route, navigation }) => {
       async (buttonIndex) => {
         callSegmentForPhoto('action item - photo upload completed');
         if (buttonIndex === 0) {
-          const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
+          const { status } =
+            await ImagePicker.requestMediaLibraryPermissionsAsync();
           if (status === 'granted') {
             setImageLoading(true);
             let result: any = await ImagePicker.launchImageLibraryAsync({
@@ -194,7 +193,9 @@ const PhotoUploadScreen = ({ route, navigation }) => {
               exif: true,
             });
             if (!result?.cancelled) {
-              callSegmentForPhoto('action item - verification photo location started');
+              callSegmentForPhoto(
+                'action item - verification photo location started'
+              );
               setDataForImage(result);
               setLatitude(result?.exif?.GPSLatitude);
               setLongitude(result?.exif?.GPSLongitude);
@@ -214,7 +215,9 @@ const PhotoUploadScreen = ({ route, navigation }) => {
               exif: true,
             });
             if (!result?.cancelled) {
-              callSegmentForPhoto('action item - verification photo location started');
+              callSegmentForPhoto(
+                'action item - verification photo location started'
+              );
               setDataForImage(result);
             } else if (result?.cancelled) {
               navigationGoBack();
@@ -222,7 +225,8 @@ const PhotoUploadScreen = ({ route, navigation }) => {
           } else {
             setImageLoading(true);
             (async () => {
-              let { status } = await Location.requestForegroundPermissionsAsync();
+              let { status } =
+                await Location.requestForegroundPermissionsAsync();
               let location = await Location.getCurrentPositionAsync({});
               setLatitude(location?.coords?.latitude);
               setLongitude(location?.coords?.longitude);
@@ -235,7 +239,9 @@ const PhotoUploadScreen = ({ route, navigation }) => {
               exif: true,
             });
             if (!result?.cancelled) {
-              callSegmentForPhoto('action item - verification photo location started');
+              callSegmentForPhoto(
+                'action item - verification photo location started'
+              );
               setDataForImage(result);
             } else if (result?.cancelled) {
               navigationGoBack();
@@ -256,9 +262,13 @@ const PhotoUploadScreen = ({ route, navigation }) => {
     if (result) {
       let manip;
       if (result.height <= result.width) {
-        manip = await ImageManipulator.manipulateAsync(result?.uri, [{ resize: { width: 1000 } }]);
+        manip = await ImageManipulator.manipulateAsync(result?.uri, [
+          { resize: { width: 1000 } },
+        ]);
       } else {
-        manip = await ImageManipulator.manipulateAsync(result?.uri, [{ resize: { height: 1000 } }]);
+        manip = await ImageManipulator.manipulateAsync(result?.uri, [
+          { resize: { height: 1000 } },
+        ]);
       }
       const fileValue = generateRNFile(manip?.uri, `picture-${Date.now()}`);
       setFile(fileValue);
@@ -308,7 +318,14 @@ const PhotoUploadScreen = ({ route, navigation }) => {
     );
     if (treeIdIs) {
       await updatePicture({
-        variables: { objectPicture: file, objectId: treeIdIs },
+        variables: {
+          objectPicture: file,
+          objectId: treeIdIs,
+          location: {
+            type: 'Point',
+            coordinates: [latitude, longitude],
+          },
+        },
       }).then(async (res) => {
         await AsyncStorage.removeItem('TREE_ID');
       });
@@ -334,7 +351,9 @@ const PhotoUploadScreen = ({ route, navigation }) => {
     })
       .then((response) => {
         setLoading(false);
-        callSegmentForPhoto('action item - verification photo upload completed');
+        callSegmentForPhoto(
+          'action item - verification photo upload completed'
+        );
         if (stepData?.itemType?.name === 'update object avatar image') {
           if (!simplePhotoUplloading) {
             if (fromYouTab) {
@@ -364,8 +383,14 @@ const PhotoUploadScreen = ({ route, navigation }) => {
       });
   };
   return (
-    <ScrollView style={styles.photoUploadContainer} showsVerticalScrollIndicator={false}>
-      <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
+    <ScrollView
+      style={styles.photoUploadContainer}
+      showsVerticalScrollIndicator={false}
+    >
+      <TouchableOpacity
+        style={styles.backButton}
+        onPress={() => navigation.goBack()}
+      >
         <BackBold width={18} color={Colors.touchResponsiveItems} />
       </TouchableOpacity>
       {!imageLoading ? (
@@ -380,7 +405,10 @@ const PhotoUploadScreen = ({ route, navigation }) => {
                       'Stay tuned, we will notify you as soon as the image is verified.'}
                   </TitleText>
                 </View>
-                <Image style={styles.photoUploadImage} source={{ uri: image }} />
+                <Image
+                  style={styles.photoUploadImage}
+                  source={{ uri: image }}
+                />
               </View>
               {loading ? (
                 <LoadingButton containerStyle={styles.photoUploadLoadingBtn} />
@@ -388,8 +416,8 @@ const PhotoUploadScreen = ({ route, navigation }) => {
                 <Button
                   style={styles.photoUploadButton}
                   label={
-                    route?.params?.paramValues?.stepData?.localeStrings?.completedButtonText ||
-                    'Got it'
+                    route?.params?.paramValues?.stepData?.localeStrings
+                      ?.completedButtonText || 'Got it'
                   }
                   onPress={handleGetStarted}
                 />
@@ -401,7 +429,7 @@ const PhotoUploadScreen = ({ route, navigation }) => {
         <ActivityIndicator
           style={styles.photoUploadIndicator}
           color={Colors.lowContrastGround800}
-          size="small"
+          size='small'
         />
       )}
     </ScrollView>
