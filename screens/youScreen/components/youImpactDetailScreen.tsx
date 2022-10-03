@@ -213,10 +213,8 @@ const YouImpactDetailScreen: React.FC<Props> = ({
           <Text style={styles.versionThreeTitle}>
             {LanguageTranslation('YOUR_IMPACTS', language[0])}
           </Text>
-          <Text style={styles.versionThreeDes}>
-            {
-              'Become a hero to the evironment around you. When you take action in the app, data about your impact will update below.'
-            }
+          <Text style={styles.versionThreeTitle}>
+            {LanguageTranslation('YOUR_IMPACT_TEXT', language[0])}
           </Text>
           <View style={{ flexDirection: 'row' }}>
             <FlatList

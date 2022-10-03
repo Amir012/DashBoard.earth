@@ -188,6 +188,7 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
       analytics.track('onboarding - address');
       Segment.track('onboarding - address');
       if (ZipData) {
+        await AsyncStorage.setItem('ADDRESS', 'true');
         if (ParamsList?.trackId || ParamsList?.actionId) {
           analytics.track(
             'deep linking - taken through onboarding to path preview',
@@ -201,25 +202,18 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
               trackName: singleTrackdata?.track?.name,
             }
           );
-          navigation.navigate('ProgramSelection');
+          navigation.navigate('ProgramSelection', { key: 'fromOnboaring' });
         } else {
           navigation.navigate('OnboardingGoal');
         }
-        await AsyncStorage.setItem('ADDRESS', 'true');
       } else {
         navigation.navigate('OnboardingCityScreen', {
-          description:cityName,
+          description: cityName,
           previousScreen: 'WelcomeScreen',
         });
       }
       setUploadingImage(false);
     })();
-  };
-
-  const handleGoBack = () => {
-    if(!userAddress){
-      navigation.navigate('Onboarding1')
-    }
   };
 
   const handleNonResident = () => {
@@ -232,161 +226,147 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         style={styles.LaAddressMain}
       >
+        <TouchableOpacity style={styles.LaAddressBackButton}>
+          <FontAwesome size={32} color={Colors.primaryGround900} />
+        </TouchableOpacity>
+        <Text style={styles.LaAddressTitle}>
+          {LanguageTranslation('ENTER_ADDRESS', language[0])}
+        </Text>
+        <Text style={styles.LaAddressDes}>
+          {LanguageTranslation('ENTER_ADDRESS_SUB_TITLE', language[0])}
+        </Text>
         <View style={styles.LaAddressScroll}>
-          <View style={{position:'absolute',bottom:0, justifyContent:'center', alignSelf:'center'}}>
-            <Image
-              source={require('../../assets/images/addressFrame.png')}
-              style={[styles.LaAddressImg]}
+          <View style={styles.LaAddressRowView}>
+            <TextInput
+              mode='outlined'
+              autoCapitalize='none'
+              label={LanguageTranslation('APT', language[0])}
+              value={apt}
+              outlineColor={Colors.iconGray}
+              activeOutlineColor={Colors.boldBlue}
+              underlineColor='transparent'
+              activeUnderlineColor='transparent'
+              underlineColorAndroid='transparent'
+              placeholderTextColor={Colors.primaryGround900}
+              onChangeText={(text) => setApt(text)}
+              style={styles.LaAddressInputApt}
+              theme={{
+                colors: {
+                  primary: Colors.lightGreen,
+                  text: Colors.primaryGround900,
+                  background: Colors.warmNeutralGround,
+                  placeholder: Colors.iconGray,
+                },
+              }}
             />
-            {uploadingImage ? (
-              <LoadingButton containerStyle={styles.LaAddressBtn} />
-            ) : (
-              <Button
-                style={styles.LaAddressBtn}
-                type='primary'
-                label={LanguageTranslation('NEXT', language[0])}
-                onPress={() => updateUserSetting()}
-              />
-            )}
+            <TextInput
+              mode='outlined'
+              autoCapitalize='none'
+              label={LanguageTranslation('ZIP', language[0])}
+              value={zipCode}
+              outlineColor={Colors.iconGray}
+              activeOutlineColor={Colors.boldBlue}
+              underlineColor='transparent'
+              activeUnderlineColor='transparent'
+              underlineColorAndroid='transparent'
+              placeholderTextColor={Colors.primaryGround900}
+              onChangeText={(text) => setZip(text)}
+              style={styles.LaAddressInputZip}
+              theme={{
+                colors: {
+                  primary: Colors.lightGreen,
+                  text: Colors.primaryGround900,
+                  background: Colors.warmNeutralGround,
+                  placeholder: Colors.iconGray,
+                },
+              }}
+            />
           </View>
-          <View>
-            <TouchableOpacity
-              style={styles.LaAddressBackButton}
-              onPress={handleGoBack}
-            >
-              <FontAwesome
-                name='angle-left'
-                size={32}
-                color={Colors.primaryGround900}
-              />
-            </TouchableOpacity>
-            <Text style={styles.LaAddressTitle}>
-              {LanguageTranslation('ENTER_ADDRESS', language[0])}
-            </Text>
-            <Text style={styles.LaAddressDes}>
-              {LanguageTranslation('ENTER_ADDRESS_SUB_TITLE', language[0])}
-            </Text>
-            <View style={styles.LaAddressRowView}>
-              <TextInput
-                mode='outlined'
-                autoCapitalize='none'
-                label={LanguageTranslation('APT', language[0])}
-                value={apt}
-                outlineColor={Colors.iconGray}
-                activeOutlineColor={Colors.boldBlue}
-                underlineColor='transparent'
-                activeUnderlineColor='transparent'
-                underlineColorAndroid='transparent'
-                placeholderTextColor={Colors.primaryGround900}
-                onChangeText={(text) => setApt(text)}
-                style={styles.LaAddressInputApt}
-                theme={{
-                  colors: {
-                    primary: Colors.lightGreen,
-                    text: Colors.primaryGround900,
-                    background: Colors.warmNeutralGround,
-                    placeholder: Colors.iconGray,
-                  },
-                }}
-              />
-              <TextInput
-                mode='outlined'
-                autoCapitalize='none'
-                label={LanguageTranslation('ZIP', language[0])}
-                value={zipCode}
-                outlineColor={Colors.iconGray}
-                activeOutlineColor={Colors.boldBlue}
-                underlineColor='transparent'
-                activeUnderlineColor='transparent'
-                underlineColorAndroid='transparent'
-                placeholderTextColor={Colors.primaryGround900}
-                onChangeText={(text) => setZip(text)}
-                style={styles.LaAddressInputZip}
-                theme={{
-                  colors: {
-                    primary: Colors.lightGreen,
-                    text: Colors.primaryGround900,
-                    background: Colors.warmNeutralGround,
-                    placeholder: Colors.iconGray,
-                  },
-                }}
-              />
-            </View>
-            <TouchableOpacity
-              onPress={handleNonResident}
-            >
+          <TouchableOpacity onPress={handleNonResident}>
             <Text style={styles.LaAddressSubTitle}>
               {LanguageTranslation('NOT_AN_LA_RESIDENT', language[0])}
             </Text>
           </TouchableOpacity>
-            <GooglePlacesAutocomplete
-              styles={{
-                description: {
-                  fontSize: 15,
-                  fontFamily: 'Lato_400Regular',
-                  lineHeight: 17,
-                  color: Colors.primaryGround900,
-                },
-                separator: {
-                  backgroundColor: Colors.iconGray,
-                },
-                container: {
-                  marginTop: 205,
-                  width: '88%',
-                  position:'absolute',
-                  alignSelf: 'center',
-                  borderRadius: 2,
-                },
-                textInput: {
-                  height: 56,
-                  borderWidth: 1,
-                  justifyContent: 'center',
-                  paddingLeft: 16,
-                  backgroundColor: Colors.warmNeutralGround,
-                  borderColor: Colors.iconGray,
-                },
-              }}
-              disableScroll={false}
-              listViewDisplayed={true}
-              enablePoweredByContainer={false}
-              fetchDetails={true}
-              placeholder={LanguageTranslation('STREET_ADDRESS', language[0])}
-              onPress={(data, details) => {
-                setDescription(data?.description);
-                setCityName(data?.structured_formatting?.secondary_text);
-                const zipResult = details?.address_components.find(
-                  (addressComponent) =>
-                    addressComponent.types.includes('postal_code')
-                )?.short_name;
-                const Coords = details?.geometry?.location;
-                setCoordinates(Coords);
-                if (zipResult) {
-                  setZip(zipResult);
-                } else {
-                  setZip('');
-                }
-              }}
-              textInputProps={{
-                clearButtonMode: false,
-                onChangeText: (text) => {
-                  setCoordinates(null);
-                },
-              }}
-              onFail={(error) => console.log('error : ', error)}
-              query={{
-                key: 'AIzaSyDSqH7i8R4t4ZRMK21XvyAS5e7TShO7Axc',
-                language: 'en',
-                types:
-                  'address' ||
-                  'geocode' ||
-                  'establishment' ||
-                  '(cities)' ||
-                  '(regions)',
-              }}
-            />
-            <View />
-          </View>
-          </View>
+          <GooglePlacesAutocomplete
+            styles={{
+              description: {
+                fontSize: 15,
+                fontFamily: 'Lato_400Regular',
+                lineHeight: 17,
+                color: Colors.primaryGround900,
+              },
+              separator: {
+                backgroundColor: Colors.iconGray,
+              },
+              container: {
+                marginTop: 30,
+                width: '88%',
+                position: 'absolute',
+                alignSelf: 'center',
+                borderRadius: 2,
+              },
+              textInput: {
+                height: 56,
+                borderWidth: 1,
+                justifyContent: 'center',
+                paddingLeft: 16,
+                backgroundColor: Colors.warmNeutralGround,
+                borderColor: Colors.iconGray,
+              },
+            }}
+            disableScroll={false}
+            listViewDisplayed={true}
+            enablePoweredByContainer={false}
+            fetchDetails={true}
+            placeholder={LanguageTranslation('STREET_ADDRESS', language[0])}
+            onPress={(data, details) => {
+              setDescription(data?.description);
+              setCityName(data?.structured_formatting?.secondary_text);
+              const zipResult = details?.address_components.find(
+                (addressComponent) =>
+                  addressComponent.types.includes('postal_code')
+              )?.short_name;
+              const Coords = details?.geometry?.location;
+              setCoordinates(Coords);
+              if (zipResult) {
+                setZip(zipResult);
+              } else {
+                setZip('');
+              }
+            }}
+            textInputProps={{
+              clearButtonMode: false,
+              onChangeText: (text) => {
+                setCoordinates(null);
+              },
+            }}
+            onFail={(error) => console.log('error : ', error)}
+            query={{
+              key: 'AIzaSyDSqH7i8R4t4ZRMK21XvyAS5e7TShO7Axc',
+              language: 'en',
+              types:
+                'address' ||
+                'geocode' ||
+                'establishment' ||
+                '(cities)' ||
+                '(regions)',
+            }}
+          />
+        </View>
+        <Image
+          source={require('../../assets/images/addressFrame.png')}
+          style={[styles.LaAddressImg]}
+        />
+        {uploadingImage ? (
+          <LoadingButton containerStyle={styles.LaAddressBtn} />
+        ) : (
+          <Button
+            style={styles.LaAddressBtn}
+            type='primary'
+            label={LanguageTranslation('NEXT', language[0])}
+            onPress={() => updateUserSetting()}
+          />
+        )}
       </KeyboardAvoidingView>
     </View>
   );

@@ -66,7 +66,7 @@ export const styles = StyleSheet.create({
 
   // SignUp screen
   LaSignupMain: {
-    flex: 1,
+    flexGrow: 1,
     backgroundColor: Colors.warmNeutralGround,
   },
   LaSignupScroll: {
@@ -111,7 +111,6 @@ export const styles = StyleSheet.create({
   LaSignupButton: {
     marginHorizontal: 26,
     backgroundColor: Colors.lightGreen,
-    marginTop: 97,
   },
   LaSignupButtonText: {
     color: Colors.primaryGround900,
@@ -172,10 +171,13 @@ export const styles = StyleSheet.create({
     width: 308,
     height: 380,
     alignSelf: 'flex-end',
+    marginTop:13
   },
   LaAddressBtn: {
     backgroundColor: Colors.lightGreen,
-    bottom: 22,
-    width: '100%',
+    bottom: 40,
+    width: '88%',
+    alignSelf:'center',
+    position:'absolute'
   },
 });

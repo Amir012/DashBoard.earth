@@ -97,14 +97,7 @@ const OnboardingCityScreen = ({ navigation, route }) => {
         isLAResident: 'true',
       });
     }
-    if (previousScreen) {
-      navigation.navigate('LAThankYouScreen', { key: 'NonLAFlow' });
-    } else {
-      navigation.navigate('LAThankYouScreen', { key: 'LAFlow' });
-    }
-    (async () => {
-      await AsyncStorage.setItem('ADDRESS', 'true');
-    })();
+    navigation.navigate('LAThankYouScreen', { key: 'LAFlow' });
   }, [email]);
 
   const notFilled =
@@ -146,7 +139,7 @@ const OnboardingCityScreen = ({ navigation, route }) => {
             </Text>
             <Text style={styles.LaCityDes}>
               {LanguageTranslation(
-                'NON_RESIDENT_CITY_SEARCH_POST_SIGN_UP_SUB_TITLE',
+                'NON_RESIDENT_CITY_SEARCH_SUBTITLE',
                 language
               )}
             </Text>

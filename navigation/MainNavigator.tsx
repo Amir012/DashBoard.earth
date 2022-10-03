@@ -106,10 +106,10 @@ export const MainNavigation = ({ navigation }) => {
       setLanguageData(languageData);
     }
   }, [languageData, languageLoading]);
-
+  
   useEffect(() => {
     (async () => {
-      let appJSONVersion = Constants?.manifest?.version;
+      let appJSONVersion = Constants?.manifest2?.extra?.expoClient?.version;
       let isoVersion = data?.appConstants?.nodes?.find(
         (version) => version?.name === 'ios-version'
       );
@@ -181,7 +181,7 @@ export const MainNavigation = ({ navigation }) => {
       {isLoggedIn ? (
         <>{isUpdate ? navigteFunction() : 
           <>
-          {isAddress ? <BottomTabNavigator {...{ navigation }} />
+          {isAddress === 'true' ? <BottomTabNavigator {...{ navigation }} />
           :
           <WelcomeScreen {...{ navigation }} />}
           </>

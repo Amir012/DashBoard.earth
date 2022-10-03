@@ -266,7 +266,9 @@ const ProgramScreen: React.FC<Props> = ({ navigation, route }) => {
           });
         }
       });
-      array.sort(function(a,b){return a?.feedOrder - b?.feedOrder})
+      array.sort(function (a, b) {
+        return a?.feedOrder - b?.feedOrder;
+      });
       setProgramsList([...array]);
       setLoadingTrack(false);
     }
@@ -278,7 +280,9 @@ const ProgramScreen: React.FC<Props> = ({ navigation, route }) => {
         let trackIdIS = ParamsList?.trackId;
         if (trackIdIS) {
           await getTrackName({ variables: { trackId: trackIdIS } });
-          await getActionName({ variables: { actionId: ParamsList?.actionId }})
+          await getActionName({
+            variables: { actionId: ParamsList?.actionId },
+          });
         }
       })();
     }
@@ -286,6 +290,7 @@ const ProgramScreen: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     if (hasBranchDeepLinkValue === false) {
+      analytics.identify(loggedInUserId);
       if (ParamsList?.trackId) {
         if (programsList?.length > 0) {
           const ProgramData = programsList?.find(
@@ -298,20 +303,34 @@ const ProgramScreen: React.FC<Props> = ({ navigation, route }) => {
               deepLink: true,
             });
           } else {
-            analytics.track(
-              'deep linking - taken through onboarding to unavailable path message',
-              {
+            if (route?.params?.key) {
+              analytics.track(
+                'deep linking - taken through onboarding to unavailable path message',
+                {
+                  trackName: singleTrackdata?.track?.name,
+                  actionName: singleActiondata?.action?.title,
+                }
+              );
+              Segment.trackWithProperties(
+                'deep linking - taken through onboarding to unavailable path message',
+                {
+                  trackName: singleTrackdata?.track?.name,
+                  actionName: singleActiondata?.action?.title,
+                }
+              );
+            } else {
+              analytics.track('deep linking - unavailable path message', {
                 trackName: singleTrackdata?.track?.name,
-                actionName: singleActiondata?.action?.title
-              }
-            );
-            Segment.trackWithProperties(
-              'deep linking - taken through onboarding to unavailable path message',
-              {
-                trackName: singleTrackdata?.track?.name,
-                actionName: singleActiondata?.action?.title
-              }
-            );
+                actionName: singleActiondata?.action?.title,
+              });
+              Segment.trackWithProperties(
+                'deep linking - unavailable path message',
+                {
+                  trackName: singleTrackdata?.track?.name,
+                  actionName: singleActiondata?.action?.title,
+                }
+              );
+            }
             SetBranchDeepLink(true);
             setSelectionModal(true);
           }
