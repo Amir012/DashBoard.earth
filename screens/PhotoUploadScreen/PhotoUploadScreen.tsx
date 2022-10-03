@@ -96,6 +96,12 @@ const PhotoUploadScreen = ({ route, navigation }) => {
   }, []);
 
   useEffect(() => {
+    (async () => {
+      let { status } = await Location.requestForegroundPermissionsAsync();
+    })();
+  }, []);
+
+  useEffect(() => {
     if (simplePhotoUplloading && file) {
       handleGetStarted();
     }
@@ -196,9 +202,15 @@ const PhotoUploadScreen = ({ route, navigation }) => {
               callSegmentForPhoto(
                 'action item - verification photo location started'
               );
+              if (!result?.exif?.GPSLatitude || !result?.exif?.GPSLongitude) {
+                let location = await Location.getCurrentPositionAsync({});
+                setLatitude(location?.coords?.latitude);
+                setLongitude(location?.coords?.longitude);
+              } else {
+                setLatitude(result?.exif?.GPSLatitude);
+                setLongitude(result?.exif?.GPSLongitude);
+              }
               setDataForImage(result);
-              setLatitude(result?.exif?.GPSLatitude);
-              setLongitude(result?.exif?.GPSLongitude);
             } else if (result?.cancelled) {
               navigationGoBack();
             }
@@ -224,13 +236,9 @@ const PhotoUploadScreen = ({ route, navigation }) => {
             }
           } else {
             setImageLoading(true);
-            (async () => {
-              let { status } =
-                await Location.requestForegroundPermissionsAsync();
-              let location = await Location.getCurrentPositionAsync({});
-              setLatitude(location?.coords?.latitude);
-              setLongitude(location?.coords?.longitude);
-            })();
+            let location = await Location.getCurrentPositionAsync({});
+            setLatitude(location?.coords?.latitude);
+            setLongitude(location?.coords?.longitude);
             let result: any = await ImagePicker.launchCameraAsync({
               mediaTypes: ImagePicker.MediaTypeOptions.All,
               allowsEditing: true,
