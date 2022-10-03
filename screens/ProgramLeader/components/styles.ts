@@ -6,7 +6,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-evenly',
     width: '97%',
-    marginTop: 26,
+    marginTop: 20,
   },
   tab: {
     alignItems: 'center',

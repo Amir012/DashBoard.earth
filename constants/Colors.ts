@@ -69,4 +69,5 @@ export default {
   //Sprint 20
   lightBrume: '#D8D6D4',
   AccentPeach: '#EE9C95',
+  bayBlue: '#4646AA',
 };

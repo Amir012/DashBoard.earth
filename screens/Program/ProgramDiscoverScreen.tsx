@@ -266,6 +266,7 @@ const ProgramDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
     })();
   }, []);
 
+  
   useEffect(() => {
     if (languageData && !languageLoading) {
       setLanguageData(languageData);
