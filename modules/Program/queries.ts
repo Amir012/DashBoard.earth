@@ -1075,7 +1075,15 @@ export const GET_SOCIAL_ACTION_AND_IMPACT = gql`
           displayName
           profilePicture
         }
+        track {
+          name
+          id
+        }
         action {
+          ownerId
+          dataTags
+          id
+          title
           activityFeedText
           impactsByActionImpactActionIdAndImpactId(
             filter: { dataTags: { contains: "order-1" } }
@@ -1100,9 +1108,9 @@ export const GET_SINGLE_TRACK_NAME = gql`
 `;
 
 export const GET_SINGLE_ACTION_NAME = gql`
-query getActionName($actionId: UUID!) {
-  action(id: $actionId) {
-    title
+  query getActionName($actionId: UUID!) {
+    action(id: $actionId) {
+      title
+    }
   }
-}
 `;
