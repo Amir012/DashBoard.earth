@@ -8,7 +8,8 @@ import {
   NativeSyntheticEvent,
   NativeScrollEvent,
 } from 'react-native';
-import { styles } from './styles';
+import Markdown from 'react-native-markdown-renderer';
+import { mdStyles, styles } from './styles';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { useRecoilState } from 'recoil';
 import { LanguageData } from 'services/state';
@@ -62,7 +63,9 @@ const YouImpactDetailScreen: React.FC<Props> = ({
         const compareTag = value?.substr(11, 1);
         if (tag === '2' && checkTag === compareTag) {
           if (item?.impact?.impactUnitValue !== null) {
-            totalImpact = totalImpact + parseInt(item?.impact?.impactUnitValue) * item?.totalCount;
+            totalImpact =
+              totalImpact +
+              parseInt(item?.impact?.impactUnitValue) * item?.totalCount;
           }
         }
       });
@@ -79,7 +82,9 @@ const YouImpactDetailScreen: React.FC<Props> = ({
         const compareTag = value?.substr(11, 1);
         if (tag === '3' && checkTag === compareTag) {
           if (item?.impact?.impactUnitValue !== null) {
-            totalImpact = totalImpact + parseInt(item?.impact?.impactUnitValue) * item?.totalCount;
+            totalImpact =
+              totalImpact +
+              parseInt(item?.impact?.impactUnitValue) * item?.totalCount;
           }
         }
       });
@@ -109,7 +114,9 @@ const YouImpactDetailScreen: React.FC<Props> = ({
         const tag = value.substr(value.length - 4, value.length - 1);
         if (tag === 'text') {
           discription =
-            getDiscripion === 'discription' ? impact?.description : impact?.richDescription;
+            getDiscripion === 'discription'
+              ? impact?.description
+              : impact?.richDescription;
         }
       });
     });
@@ -137,12 +144,24 @@ const YouImpactDetailScreen: React.FC<Props> = ({
         const tag = value.substr(value.length - 1);
         const compareTag = value?.substr(11, 1);
         if (tag === '1' && checkTag === compareTag) {
-          const arrayExist = array?.find((dataIs)=> dataIs?.actionId === item?.actionId)
-          const arrayIndex = array?.findIndex((dataIs)=> dataIs?.actionId === item?.actionId)
-          if(!arrayExist){
-            array.push({...item,impactUnitValue: item?.impact?.impactUnitValue});
-          }else if(arrayIndex >= 0){
-            array?.splice(arrayIndex, 1, { ...item,impactUnitValue: parseInt(item?.impact?.impactUnitValue) + parseInt(arrayExist?.impactUnitValue) });
+          const arrayExist = array?.find(
+            (dataIs) => dataIs?.actionId === item?.actionId
+          );
+          const arrayIndex = array?.findIndex(
+            (dataIs) => dataIs?.actionId === item?.actionId
+          );
+          if (!arrayExist) {
+            array.push({
+              ...item,
+              impactUnitValue: item?.impact?.impactUnitValue,
+            });
+          } else if (arrayIndex >= 0) {
+            array?.splice(arrayIndex, 1, {
+              ...item,
+              impactUnitValue:
+                parseInt(item?.impact?.impactUnitValue) +
+                parseInt(arrayExist?.impactUnitValue),
+            });
           }
         }
       });
@@ -190,12 +209,15 @@ const YouImpactDetailScreen: React.FC<Props> = ({
     }
   };
 
-  const onScroll = useCallback((event: NativeSyntheticEvent<NativeScrollEvent>) => {
-    const slideSize = event.nativeEvent.layoutMeasurement.width;
-    const index = event.nativeEvent.contentOffset.x / slideSize;
-    const roundIndex = Math.round(index);
-    setFlatlistIndex(roundIndex);
-  }, []);
+  const onScroll = useCallback(
+    (event: NativeSyntheticEvent<NativeScrollEvent>) => {
+      const slideSize = event.nativeEvent.layoutMeasurement.width;
+      const index = event.nativeEvent.contentOffset.x / slideSize;
+      const roundIndex = Math.round(index);
+      setFlatlistIndex(roundIndex);
+    },
+    []
+  );
 
   return (
     <View>
@@ -203,7 +225,7 @@ const YouImpactDetailScreen: React.FC<Props> = ({
         <View style={styles.versionThreeGifView}>
           <Image
             style={{ height: '100%', width: '100%', borderRadius: 15 }}
-            resizeMode="contain"
+            resizeMode='contain'
             source={require('../../../assets/images/Gif.gif')}
           />
         </View>
@@ -234,22 +256,40 @@ const YouImpactDetailScreen: React.FC<Props> = ({
                       },
                     ]}
                   >
-                    <Text style={styles.impactThemeText}>{getImpactType(item)}</Text>
+                    <Text style={styles.impactThemeText}>
+                      {getImpactType(item)}
+                    </Text>
                     <View style={styles.impactHorizontalBorder} />
-                    <Text style={styles.impactUnitText}>{getImpactUnitValue(item)}</Text>
+                    <Text style={styles.impactUnitText}>
+                      {getImpactUnitValue(item)}
+                    </Text>
                     <Text style={styles.impectDes}>
                       {getImpactDiscription(item, 'discription')}
                     </Text>
                     <View style={styles.impactHorizontalBorderOne} />
-                    {getImpactUnitValue1_2(item) > 0 || getImpactUnitValue1_3(item) > 0 ? (
+                    {getImpactUnitValue1_2(item) > 0 ||
+                    getImpactUnitValue1_3(item) > 0 ? (
                       <View>
                         <Text style={styles.impactThemeText}>
-                          {LanguageTranslation('THATS_EQUIVALENT_TO', language[0])}
+                          {LanguageTranslation(
+                            'THATS_EQUIVALENT_TO',
+                            language[0]
+                          )}
                         </Text>
                         <View style={styles.impactHorizontalBorderOne} />
                         <View style={styles.impactRowView}>
                           <View style={styles.BoxStyle}>
-                            <TitleText style={[styles.impact1_2,{fontSize:getImpactUnitValue1_2(item)?.length >= 5 ? 24 : 35}]}>
+                            <TitleText
+                              style={[
+                                styles.impact1_2,
+                                {
+                                  fontSize:
+                                    getImpactUnitValue1_2(item)?.length >= 5
+                                      ? 24
+                                      : 35,
+                                },
+                              ]}
+                            >
                               {getImpactUnitValue1_2(item)}
                             </TitleText>
                             <TitleText
@@ -261,7 +301,17 @@ const YouImpactDetailScreen: React.FC<Props> = ({
                           </View>
                           <View style={styles.impactVerticalBorderOne} />
                           <View style={styles.BoxStyle}>
-                            <TitleText style={[styles.impact1_3,{fontSize:getImpactUnitValue1_3(item)?.length >= 5 ? 24 : 35}]}>
+                            <TitleText
+                              style={[
+                                styles.impact1_3,
+                                {
+                                  fontSize:
+                                    getImpactUnitValue1_3(item)?.length >= 5
+                                      ? 24
+                                      : 35,
+                                },
+                              ]}
+                            >
                               {getImpactUnitValue1_3(item)}
                             </TitleText>
                             <TitleText
@@ -290,27 +340,58 @@ const YouImpactDetailScreen: React.FC<Props> = ({
                         {LanguageTranslation('MORE_INFO', language[0])}
                       </Text>
                       {!item?.show ? (
-                        <AntDesign style={styles.dropdownIcon} name="down" size={20} />
+                        <AntDesign
+                          style={styles.dropdownIcon}
+                          name='down'
+                          size={20}
+                        />
                       ) : (
-                        <AntDesign style={styles.dropdownIcon} name="up" size={20} />
+                        <AntDesign
+                          style={styles.dropdownIcon}
+                          name='up'
+                          size={20}
+                        />
                       )}
                     </TouchableOpacity>
                     {item?.show ? (
                       <>
                         <Text style={styles.moreInfoDes}>
-                          {LanguageTranslation('YOU_PAGE_IMPACT_MORE_INFO_TEXT', language[0])}
+                          {LanguageTranslation(
+                            'YOU_PAGE_IMPACT_MORE_INFO_TEXT',
+                            language[0]
+                          )}
                         </Text>
                         {getIMpactTag1_1List(item)?.map((item) => {
                           return (
                             <View>
-                              <Text style={styles.actionName}>{item?.actionTitle}</Text>
+                              <Text style={styles.actionName}>
+                                {item?.actionTitle}
+                              </Text>
                               <View style={styles.impactRowView1_1}>
-                                <TitleText style={[styles.youImpact1_2,{fontSize:countValue(item?.impactUnitValue * item?.totalCount)?.length >= 5 ? 24 : 35}]}>
-                                  {countValue(item?.impactUnitValue * item?.totalCount)}
+                                <TitleText
+                                  style={[
+                                    styles.youImpact1_2,
+                                    {
+                                      fontSize:
+                                        countValue(
+                                          item?.impactUnitValue *
+                                            item?.totalCount
+                                        )?.length >= 5
+                                          ? 24
+                                          : 35,
+                                    },
+                                  ]}
+                                >
+                                  {countValue(
+                                    item?.impactUnitValue * item?.totalCount
+                                  )}
                                 </TitleText>
                                 <View style={styles.impactVerticalBorderOne} />
                                 <TitleText
-                                  style={[styles.smallTextTilte1_1, Typography.Label]}
+                                  style={[
+                                    styles.smallTextTilte1_1,
+                                    Typography.Label,
+                                  ]}
                                   numberOfLines={2}
                                 >
                                   {item?.impact?.description}
@@ -318,9 +399,16 @@ const YouImpactDetailScreen: React.FC<Props> = ({
                               </View>
                               <View style={styles.sourceImpact}>
                                 <Arrow_Vector />
-                                <Text style={[styles.sourceImpactTitile, Typography.Label]}>
+                                <Markdown style={mdStyles}>
                                   {item?.impact?.richDescription}
-                                </Text>
+                                </Markdown>
+                                {/* <Text
+                                  style={[
+                                    styles.sourceImpactTitile,
+                                    Typography.Label,
+                                  ]}
+                                > */}
+                                {/* </Text> */}
                               </View>
                               <View style={styles.impactHorizontalBorderOne} />
                             </View>
@@ -340,12 +428,17 @@ const YouImpactDetailScreen: React.FC<Props> = ({
           </View>
         </>
       ) : null}
-      <View style={{ backgroundColor: Colors.warmNaturalType, marginVertical: 40 }}>
+      <View
+        style={{ backgroundColor: Colors.warmNaturalType, marginVertical: 40 }}
+      >
         <CustomYouButton
           containerStyle={{ marginTop: 20 }}
           source={require('../../../assets/images/savedAction.png')}
           title={LanguageTranslation('saved_actions', language[0])}
-          description={LanguageTranslation('SAVED_ACTIONS_SUBTITLE', language[0])}
+          description={LanguageTranslation(
+            'SAVED_ACTIONS_SUBTITLE',
+            language[0]
+          )}
           onPress={onPressSavedAction}
         />
         <CustomYouButton
@@ -355,7 +448,10 @@ const YouImpactDetailScreen: React.FC<Props> = ({
           }}
           source={require('../../../assets/images/savedAction.png')}
           title={LanguageTranslation('ACTIONS_YOU_HAVE_TAKEN', language[0])}
-          description={LanguageTranslation('ACTIONS_YOU_HAVE_TAKEN_SUBTITLE', language[0])}
+          description={LanguageTranslation(
+            'ACTIONS_YOU_HAVE_TAKEN_SUBTITLE',
+            language[0]
+          )}
           onPress={onPressAction}
         />
       </View>

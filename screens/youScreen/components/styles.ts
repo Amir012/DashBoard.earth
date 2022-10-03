@@ -323,3 +323,39 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
   },
 });
+
+export const mdStyles = StyleSheet.create({
+  heading2: {
+    fontSize: 15,
+    fontWeight: 'bold',
+    textTransform: 'uppercase',
+    marginHorizontal: 6,
+    color: Colors.newGroundGreen,
+    letterSpacing: 0.5,
+    marginBottom: 0,
+    paddingHorizontal: 15,
+  },
+  checkbox: {
+    paddingBottom: 20,
+    paddingHorizontal: 30,
+  },
+  heading3: {
+    fontSize: 13,
+    fontWeight: 'bold',
+    marginHorizontal: 6,
+    color: Colors.newGroundGreen,
+    letterSpacing: 0.5,
+    marginBottom: 0,
+    paddingHorizontal: 15,
+  },
+  list_item: {
+    color: 'white',
+  },
+  text: {
+    ...Typography.Label,
+    lineHeight: 19,
+    marginHorizontal: 6,
+    color: Colors.newGroundGreen,
+    marginBottom: 0, // DO NOT CHANGE THIS, it breaks the design
+  },
+});
