@@ -11,6 +11,7 @@ import useCachedResources from './hooks/useCachedResources';
 import useColorScheme from './hooks/useColorScheme';
 import Navigation from './navigation';
 import { NativeBaseProvider } from 'native-base';
+import { initializeApp } from 'firebase/app';
 
 import {
   useFonts,
@@ -45,6 +46,18 @@ export default function App() {
     'componentWillReceiveProps',
     'VirtualizedLists',
   ]);
+  // const firebaseConfig = {
+  //   apiKey: 'api-key',
+  //   authDomain: 'project-id.firebaseapp.com',
+  //   databaseURL: 'https://project-id.firebaseio.com',
+  //   projectId: 'project-id',
+  //   storageBucket: 'project-id.appspot.com',
+  //   messagingSenderId: 'sender-id',
+  //   appId: 'app-id',
+  //   measurementId: 'G-measurement-id',
+  // };
+
+  // let myApp = initializeApp(firebaseConfig);
 
   return (
     <SafeAreaProvider>

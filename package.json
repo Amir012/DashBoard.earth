@@ -60,6 +60,7 @@
     "expo-system-ui": "~1.2.0",
     "expo-updates": "~0.13.4",
     "expo-web-browser": "~10.2.1",
+    "firebase": "9.6.11",
     "hyphen": "^1.6.4",
     "lodash.get": "^4.4.2",
     "moment": "^2.29.4",
