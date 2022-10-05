@@ -1,6 +1,5 @@
 import { StyleSheet } from 'react-native';
 import Colors from 'constants/Colors';
-import Typography from 'constants/Typography';
 
 export const styles = StyleSheet.create({
   // Program Member Tab
@@ -60,16 +59,11 @@ export const styles = StyleSheet.create({
   },
 
   // Verify Tab
-  verifyContainerMain: {
-    backgroundColor: '#EB7F65',
-    marginHorizontal: 26,
-    marginVertical: 12,
-    borderRadius: 13,
-  },
   verifyContainer: {
     backgroundColor: Colors.waterGreen,
-    borderTopLeftRadius: 13,
-    borderTopRightRadius: 13,
+    marginVertical: 12,
+    borderRadius: 10,
+    marginHorizontal: 26,
   },
   verifyLeaderView: {
     height: 62,
@@ -131,24 +125,6 @@ export const styles = StyleSheet.create({
     marginTop: 8,
     marginBottom: 12,
     textTransform: 'uppercase',
-  },
-  verifyTabRowView: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginVertical: 10,
-    paddingHorizontal: 16,
-  },
-  reviewedText: {
-    width: '50%',
-    ...Typography.Label,
-    color: Colors.primaryGround900,
-  },
-  continueBtnText: {
-    ...Typography.ButtonCopy,
-    textAlign: 'right',
-    color: Colors.mainlyBlue,
-    textTransform: 'uppercase',
-    textDecorationLine: 'underline',
   },
 
   // Progress Tab
