@@ -28,8 +28,6 @@ export const styles = StyleSheet.create({
     marginBottom: 200,
     marginTop: 100,
   },
-
-  // Version Two Card
   versionTwoTitle: {
     ...Typography.HeadingMedium,
     marginHorizontal: 26,
@@ -48,7 +46,6 @@ export const styles = StyleSheet.create({
     marginTop: 79,
     marginBottom: 260,
   },
-
   // You Button
   youButtonMain: {
     paddingHorizontal: 26,
@@ -78,7 +75,6 @@ export const styles = StyleSheet.create({
     marginTop: 6,
     color: Colors.primaryGround900,
   },
-
   // Your Actions Card
   yourActionCardContainer: {
     marginHorizontal: 26,
@@ -105,7 +101,6 @@ export const styles = StyleSheet.create({
     color: Colors.primaryGround900,
     marginTop: 22,
   },
-
   // Version Three
   versionThreeGifView: {
     height: 180,
@@ -323,17 +318,15 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
   },
 });
-
 export const mdStyles = StyleSheet.create({
   heading2: {
     fontSize: 15,
     fontWeight: 'bold',
     textTransform: 'uppercase',
-    marginHorizontal: 6,
     color: Colors.newGroundGreen,
     letterSpacing: 0.5,
     marginBottom: 0,
-    paddingHorizontal: 15,
+    paddingHorizontal: 13,
   },
   checkbox: {
     paddingBottom: 20,
@@ -342,19 +335,20 @@ export const mdStyles = StyleSheet.create({
   heading3: {
     fontSize: 13,
     fontWeight: 'bold',
-    marginHorizontal: 6,
     color: Colors.newGroundGreen,
     letterSpacing: 0.5,
     marginBottom: 0,
-    paddingHorizontal: 15,
+    paddingHorizontal: 13,
   },
   list_item: {
     color: 'white',
+    paddingHorizontal: 13,
   },
   text: {
     ...Typography.Label,
+    paddingHorizontal: 13,
+    fontSize: 15,
     lineHeight: 19,
-    marginHorizontal: 6,
     color: Colors.newGroundGreen,
     marginBottom: 0, // DO NOT CHANGE THIS, it breaks the design
   },
