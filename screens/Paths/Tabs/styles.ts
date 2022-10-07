@@ -1,0 +1,216 @@
+import { StyleSheet } from 'react-native';
+import Colors from 'constants/Colors';
+import Typography from 'constants/Typography';
+
+export const styles = StyleSheet.create({
+  // Path Tab Bar
+  container: {
+    flexDirection: 'row',
+    justifyContent: 'space-evenly',
+    width: '100%',
+  },
+  tabView: {
+    width: '50%',
+    height: 57,
+    marginTop: -56,
+    justifyContent: 'center',
+  },
+  tabText: {
+    alignSelf: 'center',
+    ...Typography.HeadingSmall,
+    color: Colors.primaryGround900,
+  },
+
+  // My Path Tab
+  myPathMain: {
+    flex: 1,
+    backgroundColor: Colors.waterGreen,
+  },
+  myPathScroll: {
+    flexGrow: 1,
+    backgroundColor: Colors.waterGreen,
+  },
+  myPathContainer: {
+    marginHorizontal: 26,
+    marginTop: 24,
+    borderRadius: 10,
+    backgroundColor: Colors.warmNeutralGround,
+  },
+  myPathContainerOne: {
+    marginHorizontal: 26,
+    marginTop: 24,
+    borderRadius: 10,
+    backgroundColor: Colors.boldBlue,
+  },
+  myPathImg: {
+    height: 106,
+    width: '100%',
+    borderTopLeftRadius: 10,
+    borderTopRightRadius: 10,
+  },
+  myPathTitle: {
+    color: Colors.primaryGround900,
+    marginHorizontal: 26,
+    marginTop: 8,
+    ...Typography.HeadingSmall,
+  },
+  myPathProgress: {
+    height: 10,
+    borderRadius: 50,
+    marginTop: 7,
+    backgroundColor: Colors.suvaGray,
+  },
+  myPathSubContainer: {
+    borderRadius: 13,
+    marginTop: 8,
+    backgroundColor: Colors.boldBlue,
+    marginBottom: 12,
+  },
+  myPathRowView: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginHorizontal: 12,
+    alignItems: 'center',
+    marginTop: 12,
+  },
+  myPathNextText: {
+    color: Colors.white,
+    ...Typography.ButtonCopy,
+    width: '86%',
+    textTransform: 'uppercase',
+  },
+  myPathButton: {
+    backgroundColor: Colors.activeButtonColor,
+    marginTop: 15,
+    marginBottom: 22,
+    marginHorizontal: 44,
+  },
+  myPathHideButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    alignSelf: 'flex-end',
+    right: 17,
+    position: 'absolute',
+    marginTop: 12,
+  },
+  myPathHideButtonOne: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    alignSelf: 'flex-end',
+  },
+  myPathHideBtnText: {
+    color: Colors.white,
+    ...Typography.hideButton,
+    marginRight: 7,
+  },
+  loadMoreBtn: {
+    color: Colors.boldBlue,
+    textDecorationLine: 'underline',
+    ...Typography.loadMoreButton,
+  },
+  loadMoreButtonView: {
+    alignSelf: 'center',
+    marginTop: 17,
+    marginBottom: 33,
+  },
+  myPathHideTitle: {
+    ...Typography.HeadingSmall,
+    color: Colors.primaryGround900,
+    marginHorizontal: 24,
+    textTransform: 'uppercase',
+    marginTop: 13,
+  },
+  myPathHideDes: {
+    ...Typography.Label,
+    color: Colors.boldBlue,
+    marginHorizontal: 24,
+    textTransform: 'uppercase',
+    marginTop: 3,
+    marginBottom: 10,
+  },
+  myPathHideRowView: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginHorizontal: 24,
+    alignItems: 'center',
+    marginVertical: 4,
+  },
+  myPathCompletedText: {
+    color: Colors.warmNaturalType,
+    ...Typography.hideButton,
+    textTransform: 'uppercase',
+  },
+
+  // More Path Tab
+  morePathMain: {
+    flex: 1,
+    backgroundColor: Colors.waterGreen,
+  },
+  morePathScroll: {
+    flexGrow: 1,
+    backgroundColor: Colors.waterGreen,
+  },
+  morePathRowView: {
+    flexDirection: 'row',
+    justifyContent: 'flex-start',
+    alignItems: 'center',
+    marginHorizontal: 26,
+    marginTop: 32,
+  },
+  morePathHeadingText: {
+    ...Typography.ButtonCopy,
+    color: Colors.boldBlue,
+    textTransform: 'uppercase',
+    paddingRight: 2,
+  },
+  morePathMainContainer: {
+    borderRadius: 13,
+    backgroundColor: Colors.boldBlue,
+    marginHorizontal: 26,
+    marginTop: 24,
+  },
+  morePathSubContainer: {
+    backgroundColor: Colors.warmNeutralGround,
+    borderRadius: 13,
+  },
+  morePathImage: {
+    width: '100%',
+    height: 106,
+    borderTopLeftRadius: 13,
+    borderTopRightRadius: 13,
+  },
+  morePathTitle: {
+    marginHorizontal: 26,
+    marginTop: 45,
+    ...Typography.HeadingSmall,
+    color: Colors.primaryGround900,
+  },
+  morePathDescription: {
+    marginHorizontal: 26,
+    ...Typography.hyperLinkSmall,
+    color: Colors.primaryGround900,
+    marginTop: 10,
+    marginBottom: 24,
+  },
+  morePathBtn: {
+    backgroundColor: Colors.activeButtonColor,
+    marginHorizontal: 56,
+    marginVertical: 16,
+  },
+  morePathNewView: {
+    backgroundColor: Colors.lightYellow,
+    alignSelf: 'flex-start',
+    borderTopLeftRadius: 10,
+    borderBottomRightRadius: 10,
+    position: 'absolute',
+    top: 0,
+    left: 0,
+  },
+  morePathNewtext: {
+    ...Typography.ButtonCopy,
+    color: Colors.accentGray,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    textTransform: 'uppercase',
+  },
+});
