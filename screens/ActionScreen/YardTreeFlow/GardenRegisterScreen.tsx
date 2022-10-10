@@ -223,6 +223,7 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
   return (
     <Screen style={styles.mainContainer}>
       <KeyboardAvoidingView
+      style={{flex:1}}
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         >
       <ScrollView keyboardShouldPersistTaps="always" contentContainerStyle={styles.container}>

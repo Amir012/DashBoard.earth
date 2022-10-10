@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { ScrollView, View, Text } from 'react-native';
+import { ScrollView, View, Text,BackHandler, } from 'react-native';
 import { styles } from './styles';
 import Typography from 'constants/Typography';
 import ProgramActionCard from './components/ProgramActionCard';
@@ -8,6 +8,7 @@ import Button from 'components/Button';
 import { ActivityIndicator } from 'react-native-paper';
 import Colors from 'constants/Colors';
 import { analytics } from 'services/analytics';
+import { useFocusEffect } from '@react-navigation/native';
 import {
   GET_LANGUAGE_VARIABLES,
   GET_TRACK_TYPES,
@@ -105,6 +106,18 @@ const ProgramDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
     });
   }, []);
 
+  useFocusEffect(
+    React.useCallback(() => {
+      const onBackPress = () => {
+        return true;
+      };
+      BackHandler.addEventListener('hardwareBackPress', onBackPress);
+      return () => {
+        BackHandler.removeEventListener('hardwareBackPress', onBackPress);
+      };
+    }, [])
+  );
+
   useEffect(() => {
     if (route?.params?.child?.trackId && deeplinkModalValue === false) {
       analytics.identify(loggedInUserId);
@@ -141,6 +154,7 @@ const ProgramDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
   } = useQuery(GET_OBJECT_TYPES, {
     fetchPolicy: 'network-only',
   });
+
 
   useEffect(() => {
     (async () => {
