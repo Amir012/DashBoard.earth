@@ -213,4 +213,26 @@ export const styles = StyleSheet.create({
     paddingVertical: 6,
     textTransform: 'uppercase',
   },
+
+  // Path Onboarding
+  pathOnboardingHeading: {
+    ...Typography.Headinglarge,
+    alignSelf: 'flex-end',
+    marginRight: 26,
+    marginTop: 11,
+    color: Colors.primaryGround900,
+  },
+  pathOnboardingRowView: {
+    flexDirection: 'row',
+    justifyContent: 'flex-start',
+    alignItems: 'center',
+    marginHorizontal: 26,
+    marginTop: 22,
+  },
+  pathOnboardingSubHeading: {
+    ...Typography.hyperLinkSmall,
+    marginHorizontal: 26,
+    marginTop: 8,
+    color: Colors.black,
+  },
 });

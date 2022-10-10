@@ -14,7 +14,7 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
         {(selectedTab: string) => {
           switch (selectedTab) {
             case TABS.MYPATHS:
-              return <MyPathTab />;
+              return <MyPathTab navigation={navigation} />;
             case TABS.MOREPATHS:
               return <MorePathTab />;
             default:

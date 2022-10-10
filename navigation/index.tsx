@@ -71,6 +71,7 @@ import OnboardingCityScreen from 'screens/OnboardingScreens/OnboardingCityScreen
 import LAThankYouScreen from 'screens/OnboardingScreens/LAThankyouScreen';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import LeaderActionFormScreen from 'screens/ProgramLeader/LeaderActionFormScreen';
+import PathOnboarding from 'screens/Paths/PathOnboarding';
 
 const Stack = createStackNavigator();
 const androidWriteKey = 'EakT1zQn6Oz2PfaWa04q6ag2qhIy0sAx';
@@ -339,6 +340,14 @@ const RootNavigator = () => {
       <Stack.Screen
         name='WelcomeScreen'
         component={WelcomeScreen}
+        options={{
+          headerShown: false,
+          gestureEnabled: false,
+        }}
+      />
+      <Stack.Screen
+        name='PathOnboarding'
+        component={PathOnboarding}
         options={{
           headerShown: false,
           gestureEnabled: false,

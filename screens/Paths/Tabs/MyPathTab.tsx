@@ -17,7 +17,7 @@ import HideIcon from 'assets/svg/hideIcon.svg';
 import Button from 'components/Button';
 import PathFooter from '../Components/PathFooter';
 
-const MyPathTab = () => {
+const MyPathTab = ({ navigation }) => {
   const [data, setData] = useState(DummyData);
 
   const handleFooter = () => {
@@ -92,7 +92,11 @@ const MyPathTab = () => {
                         </Text>
                         <AttentionBell />
                       </View>
-                      <Button style={styles.myPathButton} label={item?.CTA} />
+                      <Button
+                        onPress={() => navigation.navigate('PathOnboarding')}
+                        style={styles.myPathButton}
+                        label={item?.CTA}
+                      />
                     </View>
                   </View>
                   <TouchableOpacity
