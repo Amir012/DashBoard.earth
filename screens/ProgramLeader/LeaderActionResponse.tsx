@@ -3,7 +3,6 @@ import Typography from 'constants/Typography';
 import React from 'react';
 import { View, StyleSheet, Text, Image, ScrollView, TouchableOpacity } from 'react-native';
 import Button from 'components/Button';
-import BackDark from 'assets/svg/back.svg';
 import { useRecoilState } from 'recoil';
 import { LanguageData } from 'services/state';
 import { LanguageTranslation } from 'utils/LanguageData';
