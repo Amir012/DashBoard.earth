@@ -99,13 +99,13 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
     { data: registerResponse, loading: registering, error: registerError },
   ] = useMutation<RegisterResponse>(REGISTER);
 
-  useEffect(()=> {
+  useEffect(() => {
     setItemForSignUp();
-  },[])
+  }, []);
 
-  const setItemForSignUp = async() => {
-    await AsyncStorage.setItem('SignUp',"true");
-  }
+  const setItemForSignUp = async () => {
+    await AsyncStorage.setItem('SignUp', 'true');
+  };
 
   const [
     createUserSettings,
@@ -171,7 +171,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
 
         if (response) {
           (async () => {
-            await AsyncStorage.setItem('SignUp','false');
+            await AsyncStorage.setItem('SignUp', 'false');
           })();
           sendEmail({ variables: { email } }).then((res) => {
             if (res) {
@@ -183,7 +183,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
               });
               analytics.track('onboarding - account creation');
               Segment.track('onboarding - account creation');
-              navigation.navigate('WelcomeScreen', {
+              navigation.navigate('OnboardingGoal', {
                 userId: response?.data?.register?.apiToken?.userId,
               });
             }
@@ -271,151 +271,164 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
   const HandlerFirstName = (e) => {
     setFirstName(e);
   };
-  const handleGoBack = async() => {
-    await AsyncStorage.setItem('SignUp','false');
-    if(route?.params?.alreadyAccount){
+  const handleGoBack = async () => {
+    await AsyncStorage.setItem('SignUp', 'false');
+    if (route?.params?.alreadyAccount) {
       navigation.navigate('GetStarted');
-    }else{
+    } else {
       navigation.goBack();
     }
   };
 
   return (
-    <View style={{flex:1,backgroundColor:Colors.warmNeutralGround}}>
-    <KeyboardAvoidingView style={{flex:1}} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
-    <ScrollView style={styles.LaSignupMain} bounces={false} showsVerticalScrollIndicator={false}>
-        <TouchableOpacity
-          style={styles.LaSignupBackButton}
-          onPress={handleGoBack}
+    <View style={{ flex: 1, backgroundColor: Colors.warmNeutralGround }}>
+      <KeyboardAvoidingView
+        style={{ flex: 1 }}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      >
+        <ScrollView
+          style={styles.LaSignupMain}
+          bounces={false}
+          showsVerticalScrollIndicator={false}
         >
-          <FontAwesome
-            name='angle-left'
-            size={32}
-            color={Colors.primaryGround900}
+          <TouchableOpacity
+            style={styles.LaSignupBackButton}
+            onPress={handleGoBack}
+          >
+            <FontAwesome
+              name='angle-left'
+              size={32}
+              color={Colors.primaryGround900}
+            />
+          </TouchableOpacity>
+          <Text style={styles.LaSignupTitle}>{'Join Dashboard.Earth'}</Text>
+          <Input
+            errorContainer={{ marginLeft: 11 }}
+            label={LanguageTranslation('EMAIL_ADDRESS', language)}
+            right={<TextInput.Icon name={'email'} color={Colors.iconGray} />}
+            error={emailError}
+            inputStyle={styles.LaSignupInput}
+            colorProp={Colors.primaryGround900}
+            value={email}
+            onChangeText={setEmail}
+            autoFocus
+            returnKeyType='next'
+            onSubmitEditing={() => passwordRef.current?.focus()}
+            textContentType='emailAddress'
+            keyboardType='email-address'
+            autoCapitalize='none'
           />
-        </TouchableOpacity>
-        <Text style={styles.LaSignupTitle}>{'Join Dashboard.Earth'}</Text>
-              <Input
-                errorContainer={{ marginLeft: 11 }}
-                label={LanguageTranslation('EMAIL_ADDRESS', language)}
-                right={
-                  <TextInput.Icon name={'email'} color={Colors.iconGray} />
-                }
-                error={emailError}
-                inputStyle={styles.LaSignupInput}
-                colorProp={Colors.primaryGround900}
-                value={email}
-                onChangeText={setEmail}
-                autoFocus
-                returnKeyType='next'
-                onSubmitEditing={() => passwordRef.current?.focus()}
-                textContentType='emailAddress'
-                keyboardType='email-address'
-                autoCapitalize='none'
+          <Input
+            errorContainer={{ marginLeft: 11 }}
+            label={LanguageTranslation('FIRST_NAME', language)}
+            error={firstNameError}
+            colorProp={Colors.primaryGround900}
+            value={firstName}
+            inputStyle={styles.LaSignupInputOne}
+            style={styles.input}
+            onChangeText={HandlerFirstName}
+            returnKeyType='next'
+            onSubmitEditing={() => lastNameRef.current?.focus()}
+            textContentType='givenName'
+          />
+          <Input
+            errorContainer={{ marginLeft: 11 }}
+            label={LanguageTranslation('LAST_NAME', language)}
+            error={lastNameError}
+            colorProp={Colors.primaryGround900}
+            ref={lastNameRef}
+            inputStyle={styles.LaSignupInputOne}
+            style={styles.input}
+            value={lastName}
+            onChangeText={setLastName}
+            returnKeyType='next'
+            onSubmitEditing={notFilled ? undefined : handleNext}
+            textContentType='familyName'
+          />
+          <Input
+            errorContainer={{ marginLeft: 11 }}
+            label={LanguageTranslation('PASSWORD', language)}
+            inputStyle={styles.LaSignupInputOne}
+            ref={passwordRef}
+            colorProp={Colors.primaryGround900}
+            right={
+              <TextInput.Icon
+                name={PVisible ? 'eye' : 'eye-off'}
+                onPress={() => setPVisible(!PVisible)}
+                color={Colors.iconGray}
               />
-              <Input
-                errorContainer={{ marginLeft: 11 }}
-                label={LanguageTranslation('FIRST_NAME', language)}
-                error={firstNameError}
-                colorProp={Colors.primaryGround900}
-                value={firstName}
-                inputStyle={styles.LaSignupInputOne}
-                style={styles.input}
-                onChangeText={HandlerFirstName}
-                returnKeyType='next'
-                onSubmitEditing={() => lastNameRef.current?.focus()}
-                textContentType='givenName'
+            }
+            error={passwordError}
+            style={styles.input}
+            value={password}
+            onChangeText={setPassword}
+            returnKeyType='next'
+            onSubmitEditing={() => passwordConfirmRef.current?.focus()}
+            secureTextEntry={PVisible}
+            textContentType='password'
+          />
+          <Input
+            errorContainer={{ marginLeft: 11 }}
+            ref={passwordConfirmRef}
+            inputStyle={styles.LaSignupInputOne}
+            colorProp={Colors.primaryGround900}
+            right={
+              <TextInput.Icon
+                name={CPVisible ? 'eye' : 'eye-off'}
+                color={Colors.iconGray}
+                onPress={() => setCPVisible(!CPVisible)}
               />
-              <Input
-                errorContainer={{ marginLeft: 11 }}
-                label={LanguageTranslation('LAST_NAME', language)}
-                error={lastNameError}
-                colorProp={Colors.primaryGround900}
-                ref={lastNameRef}
-                inputStyle={styles.LaSignupInputOne}
-                style={styles.input}
-                value={lastName}
-                onChangeText={setLastName}
-                returnKeyType='next'
-                onSubmitEditing={notFilled ? undefined : handleNext}
-                textContentType='familyName'
-              />
-              <Input
-                errorContainer={{ marginLeft: 11 }}
-                label={LanguageTranslation('PASSWORD', language)}
-                inputStyle={styles.LaSignupInputOne}
-                ref={passwordRef}
-                colorProp={Colors.primaryGround900}
-                right={
-                  <TextInput.Icon
-                    name={PVisible ? 'eye' : 'eye-off'}
-                    onPress={() => setPVisible(!PVisible)}
-                    color={Colors.iconGray}
-                  />
-                }
-                error={passwordError}
-                style={styles.input}
-                value={password}
-                onChangeText={setPassword}
-                returnKeyType='next'
-                onSubmitEditing={() => passwordConfirmRef.current?.focus()}
-                secureTextEntry={PVisible}
-                textContentType='password'
-              />
-              <Input
-                errorContainer={{ marginLeft: 11 }}
-                ref={passwordConfirmRef}
-                inputStyle={styles.LaSignupInputOne}
-                colorProp={Colors.primaryGround900}
-                right={
-                  <TextInput.Icon
-                    name={CPVisible ? 'eye' : 'eye-off'}
-                    color={Colors.iconGray}
-                    onPress={() => setCPVisible(!CPVisible)}
-                  />
-                }
-                style={styles.input}
-                error={passwordConfirmError}
-                label={LanguageTranslation('RETYPE_PASSWORD', language)}
-                value={passwordConfirm}
-                onChangeText={setPasswordConfirm}
-                returnKeyType='next'
-                onSubmitEditing={notFilled ? undefined : handleNext}
-                secureTextEntry={CPVisible}
-                textContentType='password'
-              />
-            <View style={{marginTop:40, width:'100%'}}>
-            <Image 
-                style={{ width:'100%', height:250}}
-                resizeMode={'cover'}
-                source={require('../../assets/images/signUpBG.png')}
-              />
-              <View style={{position:'absolute', alignSelf:'center'}}>
-                <RegularText style={styles.LaSignupTermText}>
-                  {`${LanguageTranslation('email_password_terms', language)} `}
-                </RegularText>
-                <RegularText
-                  onPress={handleTermsPress}
-                  style={styles.LaSignupLinkText}
-                >
-                  {LanguageTranslation('T&C', language)}
-                </RegularText>
-              </View>
+            }
+            style={styles.input}
+            error={passwordConfirmError}
+            label={LanguageTranslation('RETYPE_PASSWORD', language)}
+            value={passwordConfirm}
+            onChangeText={setPasswordConfirm}
+            returnKeyType='next'
+            onSubmitEditing={notFilled ? undefined : handleNext}
+            secureTextEntry={CPVisible}
+            textContentType='password'
+          />
+          <View style={{ marginTop: 40, width: '100%' }}>
+            <Image
+              style={{ width: '100%', height: 250 }}
+              resizeMode={'cover'}
+              source={require('../../assets/images/signUpBG.png')}
+            />
+            <View style={{ position: 'absolute', alignSelf: 'center' }}>
+              <RegularText style={styles.LaSignupTermText}>
+                {`${LanguageTranslation('email_password_terms', language)} `}
+              </RegularText>
+              <RegularText
+                onPress={handleTermsPress}
+                style={styles.LaSignupLinkText}
+              >
+                {LanguageTranslation('T&C', language)}
+              </RegularText>
             </View>
-            {loading ? (
-                <LoadingButton containerStyle={[styles.LaSignupButton,{width:'88%',bottom:60,position:'absolute'}]} />
-              ) : (
-                <Button
-                  style={[styles.LaSignupButton,{width:'88%',bottom:60,position:'absolute'}]}
-                  labelStyle={[styles.LaSignupButtonText, Typography.ButtonCopy]}
-                  type='primary'
-                  label={LanguageTranslation('SIGN_UP', language)}
-                  onPress={handleNext}
-                  disabled={notFilled}
-                />
-              )}
-    </ScrollView>
-    </KeyboardAvoidingView>
+          </View>
+          {loading ? (
+            <LoadingButton
+              containerStyle={[
+                styles.LaSignupButton,
+                { width: '88%', bottom: 60, position: 'absolute' },
+              ]}
+            />
+          ) : (
+            <Button
+              style={[
+                styles.LaSignupButton,
+                { width: '88%', bottom: 60, position: 'absolute' },
+              ]}
+              labelStyle={[styles.LaSignupButtonText, Typography.ButtonCopy]}
+              type='primary'
+              label={LanguageTranslation('SIGN_UP', language)}
+              onPress={handleNext}
+              disabled={notFilled}
+            />
+          )}
+        </ScrollView>
+      </KeyboardAvoidingView>
     </View>
   );
 };
