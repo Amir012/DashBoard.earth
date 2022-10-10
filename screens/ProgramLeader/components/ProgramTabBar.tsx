@@ -4,7 +4,11 @@ import TitleText from 'components/TitleText';
 import Active from 'assets/svg/ActiveLeaderTab.svg';
 import InActive from 'assets/svg/InactiveLeaderTab.svg';
 import { useRecoilState, useRecoilValue } from 'recoil';
-import { LanguageData, newStateActionsTab, newStateSavedTab } from '../../../services/state';
+import {
+  LanguageData,
+  newStateActionsTab,
+  newStateSavedTab,
+} from '../../../services/state';
 import { styles } from './styles';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { TABS } from '../constants';
@@ -39,7 +43,9 @@ const TabItem: React.FC<TabItemProps> = ({
           {countValue(count)}
         </TitleText>
       </View>
-      <TitleText style={[styles.tabText, Typography.Label]}>{title ?? 'undefined'}</TitleText>
+      <TitleText style={[styles.tabText, Typography.Label]}>
+        {title ?? 'undefined'}
+      </TitleText>
     </TouchableOpacity>
   );
 };
@@ -63,21 +69,26 @@ const ProgramTabBar: React.FC<TabProps> = ({
   const SavedActionsTab = useRecoilValue(newStateSavedTab);
   const language = useRecoilState(LanguageData);
   const [progressCount, setProgressCount] = useState();
+  const [verifyDataIs, setVerifyData] = useState();
 
   React.useEffect(() => {
     let dataArr: any = [];
-    if (actionData?.group?.usersByGroupMemberEntityIdAndActorId?.nodes.length > 0) {
-      actionData?.group?.usersByGroupMemberEntityIdAndActorId?.nodes.map((item) => {
-        if (item?.userActions?.nodes.length > 0) {
-          item?.userActions?.nodes.map((val) => {
-            if (val?.userActionItems.nodes.length > 0) {
-              val?.userActionItems.nodes.map((data) => {
-                dataArr.push(data);
-              });
-            }
-          });
+    if (
+      actionData?.group?.usersByGroupMemberEntityIdAndActorId?.nodes.length > 0
+    ) {
+      actionData?.group?.usersByGroupMemberEntityIdAndActorId?.nodes.map(
+        (item) => {
+          if (item?.userActions?.nodes.length > 0) {
+            item?.userActions?.nodes.map((val) => {
+              if (val?.userActionItems.nodes.length > 0) {
+                val?.userActionItems.nodes.map((data) => {
+                  dataArr.push(data);
+                });
+              }
+            });
+          }
         }
-      });
+      );
     }
     setProgressCount(dataArr.length);
   }, [actionData]);
@@ -122,7 +133,9 @@ const ProgramTabBar: React.FC<TabProps> = ({
           title={LanguageTranslation('PROGRAM_MEMBERS', language[0])}
           iconActive={<Active />}
           iconInactive={<InActive />}
-          count={userData?.group?.usersByGroupMemberEntityIdAndActorId?.totalCount}
+          count={
+            userData?.group?.usersByGroupMemberEntityIdAndActorId?.totalCount
+          }
           onPress={handleMemberPress}
         />
         <TabItem

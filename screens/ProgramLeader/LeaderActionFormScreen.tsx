@@ -77,103 +77,112 @@ const LeaderActionFormScreen: React.FC<Props> = ({ navigation, route }) => {
           </TouchableOpacity>
           <Text style={styles.leaderResidentText}>{'Resident Name'}</Text>
         </View>
-        <ScrollView
-          style={{ flexGrow: 1, marginTop: 7 }}
-          showsVerticalScrollIndicator={false}
-          keyboardShouldPersistTaps='handled'
-          bounces={false}
+        <View
+          style={{
+            flex: 1,
+            justifyContent: 'space-between',
+          }}
         >
-          <Text style={styles.leaderTitle}>{'Plant a Tree'}</Text>
-          <Text style={styles.leaderSubTitleOne}>
-            {
-              'Verify item submission intructionsLorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio. Quisque volutpat.'
-            }
-          </Text>
-          <Input
-            label={LanguageTranslation('EMAIL', language[0])}
-            inputStyle={styles.input}
-            value={email}
-            onChangeText={setEmail}
-            autoFocus
-          />
-        </ScrollView>
+          <ScrollView
+            style={{ flexGrow: 1, marginTop: 7 }}
+            showsVerticalScrollIndicator={false}
+            keyboardShouldPersistTaps='handled'
+            bounces={false}
+          >
+            <Text style={styles.leaderTitleOne}>{'Plant a Tree'}</Text>
+            <Text style={styles.leaderSubTitleOne}>
+              {
+                'Verify item submission intructionsLorem ipsum dolor sit amet, consectetuer adipiscing elit. Donec odio. Quisque volutpat.'
+              }
+            </Text>
+            <Input
+              label={LanguageTranslation('EMAIL', language[0])}
+              inputStyle={styles.input}
+              value={email}
+              onChangeText={setEmail}
+              autoFocus
+            />
+          </ScrollView>
+          <View>
+            {btnView === 'Approve' ? (
+              <View style={styles.leaderApproveView}>
+                <View style={styles.leaderApproveRowView}>
+                  <ApproveShort />
+                  <Text style={styles.leaderApproveHeading}>
+                    {'Item has been approved by [Name Name]'}
+                  </Text>
+                </View>
+                <Button label='Next Item' style={styles.leaderApproveBtn} />
+                <TouchableOpacity
+                  style={{ alignSelf: 'center' }}
+                  onPress={() => setBtnView('')}
+                >
+                  <Text style={styles.leaderApproveReturnBtn}>
+                    {'< Return to action page'}
+                  </Text>
+                </TouchableOpacity>
+              </View>
+            ) : btnView === 'Reject' ? (
+              <View style={styles.leaderApproveView}>
+                <View style={styles.leaderApproveRowView}>
+                  <RejectShort />
+                  <Text style={styles.leaderApproveHeading}>
+                    {'Item has been Rejected by [Name Name]'}
+                  </Text>
+                </View>
+                <Button label='Next Item' style={styles.leaderApproveBtn} />
+                <TouchableOpacity
+                  style={{ alignSelf: 'center' }}
+                  onPress={() => setBtnView('')}
+                >
+                  <Text style={styles.leaderApproveReturnBtn}>
+                    {'< Return to action page'}
+                  </Text>
+                </TouchableOpacity>
+              </View>
+            ) : (
+              <View style={styles.leaderButtonView}>
+                <View
+                  style={{
+                    width: '50%',
+                    alignSelf: 'center',
+                  }}
+                >
+                  <TouchableOpacity
+                    style={{ alignSelf: 'flex-start' }}
+                    onPress={() => handleNavigation('Success')}
+                  >
+                    <View style={{ alignSelf: 'center' }}>
+                      <Approve />
+                    </View>
+                    <Text style={[styles.leaderBtnText, Typography.BodyText]}>
+                      {LanguageTranslation('APPROVE', language[0])}
+                    </Text>
+                  </TouchableOpacity>
+                </View>
+                <View
+                  style={{
+                    width: '50%',
+                    alignSelf: 'center',
+                  }}
+                >
+                  <TouchableOpacity
+                    style={{ alignSelf: 'flex-end' }}
+                    onPress={() => handleNavigation('Reject')}
+                  >
+                    <View style={{ alignSelf: 'center' }}>
+                      <Reject />
+                    </View>
+                    <Text style={[styles.leaderBtnText, Typography.BodyText]}>
+                      {LanguageTranslation('REJECT', language[0])}
+                    </Text>
+                  </TouchableOpacity>
+                </View>
+              </View>
+            )}
+          </View>
+        </View>
       </KeyboardAvoidingView>
-      {btnView === 'Approve' ? (
-        <View style={styles.leaderApproveView}>
-          <View style={styles.leaderApproveRowView}>
-            <ApproveShort />
-            <Text style={styles.leaderApproveHeading}>
-              {'Item has been approved by [Name Name]'}
-            </Text>
-          </View>
-          <Button label='Next Item' style={styles.leaderApproveBtn} />
-          <TouchableOpacity
-            style={{ alignSelf: 'center' }}
-            onPress={() => setBtnView('')}
-          >
-            <Text style={styles.leaderApproveReturnBtn}>
-              {'< Return to action page'}
-            </Text>
-          </TouchableOpacity>
-        </View>
-      ) : btnView === 'Reject' ? (
-        <View style={styles.leaderApproveView}>
-          <View style={styles.leaderApproveRowView}>
-            <RejectShort />
-            <Text style={styles.leaderApproveHeading}>
-              {'Item has been Rejected by [Name Name]'}
-            </Text>
-          </View>
-          <Button label='Next Item' style={styles.leaderApproveBtn} />
-          <TouchableOpacity
-            style={{ alignSelf: 'center' }}
-            onPress={() => setBtnView('')}
-          >
-            <Text style={styles.leaderApproveReturnBtn}>
-              {'< Return to action page'}
-            </Text>
-          </TouchableOpacity>
-        </View>
-      ) : (
-        <View style={styles.leaderButtonView}>
-          <View
-            style={{
-              width: '50%',
-              alignSelf: 'center',
-            }}
-          >
-            <TouchableOpacity
-              style={{ alignSelf: 'flex-start' }}
-              onPress={() => handleNavigation('Success')}
-            >
-              <View style={{ alignSelf: 'center' }}>
-                <Approve />
-              </View>
-              <Text style={[styles.leaderBtnText, Typography.BodyText]}>
-                {LanguageTranslation('APPROVE', language[0])}
-              </Text>
-            </TouchableOpacity>
-          </View>
-          <View
-            style={{
-              width: '50%',
-              alignSelf: 'center',
-            }}
-          >
-            <TouchableOpacity
-              style={{ alignSelf: 'flex-end' }}
-              onPress={() => handleNavigation('Reject')}
-            >
-              <View style={{ alignSelf: 'center' }}>
-                <Reject />
-              </View>
-              <Text style={[styles.leaderBtnText, Typography.BodyText]}>
-                {LanguageTranslation('REJECT', language[0])}
-              </Text>
-            </TouchableOpacity>
-          </View>
-        </View>
-      )}
     </View>
   );
 };

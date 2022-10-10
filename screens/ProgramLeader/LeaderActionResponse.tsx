@@ -1,14 +1,7 @@
 import Colors from 'constants/Colors';
 import Typography from 'constants/Typography';
 import React from 'react';
-import {
-  View,
-  StyleSheet,
-  Text,
-  Image,
-  ScrollView,
-  TouchableOpacity,
-} from 'react-native';
+import { View, StyleSheet, Text, Image, ScrollView, TouchableOpacity } from 'react-native';
 import Button from 'components/Button';
 import BackDark from 'assets/svg/back.svg';
 import { useRecoilState } from 'recoil';
@@ -23,13 +16,11 @@ const LeaderActionResponse: React.FC<Props> = ({ navigation, route }) => {
     main: {
       flex: 1,
       marginTop: 35,
-      backgroundColor:
-        screen === 'Success' ? Colors.boldBlue : Colors.secondrySkyGround,
+      backgroundColor: screen === 'Success' ? Colors.boldBlue : Colors.secondrySkyGround,
     },
     headerTitle: {
       marginTop: 70,
-      color:
-        screen === 'Success' ? Colors.warmNaturalType : Colors.primaryGround900,
+      color: screen === 'Success' ? Colors.warmNaturalType : Colors.primaryGround900,
       textAlign: 'center',
       marginHorizontal: 26,
     },
@@ -38,8 +29,7 @@ const LeaderActionResponse: React.FC<Props> = ({ navigation, route }) => {
       marginTop: 26,
     },
     description: {
-      color:
-        screen === 'Success' ? Colors.warmNaturalType : Colors.primaryGround900,
+      color: screen === 'Success' ? Colors.warmNaturalType : Colors.primaryGround900,
       paddingHorizontal: 26,
       marginTop: 20,
     },
@@ -61,8 +51,7 @@ const LeaderActionResponse: React.FC<Props> = ({ navigation, route }) => {
     <View
       style={{
         flex: 1,
-        backgroundColor:
-          screen === 'Success' ? Colors.boldBlue : Colors.secondrySkyGround,
+        backgroundColor: screen === 'Success' ? Colors.boldBlue : Colors.secondrySkyGround,
       }}
     >
       <ScrollView style={styles.main} showsVerticalScrollIndicator={false}>
@@ -73,18 +62,12 @@ const LeaderActionResponse: React.FC<Props> = ({ navigation, route }) => {
         </Text>
         <Text style={[styles.description, Typography.Bodybold]}>
           {screen === 'Success'
-            ? LanguageTranslation(
-                'ACTION_VERIFICATION_CONFIRMATION',
-                language[0]
-              )
-            : LanguageTranslation(
-                'ACTION_VERIFICATION_REJECT_CONFIRMATION',
-                language[0]
-              )}
+            ? LanguageTranslation('ACTION_VERIFICATION_CONFIRMATION', language[0])
+            : LanguageTranslation('ACTION_VERIFICATION_REJECT_CONFIRMATION', language[0])}
         </Text>
         <Image
           style={styles.image}
-          resizeMode='cover'
+          resizeMode="cover"
           source={require('../../assets/images/PlantWatering1.5.png')}
         />
         <Button

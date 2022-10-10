@@ -698,8 +698,17 @@ export const GET_NEED_TO_VERIFY_ACTIONS = gql`
               verified
               rejected
               action {
+                id
+                owner {
+                  organizationProfileByOrganizationId {
+                    localeStrings {
+                      name
+                    }
+                  }
+                }
                 localeStrings {
                   title
+                  discoveryDescription
                   notificationText
                 }
                 photo
@@ -710,15 +719,55 @@ export const GET_NEED_TO_VERIFY_ACTIONS = gql`
               }
               userActionItems(condition: { complete: true }) {
                 nodes {
+                  rejected
                   createdAt
                   id
+                  userForms {
+                    nodes {
+                      userAnswers {
+                        nodes {
+                          question{
+                            name
+                          }
+                          questionId
+                          numeric
+                          text
+                        }
+                      }
+                      form {
+                        questions {
+                          totalCount
+                          nodes {
+                            id
+                            name
+                          }
+                        }
+                      }
+                    }
+                  }
                   user {
                     profilePicture
                     displayName
                   }
                   actionItem {
+                    itemType {
+                      slug
+                    }
+                    timeRequired {
+                      hours
+                      minutes
+                      seconds
+                      days
+                      months
+                      years
+                    }
+                    localeStrings {
+                      notificationText
+                      callToAction
+                    }
                     selfVerifiable
                   }
+                  verified
                   image
                   action {
                     localeStrings {
