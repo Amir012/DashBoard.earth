@@ -6,7 +6,11 @@ import { ACCESS_TOKEN } from 'services/storage';
 import * as Clipboard from 'expo-clipboard';
 import { useSetRecoilState } from 'recoil';
 import BottomTabNavigator from './tabs';
-import { BranchParamsList, LanguageData, LoggedInUserId } from '../services/state';
+import {
+  BranchParamsList,
+  LanguageData,
+  LoggedInUserId,
+} from '../services/state';
 import Branch from '../utils/Branch';
 import { VERSION_CHECK } from 'modules/Auth';
 import { analytics } from 'services/analytics';
@@ -53,20 +57,18 @@ export const MainNavigation = ({ navigation }) => {
     fetchPolicy: 'network-only',
   });
 
-  const [userLanguage, { data: languageData, loading: languageLoading }] = useLazyQuery(
-    GET_LANGUAGE_VARIABLES,
-    {
+  const [userLanguage, { data: languageData, loading: languageLoading }] =
+    useLazyQuery(GET_LANGUAGE_VARIABLES, {
       fetchPolicy: 'network-only',
-    }
-  );
+    });
 
   useEffect(() => {
     (async () => {
       const token: any = await AsyncStorage.getItem(ACCESS_TOKEN);
       const userId: any = await AsyncStorage.getItem('USER_ID');
-      const address: any =await AsyncStorage.getItem('ADDRESS' );
+      const address: any = await AsyncStorage.getItem('ADDRESS');
       const selectedLanguage = await AsyncStorage.getItem('Language');
-      const signUp:any = await AsyncStorage.getItem('SignUp');
+      const signUp: any = await AsyncStorage.getItem('SignUp');
       setSignUpUser(signUp);
       if (selectedLanguage) {
         setLoadingsLangugaeData(true);
@@ -82,7 +84,10 @@ export const MainNavigation = ({ navigation }) => {
       if (ParamsList?.data?.orgId || ParamsList?.orgId) {
         setLoading(true);
         createMembership({
-          variables: { actorId: userId, entityId: ParamsList?.data?.orgId || ParamsList?.orgId },
+          variables: {
+            actorId: userId,
+            entityId: ParamsList?.data?.orgId || ParamsList?.orgId,
+          },
           refetchQueries: [
             GET_ORGANIZATION,
             GET_ACTIONS,
@@ -92,7 +97,8 @@ export const MainNavigation = ({ navigation }) => {
         }).then((res) => {
           if (res?.data?.createMembership?.membership?.entity?.displayName) {
             analytics.people_union({
-              $org_memberships: res?.data?.createMembership?.membership?.entity?.displayName,
+              $org_memberships:
+                res?.data?.createMembership?.membership?.entity?.displayName,
             });
           }
         });
@@ -106,7 +112,7 @@ export const MainNavigation = ({ navigation }) => {
       setLanguageData(languageData);
     }
   }, [languageData, languageLoading]);
-  
+
   useEffect(() => {
     (async () => {
       let appJSONVersion = Constants?.manifest2?.extra?.expoClient?.version;
@@ -116,15 +122,21 @@ export const MainNavigation = ({ navigation }) => {
       var androidVersion = data?.appConstants?.nodes?.find(
         (version) => version?.name === 'android-version'
       );
-      // if (Platform.OS === 'ios') {
-      //   setUpdate(
-      //     CompareVersion(appJSONVersion, isoVersion?.value?.version?.replace(/[^\d.-]/g, ''))
-      //   );
-      // } else {
-      //   setUpdate(
-      //     CompareVersion(appJSONVersion, androidVersion?.value?.version?.replace(/[^\d.-]/g, ''))
-      //   );
-      // }
+      if (Platform.OS === 'ios') {
+        setUpdate(
+          CompareVersion(
+            appJSONVersion,
+            isoVersion?.value?.version?.replace(/[^\d.-]/g, '')
+          )
+        );
+      } else {
+        setUpdate(
+          CompareVersion(
+            appJSONVersion,
+            androidVersion?.value?.version?.replace(/[^\d.-]/g, '')
+          )
+        );
+      }
     })();
   }, [data, loading]);
 
@@ -145,9 +157,13 @@ export const MainNavigation = ({ navigation }) => {
               variables: { actorId: userId, entityId: data?.orgId },
               refetchQueries: [GET_ORGANIZATION],
             }).then((res) => {
-              if (res?.data?.createMembership?.membership?.entity?.displayName) {
+              if (
+                res?.data?.createMembership?.membership?.entity?.displayName
+              ) {
                 analytics.people_union({
-                  $org_memberships: res?.data?.createMembership?.membership?.entity?.displayName,
+                  $org_memberships:
+                    res?.data?.createMembership?.membership?.entity
+                      ?.displayName,
                 });
               }
             });
@@ -165,13 +181,17 @@ export const MainNavigation = ({ navigation }) => {
   };
 
   const navigteToSignUp = () => {
-      navigation.navigate('SignUp',{alreadyAccount: true});
+    navigation.navigate('SignUp', { alreadyAccount: true });
   };
 
   if (loadings || loadingsLangugaeData) {
     return (
-      <Screen style={{backgroundColor:Colors.waterGreen}}>
-        <ActivityIndicator color={Colors.boldGreenGround} size="small" style={{ flex: 1 }} />      
+      <Screen style={{ backgroundColor: Colors.waterGreen }}>
+        <ActivityIndicator
+          color={Colors.boldGreenGround}
+          size='small'
+          style={{ flex: 1 }}
+        />
       </Screen>
     );
   }
@@ -179,24 +199,34 @@ export const MainNavigation = ({ navigation }) => {
   return (
     <>
       {isLoggedIn ? (
-        <>{isUpdate ? navigteFunction() : 
-          <>
-          {isAddress === 'true' ? <BottomTabNavigator {...{ navigation }} />
-          :
-          <WelcomeScreen {...{ navigation }} />}
-          </>
-          }
-        </>
-      ) : 
         <>
-          {isUpdate ? navigteFunction() : 
-           <>{signUpUser === "true" ? 
-           navigteToSignUp() : 
-           <OnboardingWelcome {...{ navigation }} />
-         }</>
-         }
+          {isUpdate ? (
+            navigteFunction()
+          ) : (
+            <>
+              {isAddress === 'true' ? (
+                <BottomTabNavigator {...{ navigation }} />
+              ) : (
+                <WelcomeScreen {...{ navigation }} />
+              )}
+            </>
+          )}
         </>
-        }
+      ) : (
+        <>
+          {isUpdate ? (
+            navigteFunction()
+          ) : (
+            <>
+              {signUpUser === 'true' ? (
+                navigteToSignUp()
+              ) : (
+                <OnboardingWelcome {...{ navigation }} />
+              )}
+            </>
+          )}
+        </>
+      )}
     </>
   );
 };

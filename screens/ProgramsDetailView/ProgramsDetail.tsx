@@ -95,6 +95,11 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
   const ref = React.useRef<FlatList>(null);
   const [createUserMembershipFortrack] = useMutation(ADD_USER_TO_PROGRAM);
   const [ObjectsData, setObjectsData] = React.useState();
+  const impactTitle = LanguageTranslation('IMPACTS', language[0]);
+  const impactDescription = LanguageTranslation(
+    'PATH_IMPACT_DESCRIPTION',
+    language[0]
+  );
 
   const { data, loading, error } = useQuery(GET_PROGRAM_TRACK_ACTIONS, {
     variables: { trackId, userId: loggedInUserId, location: userLocation },
@@ -435,16 +440,15 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
               </View>
             ) : null}
 
-            {impactDataArray?.length > 0 && (
+            {!impactDataArray?.length > 0 ? (
               <>
                 <Text style={[styles.heading, Typography.HeadingSmall]}>
-                  {`${trackDetail?.localeStrings?.name} ${LanguageTranslation(
-                    'IMPACTS',
-                    language[0]
-                  )}`}
+                  {impactTitle ? impactTitle : 'Estimated impacts'}
                 </Text>
                 <Text style={[styles.subHeading, Typography.Label]}>
-                  {trackDetail?.localeStrings?.discoveryDescription}
+                  {impactDescription
+                    ? impactDescription
+                    : 'From Actions members have taken so far'}
                 </Text>
                 <View style={{ marginRight: 26, marginLeft: 13 }}>
                   <FlatList
@@ -472,6 +476,10 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
                   />
                 </View>
               </>
+            ) : (
+              <Text style={[styles.subHeadingOne, Typography.Label]}>
+                {trackDetail?.localeStrings?.discoveryDescription}
+              </Text>
             )}
             {completeActionsData?.length > 0 && (
               <View
