@@ -694,6 +694,11 @@ export const GET_NEED_TO_VERIFY_ACTIONS = gql`
             }
           ) {
             nodes {
+              track{
+                localeStrings{
+                  name
+                }
+              }
               createdAt
               id
               verified
