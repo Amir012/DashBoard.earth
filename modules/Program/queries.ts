@@ -686,6 +686,7 @@ export const GET_NEED_TO_VERIFY_ACTIONS = gql`
         nodes {
           displayName
           userActions(
+            orderBy: UPDATED_AT_ASC
             condition: { complete: true, trackId: $trackId }
             filter: {
               verified: { notEqualTo: true }
