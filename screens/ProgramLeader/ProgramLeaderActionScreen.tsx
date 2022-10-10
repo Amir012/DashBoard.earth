@@ -39,19 +39,23 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const [actionData, setActionData] = useState();
   const [approveUserAction] = useMutation(CREATE_USER_ACTION_VERIFICATION);
 
-  const { data: verifyData, loading: verifyLoading } =
-  useQuery(GET_NEED_TO_VERIFY_ACTIONS, {
-    variables: { groupId, trackId },
-    fetchPolicy: 'no-cache',
-  });
-
-  useEffect(()=>{
-    if(actionData){
-      IsRejectedKey(actionData?.userActionItems?.nodes?.find((item)=> item?.rejected));
+  const { data: verifyData, loading: verifyLoading } = useQuery(
+    GET_NEED_TO_VERIFY_ACTIONS,
+    {
+      variables: { groupId, trackId },
+      fetchPolicy: 'no-cache',
     }
-  },[actionData])
+  );
 
-  useEffect(()=>{
+  useEffect(() => {
+    if (actionData) {
+      IsRejectedKey(
+        actionData?.userActionItems?.nodes?.find((item) => item?.rejected)
+      );
+    }
+  }, [actionData]);
+
+  useEffect(() => {
     if (!verifyLoading && verifyData) {
       let verfiy = [];
       verifyData?.group?.usersByGroupMemberEntityIdAndActorId?.nodes?.map(
@@ -69,10 +73,14 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
           });
         }
       );
-      setActionData(verfiy?.find((item)=> item?.userActionId === actionRecord?.userActionId))
+      setActionData(
+        verfiy?.find(
+          (item) => item?.userActionId === actionRecord?.userActionId
+        )
+      );
     }
-  },[verifyData, verifyLoading])
-  
+  }, [verifyData, verifyLoading]);
+
   const handlePressComplete = async () => {
     setLoading(true);
     await approveUserAction({
@@ -81,9 +89,7 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
         verified: true,
         rejected: false,
       },
-      refetchQueries: [
-        GET_NEED_TO_VERIFY_ACTIONS,
-      ],
+      refetchQueries: [GET_NEED_TO_VERIFY_ACTIONS],
     })
       .then((response) => {
         navigation.pop();
@@ -95,23 +101,32 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const handlePressStep = (step) => {
-      navigation.navigate('LeaderActionScreen', {
-        actionRecord, groupId, trackId,
-        allStepsData: actionData?.userActionItems?.nodes,
-        stepData: step,
-      });
+    navigation.navigate('LeaderActionScreen', {
+      actionRecord,
+      groupId,
+      trackId,
+      allStepsData: actionData?.userActionItems?.nodes,
+      stepData: step,
+      actionData: actionData,
+    });
   };
 
   const buttonEnabled = () => {
-    let totalCount = actionData?.userActionItems?.nodes?.filter((item)=> item?.verified !== item?.rejected);
-    return totalCount?.length !== actionData?.userActionItems?.nodes?.length
-  }
+    let totalCount = actionData?.userActionItems?.nodes?.filter(
+      (item) => item?.verified !== item?.rejected
+    );
+    return totalCount?.length !== actionData?.userActionItems?.nodes?.length;
+  };
 
   return (
     <Screen>
-      {verifyLoading? 
-      <ActivityIndicator size={'small'} style={{flex:1}} color={Colors.boldGreenGround} />
-      :
+      {verifyLoading ? (
+        <ActivityIndicator
+          size={'small'}
+          style={{ flex: 1 }}
+          color={Colors.boldGreenGround}
+        />
+      ) : (
         <>
           <View
             style={{
@@ -141,8 +156,9 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
               <RegularText style={styles.source}>
                 <TouchableOpacity>
                   <RegularText style={[styles.link, Typography.hyperLink]}>
-                    {actionData?.action?.owner?.organizationProfileByOrganizationId
-                      ?.localeStrings?.name ?? undefined}
+                    {actionData?.action?.owner
+                      ?.organizationProfileByOrganizationId?.localeStrings
+                      ?.name ?? undefined}
                   </RegularText>
                 </TouchableOpacity>
               </RegularText>
@@ -162,7 +178,9 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
               />
               {actionData?.userActionItems?.nodes?.length > 0 ? (
                 <View style={styles.multiStepWrapper}>
-                  <TitleText style={[mdStyles.heading2, styles.multiStepCountText]}>
+                  <TitleText
+                    style={[mdStyles.heading2, styles.multiStepCountText]}
+                  >
                     Items to Verify
                   </TitleText>
                   {actionData?.userActionItems?.nodes?.map((step) => {
@@ -188,11 +206,30 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
                 </View>
               ) : null}
               {loading ? (
-                <LoadingButton containerStyle={[styles.button,{backgroundColor: rejectedKey ?Colors.milanoRed : Colors.lightGreen }]} />
+                <LoadingButton
+                  containerStyle={[
+                    styles.button,
+                    {
+                      backgroundColor: rejectedKey
+                        ? Colors.milanoRed
+                        : Colors.lightGreen,
+                    },
+                  ]}
+                />
               ) : (
                 <Button
-                  style={[styles.button,{backgroundColor: rejectedKey ?Colors.milanoRed : Colors.lightGreen }]}
-                  labelStyle={[styles.buttonLabel,{color: rejectedKey ?Colors.white : Colors.black }]}
+                  style={[
+                    styles.button,
+                    {
+                      backgroundColor: rejectedKey
+                        ? Colors.milanoRed
+                        : Colors.lightGreen,
+                    },
+                  ]}
+                  labelStyle={[
+                    styles.buttonLabel,
+                    { color: rejectedKey ? Colors.white : Colors.black },
+                  ]}
                   type='primary'
                   label={rejectedKey ? 'reject action' : 'approve action'}
                   onPress={() => handlePressComplete()}
@@ -220,7 +257,8 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
               {actionData?.user?.displayName}
             </Text>
           </View>
-        </>}
+        </>
+      )}
     </Screen>
   );
 };
