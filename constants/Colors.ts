@@ -72,4 +72,6 @@ export default {
   yellow: '#F6E43F',
   suvaGray: '#939393',
   accentGray: '#373737',
+  bayBlue: '#4646AA',
+  milanoRed: '#C21700',
 };

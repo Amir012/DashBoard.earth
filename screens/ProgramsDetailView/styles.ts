@@ -183,6 +183,12 @@ export const styles = StyleSheet.create({
     marginTop: 4,
     textTransform: 'uppercase',
   },
+  subHeadingOne: {
+    color: Colors.boldBlue,
+    marginHorizontal: 26,
+    marginTop: 40,
+    textTransform: 'uppercase',
+  },
   row: {
     flexDirection: 'row',
     justifyContent: 'space-between',

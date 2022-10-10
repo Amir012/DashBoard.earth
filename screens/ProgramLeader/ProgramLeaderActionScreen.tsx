@@ -1,0 +1,266 @@
+import React, { useEffect, useState } from 'react';
+import { ScrollView, Image, View, Text, TouchableOpacity } from 'react-native';
+import { default as ProgressImage } from 'react-native-image-progress';
+import Markdown from 'react-native-markdown-renderer';
+import { RouteProp } from '@react-navigation/native';
+import { ParamList } from 'navigation/tabs/types';
+import { Ionicons } from '@expo/vector-icons';
+import { StackNavigationProp } from '@react-navigation/stack';
+import { LanguageData } from '../../services/state';
+import Colors from 'constants/Colors';
+import Screen from 'components/Screen';
+import { useRecoilState } from 'recoil';
+import { ActivityIndicator } from 'react-native-paper';
+import { mdStyles, styles } from './styles';
+import { _askForCalendarPermissions } from '../ActionScreen/components/CalendarStep';
+import Button from 'components/Button';
+import RegularText from 'components/RegularText';
+import Typography from 'constants/Typography';
+import TitleText from 'components/TitleText';
+import Step from 'screens/ActionScreen/components/Step';
+import LoadingButton from 'components/LoadinButton';
+import { useMutation, useQuery } from '@apollo/client';
+import {
+  CREATE_USER_ACTION_VERIFICATION,
+  GET_NEED_TO_VERIFY_ACTIONS,
+  GET_PROGRAM_ACTION_IN_PROGRESS,
+  GET_PROGRAM_MEMBERS,
+  GET_PROGRAM_TRACK_ACTIONS,
+} from 'modules/Program';
+interface Props {
+  route: RouteProp<ParamList, 'ActionScreen'>;
+  navigation: StackNavigationProp<ParamList, 'ActionScreen'>;
+}
+
+const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
+  const [loading, setLoading] = useState(false);
+  const [rejectedKey, IsRejectedKey] = useState(false);
+  const { actionRecord, groupId, trackId } = route?.params;
+  const [actionData, setActionData] = useState();
+  const [approveUserAction] = useMutation(CREATE_USER_ACTION_VERIFICATION);
+
+  const { data: verifyData, loading: verifyLoading } = useQuery(
+    GET_NEED_TO_VERIFY_ACTIONS,
+    {
+      variables: { groupId, trackId },
+      fetchPolicy: 'no-cache',
+    }
+  );
+
+  useEffect(() => {
+    if (actionData) {
+      IsRejectedKey(
+        actionData?.userActionItems?.nodes?.find((item) => item?.rejected)
+      );
+    }
+  }, [actionData]);
+
+  useEffect(() => {
+    if (!verifyLoading && verifyData) {
+      let verfiy = [];
+      verifyData?.group?.usersByGroupMemberEntityIdAndActorId?.nodes?.map(
+        (item) => {
+          item?.userActions?.nodes?.map((value) => {
+            value?.userActionItems?.nodes?.map((actionValue) => {
+              if (actionValue?.actionItem?.selfVerifiable === false) {
+                verfiy.push({
+                  // ...actionValue,
+                  userActionId: value?.id,
+                  ...value,
+                });
+              }
+            });
+          });
+        }
+      );
+      setActionData(
+        verfiy?.find(
+          (item) => item?.userActionId === actionRecord?.userActionId
+        )
+      );
+    }
+  }, [verifyData, verifyLoading]);
+
+  const handlePressComplete = async () => {
+    setLoading(true);
+    await approveUserAction({
+      variables: {
+        userActionId: actionData?.id,
+        verified: true,
+        rejected: false,
+      },
+      refetchQueries: [GET_NEED_TO_VERIFY_ACTIONS],
+    })
+      .then((response) => {
+        navigation.pop();
+        setLoading(false);
+      })
+      .catch((error) => {
+        console.log('Approve Error : ', error);
+      });
+  };
+
+  const handlePressStep = (step) => {
+    navigation.navigate('LeaderActionScreen', {
+      actionRecord,
+      groupId,
+      trackId,
+      allStepsData: actionData?.userActionItems?.nodes,
+      stepData: step,
+      actionData: actionData,
+    });
+  };
+
+  const buttonEnabled = () => {
+    let totalCount = actionData?.userActionItems?.nodes?.filter(
+      (item) => item?.verified !== item?.rejected
+    );
+    return totalCount?.length !== actionData?.userActionItems?.nodes?.length;
+  };
+
+  return (
+    <Screen>
+      {verifyLoading ? (
+        <ActivityIndicator
+          size={'small'}
+          style={{ flex: 1 }}
+          color={Colors.boldGreenGround}
+        />
+      ) : (
+        <>
+          <View
+            style={{
+              height: 40,
+              backgroundColor: Colors.newGroundGreen,
+              width: '100%',
+            }}
+          />
+          <View style={{ flex: 1, marginTop: 40 }}>
+            <ScrollView
+              style={styles.screen}
+              contentContainerStyle={styles.screenWrapper}
+              showsVerticalScrollIndicator={false}
+            >
+              <Text style={styles.actionHeading}>action</Text>
+              <Text style={styles.actionTitle}>
+                {actionData?.action?.localeStrings?.title}
+              </Text>
+              <ProgressImage
+                renderIndicator={() => (
+                  <ActivityIndicator color={Colors.boldGreenGround} />
+                )}
+                style={styles.image}
+                borderRadius={15}
+                source={{ uri: actionData?.action?.photo?.url }}
+              />
+              <RegularText style={styles.source}>
+                <TouchableOpacity>
+                  <RegularText style={[styles.link, Typography.hyperLink]}>
+                    {actionData?.action?.owner
+                      ?.organizationProfileByOrganizationId?.localeStrings
+                      ?.name ?? undefined}
+                  </RegularText>
+                </TouchableOpacity>
+              </RegularText>
+              <View
+                style={{
+                  padding: 12,
+                }}
+              />
+              <Markdown style={mdStyles}>
+                {actionData?.action?.localeStrings?.discoveryDescription ??
+                  undefined}
+              </Markdown>
+              <View
+                style={{
+                  padding: 12,
+                }}
+              />
+              {actionData?.userActionItems?.nodes?.length > 0 ? (
+                <View style={styles.multiStepWrapper}>
+                  <TitleText
+                    style={[mdStyles.heading2, styles.multiStepCountText]}
+                  >
+                    Items to Verify
+                  </TitleText>
+                  {actionData?.userActionItems?.nodes?.map((step) => {
+                    return (
+                      <>
+                        <Step
+                          rejected={step?.rejected}
+                          key={step?.id}
+                          title={
+                            step?.actionItem?.localeStrings?.callToAction ||
+                            'No description'
+                          }
+                          timeRequired={step?.actionItem?.timeRequired}
+                          onPressItem={() => handlePressStep(step)}
+                          isActive={
+                            (step?.verified && !step?.rejected) ||
+                            (!step?.verified && step?.rejected)
+                          }
+                        />
+                      </>
+                    );
+                  })}
+                </View>
+              ) : null}
+              {loading ? (
+                <LoadingButton
+                  containerStyle={[
+                    styles.button,
+                    {
+                      backgroundColor: rejectedKey
+                        ? Colors.milanoRed
+                        : Colors.lightGreen,
+                    },
+                  ]}
+                />
+              ) : (
+                <Button
+                  style={[
+                    styles.button,
+                    {
+                      backgroundColor: rejectedKey
+                        ? Colors.milanoRed
+                        : Colors.lightGreen,
+                    },
+                  ]}
+                  labelStyle={[
+                    styles.buttonLabel,
+                    { color: rejectedKey ? Colors.white : Colors.black },
+                  ]}
+                  type='primary'
+                  label={rejectedKey ? 'reject action' : 'approve action'}
+                  onPress={() => handlePressComplete()}
+                  disabled={buttonEnabled()}
+                />
+              )}
+            </ScrollView>
+          </View>
+          <Image
+            source={require('../../assets/images/leaderHeader.png')}
+            style={styles.leaderbackImg}
+          />
+          <View style={styles.leaderActionRowViewOne}>
+            <TouchableOpacity
+              style={{ alignSelf: 'flex-start' }}
+              onPress={() => navigation.pop()}
+            >
+              <Ionicons
+                name='chevron-back-outline'
+                size={30}
+                color={Colors.warmNaturalType}
+              />
+            </TouchableOpacity>
+            <Text style={styles.leaderResidentText}>
+              {actionData?.user?.displayName}
+            </Text>
+          </View>
+        </>
+      )}
+    </Screen>
+  );
+};
+
+export default ProgramLeaderActionScreen;

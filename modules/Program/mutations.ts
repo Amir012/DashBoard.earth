@@ -2,7 +2,9 @@ import { gql } from '@apollo/client';
 
 export const ADD_USER_TO_PROGRAM = gql`
   mutation addUserToProgram($trackId: UUID!, $userId: UUID!) {
-    createUserTrack(input: { userTrack: { userId: $userId, trackId: $trackId } }) {
+    createUserTrack(
+      input: { userTrack: { userId: $userId, trackId: $trackId } }
+    ) {
       userTrack {
         id
       }
@@ -12,7 +14,9 @@ export const ADD_USER_TO_PROGRAM = gql`
 
 export const ADD_GROUP_MEMBERSHIP = gql`
   mutation addGroupMembership($userId: UUID!, $groupId: UUID!) {
-    createGroupMembership(input: { groupMembership: { actorId: $userId, entityId: $groupId } }) {
+    createGroupMembership(
+      input: { groupMembership: { actorId: $userId, entityId: $groupId } }
+    ) {
       groupMembership {
         id
       }
@@ -23,7 +27,13 @@ export const ADD_GROUP_MEMBERSHIP = gql`
 export const APPROVE_LOCALE_ACTION = gql`
   mutation createUserActionVerification($userActionId: UUID!) {
     createUserActionVerification(
-      input: { userActionVerification: { userActionId: $userActionId, verified: true,rejected:false } }
+      input: {
+        userActionVerification: {
+          userActionId: $userActionId
+          verified: true
+          rejected: false
+        }
+      }
     ) {
       userActionVerification {
         id
@@ -31,7 +41,6 @@ export const APPROVE_LOCALE_ACTION = gql`
     }
   }
 `;
-
 
 export const REJECT_LOCALE_ACTION = gql`
   mutation rejectLocaleLeader($userActionId: UUID!) {
@@ -45,6 +54,39 @@ export const REJECT_LOCALE_ACTION = gql`
       }
     ) {
       userActionVerification {
+        id
+      }
+    }
+  }
+`;
+export const CREATE_USER_ACTION_ITEM_VERIFICATION = gql`
+mutation createUserActionItemVerification($userActionItemId:UUID!, $verified:Boolean, $reject:Boolean) {
+  createUserActionItemVerification(
+    input: { userActionItemVerification: { userActionItemId: $userActionItemId, verified: $verified,rejected:$reject } }
+  ) {
+    userActionItemVerification {
+      id
+    }
+  }
+}
+`;
+
+export const CREATE_USER_ACTION_VERIFICATION = gql`
+  mutation createUserActionVerification(
+    $userActionId: UUID!
+    $verified: Boolean
+    $reject: Boolean
+  ) {
+    createUserActionVerification(
+      input: {
+        userActionVerification: {
+          userActionId: $userActionId
+          verified: $verified
+          rejected: $reject
+        }
+      }
+    ) {
+      userAction {
         id
       }
     }

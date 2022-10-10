@@ -204,7 +204,7 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
           );
           navigation.navigate('ProgramSelection', { key: 'fromOnboaring' });
         } else {
-          navigation.navigate('OnboardingGoal');
+          navigation.navigate('ProgramSelection');
         }
       } else {
         navigation.navigate('OnboardingCityScreen', {
