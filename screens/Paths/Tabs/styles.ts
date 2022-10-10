@@ -25,6 +25,7 @@ export const styles = StyleSheet.create({
   myPathMain: {
     flex: 1,
     backgroundColor: Colors.waterGreen,
+    justifyContent: 'center',
   },
   myPathScroll: {
     flexGrow: 1,
@@ -145,6 +146,7 @@ export const styles = StyleSheet.create({
   morePathMain: {
     flex: 1,
     backgroundColor: Colors.waterGreen,
+    justifyContent: 'center',
   },
   morePathScroll: {
     flexGrow: 1,
@@ -234,5 +236,26 @@ export const styles = StyleSheet.create({
     marginHorizontal: 26,
     marginTop: 8,
     color: Colors.black,
+  },
+
+  // Program Screen Modal
+  modalContainer: {
+    marginHorizontal: 26,
+    backgroundColor: Colors.warmNeutralGround,
+    borderTopLeftRadius: 15,
+    borderBottomRightRadius: 15,
+  },
+  modalTitle: {
+    paddingLeft: 26,
+    paddingRight: 6,
+    paddingTop: 26,
+    ...Typography.Bodyregular,
+    color: Colors.black,
+  },
+  modalBtn: {
+    marginHorizontal: 13,
+    backgroundColor: Colors.lightGreen,
+    marginTop: 15,
+    marginBottom: 30,
   },
 });
