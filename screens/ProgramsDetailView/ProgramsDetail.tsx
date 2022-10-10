@@ -440,7 +440,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
               </View>
             ) : null}
 
-            {!impactDataArray?.length > 0 ? (
+            {impactDataArray?.length > 0 ? (
               <>
                 <Text style={[styles.heading, Typography.HeadingSmall]}>
                   {impactTitle ? impactTitle : 'Estimated impacts'}
