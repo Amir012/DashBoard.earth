@@ -14,6 +14,8 @@ import { ActivityIndicator } from 'react-native-paper';
 import { styles } from './styles';
 import Colors from 'constants/Colors';
 import Button from 'components/Button';
+import { analytics } from 'services/analytics';
+import { useSegment } from 'hooks/useSegment';
 import {
   CREATE_USER_ACTION_ITEM_VERIFICATION,
   GET_NEED_TO_VERIFY_ACTIONS,
@@ -26,6 +28,7 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const [stepDataValue, setStepDataValue] = useState({});
   const [loading, setLoading] = useState(false);
   const [userName, setUserName] = useState('');
+  const { Segment } = useSegment();
   const { stepData, allStepsData, actionRecord, groupId, trackId, actionData } =
     route?.params;
   const [allSteps, setAllStepsData] = useState(allStepsData);
@@ -34,6 +37,23 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const { data: userData } = useQuery(CURRENT_USER_DATA, {
     fetchPolicy: 'network-only',
   });
+
+  useEffect(()=>{
+    analyticsCall('action item verification started', stepData);
+  },[stepData])
+
+  const analyticsCall = (string: any, stepDataResult: any) =>{
+    analytics.track(string, {
+      $action_title: stepDataResult?.action?.localeStrings?.title || '',
+      $action_item_title: stepDataResult?.actionItem?.localeStrings?.callToAction || '',
+      $track_name: actionData?.track?.localeStrings?.name || ''
+    });
+    Segment.trackWithProperties(string, {
+      $action_title: stepDataResult?.action?.localeStrings?.title || '',
+      $action_item_title: stepDataResult?.actionItem?.localeStrings?.callToAction || '',
+      $track_name: actionData?.track?.localeStrings?.name || ''  
+    });
+  }
 
   useEffect(() => {
     if (stepDataValue) {
@@ -116,6 +136,7 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
         },
         refetchQueries: [GET_NEED_TO_VERIFY_ACTIONS],
       });
+      analyticsCall('action item verification approved', stepDataValue);
       let dataIs = allSteps;
       let updateAllsteps = allSteps?.findIndex(
         (item) => item?.id === stepDataValue?.id
@@ -137,6 +158,7 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
         },
         refetchQueries: [GET_NEED_TO_VERIFY_ACTIONS],
       });
+      analyticsCall('action item verification rejected', stepDataValue);
       let dataIs = allSteps;
       let updateAllsteps = allSteps?.findIndex(
         (item) => item?.id === stepDataValue?.id

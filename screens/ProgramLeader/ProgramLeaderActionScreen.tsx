@@ -9,7 +9,8 @@ import { StackNavigationProp } from '@react-navigation/stack';
 import { LanguageData } from '../../services/state';
 import Colors from 'constants/Colors';
 import Screen from 'components/Screen';
-import { useRecoilState } from 'recoil';
+import { analytics } from 'services/analytics';
+import { useSegment } from 'hooks/useSegment';
 import { ActivityIndicator } from 'react-native-paper';
 import { mdStyles, styles } from './styles';
 import { _askForCalendarPermissions } from '../ActionScreen/components/CalendarStep';
@@ -37,6 +38,7 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const [rejectedKey, IsRejectedKey] = useState(false);
   const { actionRecord, groupId, trackId } = route?.params;
   const [actionData, setActionData] = useState();
+  const { Segment } = useSegment();
   const [approveUserAction] = useMutation(CREATE_USER_ACTION_VERIFICATION);
 
   const { data: verifyData, loading: verifyLoading } = useQuery(
@@ -55,6 +57,17 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   }, [actionData]);
 
+  const handleAnalyticsCall = () => {
+    analytics.track('action verification rejected', {
+      $action_title: actionData?.action?.localeStrings?.title || '',
+      $track_name: actionData?.track?.localeStrings?.name || ''
+    });
+    Segment.trackWithProperties('action verification rejected', {
+      $action_title: actionData?.action?.localeStrings?.title || '',
+      $track_name: actionData?.track?.localeStrings?.name || ''  
+    });
+  }
+
   useEffect(() => {
     if (!verifyLoading && verifyData) {
       let verfiy = [];
@@ -64,7 +77,7 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
             value?.userActionItems?.nodes?.map((actionValue) => {
               if (actionValue?.actionItem?.selfVerifiable === false) {
                 verfiy.push({
-                  // ...actionValue,
+                  trackName: value?.track?.name,
                   userActionId: value?.id,
                   ...value,
                 });
@@ -86,8 +99,8 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
     await approveUserAction({
       variables: {
         userActionId: actionData?.id,
-        verified: true,
-        rejected: false,
+        verified: rejectedKey ? false : true,
+        reject: rejectedKey ? true : false,
       },
       refetchQueries: [GET_NEED_TO_VERIFY_ACTIONS],
     })
@@ -98,6 +111,9 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
       .catch((error) => {
         console.log('Approve Error : ', error);
       });
+      if(rejectedKey){
+        handleAnalyticsCall();
+      }
   };
 
   const handlePressStep = (step) => {
