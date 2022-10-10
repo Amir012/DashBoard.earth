@@ -1,5 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { ScrollView, View, Animated, Text, Image, BackHandler } from 'react-native';
+import {
+  ScrollView,
+  View,
+  Animated,
+  Text,
+  Image,
+  BackHandler,
+} from 'react-native';
 import Button from 'components/Button';
 import CactusRight from 'assets/svg/CactusRight.svg';
 import CactusLeft from 'assets/svg/CactusLeft.svg';
@@ -54,10 +61,14 @@ const OnboardingGoal: React.FC<Props> = ({ navigation, route }) => {
   return (
     <Screen>
       <ScrollView contentContainerStyle={sharedStyles.laWinContainer}>
-        <Animated.View style={[sharedStyles.goalImageRight, { height: size, width: width }]}>
+        <Animated.View
+          style={[sharedStyles.goalImageRight, { height: size, width: width }]}
+        >
           <CactusRight style={[{ transform: [{ scale: 1.2 }] }]} />
         </Animated.View>
-        <Animated.View style={[sharedStyles.goalImageLeft, { height: size, width: width }]}>
+        <Animated.View
+          style={[sharedStyles.goalImageLeft, { height: size, width: width }]}
+        >
           <CactusLeft style={[{ transform: [{ scale: 1.2 }] }]} />
         </Animated.View>
         <Text style={[sharedStyles.goalHeaderTitle, Typography.HeadingMedium]}>
@@ -118,7 +129,9 @@ const OnboardingGoal: React.FC<Props> = ({ navigation, route }) => {
               style={sharedStyles.goalIcon}
             />
             <View style={sharedStyles.goalInfoContainer}>
-              <Text style={[sharedStyles.goalTitleText, Typography.Label]}>Water Independence</Text>
+              <Text style={[sharedStyles.goalTitleText, Typography.Label]}>
+                Water Independence
+              </Text>
               <Text style={[sharedStyles.goalDesText, Typography.Label]}>
                 {LanguageTranslation('ONBOARDING_SCREEN_FIVE_10', language[0])}
               </Text>
@@ -128,7 +141,7 @@ const OnboardingGoal: React.FC<Props> = ({ navigation, route }) => {
 
         <Button
           style={sharedStyles.goalButton}
-          type="primary"
+          type='primary'
           label={LanguageTranslation('ONBOARDING_SCREEN_FIVE_11', language[0])}
           onPress={() => handlePress()}
         />
