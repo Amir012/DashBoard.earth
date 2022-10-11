@@ -337,10 +337,10 @@ const PathOnboarding = ({navigation, route}) => {
         showsVerticalScrollIndicator={false}
       >
         <Text style={styles.pathOnboardingHeading}>{'All Paths'}</Text>
-        <View style={styles.pathOnboardingRowView}>
+        {/* <View style={styles.pathOnboardingRowView}>
           <Text style={styles.morePathHeadingText}>{'WHAT’S A PATH?'}</Text>
           <Union />
-        </View>
+        </View> */}
         <Text style={styles.pathOnboardingSubHeading}>
           {
             'Pick one or more paths to guide your actions and track your impact.'

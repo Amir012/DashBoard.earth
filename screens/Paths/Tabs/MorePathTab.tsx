@@ -51,13 +51,13 @@ const MorePathTab = ({programList, loading, navigation, GroupsData}) => {
           bounces={false}
           showsVerticalScrollIndicator={false}
         >
-          <View style={styles.morePathRowView}>
+          {/* <View style={styles.morePathRowView}>
             <Text style={styles.morePathHeadingText}>{'WHAT’S A PATH?'}</Text>
             <Union />
-          </View>
+          </View> */}
           <FlatList
             data={programList}
-            contentContainerStyle={{ marginVertical: 8 }}
+            contentContainerStyle={{ marginTop: 8, marginBottom:40 }}
             bounces={false}
             keyExtractor={(item: { id: string }) => item.id}
             // ListFooterComponent={<PathFooter onPress={handleFooter} />}

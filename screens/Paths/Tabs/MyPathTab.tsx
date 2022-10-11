@@ -80,7 +80,7 @@ const MyPathTab = ({ navigation, PathData, loading }) => {
         >
           <FlatList
             data={data}
-            contentContainerStyle={{ marginVertical: 8 }}
+            contentContainerStyle={{ marginTop: 8, marginBottom:40 }}
             bounces={false}
             keyExtractor={(item: { id: string }) => item.id}
             // ListFooterComponent={<PathFooter onPress={handleFooter} />}

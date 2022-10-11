@@ -56,9 +56,9 @@ const TabItem: React.FC<TabItemProps> = ({
           ]}
         >
           <Text style={styles.tabText}>{title ?? 'undefined'}</Text>
-          <View style={{ marginLeft: 10 }}>
+          {/* <View style={{ marginLeft: 10 }}>
             <NewDot />
-          </View>
+          </View> */}
         </TouchableOpacity>
       )}
     </>
@@ -70,7 +70,7 @@ interface TabProps {
   children: (selectedTab: string) => React.ReactNode;
 }
 
-const PathTabBar: React.FC<TabProps> = ({navigation, children, route, programTrack }) => {
+const PathTabBar: React.FC<TabProps> = ({navigation, children, route }) => {
   const [selectedTab, setSelectedTab] = useState(TABS.MYPATHS);
   const language = useRecoilValue(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
@@ -100,12 +100,6 @@ const PathTabBar: React.FC<TabProps> = ({navigation, children, route, programTra
     }
     isDataFromPreviousScreen(false);
   }, []);
-
-  useEffect(()=>{
-    if(programTrack?.length <= 0){
-      setSelectedTab('morePaths');
-    }
-  },[programTrack])
 
   const handleMorePathPress = () => {
     setSelectedTab(TABS.MOREPATHS);

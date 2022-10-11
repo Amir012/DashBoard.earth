@@ -331,6 +331,9 @@ const PathDiscoverScreen = ({ navigation, route }) => {
         }
       }
       setProgramTrackList(completeData);
+      if(completeData?.length <= 0 ){
+        navigation.navigate('PathOnboarding')
+      }
       setLoadingTrack(false);
     }
   }, [data, loading, objectTypeData]);
@@ -339,7 +342,6 @@ const PathDiscoverScreen = ({ navigation, route }) => {
     <View style={styles.main}>
       <View style={styles.background} />
       <PathTabBar 
-        programTrack={programTrackList}
         navigation={navigation} 
         route={route}>
         {(selectedTab: string) => {
