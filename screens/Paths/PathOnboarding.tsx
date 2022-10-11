@@ -225,6 +225,7 @@ const PathOnboarding = ({navigation, route}) => {
 
   useEffect(() => {
     let array: any = [];
+    let finalArray: any = [];
     let exist = false;
     if (!loading && data) {
       data?.tracks?.nodes?.filter((item) => array.push(item));
@@ -255,10 +256,17 @@ const PathOnboarding = ({navigation, route}) => {
           });
         }
       });
-      array.sort(function (a, b) {
+      array?.map((item)=> 
+      {
+        let existTrack = data?.userTracks?.nodes?.find((value)=> value?.track?.id === item?.id)
+        if(!existTrack){
+          finalArray.push(item)
+        }
+      });
+      finalArray.sort(function (a, b) {
         return a?.feedOrder - b?.feedOrder;
       });
-      setProgramsList([...array]);
+      setProgramsList([...finalArray]);
       setLoadingTrack(false);
     }
   }, [data, loading]);
@@ -341,11 +349,11 @@ const PathOnboarding = ({navigation, route}) => {
           <Text style={styles.morePathHeadingText}>{'WHAT’S A PATH?'}</Text>
           <Union />
         </View> */}
-        <Text style={styles.pathOnboardingSubHeading}>
+        {/* <Text style={styles.pathOnboardingSubHeading}>
           {
             'Pick one or more paths to guide your actions and track your impact.'
           }
-        </Text>
+        </Text> */}
         <FlatList
           data={programsList}
           contentContainerStyle={{ marginVertical: 8 }}

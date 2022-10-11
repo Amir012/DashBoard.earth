@@ -7,12 +7,16 @@ import MorePathTab from './Tabs/MorePathTab';
 import { styles } from './styles';
 import {
   useRecoilState,
+  useRecoilValue,
   useResetRecoilState,
   useSetRecoilState,
 } from 'recoil';
 import { useApolloClient, useLazyQuery, useQuery } from '@apollo/client';
 import { useSegment } from 'hooks/useSegment';
 import {
+  BranchParamsList,
+  deepLinkModal,
+  hasBranchDeepLink,
   LanguageData,
   LocaleLedaerData,
   LocationTypeData,
@@ -29,20 +33,27 @@ import { getRecurringDay } from 'screens/ProgramsDetailView/components/subCompon
 import {
   GET_LANGUAGE_VARIABLES,
   GET_OBJECT_TYPES,
+  GET_TRACK_NAME,
   GET_TRACK_TYPES,
+  GET_USER_TRACKS,
   USER_LOCATION_TYPE,
 } from 'modules/Actions';
 import {
   GET_GROUPS,
   GET_PROGRAM_DISCOVERY_TRACKS,
   GET_PROGRAM_TRACKS,
+  GET_SINGLE_TRACK_NAME,
   GET_USER_LOCATION,
   GET_USER_MEMBERSHIP,
   IS_CURRENT_USER_MEMBER_OF_ANY_GROUP,
 } from 'modules/Program';
+import { analytics } from 'services/analytics';
 import { MatureTreeRecuringCA } from 'screens/ProgramsDetailView/components/subComponents/RecurringCareAction';
+import { ActivityIndicator } from 'react-native-paper';
+import Colors from 'constants/Colors';
 
 const PathDiscoverScreen = ({ navigation, route }) => {
+  const { Segment } = useSegment();
   const setLanguageData = useSetRecoilState(LanguageData);
   const setTrackTypeData = useSetRecoilState(TrackTypeData);
   const setLocationTypeData = useSetRecoilState(LocationTypeData);
@@ -51,6 +62,14 @@ const PathDiscoverScreen = ({ navigation, route }) => {
   const setLocation = useSetRecoilState(UserSavedLocation);
   const setLocationForBounds = useSetRecoilState(UserSavedBounds);
   const setUserID = useSetRecoilState(LoggedInUserId);
+
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
+  const hasBranchDeepLinkValue = useRecoilValue(hasBranchDeepLink);
+  const ParamsList = useRecoilValue(BranchParamsList);
+  const SetBranchDeepLink = useSetRecoilState(hasBranchDeepLink);
+  const deeplinkModalValue = useRecoilValue(deepLinkModal);
+  const [programTrackEntered, setProgramTrackEntered] = useState(false);
+
   const [programTrackList, setProgramTrackList] = useState(null);
   const [loadingTrack, setLoadingTrack] = useState(true);
   const client = useApolloClient();
@@ -146,11 +165,10 @@ const PathDiscoverScreen = ({ navigation, route }) => {
     }
   }, [locationData, locationLoading]);
 
-
   useEffect(() => {
     let array: any = [];
-    let exist = false;
-    if (!programTrackLoading && programTrackData) {
+    let finalArray: any = [];
+    if (!programTrackLoading && programTrackData && userTracksData) {
       programTrackData?.tracks?.nodes?.filter((item) => array.push(item));
       programTrackData?.boundsTrack?.nodes?.filter((item) => {
         if (item?.bounds === null) {
@@ -179,13 +197,20 @@ const PathDiscoverScreen = ({ navigation, route }) => {
           });
         }
       });
-      array.sort(function (a, b) {
-        return a?.feedOrder - b?.feedOrder;
+      array?.map((item)=> 
+      {
+        let existTrack = userTracksData?.userTracks?.nodes?.find((value)=> value?.trackId === item?.id)
+        if(!existTrack){
+          finalArray.push(item)
+        }
       });
-      setProgramsList([...array]);
+      finalArray.sort(function (a, b) {
+        return a?.feedOrder - b?.feedOrder;
+      });  
+      setProgramsList([...finalArray]);
       setLoadingTrack(false);
     }
-  }, [programTrackData, programTrackLoading]);
+  }, [programTrackData, programTrackLoading, userTracksData]);
 
   useEffect(() => {
     (async () => {
@@ -202,6 +227,51 @@ const PathDiscoverScreen = ({ navigation, route }) => {
       fetchPolicy: 'no-cache',
     }
   );
+
+  useEffect(() => {
+    if (loading) {
+      setLoadingTrack(true);
+    }
+    if (data && data?.userTracks && !loading && objectTypeData) {
+      if(data?.userTracks?.nodes?.length <= 7 ){
+        navigation.navigate('PathOnboarding')
+      }else{
+        let completeData: any = [];
+        const trackIds = [
+          ...new Set(data?.userTracks?.nodes?.map((item) => item?.track?.id)),
+        ];
+        for (let i = 0; i < trackIds?.length; i++) {
+          const idExist = data?.tracks?.nodes.find(
+            (item) => trackIds[i] === item?.id
+          );
+          if (idExist) {
+            let existData = data?.tracks?.nodes.find(
+              (item) => trackIds[i] === item?.id
+            );
+            let dueDate = false;
+            let careData = MatureTreeRecuringCA(
+              objectTypeData?.objectTypes?.nodes,
+              data
+            );
+            const { matureActionsArray } = careData;
+            matureActionsArray?.map((item) => {
+              if (
+                !dueDate &&
+                ['Now', 'Today'].includes(getRecurringDay(item, data))
+              ) {
+                dueDate = true;
+              }
+            });
+            completeData.push({ ...existData, careActionDueDate: dueDate });
+          }
+        }
+        setProgramTrackList(completeData);
+        setProgramTrackEntered(true);
+        setLoadingTrack(false);
+      }
+    }
+  }, [data]);
+
 
   const [userLanguage, { data: languageData, loading: languageLoading }] =
     useLazyQuery(GET_LANGUAGE_VARIABLES, {
@@ -257,9 +327,10 @@ const PathDiscoverScreen = ({ navigation, route }) => {
       const selectedLanguage = await AsyncStorage.getItem('Language');
       if (userId) {
         setUserID(userId);
+        getProgramtracks({ variables: { userId } });
+        userTracks({ variables: { userId } });
         isCurrentUserGroupMemberOfAnyGroup({ variables: { userId } });
         userMemberShipQuery({ variables: { id: userId } });
-        getProgramtracks({ variables: { userId } });
         getUserLocation({ variables: { userId } });
       }
       if (selectedLanguage) {
@@ -269,6 +340,192 @@ const PathDiscoverScreen = ({ navigation, route }) => {
       }
     })();
   }, []);
+
+  useEffect(() => {
+    if (hasBranchDeepLinkValue === false) {
+      (async () => {
+        let trackIdIS = ParamsList?.trackId;
+        if (trackIdIS) {
+          await trackName({ variables: { trackId: trackIdIS } });
+          await getTrackName({ variables: { trackId: trackIdIS } });
+        }
+      })();
+    }
+  }, [ParamsList]);
+
+  const [getTrackName, { data: singleTrackdata }] = useLazyQuery(
+    GET_SINGLE_TRACK_NAME,
+    {
+      fetchPolicy: 'no-cache',
+    }
+  );
+
+  const [userTracks, { data: userTracksData, loading: TrackDataLoading }] =
+  useLazyQuery(GET_USER_TRACKS, {
+    fetchPolicy: 'network-only',
+  });
+
+  const [trackName, { data: trackNameData, loading: TrackLoading }] =
+  useLazyQuery(GET_TRACK_NAME, {
+    fetchPolicy: 'network-only',
+  });
+
+  useEffect(() => {
+    if (hasBranchDeepLinkValue === false) {
+      analytics.identify(loggedInUserId);
+      (async () => {
+        if (
+          ParamsList?.trackId &&
+          programTrackList?.length > 0 &&
+          programTrackEntered &&
+          data?.tracks?.nodes?.length > 0
+        ) {
+          let trackIdIS = ParamsList?.trackId;
+          let actionIdIs = ParamsList?.actionId;
+          if (programTrackList?.length > 0 && programTrackEntered) {
+            setTimeout(() => {
+              const trackIdExist = userTracksData?.userTracks?.nodes?.find(
+                (item) => item?.trackId == trackIdIS
+              );
+              const item = programTrackList?.find(
+                (track) => track?.id == trackIdIS
+              );
+              if (trackIdIS && actionIdIs) {
+                if (userTracksData && trackNameData) {
+                  if (trackNameData?.track === null) {
+                    analytics.track('deep linking - taken to path preview', {
+                      trackName: singleTrackdata?.track?.name,
+                    });
+                    Segment.trackWithProperties(
+                      'deep linking - taken to path preview',
+                      {
+                        trackName: singleTrackdata?.track?.name,
+                      }
+                    );
+                    navigation.replace('PathOnboarding');
+                  } else if (trackNameData?.track !== null) {
+                    const actionIdData =
+                      trackNameData?.trackActions?.nodes?.find(
+                        (item) => item?.action?.id == actionIdIs
+                      );
+                    if (trackNameData && trackIdExist && actionIdData) {
+                      if (deeplinkModalValue) {
+                        analytics.track(
+                          'deep linking - taken through onboarding to action',
+                          {
+                            trackName: trackNameData?.track?.name,
+                            actionName: actionIdData?.action?.title,
+                          }
+                        );
+                        Segment.trackWithProperties(
+                          'deep linking - taken through onboarding to action',
+                          {
+                            trackName: trackNameData?.track?.name,
+                            actionName: actionIdData?.action?.title,
+                          }
+                        );
+                      } else {
+                        analytics.track('deep linking - taken to action', {
+                          trackName: trackNameData?.track?.name,
+                          actionName: actionIdData?.action?.title,
+                        });
+                        Segment.trackWithProperties(
+                          'deep linking - taken to action',
+                          {
+                            trackName: trackNameData?.track?.name,
+                            actionName: actionIdData?.action?.title,
+                          }
+                        );
+                      }
+                      navigation.navigate('ActionScreen', {
+                        trackTitle: trackNameData?.track?.name,
+                        id: actionIdData?.action?.id,
+                        trackId: ParamsList?.trackId,
+                        dataTags: trackNameData?.track?.dataTags,
+                        deepLinkData: item,
+                      });
+                      SetBranchDeepLink(true);
+                    } else if (trackIdExist?.trackId) {
+                      analytics.track('deep linking - taken to path detail', {
+                        trackName: trackNameData?.track?.name,
+                      });
+                      Segment.trackWithProperties(
+                        'deep linking - taken to path detail',
+                        {
+                          trackName: trackNameData?.track?.name,
+                        }
+                      );
+                      navigation.navigate('ProgramsDetail', {
+                        ownerId: item?.ownerId,
+                        trackId: item?.id,
+                        trackItem: item,
+                      });
+                      SetBranchDeepLink(true);
+                    } else if (!trackIdExist) {
+                      analytics.track('deep linking - taken to path preview', {
+                        trackName: singleTrackdata?.track?.name,
+                      });
+                      Segment.trackWithProperties(
+                        'deep linking - taken to path preview',
+                        {
+                          trackName: singleTrackdata?.track?.name,
+                        }
+                      );
+                      navigation.replace('PathOnboarding');
+                    }
+                  }
+                }
+              } else if (ParamsList?.trackId) {
+                if (trackNameData?.track !== null) {
+                  if (trackIdExist?.trackId) {
+                    analytics.track('deep linking - taken to path detail', {
+                      trackName: trackNameData?.track?.name,
+                    });
+                    Segment.trackWithProperties(
+                      'deep linking - taken to path detail',
+                      {
+                        trackName: trackNameData?.track?.name,
+                      }
+                    );
+                    navigation.navigate('ProgramsDetail', {
+                      ownerId: item?.ownerId,
+                      trackId: item?.id,
+                      trackItem: item,
+                    });
+                    SetBranchDeepLink(true);
+                  } else if (!trackIdExist) {
+                    analytics.track('deep linking - taken to path preview', {
+                      trackName: singleTrackdata?.track?.name,
+                    });
+                    Segment.trackWithProperties(
+                      'deep linking - taken to path preview',
+                      {
+                        trackName: singleTrackdata?.track?.name,
+                      }
+                    );
+                    navigation.replace('PathOnboarding');
+                  }
+                }
+              }
+            }, 1500);
+          }
+        } else if (
+          ParamsList?.trackId &&
+          data?.user?.userTracks?.nodes?.length === 0 &&
+          programTrackList?.length === 0
+        ) {
+          analytics.track('deep linking - taken to path preview', {
+            trackName: singleTrackdata?.track?.name,
+          });
+          Segment.trackWithProperties('deep linking - taken to path preview', {
+            trackName: singleTrackdata?.track?.name,
+          });
+          navigation.replace('PathOnboarding');
+        }
+      })();
+    }
+  }, [data, userTracksData, trackNameData, programTrackEntered]);
+
 
   useEffect(() => {
     if (languageData && !languageLoading) {
@@ -295,48 +552,6 @@ const PathDiscoverScreen = ({ navigation, route }) => {
   const [userMemberShipQuery] = useLazyQuery(GET_USER_MEMBERSHIP, {
     fetchPolicy: 'network-only',
   });
-
-  useEffect(() => {
-    if (loading) {
-      setLoadingTrack(true);
-    }
-    if (data && data?.userTracks && !loading && objectTypeData) {
-      let completeData: any = [];
-      const trackIds = [
-        ...new Set(data?.userTracks?.nodes?.map((item) => item?.track?.id)),
-      ];
-      for (let i = 0; i < trackIds?.length; i++) {
-        const idExist = data?.tracks?.nodes.find(
-          (item) => trackIds[i] === item?.id
-        );
-        if (idExist) {
-          let existData = data?.tracks?.nodes.find(
-            (item) => trackIds[i] === item?.id
-          );
-          let dueDate = false;
-          let careData = MatureTreeRecuringCA(
-            objectTypeData?.objectTypes?.nodes,
-            data
-          );
-          const { matureActionsArray } = careData;
-          matureActionsArray?.map((item) => {
-            if (
-              !dueDate &&
-              ['Now', 'Today'].includes(getRecurringDay(item, data))
-            ) {
-              dueDate = true;
-            }
-          });
-          completeData.push({ ...existData, careActionDueDate: dueDate });
-        }
-      }
-      setProgramTrackList(completeData);
-      if(completeData?.length <= 0 ){
-        navigation.navigate('PathOnboarding')
-      }
-      setLoadingTrack(false);
-    }
-  }, [data, loading, objectTypeData]);
 
   return (
     <View style={styles.main}>
