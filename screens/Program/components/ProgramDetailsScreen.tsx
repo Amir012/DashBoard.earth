@@ -20,6 +20,7 @@ import {
   ADD_USER_TO_PROGRAM,
   ADD_GROUP_MEMBERSHIP,
   GET_USER_PROGRAM_TRACKS,
+  GET_PROGRAM_DISCOVERY_TRACKS,
 } from 'modules/Program';
 import { mdStyles, styles } from './styles';
 
@@ -94,6 +95,7 @@ const ProgramDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
     } else {
       createUserMembershipFortrack({
         variables: { trackId: Data?.id, userId: UserID },
+        refetchQueries: [GET_PROGRAM_DISCOVERY_TRACKS],
       })
         .then((response) => {
           if (groupId) {

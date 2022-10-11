@@ -70,7 +70,7 @@ interface TabProps {
   children: (selectedTab: string) => React.ReactNode;
 }
 
-const PathTabBar: React.FC<TabProps> = ({navigation, children, route }) => {
+const PathTabBar: React.FC<TabProps> = ({navigation, children, route, programTrack }) => {
   const [selectedTab, setSelectedTab] = useState(TABS.MYPATHS);
   const language = useRecoilValue(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
@@ -101,6 +101,11 @@ const PathTabBar: React.FC<TabProps> = ({navigation, children, route }) => {
     isDataFromPreviousScreen(false);
   }, []);
 
+  useEffect(()=>{
+    if(programTrack?.length <= 0){
+      setSelectedTab('morePaths');
+    }
+  },[programTrack])
 
   const handleMorePathPress = () => {
     setSelectedTab(TABS.MOREPATHS);

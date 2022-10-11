@@ -40,7 +40,6 @@ import {
   GET_USER_MEMBERSHIP,
   IS_CURRENT_USER_MEMBER_OF_ANY_GROUP,
 } from 'modules/Program';
-import { analytics } from 'services/analytics';
 import { MatureTreeRecuringCA } from 'screens/ProgramsDetailView/components/subComponents/RecurringCareAction';
 
 const PathDiscoverScreen = ({ navigation, route }) => {
@@ -52,8 +51,7 @@ const PathDiscoverScreen = ({ navigation, route }) => {
   const setLocation = useSetRecoilState(UserSavedLocation);
   const setLocationForBounds = useSetRecoilState(UserSavedBounds);
   const setUserID = useSetRecoilState(LoggedInUserId);
-  const { Segment } = useSegment();
-  const [programTrackList, setProgramTrackList] = useState([]);
+  const [programTrackList, setProgramTrackList] = useState(null);
   const [loadingTrack, setLoadingTrack] = useState(true);
   const client = useApolloClient();
   const resetList = useResetRecoilState(LoggedInUserId);
@@ -334,9 +332,6 @@ const PathDiscoverScreen = ({ navigation, route }) => {
       }
       setProgramTrackList(completeData);
       setLoadingTrack(false);
-      if (completeData?.length <= 0) {
-        navigation.replace('PathOnboarding', { Previous_Screen: 'LAWin' });
-      }
     }
   }, [data, loading, objectTypeData]);
 
@@ -344,6 +339,7 @@ const PathDiscoverScreen = ({ navigation, route }) => {
     <View style={styles.main}>
       <View style={styles.background} />
       <PathTabBar 
+        programTrack={programTrackList}
         navigation={navigation} 
         route={route}>
         {(selectedTab: string) => {

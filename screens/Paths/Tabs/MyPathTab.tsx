@@ -144,7 +144,7 @@ const MyPathTab = ({ navigation, PathData, loading }) => {
                           <AttentionBell />
                         </View>
                         <Button
-                          onPress={() => navigation.navigate('PathOnboarding')}
+                          onPress={() => handleTakeAction(item)}
                           style={styles.myPathButton}
                           label={item?.CTA}
                         />

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -6,19 +6,331 @@ import {
   ScrollView,
   FlatList,
   Image,
+  TouchableOpacity,
 } from 'react-native';
 import { styles } from './Tabs/styles';
 import Union from 'assets/svg/Union.svg';
 import { DummyData } from 'utils/DummyData';
 import Button from 'components/Button';
+import { default as ProgressImage } from 'react-native-image-progress';
 import PathFooter from './Components/PathFooter';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { GET_LANGUAGE_VARIABLES, GET_OBJECT_TYPES, GET_TRACK_TYPES, USER_LOCATION_TYPE } from 'modules/Actions';
+import { useLazyQuery, useQuery } from '@apollo/client';
+import { GET_GROUPS, GET_PROGRAM_TRACKS, GET_SINGLE_ACTION_NAME, GET_SINGLE_TRACK_NAME, GET_USER_LOCATION, IS_CURRENT_USER_MEMBER_OF_ANY_GROUP } from 'modules/Program';
+import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
+import { BranchParamsList, hasBranchDeepLink, LanguageData, LocaleLedaerData, LocationTypeData, LoggedInUserId, ObjectTypeData, TrackTypeData, UserSavedBounds, UserSavedLocation } from 'services/state';
+import { useSegment } from 'hooks/useSegment';
+import { analytics } from 'services/analytics';
+import { ActivityIndicator } from 'react-native-paper';
+import Colors from 'constants/Colors';
+import { LanguageTranslation } from 'utils/LanguageData';
 
-const PathOnboarding = () => {
+const PathOnboarding = ({navigation, route}) => {
   const handleFooter = () => {
     console.log('handle Footer');
   };
+
+  const language = useRecoilValue(LanguageData);
+  const localeLeader = useRecoilState(LocaleLedaerData);
+  const SetBranchDeepLink = useSetRecoilState(hasBranchDeepLink);
+  const setLanguageData = useSetRecoilState(LanguageData);
+  const setTrackTypeData = useSetRecoilState(TrackTypeData);
+  const setLocationTypeData = useSetRecoilState(LocationTypeData);
+  const setObjectTypeData = useSetRecoilState(ObjectTypeData);
+  const setLocaleLeader = useSetRecoilState(LocaleLedaerData);
+  const setLocation = useSetRecoilState(UserSavedLocation);
+  const setLocationForBounds = useSetRecoilState(UserSavedBounds);
+  const setUserID = useSetRecoilState(LoggedInUserId);
+  const ParamsList = useRecoilValue(BranchParamsList);
+  const hasBranchDeepLinkValue = useRecoilValue(hasBranchDeepLink);
+  const [selectionModal, setSelectionModal] = useState(false);
+
+  const { Segment } = useSegment();
+  const [programsList, setProgramsList] = useState([]);
+  const [loadingTrack, setLoadingTrack] = useState(true);
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
+
+  const handleNavigation = (item) => {
+    analytics.track('navigation - programs preview', {
+      $track_name: item?.localeStrings?.name,
+    });
+    Segment.trackWithProperties('navigation - programs preview', {
+      $track_name: item?.localeStrings?.name,
+    });
+    Segment.identify(loggedInUserId);
+    Segment.identifyWithTraits(loggedInUserId, {
+      $track_name: item?.localeStrings?.name,
+    });
+    navigation.navigate('ProgramDetailScreen', { param: item, GroupsData });
+  };
+
+  const [getProgramtracks, { data, loading }] = useLazyQuery(
+    GET_PROGRAM_TRACKS,
+    {
+      fetchPolicy: 'no-cache',
+    }
+  );
+  
+
+  const [getGroups, { data: GroupsData }] = useLazyQuery(GET_GROUPS, {
+    fetchPolicy: 'no-cache',
+  });
+
+  const { data: locationData, loading: locationLoading } = useQuery(
+    GET_USER_LOCATION,
+    {
+      variables: { userId: loggedInUserId },
+      fetchPolicy: 'no-cache',
+    }
+  );
+
+  const {
+    data: currentuserlocalLeaderData,
+    loading: currentuserlocalLeaderLoading,
+    error: currentuserlocalLeaderError,
+  } = useQuery(IS_CURRENT_USER_MEMBER_OF_ANY_GROUP, {
+    variables: { userId: loggedInUserId },
+    fetchPolicy: 'network-only',
+  });
+
+  const [getTrackName, { data: singleTrackdata }] = useLazyQuery(
+    GET_SINGLE_TRACK_NAME,
+    {
+      fetchPolicy: 'no-cache',
+    }
+  );
+
+  const [getActionName, { data: singleActiondata }] = useLazyQuery(
+    GET_SINGLE_ACTION_NAME,
+    {
+      fetchPolicy: 'no-cache',
+    }
+  );
+
+  const [userLanguage, { data: languageData, loading: languageLoading }] =
+    useLazyQuery(GET_LANGUAGE_VARIABLES, {
+      fetchPolicy: 'network-only',
+    });
+
+  const { data: trackTypeData, loading: trackTypeLoading } = useQuery(
+    GET_TRACK_TYPES,
+    {
+      fetchPolicy: 'network-only',
+    }
+  );
+
+  const { data: objectTypeData, loading: objectTypeLoading } = useQuery(
+    GET_OBJECT_TYPES,
+    {
+      fetchPolicy: 'network-only',
+    }
+  );
+
+  const { data: locationTypeData, loading: locationTypeLoading } = useQuery(
+    USER_LOCATION_TYPE,
+    {
+      fetchPolicy: 'network-only',
+    }
+  );
+
+  useEffect(() => {
+    setUserID(loggedInUserId);
+    (async () => {
+      const selectedLanguage = await AsyncStorage.getItem('Language');
+      if (selectedLanguage) {
+        userLanguage({
+          variables: { langCode: selectedLanguage },
+        });
+      }
+    })();
+  }, []);
+
+  React.useEffect(() => {
+    if (!currentuserlocalLeaderLoading && currentuserlocalLeaderData) {
+      if (currentuserlocalLeaderData?.groupMemberships?.nodes?.length > 0) {
+        setLocaleLeader(currentuserlocalLeaderData?.groupMemberships?.nodes);
+      }
+    }
+  }, [
+    currentuserlocalLeaderData,
+    currentuserlocalLeaderLoading,
+    currentuserlocalLeaderError,
+  ]);
+
+  useEffect(() => {
+    if (languageData && !languageLoading) {
+      setLanguageData(languageData);
+    }
+  }, [languageData, languageLoading]);
+
+  useEffect(() => {
+    if (trackTypeData && !trackTypeLoading) {
+      var careData = trackTypeData?.trackTypes?.nodes?.find(
+        (item) => item?.ref === 'CARE'
+      );
+      setTrackTypeData(careData);
+    }
+  }, [trackTypeData, trackTypeLoading]);
+
+  useEffect(() => {
+    if (objectTypeData && !objectTypeLoading) {
+      var objectData = objectTypeData?.objectTypes?.nodes;
+      setObjectTypeData(objectData);
+    }
+  }, [objectTypeData, objectTypeLoading]);
+
+  React.useEffect(() => {
+    if (locationTypeData && !locationTypeLoading) {
+      setLocationTypeData(locationTypeData?.userLocationTypes?.nodes);
+    }
+  }, [locationTypeData, locationTypeLoading]);
+
+  useEffect(() => {
+    if (!locationLoading && locationData) {
+      const location = {
+        type: 'Point',
+        coordinates: [
+          locationData?.userSettings?.nodes[0]?.location?.geojson
+            ?.coordinates[0],
+          locationData?.userSettings?.nodes[0]?.location?.geojson
+            ?.coordinates[1],
+        ],
+      };
+      setLocation(location);
+      if (locationData?.userSettings?.nodes[0]?.bounds) {
+        setLocationForBounds(locationData?.userSettings?.nodes[0]?.bounds);
+      }
+      getProgramtracks({
+        variables: {
+          userId: loggedInUserId,
+          location: {
+            type: 'Point',
+            coordinates: locationData?.userSettings?.nodes[0]?.location?.geojson
+              ?.coordinates || [0, 0],
+          },
+        },
+      });
+      getGroups({
+        variables: {
+          location: {
+            type: 'Point',
+            coordinates: locationData?.userSettings?.nodes[0]?.location?.geojson
+              ?.coordinates || [0, 0],
+          },
+        },
+      });
+    }
+  }, [locationData, locationLoading]);
+
+  useEffect(() => {
+    let array: any = [];
+    let exist = false;
+    if (!loading && data) {
+      data?.tracks?.nodes?.filter((item) => array.push(item));
+      data?.boundsTrack?.nodes?.filter((item) => {
+        if (item?.bounds === null) {
+          array.push(item);
+        }
+      });
+      const unique = [
+        ...new Set(
+          localeLeader[0]?.map(
+            (item) =>
+              item?.entity?.tracksByTrackGroupGroupIdAndTrackId?.nodes[0]?.id
+          )
+        ),
+      ];
+      unique?.map((child) => {
+        array?.map((value) => {
+          if (value?.id === child) {
+            exist = true;
+          }
+        });
+        if (!exist) {
+          data?.TrackWithoutFilter?.nodes?.map((item) => {
+            if (item?.id === child) {
+              array.push(item);
+            }
+          });
+        }
+      });
+      array.sort(function (a, b) {
+        return a?.feedOrder - b?.feedOrder;
+      });
+      setProgramsList([...array]);
+      setLoadingTrack(false);
+    }
+  }, [data, loading]);
+
+  useEffect(() => {
+    if (hasBranchDeepLinkValue === false) {
+      (async () => {
+        let trackIdIS = ParamsList?.trackId;
+        if (trackIdIS) {
+          await getTrackName({ variables: { trackId: trackIdIS } });
+          await getActionName({
+            variables: { actionId: ParamsList?.actionId },
+          });
+        }
+      })();
+    }
+  }, [ParamsList]);
+
+  useEffect(() => {
+    if (hasBranchDeepLinkValue === false) {
+      analytics.identify(loggedInUserId);
+      if (ParamsList?.trackId) {
+        if (programsList?.length > 0) {
+          const ProgramData = programsList?.find(
+            (item) => item?.id == ParamsList?.trackId
+          );
+          if (ProgramData) {
+            navigation.navigate('ProgramDetailScreen', {
+              param: ProgramData,
+              GroupsData,
+              deepLink: true,
+            });
+          } else {
+            if (route?.params?.key) {
+              analytics.track(
+                'deep linking - taken through onboarding to unavailable path message',
+                {
+                  trackName: singleTrackdata?.track?.name,
+                  actionName: singleActiondata?.action?.title,
+                }
+              );
+              Segment.trackWithProperties(
+                'deep linking - taken through onboarding to unavailable path message',
+                {
+                  trackName: singleTrackdata?.track?.name,
+                  actionName: singleActiondata?.action?.title,
+                }
+              );
+            } else {
+              analytics.track('deep linking - unavailable path message', {
+                trackName: singleTrackdata?.track?.name,
+                actionName: singleActiondata?.action?.title,
+              });
+              Segment.trackWithProperties(
+                'deep linking - unavailable path message',
+                {
+                  trackName: singleTrackdata?.track?.name,
+                  actionName: singleActiondata?.action?.title,
+                }
+              );
+            }
+            SetBranchDeepLink(true);
+            setSelectionModal(true);
+          }
+        }
+      }
+    }
+  }, [programsList]);
+
   return (
     <SafeAreaView style={styles.morePathMain}>
+      {loadingTrack ? <ActivityIndicator color={Colors.boldGreenGround} />:
       <ScrollView
         style={styles.morePathScroll}
         bounces={false}
@@ -35,31 +347,37 @@ const PathOnboarding = () => {
           }
         </Text>
         <FlatList
-          data={DummyData}
+          data={programsList}
           contentContainerStyle={{ marginVertical: 8 }}
           bounces={false}
           keyExtractor={(item: { id: string }) => item.id}
           ListFooterComponent={<PathFooter onPress={handleFooter} />}
           showsVerticalScrollIndicator={false}
           renderItem={({ item }: any) => (
-            <View style={styles.morePathMainContainer}>
+            <TouchableOpacity onPress={()=>handleNavigation(item)} style={styles.morePathMainContainer}>
               <View style={styles.morePathSubContainer}>
-                <Image style={styles.morePathImage} source={item?.image} />
-                <Text style={styles.morePathTitle}>{item?.title} </Text>
+                <ProgressImage
+                  renderIndicator={() => <ActivityIndicator color={Colors.boldGreenGround} />}
+                  style={styles.morePathImage}
+                  source={{ uri: item?.photo?.url }}
+                  borderTopLeftRadius={15}
+                  borderTopRightRadius={15}
+                />
+                <Text style={styles.morePathTitle}>{item?.localeStrings?.name} </Text>
                 <Text style={styles.morePathDescription}>
-                  {item?.description}{' '}
+                  {item?.localeStrings?.description}{' '}
                 </Text>
               </View>
-              <Button style={styles.morePathBtn} label={item?.btn} />
+              <Button onPress={()=>handleNavigation(item)} style={styles.morePathBtn} label={LanguageTranslation('Learn_more', language)} />
               {item?.new ? (
                 <View style={styles.morePathNewView}>
-                  <Text style={styles.morePathNewtext}>{item?.new}</Text>
+                  <Text style={styles.morePathNewtext}>new</Text>
                 </View>
               ) : null}
-            </View>
+            </TouchableOpacity>
           )}
         />
-      </ScrollView>
+      </ScrollView>}
     </SafeAreaView>
   );
 };

@@ -80,7 +80,7 @@ const MorePathTab = ({programList, loading, navigation, GroupsData}) => {
                 <Button onPress={()=>handleNavigation(item)} style={styles.morePathBtn} label={LanguageTranslation('Learn_more', language)} />
                 {item?.new ? (
                   <View style={styles.morePathNewView}>
-                    <Text style={styles.morePathNewtext}>{item?.new}</Text>
+                    <Text style={styles.morePathNewtext}>new</Text>
                   </View>
                 ) : null}
               </TouchableOpacity>
