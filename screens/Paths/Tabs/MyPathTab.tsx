@@ -18,12 +18,14 @@ import { analytics } from 'services/analytics';
 import { useSegment } from 'hooks/useSegment';
 
 import { default as ProgressImage } from 'react-native-image-progress';
-import { LoggedInUserId, OwnerID, TrackId } from 'services/state';
+import { LanguageData, LoggedInUserId, OwnerID, TrackId } from 'services/state';
 import { useRecoilValue, useSetRecoilState } from 'recoil';
+import { LanguageTranslation } from 'utils/LanguageData';
 
 const MyPathTab = ({ navigation, PathData, loading }) => {
   const [data, setData] = useState();
   const { Segment } = useSegment();
+  const language = useRecoilValue(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const setOwnerId = useSetRecoilState(OwnerID);
   const setTrackId = useSetRecoilState(TrackId);
@@ -78,88 +80,33 @@ const MyPathTab = ({ navigation, PathData, loading }) => {
         >
           <FlatList
             data={data}
-            contentContainerStyle={{ marginBottom: 16 }}
+            contentContainerStyle={{ marginVertical: 8 }}
             bounces={false}
             keyExtractor={(item: { id: string }) => item.id}
+            // ListFooterComponent={<PathFooter onPress={handleFooter} />}
             showsVerticalScrollIndicator={false}
-            ListFooterComponent={<PathFooter onPress={handleFooter} />}
-            renderItem={({ item, index }: any) => (
-              <>
-                {item?.complete ? (
-                  <TouchableOpacity style={styles.myPathContainerOne}>
-                    <View
-                      style={{
-                        backgroundColor: Colors.warmNeutralGround,
-                        borderRadius: 10,
-                      }}
-                    >
-                      <Text style={styles.myPathHideTitle} numberOfLines={1}>
-                        {item?.localeStrings?.name}
-                      </Text>
-                      <Text style={styles.myPathHideDes} numberOfLines={1}>
-                        {item?.owner?.displayName}
-                      </Text>
-                    </View>
-                    <View style={styles.myPathHideRowView}>
-                      <Text style={styles.myPathCompletedText}>
-                        {'Completed'}
-                      </Text>
-                      <TouchableOpacity
-                        onPress={() => handleShow(index, item)}
-                        style={styles.myPathHideButtonOne}
-                      >
-                        <Text style={styles.myPathHideBtnText}>{'Show'}</Text>
-                        <HideIcon />
-                      </TouchableOpacity>
-                    </View>
-                  </TouchableOpacity>
-                ) : (
-                  <TouchableOpacity
-                    onPress={() => handleTakeAction(item)}
-                    style={styles.myPathContainer}
-                  >
-                    <ProgressImage
-                      renderIndicator={() => (
-                        <ActivityIndicator color={Colors.boldGreenGround} />
-                      )}
-                      style={styles.myPathImg}
-                      borderTopLeftRadius={10}
-                      borderTopRightRadius={10}
-                      source={{ uri: item?.photo?.url }}
-                    />
-                    <Text style={styles.myPathTitle} numberOfLines={1}>
-                      {item?.localeStrings?.name}
-                    </Text>
-                    <View style={{ marginHorizontal: 13 }}>
-                      {/* <ProgressBar
-                      progress={0.5}
-                      color={Colors.yellow}
-                      style={styles.myPathProgress}
-                    /> */}
-                      <View style={styles.myPathSubContainer}>
-                        <View style={styles.myPathRowView}>
-                          <Text style={styles.myPathNextText} numberOfLines={1}>
-                            {item?.next}
-                          </Text>
-                          <AttentionBell />
-                        </View>
-                        <Button
-                          onPress={() => handleTakeAction(item)}
-                          style={styles.myPathButton}
-                          label={item?.CTA}
-                        />
-                      </View>
-                    </View>
-                    <TouchableOpacity
-                      onPress={() => handleShow(index, item)}
-                      style={styles.myPathHideButton}
-                    >
-                      <Text style={styles.myPathHideBtnText}>{'Hide'}</Text>
-                      <HideIcon />
-                    </TouchableOpacity>
-                  </TouchableOpacity>
-                )}
-              </>
+            renderItem={({ item }: any) => (
+              <TouchableOpacity onPress={()=>handleTakeAction(item)} style={styles.morePathMainContainer}>
+                <View style={styles.morePathSubContainer}>
+                  <ProgressImage
+                    renderIndicator={() => <ActivityIndicator color={Colors.boldGreenGround} />}
+                    style={styles.morePathImage}
+                    source={{ uri: item?.photo?.url }}
+                    borderTopLeftRadius={15}
+                    borderTopRightRadius={15}
+                  />
+                  <Text style={styles.morePathTitle}>{item?.localeStrings?.name} </Text>
+                  <Text style={styles.morePathDescription} numberOfLines={2}>
+                    {item?.localeStrings?.description}{' '}
+                  </Text>
+                </View>
+                <Button onPress={()=>handleTakeAction(item)} style={styles.morePathBtn} label={LanguageTranslation('Learn_more', language)} />
+                {item?.new ? (
+                  <View style={styles.morePathNewView}>
+                    <Text style={styles.morePathNewtext}>new</Text>
+                  </View>
+                ) : null}
+              </TouchableOpacity>
             )}
           />
         </ScrollView>
@@ -168,3 +115,96 @@ const MyPathTab = ({ navigation, PathData, loading }) => {
   );
 };
 export default MyPathTab;
+
+
+
+
+
+
+//
+{/* <FlatList
+data={data}
+contentContainerStyle={{ marginBottom: 16 }}
+bounces={false}
+keyExtractor={(item: { id: string }) => item.id}
+showsVerticalScrollIndicator={false}
+ListFooterComponent={<PathFooter onPress={handleFooter} />}
+renderItem={({ item, index }: any) => (
+  <>
+    {item?.complete ? (
+      <TouchableOpacity style={styles.myPathContainerOne}>
+        <View
+          style={{
+            backgroundColor: Colors.warmNeutralGround,
+            borderRadius: 10,
+          }}
+        >
+          <Text style={styles.myPathHideTitle} numberOfLines={1}>
+            {item?.localeStrings?.name}
+          </Text>
+          <Text style={styles.myPathHideDes} numberOfLines={1}>
+            {item?.owner?.displayName}
+          </Text>
+        </View>
+        <View style={styles.myPathHideRowView}>
+          <Text style={styles.myPathCompletedText}>
+            {'Completed'}
+          </Text>
+          <TouchableOpacity
+            onPress={() => handleShow(index, item)}
+            style={styles.myPathHideButtonOne}
+          >
+            <Text style={styles.myPathHideBtnText}>{'Show'}</Text>
+            <HideIcon />
+          </TouchableOpacity>
+        </View>
+      </TouchableOpacity>
+    ) : (
+      <TouchableOpacity
+        onPress={() => handleTakeAction(item)}
+        style={styles.myPathContainer}
+      >
+        <ProgressImage
+          renderIndicator={() => (
+            <ActivityIndicator color={Colors.boldGreenGround} />
+          )}
+          style={styles.myPathImg}
+          borderTopLeftRadius={10}
+          borderTopRightRadius={10}
+          source={{ uri: item?.photo?.url }}
+        />
+        <Text style={styles.myPathTitle} numberOfLines={1}>
+          {item?.localeStrings?.name}
+        </Text>
+        <View style={{ marginHorizontal: 13 }}>
+           <ProgressBar
+          progress={0.5}
+          color={Colors.yellow}
+          style={styles.myPathProgress}
+        /> 
+          <View style={styles.myPathSubContainer}>
+            <View style={styles.myPathRowView}>
+              <Text style={styles.myPathNextText} numberOfLines={1}>
+                {item?.next}
+              </Text>
+              <AttentionBell />
+            </View>
+            <Button
+              onPress={() => handleTakeAction(item)}
+              style={styles.myPathButton}
+              label={item?.CTA}
+            />
+          </View>
+        </View>
+        <TouchableOpacity
+          onPress={() => handleShow(index, item)}
+          style={styles.myPathHideButton}
+        >
+          <Text style={styles.myPathHideBtnText}>{'Hide'}</Text>
+          <HideIcon />
+        </TouchableOpacity>
+      </TouchableOpacity>
+    )}
+  </>
+)}
+/> */}

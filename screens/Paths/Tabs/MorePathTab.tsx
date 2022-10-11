@@ -60,7 +60,7 @@ const MorePathTab = ({programList, loading, navigation, GroupsData}) => {
             contentContainerStyle={{ marginVertical: 8 }}
             bounces={false}
             keyExtractor={(item: { id: string }) => item.id}
-            ListFooterComponent={<PathFooter onPress={handleFooter} />}
+            // ListFooterComponent={<PathFooter onPress={handleFooter} />}
             showsVerticalScrollIndicator={false}
             renderItem={({ item }: any) => (
               <TouchableOpacity onPress={()=>handleNavigation(item)} style={styles.morePathMainContainer}>
