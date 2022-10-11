@@ -5,55 +5,88 @@ import {
   SafeAreaView,
   ScrollView,
   FlatList,
-  Image,
+  TouchableOpacity,
 } from 'react-native';
 import { styles } from './styles';
 import Union from 'assets/svg/Union.svg';
-import { DummyData } from 'utils/DummyData';
 import Button from 'components/Button';
 import PathFooter from '../Components/PathFooter';
+import { LanguageTranslation } from 'utils/LanguageData';
+import { LanguageData, LoggedInUserId } from 'services/state';
+import { useRecoilValue } from 'recoil';
+import { ActivityIndicator } from 'react-native-paper';
+import { default as ProgressImage } from 'react-native-image-progress';
+import Colors from 'constants/Colors';
+import { useSegment } from 'hooks/useSegment';
+import { analytics } from 'services/analytics';
 
-const MorePathTab = () => {
+const MorePathTab = ({programList, loading, navigation, GroupsData}) => {
+  const language = useRecoilValue(LanguageData);
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
+  const { Segment } = useSegment();
+
+  const handleNavigation = (item) => {
+    analytics.track('navigation - programs preview', {
+      $track_name: item?.localeStrings?.name,
+    });
+    Segment.trackWithProperties('navigation - programs preview', {
+      $track_name: item?.localeStrings?.name,
+    });
+    Segment.identify(loggedInUserId);
+    Segment.identifyWithTraits(loggedInUserId, {
+      $track_name: item?.localeStrings?.name,
+    });
+    navigation.navigate('ProgramDetailScreen', { param: item, GroupsData });
+  };
+
   const handleFooter = () => {
     console.log('handle Footer');
   };
+  
   return (
     <SafeAreaView style={styles.morePathMain}>
-      <ScrollView
-        style={styles.morePathScroll}
-        bounces={false}
-        showsVerticalScrollIndicator={false}
-      >
-        <View style={styles.morePathRowView}>
-          <Text style={styles.morePathHeadingText}>{'WHAT’S A PATH?'}</Text>
-          <Union />
-        </View>
-        <FlatList
-          data={DummyData}
-          contentContainerStyle={{ marginVertical: 8 }}
+      {loading ? <ActivityIndicator style={{justifyContent:'center', flex:1}} color={Colors.boldGreenGround} /> :
+        <ScrollView
+          style={styles.morePathScroll}
           bounces={false}
-          keyExtractor={(item: { id: string }) => item.id}
-          ListFooterComponent={<PathFooter onPress={handleFooter} />}
           showsVerticalScrollIndicator={false}
-          renderItem={({ item }: any) => (
-            <View style={styles.morePathMainContainer}>
-              <View style={styles.morePathSubContainer}>
-                <Image style={styles.morePathImage} source={item?.image} />
-                <Text style={styles.morePathTitle}>{item?.title} </Text>
-                <Text style={styles.morePathDescription}>
-                  {item?.description}{' '}
-                </Text>
-              </View>
-              <Button style={styles.morePathBtn} label={item?.btn} />
-              {item?.new ? (
-                <View style={styles.morePathNewView}>
-                  <Text style={styles.morePathNewtext}>{item?.new}</Text>
+        >
+          <View style={styles.morePathRowView}>
+            <Text style={styles.morePathHeadingText}>{'WHAT’S A PATH?'}</Text>
+            <Union />
+          </View>
+          <FlatList
+            data={programList}
+            contentContainerStyle={{ marginVertical: 8 }}
+            bounces={false}
+            keyExtractor={(item: { id: string }) => item.id}
+            ListFooterComponent={<PathFooter onPress={handleFooter} />}
+            showsVerticalScrollIndicator={false}
+            renderItem={({ item }: any) => (
+              <TouchableOpacity onPress={()=>handleNavigation(item)} style={styles.morePathMainContainer}>
+                <View style={styles.morePathSubContainer}>
+                  <ProgressImage
+                    renderIndicator={() => <ActivityIndicator color={Colors.boldGreenGround} />}
+                    style={styles.morePathImage}
+                    source={{ uri: item?.photo?.url }}
+                    borderTopLeftRadius={15}
+                    borderTopRightRadius={15}
+                  />
+                  <Text style={styles.morePathTitle}>{item?.localeStrings?.name} </Text>
+                  <Text style={styles.morePathDescription} numberOfLines={2}>
+                    {item?.localeStrings?.description}{' '}
+                  </Text>
                 </View>
-              ) : null}
-            </View>
-          )}
-        />
-      </ScrollView>
+                <Button onPress={()=>handleNavigation(item)} style={styles.morePathBtn} label={LanguageTranslation('Learn_more', language)} />
+                {item?.new ? (
+                  <View style={styles.morePathNewView}>
+                    <Text style={styles.morePathNewtext}>{item?.new}</Text>
+                  </View>
+                ) : null}
+              </TouchableOpacity>
+            )}
+          />
+        </ScrollView>}
     </SafeAreaView>
   );
 };

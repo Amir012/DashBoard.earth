@@ -53,7 +53,7 @@ const MyPathTab = ({ navigation, PathData, loading }) => {
       Segment.trackWithProperties('program detail page - open', {
         $track_name: item?.localeStrings?.name,
       });
-      Segment.identify(LoggedInUserId);
+      Segment.identify(loggedInUserId);
       Segment.identifyWithTraits(loggedInUserId, {
         $track_name: item?.localeStrings?.name,
       });

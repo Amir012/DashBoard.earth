@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { View, TouchableOpacity, Text } from 'react-native';
-import { useRecoilState } from 'recoil';
-import { LanguageData } from '../../../services/state';
+import { useRecoilState, useRecoilValue } from 'recoil';
+import { deepLinkModal, LanguageData, LoggedInUserId } from '../../../services/state';
 import { styles } from './styles';
 import { TABS } from '../PathConstants';
 import Colors from 'constants/Colors';
+import { analytics } from 'services/analytics';
+import { useSegment } from 'hooks/useSegment';
 import NewDot from 'assets/svg/newDot.svg';
 
 interface TabItemProps {
@@ -68,9 +70,37 @@ interface TabProps {
   children: (selectedTab: string) => React.ReactNode;
 }
 
-const PathTabBar: React.FC<TabProps> = ({ children, userData }) => {
+const PathTabBar: React.FC<TabProps> = ({navigation, children, route }) => {
   const [selectedTab, setSelectedTab] = useState(TABS.MYPATHS);
-  const language = useRecoilState(LanguageData);
+  const language = useRecoilValue(LanguageData);
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
+  const deeplinkModalValue = useRecoilValue(deepLinkModal);
+  const [loadingNextScreen, isDataFromPreviousScreen] = useState(true);
+  const { Segment } = useSegment();
+
+  useEffect(() => {
+    if (route?.params?.child?.trackId && deeplinkModalValue === false) {
+      analytics.identify(loggedInUserId);
+      analytics.track('program detail page - open', {
+        $track_name: route?.params?.child?.trackName,
+      });
+      Segment.trackWithProperties('program detail page - open', {
+        $track_name: route?.params?.child?.trackName,
+      });
+      Segment.identify(loggedInUserId);
+      Segment.identifyWithTraits(loggedInUserId, {
+        $track_name: route?.params?.child?.trackName,
+      });
+      navigation.navigate('ProgramsDetail', {
+        ownerId: route?.params?.child?.ownerId,
+        trackId: route?.params?.child?.trackId,
+        trackItem: route?.params?.child?.trackItem,
+        previousScreen: 'ProgramCongrats',
+      });
+    }
+    isDataFromPreviousScreen(false);
+  }, []);
+
 
   const handleMorePathPress = () => {
     setSelectedTab(TABS.MOREPATHS);
