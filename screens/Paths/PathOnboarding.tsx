@@ -72,7 +72,6 @@ const PathOnboarding = ({navigation, route}) => {
     }
   );
   
-
   const [getGroups, { data: GroupsData }] = useLazyQuery(GET_GROUPS, {
     fetchPolicy: 'no-cache',
   });
