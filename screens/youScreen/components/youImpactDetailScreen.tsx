@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from 'react';
 import {
   Text,
   View,
@@ -7,21 +7,24 @@ import {
   TouchableOpacity,
   NativeSyntheticEvent,
   NativeScrollEvent,
-} from "react-native";
-import { mdStyles, styles } from "./styles";
-import Markdown from "react-native-markdown-renderer";
-import { LanguageTranslation } from "utils/LanguageData";
-import { useRecoilState } from "recoil";
-import { LanguageData } from "services/state";
-import { AntDesign } from "@expo/vector-icons";
-import Arrow_Vector from "assets/svg/arrow_vector.svg";
-import CustomYouButton from "./CustomYouButton";
-import Colors from "constants/Colors";
-import { countValue } from "screens/ProgramsDetailView/ProgramRefectorFunction";
-import TitleText from "components/TitleText";
-import Typography from "constants/Typography";
-import ArrowRight from "assets/svg/arrow-right-new.svg";
-import VersionThreeCard from "./versionThreeCard";
+} from 'react-native';
+import { mdStyles, styles } from './styles';
+import Markdown from 'react-native-markdown-renderer';
+import { LanguageTranslation } from 'utils/LanguageData';
+import { useRecoilState } from 'recoil';
+import { LanguageData } from 'services/state';
+import { AntDesign } from '@expo/vector-icons';
+import Arrow_Vector from 'assets/svg/arrow_vector.svg';
+import CustomYouButton from './CustomYouButton';
+import Colors from 'constants/Colors';
+import { countValue } from 'screens/ProgramsDetailView/ProgramRefectorFunction';
+import TitleText from 'components/TitleText';
+import Typography from 'constants/Typography';
+import ArrowRight from 'assets/svg/arrow-right-new.svg';
+import VersionThreeCard from './versionThreeCard';
+import { useSegment } from 'hooks/useSegment';
+import { analytics } from 'services/analytics';
+
 const YouImpactDetailScreen: React.FC<Props> = ({
   onPressSavedAction,
   onPressAction,
@@ -32,6 +35,7 @@ const YouImpactDetailScreen: React.FC<Props> = ({
   impactData,
 }) => {
   const language = useRecoilState(LanguageData);
+  const { Segment } = useSegment();
   const [impactDataList, setImpactDataList] = useState([]);
   const [flatlistIndex, setFlatlistIndex] = useState(0);
   const ref = React.useRef<FlatList>(null);
@@ -43,7 +47,7 @@ const YouImpactDetailScreen: React.FC<Props> = ({
     item?.actionImpacts?.nodes?.map(({ impact }) => {
       impact?.dataTags?.map((value) => {
         const tag = value.substr(value.length - 1);
-        if (tag === "1") {
+        if (tag === '1') {
           totalImpact = item?.countedUnitValue;
         }
       });
@@ -57,7 +61,7 @@ const YouImpactDetailScreen: React.FC<Props> = ({
       item?.impact?.dataTags?.map((value) => {
         const tag = value.substr(value.length - 1);
         const compareTag = value?.substr(11, 1);
-        if (tag === "2" && checkTag === compareTag) {
+        if (tag === '2' && checkTag === compareTag) {
           if (item?.impact?.impactUnitValue !== null) {
             totalImpact =
               totalImpact +
@@ -75,7 +79,7 @@ const YouImpactDetailScreen: React.FC<Props> = ({
       item?.impact?.dataTags?.map((value) => {
         const tag = value.substr(value.length - 1);
         const compareTag = value?.substr(11, 1);
-        if (tag === "3" && checkTag === compareTag) {
+        if (tag === '3' && checkTag === compareTag) {
           if (item?.impact?.impactUnitValue !== null) {
             totalImpact =
               totalImpact +
@@ -88,7 +92,7 @@ const YouImpactDetailScreen: React.FC<Props> = ({
   };
   const getImpactDiscription1_ = (lastStr, item) => {
     const checkTag = item?.tag?.substr(11, 1);
-    let discription = "";
+    let discription = '';
     item?.actionImpacts?.nodes?.map(({ impact }) => {
       impact?.dataTags?.map((value) => {
         const tag = value.substr(value.length - 1);
@@ -101,13 +105,13 @@ const YouImpactDetailScreen: React.FC<Props> = ({
     return discription;
   };
   const getImpactDiscription = (item, getDiscripion) => {
-    let discription = "";
+    let discription = '';
     item?.actionImpacts?.nodes?.map(({ impact }) => {
       impact?.dataTags?.map((value) => {
         const tag = value.substr(value.length - 4, value.length - 1);
-        if (tag === "text") {
+        if (tag === 'text') {
           discription =
-            getDiscripion === "discription"
+            getDiscripion === 'discription'
               ? impact?.description
               : impact?.richDescription;
         }
@@ -116,11 +120,11 @@ const YouImpactDetailScreen: React.FC<Props> = ({
     return discription;
   };
   const getImpactType = (item, getImpactType) => {
-    let impactType = "";
+    let impactType = '';
     item?.actionImpacts?.nodes?.map(({ impact }) => {
       impact?.dataTags?.map((value) => {
         const tag = value.substr(value.length - 4, value.length - 1);
-        if (tag === "text") {
+        if (tag === 'text') {
           impactType = impact?.impactType;
         }
       });
@@ -134,14 +138,22 @@ const YouImpactDetailScreen: React.FC<Props> = ({
       item?.impact?.dataTags?.map((value) => {
         const tag = value.substr(value.length - 1);
         const compareTag = value?.substr(11, 1);
-        if (tag === "1" && checkTag === compareTag) {
+        if (tag === '1' && checkTag === compareTag) {
           array.push(item);
         }
       });
     });
     return array;
   };
-  const setMoreInfofunc = (indexValue) => {
+  const setMoreInfofunc = (indexValue, item) => {
+    const type = getImpactType(item);
+    analytics.track('You impact more info tap', {
+      ImpactType: type,
+    });
+    Segment.trackWithProperties('You impact more info tap', {
+      ImpactType: type,
+    });
+
     if (impactData[indexValue].show === true) {
       impactData[indexValue].show = false;
     } else {
@@ -169,6 +181,8 @@ const YouImpactDetailScreen: React.FC<Props> = ({
     return ColorIs;
   };
   const moveTonextIndex = () => {
+    analytics.track('You impact card swipe');
+    Segment.track('You impact card swipe');
     if (flatlistIndex < impactDataList?.length - 1) {
       ref.current?.scrollToIndex({
         index: flatlistIndex + 1,
@@ -187,30 +201,35 @@ const YouImpactDetailScreen: React.FC<Props> = ({
     },
     []
   );
+  const handleSwipeAnalytics = () => {
+    analytics.track('You impact card swipe');
+    Segment.track('You impact card swipe');
+  };
   return (
     <View>
       {impactDataList?.length > 0 ? (
         <View style={styles.versionThreeGifView}>
           <Image
-            style={{ height: "100%", width: "100%", borderRadius: 15 }}
-            resizeMode="contain"
-            source={require("../../../assets/images/Gif.gif")}
+            style={{ height: '100%', width: '100%', borderRadius: 15 }}
+            resizeMode='contain'
+            source={require('../../../assets/images/Gif.gif')}
           />
         </View>
       ) : null}
       {impactDataList?.length > 0 ? (
         <>
           <Text style={styles.versionThreeTitle}>
-            {LanguageTranslation("YOUR_IMPACTS", language[0])}
+            {LanguageTranslation('YOUR_IMPACTS', language[0])}
           </Text>
           <Text style={styles.versionThreeDes}>
             {
-              "Become a hero to the evironment around you. When you take action in the app, data about your impact will update below."
+              'Become a hero to the evironment around you. When you take action in the app, data about your impact will update below.'
             }
           </Text>
-          <View style={{ flexDirection: "row" }}>
+          <View style={{ flexDirection: 'row' }}>
             <FlatList
               ref={ref}
+              onScrollBeginDrag={handleSwipeAnalytics}
               onScroll={onScroll}
               data={impactDataList || []}
               horizontal={true}
@@ -234,7 +253,7 @@ const YouImpactDetailScreen: React.FC<Props> = ({
                       {getImpactUnitValue(item)}
                     </Text>
                     <Text style={styles.impectDes}>
-                      {getImpactDiscription(item, "discription")}
+                      {getImpactDiscription(item, 'discription')}
                     </Text>
                     <View style={styles.impactHorizontalBorderOne} />
                     {getImpactUnitValue1_2(item) > 0 ||
@@ -242,7 +261,7 @@ const YouImpactDetailScreen: React.FC<Props> = ({
                       <View>
                         <Text style={styles.impactThemeText}>
                           {LanguageTranslation(
-                            "THATS_EQUIVALENT_TO",
+                            'THATS_EQUIVALENT_TO',
                             language[0]
                           )}
                         </Text>
@@ -256,7 +275,7 @@ const YouImpactDetailScreen: React.FC<Props> = ({
                               style={[styles.smallTextTilte, Typography.Label]}
                               numberOfLines={2}
                             >
-                              {getImpactDiscription1_("2", item)}
+                              {getImpactDiscription1_('2', item)}
                             </TitleText>
                           </View>
                           <View style={styles.impactVerticalBorderOne} />
@@ -268,7 +287,7 @@ const YouImpactDetailScreen: React.FC<Props> = ({
                               style={[styles.smallTextTilte, Typography.Label]}
                               numberOfLines={2}
                             >
-                              {getImpactDiscription1_("3", item)}
+                              {getImpactDiscription1_('3', item)}
                             </TitleText>
                           </View>
                         </View>
@@ -283,22 +302,22 @@ const YouImpactDetailScreen: React.FC<Props> = ({
                     )}
                     <View style={styles.impactHorizontalBorderTwo} />
                     <TouchableOpacity
-                      onPress={() => setMoreInfofunc(index)}
-                      style={{ flexDirection: "row", justifyContent: "center" }}
+                      onPress={() => setMoreInfofunc(index, item)}
+                      style={{ flexDirection: 'row', justifyContent: 'center' }}
                     >
                       <Text style={styles.moreInfo}>
-                        {LanguageTranslation("MORE_INFO", language[0])}
+                        {LanguageTranslation('MORE_INFO', language[0])}
                       </Text>
                       {!item?.show ? (
                         <AntDesign
                           style={styles.dropdownIcon}
-                          name="down"
+                          name='down'
                           size={20}
                         />
                       ) : (
                         <AntDesign
                           style={styles.dropdownIcon}
-                          name="up"
+                          name='up'
                           size={20}
                         />
                       )}
@@ -307,7 +326,7 @@ const YouImpactDetailScreen: React.FC<Props> = ({
                       <>
                         <Text style={styles.moreInfoDes}>
                           {LanguageTranslation(
-                            "YOU_PAGE_IMPACT_MORE_INFO_TEXT",
+                            'YOU_PAGE_IMPACT_MORE_INFO_TEXT',
                             language[0]
                           )}
                         </Text>
@@ -364,10 +383,10 @@ const YouImpactDetailScreen: React.FC<Props> = ({
       >
         <CustomYouButton
           containerStyle={{ marginTop: 20 }}
-          source={require("../../../assets/images/savedAction.png")}
-          title={LanguageTranslation("saved_actions", language[0])}
+          source={require('../../../assets/images/savedAction.png')}
+          title={LanguageTranslation('saved_actions', language[0])}
           description={LanguageTranslation(
-            "SAVED_ACTIONS_SUBTITLE",
+            'SAVED_ACTIONS_SUBTITLE',
             language[0]
           )}
           onPress={onPressSavedAction}
@@ -377,10 +396,10 @@ const YouImpactDetailScreen: React.FC<Props> = ({
             marginTop: 39,
             backgroundColor: Colors.secondrySkyGround,
           }}
-          source={require("../../../assets/images/savedAction.png")}
-          title={LanguageTranslation("ACTIONS_YOU_HAVE_TAKEN", language[0])}
+          source={require('../../../assets/images/savedAction.png')}
+          title={LanguageTranslation('ACTIONS_YOU_HAVE_TAKEN', language[0])}
           description={LanguageTranslation(
-            "ACTIONS_YOU_HAVE_TAKEN_SUBTITLE",
+            'ACTIONS_YOU_HAVE_TAKEN_SUBTITLE',
             language[0]
           )}
           onPress={onPressAction}

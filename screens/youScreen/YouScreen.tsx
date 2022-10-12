@@ -17,19 +17,25 @@ import VersionTwoCard from './components/versionTwoCard';
 import { useLazyQuery, useQuery } from '@apollo/client';
 import { CURRENT_USER_DATA } from 'modules/Auth';
 import { default as ProgressImage } from 'react-native-image-progress';
-import { GET_ALL_USER_IMPACTS, GET_USER_ACTIONS_TOTAL_COUNT } from 'modules/Objects';
+import {
+  GET_ALL_USER_IMPACTS,
+  GET_USER_ACTIONS_TOTAL_COUNT,
+} from 'modules/Objects';
 import { ActivityIndicator } from 'react-native-paper';
 import Colors from 'constants/Colors';
 import Setting from 'assets/svg/setting.svg';
 import TitleText from 'components/TitleText';
 import YouImpactDetailScreen from './components/youImpactDetailScreen';
 import { useFocusEffect } from '@react-navigation/native';
+import { useSegment } from 'hooks/useSegment';
+import { analytics } from 'services/analytics';
 
 const YouScreen: React.FC<Props> = ({ navigation, route }) => {
   const setUserInfo = useSetRecoilState(UserInfo);
   const language = useRecoilState(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const [firstLetter, setFirstLetter] = useState();
+  const { Segment } = useSegment();
   const [secondLetter, setSecondLetter] = useState();
   const [filteredImpactdata, setFilteredImpactdata] = useState();
   const [filteredImpactdata1_1, setFilteredImpactdata1_1] = useState();
@@ -41,26 +47,24 @@ const YouScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const { data } = useQuery(CURRENT_USER_DATA);
-  const [GetUserImpact, { data: UserImpacts, loading: UserImpactLoading }] = useLazyQuery(
-    GET_ALL_USER_IMPACTS,
-    {
+  const [GetUserImpact, { data: UserImpacts, loading: UserImpactLoading }] =
+    useLazyQuery(GET_ALL_USER_IMPACTS, {
       fetchPolicy: 'network-only',
-    }
-  );
-  const [ActionTotalCount, { data: TotalCountData, loading: TotalCountLoading }] = useLazyQuery(
-    GET_USER_ACTIONS_TOTAL_COUNT,
-    {
-      fetchPolicy: 'network-only',
-    }
-  );
+    });
+  const [
+    ActionTotalCount,
+    { data: TotalCountData, loading: TotalCountLoading },
+  ] = useLazyQuery(GET_USER_ACTIONS_TOTAL_COUNT, {
+    fetchPolicy: 'network-only',
+  });
 
   const getImpactSeparatelist = (Tag1_1, tagStr) => {
     let impactValue1_1: any = [];
     let lastDashIndex = 1;
     Tag1_1?.map((value) => {
       lastDashIndex = 1;
-      for(let i = 11; i < value?.length; i ++){
-        if(value[i]==="-" && lastDashIndex === 1){
+      for (let i = 11; i < value?.length; i++) {
+        if (value[i] === '-' && lastDashIndex === 1) {
           lastDashIndex = i;
         }
       }
@@ -73,7 +77,7 @@ const YouScreen: React.FC<Props> = ({ navigation, route }) => {
                 if (tag === `you-impact-${tagValue}-${tagStr}`) {
                   impactValue1_1.push({
                     impact,
-                    actionId:trackActions?.action?.id,
+                    actionId: trackActions?.action?.id,
                     actionTitle: trackActions?.action?.localeStrings?.title,
                     totalCount: trackActions?.action?.userActions?.totalCount,
                   });
@@ -99,13 +103,16 @@ const YouScreen: React.FC<Props> = ({ navigation, route }) => {
             trackActions?.action?.actionImpacts?.nodes?.map(({ impact }) =>
               impact?.dataTags?.map((tag) => {
                 lastDashIndex = 1;
-                for(let i = 11; i < tag?.length; i ++){
-                  if(tag[i]==="-" && lastDashIndex === 1){
+                for (let i = 11; i < tag?.length; i++) {
+                  if (tag[i] === '-' && lastDashIndex === 1) {
                     lastDashIndex = i;
                   }
                 }
                 const tagValue = tag.substring(11, lastDashIndex);
-                if (tag === `you-impact-${tagValue}-1` && actionAdded === false) {
+                if (
+                  tag === `you-impact-${tagValue}-1` &&
+                  actionAdded === false
+                ) {
                   actionAdded = true;
                   displayData.push(trackActions?.action);
                 }
@@ -120,8 +127,8 @@ const YouScreen: React.FC<Props> = ({ navigation, route }) => {
         x?.actionImpacts?.nodes?.map(({ impact }) => {
           impact?.dataTags?.map((tag) => {
             lastDashIndex = 1;
-            for(let i = 11; i < tag?.length; i ++){
-              if(tag[i]==="-" && lastDashIndex === 1){
+            for (let i = 11; i < tag?.length; i++) {
+              if (tag[i] === '-' && lastDashIndex === 1) {
                 lastDashIndex = i;
               }
             }
@@ -147,7 +154,9 @@ const YouScreen: React.FC<Props> = ({ navigation, route }) => {
           item?.actionImpacts?.nodes?.map(({ impact }) => {
             impact?.dataTags?.map((tag) => {
               if (value === tag) {
-                unitValue = item?.userActions?.totalCount * parseInt(impact?.impactUnitValue);
+                unitValue =
+                  item?.userActions?.totalCount *
+                  parseInt(impact?.impactUnitValue);
                 finalValue = finalValue + unitValue;
               }
             });
@@ -219,6 +228,28 @@ const YouScreen: React.FC<Props> = ({ navigation, route }) => {
       loggedInUserId,
     });
   };
+  useEffect(() => {
+    if (filteredImpactdata) {
+      analytics.track('You page viewed', {
+        NumImpactCards: filteredImpactdata?.length,
+      });
+      Segment.trackWithProperties('You page viewed', {
+        NumImpactCards: filteredImpactdata?.length,
+      });
+    }
+  }, [filteredImpactdata]);
+
+  const handlePressSavedAction = () => {
+    navigation.navigate('YouSavedScreen');
+    analytics.track('Viewed saved actions');
+    Segment.track('Viewed saved actions');
+  };
+
+  const handlePressCompleteAction = () => {
+    navigation.navigate('YourActionScreen');
+    analytics.track('Viewed completed');
+    Segment.track('Viewed completed');
+  };
 
   return (
     <SafeAreaView style={styles.youScreenMain}>
@@ -228,14 +259,19 @@ const YouScreen: React.FC<Props> = ({ navigation, route }) => {
         showsVerticalScrollIndicator={false}
       >
         <TouchableOpacity
-          style={[styles.youScreenBackButton, { marginTop: Platform.OS === 'ios' ? 0 : 30 }]}
+          style={[
+            styles.youScreenBackButton,
+            { marginTop: Platform.OS === 'ios' ? 0 : 30 },
+          ]}
           onPress={handleSettingNavigation}
         >
           <Setting />
         </TouchableOpacity>
         <Text style={styles.youScreenUserName}>
           {data?.getCurrentUser?.displayName
-            ? `${LanguageTranslation('HEY', language[0])} ${data?.getCurrentUser?.displayName}`
+            ? `${LanguageTranslation('HEY', language[0])} ${
+                data?.getCurrentUser?.displayName
+              }`
             : null}
         </Text>
 
@@ -249,8 +285,10 @@ const YouScreen: React.FC<Props> = ({ navigation, route }) => {
         >
           {data?.getCurrentUser?.profilePicture?.url ? (
             <ProgressImage
-              renderIndicator={() => <ActivityIndicator color={Colors.boldGreenGround} />}
-              resizeMode="cover"
+              renderIndicator={() => (
+                <ActivityIndicator color={Colors.boldGreenGround} />
+              )}
+              resizeMode='cover'
               style={styles.youScreenUserProfile}
               borderRadius={100}
               source={{ uri: data?.getCurrentUser?.profilePicture?.url }}
@@ -258,11 +296,16 @@ const YouScreen: React.FC<Props> = ({ navigation, route }) => {
           ) : (
             <View style={styles.youScreenNameView}>
               <TitleText style={styles.nameTitle}>
-                {firstLetter || secondLetter ? `${firstLetter}${secondLetter}` : null}
+                {firstLetter || secondLetter
+                  ? `${firstLetter}${secondLetter}`
+                  : null}
               </TitleText>
             </View>
           )}
-          <Image style={styles.plusButton} source={require('../../assets/images/plusButton.png')} />
+          <Image
+            style={styles.plusButton}
+            source={require('../../assets/images/plusButton.png')}
+          />
         </TouchableOpacity>
         <View style={{ marginTop: 26 }}>
           {TotalCountLoading ? (
@@ -281,13 +324,13 @@ const YouScreen: React.FC<Props> = ({ navigation, route }) => {
                   impactData1_2={filteredImpactdata1_2}
                   impactData1_3={filteredImpactdata1_3}
                   navigation={navigation}
-                  onPressSavedAction={() => navigation.navigate('YouSavedScreen')}
-                  onPressAction={() => navigation.navigate('YourActionScreen')}
+                  onPressSavedAction={() => handlePressSavedAction()}
+                  onPressAction={() => handlePressCompleteAction()}
                 />
               ) : (
                 <VersionTwoCard
-                  onPressSavedAction={() => navigation.navigate('YouSavedScreen')}
-                  onPressAction={() => navigation.navigate('YourActionScreen')}
+                  onPressSavedAction={() => handlePressSavedAction()}
+                  onPressAction={() => handlePressCompleteAction()}
                 />
               )}
             </>

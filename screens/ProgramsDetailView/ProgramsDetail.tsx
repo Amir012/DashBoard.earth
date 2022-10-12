@@ -512,7 +512,11 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
               </View>
             )}
             {socialActionData?.userActions?.nodes?.length > 0 && (
-              <SocialCard data={socialActionData} navigation={navigation} />
+              <SocialCard
+                data={socialActionData}
+                trackName={trackDetail?.localeStrings?.name}
+                navigation={navigation}
+              />
             )}
             {ObjectsData?.length > 0 && (
               <View style={{ marginHorizontal: 26 }}>
