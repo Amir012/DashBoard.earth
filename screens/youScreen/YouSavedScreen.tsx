@@ -12,10 +12,13 @@ import Colors from 'constants/Colors';
 import { useQuery } from '@apollo/client';
 import { SAVED_USER_ACTION } from 'modules/Auth';
 import { ActivityIndicator } from 'react-native-paper';
+import { useSegment } from 'hooks/useSegment';
+import { analytics } from 'services/analytics';
 
 const YouSavedScreen: React.FC<Props> = ({ navigation }) => {
   const language = useRecoilState(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
+  const { Segment } = useSegment();
   const { data, loading } = useQuery(SAVED_USER_ACTION, {
     variables: {
       first: 100,
@@ -33,8 +36,18 @@ const YouSavedScreen: React.FC<Props> = ({ navigation }) => {
     navigation.navigate('UserSettingScreen');
   };
 
-  const handleItemPress = (actionId: string) => {
-    navigation.navigate('TreeActionScreen', { Saved: true, learnMore: true, id: actionId });
+  const handleItemPress = (item) => {
+    analytics.track('Tapped a saved action', {
+      TrackName: item?.action?.trackActions?.nodes[0]?.track?.name,
+    });
+    Segment.trackWithProperties('Tapped a saved action', {
+      TrackName: item?.action?.trackActions?.nodes[0]?.track?.name,
+    });
+    navigation.navigate('TreeActionScreen', {
+      Saved: true,
+      learnMore: true,
+      id: item?.action?.id,
+    });
   };
 
   return (
@@ -53,7 +66,11 @@ const YouSavedScreen: React.FC<Props> = ({ navigation }) => {
           {LanguageTranslation('saved_actions', language[0])}
         </Text>
         {loading ? (
-          <ActivityIndicator size="small" color={Colors.black} style={{ marginTop: 28 }} />
+          <ActivityIndicator
+            size='small'
+            color={Colors.black}
+            style={{ marginTop: 28 }}
+          />
         ) : (
           <FlatList
             contentContainerStyle={{ marginBottom: 40, marginTop: 28 }}
@@ -75,7 +92,12 @@ const YouSavedScreen: React.FC<Props> = ({ navigation }) => {
                 }}
               />
             )}
-            renderItem={({ item }: any) => <YourActionCard data={item} onPress={handleItemPress} />}
+            renderItem={({ item }: any) => (
+              <YourActionCard
+                data={item}
+                onPress={() => handleItemPress(item)}
+              />
+            )}
           />
         )}
       </ScrollView>

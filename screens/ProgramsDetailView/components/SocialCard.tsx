@@ -10,12 +10,15 @@ import { useRecoilState } from 'recoil';
 import { LanguageData } from 'services/state';
 import { default as ProgressImage } from 'react-native-image-progress';
 import { ActivityIndicator } from 'react-native-paper';
+import { useSegment } from 'hooks/useSegment';
+import { analytics } from 'services/analytics';
 
-const SocialCard = ({ data, navigation }) => {
+const SocialCard = ({ data, navigation, trackName }) => {
   const language = useRecoilState(LanguageData);
   const [socialData, setSocialData] = useState([]);
   const daysAgo = LanguageTranslation('DAYS_AGO', language[0]);
   const AdayAgo = LanguageTranslation('A_DAY_AGO', language[0]);
+  const { Segment } = useSegment();
   const DaysDifference = (item) => {
     const secondDate = new Date();
     const oneDay = 24 * 60 * 60 * 1000;
@@ -50,6 +53,12 @@ const SocialCard = ({ data, navigation }) => {
     }
   };
   const handleNavigation = (item) => {
+    analytics.track('Social action feed tap', {
+      TrackName: item?.track?.name,
+    });
+    Segment.trackWithProperties('Social action feed tap', {
+      TrackName: item?.track?.name,
+    });
     navigation.navigate('ActionScreen', {
       trackTitle: item?.track?.name,
       id: item?.action?.id,
@@ -57,6 +66,14 @@ const SocialCard = ({ data, navigation }) => {
       ownerId: item?.action?.ownerId,
       dataTags: item?.action?.dataTags,
       actionTitle: item?.action?.title,
+    });
+  };
+  const handleIndexChanged = () => {
+    analytics.track('Social action feed swipe', {
+      TrackName: trackName,
+    });
+    Segment.trackWithProperties('Social action feed swipe', {
+      TrackName: trackName,
     });
   };
   return (
@@ -75,6 +92,7 @@ const SocialCard = ({ data, navigation }) => {
             activeDotColor={Colors.newGroundGreen}
             height='100%'
             autoplay={true}
+            onScrollBeginDrag={handleIndexChanged}
           >
             {socialData
               ? socialData?.map((item: any, index: any) => {
