@@ -20,7 +20,7 @@ const ProgramCongrats: React.FC<Props> = ({ route }) => {
 
   return (
     <View style={{ flex: 1, backgroundColor: Colors.boldBlue }}>
-      <View style={styles.congratsMain} showsVerticalScrollIndicator={false}>
+      <View style={styles.congratsMain}>
         <View>
           <Text style={[styles.congratsHeaderTitle, Typography.Headinglarge]}>
             {LanguageTranslation('SUCCESS', language[0])}

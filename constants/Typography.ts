@@ -179,6 +179,16 @@ export default {
     fontFamily: 'DelaGothicOne-Regular',
     lineHeight: 63,
   },
+  hideButton: {
+    fontSize: 12,
+    fontFamily: 'gilroy-bold',
+    lineHeight: 20,
+  },
+  loadMoreButton: {
+    fontSize: 15,
+    fontFamily: 'gilroy-bold',
+    lineHeight: 20,
+  },
   CongratsHeader: {
     fontSize: 24,
     fontFamily: 'DelaGothicOne-Regular',

@@ -20,6 +20,7 @@ import {
   GET_ORGANIZATION,
   CREATE_MEMBERSHIP_MUTATION,
   GET_LANGUAGE_VARIABLES,
+  GET_USER_TRACKS,
 } from 'modules/Actions';
 import Screen from '../components/Screen';
 import Constants from 'expo-constants';
@@ -27,10 +28,10 @@ import CompareVersion from 'utils/VersionCheck';
 import { useMutation } from '@apollo/client';
 import { ActivityIndicator } from 'react-native-paper';
 import OnboardingWelcome from 'screens/OnboardingScreens/OnboardingGetStarted';
+import PathOnboarding from 'screens/Paths/PathOnboarding';
 import WelcomeScreen from 'screens/Auth/WelcomeScreen';
 import { GET_PROGRAM_TRACK_ACTIONS } from 'modules/Program';
 import Colors from 'constants/Colors';
-import SignUpScreen from 'screens/Auth/SignUp';
 
 export const MainNavigation = ({ navigation }) => {
   const client = useApolloClient();
@@ -57,6 +58,11 @@ export const MainNavigation = ({ navigation }) => {
     fetchPolicy: 'network-only',
   });
 
+  const [userTracks, { data: userTracksData, loading: TrackDataLoading }] =
+  useLazyQuery(GET_USER_TRACKS, {
+    fetchPolicy: 'network-only',
+  });
+
   const [userLanguage, { data: languageData, loading: languageLoading }] =
     useLazyQuery(GET_LANGUAGE_VARIABLES, {
       fetchPolicy: 'network-only',
@@ -69,6 +75,7 @@ export const MainNavigation = ({ navigation }) => {
       const address: any = await AsyncStorage.getItem('ADDRESS');
       const selectedLanguage = await AsyncStorage.getItem('Language');
       const signUp: any = await AsyncStorage.getItem('SignUp');
+      userTracks({ variables: { userId } });
       setSignUpUser(signUp);
       if (selectedLanguage) {
         setLoadingsLangugaeData(true);
@@ -184,7 +191,7 @@ export const MainNavigation = ({ navigation }) => {
     navigation.navigate('SignUp', { alreadyAccount: true });
   };
 
-  if (loadings || loadingsLangugaeData) {
+  if (loadings || loadingsLangugaeData || TrackDataLoading) {
     return (
       <Screen style={{ backgroundColor: Colors.waterGreen }}>
         <ActivityIndicator
@@ -205,9 +212,15 @@ export const MainNavigation = ({ navigation }) => {
           ) : (
             <>
               {isAddress === 'true' ? (
-                <BottomTabNavigator {...{ navigation }} />
+                <>
+                  {userTracksData?.userTracks?.nodes?.length <= 0 ? 
+                    <PathOnboarding {...{ navigation }} />:
+                    <BottomTabNavigator {...{ navigation }} />
+                  }
+                </>
               ) : (
-                <WelcomeScreen {...{ navigation }} />
+                
+                  <WelcomeScreen {...{ navigation }} />
               )}
             </>
           )}

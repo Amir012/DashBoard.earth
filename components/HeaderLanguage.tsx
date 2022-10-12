@@ -21,8 +21,9 @@ const HeaderLanguage: React.FC<Props> = ({
     <View>
       <View style={styles.container}>
         <View />
-        {Constants?.manifest2?.extra?.expoClient?.extra?.production === false ? (
-          <Text style={styles.titleText}>StageDB Sprint23-updates</Text>
+        {Constants?.manifest2?.extra?.expoClient?.extra?.production ===
+        false ? (
+          <Text style={styles.titleText}>StageDB Sprint24</Text>
         ) : null}
         <TouchableOpacity style={styles.button} onPress={onPressLangugae}>
           <LanguageIcon />

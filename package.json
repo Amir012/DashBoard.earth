@@ -13,8 +13,8 @@
     "build-ios": "eas build -p ios --profile development",
     "build-ios-prod": "eas build -p ios --profile production",
     "submit": "eas submit -p ios",
-    "update": "eas update --branch staging-400",
-    "update-prod": "eas update --branch production-400"
+    "update": "eas update --branch staging-403",
+    "update-prod": "eas update --branch production-403"
   },
   "dependencies": {
     "@config-plugins/react-native-branch": "^3.0.0",

@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { ScrollView, Image, View, Text, TouchableOpacity, SafeAreaView } from 'react-native';
+import { ScrollView, Image, View, Text, TouchableOpacity } from 'react-native';
 import Colors from 'constants/Colors';
 import Typography from 'constants/Typography';
 import BackBold from 'assets/svg/BackBold.svg';
@@ -20,6 +20,8 @@ import {
   ADD_USER_TO_PROGRAM,
   ADD_GROUP_MEMBERSHIP,
   GET_USER_PROGRAM_TRACKS,
+  GET_PROGRAM_DISCOVERY_TRACKS,
+  GET_PROGRAM_TRACKS,
 } from 'modules/Program';
 import { mdStyles, styles } from './styles';
 
@@ -37,7 +39,6 @@ const ProgramDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
   const [disabledMe, setDisabledMe] = React.useState(true);
   const ParamsList = useRecoilValue(BranchParamsList);
   const hasBranchDeepLinkValue = useRecoilValue(hasBranchDeepLink);
-  const SetBranchDeepLink = useSetRecoilState(hasBranchDeepLink);
 
   const [createUserMembershipFortrack] = useMutation(ADD_USER_TO_PROGRAM, {});
 
@@ -94,12 +95,13 @@ const ProgramDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
     } else {
       createUserMembershipFortrack({
         variables: { trackId: Data?.id, userId: UserID },
+        refetchQueries: [GET_PROGRAM_DISCOVERY_TRACKS, GET_PROGRAM_TRACKS],
       })
         .then((response) => {
           if (groupId) {
             createGroupMembership({
               variables: { userId: UserID, groupId },
-            }).then((res) => console.log('sdsdsdsdsdsddss', res));
+            });
           }
           setLoading(false);
           setDisabledMe(false);
