@@ -1,6 +1,6 @@
 # dashboard.earth react native
 
-## Quick Start: Running the Mobile App
+## Running the Mobile App Locally
 
 Requirements:
 NodeJS 16.17.1
