@@ -3,7 +3,7 @@
     "name": "Dashboard.Earth",
     "slug": "Dashboard-Earth",
     "owner": "dashboard",
-    "version": "4.0.2",
+    "version": "4.0.3",
     "sdkVersion": "45.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
@@ -29,7 +29,7 @@
       "backgroundColor": "#D3E2E2"
     },
     "extra": {
-      "production": false,
+      "production": true,
       "zipCodeApiKey": "HLtYzSLRcvz7Q3XoZpPwFQvUxzysFiGXJ7Bo3Gmr4jRybNomzZ8UohC81ngIG84Z",
       "branchApiKey": "key_live_ad7AnrH3Y90rNGVaviWH2nnbyqgLNvZH",
       "eas": {
@@ -45,7 +45,7 @@
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.dbe.dashboardearth",
-      "buildNumber": "4",
+      "buildNumber": "2",
       "infoPlist": {
         "NSCameraUsageDescription": "Allow access to your camera so that you can upload a profile picture or submit photos to demonstrate positive actions you have taken in the app.",
         "NSPhotoLibraryAddUsageDescription": "Allow access to your camera so that you can upload a profile picture or submit photos to demonstrate positive actions you have taken in the app.",
@@ -82,7 +82,7 @@
     "android": {
       "package": "com.dbe.dashboardearth.v2",
       "googleServicesFile": "./google-services.json",
-      "versionCode": 400,
+      "versionCode": 403,
       "useNextNotificationsApi": true,
       "permissions": [
         "ACCESS_FINE_LOCATION",

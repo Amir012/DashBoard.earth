@@ -13,7 +13,7 @@
   },
   "build": {
     "development": {
-      "channel": "staging-400",
+      "channel": "production-403",
       "ios": {
         "scheme": "Dashboard.Earth",
         "simulator": false

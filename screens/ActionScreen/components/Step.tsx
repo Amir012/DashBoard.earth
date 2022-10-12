@@ -110,8 +110,8 @@ const Step: React.FC<Props> = ({
             backgroundColor: rejected
               ? Colors.milanoRed
               : isActive
-              ? Colors.activeButtonColor
-              : Colors?.newGroundGreen,
+              ? Colors.newGroundGreen
+              : Colors?.activeButtonColor,
             borderRadius: 15,
             flex: 1,
           })
