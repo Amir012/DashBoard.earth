@@ -58,7 +58,31 @@ export const UserSavedBounds = atom({
 
 export const BranchParamsList = atom({
   key: 'BranchParams',
-  default: {},
+  default: {
+    //City Plant deep link with track and action id
+    // trackId: 'dc2bb9db-f958-4d35-964b-894fc7ebf7bf',
+    // actionId: 'dcecffaa-b98f-4ec1-b457-4a0a3ddeb27c'
+    
+    //Regression testing track deep link with track and action id
+    // trackId: 'dc55749b-3fbc-4f9e-956a-348c51cccd34',
+    // actionId: 'dc55da01-1edd-46d9-5e96-bd036a3f7ab6'
+
+    //LA water keeper path 1 track deep link with track and action id
+    // trackId: 'dc2b0a75-3934-43f8-728e-377a9abf1dfe',
+    // actionId: 'dc93adf6-98ae-431a-6d8d-50ac84199d6f'
+
+    //Surfrider rider track deep link with track and action id
+    // trackId: 'dc2bdc6c-6d55-4b3d-a516-4bc790e8039d',
+    // actionId: 'dc93d649-05ac-4dfe-331e-8727f7785301'
+
+    // Test the gurdian track deep link with track and action id
+    // trackId: 'dcc8601a-0fcb-4302-073d-6bb9c0cd2181',
+    // actionId: 'dc59e257-f8dd-4ea3-1fa6-692b46eb49ff'
+
+    // Feture test track deep link with track and action id
+    // trackId: 'dc4dcb63-76ed-4f1b-fad7-2027d7f8b106',
+    // actionId: 'dc64c6b1-26fc-420c-8ff9-c9c379e8b33f'
+  },
 });
 
 export const userActionState = atom({

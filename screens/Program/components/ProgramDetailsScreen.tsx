@@ -102,7 +102,7 @@ const ProgramDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
           if (groupId) {
             createGroupMembership({
               variables: { userId: UserID, groupId },
-            }).then((res) => console.log('sdsdsdsdsdsddss', res));
+            });
           }
           setLoading(false);
           setDisabledMe(false);

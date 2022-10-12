@@ -10,7 +10,7 @@ import {
 } from 'react-native';
 import { styles } from './Tabs/styles';
 import Union from 'assets/svg/Union.svg';
-import { DummyData } from 'utils/DummyData';
+import Modal from 'react-native-modal';
 import Button from 'components/Button';
 import { default as ProgressImage } from 'react-native-image-progress';
 import PathFooter from './Components/PathFooter';
@@ -328,7 +328,7 @@ const PathOnboarding = ({navigation, route}) => {
                 }
               );
             }
-            SetBranchDeepLink(true);
+            // SetBranchDeepLink(true);
             setSelectionModal(true);
           }
         }
@@ -386,6 +386,20 @@ const PathOnboarding = ({navigation, route}) => {
           )}
         />
       </ScrollView>}
+      <Modal isVisible={selectionModal}>
+          <View style={styles.modalContainer}>
+            <Text style={styles.modalTitle}>
+              {
+                'We’re sorry, this path is not available in your area. Please choose another path where you live.'
+              }
+            </Text>
+            <Button
+              label='browse paths'
+              style={styles.modalBtn}
+              onPress={() => setSelectionModal(false)}
+            />
+          </View>
+        </Modal>
     </SafeAreaView>
   );
 };

@@ -233,7 +233,7 @@ const PathDiscoverScreen = ({ navigation, route }) => {
       setLoadingTrack(true);
     }
     if (data && data?.userTracks && !loading && objectTypeData) {
-      if(data?.userTracks?.nodes?.length <= 7 ){
+      if(data?.userTracks?.nodes?.length <= 0 ){
         navigation.navigate('PathOnboarding')
       }else{
         let completeData: any = [];
@@ -524,7 +524,7 @@ const PathDiscoverScreen = ({ navigation, route }) => {
         }
       })();
     }
-  }, [data, userTracksData, trackNameData, programTrackEntered]);
+  }, [userTracksData, trackNameData, programTrackEntered]);
 
 
   useEffect(() => {
