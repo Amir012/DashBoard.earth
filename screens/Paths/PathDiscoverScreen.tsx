@@ -51,10 +51,12 @@ import { analytics } from 'services/analytics';
 import { MatureTreeRecuringCA } from 'screens/ProgramsDetailView/components/subComponents/RecurringCareAction';
 import { ActivityIndicator } from 'react-native-paper';
 import Colors from 'constants/Colors';
+import { LanguageTranslation } from 'utils/LanguageData';
 
 const PathDiscoverScreen = ({ navigation, route }) => {
   const { Segment } = useSegment();
   const setLanguageData = useSetRecoilState(LanguageData);
+  const language = useRecoilState(LanguageData);
   const setTrackTypeData = useSetRecoilState(TrackTypeData);
   const setLocationTypeData = useSetRecoilState(LocationTypeData);
   const setObjectTypeData = useSetRecoilState(ObjectTypeData);
@@ -62,14 +64,14 @@ const PathDiscoverScreen = ({ navigation, route }) => {
   const setLocation = useSetRecoilState(UserSavedLocation);
   const setLocationForBounds = useSetRecoilState(UserSavedBounds);
   const setUserID = useSetRecoilState(LoggedInUserId);
-
+  const mainScreen = LanguageTranslation('PROGRAMS', language[0]);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const hasBranchDeepLinkValue = useRecoilValue(hasBranchDeepLink);
   const ParamsList = useRecoilValue(BranchParamsList);
   const SetBranchDeepLink = useSetRecoilState(hasBranchDeepLink);
   const deeplinkModalValue = useRecoilValue(deepLinkModal);
   const [programTrackEntered, setProgramTrackEntered] = useState(false);
-
+  const [loadingNextScreen, isDataFromPreviousScreen] = useState(true);
   const [programTrackList, setProgramTrackList] = useState(null);
   const [loadingTrack, setLoadingTrack] = useState(true);
   const client = useApolloClient();
@@ -120,6 +122,35 @@ const PathDiscoverScreen = ({ navigation, route }) => {
   const [getGroups, { data: GroupsData }] = useLazyQuery(GET_GROUPS, {
     fetchPolicy: 'no-cache',
   });
+
+  useEffect(() => {
+    if (route?.params?.child?.trackId && deeplinkModalValue === false) {
+      analytics.identify(loggedInUserId);
+      analytics.track('program detail page - open', {
+        $track_name: route?.params?.child?.trackName,
+      });
+      Segment.trackWithProperties('program detail page - open', {
+        $track_name: route?.params?.child?.trackName,
+      });
+      Segment.identify(loggedInUserId);
+      Segment.identifyWithTraits(loggedInUserId, {
+        $track_name: route?.params?.child?.trackName,
+      });
+      navigation.navigate('Root', {
+        screen: mainScreen ? mainScreen : 'Programs',
+        params: {
+          screen: 'ProgramsDetail',
+          params: {
+            ownerId: route?.params?.child?.ownerId,
+            trackId: route?.params?.child?.trackId,
+            trackItem: route?.params?.child?.trackItem,
+            previousScreen: 'ProgramCongrats',
+          },
+        },
+      });
+    }
+    isDataFromPreviousScreen(false);
+  }, []);
 
   useEffect(() => {
     if (!locationLoading && locationData) {
