@@ -15,18 +15,41 @@ import Button from 'components/Button';
 import { default as ProgressImage } from 'react-native-image-progress';
 import PathFooter from './Components/PathFooter';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { GET_LANGUAGE_VARIABLES, GET_OBJECT_TYPES, GET_TRACK_TYPES, USER_LOCATION_TYPE } from 'modules/Actions';
+import {
+  GET_LANGUAGE_VARIABLES,
+  GET_OBJECT_TYPES,
+  GET_TRACK_TYPES,
+  USER_LOCATION_TYPE,
+} from 'modules/Actions';
 import { useLazyQuery, useQuery } from '@apollo/client';
-import { GET_GROUPS, GET_PROGRAM_TRACKS, GET_SINGLE_ACTION_NAME, GET_SINGLE_TRACK_NAME, GET_USER_LOCATION, IS_CURRENT_USER_MEMBER_OF_ANY_GROUP } from 'modules/Program';
+import {
+  GET_GROUPS,
+  GET_PROGRAM_TRACKS,
+  GET_SINGLE_ACTION_NAME,
+  GET_SINGLE_TRACK_NAME,
+  GET_USER_LOCATION,
+  IS_CURRENT_USER_MEMBER_OF_ANY_GROUP,
+} from 'modules/Program';
 import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
-import { BranchParamsList, hasBranchDeepLink, LanguageData, LocaleLedaerData, LocationTypeData, LoggedInUserId, ObjectTypeData, TrackTypeData, UserSavedBounds, UserSavedLocation } from 'services/state';
+import {
+  BranchParamsList,
+  hasBranchDeepLink,
+  LanguageData,
+  LocaleLedaerData,
+  LocationTypeData,
+  LoggedInUserId,
+  ObjectTypeData,
+  TrackTypeData,
+  UserSavedBounds,
+  UserSavedLocation,
+} from 'services/state';
 import { useSegment } from 'hooks/useSegment';
 import { analytics } from 'services/analytics';
 import { ActivityIndicator } from 'react-native-paper';
 import Colors from 'constants/Colors';
 import { LanguageTranslation } from 'utils/LanguageData';
 
-const PathOnboarding = ({navigation, route}) => {
+const PathOnboarding = ({ navigation, route }) => {
   const handleFooter = () => {
     console.log('handle Footer');
   };
@@ -71,7 +94,7 @@ const PathOnboarding = ({navigation, route}) => {
       fetchPolicy: 'no-cache',
     }
   );
-  
+
   const [getGroups, { data: GroupsData }] = useLazyQuery(GET_GROUPS, {
     fetchPolicy: 'no-cache',
   });
@@ -255,11 +278,12 @@ const PathOnboarding = ({navigation, route}) => {
           });
         }
       });
-      array?.map((item)=> 
-      {
-        let existTrack = data?.userTracks?.nodes?.find((value)=> value?.track?.id === item?.id)
-        if(!existTrack){
-          finalArray.push(item)
+      array?.map((item) => {
+        let existTrack = data?.userTracks?.nodes?.find(
+          (value) => value?.track?.id === item?.id
+        );
+        if (!existTrack) {
+          finalArray.push(item);
         }
       });
       finalArray.sort(function (a, b) {
@@ -336,70 +360,85 @@ const PathOnboarding = ({navigation, route}) => {
   }, [programsList]);
 
   return (
-    <SafeAreaView style={styles.morePathMain}>
-      {loadingTrack ? <ActivityIndicator color={Colors.boldGreenGround} />:
-      <ScrollView
-        style={styles.morePathScroll}
-        bounces={false}
-        showsVerticalScrollIndicator={false}
-      >
-        <Text style={styles.pathOnboardingHeading}>{'All Paths'}</Text>
-        {/* <View style={styles.pathOnboardingRowView}>
+    <View style={styles.morePathMain}>
+      <View style={{ paddingTop: 52 }} />
+      {loadingTrack ? (
+        <ActivityIndicator color={Colors.boldGreenGround} />
+      ) : (
+        <ScrollView
+          style={styles.morePathScroll}
+          bounces={false}
+          showsVerticalScrollIndicator={false}
+        >
+          <Text style={styles.pathOnboardingHeading}>{'All Paths'}</Text>
+          {/* <View style={styles.pathOnboardingRowView}>
           <Text style={styles.morePathHeadingText}>{'WHAT’S A PATH?'}</Text>
           <Union />
         </View> */}
-        {/* <Text style={styles.pathOnboardingSubHeading}>
+          {/* <Text style={styles.pathOnboardingSubHeading}>
           {
             'Pick one or more paths to guide your actions and track your impact.'
           }
         </Text> */}
-        <FlatList
-          data={programsList}
-          contentContainerStyle={{ marginVertical: 8 }}
-          bounces={false}
-          keyExtractor={(item: { id: string }) => item.id}
-          ListFooterComponent={<PathFooter onPress={handleFooter} />}
-          showsVerticalScrollIndicator={false}
-          renderItem={({ item }: any) => (
-            <TouchableOpacity onPress={()=>handleNavigation(item)} style={styles.morePathMainContainer}>
-              <View style={styles.morePathSubContainer}>
-                <ProgressImage
-                  renderIndicator={() => <ActivityIndicator color={Colors.boldGreenGround} />}
-                  style={styles.morePathImage}
-                  source={{ uri: item?.photo?.url }}
-                  borderTopLeftRadius={15}
-                  borderTopRightRadius={15}
-                />
-                <Text style={styles.morePathTitle}>{item?.localeStrings?.name} </Text>
-                <Text style={styles.morePathDescription}>
-                  {item?.localeStrings?.description}{' '}
-                </Text>
-              </View>
-              <Button onPress={()=>handleNavigation(item)} style={styles.morePathBtn} label={LanguageTranslation('Learn_more', language)} />
-              {item?.new ? (
-                <View style={styles.morePathNewView}>
-                  <Text style={styles.morePathNewtext}>new</Text>
+          <FlatList
+            data={programsList}
+            contentContainerStyle={{ marginVertical: 8 }}
+            bounces={false}
+            keyExtractor={(item: { id: string }) => item.id}
+            ListFooterComponent={<PathFooter onPress={handleFooter} />}
+            showsVerticalScrollIndicator={false}
+            renderItem={({ item }: any) => (
+              <TouchableOpacity
+                onPress={() => handleNavigation(item)}
+                style={styles.morePathMainContainer}
+              >
+                <View style={styles.morePathSubContainer}>
+                  <ProgressImage
+                    renderIndicator={() => (
+                      <ActivityIndicator color={Colors.boldGreenGround} />
+                    )}
+                    style={styles.morePathImage}
+                    source={{ uri: item?.photo?.url }}
+                    borderTopLeftRadius={15}
+                    borderTopRightRadius={15}
+                  />
+                  <Text style={styles.morePathTitle}>
+                    {item?.localeStrings?.name}{' '}
+                  </Text>
+                  <Text style={styles.morePathDescription} numberOfLines={2}>
+                    {item?.localeStrings?.description}{' '}
+                  </Text>
                 </View>
-              ) : null}
-            </TouchableOpacity>
-          )}
-        />
-      </ScrollView>}
+                <Button
+                  onPress={() => handleNavigation(item)}
+                  style={styles.morePathBtn}
+                  label={LanguageTranslation('Learn_more', language)}
+                />
+                {item?.new ? (
+                  <View style={styles.morePathNewView}>
+                    <Text style={styles.morePathNewtext}>new</Text>
+                  </View>
+                ) : null}
+              </TouchableOpacity>
+            )}
+          />
+        </ScrollView>
+      )}
       <Modal isVisible={selectionModal}>
-          <View style={styles.modalContainer}>
-            <Text style={styles.modalTitle}>
-              {
-                'We’re sorry, this path is not available in your area. Please choose another path where you live.'
-              }
-            </Text>
-            <Button
-              label='browse paths'
-              style={styles.modalBtn}
-              onPress={() => setSelectionModal(false)}
-            />
-          </View>
-        </Modal>
-    </SafeAreaView>
+        <View style={styles.modalContainer}>
+          <Text style={styles.modalTitle}>
+            {
+              'We’re sorry, this path is not available in your area. Please choose another path where you live.'
+            }
+          </Text>
+          <Button
+            label='browse paths'
+            style={styles.modalBtn}
+            onPress={() => setSelectionModal(false)}
+          />
+        </View>
+      </Modal>
+    </View>
   );
 };
 export default PathOnboarding;
