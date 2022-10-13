@@ -16,6 +16,8 @@ We use Yarn to manage project dependencies.  Once you've cloned this repo to you
 
 *NOTE: It is not recommended to use multiple package management systems locally in the same project.  We use Yarn for this, so using NPM to install local packages is a bad idea and can cause conflicts.  In other words, you will still need NPM to install global tools like Yarn, Expo CLI, EAS CLI, etc.  Installing with NPM when using the --global flag does not affect the local packages, but without it there can be issues.  Use Yarn for local stuff.*
 
+First run `yarn` to install dependencies, then run `expo start` to start expo:
+
 ```
 yarn
 
@@ -27,6 +29,10 @@ Once expo is running, pressing `i` will launch the current app in iOS simulator 
 If the user has the Expo Go application running on a device that is connected to the same local network, the user can also choose the "scan QR code" or enter the local URL address provided in the terminal to run the app on an actual device.
 
 To get the Expo Go app, visit: https://expo.dev/client
+
+iOS simulator requires xcode developer tools. More info: https://docs.expo.dev/workflow/ios-simulator/
+
+Android Emulator requires Android Studio.  More info: https://docs.expo.dev/workflow/android-studio-emulator/
 
 *NOTE: Yarn must be run anytime we add or remove a local package.  Once Expo is running, saving code changes will hot reload the app running in Expo Go on local devices and in application simulators, however when adding or removing packages Expo may need to be stopped and restarted.  Sometimes these changes also require the Expo GO app in simulators or on local devices to be restarted.  `CMD r` will restart Expo Go, but sometimes gets stuck.  `CMD CTRL z` will open
 Expo Go tools, once opened there is a button to restart the application.*
