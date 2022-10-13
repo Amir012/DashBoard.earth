@@ -258,4 +258,10 @@ export const styles = StyleSheet.create({
     marginTop: 15,
     marginBottom: 30,
   },
+  emptyText: {
+    ...Typography.HeadingMedium,
+    color: Colors.primaryGround900,
+    paddingHorizontal: 26,
+    paddingVertical: 26,
+  },
 });

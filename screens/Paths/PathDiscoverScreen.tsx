@@ -150,7 +150,7 @@ const PathDiscoverScreen = ({ navigation, route }) => {
       });
     }
     isDataFromPreviousScreen(false);
-  }, []);
+  }, [data, route]);
 
   useEffect(() => {
     if (!locationLoading && locationData) {
