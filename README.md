@@ -1,4 +1,4 @@
-# dashboard.earth react native
+# Dashboard.Earth React Native with Expo
 
 ## Running the Mobile App Locally
 
