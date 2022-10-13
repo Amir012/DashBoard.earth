@@ -52,9 +52,11 @@ const VerifyTab: React.FC<Props> = ({
   };
 
   const getItemVerified = (item) => {
-    let totalCount = item?.userActionItems?.nodes?.filter((item)=> item?.verified !== item?.rejected);
+    let totalCount = item?.userActionItems?.nodes?.filter(
+      (item) => item?.verified !== item?.rejected
+    );
     return totalCount?.length;
-  }
+  };
 
   return (
     <View style={styles.memberMain}>
@@ -72,7 +74,15 @@ const VerifyTab: React.FC<Props> = ({
           {userData?.map((item) => {
             return (
               <TouchableOpacity
-                style={[styles.verifyContainerMain, {backgroundColor: getItemVerified(item) === 0 ? Colors.accentYellow : Colors.accentCoral}]}
+                style={[
+                  styles.verifyContainerMain,
+                  {
+                    backgroundColor:
+                      getItemVerified(item) === 0
+                        ? Colors.accentYellow
+                        : Colors.accentCoral,
+                  },
+                ]}
                 onPress={() => handlePress(item)}
               >
                 <View style={styles.verifyContainer}>
@@ -130,7 +140,7 @@ const VerifyTab: React.FC<Props> = ({
                     language[0]
                   )} `}</Text>
                 </View>
-                {getItemVerified(item) === 0? 
+                {getItemVerified(item) === 0 ? (
                   <View style={styles.verifyTabRowView}>
                     <Text style={styles.reviewedText} numberOfLines={1}>
                       {'start review'}
@@ -142,10 +152,12 @@ const VerifyTab: React.FC<Props> = ({
                       <Text style={styles.continueBtnText}>start now</Text>
                     </TouchableOpacity>
                   </View>
-                :
+                ) : (
                   <View style={styles.verifyTabRowView}>
                     <Text style={styles.reviewedText} numberOfLines={1}>
-                      {`${getItemVerified(item)}/${item?.userActionItems?.nodes?.length} items reviewed`}
+                      {`${getItemVerified(item)}/${
+                        item?.userActionItems?.nodes?.length
+                      } items reviewed`}
                     </Text>
                     <TouchableOpacity
                       onPress={() => handlePress(item)}
@@ -154,13 +166,13 @@ const VerifyTab: React.FC<Props> = ({
                       <Text style={styles.continueBtnText}>Continue</Text>
                     </TouchableOpacity>
                   </View>
-                }
+                )}
               </TouchableOpacity>
             );
           })}
         </View>
       ) : (
-        <View style={styles.verifyContainer}>
+        <View style={styles.verifyContainerOne}>
           <Text
             style={[styles.verifyEmptyText, Typography.HeadingSmall]}
             numberOfLines={2}
