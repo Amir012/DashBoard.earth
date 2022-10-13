@@ -8,10 +8,11 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "build": "eas build -p all --profile development",
-    "build-prod": "eas build -p all --profile production",
+    "build-prod": "eas build -p all --profile development",
     "build-android": "eas build -p android --profile development",
+    "build-android-prod": "eas build -p android --profile development",
     "build-ios": "eas build -p ios --profile development",
-    "build-ios-prod": "eas build -p ios --profile production",
+    "build-ios-prod": "eas build -p ios --profile development",
     "submit": "eas submit -p ios",
     "update": "eas update --branch staging-403",
     "update-prod": "eas update --branch production-403"
