@@ -46,18 +46,17 @@ export default function App() {
     'componentWillReceiveProps',
     'VirtualizedLists',
   ]);
-  // const firebaseConfig = {
-  //   apiKey: 'api-key',
-  //   authDomain: 'project-id.firebaseapp.com',
-  //   databaseURL: 'https://project-id.firebaseio.com',
-  //   projectId: 'project-id',
-  //   storageBucket: 'project-id.appspot.com',
-  //   messagingSenderId: 'sender-id',
-  //   appId: 'app-id',
-  //   measurementId: 'G-measurement-id',
-  // };
+  const firebaseConfig = {
+    apiKey:
+      'AAAADV6UpsE:APA91bHop9TZ22aekZa35-buVMCD92nNmRzBJsoAORiHDWwR438WD3QEfJvFq7s8hIqYawezWr8YotFg3GeROcjdHBr16cqdo2IoLkdyfGczWGKty31dO54e5xfD5NpIPQjYu20mHJ0C',
+    authDomain: 'dashboard-earth-c28ea.firebaseapp.com',
+    databaseURL: 'https://dashboard-earth-c28ea.firebaseio.com',
+    projectId: 'dashboard-earth-c28ea',
+    storageBucket: 'dashboard-earth-c28ea.appspot.com',
+    messagingSenderId: 57421375169,
+  };
 
-  // let myApp = initializeApp(firebaseConfig);
+  initializeApp(firebaseConfig);
 
   return (
     <SafeAreaProvider>

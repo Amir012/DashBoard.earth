@@ -56,10 +56,10 @@ const MorePathTab = ({ programList, loading, navigation, GroupsData }) => {
           bounces={false}
           showsVerticalScrollIndicator={false}
         >
-          {/* <View style={styles.morePathRowView}>
+          <View style={styles.morePathRowView}>
             <Text style={styles.morePathHeadingText}>{'WHAT’S A PATH?'}</Text>
             <Union />
-          </View> */}
+          </View>
           <FlatList
             data={programList}
             contentContainerStyle={{ marginTop: 8, marginBottom: 40 }}
