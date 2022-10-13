@@ -202,9 +202,10 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
               trackName: singleTrackdata?.track?.name,
             }
           );
-          navigation.navigate('ProgramSelection', { key: 'fromOnboaring' });
+          
+          navigation.navigate('PathOnboarding', { key: 'fromOnboaring' });
         } else {
-          navigation.navigate('OnboardingGoal');
+          navigation.navigate('PathOnboarding');
         }
       } else {
         navigation.navigate('OnboardingCityScreen', {

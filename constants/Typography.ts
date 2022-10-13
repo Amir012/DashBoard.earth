@@ -98,6 +98,21 @@ export default {
     fontFamily: 'gilroy-bold',
     lineHeight: 68,
   },
+  SubHeader1: {
+    fontSize: 20,
+    fontFamily: 'gilroy-bold',
+    lineHeight: 24,
+  },
+  SubHeader2: {
+    fontSize: 14,
+    fontFamily: 'gilroy-bold',
+    lineHeight: 18,
+  },
+  BodyText: {
+    fontSize: 15,
+    fontFamily: 'gilroy-bold',
+    lineHeight: 20,
+  },
   Headinglarge: {
     fontSize: 35,
     fontFamily: 'gilroy-bold',
@@ -163,6 +178,16 @@ export default {
     fontSize: 61,
     fontFamily: 'DelaGothicOne-Regular',
     lineHeight: 63,
+  },
+  hideButton: {
+    fontSize: 12,
+    fontFamily: 'gilroy-bold',
+    lineHeight: 20,
+  },
+  loadMoreButton: {
+    fontSize: 15,
+    fontFamily: 'gilroy-bold',
+    lineHeight: 20,
   },
   CongratsHeader: {
     fontSize: 24,

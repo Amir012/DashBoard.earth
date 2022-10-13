@@ -1,4 +1,12 @@
-import { FlatList, View, Text, ScrollView, StatusBar, TouchableOpacity, Image } from 'react-native';
+import {
+  FlatList,
+  View,
+  Text,
+  ScrollView,
+  StatusBar,
+  TouchableOpacity,
+  Image,
+} from 'react-native';
 import { default as ProgressImage } from 'react-native-image-progress';
 import { styles } from './styles';
 import * as React from 'react';
@@ -37,9 +45,7 @@ import { useRecoilValue } from 'recoil';
 import { countValue, ProgramImpact } from './ProgramRefectorFunction';
 import WhoCompleted from 'screens/ActionScreen/components/WhoCompleted';
 import { useFocusEffect } from '@react-navigation/native';
-import {
-  MatureTreeRecuringCA,
-} from './components/subComponents/RecurringCareAction';
+import { MatureTreeRecuringCA } from './components/subComponents/RecurringCareAction';
 import { getRecurringDay } from './components/subComponents/DateDisplay';
 import {
   CallDeepLinkAnalytic,
@@ -89,6 +95,11 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
   const ref = React.useRef<FlatList>(null);
   const [createUserMembershipFortrack] = useMutation(ADD_USER_TO_PROGRAM);
   const [ObjectsData, setObjectsData] = React.useState();
+  const impactTitle = LanguageTranslation('IMPACTS', language[0]);
+  const impactDescription = LanguageTranslation(
+    'PATH_IMPACT_DESCRIPTION',
+    language[0]
+  );
 
   const { data, loading, error } = useQuery(GET_PROGRAM_TRACK_ACTIONS, {
     variables: { trackId, userId: loggedInUserId, location: userLocation },
@@ -105,19 +116,19 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
     fetchPolicy: 'network-only',
   });
 
-  const [objectImpact, { data: ObjectImpactData, loading: ObjectImpactLoading }] = useLazyQuery(
-    USER_INPUT_OBJECT_IMPACTS,
-    {
-      fetchPolicy: 'network-only',
-    }
-  );
+  const [
+    objectImpact,
+    { data: ObjectImpactData, loading: ObjectImpactLoading },
+  ] = useLazyQuery(USER_INPUT_OBJECT_IMPACTS, {
+    fetchPolicy: 'network-only',
+  });
 
-  const [socialAction, { data: socialActionData, loading: socialActionLoading }] = useLazyQuery(
-    GET_SOCIAL_ACTION_AND_IMPACT,
-    {
-      fetchPolicy: 'network-only',
-    }
-  );
+  const [
+    socialAction,
+    { data: socialActionData, loading: socialActionLoading },
+  ] = useLazyQuery(GET_SOCIAL_ACTION_AND_IMPACT, {
+    fetchPolicy: 'network-only',
+  });
 
   useFocusEffect(
     React.useCallback(() => {
@@ -127,12 +138,10 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
     }, [])
   );
 
-  const [getObjectCareAction, { data: TreesData, loading: TreesLoading }] = useLazyQuery(
-    GET_PROGRAM_OBJECT_CARE_ACTIONS,
-    {
+  const [getObjectCareAction, { data: TreesData, loading: TreesLoading }] =
+    useLazyQuery(GET_PROGRAM_OBJECT_CARE_ACTIONS, {
       fetchPolicy: 'network-only',
-    }
-  );
+    });
 
   React.useEffect(() => {
     socialAction({
@@ -153,15 +162,21 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
     }
   }, [data, loading]);
 
-  const { data: impactData, loading: impactLoading } = useQuery(GET_PROGRAM_IMPACTS_LIST, {
-    variables: { trackId },
-    fetchPolicy: 'network-only',
-  });
+  const { data: impactData, loading: impactLoading } = useQuery(
+    GET_PROGRAM_IMPACTS_LIST,
+    {
+      variables: { trackId },
+      fetchPolicy: 'network-only',
+    }
+  );
 
-  const { data: memberData, loading: memberLoading } = useQuery(GET_USER_MEMBERSHIP, {
-    variables: { id: loggedInUserId },
-    fetchPolicy: 'network-only',
-  });
+  const { data: memberData, loading: memberLoading } = useQuery(
+    GET_USER_MEMBERSHIP,
+    {
+      variables: { id: loggedInUserId },
+      fetchPolicy: 'network-only',
+    }
+  );
 
   const { data: localeLeaderData, loading: localeLeaderLoading } = useQuery(
     GET_PROGRAM_LOCALE_LEADER,
@@ -196,7 +211,10 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
       combindedArray = [...matureActionsArray];
       array = [...array, ...matureActionsArray];
       combindedArray?.map((item, index) => {
-        if (!isToday && ['Now', 'Today'].includes(getRecurringDay(item, TreesData))) {
+        if (
+          !isToday &&
+          ['Now', 'Today'].includes(getRecurringDay(item, TreesData))
+        ) {
           isToday = true;
           setGetspecificindex(index);
         }
@@ -206,7 +224,10 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
   };
 
   React.useEffect(() => {
-    if (getspecificindex >= 0 && completeActionsData?.length > goodToKnowList?.length) {
+    if (
+      getspecificindex >= 0 &&
+      completeActionsData?.length > goodToKnowList?.length
+    ) {
       ref.current?.scrollToIndex({
         index: goodToKnowList?.length + getspecificindex,
         viewPosition: 0.4,
@@ -241,7 +262,11 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
     if (!currentuserlocalLeaderLoading && currentuserlocalLeaderData) {
       setIsLeader(getIsLeader(currentuserlocalLeaderData));
     }
-  }, [currentuserlocalLeaderData, currentuserlocalLeaderLoading, currentuserlocalLeaderError]);
+  }, [
+    currentuserlocalLeaderData,
+    currentuserlocalLeaderLoading,
+    currentuserlocalLeaderError,
+  ]);
 
   useFocusEffect(
     React.useCallback(() => {
@@ -253,7 +278,10 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
   );
 
   React.useEffect(() => {
-    if (TreesData?.track?.objects?.nodes?.length > 0 && objectTypeData?.length > 0) {
+    if (
+      TreesData?.track?.objects?.nodes?.length > 0 &&
+      objectTypeData?.length > 0
+    ) {
       const ObjectData: any = [];
       objectTypeData?.map((item) => {
         const result = TreesData?.track?.objects?.nodes.filter(
@@ -307,7 +335,9 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
     setIndexState(data?.index);
   };
 
-  const checkSvg = trackDetail?.icon?.url.substr(trackDetail?.icon?.url.length - 3);
+  const checkSvg = trackDetail?.icon?.url.substr(
+    trackDetail?.icon?.url.length - 3
+  );
 
   const handleBack = () => {
     if (previousScreen) {
@@ -339,31 +369,43 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
             bounces={false}
           >
             <Image
-              style={[{ tintColor: colorProps ? colorProps : Colors.boldBlue }, styles.img]}
+              style={[
+                { tintColor: colorProps ? colorProps : Colors.boldBlue },
+                styles.img,
+              ]}
               source={require('../../assets/images/Backgroudholding.png')}
             />
             <TouchableOpacity style={styles.backButton} onPress={handleBack}>
               <BackWhite width={18} color={Colors.touchResponsiveItems} />
             </TouchableOpacity>
             <View style={styles.positionView}>
-              <Text style={[styles.titleText, Typography.OnboardingType]} numberOfLines={1}>
+              <Text
+                style={[styles.titleText, Typography.OnboardingType]}
+                numberOfLines={1}
+              >
                 {trackDetail?.localeStrings?.name}
               </Text>
-              <Text style={[styles.descriptionText, Typography.Label]}>{displayOwner}</Text>
+              <Text style={[styles.descriptionText, Typography.Label]}>
+                {displayOwner}
+              </Text>
             </View>
 
             {trackDetail?.icon?.url || trackDetail?.photo?.url ? (
               <View style={styles.indicatorView}>
                 {checkSvg != 'svg' && checkSvg != undefined ? (
                   <ProgressImage
-                    renderIndicator={() => <ActivityIndicator color={Colors.warmNaturalType} />}
+                    renderIndicator={() => (
+                      <ActivityIndicator color={Colors.warmNaturalType} />
+                    )}
                     borderRadius={100}
                     style={styles.animatedImage}
                     source={{ uri: trackDetail?.icon?.url }}
                   />
                 ) : (
                   <ProgressImage
-                    renderIndicator={() => <ActivityIndicator color={Colors.warmNaturalType} />}
+                    renderIndicator={() => (
+                      <ActivityIndicator color={Colors.warmNaturalType} />
+                    )}
                     borderRadius={100}
                     style={[styles.animatedImage]}
                     source={{ uri: trackDetail?.photo?.url }}
@@ -385,26 +427,28 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
                     Typography.memberText,
                   ]}
                   completors={
-                    TrackMemberData?.tracks?.nodes[0]?.userTracks?.nodes?.map((a) => a.user) || []
+                    TrackMemberData?.tracks?.nodes[0]?.userTracks?.nodes?.map(
+                      (a) => a.user
+                    ) || []
                   }
                   members
                   totalCount={
-                    TrackMemberData?.tracks?.nodes[0]?.userTracks?.totalCount ?? 'undefined'
+                    TrackMemberData?.tracks?.nodes[0]?.userTracks?.totalCount ??
+                    'undefined'
                   }
                 />
               </View>
             ) : null}
 
-            {impactDataArray?.length > 0 && (
+            {impactDataArray?.length > 0 ? (
               <>
                 <Text style={[styles.heading, Typography.HeadingSmall]}>
-                  {`${trackDetail?.localeStrings?.name} ${LanguageTranslation(
-                    'IMPACTS',
-                    language[0]
-                  )}`}
+                  {impactTitle ? impactTitle : 'Estimated impacts'}
                 </Text>
                 <Text style={[styles.subHeading, Typography.Label]}>
-                  {trackDetail?.localeStrings?.discoveryDescription}
+                  {impactDescription
+                    ? impactDescription
+                    : 'From Actions members have taken so far'}
                 </Text>
                 <View style={{ marginRight: 26, marginLeft: 13 }}>
                   <FlatList
@@ -415,10 +459,15 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
                     data={impactDataArray}
                     renderItem={({ item }: any) => (
                       <View style={styles.infoView}>
-                        <Text style={[styles.infoNumbers, Typography.ImpactNumeric]}>
+                        <Text
+                          style={[styles.infoNumbers, Typography.ImpactNumeric]}
+                        >
                           {countValue(item)}
                         </Text>
-                        <Text style={[styles.infoDetail, Typography.Label]} numberOfLines={3}>
+                        <Text
+                          style={[styles.infoDetail, Typography.Label]}
+                          numberOfLines={3}
+                        >
                           {item?.description}
                         </Text>
                       </View>
@@ -427,6 +476,10 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
                   />
                 </View>
               </>
+            ) : (
+              <Text style={[styles.subHeadingOne, Typography.Label]}>
+                {trackDetail?.localeStrings?.discoveryDescription}
+              </Text>
             )}
             {completeActionsData?.length > 0 && (
               <View
@@ -459,7 +512,11 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
               </View>
             )}
             {socialActionData?.userActions?.nodes?.length > 0 && (
-              <SocialCard data={socialActionData} />
+              <SocialCard
+                data={socialActionData}
+                trackName={trackDetail?.localeStrings?.name}
+                navigation={navigation}
+              />
             )}
             {ObjectsData?.length > 0 && (
               <View style={{ marginHorizontal: 26 }}>
@@ -477,12 +534,18 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
               trackDetail={trackDetail}
               isLeader={isLeader}
               data={data}
-              groupName={data?.track?.groupsByTrackGroupTrackIdAndGroupId?.nodes[0]?.name}
+              groupName={
+                data?.track?.groupsByTrackGroupTrackIdAndGroupId?.nodes[0]?.name
+              }
             />
           </ScrollView>
         </>
       ) : (
-        <ActivityIndicator style={{ flex: 1 }} color={Colors.boldGreenGround} size="small" />
+        <ActivityIndicator
+          style={{ flex: 1 }}
+          color={Colors.boldGreenGround}
+          size='small'
+        />
       )}
     </View>
   );

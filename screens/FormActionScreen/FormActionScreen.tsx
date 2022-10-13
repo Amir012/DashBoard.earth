@@ -47,7 +47,7 @@ interface Props {
 
 const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
   const language = useRecoilState(LanguageData);
-  const { userActionItemId, ownerId, questionsList, formId, description, title, stepData } =
+  const { userActionItemId, userActionId, ownerId, questionsList, formId, description, title, stepData } =
     route.params;
   const [error, setError] = useState(false);
   const [state, setState] = useState(false);
@@ -374,7 +374,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
       setUserFormId(data?.userForms?.nodes[0]?.id);
     } else {
       if (formId) {
-        createUserForm({ variables: { formId } }).then((res) => {
+        createUserForm({ variables: { formId, userActionId, userActionItemId } }).then((res) => {
           setUserFormId(res?.data?.createUserForm?.userForm?.id);
         });
       }

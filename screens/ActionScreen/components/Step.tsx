@@ -1,5 +1,11 @@
 import React from 'react';
-import { StyleSheet, View, Image, TouchableOpacity, Platform } from 'react-native';
+import {
+  StyleSheet,
+  View,
+  Image,
+  TouchableOpacity,
+  Platform,
+} from 'react-native';
 import TitleText from 'components/TitleText';
 import Colors from 'constants/Colors';
 import Duration from 'components/Duration';
@@ -11,6 +17,7 @@ interface Props {
   onPressItem: () => void;
   timeRequired: any;
   isActive: boolean;
+  rejected: boolean;
   // isRequired: boolean;
 }
 
@@ -19,12 +26,26 @@ const Step: React.FC<Props> = ({
   timeRequired,
   onPressItem,
   isActive,
+  rejected,
   // isRequired,
 }) => {
   if (Platform.OS !== 'android') {
     return (
       <View style={styles.container}>
-        <View style={isActive ? styles.contentWrapperActive : styles.contentWrapper}>
+        <View
+          style={
+            (isActive ? styles.contentWrapperActive : styles.contentWrapper,
+            {
+              backgroundColor: rejected
+                ? Colors.milanoRed
+                : isActive
+                ? Colors?.newGroundGreen
+                : Colors.activeButtonColor,
+              borderRadius: 15,
+              flex: 1,
+            })
+          }
+        >
           <TouchableOpacity
             disabled={isActive}
             style={styles.contentContainer}
@@ -39,16 +60,41 @@ const Step: React.FC<Props> = ({
             />
           </TouchableOpacity>
         </View>
-        <TouchableOpacity onPress={onPressItem} disabled={isActive} style={styles.checkboxWrapper}>
-          {isActive ? (
-            <Image
-              source={images.actionActive}
-              style={{ width: '100%', height: '100%', tintColor: Colors.boldGreenGround }}
-            />
+        <TouchableOpacity
+          onPress={onPressItem}
+          disabled={isActive}
+          style={styles.checkboxWrapper}
+        >
+          {isActive || rejected ? (
+            <>
+              {rejected ? (
+                <Image
+                  source={require('../../../assets/images/XCircle.png')}
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    tintColor: Colors.milanoRed,
+                  }}
+                />
+              ) : (
+                <Image
+                  source={images.actionActive}
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    tintColor: Colors.boldGreenGround,
+                  }}
+                />
+              )}
+            </>
           ) : (
             <Image
               source={images.actionDeactive}
-              style={{ width: '100%', height: '100%', tintColor: Colors.boldGreenGround }}
+              style={{
+                width: '100%',
+                height: '100%',
+                tintColor: Colors.activeButtonColor,
+              }}
             />
           )}
         </TouchableOpacity>
@@ -57,8 +103,25 @@ const Step: React.FC<Props> = ({
   }
   return (
     <View style={styles.container}>
-      <View style={isActive ? styles.contentWrapperActive : styles.contentWrapper}>
-        <TouchableOpacity disabled={isActive} style={styles.contentContainer} onPress={onPressItem}>
+      <View
+        style={
+          (isActive ? styles.contentWrapperActive : styles.contentWrapper,
+          {
+            backgroundColor: rejected
+              ? Colors.milanoRed
+              : isActive
+              ? Colors.newGroundGreen
+              : Colors?.activeButtonColor,
+            borderRadius: 15,
+            flex: 1,
+          })
+        }
+      >
+        <TouchableOpacity
+          disabled={isActive}
+          style={styles.contentContainer}
+          onPress={onPressItem}
+        >
           <TitleText style={styles.titleText}>{title}</TitleText>
           <Duration
             icon={<Time />}
@@ -72,12 +135,20 @@ const Step: React.FC<Props> = ({
         {isActive ? (
           <Image
             source={images.actionActive}
-            style={{ width: '100%', height: '100%', tintColor: Colors.boldGreenGround }}
+            style={{
+              width: '100%',
+              height: '100%',
+              tintColor: rejected ? Colors.milanoRed : Colors.boldGreenGround,
+            }}
           />
         ) : (
           <Image
             source={images.actionDeactive}
-            style={{ width: '100%', height: '100%', tintColor: Colors.boldGreenGround }}
+            style={{
+              width: '100%',
+              height: '100%',
+              tintColor: rejected ? Colors.milanoRed : Colors.boldGreenGround,
+            }}
           />
         )}
       </View>

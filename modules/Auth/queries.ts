@@ -167,6 +167,13 @@ export const SAVED_USER_ACTION = gql`
         nodes {
           updatedAt
           action {
+            trackActions {
+              nodes {
+                track {
+                  name
+                }
+              }
+            }
             localeStrings {
               title
               callToAction

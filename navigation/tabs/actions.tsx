@@ -1,5 +1,8 @@
 import React, { useEffect } from 'react';
-import { createStackNavigator, CardStyleInterpolators } from '@react-navigation/stack';
+import {
+  createStackNavigator,
+  CardStyleInterpolators,
+} from '@react-navigation/stack';
 import ActionScreen from 'screens/ActionScreen';
 import { ActionsTabParamList } from './types';
 import { useSegment } from '../../hooks/useSegment';
@@ -19,6 +22,7 @@ import CompostMoreInfo from 'screens/ImpactScreens/CompostMoreInfo';
 import DefaultCongratsScreen from 'screens/defaultScreen/defaultCongratsScreen';
 import GreatJobOverlay from 'screens/MapScreen/components/WellDoneOverlay/GreatJobOverlay';
 import YardCongratsScreen from 'screens/ActionScreen/YardTreeFlow/YardCongratsScreen';
+import PathDiscoverScreen from 'screens/Paths/PathDiscoverScreen';
 
 const ActionsStack = createStackNavigator<ActionsTabParamList>();
 
@@ -35,24 +39,30 @@ function ActionsNavigator({ navigation, route, ...others }) {
 
   return (
     <ActionsStack.Navigator
-      initialRouteName="ProgramDiscoveryList"
+      initialRouteName='ProgramDiscoveryList'
       screenOptions={{
         headerShown: false,
       }}
     >
-      <ActionsStack.Screen name="ProgramDiscoveryList">
-        {(props) => <ProgramDiscoverScreen {...props} route={route} navigation={navigation} />}
+      <ActionsStack.Screen name='ProgramDiscoveryList'>
+        {(props) => (
+          <PathDiscoverScreen
+            {...props}
+            route={route}
+            navigation={navigation}
+          />
+        )}
       </ActionsStack.Screen>
 
       <ActionsStack.Screen
-        name="FormActionScreen"
+        name='FormActionScreen'
         component={FormActionScreen}
         options={{
           headerShown: false,
         }}
       />
       <ActionsStack.Screen
-        name="YardCongratsScreen"
+        name='YardCongratsScreen'
         component={YardCongratsScreen}
         options={{
           gestureEnabled: false,
@@ -60,21 +70,21 @@ function ActionsNavigator({ navigation, route, ...others }) {
         }}
       />
       <ActionsStack.Screen
-        name="NiceJob"
+        name='NiceJob'
         component={NiceJobCongrats}
         options={() => ({
           headerShown: false,
         })}
       />
       <ActionsStack.Screen
-        name="GreatJobOverlay"
+        name='GreatJobOverlay'
         component={GreatJobOverlay}
         options={{
           headerShown: false,
         }}
       />
       <ActionsStack.Screen
-        name="CompostLogScreen"
+        name='CompostLogScreen'
         component={CompostLogScreen}
         options={{
           gestureEnabled: false,
@@ -82,7 +92,7 @@ function ActionsNavigator({ navigation, route, ...others }) {
         }}
       />
       <ActionsStack.Screen
-        name="DefaultCongratsScreen"
+        name='DefaultCongratsScreen'
         component={DefaultCongratsScreen}
         options={{
           gestureEnabled: false,
@@ -90,7 +100,7 @@ function ActionsNavigator({ navigation, route, ...others }) {
         }}
       />
       <ActionsStack.Screen
-        name="CompostMoreInfo"
+        name='CompostMoreInfo'
         component={CompostMoreInfo}
         options={{
           headerShown: false,
@@ -98,7 +108,7 @@ function ActionsNavigator({ navigation, route, ...others }) {
         }}
       />
       <ActionsStack.Screen
-        name="YardTreeHomeScreen"
+        name='YardTreeHomeScreen'
         component={YardTreeHome}
         options={{
           headerShown: false,
@@ -107,7 +117,7 @@ function ActionsNavigator({ navigation, route, ...others }) {
       />
 
       <ActionsStack.Screen
-        name="NiceJobModal"
+        name='NiceJobModal'
         component={NiceJobModal}
         options={() => ({
           headerShown: false,
@@ -115,14 +125,14 @@ function ActionsNavigator({ navigation, route, ...others }) {
         })}
       />
       <ActionsStack.Screen
-        name="ActionScreen"
+        name='ActionScreen'
         component={ActionScreen}
         options={() => ({
           headerShown: false,
         })}
       />
       <ActionsStack.Screen
-        name="ProgramsDetail"
+        name='ProgramsDetail'
         component={ProgramsDetail}
         options={{
           gestureEnabled: false,
@@ -130,14 +140,14 @@ function ActionsNavigator({ navigation, route, ...others }) {
         }}
       />
       <ActionsStack.Screen
-        name="ProgramsLeaderDashBoard"
+        name='ProgramsLeaderDashBoard'
         component={ProgramLeaderDashboard}
         options={{
           headerShown: false,
         }}
       />
       <ActionsStack.Screen
-        name="LeaderActionResponse"
+        name='LeaderActionResponse'
         component={LeaderActionResponse}
         options={{
           headerShown: false,

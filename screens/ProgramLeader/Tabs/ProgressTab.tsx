@@ -7,6 +7,9 @@ import { LanguageData } from 'services/state';
 import { DisplayNameProfile } from 'utils/DisplayNameProfile';
 import { DaysDifference } from 'utils/DaysDifference';
 import { styles } from './styles';
+import Colors from 'constants/Colors';
+import { ActivityIndicator } from 'react-native-paper';
+import { default as ProgressImage } from 'react-native-image-progress';
 
 const ProgressTab = (userData) => {
   const [ProgressData, setProgressData] = React.useState([]);
@@ -51,10 +54,12 @@ const ProgressTab = (userData) => {
             return (
               <View style={styles.progressContainer}>
                 {item?.user?.profilePicture?.url ? (
-                  <Image
-                    style={styles.verifyProfileImg}
-                    source={{ uri: item?.user?.profilePicture?.url }}
-                  />
+                  <ProgressImage
+                  renderIndicator={() => <ActivityIndicator color={Colors.warmNeutralGround} />}
+                  style={styles.verifyProfileImg}
+                  source={{ uri: item?.user?.profilePicture?.url }}
+                  borderRadius={100}
+                />
                 ) : (
                   <View style={[styles.verifyLeaderView]}>
                     <Text style={[styles.memberLeaderText, Typography.HeadingSmall]}>

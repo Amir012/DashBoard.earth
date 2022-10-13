@@ -686,6 +686,7 @@ export const GET_NEED_TO_VERIFY_ACTIONS = gql`
         nodes {
           displayName
           userActions(
+            orderBy: UPDATED_AT_ASC
             condition: { complete: true, trackId: $trackId }
             filter: {
               verified: { notEqualTo: true }
@@ -693,13 +694,27 @@ export const GET_NEED_TO_VERIFY_ACTIONS = gql`
             }
           ) {
             nodes {
+              track{
+                localeStrings{
+                  name
+                }
+              }
               createdAt
               id
               verified
               rejected
               action {
+                id
+                owner {
+                  organizationProfileByOrganizationId {
+                    localeStrings {
+                      name
+                    }
+                  }
+                }
                 localeStrings {
                   title
+                  discoveryDescription
                   notificationText
                 }
                 photo
@@ -710,15 +725,55 @@ export const GET_NEED_TO_VERIFY_ACTIONS = gql`
               }
               userActionItems(condition: { complete: true }) {
                 nodes {
+                  rejected
                   createdAt
                   id
+                  userForms {
+                    nodes {
+                      userAnswers {
+                        nodes {
+                          question{
+                            name
+                          }
+                          questionId
+                          numeric
+                          text
+                        }
+                      }
+                      form {
+                        questions {
+                          totalCount
+                          nodes {
+                            id
+                            name
+                          }
+                        }
+                      }
+                    }
+                  }
                   user {
                     profilePicture
                     displayName
                   }
                   actionItem {
+                    itemType {
+                      slug
+                    }
+                    timeRequired {
+                      hours
+                      minutes
+                      seconds
+                      days
+                      months
+                      years
+                    }
+                    localeStrings {
+                      notificationText
+                      callToAction
+                    }
                     selfVerifiable
                   }
+                  verified
                   image
                   action {
                     localeStrings {
@@ -1075,7 +1130,15 @@ export const GET_SOCIAL_ACTION_AND_IMPACT = gql`
           displayName
           profilePicture
         }
+        track {
+          name
+          id
+        }
         action {
+          ownerId
+          dataTags
+          id
+          title
           activityFeedText
           impactsByActionImpactActionIdAndImpactId(
             filter: { dataTags: { contains: "order-1" } }
@@ -1100,9 +1163,9 @@ export const GET_SINGLE_TRACK_NAME = gql`
 `;
 
 export const GET_SINGLE_ACTION_NAME = gql`
-query getActionName($actionId: UUID!) {
-  action(id: $actionId) {
-    title
+  query getActionName($actionId: UUID!) {
+    action(id: $actionId) {
+      title
+    }
   }
-}
 `;

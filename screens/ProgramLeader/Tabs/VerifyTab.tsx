@@ -17,7 +17,13 @@ interface Props {
   trackId: any;
 }
 
-const VerifyTab: React.FC<Props> = ({ userData, trackId, trackName, groupName }) => {
+const VerifyTab: React.FC<Props> = ({
+  userData,
+  trackId,
+  trackName,
+  groupId,
+  groupName,
+}) => {
   const { Segment } = useSegment();
   const navigation = useNavigation();
   const language = useRecoilState(LanguageData);
@@ -38,15 +44,17 @@ const VerifyTab: React.FC<Props> = ({ userData, trackId, trackName, groupName })
       actionTitle,
       userActionId,
     });
-    navigation.navigate('LeaderActionScreen', {
-      params: item,
+    navigation.navigate('ProgramLeaderActionScreen', {
+      actionRecord: item,
       trackId,
-      groupName,
-      trackName,
-      actionTitle,
-      userActionId,
+      groupId,
     });
   };
+
+  const getItemVerified = (item) => {
+    let totalCount = item?.userActionItems?.nodes?.filter((item)=> item?.verified !== item?.rejected);
+    return totalCount?.length;
+  }
 
   return (
     <View style={styles.memberMain}>
@@ -55,62 +63,108 @@ const VerifyTab: React.FC<Props> = ({ userData, trackId, trackName, groupName })
           {LanguageTranslation('ACTIONS_NEEDING_VERIFICATION', language[0])}
         </Text>
         <Text style={[styles.verifySubHeading, Typography.Label]}>
-          {LanguageTranslation('PLEASE_RESPOND_WITHIN_2', language[0])}
+          Respond to all submissions within 2 days
+          {/* {LanguageTranslation('PLEASE_RESPOND_WITHIN_2', language[0])} */}
         </Text>
       </View>
       {userData?.length > 0 ? (
         <View>
           {userData?.map((item) => {
             return (
-              <TouchableOpacity style={styles.verifyContainer} onPress={() => handlePress(item)}>
-                <ProgressImage
-                  renderIndicator={() => <ActivityIndicator color={Colors.warmNaturalType} />}
-                  style={styles.verifyImg}
-                  borderTopLeftRadius={10}
-                  borderTopRightRadius={10}
-                  source={{ uri: item?.image ? item?.image?.url : item?.action?.photo?.url }}
-                />
-                <View style={styles.verifyRow}>
-                  {item?.user?.profilePicture?.url ? (
-                    <Image
-                      style={styles.verifyProfileImg}
-                      source={{ uri: item?.user?.profilePicture?.url }}
-                    />
-                  ) : (
-                    <View style={[styles.verifyLeaderView]}>
-                      <Text style={[styles.memberLeaderText, Typography.HeadingSmall]}>
-                        {`${DisplayNameProfile(item?.user)}`}
+              <TouchableOpacity
+                style={[styles.verifyContainerMain, {backgroundColor: getItemVerified(item) === 0 ? Colors.accentYellow : Colors.accentCoral}]}
+                onPress={() => handlePress(item)}
+              >
+                <View style={styles.verifyContainer}>
+                  <ProgressImage
+                    renderIndicator={() => (
+                      <ActivityIndicator color={Colors.warmNaturalType} />
+                    )}
+                    style={styles.verifyImg}
+                    borderTopLeftRadius={10}
+                    borderTopRightRadius={10}
+                    source={{
+                      uri: item?.action?.photo?.url,
+                    }}
+                  />
+                  <View style={styles.verifyRow}>
+                    {item?.user?.profilePicture?.url ? (
+                      <Image
+                        style={styles.verifyProfileImg}
+                        source={{ uri: item?.user?.profilePicture?.url }}
+                      />
+                    ) : (
+                      <View style={[styles.verifyLeaderView]}>
+                        <Text
+                          style={[
+                            styles.memberLeaderText,
+                            Typography.HeadingSmall,
+                          ]}
+                        >
+                          {`${DisplayNameProfile(item?.user)}`}
+                        </Text>
+                      </View>
+                    )}
+                    <View style={styles.verifyUserInfoContainer}>
+                      <Text
+                        style={[styles.verifyUserName, Typography.HeadingSmall]}
+                        numberOfLines={1}
+                      >
+                        {item?.user?.displayName}
+                      </Text>
+                      <Text
+                        style={[styles.verifyDescription, Typography.hyperLink]}
+                        numberOfLines={2}
+                      >
+                        {item?.action?.localeStrings?.title}
                       </Text>
                     </View>
-                  )}
-                  <View style={styles.verifyUserInfoContainer}>
-                    <Text
-                      style={[styles.verifyUserName, Typography.HeadingSmall]}
-                      numberOfLines={1}
-                    >
-                      {item?.user?.displayName}
-                    </Text>
-                    <Text
-                      style={[styles.verifyDescription, Typography.hyperLink]}
-                      numberOfLines={2}
-                    >
-                      {item?.action?.localeStrings?.title}
-                    </Text>
                   </View>
+                  <Text
+                    style={[styles.verifyDueDateText, Typography.Label]}
+                  >{` ${DaysDifference(item)} ${daysAgo.replace(
+                    '(X)',
+                    ''
+                  )}  ${LanguageTranslation(
+                    'RESPONSE_DUE',
+                    language[0]
+                  )} `}</Text>
                 </View>
-                <Text style={[styles.verifyDueDateText, Typography.Label]}>{` ${DaysDifference(
-                  item
-                )} ${daysAgo.replace('(X)', '')}  ${LanguageTranslation(
-                  'RESPONSE_DUE',
-                  language[0]
-                )} `}</Text>
+                {getItemVerified(item) === 0? 
+                  <View style={styles.verifyTabRowView}>
+                    <Text style={styles.reviewedText} numberOfLines={1}>
+                      {'start review'}
+                    </Text>
+                    <TouchableOpacity
+                      onPress={() => handlePress(item)}
+                      style={{ alignSelf: 'flex-end' }}
+                    >
+                      <Text style={styles.continueBtnText}>start now</Text>
+                    </TouchableOpacity>
+                  </View>
+                :
+                  <View style={styles.verifyTabRowView}>
+                    <Text style={styles.reviewedText} numberOfLines={1}>
+                      {`${getItemVerified(item)}/${item?.userActionItems?.nodes?.length} items reviewed`}
+                    </Text>
+                    <TouchableOpacity
+                      onPress={() => handlePress(item)}
+                      style={{ alignSelf: 'flex-end' }}
+                    >
+                      <Text style={styles.continueBtnText}>Continue</Text>
+                    </TouchableOpacity>
+                  </View>
+                }
               </TouchableOpacity>
             );
           })}
         </View>
       ) : (
         <View style={styles.verifyContainer}>
-          <Text style={[styles.verifyEmptyText, Typography.HeadingSmall]} numberOfLines={2}>
+          <Text
+            style={[styles.verifyEmptyText, Typography.HeadingSmall]}
+            numberOfLines={2}
+          >
             {'No action available for verification'}
           </Text>
         </View>

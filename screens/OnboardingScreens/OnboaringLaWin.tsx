@@ -1,5 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { ScrollView, View, Animated, Text, TouchableOpacity, ImageBackground } from 'react-native';
+import {
+  ScrollView,
+  View,
+  Animated,
+  Text,
+  TouchableOpacity,
+  ImageBackground,
+} from 'react-native';
 import Button from 'components/Button';
 import Colors from 'constants/Colors';
 import CactusRight from 'assets/svg/CactusRight.svg';
@@ -44,13 +51,20 @@ const OnboardingWin: React.FC<Props> = ({ navigation, route }) => {
   return (
     <Screen>
       <ScrollView contentContainerStyle={sharedStyles.laWinContainer}>
-        <Animated.View style={[sharedStyles.laWinImageRight, { height: size, width: width }]}>
+        <Animated.View
+          style={[sharedStyles.laWinImageRight, { height: size, width: width }]}
+        >
           <CactusRight style={[{ transform: [{ scale: 1.2 }] }]} />
         </Animated.View>
-        <Animated.View style={[sharedStyles.laWinImageLeft, { height: size, width: width }]}>
+        <Animated.View
+          style={[sharedStyles.laWinImageLeft, { height: size, width: width }]}
+        >
           <CactusLeft style={[{ transform: [{ scale: 1.2 }] }]} />
         </Animated.View>
-        <TouchableOpacity style={sharedStyles.laWinBackButton} onPress={() => navigation.goBack()}>
+        <TouchableOpacity
+          style={sharedStyles.laWinBackButton}
+          onPress={() => navigation.goBack()}
+        >
           <BackBold width={18} color={Colors.touchResponsiveItems} />
         </TouchableOpacity>
         <ImageBackground
@@ -64,13 +78,20 @@ const OnboardingWin: React.FC<Props> = ({ navigation, route }) => {
         <Text style={[sharedStyles.laWinDesText, Typography.HeadingSmall]}>
           {LanguageTranslation('ONBOARDING_SCREEN_SIX_2', language[0])}
         </Text>
-        <Text style={[sharedStyles.laWinGaintText, Typography.XLImpactNumber]}>{'46,053'}</Text>
+        <Text style={[sharedStyles.laWinGaintText, Typography.XLImpactNumber]}>
+          {'46,053'}
+        </Text>
         <TitleText style={[sharedStyles.laWinSubTitleText, Typography.Label]}>
           {LanguageTranslation('ONBOARDING_SCREEN_SIX_3', language[0])}
         </TitleText>
         <View style={sharedStyles.laWinRowView}>
           <View style={{ width: '45%' }}>
-            <Text style={[sharedStyles.laWinNumericText, Typography.LargeImpactNumber]}>
+            <Text
+              style={[
+                sharedStyles.laWinNumericText,
+                Typography.LargeImpactNumber,
+              ]}
+            >
               {'74K'}
             </Text>
             <Text style={[sharedStyles.laWinDetailText, Typography.Label]}>
@@ -78,7 +99,12 @@ const OnboardingWin: React.FC<Props> = ({ navigation, route }) => {
             </Text>
           </View>
           <View style={{ width: '45%' }}>
-            <Text style={[sharedStyles.laWinNumericTextOne, Typography.LargeImpactNumber]}>
+            <Text
+              style={[
+                sharedStyles.laWinNumericTextOne,
+                Typography.LargeImpactNumber,
+              ]}
+            >
               {'5,019'}
             </Text>
             <Text style={[sharedStyles.laWinDetailText, Typography.Label]}>
@@ -88,7 +114,7 @@ const OnboardingWin: React.FC<Props> = ({ navigation, route }) => {
         </View>
         <Button
           style={sharedStyles.laWinButton}
-          type="primary"
+          type='primary'
           label={LanguageTranslation('NEXT', language[0])}
           onPress={() => handlePress()}
         />

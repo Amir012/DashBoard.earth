@@ -84,7 +84,8 @@ const SignInScreen: React.FC = ({ navigation }) => {
             isLoggedIn: await AsyncStorage.getItem(ACCESS_TOKEN),
           },
         });
-        navigation.navigate('Root');
+        
+        navigation.replace('Root');
       }
     })();
   }, [loginResponse]);

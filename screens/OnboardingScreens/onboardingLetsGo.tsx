@@ -1,5 +1,10 @@
 import React from 'react';
-import { ScrollView, Text, TouchableOpacity, ImageBackground } from 'react-native';
+import {
+  ScrollView,
+  Text,
+  TouchableOpacity,
+  ImageBackground,
+} from 'react-native';
 import Button from 'components/Button';
 import Colors from 'constants/Colors';
 import Screen from 'components/Screen';
@@ -22,13 +27,18 @@ const OnboardingLetsGo: React.FC<Props> = ({ navigation, route }) => {
     Segment.track('onboarding - screen 6 onboarding complete');
     analytics.track('onboarding - programs options');
     Segment.track('onboarding - programs options');
-    navigation.navigate('ProgramSelection', { Previous_Screen: 'LAWin' });
+    navigation.navigate('WelcomeScreen', {
+      Previous_Screen: 'LAWin',
+    });
   };
 
   return (
     <Screen style={{ backgroundColor: Colors.boldBlue }}>
       <ScrollView contentContainerStyle={sharedStyles.letsGoContainer}>
-        <TouchableOpacity style={sharedStyles.laWinBackButton} onPress={() => navigation.goBack()}>
+        <TouchableOpacity
+          style={sharedStyles.laWinBackButton}
+          onPress={() => navigation.goBack()}
+        >
           <BackWhite width={18} color={Colors.touchResponsiveItems} />
         </TouchableOpacity>
         <Text style={[sharedStyles.letsGoDesText, Typography.OnboardingType]}>
@@ -36,13 +46,16 @@ const OnboardingLetsGo: React.FC<Props> = ({ navigation, route }) => {
         </Text>
         <ImageBackground
           style={sharedStyles.letsGoBackImg}
-          resizeMode="cover"
+          resizeMode='cover'
           source={require('../../assets/images/OnboardingGo.png')}
         >
           <Button
             style={sharedStyles.letsGoButton}
-            type="primary"
-            label={LanguageTranslation('ONBOARDING_SCREEN_SEVEN_2', language[0])}
+            type='primary'
+            label={LanguageTranslation(
+              'ONBOARDING_SCREEN_SEVEN_2',
+              language[0]
+            )}
             onPress={() => handlePress()}
           />
         </ImageBackground>
