@@ -105,17 +105,17 @@ const PathDiscoverScreen = ({ navigation, route }) => {
     fetchPolicy: 'network-only',
   });
 
-  const [getMoreProgramTracks, { data: programTrackData, loading: programTrackLoading }] = useLazyQuery(
-    GET_PROGRAM_TRACKS,
-    {
-      fetchPolicy: 'no-cache',
-    }
-  );
-
-  const [getUserLocation, { data: locationData, loading: locationLoading }] =
-  useLazyQuery(GET_USER_LOCATION, {
+  const [
+    getMoreProgramTracks,
+    { data: programTrackData, loading: programTrackLoading },
+  ] = useLazyQuery(GET_PROGRAM_TRACKS, {
     fetchPolicy: 'no-cache',
   });
+
+  const [getUserLocation, { data: locationData, loading: locationLoading }] =
+    useLazyQuery(GET_USER_LOCATION, {
+      fetchPolicy: 'no-cache',
+    });
 
   const [getGroups, { data: GroupsData }] = useLazyQuery(GET_GROUPS, {
     fetchPolicy: 'no-cache',
@@ -131,8 +131,8 @@ const PathDiscoverScreen = ({ navigation, route }) => {
               userId: userId,
               location: {
                 type: 'Point',
-                coordinates: locationData?.userSettings?.nodes[0]?.location?.geojson
-                  ?.coordinates || [0, 0],
+                coordinates: locationData?.userSettings?.nodes[0]?.location
+                  ?.geojson?.coordinates || [0, 0],
               },
             },
           });
@@ -148,11 +148,11 @@ const PathDiscoverScreen = ({ navigation, route }) => {
         ],
       };
       setLocation(location);
-        if (locationData?.userSettings?.nodes[0]?.bounds) {
-          setLocationForBounds(locationData?.userSettings?.nodes[0]?.bounds);
-        } else {
-          setLocationForBounds(null);
-        }
+      if (locationData?.userSettings?.nodes[0]?.bounds) {
+        setLocationForBounds(locationData?.userSettings?.nodes[0]?.bounds);
+      } else {
+        setLocationForBounds(null);
+      }
       getGroups({
         variables: {
           location: {
@@ -197,16 +197,17 @@ const PathDiscoverScreen = ({ navigation, route }) => {
           });
         }
       });
-      array?.map((item)=> 
-      {
-        let existTrack = userTracksData?.userTracks?.nodes?.find((value)=> value?.trackId === item?.id)
-        if(!existTrack){
-          finalArray.push(item)
+      array?.map((item) => {
+        let existTrack = userTracksData?.userTracks?.nodes?.find(
+          (value) => value?.trackId === item?.id
+        );
+        if (!existTrack) {
+          finalArray.push(item);
         }
       });
       finalArray.sort(function (a, b) {
         return a?.feedOrder - b?.feedOrder;
-      });  
+      });
       setProgramsList([...finalArray]);
       setLoadingTrack(false);
     }
@@ -233,9 +234,9 @@ const PathDiscoverScreen = ({ navigation, route }) => {
       setLoadingTrack(true);
     }
     if (data && data?.userTracks && !loading && objectTypeData) {
-      if(data?.userTracks?.nodes?.length <= 0 ){
-        navigation.navigate('PathOnboarding')
-      }else{
+      if (data?.userTracks?.nodes?.length <= 0) {
+        navigation.navigate('PathOnboarding');
+      } else {
         let completeData: any = [];
         const trackIds = [
           ...new Set(data?.userTracks?.nodes?.map((item) => item?.track?.id)),
@@ -271,7 +272,6 @@ const PathDiscoverScreen = ({ navigation, route }) => {
       }
     }
   }, [data]);
-
 
   const [userLanguage, { data: languageData, loading: languageLoading }] =
     useLazyQuery(GET_LANGUAGE_VARIABLES, {
@@ -361,14 +361,14 @@ const PathDiscoverScreen = ({ navigation, route }) => {
   );
 
   const [userTracks, { data: userTracksData, loading: TrackDataLoading }] =
-  useLazyQuery(GET_USER_TRACKS, {
-    fetchPolicy: 'network-only',
-  });
+    useLazyQuery(GET_USER_TRACKS, {
+      fetchPolicy: 'network-only',
+    });
 
   const [trackName, { data: trackNameData, loading: TrackLoading }] =
-  useLazyQuery(GET_TRACK_NAME, {
-    fetchPolicy: 'network-only',
-  });
+    useLazyQuery(GET_TRACK_NAME, {
+      fetchPolicy: 'network-only',
+    });
 
   useEffect(() => {
     if (hasBranchDeepLinkValue === false) {
@@ -526,7 +526,6 @@ const PathDiscoverScreen = ({ navigation, route }) => {
     }
   }, [userTracksData, trackNameData, programTrackEntered]);
 
-
   useEffect(() => {
     if (languageData && !languageLoading) {
       setLanguageData(languageData);
@@ -556,9 +555,7 @@ const PathDiscoverScreen = ({ navigation, route }) => {
   return (
     <View style={styles.main}>
       <View style={styles.background} />
-      <PathTabBar 
-        navigation={navigation} 
-        route={route}>
+      <PathTabBar navigation={navigation} route={route}>
         {(selectedTab: string) => {
           switch (selectedTab) {
             case TABS.MYPATHS:
@@ -571,12 +568,13 @@ const PathDiscoverScreen = ({ navigation, route }) => {
               );
             case TABS.MOREPATHS:
               return (
-                  <MorePathTab 
-                    programList={programsList}
-                    loading={loadingTrack}
-                    GroupsData={GroupsData}
-                    navigation={navigation}/>
-                );
+                <MorePathTab
+                  programList={programsList}
+                  loading={loadingTrack}
+                  GroupsData={GroupsData}
+                  navigation={navigation}
+                />
+              );
             default:
           }
         }}
