@@ -1,6 +1,12 @@
 # Dashboard.Earth React Native with Expo
 
-## Running the Mobile App Locally
+## Overview
+
+Dashboard.Earth creates mobile apps for iOS and Android using React Native with Expo.  Expo is a React Native build system that handles platform specific configuration, App building and signing, and generally makes it much easier to create apps for both platforms with a single JS or Typescript codebase.
+
+Expo docs can be found here: https://docs.expo.dev/ 
+
+## Running the Android and iOS Apps Locally
 
 Requirements:
 NodeJS 16.17.1
@@ -54,10 +60,10 @@ Once you have signed up and have your own account, you will need to request a DB
 
 Since Expo can generate both iOS and Android binaries, and these two platforms have different rules for securely signing builds, there are different requirements for making builds.
 
-###Android
+### Android
 For Android builds you do not need to have further credentials to make builds, although you will need them to submit builds for production.  With only Expo credentials and access to the Expo dashboard Organization account, you will be able to create .apk files, which can be installed directly on any Android device for testing.
 
-###iOS
+### iOS
 For iOS builds, Expo requires the user authenticate their Appstore Connect account.  To be added as a developer in Appstore Connect, contact a developer with admin access or request access from joris@dashboard.earth or ops@dashboard.earth.  Once a `.api` binary build file is generated with EAS build, the binary must be downloaded, and then uploaded to AppStore Connect with the Apple transporter application (can be installed on a mac via the appstore).
 
 *NOTE: EAS provides an automatic submission function `EAS submit` that can automatically build then upload to AppStore Connect and the Google Play Console.  Since we have just recently migrated to EAS, this functionality has not been tested and we are still uploading builds manually for the time being.  In the future this should be figured out and tested, as it will unlock CICD processes that can be triggered via github actions.  It would be a great improvement to the build process if it were automated based on commits in github.
