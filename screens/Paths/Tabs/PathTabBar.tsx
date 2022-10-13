@@ -1,7 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { View, TouchableOpacity, Text } from 'react-native';
 import { useRecoilState, useRecoilValue } from 'recoil';
-import { deepLinkModal, LanguageData, LoggedInUserId } from '../../../services/state';
+import {
+  deepLinkModal,
+  LanguageData,
+  LoggedInUserId,
+} from '../../../services/state';
 import { styles } from './styles';
 import { TABS } from '../PathConstants';
 import Colors from 'constants/Colors';
@@ -70,7 +74,7 @@ interface TabProps {
   children: (selectedTab: string) => React.ReactNode;
 }
 
-const PathTabBar: React.FC<TabProps> = ({navigation, children, route }) => {
+const PathTabBar: React.FC<TabProps> = ({ navigation, children, route }) => {
   const [selectedTab, setSelectedTab] = useState(TABS.MYPATHS);
   const language = useRecoilValue(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);

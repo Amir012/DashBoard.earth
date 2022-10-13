@@ -42,6 +42,13 @@ const MorePathTab = ({ programList, loading, navigation, GroupsData }) => {
   const handleFooter = () => {
     console.log('handle Footer');
   };
+  const EmptyComponent = () => {
+    return (
+      <Text style={styles.emptyText}>
+        {'You have joined all available paths'}
+      </Text>
+    );
+  };
 
   return (
     <SafeAreaView style={styles.morePathMain}>
@@ -56,10 +63,10 @@ const MorePathTab = ({ programList, loading, navigation, GroupsData }) => {
           bounces={false}
           showsVerticalScrollIndicator={false}
         >
-          <View style={styles.morePathRowView}>
+          {/* <View style={styles.morePathRowView}>
             <Text style={styles.morePathHeadingText}>{'WHAT’S A PATH?'}</Text>
             <Union />
-          </View>
+          </View> */}
           <FlatList
             data={programList}
             contentContainerStyle={{ marginTop: 8, marginBottom: 40 }}
@@ -67,6 +74,7 @@ const MorePathTab = ({ programList, loading, navigation, GroupsData }) => {
             keyExtractor={(item: { id: string }) => item.id}
             // ListFooterComponent={<PathFooter onPress={handleFooter} />}
             showsVerticalScrollIndicator={false}
+            ListEmptyComponent={<EmptyComponent />}
             renderItem={({ item }: any) => (
               <TouchableOpacity
                 onPress={() => handleNavigation(item)}
@@ -92,7 +100,8 @@ const MorePathTab = ({ programList, loading, navigation, GroupsData }) => {
                 <Button
                   onPress={() => handleNavigation(item)}
                   style={styles.morePathBtn}
-                  label={LanguageTranslation('Learn_more', language)}
+                  // label={LanguageTranslation('Learn_more', language)}
+                  label={"Take Action"}
                 />
                 {item?.new ? (
                   <View style={styles.morePathNewView}>

@@ -40,7 +40,7 @@ const ProgramCongrats: React.FC<Props> = ({ route }) => {
         <Button
           style={styles.congratsBtn}
           label={LanguageTranslation('GET_STARTED', language[0])}
-          onPress={() =>
+          onPress={() => {
             navigation.navigate('Root', {
               screen: mainScreen ? mainScreen : 'Programs',
               params: {
@@ -52,8 +52,8 @@ const ProgramCongrats: React.FC<Props> = ({ route }) => {
                   previousScreen: 'ProgramCongrats',
                 },
               },
-            })
-          }
+            });
+          }}
         />
       </View>
     </View>

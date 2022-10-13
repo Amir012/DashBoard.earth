@@ -80,27 +80,39 @@ const MyPathTab = ({ navigation, PathData, loading }) => {
         >
           <FlatList
             data={data}
-            contentContainerStyle={{ marginTop: 8, marginBottom:40 }}
+            contentContainerStyle={{ marginTop: 8, marginBottom: 40 }}
             bounces={false}
             keyExtractor={(item: { id: string }) => item.id}
             // ListFooterComponent={<PathFooter onPress={handleFooter} />}
             showsVerticalScrollIndicator={false}
             renderItem={({ item }: any) => (
-              <TouchableOpacity onPress={()=>handleTakeAction(item)} style={styles.morePathMainContainer}>
+              <TouchableOpacity
+                onPress={() => handleTakeAction(item)}
+                style={styles.morePathMainContainer}
+              >
                 <View style={styles.morePathSubContainer}>
                   <ProgressImage
-                    renderIndicator={() => <ActivityIndicator color={Colors.boldGreenGround} />}
+                    renderIndicator={() => (
+                      <ActivityIndicator color={Colors.boldGreenGround} />
+                    )}
                     style={styles.morePathImage}
                     source={{ uri: item?.photo?.url }}
                     borderTopLeftRadius={15}
                     borderTopRightRadius={15}
                   />
-                  <Text style={styles.morePathTitle}>{item?.localeStrings?.name} </Text>
+                  <Text style={styles.morePathTitle}>
+                    {item?.localeStrings?.name}{' '}
+                  </Text>
                   <Text style={styles.morePathDescription} numberOfLines={2}>
                     {item?.localeStrings?.description}{' '}
                   </Text>
                 </View>
-                <Button onPress={()=>handleTakeAction(item)} style={styles.morePathBtn} label={LanguageTranslation('Learn_more', language)} />
+                <Button
+                  onPress={() => handleTakeAction(item)}
+                  style={styles.morePathBtn}
+                  // label={LanguageTranslation('Learn_more', language)}
+                  label={'Take Action'}
+                />
                 {item?.new ? (
                   <View style={styles.morePathNewView}>
                     <Text style={styles.morePathNewtext}>new</Text>
@@ -116,13 +128,9 @@ const MyPathTab = ({ navigation, PathData, loading }) => {
 };
 export default MyPathTab;
 
-
-
-
-
-
 //
-{/* <FlatList
+{
+  /* <FlatList
 data={data}
 contentContainerStyle={{ marginBottom: 16 }}
 bounces={false}
@@ -207,4 +215,5 @@ renderItem={({ item, index }: any) => (
     )}
   </>
 )}
-/> */}
+/> */
+}
