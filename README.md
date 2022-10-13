@@ -47,7 +47,7 @@ Expo EAS has it's own CLI, which you need to install in order to create builds:
 npm install --global expo-cli
 ```
 
-## Credentials
+## Making Builds for iOS and Android
 Before making builds, you will need the proper credentials.  You will need developer access to the DBE Expo account.  You will first need to make your own Expo account here: https://expo.dev/ 
 
 Once you have signed up and have your own account, you will need to request a DBE admin member of Expo to add you to the `dashboard` organization account.  joris@dashboard.earth or ops@dashboard.earth can help you with that if there is not another admin developer available to add you.
