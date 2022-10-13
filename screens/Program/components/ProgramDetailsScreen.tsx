@@ -13,7 +13,12 @@ import { ActivityIndicator } from 'react-native-paper';
 import { useLazyQuery, useMutation } from '@apollo/client';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
-import { BranchParamsList, deepLinkModal, hasBranchDeepLink, LanguageData } from 'services/state';
+import {
+  BranchParamsList,
+  deepLinkModal,
+  hasBranchDeepLink,
+  LanguageData,
+} from 'services/state';
 import { LanguageTranslation } from 'utils/LanguageData';
 
 import {
@@ -39,25 +44,31 @@ const ProgramDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
   const [disabledMe, setDisabledMe] = React.useState(true);
   const ParamsList = useRecoilValue(BranchParamsList);
   const hasBranchDeepLinkValue = useRecoilValue(hasBranchDeepLink);
-
   const [createUserMembershipFortrack] = useMutation(ADD_USER_TO_PROGRAM, {});
 
   const [createGroupMembership] = useMutation(ADD_GROUP_MEMBERSHIP, {});
 
   React.useEffect(() => {
-    if (GroupsData?.groups?.nodes?.length > 0 && Data?.trackGroups?.nodes?.length > 0) {
+    if (
+      GroupsData?.groups?.nodes?.length > 0 &&
+      Data?.trackGroups?.nodes?.length > 0
+    ) {
       const data = Data?.trackGroups?.nodes?.find((item) =>
-        GroupsData?.groups?.nodes?.find((value) => item?.group?.id === value?.id)
+        GroupsData?.groups?.nodes?.find(
+          (value) => item?.group?.id === value?.id
+        )
       );
 
       setGroupId(data?.group?.id);
     }
   }, [GroupsData]);
 
-  const [GetUSerTrackQuery, { data: trackData, loading: trackLoading, error: trackError }] =
-    useLazyQuery(GET_USER_PROGRAM_TRACKS, {
-      fetchPolicy: 'network-only',
-    });
+  const [
+    GetUSerTrackQuery,
+    { data: trackData, loading: trackLoading, error: trackError },
+  ] = useLazyQuery(GET_USER_PROGRAM_TRACKS, {
+    fetchPolicy: 'network-only',
+  });
 
   React.useEffect(() => {
     (async () => {
@@ -73,7 +84,9 @@ const ProgramDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
 
   React.useEffect(() => {
     if (trackData) {
-      const alreadyEnroll = trackData?.userTracks?.nodes?.find((item) => item?.userId === UserID);
+      const alreadyEnroll = trackData?.userTracks?.nodes?.find(
+        (item) => item?.userId === UserID
+      );
       if (alreadyEnroll) {
         setDisabledMe(false);
         setAlreadyEnrolled(true);
@@ -131,7 +144,9 @@ const ProgramDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
     const permission = await Notifications.requestPermissionsAsync();
     if (permission?.status === 'granted') {
       analytics.people_set({ $notifcations_preferences: 'yes' });
-      analytics.track('notifications preferences', { 'notifcations settings': 'yes' });
+      analytics.track('notifications preferences', {
+        'notifcations settings': 'yes',
+      });
       Segment.trackWithProperties('notifications preferences', {
         'notifcations settings': 'yes',
       });
@@ -140,7 +155,9 @@ const ProgramDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
       });
     } else if (permission?.status === 'denied') {
       analytics.people_set({ $notifcations_preferences: 'no' });
-      analytics.track('notifications preferences', { 'notifcations settings': 'no' });
+      analytics.track('notifications preferences', {
+        'notifcations settings': 'no',
+      });
       Segment.trackWithProperties('notifications preferences', {
         'notifcations settings': 'no',
       });
@@ -161,22 +178,33 @@ const ProgramDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
   return (
     <View style={styles.detailContainer}>
       <TouchableOpacity style={styles.detailHeader} onPress={handleBack}>
-        {!deepLinkkey ? <BackBold width={18} color={Colors.touchResponsiveItems} /> : null}
+        {!deepLinkkey ? (
+          <BackBold width={18} color={Colors.touchResponsiveItems} />
+        ) : null}
       </TouchableOpacity>
       <Text style={styles.detailHeaderTitle}>{Data?.localeStrings?.name}</Text>
       <RegularText style={[styles.detailSubTitle, Typography.Label]}>
         {LanguageTranslation('WITH', language[0])} {Data?.owner?.displayName}
       </RegularText>
-      <ScrollView showsVerticalScrollIndicator={false} style={styles.detailModalContant}>
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        style={styles.detailModalContant}
+      >
         <View style={[{ alignItems: 'center' }, styles.detailImage]}>
           <ActivityIndicator
             style={[{ position: 'absolute' }, styles.detailImage]}
             color={Colors.boldGreenGround}
             size={'small'}
           />
-          <Image style={styles.detailImage} resizeMode="cover" source={{ uri: Data?.photo?.url }} />
+          <Image
+            style={styles.detailImage}
+            resizeMode='cover'
+            source={{ uri: Data?.photo?.url }}
+          />
         </View>
-        <Markdown style={mdStyles}>{Data?.localeStrings?.richDescription ?? 'undefined'}</Markdown>
+        <Markdown style={mdStyles}>
+          {Data?.localeStrings?.richDescription ?? 'undefined'}
+        </Markdown>
         <View style={styles.detailButtonContainer}>
           {!loading ? (
             <Button
@@ -187,7 +215,7 @@ const ProgramDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
               onPress={handleGetStarted}
             />
           ) : (
-            <ActivityIndicator color={Colors.lightGreen} size="small" />
+            <ActivityIndicator color={Colors.lightGreen} size='small' />
           )}
         </View>
       </ScrollView>
