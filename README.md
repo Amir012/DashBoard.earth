@@ -9,11 +9,12 @@ Expo docs can be found here: https://docs.expo.dev/
 ## Running the Android and iOS Apps Locally
 
 Requirements:
-NodeJS 16.17.1
+- NodeJS 16.17.1
+- Expo CLI
 
 *You can use Node Version Manager, or ASDF version manager.  a `.tool-versions` file is included for ASDF that sets the NodeJS version.*
 
-Pre-requisite - Install the Expo cli:
+Install the Expo cli:
 ```
 npm install --global expo-cli
 ```
