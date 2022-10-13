@@ -7,8 +7,7 @@ NodeJS 16.17.1
 
 *You can use Node Version Manager, or ASDF version manager.  a `.tool-versions` file is included for ASDF that sets the NodeJS version.*
 
-Pre-requisites:
-Install the Expo cli:
+Pre-requisite - Install the Expo cli:
 ```
 npm install --global expo-cli
 ```
