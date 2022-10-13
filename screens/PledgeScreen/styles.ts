@@ -50,7 +50,7 @@ export const styles = StyleSheet.create({
     ...Typography.Bodyregular,
     alignSelf: 'center',
     marginLeft: 15,
-    marginRight: 15,
+    marginRight: 26,
     color: Colors.black,
   },
   pledgeBtn: {

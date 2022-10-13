@@ -70,6 +70,9 @@ export const styles = StyleSheet.create({
     borderTopLeftRadius: 13,
     borderTopRightRadius: 13,
   },
+  verifyContainerOne: {
+    backgroundColor: Colors.waterGreen,
+  },
   verifyLeaderView: {
     height: 62,
     width: 62,
@@ -105,8 +108,8 @@ export const styles = StyleSheet.create({
   },
   verifyEmptyText: {
     color: Colors.primaryGround900,
-    paddingVertical: 16,
-    paddingHorizontal: 16,
+    paddingVertical: 20,
+    paddingHorizontal: 26,
   },
   verifyDescription: {
     color: Colors.primaryGround900,
