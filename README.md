@@ -31,3 +31,13 @@ To get the Expo Go app, visit: https://expo.dev/client
 *NOTE: Yarn must be run anytime we add or remove a local package.  Once Expo is running, saving code changes will hot reload the app running in Expo Go on local devices and in application simulators, however when adding or removing packages Expo may need to be stopped and restarted.  Sometimes these changes also require the Expo GO app in simulators or on local devices to be restarted.  `CMD r` will restart Expo Go, but sometimes gets stuck.  `CMD CTRL z` will open
 Expo Go tools, once opened there is a button to restart the application.*
 
+## Making Builds For Testing and Production
+We use Expo EAS (Expo Application Services) to create builds for testing and for deployment to production.  We generate 2 types of binary build files, `.ipa` files for iOS, and `.apk` files for Android.  
+
+*NOTE: `.apk` is an older format, Android is now also using `.aab` (android app bundle) format.  We have not switched to this format yet, but Expo EAS can generate these .aab files, and we should test that format and start using it eventually.
+
+Expo EAS has it's own CLI, which you need to install in order to create builds:
+```
+npm install --global expo-cli
+```
+
