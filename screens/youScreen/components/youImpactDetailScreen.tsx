@@ -131,27 +131,32 @@ const YouImpactDetailScreen: React.FC<Props> = ({
                         <View style={styles.impactHorizontalBorderOne} />
                         <View style={styles.impactRowView}>
                           <View style={styles.BoxStyle}>
-                            <TitleText style={[styles.impact1_2]}>
-                              {getImpactUnitValue1_2(item,impactData1_2)}
-                            </TitleText>
-                            <TitleText
-                              style={[styles.smallTextTilte, Typography.Label]}
-                              numberOfLines={2}
-                            >
-                              {getImpactDiscription1_('2', item)}
-                            </TitleText>
+                          {getImpactUnitValue1_2(item,impactData1_2)>0 &&
+                            <>
+                              <TitleText style={[styles.impact1_2]}>
+                                {getImpactUnitValue1_2(item,impactData1_2)}
+                              </TitleText>
+                              <TitleText
+                                style={[styles.smallTextTilte, Typography.Label]}
+                                numberOfLines={2}
+                              >
+                                {getImpactDiscription1_('2', item)}
+                              </TitleText>
+                            </>}
                           </View>
                           <View style={styles.impactVerticalBorderOne} />
                           <View style={styles.BoxStyle}>
-                            <TitleText style={[styles.impact1_3]}>
-                              {getImpactUnitValue1_3(item,impactData1_3)}
-                            </TitleText>
-                            <TitleText
-                              style={[styles.smallTextTilte, Typography.Label]}
-                              numberOfLines={2}
-                            >
-                              {getImpactDiscription1_('3', item)}
-                            </TitleText>
+                            {getImpactUnitValue1_3(item,impactData1_3)> 0 &&
+                            <>
+                              <TitleText style={[styles.impact1_3]}>
+                                {getImpactUnitValue1_3(item,impactData1_3)}
+                              </TitleText>
+                              <TitleText
+                                style={[styles.smallTextTilte, Typography.Label]}
+                                numberOfLines={2}>
+                                {getImpactDiscription1_('3', item)}
+                              </TitleText>
+                            </>}
                           </View>
                         </View>
                       </View>
