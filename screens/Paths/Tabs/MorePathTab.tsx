@@ -59,68 +59,72 @@ const MorePathTab = ({ programList, loading, navigation, GroupsData }) => {
           style={{ justifyContent: 'center', flex: 1 }}
           color={Colors.boldGreenGround}
         />
-      ) : (
-        <ScrollView
-          style={styles.morePathScroll}
-          bounces={false}
-          showsVerticalScrollIndicator={false}
-        >
-          {/* <View style={styles.morePathRowView}>
-            <Text style={styles.morePathHeadingText}>
-              {subTitle ? subTitle : 'WHAT’S A PATH?'}
-            </Text>
-            <Union />
-          </View> */}
-          <FlatList
-            data={programList}
-            contentContainerStyle={{ marginTop: 16, marginBottom: 40 }}
+      ) : 
+        <>
+          {programList?.length > 0 ?
+          <ScrollView
+            style={styles.morePathScroll}
             bounces={false}
-            keyExtractor={(item: { id: string }) => item.id}
-            // ListFooterComponent={<PathFooter onPress={handleFooter} />}
             showsVerticalScrollIndicator={false}
-            ListEmptyComponent={<EmptyComponent />}
-            renderItem={({ item }: any) => (
-              <TouchableOpacity
-                onPress={() => handleNavigation(item)}
-                style={styles.morePathMainContainer}
-              >
-                <View style={styles.morePathSubContainer}>
-                  <ProgressImage
-                    renderIndicator={() => (
-                      <ActivityIndicator color={Colors.boldGreenGround} />
-                    )}
-                    style={styles.morePathImage}
-                    source={{ uri: item?.photo?.url }}
-                    borderTopLeftRadius={15}
-                    borderTopRightRadius={15}
-                  />
-                  <Text style={styles.morePathTitle}>
-                    {item?.localeStrings?.name}{' '}
-                  </Text>
-                  <Text style={[styles.actionCardSubTitleText]}>
-                    {LanguageTranslation('WITH', language)}{' '}
-                    {item?.owner?.displayName}
-                  </Text>
-                  <Text style={styles.morePathDescription} numberOfLines={4}>
-                    {item?.localeStrings?.description}{' '}
-                  </Text>
-                </View>
-                <Button
+          >
+            {/* <View style={styles.morePathRowView}>
+              <Text style={styles.morePathHeadingText}>
+                {subTitle ? subTitle : 'WHAT’S A PATH?'}
+              </Text>
+              <Union />
+            </View> */}
+            <FlatList
+              data={programList}
+              contentContainerStyle={{ marginTop: 16, marginBottom: 40 }}
+              bounces={false}
+              keyExtractor={(item: { id: string }) => item.id}
+              // ListFooterComponent={<PathFooter onPress={handleFooter} />}
+              showsVerticalScrollIndicator={false}
+              renderItem={({ item }: any) => (
+                <TouchableOpacity
                   onPress={() => handleNavigation(item)}
-                  style={styles.morePathBtn}
-                  // label={LanguageTranslation('Learn_more', language)}
-                  label={'Take Action'}
-                />
-                {item?.new ? (
-                  <View style={styles.morePathNewView}>
-                    <Text style={styles.morePathNewtext}>new</Text>
+                  style={styles.morePathMainContainer}
+                >
+                  <View style={styles.morePathSubContainer}>
+                    <ProgressImage
+                      renderIndicator={() => (
+                        <ActivityIndicator color={Colors.boldGreenGround} />
+                      )}
+                      style={styles.morePathImage}
+                      source={{ uri: item?.photo?.url }}
+                      borderTopLeftRadius={15}
+                      borderTopRightRadius={15}
+                    />
+                    <Text style={styles.morePathTitle}>
+                      {item?.localeStrings?.name}{' '}
+                    </Text>
+                    <Text style={[styles.actionCardSubTitleText]}>
+                      {LanguageTranslation('WITH', language)}{' '}
+                      {item?.owner?.displayName}
+                    </Text>
+                    <Text style={styles.morePathDescription} numberOfLines={4}>
+                      {item?.localeStrings?.description}{' '}
+                    </Text>
                   </View>
-                ) : null}
-              </TouchableOpacity>
-            )}
-          />
-        </ScrollView>
-      )}
+                  <Button
+                    onPress={() => handleNavigation(item)}
+                    style={styles.morePathBtn}
+                    // label={LanguageTranslation('Learn_more', language)}
+                    label={'Take Action'}
+                  />
+                  {item?.new ? (
+                    <View style={styles.morePathNewView}>
+                      <Text style={styles.morePathNewtext}>new</Text>
+                    </View>
+                  ) : null}
+                </TouchableOpacity>
+              )}
+            />
+          </ScrollView>
+           : 
+           <EmptyComponent />}
+        </>
+      }
     </SafeAreaView>
   );
 };
