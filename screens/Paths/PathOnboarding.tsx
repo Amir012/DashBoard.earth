@@ -48,6 +48,7 @@ import { analytics } from 'services/analytics';
 import { ActivityIndicator } from 'react-native-paper';
 import Colors from 'constants/Colors';
 import { LanguageTranslation } from 'utils/LanguageData';
+import ProgramActionCard from '../Program/components/ProgramActionCard';
 
 const PathOnboarding = ({ navigation, route }) => {
   const handleFooter = () => {
@@ -68,11 +69,19 @@ const PathOnboarding = ({ navigation, route }) => {
   const ParamsList = useRecoilValue(BranchParamsList);
   const hasBranchDeepLinkValue = useRecoilValue(hasBranchDeepLink);
   const [selectionModal, setSelectionModal] = useState(false);
-
   const { Segment } = useSegment();
   const [programsList, setProgramsList] = useState([]);
   const [loadingTrack, setLoadingTrack] = useState(true);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
+  const subTitle = LanguageTranslation('ALL_PATHS_SUBTITLE', language);
+  const allPathTitle = LanguageTranslation(
+    'PATHS_NAVIGATION_ALL_PATHS',
+    language
+  );
+  const PathDescription = LanguageTranslation(
+    'ALL_PATHS_DESCRIPTION',
+    language
+  );
 
   const handleNavigation = (item) => {
     analytics.track('navigation - programs preview', {
@@ -370,19 +379,23 @@ const PathOnboarding = ({ navigation, route }) => {
           bounces={false}
           showsVerticalScrollIndicator={false}
         >
-          <Text style={styles.pathOnboardingHeading}>{'All Paths'}</Text>
+          <Text style={styles.pathOnboardingHeading}>
+            {allPathTitle ? allPathTitle : 'All Paths'}
+          </Text>
           <View style={styles.pathOnboardingRowView}>
-            <Text style={styles.morePathHeadingText}>{'WHAT’S A PATH?'}</Text>
+            <Text style={styles.morePathHeadingText}>
+              {subTitle ? subTitle : 'WHAT’S A PATH?'}
+            </Text>
             <Union />
           </View>
           <Text style={styles.pathOnboardingSubHeading}>
-            {
-              'Pick one or more paths to guide your actions and track your impact.'
-            }
+            {PathDescription
+              ? PathDescription
+              : 'Pick one or more paths to guide your actions and track your impact.'}
           </Text>
           <FlatList
             data={programsList}
-            contentContainerStyle={{ marginVertical: 8 }}
+            contentContainerStyle={{ marginVertical: 16 }}
             bounces={false}
             keyExtractor={(item: { id: string }) => item.id}
             // ListFooterComponent={<PathFooter onPress={handleFooter} />}
@@ -405,7 +418,7 @@ const PathOnboarding = ({ navigation, route }) => {
                   <Text style={styles.morePathTitle}>
                     {item?.localeStrings?.name}{' '}
                   </Text>
-                  <Text style={styles.morePathDescription} numberOfLines={2}>
+                  <Text style={styles.morePathDescription} numberOfLines={4}>
                     {item?.localeStrings?.description}{' '}
                   </Text>
                 </View>

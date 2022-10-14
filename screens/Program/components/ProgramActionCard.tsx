@@ -8,12 +8,17 @@ import { LanguageTranslation } from 'utils/LanguageData';
 import CustomActivityIndicator from './ActivityIndicator';
 import { analytics } from 'services/analytics';
 import { useSegment } from 'hooks/useSegment';
-import AttentionBellIcon from 'assets/svg/AttentionBellToday.svg'
+import AttentionBellIcon from 'assets/svg/AttentionBellToday.svg';
 import { styles } from './styles';
 interface Props {}
-const ProgramActionCard: React.FC<Props> = ({ screenName, onPress, item, navigation }) => {
+const ProgramActionCard: React.FC<Props> = ({
+  screenName,
+  onPress,
+  item,
+  navigation,
+}) => {
   const language = useRecoilState(LanguageData);
-  const {Segment} = useSegment();
+  const { Segment } = useSegment();
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const setOwnerId = useSetRecoilState(OwnerID);
   const setTrackId = useSetRecoilState(TrackId);
@@ -52,20 +57,39 @@ const ProgramActionCard: React.FC<Props> = ({ screenName, onPress, item, navigat
             style={[styles.actionCardImage, { position: 'absolute' }]}
             color={Colors.boldBlue}
           />
-          <Image style={styles.actionCardImage} source={{ uri: item?.photo?.url }} />
+          <Image
+            style={styles.actionCardImage}
+            source={{ uri: item?.photo?.url }}
+          />
         </View>
-        <View style={{flexDirection: 'row'}}>
-          <Text style={[styles.actionCardTitle,{flex: item?.careActionDueDate? 0.8 : 1}, Typography.HeadingSmall]}>
+        <View style={{ flexDirection: 'row' }}>
+          <Text
+            style={[
+              styles.actionCardTitle,
+              { flex: item?.careActionDueDate ? 0.8 : 1 },
+              Typography.HeadingSmall,
+            ]}
+          >
             {item?.localeStrings?.name}
           </Text>
-          {item?.careActionDueDate ?
-            <AttentionBellIcon style={{marginHorizontal:26, marginTop:22,right:0,position:'absolute'}} /> :
-            null}
+          {item?.careActionDueDate ? (
+            <AttentionBellIcon
+              style={{
+                marginHorizontal: 26,
+                marginTop: 22,
+                right: 0,
+                position: 'absolute',
+              }}
+            />
+          ) : null}
         </View>
         <Text style={[styles.actionCardSubTitleText, Typography.Label]}>
           {LanguageTranslation('WITH', language[0])} {item?.owner?.displayName}
         </Text>
-        <Text style={[styles.actionCardDescriptionText, Typography.Bodyregular]} numberOfLines={4}>
+        <Text
+          style={[styles.actionCardDescriptionText, Typography.Bodyregular]}
+          numberOfLines={4}
+        >
           {item?.localeStrings?.description}
         </Text>
       </View>
@@ -79,7 +103,9 @@ const ProgramActionCard: React.FC<Props> = ({ screenName, onPress, item, navigat
           </Text>
         ) : (
           <Text style={[styles.actionCardBtnText, Typography.ButtonCopy]}>
-            {item ? `${LanguageTranslation('TAKE_ACTION', language[0])}` : 'Add Program'}
+            {item
+              ? `${LanguageTranslation('TAKE_ACTION', language[0])}`
+              : 'Add Program'}
           </Text>
         )}
       </TouchableOpacity>

@@ -12,6 +12,7 @@ import Colors from 'constants/Colors';
 import { analytics } from 'services/analytics';
 import { useSegment } from 'hooks/useSegment';
 import NewDot from 'assets/svg/newDot.svg';
+import { LanguageTranslation } from 'utils/LanguageData';
 
 interface TabItemProps {
   title: string;
@@ -81,6 +82,14 @@ const PathTabBar: React.FC<TabProps> = ({ navigation, children, route }) => {
   const deeplinkModalValue = useRecoilValue(deepLinkModal);
   const [loadingNextScreen, isDataFromPreviousScreen] = useState(true);
   const { Segment } = useSegment();
+  const morePathTitle = LanguageTranslation(
+    'PATHS_NAVIGATION_MORE_PATHS',
+    language
+  );
+  const myPathTitle = LanguageTranslation(
+    'PATHS_NAVIGATION_ALL_PATHS',
+    language
+  );
 
   useEffect(() => {
     if (route?.params?.child?.trackId && deeplinkModalValue === false) {
@@ -117,13 +126,13 @@ const PathTabBar: React.FC<TabProps> = ({ navigation, children, route }) => {
       <View style={styles.container}>
         <TabItem
           isActive={selectedTab === TABS.MYPATHS}
-          title={'My Paths'}
+          title={myPathTitle ? myPathTitle : 'My Paths'}
           onPress={handleMemberPress}
           left={true}
         />
         <TabItem
           isActive={selectedTab === TABS.MOREPATHS}
-          title={'More Paths'}
+          title={morePathTitle ? morePathTitle : 'More Paths'}
           onPress={handleMorePathPress}
           left={false}
         />

@@ -114,9 +114,14 @@ const OnboardingCityScreen = ({ navigation, route }) => {
         style={styles.LaCityBackImg}
         source={require('../../assets/images/OnboardingCityBackground.png')}
       >
-        <ScrollView keyboardShouldPersistTaps='always' bounces={false}>
-          <KeyboardAvoidingView
-            behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        <KeyboardAvoidingView
+          style={{ flex: 1 }}
+          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        >
+          <ScrollView
+            style={{ flexGrow: 1 }}
+            keyboardShouldPersistTaps='always'
+            bounces={false}
           >
             <TouchableOpacity
               style={styles.LaCityBackButton}
@@ -240,16 +245,16 @@ const OnboardingCityScreen = ({ navigation, route }) => {
                 ) : null}
               </>
             ) : null}
-          </KeyboardAvoidingView>
-        </ScrollView>
-        <Button
-          style={styles.LaCityBtn}
-          labelStyle={[styles.LaCityBtnText, Typography.ButtonCopy]}
-          type='primary'
-          label={LanguageTranslation('JOIN_THE_WAITLIST', language)}
-          onPress={handleNext}
-          disabled={key ? notFilled : notFilledLA}
-        />
+            <Button
+              style={styles.LaCityBtn}
+              labelStyle={[styles.LaCityBtnText, Typography.ButtonCopy]}
+              type='primary'
+              label={LanguageTranslation('JOIN_THE_WAITLIST', language)}
+              onPress={handleNext}
+              disabled={key ? notFilled : notFilledLA}
+            />
+          </ScrollView>
+        </KeyboardAvoidingView>
       </ImageBackground>
     </View>
   );

@@ -57,7 +57,7 @@ export const styles = StyleSheet.create({
   },
   LaFirstScreenBackImg: {
     height: '100%',
-    width: '100%'
+    width: '100%',
   },
   LaFirstScreenHeader: {
     ...Typography.HeadingSmall,
@@ -65,9 +65,9 @@ export const styles = StyleSheet.create({
   },
   LaFirstScreenTitle: {
     ...Typography.OnboardingType,
-    alignSelf:'center',
+    alignSelf: 'center',
     textTransform: 'none',
-    marginHorizontal:26,
+    marginHorizontal: 26,
   },
   LaFirstScreenButtonView: {
     marginHorizontal: 26,
@@ -277,8 +277,8 @@ export const styles = StyleSheet.create({
     marginHorizontal: 23,
   },
   LaCityBtn: {
-    position: 'absolute',
-    bottom: 52,
+    // position: 'absolute',
+    marginTop: 200,
     width: '88%',
     alignSelf: 'center',
     backgroundColor: Colors.lightGreen,
