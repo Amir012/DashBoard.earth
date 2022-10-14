@@ -83,6 +83,7 @@ const ProgramScreen: React.FC<Props> = ({ navigation, route }) => {
       fetchPolicy: 'no-cache',
     }
   );
+  
 
   const [getGroups, { data: GroupsData }] = useLazyQuery(GET_GROUPS, {
     fetchPolicy: 'no-cache',

@@ -1,0 +1,135 @@
+import React, { useState, useEffect } from 'react';
+import { View, TouchableOpacity, Text } from 'react-native';
+import { useRecoilState, useRecoilValue } from 'recoil';
+import {
+  deepLinkModal,
+  LanguageData,
+  LoggedInUserId,
+} from '../../../services/state';
+import { styles } from './styles';
+import { TABS } from '../PathConstants';
+import Colors from 'constants/Colors';
+import { analytics } from 'services/analytics';
+import { useSegment } from 'hooks/useSegment';
+import NewDot from 'assets/svg/newDot.svg';
+
+interface TabItemProps {
+  title: string;
+  isActive: boolean;
+  onPress: () => void;
+  left: boolean;
+}
+
+const TabItem: React.FC<TabItemProps> = ({
+  title,
+  left,
+  isActive,
+  onPress,
+}) => {
+  return (
+    <>
+      {left ? (
+        <TouchableOpacity
+          onPress={onPress}
+          style={[
+            styles.tabView,
+            {
+              backgroundColor: isActive
+                ? Colors.waterGreen
+                : Colors.activeButtonColor,
+              borderTopRightRadius: isActive ? 10 : 0,
+            },
+          ]}
+        >
+          <Text style={styles.tabText}>{title ?? 'undefined'}</Text>
+        </TouchableOpacity>
+      ) : (
+        <TouchableOpacity
+          onPress={onPress}
+          style={[
+            styles.tabView,
+            {
+              flexDirection: 'row',
+              justifyContent: 'center',
+              alignItems: 'center',
+              backgroundColor: isActive
+                ? Colors.waterGreen
+                : Colors.activeButtonColor,
+              borderTopLeftRadius: isActive ? 10 : 0,
+            },
+          ]}
+        >
+          <Text style={styles.tabText}>{title ?? 'undefined'}</Text>
+          {/* <View style={{ marginLeft: 10 }}>
+            <NewDot />
+          </View> */}
+        </TouchableOpacity>
+      )}
+    </>
+  );
+};
+
+interface TabProps {
+  userData?: any;
+  children: (selectedTab: string) => React.ReactNode;
+}
+
+const PathTabBar: React.FC<TabProps> = ({ navigation, children, route }) => {
+  const [selectedTab, setSelectedTab] = useState(TABS.MYPATHS);
+  const language = useRecoilValue(LanguageData);
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
+  const deeplinkModalValue = useRecoilValue(deepLinkModal);
+  const [loadingNextScreen, isDataFromPreviousScreen] = useState(true);
+  const { Segment } = useSegment();
+
+  useEffect(() => {
+    if (route?.params?.child?.trackId && deeplinkModalValue === false) {
+      analytics.identify(loggedInUserId);
+      analytics.track('program detail page - open', {
+        $track_name: route?.params?.child?.trackName,
+      });
+      Segment.trackWithProperties('program detail page - open', {
+        $track_name: route?.params?.child?.trackName,
+      });
+      Segment.identify(loggedInUserId);
+      Segment.identifyWithTraits(loggedInUserId, {
+        $track_name: route?.params?.child?.trackName,
+      });
+      navigation.navigate('ProgramsDetail', {
+        ownerId: route?.params?.child?.ownerId,
+        trackId: route?.params?.child?.trackId,
+        trackItem: route?.params?.child?.trackItem,
+        previousScreen: 'ProgramCongrats',
+      });
+    }
+    isDataFromPreviousScreen(false);
+  }, []);
+
+  const handleMorePathPress = () => {
+    setSelectedTab(TABS.MOREPATHS);
+  };
+  const handleMemberPress = () => {
+    setSelectedTab(TABS.MYPATHS);
+  };
+
+  return (
+    <>
+      <View style={styles.container}>
+        <TabItem
+          isActive={selectedTab === TABS.MYPATHS}
+          title={'My Paths'}
+          onPress={handleMemberPress}
+          left={true}
+        />
+        <TabItem
+          isActive={selectedTab === TABS.MOREPATHS}
+          title={'More Paths'}
+          onPress={handleMorePathPress}
+          left={false}
+        />
+      </View>
+      {children(selectedTab)}
+    </>
+  );
+};
+export default PathTabBar;

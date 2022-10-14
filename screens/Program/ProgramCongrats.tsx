@@ -14,30 +14,33 @@ const ProgramCongrats: React.FC<Props> = ({ route }) => {
   const language = useRecoilState(LanguageData);
   const setOwnerId = useSetRecoilState(OwnerID);
   const setTrackId = useSetRecoilState(TrackId);
-  setOwnerId(route?.params?.param?.ownerId);
-  setTrackId(route?.params?.param?.id);
+  setOwnerId(route?.params?.data?.ownerId);
+  setTrackId(route?.params?.data?.id);
   const mainScreen = LanguageTranslation('PROGRAMS', language[0]);
 
   return (
     <View style={{ flex: 1, backgroundColor: Colors.boldBlue }}>
-      <View style={styles.congratsMain} showsVerticalScrollIndicator={false}>
+      <View style={styles.congratsMain}>
         <View>
           <Text style={[styles.congratsHeaderTitle, Typography.Headinglarge]}>
             {LanguageTranslation('SUCCESS', language[0])}
           </Text>
           <Text style={[styles.congratsDescription, Typography.HeadingSmall]}>
-            {LanguageTranslation('ONBOARDING_SCREEN_TEN_DESCRIPTION', language[0])}
+            {LanguageTranslation(
+              'ONBOARDING_SCREEN_TEN_DESCRIPTION',
+              language[0]
+            )}
           </Text>
         </View>
         <Image
           style={styles.congratsImage}
-          resizeMode="cover"
+          resizeMode='cover'
           source={require('../../assets/images/PlantWatering1.5.png')}
         />
         <Button
           style={styles.congratsBtn}
           label={LanguageTranslation('GET_STARTED', language[0])}
-          onPress={() =>
+          onPress={() => {
             navigation.navigate('Root', {
               screen: mainScreen ? mainScreen : 'Programs',
               params: {
@@ -49,8 +52,8 @@ const ProgramCongrats: React.FC<Props> = ({ route }) => {
                   previousScreen: 'ProgramCongrats',
                 },
               },
-            })
-          }
+            });
+          }}
         />
       </View>
     </View>
