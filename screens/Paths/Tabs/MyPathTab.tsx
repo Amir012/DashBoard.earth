@@ -1,5 +1,5 @@
-import Colors from 'constants/Colors';
-import React, { useEffect, useState } from 'react';
+import Colors from "constants/Colors";
+import React, { useEffect, useState } from "react";
 import {
   View,
   Text,
@@ -7,21 +7,21 @@ import {
   ScrollView,
   FlatList,
   TouchableOpacity,
-} from 'react-native';
-import { ActivityIndicator, ProgressBar } from 'react-native-paper';
-import { styles } from './styles';
-import AttentionBell from 'assets/svg/attentionBell.svg';
-import HideIcon from 'assets/svg/hideIcon.svg';
-import Button from 'components/Button';
-import PathFooter from '../Components/PathFooter';
-import { analytics } from 'services/analytics';
-import { useSegment } from 'hooks/useSegment';
-
-import { default as ProgressImage } from 'react-native-image-progress';
-import { LanguageData, LoggedInUserId, OwnerID, TrackId } from 'services/state';
-import { useRecoilValue, useSetRecoilState } from 'recoil';
-import { LanguageTranslation } from 'utils/LanguageData';
-
+} from "react-native";
+import { ActivityIndicator, ProgressBar } from "react-native-paper";
+import { styles } from "./styles";
+import AttentionBell from "assets/svg/attentionBell.svg";
+import HideIcon from "assets/svg/hideIcon.svg";
+import Button from "components/Button";
+import PathFooter from "../Components/PathFooter";
+import { analytics } from "services/analytics";
+import { useSegment } from "hooks/useSegment";
+import ProgramActionCard from "../../Program/components/ProgramActionCard";
+import { default as ProgressImage } from "react-native-image-progress";
+import { LanguageData, LoggedInUserId, OwnerID, TrackId } from "services/state";
+import { useRecoilValue, useSetRecoilState } from "recoil";
+import { LanguageTranslation } from "utils/LanguageData";
+import Screen from "components/Screen";
 const MyPathTab = ({ navigation, PathData, loading }) => {
   const [data, setData] = useState();
   const { Segment } = useSegment();
@@ -36,7 +36,7 @@ const MyPathTab = ({ navigation, PathData, loading }) => {
   }, [PathData, loading]);
 
   const handleFooter = () => {
-    console.log('handle Footer');
+    console.log("handle Footer");
   };
 
   const handleShow = (index, item) => {
@@ -47,12 +47,12 @@ const MyPathTab = ({ navigation, PathData, loading }) => {
 
   const handleTakeAction = (item) => {
     if (!item) {
-      navigation.replace('ProgramSelection');
+      navigation.replace("ProgramSelection");
     } else {
-      analytics.track('program detail page - open', {
+      analytics.track("program detail page - open", {
         $track_name: item?.localeStrings?.name,
       });
-      Segment.trackWithProperties('program detail page - open', {
+      Segment.trackWithProperties("program detail page - open", {
         $track_name: item?.localeStrings?.name,
       });
       Segment.identify(loggedInUserId);
@@ -61,7 +61,7 @@ const MyPathTab = ({ navigation, PathData, loading }) => {
       });
       setOwnerId(item?.ownerId);
       setTrackId(item?.id);
-      navigation.navigate('ProgramsDetail', {
+      navigation.navigate("ProgramsDetail", {
         ownerId: item?.ownerId,
         trackId: item?.id,
         trackItem: item,
@@ -70,59 +70,36 @@ const MyPathTab = ({ navigation, PathData, loading }) => {
   };
   return (
     <SafeAreaView style={styles.myPathMain}>
-      {loading ? (
-        <ActivityIndicator color={Colors.newGroundGreen} size={'small'} />
-      ) : (
-        <ScrollView
-          style={styles.myPathScroll}
-          bounces={false}
-          showsVerticalScrollIndicator={false}
-        >
-          <FlatList
-            data={data}
-            contentContainerStyle={{ marginTop: 8, marginBottom: 40 }}
+      <View
+        style={{
+          flex: 1,
+          paddingHorizontal: 26,
+          backgroundColor: Colors.waterGreen,
+          paddingTop: 10,
+        }}
+      >
+        {loading ? (
+          <ActivityIndicator color={Colors.newGroundGreen} size={"small"} />
+        ) : (
+          <ScrollView
+            style={styles.myPathScroll}
             bounces={false}
-            keyExtractor={(item: { id: string }) => item.id}
-            // ListFooterComponent={<PathFooter onPress={handleFooter} />}
             showsVerticalScrollIndicator={false}
-            renderItem={({ item }: any) => (
-              <TouchableOpacity
-                onPress={() => handleTakeAction(item)}
-                style={styles.morePathMainContainer}
-              >
-                <View style={styles.morePathSubContainer}>
-                  <ProgressImage
-                    renderIndicator={() => (
-                      <ActivityIndicator color={Colors.boldGreenGround} />
-                    )}
-                    style={styles.morePathImage}
-                    source={{ uri: item?.photo?.url }}
-                    borderTopLeftRadius={15}
-                    borderTopRightRadius={15}
-                  />
-                  <Text style={styles.morePathTitle}>
-                    {item?.localeStrings?.name}{' '}
-                  </Text>
-                  <Text style={styles.morePathDescription} numberOfLines={2}>
-                    {item?.localeStrings?.description}{' '}
-                  </Text>
-                </View>
-                <Button
-                  onPress={() => handleTakeAction(item)}
-                  style={styles.morePathBtn}
-                  // label={LanguageTranslation('Learn_more', language)}
-                  label={'Take Action'}
-                />
-                {item?.new ? (
-                  <View style={styles.morePathNewView}>
-                    <Text style={styles.morePathNewtext}>new</Text>
-                  </View>
-                ) : null}
-              </TouchableOpacity>
-            )}
-          />
-        </ScrollView>
-      )}
+          >
+            <FlatList
+              data={data}
+              contentContainerStyle={{ marginTop: 8, marginBottom: 40 }}
+              bounces={false}
+              keyExtractor={(item: { id: string }) => item.id}
+              // ListFooterComponent={<PathFooter onPress={handleFooter} />}
+              showsVerticalScrollIndicator={false}
+              renderItem={({ item }: any) => (
+                <ProgramActionCard item={item} navigation={navigation} />
+              )}
+            />
+          </ScrollView>
+        )}
+      </View>
     </SafeAreaView>
   );
 };
