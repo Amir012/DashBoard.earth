@@ -27,7 +27,8 @@ First run `yarn` to install dependencies, then run `expo start` to start expo:
 
 ```
 yarn
-
+```
+```
 expo start
 ```
 
@@ -65,7 +66,9 @@ Since Expo can generate both iOS and Android binaries, and these two platforms h
 For Android builds you do not need to have further credentials to make builds, although you will need them to submit builds for production.  With only Expo credentials and access to the Expo dashboard Organization account, you will be able to create .apk files, which can be installed directly on any Android device for testing.
 
 ### iOS
-For iOS builds, Expo requires the user authenticate their Appstore Connect account.  To be added as a developer in Appstore Connect, contact a developer with admin access or request access from joris@dashboard.earth or ops@dashboard.earth.  Once a `.api` binary build file is generated with EAS build, the binary must be downloaded, and then uploaded to AppStore Connect with the Apple transporter application (can be installed on a mac via the appstore).
+For iOS builds, Expo requires the user authenticate their Appstore Connect account.  To be added as a developer in Appstore Connect, contact a developer with admin access or request access from joris@dashboard.earth or ops@dashboard.earth.  Once a `.api` binary build file is generated with EAS build, the binary must be downloaded, and then uploaded to AppStore Connect with the Apple Transporter application (can be installed on a mac via the appstore).
+
+Apple Transporter App: https://apps.apple.com/us/app/transporter/id1450874784?mt=12
 
 *NOTE: EAS provides an automatic submission function `EAS submit` that can automatically build then upload to AppStore Connect and the Google Play Console.  Since we have just recently migrated to EAS, this functionality has not been tested and we are still uploading builds manually for the time being.  In the future this should be figured out and tested, as it will unlock CICD processes that can be triggered via github actions.  It would be a great improvement to the build process if it were automated based on commits in github.
 
@@ -87,10 +90,33 @@ Release channels are defined in the `eas.json` file.  This file contains the dif
 ### app.json - Application Configs and Version Numbers
 The `app.json` file contains all of the global application configuration details.  Do not edit these unless you know what you are doing, they can affect many parts of the app, integrations, and even which Expo account the builds will be published to.
 
-If you know what you are doing, then the parts that you should edit as needed are most likely the `expo.version`, `ios.buildNumber`, & the `android.versionCode`.  `expo.version` is the version number for the app, and will look something like `4.0.3` where we have `major.minor.patch` numbers.  To keep things simple, we make the `version` and the `android.versionCode` use the same number, even though they are formatted differently.  If version == `4.0.3`, then android.versionCode should be `403`.  This is not required, it is a stylistic choice I have made for sanity and simplicity.  I also use the version number for the build numbers in the appstores, also for simplicity only.  
+If you know what you are doing, then the parts that you should edit as needed are most likely the `expo.version`, `ios.buildNumber`, & the `android.versionCode`.  `expo.version` is the version number for the app, and will look something like `4.0.3` where we have `major.minor.patch` numbers.  To keep things simple, we make the `version` and the `android.versionCode` use the same number, even though they are formatted differently.  If version == `4.0.3`, then android.versionCode should be `403`.  This is not required, it is a stylistic choice I have made for sanity and simplicity.  I also use the version number for the build numbers in the appstores, also for simplicity only.
 
-Also in `app.json` you will find `expo.extra.production`, which is a boolean value that is used as an application constant to determine which database API to use, and also which analytics endpoint.  If true, then the production API is used, if false then the staging API is used.
+Dashboard.Earth while making Android and iOS apps, does most of our user acceptance testing with iOS testflight builds (builds submitted to AppStore Connect with the Transporter App).  To this end, for each sprint we create two testflight builds for testing - one that points to the staging API enpoint, and one that points to the production API endpoint. Each build for a given sprint will have it's own version number.  This should stay the same for each build for that sprint's release, so the staging testflight may be version 4.0.3(1), while the production testflight would then be version 4.0.3(2) where version is defined by `expo.version` and (1) and (2) are the `ios.buildNumber` in `app.json`.
+
+Configuring production/staging is done in the `app.json` file where you will find `expo.extra.production`, which is a boolean value that is used as an application constant to determine which database API to use, and also which analytics endpoint.  If `true`, then the production API is used, if `false` then the staging API is used.
 
 *NOTE: This is currently being re-evaluated by the development team, as since he update to EAS, environment values should be defined differently to support the different build profiles defined in eas.json.  There are differences in the way the app.json values are bundled into the application manifest based on the build profile used.  We are currently using the development build profile for all builds as a work around for this, but it is not correct to do so.*
 
+### EAS Update: Updating Expo builds over the air
 
+Expo provides the ability to udate the code and application resources in a given build over the air, meaning the build can be updated from a branch on the expo server without submitting a new appstore binary.  This is very handy for testing, as appstore submission takes time and app reviews are out of our control.  This over the air updating is done via EAS update.  An update will target a specific channel as defined in `eas.json` for the build profile.  At this time we only use the `development` build profile, but hopefully when configured correctly we will use `production` as well.  Right now using the production build profile does not include the `expo.extra.production` app constant, and so cannot be used without unintended consequences.
+
+To update all the builds in both iOS and Android for a given channel, we use a script in `package.json`.  This should be updated to target the correct build channel you want to update.
+
+```
+eas update --branch staging-403
+```
+this would update any build that was generated with the channel set to `staging-403`. 
+
+To learn more about EAS update: https://docs.expo.dev/build/updates/
+
+
+
+### Production Builds
+
+Making production builds is basically the same as making testing builds, but with specific settings in `app.json` and `eas.json`.  Once user acceptance testing and regression testing is completed, and the testflight build pointed at the production API has been approved for deployment, a new final testflight build must be created.  This is because although we can update an existing build with EAS Update, the updated application is not loaded for the user unless they hard restart the app on their device.  This means that in a live production application, on first opening the app the user would get the old version of the app until they closed and re-opened the app.  This is no good.  So - we make a fresh build for production that includes any bug fixes and updates derived from testing, and submit this final build to the appstores, then submit them.
+
+*NOTE: It is possible to detect EAS updates, and force refresh the app so that users do not ever see the outdated version of the app, even if it has been updated after they installed.  This work is in progress, and will make things much easier, because we could even circumvent the need to submit new binaries for prod releases in most cases.*
+
+These final production builds for a given sprint or dev cycle should have their own channel set, so that OTA updates do not accidentally update incorrect builds.  This is in the format `production-403-final` and should be set in `eas.json` on the development build profile, since that is currently the only one we use for all builds pending a proper implementation of app constants for EAS.
