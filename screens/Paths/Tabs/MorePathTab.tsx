@@ -19,9 +19,11 @@ import { default as ProgressImage } from 'react-native-image-progress';
 import Colors from 'constants/Colors';
 import { useSegment } from 'hooks/useSegment';
 import { analytics } from 'services/analytics';
+import ProgramActionCard from '../../Program/components/ProgramActionCard';
 
 const MorePathTab = ({ programList, loading, navigation, GroupsData }) => {
   const language = useRecoilValue(LanguageData);
+  const subTitle = LanguageTranslation('ALL_PATHS_SUBTITLE', language);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const { Segment } = useSegment();
 
@@ -64,12 +66,14 @@ const MorePathTab = ({ programList, loading, navigation, GroupsData }) => {
           showsVerticalScrollIndicator={false}
         >
           {/* <View style={styles.morePathRowView}>
-            <Text style={styles.morePathHeadingText}>{'WHAT’S A PATH?'}</Text>
+            <Text style={styles.morePathHeadingText}>
+              {subTitle ? subTitle : 'WHAT’S A PATH?'}
+            </Text>
             <Union />
           </View> */}
           <FlatList
             data={programList}
-            contentContainerStyle={{ marginTop: 8, marginBottom: 40 }}
+            contentContainerStyle={{ marginTop: 16, marginBottom: 40 }}
             bounces={false}
             keyExtractor={(item: { id: string }) => item.id}
             // ListFooterComponent={<PathFooter onPress={handleFooter} />}
@@ -93,7 +97,11 @@ const MorePathTab = ({ programList, loading, navigation, GroupsData }) => {
                   <Text style={styles.morePathTitle}>
                     {item?.localeStrings?.name}{' '}
                   </Text>
-                  <Text style={styles.morePathDescription} numberOfLines={2}>
+                  <Text style={[styles.actionCardSubTitleText]}>
+                    {LanguageTranslation('WITH', language)}{' '}
+                    {item?.owner?.displayName}
+                  </Text>
+                  <Text style={styles.morePathDescription} numberOfLines={4}>
                     {item?.localeStrings?.description}{' '}
                   </Text>
                 </View>
@@ -101,7 +109,7 @@ const MorePathTab = ({ programList, loading, navigation, GroupsData }) => {
                   onPress={() => handleNavigation(item)}
                   style={styles.morePathBtn}
                   // label={LanguageTranslation('Learn_more', language)}
-                  label={"Take Action"}
+                  label={'Take Action'}
                 />
                 {item?.new ? (
                   <View style={styles.morePathNewView}>

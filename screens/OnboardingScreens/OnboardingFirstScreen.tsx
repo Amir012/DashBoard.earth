@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { ScrollView, View, ImageBackground } from 'react-native';
+import { ScrollView, View, ImageBackground, Dimensions } from 'react-native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RootStackParamList } from 'navigation/types';
 import Header from 'components/Header';
@@ -15,6 +15,7 @@ import { LanguageTranslation } from 'utils/LanguageData';
 import { useRecoilValue } from 'recoil';
 import { LanguageData } from 'services/state';
 import { styles } from './styles';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 interface Props {
   navigation: StackNavigationProp<RootStackParamList, 'Onboarding1'>;
@@ -50,59 +51,61 @@ const OnboardingFirstScreen: React.FC<Props> = ({ navigation }) => {
   };
 
   return (
-    <View style={styles.LaFirstScreenMain}>
+    <ScrollView bounces={false}>
       <ImageBackground
         style={styles.LaFirstScreenBackImg}
         resizeMode={'cover'}
         source={require('../../assets/images/getStartedBackground.png')}
       >
-        <View style={{ flex:1}}>
-          <View style={{flex:1.4}}>
-            <View style={{ marginHorizontal: 26, marginTop: 52 }}>
-              <HeaderLanguage
-                right
-                title={'DASHBOARD.EARTH'}
-                onPressBack={handlePressBack}
-                onPressLangugae={handleLanguage}
-              />
-              <SelectLanguageModal
-                Visibility={languageSelection}
-                Navigation={navigation}
-                onSubmit={() => {}}
-                onPressBack={() => {
-                  setLanguageSelection(false);
-                }}
-              />
-            </View>
-            <Header
-              title='DASHBOARD.EARTH'
-              titleStyle={styles.LaFirstScreenHeader}
+        <View>
+          <View style={{ marginHorizontal: 26, marginTop: 52 }}>
+            <HeaderLanguage
+              right
+              title={'DASHBOARD.EARTH'}
+              onPressBack={handlePressBack}
+              onPressLangugae={handleLanguage}
+            />
+            <SelectLanguageModal
+              Visibility={languageSelection}
+              Navigation={navigation}
+              onSubmit={() => {}}
+              onPressBack={() => {
+                setLanguageSelection(false);
+              }}
             />
           </View>
-          <View style={{flex:1, marginTop:150}}>
-            <TitleText style={styles.LaFirstScreenTitle}>
-              {/* {LanguageTranslation('ONBOARDING_SCREEN_TWO', language)} */}
-              {'Together, we can crowdsource climate action. '}
-            </TitleText>
-            <View style={styles.LaFirstScreenButtonView}>
-              <Button
-                type='primary'
-                label={LanguageTranslation('SIGN_UP', language)}
-                style={sharedStyles.btn}
-                labelStyle={[sharedStyles.btnLabel, Typography.ButtonCopy]}
-                onPress={handleGetStarted}
-              />
-              <Button
-                label={LanguageTranslation('SIGN_IN', language)}
-                style={sharedStyles.onboardingFirstSignInBtn}
-                labelStyle={[sharedStyles.btnLabel, Typography.ButtonCopy]}
-                onPress={handleSignIn}
-              />
-            </View>
+          <Header
+            title='DASHBOARD.EARTH'
+            titleStyle={styles.LaFirstScreenHeader}
+          />
+        </View>
+        <View
+          style={{
+            justifyContent: 'flex-end',
+            height: Dimensions.get('screen').height - 130,
+          }}
+        >
+          <TitleText style={styles.LaFirstScreenTitle}>
+            {LanguageTranslation('ONBOARDING_SCREEN_TWO', language)}
+          </TitleText>
+          <View style={styles.LaFirstScreenButtonView}>
+            <Button
+              type='primary'
+              label={LanguageTranslation('SIGN_UP', language)}
+              style={sharedStyles.btn}
+              labelStyle={[sharedStyles.btnLabel, Typography.ButtonCopy]}
+              onPress={handleGetStarted}
+            />
+            <Button
+              label={LanguageTranslation('SIGN_IN', language)}
+              style={sharedStyles.onboardingFirstSignInBtn}
+              labelStyle={[sharedStyles.btnLabel, Typography.ButtonCopy]}
+              onPress={handleSignIn}
+            />
           </View>
         </View>
       </ImageBackground>
-    </View>
+    </ScrollView>
   );
 };
 export default OnboardingFirstScreen;
