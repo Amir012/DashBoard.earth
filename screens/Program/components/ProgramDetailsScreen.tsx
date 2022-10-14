@@ -173,7 +173,7 @@ const ProgramDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
   }, []);
 
   const handleBack = () => {
-    navigation.pop();
+    navigation.replace('Root');
   };
   return (
     <View style={styles.detailContainer}>

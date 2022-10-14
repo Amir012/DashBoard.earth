@@ -126,7 +126,7 @@ const PathTabBar: React.FC<TabProps> = ({ navigation, children, route }) => {
       <View style={styles.container}>
         <TabItem
           isActive={selectedTab === TABS.MYPATHS}
-          title={myPathTitle ? myPathTitle : 'My Paths'}
+          title={'MY PATHS'}
           onPress={handleMemberPress}
           left={true}
         />
