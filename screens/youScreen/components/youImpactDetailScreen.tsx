@@ -24,6 +24,7 @@ import ArrowRight from 'assets/svg/arrow-right-new.svg';
 import VersionThreeCard from './versionThreeCard';
 import { useSegment } from 'hooks/useSegment';
 import { analytics } from 'services/analytics';
+import { getColorForThirdIndex, getImpactDiscription, getImpactDiscription1_, getIMpactTag1_1List, getImpactType, getImpactUnitValue, getImpactUnitValue1_2, getImpactUnitValue1_3, setMoreInfofunc } from '../hooks/youScreenFun';
 
 const YouImpactDetailScreen: React.FC<Props> = ({
   onPressSavedAction,
@@ -31,7 +32,6 @@ const YouImpactDetailScreen: React.FC<Props> = ({
   impactData1_1,
   impactData1_2,
   impactData1_3,
-  navigation,
   impactData,
 }) => {
   const language = useRecoilState(LanguageData);
@@ -42,144 +42,7 @@ const YouImpactDetailScreen: React.FC<Props> = ({
   useEffect(() => {
     setImpactDataList(impactData);
   }, [impactData]);
-  const getImpactUnitValue = (item) => {
-    let totalImpact = 0;
-    item?.actionImpacts?.nodes?.map(({ impact }) => {
-      impact?.dataTags?.map((value) => {
-        const tag = value.substr(value.length - 1);
-        if (tag === '1') {
-          totalImpact = item?.countedUnitValue;
-        }
-      });
-    });
-    return countValue(totalImpact);
-  };
-  const getImpactUnitValue1_2 = (item) => {
-    const checkTag = item?.tag?.substr(11, 1);
-    let totalImpact = 0;
-    impactData1_2?.map((item) => {
-      item?.impact?.dataTags?.map((value) => {
-        const tag = value.substr(value.length - 1);
-        const compareTag = value?.substr(11, 1);
-        if (tag === '2' && checkTag === compareTag) {
-          if (item?.impact?.impactUnitValue !== null) {
-            totalImpact =
-              totalImpact +
-              parseInt(item?.impact?.impactUnitValue) * item?.totalCount;
-          }
-        }
-      });
-    });
-    return countValue(totalImpact);
-  };
-  const getImpactUnitValue1_3 = (item) => {
-    const checkTag = item?.tag?.substr(11, 1);
-    let totalImpact = 0;
-    impactData1_3?.map((item) => {
-      item?.impact?.dataTags?.map((value) => {
-        const tag = value.substr(value.length - 1);
-        const compareTag = value?.substr(11, 1);
-        if (tag === '3' && checkTag === compareTag) {
-          if (item?.impact?.impactUnitValue !== null) {
-            totalImpact =
-              totalImpact +
-              parseInt(item?.impact?.impactUnitValue) * item?.totalCount;
-          }
-        }
-      });
-    });
-    return countValue(totalImpact);
-  };
-  const getImpactDiscription1_ = (lastStr, item) => {
-    const checkTag = item?.tag?.substr(11, 1);
-    let discription = '';
-    item?.actionImpacts?.nodes?.map(({ impact }) => {
-      impact?.dataTags?.map((value) => {
-        const tag = value.substr(value.length - 1);
-        const compareTag = value?.substr(11, 1);
-        if (tag === lastStr && checkTag === compareTag) {
-          discription = impact?.description;
-        }
-      });
-    });
-    return discription;
-  };
-  const getImpactDiscription = (item, getDiscripion) => {
-    let discription = '';
-    item?.actionImpacts?.nodes?.map(({ impact }) => {
-      impact?.dataTags?.map((value) => {
-        const tag = value.substr(value.length - 4, value.length - 1);
-        if (tag === 'text') {
-          discription =
-            getDiscripion === 'discription'
-              ? impact?.description
-              : impact?.richDescription;
-        }
-      });
-    });
-    return discription;
-  };
-  const getImpactType = (item, getImpactType) => {
-    let impactType = '';
-    item?.actionImpacts?.nodes?.map(({ impact }) => {
-      impact?.dataTags?.map((value) => {
-        const tag = value.substr(value.length - 4, value.length - 1);
-        if (tag === 'text') {
-          impactType = impact?.impactType;
-        }
-      });
-    });
-    return impactType;
-  };
-  const getIMpactTag1_1List = (item) => {
-    const checkTag = item?.tag?.substr(11, 1);
-    let array: any = [];
-    const impact1_1 = impactData1_1?.filter((item) => {
-      item?.impact?.dataTags?.map((value) => {
-        const tag = value.substr(value.length - 1);
-        const compareTag = value?.substr(11, 1);
-        if (tag === '1' && checkTag === compareTag) {
-          array.push(item);
-        }
-      });
-    });
-    return array;
-  };
-  const setMoreInfofunc = (indexValue, item) => {
-    const type = getImpactType(item);
-    analytics.track('You impact more info tap', {
-      ImpactType: type,
-    });
-    Segment.trackWithProperties('You impact more info tap', {
-      ImpactType: type,
-    });
 
-    if (impactData[indexValue].show === true) {
-      impactData[indexValue].show = false;
-    } else {
-      impactData[indexValue].show = true;
-      impactData?.map((datais, index) => {
-        if (index !== indexValue) {
-          impactData[index].show = false;
-        }
-      });
-    }
-    setImpactDataList([...impactData]);
-  };
-  const getColorForThirdIndex = (index) => {
-    let ColorIs = Colors.waterGreen;
-    let indexIs = index % 3;
-    if (indexIs === 0 && index > 0) {
-      ColorIs = Colors.lemonGround;
-    }
-    if (indexIs === 1) {
-      ColorIs = Colors.waterGreen;
-    }
-    if (indexIs === 2 && index > 0) {
-      ColorIs = Colors.secondrySkyGround;
-    }
-    return ColorIs;
-  };
   const moveTonextIndex = () => {
     analytics.track('You impact card swipe');
     Segment.track('You impact card swipe');
@@ -256,8 +119,8 @@ const YouImpactDetailScreen: React.FC<Props> = ({
                       {getImpactDiscription(item, 'discription')}
                     </Text>
                     <View style={styles.impactHorizontalBorderOne} />
-                    {getImpactUnitValue1_2(item) > 0 ||
-                    getImpactUnitValue1_3(item) > 0 ? (
+                    {getImpactUnitValue1_2(item,impactData1_2) > 0 ||
+                    getImpactUnitValue1_3(item,impactData1_3) > 0 ? (
                       <View>
                         <Text style={styles.impactThemeText}>
                           {LanguageTranslation(
@@ -269,7 +132,7 @@ const YouImpactDetailScreen: React.FC<Props> = ({
                         <View style={styles.impactRowView}>
                           <View style={styles.BoxStyle}>
                             <TitleText style={[styles.impact1_2]}>
-                              {getImpactUnitValue1_2(item)}
+                              {getImpactUnitValue1_2(item,impactData1_2)}
                             </TitleText>
                             <TitleText
                               style={[styles.smallTextTilte, Typography.Label]}
@@ -281,7 +144,7 @@ const YouImpactDetailScreen: React.FC<Props> = ({
                           <View style={styles.impactVerticalBorderOne} />
                           <View style={styles.BoxStyle}>
                             <TitleText style={[styles.impact1_3]}>
-                              {getImpactUnitValue1_3(item)}
+                              {getImpactUnitValue1_3(item,impactData1_3)}
                             </TitleText>
                             <TitleText
                               style={[styles.smallTextTilte, Typography.Label]}
@@ -302,7 +165,7 @@ const YouImpactDetailScreen: React.FC<Props> = ({
                     )}
                     <View style={styles.impactHorizontalBorderTwo} />
                     <TouchableOpacity
-                      onPress={() => setMoreInfofunc(index, item)}
+                      onPress={() => {setImpactDataList(setMoreInfofunc(index, item,impactData, analytics, Segment))}}
                       style={{ flexDirection: 'row', justifyContent: 'center' }}
                     >
                       <Text style={styles.moreInfo}>
@@ -330,17 +193,22 @@ const YouImpactDetailScreen: React.FC<Props> = ({
                             language[0]
                           )}
                         </Text>
-                        {getIMpactTag1_1List(item)?.map((item) => {
+                        {/* {console.log(item)} */}
+
+                        {getIMpactTag1_1List(item, impactData1_1)?.map((item) => {
                           return (
                             <View>
+                              {countValue(
+                                    item?.impactUnitValue
+                                  ) !== 0 ?
+                              <>
                               <Text style={styles.actionName}>
                                 {item?.actionTitle}
                               </Text>
                               <View style={styles.impactRowView1_1}>
                                 <TitleText style={[styles.youImpact1_2]}>
                                   {countValue(
-                                    item?.impact?.impactUnitValue *
-                                      item?.totalCount
+                                    item?.impactUnitValue
                                   )}
                                 </TitleText>
                                 <View style={styles.impactVerticalBorderOne} />
@@ -361,6 +229,7 @@ const YouImpactDetailScreen: React.FC<Props> = ({
                                 </Markdown>
                               </View>
                               <View style={styles.impactHorizontalBorderOne} />
+                              </>:null}
                             </View>
                           );
                         })}

@@ -77,7 +77,7 @@ const YouScreen: React.FC<Props> = ({ navigation, route }) => {
                 if (tag === `you-impact-${tagValue}-${tagStr}`) {
                   impactValue1_1.push({
                     impact,
-                    actionId: trackActions?.action?.id,
+                    id: trackActions?.action?.id,
                     actionTitle: trackActions?.action?.localeStrings?.title,
                     totalCount: trackActions?.action?.userActions?.totalCount,
                   });
