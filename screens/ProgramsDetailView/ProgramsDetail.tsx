@@ -6,16 +6,16 @@ import {
   StatusBar,
   TouchableOpacity,
   Image,
-} from 'react-native';
-import { default as ProgressImage } from 'react-native-image-progress';
-import { styles } from './styles';
-import * as React from 'react';
-import { useQuery, useMutation, useLazyQuery } from '@apollo/client';
-import Colors from '../../constants/Colors';
-import BackWhite from 'assets/svg/BackWhite.svg';
-import { ActivityIndicator } from 'react-native-paper';
-import Typography from 'constants/Typography';
-import { LanguageTranslation } from 'utils/LanguageData';
+} from "react-native";
+import { default as ProgressImage } from "react-native-image-progress";
+import { styles } from "./styles";
+import * as React from "react";
+import { useQuery, useMutation, useLazyQuery } from "@apollo/client";
+import Colors from "../../constants/Colors";
+import BackWhite from "assets/svg/BackWhite.svg";
+import { ActivityIndicator } from "react-native-paper";
+import Typography from "constants/Typography";
+import { LanguageTranslation } from "utils/LanguageData";
 import {
   hasBranchDeepLink,
   LanguageData,
@@ -26,8 +26,8 @@ import {
   TrackTypeData,
   userActionState,
   UserSavedLocation,
-} from 'services/state';
-import { useRecoilState, useSetRecoilState } from 'recoil';
+} from "services/state";
+import { useRecoilState, useSetRecoilState } from "recoil";
 import {
   ADD_USER_TO_PROGRAM,
   IS_CURRENT_USER_GROUP_LEADER,
@@ -39,25 +39,25 @@ import {
   GET_PROGRAM_OBJECT_CARE_ACTIONS,
   GET_PROGRAM_TRACK_MEMBERS,
   GET_SOCIAL_ACTION_AND_IMPACT,
-} from 'modules/Program';
-import { LoggedInUserId } from '../../services/state';
-import { useRecoilValue } from 'recoil';
-import { countValue, ProgramImpact } from './ProgramRefectorFunction';
-import WhoCompleted from 'screens/ActionScreen/components/WhoCompleted';
-import { useFocusEffect } from '@react-navigation/native';
-import { MatureTreeRecuringCA } from './components/subComponents/RecurringCareAction';
-import { getRecurringDay } from './components/subComponents/DateDisplay';
+} from "modules/Program";
+import { LoggedInUserId } from "../../services/state";
+import { useRecoilValue } from "recoil";
+import { countValue, ProgramImpact } from "./ProgramRefectorFunction";
+import WhoCompleted from "screens/ActionScreen/components/WhoCompleted";
+import { useFocusEffect } from "@react-navigation/native";
+import { MatureTreeRecuringCA } from "./components/subComponents/RecurringCareAction";
+import { getRecurringDay } from "./components/subComponents/DateDisplay";
 import {
   CallDeepLinkAnalytic,
   getIsLeader,
   getLocaleLeaderData,
   getTrackList,
-} from './components/subComponents/DetailRefactoring';
-import LocaleLeaderCard from './components/LocaleLeaderCard';
-import ProgramDetailActionCard from './components/ProgramDetailActionCard';
-import ObjectCard from './components/ObjectCard';
-import { USER_INPUT_OBJECT_IMPACTS } from 'modules/Objects';
-import SocialCard from './components/SocialCard';
+} from "./components/subComponents/DetailRefactoring";
+import LocaleLeaderCard from "./components/LocaleLeaderCard";
+import ProgramDetailActionCard from "./components/ProgramDetailActionCard";
+import ObjectCard from "./components/ObjectCard";
+import { USER_INPUT_OBJECT_IMPACTS } from "modules/Objects";
+import SocialCard from "./components/SocialCard";
 interface Props {
   route: {
     params: {
@@ -78,7 +78,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
   const SetuserActionState = useSetRecoilState(userActionState);
   const [trackDetail, setTrackDetail] = React.useState([]);
   const [impactDataArray, setImpactDataArray] = React.useState([]);
-  const [displayOwner, setDisplayOwner] = React.useState('');
+  const [displayOwner, setDisplayOwner] = React.useState("");
   const [goodToKnowList, setGoodToKnowList] = React.useState([]);
   const [completeActionsData, setCompleteActionsData] = React.useState([]);
   const [getspecificindex, setGetspecificindex] = React.useState(-1);
@@ -95,39 +95,39 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
   const ref = React.useRef<FlatList>(null);
   const [createUserMembershipFortrack] = useMutation(ADD_USER_TO_PROGRAM);
   const [ObjectsData, setObjectsData] = React.useState();
-  const impactTitle = LanguageTranslation('IMPACTS', language[0]);
+  const impactTitle = LanguageTranslation("IMPACTS", language[0]);
   const impactDescription = LanguageTranslation(
-    'PATH_IMPACT_DESCRIPTION',
+    "PATH_IMPACT_DESCRIPTION",
     language[0]
   );
 
   const { data, loading, error } = useQuery(GET_PROGRAM_TRACK_ACTIONS, {
     variables: { trackId, userId: loggedInUserId, location: userLocation },
-    fetchPolicy: 'network-only',
+    fetchPolicy: "network-only",
   });
 
   const { data: TrackMemberData } = useQuery(GET_PROGRAM_TRACK_MEMBERS, {
     variables: { trackId },
-    fetchPolicy: 'network-only',
+    fetchPolicy: "network-only",
   });
 
   const { data: trackData } = useQuery(GET_USER_PROGRAM_TRACKS, {
     variables: { trackId },
-    fetchPolicy: 'network-only',
+    fetchPolicy: "network-only",
   });
 
   const [
     objectImpact,
     { data: ObjectImpactData, loading: ObjectImpactLoading },
   ] = useLazyQuery(USER_INPUT_OBJECT_IMPACTS, {
-    fetchPolicy: 'network-only',
+    fetchPolicy: "network-only",
   });
 
   const [
     socialAction,
     { data: socialActionData, loading: socialActionLoading },
   ] = useLazyQuery(GET_SOCIAL_ACTION_AND_IMPACT, {
-    fetchPolicy: 'network-only',
+    fetchPolicy: "network-only",
   });
 
   useFocusEffect(
@@ -140,7 +140,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
 
   const [getObjectCareAction, { data: TreesData, loading: TreesLoading }] =
     useLazyQuery(GET_PROGRAM_OBJECT_CARE_ACTIONS, {
-      fetchPolicy: 'network-only',
+      fetchPolicy: "network-only",
     });
 
   React.useEffect(() => {
@@ -166,7 +166,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
     GET_PROGRAM_IMPACTS_LIST,
     {
       variables: { trackId },
-      fetchPolicy: 'network-only',
+      fetchPolicy: "network-only",
     }
   );
 
@@ -174,7 +174,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
     GET_USER_MEMBERSHIP,
     {
       variables: { id: loggedInUserId },
-      fetchPolicy: 'network-only',
+      fetchPolicy: "network-only",
     }
   );
 
@@ -182,7 +182,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
     GET_PROGRAM_LOCALE_LEADER,
     {
       variables: { userId: loggedInUserId, location: userLocation, trackId },
-      fetchPolicy: 'network-only',
+      fetchPolicy: "network-only",
     }
   );
 
@@ -192,7 +192,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
     error: currentuserlocalLeaderError,
   } = useQuery(IS_CURRENT_USER_GROUP_LEADER, {
     variables: { trackId, userId: loggedInUserId },
-    fetchPolicy: 'network-only',
+    fetchPolicy: "network-only",
   });
 
   React.useEffect(() => {
@@ -213,7 +213,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
       combindedArray?.map((item, index) => {
         if (
           !isToday &&
-          ['Now', 'Today'].includes(getRecurringDay(item, TreesData))
+          ["Now", "Today"].includes(getRecurringDay(item, TreesData))
         ) {
           isToday = true;
           setGetspecificindex(index);
@@ -313,10 +313,10 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
   React.useEffect(() => {
     if (!loading && data?.track && trackId) {
       let dataTags = data?.track?.dataTags;
-      let color = dataTags?.find((s) => s.includes('color'));
+      let color = dataTags?.find((s) => s.includes("color"));
       setColorProps(color?.substr(color.length - 7));
       setTrackDetail(data?.track);
-      setDisplayOwner('with ' + data?.track?.owner?.displayName);
+      setDisplayOwner("with " + data?.track?.owner?.displayName);
       setTrackList(data?.track?.trackActions?.nodes);
     }
   }, [data, loading]);
@@ -341,7 +341,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
 
   const handleBack = () => {
     if (previousScreen) {
-      navigation.replace('ProgramDiscoveryList');
+      navigation.replace("ProgramDiscoveryList");
     } else {
       navigation.goBack();
     }
@@ -373,7 +373,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
                 { tintColor: colorProps ? colorProps : Colors.boldBlue },
                 styles.img,
               ]}
-              source={require('../../assets/images/Backgroudholding.png')}
+              source={require("../../assets/images/Backgroudholding.png")}
             />
             <TouchableOpacity style={styles.backButton} onPress={handleBack}>
               <BackWhite width={18} color={Colors.touchResponsiveItems} />
@@ -392,7 +392,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
 
             {trackDetail?.icon?.url || trackDetail?.photo?.url ? (
               <View style={styles.indicatorView}>
-                {checkSvg != 'svg' && checkSvg != undefined ? (
+                {checkSvg != "svg" && checkSvg != undefined ? (
                   <ProgressImage
                     renderIndicator={() => (
                       <ActivityIndicator color={Colors.warmNaturalType} />
@@ -418,12 +418,12 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
                 style={{
                   marginTop: -29,
                   marginHorizontal: 26,
-                  alignItems: 'flex-end',
+                  alignItems: "flex-end",
                 }}
               >
                 <WhoCompleted
                   labelStyle={[
-                    { color: Colors.boldBlue, textTransform: 'capitalize' },
+                    { color: Colors.boldBlue, textTransform: "capitalize" },
                     Typography.memberText,
                   ]}
                   completors={
@@ -434,7 +434,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
                   members
                   totalCount={
                     TrackMemberData?.tracks?.nodes[0]?.userTracks?.totalCount ??
-                    'undefined'
+                    "undefined"
                   }
                 />
               </View>
@@ -443,12 +443,12 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
             {impactDataArray?.length > 0 ? (
               <>
                 <Text style={[styles.heading, Typography.HeadingSmall]}>
-                  {impactTitle ? impactTitle : 'Estimated impacts'}
+                  {impactTitle ? impactTitle : "Estimated impacts"}
                 </Text>
                 <Text style={[styles.subHeading, Typography.Label]}>
                   {impactDescription
                     ? impactDescription
-                    : 'From Actions members have taken so far'}
+                    : "From Actions members have taken so far"}
                 </Text>
                 <View style={{ marginRight: 26, marginLeft: 13 }}>
                   <FlatList
@@ -489,7 +489,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
                 }}
               >
                 <Text style={[styles.projectTitle, Typography.HeadingSmall]}>
-                  {LanguageTranslation('TAKE_ACTION', language[0])}
+                  {LanguageTranslation("TAKE_ACTION", language[0])}
                 </Text>
                 <Text style={[styles.projectDes, Typography.Bodyregular]}>
                   {trackDetail?.localeStrings?.description}
@@ -544,7 +544,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
         <ActivityIndicator
           style={{ flex: 1 }}
           color={Colors.boldGreenGround}
-          size='small'
+          size="small"
         />
       )}
     </View>

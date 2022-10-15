@@ -72,7 +72,6 @@ import LAThankYouScreen from "screens/OnboardingScreens/LAThankyouScreen";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import LeaderActionFormScreen from "screens/ProgramLeader/LeaderActionFormScreen";
 import PathOnboarding from "screens/Paths/PathOnboarding";
-import PathDiscoverScreen from "screens/Paths/PathDiscoverScreen";
 
 import ProgramLeaderActionScreen from "screens/ProgramLeader/ProgramLeaderActionScreen";
 
@@ -356,14 +355,7 @@ const RootNavigator = () => {
           gestureEnabled: false,
         }}
       />
-      <Stack.Screen
-        name="PathDiscoverScreen"
-        component={PathDiscoverScreen}
-        options={{
-          headerShown: false,
-          gestureEnabled: false,
-        }}
-      />
+
       <Stack.Screen
         name="GetStarted"
         component={OnboardingWelcome}
