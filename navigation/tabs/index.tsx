@@ -100,7 +100,7 @@ export default function BottomTabNavigator({ navigation }) {
           component={ActionsNavigator}
           listeners={({ navigation }) => ({
             tabPress: () => {
-              // if (route && route.name != "Root") {
+              // if (route.name != "Root" && route.name != "Loading") {
               navigation.replace("ProgramDiscoveryList");
               // }
               analytics.track("navigation - programs");

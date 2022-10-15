@@ -124,7 +124,7 @@ const MorePathTab = ({ programList, loading, navigation, GroupsData }) => {
                 )}
               />
             </ScrollView>
-          ) : loading ? null : (
+          ) : loading && programList ? null : (
             <EmptyComponent />
           )}
         </>
