@@ -208,6 +208,9 @@ export const MainNavigation = ({ navigation }) => {
   if (userTracksData?.userTracks?.nodes?.length > 0) {
     setProgramJoin(true);
   }
+  if (userTracksData?.userTracks?.nodes?.length === 0) {
+    setProgramJoin(false);
+  }
 
   return (
     <>
