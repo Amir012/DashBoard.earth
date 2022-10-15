@@ -10,7 +10,6 @@ import {
   BranchParamsList,
   LanguageData,
   LoggedInUserId,
-  ProgramJoin,
 } from "../services/state";
 import Branch from "../utils/Branch";
 import { VERSION_CHECK } from "modules/Auth";
@@ -44,7 +43,6 @@ export const MainNavigation = ({ navigation }) => {
   const [loadingsLangugaeData, setLoadingsLangugaeData] = useState(false);
 
   const setUserId = useSetRecoilState(LoggedInUserId);
-  const setProgramJoin = useSetRecoilState(ProgramJoin);
 
   const setBranchParams = useSetRecoilState(BranchParamsList);
   const setLanguageData = useSetRecoilState(LanguageData);
@@ -204,12 +202,6 @@ export const MainNavigation = ({ navigation }) => {
         />
       </Screen>
     );
-  }
-  if (userTracksData?.userTracks?.nodes?.length > 0) {
-    setProgramJoin(true);
-  }
-  if (userTracksData?.userTracks?.nodes?.length === 0) {
-    setProgramJoin(false);
   }
 
   return (

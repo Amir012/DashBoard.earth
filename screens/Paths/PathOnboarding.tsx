@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState } from "react";
 import {
   View,
   Text,
@@ -7,21 +7,21 @@ import {
   FlatList,
   Image,
   TouchableOpacity,
-} from 'react-native';
-import { styles } from './Tabs/styles';
-import Union from 'assets/svg/Union.svg';
-import Modal from 'react-native-modal';
-import Button from 'components/Button';
-import { default as ProgressImage } from 'react-native-image-progress';
-import PathFooter from './Components/PathFooter';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+} from "react-native";
+import { styles } from "./Tabs/styles";
+import Union from "assets/svg/Union.svg";
+import Modal from "react-native-modal";
+import Button from "components/Button";
+import { default as ProgressImage } from "react-native-image-progress";
+import PathFooter from "./Components/PathFooter";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import {
   GET_LANGUAGE_VARIABLES,
   GET_OBJECT_TYPES,
   GET_TRACK_TYPES,
   USER_LOCATION_TYPE,
-} from 'modules/Actions';
-import { useLazyQuery, useQuery } from '@apollo/client';
+} from "modules/Actions";
+import { useLazyQuery, useQuery } from "@apollo/client";
 import {
   GET_GROUPS,
   GET_PROGRAM_TRACKS,
@@ -29,8 +29,8 @@ import {
   GET_SINGLE_TRACK_NAME,
   GET_USER_LOCATION,
   IS_CURRENT_USER_MEMBER_OF_ANY_GROUP,
-} from 'modules/Program';
-import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
+} from "modules/Program";
+import { useRecoilState, useRecoilValue, useSetRecoilState } from "recoil";
 import {
   BranchParamsList,
   hasBranchDeepLink,
@@ -42,17 +42,18 @@ import {
   TrackTypeData,
   UserSavedBounds,
   UserSavedLocation,
-} from 'services/state';
-import { useSegment } from 'hooks/useSegment';
-import { analytics } from 'services/analytics';
-import { ActivityIndicator } from 'react-native-paper';
-import Colors from 'constants/Colors';
-import { LanguageTranslation } from 'utils/LanguageData';
-import ProgramActionCard from '../Program/components/ProgramActionCard';
+  ProgramJoin,
+} from "services/state";
+import { useSegment } from "hooks/useSegment";
+import { analytics } from "services/analytics";
+import { ActivityIndicator } from "react-native-paper";
+import Colors from "constants/Colors";
+import { LanguageTranslation } from "utils/LanguageData";
+import ProgramActionCard from "../Program/components/ProgramActionCard";
 
 const PathOnboarding = ({ navigation, route }) => {
   const handleFooter = () => {
-    console.log('handle Footer');
+    console.log("handle Footer");
   };
 
   const language = useRecoilValue(LanguageData);
@@ -73,46 +74,48 @@ const PathOnboarding = ({ navigation, route }) => {
   const [programsList, setProgramsList] = useState([]);
   const [loadingTrack, setLoadingTrack] = useState(true);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
-  const subTitle = LanguageTranslation('ALL_PATHS_SUBTITLE', language);
+  const setProgrammeJoin = useSetRecoilState(ProgramJoin);
+
+  const subTitle = LanguageTranslation("ALL_PATHS_SUBTITLE", language);
   const allPathTitle = LanguageTranslation(
-    'PATHS_NAVIGATION_ALL_PATHS',
+    "PATHS_NAVIGATION_ALL_PATHS",
     language
   );
   const PathDescription = LanguageTranslation(
-    'ALL_PATHS_DESCRIPTION',
+    "ALL_PATHS_DESCRIPTION",
     language
   );
 
   const handleNavigation = (item) => {
-    analytics.track('navigation - programs preview', {
+    analytics.track("navigation - programs preview", {
       $track_name: item?.localeStrings?.name,
     });
-    Segment.trackWithProperties('navigation - programs preview', {
+    Segment.trackWithProperties("navigation - programs preview", {
       $track_name: item?.localeStrings?.name,
     });
     Segment.identify(loggedInUserId);
     Segment.identifyWithTraits(loggedInUserId, {
       $track_name: item?.localeStrings?.name,
     });
-    navigation.navigate('ProgramDetailScreen', { param: item, GroupsData });
+    navigation.navigate("ProgramDetailScreen", { param: item, GroupsData });
   };
 
   const [getProgramtracks, { data, loading }] = useLazyQuery(
     GET_PROGRAM_TRACKS,
     {
-      fetchPolicy: 'no-cache',
+      fetchPolicy: "no-cache",
     }
   );
 
   const [getGroups, { data: GroupsData }] = useLazyQuery(GET_GROUPS, {
-    fetchPolicy: 'no-cache',
+    fetchPolicy: "no-cache",
   });
 
   const { data: locationData, loading: locationLoading } = useQuery(
     GET_USER_LOCATION,
     {
       variables: { userId: loggedInUserId },
-      fetchPolicy: 'no-cache',
+      fetchPolicy: "no-cache",
     }
   );
 
@@ -122,53 +125,56 @@ const PathOnboarding = ({ navigation, route }) => {
     error: currentuserlocalLeaderError,
   } = useQuery(IS_CURRENT_USER_MEMBER_OF_ANY_GROUP, {
     variables: { userId: loggedInUserId },
-    fetchPolicy: 'network-only',
+    fetchPolicy: "network-only",
   });
 
   const [getTrackName, { data: singleTrackdata }] = useLazyQuery(
     GET_SINGLE_TRACK_NAME,
     {
-      fetchPolicy: 'no-cache',
+      fetchPolicy: "no-cache",
     }
   );
 
   const [getActionName, { data: singleActiondata }] = useLazyQuery(
     GET_SINGLE_ACTION_NAME,
     {
-      fetchPolicy: 'no-cache',
+      fetchPolicy: "no-cache",
     }
   );
 
   const [userLanguage, { data: languageData, loading: languageLoading }] =
     useLazyQuery(GET_LANGUAGE_VARIABLES, {
-      fetchPolicy: 'network-only',
+      fetchPolicy: "network-only",
     });
 
   const { data: trackTypeData, loading: trackTypeLoading } = useQuery(
     GET_TRACK_TYPES,
     {
-      fetchPolicy: 'network-only',
+      fetchPolicy: "network-only",
     }
   );
 
   const { data: objectTypeData, loading: objectTypeLoading } = useQuery(
     GET_OBJECT_TYPES,
     {
-      fetchPolicy: 'network-only',
+      fetchPolicy: "network-only",
     }
   );
 
   const { data: locationTypeData, loading: locationTypeLoading } = useQuery(
     USER_LOCATION_TYPE,
     {
-      fetchPolicy: 'network-only',
+      fetchPolicy: "network-only",
     }
   );
+  useEffect(() => {
+    setProgrammeJoin(false);
+  });
 
   useEffect(() => {
     setUserID(loggedInUserId);
     (async () => {
-      const selectedLanguage = await AsyncStorage.getItem('Language');
+      const selectedLanguage = await AsyncStorage.getItem("Language");
       if (selectedLanguage) {
         userLanguage({
           variables: { langCode: selectedLanguage },
@@ -198,7 +204,7 @@ const PathOnboarding = ({ navigation, route }) => {
   useEffect(() => {
     if (trackTypeData && !trackTypeLoading) {
       var careData = trackTypeData?.trackTypes?.nodes?.find(
-        (item) => item?.ref === 'CARE'
+        (item) => item?.ref === "CARE"
       );
       setTrackTypeData(careData);
     }
@@ -220,7 +226,7 @@ const PathOnboarding = ({ navigation, route }) => {
   useEffect(() => {
     if (!locationLoading && locationData) {
       const location = {
-        type: 'Point',
+        type: "Point",
         coordinates: [
           locationData?.userSettings?.nodes[0]?.location?.geojson
             ?.coordinates[0],
@@ -236,7 +242,7 @@ const PathOnboarding = ({ navigation, route }) => {
         variables: {
           userId: loggedInUserId,
           location: {
-            type: 'Point',
+            type: "Point",
             coordinates: locationData?.userSettings?.nodes[0]?.location?.geojson
               ?.coordinates || [0, 0],
           },
@@ -245,7 +251,7 @@ const PathOnboarding = ({ navigation, route }) => {
       getGroups({
         variables: {
           location: {
-            type: 'Point',
+            type: "Point",
             coordinates: locationData?.userSettings?.nodes[0]?.location?.geojson
               ?.coordinates || [0, 0],
           },
@@ -326,7 +332,7 @@ const PathOnboarding = ({ navigation, route }) => {
             (item) => item?.id == ParamsList?.trackId
           );
           if (ProgramData) {
-            navigation.navigate('ProgramDetailScreen', {
+            navigation.navigate("ProgramDetailScreen", {
               param: ProgramData,
               GroupsData,
               deepLink: true,
@@ -334,26 +340,26 @@ const PathOnboarding = ({ navigation, route }) => {
           } else {
             if (route?.params?.key) {
               analytics.track(
-                'deep linking - taken through onboarding to unavailable path message',
+                "deep linking - taken through onboarding to unavailable path message",
                 {
                   trackName: singleTrackdata?.track?.name,
                   actionName: singleActiondata?.action?.title,
                 }
               );
               Segment.trackWithProperties(
-                'deep linking - taken through onboarding to unavailable path message',
+                "deep linking - taken through onboarding to unavailable path message",
                 {
                   trackName: singleTrackdata?.track?.name,
                   actionName: singleActiondata?.action?.title,
                 }
               );
             } else {
-              analytics.track('deep linking - unavailable path message', {
+              analytics.track("deep linking - unavailable path message", {
                 trackName: singleTrackdata?.track?.name,
                 actionName: singleActiondata?.action?.title,
               });
               Segment.trackWithProperties(
-                'deep linking - unavailable path message',
+                "deep linking - unavailable path message",
                 {
                   trackName: singleTrackdata?.track?.name,
                   actionName: singleActiondata?.action?.title,
@@ -380,18 +386,18 @@ const PathOnboarding = ({ navigation, route }) => {
           showsVerticalScrollIndicator={false}
         >
           <Text style={styles.pathOnboardingHeading}>
-            {allPathTitle ? allPathTitle : 'All Paths'}
+            {allPathTitle ? allPathTitle : "All Paths"}
           </Text>
           <View style={styles.pathOnboardingRowView}>
             <Text style={styles.morePathHeadingText}>
-              {subTitle ? subTitle : 'WHAT’S A PATH?'}
+              {subTitle ? subTitle : "WHAT’S A PATH?"}
             </Text>
             <Union />
           </View>
           <Text style={styles.pathOnboardingSubHeading}>
             {PathDescription
               ? PathDescription
-              : 'Pick one or more paths to guide your actions and track your impact.'}
+              : "Pick one or more paths to guide your actions and track your impact."}
           </Text>
           <FlatList
             data={programsList}
@@ -416,16 +422,16 @@ const PathOnboarding = ({ navigation, route }) => {
                     borderTopRightRadius={15}
                   />
                   <Text style={styles.morePathTitle}>
-                    {item?.localeStrings?.name}{' '}
+                    {item?.localeStrings?.name}{" "}
                   </Text>
                   <Text style={styles.morePathDescription} numberOfLines={4}>
-                    {item?.localeStrings?.description}{' '}
+                    {item?.localeStrings?.description}{" "}
                   </Text>
                 </View>
                 <Button
                   onPress={() => handleNavigation(item)}
                   style={styles.morePathBtn}
-                  label={LanguageTranslation('Learn_more', language)}
+                  label={LanguageTranslation("Learn_more", language)}
                 />
                 {item?.new ? (
                   <View style={styles.morePathNewView}>
@@ -441,11 +447,11 @@ const PathOnboarding = ({ navigation, route }) => {
         <View style={styles.modalContainer}>
           <Text style={styles.modalTitle}>
             {
-              'We’re sorry, this path is not available in your area. Please choose another path where you live.'
+              "We’re sorry, this path is not available in your area. Please choose another path where you live."
             }
           </Text>
           <Button
-            label='browse paths'
+            label="browse paths"
             style={styles.modalBtn}
             onPress={() => setSelectionModal(false)}
           />
