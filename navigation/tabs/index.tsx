@@ -1,34 +1,36 @@
-import React from 'react';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import Colors from 'constants/Colors';
-import * as Segment from 'expo-analytics-segment';
-import { useRecoilValue, useSetRecoilState } from 'recoil';
-import { useMutation, useQuery } from '@apollo/client';
-import { analytics } from 'services/analytics';
-import { BottomTabParamList } from './types';
-import ActionsNavigator from './actions';
-import DashboardNavigator from './dashboard';
-import ActiveUser from './icons/ActiveUser.svg';
-import User from '../../assets/svg/User.svg';
-import Program from '../../assets/svg/Program.svg';
-import InactiveProgram from '../../assets/svg/InactiveProgram.svg';
-import { useSegment } from 'hooks/useSegment';
+import React from "react";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
+import Colors from "constants/Colors";
+import * as Segment from "expo-analytics-segment";
+import { useRecoilValue, useSetRecoilState } from "recoil";
+import { useMutation, useQuery } from "@apollo/client";
+import { analytics } from "services/analytics";
+import { BottomTabParamList } from "./types";
+import ActionsNavigator from "./actions";
+import DashboardNavigator from "./dashboard";
+import ActiveUser from "./icons/ActiveUser.svg";
+import User from "../../assets/svg/User.svg";
+import Program from "../../assets/svg/Program.svg";
+import InactiveProgram from "../../assets/svg/InactiveProgram.svg";
+import { useSegment } from "hooks/useSegment";
 import {
   BranchParamsList,
   LoggedInUserId,
   userActionState,
   hasBranchDeepLink,
-} from '../../services/state';
+} from "../../services/state";
 import {
   GET_ORGANIZATION,
   CREATE_MEMBERSHIP_MUTATION,
-} from '../../modules/Actions';
-import { LanguageTranslation } from 'utils/LanguageData';
-import { useRecoilState } from 'recoil';
-import { LanguageData } from 'services/state';
-import { GET_USER_MEMBERSHIP } from 'modules/Program';
-import { StackActions, useNavigation } from '@react-navigation/native';
+} from "../../modules/Actions";
+import { useRoute } from "@react-navigation/native";
+
+import { LanguageTranslation } from "utils/LanguageData";
+import { useRecoilState } from "recoil";
+import { LanguageData } from "services/state";
+import { GET_USER_MEMBERSHIP } from "modules/Program";
+import { StackActions, useNavigation } from "@react-navigation/native";
 
 const BottomTab = createBottomTabNavigator<BottomTabParamList>();
 
@@ -41,9 +43,11 @@ export default function BottomTabNavigator({ navigation }) {
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const setUserAction = useSetRecoilState(userActionState);
   const BranchParams = useRecoilValue(BranchParamsList);
+  const route = useRoute();
+
   const { data } = useQuery(GET_USER_MEMBERSHIP, {
     variables: { id: loggedInUserId },
-    fetchPolicy: 'network-only',
+    fetchPolicy: "network-only",
   });
   React.useEffect(() => {
     if (BranchParams?.orgId) {
@@ -83,22 +87,24 @@ export default function BottomTabNavigator({ navigation }) {
           },
           tabBarIconStyle: { flex: undefined, height: 37 },
           tabBarLabelStyle: {
-            fontFamily: 'gilroy-bold',
+            fontFamily: "gilroy-bold",
             fontSize: 13,
-            textTransform: 'uppercase',
+            textTransform: "uppercase",
           },
         }}
-        barStyle={{ backgroundColor: 'green' }}
-        initialRouteName='ProgramDiscoveryList'
+        barStyle={{ backgroundColor: "green" }}
+        initialRouteName="ProgramDiscoveryList"
       >
         <BottomTab.Screen
-          name={`${LanguageTranslation('PROGRAMS', language) || 'Programs'}`}
+          name={`${LanguageTranslation("PROGRAMS", language) || "Programs"}`}
           component={ActionsNavigator}
           listeners={({ navigation }) => ({
             tabPress: () => {
-              navigation.navigate('ProgramDiscoveryList');
-              analytics.track('navigation - programs');
-              Segment.track('navigation - programs');
+              // if (route && route.name != "Root") {
+              navigation.replace("ProgramDiscoveryList");
+              // }
+              analytics.track("navigation - programs");
+              Segment.track("navigation - programs");
               setUserAction(true);
               hasBranchDeepLinkValue(true);
             },
@@ -111,21 +117,21 @@ export default function BottomTabNavigator({ navigation }) {
         />
 
         <BottomTab.Screen
-          name={`${LanguageTranslation('YOU', language) || 'You'}`}
+          name={`${LanguageTranslation("YOU", language) || "You"}`}
           component={DashboardNavigator}
           listeners={{
             tabPress: () => {
-              analytics.track('navigation - my dashboard');
-              Segment.track('navigation - my dashboard');
+              analytics.track("navigation - my dashboard");
+              Segment.track("navigation - my dashboard");
               setUserAction(true);
               hasBranchDeepLinkValue(true);
-              navigation.navigate('MyDashboard');
+              navigation.navigate("MyDashboard");
             },
           }}
           options={{
             headerShown: false,
             tabBarIcon: ({ focused }) => (focused ? <ActiveUser /> : <User />),
-            title: LanguageTranslation('YOU', language),
+            title: LanguageTranslation("YOU", language),
           }}
         />
       </BottomTab.Navigator>

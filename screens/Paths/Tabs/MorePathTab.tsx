@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 import {
   View,
   Text,
@@ -6,48 +6,48 @@ import {
   ScrollView,
   FlatList,
   TouchableOpacity,
-} from 'react-native';
-import { styles } from './styles';
-import Union from 'assets/svg/Union.svg';
-import Button from 'components/Button';
-import PathFooter from '../Components/PathFooter';
-import { LanguageTranslation } from 'utils/LanguageData';
-import { LanguageData, LoggedInUserId } from 'services/state';
-import { useRecoilValue } from 'recoil';
-import { ActivityIndicator } from 'react-native-paper';
-import { default as ProgressImage } from 'react-native-image-progress';
-import Colors from 'constants/Colors';
-import { useSegment } from 'hooks/useSegment';
-import { analytics } from 'services/analytics';
-import ProgramActionCard from '../../Program/components/ProgramActionCard';
+} from "react-native";
+import { styles } from "./styles";
+import Union from "assets/svg/Union.svg";
+import Button from "components/Button";
+import PathFooter from "../Components/PathFooter";
+import { LanguageTranslation } from "utils/LanguageData";
+import { LanguageData, LoggedInUserId } from "services/state";
+import { useRecoilValue } from "recoil";
+import { ActivityIndicator } from "react-native-paper";
+import { default as ProgressImage } from "react-native-image-progress";
+import Colors from "constants/Colors";
+import { useSegment } from "hooks/useSegment";
+import { analytics } from "services/analytics";
+import ProgramActionCard from "../../Program/components/ProgramActionCard";
 
 const MorePathTab = ({ programList, loading, navigation, GroupsData }) => {
   const language = useRecoilValue(LanguageData);
-  const subTitle = LanguageTranslation('ALL_PATHS_SUBTITLE', language);
+  const subTitle = LanguageTranslation("ALL_PATHS_SUBTITLE", language);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const { Segment } = useSegment();
 
   const handleNavigation = (item) => {
-    analytics.track('navigation - programs preview', {
+    analytics.track("navigation - programs preview", {
       $track_name: item?.localeStrings?.name,
     });
-    Segment.trackWithProperties('navigation - programs preview', {
+    Segment.trackWithProperties("navigation - programs preview", {
       $track_name: item?.localeStrings?.name,
     });
     Segment.identify(loggedInUserId);
     Segment.identifyWithTraits(loggedInUserId, {
       $track_name: item?.localeStrings?.name,
     });
-    navigation.navigate('ProgramDetailScreen', { param: item, GroupsData });
+    navigation.navigate("ProgramDetailScreen", { param: item, GroupsData });
   };
 
   const handleFooter = () => {
-    console.log('handle Footer');
+    console.log("handle Footer");
   };
   const EmptyComponent = () => {
     return (
       <Text style={styles.emptyText}>
-        {'You have joined all available paths'}
+        {"You have joined all available paths"}
       </Text>
     );
   };
@@ -56,75 +56,79 @@ const MorePathTab = ({ programList, loading, navigation, GroupsData }) => {
     <SafeAreaView style={styles.morePathMain}>
       {loading ? (
         <ActivityIndicator
-          style={{ justifyContent: 'center', flex: 1 }}
+          style={{ justifyContent: "center", flex: 1 }}
           color={Colors.boldGreenGround}
         />
-      ) : 
+      ) : (
         <>
-          {programList?.length > 0 ?
-          <ScrollView
-            style={styles.morePathScroll}
-            bounces={false}
-            showsVerticalScrollIndicator={false}
-          >
-            {/* <View style={styles.morePathRowView}>
+          {programList?.length > 0 ? (
+            <ScrollView
+              style={styles.morePathScroll}
+              bounces={false}
+              showsVerticalScrollIndicator={false}
+            >
+              {/* <View style={styles.morePathRowView}>
               <Text style={styles.morePathHeadingText}>
                 {subTitle ? subTitle : 'WHAT’S A PATH?'}
               </Text>
               <Union />
             </View> */}
-            <FlatList
-              data={programList}
-              contentContainerStyle={{ marginTop: 16, marginBottom: 40 }}
-              bounces={false}
-              keyExtractor={(item: { id: string }) => item.id}
-              // ListFooterComponent={<PathFooter onPress={handleFooter} />}
-              showsVerticalScrollIndicator={false}
-              renderItem={({ item }: any) => (
-                <TouchableOpacity
-                  onPress={() => handleNavigation(item)}
-                  style={styles.morePathMainContainer}
-                >
-                  <View style={styles.morePathSubContainer}>
-                    <ProgressImage
-                      renderIndicator={() => (
-                        <ActivityIndicator color={Colors.boldGreenGround} />
-                      )}
-                      style={styles.morePathImage}
-                      source={{ uri: item?.photo?.url }}
-                      borderTopLeftRadius={15}
-                      borderTopRightRadius={15}
-                    />
-                    <Text style={styles.morePathTitle}>
-                      {item?.localeStrings?.name}{' '}
-                    </Text>
-                    <Text style={[styles.actionCardSubTitleText]}>
-                      {LanguageTranslation('WITH', language)}{' '}
-                      {item?.owner?.displayName}
-                    </Text>
-                    <Text style={styles.morePathDescription} numberOfLines={4}>
-                      {item?.localeStrings?.description}{' '}
-                    </Text>
-                  </View>
-                  <Button
+              <FlatList
+                data={programList}
+                contentContainerStyle={{ marginTop: 16, marginBottom: 40 }}
+                bounces={false}
+                keyExtractor={(item: { id: string }) => item.id}
+                // ListFooterComponent={<PathFooter onPress={handleFooter} />}
+                showsVerticalScrollIndicator={false}
+                renderItem={({ item }: any) => (
+                  <TouchableOpacity
                     onPress={() => handleNavigation(item)}
-                    style={styles.morePathBtn}
-                    // label={LanguageTranslation('Learn_more', language)}
-                    label={'Take Action'}
-                  />
-                  {item?.new ? (
-                    <View style={styles.morePathNewView}>
-                      <Text style={styles.morePathNewtext}>new</Text>
+                    style={styles.morePathMainContainer}
+                  >
+                    <View style={styles.morePathSubContainer}>
+                      <ProgressImage
+                        renderIndicator={() => (
+                          <ActivityIndicator color={Colors.boldGreenGround} />
+                        )}
+                        style={styles.morePathImage}
+                        source={{ uri: item?.photo?.url }}
+                        borderTopLeftRadius={15}
+                        borderTopRightRadius={15}
+                      />
+                      <Text style={styles.morePathTitle}>
+                        {item?.localeStrings?.name}{" "}
+                      </Text>
+                      <Text style={[styles.actionCardSubTitleText]}>
+                        {LanguageTranslation("WITH", language)}{" "}
+                        {item?.owner?.displayName}
+                      </Text>
+                      <Text
+                        style={styles.morePathDescription}
+                        numberOfLines={4}
+                      >
+                        {item?.localeStrings?.description}{" "}
+                      </Text>
                     </View>
-                  ) : null}
-                </TouchableOpacity>
-              )}
-            />
-          </ScrollView>
-           : 
-           <EmptyComponent />}
+                    <Button
+                      onPress={() => handleNavigation(item)}
+                      style={styles.morePathBtn}
+                      // label={LanguageTranslation('Learn_more', language)}
+                      label={"Take Action"}
+                    />
+                    {item?.new ? (
+                      <View style={styles.morePathNewView}>
+                        <Text style={styles.morePathNewtext}>new</Text>
+                      </View>
+                    ) : null}
+                  </TouchableOpacity>
+                )}
+              />
+            </ScrollView>
+          ) : loading ? null : (
+            <EmptyComponent />
+          )}
         </>
-      }
+      )}
     </SafeAreaView>
   );
 };
