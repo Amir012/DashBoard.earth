@@ -1,25 +1,26 @@
-import React, { useEffect } from 'react';
-import { ScrollView, Image, View, Text, TouchableOpacity } from 'react-native';
-import Colors from 'constants/Colors';
-import Typography from 'constants/Typography';
-import BackBold from 'assets/svg/BackBold.svg';
-import Button from 'components/Button';
-import { analytics } from 'services/analytics';
-import * as Notifications from 'expo-notifications';
-import RegularText from 'components/RegularText';
-import Markdown from 'react-native-markdown-renderer';
-import { useSegment } from 'hooks/useSegment';
-import { ActivityIndicator } from 'react-native-paper';
-import { useLazyQuery, useMutation } from '@apollo/client';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
+import React, { useEffect } from "react";
+import { ScrollView, Image, View, Text, TouchableOpacity } from "react-native";
+import Colors from "constants/Colors";
+import Typography from "constants/Typography";
+import BackBold from "assets/svg/BackBold.svg";
+import Button from "components/Button";
+import { analytics } from "services/analytics";
+import * as Notifications from "expo-notifications";
+import RegularText from "components/RegularText";
+import Markdown from "react-native-markdown-renderer";
+import { useSegment } from "hooks/useSegment";
+import { ActivityIndicator } from "react-native-paper";
+import { useLazyQuery, useMutation } from "@apollo/client";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useRecoilState, useRecoilValue, useSetRecoilState } from "recoil";
 import {
   BranchParamsList,
   deepLinkModal,
   hasBranchDeepLink,
   LanguageData,
-} from 'services/state';
-import { LanguageTranslation } from 'utils/LanguageData';
+  ProgramJoin,
+} from "services/state";
+import { LanguageTranslation } from "utils/LanguageData";
 
 import {
   ADD_USER_TO_PROGRAM,
@@ -27,11 +28,13 @@ import {
   GET_USER_PROGRAM_TRACKS,
   GET_PROGRAM_DISCOVERY_TRACKS,
   GET_PROGRAM_TRACKS,
-} from 'modules/Program';
-import { mdStyles, styles } from './styles';
+} from "modules/Program";
+import { mdStyles, styles } from "./styles";
 
 const ProgramDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilState(LanguageData);
+  const ProgrammeJoined = useRecoilValue(ProgramJoin);
+
   const Data = route?.params?.param;
   const GroupsData = route?.params?.GroupsData;
   const deepLinkkey = route?.params?.deepLink;
@@ -67,12 +70,12 @@ const ProgramDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
     GetUSerTrackQuery,
     { data: trackData, loading: trackLoading, error: trackError },
   ] = useLazyQuery(GET_USER_PROGRAM_TRACKS, {
-    fetchPolicy: 'network-only',
+    fetchPolicy: "network-only",
   });
 
   React.useEffect(() => {
     (async () => {
-      const userId: any = await AsyncStorage.getItem('USER_ID');
+      const userId: any = await AsyncStorage.getItem("USER_ID");
       if (userId) {
         setUserID(userId);
         GetUSerTrackQuery({
@@ -100,11 +103,11 @@ const ProgramDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
   const handleGetStarted = async () => {
     setLoading(true);
     setDisabledMe(false);
-    analytics.track('onboarding - complete');
-    Segment.track('onboarding - complete');
+    analytics.track("onboarding - complete");
+    Segment.track("onboarding - complete");
     if (alreadyEnrolled) {
       setLoading(false);
-      navigation.navigate('Root');
+      navigation.navigate("Root");
     } else {
       createUserMembershipFortrack({
         variables: { trackId: Data?.id, userId: UserID },
@@ -118,18 +121,18 @@ const ProgramDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
           }
           setLoading(false);
           setDisabledMe(false);
-          analytics.track('program - membership', {
+          analytics.track("program - membership", {
             $track_name: Data?.localeStrings?.name,
           });
-          Segment.trackWithProperties('program - membership', {
+          Segment.trackWithProperties("program - membership", {
             $track_name: Data?.localeStrings?.name,
           });
           if (hasBranchDeepLinkValue === false && ParamsList?.trackId) {
             setDeepLinkModal(true);
-            navigation.navigate('ProgramCongrats', { data: Data });
+            navigation.navigate("ProgramCongrats", { data: Data });
           } else {
             setDeepLinkModal(false);
-            navigation.navigate('ProgramCongrats', { data: Data });
+            navigation.navigate("ProgramCongrats", { data: Data });
           }
         })
         .catch((error) => {
@@ -142,38 +145,42 @@ const ProgramDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const NotificationPermision = async () => {
     const permission = await Notifications.requestPermissionsAsync();
-    if (permission?.status === 'granted') {
-      analytics.people_set({ $notifcations_preferences: 'yes' });
-      analytics.track('notifications preferences', {
-        'notifcations settings': 'yes',
+    if (permission?.status === "granted") {
+      analytics.people_set({ $notifcations_preferences: "yes" });
+      analytics.track("notifications preferences", {
+        "notifcations settings": "yes",
       });
-      Segment.trackWithProperties('notifications preferences', {
-        'notifcations settings': 'yes',
+      Segment.trackWithProperties("notifications preferences", {
+        "notifcations settings": "yes",
       });
-      Segment.identifyWithTraits('notifications preferences', {
-        'notifcations settings': 'yes',
+      Segment.identifyWithTraits("notifications preferences", {
+        "notifcations settings": "yes",
       });
-    } else if (permission?.status === 'denied') {
-      analytics.people_set({ $notifcations_preferences: 'no' });
-      analytics.track('notifications preferences', {
-        'notifcations settings': 'no',
+    } else if (permission?.status === "denied") {
+      analytics.people_set({ $notifcations_preferences: "no" });
+      analytics.track("notifications preferences", {
+        "notifcations settings": "no",
       });
-      Segment.trackWithProperties('notifications preferences', {
-        'notifcations settings': 'no',
+      Segment.trackWithProperties("notifications preferences", {
+        "notifcations settings": "no",
       });
-      Segment.identifyWithTraits('notifications preferences', {
-        'notifcations settings': 'yes',
+      Segment.identifyWithTraits("notifications preferences", {
+        "notifcations settings": "yes",
       });
     }
   };
 
   useEffect(() => {
-    analytics.track('splash screen');
-    Segment.track('splash screen');
+    analytics.track("splash screen");
+    Segment.track("splash screen");
   }, []);
 
   const handleBack = () => {
-    navigation.replace('Root');
+    if (ProgrammeJoined) {
+      navigation.navigate("Root");
+    } else {
+      navigation.navigate("PathOnboarding");
+    }
   };
   return (
     <View style={styles.detailContainer}>
@@ -184,26 +191,26 @@ const ProgramDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
       </TouchableOpacity>
       <Text style={styles.detailHeaderTitle}>{Data?.localeStrings?.name}</Text>
       <RegularText style={[styles.detailSubTitle, Typography.Label]}>
-        {LanguageTranslation('WITH', language[0])} {Data?.owner?.displayName}
+        {LanguageTranslation("WITH", language[0])} {Data?.owner?.displayName}
       </RegularText>
       <ScrollView
         showsVerticalScrollIndicator={false}
         style={styles.detailModalContant}
       >
-        <View style={[{ alignItems: 'center' }, styles.detailImage]}>
+        <View style={[{ alignItems: "center" }, styles.detailImage]}>
           <ActivityIndicator
-            style={[{ position: 'absolute' }, styles.detailImage]}
+            style={[{ position: "absolute" }, styles.detailImage]}
             color={Colors.boldGreenGround}
-            size={'small'}
+            size={"small"}
           />
           <Image
             style={styles.detailImage}
-            resizeMode='cover'
+            resizeMode="cover"
             source={{ uri: Data?.photo?.url }}
           />
         </View>
         <Markdown style={mdStyles}>
-          {Data?.localeStrings?.richDescription ?? 'undefined'}
+          {Data?.localeStrings?.richDescription ?? "undefined"}
         </Markdown>
         <View style={styles.detailButtonContainer}>
           {!loading ? (
@@ -215,7 +222,7 @@ const ProgramDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
               onPress={handleGetStarted}
             />
           ) : (
-            <ActivityIndicator color={Colors.lightGreen} size='small' />
+            <ActivityIndicator color={Colors.lightGreen} size="small" />
           )}
         </View>
       </ScrollView>

@@ -11,6 +11,11 @@ export const newStateActionsTab = atom({
   default: false,
 });
 
+export const ProgramJoin = atom({
+  key: 'ProgramJoin',
+  default: false,
+});
+
 export const newStateSavedTab = atom({
   key: 'SavedTab',
   default: false,

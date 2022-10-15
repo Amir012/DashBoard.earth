@@ -1,19 +1,20 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import React, { useEffect, useState } from 'react';
-import { useApolloClient, useLazyQuery, useQuery } from '@apollo/client';
-import { Platform } from 'react-native';
-import { ACCESS_TOKEN } from 'services/storage';
-import * as Clipboard from 'expo-clipboard';
-import { useSetRecoilState } from 'recoil';
-import BottomTabNavigator from './tabs';
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import React, { useEffect, useState } from "react";
+import { useApolloClient, useLazyQuery, useQuery } from "@apollo/client";
+import { Platform } from "react-native";
+import { ACCESS_TOKEN } from "services/storage";
+import * as Clipboard from "expo-clipboard";
+import { useSetRecoilState } from "recoil";
+import BottomTabNavigator from "./tabs";
 import {
   BranchParamsList,
   LanguageData,
   LoggedInUserId,
-} from '../services/state';
-import Branch from '../utils/Branch';
-import { VERSION_CHECK } from 'modules/Auth';
-import { analytics } from 'services/analytics';
+  ProgramJoin,
+} from "../services/state";
+import Branch from "../utils/Branch";
+import { VERSION_CHECK } from "modules/Auth";
+import { analytics } from "services/analytics";
 import {
   GET_ACTIONS,
   GET_ORGANISATION_ACTIONS,
@@ -21,17 +22,17 @@ import {
   CREATE_MEMBERSHIP_MUTATION,
   GET_LANGUAGE_VARIABLES,
   GET_USER_TRACKS,
-} from 'modules/Actions';
-import Screen from '../components/Screen';
-import Constants from 'expo-constants';
-import CompareVersion from 'utils/VersionCheck';
-import { useMutation } from '@apollo/client';
-import { ActivityIndicator } from 'react-native-paper';
-import OnboardingWelcome from 'screens/OnboardingScreens/OnboardingGetStarted';
-import PathOnboarding from 'screens/Paths/PathOnboarding';
-import WelcomeScreen from 'screens/Auth/WelcomeScreen';
-import { GET_PROGRAM_TRACK_ACTIONS } from 'modules/Program';
-import Colors from 'constants/Colors';
+} from "modules/Actions";
+import Screen from "../components/Screen";
+import Constants from "expo-constants";
+import CompareVersion from "utils/VersionCheck";
+import { useMutation } from "@apollo/client";
+import { ActivityIndicator } from "react-native-paper";
+import OnboardingWelcome from "screens/OnboardingScreens/OnboardingGetStarted";
+import PathOnboarding from "screens/Paths/PathOnboarding";
+import WelcomeScreen from "screens/Auth/WelcomeScreen";
+import { GET_PROGRAM_TRACK_ACTIONS } from "modules/Program";
+import Colors from "constants/Colors";
 
 export const MainNavigation = ({ navigation }) => {
   const client = useApolloClient();
@@ -39,10 +40,12 @@ export const MainNavigation = ({ navigation }) => {
   const [isAddress, setAddress] = useState(null);
   const [isUpdate, setUpdate] = useState(false);
   const [loadings, setLoading] = useState(false);
-  const [signUpUser, setSignUpUser] = useState('');
+  const [signUpUser, setSignUpUser] = useState("");
   const [loadingsLangugaeData, setLoadingsLangugaeData] = useState(false);
 
   const setUserId = useSetRecoilState(LoggedInUserId);
+  const setProgramJoin = useSetRecoilState(ProgramJoin);
+
   const setBranchParams = useSetRecoilState(BranchParamsList);
   const setLanguageData = useSetRecoilState(LanguageData);
   const [createMembership] = useMutation(CREATE_MEMBERSHIP_MUTATION, {
@@ -55,26 +58,26 @@ export const MainNavigation = ({ navigation }) => {
   });
 
   const { data, error, loading } = useQuery(VERSION_CHECK, {
-    fetchPolicy: 'network-only',
+    fetchPolicy: "network-only",
   });
 
   const [userTracks, { data: userTracksData, loading: TrackDataLoading }] =
-  useLazyQuery(GET_USER_TRACKS, {
-    fetchPolicy: 'network-only',
-  });
+    useLazyQuery(GET_USER_TRACKS, {
+      fetchPolicy: "network-only",
+    });
 
   const [userLanguage, { data: languageData, loading: languageLoading }] =
     useLazyQuery(GET_LANGUAGE_VARIABLES, {
-      fetchPolicy: 'network-only',
+      fetchPolicy: "network-only",
     });
 
   useEffect(() => {
     (async () => {
       const token: any = await AsyncStorage.getItem(ACCESS_TOKEN);
-      const userId: any = await AsyncStorage.getItem('USER_ID');
-      const address: any = await AsyncStorage.getItem('ADDRESS');
-      const selectedLanguage = await AsyncStorage.getItem('Language');
-      const signUp: any = await AsyncStorage.getItem('SignUp');
+      const userId: any = await AsyncStorage.getItem("USER_ID");
+      const address: any = await AsyncStorage.getItem("ADDRESS");
+      const selectedLanguage = await AsyncStorage.getItem("Language");
+      const signUp: any = await AsyncStorage.getItem("SignUp");
       userTracks({ variables: { userId } });
       setSignUpUser(signUp);
       if (selectedLanguage) {
@@ -124,23 +127,23 @@ export const MainNavigation = ({ navigation }) => {
     (async () => {
       let appJSONVersion = Constants?.manifest2?.extra?.expoClient?.version;
       let isoVersion = data?.appConstants?.nodes?.find(
-        (version) => version?.name === 'ios-version'
+        (version) => version?.name === "ios-version"
       );
       var androidVersion = data?.appConstants?.nodes?.find(
-        (version) => version?.name === 'android-version'
+        (version) => version?.name === "android-version"
       );
-      if (Platform.OS === 'ios') {
+      if (Platform.OS === "ios") {
         setUpdate(
           CompareVersion(
             appJSONVersion,
-            isoVersion?.value?.version?.replace(/[^\d.-]/g, '')
+            isoVersion?.value?.version?.replace(/[^\d.-]/g, "")
           )
         );
       } else {
         setUpdate(
           CompareVersion(
             appJSONVersion,
-            androidVersion?.value?.version?.replace(/[^\d.-]/g, '')
+            androidVersion?.value?.version?.replace(/[^\d.-]/g, "")
           )
         );
       }
@@ -153,11 +156,11 @@ export const MainNavigation = ({ navigation }) => {
       setBranchParams(ParamsList);
       if (!ParamsList) {
         const branchUrl = await Clipboard.getStringAsync();
-        if (branchUrl.includes('branch.io')) {
+        if (branchUrl.includes("branch.io")) {
           const response = await fetch(
             `https://api2.branch.io/v1/url?url=${branchUrl}&branch_key=key_live_ad7AnrH3Y90rNGVaviWH2nnbyqgLNvZH`
           );
-          const userId: any = await AsyncStorage.getItem('USER_ID');
+          const userId: any = await AsyncStorage.getItem("USER_ID");
           const { data } = await response.json();
           if (data?.orgId) {
             createMembership({
@@ -183,12 +186,12 @@ export const MainNavigation = ({ navigation }) => {
 
   const navigteFunction = () => {
     if (isUpdate) {
-      navigation.replace('AppUpdateScreen');
+      navigation.replace("AppUpdateScreen");
     }
   };
 
   const navigteToSignUp = () => {
-    navigation.navigate('SignUp', { alreadyAccount: true });
+    navigation.navigate("SignUp", { alreadyAccount: true });
   };
 
   if (loadings || loadingsLangugaeData || TrackDataLoading) {
@@ -196,11 +199,14 @@ export const MainNavigation = ({ navigation }) => {
       <Screen style={{ backgroundColor: Colors.waterGreen }}>
         <ActivityIndicator
           color={Colors.boldGreenGround}
-          size='small'
+          size="small"
           style={{ flex: 1 }}
         />
       </Screen>
     );
+  }
+  if (userTracksData?.userTracks?.nodes?.length > 0) {
+    setProgramJoin(true);
   }
 
   return (
@@ -211,16 +217,16 @@ export const MainNavigation = ({ navigation }) => {
             navigteFunction()
           ) : (
             <>
-              {isAddress === 'true' ? (
+              {isAddress === "true" ? (
                 <>
-                  {userTracksData?.userTracks?.nodes?.length <= 0 ? 
-                    <PathOnboarding {...{ navigation }} />:
+                  {userTracksData?.userTracks?.nodes?.length <= 0 ? (
+                    <PathOnboarding {...{ navigation }} />
+                  ) : (
                     <BottomTabNavigator {...{ navigation }} />
-                  }
+                  )}
                 </>
               ) : (
-                
-                  <WelcomeScreen {...{ navigation }} />
+                <WelcomeScreen {...{ navigation }} />
               )}
             </>
           )}
@@ -231,7 +237,7 @@ export const MainNavigation = ({ navigation }) => {
             navigteFunction()
           ) : (
             <>
-              {signUpUser === 'true' ? (
+              {signUpUser === "true" ? (
                 navigteToSignUp()
               ) : (
                 <OnboardingWelcome {...{ navigation }} />
