@@ -115,7 +115,7 @@ const OnboardingCityScreen = ({ navigation, route }) => {
         source={require('../../assets/images/OnboardingCityBackground.png')}
       >
         <KeyboardAvoidingView
-          style={{ flex: 1 }}
+          style={{ flex: 1, marginTop:52 }}
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         >
           <ScrollView
@@ -245,7 +245,9 @@ const OnboardingCityScreen = ({ navigation, route }) => {
                 ) : null}
               </>
             ) : null}
-            <Button
+          </ScrollView>
+        </KeyboardAvoidingView>
+          <Button
               style={styles.LaCityBtn}
               labelStyle={[styles.LaCityBtnText, Typography.ButtonCopy]}
               type='primary'
@@ -253,8 +255,6 @@ const OnboardingCityScreen = ({ navigation, route }) => {
               onPress={handleNext}
               disabled={key ? notFilled : notFilledLA}
             />
-          </ScrollView>
-        </KeyboardAvoidingView>
       </ImageBackground>
     </View>
   );

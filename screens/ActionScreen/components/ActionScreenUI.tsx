@@ -111,7 +111,7 @@ const ActionScreenUI = ({
       {steps?.map((step) => {
         return (
           <>
-            {step?.itemType?.name === 'Video' ? (
+            {step?.itemType?.name === 'Video' && step?.url ? (
               <WebView
                 style={styles.webView}
                 mediaPlaybackRequiresUserAction={true}

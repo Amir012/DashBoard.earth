@@ -9,10 +9,12 @@ export const styles = StyleSheet.create({
   },
   pledgeScroll: {
     flexGrow: 1,
+    marginTop:35,
     backgroundColor: Colors.secondrySkyGround,
   },
   headerView: {
     flexDirection: 'row',
+    marginTop:20,
     justifyContent: 'space-between',
     marginHorizontal: 26,
   },
@@ -68,6 +70,7 @@ export const styles = StyleSheet.create({
   },
   pledgeSuccessScroll: {
     flexGrow: 1,
+    marginTop:35,
     backgroundColor: Colors.waterGreen,
   },
   thankyouText: {

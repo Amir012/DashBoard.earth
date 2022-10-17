@@ -70,6 +70,9 @@ const MyPathTab = ({ navigation, PathData, loading }) => {
   };
   return (
     <SafeAreaView style={styles.myPathMain}>
+      {loading ? (
+        <ActivityIndicator style={{ justifyContent: "center", flex: 1 }} color={Colors.newGroundGreen} size={"small"} />
+      ) : (
       <View
         style={{
           flex: 1,
@@ -78,9 +81,6 @@ const MyPathTab = ({ navigation, PathData, loading }) => {
           paddingTop: 10,
         }}
       >
-        {loading ? (
-          <ActivityIndicator color={Colors.newGroundGreen} size={"small"} />
-        ) : (
           <ScrollView
             style={styles.myPathScroll}
             bounces={false}
@@ -98,8 +98,8 @@ const MyPathTab = ({ navigation, PathData, loading }) => {
               )}
             />
           </ScrollView>
-        )}
       </View>
+      )}
     </SafeAreaView>
   );
 };

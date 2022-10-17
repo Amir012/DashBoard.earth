@@ -107,6 +107,24 @@ const mdStyles = StyleSheet.create({
     marginBottom: 0,
     paddingHorizontal: 15,
   },
+  heading1: {
+    fontSize: 15,
+    fontWeight: 'bold',
+    textTransform: 'uppercase',
+    color: Colors.boldGreenGround,
+    letterSpacing: 0.5,
+    marginBottom: 0,
+    paddingHorizontal: 15,
+  },
+  heading4: {
+    fontSize: 15,
+    fontWeight: 'bold',
+    textTransform: 'uppercase',
+    color: Colors.boldGreenGround,
+    letterSpacing: 0.5,
+    marginBottom: 0,
+    paddingHorizontal: 15,
+  },
   checkbox: {
     paddingBottom: 20,
     paddingHorizontal: 30,
@@ -125,6 +143,8 @@ const mdStyles = StyleSheet.create({
     color: Colors.primaryGround900,
     paddingHorizontal: 15,
     marginBottom: 0,
+    width:'100%',
+    alignSelf:'center',
   },
 });
 

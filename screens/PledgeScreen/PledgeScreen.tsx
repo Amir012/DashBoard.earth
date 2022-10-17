@@ -64,7 +64,7 @@ const PledgeScreen = ({ route, navigation }) => {
     navigation.goBack();
   };
   return (
-    <SafeAreaView style={styles.pledgeMain}>
+    <View style={styles.pledgeMain}>
       <ScrollView
         style={styles.pledgeScroll}
         showsVerticalScrollIndicator={false}
@@ -117,7 +117,7 @@ const PledgeScreen = ({ route, navigation }) => {
           style={styles.pledgeBtn}
         />
       )}
-    </SafeAreaView>
+    </View>
   );
 };
 export default PledgeScreen;

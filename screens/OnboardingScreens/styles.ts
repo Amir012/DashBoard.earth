@@ -249,6 +249,7 @@ export const styles = StyleSheet.create({
   LaCityBackImg: {
     height: '100%',
     width: '100%',
+    position:'absolute'
   },
   LaCityScroll: {
     flexGrow: 1,
@@ -256,8 +257,7 @@ export const styles = StyleSheet.create({
   },
   LaCityBackButton: {
     marginHorizontal: 26,
-    alignSelf: 'flex-start',
-    marginTop: 52,
+    alignSelf: 'flex-start'
   },
   LaCityHeader: {
     ...Typography.Headinglarge,
@@ -277,8 +277,7 @@ export const styles = StyleSheet.create({
     marginHorizontal: 23,
   },
   LaCityBtn: {
-    // position: 'absolute',
-    marginTop: 200,
+    bottom:52,
     width: '88%',
     alignSelf: 'center',
     backgroundColor: Colors.lightGreen,
