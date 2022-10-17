@@ -9,6 +9,7 @@ export const styles = StyleSheet.create({
   },
   resubmitScroll: {
     flexGrow: 1,
+    marginTop:35,
     backgroundColor: Colors.secondrySkyGround,
     paddingHorizontal: 26,
   },

@@ -446,7 +446,6 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
     setInputEnterByUserEnd(questions);
   };
   const handleMultipleItems = (id, ListItems, label, question, i) => {
-    setVisible(true);
     setQuestionId(id);
     setquestionsInputValue(label);
     setQuestionIsRequired(question?.isRequired);
@@ -669,14 +668,16 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
                           {item?.questionPrompt && <Text style={styles.questionPromptText}>{item?.questionPrompt}</Text>}
                           <TouchableOpacity
                             onPress={() =>
-                              handleMultipleItems(
+                              {
+                                setVisible(true);
+                                handleMultipleItems(
                                 item?.question?.id,
                                 item?.question?.template?.values?.nodes,
                                 item?.question?.localeStrings?.label,
                                 item?.question,
                                 index
                               )
-                            }
+                            }}
                           >
                             <Text style={{marginBottom:3, marginTop:17}}>{item?.question?.localeStrings?.label}</Text>
                             <Center style={{borderColor: Colors.primaryGround900, borderRadius:5, borderWidth:0.5, flexDirection:'row',paddingTop: 0, margin: 0,}}>
@@ -685,14 +686,16 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
                                 placeholder={`select ${item?.question?.localeStrings?.label}`}
                                 InputRightElement={<AntDesign style={{marginRight:13}} name="caretdown" size={12} color={Colors.primaryGround900} />}
                                 onTouchStart={() =>
-                                  handleMultipleItems(
-                                    item?.question?.id,
-                                    item?.question?.template?.values?.nodes,
-                                    item?.question?.localeStrings?.label,
-                                    item?.question,
-                                    index
-                                  )
-                                }
+                                  {
+                                    setVisible(true);
+                                    handleMultipleItems(
+                                      item?.question?.id,
+                                      item?.question?.template?.values?.nodes,
+                                      item?.question?.localeStrings?.label,
+                                      item?.question,
+                                      index
+                                    )
+                                }}
                                 style={{
                                   color: Colors.primaryGround900,
                                   marginTop: 10,

@@ -202,7 +202,7 @@ const ResubmitScreen: React.FC<Props> = ({ route, navigation }) => {
   };
 
   return (
-    <SafeAreaView style={styles.resubmitContainer}>
+    <View style={styles.resubmitContainer}>
       <ScrollView style={styles.resubmitScroll}>
         <TouchableOpacity onPress={handleBack}>
           <BackIcon style={styles.resubmitBackIcon} />
@@ -250,7 +250,7 @@ const ResubmitScreen: React.FC<Props> = ({ route, navigation }) => {
           </TouchableOpacity>
         )}
       </ScrollView>
-    </SafeAreaView>
+    </View>
   );
 };
 
