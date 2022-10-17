@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ScrollView, TouchableOpacity, View, Text } from 'react-native';
+import { ScrollView, TouchableOpacity, KeyboardAvoidingView, View, Text, Platform } from 'react-native';
 import { Center, Content } from 'native-base';
 import { styles } from './styles';
 import BackBold from 'assets/svg/BackBold.svg';
@@ -160,9 +160,21 @@ const CompostLogScreen: React.FC<Props> = ({ navigation, route }) => {
   const handleBackNavigation = () => {
     navigation.goBack();
   };
+
+  const setOnchangeText = (text) =>{
+    const re = /^[0-9\b]+$/
+    if (text === '' || re.test(text)) {
+      setCompostAmount(text);
+   }
+  }
+
   return (
     <Screen style={{ paddingTop: 35 }}>
       <View style={styles.compostMain}>
+      <KeyboardAvoidingView
+        style={{ flex: 1 }}
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      >
         <ScrollView style={styles.compostScroll} showsVerticalScrollIndicator={false}>
           <TouchableOpacity style={styles.compostBackButton} onPress={handleBackNavigation}>
             <BackBold width={18} />
@@ -187,7 +199,7 @@ const CompostLogScreen: React.FC<Props> = ({ navigation, route }) => {
             keyboardType="decimal-pad"
             inputStyle={styles.compostInput}
             value={compostAmount}
-            onChangeText={setCompostAmount}
+            onChangeText={(text)=>setOnchangeText(text)}
             autoFocus
             autoCapitalize="none"
           />
@@ -248,6 +260,8 @@ const CompostLogScreen: React.FC<Props> = ({ navigation, route }) => {
             />
           )}
         </ScrollView>
+        </KeyboardAvoidingView>
+
       </View>
     </Screen>
   );

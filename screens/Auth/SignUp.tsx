@@ -284,7 +284,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
     <View style={{ flex: 1, backgroundColor: Colors.warmNeutralGround }}>
       <KeyboardAvoidingView
         style={{ flex: 1 }}
-        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       >
         <ScrollView
           style={styles.LaSignupMain}

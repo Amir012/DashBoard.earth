@@ -26,7 +26,7 @@ const PledgeSuccessScreen = ({ route, navigation }) => {
   };
 
   return (
-    <SafeAreaView style={styles.pledgeSuccessMain}>
+    <View style={styles.pledgeSuccessMain}>
       <ScrollView
         style={styles.pledgeSuccessScroll}
         showsVerticalScrollIndicator={false}
@@ -48,7 +48,7 @@ const PledgeSuccessScreen = ({ route, navigation }) => {
         label={LanguageTranslation('NEXT', language)}
         style={styles.pledgeBtn}
       />
-    </SafeAreaView>
+    </View>
   );
 };
 export default PledgeSuccessScreen;

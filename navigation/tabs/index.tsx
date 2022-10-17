@@ -114,6 +114,7 @@ export default function BottomTabNavigator({ navigation }) {
             },
           })}
           options={{
+            tabBarHideOnKeyboard: true,
             headerShown: false,
             tabBarIcon: ({ focused }) =>
               focused ? <Program /> : <InactiveProgram />,
@@ -133,6 +134,7 @@ export default function BottomTabNavigator({ navigation }) {
             },
           }}
           options={{
+            tabBarHideOnKeyboard: true,
             headerShown: false,
             tabBarIcon: ({ focused }) => (focused ? <ActiveUser /> : <User />),
             title: LanguageTranslation("YOU", language),
