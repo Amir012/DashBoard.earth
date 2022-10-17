@@ -6,13 +6,14 @@ import Button from 'components/Button';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { styles } from './styles';
 import { useRecoilState, useSetRecoilState } from 'recoil';
-import { LanguageData, OwnerID, TrackId } from 'services/state';
+import { JoinNewPath, LanguageData, OwnerID, TrackId } from 'services/state';
 import { useNavigation } from '@react-navigation/native';
 
 const ProgramCongrats: React.FC<Props> = ({ route }) => {
   const navigation = useNavigation();
   const language = useRecoilState(LanguageData);
   const setOwnerId = useSetRecoilState(OwnerID);
+  const setJoinNewPath = useSetRecoilState(JoinNewPath);
   const setTrackId = useSetRecoilState(TrackId);
   setOwnerId(route?.params?.data?.ownerId);
   setTrackId(route?.params?.data?.id);
@@ -41,6 +42,7 @@ const ProgramCongrats: React.FC<Props> = ({ route }) => {
           style={styles.congratsBtn}
           label={LanguageTranslation('GET_STARTED', language[0])}
           onPress={() => {
+            setJoinNewPath(true);
             navigation.navigate('Root', {
               screen: mainScreen ? mainScreen : 'Programs',
               params: {

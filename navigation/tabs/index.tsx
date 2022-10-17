@@ -19,6 +19,7 @@ import {
   LoggedInUserId,
   userActionState,
   hasBranchDeepLink,
+  JoinNewPath,
 } from "../../services/state";
 import {
   GET_ORGANIZATION,
@@ -39,6 +40,8 @@ export default function BottomTabNavigator({ navigation }) {
   const language = useRecoilValue(LanguageData);
   const insets = useSafeAreaInsets();
   const hasBranchDeepLinkValue = useSetRecoilState(hasBranchDeepLink);
+  const setJoinNewPath = useSetRecoilState(JoinNewPath);
+  const fromJoinedPath = useRecoilValue(JoinNewPath);
   const [createMembership] = useMutation(CREATE_MEMBERSHIP_MUTATION);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const setUserAction = useSetRecoilState(userActionState);
@@ -100,8 +103,9 @@ export default function BottomTabNavigator({ navigation }) {
           component={ActionsNavigator}
           listeners={({ navigation }) => ({
             tabPress: () => {
+              setJoinNewPath(false);
+              navigation.navigate("ProgramDiscoveryList");
               // if (route.name != "Root" && route.name != "Loading") {
-              navigation.replace("ProgramDiscoveryList");
               // }
               analytics.track("navigation - programs");
               Segment.track("navigation - programs");

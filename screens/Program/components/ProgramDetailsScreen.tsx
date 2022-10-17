@@ -176,11 +176,7 @@ const ProgramDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
   }, []);
 
   const handleBack = () => {
-    if (ProgrammeJoined) {
-      navigation.navigate("Root");
-    } else {
-      navigation.navigate("PathOnboarding");
-    }
+      navigation.pop();
   };
   return (
     <View style={styles.detailContainer}>
