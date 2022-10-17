@@ -13,6 +13,7 @@ const YardCongratsScreen: React.FC<Props> = ({ route, navigation }) => {
   return (
     <SafeAreaView style={styles.congratsMain}>
       <ScrollView style={styles.congratsScroll}>
+        <View style={{marginTop:32}}/>
         <Text style={styles.congratsTitle}>{stepData?.localeStrings?.richDescription}</Text>
         {stepData?.image?.url && (
           <View style={{ marginHorizontal: 26, marginTop: 38 }}>

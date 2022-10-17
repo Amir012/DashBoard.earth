@@ -195,7 +195,7 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
         navigation.replace('RegisterSuccessScreen');
       }
     } else {
-      alert('Select Attributes first...');
+      alert('Select Attributes first');
     }
   };
 
@@ -265,7 +265,7 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
 
             {!loading && Species
               ? Species?.map((item, index) => (
-                  <>
+                  <TouchableOpacity onPress={() => getAttributeOrder(index, item)} style={{marginTop:20}}>
                     <TextInput
                       label={item?.label}
                       onTouchStart={() => getAttributeOrder(index, item)}
@@ -290,10 +290,10 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
                         },
                       }}
                     />
-                  </>
+                  </TouchableOpacity>
                 ))
               : null}
-            <Modal isVisible={visible} onDismiss={() => setVisible(false)}>
+            <Modal isVisible={visible} onBackButtonPress={()=>setVisible(false)} onBackdropPress={()=>setVisible(false)} onDismiss={() => setVisible(false)}>
               <View style={styles.modal}>
                 <Center style={{flex:1}}>
                   {!loading && specificSpecies ? (
@@ -368,7 +368,6 @@ const styles = StyleSheet.create({
     height: 55,
   },
   inputOne: {
-    marginTop: 20,
     height: 55,
   },
   img: {

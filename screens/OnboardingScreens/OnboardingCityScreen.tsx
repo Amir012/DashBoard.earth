@@ -8,6 +8,7 @@ import {
   Platform,
   TouchableOpacity,
   Text,
+  Image
 } from 'react-native';
 import { analytics } from 'services/analytics';
 import { FontAwesome } from '@expo/vector-icons';
@@ -110,17 +111,17 @@ const OnboardingCityScreen = ({ navigation, route }) => {
 
   return (
     <View style={styles.LaCityMain}>
-      <ImageBackground
+      <Image
         style={styles.LaCityBackImg}
         source={require('../../assets/images/OnboardingCityBackground.png')}
-      >
+      />
         <KeyboardAvoidingView
           style={{ flex: 1, marginTop:52 }}
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         >
           <ScrollView
             style={{ flexGrow: 1 }}
-            keyboardShouldPersistTaps='always'
+            keyboardShouldPersistTaps='handled'
             bounces={false}
           >
             <TouchableOpacity
@@ -247,7 +248,7 @@ const OnboardingCityScreen = ({ navigation, route }) => {
             ) : null}
           </ScrollView>
         </KeyboardAvoidingView>
-          <Button
+        <Button
               style={styles.LaCityBtn}
               labelStyle={[styles.LaCityBtnText, Typography.ButtonCopy]}
               type='primary'
@@ -255,7 +256,6 @@ const OnboardingCityScreen = ({ navigation, route }) => {
               onPress={handleNext}
               disabled={key ? notFilled : notFilledLA}
             />
-      </ImageBackground>
     </View>
   );
 };

@@ -214,14 +214,14 @@ export const styles = StyleSheet.create({
     ...Typography.Headinglarge,
     marginHorizontal: 26,
     color: Colors.warmNaturalType,
-    marginTop: 26,
+    marginTop: 20,
     textAlign: 'center',
   },
   LaThankyouDes: {
     ...Typography.HeadingSmall,
     marginHorizontal: 100,
     color: Colors.warmNaturalType,
-    marginTop: 16,
+    marginTop: 13,
     textAlign: 'center',
   },
   LaThankyouDetail: {
@@ -277,7 +277,7 @@ export const styles = StyleSheet.create({
     marginHorizontal: 23,
   },
   LaCityBtn: {
-    bottom:52,
+    marginVertical:26,
     width: '88%',
     alignSelf: 'center',
     backgroundColor: Colors.lightGreen,

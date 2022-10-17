@@ -213,6 +213,7 @@ export const styles = StyleSheet.create({
   congratsScroll: {
     flexGrow: 1,
     backgroundColor: Colors.secondrySkyGround,
+    marginTop:20
   },
   congratsTitle: {
     ...Typography.HeadingMedium,
@@ -224,7 +225,7 @@ export const styles = StyleSheet.create({
   congratsImg: {
     resizeMode:'cover',
     width: '100%',
-    height: 316,
+    height: 350,
   },
   congratsDes: {
     ...Typography.Bodyregular,
@@ -235,10 +236,9 @@ export const styles = StyleSheet.create({
   },
   congratsButton: {
     alignSelf: 'center',
-    bottom: 0,
-    position:'absolute',
     width: "88%",
-    marginVertical:26,
+    marginBottom:26,
+    marginTop:13,
     backgroundColor: Colors.activeButtonColor,
   },
   multiTreeTitle: {

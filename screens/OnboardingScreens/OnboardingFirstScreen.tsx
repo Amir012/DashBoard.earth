@@ -51,14 +51,14 @@ const OnboardingFirstScreen: React.FC<Props> = ({ navigation }) => {
   };
 
   return (
-    <ScrollView bounces={false}>
-      <ImageBackground
+    <ImageBackground
         style={styles.LaFirstScreenBackImg}
         resizeMode={'cover'}
         source={require('../../assets/images/getStartedBackground.png')}
       >
-        <View>
-          <View style={{ marginHorizontal: 26, marginTop: 52 }}>
+    <ScrollView bounces={false} style={{marginTop:32}}>
+      
+          <View style={{ marginHorizontal: 26, marginTop:20}}>
             <HeaderLanguage
               right
               title={'DASHBOARD.EARTH'}
@@ -78,7 +78,6 @@ const OnboardingFirstScreen: React.FC<Props> = ({ navigation }) => {
             title='DASHBOARD.EARTH'
             titleStyle={styles.LaFirstScreenHeader}
           />
-        </View>
         <View
           style={{
             justifyContent: 'flex-end',
@@ -103,9 +102,9 @@ const OnboardingFirstScreen: React.FC<Props> = ({ navigation }) => {
               onPress={handleSignIn}
             />
           </View>
-        </View>
-      </ImageBackground>
+      </View>
     </ScrollView>
+    </ImageBackground>
   );
 };
 export default OnboardingFirstScreen;
