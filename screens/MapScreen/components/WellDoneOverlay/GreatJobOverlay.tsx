@@ -82,6 +82,16 @@ const GreatJobOverlay: React.FC<Props> = ({ navigation, route }) => {
 };
 
 const mdStyles = StyleSheet.create({
+  heading1: {
+    flex: 1,
+    ...Typography.HeadingSmall,
+    textAlign: 'center',
+    color: Colors.primaryGround900,
+    letterSpacing: 0.5,
+    marginBottom: 0,
+    paddingHorizontal: 10,
+    paddingVertical: 10,
+  },
   heading2: {
     flex: 1,
     ...Typography.HeadingSmall,
