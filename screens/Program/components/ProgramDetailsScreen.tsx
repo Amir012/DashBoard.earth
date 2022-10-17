@@ -105,7 +105,6 @@ const ProgramDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
     setDisabledMe(false);
     analytics.track("onboarding - complete");
     Segment.track("onboarding - complete");
-    alert("yuppy");
     if (alreadyEnrolled) {
       setLoading(false);
       navigation.navigate("Root");
