@@ -315,6 +315,7 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
                 borderColor: Colors.iconGray,
               },
             }}
+            
             disableScroll={false}
             listViewDisplayed={true}
             enablePoweredByContainer={false}
@@ -337,6 +338,7 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
             }}
             textInputProps={{
               clearButtonMode: false,
+              autoFocus: true,
               onChangeText: (text) => {
                 setCoordinates(null);
               },

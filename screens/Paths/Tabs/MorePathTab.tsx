@@ -38,7 +38,7 @@ const MorePathTab = ({ programList, loading, navigation, GroupsData }) => {
     Segment.identifyWithTraits(loggedInUserId, {
       $track_name: item?.localeStrings?.name,
     });
-    navigation.navigate("ProgramDetailScreen", { param: item, GroupsData });
+    navigation.navigate("TrackDetailScreen", { param: item, GroupsData, morePath: true });
   };
 
   const handleFooter = () => {

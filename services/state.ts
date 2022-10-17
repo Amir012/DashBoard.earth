@@ -120,6 +120,11 @@ export const OwnerID = atom({
   default: null,
 });
 
+export const JoinNewPath = atom({
+  key: 'joinNewPath',
+  default: false,
+});
+
 export const TrackId = atom({
   key: 'trackId',
   default: null,

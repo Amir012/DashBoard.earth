@@ -23,6 +23,7 @@ import DefaultCongratsScreen from 'screens/defaultScreen/defaultCongratsScreen';
 import GreatJobOverlay from 'screens/MapScreen/components/WellDoneOverlay/GreatJobOverlay';
 import YardCongratsScreen from 'screens/ActionScreen/YardTreeFlow/YardCongratsScreen';
 import PathDiscoverScreen from 'screens/Paths/PathDiscoverScreen';
+import ProgramDetailsScreen from 'screens/Program/components/ProgramDetailsScreen';
 
 const ActionsStack = createStackNavigator<ActionsTabParamList>();
 
@@ -64,6 +65,14 @@ function ActionsNavigator({ navigation, route, ...others }) {
       <ActionsStack.Screen
         name='YardCongratsScreen'
         component={YardCongratsScreen}
+        options={{
+          gestureEnabled: false,
+          headerShown: false,
+        }}
+      />
+      <ActionsStack.Screen
+        name='TrackDetailScreen'
+        component={ProgramDetailsScreen}
         options={{
           gestureEnabled: false,
           headerShown: false,

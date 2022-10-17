@@ -26,6 +26,7 @@ import {
   UserSavedBounds,
   UserSavedLocation,
   ProgramJoin,
+  JoinNewPath,
 } from "services/state";
 import { ACCESS_TOKEN } from "services/storage";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -50,9 +51,8 @@ import {
 } from "modules/Program";
 import { analytics } from "services/analytics";
 import { MatureTreeRecuringCA } from "screens/ProgramsDetailView/components/subComponents/RecurringCareAction";
-import { ActivityIndicator } from "react-native-paper";
-import Colors from "constants/Colors";
 import { LanguageTranslation } from "utils/LanguageData";
+import { useIsFocused } from "@react-navigation/native";
 
 const PathDiscoverScreen = ({ navigation, route }) => {
   const { Segment } = useSegment();
@@ -73,14 +73,25 @@ const PathDiscoverScreen = ({ navigation, route }) => {
   const deeplinkModalValue = useRecoilValue(deepLinkModal);
   const [programTrackEntered, setProgramTrackEntered] = useState(false);
   const [loadingNextScreen, isDataFromPreviousScreen] = useState(true);
+  const setJoinNewPath = useSetRecoilState(JoinNewPath);
+  const fromJoinedPath = useRecoilValue(JoinNewPath);
   const [programTrackList, setProgramTrackList] = useState(null);
   const [loadingTrack, setLoadingTrack] = useState(true);
   const client = useApolloClient();
   const resetList = useResetRecoilState(LoggedInUserId);
   const setProgrammeJoin = useSetRecoilState(ProgramJoin);
-
   const localeLeader = useRecoilState(LocaleLedaerData);
   const [programsList, setProgramsList] = useState([]);
+  const isFocused = useIsFocused();
+
+  useEffect(()=>{
+    if(isFocused && fromJoinedPath){
+      setProgramsList([]);
+      setLoadingTrack(true);
+      setJoinNewPath(false);
+      callAllTrackFun();
+    }
+  },[isFocused])
 
   const handleLogout = useCallback(async () => {
     AsyncStorage.removeItem("pagination");
@@ -202,6 +213,10 @@ const PathDiscoverScreen = ({ navigation, route }) => {
   }, [locationData, locationLoading]);
 
   useEffect(() => {
+    ProgramListFun();
+  }, [programTrackData, programTrackLoading, userTracksData]);
+
+  const ProgramListFun = () => {
     let array: any = [];
     let finalArray: any = [];
     if (!programTrackLoading && programTrackData && userTracksData) {
@@ -247,7 +262,7 @@ const PathDiscoverScreen = ({ navigation, route }) => {
       setProgramsList([...finalArray]);
       setLoadingTrack(false);
     }
-  }, [programTrackData, programTrackLoading, userTracksData]);
+  }
 
   useEffect(() => {
     (async () => {
@@ -270,6 +285,11 @@ const PathDiscoverScreen = ({ navigation, route }) => {
       setLoadingTrack(true);
     }
     if (data && data?.userTracks && !loading && objectTypeData) {
+      setProgramTrackListFun();
+    }
+  }, [data]);
+
+  const setProgramTrackListFun = () => {
       if (data?.userTracks?.nodes?.length <= 0) {
         navigation.navigate("PathOnboarding");
       } else {
@@ -304,10 +324,8 @@ const PathDiscoverScreen = ({ navigation, route }) => {
         }
         setProgramTrackList(completeData);
         setProgramTrackEntered(true);
-        setLoadingTrack(false);
       }
-    }
-  }, [data]);
+  }
 
   const [userLanguage, { data: languageData, loading: languageLoading }] =
     useLazyQuery(GET_LANGUAGE_VARIABLES, {
@@ -358,6 +376,10 @@ const PathDiscoverScreen = ({ navigation, route }) => {
   ]);
 
   useEffect(() => {
+    callAllTrackFun();
+  }, []);
+
+  const callAllTrackFun = () => {
     (async () => {
       const userId: any = await AsyncStorage.getItem("USER_ID");
       const selectedLanguage = await AsyncStorage.getItem("Language");
@@ -375,7 +397,7 @@ const PathDiscoverScreen = ({ navigation, route }) => {
         });
       }
     })();
-  }, []);
+  }
 
   useEffect(() => {
     if (hasBranchDeepLinkValue === false) {
