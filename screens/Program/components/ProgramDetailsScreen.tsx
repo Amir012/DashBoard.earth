@@ -105,6 +105,7 @@ const ProgramDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
     setDisabledMe(false);
     analytics.track("onboarding - complete");
     Segment.track("onboarding - complete");
+    alert("yuppy");
     if (alreadyEnrolled) {
       setLoading(false);
       navigation.navigate("Root");
@@ -129,7 +130,10 @@ const ProgramDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
           });
           if (hasBranchDeepLinkValue === false && ParamsList?.trackId) {
             setDeepLinkModal(true);
-            navigation.navigate("ProgramCongrats", { data: Data });
+            navigation.navigate("ProgramCongrats", {
+              ProgramDetails: true,
+              data: Data,
+            });
           } else {
             setDeepLinkModal(false);
             navigation.navigate("ProgramCongrats", { data: Data });
@@ -176,7 +180,7 @@ const ProgramDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
   }, []);
 
   const handleBack = () => {
-      navigation.pop();
+    navigation.pop();
   };
   return (
     <View style={styles.detailContainer}>
