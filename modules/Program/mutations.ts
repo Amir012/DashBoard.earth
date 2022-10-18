@@ -60,15 +60,25 @@ export const REJECT_LOCALE_ACTION = gql`
   }
 `;
 export const CREATE_USER_ACTION_ITEM_VERIFICATION = gql`
-mutation createUserActionItemVerification($userActionItemId:UUID!, $verified:Boolean, $reject:Boolean) {
-  createUserActionItemVerification(
-    input: { userActionItemVerification: { userActionItemId: $userActionItemId, verified: $verified,rejected:$reject } }
+  mutation createUserActionItemVerification(
+    $userActionItemId: UUID!
+    $verified: Boolean
+    $reject: Boolean
   ) {
-    userActionItemVerification {
-      id
+    createUserActionItemVerification(
+      input: {
+        userActionItemVerification: {
+          userActionItemId: $userActionItemId
+          verified: $verified
+          rejected: $reject
+        }
+      }
+    ) {
+      userActionItemVerification {
+        id
+      }
     }
   }
-}
 `;
 
 export const CREATE_USER_ACTION_VERIFICATION = gql`
