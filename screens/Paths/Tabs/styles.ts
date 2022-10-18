@@ -270,7 +270,16 @@ export const styles = StyleSheet.create({
   emptyText: {
     ...Typography.HeadingMedium,
     color: Colors.primaryGround900,
+    textAlign: 'center',
     paddingHorizontal: 26,
-    paddingVertical: 26,
+    marginTop: 29,
+  },
+  emptyPathView: {
+    flexGrow: 1,
+    backgroundColor: Colors.waterGreen,
+  },
+  emptyImage: {
+    width: '100%',
+    height: 358,
   },
 });

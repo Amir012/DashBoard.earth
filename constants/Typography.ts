@@ -123,6 +123,11 @@ export default {
     fontFamily: 'gilroy-bold',
     lineHeight: 30,
   },
+  PathEmptyType: {
+    fontSize: 20,
+    fontFamily: 'gilroy-bold',
+    lineHeight: 27,
+  },
   HeadingMedium: {
     fontSize: 24,
     fontFamily: 'gilroy-bold',
