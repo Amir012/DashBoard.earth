@@ -211,7 +211,7 @@ const YouImpactDetailScreen: React.FC<Props> = ({
                                 {item?.actionTitle}
                               </Text>
                               <View style={styles.impactRowView1_1}>
-                                <TitleText style={[styles.youImpact1_2]}>
+                                <TitleText style={[styles.youImpact1_2,{fontSize:26}]}>
                                   {countValue(
                                     item?.impactUnitValue
                                   )}
