@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { ScrollView, Image, View, Text, TouchableOpacity } from 'react-native';
 import { default as ProgressImage } from 'react-native-image-progress';
 import Markdown from 'react-native-markdown-renderer';
-import { RouteProp } from '@react-navigation/native';
+import { RouteProp, useFocusEffect } from '@react-navigation/native';
 import { ParamList } from 'navigation/tabs/types';
 import { Ionicons } from '@expo/vector-icons';
 import { StackNavigationProp } from '@react-navigation/stack';
@@ -24,9 +24,6 @@ import { useMutation, useQuery } from '@apollo/client';
 import {
   CREATE_USER_ACTION_VERIFICATION,
   GET_NEED_TO_VERIFY_ACTIONS,
-  GET_PROGRAM_ACTION_IN_PROGRESS,
-  GET_PROGRAM_MEMBERS,
-  GET_PROGRAM_TRACK_ACTIONS,
 } from 'modules/Program';
 interface Props {
   route: RouteProp<ParamList, 'ActionScreen'>;
@@ -45,28 +42,30 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
     GET_NEED_TO_VERIFY_ACTIONS,
     {
       variables: { groupId, trackId },
-      fetchPolicy: 'no-cache',
+      fetchPolicy: 'network-only',
     }
   );
 
-  useEffect(() => {
-    if (actionData) {
-      IsRejectedKey(
-        actionData?.userActionItems?.nodes?.find((item) => item?.rejected)
-      );
-    }
-  }, [actionData]);
+  useFocusEffect(
+    React.useCallback(() => {
+      if (actionData) {
+        IsRejectedKey(
+          actionData?.userActionItems?.nodes?.find((item) => item?.rejected)
+        );
+      }
+    }, [actionData])
+  );
 
   const handleAnalyticsCall = () => {
     analytics.track('action verification rejected', {
       $action_title: actionData?.action?.localeStrings?.title || '',
-      $track_name: actionData?.track?.localeStrings?.name || ''
+      $track_name: actionData?.track?.localeStrings?.name || '',
     });
     Segment.trackWithProperties('action verification rejected', {
       $action_title: actionData?.action?.localeStrings?.title || '',
-      $track_name: actionData?.track?.localeStrings?.name || ''  
+      $track_name: actionData?.track?.localeStrings?.name || '',
     });
-  }
+  };
 
   useEffect(() => {
     if (!verifyLoading && verifyData) {
@@ -86,10 +85,12 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
           });
         }
       );
-      setActionData(
-        verfiy?.find(
-          (item) => item?.userActionId === actionRecord?.userActionId
-        )
+      let actionDataIs = verfiy?.find(
+        (item) => item?.userActionId === actionRecord?.userActionId
+      );
+      setActionData(actionDataIs);
+      IsRejectedKey(
+        actionDataIs?.userActionItems?.nodes?.find((item) => item?.rejected)
       );
     }
   }, [verifyData, verifyLoading]);
@@ -111,9 +112,9 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
       .catch((error) => {
         console.log('Approve Error : ', error);
       });
-      if(rejectedKey){
-        handleAnalyticsCall();
-      }
+    if (rejectedKey) {
+      handleAnalyticsCall();
+    }
   };
 
   const handlePressStep = (step) => {
@@ -244,7 +245,9 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
                   ]}
                   labelStyle={[
                     styles.buttonLabel,
-                    { color: rejectedKey ? Colors.white : Colors.black },
+                    {
+                      color: rejectedKey ? Colors.white : Colors.black,
+                    },
                   ]}
                   type='primary'
                   label={rejectedKey ? 'reject action' : 'approve action'}
