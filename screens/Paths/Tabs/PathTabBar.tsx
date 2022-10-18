@@ -72,10 +72,11 @@ const TabItem: React.FC<TabItemProps> = ({
 
 interface TabProps {
   userData?: any;
+  initialPath: any;
   children: (selectedTab: string) => React.ReactNode;
 }
 
-const PathTabBar: React.FC<TabProps> = ({ navigation, children, route }) => {
+const PathTabBar: React.FC<TabProps> = ({ navigation, children, initialPath, route }) => {
   const [selectedTab, setSelectedTab] = useState(TABS.MYPATHS);
   const language = useRecoilValue(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
@@ -86,10 +87,17 @@ const PathTabBar: React.FC<TabProps> = ({ navigation, children, route }) => {
     'PATHS_NAVIGATION_MORE_PATHS',
     language
   );
+
   const myPathTitle = LanguageTranslation(
     'PATHS_NAVIGATION_ALL_PATHS',
     language
   );
+
+  useEffect(()=>{
+    if(initialPath === true){
+      handleMemberPress();
+    }
+  },[])
 
   useEffect(() => {
     if (route?.params?.child?.trackId && deeplinkModalValue === false) {

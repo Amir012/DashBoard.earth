@@ -18,6 +18,7 @@ import Typography from "constants/Typography";
 import { LanguageTranslation } from "utils/LanguageData";
 import {
   hasBranchDeepLink,
+  JoinNewPath,
   LanguageData,
   ObjectArrayList,
   ObjectTypeData,
@@ -95,11 +96,18 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
   const ref = React.useRef<FlatList>(null);
   const [createUserMembershipFortrack] = useMutation(ADD_USER_TO_PROGRAM);
   const [ObjectsData, setObjectsData] = React.useState();
+  const setJoinNewPath = useSetRecoilState(JoinNewPath);
   const impactTitle = LanguageTranslation("IMPACTS", language[0]);
   const impactDescription = LanguageTranslation(
     "PATH_IMPACT_DESCRIPTION",
     language[0]
   );
+
+  React.useEffect(()=>{
+    if(route?.params?.previousScreen === 'ProgramCongrats'){
+      setJoinNewPath(true);
+    }
+  },[route])
 
   const { data, loading, error } = useQuery(GET_PROGRAM_TRACK_ACTIONS, {
     variables: { trackId, userId: loggedInUserId, location: userLocation },

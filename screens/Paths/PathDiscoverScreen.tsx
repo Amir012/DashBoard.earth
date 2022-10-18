@@ -75,21 +75,26 @@ const PathDiscoverScreen = ({ navigation, route }) => {
   const [loadingNextScreen, isDataFromPreviousScreen] = useState(true);
   const setJoinNewPath = useSetRecoilState(JoinNewPath);
   const fromJoinedPath = useRecoilValue(JoinNewPath);
-  const [programTrackList, setProgramTrackList] = useState(null);
+  const [programTrackList, setProgramTrackList] = useState([]);
   const [loadingTrack, setLoadingTrack] = useState(true);
+  const [loadingMorePath, setLoadingMorePath] = useState(true);
   const client = useApolloClient();
   const resetList = useResetRecoilState(LoggedInUserId);
   const setProgrammeJoin = useSetRecoilState(ProgramJoin);
   const localeLeader = useRecoilState(LocaleLedaerData);
   const [programsList, setProgramsList] = useState([]);
+  const [initialPath, setInitialPath] = useState(false);
   const isFocused = useIsFocused();
 
   useEffect(()=>{
     if(isFocused && fromJoinedPath){
-      setProgramsList([]);
+      setInitialPath(true);
       setLoadingTrack(true);
-      setJoinNewPath(false);
+      setLoadingMorePath(true);
+      setProgramTrackList([]);
+      setProgramsList([]);
       callAllTrackFun();
+      setJoinNewPath(false);
     }
   },[isFocused])
 
@@ -260,7 +265,7 @@ const PathDiscoverScreen = ({ navigation, route }) => {
         return a?.feedOrder - b?.feedOrder;
       });
       setProgramsList([...finalArray]);
-      setLoadingTrack(false);
+      setLoadingMorePath(false);
     }
   }
 
@@ -281,9 +286,6 @@ const PathDiscoverScreen = ({ navigation, route }) => {
   );
 
   useEffect(() => {
-    if (loading) {
-      setLoadingTrack(true);
-    }
     if (data && data?.userTracks && !loading && objectTypeData) {
       setProgramTrackListFun();
     }
@@ -323,6 +325,7 @@ const PathDiscoverScreen = ({ navigation, route }) => {
           }
         }
         setProgramTrackList(completeData);
+        setLoadingTrack(false);
         setProgramTrackEntered(true);
       }
   }
@@ -613,7 +616,7 @@ const PathDiscoverScreen = ({ navigation, route }) => {
   return (
     <View style={styles.main}>
       <View style={styles.background} />
-      <PathTabBar navigation={navigation} route={route}>
+      <PathTabBar initialPath={initialPath} navigation={navigation} route={route}>
         {(selectedTab: string) => {
           switch (selectedTab) {
             case TABS.MYPATHS:
@@ -628,7 +631,7 @@ const PathDiscoverScreen = ({ navigation, route }) => {
               return (
                 <MorePathTab
                   programList={programsList}
-                  loading={loadingTrack}
+                  loading={loadingMorePath}
                   GroupsData={GroupsData}
                   navigation={navigation}
                 />

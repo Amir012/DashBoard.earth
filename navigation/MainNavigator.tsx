@@ -46,14 +46,7 @@ export const MainNavigation = ({ navigation }) => {
 
   const setBranchParams = useSetRecoilState(BranchParamsList);
   const setLanguageData = useSetRecoilState(LanguageData);
-  const [createMembership] = useMutation(CREATE_MEMBERSHIP_MUTATION, {
-    onCompleted: () => {
-      setLoading(false);
-    },
-    onError: () => {
-      setLoading(false);
-    },
-  });
+  const [createMembership] = useMutation(CREATE_MEMBERSHIP_MUTATION);
 
   const { data, error, loading } = useQuery(VERSION_CHECK, {
     fetchPolicy: "network-only",
@@ -91,7 +84,7 @@ export const MainNavigation = ({ navigation }) => {
       setBranchParams(ParamsList);
       if (ParamsList?.data?.orgId || ParamsList?.orgId) {
         setLoading(true);
-        createMembership({
+        await createMembership({
           variables: {
             actorId: userId,
             entityId: ParamsList?.data?.orgId || ParamsList?.orgId,
@@ -111,6 +104,7 @@ export const MainNavigation = ({ navigation }) => {
           }
         });
       }
+      setLoading(false);
     })();
   }, [client]);
 

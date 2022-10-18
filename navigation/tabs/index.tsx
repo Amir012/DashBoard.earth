@@ -103,10 +103,7 @@ export default function BottomTabNavigator({ navigation }) {
           component={ActionsNavigator}
           listeners={({ navigation }) => ({
             tabPress: () => {
-              setJoinNewPath(false);
               navigation.navigate("ProgramDiscoveryList");
-              // if (route.name != "Root" && route.name != "Loading") {
-              // }
               analytics.track("navigation - programs");
               Segment.track("navigation - programs");
               setUserAction(true);
