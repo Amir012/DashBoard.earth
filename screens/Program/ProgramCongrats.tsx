@@ -1,12 +1,12 @@
 import Colors from "constants/Colors";
 import Typography from "constants/Typography";
-import React from "react";
+import React, { useEffect } from "react";
 import { View, Text, Image, ScrollView } from "react-native";
 import Button from "components/Button";
 import { LanguageTranslation } from "utils/LanguageData";
 import { styles } from "./styles";
 import { useRecoilState, useSetRecoilState } from "recoil";
-import { JoinNewPath, LanguageData, OwnerID, TrackId } from "services/state";
+import { LanguageData, OwnerID, TrackId } from "services/state";
 import { useNavigation } from "@react-navigation/native";
 
 const ProgramCongrats: React.FC<Props> = ({ route }) => {
@@ -14,12 +14,10 @@ const ProgramCongrats: React.FC<Props> = ({ route }) => {
   const { ProgramDetails } = route?.params;
   const language = useRecoilState(LanguageData);
   const setOwnerId = useSetRecoilState(OwnerID);
-  const setJoinNewPath = useSetRecoilState(JoinNewPath);
   const setTrackId = useSetRecoilState(TrackId);
   setOwnerId(route?.params?.data?.ownerId);
   setTrackId(route?.params?.data?.id);
   const mainScreen = LanguageTranslation("PROGRAMS", language[0]);
-
   return (
     <View style={{ flex: 1, backgroundColor: Colors.boldBlue }}>
       <View style={styles.congratsMain}>
@@ -43,12 +41,7 @@ const ProgramCongrats: React.FC<Props> = ({ route }) => {
           style={styles.congratsBtn}
           label={LanguageTranslation("GET_STARTED", language[0])}
           onPress={() => {
-            setJoinNewPath(true);
-            if (ProgramDetails) {
-              navigation.navigate("ProgramDiscoveryList");
-            }
-            if (!ProgramDetails) {
-              navigation.navigate("Root", {
+              navigation.replace("Root", {
                 screen: mainScreen ? mainScreen : "Programs",
                 params: {
                   child: {
@@ -60,7 +53,6 @@ const ProgramCongrats: React.FC<Props> = ({ route }) => {
                   },
                 },
               });
-            }
           }}
         />
       </View>
