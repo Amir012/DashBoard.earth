@@ -321,7 +321,11 @@ const PathDiscoverScreen = ({ navigation, route }) => {
                 dueDate = true;
               }
             });
-            completeData.push({ ...existData, careActionDueDate: dueDate });
+            completeData.push({ 
+              ...existData, 
+              userActions: data?.userActions,
+              careActionDueDate: dueDate 
+            });
           }
         }
         setProgramTrackList(completeData);

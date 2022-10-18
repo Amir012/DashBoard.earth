@@ -493,10 +493,13 @@ export const GET_PROGRAM_DISCOVERY_TRACKS = gql`
       }
     }
     userActions(
-      condition: { userId: $userId, complete: true }
+      condition: { userId: $userId, objectId: null }
       orderBy: UPDATED_AT_DESC
     ) {
       nodes {
+        trackId
+        objectId
+        complete
         action {
           title
           recurringInterval {
@@ -553,10 +556,20 @@ export const GET_PROGRAM_DISCOVERY_TRACKS = gql`
           displayName
         }
         photo
+        userActions(condition: { userId: $userId, complete: true }) {
+          nodes {
+            complete
+            objectId
+            action {
+              id
+            }
+          }
+        }
         userTracks {
           totalCount
         }
         trackActions(orderBy: TRACK_ORDER_ASC) {
+          totalCount
           nodes {
             action {
               localeStrings {

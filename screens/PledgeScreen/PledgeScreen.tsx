@@ -50,6 +50,7 @@ const PledgeScreen = ({ route, navigation }) => {
       variables: { userActionItemId: SelectedUserActionItem?.id },
       refetchQueries: [
         GET_PROGRAM_TRACK_ACTIONS,
+        GET_PROGRAM_DISCOVERY_TRACKS,
         GET_PROGRAM_OBJECT_CARE_ACTIONS,
       ],
     });
