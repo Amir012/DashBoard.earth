@@ -224,6 +224,7 @@ const PathDiscoverScreen = ({ navigation, route }) => {
   const ProgramListFun = () => {
     let array: any = [];
     let finalArray: any = [];
+    let exist = false;
     if (!programTrackLoading && programTrackData && userTracksData) {
       programTrackData?.tracks?.nodes?.filter((item) => array.push(item));
       programTrackData?.boundsTrack?.nodes?.filter((item) => {
