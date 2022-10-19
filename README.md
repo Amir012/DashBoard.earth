@@ -121,7 +121,7 @@ Making production builds is basically the same as making testing builds, but wit
 
 These final production builds for a given sprint or dev cycle should have their own channel set, so that OTA updates do not accidentally update incorrect builds.  This is in the format `production-403-final` and should be set in `eas.json` on the development build profile, since that is currently the only one we use for all builds pending a proper implementation of app constants for EAS.
 
-## Integrations (WIP)
+## Front-end Integrations
 
 Miro board visualization of integration flows: https://miro.com/app/board/uXjVPMyUdEM=/?share_link_id=256589464515
 
