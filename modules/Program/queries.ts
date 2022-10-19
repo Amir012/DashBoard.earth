@@ -471,7 +471,7 @@ export const GET_PROGRAM_TRACKS = gql`
 `;
 
 export const GET_PROGRAM_DISCOVERY_TRACKS = gql`
-  query programDiscoveryTrack($userId: UUID!) {
+  query programDiscoveryTrack($userId: UUID!, $location: GeoJSON) {
     userTracks(condition: { userId: $userId }) {
       nodes {
         track {
@@ -514,6 +514,34 @@ export const GET_PROGRAM_DISCOVERY_TRACKS = gql`
     tracks(filter: { feedOrder: { isNull: false } }, orderBy: FEED_ORDER_ASC) {
       totalCount
       nodes {
+        groupsByTrackGroupTrackIdAndGroupId(
+          filter: { bounds: { contains: $location } }
+        ) {
+          nodes {
+            description
+            name
+            id
+            groupMembershipsByEntityId(
+              condition: { isOwner: true, actorId: $userId }
+            ) {
+              nodes {
+                id
+                entityId
+                isOwner
+                actor {
+                  id
+                  profilePicture
+                  displayName
+                  userProfile {
+                    localLeaderInfo
+                  }
+                  displayName
+                  profilePicture
+                }
+              }
+            }
+          }
+        }
         objects(condition: { ownerId: $userId }) {
           totalCount
           nodes {
@@ -543,8 +571,14 @@ export const GET_PROGRAM_DISCOVERY_TRACKS = gql`
             }
           }
         }
+        icon
+        dataTags
+        name
         ownerId
         id
+        isPrivate
+        description
+        photo
         localeStrings {
           name
           description
@@ -576,24 +610,37 @@ export const GET_PROGRAM_DISCOVERY_TRACKS = gql`
                 discoveryDescription
                 discoveryHeader
                 title
+                callToAction
               }
+              tags
+              title
+              callToAction
+              url
+              discoveryDescription
+              discoveryHeader
               dataTags
               url
               endDate
+              startDate
               id
               photo
               timeRequired {
                 minutes
                 hours
               }
-              callToAction
-              userActions(
-                condition: { userId: $userId }
+              allUserActions: userActions(
                 orderBy: UPDATED_AT_DESC
-                first: 10
+                condition: { verified: true }
               ) {
                 totalCount
                 nodes {
+                  user {
+                    displayName
+                    profilePicture
+                    userSetting {
+                      zip
+                    }
+                  }
                   action {
                     title
                   }
@@ -602,6 +649,33 @@ export const GET_PROGRAM_DISCOVERY_TRACKS = gql`
                   updatedAt
                 }
               }
+              userActions(
+                condition: { userId: $userId }
+                orderBy: UPDATED_AT_DESC
+                first: 10
+              ) {
+                totalCount
+                nodes {
+                  user {
+                    displayName
+                    profilePicture
+                    userSetting {
+                      zip
+                    }
+                  }
+                  action {
+                    title
+                  }
+                  complete
+                  actionStarted
+                  updatedAt
+                }
+              }
+              timeRequired {
+                minutes
+                hours
+              }
+              callToAction
             }
           }
         }
@@ -707,8 +781,8 @@ export const GET_NEED_TO_VERIFY_ACTIONS = gql`
             }
           ) {
             nodes {
-              track{
-                localeStrings{
+              track {
+                localeStrings {
                   name
                 }
               }
@@ -745,7 +819,7 @@ export const GET_NEED_TO_VERIFY_ACTIONS = gql`
                     nodes {
                       userAnswers {
                         nodes {
-                          question{
+                          question {
                             name
                           }
                           questionId

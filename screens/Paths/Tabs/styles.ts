@@ -60,10 +60,10 @@ export const styles = StyleSheet.create({
     borderRadius: 50,
     marginTop: 7,
     backgroundColor: Colors.suvaGray,
+    marginBottom: 12,
   },
   myPathSubContainer: {
     borderRadius: 13,
-    marginTop: 8,
     backgroundColor: Colors.boldBlue,
     marginBottom: 12,
   },
