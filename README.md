@@ -120,3 +120,24 @@ Making production builds is basically the same as making testing builds, but wit
 *NOTE: It is possible to detect EAS updates, and force refresh the app so that users do not ever see the outdated version of the app, even if it has been updated after they installed.  This work is in progress, and will make things much easier, because we could even circumvent the need to submit new binaries for prod releases in most cases.*
 
 These final production builds for a given sprint or dev cycle should have their own channel set, so that OTA updates do not accidentally update incorrect builds.  This is in the format `production-403-final` and should be set in `eas.json` on the development build profile, since that is currently the only one we use for all builds pending a proper implementation of app constants for EAS.
+
+## Integrations (WIP)
+
+Miro board visualization of integration flows: https://miro.com/app/board/uXjVPMyUdEM=/?share_link_id=256589464515
+
+All of our current integrations are using the classic Expo wrapped integration model, and will need to be updated to use the EAS integration model which allows direct React Native integrations.  We are now using Expo SDK 45 which is transitional and allows both models, but to progress to SDK 46 and beyond we will need to migrate all integrations to the direct React Native package model.
+
+For admin access to any integration, contact ops@dashboard.earth or joris@dashboard.earth.
+
+We have several existing integrations in our mobile apps:
+
+- Mixpanel https://mixpanel.com/home/
+Mixpanel is our primary analytics integration.  Whenever we build features there will always be an update to required events and user profile properties in mixpanel.  We use a google sheet to record existing and required updates:  https://docs.google.com/spreadsheets/d/1VyC2-JZuqCzCIZnkgTHVUja9idZ--GvqTSRNVDhQOcs/edit?usp=sharing
+*NOTE: Since our initial implementation, mixpanl has changed their API and the Expo classic expo wrapped integration is no longer maintained so has not been updated to accomodate the API changes.  Mixpanel will need to be re-integrated as a direct React Native package, which is maintained actively.  This is required before we can progress beyond Expo SDK 45.*
+
+- Segment https://segment.com/
+We use Segment because Customer.io did not have an Expo integration at the time we implemented it.  Segment passes through events to Customer.io.
+*Note: In Expo EAS we can use the React Native integration for Customer.io directly, and in fact that is the correct way, and will need to be updated in order to progress beyond Expo SDK 45.  SDK 45 is transitional and allows Expo classic style expo wrapped integrations, and direct React Native integrations.  SDK 46 and beyond does not allow classic expo wrapped integrations.  After this is completed, Segment will no longer be required.*
+
+- Branch https://branch.io/
+We use Branch to create and manage deep links into the mobile application, and indicate which content to display once a link is tapped or clicked on desktop.  We have both a classic Expo wrapped package integration, and also use the Branch API directly to generate share deep links from within the app.
