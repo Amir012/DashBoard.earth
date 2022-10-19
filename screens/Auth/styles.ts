@@ -95,13 +95,13 @@ export const styles = StyleSheet.create({
     color: Colors.primaryGround900,
   },
   LaSignupTermText: {
-    ...Typography.hyperLinkSmall,
+    ...Typography.formLinks,
     marginHorizontal: 26,
     textAlign: 'center',
     color: Colors.primaryGround900,
   },
   LaSignupLinkText: {
-    ...Typography.hyperLinkSmall,
+    ...Typography.formLinks,
     textDecorationLine: 'underline',
     marginTop: 4,
     marginHorizontal: 26,
@@ -171,13 +171,13 @@ export const styles = StyleSheet.create({
     width: 308,
     height: 380,
     alignSelf: 'flex-end',
-    marginTop:13
+    marginTop: 13,
   },
   LaAddressBtn: {
     backgroundColor: Colors.lightGreen,
     bottom: 40,
     width: '88%',
-    alignSelf:'center',
-    position:'absolute'
+    alignSelf: 'center',
+    position: 'absolute',
   },
 });
