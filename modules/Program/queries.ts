@@ -699,6 +699,7 @@ export const GET_NEED_TO_VERIFY_ACTIONS = gql`
                   name
                 }
               }
+              updatedAt
               createdAt
               id
               verified
