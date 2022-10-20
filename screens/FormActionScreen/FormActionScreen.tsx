@@ -96,18 +96,20 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
     callAnalytics('action item - form started');
   }, [title]);
 
+  const [buttonDisabled, setButtonDisabled] = useState(true);
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
+  const [TermsAndCondition, setTermsAndCondition] = useState(0);
+  const theme = useTheme();
+
   const {
     error: errorValue,
     loading,
     data,
   } = useQuery(GET_FORM_LENGTH, {
-    variables: { formId },
+    variables: { formId, userId:loggedInUserId },
     fetchPolicy: 'network-only',
   });
-  const [buttonDisabled, setButtonDisabled] = useState(true);
-  const loggedInUserId = useRecoilValue(LoggedInUserId);
-  const [TermsAndCondition, setTermsAndCondition] = useState(0);
-  const theme = useTheme();
+
   let count = 0;
   useEffect(() => {
     if (data) {
@@ -217,6 +219,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
       }
   };
 
+
   const handleSubmit = async () => {
     await completeUserAction({
       variables: { userActionItemId },
@@ -228,8 +231,8 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
       .catch((error) => {
         setError(true);
       });
-    completeUserFormMutation({
-      variables: { userFormId: userFormId },
+    await completeUserFormMutation({
+      variables: { userFormId },
     });
     callAnalytics('action item - form completed');
     if(stepData?.localeStrings?.richDescription || stepData?.image?.url || stepData?.localeStrings?.richCompletionConfirmation){
