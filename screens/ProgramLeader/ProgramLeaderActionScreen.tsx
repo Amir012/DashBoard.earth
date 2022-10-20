@@ -121,10 +121,17 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
       actionRecord,
       groupId,
       trackId,
-      allStepsData: actionData?.userActionItems?.nodes,
+      allStepsData: getSelfVerifyFalse(),
       stepData: step,
       actionData: actionData,
     });
+  };
+
+  const getSelfVerifyFalse = () => {
+    let emptyArray = actionData?.userActionItems?.nodes?.filter(
+      (item) => item?.actionItem?.selfVerifiable === false
+    );
+    return emptyArray
   };
 
   const buttonEnabled = () => {
