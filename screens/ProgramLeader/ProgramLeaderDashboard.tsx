@@ -128,6 +128,9 @@ const ProgramLeaderDashboard: React.FC<Props> = ({ navigation, route }) => {
           });
         }
       );
+      verfiy?.sort(function(a,b){
+        return Number(new Date(a?.createdAt)) - Number(new Date(b?.createdAt));
+      });
       setVerifyData(verfiy);
     }
   }, [verifyData, verifyLoading]);
