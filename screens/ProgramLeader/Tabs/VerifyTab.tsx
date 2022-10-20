@@ -51,6 +51,13 @@ const VerifyTab: React.FC<Props> = ({
     });
   };
 
+  const getTotalActionItemCount = (item) => {
+    let emptyArray = item?.userActionItems?.nodes?.filter(
+      (item) => item?.actionItem?.selfVerifiable === false
+    );
+    return emptyArray?.length;
+  };
+
   const getItemVerified = (item) => {
     let totalCount = item?.userActionItems?.nodes?.filter(
       (item) => item?.verified !== item?.rejected
@@ -156,7 +163,7 @@ const VerifyTab: React.FC<Props> = ({
                   <View style={styles.verifyTabRowView}>
                     <Text style={styles.reviewedText} numberOfLines={1}>
                       {`${getItemVerified(item)}/${
-                        item?.userActionItems?.nodes?.length
+                        `${getTotalActionItemCount(item)}`
                       } items reviewed`}
                     </Text>
                     <TouchableOpacity

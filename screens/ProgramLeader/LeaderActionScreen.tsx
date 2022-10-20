@@ -206,7 +206,7 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
                 (item) => {
                   return (
                     <Input
-                      label={item?.question?.name}
+                      label={item?.question?.localeStrings?.label}
                       inputStyle={styles.input}
                       value={item?.text}
                       editable={false}
@@ -235,7 +235,7 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
               <View style={styles.leaderApproveRowView}>
                 <ApproveShort />
                 <Text style={styles.leaderApproveHeading}>
-                  {`Item has been approved by \n[${userName}]`}
+                  {`Item has been approved by \n${userName}`}
                 </Text>
               </View>
               <Button
@@ -257,7 +257,7 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
               <View style={styles.leaderApproveRowView}>
                 <RejectShort />
                 <Text style={styles.leaderApproveHeading}>
-                  {`Item has been Rejected by \n[${userName}]`}
+                  {`Item has been Rejected by \n${userName}`}
                 </Text>
               </View>
               <Button

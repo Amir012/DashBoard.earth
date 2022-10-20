@@ -6,7 +6,6 @@ import { RouteProp, useFocusEffect } from '@react-navigation/native';
 import { ParamList } from 'navigation/tabs/types';
 import { Ionicons } from '@expo/vector-icons';
 import { StackNavigationProp } from '@react-navigation/stack';
-import { LanguageData } from '../../services/state';
 import Colors from 'constants/Colors';
 import Screen from 'components/Screen';
 import { analytics } from 'services/analytics';
@@ -129,10 +128,13 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const buttonEnabled = () => {
-    let totalCount = actionData?.userActionItems?.nodes?.filter(
+    let emptyArray = actionData?.userActionItems?.nodes?.filter(
+      (item) => item?.actionItem?.selfVerifiable === false
+    );
+    let totalCount = emptyArray?.filter(
       (item) => item?.verified !== item?.rejected
     );
-    return totalCount?.length !== actionData?.userActionItems?.nodes?.length;
+    return totalCount?.length !== emptyArray?.length;
   };
 
   return (
@@ -201,24 +203,26 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
                     Items to Verify
                   </TitleText>
                   {actionData?.userActionItems?.nodes?.map((step) => {
-                    return (
-                      <>
-                        <Step
-                          rejected={step?.rejected}
-                          key={step?.id}
-                          title={
-                            step?.actionItem?.localeStrings?.callToAction ||
-                            'No description'
-                          }
-                          timeRequired={step?.actionItem?.timeRequired}
-                          onPressItem={() => handlePressStep(step)}
-                          isActive={
-                            (step?.verified && !step?.rejected) ||
-                            (!step?.verified && step?.rejected)
-                          }
-                        />
-                      </>
-                    );
+                    if(!step?.actionItem?.selfVerifiable){
+                      return (
+                        <>
+                          <Step
+                            rejected={step?.rejected}
+                            key={step?.id}
+                            title={
+                              step?.actionItem?.localeStrings?.callToAction ||
+                              'No description'
+                            }
+                            timeRequired={step?.actionItem?.timeRequired}
+                            onPressItem={() => handlePressStep(step)}
+                            isActive={
+                              (step?.verified && !step?.rejected) ||
+                              (!step?.verified && step?.rejected)
+                            }
+                          />
+                        </>
+                      );
+                    }
                   })}
                 </View>
               ) : null}
