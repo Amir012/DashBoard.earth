@@ -5,6 +5,7 @@ import {
   KeyboardAvoidingView,
   Platform,
   TouchableOpacity,
+  Keyboard,
   Modal,
   FlatList
 } from 'react-native';
@@ -40,6 +41,7 @@ import { useSegment } from 'hooks/useSegment';
 import YardAvailableTrees from 'screens/ActionScreen/YardTreeFlow/YardAvailableTress';
 import YardRightTree from 'screens/ActionScreen/YardTreeFlow/YardRightTree';
 import CommitCareScreen from 'screens/ActionScreen/YardTreeFlow/CommitCareScreen';
+import useKeyboard from 'constants/useKeyBoard';
 
 interface Props {
   questionsList: [];
@@ -82,6 +84,8 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
   const [QuestionId, setQuestionId] = useState(0);
   const [QuestionIsRequired, setQuestionIsRequired] = useState(false);
   const [loadingData, setLoadingData] = useState(true);
+  const isKeyboardOpen = useKeyboard();
+
   const [createUserForm] = useMutation(UserFormMutation, {
     onCompleted: (response) => {
       setuserAnswers([...response?.createUserForm?.userForm?.userAnswers.nodes]);
@@ -92,18 +96,20 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
     callAnalytics('action item - form started');
   }, [title]);
 
+  const [buttonDisabled, setButtonDisabled] = useState(true);
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
+  const [TermsAndCondition, setTermsAndCondition] = useState(0);
+  const theme = useTheme();
+
   const {
     error: errorValue,
     loading,
     data,
   } = useQuery(GET_FORM_LENGTH, {
-    variables: { formId },
+    variables: { formId, userId:loggedInUserId },
     fetchPolicy: 'network-only',
   });
-  const [buttonDisabled, setButtonDisabled] = useState(true);
-  const loggedInUserId = useRecoilValue(LoggedInUserId);
-  const [TermsAndCondition, setTermsAndCondition] = useState(0);
-  const theme = useTheme();
+
   let count = 0;
   useEffect(() => {
     if (data) {
@@ -213,6 +219,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
       }
   };
 
+
   const handleSubmit = async () => {
     await completeUserAction({
       variables: { userActionItemId },
@@ -224,8 +231,8 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
       .catch((error) => {
         setError(true);
       });
-    completeUserFormMutation({
-      variables: { userFormId: userFormId },
+    await completeUserFormMutation({
+      variables: { userFormId },
     });
     callAnalytics('action item - form completed');
     if(stepData?.localeStrings?.richDescription || stepData?.image?.url || stepData?.localeStrings?.richCompletionConfirmation){
@@ -446,11 +453,16 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
     setInputEnterByUserEnd(questions);
   };
   const handleMultipleItems = (id, ListItems, label, question, i) => {
-    setQuestionId(id);
-    setquestionsInputValue(label);
-    setQuestionIsRequired(question?.isRequired);
-    setChoicelistItems([...ListItems]);
-    setLabel(label);
+    if(isKeyboardOpen){
+      Keyboard?.dismiss();
+    }else{
+      setQuestionId(id);
+      setVisible(true);
+      setquestionsInputValue(label);
+      setQuestionIsRequired(question?.isRequired);
+      setChoicelistItems([...ListItems]);
+      setLabel(label);
+    }
   };
 
   const setInputEnterByUserEnd = (questions) => {
@@ -669,7 +681,6 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
                           <TouchableOpacity
                             onPress={() =>
                               {
-                                setVisible(true);
                                 handleMultipleItems(
                                 item?.question?.id,
                                 item?.question?.template?.values?.nodes,
@@ -687,7 +698,6 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
                                 InputRightElement={<AntDesign style={{marginRight:13}} name="caretdown" size={12} color={Colors.primaryGround900} />}
                                 onTouchStart={() =>
                                   {
-                                    setVisible(true);
                                     handleMultipleItems(
                                       item?.question?.id,
                                       item?.question?.template?.values?.nodes,
