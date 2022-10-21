@@ -524,10 +524,7 @@ export const GET_PROGRAM_DISCOVERY_TRACKS = gql`
                 displayName
                 userActions(
                   orderBy: UPDATED_AT_ASC
-                  condition: {
-                    complete: true
-                    trackId: "dc2bb9db-f958-4d35-964b-894fc7ebf7bf"
-                  }
+                  condition: { complete: true }
                   filter: {
                     verified: { notEqualTo: true }
                     or: { rejected: { notEqualTo: true } }
@@ -539,6 +536,7 @@ export const GET_PROGRAM_DISCOVERY_TRACKS = gql`
                         name
                       }
                       name
+                      id
                     }
                     createdAt
                     id

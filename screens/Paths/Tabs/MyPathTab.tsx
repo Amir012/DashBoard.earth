@@ -20,8 +20,6 @@ import { default as ProgressImage } from 'react-native-image-progress';
 import { LanguageData, LoggedInUserId, OwnerID, TrackId } from 'services/state';
 import { useRecoilValue, useSetRecoilState } from 'recoil';
 import { LanguageTranslation } from 'utils/LanguageData';
-import { useLazyQuery } from '@apollo/client';
-import { GET_NEED_TO_VERIFY_ACTIONS } from 'modules/Program';
 
 const MyPathTab = ({ navigation, PathData, loading }) => {
   const [data, setData] = useState();
@@ -32,7 +30,19 @@ const MyPathTab = ({ navigation, PathData, loading }) => {
   const setTrackId = useSetRecoilState(TrackId);
   const hideTitle = LanguageTranslation('MY_PATHS_HIDE', language);
   const showTitle = LanguageTranslation('MY_PATHS_VIEW', language);
-  const [verifyDataIs, setVerifyData] = React.useState([]);
+  const review = LanguageTranslation('PATH_CARD_ACTIONS_FOR_REVIEW', language);
+  const noActionTitle = LanguageTranslation(
+    'PATH_CARD_LOCAL_LEADER_HELP_RESIDENTS',
+    language
+  );
+  const reviewButton = LanguageTranslation(
+    'PATH_CARD_REVIEW_ACTIONS_BUTTON',
+    language
+  );
+  const viewDashboard = LanguageTranslation(
+    'PATH_CARD_LOCAL_LEADER_VIEW_DASHBOARD_BUTTON',
+    language
+  );
 
   useEffect(() => {
     if (PathData) {
@@ -132,7 +142,6 @@ const MyPathTab = ({ navigation, PathData, loading }) => {
               (existData) => existData?.userActionId === value?.id
             );
             if (!isExist && actionValue?.actionItem?.selfVerifiable === false) {
-              console.log('aaaaa');
               verfiy.push({
                 trackName: value?.track?.name,
                 userActionId: value?.id,
@@ -143,7 +152,8 @@ const MyPathTab = ({ navigation, PathData, loading }) => {
         });
       }
     );
-    console.log(verfiy?.length);
+    let diffData = verfiy?.filter((val) => val?.track?.id === item?.id);
+    return diffData?.length;
   };
 
   return (
@@ -219,32 +229,61 @@ const MyPathTab = ({ navigation, PathData, loading }) => {
                         style={styles.myPathProgress}
                       />
                       {getLocaleLeaderData(item) ? (
-                        <View style={styles.myPathSubContainer}>
-                          <View style={styles.myPathRowView}>
-                            {getLocalLeaderActions(item) ? (
-                              <Text
-                                style={styles.myPathNextText}
-                                numberOfLines={1}
-                              >
-                                {item?.next}
-                              </Text>
-                            ) : (
-                              <Text
-                                style={styles.myPathNextText}
-                                numberOfLines={1}
-                              >
-                                {item?.next}
-                              </Text>
-                            )}
-
-                            <AttentionBell />
-                          </View>
-                          <Button
-                            onPress={() => handleLeaderNavigation(item)}
-                            style={styles.myPathButton}
-                            label={item?.CTA}
-                          />
-                        </View>
+                        <>
+                          {getLocalLeaderActions(item) > 0 ? (
+                            <View
+                              style={[
+                                styles.myPathSubContainer,
+                                {
+                                  backgroundColor: Colors.accentCoral,
+                                },
+                              ]}
+                            >
+                              <View style={styles.myPathRowView}>
+                                <Text
+                                  style={styles.myPathNextText}
+                                  numberOfLines={1}
+                                >
+                                  {`${getLocalLeaderActions(item)} ${review}`}
+                                </Text>
+                              </View>
+                              <Button
+                                onPress={() => handleLeaderNavigation(item)}
+                                style={styles.myPathButton}
+                                label={
+                                  reviewButton ? reviewButton : 'REVIEW ACTIONS'
+                                }
+                              />
+                            </View>
+                          ) : (
+                            <View
+                              style={[
+                                styles.myPathSubContainer,
+                                {
+                                  backgroundColor: Colors.boldBlue,
+                                },
+                              ]}
+                            >
+                              <View style={styles.myPathRowView}>
+                                <Text
+                                  style={styles.myPathNextText}
+                                  numberOfLines={1}
+                                >
+                                  {noActionTitle}
+                                </Text>
+                              </View>
+                              <Button
+                                onPress={() => handleLeaderNavigation(item)}
+                                style={styles.myPathButton}
+                                label={
+                                  viewDashboard
+                                    ? viewDashboard
+                                    : 'VIEW DASHBOARD'
+                                }
+                              />
+                            </View>
+                          )}
+                        </>
                       ) : null}
                     </View>
                     <TouchableOpacity

@@ -72,7 +72,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between',
     marginHorizontal: 12,
     alignItems: 'center',
-    marginTop: 12,
+    marginTop: 16,
   },
   myPathNextText: {
     color: Colors.white,
