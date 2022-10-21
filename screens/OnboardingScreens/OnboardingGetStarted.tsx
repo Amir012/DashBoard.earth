@@ -147,9 +147,13 @@ const OnboardingWelcome: React.FC<Props> = ({ navigation }) => {
     setLanguageSelection(true);
   };
 
+  useEffect(() => {
+    analytics.track('Onboarding - Splash Screen');
+    Segment.track('Onboarding - Splash Screen');
+  }, []);
   const handlePress = () => {
-    analytics.track('onboarding - start');
-    Segment.track('onboarding - start');
+    analytics.track('Clicked get started');
+    Segment.track('Clicked get started');
     if (ParamsList?.trackId || ParamsList?.actionId) {
       navigation.navigate('SignUp');
     } else {
