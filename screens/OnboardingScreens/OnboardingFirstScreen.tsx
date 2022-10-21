@@ -27,20 +27,20 @@ const OnboardingFirstScreen: React.FC<Props> = ({ navigation }) => {
   const language = useRecoilValue(LanguageData);
 
   const handleGetStarted = useCallback(() => {
-    analytics.track('Clicked signup or signin', {
+    analytics.track('Signup clicked', {
       buttonClicked: 'SignUp',
     });
-    Segment.trackWithProperties('Clicked signup or signin', {
+    Segment.trackWithProperties('Signup clicked', {
       buttonClicked: 'SignUp',
     });
     navigation.navigate('SignUp');
   }, []);
 
   const handleSignIn = useCallback(() => {
-    analytics.track('Clicked signup or signin', {
+    analytics.track('SignIn clicked', {
       buttonClicked: 'SignIn',
     });
-    Segment.trackWithProperties('Clicked signup or signin', {
+    Segment.trackWithProperties('SignIn clicked', {
       buttonClicked: 'SignIn',
     });
     navigation.navigate('SignIn');
