@@ -32,6 +32,7 @@ const MyPathTab = ({ navigation, PathData, loading }) => {
   const setTrackId = useSetRecoilState(TrackId);
   const hideTitle = LanguageTranslation('MY_PATHS_HIDE', language);
   const showTitle = LanguageTranslation('MY_PATHS_VIEW', language);
+  const [verifyDataIs, setVerifyData] = React.useState([]);
 
   useEffect(() => {
     if (PathData) {
@@ -121,6 +122,30 @@ const MyPathTab = ({ navigation, PathData, loading }) => {
     });
   };
 
+  const getLocalLeaderActions = (item) => {
+    let verfiy = [];
+    item?.groupsByTrackGroupTrackIdAndGroupId?.nodes[0]?.usersByGroupMemberEntityIdAndActorId?.nodes?.map(
+      (val) => {
+        val?.userActions?.nodes?.map((value) => {
+          value?.userActionItems?.nodes?.map((actionValue) => {
+            let isExist = verfiy?.find(
+              (existData) => existData?.userActionId === value?.id
+            );
+            if (!isExist && actionValue?.actionItem?.selfVerifiable === false) {
+              console.log('aaaaa');
+              verfiy.push({
+                trackName: value?.track?.name,
+                userActionId: value?.id,
+                ...value,
+              });
+            }
+          });
+        });
+      }
+    );
+    console.log(verfiy?.length);
+  };
+
   return (
     <SafeAreaView style={styles.myPathMain}>
       {loading ? (
@@ -196,12 +221,22 @@ const MyPathTab = ({ navigation, PathData, loading }) => {
                       {getLocaleLeaderData(item) ? (
                         <View style={styles.myPathSubContainer}>
                           <View style={styles.myPathRowView}>
-                            <Text
-                              style={styles.myPathNextText}
-                              numberOfLines={1}
-                            >
-                              {item?.next}
-                            </Text>
+                            {getLocalLeaderActions(item) ? (
+                              <Text
+                                style={styles.myPathNextText}
+                                numberOfLines={1}
+                              >
+                                {item?.next}
+                              </Text>
+                            ) : (
+                              <Text
+                                style={styles.myPathNextText}
+                                numberOfLines={1}
+                              >
+                                {item?.next}
+                              </Text>
+                            )}
+
                             <AttentionBell />
                           </View>
                           <Button

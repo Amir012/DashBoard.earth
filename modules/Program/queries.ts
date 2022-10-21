@@ -518,9 +518,118 @@ export const GET_PROGRAM_DISCOVERY_TRACKS = gql`
           filter: { bounds: { contains: $location } }
         ) {
           nodes {
-            description
-            name
-            id
+            usersByGroupMemberEntityIdAndActorId {
+              totalCount
+              nodes {
+                displayName
+                userActions(
+                  orderBy: UPDATED_AT_ASC
+                  condition: {
+                    complete: true
+                    trackId: "dc2bb9db-f958-4d35-964b-894fc7ebf7bf"
+                  }
+                  filter: {
+                    verified: { notEqualTo: true }
+                    or: { rejected: { notEqualTo: true } }
+                  }
+                ) {
+                  nodes {
+                    track {
+                      localeStrings {
+                        name
+                      }
+                      name
+                    }
+                    createdAt
+                    id
+                    verified
+                    rejected
+                    action {
+                      id
+                      owner {
+                        organizationProfileByOrganizationId {
+                          localeStrings {
+                            name
+                          }
+                        }
+                      }
+                      localeStrings {
+                        title
+                        discoveryDescription
+                        notificationText
+                      }
+                      photo
+                    }
+                    user {
+                      profilePicture
+                      displayName
+                    }
+                    userActionItems(condition: { complete: true }) {
+                      totalCount
+                      nodes {
+                        rejected
+                        createdAt
+                        id
+                        userForms {
+                          nodes {
+                            userAnswers {
+                              nodes {
+                                question {
+                                  name
+                                }
+                                questionId
+                                numeric
+                                text
+                              }
+                            }
+                            form {
+                              questions {
+                                totalCount
+                                nodes {
+                                  id
+                                  name
+                                }
+                              }
+                            }
+                          }
+                        }
+                        user {
+                          profilePicture
+                          displayName
+                        }
+                        actionItem {
+                          itemType {
+                            slug
+                          }
+                          timeRequired {
+                            hours
+                            minutes
+                            seconds
+                            days
+                            months
+                            years
+                          }
+                          localeStrings {
+                            notificationText
+                            callToAction
+                          }
+                          selfVerifiable
+                        }
+                        verified
+                        image
+                        action {
+                          localeStrings {
+                            title
+                            notificationText
+                          }
+                          photo
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
             groupMembershipsByEntityId(
               condition: { isOwner: true, actorId: $userId }
             ) {
