@@ -70,7 +70,6 @@ import PledgeSuccessScreen from "screens/PledgeScreen/PledgeSuccessScreen";
 import OnboardingCityScreen from "screens/OnboardingScreens/OnboardingCityScreen";
 import LAThankYouScreen from "screens/OnboardingScreens/LAThankyouScreen";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import LeaderActionFormScreen from "screens/ProgramLeader/LeaderActionFormScreen";
 import PathOnboarding from "screens/Paths/PathOnboarding";
 
 import ProgramLeaderActionScreen from "screens/ProgramLeader/ProgramLeaderActionScreen";
@@ -450,13 +449,6 @@ const RootNavigator = () => {
       <Stack.Screen
         name="GreatPicksScreen"
         component={GreatPicksScreen}
-        options={{
-          headerShown: false,
-        }}
-      />
-      <Stack.Screen
-        name="LeaderActionFormScreen"
-        component={LeaderActionFormScreen}
         options={{
           headerShown: false,
         }}
