@@ -234,6 +234,7 @@ export const ACTION_DETAILS = gql`
               title
             }
           }
+          badgeImage
           itemType {
             name
             slug
@@ -312,7 +313,11 @@ export const ACTION_DETAILS = gql`
 
 export const GET_ORGANIZATION = gql`
   query GetFeaturedOrgs {
-    tracks(filter: { ownerId: { distinctFrom: "1e68800d-f85c-5d42-b439-8523700e1572" } }) {
+    tracks(
+      filter: {
+        ownerId: { distinctFrom: "1e68800d-f85c-5d42-b439-8523700e1572" }
+      }
+    ) {
       nodes {
         name
         id
@@ -351,7 +356,10 @@ export const GET_ORGANIZATION = gql`
         }
       }
     }
-    users(condition: { type: 1 }, filter: { dataTags: { contains: "org-card" } }) {
+    users(
+      condition: { type: 1 }
+      filter: { dataTags: { contains: "org-card" } }
+    ) {
       nodes {
         id
         displayName
@@ -421,7 +429,11 @@ export const GET_ORGANISATION_ACTIONS = gql`
             discoveryDescription
             callToAction
           }
-          userActions(condition: { userId: $userId }, orderBy: UPDATED_AT_DESC, first: 1) {
+          userActions(
+            condition: { userId: $userId }
+            orderBy: UPDATED_AT_DESC
+            first: 1
+          ) {
             totalCount
             nodes {
               action {
@@ -561,7 +573,10 @@ export const INCOMPLETE_USER_ACTIONS = gql`
 `;
 export const GET_COMPLETED_ACTION_TOTAL = gql`
   query GetCompleteUserAction($userId: UUID!) {
-    userActions(condition: { userId: $userId }, filter: { complete: { equalTo: true } }) {
+    userActions(
+      condition: { userId: $userId }
+      filter: { complete: { equalTo: true } }
+    ) {
       totalCount
     }
   }

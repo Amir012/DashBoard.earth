@@ -602,6 +602,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         INCOMPLETE_USER_ACTIONS,
         GET_PROGRAM_OBJECT_CARE_ACTIONS,
         GET_PROGRAM_TRACK_ACTIONS,
+        GET_PROGRAM_DISCOVERY_TRACKS,
       ],
     });
   };
