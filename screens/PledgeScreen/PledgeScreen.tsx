@@ -1,12 +1,5 @@
 import React, { useState } from 'react';
-import {
-  View,
-  Text,
-  SafeAreaView,
-  ScrollView,
-  TouchableOpacity,
-  Image,
-} from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, Share } from 'react-native';
 import { styles } from './styles';
 import BackBold from 'assets/svg/BackBold.svg';
 import { default as ProgressImage } from 'react-native-image-progress';
@@ -22,23 +15,18 @@ import Button from 'components/Button';
 import { ActivityIndicator } from 'react-native-paper';
 import LoadingButton from 'components/LoadinButton';
 import { useMutation } from '@apollo/client';
-import {
-  COMPLETE_ACTION,
-  COMPLETE_USER_ACTION,
-  ACTION_DETAILS,
-  INCOMPLETE_USER_ACTIONS,
-} from 'modules/Actions';
-import { CURRENT_USER_DATA_AND_TREES } from 'modules/Auth';
+import { COMPLETE_USER_ACTION } from 'modules/Actions';
+import { LanguageTranslation } from 'utils/LanguageData';
+import { LanguageData } from 'services/state';
 import { useRecoilValue } from 'recoil';
-import { LoggedInUserId } from 'services/state';
 
 const PledgeScreen = ({ route, navigation }) => {
-  const { stepData, data, userActionId } = route?.params;
+  const { stepData, data, userActionId, url } = route?.params;
   const [completeUserAction] = useMutation(COMPLETE_USER_ACTION);
-  const [complete] = useMutation(COMPLETE_ACTION);
-  const loggedInUserId = useRecoilValue(LoggedInUserId);
   const [checked, setChecked] = React.useState(false);
   const [loading, setLoading] = useState(false);
+  const language = useRecoilValue(LanguageData);
+  const title = LanguageTranslation('PLEDGE_SOCIAL_SHARE_TEXT', language);
 
   const completeMutation = async () => {
     setLoading(true);
@@ -58,11 +46,19 @@ const PledgeScreen = ({ route, navigation }) => {
       stepData,
       data,
       userActionId,
+      url,
     });
     setLoading(false);
   };
   const handleBack = () => {
     navigation.goBack();
+  };
+  const handlePledgeScreen = () => {
+    Share.share({
+      subject: title,
+      message: url,
+      url: stepData?.badgeImage?.url,
+    });
   };
   return (
     <View style={styles.pledgeMain}>
@@ -74,18 +70,25 @@ const PledgeScreen = ({ route, navigation }) => {
           <TouchableOpacity onPress={handleBack}>
             <BackBold width={18} color={Colors.touchResponsiveItems} />
           </TouchableOpacity>
-          {/* <View style={styles.headerRowView}>
-            <TouchableOpacity>
+          <View style={styles.headerRowView}>
+            {/* <TouchableOpacity>
               <MaterialCommunityIcons
-                name="bookmark-plus-outline"
+                name='bookmark-plus-outline'
                 size={24}
                 color={Colors.mainlyGreen}
               />
+            </TouchableOpacity> */}
+            <TouchableOpacity
+              onPress={handlePledgeScreen}
+              style={{ marginLeft: 13 }}
+            >
+              <MaterialCommunityIcons
+                name='share-circle'
+                size={24}
+                color={Colors.techNotes}
+              />
             </TouchableOpacity>
-            <TouchableOpacity style={{ marginLeft: 13 }}>
-              <MaterialCommunityIcons name="share-circle" size={24} color={Colors.techNotes} />
-            </TouchableOpacity>
-          </View> */}
+          </View>
         </View>
         <Text style={styles.pledgeTitle}>
           {stepData?.localeStrings?.callToAction}

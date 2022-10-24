@@ -165,7 +165,7 @@ export const UserActionItemId = (data) => {
   return result?.id;
 };
 
-export const HandlePressStep = (
+export const HandlePressStep = async (
   completeStepData,
   getLocationForBounds,
   navigation,
@@ -194,11 +194,35 @@ export const HandlePressStep = (
     (step) => step?.itemType?.slug === 'impact-input-numeric'
   );
   if (step?.itemType?.slug === 'pledge') {
+    const Response = await fetch(`https://api2.branch.io/v1/url`, {
+      headers: {
+        Accept: 'application/json',
+        'Content-Type': 'application/json',
+      },
+      method: 'POST',
+      body: JSON.stringify({
+        branch_key:
+          Constants?.manifest2?.extra?.expoClient?.extra?.branchApiKey,
+        data: {
+          $og_title: data?.action?.localeStrings?.title,
+          $og_description: data?.action?.localeStrings?.description,
+          $og_image_url: data?.action?.imageUrl,
+          $og_actionId: data?.action?.id,
+          actionId: id,
+          custom_integer: id,
+          random: id,
+          trackId: trackId,
+          custom_object: { random: id, actionId: id },
+        },
+      }),
+    });
+    const { url } = await Response.json();
     navigation.navigate('PledgeScreen', {
       stepData: step,
       data,
       userActionId,
       trackId: trackId,
+      url: url,
     });
   } else if (step?.itemType?.slug === 'more-info') {
     navigation.navigate('MoreInfoActionDetail', {
