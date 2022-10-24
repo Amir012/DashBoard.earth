@@ -29,11 +29,11 @@ const PledgeShareScreen = ({ route, navigation }) => {
     navigation.pop();
     navigation.pop();
   };
-  const handlePledgeScreen = () => {
+
+  const handlePledgeScreen = async () => {
     Share.share({
-      subject: title,
-      message: url,
-      url: stepData?.badgeImage?.url,
+      message: `${title}${url}`,
+      url: url,
     });
   };
   return (
