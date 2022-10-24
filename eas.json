@@ -14,6 +14,27 @@
   "build": {
     "development": {
       "channel": "production-403",
+      "developmentClient": true,
+      "distribution": "internal",
+      "env": {
+        "APP_ENV": "production",
+        "API_URL": "https://api.stage.dbe.la/graphql"
+      },
+      "ios": {
+        "scheme": "Dashboard.Earth",
+        "simulator": false
+      },
+      "android": {
+        "buildType": "apk",
+        "gradleCommand": ":app:assembleRelease"
+      }
+    },
+    "production": {
+      "env": {
+        "APP_ENV": "production",
+        "API_URL": "https://api.dbe.la/graphql"
+      },
+      "channel": "production-402",
       "ios": {
         "scheme": "Dashboard.Earth",
         "simulator": false
@@ -24,8 +45,18 @@
       }
     },
     "preview": {
+      "channel": "staging",
+      "env": {
+        "APP_ENV": "staging",
+        "API_URL": "https://api.stage.dbe.la/graphql"
+      },      
+      "ios": {
+        "scheme": "Dashboard.Earth",
+        "simulator": false
+      },
       "android": {
-        "buildType": "apk"
+        "buildType": "apk",
+        "gradleCommand": ":app:assembleRelease"
       }
     },
     "preview2": {
@@ -35,17 +66,6 @@
     },
     "preview3": {
       "developmentClient": true
-    },
-    "production": {
-      "channel": "production-400",
-      "ios": {
-        "scheme": "Dashboard.Earth",
-        "simulator": false
-      },
-      "android": {
-        "buildType": "apk",
-        "gradleCommand": ":app:assembleRelease"
-      }
     }
   },
 

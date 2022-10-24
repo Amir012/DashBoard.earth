@@ -1,0 +1,134 @@
+let Config = {
+  API_URL: 'https://api.stage.dbe.la/graphql',
+  enableHiddenFeatures: true,
+};
+
+if (process.env.APP_ENV === 'production') {
+  Config.API_URL = 'https://api.dbe.la/graphql';
+  Config.enableHiddenFeatures = false;
+} else if (process.env.APP_ENV === 'staging') {
+  Config.API_URL = 'https://api.stage.dbe.la/graphql';
+  Config.enableHiddenFeatures = true;
+}
+
+export default () => (
+  {
+    expo: {
+      name: "Dashboard.Earth",
+      slug: "Dashboard-Earth",
+      owner:"usmanzulfi1997",
+      version: "4.0.3",
+      sdkVersion: "45.0.0",
+      orientation: "portrait",
+      icon: "./assets/images/icon.png",
+      scheme: "dashboard-earth",
+      plugins: [
+        "@logrocket/react-native",
+        [
+          "@config-plugins/react-native-branch",
+          {
+            apiKey: "key_live_ad7AnrH3Y90rNGVaviWH2nnbyqgLNvZH",
+            iosAppDomain: "applinks:dashboardearth.app.link"
+          }
+        ]
+      ],
+      androidStatusBar: {
+        backgroundColor: "#666666",
+        translucent: false
+      },
+      userInterfaceStyle: "automatic",
+      splash: {
+        image: "./assets/images/splash.png",
+        resizeMode: "contain",
+        backgroundColor: "#D3E2E2"
+      },
+      extra: {
+        API_URL: process.env.API_URL ?? 'https://api.dbe.la/graphql',
+        production: false,
+        zipCodeApiKey: "HLtYzSLRcvz7Q3XoZpPwFQvUxzysFiGXJ7Bo3Gmr4jRybNomzZ8UohC81ngIG84Z",
+        branchApiKey: "key_live_ad7AnrH3Y90rNGVaviWH2nnbyqgLNvZH",
+        eas: {
+          projectId: "c20456ba-e0bf-4d1e-b0b3-c4b07600fa8c"
+        }
+      },
+      updates: {
+        enabled: true,
+        fallbackToCacheTimeout: 0,
+        url: "https://u.expo.dev/c20456ba-e0bf-4d1e-b0b3-c4b07600fa8c"
+      },
+      assetBundlePatterns: ["**/*"],
+      ios: {
+        supportsTablet: false,
+        bundleIdentifier: "com.dbe.dashboardearth",
+        buildNumber: "4",
+        infoPlist: {
+          NSCameraUsageDescription: "Allow access to your camera so that you can upload a profile picture or submit photos to demonstrate positive actions you have taken in the app.",
+          NSPhotoLibraryAddUsageDescription: "Allow access to your camera so that you can upload a profile picture or submit photos to demonstrate positive actions you have taken in the app.",
+          NSPhotoLibraryUsageDescription: "Allow access to your photo library so that you can upload a profile picture or submit photos to demonstrate positive actions you have taken in the app.",
+          NSLocationWhenInUseUsageDescription: "Dashboard.Earth would like to use your location to show you actions available in your area and to validate actions you take in the app."
+        },
+        config: {
+          usesNonExemptEncryption: false,
+          branch: {
+            apiKey: "key_live_ad7AnrH3Y90rNGVaviWH2nnbyqgLNvZH"
+          }
+        },
+        associatedDomains: ["applinks:dashboardearth.app.link"]
+      },
+      web: {
+        favicon: "./assets/images/favicon.png"
+      },
+      packagerOpts: {
+        config: "metro.config.js",
+        sourceExts: [
+          "expo.ts",
+          "expo.tsx",
+          "expo.js",
+          "expo.jsx",
+          "ts",
+          "tsx",
+          "js",
+          "jsx",
+          "json",
+          "wasm",
+          "svg"
+        ]
+      },
+      android: {
+        package: "com.dbe.dashboardearth.v2",
+        googleServicesFile: "./google-services.json",
+        versionCode: 400,
+        useNextNotificationsApi: true,
+        permissions: [
+          "ACCESS_FINE_LOCATION",
+          "CAMERA",
+          "CAMERA_ROLL",
+          "WRITE_EXTERNAL_STORAGE",
+          "READ_EXTERNAL_STORAGE",
+          "READ_CALENDAR",
+          "WRITE_CALENDAR"
+        ],
+        intentFilters: [
+          {
+            action: "VIEW",
+            data: {
+              host: "dashboardearth.app.link"
+            },
+            category: ["BROWSABLE", "DEFAULT"]
+          }
+        ],
+        config: {
+          googleMaps: {
+            apiKey: "AIzaSyDSqH7i8R4t4ZRMK21XvyAS5e7TShO7Axc"
+          },
+          branch: {
+            apiKey: "key_live_ad7AnrH3Y90rNGVaviWH2nnbyqgLNvZH"
+          }
+        }
+      },
+      runtimeVersion: {
+        policy: "sdkVersion"
+      }
+    }
+  }
+);
