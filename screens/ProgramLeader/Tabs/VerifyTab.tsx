@@ -9,7 +9,7 @@ import { LanguageTranslation } from 'utils/LanguageData';
 import { useNavigation } from '@react-navigation/native';
 import { ActivityIndicator } from 'react-native-paper';
 import { DisplayNameProfile } from 'utils/DisplayNameProfile';
-import { DaysDifference } from 'utils/DaysDifference';
+import { DaysDifferenceUpdatedAt } from 'utils/DaysDifference';
 import { styles } from './styles';
 import { analytics } from 'services/analytics';
 import { useSegment } from '../../../hooks/useSegment';
@@ -139,7 +139,7 @@ const VerifyTab: React.FC<Props> = ({
                   </View>
                   <Text
                     style={[styles.verifyDueDateText, Typography.Label]}
-                  >{` ${DaysDifference(item)} ${daysAgo.replace(
+                  >{` ${DaysDifferenceUpdatedAt(item)} ${daysAgo.replace(
                     '(X)',
                     ''
                   )}  ${LanguageTranslation(
@@ -162,9 +162,9 @@ const VerifyTab: React.FC<Props> = ({
                 ) : (
                   <View style={styles.verifyTabRowView}>
                     <Text style={styles.reviewedText} numberOfLines={1}>
-                      {`${getItemVerified(item)}/${
-                        `${getTotalActionItemCount(item)}`
-                      } items reviewed`}
+                      {`${getItemVerified(item)}/${`${getTotalActionItemCount(
+                        item
+                      )}`} items reviewed`}
                     </Text>
                     <TouchableOpacity
                       onPress={() => handlePress(item)}
