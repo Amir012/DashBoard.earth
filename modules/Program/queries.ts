@@ -471,7 +471,7 @@ export const GET_PROGRAM_TRACKS = gql`
 `;
 
 export const GET_PROGRAM_DISCOVERY_TRACKS = gql`
-  query programDiscoveryTrack($userId: UUID!) {
+  query programDiscoveryTrack($userId: UUID!, $location: GeoJSON) {
     userTracks(condition: { userId: $userId }) {
       nodes {
         track {
@@ -514,6 +514,141 @@ export const GET_PROGRAM_DISCOVERY_TRACKS = gql`
     tracks(filter: { feedOrder: { isNull: false } }, orderBy: FEED_ORDER_ASC) {
       totalCount
       nodes {
+        groupsByTrackGroupTrackIdAndGroupId(
+          filter: { bounds: { contains: $location } }
+        ) {
+          nodes {
+            usersByGroupMemberEntityIdAndActorId {
+              totalCount
+              nodes {
+                displayName
+                userActions(
+                  orderBy: UPDATED_AT_ASC
+                  condition: { complete: true }
+                  filter: {
+                    verified: { notEqualTo: true }
+                    or: { rejected: { notEqualTo: true } }
+                  }
+                ) {
+                  nodes {
+                    track {
+                      localeStrings {
+                        name
+                      }
+                      name
+                      id
+                    }
+                    createdAt
+                    id
+                    verified
+                    rejected
+                    action {
+                      id
+                      owner {
+                        organizationProfileByOrganizationId {
+                          localeStrings {
+                            name
+                          }
+                        }
+                      }
+                      localeStrings {
+                        title
+                        discoveryDescription
+                        notificationText
+                      }
+                      photo
+                    }
+                    user {
+                      profilePicture
+                      displayName
+                    }
+                    userActionItems(condition: { complete: true }) {
+                      totalCount
+                      nodes {
+                        rejected
+                        createdAt
+                        id
+                        userForms {
+                          nodes {
+                            userAnswers {
+                              nodes {
+                                question {
+                                  name
+                                }
+                                questionId
+                                numeric
+                                text
+                              }
+                            }
+                            form {
+                              questions {
+                                totalCount
+                                nodes {
+                                  id
+                                  name
+                                }
+                              }
+                            }
+                          }
+                        }
+                        user {
+                          profilePicture
+                          displayName
+                        }
+                        actionItem {
+                          itemType {
+                            slug
+                          }
+                          timeRequired {
+                            hours
+                            minutes
+                            seconds
+                            days
+                            months
+                            years
+                          }
+                          localeStrings {
+                            notificationText
+                            callToAction
+                          }
+                          selfVerifiable
+                        }
+                        verified
+                        image
+                        action {
+                          localeStrings {
+                            title
+                            notificationText
+                          }
+                          photo
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+            groupMembershipsByEntityId(
+              condition: { isOwner: true, actorId: $userId }
+            ) {
+              nodes {
+                id
+                entityId
+                isOwner
+                actor {
+                  id
+                  profilePicture
+                  displayName
+                  userProfile {
+                    localLeaderInfo
+                  }
+                  displayName
+                  profilePicture
+                }
+              }
+            }
+          }
+        }
         objects(condition: { ownerId: $userId }) {
           totalCount
           nodes {
@@ -543,8 +678,14 @@ export const GET_PROGRAM_DISCOVERY_TRACKS = gql`
             }
           }
         }
+        icon
+        dataTags
+        name
         ownerId
         id
+        isPrivate
+        description
+        photo
         localeStrings {
           name
           description
@@ -576,24 +717,37 @@ export const GET_PROGRAM_DISCOVERY_TRACKS = gql`
                 discoveryDescription
                 discoveryHeader
                 title
+                callToAction
               }
+              tags
+              title
+              callToAction
+              url
+              discoveryDescription
+              discoveryHeader
               dataTags
               url
               endDate
+              startDate
               id
               photo
               timeRequired {
                 minutes
                 hours
               }
-              callToAction
-              userActions(
-                condition: { userId: $userId }
+              allUserActions: userActions(
                 orderBy: UPDATED_AT_DESC
-                first: 10
+                condition: { verified: true }
               ) {
                 totalCount
                 nodes {
+                  user {
+                    displayName
+                    profilePicture
+                    userSetting {
+                      zip
+                    }
+                  }
                   action {
                     title
                   }
@@ -602,6 +756,33 @@ export const GET_PROGRAM_DISCOVERY_TRACKS = gql`
                   updatedAt
                 }
               }
+              userActions(
+                condition: { userId: $userId }
+                orderBy: UPDATED_AT_DESC
+                first: 10
+              ) {
+                totalCount
+                nodes {
+                  user {
+                    displayName
+                    profilePicture
+                    userSetting {
+                      zip
+                    }
+                  }
+                  action {
+                    title
+                  }
+                  complete
+                  actionStarted
+                  updatedAt
+                }
+              }
+              timeRequired {
+                minutes
+                hours
+              }
+              callToAction
             }
           }
         }
@@ -707,8 +888,8 @@ export const GET_NEED_TO_VERIFY_ACTIONS = gql`
             }
           ) {
             nodes {
-              track{
-                localeStrings{
+              track {
+                localeStrings {
                   name
                 }
               }

@@ -28,6 +28,21 @@ const MyPathTab = ({ navigation, PathData, loading }) => {
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const setOwnerId = useSetRecoilState(OwnerID);
   const setTrackId = useSetRecoilState(TrackId);
+  const hideTitle = LanguageTranslation('MY_PATHS_HIDE', language);
+  const showTitle = LanguageTranslation('MY_PATHS_VIEW', language);
+  const review = LanguageTranslation('PATH_CARD_ACTIONS_FOR_REVIEW', language);
+  const noActionTitle = LanguageTranslation(
+    'PATH_CARD_LOCAL_LEADER_HELP_RESIDENTS',
+    language
+  );
+  const reviewButton = LanguageTranslation(
+    'PATH_CARD_REVIEW_ACTIONS_BUTTON',
+    language
+  );
+  const viewDashboard = LanguageTranslation(
+    'PATH_CARD_LOCAL_LEADER_VIEW_DASHBOARD_BUTTON',
+    language
+  );
 
   useEffect(() => {
     if (PathData) {
@@ -51,7 +66,7 @@ const MyPathTab = ({ navigation, PathData, loading }) => {
       const trackActions = item?.trackActions?.totalCount;
       let emptyArray: any = [];
       item?.userActions?.nodes?.map((value) => {
-        if(item?.id === value?.trackId){
+        if (item?.id === value?.trackId) {
           let exist = emptyArray?.find(
             (dataIs) => dataIs?.action?.id === value?.action?.id
           );
@@ -91,6 +106,56 @@ const MyPathTab = ({ navigation, PathData, loading }) => {
       });
     }
   };
+  const getLocaleLeaderData = (item) => {
+    let isLeader;
+    item?.groupsByTrackGroupTrackIdAndGroupId?.nodes?.map((value) => {
+      isLeader = value?.groupMembershipsByEntityId?.nodes?.find(
+        (leader) => leader?.actor?.id === loggedInUserId
+      );
+    });
+    return isLeader;
+  };
+
+  const handleLeaderNavigation = (item) => {
+    let leaderData;
+    item?.groupsByTrackGroupTrackIdAndGroupId?.nodes?.map((value) => {
+      leaderData = value?.groupMembershipsByEntityId?.nodes[0];
+    });
+    let trackName = item?.localeStrings?.name;
+    let groupName = item?.groupsByTrackGroupTrackIdAndGroupId?.nodes[0]?.name;
+    let params = item;
+    navigation.navigate('ProgramsLeaderDashBoard', {
+      params: params,
+      item: leaderData,
+      trackName,
+      groupName,
+    });
+  };
+
+  const getLocalLeaderActions = (item) => {
+    let verfiy = [];
+    item?.groupsByTrackGroupTrackIdAndGroupId?.nodes[0]?.usersByGroupMemberEntityIdAndActorId?.nodes?.map(
+      (val) => {
+        val?.userActions?.nodes?.map((value) => {
+          value?.userActionItems?.nodes?.map((actionValue) => {
+            let isExist = verfiy?.find(
+              (existData) => existData?.userActionId === value?.id
+            );
+            if (!isExist && actionValue?.actionItem?.selfVerifiable === false) {
+              verfiy.push({
+                trackName: value?.track?.name,
+                userActionId: value?.id,
+                ...value,
+              });
+            }
+          });
+        });
+      }
+    );
+    let diffData = verfiy?.filter((val) => val?.track?.id === item?.id);
+    return diffData?.length;
+  };
+
   return (
     <SafeAreaView style={styles.myPathMain}>
       {loading ? (
@@ -133,7 +198,9 @@ const MyPathTab = ({ navigation, PathData, loading }) => {
                         onPress={() => handleShow(index, item)}
                         style={styles.myPathHideButtonOne}
                       >
-                        <Text style={styles.myPathHideBtnText}>{'Show'}</Text>
+                        <Text style={styles.myPathHideBtnText}>
+                          {showTitle ? showTitle : 'VIEW'}
+                        </Text>
                         <HideIcon />
                       </TouchableOpacity>
                     </View>
@@ -161,25 +228,71 @@ const MyPathTab = ({ navigation, PathData, loading }) => {
                         color={Colors.yellow}
                         style={styles.myPathProgress}
                       />
-                      <View style={styles.myPathSubContainer}>
-                        <View style={styles.myPathRowView}>
-                          <Text style={styles.myPathNextText} numberOfLines={1}>
-                            {item?.next}
-                          </Text>
-                          <AttentionBell />
-                        </View>
-                        <Button
-                          onPress={() => handleTakeAction(item)}
-                          style={styles.myPathButton}
-                          label={item?.CTA}
-                        />
-                      </View>
+                      {getLocaleLeaderData(item) ? (
+                        <>
+                          {getLocalLeaderActions(item) > 0 ? (
+                            <View
+                              style={[
+                                styles.myPathSubContainer,
+                                {
+                                  backgroundColor: Colors.accentCoral,
+                                },
+                              ]}
+                            >
+                              <View style={styles.myPathRowView}>
+                                <Text
+                                  style={styles.myPathNextText}
+                                  numberOfLines={1}
+                                >
+                                  {`${getLocalLeaderActions(item)} ${review}`}
+                                </Text>
+                              </View>
+                              <Button
+                                onPress={() => handleLeaderNavigation(item)}
+                                style={styles.myPathButton}
+                                label={
+                                  reviewButton ? reviewButton : 'REVIEW ACTIONS'
+                                }
+                              />
+                            </View>
+                          ) : (
+                            <View
+                              style={[
+                                styles.myPathSubContainer,
+                                {
+                                  backgroundColor: Colors.boldBlue,
+                                },
+                              ]}
+                            >
+                              <View style={styles.myPathRowView}>
+                                <Text
+                                  style={styles.myPathNextText}
+                                  numberOfLines={1}
+                                >
+                                  {noActionTitle}
+                                </Text>
+                              </View>
+                              <Button
+                                onPress={() => handleLeaderNavigation(item)}
+                                style={styles.myPathButton}
+                                label={
+                                  viewDashboard
+                                    ? viewDashboard
+                                    : 'VIEW DASHBOARD'
+                                }
+                              />
+                            </View>
+                          )}
+                        </>
+                      ) : null}
                     </View>
                     <TouchableOpacity
                       onPress={() => handleShow(index, item)}
                       style={styles.myPathHideButton}
                     >
-                      <Text style={styles.myPathHideBtnText}>{'Hide'}</Text>
+                      <Text style={styles.myPathHideBtnText}>
+                        {hideTitle ? hideTitle : 'HIDE'}
+                      </Text>
                       <HideIcon />
                     </TouchableOpacity>
                   </TouchableOpacity>

@@ -23,6 +23,7 @@ import { useMutation, useQuery } from '@apollo/client';
 import {
   CREATE_USER_ACTION_VERIFICATION,
   GET_NEED_TO_VERIFY_ACTIONS,
+  GET_PROGRAM_DISCOVERY_TRACKS,
 } from 'modules/Program';
 interface Props {
   route: RouteProp<ParamList, 'ActionScreen'>;
@@ -102,7 +103,10 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
         verified: rejectedKey ? false : true,
         reject: rejectedKey ? true : false,
       },
-      refetchQueries: [GET_NEED_TO_VERIFY_ACTIONS],
+      refetchQueries: [
+        GET_NEED_TO_VERIFY_ACTIONS,
+        GET_PROGRAM_DISCOVERY_TRACKS,
+      ],
     })
       .then((response) => {
         navigation.pop();
