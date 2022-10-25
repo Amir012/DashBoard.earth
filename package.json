@@ -1,25 +1,21 @@
 {
-  "name": "my-app",
-  "version": "1.0.0",
+  "name": "Dashboard.Earth",
+  "version": "4.0.3",
   "main": "node_modules/expo/AppEntry.js",
   "scripts": {
-    "start": "expo start",
+    "start": "API_URL=https://api.dbe.la/graphql expo start",
     "stage": "API_URL=https://api.stage.dbe.la/graphql expo start",
     "prod": "API_URL=https://api.dbe.la/graphql expo start",
     "android": "expo start --android",
     "ios": "expo start --ios",
-    "web": "expo start --web",
-    "apk-stage": "eas build --profile staging",
-    "apk-prod": "eas build --profile production",
-    "build-stage": "eas build -p all --clear-cache --profile staging",
-    "build-prod": "eas build -p all --clear-cache --profile production",
-    "build-android": "eas build -p android --profile development",
-    "build-ios": "eas build -p ios --profile development",
+    "build-android-stage": "eas build -p android --profile staging",
+    "build-android-prod": "eas build -p android --profile production",
+    "build-ios-stage": "eas build -p ios --profile staging",
     "build-ios-prod": "eas build -p ios --profile production",
     "submit-ios": "eas submit -p ios",
     "submit-android": "eas submit -p android",
-    "update-stag": "eas update --branch staging-403",
-    "update-prod": "eas update --branch production-403"
+    "update-stage": "API_URL=https://api.stage.dbe.la/graphql eas update --branch staging-403",
+    "update-prod": "API_URL=https://api.dbe.la/graphql eas update --branch production-403"
   },
   "dependencies": {
     "@config-plugins/react-native-branch": "^3.0.0",

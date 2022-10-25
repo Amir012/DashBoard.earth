@@ -34,7 +34,7 @@
         "APP_ENV": "production",
         "API_URL": "https://api.dbe.la/graphql"
       },
-      "channel": "production-402",
+      "channel": "production-403",
       "ios": {
         "scheme": "Dashboard.Earth",
         "simulator": false
@@ -45,7 +45,7 @@
       }
     },
     "staging": {
-      "channel": "staging",
+      "channel": "staging-403",
       "env": {
         "APP_ENV": "staging",
         "API_URL": "https://api.stage.dbe.la/graphql"
