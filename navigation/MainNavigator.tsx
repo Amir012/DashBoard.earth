@@ -6,6 +6,7 @@ import { ACCESS_TOKEN } from "services/storage";
 import * as Clipboard from "expo-clipboard";
 import { useSetRecoilState } from "recoil";
 import BottomTabNavigator from "./tabs";
+import * as Updates from 'expo-updates';
 import {
   BranchParamsList,
   LanguageData,
@@ -115,6 +116,29 @@ export const MainNavigation = ({ navigation }) => {
     }
   }, [languageData, languageLoading]);
 
+  const checkAppUpdates = async () => {
+    if (!__DEV__) {
+      try {
+        const update = await Updates.checkForUpdateAsync()
+        if (update?.isAvailable) {
+          updateApp();
+        }
+      } catch (e) {
+        // alert('testing'+JSON.stringify(e));
+      }
+    }
+  }
+
+  const updateApp = async() => {
+    await Updates.fetchUpdateAsync();
+    Updates.reloadAsync();
+}
+
+  
+  useEffect(() => {
+    checkAppUpdates()
+  }, [])
+
   useEffect(() => {
     (async () => {
       let appJSONVersion = Constants?.manifest2?.extra?.expoClient?.version;
@@ -199,7 +223,7 @@ export const MainNavigation = ({ navigation }) => {
   }
 
   return (
-    <>
+    <Screen>
       {isLoggedIn ? (
         <>
           {isUpdate ? (
@@ -235,6 +259,6 @@ export const MainNavigation = ({ navigation }) => {
           )}
         </>
       )}
-    </>
+    </Screen>
   );
 };

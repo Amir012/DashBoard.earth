@@ -16,8 +16,8 @@ export default () => (
     expo: {
       name: "Dashboard.Earth",
       slug: "Dashboard-Earth",
+      owner: "dashboard",
       // owner:"usmanzulfi1997",
-      "owner": "dashboard",
       version: "4.0.3",
       sdkVersion: "45.0.0",
       orientation: "portrait",
