@@ -38,6 +38,7 @@ import {
   GET_PROGRAM_TRACK_ACTIONS,
   IS_USER_LIES_IN_POLYGON_FOR_HOME_LOCATION,
   IS_USER_LIES_IN_POLYGON,
+  GET_PROGRAM_DISCOVERY_TRACKS,
 } from 'modules/Program';
 import { CURRENT_USER_DATA_AND_TREES } from 'modules/Auth';
 import { styles } from './styles';
@@ -280,7 +281,7 @@ const PhotoLocationUpdate = ({ route, navigation }) => {
         });
         await completeUserAction({
           variables: { userActionItemId },
-          refetchQueries: [GET_PROGRAM_TRACK_ACTIONS],
+          refetchQueries: [GET_PROGRAM_TRACK_ACTIONS,GET_PROGRAM_DISCOVERY_TRACKS],
         }).then((response) => {
           handlePress(treeIdIs);
         });
@@ -436,7 +437,7 @@ const PhotoLocationUpdate = ({ route, navigation }) => {
           coordinates: [latitude, longitude],
         },
       },
-      refetchQueries: [ACTION_DETAILS, GET_PROGRAM_TRACK_ACTIONS, INCOMPLETE_USER_ACTIONS],
+      refetchQueries: [ACTION_DETAILS, GET_PROGRAM_TRACK_ACTIONS,GET_PROGRAM_DISCOVERY_TRACKS, INCOMPLETE_USER_ACTIONS],
     })
       .then((response) => {
         AnalyticsPhotoValidation('photo validation', userActionId);

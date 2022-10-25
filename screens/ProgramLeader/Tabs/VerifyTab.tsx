@@ -162,9 +162,9 @@ const VerifyTab: React.FC<Props> = ({
                 ) : (
                   <View style={styles.verifyTabRowView}>
                     <Text style={styles.reviewedText} numberOfLines={1}>
-                      {`${getItemVerified(item)}/${`${getTotalActionItemCount(
-                        item
-                      )}`} items reviewed`}
+                      {`${getItemVerified(item)}/${
+                        `${getTotalActionItemCount(item)}`
+                      } items reviewed`}
                     </Text>
                     <TouchableOpacity
                       onPress={() => handlePress(item)}

@@ -1,28 +1,25 @@
 import React from 'react';
-import {
-  View,
-  Text,
-  SafeAreaView,
-  ScrollView,
-  TouchableOpacity,
-  Image,
-} from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, Image } from 'react-native';
 import { styles } from './styles';
-import BackBold from 'assets/svg/BackBold.svg';
-import Colors from 'constants/Colors';
-import { MaterialCommunityIcons } from '@expo/vector-icons';
 import Button from 'components/Button';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { useRecoilValue } from 'recoil';
 import { LanguageData } from 'services/state';
 
 const PledgeSuccessScreen = ({ route, navigation }) => {
-  const { stepData } = route?.params;
+  const { stepData, url, data } = route?.params;
   const language = useRecoilValue(LanguageData);
 
   const handlePledgeComplete = () => {
     navigation.pop();
     navigation.pop();
+  };
+  const handlePledgeScreen = () => {
+    navigation.navigate('PledgeShareScreen', {
+      stepData,
+      data,
+      url,
+    });
   };
 
   return (
@@ -44,10 +41,18 @@ const PledgeSuccessScreen = ({ route, navigation }) => {
         </Text>
       </ScrollView>
       <Button
-        onPress={handlePledgeComplete}
-        label={LanguageTranslation('NEXT', language)}
+        onPress={handlePledgeScreen}
+        label={LanguageTranslation('PLEDGE_SHARE_BUTTON', language)}
         style={styles.pledgeBtn}
       />
+      <TouchableOpacity
+        onPress={handlePledgeComplete}
+        style={styles.pledgeSkipBtn}
+      >
+        <Text style={styles.pledgeSkipBtnText}>
+          {LanguageTranslation('SKIP_SHARE_BUTTON', language)}
+        </Text>
+      </TouchableOpacity>
     </View>
   );
 };

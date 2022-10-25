@@ -163,7 +163,7 @@ const PhotoUploadScreen = ({ route, navigation }) => {
       }
       await completeUserAction({
         variables: { userActionItemId },
-        refetchQueries: [GET_PROGRAM_TRACK_ACTIONS],
+        refetchQueries: [GET_PROGRAM_TRACK_ACTIONS,GET_PROGRAM_DISCOVERY_TRACKS],
       }).then((response) => {
         handlePress(treeIdIs);
       });

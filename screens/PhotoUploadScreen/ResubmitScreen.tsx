@@ -18,7 +18,7 @@ import {
   COMPLETE_USER_ACTION,
   COMPLETE_USER_ACTION_FOR_NUMERIC_VALUE,
 } from '../../modules/Actions';
-import { GET_PROGRAM_OBJECT_CARE_ACTIONS, GET_PROGRAM_TRACK_ACTIONS } from 'modules/Program';
+import { GET_PROGRAM_DISCOVERY_TRACKS, GET_PROGRAM_OBJECT_CARE_ACTIONS, GET_PROGRAM_TRACK_ACTIONS } from 'modules/Program';
 import { useSegment } from 'hooks/useSegment';
 import { UpdateObjectPicture } from '../../modules/Objects';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -117,7 +117,7 @@ const ResubmitScreen: React.FC<Props> = ({ route, navigation }) => {
       });
       await completeUserAction({
         variables: { userActionItemId },
-        refetchQueries: [GET_PROGRAM_TRACK_ACTIONS],
+        refetchQueries: [GET_PROGRAM_TRACK_ACTIONS,GET_PROGRAM_DISCOVERY_TRACKS],
       }).then((response) => {
         handlePress(treeIdIs);
       });
@@ -172,6 +172,7 @@ const ResubmitScreen: React.FC<Props> = ({ route, navigation }) => {
         location: locationData,
       },
       refetchQueries: [
+        GET_PROGRAM_DISCOVERY_TRACKS,
         ACTION_DETAILS,
         GET_PROGRAM_OBJECT_CARE_ACTIONS,
         GET_PROGRAM_TRACK_ACTIONS,
