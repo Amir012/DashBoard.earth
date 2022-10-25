@@ -219,15 +219,15 @@ const MyPathTab = ({ navigation, PathData, loading }) => {
                       borderTopRightRadius={10}
                       source={{ uri: item?.photo?.url }}
                     />
-                    <Text style={styles.myPathTitle} numberOfLines={1}>
+                    <Text style={[styles.myPathTitle,{marginBottom:10}]} numberOfLines={1}>
                       {item?.localeStrings?.name}
                     </Text>
                     <View style={{ marginHorizontal: 13 }}>
-                      <ProgressBar
+                      {/* <ProgressBar
                         progress={getProgress(item)}
                         color={Colors.yellow}
                         style={styles.myPathProgress}
-                      />
+                      /> */}
                       {getLocaleLeaderData(item) ? (
                         <>
                           {getLocalLeaderActions(item) > 0 ? (

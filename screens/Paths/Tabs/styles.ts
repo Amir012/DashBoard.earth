@@ -58,7 +58,6 @@ export const styles = StyleSheet.create({
   myPathProgress: {
     height: 10,
     borderRadius: 50,
-    marginTop: 7,
     backgroundColor: Colors.suvaGray,
     marginBottom: 12,
   },

@@ -9,7 +9,7 @@ import { LanguageTranslation } from 'utils/LanguageData';
 import { useNavigation } from '@react-navigation/native';
 import { ActivityIndicator } from 'react-native-paper';
 import { DisplayNameProfile } from 'utils/DisplayNameProfile';
-import { DaysDifferenceUpdateAt } from 'utils/DaysDifference';
+import { DaysDifferenceUpdatedAt } from 'utils/DaysDifference';
 import { styles } from './styles';
 import { analytics } from 'services/analytics';
 import { useSegment } from '../../../hooks/useSegment';
@@ -139,7 +139,7 @@ const VerifyTab: React.FC<Props> = ({
                   </View>
                   <Text
                     style={[styles.verifyDueDateText, Typography.Label]}
-                  >{` ${DaysDifferenceUpdateAt(item)} ${daysAgo.replace(
+                  >{` ${DaysDifferenceUpdatedAt(item)} ${daysAgo.replace(
                     '(X)',
                     ''
                   )}  ${LanguageTranslation(

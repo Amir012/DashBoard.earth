@@ -206,8 +206,7 @@ export const HandlePressStep = async (
         data: {
           $og_title: data?.action?.localeStrings?.title,
           $og_description: data?.action?.localeStrings?.description,
-          $og_image_url: data?.action?.imageUrl,
-          $og_actionId: data?.action?.id,
+          $og_image_url: data?.action?.actionItems?.nodes[0].badgeImage || data?.action?.imageUrl,          $og_actionId: data?.action?.id,
           actionId: id,
           custom_integer: id,
           random: id,
