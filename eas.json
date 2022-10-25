@@ -44,7 +44,7 @@
         "gradleCommand": ":app:assembleRelease"
       }
     },
-    "preview": {
+    "staging": {
       "channel": "staging",
       "env": {
         "APP_ENV": "staging",
