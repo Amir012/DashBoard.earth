@@ -67,7 +67,7 @@ const MorePathTab = ({ programList, loading, navigation, GroupsData }) => {
             <Union />
           </View>
           <Text style={styles.emptyText}>
-            {`WOW! YOU’VE JOINED ALL OF THE PATHS AVAILABLE IN YOUR AREA.
+            {`WOW! YOU’VE JOINED ALL \nOF THE PATHS AVAILABLE IN \nYOUR AREA.\n
 CHECK BACK TO SEE WHEN NEW PATHS ARE ADDED.`}
           </Text>
         </View>

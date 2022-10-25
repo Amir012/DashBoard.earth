@@ -7,7 +7,7 @@ import { useRecoilValue } from 'recoil';
 import { LanguageData } from 'services/state';
 
 const PledgeSuccessScreen = ({ route, navigation }) => {
-  const { stepData, url } = route?.params;
+  const { stepData, url, data } = route?.params;
   const language = useRecoilValue(LanguageData);
 
   const handlePledgeComplete = () => {
@@ -17,6 +17,7 @@ const PledgeSuccessScreen = ({ route, navigation }) => {
   const handlePledgeScreen = () => {
     navigation.navigate('PledgeShareScreen', {
       stepData,
+      data,
       url,
     });
   };

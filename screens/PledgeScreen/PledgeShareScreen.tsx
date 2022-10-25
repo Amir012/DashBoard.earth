@@ -7,6 +7,8 @@ import {
   Image,
   Share,
 } from 'react-native';
+import * as Sharing from 'expo-sharing';
+import * as ImageManipulator from "expo-image-manipulator";
 import { styles } from './styles';
 import BackBold from 'assets/svg/BackBold.svg';
 import Colors from 'constants/Colors';
@@ -17,7 +19,7 @@ import { LanguageData } from 'services/state';
 import { LanguageTranslation } from 'utils/LanguageData';
 
 const PledgeShareScreen = ({ route, navigation }) => {
-  const { stepData, url } = route?.params;
+  const { stepData, url, data } = route?.params;
   const language = useRecoilValue(LanguageData);
   const title = LanguageTranslation('PLEDGE_SOCIAL_SHARE_TEXT', language);
 
@@ -31,6 +33,12 @@ const PledgeShareScreen = ({ route, navigation }) => {
   };
 
   const handlePledgeScreen = async () => {
+    // let urlIS = data?.action?.actionItems?.nodes[0]?.badgeImage ?? data?.action?.shareImage?.url;
+    // const imageTmp = await ImageManipulator.manipulateAsync(`${urlIS}`);
+    // await Share.share({
+    //   message: `${title}${url}`,
+    //   url: imageTmp?.uri,
+    // });
     Share.share({
       message: `${title}${url}`,
       url: url,

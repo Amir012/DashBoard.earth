@@ -158,6 +158,7 @@ export const ACTION_DETAILS = gql`
       url
       id
       tags
+      shareImage
       localeStrings {
         title
         callToAction
