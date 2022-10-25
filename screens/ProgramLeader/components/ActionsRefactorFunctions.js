@@ -165,12 +165,11 @@ export const UserActionItemId = (data) => {
   return result?.id;
 };
 
-export const HandlePressStep = (
-  navigation,
-  step,
-  steps,
-) => {
-    navigation.navigate('LeaderActionScreen', {allSteps: steps, stepData: step });
+export const HandlePressStep = (navigation, step, steps) => {
+  navigation.navigate('LeaderActionScreen', {
+    allSteps: steps,
+    stepData: step,
+  });
 };
 
 export const callSegmentForPhoto = (actionName, data) => {
@@ -243,7 +242,7 @@ export const AnalyticsOnCompletionOfAction = (
     title: data?.action?.title,
     action_tags: data?.action?.tags,
     id: data?.action?.id,
-    action_program_name: trackNameList || null,
+    action_program_name: trackName,
     '# users completed': data?.action?.userActions?.totalCount ?? undefined,
     '# action completed':
       completedUserActions?.userActions?.totalCount ?? undefined,
@@ -254,7 +253,7 @@ export const AnalyticsOnCompletionOfAction = (
     title: data?.action?.title,
     action_tags: data?.action?.tags,
     id: data?.action?.id,
-    action_program_name: trackNameList || null,
+    action_program_name: trackName,
     '# users completed': data?.action?.userActions?.totalCount ?? undefined,
     '# action completed':
       completedUserActions?.userActions?.totalCount ?? undefined,
@@ -269,7 +268,6 @@ export const AnalyticsOnCompletionOfAction = (
 };
 
 export const AnalyticsOnstartedOfAction = (
-  trackNameList,
   trackName,
   data,
   completedUserActions,
@@ -281,7 +279,7 @@ export const AnalyticsOnstartedOfAction = (
     title: data?.action?.title,
     action_tags: data?.action?.tags,
     id: data?.action?.id,
-    action_program_name: trackNameList || null,
+    action_program_name: trackName,
     '# users completed': data?.action?.userActions?.totalCount ?? undefined,
     '# action completed':
       completedUserActions?.userActions?.totalCount ?? undefined,
@@ -292,7 +290,7 @@ export const AnalyticsOnstartedOfAction = (
     title: data?.action?.title,
     action_tags: data?.action?.tags,
     id: data?.action?.id,
-    action_program_name: trackNameList || null,
+    action_program_name: trackName,
     '# users completed': data?.action?.userActions?.totalCount ?? undefined,
     '# action completed':
       completedUserActions?.userActions?.totalCount ?? undefined,
