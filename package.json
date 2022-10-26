@@ -6,6 +6,7 @@
     "start": "API_URL=https://api.dbe.la/graphql expo start",
     "stage": "API_URL=https://api.stage.dbe.la/graphql expo start",
     "prod": "API_URL=https://api.dbe.la/graphql expo start",
+    "create-channel": "eas channel:create production-403",
     "android": "expo start --android",
     "ios": "expo start --ios",
     "build-android-stage": "eas build -p android --profile staging",
