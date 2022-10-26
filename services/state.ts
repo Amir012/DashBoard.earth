@@ -147,7 +147,7 @@ export const ObjectTypeData = atom({
 
 export const LocaleLedaerData = atom({
   key: 'LocaleLeader',
-  default: null,
+  default: [],
 });
 
 export const PhotoUploadParams = atom({
