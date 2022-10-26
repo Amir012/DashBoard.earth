@@ -56,6 +56,11 @@ export const UserSavedLocation = atom({
   default: {},
 });
 
+export const UserSavedLocationWithBound = atom({
+  key: 'locationWithBound',
+  default: {},
+});
+
 export const UserSavedBounds = atom({
   key: 'boundsLocation',
   default: null,

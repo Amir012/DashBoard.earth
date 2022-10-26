@@ -20,8 +20,9 @@ import {
   hasBranchDeepLink,
   LanguageData,
   LocationTypeData,
+  UserSavedLocationWithBound,
 } from 'services/state';
-import { useRecoilState, useRecoilValue } from 'recoil';
+import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { useFocusEffect } from '@react-navigation/native';
 import { useLazyQuery, useMutation, useQuery } from '@apollo/client';
@@ -38,7 +39,7 @@ import {
 import { LogBox } from 'react-native';
 import { styles } from './styles';
 import { CURRENT_USER_DATA, GET_ZIP_CODES } from 'modules/Auth';
-import { GET_SINGLE_TRACK_NAME } from 'modules/Program';
+import { GET_SINGLE_TRACK_NAME, GET_USER_LOCATION } from 'modules/Program';
 
 interface Props {}
 
@@ -53,9 +54,9 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const [createUserLocation] = useMutation(CREATE_USER_LOCATION);
   const ParamsList = useRecoilValue(BranchParamsList);
   const [Coordinates, setCoordinates] = useState(null);
-  const [description, setDescription] = useState('');
   const [cityName, setCityName] = useState('');
   const hasBranchDeepLinkValue = useRecoilValue(hasBranchDeepLink);
+  const setUserSavedLocationWithBound = useSetRecoilState(UserSavedLocationWithBound);
 
   const { data: locationTypeData, loading: locationTypeLoading } = useQuery(
     USER_LOCATION_TYPE,
@@ -139,6 +140,11 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
     }, [])
   );
 
+  const [getUserLocation, { data: locationData, loading: locationLoading }] =
+  useLazyQuery(GET_USER_LOCATION, {
+    fetchPolicy: 'no-cache',
+  });
+
   const updateUserSetting = async () => {
     if (Coordinates) {
       let latitude = Coordinates?.lat;
@@ -165,8 +171,8 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
           userId: userID,
           id: Id,
         },
-      }).then((response) => {
-        imageUploading();
+      }).then((response)=>{
+        getUserLocation({ variables: { userId:userID } });
       });
     } else {
       Alert.alert('Hold on!', 'You need to select your location first', [
@@ -179,6 +185,13 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
       ]);
     }
   };
+
+  useEffect(() => {
+    if (locationData && !locationLoading) {
+      setUserSavedLocationWithBound(locationData);
+      imageUploading();
+    }
+  }, [locationData, locationLoading]);
 
   const imageUploading = () => {
     const ZipData = zipCodeData?.zipCodes?.nodes?.find(
@@ -202,7 +215,6 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
               trackName: singleTrackdata?.track?.name,
             }
           );
-          
           navigation.navigate('PathOnboarding', { key: 'fromOnboaring' });
         } else {
           navigation.navigate('PathOnboarding');
@@ -322,7 +334,6 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
             fetchDetails={true}
             placeholder={LanguageTranslation('STREET_ADDRESS', language[0])}
             onPress={(data, details) => {
-              setDescription(data?.description);
               setCityName(data?.structured_formatting?.secondary_text);
               const zipResult = details?.address_components.find(
                 (addressComponent) =>

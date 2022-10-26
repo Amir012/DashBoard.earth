@@ -117,13 +117,18 @@ const MyPathTab = ({ navigation, PathData, loading }) => {
     return isLeader;
   };
 
-  const handleLeaderNavigation = (item) => {
-    let leaderData;
-    item?.groupsByTrackGroupTrackIdAndGroupId?.nodes?.map((value) => {
-      leaderData = value?.groupMembershipsByEntityId?.nodes[0];
+  const handleLeaderNavigation = (item:any) => {
+    let leaderData:any = null;
+    let groupName:any ='';
+    item?.groupsByTrackGroupTrackIdAndGroupId?.nodes?.map((value:any) => {
+      if(!leaderData){
+        groupName = value?.name;
+        leaderData = value?.groupMembershipsByEntityId?.nodes?.find(
+          (leader:any) => leader?.actor?.id === loggedInUserId
+        );
+      }
     });
     let trackName = item?.localeStrings?.name;
-    let groupName = item?.groupsByTrackGroupTrackIdAndGroupId?.nodes[0]?.name;
     let params = item;
     navigation.navigate('ProgramsLeaderDashBoard', {
       params: params,

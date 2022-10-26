@@ -263,6 +263,7 @@ export const GET_PROGRAM_TRACKS = gql`
           filter: { bounds: { contains: $location } }
         ) {
           nodes {
+            name
             usersByGroupMemberEntityIdAndActorId {
               totalCount
               nodes {
@@ -368,6 +369,7 @@ export const GET_PROGRAM_TRACKS = gql`
           filter: { bounds: { contains: $location } }
         ) {
           nodes {
+            name
             usersByGroupMemberEntityIdAndActorId {
               totalCount
               nodes {

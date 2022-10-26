@@ -27,11 +27,11 @@ import {
   UserSavedLocation,
   ProgramJoin,
   JoinNewPath,
+  UserSavedLocationWithBound,
 } from 'services/state';
 import { ACCESS_TOKEN } from 'services/storage';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { IS_LOGGED_IN } from 'modules/Auth';
-import { getRecurringDay } from 'screens/ProgramsDetailView/components/subComponents/DateDisplay';
 import {
   GET_LANGUAGE_VARIABLES,
   GET_OBJECT_TYPES,
@@ -44,12 +44,9 @@ import {
   GET_GROUPS,
   GET_PROGRAM_TRACKS,
   GET_SINGLE_TRACK_NAME,
-  GET_USER_LOCATION,
-  GET_USER_MEMBERSHIP,
   IS_CURRENT_USER_MEMBER_OF_ANY_GROUP,
 } from 'modules/Program';
 import { analytics } from 'services/analytics';
-import { MatureTreeRecuringCA } from 'screens/ProgramsDetailView/components/subComponents/RecurringCareAction';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { useIsFocused } from '@react-navigation/native';
 
@@ -63,8 +60,7 @@ const PathDiscoverScreen = ({ navigation, route }) => {
   const setLocaleLeader = useSetRecoilState(LocaleLedaerData);
   const setLocation = useSetRecoilState(UserSavedLocation);
   const setLocationForBounds = useSetRecoilState(UserSavedBounds);
-  const setUserID = useSetRecoilState(LoggedInUserId);
-  const [asyncUserId,setSsyncUserId] = useState();
+  const userSavedLocationWithBound = useRecoilValue(UserSavedLocationWithBound);
   const mainScreen = LanguageTranslation('PROGRAMS', language[0]);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const hasBranchDeepLinkValue = useRecoilValue(hasBranchDeepLink);
@@ -72,7 +68,6 @@ const PathDiscoverScreen = ({ navigation, route }) => {
   const SetBranchDeepLink = useSetRecoilState(hasBranchDeepLink);
   const deeplinkModalValue = useRecoilValue(deepLinkModal);
   const [programTrackEntered, setProgramTrackEntered] = useState(false);
-  const [loadingNextScreen, isDataFromPreviousScreen] = useState(true);
   const setJoinNewPath = useSetRecoilState(JoinNewPath);
   const fromJoinedPath = useRecoilValue(JoinNewPath);
   const [programTrackList, setProgramTrackList] = useState([]);
@@ -85,7 +80,6 @@ const PathDiscoverScreen = ({ navigation, route }) => {
   const [programsList, setProgramsList] = useState([]);
   const [initialPath, setInitialPath] = useState(false);
   const isFocused = useIsFocused();
-  const userLocation = useRecoilValue(UserSavedLocation);
 
   useEffect(() => {
     if (isFocused && fromJoinedPath) {
@@ -94,32 +88,11 @@ const PathDiscoverScreen = ({ navigation, route }) => {
       setLoadingMorePath(true);
       setProgramTrackList([]);
       setProgramsList([]);
+      setProgramTrackListFun();
       callAllTrackFun();
       setJoinNewPath(false);
     }
   }, [isFocused]);
-
-  const [getUserLocation, { data: locationData, loading: locationLoading }] =
-  useLazyQuery(GET_USER_LOCATION, {
-    fetchPolicy: 'no-cache',
-  });
-
-  useEffect(() => {
-    if (!locationLoading && locationData) {
-        if (asyncUserId) {
-          getMoreProgramTracks({
-            variables: {
-              userId: asyncUserId,
-              location: {
-                type: 'Point',
-                coordinates: locationData?.userSettings?.nodes[0]?.location
-                  ?.geojson?.coordinates || [0, 0],
-              },
-            },
-          });
-        }
-    }
-  }, [locationData, locationLoading]);
 
   const handleLogout = useCallback(async () => {
     AsyncStorage.removeItem('pagination');
@@ -151,24 +124,36 @@ const PathDiscoverScreen = ({ navigation, route }) => {
     fetchPolicy: 'network-only',
   });
 
-const [userTracks, { data: userTracksData, loading: TrackDataLoading }] =
-  useLazyQuery(GET_USER_TRACKS, {
+const { data: userTracksData } =
+  useQuery(GET_USER_TRACKS, {
+    variables: { userId:loggedInUserId },
     fetchPolicy: 'network-only',
   });
 
-const [trackName, { data: trackNameData, loading: TrackLoading }] =
+const [trackName, { data: trackNameData }] =
   useLazyQuery(GET_TRACK_NAME, {
     fetchPolicy: 'network-only',
   });
 
-  const [
-    getMoreProgramTracks,
-    { data: programTrackData, loading: programTrackLoading },
-  ] = useLazyQuery(GET_PROGRAM_TRACKS, {
+  const { data: programTrackData, loading: programTrackLoading } = useQuery(GET_PROGRAM_TRACKS, {
+    variables: {
+      userId: loggedInUserId,
+      location: {
+        type: 'Point',
+        coordinates: userSavedLocationWithBound?.userSettings?.nodes[0]?.location?.geojson?.coordinates || [0, 0],
+      },
+    },
     fetchPolicy: 'no-cache',
   });
 
-  const [getGroups, { data: GroupsData }] = useLazyQuery(GET_GROUPS, {
+  const { data: GroupsData }= useQuery(GET_GROUPS, {
+    variables: {
+      location: {
+        type: 'Point',
+        coordinates: userSavedLocationWithBound?.userSettings?.nodes[0]?.location?.geojson
+          ?.coordinates || [0, 0],
+      },
+    },
     fetchPolicy: 'no-cache',
   });
 
@@ -198,37 +183,27 @@ const [trackName, { data: trackNameData, loading: TrackLoading }] =
         },
       });
     }
-    isDataFromPreviousScreen(false);
   }, []);
 
   useEffect(() => {
-    if (!locationLoading && locationData) {
+    if (userSavedLocationWithBound) {
       const location = {
         type: 'Point',
         coordinates: [
-          locationData?.userSettings?.nodes[0]?.location?.geojson
+          userSavedLocationWithBound?.userSettings?.nodes[0]?.location?.geojson
             ?.coordinates[0],
-          locationData?.userSettings?.nodes[0]?.location?.geojson
+            userSavedLocationWithBound?.userSettings?.nodes[0]?.location?.geojson
             ?.coordinates[1],
         ],
       };
       setLocation(location);
-      if (locationData?.userSettings?.nodes[0]?.bounds) {
-        setLocationForBounds(locationData?.userSettings?.nodes[0]?.bounds);
+      if (userSavedLocationWithBound?.userSettings?.nodes[0]?.bounds) {
+        setLocationForBounds(userSavedLocationWithBound?.userSettings?.nodes[0]?.bounds);
       } else {
         setLocationForBounds(null);
       }
-      getGroups({
-        variables: {
-          location: {
-            type: 'Point',
-            coordinates: locationData?.userSettings?.nodes[0]?.location?.geojson
-              ?.coordinates || [0, 0],
-          },
-        },
-      });
     }
-  }, [locationData, locationLoading]);
+  }, [userSavedLocationWithBound]);
 
   useEffect(() => {
     (async () => {
@@ -387,14 +362,13 @@ const [trackName, { data: trackNameData, loading: TrackLoading }] =
     }
   );
 
-  const [
-    isCurrentUserGroupMemberOfAnyGroup,
+  const 
     {
       data: currentuserlocalLeaderData,
       loading: currentuserlocalLeaderLoading,
       error: currentuserlocalLeaderError,
-    },
-  ] = useLazyQuery(IS_CURRENT_USER_MEMBER_OF_ANY_GROUP, {
+    } = useQuery(IS_CURRENT_USER_MEMBER_OF_ANY_GROUP,
+    { variables: { userId:loggedInUserId },
     fetchPolicy: 'network-only',
   });
 
@@ -418,20 +392,11 @@ const [trackName, { data: trackNameData, loading: TrackLoading }] =
 
   useEffect(() => {
     callAllTrackFun();
-  }, []);
+  }, [loggedInUserId]);
 
   const callAllTrackFun = () => {
     (async () => {
-      const userId: any = await AsyncStorage.getItem('USER_ID');
       const selectedLanguage = await AsyncStorage.getItem('Language');
-      if (userId) {
-        setUserID(userId);
-        setSsyncUserId(userId);
-        getUserLocation({ variables: { userId } });
-        userTracks({ variables: { userId } });
-        isCurrentUserGroupMemberOfAnyGroup({ variables: { userId } });
-        userMemberShipQuery({ variables: { id: userId } });
-      }
       if (selectedLanguage) {
         userLanguage({
           variables: { langCode: selectedLanguage },
@@ -636,10 +601,6 @@ const [trackName, { data: trackNameData, loading: TrackLoading }] =
       setObjectTypeData(objectData);
     }
   }, [objectTypeData, objectTypeLoading]);
-
-  const [userMemberShipQuery] = useLazyQuery(GET_USER_MEMBERSHIP, {
-    fetchPolicy: 'network-only',
-  });
 
   return (
     <View style={styles.main}>
