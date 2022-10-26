@@ -20,6 +20,7 @@ import { default as ProgressImage } from 'react-native-image-progress';
 import { LanguageData, LoggedInUserId, OwnerID, TrackId } from 'services/state';
 import { useRecoilValue, useSetRecoilState } from 'recoil';
 import { LanguageTranslation } from 'utils/LanguageData';
+import ProgramActionCard from 'screens/Program/components/ProgramActionCard';
 
 const MyPathTab = ({ navigation, PathData, loading }) => {
   const [data, setData] = useState();
@@ -168,44 +169,14 @@ const MyPathTab = ({ navigation, PathData, loading }) => {
         >
           <FlatList
             data={data}
-            contentContainerStyle={{ marginBottom: 16 }}
+            contentContainerStyle={{ marginBottom: 24 }}
             bounces={false}
             keyExtractor={(item: { id: string }) => item.id}
             showsVerticalScrollIndicator={false}
             // ListFooterComponent={<PathFooter onPress={handleFooter} />}
             renderItem={({ item, index }: any) => (
               <>
-                {item?.complete ? (
-                  <TouchableOpacity style={styles.myPathContainerOne}>
-                    <View
-                      style={{
-                        backgroundColor: Colors.warmNeutralGround,
-                        borderRadius: 10,
-                      }}
-                    >
-                      <Text style={styles.myPathHideTitle} numberOfLines={1}>
-                        {item?.localeStrings?.name}
-                      </Text>
-                      <Text style={styles.myPathHideDes} numberOfLines={1}>
-                        {item?.owner?.displayName}
-                      </Text>
-                    </View>
-                    <View style={styles.myPathHideRowView}>
-                      <Text style={styles.myPathCompletedText}>
-                        {'Completed'}
-                      </Text>
-                      <TouchableOpacity
-                        onPress={() => handleShow(index, item)}
-                        style={styles.myPathHideButtonOne}
-                      >
-                        <Text style={styles.myPathHideBtnText}>
-                          {showTitle ? showTitle : 'VIEW'}
-                        </Text>
-                        <HideIcon />
-                      </TouchableOpacity>
-                    </View>
-                  </TouchableOpacity>
-                ) : (
+                {getLocaleLeaderData(item) ? (
                   <TouchableOpacity
                     onPress={() => handleTakeAction(item)}
                     style={styles.myPathContainer}
@@ -219,15 +190,13 @@ const MyPathTab = ({ navigation, PathData, loading }) => {
                       borderTopRightRadius={10}
                       source={{ uri: item?.photo?.url }}
                     />
-                    <Text style={[styles.myPathTitle,{marginBottom:10}]} numberOfLines={1}>
+                    <Text
+                      style={[styles.myPathTitle, { marginBottom: 10 }]}
+                      numberOfLines={1}
+                    >
                       {item?.localeStrings?.name}
                     </Text>
                     <View style={{ marginHorizontal: 13 }}>
-                      {/* <ProgressBar
-                        progress={getProgress(item)}
-                        color={Colors.yellow}
-                        style={styles.myPathProgress}
-                      /> */}
                       {getLocaleLeaderData(item) ? (
                         <>
                           {getLocalLeaderActions(item) > 0 ? (
@@ -286,16 +255,11 @@ const MyPathTab = ({ navigation, PathData, loading }) => {
                         </>
                       ) : null}
                     </View>
-                    <TouchableOpacity
-                      onPress={() => handleShow(index, item)}
-                      style={styles.myPathHideButton}
-                    >
-                      <Text style={styles.myPathHideBtnText}>
-                        {hideTitle ? hideTitle : 'HIDE'}
-                      </Text>
-                      <HideIcon />
-                    </TouchableOpacity>
                   </TouchableOpacity>
+                ) : (
+                  <View style={{ marginHorizontal: 26, marginTop: 24 }}>
+                    <ProgramActionCard item={item} navigation={navigation} />
+                  </View>
                 )}
               </>
             )}
@@ -306,3 +270,130 @@ const MyPathTab = ({ navigation, PathData, loading }) => {
   );
 };
 export default MyPathTab;
+
+{
+  /* <>
+              //   {item?.complete ? ( */
+}
+//     <TouchableOpacity style={styles.myPathContainerOne}>
+//       <View
+//         style={{
+//           backgroundColor: Colors.warmNeutralGround,
+//           borderRadius: 10,
+//         }}
+//       >
+//         <Text style={styles.myPathHideTitle} numberOfLines={1}>
+//           {item?.localeStrings?.name}
+//         </Text>
+//         <Text style={styles.myPathHideDes} numberOfLines={1}>
+//           {item?.owner?.displayName}
+//         </Text>
+//       </View>
+//       <View style={styles.myPathHideRowView}>
+//         <Text style={styles.myPathCompletedText}>
+//           {'Completed'}
+//         </Text>
+//         <TouchableOpacity
+//           onPress={() => handleShow(index, item)}
+//           style={styles.myPathHideButtonOne}
+//         >
+//           <Text style={styles.myPathHideBtnText}>
+//             {showTitle ? showTitle : 'VIEW'}
+//           </Text>
+//           <HideIcon />
+//         </TouchableOpacity>
+//       </View>
+//     </TouchableOpacity>
+//   ) : (
+//     <TouchableOpacity
+//       onPress={() => handleTakeAction(item)}
+//       style={styles.myPathContainer}
+//     >
+//       <ProgressImage
+//         renderIndicator={() => (
+//           <ActivityIndicator color={Colors.boldGreenGround} />
+//         )}
+//         style={styles.myPathImg}
+//         borderTopLeftRadius={10}
+//         borderTopRightRadius={10}
+//         source={{ uri: item?.photo?.url }}
+//       />
+//       <Text style={[styles.myPathTitle,{marginBottom:10}]} numberOfLines={1}>
+//         {item?.localeStrings?.name}
+//       </Text>
+//       <View style={{ marginHorizontal: 13 }}>
+//         {/* <ProgressBar
+//           progress={getProgress(item)}
+//           color={Colors.yellow}
+//           style={styles.myPathProgress}
+//         /> */}
+//         {getLocaleLeaderData(item) ? (
+//           <>
+//             {getLocalLeaderActions(item) > 0 ? (
+//               <View
+//                 style={[
+//                   styles.myPathSubContainer,
+//                   {
+//                     backgroundColor: Colors.accentCoral,
+//                   },
+//                 ]}
+//               >
+//                 <View style={styles.myPathRowView}>
+//                   <Text
+//                     style={styles.myPathNextText}
+//                     numberOfLines={1}
+//                   >
+//                     {`${getLocalLeaderActions(item)} ${review}`}
+//                   </Text>
+//                 </View>
+//                 <Button
+//                   onPress={() => handleLeaderNavigation(item)}
+//                   style={styles.myPathButton}
+//                   label={
+//                     reviewButton ? reviewButton : 'REVIEW ACTIONS'
+//                   }
+//                 />
+//               </View>
+//             ) : (
+//               <View
+//                 style={[
+//                   styles.myPathSubContainer,
+//                   {
+//                     backgroundColor: Colors.boldBlue,
+//                   },
+//                 ]}
+//               >
+//                 <View style={styles.myPathRowView}>
+//                   <Text
+//                     style={styles.myPathNextText}
+//                     numberOfLines={1}
+//                   >
+//                     {noActionTitle}
+//                   </Text>
+//                 </View>
+//                 <Button
+//                   onPress={() => handleLeaderNavigation(item)}
+//                   style={styles.myPathButton}
+//                   label={
+//                     viewDashboard
+//                       ? viewDashboard
+//                       : 'VIEW DASHBOARD'
+//                   }
+//                 />
+//               </View>
+//             )}
+//           </>
+//         ) : null}
+//       </View>
+//       <TouchableOpacity
+//         onPress={() => handleShow(index, item)}
+//         style={styles.myPathHideButton}
+//       >
+//         <Text style={styles.myPathHideBtnText}>
+//           {hideTitle ? hideTitle : 'HIDE'}
+//         </Text>
+//         <HideIcon />
+//       </TouchableOpacity>
+//     </TouchableOpacity>
+//   )}
+// </>
