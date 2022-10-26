@@ -3,7 +3,6 @@ import {
   ScrollView,
   KeyboardAvoidingView,
   View,
-  Alert,
   Text,
   TouchableOpacity,
   Image,
@@ -45,7 +44,6 @@ import {
   LoggedInUserId,
 } from '../../services/state';
 import { useRecoilValue, useSetRecoilState } from 'recoil';
-import Typography from 'constants/Typography';
 import { LanguageTranslation } from 'utils/LanguageData';
 import LoadingButton from 'components/LoadinButton';
 import { styles } from './styles';
@@ -55,11 +53,12 @@ interface Props {
 }
 
 const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
+  const client = useApolloClient();
   const language = useRecoilValue(LanguageData);
   const [PVisible, setPVisible] = useState(true);
   const [CPVisible, setCPVisible] = useState(true);
-  const passwordRef = useRef<TextInput>(null);
-  const passwordConfirmRef = useRef<TextInput>(null);
+  const passwordRef = useRef(null);
+  const passwordConfirmRef = useRef(null);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [passwordConfirm, setPasswordConfirm] = useState('');
@@ -73,7 +72,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
   const [passwordConfirmError, setPasswordConfirmError] = useState<
     string | undefined
   >(undefined);
-  const lastNameRef = useRef<TextInput>(null);
+  const lastNameRef = useRef(null);
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
   const [firstNameError, setFirstNameError] = useState<string | undefined>(
@@ -91,8 +90,6 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
     passwordConfirm.length === 0 ||
     firstName.length === 0 ||
     lastName.length === 0;
-
-  const client = useApolloClient();
 
   const [
     register,
@@ -121,7 +118,6 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
       setFirstNameError('Name is too long');
       return;
     }
-
     if (!isNameValid(lastName)) {
       setLastNameError('Name is too long');
       return;
@@ -143,7 +139,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
     register({ variables: { email, password } })
       .catch((error) => {
         if (error?.message === 'PASSWORD_INSECURE') {
-          Alert.alert('Password is Insecure');
+          alert('Password is Insecure');
         }
       })
       .then((response) => {
@@ -168,7 +164,6 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             });
           }
         })();
-
         if (response) {
           (async () => {
             await AsyncStorage.setItem('SignUp', 'false');
@@ -225,7 +220,6 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
         setUserID(userId);
         await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
         await AsyncStorage.setItem('USER_ID', userId);
-
         client.writeQuery({
           query: USER_ID,
           data: { getCurrentUserId: userId },
@@ -251,7 +245,6 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
           $first_name: firstName,
           $last_name: lastName,
           $email: email,
-          // $zipCode:zip,
           $date: new Date().toDateString(),
         });
       }
@@ -260,7 +253,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     if (registerError?.message === 'ACCOUNT_EXISTS') {
-      Alert.alert('Account with given email already exists');
+      alert('Account with given email already exists');
     }
   }, [registerError]);
 
@@ -408,19 +401,11 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             </View>
           </View>
           {loading ? (
-            <LoadingButton
-              containerStyle={[
-                styles.LaSignupButton,
-                { width: '88%', bottom: 60, position: 'absolute' },
-              ]}
-            />
+            <LoadingButton containerStyle={styles.LaSignupButton} />
           ) : (
             <Button
-              style={[
-                styles.LaSignupButton,
-                { width: '88%', bottom: 60, position: 'absolute' },
-              ]}
-              labelStyle={[styles.LaSignupButtonText, Typography.ButtonCopy]}
+              style={styles.LaSignupButton}
+              labelStyle={styles.LaSignupButtonText}
               type='primary'
               label={LanguageTranslation('SIGN_UP', language)}
               onPress={handleNext}
@@ -432,5 +417,4 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
     </View>
   );
 };
-
 export default SignUpScreen;

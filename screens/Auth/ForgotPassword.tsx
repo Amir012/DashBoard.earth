@@ -3,9 +3,8 @@ import {
   SafeAreaView,
   ScrollView,
   KeyboardAvoidingView,
-  View,
   Platform,
-  TextInput,
+  View,
 } from 'react-native';
 import { useMutation } from '@apollo/client';
 import Header from 'components/Header';
@@ -17,22 +16,25 @@ import Input from 'components/Input';
 import { LoginResponse, FORGOT_PASWORD } from 'modules/Auth';
 import { isEmailValid } from './helpers';
 import { LanguageTranslation } from 'utils/LanguageData';
-import { useRecoilState } from 'recoil';
+import { useRecoilValue } from 'recoil';
 import { LanguageData } from 'services/state';
 import LoadingButton from 'components/LoadinButton';
 import { styles } from './styles';
 
 const ForgotPasswordScreen: React.FC = ({ navigation }) => {
-  const language = useRecoilState(LanguageData);
-  const passwordRef = useRef<TextInput>(null);
+  const language = useRecoilValue(LanguageData);
+  const passwordRef = useRef(null);
   const [email, setEmail] = useState('');
   const [emailError, setEmailError] = useState<string | undefined>(undefined);
 
-  const [forgotPassword, { loading }] = useMutation<LoginResponse>(FORGOT_PASWORD);
+  const [forgotPassword, { loading }] =
+    useMutation<LoginResponse>(FORGOT_PASWORD);
   const notFilled = email.length === 0;
   const handleNext = useCallback(() => {
     if (!isEmailValid(email)) {
-      setEmailError(`${LanguageTranslation('email_incorrect_format', language[0])}`);
+      setEmailError(
+        `${LanguageTranslation('email_incorrect_format', language)}`
+      );
       return;
     }
     (async () => {
@@ -48,7 +50,11 @@ const ForgotPasswordScreen: React.FC = ({ navigation }) => {
   return (
     <Screen style={styles.SignIncontainer}>
       <SafeAreaView style={styles.SignIncontainer}>
-        <Header titleStyle={{ color: Colors.black }} showBackButton title="DASHBOARD.EARTH" />
+        <Header
+          titleStyle={{ color: Colors.black }}
+          showBackButton
+          title='DASHBOARD.EARTH'
+        />
         <KeyboardAvoidingView
           style={styles.screen}
           behavior={Platform.OS === 'ios' ? 'padding' : undefined}
@@ -56,33 +62,33 @@ const ForgotPasswordScreen: React.FC = ({ navigation }) => {
           <ScrollView
             style={styles.scrollView}
             contentContainerStyle={styles.forgotScrollViewContainer}
-            keyboardShouldPersistTaps="handled"
+            keyboardShouldPersistTaps='handled'
+            bounces={false}
           >
             <RegularText style={styles.forgotTitle}>
-              Please enter your email address and we will send you an email to reset your password
+              Please enter your email address and we will send you an email to
+              reset your password
             </RegularText>
-            <View>
-              <Input
-                error={emailError}
-                style={styles.forgotInput}
-                label={LanguageTranslation('EMAIL_ADDRESS', language[0])}
-                value={email}
-                inputStyle={{ color: Colors.black }}
-                onChangeText={setEmail}
-                autoFocus
-                returnKeyType="next"
-                onSubmitEditing={() => passwordRef.current?.focus()}
-                textContentType="emailAddress"
-                keyboardType="email-address"
-                autoCapitalize="none"
-              />
-            </View>
+            <Input
+              error={emailError}
+              style={styles.forgotInput}
+              label={LanguageTranslation('EMAIL_ADDRESS', language)}
+              value={email}
+              inputStyle={{ color: Colors.black }}
+              onChangeText={setEmail}
+              autoFocus
+              returnKeyType='next'
+              onSubmitEditing={() => passwordRef.current?.focus()}
+              textContentType='emailAddress'
+              keyboardType='email-address'
+              autoCapitalize='none'
+            />
             {loading ? (
               <LoadingButton />
             ) : (
               <Button
                 style={styles.forgotButton}
-                label={LanguageTranslation('SEND_EMAIL', language[0])}
+                label={LanguageTranslation('SEND_EMAIL', language)}
                 onPress={handleNext}
                 disabled={notFilled}
               />
@@ -94,5 +100,4 @@ const ForgotPasswordScreen: React.FC = ({ navigation }) => {
     </Screen>
   );
 };
-
 export default ForgotPasswordScreen;
