@@ -253,7 +253,6 @@ const UserAccountDetails: React.FC<Props> = ({ navigation, route }) => {
                         },
                       }}
                       disableScroll={false}
-                      e
                       listViewDisplayed={true}
                       enablePoweredByContainer={false}
                       fetchDetails={true}
@@ -276,10 +275,7 @@ const UserAccountDetails: React.FC<Props> = ({ navigation, route }) => {
                       }}
                       textInputProps={{
                         autoFocus: true,
-                        clearButtonMode: false,
-                        onChangeText: (text) => {
-                          setCoordinates(null);
-                        },
+                        clearButtonMode: false
                       }}
                       onFail={(error) => console.log('error : ', error)}
                       query={{

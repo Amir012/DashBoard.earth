@@ -16,8 +16,9 @@ export default () => (
     expo: {
       name: "Dashboard.Earth",
       slug: "Dashboard-Earth",
-      owner: "dashboard",
       // owner:"usmanzulfi1997",
+      // owner: 'saim30',
+      owner: "dashboard",
       version: "4.0.3",
       sdkVersion: "45.0.0",
       orientation: "portrait",
@@ -49,15 +50,17 @@ export default () => (
         zipCodeApiKey: "HLtYzSLRcvz7Q3XoZpPwFQvUxzysFiGXJ7Bo3Gmr4jRybNomzZ8UohC81ngIG84Z",
         branchApiKey: "key_live_ad7AnrH3Y90rNGVaviWH2nnbyqgLNvZH",
         eas: {
-          "projectId": "995048cc-ae4b-48ea-b632-13f56cd92cac"
           // projectId: "c20456ba-e0bf-4d1e-b0b3-c4b07600fa8c"
+          // projectId: '2a9746e9-10a8-4076-9a86-71542b091608',
+          "projectId": "995048cc-ae4b-48ea-b632-13f56cd92cac"
         }
       },
       updates: {
         enabled: true,
         fallbackToCacheTimeout: 0,
-        "url": "https://u.expo.dev/995048cc-ae4b-48ea-b632-13f56cd92cac"
         // url: "https://u.expo.dev/c20456ba-e0bf-4d1e-b0b3-c4b07600fa8c"
+        // url: 'https://u.expo.dev/2a9746e9-10a8-4076-9a86-71542b091608',
+        "url": "https://u.expo.dev/995048cc-ae4b-48ea-b632-13f56cd92cac"
       },
       assetBundlePatterns: ["**/*"],
       ios: {
