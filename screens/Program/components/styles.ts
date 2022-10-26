@@ -6,7 +6,6 @@ export const styles = StyleSheet.create({
   // Program Action Card Style
   actionCardContainer: {
     backgroundColor: Colors.boldBlue,
-    marginBottom: 22,
     borderRadius: 16,
   },
   actionCardSubContainer: {
