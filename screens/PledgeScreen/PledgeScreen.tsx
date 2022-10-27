@@ -21,7 +21,7 @@ import { LanguageData } from 'services/state';
 import { useRecoilValue } from 'recoil';
 
 const PledgeScreen = ({ route, navigation }) => {
-  const { stepData, data, userActionId, url } = route?.params;
+  const { stepData, data, userActionId,imageURlIS, url } = route?.params;
   const [completeUserAction] = useMutation(COMPLETE_USER_ACTION);
   const [checked, setChecked] = React.useState(false);
   const [loading, setLoading] = useState(false);
@@ -42,9 +42,10 @@ const PledgeScreen = ({ route, navigation }) => {
         GET_PROGRAM_OBJECT_CARE_ACTIONS,
       ],
     });
-    navigation.navigate('PledgeSuccessScreen', {
+    navigation.navigate('PledgeShareScreen', {
       stepData,
       data,
+      imageURlIS,
       userActionId,
       url,
     });
@@ -55,9 +56,8 @@ const PledgeScreen = ({ route, navigation }) => {
   };
   const handlePledgeScreen = () => {
     Share.share({
-      subject: title,
-      message: url,
-      url: stepData?.badgeImage?.url,
+      message: `${title}${url}`,
+      url: url,
     });
   };
   return (
