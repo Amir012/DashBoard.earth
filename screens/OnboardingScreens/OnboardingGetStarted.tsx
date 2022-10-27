@@ -3,7 +3,6 @@ import {
   Text,
   View,
   Image,
-  SafeAreaView,
   TouchableOpacity,
 } from 'react-native';
 import Header from 'components/Header';
@@ -36,7 +35,7 @@ import {
   USER_LOCATION_TYPE,
 } from 'modules/Actions';
 
-interface Props {}
+interface Props { }
 
 const OnboardingWelcome: React.FC<Props> = ({ navigation }) => {
   const [languageSelection, setLanguageSelection] = useState(false);

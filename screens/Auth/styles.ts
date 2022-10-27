@@ -56,7 +56,7 @@ export const styles = StyleSheet.create({
 
   // SignUp screen
   LaSignupMain: {
-    flexGrow: 1,
+    height: '100%',
     backgroundColor: Colors.warmNeutralGround,
   },
   LaSignupBackButton: {

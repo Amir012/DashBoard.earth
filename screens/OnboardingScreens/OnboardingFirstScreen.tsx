@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { ScrollView, View, ImageBackground, Dimensions } from 'react-native';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RootStackParamList } from 'navigation/types';
@@ -10,17 +10,14 @@ import { analytics } from 'services/analytics';
 import { useSegment } from 'hooks/useSegment';
 import { sharedStyles } from './shared';
 import SelectLanguageModal from 'components/SelectLanguageModal';
-import Typography from 'constants/Typography';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { useRecoilValue } from 'recoil';
 import { LanguageData } from 'services/state';
 import { styles } from './styles';
-import { SafeAreaView } from 'react-native-safe-area-context';
 
 interface Props {
   navigation: StackNavigationProp<RootStackParamList, 'Onboarding1'>;
 }
-
 const OnboardingFirstScreen: React.FC<Props> = ({ navigation }) => {
   const { Segment } = useSegment();
   const [languageSelection, setLanguageSelection] = useState(false);
@@ -70,7 +67,6 @@ const OnboardingFirstScreen: React.FC<Props> = ({ navigation }) => {
           <SelectLanguageModal
             Visibility={languageSelection}
             Navigation={navigation}
-            onSubmit={() => {}}
             onPressBack={() => {
               setLanguageSelection(false);
             }}
@@ -94,13 +90,13 @@ const OnboardingFirstScreen: React.FC<Props> = ({ navigation }) => {
               type='primary'
               label={LanguageTranslation('SIGN_UP', language)}
               style={sharedStyles.btn}
-              labelStyle={[sharedStyles.btnLabel, Typography.ButtonCopy]}
+              labelStyle={sharedStyles.btnLabel}
               onPress={handleGetStarted}
             />
             <Button
               label={LanguageTranslation('SIGN_IN', language)}
               style={sharedStyles.onboardingFirstSignInBtn}
-              labelStyle={[sharedStyles.btnLabel, Typography.ButtonCopy]}
+              labelStyle={sharedStyles.btnLabel}
               onPress={handleSignIn}
             />
           </View>

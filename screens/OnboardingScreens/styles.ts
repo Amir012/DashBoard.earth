@@ -47,10 +47,7 @@ export const styles = StyleSheet.create({
   },
 
   // LA RESIDENT FIRST SCREEN
-  LaFirstScreenMain: {
-    flex: 1,
-    backgroundColor: Colors.waterGreen,
-  },
+
   LaFirstScreenScroll: {
     flexGrow: 1,
     backgroundColor: Colors.waterGreen,
@@ -249,7 +246,7 @@ export const styles = StyleSheet.create({
   LaCityBackImg: {
     height: '100%',
     width: '100%',
-    position:'absolute'
+    position: 'absolute'
   },
   LaCityScroll: {
     flexGrow: 1,
@@ -277,7 +274,7 @@ export const styles = StyleSheet.create({
     marginHorizontal: 23,
   },
   LaCityBtn: {
-    marginVertical:26,
+    marginVertical: 26,
     width: '88%',
     alignSelf: 'center',
     backgroundColor: Colors.lightGreen,
@@ -286,3 +283,30 @@ export const styles = StyleSheet.create({
     color: Colors.primaryGround900,
   },
 });
+
+
+export const locationStyle = ({
+  description: {
+    fontSize: 15,
+    fontFamily: 'Lato_400Regular',
+    lineHeight: 17,
+    color: Colors.primaryGround900,
+  },
+  separator: {
+    backgroundColor: Colors.iconGray,
+  },
+  container: {
+    marginTop: 40,
+    width: '88%',
+    borderRadius: 2,
+    alignSelf: 'center',
+  },
+  textInput: {
+    height: 56,
+    borderWidth: 1,
+    justifyContent: 'center',
+    paddingLeft: 16,
+    backgroundColor: Colors.warmNeutralGround,
+    borderColor: Colors.iconGray,
+  },
+})

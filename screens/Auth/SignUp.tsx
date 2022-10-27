@@ -318,7 +318,6 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             colorProp={Colors.primaryGround900}
             value={firstName}
             inputStyle={styles.LaSignupInputOne}
-            style={styles.input}
             onChangeText={HandlerFirstName}
             returnKeyType='next'
             onSubmitEditing={() => lastNameRef.current?.focus()}
@@ -331,7 +330,6 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             colorProp={Colors.primaryGround900}
             ref={lastNameRef}
             inputStyle={styles.LaSignupInputOne}
-            style={styles.input}
             value={lastName}
             onChangeText={setLastName}
             returnKeyType='next'
@@ -372,7 +370,6 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
                 onPress={() => setCPVisible(!CPVisible)}
               />
             }
-            style={styles.input}
             error={passwordConfirmError}
             label={LanguageTranslation('RETYPE_PASSWORD', language)}
             value={passwordConfirm}
@@ -383,37 +380,35 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             textContentType='password'
           />
           <View style={{ marginTop: 40, width: '100%' }}>
-            <Image
-              style={{ width: '100%', height: 250 }}
-              resizeMode={'cover'}
-              source={require('../../assets/images/signUpBG.png')}
-            />
-            <View style={{ position: 'absolute', alignSelf: 'center' }}>
-              <RegularText style={styles.LaSignupTermText}>
-                {`${LanguageTranslation('email_password_terms', language)} `}
-              </RegularText>
-              <RegularText
-                onPress={handleTermsPress}
-                style={styles.LaSignupLinkText}
-              >
-                {LanguageTranslation('T&C', language)}
-              </RegularText>
-            </View>
+            <RegularText style={styles.LaSignupTermText}>
+              {`${LanguageTranslation('email_password_terms', language)} `}
+            </RegularText>
+            <RegularText
+              onPress={handleTermsPress}
+              style={styles.LaSignupLinkText}
+            >
+              {LanguageTranslation('T&C', language)}
+            </RegularText>
           </View>
-          {loading ? (
-            <LoadingButton containerStyle={styles.LaSignupButton} />
-          ) : (
-            <Button
-              style={styles.LaSignupButton}
-              labelStyle={styles.LaSignupButtonText}
-              type='primary'
-              label={LanguageTranslation('SIGN_UP', language)}
-              onPress={handleNext}
-              disabled={notFilled}
-            />
-          )}
         </ScrollView>
       </KeyboardAvoidingView>
+      <Image
+        style={{ width: '100%', height: 270, position: 'absolute', bottom: 0 }}
+        resizeMode={'cover'}
+        source={require('../../assets/images/signUpBG.png')}
+      />
+      {loading ? (
+        <LoadingButton containerStyle={styles.LaSignupButton} />
+      ) : (
+        <Button
+          style={styles.LaSignupButton}
+          labelStyle={styles.LaSignupButtonText}
+          type='primary'
+          label={LanguageTranslation('SIGN_UP', language)}
+          onPress={handleNext}
+          disabled={notFilled}
+        />
+      )}
     </View>
   );
 };
