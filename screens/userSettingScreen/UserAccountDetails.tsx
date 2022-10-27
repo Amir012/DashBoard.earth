@@ -176,6 +176,9 @@ const UserAccountDetails: React.FC<Props> = ({ navigation, route }) => {
                   value={email}
                   onChangeText={setEmail}
                   keyboardType='email-address'
+                  colorProp={"#D3D3D3"}
+                  outlineColor={"#D3D3D3"}
+                  textColorProp={Colors.suvaGray}
                 />
                 <View style={styles.InputRowView}>
                   <TextInput
