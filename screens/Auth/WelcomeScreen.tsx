@@ -1,7 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import {
-  SafeAreaView,
-  ScrollView,
   KeyboardAvoidingView,
   View,
   Image,
@@ -11,39 +9,35 @@ import {
   BackHandler,
   Platform,
 } from 'react-native';
-import { FontAwesome } from '@expo/vector-icons';
-import Colors from 'constants/Colors';
-import Button from 'components/Button';
-import { TextInput } from 'react-native-paper';
 import {
   BranchParamsList,
   hasBranchDeepLink,
   LanguageData,
-  LocationTypeData,
 } from 'services/state';
-import { useRecoilState, useRecoilValue } from 'recoil';
-import { LanguageTranslation } from 'utils/LanguageData';
-import { useFocusEffect } from '@react-navigation/native';
-import { useLazyQuery, useMutation, useQuery } from '@apollo/client';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import LoadingButton from 'components/LoadinButton';
-import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplete';
-import { analytics } from 'services/analytics';
-import { useSegment } from 'hooks/useSegment';
 import {
   CREATE_USER_LOCATION,
   UPDATE_USER_SETTINGS,
   USER_LOCATION_TYPE,
 } from 'modules/Actions';
-import { LogBox } from 'react-native';
+import { FontAwesome } from '@expo/vector-icons';
+import Colors from 'constants/Colors';
+import Button from 'components/Button';
+import { TextInput } from 'react-native-paper';
+import { useRecoilValue } from 'recoil';
+import { LanguageTranslation } from 'utils/LanguageData';
+import { useFocusEffect } from '@react-navigation/native';
+import { useLazyQuery, useMutation, useQuery } from '@apollo/client';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import LoadingButton from 'components/LoadinButton';
+import { analytics } from 'services/analytics';
+import { useSegment } from 'hooks/useSegment';
 import { styles } from './styles';
 import { CURRENT_USER_DATA, GET_ZIP_CODES } from 'modules/Auth';
 import { GET_SINGLE_TRACK_NAME } from 'modules/Program';
+import CustomLocationInput from './component/CustomLocationInput';
 
-interface Props {}
-
-const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
-  const language = useRecoilState(LanguageData);
+const WelcomeScreen = ({ navigation }) => {
+  const language = useRecoilValue(LanguageData);
   const [locationTypeId, setLocationTypeId] = useState(null);
   const [apt, setApt] = useState('');
   const { Segment } = useSegment();
@@ -53,9 +47,10 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const [createUserLocation] = useMutation(CREATE_USER_LOCATION);
   const ParamsList = useRecoilValue(BranchParamsList);
   const [Coordinates, setCoordinates] = useState(null);
-  const [description, setDescription] = useState('');
   const [cityName, setCityName] = useState('');
   const hasBranchDeepLinkValue = useRecoilValue(hasBranchDeepLink);
+  const [userID, setUserId] = React.useState(null);
+  const [Id, setId] = React.useState(null);
 
   const { data: locationTypeData, loading: locationTypeLoading } = useQuery(
     USER_LOCATION_TYPE,
@@ -64,12 +59,9 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   );
 
-  const { data: userData, loading: userDataLoading } = useQuery(
-    CURRENT_USER_DATA,
-    {
-      fetchPolicy: 'network-only',
-    }
-  );
+  const { data: userData } = useQuery(CURRENT_USER_DATA, {
+    fetchPolicy: 'network-only',
+  });
 
   const [getTrackName, { data: singleTrackdata }] = useLazyQuery(
     GET_SINGLE_TRACK_NAME,
@@ -85,7 +77,7 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
   useEffect(() => {
     if (!locationTypeLoading && locationTypeData) {
       let typeId = locationTypeData?.userLocationTypes?.nodes?.find(
-        (locationType) => locationType?.name === 'home'
+        (locationType: any) => locationType?.name === 'home'
       );
       if (typeId) {
         setLocationTypeId(typeId);
@@ -93,19 +85,9 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   }, [locationTypeData, locationTypeLoading]);
 
-  useEffect(() => {
-    LogBox.ignoreLogs(['VirtualizedLists should never be nested']);
-  }, []);
-
-  const [userID, setUserId] = React.useState(null);
-  const [userAddress, setUserAddress] = React.useState(null);
-  const [Id, setId] = React.useState(null);
-
   React.useEffect(() => {
     (async () => {
       const user_id: any = await AsyncStorage.getItem('USER_ID');
-      const userAddress: any = await AsyncStorage.getItem('ADDRESS');
-      setUserAddress(userAddress);
       setUserId(user_id);
     })();
   });
@@ -202,7 +184,6 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
               trackName: singleTrackdata?.track?.name,
             }
           );
-          
           navigation.navigate('PathOnboarding', { key: 'fromOnboaring' });
         } else {
           navigation.navigate('PathOnboarding');
@@ -221,6 +202,20 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
     navigation.navigate('OnboardingCityScreen', { key: 'NonLA' });
   };
 
+  const setUserLocation = (data: any, details: any) => {
+    setCityName(data?.structured_formatting?.secondary_text);
+    const zipResult = details?.address_components.find(
+      (addressComponent: any) => addressComponent.types.includes('postal_code')
+    )?.short_name;
+    const Coords = details?.geometry?.location;
+    setCoordinates(Coords);
+    if (zipResult) {
+      setZip(zipResult);
+    } else {
+      setZip('');
+    }
+  };
+
   return (
     <View style={styles.LaAddressMain}>
       <KeyboardAvoidingView
@@ -231,17 +226,17 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
           <FontAwesome size={32} color={Colors.primaryGround900} />
         </TouchableOpacity>
         <Text style={styles.LaAddressTitle}>
-          {LanguageTranslation('ENTER_ADDRESS', language[0])}
+          {LanguageTranslation('ENTER_ADDRESS', language)}
         </Text>
         <Text style={styles.LaAddressDes}>
-          {LanguageTranslation('ENTER_ADDRESS_SUB_TITLE', language[0])}
+          {LanguageTranslation('ENTER_ADDRESS_SUB_TITLE', language)}
         </Text>
         <View style={styles.LaAddressScroll}>
           <View style={styles.LaAddressRowView}>
             <TextInput
               mode='outlined'
               autoCapitalize='none'
-              label={LanguageTranslation('APT', language[0])}
+              label={LanguageTranslation('APT', language)}
               value={apt}
               outlineColor={Colors.iconGray}
               activeOutlineColor={Colors.boldBlue}
@@ -263,7 +258,7 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
             <TextInput
               mode='outlined'
               autoCapitalize='none'
-              label={LanguageTranslation('ZIP', language[0])}
+              label={LanguageTranslation('ZIP', language)}
               value={zipCode}
               outlineColor={Colors.iconGray}
               activeOutlineColor={Colors.boldBlue}
@@ -285,75 +280,14 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
           </View>
           <TouchableOpacity onPress={handleNonResident}>
             <Text style={styles.LaAddressSubTitle}>
-              {LanguageTranslation('NOT_AN_LA_RESIDENT', language[0])}
+              {LanguageTranslation('NOT_AN_LA_RESIDENT', language)}
             </Text>
           </TouchableOpacity>
-          <GooglePlacesAutocomplete
-            styles={{
-              description: {
-                fontSize: 15,
-                fontFamily: 'Lato_400Regular',
-                lineHeight: 17,
-                color: Colors.primaryGround900,
-              },
-              separator: {
-                backgroundColor: Colors.iconGray,
-              },
-              container: {
-                marginTop: 30,
-                width: '88%',
-                position: 'absolute',
-                alignSelf: 'center',
-                borderRadius: 2,
-              },
-              textInput: {
-                height: 56,
-                borderWidth: 1,
-                justifyContent: 'center',
-                paddingLeft: 16,
-                backgroundColor: Colors.warmNeutralGround,
-                borderColor: Colors.iconGray,
-              },
-            }}
-            
-            disableScroll={false}
-            listViewDisplayed={true}
-            enablePoweredByContainer={false}
-            fetchDetails={true}
-            placeholder={LanguageTranslation('STREET_ADDRESS', language[0])}
-            onPress={(data, details) => {
-              setDescription(data?.description);
-              setCityName(data?.structured_formatting?.secondary_text);
-              const zipResult = details?.address_components.find(
-                (addressComponent) =>
-                  addressComponent.types.includes('postal_code')
-              )?.short_name;
-              const Coords = details?.geometry?.location;
-              setCoordinates(Coords);
-              if (zipResult) {
-                setZip(zipResult);
-              } else {
-                setZip('');
-              }
-            }}
-            textInputProps={{
-              clearButtonMode: false,
-              autoFocus: true,
-              onChangeText: (text) => {
-                setCoordinates(null);
-              },
-            }}
-            onFail={(error) => console.log('error : ', error)}
-            query={{
-              key: 'AIzaSyDSqH7i8R4t4ZRMK21XvyAS5e7TShO7Axc',
-              language: 'en',
-              types:
-                'address' ||
-                'geocode' ||
-                'establishment' ||
-                '(cities)' ||
-                '(regions)',
-            }}
+          <CustomLocationInput
+            placeholder={LanguageTranslation('STREET_ADDRESS', language)}
+            onPress={(data: any, details: any) =>
+              setUserLocation(data, details)
+            }
           />
         </View>
         <Image
@@ -366,7 +300,7 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
           <Button
             style={styles.LaAddressBtn}
             type='primary'
-            label={LanguageTranslation('NEXT', language[0])}
+            label={LanguageTranslation('NEXT', language)}
             onPress={() => updateUserSetting()}
           />
         )}
