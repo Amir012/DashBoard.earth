@@ -204,7 +204,7 @@ export const styles = StyleSheet.create({
     backgroundColor: Colors.activeButtonColor,
     marginVertical: 16,
     height: 29,
-    width: 169,
+    width: "60%",
     alignSelf: 'center',
   },
   morePathNewView: {
