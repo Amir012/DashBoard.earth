@@ -1,13 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import {
-  SafeAreaView,
-  ScrollView,
-  KeyboardAvoidingView,
-  View,
-  Text,
-  Alert,
-  TouchableOpacity,
-} from 'react-native';
+import { SafeAreaView, ScrollView, KeyboardAvoidingView } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useApolloClient, useLazyQuery, useMutation } from '@apollo/client';
 import Header from 'components/Header';
@@ -28,11 +20,12 @@ import { useRecoilValue, useSetRecoilState } from 'recoil';
 import LoadingButton from 'components/LoadinButton';
 import { styles } from './styles';
 import { GET_USER_LOCATION } from 'modules/Program';
+import CustomForgotButton from './component/CustomForgotButton';
 
 const SignInScreen: React.FC = ({ navigation }) => {
   const [PVisible, setPVisible] = useState(true);
   const language = useRecoilValue(LanguageData);
-  const passwordRef = useRef<TextInput>(null);
+  const passwordRef = useRef(null);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const setUserId = useSetRecoilState(LoggedInUserId);
@@ -41,11 +34,14 @@ const SignInScreen: React.FC = ({ navigation }) => {
   const { Segment } = useSegment();
   const notFilled = password.length === 0 || email.length === 0;
   const client = useApolloClient();
-  const [login, { data: loginResponse, loading }] = useMutation<LoginResponse>(LOGIN);
+  const [login, { data: loginResponse, loading }] =
+    useMutation<LoginResponse>(LOGIN);
 
   const handleNext = useCallback(async () => {
     if (!isEmailValid(email)) {
-      setEmailError(`${LanguageTranslation('email_incorrect_format', language)}`);
+      setEmailError(
+        `${LanguageTranslation('email_incorrect_format', language)}`
+      );
       return;
     }
     login({ variables: { email, password } });
@@ -53,7 +49,6 @@ const SignInScreen: React.FC = ({ navigation }) => {
     Segment.trackWithProperties('login', { 'logged in': true });
     const androidWriteKey = 'EakT1zQn6Oz2PfaWa04q6ag2qhIy0sAx';
     const iosWriteKey = 'xPnNRGz1HPwQGfGM3RP9Rpe7RO4GEnQU';
-
     Segment.initialize({
       androidWriteKey,
       iosWriteKey,
@@ -91,14 +86,13 @@ const SignInScreen: React.FC = ({ navigation }) => {
     (async () => {
       if (loginResponse) {
         if (!loginResponse?.login?.apiToken) {
-          Alert.alert('Error', 'Invalid email or password');
+          alert('Error' + ' Invalid email or password');
           return;
         }
         const { userId, accessToken } = loginResponse?.login?.apiToken;
         await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
         await AsyncStorage.setItem('USER_ID', userId);
         await AsyncStorage.setItem('ADDRESS', 'true');
-
         client.writeQuery({
           query: USER_ID,
           data: { getCurrentUserId: userId },
@@ -128,68 +122,56 @@ const SignInScreen: React.FC = ({ navigation }) => {
           <ScrollView
             style={styles.scrollView}
             contentContainerStyle={styles.scrollViewContainer}
-            keyboardShouldPersistTaps="handled"
+            keyboardShouldPersistTaps='handled'
+            bounces={false}
           >
-            <View>
-              <Input
-                right={<TextInput.Icon name={'email'} color={Colors.iconGray} />}
-                label={LanguageTranslation('EMAIL', language)}
-                error={emailError}
-                style={styles.input}
-                value={email}
-                onChangeText={setEmail}
-                autoFocus
-                returnKeyType="next"
-                onSubmitEditing={() => passwordRef.current?.focus()}
-                textContentType="emailAddress"
-                keyboardType="email-address"
-                autoCapitalize="none"
-              />
-              <Input
-                label={LanguageTranslation('PASSWORD', language)}
-                right={
-                  <TextInput.Icon
-                    name={PVisible ? 'eye' : 'eye-off'}
-                    onPress={() => setPVisible(!PVisible)}
-                    color={Colors.iconGray}
-                  />
-                }
-                ref={passwordRef}
-                style={styles.input}
-                inputStyle={styles.inputText}
-                value={password}
-                onChangeText={setPassword}
-                returnKeyType="next"
-                onSubmitEditing={notFilled ? undefined : handleNext}
-                secureTextEntry={PVisible}
-                textContentType="password"
-              />
-              {loading === true ? (
-                <LoadingButton containerStyle={{ margin: 10, marginTop: 26 }} />
-              ) : (
-                <Button
-                  style={styles.button}
-                  type="primary"
-                  labelStyle={[styles.buttonText, Typography.ButtonCopy]}
-                  label={LanguageTranslation('SIGN_IN', language)}
-                  onPress={handleNext}
-                  disabled={notFilled}
+            <Input
+              right={<TextInput.Icon name={'email'} color={Colors.iconGray} />}
+              label={LanguageTranslation('EMAIL', language)}
+              error={emailError}
+              value={email}
+              onChangeText={setEmail}
+              autoFocus
+              returnKeyType='next'
+              onSubmitEditing={() => passwordRef.current?.focus()}
+              textContentType='emailAddress'
+              keyboardType='email-address'
+              autoCapitalize='none'
+            />
+            <Input
+              label={LanguageTranslation('PASSWORD', language)}
+              right={
+                <TextInput.Icon
+                  name={PVisible ? 'eye' : 'eye-off'}
+                  onPress={() => setPVisible(!PVisible)}
+                  color={Colors.iconGray}
                 />
-              )}
-              <TouchableOpacity
-                onPress={() => navigation.navigate('ForgotPassword')}
-                style={styles.ForgotLink}
-              >
-                <Text style={[styles.underline, Typography.hyperLink]}>
-                  {LanguageTranslation('Forgot_password', language)}
-                </Text>
-              </TouchableOpacity>
-            </View>
+              }
+              ref={passwordRef}
+              value={password}
+              onChangeText={setPassword}
+              returnKeyType='next'
+              onSubmitEditing={notFilled ? undefined : handleNext}
+              secureTextEntry={PVisible}
+              textContentType='password'
+            />
+            {loading ? (
+              <LoadingButton containerStyle={styles.button} />
+            ) : (
+              <Button
+                style={styles.button}
+                type='primary'
+                labelStyle={styles.buttonText}
+                label={LanguageTranslation('SIGN_IN', language)}
+                onPress={handleNext}
+                disabled={notFilled}
+              />
+            )}
+            <CustomForgotButton navigation={navigation} />
           </ScrollView>
         </KeyboardAvoidingView>
       </SafeAreaView>
     </Screen>
   );
 };
-
 export default SignInScreen;

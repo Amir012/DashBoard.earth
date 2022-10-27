@@ -45,6 +45,7 @@ export default function App() {
     'Unknown',
     'componentWillReceiveProps',
     'VirtualizedLists',
+    'VirtualizedLists should never be nested',
   ]);
   const firebaseConfig = {
     apiKey:
