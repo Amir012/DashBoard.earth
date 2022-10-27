@@ -15,7 +15,6 @@ import { useSegment } from 'hooks/useSegment';
 import { isEmailValid } from './helpers';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { LanguageData, LoggedInUserId, UserSavedLocationWithBound } from 'services/state';
-import Typography from 'constants/Typography';
 import { useRecoilValue, useSetRecoilState } from 'recoil';
 import LoadingButton from 'components/LoadinButton';
 import { styles } from './styles';
@@ -61,19 +60,19 @@ const SignInScreen: React.FC = ({ navigation }) => {
   }, [email]);
 
   const [getUserLocation, { data: locationData, loading: locationLoading }] =
-  useLazyQuery(GET_USER_LOCATION, {
-    fetchPolicy: 'no-cache',
-  });
+    useLazyQuery(GET_USER_LOCATION, {
+      fetchPolicy: 'no-cache',
+    });
 
-  useEffect(()=>{
+  useEffect(() => {
     (async () => {
       let userID = await AsyncStorage.getItem('USER_ID');
-      if(userID){
+      if (userID) {
         setUserId(userID);
-        await getUserLocation({ variables: { userId:userID }});
+        await getUserLocation({ variables: { userId: userID } });
       }
     })();
-  },[loginResponse])
+  }, [loginResponse])
 
   useEffect(() => {
     if (locationData && !locationLoading) {
@@ -104,10 +103,10 @@ const SignInScreen: React.FC = ({ navigation }) => {
           },
         });
         setUserId(userId);
-        await getUserLocation({ variables: { userId }});
+        await getUserLocation({ variables: { userId } });
       }
     })();
-  },[loginResponse]);
+  }, [loginResponse]);
 
   return (
     <Screen style={styles.SignIncontainer}>

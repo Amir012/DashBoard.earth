@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, TouchableOpacity, Text } from 'react-native';
+import { TouchableOpacity, Text } from 'react-native';
 import { useRecoilValue } from 'recoil';
 import { LanguageData } from 'services/state';
 import { LanguageTranslation } from 'utils/LanguageData';

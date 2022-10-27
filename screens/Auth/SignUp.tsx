@@ -6,6 +6,7 @@ import {
   Text,
   TouchableOpacity,
   Image,
+  SafeAreaView,
   Platform,
 } from 'react-native';
 import { FontAwesome } from '@expo/vector-icons';
@@ -274,7 +275,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   return (
-    <View style={{ flex: 1, backgroundColor: Colors.warmNeutralGround }}>
+    <View style={{ flex: 1, backgroundColor: Colors.AccentPeach }}>
       <KeyboardAvoidingView
         style={{ flex: 1 }}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
@@ -285,7 +286,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
           showsVerticalScrollIndicator={false}
         >
           <TouchableOpacity
-            style={styles.LaSignupBackButton}
+            style={[styles.LaSignupBackButton, { paddingTop: Platform.OS === "ios" ? 52 : 52 }]}
             onPress={handleGoBack}
           >
             <FontAwesome
@@ -318,7 +319,6 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             colorProp={Colors.primaryGround900}
             value={firstName}
             inputStyle={styles.LaSignupInputOne}
-            style={styles.input}
             onChangeText={HandlerFirstName}
             returnKeyType='next'
             onSubmitEditing={() => lastNameRef.current?.focus()}
@@ -331,7 +331,6 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             colorProp={Colors.primaryGround900}
             ref={lastNameRef}
             inputStyle={styles.LaSignupInputOne}
-            style={styles.input}
             value={lastName}
             onChangeText={setLastName}
             returnKeyType='next'
@@ -372,7 +371,6 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
                 onPress={() => setCPVisible(!CPVisible)}
               />
             }
-            style={styles.input}
             error={passwordConfirmError}
             label={LanguageTranslation('RETYPE_PASSWORD', language)}
             value={passwordConfirm}
@@ -383,22 +381,20 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             textContentType='password'
           />
           <View style={{ marginTop: 40, width: '100%' }}>
+            <RegularText style={styles.LaSignupTermText}>
+              {`${LanguageTranslation('email_password_terms', language)} `}
+            </RegularText>
+            <RegularText
+              onPress={handleTermsPress}
+              style={styles.LaSignupLinkText}
+            >
+              {LanguageTranslation('T&C', language)}
+            </RegularText>
             <Image
-              style={{ width: '100%', height: 250 }}
+              style={{ width: '100%', height: 300, }}
               resizeMode={'cover'}
               source={require('../../assets/images/signUpBG.png')}
             />
-            <View style={{ position: 'absolute', alignSelf: 'center' }}>
-              <RegularText style={styles.LaSignupTermText}>
-                {`${LanguageTranslation('email_password_terms', language)} `}
-              </RegularText>
-              <RegularText
-                onPress={handleTermsPress}
-                style={styles.LaSignupLinkText}
-              >
-                {LanguageTranslation('T&C', language)}
-              </RegularText>
-            </View>
           </View>
           {loading ? (
             <LoadingButton containerStyle={styles.LaSignupButton} />

@@ -9,18 +9,15 @@ import Button from 'components/Button';
 import Colors from 'constants/Colors';
 import Screen from 'components/Screen';
 import BackWhite from 'assets/svg/BackWhite.svg';
-import Typography from 'constants/Typography';
-import { useRecoilState } from 'recoil';
+import { useRecoilValue } from 'recoil';
 import { LanguageData } from 'services/state';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { analytics } from 'services/analytics';
 import { useSegment } from 'hooks/useSegment';
 import { sharedStyles } from './shared';
 
-interface Props {}
-
 const OnboardingLetsGo: React.FC<Props> = ({ navigation, route }) => {
-  const language = useRecoilState(LanguageData);
+  const language = useRecoilValue(LanguageData);
   const { Segment } = useSegment();
   const handlePress = () => {
     analytics.track('onboarding - screen 6 onboarding complete');
@@ -41,8 +38,8 @@ const OnboardingLetsGo: React.FC<Props> = ({ navigation, route }) => {
         >
           <BackWhite width={18} color={Colors.touchResponsiveItems} />
         </TouchableOpacity>
-        <Text style={[sharedStyles.letsGoDesText, Typography.OnboardingType]}>
-          {LanguageTranslation('ONBOARDING_SCREEN_SEVEN_1', language[0])}
+        <Text style={sharedStyles.letsGoDesText}>
+          {LanguageTranslation('ONBOARDING_SCREEN_SEVEN_1', language)}
         </Text>
         <ImageBackground
           style={sharedStyles.letsGoBackImg}
@@ -54,7 +51,7 @@ const OnboardingLetsGo: React.FC<Props> = ({ navigation, route }) => {
             type='primary'
             label={LanguageTranslation(
               'ONBOARDING_SCREEN_SEVEN_2',
-              language[0]
+              language
             )}
             onPress={() => handlePress()}
           />
@@ -63,5 +60,4 @@ const OnboardingLetsGo: React.FC<Props> = ({ navigation, route }) => {
     </Screen>
   );
 };
-
 export default OnboardingLetsGo;

@@ -13,10 +13,9 @@ import {
   BranchParamsList,
   hasBranchDeepLink,
   LanguageData,
-  LocationTypeData,
   UserSavedLocationWithBound,
 } from 'services/state';
-import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
+import { useRecoilValue, useSetRecoilState } from 'recoil';
 import {
   CREATE_USER_LOCATION,
   UPDATE_USER_SETTINGS,
@@ -125,9 +124,9 @@ const WelcomeScreen = ({ navigation }) => {
   );
 
   const [getUserLocation, { data: locationData, loading: locationLoading }] =
-  useLazyQuery(GET_USER_LOCATION, {
-    fetchPolicy: 'no-cache',
-  });
+    useLazyQuery(GET_USER_LOCATION, {
+      fetchPolicy: 'no-cache',
+    });
 
   const updateUserSetting = async () => {
     if (Coordinates) {
@@ -155,8 +154,8 @@ const WelcomeScreen = ({ navigation }) => {
           userId: userID,
           id: Id,
         },
-      }).then((response)=>{
-        getUserLocation({ variables: { userId:userID } });
+      }).then((response) => {
+        getUserLocation({ variables: { userId: userID } });
       });
     } else {
       Alert.alert('Hold on!', 'You need to select your location first', [
