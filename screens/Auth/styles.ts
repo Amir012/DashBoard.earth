@@ -1,6 +1,6 @@
 import Colors from 'constants/Colors';
 import Typography from 'constants/Typography';
-import { StyleSheet } from 'react-native';
+import { Dimensions, StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
   SignIncontainer: {
@@ -56,11 +56,10 @@ export const styles = StyleSheet.create({
 
   // SignUp screen
   LaSignupMain: {
-    height: '100%',
+    height: Dimensions.get('screen').height,
     backgroundColor: Colors.warmNeutralGround,
   },
   LaSignupBackButton: {
-    marginTop: 52,
     marginHorizontal: 26,
     alignSelf: 'flex-start',
   },

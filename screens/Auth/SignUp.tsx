@@ -6,6 +6,7 @@ import {
   Text,
   TouchableOpacity,
   Image,
+  SafeAreaView,
   Platform,
 } from 'react-native';
 import { FontAwesome } from '@expo/vector-icons';
@@ -274,7 +275,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   return (
-    <View style={{ flex: 1, backgroundColor: Colors.warmNeutralGround }}>
+    <View style={{ flex: 1, backgroundColor: Colors.AccentPeach }}>
       <KeyboardAvoidingView
         style={{ flex: 1 }}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
@@ -285,7 +286,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
           showsVerticalScrollIndicator={false}
         >
           <TouchableOpacity
-            style={styles.LaSignupBackButton}
+            style={[styles.LaSignupBackButton, { paddingTop: Platform.OS === "ios" ? 52 : 52 }]}
             onPress={handleGoBack}
           >
             <FontAwesome
@@ -389,26 +390,26 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             >
               {LanguageTranslation('T&C', language)}
             </RegularText>
+            <Image
+              style={{ width: '100%', height: 300, }}
+              resizeMode={'cover'}
+              source={require('../../assets/images/signUpBG.png')}
+            />
           </View>
+          {loading ? (
+            <LoadingButton containerStyle={styles.LaSignupButton} />
+          ) : (
+            <Button
+              style={styles.LaSignupButton}
+              labelStyle={styles.LaSignupButtonText}
+              type='primary'
+              label={LanguageTranslation('SIGN_UP', language)}
+              onPress={handleNext}
+              disabled={notFilled}
+            />
+          )}
         </ScrollView>
       </KeyboardAvoidingView>
-      <Image
-        style={{ width: '100%', height: 270, position: 'absolute', bottom: 0 }}
-        resizeMode={'cover'}
-        source={require('../../assets/images/signUpBG.png')}
-      />
-      {loading ? (
-        <LoadingButton containerStyle={styles.LaSignupButton} />
-      ) : (
-        <Button
-          style={styles.LaSignupButton}
-          labelStyle={styles.LaSignupButtonText}
-          type='primary'
-          label={LanguageTranslation('SIGN_UP', language)}
-          onPress={handleNext}
-          disabled={notFilled}
-        />
-      )}
     </View>
   );
 };
