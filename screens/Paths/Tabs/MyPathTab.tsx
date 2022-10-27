@@ -23,7 +23,7 @@ import { LanguageTranslation } from 'utils/LanguageData';
 import ProgramActionCard from 'screens/Program/components/ProgramActionCard';
 
 const MyPathTab = ({ navigation, PathData, loading }) => {
-  const [data, setData] = useState();
+  const [data, setData] = useState(PathData);
   const { Segment } = useSegment();
   const language = useRecoilValue(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
@@ -49,7 +49,7 @@ const MyPathTab = ({ navigation, PathData, loading }) => {
     if (PathData) {
       setData(PathData);
     }
-  }, [PathData, loading]);
+  }, [PathData]);
 
   const handleFooter = () => {
     console.log('handle Footer');
@@ -61,22 +61,22 @@ const MyPathTab = ({ navigation, PathData, loading }) => {
     setData([...emptyArray]);
   };
 
-  const getProgress = (item) => {
+  const getProgress = (item:any) => {
     if (item?.trackActions?.totalCount > 0) {
       let progress;
       const trackActions = item?.trackActions?.totalCount;
       let emptyArray: any = [];
-      item?.userActions?.nodes?.map((value) => {
+      item?.userActions?.nodes?.map((value:any) => {
         if (item?.id === value?.trackId) {
           let exist = emptyArray?.find(
-            (dataIs) => dataIs?.action?.id === value?.action?.id
+            (dataIs:any) => dataIs?.action?.id === value?.action?.id
           );
           if (!exist) {
             emptyArray.push(value);
           }
         }
       });
-      const uniqueList = emptyArray?.filter((value) => value?.complete);
+      const uniqueList = emptyArray?.filter((value:any) => value?.complete);
       progress = uniqueList?.length / trackActions;
       return Math.round(progress * 10) / 10;
     } else {
@@ -84,7 +84,7 @@ const MyPathTab = ({ navigation, PathData, loading }) => {
     }
   };
 
-  const handleTakeAction = (item) => {
+  const handleTakeAction = (item:any) => {
     if (!item) {
       navigation.replace('ProgramSelection');
     } else {
@@ -107,28 +107,23 @@ const MyPathTab = ({ navigation, PathData, loading }) => {
       });
     }
   };
-  const getLocaleLeaderData = (item) => {
+  const getLocaleLeaderData = (item:any) => {
     let isLeader;
-    item?.groupsByTrackGroupTrackIdAndGroupId?.nodes?.map((value) => {
+    item?.groupsByTrackGroupTrackIdAndGroupId?.nodes?.map((value:any) => {
       isLeader = value?.groupMembershipsByEntityId?.nodes?.find(
-        (leader) => leader?.actor?.id === loggedInUserId
+        (leader:any) => leader?.actor?.id === loggedInUserId
       );
     });
     return isLeader;
   };
 
   const handleLeaderNavigation = (item:any) => {
-    let leaderData:any = null;
-    let groupName:any ='';
+    let leaderData;
     item?.groupsByTrackGroupTrackIdAndGroupId?.nodes?.map((value:any) => {
-      if(!leaderData){
-        groupName = value?.name;
-        leaderData = value?.groupMembershipsByEntityId?.nodes?.find(
-          (leader:any) => leader?.actor?.id === loggedInUserId
-        );
-      }
+      leaderData = value?.groupMembershipsByEntityId?.nodes[0];
     });
     let trackName = item?.localeStrings?.name;
+    let groupName = item?.groupsByTrackGroupTrackIdAndGroupId?.nodes[0]?.name;
     let params = item;
     navigation.navigate('ProgramsLeaderDashBoard', {
       params: params,
@@ -136,30 +131,6 @@ const MyPathTab = ({ navigation, PathData, loading }) => {
       trackName,
       groupName,
     });
-  };
-
-  const getLocalLeaderActions = (item) => {
-    let verfiy = [];
-    item?.groupsByTrackGroupTrackIdAndGroupId?.nodes[0]?.usersByGroupMemberEntityIdAndActorId?.nodes?.map(
-      (val) => {
-        val?.userActions?.nodes?.map((value) => {
-          value?.userActionItems?.nodes?.map((actionValue) => {
-            let isExist = verfiy?.find(
-              (existData) => existData?.userActionId === value?.id
-            );
-            if (!isExist && actionValue?.actionItem?.selfVerifiable === false) {
-              verfiy.push({
-                trackName: value?.track?.name,
-                userActionId: value?.id,
-                ...value,
-              });
-            }
-          });
-        });
-      }
-    );
-    let diffData = verfiy?.filter((val) => val?.track?.id === item?.id);
-    return diffData?.length;
   };
 
   return (
@@ -203,33 +174,6 @@ const MyPathTab = ({ navigation, PathData, loading }) => {
                     </Text>
                     <View style={{ marginHorizontal: 13 }}>
                       {getLocaleLeaderData(item) ? (
-                        <>
-                          {getLocalLeaderActions(item) > 0 ? (
-                            <View
-                              style={[
-                                styles.myPathSubContainer,
-                                {
-                                  backgroundColor: Colors.accentCoral,
-                                },
-                              ]}
-                            >
-                              <View style={styles.myPathRowView}>
-                                <Text
-                                  style={styles.myPathNextText}
-                                  numberOfLines={1}
-                                >
-                                  {`${getLocalLeaderActions(item)} ${review}`}
-                                </Text>
-                              </View>
-                              <Button
-                                onPress={() => handleLeaderNavigation(item)}
-                                style={styles.myPathButton}
-                                label={
-                                  reviewButton ? reviewButton : 'REVIEW ACTIONS'
-                                }
-                              />
-                            </View>
-                          ) : (
                             <View
                               style={[
                                 styles.myPathSubContainer,
@@ -256,8 +200,6 @@ const MyPathTab = ({ navigation, PathData, loading }) => {
                                 }
                               />
                             </View>
-                          )}
-                        </>
                       ) : null}
                     </View>
                   </TouchableOpacity>

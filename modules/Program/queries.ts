@@ -264,46 +264,6 @@ export const GET_PROGRAM_TRACKS = gql`
         ) {
           nodes {
             name
-            usersByGroupMemberEntityIdAndActorId {
-              totalCount
-              nodes {
-                userActions(
-                  orderBy: UPDATED_AT_ASC
-                  condition: { complete: true }
-                  filter: {
-                    verified: { notEqualTo: true }
-                    or: { rejected: { notEqualTo: true } }
-                  }
-                ) {
-                  nodes {
-                    track {
-                      localeStrings {
-                        name
-                      }
-                      id
-                    }
-                    id
-                    verified
-                    rejected
-                    action {
-                      id
-                      localeStrings {
-                        title
-                      }
-                    }
-                    userActionItems(condition: { complete: true }) {
-                      totalCount
-                      nodes {
-                        id
-                        actionItem {
-                          selfVerifiable
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
             groupMembershipsByEntityId(
               condition: { isOwner: true, actorId: $userId }
             ) {
@@ -370,46 +330,6 @@ export const GET_PROGRAM_TRACKS = gql`
         ) {
           nodes {
             name
-            usersByGroupMemberEntityIdAndActorId {
-              totalCount
-              nodes {
-                userActions(
-                  orderBy: UPDATED_AT_ASC
-                  condition: { complete: true }
-                  filter: {
-                    verified: { notEqualTo: true }
-                    or: { rejected: { notEqualTo: true } }
-                  }
-                ) {
-                  nodes {
-                    track {
-                      localeStrings {
-                        name
-                      }
-                      id
-                    }
-                    id
-                    verified
-                    rejected
-                    action {
-                      id
-                      localeStrings {
-                        title
-                      }
-                    }
-                    userActionItems(condition: { complete: true }) {
-                      totalCount
-                      nodes {
-                        id
-                        actionItem {
-                          selfVerifiable
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
             groupMembershipsByEntityId(
               condition: { isOwner: true, actorId: $userId }
             ) {
