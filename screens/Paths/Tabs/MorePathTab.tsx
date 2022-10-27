@@ -140,7 +140,7 @@ CHECK BACK TO SEE WHEN NEW PATHS ARE ADDED.`}
                       onPress={() => handleNavigation(item)}
                       style={styles.morePathBtn}
                       // label={LanguageTranslation('Learn_more', language)}
-                      label={'Take Action'}
+                      label={'Learn More'}
                     />
                     {item?.new ? (
                       <View style={styles.morePathNewView}>
