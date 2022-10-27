@@ -222,6 +222,7 @@ export const GET_PROGRAM_TRACKS = gql`
   query programTracks($userId: UUID!, $location: GeoJSON) {
     userTracks(condition: { userId: $userId }) {
       nodes {
+        trackId
         track {
           id
           localeStrings {
@@ -230,265 +231,6 @@ export const GET_PROGRAM_TRACKS = gql`
           owner {
             displayName
           }
-        }
-      }
-    }
-    boundsTrack: tracks(
-      filter: { feedOrder: { isNull: false } }
-      orderBy: FEED_ORDER_ASC
-    ) {
-      totalCount
-      nodes {
-        feedOrder
-        ownerId
-        trackGroups {
-          nodes {
-            group {
-              id
-              groupMembersByEntityId {
-                nodes {
-                  isAdmin
-                  actor {
-                    displayName
-                    profilePicture
-                  }
-                }
-              }
-            }
-          }
-        }
-        bounds {
-          geojson
-        }
-        id
-        localeStrings {
-          name
-          description
-          richDescription
-        }
-        id
-        feedOrder
-        owner {
-          displayName
-        }
-        photo
-        userTracks {
-          totalCount
-        }
-        trackActions(orderBy: TRACK_ORDER_ASC) {
-          nodes {
-            action {
-              localeStrings {
-                discoveryDescription
-                discoveryHeader
-                title
-              }
-              dataTags
-              url
-              endDate
-              id
-              photo
-              timeRequired {
-                minutes
-                hours
-              }
-              callToAction
-              userActions(
-                condition: { userId: $userId }
-                orderBy: UPDATED_AT_DESC
-                first: 10
-              ) {
-                totalCount
-                nodes {
-                  action {
-                    title
-                  }
-                  complete
-                  actionStarted
-                  updatedAt
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-    TrackWithoutFilter: tracks(
-      filter: { feedOrder: { isNull: false } }
-      orderBy: FEED_ORDER_ASC
-    ) {
-      totalCount
-      nodes {
-        ownerId
-        feedOrder
-        trackGroups {
-          nodes {
-            group {
-              id
-              groupMembersByEntityId {
-                nodes {
-                  isAdmin
-                  actor {
-                    displayName
-                    profilePicture
-                  }
-                }
-              }
-            }
-          }
-        }
-        id
-        localeStrings {
-          name
-          description
-          richDescription
-        }
-        id
-        feedOrder
-        owner {
-          displayName
-        }
-        photo
-        userTracks {
-          totalCount
-        }
-        trackActions(orderBy: TRACK_ORDER_ASC) {
-          nodes {
-            action {
-              localeStrings {
-                discoveryDescription
-                discoveryHeader
-                title
-              }
-              dataTags
-              url
-              endDate
-              id
-              photo
-              timeRequired {
-                minutes
-                hours
-              }
-              callToAction
-              userActions(
-                condition: { userId: $userId }
-                orderBy: UPDATED_AT_DESC
-                first: 10
-              ) {
-                totalCount
-                nodes {
-                  action {
-                    title
-                  }
-                  complete
-                  actionStarted
-                  updatedAt
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-    tracks(
-      filter: { bounds: { contains: $location }, feedOrder: { isNull: false } }
-      orderBy: FEED_ORDER_ASC
-    ) {
-      totalCount
-      nodes {
-        ownerId
-        feedOrder
-        id
-        trackGroups {
-          nodes {
-            group {
-              id
-              groupMembersByEntityId {
-                nodes {
-                  isAdmin
-                  actor {
-                    displayName
-                    profilePicture
-                  }
-                }
-              }
-            }
-          }
-        }
-        localeStrings {
-          name
-          description
-          richDescription
-        }
-        id
-        feedOrder
-        owner {
-          displayName
-        }
-        photo
-        userTracks {
-          totalCount
-        }
-        trackActions(orderBy: TRACK_ORDER_ASC) {
-          nodes {
-            action {
-              localeStrings {
-                discoveryDescription
-                discoveryHeader
-                title
-              }
-              dataTags
-              url
-              endDate
-              id
-              photo
-              timeRequired {
-                minutes
-                hours
-              }
-              callToAction
-              userActions(
-                condition: { userId: $userId }
-                orderBy: UPDATED_AT_DESC
-                first: 10
-              ) {
-                totalCount
-                nodes {
-                  action {
-                    title
-                  }
-                  complete
-                  actionStarted
-                  updatedAt
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  }
-`;
-
-export const GET_PROGRAM_DISCOVERY_TRACKS = gql`
-  query programDiscoveryTrack($userId: UUID!, $location: GeoJSON) {
-    userTracks(condition: { userId: $userId }) {
-      nodes {
-        track {
-          id
-          localeStrings {
-            name
-          }
-          owner {
-            displayName
-          }
-        }
-      }
-    }
-    user(id: $userId) {
-      userTracks {
-        nodes {
-          trackId
         }
       }
     }
@@ -509,6 +251,150 @@ export const GET_PROGRAM_DISCOVERY_TRACKS = gql`
           isRecurring
         }
         updatedAt
+      }
+    }
+    TrackWithoutFilter: tracks(
+      filter: { feedOrder: { isNull: false } }
+      orderBy: FEED_ORDER_ASC
+    ) {
+      totalCount
+      nodes {
+        groupsByTrackGroupTrackIdAndGroupId(
+          filter: { bounds: { contains: $location } }
+        ) {
+          nodes {
+            name
+            groupMembershipsByEntityId(
+              condition: { isOwner: true, actorId: $userId }
+            ) {
+              nodes {
+                id
+                entityId
+                actor {
+                  id
+                  profilePicture
+                  displayName
+                  userProfile {
+                    localLeaderInfo
+                  }
+                  displayName
+                  profilePicture
+                }
+              }
+            }
+          }
+        }
+        ownerId
+        feedOrder
+        trackGroups {
+          nodes {
+            group {
+              id
+              groupMembersByEntityId {
+                nodes {
+                  isAdmin
+                  actor {
+                    displayName
+                    profilePicture
+                  }
+                }
+              }
+            }
+          }
+        }
+        id
+        localeStrings {
+          name
+          description
+          richDescription
+        }
+        id
+        feedOrder
+        owner {
+          displayName
+        }
+        photo
+        userTracks {
+          totalCount
+        }
+      }
+    }
+    tracks(
+      filter: { bounds: { contains: $location }, feedOrder: { isNull: false } }
+      orderBy: FEED_ORDER_ASC
+    ) {
+      totalCount
+      nodes {
+        groupsByTrackGroupTrackIdAndGroupId(
+          filter: { bounds: { contains: $location } }
+        ) {
+          nodes {
+            name
+            groupMembershipsByEntityId(
+              condition: { isOwner: true, actorId: $userId }
+            ) {
+              nodes {
+                id
+                entityId
+                actor {
+                  id
+                  profilePicture
+                  displayName
+                  userProfile {
+                    localLeaderInfo
+                  }
+                  displayName
+                  profilePicture
+                }
+              }
+            }
+          }
+        }
+        ownerId
+        feedOrder
+        id
+        trackGroups {
+          nodes {
+            group {
+              id
+              groupMembersByEntityId {
+                nodes {
+                  isAdmin
+                  actor {
+                    displayName
+                    profilePicture
+                  }
+                }
+              }
+            }
+          }
+        }
+        localeStrings {
+          name
+          description
+          richDescription
+        }
+        id
+        feedOrder
+        owner {
+          displayName
+        }
+        photo
+        userTracks {
+          totalCount
+        }
+      }
+    }
+  }
+`;
+
+export const GET_PROGRAM_DISCOVERY_TRACKS = gql`
+  query programDiscoveryTrack($userId: UUID!, $location: GeoJSON) {
+    user(id: $userId) {
+      userTracks {
+        nodes {
+          trackId
+        }
       }
     }
     tracks(filter: { feedOrder: { isNull: false } }, orderBy: FEED_ORDER_ASC) {

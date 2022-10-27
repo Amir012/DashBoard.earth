@@ -25,7 +25,7 @@ const ProgramActionCard: React.FC<Props> = ({
 
   const handleTakeAction = () => {
     if (!item) {
-      navigation.replace('ProgramSelection');
+      navigation.replace('PathOnboarding');
     } else {
       analytics.track('program detail page - open', {
         $track_name: item?.localeStrings?.name,

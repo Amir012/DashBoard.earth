@@ -13,7 +13,10 @@ import {
   BranchParamsList,
   hasBranchDeepLink,
   LanguageData,
+  LocationTypeData,
+  UserSavedLocationWithBound,
 } from 'services/state';
+import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
 import {
   CREATE_USER_LOCATION,
   UPDATE_USER_SETTINGS,
@@ -23,7 +26,6 @@ import { FontAwesome } from '@expo/vector-icons';
 import Colors from 'constants/Colors';
 import Button from 'components/Button';
 import { TextInput } from 'react-native-paper';
-import { useRecoilValue } from 'recoil';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { useFocusEffect } from '@react-navigation/native';
 import { useLazyQuery, useMutation, useQuery } from '@apollo/client';
@@ -33,7 +35,7 @@ import { analytics } from 'services/analytics';
 import { useSegment } from 'hooks/useSegment';
 import { styles } from './styles';
 import { CURRENT_USER_DATA, GET_ZIP_CODES } from 'modules/Auth';
-import { GET_SINGLE_TRACK_NAME } from 'modules/Program';
+import { GET_SINGLE_TRACK_NAME, GET_USER_LOCATION } from 'modules/Program';
 import CustomLocationInput from './component/CustomLocationInput';
 
 const WelcomeScreen = ({ navigation }) => {
@@ -49,6 +51,7 @@ const WelcomeScreen = ({ navigation }) => {
   const [Coordinates, setCoordinates] = useState(null);
   const [cityName, setCityName] = useState('');
   const hasBranchDeepLinkValue = useRecoilValue(hasBranchDeepLink);
+  const setUserSavedLocationWithBound = useSetRecoilState(UserSavedLocationWithBound);
   const [userID, setUserId] = React.useState(null);
   const [Id, setId] = React.useState(null);
 
@@ -121,6 +124,11 @@ const WelcomeScreen = ({ navigation }) => {
     }, [])
   );
 
+  const [getUserLocation, { data: locationData, loading: locationLoading }] =
+  useLazyQuery(GET_USER_LOCATION, {
+    fetchPolicy: 'no-cache',
+  });
+
   const updateUserSetting = async () => {
     if (Coordinates) {
       let latitude = Coordinates?.lat;
@@ -147,8 +155,8 @@ const WelcomeScreen = ({ navigation }) => {
           userId: userID,
           id: Id,
         },
-      }).then((response) => {
-        imageUploading();
+      }).then((response)=>{
+        getUserLocation({ variables: { userId:userID } });
       });
     } else {
       Alert.alert('Hold on!', 'You need to select your location first', [
@@ -161,6 +169,13 @@ const WelcomeScreen = ({ navigation }) => {
       ]);
     }
   };
+
+  useEffect(() => {
+    if (locationData && !locationLoading) {
+      setUserSavedLocationWithBound(locationData);
+      imageUploading();
+    }
+  }, [locationData, locationLoading]);
 
   const imageUploading = () => {
     const ZipData = zipCodeData?.zipCodes?.nodes?.find(

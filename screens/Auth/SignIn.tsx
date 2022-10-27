@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { SafeAreaView, ScrollView, KeyboardAvoidingView } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useApolloClient, useMutation } from '@apollo/client';
+import { useApolloClient, useLazyQuery, useMutation } from '@apollo/client';
 import Header from 'components/Header';
 import Colors from 'constants/Colors';
 import Screen from 'components/Screen';
@@ -14,10 +14,12 @@ import { analytics } from 'services/analytics';
 import { useSegment } from 'hooks/useSegment';
 import { isEmailValid } from './helpers';
 import { LanguageTranslation } from 'utils/LanguageData';
-import { LanguageData } from 'services/state';
-import { useRecoilValue } from 'recoil';
+import { LanguageData, LoggedInUserId, UserSavedLocationWithBound } from 'services/state';
+import Typography from 'constants/Typography';
+import { useRecoilValue, useSetRecoilState } from 'recoil';
 import LoadingButton from 'components/LoadinButton';
 import { styles } from './styles';
+import { GET_USER_LOCATION } from 'modules/Program';
 import CustomForgotButton from './component/CustomForgotButton';
 
 const SignInScreen: React.FC = ({ navigation }) => {
@@ -26,6 +28,8 @@ const SignInScreen: React.FC = ({ navigation }) => {
   const passwordRef = useRef(null);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const setUserId = useSetRecoilState(LoggedInUserId);
+  const setUserSavedLocationWithBound = useSetRecoilState(UserSavedLocationWithBound);
   const [emailError, setEmailError] = useState<string | undefined>(undefined);
   const { Segment } = useSegment();
   const notFilled = password.length === 0 || email.length === 0;
@@ -56,6 +60,28 @@ const SignInScreen: React.FC = ({ navigation }) => {
     if (emailError) setEmailError(undefined);
   }, [email]);
 
+  const [getUserLocation, { data: locationData, loading: locationLoading }] =
+  useLazyQuery(GET_USER_LOCATION, {
+    fetchPolicy: 'no-cache',
+  });
+
+  useEffect(()=>{
+    (async () => {
+      let userID = await AsyncStorage.getItem('USER_ID');
+      if(userID){
+        setUserId(userID);
+        await getUserLocation({ variables: { userId:userID }});
+      }
+    })();
+  },[loginResponse])
+
+  useEffect(() => {
+    if (locationData && !locationLoading) {
+      setUserSavedLocationWithBound(locationData);
+      navigation.replace('Root');
+    }
+  }, [locationData, locationLoading]);
+
   useEffect(() => {
     (async () => {
       if (loginResponse) {
@@ -77,10 +103,11 @@ const SignInScreen: React.FC = ({ navigation }) => {
             isLoggedIn: await AsyncStorage.getItem(ACCESS_TOKEN),
           },
         });
-        navigation.replace('Root');
+        setUserId(userId);
+        await getUserLocation({ variables: { userId }});
       }
     })();
-  }, [loginResponse]);
+  },[loginResponse]);
 
   return (
     <Screen style={styles.SignIncontainer}>
