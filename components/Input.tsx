@@ -20,6 +20,7 @@ interface Props extends TextInputProps {
   right: any;
   label: any;
   colorProp: any;
+  textColorProp: any;
   errorStyle: any;
   errorContainer: any;
 }
@@ -37,6 +38,7 @@ const Input: React.FC<Props> = React.forwardRef<TextInput, Props>(
       right,
       label,
       colorProp,
+      textColorProp,
       ...rest
     },
     ref
@@ -90,7 +92,7 @@ const Input: React.FC<Props> = React.forwardRef<TextInput, Props>(
           theme={{
             colors: {
               primary: Colors.lightGreen,
-              text: Colors.primaryGround900,
+              text: textColorProp ? textColorProp : Colors.primaryGround900,
               background: Colors.warmNeutralGround,
               placeholder: colorProp ? colorProp : Colors.boldBlue,
             },

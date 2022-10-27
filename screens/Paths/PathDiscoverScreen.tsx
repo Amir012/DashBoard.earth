@@ -1,4 +1,4 @@
-import { View } from 'react-native';
+import { View, BackHandler } from 'react-native';
 import React, { useState, useCallback, useEffect } from 'react';
 import { TABS } from './PathConstants';
 import PathTabBar from './Tabs/PathTabBar';
@@ -49,6 +49,7 @@ import {
 import { analytics } from 'services/analytics';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { useIsFocused } from '@react-navigation/native';
+import { useFocusEffect } from '@react-navigation/native';
 
 const PathDiscoverScreen = ({ navigation, route }) => {
   const { Segment } = useSegment();
@@ -94,6 +95,18 @@ const PathDiscoverScreen = ({ navigation, route }) => {
     }
   }, [isFocused]);
 
+  useFocusEffect(
+    React.useCallback(() => {
+      const onBackPress = () => {
+        return true;
+      };
+      BackHandler.addEventListener('hardwareBackPress', onBackPress);
+      return () => {
+        BackHandler.removeEventListener('hardwareBackPress', onBackPress);
+      };
+    }, [])
+  );
+
   const handleLogout = useCallback(async () => {
     AsyncStorage.removeItem('pagination');
     AsyncStorage.removeItem('ADDRESS');
@@ -124,16 +137,16 @@ const PathDiscoverScreen = ({ navigation, route }) => {
     fetchPolicy: 'network-only',
   });
 
-const { data: userTracksData } =
-  useQuery(GET_USER_TRACKS, {
-    variables: { userId:loggedInUserId },
-    fetchPolicy: 'network-only',
-  });
+  const { data: userTracksData } =
+    useQuery(GET_USER_TRACKS, {
+      variables: { userId: loggedInUserId },
+      fetchPolicy: 'network-only',
+    });
 
-const [trackName, { data: trackNameData }] =
-  useLazyQuery(GET_TRACK_NAME, {
-    fetchPolicy: 'network-only',
-  });
+  const [trackName, { data: trackNameData }] =
+    useLazyQuery(GET_TRACK_NAME, {
+      fetchPolicy: 'network-only',
+    });
 
   const { data: programTrackData, loading: programTrackLoading } = useQuery(GET_PROGRAM_TRACKS, {
     variables: {
@@ -146,7 +159,7 @@ const [trackName, { data: trackNameData }] =
     fetchPolicy: 'no-cache',
   });
 
-  const { data: GroupsData }= useQuery(GET_GROUPS, {
+  const { data: GroupsData } = useQuery(GET_GROUPS, {
     variables: {
       location: {
         type: 'Point',
@@ -192,7 +205,7 @@ const [trackName, { data: trackNameData }] =
         coordinates: [
           userSavedLocationWithBound?.userSettings?.nodes[0]?.location?.geojson
             ?.coordinates[0],
-            userSavedLocationWithBound?.userSettings?.nodes[0]?.location?.geojson
+          userSavedLocationWithBound?.userSettings?.nodes[0]?.location?.geojson
             ?.coordinates[1],
         ],
       };
@@ -231,11 +244,11 @@ const [trackName, { data: trackNameData }] =
       ];
       for (let i = 0; i < trackIds?.length; i++) {
         const idExist = programTrackData?.TrackWithoutFilter?.nodes.find(
-          (item:any) => trackIds[i] === item?.id
+          (item: any) => trackIds[i] === item?.id
         );
         if (idExist) {
           let existData = programTrackData?.TrackWithoutFilter?.nodes.find(
-            (item:any) => trackIds[i] === item?.id
+            (item: any) => trackIds[i] === item?.id
           );
           completeData.push({
             ...existData,
@@ -250,57 +263,8 @@ const [trackName, { data: trackNameData }] =
       let array: any = [];
       let finalArray: any = [];
       let exist = false;
-        programTrackData?.tracks?.nodes?.filter((item:any) => array.push(item));
-        programTrackData?.TrackWithoutFilter?.nodes?.filter((item:any) => {
-          if (item?.bounds === null) {
-            array.push(item);
-          }
-        });
-        const unique = [
-          ...new Set(
-            localeLeader?.map(
-              (item:any) =>
-                item?.entity?.tracksByTrackGroupGroupIdAndTrackId?.nodes[0]?.id
-            )
-          ),
-        ];
-        unique?.map((child) => {
-          array?.map((value:any) => {
-            if (value?.id === child) {
-              exist = true;
-            }
-          });
-          if (!exist) {
-            programTrackData?.TrackWithoutFilter?.nodes?.map((item:any) => {
-              if (item?.id === child) {
-                array.push(item);
-              }
-            });
-          }
-        });
-        array?.map((item:any) => {
-          let existTrack = programTrackData?.userTracks?.nodes?.find(
-            (value:any) => value?.trackId === item?.id
-          );
-          if (!existTrack) {
-            finalArray.push(item);
-          }
-        });
-        finalArray.sort(function (a:any, b:any) {
-          return a?.feedOrder - b?.feedOrder;
-        });
-        setProgramsList([...finalArray]);
-        setLoadingMorePath(false);
-    }
-  };
-  
-  const ProgramListFun = () => {
-    let array: any = [];
-    let finalArray: any = [];
-    let exist = false;
-    if (!programTrackLoading && programTrackData ) {
-      programTrackData?.tracks?.nodes?.filter((item:any) => array.push(item));
-      programTrackData?.TrackWithoutFilter?.nodes?.filter((item:any) => {
+      programTrackData?.tracks?.nodes?.filter((item: any) => array.push(item));
+      programTrackData?.TrackWithoutFilter?.nodes?.filter((item: any) => {
         if (item?.bounds === null) {
           array.push(item);
         }
@@ -308,34 +272,83 @@ const [trackName, { data: trackNameData }] =
       const unique = [
         ...new Set(
           localeLeader?.map(
-            (item:any) =>
+            (item: any) =>
               item?.entity?.tracksByTrackGroupGroupIdAndTrackId?.nodes[0]?.id
           )
         ),
       ];
       unique?.map((child) => {
-        array?.map((value:any) => {
+        array?.map((value: any) => {
           if (value?.id === child) {
             exist = true;
           }
         });
         if (!exist) {
-          programTrackData?.TrackWithoutFilter?.nodes?.map((item:any) => {
+          programTrackData?.TrackWithoutFilter?.nodes?.map((item: any) => {
             if (item?.id === child) {
               array.push(item);
             }
           });
         }
       });
-      array?.map((item:any) => {
+      array?.map((item: any) => {
         let existTrack = programTrackData?.userTracks?.nodes?.find(
-          (value:any) => value?.trackId === item?.id
+          (value: any) => value?.trackId === item?.id
         );
         if (!existTrack) {
           finalArray.push(item);
         }
       });
-      finalArray.sort(function (a:any, b:any) {
+      finalArray.sort(function (a: any, b: any) {
+        return a?.feedOrder - b?.feedOrder;
+      });
+      setProgramsList([...finalArray]);
+      setLoadingMorePath(false);
+    }
+  };
+
+  const ProgramListFun = () => {
+    let array: any = [];
+    let finalArray: any = [];
+    let exist = false;
+    if (!programTrackLoading && programTrackData) {
+      programTrackData?.tracks?.nodes?.filter((item: any) => array.push(item));
+      programTrackData?.TrackWithoutFilter?.nodes?.filter((item: any) => {
+        if (item?.bounds === null) {
+          array.push(item);
+        }
+      });
+      const unique = [
+        ...new Set(
+          localeLeader?.map(
+            (item: any) =>
+              item?.entity?.tracksByTrackGroupGroupIdAndTrackId?.nodes[0]?.id
+          )
+        ),
+      ];
+      unique?.map((child) => {
+        array?.map((value: any) => {
+          if (value?.id === child) {
+            exist = true;
+          }
+        });
+        if (!exist) {
+          programTrackData?.TrackWithoutFilter?.nodes?.map((item: any) => {
+            if (item?.id === child) {
+              array.push(item);
+            }
+          });
+        }
+      });
+      array?.map((item: any) => {
+        let existTrack = programTrackData?.userTracks?.nodes?.find(
+          (value: any) => value?.trackId === item?.id
+        );
+        if (!existTrack) {
+          finalArray.push(item);
+        }
+      });
+      finalArray.sort(function (a: any, b: any) {
         return a?.feedOrder - b?.feedOrder;
       });
       setProgramsList([...finalArray]);
@@ -362,15 +375,16 @@ const [trackName, { data: trackNameData }] =
     }
   );
 
-  const 
+  const
     {
       data: currentuserlocalLeaderData,
       loading: currentuserlocalLeaderLoading,
       error: currentuserlocalLeaderError,
     } = useQuery(IS_CURRENT_USER_MEMBER_OF_ANY_GROUP,
-    { variables: { userId:loggedInUserId },
-    fetchPolicy: 'network-only',
-  });
+      {
+        variables: { userId: loggedInUserId },
+        fetchPolicy: 'network-only',
+      });
 
   React.useEffect(() => {
     if (locationTypeData && !locationTypeLoading) {
