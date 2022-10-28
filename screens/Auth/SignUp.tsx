@@ -285,7 +285,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
     <View style={{ flex: 1, backgroundColor: Colors.warmNeutralGround }}>
       <KeyboardAvoidingView
         style={{ flex: 1 }}
-        behavior={Platform.OS === "ios" ? "padding" : undefined}
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       >
         <ScrollView
           style={styles.LaSignupMain}
@@ -297,44 +297,44 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             onPress={handleGoBack}
           >
             <FontAwesome
-              name="angle-left"
+              name='angle-left'
               size={32}
               color={Colors.primaryGround900}
             />
           </TouchableOpacity>
-          <Text style={styles.LaSignupTitle}>{"Join Dashboard.Earth"}</Text>
+          <Text style={styles.LaSignupTitle}>{'Join Dashboard.Earth'}</Text>
           <Input
             errorContainer={{ marginLeft: 11 }}
-            label={LanguageTranslation("EMAIL_ADDRESS", language)}
-            right={<TextInput.Icon name={"email"} color={Colors.iconGray} />}
+            label={LanguageTranslation('EMAIL_ADDRESS', language)}
+            right={<TextInput.Icon name={'email'} color={Colors.iconGray} />}
             error={emailError}
             inputStyle={styles.LaSignupInput}
             colorProp={Colors.primaryGround900}
             value={email}
             onChangeText={setEmail}
             autoFocus
-            returnKeyType="next"
+            returnKeyType='next'
             onSubmitEditing={() => passwordRef.current?.focus()}
-            textContentType="emailAddress"
-            keyboardType="email-address"
-            autoCapitalize="none"
+            textContentType='emailAddress'
+            keyboardType='email-address'
+            autoCapitalize='none'
           />
           <Input
             errorContainer={{ marginLeft: 11 }}
-            label={LanguageTranslation("FIRST_NAME", language)}
+            label={LanguageTranslation('FIRST_NAME', language)}
             error={firstNameError}
             colorProp={Colors.primaryGround900}
             value={firstName}
             inputStyle={styles.LaSignupInputOne}
             style={styles.input}
             onChangeText={HandlerFirstName}
-            returnKeyType="next"
+            returnKeyType='next'
             onSubmitEditing={() => lastNameRef.current?.focus()}
-            textContentType="givenName"
+            textContentType='givenName'
           />
           <Input
             errorContainer={{ marginLeft: 11 }}
-            label={LanguageTranslation("LAST_NAME", language)}
+            label={LanguageTranslation('LAST_NAME', language)}
             error={lastNameError}
             colorProp={Colors.primaryGround900}
             ref={lastNameRef}
@@ -342,19 +342,19 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             style={styles.input}
             value={lastName}
             onChangeText={setLastName}
-            returnKeyType="next"
+            returnKeyType='next'
             onSubmitEditing={notFilled ? undefined : handleNext}
-            textContentType="familyName"
+            textContentType='familyName'
           />
           <Input
             errorContainer={{ marginLeft: 11 }}
-            label={LanguageTranslation("PASSWORD", language)}
+            label={LanguageTranslation('PASSWORD', language)}
             inputStyle={styles.LaSignupInputOne}
             ref={passwordRef}
             colorProp={Colors.primaryGround900}
             right={
               <TextInput.Icon
-                name={PVisible ? "eye" : "eye-off"}
+                name={PVisible ? 'eye' : 'eye-off'}
                 onPress={() => setPVisible(!PVisible)}
                 color={Colors.iconGray}
               />
@@ -363,10 +363,10 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             style={styles.input}
             value={password}
             onChangeText={setPassword}
-            returnKeyType="next"
+            returnKeyType='next'
             onSubmitEditing={() => passwordConfirmRef.current?.focus()}
             secureTextEntry={PVisible}
-            textContentType="password"
+            textContentType='password'
           />
           <Input
             errorContainer={{ marginLeft: 11 }}
@@ -375,61 +375,55 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             colorProp={Colors.primaryGround900}
             right={
               <TextInput.Icon
-                name={CPVisible ? "eye" : "eye-off"}
+                name={CPVisible ? 'eye' : 'eye-off'}
                 color={Colors.iconGray}
                 onPress={() => setCPVisible(!CPVisible)}
               />
             }
             style={styles.input}
             error={passwordConfirmError}
-            label={LanguageTranslation("RETYPE_PASSWORD", language)}
+            label={LanguageTranslation('RETYPE_PASSWORD', language)}
             value={passwordConfirm}
             onChangeText={setPasswordConfirm}
-            returnKeyType="next"
+            returnKeyType='next'
             onSubmitEditing={notFilled ? undefined : handleNext}
             secureTextEntry={CPVisible}
-            textContentType="password"
+            textContentType='password'
           />
-
-          <View
-            style={{
-              height: Dimensions.get("screen").height - 550,
-              justifyContent: "flex-end",
-            }}
-          >
-            <View style={{ alignSelf: "center" }}>
+          <View style={{ marginTop: 40, width: '100%' }}>
+            <Image
+              style={{ width: '100%', height: 270 }}
+              resizeMode={'cover'}
+              source={require('../../assets/images/signUpBG.png')}
+            />
+            <View style={{ position: 'absolute', alignSelf: 'center' }}>
               <RegularText style={styles.LaSignupTermText}>
-                {`${LanguageTranslation("email_password_terms", language)} `}
+                {`${LanguageTranslation('email_password_terms', language)} `}
               </RegularText>
               <RegularText
                 onPress={handleTermsPress}
                 style={styles.LaSignupLinkText}
               >
-                {LanguageTranslation("T&C", language)}
+                {LanguageTranslation('T&C', language)}
               </RegularText>
             </View>
-            <Image
-              style={{ width: "100%", height: 250 }}
-              resizeMode={"cover"}
-              source={require("../../assets/images/signUpBG.png")}
-            />
           </View>
           {loading ? (
             <LoadingButton
               containerStyle={[
                 styles.LaSignupButton,
-                { width: "88%", bottom: 60, position: "absolute" },
+                { width: '88%', bottom: 60, position: 'absolute' },
               ]}
             />
           ) : (
             <Button
               style={[
                 styles.LaSignupButton,
-                { width: "88%", bottom: 60, position: "absolute" },
+                { width: '88%', bottom: 60, position: 'absolute' },
               ]}
               labelStyle={[styles.LaSignupButtonText, Typography.ButtonCopy]}
-              type="primary"
-              label={LanguageTranslation("SIGN_UP", language)}
+              type='primary'
+              label={LanguageTranslation('SIGN_UP', language)}
               onPress={handleNext}
               disabled={notFilled}
             />
