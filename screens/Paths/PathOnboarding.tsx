@@ -93,6 +93,12 @@ const PathOnboarding = ({ navigation, route }) => {
     Segment.trackWithProperties("navigation - programs preview", {
       $track_name: item?.localeStrings?.name,
     });
+    analytics.track('Visited Path Preview', {
+      $track_name: item?.localeStrings?.name,
+    });
+    Segment.trackWithProperties('Visited Path Preview', {
+      $track_name: item?.localeStrings?.name,
+    });
     Segment.identify(loggedInUserId);
     Segment.identifyWithTraits(loggedInUserId, {
       $track_name: item?.localeStrings?.name,
