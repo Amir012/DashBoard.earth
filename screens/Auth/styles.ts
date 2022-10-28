@@ -56,10 +56,12 @@ export const styles = StyleSheet.create({
 
   // SignUp screen
   LaSignupMain: {
-    height: Dimensions.get('screen').height,
+    // height: Dimensions.get('screen').height,
+    // flexGrow: 1,
     backgroundColor: Colors.warmNeutralGround,
   },
   LaSignupBackButton: {
+    marginTop: 52,
     marginHorizontal: 26,
     alignSelf: 'flex-start',
   },
@@ -97,8 +99,9 @@ export const styles = StyleSheet.create({
     marginHorizontal: 26,
     backgroundColor: Colors.lightGreen,
     width: '88%',
-    bottom: 60,
+    // marginTop: 90
     position: 'absolute',
+    bottom: 60
   },
   LaSignupButtonText: {
     ...Typography.ButtonCopy,
