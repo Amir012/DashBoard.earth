@@ -6,7 +6,7 @@
     "start": "API_URL=https://api.dbe.la/graphql expo start",
     "stage": "API_URL=https://api.stage.dbe.la/graphql expo start",
     "prod": "API_URL=https://api.dbe.la/graphql expo start",
-    "create-channel": "eas channel:create production-403",
+    "create-channel": "eas channel:create production-4",
     "android": "expo start --android",
     "ios": "expo start --ios",
     "build-android-stage": "eas build -p android --profile staging",
@@ -15,8 +15,8 @@
     "build-ios-prod": "eas build -p ios --profile production",
     "submit-ios": "eas submit -p ios",
     "submit-android": "eas submit -p android",
-    "update-stage": "API_URL=https://api.stage.dbe.la/graphql eas update --branch staging-403",
-    "update-prod": "API_URL=https://api.dbe.la/graphql eas update --branch production-403"
+    "update-stage": "API_URL=https://api.stage.dbe.la/graphql eas update --branch staging-404",
+    "update-prod": "API_URL=https://api.dbe.la/graphql eas update --branch production-404"
   },
   "dependencies": {
     "@config-plugins/react-native-branch": "^3.0.0",
