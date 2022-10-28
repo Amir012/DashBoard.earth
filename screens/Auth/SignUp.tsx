@@ -1,70 +1,69 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
   ScrollView,
   KeyboardAvoidingView,
   View,
+  Alert,
   Text,
   TouchableOpacity,
   Image,
-  SafeAreaView,
   Platform,
   Dimensions,
-  ImageBackground,
-} from 'react-native';
-import { FontAwesome } from '@expo/vector-icons';
-import Colors from 'constants/Colors';
-import Button from 'components/Button';
-import Input from 'components/Input';
-import { RouteProp } from '@react-navigation/native';
-import { StackNavigationProp } from '@react-navigation/stack';
-import { RootStackParamList } from 'navigation/types';
-import { useApolloClient, useMutation } from '@apollo/client';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { CREATE_MEMBERSHIP_MUTATION } from '../../modules/Actions';
+} from "react-native";
+import { FontAwesome } from "@expo/vector-icons";
+import Colors from "constants/Colors";
+import Button from "components/Button";
+import Input from "components/Input";
+import { RouteProp } from "@react-navigation/native";
+import { StackNavigationProp } from "@react-navigation/stack";
+import { RootStackParamList } from "navigation/types";
+import { useApolloClient, useMutation } from "@apollo/client";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { CREATE_MEMBERSHIP_MUTATION } from "../../modules/Actions";
 import {
   REGISTER,
   CREATE_USER_SETTINGS_AND_PROFILE,
   RegisterResponse,
   USER_ID,
   SEND_EMAIL_VERIFICATION,
-} from 'modules/Auth';
-import { GET_ORGANIZATION } from '../../modules/Actions';
-import { ACCESS_TOKEN } from 'services/storage';
-import RegularText from 'components/RegularText';
-import { EsTermsURI, termsURI } from 'services/links';
-import { analytics } from 'services/analytics';
-import { useSegment } from 'hooks/useSegment';
+} from "modules/Auth";
+import { GET_ORGANIZATION } from "../../modules/Actions";
+import { ACCESS_TOKEN } from "services/storage";
+import RegularText from "components/RegularText";
+import { EsTermsURI, termsURI } from "services/links";
+import { analytics } from "services/analytics";
+import { useSegment } from "hooks/useSegment";
 import {
   isEmailValid,
   isPasswordValid,
   isPasswordsMatch,
   isNameValid,
-} from '../Auth/helpers';
-import { TextInput } from 'react-native-paper';
+} from "../Auth/helpers";
+import { TextInput } from "react-native-paper";
 import {
   BranchParamsList,
   LanguageData,
   LoggedInUserId,
-} from '../../services/state';
-import { useRecoilValue, useSetRecoilState } from 'recoil';
-import { LanguageTranslation } from 'utils/LanguageData';
-import LoadingButton from 'components/LoadinButton';
-import { styles } from './styles';
+} from "../../services/state";
+import { useRecoilValue, useSetRecoilState } from "recoil";
+import Typography from "constants/Typography";
+import { LanguageTranslation } from "utils/LanguageData";
+import LoadingButton from "components/LoadinButton";
+import { styles } from "./styles";
 interface Props {
-  navigation: StackNavigationProp<RootStackParamList, 'SignUp'>;
-  route: RouteProp<RootStackParamList, 'SignUp'>;
+  navigation: StackNavigationProp<RootStackParamList, "SignUp">;
+  route: RouteProp<RootStackParamList, "SignUp">;
 }
 
 const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
-  const client = useApolloClient();
   const language = useRecoilValue(LanguageData);
   const [PVisible, setPVisible] = useState(true);
   const [CPVisible, setCPVisible] = useState(true);
-  const passwordRef = useRef(null);
-  const passwordConfirmRef = useRef(null);
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [passwordConfirm, setPasswordConfirm] = useState('');
+  const passwordRef = useRef<TextInput>(null);
+  const passwordConfirmRef = useRef<TextInput>(null);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [passwordConfirm, setPasswordConfirm] = useState("");
   const { Segment } = useSegment();
   const [createMembership] = useMutation(CREATE_MEMBERSHIP_MUTATION);
   const ParamsList = useRecoilValue(BranchParamsList);
@@ -75,9 +74,9 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
   const [passwordConfirmError, setPasswordConfirmError] = useState<
     string | undefined
   >(undefined);
-  const lastNameRef = useRef(null);
-  const [firstName, setFirstName] = useState('');
-  const [lastName, setLastName] = useState('');
+  const lastNameRef = useRef<TextInput>(null);
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
   const [firstNameError, setFirstNameError] = useState<string | undefined>(
     undefined
   );
@@ -94,6 +93,8 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
     firstName.length === 0 ||
     lastName.length === 0;
 
+  const client = useApolloClient();
+
   const [
     register,
     { data: registerResponse, loading: registering, error: registerError },
@@ -104,7 +105,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
   }, []);
 
   const setItemForSignUp = async () => {
-    await AsyncStorage.setItem('SignUp', 'true');
+    await AsyncStorage.setItem("SignUp", "true");
   };
 
   const [
@@ -118,21 +119,22 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const handleNext = useCallback(() => {
     if (!isNameValid(firstName)) {
-      setFirstNameError('Name is too long');
+      setFirstNameError("Name is too long");
       return;
     }
+
     if (!isNameValid(lastName)) {
-      setLastNameError('Name is too long');
+      setLastNameError("Name is too long");
       return;
     }
     if (!isEmailValid(email)) {
       setEmailError(
-        `${LanguageTranslation('email_incorrect_format', language)}`
+        `${LanguageTranslation("email_incorrect_format", language)}`
       );
       return;
     }
     if (!isPasswordValid(password)) {
-      setPasswordError('Password is to short');
+      setPasswordError("Password is to short");
       return;
     }
     if (!isPasswordsMatch(password, passwordConfirm)) {
@@ -141,8 +143,8 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
     }
     register({ variables: { email, password } })
       .catch((error) => {
-        if (error?.message === 'PASSWORD_INSECURE') {
-          alert('Password is Insecure');
+        if (error?.message === "PASSWORD_INSECURE") {
+          Alert.alert("Password is Insecure");
         }
       })
       .then((response) => {
@@ -167,21 +169,22 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             });
           }
         })();
+
         if (response) {
           (async () => {
-            await AsyncStorage.setItem('SignUp', 'false');
+            await AsyncStorage.setItem("SignUp", "false");
           })();
           sendEmail({ variables: { email } }).then((res) => {
             if (res) {
-              analytics.track('create alias', {
-                'Distinct ID': response?.data?.register?.apiToken?.userId,
+              analytics.track("create alias", {
+                "Distinct ID": response?.data?.register?.apiToken?.userId,
               });
-              Segment.trackWithProperties('create alias', {
-                'Distinct ID': response?.data?.register?.apiToken?.userId,
+              Segment.trackWithProperties("create alias", {
+                "Distinct ID": response?.data?.register?.apiToken?.userId,
               });
-              analytics.track('onboarding - account creation');
-              Segment.track('onboarding - account creation');
-              navigation.navigate('OnboardingGoal', {
+              analytics.track("onboarding - account creation");
+              Segment.track("onboarding - account creation");
+              navigation.navigate("OnboardingGoal", {
                 userId: response?.data?.register?.apiToken?.userId,
               });
             }
@@ -190,19 +193,19 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
       });
     if (registerResponse) {
       const { userId } = registerResponse?.register?.apiToken;
-      Segment.trackWithProperties('onboarding - create account', {
+      Segment.trackWithProperties("onboarding - create account", {
         email,
-        'first name': firstName,
-        'last name': lastName,
-        'user Id': userId,
+        "first name": firstName,
+        "last name": lastName,
+        "user Id": userId,
         date: new Date().toDateString(),
       });
     }
   }, [email, password, passwordConfirm]);
 
   const handleTermsPress = () => {
-    navigation.navigate('WebView', {
-      uri: defaultLanguage == 'es-mx' ? EsTermsURI : termsURI,
+    navigation.navigate("WebView", {
+      uri: defaultLanguage == "es-mx" ? EsTermsURI : termsURI,
     });
   };
 
@@ -216,13 +219,14 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     (async () => {
-      let selectedLanguage = await AsyncStorage.getItem('Language');
+      let selectedLanguage = await AsyncStorage.getItem("Language");
       setDefaultLanguage(selectedLanguage);
       if (registerResponse) {
         const { userId, accessToken } = registerResponse?.register?.apiToken;
         setUserID(userId);
         await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
-        await AsyncStorage.setItem('USER_ID', userId);
+        await AsyncStorage.setItem("USER_ID", userId);
+
         client.writeQuery({
           query: USER_ID,
           data: { getCurrentUserId: userId },
@@ -232,7 +236,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
           variables: { userId, displayName, firstName, lastName },
         }).then(async (res) => {
           await AsyncStorage.setItem(
-            'ID',
+            "ID",
             res?.data?.createUserSetting?.userSetting?.id
           );
         });
@@ -248,6 +252,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
           $first_name: firstName,
           $last_name: lastName,
           $email: email,
+          // $zipCode:zip,
           $date: new Date().toDateString(),
         });
       }
@@ -255,8 +260,8 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
   }, [registerResponse]);
 
   useEffect(() => {
-    if (registerError?.message === 'ACCOUNT_EXISTS') {
-      alert('Account with given email already exists');
+    if (registerError?.message === "ACCOUNT_EXISTS") {
+      Alert.alert("Account with given email already exists");
     }
   }, [registerError]);
 
@@ -268,9 +273,9 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
     setFirstName(e);
   };
   const handleGoBack = async () => {
-    await AsyncStorage.setItem('SignUp', 'false');
+    await AsyncStorage.setItem("SignUp", "false");
     if (route?.params?.alreadyAccount) {
-      navigation.navigate('GetStarted');
+      navigation.navigate("GetStarted");
     } else {
       navigation.goBack();
     }
@@ -279,136 +284,160 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
   return (
     <View style={{ flex: 1, backgroundColor: Colors.warmNeutralGround }}>
       <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        style={{ flex: 1 }}
+        behavior={Platform.OS === "ios" ? "padding" : undefined}
       >
         <ScrollView
-          style={[styles.LaSignupMain, { flexGrow: 1 }]}
+          style={styles.LaSignupMain}
           bounces={false}
           showsVerticalScrollIndicator={false}
         >
-          <ImageBackground style={{ height: 940, width: '101%', marginLeft: -4 }} resizeMode="cover" source={require("../../assets/images/SignupImage.png")}>
-            <TouchableOpacity
-              style={[styles.LaSignupBackButton]}
-              onPress={handleGoBack}
-            >
-              <FontAwesome
-                name='angle-left'
-                size={32}
-                color={Colors.primaryGround900}
+          <TouchableOpacity
+            style={styles.LaSignupBackButton}
+            onPress={handleGoBack}
+          >
+            <FontAwesome
+              name="angle-left"
+              size={32}
+              color={Colors.primaryGround900}
+            />
+          </TouchableOpacity>
+          <Text style={styles.LaSignupTitle}>{"Join Dashboard.Earth"}</Text>
+          <Input
+            errorContainer={{ marginLeft: 11 }}
+            label={LanguageTranslation("EMAIL_ADDRESS", language)}
+            right={<TextInput.Icon name={"email"} color={Colors.iconGray} />}
+            error={emailError}
+            inputStyle={styles.LaSignupInput}
+            colorProp={Colors.primaryGround900}
+            value={email}
+            onChangeText={setEmail}
+            autoFocus
+            returnKeyType="next"
+            onSubmitEditing={() => passwordRef.current?.focus()}
+            textContentType="emailAddress"
+            keyboardType="email-address"
+            autoCapitalize="none"
+          />
+          <Input
+            errorContainer={{ marginLeft: 11 }}
+            label={LanguageTranslation("FIRST_NAME", language)}
+            error={firstNameError}
+            colorProp={Colors.primaryGround900}
+            value={firstName}
+            inputStyle={styles.LaSignupInputOne}
+            style={styles.input}
+            onChangeText={HandlerFirstName}
+            returnKeyType="next"
+            onSubmitEditing={() => lastNameRef.current?.focus()}
+            textContentType="givenName"
+          />
+          <Input
+            errorContainer={{ marginLeft: 11 }}
+            label={LanguageTranslation("LAST_NAME", language)}
+            error={lastNameError}
+            colorProp={Colors.primaryGround900}
+            ref={lastNameRef}
+            inputStyle={styles.LaSignupInputOne}
+            style={styles.input}
+            value={lastName}
+            onChangeText={setLastName}
+            returnKeyType="next"
+            onSubmitEditing={notFilled ? undefined : handleNext}
+            textContentType="familyName"
+          />
+          <Input
+            errorContainer={{ marginLeft: 11 }}
+            label={LanguageTranslation("PASSWORD", language)}
+            inputStyle={styles.LaSignupInputOne}
+            ref={passwordRef}
+            colorProp={Colors.primaryGround900}
+            right={
+              <TextInput.Icon
+                name={PVisible ? "eye" : "eye-off"}
+                onPress={() => setPVisible(!PVisible)}
+                color={Colors.iconGray}
               />
-            </TouchableOpacity>
-            <Text style={styles.LaSignupTitle}>{'Join Dashboard.Earth'}</Text>
-            <Input
-              errorContainer={{ marginLeft: 11 }}
-              label={LanguageTranslation('EMAIL_ADDRESS', language)}
-              right={<TextInput.Icon name={'email'} color={Colors.iconGray} />}
-              error={emailError}
-              inputStyle={styles.LaSignupInput}
-              colorProp={Colors.primaryGround900}
-              value={email}
-              onChangeText={setEmail}
-              autoFocus
-              returnKeyType='next'
-              onSubmitEditing={() => passwordRef.current?.focus()}
-              textContentType='emailAddress'
-              keyboardType='email-address'
-              autoCapitalize='none'
-            />
-            <Input
-              errorContainer={{ marginLeft: 11 }}
-              label={LanguageTranslation('FIRST_NAME', language)}
-              error={firstNameError}
-              colorProp={Colors.primaryGround900}
-              value={firstName}
-              inputStyle={styles.LaSignupInputOne}
-              onChangeText={HandlerFirstName}
-              returnKeyType='next'
-              onSubmitEditing={() => lastNameRef.current?.focus()}
-              textContentType='givenName'
-            />
-            <Input
-              errorContainer={{ marginLeft: 11 }}
-              label={LanguageTranslation('LAST_NAME', language)}
-              error={lastNameError}
-              colorProp={Colors.primaryGround900}
-              ref={lastNameRef}
-              inputStyle={styles.LaSignupInputOne}
-              value={lastName}
-              onChangeText={setLastName}
-              returnKeyType='next'
-              onSubmitEditing={notFilled ? undefined : handleNext}
-              textContentType='familyName'
-            />
-            <Input
-              errorContainer={{ marginLeft: 11 }}
-              label={LanguageTranslation('PASSWORD', language)}
-              inputStyle={styles.LaSignupInputOne}
-              ref={passwordRef}
-              colorProp={Colors.primaryGround900}
-              right={
-                <TextInput.Icon
-                  name={PVisible ? 'eye' : 'eye-off'}
-                  onPress={() => setPVisible(!PVisible)}
-                  color={Colors.iconGray}
-                />
-              }
-              error={passwordError}
-              style={styles.input}
-              value={password}
-              onChangeText={setPassword}
-              returnKeyType='next'
-              onSubmitEditing={() => passwordConfirmRef.current?.focus()}
-              secureTextEntry={PVisible}
-              textContentType='password'
-            />
-            <Input
-              errorContainer={{ marginLeft: 11 }}
-              ref={passwordConfirmRef}
-              inputStyle={styles.LaSignupInputOne}
-              colorProp={Colors.primaryGround900}
-              right={
-                <TextInput.Icon
-                  name={CPVisible ? 'eye' : 'eye-off'}
-                  color={Colors.iconGray}
-                  onPress={() => setCPVisible(!CPVisible)}
-                />
-              }
-              error={passwordConfirmError}
-              label={LanguageTranslation('RETYPE_PASSWORD', language)}
-              value={passwordConfirm}
-              onChangeText={setPasswordConfirm}
-              returnKeyType='next'
-              onSubmitEditing={notFilled ? undefined : handleNext}
-              secureTextEntry={CPVisible}
-              textContentType='password'
-            />
-            <View style={{ position: 'absolute', bottom: 200, width: '100%' }}>
+            }
+            error={passwordError}
+            style={styles.input}
+            value={password}
+            onChangeText={setPassword}
+            returnKeyType="next"
+            onSubmitEditing={() => passwordConfirmRef.current?.focus()}
+            secureTextEntry={PVisible}
+            textContentType="password"
+          />
+          <Input
+            errorContainer={{ marginLeft: 11 }}
+            ref={passwordConfirmRef}
+            inputStyle={styles.LaSignupInputOne}
+            colorProp={Colors.primaryGround900}
+            right={
+              <TextInput.Icon
+                name={CPVisible ? "eye" : "eye-off"}
+                color={Colors.iconGray}
+                onPress={() => setCPVisible(!CPVisible)}
+              />
+            }
+            style={styles.input}
+            error={passwordConfirmError}
+            label={LanguageTranslation("RETYPE_PASSWORD", language)}
+            value={passwordConfirm}
+            onChangeText={setPasswordConfirm}
+            returnKeyType="next"
+            onSubmitEditing={notFilled ? undefined : handleNext}
+            secureTextEntry={CPVisible}
+            textContentType="password"
+          />
+
+          <View
+            style={{
+              height: Dimensions.get("screen").height - 550,
+              justifyContent: "flex-end",
+            }}
+          >
+            <View style={{ alignSelf: "center" }}>
               <RegularText style={styles.LaSignupTermText}>
-                {`${LanguageTranslation('email_password_terms', language)} `}
+                {`${LanguageTranslation("email_password_terms", language)} `}
               </RegularText>
               <RegularText
                 onPress={handleTermsPress}
                 style={styles.LaSignupLinkText}
               >
-                {LanguageTranslation('T&C', language)}
+                {LanguageTranslation("T&C", language)}
               </RegularText>
             </View>
-            {loading ? (
-              <LoadingButton containerStyle={styles.LaSignupButton} />
-            ) : (
-              <Button
-                style={styles.LaSignupButton}
-                labelStyle={styles.LaSignupButtonText}
-                type='primary'
-                label={LanguageTranslation('SIGN_UP', language)}
-                onPress={handleNext}
-                disabled={notFilled}
-              />
-            )}
-          </ImageBackground>
+            <Image
+              style={{ width: "100%", height: 250 }}
+              resizeMode={"cover"}
+              source={require("../../assets/images/signUpBG.png")}
+            />
+          </View>
+          {loading ? (
+            <LoadingButton
+              containerStyle={[
+                styles.LaSignupButton,
+                { width: "88%", bottom: 60, position: "absolute" },
+              ]}
+            />
+          ) : (
+            <Button
+              style={[
+                styles.LaSignupButton,
+                { width: "88%", bottom: 60, position: "absolute" },
+              ]}
+              labelStyle={[styles.LaSignupButtonText, Typography.ButtonCopy]}
+              type="primary"
+              label={LanguageTranslation("SIGN_UP", language)}
+              onPress={handleNext}
+              disabled={notFilled}
+            />
+          )}
         </ScrollView>
       </KeyboardAvoidingView>
     </View>
   );
 };
+
 export default SignUpScreen;
