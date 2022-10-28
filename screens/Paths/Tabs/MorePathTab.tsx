@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import {
   View,
   Text,
@@ -29,11 +29,22 @@ const MorePathTab = ({ programList, loading, navigation, GroupsData }) => {
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const { Segment } = useSegment();
 
+  useEffect(() => {
+    analytics.track('Visited More Paths');
+    Segment.track('Visited More Paths');
+  }, [])
+
   const handleNavigation = (item) => {
     analytics.track('navigation - programs preview', {
       $track_name: item?.localeStrings?.name,
     });
     Segment.trackWithProperties('navigation - programs preview', {
+      $track_name: item?.localeStrings?.name,
+    });
+    analytics.track('Visited Path Preview', {
+      $track_name: item?.localeStrings?.name,
+    });
+    Segment.trackWithProperties('Visited Path Preview', {
       $track_name: item?.localeStrings?.name,
     });
     Segment.identify(loggedInUserId);
