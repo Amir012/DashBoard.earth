@@ -5,7 +5,11 @@ import { LanguageData } from 'services/state';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { styles } from './styles';
 
-const CustomForgotButton = ({ navigation }) => {
+interface Props {
+  navigation: any
+}
+
+const CustomForgotButton: React.FC<Props> = ({ navigation }) => {
   const language = useRecoilValue(LanguageData);
   return (
     <TouchableOpacity

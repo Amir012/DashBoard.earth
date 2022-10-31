@@ -21,10 +21,14 @@ import { styles } from './styles';
 import { GET_USER_LOCATION } from 'modules/Program';
 import CustomForgotButton from './component/CustomForgotButton';
 
-const SignInScreen: React.FC = ({ navigation }) => {
+interface Props {
+  navigation: any
+}
+
+const SignInScreen: React.FC<Props> = ({ navigation }) => {
   const [PVisible, setPVisible] = useState(true);
   const language = useRecoilValue(LanguageData);
-  const passwordRef = useRef(null);
+  const passwordRef = useRef<HTMLHeadingElement>(null);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const setUserId = useSetRecoilState(LoggedInUserId);

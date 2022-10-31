@@ -282,6 +282,39 @@ export const styles = StyleSheet.create({
   LaCityBtnText: {
     color: Colors.primaryGround900,
   },
+
+  // App Update Screen
+  updateHeader: {
+    marginTop: 25,
+  },
+  updateContainer: {
+    flex: 1,
+    backgroundColor: Colors.lightGround400,
+  },
+  updateHeaderTitle: {
+    fontSize: 24,
+    color: Colors.onboardingTitle,
+  },
+  updateContent: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingTop: 15,
+  },
+  updateBottomContent: {
+    width: '100%',
+    alignItems: 'center',
+    marginVertical: 10,
+    paddingHorizontal: 25,
+  },
+  updateOnboardingText: {
+    textAlign: 'center',
+    fontSize: 32,
+    padding: 15,
+    fontWeight: 'bold',
+    color: Colors.textColor,
+    textTransform: 'none',
+  },
 });
 
 

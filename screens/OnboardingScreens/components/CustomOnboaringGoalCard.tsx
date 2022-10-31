@@ -3,7 +3,12 @@ import React from 'react';
 import { View, Image, Text } from 'react-native';
 import { sharedStyles } from '../shared';
 
-const CustomOnboardingGoalCard = ({ source, title, description }) => {
+interface Props {
+    source: any;
+    title: string;
+    description: string
+}
+const CustomOnboardingGoalCard: React.FC<Props> = ({ source, title, description }) => {
     return (
         <View style={sharedStyles.goalCard}>
             <Image

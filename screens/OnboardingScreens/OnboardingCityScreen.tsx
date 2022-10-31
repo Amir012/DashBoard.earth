@@ -23,7 +23,12 @@ import Typography from 'constants/Typography';
 import { useSegment } from 'hooks/useSegment';
 import CustomOnboardingLocation from './components/CustomOnboardingLocation';
 
-const OnboardingCityScreen = ({ navigation, route }) => {
+interface Props {
+  navigation: any;
+  route: any
+}
+
+const OnboardingCityScreen: React.FC<Props> = ({ navigation, route }) => {
   const { Segment } = useSegment();
   const language = useRecoilValue(LanguageData);
   const key = route?.params?.key;
