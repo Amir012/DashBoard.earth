@@ -16,13 +16,15 @@ interface Props extends TextInputProps {
   style?: StyleProp<ViewStyle>;
   inputStyle?: StyleProp<TextStyle>;
   error?: string | undefined;
-  source: any;
-  right: any;
-  label: any;
-  colorProp: any;
-  textColorProp: any;
-  errorStyle: any;
-  errorContainer: any;
+  source?: any;
+  right?: any;
+  ref?: React.RefObject<HTMLButtonElement>;
+  label?: any;
+  colorProp?: any;
+  textColorProp?: any;
+  errorStyle?: any;
+  underline?:any;
+  errorContainer?: any;
 }
 
 const Input: React.FC<Props> = React.forwardRef<TextInput, Props>(
