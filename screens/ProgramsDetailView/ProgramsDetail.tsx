@@ -291,9 +291,9 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
       objectTypeData?.length > 0
     ) {
       const ObjectData: any = [];
-      objectTypeData?.map((item) => {
+      objectTypeData?.map((item: any) => {
         const result = TreesData?.track?.objects?.nodes.filter(
-          (val) => val?.type?.name === item?.name
+          (val: any) => val?.type?.name === item?.name
         );
         if (result.length > 0) {
           ObjectData.push({ nodes: [...result], objectType: item?.name });
@@ -321,7 +321,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
   React.useEffect(() => {
     if (!loading && data?.track && trackId) {
       let dataTags = data?.track?.dataTags;
-      let color = dataTags?.find((s) => s.includes("color"));
+      let color = dataTags?.find((s: any) => s.includes("color"));
       setColorProps(color?.substr(color.length - 7));
       setTrackDetail(data?.track);
       setDisplayOwner("with " + data?.track?.owner?.displayName);

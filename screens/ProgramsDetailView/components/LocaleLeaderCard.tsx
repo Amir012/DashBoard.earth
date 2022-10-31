@@ -8,7 +8,18 @@ import { useSegment } from '../../../hooks/useSegment';
 import { LoggedInUserId } from '../../../services/state';
 import { useRecoilValue } from 'recoil';
 
-const LocaleLeaderCard = ({
+interface Props {
+  navigation: any;
+  localeLeaderArray: any;
+  trackDetail: any;
+  isLeader: any;
+  data: any;
+  trackName: String;
+  groupName: String
+}
+
+
+const LocaleLeaderCard: React.FC<Props> = ({
   navigation,
   localeLeaderArray,
   trackDetail,
@@ -33,7 +44,7 @@ const LocaleLeaderCard = ({
   };
   React.useEffect(() => {
     if (localeLeaderArray) {
-      localeLeaderArray[0]?.nodes?.filter((item, index) => {
+      localeLeaderArray[0]?.nodes?.filter((item: any) => {
         if (item?.actor?.id === loggedInUserId) {
           setLeaderData(item);
         }
@@ -45,7 +56,7 @@ const LocaleLeaderCard = ({
     <View>
       {localeLeaderArray?.length > 0 || localeLeaderArray?.nodes?.length > 0 ? (
         <>
-          <Text style={[styles.leaderText,{marginTop: 15}, Typography.HeadingSmall]}>
+          <Text style={[styles.leaderText, { marginTop: 15 }, Typography.HeadingSmall]}>
             {isLeader ? 'Connect with your members' : 'Connect with your local leaders'}
           </Text>
           <Text style={[styles.leaderDes, Typography.Bodyregular]}>
@@ -59,7 +70,7 @@ const LocaleLeaderCard = ({
             />
           ) : (
             <>
-              {localeLeaderArray[0]?.nodes?.map((itemData) => (
+              {localeLeaderArray[0]?.nodes?.map((itemData: any) => (
                 <ProgramLeader
                   isOwner={isLeader}
                   action={itemData}

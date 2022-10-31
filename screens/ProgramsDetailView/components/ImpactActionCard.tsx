@@ -12,7 +12,12 @@ import { useRecoilState } from 'recoil';
 import { LanguageData } from 'services/state';
 import { LanguageTranslation } from 'utils/LanguageData';
 
-const ImpactActionCard = ({ onPressEvent, EventData, BackgroundColor }) => {
+interface Props {
+  onPressEvent?: any;
+  EventData?: any;
+  BackgroundColor?: any
+}
+const ImpactActionCard: React.FC<Props> = ({ onPressEvent, EventData, BackgroundColor }) => {
   const language = useRecoilState(LanguageData);
   let { userActions } = EventData;
   const [EndDate, setEndDate] = React.useState('');
@@ -33,8 +38,8 @@ const ImpactActionCard = ({ onPressEvent, EventData, BackgroundColor }) => {
           backgroundColor: userActions?.nodes[0]?.complete
             ? Colors.mainlyBlue
             : userActions?.nodes[0]?.actionStarted
-            ? Colors.accentCoral
-            : 'transparent',
+              ? Colors.accentCoral
+              : 'transparent',
         },
       ]}
       onPress={onPressEvent}

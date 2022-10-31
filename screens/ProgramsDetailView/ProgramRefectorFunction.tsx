@@ -1,4 +1,4 @@
-export const countValue = (item) => {
+export const countValue = (item: any) => {
   let value = item?.impactValue ?? item;
   if (value > 999 && value < 999999) {
     value = value / 1000;
@@ -21,9 +21,9 @@ export const ProgramImpact = (impactData: any) => {
       totalCount3 = 0;
     impactData?.trackActions?.nodes?.map(({ action }) => {
       if (action?.impactsByActionImpactActionIdAndImpactId?.nodes?.length > 0) {
-        action?.impactsByActionImpactActionIdAndImpactId?.nodes?.map((item) => {
+        action?.impactsByActionImpactActionIdAndImpactId?.nodes?.map((item: any) => {
           if (item?.dataTags) {
-            item?.dataTags?.map((value) => {
+            item?.dataTags?.map((value: any) => {
               if (
                 value === 'program-impact-1' ||
                 value === 'program-impact-3' ||
@@ -51,8 +51,8 @@ export const ProgramImpact = (impactData: any) => {
         });
       }
     });
-    array?.map((item) => {
-      item?.dataTags?.map((value) => {
+    array?.map((item: any) => {
+      item?.dataTags?.map((value: any) => {
         if (item?.tag === 'program-impact-1' && value === 'program-impact-display') {
           finalArray.push({
             ...item,
@@ -79,9 +79,9 @@ export const ProgramImpact = (impactData: any) => {
         }
       });
     });
-    let impact1 = finalArray?.find((item) => item.tag === 'program-impact-1');
-    let impact2 = finalArray?.find((item) => item.tag === 'program-impact-2');
-    let impact3 = finalArray?.find((item) => item.tag === 'program-impact-3');
+    let impact1 = finalArray?.find((item: any) => item.tag === 'program-impact-1');
+    let impact2 = finalArray?.find((item: any) => item.tag === 'program-impact-2');
+    let impact3 = finalArray?.find((item: any) => item.tag === 'program-impact-3');
     if (impact1) {
       impactArray.push(impact1);
     }

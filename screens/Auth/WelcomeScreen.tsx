@@ -37,7 +37,10 @@ import { CURRENT_USER_DATA, GET_ZIP_CODES } from 'modules/Auth';
 import { GET_SINGLE_TRACK_NAME, GET_USER_LOCATION } from 'modules/Program';
 import CustomLocationInput from './component/CustomLocationInput';
 
-const WelcomeScreen = ({ navigation }) => {
+interface Props {
+  navigation: any
+}
+const WelcomeScreen: React.FC<Props> = ({ navigation }) => {
   const language = useRecoilValue(LanguageData);
   const [locationTypeId, setLocationTypeId] = useState(null);
   const [apt, setApt] = useState('');
@@ -46,7 +49,7 @@ const WelcomeScreen = ({ navigation }) => {
   const [uploadingImage, setUploadingImage] = useState(false);
   const [UpdateUserSetting] = useMutation(UPDATE_USER_SETTINGS);
   const [createUserLocation] = useMutation(CREATE_USER_LOCATION);
-  const ParamsList = useRecoilValue(BranchParamsList);
+  const ParamsList: any = useRecoilValue(BranchParamsList);
   const [Coordinates, setCoordinates] = useState(null);
   const [cityName, setCityName] = useState('');
   const hasBranchDeepLinkValue = useRecoilValue(hasBranchDeepLink);
@@ -178,7 +181,7 @@ const WelcomeScreen = ({ navigation }) => {
 
   const imageUploading = () => {
     const ZipData = zipCodeData?.zipCodes?.nodes?.find(
-      (item) => parseInt(zipCode) === item?.zip
+      (item: any) => parseInt(zipCode) === item?.zip
     );
     (async () => {
       analytics.track('onboarding - address');

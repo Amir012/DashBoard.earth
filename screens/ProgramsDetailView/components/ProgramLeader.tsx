@@ -8,10 +8,10 @@ import { analytics } from 'services/analytics';
 import { useSegment } from 'hooks/useSegment';
 
 interface Props {
-  action: Action;
-  isOwner: any;
-  trackName:any;
-  groupName:any;
+  action?: any;
+  isOwner?: any;
+  trackName?: any;
+  groupName?: any;
   onPress(action: Action): void;
 }
 
@@ -19,29 +19,29 @@ const ProgramLeader: React.FC<Props> = ({ isOwner, action, onPress, trackName, g
   const array = action?.actor?.displayName.split(' ');
   const firstLetter = array[0]?.charAt(0)?.toUpperCase();
   const secondLetter = array[1]?.charAt(0)?.toUpperCase();
-  const {Segment} = useSegment();
+  const { Segment } = useSegment();
 
-  const callAnalytics = (myCode) => {
-    analytics.track('local leader contact information clicked', { 
-      trackName, 
+  const callAnalytics = (myCode: any) => {
+    analytics.track('local leader contact information clicked', {
+      trackName,
       groupName,
       md_code: myCode,
-      local_leader_display_name: action?.actor?.displayName 
+      local_leader_display_name: action?.actor?.displayName
     });
-    Segment.trackWithProperties('local leader contact information clicked', { 
-      trackName, 
+    Segment.trackWithProperties('local leader contact information clicked', {
+      trackName,
       groupName,
       md_code: myCode,
-      local_leader_display_name: action?.actor?.displayName 
+      local_leader_display_name: action?.actor?.displayName
     });
   }
 
   const onLinkPress = (url) => {
-    if(url.includes("@")){
+    if (url.includes("@")) {
       callAnalytics("mailto")
       Linking.openURL(url);
     }
-    else{
+    else {
       callAnalytics("tel")
       Linking.openURL(url)
     }
