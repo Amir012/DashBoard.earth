@@ -1,22 +1,19 @@
 import React from 'react';
-import { ScrollView, View, Image, StyleSheet, Platform } from 'react-native';
+import { ScrollView, View, Image, Platform } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Header from 'components/Header';
 import TitleText from 'components/TitleText';
 import Button from 'components/Button';
-import Colors from 'constants/Colors';
-import { RouteProp } from '@react-navigation/native';
 import { images } from 'assets/images';
-import { ParamList } from 'navigation/tabs/types';
-import { StackNavigationProp } from '@react-navigation/stack';
 import * as Linking from 'expo-linking';
 import Constants from 'expo-constants';
+import { styles } from './styles';
 
 interface Props {
-  route: RouteProp<ParamList, 'AppUpdateScreen'>;
-  navigation: StackNavigationProp<ParamList, 'AppUpdateScreen'>;
+  route: any;
+  navigation: any;
 }
-const AppUpdateScreen: React.FC<Props> = ({ navigation }) => {
+const AppUpdateScreen: React.FC<Props> = () => {
   const updateHandler = () => {
     if (Platform.OS === 'ios') {
       const APPLE_PACKAGE_NAME = '1444355623'; //APPLE ID HERE
@@ -28,19 +25,19 @@ const AppUpdateScreen: React.FC<Props> = ({ navigation }) => {
   };
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={styles.updateContainer}>
       <ScrollView contentContainerStyle={{ flexGrow: 1, justifyContent: 'center' }}>
         <Header
           title="DASHBOARD.EARTH"
-          containerStyle={styles.header}
-          titleStyle={styles.headerTitle}
+          containerStyle={styles.updateHeader}
+          titleStyle={styles.updateHeaderTitle}
         />
-        <View style={styles.content}>
+        <View style={styles.updateContent}>
           <Image source={images.onboarding1} />
-          <TitleText style={styles.onboardingText}>
+          <TitleText style={styles.updateOnboardingText}>
             Please update{'\n'} the app to {'\n'}continue using {'\n'}Dashboard Earth
           </TitleText>
-          <View style={styles.bottomContent}>
+          <View style={styles.updateBottomContent}>
             <Button
               type="primary"
               label="update"
@@ -54,38 +51,4 @@ const AppUpdateScreen: React.FC<Props> = ({ navigation }) => {
     </SafeAreaView>
   );
 };
-
-const styles = StyleSheet.create({
-  header: {
-    marginTop: 25,
-  },
-  container: {
-    flex: 1,
-    backgroundColor: Colors.lightGround400,
-  },
-  headerTitle: {
-    fontSize: 24,
-    color: Colors.onboardingTitle,
-  },
-  content: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingTop: 15,
-  },
-  bottomContent: {
-    width: '100%',
-    alignItems: 'center',
-    marginVertical: 10,
-    paddingHorizontal: 25,
-  },
-  onboardingText: {
-    textAlign: 'center',
-    fontSize: 32,
-    padding: 15,
-    fontWeight: 'bold',
-    color: Colors.textColor,
-    textTransform: 'none',
-  },
-});
 export default AppUpdateScreen;

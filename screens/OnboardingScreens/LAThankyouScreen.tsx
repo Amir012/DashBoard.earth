@@ -8,7 +8,11 @@ import { useRecoilValue } from 'recoil';
 import { LanguageData } from 'services/state';
 import Button from 'components/Button';
 
-const LAThankYouScreen = ({ navigation, route }) => {
+interface Props {
+  navigation: any;
+  route: any;
+}
+const LAThankYouScreen: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
   const key = route?.params?.key;
 

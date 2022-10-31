@@ -1,7 +1,5 @@
 import React, { useCallback, useState } from 'react';
 import { ScrollView, View, ImageBackground, Dimensions } from 'react-native';
-import { StackNavigationProp } from '@react-navigation/stack';
-import { RootStackParamList } from 'navigation/types';
 import Header from 'components/Header';
 import HeaderLanguage from 'components/HeaderLanguage';
 import TitleText from 'components/TitleText';
@@ -16,7 +14,7 @@ import { LanguageData } from 'services/state';
 import { styles } from './styles';
 
 interface Props {
-  navigation: StackNavigationProp<RootStackParamList, 'Onboarding1'>;
+  navigation: any;
 }
 const OnboardingFirstScreen: React.FC<Props> = ({ navigation }) => {
   const { Segment } = useSegment();

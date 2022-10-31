@@ -19,7 +19,9 @@ import { useSegment } from 'hooks/useSegment';
 import { sharedStyles } from './shared';
 import CustomOnboardingGoalCard from './components/CustomOnboaringGoalCard';
 
-interface Props { }
+interface Props {
+  navigation: any
+}
 
 const OnboardingGoal: React.FC<Props> = ({ navigation }) => {
   const language = useRecoilValue(LanguageData);

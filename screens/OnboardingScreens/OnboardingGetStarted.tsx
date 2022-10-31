@@ -35,7 +35,9 @@ import {
   USER_LOCATION_TYPE,
 } from 'modules/Actions';
 
-interface Props { }
+interface Props {
+  navigation: any;
+}
 
 const OnboardingWelcome: React.FC<Props> = ({ navigation }) => {
   const [languageSelection, setLanguageSelection] = useState(false);
@@ -46,7 +48,7 @@ const OnboardingWelcome: React.FC<Props> = ({ navigation }) => {
   const language = useRecoilValue(LanguageData);
   const { Segment } = useSegment();
   const [loading, setLoading] = useState(true);
-  const ParamsList = useRecoilValue(BranchParamsList);
+  const ParamsList: any = useRecoilValue(BranchParamsList);
 
   const [userLanguage, { data, loading: langugaeLoading }] = useLazyQuery(
     GET_LANGUAGE_VARIABLES,
@@ -184,6 +186,7 @@ const OnboardingWelcome: React.FC<Props> = ({ navigation }) => {
               right
               title={'DASHBOARD.EARTH'}
               onPressLangugae={handleLanguage}
+              onPressBack={() => { }}
             />
             <SelectLanguageModal
               Visibility={languageSelection}

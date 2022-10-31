@@ -17,7 +17,11 @@ import { useRecoilValue } from 'recoil';
 import { LanguageData } from 'services/state';
 import { styles } from './styles';
 
-const SendEmailScreen: React.FC = ({ navigation }) => {
+interface Props {
+  navigation: any
+}
+
+const SendEmailScreen: React.FC<Props> = ({ navigation }) => {
   const language = useRecoilValue(LanguageData);
   const handleNavigation = () => {
     navigation.navigate('SignIn');

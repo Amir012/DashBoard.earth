@@ -2,7 +2,12 @@ import React from 'react';
 import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplete';
 import { locationStyle } from '../styles';
 
-const CustomLocationInput = ({ onPress, placeholder }) => {
+interface Props {
+  onPress: any;
+  placeholder: string
+}
+
+const CustomLocationInput: React.FC<Props> = ({ onPress, placeholder }) => {
   return (
     <GooglePlacesAutocomplete
       styles={locationStyle}

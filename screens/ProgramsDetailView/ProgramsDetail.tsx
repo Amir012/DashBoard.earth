@@ -103,11 +103,11 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
     language[0]
   );
 
-  React.useEffect(()=>{
-    if(route?.params?.previousScreen === 'ProgramCongrats'){
+  React.useEffect(() => {
+    if (route?.params?.previousScreen === 'ProgramCongrats') {
       setJoinNewPath(true);
     }
-  },[route])
+  }, [route])
 
   const { data, loading, error } = useQuery(GET_PROGRAM_TRACK_ACTIONS, {
     variables: { trackId, userId: loggedInUserId, location: userLocation },

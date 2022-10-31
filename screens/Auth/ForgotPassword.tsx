@@ -21,9 +21,13 @@ import { LanguageData } from 'services/state';
 import LoadingButton from 'components/LoadinButton';
 import { styles } from './styles';
 
-const ForgotPasswordScreen: React.FC = ({ navigation }) => {
+interface Props {
+  navigation: any
+}
+
+const ForgotPasswordScreen: React.FC<Props> = ({ navigation }) => {
   const language = useRecoilValue(LanguageData);
-  const passwordRef = useRef(null);
+  const passwordRef = useRef<HTMLHeadingElement>(null);
   const [email, setEmail] = useState('');
   const [emailError, setEmailError] = useState<string | undefined>(undefined);
 
@@ -84,7 +88,7 @@ const ForgotPasswordScreen: React.FC = ({ navigation }) => {
               autoCapitalize='none'
             />
             {loading ? (
-              <LoadingButton />
+              <LoadingButton containerStyle={styles.forgotButton} />
             ) : (
               <Button
                 style={styles.forgotButton}

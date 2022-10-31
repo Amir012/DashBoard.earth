@@ -21,7 +21,10 @@ import { analytics } from 'services/analytics';
 import { useSegment } from 'hooks/useSegment';
 import { sharedStyles } from './shared';
 
-interface Props { }
+interface Props {
+  navigation: any;
+  route: any;
+}
 
 const OnboardingWin: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
