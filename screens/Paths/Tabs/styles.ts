@@ -273,6 +273,13 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 26,
     marginTop: 29,
   },
+  emptyTextOne: {
+    ...Typography.HeadingMedium,
+    color: Colors.primaryGround900,
+    textAlign: 'center',
+    paddingHorizontal: 26,
+    marginTop: 9,
+  },
   emptyPathView: {
     flexGrow: 1,
     backgroundColor: Colors.waterGreen,

@@ -351,7 +351,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
     if (previousScreen) {
       navigation.replace("ProgramDiscoveryList");
     } else {
-      navigation.goBack();
+      navigation.replace("ProgramDiscoveryList");
     }
   };
 
