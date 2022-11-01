@@ -1,6 +1,6 @@
 import Colors from 'constants/Colors';
 import React from 'react';
-import { View, StyleSheet, StyleProp, ViewStyle, Image } from 'react-native';
+import { View, StyleSheet, StyleProp, ViewStyle, Image, TextStyle } from 'react-native';
 import { Duration } from 'modules/types';
 import TitleText from '../TitleText';
 import { images } from '../../assets/images';
@@ -8,9 +8,11 @@ import { images } from '../../assets/images';
 interface Props {
   duration: Partial<Duration>;
   style?: StyleProp<ViewStyle>;
+  icon?: any;
+  textStyle?: StyleProp<TextStyle>
 }
 
-const DurationComponent: React.FC<Props> = ({ duration, style }) => {
+const DurationComponent: React.FC<Props> = ({ duration, style, icon, textStyle }) => {
   if (!duration) return null;
   const { seconds, minutes, hours } = duration;
   return (

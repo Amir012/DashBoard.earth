@@ -8,28 +8,34 @@ import { countValue } from '../ProgramRefectorFunction';
 import { default as ProgressImage } from 'react-native-image-progress';
 import { ActivityIndicator } from 'react-native-paper';
 import { styles } from './styles';
-const ObjectCard = ({ data, ObjectImpact, loading }) => {
+
+interface Props {
+  data?: any;
+  ObjectImpact?: any;
+  loading?: boolean
+}
+const ObjectCard: React.FC<Props> = ({ data, ObjectImpact, loading }) => {
   const language = useRecoilState(LanguageData);
   const [impactData, setImpactData] = useState([]);
 
   React.useEffect(() => {
     const arr: any = [];
-    ObjectImpact?.objects?.nodes?.map((item) => arr.push(item));
+    ObjectImpact?.objects?.nodes?.map((item: any) => arr.push(item));
     setImpactData(arr);
   }, [ObjectImpact]);
 
-  const getImpactUnitValue = (impact) => {
+  const getImpactUnitValue = (impact: any) => {
     let DataArray: any = [];
     let count: number = 0;
     let imp;
     const data = impact?.type?.impactsByImpactObjectTypeId?.nodes?.find(({ dataTags }) =>
-      dataTags?.find((item) => item === 'order-1')
+      dataTags?.find((item: any) => item === 'order-1')
     );
     const result = impactData?.filter((item) => item?.id === impact?.id);
     if (result) {
       result?.map((val) =>
-        val?.userActions?.nodes?.map((vals) =>
-          vals?.userActionItems?.nodes?.map((items) => DataArray?.push(items))
+        val?.userActions?.nodes?.map((vals: any) =>
+          vals?.userActionItems?.nodes?.map((items: any) => DataArray?.push(items))
         )
       );
       DataArray.map(({ numeric }) => {
@@ -46,18 +52,18 @@ const ObjectCard = ({ data, ObjectImpact, loading }) => {
     return countValue(imp);
   };
 
-  const getDescription = (impact) => {
+  const getDescription = (impact: any) => {
     const data = impact?.type?.impactsByImpactObjectTypeId?.nodes?.find(({ dataTags }) =>
-      dataTags?.find((item) => item === 'order-1')
+      dataTags?.find((item: any) => item === 'order-1')
     );
     if (data) {
       return data?.description;
     }
   };
 
-  const getRichDescription = (impact) => {
+  const getRichDescription = (impact: any) => {
     const data = impact?.type?.impactsByImpactObjectTypeId?.nodes?.find(({ dataTags }) =>
-      dataTags?.find((item) => item === 'order-1')
+      dataTags?.find((item: any) => item === 'order-1')
     );
     if (data) {
       return data?.richDescription;

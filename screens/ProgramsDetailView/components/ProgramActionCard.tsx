@@ -19,15 +19,17 @@ import { styles } from './styles';
 
 
 interface Props {
-  action: Action;
+  action?: any;
   onPress(action: Action): void;
-  disabled: boolean;
-  trackName: any;
-  goals: object;
-  trackActions: any;
-  BackgroundColor: any;
-  containerStyle: any;
-  trackTitle: string;
+  disabled?: boolean;
+  trackName?: any;
+  goals?: object;
+  trackActions?: any;
+  BackgroundColor?: any;
+  containerStyle?: any;
+  trackTitle?: string;
+  completors?: any;
+  screenName?: string
 }
 
 const ProgramActionCard: React.FC<Props> = ({
@@ -88,7 +90,7 @@ const ProgramActionCard: React.FC<Props> = ({
     onPress(action);
   }, []);
 
-  React.useEffect(() => {}, []);
+  React.useEffect(() => { }, []);
   const hyphenatedTitle = useMemo(() => hyphenate(title), [title]);
 
   const handleImage = () => {
@@ -104,8 +106,8 @@ const ProgramActionCard: React.FC<Props> = ({
           backgroundColor: userActions?.nodes[0]?.complete
             ? Colors.mainlyBlue
             : userActions?.nodes[0]?.actionStarted
-            ? Colors.accentCoral
-            : 'transparent',
+              ? Colors.accentCoral
+              : 'transparent',
         },
         containerStyle,
       ]}
@@ -147,8 +149,8 @@ const ProgramActionCard: React.FC<Props> = ({
                 totalCount={allUserActions?.totalCount ?? 'undefined'}
               />
               {action?.timeRequired === null ||
-              (action?.timeRequired?.hours === 0 &&
-                action?.timeRequired?.minutes === 0) ? null : (
+                (action?.timeRequired?.hours === 0 &&
+                  action?.timeRequired?.minutes === 0) ? null : (
                 <Duration
                   icon={<Time />}
                   textStyle={{
@@ -184,7 +186,7 @@ const ProgramActionCard: React.FC<Props> = ({
         </View>
       </View>
       {userActions?.nodes[0]?.complete ||
-      userActions?.nodes[0]?.actionStarted ? (
+        userActions?.nodes[0]?.actionStarted ? (
         <View style={{ height: 47, justifyContent: 'center' }}>
           <RegularText
             style={[styles.programActionButtonText, Typography.Label]}

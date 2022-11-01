@@ -28,7 +28,7 @@ interface Props {
 const SignInScreen: React.FC<Props> = ({ navigation }) => {
   const [PVisible, setPVisible] = useState(true);
   const language = useRecoilValue(LanguageData);
-  const passwordRef = useRef<HTMLHeadingElement>(null);
+  const passwordRef = useRef<HTMLButtonElement>(null);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const setUserId = useSetRecoilState(LoggedInUserId);

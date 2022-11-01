@@ -28,6 +28,8 @@ const MorePathTab = ({ programList, loading, navigation, GroupsData }) => {
   const subTitle = LanguageTranslation('ALL_PATHS_SUBTITLE', language);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const { Segment } = useSegment();
+  const morePathTitle = LanguageTranslation('MORE_PATHS_ALL_PATHS', language);
+  const morePathCheckBack = LanguageTranslation('MORE_PATHS_CHECK_BACK', language);
 
   useEffect(() => {
     analytics.track('Visited More Paths');
@@ -78,8 +80,10 @@ const MorePathTab = ({ programList, loading, navigation, GroupsData }) => {
             <Union />
           </View>
           <Text style={styles.emptyText}>
-            {`WOW! YOU’VE JOINED ALL \nOF THE PATHS AVAILABLE IN \nYOUR AREA.\n
-CHECK BACK TO SEE WHEN NEW PATHS ARE ADDED.`}
+            {morePathTitle ? morePathTitle : `WOW! YOU’VE JOINED ALL \nOF THE PATHS AVAILABLE IN \nYOUR AREA.`}
+          </Text>
+          <Text style={styles.emptyTextOne}>
+            {morePathCheckBack ? morePathCheckBack : `CHECK BACK TO SEE WHEN NEW PATHS ARE ADDED.`}
           </Text>
         </View>
         <Image

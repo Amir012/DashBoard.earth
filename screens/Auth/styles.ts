@@ -1,6 +1,6 @@
 import Colors from 'constants/Colors';
 import Typography from 'constants/Typography';
-import { Dimensions, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
   SignIncontainer: {
