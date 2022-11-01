@@ -10,8 +10,8 @@ import {
 } from 'react-native';
 import { styles } from './styles';
 import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplete';
-import { useRecoilState, useRecoilValue } from 'recoil';
-import { LanguageData, UserInfo } from 'services/state';
+import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
+import { LanguageData, UserInfo, UserSavedLocation } from 'services/state';
 import { LanguageTranslation } from 'utils/LanguageData';
 import CustomBackButton from 'screens/youScreen/components/CustomBackButton';
 import Input from 'components/Input';
@@ -34,6 +34,7 @@ const UserAccountDetails: React.FC<Props> = ({ navigation, route }) => {
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
   const [selectedAddress, setSelectedAddress] = useState();
+  const setLocation = useSetRecoilState(UserSavedLocation);
   const [email, setEmail] = useState('');
   const [loading, setLoading] = useState(false);
   const [Coordinates, setCoordinates] = useState(null);
@@ -96,6 +97,12 @@ const UserAccountDetails: React.FC<Props> = ({ navigation, route }) => {
           coordinates: [Coordinates?.lat, Coordinates?.lng],
         },
       },
+    }).then((response)=>{
+      let locationData = {
+        type: 'Point',
+        coordinates: [Coordinates?.lat, Coordinates?.lng],
+      };
+      setLocation(locationData);
     });
     const displayName = `${firstName} ${lastName?.charAt(0)?.toUpperCase()}`;
     await updateUser({
