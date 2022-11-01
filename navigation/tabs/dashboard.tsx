@@ -2,7 +2,6 @@ import React from 'react';
 import { createStackNavigator } from '@react-navigation/stack';
 import { DashboardTabParamList } from './types';
 import { LanguageTranslation } from 'utils/LanguageData';
-import { ProfileSettings } from 'screens/Profile';
 import UserAvatarScreen from 'screens/UserAvatarScreen';
 import AccountDeletionScreen from 'screens/Profile/AccountDeletion/AccountDeleteScreen';
 import DeleteQueryScreen from 'screens/Profile/AccountDeletion/DeleteQueryScreen';
@@ -68,19 +67,6 @@ const DashboardNavigator = ({ navigation }) => {
         component={UserAvatarScreen}
         options={{
           headerShown: false,
-        }}
-      />
-      <DashboardStack.Screen
-        name="Settings"
-        component={ProfileSettings}
-        options={{
-          headerShown: false,
-          headerBackTitleVisible: false,
-          headerTintColor: Colors.black,
-          headerStyle: {
-            backgroundColor: Colors.lightGreen,
-          },
-          title: `${LanguageTranslation('SETTINGS', language[0])}`,
         }}
       />
       <DashboardStack.Screen

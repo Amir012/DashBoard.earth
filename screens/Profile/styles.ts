@@ -3,54 +3,9 @@ import Colors from 'constants/Colors';
 import Typography from 'constants/Typography';
 
 export const styles = StyleSheet.create({
-  settingContainer: {
-    flex: 1,
-    backgroundColor: Colors.warmNeutralGround,
-  },
-  settingInner: {
-    flex: 1,
-    paddingTop: 25,
-    justifyContent: 'space-between',
-  },
-  settingHeaderTitle: {
-    marginTop: 26,
-    color: Colors.primaryGround900,
-    paddingLeft: 26,
-  },
-  settingBackButton: {
-    paddingLeft: 26,
-    marginTop: 26,
-  },
-  settingInput: {
-    color: Colors.black,
-  },
-  settingCredentialContainer: {
-    paddingTop: 25,
-    paddingHorizontal: 12,
-  },
-  settingTermsContainer: {
-    alignItems: 'center',
-    marginTop: 20,
-  },
-  settingTermsLinkText: {
-    fontSize: 13,
-    lineHeight: 20,
-    color: Colors.boldBlue,
-    textDecorationLine: 'underline',
-  },
-  settingBottom: {
-    paddingHorizontal: 25,
-    marginBottom: 14,
-  },
-
   // Form Download Screen
   formMainView: {
     flex: 1,
-    backgroundColor: Colors.warmNaturalType,
-  },
-  formContainer: {
-    marginTop: 35,
-    flexGrow: 1,
     backgroundColor: Colors.warmNaturalType,
   },
   formUserName: {
@@ -82,6 +37,7 @@ export const styles = StyleSheet.create({
     flex: 1,
   },
   formTitle: {
+    ...Typography.HeadingSmall,
     color: Colors.primaryGround900,
   },
   formButtonHeight: {

@@ -2,12 +2,16 @@ import React from 'react';
 import { View, Text, ScrollView, Image } from 'react-native';
 import { styles } from './styles';
 import { LanguageTranslation } from 'utils/LanguageData';
-import { useRecoilState } from 'recoil';
+import { useRecoilValue } from 'recoil';
 import { LanguageData } from 'services/state';
 import Button from 'components/Button';
 
-const DeleteConfirmationScreen: React.FC = ({ navigation }) => {
-  const language = useRecoilState(LanguageData);
+interface Props {
+  navigation: any
+}
+
+const DeleteConfirmationScreen: React.FC<Props> = ({ navigation }) => {
+  const language = useRecoilValue(LanguageData);
 
   const handleSubmit = () => {
     navigation.reset({
@@ -20,10 +24,10 @@ const DeleteConfirmationScreen: React.FC = ({ navigation }) => {
     <View style={styles.confirmationMain}>
       <ScrollView style={styles.confirmationScroll}>
         <Text style={styles.confirmationTitle}>
-          {LanguageTranslation('COME_BACK_SOON', language[0])}
+          {LanguageTranslation('COME_BACK_SOON', language)}
         </Text>
         <Text style={styles.confirmationDes}>
-          {LanguageTranslation('COME_BACK_SOON_SUBTITLE', language[0])}
+          {LanguageTranslation('COME_BACK_SOON_SUBTITLE', language)}
         </Text>
         <Image
           resizeMode="cover"
@@ -33,7 +37,7 @@ const DeleteConfirmationScreen: React.FC = ({ navigation }) => {
         <Button
           style={styles.confirmationBtn}
           onPress={handleSubmit}
-          label={LanguageTranslation('COME_BACK_SOON_BUTTON', language[0])}
+          label={LanguageTranslation('COME_BACK_SOON_BUTTON', language)}
         />
       </ScrollView>
     </View>
