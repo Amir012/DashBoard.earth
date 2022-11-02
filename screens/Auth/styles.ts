@@ -167,10 +167,10 @@ export const styles = StyleSheet.create({
   },
   LaAddressBtn: {
     backgroundColor: Colors.lightGreen,
-    bottom: 40,
+    bottom: 80,
     width: '88%',
     alignSelf: 'center',
-    position: 'absolute',
+    // position: 'absolute',
   },
 });
 

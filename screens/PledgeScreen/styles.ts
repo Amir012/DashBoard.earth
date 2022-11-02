@@ -26,7 +26,7 @@ export const styles = StyleSheet.create({
   pledgeTitle: {
     marginHorizontal: 26,
     textAlign: 'center',
-    marginTop: 13,
+    marginTop: 26,
     ...Typography.HeadingMedium,
     color: Colors.primaryGround900,
   },
