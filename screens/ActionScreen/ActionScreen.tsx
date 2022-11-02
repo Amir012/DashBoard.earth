@@ -80,7 +80,10 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const SetBranchDeepLink = useSetRecoilState(hasBranchDeepLink);
   const getObjectList = useRecoilValue(ObjectArrayList);
   const setFromYouTab = useSetRecoilState(FromYouTab);
-  const trackId = useRecoilValue(TrackId);
+  let trackId:any = useRecoilValue(TrackId);
+  if(!trackId){
+    trackId = route?.params?.trackId;
+  }
   let id: any;
   let objectId: any;
   let objectArrayList: any;
