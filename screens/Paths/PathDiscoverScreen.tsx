@@ -230,7 +230,7 @@ const PathDiscoverScreen = ({ navigation, route }) => {
   useEffect(() => {
     if (programTrackData && !programTrackLoading) {
       setProgramTrackListFun();
-      ProgramListFun();
+      // ProgramListFun();
     }
   }, [programTrackData, programTrackLoading]);
 
@@ -262,82 +262,15 @@ const PathDiscoverScreen = ({ navigation, route }) => {
 
       let array: any = [];
       let finalArray: any = [];
-      let exist = false;
       programTrackData?.tracks?.nodes?.filter((item: any) => array.push(item));
       programTrackData?.TrackWithoutFilter?.nodes?.filter((item: any) => {
-        if (item?.bounds === null) {
-          array.push(item);
-        }
-      });
-      const unique = [
-        ...new Set(
-          localeLeader?.map(
-            (item: any) =>
-              item?.entity?.tracksByTrackGroupGroupIdAndTrackId?.nodes[0]?.id
-          )
-        ),
-      ];
-      unique?.map((child) => {
-        array?.map((value: any) => {
-          if (value?.id === child) {
-            exist = true;
-          }
-        });
-        if (!exist) {
-          programTrackData?.TrackWithoutFilter?.nodes?.map((item: any) => {
-            if (item?.id === child) {
-              array.push(item);
-            }
-          });
-        }
-      });
-      array?.map((item: any) => {
-        let existTrack = programTrackData?.userTracks?.nodes?.find(
-          (value: any) => value?.trackId === item?.id
+        let existTrack = array?.find(
+          (value: any) => value?.id === item?.id
         );
-        if (!existTrack) {
-          finalArray.push(item);
-        }
-      });
-      finalArray.sort(function (a: any, b: any) {
-        return a?.feedOrder - b?.feedOrder;
-      });
-      setProgramsList([...finalArray]);
-      setLoadingMorePath(false);
-    }
-  };
-
-  const ProgramListFun = () => {
-    let array: any = [];
-    let finalArray: any = [];
-    let exist = false;
-    if (!programTrackLoading && programTrackData) {
-      programTrackData?.tracks?.nodes?.filter((item: any) => array.push(item));
-      programTrackData?.TrackWithoutFilter?.nodes?.filter((item: any) => {
-        if (item?.bounds === null) {
-          array.push(item);
-        }
-      });
-      const unique = [
-        ...new Set(
-          localeLeader?.map(
-            (item: any) =>
-              item?.entity?.tracksByTrackGroupGroupIdAndTrackId?.nodes[0]?.id
-          )
-        ),
-      ];
-      unique?.map((child) => {
-        array?.map((value: any) => {
-          if (value?.id === child) {
-            exist = true;
+        if(!existTrack){
+          if (item?.bounds === undefined || item?.bounds === null) {
+            array.push(item);
           }
-        });
-        if (!exist) {
-          programTrackData?.TrackWithoutFilter?.nodes?.map((item: any) => {
-            if (item?.id === child) {
-              array.push(item);
-            }
-          });
         }
       });
       array?.map((item: any) => {
