@@ -42,7 +42,7 @@ const PledgeShareScreen = ({ route, navigation }) => {
     await Share.share(
       {
         title: `${title}`,
-        message: `${title}${url}`,
+        message: `${title}\n${url}`,
         // url: imageURlIS,
       },
       {
