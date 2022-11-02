@@ -80,8 +80,8 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const SetBranchDeepLink = useSetRecoilState(hasBranchDeepLink);
   const getObjectList = useRecoilValue(ObjectArrayList);
   const setFromYouTab = useSetRecoilState(FromYouTab);
-  let trackId:any = useRecoilValue(TrackId);
-  if(!trackId){
+  let trackId: any = useRecoilValue(TrackId);
+  if (!trackId) {
     trackId = route?.params?.trackId;
   }
   let id: any;
@@ -105,7 +105,6 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
       getObjectList?.objectArrayList || route?.params?.objectArrayList;
     Saved = route?.params?.Saved;
   }
-
   const { deepLinkData, ownerId } = route?.params;
   const setNewUserAction = useSetRecoilState(newUserActionState);
   const SetuserActionState = useSetRecoilState(userActionState);
@@ -207,7 +206,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
             step?.itemType?.slug?.trim() != 'action-congratulation-impact' &&
             step?.itemType?.slug?.trim() != 'notification-request' &&
             step?.itemType?.slug?.trim() !=
-              'action-congratulation-impact-you-screen' &&
+            'action-congratulation-impact-you-screen' &&
             step?.itemOrder !== 0 &&
             step?.itemOrder !== null
           ) {
@@ -342,7 +341,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
           if (
             objectArrayList?.length > 0 &&
             objectArrayList?.length >
-              InCompleteuserActionsData?.userActions?.nodes?.length
+            InCompleteuserActionsData?.userActions?.nodes?.length
           ) {
             objectArrayList?.map((item) => {
               createUserAction(item);
