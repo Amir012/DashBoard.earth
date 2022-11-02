@@ -4,13 +4,14 @@ import { locationStyle } from '../styles';
 
 interface Props {
   onPress: any;
-  placeholder: string
+  placeholder: string;
+  style?: any
 }
 
-const CustomLocationInput: React.FC<Props> = ({ onPress, placeholder }) => {
+const CustomLocationInput: React.FC<Props> = ({ onPress, placeholder, style }) => {
   return (
     <GooglePlacesAutocomplete
-      styles={locationStyle}
+      styles={style ? style : locationStyle}
       disableScroll={false}
       listViewDisplayed={true}
       enablePoweredByContainer={false}

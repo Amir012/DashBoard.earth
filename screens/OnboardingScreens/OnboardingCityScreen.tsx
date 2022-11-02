@@ -111,6 +111,7 @@ const OnboardingCityScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const notFilledLA = city?.length === 0;
 
+
   return (
     <View style={styles.LaCityMain}>
       <Image
@@ -157,8 +158,8 @@ const OnboardingCityScreen: React.FC<Props> = ({ navigation, route }) => {
                 ? description
                 : LanguageTranslation('Search', language)
             }
-            onPress={(details: any) => {
-              setCity(details?.name);
+            onPress={(details: any, data: any) => {
+              setCity(data?.name || details?.description);
             }}
             textInputProps={{
               clearButtonMode: false,

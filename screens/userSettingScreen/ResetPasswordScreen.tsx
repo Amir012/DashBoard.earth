@@ -1,7 +1,7 @@
 import React, { useState, useCallback } from 'react';
 import { View, Text, Image, ImageBackground } from 'react-native';
 import { styles } from './styles';
-import { useRecoilState, useRecoilValue } from 'recoil';
+import { useRecoilValue } from 'recoil';
 import { LanguageData, UserInfo } from 'services/state';
 import { LanguageTranslation } from 'utils/LanguageData';
 import CustomBackButton from 'screens/youScreen/components/CustomBackButton';
@@ -14,16 +14,20 @@ import { useMutation } from '@apollo/client';
 import { FORGOT_PASWORD, LoginResponse } from 'modules/Auth';
 import LoadingButton from 'components/LoadinButton';
 
-const ResetPasswordScreen: React.FC<Props> = ({ navigation, route }) => {
-  const data = useRecoilValue(UserInfo);
-  const language = useRecoilState(LanguageData);
+interface Props {
+  navigation: any
+}
+
+const ResetPasswordScreen: React.FC<Props> = ({ navigation }) => {
+  const data = useRecoilValue<any>(UserInfo);
+  const language = useRecoilValue(LanguageData);
   const [email, setEmail] = useState('');
   const [emailError, setEmailError] = useState<string | undefined>(undefined);
   const [forgotPassword, { loading }] = useMutation<LoginResponse>(FORGOT_PASWORD);
 
   const HandleResetPassword = useCallback(() => {
     if (!isEmailValid(email)) {
-      setEmailError(`${LanguageTranslation('email_incorrect_format', language[0])}`);
+      setEmailError(`${LanguageTranslation('email_incorrect_format', language)}`);
       return;
     }
     (async () => {
@@ -34,9 +38,6 @@ const ResetPasswordScreen: React.FC<Props> = ({ navigation, route }) => {
     })();
   }, [email]);
 
-  const handleSettingNavigation = () => {
-    navigation.goBack();
-  };
   const handleBackNavigation = () => {
     navigation.goBack();
   };
@@ -44,12 +45,12 @@ const ResetPasswordScreen: React.FC<Props> = ({ navigation, route }) => {
     <View style={styles.resetPasswordMain}>
       <CustomBackButton
         onPress={handleBackNavigation}
-        onPressSetting={handleSettingNavigation}
+        onPressSetting={handleBackNavigation}
         containerStyle={{ marginTop: 48 }}
       />
       <Text style={styles.resetPasswordTitle}>
         {data?.getCurrentUser?.displayName
-          ? `${LanguageTranslation('HEY', language[0])} ${data?.getCurrentUser?.displayName}`
+          ? `${LanguageTranslation('HEY', language)} ${data?.getCurrentUser?.displayName}`
           : null}
       </Text>
       <ImageBackground
@@ -66,14 +67,14 @@ const ResetPasswordScreen: React.FC<Props> = ({ navigation, route }) => {
           }
         />
         <Text style={styles.resetPasswordHeading}>
-          {LanguageTranslation('RESET_YOUR_PASSWORD', language[0])}
+          {LanguageTranslation('RESET_YOUR_PASSWORD', language)}
         </Text>
         <Text style={styles.resetPasswordDes}>
-          {LanguageTranslation('RESET_YOUR_PASSWORD_TEXT', language[0])}
+          {LanguageTranslation('RESET_YOUR_PASSWORD_TEXT', language)}
         </Text>
         <Input
           right={<TextInput.Icon name={'email'} color={Colors.iconGray} />}
-          label={LanguageTranslation('ENTER_EMAIL', language[0])}
+          label={LanguageTranslation('ENTER_EMAIL', language)}
           error={emailError}
           errorStyle={{ marginLeft: 26 }}
           inputStyle={styles.inputOne}
@@ -91,7 +92,7 @@ const ResetPasswordScreen: React.FC<Props> = ({ navigation, route }) => {
           <Button
             onPress={HandleResetPassword}
             disabled={!email}
-            label={LanguageTranslation('SEND_EMAIL', language[0])}
+            label={LanguageTranslation('SEND_EMAIL', language)}
             style={styles.resetPasswordBtn}
           />
         )}

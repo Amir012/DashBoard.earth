@@ -3,6 +3,13 @@ import { Text, TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
 import GoArrow from 'assets/svg/GoArrow.svg';
 
+interface Props {
+  title: string;
+  description: string;
+  onPress: any;
+  containerStyle?: any;
+}
+
 const SettingButton: React.FC<Props> = ({ onPress, containerStyle, title, description }) => {
   return (
     <TouchableOpacity onPress={onPress} style={[styles.settingButton, containerStyle]}>

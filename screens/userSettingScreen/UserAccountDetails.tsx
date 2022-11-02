@@ -8,8 +8,7 @@ import {
   KeyboardAvoidingView,
   Platform,
 } from 'react-native';
-import { styles } from './styles';
-import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplete';
+import { locationStyle, styles } from './styles';
 import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
 import { LanguageData, UserInfo, UserSavedLocation } from 'services/state';
 import { LanguageTranslation } from 'utils/LanguageData';
@@ -19,7 +18,6 @@ import { ActivityIndicator, TextInput } from 'react-native-paper';
 import Colors from 'constants/Colors';
 import * as Location from 'expo-location';
 import Button from 'components/Button';
-import Typography from 'constants/Typography';
 import { useMutation, useQuery } from '@apollo/client';
 import {
   CURRENT_USER_DATA,
@@ -27,17 +25,22 @@ import {
   UPDATE_USER_PROFILE_DATA,
 } from 'modules/Auth';
 import LoadingButton from 'components/LoadinButton';
+import CustomLocationInput from 'screens/Auth/component/CustomLocationInput';
 
-const UserAccountDetails: React.FC<Props> = ({ navigation, route }) => {
-  const data = useRecoilValue(UserInfo);
+interface Props {
+  navigation: any
+}
+
+const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
+  const data = useRecoilValue<any>(UserInfo);
   const language = useRecoilState(LanguageData);
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
-  const [selectedAddress, setSelectedAddress] = useState();
+  const [selectedAddress, setSelectedAddress] = useState<any>();
   const setLocation = useSetRecoilState(UserSavedLocation);
   const [email, setEmail] = useState('');
   const [loading, setLoading] = useState(false);
-  const [Coordinates, setCoordinates] = useState(null);
+  const [Coordinates, setCoordinates] = useState<any>(null);
   const [zipCode, setZip] = useState('');
   const [apt, setApt] = useState('');
   const [focus, setFocus] = useState(false);
@@ -97,7 +100,7 @@ const UserAccountDetails: React.FC<Props> = ({ navigation, route }) => {
           coordinates: [Coordinates?.lat, Coordinates?.lng],
         },
       },
-    }).then((response)=>{
+    }).then((response) => {
       let locationData = {
         type: 'Point',
         coordinates: [Coordinates?.lat, Coordinates?.lng],
@@ -116,6 +119,19 @@ const UserAccountDetails: React.FC<Props> = ({ navigation, route }) => {
       .catch((err) => console.log(err, 'Error'));
     navigation.goBack();
     setLoading(false);
+  };
+  const setUserLocation = (data: any, details: any) => {
+    const zipResult = details?.address_components.find(
+      (addressComponent: any) =>
+        addressComponent.types.includes('postal_code')
+    )?.short_name;
+    const Coords = details?.geometry?.location;
+    setCoordinates(Coords);
+    if (zipResult) {
+      setZip(zipResult);
+    } else {
+      setZip('');
+    }
   };
   return (
     <View style={styles.resetPasswordMain}>
@@ -200,7 +216,7 @@ const UserAccountDetails: React.FC<Props> = ({ navigation, route }) => {
                     underlineColorAndroid='transparent'
                     placeholderTextColor={Colors.primaryGround900}
                     onChangeText={(text) => setApt(text)}
-                    style={[styles.welcomeInputApt, Typography.Bodyregular]}
+                    style={styles.welcomeInputApt}
                     theme={{
                       colors: {
                         primary: Colors.lightGreen,
@@ -222,7 +238,7 @@ const UserAccountDetails: React.FC<Props> = ({ navigation, route }) => {
                     underlineColorAndroid='transparent'
                     placeholderTextColor={Colors.primaryGround900}
                     onChangeText={(text) => setZip(text)}
-                    style={[styles.welcomeInputZip, Typography.Bodyregular]}
+                    style={styles.welcomeInputZip}
                     theme={{
                       colors: {
                         primary: Colors.lightGreen,
@@ -235,69 +251,12 @@ const UserAccountDetails: React.FC<Props> = ({ navigation, route }) => {
                 </View>
                 <>
                   {focus ? (
-                    <GooglePlacesAutocomplete
-                      textInputProps={{ value: 'aaa' }}
-                      styles={{
-                        description: {
-                          fontSize: 15,
-                          fontFamily: 'Lato_400Regular',
-                          lineHeight: 17,
-                          color: Colors.primaryGround900,
-                        },
-                        separator: {
-                          backgroundColor: Colors.iconGray,
-                        },
-                        container: {
-                          marginTop: 10,
-                          width: '87%',
-                          alignSelf: 'center',
-                          borderRadius: 2,
-                        },
-                        textInput: {
-                          height: 56,
-                          borderWidth: 1,
-                          justifyContent: 'center',
-                          paddingLeft: 16,
-                          backgroundColor: Colors.warmNeutralGround,
-                          borderColor: Colors.iconGray,
-                        },
-                      }}
-                      disableScroll={false}
-                      listViewDisplayed={true}
-                      enablePoweredByContainer={false}
-                      fetchDetails={true}
-                      placeholder={
-                        selectedAddress ??
-                        LanguageTranslation('STREET_ADDRESS', language[0])
+                    <CustomLocationInput
+                      placeholder={LanguageTranslation('STREET_ADDRESS', language)}
+                      onPress={(data: any, details: any) =>
+                        setUserLocation(data, details)
                       }
-                      onPress={(data, details) => {
-                        const zipResult = details?.address_components.find(
-                          (addressComponent) =>
-                            addressComponent.types.includes('postal_code')
-                        )?.short_name;
-                        const Coords = details?.geometry?.location;
-                        setCoordinates(Coords);
-                        if (zipResult) {
-                          setZip(zipResult);
-                        } else {
-                          setZip('');
-                        }
-                      }}
-                      textInputProps={{
-                        autoFocus: true,
-                        clearButtonMode: false
-                      }}
-                      onFail={(error) => console.log('error : ', error)}
-                      query={{
-                        key: 'AIzaSyDSqH7i8R4t4ZRMK21XvyAS5e7TShO7Axc',
-                        language: 'en',
-                        types:
-                          'address' ||
-                          'geocode' ||
-                          'establishment' ||
-                          '(cities)' ||
-                          '(regions)',
-                      }}
+                      style={locationStyle}
                     />
                   ) : (
                     <Input

@@ -13,21 +13,23 @@ import { useSegment } from 'hooks/useSegment';
 import * as Updates from 'expo-updates';
 import { termsURI, EsTermsURI } from 'services/links';
 import { IS_LOGGED_IN } from 'modules/Auth';
-import { useRecoilState, useRecoilValue, useResetRecoilState } from 'recoil';
+import { useRecoilValue, useResetRecoilState } from 'recoil';
 import { BranchParamsList, LanguageData, LoggedInUserId } from 'services/state';
 import { LanguageTranslation } from 'utils/LanguageData';
 import CustomBackButton from 'screens/youScreen/components/CustomBackButton';
 import SettingButton from './components/SettingButton';
-import CircleLanguage from 'assets/svg/CircleLanguage.svg';
-import EnglishFlag from 'assets/svg/english.svg';
-import SpenishFlag from 'assets/svg/spenish.svg';
 import { ACCESS_TOKEN } from 'services/storage';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Localization from 'expo-localization';
-import Colors from 'constants/Colors';
 import Button from 'components/Button';
 import RegularText from 'components/RegularText';
 import { useApolloClient } from '@apollo/client';
+import CustomLanguageButton from './components/CustomLanguageButton';
+import CustomNotificationPreferenceButton from './components/CustomNotificationPreferenceButton';
+
+interface Props {
+  navigation: any
+}
 
 const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
   const resetList = useResetRecoilState(LoggedInUserId);
@@ -36,7 +38,7 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
   const client = useApolloClient();
   const [handlePopUp, setHandlePopUp] = useState(false);
   const BranchParams = useResetRecoilState(BranchParamsList);
-  const languages = useRecoilState(LanguageData);
+  const languages = useRecoilValue(LanguageData);
   const [language, setLanguage] = useState('');
   useEffect(() => {
     (async () => {
@@ -159,7 +161,7 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
           onPress={handleBackNavigation}
         />
         <Text style={styles.userSettingTitle}>
-          {LanguageTranslation('SETTINGS_CAP', languages[0])}
+          {LanguageTranslation('SETTINGS_CAP', languages)}
         </Text>
         <ImageBackground
           style={styles.userSettingBackImg}
@@ -167,133 +169,47 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
         >
           <View style={{ marginTop: 40 }}>
             <SettingButton
-              title={LanguageTranslation('ACCOUNT_DETAILS', languages[0])}
+              title={LanguageTranslation('ACCOUNT_DETAILS', languages)}
               onPress={handleUserDetail}
               description={LanguageTranslation(
                 'ACCOUNT_DETAILS_SUBTITLE',
-                languages[0]
+                languages
               )}
             />
           </View>
-          <View style={styles.languageBtnView}>
-            <Text style={styles.languageBtnTitle}>
-              {LanguageTranslation('LANGUAGE_PREFERENCES', languages[0])}
-            </Text>
-            <View style={{ alignSelf: 'flex-end' }}>
-              <TouchableOpacity
-                style={[
-                  styles.flexDirection,
-                  {
-                    backgroundColor:
-                      language != 'en-us'
-                        ? Colors.waterGreen
-                        : Colors.lightGreen,
-                  },
-                ]}
-                onPress={() => handleEnglish()}
-              >
-                <View style={{ flexDirection: 'row' }}>
-                  <View style={{ marginLeft: 10 }}>
-                    <EnglishFlag />
-                  </View>
-                  <Text style={[styles.languageTitle]}>english</Text>
-                </View>
-                <View style={{ marginRight: 10 }}>
-                  {language === 'en-us' && <CircleLanguage />}
-                </View>
-              </TouchableOpacity>
-              <TouchableOpacity
-                style={[
-                  styles.flexDirectionOne,
-                  {
-                    backgroundColor:
-                      language === 'en-us'
-                        ? Colors.waterGreen
-                        : Colors.lightGreen,
-                  },
-                ]}
-                onPress={() => handleSpenish()}
-              >
-                <View style={{ flexDirection: 'row' }}>
-                  <View style={{ marginLeft: 10 }}>
-                    <SpenishFlag />
-                  </View>
-                  <Text style={[styles.languageTitle]}>español</Text>
-                </View>
-                <View style={{ marginRight: 10 }}>
-                  {language != 'en-us' && <CircleLanguage />}
-                </View>
-              </TouchableOpacity>
-            </View>
-          </View>
-          {handlePopUp ? (
-            <View style={styles.notificationBtnView}>
-              <Text style={styles.languageBtnTitle}>
-                {LanguageTranslation('NOTIFICATION_PREFERENCES', languages[0])}
-              </Text>
-              <View style={styles.popUpModal}>
-                <Text style={styles.popupTitle} numberOfLines={5}>
-                  {
-                    'Update your preferences in your phone settings by tapping below. In your phone  settings, go to >notifications>notification style>Dashboard.earth>toggle on Allow notifications.'
-                  }
-                  {/* {LanguageTranslation('NOTIFICATION_SETTING_PROMPT_TEXT', languages[0])} */}
-                </Text>
-                <View style={styles.popupBorder} />
-                <View style={styles.popupRowView}>
-                  <TouchableOpacity
-                    style={styles.popupViewOne}
-                    onPress={handleNotNow}
-                  >
-                    <Text style={styles.popupBtnText}>
-                      {LanguageTranslation('NOT_NOW', languages[0])}
-                    </Text>
-                  </TouchableOpacity>
-                  <View style={styles.popupVerticalBorder} />
-                  <TouchableOpacity
-                    style={styles.popupView}
-                    onPress={handleGoToSetting}
-                  >
-                    <Text style={styles.popupBtnText}>
-                      {LanguageTranslation('GO_TO_SETTINGS', languages[0])}
-                    </Text>
-                  </TouchableOpacity>
-                </View>
-              </View>
-            </View>
-          ) : (
-            <View style={styles.notificationBtnView}>
-              <Text style={styles.languageBtnTitle}>
-                {LanguageTranslation('NOTIFICATION_PREFERENCES', languages[0])}s
-              </Text>
-              <Button
-                label={'UPDATE'}
-                style={styles.notificationBtn}
-                onPress={() => setHandlePopUp(true)}
-              />
-            </View>
-          )}
+          <CustomLanguageButton
+            language={language}
+            onPressEnglish={() => handleEnglish()}
+            onPressSpanish={() => handleSpenish()}
+          />
+          <CustomNotificationPreferenceButton
+            handlePopUp={handlePopUp}
+            onPressHandelNotNow={handleNotNow}
+            onPressHandlePopup={() => setHandlePopUp(true)}
+            onPressHandleGoToSetting={handleGoToSetting}
+          />
           <SettingButton
             onPress={handleDeleteAccountNavigation}
-            title={LanguageTranslation('DELETE_ACCOUNT', languages[0])}
+            title={LanguageTranslation('DELETE_ACCOUNT', languages)}
             description={LanguageTranslation(
               'DELETE_ACCOUNT_TEXT',
-              languages[0]
+              languages
             )}
           />
           <SettingButton
             onPress={handleResetPasswordNavigation}
-            title={LanguageTranslation('RESET_PASSWORD', languages[0])}
+            title={LanguageTranslation('RESET_PASSWORD', languages)}
             description={LanguageTranslation(
               'RESET_YOUR_PASSWORD_TEXT',
-              languages[0]
+              languages
             )}
           />
           <SettingButton
             onPress={handleFormDownload}
-            title={LanguageTranslation('FORMS_DOWNLOAD_CAP', languages[0])}
+            title={LanguageTranslation('FORMS_DOWNLOAD_CAP', languages)}
             description={LanguageTranslation(
               'FORM_DOWNLOAD_TEXT',
-              languages[0]
+              languages
             )}
           />
           <TouchableOpacity
@@ -303,13 +219,13 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
             <RegularText style={styles.settingTermsLinkText}>
               {LanguageTranslation(
                 'TERMS_CONDITIONS_PRIVACY_POLICY',
-                languages[0]
+                languages
               )}
             </RegularText>
           </TouchableOpacity>
           <Button
             style={styles.settingLogoutBtn}
-            label={LanguageTranslation('LOGOUT', languages[0])}
+            label={LanguageTranslation('LOGOUT', languages)}
             onPress={handleLogout}
           />
         </ImageBackground>
