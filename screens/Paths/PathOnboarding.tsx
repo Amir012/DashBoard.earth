@@ -273,7 +273,7 @@ const PathOnboarding = ({ navigation, route }) => {
     if (!loading && data) {
       data?.tracks?.nodes?.filter((item) => array.push(item));
       data?.boundsTrack?.nodes?.filter((item) => {
-        if (item?.bounds === null) {
+        if (item?.bounds === null || item?.bounds === undefined) {
           array.push(item);
         }
       });
