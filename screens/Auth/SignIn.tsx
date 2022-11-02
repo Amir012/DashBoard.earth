@@ -31,16 +31,18 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
   const passwordRef = useRef<HTMLButtonElement>(null);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [loading, setLoading] = useState(false);
   const setUserId = useSetRecoilState(LoggedInUserId);
   const setUserSavedLocationWithBound = useSetRecoilState(UserSavedLocationWithBound);
   const [emailError, setEmailError] = useState<string | undefined>(undefined);
   const { Segment } = useSegment();
   const notFilled = password.length === 0 || email.length === 0;
   const client = useApolloClient();
-  const [login, { data: loginResponse, loading }] =
+  const [login, { data: loginResponse }] =
     useMutation<LoginResponse>(LOGIN);
 
   const handleNext = useCallback(async () => {
+    setLoading(true);
     if (!isEmailValid(email)) {
       setEmailError(
         `${LanguageTranslation('email_incorrect_format', language)}`
@@ -73,7 +75,6 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
       let userID = await AsyncStorage.getItem('USER_ID');
       if (userID) {
         setUserId(userID);
-        await getUserLocation({ variables: { userId: userID } });
       }
     })();
   }, [loginResponse])
@@ -81,6 +82,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
   useEffect(() => {
     if (locationData && !locationLoading) {
       setUserSavedLocationWithBound(locationData);
+      setLoading(false);
       navigation.replace('Root');
     }
   }, [locationData, locationLoading]);
@@ -89,6 +91,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
     (async () => {
       if (loginResponse) {
         if (!loginResponse?.login?.apiToken) {
+          setLoading(false);
           alert('Error' + ' Invalid email or password');
           return;
         }

@@ -272,42 +272,26 @@ const PathOnboarding = ({ navigation, route }) => {
     let exist = false;
     if (!loading && data) {
       data?.tracks?.nodes?.filter((item) => array.push(item));
-      data?.boundsTrack?.nodes?.filter((item) => {
-        if (item?.bounds === null || item?.bounds === undefined) {
-          array.push(item);
-        }
-      });
-      const unique = [
-        ...new Set(
-          localeLeader[0]?.map(
-            (item) =>
-              item?.entity?.tracksByTrackGroupGroupIdAndTrackId?.nodes[0]?.id
-          )
-        ),
-      ];
-      unique?.map((child) => {
-        array?.map((value) => {
-          if (value?.id === child) {
-            exist = true;
+      // console.log(array?.length);
+      data?.TrackWithoutFilter?.nodes?.filter((item) => {
+        let existTrack = array?.find(
+          (value: any) => value?.id === item?.id
+        );
+        if(!existTrack){
+          if (item?.bounds === undefined || item?.bounds === null) {
+            array.push(item);
           }
-        });
-        if (!exist) {
-          data?.TrackWithoutFilter?.nodes?.map((item) => {
-            if (item?.id === child) {
-              array.push(item);
-            }
-          });
         }
       });
-      array?.map((item) => {
+      array?.map((item: any) => {
         let existTrack = data?.userTracks?.nodes?.find(
-          (value) => value?.track?.id === item?.id
+          (value: any) => value?.trackId === item?.id
         );
         if (!existTrack) {
           finalArray.push(item);
         }
       });
-      finalArray.sort(function (a, b) {
+      finalArray.sort(function (a: any, b: any) {
         return a?.feedOrder - b?.feedOrder;
       });
       setProgramsList([...finalArray]);
