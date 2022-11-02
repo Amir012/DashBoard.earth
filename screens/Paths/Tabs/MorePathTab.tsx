@@ -18,10 +18,13 @@ import { LanguageData, LoggedInUserId } from 'services/state';
 import { useRecoilValue } from 'recoil';
 import { ActivityIndicator } from 'react-native-paper';
 import { default as ProgressImage } from 'react-native-image-progress';
+import WhoCompleted from "../../../components/WhoCompleted";
+import TrackPatners from "../../../components/TrackPatners";
 import Colors from 'constants/Colors';
 import { useSegment } from 'hooks/useSegment';
 import { analytics } from 'services/analytics';
 import ProgramActionCard from '../../Program/components/ProgramActionCard';
+import Typography from 'constants/Typography';
 
 const MorePathTab = ({ programList, loading, navigation, GroupsData }) => {
   const language = useRecoilValue(LanguageData);
@@ -30,7 +33,7 @@ const MorePathTab = ({ programList, loading, navigation, GroupsData }) => {
   const { Segment } = useSegment();
   const morePathTitle = LanguageTranslation('MORE_PATHS_ALL_PATHS', language);
   const morePathCheckBack = LanguageTranslation('MORE_PATHS_CHECK_BACK', language);
-
+  let totalCount = 10;
   useEffect(() => {
     analytics.track('Visited More Paths');
     Segment.track('Visited More Paths');
@@ -60,9 +63,6 @@ const MorePathTab = ({ programList, loading, navigation, GroupsData }) => {
     });
   };
 
-  const handleFooter = () => {
-    console.log('handle Footer');
-  };
   const EmptyComponent = () => {
     return (
       <View
@@ -137,6 +137,41 @@ const MorePathTab = ({ programList, loading, navigation, GroupsData }) => {
                         borderTopLeftRadius={15}
                         borderTopRightRadius={15}
                       />
+                      <View style={{flexDirection:'row'}}>
+                        <TrackPatners
+                          labelStyle={[
+                            { color: Colors.boldBlue, textTransform: "capitalize" },
+                            Typography.memberText,
+                          ]}
+                          completors={
+                            item?.userTracks?.nodes?.map(
+                              (a) => a.user
+                            ) || []
+                          }
+                          members
+                          totalCount={
+                            item?.userTracks?.totalCount ??
+                            "undefined"
+                          }
+                        />
+                        <WhoCompleted
+                          labelStyle={[
+                            { color: Colors.boldBlue, textTransform: "capitalize" },
+                            Typography.memberText,
+                          ]}
+                          completors={
+                            item?.userTracks?.nodes?.map(
+                              (a) => a.user
+                            ) || []
+                          }
+                          members
+                          totalCount={
+                            item?.userTracks?.totalCount ??
+                            "undefined"
+                          }
+                        />
+                      </View>
+
                       <Text style={styles.morePathTitle}>
                         {item?.localeStrings?.name}{' '}
                       </Text>

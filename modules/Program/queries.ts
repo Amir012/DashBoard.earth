@@ -220,9 +220,14 @@ export const GET_USER_LOCATION = gql`
 
 export const GET_PROGRAM_TRACKS = gql`
   query programTracks($userId: UUID!, $location: GeoJSON) {
-    userTracks(condition: { userId: $userId }) {
+    userTracks(condition: { userId: $userId },orderBy:UPDATED_BY_ASC) {
+      totalCount
       nodes {
         trackId
+        user {
+          displayName
+          profilePicture
+        }
         track {
           id
           localeStrings {
@@ -259,6 +264,15 @@ export const GET_PROGRAM_TRACKS = gql`
     ) {
       totalCount
       nodes {
+        userTracks(orderBy:UPDATED_BY_ASC){
+          totalCount
+          nodes{
+            user {
+                displayName
+                profilePicture
+              }
+          }
+        }
         groupsByTrackGroupTrackIdAndGroupId(
           filter: { bounds: { contains: $location } }
         ) {
@@ -314,9 +328,6 @@ export const GET_PROGRAM_TRACKS = gql`
           displayName
         }
         photo
-        userTracks {
-          totalCount
-        }
       }
     }
     tracks(
@@ -325,6 +336,15 @@ export const GET_PROGRAM_TRACKS = gql`
     ) {
       totalCount
       nodes {
+        userTracks(orderBy:UPDATED_BY_ASC){
+          totalCount
+          nodes{
+            user {
+                displayName
+                profilePicture
+              }
+          }
+        }
         groupsByTrackGroupTrackIdAndGroupId(
           filter: { bounds: { contains: $location } }
         ) {
@@ -380,9 +400,6 @@ export const GET_PROGRAM_TRACKS = gql`
           displayName
         }
         photo
-        userTracks {
-          totalCount
-        }
       }
     }
   }
