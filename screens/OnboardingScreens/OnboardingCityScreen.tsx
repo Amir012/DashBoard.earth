@@ -159,7 +159,7 @@ const OnboardingCityScreen: React.FC<Props> = ({ navigation, route }) => {
                 : LanguageTranslation('Search', language)
             }
             onPress={(details: any, data: any) => {
-              setCity(data?.name);
+              setCity(data?.name || details?.description);
             }}
             textInputProps={{
               clearButtonMode: false,
