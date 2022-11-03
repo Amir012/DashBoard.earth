@@ -58,9 +58,8 @@ export const styles = StyleSheet.create({
   pledgeBtn: {
     marginHorizontal: 26,
     backgroundColor: Colors.lightGreen,
-    position: 'absolute',
-    bottom: 73,
-    width: '88%',
+    marginTop: 52,
+    marginBottom: 52
   },
   pledgeSkipBtn: {
     position: 'absolute',
