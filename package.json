@@ -12,6 +12,8 @@
     "build-android-stage": "eas build -p android --profile staging",
     "build-android-prod": "eas build -p android --profile production",
     "build-ios-stage": "eas build -p ios --profile staging",
+    "build-ios-candidate": "eas build -p ios --profile candidate",
+    "build-android-candidate": "eas build -p android --profile candidate",
     "build-ios-prod": "eas build -p ios --profile production",
     "submit-ios": "eas submit -p ios",
     "submit-android": "eas submit -p android",
