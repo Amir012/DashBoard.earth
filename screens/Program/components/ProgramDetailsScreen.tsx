@@ -110,7 +110,7 @@ const ProgramDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
       navigation.navigate("Root");
     } else {
       createUserMembershipFortrack({
-        variables: { trackId: Data?.id, userId: UserID },
+        variables: { trackId: Data?.id, userId: UserID, joinedAt: new Date() },
         refetchQueries: [GET_PROGRAM_DISCOVERY_TRACKS, GET_PROGRAM_TRACKS],
       })
         .then((response) => {

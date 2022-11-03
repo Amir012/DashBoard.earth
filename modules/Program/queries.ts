@@ -1,8 +1,8 @@
 import { gql } from '@apollo/client';
 
 export const GET_USER_PROGRAM_TRACKS = gql`
-  query getUserTracks($trackId: UUID!) {
-    userTracks(condition: { trackId: $trackId }) {
+  query getUserTracks($trackId: UUID!,$userId: UUID!) {
+    userTracks(condition: {userId: $userId, trackId: $trackId },filter: { joinedAt: { isNull: false }}) {
       nodes {
         userId
         id
@@ -220,7 +220,7 @@ export const GET_USER_LOCATION = gql`
 
 export const GET_PROGRAM_TRACKS = gql`
   query programTracks($userId: UUID!, $location: GeoJSON) {
-    userTracks(condition: { userId: $userId },orderBy:UPDATED_BY_ASC) {
+    userTracks(condition: { userId: $userId },filter:{joinedAt:{isNull:false}},orderBy:UPDATED_BY_ASC) {
       totalCount
       nodes {
         trackId
@@ -264,7 +264,7 @@ export const GET_PROGRAM_TRACKS = gql`
     ) {
       totalCount
       nodes {
-        userTracks(orderBy:UPDATED_BY_ASC){
+        userTracks(orderBy:UPDATED_BY_ASC,filter:{joinedAt:{isNull:false}}){
           totalCount
           nodes{
             user {
@@ -336,7 +336,7 @@ export const GET_PROGRAM_TRACKS = gql`
     ) {
       totalCount
       nodes {
-        userTracks(orderBy:UPDATED_BY_ASC){
+        userTracks(orderBy:UPDATED_BY_ASC,filter:{joinedAt:{isNull:false}}){
           totalCount
           nodes{
             user {
