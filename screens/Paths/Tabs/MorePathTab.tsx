@@ -175,13 +175,13 @@ const MorePathTab = ({ programList, loading, navigation, GroupsData }) => {
                       <Text style={styles.morePathTitle}>
                         {item?.localeStrings?.name}{' '}
                       </Text>
-                      <Text style={[styles.actionCardSubTitleText]}>
+                      {/* <Text style={[styles.actionCardSubTitleText]}>
                         {LanguageTranslation('WITH', language)}{' '}
                         {item?.owner?.displayName}
-                      </Text>
+                      </Text> */}
                       <Text
                         style={styles.morePathDescription}
-                        numberOfLines={4}
+                        numberOfLines={3}
                       >
                         {item?.localeStrings?.description}{' '}
                       </Text>

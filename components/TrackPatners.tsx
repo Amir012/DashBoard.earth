@@ -85,7 +85,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   image: {
-    borderWidth: 2,
+    borderWidth: 0.3,
     borderColor: Colors.lowContrastGround800,
     borderRadius: 100,
     width: 60,
