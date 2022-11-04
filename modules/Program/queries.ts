@@ -264,7 +264,7 @@ export const GET_PROGRAM_TRACKS = gql`
     ) {
       totalCount
       nodes {
-        userTracks(orderBy:UPDATED_BY_ASC){
+        userTracks(orderBy:UPDATED_BY_ASC,condition:{isPartner:true}){
           totalCount
           nodes{
             user {
@@ -336,7 +336,7 @@ export const GET_PROGRAM_TRACKS = gql`
     ) {
       totalCount
       nodes {
-        userTracks(orderBy:UPDATED_BY_ASC){
+        userTracks(orderBy:UPDATED_BY_ASC,condition:{isPartner:true}){
           totalCount
           nodes{
             user {
