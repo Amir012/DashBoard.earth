@@ -190,6 +190,10 @@ export const locationStyle = StyleSheet.create({
     position: 'absolute',
     alignSelf: 'center',
     borderRadius: 2,
+    marginBottom:50,
+  },
+  listView:{
+    height:150,
   },
   textInput: {
     height: 56,
