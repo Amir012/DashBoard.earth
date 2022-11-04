@@ -50,6 +50,9 @@ import { ActivityIndicator } from "react-native-paper";
 import Colors from "constants/Colors";
 import { LanguageTranslation } from "utils/LanguageData";
 import ProgramActionCard from "../Program/components/ProgramActionCard";
+import WhoCompleted from "components/WhoCompleted";
+import TrackPatners from "components/TrackPatners";
+import Typography from "constants/Typography";
 
 const PathOnboarding = ({ navigation, route }) => {
   const handleFooter = () => {
@@ -277,7 +280,7 @@ const PathOnboarding = ({ navigation, route }) => {
         let existTrack = array?.find(
           (value: any) => value?.id === item?.id
         );
-        if(!existTrack){
+        if (!existTrack) {
           if (item?.bounds === undefined || item?.bounds === null) {
             array.push(item);
           }
@@ -411,6 +414,40 @@ const PathOnboarding = ({ navigation, route }) => {
                     borderTopLeftRadius={15}
                     borderTopRightRadius={15}
                   />
+                  <View style={{ flexDirection: 'row' }}>
+                    <TrackPatners
+                      labelStyle={[
+                        { color: Colors.boldBlue, textTransform: "capitalize" },
+                        Typography.memberText,
+                      ]}
+                      completors={
+                        item?.userTracks?.nodes?.map(
+                          (a) => a.user
+                        ) || []
+                      }
+                      members
+                      totalCount={
+                        item?.userTracks?.totalCount ??
+                        "undefined"
+                      }
+                    />
+                    <WhoCompleted
+                      labelStyle={[
+                        { color: Colors.boldBlue, textTransform: "capitalize" },
+                        Typography.memberText,
+                      ]}
+                      completors={
+                        item?.userTracks?.nodes?.map(
+                          (a) => a.user
+                        ) || []
+                      }
+                      members
+                      totalCount={
+                        item?.userTracks?.totalCount ??
+                        "undefined"
+                      }
+                    />
+                  </View>
                   <Text style={styles.morePathTitle}>
                     {item?.localeStrings?.name}{" "}
                   </Text>
