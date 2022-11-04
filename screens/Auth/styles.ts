@@ -160,17 +160,17 @@ export const styles = StyleSheet.create({
     textDecorationLine: 'underline',
   },
   LaAddressImg: {
-    width: 308,
-    height: 380,
+    width: 370,
+    // height: 380,
     alignSelf: 'flex-end',
-    marginTop: 13,
+    marginTop: 80,
   },
   LaAddressBtn: {
     backgroundColor: Colors.lightGreen,
-    bottom: 80,
+    top: 550,
     width: '88%',
     alignSelf: 'center',
-    // position: 'absolute',
+    position: 'absolute',
   },
 });
 

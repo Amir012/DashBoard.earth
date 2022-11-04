@@ -243,93 +243,88 @@ const WelcomeScreen: React.FC<Props> = ({ navigation }) => {
         behavior={Platform.OS === "ios" ? "padding" : "height"}
         style={styles.LaAddressMain}
       >
-        <ScrollView
-          automaticallyAdjustContentInsets={false}
-          alwaysBounceVertical={false}
-        >
-          <TouchableOpacity style={styles.LaAddressBackButton}>
-            <FontAwesome size={32} color={Colors.primaryGround900} />
-          </TouchableOpacity>
-          <Text style={styles.LaAddressTitle}>
-            {LanguageTranslation("ENTER_ADDRESS", language)}
-          </Text>
-          <Text style={styles.LaAddressDes}>
-            {LanguageTranslation("ENTER_ADDRESS_SUB_TITLE", language)}
-          </Text>
-          <View style={styles.LaAddressScroll}>
-            <View style={styles.LaAddressRowView}>
-              <TextInput
-                mode="outlined"
-                autoCapitalize="none"
-                label={LanguageTranslation("APT", language)}
-                value={apt}
-                outlineColor={Colors.iconGray}
-                activeOutlineColor={Colors.boldBlue}
-                underlineColor="transparent"
-                activeUnderlineColor="transparent"
-                underlineColorAndroid="transparent"
-                placeholderTextColor={Colors.primaryGround900}
-                onChangeText={(text) => setApt(text)}
-                style={styles.LaAddressInputApt}
-                theme={{
-                  colors: {
-                    primary: Colors.lightGreen,
-                    text: Colors.primaryGround900,
-                    background: Colors.warmNeutralGround,
-                    placeholder: Colors.iconGray,
-                  },
-                }}
-              />
-              <TextInput
-                mode="outlined"
-                autoCapitalize="none"
-                label={LanguageTranslation("ZIP", language)}
-                value={zipCode}
-                outlineColor={Colors.iconGray}
-                activeOutlineColor={Colors.boldBlue}
-                underlineColor="transparent"
-                activeUnderlineColor="transparent"
-                underlineColorAndroid="transparent"
-                placeholderTextColor={Colors.primaryGround900}
-                onChangeText={(text) => setZip(text)}
-                style={styles.LaAddressInputZip}
-                theme={{
-                  colors: {
-                    primary: Colors.lightGreen,
-                    text: Colors.primaryGround900,
-                    background: Colors.warmNeutralGround,
-                    placeholder: Colors.iconGray,
-                  },
-                }}
-              />
-            </View>
-            <TouchableOpacity onPress={handleNonResident}>
-              <Text style={styles.LaAddressSubTitle}>
-                {LanguageTranslation("NOT_AN_LA_RESIDENT", language)}
-              </Text>
-            </TouchableOpacity>
-            <CustomLocationInput
-              placeholder={LanguageTranslation("STREET_ADDRESS", language)}
-              onPress={(data: any, details: any) =>
-                setUserLocation(data, details)
-              }
+        <TouchableOpacity style={styles.LaAddressBackButton}>
+          <FontAwesome size={32} color={Colors.primaryGround900} />
+        </TouchableOpacity>
+        <Text style={styles.LaAddressTitle}>
+          {LanguageTranslation("ENTER_ADDRESS", language)}
+        </Text>
+        <Text style={styles.LaAddressDes}>
+          {LanguageTranslation("ENTER_ADDRESS_SUB_TITLE", language)}
+        </Text>
+        <View >
+          <View style={styles.LaAddressRowView}>
+            <TextInput
+              mode="outlined"
+              autoCapitalize="none"
+              label={LanguageTranslation("APT", language)}
+              value={apt}
+              outlineColor={Colors.iconGray}
+              activeOutlineColor={Colors.boldBlue}
+              underlineColor="transparent"
+              activeUnderlineColor="transparent"
+              underlineColorAndroid="transparent"
+              placeholderTextColor={Colors.primaryGround900}
+              onChangeText={(text) => setApt(text)}
+              style={styles.LaAddressInputApt}
+              theme={{
+                colors: {
+                  primary: Colors.lightGreen,
+                  text: Colors.primaryGround900,
+                  background: Colors.warmNeutralGround,
+                  placeholder: Colors.iconGray,
+                },
+              }}
+            />
+            <TextInput
+              mode="outlined"
+              autoCapitalize="none"
+              label={LanguageTranslation("ZIP", language)}
+              value={zipCode}
+              outlineColor={Colors.iconGray}
+              activeOutlineColor={Colors.boldBlue}
+              underlineColor="transparent"
+              activeUnderlineColor="transparent"
+              underlineColorAndroid="transparent"
+              placeholderTextColor={Colors.primaryGround900}
+              onChangeText={(text) => setZip(text)}
+              style={styles.LaAddressInputZip}
+              theme={{
+                colors: {
+                  primary: Colors.lightGreen,
+                  text: Colors.primaryGround900,
+                  background: Colors.warmNeutralGround,
+                  placeholder: Colors.iconGray,
+                },
+              }}
             />
           </View>
-          <Image
-            source={require("../../assets/images/addressFrame.png")}
-            style={[styles.LaAddressImg]}
+          <TouchableOpacity onPress={handleNonResident}>
+            <Text style={styles.LaAddressSubTitle}>
+              {LanguageTranslation("NOT_AN_LA_RESIDENT", language)}
+            </Text>
+          </TouchableOpacity>
+          <CustomLocationInput
+            placeholder={LanguageTranslation("STREET_ADDRESS", language)}
+            onPress={(data: any, details: any) =>
+              setUserLocation(data, details)
+            }
           />
-          {uploadingImage ? (
-            <LoadingButton containerStyle={styles.LaAddressBtn} />
-          ) : (
-            <Button
-              style={styles.LaAddressBtn}
-              type="primary"
-              label={LanguageTranslation("NEXT", language)}
-              onPress={() => updateUserSetting()}
-            />
-          )}
-        </ScrollView>
+        </View>
+        <Image
+          source={require("../../assets/images/addressFrame.png")}
+          style={[styles.LaAddressImg]}
+        />
+        {uploadingImage ? (
+          <LoadingButton containerStyle={styles.LaAddressBtn} />
+        ) : (
+          <Button
+            style={styles.LaAddressBtn}
+            type="primary"
+            label={LanguageTranslation("NEXT", language)}
+            onPress={() => updateUserSetting()}
+          />
+        )}
       </KeyboardAvoidingView>
     </View>
   );
