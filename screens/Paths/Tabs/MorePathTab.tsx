@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from 'react';
 import {
   View,
   Text,
@@ -6,49 +6,91 @@ import {
   ScrollView,
   FlatList,
   TouchableOpacity,
-} from "react-native";
-import { styles } from "./styles";
-import Union from "assets/svg/Union.svg";
-import Button from "components/Button";
-import PathFooter from "../Components/PathFooter";
-import { LanguageTranslation } from "utils/LanguageData";
-import { LanguageData, LoggedInUserId } from "services/state";
-import { useRecoilValue } from "recoil";
-import { ActivityIndicator } from "react-native-paper";
-import { default as ProgressImage } from "react-native-image-progress";
-import Colors from "constants/Colors";
-import { useSegment } from "hooks/useSegment";
-import { analytics } from "services/analytics";
-import ProgramActionCard from "../../Program/components/ProgramActionCard";
+  Image,
+  Dimensions,
+} from 'react-native';
+import { styles } from './styles';
+import Union from 'assets/svg/Union.svg';
+import Button from 'components/Button';
+import PathFooter from '../Components/PathFooter';
+import { LanguageTranslation } from 'utils/LanguageData';
+import { LanguageData, LoggedInUserId } from 'services/state';
+import { useRecoilValue } from 'recoil';
+import { ActivityIndicator } from 'react-native-paper';
+import { default as ProgressImage } from 'react-native-image-progress';
+import Colors from 'constants/Colors';
+import { useSegment } from 'hooks/useSegment';
+import { analytics } from 'services/analytics';
+import ProgramActionCard from '../../Program/components/ProgramActionCard';
 
 const MorePathTab = ({ programList, loading, navigation, GroupsData }) => {
   const language = useRecoilValue(LanguageData);
-  const subTitle = LanguageTranslation("ALL_PATHS_SUBTITLE", language);
+  const subTitle = LanguageTranslation('ALL_PATHS_SUBTITLE', language);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const { Segment } = useSegment();
+  const morePathTitle = LanguageTranslation('MORE_PATHS_ALL_PATHS', language);
+  const morePathCheckBack = LanguageTranslation('MORE_PATHS_CHECK_BACK', language);
+
+  useEffect(() => {
+    analytics.track('Visited More Paths');
+    Segment.track('Visited More Paths');
+  }, [])
 
   const handleNavigation = (item) => {
-    analytics.track("navigation - programs preview", {
+    analytics.track('navigation - programs preview', {
       $track_name: item?.localeStrings?.name,
     });
-    Segment.trackWithProperties("navigation - programs preview", {
+    Segment.trackWithProperties('navigation - programs preview', {
+      $track_name: item?.localeStrings?.name,
+    });
+    analytics.track('Visited Path Preview', {
+      $track_name: item?.localeStrings?.name,
+    });
+    Segment.trackWithProperties('Visited Path Preview', {
       $track_name: item?.localeStrings?.name,
     });
     Segment.identify(loggedInUserId);
     Segment.identifyWithTraits(loggedInUserId, {
       $track_name: item?.localeStrings?.name,
     });
-    navigation.navigate("TrackDetailScreen", { param: item, GroupsData, morePath: true });
+    navigation.navigate('TrackDetailScreen', {
+      param: item,
+      GroupsData,
+      morePath: true,
+    });
   };
 
   const handleFooter = () => {
-    console.log("handle Footer");
+    console.log('handle Footer');
   };
   const EmptyComponent = () => {
     return (
-      <Text style={styles.emptyText}>
-        {"You have joined all available paths"}
-      </Text>
+      <View
+        style={{
+          flex: 1,
+          backgroundColor: Colors.waterGreen,
+          justifyContent: 'space-between',
+        }}
+      >
+        <View>
+          <View style={styles.morePathRowView}>
+            <Text style={styles.morePathHeadingText}>
+              {subTitle ? subTitle : 'WHAT’S A PATH?'}
+            </Text>
+            <Union />
+          </View>
+          <Text style={styles.emptyText}>
+            {morePathTitle ? morePathTitle : `WOW! YOU’VE JOINED ALL \nOF THE PATHS AVAILABLE IN \nYOUR AREA.`}
+          </Text>
+          <Text style={styles.emptyTextOne}>
+            {morePathCheckBack ? morePathCheckBack : `CHECK BACK TO SEE WHEN NEW PATHS ARE ADDED.`}
+          </Text>
+        </View>
+        <Image
+          style={styles.emptyImage}
+          source={require('../../../assets/images/emptyPath.png')}
+        />
+      </View>
     );
   };
 
@@ -56,7 +98,7 @@ const MorePathTab = ({ programList, loading, navigation, GroupsData }) => {
     <SafeAreaView style={styles.morePathMain}>
       {loading ? (
         <ActivityIndicator
-          style={{ justifyContent: "center", flex: 1 }}
+          style={{ justifyContent: 'center', flex: 1 }}
           color={Colors.boldGreenGround}
         />
       ) : (
@@ -96,24 +138,24 @@ const MorePathTab = ({ programList, loading, navigation, GroupsData }) => {
                         borderTopRightRadius={15}
                       />
                       <Text style={styles.morePathTitle}>
-                        {item?.localeStrings?.name}{" "}
+                        {item?.localeStrings?.name}{' '}
                       </Text>
                       <Text style={[styles.actionCardSubTitleText]}>
-                        {LanguageTranslation("WITH", language)}{" "}
+                        {LanguageTranslation('WITH', language)}{' '}
                         {item?.owner?.displayName}
                       </Text>
                       <Text
                         style={styles.morePathDescription}
                         numberOfLines={4}
                       >
-                        {item?.localeStrings?.description}{" "}
+                        {item?.localeStrings?.description}{' '}
                       </Text>
                     </View>
                     <Button
                       onPress={() => handleNavigation(item)}
                       style={styles.morePathBtn}
                       // label={LanguageTranslation('Learn_more', language)}
-                      label={"Take Action"}
+                      label={'Learn More'}
                     />
                     {item?.new ? (
                       <View style={styles.morePathNewView}>

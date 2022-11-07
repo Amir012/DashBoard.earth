@@ -16,16 +16,18 @@ import BellIcon from 'assets/svg/BellIcon.svg';
 import AttentionBellIcon from 'assets/svg/AttentionBellIcon.svg'
 
 interface Props {
-  action: Action;
+  action?: any;
   onPress(action: Action): void;
-  disabled: boolean;
-  goals: object;
-  trackActions: any;
-  BackgroundColor: any;
-  trackTitle: string;
+  disabled?: boolean;
+  goals?: object;
+  trackActions?: Array<any>;
+  BackgroundColor?: any;
+  trackTitle?: string;
+  TreesData?: any;
+  screenName?: string
 }
 
-const ProgramRecurringCard: React.FC<Props> = ({ TreesData, action, onPress, disabled }) => {
+const ProgramRecurringCard: React.FC<Props> = ({ TreesData, action, onPress, disabled, screenName }) => {
   let { title, discoveryDescription } = action;
   title = action?.localeStrings?.title;
   discoveryDescription = action?.localeStrings?.discoveryDescription;
@@ -41,27 +43,27 @@ const ProgramRecurringCard: React.FC<Props> = ({ TreesData, action, onPress, dis
     [discoveryDescription]
   );
 
-  const getRecurringDay = (action,TreesData) => {
+  const getRecurringDay = (action: any, TreesData: any) => {
     let actionDay = "Today";
-      const dataIs = TreesData?.userActions?.nodes?.find((value) => action?.id === value?.action?.id);
-        if (dataIs) {
-          actionDay = dateDisplaying(dataIs?.updatedAt, dataIs?.action?.recurringInterval?.days, dataIs?.action?.title);         
-        }else{
-          actionDay = dateDisplaying(action?.createdAt, action?.recurringInterval?.days, action?.title);
-        }
+    const dataIs = TreesData?.userActions?.nodes?.find((value: any) => action?.id === value?.action?.id);
+    if (dataIs) {
+      actionDay = dateDisplaying(dataIs?.updatedAt, dataIs?.action?.recurringInterval?.days, dataIs?.action?.title);
+    } else {
+      actionDay = dateDisplaying(action?.createdAt, action?.recurringInterval?.days, action?.title);
+    }
     return actionDay;
   };
-  
-  const dateDisplaying = (dateIs, intervalDate, title) => {
+
+  const dateDisplaying = (dateIs: any, intervalDate: any, title: string) => {
     let display = "Today";
     let start = moment(dateIs).format('YYYY-MM-DD');
     let end = moment();
     let days = end.diff(start, 'days');
     let interval = intervalDate - days;
-    if(interval > 0){
+    if (interval > 0) {
       display = moment().add(interval, 'days').format('MMM DD');
     }
-    if(moment().add(interval, 'days') < moment()){
+    if (moment().add(interval, 'days') < moment()) {
       display = "Now";
     }
     return display;
@@ -80,9 +82,9 @@ const ProgramRecurringCard: React.FC<Props> = ({ TreesData, action, onPress, dis
             <View style={{ flexDirection: 'row' }}>
               <View style={{ width: '35%', height: 136, justifyContent: 'center' }}>
                 <BellIconBackGround style={{ position: 'absolute', top: 0, left: -2 }} />
-                {['Today','Now'].includes(getRecurringDay(action, TreesData)) ?
-                <AttentionBellIcon style={{ alignSelf: 'center' }} /> :
-                <BellIcon style={{ alignSelf: 'center' }} />}
+                {['Today', 'Now'].includes(getRecurringDay(action, TreesData)) ?
+                  <AttentionBellIcon style={{ alignSelf: 'center' }} /> :
+                  <BellIcon style={{ alignSelf: 'center' }} />}
               </View>
               <View
                 style={{
@@ -96,14 +98,14 @@ const ProgramRecurringCard: React.FC<Props> = ({ TreesData, action, onPress, dis
                   {'ONGOING CARE'}
                 </TitleText>
                 <TitleText style={[styles.RecurringHeaderDate]} numberOfLines={2}>
-                  {getRecurringDay(action,TreesData)}
+                  {getRecurringDay(action, TreesData)}
                 </TitleText>
               </View>
             </View>
           </View>
           <View style={styles.top}>
             {action?.timeRequired === null ||
-            (action?.timeRequired?.hours === 0 && action?.timeRequired?.minutes === 0) ? null : (
+              (action?.timeRequired?.hours === 0 && action?.timeRequired?.minutes === 0) ? null : (
               <Duration
                 icon={<Time />}
                 textStyle={{

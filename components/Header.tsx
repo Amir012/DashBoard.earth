@@ -10,6 +10,7 @@ interface Props {
   showBackButton?: boolean;
   containerStyle?: StyleProp<ViewStyle>;
   titleStyle?: StyleProp<TextStyle>;
+  customBack?: any
 }
 
 const Header: React.FC<Props> = ({

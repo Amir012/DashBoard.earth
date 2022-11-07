@@ -56,6 +56,11 @@ export const UserSavedLocation = atom({
   default: {},
 });
 
+export const UserSavedLocationWithBound = atom({
+  key: 'locationWithBound',
+  default: {},
+});
+
 export const UserSavedBounds = atom({
   key: 'boundsLocation',
   default: null,
@@ -147,7 +152,7 @@ export const ObjectTypeData = atom({
 
 export const LocaleLedaerData = atom({
   key: 'LocaleLeader',
-  default: null,
+  default: [],
 });
 
 export const PhotoUploadParams = atom({

@@ -81,6 +81,7 @@ export const sharedStyles = StyleSheet.create({
     textTransform: 'none',
   },
   btnLabel: {
+    ...Typography.ButtonCopy,
     color: Colors.primaryGround900,
   },
   btn: {
@@ -148,22 +149,26 @@ export const sharedStyles = StyleSheet.create({
     justifyContent: 'center',
   },
   laWinWinText: {
+    ...Typography.CongratsHeader,
     alignSelf: 'center',
     textAlign: 'center',
     width: 90,
     color: Colors.warmNaturalType,
   },
   laWinDesText: {
+    ...Typography.HeadingSmall,
     color: Colors.primaryGround900,
     paddingHorizontal: 26,
     marginTop: 26,
   },
   laWinGaintText: {
+    ...Typography.XLImpactNumber,
     color: Colors.boldBlue,
     alignSelf: 'center',
     marginTop: 44,
   },
   laWinSubTitleText: {
+    ...Typography.Label,
     color: Colors.primaryGround900,
     width: 210,
     alignSelf: 'center',
@@ -175,14 +180,17 @@ export const sharedStyles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   laWinNumericText: {
+    ...Typography.LargeImpactNumber,
     color: Colors.brown,
     alignSelf: 'center',
   },
   laWinNumericTextOne: {
+    ...Typography.LargeImpactNumber,
     color: Colors.accentYellow,
     alignSelf: 'center',
   },
   laWinDetailText: {
+    ...Typography.Label,
     color: Colors.primaryGround900,
     textAlign: 'center',
     textTransform: 'capitalize',
@@ -197,7 +205,7 @@ export const sharedStyles = StyleSheet.create({
   // OnboardingLetsGo
   letsGoContainer: {
     backgroundColor: Colors.boldBlue,
-    justifyContent:'space-between',
+    justifyContent: 'space-between',
     flexGrow: 1,
   },
   letsGoBackImg: {
@@ -207,6 +215,7 @@ export const sharedStyles = StyleSheet.create({
     justifyContent: 'flex-end',
   },
   letsGoDesText: {
+    ...Typography.OnboardingType,
     color: Colors.warmNaturalType,
     paddingHorizontal: 26,
     marginTop: 10,
@@ -219,11 +228,13 @@ export const sharedStyles = StyleSheet.create({
 
   // Onboarding Goal Screen
   goalHeaderTitle: {
+    ...Typography.HeadingMedium,
     color: Colors.primaryGround900,
     marginTop: 62,
     paddingHorizontal: 26,
   },
   goalSubTitle: {
+    ...Typography.HeadingSmall,
     color: Colors.primaryGround900,
     marginTop: 18,
     paddingHorizontal: 26,

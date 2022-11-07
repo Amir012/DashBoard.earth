@@ -9,12 +9,12 @@ export const styles = StyleSheet.create({
   },
   pledgeScroll: {
     flexGrow: 1,
-    marginTop:35,
+    marginTop: 35,
     backgroundColor: Colors.secondrySkyGround,
   },
   headerView: {
     flexDirection: 'row',
-    marginTop:20,
+    marginTop: 20,
     justifyContent: 'space-between',
     marginHorizontal: 26,
   },
@@ -26,7 +26,7 @@ export const styles = StyleSheet.create({
   pledgeTitle: {
     marginHorizontal: 26,
     textAlign: 'center',
-    marginTop: 13,
+    marginTop: 26,
     ...Typography.HeadingMedium,
     color: Colors.primaryGround900,
   },
@@ -58,9 +58,19 @@ export const styles = StyleSheet.create({
   pledgeBtn: {
     marginHorizontal: 26,
     backgroundColor: Colors.lightGreen,
+    marginTop: 52,
+    marginBottom: 52
+  },
+  pledgeSkipBtn: {
     position: 'absolute',
-    bottom: 52,
-    width: '88%',
+    bottom: 28,
+    alignSelf: 'center',
+  },
+  pledgeSkipBtnText: {
+    ...Typography.hyperLinkSmall,
+    color: Colors.black,
+    textAlign: 'center',
+    textDecorationLine: 'underline',
   },
 
   // Pledge Success Screen
@@ -70,8 +80,15 @@ export const styles = StyleSheet.create({
   },
   pledgeSuccessScroll: {
     flexGrow: 1,
-    marginTop:35,
+    marginTop: 35,
     backgroundColor: Colors.waterGreen,
+  },
+  thankyouTextOne: {
+    ...Typography.Bodyregular,
+    color: Colors.primaryGround900,
+    marginHorizontal: 26,
+    marginTop: 40,
+    textAlign: 'left',
   },
   thankyouText: {
     ...Typography.HeadingSmall,

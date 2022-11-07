@@ -17,16 +17,19 @@ import { useRecoilState, useRecoilValue } from 'recoil';
 import { LanguageData, LoggedInUserId } from 'services/state';
 import { styles } from './styles';
 
+
 interface Props {
-  action: Action;
+  action?: any;
   onPress(action: Action): void;
-  disabled: boolean;
-  trackName: any,
-  goals: object;
-  trackActions: any;
-  BackgroundColor: any;
-  containerStyle: any;
-  trackTitle: string;
+  disabled?: boolean;
+  trackName?: any;
+  goals?: object;
+  trackActions?: any;
+  BackgroundColor?: any;
+  containerStyle?: any;
+  trackTitle?: string;
+  completors?: any;
+  screenName?: string
 }
 
 const ProgramActionCard: React.FC<Props> = ({
@@ -42,7 +45,14 @@ const ProgramActionCard: React.FC<Props> = ({
 }) => {
   const language = useRecoilState(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
-  let { photo, title, userActions, discoveryDescription, callToAction, allUserActions } = action;
+  let {
+    photo,
+    title,
+    userActions,
+    discoveryDescription,
+    callToAction,
+    allUserActions,
+  } = action;
   title = action?.localeStrings?.title;
   callToAction = action?.localeStrings?.callToAction;
   discoveryDescription = action?.localeStrings?.discoveryDescription;
@@ -57,7 +67,7 @@ const ProgramActionCard: React.FC<Props> = ({
       id: action?.id,
       '# users completed': userActions?.totalCount ?? 'undefined',
       previous_screen: screenName,
-      action_program_name: trackName || null,
+      action_program_name: trackName,
       action_tags: action?.tags,
     });
     Segment.trackWithProperties('action card - open program', {
@@ -67,7 +77,7 @@ const ProgramActionCard: React.FC<Props> = ({
       id: action?.id,
       '# users completed': userActions?.totalCount ?? 'undefined',
       previous_screen: screenName,
-      action_program_name: trackName || null,
+      action_program_name: trackName,
       action_tags: action?.tags,
     });
     Segment.identify(loggedInUserId);
@@ -80,7 +90,7 @@ const ProgramActionCard: React.FC<Props> = ({
     onPress(action);
   }, []);
 
-  React.useEffect(() => {}, []);
+  React.useEffect(() => { }, []);
   const hyphenatedTitle = useMemo(() => hyphenate(title), [title]);
 
   const handleImage = () => {
@@ -96,8 +106,8 @@ const ProgramActionCard: React.FC<Props> = ({
           backgroundColor: userActions?.nodes[0]?.complete
             ? Colors.mainlyBlue
             : userActions?.nodes[0]?.actionStarted
-            ? Colors.accentCoral
-            : 'transparent',
+              ? Colors.accentCoral
+              : 'transparent',
         },
         containerStyle,
       ]}
@@ -105,7 +115,11 @@ const ProgramActionCard: React.FC<Props> = ({
       <View
         style={[
           styles.programActionSubContainer,
-          { backgroundColor: BackgroundColor ? BackgroundColor : Colors.boldBlue },
+          {
+            backgroundColor: BackgroundColor
+              ? BackgroundColor
+              : Colors.boldBlue,
+          },
         ]}
       >
         <View style={{ width: '100%' }}>
@@ -116,7 +130,10 @@ const ProgramActionCard: React.FC<Props> = ({
                 { position: 'absolute', justifyContent: 'center' },
               ]}
             >
-              <ActivityIndicator color={Colors.warmNeutralGround} size="small" />
+              <ActivityIndicator
+                color={Colors.warmNeutralGround}
+                size='small'
+              />
             </View>
             <Image
               style={styles.programActionImage}
@@ -132,7 +149,8 @@ const ProgramActionCard: React.FC<Props> = ({
                 totalCount={allUserActions?.totalCount ?? 'undefined'}
               />
               {action?.timeRequired === null ||
-              (action?.timeRequired?.hours === 0 && action?.timeRequired?.minutes === 0) ? null : (
+                (action?.timeRequired?.hours === 0 &&
+                  action?.timeRequired?.minutes === 0) ? null : (
                 <Duration
                   icon={<Time />}
                   textStyle={{
@@ -155,7 +173,10 @@ const ProgramActionCard: React.FC<Props> = ({
             </TitleText>
             {discoveryDescription !== null ? (
               <RegularText
-                style={[styles.programActionDescription, Typography.Bodyregular]}
+                style={[
+                  styles.programActionDescription,
+                  Typography.Bodyregular,
+                ]}
                 numberOfLines={3}
               >
                 {discoveryDescription}
@@ -164,9 +185,12 @@ const ProgramActionCard: React.FC<Props> = ({
           </View>
         </View>
       </View>
-      {userActions?.nodes[0]?.complete || userActions?.nodes[0]?.actionStarted ? (
+      {userActions?.nodes[0]?.complete ||
+        userActions?.nodes[0]?.actionStarted ? (
         <View style={{ height: 47, justifyContent: 'center' }}>
-          <RegularText style={[styles.programActionButtonText, Typography.Label]}>
+          <RegularText
+            style={[styles.programActionButtonText, Typography.Label]}
+          >
             {userActions?.nodes[0]?.complete
               ? `${LanguageTranslation('COMPLETED', language[0])}`
               : `${LanguageTranslation('RETURN_AND_FINISH', language[0])}`}

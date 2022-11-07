@@ -4,26 +4,27 @@ import {
   View,
   Animated,
   Text,
-  Image,
   BackHandler,
 } from 'react-native';
 import Button from 'components/Button';
 import CactusRight from 'assets/svg/CactusRight.svg';
 import CactusLeft from 'assets/svg/CactusLeft.svg';
 import Screen from 'components/Screen';
-import Typography from 'constants/Typography';
-import { useRecoilState } from 'recoil';
+import { useRecoilValue } from 'recoil';
 import { LanguageData } from 'services/state';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { useFocusEffect } from '@react-navigation/native';
 import { analytics } from 'services/analytics';
 import { useSegment } from 'hooks/useSegment';
 import { sharedStyles } from './shared';
+import CustomOnboardingGoalCard from './components/CustomOnboaringGoalCard';
 
-interface Props {}
+interface Props {
+  navigation: any
+}
 
-const OnboardingGoal: React.FC<Props> = ({ navigation, route }) => {
-  const language = useRecoilState(LanguageData);
+const OnboardingGoal: React.FC<Props> = ({ navigation }) => {
+  const language = useRecoilValue(LanguageData);
   const { Segment } = useSegment();
   const [size, setSize] = useState(new Animated.Value(140));
   const [width, setwidth] = useState(new Animated.Value(180));
@@ -71,83 +72,42 @@ const OnboardingGoal: React.FC<Props> = ({ navigation, route }) => {
         >
           <CactusLeft style={[{ transform: [{ scale: 1.2 }] }]} />
         </Animated.View>
-        <Text style={[sharedStyles.goalHeaderTitle, Typography.HeadingMedium]}>
-          {LanguageTranslation('ONBOARDING_SCREEN_FIVE_1', language[0])}
+        <Text style={sharedStyles.goalHeaderTitle}>
+          {LanguageTranslation('ONBOARDING_SCREEN_FIVE_1', language)}
         </Text>
-        <Text style={[sharedStyles.goalSubTitle, Typography.HeadingSmall]}>
-          {LanguageTranslation('ONBOARDING_SCREEN_FIVE_2', language[0])}
+        <Text style={sharedStyles.goalSubTitle}>
+          {LanguageTranslation('ONBOARDING_SCREEN_FIVE_2', language)}
         </Text>
         <View style={{ marginBottom: 20 }}>
-          <View style={sharedStyles.goalCard}>
-            <Image
-              source={require('../../assets/images/IconCanopy.png')}
-              style={sharedStyles.goalIcon}
-            />
-            <View style={sharedStyles.goalInfoContainer}>
-              <Text style={[sharedStyles.goalTitleText, Typography.Label]}>
-                Tree Canopy/Temperature
-              </Text>
-              <Text style={[sharedStyles.goalDesText, Typography.Label]}>
-                {LanguageTranslation('ONBOARDING_SCREEN_FIVE_4', language[0])}
-              </Text>
-            </View>
-          </View>
-
-          <View style={sharedStyles.goalCard}>
-            <Image
-              source={require('../../assets/images/IconComposting.png')}
-              style={sharedStyles.goalIcon}
-            />
-            <View style={sharedStyles.goalInfoContainer}>
-              <Text style={[sharedStyles.goalTitleText, Typography.Label]}>
-                Composting/Reusables
-              </Text>
-              <Text style={[sharedStyles.goalDesText, Typography.Label]}>
-                {LanguageTranslation('ONBOARDING_SCREEN_FIVE_6', language[0])}
-              </Text>
-            </View>
-          </View>
-
-          <View style={sharedStyles.goalCard}>
-            <Image
-              source={require('../../assets/images/IconBio.png')}
-              style={sharedStyles.goalIcon}
-            />
-            <View style={sharedStyles.goalInfoContainer}>
-              <Text style={[sharedStyles.goalTitleText, Typography.Label]}>
-                Biodiversity Hotspot
-              </Text>
-              <Text style={[sharedStyles.goalDesText, Typography.Label]}>
-                {LanguageTranslation('ONBOARDING_SCREEN_FIVE_8', language[0])}
-              </Text>
-            </View>
-          </View>
-
-          <View style={sharedStyles.goalCard}>
-            <Image
-              source={require('../../assets/images/IconImpact.png')}
-              style={sharedStyles.goalIcon}
-            />
-            <View style={sharedStyles.goalInfoContainer}>
-              <Text style={[sharedStyles.goalTitleText, Typography.Label]}>
-                Water Independence
-              </Text>
-              <Text style={[sharedStyles.goalDesText, Typography.Label]}>
-                {LanguageTranslation('ONBOARDING_SCREEN_FIVE_10', language[0])}
-              </Text>
-            </View>
-          </View>
+          <CustomOnboardingGoalCard
+            title={"Tree Canopy/Temperature"}
+            description={LanguageTranslation('ONBOARDING_SCREEN_FIVE_4', language)}
+            source={require('../../assets/images/IconCanopy.png')}
+          />
+          <CustomOnboardingGoalCard
+            title={"Composting/Reusables"}
+            description={LanguageTranslation('ONBOARDING_SCREEN_FIVE_6', language)}
+            source={require('../../assets/images/IconComposting.png')}
+          />
+          <CustomOnboardingGoalCard
+            title={"Biodiversity Hotspot"}
+            description={LanguageTranslation('ONBOARDING_SCREEN_FIVE_8', language)}
+            source={require('../../assets/images/IconBio.png')}
+          />
+          <CustomOnboardingGoalCard
+            title={"Water Independence"}
+            description={LanguageTranslation('ONBOARDING_SCREEN_FIVE_10', language)}
+            source={require('../../assets/images/IconImpact.png')}
+          />
         </View>
-
         <Button
           style={sharedStyles.goalButton}
           type='primary'
-          label={LanguageTranslation('ONBOARDING_SCREEN_FIVE_11', language[0])}
+          label={LanguageTranslation('ONBOARDING_SCREEN_FIVE_11', language)}
           onPress={() => handlePress()}
         />
       </ScrollView>
     </Screen>
   );
 };
-
 export default OnboardingGoal;

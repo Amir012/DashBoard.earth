@@ -6,10 +6,12 @@ import { ACCESS_TOKEN } from "services/storage";
 import * as Clipboard from "expo-clipboard";
 import { useSetRecoilState } from "recoil";
 import BottomTabNavigator from "./tabs";
+import * as Updates from 'expo-updates';
 import {
   BranchParamsList,
   LanguageData,
   LoggedInUserId,
+  UserSavedLocationWithBound,
 } from "../services/state";
 import Branch from "../utils/Branch";
 import { VERSION_CHECK } from "modules/Auth";
@@ -30,7 +32,7 @@ import { ActivityIndicator } from "react-native-paper";
 import OnboardingWelcome from "screens/OnboardingScreens/OnboardingGetStarted";
 import PathOnboarding from "screens/Paths/PathOnboarding";
 import WelcomeScreen from "screens/Auth/WelcomeScreen";
-import { GET_PROGRAM_TRACK_ACTIONS } from "modules/Program";
+import { GET_PROGRAM_TRACK_ACTIONS, GET_USER_LOCATION } from "modules/Program";
 import Colors from "constants/Colors";
 
 export const MainNavigation = ({ navigation }) => {
@@ -46,6 +48,7 @@ export const MainNavigation = ({ navigation }) => {
 
   const setBranchParams = useSetRecoilState(BranchParamsList);
   const setLanguageData = useSetRecoilState(LanguageData);
+  const setUserSavedLocationWithBound = useSetRecoilState(UserSavedLocationWithBound);
   const [createMembership] = useMutation(CREATE_MEMBERSHIP_MUTATION);
 
   const { data, error, loading } = useQuery(VERSION_CHECK, {
@@ -62,6 +65,11 @@ export const MainNavigation = ({ navigation }) => {
       fetchPolicy: "network-only",
     });
 
+    const [getUserLocation, { data: locationData, loading: locationLoading }] =
+    useLazyQuery(GET_USER_LOCATION, {
+      fetchPolicy: 'no-cache',
+    });
+
   useEffect(() => {
     (async () => {
       const token: any = await AsyncStorage.getItem(ACCESS_TOKEN);
@@ -69,6 +77,7 @@ export const MainNavigation = ({ navigation }) => {
       const address: any = await AsyncStorage.getItem("ADDRESS");
       const selectedLanguage = await AsyncStorage.getItem("Language");
       const signUp: any = await AsyncStorage.getItem("SignUp");
+      await getUserLocation({ variables: { userId } });
       userTracks({ variables: { userId } });
       setSignUpUser(signUp);
       if (selectedLanguage) {
@@ -114,6 +123,34 @@ export const MainNavigation = ({ navigation }) => {
       setLanguageData(languageData);
     }
   }, [languageData, languageLoading]);
+
+  useEffect(() => {
+    if (locationData && !locationLoading) {
+      setUserSavedLocationWithBound(locationData);
+    }
+  }, [locationData, locationLoading]);
+
+  const checkAppUpdates = async () => {
+    if (!__DEV__) {
+      try {
+        const update = await Updates.checkForUpdateAsync()
+        if (update?.isAvailable) {
+          updateApp();
+        }
+      } catch (e) {
+        // alert('testing'+JSON.stringify(e));
+      }
+    }
+  }
+
+  const updateApp = async() => {
+    await Updates.fetchUpdateAsync();
+    Updates.reloadAsync();
+}
+
+  useEffect(() => {
+    checkAppUpdates()
+  }, [])
 
   useEffect(() => {
     (async () => {
@@ -186,7 +223,7 @@ export const MainNavigation = ({ navigation }) => {
     navigation.navigate("SignUp", { alreadyAccount: true });
   };
 
-  if (loadings || loadingsLangugaeData || TrackDataLoading) {
+  if (loadings || loadingsLangugaeData || TrackDataLoading || locationLoading) {
     return (
       <Screen style={{ backgroundColor: Colors.waterGreen }}>
         <ActivityIndicator
@@ -199,7 +236,7 @@ export const MainNavigation = ({ navigation }) => {
   }
 
   return (
-    <>
+    <Screen>
       {isLoggedIn ? (
         <>
           {isUpdate ? (
@@ -235,6 +272,6 @@ export const MainNavigation = ({ navigation }) => {
           )}
         </>
       )}
-    </>
+    </Screen>
   );
 };

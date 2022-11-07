@@ -8,14 +8,6 @@ export const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: Colors.warmNeutralGround,
   },
-  ForgotLink: {
-    color: Colors.tagText,
-    marginTop: 20,
-  },
-  underline: {
-    textDecorationLine: 'underline',
-    color: Colors.lowContrastGround800,
-  },
   screen: {
     paddingTop: 40,
     flex: 1,
@@ -28,15 +20,13 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     flexGrow: 1,
   },
-  input: {
-    marginTop: 20,
-  },
   button: {
     marginTop: 26,
     marginHorizontal: 15,
     backgroundColor: Colors.activeButtonColor,
   },
   buttonText: {
+    ...Typography.ButtonCopy,
     color: Colors.primaryGround900,
   },
 
@@ -66,11 +56,8 @@ export const styles = StyleSheet.create({
 
   // SignUp screen
   LaSignupMain: {
-    flexGrow: 1,
-    backgroundColor: Colors.warmNeutralGround,
-  },
-  LaSignupScroll: {
-    flexGrow: 1,
+    // height: Dimensions.get('screen').height,
+    // flexGrow: 1,
     backgroundColor: Colors.warmNeutralGround,
   },
   LaSignupBackButton: {
@@ -95,13 +82,13 @@ export const styles = StyleSheet.create({
     color: Colors.primaryGround900,
   },
   LaSignupTermText: {
-    ...Typography.hyperLinkSmall,
+    ...Typography.formLinks,
     marginHorizontal: 26,
     textAlign: 'center',
     color: Colors.primaryGround900,
   },
   LaSignupLinkText: {
-    ...Typography.hyperLinkSmall,
+    ...Typography.formLinks,
     textDecorationLine: 'underline',
     marginTop: 4,
     marginHorizontal: 26,
@@ -111,8 +98,13 @@ export const styles = StyleSheet.create({
   LaSignupButton: {
     marginHorizontal: 26,
     backgroundColor: Colors.lightGreen,
+    width: '88%',
+    // marginTop: 90
+    position: 'absolute',
+    bottom: 60
   },
   LaSignupButtonText: {
+    ...Typography.ButtonCopy,
     color: Colors.primaryGround900,
   },
 
@@ -168,16 +160,47 @@ export const styles = StyleSheet.create({
     textDecorationLine: 'underline',
   },
   LaAddressImg: {
-    width: 308,
-    height: 380,
+    width: 370,
+    // height: 380,
     alignSelf: 'flex-end',
-    marginTop:13
+    marginTop: 80,
   },
   LaAddressBtn: {
     backgroundColor: Colors.lightGreen,
-    bottom: 40,
+    top: 550,
     width: '88%',
-    alignSelf:'center',
-    position:'absolute'
+    alignSelf: 'center',
+    position: 'absolute',
+  },
+});
+
+export const locationStyle = StyleSheet.create({
+  description: {
+    fontSize: 15,
+    fontFamily: 'Lato_400Regular',
+    lineHeight: 17,
+    color: Colors.primaryGround900,
+  },
+  separator: {
+    backgroundColor: Colors.iconGray,
+  },
+  container: {
+    marginTop: 30,
+    width: '88%',
+    position: 'absolute',
+    alignSelf: 'center',
+    borderRadius: 2,
+    marginBottom:50,
+  },
+  listView:{
+    height:150,
+  },
+  textInput: {
+    height: 56,
+    borderWidth: 1,
+    justifyContent: 'center',
+    paddingLeft: 16,
+    backgroundColor: Colors.warmNeutralGround,
+    borderColor: Colors.iconGray,
   },
 });

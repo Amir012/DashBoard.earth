@@ -38,7 +38,7 @@ export const styles = StyleSheet.create({
     width: 175,
     marginTop: 40,
     alignSelf: 'center',
-    height: 40,
+    height: 26,
   },
   termText: {
     ...Typography.hyperLinkSmall,

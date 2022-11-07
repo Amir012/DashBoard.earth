@@ -3,7 +3,6 @@ import {
   Text,
   View,
   Image,
-  SafeAreaView,
   TouchableOpacity,
 } from 'react-native';
 import Header from 'components/Header';
@@ -36,7 +35,9 @@ import {
   USER_LOCATION_TYPE,
 } from 'modules/Actions';
 
-interface Props {}
+interface Props {
+  navigation: any;
+}
 
 const OnboardingWelcome: React.FC<Props> = ({ navigation }) => {
   const [languageSelection, setLanguageSelection] = useState(false);
@@ -47,7 +48,7 @@ const OnboardingWelcome: React.FC<Props> = ({ navigation }) => {
   const language = useRecoilValue(LanguageData);
   const { Segment } = useSegment();
   const [loading, setLoading] = useState(true);
-  const ParamsList = useRecoilValue(BranchParamsList);
+  const ParamsList: any = useRecoilValue(BranchParamsList);
 
   const [userLanguage, { data, loading: langugaeLoading }] = useLazyQuery(
     GET_LANGUAGE_VARIABLES,
@@ -147,9 +148,13 @@ const OnboardingWelcome: React.FC<Props> = ({ navigation }) => {
     setLanguageSelection(true);
   };
 
+  useEffect(() => {
+    analytics.track('Onboarding - Splash Screen');
+    Segment.track('Onboarding - Splash Screen');
+  }, []);
   const handlePress = () => {
-    analytics.track('onboarding - start');
-    Segment.track('onboarding - start');
+    analytics.track('Clicked get started');
+    Segment.track('Clicked get started');
     if (ParamsList?.trackId || ParamsList?.actionId) {
       navigation.navigate('SignUp');
     } else {
@@ -181,6 +186,7 @@ const OnboardingWelcome: React.FC<Props> = ({ navigation }) => {
               right
               title={'DASHBOARD.EARTH'}
               onPressLangugae={handleLanguage}
+              onPressBack={() => { }}
             />
             <SelectLanguageModal
               Visibility={languageSelection}

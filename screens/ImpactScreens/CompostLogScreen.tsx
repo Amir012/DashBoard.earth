@@ -59,7 +59,7 @@ const CompostLogScreen: React.FC<Props> = ({ navigation, route }) => {
   );
   const [UpdateUserAction] = useMutation(UPDATE_USER_ACTION_OBJECT, {});
   const [compostAmount, setCompostAmount] = useState(null);
-  const { data: TreesData, loading: TreesLoading, error:TreeError } = useQuery(GET_PROGRAM_OBJECT_CARE_ACTIONS, {
+  const { data: TreesData, loading: TreesLoading, error: TreeError } = useQuery(GET_PROGRAM_OBJECT_CARE_ACTIONS, {
     variables: { trackId, userId: loggedInUserId, typeId: trackTypeData?.id, ownerId },
     fetchPolicy: 'network-only',
   });
@@ -107,13 +107,13 @@ const CompostLogScreen: React.FC<Props> = ({ navigation, route }) => {
         });
         await UpdateUserAction({
           variables: {
-            userActionId,
+            userActionId: userActionId[0]?.id,
             objectId:
               ObjectsData[0]?.nodes?.length === 1 ? ObjectsData[0]?.nodes[0]?.id : object?.id,
           },
         });
         await complete({
-          variables: { userId: loggedInUserId, userActionId },
+          variables: { userId: loggedInUserId, userActionId: userActionId[0]?.id },
           refetchQueries: [
             GET_PROGRAM_TRACK_ACTIONS,
             ACTION_DETAILS,
@@ -132,7 +132,7 @@ const CompostLogScreen: React.FC<Props> = ({ navigation, route }) => {
           refetchQueries: [GET_PROGRAM_TRACK_ACTIONS],
         });
         await complete({
-          variables: { userId: loggedInUserId, userActionId },
+          variables: { userId: loggedInUserId, userActionId: userActionId[0]?.id },
           refetchQueries: [
             GET_PROGRAM_TRACK_ACTIONS,
             ACTION_DETAILS,
@@ -161,105 +161,105 @@ const CompostLogScreen: React.FC<Props> = ({ navigation, route }) => {
     navigation.goBack();
   };
 
-  const setOnchangeText = (text) =>{
+  const setOnchangeText = (text) => {
     const re = /^[0-9\b]+$/
     if (text === '' || re.test(text)) {
       setCompostAmount(text);
-   }
+    }
   }
 
   return (
     <Screen style={{ paddingTop: 35 }}>
       <View style={styles.compostMain}>
-      <KeyboardAvoidingView
-        style={{ flex: 1 }}
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-      >
-        <ScrollView style={styles.compostScroll} showsVerticalScrollIndicator={false}>
-          <TouchableOpacity style={styles.compostBackButton} onPress={handleBackNavigation}>
-            <BackBold width={18} />
-          </TouchableOpacity>
-          <Text style={styles.compostTitle}>
-            {stepData?.localeStrings?.callToAction ?? `Log your compost`}
-          </Text>
-          <Text style={styles.compostDes}>
-            {stepData?.localeStrings?.richDescription ??
-              `Description text. Input the amount of material you composted this week to track the impact
-            of your composting over time.`}
-          </Text>
-          <ProgressImage
-            renderIndicator={() => <ActivityIndicator color={Colors.boldGreenGround} />}
-            resizeMode="stretch"
-            borderRadius={15}
-            style={styles.compostImg}
-            source={{ uri: stepData?.image?.url }}
-          />
-          <Input
-            label={stepData?.localeStrings?.notificationText}
-            keyboardType="decimal-pad"
-            inputStyle={styles.compostInput}
-            value={compostAmount}
-            onChangeText={(text)=>setOnchangeText(text)}
-            autoFocus
-            autoCapitalize="none"
-          />
-          {ObjectsData ? (
-            <Input
-              label={`Select ${ObjectType}`}
-              onTouchStart={ObjectsData[0]?.nodes?.length === 1 ? null : () => setVisible(true)}
-              inputStyle={styles.compostInputOne}
-              right={
-                <TextInput.Icon
-                  name={() => <AntDesign name="caretdown" color="#5F6368" size={12} />}
-                  onPress={ObjectsData[0]?.nodes?.length === 1 ? null : () => setVisible(true)}
-                />
-              }
-              value={
-                ObjectsData[0]?.nodes?.length === 1 ? ObjectsData[0]?.nodes[0]?.name : object?.name
-              }
-              placeholder={object?.name}
-              placeholderTextColor={Colors.black}
-              editable={false}
-            />
-          ) : null}
-          <Modal
-            onBackdropPress={() => setVisible(false)}
-            isVisible={visible}
-            onDismiss={() => setVisible(false)}
-          >
-            <View style={styles.modal}>
-              <Center>
-                {ObjectsData ? (
-                  ObjectsData[0]?.nodes.map((item) => (
-                    <>
-                      <TouchableOpacity style={styles.buttonSelection} onPress={selectObject(item)}>
-                        <Text style={styles.children}>{item?.name}</Text>
-                      </TouchableOpacity>
-                      <View style={{ width:'100%', borderColor: '#212121', borderWidth: 0.5 }} />
-                    </>
-                  ))
-                ) : (
-                  <ActivityIndicator color={Colors.warmNaturalType} />
-                )}
-              </Center>
-            </View>
-          </Modal>
-          <TouchableOpacity style={styles.compostMoreInfoBtn} onPress={handleNavigation}>
-            <Text style={styles.compostMoreInfo}>
-              {LanguageTranslation('more_info', language[0])}
+        <KeyboardAvoidingView
+          style={{ flex: 1 }}
+          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        >
+          <ScrollView style={styles.compostScroll} showsVerticalScrollIndicator={false}>
+            <TouchableOpacity style={styles.compostBackButton} onPress={handleBackNavigation}>
+              <BackBold width={18} />
+            </TouchableOpacity>
+            <Text style={styles.compostTitle}>
+              {stepData?.localeStrings?.callToAction ?? `Log your compost`}
             </Text>
-          </TouchableOpacity>
-          {loading ? (
-            <LoadingButton containerStyle={styles.compostBtn} />
-          ) : (
-            <Button
-              disabled={!compostAmount}
-              onPress={handleGetStarted}
-              style={styles.compostBtn}
-              label={`${stepData?.localeStrings?.completedButtonText}` ?? 'SEE IMPACT'}
+            <Text style={styles.compostDes}>
+              {stepData?.localeStrings?.richDescription ??
+                `Description text. Input the amount of material you composted this week to track the impact
+            of your composting over time.`}
+            </Text>
+            <ProgressImage
+              renderIndicator={() => <ActivityIndicator color={Colors.boldGreenGround} />}
+              resizeMode="stretch"
+              borderRadius={15}
+              style={styles.compostImg}
+              source={{ uri: stepData?.image?.url }}
             />
-          )}
-        </ScrollView>
+            <Input
+              label={stepData?.localeStrings?.notificationText}
+              keyboardType="decimal-pad"
+              inputStyle={styles.compostInput}
+              value={compostAmount}
+              onChangeText={(text) => setOnchangeText(text)}
+              autoFocus
+              autoCapitalize="none"
+            />
+            {ObjectsData ? (
+              <Input
+                label={`Select ${ObjectType}`}
+                onTouchStart={ObjectsData[0]?.nodes?.length === 1 ? null : () => setVisible(true)}
+                inputStyle={styles.compostInputOne}
+                right={
+                  <TextInput.Icon
+                    name={() => <AntDesign name="caretdown" color="#5F6368" size={12} />}
+                    onPress={ObjectsData[0]?.nodes?.length === 1 ? null : () => setVisible(true)}
+                  />
+                }
+                value={
+                  ObjectsData[0]?.nodes?.length === 1 ? ObjectsData[0]?.nodes[0]?.name : object?.name
+                }
+                placeholder={object?.name}
+                placeholderTextColor={Colors.black}
+                editable={false}
+              />
+            ) : null}
+            <Modal
+              onBackdropPress={() => setVisible(false)}
+              isVisible={visible}
+              onDismiss={() => setVisible(false)}
+            >
+              <View style={styles.modal}>
+                <Center>
+                  {ObjectsData ? (
+                    ObjectsData[0]?.nodes.map((item) => (
+                      <>
+                        <TouchableOpacity style={styles.buttonSelection} onPress={selectObject(item)}>
+                          <Text style={styles.children}>{item?.name}</Text>
+                        </TouchableOpacity>
+                        <View style={{ width: '100%', borderColor: '#212121', borderWidth: 0.5 }} />
+                      </>
+                    ))
+                  ) : (
+                    <ActivityIndicator color={Colors.warmNaturalType} />
+                  )}
+                </Center>
+              </View>
+            </Modal>
+            <TouchableOpacity style={styles.compostMoreInfoBtn} onPress={handleNavigation}>
+              <Text style={styles.compostMoreInfo}>
+                {LanguageTranslation('more_info', language[0])}
+              </Text>
+            </TouchableOpacity>
+            {loading ? (
+              <LoadingButton containerStyle={styles.compostBtn} />
+            ) : (
+              <Button
+                disabled={!compostAmount}
+                onPress={handleGetStarted}
+                style={styles.compostBtn}
+                label={`${stepData?.localeStrings?.completedButtonText}` ?? 'SEE IMPACT'}
+              />
+            )}
+          </ScrollView>
         </KeyboardAvoidingView>
 
       </View>

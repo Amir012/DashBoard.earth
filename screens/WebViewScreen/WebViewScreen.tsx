@@ -24,7 +24,6 @@ const WebViewScreen: React.FC<Props> = ({ route, navigation }) => {
       routes: [{ name: 'GetStarted' }],
     });
   };
-  console.log(backKey);
   return (
     <Screen>
       <View style={styles.headerView}>

@@ -1,7 +1,5 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { ScrollView, View, ImageBackground, Dimensions } from 'react-native';
-import { StackNavigationProp } from '@react-navigation/stack';
-import { RootStackParamList } from 'navigation/types';
 import Header from 'components/Header';
 import HeaderLanguage from 'components/HeaderLanguage';
 import TitleText from 'components/TitleText';
@@ -10,37 +8,37 @@ import { analytics } from 'services/analytics';
 import { useSegment } from 'hooks/useSegment';
 import { sharedStyles } from './shared';
 import SelectLanguageModal from 'components/SelectLanguageModal';
-import Typography from 'constants/Typography';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { useRecoilValue } from 'recoil';
 import { LanguageData } from 'services/state';
 import { styles } from './styles';
-import { SafeAreaView } from 'react-native-safe-area-context';
 
 interface Props {
-  navigation: StackNavigationProp<RootStackParamList, 'Onboarding1'>;
+  navigation: any;
 }
-
 const OnboardingFirstScreen: React.FC<Props> = ({ navigation }) => {
   const { Segment } = useSegment();
   const [languageSelection, setLanguageSelection] = useState(false);
   const language = useRecoilValue(LanguageData);
 
   const handleGetStarted = useCallback(() => {
-    analytics.track('onboarding - start');
-    Segment.track('onboarding - start');
+    analytics.track('Signup clicked', {
+      buttonClicked: 'SignUp',
+    });
+    Segment.trackWithProperties('Signup clicked', {
+      buttonClicked: 'SignUp',
+    });
     navigation.navigate('SignUp');
   }, []);
 
   const handleSignIn = useCallback(() => {
-    analytics.track('onboarding - sign in');
-    Segment.track('onboarding - sign in');
+    analytics.track('SignIn clicked', {
+      buttonClicked: 'SignIn',
+    });
+    Segment.trackWithProperties('SignIn clicked', {
+      buttonClicked: 'SignIn',
+    });
     navigation.navigate('SignIn');
-  }, []);
-
-  useEffect(() => {
-    analytics.track('splash screen');
-    Segment.track('splash screen');
   }, []);
 
   const handlePressBack = () => {
@@ -52,32 +50,30 @@ const OnboardingFirstScreen: React.FC<Props> = ({ navigation }) => {
 
   return (
     <ImageBackground
-        style={styles.LaFirstScreenBackImg}
-        resizeMode={'cover'}
-        source={require('../../assets/images/getStartedBackground.png')}
-      >
-    <ScrollView bounces={false} style={{marginTop:32}}>
-      
-          <View style={{ marginHorizontal: 26, marginTop:20}}>
-            <HeaderLanguage
-              right
-              title={'DASHBOARD.EARTH'}
-              onPressBack={handlePressBack}
-              onPressLangugae={handleLanguage}
-            />
-            <SelectLanguageModal
-              Visibility={languageSelection}
-              Navigation={navigation}
-              onSubmit={() => {}}
-              onPressBack={() => {
-                setLanguageSelection(false);
-              }}
-            />
-          </View>
-          <Header
-            title='DASHBOARD.EARTH'
-            titleStyle={styles.LaFirstScreenHeader}
+      style={styles.LaFirstScreenBackImg}
+      resizeMode={'cover'}
+      source={require('../../assets/images/getStartedBackground.png')}
+    >
+      <ScrollView bounces={false} style={{ marginTop: 32 }}>
+        <View style={{ marginHorizontal: 26, marginTop: 20 }}>
+          <HeaderLanguage
+            right
+            title={'DASHBOARD.EARTH'}
+            onPressBack={handlePressBack}
+            onPressLangugae={handleLanguage}
           />
+          <SelectLanguageModal
+            Visibility={languageSelection}
+            Navigation={navigation}
+            onPressBack={() => {
+              setLanguageSelection(false);
+            }}
+          />
+        </View>
+        <Header
+          title='DASHBOARD.EARTH'
+          titleStyle={styles.LaFirstScreenHeader}
+        />
         <View
           style={{
             justifyContent: 'flex-end',
@@ -92,18 +88,18 @@ const OnboardingFirstScreen: React.FC<Props> = ({ navigation }) => {
               type='primary'
               label={LanguageTranslation('SIGN_UP', language)}
               style={sharedStyles.btn}
-              labelStyle={[sharedStyles.btnLabel, Typography.ButtonCopy]}
+              labelStyle={sharedStyles.btnLabel}
               onPress={handleGetStarted}
             />
             <Button
               label={LanguageTranslation('SIGN_IN', language)}
               style={sharedStyles.onboardingFirstSignInBtn}
-              labelStyle={[sharedStyles.btnLabel, Typography.ButtonCopy]}
+              labelStyle={sharedStyles.btnLabel}
               onPress={handleSignIn}
             />
           </View>
-      </View>
-    </ScrollView>
+        </View>
+      </ScrollView>
     </ImageBackground>
   );
 };

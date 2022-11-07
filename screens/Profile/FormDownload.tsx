@@ -6,9 +6,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useLazyQuery } from '@apollo/client';
 import Colors from 'constants/Colors';
 import { LanguageTranslation } from 'utils/LanguageData';
-import { useRecoilState, useRecoilValue } from 'recoil';
+import { useRecoilValue } from 'recoil';
 import { LanguageData, UserInfo } from 'services/state';
-import Typography from 'constants/Typography';
 import XLSX from 'xlsx';
 import * as FileSystem from 'expo-file-system';
 import * as Sharing from 'expo-sharing';
@@ -17,11 +16,11 @@ import { ActivityIndicator } from 'react-native-paper';
 import { styles } from './styles';
 import CustomBackButton from 'screens/youScreen/components/CustomBackButton';
 
-const FormDownload: React.FC = ({ userId, route }) => {
-  const userdata = useRecoilValue(UserInfo);
-  const navigation = useNavigation();
-  const language = useRecoilState(LanguageData);
-  const [formDataList, setFormDataList] = useState(null);
+const FormDownload: React.FC = () => {
+  const userdata = useRecoilValue<any>(UserInfo);
+  const navigation = useNavigation<any>();
+  const language = useRecoilValue(LanguageData);
+  const [formDataList, setFormDataList] = useState<any>(null);
   const [getFormUserAnswers, { data, loading }] = useLazyQuery(
     GET_FORMS_ANSWERS,
     {
@@ -42,11 +41,11 @@ const FormDownload: React.FC = ({ userId, route }) => {
     if (data && !loading) {
       const finalArray: any = [];
       const uniqueList = [
-        ...new Set(data?.userForms?.nodes?.map((value) => value?.formId)),
+        ...new Set(data?.userForms?.nodes?.map((value: any) => value?.formId)),
       ];
       uniqueList?.map((item) => {
         let emptyArray: any = [];
-        data?.userForms?.nodes?.map((formData) => {
+        data?.userForms?.nodes?.map((formData: any) => {
           if (formData?.formId === item) {
             emptyArray.push(formData);
           }
@@ -57,7 +56,7 @@ const FormDownload: React.FC = ({ userId, route }) => {
     }
   }, [data, loading]);
 
-  const Share = (formData) => {
+  const Share = (formData: any) => {
     let result: any = {};
     let finalResult: any = [];
     let DataIs;
@@ -65,7 +64,7 @@ const FormDownload: React.FC = ({ userId, route }) => {
     var ws;
     var wb;
     if (formData?.nodes?.length > 0) {
-      formData?.nodes?.map((item) => {
+      formData?.nodes?.map((item: any) => {
         DataIs = item?.userAnswers?.nodes;
         for (var i = 0; i < item?.userAnswers?.nodes.length; i++) {
           result[`${DataIs[i]?.question?.name}`] = DataIs[i]?.text;
@@ -117,9 +116,8 @@ const FormDownload: React.FC = ({ userId, route }) => {
       />
       <Text style={styles.formUserName}>
         {userdata?.getCurrentUser?.displayName
-          ? `${LanguageTranslation('HEY', language[0])} ${
-              userdata?.getCurrentUser?.displayName
-            }`
+          ? `${LanguageTranslation('HEY', language)} ${userdata?.getCurrentUser?.displayName
+          }`
           : null}
       </Text>
       <ImageBackground
@@ -140,17 +138,17 @@ const FormDownload: React.FC = ({ userId, route }) => {
           showsVerticalScrollIndicator={false}
         >
           <Text style={styles.formHeader}>
-            {LanguageTranslation('FORMS_DOWNLOAD', language[0])}
+            {LanguageTranslation('FORMS_DOWNLOAD', language)}
           </Text>
           <View style={styles.formInner}>
             <View
               style={{ flex: 1, backgroundColor: Colors.warmNeutralGround }}
             >
               {formDataList?.length > 0 ? (
-                formDataList?.map((item) => {
+                formDataList?.map((item: any) => {
                   return (
                     <View style={{ marginHorizontal: 26, marginTop: 20 }}>
-                      <Text style={[styles.formTitle, Typography.HeadingSmall]}>
+                      <Text style={styles.formTitle}>
                         {item?.nodes[0]?.form?.name}
                       </Text>
                       <Button
@@ -167,7 +165,7 @@ const FormDownload: React.FC = ({ userId, route }) => {
                   {formDataList && formDataList?.length <= 0 ? (
                     <View style={{ marginHorizontal: 26, marginTop: 20 }}>
                       <Text
-                        style={[styles.formTitle, Typography.HeadingSmall]}
+                        style={styles.formTitle}
                       >{`You don't have access to any form data`}</Text>
                     </View>
                   ) : (
@@ -183,25 +181,12 @@ const FormDownload: React.FC = ({ userId, route }) => {
           </View>
           <Button
             style={styles.formButton}
-            label={LanguageTranslation('DONE', language[0])}
+            label={LanguageTranslation('DONE', language)}
             onPress={() => navigation.navigate('MyDashboard')}
           />
         </ScrollView>
       </ImageBackground>
     </View>
   );
-};
-
-export const ProfileSettings = () => {
-  const [userId, setUserId] = React.useState(null);
-
-  React.useEffect(() => {
-    (async () => {
-      const Id: any = await AsyncStorage.getItem('USER_ID');
-      setUserId(Id);
-    })();
-  }, []);
-  return <Logout userId={userId} />;
-};
-
+}
 export default FormDownload;

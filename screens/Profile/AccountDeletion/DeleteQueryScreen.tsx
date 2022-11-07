@@ -3,7 +3,7 @@ import { View, Text, TouchableOpacity } from 'react-native';
 import BackBold from 'assets/svg/BackBold.svg';
 import { styles } from './styles';
 import { LanguageTranslation } from 'utils/LanguageData';
-import { useRecoilState, useRecoilValue, useResetRecoilState } from 'recoil';
+import { useRecoilValue, useResetRecoilState } from 'recoil';
 import { LanguageData, LoggedInUserId } from 'services/state';
 import Button from 'components/Button';
 import { useApolloClient, useMutation } from '@apollo/client';
@@ -15,9 +15,13 @@ import { analytics } from 'services/analytics';
 import { IS_LOGGED_IN } from 'modules/Auth';
 import LoadingButton from 'components/LoadinButton';
 
-const DeleteQueryScreen: React.FC = ({ navigation }) => {
-  const resetList = useResetRecoilState(LoggedInUserId); // add state logic for swiches
-  const language = useRecoilState(LanguageData);
+interface Props {
+  navigation: any
+}
+
+const DeleteQueryScreen: React.FC<Props> = ({ navigation }) => {
+  const resetList = useResetRecoilState(LoggedInUserId);
+  const language = useRecoilValue(LanguageData);
   const userId = useRecoilValue(LoggedInUserId);
   const client = useApolloClient();
   const [deleteUser] = useMutation(DELETE_USER);
@@ -70,10 +74,10 @@ const DeleteQueryScreen: React.FC = ({ navigation }) => {
         <BackBold width={18} />
       </TouchableOpacity>
       <Text style={styles.queryTitle}>
-        {LanguageTranslation('DELETE_ACCOUNT_CONFIRMATION_TITLE', language[0])}
+        {LanguageTranslation('DELETE_ACCOUNT_CONFIRMATION_TITLE', language)}
       </Text>
       <Text style={styles.queryDes}>
-        {LanguageTranslation('DELETE_ACCOUNT_CONFIRMATION_SUBTITLE', language[0])}
+        {LanguageTranslation('DELETE_ACCOUNT_CONFIRMATION_SUBTITLE', language)}
       </Text>
       {loading ? (
         <LoadingButton containerStyle={styles.loadingBtn} />
@@ -81,7 +85,7 @@ const DeleteQueryScreen: React.FC = ({ navigation }) => {
         <Button
           style={styles.btn}
           onPress={handleSubmit}
-          label={LanguageTranslation('DELETE_ACCOUNT_CONFIRMATION_BUTTON', language[0])}
+          label={LanguageTranslation('DELETE_ACCOUNT_CONFIRMATION_BUTTON', language)}
         />
       )}
     </View>

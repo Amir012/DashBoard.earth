@@ -4,7 +4,23 @@ import ImpactActionCard from './ImpactActionCard';
 import ProgramRecurringCard from './ProgramRecurringCard';
 import ProgramActionCard from './ProgramActionCard';
 
-const ProgramDetailActionCard = ({
+interface Props {
+  setInRecoil?: any;
+  trackName?: string;
+  reference?: any;
+  navigation?: any;
+  setOwnerId?: any;
+  setTrackId?: any;
+  completeActionsData?: any;
+  trackId?: string;
+  ownerId?: string;
+  trackDetail?: any;
+  data?: any;
+  TreesData?: any;
+  colorProps?: any
+}
+
+const ProgramDetailActionCard: React.FC<Props> = ({
   setInRecoil,
   trackName,
   reference,
@@ -25,7 +41,7 @@ const ProgramDetailActionCard = ({
     setOwnerId(ownerId);
     setTrackId(trackId);
     if (item?.isRecurring != null) {
-      const distinctArray = [...new Set(item?.uniqueIds?.map((value) => value?.id))];
+      const distinctArray = [...new Set(item?.uniqueIds?.map((value: any) => value?.id))];
       let data = {
         objectId: 'treeObjectId',
         objectArrayList: distinctArray,
@@ -99,7 +115,7 @@ const ProgramDetailActionCard = ({
                   trackName={trackName}
                   containerStyle={{ width: 273, marginHorizontal: 13 }}
                   trackTitle={data?.track?.owner?.displayName}
-                  completors={item?.action?.allUserActions?.nodes.map((a) => a.user)}
+                  completors={item?.action?.allUserActions?.nodes.map((a: any) => a.user)}
                   action={item?.action}
                   onPress={() => navigateToAction(item)}
                   screenName={'ProgramDetail'}

@@ -4,7 +4,7 @@ import BackBold from 'assets/svg/BackBold.svg';
 import { styles } from './styles';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { LanguageTranslation } from 'utils/LanguageData';
-import { useRecoilState, useRecoilValue } from 'recoil';
+import { useRecoilValue } from 'recoil';
 import { LanguageData, UserInfo } from 'services/state';
 import Input from 'components/Input';
 import { TextInput } from 'react-native-paper';
@@ -12,14 +12,18 @@ import Colors from 'constants/Colors';
 import Button from 'components/Button';
 import { EsTermsURI, termsURI } from 'services/links';
 
-const AccountDeletionScreen: React.FC = ({ navigation, route }) => {
+interface Props {
+  navigation: any
+}
+
+const AccountDeletionScreen: React.FC<Props> = ({ navigation }) => {
   const [defaultLanguage, setDefaultLanguage] = useState();
-  const data = useRecoilValue(UserInfo);
+  const data = useRecoilValue<any>(UserInfo);
   const email = data?.getCurrentUser?.emailsByOwnerId?.nodes[0]?.email;
-  const language = useRecoilState(LanguageData);
+  const language = useRecoilValue(LanguageData);
   useEffect(() => {
     (async () => {
-      let selectedLanguage = await AsyncStorage.getItem('Language');
+      let selectedLanguage: any = await AsyncStorage.getItem('Language');
       setDefaultLanguage(selectedLanguage);
     })();
   }, []);
@@ -42,11 +46,11 @@ const AccountDeletionScreen: React.FC = ({ navigation, route }) => {
         <BackBold width={18} />
       </TouchableOpacity>
       <Text style={styles.title}>
-        {LanguageTranslation('Settings', language[0])}
+        {LanguageTranslation('Settings', language)}
       </Text>
       <Input
         right={<TextInput.Icon name={'email'} color={Colors.iconGray} />}
-        label={LanguageTranslation('EMAIL', language[0])}
+        label={LanguageTranslation('EMAIL', language)}
         inputStyle={styles.input}
         colorProp={Colors.primaryGround900}
         value={email}
@@ -55,11 +59,11 @@ const AccountDeletionScreen: React.FC = ({ navigation, route }) => {
       <Button
         style={styles.btn}
         onPress={handleSubmit}
-        label={LanguageTranslation('DELETE_ACCOUNT', language[0])}
+        label={LanguageTranslation('DELETE_ACCOUNT', language)}
       />
       <TouchableOpacity style={styles.termBtn} onPress={handleTermsLinkPress}>
         <Text style={styles.termText}>
-          {LanguageTranslation('T&C', language[0])}
+          {LanguageTranslation('T&C', language)}
         </Text>
       </TouchableOpacity>
     </View>

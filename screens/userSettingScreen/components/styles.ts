@@ -31,4 +31,105 @@ export const styles = StyleSheet.create({
     marginTop: 26,
     borderBottomColor: Colors.lightBrume,
   },
+
+  // Custom Language Button
+  languageBtnView: {
+    marginHorizontal: 26,
+    borderBottomColor: Colors.lightBrume,
+    borderBottomWidth: 2,
+  },
+  languageBtnTitle: {
+    ...Typography.HeadingSmall,
+    marginTop: 20,
+    color: Colors.primaryGround900,
+  },
+  flexDirection: {
+    marginTop: 30,
+    width: 169,
+    height: 35,
+    alignItems: 'center',
+    backgroundColor: Colors.lightGreen,
+    borderRadius: 30,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  flexDirectionOne: {
+    marginTop: 20,
+    width: 169,
+    height: 35,
+    alignItems: 'center',
+    backgroundColor: Colors.lightGreen,
+    borderRadius: 30,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 30,
+  },
+  languageTitle: {
+    ...Typography.Label,
+    textTransform: 'uppercase',
+    marginLeft: 13,
+    color: Colors.lowContrastGround800,
+    alignSelf: 'center',
+  },
+
+
+  // Custom Notification Preference Button 
+  notificationBtn: {
+    backgroundColor: Colors.lightGreen,
+    alignSelf: 'flex-end',
+    width: 169,
+    height: 35,
+    marginVertical: 30,
+  },
+  popUpModal: {
+    marginTop: 7,
+    backgroundColor: Colors.warmNaturalType,
+    borderTopLeftRadius: 25,
+    borderBottomRightRadius: 25,
+  },
+  popupTitle: {
+    marginLeft: 26,
+    marginRight: 13,
+    marginTop: 22,
+    ...Typography.Bodyregular,
+    color: Colors.black,
+  },
+  popupBorder: {
+    borderWidth: 1,
+    borderColor: Colors.lightBrume,
+    marginTop: 26,
+  },
+  popupRowView: {
+    width: '100%',
+    flexDirection: 'row',
+    borderBottomRightRadius: 25,
+  },
+  popupViewOne: {
+    alignSelf: 'center',
+    width: '50%',
+    backgroundColor: Colors.waterGreen,
+    paddingVertical: 19,
+  },
+  popupView: {
+    alignSelf: 'center',
+    width: '49.5%',
+    backgroundColor: Colors.lightGreen,
+    paddingVertical: 19,
+    borderBottomRightRadius: 25,
+  },
+  popupBtnText: {
+    color: Colors.primaryGround900,
+    ...Typography.ButtonCopy,
+    textTransform: 'uppercase',
+    textAlign: 'center',
+  },
+  popupVerticalBorder: {
+    borderWidth: 1,
+    borderColor: Colors.lightGround400,
+  },
+  notificationBtnView: {
+    marginHorizontal: 26,
+    borderBottomColor: Colors.lightBrume,
+    borderBottomWidth: 2,
+  },
 });

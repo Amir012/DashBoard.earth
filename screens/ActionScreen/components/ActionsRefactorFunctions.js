@@ -165,7 +165,7 @@ export const UserActionItemId = (data) => {
   return result?.id;
 };
 
-export const HandlePressStep = (
+export const HandlePressStep = async (
   completeStepData,
   getLocationForBounds,
   navigation,
@@ -193,12 +193,40 @@ export const HandlePressStep = (
   const navigateToImpact = completeStepData?.find(
     (step) => step?.itemType?.slug === 'impact-input-numeric'
   );
+  let imageURlIS = data?.action?.actionItems?.nodes[0]?.badgeImage?.url ??
+  data?.action?.shareImage?.url ??
+  'https://images.squarespace-cdn.com/content/v1/625e14c7b6ec2f6407ae876e/8903d766-b280-4749-84a7-80f03b5085c0/DBE+Seafoam+Logo.png?format=1500w';
   if (step?.itemType?.slug === 'pledge') {
+    const Response = await fetch(`https://api2.branch.io/v1/url`, {
+      headers: {
+        Accept: 'application/json',
+        'Content-Type': 'application/json',
+      },
+      method: 'POST',
+      body: JSON.stringify({
+        branch_key:
+          Constants?.manifest2?.extra?.expoClient?.extra?.branchApiKey,
+        data: {
+          $og_title: data?.action?.localeStrings?.title,
+          $og_description: data?.action?.localeStrings?.description,
+          $og_image_url: imageURlIS,
+          $og_actionId: data?.action?.id,
+          actionId: id,
+          custom_integer: id,
+          random: id,
+          trackId: trackId,
+          custom_object: { random: id, actionId: id },
+        },
+      }),
+    });
+    const { url } = await Response.json();
     navigation.navigate('PledgeScreen', {
       stepData: step,
       data,
+      imageURlIS,
       userActionId,
       trackId: trackId,
+      url: url,
     });
   } else if (step?.itemType?.slug === 'more-info') {
     navigation.navigate('MoreInfoActionDetail', {
@@ -381,7 +409,7 @@ export const AnalyticsOnCompletionOfAction = (
     title: data?.action?.title,
     action_tags: data?.action?.tags,
     id: data?.action?.id,
-    action_program_name: trackNameList || null,
+    action_program_name: trackName,
     '# users completed': data?.action?.userActions?.totalCount ?? undefined,
     '# action completed':
       completedUserActions?.userActions?.totalCount ?? undefined,
@@ -392,7 +420,7 @@ export const AnalyticsOnCompletionOfAction = (
     title: data?.action?.title,
     action_tags: data?.action?.tags,
     id: data?.action?.id,
-    action_program_name: trackNameList || null,
+    action_program_name: trackName,
     '# users completed': data?.action?.userActions?.totalCount ?? undefined,
     '# action completed':
       completedUserActions?.userActions?.totalCount ?? undefined,
@@ -419,7 +447,7 @@ export const AnalyticsOnstartedOfAction = (
     title: data?.action?.title,
     action_tags: data?.action?.tags,
     id: data?.action?.id,
-    action_program_name: trackNameList || null,
+    action_program_name: trackName,
     '# users completed': data?.action?.userActions?.totalCount ?? undefined,
     '# action completed':
       completedUserActions?.userActions?.totalCount ?? undefined,
@@ -430,7 +458,7 @@ export const AnalyticsOnstartedOfAction = (
     title: data?.action?.title,
     action_tags: data?.action?.tags,
     id: data?.action?.id,
-    action_program_name: trackNameList || null,
+    action_program_name: trackName,
     '# users completed': data?.action?.userActions?.totalCount ?? undefined,
     '# action completed':
       completedUserActions?.userActions?.totalCount ?? undefined,

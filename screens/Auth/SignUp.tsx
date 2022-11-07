@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
   ScrollView,
   KeyboardAvoidingView,
@@ -8,64 +8,61 @@ import {
   TouchableOpacity,
   Image,
   Platform,
-} from 'react-native';
-import { FontAwesome } from '@expo/vector-icons';
-import Colors from 'constants/Colors';
-import Button from 'components/Button';
-import Input from 'components/Input';
-import { RouteProp } from '@react-navigation/native';
-import { StackNavigationProp } from '@react-navigation/stack';
-import { RootStackParamList } from 'navigation/types';
-import { useApolloClient, useMutation } from '@apollo/client';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { CREATE_MEMBERSHIP_MUTATION } from '../../modules/Actions';
+} from "react-native";
+import { FontAwesome } from "@expo/vector-icons";
+import Colors from "constants/Colors";
+import Button from "components/Button";
+import Input from "components/Input";
+import { useApolloClient, useMutation } from "@apollo/client";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { CREATE_MEMBERSHIP_MUTATION } from "../../modules/Actions";
 import {
   REGISTER,
   CREATE_USER_SETTINGS_AND_PROFILE,
   RegisterResponse,
   USER_ID,
   SEND_EMAIL_VERIFICATION,
-} from 'modules/Auth';
-import { GET_ORGANIZATION } from '../../modules/Actions';
-import { ACCESS_TOKEN } from 'services/storage';
-import RegularText from 'components/RegularText';
-import { EsTermsURI, termsURI } from 'services/links';
-import { analytics } from 'services/analytics';
-import { useSegment } from 'hooks/useSegment';
+} from "modules/Auth";
+import { GET_ORGANIZATION } from "../../modules/Actions";
+import { ACCESS_TOKEN } from "services/storage";
+import RegularText from "components/RegularText";
+import { EsTermsURI, termsURI } from "services/links";
+import { analytics } from "services/analytics";
+import { useSegment } from "hooks/useSegment";
 import {
   isEmailValid,
   isPasswordValid,
   isPasswordsMatch,
   isNameValid,
-} from '../Auth/helpers';
-import { TextInput } from 'react-native-paper';
+} from "../Auth/helpers";
+import { TextInput } from "react-native-paper";
 import {
   BranchParamsList,
   LanguageData,
   LoggedInUserId,
-} from '../../services/state';
-import { useRecoilValue, useSetRecoilState } from 'recoil';
-import Typography from 'constants/Typography';
-import { LanguageTranslation } from 'utils/LanguageData';
-import LoadingButton from 'components/LoadinButton';
-import { styles } from './styles';
+} from "../../services/state";
+import { useRecoilValue, useSetRecoilState } from "recoil";
+import Typography from "constants/Typography";
+import { LanguageTranslation } from "utils/LanguageData";
+import LoadingButton from "components/LoadinButton";
+import { styles } from "./styles";
 interface Props {
-  navigation: StackNavigationProp<RootStackParamList, 'SignUp'>;
-  route: RouteProp<RootStackParamList, 'SignUp'>;
+  navigation: any;
+  route: any;
 }
 
 const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
   const [PVisible, setPVisible] = useState(true);
   const [CPVisible, setCPVisible] = useState(true);
-  const passwordRef = useRef<TextInput>(null);
-  const passwordConfirmRef = useRef<TextInput>(null);
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [passwordConfirm, setPasswordConfirm] = useState('');
+  const passwordRef = useRef<HTMLButtonElement>(null);
+  const passwordConfirmRef = useRef<HTMLButtonElement>(null);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [passwordConfirm, setPasswordConfirm] = useState("");
   const { Segment } = useSegment();
   const [createMembership] = useMutation(CREATE_MEMBERSHIP_MUTATION);
-  const ParamsList = useRecoilValue(BranchParamsList);
+  const ParamsList:any = useRecoilValue(BranchParamsList);
   const [emailError, setEmailError] = useState<string | undefined>(undefined);
   const [passwordError, setPasswordError] = useState<string | undefined>(
     undefined
@@ -73,9 +70,12 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
   const [passwordConfirmError, setPasswordConfirmError] = useState<
     string | undefined
   >(undefined);
-  const lastNameRef = useRef<TextInput>(null);
-  const [firstName, setFirstName] = useState('');
-  const [lastName, setLastName] = useState('');
+  const lastNameRef = useRef<HTMLButtonElement>(null);
+  const firstNameRef = useRef<HTMLButtonElement>(null);
+  const emailNameRef = useRef<HTMLButtonElement>(null);
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
+  const [loading, setLoading] = useState(false);
   const [firstNameError, setFirstNameError] = useState<string | undefined>(
     undefined
   );
@@ -96,7 +96,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const [
     register,
-    { data: registerResponse, loading: registering, error: registerError },
+    { data: registerResponse, error: registerError },
   ] = useMutation<RegisterResponse>(REGISTER);
 
   useEffect(() => {
@@ -104,46 +104,45 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
   }, []);
 
   const setItemForSignUp = async () => {
-    await AsyncStorage.setItem('SignUp', 'true');
+    await AsyncStorage.setItem("SignUp", "true");
   };
 
   const [
     createUserSettings,
-    { data: settingsResponse, loading: creatingSettings },
+    { data: settingsResponse },
   ] = useMutation<unknown>(CREATE_USER_SETTINGS_AND_PROFILE);
 
   const [sendEmail] = useMutation<unknown>(SEND_EMAIL_VERIFICATION);
 
-  const loading = registering || creatingSettings;
-
   const handleNext = useCallback(() => {
     if (!isNameValid(firstName)) {
-      setFirstNameError('Name is too long');
+      setFirstNameError("Name is too long");
       return;
     }
 
     if (!isNameValid(lastName)) {
-      setLastNameError('Name is too long');
+      setLastNameError("Name is too long");
       return;
     }
     if (!isEmailValid(email)) {
       setEmailError(
-        `${LanguageTranslation('email_incorrect_format', language)}`
+        `${LanguageTranslation("email_incorrect_format", language)}`
       );
       return;
     }
     if (!isPasswordValid(password)) {
-      setPasswordError('Password is to short');
+      setPasswordError("Password is to short");
       return;
     }
     if (!isPasswordsMatch(password, passwordConfirm)) {
       setPasswordConfirmError("Passwords don't match");
       return;
     }
+    setLoading(true);
     register({ variables: { email, password } })
       .catch((error) => {
-        if (error?.message === 'PASSWORD_INSECURE') {
-          Alert.alert('Password is Insecure');
+        if (error?.message === "PASSWORD_INSECURE") {
+          Alert.alert("Password is Insecure");
         }
       })
       .then((response) => {
@@ -171,40 +170,34 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
 
         if (response) {
           (async () => {
-            await AsyncStorage.setItem('SignUp', 'false');
+            await AsyncStorage.setItem("SignUp", "false");
           })();
           sendEmail({ variables: { email } }).then((res) => {
             if (res) {
-              analytics.track('create alias', {
-                'Distinct ID': response?.data?.register?.apiToken?.userId,
+              analytics.track("create alias", {
+                "Distinct ID": response?.data?.register?.apiToken?.userId,
               });
-              Segment.trackWithProperties('create alias', {
-                'Distinct ID': response?.data?.register?.apiToken?.userId,
+              Segment.trackWithProperties("create alias", {
+                "Distinct ID": response?.data?.register?.apiToken?.userId,
               });
-              analytics.track('onboarding - account creation');
-              Segment.track('onboarding - account creation');
-              navigation.navigate('OnboardingGoal', {
-                userId: response?.data?.register?.apiToken?.userId,
+              analytics.track("onboarding - account creation");
+              Segment.track("onboarding - account creation");
+              Segment.trackWithProperties("onboarding - create account", {
+                email,
+                "first name": firstName,
+                "last name": lastName,
+                "user Id": response?.data?.register?.apiToken?.userId,
+                date: new Date().toDateString(),
               });
             }
           });
         }
       });
-    if (registerResponse) {
-      const { userId } = registerResponse?.register?.apiToken;
-      Segment.trackWithProperties('onboarding - create account', {
-        email,
-        'first name': firstName,
-        'last name': lastName,
-        'user Id': userId,
-        date: new Date().toDateString(),
-      });
-    }
   }, [email, password, passwordConfirm]);
 
   const handleTermsPress = () => {
-    navigation.navigate('WebView', {
-      uri: defaultLanguage == 'es-mx' ? EsTermsURI : termsURI,
+    navigation.navigate("WebView", {
+      uri: defaultLanguage == "es-mx" ? EsTermsURI : termsURI,
     });
   };
 
@@ -217,50 +210,56 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
   }, [email, firstName, lastName, password, passwordConfirm]);
 
   useEffect(() => {
-    (async () => {
-      let selectedLanguage = await AsyncStorage.getItem('Language');
-      setDefaultLanguage(selectedLanguage);
-      if (registerResponse) {
-        const { userId, accessToken } = registerResponse?.register?.apiToken;
-        setUserID(userId);
-        await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
-        await AsyncStorage.setItem('USER_ID', userId);
+    if(registerResponse){
+      (async () => {
+        let selectedLanguage:any = await AsyncStorage.getItem("Language");
+        setDefaultLanguage(selectedLanguage);
+        if (registerResponse) {
+          const { userId, accessToken } = registerResponse?.register?.apiToken;
+          setUserID(userId);
+          await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
+          await AsyncStorage.setItem("USER_ID", userId);
 
-        client.writeQuery({
-          query: USER_ID,
-          data: { getCurrentUserId: userId },
-        });
-        const displayName = `${firstName} ${lastName.charAt(0).toUpperCase()}`;
-        createUserSettings({
-          variables: { userId, displayName, firstName, lastName },
-        }).then(async (res) => {
-          await AsyncStorage.setItem(
-            'ID',
-            res?.data?.createUserSetting?.userSetting?.id
-          );
-        });
-        analytics.identify(userId);
-        analytics.alias();
-        Segment.identify(userId);
-        Segment.identifyWithTraits(userId, {
-          first_name: firstName,
-          last_name: lastName,
-          email: email,
-        });
-        analytics.people_set({
-          $first_name: firstName,
-          $last_name: lastName,
-          $email: email,
-          // $zipCode:zip,
-          $date: new Date().toDateString(),
-        });
-      }
-    })();
-  }, [registerResponse]);
+          client.writeQuery({
+            query: USER_ID,
+            data: { getCurrentUserId: userId },
+          });
+          const displayName = `${firstName} ${lastName.charAt(0).toUpperCase()}`;
+          createUserSettings({
+            variables: { userId, displayName, firstName, lastName },
+          }).then(async (res:any) => {
+            await AsyncStorage.setItem(
+              "ID",
+              res?.data?.createUserSetting?.userSetting?.id
+            );
+          });
+          analytics.identify(userId);
+          analytics.alias();
+          Segment.identify(userId);
+          Segment.identifyWithTraits(userId, {
+            first_name: firstName,
+            last_name: lastName,
+            email: email,
+          });
+          analytics.people_set({
+            $first_name: firstName,
+            $last_name: lastName,
+            $email: email,
+            // $zipCode:zip,
+            $date: new Date().toDateString(),
+          });
+          navigation.navigate('OnboardingGoal', {
+            userId: userId,
+          });
+        }
+      })();
+    }
+    setLoading(false);
+  }, [registerResponse, registerError]);
 
   useEffect(() => {
-    if (registerError?.message === 'ACCOUNT_EXISTS') {
-      Alert.alert('Account with given email already exists');
+    if (registerError?.message === "ACCOUNT_EXISTS") {
+      Alert.alert("Account with given email already exists");
     }
   }, [registerError]);
 
@@ -268,13 +267,13 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
     if (settingsResponse) {
     }
   }, [settingsResponse]);
-  const HandlerFirstName = (e) => {
+  const HandlerFirstName = (e:any) => {
     setFirstName(e);
   };
   const handleGoBack = async () => {
-    await AsyncStorage.setItem('SignUp', 'false');
+    await AsyncStorage.setItem("SignUp", "false");
     if (route?.params?.alreadyAccount) {
-      navigation.navigate('GetStarted');
+      navigation.navigate("GetStarted");
     } else {
       navigation.goBack();
     }
@@ -310,10 +309,11 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             inputStyle={styles.LaSignupInput}
             colorProp={Colors.primaryGround900}
             value={email}
+            ref={emailNameRef}
             onChangeText={setEmail}
             autoFocus
             returnKeyType='next'
-            onSubmitEditing={() => passwordRef.current?.focus()}
+            onSubmitEditing={() => firstNameRef?.current?.focus()}
             textContentType='emailAddress'
             keyboardType='email-address'
             autoCapitalize='none'
@@ -324,11 +324,11 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             error={firstNameError}
             colorProp={Colors.primaryGround900}
             value={firstName}
+            ref={firstNameRef}
             inputStyle={styles.LaSignupInputOne}
-            style={styles.input}
             onChangeText={HandlerFirstName}
             returnKeyType='next'
-            onSubmitEditing={() => lastNameRef.current?.focus()}
+            onSubmitEditing={() => lastNameRef?.current?.focus()}
             textContentType='givenName'
           />
           <Input
@@ -338,11 +338,10 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             colorProp={Colors.primaryGround900}
             ref={lastNameRef}
             inputStyle={styles.LaSignupInputOne}
-            style={styles.input}
             value={lastName}
             onChangeText={setLastName}
             returnKeyType='next'
-            onSubmitEditing={notFilled ? undefined : handleNext}
+            onSubmitEditing={() => passwordRef?.current?.focus()}
             textContentType='familyName'
           />
           <Input
@@ -359,11 +358,10 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
               />
             }
             error={passwordError}
-            style={styles.input}
             value={password}
             onChangeText={setPassword}
             returnKeyType='next'
-            onSubmitEditing={() => passwordConfirmRef.current?.focus()}
+            onSubmitEditing={() => passwordConfirmRef?.current?.focus()}
             secureTextEntry={PVisible}
             textContentType='password'
           />
@@ -379,7 +377,6 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
                 onPress={() => setCPVisible(!CPVisible)}
               />
             }
-            style={styles.input}
             error={passwordConfirmError}
             label={LanguageTranslation('RETYPE_PASSWORD', language)}
             value={passwordConfirm}
@@ -391,7 +388,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
           />
           <View style={{ marginTop: 40, width: '100%' }}>
             <Image
-              style={{ width: '100%', height: 250 }}
+              style={{ width: '100%', height: 270 }}
               resizeMode={'cover'}
               source={require('../../assets/images/signUpBG.png')}
             />

@@ -13,19 +13,21 @@ import CactusRight from 'assets/svg/CactusRight.svg';
 import CactusLeft from 'assets/svg/CactusLeft.svg';
 import Screen from 'components/Screen';
 import BackBold from 'assets/svg/BackBold.svg';
-import Typography from 'constants/Typography';
 import TitleText from 'components/TitleText';
-import { useRecoilState } from 'recoil';
+import { useRecoilValue } from 'recoil';
 import { LanguageData } from 'services/state';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { analytics } from 'services/analytics';
 import { useSegment } from 'hooks/useSegment';
 import { sharedStyles } from './shared';
 
-interface Props {}
+interface Props {
+  navigation: any;
+  route: any;
+}
 
 const OnboardingWin: React.FC<Props> = ({ navigation, route }) => {
-  const language = useRecoilState(LanguageData);
+  const language = useRecoilValue(LanguageData);
   const { Segment } = useSegment();
   const [size, setSize] = useState(new Animated.Value(140));
   const [width, setwidth] = useState(new Animated.Value(180));
@@ -71,55 +73,47 @@ const OnboardingWin: React.FC<Props> = ({ navigation, route }) => {
           source={require('../../assets/images/star.png')}
           style={sharedStyles.laWinBackImg}
         >
-          <Text style={[sharedStyles.laWinWinText, Typography.CongratsHeader]}>
-            {LanguageTranslation('ONBOARDING_SCREEN_SIX_1', language[0])}
+          <Text style={sharedStyles.laWinWinText}>
+            {LanguageTranslation('ONBOARDING_SCREEN_SIX_1', language)}
           </Text>
         </ImageBackground>
-        <Text style={[sharedStyles.laWinDesText, Typography.HeadingSmall]}>
-          {LanguageTranslation('ONBOARDING_SCREEN_SIX_2', language[0])}
+        <Text style={sharedStyles.laWinDesText}>
+          {LanguageTranslation('ONBOARDING_SCREEN_SIX_2', language)}
         </Text>
-        <Text style={[sharedStyles.laWinGaintText, Typography.XLImpactNumber]}>
+        <Text style={sharedStyles.laWinGaintText}>
           {'46,053'}
         </Text>
-        <TitleText style={[sharedStyles.laWinSubTitleText, Typography.Label]}>
-          {LanguageTranslation('ONBOARDING_SCREEN_SIX_3', language[0])}
+        <TitleText style={sharedStyles.laWinSubTitleText}>
+          {LanguageTranslation('ONBOARDING_SCREEN_SIX_3', language)}
         </TitleText>
         <View style={sharedStyles.laWinRowView}>
           <View style={{ width: '45%' }}>
             <Text
-              style={[
-                sharedStyles.laWinNumericText,
-                Typography.LargeImpactNumber,
-              ]}
-            >
+              style={sharedStyles.laWinNumericText} >
               {'74K'}
             </Text>
-            <Text style={[sharedStyles.laWinDetailText, Typography.Label]}>
-              {LanguageTranslation('ONBOARDING_SCREEN_SIX_4', language[0])}
+            <Text style={sharedStyles.laWinDetailText}>
+              {LanguageTranslation('ONBOARDING_SCREEN_SIX_4', language)}
             </Text>
           </View>
           <View style={{ width: '45%' }}>
             <Text
-              style={[
-                sharedStyles.laWinNumericTextOne,
-                Typography.LargeImpactNumber,
-              ]}
-            >
+              style={sharedStyles.laWinNumericTextOne}>
               {'5,019'}
             </Text>
-            <Text style={[sharedStyles.laWinDetailText, Typography.Label]}>
-              {LanguageTranslation('ONBOARDING_SCREEN_SIX_5', language[0])}
+            <Text style={sharedStyles.laWinDetailText}>
+              {LanguageTranslation('ONBOARDING_SCREEN_SIX_5', language)}
             </Text>
           </View>
         </View>
         <Button
           style={sharedStyles.laWinButton}
           type='primary'
-          label={LanguageTranslation('NEXT', language[0])}
+          label={LanguageTranslation('NEXT', language)}
           onPress={() => handlePress()}
         />
       </ScrollView>
-    </Screen>
+    </Screen >
   );
 };
 
