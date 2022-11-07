@@ -65,7 +65,7 @@ export const MainNavigation = ({ navigation }) => {
       fetchPolicy: "network-only",
     });
 
-    const [getUserLocation, { data: locationData, loading: locationLoading }] =
+  const [getUserLocation, { data: locationData, loading: locationLoading }] =
     useLazyQuery(GET_USER_LOCATION, {
       fetchPolicy: 'no-cache',
     });
@@ -143,10 +143,10 @@ export const MainNavigation = ({ navigation }) => {
     }
   }
 
-  const updateApp = async() => {
+  const updateApp = async () => {
     await Updates.fetchUpdateAsync();
     Updates.reloadAsync();
-}
+  }
 
   useEffect(() => {
     checkAppUpdates()

@@ -4,11 +4,10 @@ import { mdStyles, styles } from './styles';
 import BackWhite from "assets/svg/BackWhite.svg";
 import Button from 'components/Button';
 import { useRecoilValue, useSetRecoilState } from 'recoil';
-import { BranchParamsList, deepLinkModal, hasBranchDeepLink, LanguageData, ProgramJoin } from 'services/state';
+import { BranchParamsList, deepLinkModal, hasBranchDeepLink, LanguageData, LoggedInUserId, ProgramJoin } from 'services/state';
 import { ADD_GROUP_MEMBERSHIP, ADD_USER_TO_PROGRAM, GET_PROGRAM_DISCOVERY_TRACKS, GET_PROGRAM_TRACKS, GET_USER_PROGRAM_TRACKS } from 'modules/Program';
-import { useLazyQuery, useMutation } from '@apollo/client';
+import { useMutation, useQuery } from '@apollo/client';
 import { useSegment } from "hooks/useSegment";
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { analytics } from "services/analytics";
 import * as Notifications from "expo-notifications";
 import TrackPatners from 'components/TrackPatners';
@@ -29,16 +28,14 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
     const choose = LanguageTranslation("CHOOSE", language)
     const Data = route?.params?.param;
     const GroupsData = route?.params?.GroupsData;
-    const deepLinkkey = route?.params?.deepLink;
-    const ProgrammeJoined = useRecoilValue(ProgramJoin);
     const { Segment } = useSegment();
     const setDeepLinkModal = useSetRecoilState(deepLinkModal);
-    const [UserID, setUserID] = React.useState(null);
     const [alreadyEnrolled, setAlreadyEnrolled] = React.useState(false);
     const [loading, setLoading] = React.useState(false);
     const [groupId, setGroupId] = React.useState(null);
     const [disabledMe, setDisabledMe] = React.useState(true);
     const ParamsList = useRecoilValue<any>(BranchParamsList);
+    const loggedInUserId = useRecoilValue(LoggedInUserId);
     const hasBranchDeepLinkValue = useRecoilValue(hasBranchDeepLink);
     const [createUserMembershipFortrack] = useMutation(ADD_USER_TO_PROGRAM, {});
     const [createGroupMembership] = useMutation(ADD_GROUP_MEMBERSHIP, {});
@@ -57,29 +54,15 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
         }
     }, [GroupsData]);
 
-    const [
-        GetUSerTrackQuery,
-        { data: trackData, loading: trackLoading, error: trackError },
-    ] = useLazyQuery(GET_USER_PROGRAM_TRACKS, {
+    const { data: trackData, loading: trackLoading, error: trackError } = useQuery(GET_USER_PROGRAM_TRACKS, {
+        variables: { trackId: Data?.id, userId: loggedInUserId },
         fetchPolicy: "network-only",
     });
 
     React.useEffect(() => {
-        (async () => {
-            const userId: any = await AsyncStorage.getItem("USER_ID");
-            if (userId) {
-                setUserID(userId);
-                GetUSerTrackQuery({
-                    variables: { trackId: Data?.id },
-                });
-            }
-        })();
-    }, [Data]);
-
-    React.useEffect(() => {
         if (trackData) {
             const alreadyEnroll = trackData?.userTracks?.nodes?.find(
-                (item: any) => item?.userId === UserID
+                (item: any) => item?.userId === loggedInUserId
             );
             if (alreadyEnroll) {
                 setDisabledMe(false);
@@ -101,13 +84,13 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
             navigation.navigate("Root");
         } else {
             createUserMembershipFortrack({
-                variables: { trackId: Data?.id, userId: UserID },
+                variables: { trackId: Data?.id, userId: loggedInUserId },
                 refetchQueries: [GET_PROGRAM_DISCOVERY_TRACKS, GET_PROGRAM_TRACKS],
             })
                 .then((response) => {
                     if (groupId) {
                         createGroupMembership({
-                            variables: { userId: UserID, groupId },
+                            variables: { userId: loggedInUserId, groupId },
                         });
                     }
                     setLoading(false);
@@ -177,7 +160,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
             <ScrollView style={styles.previewScroll} showsVerticalScrollIndicator={false} bounces={false}>
                 <ProgressImage
                     renderIndicator={() => (
-                        <ActivityIndicator color={Colors.boldGreenGround} style={{ marginTop: 120 }} />
+                        <ActivityIndicator color={Colors.boldGreenGround} style={{ marginTop: 180 }} />
                     )}
                     style={styles.trackImage}
                     source={{ uri: Data?.photo?.url }}

@@ -133,23 +133,25 @@ const MorePathTab = ({ programList, loading, navigation, GroupsData }) => {
                         borderTopLeftRadius={15}
                         borderTopRightRadius={15}
                       />
-                      <View style={{ flexDirection: 'row' }}>
-                        <TrackPatners
-                          labelStyle={[
-                            { color: Colors.boldBlue, textTransform: "capitalize" },
-                            Typography.memberText,
-                          ]}
-                          completors={
-                            item?.userTracks?.nodes?.map(
-                              (a) => a.user
-                            ) || []
-                          }
-                          members
-                          totalCount={
-                            item?.userTracks?.totalCount ??
-                            "undefined"
-                          }
-                        />
+                      <View style={{ flexDirection: 'row', }}>
+                        <View style={{ width: '70%' }}>
+                          <TrackPatners
+                            labelStyle={[
+                              { color: Colors.boldBlue, textTransform: "capitalize" },
+                              Typography.memberText,
+                            ]}
+                            completors={
+                              item?.partnerTrue?.nodes?.map(
+                                (a) => a.user
+                              ) || []
+                            }
+                            members
+                            totalCount={
+                              item?.userTracks?.totalCount ??
+                              "undefined"
+                            }
+                          />
+                        </View>
                         <WhoCompleted
                           labelStyle={[
                             { color: Colors.boldBlue, textTransform: "capitalize" },
