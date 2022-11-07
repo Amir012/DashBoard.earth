@@ -160,14 +160,14 @@ export const styles = StyleSheet.create({
     textDecorationLine: 'underline',
   },
   LaAddressImg: {
-    width: 308,
-    height: 380,
+    width: 370,
+    // height: 380,
     alignSelf: 'flex-end',
-    marginTop: 13,
+    marginTop: 80,
   },
   LaAddressBtn: {
     backgroundColor: Colors.lightGreen,
-    bottom: 40,
+    top: 550,
     width: '88%',
     alignSelf: 'center',
     position: 'absolute',
@@ -190,6 +190,10 @@ export const locationStyle = StyleSheet.create({
     position: 'absolute',
     alignSelf: 'center',
     borderRadius: 2,
+    marginBottom:50,
+  },
+  listView:{
+    height:150,
   },
   textInput: {
     height: 56,

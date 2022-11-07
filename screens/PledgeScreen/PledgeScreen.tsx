@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, ScrollView, TouchableOpacity, Share } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, Share, Dimensions } from 'react-native';
 import { styles } from './styles';
 import BackBold from 'assets/svg/BackBold.svg';
 import { default as ProgressImage } from 'react-native-image-progress';
@@ -21,7 +21,7 @@ import { LanguageData } from 'services/state';
 import { useRecoilValue } from 'recoil';
 
 const PledgeScreen = ({ route, navigation }) => {
-  const { stepData, data, userActionId,imageURlIS, url } = route?.params;
+  const { stepData, data, userActionId, imageURlIS, url } = route?.params;
   const [completeUserAction] = useMutation(COMPLETE_USER_ACTION);
   const [checked, setChecked] = React.useState(false);
   const [loading, setLoading] = useState(false);
@@ -61,23 +61,17 @@ const PledgeScreen = ({ route, navigation }) => {
     });
   };
   return (
-    <View style={styles.pledgeMain}>
+    <View style={{ backgroundColor: Colors.secondrySkyGround, height: Dimensions.get("screen").height, }}>
       <ScrollView
         style={styles.pledgeScroll}
         showsVerticalScrollIndicator={false}
+        bounces={false}
       >
         <View style={styles.headerView}>
           <TouchableOpacity onPress={handleBack}>
             <BackBold width={18} color={Colors.touchResponsiveItems} />
           </TouchableOpacity>
           <View style={styles.headerRowView}>
-            {/* <TouchableOpacity>
-              <MaterialCommunityIcons
-                name='bookmark-plus-outline'
-                size={24}
-                color={Colors.mainlyGreen}
-              />
-            </TouchableOpacity> */}
             <TouchableOpacity
               onPress={handlePledgeScreen}
               style={{ marginLeft: 13 }}
@@ -98,9 +92,6 @@ const PledgeScreen = ({ route, navigation }) => {
           style={styles.pledgeImg}
           source={{ uri: stepData?.image?.url }}
         />
-        <Text style={styles.pledgeHeading}>
-          {stepData?.localeStrings?.description}
-        </Text>
         <View style={styles.pledgeContainer}>
           <Checkbox.Android
             onPress={() => setChecked(!checked)}
@@ -110,18 +101,20 @@ const PledgeScreen = ({ route, navigation }) => {
             {stepData?.localeStrings?.richDescription}
           </Text>
         </View>
-      </ScrollView>
-      {loading ? (
-        <LoadingButton containerStyle={styles.pledgeBtn} />
-      ) : (
-        <Button
-          disabled={checked === true ? false : true}
-          label={stepData?.localeStrings?.completedButtonText}
-          onPress={completeMutation}
-          style={styles.pledgeBtn}
-        />
-      )}
-    </View>
+        {
+          loading ? (
+            <LoadingButton containerStyle={styles.pledgeBtn} />
+          ) : (
+            <Button
+              disabled={checked === true ? false : true}
+              label={stepData?.localeStrings?.completedButtonText}
+              onPress={completeMutation}
+              style={styles.pledgeBtn}
+            />
+          )
+        }
+      </ScrollView >
+    </View >
   );
 };
 export default PledgeScreen;

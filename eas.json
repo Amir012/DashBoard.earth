@@ -29,6 +29,22 @@
         "gradleCommand": ":app:assembleRelease"
       }
     },
+    "candidate": {
+      "env": {
+        "APP_ENV": "production",
+        "API_URL": "https://api.dbe.la/graphql"
+      },
+      "channel": "production-404-final",
+      "ios": {
+        "scheme": "Dashboard.Earth",
+        "simulator": false
+      },
+      "android": {
+        "buildType": "apk",
+        "gradleCommand": ":app:assembleRelease"
+      }
+    },
+
     "production": {
       "env": {
         "APP_ENV": "production",
