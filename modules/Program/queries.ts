@@ -591,6 +591,7 @@ export const GET_NEED_TO_VERIFY_ACTIONS = gql`
                 photo
               }
               user {
+                id
                 profilePicture
                 displayName
               }
@@ -627,6 +628,7 @@ export const GET_NEED_TO_VERIFY_ACTIONS = gql`
                     }
                   }
                   user {
+                    id
                     profilePicture
                     displayName
                   }

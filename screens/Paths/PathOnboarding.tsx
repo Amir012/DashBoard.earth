@@ -421,7 +421,7 @@ const PathOnboarding = ({ navigation, route }) => {
                         Typography.memberText,
                       ]}
                       completors={
-                        item?.userTracks?.nodes?.map(
+                        item?.partnerFalse?.nodes?.map(
                           (a) => a.user
                         ) || []
                       }

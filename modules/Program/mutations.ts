@@ -96,6 +96,9 @@ export const CREATE_USER_ACTION_VERIFICATION = gql`
         }
       }
     ) {
+      userActionVerification{
+        id
+      }
       userAction {
         id
       }
