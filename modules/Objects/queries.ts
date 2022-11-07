@@ -225,7 +225,7 @@ export const USER_INPUT_OBJECT_IMPACTS = gql`
 
 export const GET_USER_ACTIONS_TOTAL_COUNT = gql`
   query getUserActionsTotalCount($userId: UUID!, $first: Int!, $offset: Int!) {
-    userTracks(condition: { userId: $userId }) {
+    userTracks(condition: { userId: $userId },filter: { joinedAt: { isNull: false }}) {
       totalCount
     }
     user(id: $userId) {
@@ -241,7 +241,7 @@ export const GET_USER_ACTIONS_TOTAL_COUNT = gql`
 
 export const GET_ALL_USER_IMPACTS = gql`
   query GetAllUserImpacts($userId: UUID!) {
-    userTracks(condition: { userId: $userId }) {
+    userTracks(condition: { userId: $userId },filter: { joinedAt: { isNull: false } }) {
       totalCount
       nodes {
         trackId

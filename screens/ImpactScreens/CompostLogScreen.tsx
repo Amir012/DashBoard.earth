@@ -22,7 +22,6 @@ import {
 } from 'services/state';
 import { useMutation, useQuery } from '@apollo/client';
 import {
-  GET_PROGRAM_DISCOVERY_TRACKS,
   GET_PROGRAM_OBJECT_CARE_ACTIONS,
   GET_PROGRAM_TRACK_ACTIONS,
 } from 'modules/Program';
@@ -117,7 +116,6 @@ const CompostLogScreen: React.FC<Props> = ({ navigation, route }) => {
           refetchQueries: [
             GET_PROGRAM_TRACK_ACTIONS,
             ACTION_DETAILS,
-            GET_PROGRAM_DISCOVERY_TRACKS,
             GET_PROGRAM_OBJECT_CARE_ACTIONS,
             INCOMPLETE_USER_ACTIONS,
             CURRENT_USER_DATA_AND_TREES,
@@ -136,7 +134,6 @@ const CompostLogScreen: React.FC<Props> = ({ navigation, route }) => {
           refetchQueries: [
             GET_PROGRAM_TRACK_ACTIONS,
             ACTION_DETAILS,
-            GET_PROGRAM_DISCOVERY_TRACKS,
             GET_PROGRAM_OBJECT_CARE_ACTIONS,
             INCOMPLETE_USER_ACTIONS,
             CURRENT_USER_DATA_AND_TREES,

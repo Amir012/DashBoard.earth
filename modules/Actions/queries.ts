@@ -660,7 +660,7 @@ export const GET_TRACK_NAME = gql`
 
 export const GET_USER_TRACKS = gql`
   query getUserTrack($userId: UUID!) {
-    userTracks(condition: { userId: $userId }) {
+    userTracks(condition: { userId: $userId },filter:{joinedAt:{isNull:false}}) {
       nodes {
         trackId
       }

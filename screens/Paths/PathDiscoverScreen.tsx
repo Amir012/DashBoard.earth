@@ -148,6 +148,7 @@ const PathDiscoverScreen = ({ navigation, route }) => {
       fetchPolicy: 'network-only',
     });
 
+
   const { data: programTrackData, loading: programTrackLoading } = useQuery(GET_PROGRAM_TRACKS, {
     variables: {
       userId: loggedInUserId,
@@ -239,23 +240,27 @@ const PathDiscoverScreen = ({ navigation, route }) => {
       navigation.navigate('PathOnboarding');
     } else {
       let completeData: any = [];
-      const trackIds = [
-        ...new Set(programTrackData?.userTracks?.nodes?.map((item) => item?.trackId)),
-      ];
-      for (let i = 0; i < trackIds?.length; i++) {
-        const idExist = programTrackData?.TrackWithoutFilter?.nodes.find(
-          (item: any) => trackIds[i] === item?.id
-        );
-        if (idExist) {
-          let existData = programTrackData?.TrackWithoutFilter?.nodes.find(
-            (item: any) => trackIds[i] === item?.id
-          );
-          completeData.push({
-            ...existData,
-            userActions: programTrackData?.userActions,
-          });
-        }
-      }
+      // for (let i = 0; i < trackIds?.length; i++) {
+      //   const idExist = programTrackData?.TrackWithoutFilter?.nodes.find(
+      //     (item: any) => trackIds[i] === item?.id
+      //   );
+      //   if (idExist) {
+      //     let existData = programTrackData?.TrackWithoutFilter?.nodes.find(
+      //       (item: any) => trackIds[i] === item?.id
+      //     );
+      //     completeData.push({
+      //       ...existData,
+      //       userActions: programTrackData?.userActions,
+      //     });
+      //   }
+      // }
+      programTrackData?.userTracks?.nodes?.map((existData:any)=>{
+        let track = existData?.track;
+        completeData.push({
+          ...track,
+          userActions: programTrackData?.userActions,
+        })}
+      )
       setProgramTrackList(completeData);
       setLoadingTrack(false);
       setProgramTrackEntered(true);

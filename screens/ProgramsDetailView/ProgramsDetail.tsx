@@ -120,7 +120,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
   });
 
   const { data: trackData } = useQuery(GET_USER_PROGRAM_TRACKS, {
-    variables: { trackId },
+    variables: { trackId, userId: loggedInUserId },
     fetchPolicy: "network-only",
   });
 

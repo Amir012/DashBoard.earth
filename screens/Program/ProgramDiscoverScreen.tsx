@@ -37,7 +37,6 @@ import { LanguageTranslation } from 'utils/LanguageData';
 import ProgramEmptyActionCard from './components/ProgramActionEmptyCard';
 import { useApolloClient, useLazyQuery, useQuery } from '@apollo/client';
 import {
-  GET_PROGRAM_DISCOVERY_TRACKS,
   GET_SINGLE_TRACK_NAME,
   GET_USER_LOCATION,
   GET_USER_MEMBERSHIP,
@@ -155,7 +154,6 @@ const ProgramDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
     fetchPolicy: 'network-only',
   });
 
-
   useEffect(() => {
     (async () => {
       const token = await AsyncStorage.getItem(ACCESS_TOKEN);
@@ -164,13 +162,6 @@ const ProgramDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
       }
     })();
   }, [objectTypeError, objectTypeData]);
-
-  const [getProgramtracks, { data, loading }] = useLazyQuery(
-    GET_PROGRAM_DISCOVERY_TRACKS,
-    {
-      fetchPolicy: 'no-cache',
-    }
-  );
 
   const [getTrackName, { data: singleTrackdata }] = useLazyQuery(
     GET_SINGLE_TRACK_NAME,

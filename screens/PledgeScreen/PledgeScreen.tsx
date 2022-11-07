@@ -6,7 +6,6 @@ import { default as ProgressImage } from 'react-native-image-progress';
 import Colors from 'constants/Colors';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import {
-  GET_PROGRAM_DISCOVERY_TRACKS,
   GET_PROGRAM_OBJECT_CARE_ACTIONS,
   GET_PROGRAM_TRACK_ACTIONS,
 } from 'modules/Program';
@@ -38,7 +37,6 @@ const PledgeScreen = ({ route, navigation }) => {
       variables: { userActionItemId: SelectedUserActionItem?.id },
       refetchQueries: [
         GET_PROGRAM_TRACK_ACTIONS,
-        GET_PROGRAM_DISCOVERY_TRACKS,
         GET_PROGRAM_OBJECT_CARE_ACTIONS,
       ],
     });
