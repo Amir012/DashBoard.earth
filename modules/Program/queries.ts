@@ -220,7 +220,7 @@ export const GET_USER_LOCATION = gql`
 
 export const GET_PROGRAM_TRACKS = gql`
   query programTracks($userId: UUID!, $location: GeoJSON) {
-    userTracks(condition: { userId: $userId },filter:{joinedAt:{isNull:false}},orderBy:UPDATED_BY_ASC) {
+    userTracks(condition: { userId: $userId },orderBy:UPDATED_BY_ASC) {
       totalCount
       nodes {
         trackId
@@ -323,8 +323,17 @@ export const GET_PROGRAM_TRACKS = gql`
     ) {
       totalCount
       nodes {
+         partnerTrue:userTracks(first:4, orderBy:UPDATED_BY_ASC,condition:{isPartner:true}){
+          totalCount
+          nodes{
+            user {
+                displayName
+                profilePicture
+              }
+          }
+        }
         userTracks(orderBy:UPDATED_BY_ASC 
-          condition:{isPartner:true})
+          condition:{isPartner:false})
           {
           totalCount
           nodes{
@@ -397,8 +406,17 @@ export const GET_PROGRAM_TRACKS = gql`
     ) {
       totalCount
       nodes {
+         partnerTrue:userTracks(first:4, orderBy:UPDATED_BY_ASC,condition:{isPartner:true}){
+          totalCount
+          nodes{
+            user {
+                displayName
+                profilePicture
+              }
+          }
+        }
         userTracks(orderBy:UPDATED_BY_ASC
-          condition:{isPartner:true}){
+          condition:{isPartner:false}){
           totalCount
           nodes{
             user {

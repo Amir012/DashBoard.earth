@@ -236,7 +236,7 @@ const PathDiscoverScreen = ({ navigation, route }) => {
   }, [programTrackData, programTrackLoading]);
 
   const setProgramTrackListFun = () => {
-    if (programTrackData?.userTracks?.nodes?.length <= 0) {
+    if (programTrackData?.userTracks?.totalCount <= 0) {
       navigation.navigate('PathOnboarding');
     } else {
       let completeData: any = [];
@@ -254,12 +254,13 @@ const PathDiscoverScreen = ({ navigation, route }) => {
       //     });
       //   }
       // }
-      programTrackData?.userTracks?.nodes?.map((existData:any)=>{
+      programTrackData?.userTracks?.nodes?.map((existData: any) => {
         let track = existData?.track;
         completeData.push({
           ...track,
           userActions: programTrackData?.userActions,
-        })}
+        })
+      }
       )
       setProgramTrackList(completeData);
       setLoadingTrack(false);
@@ -272,7 +273,7 @@ const PathDiscoverScreen = ({ navigation, route }) => {
         let existTrack = array?.find(
           (value: any) => value?.id === item?.id
         );
-        if(!existTrack){
+        if (!existTrack) {
           if (item?.bounds === undefined || item?.bounds === null) {
             array.push(item);
           }
