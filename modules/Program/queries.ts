@@ -229,13 +229,72 @@ export const GET_PROGRAM_TRACKS = gql`
           profilePicture
         }
         track {
+          userTracks(orderBy:UPDATED_BY_ASC 
+            condition:{isPartner:true})
+            {
+            totalCount
+            nodes{
+              user {
+                  displayName
+                  profilePicture
+                }
+            }
+          }
+          groupsByTrackGroupTrackIdAndGroupId(
+            filter: { bounds: { contains: $location } }
+          ) {
+            nodes {
+              name
+              groupMembershipsByEntityId(
+                condition: { isOwner: true, actorId: $userId }
+              ) {
+                nodes {
+                  id
+                  entityId
+                  actor {
+                    id
+                    profilePicture
+                    displayName
+                    userProfile {
+                      localLeaderInfo
+                    }
+                    displayName
+                    profilePicture
+                  }
+                }
+              }
+            }
+          }
+          ownerId
+          feedOrder
+          trackGroups {
+            nodes {
+              group {
+                id
+                groupMembersByEntityId {
+                  nodes {
+                    isAdmin
+                    actor {
+                      displayName
+                      profilePicture
+                    }
+                  }
+                }
+              }
+            }
+          }
           id
           localeStrings {
             name
+            description
+            richDescription
           }
+          id
+          feedOrder
           owner {
             displayName
           }
+          photo
         }
       }
     }
