@@ -56,11 +56,7 @@ const MorePathTab = ({ programList, loading, navigation, GroupsData }) => {
     Segment.identifyWithTraits(loggedInUserId, {
       $track_name: item?.localeStrings?.name,
     });
-    navigation.navigate('TrackDetailScreen', {
-      param: item,
-      GroupsData,
-      morePath: true,
-    });
+    navigation.navigate('PathPreviewScreen', { param: item, GroupsData });
   };
 
   const EmptyComponent = () => {
@@ -137,7 +133,7 @@ const MorePathTab = ({ programList, loading, navigation, GroupsData }) => {
                         borderTopLeftRadius={15}
                         borderTopRightRadius={15}
                       />
-                      <View style={{flexDirection:'row'}}>
+                      <View style={{ flexDirection: 'row' }}>
                         <TrackPatners
                           labelStyle={[
                             { color: Colors.boldBlue, textTransform: "capitalize" },
