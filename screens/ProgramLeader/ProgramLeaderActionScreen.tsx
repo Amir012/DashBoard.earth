@@ -25,6 +25,9 @@ import {
   GET_NEED_TO_VERIFY_ACTIONS,
   GET_PROGRAM_DISCOVERY_TRACKS,
 } from 'modules/Program';
+import { useRecoilValue } from 'recoil';
+import { LoggedInUserId } from 'services/state';
+import { GET_USER_NAME } from 'modules/Actions';
 interface Props {
   route: RouteProp<ParamList, 'ActionScreen'>;
   navigation: StackNavigationProp<ParamList, 'ActionScreen'>;
@@ -33,10 +36,11 @@ interface Props {
 const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const [loading, setLoading] = useState(false);
   const [rejectedKey, IsRejectedKey] = useState(false);
-  const { actionRecord, groupId, trackId } = route?.params;
+  const { actionRecord, groupId, trackId, groupName } = route?.params;
   const [actionData, setActionData] = useState();
   const { Segment } = useSegment();
   const [approveUserAction] = useMutation(CREATE_USER_ACTION_VERIFICATION);
+  const getUserID = useRecoilValue(LoggedInUserId);
 
   const { data: verifyData, loading: verifyLoading } = useQuery(
     GET_NEED_TO_VERIFY_ACTIONS,
@@ -45,6 +49,12 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
       fetchPolicy: 'network-only',
     }
   );
+  const { data: UserInfo } = useQuery(
+    GET_USER_NAME, {
+    variables: { userId: getUserID },
+    fetchPolicy: 'network-only'
+  }
+  )
 
   useFocusEffect(
     React.useCallback(() => {
@@ -95,6 +105,31 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   }, [verifyData, verifyLoading]);
 
+  const handleActionVerificationAnalytics = (response: any) => {
+    analytics.track('action verification', {
+      $track_name: actionData?.track?.localeStrings?.name || '',
+      $group_Name: groupName,
+      $action_Title: actionData?.action?.localeStrings?.title,
+      $user_actionId: actionData?.id,
+      $user_action_verificationId: response?.data?.createUserActionVerification?.userActionVerification?.id,
+      $verification_status: rejectedKey ? false : true,
+      $verifier_userName: UserInfo?.user?.displayName || '',
+      $submitting_residentId: actionData?.user?.id || '',
+      $userName: actionData?.user?.displayName,
+    });
+    Segment.trackWithProperties('action verification', {
+      $track_name: actionData?.track?.localeStrings?.name || '',
+      $group_name: groupName,
+      $action_Title: actionData?.action?.localeStrings?.title,
+      $user_actionId: actionData?.id,
+      $user_action_verificationId: response?.data?.createUserActionVerification?.userActionVerification?.id,
+      $verification_status: rejectedKey ? false : true,
+      $verifier_userName: UserInfo?.user?.displayName || '',
+      $submitting_residentId: actionData?.user?.id || '',
+      $userName: actionData?.user?.displayName,
+    });
+  }
+
   const handlePressComplete = async () => {
     setLoading(true);
     await approveUserAction({
@@ -109,6 +144,7 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
       ],
     })
       .then((response) => {
+        handleActionVerificationAnalytics(response)
         navigation.pop();
         setLoading(false);
       })
@@ -214,7 +250,7 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
                     Items to Verify
                   </TitleText>
                   {actionData?.userActionItems?.nodes?.map((step) => {
-                    if(!step?.actionItem?.selfVerifiable){
+                    if (!step?.actionItem?.selfVerifiable) {
                       return (
                         <>
                           <Step
