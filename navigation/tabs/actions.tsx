@@ -24,6 +24,7 @@ import GreatJobOverlay from 'screens/MapScreen/components/WellDoneOverlay/GreatJ
 import YardCongratsScreen from 'screens/ActionScreen/YardTreeFlow/YardCongratsScreen';
 import PathDiscoverScreen from 'screens/Paths/PathDiscoverScreen';
 import ProgramDetailsScreen from 'screens/Program/components/ProgramDetailsScreen';
+import PathPreviewScreen from 'screens/Paths/PathPreviewScreen';
 
 const ActionsStack = createStackNavigator<ActionsTabParamList>();
 
@@ -76,6 +77,14 @@ function ActionsNavigator({ navigation, route, ...others }) {
         options={{
           gestureEnabled: false,
           headerShown: false,
+        }}
+      />
+      <ActionsStack.Screen
+        name='PathPreviewScreenTab'
+        component={PathPreviewScreen}
+        options={{
+          headerShown: false,
+          gestureEnabled: false,
         }}
       />
       <ActionsStack.Screen

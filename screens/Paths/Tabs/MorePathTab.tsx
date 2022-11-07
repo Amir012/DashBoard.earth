@@ -56,7 +56,7 @@ const MorePathTab = ({ programList, loading, navigation, GroupsData }) => {
     Segment.identifyWithTraits(loggedInUserId, {
       $track_name: item?.localeStrings?.name,
     });
-    navigation.navigate('PathPreviewScreen', { param: item, GroupsData });
+    navigation.navigate('PathPreviewScreenTab', { param: item, GroupsData });
   };
 
   const EmptyComponent = () => {
