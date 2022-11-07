@@ -18,6 +18,8 @@ interface Props {
   totalCount: number;
   labelStyle: any;
   members: any;
+  imageStyle?: any;
+  containerStyle?: any
 }
 
 function stringToColor(string: string) {
@@ -37,7 +39,7 @@ function stringToColor(string: string) {
   return color;
 }
 
-const TrackPatners: React.FC<Props> = ({ completors, totalCount, labelStyle, members }) => {
+const TrackPatners: React.FC<Props> = ({ completors, totalCount, labelStyle, members, imageStyle, containerStyle }) => {
   const language = useRecoilState(LanguageData);
   const moreCompletorsCount = totalCount - 3;
   return (
@@ -48,7 +50,7 @@ const TrackPatners: React.FC<Props> = ({ completors, totalCount, labelStyle, mem
             if (!c) return null;
             return c.profilePicture?.url ? (
               <Image
-                style={[styles.image, { right: i * 15 }]}
+                style={[styles.image, imageStyle, { right: i * 15 }]}
                 key={c?.id}
                 source={{ uri: c.profilePicture?.url }}
               />
@@ -58,6 +60,7 @@ const TrackPatners: React.FC<Props> = ({ completors, totalCount, labelStyle, mem
                 style={[
                   styles.image,
                   styles.noAvatar,
+                  containerStyle,
                   {
                     right: i * 15,
                     backgroundColor: stringToColor(c?.displayName),
@@ -78,7 +81,7 @@ const TrackPatners: React.FC<Props> = ({ completors, totalCount, labelStyle, mem
 
 const styles = StyleSheet.create({
   images: {
-    marginLeft:20,
+    marginLeft: 20,
     width: '65%',
     flexDirection: 'row',
     marginTop: -30,

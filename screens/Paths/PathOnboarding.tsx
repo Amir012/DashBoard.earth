@@ -106,7 +106,7 @@ const PathOnboarding = ({ navigation, route }) => {
     Segment.identifyWithTraits(loggedInUserId, {
       $track_name: item?.localeStrings?.name,
     });
-    navigation.navigate("ProgramDetailScreen", { param: item, GroupsData });
+    navigation.navigate('PathPreviewScreen', { param: item, GroupsData });
   };
 
   const [getProgramtracks, { data, loading }] = useLazyQuery(

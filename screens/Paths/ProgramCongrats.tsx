@@ -1,17 +1,20 @@
 import Colors from "constants/Colors";
 import Typography from "constants/Typography";
-import React, { useEffect } from "react";
-import { View, Text, Image, ScrollView } from "react-native";
+import React from "react";
+import { View, Text, Image } from "react-native";
 import Button from "components/Button";
 import { LanguageTranslation } from "utils/LanguageData";
-import { styles } from "./styles";
+import { styles } from "../Program/styles";
 import { useRecoilState, useSetRecoilState } from "recoil";
 import { LanguageData, OwnerID, TrackId } from "services/state";
 import { useNavigation } from "@react-navigation/native";
 
+interface Props {
+  route: any
+}
+
 const ProgramCongrats: React.FC<Props> = ({ route }) => {
   const navigation = useNavigation();
-  const { ProgramDetails } = route?.params;
   const language = useRecoilState(LanguageData);
   const setOwnerId = useSetRecoilState(OwnerID);
   const setTrackId = useSetRecoilState(TrackId);
@@ -41,18 +44,18 @@ const ProgramCongrats: React.FC<Props> = ({ route }) => {
           style={styles.congratsBtn}
           label={LanguageTranslation("GET_STARTED", language[0])}
           onPress={() => {
-              navigation.replace("Root", {
-                screen: mainScreen ? mainScreen : "Programs",
-                params: {
-                  child: {
-                    trackName: route?.params?.data?.localeStrings?.name,
-                    ownerId: route?.params?.data?.ownerId,
-                    trackId: route?.params?.data?.id,
-                    trackItem: route?.params?.data,
-                    previousScreen: "ProgramCongrats",
-                  },
+            navigation.replace("Root", {
+              screen: mainScreen ? mainScreen : "Programs",
+              params: {
+                child: {
+                  trackName: route?.params?.data?.localeStrings?.name,
+                  ownerId: route?.params?.data?.ownerId,
+                  trackId: route?.params?.data?.id,
+                  trackItem: route?.params?.data,
+                  previousScreen: "ProgramCongrats",
                 },
-              });
+              },
+            });
           }}
         />
       </View>
