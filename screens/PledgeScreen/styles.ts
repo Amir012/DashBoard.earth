@@ -26,7 +26,7 @@ export const styles = StyleSheet.create({
   pledgeTitle: {
     marginHorizontal: 26,
     textAlign: 'center',
-    marginTop: 13,
+    marginTop: 26,
     ...Typography.HeadingMedium,
     color: Colors.primaryGround900,
   },
@@ -58,9 +58,8 @@ export const styles = StyleSheet.create({
   pledgeBtn: {
     marginHorizontal: 26,
     backgroundColor: Colors.lightGreen,
-    position: 'absolute',
-    bottom: 73,
-    width: '88%',
+    marginTop: 52,
+    marginBottom: 52
   },
   pledgeSkipBtn: {
     position: 'absolute',

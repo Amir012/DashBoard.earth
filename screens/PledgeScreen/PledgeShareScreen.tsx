@@ -58,38 +58,19 @@ const PledgeShareScreen = ({ route, navigation }) => {
         showsVerticalScrollIndicator={false}
         bounces={false}
       >
-        <View style={styles.headerView}>
-          <TouchableOpacity onPress={handleBack}>
-            <BackBold width={18} color={Colors.touchResponsiveItems} />
-          </TouchableOpacity>
-          <View style={styles.headerRowView}>
-            <TouchableOpacity
-              style={{ marginLeft: 13 }}
-              onPress={handlePledgeScreen}
-            >
-              <MaterialCommunityIcons
-                name="share-circle"
-                size={24}
-                color={Colors.techNotes}
-              />
-            </TouchableOpacity>
-          </View>
-        </View>
-        <Text style={styles.pledgeTitle}>{"Share your pledge"}</Text>
+        <Text style={styles.pledgeTitle}>{LanguageTranslation('PLEDGE_CONFIRMATION_HEADER', language)}</Text>
         <Image
           resizeMode="contain"
           style={styles.pledgeSuccessImg}
           source={require("../../assets/images/raiseHand.png")}
         />
         <Text style={styles.thankyouTextOne}>
-          {
-            "Share your pledge with friends to spread the word. Bonus points for tagging and nominating businesses on social media to ask them to do their part! Let’s send a signal that we want a livable future and hold everyone accountable to create it - together.  Let’s show up for our city during this unprecedented drought."
-          }
+          {stepData?.localeStrings?.richCompletionConfirmation}
         </Text>
       </ScrollView>
       <Button
         onPress={handlePledgeScreen}
-        label={LanguageTranslation("PLEDGE_SHARE_BUTTON", language)}
+        label={LanguageTranslation('PLEDGE_SHARE_BUTTON', language)}
         style={styles.pledgeBtn}
       />
       <TouchableOpacity
@@ -97,8 +78,7 @@ const PledgeShareScreen = ({ route, navigation }) => {
         style={styles.pledgeSkipBtn}
       >
         <Text style={styles.pledgeSkipBtnText}>
-          {" "}
-          {LanguageTranslation("SKIP_SHARE_BUTTON", language)}
+          {LanguageTranslation('SKIP_SHARE_BUTTON', language)}
         </Text>
       </TouchableOpacity>
     </View>

@@ -38,7 +38,7 @@ import LinkingConfiguration from './LinkingConfiguration';
 import { MainNavigation } from './MainNavigator';
 import ProgramScreen from 'screens/Program/ProgramScreen';
 import ProgramDetailsScreen from 'screens/Program/components/ProgramDetailsScreen';
-import ProgramCongrats from 'screens/Program/ProgramCongrats';
+import ProgramCongrats from 'screens/Paths/ProgramCongrats';
 import WelcomeScreen from 'screens/Auth/WelcomeScreen';
 import OnboardingGoal from 'screens/OnboardingScreens/OnboardingGoal';
 import OnboardingLetsGo from 'screens/OnboardingScreens/onboardingLetsGo';
@@ -74,6 +74,7 @@ import PathOnboarding from 'screens/Paths/PathOnboarding';
 
 import ProgramLeaderActionScreen from 'screens/ProgramLeader/ProgramLeaderActionScreen';
 import PledgeShareScreen from 'screens/PledgeScreen/PledgeShareScreen';
+import PathPreviewScreen from 'screens/Paths/PathPreviewScreen';
 
 const Stack = createStackNavigator();
 const androidWriteKey = 'EakT1zQn6Oz2PfaWa04q6ag2qhIy0sAx';
@@ -260,6 +261,14 @@ const RootNavigator = () => {
       <Stack.Screen
         name='DeleteConfirmationScreen'
         component={DeleteConfirmationScreen}
+        options={{
+          headerShown: false,
+          gestureEnabled: false,
+        }}
+      />
+      <Stack.Screen
+        name='PathPreviewScreen'
+        component={PathPreviewScreen}
         options={{
           headerShown: false,
           gestureEnabled: false,
@@ -463,7 +472,7 @@ const RootNavigator = () => {
           headerShown: false,
         }}
       />
-      
+
       <Stack.Screen
         name='ProgramLeaderActionScreen'
         component={ProgramLeaderActionScreen}
