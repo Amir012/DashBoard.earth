@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "57421375169",
+    "project_id": "dashboard-earth-c28ea",
+    "storage_bucket": "dashboard-earth-c28ea.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:57421375169:android:0ddda11253d4b720f4d640",
+        "android_client_info": {
+          "package_name": "com.dbe.dashboardearth.v2"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "57421375169-gjocqlmc8gtmu70ra5ls3c2fmkehlnb5.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAUyfI0da05cjaZ6B5zusJ9eqs00AIfakw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "57421375169-gjocqlmc8gtmu70ra5ls3c2fmkehlnb5.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
