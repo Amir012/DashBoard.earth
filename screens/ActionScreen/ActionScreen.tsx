@@ -628,7 +628,8 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
       completors,
       userActionId,
       callFunction,
-      completeMutation
+      completeMutation,
+      trackName
     );
     if (!oneStepComplete) {
       setStepClick(true);

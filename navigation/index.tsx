@@ -66,7 +66,6 @@ import DefaultCongratsScreen from 'screens/defaultScreen/defaultCongratsScreen';
 import NetworkErrorScreen from 'screens/defaultScreen/NetworkErrorScreen';
 import CompostLogScreen from 'screens/ImpactScreens/CompostLogScreen';
 import PledgeScreen from 'screens/PledgeScreen/PledgeScreen';
-import PledgeSuccessScreen from 'screens/PledgeScreen/PledgeSuccessScreen';
 import OnboardingCityScreen from 'screens/OnboardingScreens/OnboardingCityScreen';
 import LAThankYouScreen from 'screens/OnboardingScreens/LAThankyouScreen';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -415,14 +414,6 @@ const RootNavigator = () => {
       <Stack.Screen
         name='PledgeScreen'
         component={PledgeScreen}
-        options={{
-          headerShown: false,
-          gestureEnabled: false,
-        }}
-      />
-      <Stack.Screen
-        name='PledgeSuccessScreen'
-        component={PledgeSuccessScreen}
         options={{
           headerShown: false,
           gestureEnabled: false,
