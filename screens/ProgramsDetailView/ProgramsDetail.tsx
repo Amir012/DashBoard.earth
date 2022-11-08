@@ -421,7 +421,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
                 )}
               </View>
             ) : null}
-            {TrackMemberData?.tracks?.nodes[0]?.userTracks?.nodes ? (
+            {TrackMemberData?.track?.userTracks?.totalCount > 0 ? (
               <View
                 style={{
                   marginTop: -29,
@@ -435,13 +435,13 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
                     Typography.memberText,
                   ]}
                   completors={
-                    TrackMemberData?.tracks?.nodes[0]?.userTracks?.nodes?.map(
+                    TrackMemberData?.track?.userTracks?.nodes?.map(
                       (a) => a.user
                     ) || []
                   }
                   members
                   totalCount={
-                    TrackMemberData?.tracks?.nodes[0]?.userTracks?.totalCount ??
+                    TrackMemberData?.track?.userTracks?.totalCount ??
                     "undefined"
                   }
                 />
