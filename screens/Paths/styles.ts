@@ -18,7 +18,8 @@ export const styles = StyleSheet.create({
   // Path Preview Screen 
   previewMain: {
     flex: 1,
-    backgroundColor: Colors.warmNeutralGround
+    paddingTop:35,
+    backgroundColor: Colors.boldBlue
   },
   previewScroll: {
     flexGrow: 1,
@@ -31,7 +32,7 @@ export const styles = StyleSheet.create({
     marginTop: -10
   },
   previewBackButton: {
-    marginTop: 52,
+    marginTop: 12,
     alignSelf: 'flex-start',
     marginHorizontal: 26
   },

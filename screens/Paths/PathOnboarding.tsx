@@ -272,11 +272,8 @@ const PathOnboarding = ({ navigation, route }) => {
   useEffect(() => {
     let array: any = [];
     let finalArray: any = [];
-    let exist = false;
     if (!loading && data) {
-      data?.tracks?.nodes?.filter((item) => array.push(item));
-      // console.log(array?.length);
-      data?.TrackWithoutFilter?.nodes?.filter((item) => {
+      data?.tracks?.nodes?.filter((item:any) => {
         let existTrack = array?.find(
           (value: any) => value?.id === item?.id
         );

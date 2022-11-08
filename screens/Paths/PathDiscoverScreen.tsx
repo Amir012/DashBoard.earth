@@ -244,11 +244,11 @@ const PathDiscoverScreen = ({ navigation, route }) => {
         ...new Set(programTrackData?.userTracks?.nodes?.map((item) => item?.trackId)),
       ];
       for (let i = 0; i < trackIds?.length; i++) {
-        const idExist = programTrackData?.TrackWithoutFilter?.nodes.find(
+        const idExist = programTrackData?.tracks?.nodes.find(
           (item: any) => trackIds[i] === item?.id
         );
         if (idExist) {
-          let existData = programTrackData?.TrackWithoutFilter?.nodes.find(
+          let existData = programTrackData?.tracks?.nodes.find(
             (item: any) => trackIds[i] === item?.id
           );
           completeData.push({
@@ -257,22 +257,13 @@ const PathDiscoverScreen = ({ navigation, route }) => {
           });
         }
       }
-      // programTrackData?.userTracks?.nodes?.map((existData: any) => {
-      //   let track = existData?.track;
-      //   completeData.push({
-      //     ...track,
-      //     userActions: programTrackData?.userActions,
-      //   })
-      // }
-      // )
       setProgramTrackList([...completeData]);
       setLoadingTrack(false);
       setProgramTrackEntered(true);
 
       let array: any = [];
       let finalArray: any = [];
-      programTrackData?.tracks?.nodes?.filter((item: any) => array.push(item));
-      programTrackData?.TrackWithoutFilter?.nodes?.filter((item: any) => {
+      programTrackData?.tracks?.nodes?.filter((item: any) => {
         let existTrack = array?.find(
           (value: any) => value?.id === item?.id
         );

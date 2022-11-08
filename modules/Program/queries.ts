@@ -24,15 +24,18 @@ export const GET_GROUPS = gql`
 
 export const GET_PROGRAM_TRACK_MEMBERS = gql`
   query GetProgramTrackMembers($trackId: UUID!) {
-    tracks(condition: { id: $trackId }) {
-      nodes {
-        userTracks(orderBy: CREATED_AT_DESC,filter: { joinedAt: { isNull: false }}) {
-          totalCount
-          nodes {
-            user {
-              displayName
-              profilePicture
-            }
+    track(id: $trackId) {
+      userTracks(
+        condition: { isPartner: false }
+        orderBy: CREATED_AT_DESC
+        first:4
+        filter: { joinedAt: { isNull: false } }
+      ) {
+        totalCount
+        nodes {
+          user {
+            displayName
+            profilePicture
           }
         }
       }
@@ -317,96 +320,13 @@ export const GET_PROGRAM_TRACKS = gql`
         updatedAt
       }
     }
-    TrackWithoutFilter: tracks(
-      filter: { feedOrder: { isNull: false } }
-      orderBy: FEED_ORDER_ASC
-    ) {
-      totalCount
-      nodes {
-         partnerTrue:userTracks(first:4, orderBy:UPDATED_BY_ASC,condition:{isPartner:true}){
-          totalCount
-          nodes{
-            user {
-                displayName
-                profilePicture
-              }
-          }
-        }
-        userTracks(orderBy:UPDATED_BY_ASC 
-          condition:{isPartner:false})
-          {
-          totalCount
-          nodes{
-            user {
-                displayName
-                profilePicture
-              }
-          }
-        }
-        groupsByTrackGroupTrackIdAndGroupId(
-          filter: { bounds: { contains: $location } }
-        ) {
-          nodes {
-            name
-            groupMembershipsByEntityId(
-              condition: { isOwner: true, actorId: $userId }
-            ) {
-              nodes {
-                id
-                entityId
-                actor {
-                  id
-                  profilePicture
-                  displayName
-                  userProfile {
-                    localLeaderInfo
-                  }
-                  displayName
-                  profilePicture
-                }
-              }
-            }
-          }
-        }
-        ownerId
-        feedOrder
-        trackGroups {
-          nodes {
-            group {
-              id
-              groupMembersByEntityId {
-                nodes {
-                  isAdmin
-                  actor {
-                    displayName
-                    profilePicture
-                  }
-                }
-              }
-            }
-          }
-        }
-        id
-        localeStrings {
-          name
-          description
-          richDescription
-        }
-        id
-        feedOrder
-        owner {
-          displayName
-        }
-        photo
-      }
-    }
     tracks(
-      filter: { bounds: { contains: $location }, feedOrder: { isNull: false } }
+      filter: {  or: [{isBounds: { equalTo: false}}, {bounds: { contains:$location }}], feedOrder: { isNull: false} }
       orderBy: FEED_ORDER_ASC
     ) {
       totalCount
       nodes {
-         partnerTrue:userTracks(first:4, orderBy:UPDATED_BY_ASC,condition:{isPartner:true}){
+         partnerTrue:userTracks(first:4,filter: { joinedAt: { isNull: false } }, orderBy:UPDATED_BY_ASC,condition:{isPartner:true}){
           totalCount
           nodes{
             user {
@@ -416,6 +336,8 @@ export const GET_PROGRAM_TRACKS = gql`
           }
         }
         userTracks(orderBy:UPDATED_BY_ASC
+          filter: { joinedAt: { isNull: false } }
+          first: 4
           condition:{isPartner:false}){
           totalCount
           nodes{
