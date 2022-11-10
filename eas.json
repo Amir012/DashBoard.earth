@@ -50,7 +50,7 @@
         "APP_ENV": "production",
         "API_URL": "https://api.dbe.la/graphql"
       },
-      "channel": "production-404",
+      "channel": "production-405",
       "ios": {
         "scheme": "Dashboard.Earth",
         "simulator": false
