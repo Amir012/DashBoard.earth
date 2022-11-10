@@ -52,7 +52,7 @@ export default () => (
         eas: {
           // projectId: "c20456ba-e0bf-4d1e-b0b3-c4b07600fa8c"
           // projectId: '2a9746e9-10a8-4076-9a86-71542b091608',
-          "projectId": "995048cc-ae4b-48ea-b632-13f56cd92cac"
+          projectId: "995048cc-ae4b-48ea-b632-13f56cd92cac"
         }
       },
       updates: {
@@ -60,7 +60,7 @@ export default () => (
         fallbackToCacheTimeout: 0,
         // url: "https://u.expo.dev/c20456ba-e0bf-4d1e-b0b3-c4b07600fa8c"
         // url: 'https://u.expo.dev/2a9746e9-10a8-4076-9a86-71542b091608',
-        "url": "https://u.expo.dev/995048cc-ae4b-48ea-b632-13f56cd92cac"
+        url: "https://u.expo.dev/995048cc-ae4b-48ea-b632-13f56cd92cac"
       },
       assetBundlePatterns: ["**/*"],
       ios: {

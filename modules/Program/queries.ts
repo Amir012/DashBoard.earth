@@ -222,7 +222,7 @@ export const GET_USER_LOCATION = gql`
 `;
 
 export const GET_PROGRAM_TRACKS = gql`
-  query programTracks($userId: UUID!, $location: GeoJSON) {
+query programTracks($userId: UUID!, $location: GeoJSON) {
   userTracks(condition: { userId: $userId }, orderBy: UPDATED_BY_ASC) {
     totalCount
     nodes {
@@ -231,8 +231,34 @@ export const GET_PROGRAM_TRACKS = gql`
         displayName
         profilePicture
       }
-    }
+    } 
   }
+   completedUserActions:userActions(
+      condition: { userId: $userId, complete: true }
+      orderBy: UPDATED_AT_DESC
+    ) {
+      nodes {
+        action {
+          isRecurring
+          recurringInterval {
+            days
+            minutes
+            hours
+            months
+          }
+          trackActions {
+            nodes {
+              trackOrder
+            }
+          }
+          title
+          id
+          isRecurring
+        }
+        updatedAt
+        complete
+      }
+    }
   userActions(
     condition: { userId: $userId, objectId: null }
     orderBy: UPDATED_AT_DESC
@@ -348,11 +374,68 @@ export const GET_PROGRAM_TRACKS = gql`
       }
       photo
       objects(condition: { ownerId: $userId }) {
+        totalCount
         nodes {
           id
           createdAt
+          name
+        description
+        photo
+        track {
+          name
+        }
           type {
             name
+            tracks{
+              totalCount
+              nodes {
+                ownerId
+                name
+                dataTags
+                trackActions(orderBy: TRACK_ORDER_ASC) {
+                  nodes {
+                    trackOrder
+                    action {
+                      id
+                      localeStrings {
+                        title
+                        discoveryDescription
+                      }
+                      title
+                      discoveryDescription
+                      timeRequired {
+                        days
+                        hours
+                        months
+                        minutes
+                      }
+                      callToAction
+                      description
+                      photo
+                      isRecurring
+                      recurringInterval {
+                        seconds
+                        minutes
+                        hours
+                        days
+                        months
+                        years
+                      }
+                    }
+                  }
+                }
+              }
+            }
+            impactsByImpactObjectTypeId {
+            nodes {
+              name
+              dataTags
+              description
+              richDescription
+              impactUnitValue
+              unitValue
+            }
+          }
             objectTypeAttributes {
               nodes {
                 name
@@ -361,17 +444,42 @@ export const GET_PROGRAM_TRACKS = gql`
                     name
                     objectTypeValueTracks {
                       nodes {
+                        trackId
                         track {
-                          trackActions {
+                          ownerId
+                          type {
+                          name
+                        }
+                        name
+                          trackActions(orderBy: TRACK_ORDER_ASC) {
                             nodes {
                               action {
-                                id
-                                localeStrings {
-                                  title
-                                }
+                              id
+                              localeStrings {
+                                title
                                 callToAction
-                                dataTags
+                                discoveryDescription
                               }
+                              title
+                              discoveryDescription
+                              timeRequired {
+                                days
+                                hours
+                                months
+                                minutes
+                              }
+                              description
+                              photo
+                              isRecurring
+                              recurringInterval {
+                                seconds
+                                minutes
+                                hours
+                                days
+                                months
+                                years
+                              }
+                            }
                             }
                           }
                         }
@@ -388,6 +496,10 @@ export const GET_PROGRAM_TRACKS = gql`
               objectTypeAttribute{
               name
             }
+            value {
+              id
+              name
+            }
             }
           }
         }
@@ -395,6 +507,12 @@ export const GET_PROGRAM_TRACKS = gql`
       trackActions(orderBy: TRACK_ORDER_ASC) {
         nodes {
           action {
+            userActions(condition: { userId: $userId }){
+              nodes{
+                complete
+                actionStarted
+              }
+            }
             startDate
             endDate
             localeStrings {
