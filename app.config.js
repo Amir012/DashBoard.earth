@@ -19,7 +19,7 @@ export default () => (
       // owner:"usmanzulfi1997",
       // owner: 'saim30',
       owner: "dashboard",
-      version: "4.0.4",
+      version: "4.0.5",
       sdkVersion: "45.0.0",
       orientation: "portrait",
       icon: "./assets/images/icon.png",
@@ -66,7 +66,7 @@ export default () => (
       ios: {
         supportsTablet: false,
         bundleIdentifier: "com.dbe.dashboardearth",
-        buildNumber: "4",
+        buildNumber: "1",
         infoPlist: {
           NSCameraUsageDescription: "Allow access to your camera so that you can upload a profile picture or submit photos to demonstrate positive actions you have taken in the app.",
           NSPhotoLibraryAddUsageDescription: "Allow access to your camera so that you can upload a profile picture or submit photos to demonstrate positive actions you have taken in the app.",
@@ -103,7 +103,7 @@ export default () => (
       android: {
         package: "com.dbe.dashboardearth.v2",
         googleServicesFile: "./google-services.json",
-        versionCode: 404,
+        versionCode: 405,
         useNextNotificationsApi: true,
         permissions: [
           "ACCESS_FINE_LOCATION",
