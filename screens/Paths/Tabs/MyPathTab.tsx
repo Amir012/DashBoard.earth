@@ -315,13 +315,14 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
                         style={styles.myPathProgress}
                       /> */}
                   {getLocaleLeaderData(item) ? (
-                    <View
+                    <TouchableOpacity
                       style={[
                         styles.myPathSubContainer,
                         {
                           backgroundColor: Colors.boldBlue,
                         },
                       ]}
+                      onPress={() => handleLeaderNavigation(item)}
                     >
                       <View style={styles.myPathRowView}>
                         <Text
@@ -340,7 +341,7 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
                             : 'VIEW DASHBOARD'
                         }
                       />
-                    </View>
+                    </TouchableOpacity>
                   ) : (
                     <>
                       {
