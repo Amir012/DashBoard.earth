@@ -222,7 +222,7 @@ export const GET_USER_LOCATION = gql`
 `;
 
 export const GET_PROGRAM_TRACKS = gql`
-  query programTracks($userId: UUID!, $location: GeoJSON) {
+query programTracks($userId: UUID!, $location: GeoJSON) {
   userTracks(condition: { userId: $userId }, orderBy: UPDATED_BY_ASC) {
     totalCount
     nodes {
@@ -386,9 +386,10 @@ export const GET_PROGRAM_TRACKS = gql`
         }
           type {
             name
-            tracks(condition: { typeId: "dc83ccb1-550f-4834-a0fa-9a1419a29e0f", ownerId: "1e68800d-f85c-5d42-b439-8523700e1572" }){
+            tracks{
               totalCount
               nodes {
+                ownerId
                 name
                 dataTags
                 trackActions(orderBy: TRACK_ORDER_ASC) {
@@ -441,10 +442,11 @@ export const GET_PROGRAM_TRACKS = gql`
                 objectTypeValuesByAttrId {
                   nodes {
                     name
-                    objectTypeValueTracks(condition: { ownerId: "1e68800d-f85c-5d42-b439-8523700e1572" }) {
+                    objectTypeValueTracks {
                       nodes {
                         trackId
                         track {
+                          ownerId
                           type {
                           name
                         }
@@ -455,6 +457,7 @@ export const GET_PROGRAM_TRACKS = gql`
                               id
                               localeStrings {
                                 title
+                                callToAction
                                 discoveryDescription
                               }
                               title

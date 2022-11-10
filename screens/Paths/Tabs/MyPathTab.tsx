@@ -21,6 +21,7 @@ import { useRecoilValue, useSetRecoilState } from 'recoil';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { MatureTreeRecuringCA } from 'screens/ProgramsDetailView/components/subComponents/RecurringCareAction';
 import { getRecurringDay, myPathRecurringDay } from 'screens/ProgramsDetailView/components/subComponents/DateDisplay';
+import { myPathMatureTreeRecuringCA } from '../Components/MyPathRecurringCareAction';
 
 interface Props {
   navigation: any;
@@ -140,12 +141,12 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
   const getCareAction = (item: any) => {
     let careActionData = null;
     let dueDate = false;
-    let careData = MatureTreeRecuringCA(
+    let careData = myPathMatureTreeRecuringCA(
       getObjectTypeData,
       item
     );
     const { matureActionsArray } = careData;
-    matureActionsArray?.map((data: any) => {
+    matureActionsArray?.map((data: any, index: any) => {
       if (
         !dueDate &&
         ['Now', 'Today'].includes(myPathRecurringDay(data, item))
@@ -158,33 +159,16 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
   }
 
   const getResident = (item: any) => {
-    let count = 0;
-    let indexValue: any = null;
-    let indexIs = 0;
-    item?.trackActions?.nodes?.map((value: any, index: any) => {
-      if (count === 0) {
-        if (value?.action?.userActions?.nodes[0]?.complete !== true) {
-          if (value?.action?.userActions?.nodes[0]?.actionStarted !== null || value?.action?.userActions?.nodes[0]?.actionStarted !== undefined) {
-            indexValue = value;
-            indexIs = index;
-          } else {
-            indexIs = index;
-            indexValue = value;
-          }
-          count++;
-        } else {
-          indexValue = value;
-        }
-      }
-    });
+    const indexValue = getIndexValue(item);
     return indexValue;
   };
+
   const NavigateToCareAction = (item: any) => {
     let careActionData;
     const trackId = item?.id
     const ownerId = item?.ownerId
     let dueDate = false;
-    let careData = MatureTreeRecuringCA(
+    let careData = myPathMatureTreeRecuringCA(
       getObjectTypeData,
       item
     );
@@ -222,38 +206,42 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
       actionTitle: careActionData?.localeStrings?.title,
     });
   }
+
   const navigateToAction = (item: any) => {
+    setObjectList(null);
+    let indexValue = getIndexValue(item);
+    navigation.navigate('ActionScreen', {
+      trackTitle: item?.localeStrings?.name,
+      id: indexValue?.action?.id,
+      trackId: item?.id,
+      ownerId: item?.ownerId,
+      dataTags: indexValue?.action?.dataTags,
+      actionTitle: indexValue?.action?.localeStrings?.title,
+    });
+  };
+
+  const getIndexValue = (item: any) => {
     let count = 0;
-    let indexValue: any = null;
     let indexIs = 0;
-    const trackId = item?.id
-    const ownerId = item?.ownerId
-    const dataTags = indexValue?.action?.dataTags
-    const actionTitle = indexValue?.action?.localeStrings?.title
+    let indexValue: any = null;
     item?.trackActions?.nodes?.map((value: any, index: any) => {
       if (count === 0) {
-        if (!value?.action?.userActions?.nodes[0]?.complete) {
-          if (value?.action?.userActions?.nodes[0]?.actionStarted) {
-            indexValue = index;
+        if (value?.action?.userActions?.nodes[0]?.complete !== true) {
+          if (value?.action?.userActions?.nodes[0]?.actionStarted !== null || value?.action?.userActions?.nodes[0]?.actionStarted !== undefined) {
+            indexValue = value;
             indexIs = index;
           } else {
             indexIs = index;
             indexValue = value;
           }
           count++;
+        } else {
+          indexValue = value;
         }
       }
     });
-    setObjectList(null)
-    navigation.navigate('ActionScreen', {
-      trackTitle: item?.localeStrings?.name,
-      id: indexValue?.action?.id,
-      trackId,
-      ownerId,
-      dataTags,
-      actionTitle,
-    });
-  };
+    return indexValue
+  }
 
   return (
     <SafeAreaView style={styles.myPathMain}>
@@ -383,7 +371,7 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
                                 <Button
                                   onPress={() => getCareAction(item) ? NavigateToCareAction(item) : navigateToAction(item)}
                                   style={styles.myPathButton}
-                                  label={getCareAction(item) ? getCareAction(item)?.callToAction : getResident(item)?.action?.localeStrings?.callToAction}
+                                  label={getCareAction(item) ? getCareAction(item)?.localeStrings?.callToAction : getResident(item)?.action?.localeStrings?.callToAction}
                                 />
                               </View>
                             ) : null
