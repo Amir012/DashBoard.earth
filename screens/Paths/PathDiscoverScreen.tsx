@@ -264,6 +264,7 @@ const PathDiscoverScreen = ({ navigation, route }) => {
             track: trackData,
             ...existData,
             userActions: programTrackData?.userActions,
+            completedUserActions: programTrackData?.completedUserActions
           });
         }
       }

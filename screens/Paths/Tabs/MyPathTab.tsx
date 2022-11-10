@@ -20,7 +20,7 @@ import { LanguageData, LoggedInUserId, ObjectArrayList, ObjectTypeData, OwnerID,
 import { useRecoilValue, useSetRecoilState } from 'recoil';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { MatureTreeRecuringCA } from 'screens/ProgramsDetailView/components/subComponents/RecurringCareAction';
-import { getRecurringDay } from 'screens/ProgramsDetailView/components/subComponents/DateDisplay';
+import { getRecurringDay, myPathRecurringDay } from 'screens/ProgramsDetailView/components/subComponents/DateDisplay';
 
 interface Props {
   navigation: any;
@@ -138,18 +138,17 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
   };
 
   const getCareAction = (item: any) => {
-    let careActionData;
+    let careActionData = null;
     let dueDate = false;
     let careData = MatureTreeRecuringCA(
       getObjectTypeData,
       item
     );
     const { matureActionsArray } = careData;
-    careActionData = matureActionsArray[0];
     matureActionsArray?.map((data: any) => {
       if (
         !dueDate &&
-        ['Now', 'Today'].includes(getRecurringDay(data, item))
+        ['Now', 'Today'].includes(myPathRecurringDay(data, item))
       ) {
         dueDate = true;
         careActionData = data;
@@ -164,15 +163,17 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
     let indexIs = 0;
     item?.trackActions?.nodes?.map((value: any, index: any) => {
       if (count === 0) {
-        if (!value?.action?.userActions?.nodes[0]?.complete) {
-          if (value?.action?.userActions?.nodes[0]?.actionStarted) {
-            indexValue = index;
+        if (value?.action?.userActions?.nodes[0]?.complete !== true) {
+          if (value?.action?.userActions?.nodes[0]?.actionStarted !== null || value?.action?.userActions?.nodes[0]?.actionStarted !== undefined) {
+            indexValue = value;
             indexIs = index;
           } else {
             indexIs = index;
             indexValue = value;
           }
           count++;
+        } else {
+          indexValue = value;
         }
       }
     });
@@ -188,11 +189,11 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
       item
     );
     const { matureActionsArray } = careData;
-    careActionData = matureActionsArray[0];
+    careActionData = matureActionsArray;
     matureActionsArray?.map((data: any) => {
       if (
         !dueDate &&
-        ['Now', 'Today'].includes(getRecurringDay(data, item))
+        ['Now', 'Today'].includes(myPathRecurringDay(data, item))
       ) {
         dueDate = true;
         careActionData = data;
