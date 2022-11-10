@@ -260,126 +260,127 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
             keyExtractor={(item: { id: string }) => item.id}
             showsVerticalScrollIndicator={false}
             renderItem={({ item, index }: any) => (
-              <>
-                {item?.complete ? (
-                  <TouchableOpacity style={styles.myPathContainerOne}>
-                    <View
-                      style={{
-                        backgroundColor: Colors.warmNeutralGround,
-                        borderRadius: 10,
-                      }}
-                    >
-                      <Text style={styles.myPathHideTitle} numberOfLines={1}>
-                        {item?.localeStrings?.name}
-                      </Text>
-                      <Text style={styles.myPathHideDes} numberOfLines={1}>
-                        {item?.owner?.displayName}
-                      </Text>
-                    </View>
-                    <View style={styles.myPathHideRowView}>
-                      <Text style={styles.myPathCompletedText}>
-                        {'Completed'}
-                      </Text>
-                      <TouchableOpacity
-                        onPress={() => handleShow(index, item)}
-                        style={styles.myPathHideButtonOne}
-                      >
-                        <Text style={styles.myPathHideBtnText}>
-                          {showTitle ? showTitle : 'VIEW'}
-                        </Text>
-                        <HideIcon />
-                      </TouchableOpacity>
-                    </View>
-                  </TouchableOpacity>
-                ) : (
-                  <TouchableOpacity
-                    onPress={() => handleTakeAction(item)}
-                    style={styles.myPathContainer}
-                  >
-                    <ProgressImage
-                      renderIndicator={() => (
-                        <ActivityIndicator color={Colors.boldGreenGround} />
-                      )}
-                      style={styles.myPathImg}
-                      borderTopLeftRadius={10}
-                      borderTopRightRadius={10}
-                      source={{ uri: item?.photo?.url }}
-                    />
-                    <Text style={[styles.myPathTitle, { marginBottom: 24 }]} numberOfLines={1}>
-                      {item?.localeStrings?.name}
-                    </Text>
-                    <View style={{ marginHorizontal: 13 }}>
-                      {/* <ProgressBar
+              // <>
+              //   {item?.complete ? (
+              //     <TouchableOpacity style={styles.myPathContainerOne}>
+              //       <View
+              //         style={{
+              //           backgroundColor: Colors.warmNeutralGround,
+              //           borderRadius: 10,
+              //         }}
+              //       >
+              //         <Text style={styles.myPathHideTitle} numberOfLines={1}>
+              //           {item?.localeStrings?.name}
+              //         </Text>
+              //         <Text style={styles.myPathHideDes} numberOfLines={1}>
+              //           {item?.owner?.displayName}
+              //         </Text>
+              //       </View>
+              //       <View style={styles.myPathHideRowView}>
+              //         <Text style={styles.myPathCompletedText}>
+              //           {'Completed'}
+              //         </Text>
+              //         <TouchableOpacity
+              //           onPress={() => handleShow(index, item)}
+              //           style={styles.myPathHideButtonOne}
+              //         >
+              //           <Text style={styles.myPathHideBtnText}>
+              //             {showTitle ? showTitle : 'VIEW'}
+              //           </Text>
+              //           <HideIcon />
+              //         </TouchableOpacity>
+              //       </View>
+              //     </TouchableOpacity>
+              //   ) : (
+              <TouchableOpacity
+                onPress={() => handleTakeAction(item)}
+                style={styles.myPathContainer}
+              >
+                <ProgressImage
+                  renderIndicator={() => (
+                    <ActivityIndicator color={Colors.boldGreenGround} />
+                  )}
+                  style={styles.myPathImg}
+                  borderTopLeftRadius={10}
+                  borderTopRightRadius={10}
+                  source={{ uri: item?.photo?.url }}
+                />
+                <Text style={[styles.myPathTitle, { marginBottom: 24 }]} numberOfLines={1}>
+                  {item?.localeStrings?.name}
+                </Text>
+                <View style={{ marginHorizontal: 13 }}>
+                  {/* <ProgressBar
                         progress={getProgress(item)}
                         color={Colors.yellow}
                         style={styles.myPathProgress}
                       /> */}
-                      {getLocaleLeaderData(item) ? (
-                        <View
-                          style={[
-                            styles.myPathSubContainer,
-                            {
-                              backgroundColor: Colors.boldBlue,
-                            },
-                          ]}
+                  {getLocaleLeaderData(item) ? (
+                    <View
+                      style={[
+                        styles.myPathSubContainer,
+                        {
+                          backgroundColor: Colors.boldBlue,
+                        },
+                      ]}
+                    >
+                      <View style={styles.myPathRowView}>
+                        <Text
+                          style={styles.myPathNextText}
+                          numberOfLines={1}
                         >
-                          <View style={styles.myPathRowView}>
-                            <Text
-                              style={styles.myPathNextText}
-                              numberOfLines={1}
-                            >
-                              {noActionTitle}
-                            </Text>
-                          </View>
-                          <Button
-                            onPress={() => handleLeaderNavigation(item)}
-                            style={styles.myPathButton}
-                            label={
-                              viewDashboard
-                                ? viewDashboard
-                                : 'VIEW DASHBOARD'
-                            }
-                          />
-                        </View>
-                      ) : (
-                        <>
-                          {
-                            getResident(item) ? (
-                              <View
-                                style={[
-                                  styles.myPathSubContainer,
-                                  {
-                                    backgroundColor: Colors.boldBlue,
-                                  },
-                                ]}
-                              >
-                                <View style={styles.myPathRowView}>
-                                  {getCareAction(item) ?
-                                    <Text
-                                      style={styles.myPathNextText}
-                                      numberOfLines={1}
-                                    >
-                                      {`Next: ${getCareAction(item)?.localeStrings?.title}`}
-                                    </Text> : <Text
-                                      style={styles.myPathNextText}
-                                      numberOfLines={1}
-                                    >
-                                      {`Next: ${getResident(item)?.action?.localeStrings?.title}`}
-                                    </Text>}
-                                  {getCareAction(item) ? <AttentionBell /> : null}
-                                </View>
-                                <Button
-                                  onPress={() => getCareAction(item) ? NavigateToCareAction(item) : navigateToAction(item)}
-                                  style={styles.myPathButton}
-                                  label={getCareAction(item) ? getCareAction(item)?.localeStrings?.callToAction : getResident(item)?.action?.localeStrings?.callToAction}
-                                />
-                              </View>
-                            ) : null
-                          }
-                        </>
-                      )}
+                          {noActionTitle}
+                        </Text>
+                      </View>
+                      <Button
+                        onPress={() => handleLeaderNavigation(item)}
+                        style={styles.myPathButton}
+                        label={
+                          viewDashboard
+                            ? viewDashboard
+                            : 'VIEW DASHBOARD'
+                        }
+                      />
                     </View>
-                    <TouchableOpacity
+                  ) : (
+                    <>
+                      {
+                        getResident(item) ? (
+                          <TouchableOpacity
+                            style={[
+                              styles.myPathSubContainer,
+                              {
+                                backgroundColor: Colors.boldBlue,
+                              },
+                            ]}
+                            onPress={() => getCareAction(item) ? NavigateToCareAction(item) : navigateToAction(item)}
+                          >
+                            <View style={styles.myPathRowView}>
+                              {getCareAction(item) ?
+                                <Text
+                                  style={styles.myPathNextText}
+                                  numberOfLines={1}
+                                >
+                                  {`Next: ${getCareAction(item)?.localeStrings?.title}`}
+                                </Text> : <Text
+                                  style={styles.myPathNextText}
+                                  numberOfLines={1}
+                                >
+                                  {`Next: ${getResident(item)?.action?.localeStrings?.title}`}
+                                </Text>}
+                              {getCareAction(item) ? <AttentionBell /> : null}
+                            </View>
+                            <Button
+                              onPress={() => getCareAction(item) ? NavigateToCareAction(item) : navigateToAction(item)}
+                              style={styles.myPathButton}
+                              label={getCareAction(item) ? getCareAction(item)?.localeStrings?.callToAction : getResident(item)?.action?.localeStrings?.callToAction}
+                            />
+                          </TouchableOpacity>
+                        ) : null
+                      }
+                    </>
+                  )}
+                </View>
+                {/* <TouchableOpacity
                       onPress={() => handleShow(index, item)}
                       style={styles.myPathHideButton}
                     >
@@ -387,11 +388,11 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
                         {hideTitle ? hideTitle : 'HIDE'}
                       </Text>
                       <HideIcon />
-                    </TouchableOpacity>
-                  </TouchableOpacity>
-                )}
-              </>
+                    </TouchableOpacity> */}
+              </TouchableOpacity>
             )}
+          //   </>
+          // )}
           />
         </ScrollView>
       )}
