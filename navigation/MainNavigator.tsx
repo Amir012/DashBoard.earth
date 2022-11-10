@@ -1,7 +1,7 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useApolloClient, useLazyQuery, useQuery } from "@apollo/client";
-import { Platform } from "react-native";
+import { Platform, AppState } from "react-native";
 import { ACCESS_TOKEN } from "services/storage";
 import * as Clipboard from "expo-clipboard";
 import { useSetRecoilState } from "recoil";
@@ -36,6 +36,8 @@ import { GET_PROGRAM_TRACK_ACTIONS, GET_USER_LOCATION } from "modules/Program";
 import Colors from "constants/Colors";
 
 export const MainNavigation = ({ navigation }) => {
+  const appState = useRef(AppState.currentState);
+  const [appStateVisible, setAppStateVisible] = useState(appState.current);
   const client = useApolloClient();
   const [isLoggedIn, setLoggedIn] = useState(null);
   const [isAddress, setAddress] = useState(null);
@@ -69,6 +71,14 @@ export const MainNavigation = ({ navigation }) => {
     useLazyQuery(GET_USER_LOCATION, {
       fetchPolicy: 'no-cache',
     });
+
+    useEffect(() => {
+      AppState.addEventListener("change", nextAppState => {
+        if(appState?.current === 'active'){
+          checkAppUpdates();
+        }
+      });
+    }, []);
 
   useEffect(() => {
     (async () => {
@@ -135,17 +145,12 @@ export const MainNavigation = ({ navigation }) => {
       try {
         const update = await Updates.checkForUpdateAsync()
         if (update?.isAvailable) {
-          updateApp();
+          navigation.replace("AppAutoUpdateScreen");
         }
       } catch (e) {
         // alert('testing'+JSON.stringify(e));
       }
     }
-  }
-
-  const updateApp = async () => {
-    await Updates.fetchUpdateAsync();
-    Updates.reloadAsync();
   }
 
   useEffect(() => {

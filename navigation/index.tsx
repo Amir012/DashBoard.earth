@@ -74,6 +74,7 @@ import PathOnboarding from 'screens/Paths/PathOnboarding';
 import ProgramLeaderActionScreen from 'screens/ProgramLeader/ProgramLeaderActionScreen';
 import PledgeShareScreen from 'screens/PledgeScreen/PledgeShareScreen';
 import PathPreviewScreen from 'screens/Paths/PathPreviewScreen';
+import AppAutoUpdateScreen from 'screens/OnboardingScreens/AppAutoUpdateScreen';
 
 const Stack = createStackNavigator();
 const androidWriteKey = 'EakT1zQn6Oz2PfaWa04q6ag2qhIy0sAx';
@@ -489,6 +490,13 @@ const RootNavigator = () => {
       <Stack.Screen
         name='AppUpdateScreen'
         component={AppUpdateScreen}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name='AppAutoUpdateScreen'
+        component={AppAutoUpdateScreen}
         options={{
           headerShown: false,
         }}
