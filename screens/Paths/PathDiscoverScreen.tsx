@@ -148,6 +148,7 @@ const PathDiscoverScreen = ({ navigation, route }) => {
       fetchPolicy: 'network-only',
     });
 
+
   const { data: programTrackData, loading: programTrackLoading } = useQuery(GET_PROGRAM_TRACKS, {
     variables: {
       userId: loggedInUserId,
@@ -235,7 +236,7 @@ const PathDiscoverScreen = ({ navigation, route }) => {
   }, [programTrackData, programTrackLoading]);
 
   const setProgramTrackListFun = () => {
-    if (programTrackData?.userTracks?.nodes?.length <= 0) {
+    if (programTrackData?.userTracks?.totalCount <= 0) {
       navigation.navigate('PathOnboarding');
     } else {
       let completeData: any = [];
@@ -243,31 +244,47 @@ const PathDiscoverScreen = ({ navigation, route }) => {
         ...new Set(programTrackData?.userTracks?.nodes?.map((item) => item?.trackId)),
       ];
       for (let i = 0; i < trackIds?.length; i++) {
-        const idExist = programTrackData?.TrackWithoutFilter?.nodes.find(
+        const idExist = programTrackData?.tracks?.nodes.find(
           (item: any) => trackIds[i] === item?.id
         );
         if (idExist) {
-          let existData = programTrackData?.TrackWithoutFilter?.nodes.find(
+          let trackData;
+          programTrackData?.tracks?.nodes?.map(
+            (item: any) => {
+              if (trackIds[i] === item?.id) {
+                trackData = item;
+              }
+            }
+          );
+          let existData = programTrackData?.tracks?.nodes?.find(
             (item: any) => trackIds[i] === item?.id
           );
+
           completeData.push({
+            track: trackData,
             ...existData,
             userActions: programTrackData?.userActions,
           });
         }
       }
-      setProgramTrackList(completeData);
+      // programTrackData?.userTracks?.nodes?.map((item) => {
+      //   completeData.push({
+      //     CareAction: item,
+      //     ...item?.track,
+      //     userActions: programTrackData?.userActions,
+      //   });
+      // })
+      setProgramTrackList([...completeData]);
       setLoadingTrack(false);
       setProgramTrackEntered(true);
 
       let array: any = [];
       let finalArray: any = [];
-      programTrackData?.tracks?.nodes?.filter((item: any) => array.push(item));
-      programTrackData?.TrackWithoutFilter?.nodes?.filter((item: any) => {
+      programTrackData?.tracks?.nodes?.filter((item: any) => {
         let existTrack = array?.find(
           (value: any) => value?.id === item?.id
         );
-        if(!existTrack){
+        if (!existTrack) {
           if (item?.bounds === undefined || item?.bounds === null) {
             array.push(item);
           }

@@ -22,7 +22,7 @@ import Typography from 'constants/Typography';
 import { AddAttributes, CreateObject } from 'modules/Objects';
 import { CURRENT_USER_DATA_AND_TREES } from 'modules/Auth';
 import { COMPLETE_USER_ACTION } from 'modules/Actions';
-import { GET_PROGRAM_DISCOVERY_TRACKS, GET_PROGRAM_TRACK_ACTIONS, GET_SINGLE_TRACK_NAME } from 'modules/Program';
+import { GET_PROGRAM_TRACKS, GET_PROGRAM_TRACK_ACTIONS, GET_SINGLE_TRACK_NAME } from 'modules/Program';
 import LoadingButton from 'components/LoadinButton';
 import { useSegment } from 'hooks/useSegment';
 import { analytics } from 'services/analytics';
@@ -162,7 +162,7 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
         });
         await completeUserAction({
           variables: { userActionItemId: userActionList[0]?.id },
-          refetchQueries: [GET_PROGRAM_TRACK_ACTIONS, GET_PROGRAM_DISCOVERY_TRACKS],
+          refetchQueries: [GET_PROGRAM_TRACK_ACTIONS, GET_PROGRAM_TRACKS],
         });
         analytics.track('action item - object creation completed', {
           actionTitle: stepData?.action?.localeStrings?.title,

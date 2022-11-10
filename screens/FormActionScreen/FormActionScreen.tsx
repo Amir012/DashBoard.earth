@@ -35,7 +35,7 @@ import { LanguageTranslation } from 'utils/LanguageData';
 import { useRecoilState } from 'recoil';
 import { LanguageData } from 'services/state';
 import Typography from 'constants/Typography';
-import { GET_PROGRAM_DISCOVERY_TRACKS, GET_PROGRAM_TRACK_ACTIONS } from 'modules/Program';
+import { GET_PROGRAM_TRACK_ACTIONS } from 'modules/Program';
 import { analytics } from 'services/analytics';
 import { useSegment } from 'hooks/useSegment';
 import YardAvailableTrees from 'screens/ActionScreen/YardTreeFlow/YardAvailableTress';
@@ -199,7 +199,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
       } else {
         await completeUserAction({
           variables: { userActionItemId },
-          refetchQueries: [GET_PROGRAM_TRACK_ACTIONS,GET_PROGRAM_DISCOVERY_TRACKS],
+          refetchQueries: [GET_PROGRAM_TRACK_ACTIONS],
         })
           .then((res) => {
             setState(true);
@@ -223,7 +223,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
   const handleSubmit = async () => {
     await completeUserAction({
       variables: { userActionItemId },
-      refetchQueries: [GET_PROGRAM_TRACK_ACTIONS,GET_PROGRAM_DISCOVERY_TRACKS],
+      refetchQueries: [GET_PROGRAM_TRACK_ACTIONS],
     })
       .then((res) => {
         setState(true);

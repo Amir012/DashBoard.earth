@@ -182,7 +182,8 @@ export const HandlePressStep = async (
   completors,
   userActionId,
   callFunction,
-  completeMutation
+  completeMutation,
+  trackName
 ) => {
   const SelectedUserActionItem = userActionList.find(
     (item) => item?.actionItem?.id === step.id
@@ -194,8 +195,8 @@ export const HandlePressStep = async (
     (step) => step?.itemType?.slug === 'impact-input-numeric'
   );
   let imageURlIS = data?.action?.actionItems?.nodes[0]?.badgeImage?.url ??
-  data?.action?.shareImage?.url ??
-  'https://images.squarespace-cdn.com/content/v1/625e14c7b6ec2f6407ae876e/8903d766-b280-4749-84a7-80f03b5085c0/DBE+Seafoam+Logo.png?format=1500w';
+    data?.action?.shareImage?.url ??
+    'https://images.squarespace-cdn.com/content/v1/625e14c7b6ec2f6407ae876e/8903d766-b280-4749-84a7-80f03b5085c0/DBE+Seafoam+Logo.png?format=1500w';
   if (step?.itemType?.slug === 'pledge') {
     const Response = await fetch(`https://api2.branch.io/v1/url`, {
       headers: {
@@ -227,6 +228,7 @@ export const HandlePressStep = async (
       userActionId,
       trackId: trackId,
       url: url,
+      trackName
     });
   } else if (step?.itemType?.slug === 'more-info') {
     navigation.navigate('MoreInfoActionDetail', {
@@ -361,7 +363,7 @@ export const NavigationHandler = async (
   );
   if (
     impactData?.action?.impactsByActionImpactActionIdAndImpactId?.nodes.length >
-      0 &&
+    0 &&
     navigateToYou
   ) {
     navigation.replace('NiceJob', {

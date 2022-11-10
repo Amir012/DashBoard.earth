@@ -176,7 +176,7 @@ export const styles = StyleSheet.create({
   },
   morePathImage: {
     width: '100%',
-    height: 170,
+    height: 110,
     borderTopLeftRadius: 13,
     borderTopRightRadius: 13,
   },
@@ -194,8 +194,8 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 26,
   },
   morePathDescription: {
+    ...Typography.BodyregularFontWeight,
     marginHorizontal: 26,
-    ...Typography.Bodyregular,
     color: Colors.primaryGround900,
     marginTop: 10,
     marginBottom: 24,

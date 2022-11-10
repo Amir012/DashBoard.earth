@@ -6,7 +6,6 @@ import { default as ProgressImage } from 'react-native-image-progress';
 import Colors from 'constants/Colors';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import {
-  GET_PROGRAM_DISCOVERY_TRACKS,
   GET_PROGRAM_OBJECT_CARE_ACTIONS,
   GET_PROGRAM_TRACK_ACTIONS,
 } from 'modules/Program';
@@ -19,9 +18,17 @@ import { COMPLETE_USER_ACTION } from 'modules/Actions';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { LanguageData } from 'services/state';
 import { useRecoilValue } from 'recoil';
+import { analytics } from 'services/analytics';
+import { useSegment } from 'hooks/useSegment';
 
-const PledgeScreen = ({ route, navigation }) => {
-  const { stepData, data, userActionId, imageURlIS, url } = route?.params;
+interface Props {
+  route: any;
+  navigation: any
+}
+
+const PledgeScreen: React.FC<Props> = ({ route, navigation }) => {
+  const { Segment } = useSegment();
+  const { stepData, data, userActionId, imageURlIS, url, trackName } = route?.params;
   const [completeUserAction] = useMutation(COMPLETE_USER_ACTION);
   const [checked, setChecked] = React.useState(false);
   const [loading, setLoading] = useState(false);
@@ -32,17 +39,17 @@ const PledgeScreen = ({ route, navigation }) => {
     setLoading(true);
     const SelectedUserActionItem =
       data?.userAction?.userActionItems?.nodes.find(
-        (item) => item?.actionItem?.id === stepData.id
+        (item: any) => item?.actionItem?.id === stepData.id
       );
     await completeUserAction({
       variables: { userActionItemId: SelectedUserActionItem?.id },
       refetchQueries: [
         GET_PROGRAM_TRACK_ACTIONS,
-        GET_PROGRAM_DISCOVERY_TRACKS,
         GET_PROGRAM_OBJECT_CARE_ACTIONS,
       ],
     });
     navigation.navigate('PledgeShareScreen', {
+      trackName,
       stepData,
       data,
       imageURlIS,
@@ -54,11 +61,22 @@ const PledgeScreen = ({ route, navigation }) => {
   const handleBack = () => {
     navigation.goBack();
   };
+  const handleAnalytics = () => {
+    analytics.track('Started pledge share', {
+      trackName: trackName,
+      actionTitle: stepData?.action?.localeStrings?.title,
+    });
+    Segment.trackWithProperties('Started pledge share', {
+      trackName: trackName,
+      actionTitle: stepData?.action?.localeStrings?.title,
+    });
+  }
   const handlePledgeScreen = () => {
     Share.share({
       message: `${title}${url}`,
       url: url,
     });
+    handleAnalytics()
   };
   return (
     <View style={{ backgroundColor: Colors.secondrySkyGround, height: Dimensions.get("screen").height, }}>

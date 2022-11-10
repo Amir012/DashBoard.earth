@@ -32,7 +32,6 @@ import LoadingButton from 'components/LoadinButton';
 import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
 import { FromYouTab, LanguageData, PhotoUploadParams } from 'services/state';
 import {
-  GET_PROGRAM_DISCOVERY_TRACKS,
   GET_PROGRAM_OBJECT_CARE_ACTIONS,
   GET_PROGRAM_TRACK_ACTIONS,
   GET_SINGLE_TRACK_NAME,
@@ -163,7 +162,7 @@ const PhotoUploadScreen = ({ route, navigation }) => {
       }
       await completeUserAction({
         variables: { userActionItemId },
-        refetchQueries: [GET_PROGRAM_TRACK_ACTIONS,GET_PROGRAM_DISCOVERY_TRACKS],
+        refetchQueries: [GET_PROGRAM_TRACK_ACTIONS],
       }).then((response) => {
         handlePress(treeIdIs);
       });
@@ -352,7 +351,6 @@ const PhotoUploadScreen = ({ route, navigation }) => {
       refetchQueries: [
         ACTION_DETAILS,
         GET_PROGRAM_OBJECT_CARE_ACTIONS,
-        GET_PROGRAM_DISCOVERY_TRACKS,
         GET_PROGRAM_TRACK_ACTIONS,
         INCOMPLETE_USER_ACTIONS,
       ],
