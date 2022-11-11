@@ -85,13 +85,16 @@ const PhotoUploadScreen = ({ route, navigation }) => {
   });
 
   useEffect(() => {
-    OpenActionSheet();
     (async () => {
       const Id = await AsyncStorage.getItem('TREE_ID');
+      let location = await Location.getCurrentPositionAsync({});
+      setLatitude(location?.coords?.latitude);
+      setLongitude(location?.coords?.longitude);
       if (Id) {
         setTreeId(Id);
       }
     })();
+    OpenActionSheet();
   }, []);
 
   useEffect(() => {
@@ -202,9 +205,9 @@ const PhotoUploadScreen = ({ route, navigation }) => {
                 'action item - verification photo location started'
               );
               if (!result?.exif?.GPSLatitude || !result?.exif?.GPSLongitude) {
-                let location = await Location.getCurrentPositionAsync({});
-                setLatitude(location?.coords?.latitude);
-                setLongitude(location?.coords?.longitude);
+                // let location = await Location.getCurrentPositionAsync({});
+                // setLatitude(location?.coords?.latitude);
+                // setLongitude(location?.coords?.longitude);
               } else {
                 setLatitude(result?.exif?.GPSLatitude);
                 setLongitude(result?.exif?.GPSLongitude);
@@ -234,10 +237,6 @@ const PhotoUploadScreen = ({ route, navigation }) => {
               navigationGoBack();
             }
           } else {
-            setImageLoading(true);
-            let location = await Location.getCurrentPositionAsync({});
-            setLatitude(location?.coords?.latitude);
-            setLongitude(location?.coords?.longitude);
             let result: any = await ImagePicker.launchCameraAsync({
               mediaTypes: ImagePicker.MediaTypeOptions.All,
               allowsEditing: true,
@@ -245,6 +244,7 @@ const PhotoUploadScreen = ({ route, navigation }) => {
               quality: 1,
               exif: true,
             });
+            setImageLoading(true);
             if (!result?.cancelled) {
               callSegmentForPhoto(
                 'action item - verification photo location started'
@@ -293,10 +293,10 @@ const PhotoUploadScreen = ({ route, navigation }) => {
   const generateRNFile = (uri, name) => {
     return uri
       ? new ReactNativeFile({
-          uri,
-          type: mime.lookup(uri) || 'image',
-          name,
-        })
+        uri,
+        type: mime.lookup(uri) || 'image',
+        name,
+      })
       : null;
   };
 
