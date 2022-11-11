@@ -188,7 +188,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
                             containerStyle={{ marginRight: 23 }}
                             imageStyle={{ marginRight: 23 }}
                             completors={
-                                Data?.userTracks?.nodes?.map(
+                                Data?.partnerTrue?.nodes?.map(
                                     (a: any) => a.user
                                 ) || []
                             }
