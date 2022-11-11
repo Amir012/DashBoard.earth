@@ -106,13 +106,13 @@ const CompostLogScreen: React.FC<Props> = ({ navigation, route }) => {
         });
         await UpdateUserAction({
           variables: {
-            userActionId: userActionId[0]?.id,
+            userActionId: userActionId[0]?.id || userActionId,
             objectId:
               ObjectsData[0]?.nodes?.length === 1 ? ObjectsData[0]?.nodes[0]?.id : object?.id,
           },
         });
         await complete({
-          variables: { userId: loggedInUserId, userActionId: userActionId[0]?.id },
+          variables: { userId: loggedInUserId, userActionId: userActionId[0]?.id || userActionId },
           refetchQueries: [
             GET_PROGRAM_TRACK_ACTIONS,
             ACTION_DETAILS,
@@ -130,7 +130,7 @@ const CompostLogScreen: React.FC<Props> = ({ navigation, route }) => {
           refetchQueries: [GET_PROGRAM_TRACK_ACTIONS],
         });
         await complete({
-          variables: { userId: loggedInUserId, userActionId: userActionId[0]?.id },
+          variables: { userId: loggedInUserId, userActionId: userActionId[0]?.id || userActionId },
           refetchQueries: [
             GET_PROGRAM_TRACK_ACTIONS,
             ACTION_DETAILS,
