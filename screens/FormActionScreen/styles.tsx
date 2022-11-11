@@ -23,7 +23,6 @@ export const Styles = ({ error }) => {
     },
     containerStyles: {
       height: '100%',
-      paddingTop: 30,
       alignSelf: 'center',
     },
     row: {
