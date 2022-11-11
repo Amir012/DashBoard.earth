@@ -8,6 +8,6 @@ const track=(name,data)=> cio.track('Usman',{name,data})
 const identifydata=(email,data)=> cio.identify('1',{email,data})
 const trackWithProperties=(email,data)=> cio.identify('1',{email,data})
 
-const useSegment = () => ({ Segment:{track,identifyWithTraits:identifydata, identify:identifydata ,trackWithProperties:trackWithProperties}});
+const useSegment = () => ({ Segment:{track,identifyWithTraits:identifydata, identify:identifydata ,trackWithProperties:track}});
 
 export { useSegment };
