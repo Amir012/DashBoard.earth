@@ -75,6 +75,12 @@ const ActionScreenUI = ({
     return statusIs;
   };
 
+  const getIsActive = (result,step) =>{
+    return result.complete === false
+                        ? completedSteps.indexOf(step.id) > -1
+                        : result.complete
+  }
+
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.screenWrapper}>
       <View style={styles.titleWrapper}>
@@ -187,11 +193,8 @@ const ActionScreenUI = ({
                     title={step?.localeStrings?.callToAction || 'No description'}
                     timeRequired={step?.timeRequired}
                     onPressItem={() => handlePressStep(step)}
-                    isActive={
-                      result.complete === false
-                        ? completedSteps.indexOf(step.id) > -1
-                        : result.complete
-                    }
+                    stepData={step?.itemType?.slug}
+                    isActive={getIsActive(result,step)}
                   />
                 ) : null}
               </>
