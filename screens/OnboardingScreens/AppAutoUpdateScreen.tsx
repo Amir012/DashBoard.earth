@@ -14,6 +14,8 @@ interface Props {
 
 const AppAutoUpdateScreen: React.FC<Props> = () => {
   useEffect(() => {
+    alert("async");
+
     (async () => {
       alert("hello");
       await Updates.fetchUpdateAsync();
