@@ -18,11 +18,8 @@ const AppAutoUpdateScreen: React.FC<Props> = () => {
     useCallback(() => {
       return () => {
         (async () => {
-          alert("hello");
           await Updates.fetchUpdateAsync();
-          alert("coming");
           await Updates.reloadAsync();
-          alert("ending");
         })();
       };
     }, [])
