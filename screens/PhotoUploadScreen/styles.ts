@@ -203,13 +203,25 @@ export const styles = StyleSheet.create({
   },
   photoLocationImageView: {
     width: '100%',
-    height: '100%',
+    height: '90%',
     justifyContent: 'center',
     borderRadius: 10,
   },
   photoLocationImage: {
     width: '100%',
+    height: '90%',
+    resizeMode: 'cover',
+  },
+  photoLocationImageViewForLoading: {
+    width: '100%',
+    height: '90%',
+    justifyContent: 'center',
+    borderRadius: 10,
+  },
+  photoLocationImageForLoading: {
+    width: '100%',
     height: '100%',
+    position:'absolute',
     resizeMode: 'cover',
   },
   photoLocationButton: {

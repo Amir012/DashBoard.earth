@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { View, ScrollView, Image, TouchableOpacity } from 'react-native';
+import { View, ScrollView, Image, TouchableOpacity, Text } from 'react-native';
 import {
   ACTION_DETAILS,
   INCOMPLETE_USER_ACTIONS,
@@ -48,6 +48,7 @@ const PhotoUploadScreen = ({ route, navigation }) => {
   const [file, setFile] = useState();
   const [imageData, setImageData] = useState();
   const [image, setImage] = useState();
+  const [imageForLoading, setImageForLoading] = useState();
   const [loading, setLoading] = useState(false);
   const [specificLoading, setSpecificLoading] = useState(false);
   const [imageLoading, setImageLoading] = useState(false);
@@ -86,6 +87,12 @@ const PhotoUploadScreen = ({ route, navigation }) => {
 
   useEffect(() => {
     (async () => {
+      let { status } = await Location.requestForegroundPermissionsAsync();
+    })();
+  }, []);
+
+  useEffect(() => {
+    (async () => {
       const Id = await AsyncStorage.getItem('TREE_ID');
       let location = await Location.getCurrentPositionAsync({});
       setLatitude(location?.coords?.latitude);
@@ -95,12 +102,6 @@ const PhotoUploadScreen = ({ route, navigation }) => {
       }
     })();
     OpenActionSheet();
-  }, []);
-
-  useEffect(() => {
-    (async () => {
-      let { status } = await Location.requestForegroundPermissionsAsync();
-    })();
   }, []);
 
   useEffect(() => {
@@ -201,6 +202,7 @@ const PhotoUploadScreen = ({ route, navigation }) => {
               exif: true,
             });
             if (!result?.cancelled) {
+              setImageForLoading(result?.uri);
               callSegmentForPhoto(
                 'action item - verification photo location started'
               );
@@ -229,6 +231,7 @@ const PhotoUploadScreen = ({ route, navigation }) => {
               exif: true,
             });
             if (!result?.cancelled) {
+              setImageForLoading(result?.uri);
               callSegmentForPhoto(
                 'action item - verification photo location started'
               );
@@ -246,6 +249,7 @@ const PhotoUploadScreen = ({ route, navigation }) => {
             });
             setImageLoading(true);
             if (!result?.cancelled) {
+              setImageForLoading(result?.uri);
               callSegmentForPhoto(
                 'action item - verification photo location started'
               );
@@ -389,14 +393,10 @@ const PhotoUploadScreen = ({ route, navigation }) => {
       });
   };
   return (
-    <ScrollView
-      style={styles.photoUploadContainer}
-      showsVerticalScrollIndicator={false}
+    <View
+      style={styles.photoLocationContainer}
     >
-      <TouchableOpacity
-        style={styles.backButton}
-        onPress={() => navigation.goBack()}
-      >
+      <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
         <BackBold width={18} color={Colors.touchResponsiveItems} />
       </TouchableOpacity>
       {!imageLoading ? (
@@ -432,13 +432,27 @@ const PhotoUploadScreen = ({ route, navigation }) => {
           ) : null}
         </>
       ) : (
-        <ActivityIndicator
-          style={styles.photoUploadIndicator}
-          color={Colors.lowContrastGround800}
-          size='small'
-        />
-      )}
-    </ScrollView>
+        <View style={styles.photoLocationImageViewForLoading}>
+          <Image resizeMode='contain' style={styles.photoLocationImageForLoading} source={{ uri: imageForLoading }} />
+          <View
+            style={{
+            width: '100%',
+            height: 151,
+            backgroundColor: Colors.warmNeutralGround,
+            position:'absolute'
+          }}>{imageForLoading &&
+            <Text style={styles.photoLocationTitle}>
+              {'Please wait...\nWhile location is fetching'}
+            </Text>}
+            <ActivityIndicator
+              style={[{width: '100%',marginTop:100,position:'absolute'}]}
+              color={Colors.black}
+              size="small"
+            />
+          </View>
+        </View>
+        )}
+    </View>
   );
 };
 
