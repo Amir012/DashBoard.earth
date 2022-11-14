@@ -6,7 +6,7 @@ import { ACCESS_TOKEN } from "services/storage";
 import * as Clipboard from "expo-clipboard";
 import { useSetRecoilState } from "recoil";
 import BottomTabNavigator from "./tabs";
-import * as Updates from 'expo-updates';
+import * as Updates from "expo-updates";
 import {
   BranchParamsList,
   LanguageData,
@@ -50,7 +50,9 @@ export const MainNavigation = ({ navigation }) => {
 
   const setBranchParams = useSetRecoilState(BranchParamsList);
   const setLanguageData = useSetRecoilState(LanguageData);
-  const setUserSavedLocationWithBound = useSetRecoilState(UserSavedLocationWithBound);
+  const setUserSavedLocationWithBound = useSetRecoilState(
+    UserSavedLocationWithBound
+  );
   const [createMembership] = useMutation(CREATE_MEMBERSHIP_MUTATION);
 
   const { data, error, loading } = useQuery(VERSION_CHECK, {
@@ -69,16 +71,16 @@ export const MainNavigation = ({ navigation }) => {
 
   const [getUserLocation, { data: locationData, loading: locationLoading }] =
     useLazyQuery(GET_USER_LOCATION, {
-      fetchPolicy: 'no-cache',
+      fetchPolicy: "no-cache",
     });
 
-    useEffect(() => {
-      AppState.addEventListener("change", nextAppState => {
-        if(appState?.current === 'active'){
-          checkAppUpdates();
-        }
-      });
-    }, []);
+  useEffect(() => {
+    AppState.addEventListener("change", (nextAppState) => {
+      if (appState?.current === "active") {
+        checkAppUpdates();
+      }
+    });
+  }, []);
 
   useEffect(() => {
     (async () => {
@@ -143,19 +145,19 @@ export const MainNavigation = ({ navigation }) => {
   const checkAppUpdates = async () => {
     if (!__DEV__) {
       try {
-        const update = await Updates.checkForUpdateAsync()
+        const update = await Updates.checkForUpdateAsync();
         if (update?.isAvailable) {
-          navigation.replace("AppAutoUpdateScreen");
+          navigation.navigate("AppAutoUpdateScreen");
         }
       } catch (e) {
         // alert('testing'+JSON.stringify(e));
       }
     }
-  }
+  };
 
   useEffect(() => {
-    checkAppUpdates()
-  }, [])
+    checkAppUpdates();
+  }, []);
 
   useEffect(() => {
     (async () => {
