@@ -79,6 +79,9 @@ export const MainNavigation = ({ navigation }) => {
       if (appState?.current === "active") {
         checkAppUpdates();
       }
+      if (appState?.current === "inactive") {
+        checkAppUpdates();
+      }
     });
   }, []);
 
