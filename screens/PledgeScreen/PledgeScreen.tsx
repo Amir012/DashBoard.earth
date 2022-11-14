@@ -72,6 +72,7 @@ const PledgeScreen: React.FC<Props> = ({ route, navigation }) => {
     });
   }
   const handlePledgeScreen = async () => {
+    handleAnalytics()
     await Share.share(
       {
         title: `${title}`,
@@ -82,7 +83,6 @@ const PledgeScreen: React.FC<Props> = ({ route, navigation }) => {
         excludedActivityTypes: [],
       }
     );
-    handleAnalytics()
   };
   return (
     <View style={{ backgroundColor: Colors.secondrySkyGround, height: Dimensions.get("screen").height, }}>
