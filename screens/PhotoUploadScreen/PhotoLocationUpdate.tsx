@@ -383,9 +383,9 @@ const PhotoLocationUpdate = ({ route, navigation }) => {
       analytics.track(actionName, {
         title: title,
       });
-      Segment.trackWithProperties(actionName, {
+      Segment?.cio?.track(loggedInUserId,{ name: actionName, data:{
         title: title,
-      });
+      }});
     }
   };
 
@@ -398,14 +398,14 @@ const PhotoLocationUpdate = ({ route, navigation }) => {
       validationStatus: 1,
       userActionId: userActionId,
     });
-    Segment.trackWithProperties(actionName, {
+    Segment?.cio?.track(loggedInUserId, {name:actionName, data:{
       validationDetail: locationFrom,
       actionTitle: stepData?.localeStrings?.title,
       actionItemDescription: stepData?.itemType?.name,
       actionItemType: stepData?.itemType?.name,
       validationStatus: 1,
       userActionId: userActionId,
-    });
+    }});
   };
 
   const handlePress = async (treeIdIs) => {

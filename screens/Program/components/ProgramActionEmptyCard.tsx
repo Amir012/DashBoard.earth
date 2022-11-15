@@ -2,8 +2,8 @@ import React from 'react';
 import { View, TouchableOpacity, Image, Text } from 'react-native';
 import Colors from 'constants/Colors';
 import Typography from 'constants/Typography';
-import { useRecoilState } from 'recoil';
-import { LanguageData } from 'services/state';
+import { useRecoilState, useRecoilValue } from 'recoil';
+import { LanguageData, LoggedInUserId } from 'services/state';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { analytics } from 'services/analytics';
 import RegularText from 'components/RegularText';
@@ -12,15 +12,16 @@ import { useSegment } from 'hooks/useSegment';
 interface Props {}
 const ProgramEmptyActionCard: React.FC<Props> = ({ item, navigation }) => {
   const language = useRecoilState(LanguageData);
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
   const {Segment} = useSegment();
 
   const handleTakeAction = () => {
     analytics.track('program page - open', {
       $track_name: item?.localeStrings?.name,
     });
-    Segment.trackWithProperties('program page - open', {
+    Segment?.cio?.track(loggedInUserId,{name:'program page - open', data:{
       $track_name: item?.localeStrings?.name,
-    });
+    }});
     navigation.navigate('ProgramsDetail', { trackId: item?.id, trackItem: item });
   };
   return (

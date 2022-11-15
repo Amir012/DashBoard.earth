@@ -3,13 +3,13 @@ import moment from 'moment';
 import * as Localization from 'expo-localization';
 import * as Linking from 'expo-linking';
 
-export const _askForCalendarPermissions = async (multiStepData, calendarData, steps, data, completeUserAction) => {
+export const _askForCalendarPermissions = async (multiStepData, calendarData, steps, data,analytics,Segment, loggedInUserId, completeUserAction) => {
     let check = false;
     const { status } = await Calendar.requestCalendarPermissionsAsync();
     if (status === 'granted') {
       await Calendar.getCalendarsAsync(Calendar.EntityTypes.EVENT);
       check = true;
-      synchronizeCalendar(multiStepData, calendarData, steps, data, completeUserAction);
+      synchronizeCalendar(multiStepData, calendarData, steps, data, completeUserAction,analytics,Segment, loggedInUserId);
     }
     if (status === 'denied') {
       Alert.alert(
@@ -21,16 +21,16 @@ export const _askForCalendarPermissions = async (multiStepData, calendarData, st
     return check;
   };
 
- export const synchronizeCalendar = async (multiStepData, calendarData, steps, data, completeUserAction) => {
+ export const synchronizeCalendar = async (multiStepData, calendarData, steps, data, completeUserAction,analytics,Segment, loggedInUserId) => {
     const calendarId = await createNewCalendar();
     try {
       await addEventsToCalendar(calendarId, multiStepData, calendarData, steps, data, completeUserAction);
       analytics.track('action item - add to calendar', {
         title: data?.action?.localeStrings?.title,
       });
-      Segment.trackWithProperties('action item - add to calendar', {
+      Segment?.cio?.track(loggedInUserId,{name:'action item - add to calendar', data:{
         title: data?.action?.localeStrings?.title,
-      });
+      }});
     } catch (e) {}
   };
 

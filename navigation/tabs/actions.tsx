@@ -25,6 +25,7 @@ import YardCongratsScreen from 'screens/ActionScreen/YardTreeFlow/YardCongratsSc
 import PathDiscoverScreen from 'screens/Paths/PathDiscoverScreen';
 import ProgramDetailsScreen from 'screens/Program/components/ProgramDetailsScreen';
 import PathPreviewScreen from 'screens/Paths/PathPreviewScreen';
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 const ActionsStack = createStackNavigator<ActionsTabParamList>();
 
@@ -35,7 +36,10 @@ function ActionsNavigator({ navigation, route, ...others }) {
   useEffect(() => {
     if (isFocused) {
       analytics.track('navigation - discover');
-      Segment.track('navigation - discover');
+      (async () => {
+        const userId: any = await AsyncStorage.getItem("USER_ID");
+        Segment?.cio?.track(userId,{name:'navigation - discover'});
+      })();
     }
   }, [isFocused]);
 

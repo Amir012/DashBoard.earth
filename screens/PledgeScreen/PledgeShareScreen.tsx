@@ -10,7 +10,7 @@ import {
 import { styles } from "./styles";
 import Button from "components/Button";
 import { useRecoilValue } from "recoil";
-import { LanguageData } from "services/state";
+import { LanguageData, LoggedInUserId } from "services/state";
 import { LanguageTranslation } from "utils/LanguageData";
 import { analytics } from 'services/analytics';
 import { useSegment } from 'hooks/useSegment';
@@ -24,6 +24,7 @@ const PledgeShareScreen: React.FC<Props> = ({ route, navigation }) => {
   const { Segment } = useSegment();
   const { stepData, url, data, imageURlIS, trackName } = route?.params;
   const language = useRecoilValue(LanguageData);
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
   const title = LanguageTranslation("PLEDGE_SOCIAL_SHARE_TEXT", language);
 
   const handlePledgeComplete = () => {
@@ -35,10 +36,10 @@ const PledgeShareScreen: React.FC<Props> = ({ route, navigation }) => {
       trackName: trackName,
       actionTitle: stepData?.action?.localeStrings?.title,
     });
-    Segment.trackWithProperties('Started pledge share', {
+    Segment?.cio?.track(loggedInUserId,{name: 'Started pledge share', data:{
       trackName: trackName,
       actionTitle: stepData?.action?.localeStrings?.title,
-    });
+    }});
   }
   const handlePledgeScreen = async () => {
     handleAnalytics()

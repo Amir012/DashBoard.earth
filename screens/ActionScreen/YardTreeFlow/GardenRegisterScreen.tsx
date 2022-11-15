@@ -17,7 +17,7 @@ import Modal from 'react-native-modal';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
 import { default as ProgressImage } from 'react-native-image-progress';
-import { LanguageData, ObjectTypeData, PhotoUploadParams } from 'services/state';
+import { LanguageData, LoggedInUserId, ObjectTypeData, PhotoUploadParams } from 'services/state';
 import Typography from 'constants/Typography';
 import { AddAttributes, CreateObject } from 'modules/Objects';
 import { CURRENT_USER_DATA_AND_TREES } from 'modules/Auth';
@@ -36,6 +36,7 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilState(LanguageData);
   const photoUploadParam = useSetRecoilState(PhotoUploadParams);
   const objectTypeData = useRecoilValue(ObjectTypeData);
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
   const paramValues = useRecoilValue(PhotoUploadParams);
   const { stepData, id, actionId, trackId, userActionList } = paramValues;
   const [treeName, setTreeName] = useState('');
@@ -172,19 +173,19 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
           objectAttributeOrder_2_Value: selectedSpecies[1]?.name,
           objectAttributeOrder_3_Value: selectedSpecies[2]?.name || '',
         });
-        Segment.trackWithProperties('action item - object creation completed', {
+        Segment?.cio?.track(loggedInUserId,{name:'action item - object creation completed', data:{
           actionTitle: stepData?.action?.localeStrings?.title,
           actionItemDescription: stepData?.localeStrings?.description,
           actionObjectTypeAssocation: objectType?.name,
           objectAttributeOrder_1_Value: selectedSpecies[0]?.name,
           objectAttributeOrder_2_Value: selectedSpecies[1]?.name,
           objectAttributeOrder_3_Value: selectedSpecies[2]?.name || '',
-        });
+        }});
         if(selectMatureTree !== ''){
-          Segment.trackWithProperties('action completion - tree registered', {
+          Segment?.cio?.track(loggedInUserId,{name:'action completion - tree registered', data:{
             action_program_name: singleTrackdata?.track?.name,
             tree_maturity: selectMatureTree?.name,
-          });
+          }});
           analytics.track('action completion - tree registered', {
             action_program_name: singleTrackdata?.track?.name,
             tree_maturity: selectMatureTree?.name,
@@ -214,10 +215,10 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
         actionTitle: stepData?.action?.localeStrings?.title,
         actionItemDescription: stepData?.localeStrings?.description,
       });
-      Segment.trackWithProperties('action item - object creation started', {
+      Segment?.cio?.track(loggedInUserId,{name:'action item - object creation started', data:{
         actionTitle: stepData?.action?.localeStrings?.title,
         actionItemDescription: stepData?.localeStrings?.description,
-      });
+      }});
     }
   }, [stepData]);
   return (

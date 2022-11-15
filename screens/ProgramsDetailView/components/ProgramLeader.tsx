@@ -6,6 +6,8 @@ import { mdStyles, styles } from './styles';
 import Markdown from 'react-native-markdown-display';
 import { analytics } from 'services/analytics';
 import { useSegment } from 'hooks/useSegment';
+import { useRecoilValue } from 'recoil';
+import { LoggedInUserId } from 'services/state';
 
 interface Props {
   action?: any;
@@ -19,6 +21,7 @@ const ProgramLeader: React.FC<Props> = ({ isOwner, action, onPress, trackName, g
   const array = action?.actor?.displayName.split(' ');
   const firstLetter = array[0]?.charAt(0)?.toUpperCase();
   const secondLetter = array[1]?.charAt(0)?.toUpperCase();
+  const getUserID = useRecoilValue(LoggedInUserId);
   const { Segment } = useSegment();
 
   const callAnalytics = (myCode: any) => {
@@ -28,12 +31,12 @@ const ProgramLeader: React.FC<Props> = ({ isOwner, action, onPress, trackName, g
       md_code: myCode,
       local_leader_display_name: action?.actor?.displayName
     });
-    Segment.trackWithProperties('local leader contact information clicked', {
+    Segment?.cio?.track(getUserID,{name:'local leader contact information clicked', data:{
       trackName,
       groupName,
       md_code: myCode,
       local_leader_display_name: action?.actor?.displayName
-    });
+    }});
   }
 
   const onLinkPress = (url) => {

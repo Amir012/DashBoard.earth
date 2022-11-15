@@ -3,7 +3,7 @@ import { View, TouchableOpacity, Image, Text } from 'react-native';
 import Colors from 'constants/Colors';
 import Typography from 'constants/Typography';
 import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
-import { LanguageData, LoggedInUserId, OwnerID, TrackId } from 'services/state';
+import { LanguageData, LoggedInUserEmail, LoggedInUserId, OwnerID, TrackId } from 'services/state';
 import { LanguageTranslation } from 'utils/LanguageData';
 import CustomActivityIndicator from './ActivityIndicator';
 import { analytics } from 'services/analytics';
@@ -20,6 +20,7 @@ const ProgramActionCard: React.FC<Props> = ({
   const language = useRecoilState(LanguageData);
   const { Segment } = useSegment();
   const loggedInUserId = useRecoilValue(LoggedInUserId);
+  const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
   const setOwnerId = useSetRecoilState(OwnerID);
   const setTrackId = useSetRecoilState(TrackId);
 
@@ -30,12 +31,12 @@ const ProgramActionCard: React.FC<Props> = ({
       analytics.track('program detail page - open', {
         $track_name: item?.localeStrings?.name,
       });
-      Segment.trackWithProperties('program detail page - open', {
+      Segment?.cio?.track(loggedInUserId,{name:'program detail page - open', data:{
         $track_name: item?.localeStrings?.name,
-      });
-      Segment.identify(loggedInUserId);
-      Segment.identifyWithTraits(loggedInUserId, {
+      }});
+      Segment?.cio?.identify(loggedInUserId, {
         $track_name: item?.localeStrings?.name,
+        email: loggedInUserEmail
       });
       setOwnerId(item?.ownerId);
       setTrackId(item?.id);

@@ -53,14 +53,14 @@ export const getTrackList = (OrgListValue) => {
   return data;
 };
 
-export const CallDeepLinkAnalytic = (memberData) => {
+export const CallDeepLinkAnalytic = (memberData, loggedInUserId) => {
   const selectedData = memberData?.user?.membershipsByActorId?.nodes.map(
     (item) => item?.entity?.displayName
   );
   const {Segment} = useSegment();
   if (selectedData) {
     analytics.track('org membership added:', selectedData);
-    Segment.trackWithProperties('org membership added:', selectedData);
+    Segment?.cio?.track(loggedInUserId,{name:'org membership added:', selectedData});
     analytics.people_union({
       $org_memberships: selectedData,
     });

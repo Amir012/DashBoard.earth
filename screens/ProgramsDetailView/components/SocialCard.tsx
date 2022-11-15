@@ -6,8 +6,8 @@ import Swiper from 'react-native-swiper';
 import Colors from 'constants/Colors';
 import { DisplayNameProfile } from 'utils/DisplayNameProfile';
 import { LanguageTranslation } from 'utils/LanguageData';
-import { useRecoilState } from 'recoil';
-import { LanguageData } from 'services/state';
+import { useRecoilState, useRecoilValue } from 'recoil';
+import { LanguageData, LoggedInUserId } from 'services/state';
 import { default as ProgressImage } from 'react-native-image-progress';
 import { ActivityIndicator } from 'react-native-paper';
 import { useSegment } from 'hooks/useSegment';
@@ -24,6 +24,7 @@ const SocialCard: React.FC<Props> = ({ data, navigation, trackName }) => {
   const [socialData, setSocialData] = useState([]);
   const daysAgo = LanguageTranslation('DAYS_AGO', language[0]);
   const AdayAgo = LanguageTranslation('A_DAY_AGO', language[0]);
+  const getUserID = useRecoilValue(LoggedInUserId);
   const { Segment } = useSegment();
   const DaysDifference = (item: any) => {
     const secondDate: any = new Date();
@@ -62,9 +63,9 @@ const SocialCard: React.FC<Props> = ({ data, navigation, trackName }) => {
     analytics.track('Social action feed tap', {
       TrackName: item?.track?.name,
     });
-    Segment.trackWithProperties('Social action feed tap', {
+    Segment?.cio?.track(getUserID,{name:'Social action feed tap', data:{
       TrackName: item?.track?.name,
-    });
+    }});
     navigation.navigate('ActionScreen', {
       trackTitle: item?.track?.name,
       id: item?.action?.id,
@@ -78,9 +79,9 @@ const SocialCard: React.FC<Props> = ({ data, navigation, trackName }) => {
     analytics.track('Social action feed swipe', {
       TrackName: trackName,
     });
-    Segment.trackWithProperties('Social action feed swipe', {
+    Segment?.cio?.track(getUserID,{name:'Social action feed swipe', data:{
       TrackName: trackName,
-    });
+    }});
   };
   return (
     <>

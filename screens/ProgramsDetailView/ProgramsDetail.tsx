@@ -331,7 +331,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
 
   React.useEffect(() => {
     if (deepLink) {
-      CallDeepLinkAnalytic(memberData);
+      CallDeepLinkAnalytic(memberData, loggedInUserId);
     }
   }, [memberData, memberLoading]);
 

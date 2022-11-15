@@ -12,7 +12,7 @@ import { styles } from './styles';
 import Union from 'assets/svg/Union.svg';
 import Button from 'components/Button';
 import { LanguageTranslation } from 'utils/LanguageData';
-import { LanguageData, LoggedInUserId } from 'services/state';
+import { LanguageData, LoggedInUserEmail, LoggedInUserId } from 'services/state';
 import { useRecoilValue } from 'recoil';
 import { ActivityIndicator } from 'react-native-paper';
 import { default as ProgressImage } from 'react-native-image-progress';
@@ -34,31 +34,35 @@ const MorePathTab: React.FC<Props> = ({ programList, loading, navigation, Groups
   const language = useRecoilValue(LanguageData);
   const subTitle = LanguageTranslation('ALL_PATHS_SUBTITLE', language);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
+  const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
   const { Segment } = useSegment();
   const morePathTitle = LanguageTranslation('MORE_PATHS_ALL_PATHS', language);
   const morePathCheckBack = LanguageTranslation('MORE_PATHS_CHECK_BACK', language);
   let totalCount = 10;
   useEffect(() => {
     analytics.track('Visited More Paths');
-    Segment.track('Visited More Paths');
+    Segment?.cio?.track(loggedInUserId,{name:'Visited More Paths'});
   }, [])
 
   const handleNavigation = (item: any) => {
     analytics.track('navigation - programs preview', {
       $track_name: item?.localeStrings?.name,
     });
-    Segment.trackWithProperties('navigation - programs preview', {
-      $track_name: item?.localeStrings?.name,
-    });
+    Segment?.cio?.track(loggedInUserId,
+      {name:'navigation - programs preview', 
+      data:{
+        $track_name: item?.localeStrings?.name,
+      }});
     analytics.track('Visited Path Preview', {
       $track_name: item?.localeStrings?.name,
     });
-    Segment.trackWithProperties('Visited Path Preview', {
+    Segment?.cio?.track(loggedInUserId,
+      {name:'Visited Path Preview', data:{
+        $track_name: item?.localeStrings?.name,
+      }});
+    Segment?.cio?.identify(loggedInUserId, {
       $track_name: item?.localeStrings?.name,
-    });
-    Segment.identify(loggedInUserId);
-    Segment.identifyWithTraits(loggedInUserId, {
-      $track_name: item?.localeStrings?.name,
+      email: loggedInUserEmail
     });
     navigation.navigate('PathPreviewScreenTab', { param: item, GroupsData });
   };

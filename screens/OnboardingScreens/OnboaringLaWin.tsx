@@ -15,7 +15,7 @@ import Screen from 'components/Screen';
 import BackBold from 'assets/svg/BackBold.svg';
 import TitleText from 'components/TitleText';
 import { useRecoilValue } from 'recoil';
-import { LanguageData } from 'services/state';
+import { LanguageData, LoggedInUserId } from 'services/state';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { analytics } from 'services/analytics';
 import { useSegment } from 'hooks/useSegment';
@@ -28,6 +28,7 @@ interface Props {
 
 const OnboardingWin: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
   const { Segment } = useSegment();
   const [size, setSize] = useState(new Animated.Value(140));
   const [width, setwidth] = useState(new Animated.Value(180));
@@ -46,7 +47,7 @@ const OnboardingWin: React.FC<Props> = ({ navigation, route }) => {
 
   const handlePress = () => {
     analytics.track('onboarding - screen 5 complete');
-    Segment.track('onboarding - screen 5 complete');
+    Segment?.cio?.track(loggedInUserId,{name:'onboarding - screen 5 complete'});
     navigation.navigate('OnboardingLetsGo');
   };
 

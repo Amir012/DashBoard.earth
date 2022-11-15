@@ -12,7 +12,7 @@ import { mdStyles, styles } from './styles';
 import Markdown from 'react-native-markdown-renderer';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { useRecoilValue } from 'recoil';
-import { LanguageData } from 'services/state';
+import { LanguageData, LoggedInUserId } from 'services/state';
 import { AntDesign } from '@expo/vector-icons';
 import Arrow_Vector from 'assets/svg/arrow_vector.svg';
 import CustomYouButton from './CustomYouButton';
@@ -36,6 +36,7 @@ const YouImpactDetailScreen: React.FC<Props> = ({
 }) => {
   const language = useRecoilValue(LanguageData);
   const { Segment } = useSegment();
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
   const [impactDataList, setImpactDataList] = useState([]);
   const [flatlistIndex, setFlatlistIndex] = useState(0);
   const ref = React.useRef<FlatList>(null);
@@ -45,7 +46,7 @@ const YouImpactDetailScreen: React.FC<Props> = ({
 
   const moveTonextIndex = () => {
     analytics.track('You impact card swipe');
-    Segment.track('You impact card swipe');
+    Segment?.cio?.track(loggedInUserId,{name:'You impact card swipe'});
     if (flatlistIndex < impactDataList?.length - 1) {
       ref.current?.scrollToIndex({
         index: flatlistIndex + 1,
@@ -66,7 +67,7 @@ const YouImpactDetailScreen: React.FC<Props> = ({
   );
   const handleSwipeAnalytics = () => {
     analytics.track('You impact card swipe');
-    Segment.track('You impact card swipe');
+    Segment?.cio?.track(loggedInUserId,{name:'You impact card swipe'});
   };
   return (
     <View>
@@ -168,7 +169,7 @@ const YouImpactDetailScreen: React.FC<Props> = ({
                     )}
                     <View style={styles.impactHorizontalBorderTwo} />
                     <TouchableOpacity
-                      onPress={() => {setImpactDataList(setMoreInfofunc(index, item,impactData, analytics, Segment))}}
+                      onPress={() => {setImpactDataList(setMoreInfofunc(index, item,impactData, analytics, Segment, loggedInUserId))}}
                       style={{ flexDirection: 'row', justifyContent: 'center' }}
                     >
                       <Text style={styles.moreInfo}>

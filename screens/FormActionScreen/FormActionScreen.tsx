@@ -247,10 +247,10 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
       actionTitle: title,
       actionItemDescription: stepData?.localeStrings?.description,
     });
-    Segment.trackWithProperties(stringName, {
+    Segment?.cio?.track(loggedInUserId,{name:stringName, data:{
       actionTitle: title,
       actionItemDescription: stepData?.localeStrings?.description,
-    });
+    }});
   };
 
   const submitButton = () => {

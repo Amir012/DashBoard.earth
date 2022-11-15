@@ -25,6 +25,7 @@ import {
   UserSavedBounds,
   BranchParamsList,
   hasBranchDeepLink,
+  LoggedInUserEmail,
 } from 'services/state';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { analytics } from 'services/analytics';
@@ -62,17 +63,18 @@ const ProgramScreen: React.FC<Props> = ({ navigation, route }) => {
   const [programsList, setProgramsList] = useState([]);
   const [loadingTrack, setLoadingTrack] = useState(true);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
+  const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
 
   const handleNavigation = (item) => {
     analytics.track('navigation - programs preview', {
-      $track_name: item?.localeStrings?.name,
+      track_name: item?.localeStrings?.name,
     });
-    Segment.trackWithProperties('navigation - programs preview', {
-      $track_name: item?.localeStrings?.name,
-    });
-    Segment.identify(loggedInUserId);
-    Segment.identifyWithTraits(loggedInUserId, {
-      $track_name: item?.localeStrings?.name,
+    Segment?.cio?.track(loggedInUserId,{name:'navigation - programs preview', data:{
+      track_name: item?.localeStrings?.name,
+    }});
+    Segment?.cio?.identify(loggedInUserId, {
+      track_name: item?.localeStrings?.name,
+      email: loggedInUserEmail
     });
     navigation.navigate('ProgramDetailScreen', { param: item, GroupsData });
   };
@@ -312,25 +314,23 @@ const ProgramScreen: React.FC<Props> = ({ navigation, route }) => {
                   actionName: singleActiondata?.action?.title,
                 }
               );
-              Segment.trackWithProperties(
-                'deep linking - taken through onboarding to unavailable path message',
-                {
+              Segment?.cio?.track(loggedInUserId,{name:'deep linking - taken through onboarding to unavailable path message',
+                data:{
                   trackName: singleTrackdata?.track?.name,
                   actionName: singleActiondata?.action?.title,
                 }
-              );
+              });
             } else {
               analytics.track('deep linking - unavailable path message', {
                 trackName: singleTrackdata?.track?.name,
                 actionName: singleActiondata?.action?.title,
               });
-              Segment.trackWithProperties(
-                'deep linking - unavailable path message',
-                {
+              Segment?.cio?.track(loggedInUserId,{name:'deep linking - unavailable path message',
+                data:{
                   trackName: singleTrackdata?.track?.name,
                   actionName: singleActiondata?.action?.title,
                 }
-              );
+              });
             }
             SetBranchDeepLink(true);
             setSelectionModal(true);

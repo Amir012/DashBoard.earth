@@ -11,7 +11,7 @@ import CactusRight from 'assets/svg/CactusRight.svg';
 import CactusLeft from 'assets/svg/CactusLeft.svg';
 import Screen from 'components/Screen';
 import { useRecoilValue } from 'recoil';
-import { LanguageData } from 'services/state';
+import { LanguageData, LoggedInUserId } from 'services/state';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { useFocusEffect } from '@react-navigation/native';
 import { analytics } from 'services/analytics';
@@ -28,6 +28,7 @@ const OnboardingGoal: React.FC<Props> = ({ navigation }) => {
   const { Segment } = useSegment();
   const [size, setSize] = useState(new Animated.Value(140));
   const [width, setwidth] = useState(new Animated.Value(180));
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
   useFocusEffect(
     React.useCallback(() => {
       const onBackPress = () => {
@@ -42,7 +43,7 @@ const OnboardingGoal: React.FC<Props> = ({ navigation }) => {
 
   const handlePress = () => {
     analytics.track('onboarding - screen 4 complete');
-    Segment.track('onboarding - screen 4 complete');
+    Segment?.cio?.track(loggedInUserId,{name:'onboarding - screen 4 complete'});
     navigation.navigate('OnboardingWin');
   };
 

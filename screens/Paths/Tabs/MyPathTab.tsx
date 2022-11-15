@@ -16,7 +16,7 @@ import Button from 'components/Button';
 import { analytics } from 'services/analytics';
 import { useSegment } from 'hooks/useSegment';
 import { default as ProgressImage } from 'react-native-image-progress';
-import { LanguageData, LoggedInUserId, ObjectArrayList, ObjectTypeData, OwnerID, TrackId } from 'services/state';
+import { LanguageData, LoggedInUserEmail, LoggedInUserId, ObjectArrayList, ObjectTypeData, OwnerID, TrackId } from 'services/state';
 import { useRecoilValue, useSetRecoilState } from 'recoil';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { MatureTreeRecuringCA } from 'screens/ProgramsDetailView/components/subComponents/RecurringCareAction';
@@ -35,6 +35,7 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
   const { Segment } = useSegment();
   const language = useRecoilValue(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
+  const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
   const setOwnerId = useSetRecoilState(OwnerID);
   const getObjectTypeData = useRecoilValue(ObjectTypeData);
   const setTrackId = useSetRecoilState(TrackId);
@@ -96,12 +97,12 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
       analytics.track('program detail page - open', {
         $track_name: item?.localeStrings?.name,
       });
-      Segment.trackWithProperties('program detail page - open', {
+      Segment?.cio?.track(loggedInUserId,{name:'program detail page - open', data:{
         $track_name: item?.localeStrings?.name,
-      });
-      Segment.identify(loggedInUserId);
-      Segment.identifyWithTraits(loggedInUserId, {
+      }});
+      Segment?.cio?.identify(loggedInUserId,{
         $track_name: item?.localeStrings?.name,
+        email: loggedInUserEmail
       });
       setOwnerId(item?.ownerId);
       setTrackId(item?.id);
