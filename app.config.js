@@ -132,9 +132,10 @@ export default () => (
           }
         }
       },
-      runtimeVersion: {
-        policy: "sdkVersion"
-      }
+      runtimeVersion: "exposdk:45.0.0",
+      // runtimeVersion: {
+      //   policy: "sdkVersion"
+      // }
     }
   }
 );
