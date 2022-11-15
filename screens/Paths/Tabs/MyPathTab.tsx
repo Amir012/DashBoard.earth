@@ -17,7 +17,7 @@ import PathFooter from '../Components/PathFooter';
 import { analytics } from 'services/analytics';
 import { useSegment } from 'hooks/useSegment';
 import { default as ProgressImage } from 'react-native-image-progress';
-import { LanguageData, LoggedInUserId, OwnerID, TrackId } from 'services/state';
+import { LanguageData, LoggedInUserEmail, LoggedInUserId, OwnerID, TrackId } from 'services/state';
 import { useRecoilValue, useSetRecoilState } from 'recoil';
 import { LanguageTranslation } from 'utils/LanguageData';
 import ProgramActionCard from 'screens/Program/components/ProgramActionCard';
@@ -27,6 +27,7 @@ const MyPathTab = ({ navigation, PathData, loading }) => {
   const { Segment } = useSegment();
   const language = useRecoilValue(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
+  const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
   const setOwnerId = useSetRecoilState(OwnerID);
   const setTrackId = useSetRecoilState(TrackId);
   const hideTitle = LanguageTranslation('MY_PATHS_HIDE', language);
@@ -91,12 +92,12 @@ const MyPathTab = ({ navigation, PathData, loading }) => {
       analytics.track('program detail page - open', {
         $track_name: item?.localeStrings?.name,
       });
-      Segment.trackWithProperties('program detail page - open', {
+      Segment?.cio?.track(loggedInUserId,{name:'program detail page - open', data:{
         $track_name: item?.localeStrings?.name,
-      });
-      Segment.identify(loggedInUserId);
-      Segment.identifyWithTraits(loggedInUserId, {
+      }});
+      Segment?.cio?.identify(loggedInUserId,{
         $track_name: item?.localeStrings?.name,
+        email: loggedInUserEmail
       });
       setOwnerId(item?.ownerId);
       setTrackId(item?.id);

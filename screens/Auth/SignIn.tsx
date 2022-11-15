@@ -8,13 +8,13 @@ import Screen from 'components/Screen';
 import Button from 'components/Button';
 import Input from 'components/Input';
 import { TextInput } from 'react-native-paper';
-import { LOGIN, IS_LOGGED_IN, USER_ID, LoginResponse } from 'modules/Auth';
+import { LOGIN, IS_LOGGED_IN, USER_ID, LoginResponse, CURRENT_USER_DISPLAY_NAME } from 'modules/Auth';
 import { ACCESS_TOKEN } from 'services/storage';
 import { analytics } from 'services/analytics';
 import { useSegment } from 'hooks/useSegment';
 import { isEmailValid } from './helpers';
 import { LanguageTranslation } from 'utils/LanguageData';
-import { LanguageData, LoggedInUserId, UserSavedLocationWithBound } from 'services/state';
+import { LanguageData, LoggedInUserEmail, LoggedInUserId, UserSavedLocationWithBound } from 'services/state';
 import { useRecoilValue, useSetRecoilState } from 'recoil';
 import LoadingButton from 'components/LoadinButton';
 import { styles } from './styles';
@@ -33,6 +33,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const setUserId = useSetRecoilState(LoggedInUserId);
+  const setUserEmail = useSetRecoilState(LoggedInUserEmail);
   const setUserSavedLocationWithBound = useSetRecoilState(UserSavedLocationWithBound);
   const [emailError, setEmailError] = useState<string | undefined>(undefined);
   const { Segment } = useSegment();
@@ -50,15 +51,6 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
       return;
     }
     login({ variables: { email, password } });
-    analytics.track('login', { 'logged in': true });
-    Segment.trackWithProperties('login', { 'logged in': true });
-    const androidWriteKey = 'EakT1zQn6Oz2PfaWa04q6ag2qhIy0sAx';
-    const iosWriteKey = 'xPnNRGz1HPwQGfGM3RP9Rpe7RO4GEnQU';
-    Segment.initialize({
-      androidWriteKey,
-      iosWriteKey,
-    });
-    Segment.trackWithProperties('login', { 'logged in': true });
   }, [email, password]);
 
   useEffect(() => {
@@ -67,6 +59,11 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
 
   const [getUserLocation, { data: locationData, loading: locationLoading }] =
     useLazyQuery(GET_USER_LOCATION, {
+      fetchPolicy: 'no-cache',
+    });
+
+    const [getUserDisplayName, { data: userData, loading: userDataLoading }] =
+    useLazyQuery(CURRENT_USER_DISPLAY_NAME, {
       fetchPolicy: 'no-cache',
     });
 
@@ -80,12 +77,18 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
   }, [loginResponse])
 
   useEffect(() => {
-    if (locationData && !locationLoading) {
+    if (locationData && !locationLoading && userData) {
+      console.log(userData);
       setUserSavedLocationWithBound(locationData);
+      Segment?.cio?.identify(userData?.getCurrentUser?.id, {
+          first_name: userData?.getCurrentUser?.userSetting?.firstName,
+          last_name: userData?.getCurrentUser?.userSetting?.lastName,
+          email: email,
+        });
       setLoading(false);
       navigation.replace('Root');
     }
-  }, [locationData, locationLoading]);
+  }, [locationData, locationLoading, userData]);
 
   useEffect(() => {
     (async () => {
@@ -99,6 +102,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
         await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
         await AsyncStorage.setItem('USER_ID', userId);
         await AsyncStorage.setItem('ADDRESS', 'true');
+        await AsyncStorage.setItem("USER_EMAIL", email);
         client.writeQuery({
           query: USER_ID,
           data: { getCurrentUserId: userId },
@@ -110,6 +114,22 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
           },
         });
         setUserId(userId);
+        setUserEmail(email);
+        console.log(loginResponse);
+        analytics.track('login', { 'logged in': true });
+        Segment?.cio?.track(userId, {
+          name: 'login',
+          data: {
+            'logged in': true
+          }
+        });
+        // const androidWriteKey = 'EakT1zQn6Oz2PfaWa04q6ag2qhIy0sAx';
+        // const iosWriteKey = 'xPnNRGz1HPwQGfGM3RP9Rpe7RO4GEnQU';
+        // Segment.initialize({
+        //   androidWriteKey,
+        //   iosWriteKey,
+        // });
+        await getUserDisplayName();
         await getUserLocation({ variables: { userId } });
       }
     })();

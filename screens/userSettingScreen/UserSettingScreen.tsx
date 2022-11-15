@@ -14,7 +14,7 @@ import * as Updates from 'expo-updates';
 import { termsURI, EsTermsURI } from 'services/links';
 import { IS_LOGGED_IN } from 'modules/Auth';
 import { useRecoilValue, useResetRecoilState } from 'recoil';
-import { BranchParamsList, LanguageData, LoggedInUserId } from 'services/state';
+import { BranchParamsList, LanguageData, LoggedInUserEmail, LoggedInUserId } from 'services/state';
 import { LanguageTranslation } from 'utils/LanguageData';
 import CustomBackButton from 'screens/youScreen/components/CustomBackButton';
 import SettingButton from './components/SettingButton';
@@ -34,6 +34,7 @@ interface Props {
 const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
   const resetList = useResetRecoilState(LoggedInUserId);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
+  const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
   const { Segment } = useSegment();
   const client = useApolloClient();
   const [handlePopUp, setHandlePopUp] = useState(false);
@@ -63,17 +64,18 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
     (async () => {
       await AsyncStorage.setItem('Language', 'en-us');
       analytics.track('selected language', {
-        $selected_language: 'en-us',
+        selected_language: 'en-us',
       });
       analytics.people_set({
-        $selected_language: 'en-us',
+        selected_language: 'en-us',
       });
-      Segment.identifyWithTraits(loggedInUserId, {
-        $selected_language: 'en-us',
+      Segment?.cio?.identify(loggedInUserId, {
+        'Selected language': 'en-us',
+        email: loggedInUserEmail
       });
-      Segment.trackWithProperties('selected language', {
-        $selected_language: 'en-us',
-      });
+      Segment?.cio?.track(loggedInUserId,{name:'selected language', data:{
+        selected_language: 'en-us',
+      }});
       setLanguage('en-us');
       Updates.reloadAsync();
     })();
@@ -82,17 +84,18 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
     (async () => {
       await AsyncStorage.setItem('Language', 'es-mx');
       analytics.track('selected language', {
-        $selected_language: 'es-mx',
+        selected_language: 'es-mx',
       });
       analytics.people_set({
-        $selected_language: 'es-mx',
+        selected_language: 'es-mx',
       });
-      Segment.identifyWithTraits(loggedInUserId, {
-        $selected_language: 'es-mx',
+      Segment?.cio?.identify(loggedInUserId, {
+        'Selected language': 'es-mx',
+        email: loggedInUserEmail
       });
-      Segment.trackWithProperties('selected language', {
-        $selected_language: 'es-mx',
-      });
+      Segment?.cio?.track(loggedInUserId,{name:'selected language', data:{
+        selected_language: 'es-mx',
+      }});
       setLanguage('es-mx');
       Updates.reloadAsync();
     })();
@@ -143,9 +146,9 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
       resetList();
       BranchParams();
       analytics.track('logout', { 'logged in': false });
-      Segment.trackWithProperties('logout', { 'logged in': false });
+      Segment?.cio?.track(loggedInUserId,{name:'logout', data:{ 'logged in': false }});
       analytics.reset();
-      Segment.reset();
+      // Segment.reset();
     });
   }, []);
   return (

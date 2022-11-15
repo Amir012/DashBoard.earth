@@ -39,6 +39,7 @@ import { TextInput } from "react-native-paper";
 import {
   BranchParamsList,
   LanguageData,
+  LoggedInUserEmail,
   LoggedInUserId,
 } from "../../services/state";
 import { useRecoilValue, useSetRecoilState } from "recoil";
@@ -83,6 +84,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
     undefined
   );
   const setUserID = useSetRecoilState(LoggedInUserId);
+  const setUserEmail = useSetRecoilState(LoggedInUserEmail);
   const [defaultLanguage, setDefaultLanguage] = useState();
 
   const notFilled =
@@ -145,7 +147,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
           Alert.alert("Password is Insecure");
         }
       })
-      .then((response) => {
+      .then((response:any) => {
         (async () => {
           if (ParamsList?.orgId) {
             createMembership({
@@ -177,18 +179,21 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
               analytics.track("create alias", {
                 "Distinct ID": response?.data?.register?.apiToken?.userId,
               });
-              Segment.trackWithProperties("create alias", {
+              Segment?.cio?.track(response?.data?.register?.apiToken?.userId,
+                {name:"create alias", 
+                data:{
                 "Distinct ID": response?.data?.register?.apiToken?.userId,
-              });
+              }});
               analytics.track("onboarding - account creation");
-              Segment.track("onboarding - account creation");
-              Segment.trackWithProperties("onboarding - create account", {
+              Segment?.cio?.track(response?.data?.register?.apiToken?.userId, {name:"onboarding - account creation"});
+              Segment?.cio?.track(response?.data?.register?.apiToken?.userId, {name:"onboarding - create account", 
+              data:{
                 email,
                 "first name": firstName,
                 "last name": lastName,
                 "user Id": response?.data?.register?.apiToken?.userId,
                 date: new Date().toDateString(),
-              });
+              }});
             }
           });
         }
@@ -217,8 +222,10 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
         if (registerResponse) {
           const { userId, accessToken } = registerResponse?.register?.apiToken;
           setUserID(userId);
+          setUserEmail(email);
           await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
           await AsyncStorage.setItem("USER_ID", userId);
+          await AsyncStorage.setItem("USER_EMAIL", email);
 
           client.writeQuery({
             query: USER_ID,
@@ -235,8 +242,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
           });
           analytics.identify(userId);
           analytics.alias();
-          Segment.identify(userId);
-          Segment.identifyWithTraits(userId, {
+          Segment?.cio?.identify(userId, {
             first_name: firstName,
             last_name: lastName,
             email: email,
@@ -245,7 +251,6 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             $first_name: firstName,
             $last_name: lastName,
             $email: email,
-            // $zipCode:zip,
             $date: new Date().toDateString(),
           });
           navigation.navigate('OnboardingGoal', {

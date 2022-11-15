@@ -43,6 +43,7 @@ import {
   UserSavedBounds,
   UserSavedLocation,
   ProgramJoin,
+  LoggedInUserEmail,
 } from "services/state";
 import { useSegment } from "hooks/useSegment";
 import { analytics } from "services/analytics";
@@ -77,6 +78,7 @@ const PathOnboarding = ({ navigation, route }) => {
   const [programsList, setProgramsList] = useState([]);
   const [loadingTrack, setLoadingTrack] = useState(true);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
+  const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
   const setProgrammeJoin = useSetRecoilState(ProgramJoin);
 
   const subTitle = LanguageTranslation("ALL_PATHS_SUBTITLE", language);
@@ -93,18 +95,18 @@ const PathOnboarding = ({ navigation, route }) => {
     analytics.track("navigation - programs preview", {
       $track_name: item?.localeStrings?.name,
     });
-    Segment.trackWithProperties("navigation - programs preview", {
+    Segment?.cio?.track(loggedInUserId,{name:"navigation - programs preview", data:{
       $track_name: item?.localeStrings?.name,
-    });
+    }});
     analytics.track('Visited Path Preview', {
       $track_name: item?.localeStrings?.name,
     });
-    Segment.trackWithProperties('Visited Path Preview', {
+    Segment?.cio?.track(loggedInUserId,{name:"Visited Path Preview", data:{
       $track_name: item?.localeStrings?.name,
-    });
-    Segment.identify(loggedInUserId);
-    Segment.identifyWithTraits(loggedInUserId, {
+    }});
+    Segment?.cio?.identify(loggedInUserId, {
       $track_name: item?.localeStrings?.name,
+      email: loggedInUserEmail,
     });
     navigation.navigate('PathPreviewScreen', { param: item, GroupsData });
   };

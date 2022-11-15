@@ -233,22 +233,22 @@ const YouScreen: React.FC<Props> = ({ navigation, route }) => {
       analytics.track('You page viewed', {
         NumImpactCards: filteredImpactdata?.length,
       });
-      Segment.trackWithProperties('You page viewed', {
+      Segment?.cio?.track(loggedInUserId,{name:'You page viewed', data:{
         NumImpactCards: filteredImpactdata?.length,
-      });
+      }});
     }
   }, [filteredImpactdata]);
 
   const handlePressSavedAction = () => {
     navigation.navigate('YouSavedScreen');
     analytics.track('Viewed saved actions');
-    Segment.track('Viewed saved actions');
+    Segment?.cio?.track(loggedInUserId,{name:'Viewed saved actions'});
   };
 
   const handlePressCompleteAction = () => {
     navigation.navigate('YourActionScreen');
     analytics.track('Viewed completed');
-    Segment.track('Viewed completed');
+    Segment?.cio?.track(loggedInUserId,{name:'Viewed completed'});
   };
 
   return (

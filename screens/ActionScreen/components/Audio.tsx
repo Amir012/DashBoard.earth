@@ -10,6 +10,8 @@ import Colors from 'constants/Colors';
 import { ActionItem } from 'modules/Actions';
 import { analytics } from 'services/analytics';
 import { useSegment } from '../../../hooks/useSegment';
+import { LoggedInUserId } from 'services/state';
+import { useRecoilValue } from 'recoil';
 
 interface Props {
   image: string;
@@ -19,6 +21,7 @@ interface Props {
 const AudioAction: React.FC<Props> = ({ audio, image }) => {
   const [audioStatus, setAudioStatus] = useState<AVPlaybackStatus>();
   const [audioTrack, setAudioTrack] = useState<Audio.Sound>();
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
   const { Segment } = useSegment();
 
   useEffect(() => {
@@ -31,7 +34,7 @@ const AudioAction: React.FC<Props> = ({ audio, image }) => {
         sound.setOnPlaybackStatusUpdate(setAudioStatus);
         await sound.loadAsync({ uri: audio.link });
         analytics.track('discovery - start listen to why');
-        Segment.track('discovery - start listen to why');
+        Segment?.cio?.track(loggedInUserId,{name:'discovery - start listen to why'});
         setAudioTrack(sound);
       } catch (error) {
         // console.log('audio', error);

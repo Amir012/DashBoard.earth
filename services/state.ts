@@ -46,6 +46,11 @@ export const LoggedInUserId = atom({
   default: '',
 });
 
+export const LoggedInUserEmail = atom({
+  key: 'userEmail',
+  default: '',
+});
+
 export const ObjectArrayList = atom({
   key: 'ObjectArrayList',
   default: null,

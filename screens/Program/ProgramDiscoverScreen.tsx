@@ -123,13 +123,9 @@ const ProgramDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
       analytics.track('program detail page - open', {
         $track_name: route?.params?.child?.trackName,
       });
-      Segment.trackWithProperties('program detail page - open', {
+      Segment?.cio?.track(loggedInUserId,{name:'program detail page - open', data:{
         $track_name: route?.params?.child?.trackName,
-      });
-      Segment.identify(loggedInUserId);
-      Segment.identifyWithTraits(loggedInUserId, {
-        $track_name: route?.params?.child?.trackName,
-      });
+      }});
       navigation.navigate('Root', {
         screen: mainScreen ? mainScreen : 'Programs',
         params: {
@@ -300,7 +296,7 @@ const ProgramDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const handlePress = () => {
     analytics.track('navigation - programs options');
-    Segment.track('navigation - programs options');
+    Segment?.cio?.track(loggedInUserId,{name:'navigation - programs options'});
     navigation.replace('ProgramSelection');
   };
 
@@ -385,12 +381,11 @@ const ProgramDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
                     analytics.track('deep linking - taken to path preview', {
                       trackName: singleTrackdata?.track?.name,
                     });
-                    Segment.trackWithProperties(
-                      'deep linking - taken to path preview',
-                      {
+                    Segment?.cio?.track(loggedInUserId,{name:'deep linking - taken to path preview',
+                      data:{
                         trackName: singleTrackdata?.track?.name,
                       }
-                    );
+                    });
                     navigation.replace('ProgramSelection');
                   } else if (trackNameData?.track !== null) {
                     const actionIdData =
@@ -406,25 +401,23 @@ const ProgramDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
                             actionName: actionIdData?.action?.title,
                           }
                         );
-                        Segment.trackWithProperties(
-                          'deep linking - taken through onboarding to action',
-                          {
+                        Segment?.cio?.track(loggedInUserId,{name:'deep linking - taken through onboarding to action',
+                          data:{
                             trackName: trackNameData?.track?.name,
                             actionName: actionIdData?.action?.title,
                           }
-                        );
+                        });
                       } else {
                         analytics.track('deep linking - taken to action', {
                           trackName: trackNameData?.track?.name,
                           actionName: actionIdData?.action?.title,
                         });
-                        Segment.trackWithProperties(
-                          'deep linking - taken to action',
-                          {
+                        Segment?.cio?.track(loggedInUserId,{name:'deep linking - taken to action',
+                          data:{
                             trackName: trackNameData?.track?.name,
                             actionName: actionIdData?.action?.title,
                           }
-                        );
+                        });
                       }
                       navigation.navigate('ActionScreen', {
                         trackTitle: trackNameData?.track?.name,
@@ -438,12 +431,11 @@ const ProgramDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
                       analytics.track('deep linking - taken to path detail', {
                         trackName: trackNameData?.track?.name,
                       });
-                      Segment.trackWithProperties(
-                        'deep linking - taken to path detail',
-                        {
+                      Segment?.cio?.track(loggedInUserId,{name:'deep linking - taken to path detail',
+                        data:{
                           trackName: trackNameData?.track?.name,
                         }
-                      );
+                      });
                       navigation.navigate('ProgramsDetail', {
                         ownerId: item?.ownerId,
                         trackId: item?.id,
@@ -454,12 +446,11 @@ const ProgramDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
                       analytics.track('deep linking - taken to path preview', {
                         trackName: singleTrackdata?.track?.name,
                       });
-                      Segment.trackWithProperties(
-                        'deep linking - taken to path preview',
-                        {
+                      Segment?.cio?.track(loggedInUserId,{name:'deep linking - taken to path preview',
+                        data:{
                           trackName: singleTrackdata?.track?.name,
                         }
-                      );
+                      });
                       navigation.replace('ProgramSelection');
                     }
                   }
@@ -470,12 +461,11 @@ const ProgramDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
                     analytics.track('deep linking - taken to path detail', {
                       trackName: trackNameData?.track?.name,
                     });
-                    Segment.trackWithProperties(
-                      'deep linking - taken to path detail',
-                      {
+                    Segment?.cio?.track(loggedInUserId,{name:'deep linking - taken to path detail',
+                      data:{
                         trackName: trackNameData?.track?.name,
                       }
-                    );
+                    });
                     navigation.navigate('ProgramsDetail', {
                       ownerId: item?.ownerId,
                       trackId: item?.id,
@@ -486,12 +476,11 @@ const ProgramDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
                     analytics.track('deep linking - taken to path preview', {
                       trackName: singleTrackdata?.track?.name,
                     });
-                    Segment.trackWithProperties(
-                      'deep linking - taken to path preview',
-                      {
+                    Segment?.cio?.track(loggedInUserId,{name:'deep linking - taken to path preview',
+                      data:{
                         trackName: singleTrackdata?.track?.name,
                       }
-                    );
+                    });
                     navigation.replace('ProgramSelection');
                   }
                 }
@@ -506,9 +495,9 @@ const ProgramDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
           analytics.track('deep linking - taken to path preview', {
             trackName: singleTrackdata?.track?.name,
           });
-          Segment.trackWithProperties('deep linking - taken to path preview', {
+          Segment?.cio?.track(loggedInUserId,{name:'deep linking - taken to path preview', data:{
             trackName: singleTrackdata?.track?.name,
-          });
+          }});
           navigation.replace('ProgramSelection');
         }
       })();

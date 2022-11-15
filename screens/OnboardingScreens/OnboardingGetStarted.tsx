@@ -150,11 +150,15 @@ const OnboardingWelcome: React.FC<Props> = ({ navigation }) => {
 
   useEffect(() => {
     analytics.track('Onboarding - Splash Screen');
-    Segment.track('Onboarding - Splash Screen');
+    Segment?.cio?.trackAnonymous({
+      name: 'Onboarding - Splash Screen'
+    });
   }, []);
   const handlePress = () => {
     analytics.track('Clicked get started');
-    Segment.track('Clicked get started');
+    Segment?.cio?.trackAnonymous({
+      name: 'Clicked get started'
+    });
     if (ParamsList?.trackId || ParamsList?.actionId) {
       navigation.navigate('SignUp');
     } else {

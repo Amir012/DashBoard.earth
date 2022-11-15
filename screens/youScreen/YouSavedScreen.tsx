@@ -40,9 +40,9 @@ const YouSavedScreen: React.FC<Props> = ({ navigation }) => {
     analytics.track('Tapped a saved action', {
       TrackName: item?.action?.trackActions?.nodes[0]?.track?.name,
     });
-    Segment.trackWithProperties('Tapped a saved action', {
+    Segment?.cio?.track(loggedInUserId,{name:'Tapped a saved action', data:{
       TrackName: item?.action?.trackActions?.nodes[0]?.track?.name,
-    });
+    }});
     navigation.navigate('TreeActionScreen', {
       Saved: true,
       learnMore: true,

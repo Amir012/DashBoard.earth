@@ -11,9 +11,13 @@ import * as Localization from 'expo-localization';
 import Typography from 'constants/Typography';
 import { analytics } from 'services/analytics';
 import { useSegment } from 'hooks/useSegment';
+import { LoggedInUserEmail, LoggedInUserId } from 'services/state';
+import { useRecoilValue } from 'recoil';
 
 export default function SelectLanguageModal({ Navigation, Visibility, onPressBack }) {
   const [language, setLanguage] = useState('');
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
+  const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
   const { Segment } = useSegment();
 
   useEffect(() => {
@@ -39,14 +43,18 @@ export default function SelectLanguageModal({ Navigation, Visibility, onPressBac
     (async () => {
       await AsyncStorage.setItem('Language', 'en-us');
       analytics.track('selected language', {
-        $selected_language: 'en-us',
+        selected_language: 'en-us',
       });
       analytics.people_set({
-        $selected_language: 'en-us',
+        selected_language: 'en-us',
       });
-      Segment.trackWithProperties('selected language', {
-        $selected_language: 'en-us',
+      Segment?.cio?.identify(loggedInUserId, {
+        'Selected language': 'en-us',
+        email: loggedInUserEmail
       });
+      Segment?.cio?.track(loggedInUserId,{name:'selected language', data:{
+        selected_language: 'en-us',
+      }});
       setLanguage('en-us');
       Navigation.reset({
         index: 0,
@@ -59,14 +67,18 @@ export default function SelectLanguageModal({ Navigation, Visibility, onPressBac
     (async () => {
       await AsyncStorage.setItem('Language', 'es-mx');
       analytics.track('selected language', {
-        $selected_language: 'es-mx',
+        selected_language: 'es-mx',
       });
       analytics.people_set({
-        $selected_language: 'es-mx',
+        selected_language: 'es-mx',
       });
-      Segment.trackWithProperties('selected language', {
-        $selected_language: 'es-mx',
+      Segment?.cio?.identify(loggedInUserId, {
+        'Selected language': 'es-mx',
+        email: loggedInUserEmail
       });
+      Segment?.cio?.track(loggedInUserId,{name:'selected language', data:{
+        selected_language: 'es-mx',
+      }});
       setLanguage('es-mx');
       Navigation.reset({
         index: 0,

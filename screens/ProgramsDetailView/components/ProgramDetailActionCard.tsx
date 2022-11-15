@@ -113,6 +113,7 @@ const ProgramDetailActionCard: React.FC<Props> = ({
                 <ProgramActionCard
                   BackgroundColor={colorProps}
                   trackName={trackName}
+                  data={data}
                   containerStyle={{ width: 273, marginHorizontal: 13 }}
                   trackTitle={data?.track?.owner?.displayName}
                   completors={item?.action?.allUserActions?.nodes.map((a: any) => a.user)}

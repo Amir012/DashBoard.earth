@@ -4,7 +4,7 @@ import { mdStyles, styles } from './styles';
 import BackWhite from "assets/svg/BackWhite.svg";
 import Button from 'components/Button';
 import { useRecoilValue, useSetRecoilState } from 'recoil';
-import { BranchParamsList, deepLinkModal, hasBranchDeepLink, LanguageData, LoggedInUserId, ProgramJoin } from 'services/state';
+import { BranchParamsList, deepLinkModal, hasBranchDeepLink, LanguageData, LoggedInUserEmail, LoggedInUserId, ProgramJoin } from 'services/state';
 import { ADD_GROUP_MEMBERSHIP, ADD_USER_TO_PROGRAM, GET_PROGRAM_DISCOVERY_TRACKS, GET_PROGRAM_TRACKS, GET_USER_PROGRAM_TRACKS } from 'modules/Program';
 import { useMutation, useQuery } from '@apollo/client';
 import { useSegment } from "hooks/useSegment";
@@ -36,6 +36,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
     const [disabledMe, setDisabledMe] = React.useState(true);
     const ParamsList = useRecoilValue<any>(BranchParamsList);
     const loggedInUserId = useRecoilValue(LoggedInUserId);
+    const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
     const hasBranchDeepLinkValue = useRecoilValue(hasBranchDeepLink);
     const [createUserMembershipFortrack] = useMutation(ADD_USER_TO_PROGRAM, {});
     const [createGroupMembership] = useMutation(ADD_GROUP_MEMBERSHIP, {});
@@ -78,7 +79,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
         setLoading(true);
         setDisabledMe(false);
         analytics.track("onboarding - complete");
-        Segment.track("onboarding - complete");
+        Segment?.cio?.track(loggedInUserId,{name:"onboarding - complete"});
         if (alreadyEnrolled) {
             setLoading(false);
             navigation.navigate("Root");
@@ -98,9 +99,9 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
                     analytics.track("program - membership", {
                         $track_name: Data?.localeStrings?.name,
                     });
-                    Segment.trackWithProperties("program - membership", {
+                    Segment?.cio?.track(loggedInUserId,{name:"program - membership", data:{
                         $track_name: Data?.localeStrings?.name,
-                    });
+                    }});
                     if (hasBranchDeepLinkValue === false && ParamsList?.trackId) {
                         setDeepLinkModal(true);
                         navigation.navigate("ProgramCongrats", {
@@ -127,29 +128,31 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
             analytics.track("notifications preferences", {
                 "notifcations settings": "yes",
             });
-            Segment.trackWithProperties("notifications preferences", {
+            Segment?.cio?.track(loggedInUserId,{name:"notifications preferences", data:{
                 "notifcations settings": "yes",
-            });
-            Segment.identifyWithTraits("notifications preferences", {
+            }});
+            Segment?.cio?.identify(loggedInUserId, {
                 "notifcations settings": "yes",
+                email:loggedInUserEmail,
             });
         } else if (permission?.status === "denied") {
             analytics.people_set({ $notifcations_preferences: "no" });
             analytics.track("notifications preferences", {
                 "notifcations settings": "no",
             });
-            Segment.trackWithProperties("notifications preferences", {
+            Segment?.cio?.track(loggedInUserId,{name:"notifications preferences", data:{
                 "notifcations settings": "no",
-            });
-            Segment.identifyWithTraits("notifications preferences", {
-                "notifcations settings": "yes",
+            }});
+            Segment?.cio?.identify(loggedInUserId, {
+                "notifcations settings": "no",
+                email:loggedInUserEmail,
             });
         }
     };
 
     useEffect(() => {
         analytics.track("splash screen");
-        Segment.track("splash screen");
+        Segment?.cio?.track(loggedInUserId,{name:"splash screen"});
     }, []);
 
     const handleBack = () => {

@@ -71,6 +71,8 @@ import {
 import { _askForCalendarPermissions } from './components/CalendarStep';
 import ActionScreenUI from './components/ActionScreenUI';
 import Button from 'components/Button';
+import { analytics } from 'services/analytics';
+import { useSegment } from 'hooks/useSegment';
 interface Props {
   route: RouteProp<ParamList, 'ActionScreen'>;
   navigation: StackNavigationProp<ParamList, 'ActionScreen'>;
@@ -82,6 +84,8 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const getObjectList = useRecoilValue(ObjectArrayList);
   const setFromYouTab = useSetRecoilState(FromYouTab);
   let trackId: any = useRecoilValue(TrackId);
+  const { Segment } = useSegment();
+
   if (!trackId) {
     trackId = route?.params?.trackId;
   }
@@ -258,7 +262,8 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         trackName,
         data,
         completedUserActions,
-        previousScreen
+        previousScreen,
+        loggedInUserId
       );
       setStepClick(false);
     }
@@ -408,6 +413,9 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
       calendarData,
       steps,
       data,
+      analytics,
+      Segment,
+      loggedInUserId,
       completeMutation
     );
   };
@@ -444,7 +452,8 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         trackName,
         actionTitle,
         userActionId,
-        impactData
+        impactData,
+        loggedInUserId
       );
     }
     setLoader(true);
@@ -456,7 +465,8 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
       trackName,
       data,
       completedUserActions,
-      previousScreen
+      previousScreen,
+      loggedInUserId
     );
     if (objectId) {
       if (objectArrayList?.length > 0) {
@@ -534,11 +544,11 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const handlePressSave = async () => {
-    HandlePressSave(userActionSaveId, deleteSave, save, data);
+    HandlePressSave(userActionSaveId, deleteSave, save, data,loggedInUserId);
   };
 
   const handlePressShare = useCallback(async () => {
-    HandlePressShare(data, id, trackId);
+    HandlePressShare(data, id, trackId,loggedInUserId);
   }, [data]);
 
   const completeMutation = async (step) => {
@@ -629,7 +639,8 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
       userActionId,
       callFunction,
       completeMutation,
-      trackName
+      trackName,
+      loggedInUserId
     );
     if (!oneStepComplete) {
       setStepClick(true);

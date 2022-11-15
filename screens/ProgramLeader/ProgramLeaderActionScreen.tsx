@@ -12,7 +12,6 @@ import { analytics } from 'services/analytics';
 import { useSegment } from 'hooks/useSegment';
 import { ActivityIndicator } from 'react-native-paper';
 import { mdStyles, styles } from './styles';
-import { _askForCalendarPermissions } from '../ActionScreen/components/CalendarStep';
 import Button from 'components/Button';
 import RegularText from 'components/RegularText';
 import Typography from 'constants/Typography';
@@ -68,13 +67,13 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const handleAnalyticsCall = () => {
     analytics.track('action verification rejected', {
-      $action_title: actionData?.action?.localeStrings?.title || '',
-      $track_name: actionData?.track?.localeStrings?.name || '',
+      action_title: actionData?.action?.localeStrings?.title || '',
+      track_name: actionData?.track?.localeStrings?.name || '',
     });
-    Segment.trackWithProperties('action verification rejected', {
-      $action_title: actionData?.action?.localeStrings?.title || '',
-      $track_name: actionData?.track?.localeStrings?.name || '',
-    });
+    Segment?.cio?.track(getUserID,{name:'action verification rejected', data:{
+      action_title: actionData?.action?.localeStrings?.title || '',
+      track_name: actionData?.track?.localeStrings?.name || '',
+    }});
   };
 
   useEffect(() => {
@@ -117,7 +116,7 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
       $submitting_residentId: actionData?.user?.id || '',
       $userName: actionData?.user?.displayName,
     });
-    Segment.trackWithProperties('action verification', {
+    Segment?.cio?.track(getUserID,{name:'action verification', data:{
       $track_name: actionData?.track?.localeStrings?.name || '',
       $group_name: groupName,
       $action_Title: actionData?.action?.localeStrings?.title,
@@ -127,7 +126,7 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
       $verifier_userName: UserInfo?.user?.displayName || '',
       $submitting_residentId: actionData?.user?.id || '',
       $userName: actionData?.user?.displayName,
-    });
+    }});
   }
 
   const handlePressComplete = async () => {

@@ -16,7 +16,7 @@ import LoadingButton from 'components/LoadinButton';
 import { useMutation } from '@apollo/client';
 import { COMPLETE_USER_ACTION } from 'modules/Actions';
 import { LanguageTranslation } from 'utils/LanguageData';
-import { LanguageData } from 'services/state';
+import { LanguageData, LoggedInUserId } from 'services/state';
 import { useRecoilValue } from 'recoil';
 import { analytics } from 'services/analytics';
 import { useSegment } from 'hooks/useSegment';
@@ -33,6 +33,7 @@ const PledgeScreen: React.FC<Props> = ({ route, navigation }) => {
   const [checked, setChecked] = React.useState(false);
   const [loading, setLoading] = useState(false);
   const language = useRecoilValue(LanguageData);
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
   const title = LanguageTranslation('PLEDGE_SOCIAL_SHARE_TEXT', language);
 
   const completeMutation = async () => {
@@ -66,10 +67,10 @@ const PledgeScreen: React.FC<Props> = ({ route, navigation }) => {
       trackName: trackName,
       actionTitle: stepData?.action?.localeStrings?.title,
     });
-    Segment.trackWithProperties('Started pledge share', {
+    Segment?.cio?.track(loggedInUserId, {name:'Started pledge share', data:{
       trackName: trackName,
       actionTitle: stepData?.action?.localeStrings?.title,
-    });
+    }});
   }
   const handlePledgeScreen = () => {
     Share.share({

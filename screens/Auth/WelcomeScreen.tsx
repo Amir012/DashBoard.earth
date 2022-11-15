@@ -15,6 +15,7 @@ import {
   BranchParamsList,
   hasBranchDeepLink,
   LanguageData,
+  LoggedInUserId,
   UserSavedLocationWithBound,
 } from "services/state";
 import { useRecoilValue, useSetRecoilState } from "recoil";
@@ -44,6 +45,7 @@ interface Props {
 }
 const WelcomeScreen: React.FC<Props> = ({ navigation }) => {
   const language = useRecoilValue(LanguageData);
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
   const [locationTypeId, setLocationTypeId] = useState(null);
   const [apt, setApt] = useState("");
   const { Segment } = useSegment();
@@ -189,7 +191,7 @@ const WelcomeScreen: React.FC<Props> = ({ navigation }) => {
     );
     (async () => {
       analytics.track("onboarding - address");
-      Segment.track("onboarding - address");
+      Segment?.cio?.track(loggedInUserId,{name:"onboarding - address"});
       if (ZipData) {
         await AsyncStorage.setItem("ADDRESS", "true");
         if (ParamsList?.trackId || ParamsList?.actionId) {
@@ -199,12 +201,12 @@ const WelcomeScreen: React.FC<Props> = ({ navigation }) => {
               trackName: singleTrackdata?.track?.name,
             }
           );
-          Segment.trackWithProperties(
-            "deep linking - taken through onboarding to path preview",
-            {
+          Segment?.cio?.track(loggedInUserId,{
+            name:"deep linking - taken through onboarding to path preview",
+            data:{
               trackName: singleTrackdata?.track?.name,
             }
-          );
+          });
           navigation.navigate("PathOnboarding", { key: "fromOnboaring" });
         } else {
           navigation.navigate("PathOnboarding");

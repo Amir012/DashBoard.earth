@@ -30,7 +30,7 @@ import * as Location from 'expo-location';
 import { LanguageTranslation } from 'utils/LanguageData';
 import LoadingButton from 'components/LoadinButton';
 import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
-import { FromYouTab, LanguageData, PhotoUploadParams } from 'services/state';
+import { FromYouTab, LanguageData, LoggedInUserId, PhotoUploadParams } from 'services/state';
 import {
   GET_PROGRAM_OBJECT_CARE_ACTIONS,
   GET_PROGRAM_TRACK_ACTIONS,
@@ -58,6 +58,7 @@ const PhotoUploadScreen = ({ route, navigation }) => {
   const [latitude, setLatitude] = useState();
   const [longitude, setLongitude] = useState();
   const paramValues = useRecoilValue(PhotoUploadParams);
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
   const setFromYouTab = useSetRecoilState(FromYouTab);
   const fromYouTab = useRecoilValue(FromYouTab);
   const {
@@ -142,19 +143,19 @@ const PhotoUploadScreen = ({ route, navigation }) => {
         objectAttributeOrder_2_Value: selectedSpecies[1]?.name,
         objectAttributeOrder_3_Value: selectedSpecies[2]?.name || '',
       });
-      Segment.trackWithProperties('action item - object creation completed', {
+      Segment?.cio?.track(loggedInUserId,{name:'action item - object creation completed', data:{
         actionTitle: stepDataObject?.action?.localeStrings?.title,
         actionItemDescription: stepDataObject?.localeStrings?.description,
         actionObjectTypeAssocation: objectType?.name,
         objectAttributeOrder_1_Value: selectedSpecies[0]?.name,
         objectAttributeOrder_2_Value: selectedSpecies[1]?.name,
         objectAttributeOrder_3_Value: selectedSpecies[2]?.name || '',
-      });
+      }});
       if (selectMatureTree && selectMatureTree !== '') {
-        Segment.trackWithProperties('action completion - tree registered', {
+        Segment?.cio?.track(loggedInUserId,{name:'action completion - tree registered', data:{
           action_program_name: singleTrackdata?.track?.name,
           tree_maturity: selectMatureTree?.name,
-        });
+        }});
         analytics.track('action completion - tree registered', {
           action_program_name: singleTrackdata?.track?.name,
           tree_maturity: selectMatureTree?.name,
@@ -300,14 +301,14 @@ const PhotoUploadScreen = ({ route, navigation }) => {
       : null;
   };
 
-  const callSegmentForPhoto = (actionName: String) => {
+  const callSegmentForPhoto = (actionName: string) => {
     if (title) {
       analytics.track(actionName, {
         title: title,
       });
-      Segment.trackWithProperties(actionName, {
+      Segment?.cio?.track(loggedInUserId,{name:actionName, data:{
         title: title,
-      });
+      }});
     }
   };
 

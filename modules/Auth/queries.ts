@@ -48,6 +48,19 @@ export const USER_EMAIL = gql`
   }
 `;
 
+export const CURRENT_USER_DISPLAY_NAME = gql`
+  query getGetCurrentUserDisplayName{
+    getCurrentUser {
+      id
+      userSetting {
+        id
+        firstName
+        lastName
+      }
+    }
+  }
+`;
+
 export const CURRENT_USER_DATA = gql`
   query getGetCurrentUserQuery {
     getCurrentUser {

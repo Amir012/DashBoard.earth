@@ -23,6 +23,7 @@ interface Props {
   onPress(action: Action): void;
   disabled?: boolean;
   trackName?: any;
+  data?:any;
   goals?: object;
   trackActions?: any;
   BackgroundColor?: any;
@@ -36,6 +37,7 @@ const ProgramActionCard: React.FC<Props> = ({
   completors,
   screenName,
   trackName,
+  data,
   trackTitle,
   action,
   BackgroundColor,
@@ -59,6 +61,7 @@ const ProgramActionCard: React.FC<Props> = ({
   const { Segment } = useSegment();
   const [imageLoad, setImage] = useState(true);
 
+
   const handlePress = useCallback(() => {
     analytics.track('action card - open program', {
       ownerName: trackTitle,
@@ -70,7 +73,7 @@ const ProgramActionCard: React.FC<Props> = ({
       action_program_name: trackName,
       action_tags: action?.tags,
     });
-    Segment.trackWithProperties('action card - open program', {
+    Segment?.cio?.track(loggedInUserId,{name:'action card - open program', data:{
       ownerName: trackTitle,
       type: callToAction,
       title: title,
@@ -79,8 +82,8 @@ const ProgramActionCard: React.FC<Props> = ({
       previous_screen: screenName,
       action_program_name: trackName,
       action_tags: action?.tags,
-    });
-    Segment.identify(loggedInUserId);
+    }});
+    // Segment.identify(loggedInUserId);
     analytics.people_set_once({
       $action_cards_opened: 0,
     });

@@ -6,6 +6,7 @@ import InActive from 'assets/svg/InactiveLeaderTab.svg';
 import { useRecoilState, useRecoilValue } from 'recoil';
 import {
   LanguageData,
+  LoggedInUserId,
   newStateActionsTab,
   newStateSavedTab,
 } from '../../../services/state';
@@ -67,6 +68,7 @@ const ProgramTabBar: React.FC<TabProps> = ({
   const [selectedTab, setSelectedTab] = useState(TABS.MEMBERS);
   const ActionsTab = useRecoilValue(newStateActionsTab);
   const SavedActionsTab = useRecoilValue(newStateSavedTab);
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
   const language = useRecoilState(LanguageData);
   const [progressCount, setProgressCount] = useState();
   const [verifyDataIs, setVerifyData] = useState();
@@ -93,12 +95,12 @@ const ProgramTabBar: React.FC<TabProps> = ({
     setProgressCount(dataArr.length);
   }, [actionData]);
 
-  const handler = (trackAction) => {
+  const handler = (trackAction:string) => {
     analytics.track(trackAction, { trackName, groupName });
-    Segment.trackWithProperties(trackAction, {
+    Segment?.cio?.track(loggedInUserId,{name:trackAction, data:{
       trackName,
       groupName,
-    });
+    }});
   };
 
   const handleProgressPress = () => {
