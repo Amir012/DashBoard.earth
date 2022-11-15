@@ -179,7 +179,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
                     <Text style={styles.partnerTitleText}>
                         {"IN PARTNERSHIP WITH"}
                     </Text>
-                    <View style={{ marginTop: 64 }}>
+                    <View style={{ marginTop: 102 }}>
                         <TrackPatners
                             labelStyle={[
                                 { color: Colors.boldBlue, textTransform: "capitalize" },
