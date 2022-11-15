@@ -130,7 +130,7 @@ export const HandlePressShare = async (data, id, trackId,loggedInUserId) => {
     },
     method: 'POST',
     body: JSON.stringify({
-      branch_key: Constants?.manifest2?.extra?.expoClient?.extra?.branchApiKey,
+      branch_key: Constants?.manifest2?.extra?.expoClient?.extra?.branchApiKey ?? Constants?.manifest?.extra?.branchApiKey,
       data: {
         $og_title: data?.action?.localeStrings?.title,
         $og_description: data?.action?.localeStrings?.description,
@@ -208,7 +208,7 @@ export const HandlePressStep = async (
       method: 'POST',
       body: JSON.stringify({
         branch_key:
-          Constants?.manifest2?.extra?.expoClient?.extra?.branchApiKey,
+          Constants?.manifest2?.extra?.expoClient?.extra?.branchApiKey ?? Constants?.manifest?.extra?.branchApiKey,
         data: {
           $og_title: data?.action?.localeStrings?.title,
           $og_description: data?.action?.localeStrings?.description,

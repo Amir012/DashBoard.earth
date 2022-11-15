@@ -250,15 +250,33 @@ const PathDiscoverScreen = ({ navigation, route }) => {
           (item: any) => trackIds[i] === item?.id
         );
         if (idExist) {
-          let existData = programTrackData?.tracks?.nodes.find(
+          let trackData;
+          programTrackData?.tracks?.nodes?.map(
+            (item: any) => {
+              if (trackIds[i] === item?.id) {
+                trackData = item;
+              }
+            }
+          );
+          let existData = programTrackData?.tracks?.nodes?.find(
             (item: any) => trackIds[i] === item?.id
           );
+
           completeData.push({
+            track: trackData,
             ...existData,
             userActions: programTrackData?.userActions,
+            completedUserActions: programTrackData?.completedUserActions
           });
         }
       }
+      // programTrackData?.userTracks?.nodes?.map((item) => {
+      //   completeData.push({
+      //     CareAction: item,
+      //     ...item?.track,
+      //     userActions: programTrackData?.userActions,
+      //   });
+      // })
       setProgramTrackList([...completeData]);
       setLoadingTrack(false);
       setProgramTrackEntered(true);

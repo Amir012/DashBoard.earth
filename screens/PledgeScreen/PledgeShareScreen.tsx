@@ -42,6 +42,7 @@ const PledgeShareScreen: React.FC<Props> = ({ route, navigation }) => {
     }});
   }
   const handlePledgeScreen = async () => {
+    handleAnalytics()
     // let urlIS = url;
     // const imageTmp = await ImageManipulator.manipulateAsync(`${imageURlIS}`);
     // Sharing.shareAsync(imageTmp?.uri,{
@@ -58,7 +59,7 @@ const PledgeShareScreen: React.FC<Props> = ({ route, navigation }) => {
         excludedActivityTypes: [],
       }
     );
-    handleAnalytics()
+
   };
   return (
     <View style={styles.pledgeSuccessMain}>

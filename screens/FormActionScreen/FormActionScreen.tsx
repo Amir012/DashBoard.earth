@@ -106,7 +106,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
     loading,
     data,
   } = useQuery(GET_FORM_LENGTH, {
-    variables: { formId, userId:loggedInUserId },
+    variables: { formId, userId: loggedInUserId },
     fetchPolicy: 'network-only',
   });
 
@@ -120,14 +120,14 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
   useEffect(() => {
     let isValid = inputError.find((val) => val !== '' && val !== undefined);
     let array = [];
-    compulsoryInput?.filter((item)=> 
-      filledByUser?.filter((data)=>{
-        if(data?.id === item?.id && data?.text !== ''){
+    compulsoryInput?.filter((item) =>
+      filledByUser?.filter((data) => {
+        if (data?.id === item?.id && data?.text !== '') {
           array.push(data?.id);
         }
       })
     )
-    if(array?.length === compulsoryInput?.length && !isValid){
+    if (array?.length === compulsoryInput?.length && !isValid) {
       setButtonDisabled(false);
     }
     else {
@@ -175,48 +175,48 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
         item?.question?.questionType?.slug
       );
     });
-      if(termsCondition){
-        const { questionValueId, questionId, id } = FilterQuestionId(
-          userAnswers,
-          termsCondition?.question?.id
-        );
-        setInputEnterByUserEnd(termsCondition?.question)
-        await updateUserAnswer({
-          variables: {
-            formId,
-            checkbox: true,
-            text: 'true',
-            userId: loggedInUserId,
-            questionValueId,
-            ownerId,
-            id,
-          },
-        });
-      }
-      let unique: any = [...new Set(questionsList?.map((item) => item.pageNum))];
-      if (unique?.length > currentPageNum + 1) {
-        getFormQuestions(currentPageNum + 1);
-      } else {
-        await completeUserAction({
-          variables: { userActionItemId },
-          refetchQueries: [GET_PROGRAM_TRACK_ACTIONS],
+    if (termsCondition) {
+      const { questionValueId, questionId, id } = FilterQuestionId(
+        userAnswers,
+        termsCondition?.question?.id
+      );
+      setInputEnterByUserEnd(termsCondition?.question)
+      await updateUserAnswer({
+        variables: {
+          formId,
+          checkbox: true,
+          text: 'true',
+          userId: loggedInUserId,
+          questionValueId,
+          ownerId,
+          id,
+        },
+      });
+    }
+    let unique: any = [...new Set(questionsList?.map((item) => item.pageNum))];
+    if (unique?.length > currentPageNum + 1) {
+      getFormQuestions(currentPageNum + 1);
+    } else {
+      await completeUserAction({
+        variables: { userActionItemId },
+        refetchQueries: [GET_PROGRAM_TRACK_ACTIONS],
+      })
+        .then((res) => {
+          setState(true);
         })
-          .then((res) => {
-            setState(true);
-          })
-          .catch((error) => {
-            setError(true);
-          });
-        completeUserFormMutation({
-          variables: { userFormId: userFormId },
+        .catch((error) => {
+          setError(true);
         });
-        callAnalytics('action item - form completed');
-        if(stepData?.localeStrings?.richDescription || stepData?.image?.url || stepData?.localeStrings?.richCompletionConfirmation){
-          navigation.replace('YardCongratsScreen', { stepData });
-        }else{
-          setSuccess(true);
-        }
+      completeUserFormMutation({
+        variables: { userFormId: userFormId },
+      });
+      callAnalytics('action item - form completed');
+      if (stepData?.localeStrings?.richDescription || stepData?.image?.url || stepData?.localeStrings?.richCompletionConfirmation) {
+        navigation.replace('YardCongratsScreen', { stepData });
+      } else {
+        setSuccess(true);
       }
+    }
   };
 
 
@@ -235,11 +235,11 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
       variables: { userFormId },
     });
     callAnalytics('action item - form completed');
-    if(stepData?.localeStrings?.richDescription || stepData?.image?.url || stepData?.localeStrings?.richCompletionConfirmation){
+    if (stepData?.localeStrings?.richDescription || stepData?.image?.url || stepData?.localeStrings?.richCompletionConfirmation) {
       navigation.replace('YardCongratsScreen', { stepData });
-    }else{
+    } else {
       setSuccess(true);
-    }  
+    }
   };
 
   const callAnalytics = (stringName) => {
@@ -314,14 +314,14 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
       setInfoWholeImage(null);
       setTermsAndCondition(0)
       pagesSepratingArray[pageNumber]?.nodes?.filter((item) => {
-        if(!firstTitle){
+        if (!firstTitle) {
           firstTitle = true;
           setPageTitileLable(item?.pageTitle);
         }
-        if(item?.question?.isRequired){
-          isRequired.push({id: item?.question?.id, isRequired: item?.question?.isRequired});
+        if (item?.question?.isRequired) {
+          isRequired.push({ id: item?.question?.id, isRequired: item?.question?.isRequired });
         }
-        isRequiredInput.push({id: item?.question?.id, isRequired: item?.question?.isRequired});
+        isRequiredInput.push({ id: item?.question?.id, isRequired: item?.question?.isRequired });
         if (
           ['text', 'email', 'phone-number', 'numeric', 'signature', 'long-text'].includes(
             item?.question?.questionType?.slug.trim()
@@ -347,11 +347,11 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
           count++;
           multiplAndBoxArray.push({ ...item, questionPrompt: item?.question?.localeStrings?.questionPrompt, pageTitle: item?.pageTitle });
         }
-        if(item?.question?.questionType?.slug === 'info-picture-whole-page'){
+        if (item?.question?.questionType?.slug === 'info-picture-whole-page') {
           setInfoWholeImage({ ...item, questionPrompt: item?.question?.localeStrings?.questionPrompt, pageTitle: item?.pageTitle });
           setVisibleInfoWhole(true);
         }
-        if(item?.question?.questionType?.slug === 'terms-and-conditions-question-ui'){
+        if (item?.question?.questionType?.slug === 'terms-and-conditions-question-ui') {
           setCommitToCareAction({ ...item, questionPrompt: item?.question?.localeStrings?.questionPrompt, pageTitle: item?.pageTitle });
           setVisibleCommitToCare(true);
         }
@@ -453,9 +453,9 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
     setInputEnterByUserEnd(questions);
   };
   const handleMultipleItems = (id, ListItems, label, question, i) => {
-    if(isKeyboardOpen){
+    if (isKeyboardOpen) {
       Keyboard?.dismiss();
-    }else{
+    } else {
       setQuestionId(id);
       setVisible(true);
       setquestionsInputValue(label);
@@ -466,18 +466,18 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
   };
 
   const setInputEnterByUserEnd = (questions) => {
-    let IdIs = questions?.id ?  questions?.id : QuestionId;
-    let isRequiredFiled = questions?.isRequired ?  questions?.isRequired : QuestionIsRequired
+    let IdIs = questions?.id ? questions?.id : QuestionId;
+    let isRequiredFiled = questions?.isRequired ? questions?.isRequired : QuestionIsRequired
     const data = inputValue.find((item) => item.label === questions?.label);
-    let textInput =  data?.text ? data?.text : questionsInputValue;
-    const isInputAlready = filledByUser?.find((itemValue)=> itemValue?.id === IdIs);
-    let inputIs = [{isRequired: isRequiredFiled, id: IdIs, text: textInput}];
-    const inputExistIndex = filledByUser?.findIndex(({id})=> id === IdIs)
+    let textInput = data?.text ? data?.text : questionsInputValue;
+    const isInputAlready = filledByUser?.find((itemValue) => itemValue?.id === IdIs);
+    let inputIs = [{ isRequired: isRequiredFiled, id: IdIs, text: textInput }];
+    const inputExistIndex = filledByUser?.findIndex(({ id }) => id === IdIs)
     let combinedInput = [...inputIs, ...filledByUser];
-    if(!isInputAlready){
+    if (!isInputAlready) {
       setFilledByUser([...combinedInput]);
-    }else if(isInputAlready){
-      filledByUser?.splice(inputExistIndex, 1, {isRequired: isRequiredFiled, id: IdIs, text: textInput});
+    } else if (isInputAlready) {
+      filledByUser?.splice(inputExistIndex, 1, { isRequired: isRequiredFiled, id: IdIs, text: textInput });
       setFilledByUser([...filledByUser]);
     }
   }
@@ -503,14 +503,14 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
           id,
         },
       });
-      const result = choiceValue.find(( item, i) => {
+      const result = choiceValue.find((item, i) => {
         if (item?.id === questionsId) {
           choiceValue[i].text = text;
           return Label;
         }
       });
       if (!result) {
-        choiceValue.push({ text, label: Label ,id: QuestionId });
+        choiceValue.push({ text, label: Label, id: QuestionId });
       }
       setChoiceValue([...choiceValue]);
     }
@@ -572,12 +572,13 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
     // if(currentPageNum >= 1 && !success){
     //   getFormQuestions(currentPageNum - 1)
     // }else{
-      navigation.goBack();
+    navigation.goBack();
     // }
   };
 
   return (
     <Screen style={{ backgroundColor: Colors.warmNeutralGround }}>
+      <Header showBackButton customBack={handleBackPress} containerStyle={{ marginTop: 32 }} titleStyle={styles.headerTitle} />
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         style={{ flex: 1 }}
@@ -586,7 +587,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
           <ActivityIndicator style={{ flex: 1 }} color={Colors.boldGreenGround} size="small" />
         ) : (
           <ScrollView style={styles.scrollView}>
-            <Header showBackButton customBack={handleBackPress} titleStyle={styles.headerTitle} />
+
             {state ? (
               <>
                 {success ? (
@@ -666,22 +667,21 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
                       )}
                     </>
                   );
-                })} 
+                })}
 
-              <FlatList
-                data={tempQuestionsList || []}
-                contentContainerStyle={{ paddingBottom: 33 }}
-                showsVerticalScrollIndicator={false}
-                keyExtractor={(item) => item.id}
-                renderItem={({item, index}) => (
-                  <>
-                    {item?.question?.questionType?.slug === 'multiple-choice' ? (
+                <FlatList
+                  data={tempQuestionsList || []}
+                  contentContainerStyle={{ paddingBottom: 33 }}
+                  showsVerticalScrollIndicator={false}
+                  keyExtractor={(item) => item.id}
+                  renderItem={({ item, index }) => (
+                    <>
+                      {item?.question?.questionType?.slug === 'multiple-choice' ? (
                         <View>
                           {item?.questionPrompt && <Text style={styles.questionPromptText}>{item?.questionPrompt}</Text>}
                           <TouchableOpacity
-                            onPress={() =>
-                              {
-                                handleMultipleItems(
+                            onPress={() => {
+                              handleMultipleItems(
                                 item?.question?.id,
                                 item?.question?.template?.values?.nodes,
                                 item?.question?.localeStrings?.label,
@@ -690,26 +690,25 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
                               )
                             }}
                           >
-                            <Text style={{marginBottom:3, marginTop:17}}>{item?.question?.localeStrings?.label}</Text>
-                            <Center style={{borderColor: Colors.primaryGround900, borderRadius:5, borderWidth:0.5, flexDirection:'row',paddingTop: 0, margin: 0,}}>
+                            <Text style={{ marginBottom: 3, marginTop: 17 }}>{item?.question?.localeStrings?.label}</Text>
+                            <Center style={{ borderColor: Colors.primaryGround900, borderRadius: 5, borderWidth: 0.5, flexDirection: 'row', paddingTop: 0, margin: 0, }}>
                               <Input
                                 editable={false}
                                 placeholder={`select ${item?.question?.localeStrings?.label}`}
-                                InputRightElement={<AntDesign style={{marginRight:13}} name="caretdown" size={12} color={Colors.primaryGround900} />}
-                                onTouchStart={() =>
-                                  {
-                                    handleMultipleItems(
-                                      item?.question?.id,
-                                      item?.question?.template?.values?.nodes,
-                                      item?.question?.localeStrings?.label,
-                                      item?.question,
-                                      index
-                                    )
+                                InputRightElement={<AntDesign style={{ marginRight: 13 }} name="caretdown" size={12} color={Colors.primaryGround900} />}
+                                onTouchStart={() => {
+                                  handleMultipleItems(
+                                    item?.question?.id,
+                                    item?.question?.template?.values?.nodes,
+                                    item?.question?.localeStrings?.label,
+                                    item?.question,
+                                    index
+                                  )
                                 }}
                                 style={{
                                   color: Colors.primaryGround900,
                                   marginTop: 10,
-                                  fontSize:15,
+                                  fontSize: 15,
                                   marginBottom: 10,
                                 }}
                                 value={choiceValuehandling(item?.question)}
@@ -720,28 +719,28 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
                             animationType={'slide'}
                             transparent={false}
                             onRequestClose={() => setVisible(false)}
-                            visible={visible}                            
+                            visible={visible}
                           >
                             <View
                               style={{
                                 borderRadius: 20,
                                 width: "100%",
-                                height:'100%',
+                                height: '100%',
                               }}
                             >
-                                <YardAvailableTrees 
-                                  label={label}
-                                  species={choiceListItems || []}
-                                  setVisible={setVisible}
-                                  onPress={(itemData) => handleItemsValue(itemData)}
-                                />
+                              <YardAvailableTrees
+                                label={label}
+                                species={choiceListItems || []}
+                                setVisible={setVisible}
+                                onPress={(itemData) => handleItemsValue(itemData)}
+                              />
                             </View>
                           </Modal>
                         </View>
                       ) : null}
-                  </>
-                )}
-              />
+                    </>
+                  )}
+                />
 
                 {tempQuestionsList?.map((item, i) => {
                   const { question } = item;
@@ -770,14 +769,14 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
                     </>
                   );
                 })}
-                
+
                 {!commitToCareAction && !infoWholeImage ?
-                <Button
-                  disabled={buttonDisabled}
-                  onPress={() => submitButton()}
-                  style={[styles.ButtonTitle,{marginBottom:20}]}
-                  label={submitButtonLable()}
-                /> : null}
+                  <Button
+                    disabled={buttonDisabled}
+                    onPress={() => submitButton()}
+                    style={[styles.ButtonTitle, { marginBottom: 20 }]}
+                    label={submitButtonLable()}
+                  /> : null}
                 <RBSheet
                   ref={sheetRef}
                   height={600}
@@ -802,51 +801,51 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
           </ScrollView>
         )}
         {infoWholeImage &&
-         <Modal
-          animationType={'slide'}
-          transparent={false}
-          onRequestClose={() => setVisibleInfoWhole(false)}
-          visible={visibleInfoWhole}                            
-        >
-          <View
-            style={{
-              borderRadius: 20,
-              width: "100%",
-              height:'100%',
-            }}
+          <Modal
+            animationType={'slide'}
+            transparent={false}
+            onRequestClose={() => setVisibleInfoWhole(false)}
+            visible={visibleInfoWhole}
           >
-              <YardRightTree 
+            <View
+              style={{
+                borderRadius: 20,
+                width: "100%",
+                height: '100%',
+              }}
+            >
+              <YardRightTree
                 infoData={infoWholeImage}
                 setVisible={setVisibleInfoWhole}
-                onPressBack={()=> handleBackPress()}
-                onPress={handleSubmitTerms}
+                onPressBack={() => handleBackPress()}
+                onPress={() => handleSubmitTerms()}
               />
-          </View>
-        </Modal>
+            </View>
+          </Modal>
         }
 
         {commitToCareAction &&
-         <Modal
-          animationType={'slide'}
-          transparent={false}
-          onRequestClose={() => setVisibleCommitToCare(false)}
-          visible={visibleCommitToCare}                            
-        >
-          <View
-            style={{
-              borderRadius: 20,
-              width: "100%",
-              height:'100%',
-            }}
+          <Modal
+            animationType={'slide'}
+            transparent={false}
+            onRequestClose={() => setVisibleCommitToCare(false)}
+            visible={visibleCommitToCare}
           >
-              <CommitCareScreen 
+            <View
+              style={{
+                borderRadius: 20,
+                width: "100%",
+                height: '100%',
+              }}
+            >
+              <CommitCareScreen
                 commitToCareData={commitToCareAction}
                 setVisible={setVisibleCommitToCare}
-                onPressBack={()=> handleBackPress()}
-                onPress={handleSubmitTerms}
+                onPressBack={() => handleBackPress()}
+                onPress={() => handleSubmitTerms()}
               />
-          </View>
-        </Modal>
+            </View>
+          </Modal>
         }
       </KeyboardAvoidingView>
     </Screen>

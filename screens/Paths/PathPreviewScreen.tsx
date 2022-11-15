@@ -182,7 +182,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
                     <Text style={styles.partnerTitleText}>
                         {"IN PARTNERSHIP WITH"}
                     </Text>
-                    <View style={{ marginTop: 64 }}>
+                    <View style={{ marginTop: 102 }}>
                         <TrackPatners
                             labelStyle={[
                                 { color: Colors.boldBlue, textTransform: "capitalize" },
@@ -191,7 +191,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
                             containerStyle={{ marginRight: 23 }}
                             imageStyle={{ marginRight: 23 }}
                             completors={
-                                Data?.userTracks?.nodes?.map(
+                                Data?.partnerTrue?.nodes?.map(
                                     (a: any) => a.user
                                 ) || []
                             }

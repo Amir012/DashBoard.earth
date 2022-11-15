@@ -12,7 +12,7 @@ import { useMutation } from '@apollo/client';
 import { COMPLETE_USER_ACTION } from 'modules/Actions';
 import { images } from 'assets/images';
 import Screen from 'components/Screen';
-import { GET_PROGRAM_TRACK_ACTIONS } from 'modules/Program';
+import { GET_PROGRAM_TRACKS, GET_PROGRAM_TRACK_ACTIONS } from 'modules/Program';
 import { default as ProgressImage } from 'react-native-image-progress';
 import { ActivityIndicator } from 'react-native-paper';
 
@@ -36,7 +36,7 @@ const MoreInfoActionDetail: React.FC<Props> = ({ navigation, route }) => {
   const handleGetStarted = () => {
     completeUserAction({
       variables: { userActionItemId: id },
-      refetchQueries: [GET_PROGRAM_TRACK_ACTIONS],
+      refetchQueries: [GET_PROGRAM_TRACK_ACTIONS, GET_PROGRAM_TRACKS],
     });
     navigation.navigate('ActionScreen', { id: actionId });
   };
@@ -143,8 +143,8 @@ const mdStyles = StyleSheet.create({
     color: Colors.primaryGround900,
     paddingHorizontal: 15,
     marginBottom: 0,
-    width:'100%',
-    alignSelf:'center',
+    width: '100%',
+    alignSelf: 'center',
   },
 });
 

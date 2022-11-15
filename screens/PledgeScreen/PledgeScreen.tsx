@@ -72,12 +72,18 @@ const PledgeScreen: React.FC<Props> = ({ route, navigation }) => {
       actionTitle: stepData?.action?.localeStrings?.title,
     }});
   }
-  const handlePledgeScreen = () => {
-    Share.share({
-      message: `${title}${url}`,
-      url: url,
-    });
+  const handlePledgeScreen = async () => {
     handleAnalytics()
+    await Share.share(
+      {
+        title: `${title}`,
+        message: `${title}\n${url}`,
+      },
+      {
+        dialogTitle: "Share TagWag App",
+        excludedActivityTypes: [],
+      }
+    );
   };
   return (
     <View style={{ backgroundColor: Colors.secondrySkyGround, height: Dimensions.get("screen").height, }}>

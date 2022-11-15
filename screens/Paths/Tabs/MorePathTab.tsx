@@ -23,7 +23,14 @@ import { useSegment } from 'hooks/useSegment';
 import { analytics } from 'services/analytics';
 import Typography from 'constants/Typography';
 
-const MorePathTab = ({ programList, loading, navigation, GroupsData }) => {
+interface Props {
+  programList: any;
+  loading: boolean;
+  navigation: any;
+  GroupsData: any
+}
+
+const MorePathTab: React.FC<Props> = ({ programList, loading, navigation, GroupsData }) => {
   const language = useRecoilValue(LanguageData);
   const subTitle = LanguageTranslation('ALL_PATHS_SUBTITLE', language);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
@@ -37,7 +44,7 @@ const MorePathTab = ({ programList, loading, navigation, GroupsData }) => {
     Segment?.cio?.track(loggedInUserId,{name:'Visited More Paths'});
   }, [])
 
-  const handleNavigation = (item) => {
+  const handleNavigation = (item: any) => {
     analytics.track('navigation - programs preview', {
       $track_name: item?.localeStrings?.name,
     });
@@ -106,12 +113,12 @@ const MorePathTab = ({ programList, loading, navigation, GroupsData }) => {
               bounces={false}
               showsVerticalScrollIndicator={false}
             >
-              {/* <View style={styles.morePathRowView}>
-              <Text style={styles.morePathHeadingText}>
-                {subTitle ? subTitle : 'WHAT’S A PATH?'}
-              </Text>
-              <Union />
-            </View> */}
+              <View style={styles.morePathRowView}>
+                <Text style={styles.morePathHeadingText}>
+                  {subTitle ? subTitle : 'WHAT’S A PATH?'}
+                </Text>
+                <Union />
+              </View>
               <FlatList
                 data={programList}
                 contentContainerStyle={{ marginTop: 16, marginBottom: 40 }}
@@ -143,7 +150,7 @@ const MorePathTab = ({ programList, loading, navigation, GroupsData }) => {
                             ]}
                             completors={
                               item?.partnerTrue?.nodes?.map(
-                                (a) => a.user
+                                (a: any) => a.user
                               ) || []
                             }
                             members
@@ -160,7 +167,7 @@ const MorePathTab = ({ programList, loading, navigation, GroupsData }) => {
                           ]}
                           completors={
                             item?.userTracks?.nodes?.map(
-                              (a) => a.user
+                              (a: any) => a.user
                             ) || []
                           }
                           members
@@ -174,10 +181,6 @@ const MorePathTab = ({ programList, loading, navigation, GroupsData }) => {
                       <Text style={styles.morePathTitle}>
                         {item?.localeStrings?.name}{' '}
                       </Text>
-                      {/* <Text style={[styles.actionCardSubTitleText]}>
-                        {LanguageTranslation('WITH', language)}{' '}
-                        {item?.owner?.displayName}
-                      </Text> */}
                       <Text
                         style={styles.morePathDescription}
                         numberOfLines={3}
@@ -188,8 +191,7 @@ const MorePathTab = ({ programList, loading, navigation, GroupsData }) => {
                     <Button
                       onPress={() => handleNavigation(item)}
                       style={styles.morePathBtn}
-                      // label={LanguageTranslation('Learn_more', language)}
-                      label={'Learn More'}
+                      label={LanguageTranslation('Learn_more', language)}
                     />
                     {item?.new ? (
                       <View style={styles.morePathNewView}>
@@ -209,3 +211,4 @@ const MorePathTab = ({ programList, loading, navigation, GroupsData }) => {
   );
 };
 export default MorePathTab;
+

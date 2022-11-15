@@ -1,12 +1,12 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useApolloClient, useLazyQuery, useQuery } from "@apollo/client";
-import { Platform } from "react-native";
+import { Platform, AppState } from "react-native";
 import { ACCESS_TOKEN } from "services/storage";
 import * as Clipboard from "expo-clipboard";
 import { useSetRecoilState } from "recoil";
 import BottomTabNavigator from "./tabs";
-import * as Updates from 'expo-updates';
+import * as Updates from "expo-updates";
 import {
   BranchParamsList,
   LanguageData,
@@ -36,6 +36,8 @@ import { GET_PROGRAM_TRACK_ACTIONS, GET_USER_LOCATION } from "modules/Program";
 import Colors from "constants/Colors";
 
 export const MainNavigation = ({ navigation }) => {
+  const appState = useRef(AppState.currentState);
+  const [appStateVisible, setAppStateVisible] = useState(appState.current);
   const client = useApolloClient();
   const [isLoggedIn, setLoggedIn] = useState(null);
   const [isAddress, setAddress] = useState(null);
@@ -48,7 +50,9 @@ export const MainNavigation = ({ navigation }) => {
 
   const setBranchParams = useSetRecoilState(BranchParamsList);
   const setLanguageData = useSetRecoilState(LanguageData);
-  const setUserSavedLocationWithBound = useSetRecoilState(UserSavedLocationWithBound);
+  const setUserSavedLocationWithBound = useSetRecoilState(
+    UserSavedLocationWithBound
+  );
   const [createMembership] = useMutation(CREATE_MEMBERSHIP_MUTATION);
 
   const { data, error, loading } = useQuery(VERSION_CHECK, {
@@ -67,8 +71,19 @@ export const MainNavigation = ({ navigation }) => {
 
   const [getUserLocation, { data: locationData, loading: locationLoading }] =
     useLazyQuery(GET_USER_LOCATION, {
-      fetchPolicy: 'no-cache',
+      fetchPolicy: "no-cache",
     });
+
+  useEffect(() => {
+    AppState.addEventListener("change", (nextAppState) => {
+      if (appState?.current === "active") {
+        checkAppUpdates();
+      }
+      if (appState?.current === "inactive") {
+        checkAppUpdates();
+      }
+    });
+  }, []);
 
   useEffect(() => {
     (async () => {
@@ -133,24 +148,19 @@ export const MainNavigation = ({ navigation }) => {
   const checkAppUpdates = async () => {
     if (!__DEV__) {
       try {
-        const update = await Updates.checkForUpdateAsync()
+        const update = await Updates.checkForUpdateAsync();
         if (update?.isAvailable) {
-          updateApp();
+          navigation.navigate("AppAutoUpdateScreen");
         }
       } catch (e) {
         // alert('testing'+JSON.stringify(e));
       }
     }
-  }
-
-  const updateApp = async () => {
-    await Updates.fetchUpdateAsync();
-    Updates.reloadAsync();
-  }
+  };
 
   useEffect(() => {
-    checkAppUpdates()
-  }, [])
+    checkAppUpdates();
+  }, []);
 
   useEffect(() => {
     (async () => {

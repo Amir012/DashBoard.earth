@@ -18,6 +18,7 @@ interface Props {
   timeRequired: any;
   isActive: boolean;
   rejected: boolean;
+  stepData: any;
   // isRequired: boolean;
 }
 
@@ -27,8 +28,15 @@ const Step: React.FC<Props> = ({
   onPressItem,
   isActive,
   rejected,
+  stepData,
   // isRequired,
 }) => {
+  const getIsActive = (stepValue) =>{
+    if(stepValue === 'more-info' || stepValue === 'webview'){
+      return false;
+    }
+    return isActive;
+  }
   if (Platform.OS !== 'android') {
     return (
       <View style={styles.container}>
@@ -47,7 +55,7 @@ const Step: React.FC<Props> = ({
           }
         >
           <TouchableOpacity
-            disabled={isActive}
+            disabled={getIsActive(stepData)}
             style={styles.contentContainer}
             onPress={onPressItem}
           >
@@ -62,7 +70,7 @@ const Step: React.FC<Props> = ({
         </View>
         <TouchableOpacity
           onPress={onPressItem}
-          disabled={isActive}
+          disabled={getIsActive(stepData)}
           style={styles.checkboxWrapper}
         >
           {isActive || rejected ? (
@@ -118,7 +126,7 @@ const Step: React.FC<Props> = ({
         }
       >
         <TouchableOpacity
-          disabled={isActive}
+          disabled={getIsActive(stepData)}
           style={styles.contentContainer}
           onPress={onPressItem}
         >
