@@ -292,7 +292,6 @@ query programTracks($userId: UUID!, $location: GeoJSON) {
     nodes {
       partnerTrue: userTracks(
         first: 4
-        filter: { joinedAt: { isNull: false } }
         orderBy: UPDATED_BY_ASC
         condition: { isPartner: true }
       ) {
