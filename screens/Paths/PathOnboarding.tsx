@@ -95,15 +95,19 @@ const PathOnboarding = ({ navigation, route }) => {
     analytics.track("navigation - programs preview", {
       $track_name: item?.localeStrings?.name,
     });
-    Segment?.cio?.track(loggedInUserId,{name:"navigation - programs preview", data:{
-      $track_name: item?.localeStrings?.name,
-    }});
+    Segment?.cio?.track(loggedInUserId, {
+      name: "navigation - programs preview", data: {
+        $track_name: item?.localeStrings?.name,
+      }
+    });
     analytics.track('Visited Path Preview', {
       $track_name: item?.localeStrings?.name,
     });
-    Segment?.cio?.track(loggedInUserId,{name:"Visited Path Preview", data:{
-      $track_name: item?.localeStrings?.name,
-    }});
+    Segment?.cio?.track(loggedInUserId, {
+      name: "Visited Path Preview", data: {
+        $track_name: item?.localeStrings?.name,
+      }
+    });
     Segment?.cio?.identify(loggedInUserId, {
       $track_name: item?.localeStrings?.name,
       email: loggedInUserEmail,
@@ -275,7 +279,7 @@ const PathOnboarding = ({ navigation, route }) => {
     let array: any = [];
     let finalArray: any = [];
     if (!loading && data) {
-      data?.tracks?.nodes?.filter((item:any) => {
+      data?.tracks?.nodes?.filter((item: any) => {
         let existTrack = array?.find(
           (value: any) => value?.id === item?.id
         );
@@ -338,25 +342,23 @@ const PathOnboarding = ({ navigation, route }) => {
                   actionName: singleActiondata?.action?.title,
                 }
               );
-              Segment.trackWithProperties(
-                "deep linking - taken through onboarding to unavailable path message",
-                {
-                  trackName: singleTrackdata?.track?.name,
-                  actionName: singleActiondata?.action?.title,
+              Segment?.cio?.track(loggedInUserId, {
+                name: 'deep linking - taken through onboarding to unavailable path message', data: {
+                  $track_name: singleTrackdata?.track?.name,
+                  $action_name: singleActiondata?.action?.title
                 }
-              );
+              });
             } else {
               analytics.track("deep linking - unavailable path message", {
                 trackName: singleTrackdata?.track?.name,
                 actionName: singleActiondata?.action?.title,
               });
-              Segment.trackWithProperties(
-                "deep linking - unavailable path message",
-                {
-                  trackName: singleTrackdata?.track?.name,
-                  actionName: singleActiondata?.action?.title,
+              Segment?.cio?.track(loggedInUserId, {
+                name: 'deep linking - unavailable path message', data: {
+                  $track_name: singleTrackdata?.track?.name,
+                  $action_name: singleActiondata?.action?.title
                 }
-              );
+              });
             }
             // SetBranchDeepLink(true);
             setSelectionModal(true);

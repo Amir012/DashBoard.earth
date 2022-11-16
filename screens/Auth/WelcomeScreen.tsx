@@ -191,7 +191,7 @@ const WelcomeScreen: React.FC<Props> = ({ navigation }) => {
     );
     (async () => {
       analytics.track("onboarding - address");
-      Segment?.cio?.track(loggedInUserId,{name:"onboarding - address"});
+      Segment?.cio?.track(loggedInUserId, { name: "onboarding - address" });
       if (ZipData) {
         await AsyncStorage.setItem("ADDRESS", "true");
         if (ParamsList?.trackId || ParamsList?.actionId) {
@@ -201,9 +201,9 @@ const WelcomeScreen: React.FC<Props> = ({ navigation }) => {
               trackName: singleTrackdata?.track?.name,
             }
           );
-          Segment?.cio?.track(loggedInUserId,{
-            name:"deep linking - taken through onboarding to path preview",
-            data:{
+          Segment?.cio?.track(loggedInUserId, {
+            name: "deep linking - taken through onboarding to path preview",
+            data: {
               trackName: singleTrackdata?.track?.name,
             }
           });
@@ -222,6 +222,10 @@ const WelcomeScreen: React.FC<Props> = ({ navigation }) => {
   };
 
   const handleNonResident = () => {
+    analytics.track('onboarding - clicked not an LA resident');
+    Segment?.cio?.trackAnonymous({
+      name: 'onboarding - clicked not an LA resident'
+    });
     navigation.navigate("OnboardingCityScreen", { key: "NonLA" });
   };
 

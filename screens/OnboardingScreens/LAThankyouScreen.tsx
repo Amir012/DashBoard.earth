@@ -7,6 +7,8 @@ import { LanguageTranslation } from 'utils/LanguageData';
 import { useRecoilValue } from 'recoil';
 import { LanguageData } from 'services/state';
 import Button from 'components/Button';
+import { analytics } from 'services/analytics';
+import { useSegment } from 'hooks/useSegment';
 
 interface Props {
   navigation: any;
@@ -15,11 +17,16 @@ interface Props {
 const LAThankYouScreen: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
   const key = route?.params?.key;
+  const { Segment } = useSegment();
 
   const handleGoBack = () => {
     navigation.replace('Onboarding1')
   };
   const handleNext = () => {
+    analytics.track('onboarding - survey button clicked');
+    Segment?.cio?.trackAnonymous({
+      name: 'onboarding - survey button clicked'
+    });
     navigation.navigate('WebView', {
       uri: 'https://docs.google.com/forms/d/e/1FAIpQLSd7F-PS6AxgudVzs3QZhTEmlSKtnXZl7KWI1q3sQSGz6hl7BA/viewform?usp=sf_link',
       key,

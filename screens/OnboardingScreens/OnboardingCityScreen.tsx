@@ -61,6 +61,13 @@ const OnboardingCityScreen: React.FC<Props> = ({ navigation, route }) => {
     if (lastNameError) setLastNameError(undefined);
   }, [email, firstName, lastName]);
 
+  useEffect(() => {
+    analytics.track('onboarding - viewed waitlist page');
+    Segment?.cio?.trackAnonymous({
+      name: 'onboarding - viewed waitlist page'
+    });
+  }, [])
+
   const handleNext = useCallback(() => {
     if (key) {
       if (!isNameValid(firstName)) {
@@ -80,25 +87,29 @@ const OnboardingCityScreen: React.FC<Props> = ({ navigation, route }) => {
       }
     }
     if (key) {
-      analytics.track('joined waitlist', {
+      analytics.track('onboarding - joined waitlist', {
         city: city,
       });
-      Segment.trackWithProperties('joined waitlist', {
-        city: city,
+      Segment?.cio?.trackAnonymous({
+        name: 'onboarding - joined waitlist', data: {
+          city: city,
+        }
       });
     } else {
       analytics.people_set({ $isLAResident: 'true' });
-      analytics.track('joined waitlist', {
+      analytics.track('onboarding - joined waitlist', {
         isLAResident: 'true',
         city: city,
       });
-      Segment.trackWithProperties('joined waitlist', {
-        isLAResident: 'true',
-        city: city,
+      Segment?.cio?.trackAnonymous({
+        name: 'onboarding - joined waitlist', data: {
+          isLAResident: 'true',
+          city: city,
+        }
       });
-      Segment.identifyWithTraits('joined waitlist', {
-        isLAResident: 'true',
-      });
+      // Segment.identifyWithTraits('joined waitlist', {
+      //   isLAResident: 'true',
+      // });
     }
     navigation.navigate('LAThankYouScreen', { key: 'LAFlow' });
   }, [email]);
