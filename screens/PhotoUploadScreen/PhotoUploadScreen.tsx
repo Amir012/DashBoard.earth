@@ -147,19 +147,23 @@ const PhotoUploadScreen = ({ route, navigation }) => {
         objectAttributeOrder_2_Value: selectedSpecies[1]?.name,
         objectAttributeOrder_3_Value: selectedSpecies[2]?.name || '',
       });
-      Segment?.cio?.track(loggedInUserId,{name:'action item - object creation completed', data:{
-        actionTitle: stepDataObject?.action?.localeStrings?.title,
-        actionItemDescription: stepDataObject?.localeStrings?.description,
-        actionObjectTypeAssocation: objectType?.name,
-        objectAttributeOrder_1_Value: selectedSpecies[0]?.name,
-        objectAttributeOrder_2_Value: selectedSpecies[1]?.name,
-        objectAttributeOrder_3_Value: selectedSpecies[2]?.name || '',
-      }});
+      Segment?.cio?.track(loggedInUserId, {
+        name: 'action item - object creation completed', data: {
+          actionTitle: stepDataObject?.action?.localeStrings?.title,
+          actionItemDescription: stepDataObject?.localeStrings?.description,
+          actionObjectTypeAssocation: objectType?.name,
+          objectAttributeOrder_1_Value: selectedSpecies[0]?.name,
+          objectAttributeOrder_2_Value: selectedSpecies[1]?.name,
+          objectAttributeOrder_3_Value: selectedSpecies[2]?.name || '',
+        }
+      });
       if (selectMatureTree && selectMatureTree !== '') {
-        Segment?.cio?.track(loggedInUserId,{name:'action completion - tree registered', data:{
-          action_program_name: singleTrackdata?.track?.name,
-          tree_maturity: selectMatureTree?.name,
-        }});
+        Segment?.cio?.track(loggedInUserId, {
+          name: 'action completion - tree registered', data: {
+            action_program_name: singleTrackdata?.track?.name,
+            tree_maturity: selectMatureTree?.name,
+          }
+        });
         analytics.track('action completion - tree registered', {
           action_program_name: singleTrackdata?.track?.name,
           tree_maturity: selectMatureTree?.name,
@@ -310,9 +314,11 @@ const PhotoUploadScreen = ({ route, navigation }) => {
       analytics.track(actionName, {
         title: title,
       });
-      Segment?.cio?.track(loggedInUserId,{name:actionName, data:{
-        title: title,
-      }});
+      Segment?.cio?.track(loggedInUserId, {
+        name: actionName, data: {
+          title: title,
+        }
+      });
     }
   };
 
@@ -437,22 +443,22 @@ const PhotoUploadScreen = ({ route, navigation }) => {
           <Image resizeMode='contain' style={styles.photoLocationImageForLoading} source={{ uri: imageForLoading }} />
           <View
             style={{
-            width: '100%',
-            height: 151,
-            backgroundColor: Colors.warmNeutralGround,
-            position:'absolute'
-          }}>{imageForLoading &&
-            <Text style={styles.photoLocationTitle}>
-              {'Please wait...\nWhile location is fetching'}
-            </Text>}
+              width: '100%',
+              height: 151,
+              backgroundColor: Colors.warmNeutralGround,
+              position: 'absolute'
+            }}>{imageForLoading &&
+              <Text style={styles.photoLocationTitle}>
+                {LanguageTranslation('PHOTO_WAIT_PROCESSING', language[0])}
+              </Text>}
             <ActivityIndicator
-              style={[{width: '100%',marginTop:100,position:'absolute'}]}
+              style={[{ width: '100%', marginTop: 100, position: 'absolute' }]}
               color={Colors.black}
               size="small"
             />
           </View>
         </View>
-        )}
+      )}
     </View>
   );
 };

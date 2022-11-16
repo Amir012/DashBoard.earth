@@ -163,11 +163,11 @@ const PhotoLocationUpdate = ({ route, navigation }) => {
                     variables: { actionItemId: stepData?.id, photoLocation: locationData },
                   });
                 }
-                await setDataForImage(result, 'Library',locationData);
+                await setDataForImage(result, 'Library', locationData);
                 setLocationFrom('Photo exif data');
               } else {
                 setBtnDis(false);
-                await setDataForImage(result, 'Library',null);
+                await setDataForImage(result, 'Library', null);
                 setLocationFrom('Photo exif data');
               }
             } else if (result?.cancelled) {
@@ -313,7 +313,7 @@ const PhotoLocationUpdate = ({ route, navigation }) => {
     navigation.goBack();
   };
 
-  const setDataForImage = async (result, comingFrom,locationData) => {
+  const setDataForImage = async (result, comingFrom, locationData) => {
     if (result) {
       let location = locationData;
       let latitude, longitude;
@@ -328,7 +328,7 @@ const PhotoLocationUpdate = ({ route, navigation }) => {
         finalDate = new Date().toISOString();
       }
       if (!result?.exif?.GPSLatitude) {
-        if(!location){
+        if (!location) {
           location = await Location.getCurrentPositionAsync({});
         }
         setLatitude(location?.coords?.latitude);
@@ -371,10 +371,10 @@ const PhotoLocationUpdate = ({ route, navigation }) => {
   const generateRNFile = (uri, name) => {
     return uri
       ? new ReactNativeFile({
-          uri,
-          type: mime.lookup(uri) || 'image',
-          name,
-        })
+        uri,
+        type: mime.lookup(uri) || 'image',
+        name,
+      })
       : null;
   };
 
@@ -383,9 +383,11 @@ const PhotoLocationUpdate = ({ route, navigation }) => {
       analytics.track(actionName, {
         title: title,
       });
-      Segment?.cio?.track(loggedInUserId,{ name: actionName, data:{
-        title: title,
-      }});
+      Segment?.cio?.track(loggedInUserId, {
+        name: actionName, data: {
+          title: title,
+        }
+      });
     }
   };
 
@@ -398,14 +400,16 @@ const PhotoLocationUpdate = ({ route, navigation }) => {
       validationStatus: 1,
       userActionId: userActionId,
     });
-    Segment?.cio?.track(loggedInUserId, {name:actionName, data:{
-      validationDetail: locationFrom,
-      actionTitle: stepData?.localeStrings?.title,
-      actionItemDescription: stepData?.itemType?.name,
-      actionItemType: stepData?.itemType?.name,
-      validationStatus: 1,
-      userActionId: userActionId,
-    }});
+    Segment?.cio?.track(loggedInUserId, {
+      name: actionName, data: {
+        validationDetail: locationFrom,
+        actionTitle: stepData?.localeStrings?.title,
+        actionItemDescription: stepData?.itemType?.name,
+        actionItemType: stepData?.itemType?.name,
+        validationStatus: 1,
+        userActionId: userActionId,
+      }
+    });
   };
 
   const handlePress = async (treeIdIs) => {
@@ -547,22 +551,22 @@ const PhotoLocationUpdate = ({ route, navigation }) => {
           <Image resizeMode='contain' style={styles.photoLocationImageForLoading} source={{ uri: imageForLoading }} />
           <View
             style={{
-            width: '100%',
-            height: 151,
-            backgroundColor: Colors.warmNeutralGround,
-            position:'absolute'
-          }}>{imageForLoading &&
-            <Text style={styles.photoLocationTitle}>
-              {'Please wait...\nWhile processing'}
-            </Text>}
+              width: '100%',
+              height: 151,
+              backgroundColor: Colors.warmNeutralGround,
+              position: 'absolute'
+            }}>{imageForLoading &&
+              <Text style={styles.photoLocationTitle}>
+                {LanguageTranslation('PHOTO_WAIT_PROCESSING', language[0])}
+              </Text>}
             <ActivityIndicator
-              style={[{width: '100%',marginTop:100,position:'absolute'}]}
+              style={[{ width: '100%', marginTop: 100, position: 'absolute' }]}
               color={Colors.black}
               size="small"
             />
           </View>
         </View>
-     )}
+      )}
     </View>
   );
 };

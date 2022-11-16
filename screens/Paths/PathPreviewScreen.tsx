@@ -79,7 +79,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
         setLoading(true);
         setDisabledMe(false);
         analytics.track("onboarding - complete");
-        Segment?.cio?.track(loggedInUserId,{name:"onboarding - complete"});
+        Segment?.cio?.track(loggedInUserId, { name: "onboarding - complete" });
         if (alreadyEnrolled) {
             setLoading(false);
             navigation.navigate("Root");
@@ -99,9 +99,11 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
                     analytics.track("program - membership", {
                         $track_name: Data?.localeStrings?.name,
                     });
-                    Segment?.cio?.track(loggedInUserId,{name:"program - membership", data:{
-                        $track_name: Data?.localeStrings?.name,
-                    }});
+                    Segment?.cio?.track(loggedInUserId, {
+                        name: "program - membership", data: {
+                            $track_name: Data?.localeStrings?.name,
+                        }
+                    });
                     if (hasBranchDeepLinkValue === false && ParamsList?.trackId) {
                         setDeepLinkModal(true);
                         navigation.navigate("ProgramCongrats", {
@@ -128,31 +130,35 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
             analytics.track("notifications preferences", {
                 "notifcations settings": "yes",
             });
-            Segment?.cio?.track(loggedInUserId,{name:"notifications preferences", data:{
-                "notifcations settings": "yes",
-            }});
+            Segment?.cio?.track(loggedInUserId, {
+                name: "notifications preferences", data: {
+                    "notifcations settings": "yes",
+                }
+            });
             Segment?.cio?.identify(loggedInUserId, {
                 "notifcations settings": "yes",
-                email:loggedInUserEmail,
+                email: loggedInUserEmail,
             });
         } else if (permission?.status === "denied") {
             analytics.people_set({ $notifcations_preferences: "no" });
             analytics.track("notifications preferences", {
                 "notifcations settings": "no",
             });
-            Segment?.cio?.track(loggedInUserId,{name:"notifications preferences", data:{
-                "notifcations settings": "no",
-            }});
+            Segment?.cio?.track(loggedInUserId, {
+                name: "notifications preferences", data: {
+                    "notifcations settings": "no",
+                }
+            });
             Segment?.cio?.identify(loggedInUserId, {
                 "notifcations settings": "no",
-                email:loggedInUserEmail,
+                email: loggedInUserEmail,
             });
         }
     };
 
     useEffect(() => {
         analytics.track("splash screen");
-        Segment?.cio?.track(loggedInUserId,{name:"splash screen"});
+        Segment?.cio?.track(loggedInUserId, { name: "splash screen" });
     }, []);
 
     const handleBack = () => {
@@ -176,13 +182,13 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
                     <TouchableOpacity style={styles.previewBackButton} onPress={handleBack}>
                         <BackWhite width={24} />
                     </TouchableOpacity>
-                    <Text style={styles.trackTitleText} numberOfLines={1}>
+                    <Text style={styles.trackTitleText} numberOfLines={2}>
                         {Data?.localeStrings?.name}
                     </Text>
                     <Text style={styles.partnerTitleText}>
                         {"IN PARTNERSHIP WITH"}
                     </Text>
-                    <View style={{ marginTop: 102 }}>
+                    <View style={{ marginTop: 52 }}>
                         <TrackPatners
                             labelStyle={[
                                 { color: Colors.boldBlue, textTransform: "capitalize" },
