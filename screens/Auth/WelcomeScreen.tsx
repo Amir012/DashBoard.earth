@@ -190,8 +190,19 @@ const WelcomeScreen: React.FC<Props> = ({ navigation }) => {
       (item: any) => parseInt(zipCode) === item?.zip
     );
     (async () => {
-      analytics.track("onboarding - address");
-      Segment?.cio?.track(loggedInUserId, { name: "onboarding - address" });
+      analytics.track(
+        'onboarding - address',
+        {
+          city: cityName || '',
+          zipCode: zipCode || '',
+        }
+      );
+      Segment?.cio?.track(loggedInUserId, {
+        name: "onboarding - address", data: {
+          city: cityName || '',
+          zipCode: zipCode || '',
+        }
+      });
       if (ZipData) {
         await AsyncStorage.setItem("ADDRESS", "true");
         if (ParamsList?.trackId || ParamsList?.actionId) {

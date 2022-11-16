@@ -300,12 +300,14 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingTop: 15,
+    marginTop: 65
   },
   updateBottomContent: {
     width: '100%',
     alignItems: 'center',
-    marginVertical: 10,
+    marginTop: 10,
     paddingHorizontal: 25,
+    marginBottom: 58,
   },
   updateOnboardingText: {
     ...Typography.SubHeader1,
