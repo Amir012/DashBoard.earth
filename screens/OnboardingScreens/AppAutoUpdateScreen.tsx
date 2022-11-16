@@ -14,21 +14,24 @@ interface Props {
 }
 
 const AppAutoUpdateScreen: React.FC<Props> = () => {
-  // useEffect(() => {
-  //   (async () => {
-  //     try {
-  //       await Updates.fetchUpdateAsync();
-  //       await Updates.reloadAsync();
-  //     } catch (e) {
-  //       await Updates.reloadAsync();
-  //     }
-  //   })();
-  // });
+  useEffect(() => {
+    (async () => {
+      try {
+        await Updates.fetchUpdateAsync();
+        await Updates.reloadAsync();
+      } catch (e) {
+        await Updates.reloadAsync();
+      }
+    })();
+  });
 
   return (
     <View style={styles.updateContainer}>
       <ScrollView
-        contentContainerStyle={{ flexGrow: 1, backgroundColor: Colors.warmNeutralGround }}
+        contentContainerStyle={{
+          flexGrow: 1,
+          backgroundColor: Colors.warmNeutralGround,
+        }}
         bounces={false}
       >
         <Header
@@ -38,7 +41,7 @@ const AppAutoUpdateScreen: React.FC<Props> = () => {
         />
         <View style={{ marginTop: 71 }}>
           <TitleText style={styles.updateOnboardingText}>
-            Please wait...{"\n"}The app is about to {"\n"} update to the latest {" "}
+            Please wait...{"\n"}The app is about to {"\n"} update to the latest{" "}
             {"\n"}Version.
           </TitleText>
         </View>
