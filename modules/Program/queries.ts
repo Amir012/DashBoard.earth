@@ -938,6 +938,19 @@ export const GET_PROGRAM_TRACK_ACTIONS = gql`
       }
     }
     track(id: $trackId) {
+      partnerTrue: userTracks(
+        first: 4
+        orderBy: UPDATED_BY_ASC
+        condition: { isPartner: true }
+      ) {
+        totalCount
+        nodes {
+          user {
+            displayName
+            profilePicture
+          }
+        }
+      }
       localeStrings {
         name
         description
