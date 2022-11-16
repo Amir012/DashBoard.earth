@@ -4,10 +4,10 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import Header from 'components/Header';
 import TitleText from 'components/TitleText';
 import Button from 'components/Button';
-import { images } from 'assets/images';
 import * as Linking from 'expo-linking';
 import Constants from 'expo-constants';
 import { styles } from './styles';
+import Colors from 'constants/Colors';
 
 interface Props {
   route: any;
@@ -33,12 +33,12 @@ const AppUpdateScreen: React.FC<Props> = () => {
           titleStyle={styles.updateHeaderTitle}
         />
         <View style={styles.updateContent}>
-          <Image source={images.onboarding1} />
           <TitleText style={styles.updateOnboardingText}>
-            Please update{'\n'} the app to {'\n'}continue using {'\n'}Dashboard Earth
+            Please update the app{'\n'} to continue using {'\n'}Dashboard. earth
           </TitleText>
           <View style={styles.updateBottomContent}>
             <Button
+              style={{ backgroundColor: Colors.lightGreen }}
               type="primary"
               label="update"
               onPress={() => {
