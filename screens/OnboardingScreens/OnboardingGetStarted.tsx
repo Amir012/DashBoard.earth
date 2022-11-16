@@ -167,6 +167,10 @@ const OnboardingWelcome: React.FC<Props> = ({ navigation }) => {
   };
 
   const handleNonResident = () => {
+    analytics.track('onboarding - clicked not an LA resident');
+    Segment?.cio?.trackAnonymous({
+      name: 'onboarding - clicked not an LA resident'
+    });
     navigation.navigate('OnboardingCityScreen', { key: 'NonLA' });
   };
 

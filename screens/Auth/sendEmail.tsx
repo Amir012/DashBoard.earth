@@ -1,7 +1,7 @@
 import React from 'react';
 import {
   Image,
-  SafeAreaView,
+  View,
   ScrollView,
   KeyboardAvoidingView,
   Platform,
@@ -28,7 +28,7 @@ const SendEmailScreen: React.FC<Props> = ({ navigation }) => {
   };
   return (
     <Screen style={styles.sendEmailContainer}>
-      <SafeAreaView style={styles.sendEmailContainer}>
+      <View style={{ marginTop: 52, backgroundColor: Colors.warmNeutralGround, flex: 1 }}>
         <Header
           showBackButton
           titleStyle={{ color: Colors.mainlyGreen }}
@@ -60,7 +60,7 @@ const SendEmailScreen: React.FC<Props> = ({ navigation }) => {
             />
           </ScrollView>
         </KeyboardAvoidingView>
-      </SafeAreaView>
+      </View>
     </Screen>
   );
 };
