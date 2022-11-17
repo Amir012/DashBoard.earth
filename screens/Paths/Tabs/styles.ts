@@ -44,7 +44,7 @@ export const styles = StyleSheet.create({
     backgroundColor: Colors.boldBlue,
   },
   myPathImg: {
-    height: 106,
+    height: 156,
     width: '100%',
     borderTopLeftRadius: 10,
     borderTopRightRadius: 10,
@@ -176,7 +176,7 @@ export const styles = StyleSheet.create({
   },
   morePathImage: {
     width: '100%',
-    height: 110,
+    height: 156,
     borderTopLeftRadius: 13,
     borderTopRightRadius: 13,
   },

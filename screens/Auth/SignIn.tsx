@@ -62,7 +62,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
       fetchPolicy: 'no-cache',
     });
 
-    const [getUserDisplayName, { data: userData, loading: userDataLoading }] =
+  const [getUserDisplayName, { data: userData, loading: userDataLoading }] =
     useLazyQuery(CURRENT_USER_DISPLAY_NAME, {
       fetchPolicy: 'no-cache',
     });
@@ -78,13 +78,12 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
 
   useEffect(() => {
     if (locationData && !locationLoading && userData) {
-      console.log(userData);
       setUserSavedLocationWithBound(locationData);
       Segment?.cio?.identify(userData?.getCurrentUser?.id, {
-          first_name: userData?.getCurrentUser?.userSetting?.firstName,
-          last_name: userData?.getCurrentUser?.userSetting?.lastName,
-          email: email,
-        });
+        first_name: userData?.getCurrentUser?.userSetting?.firstName,
+        last_name: userData?.getCurrentUser?.userSetting?.lastName,
+        email: email,
+      });
       setLoading(false);
       navigation.replace('Root');
     }
