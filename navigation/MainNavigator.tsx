@@ -148,8 +148,10 @@ export const MainNavigation = ({ navigation }) => {
   const checkAppUpdates = async () => {
     if (!__DEV__) {
       try {
-        const update = await Updates.checkForUpdateAsync();
-        if (update?.isAvailable) {
+        const { isAvailable } = await Updates.checkForUpdateAsync();
+        const { isNew } = await Updates.fetchUpdateAsync();
+
+        if (isAvailable && isNew) {
           navigation.navigate("AppAutoUpdateScreen");
         }
       } catch (e) {
