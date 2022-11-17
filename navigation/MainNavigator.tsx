@@ -76,12 +76,7 @@ export const MainNavigation = ({ navigation }) => {
 
   useEffect(() => {
     AppState.addEventListener("change", (nextAppState) => {
-      if (appState?.current === "active") {
-        checkAppUpdates();
-      }
-      if (appState?.current === "inactive") {
-        checkAppUpdates();
-      }
+      checkAppUpdates();
     });
   }, []);
 
@@ -152,7 +147,7 @@ export const MainNavigation = ({ navigation }) => {
         const { isNew } = await Updates.fetchUpdateAsync();
 
         if (isAvailable && isNew) {
-          navigation.navigate("AppAutoUpdateScreen");
+          navigation.navigate("AppUpdateScreen");
         }
       } catch (e) {
         // alert('testing'+JSON.stringify(e));
