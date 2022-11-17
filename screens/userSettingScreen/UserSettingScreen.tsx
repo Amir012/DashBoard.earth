@@ -69,13 +69,15 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
       analytics.people_set({
         selected_language: 'en-us',
       });
-      Segment?.cio?.identify(loggedInUserId, {
-        'Selected language': 'en-us',
-        email: loggedInUserEmail
+      // Segment?.cio?.identify(loggedInUserId, {
+      //   'Selected language': 'en-us',
+      //   email: loggedInUserEmail
+      // });
+      Segment?.cio?.track(loggedInUserId, {
+        name: 'selected language', data: {
+          selected_language: 'en-us',
+        }
       });
-      Segment?.cio?.track(loggedInUserId,{name:'selected language', data:{
-        selected_language: 'en-us',
-      }});
       setLanguage('en-us');
       Updates.reloadAsync();
     })();
@@ -89,13 +91,15 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
       analytics.people_set({
         selected_language: 'es-mx',
       });
-      Segment?.cio?.identify(loggedInUserId, {
-        'Selected language': 'es-mx',
-        email: loggedInUserEmail
+      // Segment?.cio?.identify(loggedInUserId, {
+      //   'Selected language': 'es-mx',
+      //   email: loggedInUserEmail
+      // });
+      Segment?.cio?.track(loggedInUserId, {
+        name: 'selected language', data: {
+          selected_language: 'es-mx',
+        }
       });
-      Segment?.cio?.track(loggedInUserId,{name:'selected language', data:{
-        selected_language: 'es-mx',
-      }});
       setLanguage('es-mx');
       Updates.reloadAsync();
     })();
@@ -146,7 +150,7 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
       resetList();
       BranchParams();
       analytics.track('logout', { 'logged in': false });
-      Segment?.cio?.track(loggedInUserId,{name:'logout', data:{ 'logged in': false }});
+      Segment?.cio?.track(loggedInUserId, { name: 'logout', data: { 'logged in': false } });
       analytics.reset();
       // Segment.reset();
     });

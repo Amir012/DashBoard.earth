@@ -108,10 +108,10 @@ const PathOnboarding = ({ navigation, route }) => {
         $track_name: item?.localeStrings?.name,
       }
     });
-    Segment?.cio?.identify(loggedInUserId, {
-      $track_name: item?.localeStrings?.name,
-      email: loggedInUserEmail,
-    });
+    // Segment?.cio?.identify(loggedInUserId, {
+    //   $track_name: item?.localeStrings?.name,
+    //   email: loggedInUserEmail,
+    // });
     navigation.navigate('PathPreviewScreen', { param: item, GroupsData });
   };
 

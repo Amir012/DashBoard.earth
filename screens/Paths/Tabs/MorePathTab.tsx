@@ -41,7 +41,7 @@ const MorePathTab: React.FC<Props> = ({ programList, loading, navigation, Groups
   let totalCount = 10;
   useEffect(() => {
     analytics.track('Visited More Paths');
-    Segment?.cio?.track(loggedInUserId,{name:'Visited More Paths'});
+    Segment?.cio?.track(loggedInUserId, { name: 'Visited More Paths' });
   }, [])
 
   const handleNavigation = (item: any) => {
@@ -49,21 +49,25 @@ const MorePathTab: React.FC<Props> = ({ programList, loading, navigation, Groups
       $track_name: item?.localeStrings?.name,
     });
     Segment?.cio?.track(loggedInUserId,
-      {name:'navigation - programs preview', 
-      data:{
-        $track_name: item?.localeStrings?.name,
-      }});
+      {
+        name: 'navigation - programs preview',
+        data: {
+          $track_name: item?.localeStrings?.name,
+        }
+      });
     analytics.track('Visited Path Preview', {
       $track_name: item?.localeStrings?.name,
     });
     Segment?.cio?.track(loggedInUserId,
-      {name:'Visited Path Preview', data:{
-        $track_name: item?.localeStrings?.name,
-      }});
-    Segment?.cio?.identify(loggedInUserId, {
-      $track_name: item?.localeStrings?.name,
-      email: loggedInUserEmail
-    });
+      {
+        name: 'Visited Path Preview', data: {
+          $track_name: item?.localeStrings?.name,
+        }
+      });
+    // Segment?.cio?.identify(loggedInUserId, {
+    //   $track_name: item?.localeStrings?.name,
+    //   email: loggedInUserEmail
+    // });
     navigation.navigate('PathPreviewScreenTab', { param: item, GroupsData });
   };
 

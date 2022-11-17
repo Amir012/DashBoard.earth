@@ -69,13 +69,15 @@ const ProgramScreen: React.FC<Props> = ({ navigation, route }) => {
     analytics.track('navigation - programs preview', {
       track_name: item?.localeStrings?.name,
     });
-    Segment?.cio?.track(loggedInUserId,{name:'navigation - programs preview', data:{
-      track_name: item?.localeStrings?.name,
-    }});
-    Segment?.cio?.identify(loggedInUserId, {
-      track_name: item?.localeStrings?.name,
-      email: loggedInUserEmail
+    Segment?.cio?.track(loggedInUserId, {
+      name: 'navigation - programs preview', data: {
+        track_name: item?.localeStrings?.name,
+      }
     });
+    // Segment?.cio?.identify(loggedInUserId, {
+    //   track_name: item?.localeStrings?.name,
+    //   email: loggedInUserEmail
+    // });
     navigation.navigate('ProgramDetailScreen', { param: item, GroupsData });
   };
 
@@ -85,7 +87,7 @@ const ProgramScreen: React.FC<Props> = ({ navigation, route }) => {
       fetchPolicy: 'no-cache',
     }
   );
-  
+
 
   const [getGroups, { data: GroupsData }] = useLazyQuery(GET_GROUPS, {
     fetchPolicy: 'no-cache',
@@ -314,8 +316,9 @@ const ProgramScreen: React.FC<Props> = ({ navigation, route }) => {
                   actionName: singleActiondata?.action?.title,
                 }
               );
-              Segment?.cio?.track(loggedInUserId,{name:'deep linking - taken through onboarding to unavailable path message',
-                data:{
+              Segment?.cio?.track(loggedInUserId, {
+                name: 'deep linking - taken through onboarding to unavailable path message',
+                data: {
                   trackName: singleTrackdata?.track?.name,
                   actionName: singleActiondata?.action?.title,
                 }
@@ -325,8 +328,9 @@ const ProgramScreen: React.FC<Props> = ({ navigation, route }) => {
                 trackName: singleTrackdata?.track?.name,
                 actionName: singleActiondata?.action?.title,
               });
-              Segment?.cio?.track(loggedInUserId,{name:'deep linking - unavailable path message',
-                data:{
+              Segment?.cio?.track(loggedInUserId, {
+                name: 'deep linking - unavailable path message',
+                data: {
                   trackName: singleTrackdata?.track?.name,
                   actionName: singleActiondata?.action?.title,
                 }

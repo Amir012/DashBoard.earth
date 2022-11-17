@@ -184,10 +184,10 @@ const PathDiscoverScreen = ({ navigation, route }) => {
           $track_name: route?.params?.child?.trackName,
         }
       });
-      Segment?.cio?.identify(loggedInUserId, {
-        'Track_name': route?.params?.child?.trackName,
-        email: loggedInUserEmail
-      });
+      // Segment?.cio?.identify(loggedInUserId, {
+      //   'Track_name': route?.params?.child?.trackName,
+      //   email: loggedInUserEmail
+      // });
       navigation.navigate('Root', {
         screen: mainScreen ? mainScreen : 'Programs',
         params: {
