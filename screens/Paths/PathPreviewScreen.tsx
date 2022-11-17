@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { View, Text, ScrollView, Image, TouchableOpacity } from 'react-native';
+import { View, Text, ScrollView, Image, TouchableOpacity, Dimensions } from 'react-native';
 import { mdStyles, styles } from './styles';
 import BackWhite from "assets/svg/BackWhite.svg";
 import Button from 'components/Button';
@@ -148,7 +148,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
                 name: "notifications preferences", data: {
                     "notifcations settings": "no",
                 }
-            });
+                });
             // Segment?.cio?.identify(loggedInUserId, {
             //     "notifcations settings": "no",
             //     email:loggedInUserEmail,
@@ -164,16 +164,91 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
     const handleBack = () => {
         navigation.pop();
     };
+    const windowWidth = Dimensions.get('window').width;
     return (
         <View style={styles.previewMain}>
             <ScrollView style={styles.previewScroll} showsVerticalScrollIndicator={false} bounces={false}>
-                <ProgressImage
-                    renderIndicator={() => (
-                        <ActivityIndicator color={Colors.boldGreenGround} style={{ marginTop: 180 }} />
-                    )}
-                    style={styles.trackImage}
-                    source={{ uri: Data?.photo?.url }}
-                />
+                {
+                    windowWidth < 380 ? (
+                        <>
+                            {
+                                Data?.localeStrings?.name?.length >= 21 ? (
+                                    <ProgressImage
+                                        renderIndicator={() => (
+                                            <ActivityIndicator color={Colors.boldGreenGround} style={{ marginTop: 180 }} />
+                                        )}
+                                        style={styles.trackImageOne}
+                                        source={{ uri: Data?.photo?.url }}
+                                    />
+                                ) : (
+                                    <ProgressImage
+                                        renderIndicator={() => (
+                                            <ActivityIndicator color={Colors.boldGreenGround} style={{ marginTop: 180 }} />
+                                        )}
+                                        style={styles.trackImage}
+                                        source={{ uri: Data?.photo?.url }}
+                                    />
+                                )
+                            }
+                        </>
+                    ) : (
+                        <>
+                            {
+                                Data?.localeStrings?.name?.length > 23 ? (
+                                    <ProgressImage
+                                        renderIndicator={() => (
+                                            <ActivityIndicator color={Colors.boldGreenGround} style={{ marginTop: 180 }} />
+                                        )}
+                                        style={styles.trackImageOne}
+                                        source={{ uri: Data?.photo?.url }}
+                                    />
+                                ) : (
+                                    <ProgressImage
+                                        renderIndicator={() => (
+                                            <ActivityIndicator color={Colors.boldGreenGround} style={{ marginTop: 180 }} />
+                                        )}
+                                        style={styles.trackImage}
+                                        source={{ uri: Data?.photo?.url }}
+                                    />
+                                )
+                            }</>
+                    )
+                }
+                {
+                    windowWidth < 380 ? (
+                        <>
+                            {
+                                Data?.localeStrings?.name?.length >= 21 ? (
+                                    <Image
+                                        source={require('../../assets/images/previewBackground.png')}
+                                        style={styles.previewHeaderImageOne}
+                                    />
+                                ) : (
+                                    <Image
+                                        source={require('../../assets/images/previewBackground.png')}
+                                        style={styles.previewHeaderImage}
+                                    />
+                                )
+                            }
+                        </>
+                    ) : (
+                        <>
+                            {
+                                Data?.localeStrings?.name?.length > 23 ? (
+                                    <Image
+                                        source={require('../../assets/images/previewBackground.png')}
+                                        style={styles.previewHeaderImageOne}
+                                    />
+                                ) : (
+                                    <Image
+                                        source={require('../../assets/images/previewBackground.png')}
+                                        style={styles.previewHeaderImage}
+                                    />
+                                )
+                            }
+                        </>
+                    )
+                }
                 <Image
                     source={require('../../assets/images/previewBackground.png')}
                     style={styles.previewHeaderImage}
@@ -182,13 +257,41 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
                     <TouchableOpacity style={styles.previewBackButton} onPress={handleBack}>
                         <BackWhite width={24} />
                     </TouchableOpacity>
-                    <Text style={styles.trackTitleText} numberOfLines={1}>
-                        {Data?.localeStrings?.name}
-                    </Text>
+                    {
+                        windowWidth < 380 ? (
+                            <>
+                                {
+                                    Data?.localeStrings?.name?.length >= 21 ? (
+                                        <Text style={styles.trackTitleText} numberOfLines={2}>
+                                            {Data?.localeStrings?.name}
+                                        </Text>
+                                    ) : (
+                                        <Text style={styles.trackTitleText} numberOfLines={1}>
+                                            {Data?.localeStrings?.name}
+                                        </Text>
+                                    )
+                                }
+                            </>
+                        ) : (
+                            <>
+                                {
+                                    Data?.localeStrings?.name?.length > 23 ? (
+                                        <Text style={styles.trackTitleText} numberOfLines={2}>
+                                            {Data?.localeStrings?.name}
+                                        </Text>
+                                    ) : (
+                                        <Text style={styles.trackTitleText} numberOfLines={1}>
+                                            {Data?.localeStrings?.name}
+                                        </Text>
+                                    )
+                                }
+                            </>
+                        )
+                    }
                     <Text style={styles.partnerTitleText}>
                         {"IN PARTNERSHIP WITH"}
                     </Text>
-                    <View style={{ marginTop: 102 }}>
+                    <View style={{ marginTop: 52 }}>
                         <TrackPatners
                             labelStyle={[
                                 { color: Colors.boldBlue, textTransform: "capitalize" },

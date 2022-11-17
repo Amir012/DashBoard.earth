@@ -285,34 +285,35 @@ export const styles = StyleSheet.create({
 
   // App Update Screen
   updateHeader: {
-    marginTop: 25,
+    marginTop: 71,
   },
   updateContainer: {
     flex: 1,
-    backgroundColor: Colors.lightGround400,
+    backgroundColor: Colors.warmNeutralGround,
   },
   updateHeaderTitle: {
-    fontSize: 24,
-    color: Colors.onboardingTitle,
+    ...Typography.SubHeader1,
+    color: Colors.primaryGround900,
   },
   updateContent: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingTop: 15,
+    marginTop: 65
   },
   updateBottomContent: {
     width: '100%',
     alignItems: 'center',
-    marginVertical: 10,
+    marginTop: 10,
     paddingHorizontal: 25,
+    marginBottom: 58,
   },
   updateOnboardingText: {
+    ...Typography.SubHeader1,
     textAlign: 'center',
-    fontSize: 32,
-    padding: 15,
-    fontWeight: 'bold',
-    color: Colors.textColor,
+    color: Colors.primaryGround900,
+    marginHorizontal: 26,
     textTransform: 'none',
   },
 });

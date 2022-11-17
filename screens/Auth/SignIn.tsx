@@ -78,7 +78,6 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
 
   useEffect(() => {
     if (locationData && !locationLoading && userData) {
-      console.log(userData);
       setUserSavedLocationWithBound(locationData);
       // Segment?.cio?.identify(userData?.getCurrentUser?.id, {
       //     first_name: userData?.getCurrentUser?.userSetting?.firstName,

@@ -18,7 +18,7 @@ export const styles = StyleSheet.create({
   // Path Preview Screen 
   previewMain: {
     flex: 1,
-    paddingTop:35,
+    paddingTop: 35,
     backgroundColor: Colors.boldBlue
   },
   previewScroll: {
@@ -26,7 +26,13 @@ export const styles = StyleSheet.create({
     backgroundColor: Colors.warmNeutralGround
   },
   previewHeaderImage: {
-    height: 250,
+    height: 220,
+    width: '100%',
+    position: 'absolute',
+    marginTop: -40
+  },
+  previewHeaderImageOne: {
+    height: 230,
     width: '100%',
     position: 'absolute',
     marginTop: -10
@@ -49,7 +55,11 @@ export const styles = StyleSheet.create({
     marginTop: 10
   },
   trackImage: {
-    height: 361,
+    height: 280,
+    width: '100%',
+  },
+  trackImageOne: {
+    height: 310,
     width: '100%',
   },
   previewDescription: {
