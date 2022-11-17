@@ -95,11 +95,11 @@ const PathTabBar: React.FC<TabProps> = ({ navigation, children, initialPath, rou
     language
   );
 
-  useEffect(()=>{
-    if(initialPath === true){
+  useEffect(() => {
+    if (initialPath === true) {
       handleMemberPress();
     }
-  },[])
+  }, [])
 
   useEffect(() => {
     if (route?.params?.child?.trackId && deeplinkModalValue === false) {
@@ -107,13 +107,15 @@ const PathTabBar: React.FC<TabProps> = ({ navigation, children, initialPath, rou
       analytics.track('program detail page - open', {
         $track_name: route?.params?.child?.trackName,
       });
-      Segment?.cio?.track(loggedInUserId,{name:'program detail page - open', data:{
-        $track_name: route?.params?.child?.trackName,
-      }});
-      Segment?.cio?.identify(loggedInUserId, {
-        $track_name: route?.params?.child?.trackName,
-        email: loggedInUserEmail
+      Segment?.cio?.track(loggedInUserId, {
+        name: 'program detail page - open', data: {
+          $track_name: route?.params?.child?.trackName,
+        }
       });
+      // Segment?.cio?.identify(loggedInUserId, {
+      //   $track_name: route?.params?.child?.trackName,
+      //   email: loggedInUserEmail
+      // });
       navigation.navigate('ProgramsDetail', {
         ownerId: route?.params?.child?.ownerId,
         trackId: route?.params?.child?.trackId,

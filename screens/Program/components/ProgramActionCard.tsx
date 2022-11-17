@@ -10,7 +10,7 @@ import { analytics } from 'services/analytics';
 import { useSegment } from 'hooks/useSegment';
 import AttentionBellIcon from 'assets/svg/AttentionBellToday.svg';
 import { styles } from './styles';
-interface Props {}
+interface Props { }
 const ProgramActionCard: React.FC<Props> = ({
   screenName,
   onPress,
@@ -31,13 +31,15 @@ const ProgramActionCard: React.FC<Props> = ({
       analytics.track('program detail page - open', {
         $track_name: item?.localeStrings?.name,
       });
-      Segment?.cio?.track(loggedInUserId,{name:'program detail page - open', data:{
-        $track_name: item?.localeStrings?.name,
-      }});
-      Segment?.cio?.identify(loggedInUserId, {
-        $track_name: item?.localeStrings?.name,
-        email: loggedInUserEmail
+      Segment?.cio?.track(loggedInUserId, {
+        name: 'program detail page - open', data: {
+          $track_name: item?.localeStrings?.name,
+        }
       });
+      // Segment?.cio?.identify(loggedInUserId, {
+      //   $track_name: item?.localeStrings?.name,
+      //   email: loggedInUserEmail
+      // });
       setOwnerId(item?.ownerId);
       setTrackId(item?.id);
       navigation.navigate('ProgramsDetail', {

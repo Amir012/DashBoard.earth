@@ -59,6 +59,7 @@ import ProgramDetailActionCard from "./components/ProgramDetailActionCard";
 import ObjectCard from "./components/ObjectCard";
 import { USER_INPUT_OBJECT_IMPACTS } from "modules/Objects";
 import SocialCard from "./components/SocialCard";
+import TrackPatners from "components/TrackPatners";
 interface Props {
   route: {
     params: {
@@ -397,6 +398,26 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
                 {displayOwner}
               </Text>
             </View>
+            {/* <View style={{ marginTop: 0 }}>
+              <TrackPatners
+                labelStyle={[
+                  { color: Colors.boldBlue, textTransform: "capitalize" },
+                  Typography.memberText,
+                ]}
+                containerStyle={{ marginRight: 23, backgroundColor: 'red' }}
+                imageStyle={{ marginRight: 23 }}
+                completors={
+                  data?.track?.partnerTrue?.nodes?.map(
+                    (a: any) => a.user
+                  ) || []
+                }
+                members
+                totalCount={
+                  data?.track?.partnerTrue?.totalCount ??
+                  "undefined"
+                }
+              />
+            </View> */}
 
             {trackDetail?.icon?.url || trackDetail?.photo?.url ? (
               <View style={styles.indicatorView}>

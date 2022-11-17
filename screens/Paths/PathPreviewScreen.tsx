@@ -135,10 +135,10 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
                     "notifcations settings": "yes",
                 }
             });
-            Segment?.cio?.identify(loggedInUserId, {
-                "notifcations settings": "yes",
-                email: loggedInUserEmail,
-            });
+            // Segment?.cio?.identify(loggedInUserId, {
+            //     "notifcations settings": "yes",
+            //     email:loggedInUserEmail,
+            // });
         } else if (permission?.status === "denied") {
             analytics.people_set({ $notifcations_preferences: "no" });
             analytics.track("notifications preferences", {
@@ -148,11 +148,11 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
                 name: "notifications preferences", data: {
                     "notifcations settings": "no",
                 }
-            });
-            Segment?.cio?.identify(loggedInUserId, {
-                "notifcations settings": "no",
-                email: loggedInUserEmail,
-            });
+                });
+            // Segment?.cio?.identify(loggedInUserId, {
+            //     "notifcations settings": "no",
+            //     email:loggedInUserEmail,
+            // });
         }
     };
 

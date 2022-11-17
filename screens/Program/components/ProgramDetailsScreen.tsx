@@ -91,7 +91,7 @@ const ProgramDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
     setLoading(true);
     setDisabledMe(false);
     analytics.track("onboarding - complete");
-    Segment?.cio?.track(loggedInUserId,{name:"onboarding - complete"});
+    Segment?.cio?.track(loggedInUserId, { name: "onboarding - complete" });
     if (alreadyEnrolled) {
       setLoading(false);
       navigation.navigate("Root");
@@ -111,9 +111,11 @@ const ProgramDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
           analytics.track("program - membership", {
             track_name: Data?.localeStrings?.name,
           });
-          Segment?.cio?.track(loggedInUserId,{name:"program - membership", data:{
-            track_name: Data?.localeStrings?.name,
-          }});
+          Segment?.cio?.track(loggedInUserId, {
+            name: "program - membership", data: {
+              track_name: Data?.localeStrings?.name,
+            }
+          });
           if (hasBranchDeepLinkValue === false && ParamsList?.trackId) {
             setDeepLinkModal(true);
             navigation.navigate("ProgramCongrats", {
@@ -140,31 +142,35 @@ const ProgramDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
       analytics.track("notifications preferences", {
         "notifcations settings": "yes",
       });
-      Segment?.cio?.track(loggedInUserId,{name:"notifications preferences", data:{
-        "notifcations settings": "yes",
-      }});
-      Segment?.cio?.identify(loggedInUserId, {
-        "notifcations settings": "yes",
-        email: loggedInUserEmail
+      Segment?.cio?.track(loggedInUserId, {
+        name: "notifications preferences", data: {
+          "notifcations settings": "yes",
+        }
       });
+      // Segment?.cio?.identify(loggedInUserId, {
+      //   "notifcations settings": "yes",
+      //   email: loggedInUserEmail
+      // });
     } else if (permission?.status === "denied") {
       analytics.people_set({ $notifcations_preferences: "no" });
       analytics.track("notifications preferences", {
         "notifcations settings": "no",
       });
-      Segment?.cio?.track(loggedInUserId,{name:"notifications preferences", data:{
-        "notifcations settings": "no",
-      }});
-      Segment?.cio?.identify(loggedInUserId, {
-        "notifcations settings": "no",
-        email: loggedInUserEmail
+      Segment?.cio?.track(loggedInUserId, {
+        name: "notifications preferences", data: {
+          "notifcations settings": "no",
+        }
       });
+      // Segment?.cio?.identify(loggedInUserId, {
+      //   "notifcations settings": "no",
+      //   email: loggedInUserEmail
+      // });
     }
   };
 
   useEffect(() => {
     analytics.track("splash screen");
-    Segment?.cio?.track(loggedInUserId,{name:"splash screen"});
+    Segment?.cio?.track(loggedInUserId, { name: "splash screen" });
   }, []);
 
   const handleBack = () => {
