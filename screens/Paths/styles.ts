@@ -31,6 +31,12 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     marginTop: -40
   },
+  previewHeaderImageOne: {
+    height: 230,
+    width: '100%',
+    position: 'absolute',
+    marginTop: -10
+  },
   previewBackButton: {
     marginTop: 12,
     alignSelf: 'flex-start',
@@ -50,6 +56,10 @@ export const styles = StyleSheet.create({
   },
   trackImage: {
     height: 280,
+    width: '100%',
+  },
+  trackImageOne: {
+    height: 310,
     width: '100%',
   },
   previewDescription: {
