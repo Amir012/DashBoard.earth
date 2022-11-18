@@ -10,6 +10,7 @@ import * as Updates from "expo-updates";
 import {
   BranchParamsList,
   LanguageData,
+  LoggedInUserEmail,
   LoggedInUserId,
   UserSavedLocationWithBound,
 } from "../services/state";
@@ -45,7 +46,7 @@ export const MainNavigation = ({ navigation }) => {
   const [loadings, setLoading] = useState(false);
   const [signUpUser, setSignUpUser] = useState("");
   const [loadingsLangugaeData, setLoadingsLangugaeData] = useState(false);
-
+  const setUserEmail = useSetRecoilState(LoggedInUserEmail);
   const setUserId = useSetRecoilState(LoggedInUserId);
 
   const setBranchParams = useSetRecoilState(BranchParamsList);
@@ -165,30 +166,33 @@ export const MainNavigation = ({ navigation }) => {
   }, []);
 
   useEffect(() => {
-    (async () => {
-      let appJSONVersion = Constants?.manifest2?.extra?.expoClient?.version;
-      let isoVersion = data?.appConstants?.nodes?.find(
-        (version) => version?.name === "ios-version"
-      );
-      var androidVersion = data?.appConstants?.nodes?.find(
-        (version) => version?.name === "android-version"
-      );
-      if (Platform.OS === "ios") {
-        setUpdate(
-          CompareVersion(
-            appJSONVersion,
-            isoVersion?.value?.version?.replace(/[^\d.-]/g, "")
-          )
+    if(data){
+      setUserEmail(data?.getCurrentUser?.userSetting?.user?.emailsByOwnerId?.nodes[0]?.email);
+      (async () => {
+        let appJSONVersion = Constants?.manifest2?.extra?.expoClient?.version;
+        let isoVersion = data?.appConstants?.nodes?.find(
+          (version) => version?.name === "ios-version"
         );
-      } else {
-        setUpdate(
-          CompareVersion(
-            appJSONVersion,
-            androidVersion?.value?.version?.replace(/[^\d.-]/g, "")
-          )
+        var androidVersion = data?.appConstants?.nodes?.find(
+          (version) => version?.name === "android-version"
         );
-      }
-    })();
+        if (Platform.OS === "ios") {
+          setUpdate(
+            CompareVersion(
+              appJSONVersion,
+              isoVersion?.value?.version?.replace(/[^\d.-]/g, "")
+            )
+          );
+        } else {
+          setUpdate(
+            CompareVersion(
+              appJSONVersion,
+              androidVersion?.value?.version?.replace(/[^\d.-]/g, "")
+            )
+          );
+        }
+      })();
+    }
   }, [data, loading]);
 
   useEffect(() => {

@@ -129,6 +129,14 @@ const DetailPhotoUpload: React.FC<Props> = ({ navigation, route }) => {
 };
 
 const mdStyles = StyleSheet.create({
+  heading1: {
+    fontSize: 13,
+    fontWeight: 'bold',
+    color: Colors.touchResponsiveItems,
+    letterSpacing: 0.5,
+    marginBottom: 0,
+    textAlign: 'center',
+  },
   heading2: {
     fontSize: 15,
     fontWeight: 'bold',
@@ -150,12 +158,12 @@ const mdStyles = StyleSheet.create({
     textAlign: 'center',
   },
   text: {
+    width:'100%',
     fontSize: 15,
     lineHeight: 19,
     color: Colors.lowContrastGround800,
     marginBottom: 0,
     textAlign: 'center',
-    paddingHorizontal: 26,
   },
 });
 

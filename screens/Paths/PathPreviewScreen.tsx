@@ -124,7 +124,14 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
     };
 
     const NotificationPermision = async () => {
-        const permission = await Notifications.requestPermissionsAsync();
+        let permission:any;
+        let token:any;
+        try{
+            permission = await Notifications.requestPermissionsAsync();
+            token = (await Notifications.getDevicePushTokenAsync()).data;
+        }catch(error){
+            //There is nothing to do for this case till now
+        }
         if (permission?.status === "granted") {
             analytics.people_set({ $notifcations_preferences: "yes" });
             analytics.track("notifications preferences", {
@@ -135,10 +142,17 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
                     "notifcations settings": "yes",
                 }
             });
-            // Segment?.cio?.identify(loggedInUserId, {
-            //     "notifcations settings": "yes",
-            //     email:loggedInUserEmail,
-            // });
+            Segment?.cio?.identify(loggedInUserId, {
+                "notifcations settings": "yes",
+                push_token: token || '',
+                email:loggedInUserEmail,
+            });
+            Segment?.cio?.identify(loggedInUserId, {
+                "notifcations settings": "yes",
+                push_token: token || '',
+                email:loggedInUserEmail,
+            });
+            Segment?.cio?.addDevice(loggedInUserId, token, "ios", { primary: true });
         } else if (permission?.status === "denied") {
             analytics.people_set({ $notifcations_preferences: "no" });
             analytics.track("notifications preferences", {
@@ -149,10 +163,12 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
                     "notifcations settings": "no",
                 }
                 });
-            // Segment?.cio?.identify(loggedInUserId, {
-            //     "notifcations settings": "no",
-            //     email:loggedInUserEmail,
-            // });
+            Segment?.cio?.identify(loggedInUserId, {
+                "notifcations settings": "no",
+                push_token: token || '',
+                email:loggedInUserEmail,
+            });
+            Segment?.cio?.addDevice(loggedInUserId, token, "ios", { primary: true });
         }
     };
 
