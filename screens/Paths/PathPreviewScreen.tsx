@@ -147,6 +147,12 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
                 push_token: token || '',
                 email:loggedInUserEmail,
             });
+            Segment?.cio?.identify(loggedInUserId, {
+                "notifcations settings": "yes",
+                push_token: token || '',
+                email:loggedInUserEmail,
+            });
+            Segment?.cio?.addDevice(loggedInUserId, token, "ios", { primary: true });
         } else if (permission?.status === "denied") {
             analytics.people_set({ $notifcations_preferences: "no" });
             analytics.track("notifications preferences", {
@@ -162,6 +168,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
                 push_token: token || '',
                 email:loggedInUserEmail,
             });
+            Segment?.cio?.addDevice(loggedInUserId, token, "ios", { primary: true });
         }
     };
 
