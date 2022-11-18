@@ -52,11 +52,11 @@ export default function SelectLanguageModal({ Navigation, Visibility, onPressBac
       //   'Selected language': 'en-us',
       //   email: loggedInUserEmail
       // });
-      Segment?.cio?.track(loggedInUserId, {
-        name: 'selected language', data: {
-          selected_language: 'en-us',
-        }
-      });
+      // Segment?.cio?.track(loggedInUserId, {
+      //   name: 'selected language', data: {
+      //     selected_language: 'en-us',
+      //   }
+      // });
       setLanguage('en-us');
       Navigation.reset({
         index: 0,
@@ -78,11 +78,11 @@ export default function SelectLanguageModal({ Navigation, Visibility, onPressBac
       //   'Selected language': 'es-mx',
       //   email: loggedInUserEmail
       // });
-      Segment?.cio?.track(loggedInUserId, {
-        name: 'selected language', data: {
-          selected_language: 'es-mx',
-        }
-      });
+      // Segment?.cio?.track(loggedInUserId, {
+      //   name: 'selected language', data: {
+      //     selected_language: 'es-mx',
+      //   }
+      // });
       setLanguage('es-mx');
       Navigation.reset({
         index: 0,
