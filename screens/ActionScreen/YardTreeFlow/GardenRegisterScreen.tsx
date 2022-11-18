@@ -39,6 +39,7 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const paramValues = useRecoilValue(PhotoUploadParams);
   const { stepData, id, actionId, trackId, userActionList } = paramValues;
+  let stepDataGardenValue = route?.params?.stepData;
   const [treeName, setTreeName] = useState('');
   const [visible, setVisible] = useState(false);
   const [loadingMutation, setLoadingMutation] = useState(false);
@@ -231,13 +232,13 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
         <TouchableOpacity onPress={backNavigation} style={styles.backButton}>
           <Image source={images.backIcon} style={{ tintColor: Colors.mainlyGreen }} />
         </TouchableOpacity>
-        <Text style={styles.title}>{stepData?.localeStrings?.richDescription}</Text>
-        <Text style={styles.des}>{stepData?.localeStrings?.richCompletionConfirmation}</Text>
+        <Text style={styles.title}>{stepDataGardenValue?.localeStrings?.richDescription}</Text>
+        <Text style={styles.des}>{stepDataGardenValue?.localeStrings?.richCompletionConfirmation}</Text>
         <ProgressImage
           renderIndicator={() => <ActivityIndicator color={Colors.boldGreenGround} />}
           resizeMode="contain"
           style={styles.img}
-          source={{ uri: stepData?.image?.url }}
+          source={{ uri: stepDataGardenValue?.image?.url }}
         />
         {!loading && Species ? (
           <>

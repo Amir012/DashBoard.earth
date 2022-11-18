@@ -261,7 +261,7 @@ export const HandlePressStep = async (
         userActionList,
       };
       photoUploadParam(paramValues);
-      navigation.navigate('GardenRegisterScreen');
+      navigation.navigate('GardenRegisterScreen',{stepData: step});
     }
   } else if (navigateToImpact) {
     navigation.navigate('CompostLogScreen', {
