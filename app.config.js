@@ -19,6 +19,7 @@ export default () => (
       // owner:"usmanzulfi1997",
       // owner: 'saim30',
       owner: "dashboard",
+      privacy: "public",
       version: "4.0.5",
       sdkVersion: "45.0.0",
       orientation: "portrait",
