@@ -45,7 +45,6 @@ const AppAutoUpdateScreen: React.FC<Props> = () => {
           <TitleText style={styles.updateOnboardingText}>
             Please wait...{"\n"}The app is about to {"\n"} update to the latest{" "}
             {"\n"}Version.
-            <ActivityIndicator size="large" />
           </TitleText>
         </View>
       </ScrollView>
