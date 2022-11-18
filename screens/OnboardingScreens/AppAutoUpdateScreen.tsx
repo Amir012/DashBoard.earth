@@ -19,8 +19,10 @@ const AppAutoUpdateScreen: React.FC<Props> = () => {
   useEffect(() => {
     (async () => {
       try {
-        await Updates.fetchUpdateAsync();
-        await Updates.reloadAsync();
+        const { isNew } = await Updates.fetchUpdateAsync();
+        if (isNew) {
+          await Updates.reloadAsync();
+        }
       } catch (e) {
         // await Updates.reloadAsync();
       }

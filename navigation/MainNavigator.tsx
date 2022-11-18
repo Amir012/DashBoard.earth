@@ -77,12 +77,7 @@ export const MainNavigation = ({ navigation }) => {
 
   useEffect(() => {
     AppState.addEventListener("change", (nextAppState) => {
-      if (appState?.current === "active") {
-        checkAppUpdates();
-      }
-      if (appState?.current === "inactive") {
-        checkAppUpdates();
-      }
+      checkAppUpdates();
     });
   }, []);
 
@@ -150,9 +145,7 @@ export const MainNavigation = ({ navigation }) => {
     if (!__DEV__) {
       try {
         const { isAvailable } = await Updates.checkForUpdateAsync();
-        const { isNew } = await Updates.fetchUpdateAsync();
-
-        if (isAvailable && isNew) {
+        if (isAvailable) {
           navigation.navigate("AppAutoUpdateScreen");
         }
       } catch (e) {
@@ -166,8 +159,11 @@ export const MainNavigation = ({ navigation }) => {
   }, []);
 
   useEffect(() => {
-    if(data){
-      setUserEmail(data?.getCurrentUser?.userSetting?.user?.emailsByOwnerId?.nodes[0]?.email);
+    if (data) {
+      setUserEmail(
+        data?.getCurrentUser?.userSetting?.user?.emailsByOwnerId?.nodes[0]
+          ?.email
+      );
       (async () => {
         let appJSONVersion = Constants?.manifest2?.extra?.expoClient?.version;
         let isoVersion = data?.appConstants?.nodes?.find(
