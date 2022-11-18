@@ -7,6 +7,8 @@ import TitleText from "components/TitleText";
 import { images } from "assets/images";
 import { styles } from "./styles";
 import Colors from "constants/Colors";
+import ActionsNavigator from "navigation/tabs/actions";
+import { ActivityIndicator } from "react-native-paper";
 
 interface Props {
   route: any;
@@ -20,7 +22,7 @@ const AppAutoUpdateScreen: React.FC<Props> = () => {
         await Updates.fetchUpdateAsync();
         await Updates.reloadAsync();
       } catch (e) {
-        await Updates.reloadAsync();
+        // await Updates.reloadAsync();
       }
     })();
   });
@@ -43,6 +45,7 @@ const AppAutoUpdateScreen: React.FC<Props> = () => {
           <TitleText style={styles.updateOnboardingText}>
             Please wait...{"\n"}The app is about to {"\n"} update to the latest{" "}
             {"\n"}Version.
+            <ActivityIndicator size="large" />
           </TitleText>
         </View>
       </ScrollView>
