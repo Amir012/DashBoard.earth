@@ -20,6 +20,17 @@ export const VERSION_CHECK = gql`
         value
       }
     }
+    getCurrentUser {
+      userSetting {
+        user{
+          emailsByOwnerId{
+            nodes{
+              email
+            }
+          }
+        }
+      }
+    }
   }
 `;
 

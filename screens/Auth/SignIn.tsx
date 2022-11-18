@@ -79,11 +79,11 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
   useEffect(() => {
     if (locationData && !locationLoading && userData) {
       setUserSavedLocationWithBound(locationData);
-      // Segment?.cio?.identify(userData?.getCurrentUser?.id, {
-      //     first_name: userData?.getCurrentUser?.userSetting?.firstName,
-      //     last_name: userData?.getCurrentUser?.userSetting?.lastName,
-      //     email: email,
-      //   });
+      Segment?.cio?.identify(userData?.getCurrentUser?.id, {
+          first_name: userData?.getCurrentUser?.userSetting?.firstName,
+          last_name: userData?.getCurrentUser?.userSetting?.lastName,
+          email: email,
+        });
       setLoading(false);
       navigation.replace('Root');
     }
