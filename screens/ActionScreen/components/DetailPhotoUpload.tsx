@@ -15,7 +15,7 @@ import { useSegment } from '../../../hooks/useSegment';
 import PhotoUpload from 'assets/svg/photo-upload.svg';
 import { ActivityIndicator } from 'react-native-paper';
 import { useRecoilValue, useSetRecoilState } from 'recoil';
-import { FromYouTab, PhotoUploadParams } from 'services/state';
+import { FromYouTab, LoggedInUserId, PhotoUploadParams } from 'services/state';
 
 interface Props {
   route: RouteProp<ParamList, 'MoreInfoActionDetail'>;
@@ -28,6 +28,7 @@ const DetailPhotoUpload: React.FC<Props> = ({ navigation, route }) => {
   const { simplePhotoUplloading, stepDataObject } = route?.params;
   const selectMatureTreeValue = route?.params?.selectMatureTree;
   const fromYouTab = useRecoilValue(FromYouTab);
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
   const {
     stepData,
     id,
@@ -46,9 +47,9 @@ const DetailPhotoUpload: React.FC<Props> = ({ navigation, route }) => {
 
   const handleGetStarted = async () => {
     analytics.track('action item - photo upload started', { title });
-    Segment.trackWithProperties('action item - photo upload started', {
+    Segment?.cio?.track(loggedInUserId,{name:'action item - photo upload started', data:{
       title,
-    });
+    }});
     const paramsValues = {
       stepData,
       userActionItemId: id ? id : userActionItemId,
@@ -128,6 +129,14 @@ const DetailPhotoUpload: React.FC<Props> = ({ navigation, route }) => {
 };
 
 const mdStyles = StyleSheet.create({
+  heading1: {
+    fontSize: 13,
+    fontWeight: 'bold',
+    color: Colors.touchResponsiveItems,
+    letterSpacing: 0.5,
+    marginBottom: 0,
+    textAlign: 'center',
+  },
   heading2: {
     fontSize: 15,
     fontWeight: 'bold',
@@ -149,12 +158,12 @@ const mdStyles = StyleSheet.create({
     textAlign: 'center',
   },
   text: {
+    width:'100%',
     fontSize: 15,
     lineHeight: 19,
     color: Colors.lowContrastGround800,
     marginBottom: 0,
     textAlign: 'center',
-    paddingHorizontal: 26,
   },
 });
 

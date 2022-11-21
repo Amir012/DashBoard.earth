@@ -19,10 +19,10 @@ export default () => (
       // owner:"usmanzulfi1997",
       // owner: 'saim30',
       owner: "dashboard",
-      version: "4.0.4",
+      version: "4.0.5",
       sdkVersion: "45.0.0",
       orientation: "portrait",
-      icon: "./assets/images/icon.png",
+      icon: "./assets/images/icons.png",
       scheme: "dashboard-earth",
       plugins: [
         "@logrocket/react-native",
@@ -52,7 +52,7 @@ export default () => (
         eas: {
           // projectId: "c20456ba-e0bf-4d1e-b0b3-c4b07600fa8c"
           // projectId: '2a9746e9-10a8-4076-9a86-71542b091608',
-          "projectId": "995048cc-ae4b-48ea-b632-13f56cd92cac"
+          projectId: "995048cc-ae4b-48ea-b632-13f56cd92cac"
         }
       },
       updates: {
@@ -60,13 +60,13 @@ export default () => (
         fallbackToCacheTimeout: 0,
         // url: "https://u.expo.dev/c20456ba-e0bf-4d1e-b0b3-c4b07600fa8c"
         // url: 'https://u.expo.dev/2a9746e9-10a8-4076-9a86-71542b091608',
-        "url": "https://u.expo.dev/995048cc-ae4b-48ea-b632-13f56cd92cac"
+        url: "https://u.expo.dev/995048cc-ae4b-48ea-b632-13f56cd92cac"
       },
       assetBundlePatterns: ["**/*"],
       ios: {
         supportsTablet: false,
         bundleIdentifier: "com.dbe.dashboardearth",
-        buildNumber: "4",
+        buildNumber: "3",
         infoPlist: {
           NSCameraUsageDescription: "Allow access to your camera so that you can upload a profile picture or submit photos to demonstrate positive actions you have taken in the app.",
           NSPhotoLibraryAddUsageDescription: "Allow access to your camera so that you can upload a profile picture or submit photos to demonstrate positive actions you have taken in the app.",
@@ -103,7 +103,7 @@ export default () => (
       android: {
         package: "com.dbe.dashboardearth.v2",
         googleServicesFile: "./google-services.json",
-        versionCode: 404,
+        versionCode: 405,
         useNextNotificationsApi: true,
         permissions: [
           "ACCESS_FINE_LOCATION",
@@ -132,9 +132,10 @@ export default () => (
           }
         }
       },
-      runtimeVersion: {
-        policy: "sdkVersion"
-      }
+      runtimeVersion: "exposdk:45.0.0",
+      // runtimeVersion: {
+      //   policy: "sdkVersion"
+      // }
     }
   }
 );

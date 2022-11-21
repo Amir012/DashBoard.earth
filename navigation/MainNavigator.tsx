@@ -1,15 +1,16 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useApolloClient, useLazyQuery, useQuery } from "@apollo/client";
-import { Platform } from "react-native";
+import { Platform, AppState } from "react-native";
 import { ACCESS_TOKEN } from "services/storage";
 import * as Clipboard from "expo-clipboard";
 import { useSetRecoilState } from "recoil";
 import BottomTabNavigator from "./tabs";
-import * as Updates from 'expo-updates';
+import * as Updates from "expo-updates";
 import {
   BranchParamsList,
   LanguageData,
+  LoggedInUserEmail,
   LoggedInUserId,
   UserSavedLocationWithBound,
 } from "../services/state";
@@ -36,6 +37,8 @@ import { GET_PROGRAM_TRACK_ACTIONS, GET_USER_LOCATION } from "modules/Program";
 import Colors from "constants/Colors";
 
 export const MainNavigation = ({ navigation }) => {
+  const appState = useRef(AppState.currentState);
+  const [appStateVisible, setAppStateVisible] = useState(appState.current);
   const client = useApolloClient();
   const [isLoggedIn, setLoggedIn] = useState(null);
   const [isAddress, setAddress] = useState(null);
@@ -43,12 +46,14 @@ export const MainNavigation = ({ navigation }) => {
   const [loadings, setLoading] = useState(false);
   const [signUpUser, setSignUpUser] = useState("");
   const [loadingsLangugaeData, setLoadingsLangugaeData] = useState(false);
-
+  const setUserEmail = useSetRecoilState(LoggedInUserEmail);
   const setUserId = useSetRecoilState(LoggedInUserId);
 
   const setBranchParams = useSetRecoilState(BranchParamsList);
   const setLanguageData = useSetRecoilState(LanguageData);
-  const setUserSavedLocationWithBound = useSetRecoilState(UserSavedLocationWithBound);
+  const setUserSavedLocationWithBound = useSetRecoilState(
+    UserSavedLocationWithBound
+  );
   const [createMembership] = useMutation(CREATE_MEMBERSHIP_MUTATION);
 
   const { data, error, loading } = useQuery(VERSION_CHECK, {
@@ -65,10 +70,16 @@ export const MainNavigation = ({ navigation }) => {
       fetchPolicy: "network-only",
     });
 
-    const [getUserLocation, { data: locationData, loading: locationLoading }] =
+  const [getUserLocation, { data: locationData, loading: locationLoading }] =
     useLazyQuery(GET_USER_LOCATION, {
-      fetchPolicy: 'no-cache',
+      fetchPolicy: "no-cache",
     });
+
+  useEffect(() => {
+    AppState.addEventListener("change", (nextAppState) => {
+      checkAppUpdates();
+    });
+  }, []);
 
   useEffect(() => {
     (async () => {
@@ -133,50 +144,51 @@ export const MainNavigation = ({ navigation }) => {
   const checkAppUpdates = async () => {
     if (!__DEV__) {
       try {
-        const update = await Updates.checkForUpdateAsync()
-        if (update?.isAvailable) {
-          updateApp();
+        const { isAvailable } = await Updates.checkForUpdateAsync();
+        if (isAvailable) {
+          navigation.navigate("AppAutoUpdateScreen");
         }
       } catch (e) {
         // alert('testing'+JSON.stringify(e));
       }
     }
-  }
-
-  const updateApp = async() => {
-    await Updates.fetchUpdateAsync();
-    Updates.reloadAsync();
-}
+  };
 
   useEffect(() => {
-    checkAppUpdates()
-  }, [])
+    checkAppUpdates();
+  }, []);
 
   useEffect(() => {
-    (async () => {
-      let appJSONVersion = Constants?.manifest2?.extra?.expoClient?.version;
-      let isoVersion = data?.appConstants?.nodes?.find(
-        (version) => version?.name === "ios-version"
+    if (data) {
+      setUserEmail(
+        data?.getCurrentUser?.userSetting?.user?.emailsByOwnerId?.nodes[0]
+          ?.email
       );
-      var androidVersion = data?.appConstants?.nodes?.find(
-        (version) => version?.name === "android-version"
-      );
-      if (Platform.OS === "ios") {
-        setUpdate(
-          CompareVersion(
-            appJSONVersion,
-            isoVersion?.value?.version?.replace(/[^\d.-]/g, "")
-          )
+      (async () => {
+        let appJSONVersion = Constants?.manifest2?.extra?.expoClient?.version;
+        let isoVersion = data?.appConstants?.nodes?.find(
+          (version) => version?.name === "ios-version"
         );
-      } else {
-        setUpdate(
-          CompareVersion(
-            appJSONVersion,
-            androidVersion?.value?.version?.replace(/[^\d.-]/g, "")
-          )
+        var androidVersion = data?.appConstants?.nodes?.find(
+          (version) => version?.name === "android-version"
         );
-      }
-    })();
+        if (Platform.OS === "ios") {
+          setUpdate(
+            CompareVersion(
+              appJSONVersion,
+              isoVersion?.value?.version?.replace(/[^\d.-]/g, "")
+            )
+          );
+        } else {
+          setUpdate(
+            CompareVersion(
+              appJSONVersion,
+              androidVersion?.value?.version?.replace(/[^\d.-]/g, "")
+            )
+          );
+        }
+      })();
+    }
   }, [data, loading]);
 
   useEffect(() => {

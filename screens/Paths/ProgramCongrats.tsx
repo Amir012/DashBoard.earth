@@ -1,35 +1,36 @@
 import Colors from "constants/Colors";
 import Typography from "constants/Typography";
-import React, { useEffect } from "react";
-import { View, Text, Image, ScrollView } from "react-native";
+import React from "react";
+import { View, Text, Image } from "react-native";
 import Button from "components/Button";
 import { LanguageTranslation } from "utils/LanguageData";
-import { styles } from "./styles";
-import { useRecoilState, useSetRecoilState } from "recoil";
+import { styles } from "../Program/styles";
+import { useRecoilValue, useSetRecoilState } from "recoil";
 import { LanguageData, OwnerID, TrackId } from "services/state";
 import { useNavigation } from "@react-navigation/native";
 
+interface Props {
+  route: any
+}
+
 const ProgramCongrats: React.FC<Props> = ({ route }) => {
   const navigation = useNavigation();
-  const { ProgramDetails } = route?.params;
-  const language = useRecoilState(LanguageData);
+  const language = useRecoilValue(LanguageData);
   const setOwnerId = useSetRecoilState(OwnerID);
   const setTrackId = useSetRecoilState(TrackId);
   setOwnerId(route?.params?.data?.ownerId);
   setTrackId(route?.params?.data?.id);
-  const mainScreen = LanguageTranslation("PROGRAMS", language[0]);
+  const mainScreen = LanguageTranslation("PROGRAMS", language);
   return (
     <View style={{ flex: 1, backgroundColor: Colors.boldBlue }}>
       <View style={styles.congratsMain}>
         <View>
           <Text style={[styles.congratsHeaderTitle, Typography.Headinglarge]}>
-            {LanguageTranslation("SUCCESS", language[0])}
+            {LanguageTranslation("SUCCESS", language)}
           </Text>
           <Text style={[styles.congratsDescription, Typography.HeadingSmall]}>
-            {LanguageTranslation(
-              "ONBOARDING_SCREEN_TEN_DESCRIPTION",
-              language[0]
-            )}
+            {LanguageTranslation("YOU_JOINED",language)} {route?.params?.data?.localeStrings?.name} 
+            {'.' } {LanguageTranslation("JOIN_PROGRAM_CONFIRMATION",language)}
           </Text>
         </View>
         <Image
@@ -39,20 +40,20 @@ const ProgramCongrats: React.FC<Props> = ({ route }) => {
         />
         <Button
           style={styles.congratsBtn}
-          label={LanguageTranslation("GET_STARTED", language[0])}
+          label={LanguageTranslation("GET_STARTED", language)}
           onPress={() => {
-              navigation.replace("Root", {
-                screen: mainScreen ? mainScreen : "Programs",
-                params: {
-                  child: {
-                    trackName: route?.params?.data?.localeStrings?.name,
-                    ownerId: route?.params?.data?.ownerId,
-                    trackId: route?.params?.data?.id,
-                    trackItem: route?.params?.data,
-                    previousScreen: "ProgramCongrats",
-                  },
+            navigation.replace("Root", {
+              screen: mainScreen ? mainScreen : "Programs",
+              params: {
+                child: {
+                  trackName: route?.params?.data?.localeStrings?.name,
+                  ownerId: route?.params?.data?.ownerId,
+                  trackId: route?.params?.data?.id,
+                  trackItem: route?.params?.data,
+                  previousScreen: "ProgramCongrats",
                 },
-              });
+              },
+            });
           }}
         />
       </View>

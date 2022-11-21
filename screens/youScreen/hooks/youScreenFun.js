@@ -119,14 +119,14 @@ export const getIMpactTag1_1List = (item, impactData1_1) => {
     });
     return emptyArray;
   };
-export const setMoreInfofunc = (indexValue, item, impactData, analytics, Segment) => {
+export const setMoreInfofunc = (indexValue, item, impactData, analytics, Segment, loggedInUserId) => {
     const type = getImpactType(item);
     analytics.track('You impact more info tap', {
       ImpactType: type,
     });
-    Segment.trackWithProperties('You impact more info tap', {
+    Segment?.cio?.track(loggedInUserId,{name:'You impact more info tap', data:{
       ImpactType: type,
-    });
+    }});
     if (impactData[indexValue].show === true) {
       impactData[indexValue].show = false;
     } else {

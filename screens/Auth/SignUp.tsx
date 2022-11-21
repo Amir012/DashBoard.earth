@@ -39,6 +39,7 @@ import { TextInput } from "react-native-paper";
 import {
   BranchParamsList,
   LanguageData,
+  LoggedInUserEmail,
   LoggedInUserId,
 } from "../../services/state";
 import { useRecoilValue, useSetRecoilState } from "recoil";
@@ -62,7 +63,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
   const [passwordConfirm, setPasswordConfirm] = useState("");
   const { Segment } = useSegment();
   const [createMembership] = useMutation(CREATE_MEMBERSHIP_MUTATION);
-  const ParamsList:any = useRecoilValue(BranchParamsList);
+  const ParamsList: any = useRecoilValue(BranchParamsList);
   const [emailError, setEmailError] = useState<string | undefined>(undefined);
   const [passwordError, setPasswordError] = useState<string | undefined>(
     undefined
@@ -83,6 +84,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
     undefined
   );
   const setUserID = useSetRecoilState(LoggedInUserId);
+  const setUserEmail = useSetRecoilState(LoggedInUserEmail);
   const [defaultLanguage, setDefaultLanguage] = useState();
 
   const notFilled =
@@ -94,10 +96,8 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const client = useApolloClient();
 
-  const [
-    register,
-    { data: registerResponse, error: registerError },
-  ] = useMutation<RegisterResponse>(REGISTER);
+  const [register, { data: registerResponse, error: registerError }] =
+    useMutation<RegisterResponse>(REGISTER);
 
   useEffect(() => {
     setItemForSignUp();
@@ -107,10 +107,9 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
     await AsyncStorage.setItem("SignUp", "true");
   };
 
-  const [
-    createUserSettings,
-    { data: settingsResponse },
-  ] = useMutation<unknown>(CREATE_USER_SETTINGS_AND_PROFILE);
+  const [createUserSettings, { data: settingsResponse }] = useMutation<unknown>(
+    CREATE_USER_SETTINGS_AND_PROFILE
+  );
 
   const [sendEmail] = useMutation<unknown>(SEND_EMAIL_VERIFICATION);
 
@@ -145,7 +144,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
           Alert.alert("Password is Insecure");
         }
       })
-      .then((response) => {
+      .then((response: any) => {
         (async () => {
           if (ParamsList?.orgId) {
             createMembership({
@@ -177,17 +176,25 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
               analytics.track("create alias", {
                 "Distinct ID": response?.data?.register?.apiToken?.userId,
               });
-              Segment.trackWithProperties("create alias", {
-                "Distinct ID": response?.data?.register?.apiToken?.userId,
+              Segment?.cio?.track(response?.data?.register?.apiToken?.userId, {
+                name: "create alias",
+                data: {
+                  "Distinct ID": response?.data?.register?.apiToken?.userId,
+                },
               });
               analytics.track("onboarding - account creation");
-              Segment.track("onboarding - account creation");
-              Segment.trackWithProperties("onboarding - create account", {
-                email,
-                "first name": firstName,
-                "last name": lastName,
-                "user Id": response?.data?.register?.apiToken?.userId,
-                date: new Date().toDateString(),
+              Segment?.cio?.track(response?.data?.register?.apiToken?.userId, {
+                name: "onboarding - account creation",
+              });
+              Segment?.cio?.track(response?.data?.register?.apiToken?.userId, {
+                name: "onboarding - create account",
+                data: {
+                  email,
+                  "first name": firstName,
+                  "last name": lastName,
+                  "user Id": response?.data?.register?.apiToken?.userId,
+                  date: new Date().toDateString(),
+                },
               });
             }
           });
@@ -210,24 +217,33 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
   }, [email, firstName, lastName, password, passwordConfirm]);
 
   useEffect(() => {
-    if(registerResponse){
+    if (registerResponse) {
       (async () => {
-        let selectedLanguage:any = await AsyncStorage.getItem("Language");
+        let selectedLanguage: any = await AsyncStorage.getItem("Language");
         setDefaultLanguage(selectedLanguage);
         if (registerResponse) {
           const { userId, accessToken } = registerResponse?.register?.apiToken;
+          Segment?.cio?.identify(userId, {
+            first_name: firstName,
+            last_name: lastName,
+            email: email,
+          });
           setUserID(userId);
+          setUserEmail(email);
           await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
           await AsyncStorage.setItem("USER_ID", userId);
+          await AsyncStorage.setItem("USER_EMAIL", email);
 
           client.writeQuery({
             query: USER_ID,
             data: { getCurrentUserId: userId },
           });
-          const displayName = `${firstName} ${lastName.charAt(0).toUpperCase()}`;
+          const displayName = `${firstName} ${lastName
+            .charAt(0)
+            .toUpperCase()}`;
           createUserSettings({
             variables: { userId, displayName, firstName, lastName },
-          }).then(async (res:any) => {
+          }).then(async (res: any) => {
             await AsyncStorage.setItem(
               "ID",
               res?.data?.createUserSetting?.userSetting?.id
@@ -235,20 +251,13 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
           });
           analytics.identify(userId);
           analytics.alias();
-          Segment.identify(userId);
-          Segment.identifyWithTraits(userId, {
-            first_name: firstName,
-            last_name: lastName,
-            email: email,
-          });
           analytics.people_set({
             $first_name: firstName,
             $last_name: lastName,
             $email: email,
-            // $zipCode:zip,
             $date: new Date().toDateString(),
           });
-          navigation.navigate('OnboardingGoal', {
+          navigation.navigate("OnboardingGoal", {
             userId: userId,
           });
         }
@@ -267,7 +276,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
     if (settingsResponse) {
     }
   }, [settingsResponse]);
-  const HandlerFirstName = (e:any) => {
+  const HandlerFirstName = (e: any) => {
     setFirstName(e);
   };
   const handleGoBack = async () => {
@@ -283,7 +292,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
     <View style={{ flex: 1, backgroundColor: Colors.warmNeutralGround }}>
       <KeyboardAvoidingView
         style={{ flex: 1 }}
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        behavior={Platform.OS === "ios" ? "padding" : undefined}
       >
         <ScrollView
           style={styles.LaSignupMain}
@@ -295,16 +304,16 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             onPress={handleGoBack}
           >
             <FontAwesome
-              name='angle-left'
+              name="angle-left"
               size={32}
               color={Colors.primaryGround900}
             />
           </TouchableOpacity>
-          <Text style={styles.LaSignupTitle}>{'Join Dashboard.Earth'}</Text>
+          <Text style={styles.LaSignupTitle}>{"Join Dashboard.Earth"}</Text>
           <Input
             errorContainer={{ marginLeft: 11 }}
-            label={LanguageTranslation('EMAIL_ADDRESS', language)}
-            right={<TextInput.Icon name={'email'} color={Colors.iconGray} />}
+            label={LanguageTranslation("EMAIL_ADDRESS", language)}
+            right={<TextInput.Icon name={"email"} color={Colors.iconGray} />}
             error={emailError}
             inputStyle={styles.LaSignupInput}
             colorProp={Colors.primaryGround900}
@@ -312,47 +321,47 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             ref={emailNameRef}
             onChangeText={setEmail}
             autoFocus
-            returnKeyType='next'
+            returnKeyType="next"
             onSubmitEditing={() => firstNameRef?.current?.focus()}
-            textContentType='emailAddress'
-            keyboardType='email-address'
-            autoCapitalize='none'
+            textContentType="emailAddress"
+            keyboardType="email-address"
+            autoCapitalize="none"
           />
           <Input
             errorContainer={{ marginLeft: 11 }}
-            label={LanguageTranslation('FIRST_NAME', language)}
+            label={LanguageTranslation("FIRST_NAME", language)}
             error={firstNameError}
             colorProp={Colors.primaryGround900}
             value={firstName}
             ref={firstNameRef}
             inputStyle={styles.LaSignupInputOne}
             onChangeText={HandlerFirstName}
-            returnKeyType='next'
+            returnKeyType="next"
             onSubmitEditing={() => lastNameRef?.current?.focus()}
-            textContentType='givenName'
+            textContentType="givenName"
           />
           <Input
             errorContainer={{ marginLeft: 11 }}
-            label={LanguageTranslation('LAST_NAME', language)}
+            label={LanguageTranslation("LAST_NAME", language)}
             error={lastNameError}
             colorProp={Colors.primaryGround900}
             ref={lastNameRef}
             inputStyle={styles.LaSignupInputOne}
             value={lastName}
             onChangeText={setLastName}
-            returnKeyType='next'
+            returnKeyType="next"
             onSubmitEditing={() => passwordRef?.current?.focus()}
-            textContentType='familyName'
+            textContentType="familyName"
           />
           <Input
             errorContainer={{ marginLeft: 11 }}
-            label={LanguageTranslation('PASSWORD', language)}
+            label={LanguageTranslation("PASSWORD", language)}
             inputStyle={styles.LaSignupInputOne}
             ref={passwordRef}
             colorProp={Colors.primaryGround900}
             right={
               <TextInput.Icon
-                name={PVisible ? 'eye' : 'eye-off'}
+                name={PVisible ? "eye" : "eye-off"}
                 onPress={() => setPVisible(!PVisible)}
                 color={Colors.iconGray}
               />
@@ -360,10 +369,10 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             error={passwordError}
             value={password}
             onChangeText={setPassword}
-            returnKeyType='next'
+            returnKeyType="next"
             onSubmitEditing={() => passwordConfirmRef?.current?.focus()}
             secureTextEntry={PVisible}
-            textContentType='password'
+            textContentType="password"
           />
           <Input
             errorContainer={{ marginLeft: 11 }}
@@ -372,35 +381,35 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             colorProp={Colors.primaryGround900}
             right={
               <TextInput.Icon
-                name={CPVisible ? 'eye' : 'eye-off'}
+                name={CPVisible ? "eye" : "eye-off"}
                 color={Colors.iconGray}
                 onPress={() => setCPVisible(!CPVisible)}
               />
             }
             error={passwordConfirmError}
-            label={LanguageTranslation('RETYPE_PASSWORD', language)}
+            label={LanguageTranslation("RETYPE_PASSWORD", language)}
             value={passwordConfirm}
             onChangeText={setPasswordConfirm}
-            returnKeyType='next'
+            returnKeyType="next"
             onSubmitEditing={notFilled ? undefined : handleNext}
             secureTextEntry={CPVisible}
-            textContentType='password'
+            textContentType="password"
           />
-          <View style={{ marginTop: 40, width: '100%' }}>
+          <View style={{ marginTop: 40, width: "100%" }}>
             <Image
-              style={{ width: '100%', height: 270 }}
-              resizeMode={'cover'}
-              source={require('../../assets/images/signUpBG.png')}
+              style={{ width: "100%", height: 270 }}
+              resizeMode={"cover"}
+              source={require("../../assets/images/signUpBG.png")}
             />
-            <View style={{ position: 'absolute', alignSelf: 'center' }}>
+            <View style={{ position: "absolute", alignSelf: "center" }}>
               <RegularText style={styles.LaSignupTermText}>
-                {`${LanguageTranslation('email_password_terms', language)} `}
+                {`${LanguageTranslation("email_password_terms", language)} `}
               </RegularText>
               <RegularText
                 onPress={handleTermsPress}
                 style={styles.LaSignupLinkText}
               >
-                {LanguageTranslation('T&C', language)}
+                {LanguageTranslation("T&C", language)}
               </RegularText>
             </View>
           </View>
@@ -408,18 +417,18 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             <LoadingButton
               containerStyle={[
                 styles.LaSignupButton,
-                { width: '88%', bottom: 60, position: 'absolute' },
+                { width: "88%", bottom: 60, position: "absolute" },
               ]}
             />
           ) : (
             <Button
               style={[
                 styles.LaSignupButton,
-                { width: '88%', bottom: 60, position: 'absolute' },
+                { width: "88%", bottom: 60, position: "absolute" },
               ]}
               labelStyle={[styles.LaSignupButtonText, Typography.ButtonCopy]}
-              type='primary'
-              label={LanguageTranslation('SIGN_UP', language)}
+              type="primary"
+              label={LanguageTranslation("SIGN_UP", language)}
               onPress={handleNext}
               disabled={notFilled}
             />

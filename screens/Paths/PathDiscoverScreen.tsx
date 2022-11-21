@@ -28,6 +28,7 @@ import {
   ProgramJoin,
   JoinNewPath,
   UserSavedLocationWithBound,
+  LoggedInUserEmail,
 } from 'services/state';
 import { ACCESS_TOKEN } from 'services/storage';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -64,6 +65,7 @@ const PathDiscoverScreen = ({ navigation, route }) => {
   const userSavedLocationWithBound = useRecoilValue(UserSavedLocationWithBound);
   const mainScreen = LanguageTranslation('PROGRAMS', language[0]);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
+  const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
   const hasBranchDeepLinkValue = useRecoilValue(hasBranchDeepLink);
   const ParamsList = useRecoilValue(BranchParamsList);
   const SetBranchDeepLink = useSetRecoilState(hasBranchDeepLink);
@@ -148,6 +150,7 @@ const PathDiscoverScreen = ({ navigation, route }) => {
       fetchPolicy: 'network-only',
     });
 
+
   const { data: programTrackData, loading: programTrackLoading } = useQuery(GET_PROGRAM_TRACKS, {
     variables: {
       userId: loggedInUserId,
@@ -176,13 +179,15 @@ const PathDiscoverScreen = ({ navigation, route }) => {
       analytics.track('program detail page - open', {
         $track_name: route?.params?.child?.trackName,
       });
-      Segment.trackWithProperties('program detail page - open', {
-        $track_name: route?.params?.child?.trackName,
+      Segment?.cio?.track(loggedInUserId, {
+        name: 'program detail page - open', data: {
+          $track_name: route?.params?.child?.trackName,
+        }
       });
-      Segment.identify(loggedInUserId);
-      Segment.identifyWithTraits(loggedInUserId, {
-        $track_name: route?.params?.child?.trackName,
-      });
+      // Segment?.cio?.identify(loggedInUserId, {
+      //   'Track_name': route?.params?.child?.trackName,
+      //   email: loggedInUserEmail
+      // });
       navigation.navigate('Root', {
         screen: mainScreen ? mainScreen : 'Programs',
         params: {
@@ -235,7 +240,7 @@ const PathDiscoverScreen = ({ navigation, route }) => {
   }, [programTrackData, programTrackLoading]);
 
   const setProgramTrackListFun = () => {
-    if (programTrackData?.userTracks?.nodes?.length <= 0) {
+    if (programTrackData?.userTracks?.totalCount <= 0) {
       navigation.navigate('PathOnboarding');
     } else {
       let completeData: any = [];
@@ -243,31 +248,48 @@ const PathDiscoverScreen = ({ navigation, route }) => {
         ...new Set(programTrackData?.userTracks?.nodes?.map((item) => item?.trackId)),
       ];
       for (let i = 0; i < trackIds?.length; i++) {
-        const idExist = programTrackData?.TrackWithoutFilter?.nodes.find(
+        const idExist = programTrackData?.tracks?.nodes.find(
           (item: any) => trackIds[i] === item?.id
         );
         if (idExist) {
-          let existData = programTrackData?.TrackWithoutFilter?.nodes.find(
+          let trackData;
+          programTrackData?.tracks?.nodes?.map(
+            (item: any) => {
+              if (trackIds[i] === item?.id) {
+                trackData = item;
+              }
+            }
+          );
+          let existData = programTrackData?.tracks?.nodes?.find(
             (item: any) => trackIds[i] === item?.id
           );
+
           completeData.push({
+            track: trackData,
             ...existData,
             userActions: programTrackData?.userActions,
+            completedUserActions: programTrackData?.completedUserActions
           });
         }
       }
-      setProgramTrackList(completeData);
+      // programTrackData?.userTracks?.nodes?.map((item) => {
+      //   completeData.push({
+      //     CareAction: item,
+      //     ...item?.track,
+      //     userActions: programTrackData?.userActions,
+      //   });
+      // })
+      setProgramTrackList([...completeData]);
       setLoadingTrack(false);
       setProgramTrackEntered(true);
 
       let array: any = [];
       let finalArray: any = [];
-      programTrackData?.tracks?.nodes?.filter((item: any) => array.push(item));
-      programTrackData?.TrackWithoutFilter?.nodes?.filter((item: any) => {
+      programTrackData?.tracks?.nodes?.filter((item: any) => {
         let existTrack = array?.find(
           (value: any) => value?.id === item?.id
         );
-        if(!existTrack){
+        if (!existTrack) {
           if (item?.bounds === undefined || item?.bounds === null) {
             array.push(item);
           }
@@ -379,7 +401,7 @@ const PathDiscoverScreen = ({ navigation, route }) => {
           ParamsList?.trackId &&
           programTrackList?.length > 0 &&
           programTrackEntered &&
-          programTrackData?.TrackWithoutFilter?.nodes?.length > 0
+          programTrackData?.userTracks?.nodes?.length > 0
         ) {
           let trackIdIS = ParamsList?.trackId;
           let actionIdIs = ParamsList?.actionId;
@@ -397,11 +419,12 @@ const PathDiscoverScreen = ({ navigation, route }) => {
                     analytics.track('deep linking - taken to path preview', {
                       trackName: singleTrackdata?.track?.name,
                     });
-                    Segment.trackWithProperties(
-                      'deep linking - taken to path preview',
-                      {
+                    Segment?.cio?.track(loggedInUserId, {
+                      name: 'deep linking - taken to path preview',
+                      data: {
                         trackName: singleTrackdata?.track?.name,
                       }
+                    }
                     );
                     navigation.replace('PathOnboarding');
                   } else if (trackNameData?.track !== null) {
@@ -418,11 +441,13 @@ const PathDiscoverScreen = ({ navigation, route }) => {
                             actionName: actionIdData?.action?.title,
                           }
                         );
-                        Segment.trackWithProperties(
-                          'deep linking - taken through onboarding to action',
+                        Segment?.cio?.track(loggedInUserId,
                           {
-                            trackName: trackNameData?.track?.name,
-                            actionName: actionIdData?.action?.title,
+                            name: 'deep linking - taken through onboarding to action',
+                            data: {
+                              trackName: trackNameData?.track?.name,
+                              actionName: actionIdData?.action?.title,
+                            }
                           }
                         );
                       } else {
@@ -430,11 +455,13 @@ const PathDiscoverScreen = ({ navigation, route }) => {
                           trackName: trackNameData?.track?.name,
                           actionName: actionIdData?.action?.title,
                         });
-                        Segment.trackWithProperties(
-                          'deep linking - taken to action',
+                        Segment?.cio?.track(loggedInUserId,
                           {
-                            trackName: trackNameData?.track?.name,
-                            actionName: actionIdData?.action?.title,
+                            name: 'deep linking - taken to action',
+                            data: {
+                              trackName: trackNameData?.track?.name,
+                              actionName: actionIdData?.action?.title,
+                            }
                           }
                         );
                       }
@@ -450,10 +477,12 @@ const PathDiscoverScreen = ({ navigation, route }) => {
                       analytics.track('deep linking - taken to path detail', {
                         trackName: trackNameData?.track?.name,
                       });
-                      Segment.trackWithProperties(
-                        'deep linking - taken to path detail',
+                      Segment?.cio?.track(loggedInUserId,
                         {
-                          trackName: trackNameData?.track?.name,
+                          name: 'deep linking - taken to path detail',
+                          data: {
+                            trackName: trackNameData?.track?.name,
+                          }
                         }
                       );
                       navigation.navigate('ProgramsDetail', {
@@ -466,10 +495,12 @@ const PathDiscoverScreen = ({ navigation, route }) => {
                       analytics.track('deep linking - taken to path preview', {
                         trackName: singleTrackdata?.track?.name,
                       });
-                      Segment.trackWithProperties(
-                        'deep linking - taken to path preview',
+                      Segment?.cio?.track(loggedInUserId,
                         {
-                          trackName: singleTrackdata?.track?.name,
+                          name: 'deep linking - taken to path preview',
+                          data: {
+                            trackName: singleTrackdata?.track?.name,
+                          }
                         }
                       );
                       navigation.replace('PathOnboarding');
@@ -482,10 +513,12 @@ const PathDiscoverScreen = ({ navigation, route }) => {
                     analytics.track('deep linking - taken to path detail', {
                       trackName: trackNameData?.track?.name,
                     });
-                    Segment.trackWithProperties(
-                      'deep linking - taken to path detail',
+                    Segment?.cio?.track(loggedInUserId,
                       {
-                        trackName: trackNameData?.track?.name,
+                        name: 'deep linking - taken to path detail',
+                        data: {
+                          trackName: trackNameData?.track?.name,
+                        }
                       }
                     );
                     navigation.navigate('ProgramsDetail', {
@@ -498,10 +531,12 @@ const PathDiscoverScreen = ({ navigation, route }) => {
                     analytics.track('deep linking - taken to path preview', {
                       trackName: singleTrackdata?.track?.name,
                     });
-                    Segment.trackWithProperties(
-                      'deep linking - taken to path preview',
+                    Segment?.cio?.track(loggedInUserId,
                       {
-                        trackName: singleTrackdata?.track?.name,
+                        name: 'deep linking - taken to path preview',
+                        data: {
+                          trackName: singleTrackdata?.track?.name,
+                        }
                       }
                     );
                     navigation.replace('PathOnboarding');
@@ -518,9 +553,13 @@ const PathDiscoverScreen = ({ navigation, route }) => {
           analytics.track('deep linking - taken to path preview', {
             trackName: singleTrackdata?.track?.name,
           });
-          Segment.trackWithProperties('deep linking - taken to path preview', {
-            trackName: singleTrackdata?.track?.name,
-          });
+          Segment?.cio?.track(loggedInUserId,
+            {
+              name: 'deep linking - taken to path preview',
+              data: {
+                trackName: singleTrackdata?.track?.name,
+              }
+            });
           navigation.replace('PathOnboarding');
         }
       })();

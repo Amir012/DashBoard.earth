@@ -8,8 +8,8 @@ import ApproveShort from 'assets/svg/shortApprove.svg';
 import Reject from 'assets/svg/reject.svg';
 import RejectShort from 'assets/svg/rejectShort.svg';
 import { LanguageTranslation } from 'utils/LanguageData';
-import { useRecoilState } from 'recoil';
-import { LanguageData } from 'services/state';
+import { useRecoilState, useRecoilValue } from 'recoil';
+import { LanguageData, LoggedInUserId } from 'services/state';
 import { ActivityIndicator } from 'react-native-paper';
 import { styles } from './styles';
 import Colors from 'constants/Colors';
@@ -28,6 +28,7 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const [stepDataValue, setStepDataValue] = useState({});
   const [loading, setLoading] = useState(false);
   const [userName, setUserName] = useState('');
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
   const { Segment } = useSegment();
   const { stepData, allStepsData, actionRecord, groupId, trackId, actionData } =
     route?.params;
@@ -48,11 +49,11 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
       $action_item_title: stepDataResult?.actionItem?.localeStrings?.callToAction || '',
       $track_name: actionData?.track?.localeStrings?.name || ''
     });
-    Segment.trackWithProperties(string, {
+    Segment?.cio?.track(loggedInUserId,{name:string, data:{
       $action_title: stepDataResult?.action?.localeStrings?.title || '',
       $action_item_title: stepDataResult?.actionItem?.localeStrings?.callToAction || '',
       $track_name: actionData?.track?.localeStrings?.name || ''  
-    });
+    }});
   }
 
   useEffect(() => {

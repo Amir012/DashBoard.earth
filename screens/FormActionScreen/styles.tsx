@@ -23,7 +23,6 @@ export const Styles = ({ error }) => {
     },
     containerStyles: {
       height: '100%',
-      paddingTop: 50,
       alignSelf: 'center',
     },
     row: {
@@ -85,7 +84,7 @@ export const Styles = ({ error }) => {
       borderRadius: 20,
     },
     ButtonTitle: {
-      marginTop:20,
+      marginTop: 20,
       backgroundColor: Colors.lightGreen,
     },
     keyboardSetting: {
@@ -120,14 +119,14 @@ export const Styles = ({ error }) => {
       flexDirection: 'row',
     },
     subTitle: {
-      marginVertical:10,    
+      marginVertical: 10,
       textAlign: 'center',
       color: Colors.primaryGround900,
       fontWeight: '700',
       fontSize: 20,
     },
     pageTitle: {
-      marginTop:20,
+      marginTop: 20,
       marginBottom: -10,
       textAlign: 'center',
       color: Colors.primaryGround900,
@@ -135,7 +134,7 @@ export const Styles = ({ error }) => {
       fontSize: 20,
     },
     questionPromptText: {
-      marginTop:20,
+      marginTop: 20,
       marginBottom: -10,
       color: Colors.primaryGround900,
       fontWeight: '700',

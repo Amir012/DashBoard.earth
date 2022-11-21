@@ -38,7 +38,6 @@ import {
   GET_PROGRAM_TRACK_ACTIONS,
   IS_USER_LIES_IN_POLYGON_FOR_HOME_LOCATION,
   IS_USER_LIES_IN_POLYGON,
-  GET_PROGRAM_DISCOVERY_TRACKS,
 } from 'modules/Program';
 import { CURRENT_USER_DATA_AND_TREES } from 'modules/Auth';
 import { styles } from './styles';
@@ -71,6 +70,7 @@ const PhotoLocationUpdate = ({ route, navigation }) => {
   const [file, setFile] = useState(null);
   const [imageData, setImageData] = useState();
   const [image, setImage] = useState();
+  const [imageForLoading, setImageForLoading] = useState();
   const [loading, setLoading] = useState(false);
   const [imageLoading, setImageLoading] = useState(false);
   const [btnDis, setBtnDis] = useState(true);
@@ -145,10 +145,11 @@ const PhotoLocationUpdate = ({ route, navigation }) => {
               exif: true,
             });
             if (!result?.cancelled) {
+              setImageForLoading(result?.uri);
               callSegmentForPhoto('action item - verification photo location started');
-              setLatitude(result?.exif?.GPSLatitude);
-              setLongitude(result?.exif?.GPSLongitude);
               if (result?.exif?.GPSLatitude && result?.exif?.GPSLongitude) {
+                setLatitude(result?.exif?.GPSLatitude);
+                setLongitude(result?.exif?.GPSLongitude);
                 let locationData = {
                   type: 'Point',
                   coordinates: [result?.exif?.GPSLatitude, result?.exif?.GPSLongitude],
@@ -162,12 +163,13 @@ const PhotoLocationUpdate = ({ route, navigation }) => {
                     variables: { actionItemId: stepData?.id, photoLocation: locationData },
                   });
                 }
+                await setDataForImage(result, 'Library', locationData);
                 setLocationFrom('Photo exif data');
               } else {
                 setBtnDis(false);
+                await setDataForImage(result, 'Library', null);
                 setLocationFrom('Photo exif data');
               }
-              await setDataForImage(result, 'Library');
             } else if (result?.cancelled) {
               navigationGoBack();
             }
@@ -184,8 +186,9 @@ const PhotoLocationUpdate = ({ route, navigation }) => {
               exif: true,
             });
             if (!result?.cancelled) {
+              setImageForLoading(result?.uri);
               callSegmentForPhoto('action item - verification photo location started');
-              await setDataForImage(result, 'Camera');
+              await setDataForImage(result, 'Camera', null);
             } else if (result?.cancelled) {
               navigationGoBack();
             }
@@ -199,11 +202,9 @@ const PhotoLocationUpdate = ({ route, navigation }) => {
               exif: true,
             });
             if (!result?.cancelled) {
+              setImageForLoading(result?.uri);
               let latitudeValue, longitudeValue, location;
-              let access = await Location.requestForegroundPermissionsAsync();
-              if (access?.granted) {
-                location = await Location.getCurrentPositionAsync({});
-              }
+              location = await Location.getCurrentPositionAsync({});
               callSegmentForPhoto('action item - verification photo location started');
               if (location?.coords?.latitude && location?.coords?.longitude) {
                 latitudeValue = location?.coords?.latitude;
@@ -223,7 +224,7 @@ const PhotoLocationUpdate = ({ route, navigation }) => {
                 });
               }
               setLocationFrom('Camera device location');
-              await setDataForImage(result, 'Camera');
+              await setDataForImage(result, 'Camera', location);
             } else if (result?.cancelled) {
               navigationGoBack();
             }
@@ -281,7 +282,7 @@ const PhotoLocationUpdate = ({ route, navigation }) => {
         });
         await completeUserAction({
           variables: { userActionItemId },
-          refetchQueries: [GET_PROGRAM_TRACK_ACTIONS,GET_PROGRAM_DISCOVERY_TRACKS],
+          refetchQueries: [GET_PROGRAM_TRACK_ACTIONS],
         }).then((response) => {
           handlePress(treeIdIs);
         });
@@ -312,9 +313,9 @@ const PhotoLocationUpdate = ({ route, navigation }) => {
     navigation.goBack();
   };
 
-  const setDataForImage = async (result, comingFrom) => {
+  const setDataForImage = async (result, comingFrom, locationData) => {
     if (result) {
-      let location;
+      let location = locationData;
       let latitude, longitude;
       const manipResult = await ImageManipulator.manipulateAsync(result?.uri, [
         { resize: { width: 100, height: 100 } },
@@ -326,9 +327,10 @@ const PhotoLocationUpdate = ({ route, navigation }) => {
       if (comingFrom === 'Camera' && finalDate === undefined) {
         finalDate = new Date().toISOString();
       }
-      let access = await Location.requestForegroundPermissionsAsync();
-      if (!result?.exif?.GPSLatitude && access?.granted) {
-        location = await Location.getCurrentPositionAsync({});
+      if (!result?.exif?.GPSLatitude) {
+        if (!location) {
+          location = await Location.getCurrentPositionAsync({});
+        }
         setLatitude(location?.coords?.latitude);
         setLongitude(location?.coords?.longitude);
       }
@@ -369,10 +371,10 @@ const PhotoLocationUpdate = ({ route, navigation }) => {
   const generateRNFile = (uri, name) => {
     return uri
       ? new ReactNativeFile({
-          uri,
-          type: mime.lookup(uri) || 'image',
-          name,
-        })
+        uri,
+        type: mime.lookup(uri) || 'image',
+        name,
+      })
       : null;
   };
 
@@ -381,8 +383,10 @@ const PhotoLocationUpdate = ({ route, navigation }) => {
       analytics.track(actionName, {
         title: title,
       });
-      Segment.trackWithProperties(actionName, {
-        title: title,
+      Segment?.cio?.track(loggedInUserId, {
+        name: actionName, data: {
+          title: title,
+        }
       });
     }
   };
@@ -396,13 +400,15 @@ const PhotoLocationUpdate = ({ route, navigation }) => {
       validationStatus: 1,
       userActionId: userActionId,
     });
-    Segment.trackWithProperties(actionName, {
-      validationDetail: locationFrom,
-      actionTitle: stepData?.localeStrings?.title,
-      actionItemDescription: stepData?.itemType?.name,
-      actionItemType: stepData?.itemType?.name,
-      validationStatus: 1,
-      userActionId: userActionId,
+    Segment?.cio?.track(loggedInUserId, {
+      name: actionName, data: {
+        validationDetail: locationFrom,
+        actionTitle: stepData?.localeStrings?.title,
+        actionItemDescription: stepData?.itemType?.name,
+        actionItemType: stepData?.itemType?.name,
+        validationStatus: 1,
+        userActionId: userActionId,
+      }
     });
   };
 
@@ -437,7 +443,7 @@ const PhotoLocationUpdate = ({ route, navigation }) => {
           coordinates: [latitude, longitude],
         },
       },
-      refetchQueries: [ACTION_DETAILS, GET_PROGRAM_TRACK_ACTIONS,GET_PROGRAM_DISCOVERY_TRACKS, INCOMPLETE_USER_ACTIONS],
+      refetchQueries: [ACTION_DETAILS, GET_PROGRAM_TRACK_ACTIONS, INCOMPLETE_USER_ACTIONS],
     })
       .then((response) => {
         AnalyticsPhotoValidation('photo validation', userActionId);
@@ -541,11 +547,25 @@ const PhotoLocationUpdate = ({ route, navigation }) => {
           ) : null}
         </>
       ) : (
-        <ActivityIndicator
-          style={styles.photoLocationIndicator}
-          color={Colors.lowContrastGround800}
-          size="small"
-        />
+        <View style={styles.photoLocationImageViewForLoading}>
+          <Image resizeMode='contain' style={styles.photoLocationImageForLoading} source={{ uri: imageForLoading }} />
+          <View
+            style={{
+              width: '100%',
+              height: 151,
+              backgroundColor: Colors.warmNeutralGround,
+              position: 'absolute'
+            }}>{imageForLoading &&
+              <Text style={styles.photoLocationTitle}>
+                {LanguageTranslation('PHOTO_WAIT_PROCESSING', language[0])}
+              </Text>}
+            <ActivityIndicator
+              style={[{ width: '100%', marginTop: 100, position: 'absolute' }]}
+              color={Colors.black}
+              size="small"
+            />
+          </View>
+        </View>
       )}
     </View>
   );

@@ -34,6 +34,11 @@ export default {
     fontFamily: 'Lato_400Regular',
     lineHeight: 17,
   },
+  BodyregularFontWeight: {
+    fontSize: 15,
+    fontWeight:'600',
+    lineHeight: 17,
+  },
   Notifications: {
     fontSize: 21,
     fontFamily: 'Lato_700Bold',

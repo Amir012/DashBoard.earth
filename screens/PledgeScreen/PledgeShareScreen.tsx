@@ -6,33 +6,43 @@ import {
   TouchableOpacity,
   Image,
   Share,
-  Platform,
 } from "react-native";
-import * as Sharing from "expo-sharing";
-import * as ImageManipulator from "expo-image-manipulator";
 import { styles } from "./styles";
-import BackBold from "assets/svg/BackBold.svg";
-import Colors from "constants/Colors";
-import { MaterialCommunityIcons } from "@expo/vector-icons";
 import Button from "components/Button";
 import { useRecoilValue } from "recoil";
-import { LanguageData } from "services/state";
+import { LanguageData, LoggedInUserId } from "services/state";
 import { LanguageTranslation } from "utils/LanguageData";
+import { analytics } from 'services/analytics';
+import { useSegment } from 'hooks/useSegment';
 
-const PledgeShareScreen = ({ route, navigation }) => {
-  const { stepData, url, data, imageURlIS } = route?.params;
+interface Props {
+  route: any;
+  navigation: any
+}
+
+const PledgeShareScreen: React.FC<Props> = ({ route, navigation }) => {
+  const { Segment } = useSegment();
+  const { stepData, url, data, imageURlIS, trackName } = route?.params;
   const language = useRecoilValue(LanguageData);
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
   const title = LanguageTranslation("PLEDGE_SOCIAL_SHARE_TEXT", language);
 
-  const handleBack = () => {
-    navigation.goBack();
-  };
   const handlePledgeComplete = () => {
     navigation.pop();
     navigation.pop();
   };
-
+  const handleAnalytics = () => {
+    analytics.track('Started pledge share', {
+      trackName: trackName,
+      actionTitle: stepData?.action?.localeStrings?.title,
+    });
+    Segment?.cio?.track(loggedInUserId,{name: 'Started pledge share', data:{
+      trackName: trackName,
+      actionTitle: stepData?.action?.localeStrings?.title,
+    }});
+  }
   const handlePledgeScreen = async () => {
+    handleAnalytics()
     // let urlIS = url;
     // const imageTmp = await ImageManipulator.manipulateAsync(`${imageURlIS}`);
     // Sharing.shareAsync(imageTmp?.uri,{
@@ -43,13 +53,13 @@ const PledgeShareScreen = ({ route, navigation }) => {
       {
         title: `${title}`,
         message: `${title}\n${url}`,
-        // url: imageURlIS,
       },
       {
         dialogTitle: "Share TagWag App",
         excludedActivityTypes: [],
       }
     );
+
   };
   return (
     <View style={styles.pledgeSuccessMain}>

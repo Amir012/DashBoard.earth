@@ -213,14 +213,14 @@ const ActionLocationNeededScreen: React.FC<Props> = ({ navigation, route }) => {
       });
     }
   };
-  const callSegmentForPhoto = (actionName: String) => {
+  const callSegmentForPhoto = (actionName: string) => {
     if (title) {
       analytics.track(actionName, {
         title: title,
       });
-      Segment.trackWithProperties(actionName, {
+      Segment?.cio?.track(loggedInUserId,{name: actionName, data:{
         title: title,
-      });
+      }});
     }
   };
 
@@ -301,14 +301,14 @@ const ActionLocationNeededScreen: React.FC<Props> = ({ navigation, route }) => {
       validationStatus: 1,
       userActionId: userActionIdIs,
     });
-    Segment.trackWithProperties(actionName, {
+    Segment?.cio?.track(loggedInUserId,{name: actionName, data:{
       validationDetail: locationFrom,
       actionTitle: stepData?.localeStrings?.title,
       actionItemDescription: stepData?.name,
       actionItemType: stepData?.itemType?.name,
       validationStatus: 1,
       userActionId: userActionIdIs,
-    });
+    }});
   };
 
   const handleBack = () => {

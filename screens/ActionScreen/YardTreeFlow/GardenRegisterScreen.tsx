@@ -17,12 +17,12 @@ import Modal from 'react-native-modal';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
 import { default as ProgressImage } from 'react-native-image-progress';
-import { LanguageData, ObjectTypeData, PhotoUploadParams } from 'services/state';
+import { LanguageData, LoggedInUserId, ObjectTypeData, PhotoUploadParams } from 'services/state';
 import Typography from 'constants/Typography';
 import { AddAttributes, CreateObject } from 'modules/Objects';
 import { CURRENT_USER_DATA_AND_TREES } from 'modules/Auth';
 import { COMPLETE_USER_ACTION } from 'modules/Actions';
-import { GET_PROGRAM_DISCOVERY_TRACKS, GET_PROGRAM_TRACK_ACTIONS, GET_SINGLE_TRACK_NAME } from 'modules/Program';
+import { GET_PROGRAM_TRACKS, GET_PROGRAM_TRACK_ACTIONS, GET_SINGLE_TRACK_NAME } from 'modules/Program';
 import LoadingButton from 'components/LoadinButton';
 import { useSegment } from 'hooks/useSegment';
 import { analytics } from 'services/analytics';
@@ -36,8 +36,10 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilState(LanguageData);
   const photoUploadParam = useSetRecoilState(PhotoUploadParams);
   const objectTypeData = useRecoilValue(ObjectTypeData);
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
   const paramValues = useRecoilValue(PhotoUploadParams);
   const { stepData, id, actionId, trackId, userActionList } = paramValues;
+  let stepDataGardenValue = route?.params?.stepData;
   const [treeName, setTreeName] = useState('');
   const [visible, setVisible] = useState(false);
   const [loadingMutation, setLoadingMutation] = useState(false);
@@ -162,7 +164,7 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
         });
         await completeUserAction({
           variables: { userActionItemId: userActionList[0]?.id },
-          refetchQueries: [GET_PROGRAM_TRACK_ACTIONS, GET_PROGRAM_DISCOVERY_TRACKS],
+          refetchQueries: [GET_PROGRAM_TRACK_ACTIONS, GET_PROGRAM_TRACKS],
         });
         analytics.track('action item - object creation completed', {
           actionTitle: stepData?.action?.localeStrings?.title,
@@ -172,19 +174,19 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
           objectAttributeOrder_2_Value: selectedSpecies[1]?.name,
           objectAttributeOrder_3_Value: selectedSpecies[2]?.name || '',
         });
-        Segment.trackWithProperties('action item - object creation completed', {
+        Segment?.cio?.track(loggedInUserId,{name:'action item - object creation completed', data:{
           actionTitle: stepData?.action?.localeStrings?.title,
           actionItemDescription: stepData?.localeStrings?.description,
           actionObjectTypeAssocation: objectType?.name,
           objectAttributeOrder_1_Value: selectedSpecies[0]?.name,
           objectAttributeOrder_2_Value: selectedSpecies[1]?.name,
           objectAttributeOrder_3_Value: selectedSpecies[2]?.name || '',
-        });
+        }});
         if(selectMatureTree !== ''){
-          Segment.trackWithProperties('action completion - tree registered', {
+          Segment?.cio?.track(loggedInUserId,{name:'action completion - tree registered', data:{
             action_program_name: singleTrackdata?.track?.name,
             tree_maturity: selectMatureTree?.name,
-          });
+          }});
           analytics.track('action completion - tree registered', {
             action_program_name: singleTrackdata?.track?.name,
             tree_maturity: selectMatureTree?.name,
@@ -214,10 +216,10 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
         actionTitle: stepData?.action?.localeStrings?.title,
         actionItemDescription: stepData?.localeStrings?.description,
       });
-      Segment.trackWithProperties('action item - object creation started', {
+      Segment?.cio?.track(loggedInUserId,{name:'action item - object creation started', data:{
         actionTitle: stepData?.action?.localeStrings?.title,
         actionItemDescription: stepData?.localeStrings?.description,
-      });
+      }});
     }
   }, [stepData]);
   return (
@@ -230,13 +232,13 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
         <TouchableOpacity onPress={backNavigation} style={styles.backButton}>
           <Image source={images.backIcon} style={{ tintColor: Colors.mainlyGreen }} />
         </TouchableOpacity>
-        <Text style={styles.title}>{stepData?.localeStrings?.richDescription}</Text>
-        <Text style={styles.des}>{stepData?.localeStrings?.richCompletionConfirmation}</Text>
+        <Text style={styles.title}>{stepDataGardenValue?.localeStrings?.richDescription}</Text>
+        <Text style={styles.des}>{stepDataGardenValue?.localeStrings?.richCompletionConfirmation}</Text>
         <ProgressImage
           renderIndicator={() => <ActivityIndicator color={Colors.boldGreenGround} />}
           resizeMode="contain"
           style={styles.img}
-          source={{ uri: stepData?.image?.url }}
+          source={{ uri: stepDataGardenValue?.image?.url }}
         />
         {!loading && Species ? (
           <>

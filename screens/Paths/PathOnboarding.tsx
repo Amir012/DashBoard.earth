@@ -43,6 +43,7 @@ import {
   UserSavedBounds,
   UserSavedLocation,
   ProgramJoin,
+  LoggedInUserEmail,
 } from "services/state";
 import { useSegment } from "hooks/useSegment";
 import { analytics } from "services/analytics";
@@ -50,6 +51,9 @@ import { ActivityIndicator } from "react-native-paper";
 import Colors from "constants/Colors";
 import { LanguageTranslation } from "utils/LanguageData";
 import ProgramActionCard from "../Program/components/ProgramActionCard";
+import WhoCompleted from "components/WhoCompleted";
+import TrackPatners from "components/TrackPatners";
+import Typography from "constants/Typography";
 
 const PathOnboarding = ({ navigation, route }) => {
   const handleFooter = () => {
@@ -74,6 +78,7 @@ const PathOnboarding = ({ navigation, route }) => {
   const [programsList, setProgramsList] = useState([]);
   const [loadingTrack, setLoadingTrack] = useState(true);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
+  const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
   const setProgrammeJoin = useSetRecoilState(ProgramJoin);
 
   const subTitle = LanguageTranslation("ALL_PATHS_SUBTITLE", language);
@@ -90,20 +95,24 @@ const PathOnboarding = ({ navigation, route }) => {
     analytics.track("navigation - programs preview", {
       $track_name: item?.localeStrings?.name,
     });
-    Segment.trackWithProperties("navigation - programs preview", {
-      $track_name: item?.localeStrings?.name,
+    Segment?.cio?.track(loggedInUserId, {
+      name: "navigation - programs preview", data: {
+        $track_name: item?.localeStrings?.name,
+      }
     });
     analytics.track('Visited Path Preview', {
       $track_name: item?.localeStrings?.name,
     });
-    Segment.trackWithProperties('Visited Path Preview', {
-      $track_name: item?.localeStrings?.name,
+    Segment?.cio?.track(loggedInUserId, {
+      name: "Visited Path Preview", data: {
+        $track_name: item?.localeStrings?.name,
+      }
     });
-    Segment.identify(loggedInUserId);
-    Segment.identifyWithTraits(loggedInUserId, {
-      $track_name: item?.localeStrings?.name,
-    });
-    navigation.navigate("ProgramDetailScreen", { param: item, GroupsData });
+    // Segment?.cio?.identify(loggedInUserId, {
+    //   $track_name: item?.localeStrings?.name,
+    //   email: loggedInUserEmail,
+    // });
+    navigation.navigate('PathPreviewScreen', { param: item, GroupsData });
   };
 
   const [getProgramtracks, { data, loading }] = useLazyQuery(
@@ -269,15 +278,12 @@ const PathOnboarding = ({ navigation, route }) => {
   useEffect(() => {
     let array: any = [];
     let finalArray: any = [];
-    let exist = false;
     if (!loading && data) {
-      data?.tracks?.nodes?.filter((item) => array.push(item));
-      // console.log(array?.length);
-      data?.TrackWithoutFilter?.nodes?.filter((item) => {
+      data?.tracks?.nodes?.filter((item: any) => {
         let existTrack = array?.find(
           (value: any) => value?.id === item?.id
         );
-        if(!existTrack){
+        if (!existTrack) {
           if (item?.bounds === undefined || item?.bounds === null) {
             array.push(item);
           }
@@ -336,25 +342,23 @@ const PathOnboarding = ({ navigation, route }) => {
                   actionName: singleActiondata?.action?.title,
                 }
               );
-              Segment.trackWithProperties(
-                "deep linking - taken through onboarding to unavailable path message",
-                {
-                  trackName: singleTrackdata?.track?.name,
-                  actionName: singleActiondata?.action?.title,
+              Segment?.cio?.track(loggedInUserId, {
+                name: 'deep linking - taken through onboarding to unavailable path message', data: {
+                  $track_name: singleTrackdata?.track?.name,
+                  $action_name: singleActiondata?.action?.title
                 }
-              );
+              });
             } else {
               analytics.track("deep linking - unavailable path message", {
                 trackName: singleTrackdata?.track?.name,
                 actionName: singleActiondata?.action?.title,
               });
-              Segment.trackWithProperties(
-                "deep linking - unavailable path message",
-                {
-                  trackName: singleTrackdata?.track?.name,
-                  actionName: singleActiondata?.action?.title,
+              Segment?.cio?.track(loggedInUserId, {
+                name: 'deep linking - unavailable path message', data: {
+                  $track_name: singleTrackdata?.track?.name,
+                  $action_name: singleActiondata?.action?.title
                 }
-              );
+              });
             }
             // SetBranchDeepLink(true);
             setSelectionModal(true);
@@ -411,6 +415,42 @@ const PathOnboarding = ({ navigation, route }) => {
                     borderTopLeftRadius={15}
                     borderTopRightRadius={15}
                   />
+                  <View style={{ flexDirection: 'row', }}>
+                    <View style={{ width: '70%', }}>
+                      <TrackPatners
+                        labelStyle={[
+                          { color: Colors.boldBlue, textTransform: "capitalize" },
+                          Typography.memberText,
+                        ]}
+                        completors={
+                          item?.partnerTrue?.nodes?.map(
+                            (a) => a.user
+                          ) || []
+                        }
+                        members
+                        totalCount={
+                          item?.userTracks?.totalCount ??
+                          "undefined"
+                        }
+                      />
+                    </View>
+                    <WhoCompleted
+                      labelStyle={[
+                        { color: Colors.boldBlue, textTransform: "capitalize" },
+                        Typography.memberText,
+                      ]}
+                      completors={
+                        item?.userTracks?.nodes?.map(
+                          (a) => a.user
+                        ) || []
+                      }
+                      members
+                      totalCount={
+                        item?.userTracks?.totalCount ??
+                        "undefined"
+                      }
+                    />
+                  </View>
                   <Text style={styles.morePathTitle}>
                     {item?.localeStrings?.name}{" "}
                   </Text>

@@ -22,7 +22,6 @@ import {
 } from 'services/state';
 import { useMutation, useQuery } from '@apollo/client';
 import {
-  GET_PROGRAM_DISCOVERY_TRACKS,
   GET_PROGRAM_OBJECT_CARE_ACTIONS,
   GET_PROGRAM_TRACK_ACTIONS,
 } from 'modules/Program';
@@ -67,15 +66,17 @@ const CompostLogScreen: React.FC<Props> = ({ navigation, route }) => {
   React.useEffect(() => {
     if (TreesData?.track.objects?.nodes?.length > 0 && objectTypeData?.length > 0) {
       let ObjectData: any = [];
-      const objectType = ObjectType ?? 'Tree';
+      const objectType = ObjectType;
       if (ObjectType !== undefined) {
         objectTypeData?.map((item) => {
-          const result = TreesData?.track.objects?.nodes.filter(
-            (val) => val?.type?.name === item?.name && objectType === val?.type?.name
+          TreesData?.track.objects?.nodes.map(
+            (val) => {
+              if (val?.type?.name === item?.name && objectType === val?.type?.name) {
+                ObjectData.push({ ...val, objectType: item?.name });
+              }
+
+            }
           );
-          if (result.length > 0) {
-            ObjectData.push({ nodes: [...result], objectType: item?.name });
-          }
         });
       } else {
         ObjectData = null;
@@ -84,6 +85,7 @@ const CompostLogScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   }, [TreesData]);
 
+  // console.log(ObjectsData)
   const handleNavigation = () => {
     navigation.navigate('CompostMoreInfo', { stepData });
   };
@@ -101,23 +103,22 @@ const CompostLogScreen: React.FC<Props> = ({ navigation, route }) => {
             userActionItemId: SelectedUserActionItem?.id,
             compostAmount,
             objectId:
-              ObjectsData[0]?.nodes?.length === 1 ? ObjectsData[0]?.nodes[0]?.id : object?.id,
+              ObjectsData?.length === 1 ? ObjectsData[0]?.id : object?.id,
           },
           refetchQueries: [GET_PROGRAM_TRACK_ACTIONS],
         });
         await UpdateUserAction({
           variables: {
-            userActionId: userActionId[0]?.id,
+            userActionId: userActionId[0]?.id || userActionId,
             objectId:
-              ObjectsData[0]?.nodes?.length === 1 ? ObjectsData[0]?.nodes[0]?.id : object?.id,
+              ObjectsData?.length === 1 ? ObjectsData[0]?.id : object?.id,
           },
         });
         await complete({
-          variables: { userId: loggedInUserId, userActionId: userActionId[0]?.id },
+          variables: { userId: loggedInUserId, userActionId: userActionId[0]?.id || userActionId },
           refetchQueries: [
             GET_PROGRAM_TRACK_ACTIONS,
             ACTION_DETAILS,
-            GET_PROGRAM_DISCOVERY_TRACKS,
             GET_PROGRAM_OBJECT_CARE_ACTIONS,
             INCOMPLETE_USER_ACTIONS,
             CURRENT_USER_DATA_AND_TREES,
@@ -132,11 +133,10 @@ const CompostLogScreen: React.FC<Props> = ({ navigation, route }) => {
           refetchQueries: [GET_PROGRAM_TRACK_ACTIONS],
         });
         await complete({
-          variables: { userId: loggedInUserId, userActionId: userActionId[0]?.id },
+          variables: { userId: loggedInUserId, userActionId: userActionId[0]?.id || userActionId },
           refetchQueries: [
             GET_PROGRAM_TRACK_ACTIONS,
             ACTION_DETAILS,
-            GET_PROGRAM_DISCOVERY_TRACKS,
             GET_PROGRAM_OBJECT_CARE_ACTIONS,
             INCOMPLETE_USER_ACTIONS,
             CURRENT_USER_DATA_AND_TREES,
@@ -167,9 +167,10 @@ const CompostLogScreen: React.FC<Props> = ({ navigation, route }) => {
       setCompostAmount(text);
     }
   }
+  // console.log(ObjectsData)
 
   return (
-    <Screen style={{ paddingTop: 35 }}>
+    <Screen style={{ paddingTop: 35, }}>
       <View style={styles.compostMain}>
         <KeyboardAvoidingView
           style={{ flex: 1 }}
@@ -206,16 +207,16 @@ const CompostLogScreen: React.FC<Props> = ({ navigation, route }) => {
             {ObjectsData ? (
               <Input
                 label={`Select ${ObjectType}`}
-                onTouchStart={ObjectsData[0]?.nodes?.length === 1 ? null : () => setVisible(true)}
+                onTouchStart={ObjectsData?.length === 1 ? null : () => setVisible(true)}
                 inputStyle={styles.compostInputOne}
                 right={
                   <TextInput.Icon
                     name={() => <AntDesign name="caretdown" color="#5F6368" size={12} />}
-                    onPress={ObjectsData[0]?.nodes?.length === 1 ? null : () => setVisible(true)}
+                    onPress={ObjectsData?.length === 1 ? null : () => setVisible(true)}
                   />
                 }
                 value={
-                  ObjectsData[0]?.nodes?.length === 1 ? ObjectsData[0]?.nodes[0]?.name : object?.name
+                  ObjectsData?.length === 1 ? ObjectsData[0]?.name : object?.name
                 }
                 placeholder={object?.name}
                 placeholderTextColor={Colors.black}
@@ -230,7 +231,7 @@ const CompostLogScreen: React.FC<Props> = ({ navigation, route }) => {
               <View style={styles.modal}>
                 <Center>
                   {ObjectsData ? (
-                    ObjectsData[0]?.nodes.map((item) => (
+                    ObjectsData?.map((item) => (
                       <>
                         <TouchableOpacity style={styles.buttonSelection} onPress={selectObject(item)}>
                           <Text style={styles.children}>{item?.name}</Text>

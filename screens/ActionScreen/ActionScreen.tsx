@@ -5,6 +5,7 @@ import { RouteProp, useIsFocused } from '@react-navigation/native';
 import { ParamList } from 'navigation/tabs/types';
 import { WebView } from 'react-native-webview';
 import { useLazyQuery, useMutation, useQuery } from '@apollo/client';
+
 import { StackNavigationProp } from '@react-navigation/stack';
 import Modal from 'react-native-modal';
 import {
@@ -62,14 +63,16 @@ import { useSetRecoilState, useRecoilValue } from 'recoil';
 import { ActivityIndicator } from 'react-native-paper';
 import { styles } from './styles';
 import {
-  GET_PROGRAM_DISCOVERY_TRACKS,
   GET_PROGRAM_IMPACTS_LIST,
   GET_PROGRAM_OBJECT_CARE_ACTIONS,
+  GET_PROGRAM_TRACKS,
   GET_PROGRAM_TRACK_ACTIONS,
 } from 'modules/Program';
 import { _askForCalendarPermissions } from './components/CalendarStep';
 import ActionScreenUI from './components/ActionScreenUI';
 import Button from 'components/Button';
+import { analytics } from 'services/analytics';
+import { useSegment } from 'hooks/useSegment';
 interface Props {
   route: RouteProp<ParamList, 'ActionScreen'>;
   navigation: StackNavigationProp<ParamList, 'ActionScreen'>;
@@ -81,6 +84,8 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const getObjectList = useRecoilValue(ObjectArrayList);
   const setFromYouTab = useSetRecoilState(FromYouTab);
   let trackId: any = useRecoilValue(TrackId);
+  const { Segment } = useSegment();
+
   if (!trackId) {
     trackId = route?.params?.trackId;
   }
@@ -257,7 +262,8 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         trackName,
         data,
         completedUserActions,
-        previousScreen
+        previousScreen,
+        loggedInUserId
       );
       setStepClick(false);
     }
@@ -407,6 +413,9 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
       calendarData,
       steps,
       data,
+      analytics,
+      Segment,
+      loggedInUserId,
       completeMutation
     );
   };
@@ -423,7 +432,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         GET_PROGRAM_TRACK_ACTIONS,
         ACTION_DETAILS,
         GET_PROGRAM_IMPACTS_LIST,
-        GET_PROGRAM_DISCOVERY_TRACKS,
+        GET_PROGRAM_TRACKS,
         GET_PROGRAM_OBJECT_CARE_ACTIONS,
         CURRENT_USER_DATA_AND_TREES,
         INCOMPLETE_USER_ACTIONS,
@@ -443,7 +452,8 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         trackName,
         actionTitle,
         userActionId,
-        impactData
+        impactData,
+        loggedInUserId
       );
     }
     setLoader(true);
@@ -455,7 +465,8 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
       trackName,
       data,
       completedUserActions,
-      previousScreen
+      previousScreen,
+      loggedInUserId
     );
     if (objectId) {
       if (objectArrayList?.length > 0) {
@@ -485,7 +496,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
           GET_PROGRAM_TRACK_ACTIONS,
           ACTION_DETAILS,
           GET_PROGRAM_IMPACTS_LIST,
-          GET_PROGRAM_DISCOVERY_TRACKS,
+          GET_PROGRAM_TRACKS,
           GET_PROGRAM_OBJECT_CARE_ACTIONS,
           INCOMPLETE_USER_ACTIONS,
           CURRENT_USER_DATA_AND_TREES,
@@ -533,11 +544,11 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const handlePressSave = async () => {
-    HandlePressSave(userActionSaveId, deleteSave, save, data);
+    HandlePressSave(userActionSaveId, deleteSave, save, data,loggedInUserId);
   };
 
   const handlePressShare = useCallback(async () => {
-    HandlePressShare(data, id, trackId);
+    HandlePressShare(data, id, trackId,loggedInUserId);
   }, [data]);
 
   const completeMutation = async (step) => {
@@ -549,7 +560,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
       variables: { userActionItemId: SelectedUserActionItem?.id },
       refetchQueries: [
         GET_PROGRAM_TRACK_ACTIONS,
-        GET_PROGRAM_DISCOVERY_TRACKS,
+        GET_PROGRAM_TRACKS,
         GET_PROGRAM_OBJECT_CARE_ACTIONS,
       ],
     }).then((response) => {
@@ -604,7 +615,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         INCOMPLETE_USER_ACTIONS,
         GET_PROGRAM_OBJECT_CARE_ACTIONS,
         GET_PROGRAM_TRACK_ACTIONS,
-        GET_PROGRAM_DISCOVERY_TRACKS,
+        GET_PROGRAM_TRACKS,
       ],
     });
   };
@@ -627,7 +638,9 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
       completors,
       userActionId,
       callFunction,
-      completeMutation
+      completeMutation,
+      trackName,
+      loggedInUserId
     );
     if (!oneStepComplete) {
       setStepClick(true);

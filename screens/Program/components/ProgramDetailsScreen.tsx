@@ -10,7 +10,7 @@ import RegularText from "components/RegularText";
 import Markdown from "react-native-markdown-renderer";
 import { useSegment } from "hooks/useSegment";
 import { ActivityIndicator } from "react-native-paper";
-import { useLazyQuery, useMutation } from "@apollo/client";
+import { useLazyQuery, useMutation, useQuery } from "@apollo/client";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useRecoilState, useRecoilValue, useSetRecoilState } from "recoil";
 import {
@@ -18,6 +18,8 @@ import {
   deepLinkModal,
   hasBranchDeepLink,
   LanguageData,
+  LoggedInUserEmail,
+  LoggedInUserId,
   ProgramJoin,
 } from "services/state";
 import { LanguageTranslation } from "utils/LanguageData";
@@ -26,7 +28,6 @@ import {
   ADD_USER_TO_PROGRAM,
   ADD_GROUP_MEMBERSHIP,
   GET_USER_PROGRAM_TRACKS,
-  GET_PROGRAM_DISCOVERY_TRACKS,
   GET_PROGRAM_TRACKS,
 } from "modules/Program";
 import { mdStyles, styles } from "./styles";
@@ -40,11 +41,12 @@ const ProgramDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
   const deepLinkkey = route?.params?.deepLink;
   const { Segment } = useSegment();
   const setDeepLinkModal = useSetRecoilState(deepLinkModal);
-  const [UserID, setUserID] = React.useState(null);
   const [alreadyEnrolled, setAlreadyEnrolled] = React.useState(false);
   const [loading, setLoading] = React.useState(false);
   const [groupId, setGroupId] = React.useState(null);
   const [disabledMe, setDisabledMe] = React.useState(true);
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
+  const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
   const ParamsList = useRecoilValue(BranchParamsList);
   const hasBranchDeepLinkValue = useRecoilValue(hasBranchDeepLink);
   const [createUserMembershipFortrack] = useMutation(ADD_USER_TO_PROGRAM, {});
@@ -61,34 +63,19 @@ const ProgramDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
           (value) => item?.group?.id === value?.id
         )
       );
-
       setGroupId(data?.group?.id);
     }
   }, [GroupsData]);
 
-  const [
-    GetUSerTrackQuery,
-    { data: trackData, loading: trackLoading, error: trackError },
-  ] = useLazyQuery(GET_USER_PROGRAM_TRACKS, {
+  const { data: trackData, loading: trackLoading, error: trackError } = useQuery(GET_USER_PROGRAM_TRACKS, {
+    variables: { trackId: Data?.id, userId: loggedInUserId },
     fetchPolicy: "network-only",
   });
 
   React.useEffect(() => {
-    (async () => {
-      const userId: any = await AsyncStorage.getItem("USER_ID");
-      if (userId) {
-        setUserID(userId);
-        GetUSerTrackQuery({
-          variables: { trackId: Data?.id },
-        });
-      }
-    })();
-  }, [Data]);
-
-  React.useEffect(() => {
     if (trackData) {
       const alreadyEnroll = trackData?.userTracks?.nodes?.find(
-        (item) => item?.userId === UserID
+        (item) => item?.userId === loggedInUserId
       );
       if (alreadyEnroll) {
         setDisabledMe(false);
@@ -104,28 +91,30 @@ const ProgramDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
     setLoading(true);
     setDisabledMe(false);
     analytics.track("onboarding - complete");
-    Segment.track("onboarding - complete");
+    Segment?.cio?.track(loggedInUserId, { name: "onboarding - complete" });
     if (alreadyEnrolled) {
       setLoading(false);
       navigation.navigate("Root");
     } else {
       createUserMembershipFortrack({
-        variables: { trackId: Data?.id, userId: UserID },
-        refetchQueries: [GET_PROGRAM_DISCOVERY_TRACKS, GET_PROGRAM_TRACKS],
+        variables: { trackId: Data?.id, userId: loggedInUserId, joinedAt: new Date() },
+        refetchQueries: [GET_PROGRAM_TRACKS],
       })
         .then((response) => {
           if (groupId) {
             createGroupMembership({
-              variables: { userId: UserID, groupId },
+              variables: { userId: loggedInUserId, groupId },
             });
           }
           setLoading(false);
           setDisabledMe(false);
           analytics.track("program - membership", {
-            $track_name: Data?.localeStrings?.name,
+            track_name: Data?.localeStrings?.name,
           });
-          Segment.trackWithProperties("program - membership", {
-            $track_name: Data?.localeStrings?.name,
+          Segment?.cio?.track(loggedInUserId, {
+            name: "program - membership", data: {
+              track_name: Data?.localeStrings?.name,
+            }
           });
           if (hasBranchDeepLinkValue === false && ParamsList?.trackId) {
             setDeepLinkModal(true);
@@ -153,29 +142,35 @@ const ProgramDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
       analytics.track("notifications preferences", {
         "notifcations settings": "yes",
       });
-      Segment.trackWithProperties("notifications preferences", {
-        "notifcations settings": "yes",
+      Segment?.cio?.track(loggedInUserId, {
+        name: "notifications preferences", data: {
+          "notifcations settings": "yes",
+        }
       });
-      Segment.identifyWithTraits("notifications preferences", {
-        "notifcations settings": "yes",
-      });
+      // Segment?.cio?.identify(loggedInUserId, {
+      //   "notifcations settings": "yes",
+      //   email: loggedInUserEmail
+      // });
     } else if (permission?.status === "denied") {
       analytics.people_set({ $notifcations_preferences: "no" });
       analytics.track("notifications preferences", {
         "notifcations settings": "no",
       });
-      Segment.trackWithProperties("notifications preferences", {
-        "notifcations settings": "no",
+      Segment?.cio?.track(loggedInUserId, {
+        name: "notifications preferences", data: {
+          "notifcations settings": "no",
+        }
       });
-      Segment.identifyWithTraits("notifications preferences", {
-        "notifcations settings": "yes",
-      });
+      // Segment?.cio?.identify(loggedInUserId, {
+      //   "notifcations settings": "no",
+      //   email: loggedInUserEmail
+      // });
     }
   };
 
   useEffect(() => {
     analytics.track("splash screen");
-    Segment.track("splash screen");
+    Segment?.cio?.track(loggedInUserId, { name: "splash screen" });
   }, []);
 
   const handleBack = () => {

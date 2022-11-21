@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { View, ScrollView, Image, TouchableOpacity } from 'react-native';
+import { View, ScrollView, Image, TouchableOpacity, Text } from 'react-native';
 import {
   ACTION_DETAILS,
   INCOMPLETE_USER_ACTIONS,
@@ -30,9 +30,8 @@ import * as Location from 'expo-location';
 import { LanguageTranslation } from 'utils/LanguageData';
 import LoadingButton from 'components/LoadinButton';
 import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
-import { FromYouTab, LanguageData, PhotoUploadParams } from 'services/state';
+import { FromYouTab, LanguageData, LoggedInUserId, PhotoUploadParams } from 'services/state';
 import {
-  GET_PROGRAM_DISCOVERY_TRACKS,
   GET_PROGRAM_OBJECT_CARE_ACTIONS,
   GET_PROGRAM_TRACK_ACTIONS,
   GET_SINGLE_TRACK_NAME,
@@ -49,6 +48,7 @@ const PhotoUploadScreen = ({ route, navigation }) => {
   const [file, setFile] = useState();
   const [imageData, setImageData] = useState();
   const [image, setImage] = useState();
+  const [imageForLoading, setImageForLoading] = useState();
   const [loading, setLoading] = useState(false);
   const [specificLoading, setSpecificLoading] = useState(false);
   const [imageLoading, setImageLoading] = useState(false);
@@ -59,6 +59,7 @@ const PhotoUploadScreen = ({ route, navigation }) => {
   const [latitude, setLatitude] = useState();
   const [longitude, setLongitude] = useState();
   const paramValues = useRecoilValue(PhotoUploadParams);
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
   const setFromYouTab = useSetRecoilState(FromYouTab);
   const fromYouTab = useRecoilValue(FromYouTab);
   const {
@@ -86,19 +87,22 @@ const PhotoUploadScreen = ({ route, navigation }) => {
   });
 
   useEffect(() => {
-    OpenActionSheet();
     (async () => {
-      const Id = await AsyncStorage.getItem('TREE_ID');
-      if (Id) {
-        setTreeId(Id);
-      }
+      let { status } = await Location.requestForegroundPermissionsAsync();
     })();
   }, []);
 
   useEffect(() => {
     (async () => {
-      let { status } = await Location.requestForegroundPermissionsAsync();
+      const Id = await AsyncStorage.getItem('TREE_ID');
+      let location = await Location.getCurrentPositionAsync({});
+      setLatitude(location?.coords?.latitude);
+      setLongitude(location?.coords?.longitude);
+      if (Id) {
+        setTreeId(Id);
+      }
     })();
+    OpenActionSheet();
   }, []);
 
   useEffect(() => {
@@ -143,18 +147,22 @@ const PhotoUploadScreen = ({ route, navigation }) => {
         objectAttributeOrder_2_Value: selectedSpecies[1]?.name,
         objectAttributeOrder_3_Value: selectedSpecies[2]?.name || '',
       });
-      Segment.trackWithProperties('action item - object creation completed', {
-        actionTitle: stepDataObject?.action?.localeStrings?.title,
-        actionItemDescription: stepDataObject?.localeStrings?.description,
-        actionObjectTypeAssocation: objectType?.name,
-        objectAttributeOrder_1_Value: selectedSpecies[0]?.name,
-        objectAttributeOrder_2_Value: selectedSpecies[1]?.name,
-        objectAttributeOrder_3_Value: selectedSpecies[2]?.name || '',
+      Segment?.cio?.track(loggedInUserId, {
+        name: 'action item - object creation completed', data: {
+          actionTitle: stepDataObject?.action?.localeStrings?.title,
+          actionItemDescription: stepDataObject?.localeStrings?.description,
+          actionObjectTypeAssocation: objectType?.name,
+          objectAttributeOrder_1_Value: selectedSpecies[0]?.name,
+          objectAttributeOrder_2_Value: selectedSpecies[1]?.name,
+          objectAttributeOrder_3_Value: selectedSpecies[2]?.name || '',
+        }
       });
       if (selectMatureTree && selectMatureTree !== '') {
-        Segment.trackWithProperties('action completion - tree registered', {
-          action_program_name: singleTrackdata?.track?.name,
-          tree_maturity: selectMatureTree?.name,
+        Segment?.cio?.track(loggedInUserId, {
+          name: 'action completion - tree registered', data: {
+            action_program_name: singleTrackdata?.track?.name,
+            tree_maturity: selectMatureTree?.name,
+          }
         });
         analytics.track('action completion - tree registered', {
           action_program_name: singleTrackdata?.track?.name,
@@ -163,7 +171,7 @@ const PhotoUploadScreen = ({ route, navigation }) => {
       }
       await completeUserAction({
         variables: { userActionItemId },
-        refetchQueries: [GET_PROGRAM_TRACK_ACTIONS,GET_PROGRAM_DISCOVERY_TRACKS],
+        refetchQueries: [GET_PROGRAM_TRACK_ACTIONS],
       }).then((response) => {
         handlePress(treeIdIs);
       });
@@ -199,13 +207,14 @@ const PhotoUploadScreen = ({ route, navigation }) => {
               exif: true,
             });
             if (!result?.cancelled) {
+              setImageForLoading(result?.uri);
               callSegmentForPhoto(
                 'action item - verification photo location started'
               );
               if (!result?.exif?.GPSLatitude || !result?.exif?.GPSLongitude) {
-                let location = await Location.getCurrentPositionAsync({});
-                setLatitude(location?.coords?.latitude);
-                setLongitude(location?.coords?.longitude);
+                // let location = await Location.getCurrentPositionAsync({});
+                // setLatitude(location?.coords?.latitude);
+                // setLongitude(location?.coords?.longitude);
               } else {
                 setLatitude(result?.exif?.GPSLatitude);
                 setLongitude(result?.exif?.GPSLongitude);
@@ -227,6 +236,7 @@ const PhotoUploadScreen = ({ route, navigation }) => {
               exif: true,
             });
             if (!result?.cancelled) {
+              setImageForLoading(result?.uri);
               callSegmentForPhoto(
                 'action item - verification photo location started'
               );
@@ -235,10 +245,6 @@ const PhotoUploadScreen = ({ route, navigation }) => {
               navigationGoBack();
             }
           } else {
-            setImageLoading(true);
-            let location = await Location.getCurrentPositionAsync({});
-            setLatitude(location?.coords?.latitude);
-            setLongitude(location?.coords?.longitude);
             let result: any = await ImagePicker.launchCameraAsync({
               mediaTypes: ImagePicker.MediaTypeOptions.All,
               allowsEditing: true,
@@ -246,7 +252,9 @@ const PhotoUploadScreen = ({ route, navigation }) => {
               quality: 1,
               exif: true,
             });
+            setImageLoading(true);
             if (!result?.cancelled) {
+              setImageForLoading(result?.uri);
               callSegmentForPhoto(
                 'action item - verification photo location started'
               );
@@ -294,20 +302,22 @@ const PhotoUploadScreen = ({ route, navigation }) => {
   const generateRNFile = (uri, name) => {
     return uri
       ? new ReactNativeFile({
-          uri,
-          type: mime.lookup(uri) || 'image',
-          name,
-        })
+        uri,
+        type: mime.lookup(uri) || 'image',
+        name,
+      })
       : null;
   };
 
-  const callSegmentForPhoto = (actionName: String) => {
+  const callSegmentForPhoto = (actionName: string) => {
     if (title) {
       analytics.track(actionName, {
         title: title,
       });
-      Segment.trackWithProperties(actionName, {
-        title: title,
+      Segment?.cio?.track(loggedInUserId, {
+        name: actionName, data: {
+          title: title,
+        }
       });
     }
   };
@@ -352,7 +362,6 @@ const PhotoUploadScreen = ({ route, navigation }) => {
       refetchQueries: [
         ACTION_DETAILS,
         GET_PROGRAM_OBJECT_CARE_ACTIONS,
-        GET_PROGRAM_DISCOVERY_TRACKS,
         GET_PROGRAM_TRACK_ACTIONS,
         INCOMPLETE_USER_ACTIONS,
       ],
@@ -391,14 +400,10 @@ const PhotoUploadScreen = ({ route, navigation }) => {
       });
   };
   return (
-    <ScrollView
-      style={styles.photoUploadContainer}
-      showsVerticalScrollIndicator={false}
+    <View
+      style={styles.photoLocationContainer}
     >
-      <TouchableOpacity
-        style={styles.backButton}
-        onPress={() => navigation.goBack()}
-      >
+      <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
         <BackBold width={18} color={Colors.touchResponsiveItems} />
       </TouchableOpacity>
       {!imageLoading ? (
@@ -434,13 +439,27 @@ const PhotoUploadScreen = ({ route, navigation }) => {
           ) : null}
         </>
       ) : (
-        <ActivityIndicator
-          style={styles.photoUploadIndicator}
-          color={Colors.lowContrastGround800}
-          size='small'
-        />
+        <View style={styles.photoLocationImageViewForLoading}>
+          <Image resizeMode='contain' style={styles.photoLocationImageForLoading} source={{ uri: imageForLoading }} />
+          <View
+            style={{
+              width: '100%',
+              height: 151,
+              backgroundColor: Colors.warmNeutralGround,
+              position: 'absolute'
+            }}>{imageForLoading &&
+              <Text style={styles.photoLocationTitle}>
+                {LanguageTranslation('PHOTO_WAIT_PROCESSING', language[0])}
+              </Text>}
+            <ActivityIndicator
+              style={[{ width: '100%', marginTop: 100, position: 'absolute' }]}
+              color={Colors.black}
+              size="small"
+            />
+          </View>
+        </View>
       )}
-    </ScrollView>
+    </View>
   );
 };
 

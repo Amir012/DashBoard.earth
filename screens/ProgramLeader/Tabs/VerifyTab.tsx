@@ -3,8 +3,8 @@ import { View, TouchableOpacity, Image, Text } from 'react-native';
 import { default as ProgressImage } from 'react-native-image-progress';
 import Colors from 'constants/Colors';
 import Typography from 'constants/Typography';
-import { useRecoilState } from 'recoil';
-import { LanguageData } from 'services/state';
+import { useRecoilState, useRecoilValue } from 'recoil';
+import { LanguageData, LoggedInUserId } from 'services/state';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { useNavigation } from '@react-navigation/native';
 import { ActivityIndicator } from 'react-native-paper';
@@ -27,6 +27,7 @@ const VerifyTab: React.FC<Props> = ({
   const { Segment } = useSegment();
   const navigation = useNavigation();
   const language = useRecoilState(LanguageData);
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
   const daysAgo = LanguageTranslation('DAYS_AGO', language[0]);
 
   const handlePress = (item) => {
@@ -38,16 +39,17 @@ const VerifyTab: React.FC<Props> = ({
       actionTitle,
       userActionId,
     });
-    Segment.trackWithProperties('action verification opened', {
+    Segment?.cio?.track(loggedInUserId,{name:'action verification opened', data:{
       trackName,
       groupName,
       actionTitle,
       userActionId,
-    });
+    }});
     navigation.navigate('ProgramLeaderActionScreen', {
       actionRecord: item,
       trackId,
       groupId,
+      groupName,
     });
   };
 
@@ -162,9 +164,8 @@ const VerifyTab: React.FC<Props> = ({
                 ) : (
                   <View style={styles.verifyTabRowView}>
                     <Text style={styles.reviewedText} numberOfLines={1}>
-                      {`${getItemVerified(item)}/${
-                        `${getTotalActionItemCount(item)}`
-                      } items reviewed`}
+                      {`${getItemVerified(item)}/${`${getTotalActionItemCount(item)}`
+                        } items reviewed`}
                     </Text>
                     <TouchableOpacity
                       onPress={() => handlePress(item)}

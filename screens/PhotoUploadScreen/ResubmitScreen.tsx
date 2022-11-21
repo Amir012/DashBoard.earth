@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { SafeAreaView, ScrollView, Image, Text, TouchableOpacity, View } from 'react-native';
 import Button from 'components/Button';
 import BackIcon from 'assets/svg/back.svg';
-import { LanguageData, PhotoUploadParams, FromYouTab } from 'services/state';
+import { LanguageData, PhotoUploadParams, FromYouTab, LoggedInUserId } from 'services/state';
 import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { styles } from './styles';
@@ -18,7 +18,7 @@ import {
   COMPLETE_USER_ACTION,
   COMPLETE_USER_ACTION_FOR_NUMERIC_VALUE,
 } from '../../modules/Actions';
-import { GET_PROGRAM_DISCOVERY_TRACKS, GET_PROGRAM_OBJECT_CARE_ACTIONS, GET_PROGRAM_TRACK_ACTIONS } from 'modules/Program';
+import { GET_PROGRAM_OBJECT_CARE_ACTIONS, GET_PROGRAM_TRACK_ACTIONS } from 'modules/Program';
 import { useSegment } from 'hooks/useSegment';
 import { UpdateObjectPicture } from '../../modules/Objects';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -45,6 +45,7 @@ const ResubmitScreen: React.FC<Props> = ({ route, navigation }) => {
   const fromYouTab = useRecoilValue(FromYouTab);
   const setFromYouTab = useSetRecoilState(FromYouTab);
   const language = useRecoilValue(LanguageData);
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
   const { Segment } = useSegment();
   const [latitude, setLatitude] = useState(null);
   const [longitude, setLongitude] = useState(null);
@@ -67,14 +68,14 @@ const ResubmitScreen: React.FC<Props> = ({ route, navigation }) => {
       validationStatus: 0,
       userActionId: analyticsData?.userActionId,
     });
-    Segment.trackWithProperties(actionName, {
+    Segment?.cio?.track(loggedInUserId, {name:actionName, data:{
       validationDetail: analyticsData?.validationDetail,
       actionTitle: analyticsData?.actionTitle,
       actionItemDescription: analyticsData?.actionItemDescription,
       actionItemType: analyticsData?.actionItemType,
       validationStatus: 0,
       userActionId: analyticsData?.userActionId,
-    });
+    }});
   };
 
   const [createTree] = useMutation(CreateObject, {
@@ -117,21 +118,21 @@ const ResubmitScreen: React.FC<Props> = ({ route, navigation }) => {
       });
       await completeUserAction({
         variables: { userActionItemId },
-        refetchQueries: [GET_PROGRAM_TRACK_ACTIONS,GET_PROGRAM_DISCOVERY_TRACKS],
+        refetchQueries: [GET_PROGRAM_TRACK_ACTIONS],
       }).then((response) => {
         handlePress(treeIdIs);
       });
     }
     analyticsCall('photo validation');
   };
-  const callSegmentForPhoto = (actionName: String) => {
+  const callSegmentForPhoto = (actionName: string) => {
     if (title) {
       analytics.track(actionName, {
         title: title,
       });
-      Segment.trackWithProperties(actionName, {
+      Segment?.cio?.track(loggedInUserId, {name:actionName, data:{
         title: title,
-      });
+      }});
     }
   };
 
@@ -172,7 +173,6 @@ const ResubmitScreen: React.FC<Props> = ({ route, navigation }) => {
         location: locationData,
       },
       refetchQueries: [
-        GET_PROGRAM_DISCOVERY_TRACKS,
         ACTION_DETAILS,
         GET_PROGRAM_OBJECT_CARE_ACTIONS,
         GET_PROGRAM_TRACK_ACTIONS,

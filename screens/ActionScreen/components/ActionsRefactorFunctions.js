@@ -57,7 +57,8 @@ export const HandlePressSave = async (
   userActionSaveId,
   deleteSave,
   save,
-  data
+  data,
+  loggedInUserId
 ) => {
   const { Segment } = useSegment();
   if (userActionSaveId !== null) {
@@ -80,13 +81,13 @@ export const HandlePressSave = async (
       'est. completion time (min)': data?.action?.timeRequired?.minutes,
       '# users completed': data?.action?.userActions?.totalCount ?? undefined,
     });
-    Segment.trackWithProperties('action card - bookmark', {
+    Segment?.cio?.track(loggedInUserId,{name:'action card - bookmark', data:{
       type: data?.action?.localeStrings?.completedActionText || 'OK',
       title: data?.action?.localeStrings?.title,
       id: data?.action?.id,
       'est. completion time (min)': data?.action?.timeRequired?.minutes,
       '# users completed': data?.action?.userActions?.totalCount ?? undefined,
-    });
+    }});
     analytics.people_set_once({
       $bookmarks: 0,
     });
@@ -104,7 +105,7 @@ export const HandlePressSave = async (
   }
 };
 
-export const HandlePressShare = async (data, id, trackId) => {
+export const HandlePressShare = async (data, id, trackId,loggedInUserId) => {
   const { Segment } = useSegment();
   analytics.track('action card - share', {
     id: data?.action?.id,
@@ -114,14 +115,14 @@ export const HandlePressShare = async (data, id, trackId) => {
     '# users completed': data?.action?.userActions?.totalCount ?? undefined,
     'est. completion time (min)': data?.action?.timeRequired,
   });
-  Segment.trackWithProperties('action card - share', {
+  Segment?.cio?.track(loggedInUserId,{name:'action card - share', data:{
     id: data?.action?.id,
     trackId: trackId,
     title: data?.action?.localeStrings?.title,
     type: data?.action?.localeStrings?.callToAction,
     '# users completed': data?.action?.userActions?.totalCount ?? undefined,
     'est. completion time (min)': data?.action?.timeRequired,
-  });
+  }});
   const Response = await fetch(`https://api2.branch.io/v1/url`, {
     headers: {
       Accept: 'application/json',
@@ -182,7 +183,9 @@ export const HandlePressStep = async (
   completors,
   userActionId,
   callFunction,
-  completeMutation
+  completeMutation,
+  trackName,
+  loggedInUserId
 ) => {
   const SelectedUserActionItem = userActionList.find(
     (item) => item?.actionItem?.id === step.id
@@ -194,8 +197,8 @@ export const HandlePressStep = async (
     (step) => step?.itemType?.slug === 'impact-input-numeric'
   );
   let imageURlIS = data?.action?.actionItems?.nodes[0]?.badgeImage?.url ??
-  data?.action?.shareImage?.url ??
-  'https://images.squarespace-cdn.com/content/v1/625e14c7b6ec2f6407ae876e/8903d766-b280-4749-84a7-80f03b5085c0/DBE+Seafoam+Logo.png?format=1500w';
+    data?.action?.shareImage?.url ??
+    'https://images.squarespace-cdn.com/content/v1/625e14c7b6ec2f6407ae876e/8903d766-b280-4749-84a7-80f03b5085c0/DBE+Seafoam+Logo.png?format=1500w';
   if (step?.itemType?.slug === 'pledge') {
     const Response = await fetch(`https://api2.branch.io/v1/url`, {
       headers: {
@@ -204,7 +207,8 @@ export const HandlePressStep = async (
       },
       method: 'POST',
       body: JSON.stringify({
-        branch_key: Constants?.manifest2?.extra?.expoClient?.extra?.branchApiKey ?? Constants?.manifest?.extra?.branchApiKey,
+        branch_key:
+          Constants?.manifest2?.extra?.expoClient?.extra?.branchApiKey ?? Constants?.manifest?.extra?.branchApiKey,
         data: {
           $og_title: data?.action?.localeStrings?.title,
           $og_description: data?.action?.localeStrings?.description,
@@ -226,6 +230,7 @@ export const HandlePressStep = async (
       userActionId,
       trackId: trackId,
       url: url,
+      trackName
     });
   } else if (step?.itemType?.slug === 'more-info') {
     navigation.navigate('MoreInfoActionDetail', {
@@ -256,7 +261,7 @@ export const HandlePressStep = async (
         userActionList,
       };
       photoUploadParam(paramValues);
-      navigation.navigate('GardenRegisterScreen');
+      navigation.navigate('GardenRegisterScreen',{stepData: step});
     }
   } else if (navigateToImpact) {
     navigation.navigate('CompostLogScreen', {
@@ -276,7 +281,7 @@ export const HandlePressStep = async (
       step?.itemType?.slug === 'verification-photo-upload-event' ||
       step?.itemType?.slug === 'verification-photo-location'
     ) {
-      callSegmentForPhoto('action item - photo upload started', data);
+      callSegmentForPhoto('action item - photo upload started', data, loggedInUserId);
       let paramValues = {
         stepData: step,
         id: SelectedUserActionItem?.id,
@@ -338,12 +343,12 @@ export const HandlePressStep = async (
   }
 };
 
-export const callSegmentForPhoto = (actionName, data) => {
+export const callSegmentForPhoto = (actionName, data, loggedInUserId) => {
   const { Segment } = useSegment();
   analytics.track(actionName, { title: data?.action?.localeStrings?.title });
-  Segment.trackWithProperties(actionName, {
+  Segment?.cio?.track(loggedInUserId, {name:actionName, data:{
     title: data?.action?.localeStrings?.title,
-  });
+  }});
 };
 
 export const NavigationHandler = async (
@@ -360,7 +365,7 @@ export const NavigationHandler = async (
   );
   if (
     impactData?.action?.impactsByActionImpactActionIdAndImpactId?.nodes.length >
-      0 &&
+    0 &&
     navigateToYou
   ) {
     navigation.replace('NiceJob', {
@@ -399,7 +404,8 @@ export const AnalyticsOnCompletionOfAction = (
   trackName,
   data,
   completedUserActions,
-  previousScreen
+  previousScreen,
+  loggedInUserId
 ) => {
   const { Segment } = useSegment();
   analytics.track('navigation - completed actions');
@@ -414,7 +420,7 @@ export const AnalyticsOnCompletionOfAction = (
       completedUserActions?.userActions?.totalCount ?? undefined,
     previous_screen: previousScreen,
   });
-  Segment.trackWithProperties('action card - completed', {
+  Segment?.cio?.track(loggedInUserId,{name:'action card - completed', data:{
     type: data?.action?.callToAction,
     title: data?.action?.title,
     action_tags: data?.action?.tags,
@@ -424,7 +430,7 @@ export const AnalyticsOnCompletionOfAction = (
     '# action completed':
       completedUserActions?.userActions?.totalCount ?? undefined,
     previous_screen: previousScreen,
-  });
+  }});
   analytics.people_set_once({
     $completed_actions: 0,
   });
@@ -438,7 +444,8 @@ export const AnalyticsOnstartedOfAction = (
   trackName,
   data,
   completedUserActions,
-  previousScreen
+  previousScreen,
+  loggedInUserId
 ) => {
   const { Segment } = useSegment();
   analytics.track('action card - started', {
@@ -452,7 +459,7 @@ export const AnalyticsOnstartedOfAction = (
       completedUserActions?.userActions?.totalCount ?? undefined,
     previous_screen: previousScreen,
   });
-  Segment.trackWithProperties('action card - started', {
+  Segment?.cio?.track(loggedInUserId,{name:'action card - started', data:{
     type: data?.action?.callToAction,
     title: data?.action?.title,
     action_tags: data?.action?.tags,
@@ -462,7 +469,7 @@ export const AnalyticsOnstartedOfAction = (
     '# action completed':
       completedUserActions?.userActions?.totalCount ?? undefined,
     previous_screen: previousScreen,
-  });
+  }});
   analytics.people_set_once({
     $completed_actions: 0,
   });
@@ -475,7 +482,8 @@ export const AnalyticsImpactActionComplete = (
   trackName,
   actionTitle,
   userActionId,
-  impactData
+  impactData,
+  loggedInUserId
 ) => {
   const { Segment } = useSegment();
   analytics.track('action completed impact', {
@@ -495,7 +503,7 @@ export const AnalyticsImpactActionComplete = (
       impactData?.action?.impactsByActionImpactActionIdAndImpactId?.nodes[0]
         ?.impactUnit?.name,
   });
-  Segment.trackWithProperties('action completed impact', {
+  Segment?.cio?.track(loggedInUserId,{name:'action completed impact', data:{
     trackName,
     actionTitle,
     userActionId,
@@ -511,5 +519,5 @@ export const AnalyticsImpactActionComplete = (
     impactUnit:
       impactData?.action?.impactsByActionImpactActionIdAndImpactId?.nodes[0]
         ?.impactUnit?.name,
-  });
+  }});
 };

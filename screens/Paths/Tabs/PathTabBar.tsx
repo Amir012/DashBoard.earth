@@ -4,6 +4,7 @@ import { useRecoilState, useRecoilValue } from 'recoil';
 import {
   deepLinkModal,
   LanguageData,
+  LoggedInUserEmail,
   LoggedInUserId,
 } from '../../../services/state';
 import { styles } from './styles';
@@ -80,6 +81,7 @@ const PathTabBar: React.FC<TabProps> = ({ navigation, children, initialPath, rou
   const [selectedTab, setSelectedTab] = useState(TABS.MYPATHS);
   const language = useRecoilValue(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
+  const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
   const deeplinkModalValue = useRecoilValue(deepLinkModal);
   const [loadingNextScreen, isDataFromPreviousScreen] = useState(true);
   const { Segment } = useSegment();
@@ -93,11 +95,11 @@ const PathTabBar: React.FC<TabProps> = ({ navigation, children, initialPath, rou
     language
   );
 
-  useEffect(()=>{
-    if(initialPath === true){
+  useEffect(() => {
+    if (initialPath === true) {
       handleMemberPress();
     }
-  },[])
+  }, [])
 
   useEffect(() => {
     if (route?.params?.child?.trackId && deeplinkModalValue === false) {
@@ -105,13 +107,15 @@ const PathTabBar: React.FC<TabProps> = ({ navigation, children, initialPath, rou
       analytics.track('program detail page - open', {
         $track_name: route?.params?.child?.trackName,
       });
-      Segment.trackWithProperties('program detail page - open', {
-        $track_name: route?.params?.child?.trackName,
+      Segment?.cio?.track(loggedInUserId, {
+        name: 'program detail page - open', data: {
+          $track_name: route?.params?.child?.trackName,
+        }
       });
-      Segment.identify(loggedInUserId);
-      Segment.identifyWithTraits(loggedInUserId, {
-        $track_name: route?.params?.child?.trackName,
-      });
+      // Segment?.cio?.identify(loggedInUserId, {
+      //   $track_name: route?.params?.child?.trackName,
+      //   email: loggedInUserEmail
+      // });
       navigation.navigate('ProgramsDetail', {
         ownerId: route?.params?.child?.ownerId,
         trackId: route?.params?.child?.trackId,

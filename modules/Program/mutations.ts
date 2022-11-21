@@ -1,9 +1,9 @@
 import { gql } from '@apollo/client';
 
 export const ADD_USER_TO_PROGRAM = gql`
-  mutation addUserToProgram($trackId: UUID!, $userId: UUID!) {
+  mutation addUserToProgram($trackId: UUID!, $userId: UUID!, $joinedAt: Datetime) {
     createUserTrack(
-      input: { userTrack: { userId: $userId, trackId: $trackId } }
+      input: { userTrack: {joinedAt:$joinedAt, userId: $userId, trackId: $trackId } }
     ) {
       userTrack {
         id
@@ -96,6 +96,9 @@ export const CREATE_USER_ACTION_VERIFICATION = gql`
         }
       }
     ) {
+      userActionVerification{
+        id
+      }
       userAction {
         id
       }

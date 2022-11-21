@@ -15,6 +15,7 @@ import {
   BranchParamsList,
   hasBranchDeepLink,
   LanguageData,
+  LoggedInUserId,
   UserSavedLocationWithBound,
 } from "services/state";
 import { useRecoilValue, useSetRecoilState } from "recoil";
@@ -44,6 +45,7 @@ interface Props {
 }
 const WelcomeScreen: React.FC<Props> = ({ navigation }) => {
   const language = useRecoilValue(LanguageData);
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
   const [locationTypeId, setLocationTypeId] = useState(null);
   const [apt, setApt] = useState("");
   const { Segment } = useSegment();
@@ -188,8 +190,19 @@ const WelcomeScreen: React.FC<Props> = ({ navigation }) => {
       (item: any) => parseInt(zipCode) === item?.zip
     );
     (async () => {
-      analytics.track("onboarding - address");
-      Segment.track("onboarding - address");
+      analytics.track(
+        'onboarding - address',
+        {
+          city: cityName || '',
+          zipCode: zipCode || '',
+        }
+      );
+      Segment?.cio?.track(loggedInUserId, {
+        name: "onboarding - address", data: {
+          city: cityName || '',
+          zipCode: zipCode || '',
+        }
+      });
       if (ZipData) {
         await AsyncStorage.setItem("ADDRESS", "true");
         if (ParamsList?.trackId || ParamsList?.actionId) {
@@ -199,12 +212,12 @@ const WelcomeScreen: React.FC<Props> = ({ navigation }) => {
               trackName: singleTrackdata?.track?.name,
             }
           );
-          Segment.trackWithProperties(
-            "deep linking - taken through onboarding to path preview",
-            {
+          Segment?.cio?.track(loggedInUserId, {
+            name: "deep linking - taken through onboarding to path preview",
+            data: {
               trackName: singleTrackdata?.track?.name,
             }
-          );
+          });
           navigation.navigate("PathOnboarding", { key: "fromOnboaring" });
         } else {
           navigation.navigate("PathOnboarding");
@@ -220,6 +233,10 @@ const WelcomeScreen: React.FC<Props> = ({ navigation }) => {
   };
 
   const handleNonResident = () => {
+    analytics.track('onboarding - clicked not an LA resident');
+    Segment?.cio?.trackAnonymous({
+      name: 'onboarding - clicked not an LA resident'
+    });
     navigation.navigate("OnboardingCityScreen", { key: "NonLA" });
   };
 

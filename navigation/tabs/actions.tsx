@@ -24,6 +24,8 @@ import GreatJobOverlay from 'screens/MapScreen/components/WellDoneOverlay/GreatJ
 import YardCongratsScreen from 'screens/ActionScreen/YardTreeFlow/YardCongratsScreen';
 import PathDiscoverScreen from 'screens/Paths/PathDiscoverScreen';
 import ProgramDetailsScreen from 'screens/Program/components/ProgramDetailsScreen';
+import PathPreviewScreen from 'screens/Paths/PathPreviewScreen';
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 const ActionsStack = createStackNavigator<ActionsTabParamList>();
 
@@ -34,7 +36,10 @@ function ActionsNavigator({ navigation, route, ...others }) {
   useEffect(() => {
     if (isFocused) {
       analytics.track('navigation - discover');
-      Segment.track('navigation - discover');
+      (async () => {
+        const userId: any = await AsyncStorage.getItem("USER_ID");
+        Segment?.cio?.track(userId,{name:'navigation - discover'});
+      })();
     }
   }, [isFocused]);
 
@@ -76,6 +81,14 @@ function ActionsNavigator({ navigation, route, ...others }) {
         options={{
           gestureEnabled: false,
           headerShown: false,
+        }}
+      />
+      <ActionsStack.Screen
+        name='PathPreviewScreenTab'
+        component={PathPreviewScreen}
+        options={{
+          headerShown: false,
+          gestureEnabled: false,
         }}
       />
       <ActionsStack.Screen

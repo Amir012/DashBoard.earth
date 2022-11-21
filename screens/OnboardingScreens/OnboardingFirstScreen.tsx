@@ -25,8 +25,10 @@ const OnboardingFirstScreen: React.FC<Props> = ({ navigation }) => {
     analytics.track('Signup clicked', {
       buttonClicked: 'SignUp',
     });
-    Segment.trackWithProperties('Signup clicked', {
-      buttonClicked: 'SignUp',
+    Segment?.cio?.trackAnonymous({name:'Signup clicked',
+      data:{
+        buttonClicked: 'SignUp',
+      }
     });
     navigation.navigate('SignUp');
   }, []);
@@ -35,9 +37,11 @@ const OnboardingFirstScreen: React.FC<Props> = ({ navigation }) => {
     analytics.track('SignIn clicked', {
       buttonClicked: 'SignIn',
     });
-    Segment.trackWithProperties('SignIn clicked', {
+    Segment?.cio?.trackAnonymous({name:'SignIn clicked',
+    data:{
       buttonClicked: 'SignIn',
-    });
+    }
+  });
     navigation.navigate('SignIn');
   }, []);
 

@@ -34,7 +34,7 @@ const LocaleLeaderCard: React.FC<Props> = ({
 
   const navigateToProgramLeader = (item: any) => {
     analytics.track('local leader dashboard opened', { trackName, groupName });
-    Segment.trackWithProperties('local leader dashboard opened', { trackName, groupName });
+    Segment?.cio?.track(loggedInUserId,{name:'local leader dashboard opened', data:{ trackName, groupName }});
     navigation.navigate('ProgramsLeaderDashBoard', {
       params: trackDetail,
       item,
