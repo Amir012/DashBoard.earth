@@ -36,7 +36,6 @@
       },
       "channel": "production-405-final",
       "ios": {
-        "scheme": "Dashboard.Earth",
         "simulator": false
       },
       "android": {
