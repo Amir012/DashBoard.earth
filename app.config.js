@@ -22,7 +22,7 @@ export default () => (
       version: "4.0.5",
       sdkVersion: "45.0.0",
       orientation: "portrait",
-      icon: "./assets/images/icon.png",
+      icon: "./assets/images/icons.png",
       scheme: "dashboard-earth",
       plugins: [
         "@logrocket/react-native",
@@ -66,7 +66,7 @@ export default () => (
       ios: {
         supportsTablet: false,
         bundleIdentifier: "com.dbe.dashboardearth",
-        buildNumber: "2",
+        buildNumber: "3",
         infoPlist: {
           NSCameraUsageDescription: "Allow access to your camera so that you can upload a profile picture or submit photos to demonstrate positive actions you have taken in the app.",
           NSPhotoLibraryAddUsageDescription: "Allow access to your camera so that you can upload a profile picture or submit photos to demonstrate positive actions you have taken in the app.",
