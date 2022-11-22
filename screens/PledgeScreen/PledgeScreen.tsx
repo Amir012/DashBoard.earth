@@ -34,7 +34,7 @@ const PledgeScreen: React.FC<Props> = ({ route, navigation }) => {
   const [loading, setLoading] = useState(false);
   const language = useRecoilValue(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
-  const title = LanguageTranslation('PLEDGE_SOCIAL_SHARE_TEXT', language);
+  const title = stepData?.localeStrings?.notificationText ? stepData?.localeStrings?.notificationText : LanguageTranslation("PLEDGE_SOCIAL_SHARE_TEXT", language);
 
   const completeMutation = async () => {
     setLoading(true);
@@ -48,6 +48,18 @@ const PledgeScreen: React.FC<Props> = ({ route, navigation }) => {
         GET_PROGRAM_TRACK_ACTIONS,
         GET_PROGRAM_OBJECT_CARE_ACTIONS,
       ],
+    });
+    analytics.track('action item - pledge submitted', {
+      actionTitle: data?.action?.localeStrings?.title,
+      actionItemTitle: stepData?.localeStrings?.name,
+      trackName: trackName
+    });
+    Segment?.cio?.track(loggedInUserId, {
+      name: 'action item - pledge submitted', data: {
+        actionTitle: data?.action?.localeStrings?.title,
+        actionItemTitle: stepData?.localeStrings?.name,
+        trackName: trackName
+      }
     });
     navigation.navigate('PledgeShareScreen', {
       trackName,
@@ -67,10 +79,12 @@ const PledgeScreen: React.FC<Props> = ({ route, navigation }) => {
       trackName: trackName,
       actionTitle: stepData?.action?.localeStrings?.title,
     });
-    Segment?.cio?.track(loggedInUserId, {name:'Started pledge share', data:{
-      trackName: trackName,
-      actionTitle: stepData?.action?.localeStrings?.title,
-    }});
+    Segment?.cio?.track(loggedInUserId, {
+      name: 'Started pledge share', data: {
+        trackName: trackName,
+        actionTitle: stepData?.action?.localeStrings?.title,
+      }
+    });
   }
   const handlePledgeScreen = async () => {
     handleAnalytics()

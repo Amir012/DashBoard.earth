@@ -191,6 +191,7 @@ export const HandlePressStep = async (
   trackName,
   loggedInUserId
 ) => {
+  const { Segment } = useSegment();
   const SelectedUserActionItem = userActionList.find(
     (item) => item?.actionItem?.id === step.id
   );
@@ -227,6 +228,18 @@ export const HandlePressStep = async (
       }),
     });
     const { url } = await Response.json();
+    analytics.track('action item - pledge opened', {
+      actionTitle: data?.action?.localeStrings?.title,
+      actionItemTitle: step?.localeStrings?.name,
+      trackName: trackName
+    });
+    Segment?.cio?.track(loggedInUserId, {
+      name: 'action item - pledge opened', data: {
+        actionTitle: data?.action?.localeStrings?.title,
+        actionItemTitle: step?.localeStrings?.name,
+        trackName: trackName
+      }
+    });
     navigation.navigate('PledgeScreen', {
       stepData: step,
       data,
