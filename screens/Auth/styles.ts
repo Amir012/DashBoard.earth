@@ -159,6 +159,12 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
     textDecorationLine: 'underline',
   },
+  zipErrorText: {
+    ...Typography.memberText,
+    color: Colors.error,
+    marginTop: 5,
+    marginHorizontal: 26
+  },
   LaAddressImg: {
     width: 370,
     // height: 380,
@@ -190,10 +196,10 @@ export const locationStyle = StyleSheet.create({
     position: 'absolute',
     alignSelf: 'center',
     borderRadius: 2,
-    marginBottom:50,
+    marginBottom: 50,
   },
-  listView:{
-    height:150,
+  listView: {
+    height: 150,
   },
   textInput: {
     height: 56,

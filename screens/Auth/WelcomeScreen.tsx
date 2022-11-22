@@ -4,12 +4,10 @@ import {
   View,
   Image,
   Alert,
-  ScrollView,
   Text,
   TouchableOpacity,
   BackHandler,
   Platform,
-  Dimensions,
 } from "react-native";
 import {
   BranchParamsList,
@@ -50,6 +48,7 @@ const WelcomeScreen: React.FC<Props> = ({ navigation }) => {
   const [apt, setApt] = useState("");
   const { Segment } = useSegment();
   const [zipCode, setZip] = useState("");
+  const [zipError, setZipError] = useState("");
   const [uploadingImage, setUploadingImage] = useState(false);
   const [UpdateUserSetting] = useMutation(UPDATE_USER_SETTINGS);
   const [createUserLocation] = useMutation(CREATE_USER_LOCATION);
@@ -139,6 +138,10 @@ const WelcomeScreen: React.FC<Props> = ({ navigation }) => {
 
   const updateUserSetting = async () => {
     if (Coordinates) {
+      if (!zipCode) {
+        setZipError(LanguageTranslation("ENTER_ADDRESS_INVALID", language))
+        return
+      }
       let latitude = Coordinates?.lat;
       let longitude = Coordinates?.lng;
       setUploadingImage(true);
@@ -249,8 +252,10 @@ const WelcomeScreen: React.FC<Props> = ({ navigation }) => {
     setCoordinates(Coords);
     if (zipResult) {
       setZip(zipResult);
+      setZipError("")
     } else {
       setZip("");
+      setZipError("")
     }
   };
 
@@ -316,6 +321,7 @@ const WelcomeScreen: React.FC<Props> = ({ navigation }) => {
               }}
             />
           </View>
+          {zipError ? <Text style={styles.zipErrorText}>{zipError}</Text> : null}
           <TouchableOpacity onPress={handleNonResident}>
             <Text style={styles.LaAddressSubTitle}>
               {LanguageTranslation("NOT_AN_LA_RESIDENT", language)}
@@ -338,7 +344,7 @@ const WelcomeScreen: React.FC<Props> = ({ navigation }) => {
           <Button
             style={styles.LaAddressBtn}
             type="primary"
-            label={LanguageTranslation("NEXT", language)}
+            label={LanguageTranslation("ACTION_COMPLETION_BUTTON", language)}
             onPress={() => updateUserSetting()}
           />
         )}

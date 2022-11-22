@@ -147,6 +147,12 @@ export const styles = StyleSheet.create({
     marginTop: 100,
     marginHorizontal: 26,
   },
+  zipErrorText: {
+    ...Typography.memberText,
+    color: Colors.error,
+    marginTop: 5,
+    marginHorizontal: 26,
+  },
 });
 
 export const locationStyle = {
