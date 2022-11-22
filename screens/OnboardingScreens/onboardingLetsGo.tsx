@@ -23,17 +23,16 @@ interface Props {
 
 const OnboardingLetsGo: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
+  const key = route?.params?.key;
   const { Segment } = useSegment();
   const loggedInUserId = useRecoilValue(LoggedInUserId);
 
   const handlePress = () => {
     analytics.track('onboarding - screen 6 onboarding complete');
-    Segment?.cio?.track(loggedInUserId,{name:'onboarding - screen 6 onboarding complete'});
+    Segment?.cio?.track(loggedInUserId, { name: 'onboarding - screen 6 onboarding complete' });
     analytics.track('onboarding - programs options');
-    Segment?.cio?.track(loggedInUserId,{name:'onboarding - programs options'});
-    navigation.navigate('WelcomeScreen', {
-      Previous_Screen: 'LAWin',
-    });
+    Segment?.cio?.track(loggedInUserId, { name: 'onboarding - programs options' });
+    navigation.navigate('PathOnboarding', { key: key });
   };
 
   return (

@@ -221,9 +221,9 @@ const WelcomeScreen: React.FC<Props> = ({ navigation }) => {
               trackName: singleTrackdata?.track?.name,
             }
           });
-          navigation.navigate("PathOnboarding", { key: "fromOnboaring" });
+          navigation.navigate("OnboardingLetsGo", { key: "fromOnboaring" });
         } else {
-          navigation.navigate("PathOnboarding");
+          navigation.navigate("OnboardingLetsGo");
         }
       } else {
         navigation.navigate("OnboardingCityScreen", {
