@@ -16,19 +16,6 @@ interface Props {
 }
 
 const AppAutoUpdateScreen: React.FC<Props> = () => {
-  useEffect(() => {
-    (async () => {
-      try {
-        const { isNew } = await Updates.fetchUpdateAsync();
-        if (isNew) {
-          await Updates.reloadAsync();
-        }
-      } catch (e) {
-        // await Updates.reloadAsync();
-      }
-    })();
-  });
-
   return (
     <View style={styles.updateContainer}>
       <ScrollView
