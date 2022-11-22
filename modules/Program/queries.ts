@@ -754,6 +754,9 @@ export const GET_PROGRAM_IMPACTS_LIST = gql`
               name
               id
               dataTags
+              localeStrings{
+                description
+              }
             }
           }
         }
