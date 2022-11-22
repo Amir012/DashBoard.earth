@@ -257,8 +257,8 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             $email: email,
             $date: new Date().toDateString(),
           });
-          navigation.navigate("OnboardingGoal", {
-            userId: userId,
+          navigation.navigate('WelcomeScreen', {
+            Previous_Screen: 'LAWin',
           });
         }
       })();

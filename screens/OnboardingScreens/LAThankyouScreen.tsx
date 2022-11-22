@@ -20,7 +20,10 @@ const LAThankYouScreen: React.FC<Props> = ({ navigation, route }) => {
   const { Segment } = useSegment();
 
   const handleGoBack = () => {
-    navigation.replace('Onboarding1')
+    navigation.reset({
+      index: 0,
+      routes: [{ name: 'GetStarted' }],
+    });
   };
   const handleNext = () => {
     analytics.track('onboarding - survey button clicked');
