@@ -1,5 +1,6 @@
 import { StyleSheet } from 'react-native';
 import Colors from 'constants/Colors';
+import Typography from 'constants/Typography';
 
 export const styles = StyleSheet.create({
   // Default Congrats
@@ -29,5 +30,17 @@ export const styles = StyleSheet.create({
     marginHorizontal: 29,
     marginBottom: 62,
     alignSelf: 'center',
+  },
+
+  // Network Error Screen
+  title: {
+    ...Typography.HeadingMedium,
+    marginHorizontal: 26,
+    color: Colors.primaryGround900,
+  },
+  btn: {
+    marginTop: 100,
+    backgroundColor: Colors.lightGreen,
+    marginHorizontal: 26,
   },
 });

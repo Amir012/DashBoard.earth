@@ -22,7 +22,11 @@ export const styles = StyleSheet.create({
   },
   img: {
     width: '100%',
-    height: 200,
+    height: 204,
+  },
+  imgOne: {
+    width: '100%',
+    height: 230,
   },
   backButton: {
     position: 'absolute',
@@ -79,11 +83,11 @@ export const styles = StyleSheet.create({
   positionView: {
     position: 'absolute',
     marginHorizontal: 26,
-    marginTop: 80,
+    marginTop: 74,
   },
   descriptionText: {
     color: Colors.lightGreen,
-    marginTop: 4,
+    marginTop: 10,
     textTransform: 'uppercase',
   },
   titleText: {
@@ -175,7 +179,6 @@ export const styles = StyleSheet.create({
   heading: {
     color: Colors.primaryGround900,
     marginHorizontal: 26,
-    marginTop: 36,
   },
   subHeading: {
     color: Colors.boldBlue,
@@ -186,7 +189,6 @@ export const styles = StyleSheet.create({
   subHeadingOne: {
     color: Colors.boldBlue,
     marginHorizontal: 26,
-    marginTop: 40,
     textTransform: 'uppercase',
   },
   row: {

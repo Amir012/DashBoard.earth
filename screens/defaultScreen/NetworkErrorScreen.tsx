@@ -1,11 +1,15 @@
 import React, { useState } from 'react';
-import { Text, StyleSheet } from 'react-native';
+import { Text } from 'react-native';
 import Button from 'components/Button';
 import Screen from 'components/Screen';
 import Colors from 'constants/Colors';
-import Typography from 'constants/Typography';
 import NetInfo from '@react-native-community/netinfo';
 import LoadingButton from 'components/LoadinButton';
+import { styles } from './styles';
+
+interface Props {
+  navigation: any
+}
 
 const NetworkErrorScreen: React.FC<Props> = ({ navigation }) => {
   const [loading, setLoading] = useState(false);
@@ -37,16 +41,4 @@ const NetworkErrorScreen: React.FC<Props> = ({ navigation }) => {
     </Screen>
   );
 };
-const styles = StyleSheet.create({
-  title: {
-    ...Typography.HeadingMedium,
-    marginHorizontal: 26,
-    color: Colors.primaryGround900,
-  },
-  btn: {
-    marginTop: 100,
-    backgroundColor: Colors.lightGreen,
-    marginHorizontal: 26,
-  },
-});
 export default NetworkErrorScreen;
