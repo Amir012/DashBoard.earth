@@ -8,6 +8,11 @@ import { styles } from './styles';
 import { useRecoilState, useRecoilValue } from 'recoil';
 import { FromYouTab, LanguageData } from 'services/state';
 
+interface Props {
+  route: any;
+  navigation: any;
+}
+
 const DefaultCongratsScreen: React.FC<Props> = ({ route, navigation }) => {
   const { trackId } = route?.params;
   const fromYouTab = useRecoilValue(FromYouTab);
