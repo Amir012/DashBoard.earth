@@ -7,13 +7,14 @@ import {
   Image,
   Share,
 } from "react-native";
-import { styles } from "./styles";
+import { mdStyles, styles } from "./styles";
 import Button from "components/Button";
 import { useRecoilValue } from "recoil";
 import { LanguageData, LoggedInUserId } from "services/state";
 import { LanguageTranslation } from "utils/LanguageData";
 import { analytics } from 'services/analytics';
 import { useSegment } from 'hooks/useSegment';
+import Markdown from 'react-native-markdown-renderer';
 
 interface Props {
   route: any;
@@ -25,7 +26,7 @@ const PledgeShareScreen: React.FC<Props> = ({ route, navigation }) => {
   const { stepData, url, data, imageURlIS, trackName } = route?.params;
   const language = useRecoilValue(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
-  const title = LanguageTranslation("PLEDGE_SOCIAL_SHARE_TEXT", language);
+  const title = stepData?.localeStrings?.notificationText ? stepData?.localeStrings?.notificationText : LanguageTranslation("PLEDGE_SOCIAL_SHARE_TEXT", language);
 
   const handlePledgeComplete = () => {
     navigation.pop();
@@ -36,19 +37,16 @@ const PledgeShareScreen: React.FC<Props> = ({ route, navigation }) => {
       trackName: trackName,
       actionTitle: stepData?.action?.localeStrings?.title,
     });
-    Segment?.cio?.track(loggedInUserId,{name: 'Started pledge share', data:{
-      trackName: trackName,
-      actionTitle: stepData?.action?.localeStrings?.title,
-    }});
+    Segment?.cio?.track(loggedInUserId, {
+      name: 'Started pledge share', data: {
+        trackName: trackName,
+        actionTitle: stepData?.action?.localeStrings?.title,
+      }
+    });
   }
+
   const handlePledgeScreen = async () => {
     handleAnalytics()
-    // let urlIS = url;
-    // const imageTmp = await ImageManipulator.manipulateAsync(`${imageURlIS}`);
-    // Sharing.shareAsync(imageTmp?.uri,{
-    //   dialogTitle: 'MyWater data',
-    // });
-
     await Share.share(
       {
         title: `${title}`,
@@ -59,7 +57,6 @@ const PledgeShareScreen: React.FC<Props> = ({ route, navigation }) => {
         excludedActivityTypes: [],
       }
     );
-
   };
   return (
     <View style={styles.pledgeSuccessMain}>
@@ -74,9 +71,7 @@ const PledgeShareScreen: React.FC<Props> = ({ route, navigation }) => {
           style={styles.pledgeSuccessImg}
           source={require("../../assets/images/raiseHand.png")}
         />
-        <Text style={styles.thankyouTextOne}>
-          {stepData?.localeStrings?.richCompletionConfirmation}
-        </Text>
+        <Markdown style={mdStyles}>{stepData?.localeStrings?.richCompletionConfirmation ?? ''}</Markdown>
       </ScrollView>
       <Button
         onPress={handlePledgeScreen}
