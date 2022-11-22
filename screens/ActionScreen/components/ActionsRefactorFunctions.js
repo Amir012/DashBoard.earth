@@ -81,13 +81,15 @@ export const HandlePressSave = async (
       'est. completion time (min)': data?.action?.timeRequired?.minutes,
       '# users completed': data?.action?.userActions?.totalCount ?? undefined,
     });
-    Segment?.cio?.track(loggedInUserId,{name:'action card - bookmark', data:{
-      type: data?.action?.localeStrings?.completedActionText || 'OK',
-      title: data?.action?.localeStrings?.title,
-      id: data?.action?.id,
-      'est. completion time (min)': data?.action?.timeRequired?.minutes,
-      '# users completed': data?.action?.userActions?.totalCount ?? undefined,
-    }});
+    Segment?.cio?.track(loggedInUserId, {
+      name: 'action card - bookmark', data: {
+        type: data?.action?.localeStrings?.completedActionText || 'OK',
+        title: data?.action?.localeStrings?.title,
+        id: data?.action?.id,
+        'est. completion time (min)': data?.action?.timeRequired?.minutes,
+        '# users completed': data?.action?.userActions?.totalCount ?? undefined,
+      }
+    });
     analytics.people_set_once({
       $bookmarks: 0,
     });
@@ -105,7 +107,7 @@ export const HandlePressSave = async (
   }
 };
 
-export const HandlePressShare = async (data, id, trackId,loggedInUserId) => {
+export const HandlePressShare = async (data, id, trackId, loggedInUserId) => {
   const { Segment } = useSegment();
   analytics.track('action card - share', {
     id: data?.action?.id,
@@ -115,14 +117,16 @@ export const HandlePressShare = async (data, id, trackId,loggedInUserId) => {
     '# users completed': data?.action?.userActions?.totalCount ?? undefined,
     'est. completion time (min)': data?.action?.timeRequired,
   });
-  Segment?.cio?.track(loggedInUserId,{name:'action card - share', data:{
-    id: data?.action?.id,
-    trackId: trackId,
-    title: data?.action?.localeStrings?.title,
-    type: data?.action?.localeStrings?.callToAction,
-    '# users completed': data?.action?.userActions?.totalCount ?? undefined,
-    'est. completion time (min)': data?.action?.timeRequired,
-  }});
+  Segment?.cio?.track(loggedInUserId, {
+    name: 'action card - share', data: {
+      id: data?.action?.id,
+      trackId: trackId,
+      title: data?.action?.localeStrings?.title,
+      type: data?.action?.localeStrings?.callToAction,
+      '# users completed': data?.action?.userActions?.totalCount ?? undefined,
+      'est. completion time (min)': data?.action?.timeRequired,
+    }
+  });
   const Response = await fetch(`https://api2.branch.io/v1/url`, {
     headers: {
       Accept: 'application/json',
@@ -187,6 +191,7 @@ export const HandlePressStep = async (
   trackName,
   loggedInUserId
 ) => {
+  const { Segment } = useSegment();
   const SelectedUserActionItem = userActionList.find(
     (item) => item?.actionItem?.id === step.id
   );
@@ -223,6 +228,18 @@ export const HandlePressStep = async (
       }),
     });
     const { url } = await Response.json();
+    analytics.track('action item - pledge opened', {
+      actionTitle: data?.action?.localeStrings?.title,
+      actionItemTitle: step?.localeStrings?.name,
+      trackName: trackName
+    });
+    Segment?.cio?.track(loggedInUserId, {
+      name: 'action item - pledge opened', data: {
+        actionTitle: data?.action?.localeStrings?.title,
+        actionItemTitle: step?.localeStrings?.name,
+        trackName: trackName
+      }
+    });
     navigation.navigate('PledgeScreen', {
       stepData: step,
       data,
@@ -261,7 +278,7 @@ export const HandlePressStep = async (
         userActionList,
       };
       photoUploadParam(paramValues);
-      navigation.navigate('GardenRegisterScreen',{stepData: step});
+      navigation.navigate('GardenRegisterScreen', { stepData: step });
     }
   } else if (navigateToImpact) {
     navigation.navigate('CompostLogScreen', {
@@ -346,9 +363,11 @@ export const HandlePressStep = async (
 export const callSegmentForPhoto = (actionName, data, loggedInUserId) => {
   const { Segment } = useSegment();
   analytics.track(actionName, { title: data?.action?.localeStrings?.title });
-  Segment?.cio?.track(loggedInUserId, {name:actionName, data:{
-    title: data?.action?.localeStrings?.title,
-  }});
+  Segment?.cio?.track(loggedInUserId, {
+    name: actionName, data: {
+      title: data?.action?.localeStrings?.title,
+    }
+  });
 };
 
 export const NavigationHandler = async (
@@ -420,17 +439,19 @@ export const AnalyticsOnCompletionOfAction = (
       completedUserActions?.userActions?.totalCount ?? undefined,
     previous_screen: previousScreen,
   });
-  Segment?.cio?.track(loggedInUserId,{name:'action card - completed', data:{
-    type: data?.action?.callToAction,
-    title: data?.action?.title,
-    action_tags: data?.action?.tags,
-    id: data?.action?.id,
-    action_program_name: trackName,
-    '# users completed': data?.action?.userActions?.totalCount ?? undefined,
-    '# action completed':
-      completedUserActions?.userActions?.totalCount ?? undefined,
-    previous_screen: previousScreen,
-  }});
+  Segment?.cio?.track(loggedInUserId, {
+    name: 'action card - completed', data: {
+      type: data?.action?.callToAction,
+      title: data?.action?.title,
+      action_tags: data?.action?.tags,
+      id: data?.action?.id,
+      action_program_name: trackName,
+      '# users completed': data?.action?.userActions?.totalCount ?? undefined,
+      '# action completed':
+        completedUserActions?.userActions?.totalCount ?? undefined,
+      previous_screen: previousScreen,
+    }
+  });
   analytics.people_set_once({
     $completed_actions: 0,
   });
@@ -459,17 +480,19 @@ export const AnalyticsOnstartedOfAction = (
       completedUserActions?.userActions?.totalCount ?? undefined,
     previous_screen: previousScreen,
   });
-  Segment?.cio?.track(loggedInUserId,{name:'action card - started', data:{
-    type: data?.action?.callToAction,
-    title: data?.action?.title,
-    action_tags: data?.action?.tags,
-    id: data?.action?.id,
-    action_program_name: trackName,
-    '# users completed': data?.action?.userActions?.totalCount ?? undefined,
-    '# action completed':
-      completedUserActions?.userActions?.totalCount ?? undefined,
-    previous_screen: previousScreen,
-  }});
+  Segment?.cio?.track(loggedInUserId, {
+    name: 'action card - started', data: {
+      type: data?.action?.callToAction,
+      title: data?.action?.title,
+      action_tags: data?.action?.tags,
+      id: data?.action?.id,
+      action_program_name: trackName,
+      '# users completed': data?.action?.userActions?.totalCount ?? undefined,
+      '# action completed':
+        completedUserActions?.userActions?.totalCount ?? undefined,
+      previous_screen: previousScreen,
+    }
+  });
   analytics.people_set_once({
     $completed_actions: 0,
   });
@@ -503,21 +526,23 @@ export const AnalyticsImpactActionComplete = (
       impactData?.action?.impactsByActionImpactActionIdAndImpactId?.nodes[0]
         ?.impactUnit?.name,
   });
-  Segment?.cio?.track(loggedInUserId,{name:'action completed impact', data:{
-    trackName,
-    actionTitle,
-    userActionId,
-    impactType:
-      impactData?.action?.impactsByActionImpactActionIdAndImpactId?.nodes[0]
-        ?.impactType,
-    impactName:
-      impactData?.action?.impactsByActionImpactActionIdAndImpactId?.nodes[0]
-        ?.name,
-    impactUnitValue:
-      impactData?.action?.impactsByActionImpactActionIdAndImpactId?.nodes[0]
-        ?.impactUnitValue,
-    impactUnit:
-      impactData?.action?.impactsByActionImpactActionIdAndImpactId?.nodes[0]
-        ?.impactUnit?.name,
-  }});
+  Segment?.cio?.track(loggedInUserId, {
+    name: 'action completed impact', data: {
+      trackName,
+      actionTitle,
+      userActionId,
+      impactType:
+        impactData?.action?.impactsByActionImpactActionIdAndImpactId?.nodes[0]
+          ?.impactType,
+      impactName:
+        impactData?.action?.impactsByActionImpactActionIdAndImpactId?.nodes[0]
+          ?.name,
+      impactUnitValue:
+        impactData?.action?.impactsByActionImpactActionIdAndImpactId?.nodes[0]
+          ?.impactUnitValue,
+      impactUnit:
+        impactData?.action?.impactsByActionImpactActionIdAndImpactId?.nodes[0]
+          ?.impactUnit?.name,
+    }
+  });
 };
