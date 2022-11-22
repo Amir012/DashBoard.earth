@@ -42,6 +42,7 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
   const [loading, setLoading] = useState(false);
   const [Coordinates, setCoordinates] = useState<any>(null);
   const [zipCode, setZip] = useState('');
+  const [zipError, setZipError] = useState('');
   const [apt, setApt] = useState('');
   const [focus, setFocus] = useState(false);
 
@@ -87,6 +88,10 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
   };
 
   const updateProfile = async () => {
+    if (!zipCode) {
+      setZipError(LanguageTranslation("ENTER_ADDRESS_INVALID", language[0]))
+      return
+    }
     setLoading(true);
     await updateProfileData({
       variables: {
@@ -129,8 +134,10 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
     setCoordinates(Coords);
     if (zipResult) {
       setZip(zipResult);
+      setZipError("")
     } else {
       setZip('');
+      setZipError("")
     }
   };
   return (
@@ -249,15 +256,19 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
                     }}
                   />
                 </View>
+                {zipError ? <Text style={styles.zipErrorText}>{zipError}</Text> : null}
                 <>
                   {focus ? (
-                    <CustomLocationInput
-                      placeholder={LanguageTranslation('STREET_ADDRESS', language)}
-                      onPress={(data: any, details: any) =>
-                        setUserLocation(data, details)
-                      }
-                      style={locationStyle}
-                    />
+                    <>
+                      <CustomLocationInput
+                        placeholder={LanguageTranslation('STREET_ADDRESS', language)}
+                        onPress={(data: any, details: any) =>
+                          setUserLocation(data, details)
+                        }
+                        style={locationStyle}
+                      />
+
+                    </>
                   ) : (
                     <Input
                       label={LanguageTranslation('STREET_ADDRESS', language[0])}
@@ -267,6 +278,7 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
                     />
                   )}
                 </>
+
               </ImageBackground>
             </View>
             {loading ? (
