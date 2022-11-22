@@ -485,7 +485,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
                           {trackDetail?.localeStrings?.name}
                         </Text>
                         <Text style={[styles.descriptionText, Typography.Label]}>
-                          {"in partnership with"}
+                          {`in partnership ${LanguageTranslation("WITH", language[0])}`}
                         </Text>
                       </View>
                     )
@@ -513,7 +513,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
                 }
               />
             </View>
-            <View style={{ marginTop: 8 }}>
+            <View style={{ marginTop: data?.track?.partnerTrue?.nodes?.length > 0 ? 8 : 32 }}>
               {TrackMemberData?.track?.userTracks?.totalCount > 0 ? (
                 <View
                   style={{
@@ -569,7 +569,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
                             style={[styles.infoDetail, Typography.Label]}
                             numberOfLines={3}
                           >
-                            {item?.description}
+                            {item?.localeStrings?.description}
                           </Text>
                         </View>
                       )}
