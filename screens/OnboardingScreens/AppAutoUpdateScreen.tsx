@@ -14,21 +14,26 @@ interface Props {
 
 const AppAutoUpdateScreen: React.FC<Props> = () => {
   useEffect(() => {
-    alert("hello");
     Updates();
   });
-
+  const [loading, setLoading] = React.useState(false);
   const Updates = async () => {
     try {
       const { isNew } = await fetchUpdateAsync();
       if (isNew) {
-        alert("help");
-
+        await reloadAsync();
+      } else {
         await reloadAsync();
       }
     } catch (e) {
       await reloadAsync();
     }
+  };
+
+  const onPress = async () => {
+    setLoading(true);
+    await reloadAsync();
+    setLoading(false);
   };
 
   return (
@@ -51,7 +56,13 @@ const AppAutoUpdateScreen: React.FC<Props> = () => {
             {"\n"}Version.Please reload your app.
           </TitleText>
         </View>
-        <Button label="Reload" style={styles.reloadButton} onPress={Updates} />
+
+        <Button
+          disabled={loading}
+          label={loading ? "loading.." : "Reload"}
+          style={styles.reloadButton}
+          onPress={onPress}
+        />
       </ScrollView>
     </View>
   );

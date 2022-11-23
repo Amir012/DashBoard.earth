@@ -214,7 +214,7 @@ const OnboardingWelcome: React.FC<Props> = ({ navigation }) => {
           <Button
             style={styles.LaGetStartedButton}
             type="primary"
-            label={"helpsss"}
+            label={"choose me defaultss"}
             onPress={() => handlePress()}
           />
           <TouchableOpacity
