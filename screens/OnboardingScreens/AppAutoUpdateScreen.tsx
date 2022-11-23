@@ -14,20 +14,15 @@ interface Props {
 }
 
 const AppAutoUpdateScreen: React.FC<Props> = () => {
-  const [loading, setLoading] = React.useState(false);
+  const [loading, setLoading] = React.useState(true);
   useEffect(() => {
     Updates();
   },[]);
-  
+
   const Updates = async () => {
     try {
       await fetchUpdateAsync();
-      // // if (isNew) {
-      //   await reloadAsync();
-      // } 
-      // else {
-      //   await reloadAsync();
-      // }
+      setLoading(false);
     } catch (e) {
       await reloadAsync();
     }
