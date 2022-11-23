@@ -86,12 +86,17 @@ export const MainNavigation = ({ navigation }) => {
     useLazyQuery(GET_USER_LOCATION, {
       fetchPolicy: "no-cache",
     });
-
+  
   useEffect(() => {
-    AppState.addEventListener("change", (nextAppState) => {
+    if(AppState.currentState === 'active'){
       checkAppUpdates();
-    });
-  }, []);
+    }
+    else{AppState.addEventListener("change", (nextAppState) => {
+      if(nextAppState === 'active'){
+        checkAppUpdates();
+      }
+    });}
+  },[]);
 
   const lastNotificationResponse = Notifications.useLastNotificationResponse();
   React.useEffect(() => {
@@ -204,6 +209,9 @@ export const MainNavigation = ({ navigation }) => {
 
   useEffect(() => {
     if (languageData && !languageLoading) {
+      if(AppState.currentState === 'active'){
+        checkAppUpdates();
+      }
       setLoadingsLangugaeData(false);
       setLanguageData(languageData);
     }
@@ -219,23 +227,14 @@ export const MainNavigation = ({ navigation }) => {
     if (!__DEV__) {
       try {
         const { isAvailable } = await Updates.checkForUpdateAsync();
-        await Updates.fetchUpdateAsync();
-
         if (isAvailable) {
           navigation.navigate("AppAutoUpdateScreen");
         }
       } catch (error) {
-        if (error?.isNew) {
-          await Updates.reloadAsync();
-        }
-        // alert('testing'+JSON.stringify(e));
+          navigation.navigate("AppAutoUpdateScreen");
       }
     }
   };
-
-  useEffect(() => {
-    checkAppUpdates();
-  }, []);
 
   useEffect(() => {
     if (data) {

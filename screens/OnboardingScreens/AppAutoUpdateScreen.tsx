@@ -7,26 +7,35 @@ import { styles } from "./styles";
 import Colors from "constants/Colors";
 import { reloadAsync, fetchUpdateAsync } from "expo-updates";
 import Button from "components/Button";
+import LoadingButton from "components/LoadinButton";
+import { useRecoilValue } from "recoil";
+import { LanguageTranslation } from "utils/LanguageData";
+import { LanguageData } from "services/state";
 interface Props {
   route: any;
   navigation: any;
 }
 
 const AppAutoUpdateScreen: React.FC<Props> = () => {
+  const [loading, setLoading] = React.useState(true);
+  const language = useRecoilValue(LanguageData);
+
   useEffect(() => {
     Updates();
-  });
+  },[]);
 
   const Updates = async () => {
     try {
-      const { isNew } = await fetchUpdateAsync();
-      if (isNew) {
-        await reloadAsync();
-      }
+      await fetchUpdateAsync();
+      setLoading(false);
     } catch (e) {
       await reloadAsync();
-      Updates();
     }
+  };
+
+  const onPress = async () => {
+    setLoading(true);
+    await reloadAsync();
   };
 
   return (
@@ -44,16 +53,25 @@ const AppAutoUpdateScreen: React.FC<Props> = () => {
           titleStyle={styles.updateHeaderTitle}
         />
         <View style={{ marginTop: 71 }}>
+          {LanguageTranslation("OTA_UPDATE_MESSAGE", language) ?
+          <TitleText style={styles.updateOnboardingText}>
+            {LanguageTranslation("OTA_UPDATE_MESSAGE", language)}
+          </TitleText>
+          :
           <TitleText style={styles.updateOnboardingText}>
             Please wait...{"\n"}The app is about to {"\n"} update to the latest{" "}
-            {"\n"}Version.Please reload your app
-          </TitleText>
+            {"\n"}Version.
+          </TitleText>}
         </View>
+
+        {loading ? (
+          <LoadingButton containerStyle={styles.reloadButton} />
+        ) : (
         <Button
-          label="Reload"
+          label={LanguageTranslation("OTA_UPDATE_BUTTON", language) || "Reload"}
           style={styles.reloadButton}
-          onPress={Updates}
-        />
+          onPress={onPress}
+        />)}
       </ScrollView>
     </View>
   );
