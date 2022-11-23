@@ -14,6 +14,7 @@ interface Props {
 
 const AppAutoUpdateScreen: React.FC<Props> = () => {
   useEffect(() => {
+    alert("hello");
     Updates();
   });
 
@@ -21,6 +22,8 @@ const AppAutoUpdateScreen: React.FC<Props> = () => {
     try {
       const { isNew } = await fetchUpdateAsync();
       if (isNew) {
+        alert("help");
+
         await reloadAsync();
       }
     } catch (e) {
