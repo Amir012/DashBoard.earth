@@ -26,7 +26,7 @@ const HeaderLanguage: React.FC<Props> = ({
         Constants?.manifest?.extra?.API_URL ===
           "https://api.stage.dbe.la/graphql" ? (
           <Text style={styles.titleText}>
-            Stage-DB Sprint27 (18 november-mid)
+            Stage-DB Sprint27 (23 november)
           </Text>
         ) : null}
         <TouchableOpacity style={styles.button} onPress={onPressLangugae}>

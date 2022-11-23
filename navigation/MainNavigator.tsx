@@ -1,14 +1,15 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import React, { useEffect, useRef, useState } from "react";
 import { useApolloClient, useLazyQuery, useQuery } from "@apollo/client";
-import { Platform, AppState } from "react-native";
+import { Platform, AppState, Linking } from "react-native";
 import { ACCESS_TOKEN } from "services/storage";
 import * as Clipboard from "expo-clipboard";
-import { useSetRecoilState } from "recoil";
+import { useRecoilValue, useSetRecoilState } from "recoil";
 import BottomTabNavigator from "./tabs";
 import * as Updates from "expo-updates";
 import {
   BranchParamsList,
+  hasBranchDeepLink,
   LanguageData,
   LoggedInUserEmail,
   LoggedInUserId,
@@ -35,6 +36,15 @@ import PathOnboarding from "screens/Paths/PathOnboarding";
 import WelcomeScreen from "screens/Auth/WelcomeScreen";
 import { GET_PROGRAM_TRACK_ACTIONS, GET_USER_LOCATION } from "modules/Program";
 import Colors from "constants/Colors";
+import * as Notifications from 'expo-notifications';
+
+Notifications.setNotificationHandler({
+  handleNotification: async () => ({
+    shouldShowAlert: true,
+    shouldPlaySound: true,
+    shouldSetBadge: true,
+  }),
+});
 
 export const MainNavigation = ({ navigation }) => {
   const appState = useRef(AppState.currentState);
@@ -46,10 +56,12 @@ export const MainNavigation = ({ navigation }) => {
   const [loadings, setLoading] = useState(false);
   const [signUpUser, setSignUpUser] = useState("");
   const [loadingsLangugaeData, setLoadingsLangugaeData] = useState(false);
+  const SetBranchDeepLink = useSetRecoilState(hasBranchDeepLink);
   const setUserEmail = useSetRecoilState(LoggedInUserEmail);
   const setUserId = useSetRecoilState(LoggedInUserId);
 
   const setBranchParams = useSetRecoilState(BranchParamsList);
+  const ParamsList = useRecoilValue(BranchParamsList);
   const setLanguageData = useSetRecoilState(LanguageData);
   const setUserSavedLocationWithBound = useSetRecoilState(
     UserSavedLocationWithBound
@@ -80,6 +92,68 @@ export const MainNavigation = ({ navigation }) => {
       checkAppUpdates();
     });
   }, []);
+
+  const lastNotificationResponse = Notifications.useLastNotificationResponse();
+  React.useEffect(() => {
+    if (
+      lastNotificationResponse &&
+      lastNotificationResponse?.notification
+    ) {
+      if(lastNotificationResponse?.notification?.request?.trigger?.remoteMessage?.data?.trackId){
+        (async () => {
+          let ParamsList:any;
+          if(lastNotificationResponse?.notification?.request?.trigger?.remoteMessage?.data?.actionId){
+            ParamsList = {
+              trackId: lastNotificationResponse?.notification?.request?.trigger?.remoteMessage?.data?.trackId,
+              actionId: lastNotificationResponse?.notification?.request?.trigger?.remoteMessage?.data?.actionId
+            };
+          }else{
+            ParamsList = {
+              trackId: lastNotificationResponse?.notification?.request?.trigger?.remoteMessage?.data?.trackId
+            };
+          }
+          setBranchParams(ParamsList);
+          SetBranchDeepLink(false);
+        })();
+      }
+    }
+  }, [lastNotificationResponse]);
+
+  useEffect(() => {
+    (async () => {
+      if(!ParamsList?.trackId){
+        const ParamsList = await Branch.getLatestReferringParams();
+        setBranchParams(ParamsList);
+        if (!ParamsList) {
+          const branchUrl = await Clipboard.getStringAsync();
+          if (branchUrl.includes("branch.io")) {
+            const response = await fetch(
+              `https://api2.branch.io/v1/url?url=${branchUrl}&branch_key=key_live_ad7AnrH3Y90rNGVaviWH2nnbyqgLNvZH`
+            );
+            const userId: any = await AsyncStorage.getItem("USER_ID");
+            const { data } = await response.json();
+            if (data?.orgId) {
+              createMembership({
+                variables: { actorId: userId, entityId: data?.orgId },
+                refetchQueries: [GET_ORGANIZATION],
+              }).then((res) => {
+                if (
+                  res?.data?.createMembership?.membership?.entity?.displayName
+                ) {
+                  analytics.people_union({
+                    $org_memberships:
+                      res?.data?.createMembership?.membership?.entity
+                        ?.displayName,
+                  });
+                }
+              });
+            }
+            setBranchParams(data);
+          }
+        }
+      }
+    })();
+  });
 
   useEffect(() => {
     (async () => {
@@ -195,40 +269,6 @@ export const MainNavigation = ({ navigation }) => {
       })();
     }
   }, [data, loading]);
-
-  useEffect(() => {
-    (async () => {
-      const ParamsList = await Branch.getLatestReferringParams();
-      setBranchParams(ParamsList);
-      if (!ParamsList) {
-        const branchUrl = await Clipboard.getStringAsync();
-        if (branchUrl.includes("branch.io")) {
-          const response = await fetch(
-            `https://api2.branch.io/v1/url?url=${branchUrl}&branch_key=key_live_ad7AnrH3Y90rNGVaviWH2nnbyqgLNvZH`
-          );
-          const userId: any = await AsyncStorage.getItem("USER_ID");
-          const { data } = await response.json();
-          if (data?.orgId) {
-            createMembership({
-              variables: { actorId: userId, entityId: data?.orgId },
-              refetchQueries: [GET_ORGANIZATION],
-            }).then((res) => {
-              if (
-                res?.data?.createMembership?.membership?.entity?.displayName
-              ) {
-                analytics.people_union({
-                  $org_memberships:
-                    res?.data?.createMembership?.membership?.entity
-                      ?.displayName,
-                });
-              }
-            });
-          }
-          setBranchParams(data);
-        }
-      }
-    })();
-  });
 
   const navigteFunction = () => {
     if (isUpdate) {
