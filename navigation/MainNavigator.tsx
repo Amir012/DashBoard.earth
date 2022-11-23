@@ -145,14 +145,17 @@ export const MainNavigation = ({ navigation }) => {
     if (!__DEV__) {
       try {
         const { isAvailable } = await Updates.checkForUpdateAsync();
-        await Updates.fetchUpdateAsync();
 
         if (isAvailable) {
+          await Updates.fetchUpdateAsync();
           navigation.navigate("AppAutoUpdateScreen");
         }
       } catch (error) {
         if (error?.isNew) {
-          await Updates.reloadAsync();
+          navigation.navigate("AppAutoUpdateScreen");
+          Updates.reloadAsync();
+        } else {
+          navigation.navigate("AppAutoUpdateScreen");
         }
         // alert('testing'+JSON.stringify(e));
       }
