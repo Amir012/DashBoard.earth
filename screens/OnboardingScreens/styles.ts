@@ -316,6 +316,13 @@ export const styles = StyleSheet.create({
     marginHorizontal: 26,
     textTransform: 'none',
   },
+  reloadButton: {
+    width: '88%',
+    alignSelf: 'center',
+    backgroundColor: Colors.activeButtonColor,
+    position: 'absolute',
+    bottom: 52
+  }
 });
 
 

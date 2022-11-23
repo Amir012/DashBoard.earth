@@ -1,27 +1,23 @@
 import React, { useEffect } from "react";
-import { ScrollView, View, Image, Platform } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { ScrollView, View } from "react-native";
 import * as Updates from "expo-updates";
 import Header from "components/Header";
 import TitleText from "components/TitleText";
-import { images } from "assets/images";
 import { styles } from "./styles";
 import Colors from "constants/Colors";
-import ActionsNavigator from "navigation/tabs/actions";
-import { ActivityIndicator } from "react-native-paper";
-import  {reloadAsync,fetchUpdateAsync} from "expo-updates";
+import { reloadAsync, fetchUpdateAsync } from "expo-updates";
+import Button from "components/Button";
 interface Props {
   route: any;
   navigation: any;
 }
 
 const AppAutoUpdateScreen: React.FC<Props> = () => {
-  
   useEffect(() => {
     Updates();
   });
 
-  const Updates=async () => {
+  const Updates = async () => {
     try {
       const { isNew } = await fetchUpdateAsync();
       if (isNew) {
@@ -31,8 +27,8 @@ const AppAutoUpdateScreen: React.FC<Props> = () => {
       await reloadAsync();
       Updates();
     }
-  }
-}
+  };
+
   return (
     <View style={styles.updateContainer}>
       <ScrollView
@@ -50,11 +46,17 @@ const AppAutoUpdateScreen: React.FC<Props> = () => {
         <View style={{ marginTop: 71 }}>
           <TitleText style={styles.updateOnboardingText}>
             Please wait...{"\n"}The app is about to {"\n"} update to the latest{" "}
-            {"\n"}Version.
+            {"\n"}Version.Please reload your app
           </TitleText>
         </View>
+        <Button
+          label="Reload"
+          style={styles.reloadButton}
+          onPress={Updates}
+        />
       </ScrollView>
     </View>
   );
 };
+
 export default AppAutoUpdateScreen;
