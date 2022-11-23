@@ -7,24 +7,27 @@ import { styles } from "./styles";
 import Colors from "constants/Colors";
 import { reloadAsync, fetchUpdateAsync } from "expo-updates";
 import Button from "components/Button";
+import LoadingButton from "components/LoadinButton";
 interface Props {
   route: any;
   navigation: any;
 }
 
 const AppAutoUpdateScreen: React.FC<Props> = () => {
+  const [loading, setLoading] = React.useState(false);
   useEffect(() => {
     Updates();
-  });
-  const [loading, setLoading] = React.useState(false);
+  },[]);
+  
   const Updates = async () => {
     try {
-      const { isNew } = await fetchUpdateAsync();
-      if (isNew) {
-        await reloadAsync();
-      } else {
-        await reloadAsync();
-      }
+      await fetchUpdateAsync();
+      // // if (isNew) {
+      //   await reloadAsync();
+      // } 
+      // else {
+      //   await reloadAsync();
+      // }
     } catch (e) {
       await reloadAsync();
     }
@@ -33,7 +36,6 @@ const AppAutoUpdateScreen: React.FC<Props> = () => {
   const onPress = async () => {
     setLoading(true);
     await reloadAsync();
-    setLoading(false);
   };
 
   return (
@@ -57,12 +59,14 @@ const AppAutoUpdateScreen: React.FC<Props> = () => {
           </TitleText>
         </View>
 
+        {loading ? (
+          <LoadingButton containerStyle={styles.reloadButton} />
+        ) : (
         <Button
-          disabled={loading}
-          label={loading ? "loading.." : "Reload"}
+          label={"Reload"}
           style={styles.reloadButton}
           onPress={onPress}
-        />
+        />)}
       </ScrollView>
     </View>
   );
