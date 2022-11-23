@@ -74,17 +74,25 @@ export const MainNavigation = ({ navigation }) => {
     useLazyQuery(GET_USER_LOCATION, {
       fetchPolicy: "no-cache",
     });
-  
-  useEffect(() => {
-    if(AppState.currentState === 'active'){
-      checkAppUpdates();
-    }
-    else{AppState.addEventListener("change", (nextAppState) => {
-      if(nextAppState === 'active'){
-        checkAppUpdates();
+  const checkAppUpdates = async () => {
+    if (!__DEV__) {
+      try {
+        const { isAvailable } = await Updates.checkForUpdateAsync();
+        if (isAvailable) {
+          navigation.navigate("AppAutoUpdateScreen");
+        }
+      } catch (error) {
+        navigation.navigate("AppAutoUpdateScreen");
       }
-    });}
-  },[]);
+    }
+  };
+
+  if (AppState.currentState === "active") {
+    checkAppUpdates();
+  }
+  AppState.addEventListener("change", (nextAppState) => {
+    checkAppUpdates();
+  });
 
   useEffect(() => {
     (async () => {
@@ -135,9 +143,6 @@ export const MainNavigation = ({ navigation }) => {
 
   useEffect(() => {
     if (languageData && !languageLoading) {
-      if(AppState.currentState === 'active'){
-        checkAppUpdates();
-      }
       setLoadingsLangugaeData(false);
       setLanguageData(languageData);
     }
@@ -148,19 +153,6 @@ export const MainNavigation = ({ navigation }) => {
       setUserSavedLocationWithBound(locationData);
     }
   }, [locationData, locationLoading]);
-
-  const checkAppUpdates = async () => {
-    if (!__DEV__) {
-      try {
-        const { isAvailable } = await Updates.checkForUpdateAsync();
-        if (isAvailable) {
-          navigation.navigate("AppAutoUpdateScreen");
-        }
-      } catch (error) {
-          navigation.navigate("AppAutoUpdateScreen");
-      }
-    }
-  };
 
   useEffect(() => {
     if (data) {

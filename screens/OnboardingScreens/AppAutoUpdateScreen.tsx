@@ -21,12 +21,13 @@ const AppAutoUpdateScreen: React.FC<Props> = () => {
   const language = useRecoilValue(LanguageData);
 
   useEffect(() => {
-    // Updates();
+    Updates();
   }, []);
 
   const Updates = async () => {
     try {
       await fetchUpdateAsync();
+      await reloadAsync();
       setLoading(false);
     } catch (e) {
       await reloadAsync();
@@ -70,7 +71,8 @@ const AppAutoUpdateScreen: React.FC<Props> = () => {
         ) : (
           <Button
             label={
-              LanguageTranslation("OTA_UPDATE_BUTTON", language) || "Reload"
+              LanguageTranslation("OTA_UPDATE_BUTTON", language) ||
+              "Please Reload"
             }
             style={styles.reloadButton}
             onPress={onPress}
