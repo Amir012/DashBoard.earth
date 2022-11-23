@@ -25,7 +25,6 @@ const AppAutoUpdateScreen: React.FC<Props> = () => {
       }
     } catch (e) {
       await reloadAsync();
-      Updates();
     }
   };
 
@@ -46,14 +45,10 @@ const AppAutoUpdateScreen: React.FC<Props> = () => {
         <View style={{ marginTop: 71 }}>
           <TitleText style={styles.updateOnboardingText}>
             Please wait...{"\n"}The app is about to {"\n"} update to the latest{" "}
-            {"\n"}Version.Please reload your app
+            {"\n"}Version.Please reload your app.
           </TitleText>
         </View>
-        <Button
-          label="Reload"
-          style={styles.reloadButton}
-          onPress={Updates}
-        />
+        <Button label="Reload" style={styles.reloadButton} onPress={Updates} />
       </ScrollView>
     </View>
   );
