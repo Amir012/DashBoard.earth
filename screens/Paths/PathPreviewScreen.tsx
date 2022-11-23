@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { View, Text, ScrollView, Image, TouchableOpacity, Dimensions } from 'react-native';
+import { View, Text, ScrollView, Image, TouchableOpacity, Dimensions, Platform } from 'react-native';
 import { mdStyles, styles } from './styles';
 import BackWhite from "assets/svg/BackWhite.svg";
 import Button from 'components/Button';
@@ -152,7 +152,8 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
                 push_token: token || '',
                 email:loggedInUserEmail,
             });
-            Segment?.cio?.addDevice(loggedInUserId, token, "ios", { primary: true });
+            let platform:any = Platform.OS;
+            Segment?.cio?.addDevice(loggedInUserId, token, platform, { primary: true });
         } else if (permission?.status === "denied") {
             analytics.people_set({ $notifcations_preferences: "no" });
             analytics.track("notifications preferences", {

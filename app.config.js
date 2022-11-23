@@ -68,6 +68,7 @@ export default () => (
         bundleIdentifier: "com.dbe.dashboardearth",
         buildNumber: "3",
         infoPlist: {
+          UIBackgroundModes:"remote-notification",
           NSCameraUsageDescription: "Allow access to your camera so that you can upload a profile picture or submit photos to demonstrate positive actions you have taken in the app.",
           NSPhotoLibraryAddUsageDescription: "Allow access to your camera so that you can upload a profile picture or submit photos to demonstrate positive actions you have taken in the app.",
           NSPhotoLibraryUsageDescription: "Allow access to your photo library so that you can upload a profile picture or submit photos to demonstrate positive actions you have taken in the app.",
