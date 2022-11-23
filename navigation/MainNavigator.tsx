@@ -74,12 +74,17 @@ export const MainNavigation = ({ navigation }) => {
     useLazyQuery(GET_USER_LOCATION, {
       fetchPolicy: "no-cache",
     });
-
+  
   useEffect(() => {
-    AppState.addEventListener("change", (nextAppState) => {
+    if(AppState.currentState === 'active'){
       checkAppUpdates();
-    });
-  }, []);
+    }
+    else{AppState.addEventListener("change", (nextAppState) => {
+      if(nextAppState === 'active'){
+        checkAppUpdates();
+      }
+    });}
+  },[]);
 
   useEffect(() => {
     (async () => {
@@ -130,6 +135,9 @@ export const MainNavigation = ({ navigation }) => {
 
   useEffect(() => {
     if (languageData && !languageLoading) {
+      if(AppState.currentState === 'active'){
+        checkAppUpdates();
+      }
       setLoadingsLangugaeData(false);
       setLanguageData(languageData);
     }
@@ -153,10 +161,6 @@ export const MainNavigation = ({ navigation }) => {
       }
     }
   };
-
-  useEffect(() => {
-    checkAppUpdates();
-  }, []);
 
   useEffect(() => {
     if (data) {
