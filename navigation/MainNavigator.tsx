@@ -151,16 +151,10 @@ export const MainNavigation = ({ navigation }) => {
 
   const checkAppUpdates = async () => {
     if (!__DEV__) {
-      try {
-        const { isAvailable } = await Updates.checkForUpdateAsync();
-        if (isAvailable) {
-          await Updates.fetchUpdateAsync();
-          // NOTIFY USER HERE
-          Updates.reloadAsync();
-        }
-      } catch (e) {
-        // await Updates.reloadAsync();
-        // alert('testing'+JSON.stringify(e));
+      await Updates.checkForUpdateAsync();
+      const { isNew } = await Updates.fetchUpdateAsync();
+      if (isNew) {
+        await Updates.reloadAsync();
       }
     }
   };
