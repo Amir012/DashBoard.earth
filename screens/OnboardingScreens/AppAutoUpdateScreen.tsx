@@ -9,13 +9,30 @@ import { styles } from "./styles";
 import Colors from "constants/Colors";
 import ActionsNavigator from "navigation/tabs/actions";
 import { ActivityIndicator } from "react-native-paper";
-
+import  {reloadAsync,fetchUpdateAsync} from "expo-updates";
 interface Props {
   route: any;
   navigation: any;
 }
 
 const AppAutoUpdateScreen: React.FC<Props> = () => {
+  
+  useEffect(() => {
+    Updates();
+  });
+
+  const Updates=async () => {
+    try {
+      const { isNew } = await fetchUpdateAsync();
+      if (isNew) {
+        await reloadAsync();
+      }
+    } catch (e) {
+      await reloadAsync();
+      Updates();
+    }
+  }
+}
   return (
     <View style={styles.updateContainer}>
       <ScrollView
