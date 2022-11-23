@@ -8,12 +8,17 @@ import * as Linking from 'expo-linking';
 import Constants from 'expo-constants';
 import { styles } from './styles';
 import Colors from 'constants/Colors';
+import { LanguageData } from 'services/state';
+import { useRecoilValue } from 'recoil';
+import { LanguageTranslation } from 'utils/LanguageData';
 
 interface Props {
   route: any;
   navigation: any;
 }
 const AppUpdateScreen: React.FC<Props> = () => {
+  const language = useRecoilValue(LanguageData);
+
   const updateHandler = () => {
     if (Platform.OS === 'ios') {
       const APPLE_PACKAGE_NAME = '1444355623'; //APPLE ID HERE
@@ -33,14 +38,20 @@ const AppUpdateScreen: React.FC<Props> = () => {
           titleStyle={styles.updateHeaderTitle}
         />
         <View style={styles.updateContent}>
-          <TitleText style={styles.updateOnboardingText}>
-            Please update the app{'\n'} to continue using {'\n'}Dashboard. earth
-          </TitleText>
+          {LanguageTranslation("APPBUILD_UPDATE_MESSAGE", language) ?
+            <TitleText style={styles.updateOnboardingText}>
+              {LanguageTranslation("APPBUILD_UPDATE_MESSAGE", language)}
+            </TitleText>
+            :
+            <TitleText style={styles.updateOnboardingText}>
+              Please update the app{'\n'} to continue using {'\n'}Dashboard. earth
+            </TitleText>
+          }
           <View style={styles.updateBottomContent}>
             <Button
               style={{ backgroundColor: Colors.lightGreen }}
               type="primary"
-              label="update"
+              label={LanguageTranslation("APPBUILD_UPDATE_BUTTON", language)}
               onPress={() => {
                 updateHandler();
               }}

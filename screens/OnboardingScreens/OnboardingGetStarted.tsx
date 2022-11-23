@@ -214,7 +214,7 @@ const OnboardingWelcome: React.FC<Props> = ({ navigation }) => {
           <Button
             style={styles.LaGetStartedButton}
             type="primary"
-            label={"choose me defaultss"}
+            label={LanguageTranslation('onboarding_screen_one_button',language)}
             onPress={() => handlePress()}
           />
           <TouchableOpacity
