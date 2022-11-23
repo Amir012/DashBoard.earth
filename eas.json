@@ -34,7 +34,7 @@
         "APP_ENV": "production",
         "API_URL": "https://api.dbe.la/graphql"
       },
-      "channel": "production-405-final",
+      "channel": "production-406-final",
       "ios": {
         "simulator": false
       },
