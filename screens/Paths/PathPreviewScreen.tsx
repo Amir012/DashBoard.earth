@@ -4,8 +4,8 @@ import { mdStyles, styles } from './styles';
 import BackWhite from "assets/svg/BackWhite.svg";
 import Button from 'components/Button';
 import { useRecoilValue, useSetRecoilState } from 'recoil';
-import { BranchParamsList, deepLinkModal, hasBranchDeepLink, LanguageData, LoggedInUserEmail, LoggedInUserId, ProgramJoin } from 'services/state';
-import { ADD_GROUP_MEMBERSHIP, ADD_USER_TO_PROGRAM, GET_PROGRAM_DISCOVERY_TRACKS, GET_PROGRAM_TRACKS, GET_USER_PROGRAM_TRACKS } from 'modules/Program';
+import { BranchParamsList, deepLinkModal, hasBranchDeepLink, LanguageData, LoggedInUserEmail, LoggedInUserId } from 'services/state';
+import { ADD_GROUP_MEMBERSHIP, ADD_USER_TO_PROGRAM, GET_PROGRAM_TRACKS, GET_USER_PROGRAM_TRACKS } from 'modules/Program';
 import { useMutation, useQuery } from '@apollo/client';
 import { useSegment } from "hooks/useSegment";
 import { analytics } from "services/analytics";
@@ -86,7 +86,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
         } else {
             createUserMembershipFortrack({
                 variables: { trackId: Data?.id, userId: loggedInUserId },
-                refetchQueries: [GET_PROGRAM_DISCOVERY_TRACKS, GET_PROGRAM_TRACKS],
+                refetchQueries: [GET_PROGRAM_TRACKS],
             })
                 .then((response) => {
                     if (groupId) {
