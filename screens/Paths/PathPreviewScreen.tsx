@@ -126,6 +126,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
     const NotificationPermision = async () => {
         let permission:any;
         let token:any;
+        let platform:any = Platform.OS;
         try{
             permission = await Notifications.requestPermissionsAsync();
             token = (await Notifications.getDevicePushTokenAsync()).data;
@@ -147,12 +148,6 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
                 push_token: token || '',
                 email:loggedInUserEmail,
             });
-            Segment?.cio?.identify(loggedInUserId, {
-                "notifcations settings": "yes",
-                push_token: token || '',
-                email:loggedInUserEmail,
-            });
-            let platform:any = Platform.OS;
             Segment?.cio?.addDevice(loggedInUserId, token, platform, { primary: true });
         } else if (permission?.status === "denied") {
             analytics.people_set({ $notifcations_preferences: "no" });
@@ -169,7 +164,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
                 push_token: token || '',
                 email:loggedInUserEmail,
             });
-            Segment?.cio?.addDevice(loggedInUserId, token, "ios", { primary: true });
+            Segment?.cio?.addDevice(loggedInUserId, token, platform, { primary: true });
         }
     };
 
