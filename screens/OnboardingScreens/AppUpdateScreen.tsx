@@ -51,7 +51,7 @@ const AppUpdateScreen: React.FC<Props> = () => {
             <Button
               style={{ backgroundColor: Colors.lightGreen }}
               type="primary"
-              label={LanguageTranslation("APPBUILD_UPDATE_BUTTON", language)}
+              label={LanguageTranslation("APPBUILD_UPDATE_BUTTON", language) || "Update"}
               onPress={() => {
                 updateHandler();
               }}
