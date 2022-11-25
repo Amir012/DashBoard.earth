@@ -53,6 +53,7 @@ export const MainNavigation = ({ navigation }) => {
   const [isLoggedIn, setLoggedIn] = useState(null);
   const [isAddress, setAddress] = useState(null);
   const [isUpdate, setUpdate] = useState(false);
+  const [newNotification, setNewNotification] = useState(false);
   const [loadings, setLoading] = useState(false);
   const [signUpUser, setSignUpUser] = useState("");
   const [loadingsLangugaeData, setLoadingsLangugaeData] = useState(false);
@@ -117,16 +118,17 @@ export const MainNavigation = ({ navigation }) => {
         (async () => {
           let ParamsList:any;
           if(Platform.OS === 'android'){
-            if(lastNotificationResponse?.notification?.request?.trigger?.message?.data?.actionId){
+            if(lastNotificationResponse?.notification?.request?.trigger?.remoteMessage?.data?.actionId){
               ParamsList = {
-                trackId: lastNotificationResponse?.notification?.request?.trigger?.message?.data?.trackId,
-                actionId: lastNotificationResponse?.notification?.request?.trigger?.message?.data?.actionId
+                trackId: lastNotificationResponse?.notification?.request?.trigger?.remoteMessage?.data?.trackId,
+                actionId: lastNotificationResponse?.notification?.request?.trigger?.remoteMessage?.data?.actionId
               };
             }else{
               ParamsList = {
-                trackId: lastNotificationResponse?.notification?.request?.trigger?.message?.data?.trackId
+                trackId: lastNotificationResponse?.notification?.request?.trigger?.remoteMessage?.data?.trackId
               };
             }
+            // alert(JSON.stringify(lastNotificationResponse?.notification?.request?.trigger)+ " if");
           }else{
             if(lastNotificationResponse?.notification?.request?.trigger?.payload?.actionId){
               ParamsList = {
@@ -141,56 +143,10 @@ export const MainNavigation = ({ navigation }) => {
           }
           setBranchParams(ParamsList);
           SetBranchDeepLink(false);
+          setNewNotification(true);
         })();
     }
   }, [lastNotificationResponse]);
-
-  useEffect(() => {
-    (async () => {
-      const token: any = await AsyncStorage.getItem(ACCESS_TOKEN);
-      const userId: any = await AsyncStorage.getItem("USER_ID");
-      const address: any = await AsyncStorage.getItem("ADDRESS");
-      const selectedLanguage = await AsyncStorage.getItem("Language");
-      const signUp: any = await AsyncStorage.getItem("SignUp");
-      await getUserLocation({ variables: { userId } });
-      userTracks({ variables: { userId } });
-      setSignUpUser(signUp);
-      if (selectedLanguage) {
-        setLoadingsLangugaeData(true);
-        userLanguage({
-          variables: { langCode: selectedLanguage },
-        });
-      }
-      setUserId(userId);
-      setAddress(address);
-      setLoggedIn(token);
-      const ParamsList:any = await Branch.getLatestReferringParams();
-      setBranchParams(ParamsList);
-      if (ParamsList?.data?.orgId || ParamsList?.orgId) {
-        setLoading(true);
-        await createMembership({
-          variables: {
-            actorId: userId,
-            entityId: ParamsList?.data?.orgId || ParamsList?.orgId,
-          },
-          refetchQueries: [
-            GET_ORGANIZATION,
-            GET_ACTIONS,
-            GET_PROGRAM_TRACK_ACTIONS,
-            GET_ORGANISATION_ACTIONS,
-          ],
-        }).then((res) => {
-          if (res?.data?.createMembership?.membership?.entity?.displayName) {
-            analytics.people_union({
-              $org_memberships:
-                res?.data?.createMembership?.membership?.entity?.displayName,
-            });
-          }
-        });
-      }
-      setLoading(false);
-    })();
-  }, [client]);
 
   useEffect(() => {
     if (languageData && !languageLoading) {
@@ -243,6 +199,55 @@ export const MainNavigation = ({ navigation }) => {
       navigation.replace("AppUpdateScreen");
     }
   };
+
+  useEffect(() => {
+    (async () => {
+      const token: any = await AsyncStorage.getItem(ACCESS_TOKEN);
+      const userId: any = await AsyncStorage.getItem("USER_ID");
+      const address: any = await AsyncStorage.getItem("ADDRESS");
+      const selectedLanguage = await AsyncStorage.getItem("Language");
+      const signUp: any = await AsyncStorage.getItem("SignUp");
+      await getUserLocation({ variables: { userId } });
+      userTracks({ variables: { userId } });
+      setSignUpUser(signUp);
+      if (selectedLanguage) {
+        setLoadingsLangugaeData(true);
+        userLanguage({
+          variables: { langCode: selectedLanguage },
+        });
+      }
+      setUserId(userId);
+      setAddress(address);
+      setLoggedIn(token);
+      const ParamsList:any = await Branch.getLatestReferringParams();
+      if(!newNotification){
+        setBranchParams(ParamsList);
+      }
+      if (ParamsList?.data?.orgId || ParamsList?.orgId) {
+        setLoading(true);
+        await createMembership({
+          variables: {
+            actorId: userId,
+            entityId: ParamsList?.data?.orgId || ParamsList?.orgId,
+          },
+          refetchQueries: [
+            GET_ORGANIZATION,
+            GET_ACTIONS,
+            GET_PROGRAM_TRACK_ACTIONS,
+            GET_ORGANISATION_ACTIONS,
+          ],
+        }).then((res) => {
+          if (res?.data?.createMembership?.membership?.entity?.displayName) {
+            analytics.people_union({
+              $org_memberships:
+                res?.data?.createMembership?.membership?.entity?.displayName,
+            });
+          }
+        });
+      }
+      setLoading(false);
+    })();
+  }, [client]);
 
   const navigteToSignUp = () => {
     navigation.navigate("SignUp", { alreadyAccount: true });
