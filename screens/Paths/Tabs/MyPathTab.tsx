@@ -229,7 +229,6 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
     let indexValue: any = null;
     item?.trackActions?.nodes?.map((value: any, index: any) => {
       if (count === 0) {
-        console.log(value?.action?.userActions?.nodes, value?.action?.title)
         if (value?.action?.userActions?.nodes[0]?.complete !== true) {
           if (value?.action?.userActions?.nodes[0]?.actionStarted !== null || value?.action?.userActions?.nodes[0]?.actionStarted !== undefined) {
             indexValue = value;
