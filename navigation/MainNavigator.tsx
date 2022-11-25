@@ -37,6 +37,7 @@ import WelcomeScreen from "screens/Auth/WelcomeScreen";
 import { GET_PROGRAM_TRACK_ACTIONS, GET_USER_LOCATION } from "modules/Program";
 import Colors from "constants/Colors";
 import * as Notifications from 'expo-notifications';
+import { useSegment } from "hooks/useSegment";
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -107,6 +108,8 @@ export const MainNavigation = ({ navigation }) => {
       checkAppUpdates();
     });
   });
+  const { Segment } = useSegment();
+
 
   const lastNotificationResponse:any = Notifications.useLastNotificationResponse();
   React.useEffect(() => {
@@ -114,30 +117,35 @@ export const MainNavigation = ({ navigation }) => {
       lastNotificationResponse &&
       lastNotificationResponse?.notification
     ) {
-      alert(JSON.stringify(lastNotificationResponse?.notification?.request?.trigger?.payload))
-      if(lastNotificationResponse?.notification?.request?.trigger?.remoteMessage?.data?.trackId){
+      Segment?.cio?.trackAnonymous({
+        name: 'Notification Response', data: {
+          Notification: lastNotificationResponse?.notification?.request?.trigger,
+        }
+      });
+      alert(JSON.stringify(lastNotificationResponse?.notification?.request?.trigger?.payload?.trackId))
+      if(lastNotificationResponse?.notification?.request?.trigger?.message?.data?.trackId){
         (async () => {
           let ParamsList:any;
           if(Platform.OS === 'android'){
-            if(lastNotificationResponse?.notification?.request?.trigger?.remoteMessage?.data?.actionId){
+            if(lastNotificationResponse?.notification?.request?.trigger?.message?.data?.actionId){
               ParamsList = {
-                trackId: lastNotificationResponse?.notification?.request?.trigger?.remoteMessage?.data?.trackId,
-                actionId: lastNotificationResponse?.notification?.request?.trigger?.remoteMessage?.data?.actionId
+                trackId: lastNotificationResponse?.notification?.request?.trigger?.message?.data?.trackId,
+                actionId: lastNotificationResponse?.notification?.request?.trigger?.message?.data?.actionId
               };
             }else{
               ParamsList = {
-                trackId: lastNotificationResponse?.notification?.request?.trigger?.remoteMessage?.data?.trackId
+                trackId: lastNotificationResponse?.notification?.request?.trigger?.message?.data?.trackId
               };
             }
           }else{
-            if(lastNotificationResponse?.notification?.request?.trigger?.payload?.aps?.actionId){
+            if(lastNotificationResponse?.notification?.request?.trigger?.payload?.actionId){
               ParamsList = {
-                trackId: lastNotificationResponse?.notification?.request?.trigger?.payload?.aps?.trackId,
-                actionId: lastNotificationResponse?.notification?.request?.trigger?.payload?.aps?.actionId
+                trackId: lastNotificationResponse?.notification?.request?.trigger?.payload?.trackId,
+                actionId: lastNotificationResponse?.notification?.request?.trigger?.payload?.actionId
               };
             }else{
               ParamsList = {
-                trackId: lastNotificationResponse?.notification?.request?.trigger?.payload?.aps?.trackId
+                trackId: lastNotificationResponse?.notification?.request?.trigger?.payload?.trackId
               };
             }
           }
