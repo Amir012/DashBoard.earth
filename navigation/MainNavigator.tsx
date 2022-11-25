@@ -114,7 +114,6 @@ export const MainNavigation = ({ navigation }) => {
       lastNotificationResponse &&
       lastNotificationResponse?.notification
     ) {
-      if(lastNotificationResponse?.notification?.request?.trigger?.message?.data?.trackId){
         (async () => {
           let ParamsList:any;
           if(Platform.OS === 'android'){
@@ -140,11 +139,9 @@ export const MainNavigation = ({ navigation }) => {
               };
             }
           }
-          // alert(JSON.stringify(ParamsList));
           setBranchParams(ParamsList);
           SetBranchDeepLink(false);
         })();
-      }
     }
   }, [lastNotificationResponse]);
 
