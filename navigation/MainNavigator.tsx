@@ -37,7 +37,6 @@ import WelcomeScreen from "screens/Auth/WelcomeScreen";
 import { GET_PROGRAM_TRACK_ACTIONS, GET_USER_LOCATION } from "modules/Program";
 import Colors from "constants/Colors";
 import * as Notifications from 'expo-notifications';
-import { useSegment } from "hooks/useSegment";
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -108,8 +107,6 @@ export const MainNavigation = ({ navigation }) => {
       checkAppUpdates();
     });
   });
-  const { Segment } = useSegment();
-
 
   const lastNotificationResponse:any = Notifications.useLastNotificationResponse();
   React.useEffect(() => {
@@ -117,12 +114,6 @@ export const MainNavigation = ({ navigation }) => {
       lastNotificationResponse &&
       lastNotificationResponse?.notification
     ) {
-      Segment?.cio?.trackAnonymous({
-        name: 'Notification Response', data: {
-          Notification: lastNotificationResponse?.notification?.request?.trigger,
-        }
-      });
-      alert(JSON.stringify(lastNotificationResponse?.notification?.request?.trigger?.payload?.trackId))
       if(lastNotificationResponse?.notification?.request?.trigger?.message?.data?.trackId){
         (async () => {
           let ParamsList:any;
@@ -149,6 +140,7 @@ export const MainNavigation = ({ navigation }) => {
               };
             }
           }
+          // alert(JSON.stringify(ParamsList));
           setBranchParams(ParamsList);
           SetBranchDeepLink(false);
         })();
