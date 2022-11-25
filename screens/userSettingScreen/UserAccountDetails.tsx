@@ -256,7 +256,7 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
                     }}
                   />
                 </View>
-                {zipError ? <Text style={styles.zipErrorText}>{zipError}</Text> : null}
+                {zipError !== "" && <Text style={styles.zipErrorText}>{zipError}</Text>}
                 <>
                   {focus ? (
                     <>
@@ -267,7 +267,6 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
                         }
                         style={locationStyle}
                       />
-
                     </>
                   ) : (
                     <Input

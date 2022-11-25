@@ -17,8 +17,8 @@ export default () => (
       name: "Dashboard.Earth",
       slug: "Dashboard-Earth",
       // owner:"usmanzulfi1997",
-      // owner: 'saim30',
-      owner: "dashboard",
+      owner: 'saim30',
+      // owner: "dashboard",
       version: "4.0.8",
       sdkVersion: "45.0.0",
       orientation: "portrait",
@@ -51,16 +51,16 @@ export default () => (
         branchApiKey: "key_live_ad7AnrH3Y90rNGVaviWH2nnbyqgLNvZH",
         eas: {
           // projectId: "c20456ba-e0bf-4d1e-b0b3-c4b07600fa8c"
-          // projectId: '2a9746e9-10a8-4076-9a86-71542b091608',
-          projectId: "995048cc-ae4b-48ea-b632-13f56cd92cac"
+          projectId: '2a9746e9-10a8-4076-9a86-71542b091608',
+          // projectId: "995048cc-ae4b-48ea-b632-13f56cd92cac"
         }
       },
       updates: {
         enabled: true,
         fallbackToCacheTimeout: 0,
         // url: "https://u.expo.dev/c20456ba-e0bf-4d1e-b0b3-c4b07600fa8c"
-        // url: 'https://u.expo.dev/2a9746e9-10a8-4076-9a86-71542b091608',
-        url: "https://u.expo.dev/995048cc-ae4b-48ea-b632-13f56cd92cac"
+        url: 'https://u.expo.dev/2a9746e9-10a8-4076-9a86-71542b091608',
+        // url: "https://u.expo.dev/995048cc-ae4b-48ea-b632-13f56cd92cac"
       },
       assetBundlePatterns: ["**/*"],
       ios: {
@@ -68,7 +68,7 @@ export default () => (
         bundleIdentifier: "com.dbe.dashboardearth",
         buildNumber: "3",
         infoPlist: {
-          UIBackgroundModes:"remote-notification",
+          UIBackgroundModes: "remote-notification",
           NSCameraUsageDescription: "Allow access to your camera so that you can upload a profile picture or submit photos to demonstrate positive actions you have taken in the app.",
           NSPhotoLibraryAddUsageDescription: "Allow access to your camera so that you can upload a profile picture or submit photos to demonstrate positive actions you have taken in the app.",
           NSPhotoLibraryUsageDescription: "Allow access to your photo library so that you can upload a profile picture or submit photos to demonstrate positive actions you have taken in the app.",

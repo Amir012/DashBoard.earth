@@ -226,10 +226,8 @@ const WelcomeScreen: React.FC<Props> = ({ navigation }) => {
           navigation.navigate("OnboardingLetsGo");
         }
       } else {
-        navigation.navigate("OnboardingCityScreen", {
-          description: cityName,
-          previousScreen: "WelcomeScreen",
-        });
+        setZipError(LanguageTranslation("ENTER_ADDRESS_INVALID", language))
+        setUploadingImage(false)
       }
       setUploadingImage(false);
     })();
@@ -321,7 +319,7 @@ const WelcomeScreen: React.FC<Props> = ({ navigation }) => {
               }}
             />
           </View>
-          {zipError ? <Text style={styles.zipErrorText}>{zipError}</Text> : null}
+          {zipError !== "" && <Text style={styles.zipErrorText}>{zipError}</Text>}
           <TouchableOpacity onPress={handleNonResident}>
             <Text style={styles.LaAddressSubTitle}>
               {LanguageTranslation("NOT_AN_LA_RESIDENT", language)}
