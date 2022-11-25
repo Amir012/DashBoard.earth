@@ -99,31 +99,47 @@ export const MainNavigation = ({ navigation }) => {
     }
   };
 
-  if (AppState.currentState === "active") {
-    checkAppUpdates();
-  }
-  AppState.addEventListener("change", (nextAppState) => {
-    checkAppUpdates();
+  useEffect(()=>{
+    if (AppState.currentState === "active") {
+      checkAppUpdates();
+    }
+    AppState.addEventListener("change", (nextAppState) => {
+      checkAppUpdates();
+    });
   });
 
-  const lastNotificationResponse = Notifications.useLastNotificationResponse();
+  const lastNotificationResponse:any = Notifications.useLastNotificationResponse();
   React.useEffect(() => {
     if (
       lastNotificationResponse &&
       lastNotificationResponse?.notification
     ) {
+      alert(JSON.stringify(lastNotificationResponse?.notification?.request?.trigger?.payload))
       if(lastNotificationResponse?.notification?.request?.trigger?.remoteMessage?.data?.trackId){
         (async () => {
           let ParamsList:any;
-          if(lastNotificationResponse?.notification?.request?.trigger?.remoteMessage?.data?.actionId){
-            ParamsList = {
-              trackId: lastNotificationResponse?.notification?.request?.trigger?.remoteMessage?.data?.trackId,
-              actionId: lastNotificationResponse?.notification?.request?.trigger?.remoteMessage?.data?.actionId
-            };
+          if(Platform.OS === 'android'){
+            if(lastNotificationResponse?.notification?.request?.trigger?.remoteMessage?.data?.actionId){
+              ParamsList = {
+                trackId: lastNotificationResponse?.notification?.request?.trigger?.remoteMessage?.data?.trackId,
+                actionId: lastNotificationResponse?.notification?.request?.trigger?.remoteMessage?.data?.actionId
+              };
+            }else{
+              ParamsList = {
+                trackId: lastNotificationResponse?.notification?.request?.trigger?.remoteMessage?.data?.trackId
+              };
+            }
           }else{
-            ParamsList = {
-              trackId: lastNotificationResponse?.notification?.request?.trigger?.remoteMessage?.data?.trackId
-            };
+            if(lastNotificationResponse?.notification?.request?.trigger?.payload?.aps?.actionId){
+              ParamsList = {
+                trackId: lastNotificationResponse?.notification?.request?.trigger?.payload?.aps?.trackId,
+                actionId: lastNotificationResponse?.notification?.request?.trigger?.payload?.aps?.actionId
+              };
+            }else{
+              ParamsList = {
+                trackId: lastNotificationResponse?.notification?.request?.trigger?.payload?.aps?.trackId
+              };
+            }
           }
           setBranchParams(ParamsList);
           SetBranchDeepLink(false);
@@ -131,42 +147,6 @@ export const MainNavigation = ({ navigation }) => {
       }
     }
   }, [lastNotificationResponse]);
-
-  useEffect(() => {
-    (async () => {
-      if(!ParamsList?.trackId){
-        const ParamsList = await Branch.getLatestReferringParams();
-        setBranchParams(ParamsList);
-        if (!ParamsList) {
-          const branchUrl = await Clipboard.getStringAsync();
-          if (branchUrl.includes("branch.io")) {
-            const response = await fetch(
-              `https://api2.branch.io/v1/url?url=${branchUrl}&branch_key=key_live_ad7AnrH3Y90rNGVaviWH2nnbyqgLNvZH`
-            );
-            const userId: any = await AsyncStorage.getItem("USER_ID");
-            const { data } = await response.json();
-            if (data?.orgId) {
-              createMembership({
-                variables: { actorId: userId, entityId: data?.orgId },
-                refetchQueries: [GET_ORGANIZATION],
-              }).then((res) => {
-                if (
-                  res?.data?.createMembership?.membership?.entity?.displayName
-                ) {
-                  analytics.people_union({
-                    $org_memberships:
-                      res?.data?.createMembership?.membership?.entity
-                        ?.displayName,
-                  });
-                }
-              });
-            }
-            setBranchParams(data);
-          }
-        }
-      }
-    })();
-  });
 
   useEffect(() => {
     (async () => {
@@ -187,7 +167,7 @@ export const MainNavigation = ({ navigation }) => {
       setUserId(userId);
       setAddress(address);
       setLoggedIn(token);
-      const ParamsList = await Branch.getLatestReferringParams();
+      const ParamsList:any = await Branch.getLatestReferringParams();
       setBranchParams(ParamsList);
       if (ParamsList?.data?.orgId || ParamsList?.orgId) {
         setLoading(true);
