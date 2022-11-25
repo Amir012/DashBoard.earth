@@ -35,7 +35,7 @@ import {
 import LoadingButton from 'components/LoadinButton';
 import { AntDesign } from '@expo/vector-icons';
 import { UPDATE_USER_ACTION_OBJECT } from 'modules/Objects';
-import { CURRENT_USER_DATA_AND_TREES } from 'modules/Auth';
+import { COMPLETED_USER_ACTION, CURRENT_USER_DATA_AND_TREES } from 'modules/Auth';
 
 const CompostLogScreen: React.FC<Props> = ({ navigation, route }) => {
   const setImpactValue = useSetRecoilState(ImpactValue);
@@ -105,7 +105,7 @@ const CompostLogScreen: React.FC<Props> = ({ navigation, route }) => {
             objectId:
               ObjectsData?.length === 1 ? ObjectsData[0]?.id : object?.id,
           },
-          refetchQueries: [GET_PROGRAM_TRACK_ACTIONS],
+          refetchQueries: [GET_PROGRAM_TRACK_ACTIONS,COMPLETED_USER_ACTION],
         });
         await UpdateUserAction({
           variables: {
@@ -113,12 +113,17 @@ const CompostLogScreen: React.FC<Props> = ({ navigation, route }) => {
             objectId:
               ObjectsData?.length === 1 ? ObjectsData[0]?.id : object?.id,
           },
+          refetchQueries: [
+            GET_PROGRAM_TRACK_ACTIONS,
+            COMPLETED_USER_ACTION
+          ]
         });
         await complete({
           variables: { userId: loggedInUserId, userActionId: userActionId[0]?.id || userActionId },
           refetchQueries: [
             GET_PROGRAM_TRACK_ACTIONS,
             ACTION_DETAILS,
+            COMPLETED_USER_ACTION,
             GET_PROGRAM_OBJECT_CARE_ACTIONS,
             INCOMPLETE_USER_ACTIONS,
             CURRENT_USER_DATA_AND_TREES,
@@ -130,7 +135,7 @@ const CompostLogScreen: React.FC<Props> = ({ navigation, route }) => {
             userActionItemId: SelectedUserActionItem?.id,
             compostAmount,
           },
-          refetchQueries: [GET_PROGRAM_TRACK_ACTIONS],
+          refetchQueries: [GET_PROGRAM_TRACK_ACTIONS,COMPLETED_USER_ACTION],
         });
         await complete({
           variables: { userId: loggedInUserId, userActionId: userActionId[0]?.id || userActionId },
@@ -139,11 +144,13 @@ const CompostLogScreen: React.FC<Props> = ({ navigation, route }) => {
             ACTION_DETAILS,
             GET_PROGRAM_OBJECT_CARE_ACTIONS,
             INCOMPLETE_USER_ACTIONS,
+            COMPLETED_USER_ACTION,
             CURRENT_USER_DATA_AND_TREES,
           ],
         });
       }
-      navigation.navigate('NiceJob', {
+      navigation.pop();
+      navigation.replace('NiceJob', {
         impact: impact,
         navigateToYou,
         trackId: trackId,

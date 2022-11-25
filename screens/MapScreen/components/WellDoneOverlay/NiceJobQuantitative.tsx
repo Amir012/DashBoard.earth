@@ -58,6 +58,7 @@ const NiceJobCongrats: React.FC<Props> = ({ navigation, route }) => {
       });
     }
   }, []);
+
   const handleGetStarted = useCallback(() => {
     if (trackId || navigateToYou) {
       setUserAction(true);
@@ -65,7 +66,7 @@ const NiceJobCongrats: React.FC<Props> = ({ navigation, route }) => {
         navigation.goBack();
         setFromYouTab(false);
       } else {
-        navigation.navigate('ProgramsDetail', { trackId });
+        navigation.replace('ProgramsDetail', { trackId });
       }
     } else {
       setUserAction(true);
