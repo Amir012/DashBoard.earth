@@ -120,8 +120,6 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
       },
       refetchQueries: [CURRENT_USER_DATA],
     })
-      .then((res) => console.log(res, 'Response'))
-      .catch((err) => console.log(err, 'Error'));
     navigation.goBack();
     setLoading(false);
   };
