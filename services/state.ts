@@ -41,6 +41,11 @@ export const Pages = atom({
   default: 1,
 });
 
+export const SelectedLanguageString = atom({
+  key: 'selectedLanguage',
+  default: '',
+});
+
 export const LoggedInUserId = atom({
   key: 'userId',
   default: '',

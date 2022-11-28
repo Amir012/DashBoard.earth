@@ -45,9 +45,13 @@ export default function App() {
     'Unknown',
     'componentWillReceiveProps',
     'VirtualizedLists',
+    'EventEmitter.removeListener',
+    `Can't perform a React state`,
     'VirtualizedLists should never be nested',
   ]);
-  const firebaseConfig = {
+  LogBox.ignoreLogs(['VirtualizedLists should never be nested']);
+
+  const firebaseConfig:any = {
     apiKey:
       'AAAADV6UpsE:APA91bHop9TZ22aekZa35-buVMCD92nNmRzBJsoAORiHDWwR438WD3QEfJvFq7s8hIqYawezWr8YotFg3GeROcjdHBr16cqdo2IoLkdyfGczWGKty31dO54e5xfD5NpIPQjYu20mHJ0C',
     authDomain: 'dashboard-earth-c28ea.firebaseapp.com',

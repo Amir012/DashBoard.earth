@@ -12,7 +12,7 @@ import { styles } from './styles';
 import Union from 'assets/svg/Union.svg';
 import Button from 'components/Button';
 import { LanguageTranslation } from 'utils/LanguageData';
-import { LanguageData, LoggedInUserEmail, LoggedInUserId } from 'services/state';
+import { LanguageData, LoggedInUserId } from 'services/state';
 import { useRecoilValue } from 'recoil';
 import { ActivityIndicator } from 'react-native-paper';
 import { default as ProgressImage } from 'react-native-image-progress';
@@ -34,7 +34,6 @@ const MorePathTab: React.FC<Props> = ({ programList, loading, navigation, Groups
   const language = useRecoilValue(LanguageData);
   const subTitle = LanguageTranslation('ALL_PATHS_SUBTITLE', language);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
-  const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
   const { Segment } = useSegment();
   const morePathTitle = LanguageTranslation('MORE_PATHS_ALL_PATHS', language);
   const morePathCheckBack = LanguageTranslation('MORE_PATHS_CHECK_BACK', language);
@@ -64,10 +63,6 @@ const MorePathTab: React.FC<Props> = ({ programList, loading, navigation, Groups
           $track_name: item?.localeStrings?.name,
         }
       });
-    // Segment?.cio?.identify(loggedInUserId, {
-    //   $track_name: item?.localeStrings?.name,
-    //   email: loggedInUserEmail
-    // });
     navigation.navigate('PathPreviewScreenTab', { param: item, GroupsData });
   };
 
@@ -102,6 +97,17 @@ const MorePathTab: React.FC<Props> = ({ programList, loading, navigation, Groups
     );
   };
 
+  const headerComponent = () => {
+    return (
+      <View style={styles.morePathRowView}>
+        <Text style={styles.morePathHeadingText}>
+          {subTitle ? subTitle : 'WHAT’S A PATH?'}
+        </Text>
+        <Union />
+      </View>
+    )
+  }
+
   return (
     <SafeAreaView style={styles.morePathMain}>
       {loading ? (
@@ -112,22 +118,15 @@ const MorePathTab: React.FC<Props> = ({ programList, loading, navigation, Groups
       ) : (
         <>
           {programList?.length > 0 ? (
-            <ScrollView
+            <View
               style={styles.morePathScroll}
-              bounces={false}
-              showsVerticalScrollIndicator={false}
             >
-              <View style={styles.morePathRowView}>
-                <Text style={styles.morePathHeadingText}>
-                  {subTitle ? subTitle : 'WHAT’S A PATH?'}
-                </Text>
-                <Union />
-              </View>
               <FlatList
                 data={programList}
-                contentContainerStyle={{ marginTop: 16, marginBottom: 40 }}
+                contentContainerStyle={{}}
                 bounces={false}
                 keyExtractor={(item: { id: string }) => item.id}
+                ListHeaderComponent={headerComponent}
                 // ListFooterComponent={<PathFooter onPress={handleFooter} />}
                 showsVerticalScrollIndicator={false}
                 renderItem={({ item }: any) => (
@@ -205,7 +204,7 @@ const MorePathTab: React.FC<Props> = ({ programList, loading, navigation, Groups
                   </TouchableOpacity>
                 )}
               />
-            </ScrollView>
+            </View>
           ) : loading && programList ? null : (
             <EmptyComponent />
           )}

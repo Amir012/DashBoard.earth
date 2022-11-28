@@ -251,14 +251,12 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
       {loading ? (
         <ActivityIndicator color={Colors.newGroundGreen} size={'small'} />
       ) : (
-        <ScrollView
+        <View
           style={styles.myPathScroll}
-          bounces={false}
-          showsVerticalScrollIndicator={false}
         >
           <FlatList
             data={data}
-            contentContainerStyle={{ marginBottom: 24 }}
+            contentContainerStyle={{paddingTop: 24}}
             bounces={false}
             keyExtractor={(item: { id: string }) => item.id}
             showsVerticalScrollIndicator={false}
@@ -398,7 +396,7 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
           //   </>
           // )}
           />
-        </ScrollView>
+        </View>
       )}
     </SafeAreaView>
   );

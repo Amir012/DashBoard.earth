@@ -28,6 +28,7 @@ import {
   ProgramJoin,
   JoinNewPath,
   UserSavedLocationWithBound,
+  SelectedLanguageString,
 } from 'services/state';
 import { ACCESS_TOKEN } from 'services/storage';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -68,6 +69,7 @@ const PathDiscoverScreen = ({ navigation, route }) => {
   const ParamsList = useRecoilValue(BranchParamsList);
   const SetBranchDeepLink = useSetRecoilState(hasBranchDeepLink);
   const deeplinkModalValue = useRecoilValue(deepLinkModal);
+  const selectedLanguage = useRecoilValue(SelectedLanguageString);
   const [programTrackEntered, setProgramTrackEntered] = useState(false);
   const setJoinNewPath = useSetRecoilState(JoinNewPath);
   const fromJoinedPath = useRecoilValue(JoinNewPath);
@@ -77,7 +79,6 @@ const PathDiscoverScreen = ({ navigation, route }) => {
   const client = useApolloClient();
   const resetList = useResetRecoilState(LoggedInUserId);
   const setProgrammeJoin = useSetRecoilState(ProgramJoin);
-  const localeLeader = useRecoilValue(LocaleLedaerData);
   const [programsList, setProgramsList] = useState([]);
   const [initialPath, setInitialPath] = useState(false);
   const isFocused = useIsFocused();
@@ -90,7 +91,6 @@ const PathDiscoverScreen = ({ navigation, route }) => {
       setProgramTrackList([]);
       setProgramsList([]);
       setProgramTrackListFun();
-      callAllTrackFun();
       setJoinNewPath(false);
     }
   }, [isFocused]);
@@ -182,10 +182,6 @@ const PathDiscoverScreen = ({ navigation, route }) => {
           $track_name: route?.params?.child?.trackName,
         }
       });
-      // Segment?.cio?.identify(loggedInUserId, {
-      //   'Track_name': route?.params?.child?.trackName,
-      //   email: loggedInUserEmail
-      // });
       navigation.navigate('Root', {
         screen: mainScreen ? mainScreen : 'Programs',
         params: {
@@ -309,8 +305,9 @@ const PathDiscoverScreen = ({ navigation, route }) => {
     }
   };
 
-  const [userLanguage, { data: languageData, loading: languageLoading }] =
-    useLazyQuery(GET_LANGUAGE_VARIABLES, {
+  const { data: languageData, loading: languageLoading } =
+    useQuery(GET_LANGUAGE_VARIABLES, {
+      variables: { langCode: selectedLanguage },
       fetchPolicy: 'network-only',
     });
 
@@ -329,8 +326,7 @@ const PathDiscoverScreen = ({ navigation, route }) => {
   );
 
   const
-    {
-      data: currentuserlocalLeaderData,
+    { data: currentuserlocalLeaderData,
       loading: currentuserlocalLeaderLoading,
       error: currentuserlocalLeaderError,
     } = useQuery(IS_CURRENT_USER_MEMBER_OF_ANY_GROUP,
@@ -356,21 +352,6 @@ const PathDiscoverScreen = ({ navigation, route }) => {
     currentuserlocalLeaderLoading,
     currentuserlocalLeaderError,
   ]);
-
-  useEffect(() => {
-    callAllTrackFun();
-  }, [loggedInUserId]);
-
-  const callAllTrackFun = () => {
-    (async () => {
-      const selectedLanguage = await AsyncStorage.getItem('Language');
-      if (selectedLanguage) {
-        userLanguage({
-          variables: { langCode: selectedLanguage },
-        });
-      }
-    })();
-  };
 
   useEffect(() => {
     if (hasBranchDeepLinkValue === false) {

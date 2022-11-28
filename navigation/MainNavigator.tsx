@@ -12,6 +12,7 @@ import {
   LanguageData,
   LoggedInUserEmail,
   LoggedInUserId,
+  SelectedLanguageString,
   UserSavedLocationWithBound,
 } from "../services/state";
 import Branch from "../utils/Branch";
@@ -57,6 +58,7 @@ export const MainNavigation = ({ navigation }) => {
   const SetBranchDeepLink = useSetRecoilState(hasBranchDeepLink);
   const setUserEmail = useSetRecoilState(LoggedInUserEmail);
   const setUserId = useSetRecoilState(LoggedInUserId);
+  const selectedLanguageString = useSetRecoilState(SelectedLanguageString);
   const setBranchParams = useSetRecoilState(BranchParamsList);
   const setLanguageData = useSetRecoilState(LanguageData);
   const setUserSavedLocationWithBound = useSetRecoilState(
@@ -117,6 +119,7 @@ export const MainNavigation = ({ navigation }) => {
       setSignUpUser(signUp);
       if (selectedLanguage) {
         setLoadingsLangugaeData(true);
+        selectedLanguageString(selectedLanguage);
         userLanguage({
           variables: { langCode: selectedLanguage },
         });

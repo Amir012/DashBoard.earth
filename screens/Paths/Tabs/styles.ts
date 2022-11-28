@@ -28,12 +28,12 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   myPathScroll: {
-    flexGrow: 1,
+    flex: 1,
     backgroundColor: Colors.waterGreen,
   },
   myPathContainer: {
     marginHorizontal: 26,
-    marginTop: 24,
+    marginBottom:24,
     borderRadius: 10,
     backgroundColor: Colors.warmNeutralGround,
   },
@@ -148,7 +148,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   morePathScroll: {
-    flexGrow: 1,
+    flex: 1,
     backgroundColor: Colors.waterGreen,
   },
   morePathRowView: {
@@ -156,7 +156,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'flex-start',
     alignItems: 'center',
     marginHorizontal: 26,
-    marginTop: 32,
+    marginVertical: 24
   },
   morePathHeadingText: {
     ...Typography.ButtonCopy,
@@ -168,7 +168,7 @@ export const styles = StyleSheet.create({
     borderRadius: 13,
     backgroundColor: Colors.boldBlue,
     marginHorizontal: 26,
-    marginTop: 24,
+    marginBottom: 24,
   },
   morePathSubContainer: {
     backgroundColor: Colors.warmNeutralGround,
