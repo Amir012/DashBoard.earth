@@ -67,7 +67,7 @@ export default () => (
       ios: {
         supportsTablet: false,
         bundleIdentifier: "com.dbe.dashboardearth",
-        buildNumber: "3",
+        buildNumber: "4",
         infoPlist: {
           UIBackgroundModes: ["remote-notification"],
           NSCameraUsageDescription: "Allow access to your camera so that you can upload a profile picture or submit photos to demonstrate positive actions you have taken in the app.",
@@ -105,7 +105,7 @@ export default () => (
       android: {
         package: "com.dbe.dashboardearth.v2",
         googleServicesFile: "./google-services.json",
-        versionCode: 406,
+        versionCode: 407,
         useNextNotificationsApi: true,
         permissions: [
           "ACCESS_FINE_LOCATION",
