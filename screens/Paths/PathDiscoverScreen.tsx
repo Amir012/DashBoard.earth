@@ -28,7 +28,6 @@ import {
   ProgramJoin,
   JoinNewPath,
   UserSavedLocationWithBound,
-  LoggedInUserEmail,
 } from 'services/state';
 import { ACCESS_TOKEN } from 'services/storage';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -65,7 +64,6 @@ const PathDiscoverScreen = ({ navigation, route }) => {
   const userSavedLocationWithBound = useRecoilValue(UserSavedLocationWithBound);
   const mainScreen = LanguageTranslation('PROGRAMS', language[0]);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
-  const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
   const hasBranchDeepLinkValue = useRecoilValue(hasBranchDeepLink);
   const ParamsList = useRecoilValue(BranchParamsList);
   const SetBranchDeepLink = useSetRecoilState(hasBranchDeepLink);
