@@ -394,7 +394,6 @@ const PathDiscoverScreen = ({ navigation, route }) => {
   );
 
   useEffect(() => {
-    // alert(JSON.stringify(ParamsList)+ "  " + JSON.stringify(hasBranchDeepLinkValue));
     if (hasBranchDeepLinkValue === false) {
       analytics.identify(loggedInUserId);
       (async () => {
