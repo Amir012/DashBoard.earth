@@ -80,10 +80,10 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
     if (locationData && !locationLoading && userData) {
       setUserSavedLocationWithBound(locationData);
       Segment?.cio?.identify(userData?.getCurrentUser?.id, {
-          first_name: userData?.getCurrentUser?.userSetting?.firstName,
-          last_name: userData?.getCurrentUser?.userSetting?.lastName,
-          email: email,
-        });
+        first_name: userData?.getCurrentUser?.userSetting?.firstName,
+        last_name: userData?.getCurrentUser?.userSetting?.lastName,
+        email: email,
+      });
       setLoading(false);
       navigation.replace('Root');
     }
@@ -114,7 +114,6 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
         });
         setUserId(userId);
         setUserEmail(email);
-        console.log(loginResponse);
         analytics.track('login', { 'logged in': true });
         Segment?.cio?.track(userId, {
           name: 'login',
