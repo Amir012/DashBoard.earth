@@ -118,13 +118,13 @@ const RegisterYourTree: React.FC<Props> = ({ navigation, route }) => {
       id: string;
       description: string;
     }) =>
-    () => {
-      setVisible(false);
-      setselectedSpecies(name);
-      setselectedSpeciesId(id);
-      setselectSpecieImage(photo);
-      setSelectSpecieDescription(description);
-    };
+      () => {
+        setVisible(false);
+        setselectedSpecies(name);
+        setselectedSpeciesId(id);
+        setselectSpecieImage(photo);
+        setSelectSpecieDescription(description);
+      };
 
   useEffect(() => {
     if (actionValueId) {
@@ -151,7 +151,6 @@ const RegisterYourTree: React.FC<Props> = ({ navigation, route }) => {
           });
         });
         if (objectIdValue) {
-          // console.log(InCompleteuserActionsData)
           callTreeMutation(objectIdValue);
         }
       });
@@ -217,7 +216,7 @@ const RegisterYourTree: React.FC<Props> = ({ navigation, route }) => {
         completeUserAction({
           variables: { userActionItemId: id },
           refetchQueries: [GET_PROGRAM_TRACK_ACTIONS],
-        }).then((respons) => {});
+        }).then((respons) => { });
         (async () => {
           await AsyncStorage.setItem('TREE_ID', res?.data?.createObject?.object?.id);
         })();

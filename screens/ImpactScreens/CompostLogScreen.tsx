@@ -84,8 +84,6 @@ const CompostLogScreen: React.FC<Props> = ({ navigation, route }) => {
       setObjectsData(ObjectData);
     }
   }, [TreesData]);
-
-  // console.log(ObjectsData)
   const handleNavigation = () => {
     navigation.navigate('CompostMoreInfo', { stepData });
   };
@@ -105,7 +103,7 @@ const CompostLogScreen: React.FC<Props> = ({ navigation, route }) => {
             objectId:
               ObjectsData?.length === 1 ? ObjectsData[0]?.id : object?.id,
           },
-          refetchQueries: [GET_PROGRAM_TRACK_ACTIONS,COMPLETED_USER_ACTION],
+          refetchQueries: [GET_PROGRAM_TRACK_ACTIONS, COMPLETED_USER_ACTION],
         });
         await UpdateUserAction({
           variables: {
@@ -135,7 +133,7 @@ const CompostLogScreen: React.FC<Props> = ({ navigation, route }) => {
             userActionItemId: SelectedUserActionItem?.id,
             compostAmount,
           },
-          refetchQueries: [GET_PROGRAM_TRACK_ACTIONS,COMPLETED_USER_ACTION],
+          refetchQueries: [GET_PROGRAM_TRACK_ACTIONS, COMPLETED_USER_ACTION],
         });
         await complete({
           variables: { userId: loggedInUserId, userActionId: userActionId[0]?.id || userActionId },
@@ -174,7 +172,6 @@ const CompostLogScreen: React.FC<Props> = ({ navigation, route }) => {
       setCompostAmount(text);
     }
   }
-  // console.log(ObjectsData)
 
   return (
     <Screen style={{ paddingTop: 35, }}>
