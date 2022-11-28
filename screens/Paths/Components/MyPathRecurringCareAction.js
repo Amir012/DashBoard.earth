@@ -43,7 +43,6 @@ export const myPathMatureTreeRecuringCA = (objectTypeData, TreesData) => {
                                         objectData?.type?.tracks?.nodes?.map((trackData) => {
                                             if (trackData?.ownerId === TreesData?.ownerId) {
                                                 trackData?.trackActions?.nodes?.map((trackActionData) => {
-                                                    // console.log(trackActionData?.action?.localeStrings?.title)
                                                     const treeMutationExist = actionsArray?.find((actionId) => actionId?.id === trackActionData?.action?.id)
                                                     const treeMutationExistindex = actionsArray?.findIndex((actionId) => actionId?.id === trackActionData?.action?.id)
                                                     const idAlreadyExist = treeMutationExist?.uniqueIds?.find((objectIdIs) => objectIdIs?.id === objectData?.id);
@@ -51,7 +50,6 @@ export const myPathMatureTreeRecuringCA = (objectTypeData, TreesData) => {
                                                         id: objectData?.id,
                                                         objectType: objectName?.name
                                                     }]
-                                                    // console.log(idAlreadyExist)
                                                     if (!idAlreadyExist) {
                                                         uniqueObjIds2 = treeMutationExist?.uniqueIds ? treeMutationExist?.uniqueIds : [];
                                                         uniqueObjIds = [...uniqueObjIds2, ...emptyObject]

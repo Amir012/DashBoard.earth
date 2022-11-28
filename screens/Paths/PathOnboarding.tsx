@@ -56,10 +56,6 @@ import TrackPatners from "components/TrackPatners";
 import Typography from "constants/Typography";
 
 const PathOnboarding = ({ navigation, route }) => {
-  const handleFooter = () => {
-    console.log("handle Footer");
-  };
-
   const language = useRecoilValue(LanguageData);
   const localeLeader = useRecoilState(LocaleLedaerData);
   const SetBranchDeepLink = useSetRecoilState(hasBranchDeepLink);

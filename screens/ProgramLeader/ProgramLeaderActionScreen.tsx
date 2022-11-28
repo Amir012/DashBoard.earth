@@ -70,10 +70,12 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
       action_title: actionData?.action?.localeStrings?.title || '',
       track_name: actionData?.track?.localeStrings?.name || '',
     });
-    Segment?.cio?.track(getUserID,{name:'action verification rejected', data:{
-      action_title: actionData?.action?.localeStrings?.title || '',
-      track_name: actionData?.track?.localeStrings?.name || '',
-    }});
+    Segment?.cio?.track(getUserID, {
+      name: 'action verification rejected', data: {
+        action_title: actionData?.action?.localeStrings?.title || '',
+        track_name: actionData?.track?.localeStrings?.name || '',
+      }
+    });
   };
 
   useEffect(() => {
@@ -116,17 +118,19 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
       $submitting_residentId: actionData?.user?.id || '',
       $userName: actionData?.user?.displayName,
     });
-    Segment?.cio?.track(getUserID,{name:'action verification', data:{
-      $track_name: actionData?.track?.localeStrings?.name || '',
-      $group_name: groupName,
-      $action_Title: actionData?.action?.localeStrings?.title,
-      $user_actionId: actionData?.id,
-      $user_action_verificationId: response?.data?.createUserActionVerification?.userActionVerification?.id,
-      $verification_status: rejectedKey ? false : true,
-      $verifier_userName: UserInfo?.user?.displayName || '',
-      $submitting_residentId: actionData?.user?.id || '',
-      $userName: actionData?.user?.displayName,
-    }});
+    Segment?.cio?.track(getUserID, {
+      name: 'action verification', data: {
+        $track_name: actionData?.track?.localeStrings?.name || '',
+        $group_name: groupName,
+        $action_Title: actionData?.action?.localeStrings?.title,
+        $user_actionId: actionData?.id,
+        $user_action_verificationId: response?.data?.createUserActionVerification?.userActionVerification?.id,
+        $verification_status: rejectedKey ? false : true,
+        $verifier_userName: UserInfo?.user?.displayName || '',
+        $submitting_residentId: actionData?.user?.id || '',
+        $userName: actionData?.user?.displayName,
+      }
+    });
   }
 
   const handlePressComplete = async () => {
@@ -147,9 +151,6 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
         navigation.pop();
         setLoading(false);
       })
-      .catch((error) => {
-        console.log('Approve Error : ', error);
-      });
     if (rejectedKey) {
       handleAnalyticsCall();
     }

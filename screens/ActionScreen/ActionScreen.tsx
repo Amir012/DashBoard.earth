@@ -531,7 +531,6 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     if (!Saved && !latest) {
       SethasBranchDeepLink(true);
     }
-    console.log(deepLinkData);
     if (deepLinkData) {
       navigation.replace('ProgramsDetail', {
         ownerId: deepLinkData?.ownerId,
@@ -544,11 +543,11 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const handlePressSave = async () => {
-    HandlePressSave(userActionSaveId, deleteSave, save, data,loggedInUserId);
+    HandlePressSave(userActionSaveId, deleteSave, save, data, loggedInUserId);
   };
 
   const handlePressShare = useCallback(async () => {
-    HandlePressShare(data, id, trackId,loggedInUserId);
+    HandlePressShare(data, id, trackId, loggedInUserId);
   }, [data]);
 
   const completeMutation = async (step) => {
