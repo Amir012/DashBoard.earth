@@ -20,7 +20,7 @@ export default () => (
       // owner:"usmanzulfi1997",
       // owner: 'saim30',
       owner: "dashboard",
-      version: "4.0.6",
+      version: "4.0.7",
       sdkVersion: "45.0.0",
       orientation: "portrait",
       icon: "./assets/images/icons.png",
