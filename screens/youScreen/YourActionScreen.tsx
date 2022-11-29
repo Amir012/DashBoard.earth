@@ -1,6 +1,5 @@
 import React, { useMemo } from 'react';
 import { View, Text, FlatList } from 'react-native';
-import { ScrollView } from 'react-native-gesture-handler';
 import { styles } from './styles';
 import CustomBackButton from './components/CustomBackButton';
 import { useRecoilState, useRecoilValue } from 'recoil';
@@ -12,6 +11,10 @@ import Colors from 'constants/Colors';
 import { useQuery } from '@apollo/client';
 import { COMPLETED_USER_ACTION } from 'modules/Auth';
 import { ActivityIndicator } from 'react-native-paper';
+
+interface Props {
+  navigation: any
+}
 
 const YourActionScreen: React.FC<Props> = ({ navigation }) => {
   const language = useRecoilState(LanguageData);
@@ -46,11 +49,7 @@ const YourActionScreen: React.FC<Props> = ({ navigation }) => {
   return (
     <View style={styles.yourActionMain}>
       <View style={{ backgroundColor: Colors.secondrySkyGround, height: 44 }}></View>
-      <ScrollView
-        style={styles.yourActionScrollOne}
-        bounces={false}
-        showsVerticalScrollIndicator={false}
-      >
+      <View style={styles.yourActionScrollOne}>
         <CustomBackButton
           onPress={() => navigation.goBack()}
           onPressSetting={handleSettingNavigation}
@@ -64,8 +63,9 @@ const YourActionScreen: React.FC<Props> = ({ navigation }) => {
           <FlatList
             contentContainerStyle={{ marginBottom: 40, marginTop: 28 }}
             data={items}
-            keyExtractor={(item: { id: string }) => item.id}
+            keyExtractor={(item) => item.id}
             showsVerticalScrollIndicator={false}
+            bounces={false}
             ItemSeparatorComponent={() => (
               <View
                 style={{
@@ -84,7 +84,7 @@ const YourActionScreen: React.FC<Props> = ({ navigation }) => {
             renderItem={({ item }: any) => <YourActionCard data={item} onPress={handleItemPress} />}
           />
         )}
-      </ScrollView>
+      </View>
       <Button
         onPress={() => navigation.goBack()}
         style={styles.yourActionBtn}

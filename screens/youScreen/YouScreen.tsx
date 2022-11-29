@@ -30,7 +30,11 @@ import { useFocusEffect } from '@react-navigation/native';
 import { useSegment } from 'hooks/useSegment';
 import { analytics } from 'services/analytics';
 
-const YouScreen: React.FC<Props> = ({ navigation, route }) => {
+interface Props {
+  navigation: any
+}
+
+const YouScreen: React.FC<Props> = ({ navigation }) => {
   const setUserInfo = useSetRecoilState(UserInfo);
   const language = useRecoilState(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
@@ -58,10 +62,10 @@ const YouScreen: React.FC<Props> = ({ navigation, route }) => {
     fetchPolicy: 'network-only',
   });
 
-  const getImpactSeparatelist = (Tag1_1, tagStr) => {
+  const getImpactSeparatelist = (Tag1_1: any, tagStr: any) => {
     let impactValue1_1: any = [];
     let lastDashIndex = 1;
-    Tag1_1?.map((value) => {
+    Tag1_1?.map((value: any) => {
       lastDashIndex = 1;
       for (let i = 11; i < value?.length; i++) {
         if (value[i] === '-' && lastDashIndex === 1) {
@@ -69,8 +73,8 @@ const YouScreen: React.FC<Props> = ({ navigation, route }) => {
         }
       }
       const tagValue = value.substring(11, lastDashIndex);
-      UserImpacts?.userTracks?.nodes?.map((item) => {
-        item?.track?.trackActions?.nodes?.map((trackActions) => {
+      UserImpacts?.userTracks?.nodes?.map((item: any) => {
+        item?.track?.trackActions?.nodes?.map((trackActions: any) => {
           if (trackActions?.action?.actionImpacts?.nodes?.length > 0) {
             trackActions?.action?.actionImpacts?.nodes?.map(({ impact }) =>
               impact?.dataTags?.map((tag) => {
@@ -96,12 +100,12 @@ const YouScreen: React.FC<Props> = ({ navigation, route }) => {
       let displayData: any = [];
       let actionAdded = false;
       let lastDashIndex = 1;
-      UserImpacts?.userTracks?.nodes?.map((item) => {
-        item?.track?.trackActions?.nodes?.map((trackActions) => {
+      UserImpacts?.userTracks?.nodes?.map((item: any) => {
+        item?.track?.trackActions?.nodes?.map((trackActions: any) => {
           if (trackActions?.action?.actionImpacts?.nodes?.length > 0) {
             actionAdded = false;
             trackActions?.action?.actionImpacts?.nodes?.map(({ impact }) =>
-              impact?.dataTags?.map((tag) => {
+              impact?.dataTags?.map((tag: any) => {
                 lastDashIndex = 1;
                 for (let i = 11; i < tag?.length; i++) {
                   if (tag[i] === '-' && lastDashIndex === 1) {
@@ -122,10 +126,10 @@ const YouScreen: React.FC<Props> = ({ navigation, route }) => {
         });
       });
       const TagValue1_1 = {};
-      displayData?.forEach((x) => {
+      displayData?.forEach((x: any) => {
         actionAdded = false;
         x?.actionImpacts?.nodes?.map(({ impact }) => {
-          impact?.dataTags?.map((tag) => {
+          impact?.dataTags?.map((tag: any) => {
             lastDashIndex = 1;
             for (let i = 11; i < tag?.length; i++) {
               if (tag[i] === '-' && lastDashIndex === 1) {
@@ -150,9 +154,9 @@ const YouScreen: React.FC<Props> = ({ navigation, route }) => {
       Tag1_1?.map((value) => {
         unitValue = 0;
         finalValue = 0;
-        displayData?.map((item) => {
+        displayData?.map((item: any) => {
           item?.actionImpacts?.nodes?.map(({ impact }) => {
-            impact?.dataTags?.map((tag) => {
+            impact?.dataTags?.map((tag: any) => {
               if (value === tag) {
                 unitValue =
                   item?.userActions?.totalCount *
@@ -161,14 +165,14 @@ const YouScreen: React.FC<Props> = ({ navigation, route }) => {
               }
             });
           });
-          let existData = finalImpactArray?.find((dataValue) =>
-            dataValue?.actionImpacts?.nodes?.find((existTag) =>
-              existTag?.impact?.dataTags?.find((tagValue) => value === tagValue)
+          let existData = finalImpactArray?.find((dataValue: any) =>
+            dataValue?.actionImpacts?.nodes?.find((existTag: any) =>
+              existTag?.impact?.dataTags?.find((tagValue: any) => value === tagValue)
             )
           );
-          let existIndex = finalImpactArray?.findIndex((dataValue) =>
-            dataValue?.actionImpacts?.nodes?.find((existTag) =>
-              existTag?.impact?.dataTags?.find((tagValue) => value === tagValue)
+          let existIndex = finalImpactArray?.findIndex((dataValue: any) =>
+            dataValue?.actionImpacts?.nodes?.find((existTag: any) =>
+              existTag?.impact?.dataTags?.find((tagValue: any) => value === tagValue)
             )
           );
           if (!existData && finalValue > 0) {
@@ -233,22 +237,24 @@ const YouScreen: React.FC<Props> = ({ navigation, route }) => {
       analytics.track('You page viewed', {
         NumImpactCards: filteredImpactdata?.length,
       });
-      Segment?.cio?.track(loggedInUserId,{name:'You page viewed', data:{
-        NumImpactCards: filteredImpactdata?.length,
-      }});
+      Segment?.cio?.track(loggedInUserId, {
+        name: 'You page viewed', data: {
+          NumImpactCards: filteredImpactdata?.length,
+        }
+      });
     }
   }, [filteredImpactdata]);
 
   const handlePressSavedAction = () => {
     navigation.navigate('YouSavedScreen');
     analytics.track('Viewed saved actions');
-    Segment?.cio?.track(loggedInUserId,{name:'Viewed saved actions'});
+    Segment?.cio?.track(loggedInUserId, { name: 'Viewed saved actions' });
   };
 
   const handlePressCompleteAction = () => {
     navigation.navigate('YourActionScreen');
     analytics.track('Viewed completed');
-    Segment?.cio?.track(loggedInUserId,{name:'Viewed completed'});
+    Segment?.cio?.track(loggedInUserId, { name: 'Viewed completed' });
   };
 
   return (
@@ -269,9 +275,8 @@ const YouScreen: React.FC<Props> = ({ navigation, route }) => {
         </TouchableOpacity>
         <Text style={styles.youScreenUserName}>
           {data?.getCurrentUser?.displayName
-            ? `${LanguageTranslation('HEY', language[0])} ${
-                data?.getCurrentUser?.displayName
-              }`
+            ? `${LanguageTranslation('HEY', language[0])} ${data?.getCurrentUser?.displayName
+            }`
             : null}
         </Text>
 
@@ -313,7 +318,7 @@ const YouScreen: React.FC<Props> = ({ navigation, route }) => {
           ) : (
             <>
               {TotalCountData?.userTracks?.totalCount === 0 &&
-              TotalCountData?.user?.userSavedActions?.totalCount === 0 ? (
+                TotalCountData?.user?.userSavedActions?.totalCount === 0 ? (
                 <NoProgramCard
                 // onPress={() => navigation.navigate('ProgramDiscoveryList')}
                 />

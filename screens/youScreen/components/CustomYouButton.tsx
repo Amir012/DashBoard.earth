@@ -3,6 +3,14 @@ import { Text, TouchableOpacity, View, Image } from 'react-native';
 import { styles } from './styles';
 import GoArrow from 'assets/svg/GoArrow.svg';
 
+interface Props {
+  onPress: any;
+  containerStyle: any;
+  source: any;
+  title: string;
+  description: string;
+}
+
 const CustomYouButton: React.FC<Props> = ({
   onPress,
   containerStyle,
