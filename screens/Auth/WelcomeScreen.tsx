@@ -44,7 +44,7 @@ interface Props {
 const WelcomeScreen: React.FC<Props> = ({ navigation }) => {
   const language = useRecoilValue(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
-  const [locationTypeId, setLocationTypeId] = useState(null);
+  const [locationTypeId, setLocationTypeId] = useState<any>(null);
   const [apt, setApt] = useState("");
   const { Segment } = useSegment();
   const [zipCode, setZip] = useState("");
@@ -53,7 +53,7 @@ const WelcomeScreen: React.FC<Props> = ({ navigation }) => {
   const [UpdateUserSetting] = useMutation(UPDATE_USER_SETTINGS);
   const [createUserLocation] = useMutation(CREATE_USER_LOCATION);
   const ParamsList: any = useRecoilValue(BranchParamsList);
-  const [Coordinates, setCoordinates] = useState(null);
+  const [Coordinates, setCoordinates] = useState<any>(null);
   const [cityName, setCityName] = useState("");
   const hasBranchDeepLinkValue = useRecoilValue(hasBranchDeepLink);
   const setUserSavedLocationWithBound = useSetRecoilState(
