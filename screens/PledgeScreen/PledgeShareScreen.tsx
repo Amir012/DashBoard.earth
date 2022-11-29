@@ -26,7 +26,7 @@ const PledgeShareScreen: React.FC<Props> = ({ route, navigation }) => {
   const { stepData, url, data, imageURlIS, trackName } = route?.params;
   const language = useRecoilValue(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
-  const title = stepData?.localeStrings?.notificationText ? stepData?.localeStrings?.notificationText : LanguageTranslation("PLEDGE_SOCIAL_SHARE_TEXT", language);
+  const title:any = stepData?.localeStrings?.notificationText ? stepData?.localeStrings?.notificationText : LanguageTranslation("PLEDGE_SOCIAL_SHARE_TEXT", language);
 
   const handlePledgeComplete = () => {
     navigation.pop();
@@ -47,16 +47,11 @@ const PledgeShareScreen: React.FC<Props> = ({ route, navigation }) => {
 
   const handlePledgeScreen = async () => {
     handleAnalytics()
-    await Share.share(
-      {
-        title: `${title}`,
-        message: `${title}\n${url}`,
-      },
-      {
-        dialogTitle: "Share TagWag App",
-        excludedActivityTypes: [],
-      }
-    );
+    return Share.share({
+      title: `${title}`,
+      message: `${title}`,
+      url,
+    });
   };
   return (
     <View style={styles.pledgeSuccessMain}>
