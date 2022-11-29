@@ -221,13 +221,15 @@ const WelcomeScreen: React.FC<Props> = ({ navigation }) => {
               trackName: singleTrackdata?.track?.name,
             }
           });
-          navigation.navigate("OnboardingLetsGo", { key: "fromOnboaring" });
+          navigation.navigate("PathOnboarding", { key: "fromOnboaring" });
         } else {
-          navigation.navigate("OnboardingLetsGo");
+          navigation.navigate("PathOnboarding");
         }
       } else {
-        setZipError(LanguageTranslation("ENTER_ADDRESS_INVALID", language))
-        setUploadingImage(false)
+        navigation.navigate("OnboardingCityScreen", {
+          description: cityName,
+          previousScreen: "WelcomeScreen",
+        });
       }
       setUploadingImage(false);
     })();
