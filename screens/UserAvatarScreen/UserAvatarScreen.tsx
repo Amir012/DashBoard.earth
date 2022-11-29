@@ -24,7 +24,12 @@ import { useRecoilState } from 'recoil';
 import { LanguageData } from 'services/state';
 import { styles } from './styles';
 
-const PhotoUploadScreen = ({ route, navigation }) => {
+interface Props {
+  route: any;
+  navigation: any
+}
+
+const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
   const language = useRecoilState(LanguageData);
   const { loggedInUserId } = route.params;
   const data = route?.params?.data?.getCurrentUser;
@@ -38,14 +43,14 @@ const PhotoUploadScreen = ({ route, navigation }) => {
     },
   });
 
-  const saveImage = async (img) => {
-    const generateRNFile = (uri, name) => {
+  const saveImage = async (img: any) => {
+    const generateRNFile = (uri: any, name: string) => {
       return uri
         ? new ReactNativeFile({
-            uri,
-            type: mime.lookup(uri) || 'image',
-            name,
-          })
+          uri,
+          type: mime.lookup(uri) || 'image',
+          name,
+        })
         : null;
     };
 
@@ -99,7 +104,7 @@ const PhotoUploadScreen = ({ route, navigation }) => {
         if (buttonIndex === 1) {
           const { status } = await Camera.requestPermissionsAsync();
           if (status !== 'granted') {
-            const result = await ImagePicker.launchCameraAsync({
+            const result: any = await ImagePicker.launchCameraAsync({
               mediaTypes: ImagePicker.MediaTypeOptions.All,
               allowsEditing: true,
               aspect: [4, 3],
@@ -108,7 +113,7 @@ const PhotoUploadScreen = ({ route, navigation }) => {
             setImage(result.uri);
             await saveImage(result.uri);
           } else {
-            const result = await ImagePicker.launchCameraAsync({
+            const result: any = await ImagePicker.launchCameraAsync({
               mediaTypes: ImagePicker.MediaTypeOptions.All,
               allowsEditing: true,
               aspect: [4, 3],

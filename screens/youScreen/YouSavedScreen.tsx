@@ -1,6 +1,5 @@
 import React, { useMemo } from 'react';
 import { View, Text, FlatList } from 'react-native';
-import { ScrollView } from 'react-native-gesture-handler';
 import { styles } from './styles';
 import CustomBackButton from './components/CustomBackButton';
 import { useRecoilState, useRecoilValue } from 'recoil';
@@ -14,6 +13,10 @@ import { SAVED_USER_ACTION } from 'modules/Auth';
 import { ActivityIndicator } from 'react-native-paper';
 import { useSegment } from 'hooks/useSegment';
 import { analytics } from 'services/analytics';
+
+interface Props {
+  navigation: any
+}
 
 const YouSavedScreen: React.FC<Props> = ({ navigation }) => {
   const language = useRecoilState(LanguageData);
@@ -36,13 +39,15 @@ const YouSavedScreen: React.FC<Props> = ({ navigation }) => {
     navigation.navigate('UserSettingScreen');
   };
 
-  const handleItemPress = (item) => {
+  const handleItemPress = (item: any) => {
     analytics.track('Tapped a saved action', {
       TrackName: item?.action?.trackActions?.nodes[0]?.track?.name,
     });
-    Segment?.cio?.track(loggedInUserId,{name:'Tapped a saved action', data:{
-      TrackName: item?.action?.trackActions?.nodes[0]?.track?.name,
-    }});
+    Segment?.cio?.track(loggedInUserId, {
+      name: 'Tapped a saved action', data: {
+        TrackName: item?.action?.trackActions?.nodes[0]?.track?.name,
+      }
+    });
     navigation.navigate('TreeActionScreen', {
       Saved: true,
       learnMore: true,
@@ -53,11 +58,7 @@ const YouSavedScreen: React.FC<Props> = ({ navigation }) => {
   return (
     <View style={styles.yourActionMain}>
       <View style={{ backgroundColor: Colors.waterGreen, height: 44 }}></View>
-      <ScrollView
-        style={styles.yourActionScroll}
-        bounces={false}
-        showsVerticalScrollIndicator={false}
-      >
+      <View style={styles.yourActionScroll}>
         <CustomBackButton
           onPress={() => navigation.goBack()}
           onPressSetting={handleSettingNavigation}
@@ -75,8 +76,9 @@ const YouSavedScreen: React.FC<Props> = ({ navigation }) => {
           <FlatList
             contentContainerStyle={{ marginBottom: 40, marginTop: 28 }}
             data={items}
-            keyExtractor={(item: { id: string }) => item.id}
+            keyExtractor={(item) => item?.action?.id}
             showsVerticalScrollIndicator={false}
+            bounces={false}
             ListEmptyComponent={() => (
               <Text style={styles.youScreenDes}>
                 {'When you save program actions in the app, they appear here.'}
@@ -100,7 +102,7 @@ const YouSavedScreen: React.FC<Props> = ({ navigation }) => {
             )}
           />
         )}
-      </ScrollView>
+      </View>
       <Button
         onPress={() => navigation.goBack()}
         style={styles.yourActionBtn}
