@@ -147,7 +147,7 @@ const FormDownload: React.FC = () => {
               {formDataList?.length > 0 ? (
                 formDataList?.map((item: any) => {
                   return (
-                    <View style={{ marginHorizontal: 26, marginTop: 20 }}>
+                    <View key={item?.formId} style={{ marginHorizontal: 26, marginTop: 20 }}>
                       <Text style={styles.formTitle}>
                         {item?.nodes[0]?.form?.name}
                       </Text>
