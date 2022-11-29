@@ -40,8 +40,9 @@ import CustomLocationInput from "./component/CustomLocationInput";
 
 interface Props {
   navigation: any;
+  route:any;
 }
-const WelcomeScreen: React.FC<Props> = ({ navigation }) => {
+const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const [locationTypeId, setLocationTypeId] = useState<any>(null);
@@ -104,7 +105,11 @@ const WelcomeScreen: React.FC<Props> = ({ navigation }) => {
 
   useEffect(() => {
     if (userData) {
-      setId(userData?.getCurrentUser?.userSetting?.id);
+      if(userData?.getCurrentUser?.userSetting?.id){
+        setId(userData?.getCurrentUser?.userSetting?.id);
+      }else{
+        setId(route?.params?.userSettingId);
+      }
     }
   }, [userData]);
 
@@ -221,13 +226,15 @@ const WelcomeScreen: React.FC<Props> = ({ navigation }) => {
               trackName: singleTrackdata?.track?.name,
             }
           });
-          navigation.navigate("OnboardingLetsGo", { key: "fromOnboaring" });
+          navigation.navigate("PathOnboarding", { key: "fromOnboaring" });
         } else {
-          navigation.navigate("OnboardingLetsGo");
+          navigation.navigate("PathOnboarding");
         }
       } else {
-        setZipError(LanguageTranslation("ENTER_ADDRESS_INVALID", language))
-        setUploadingImage(false)
+        navigation.navigate("OnboardingCityScreen", {
+          description: cityName,
+          previousScreen: "WelcomeScreen",
+        });
       }
       setUploadingImage(false);
     })();
