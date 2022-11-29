@@ -297,7 +297,9 @@ query programTracks($userId: UUID!, $location: GeoJSON) {
       ) {
         totalCount
         nodes {
+          id
           user {
+            id
             displayName
             profilePicture
           }
@@ -311,7 +313,9 @@ query programTracks($userId: UUID!, $location: GeoJSON) {
       ) {
         totalCount
         nodes {
+          id
           user {
+            id
             displayName
             profilePicture
           }

@@ -243,6 +243,7 @@ export const styles = StyleSheet.create({
     ...Typography.hyperLinkSmall,
     marginHorizontal: 26,
     marginTop: 8,
+    marginBottom: 16,
     color: Colors.black,
   },
 

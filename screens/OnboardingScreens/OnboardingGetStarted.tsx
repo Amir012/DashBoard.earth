@@ -29,6 +29,7 @@ import {
   GET_OBJECT_TYPES,
   USER_LOCATION_TYPE,
 } from "modules/Actions";
+import { async } from "@firebase/util";
 
 interface Props {
   navigation: any;
@@ -99,29 +100,33 @@ const OnboardingWelcome: React.FC<Props> = ({ navigation }) => {
   }, [objectTypeData, objectTypeLoading]);
 
   useEffect(() => {
-    (async () => {
-      let selectedLanguage = await AsyncStorage.getItem("Language");
-      const { locale } = await Localization.getLocalizationAsync();
-      const spanish = locale.substring(0, 2);
-      if (selectedLanguage) {
-        if (
-          selectedLanguage === "en" ||
-          selectedLanguage.toLocaleLowerCase() === "en-us"
-        ) {
-          await AsyncStorage.setItem("Language", "en-us");
-          callLanguageApi("en-us");
-        } else {
-          await AsyncStorage.setItem("Language", "es-mx");
-          callLanguageApi("es-mx");
-        }
-      } else {
-        if (spanish === "es") {
-          callLanguageApi("es-mx");
-        } else {
-          callLanguageApi("en-us");
+    let isMounted = true;
+    AsyncStorage.getItem("Language").then(async(data)=>{
+      if (isMounted){
+        if (data) {
+          if (
+            data === "en" ||
+            data.toLocaleLowerCase() === "en-us"
+          ) {
+            await AsyncStorage.setItem("Language", "en-us");
+            callLanguageApi("en-us");
+          } else {
+            await AsyncStorage.setItem("Language", "es-mx");
+            callLanguageApi("es-mx");
+          }
+        }else{
+          Localization.getLocalizationAsync()?.then((response)=>{
+            const spanish = response?.locale?.substring(0, 2);
+            if (spanish === "es") {
+              callLanguageApi("es-mx");
+            } else {
+              callLanguageApi("en-us");
+            }
+          });
         }
       }
-    })();
+    })
+    return () => { isMounted = false }; 
   }, []);
 
   useEffect(() => {

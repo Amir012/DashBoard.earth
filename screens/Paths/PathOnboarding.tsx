@@ -364,37 +364,52 @@ const PathOnboarding = ({ navigation, route }) => {
     }
   }, [programsList]);
 
+  const flatListHeader = () => {
+    return(
+      <View>
+        <Text style={styles.pathOnboardingHeading}>
+          {allPathTitle ? allPathTitle : "All Paths"}
+        </Text>
+        <View style={styles.pathOnboardingRowView}>
+          <Text style={styles.morePathHeadingText}>
+            {subTitle ? subTitle : "WHAT’S A PATH?"}
+          </Text>
+          <Union />
+        </View>
+        <Text style={styles.pathOnboardingSubHeading}>
+          {PathDescription
+            ? PathDescription
+            : "Pick one or more paths to guide your actions and track your impact."}
+        </Text>
+      </View>
+    )
+  }
+
+  const getPartnerUser = (item:any, String: string) =>{
+    let array:any = [];
+    if(String === "TrackPatners"){
+      item?.partnerTrue?.nodes?.map((a:any) => array.push({...a.user, id:a.id}));
+    }else{
+      item?.userTracks?.nodes?.map((a:any) => array.push({...a.user, id:a.id}));
+    }
+    return array;
+  }
+
   return (
     <View style={styles.morePathMain}>
-      <View style={{ paddingTop: 52 }} />
+      <View style={{ paddingTop: 35 }} />
       {loadingTrack ? (
         <ActivityIndicator color={Colors.boldGreenGround} />
       ) : (
-        <ScrollView
+        <View
           style={styles.morePathScroll}
-          bounces={false}
-          showsVerticalScrollIndicator={false}
         >
-          <Text style={styles.pathOnboardingHeading}>
-            {allPathTitle ? allPathTitle : "All Paths"}
-          </Text>
-          <View style={styles.pathOnboardingRowView}>
-            <Text style={styles.morePathHeadingText}>
-              {subTitle ? subTitle : "WHAT’S A PATH?"}
-            </Text>
-            <Union />
-          </View>
-          <Text style={styles.pathOnboardingSubHeading}>
-            {PathDescription
-              ? PathDescription
-              : "Pick one or more paths to guide your actions and track your impact."}
-          </Text>
           <FlatList
             data={programsList}
-            contentContainerStyle={{ marginVertical: 16 }}
             bounces={false}
             keyExtractor={(item: { id: string }) => item.id}
             // ListFooterComponent={<PathFooter onPress={handleFooter} />}
+            ListHeaderComponent={flatListHeader}
             showsVerticalScrollIndicator={false}
             renderItem={({ item }: any) => (
               <TouchableOpacity
@@ -418,11 +433,7 @@ const PathOnboarding = ({ navigation, route }) => {
                           { color: Colors.boldBlue, textTransform: "capitalize" },
                           Typography.memberText,
                         ]}
-                        completors={
-                          item?.partnerTrue?.nodes?.map(
-                            (a) => a.user
-                          ) || []
-                        }
+                        completors={getPartnerUser(item, "TrackPatners")}
                         members
                         totalCount={
                           item?.userTracks?.totalCount ??
@@ -435,11 +446,7 @@ const PathOnboarding = ({ navigation, route }) => {
                         { color: Colors.boldBlue, textTransform: "capitalize" },
                         Typography.memberText,
                       ]}
-                      completors={
-                        item?.userTracks?.nodes?.map(
-                          (a) => a.user
-                        ) || []
-                      }
+                      completors={getPartnerUser(item, "WhoCompleted")}
                       members
                       totalCount={
                         item?.userTracks?.totalCount ??
@@ -467,7 +474,7 @@ const PathOnboarding = ({ navigation, route }) => {
               </TouchableOpacity>
             )}
           />
-        </ScrollView>
+        </View>
       )}
       <Modal isVisible={selectionModal}>
         <View style={styles.modalContainer}>
