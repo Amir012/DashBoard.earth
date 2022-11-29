@@ -40,8 +40,9 @@ import CustomLocationInput from "./component/CustomLocationInput";
 
 interface Props {
   navigation: any;
+  route:any;
 }
-const WelcomeScreen: React.FC<Props> = ({ navigation }) => {
+const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const [locationTypeId, setLocationTypeId] = useState(null);
@@ -104,7 +105,11 @@ const WelcomeScreen: React.FC<Props> = ({ navigation }) => {
 
   useEffect(() => {
     if (userData) {
-      setId(userData?.getCurrentUser?.userSetting?.id);
+      if(userData?.getCurrentUser?.userSetting?.id){
+        setId(userData?.getCurrentUser?.userSetting?.id);
+      }else{
+        setId(route?.params?.userSettingId);
+      }
     }
   }, [userData]);
 
