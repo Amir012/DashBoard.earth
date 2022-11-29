@@ -528,7 +528,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
                     ]}
                     completors={
                       TrackMemberData?.track?.userTracks?.nodes?.map(
-                        (a) => a.user
+                        (a: any) => a.user
                       ) || []
                     }
                     members
