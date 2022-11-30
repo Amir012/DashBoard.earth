@@ -19,13 +19,11 @@ import { useLazyQuery, useQuery } from "@apollo/client";
 import {
   LanguageData,
   TrackTypeData,
-  LocationTypeData,
   BranchParamsList,
 } from "services/state";
 import {
   GET_LANGUAGE_VARIABLES,
   GET_TRACK_TYPES,
-  USER_LOCATION_TYPE,
 } from "modules/Actions";
 
 interface Props {
@@ -35,7 +33,6 @@ interface Props {
 const OnboardingWelcome: React.FC<Props> = ({ navigation }) => {
   const [languageSelection, setLanguageSelection] = useState(false);
   const setTrackTypeData = useSetRecoilState(TrackTypeData);
-  const setLocationTypeData = useSetRecoilState(LocationTypeData);
   const setLanguageData = useSetRecoilState(LanguageData);
   const language = useRecoilValue(LanguageData);
   const { Segment } = useSegment();
@@ -56,24 +53,11 @@ const OnboardingWelcome: React.FC<Props> = ({ navigation }) => {
     }
   );
 
-  const { data: locationTypeData, loading: locationTypeLoading } = useQuery(
-    USER_LOCATION_TYPE,
-    {
-      fetchPolicy: "network-only",
-    }
-  );
-
   const callLanguageApi = (languageCode: string) => {
     userLanguage({
       variables: { langCode: languageCode },
     });
   };
-
-  useEffect(() => {
-    if (locationTypeData && !locationTypeLoading) {
-      setLocationTypeData(locationTypeLoading?.userLocationTypes);
-    }
-  }, [locationTypeData, locationTypeLoading]);
 
   useEffect(() => {
     if (trackhTypeData && !trackhTypeLoading) {
@@ -83,8 +67,8 @@ const OnboardingWelcome: React.FC<Props> = ({ navigation }) => {
 
   useEffect(() => {
     let isMounted = true;
-    AsyncStorage.getItem("Language").then(async(data)=>{
-      if (isMounted){
+    AsyncStorage.getItem("Language").then(async (data) => {
+      if (isMounted) {
         if (data) {
           if (
             data === "en" ||
@@ -96,8 +80,8 @@ const OnboardingWelcome: React.FC<Props> = ({ navigation }) => {
             await AsyncStorage.setItem("Language", "es-mx");
             callLanguageApi("es-mx");
           }
-        }else{
-          Localization.getLocalizationAsync()?.then((response)=>{
+        } else {
+          Localization.getLocalizationAsync()?.then((response) => {
             const spanish = response?.locale?.substring(0, 2);
             if (spanish === "es") {
               callLanguageApi("es-mx");
@@ -108,7 +92,7 @@ const OnboardingWelcome: React.FC<Props> = ({ navigation }) => {
         }
       }
     })
-    return () => { isMounted = false }; 
+    return () => { isMounted = false };
   }, []);
 
   useEffect(() => {
