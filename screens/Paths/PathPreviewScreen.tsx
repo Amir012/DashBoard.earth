@@ -164,7 +164,6 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
                 push_token: token || '',
                 email:loggedInUserEmail,
             });
-            Segment?.cio?.addDevice(loggedInUserId, token, platform, { primary: true });
         }
     };
 
