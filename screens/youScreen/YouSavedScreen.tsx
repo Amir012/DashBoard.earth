@@ -24,9 +24,9 @@ const YouSavedScreen: React.FC<Props> = ({ navigation }) => {
   const { Segment } = useSegment();
   const { data, loading } = useQuery(SAVED_USER_ACTION, {
     variables: {
+      userId: loggedInUserId,
       first: 100,
       offset: 0,
-      userId: loggedInUserId,
     },
   });
 

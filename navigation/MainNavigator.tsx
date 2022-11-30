@@ -19,7 +19,6 @@ import Branch from "../utils/Branch";
 import { VERSION_CHECK } from "modules/Auth";
 import { analytics } from "services/analytics";
 import {
-  GET_ACTIONS,
   GET_ORGANISATION_ACTIONS,
   GET_ORGANIZATION,
   CREATE_MEMBERSHIP_MUTATION,
@@ -171,7 +170,6 @@ export const MainNavigation = ({ navigation }) => {
           },
           refetchQueries: [
             GET_ORGANIZATION,
-            GET_ACTIONS,
             GET_PROGRAM_TRACK_ACTIONS,
             GET_ORGANISATION_ACTIONS,
           ],

@@ -46,8 +46,10 @@ export const GET_PROGRAM_TRACK_MEMBERS = gql`
 export const GET_USER_MEMBERSHIP = gql`
   query getUserMemberships($id: UUID!) {
     user(id: $id) {
+      id
       membershipsByActorId {
         nodes {
+          id
           entity {
             displayName
           }

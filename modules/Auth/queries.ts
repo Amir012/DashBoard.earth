@@ -155,6 +155,7 @@ export const COMPLETED_USER_ACTION = gql`
           updatedAt
           objectId
           action {
+            id
             localeStrings {
               activityFeedText
               title
@@ -164,10 +165,12 @@ export const COMPLETED_USER_ACTION = gql`
             activityFeedText
             title
             callToAction
-            id
           }
           userActionReactions {
             totalCount
+            nodes{
+              id
+            }
           }
         }
       }
@@ -176,47 +179,52 @@ export const COMPLETED_USER_ACTION = gql`
 `;
 
 export const SAVED_USER_ACTION = gql`
-  query SavedActionsForMyDashboard(
-    $userId: UUID!
-    $first: Int!
-    $offset: Int!
-  ) {
-    user(id: $userId) {
-      userSavedActions(
-        first: $first
-        offset: $offset
-        orderBy: UPDATED_AT_DESC
-      ) {
-        totalCount
-        nodes {
-          updatedAt
-          action {
-            trackActions {
-              nodes {
-                track {
-                  name
-                }
+query SavedActionsForMyDashboard(
+  $userId: UUID!
+  $first: Int!
+  $offset: Int!
+) {
+  user(id: $userId) {
+    __typename
+    id
+    userSavedActions(
+      first: $first
+      offset: $offset
+      orderBy: UPDATED_AT_DESC
+    ) {
+      totalCount
+      nodes {
+        id
+        updatedAt
+        action {
+          id
+          trackActions {
+            nodes {
+              id
+              track {
+                id
+                name
               }
             }
-            localeStrings {
-              title
-              callToAction
-              discoveryDescription
-            }
-            id
-            slug
-            photo
-            title
-            timeRequired {
-              minutes
-              hours
-            }
-            callToAction
           }
+          localeStrings {
+            title
+            callToAction
+            discoveryDescription
+          }
+          slug
+          photo
+          title
+          timeRequired {
+            minutes
+            hours
+          }
+          callToAction
         }
       }
     }
   }
+}
 `;
 
 export const GET_ZIP_CODES = gql`
