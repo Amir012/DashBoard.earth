@@ -4,10 +4,10 @@ import React from "react";
 import { View, Text, Image } from "react-native";
 import Button from "components/Button";
 import { LanguageTranslation } from "utils/LanguageData";
-import { styles } from "../Program/styles";
 import { useRecoilValue, useSetRecoilState } from "recoil";
 import { LanguageData, OwnerID, TrackId } from "services/state";
 import { useNavigation } from "@react-navigation/native";
+import { styles } from "./styles";
 
 interface Props {
   route: any
@@ -29,8 +29,8 @@ const ProgramCongrats: React.FC<Props> = ({ route }) => {
             {LanguageTranslation("SUCCESS", language)}
           </Text>
           <Text style={[styles.congratsDescription, Typography.HeadingSmall]}>
-            {LanguageTranslation("YOU_JOINED",language)} {route?.params?.data?.localeStrings?.name} 
-            {'.' } {LanguageTranslation("JOIN_PROGRAM_CONFIRMATION",language)}
+            {LanguageTranslation("YOU_JOINED", language)} {route?.params?.data?.localeStrings?.name}
+            {'.'} {LanguageTranslation("JOIN_PROGRAM_CONFIRMATION", language)}
           </Text>
         </View>
         <Image
