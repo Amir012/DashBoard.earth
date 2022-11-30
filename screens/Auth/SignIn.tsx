@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { SafeAreaView, ScrollView, KeyboardAvoidingView } from 'react-native';
+import { SafeAreaView, ScrollView, KeyboardAvoidingView, Platform } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useApolloClient, useLazyQuery, useMutation } from '@apollo/client';
 import Header from 'components/Header';
@@ -20,6 +20,7 @@ import LoadingButton from 'components/LoadinButton';
 import { styles } from './styles';
 import { GET_USER_LOCATION } from 'modules/Program';
 import CustomForgotButton from './component/CustomForgotButton';
+import * as Notifications from "expo-notifications";
 
 interface Props {
   navigation: any
@@ -114,6 +115,32 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
         });
         setUserId(userId);
         setUserEmail(email);
+        let permission: any;
+        let token: any;
+        let platform: any = Platform.OS;
+        try {
+          permission = await Notifications.requestPermissionsAsync();
+          token = (await Notifications.getDevicePushTokenAsync()).data;
+        } catch (error) {
+          //There is nothing to do for this case till now
+        }
+        if (permission?.status === "granted") {
+          analytics.people_set({ $notifcations_preferences: "yes" });
+          Segment?.cio?.identify(userId, {
+            "notifcations settings": "yes",
+            push_token: token || '',
+            email: email,
+          });
+          Segment?.cio?.addDevice(userId, token, platform, { primary: true });
+        } else if (permission?.status === "denied") {
+          analytics.people_set({ $notifcations_preferences: "no" });
+          Segment?.cio?.identify(userId, {
+            "notifcations settings": "no",
+            push_token: token || '',
+            email: email,
+          });
+          Segment?.cio?.addDevice(userId, token, platform, { primary: true });
+        }
         analytics.track('login', { 'logged in': true });
         Segment?.cio?.track(userId, {
           name: 'login',
