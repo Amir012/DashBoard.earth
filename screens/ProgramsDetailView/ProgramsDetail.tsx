@@ -363,6 +363,16 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
 
   const windowWidth = Dimensions.get('window').width;
 
+  const getPartnerUser = (item:any, String: string) =>{
+    let array:any = [];
+    if(String === "TrackPatners"){
+      item?.track?.partnerTrue?.nodes?.map((a:any) => array.push({...a.user, id:a.id}));
+    }else{
+      item?.track?.userTracks?.nodes?.map((a:any) => array.push({...a.user, id:a.id}));
+    }
+    return array;
+  }
+
   return (
     <View style={styles.containerView}>
       {!loadingData ? (
@@ -501,11 +511,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
                 ]}
                 containerStyle={{ marginRight: 23, backgroundColor: 'red' }}
                 imageStyle={{ marginRight: 23 }}
-                completors={
-                  data?.track?.partnerTrue?.nodes?.map(
-                    (a: any) => a.user
-                  ) || []
-                }
+                completors={getPartnerUser(data, "TrackPatners")}
                 members
                 totalCount={
                   data?.track?.partnerTrue?.totalCount ??
@@ -526,11 +532,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
                       { color: Colors.boldBlue, textTransform: "capitalize" },
                       Typography.memberText,
                     ]}
-                    completors={
-                      TrackMemberData?.track?.userTracks?.nodes?.map(
-                        (a: any) => a.user
-                      ) || []
-                    }
+                    completors={getPartnerUser(TrackMemberData, "WhoCompleted")}
                     members
                     totalCount={
                       TrackMemberData?.track?.userTracks?.totalCount ??

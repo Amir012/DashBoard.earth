@@ -33,6 +33,7 @@ export const GET_PROGRAM_TRACK_MEMBERS = gql`
       ) {
         totalCount
         nodes {
+          id
           user {
             displayName
             profilePicture
@@ -954,6 +955,7 @@ export const GET_PROGRAM_TRACK_ACTIONS = gql`
       ) {
         totalCount
         nodes {
+          id
           user {
             displayName
             profilePicture
