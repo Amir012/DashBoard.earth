@@ -267,6 +267,11 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
                           setUserLocation(data, details)
                         }
                         style={locationStyle}
+                        textInputProps={{
+                          clearButtonMode: false,
+                          autoFocus: true,
+                          onChangeText: (text: any) => { setZip(""), setZipError("") }
+                        }}
                       />
                     </>
                   ) : (
