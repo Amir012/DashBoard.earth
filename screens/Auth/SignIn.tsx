@@ -139,7 +139,6 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
             push_token: token || '',
             email: email,
           });
-          Segment?.cio?.addDevice(userId, token, platform, { primary: true });
         }
         analytics.track('login', { 'logged in': true });
         Segment?.cio?.track(userId, {
