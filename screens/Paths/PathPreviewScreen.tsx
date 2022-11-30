@@ -15,7 +15,7 @@ import Colors from 'constants/Colors';
 import Typography from 'constants/Typography';
 import { default as ProgressImage } from 'react-native-image-progress';
 import { ActivityIndicator } from 'react-native-paper';
-import Markdown from "react-native-markdown-renderer";
+import Markdown from "react-native-markdown-display";
 import { LanguageTranslation } from 'utils/LanguageData';
 
 interface Props {
@@ -164,7 +164,6 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
                 push_token: token || '',
                 email:loggedInUserEmail,
             });
-            Segment?.cio?.addDevice(loggedInUserId, token, platform, { primary: true });
         }
     };
 
