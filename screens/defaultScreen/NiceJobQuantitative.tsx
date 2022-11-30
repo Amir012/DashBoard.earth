@@ -1,12 +1,9 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ScrollView, View, TouchableOpacity, Animated, StyleSheet } from 'react-native';
+import { ScrollView, View, TouchableOpacity, Animated } from 'react-native';
 import Header from 'components/Header';
 import TitleText from 'components/TitleText';
 import Button from 'components/Button';
 import Colors from 'constants/Colors';
-import { RouteProp } from '@react-navigation/native';
-import { ParamList } from 'navigation/tabs/types';
-import { StackNavigationProp } from '@react-navigation/stack';
 import CactusRight from 'assets/svg/CactusRight.svg';
 import CactusLeft from 'assets/svg/CactusLeft.svg';
 import MoreInfo from 'assets/svg/more_info.svg';
@@ -15,13 +12,13 @@ import Markdown from 'react-native-markdown-renderer';
 import LearnMoreModal from 'components/LearnMoreModal';
 import RBSheet from 'react-native-raw-bottom-sheet';
 import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
-import { FromYouTab, ImpactValue, LanguageData, userActionState } from '../../../../services/state';
-import Typography from 'constants/Typography';
+import { FromYouTab, ImpactValue, LanguageData, userActionState } from '../../services/state';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { countValue } from 'screens/ProgramsDetailView/ProgramRefectorFunction';
+import { NiceJobQuantitativeMdStyles, styles } from './styles';
 interface Props {
-  route: RouteProp<ParamList, 'NiceJobCongrats'>;
-  navigation: StackNavigationProp<ParamList, 'NiceJobCongrats'>;
+  route: any;
+  navigation: any;
 }
 const NiceJobCongrats: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilState(LanguageData);
@@ -29,12 +26,12 @@ const NiceJobCongrats: React.FC<Props> = ({ navigation, route }) => {
   const setFromYouTab = useSetRecoilState(FromYouTab);
   const fromYouTab = useRecoilValue(FromYouTab);
   const setUserAction = useSetRecoilState(userActionState);
-  const [orderOne, setOrderOne] = useState();
-  const [orderTwo, setOrderTwo] = useState();
-  const [orderThree, setOrderThree] = useState();
-  const sheetRef = useRef();
+  const [orderOne, setOrderOne] = useState<any>();
+  const [orderTwo, setOrderTwo] = useState<any>();
+  const [orderThree, setOrderThree] = useState<any>();
+  const sheetRef = useRef<any>();
   let count = ImpactValues[0];
-  let impactData, isOrg, trackId, orgId, navigateToYou;
+  let impactData: any, isOrg, trackId: any, orgId, navigateToYou: any;
   if (route?.params) {
     navigateToYou = route?.params?.navigateToYou;
     impactData = route?.params?.impact;
@@ -45,8 +42,8 @@ const NiceJobCongrats: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     if (impactData) {
-      impactData?.action?.impactsByActionImpactActionIdAndImpactId?.nodes?.map((data) => {
-        data?.dataTags?.map((item) => {
+      impactData?.action?.impactsByActionImpactActionIdAndImpactId?.nodes?.map((data: any) => {
+        data?.dataTags?.map((item: any) => {
           if (item === 'order-1') {
             setOrderOne(data);
           } else if (item === 'order-2') {
@@ -97,42 +94,42 @@ const NiceJobCongrats: React.FC<Props> = ({ navigation, route }) => {
   }, []);
   return (
     <Screen>
-      <ScrollView contentContainerStyle={styles.container}>
-        <Header title="Nice Job" titleStyle={[styles.headerTitle, Typography.Headinglarge]} />
-        <Animated.View style={[styles.imageLeft, { height: size, width: width }]}>
+      <ScrollView contentContainerStyle={styles.qunatitativeContainer}>
+        <Header title="Nice Job" titleStyle={styles.quantitativeHeaderTitle} />
+        <Animated.View style={[styles.quantitativeiImageLeft, { height: size, width: width }]}>
           <CactusLeft style={[{ transform: [{ scale: 1.2 }] }]} />
         </Animated.View>
         <View style={{ flex: 1, justifyContent: 'space-between' }}>
           <View>
-            <Animated.View style={[styles.image, { height: size, width: width }]}>
+            <Animated.View style={[styles.quantitativeImage, { height: size, width: width }]}>
               <CactusRight style={[{ transform: [{ scale: 1.2 }] }]} />
             </Animated.View>
-            <TitleText style={[styles.TitleText, Typography.NumericMedium]}>
+            <TitleText style={styles.quantitativeTitleText}>
               {countValue(ImpactUnitValue) || ''}
             </TitleText>
-            <Markdown style={mdStyles}>{orderOne?.localeStrings?.description ?? ''}</Markdown>
-            <View style={styles.mainContainer}>
-              <View style={styles.BoxStyle}>
-                <TitleText style={[styles.dailyShower, Typography.NumericSmall]}>
+            <Markdown style={NiceJobQuantitativeMdStyles}>{orderOne?.localeStrings?.description ?? ''}</Markdown>
+            <View style={styles.quantitativeMainContainer}>
+              <View style={styles.quantitativeBoxStyle}>
+                <TitleText style={styles.quantitativeDailyShower}>
                   {countValue(orderTwo?.impactUnitValue) || ''}
                 </TitleText>
-                <TitleText style={[styles.smallTextTilte, Typography.Label]} numberOfLines={2}>
+                <TitleText style={styles.quantitativeSmallTextTilte} numberOfLines={2}>
                   {orderTwo?.localeStrings?.description}
                 </TitleText>
               </View>
-              <View style={styles.BoxStyle}>
-                <TitleText style={[styles.dailyShowerOne, Typography.NumericSmall]}>
+              <View style={styles.quantitativeBoxStyle}>
+                <TitleText style={styles.quantitativeDailyShowerOne}>
                   {countValue(orderThree?.impactUnitValue) || ''}
                 </TitleText>
-                <TitleText style={[styles.smallTextTilte, Typography.Label]} numberOfLines={2}>
+                <TitleText style={styles.quantitativeSmallTextTilte} numberOfLines={2}>
                   {orderThree?.localeStrings?.description}
                 </TitleText>
               </View>
             </View>
           </View>
-          <View style={styles.bottomContent}>
-            <TouchableOpacity style={styles.mainContainer} onPress={handleLearnMore}>
-              <TitleText style={styles.learnMore}>
+          <View style={styles.quantitativeBottomContent}>
+            <TouchableOpacity style={styles.quantitativeMainContainer} onPress={handleLearnMore}>
+              <TitleText>
                 {LanguageTranslation('more_info', language[0])}
               </TitleText>
               <MoreInfo style={{ alignSelf: 'center' }} />
@@ -161,113 +158,4 @@ const NiceJobCongrats: React.FC<Props> = ({ navigation, route }) => {
     </Screen>
   );
 };
-const mdStyles = StyleSheet.create({
-  heading2: {
-    fontSize: 15,
-    fontWeight: 'bold',
-    textTransform: 'uppercase',
-    color: Colors.boldGreenGround,
-    letterSpacing: 0.5,
-    marginBottom: 0,
-    paddingHorizontal: 15,
-  },
-  heading3: {
-    fontSize: 13,
-    fontWeight: 'bold',
-    color: Colors.boldGreenGround,
-    letterSpacing: 0.5,
-    marginBottom: 0,
-    paddingHorizontal: 15,
-  },
-  list_item: {
-    color: 'white',
-  },
-  text: {
-    ...Typography.HeadingMedium,
-    color: Colors.primaryGround900,
-    paddingHorizontal: 35,
-    marginBottom: 0, // DO NOT CHANGE THIS, it breaks the design
-  },
-});
-const styles = StyleSheet.create({
-  container: {
-    backgroundColor: Colors.warmNeutralGround,
-    flexGrow: 1,
-    justifyContent: 'center',
-  },
-  mainContainer: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    marginBottom: 10,
-  },
-  headerTitle: {
-    color: Colors.mainlyGreen,
-    marginTop: 60,
-  },
-  signInText: {
-    fontSize: 18,
-    color: Colors.black,
-    marginLeft: 45,
-    marginRight: 45,
-  },
-  content: {
-    marginVertical: 30,
-  },
-  image: {
-    top: 0,
-    right: 0,
-    marginRight: -145,
-    position: 'absolute',
-    resizeMode: 'cover',
-  },
-  imageLeft: {
-    position: 'absolute',
-    resizeMode: 'cover',
-    marginLeft: 10,
-    bottom: -20,
-  },
-  bottomContent: {
-    width: '100%',
-    marginVertical: 30,
-    paddingHorizontal: 25,
-  },
-  TitleText: {
-    alignSelf: 'center',
-    marginTop: 52,
-    color: Colors.boldBlue,
-  },
-  BoxStyle: {
-    width: '40%',
-    height: '80%',
-    margin: 20,
-  },
-  dailyShower: {
-    alignSelf: 'center',
-    color: Colors.brown,
-  },
-  dailyShowerOne: {
-    alignSelf: 'center',
-    color: Colors.accentYellow,
-  },
-  smallTextTilte: {
-    textAlign: 'center',
-    paddingHorizontal: 5,
-    color: Colors.primaryGround900,
-    textTransform: 'none',
-  },
-  onboardingText: {
-    textAlign: 'center',
-    fontSize: 24,
-    paddingHorizontal: 40,
-    color: Colors.white,
-    textTransform: 'none',
-  },
-  learnMore: {
-    fontSize: 20,
-    paddingRight: 4,
-    color: Colors.boldBlue,
-    textTransform: 'none',
-    alignSelf: 'center',
-  },
-});
 export default NiceJobCongrats;
