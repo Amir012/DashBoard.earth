@@ -48,10 +48,6 @@ export const styles = StyleSheet.create({
 
   // LA RESIDENT FIRST SCREEN
 
-  LaFirstScreenScroll: {
-    flexGrow: 1,
-    backgroundColor: Colors.waterGreen,
-  },
   LaFirstScreenBackImg: {
     height: '100%',
     width: '100%',
@@ -73,10 +69,6 @@ export const styles = StyleSheet.create({
   // LA RESIDENT SIGN UP
   LaSignupMain: {
     flex: 1,
-    backgroundColor: Colors.warmNeutralGround,
-  },
-  LaSignupScroll: {
-    flexGrow: 1,
     backgroundColor: Colors.warmNeutralGround,
   },
   LaSignupBackButton: {
@@ -124,78 +116,9 @@ export const styles = StyleSheet.create({
     color: Colors.primaryGround900,
   },
 
-  // LA ENTER ADDRESS SCREEN
-  LaAddressMain: {
-    flex: 1,
-    backgroundColor: Colors.warmNeutralGround,
-  },
-  LaAddressScroll: {
-    flexGrow: 1,
-    backgroundColor: Colors.warmNeutralGround,
-  },
-  LaAddressBackButton: {
-    marginHorizontal: 26,
-    alignSelf: 'flex-start',
-  },
-  LaAddressTitle: {
-    ...Typography.Headinglarge,
-    textAlign: 'center',
-    marginTop: 26,
-    marginHorizontal: 26,
-    color: Colors.primaryGround900,
-  },
-  LaAddressDes: {
-    ...Typography.hyperLinkSmall,
-    color: Colors.primaryGround900,
-    marginHorizontal: 26,
-    marginTop: 16,
-    textAlign: 'center',
-  },
-  LaAddressRowView: {
-    marginTop: 12,
-    marginHorizontal: 26,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-  },
-  LaAddressInputApt: {
-    ...Typography.Bodyregular,
-    width: '57%',
-    height: 56,
-  },
-  LaAddressInputZip: {
-    ...Typography.Bodyregular,
-    height: 56,
-    width: '37%',
-  },
-  LaAddressSubTitle: {
-    ...Typography.Bodyregular,
-    marginHorizontal: 26,
-    marginTop: 40,
-    textAlign: 'center',
-    textDecorationLine: 'underline',
-  },
-  LaAddressImg: {
-    width: 308,
-    position: 'absolute',
-    height: 380,
-    alignSelf: 'flex-end',
-    bottom: 0,
-  },
-  LaAddressBtn: {
-    marginHorizontal: 26,
-    backgroundColor: Colors.lightGreen,
-    position: 'absolute',
-    bottom: 52,
-    width: '88%',
-  },
-
   // LA THANK YOU SCREEN
   LaThankyouMain: {
     flex: 1,
-    backgroundColor: Colors.warmNeutralGround,
-  },
-  LaThankyouScroll: {
-    flexGrow: 1,
     backgroundColor: Colors.warmNeutralGround,
   },
   LaThankyouImg: {
@@ -247,10 +170,6 @@ export const styles = StyleSheet.create({
     height: '100%',
     width: '100%',
     position: 'absolute'
-  },
-  LaCityScroll: {
-    flexGrow: 1,
-    backgroundColor: Colors.waterGreen,
   },
   LaCityBackButton: {
     marginHorizontal: 26,

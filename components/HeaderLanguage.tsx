@@ -7,7 +7,7 @@ import Constants from "expo-constants";
 
 interface Props {
   title: string;
-  onPressBack: () => void;
+  onPressBack?: () => void;
   onPressLangugae: () => void;
   right: any;
 }
@@ -23,7 +23,7 @@ const HeaderLanguage: React.FC<Props> = ({
         <View />
         {Constants?.manifest2?.extra?.expoClient?.extra?.API_URL ===
           "https://api.stage.dbe.la/graphql" ||
-        Constants?.manifest?.extra?.API_URL ===
+          Constants?.manifest?.extra?.API_URL ===
           "https://api.stage.dbe.la/graphql" ? (
           <Text style={styles.titleText}>Stage-DB Sprint28 (29 november)</Text>
         ) : null}
