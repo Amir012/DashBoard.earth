@@ -593,39 +593,6 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   }, [objectTypeData, objectTypeLoading]);
 
-  useEffect(() => {
-    NotificationPermision()
-  }, [])
-
-
-  const NotificationPermision = async () => {
-    let permission: any;
-    let token: any;
-    let platform: any = Platform.OS;
-    try {
-      permission = await Notifications.requestPermissionsAsync();
-      token = (await Notifications.getDevicePushTokenAsync()).data;
-    } catch (error) {
-      //There is nothing to do for this case till now
-    }
-    if (permission?.status === "granted") {
-      analytics.people_set({ $notifcations_preferences: "yes" });
-      Segment?.cio?.identify(loggedInUserId, {
-        "notifcations settings": "yes",
-        push_token: token || '',
-        email: loggedInUserEmail,
-      });
-      Segment?.cio?.addDevice(loggedInUserId, token, platform, { primary: true });
-    } else if (permission?.status === "denied") {
-      analytics.people_set({ $notifcations_preferences: "no" });
-      Segment?.cio?.identify(loggedInUserId, {
-        "notifcations settings": "no",
-        push_token: token || '',
-        email: loggedInUserEmail,
-      });
-      Segment?.cio?.addDevice(loggedInUserId, token, platform, { primary: true });
-    }
-  };
 
   return (
     <View style={styles.main}>
