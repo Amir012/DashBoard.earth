@@ -17,7 +17,6 @@ import {
   CURRENT_USER_DATA_AND_TREES,
   USER_PROFILE_PICTURE,
 } from '../../modules/Auth';
-import { GET_ACTIONS } from '../../modules/Actions';
 import { ActivityIndicator } from 'react-native-paper';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { useRecoilState } from 'recoil';
@@ -62,7 +61,7 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
     const files = generateRNFile(manipResult.uri, `picture-${Date.now()}`);
     setUploadingImage(true);
     updatePicture({
-      refetchQueries: [CURRENT_USER_DATA_AND_TREES, GET_ACTIONS, CURRENT_USER_DATA],
+      refetchQueries: [CURRENT_USER_DATA],
       variables: { userId: loggedInUserId, profilePicture: files },
     });
   };
@@ -148,7 +147,6 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
             ) : (
               <ProfilePicture
                 Styles={styles.profile}
-                navigation={navigation}
                 displayName={data?.displayName}
                 profilePicture={{ url: image }}
               />

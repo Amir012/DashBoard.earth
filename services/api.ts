@@ -53,7 +53,17 @@ const authLink = setContext(async (_, { headers, isPublic }) => {
 
 export const apiClient = new ApolloClient({
   link: from([authLink, errorLink, httpLink]),
-  cache:new InMemoryCache(),
+  cache:new InMemoryCache({
+    typePolicies: {
+      Query: {
+        fields: {
+          project: {
+            merge: true,
+          }
+        }
+      }
+    }
+  }),
   onError: ({ networkError, graphQLErrors }) => {
     console.log('graphQLErrors', graphQLErrors);
     console.log('networkError', networkError);
