@@ -147,12 +147,6 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
             'logged in': true
           }
         });
-        // const androidWriteKey = 'EakT1zQn6Oz2PfaWa04q6ag2qhIy0sAx';
-        // const iosWriteKey = 'xPnNRGz1HPwQGfGM3RP9Rpe7RO4GEnQU';
-        // Segment.initialize({
-        //   androidWriteKey,
-        //   iosWriteKey,
-        // });
         await getUserDisplayName();
         await getUserLocation({ variables: { userId } });
       }
