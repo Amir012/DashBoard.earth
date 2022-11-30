@@ -33,14 +33,6 @@ const OnboardingCityScreen: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
   const key = route?.params?.key;
   const description = route?.params?.description;
-  const waitListTitle = LanguageTranslation(
-    'ONBOARDING_WAITLIST_TITLE',
-    language
-  );
-  const waitListAlternative = LanguageTranslation(
-    'ONBOARDING_WAITLIST_ALTERNATIVE TITLE',
-    language
-  );
   const [city, setCity] = useState(description);
   const [email, setEmail] = useState('');
   const [firstName, setFirstName] = useState('');
@@ -52,6 +44,15 @@ const OnboardingCityScreen: React.FC<Props> = ({ navigation, route }) => {
   const [lastNameError, setLastNameError] = useState<string | undefined>(
     undefined
   );
+  const waitListTitle = LanguageTranslation(
+    'ONBOARDING_WAITLIST_TITLE',
+    language
+  );
+  const waitListAlternative = LanguageTranslation(
+    'ONBOARDING_WAITLIST_ALTERNATIVE TITLE',
+    language
+  );
+
   const handleGoBack = () => {
     navigation.goBack();
   };
@@ -107,9 +108,6 @@ const OnboardingCityScreen: React.FC<Props> = ({ navigation, route }) => {
           city: city,
         }
       });
-      // Segment.identifyWithTraits('joined waitlist', {
-      //   isLAResident: 'true',
-      // });
     }
     navigation.navigate('LAThankYouScreen', { key: 'LAFlow' });
   }, [email]);
@@ -119,7 +117,6 @@ const OnboardingCityScreen: React.FC<Props> = ({ navigation, route }) => {
     firstName?.length === 0 ||
     lastName?.length === 0 ||
     city?.length === 0;
-
   const notFilledLA = city?.length === 0;
 
 

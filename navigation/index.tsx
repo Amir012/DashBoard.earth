@@ -27,7 +27,6 @@ import RegisterYourTree from "screens/ActionScreen/components/RegisterYourTree";
 import Constants from "expo-constants";
 import {
   OnboardingFirstScreen,
-  OnboardingWin,
 } from "screens/OnboardingScreens";
 import * as Linking from "expo-linking";
 import { useSegment } from "hooks/useSegment";
@@ -38,7 +37,6 @@ import ProgramScreen from "screens/Program/ProgramScreen";
 import ProgramDetailsScreen from "screens/Program/components/ProgramDetailsScreen";
 import ProgramCongrats from "screens/Paths/ProgramCongrats";
 import WelcomeScreen from "screens/Auth/WelcomeScreen";
-import OnboardingGoal from "screens/OnboardingScreens/OnboardingGoal";
 import OnboardingLetsGo from "screens/OnboardingScreens/onboardingLetsGo";
 import OnboardingWelcome from "screens/OnboardingScreens/OnboardingGetStarted";
 import FormDownload from "screens/Profile/FormDownload";
@@ -383,21 +381,6 @@ const RootNavigator = () => {
         options={{
           headerShown: false,
           gestureEnabled: false,
-        }}
-      />
-      <Stack.Screen
-        name="OnboardingGoal"
-        component={OnboardingGoal}
-        options={{
-          headerShown: false,
-          gestureEnabled: false,
-        }}
-      />
-      <Stack.Screen
-        name="OnboardingWin"
-        component={OnboardingWin}
-        options={{
-          headerShown: false,
         }}
       />
       <Stack.Screen
