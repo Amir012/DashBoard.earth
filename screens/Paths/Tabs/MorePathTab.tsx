@@ -108,6 +108,17 @@ const MorePathTab: React.FC<Props> = ({ programList, loading, navigation, Groups
     )
   }
 
+  const getPartnerUser = (item:any, String: string) =>{
+    let array:any = [];
+    if(String === "TrackPatners"){
+      item?.partnerTrue?.nodes?.map((a:any) => array.push({...a.user, id:a.id}));
+    }else{
+      item?.userTracks?.nodes?.map((a:any) => array.push({...a.user, id:a.id}));
+    }
+    return array;
+  }
+
+
   return (
     <SafeAreaView style={styles.morePathMain}>
       {loading ? (
@@ -151,11 +162,7 @@ const MorePathTab: React.FC<Props> = ({ programList, loading, navigation, Groups
                               { color: Colors.boldBlue, textTransform: "capitalize" },
                               Typography.memberText,
                             ]}
-                            completors={
-                              item?.partnerTrue?.nodes?.map(
-                                (a: any) => a.user
-                              ) || []
-                            }
+                            completors={getPartnerUser(item, "TrackPatners")}
                             members
                             totalCount={
                               item?.userTracks?.totalCount ??
@@ -168,11 +175,7 @@ const MorePathTab: React.FC<Props> = ({ programList, loading, navigation, Groups
                             { color: Colors.boldBlue, textTransform: "capitalize" },
                             Typography.memberText,
                           ]}
-                          completors={
-                            item?.userTracks?.nodes?.map(
-                              (a: any) => a.user
-                            ) || []
-                          }
+                          completors={getPartnerUser(item, "WhoCompleted")}
                           members
                           totalCount={
                             item?.userTracks?.totalCount ??

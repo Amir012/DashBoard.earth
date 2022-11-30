@@ -77,39 +77,32 @@ export const styles = StyleSheet.create({
 });
 
 export const mdStyles = StyleSheet.create({
-  heading2: {
+  heading1:{
     ...Typography.HeadingSmall,
     textTransform: 'uppercase',
-    color: Colors.mainlyGreen,
     letterSpacing: 0.5,
-    marginBottom: 0,
-    marginHorizontal: 26
+    color: Colors.mainlyGreen,
   },
-  heading1: {
+  heading2:{
     ...Typography.HeadingSmall,
     textTransform: 'uppercase',
-    color: Colors.mainlyGreen,
     letterSpacing: 0.5,
-    marginBottom: 0,
-    marginHorizontal: 26
-  },
-  checkbox: {
-    paddingBottom: 20,
-    marginHorizontal: 26
-  },
-  heading3: {
-    fontSize: 13,
-    fontWeight: 'bold',
     color: Colors.mainlyGreen,
+  },
+  heading3:{
+    ...Typography.HeadingSmall,
+    textTransform: 'uppercase',
     letterSpacing: 0.5,
-    marginBottom: 0,
-    marginHorizontal: 26
+    color: Colors.mainlyGreen,
   },
   list_item: {
-    color: 'white',
-    marginHorizontal: 26
+    color: 'black',
+    paddingVertical:10
+  },  
+  bullet_list: {
+    marginVertical:10
   },
-  text: {
+  body: {
     ...Typography.Bodyregular,
     color: Colors.mainlyGreen,
     marginBottom: 0, // DO NOT CHANGE THIS, it breaks the design

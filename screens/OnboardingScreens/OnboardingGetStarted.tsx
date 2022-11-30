@@ -19,17 +19,14 @@ import { useLazyQuery, useQuery } from "@apollo/client";
 import {
   LanguageData,
   TrackTypeData,
-  ObjectTypeData,
   LocationTypeData,
   BranchParamsList,
 } from "services/state";
 import {
   GET_LANGUAGE_VARIABLES,
   GET_TRACK_TYPES,
-  GET_OBJECT_TYPES,
   USER_LOCATION_TYPE,
 } from "modules/Actions";
-import { async } from "@firebase/util";
 
 interface Props {
   navigation: any;
@@ -39,7 +36,6 @@ const OnboardingWelcome: React.FC<Props> = ({ navigation }) => {
   const [languageSelection, setLanguageSelection] = useState(false);
   const setTrackTypeData = useSetRecoilState(TrackTypeData);
   const setLocationTypeData = useSetRecoilState(LocationTypeData);
-  const setObjectTypeData = useSetRecoilState(ObjectTypeData);
   const setLanguageData = useSetRecoilState(LanguageData);
   const language = useRecoilValue(LanguageData);
   const { Segment } = useSegment();
@@ -55,13 +51,6 @@ const OnboardingWelcome: React.FC<Props> = ({ navigation }) => {
 
   const { data: trackhTypeData, loading: trackhTypeLoading } = useQuery(
     GET_TRACK_TYPES,
-    {
-      fetchPolicy: "network-only",
-    }
-  );
-
-  const { data: objectTypeData, loading: objectTypeLoading } = useQuery(
-    GET_OBJECT_TYPES,
     {
       fetchPolicy: "network-only",
     }
@@ -91,13 +80,6 @@ const OnboardingWelcome: React.FC<Props> = ({ navigation }) => {
       setTrackTypeData(trackhTypeData?.trackTypes);
     }
   }, [trackhTypeData, trackhTypeLoading]);
-
-  useEffect(() => {
-    if (objectTypeData && !objectTypeLoading) {
-      var objectData = objectTypeData?.objectTypes?.nodes;
-      setObjectTypeData(objectData);
-    }
-  }, [objectTypeData, objectTypeLoading]);
 
   useEffect(() => {
     let isMounted = true;
