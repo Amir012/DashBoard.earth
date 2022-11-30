@@ -40,7 +40,7 @@ import CustomLocationInput from "./component/CustomLocationInput";
 
 interface Props {
   navigation: any;
-  route:any;
+  route: any;
 }
 const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
@@ -105,9 +105,9 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     if (userData) {
-      if(userData?.getCurrentUser?.userSetting?.id){
+      if (userData?.getCurrentUser?.userSetting?.id) {
         setId(userData?.getCurrentUser?.userSetting?.id);
-      }else{
+      } else {
         setId(route?.params?.userSettingId);
       }
     }
@@ -337,6 +337,11 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
             onPress={(data: any, details: any) =>
               setUserLocation(data, details)
             }
+            textInputProps={{
+              clearButtonMode: false,
+              autoFocus: true,
+              onChangeText: (text: any) => { setZip(""), setZipError("") }
+            }}
           />
         </View>
         <Image

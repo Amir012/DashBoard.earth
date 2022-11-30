@@ -1,4 +1,4 @@
-import { View, BackHandler } from 'react-native';
+import { View, BackHandler, Platform } from 'react-native';
 import React, { useState, useCallback, useEffect } from 'react';
 import { TABS } from './PathConstants';
 import PathTabBar from './Tabs/PathTabBar';
@@ -29,6 +29,7 @@ import {
   JoinNewPath,
   UserSavedLocationWithBound,
   SelectedLanguageString,
+  LoggedInUserEmail,
 } from 'services/state';
 import { ACCESS_TOKEN } from 'services/storage';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -51,8 +52,14 @@ import { analytics } from 'services/analytics';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { useIsFocused } from '@react-navigation/native';
 import { useFocusEffect } from '@react-navigation/native';
+import * as Notifications from "expo-notifications";
 
-const PathDiscoverScreen = ({ navigation, route }) => {
+interface Props {
+  navigation: any;
+  route: any
+}
+
+const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
   const { Segment } = useSegment();
   const setLanguageData = useSetRecoilState(LanguageData);
   const language = useRecoilState(LanguageData);
@@ -62,11 +69,12 @@ const PathDiscoverScreen = ({ navigation, route }) => {
   const setLocaleLeader = useSetRecoilState(LocaleLedaerData);
   const setLocation = useSetRecoilState(UserSavedLocation);
   const setLocationForBounds = useSetRecoilState(UserSavedBounds);
-  const userSavedLocationWithBound = useRecoilValue(UserSavedLocationWithBound);
+  const userSavedLocationWithBound = useRecoilValue<any>(UserSavedLocationWithBound);
   const mainScreen = LanguageTranslation('PROGRAMS', language[0]);
+  const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const hasBranchDeepLinkValue = useRecoilValue(hasBranchDeepLink);
-  const ParamsList = useRecoilValue(BranchParamsList);
+  const ParamsList = useRecoilValue<any>(BranchParamsList);
   const SetBranchDeepLink = useSetRecoilState(hasBranchDeepLink);
   const deeplinkModalValue = useRecoilValue(deepLinkModal);
   const selectedLanguage = useRecoilValue(SelectedLanguageString);
@@ -229,7 +237,6 @@ const PathDiscoverScreen = ({ navigation, route }) => {
   useEffect(() => {
     if (programTrackData && !programTrackLoading) {
       setProgramTrackListFun();
-      // ProgramListFun();
     }
   }, [programTrackData, programTrackLoading]);
 
@@ -239,7 +246,7 @@ const PathDiscoverScreen = ({ navigation, route }) => {
     } else {
       let completeData: any = [];
       const trackIds = [
-        ...new Set(programTrackData?.userTracks?.nodes?.map((item) => item?.trackId)),
+        ...new Set(programTrackData?.userTracks?.nodes?.map((item: any) => item?.trackId)),
       ];
       for (let i = 0; i < trackIds?.length; i++) {
         const idExist = programTrackData?.tracks?.nodes.find(
@@ -387,10 +394,10 @@ const PathDiscoverScreen = ({ navigation, route }) => {
           if (programTrackList?.length > 0 && programTrackEntered) {
             setTimeout(() => {
               const trackIdExist = userTracksData?.userTracks?.nodes?.find(
-                (item) => item?.trackId == trackIdIS
+                (item: any) => item?.trackId == trackIdIS
               );
               const item = programTrackList?.find(
-                (track) => track?.id == trackIdIS
+                (track: any) => track?.id == trackIdIS
               );
               if (trackIdIS && actionIdIs) {
                 if (userTracksData && trackNameData) {
@@ -409,7 +416,7 @@ const PathDiscoverScreen = ({ navigation, route }) => {
                   } else if (trackNameData?.track !== null) {
                     const actionIdData =
                       trackNameData?.trackActions?.nodes?.find(
-                        (item) => item?.action?.id == actionIdIs
+                        (item: any) => item?.action?.id == actionIdIs
                       );
                     if (trackNameData && trackIdExist && actionIdData) {
                       if (deeplinkModalValue) {
@@ -554,7 +561,7 @@ const PathDiscoverScreen = ({ navigation, route }) => {
   useEffect(() => {
     if (trackTypeData && !trackTypeLoading) {
       var careData = trackTypeData?.trackTypes?.nodes?.find(
-        (item) => item?.ref === 'CARE'
+        (item: any) => item?.ref === 'CARE'
       );
       setTrackTypeData(careData);
     }
@@ -566,6 +573,7 @@ const PathDiscoverScreen = ({ navigation, route }) => {
       setObjectTypeData(objectData);
     }
   }, [objectTypeData, objectTypeLoading]);
+
 
   return (
     <View style={styles.main}>

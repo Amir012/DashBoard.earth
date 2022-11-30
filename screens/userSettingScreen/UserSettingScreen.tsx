@@ -69,6 +69,10 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
       analytics.people_set({
         selected_language: 'en-us',
       });
+      Segment?.cio?.identify(loggedInUserId, {
+        'Selected language': 'en-us',
+        email: loggedInUserEmail
+      });
       Segment?.cio?.track(loggedInUserId, {
         name: 'selected language', data: {
           selected_language: 'en-us',
@@ -86,6 +90,10 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
       });
       analytics.people_set({
         selected_language: 'es-mx',
+      });
+      Segment?.cio?.identify(loggedInUserId, {
+        'Selected language': 'es-mx',
+        email: loggedInUserEmail
       });
       Segment?.cio?.track(loggedInUserId, {
         name: 'selected language', data: {

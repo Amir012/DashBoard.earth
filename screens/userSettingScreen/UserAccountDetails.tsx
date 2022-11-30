@@ -59,14 +59,17 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
   useEffect(() => {
     if (userData) {
       (async () => {
-        let keys = {
-          latitude: userData?.getCurrentUser?.userSetting?.location?.x,
-          longitude: userData?.getCurrentUser?.userSetting?.location?.y,
-        };
-        const place = await Location.reverseGeocodeAsync(keys);
-        setSelectedAddress(
-          place[0]?.name + ',' + place[0]?.city + ',' + place[0]?.country
-        );
+        let { status } = await Location.requestForegroundPermissionsAsync();
+        if (status === "granted") {
+          let keys = {
+            latitude: userData?.getCurrentUser?.userSetting?.location?.x,
+            longitude: userData?.getCurrentUser?.userSetting?.location?.y,
+          };
+          const place = await Location.reverseGeocodeAsync(keys);
+          setSelectedAddress(
+            place[0]?.name + ',' + place[0]?.city + ',' + place[0]?.country
+          );
+        }
       })();
       let location = {
         lat: userData?.getCurrentUser?.userSetting?.location?.x,
@@ -264,11 +267,16 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
                           setUserLocation(data, details)
                         }
                         style={locationStyle}
+                        textInputProps={{
+                          clearButtonMode: false,
+                          autoFocus: true,
+                          onChangeText: (text: any) => { setZip(""), setZipError("") }
+                        }}
                       />
                     </>
                   ) : (
                     <Input
-                      label={LanguageTranslation('STREET_ADDRESS', language[0])}
+                      label={selectedAddress ? selectedAddress : LanguageTranslation('STREET_ADDRESS', language)}
                       inputStyle={styles.input}
                       value={selectedAddress}
                       onFocus={() => setFocus(true)}
