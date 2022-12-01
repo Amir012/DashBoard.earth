@@ -132,6 +132,12 @@ const MorePathTab: React.FC<Props> = ({ programList, loading, navigation, Groups
             <View
               style={styles.morePathScroll}
             >
+              {/* <View style={styles.morePathRowView}>
+                <Text style={styles.morePathHeadingText}>
+                  {subTitle ? subTitle : 'WHAT’S A PATH?'}
+                </Text>
+                <Union />
+              </View> */}
               <FlatList
                 data={programList}
                 contentContainerStyle={{}}

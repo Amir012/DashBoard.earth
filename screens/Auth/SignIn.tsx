@@ -121,9 +121,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
         try {
           permission = await Notifications.requestPermissionsAsync();
           token = (await Notifications.getDevicePushTokenAsync()).data;
-        } catch (error) {
-          //There is nothing to do for this case till now
-        }
+        } catch { }
         if (permission?.status === "granted") {
           analytics.people_set({ $notifcations_preferences: "yes" });
           Segment?.cio?.identify(userId, {

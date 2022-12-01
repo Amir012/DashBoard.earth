@@ -85,10 +85,11 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
             navigation.navigate("Root");
         } else {
             createUserMembershipFortrack({
-                variables: { trackId: Data?.id, userId: loggedInUserId },
+                variables: { trackId: Data?.id, userId: loggedInUserId, joinedAt: new Date()},
                 refetchQueries: [GET_PROGRAM_TRACKS],
             })
                 .then((response) => {
+                    console.log(response);
                     if (groupId) {
                         createGroupMembership({
                             variables: { userId: loggedInUserId, groupId },
