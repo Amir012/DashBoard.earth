@@ -340,7 +340,7 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
             textInputProps={{
               clearButtonMode: false,
               autoFocus: true,
-              onChangeText: (text: any) => { setZip(""), setZipError("") }
+              onChangeText: (text: any) => { setZip(""), setZipError(""), setCoordinates(null) }
             }}
           />
         </View>
