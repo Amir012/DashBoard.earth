@@ -106,10 +106,10 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
   );
 
   React.useEffect(() => {
-    if (route?.params?.previousScreen === 'ProgramCongrats') {
+    if (route?.params?.previousScreen === "ProgramCongrats") {
       setJoinNewPath(true);
     }
-  }, [route])
+  }, [route]);
 
   const { data, loading, error } = useQuery(GET_PROGRAM_TRACK_ACTIONS, {
     variables: { trackId, userId: loggedInUserId, location: userLocation },
@@ -380,140 +380,130 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
             alwaysBounceVertical={false}
             bounces={false}
           >
-            {
-              windowWidth < 380 ? (
-                <>
-                  {
-                    trackDetail?.localeStrings?.name?.length >= 21 ? (
-                      <Image
-                        source={require('../../assets/images/previewBackground.png')}
-                        style={[
-                          { tintColor: colorProps ? colorProps : Colors.boldBlue },
-                          styles.imgOne,
-                        ]}
-                      />
-                    ) : (
-                      <Image
-                        source={require('../../assets/images/previewBackground.png')}
-                        style={[
-                          { tintColor: colorProps ? colorProps : Colors.boldBlue },
-                          styles.img,
-                        ]}
-                      />
-                    )
-                  }
-                </>
-              ) : (
-                <>
-                  {
-                    trackDetail?.localeStrings?.name?.length > 23 ? (
-                      <Image
-                        source={require('../../assets/images/previewBackground.png')}
-                        style={[
-                          { tintColor: colorProps ? colorProps : Colors.boldBlue },
-                          styles.imgOne,
-                        ]}
-                      />
-                    ) : (
-                      <Image
-                        source={require('../../assets/images/previewBackground.png')}
-                        style={[
-                          { tintColor: colorProps ? colorProps : Colors.boldBlue },
-                          styles.img,
-                        ]}
-                      />
-                    )
-                  }
-                </>
-              )
-            }
+            {windowWidth < 380 ? (
+              <>
+                {trackDetail?.localeStrings?.name?.length >= 21 ? (
+                  <Image
+                    source={require("../../assets/images/previewBackground.png")}
+                    style={[
+                      { tintColor: colorProps ? colorProps : Colors.boldBlue },
+                      styles.imgOne,
+                    ]}
+                  />
+                ) : (
+                  <Image
+                    source={require("../../assets/images/previewBackground.png")}
+                    style={[
+                      { tintColor: colorProps ? colorProps : Colors.boldBlue },
+                      styles.img,
+                    ]}
+                  />
+                )}
+              </>
+            ) : (
+              <>
+                {trackDetail?.localeStrings?.name?.length > 23 ? (
+                  <Image
+                    source={require("../../assets/images/previewBackground.png")}
+                    style={[
+                      { tintColor: colorProps ? colorProps : Colors.boldBlue },
+                      styles.imgOne,
+                    ]}
+                  />
+                ) : (
+                  <Image
+                    source={require("../../assets/images/previewBackground.png")}
+                    style={[
+                      { tintColor: colorProps ? colorProps : Colors.boldBlue },
+                      styles.img,
+                    ]}
+                  />
+                )}
+              </>
+            )}
             <TouchableOpacity style={styles.backButton} onPress={handleBack}>
               <BackWhite width={18} color={Colors.touchResponsiveItems} />
             </TouchableOpacity>
-            {
-              windowWidth < 380 ? (
-                <>
-                  {
-                    trackDetail?.localeStrings?.name?.length >= 21 ? (
-                      <View style={styles.positionView}>
-                        <Text
-                          style={[styles.titleText, Typography.OnboardingType]}
-                          numberOfLines={2}
-                        >
-                          {trackDetail?.localeStrings?.name}
-                        </Text>
-                        <Text style={[styles.descriptionText, Typography.Label]}>
-                          {"in partnership with"}
-                        </Text>
-                      </View>
-                    ) : (
-                      <View style={styles.positionView}>
-                        <Text
-                          style={[styles.titleText, Typography.OnboardingType]}
-                          numberOfLines={1}
-                        >
-                          {trackDetail?.localeStrings?.name}
-                        </Text>
-                        <Text style={[styles.descriptionText, Typography.Label]}>
-                          {"in partnership with"}
-                        </Text>
-                      </View>
-                    )
-                  }
-                </>
-              ) : (
-                <>
-                  {
-                    trackDetail?.localeStrings?.name?.length > 23 ? (
-                      <View style={styles.positionView}>
-                        <Text
-                          style={[styles.titleText, Typography.OnboardingType]}
-                          numberOfLines={2}
-                        >
-                          {trackDetail?.localeStrings?.name}
-                        </Text>
-                        <Text style={[styles.descriptionText, Typography.Label]}>
-                          {"in partnership with"}
-                        </Text>
-                      </View>
-                    ) : (
-                      <View style={styles.positionView}>
-                        <Text
-                          style={[styles.titleText, Typography.OnboardingType]}
-                          numberOfLines={1}
-                        >
-                          {trackDetail?.localeStrings?.name}
-                        </Text>
-                        <Text style={[styles.descriptionText, Typography.Label]}>
-                          {`in partnership ${LanguageTranslation("WITH", language[0])}`}
-                        </Text>
-                      </View>
-                    )
-                  }
-                </>
-              )
-            }
+            {windowWidth < 380 ? (
+              <>
+                {trackDetail?.localeStrings?.name?.length >= 21 ? (
+                  <View style={styles.positionView}>
+                    <Text
+                      style={[styles.titleText, Typography.OnboardingType]}
+                      numberOfLines={2}
+                    >
+                      {trackDetail?.localeStrings?.name}
+                    </Text>
+                    <Text style={[styles.descriptionText, Typography.Label]}>
+                      {"in partnership with"}
+                    </Text>
+                  </View>
+                ) : (
+                  <View style={styles.positionView}>
+                    <Text
+                      style={[styles.titleText, Typography.OnboardingType]}
+                      numberOfLines={1}
+                    >
+                      {trackDetail?.localeStrings?.name}
+                    </Text>
+                    <Text style={[styles.descriptionText, Typography.Label]}>
+                      {"in partnership with"}
+                    </Text>
+                  </View>
+                )}
+              </>
+            ) : (
+              <>
+                {trackDetail?.localeStrings?.name?.length > 23 ? (
+                  <View style={styles.positionView}>
+                    <Text
+                      style={[styles.titleText, Typography.OnboardingType]}
+                      numberOfLines={2}
+                    >
+                      {trackDetail?.localeStrings?.name}
+                    </Text>
+                    <Text style={[styles.descriptionText, Typography.Label]}>
+                      {"in partnership with"}
+                    </Text>
+                  </View>
+                ) : (
+                  <View style={styles.positionView}>
+                    <Text
+                      style={[styles.titleText, Typography.OnboardingType]}
+                      numberOfLines={1}
+                    >
+                      {trackDetail?.localeStrings?.name}
+                    </Text>
+                    <Text style={[styles.descriptionText, Typography.Label]}>
+                      {`in partnership ${LanguageTranslation(
+                        "WITH",
+                        language[0]
+                      )}`}
+                    </Text>
+                  </View>
+                )}
+              </>
+            )}
             <View style={{ marginTop: -20 }}>
               <TrackPatners
                 labelStyle={[
                   { color: Colors.boldBlue, textTransform: "capitalize" },
                   Typography.memberText,
                 ]}
-                containerStyle={{ marginRight: 23, backgroundColor: 'red' }}
+                containerStyle={{ marginRight: 23, backgroundColor: "red" }}
                 imageStyle={{ marginRight: 23 }}
                 completors={
-                  data?.track?.partnerTrue?.nodes?.map(
-                    (a: any) => a.user
-                  ) || []
+                  data?.track?.partnerTrue?.nodes?.map((a: any) => a.user) || []
                 }
                 members
-                totalCount={
-                  data?.track?.partnerTrue?.totalCount ??
-                  "undefined"
-                }
+                totalCount={data?.track?.partnerTrue?.totalCount ?? "undefined"}
               />
             </View>
-            <View style={{ marginTop: data?.track?.partnerTrue?.nodes?.length > 0 ? 8 : 32 }}>
+            <View
+              style={{
+                marginTop: data?.track?.partnerTrue?.nodes?.length > 0 ? 8 : 32,
+              }}
+            >
               {TrackMemberData?.track?.userTracks?.totalCount > 0 ? (
                 <View
                   style={{
@@ -561,7 +551,10 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
                       renderItem={({ item }: any) => (
                         <View style={styles.infoView}>
                           <Text
-                            style={[styles.infoNumbers, Typography.ImpactNumeric]}
+                            style={[
+                              styles.infoNumbers,
+                              Typography.ImpactNumeric,
+                            ]}
                           >
                             {countValue(item)}
                           </Text>

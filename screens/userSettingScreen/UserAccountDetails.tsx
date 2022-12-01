@@ -7,6 +7,8 @@ import {
   ScrollView,
   KeyboardAvoidingView,
   Platform,
+  Linking,
+  Alert,
 } from 'react-native';
 import { locationStyle, styles } from './styles';
 import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
@@ -68,6 +70,15 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
           setSelectedAddress(
             place[0]?.name + ',' + place[0]?.city + ',' + place[0]?.country
           );
+        }else {
+          Alert.alert("Hold on!", "Please enable location permission from device settings", [
+            {
+              text: "Cancel",
+              onPress: () => null,
+              style: "cancel",
+            },
+            { text: "Go To Setting", onPress: () => Linking.openSettings() },
+          ]);
         }
       })();
       let location = {
