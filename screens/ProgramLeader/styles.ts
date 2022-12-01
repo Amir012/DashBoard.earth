@@ -180,15 +180,6 @@ export const styles = StyleSheet.create({
     marginTop: 7,
     marginHorizontal: 26,
     flexDirection: 'row',
-    // position: 'absolute',
-    // top: 40,
-  },
-  leaderActionRowViewOne: {
-    marginTop: 7,
-    marginHorizontal: 26,
-    flexDirection: 'row',
-    position: 'absolute',
-    top: 40,
   },
   leaderResidentText: {
     width: '95%',
@@ -303,9 +294,9 @@ export const styles = StyleSheet.create({
     width: '70%',
     alignSelf: 'center',
   },
-  leaderLoadingState:{
+  leaderLoadingState: {
     marginVertical: 52,
-    paddingVertical:20,
+    paddingVertical: 20,
     width: '100%',
   },
   leaderBtnText: {
@@ -366,15 +357,18 @@ export const styles = StyleSheet.create({
 });
 
 export const mdStyles = StyleSheet.create({
+  heading1: {
+    ...Typography.HeadingSmall,
+    textTransform: 'uppercase',
+    letterSpacing: 0.5,
+    color: Colors.mainlyGreen,
+  },
   heading2: {
     ...Typography.Actiontitles,
     textTransform: 'uppercase',
     color: Colors.boldBlue,
     letterSpacing: 0.5,
     marginBottom: 0,
-  },
-  checkbox: {
-    paddingBottom: 20,
   },
   heading3: {
     fontSize: 13,
@@ -386,9 +380,13 @@ export const mdStyles = StyleSheet.create({
   list_item: {
     color: 'white',
   },
-  text: {
+  bullet_list: {
+    marginVertical: 10
+  },
+  body: {
     ...Typography.Bodyregular,
     color: Colors.mainlyGreen,
     marginBottom: 0, // DO NOT CHANGE THIS, it breaks the design
+    marginHorizontal: 0
   },
 });

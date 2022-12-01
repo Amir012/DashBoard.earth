@@ -18,9 +18,9 @@ const ProgramMemberTab = ({ userData }) => {
       </Text>
       {userData?.group?.usersByGroupMemberEntityIdAndActorId.totalCount > 0 ? (
         <View>
-          {userData?.group?.usersByGroupMemberEntityIdAndActorId?.nodes?.map((item) => {
+          {userData?.group?.usersByGroupMemberEntityIdAndActorId?.nodes?.map((item: any) => {
             return (
-              <View style={styles.memberContainer}>
+              <View style={styles.memberContainer} key={item?.id}>
                 {item?.profilePicture?.url ? (
                   <Image style={styles.memberImg} source={{ uri: item?.profilePicture?.url }} />
                 ) : (

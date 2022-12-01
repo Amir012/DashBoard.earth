@@ -54,6 +54,10 @@ const TabItem: React.FC<TabItemProps> = ({
 interface TabProps {
   userData?: any;
   children: (selectedTab: string) => React.ReactNode;
+  actionData?: any;
+  verifyData?: any;
+  trackName?: string;
+  groupName?: string
 }
 
 const ProgramTabBar: React.FC<TabProps> = ({
@@ -71,7 +75,6 @@ const ProgramTabBar: React.FC<TabProps> = ({
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const language = useRecoilState(LanguageData);
   const [progressCount, setProgressCount] = useState();
-  const [verifyDataIs, setVerifyData] = useState();
 
   React.useEffect(() => {
     let dataArr: any = [];
@@ -79,11 +82,11 @@ const ProgramTabBar: React.FC<TabProps> = ({
       actionData?.group?.usersByGroupMemberEntityIdAndActorId?.nodes.length > 0
     ) {
       actionData?.group?.usersByGroupMemberEntityIdAndActorId?.nodes.map(
-        (item) => {
+        (item: any) => {
           if (item?.userActions?.nodes.length > 0) {
-            item?.userActions?.nodes.map((val) => {
+            item?.userActions?.nodes.map((val: any) => {
               if (val?.userActionItems.nodes.length > 0) {
-                val?.userActionItems.nodes.map((data) => {
+                val?.userActionItems.nodes.map((data: any) => {
                   dataArr.push(data);
                 });
               }
@@ -95,12 +98,14 @@ const ProgramTabBar: React.FC<TabProps> = ({
     setProgressCount(dataArr.length);
   }, [actionData]);
 
-  const handler = (trackAction:string) => {
+  const handler = (trackAction: string) => {
     analytics.track(trackAction, { trackName, groupName });
-    Segment?.cio?.track(loggedInUserId,{name:trackAction, data:{
-      trackName,
-      groupName,
-    }});
+    Segment?.cio?.track(loggedInUserId, {
+      name: trackAction, data: {
+        trackName,
+        groupName,
+      }
+    });
   };
 
   const handleProgressPress = () => {
