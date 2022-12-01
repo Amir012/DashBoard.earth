@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, ScrollView, TouchableOpacity, Share, Dimensions } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, Share, Dimensions, Platform } from 'react-native';
 import { styles } from './styles';
 import BackBold from 'assets/svg/BackBold.svg';
 import { default as ProgressImage } from 'react-native-image-progress';
@@ -88,10 +88,18 @@ const PledgeScreen: React.FC<Props> = ({ route, navigation }) => {
   }
   const handlePledgeScreen = async () => {
     handleAnalytics()
-    await Share.share({
-      message: `${title}\n${url}`,
-      url,
-    });
+    if (Platform.OS === "ios") {
+      Share.share({
+        title: `${title}`,
+        message: `${title}`,
+        url,
+      });
+    } else {
+      Share.share({
+        message: `${title}\n${url}`,
+        url,
+      });
+    }
   };
   return (
     <View style={{ backgroundColor: Colors.secondrySkyGround, height: Dimensions.get("screen").height, }}>

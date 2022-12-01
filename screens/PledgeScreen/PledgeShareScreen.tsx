@@ -6,6 +6,7 @@ import {
   TouchableOpacity,
   Image,
   Share,
+  Platform,
 } from "react-native";
 import { mdStyles, styles } from "./styles";
 import Button from "components/Button";
@@ -50,11 +51,18 @@ const PledgeShareScreen: React.FC<Props> = ({ route, navigation }) => {
 
   const handlePledgeScreen = async () => {
     handleAnalytics();
-    return Share.share({
-      title: `${title}`,
-      message: `${title}`,
-      url,
-    });
+    if (Platform.OS === "ios") {
+      Share.share({
+        title: `${title}`,
+        message: `${title}`,
+        url,
+      });
+    } else {
+      Share.share({
+        message: `${title}\n${url}`,
+        url,
+      });
+    }
   };
   return (
     <View style={styles.pledgeSuccessMain}>
