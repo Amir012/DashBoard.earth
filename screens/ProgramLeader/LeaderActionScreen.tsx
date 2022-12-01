@@ -24,8 +24,13 @@ import { useMutation, useQuery } from '@apollo/client';
 import { CURRENT_USER_DATA } from 'modules/Auth';
 import Input from 'components/Input';
 
+interface Props {
+  navigation: any;
+  route: any
+}
+
 const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
-  const [stepDataValue, setStepDataValue] = useState({});
+  const [stepDataValue, setStepDataValue] = useState<any>({});
   const [loading, setLoading] = useState(false);
   const [userName, setUserName] = useState('');
   const loggedInUserId = useRecoilValue(LoggedInUserId);
@@ -39,21 +44,23 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
     fetchPolicy: 'network-only',
   });
 
-  useEffect(()=>{
+  useEffect(() => {
     analyticsCall('action item verification started', stepData);
-  },[stepData])
+  }, [stepData])
 
-  const analyticsCall = (string: any, stepDataResult: any) =>{
+  const analyticsCall = (string: any, stepDataResult: any) => {
     analytics.track(string, {
       $action_title: stepDataResult?.action?.localeStrings?.title || '',
       $action_item_title: stepDataResult?.actionItem?.localeStrings?.callToAction || '',
       $track_name: actionData?.track?.localeStrings?.name || ''
     });
-    Segment?.cio?.track(loggedInUserId,{name:string, data:{
-      $action_title: stepDataResult?.action?.localeStrings?.title || '',
-      $action_item_title: stepDataResult?.actionItem?.localeStrings?.callToAction || '',
-      $track_name: actionData?.track?.localeStrings?.name || ''  
-    }});
+    Segment?.cio?.track(loggedInUserId, {
+      name: string, data: {
+        $action_title: stepDataResult?.action?.localeStrings?.title || '',
+        $action_item_title: stepDataResult?.actionItem?.localeStrings?.callToAction || '',
+        $track_name: actionData?.track?.localeStrings?.name || ''
+      }
+    });
   }
 
   useEffect(() => {
@@ -80,17 +87,17 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
     });
   };
 
-  const setNextItem = (itemValue, string, indexZero) => {
+  const setNextItem = (itemValue: any, string: any, indexZero: any) => {
     setBtnView('');
     if (string === 'next') {
       const stepIndex = allSteps?.findIndex(
-        (item) => item?.id === itemValue?.id
+        (item: any) => item?.id === itemValue?.id
       );
       let stepDataIs = allSteps?.find(
-        (item) => item?.id === allSteps[stepIndex + 1]?.id
+        (item: any) => item?.id === allSteps[stepIndex + 1]?.id
       );
       if (indexZero) {
-        stepDataIs = allSteps?.find((item) => item?.id === allSteps[0]?.id);
+        stepDataIs = allSteps?.find((item: any) => item?.id === allSteps[0]?.id);
       }
       if (stepDataIs?.verified === stepDataIs?.rejected) {
         if (allSteps.length > stepIndex + 1) {
@@ -100,7 +107,7 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
         }
       } else {
         const totalComplete = allSteps?.filter(
-          (item) => item?.verified !== item?.rejected
+          (item: any) => item?.verified !== item?.rejected
         );
         if (totalComplete?.length === allSteps?.length) {
           handleBackNavigation();
@@ -109,7 +116,7 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
         }
       }
     } else {
-      const stepDataIs = allSteps?.find((item) => item?.id === itemValue?.id);
+      const stepDataIs = allSteps?.find((item: any) => item?.id === itemValue?.id);
       setStepDataValue(stepDataIs);
     }
   };
@@ -140,7 +147,7 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
       analyticsCall('action item verification approved', stepDataValue);
       let dataIs = allSteps;
       let updateAllsteps = allSteps?.findIndex(
-        (item) => item?.id === stepDataValue?.id
+        (item: any) => item?.id === stepDataValue?.id
       );
       dataIs[updateAllsteps] = {
         ...stepDataValue,
@@ -162,7 +169,7 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
       analyticsCall('action item verification rejected', stepDataValue);
       let dataIs = allSteps;
       let updateAllsteps = allSteps?.findIndex(
-        (item) => item?.id === stepDataValue?.id
+        (item: any) => item?.id === stepDataValue?.id
       );
       dataIs[updateAllsteps] = {
         ...stepDataValue,
@@ -204,14 +211,16 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
           {formDataEnabled ? (
             <>
               {stepDataValue?.userForms?.nodes[0]?.userAnswers?.nodes?.map(
-                (item) => {
+                (item: any) => {
                   return (
-                    <Input
-                      label={item?.question?.localeStrings?.label}
-                      inputStyle={styles.input}
-                      value={item?.text}
-                      editable={false}
-                    />
+                    <View key={item?.id}>
+                      <Input
+                        label={item?.question?.localeStrings?.label}
+                        inputStyle={styles.input}
+                        value={item?.text}
+                        editable={false}
+                      />
+                    </View>
                   );
                 }
               )}

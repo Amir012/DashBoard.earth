@@ -15,7 +15,6 @@ import { useIsFocused } from '@react-navigation/native';
 import NiceJobCongrats from 'screens/defaultScreen/NiceJobQuantitative';
 import NiceJobModal from 'screens/defaultScreen/niceJobModal';
 import ProgramLeaderDashboard from 'screens/ProgramLeader/ProgramLeaderDashboard';
-import LeaderActionResponse from 'screens/ProgramLeader/LeaderActionResponse';
 import CompostLogScreen from 'screens/ImpactScreens/CompostLogScreen';
 import CompostMoreInfo from 'screens/ImpactScreens/CompostMoreInfo';
 import DefaultCongratsScreen from 'screens/defaultScreen/defaultCongratsScreen';
@@ -156,14 +155,6 @@ function ActionsNavigator({ navigation, route, ...others }) {
         component={ProgramLeaderDashboard}
         options={{
           headerShown: false,
-        }}
-      />
-      <ActionsStack.Screen
-        name='LeaderActionResponse'
-        component={LeaderActionResponse}
-        options={{
-          headerShown: false,
-          gestureEnabled: false,
         }}
       />
     </ActionsStack.Navigator>
