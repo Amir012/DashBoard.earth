@@ -62,13 +62,7 @@ import { USER_INPUT_OBJECT_IMPACTS } from "modules/Objects";
 import SocialCard from "./components/SocialCard";
 import TrackPatners from "components/TrackPatners";
 interface Props {
-  route: {
-    params: {
-      trackId: null;
-      ownerId: null;
-      deepLink: null;
-    };
-  };
+  route: any;
   navigation: any;
 }
 
@@ -79,17 +73,17 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
   const setOwnerId = useSetRecoilState(OwnerID);
   const setTrackId = useSetRecoilState(TrackId);
   const SetuserActionState = useSetRecoilState(userActionState);
-  const [trackDetail, setTrackDetail] = React.useState([]);
+  const [trackDetail, setTrackDetail] = React.useState<any>([]);
   const [impactDataArray, setImpactDataArray] = React.useState([]);
   const [displayOwner, setDisplayOwner] = React.useState("");
   const [goodToKnowList, setGoodToKnowList] = React.useState([]);
-  const [completeActionsData, setCompleteActionsData] = React.useState([]);
+  const [completeActionsData, setCompleteActionsData] = React.useState<any>([]);
   const [getspecificindex, setGetspecificindex] = React.useState(-1);
   const [localeLeaderArray, setLocaleLeaderArray] = React.useState([]);
   const [isLeader, setIsLeader] = React.useState(false);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
-  const trackTypeData = useRecoilValue(TrackTypeData);
-  const objectTypeData = useRecoilValue(ObjectTypeData);
+  const trackTypeData = useRecoilValue<any>(TrackTypeData);
+  const objectTypeData = useRecoilValue<any>(ObjectTypeData);
   const userLocation = useRecoilValue(UserSavedLocation);
   const language = useRecoilState(LanguageData);
   const [colorProps, setColorProps] = React.useState(null);
@@ -97,7 +91,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
   const [indexState, setIndexState] = React.useState(0);
   const ref = React.useRef<FlatList>(null);
   const [createUserMembershipFortrack] = useMutation(ADD_USER_TO_PROGRAM);
-  const [ObjectsData, setObjectsData] = React.useState();
+  const [ObjectsData, setObjectsData] = React.useState<any>();
   const setJoinNewPath = useSetRecoilState(JoinNewPath);
   const impactTitle = LanguageTranslation("IMPACTS", language[0]);
   const impactDescription = LanguageTranslation(
@@ -307,7 +301,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
 
   React.useEffect(() => {
     if (!localeLeaderLoading && localeLeaderData) {
-      let data = getLocaleLeaderData(localeLeaderData, data);
+      let data:any = getLocaleLeaderData(localeLeaderData, 'data');
       setLocaleLeaderArray(data?.localeLeaderArray);
     }
   }, [localeLeaderData, localeLeaderLoading, data]);
@@ -338,7 +332,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
   }, [memberData, memberLoading]);
 
   const setTrackList = (OrgListValue: any) => {
-    let data = getTrackList(OrgListValue);
+    let data:any = getTrackList(OrgListValue);
     setGoodToKnowList(data?.arrayValue);
     setCompleteActionsData(data?.arrayValue);
     setLoadingData(data?.loading);
