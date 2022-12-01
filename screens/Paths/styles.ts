@@ -73,23 +73,53 @@ export const styles = StyleSheet.create({
     marginVertical: 33,
     borderRadius: 44,
     height: 44
-  }
+  },
+
+  // Program Congrats
+  congratsMain: {
+    flex: 1,
+    marginTop: 25,
+    justifyContent: 'space-around',
+    backgroundColor: Colors.boldBlue,
+  },
+  congratsHeaderTitle: {
+    marginTop: 70,
+    color: Colors.warmNaturalType,
+    textAlign: 'center',
+  },
+  congratsDescription: {
+    color: Colors.warmNaturalType,
+    paddingHorizontal: 26,
+    marginTop: 20,
+  },
+  congratsImage: {
+    height: 450,
+    width: '100%',
+    marginTop: 26,
+  },
+  congratsBtn: {
+    backgroundColor: Colors.activeButtonColor,
+    marginTop: 40,
+    marginHorizontal: 29,
+    marginBottom: 62,
+    alignSelf: 'center',
+  },
 });
 
 export const mdStyles = StyleSheet.create({
-  heading1:{
+  heading1: {
     ...Typography.HeadingSmall,
     textTransform: 'uppercase',
     letterSpacing: 0.5,
     color: Colors.mainlyGreen,
   },
-  heading2:{
+  heading2: {
     ...Typography.HeadingSmall,
     textTransform: 'uppercase',
     letterSpacing: 0.5,
     color: Colors.mainlyGreen,
   },
-  heading3:{
+  heading3: {
     ...Typography.HeadingSmall,
     textTransform: 'uppercase',
     letterSpacing: 0.5,
@@ -97,10 +127,10 @@ export const mdStyles = StyleSheet.create({
   },
   list_item: {
     color: 'black',
-    paddingVertical:10
-  },  
+    paddingVertical: 10
+  },
   bullet_list: {
-    marginVertical:10
+    marginVertical: 10
   },
   body: {
     ...Typography.Bodyregular,

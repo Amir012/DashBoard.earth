@@ -116,7 +116,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
         setUserId(userId);
         setUserEmail(email);
         let permission: any;
-        let token: any;
+        let token: any = "";
         let platform: any = Platform.OS;
         try {
           permission = await Notifications.requestPermissionsAsync();
@@ -129,7 +129,9 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
             push_token: token || '',
             email: email,
           });
-          Segment?.cio?.addDevice(userId, token, platform, { primary: true });
+          if(token !== ""){
+            Segment?.cio?.addDevice(userId, token, platform, { primary: true });
+          }
         } else if (permission?.status === "denied") {
           analytics.people_set({ $notifcations_preferences: "no" });
           Segment?.cio?.identify(userId, {

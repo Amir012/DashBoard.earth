@@ -576,6 +576,7 @@ export const GET_PROGRAM_MEMBERS = gql`
           displayName
           profilePicture
           createdAt
+          id
         }
       }
     }
@@ -681,6 +682,7 @@ export const GET_NEED_TO_VERIFY_ACTIONS = gql`
                     nodes {
                       userAnswers {
                         nodes {
+                          id
                           question{
                             localeStrings{
                               label

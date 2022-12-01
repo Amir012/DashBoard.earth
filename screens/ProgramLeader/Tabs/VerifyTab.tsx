@@ -15,6 +15,10 @@ import { analytics } from 'services/analytics';
 import { useSegment } from '../../../hooks/useSegment';
 interface Props {
   trackId: any;
+  userData?: any;
+  trackName?: string;
+  groupId?: string;
+  groupName?: string
 }
 
 const VerifyTab: React.FC<Props> = ({
@@ -30,7 +34,7 @@ const VerifyTab: React.FC<Props> = ({
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const daysAgo = LanguageTranslation('DAYS_AGO', language[0]);
 
-  const handlePress = (item) => {
+  const handlePress = (item: any) => {
     const actionTitle = item?.action?.localeStrings?.title;
     const userActionId = item?.id;
     analytics.track('action verification opened', {
@@ -39,12 +43,14 @@ const VerifyTab: React.FC<Props> = ({
       actionTitle,
       userActionId,
     });
-    Segment?.cio?.track(loggedInUserId,{name:'action verification opened', data:{
-      trackName,
-      groupName,
-      actionTitle,
-      userActionId,
-    }});
+    Segment?.cio?.track(loggedInUserId, {
+      name: 'action verification opened', data: {
+        trackName,
+        groupName,
+        actionTitle,
+        userActionId,
+      }
+    });
     navigation.navigate('ProgramLeaderActionScreen', {
       actionRecord: item,
       trackId,
@@ -53,16 +59,16 @@ const VerifyTab: React.FC<Props> = ({
     });
   };
 
-  const getTotalActionItemCount = (item) => {
+  const getTotalActionItemCount = (item: any) => {
     let emptyArray = item?.userActionItems?.nodes?.filter(
-      (item) => item?.actionItem?.selfVerifiable === false
+      (item: any) => item?.actionItem?.selfVerifiable === false
     );
     return emptyArray?.length;
   };
 
-  const getItemVerified = (item) => {
+  const getItemVerified = (item: any) => {
     let totalCount = item?.userActionItems?.nodes?.filter(
-      (item) => item?.verified !== item?.rejected
+      (item: any) => item?.verified !== item?.rejected
     );
     return totalCount?.length;
   };
@@ -75,14 +81,14 @@ const VerifyTab: React.FC<Props> = ({
         </Text>
         <Text style={[styles.verifySubHeading, Typography.Label]}>
           Respond to all submissions within 2 days
-          {/* {LanguageTranslation('PLEASE_RESPOND_WITHIN_2', language[0])} */}
         </Text>
       </View>
       {userData?.length > 0 ? (
         <View>
-          {userData?.map((item) => {
+          {userData?.map((item: any) => {
             return (
               <TouchableOpacity
+                key={item?.id}
                 style={[
                   styles.verifyContainerMain,
                   {

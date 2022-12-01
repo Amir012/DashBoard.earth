@@ -50,7 +50,6 @@ import { analytics } from "services/analytics";
 import { ActivityIndicator } from "react-native-paper";
 import Colors from "constants/Colors";
 import { LanguageTranslation } from "utils/LanguageData";
-import ProgramActionCard from "../Program/components/ProgramActionCard";
 import WhoCompleted from "components/WhoCompleted";
 import TrackPatners from "components/TrackPatners";
 import Typography from "constants/Typography";
@@ -324,7 +323,7 @@ const PathOnboarding = ({ navigation, route }) => {
             (item) => item?.id == ParamsList?.trackId
           );
           if (ProgramData) {
-            navigation.navigate("ProgramDetailScreen", {
+            navigation.navigate("PathPreviewScreen", {
               param: ProgramData,
               GroupsData,
               deepLink: true,
@@ -365,7 +364,7 @@ const PathOnboarding = ({ navigation, route }) => {
   }, [programsList]);
 
   const flatListHeader = () => {
-    return(
+    return (
       <View>
         <Text style={styles.pathOnboardingHeading}>
           {allPathTitle ? allPathTitle : "All Paths"}
@@ -385,12 +384,12 @@ const PathOnboarding = ({ navigation, route }) => {
     )
   }
 
-  const getPartnerUser = (item:any, String: string) =>{
-    let array:any = [];
-    if(String === "TrackPatners"){
-      item?.partnerTrue?.nodes?.map((a:any) => array.push({...a.user, id:a.id}));
-    }else{
-      item?.userTracks?.nodes?.map((a:any) => array.push({...a.user, id:a.id}));
+  const getPartnerUser = (item: any, String: string) => {
+    let array: any = [];
+    if (String === "TrackPatners") {
+      item?.partnerTrue?.nodes?.map((a: any) => array.push({ ...a.user, id: a.id }));
+    } else {
+      item?.userTracks?.nodes?.map((a: any) => array.push({ ...a.user, id: a.id }));
     }
     return array;
   }

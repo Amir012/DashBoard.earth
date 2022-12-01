@@ -20,7 +20,7 @@ import SendEmailScreen from "screens/Auth/sendEmail";
 import WebViewScreen from "screens/WebViewScreen";
 import ActionScreen from "screens/ActionScreen";
 import AppUpdateScreen from "screens/OnboardingScreens/AppUpdateScreen";
-import GreatJobOverlay from "screens/MapScreen/components/WellDoneOverlay/GreatJobOverlay";
+import GreatJobOverlay from "screens/defaultScreen/GreatJobOverlay";
 import MoreInfoActionDetail from "screens/ActionScreen/components/MoreInfoActionDetail";
 import DetailPhotoUpload from "screens/ActionScreen/components/DetailPhotoUpload";
 import RegisterYourTree from "screens/ActionScreen/components/RegisterYourTree";
@@ -33,8 +33,6 @@ import { useSegment } from "hooks/useSegment";
 import BottomTabNavigator from "./tabs";
 import LinkingConfiguration from "./LinkingConfiguration";
 import { MainNavigation } from "./MainNavigator";
-import ProgramScreen from "screens/Program/ProgramScreen";
-import ProgramDetailsScreen from "screens/Program/components/ProgramDetailsScreen";
 import ProgramCongrats from "screens/Paths/ProgramCongrats";
 import WelcomeScreen from "screens/Auth/WelcomeScreen";
 import OnboardingLetsGo from "screens/OnboardingScreens/onboardingLetsGo";
@@ -53,9 +51,9 @@ import ResubmitScreen from "screens/PhotoUploadScreen/ResubmitScreen";
 import ActionLocationNeededScreen from "screens/PhotoUploadScreen/ActionLocationNeededScreen";
 import PhotoUploadSuccessScreen from "screens/PhotoUploadScreen/PhotoUploadSuccessScreen";
 import FormActionScreen from "screens/FormActionScreen";
-import NiceJobCongrats from "screens/MapScreen/components/WellDoneOverlay/NiceJobQuantitative";
+import NiceJobCongrats from "screens/defaultScreen/NiceJobQuantitative";
 import YardTreeHomeScreen from "screens/ActionScreen/YardTreeFlow/YardTreeHomeScreen";
-import NiceJobModal from "screens/MapScreen/components/WellDoneOverlay/niceJobModal";
+import NiceJobModal from "screens/defaultScreen/niceJobModal";
 import PhotoLocationUpdate from "screens/PhotoUploadScreen/PhotoLocationUpdate";
 import DeleteConfirmationScreen from "screens/Profile/AccountDeletion/ConfirmationScreen";
 import DefaultCongratsScreen from "screens/defaultScreen/defaultCongratsScreen";
@@ -391,26 +389,11 @@ const RootNavigator = () => {
         }}
       />
       <Stack.Screen
-        name="ProgramSelection"
-        component={ProgramScreen}
-        options={{
-          headerShown: false,
-          gestureEnabled: false,
-        }}
-      />
-      <Stack.Screen
         name="PledgeScreen"
         component={PledgeScreen}
         options={{
           headerShown: false,
           gestureEnabled: false,
-        }}
-      />
-      <Stack.Screen
-        name="ProgramDetailScreen"
-        component={ProgramDetailsScreen}
-        options={{
-          headerShown: false,
         }}
       />
       <Stack.Screen
