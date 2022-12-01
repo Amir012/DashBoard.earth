@@ -19,12 +19,12 @@ const VersionThreeCard: React.FC<Props> = ({
 
   const getImpactDiscription = (item: any, getDiscripion: any) => {
     let discription = '';
-    item?.actionImpacts?.nodes?.map(({ impact }) => {
-      impact?.dataTags?.map((value: any) => {
+    item?.actionImpacts?.nodes?.map((val: any) => {
+      val?.impact?.dataTags?.map((value: any) => {
         const tag = value.substr(value.length - 4, value.length - 1);
         if (tag === 'text') {
           discription =
-            getDiscripion === 'discripion' ? impact?.description : impact?.richDescription;
+            getDiscripion === 'discripion' ? val?.impact?.description : val?.impact?.richDescription;
         }
       });
     });
@@ -33,11 +33,11 @@ const VersionThreeCard: React.FC<Props> = ({
 
   const getImpactIcon = (item: any) => {
     let icon = null;
-    item?.actionImpacts?.nodes?.map(({ impact }) => {
-      impact?.dataTags?.map((value: any) => {
+    item?.actionImpacts?.nodes?.map((val: any) => {
+      val?.impact?.dataTags?.map((value: any) => {
         const tag = value.substr(value.length - 4, value.length - 1);
         if (tag === 'text') {
-          icon = impact?.icon?.url;
+          icon = val?.impact?.icon?.url;
         }
       });
     });

@@ -13,7 +13,6 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     right: -6,
     bottom: 26,
-    // top: 36,
   },
   youScreenBackButton: {
     marginHorizontal: 26,

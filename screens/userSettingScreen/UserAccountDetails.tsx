@@ -45,6 +45,8 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
   const [zipError, setZipError] = useState('');
   const [apt, setApt] = useState('');
   const [focus, setFocus] = useState(false);
+  const [updateProfileData] = useMutation(UPDATE_USER_PROFILE_DATA);
+  const [updateUser] = useMutation(UPDATE_USER);
 
   const { data: userData, loading: loadingUserData } = useQuery(
     CURRENT_USER_DATA,
@@ -52,9 +54,6 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
       fetchPolicy: 'network-only',
     }
   );
-
-  const [updateProfileData] = useMutation(UPDATE_USER_PROFILE_DATA);
-  const [updateUser] = useMutation(UPDATE_USER);
 
   useEffect(() => {
     if (userData) {
