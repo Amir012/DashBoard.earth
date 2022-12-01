@@ -96,6 +96,7 @@ const ProgramDetailActionCard: React.FC<Props> = ({
       showsHorizontalScrollIndicator={false}
       contentContainerStyle={{ marginLeft: 10, paddingRight: 16 }}
       data={completeActionsData || []}
+      keyExtractor={(item) => item?.action?.id || item?.id}
       renderItem={({ item }: any) => (
         <View style={{ flexDirection: 'row' }}>
           {item?.tag === 'Event' ? (
@@ -132,7 +133,6 @@ const ProgramDetailActionCard: React.FC<Props> = ({
           )}
         </View>
       )}
-      keyExtractor={(item: { id: string }) => item.id}
     />
   );
 };

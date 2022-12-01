@@ -81,6 +81,7 @@ const ObjectCard: React.FC<Props> = ({ data, ObjectImpact, loading }) => {
         scrollEnabled={false}
         showsVerticalScrollIndicator={false}
         data={data}
+        keyExtractor={(item) => item.id}
         renderItem={({ item }: any) => {
           return (
             <>
@@ -131,7 +132,6 @@ const ObjectCard: React.FC<Props> = ({ data, ObjectImpact, loading }) => {
             </>
           );
         }}
-        keyExtractor={(item: { id: string }) => item.id}
       />
     </>
   );

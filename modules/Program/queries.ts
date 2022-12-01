@@ -25,6 +25,7 @@ export const GET_GROUPS = gql`
 export const GET_PROGRAM_TRACK_MEMBERS = gql`
   query GetProgramTrackMembers($trackId: UUID!) {
     track(id: $trackId) {
+      id
       userTracks(
         condition: { isPartner: false }
         orderBy: CREATED_AT_DESC

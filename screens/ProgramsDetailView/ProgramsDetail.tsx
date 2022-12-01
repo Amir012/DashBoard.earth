@@ -292,7 +292,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
           (val: any) => val?.type?.name === item?.name
         );
         if (result.length > 0) {
-          ObjectData.push({ nodes: [...result], objectType: item?.name });
+          ObjectData.push({ nodes: [...result],id:item?.id, objectType: item?.name });
         }
       });
       setObjectsData(ObjectData);
@@ -569,7 +569,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
                           </Text>
                         </View>
                       )}
-                      keyExtractor={(item: { id: string }) => item.id}
+                      keyExtractor={(item) => item?.id}
                     />
                   </View>
                 </>
