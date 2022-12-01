@@ -14,7 +14,6 @@ import * as ImageManipulator from 'expo-image-manipulator';
 import { useMutation } from '@apollo/client';
 import {
   CURRENT_USER_DATA,
-  CURRENT_USER_DATA_AND_TREES,
   USER_PROFILE_PICTURE,
 } from '../../modules/Auth';
 import { ActivityIndicator } from 'react-native-paper';

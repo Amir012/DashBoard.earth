@@ -319,9 +319,7 @@ const YouScreen: React.FC<Props> = ({ navigation }) => {
             <>
               {TotalCountData?.userTracks?.totalCount === 0 &&
                 TotalCountData?.user?.userSavedActions?.totalCount === 0 ? (
-                <NoProgramCard
-                // onPress={() => navigation.navigate('ProgramDiscoveryList')}
-                />
+                <NoProgramCard />
               ) : TotalCountData?.userTracks?.totalCount > 0 ? (
                 <YouImpactDetailScreen
                   impactData={filteredImpactdata}
