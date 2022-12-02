@@ -27,15 +27,18 @@ import { styles } from './styles';
 import { GET_USER_LOCATION } from 'modules/Program';
 import LoadingButton from 'components/LoadinButton';
 
-interface Props {}
+interface Props {
+  navigation: any;
+  paramValues: any
+}
 
 const UpdateUserLocation: React.FC<Props> = ({ navigation, paramValues }) => {
   const language = useRecoilState(LanguageData);
   const [apt, setApt] = useState('');
   const [zipCode, setZip] = useState('');
   const [loadingMutation, setLoadingMutation] = useState(false);
-  const [Coordinates, setCoordinates] = useState(null);
-  const [locationTypeId, setLocationTypeId] = useState(null);
+  const [Coordinates, setCoordinates] = useState<any>(null);
+  const [locationTypeId, setLocationTypeId] = useState<any>(null);
   const locationTypeData = useRecoilValue(LocationTypeData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const [UpdateUserSetting] = useMutation(UPDATE_USER_SETTINGS);
@@ -51,7 +54,7 @@ const UpdateUserLocation: React.FC<Props> = ({ navigation, paramValues }) => {
   });
 
   React.useEffect(() => {
-    let typeId = locationTypeData?.find((locationType) => locationType?.name === 'home');
+    let typeId = locationTypeData?.find((locationType: any) => locationType?.name === 'home');
     if (typeId) {
       setLocationTypeId(typeId);
     }
@@ -110,8 +113,8 @@ const UpdateUserLocation: React.FC<Props> = ({ navigation, paramValues }) => {
   return (
     <Screen style={styles.updateLocationContainer}>
       <SafeAreaView style={styles.updateLocationContainer}>
-        <KeyboardAvoidingView 
-          behavior={Platform.OS === "ios" ? "padding" : "height"} 
+        <KeyboardAvoidingView
+          behavior={Platform.OS === "ios" ? "padding" : "height"}
           style={styles.updateLocationScreen}>
           <ScrollView style={styles.updateLocationScrollView} keyboardShouldPersistTaps="handled">
             <TouchableOpacity onPress={() => navigation.goBack()}>

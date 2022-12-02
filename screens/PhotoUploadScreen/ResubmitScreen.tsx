@@ -1,16 +1,15 @@
 import React, { useEffect, useState } from 'react';
-import { SafeAreaView, ScrollView, Image, Text, TouchableOpacity, View } from 'react-native';
+import { ScrollView, Image, Text, TouchableOpacity, View } from 'react-native';
 import Button from 'components/Button';
 import BackIcon from 'assets/svg/back.svg';
 import { LanguageData, PhotoUploadParams, FromYouTab, LoggedInUserId } from 'services/state';
-import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
+import { useRecoilValue, useSetRecoilState } from 'recoil';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { styles } from './styles';
 import * as Location from 'expo-location';
 import { useMutation } from '@apollo/client';
 import { CreateObject, AddAttributes } from 'modules/Objects/mutations';
 import { OBJECT_LIST } from 'modules/Objects';
-import { CURRENT_USER_DATA_AND_TREES } from 'modules/Auth';
 import { analytics } from 'services/analytics';
 import {
   ACTION_DETAILS,
@@ -25,10 +24,13 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import moment from 'moment';
 import LoadingButton from 'components/LoadinButton';
 
-interface Props {}
+interface Props {
+  route: any;
+  navigation: any
+}
 
 const ResubmitScreen: React.FC<Props> = ({ route, navigation }) => {
-  const paramValues = useRecoilValue(PhotoUploadParams);
+  const paramValues = useRecoilValue<any>(PhotoUploadParams);
   const photoUploadParam = useSetRecoilState(PhotoUploadParams);
   const {
     title,
@@ -53,13 +55,13 @@ const ResubmitScreen: React.FC<Props> = ({ route, navigation }) => {
 
   useEffect(() => {
     (async () => {
-      let locationData = await Location.getCurrentPositionAsync({});
+      let locationData: any = await Location.getCurrentPositionAsync({});
       setLatitude(locationData?.coords?.latitude);
       setLongitude(locationData?.coords?.longitude);
     })();
   }, []);
 
-  const analyticsCall = (actionName) => {
+  const analyticsCall = (actionName: any) => {
     analytics.track(actionName, {
       validationDetail: analyticsData?.validationDetail,
       actionTitle: analyticsData?.actionTitle,
@@ -68,14 +70,16 @@ const ResubmitScreen: React.FC<Props> = ({ route, navigation }) => {
       validationStatus: 0,
       userActionId: analyticsData?.userActionId,
     });
-    Segment?.cio?.track(loggedInUserId, {name:actionName, data:{
-      validationDetail: analyticsData?.validationDetail,
-      actionTitle: analyticsData?.actionTitle,
-      actionItemDescription: analyticsData?.actionItemDescription,
-      actionItemType: analyticsData?.actionItemType,
-      validationStatus: 0,
-      userActionId: analyticsData?.userActionId,
-    }});
+    Segment?.cio?.track(loggedInUserId, {
+      name: actionName, data: {
+        validationDetail: analyticsData?.validationDetail,
+        actionTitle: analyticsData?.actionTitle,
+        actionItemDescription: analyticsData?.actionItemDescription,
+        actionItemType: analyticsData?.actionItemType,
+        validationStatus: 0,
+        userActionId: analyticsData?.userActionId,
+      }
+    });
   };
 
   const [createTree] = useMutation(CreateObject, {
@@ -103,7 +107,7 @@ const ResubmitScreen: React.FC<Props> = ({ route, navigation }) => {
       }).then((res) => {
         treeIdIs = res?.data?.createObject?.object?.id;
       });
-      selectedSpecies?.map(async (item) => {
+      selectedSpecies?.map(async (item: any) => {
         await addAtributes({
           variables: {
             text: item?.name,
@@ -113,7 +117,6 @@ const ResubmitScreen: React.FC<Props> = ({ route, navigation }) => {
             attrId: item?.attributeId, // species
             valueId: item?.id, // which species
           },
-          refetchQueries: [CURRENT_USER_DATA_AND_TREES],
         });
       });
       await completeUserAction({
@@ -130,13 +133,15 @@ const ResubmitScreen: React.FC<Props> = ({ route, navigation }) => {
       analytics.track(actionName, {
         title: title,
       });
-      Segment?.cio?.track(loggedInUserId, {name:actionName, data:{
-        title: title,
-      }});
+      Segment?.cio?.track(loggedInUserId, {
+        name: actionName, data: {
+          title: title,
+        }
+      });
     }
   };
 
-  const handlePress = async (treeIdIs) => {
+  const handlePress = async (treeIdIs: any) => {
     let finalDate = null;
     let d = new Date();
     const orignalDate = moment(d).format('YYYY-MM-DD');
@@ -145,7 +150,7 @@ const ResubmitScreen: React.FC<Props> = ({ route, navigation }) => {
     finalDate = date;
     callSegmentForPhoto('action item - verification photo upload started');
     const SelectedUserActionItem = userActionList.find(
-      (item) => item?.actionItem?.id === stepData.id
+      (item: any) => item?.actionItem?.id === stepData.id
     );
     if (treeIdIs) {
       await updatePicture({
@@ -190,7 +195,6 @@ const ResubmitScreen: React.FC<Props> = ({ route, navigation }) => {
         }
       })
       .catch((error) => {
-        // navigation.navigate('ActionScreen', { id: actionId });
       });
   };
 
@@ -239,14 +243,12 @@ const ResubmitScreen: React.FC<Props> = ({ route, navigation }) => {
           <View style={styles.resubmitValidationBtn}>
             <Text style={styles.resubmitValidationBtnText}>
               Continue anyway
-              {/* {LanguageTranslation('PHOTO_SUBMIT', language[0])} */}
             </Text>
           </View>
         ) : (
           <TouchableOpacity style={styles.resubmitValidationBtn} onPress={handleGetStarted}>
             <Text style={styles.resubmitValidationBtnText}>
               Continue anyway
-              {/* {LanguageTranslation('PHOTO_SUBMIT', language[0])} */}
             </Text>
           </TouchableOpacity>
         )}
