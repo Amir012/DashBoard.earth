@@ -1,9 +1,9 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useApolloClient, useLazyQuery, useQuery } from "@apollo/client";
-import { Platform, AppState, Linking } from "react-native";
+import { Platform, AppState } from "react-native";
 import { ACCESS_TOKEN } from "services/storage";
-import { useRecoilValue, useSetRecoilState } from "recoil";
+import { useSetRecoilState } from "recoil";
 import BottomTabNavigator from "./tabs";
 import * as Updates from "expo-updates";
 import {
@@ -47,7 +47,6 @@ Notifications.setNotificationHandler({
 });
 
 export const MainNavigation = ({ navigation }) => {
-  const appState = useRef(AppState.currentState);
   const client = useApolloClient();
   const [isLoggedIn, setLoggedIn] = useState(null);
   const [isAddress, setAddress] = useState(null);
