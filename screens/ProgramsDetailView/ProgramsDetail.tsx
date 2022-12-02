@@ -210,7 +210,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
       let array = [];
       let combindedArray = [];
       array = [...goodToKnowList];
-      const MatureTreeSata = MatureTreeRecuringCA(objectTypeData, TreesData);
+      const MatureTreeSata:any = MatureTreeRecuringCA(objectTypeData, TreesData);
       const { matureActionsArray } = MatureTreeSata;
       combindedArray = [...matureActionsArray];
       array = [...array, ...matureActionsArray];
@@ -564,7 +564,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
                           </Text>
                         </View>
                       )}
-                      keyExtractor={(item) => item?.id}
+                      keyExtractor={(item:any) => item?.id}
                     />
                   </View>
                 </>

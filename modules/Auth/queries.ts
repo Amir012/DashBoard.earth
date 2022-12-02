@@ -152,7 +152,6 @@ query SavedActionsForMyDashboard(
   $offset: Int!
 ) {
   user(id: $userId) {
-    __typename
     id
     userSavedActions(
       first: $first

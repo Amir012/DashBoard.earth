@@ -233,7 +233,6 @@ export const GET_USER_ACTIONS_TOTAL_COUNT = gql`
       }
     }
     user(id: $userId) {
-      id
       userActions(orderBy: CREATED_AT_DESC, first: $first, condition: { complete: true }) {
         totalCount
         nodes{

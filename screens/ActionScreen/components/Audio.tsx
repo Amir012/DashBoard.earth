@@ -15,7 +15,7 @@ import { useRecoilValue } from 'recoil';
 
 interface Props {
   image: string;
-  audio: ActionItem;
+  audio: any;
 }
 
 const AudioAction: React.FC<Props> = ({ audio, image }) => {
