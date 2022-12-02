@@ -101,39 +101,6 @@ export const CURRENT_USER_DATA = gql`
         lastName
         zip
       }
-      userSavedActions {
-        totalCount
-      }
-    }
-  }
-`;
-
-// move this to trees later
-export const CURRENT_USER_DATA_AND_TREES = gql`
-  query getGetCurrentUserAndTreesQuery($userId: UUID!) {
-    user(id: $userId) {
-      displayName
-      profilePicture
-      userActions(condition: { complete: true }) {
-        totalCount
-      }
-      userSetting {
-        zip
-      }
-      userSavedActions {
-        totalCount
-      }
-    }
-    objects(
-      condition: {
-        typeId: "3b71372f-777a-5d81-ac75-7ab1616c30d5"
-        ownerId: $userId
-      }
-    ) {
-      totalCount
-      nodes {
-        name
-      }
     }
   }
 `;

@@ -20,7 +20,6 @@ import { default as ProgressImage } from 'react-native-image-progress';
 import { LanguageData, LoggedInUserId, ObjectTypeData, PhotoUploadParams } from 'services/state';
 import Typography from 'constants/Typography';
 import { AddAttributes, CreateObject } from 'modules/Objects';
-import { CURRENT_USER_DATA_AND_TREES } from 'modules/Auth';
 import { COMPLETE_USER_ACTION } from 'modules/Actions';
 import { GET_PROGRAM_TRACKS, GET_PROGRAM_TRACK_ACTIONS, GET_SINGLE_TRACK_NAME } from 'modules/Program';
 import LoadingButton from 'components/LoadinButton';
@@ -159,7 +158,6 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
               attrId: item?.attributeId, // species
               valueId: item?.id, // which species
             },
-            refetchQueries: [CURRENT_USER_DATA_AND_TREES],
           });
         });
         await completeUserAction({

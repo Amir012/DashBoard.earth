@@ -26,6 +26,7 @@ export const CALENDAR_TASK = gql`
 export const IMPACT_DETAILS = gql`
   query getImpactDetail($actionId: UUID!) {
     action(id: $actionId) {
+      id
       impactsByActionImpactActionIdAndImpactId {
         nodes {
           localeStrings {
@@ -52,8 +53,10 @@ export const IMPACT_DETAILS = gql`
 export const ALL_TRACKS_BY_ACTION = gql`
   query getAllTracksByActions($actionId: UUID!) {
     action(id: $actionId) {
+      id
       trackActions {
         nodes {
+          id
           track {
             name
           }
@@ -184,6 +187,7 @@ export const ACTION_DETAILS = gql`
       }
     }
     userFilterActions: getCurrentUser {
+      id
       userSavedActions {
         nodes {
           id
@@ -479,10 +483,10 @@ export const INCOMPLETE_USER_ACTIONS = gql`
       filter: { complete: { equalTo: false } }
     ) {
       nodes {
+        id
         object {
           id
         }
-        id
       }
     }
   }
@@ -494,6 +498,9 @@ export const GET_COMPLETED_ACTION_TOTAL = gql`
       filter: { complete: { equalTo: true } }
     ) {
       totalCount
+      nodes{
+        id
+      }
     }
   }
 `;
@@ -586,6 +593,7 @@ export const GET_USER_TRACKS = gql`
 export const GET_USER_NAME = gql`
 query getUserName($userId:UUID!){
   user(id:$userId){
+    id
     displayName
   }
 }

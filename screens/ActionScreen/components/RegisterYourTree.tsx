@@ -36,7 +36,6 @@ import { OBJECT_LIST } from 'modules/Objects';
 import Screen from 'components/Screen';
 import Modal from 'react-native-modal';
 import get from 'lodash.get';
-import { CURRENT_USER_DATA_AND_TREES } from 'modules/Auth';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { useRecoilState, useRecoilValue } from 'recoil';
 import { LanguageData, LoggedInUserId, OwnerID, TrackTypeData } from 'services/state';
@@ -181,7 +180,6 @@ const RegisterYourTree: React.FC<Props> = ({ navigation, route }) => {
       refetchQueries: [
         GET_PROGRAM_TRACK_ACTIONS,
         GET_PROGRAM_OBJECT_CARE_ACTIONS,
-        CURRENT_USER_DATA_AND_TREES,
         INCOMPLETE_USER_ACTIONS,
       ],
     }).then((response) => {
@@ -208,7 +206,6 @@ const RegisterYourTree: React.FC<Props> = ({ navigation, route }) => {
           attrId: '393ff77f-40d3-55de-93db-0a53969b400b', // species
           valueId: selectedSpeciesId, // which species
         },
-        refetchQueries: [CURRENT_USER_DATA_AND_TREES],
       }).then((response) => {
         getProgramTreeCare({
           variables: { trackId, userId: loggedInUserId, orgId: ownerId, typeId: trackTypeData?.id },

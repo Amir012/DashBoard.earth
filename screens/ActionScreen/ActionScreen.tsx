@@ -34,7 +34,6 @@ import {
   GET_COMPLETED_ACTION_TOTAL,
   ALL_TRACKS_BY_ACTION,
 } from 'modules/Actions';
-import { CURRENT_USER_DATA_AND_TREES, USER_ID } from 'modules/Auth';
 import Colors from 'constants/Colors';
 import Screen from 'components/Screen';
 import {
@@ -79,10 +78,10 @@ interface Props {
 }
 
 const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
-  const getLocationForBounds = useRecoilValue(UserSavedBounds);
-  const SetBranchDeepLink = useSetRecoilState(hasBranchDeepLink);
-  const getObjectList = useRecoilValue(ObjectArrayList);
-  const setFromYouTab = useSetRecoilState(FromYouTab);
+  const getLocationForBounds = useRecoilValue<any>(UserSavedBounds);
+  const SetBranchDeepLink = useSetRecoilState<any>(hasBranchDeepLink);
+  const getObjectList = useRecoilValue<any>(ObjectArrayList);
+  const setFromYouTab = useSetRecoilState<any>(FromYouTab);
   let trackId: any = useRecoilValue(TrackId);
   const { Segment } = useSegment();
 
@@ -97,9 +96,6 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   let Saved: any;
   let trackName: any;
   let previousScreen: any = 'ProgramDetailScreen';
-  if (route && route.state) {
-    id = route?.state?.routes[0]?.name;
-  }
   if (route?.params) {
     id = getObjectList?.id || route?.params?.id;
     latest = route?.params?.latest;
@@ -279,14 +275,15 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const userActionSaveId = useMemo(() => {
     const userSavedActions =
-      data?.userFilterActions?.userSavedActions?.nodes.filter(
+      data?.userFilterActions?.userSavedActions?.nodes?.find(
         (node: any) => node.actionId === id
       );
-    if (userSavedActions && userSavedActions[0]) {
-      return userSavedActions[0].id;
+    if (userSavedActions) {
+      return userSavedActions?.id;
     }
     return null;
   }, [data, id]);
+  
   const [complete] = useMutation(COMPLETE_ACTION);
   const [treesCompletion] = useMutation(TREES_COMPLETE_ACTION);
 
@@ -380,10 +377,13 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const [completedSteps, setCompletedSteps] = useState<Array<string>>([]);
-  const completors = useMemo(
-    () => data?.action?.userActions?.nodes.map((a) => a.user),
-    [data]
-  );
+
+  const completors = useMemo(() => {
+    let array: any = [];
+    data?.action?.userActions?.nodes?.map((a: any) => array.push({ ...a.user, id: a.id }));
+    return array;
+  }, [data]);
+  
   const steps = useMemo(() => {
     let stepData = data?.action?.actionItems?.nodes;
     if (data?.action?.actionItems?.nodes?.length > 0) {
@@ -434,7 +434,6 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         GET_PROGRAM_IMPACTS_LIST,
         GET_PROGRAM_TRACKS,
         GET_PROGRAM_OBJECT_CARE_ACTIONS,
-        CURRENT_USER_DATA_AND_TREES,
         INCOMPLETE_USER_ACTIONS,
       ],
     }).then(async (response) => {
@@ -499,7 +498,6 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
           GET_PROGRAM_TRACKS,
           GET_PROGRAM_OBJECT_CARE_ACTIONS,
           INCOMPLETE_USER_ACTIONS,
-          CURRENT_USER_DATA_AND_TREES,
         ],
       });
     }

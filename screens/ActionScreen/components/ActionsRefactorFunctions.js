@@ -1,5 +1,5 @@
 import { ACTION_DETAILS } from 'modules/Actions';
-import { CURRENT_USER_DATA_AND_TREES, SAVED_USER_ACTION } from 'modules/Auth';
+import { SAVED_USER_ACTION } from 'modules/Auth';
 import { GET_PROGRAM_OBJECT_CARE_ACTIONS } from 'modules/Program';
 import { analytics } from 'services/analytics';
 import { useSegment } from 'hooks/useSegment';
@@ -67,7 +67,6 @@ export const HandlePressSave = async (
         ACTION_DETAILS,
         SAVED_USER_ACTION,
         GET_PROGRAM_OBJECT_CARE_ACTIONS,
-        CURRENT_USER_DATA_AND_TREES,
       ],
     });
     analytics.people_increment({
@@ -101,7 +100,6 @@ export const HandlePressSave = async (
         ACTION_DETAILS,
         SAVED_USER_ACTION,
         GET_PROGRAM_OBJECT_CARE_ACTIONS,
-        CURRENT_USER_DATA_AND_TREES,
       ],
     });
   }

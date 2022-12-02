@@ -15,7 +15,7 @@ import Modal from 'react-native-modal';
 import LoadingButton from 'components/LoadinButton';
 import { AntDesign } from '@expo/vector-icons';
 import { UPDATE_USER_ACTION_OBJECT } from 'modules/Objects';
-import { COMPLETED_USER_ACTION, CURRENT_USER_DATA_AND_TREES } from 'modules/Auth';
+import { COMPLETED_USER_ACTION } from 'modules/Auth';
 import { useMutation, useQuery } from '@apollo/client';
 import {
   ImpactValue,
@@ -133,7 +133,6 @@ const CompostLogScreen: React.FC<Props> = ({ navigation, route }) => {
             COMPLETED_USER_ACTION,
             GET_PROGRAM_OBJECT_CARE_ACTIONS,
             INCOMPLETE_USER_ACTIONS,
-            CURRENT_USER_DATA_AND_TREES,
           ],
         });
       } else {
@@ -152,7 +151,6 @@ const CompostLogScreen: React.FC<Props> = ({ navigation, route }) => {
             GET_PROGRAM_OBJECT_CARE_ACTIONS,
             INCOMPLETE_USER_ACTIONS,
             COMPLETED_USER_ACTION,
-            CURRENT_USER_DATA_AND_TREES,
           ],
         });
       }
