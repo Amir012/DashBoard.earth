@@ -33,7 +33,7 @@ export const styles = StyleSheet.create({
   },
   myPathContainer: {
     marginHorizontal: 26,
-    marginBottom:24,
+    marginBottom: 24,
     borderRadius: 10,
     backgroundColor: Colors.warmNeutralGround,
   },

@@ -12,6 +12,11 @@ import Colors from 'constants/Colors';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
 import Modal from 'react-native-modal';
+import LoadingButton from 'components/LoadinButton';
+import { AntDesign } from '@expo/vector-icons';
+import { UPDATE_USER_ACTION_OBJECT } from 'modules/Objects';
+import { COMPLETED_USER_ACTION, CURRENT_USER_DATA_AND_TREES } from 'modules/Auth';
+import { useMutation, useQuery } from '@apollo/client';
 import {
   ImpactValue,
   LanguageData,
@@ -20,7 +25,6 @@ import {
   TrackId,
   TrackTypeData,
 } from 'services/state';
-import { useMutation, useQuery } from '@apollo/client';
 import {
   GET_PROGRAM_OBJECT_CARE_ACTIONS,
   GET_PROGRAM_TRACK_ACTIONS,
@@ -32,10 +36,12 @@ import {
   COMPLETE_USER_ACTION_FOR_COMPOST_WITHOUT_OBJECT,
   INCOMPLETE_USER_ACTIONS,
 } from 'modules/Actions';
-import LoadingButton from 'components/LoadinButton';
-import { AntDesign } from '@expo/vector-icons';
-import { UPDATE_USER_ACTION_OBJECT } from 'modules/Objects';
-import { COMPLETED_USER_ACTION, CURRENT_USER_DATA_AND_TREES } from 'modules/Auth';
+
+
+interface Props {
+  navigation: any;
+  route: any
+}
 
 const CompostLogScreen: React.FC<Props> = ({ navigation, route }) => {
   const setImpactValue = useSetRecoilState(ImpactValue);
@@ -69,11 +75,11 @@ const CompostLogScreen: React.FC<Props> = ({ navigation, route }) => {
       let ObjectData: any = [];
       const objectType = ObjectType;
       if (ObjectType !== undefined) {
-        objectTypeData?.map((item:any) => {
+        objectTypeData?.map((item: any) => {
           TreesData?.track.objects?.nodes.map(
-            (val:any) => {
+            (val: any) => {
               if (val?.type?.name === item?.name && objectType === val?.type?.name) {
-                  ObjectData.push({ ...val, objectType: item?.name });
+                ObjectData.push({ ...val, objectType: item?.name });
               }
             }
           );
@@ -81,7 +87,7 @@ const CompostLogScreen: React.FC<Props> = ({ navigation, route }) => {
       } else {
         ObjectData = null;
       }
-      if(ObjectData?.length > 1){
+      if (ObjectData?.length > 1) {
         setEnableButton(true);
       }
       setObjectsData(ObjectData);
@@ -95,7 +101,7 @@ const CompostLogScreen: React.FC<Props> = ({ navigation, route }) => {
     setImpactValue(compostAmount);
     if (compostAmount) {
       const SelectedUserActionItem = data?.userAction?.userActionItems?.nodes.find(
-        (item:any) => item?.actionItem?.id === stepData.id
+        (item: any) => item?.actionItem?.id === stepData.id
       );
       setLoading(true);
       if (ObjectsData) {
@@ -160,7 +166,7 @@ const CompostLogScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   };
 
-  const selectObject = (item:any) => () => {
+  const selectObject = (item: any) => () => {
     setObject(item);
     setEnableButton(false);
     setVisible(false);
@@ -170,7 +176,7 @@ const CompostLogScreen: React.FC<Props> = ({ navigation, route }) => {
     navigation.goBack();
   };
 
-  const setOnchangeText = (text:any) => {
+  const setOnchangeText = (text: any) => {
     const re = /^[0-9\b]+$/
     if (text === '' || re.test(text)) {
       setCompostAmount(text);
@@ -178,9 +184,9 @@ const CompostLogScreen: React.FC<Props> = ({ navigation, route }) => {
   }
 
   const getButtonStatus = () => {
-    if(!compostAmount){
+    if (!compostAmount) {
       return true
-    }else if(enableButton){
+    } else if (enableButton) {
       return true
     }
     return false
@@ -248,7 +254,7 @@ const CompostLogScreen: React.FC<Props> = ({ navigation, route }) => {
               <View style={styles.modal}>
                 <Center>
                   {ObjectsData ? (
-                    ObjectsData?.map((item:any) => (
+                    ObjectsData?.map((item: any) => (
                       <>
                         <TouchableOpacity style={styles.buttonSelection} onPress={selectObject(item)}>
                           <Text style={styles.children}>{item?.name}</Text>

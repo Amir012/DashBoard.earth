@@ -3,7 +3,6 @@ import {
   View,
   Text,
   SafeAreaView,
-  ScrollView,
   FlatList,
   TouchableOpacity,
   Image,
@@ -144,19 +143,12 @@ const MorePathTab: React.FC<Props> = ({
         <>
           {programList?.length > 0 ? (
             <View style={styles.morePathScroll}>
-              {/* <View style={styles.morePathRowView}>
-                <Text style={styles.morePathHeadingText}>
-                  {subTitle ? subTitle : 'WHAT’S A PATH?'}
-                </Text>
-                <Union />
-              </View> */}
               <FlatList
                 data={programList}
                 contentContainerStyle={{}}
                 bounces={false}
                 keyExtractor={(item: { id: string }) => item.id}
                 ListHeaderComponent={headerComponent}
-                // ListFooterComponent={<PathFooter onPress={handleFooter} />}
                 showsVerticalScrollIndicator={false}
                 renderItem={({ item }: any) => (
                   <TouchableOpacity

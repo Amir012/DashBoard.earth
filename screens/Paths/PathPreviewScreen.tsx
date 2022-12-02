@@ -85,7 +85,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
             navigation.navigate("Root");
         } else {
             createUserMembershipFortrack({
-                variables: { trackId: Data?.id, userId: loggedInUserId, joinedAt: new Date()},
+                variables: { trackId: Data?.id, userId: loggedInUserId, joinedAt: new Date() },
                 refetchQueries: [GET_PROGRAM_TRACKS],
             })
                 .then((response) => {
@@ -125,13 +125,13 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
     };
 
     const NotificationPermision = async () => {
-        let permission:any;
-        let token:any;
-        let platform:any = Platform.OS;
-        try{
+        let permission: any;
+        let token: any;
+        let platform: any = Platform.OS;
+        try {
             permission = await Notifications.requestPermissionsAsync();
             token = (await Notifications.getDevicePushTokenAsync()).data;
-        }catch(error){
+        } catch (error) {
             //There is nothing to do for this case till now
         }
         if (permission?.status === "granted") {
@@ -147,7 +147,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
             Segment?.cio?.identify(loggedInUserId, {
                 "notifcations settings": "yes",
                 push_token: token || '',
-                email:loggedInUserEmail,
+                email: loggedInUserEmail,
             });
             Segment?.cio?.addDevice(loggedInUserId, token, platform, { primary: true });
         } else if (permission?.status === "denied") {
@@ -159,11 +159,11 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
                 name: "notifications preferences", data: {
                     "notifcations settings": "no",
                 }
-                });
+            });
             Segment?.cio?.identify(loggedInUserId, {
                 "notifcations settings": "no",
                 push_token: token || '',
-                email:loggedInUserEmail,
+                email: loggedInUserEmail,
             });
         }
     };

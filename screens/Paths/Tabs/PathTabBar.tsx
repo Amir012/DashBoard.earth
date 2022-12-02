@@ -1,10 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { View, TouchableOpacity, Text } from 'react-native';
-import { useRecoilState, useRecoilValue } from 'recoil';
+import { useRecoilValue } from 'recoil';
 import {
   deepLinkModal,
   LanguageData,
-  LoggedInUserEmail,
   LoggedInUserId,
 } from '../../../services/state';
 import { styles } from './styles';
@@ -12,7 +11,6 @@ import { TABS } from '../PathConstants';
 import Colors from 'constants/Colors';
 import { analytics } from 'services/analytics';
 import { useSegment } from 'hooks/useSegment';
-import NewDot from 'assets/svg/newDot.svg';
 import { LanguageTranslation } from 'utils/LanguageData';
 
 interface TabItemProps {
@@ -62,9 +60,6 @@ const TabItem: React.FC<TabItemProps> = ({
           ]}
         >
           <Text style={styles.tabText}>{title ?? 'undefined'}</Text>
-          {/* <View style={{ marginLeft: 10 }}>
-            <NewDot />
-          </View> */}
         </TouchableOpacity>
       )}
     </>
@@ -75,13 +70,14 @@ interface TabProps {
   userData?: any;
   initialPath: any;
   children: (selectedTab: string) => React.ReactNode;
+  navigation: any;
+  route: any
 }
 
 const PathTabBar: React.FC<TabProps> = ({ navigation, children, initialPath, route }) => {
   const [selectedTab, setSelectedTab] = useState(TABS.MYPATHS);
   const language = useRecoilValue(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
-  const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
   const deeplinkModalValue = useRecoilValue(deepLinkModal);
   const [loadingNextScreen, isDataFromPreviousScreen] = useState(true);
   const { Segment } = useSegment();
@@ -112,10 +108,6 @@ const PathTabBar: React.FC<TabProps> = ({ navigation, children, initialPath, rou
           $track_name: route?.params?.child?.trackName,
         }
       });
-      // Segment?.cio?.identify(loggedInUserId, {
-      //   $track_name: route?.params?.child?.trackName,
-      //   email: loggedInUserEmail
-      // });
       navigation.navigate('ProgramsDetail', {
         ownerId: route?.params?.child?.ownerId,
         trackId: route?.params?.child?.trackId,

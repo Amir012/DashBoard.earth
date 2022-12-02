@@ -45,14 +45,12 @@ export const styles = StyleSheet.create({
     textDecorationLine: 'underline',
   },
   compostMoreInfoBtn: {
-    // marginTop: 40,
     marginTop: 26,
     alignSelf: 'center',
   },
   compostBtn: {
     marginHorizontal: 26,
     backgroundColor: Colors.lightGreen,
-    // marginTop: 109,
     marginTop: 52,
     marginBottom: 30,
   },
@@ -68,7 +66,7 @@ export const styles = StyleSheet.create({
     height: 600,
   },
   buttonSelection: {
-    width:'100%',
+    width: '100%',
     paddingLeft: 13,
     justifyContent: 'center',
     height: 45,
@@ -89,12 +87,6 @@ export const styles = StyleSheet.create({
     alignSelf: 'flex-end',
     marginRight: 26,
     marginTop: 40,
-  },
-  moreInfoTitle: {
-    marginTop: 30,
-    marginHorizontal: 26,
-    color: Colors.primaryGround900,
-    ...Typography.HeadingMedium,
   },
   moreInfoDes: {
     marginHorizontal: 26,
