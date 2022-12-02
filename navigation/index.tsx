@@ -41,8 +41,6 @@ import FormDownload from "screens/Profile/FormDownload";
 import LeaderActionScreen from "screens/ProgramLeader/LeaderActionScreen";
 import GardenRegisterScreen from "screens/ActionScreen/YardTreeFlow/GardenRegisterScreen";
 import CommitCareScreen from "screens/ActionScreen/YardTreeFlow/CommitCareScreen";
-import ChooseMultiTrees from "screens/ActionScreen/YardTreeFlow/ChooseMultiTreeScreen";
-import GreatPicksScreen from "screens/ActionScreen/YardTreeFlow/GreatPicksScreen";
 import RegisterSuccessScreen from "screens/ActionScreen/components/SuccessScreen";
 import YardRightTree from "screens/ActionScreen/YardTreeFlow/YardRightTree";
 import YardAvailableTrees from "screens/ActionScreen/YardTreeFlow/YardAvailableTress";
@@ -52,7 +50,6 @@ import ActionLocationNeededScreen from "screens/PhotoUploadScreen/ActionLocation
 import PhotoUploadSuccessScreen from "screens/PhotoUploadScreen/PhotoUploadSuccessScreen";
 import FormActionScreen from "screens/FormActionScreen";
 import NiceJobCongrats from "screens/defaultScreen/NiceJobQuantitative";
-import YardTreeHomeScreen from "screens/ActionScreen/YardTreeFlow/YardTreeHomeScreen";
 import NiceJobModal from "screens/defaultScreen/niceJobModal";
 import PhotoLocationUpdate from "screens/PhotoUploadScreen/PhotoLocationUpdate";
 import DeleteConfirmationScreen from "screens/Profile/AccountDeletion/ConfirmationScreen";
@@ -123,14 +120,6 @@ const RootNavigator = () => {
         options={() => ({
           headerShown: false,
         })}
-      />
-      <Stack.Screen
-        name="YardTreeHomeScreen"
-        component={YardTreeHomeScreen}
-        options={{
-          headerShown: false,
-          gestureEnabled: false,
-        }}
       />
       <Stack.Screen
         name="NiceJobModal"
@@ -419,21 +408,6 @@ const RootNavigator = () => {
           headerShown: false,
         }}
       />
-      <Stack.Screen
-        name="ChooseMultiTrees"
-        component={ChooseMultiTrees}
-        options={{
-          headerShown: false,
-        }}
-      />
-      <Stack.Screen
-        name="GreatPicksScreen"
-        component={GreatPicksScreen}
-        options={{
-          headerShown: false,
-        }}
-      />
-
       <Stack.Screen
         name="ProgramLeaderActionScreen"
         component={ProgramLeaderActionScreen}

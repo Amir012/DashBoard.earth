@@ -9,8 +9,6 @@ import { useSegment } from '../../hooks/useSegment';
 import { analytics } from 'services/analytics';
 import { ProgramsDetail } from '../../screens/ProgramsDetailView';
 import FormActionScreen from '../../screens/FormActionScreen';
-
-import YardTreeHome from 'screens/ActionScreen/YardTreeFlow/YardTreeHomeScreen';
 import { useIsFocused } from '@react-navigation/native';
 import NiceJobCongrats from 'screens/defaultScreen/NiceJobQuantitative';
 import NiceJobModal from 'screens/defaultScreen/niceJobModal';
@@ -118,15 +116,6 @@ function ActionsNavigator({ navigation, route, ...others }) {
           cardStyleInterpolator: CardStyleInterpolators.forVerticalIOS,
         }}
       />
-      <ActionsStack.Screen
-        name='YardTreeHomeScreen'
-        component={YardTreeHome}
-        options={{
-          headerShown: false,
-          gestureEnabled: false,
-        }}
-      />
-
       <ActionsStack.Screen
         name='NiceJobModal'
         component={NiceJobModal}
