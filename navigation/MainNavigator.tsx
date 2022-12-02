@@ -35,6 +35,7 @@ import PathOnboarding from "screens/Paths/PathOnboarding";
 import WelcomeScreen from "screens/Auth/WelcomeScreen";
 import { GET_PROGRAM_TRACK_ACTIONS, GET_USER_LOCATION } from "modules/Program";
 import Colors from "constants/Colors";
+import NetInfo from "@react-native-community/netinfo";
 
 export const MainNavigation = ({ navigation }) => {
   const appState = useRef(AppState.currentState);
@@ -55,6 +56,12 @@ export const MainNavigation = ({ navigation }) => {
     UserSavedLocationWithBound
   );
   const [createMembership] = useMutation(CREATE_MEMBERSHIP_MUTATION);
+
+  NetInfo.addEventListener(state => {
+    if (!state.isConnected) {
+      navigation.navigate("NetworkErrorScreen");
+    }
+  });
 
   const { data, error, loading } = useQuery(VERSION_CHECK, {
     fetchPolicy: "network-only",
@@ -82,7 +89,7 @@ export const MainNavigation = ({ navigation }) => {
           navigation.navigate("AppAutoUpdateScreen");
         }
       } catch (error) {
-        navigation.navigate("AppAutoUpdateScreen");
+        // navigation.navigate("AppAutoUpdateScreen");
       }
     }
   };
