@@ -1,8 +1,8 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ScrollView, View, Text, Image, StyleSheet, TouchableOpacity, KeyboardAvoidingView, Platform, FlatList } from 'react-native';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import { TextInput } from 'react-native-paper';
-import { Center, Container } from 'native-base';
+import { Center } from 'native-base';
 import { OBJECT_CREATION_ACTION_ITEMS, OBJECT_LIST } from 'modules/Objects/queries';
 import Button from 'components/Button';
 import Colors from 'constants/Colors';
@@ -37,18 +37,18 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
   const photoUploadParam = useSetRecoilState(PhotoUploadParams);
   const objectTypeData = useRecoilValue(ObjectTypeData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
-  const paramValues = useRecoilValue(PhotoUploadParams);
+  const paramValues = useRecoilValue<any>(PhotoUploadParams);
   const { stepData, id, actionId, trackId, userActionList } = paramValues;
   let stepDataGardenValue = route?.params?.stepData;
   const [treeName, setTreeName] = useState('');
   const [visible, setVisible] = useState(false);
   const [loadingMutation, setLoadingMutation] = useState(false);
-  const [objectType, setObjectType] = useState({});
-  const [selectedSpecies, setselectedSpecies] = useState([]);
-  const [selectMatureTree, setSelectMatureTree] = useState('');
-  const [Species, setSpecies] = useState(null);
+  const [objectType, setObjectType] = useState<any>({});
+  const [selectedSpecies, setselectedSpecies] = useState<any>([]);
+  const [selectMatureTree, setSelectMatureTree] = useState<any>('');
+  const [Species, setSpecies] = useState<any>(null);
   const [specificSpecies, setSpecificSpecies] = useState(null);
-  const [imageAvatar, setImageAvatar] = useState(null);
+  const [imageAvatar, setImageAvatar] = useState<any>(null);
   const { Segment } = useSegment();
   const { loading, data } = useQuery(OBJECT_CREATION_ACTION_ITEMS, {
     variables: { actionId: actionId },
@@ -62,7 +62,7 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
   const { data: singleTrackdata } = useQuery(
     GET_SINGLE_TRACK_NAME,
     {
-      variables: {trackId},
+      variables: { trackId },
       fetchPolicy: 'no-cache',
     }
   );
@@ -71,13 +71,13 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
   });
   const [completeUserAction] = useMutation(COMPLETE_USER_ACTION);
 
-  const selectSpecies = (item) => () => {
+  const selectSpecies = (item: any) => () => {
     setVisible(false);
-    const dataIs = Species.find((specie) =>
-      specie?.values?.nodes.find((value) => value?.id === item?.id)
+    const dataIs = Species.find((specie: any) =>
+      specie?.values?.nodes.find((value: any) => value?.id === item?.id)
     );
     item = { ...item, attributeId: dataIs?.id };
-    if(dataIs?.name === "tree maturity"){
+    if (dataIs?.name === "tree maturity") {
       setSelectMatureTree(item)
     }
     if (selectedSpecies?.length > 0) {
@@ -89,9 +89,9 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   };
 
-  const handleValue = (attributeList) => {
-    const data = selectedSpecies.find((item) =>
-      attributeList?.nodes?.find((data) => item?.id === data?.id)
+  const handleValue = (attributeList: any) => {
+    const data: any = selectedSpecies.find((item: any) =>
+      attributeList?.nodes?.find((data: any) => item?.id === data?.id)
     );
     return data?.name;
   };
@@ -99,7 +99,7 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
   useEffect(() => {
     if (!loading && data) {
       const objectData = objectTypeData?.find(
-        (item) => item?.name === data?.action?.objectType?.name
+        (item: any) => item?.name === data?.action?.objectType?.name
       );
       if (objectData) {
         setObjectType(objectData);
@@ -111,7 +111,7 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
         setImageAvatar({ ...uploadExist, url: stepData?.image?.url });
       }
       setSpecies(
-        data?.action?.objectType?.attrs?.nodes?.filter((item) => item?.values?.nodes?.length > 0)
+        data?.action?.objectType?.attrs?.nodes?.filter((item: any) => item?.values?.nodes?.length > 0)
       );
     }
   }, [data, loading]);
@@ -149,7 +149,7 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
         }).then((res) => {
           treeIdIs = res?.data?.createObject?.object?.id;
         });
-        selectedSpecies?.map(async (item) => {
+        selectedSpecies?.map(async (item: any) => {
           await addAtributes({
             variables: {
               text: item?.name,
@@ -174,25 +174,29 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
           objectAttributeOrder_2_Value: selectedSpecies[1]?.name,
           objectAttributeOrder_3_Value: selectedSpecies[2]?.name || '',
         });
-        Segment?.cio?.track(loggedInUserId,{name:'action item - object creation completed', data:{
-          actionTitle: stepData?.action?.localeStrings?.title,
-          actionItemDescription: stepData?.localeStrings?.description,
-          actionObjectTypeAssocation: objectType?.name,
-          objectAttributeOrder_1_Value: selectedSpecies[0]?.name,
-          objectAttributeOrder_2_Value: selectedSpecies[1]?.name,
-          objectAttributeOrder_3_Value: selectedSpecies[2]?.name || '',
-        }});
-        if(selectMatureTree !== ''){
-          Segment?.cio?.track(loggedInUserId,{name:'action completion - tree registered', data:{
-            action_program_name: singleTrackdata?.track?.name,
-            tree_maturity: selectMatureTree?.name,
-          }});
+        Segment?.cio?.track(loggedInUserId, {
+          name: 'action item - object creation completed', data: {
+            actionTitle: stepData?.action?.localeStrings?.title,
+            actionItemDescription: stepData?.localeStrings?.description,
+            actionObjectTypeAssocation: objectType?.name,
+            objectAttributeOrder_1_Value: selectedSpecies[0]?.name,
+            objectAttributeOrder_2_Value: selectedSpecies[1]?.name,
+            objectAttributeOrder_3_Value: selectedSpecies[2]?.name || '',
+          }
+        });
+        if (selectMatureTree !== '') {
+          Segment?.cio?.track(loggedInUserId, {
+            name: 'action completion - tree registered', data: {
+              action_program_name: singleTrackdata?.track?.name,
+              tree_maturity: selectMatureTree?.name,
+            }
+          });
           analytics.track('action completion - tree registered', {
             action_program_name: singleTrackdata?.track?.name,
             tree_maturity: selectMatureTree?.name,
           });
         }
-        
+
         setLoadingMutation(false);
         navigation.replace('RegisterSuccessScreen');
       }
@@ -216,58 +220,59 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
         actionTitle: stepData?.action?.localeStrings?.title,
         actionItemDescription: stepData?.localeStrings?.description,
       });
-      Segment?.cio?.track(loggedInUserId,{name:'action item - object creation started', data:{
-        actionTitle: stepData?.action?.localeStrings?.title,
-        actionItemDescription: stepData?.localeStrings?.description,
-      }});
+      Segment?.cio?.track(loggedInUserId, {
+        name: 'action item - object creation started', data: {
+          actionTitle: stepData?.action?.localeStrings?.title,
+          actionItemDescription: stepData?.localeStrings?.description,
+        }
+      });
     }
   }, [stepData]);
   return (
     <Screen style={styles.mainContainer}>
       <KeyboardAvoidingView
-      style={{flex:1}}
-          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-        >
-      <ScrollView keyboardShouldPersistTaps="always" contentContainerStyle={styles.container}>
-        <TouchableOpacity onPress={backNavigation} style={styles.backButton}>
-          <Image source={images.backIcon} style={{ tintColor: Colors.mainlyGreen }} />
-        </TouchableOpacity>
-        <Text style={styles.title}>{stepDataGardenValue?.localeStrings?.richDescription}</Text>
-        <Text style={styles.des}>{stepDataGardenValue?.localeStrings?.richCompletionConfirmation}</Text>
-        <ProgressImage
-          renderIndicator={() => <ActivityIndicator color={Colors.boldGreenGround} />}
-          resizeMode="contain"
-          style={styles.img}
-          source={{ uri: stepDataGardenValue?.image?.url }}
-        />
-        {!loading && Species ? (
-          <>
-            <TextInput
-              mode="outlined"
-              label={
-                objectType?.name
-                  ? `${LanguageTranslation(
+        style={{ flex: 1 }}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      >
+        <ScrollView keyboardShouldPersistTaps="always" contentContainerStyle={styles.container}>
+          <TouchableOpacity onPress={backNavigation} style={styles.backButton}>
+            <Image source={images.backIcon} style={{ tintColor: Colors.mainlyGreen }} />
+          </TouchableOpacity>
+          <Text style={styles.title}>{stepDataGardenValue?.localeStrings?.richDescription}</Text>
+          <Text style={styles.des}>{stepDataGardenValue?.localeStrings?.richCompletionConfirmation}</Text>
+          <ProgressImage
+            renderIndicator={() => <ActivityIndicator color={Colors.boldGreenGround} />}
+            resizeMode="contain"
+            style={styles.img}
+            source={{ uri: stepDataGardenValue?.image?.url }}
+          />
+          {!loading && Species ? (
+            <>
+              <TextInput
+                mode="outlined"
+                label={
+                  objectType?.name
+                    ? `${LanguageTranslation(
                       'NAME_YOUR',
                       language[0]
                     )} ${objectType?.name.toLowerCase()}`
-                  : null
-              }
-              style={[styles.input, Typography.Bodyregular]}
-              value={treeName}
-              onChangeText={(text) => setTreeName(text)}
-              theme={{
-                colors: {
-                  primary: Colors.boldBlue,
-                  text: Colors.boldBlue,
-                  background: Colors.waterGreen,
-                  placeholder: Colors.boldBlue,
-                },
-              }}
-            />
-
-            {!loading && Species
-              ? Species?.map((item, index) => (
-                  <TouchableOpacity onPress={() => getAttributeOrder(index, item)} style={{marginTop:20}}>
+                    : null
+                }
+                style={[styles.input, Typography.Bodyregular]}
+                value={treeName}
+                onChangeText={(text) => setTreeName(text)}
+                theme={{
+                  colors: {
+                    primary: Colors.boldBlue,
+                    text: Colors.boldBlue,
+                    background: Colors.waterGreen,
+                    placeholder: Colors.boldBlue,
+                  },
+                }}
+              />
+              {!loading && Species
+                ? Species?.map((item: any, index: any) => (
+                  <TouchableOpacity onPress={() => getAttributeOrder(index, item)} style={{ marginTop: 20 }}>
                     <TextInput
                       label={item?.label}
                       onTouchStart={() => getAttributeOrder(index, item)}
@@ -294,49 +299,49 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
                     />
                   </TouchableOpacity>
                 ))
-              : null}
-            <Modal isVisible={visible} onBackButtonPress={()=>setVisible(false)} onBackdropPress={()=>setVisible(false)} onDismiss={() => setVisible(false)}>
-              <View style={styles.modal}>
-                <Center style={{flex:1}}>
-                  {!loading && specificSpecies ? (
-                    <FlatList
-                      data={specificSpecies}
-                      style={{width:'100%'}}
-                      keyExtractor={(item: { id: string }) => item.id}
-                      showsVerticalScrollIndicator={false}
-                      renderItem={({ item }: any) => (
-                        <>
-                        <TouchableOpacity
-                          style={styles.buttonSelection}
-                          onPress={selectSpecies(item)}
-                        >
-                          <Text style={styles.children}>{item?.name}</Text>
-                        </TouchableOpacity>
-                        <View style={{ borderColor: '#212121', borderWidth: 0.5, width:'100%' }} />
-                      </>
-                      )}
-                    />
+                : null}
+              <Modal isVisible={visible} onBackButtonPress={() => setVisible(false)} onBackdropPress={() => setVisible(false)} onDismiss={() => setVisible(false)}>
+                <View style={styles.modal}>
+                  <Center style={{ flex: 1 }}>
+                    {!loading && specificSpecies ? (
+                      <FlatList
+                        data={specificSpecies}
+                        style={{ width: '100%' }}
+                        keyExtractor={(item: { id: string }) => item.id}
+                        showsVerticalScrollIndicator={false}
+                        renderItem={({ item }: any) => (
+                          <>
+                            <TouchableOpacity
+                              style={styles.buttonSelection}
+                              onPress={selectSpecies(item)}
+                            >
+                              <Text style={styles.children}>{item?.name}</Text>
+                            </TouchableOpacity>
+                            <View style={{ borderColor: '#212121', borderWidth: 0.5, width: '100%' }} />
+                          </>
+                        )}
+                      />
 
-                  ) : (
-                    <ActivityIndicator color={Colors.warmNaturalType} />
-                  )}
-                </Center>
-              </View>
-            </Modal>
-            {loadingMutation ? (
-              <LoadingButton containerStyle={styles.button} />
-            ) : (
-              <Button
-                style={styles.button}
-                label={`${LanguageTranslation('NEXT', language[0])}`}
-                onPress={() => updateImage()}
-              />
-            )}
+                    ) : (
+                      <ActivityIndicator color={Colors.warmNaturalType} />
+                    )}
+                  </Center>
+                </View>
+              </Modal>
+              {loadingMutation ? (
+                <LoadingButton containerStyle={styles.button} />
+              ) : (
+                <Button
+                  style={styles.button}
+                  label={`${LanguageTranslation('NEXT', language[0])}`}
+                  onPress={() => updateImage()}
+                />
+              )}
             </>
-        ) : (
-          <ActivityIndicator style={{ marginTop: 100 }} color={Colors.boldGreenGround} />
-        )}
-      </ScrollView>
+          ) : (
+            <ActivityIndicator style={{ marginTop: 100 }} color={Colors.boldGreenGround} />
+          )}
+        </ScrollView>
       </KeyboardAvoidingView>
     </Screen>
   );
@@ -383,7 +388,7 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.lightGreen,
   },
   buttonSelection: {
-    width:'100%',
+    width: '100%',
     paddingLeft: 13,
     justifyContent: 'center',
     height: 45,
@@ -394,7 +399,7 @@ const styles = StyleSheet.create({
   },
   modal: {
     borderRadius: 8,
-    backgroundColor:Colors.faloralWhite,
+    backgroundColor: Colors.faloralWhite,
     height: 600,
 
   },

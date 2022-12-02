@@ -8,7 +8,14 @@ import { styles } from '../styles';
 import { default as ProgressImage } from 'react-native-image-progress';
 import { ActivityIndicator } from 'react-native-paper';
 
-const YardRightTree = ({infoData, setVisible, onPressBack, onPress}) => {
+interface Props {
+  infoData: any;
+  setVisible: any;
+  onPressBack: any;
+  onPress: any
+}
+
+const YardRightTree: React.FC<Props> = ({ infoData, setVisible, onPressBack, onPress }) => {
 
   const handleSubmit = () => {
     onPress(infoData);
@@ -20,7 +27,7 @@ const YardRightTree = ({infoData, setVisible, onPressBack, onPress}) => {
       <TouchableOpacity onPress={() => {
         onPressBack(infoData);
         setVisible(false)
-        }} style={styles.backButton}>
+      }} style={styles.backButton}>
         <Image source={images.backIcon} style={{ tintColor: Colors.mainlyGreen }} />
       </TouchableOpacity>
       <ScrollView style={styles.screen} contentContainerStyle={styles.rightTreeScroll}>
@@ -31,7 +38,7 @@ const YardRightTree = ({infoData, setVisible, onPressBack, onPress}) => {
             renderIndicator={() => <ActivityIndicator color={Colors.boldGreenGround} />}
             style={styles.rightTreeImage}
             source={{ uri: infoData?.question?.image?.url }}
-          />:null}
+          /> : null}
         <Button
           label={infoData?.question?.template?.label || "BROWSE TREES"}
           style={styles.rightTreeBtn}
