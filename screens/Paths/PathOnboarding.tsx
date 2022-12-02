@@ -2,10 +2,7 @@ import React, { useEffect, useState } from "react";
 import {
   View,
   Text,
-  SafeAreaView,
-  ScrollView,
   FlatList,
-  Image,
   TouchableOpacity,
 } from "react-native";
 import { styles } from "./Tabs/styles";
@@ -13,7 +10,6 @@ import Union from "assets/svg/Union.svg";
 import Modal from "react-native-modal";
 import Button from "components/Button";
 import { default as ProgressImage } from "react-native-image-progress";
-import PathFooter from "./Components/PathFooter";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import {
   GET_LANGUAGE_VARIABLES,
@@ -30,7 +26,7 @@ import {
   GET_USER_LOCATION,
   IS_CURRENT_USER_MEMBER_OF_ANY_GROUP,
 } from "modules/Program";
-import { useRecoilState, useRecoilValue, useSetRecoilState } from "recoil";
+import { useRecoilValue, useSetRecoilState } from "recoil";
 import {
   BranchParamsList,
   hasBranchDeepLink,
@@ -43,7 +39,6 @@ import {
   UserSavedBounds,
   UserSavedLocation,
   ProgramJoin,
-  LoggedInUserEmail,
 } from "services/state";
 import { useSegment } from "hooks/useSegment";
 import { analytics } from "services/analytics";
@@ -54,10 +49,12 @@ import WhoCompleted from "components/WhoCompleted";
 import TrackPatners from "components/TrackPatners";
 import Typography from "constants/Typography";
 
-const PathOnboarding = ({ navigation, route }) => {
+interface Props {
+  navigation: any;
+  route: any
+}
+const PathOnboarding: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
-  const localeLeader = useRecoilState(LocaleLedaerData);
-  const SetBranchDeepLink = useSetRecoilState(hasBranchDeepLink);
   const setLanguageData = useSetRecoilState(LanguageData);
   const setTrackTypeData = useSetRecoilState(TrackTypeData);
   const setLocationTypeData = useSetRecoilState(LocationTypeData);
@@ -66,14 +63,13 @@ const PathOnboarding = ({ navigation, route }) => {
   const setLocation = useSetRecoilState(UserSavedLocation);
   const setLocationForBounds = useSetRecoilState(UserSavedBounds);
   const setUserID = useSetRecoilState(LoggedInUserId);
-  const ParamsList = useRecoilValue(BranchParamsList);
+  const ParamsList = useRecoilValue<any>(BranchParamsList);
   const hasBranchDeepLinkValue = useRecoilValue(hasBranchDeepLink);
   const [selectionModal, setSelectionModal] = useState(false);
   const { Segment } = useSegment();
   const [programsList, setProgramsList] = useState([]);
   const [loadingTrack, setLoadingTrack] = useState(true);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
-  const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
   const setProgrammeJoin = useSetRecoilState(ProgramJoin);
 
   const subTitle = LanguageTranslation("ALL_PATHS_SUBTITLE", language);
@@ -86,7 +82,7 @@ const PathOnboarding = ({ navigation, route }) => {
     language
   );
 
-  const handleNavigation = (item) => {
+  const handleNavigation = (item: any) => {
     analytics.track("navigation - programs preview", {
       $track_name: item?.localeStrings?.name,
     });
@@ -103,10 +99,6 @@ const PathOnboarding = ({ navigation, route }) => {
         $track_name: item?.localeStrings?.name,
       }
     });
-    // Segment?.cio?.identify(loggedInUserId, {
-    //   $track_name: item?.localeStrings?.name,
-    //   email: loggedInUserEmail,
-    // });
     navigation.navigate('PathPreviewScreen', { param: item, GroupsData });
   };
 
@@ -214,7 +206,7 @@ const PathOnboarding = ({ navigation, route }) => {
   useEffect(() => {
     if (trackTypeData && !trackTypeLoading) {
       var careData = trackTypeData?.trackTypes?.nodes?.find(
-        (item) => item?.ref === "CARE"
+        (item: any) => item?.ref === "CARE"
       );
       setTrackTypeData(careData);
     }
@@ -320,7 +312,7 @@ const PathOnboarding = ({ navigation, route }) => {
       if (ParamsList?.trackId) {
         if (programsList?.length > 0) {
           const ProgramData = programsList?.find(
-            (item) => item?.id == ParamsList?.trackId
+            (item: any) => item?.id == ParamsList?.trackId
           );
           if (ProgramData) {
             navigation.navigate("PathPreviewScreen", {
@@ -355,7 +347,6 @@ const PathOnboarding = ({ navigation, route }) => {
                 }
               });
             }
-            // SetBranchDeepLink(true);
             setSelectionModal(true);
           }
         }
@@ -407,7 +398,6 @@ const PathOnboarding = ({ navigation, route }) => {
             data={programsList}
             bounces={false}
             keyExtractor={(item: { id: string }) => item.id}
-            // ListFooterComponent={<PathFooter onPress={handleFooter} />}
             ListHeaderComponent={flatListHeader}
             showsVerticalScrollIndicator={false}
             renderItem={({ item }: any) => (

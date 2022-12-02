@@ -1,4 +1,4 @@
-import { View, BackHandler, Platform } from 'react-native';
+import { View, BackHandler } from 'react-native';
 import React, { useState, useCallback, useEffect } from 'react';
 import { TABS } from './PathConstants';
 import PathTabBar from './Tabs/PathTabBar';
@@ -29,7 +29,6 @@ import {
   JoinNewPath,
   UserSavedLocationWithBound,
   SelectedLanguageString,
-  LoggedInUserEmail,
 } from 'services/state';
 import { ACCESS_TOKEN } from 'services/storage';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -52,7 +51,6 @@ import { analytics } from 'services/analytics';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { useIsFocused } from '@react-navigation/native';
 import { useFocusEffect } from '@react-navigation/native';
-import * as Notifications from "expo-notifications";
 
 interface Props {
   navigation: any;
@@ -71,7 +69,6 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
   const setLocationForBounds = useSetRecoilState(UserSavedBounds);
   const userSavedLocationWithBound = useRecoilValue<any>(UserSavedLocationWithBound);
   const mainScreen = LanguageTranslation('PROGRAMS', language[0]);
-  const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const hasBranchDeepLinkValue = useRecoilValue(hasBranchDeepLink);
   const ParamsList = useRecoilValue<any>(BranchParamsList);
@@ -273,13 +270,6 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
           });
         }
       }
-      // programTrackData?.userTracks?.nodes?.map((item) => {
-      //   completeData.push({
-      //     CareAction: item,
-      //     ...item?.track,
-      //     userActions: programTrackData?.userActions,
-      //   });
-      // })
       setProgramTrackList([...completeData]);
       setLoadingTrack(false);
       setProgramTrackEntered(true);

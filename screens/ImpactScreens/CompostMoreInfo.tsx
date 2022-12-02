@@ -7,8 +7,13 @@ import Markdown from 'react-native-markdown-renderer';
 import { ActivityIndicator } from 'react-native-paper';
 import Colors from 'constants/Colors';
 
+interface Props {
+  navigation: any;
+  route: any
+}
+
 const CompostMoreInfo: React.FC<Props> = ({ navigation, route }) => {
-  const {stepData} = route?.params
+  const { stepData } = route?.params
   const handleBack = () => {
     navigation.goBack();
   };
@@ -19,7 +24,7 @@ const CompostMoreInfo: React.FC<Props> = ({ navigation, route }) => {
         <TouchableOpacity style={styles.moreInfoCrossBtn} onPress={handleBack}>
           <Cross />
         </TouchableOpacity>
-        <View style={{marginHorizontal:26}}>
+        <View style={{ marginHorizontal: 26 }}>
           <Markdown style={mdStyles}>{stepData?.localeStrings?.richCompletionConfirmation ?? 'undefined'}</Markdown>
         </View>
         <ProgressImage
@@ -27,7 +32,7 @@ const CompostMoreInfo: React.FC<Props> = ({ navigation, route }) => {
           resizeMode="stretch"
           style={styles.moreInfoImg}
           source={{ uri: stepData?.media?.url }}
-          />
+        />
       </ScrollView>
     </View>
   );
