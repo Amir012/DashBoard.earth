@@ -4,6 +4,7 @@ import Button from 'components/Button';
 import Screen from 'components/Screen';
 import Colors from 'constants/Colors';
 import NetInfo from '@react-native-community/netinfo';
+import { reloadAsync } from 'expo-updates';
 import LoadingButton from 'components/LoadinButton';
 import { styles } from './styles';
 
@@ -14,14 +15,17 @@ interface Props {
 const NetworkErrorScreen: React.FC<Props> = ({ navigation }) => {
   const [loading, setLoading] = useState(false);
 
+  NetInfo.addEventListener(state => {
+    if (state.isConnected) {
+      reloadAsync();
+    }
+  });
+
   const HandlePress = () => {
     setLoading(true);
     NetInfo.fetch().then((state) => {
       if (state.isConnected) {
-        navigation.reset({
-          index: 0,
-          routes: [{ name: 'GetStarted' }],
-        });
+        reloadAsync();
         setLoading(false);
       } else {
         setLoading(false);
