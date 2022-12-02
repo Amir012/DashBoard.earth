@@ -13,7 +13,6 @@ import * as Localization from "expo-localization";
 import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
 import { styles } from "./styles";
-import NetInfo from "@react-native-community/netinfo";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useLazyQuery, useQuery } from "@apollo/client";
 import {
@@ -101,14 +100,6 @@ const OnboardingWelcome: React.FC<Props> = ({ navigation }) => {
       setLoading(false);
     }
   }, [data, langugaeLoading]);
-
-  useEffect(() => {
-    NetInfo.fetch().then((state) => {
-      if (!state.isConnected) {
-        navigation.navigate("NetworkErrorScreen");
-      }
-    });
-  }, []);
 
   const handleLanguage = () => {
     setLanguageSelection(true);
