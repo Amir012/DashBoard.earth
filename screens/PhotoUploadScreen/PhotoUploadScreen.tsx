@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { View, ScrollView, Image, TouchableOpacity, Text } from 'react-native';
+import { View, Image, TouchableOpacity, Text } from 'react-native';
 import {
   ACTION_DETAILS,
   INCOMPLETE_USER_ACTIONS,
@@ -36,29 +36,33 @@ import {
   GET_PROGRAM_TRACK_ACTIONS,
   GET_SINGLE_TRACK_NAME,
 } from 'modules/Program';
-import { CURRENT_USER_DATA_AND_TREES } from 'modules/Auth';
 import { styles } from './styles';
 
-const PhotoUploadScreen = ({ route, navigation }) => {
+interface Props {
+  route: any;
+  navigation: any
+}
+
+const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
   const language = useRecoilState(LanguageData);
   const { simplePhotoUplloading, stepDataObject } = route?.params;
   const selectMatureTree = route?.params?.selectMatureTree;
   const { Segment } = useSegment();
   const [completeUserAction] = useMutation(COMPLETE_USER_ACTION);
   const [file, setFile] = useState();
-  const [imageData, setImageData] = useState();
+  const [imageData, setImageData] = useState<any>();
   const [image, setImage] = useState();
   const [imageForLoading, setImageForLoading] = useState();
   const [loading, setLoading] = useState(false);
   const [specificLoading, setSpecificLoading] = useState(false);
   const [imageLoading, setImageLoading] = useState(false);
   const { showActionSheetWithOptions } = useActionSheet();
-  const [treeId, setTreeId] = React.useState();
+  const [treeId, setTreeId] = React.useState<any>();
 
   const [updatePicture] = useMutation(UpdateObjectPictureWithLocation);
   const [latitude, setLatitude] = useState();
   const [longitude, setLongitude] = useState();
-  const paramValues = useRecoilValue(PhotoUploadParams);
+  const paramValues = useRecoilValue<any>(PhotoUploadParams);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const setFromYouTab = useSetRecoilState(FromYouTab);
   const fromYouTab = useRecoilValue(FromYouTab);
@@ -95,7 +99,7 @@ const PhotoUploadScreen = ({ route, navigation }) => {
   useEffect(() => {
     (async () => {
       const Id = await AsyncStorage.getItem('TREE_ID');
-      let location = await Location.getCurrentPositionAsync({});
+      let location: any = await Location.getCurrentPositionAsync({});
       setLatitude(location?.coords?.latitude);
       setLongitude(location?.coords?.longitude);
       if (Id) {
@@ -126,7 +130,7 @@ const PhotoUploadScreen = ({ route, navigation }) => {
       }).then((res) => {
         treeIdIs = res?.data?.createObject?.object?.id;
       });
-      selectedSpecies?.map(async (item) => {
+      selectedSpecies?.map(async (item: any) => {
         await addAtributes({
           variables: {
             text: item?.name,
@@ -136,7 +140,6 @@ const PhotoUploadScreen = ({ route, navigation }) => {
             attrId: item?.attributeId, // species
             valueId: item?.id, // which species
           },
-          refetchQueries: [CURRENT_USER_DATA_AND_TREES],
         });
       });
       analytics.track('action item - object creation completed', {
@@ -212,9 +215,6 @@ const PhotoUploadScreen = ({ route, navigation }) => {
                 'action item - verification photo location started'
               );
               if (!result?.exif?.GPSLatitude || !result?.exif?.GPSLongitude) {
-                // let location = await Location.getCurrentPositionAsync({});
-                // setLatitude(location?.coords?.latitude);
-                // setLongitude(location?.coords?.longitude);
               } else {
                 setLatitude(result?.exif?.GPSLatitude);
                 setLongitude(result?.exif?.GPSLongitude);
@@ -274,7 +274,7 @@ const PhotoUploadScreen = ({ route, navigation }) => {
     navigation.goBack();
   };
 
-  const setDataForImage = async (result) => {
+  const setDataForImage = async (result: any) => {
     if (result) {
       let manip;
       if (result.height <= result.width) {
@@ -299,7 +299,7 @@ const PhotoUploadScreen = ({ route, navigation }) => {
     }
   };
 
-  const generateRNFile = (uri, name) => {
+  const generateRNFile = (uri: any, name: any) => {
     return uri
       ? new ReactNativeFile({
         uri,
@@ -322,7 +322,7 @@ const PhotoUploadScreen = ({ route, navigation }) => {
     }
   };
 
-  const handlePress = async (treeIdIs) => {
+  const handlePress = async (treeIdIs: any) => {
     let finalDate = null;
     if (imageData?.exif?.DateTimeOriginal) {
       const dateTime = imageData?.exif?.DateTimeOriginal;
@@ -332,7 +332,7 @@ const PhotoUploadScreen = ({ route, navigation }) => {
     }
     callSegmentForPhoto('action item - verification photo upload started');
     const SelectedUserActionItem = userActionList?.find(
-      (item) => item?.actionItem?.id === stepData.id
+      (item: any) => item?.actionItem?.id === stepData.id
     );
     if (treeIdIs) {
       await updatePicture({
@@ -348,7 +348,6 @@ const PhotoUploadScreen = ({ route, navigation }) => {
         await AsyncStorage.removeItem('TREE_ID');
       });
     }
-
     await completeUserAction({
       variables: {
         userActionItemId: SelectedUserActionItem?.id || userActionItemId,

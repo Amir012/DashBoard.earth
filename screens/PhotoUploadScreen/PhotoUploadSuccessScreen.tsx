@@ -8,7 +8,10 @@ import { LanguageTranslation } from 'utils/LanguageData';
 import { mdStyles, styles } from './styles';
 import Markdown from 'react-native-markdown-renderer';
 
-interface Props {}
+interface Props {
+  navigation: any;
+  route: any
+}
 
 const PhotoUploadSuccessScreen: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilState(LanguageData);
