@@ -6,7 +6,7 @@ import { RouteProp } from '@react-navigation/native';
 import { ParamList } from 'navigation/tabs/types';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { default as ProgressImage } from 'react-native-image-progress';
-import Markdown from 'react-native-markdown-renderer';
+import Markdown from 'react-native-markdown-display';
 import { Camera } from 'expo-camera';
 import * as ImagePicker from 'expo-image-picker';
 import BackArrow from 'assets/svg/back-dark.svg';
@@ -129,6 +129,9 @@ const DetailPhotoUpload: React.FC<Props> = ({ navigation, route }) => {
 };
 
 const mdStyles = StyleSheet.create({
+  checkbox: {
+    paddingBottom: 20,
+  },
   heading1: {
     fontSize: 13,
     fontWeight: 'bold',
@@ -146,9 +149,6 @@ const mdStyles = StyleSheet.create({
     marginBottom: 0,
     textAlign: 'center',
   },
-  checkbox: {
-    paddingBottom: 20,
-  },
   heading3: {
     fontSize: 13,
     fontWeight: 'bold',
@@ -157,13 +157,19 @@ const mdStyles = StyleSheet.create({
     marginBottom: 0,
     textAlign: 'center',
   },
-  text: {
-    width:'100%',
+  list_item: {
+    color: 'black',
+    paddingVertical: 10
+  },
+  bullet_list: {
+    marginVertical: 10
+  },
+  body: {
     fontSize: 15,
     lineHeight: 19,
     color: Colors.lowContrastGround800,
     marginBottom: 0,
-    textAlign: 'center',
+    alignSelf:'center',
   },
 });
 

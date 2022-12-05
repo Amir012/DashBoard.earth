@@ -59,6 +59,10 @@ export const apiClient = new ApolloClient({
         keyFields: false,
         merge: true
       },
+      ActionItemLocaleStrings:{
+        keyFields: false,
+        merge: true
+      },
       ImpactLocaleStrings: {
         keyFields: false,
         merge: true
@@ -70,6 +74,10 @@ export const apiClient = new ApolloClient({
             merge: true
           },
           richDescription: {
+            keyArgs: false,
+            merge: true
+          },
+          name: {
             keyArgs: false,
             merge: true
           }

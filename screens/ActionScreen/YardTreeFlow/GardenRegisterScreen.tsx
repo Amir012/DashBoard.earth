@@ -270,7 +270,7 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
               />
               {!loading && Species
                 ? Species?.map((item: any, index: any) => (
-                  <TouchableOpacity onPress={() => getAttributeOrder(index, item)} style={{ marginTop: 20 }}>
+                  <TouchableOpacity key={item?.id} onPress={() => getAttributeOrder(index, item)} style={{ marginTop: 20 }}>
                     <TextInput
                       label={item?.label}
                       onTouchStart={() => getAttributeOrder(index, item)}
