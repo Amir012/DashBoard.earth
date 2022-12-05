@@ -233,7 +233,7 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
               />
               <Markdown style={mdStyles}>
                 {actionData?.action?.localeStrings?.discoveryDescription ??
-                  undefined}
+                  ''}
               </Markdown>
               <View
                 style={{
