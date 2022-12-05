@@ -4,7 +4,7 @@ import Header from 'components/Header';
 import Button from 'components/Button';
 import Colors from 'constants/Colors';
 import { images } from 'assets/images';
-import Markdown from 'react-native-markdown-renderer';
+import Markdown from 'react-native-markdown-display';
 import { useRecoilValue, useSetRecoilState } from 'recoil';
 import { FromYouTab, userActionState } from '../../services/state';
 import Screen from 'components/Screen';

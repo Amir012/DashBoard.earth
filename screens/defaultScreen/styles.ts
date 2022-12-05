@@ -265,10 +265,17 @@ export const GreatJobOverlayMdStyles = StyleSheet.create({
     letterSpacing: 0.5,
     marginBottom: 0,
   },
-  text: {
+  list_item: {
+    color: 'black',
+    paddingVertical: 10
+  },
+  bullet_list: {
+    marginVertical: 10
+  },
+  body: {
     ...Typography.Bodyregular,
     paddingHorizontal: 30,
     color: Colors.primaryGround900,
-    marginBottom: 0, // DO NOT CHANGE THIS, it breaks the design
+    marginBottom: 0,
   },
 });
