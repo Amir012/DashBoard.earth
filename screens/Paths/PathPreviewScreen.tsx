@@ -89,7 +89,6 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
                 refetchQueries: [GET_PROGRAM_TRACKS],
             })
                 .then((response) => {
-                    console.log(response);
                     if (groupId) {
                         createGroupMembership({
                             variables: { userId: loggedInUserId, groupId },
