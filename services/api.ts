@@ -5,7 +5,6 @@ import { onError } from '@apollo/client/link/error';
 import { GraphQLError } from 'graphql';
 import { ACCESS_TOKEN } from './storage';
 import { createUploadLink } from 'apollo-upload-client';
-import { offsetLimitPagination } from '@apollo/client/utilities';
 import Constants from 'expo-constants';
 
 const httpLink = createUploadLink({
