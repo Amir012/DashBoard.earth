@@ -228,15 +228,22 @@ export const GET_USER_ACTIONS_TOTAL_COUNT = gql`
     userTracks(condition: { userId: $userId,isPartner: false },) {
       totalCount
       nodes{
+        id
         trackId
       }
     }
     user(id: $userId) {
       userActions(orderBy: CREATED_AT_DESC, first: $first, condition: { complete: true }) {
         totalCount
+        nodes{
+          id
+        }
       }
       userSavedActions(first: $first, offset: $offset, orderBy: UPDATED_AT_DESC) {
         totalCount
+        nodes{
+          id
+        }
       }
     }
   }

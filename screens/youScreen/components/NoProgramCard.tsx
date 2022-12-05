@@ -4,7 +4,10 @@ import { styles } from './styles';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { useRecoilState } from 'recoil';
 import { LanguageData } from 'services/state';
-import Button from 'components/Button';
+
+interface Props {
+  onPress?: any
+}
 
 const NoProgramCard: React.FC<Props> = ({ onPress }) => {
   const language = useRecoilState(LanguageData);
@@ -18,11 +21,6 @@ const NoProgramCard: React.FC<Props> = ({ onPress }) => {
       <Text style={styles.noProgramTitle}>
         {LanguageTranslation('YOU_SCREEN_NO_PROGRAMS_TEXT', language[0])}
       </Text>
-      {/* <Button
-        onPress={onPress}
-        style={styles.noProgramBtn}
-        label={LanguageTranslation('BROWSE_PROGRAMS', language[0])}
-      /> */}
     </View>
   );
 };

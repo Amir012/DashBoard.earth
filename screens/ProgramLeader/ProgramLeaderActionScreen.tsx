@@ -1,11 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { ScrollView, Image, View, Text, TouchableOpacity } from 'react-native';
 import { default as ProgressImage } from 'react-native-image-progress';
-import Markdown from 'react-native-markdown-renderer';
-import { RouteProp, useFocusEffect } from '@react-navigation/native';
-import { ParamList } from 'navigation/tabs/types';
+import { useFocusEffect } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
-import { StackNavigationProp } from '@react-navigation/stack';
 import Colors from 'constants/Colors';
 import Screen from 'components/Screen';
 import { analytics } from 'services/analytics';
@@ -27,16 +24,17 @@ import {
 import { useRecoilValue } from 'recoil';
 import { LoggedInUserId } from 'services/state';
 import { GET_USER_NAME } from 'modules/Actions';
+import Markdown from "react-native-markdown-display";
 interface Props {
-  route: RouteProp<ParamList, 'ActionScreen'>;
-  navigation: StackNavigationProp<ParamList, 'ActionScreen'>;
+  route: any;
+  navigation: any;
 }
 
 const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const [loading, setLoading] = useState(false);
   const [rejectedKey, IsRejectedKey] = useState(false);
   const { actionRecord, groupId, trackId, groupName } = route?.params;
-  const [actionData, setActionData] = useState();
+  const [actionData, setActionData] = useState<any>();
   const { Segment } = useSegment();
   const [approveUserAction] = useMutation(CREATE_USER_ACTION_VERIFICATION);
   const getUserID = useRecoilValue(LoggedInUserId);
@@ -59,7 +57,7 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
     React.useCallback(() => {
       if (actionData) {
         IsRejectedKey(
-          actionData?.userActionItems?.nodes?.find((item) => item?.rejected)
+          actionData?.userActionItems?.nodes?.find((item: any) => item?.rejected)
         );
       }
     }, [actionData])
@@ -80,11 +78,11 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     if (!verifyLoading && verifyData) {
-      let verfiy = [];
+      let verfiy: any = [];
       verifyData?.group?.usersByGroupMemberEntityIdAndActorId?.nodes?.map(
-        (item) => {
-          item?.userActions?.nodes?.map((value) => {
-            value?.userActionItems?.nodes?.map((actionValue) => {
+        (item: any) => {
+          item?.userActions?.nodes?.map((value: any) => {
+            value?.userActionItems?.nodes?.map((actionValue: any) => {
               if (actionValue?.actionItem?.selfVerifiable === false) {
                 verfiy.push({
                   trackName: value?.track?.name,
@@ -97,11 +95,11 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
         }
       );
       let actionDataIs = verfiy?.find(
-        (item) => item?.userActionId === actionRecord?.userActionId
+        (item: any) => item?.userActionId === actionRecord?.userActionId
       );
       setActionData(actionDataIs);
       IsRejectedKey(
-        actionDataIs?.userActionItems?.nodes?.find((item) => item?.rejected)
+        actionDataIs?.userActionItems?.nodes?.find((item: any) => item?.rejected)
       );
     }
   }, [verifyData, verifyLoading]);
@@ -156,7 +154,7 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   };
 
-  const handlePressStep = (step) => {
+  const handlePressStep = (step: any) => {
     navigation.navigate('LeaderActionScreen', {
       actionRecord,
       groupId,
@@ -169,17 +167,17 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const getSelfVerifyFalse = () => {
     let emptyArray = actionData?.userActionItems?.nodes?.filter(
-      (item) => item?.actionItem?.selfVerifiable === false
+      (item: any) => item?.actionItem?.selfVerifiable === false
     );
     return emptyArray
   };
 
   const buttonEnabled = () => {
     let emptyArray = actionData?.userActionItems?.nodes?.filter(
-      (item) => item?.actionItem?.selfVerifiable === false
+      (item: any) => item?.actionItem?.selfVerifiable === false
     );
     let totalCount = emptyArray?.filter(
-      (item) => item?.verified !== item?.rejected
+      (item: any) => item?.verified !== item?.rejected
     );
     return totalCount?.length !== emptyArray?.length;
   };
@@ -235,7 +233,7 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
               />
               <Markdown style={mdStyles}>
                 {actionData?.action?.localeStrings?.discoveryDescription ??
-                  undefined}
+                  ''}
               </Markdown>
               <View
                 style={{
@@ -249,10 +247,10 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
                   >
                     Items to Verify
                   </TitleText>
-                  {actionData?.userActionItems?.nodes?.map((step) => {
+                  {actionData?.userActionItems?.nodes?.map((step: any) => {
                     if (!step?.actionItem?.selfVerifiable) {
                       return (
-                        <>
+                        <View key={step?.id}>
                           <Step
                             rejected={step?.rejected}
                             key={step?.id}
@@ -267,7 +265,7 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
                               (!step?.verified && step?.rejected)
                             }
                           />
-                        </>
+                        </View>
                       );
                     }
                   })}

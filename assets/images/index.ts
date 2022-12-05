@@ -1,5 +1,4 @@
 export const images = {
-  rainwatercapture: require('./rainwatercapture.png'),
   onboarding1: require('./onboarding1.png'),
   onboarding2: require('./onboarding2.png'),
   onboarding4: require('./onboarding4.png'),

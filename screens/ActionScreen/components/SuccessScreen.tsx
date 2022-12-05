@@ -6,7 +6,7 @@ import Typography from 'constants/Typography';
 import Button from 'components/Button';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
-import Markdown from 'react-native-markdown-renderer';
+import Markdown from 'react-native-markdown-display';
 import { FromYouTab, LanguageData } from 'services/state';
 import { default as ProgressImage } from 'react-native-image-progress';
 import { ActivityIndicator } from 'react-native-paper';
@@ -67,15 +67,15 @@ const RegisterSuccessScreen: React.FC<Props> = ({ navigation, route }) => {
 };
 
 const mdStyles = StyleSheet.create({
+  checkbox: {
+    paddingBottom: 20,
+  },
   heading2: {
     ...Typography.Actiontitles,
     textTransform: 'uppercase',
     color: Colors.boldBlue,
     letterSpacing: 0.5,
     marginBottom: 0,
-  },
-  checkbox: {
-    paddingBottom: 20,
   },
   heading3: {
     fontSize: 13,
@@ -84,13 +84,24 @@ const mdStyles = StyleSheet.create({
     letterSpacing: 0.5,
     marginBottom: 0,
   },
-  list_item: {
-    color: 'white',
+  heading1: {
+    ...Typography.Actiontitles,
+    textTransform: 'uppercase',
+    color: Colors.boldBlue,
+    letterSpacing: 0.5,
+    marginBottom: 0,
   },
-  text: {
+  list_item: {
+    color: 'black',
+    paddingVertical: 10
+  },
+  bullet_list: {
+    marginVertical: 10
+  },
+  body: {
     ...Typography.Bodyregular,
     color: Colors.black,
-    marginBottom: 0, // DO NOT CHANGE THIS, it breaks the design
+    marginBottom: 0,
   },
 });
 

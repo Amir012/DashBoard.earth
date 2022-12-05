@@ -1,9 +1,9 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useApolloClient, useLazyQuery, useQuery } from "@apollo/client";
-import { Platform, AppState, Linking } from "react-native";
+import { Platform, AppState } from "react-native";
 import { ACCESS_TOKEN } from "services/storage";
-import { useRecoilValue, useSetRecoilState } from "recoil";
+import { useSetRecoilState } from "recoil";
 import BottomTabNavigator from "./tabs";
 import * as Updates from "expo-updates";
 import {
@@ -12,13 +12,13 @@ import {
   LanguageData,
   LoggedInUserEmail,
   LoggedInUserId,
+  SelectedLanguageString,
   UserSavedLocationWithBound,
 } from "../services/state";
 import Branch from "../utils/Branch";
 import { VERSION_CHECK } from "modules/Auth";
 import { analytics } from "services/analytics";
 import {
-  GET_ACTIONS,
   GET_ORGANISATION_ACTIONS,
   GET_ORGANIZATION,
   CREATE_MEMBERSHIP_MUTATION,
@@ -47,7 +47,6 @@ Notifications.setNotificationHandler({
 });
 
 export const MainNavigation = ({ navigation }) => {
-  const appState = useRef(AppState.currentState);
   const client = useApolloClient();
   const [isLoggedIn, setLoggedIn] = useState(null);
   const [isAddress, setAddress] = useState(null);
@@ -58,6 +57,7 @@ export const MainNavigation = ({ navigation }) => {
   const SetBranchDeepLink = useSetRecoilState(hasBranchDeepLink);
   const setUserEmail = useSetRecoilState(LoggedInUserEmail);
   const setUserId = useSetRecoilState(LoggedInUserId);
+  const selectedLanguageString = useSetRecoilState(SelectedLanguageString);
   const setBranchParams = useSetRecoilState(BranchParamsList);
   const setLanguageData = useSetRecoilState(LanguageData);
   const setUserSavedLocationWithBound = useSetRecoilState(
@@ -123,6 +123,7 @@ export const MainNavigation = ({ navigation }) => {
       setSignUpUser(signUp);
       if (selectedLanguage) {
         setLoadingsLangugaeData(true);
+        selectedLanguageString(selectedLanguage);
         userLanguage({
           variables: { langCode: selectedLanguage },
         });
@@ -174,7 +175,6 @@ export const MainNavigation = ({ navigation }) => {
           },
           refetchQueries: [
             GET_ORGANIZATION,
-            GET_ACTIONS,
             GET_PROGRAM_TRACK_ACTIONS,
             GET_ORGANISATION_ACTIONS,
           ],

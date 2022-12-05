@@ -8,10 +8,14 @@ import { analytics } from 'services/analytics';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { styles } from './styles';
 import * as Location from 'expo-location';
-import { useLazyQuery, useMutation, useQuery } from '@apollo/client';
+import { useLazyQuery, useMutation } from '@apollo/client';
 import { CreateObject, AddAttributes } from 'modules/Objects/mutations';
 import { OBJECT_LIST } from 'modules/Objects';
-import { CURRENT_USER_DATA_AND_TREES } from 'modules/Auth';
+import { useSegment } from 'hooks/useSegment';
+import { UpdateObjectPicture } from '../../modules/Objects';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import moment from 'moment';
+import LoadingButton from 'components/LoadinButton';
 import {
   ACTION_DETAILS,
   INCOMPLETE_USER_ACTIONS,
@@ -25,16 +29,15 @@ import {
   IS_USER_LIES_IN_POLYGON,
   IS_USER_LIES_IN_POLYGON_FOR_HOME_LOCATION,
 } from 'modules/Program';
-import { useSegment } from 'hooks/useSegment';
-import { UpdateObjectPicture } from '../../modules/Objects';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import moment from 'moment';
-import LoadingButton from 'components/LoadinButton';
 
-interface Props {}
+
+interface Props {
+  navigation: any;
+  route: any
+}
 
 const ActionLocationNeededScreen: React.FC<Props> = ({ navigation, route }) => {
-  const paramValues = useRecoilValue(PhotoUploadParams);
+  const paramValues = useRecoilValue<any>(PhotoUploadParams);
   const {
     userActionItemId,
     title,
@@ -52,7 +55,6 @@ const ActionLocationNeededScreen: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilState(LanguageData);
   const { Segment } = useSegment();
   const [latitude, setLatitude] = useState('');
-  const [alreadyLocation, isAlreadyLocation] = useState(null);
   const [longitude, setLongitude] = useState('');
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const [loading, setLoading] = useState(false);
@@ -61,10 +63,6 @@ const ActionLocationNeededScreen: React.FC<Props> = ({ navigation, route }) => {
   });
   const [addAtributes] = useMutation(AddAttributes, {
     refetchQueries: [{ query: OBJECT_LIST }],
-  });
-  const { data: locationData, loading: locationLoading } = useQuery(GET_USER_LOCATION_BY_COORDS, {
-    variables: { userId: loggedInUserId },
-    fetchPolicy: 'network-only',
   });
 
   const [userExistInPolygon, { data: userLiesData, loading: userLiesLoading }] = useLazyQuery(
@@ -85,7 +83,7 @@ const ActionLocationNeededScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const getLocation = async () => {
     setLoading(true);
-    let latitudeValue, longitudeValue, location;
+    let latitudeValue, longitudeValue, location: any;
     let access = await Location.requestForegroundPermissionsAsync();
     if (access?.granted) {
       location = await Location.getCurrentPositionAsync({});
@@ -123,12 +121,6 @@ const ActionLocationNeededScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   }, [userLiesHomeData, userLiesHomeLoading]);
 
-  useEffect(() => {
-    if (locationData?.userLocations?.nodes?.length > 0 && !locationLoading) {
-      isAlreadyLocation(locationData?.userLocations?.nodes[0]?.coords);
-    }
-  }, [locationData, locationLoading]);
-
   const goToResubmitScreen = () => {
     let dataIs = {
       validationDetail: locationFrom,
@@ -143,9 +135,9 @@ const ActionLocationNeededScreen: React.FC<Props> = ({ navigation, route }) => {
       analyticsData: dataIs,
       location: latitude
         ? {
-            type: 'Point',
-            coordinates: [latitude, longitude],
-          }
+          type: 'Point',
+          coordinates: [latitude, longitude],
+        }
         : null,
       file: file,
     });
@@ -170,7 +162,7 @@ const ActionLocationNeededScreen: React.FC<Props> = ({ navigation, route }) => {
         }).then((res) => {
           treeIdIs = res?.data?.createObject?.object?.id;
         });
-        selectedSpecies?.map(async (item) => {
+        selectedSpecies?.map(async (item: any) => {
           await addAtributes({
             variables: {
               text: item?.name,
@@ -180,7 +172,6 @@ const ActionLocationNeededScreen: React.FC<Props> = ({ navigation, route }) => {
               attrId: item?.attributeId, // species
               valueId: item?.id, // which species
             },
-            refetchQueries: [CURRENT_USER_DATA_AND_TREES],
           });
         });
         await completeUserAction({
@@ -205,9 +196,9 @@ const ActionLocationNeededScreen: React.FC<Props> = ({ navigation, route }) => {
         analyticsData: dataIs,
         location: latitude
           ? {
-              type: 'Point',
-              coordinates: [latitude, longitude],
-            }
+            type: 'Point',
+            coordinates: [latitude, longitude],
+          }
           : null,
         file: file,
       });
@@ -218,13 +209,15 @@ const ActionLocationNeededScreen: React.FC<Props> = ({ navigation, route }) => {
       analytics.track(actionName, {
         title: title,
       });
-      Segment?.cio?.track(loggedInUserId,{name: actionName, data:{
-        title: title,
-      }});
+      Segment?.cio?.track(loggedInUserId, {
+        name: actionName, data: {
+          title: title,
+        }
+      });
     }
   };
 
-  const handlePress = async (treeIdIs) => {
+  const handlePress = async (treeIdIs: any) => {
     let finalDate = null;
     let d = new Date();
     const orignalDate = moment(d).format('YYYY-MM-DD');
@@ -233,7 +226,7 @@ const ActionLocationNeededScreen: React.FC<Props> = ({ navigation, route }) => {
     finalDate = date;
     callSegmentForPhoto('action item - verification photo upload started');
     const SelectedUserActionItem = userActionList.find(
-      (item) => item?.actionItem?.id === stepData.id
+      (item: any) => item?.actionItem?.id === stepData.id
     );
     if (treeIdIs) {
       await updatePicture({
@@ -283,9 +276,9 @@ const ActionLocationNeededScreen: React.FC<Props> = ({ navigation, route }) => {
         analyticsData: dataIs,
         location: latitude
           ? {
-              type: 'Point',
-              coordinates: [latitude, longitude],
-            }
+            type: 'Point',
+            coordinates: [latitude, longitude],
+          }
           : null,
         file: file,
       });
@@ -301,14 +294,16 @@ const ActionLocationNeededScreen: React.FC<Props> = ({ navigation, route }) => {
       validationStatus: 1,
       userActionId: userActionIdIs,
     });
-    Segment?.cio?.track(loggedInUserId,{name: actionName, data:{
-      validationDetail: locationFrom,
-      actionTitle: stepData?.localeStrings?.title,
-      actionItemDescription: stepData?.name,
-      actionItemType: stepData?.itemType?.name,
-      validationStatus: 1,
-      userActionId: userActionIdIs,
-    }});
+    Segment?.cio?.track(loggedInUserId, {
+      name: actionName, data: {
+        validationDetail: locationFrom,
+        actionTitle: stepData?.localeStrings?.title,
+        actionItemDescription: stepData?.name,
+        actionItemType: stepData?.itemType?.name,
+        validationStatus: 1,
+        userActionId: userActionIdIs,
+      }
+    });
   };
 
   const handleBack = () => {

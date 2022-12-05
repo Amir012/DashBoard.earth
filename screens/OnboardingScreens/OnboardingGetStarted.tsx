@@ -18,15 +18,11 @@ import { useLazyQuery, useQuery } from "@apollo/client";
 import {
   LanguageData,
   TrackTypeData,
-  ObjectTypeData,
-  LocationTypeData,
   BranchParamsList,
 } from "services/state";
 import {
   GET_LANGUAGE_VARIABLES,
   GET_TRACK_TYPES,
-  GET_OBJECT_TYPES,
-  USER_LOCATION_TYPE,
 } from "modules/Actions";
 
 interface Props {
@@ -36,8 +32,6 @@ interface Props {
 const OnboardingWelcome: React.FC<Props> = ({ navigation }) => {
   const [languageSelection, setLanguageSelection] = useState(false);
   const setTrackTypeData = useSetRecoilState(TrackTypeData);
-  const setLocationTypeData = useSetRecoilState(LocationTypeData);
-  const setObjectTypeData = useSetRecoilState(ObjectTypeData);
   const setLanguageData = useSetRecoilState(LanguageData);
   const language = useRecoilValue(LanguageData);
   const { Segment } = useSegment();
@@ -58,31 +52,11 @@ const OnboardingWelcome: React.FC<Props> = ({ navigation }) => {
     }
   );
 
-  const { data: objectTypeData, loading: objectTypeLoading } = useQuery(
-    GET_OBJECT_TYPES,
-    {
-      fetchPolicy: "network-only",
-    }
-  );
-
-  const { data: locationTypeData, loading: locationTypeLoading } = useQuery(
-    USER_LOCATION_TYPE,
-    {
-      fetchPolicy: "network-only",
-    }
-  );
-
   const callLanguageApi = (languageCode: string) => {
     userLanguage({
       variables: { langCode: languageCode },
     });
   };
-
-  useEffect(() => {
-    if (locationTypeData && !locationTypeLoading) {
-      setLocationTypeData(locationTypeLoading?.userLocationTypes);
-    }
-  }, [locationTypeData, locationTypeLoading]);
 
   useEffect(() => {
     if (trackhTypeData && !trackhTypeLoading) {
@@ -91,36 +65,33 @@ const OnboardingWelcome: React.FC<Props> = ({ navigation }) => {
   }, [trackhTypeData, trackhTypeLoading]);
 
   useEffect(() => {
-    if (objectTypeData && !objectTypeLoading) {
-      var objectData = objectTypeData?.objectTypes?.nodes;
-      setObjectTypeData(objectData);
-    }
-  }, [objectTypeData, objectTypeLoading]);
-
-  useEffect(() => {
-    (async () => {
-      let selectedLanguage = await AsyncStorage.getItem("Language");
-      const { locale } = await Localization.getLocalizationAsync();
-      const spanish = locale.substring(0, 2);
-      if (selectedLanguage) {
-        if (
-          selectedLanguage === "en" ||
-          selectedLanguage.toLocaleLowerCase() === "en-us"
-        ) {
-          await AsyncStorage.setItem("Language", "en-us");
-          callLanguageApi("en-us");
+    let isMounted = true;
+    AsyncStorage.getItem("Language").then(async (data) => {
+      if (isMounted) {
+        if (data) {
+          if (
+            data === "en" ||
+            data.toLocaleLowerCase() === "en-us"
+          ) {
+            await AsyncStorage.setItem("Language", "en-us");
+            callLanguageApi("en-us");
+          } else {
+            await AsyncStorage.setItem("Language", "es-mx");
+            callLanguageApi("es-mx");
+          }
         } else {
-          await AsyncStorage.setItem("Language", "es-mx");
-          callLanguageApi("es-mx");
-        }
-      } else {
-        if (spanish === "es") {
-          callLanguageApi("es-mx");
-        } else {
-          callLanguageApi("en-us");
+          Localization.getLocalizationAsync()?.then((response) => {
+            const spanish = response?.locale?.substring(0, 2);
+            if (spanish === "es") {
+              callLanguageApi("es-mx");
+            } else {
+              callLanguageApi("en-us");
+            }
+          });
         }
       }
-    })();
+    })
+    return () => { isMounted = false };
   }, []);
 
   useEffect(() => {

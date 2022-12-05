@@ -1,6 +1,5 @@
 import React, { useCallback, useMemo, useState, useEffect } from 'react';
 import { Image, View, Text } from 'react-native';
-import wait from 'utils/wait';
 import { RouteProp, useIsFocused } from '@react-navigation/native';
 import { ParamList } from 'navigation/tabs/types';
 import { WebView } from 'react-native-webview';
@@ -34,7 +33,6 @@ import {
   GET_COMPLETED_ACTION_TOTAL,
   ALL_TRACKS_BY_ACTION,
 } from 'modules/Actions';
-import { CURRENT_USER_DATA_AND_TREES, USER_ID } from 'modules/Auth';
 import Colors from 'constants/Colors';
 import Screen from 'components/Screen';
 import {
@@ -79,10 +77,10 @@ interface Props {
 }
 
 const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
-  const getLocationForBounds = useRecoilValue(UserSavedBounds);
-  const SetBranchDeepLink = useSetRecoilState(hasBranchDeepLink);
-  const getObjectList = useRecoilValue(ObjectArrayList);
-  const setFromYouTab = useSetRecoilState(FromYouTab);
+  const getLocationForBounds = useRecoilValue<any>(UserSavedBounds);
+  const SetBranchDeepLink = useSetRecoilState<any>(hasBranchDeepLink);
+  const getObjectList = useRecoilValue<any>(ObjectArrayList);
+  const setFromYouTab = useSetRecoilState<any>(FromYouTab);
   let trackId: any = useRecoilValue(TrackId);
   const { Segment } = useSegment();
 
@@ -97,9 +95,6 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   let Saved: any;
   let trackName: any;
   let previousScreen: any = 'ProgramDetailScreen';
-  if (route && route.state) {
-    id = route?.state?.routes[0]?.name;
-  }
   if (route?.params) {
     id = getObjectList?.id || route?.params?.id;
     latest = route?.params?.latest;
@@ -120,7 +115,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const setSavedActionsTab = useSetRecoilState(newStateSavedTab);
   const SethasBranchDeepLink = useSetRecoilState(hasBranchDeepLink);
-  const [userActionId, setuserActionId] = useState<Array<string>>([]);
+  const [userActionId, setuserActionId] = useState<any>([]);
   const [completeStepData, setCompleteStepData] = useState<Array<string>>([]);
   const [userActionList, setUserActionList] = useState<Array<string>>([]);
   const [buttonDisabled, setButton] = useState(true);
@@ -159,8 +154,8 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   useEffect(() => {
     if (!TrackListLoading && TrackListData) {
       let array: any = [];
-      TrackListData?.action?.trackActions?.nodes?.map(({ track }) =>
-        array?.push(track?.name)
+      TrackListData?.action?.trackActions?.nodes?.map((item:any) =>
+        array?.push(item?.track?.name)
       );
       setTrackNameList(array);
     }
@@ -186,17 +181,17 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     if (!loading && data?.userAction && isMultiStepAction) {
       setUserActionList([...data?.userAction?.userActionItems?.nodes]);
       const stepsData = data?.userAction?.userActionItems?.nodes?.filter(
-        (item) =>
+        (item:any) =>
           item?.actionItem?.itemOrder !== 0 &&
           item?.actionItem?.itemOrder !== null
       );
-      const buttonsDisabled = stepsData?.every((item, i) => {
+      const buttonsDisabled = stepsData?.every((item:any) => {
         return item.complete === true;
       });
       if (data?.action?.actionItems?.nodes.length > 0) {
         let count = 0;
-        data?.action?.actionItems?.nodes.map((step) => {
-          data?.userAction?.userActionItems?.nodes.find((item, index) => {
+        data?.action?.actionItems?.nodes.map((step:any) => {
+          data?.userAction?.userActionItems?.nodes.find((item:any) => {
             if (item.actionItemId == step.id) {
               if (item?.complete) {
                 setOneStepComplet(true);
@@ -240,8 +235,8 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const checkStepCompeletion = () => {
     if (data) {
-      data?.action?.actionItems?.nodes.map((step) => {
-        data?.userAction?.userActionItems?.nodes.find((item, index) => {
+      data?.action?.actionItems?.nodes.map((step:any) => {
+        data?.userAction?.userActionItems?.nodes.find((item:any) => {
           if (item.actionItemId == step.id) {
             if (item?.complete) {
               setOneStepComplet(true);
@@ -279,14 +274,15 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const userActionSaveId = useMemo(() => {
     const userSavedActions =
-      data?.userFilterActions?.userSavedActions?.nodes.filter(
+      data?.userFilterActions?.userSavedActions?.nodes?.find(
         (node: any) => node.actionId === id
       );
-    if (userSavedActions && userSavedActions[0]) {
-      return userSavedActions[0].id;
+    if (userSavedActions) {
+      return userSavedActions?.id;
     }
     return null;
   }, [data, id]);
+  
   const [complete] = useMutation(COMPLETE_ACTION);
   const [treesCompletion] = useMutation(TREES_COMPLETE_ACTION);
 
@@ -324,8 +320,8 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
             objectArrayList?.length >
             InCompleteuserActionsData?.userActions?.nodes?.length
           ) {
-            InCompleteuserActionsData?.userActions?.nodes?.map((item) => {
-              objectArrayList?.map((value) => {
+            InCompleteuserActionsData?.userActions?.nodes?.map((item:any) => {
+              objectArrayList?.map((value:any) => {
                 if (value !== item?.object?.id) {
                   createUserAction(value);
                 }
@@ -349,7 +345,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
             objectArrayList?.length >
             InCompleteuserActionsData?.userActions?.nodes?.length
           ) {
-            objectArrayList?.map((item) => {
+            objectArrayList?.map((item:any) => {
               createUserAction(item);
             });
           } else {
@@ -360,7 +356,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   }, [InCompleteuserActionsData, InCompleteuserActionsLoading]);
 
-  const createUserAction = (objectID) => {
+  const createUserAction = (objectID:any) => {
     if (objectID) {
       createUserActions({
         variables: {
@@ -380,16 +376,19 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const [completedSteps, setCompletedSteps] = useState<Array<string>>([]);
-  const completors = useMemo(
-    () => data?.action?.userActions?.nodes.map((a) => a.user),
-    [data]
-  );
+
+  const completors = useMemo(() => {
+    let array: any = [];
+    data?.action?.userActions?.nodes?.map((a: any) => array.push({ ...a.user, id: a.id }));
+    return array;
+  }, [data]);
+  
   const steps = useMemo(() => {
     let stepData = data?.action?.actionItems?.nodes;
     if (data?.action?.actionItems?.nodes?.length > 0) {
       setCompleteStepData(stepData);
       stepData = data?.action?.actionItems?.nodes?.filter(
-        (item) => item?.itemOrder !== 0 && item?.itemOrder !== null
+        (item:any) => item?.itemOrder !== 0 && item?.itemOrder !== null
       );
     }
     return stepData;
@@ -407,7 +406,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     callFunction(null);
   };
 
-  const callFunction = async (multiStepData) => {
+  const callFunction = async (multiStepData:any) => {
     _askForCalendarPermissions(
       multiStepData,
       calendarData,
@@ -420,7 +419,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     );
   };
 
-  const callTreeMutation = async (objectId, userActionIdValue) => {
+  const callTreeMutation = async (objectId:any, userActionIdValue:any) => {
     let responseData;
     await treesCompletion({
       variables: {
@@ -434,7 +433,6 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         GET_PROGRAM_IMPACTS_LIST,
         GET_PROGRAM_TRACKS,
         GET_PROGRAM_OBJECT_CARE_ACTIONS,
-        CURRENT_USER_DATA_AND_TREES,
         INCOMPLETE_USER_ACTIONS,
       ],
     }).then(async (response) => {
@@ -445,7 +443,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const handlePressComplete = async () => {
     const dataTags = route?.params?.dataTags?.find(
-      (item) => item.toLowerCase() === 'mixpanel impact'
+      (item:any) => item.toLowerCase() === 'mixpanel impact'
     );
     if (dataTags?.toLowerCase() === 'mixpanel impact') {
       AnalyticsImpactActionComplete(
@@ -470,7 +468,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     );
     if (objectId) {
       if (objectArrayList?.length > 0) {
-        objectArrayList?.map(async (value, index) => {
+        objectArrayList?.map(async (value:any, index:any) => {
           result = await callTreeMutation(value, userActionId[index]?.id);
           if (index === objectArrayList?.length - 1) {
             const { userAction } =
@@ -499,7 +497,6 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
           GET_PROGRAM_TRACKS,
           GET_PROGRAM_OBJECT_CARE_ACTIONS,
           INCOMPLETE_USER_ACTIONS,
-          CURRENT_USER_DATA_AND_TREES,
         ],
       });
     }
@@ -550,10 +547,10 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     HandlePressShare(data, id, trackId, loggedInUserId);
   }, [data]);
 
-  const completeMutation = async (step) => {
+  const completeMutation = async (step:any) => {
     const SelectedUserActionItem =
       data?.userAction?.userActionItems?.nodes.find(
-        (item) => item?.actionItem?.id === step.id
+        (item:any) => item?.actionItem?.id === step.id
       );
     completeUserAction({
       variables: { userActionItemId: SelectedUserActionItem?.id },
@@ -602,7 +599,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   }
 
-  const handleCheckBoxPress = (checked) => {
+  const handleCheckBoxPress = (checked:any) => {
     setSettingModal(!checked);
     isChecked(checked);
   };

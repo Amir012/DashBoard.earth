@@ -4,6 +4,13 @@ import { styles } from './styles';
 import BackBold from 'assets/svg/BackBold.svg';
 import Setting from 'assets/svg/setting.svg';
 
+interface Props {
+  onPress: any;
+  onPressSetting?: any;
+  disable?: any;
+  containerStyle?: any
+}
+
 const CustomBackButton: React.FC<Props> = ({
   onPress,
   onPressSetting,

@@ -20,33 +20,27 @@ import SendEmailScreen from "screens/Auth/sendEmail";
 import WebViewScreen from "screens/WebViewScreen";
 import ActionScreen from "screens/ActionScreen";
 import AppUpdateScreen from "screens/OnboardingScreens/AppUpdateScreen";
-import GreatJobOverlay from "screens/MapScreen/components/WellDoneOverlay/GreatJobOverlay";
+import GreatJobOverlay from "screens/defaultScreen/GreatJobOverlay";
 import MoreInfoActionDetail from "screens/ActionScreen/components/MoreInfoActionDetail";
 import DetailPhotoUpload from "screens/ActionScreen/components/DetailPhotoUpload";
 import RegisterYourTree from "screens/ActionScreen/components/RegisterYourTree";
 import Constants from "expo-constants";
 import {
   OnboardingFirstScreen,
-  OnboardingWin,
 } from "screens/OnboardingScreens";
 import * as Linking from "expo-linking";
 import { useSegment } from "hooks/useSegment";
 import BottomTabNavigator from "./tabs";
 import LinkingConfiguration from "./LinkingConfiguration";
 import { MainNavigation } from "./MainNavigator";
-import ProgramScreen from "screens/Program/ProgramScreen";
-import ProgramDetailsScreen from "screens/Program/components/ProgramDetailsScreen";
 import ProgramCongrats from "screens/Paths/ProgramCongrats";
 import WelcomeScreen from "screens/Auth/WelcomeScreen";
-import OnboardingGoal from "screens/OnboardingScreens/OnboardingGoal";
 import OnboardingLetsGo from "screens/OnboardingScreens/onboardingLetsGo";
 import OnboardingWelcome from "screens/OnboardingScreens/OnboardingGetStarted";
 import FormDownload from "screens/Profile/FormDownload";
 import LeaderActionScreen from "screens/ProgramLeader/LeaderActionScreen";
 import GardenRegisterScreen from "screens/ActionScreen/YardTreeFlow/GardenRegisterScreen";
 import CommitCareScreen from "screens/ActionScreen/YardTreeFlow/CommitCareScreen";
-import ChooseMultiTrees from "screens/ActionScreen/YardTreeFlow/ChooseMultiTreeScreen";
-import GreatPicksScreen from "screens/ActionScreen/YardTreeFlow/GreatPicksScreen";
 import RegisterSuccessScreen from "screens/ActionScreen/components/SuccessScreen";
 import YardRightTree from "screens/ActionScreen/YardTreeFlow/YardRightTree";
 import YardAvailableTrees from "screens/ActionScreen/YardTreeFlow/YardAvailableTress";
@@ -55,9 +49,8 @@ import ResubmitScreen from "screens/PhotoUploadScreen/ResubmitScreen";
 import ActionLocationNeededScreen from "screens/PhotoUploadScreen/ActionLocationNeededScreen";
 import PhotoUploadSuccessScreen from "screens/PhotoUploadScreen/PhotoUploadSuccessScreen";
 import FormActionScreen from "screens/FormActionScreen";
-import NiceJobCongrats from "screens/MapScreen/components/WellDoneOverlay/NiceJobQuantitative";
-import YardTreeHomeScreen from "screens/ActionScreen/YardTreeFlow/YardTreeHomeScreen";
-import NiceJobModal from "screens/MapScreen/components/WellDoneOverlay/niceJobModal";
+import NiceJobCongrats from "screens/defaultScreen/NiceJobQuantitative";
+import NiceJobModal from "screens/defaultScreen/niceJobModal";
 import PhotoLocationUpdate from "screens/PhotoUploadScreen/PhotoLocationUpdate";
 import DeleteConfirmationScreen from "screens/Profile/AccountDeletion/ConfirmationScreen";
 import DefaultCongratsScreen from "screens/defaultScreen/defaultCongratsScreen";
@@ -127,14 +120,6 @@ const RootNavigator = () => {
         options={() => ({
           headerShown: false,
         })}
-      />
-      <Stack.Screen
-        name="YardTreeHomeScreen"
-        component={YardTreeHomeScreen}
-        options={{
-          headerShown: false,
-          gestureEnabled: false,
-        }}
       />
       <Stack.Screen
         name="NiceJobModal"
@@ -386,33 +371,10 @@ const RootNavigator = () => {
         }}
       />
       <Stack.Screen
-        name="OnboardingGoal"
-        component={OnboardingGoal}
-        options={{
-          headerShown: false,
-          gestureEnabled: false,
-        }}
-      />
-      <Stack.Screen
-        name="OnboardingWin"
-        component={OnboardingWin}
-        options={{
-          headerShown: false,
-        }}
-      />
-      <Stack.Screen
         name="OnboardingLetsGo"
         component={OnboardingLetsGo}
         options={{
           headerShown: false,
-        }}
-      />
-      <Stack.Screen
-        name="ProgramSelection"
-        component={ProgramScreen}
-        options={{
-          headerShown: false,
-          gestureEnabled: false,
         }}
       />
       <Stack.Screen
@@ -421,13 +383,6 @@ const RootNavigator = () => {
         options={{
           headerShown: false,
           gestureEnabled: false,
-        }}
-      />
-      <Stack.Screen
-        name="ProgramDetailScreen"
-        component={ProgramDetailsScreen}
-        options={{
-          headerShown: false,
         }}
       />
       <Stack.Screen
@@ -453,21 +408,6 @@ const RootNavigator = () => {
           headerShown: false,
         }}
       />
-      <Stack.Screen
-        name="ChooseMultiTrees"
-        component={ChooseMultiTrees}
-        options={{
-          headerShown: false,
-        }}
-      />
-      <Stack.Screen
-        name="GreatPicksScreen"
-        component={GreatPicksScreen}
-        options={{
-          headerShown: false,
-        }}
-      />
-
       <Stack.Screen
         name="ProgramLeaderActionScreen"
         component={ProgramLeaderActionScreen}

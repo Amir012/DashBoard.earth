@@ -39,17 +39,20 @@ import {
   IS_USER_LIES_IN_POLYGON_FOR_HOME_LOCATION,
   IS_USER_LIES_IN_POLYGON,
 } from 'modules/Program';
-import { CURRENT_USER_DATA_AND_TREES } from 'modules/Auth';
 import { styles } from './styles';
 import moment from 'moment';
 
-const PhotoLocationUpdate = ({ route, navigation }) => {
+interface Props {
+  route: any;
+  navigation: any
+}
+
+const PhotoLocationUpdate: React.FC<Props> = ({ route, navigation }) => {
   const language = useRecoilState(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
-  const paramValues = useRecoilValue(PhotoUploadParams);
+  const paramValues = useRecoilValue<any>(PhotoUploadParams);
   const setFromYouTab = useSetRecoilState(FromYouTab);
   const fromYouTab = useRecoilValue(FromYouTab);
-
   const { Segment } = useSegment();
   const {
     title,
@@ -68,7 +71,7 @@ const PhotoLocationUpdate = ({ route, navigation }) => {
   const [completeUserAction] = useMutation(COMPLETE_USER_ACTION);
   const [completeUserActionForNumeric] = useMutation(COMPLETE_USER_ACTION_FOR_NUMERIC_VALUE);
   const [file, setFile] = useState(null);
-  const [imageData, setImageData] = useState();
+  const [imageData, setImageData] = useState<any>();
   const [image, setImage] = useState();
   const [imageForLoading, setImageForLoading] = useState();
   const [loading, setLoading] = useState(false);
@@ -76,7 +79,6 @@ const PhotoLocationUpdate = ({ route, navigation }) => {
   const [btnDis, setBtnDis] = useState(true);
   const [locationFrom, setLocationFrom] = useState('');
   const { showActionSheetWithOptions } = useActionSheet();
-
   const [updatePicture] = useMutation(UpdateObjectPicture);
   const [latitude, setLatitude] = useState();
   const [longitude, setLongitude] = useState();
@@ -174,7 +176,7 @@ const PhotoLocationUpdate = ({ route, navigation }) => {
               navigationGoBack();
             }
           }
-        } else if (buttonIndex === 1) {
+        } else if (buttonIndex === 1 && !__DEV__) {
           const { status } = await Camera.requestCameraPermissionsAsync();
           if (status !== 'granted') {
             setImageLoading(true);
@@ -229,7 +231,11 @@ const PhotoLocationUpdate = ({ route, navigation }) => {
               navigationGoBack();
             }
           }
-        } else if (buttonIndex === 2) {
+        }else if (buttonIndex === 1 && __DEV__) {
+          alert("Not Allowed on simulator")
+          OpenActionSheet();
+        }
+         else if (buttonIndex === 2) {
           navigationGoBack();
         }
       }
@@ -267,7 +273,7 @@ const PhotoLocationUpdate = ({ route, navigation }) => {
         }).then((res) => {
           treeIdIs = res?.data?.createObject?.object?.id;
         });
-        selectedSpecies?.map(async (item) => {
+        selectedSpecies?.map(async (item: any) => {
           await addAtributes({
             variables: {
               text: item?.name,
@@ -277,7 +283,6 @@ const PhotoLocationUpdate = ({ route, navigation }) => {
               attrId: item?.attributeId, // species
               valueId: item?.id, // which species
             },
-            refetchQueries: [CURRENT_USER_DATA_AND_TREES],
           });
         });
         await completeUserAction({
@@ -313,7 +318,7 @@ const PhotoLocationUpdate = ({ route, navigation }) => {
     navigation.goBack();
   };
 
-  const setDataForImage = async (result, comingFrom, locationData) => {
+  const setDataForImage = async (result: any, comingFrom: any, locationData: any) => {
     if (result) {
       let location = locationData;
       let latitude, longitude;
@@ -368,7 +373,7 @@ const PhotoLocationUpdate = ({ route, navigation }) => {
     }
   };
 
-  const generateRNFile = (uri, name) => {
+  const generateRNFile = (uri: any, name: any) => {
     return uri
       ? new ReactNativeFile({
         uri,
@@ -412,7 +417,7 @@ const PhotoLocationUpdate = ({ route, navigation }) => {
     });
   };
 
-  const handlePress = async (treeIdIs) => {
+  const handlePress = async (treeIdIs: any) => {
     let finalDate = null;
     if (imageData?.exif?.DateTimeOriginal) {
       const dateTime = imageData?.exif?.DateTimeOriginal;
@@ -422,7 +427,7 @@ const PhotoLocationUpdate = ({ route, navigation }) => {
     }
     callSegmentForPhoto('action item - verification photo upload started');
     const SelectedUserActionItem = userActionList?.find(
-      (item) => item?.actionItem?.id === stepData.id
+      (item: any) => item?.actionItem?.id === stepData.id
     );
     if (treeIdIs) {
       await updatePicture({

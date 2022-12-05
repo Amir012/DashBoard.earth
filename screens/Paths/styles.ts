@@ -73,43 +73,66 @@ export const styles = StyleSheet.create({
     marginVertical: 33,
     borderRadius: 44,
     height: 44
-  }
+  },
+
+  // Program Congrats
+  congratsMain: {
+    flex: 1,
+    marginTop: 25,
+    justifyContent: 'space-around',
+    backgroundColor: Colors.boldBlue,
+  },
+  congratsHeaderTitle: {
+    marginTop: 70,
+    color: Colors.warmNaturalType,
+    textAlign: 'center',
+  },
+  congratsDescription: {
+    color: Colors.warmNaturalType,
+    paddingHorizontal: 26,
+    marginTop: 20,
+  },
+  congratsImage: {
+    height: 450,
+    width: '100%',
+    marginTop: 26,
+  },
+  congratsBtn: {
+    backgroundColor: Colors.activeButtonColor,
+    marginTop: 40,
+    marginHorizontal: 29,
+    marginBottom: 62,
+    alignSelf: 'center',
+  },
 });
 
 export const mdStyles = StyleSheet.create({
-  heading2: {
-    ...Typography.HeadingSmall,
-    textTransform: 'uppercase',
-    color: Colors.mainlyGreen,
-    letterSpacing: 0.5,
-    marginBottom: 0,
-    marginHorizontal: 26
-  },
   heading1: {
     ...Typography.HeadingSmall,
     textTransform: 'uppercase',
-    color: Colors.mainlyGreen,
     letterSpacing: 0.5,
-    marginBottom: 0,
-    marginHorizontal: 26
+    color: Colors.mainlyGreen,
   },
-  checkbox: {
-    paddingBottom: 20,
-    marginHorizontal: 26
+  heading2: {
+    ...Typography.HeadingSmall,
+    textTransform: 'uppercase',
+    letterSpacing: 0.5,
+    color: Colors.mainlyGreen,
   },
   heading3: {
-    fontSize: 13,
-    fontWeight: 'bold',
-    color: Colors.mainlyGreen,
+    ...Typography.HeadingSmall,
+    textTransform: 'uppercase',
     letterSpacing: 0.5,
-    marginBottom: 0,
-    marginHorizontal: 26
+    color: Colors.mainlyGreen,
   },
   list_item: {
-    color: 'white',
-    marginHorizontal: 26
+    color: 'black',
+    paddingVertical: 10
   },
-  text: {
+  bullet_list: {
+    marginVertical: 10
+  },
+  body: {
     ...Typography.Bodyregular,
     color: Colors.mainlyGreen,
     marginBottom: 0, // DO NOT CHANGE THIS, it breaks the design

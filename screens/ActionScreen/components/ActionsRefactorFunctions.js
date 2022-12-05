@@ -1,5 +1,5 @@
 import { ACTION_DETAILS } from 'modules/Actions';
-import { CURRENT_USER_DATA_AND_TREES, SAVED_USER_ACTION } from 'modules/Auth';
+import { SAVED_USER_ACTION } from 'modules/Auth';
 import { GET_PROGRAM_OBJECT_CARE_ACTIONS } from 'modules/Program';
 import { analytics } from 'services/analytics';
 import { useSegment } from 'hooks/useSegment';
@@ -67,7 +67,6 @@ export const HandlePressSave = async (
         ACTION_DETAILS,
         SAVED_USER_ACTION,
         GET_PROGRAM_OBJECT_CARE_ACTIONS,
-        CURRENT_USER_DATA_AND_TREES,
       ],
     });
     analytics.people_increment({
@@ -101,7 +100,6 @@ export const HandlePressSave = async (
         ACTION_DETAILS,
         SAVED_USER_ACTION,
         GET_PROGRAM_OBJECT_CARE_ACTIONS,
-        CURRENT_USER_DATA_AND_TREES,
       ],
     });
   }
@@ -201,8 +199,7 @@ export const HandlePressStep = async (
   // const navigateToImpact = completeStepData?.find(
   //   (step) => step?.itemType?.slug === 'impact-input-numeric'
   // );
-  let imageURlIS = data?.action?.actionItems?.nodes[0]?.badgeImage?.url ??
-    data?.action?.shareImage?.url ??
+  let imageURlIS = step?.badgeImage?.url ?? data?.action?.shareImage?.url ??
     'https://images.squarespace-cdn.com/content/v1/625e14c7b6ec2f6407ae876e/8903d766-b280-4749-84a7-80f03b5085c0/DBE+Seafoam+Logo.png?format=1500w';
   if (step?.itemType?.slug === 'pledge') {
     const Response = await fetch(`https://api2.branch.io/v1/url`, {

@@ -152,7 +152,6 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
       analytics.track('logout', { 'logged in': false });
       Segment?.cio?.track(loggedInUserId, { name: 'logout', data: { 'logged in': false } });
       analytics.reset();
-      // Segment.reset();
     });
   }, []);
   return (

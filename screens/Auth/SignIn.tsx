@@ -116,7 +116,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
         setUserId(userId);
         setUserEmail(email);
         let permission: any;
-        let token: any;
+        let token: any = "";
         let platform: any = Platform.OS;
         try {
           permission = await Notifications.requestPermissionsAsync();
@@ -129,7 +129,9 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
             push_token: token || '',
             email: email,
           });
-          Segment?.cio?.addDevice(userId, token, platform, { primary: true });
+          if(token !== ""){
+            Segment?.cio?.addDevice(userId, token, platform, { primary: true });
+          }
         } else if (permission?.status === "denied") {
           analytics.people_set({ $notifcations_preferences: "no" });
           Segment?.cio?.identify(userId, {
@@ -145,12 +147,6 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
             'logged in': true
           }
         });
-        // const androidWriteKey = 'EakT1zQn6Oz2PfaWa04q6ag2qhIy0sAx';
-        // const iosWriteKey = 'xPnNRGz1HPwQGfGM3RP9Rpe7RO4GEnQU';
-        // Segment.initialize({
-        //   androidWriteKey,
-        //   iosWriteKey,
-        // });
         await getUserDisplayName();
         await getUserLocation({ variables: { userId } });
       }

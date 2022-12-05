@@ -3,15 +3,21 @@ import Colors from 'constants/Colors';
 import Typography from 'constants/Typography';
 
 export const mdStyles = StyleSheet.create({
-  heading2: {
-    ...Typography.Actiontitles,
+
+  heading1: {
+    ...Typography.HeadingSmall,
     textTransform: 'uppercase',
-    color: Colors.boldBlue,
     letterSpacing: 0.5,
-    marginBottom: 0,
+    color: Colors.mainlyGreen,
   },
   checkbox: {
     paddingBottom: 20,
+  },
+  heading2: {
+    ...Typography.Actiontitles,
+    textTransform: 'uppercase',
+    letterSpacing: 0.5,
+    color: Colors.mainlyGreen,
   },
   heading3: {
     fontSize: 13,
@@ -21,13 +27,17 @@ export const mdStyles = StyleSheet.create({
     marginBottom: 0,
   },
   list_item: {
-    color: 'white',
+    color: 'black',
+    paddingVertical: 10
   },
-  text: {
+  bullet_list: {
+    marginVertical: 10
+  },
+  body: {
     ...Typography.Bodyregular,
     color: Colors.mainlyGreen,
     marginBottom: 0, // DO NOT CHANGE THIS, it breaks the design
-  },
+  }
 });
 
 export const styles = StyleSheet.create({
