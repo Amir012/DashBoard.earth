@@ -250,7 +250,7 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
                   {actionData?.userActionItems?.nodes?.map((step: any) => {
                     if (!step?.actionItem?.selfVerifiable) {
                       return (
-                        <>
+                        <View key={step?.id}>
                           <Step
                             rejected={step?.rejected}
                             key={step?.id}
@@ -265,7 +265,7 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
                               (!step?.verified && step?.rejected)
                             }
                           />
-                        </>
+                        </View>
                       );
                     }
                   })}
