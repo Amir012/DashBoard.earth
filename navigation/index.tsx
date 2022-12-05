@@ -30,8 +30,7 @@ import {
   OnboardingWin,
 } from "screens/OnboardingScreens";
 import * as Linking from "expo-linking";
-import * as Segment from "expo-analytics-segment";
-
+import { useSegment } from "hooks/useSegment";
 import BottomTabNavigator from "./tabs";
 import LinkingConfiguration from "./LinkingConfiguration";
 import { MainNavigation } from "./MainNavigator";
@@ -80,11 +79,12 @@ const androidWriteKey = "EakT1zQn6Oz2PfaWa04q6ag2qhIy0sAx";
 const iosWriteKey = "xPnNRGz1HPwQGfGM3RP9Rpe7RO4GEnQU";
 
 const RootNavigator = () => {
+  const { Segment } = useSegment();
   useEffect(() => {
-    Segment.initialize({
-      androidWriteKey,
-      iosWriteKey,
-    });
+    // Segment.initialize({
+    //   androidWriteKey,
+    //   iosWriteKey,
+    // });
     AppState.addEventListener("change", handleChange);
 
     return () => {
@@ -93,13 +93,17 @@ const RootNavigator = () => {
   }, []);
 
   const handleChange = (newState) => {
-    if (newState === "active") {
-      Segment.trackWithProperties("Session-Started", { date: new Date() });
-      analytics.track("Session-Started", { date: new Date() });
-    } else {
-      Segment.trackWithProperties("Session-Ended", { date: new Date() });
-      analytics.track("Session-Ended", { date: new Date() });
-    }
+    (async () => {
+      const userId: any = await AsyncStorage.getItem("USER_ID");
+      if (newState === "active") {
+        Segment?.cio?.track(userId, { name: "Session-Started", data: { date: new Date() } });
+        analytics.track("Session-Started", { date: new Date() });
+      } else {
+        Segment?.cio?.track(userId, { name: "Session-Ended", data: { date: new Date() } });
+        analytics.track("Session-Ended", { date: new Date() });
+      }
+    })();
+
   };
 
   return (

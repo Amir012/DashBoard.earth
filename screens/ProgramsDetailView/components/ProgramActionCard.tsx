@@ -110,7 +110,9 @@ const ProgramActionCard: React.FC<Props> = ({
             ? Colors.mainlyBlue
             : userActions?.nodes[0]?.actionStarted
               ? Colors.accentCoral
-              : 'transparent',
+              : userActions?.nodes[1]?.complete
+              ? Colors.mainlyBlue
+              :'transparent',
         },
         containerStyle,
       ]}
@@ -199,7 +201,17 @@ const ProgramActionCard: React.FC<Props> = ({
               : `${LanguageTranslation('RETURN_AND_FINISH', language[0])}`}
           </RegularText>
         </View>
-      ) : null}
+      ) : 
+      <>
+      {userActions?.nodes[1]?.complete ? (
+        <View style={{ height: 47, justifyContent: 'center' }}>
+          <RegularText
+            style={[styles.programActionButtonText, Typography.Label]}
+          >
+            {LanguageTranslation('COMPLETED', language[0])}
+          </RegularText>
+        </View>):null}
+      </>}
     </TouchableOpacity>
   );
 };

@@ -13,13 +13,13 @@ import Button from "components/Button";
 import { useRecoilValue } from "recoil";
 import { LanguageData, LoggedInUserId } from "services/state";
 import { LanguageTranslation } from "utils/LanguageData";
-import { analytics } from 'services/analytics';
-import { useSegment } from 'hooks/useSegment';
-import Markdown from 'react-native-markdown-renderer';
+import { analytics } from "services/analytics";
+import { useSegment } from "hooks/useSegment";
+import Markdown from "react-native-markdown-renderer";
 
 interface Props {
   route: any;
-  navigation: any
+  navigation: any;
 }
 
 const PledgeShareScreen: React.FC<Props> = ({ route, navigation }) => {
@@ -27,27 +27,30 @@ const PledgeShareScreen: React.FC<Props> = ({ route, navigation }) => {
   const { stepData, url, data, imageURlIS, trackName } = route?.params;
   const language = useRecoilValue(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
-  const title:any = stepData?.localeStrings?.notificationText ? stepData?.localeStrings?.notificationText : LanguageTranslation("PLEDGE_SOCIAL_SHARE_TEXT", language);
+  const title: any = stepData?.localeStrings?.notificationText
+    ? stepData?.localeStrings?.notificationText
+    : LanguageTranslation("PLEDGE_SOCIAL_SHARE_TEXT", language);
 
   const handlePledgeComplete = () => {
     navigation.pop();
     navigation.pop();
   };
   const handleAnalytics = () => {
-    analytics.track('Started pledge share', {
+    analytics.track("Started pledge share", {
       trackName: trackName,
       actionTitle: stepData?.action?.localeStrings?.title,
     });
     Segment?.cio?.track(loggedInUserId, {
-      name: 'Started pledge share', data: {
+      name: "Started pledge share",
+      data: {
         trackName: trackName,
         actionTitle: stepData?.action?.localeStrings?.title,
-      }
+      },
     });
-  }
+  };
 
   const handlePledgeScreen = async () => {
-    handleAnalytics()
+    handleAnalytics();
     if (Platform.OS === "ios") {
       Share.share({
         title: `${title}`,
@@ -68,17 +71,21 @@ const PledgeShareScreen: React.FC<Props> = ({ route, navigation }) => {
         showsVerticalScrollIndicator={false}
         bounces={false}
       >
-        <Text style={styles.pledgeTitle}>{LanguageTranslation('PLEDGE_CONFIRMATION_HEADER', language)}</Text>
+        <Text style={styles.pledgeTitle}>
+          {LanguageTranslation("PLEDGE_CONFIRMATION_HEADER", language)}
+        </Text>
         <Image
           resizeMode="contain"
           style={styles.pledgeSuccessImg}
           source={require("../../assets/images/raiseHand.png")}
         />
-        <Markdown style={mdStyles}>{stepData?.localeStrings?.richCompletionConfirmation ?? ''}</Markdown>
+        <Markdown style={mdStyles}>
+          {stepData?.localeStrings?.richCompletionConfirmation ?? ""}
+        </Markdown>
       </ScrollView>
       <Button
         onPress={handlePledgeScreen}
-        label={LanguageTranslation('PLEDGE_SHARE_BUTTON', language)}
+        label={LanguageTranslation("PLEDGE_SHARE_BUTTON", language)}
         style={styles.pledgeBtn}
       />
       <TouchableOpacity
@@ -86,7 +93,7 @@ const PledgeShareScreen: React.FC<Props> = ({ route, navigation }) => {
         style={styles.pledgeSkipBtn}
       >
         <Text style={styles.pledgeSkipBtnText}>
-          {LanguageTranslation('SKIP_SHARE_BUTTON', language)}
+          {LanguageTranslation("SKIP_SHARE_BUTTON", language)}
         </Text>
       </TouchableOpacity>
     </View>

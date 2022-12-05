@@ -198,9 +198,9 @@ export const HandlePressStep = async (
   const tagLink =
     data?.action?.owner?.organizationProfileByOrganizationId?.name ?? undefined;
   const url = data?.action?.url;
-  const navigateToImpact = completeStepData?.find(
-    (step) => step?.itemType?.slug === 'impact-input-numeric'
-  );
+  // const navigateToImpact = completeStepData?.find(
+  //   (step) => step?.itemType?.slug === 'impact-input-numeric'
+  // );
   let imageURlIS = data?.action?.actionItems?.nodes[0]?.badgeImage?.url ??
     data?.action?.shareImage?.url ??
     'https://images.squarespace-cdn.com/content/v1/625e14c7b6ec2f6407ae876e/8903d766-b280-4749-84a7-80f03b5085c0/DBE+Seafoam+Logo.png?format=1500w';
@@ -280,9 +280,9 @@ export const HandlePressStep = async (
       photoUploadParam(paramValues);
       navigation.navigate('GardenRegisterScreen', { stepData: step });
     }
-  } else if (navigateToImpact) {
+  } else if (step?.itemType?.slug === 'impact-input-numeric') {
     navigation.navigate('CompostLogScreen', {
-      stepData: navigateToImpact,
+      stepData: step,
       data,
       ownerId,
       userActionId,

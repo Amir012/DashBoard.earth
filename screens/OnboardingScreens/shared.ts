@@ -211,7 +211,8 @@ export const sharedStyles = StyleSheet.create({
   letsGoBackImg: {
     width: '100%',
     height: undefined,
-    aspectRatio: 0.85,
+    aspectRatio: 0.70,
+    marginTop: 40,
     justifyContent: 'flex-end',
   },
   letsGoDesText: {

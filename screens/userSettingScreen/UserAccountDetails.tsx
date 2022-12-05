@@ -7,6 +7,8 @@ import {
   ScrollView,
   KeyboardAvoidingView,
   Platform,
+  Linking,
+  Alert,
 } from 'react-native';
 import { locationStyle, styles } from './styles';
 import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
@@ -42,6 +44,7 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
   const [loading, setLoading] = useState(false);
   const [Coordinates, setCoordinates] = useState<any>(null);
   const [zipCode, setZip] = useState('');
+  const [zipError, setZipError] = useState('');
   const [apt, setApt] = useState('');
   const [focus, setFocus] = useState(false);
 
@@ -58,14 +61,26 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
   useEffect(() => {
     if (userData) {
       (async () => {
-        let keys = {
-          latitude: userData?.getCurrentUser?.userSetting?.location?.x,
-          longitude: userData?.getCurrentUser?.userSetting?.location?.y,
-        };
-        const place = await Location.reverseGeocodeAsync(keys);
-        setSelectedAddress(
-          place[0]?.name + ',' + place[0]?.city + ',' + place[0]?.country
-        );
+        let { status } = await Location.requestForegroundPermissionsAsync();
+        if (status === "granted") {
+          let keys = {
+            latitude: userData?.getCurrentUser?.userSetting?.location?.x,
+            longitude: userData?.getCurrentUser?.userSetting?.location?.y,
+          };
+          const place = await Location.reverseGeocodeAsync(keys);
+          setSelectedAddress(
+            place[0]?.name + ',' + place[0]?.city + ',' + place[0]?.country
+          );
+        }else {
+          Alert.alert("Hold on!", "Please enable location permission from device settings", [
+            {
+              text: "Cancel",
+              onPress: () => null,
+              style: "cancel",
+            },
+            { text: "Go To Setting", onPress: () => Linking.openSettings() },
+          ]);
+        }
       })();
       let location = {
         lat: userData?.getCurrentUser?.userSetting?.location?.x,
@@ -87,6 +102,10 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
   };
 
   const updateProfile = async () => {
+    if (!zipCode) {
+      setZipError(LanguageTranslation("ENTER_ADDRESS_INVALID", language[0]))
+      return
+    }
     setLoading(true);
     await updateProfileData({
       variables: {
@@ -115,8 +134,6 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
       },
       refetchQueries: [CURRENT_USER_DATA],
     })
-      .then((res) => console.log(res, 'Response'))
-      .catch((err) => console.log(err, 'Error'));
     navigation.goBack();
     setLoading(false);
   };
@@ -129,8 +146,10 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
     setCoordinates(Coords);
     if (zipResult) {
       setZip(zipResult);
+      setZipError("")
     } else {
       setZip('');
+      setZipError("")
     }
   };
   return (
@@ -249,24 +268,33 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
                     }}
                   />
                 </View>
+                {zipError !== "" && <Text style={styles.zipErrorText}>{zipError}</Text>}
                 <>
                   {focus ? (
-                    <CustomLocationInput
-                      placeholder={LanguageTranslation('STREET_ADDRESS', language)}
-                      onPress={(data: any, details: any) =>
-                        setUserLocation(data, details)
-                      }
-                      style={locationStyle}
-                    />
+                    <>
+                      <CustomLocationInput
+                        placeholder={LanguageTranslation('STREET_ADDRESS', language)}
+                        onPress={(data: any, details: any) =>
+                          setUserLocation(data, details)
+                        }
+                        style={locationStyle}
+                        textInputProps={{
+                          clearButtonMode: false,
+                          autoFocus: true,
+                          onChangeText: (text: any) => { setZip(""), setZipError("") }
+                        }}
+                      />
+                    </>
                   ) : (
                     <Input
-                      label={LanguageTranslation('STREET_ADDRESS', language[0])}
+                      label={selectedAddress ? selectedAddress : LanguageTranslation('STREET_ADDRESS', language)}
                       inputStyle={styles.input}
                       value={selectedAddress}
                       onFocus={() => setFocus(true)}
                     />
                   )}
                 </>
+
               </ImageBackground>
             </View>
             {loading ? (

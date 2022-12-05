@@ -134,12 +134,6 @@ const OnboardingWelcome: React.FC<Props> = ({ navigation }) => {
     setLanguageSelection(true);
   };
 
-  useEffect(() => {
-    analytics.track("Onboarding - Splash Screen");
-    Segment?.cio?.trackAnonymous({
-      name: "Onboarding - Splash Screen",
-    });
-  }, []);
   const handlePress = () => {
     analytics.track("Clicked get started");
     Segment?.cio?.trackAnonymous({
@@ -178,9 +172,9 @@ const OnboardingWelcome: React.FC<Props> = ({ navigation }) => {
           >
             <HeaderLanguage
               right
-              title={"DASHBOARD.EARTHH"}
+              title={"DASHBOARD.EARTH"}
               onPressLangugae={handleLanguage}
-              onPressBack={() => {}}
+              onPressBack={() => { }}
             />
             <SelectLanguageModal
               Visibility={languageSelection}

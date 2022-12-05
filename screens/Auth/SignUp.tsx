@@ -241,24 +241,25 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
           const displayName = `${firstName} ${lastName
             .charAt(0)
             .toUpperCase()}`;
-          createUserSettings({
+          await createUserSettings({
             variables: { userId, displayName, firstName, lastName },
           }).then(async (res: any) => {
+            analytics.identify(userId);
+            analytics.alias();
+            analytics.people_set({
+              $first_name: firstName,
+              $last_name: lastName,
+              $email: email,
+              $date: new Date().toDateString(),
+            });
             await AsyncStorage.setItem(
               "ID",
               res?.data?.createUserSetting?.userSetting?.id
             );
-          });
-          analytics.identify(userId);
-          analytics.alias();
-          analytics.people_set({
-            $first_name: firstName,
-            $last_name: lastName,
-            $email: email,
-            $date: new Date().toDateString(),
-          });
-          navigation.navigate("OnboardingGoal", {
-            userId: userId,
+            navigation.navigate('WelcomeScreen', {
+              Previous_Screen: 'LAWin',
+              userSettingId: res?.data?.createUserSetting?.userSetting?.id
+            });
           });
         }
       })();

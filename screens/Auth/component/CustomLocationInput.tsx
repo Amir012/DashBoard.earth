@@ -6,9 +6,10 @@ interface Props {
   onPress: any;
   placeholder: string;
   style?: any
+  textInputProps?: any
 }
 
-const CustomLocationInput: React.FC<Props> = ({ onPress, placeholder, style }) => {
+const CustomLocationInput: React.FC<Props> = ({ onPress, placeholder, style, textInputProps }) => {
   return (
     <GooglePlacesAutocomplete
       styles={style ? style : locationStyle}
@@ -18,10 +19,7 @@ const CustomLocationInput: React.FC<Props> = ({ onPress, placeholder, style }) =
       fetchDetails={true}
       placeholder={placeholder}
       onPress={onPress}
-      textInputProps={{
-        clearButtonMode: false,
-        autoFocus: true,
-      }}
+      textInputProps={textInputProps}
       onFail={(error) => console.log('error : ', error)}
       query={{
         key: 'AIzaSyDSqH7i8R4t4ZRMK21XvyAS5e7TShO7Axc',

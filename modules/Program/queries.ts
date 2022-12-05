@@ -506,7 +506,7 @@ query programTracks($userId: UUID!, $location: GeoJSON) {
       trackActions(orderBy: TRACK_ORDER_ASC) {
         nodes {
           action {
-            userActions(condition: { userId: $userId }){
+            userActions(orderBy:UPDATED_AT_DESC, condition: { userId: $userId }){
               nodes{
                 complete
                 actionStarted
@@ -1033,6 +1033,7 @@ export const GET_PROGRAM_TRACK_ACTIONS = gql`
               }
             }
             userActions(
+              first:2
               orderBy: UPDATED_AT_DESC
               condition: { userId: $userId }
             ) {

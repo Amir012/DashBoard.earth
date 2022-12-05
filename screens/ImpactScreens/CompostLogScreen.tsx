@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ScrollView, TouchableOpacity, KeyboardAvoidingView, View, Text, Platform } from 'react-native';
-import { Center, Content } from 'native-base';
+import { Center } from 'native-base';
 import { styles } from './styles';
 import BackBold from 'assets/svg/BackBold.svg';
 import { default as ProgressImage } from 'react-native-image-progress';
@@ -35,20 +35,21 @@ import {
 import LoadingButton from 'components/LoadinButton';
 import { AntDesign } from '@expo/vector-icons';
 import { UPDATE_USER_ACTION_OBJECT } from 'modules/Objects';
-import { CURRENT_USER_DATA_AND_TREES } from 'modules/Auth';
+import { COMPLETED_USER_ACTION, CURRENT_USER_DATA_AND_TREES } from 'modules/Auth';
 
 const CompostLogScreen: React.FC<Props> = ({ navigation, route }) => {
   const setImpactValue = useSetRecoilState(ImpactValue);
   const [visible, setVisible] = useState(false);
+  const [enableButton, setEnableButton] = useState(false);
   const language = useRecoilState(LanguageData);
   const [loading, setLoading] = useState(false);
   const { userActionId, stepData, data, impact, navigateToYou, ownerId } = route?.params;
   const loggedInUserId = useRecoilValue(LoggedInUserId);
-  const trackTypeData = useRecoilValue(TrackTypeData);
+  const trackTypeData = useRecoilValue<any>(TrackTypeData);
   const trackId = useRecoilValue(TrackId);
-  const objectTypeData = useRecoilValue(ObjectTypeData);
-  const [ObjectsData, setObjectsData] = React.useState();
-  const [object, setObject] = React.useState('');
+  const objectTypeData = useRecoilValue<any>(ObjectTypeData);
+  const [ObjectsData, setObjectsData] = useState<any>();
+  const [object, setObject] = useState<any>('');
   const ObjectType = data?.action?.objectType?.name;
   const [complete] = useMutation(COMPLETE_ACTION);
   const [completeUserAction] = useMutation(COMPLETE_USER_ACTION_FOR_COMPOST, {});
@@ -58,7 +59,7 @@ const CompostLogScreen: React.FC<Props> = ({ navigation, route }) => {
   );
   const [UpdateUserAction] = useMutation(UPDATE_USER_ACTION_OBJECT, {});
   const [compostAmount, setCompostAmount] = useState(null);
-  const { data: TreesData, loading: TreesLoading, error: TreeError } = useQuery(GET_PROGRAM_OBJECT_CARE_ACTIONS, {
+  const { data: TreesData } = useQuery(GET_PROGRAM_OBJECT_CARE_ACTIONS, {
     variables: { trackId, userId: loggedInUserId, typeId: trackTypeData?.id, ownerId },
     fetchPolicy: 'network-only',
   });
@@ -68,24 +69,24 @@ const CompostLogScreen: React.FC<Props> = ({ navigation, route }) => {
       let ObjectData: any = [];
       const objectType = ObjectType;
       if (ObjectType !== undefined) {
-        objectTypeData?.map((item) => {
+        objectTypeData?.map((item:any) => {
           TreesData?.track.objects?.nodes.map(
-            (val) => {
+            (val:any) => {
               if (val?.type?.name === item?.name && objectType === val?.type?.name) {
-                ObjectData.push({ ...val, objectType: item?.name });
+                  ObjectData.push({ ...val, objectType: item?.name });
               }
-
             }
           );
         });
       } else {
         ObjectData = null;
       }
+      if(ObjectData?.length > 1){
+        setEnableButton(true);
+      }
       setObjectsData(ObjectData);
     }
   }, [TreesData]);
-
-  // console.log(ObjectsData)
   const handleNavigation = () => {
     navigation.navigate('CompostMoreInfo', { stepData });
   };
@@ -94,7 +95,7 @@ const CompostLogScreen: React.FC<Props> = ({ navigation, route }) => {
     setImpactValue(compostAmount);
     if (compostAmount) {
       const SelectedUserActionItem = data?.userAction?.userActionItems?.nodes.find(
-        (item) => item?.actionItem?.id === stepData.id
+        (item:any) => item?.actionItem?.id === stepData.id
       );
       setLoading(true);
       if (ObjectsData) {
@@ -105,7 +106,7 @@ const CompostLogScreen: React.FC<Props> = ({ navigation, route }) => {
             objectId:
               ObjectsData?.length === 1 ? ObjectsData[0]?.id : object?.id,
           },
-          refetchQueries: [GET_PROGRAM_TRACK_ACTIONS],
+          refetchQueries: [GET_PROGRAM_TRACK_ACTIONS, COMPLETED_USER_ACTION],
         });
         await UpdateUserAction({
           variables: {
@@ -113,12 +114,17 @@ const CompostLogScreen: React.FC<Props> = ({ navigation, route }) => {
             objectId:
               ObjectsData?.length === 1 ? ObjectsData[0]?.id : object?.id,
           },
+          refetchQueries: [
+            GET_PROGRAM_TRACK_ACTIONS,
+            COMPLETED_USER_ACTION
+          ]
         });
         await complete({
           variables: { userId: loggedInUserId, userActionId: userActionId[0]?.id || userActionId },
           refetchQueries: [
             GET_PROGRAM_TRACK_ACTIONS,
             ACTION_DETAILS,
+            COMPLETED_USER_ACTION,
             GET_PROGRAM_OBJECT_CARE_ACTIONS,
             INCOMPLETE_USER_ACTIONS,
             CURRENT_USER_DATA_AND_TREES,
@@ -130,7 +136,7 @@ const CompostLogScreen: React.FC<Props> = ({ navigation, route }) => {
             userActionItemId: SelectedUserActionItem?.id,
             compostAmount,
           },
-          refetchQueries: [GET_PROGRAM_TRACK_ACTIONS],
+          refetchQueries: [GET_PROGRAM_TRACK_ACTIONS, COMPLETED_USER_ACTION],
         });
         await complete({
           variables: { userId: loggedInUserId, userActionId: userActionId[0]?.id || userActionId },
@@ -139,11 +145,13 @@ const CompostLogScreen: React.FC<Props> = ({ navigation, route }) => {
             ACTION_DETAILS,
             GET_PROGRAM_OBJECT_CARE_ACTIONS,
             INCOMPLETE_USER_ACTIONS,
+            COMPLETED_USER_ACTION,
             CURRENT_USER_DATA_AND_TREES,
           ],
         });
       }
-      navigation.navigate('NiceJob', {
+      navigation.pop();
+      navigation.replace('NiceJob', {
         impact: impact,
         navigateToYou,
         trackId: trackId,
@@ -152,8 +160,9 @@ const CompostLogScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   };
 
-  const selectObject = (item) => () => {
+  const selectObject = (item:any) => () => {
     setObject(item);
+    setEnableButton(false);
     setVisible(false);
   };
 
@@ -161,13 +170,21 @@ const CompostLogScreen: React.FC<Props> = ({ navigation, route }) => {
     navigation.goBack();
   };
 
-  const setOnchangeText = (text) => {
+  const setOnchangeText = (text:any) => {
     const re = /^[0-9\b]+$/
     if (text === '' || re.test(text)) {
       setCompostAmount(text);
     }
   }
-  // console.log(ObjectsData)
+
+  const getButtonStatus = () => {
+    if(!compostAmount){
+      return true
+    }else if(enableButton){
+      return true
+    }
+    return false
+  }
 
   return (
     <Screen style={{ paddingTop: 35, }}>
@@ -231,7 +248,7 @@ const CompostLogScreen: React.FC<Props> = ({ navigation, route }) => {
               <View style={styles.modal}>
                 <Center>
                   {ObjectsData ? (
-                    ObjectsData?.map((item) => (
+                    ObjectsData?.map((item:any) => (
                       <>
                         <TouchableOpacity style={styles.buttonSelection} onPress={selectObject(item)}>
                           <Text style={styles.children}>{item?.name}</Text>
@@ -254,7 +271,7 @@ const CompostLogScreen: React.FC<Props> = ({ navigation, route }) => {
               <LoadingButton containerStyle={styles.compostBtn} />
             ) : (
               <Button
-                disabled={!compostAmount}
+                disabled={getButtonStatus()}
                 onPress={handleGetStarted}
                 style={styles.compostBtn}
                 label={`${stepData?.localeStrings?.completedButtonText}` ?? 'SEE IMPACT'}

@@ -2,7 +2,6 @@ import React from "react";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import Colors from "constants/Colors";
-import * as Segment from "expo-analytics-segment";
 import { useRecoilValue, useSetRecoilState } from "recoil";
 import { useMutation, useQuery } from "@apollo/client";
 import { analytics } from "services/analytics";
@@ -61,9 +60,9 @@ export default function BottomTabNavigator({ navigation }) {
       const selectedData = data?.user?.membershipsByActorId?.nodes.map(
         (item) => item?.entity?.displayName
       );
-      Segment.identifyWithTraits(loggedInUserId, {
-        $org_memberships: selectedData || [],
-      });
+      // Segment.identifyWithTraits(loggedInUserId, {
+      //   $org_memberships: selectedData || [],
+      // });
       if (selectedData) {
         analytics.people_union({
           $org_memberships: selectedData,
