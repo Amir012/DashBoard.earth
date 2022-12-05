@@ -361,7 +361,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
     SetBranchDeepLink(true);
   }, []);
 
-  const windowWidth = Dimensions.get('window').width;
+  const windowWidth = Dimensions.get("window").width;
 
   return (
     <View style={styles.containerView}>
