@@ -6,6 +6,7 @@ import {
   StatusBar,
   TouchableOpacity,
   Image,
+  Dimensions,
 } from "react-native";
 import { default as ProgressImage } from "react-native-image-progress";
 import { styles } from "./styles";
@@ -105,10 +106,10 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
   );
 
   React.useEffect(() => {
-    if (route?.params?.previousScreen === 'ProgramCongrats') {
+    if (route?.params?.previousScreen === "ProgramCongrats") {
       setJoinNewPath(true);
     }
-  }, [route])
+  }, [route]);
 
   const { data, loading, error } = useQuery(GET_PROGRAM_TRACK_ACTIONS, {
     variables: { trackId, userId: loggedInUserId, location: userLocation },
@@ -360,6 +361,8 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
     SetBranchDeepLink(true);
   }, []);
 
+  const windowWidth = Dimensions.get("window").width;
+
   return (
     <View style={styles.containerView}>
       {!loadingData ? (
@@ -377,139 +380,203 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
             alwaysBounceVertical={false}
             bounces={false}
           >
-            <Image
-              style={[
-                { tintColor: colorProps ? colorProps : Colors.boldBlue },
-                styles.img,
-              ]}
-              source={require("../../assets/images/Backgroudholding.png")}
-            />
+            {windowWidth < 380 ? (
+              <>
+                {trackDetail?.localeStrings?.name?.length >= 21 ? (
+                  <Image
+                    source={require("../../assets/images/previewBackground.png")}
+                    style={[
+                      { tintColor: colorProps ? colorProps : Colors.boldBlue },
+                      styles.imgOne,
+                    ]}
+                  />
+                ) : (
+                  <Image
+                    source={require("../../assets/images/previewBackground.png")}
+                    style={[
+                      { tintColor: colorProps ? colorProps : Colors.boldBlue },
+                      styles.img,
+                    ]}
+                  />
+                )}
+              </>
+            ) : (
+              <>
+                {trackDetail?.localeStrings?.name?.length > 23 ? (
+                  <Image
+                    source={require("../../assets/images/previewBackground.png")}
+                    style={[
+                      { tintColor: colorProps ? colorProps : Colors.boldBlue },
+                      styles.imgOne,
+                    ]}
+                  />
+                ) : (
+                  <Image
+                    source={require("../../assets/images/previewBackground.png")}
+                    style={[
+                      { tintColor: colorProps ? colorProps : Colors.boldBlue },
+                      styles.img,
+                    ]}
+                  />
+                )}
+              </>
+            )}
             <TouchableOpacity style={styles.backButton} onPress={handleBack}>
               <BackWhite width={18} color={Colors.touchResponsiveItems} />
             </TouchableOpacity>
-            <View style={styles.positionView}>
-              <Text
-                style={[styles.titleText, Typography.OnboardingType]}
-                numberOfLines={1}
-              >
-                {trackDetail?.localeStrings?.name}
-              </Text>
-              <Text style={[styles.descriptionText, Typography.Label]}>
-                {displayOwner}
-              </Text>
-            </View>
-            {/* <View style={{ marginTop: 0 }}>
+            {windowWidth < 380 ? (
+              <>
+                {trackDetail?.localeStrings?.name?.length >= 21 ? (
+                  <View style={styles.positionView}>
+                    <Text
+                      style={[styles.titleText, Typography.OnboardingType]}
+                      numberOfLines={2}
+                    >
+                      {trackDetail?.localeStrings?.name}
+                    </Text>
+                    <Text style={[styles.descriptionText, Typography.Label]}>
+                      {"in partnership with"}
+                    </Text>
+                  </View>
+                ) : (
+                  <View style={styles.positionView}>
+                    <Text
+                      style={[styles.titleText, Typography.OnboardingType]}
+                      numberOfLines={1}
+                    >
+                      {trackDetail?.localeStrings?.name}
+                    </Text>
+                    <Text style={[styles.descriptionText, Typography.Label]}>
+                      {"in partnership with"}
+                    </Text>
+                  </View>
+                )}
+              </>
+            ) : (
+              <>
+                {trackDetail?.localeStrings?.name?.length > 23 ? (
+                  <View style={styles.positionView}>
+                    <Text
+                      style={[styles.titleText, Typography.OnboardingType]}
+                      numberOfLines={2}
+                    >
+                      {trackDetail?.localeStrings?.name}
+                    </Text>
+                    <Text style={[styles.descriptionText, Typography.Label]}>
+                      {"in partnership with"}
+                    </Text>
+                  </View>
+                ) : (
+                  <View style={styles.positionView}>
+                    <Text
+                      style={[styles.titleText, Typography.OnboardingType]}
+                      numberOfLines={1}
+                    >
+                      {trackDetail?.localeStrings?.name}
+                    </Text>
+                    <Text style={[styles.descriptionText, Typography.Label]}>
+                      {`in partnership ${LanguageTranslation(
+                        "WITH",
+                        language[0]
+                      )}`}
+                    </Text>
+                  </View>
+                )}
+              </>
+            )}
+            <View style={{ marginTop: -20 }}>
               <TrackPatners
                 labelStyle={[
                   { color: Colors.boldBlue, textTransform: "capitalize" },
                   Typography.memberText,
                 ]}
-                containerStyle={{ marginRight: 23, backgroundColor: 'red' }}
+                containerStyle={{ marginRight: 23, backgroundColor: "red" }}
                 imageStyle={{ marginRight: 23 }}
                 completors={
-                  data?.track?.partnerTrue?.nodes?.map(
-                    (a: any) => a.user
-                  ) || []
+                  data?.track?.partnerTrue?.nodes?.map((a: any) => a.user) || []
                 }
                 members
-                totalCount={
-                  data?.track?.partnerTrue?.totalCount ??
-                  "undefined"
-                }
+                totalCount={data?.track?.partnerTrue?.totalCount ?? "undefined"}
               />
-            </View> */}
-
-            {trackDetail?.icon?.url || trackDetail?.photo?.url ? (
-              <View style={styles.indicatorView}>
-                {checkSvg != "svg" && checkSvg != undefined ? (
-                  <ProgressImage
-                    renderIndicator={() => (
-                      <ActivityIndicator color={Colors.warmNaturalType} />
-                    )}
-                    borderRadius={100}
-                    style={styles.animatedImage}
-                    source={{ uri: trackDetail?.icon?.url }}
-                  />
-                ) : (
-                  <ProgressImage
-                    renderIndicator={() => (
-                      <ActivityIndicator color={Colors.warmNaturalType} />
-                    )}
-                    borderRadius={100}
-                    style={[styles.animatedImage]}
-                    source={{ uri: trackDetail?.photo?.url }}
-                  />
-                )}
-              </View>
-            ) : null}
-            {TrackMemberData?.track?.userTracks?.totalCount > 0 ? (
-              <View
-                style={{
-                  marginTop: -29,
-                  marginHorizontal: 26,
-                  alignItems: "flex-end",
-                }}
-              >
-                <WhoCompleted
-                  labelStyle={[
-                    { color: Colors.boldBlue, textTransform: "capitalize" },
-                    Typography.memberText,
-                  ]}
-                  completors={
-                    TrackMemberData?.track?.userTracks?.nodes?.map(
-                      (a) => a.user
-                    ) || []
-                  }
-                  members
-                  totalCount={
-                    TrackMemberData?.track?.userTracks?.totalCount ??
-                    "undefined"
-                  }
-                />
-              </View>
-            ) : null}
-
-            {impactDataArray?.length > 0 ? (
-              <>
-                <Text style={[styles.heading, Typography.HeadingSmall]}>
-                  {impactTitle ? impactTitle : "Estimated impacts"}
-                </Text>
-                <Text style={[styles.subHeading, Typography.Label]}>
-                  {impactDescription
-                    ? impactDescription
-                    : "From Actions members have taken so far"}
-                </Text>
-                <View style={{ marginRight: 26, marginLeft: 13 }}>
-                  <FlatList
-                    horizontal={true}
-                    bounces={false}
-                    scrollEnabled={false}
-                    showsHorizontalScrollIndicator={false}
-                    data={impactDataArray}
-                    renderItem={({ item }: any) => (
-                      <View style={styles.infoView}>
-                        <Text
-                          style={[styles.infoNumbers, Typography.ImpactNumeric]}
-                        >
-                          {countValue(item)}
-                        </Text>
-                        <Text
-                          style={[styles.infoDetail, Typography.Label]}
-                          numberOfLines={3}
-                        >
-                          {item?.description}
-                        </Text>
-                      </View>
-                    )}
-                    keyExtractor={(item: { id: string }) => item.id}
+            </View>
+            <View
+              style={{
+                marginTop: data?.track?.partnerTrue?.nodes?.length > 0 ? 8 : 32,
+              }}
+            >
+              {TrackMemberData?.track?.userTracks?.totalCount > 0 ? (
+                <View
+                  style={{
+                    marginHorizontal: 26,
+                    alignItems: "flex-start",
+                  }}
+                >
+                  <WhoCompleted
+                    labelStyle={[
+                      { color: Colors.boldBlue, textTransform: "capitalize" },
+                      Typography.memberText,
+                    ]}
+                    completors={
+                      TrackMemberData?.track?.userTracks?.nodes?.map(
+                        (a) => a.user
+                      ) || []
+                    }
+                    members
+                    totalCount={
+                      TrackMemberData?.track?.userTracks?.totalCount ??
+                      "undefined"
+                    }
                   />
                 </View>
-              </>
-            ) : (
-              <Text style={[styles.subHeadingOne, Typography.Label]}>
-                {trackDetail?.localeStrings?.discoveryDescription}
-              </Text>
-            )}
+              ) : null}
+            </View>
+            <View style={{ marginTop: 20 }}>
+              {impactDataArray?.length > 0 ? (
+                <>
+                  <Text style={[styles.heading, Typography.HeadingSmall]}>
+                    {impactTitle ? impactTitle : "Estimated impacts"}
+                  </Text>
+                  <Text style={[styles.subHeading, Typography.Label]}>
+                    {impactDescription
+                      ? impactDescription
+                      : "From Actions members have taken so far"}
+                  </Text>
+                  <View style={{ marginRight: 26, marginLeft: 13 }}>
+                    <FlatList
+                      horizontal={true}
+                      bounces={false}
+                      scrollEnabled={false}
+                      showsHorizontalScrollIndicator={false}
+                      data={impactDataArray}
+                      renderItem={({ item }: any) => (
+                        <View style={styles.infoView}>
+                          <Text
+                            style={[
+                              styles.infoNumbers,
+                              Typography.ImpactNumeric,
+                            ]}
+                          >
+                            {countValue(item)}
+                          </Text>
+                          <Text
+                            style={[styles.infoDetail, Typography.Label]}
+                            numberOfLines={3}
+                          >
+                            {item?.localeStrings?.description}
+                          </Text>
+                        </View>
+                      )}
+                      keyExtractor={(item: { id: string }) => item.id}
+                    />
+                  </View>
+                </>
+              ) : (
+                <Text style={[styles.subHeadingOne, Typography.Label]}>
+                  {trackDetail?.localeStrings?.discoveryDescription}
+                </Text>
+              )}
+            </View>
+
             {completeActionsData?.length > 0 && (
               <View
                 style={{

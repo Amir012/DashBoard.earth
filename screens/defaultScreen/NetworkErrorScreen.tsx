@@ -6,18 +6,22 @@ import Colors from 'constants/Colors';
 import Typography from 'constants/Typography';
 import NetInfo from '@react-native-community/netinfo';
 import LoadingButton from 'components/LoadinButton';
+import { reloadAsync } from 'expo-updates';
 
 const NetworkErrorScreen: React.FC<Props> = ({ navigation }) => {
   const [loading, setLoading] = useState(false);
 
-  const HandlePress = () => {
+  NetInfo.addEventListener(state => {
+    if (state.isConnected) {
+      reloadAsync();
+    }
+  });
+
+  const HandlePress = async() => {
     setLoading(true);
     NetInfo.fetch().then((state) => {
       if (state.isConnected) {
-        navigation.reset({
-          index: 0,
-          routes: [{ name: 'GetStarted' }],
-        });
+        reloadAsync();
         setLoading(false);
       } else {
         setLoading(false);
