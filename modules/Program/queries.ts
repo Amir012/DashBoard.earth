@@ -739,30 +739,30 @@ export const GET_NEED_TO_VERIFY_ACTIONS = gql`
 `;
 
 export const GET_PROGRAM_IMPACTS_LIST = gql`
-  query getProgramImpactsWithDataTags($trackId: UUID!) {
-    trackActions(condition: { trackId: $trackId }) {
-      nodes {
-        action {
-          title
-          userActions(condition: { complete: true, trackId: $trackId }) {
-            totalCount
-          }
-          impactsByActionImpactActionIdAndImpactId {
-            nodes {
-              impactUnitValue
+query getProgramImpactsWithDataTags($trackId: UUID!) {
+  trackActions(condition: { trackId: $trackId }) {
+    nodes {
+      action {
+        title
+        userActions(condition: { complete: true, trackId: $trackId }) {
+          totalCount
+        }
+        impactsByActionImpactActionIdAndImpactId {
+          nodes {
+            impactUnitValue
+            description
+            name
+            id
+            dataTags
+            localeStrings{
               description
-              name
-              id
-              dataTags
-              localeStrings{
-                description
-              }
             }
           }
         }
       }
     }
   }
+}
 `;
 
 export const GET_PROGRAM_OBJECT_CARE_ACTIONS = gql`
