@@ -236,7 +236,7 @@ const YouImpactDetailScreen: React.FC<Props> = ({
                                   <View style={styles.sourceImpact}>
                                     <Arrow_Vector />
                                     <Markdown style={mdStyles}>
-                                      {item?.impact?.richDescription}
+                                      {item?.impact?.richDescription || ''}
                                     </Markdown>
                                   </View>
                                   <View style={styles.impactHorizontalBorderOne} />

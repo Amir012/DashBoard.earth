@@ -66,6 +66,14 @@ export const apiClient = new ApolloClient({
         keyFields: false,
         merge: true
       },
+      User: {
+        keyFields: false,
+        merge: true
+      },
+      GeometryPoint: {
+        keyFields: false,
+        merge: true
+      },
       Query: {
         fields: {
           title: {
