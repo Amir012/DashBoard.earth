@@ -42,7 +42,7 @@ const DetailPhotoUpload: React.FC<Props> = ({ navigation, route }) => {
     selectMatureTree,
     objectType,
     userActionItemId,
-  } = paramValues;
+  }:any = paramValues;
   const { Segment } = useSegment();
 
   const handleGetStarted = async () => {

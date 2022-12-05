@@ -176,7 +176,7 @@ const PhotoLocationUpdate: React.FC<Props> = ({ route, navigation }) => {
               navigationGoBack();
             }
           }
-        } else if (buttonIndex === 1) {
+        } else if (buttonIndex === 1 && !__DEV__) {
           const { status } = await Camera.requestCameraPermissionsAsync();
           if (status !== 'granted') {
             setImageLoading(true);
@@ -231,7 +231,11 @@ const PhotoLocationUpdate: React.FC<Props> = ({ route, navigation }) => {
               navigationGoBack();
             }
           }
-        } else if (buttonIndex === 2) {
+        }else if (buttonIndex === 1 && __DEV__) {
+          alert("Not Allowed on simulator")
+          OpenActionSheet();
+        }
+         else if (buttonIndex === 2) {
           navigationGoBack();
         }
       }

@@ -57,7 +57,6 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
   const [specificLoading, setSpecificLoading] = useState(false);
   const [imageLoading, setImageLoading] = useState(false);
   const { showActionSheetWithOptions } = useActionSheet();
-  const [treeId, setTreeId] = React.useState<any>();
 
   const [updatePicture] = useMutation(UpdateObjectPictureWithLocation);
   const [latitude, setLatitude] = useState();
@@ -93,20 +92,13 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
   useEffect(() => {
     (async () => {
       let { status } = await Location.requestForegroundPermissionsAsync();
-    })();
-  }, []);
-
-  useEffect(() => {
-    (async () => {
-      const Id = await AsyncStorage.getItem('TREE_ID');
-      let location: any = await Location.getCurrentPositionAsync({});
-      setLatitude(location?.coords?.latitude);
-      setLongitude(location?.coords?.longitude);
-      if (Id) {
-        setTreeId(Id);
+      if(status === 'granted'){
+        let location: any = await Location.getCurrentPositionAsync({});
+        setLatitude(location?.coords?.latitude);
+        setLongitude(location?.coords?.longitude);
       }
+      OpenActionSheet();
     })();
-    OpenActionSheet();
   }, []);
 
   useEffect(() => {
@@ -224,8 +216,8 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
               navigationGoBack();
             }
           }
-        } else if (buttonIndex === 1) {
-          const { status } = await Camera.requestPermissionsAsync();
+        } else if (buttonIndex === 1 && !__DEV__) {
+          const { status } = await Camera.requestCameraPermissionsAsync();
           if (status !== 'granted') {
             setImageLoading(true);
             let result: any = await ImagePicker.launchCameraAsync({
@@ -263,7 +255,11 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
               navigationGoBack();
             }
           }
-        } else if (buttonIndex === 2) {
+        }else if (buttonIndex === 1 && __DEV__) {
+          alert("Not Allowed on simulator")
+          OpenActionSheet();
+        }
+         else if (buttonIndex === 2) {
           navigationGoBack();
         }
       }

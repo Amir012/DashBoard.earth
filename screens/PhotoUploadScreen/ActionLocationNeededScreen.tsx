@@ -8,7 +8,7 @@ import { analytics } from 'services/analytics';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { styles } from './styles';
 import * as Location from 'expo-location';
-import { useLazyQuery, useMutation, useQuery } from '@apollo/client';
+import { useLazyQuery, useMutation } from '@apollo/client';
 import { CreateObject, AddAttributes } from 'modules/Objects/mutations';
 import { OBJECT_LIST } from 'modules/Objects';
 import { useSegment } from 'hooks/useSegment';
@@ -55,7 +55,6 @@ const ActionLocationNeededScreen: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilState(LanguageData);
   const { Segment } = useSegment();
   const [latitude, setLatitude] = useState('');
-  const [alreadyLocation, isAlreadyLocation] = useState(null);
   const [longitude, setLongitude] = useState('');
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const [loading, setLoading] = useState(false);
@@ -64,10 +63,6 @@ const ActionLocationNeededScreen: React.FC<Props> = ({ navigation, route }) => {
   });
   const [addAtributes] = useMutation(AddAttributes, {
     refetchQueries: [{ query: OBJECT_LIST }],
-  });
-  const { data: locationData, loading: locationLoading } = useQuery(GET_USER_LOCATION_BY_COORDS, {
-    variables: { userId: loggedInUserId },
-    fetchPolicy: 'network-only',
   });
 
   const [userExistInPolygon, { data: userLiesData, loading: userLiesLoading }] = useLazyQuery(
@@ -125,12 +120,6 @@ const ActionLocationNeededScreen: React.FC<Props> = ({ navigation, route }) => {
       handleGetStarted();
     }
   }, [userLiesHomeData, userLiesHomeLoading]);
-
-  useEffect(() => {
-    if (locationData?.userLocations?.nodes?.length > 0 && !locationLoading) {
-      isAlreadyLocation(locationData?.userLocations?.nodes[0]?.coords);
-    }
-  }, [locationData, locationLoading]);
 
   const goToResubmitScreen = () => {
     let dataIs = {
