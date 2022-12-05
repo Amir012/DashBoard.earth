@@ -107,16 +107,7 @@ const MorePathTab: React.FC<Props> = ({
     );
   };
 
-  const headerComponent = () => {
-    return (
-      <View style={styles.morePathRowView}>
-        <Text style={styles.morePathHeadingText}>
-          {subTitle ? subTitle : "WHAT’S A PATH?"}
-        </Text>
-        <Union />
-      </View>
-    );
-  };
+
 
   const getPartnerUser = (item: any, String: string) => {
     let array: any = [];
@@ -145,10 +136,9 @@ const MorePathTab: React.FC<Props> = ({
             <View style={styles.morePathScroll}>
               <FlatList
                 data={programList}
-                contentContainerStyle={{}}
+                contentContainerStyle={{ marginTop: 32 }}
                 bounces={false}
                 keyExtractor={(item: { id: string }) => item.id}
-                ListHeaderComponent={headerComponent}
                 showsVerticalScrollIndicator={false}
                 renderItem={({ item }: any) => (
                   <TouchableOpacity
