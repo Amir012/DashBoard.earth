@@ -29,12 +29,12 @@ export const IMPACT_DETAILS = gql`
       id
       impactsByActionImpactActionIdAndImpactId {
         nodes {
+          id
           localeStrings {
             richDescription
             description
           }
           dataTags
-          id
           name
           impactType
           impactUnit {
@@ -97,8 +97,10 @@ export const ACTION_DETAILS = gql`
       activityFeedText
       goals {
         nodes {
+          id
           actionGoals {
             nodes {
+              id
               goal {
                 name
               }
@@ -133,6 +135,7 @@ export const ACTION_DETAILS = gql`
         }
       }
       owner {
+        id
         profilePicture
         organizationProfileByOrganizationId {
           localeStrings {
@@ -149,6 +152,7 @@ export const ACTION_DETAILS = gql`
           name
           media
           action {
+            id
             localeStrings {
               title
             }

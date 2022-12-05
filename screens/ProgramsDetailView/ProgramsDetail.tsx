@@ -122,7 +122,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
 
   const [
     objectImpact,
-    { data: ObjectImpactData, loading: ObjectImpactLoading },
+    { data: ObjectImpactData },
   ] = useLazyQuery(USER_INPUT_OBJECT_IMPACTS, {
     fetchPolicy: "network-only",
   });
@@ -617,7 +617,6 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
                 <ObjectCard
                   data={ObjectsData}
                   ObjectImpact={ObjectImpactData}
-                  loading={ObjectImpactLoading}
                 />
               </View>
             )}

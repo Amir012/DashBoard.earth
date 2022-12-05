@@ -55,17 +55,26 @@ export const apiClient = new ApolloClient({
   link: from([authLink, errorLink, httpLink]),
   cache:new InMemoryCache({
     typePolicies: {
+      ActionLocaleStrings: {
+        keyFields: false,
+        merge: true
+      },
+      ImpactLocaleStrings: {
+        keyFields: false,
+        merge: true
+      },
       Query: {
         fields: {
-          project: {
-            merge: true,
+          title: {
+            keyArgs: false,
+            merge: true
+          },
+          richDescription: {
+            keyArgs: false,
+            merge: true
           }
         }
       }
-    }
-  }),
-  onError: ({ networkError, graphQLErrors }) => {
-    console.log('graphQLErrors', graphQLErrors);
-    console.log('networkError', networkError);
-  },
+    },
+  })
 });
