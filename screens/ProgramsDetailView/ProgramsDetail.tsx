@@ -210,7 +210,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
       let array = [];
       let combindedArray = [];
       array = [...goodToKnowList];
-      const MatureTreeSata:any = MatureTreeRecuringCA(objectTypeData, TreesData);
+      const MatureTreeSata: any = MatureTreeRecuringCA(objectTypeData, TreesData);
       const { matureActionsArray } = MatureTreeSata;
       combindedArray = [...matureActionsArray];
       array = [...array, ...matureActionsArray];
@@ -292,7 +292,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
           (val: any) => val?.type?.name === item?.name
         );
         if (result.length > 0) {
-          ObjectData.push({ nodes: [...result],id:item?.id, objectType: item?.name });
+          ObjectData.push({ nodes: [...result], id: item?.id, objectType: item?.name });
         }
       });
       setObjectsData(ObjectData);
@@ -301,7 +301,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
 
   React.useEffect(() => {
     if (!localeLeaderLoading && localeLeaderData) {
-      let data:any = getLocaleLeaderData(localeLeaderData, 'data');
+      let data: any = getLocaleLeaderData(localeLeaderData, 'data');
       setLocaleLeaderArray(data?.localeLeaderArray);
     }
   }, [localeLeaderData, localeLeaderLoading, data]);
@@ -332,7 +332,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
   }, [memberData, memberLoading]);
 
   const setTrackList = (OrgListValue: any) => {
-    let data:any = getTrackList(OrgListValue);
+    let data: any = getTrackList(OrgListValue);
     setGoodToKnowList(data?.arrayValue);
     setCompleteActionsData(data?.arrayValue);
     setLoadingData(data?.loading);
@@ -357,12 +357,12 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
 
   const windowWidth = Dimensions.get("window").width;
 
-  const getPartnerUser = (item:any, String: string) =>{
-    let array:any = [];
-    if(String === "TrackPatners"){
-      item?.track?.partnerTrue?.nodes?.map((a:any) => array.push({...a.user, id:a.id}));
-    }else{
-      item?.track?.userTracks?.nodes?.map((a:any) => array.push({...a.user, id:a.id}));
+  const getPartnerUser = (item: any, String: string) => {
+    let array: any = [];
+    if (String === "TrackPatners") {
+      item?.track?.partnerTrue?.nodes?.map((a: any) => array.push({ ...a.user, id: a.id }));
+    } else {
+      item?.track?.userTracks?.nodes?.map((a: any) => array.push({ ...a.user, id: a.id }));
     }
     return array;
   }
@@ -488,18 +488,50 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
                 )}
               </>
             )}
-            <View style={{ marginTop: -20 }}>
-              <TrackPatners
-                labelStyle={[
-                  { color: Colors.boldBlue, textTransform: "capitalize" },
-                  Typography.memberText,
-                ]}
-                containerStyle={{ marginRight: 23, backgroundColor: "red" }}
-                imageStyle={{ marginRight: 23 }}
-                completors={getPartnerUser(data, "TrackPatners")}
-                members
-                totalCount={data?.track?.partnerTrue?.totalCount ?? "undefined"}
-              />
+            <View>
+              {
+                data?.track?.partnerTrue?.nodes?.length > 0 ? (
+                  <View style={{ marginTop: -20 }}>
+                    <TrackPatners
+                      labelStyle={[
+                        { color: Colors.boldBlue, textTransform: "capitalize" },
+                        Typography.memberText,
+                      ]}
+                      containerStyle={{ marginRight: 23, backgroundColor: "red" }}
+                      imageStyle={{ marginRight: 23 }}
+                      completors={getPartnerUser(data, "TrackPatners")}
+                      members
+                      totalCount={data?.track?.partnerTrue?.totalCount ?? "undefined"}
+                    />
+                  </View>
+                ) : (
+                  <>
+                    {trackDetail?.icon?.url || trackDetail?.photo?.url ? (
+                      <View style={styles.indicatorView}>
+                        {checkSvg != "svg" && checkSvg != undefined ? (
+                          <ProgressImage
+                            renderIndicator={() => (
+                              <ActivityIndicator color={Colors.warmNaturalType} />
+                            )}
+                            borderRadius={100}
+                            style={styles.animatedImage}
+                            source={{ uri: trackDetail?.icon?.url }}
+                          />
+                        ) : (
+                          <ProgressImage
+                            renderIndicator={() => (
+                              <ActivityIndicator color={Colors.warmNaturalType} />
+                            )}
+                            borderRadius={100}
+                            style={[styles.animatedImage]}
+                            source={{ uri: trackDetail?.photo?.url }}
+                          />
+                        )}
+                      </View>
+                    ) : null}
+                  </>
+                )
+              }
             </View>
             <View
               style={{
@@ -564,7 +596,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
                           </Text>
                         </View>
                       )}
-                      keyExtractor={(item:any) => item?.id}
+                      keyExtractor={(item: any) => item?.id}
                     />
                   </View>
                 </>

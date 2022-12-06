@@ -101,7 +101,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
                     });
                     Segment?.cio?.track(loggedInUserId, {
                         name: "program - membership", data: {
-                            $track_name: Data?.localeStrings?.name,
+                            'Track Name': Data?.localeStrings?.name,
                         }
                     });
                     if (hasBranchDeepLinkValue === false && ParamsList?.trackId) {

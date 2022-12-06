@@ -14,7 +14,7 @@ import Button from 'components/Button';
 import { analytics } from 'services/analytics';
 import { useSegment } from 'hooks/useSegment';
 import { default as ProgressImage } from 'react-native-image-progress';
-import { LanguageData, LoggedInUserEmail, LoggedInUserId, ObjectArrayList, ObjectTypeData, OwnerID, TrackId } from 'services/state';
+import { LanguageData, LoggedInUserId, ObjectArrayList, ObjectTypeData, OwnerID, TrackId } from 'services/state';
 import { useRecoilValue, useSetRecoilState } from 'recoil';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { myPathRecurringDay } from 'screens/ProgramsDetailView/components/subComponents/DateDisplay';
