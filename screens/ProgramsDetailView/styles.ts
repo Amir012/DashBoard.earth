@@ -144,8 +144,8 @@ export const styles = StyleSheet.create({
   },
   indicatorView: {
     position: 'absolute',
-    marginTop: 160,
     marginHorizontal: 26,
+    marginTop: -40,
     justifyContent: 'center',
   },
   adminView: {

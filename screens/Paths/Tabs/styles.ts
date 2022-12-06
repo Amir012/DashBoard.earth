@@ -168,7 +168,7 @@ export const styles = StyleSheet.create({
     borderRadius: 13,
     backgroundColor: Colors.boldBlue,
     marginHorizontal: 26,
-    marginBottom: 24,
+    marginTop: 24,
   },
   morePathSubContainer: {
     backgroundColor: Colors.warmNeutralGround,
