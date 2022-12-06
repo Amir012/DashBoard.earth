@@ -44,10 +44,10 @@ const ActionScreenUI = ({
   isCompletedAllRequiredSteps,
   handleSubmit,
   notificationStep,
-}) => {
+}:any) => {
   const language = useRecoilState(LanguageData);
   const navigation = useNavigation();
-  const buttonEnabled = (isMultiSteps) => {
+  const buttonEnabled = (isMultiSteps:any) => {
     return isMultiSteps ? buttonDisabled : false;
   };
 
@@ -63,7 +63,7 @@ const ActionScreenUI = ({
     }
   }, [data]);
 
-  const handleCheckBoxStatus = (resultvalue, notification) => {
+  const handleCheckBoxStatus = (resultvalue:any, notification:any) => {
     let statusIs = 'unchecked'
     if (resultvalue === false) {
       if (completedSteps.indexOf(notification.id) > -1) {
