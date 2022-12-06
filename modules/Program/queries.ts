@@ -1013,6 +1013,7 @@ export const GET_PROGRAM_TRACK_ACTIONS = gql`
       trackActions(orderBy: TRACK_ORDER_ASC) {
         nodes {
           action {
+            selfVerifiable
             startDate
             endDate
             localeStrings {
@@ -1071,8 +1072,11 @@ export const GET_PROGRAM_TRACK_ACTIONS = gql`
                 }
                 action {
                   title
+                  selfVerifiable
                 }
+                verified
                 complete
+                rejected
                 actionStarted
                 updatedAt
               }

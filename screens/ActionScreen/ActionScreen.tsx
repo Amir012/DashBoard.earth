@@ -555,9 +555,9 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     completeUserAction({
       variables: { userActionItemId: SelectedUserActionItem?.id },
       refetchQueries: [
-        GET_PROGRAM_TRACK_ACTIONS,
-        GET_PROGRAM_TRACKS,
-        GET_PROGRAM_OBJECT_CARE_ACTIONS,
+          ACTION_DETAILS,
+          GET_PROGRAM_IMPACTS_LIST,
+          INCOMPLETE_USER_ACTIONS,
       ],
     }).then((response) => {
       setCompletedSteps([

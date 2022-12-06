@@ -162,7 +162,7 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
         coordinates: userSavedLocationWithBound?.userSettings?.nodes[0]?.location?.geojson?.coordinates || [0, 0],
       },
     },
-    fetchPolicy: 'no-cache',
+    fetchPolicy: 'network-only',
   });
 
   const { data: GroupsData } = useQuery(GET_GROUPS, {

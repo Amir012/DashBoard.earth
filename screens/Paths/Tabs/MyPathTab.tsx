@@ -104,7 +104,7 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
       getObjectTypeData,
       item
     );
-    const { matureActionsArray } = careData;
+    const { matureActionsArray }:any = careData;
     matureActionsArray?.map((data: any, index: any) => {
       if (
         !dueDate &&
@@ -131,7 +131,7 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
       getObjectTypeData,
       item
     );
-    const { matureActionsArray } = careData;
+    const { matureActionsArray }:any = careData;
     careActionData = matureActionsArray;
     matureActionsArray?.map((data: any) => {
       if (
@@ -143,7 +143,7 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
       }
     });
     const distinctArray = [...new Set(getCareAction(item)?.uniqueIds?.map((value: any) => value?.id))];
-    let data = {
+    let data:any = {
       objectId: 'treeObjectId',
       objectArrayList: distinctArray,
       trackTitle: item?.localeStrings?.name,
