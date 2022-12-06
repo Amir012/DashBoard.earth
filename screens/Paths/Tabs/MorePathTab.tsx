@@ -136,8 +136,8 @@ const MorePathTab: React.FC<Props> = ({
             <View style={styles.morePathScroll}>
               <FlatList
                 data={programList}
-                contentContainerStyle={{ marginTop: 32 }}
                 bounces={false}
+                contentContainerStyle={{ paddingBottom: 24 }}
                 keyExtractor={(item: { id: string }) => item.id}
                 showsVerticalScrollIndicator={false}
                 renderItem={({ item }: any) => (
