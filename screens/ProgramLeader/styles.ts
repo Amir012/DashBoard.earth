@@ -319,7 +319,6 @@ export const styles = StyleSheet.create({
     shadowOpacity: 0.27,
     shadowRadius: 4.65,
     elevation: 6,
-    // marginTop: 147,
   },
   leaderApproveRowView: {
     marginHorizontal: 26,
@@ -342,6 +341,64 @@ export const styles = StyleSheet.create({
     color: Colors.primaryGround900,
     marginTop: 18,
     marginBottom: 33,
+    textAlign: 'center',
+    textDecorationLine: 'underline',
+  },
+  leaderRejectView: {
+    width: '100%',
+    backgroundColor: Colors.warmNeutralGround,
+    position: 'absolute',
+    bottom: 0,
+    borderTopLeftRadius: 15,
+    borderTopRightRadius: 15,
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: 3,
+    },
+    shadowOpacity: 0.27,
+    shadowRadius: 4.65,
+    elevation: 6,
+    // marginTop: 147,
+  },
+  leaderRejectImage: {
+    width: '100%',
+    height: 250,
+    borderTopLeftRadius: 15,
+    borderTopRightRadius: 15,
+  },
+  leaderRejectRowView: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginHorizontal: 26,
+    marginTop: 24
+  },
+  leaderRejectText: {
+    ...Typography.SubHeader1,
+    marginHorizontal: 9,
+    color: Colors.warmNaturalType,
+    textAlign: 'center'
+  },
+  leaderRejectInput: {
+    backgroundColor: Colors.warmNeutralGround,
+    marginHorizontal: 26,
+    borderRadius: 5,
+    borderWidth: 1,
+    borderColor: Colors.black,
+    height: 123,
+    textAlignVertical: 'top',
+    paddingHorizontal: 16,
+    ...Typography.Bodyregular
+  },
+  leaderRejectBtn: {
+    backgroundColor: Colors.lightGreen,
+    marginHorizontal: 60,
+    marginTop: 24,
+  },
+  leaderRejectReturnBtn: {
+    ...Typography.BodyText,
+    color: Colors.primaryGround900,
     textAlign: 'center',
     textDecorationLine: 'underline',
   },

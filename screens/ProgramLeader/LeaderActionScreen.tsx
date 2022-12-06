@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { ScrollView, Image, View, TouchableOpacity, Text } from 'react-native';
+import { ScrollView, Image, View, TouchableOpacity, Text, ImageBackground, TextInput } from 'react-native';
 import { default as ProgressImage } from 'react-native-image-progress';
 import { Ionicons } from '@expo/vector-icons';
 import Typography from 'constants/Typography';
 import Approve from 'assets/svg/approve.svg';
 import ApproveShort from 'assets/svg/shortApprove.svg';
 import Reject from 'assets/svg/reject.svg';
+import CrossWhite from 'assets/svg/CrossWhite.svg';
 import RejectShort from 'assets/svg/rejectShort.svg';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { useRecoilState, useRecoilValue } from 'recoil';
@@ -19,10 +20,12 @@ import { useSegment } from 'hooks/useSegment';
 import {
   CREATE_USER_ACTION_ITEM_VERIFICATION,
   GET_NEED_TO_VERIFY_ACTIONS,
+  REJECT_LOCALE_LEADER_ACTION,
 } from 'modules/Program';
 import { useMutation, useQuery } from '@apollo/client';
 import { CURRENT_USER_DATA } from 'modules/Auth';
 import Input from 'components/Input';
+import LoadingButton from 'components/LoadinButton';
 
 interface Props {
   navigation: any;
@@ -34,6 +37,7 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const [loading, setLoading] = useState(false);
   const [userName, setUserName] = useState('');
   const loggedInUserId = useRecoilValue(LoggedInUserId);
+  const [rejectionNotes, setNotes] = useState('');
   const { Segment } = useSegment();
   const { stepData, allStepsData, actionRecord, groupId, trackId, actionData } =
     route?.params;
@@ -80,6 +84,7 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
   }, [userData]);
 
   const handleBackNavigation = () => {
+    setNotes('')
     navigation.navigate('ProgramLeaderActionScreen', {
       actionRecord,
       trackId,
@@ -132,6 +137,9 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const [approveLocaleAction] = useMutation(
     CREATE_USER_ACTION_ITEM_VERIFICATION
   );
+  const [RejectLocaleAction] = useMutation(
+    REJECT_LOCALE_LEADER_ACTION
+  )
 
   const handleNavigation = async (status: string) => {
     setLoading(true);
@@ -158,11 +166,12 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
       setLoading(false);
       setBtnView('Approve');
     } else {
-      await approveLocaleAction({
+      await RejectLocaleAction({
         variables: {
           userActionItemId: stepDataValue?.id,
           verified: false,
           reject: true,
+          notes: rejectionNotes
         },
         refetchQueries: [GET_NEED_TO_VERIFY_ACTIONS],
       });
@@ -178,7 +187,8 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
       };
       setAllStepsData([...dataIs]);
       setLoading(false);
-      setBtnView('Reject');
+      setNextItem(stepDataValue, 'next', false)
+      setNotes('')
     }
   };
 
@@ -258,29 +268,54 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
                 onPress={() => handleBackNavigation()}
               >
                 <Text style={styles.leaderApproveReturnBtn}>
-                  {'< Return to action page'}
+                  {LanguageTranslation('LOCAL_LEADER_RETURN', language[0])}
                 </Text>
               </TouchableOpacity>
             </View>
           ) : btnView === 'Reject' ? (
-            <View style={styles.leaderApproveView}>
-              <View style={styles.leaderApproveRowView}>
-                <RejectShort />
-                <Text style={styles.leaderApproveHeading}>
-                  {`Item has been Rejected by \n${userName}`}
-                </Text>
-              </View>
-              <Button
-                onPress={() => setNextItem(stepDataValue, 'next', false)}
-                label='Next Item'
-                style={styles.leaderApproveBtn}
+            <View style={styles.leaderRejectView}>
+              <ImageBackground
+                source={require("../../assets/images/RejectBackground.png")}
+                style={styles.leaderRejectImage}
+              >
+                <View style={styles.leaderRejectRowView}>
+                  <RejectShort />
+                  <Text style={styles.leaderRejectText}>
+                    {LanguageTranslation('LOCAL_LEADER_MESSAGE', language[0])}
+                  </Text>
+                  <TouchableOpacity onPress={() => handleBackNavigation()}>
+                    <CrossWhite />
+                  </TouchableOpacity>
+                </View>
+              </ImageBackground>
+              <TextInput
+                style={styles.leaderRejectInput}
+                placeholder={LanguageTranslation('LOCAL_LEADER_EXPLAIN', language[0])}
+                placeholderTextColor={Colors.iconGray}
+                value={rejectionNotes}
+                onChangeText={(text) => setNotes(text)}
+                underlineColorAndroid='transparent'
+                multiline={true}
+                numberOfLines={3}
               />
+              {loading ? (
+                <LoadingButton
+                  containerStyle={styles.leaderRejectBtn}
+                />
+              ) : (
+                <Button
+                  onPress={() => handleNavigation('Reject')}
+                  label={LanguageTranslation('LOCAL_LEADER_SAVE_GO', language[0])}
+                  style={styles.leaderRejectBtn}
+                  disabled={!rejectionNotes}
+                />
+              )}
               <TouchableOpacity
-                style={{ alignSelf: 'center' }}
+                style={{ alignSelf: 'center', marginBottom: 24, marginTop: 20 }}
                 onPress={() => handleBackNavigation()}
               >
-                <Text style={styles.leaderApproveReturnBtn}>
-                  {'< Return to action page'}
+                <Text style={styles.leaderRejectReturnBtn}>
+                  {LanguageTranslation('LOCAL_LEADER_RETURN', language[0])}
                 </Text>
               </TouchableOpacity>
             </View>
@@ -319,7 +354,7 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
                   >
                     <TouchableOpacity
                       style={{ alignSelf: 'flex-end' }}
-                      onPress={() => handleNavigation('Reject')}
+                      onPress={() => setBtnView('Reject')}
                     >
                       <View style={{ alignSelf: 'center' }}>
                         <Reject />

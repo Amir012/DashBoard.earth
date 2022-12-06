@@ -81,6 +81,31 @@ export const CREATE_USER_ACTION_ITEM_VERIFICATION = gql`
   }
 `;
 
+export const REJECT_LOCALE_LEADER_ACTION = gql`
+ mutation createUserActionItemVerification(
+    $userActionItemId: UUID!
+    $verified: Boolean
+  	$notes: String
+    $reject: Boolean
+  ) {
+    createUserActionItemVerification(
+      input: {
+        userActionItemVerification: {
+          notes: $notes
+          userActionItemId: $userActionItemId
+          verified: $verified
+          rejected: $reject
+        }
+      }
+    ) {
+      userActionItemVerification {
+        id
+        notes
+      }
+    }
+  }
+`
+
 export const CREATE_USER_ACTION_VERIFICATION = gql`
   mutation createUserActionVerification(
     $userActionId: UUID!
