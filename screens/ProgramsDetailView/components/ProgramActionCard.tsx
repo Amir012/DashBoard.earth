@@ -100,8 +100,12 @@ const ProgramActionCard: React.FC<Props> = ({
     setImage(!imageLoad);
   };
 
-  const getColorForAction = (actionData:any) => {
-    if(actionData){
+  const getColorForAction = (useractionsData:any) => {
+    let index = 0;
+    if(useractionsData?.length > 1 && useractionsData[0]?.complete === false && useractionsData[0]?.actionStarted === null){
+      index = 1
+    }
+    let actionData = useractionsData[index];    if(actionData){
       let colorIs = 'transparent';
       if(actionData?.action?.selfVerifiable === false){
         if(actionData?.complete === false){
@@ -132,7 +136,12 @@ const ProgramActionCard: React.FC<Props> = ({
     }
   }
 
-  const getStatusForAction = (actionData:any) => {
+  const getStatusForAction = (useractionsData:any) => {
+    let index = 0;
+    if(useractionsData?.length > 1 && useractionsData[0]?.complete === false && useractionsData[0]?.actionStarted === null){
+      index = 1
+    }
+    let actionData = useractionsData[index];
     if(actionData){
       if(actionData?.action?.selfVerifiable === false){
         if(actionData?.complete === false){
@@ -201,7 +210,7 @@ const ProgramActionCard: React.FC<Props> = ({
       style={[
         styles.programActionContainer,
         {
-          backgroundColor:  getColorForAction(userActions?.nodes[0])
+          backgroundColor:  getColorForAction(userActions?.nodes)
         },
         containerStyle,
       ]}
@@ -279,7 +288,7 @@ const ProgramActionCard: React.FC<Props> = ({
           </View>
         </View>
       </View>
-      {getStatusForAction(userActions?.nodes[0])}
+      {getStatusForAction(userActions?.nodes)}
       {/* {userActions?.nodes[0]?.complete ||
         userActions?.nodes[0]?.actionStarted ? (
         <View style={{ height: 47, justifyContent: 'center' }}>
