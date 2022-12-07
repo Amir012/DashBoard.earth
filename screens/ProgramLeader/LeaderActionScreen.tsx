@@ -277,6 +277,8 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
               <ImageBackground
                 source={require("../../assets/images/RejectBackground.png")}
                 style={styles.leaderRejectImage}
+                borderTopLeftRadius={15}
+                borderTopRightRadius={15}
               >
                 <View style={styles.leaderRejectRowView}>
                   <RejectShort />
