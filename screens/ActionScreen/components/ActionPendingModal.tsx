@@ -10,10 +10,11 @@ import { TouchableOpacity } from 'react-native-gesture-handler';
 import DoItIcon from 'assets/svg/DoIt.svg'
 
 interface Props {
-    setActionPendingModalView:any
- }
+    setActionPendingModalView: any
+    pressShare: any
+}
 
-const ActionPendingModal: React.FC<Props> = ({ setActionPendingModalView }) => {
+const ActionPendingModal: React.FC<Props> = ({ setActionPendingModalView, pressShare }) => {
     const language = useRecoilValue(LanguageData);
     return (
         <ImageBackground
@@ -25,20 +26,23 @@ const ActionPendingModal: React.FC<Props> = ({ setActionPendingModalView }) => {
         >
             <View style={styles.verifiedModalRowView}>
                 <PendingIcon />
-                <Text style={styles.verifiedModalText}>
+                <Text style={[styles.verifiedModalText, { textAlign: 'center' }]}>
                     {"You completed this action on [date] and it has not been verified yet."}
                 </Text>
             </View>
-            <Button
-                label={LanguageTranslation('ACTION_COMPLETE_SHARE', language)}
-                style={styles.verifiedModalBtn}
-            />
-            <TouchableOpacity onPress={()=>setActionPendingModalView(false)} style={styles.verifiedModalRowSubView}>
-                <Text style={styles.verifiedDoitBtn}>
-                    {LanguageTranslation('ACTION_COMPLETE_AGAIN', language)}
-                </Text>
-                <DoItIcon />
-            </TouchableOpacity>
+            <View style={{ position: 'absolute', marginTop: 110, width: '100%' }}>
+                <Button
+                    label={LanguageTranslation('ACTION_COMPLETE_SHARE', language)}
+                    style={styles.verifiedModalBtn}
+                    onPress={pressShare}
+                />
+                <TouchableOpacity onPress={() => setActionPendingModalView(false)} style={styles.verifiedModalRowSubView}>
+                    <Text style={styles.verifiedDoitBtn}>
+                        {LanguageTranslation('ACTION_COMPLETE_AGAIN', language)}
+                    </Text>
+                    <DoItIcon />
+                </TouchableOpacity>
+            </View>
         </ImageBackground>
     )
 }

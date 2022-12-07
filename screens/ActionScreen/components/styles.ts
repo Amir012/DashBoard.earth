@@ -4,7 +4,7 @@ import Typography from "constants/Typography";
 
 export const styles = StyleSheet.create({
     verifiedModalImage: {
-        height: 222,
+        height: 300,
         width: '100%',
         backgroundColor: Colors.warmNeutralGround,
         borderTopLeftRadius: 15,
@@ -29,7 +29,8 @@ export const styles = StyleSheet.create({
     },
     verifiedModalBtn: {
         backgroundColor: Colors.lightGreen,
-        marginHorizontal: 60,
+        width: '60%',
+        alignSelf: 'center',
         marginTop: 18
     },
     verifiedModalRowSubView: {

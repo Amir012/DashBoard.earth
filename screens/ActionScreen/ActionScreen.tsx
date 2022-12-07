@@ -661,46 +661,52 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     SetBranchDeepLink(true);
   }, []);
 
-  useEffect(()=>{
-    if(data){
+  useEffect(() => {
+    if (data) {
       let index = 0;
-      if(data?.action?.actionStatusUserActions?.nodes?.length > 1 && data?.action?.actionStatusUserActions?.nodes[0]?.complete === false && data?.action?.actionStatusUserActions?.nodes[0]?.actionStarted === null){
+      if (data?.action?.actionStatusUserActions?.nodes?.length > 1 && data?.action?.actionStatusUserActions?.nodes[0]?.complete === false && data?.action?.actionStatusUserActions?.nodes[0]?.actionStarted === null) {
         index = 1
       }
-      let actionData = data?.action?.actionStatusUserActions?.nodes[index];   
-      if(actionData){
-        if(actionData?.action?.selfVerifiable === false){
-          if(actionData?.complete === false){
+      let actionData = data?.action?.actionStatusUserActions?.nodes[index];
+      if (actionData) {
+        if (actionData?.action?.selfVerifiable === false) {
+          if (actionData?.complete === false) {
             // if(actionData?.actionStarted !== null){
             //   // RETURN_AND_FINISH
             // }
-          }else{
-            if(actionData?.verified === false){
-              if(actionData?.rejected === false){
+          } else {
+            if (actionData?.verified === false) {
+              if (actionData?.rejected === false) {
                 setActionPendingModalView(true);
                 // Pending Verification
-              }else{
+              } else {
                 setActionRejectedModalView(true);
                 // Needs Follow up
               }
-            }else{
+            } else {
               setActionVerifiedModalView(true);
               // Verified
             }
           }
-        }else{
-          if(actionData?.complete === false){
+        } else {
+          if (actionData?.complete === false) {
             // if(actionData?.actionStarted !== null){
             //   // RETURN_AND_FINISH
             // }
-          }else{  
+          } else {
             setDoItModalView(true);
             // COMPLETED
           }
         }
       }
     }
-  },[data])
+  }, [data])
+
+  const HandleShare = () => {
+    handlePressShare();
+    setActionPendingModalView(false);
+    setActionVerifiedModalView(false);
+  }
 
   return (
     <Screen style={styles.container}>
@@ -754,23 +760,25 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
           />
         </View>
       </Modal>
-      <BottomSheet visible={DoItModalView} onBackdropPress={() => setDoItModalView(false)}>
-        <DoItModal 
+      <BottomSheet visible={DoItModalView} >
+        <DoItModal
           setDoItModalView={setDoItModalView}
         />
       </BottomSheet>
-      <BottomSheet visible={actionVerifiedModalView} onBackdropPress={() => setActionVerifiedModalView(false)} >
-        <ActionVerifiedModal 
+      <BottomSheet visible={actionVerifiedModalView} >
+        <ActionVerifiedModal
           setActionVerifiedModalView={setActionVerifiedModalView}
+          pressShare={HandleShare}
         />
       </BottomSheet>
-      <BottomSheet visible={actionPendingModalView} onBackdropPress={() => setActionPendingModalView(false)}>
-        <ActionPendingModal 
+      <BottomSheet visible={actionPendingModalView} >
+        <ActionPendingModal
           setActionPendingModalView={setActionPendingModalView}
+          pressShare={HandleShare}
         />
       </BottomSheet>
-      <BottomSheet visible={actionRejectedModalView} onBackdropPress={() => setActionRejectedModalView(false)}>
-        <ActionRejectedModal 
+      <BottomSheet visible={actionRejectedModalView}>
+        <ActionRejectedModal
           setActionRejectedModalView={setActionRejectedModalView}
         />
       </BottomSheet>
