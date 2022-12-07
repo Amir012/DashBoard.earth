@@ -8,14 +8,18 @@ import { LanguageData } from 'services/state';
 import { useRecoilValue } from 'recoil';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import DoItIcon from 'assets/svg/DoIt.svg'
+import moment from 'moment';
 
 interface Props {
     setActionPendingModalView: any
     pressShare: any
+    pressDoIt: any
+    updateAt: any
 }
 
-const ActionPendingModal: React.FC<Props> = ({ setActionPendingModalView, pressShare }) => {
+const ActionPendingModal: React.FC<Props> = ({ setActionPendingModalView, pressShare, pressDoIt, updateAt }) => {
     const language = useRecoilValue(LanguageData);
+    const date = moment(updateAt).format('DD-MM-YYYY');
     return (
         <ImageBackground
             source={require("../../../assets/images/verifiedBackground.png")}
@@ -27,7 +31,7 @@ const ActionPendingModal: React.FC<Props> = ({ setActionPendingModalView, pressS
             <View style={styles.verifiedModalRowView}>
                 <PendingIcon />
                 <Text style={[styles.verifiedModalText, { textAlign: 'center' }]}>
-                    {"You completed this action on [date] and it has not been verified yet."}
+                    {`You completed this action on ${date} and it has not been verified yet.`}
                 </Text>
             </View>
             <View style={{ position: 'absolute', marginTop: 110, width: '100%' }}>
@@ -36,7 +40,7 @@ const ActionPendingModal: React.FC<Props> = ({ setActionPendingModalView, pressS
                     style={styles.verifiedModalBtn}
                     onPress={pressShare}
                 />
-                <TouchableOpacity onPress={() => setActionPendingModalView(false)} style={styles.verifiedModalRowSubView}>
+                <TouchableOpacity onPress={pressDoIt} style={styles.verifiedModalRowSubView}>
                     <Text style={styles.verifiedDoitBtn}>
                         {LanguageTranslation('ACTION_COMPLETE_AGAIN', language)}
                     </Text>
