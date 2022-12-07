@@ -9,9 +9,9 @@ import { LanguageTranslation } from 'utils/LanguageData';
 import DoItIcon from 'assets/svg/DoIt.svg'
 
 interface Props {
-
+    setDoItModalView:any
 }
-const DoItModal: React.FC<Props> = ({ }) => {
+const DoItModal: React.FC<Props> = ({ setDoItModalView }) => {
     const language = useRecoilValue(LanguageData);
     return (
         <View style={styles.doItModalView}>
@@ -26,7 +26,7 @@ const DoItModal: React.FC<Props> = ({ }) => {
                     {LanguageTranslation('ACTION_COMPLETE_AGAIN_SELECT', language)}
                 </Text>
             </View>
-            <TouchableOpacity style={[styles.verifiedModalRowSubView, { marginBottom: 30 }]}>
+            <TouchableOpacity onPress={()=>setDoItModalView(false)} style={[styles.verifiedModalRowSubView, { marginBottom: 30 }]}>
                 <Text style={styles.verifiedDoitBtn}>
                     {LanguageTranslation('ACTION_COMPLETE_AGAIN', language)}
                 </Text>

@@ -755,16 +755,24 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         </View>
       </Modal>
       <BottomSheet visible={DoItModalView} onBackdropPress={() => setDoItModalView(false)}>
-        <DoItModal />
+        <DoItModal 
+          setDoItModalView={setDoItModalView}
+        />
       </BottomSheet>
       <BottomSheet visible={actionVerifiedModalView} onBackdropPress={() => setActionVerifiedModalView(false)} >
-        <ActionVerifiedModal />
+        <ActionVerifiedModal 
+          setActionVerifiedModalView={setActionVerifiedModalView}
+        />
       </BottomSheet>
       <BottomSheet visible={actionPendingModalView} onBackdropPress={() => setActionPendingModalView(false)}>
-        <ActionPendingModal />
+        <ActionPendingModal 
+          setActionPendingModalView={setActionPendingModalView}
+        />
       </BottomSheet>
       <BottomSheet visible={actionRejectedModalView} onBackdropPress={() => setActionRejectedModalView(false)}>
-        <ActionRejectedModal />
+        <ActionRejectedModal 
+          setActionRejectedModalView={setActionRejectedModalView}
+        />
       </BottomSheet>
     </Screen >
   );

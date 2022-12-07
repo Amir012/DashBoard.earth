@@ -10,9 +10,11 @@ import { TouchableOpacity } from 'react-native-gesture-handler';
 import DoItIcon from 'assets/svg/DoIt.svg'
 import RejectShort from 'assets/svg/rejectShort.svg';
 
-interface Props { }
+interface Props {
+    setActionRejectedModalView:any
+ }
 
-const ActionRejectedModal: React.FC<Props> = ({ }) => {
+const ActionRejectedModal: React.FC<Props> = ({ setActionRejectedModalView }) => {
     const language = useRecoilValue(LanguageData);
     return (
         <ImageBackground
@@ -31,12 +33,13 @@ const ActionRejectedModal: React.FC<Props> = ({ }) => {
             <ScrollView bounces={false} style={{ flex: 1, marginHorizontal: 26, marginTop: 60 }}>
                 <Text style={styles.rejectedModalMessage}>
                     {`Please upload another photo with the full tree in the picture frame.
-Please resubmit form with more details included.
-Please upload another photo with the full tree in the picture frame. 
-Please resubmit form with more details included.`}
+                    \nPlease resubmit form with more details included.
+                    \nPlease upload another photo with the full tree in the picture frame. 
+                    \nPlease resubmit form with more details included.`}
                 </Text>
             </ScrollView>
             <Button
+                onPress={()=>setActionRejectedModalView(false)}
                 label={LanguageTranslation('ACTION_AGAIN', language)}
                 style={[styles.verifiedModalBtn, { marginBottom: 40 }]}
             />
