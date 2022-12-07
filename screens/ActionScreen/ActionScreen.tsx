@@ -661,6 +661,47 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     SetBranchDeepLink(true);
   }, []);
 
+  useEffect(()=>{
+    if(data){
+      let index = 0;
+      if(data?.action?.actionStatusUserActions?.nodes?.length > 1 && data?.action?.actionStatusUserActions?.nodes[0]?.complete === false && data?.action?.actionStatusUserActions?.nodes[0]?.actionStarted === null){
+        index = 1
+      }
+      let actionData = data?.action?.actionStatusUserActions?.nodes[index];   
+      if(actionData){
+        if(actionData?.action?.selfVerifiable === false){
+          if(actionData?.complete === false){
+            // if(actionData?.actionStarted !== null){
+            //   // RETURN_AND_FINISH
+            // }
+          }else{
+            if(actionData?.verified === false){
+              if(actionData?.rejected === false){
+                setActionPendingModalView(true);
+                // Pending Verification
+              }else{
+                setActionRejectedModalView(true);
+                // Needs Follow up
+              }
+            }else{
+              setActionVerifiedModalView(true);
+              // Verified
+            }
+          }
+        }else{
+          if(actionData?.complete === false){
+            // if(actionData?.actionStarted !== null){
+            //   // RETURN_AND_FINISH
+            // }
+          }else{  
+            setDoItModalView(true);
+            // COMPLETED
+          }
+        }
+      }
+    }
+  },[data])
+
   return (
     <Screen style={styles.container}>
       <Header

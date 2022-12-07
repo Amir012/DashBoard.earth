@@ -37,7 +37,6 @@ import {
   INCOMPLETE_USER_ACTIONS,
 } from 'modules/Actions';
 
-
 interface Props {
   navigation: any;
   route: any
