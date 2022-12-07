@@ -104,7 +104,7 @@ const CompostLogScreen: React.FC<Props> = ({ navigation, route }) => {
         (item: any) => item?.actionItem?.id === stepData.id
       );
       setLoading(true);
-      if (ObjectsData) {
+      if (ObjectsData?.length > 0) {
         await completeUserAction({
           variables: {
             userActionItemId: SelectedUserActionItem?.id,
@@ -225,7 +225,7 @@ const CompostLogScreen: React.FC<Props> = ({ navigation, route }) => {
               autoFocus
               autoCapitalize="none"
             />
-            {ObjectsData ? (
+            {ObjectsData?.length > 0 ? (
               <Input
                 label={`Select ${ObjectType}`}
                 onTouchStart={ObjectsData?.length === 1 ? null : () => setVisible(true)}

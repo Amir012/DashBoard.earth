@@ -37,8 +37,12 @@ export const getTrackList = (OrgListValue) => {
   });
   array.filter((item, index) => {
     if (count === 0) {
-      if (!item?.action?.userActions?.nodes[0]?.complete) {
-        if (item?.action?.userActions?.nodes[0]?.actionStarted) indexValue = index;
+      let indexNo = 0;
+      if(item?.action?.userActions?.nodes?.length > 1 && item?.action?.userActions?.nodes[0]?.complete === false && item?.action?.userActions?.nodes[0]?.actionStarted === null){
+        indexNo = 1
+      }
+      if (!item?.action?.userActions?.nodes[indexNo]?.complete) {
+        if (item?.action?.userActions?.nodes[indexNo]?.actionStarted) indexValue = index;
         else indexValue = index;
         count++;
       }

@@ -105,7 +105,8 @@ const ProgramActionCard: React.FC<Props> = ({
     if(useractionsData?.length > 1 && useractionsData[0]?.complete === false && useractionsData[0]?.actionStarted === null){
       index = 1
     }
-    let actionData = useractionsData[index];    if(actionData){
+    let actionData = useractionsData[index];   
+    if(actionData){
       let colorIs = 'transparent';
       if(actionData?.action?.selfVerifiable === false){
         if(actionData?.complete === false){
