@@ -362,8 +362,9 @@ export const styles = StyleSheet.create({
     // marginTop: 147,
   },
   leaderRejectImage: {
-    width: '100%',
-    height: 250,
+    width: '102%',
+    height: 140,
+    marginLeft: -10,
     borderTopLeftRadius: 15,
     borderTopRightRadius: 15,
   },
@@ -372,7 +373,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     marginHorizontal: 26,
-    marginTop: 24
+    marginTop: 32
   },
   leaderRejectText: {
     ...Typography.SubHeader1,
@@ -383,6 +384,7 @@ export const styles = StyleSheet.create({
   leaderRejectInput: {
     backgroundColor: Colors.warmNeutralGround,
     marginHorizontal: 26,
+    marginTop: 13,
     borderRadius: 5,
     borderWidth: 1,
     borderColor: Colors.black,
