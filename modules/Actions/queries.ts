@@ -136,6 +136,7 @@ export const ACTION_DETAILS = gql`
           rejected
           action{
             selfVerifiable
+            updatedAt
           }
         }
       }

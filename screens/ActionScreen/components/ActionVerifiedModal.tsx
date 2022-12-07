@@ -12,9 +12,10 @@ import DoItIcon from 'assets/svg/DoIt.svg'
 interface Props {
     setActionVerifiedModalView: any
     pressShare: any
+    pressDoIt: any
 }
 
-const ActionVerifiedModal: React.FC<Props> = ({ setActionVerifiedModalView, pressShare }) => {
+const ActionVerifiedModal: React.FC<Props> = ({ setActionVerifiedModalView, pressShare, pressDoIt }) => {
     const language = useRecoilValue(LanguageData);
     return (
         <ImageBackground
@@ -36,7 +37,7 @@ const ActionVerifiedModal: React.FC<Props> = ({ setActionVerifiedModalView, pres
                     style={styles.verifiedModalBtn}
                     onPress={pressShare}
                 />
-                <TouchableOpacity onPress={() => setActionVerifiedModalView(false)} style={styles.verifiedModalRowSubView}>
+                <TouchableOpacity onPress={pressDoIt} style={styles.verifiedModalRowSubView}>
                     <Text style={styles.verifiedDoitBtn}>
                         {LanguageTranslation('ACTION_COMPLETE_AGAIN', language)}
                     </Text>

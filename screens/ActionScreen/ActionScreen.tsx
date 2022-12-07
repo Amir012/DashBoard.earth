@@ -141,7 +141,8 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const [DoItModalView, setDoItModalView] = useState(false);
   const [actionPendingModalView, setActionPendingModalView] = useState(false);
   const [actionVerifiedModalView, setActionVerifiedModalView] = useState(false);
-  const [actionRejectedModalView, setActionRejectedModalView] = useState(false)
+  const [actionRejectedModalView, setActionRejectedModalView] = useState(false);
+  const [pendingUpdatedAt, setPendingaUpdatedAt] = useState('');
 
   useEffect(() => {
     photoUploadParam({});
@@ -678,6 +679,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
             if (actionData?.verified === false) {
               if (actionData?.rejected === false) {
                 setActionPendingModalView(true);
+                setPendingaUpdatedAt(actionData?.updatedAt)
                 // Pending Verification
               } else {
                 setActionRejectedModalView(true);
@@ -707,7 +709,14 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     setActionPendingModalView(false);
     setActionVerifiedModalView(false);
   }
+  const handlePressDoIt = useCallback(() => {
+    setActionPendingModalView(!actionPendingModalView);
+    setActionVerifiedModalView(!actionVerifiedModalView);
+    setTimeout(() => {
+      setDoItModalView(!DoItModalView)
+    }, 400)
 
+  }, [DoItModalView, actionPendingModalView, actionVerifiedModalView])
   return (
     <Screen style={styles.container}>
       <Header
@@ -769,12 +778,15 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         <ActionVerifiedModal
           setActionVerifiedModalView={setActionVerifiedModalView}
           pressShare={HandleShare}
+          pressDoIt={handlePressDoIt}
         />
       </BottomSheet>
       <BottomSheet visible={actionPendingModalView} >
         <ActionPendingModal
           setActionPendingModalView={setActionPendingModalView}
           pressShare={HandleShare}
+          pressDoIt={handlePressDoIt}
+          updateAt={pendingUpdatedAt}
         />
       </BottomSheet>
       <BottomSheet visible={actionRejectedModalView}>
