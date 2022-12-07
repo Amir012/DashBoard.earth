@@ -34,7 +34,7 @@ interface Props {
 const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilState(LanguageData);
   const photoUploadParam = useSetRecoilState(PhotoUploadParams);
-  const objectTypeData = useRecoilValue(ObjectTypeData);
+  const objectTypeData = useRecoilValue<any>(ObjectTypeData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const paramValues = useRecoilValue<any>(PhotoUploadParams);
   const { stepData, id, actionId, trackId, userActionList } = paramValues;
@@ -80,12 +80,19 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
       setSelectMatureTree(item)
     }
     if (selectedSpecies?.length > 0) {
-      selectedSpecies[dataIs?.attrOrder - 1] = item;
-      setselectedSpecies([...selectedSpecies]);
+        selectedSpecies[dataIs?.attrOrder - 1] = item;
+        setselectedSpecies([...selectedSpecies]);
     } else {
-      selectedSpecies[0] = item;
-      setselectedSpecies([...selectedSpecies]);
+        selectedSpecies[0] = item;
+        setselectedSpecies([...selectedSpecies]);
     }
+      let arrayIs:any = [];
+      selectedSpecies?.map((item:any)=> {
+        if(item){
+          arrayIs.push(item);
+        }
+      })
+      setselectedSpecies([...arrayIs]);
   };
 
   const handleValue = (attributeList: any) => {
@@ -104,7 +111,7 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
         setObjectType(objectData);
       }
       const uploadExist = data?.action?.actionItems?.nodes?.find(
-        ({ itemType: { slug } }) => slug === 'update-object-avatar-image'
+        ({ itemType: { slug } }:any) => slug === 'update-object-avatar-image'
       );
       if (uploadExist) {
         setImageAvatar({ ...uploadExist, url: stepData?.image?.url });

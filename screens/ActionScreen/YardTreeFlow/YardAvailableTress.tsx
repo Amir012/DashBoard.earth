@@ -51,7 +51,7 @@ const YardAvailableTrees: React.FC<Props> = ({ label, species, onPress, setVisib
                 /> : null}
               <View style={styles.popupDataView}>
                 <Text style={styles.popupDataTitle}>{item?.localeStrings?.text}</Text>
-                <Markdown style={mdStyles}>{item?.localeStrings?.richDescription}</Markdown>
+                <Markdown style={mdStyles}>{item?.localeStrings?.richDescription || ''}</Markdown>
                 {item?.image?.url && item?.localeStrings?.richDescription ?
                   <Button
                     label={LanguageTranslation('SELECT', language)}

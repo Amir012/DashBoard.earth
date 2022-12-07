@@ -1,0 +1,66 @@
+import { StyleSheet } from "react-native";
+import Colors from "constants/Colors";
+import Typography from "constants/Typography";
+
+export const styles = StyleSheet.create({
+    verifiedModalImage: {
+        height: 222,
+        width: '100%',
+        backgroundColor: Colors.warmNeutralGround,
+        borderTopLeftRadius: 15,
+        borderTopRightRadius: 15
+    },
+    rejectedModalImage: {
+        height: 500,
+        width: '100%',
+        borderTopRightRadius: 15,
+        borderTopLeftRadius: 15
+    },
+    verifiedModalRowView: {
+        marginHorizontal: 26,
+        flexDirection: 'row',
+        marginTop: 20,
+    },
+    verifiedModalText: {
+        marginLeft: 9,
+        marginRight: 13,
+        ...Typography.SubHeader1,
+        color: Colors.warmNaturalType
+    },
+    verifiedModalBtn: {
+        backgroundColor: Colors.lightGreen,
+        marginHorizontal: 60,
+        marginTop: 18
+    },
+    verifiedModalRowSubView: {
+        flexDirection: 'row',
+        marginTop: 20,
+        alignSelf: 'center',
+    },
+    verifiedDoitBtn: {
+        color: Colors.primaryGround900,
+        ...Typography.loadMoreButton,
+        marginRight: 16
+    },
+    doItModalView: {
+        borderTopLeftRadius: 15,
+        borderTopRightRadius: 15,
+        backgroundColor: Colors.warmNeutralGround
+    },
+    doItCrossBtn: {
+        marginTop: 16,
+        marginRight: 16,
+        alignSelf: 'flex-end'
+    },
+    doItTitle: {
+        color: Colors.warmNaturalType,
+        ...Typography.Bodybold,
+        marginLeft: 23,
+        marginRight: 36,
+        marginTop: 8
+    },
+    rejectedModalMessage: {
+        ...Typography.hyperLinkSmall,
+        color: Colors.primaryGround900
+    }
+})

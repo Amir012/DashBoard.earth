@@ -128,6 +128,17 @@ export const ACTION_DETAILS = gql`
         }
         totalCount
       }
+      actionStatusUserActions: userActions(orderBy:UPDATED_AT_DESC, first: 2,condition:{userId:$userId}) {
+        nodes {
+          actionStarted
+          complete
+          verified
+          rejected
+          action{
+            selfVerifiable
+          }
+        }
+      }
       myReactions: userActionReactions(condition: { reacterId: $userId }) {
         totalCount
         nodes {

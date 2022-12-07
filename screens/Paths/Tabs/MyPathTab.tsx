@@ -104,7 +104,7 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
       getObjectTypeData,
       item
     );
-    const { matureActionsArray } = careData;
+    const { matureActionsArray }:any = careData;
     matureActionsArray?.map((data: any, index: any) => {
       if (
         !dueDate &&
@@ -131,7 +131,7 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
       getObjectTypeData,
       item
     );
-    const { matureActionsArray } = careData;
+    const { matureActionsArray }:any = careData;
     careActionData = matureActionsArray;
     matureActionsArray?.map((data: any) => {
       if (
@@ -143,7 +143,7 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
       }
     });
     const distinctArray = [...new Set(getCareAction(item)?.uniqueIds?.map((value: any) => value?.id))];
-    let data = {
+    let data:any = {
       objectId: 'treeObjectId',
       objectArrayList: distinctArray,
       trackTitle: item?.localeStrings?.name,
@@ -185,8 +185,12 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
     let indexValue: any = null;
     item?.trackActions?.nodes?.map((value: any, index: any) => {
       if (count === 0) {
-        if (value?.action?.userActions?.nodes[0]?.complete !== true) {
-          if (value?.action?.userActions?.nodes[0]?.actionStarted !== null || value?.action?.userActions?.nodes[0]?.actionStarted !== undefined) {
+        let indexNo = 0;
+        if(value?.action?.userActions?.nodes?.length > 1 && value?.action?.userActions?.nodes[0]?.complete === false && value?.action?.userActions?.nodes[0]?.actionStarted === null){
+          indexNo = 1
+        }
+        if (value?.action?.userActions?.nodes[indexNo]?.complete !== true) {
+          if (value?.action?.userActions?.nodes[indexNo]?.actionStarted !== null || value?.action?.userActions?.nodes[indexNo]?.actionStarted !== undefined) {
             indexValue = value;
             indexIs = index;
           } else {

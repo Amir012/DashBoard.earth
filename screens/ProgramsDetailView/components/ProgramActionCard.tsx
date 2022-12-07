@@ -99,6 +99,111 @@ const ProgramActionCard: React.FC<Props> = ({
   const handleImage = () => {
     setImage(!imageLoad);
   };
+
+  const getColorForAction = (useractionsData:any) => {
+    let index = 0;
+    if(useractionsData?.length > 1 && useractionsData[0]?.complete === false && useractionsData[0]?.actionStarted === null){
+      index = 1
+    }
+    let actionData = useractionsData[index];   
+    if(actionData){
+      let colorIs = 'transparent';
+      if(actionData?.action?.selfVerifiable === false){
+        if(actionData?.complete === false){
+          if(actionData?.actionStarted !== null){
+            colorIs = Colors.accentCoral;
+          }
+        }else{
+          if(actionData?.verified === false){
+            if(actionData?.rejected === false){
+              colorIs = Colors.lightYellow;
+            }else{
+              colorIs = Colors.milanoRed;
+            }
+          }else{
+            colorIs = Colors.newGroundGreen;
+          }
+        }
+      }else{
+        if(actionData?.complete === false){
+          if(actionData?.actionStarted !== null){
+            colorIs = Colors.accentCoral;
+          }
+        }else{
+          colorIs = Colors.mainlyBlue;
+        }
+      }
+      return colorIs;
+    }
+  }
+
+  const getStatusForAction = (useractionsData:any) => {
+    let index = 0;
+    if(useractionsData?.length > 1 && useractionsData[0]?.complete === false && useractionsData[0]?.actionStarted === null){
+      index = 1
+    }
+    let actionData = useractionsData[index];
+    if(actionData){
+      if(actionData?.action?.selfVerifiable === false){
+        if(actionData?.complete === false){
+          if(actionData?.actionStarted !== null){
+            return(
+              <View style={{ height: 47, justifyContent: 'center' }}>
+                <RegularText style={[styles.programActionButtonText, Typography.Label,{color:Colors.black}]}>
+                    {LanguageTranslation('RETURN_AND_FINISH', language[0])}
+                </RegularText>
+              </View>
+            )
+          }
+        }else{
+          if(actionData?.verified === false){
+            if(actionData?.rejected === false){
+              return(
+                <View style={{ height: 47, justifyContent: 'center' }}>
+                  <RegularText style={[styles.programActionButtonText, Typography.Label,{color:Colors.black}]}>
+                    Pending Verification
+                  </RegularText>
+                </View>
+              )
+            }else{
+              return(
+                <View style={{ height: 47, justifyContent: 'center' }}>
+                  <RegularText style={[styles.programActionButtonText, Typography.Label]}>
+                    Needs Follow up
+                  </RegularText>
+                </View>)
+            }
+          }else{
+            return(
+              <View style={{ height: 47, justifyContent: 'center' }}>
+                <RegularText style={[styles.programActionButtonText, Typography.Label]}>
+                  Verified
+                </RegularText>
+              </View>)
+          }
+        }
+      }else{
+        if(actionData?.complete === false){
+          if(actionData?.actionStarted !== null){
+            return(
+              <View style={{ height: 47, justifyContent: 'center' }}>
+                <RegularText style={[styles.programActionButtonText, Typography.Label,{color:Colors.black}]}>
+                    {LanguageTranslation('RETURN_AND_FINISH', language[0])}
+                </RegularText>
+              </View>)
+          }
+        }else{
+          return(
+            <View style={{ height: 47, justifyContent: 'center' }}>
+              <RegularText style={[styles.programActionButtonText, Typography.Label]}>
+                  {LanguageTranslation('COMPLETED', language[0])}
+              </RegularText>
+            </View>)
+        }
+      }
+    }
+  }
+
   return (
     <TouchableOpacity
       disabled={disabled}
@@ -106,13 +211,7 @@ const ProgramActionCard: React.FC<Props> = ({
       style={[
         styles.programActionContainer,
         {
-          backgroundColor: userActions?.nodes[0]?.complete
-            ? Colors.mainlyBlue
-            : userActions?.nodes[0]?.actionStarted
-              ? Colors.accentCoral
-              : userActions?.nodes[1]?.complete
-              ? Colors.mainlyBlue
-              :'transparent',
+          backgroundColor:  getColorForAction(userActions?.nodes)
         },
         containerStyle,
       ]}
@@ -190,7 +289,8 @@ const ProgramActionCard: React.FC<Props> = ({
           </View>
         </View>
       </View>
-      {userActions?.nodes[0]?.complete ||
+      {getStatusForAction(userActions?.nodes)}
+      {/* {userActions?.nodes[0]?.complete ||
         userActions?.nodes[0]?.actionStarted ? (
         <View style={{ height: 47, justifyContent: 'center' }}>
           <RegularText
@@ -211,7 +311,7 @@ const ProgramActionCard: React.FC<Props> = ({
             {LanguageTranslation('COMPLETED', language[0])}
           </RegularText>
         </View>):null}
-      </>}
+      </>} */}
     </TouchableOpacity>
   );
 };

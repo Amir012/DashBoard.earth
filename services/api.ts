@@ -74,6 +74,18 @@ export const apiClient = new ApolloClient({
         keyFields: false,
         merge: true
       },
+      Action:{
+        keyFields: false,
+        merge: true
+      },
+      TrackLocaleStrings:{
+        keyFields: false,
+        merge: true
+      },
+      ObjectType:{
+        keyFields: false,
+        merge: true
+      },
       Query: {
         fields: {
           title: {

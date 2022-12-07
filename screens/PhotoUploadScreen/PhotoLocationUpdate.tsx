@@ -206,7 +206,10 @@ const PhotoLocationUpdate: React.FC<Props> = ({ route, navigation }) => {
             if (!result?.cancelled) {
               setImageForLoading(result?.uri);
               let latitudeValue, longitudeValue, location;
-              location = await Location.getCurrentPositionAsync({});
+              let {status} = await Location.requestForegroundPermissionsAsync();
+              if(status === 'granted'){
+                location = await Location.getCurrentPositionAsync();
+              }
               callSegmentForPhoto('action item - verification photo location started');
               if (location?.coords?.latitude && location?.coords?.longitude) {
                 latitudeValue = location?.coords?.latitude;
@@ -333,8 +336,9 @@ const PhotoLocationUpdate: React.FC<Props> = ({ route, navigation }) => {
         finalDate = new Date().toISOString();
       }
       if (!result?.exif?.GPSLatitude) {
-        if (!location) {
-          location = await Location.getCurrentPositionAsync({});
+        let {status} = await Location.requestForegroundPermissionsAsync();
+        if (!location && status === 'granted') {
+          location = await Location.getCurrentPositionAsync();
         }
         setLatitude(location?.coords?.latitude);
         setLongitude(location?.coords?.longitude);
