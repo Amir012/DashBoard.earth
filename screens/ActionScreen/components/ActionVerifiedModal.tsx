@@ -13,9 +13,11 @@ interface Props {
     setActionVerifiedModalView: any
     pressShare: any
     pressDoIt: any
+    verified: any
+    date: any
 }
 
-const ActionVerifiedModal: React.FC<Props> = ({ setActionVerifiedModalView, pressShare, pressDoIt }) => {
+const ActionVerifiedModal: React.FC<Props> = ({ setActionVerifiedModalView, verified, date, pressShare, pressDoIt }) => {
     const language = useRecoilValue(LanguageData);
     return (
         <ImageBackground
@@ -28,7 +30,7 @@ const ActionVerifiedModal: React.FC<Props> = ({ setActionVerifiedModalView, pres
             <View style={styles.verifiedModalRowView}>
                 <VerifiedIcon />
                 <Text style={[styles.verifiedModalText, { textAlign: 'center' }]}>
-                    {"You took this action on [date] and it was verified on [date]."}
+                    {`${LanguageTranslation('ACTION_TOOK_THIS_ACTION', language)} ${date} ${LanguageTranslation('ACTION_VERIFIED_ON', language)} ${verified}.`}
                 </Text>
             </View>
             <View style={{ position: 'absolute', marginTop: 110, width: '100%' }}>
@@ -37,12 +39,16 @@ const ActionVerifiedModal: React.FC<Props> = ({ setActionVerifiedModalView, pres
                     style={styles.verifiedModalBtn}
                     onPress={pressShare}
                 />
-                <TouchableOpacity onPress={pressDoIt} style={styles.verifiedModalRowSubView}>
-                    <Text style={styles.verifiedDoitBtn}>
-                        {LanguageTranslation('ACTION_COMPLETE_AGAIN', language)}
-                    </Text>
-                    <DoItIcon />
-                </TouchableOpacity>
+                <View style={styles.verifiedModalRowSubView}>
+                    <TouchableOpacity onPress={()=>setActionVerifiedModalView(false)}>
+                        <Text style={styles.verifiedDoitBtn}>
+                            {LanguageTranslation('ACTION_COMPLETE_AGAIN', language)}
+                        </Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity onPress={()=>pressDoIt()}>
+                        <DoItIcon />
+                    </TouchableOpacity>
+                </View>
             </View>
         </ImageBackground>
     )

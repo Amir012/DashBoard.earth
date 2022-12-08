@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ScrollView, Image, View, TouchableOpacity, Text, ImageBackground, TextInput } from 'react-native';
+import { ScrollView, Image, View, TouchableOpacity, Text, ImageBackground, TextInput, Platform, KeyboardAvoidingView, TouchableWithoutFeedback, Keyboard } from 'react-native';
 import { default as ProgressImage } from 'react-native-image-progress';
 import { Ionicons } from '@expo/vector-icons';
 import Typography from 'constants/Typography';
@@ -201,6 +201,9 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
           width: '100%',
         }}
       />
+      <KeyboardAvoidingView
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
+        style={{flex:1}}>
       <View
         style={{
           flex: 1,
@@ -209,6 +212,7 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
       >
         <ScrollView
           style={{ flexGrow: 1, marginTop: 7 }}
+          keyboardShouldPersistTaps='handled'
           showsVerticalScrollIndicator={false}
           bounces={false}
         >
@@ -273,54 +277,58 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
               </TouchableOpacity>
             </View>
           ) : btnView === 'Reject' ? (
-            <View style={styles.leaderRejectView}>
-              <ImageBackground
-                source={require("../../assets/images/RejectBackground.png")}
-                style={styles.leaderRejectImage}
-                borderTopLeftRadius={15}
-                borderTopRightRadius={15}
-              >
-                <View style={styles.leaderRejectRowView}>
-                  <RejectShort />
-                  <Text style={styles.leaderRejectText}>
-                    {LanguageTranslation('LOCAL_LEADER_MESSAGE', language[0])}
+            <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
+              <View style={styles.leaderRejectView}>
+                <ImageBackground
+                  source={require("../../assets/images/RejectBackground.png")}
+                  style={styles.leaderRejectImage}
+                  borderTopLeftRadius={15}
+                  borderTopRightRadius={15}
+                >
+                  <View style={styles.leaderRejectRowView}>
+                    <RejectShort />
+                    <Text style={styles.leaderRejectText}>
+                      {LanguageTranslation('LOCAL_LEADER_MESSAGE', language[0])}
+                    </Text>
+                    <TouchableOpacity onPress={() => handleBackNavigation()}>
+                      <CrossWhite />
+                    </TouchableOpacity>
+                  </View>
+                </ImageBackground>
+                <TextInput
+                  style={styles.leaderRejectInput}
+                  placeholder={LanguageTranslation('LOCAL_LEADER_EXPLAIN', language[0])}
+                  placeholderTextColor={Colors.iconGray}
+                  value={rejectionNotes}
+                  keyboardType={'default'}
+                  returnKeyType={'next'}
+                  onChangeText={(text) => setNotes(text)}
+                  underlineColorAndroid='transparent'
+                  multiline={true}
+                  numberOfLines={3}
+                />
+                {loading ? (
+                  <LoadingButton
+                    containerStyle={styles.leaderRejectBtn}
+                  />
+                ) : (
+                  <Button
+                    onPress={() => handleNavigation('Reject')}
+                    label={LanguageTranslation('LOCAL_LEADER_SAVE_GO', language[0])}
+                    style={styles.leaderRejectBtn}
+                    disabled={!rejectionNotes}
+                  />
+                )}
+                <TouchableOpacity
+                  style={{ alignSelf: 'center', marginBottom: 24, marginTop: 20 }}
+                  onPress={() => handleBackNavigation()}
+                >
+                  <Text style={styles.leaderRejectReturnBtn}>
+                    {LanguageTranslation('LOCAL_LEADER_RETURN', language[0])}
                   </Text>
-                  <TouchableOpacity onPress={() => handleBackNavigation()}>
-                    <CrossWhite />
-                  </TouchableOpacity>
-                </View>
-              </ImageBackground>
-              <TextInput
-                style={styles.leaderRejectInput}
-                placeholder={LanguageTranslation('LOCAL_LEADER_EXPLAIN', language[0])}
-                placeholderTextColor={Colors.iconGray}
-                value={rejectionNotes}
-                onChangeText={(text) => setNotes(text)}
-                underlineColorAndroid='transparent'
-                multiline={true}
-                numberOfLines={3}
-              />
-              {loading ? (
-                <LoadingButton
-                  containerStyle={styles.leaderRejectBtn}
-                />
-              ) : (
-                <Button
-                  onPress={() => handleNavigation('Reject')}
-                  label={LanguageTranslation('LOCAL_LEADER_SAVE_GO', language[0])}
-                  style={styles.leaderRejectBtn}
-                  disabled={!rejectionNotes}
-                />
-              )}
-              <TouchableOpacity
-                style={{ alignSelf: 'center', marginBottom: 24, marginTop: 20 }}
-                onPress={() => handleBackNavigation()}
-              >
-                <Text style={styles.leaderRejectReturnBtn}>
-                  {LanguageTranslation('LOCAL_LEADER_RETURN', language[0])}
-                </Text>
-              </TouchableOpacity>
-            </View>
+                </TouchableOpacity>
+              </View>
+            </TouchableWithoutFeedback>
           ) : (
             <>
               {loading ? (
@@ -372,6 +380,7 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
           )}
         </View>
       </View>
+      </KeyboardAvoidingView>
       <Image
         source={require('../../assets/images/leaderHeader.png')}
         style={styles.leaderbackImg}

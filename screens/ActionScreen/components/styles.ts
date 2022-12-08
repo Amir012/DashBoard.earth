@@ -35,7 +35,7 @@ export const styles = StyleSheet.create({
     },
     verifiedModalRowSubView: {
         flexDirection: 'row',
-        marginTop: 20,
+        marginTop: 40,
         alignSelf: 'center',
     },
     verifiedDoitBtn: {

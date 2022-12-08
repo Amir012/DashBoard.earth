@@ -12,9 +12,10 @@ import RejectShort from 'assets/svg/rejectShort.svg';
 
 interface Props {
     setActionRejectedModalView:any
+    notesForRejection: any
  }
 
-const ActionRejectedModal: React.FC<Props> = ({ setActionRejectedModalView }) => {
+const ActionRejectedModal: React.FC<Props> = ({ notesForRejection, setActionRejectedModalView }) => {
     const language = useRecoilValue(LanguageData);
     return (
         <ImageBackground
@@ -32,9 +33,7 @@ const ActionRejectedModal: React.FC<Props> = ({ setActionRejectedModalView }) =>
             </View>
             <ScrollView bounces={false} style={{ flex: 1, marginHorizontal: 26, marginTop: 60 }}>
                 <Text style={styles.rejectedModalMessage}>
-                    {`Please upload another photo with the full tree in the picture frame.
-                    \nPlease resubmit form with more details included.
-                    \nPlease upload another photo with the full tree in the picture frame. 
+                    {notesForRejection ?? `Please upload another photo with the full tree in the picture frame.
                     \nPlease resubmit form with more details included.`}
                 </Text>
             </ScrollView>

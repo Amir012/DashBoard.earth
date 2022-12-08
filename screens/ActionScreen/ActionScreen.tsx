@@ -75,6 +75,8 @@ import ActionVerifiedModal from './components/ActionVerifiedModal';
 import ActionPendingModal from './components/ActionPendingModal';
 import DoItModal from './components/DoItModal';
 import ActionRejectedModal from './components/ActionRejectedModal';
+import ActionCompletedModal from './components/ActionCompletedModal';
+import moment from 'moment';
 interface Props {
   route: RouteProp<ParamList, 'ActionScreen'>;
   navigation: StackNavigationProp<ParamList, 'ActionScreen'>;
@@ -141,9 +143,12 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const [DoItModalView, setDoItModalView] = useState(false);
   const [actionPendingModalView, setActionPendingModalView] = useState(false);
   const [actionVerifiedModalView, setActionVerifiedModalView] = useState(false);
+  const [actionCompletedModalView, setActionCompletedModalView] = useState(false);
   const [actionRejectedModalView, setActionRejectedModalView] = useState(false);
-  const [pendingUpdatedAt, setPendingaUpdatedAt] = useState('');
-
+  const [notesForRejection, setNotesForRejection] = useState("");
+  const [updatingActionDate, setUpdatingActionDate] = useState('');
+  const [statrtingActionDate, setStatrtingActionDate] = useState('');
+  
   useEffect(() => {
     photoUploadParam({});
     (async () => {
@@ -679,13 +684,17 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
             if (actionData?.verified === false) {
               if (actionData?.rejected === false) {
                 setActionPendingModalView(true);
-                setPendingaUpdatedAt(actionData?.updatedAt)
+                setStatrtingActionDate(actionData?.updatedAt)
                 // Pending Verification
               } else {
+                let notesAre = actionData?.userActionVerifications?.nodes?.find((item:any)=> item?.notes);
+                setNotesForRejection(notesAre);
                 setActionRejectedModalView(true);
                 // Needs Follow up
               }
             } else {
+              setStatrtingActionDate(moment(actionData?.updatedAt)?.format('DD-MM-YYYY'));
+              setUpdatingActionDate(moment(actionData?.verifiedDate)?.format('DD-MM-YYYY'));
               setActionVerifiedModalView(true);
               // Verified
             }
@@ -696,7 +705,8 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
             //   // RETURN_AND_FINISH
             // }
           } else {
-            setDoItModalView(true);
+            setStatrtingActionDate(moment(actionData?.updatedAt)?.format('DD-MM-YYYY'));
+            setActionCompletedModalView(true);
             // COMPLETED
           }
         }
@@ -705,18 +715,21 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   }, [data])
 
   const HandleShare = () => {
-    handlePressShare();
     setActionPendingModalView(false);
     setActionVerifiedModalView(false);
+    setActionCompletedModalView(false);
+    handlePressShare();
   }
-  const handlePressDoIt = useCallback(() => {
-    setActionPendingModalView(!actionPendingModalView);
-    setActionVerifiedModalView(!actionVerifiedModalView);
-    setTimeout(() => {
-      setDoItModalView(!DoItModalView)
-    }, 400)
 
-  }, [DoItModalView, actionPendingModalView, actionVerifiedModalView])
+  const handlePressDoIt = () => {
+    setActionPendingModalView(false);
+    setActionVerifiedModalView(false);
+    setActionCompletedModalView(false);
+    setTimeout(() => {
+      setDoItModalView(true)
+    }, 400)
+  };
+
   return (
     <Screen style={styles.container}>
       <Header
@@ -777,6 +790,16 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
       <BottomSheet visible={actionVerifiedModalView} >
         <ActionVerifiedModal
           setActionVerifiedModalView={setActionVerifiedModalView}
+          date={statrtingActionDate}
+          verified={updatingActionDate}
+          pressShare={HandleShare}
+          pressDoIt={handlePressDoIt}
+        />
+      </BottomSheet>
+      <BottomSheet visible={actionCompletedModalView} >
+        <ActionCompletedModal
+          setActionCompletedModalView={setActionCompletedModalView}
+          date={statrtingActionDate}
           pressShare={HandleShare}
           pressDoIt={handlePressDoIt}
         />
@@ -786,11 +809,12 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
           setActionPendingModalView={setActionPendingModalView}
           pressShare={HandleShare}
           pressDoIt={handlePressDoIt}
-          updateAt={pendingUpdatedAt}
+          updateAt={statrtingActionDate}
         />
       </BottomSheet>
       <BottomSheet visible={actionRejectedModalView}>
         <ActionRejectedModal
+          notesForRejection={notesForRejection}
           setActionRejectedModalView={setActionRejectedModalView}
         />
       </BottomSheet>
