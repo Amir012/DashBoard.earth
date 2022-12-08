@@ -1,12 +1,11 @@
 import React from 'react';
-import { View, Text, ImageBackground } from 'react-native';
+import { View, Text, ImageBackground, TouchableOpacity } from 'react-native';
 import { styles } from './styles';
 import PendingIcon from 'assets/svg/Pending.svg';
 import Button from 'components/Button';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { LanguageData } from 'services/state';
 import { useRecoilValue } from 'recoil';
-import { TouchableOpacity } from 'react-native-gesture-handler';
 import DoItIcon from 'assets/svg/DoIt.svg'
 import moment from 'moment';
 
