@@ -760,7 +760,7 @@ export const GET_PROGRAM_IMPACTS_LIST = gql`
         action {
           id
           title
-          userActions(condition: { complete: true, trackId: $trackId }) {
+          userActions(condition: {verified: true, complete: true, trackId: $trackId }) {
             totalCount
           }
           impactsByActionImpactActionIdAndImpactId {
