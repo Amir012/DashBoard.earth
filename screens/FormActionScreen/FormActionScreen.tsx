@@ -25,7 +25,7 @@ import {
   GET_FORM_LENGTH,
   updateUserFormMutation,
 } from 'modules/Forms';
-import { COMPLETE_USER_ACTION } from 'modules/Actions';
+import { COMPLETE_USER_ACTION, COMPLETE_USER_ACTION_FOR_FORM } from 'modules/Actions';
 import { useRecoilValue } from 'recoil';
 import { LoggedInUserId } from 'services/state';
 import RBSheet from 'react-native-raw-bottom-sheet';
@@ -73,6 +73,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
   const [questionsInputValue, setquestionsInputValue] = useState<any>('');
   const [updateUserAnswer, { error: AnswerError }] = useMutation(updateUserAnswerMutation, {});
   const [completeUserAction] = useMutation(COMPLETE_USER_ACTION);
+  const [completeUserActionForForm] = useMutation(COMPLETE_USER_ACTION_FOR_FORM);
   const [completeUserFormMutation] = useMutation(updateUserFormMutation);
   const [choiceValue, setChoiceValue] = useState<any>([]);
   const [checkBoxValue, setCheckBoxValue] = useState<any>([]);
@@ -200,7 +201,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
     if (unique?.length > currentPageNum + 1) {
       getFormQuestions(currentPageNum + 1);
     } else {
-      await completeUserAction({
+      await completeUserActionForForm({
         variables: { userActionItemId },
         refetchQueries: [GET_PROGRAM_TRACK_ACTIONS],
       })
@@ -224,7 +225,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
 
 
   const handleSubmit = async () => {
-    await completeUserAction({
+    await completeUserActionForForm({
       variables: { userActionItemId },
       refetchQueries: [GET_PROGRAM_TRACK_ACTIONS],
     })
@@ -234,6 +235,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
       .catch((error) => {
         setError(true);
       });
+
     await completeUserFormMutation({
       variables: { userFormId },
     });
@@ -263,7 +265,8 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
       )
     ) {
       handleTermsAndCondition();
-    } else {
+    } 
+    else {
       let unique: any = [...new Set(questionsList?.map((item:any) => item.pageNum))];
       if (unique?.length > currentPageNum + 1) {
         getFormQuestions(currentPageNum + 1);
