@@ -1,13 +1,10 @@
 import React from 'react';
 import { View, Text, ImageBackground, ScrollView } from 'react-native';
 import { styles } from './styles';
-import VerifiedIcon from 'assets/svg/VerifiedIcon.svg';
 import Button from 'components/Button';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { LanguageData } from 'services/state';
 import { useRecoilValue } from 'recoil';
-import { TouchableOpacity } from 'react-native-gesture-handler';
-import DoItIcon from 'assets/svg/DoIt.svg'
 import RejectShort from 'assets/svg/rejectShort.svg';
 
 interface Props {
