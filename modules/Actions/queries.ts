@@ -131,12 +131,18 @@ export const ACTION_DETAILS = gql`
       actionStatusUserActions: userActions(orderBy:UPDATED_AT_DESC, first: 2,condition:{userId:$userId}) {
         nodes {
           actionStarted
+          verifiedDate
+          updatedAt
           complete
           verified
           rejected
+          userActionVerifications{
+            nodes{
+              notes
+            }
+          }
           action{
             selfVerifiable
-            updatedAt
           }
         }
       }
@@ -411,6 +417,7 @@ export const ACTION_QUESTIONS = gql`
             nodes {
               pageNum
               pageTitle
+              pageDescription
               pageCta
               questionOrder
               question {

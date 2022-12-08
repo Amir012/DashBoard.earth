@@ -31,7 +31,7 @@ const ActionPendingModal: React.FC<Props> = ({ setActionPendingModalView, pressS
             <View style={styles.verifiedModalRowView}>
                 <PendingIcon />
                 <Text style={[styles.verifiedModalText, { textAlign: 'center' }]}>
-                    {`You completed this action on ${date} and it has not been verified yet.`}
+                    {`${LanguageTranslation('ACTION_COMPLETE_DATE', language)} ${date} ${LanguageTranslation('ACTION_COMPLETE_NOT_VERIFIED', language)}`}
                 </Text>
             </View>
             <View style={{ position: 'absolute', marginTop: 110, width: '100%' }}>
@@ -40,12 +40,16 @@ const ActionPendingModal: React.FC<Props> = ({ setActionPendingModalView, pressS
                     style={styles.verifiedModalBtn}
                     onPress={pressShare}
                 />
-                <TouchableOpacity onPress={pressDoIt} style={styles.verifiedModalRowSubView}>
-                    <Text style={styles.verifiedDoitBtn}>
-                        {LanguageTranslation('ACTION_COMPLETE_AGAIN', language)}
-                    </Text>
-                    <DoItIcon />
-                </TouchableOpacity>
+                <View style={styles.verifiedModalRowSubView}>
+                    <TouchableOpacity onPress={()=>setActionPendingModalView(false)}>
+                        <Text style={styles.verifiedDoitBtn}>
+                            {LanguageTranslation('ACTION_COMPLETE_AGAIN', language)}
+                        </Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity onPress={()=>pressDoIt()}>
+                        <DoItIcon />
+                    </TouchableOpacity>
+                </View>
             </View>
         </ImageBackground>
     )

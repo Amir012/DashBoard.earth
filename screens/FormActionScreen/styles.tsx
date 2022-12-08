@@ -126,12 +126,19 @@ export const Styles = ({ error }) => {
       fontSize: 20,
     },
     pageTitle: {
-      marginTop: 20,
       marginBottom: -10,
       textAlign: 'center',
       color: Colors.primaryGround900,
       fontWeight: '700',
       fontSize: 20,
+    },
+    pageDescripton: {
+      marginTop: 20,
+      marginBottom: -10,
+      textAlign: 'left',
+      color: Colors.primaryGround900,
+      fontWeight: '500',
+      fontSize: 15,
     },
     questionPromptText: {
       marginTop: 20,

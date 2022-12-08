@@ -62,6 +62,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
   const [tempQuestionsList, setTempQuestionsList] = useState<any>(questionsList);
   const [textQuestion, setTextQuestions] = useState<any>([]);
   const [pageTitileLable, setPageTitileLable] = useState<any>('');
+  const [pageDescriptionLable, setPageDescriptionLable] = useState<any>('');
   const [currentPageNum, setcurrentPageNum] = useState<any>(0);
   const [visible, setVisible] = useState<any>(false);
   const [visibleInfoWhole, setVisibleInfoWhole] = useState<any>(false);
@@ -319,6 +320,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
         if (!firstTitle) {
           firstTitle = true;
           setPageTitileLable(item?.pageTitle);
+          setPageDescriptionLable(item?.pageDescription)
         }
         if (item?.question?.isRequired) {
           isRequired.push({ id: item?.question?.id, isRequired: item?.question?.isRequired });
@@ -612,6 +614,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
             ) : (
               <View style={{ paddingHorizontal: 20 }}>
                 {pageTitileLable && <Text style={styles.pageTitle}>{pageTitileLable}</Text>}
+                {pageDescriptionLable && <Text style={styles.pageDescripton}>{pageDescriptionLable}</Text>}
                 {textQuestion.map((item:any, i:any) => {
                   const { questionOrder, question } = item;
                   const Error = inputError[i];
