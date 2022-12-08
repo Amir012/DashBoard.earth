@@ -687,8 +687,8 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
                 setStatrtingActionDate(actionData?.updatedAt)
                 // Pending Verification
               } else {
-                let notesAre = actionData?.userActionVerifications?.nodes?.find((item:any)=> item?.notes);
-                setNotesForRejection(notesAre);
+                let notesAre = actionData?.userActionVerifications?.nodes?.find((item:any)=> item?.notes !== null);
+                setNotesForRejection(notesAre?.notes);
                 setActionRejectedModalView(true);
                 // Needs Follow up
               }
