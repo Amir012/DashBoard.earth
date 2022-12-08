@@ -154,6 +154,27 @@ export const COMPLETE_USER_ACTION = gql`
   }
 `;
 
+export const COMPLETE_USER_ACTION_FOR_FORM = gql`
+mutation completeUserActionItem(
+  $userActionItemId: UUID!
+) {
+  updateUserActionItem(
+    input: {
+      id: $userActionItemId
+      patch: { complete: true }
+    }
+  ) {
+    userActionItem {
+      actionItem {
+        richCompletionConfirmation
+      }
+      id
+      complete
+    }
+  }
+}
+`;
+
 export const COMPLETE_USER_ACTION_FOR_NUMERIC_VALUE = gql`
   mutation completeUserActionItemForNumeric(
     $userActionItemId: UUID!
