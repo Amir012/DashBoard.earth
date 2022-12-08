@@ -67,7 +67,7 @@ export default () => (
       ios: {
         supportsTablet: false,
         bundleIdentifier: "com.dbe.dashboardearth",
-        buildNumber: "1",
+        buildNumber: "2",
         infoPlist: {
           UIBackgroundModes: ["remote-notification"],
           NSCameraUsageDescription: "Allow access to your camera so that you can upload a profile picture or submit photos to demonstrate positive actions you have taken in the app.",
