@@ -145,6 +145,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const [actionVerifiedModalView, setActionVerifiedModalView] = useState(false);
   const [actionCompletedModalView, setActionCompletedModalView] = useState(false);
   const [actionRejectedModalView, setActionRejectedModalView] = useState(false);
+  const [localeLeaderInfo, setLocaleLeaderInfo] = useState("");
   const [notesForRejection, setNotesForRejection] = useState("");
   const [updatingActionDate, setUpdatingActionDate] = useState('');
   const [statrtingActionDate, setStatrtingActionDate] = useState('');
@@ -688,6 +689,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
                 // Pending Verification
               } else {
                 let notesAre = actionData?.userActionVerifications?.nodes?.find((item:any)=> item?.notes !== null);
+                setLocaleLeaderInfo(notesAre?.user?.userProfile?.localLeaderInfo);
                 setNotesForRejection(notesAre?.notes);
                 setActionRejectedModalView(true);
                 // Needs Follow up
@@ -814,6 +816,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
       </BottomSheet>
       <BottomSheet visible={actionRejectedModalView}>
         <ActionRejectedModal
+          localeLeaderInfo={localeLeaderInfo}
           notesForRejection={notesForRejection}
           setActionRejectedModalView={setActionRejectedModalView}
         />
