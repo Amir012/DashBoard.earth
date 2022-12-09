@@ -130,6 +130,7 @@ export const ACTION_DETAILS = gql`
       }
       actionStatusUserActions: userActions(orderBy:UPDATED_AT_DESC, first: 2,condition:{userId:$userId}) {
         nodes {
+          id
           actionStarted
           verifiedDate
           updatedAt
@@ -138,6 +139,14 @@ export const ACTION_DETAILS = gql`
           rejected
           userActionVerifications{
             nodes{
+              id
+              user{
+                userProfile{
+                  id
+                  localLeaderInfo
+                }
+              }
+              verifierId
               notes
             }
           }

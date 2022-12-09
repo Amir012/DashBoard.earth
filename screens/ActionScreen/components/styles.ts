@@ -63,5 +63,43 @@ export const styles = StyleSheet.create({
     rejectedModalMessage: {
         ...Typography.hyperLinkSmall,
         color: Colors.primaryGround900
+    },
+    rejectedLocalLeaderMessage: {
+        ...Typography.hyperLinkSmall,
+        marginTop:30,
+        color: Colors.primaryGround900
     }
 })
+
+export const mdStyles = StyleSheet.create({
+    heading1: {
+      ...Typography.HeadingSmall,
+      textTransform: 'uppercase',
+      letterSpacing: 0.5,
+      color: Colors.mainlyGreen,
+    },
+    heading2: {
+      ...Typography.HeadingSmall,
+      textTransform: 'uppercase',
+      letterSpacing: 0.5,
+      color: Colors.mainlyGreen,
+    },
+    heading3: {
+      ...Typography.HeadingSmall,
+      textTransform: 'uppercase',
+      letterSpacing: 0.5,
+      color: Colors.mainlyGreen,
+    },
+    list_item: {
+      color: 'black',
+      paddingVertical: 10
+    },
+    bullet_list: {
+      marginVertical: 10
+    },
+    body: {
+      ...Typography.Bodyregular,
+      color: Colors.mainlyGreen,
+      marginBottom: 0, // DO NOT CHANGE THIS, it breaks the design
+    },
+  });
