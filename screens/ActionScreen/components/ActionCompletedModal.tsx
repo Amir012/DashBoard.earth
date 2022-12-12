@@ -15,7 +15,7 @@ interface Props {
     date:any
 }
 
-const ActionCompletedModal: React.FC<Props> = ({ setActionCompletedModalView, pressShare, pressDoIt, date }) => {
+const ActionCompletedModal: React.FC<Props> = ({ pressShare, pressDoIt, date }) => {
     const language = useRecoilValue(LanguageData);
     return (
         <ImageBackground
@@ -38,7 +38,7 @@ const ActionCompletedModal: React.FC<Props> = ({ setActionCompletedModalView, pr
                     onPress={pressShare}
                 />
                 <View style={styles.verifiedModalRowSubView}>
-                    <TouchableOpacity onPress={()=>setActionCompletedModalView(false)}>
+                    <TouchableOpacity onPress={()=>pressDoIt(false)}>
                         <Text style={styles.verifiedDoitBtn}>
                             {LanguageTranslation('ACTION_COMPLETE_AGAIN', language)}
                         </Text>
