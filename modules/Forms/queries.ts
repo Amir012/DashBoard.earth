@@ -11,6 +11,7 @@ export const GET_FORM_LENGTH = gql`
           nodes {
             data
             questionId
+            questionValueId
             id
           }
         }

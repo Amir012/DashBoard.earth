@@ -41,6 +41,7 @@ import {
   userActionState,
 } from 'services/state';
 import {
+  AnalyticsForPopUpModal,
   AnalyticsImpactActionComplete,
   AnalyticsOnCompletionOfAction,
   AnalyticsOnstartedOfAction,
@@ -723,6 +724,14 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     handlePressShare();
   }
 
+  const HandleShareCompletedModal = () => {
+    setActionPendingModalView(false);
+    setActionVerifiedModalView(false);
+    setActionCompletedModalView(false);
+    AnalyticsForPopUpModal(trackName,actionTitle,'action share started completed modal',loggedInUserId);
+    handlePressShare();
+  }
+
   const handlePressDoIt = () => {
     setActionPendingModalView(false);
     setActionVerifiedModalView(false);
@@ -730,6 +739,11 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     setTimeout(() => {
       setDoItModalView(true)
     }, 400)
+  };
+
+  const handlePressDoItCompletedModal = () => {
+    setActionCompletedModalView(false);
+    AnalyticsForPopUpModal(trackName,actionTitle,'clicked repeat action',loggedInUserId);
   };
 
   return (
@@ -802,8 +816,8 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         <ActionCompletedModal
           setActionCompletedModalView={setActionCompletedModalView}
           date={statrtingActionDate}
-          pressShare={HandleShare}
-          pressDoIt={handlePressDoIt}
+          pressShare={HandleShareCompletedModal}
+          pressDoIt={handlePressDoItCompletedModal}
         />
       </BottomSheet>
       <BottomSheet visible={actionPendingModalView} >

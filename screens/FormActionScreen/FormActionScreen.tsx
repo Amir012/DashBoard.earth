@@ -405,7 +405,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
   };
 
   const FilterQuestionId = (answer:any, id:any) => {
-    const result = answer.find((item:any) => item.questionId === id);
+    const result = answer?.find((item:any) => item?.questionId === id);
     return result;
   };
 
@@ -427,7 +427,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
 
   const onBlur = (answers:any, questions:any, i:any) => {
     const data = inputValue.find((item:any) => item.label === questions?.label);
-    const { questionValueId, questionId, id } = FilterQuestionId(answers, questions?.id);
+    const result = FilterQuestionId(answers, questions?.id);
     if (questionsInputValue || data?.text) {
       if (
         questions?.questionType?.slug === 'email' ||
@@ -442,9 +442,9 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
               formId,
               text: data?.text ?? questionsInputValue,
               userId: loggedInUserId,
-              questionValueId,
+              questionValueId : result?.questionValueId,
               ownerId,
-              id,
+              id: result?.id,
             },
           });
           setquestionsInputValue('');

@@ -543,3 +543,23 @@ export const AnalyticsImpactActionComplete = (
     }
   });
 };
+
+
+export const AnalyticsForPopUpModal = (
+  trackName,
+  actionTitle,
+  eventName,
+  loggedInUserId
+) => {
+  const { Segment } = useSegment();
+  analytics.track(eventName, {
+    title: actionTitle,
+    trackName: trackName
+  });
+  Segment?.cio?.track(loggedInUserId, {
+    name: eventName, data: {
+      title: actionTitle,
+      trackName: trackName    
+    }
+  });
+};

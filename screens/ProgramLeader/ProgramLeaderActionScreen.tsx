@@ -115,18 +115,22 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
       $verifier_userName: UserInfo?.user?.displayName || '',
       $submitting_residentId: actionData?.user?.id || '',
       $userName: actionData?.user?.displayName,
+      $LocalleaderContactInformation: UserInfo?.user?.userProfile?.localLeaderInfo || '',
+      // $RejectionReasons: ''
     });
     Segment?.cio?.track(getUserID, {
       name: 'action verification', data: {
-        $track_name: actionData?.track?.localeStrings?.name || '',
-        $group_name: groupName,
-        $action_Title: actionData?.action?.localeStrings?.title,
-        $user_actionId: actionData?.id,
-        $user_action_verificationId: response?.data?.createUserActionVerification?.userActionVerification?.id,
-        $verification_status: rejectedKey ? false : true,
-        $verifier_userName: UserInfo?.user?.displayName || '',
-        $submitting_residentId: actionData?.user?.id || '',
-        $userName: actionData?.user?.displayName,
+        track_name: actionData?.track?.localeStrings?.name || '',
+        group_name: groupName,
+        action_Title: actionData?.action?.localeStrings?.title,
+        user_actionId: actionData?.id,
+        user_action_verificationId: response?.data?.createUserActionVerification?.userActionVerification?.id,
+        verification_status: rejectedKey ? false : true,
+        verifier_userName: UserInfo?.user?.displayName || '',
+        submitting_residentId: actionData?.user?.id || '',
+        userName: actionData?.user?.displayName,
+        LocalleaderContactInformation: UserInfo?.user?.userProfile?.localLeaderInfo || '',
+        // RejectionReasons: ''
       }
     });
   }

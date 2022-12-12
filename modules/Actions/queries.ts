@@ -626,6 +626,9 @@ export const GET_USER_NAME = gql`
 query getUserName($userId:UUID!){
   user(id:$userId){
     id
+    userProfile{
+      localLeaderInfo
+    }
     displayName
   }
 }
