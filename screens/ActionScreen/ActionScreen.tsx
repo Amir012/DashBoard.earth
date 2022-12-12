@@ -814,10 +814,10 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
       </BottomSheet>
       <BottomSheet visible={actionCompletedModalView} >
         <ActionCompletedModal
-          setActionCompletedModalView={setActionCompletedModalView}
+          pressDoItWithAnalytics={handlePressDoItCompletedModal}
           date={statrtingActionDate}
           pressShare={HandleShareCompletedModal}
-          pressDoIt={handlePressDoItCompletedModal}
+          pressDoIt={handlePressDoIt}
         />
       </BottomSheet>
       <BottomSheet visible={actionPendingModalView} >
