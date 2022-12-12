@@ -49,7 +49,7 @@ export const styles = StyleSheet.create({
     marginTop: 25,
   },
   greatJobOverlayBackground: {
-    backgroundColor: Colors.lightGround400,
+    backgroundColor: Colors.warmNeutralGround,
   },
   greatJobOverlayContainer: {
     flexGrow: 1,
@@ -237,7 +237,6 @@ export const NiceJobModalMdStyle = StyleSheet.create({
 
 export const GreatJobOverlayMdStyles = StyleSheet.create({
   heading1: {
-    flex: 1,
     ...Typography.HeadingSmall,
     textAlign: 'center',
     color: Colors.primaryGround900,
@@ -247,7 +246,6 @@ export const GreatJobOverlayMdStyles = StyleSheet.create({
     paddingVertical: 10,
   },
   heading2: {
-    flex: 1,
     ...Typography.HeadingSmall,
     textAlign: 'center',
     color: Colors.primaryGround900,
