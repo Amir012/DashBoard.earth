@@ -8,6 +8,7 @@ import { LanguageData } from 'services/state';
 import { useRecoilValue } from 'recoil';
 import DoItIcon from 'assets/svg/DoIt.svg'
 import moment from 'moment';
+import Colors from 'constants/Colors';
 
 interface Props {
     setActionPendingModalView: any
@@ -39,15 +40,18 @@ const ActionPendingModal: React.FC<Props> = ({ setActionPendingModalView, pressS
                     style={styles.verifiedModalBtn}
                     onPress={pressShare}
                 />
-                <View style={styles.verifiedModalRowSubView}>
-                    <TouchableOpacity onPress={()=>setActionPendingModalView(false)}>
-                        <Text style={styles.verifiedDoitBtn}>
-                            {LanguageTranslation('ACTION_COMPLETE_AGAIN', language)}
-                        </Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity onPress={()=>pressDoIt()}>
-                        <DoItIcon />
-                    </TouchableOpacity>
+                <View>
+                    <View style={styles.verifiedModalRowSubView}>
+                        <TouchableOpacity disabled={true} onPress={()=>setActionPendingModalView(false)}>
+                            <Text style={[styles.verifiedDoitBtn,{color:Colors.iconGray}]}>
+                                {LanguageTranslation('ACTION_COMPLETE_AGAIN', language)}
+                            </Text>
+                        </TouchableOpacity>
+                        <TouchableOpacity onPress={()=>pressDoIt()}>
+                            <DoItIcon />
+                        </TouchableOpacity>
+                    </View>
+                    <View style={[styles.underLineStyle,{backgroundColor:Colors.iconGray}]}/>
                 </View>
             </View>
         </ImageBackground>

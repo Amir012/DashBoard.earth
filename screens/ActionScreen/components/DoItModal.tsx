@@ -10,13 +10,14 @@ import DoItIcon from 'assets/svg/DoIt.svg'
 
 interface Props {
     setDoItModalView: any
+    setParentModalBack: any
 }
-const DoItModal: React.FC<Props> = ({ setDoItModalView }) => {
+const DoItModal: React.FC<Props> = ({ setDoItModalView, setParentModalBack }) => {
     const language = useRecoilValue(LanguageData);
     return (
         <View style={styles.doItModalView}>
             <View style={{ backgroundColor: Colors.black, borderTopLeftRadius: 15, borderTopRightRadius: 15 }}>
-                <TouchableOpacity style={styles.doItCrossBtn} onPress={() => setDoItModalView(false)}>
+                <TouchableOpacity style={styles.doItCrossBtn} onPress={() => setParentModalBack()}>
                     <CrossWhite />
                 </TouchableOpacity>
                 <Text style={styles.doItTitle}>
@@ -26,12 +27,15 @@ const DoItModal: React.FC<Props> = ({ setDoItModalView }) => {
                     {LanguageTranslation('ACTION_COMPLETE_AGAIN_SELECT', language)}
                 </Text>
             </View>
-            <TouchableOpacity onPress={() => setDoItModalView(false)} style={[styles.verifiedModalRowSubView, { marginBottom: 30 }]}>
-                <Text style={styles.verifiedDoitBtn}>
-                    {LanguageTranslation('ACTION_COMPLETE_AGAIN', language)}
-                </Text>
-                <DoItIcon />
-            </TouchableOpacity>
+            <View>
+                <TouchableOpacity onPress={() => setDoItModalView(false)} style={[styles.verifiedModalRowSubView]}>
+                    <Text style={styles.verifiedDoitBtn}>
+                        {LanguageTranslation('ACTION_COMPLETE_AGAIN', language)}
+                    </Text>
+                    <DoItIcon />
+                </TouchableOpacity>
+                <View style={styles.underLineStyle}/>
+            </View>
         </View>
     )
 }

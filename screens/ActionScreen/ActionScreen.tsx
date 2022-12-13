@@ -1,5 +1,5 @@
 import React, { useCallback, useMemo, useState, useEffect } from 'react';
-import { Image, View, Text, Dimensions } from 'react-native';
+import { Image, View, Text, Dimensions, Animated } from 'react-native';
 import { RouteProp, useIsFocused } from '@react-navigation/native';
 import { ParamList } from 'navigation/tabs/types';
 import { WebView } from 'react-native-webview';
@@ -142,6 +142,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const deeplinkModalValue = useRecoilValue(deepLinkModal);
   const setDeepLinkModal = useSetRecoilState(deepLinkModal);
   const [DoItModalView, setDoItModalView] = useState(false);
+  const [modalClicked, setModalClicked] = useState('');
   const [actionPendingModalView, setActionPendingModalView] = useState(false);
   const [actionVerifiedModalView, setActionVerifiedModalView] = useState(false);
   const [actionCompletedModalView, setActionCompletedModalView] = useState(false);
@@ -150,7 +151,10 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const [notesForRejection, setNotesForRejection] = useState("");
   const [updatingActionDate, setUpdatingActionDate] = useState('');
   const [statrtingActionDate, setStatrtingActionDate] = useState('');
-  
+  const [heightValue, setHeightValue] = useState(new Animated.Value(0));
+  const [smallheightValue, setSmallheightValue] = useState(new Animated.Value(0));
+  const [doItAgianModal, setDoItAgianModal] = useState(new Animated.Value(0));
+
   useEffect(() => {
     photoUploadParam({});
     (async () => {
@@ -669,9 +673,12 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     SetBranchDeepLink(true);
   }, []);
 
-  const nl2br = (str, is_xhtml) => {
-    var breakTag = (is_xhtml || typeof is_xhtml === 'undefined') ? '\n' : '<br>';
-    return (str + '')?.replace(/([^>\r\n]?)(\r\n|\n\r|\r|\n)/g, '$1' + breakTag + '$2');
+  const nl2br = (str: any, is_xhtml: any) => {
+    if(str){
+      var breakTag = (is_xhtml || typeof is_xhtml === 'undefined') ? '\n' : '<br>';
+      return ('•  ' + str)?.replace(/([^>\r\n]?)(\r\n|\n\r|\r|\n)/g, '$1' + breakTag + '$2•  ');
+    }
+    return '';
  } 
 
   useEffect(() => {
@@ -692,18 +699,33 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
               if (actionData?.rejected === false) {
                 setActionPendingModalView(true);
                 setStatrtingActionDate(actionData?.updatedAt)
+                Animated.timing(smallheightValue, {
+                  toValue: 300,
+                  duration: 500,
+                  useNativeDriver: false,
+                }).start();
                 // Pending Verification
               } else {
                 let notesAre = actionData?.userActionVerifications?.nodes?.find((item:any)=> item?.notes !== null);
                 setLocaleLeaderInfo(notesAre?.user?.userProfile?.localLeaderInfo);
                 setNotesForRejection(nl2br(notesAre?.notes,undefined));
                 setActionRejectedModalView(true);
+                Animated.timing(heightValue, {
+                  toValue: 500,
+                  duration: 500,
+                  useNativeDriver: false,
+                }).start();
                 // Needs Follow up
               }
             } else {
               setStatrtingActionDate(moment(actionData?.updatedAt)?.format('DD-MM-YYYY'));
               setUpdatingActionDate(moment(actionData?.verifiedDate)?.format('DD-MM-YYYY'));
               setActionVerifiedModalView(true);
+              Animated.timing(smallheightValue, {
+                toValue: 300,
+                duration: 500,
+                useNativeDriver: false,
+              }).start();
               // Verified
             }
           }
@@ -715,6 +737,11 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
           } else {
             setStatrtingActionDate(moment(actionData?.updatedAt)?.format('DD-MM-YYYY'));
             setActionCompletedModalView(true);
+            Animated.timing(smallheightValue, {
+              toValue: 300,
+              duration: 500,
+              useNativeDriver: false,
+            }).start();
             // COMPLETED
           }
         }
@@ -723,27 +750,40 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   }, [data])
 
   const HandleShare = () => {
-    setActionPendingModalView(false);
-    setActionVerifiedModalView(false);
-    setActionCompletedModalView(false);
     handlePressShare();
   }
 
   const HandleShareCompletedModal = () => {
-    setActionPendingModalView(false);
-    setActionVerifiedModalView(false);
-    setActionCompletedModalView(false);
     AnalyticsForPopUpModal(trackName,actionTitle,'action share started completed modal',loggedInUserId);
     handlePressShare();
   }
 
-  const handlePressDoIt = () => {
+  const handlePressDoIt = (modalName: string) => {
     setActionPendingModalView(false);
     setActionVerifiedModalView(false);
     setActionCompletedModalView(false);
+    setModalClicked(modalName);
     setTimeout(() => {
       setDoItModalView(true)
     }, 400)
+    Animated.timing(doItAgianModal, {
+      toValue: 240,
+      duration: 800,
+      useNativeDriver: false,
+    }).start();
+  };
+
+  const setParentModalBack = () => {
+    if(modalClicked === 'ActionCompletedModal'){
+      setActionCompletedModalView(true);
+      setDoItModalView(false);
+    }else if(modalClicked === 'ActionPendingModal'){
+      setActionPendingModalView(true);
+      setDoItModalView(false);
+    }else if(modalClicked === 'ActionVerifiedModal'){
+      setActionVerifiedModalView(true);
+      setDoItModalView(false);
+    }
   };
 
   const handlePressDoItCompletedModal = () => {
@@ -803,73 +843,72 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
           />
         </View>
       </Modal>
-      <Modal 
-        onDismiss={()=> setDoItModalView(false)}  visible={DoItModalView}>
-        <View
-          style={{
-            width:'100%',
-            position:'relative',
+      {DoItModalView &&
+        <Animated.View style={{
+            height: doItAgianModal,
             bottom:0,
-            marginTop: deviceHeight > 670 ? 270 : 70
+            marginBottom: -5,
+            position:'absolute',
+            backgroundColor: Colors.warmNeutralGround,
+            width:'100%',
           }}>
         <DoItModal
+          setParentModalBack={setParentModalBack}
           setDoItModalView={setDoItModalView}
         />
-        </View>
-      </Modal>
-      <Modal 
-        onDismiss={()=> setActionVerifiedModalView(false)}  visible={actionVerifiedModalView}>
-        <View
-          style={{
-            position:'relative',
+        </Animated.View>}
+      {actionVerifiedModalView &&
+        <Animated.View style={{
+            height: smallheightValue,
             bottom:0,
-            marginTop: deviceHeight > 670 ? 140 : 0
+            marginBottom: -5,
+            position:'absolute',
+            width:'100%',
           }}>
-        <ActionVerifiedModal
-          setActionVerifiedModalView={setActionVerifiedModalView}
-          date={statrtingActionDate}
-          verified={updatingActionDate}
-          pressShare={HandleShare}
-          pressDoIt={handlePressDoIt}
-        />
-        </View>
-      </Modal>
-      <Modal 
-        onDismiss={()=> setActionCompletedModalView(false)}  visible={actionCompletedModalView}>
-        <View
-          style={{
-            position:'relative',
+          <ActionVerifiedModal
+            setActionVerifiedModalView={setActionVerifiedModalView}
+            date={statrtingActionDate}
+            verified={updatingActionDate}
+            pressShare={HandleShare}
+            pressDoIt={()=>handlePressDoIt('ActionVerifiedModal')}
+          />
+        </Animated.View>}
+      {actionCompletedModalView &&
+        <Animated.View style={{
+            height: smallheightValue,
             bottom:0,
-            marginTop: deviceHeight > 670 ? 140 : 0
+            marginBottom: -5,
+            position:'absolute',
+            width:'100%',
           }}>
           <ActionCompletedModal
             pressDoItWithAnalytics={handlePressDoItCompletedModal}
             date={statrtingActionDate}
             pressShare={HandleShareCompletedModal}
-            pressDoIt={handlePressDoIt}
+            pressDoIt={()=>handlePressDoIt('ActionCompletedModal')}
           />
-        </View>
-      </Modal>
-      <Modal 
-        onDismiss={()=> setActionPendingModalView(false)}  visible={actionPendingModalView}>
-        <View style={{
-            position:'relative',
+          </Animated.View>}
+      {actionPendingModalView &&
+        <Animated.View style={{
+            height: smallheightValue,
             bottom:0,
-            marginTop: deviceHeight > 670 ? 140 : 0
+            marginBottom: -5,
+            position:'absolute',
+            width:'100%',
           }}>
-        <ActionPendingModal
-          setActionPendingModalView={setActionPendingModalView}
-          pressShare={HandleShare}
-          pressDoIt={handlePressDoIt}
-          updateAt={statrtingActionDate}
-        />
-        </View>
-      </Modal>
-      <Modal 
-        onDismiss={()=> setActionRejectedModalView(false)}  visible={actionRejectedModalView}>
-        <View style={{
-            position:'relative',
-            marginTop: deviceHeight > 670 ? 240 : 100,
+          <ActionPendingModal
+            setActionPendingModalView={setActionPendingModalView}
+            pressShare={HandleShare}
+            pressDoIt={()=>handlePressDoIt('ActionPendingModal')}
+            updateAt={statrtingActionDate}
+          />
+        </Animated.View>}
+      {actionRejectedModalView &&
+        <Animated.View style={{
+            height: heightValue,
+            bottom:0,
+            marginBottom: -5,
+            position:'absolute',
             width:'100%',
           }}>
         <ActionRejectedModal
@@ -877,8 +916,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
           notesForRejection={notesForRejection}
           setActionRejectedModalView={setActionRejectedModalView}
         />
-        </View>
-      </Modal>
+        </Animated.View>}
     </Screen >
   );
 };

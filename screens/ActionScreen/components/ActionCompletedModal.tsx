@@ -37,15 +37,18 @@ const ActionCompletedModal: React.FC<Props> = ({pressDoItWithAnalytics, pressSha
                     style={styles.verifiedModalBtn}
                     onPress={pressShare}
                 />
-                <View style={styles.verifiedModalRowSubView}>
-                    <TouchableOpacity onPress={()=>pressDoItWithAnalytics()}>
-                        <Text style={styles.verifiedDoitBtn}>
-                            {LanguageTranslation('ACTION_COMPLETE_AGAIN', language)}
-                        </Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity onPress={()=>pressDoIt()}>
-                        <DoItIcon />
-                    </TouchableOpacity>
+                <View>
+                    <View style={styles.verifiedModalRowSubView}>
+                        <TouchableOpacity onPress={()=>pressDoItWithAnalytics()}>
+                            <Text style={styles.verifiedDoitBtn}>
+                                {LanguageTranslation('ACTION_COMPLETE_AGAIN', language)}
+                            </Text>
+                        </TouchableOpacity>
+                        <TouchableOpacity onPress={()=>pressDoIt()}>
+                            <DoItIcon />
+                        </TouchableOpacity>
+                    </View>
+                    <View style={styles.underLineStyle}/>
                 </View>
             </View>
         </ImageBackground>
