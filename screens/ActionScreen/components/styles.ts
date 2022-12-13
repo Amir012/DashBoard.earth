@@ -13,9 +13,7 @@ export const styles = StyleSheet.create({
     },
     rejectedModalImage: {
         height: 500,
-        width: '100%',
-        borderTopRightRadius: 15,
-        borderTopLeftRadius: 15
+        width: '100%'
     },
     verifiedModalRowView: {
         marginHorizontal: 26,
@@ -38,6 +36,12 @@ export const styles = StyleSheet.create({
         flexDirection: 'row',
         marginTop: 40,
         alignSelf: 'center',
+    },
+    underLineStyle: {
+        backgroundColor:Colors.black, 
+        height:1, 
+        width: 120, 
+        alignSelf:'center'
     },
     verifiedDoitBtn: {
         color: Colors.primaryGround900,

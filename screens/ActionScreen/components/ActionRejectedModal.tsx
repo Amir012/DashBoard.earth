@@ -20,7 +20,7 @@ const ActionRejectedModal: React.FC<Props> = ({ notesForRejection, setActionReje
         <ImageBackground
             source={require("../../../assets/images/RejectedBackground.png")}
             style={styles.rejectedModalImage}
-            resizeMode="cover"
+            resizeMode='stretch'
             borderTopLeftRadius={15}
             borderTopRightRadius={15}>
             <View style={styles.verifiedModalRowView}>
