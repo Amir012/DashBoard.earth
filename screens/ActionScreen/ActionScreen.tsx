@@ -767,7 +767,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
       setDoItModalView(true)
     }, 400)
     Animated.timing(doItAgianModal, {
-      toValue: 240,
+      toValue: 270,
       duration: 800,
       useNativeDriver: false,
     }).start();
