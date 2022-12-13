@@ -669,6 +669,11 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     SetBranchDeepLink(true);
   }, []);
 
+  const nl2br = (str, is_xhtml) => {
+    var breakTag = (is_xhtml || typeof is_xhtml === 'undefined') ? '\n' : '<br>';
+    return (str + '')?.replace(/([^>\r\n]?)(\r\n|\n\r|\r|\n)/g, '$1' + breakTag + '$2');
+ } 
+
   useEffect(() => {
     if (data) {
       let index = 0;
@@ -691,7 +696,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
               } else {
                 let notesAre = actionData?.userActionVerifications?.nodes?.find((item:any)=> item?.notes !== null);
                 setLocaleLeaderInfo(notesAre?.user?.userProfile?.localLeaderInfo);
-                setNotesForRejection(notesAre?.notes);
+                setNotesForRejection(nl2br(notesAre?.notes,undefined));
                 setActionRejectedModalView(true);
                 // Needs Follow up
               }
@@ -798,12 +803,28 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
           />
         </View>
       </Modal>
-      <BottomSheet visible={DoItModalView} >
+      <Modal 
+        onDismiss={()=> setDoItModalView(false)}  visible={DoItModalView}>
+        <View
+          style={{
+            width:'100%',
+            position:'relative',
+            bottom:0,
+            marginTop: deviceHeight > 670 ? 270 : 70
+          }}>
         <DoItModal
           setDoItModalView={setDoItModalView}
         />
-      </BottomSheet>
-      <BottomSheet visible={actionVerifiedModalView} >
+        </View>
+      </Modal>
+      <Modal 
+        onDismiss={()=> setActionVerifiedModalView(false)}  visible={actionVerifiedModalView}>
+        <View
+          style={{
+            position:'relative',
+            bottom:0,
+            marginTop: deviceHeight > 670 ? 140 : 0
+          }}>
         <ActionVerifiedModal
           setActionVerifiedModalView={setActionVerifiedModalView}
           date={statrtingActionDate}
@@ -811,30 +832,53 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
           pressShare={HandleShare}
           pressDoIt={handlePressDoIt}
         />
-      </BottomSheet>
-      <BottomSheet visible={actionCompletedModalView} >
-        <ActionCompletedModal
-          pressDoItWithAnalytics={handlePressDoItCompletedModal}
-          date={statrtingActionDate}
-          pressShare={HandleShareCompletedModal}
-          pressDoIt={handlePressDoIt}
-        />
-      </BottomSheet>
-      <BottomSheet visible={actionPendingModalView} >
+        </View>
+      </Modal>
+      <Modal 
+        onDismiss={()=> setActionCompletedModalView(false)}  visible={actionCompletedModalView}>
+        <View
+          style={{
+            position:'relative',
+            bottom:0,
+            marginTop: deviceHeight > 670 ? 140 : 0
+          }}>
+          <ActionCompletedModal
+            pressDoItWithAnalytics={handlePressDoItCompletedModal}
+            date={statrtingActionDate}
+            pressShare={HandleShareCompletedModal}
+            pressDoIt={handlePressDoIt}
+          />
+        </View>
+      </Modal>
+      <Modal 
+        onDismiss={()=> setActionPendingModalView(false)}  visible={actionPendingModalView}>
+        <View style={{
+            position:'relative',
+            bottom:0,
+            marginTop: deviceHeight > 670 ? 140 : 0
+          }}>
         <ActionPendingModal
           setActionPendingModalView={setActionPendingModalView}
           pressShare={HandleShare}
           pressDoIt={handlePressDoIt}
           updateAt={statrtingActionDate}
         />
-      </BottomSheet>
-      <BottomSheet visible={actionRejectedModalView}>
+        </View>
+      </Modal>
+      <Modal 
+        onDismiss={()=> setActionRejectedModalView(false)}  visible={actionRejectedModalView}>
+        <View style={{
+            position:'relative',
+            marginTop: deviceHeight > 670 ? 240 : 100,
+            width:'100%',
+          }}>
         <ActionRejectedModal
           localeLeaderInfo={localeLeaderInfo}
           notesForRejection={notesForRejection}
           setActionRejectedModalView={setActionRejectedModalView}
         />
-      </BottomSheet>
+        </View>
+      </Modal>
     </Screen >
   );
 };

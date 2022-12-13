@@ -37,6 +37,7 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const [loading, setLoading] = useState(false);
   const [userName, setUserName] = useState('');
   const loggedInUserId = useRecoilValue(LoggedInUserId);
+  const [totalChar, setTotalChar] = useState(0);
   const [rejectionNotes, setNotes] = useState('');
   const { Segment } = useSegment();
   const { stepData, allStepsData, actionRecord, groupId, trackId, actionData } =
@@ -84,6 +85,7 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
   }, [userData]);
 
   const handleBackNavigation = () => {
+    setTotalChar(0);
     setNotes('')
     navigation.navigate('ProgramLeaderActionScreen', {
       actionRecord,
@@ -187,8 +189,9 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
       };
       setAllStepsData([...dataIs]);
       setLoading(false);
-      setNextItem(stepDataValue, 'next', false)
-      setNotes('')
+      setNextItem(stepDataValue, 'next', false);
+      setTotalChar(0);
+      setNotes('');
     }
   };
 
@@ -295,18 +298,25 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
                     </TouchableOpacity>
                   </View>
                 </ImageBackground>
-                <TextInput
-                  style={styles.leaderRejectInput}
-                  placeholder={LanguageTranslation('LOCAL_LEADER_EXPLAIN', language[0])}
-                  placeholderTextColor={Colors.iconGray}
-                  value={rejectionNotes}
-                  keyboardType={'default'}
-                  returnKeyType={'next'}
-                  onChangeText={(text) => setNotes(text)}
-                  underlineColorAndroid='transparent'
-                  multiline={true}
-                  numberOfLines={3}
-                />
+                <View style={{marginTop:20, marginHorizontal:26, borderRadius:5, borderWidth:1}}>
+                  <TextInput
+                    maxLength={140}
+                    style={styles.leaderRejectInputView}
+                    placeholder={LanguageTranslation('LOCAL_LEADER_EXPLAIN', language[0])}
+                    placeholderTextColor={Colors.iconGray}
+                    value={rejectionNotes}
+                    keyboardType={'default'}
+                    returnKeyType={'next'}
+                    onChangeText={(text) => {
+                      setTotalChar(text?.length)
+                      setNotes(text)
+                    }}
+                    underlineColorAndroid='transparent'
+                    multiline={true}
+                    numberOfLines={3}
+                  />
+                  <Text style={{paddingHorizontal:10, paddingBottom:10, color:Colors.iconGray ,textAlign:'right'}}>{totalChar}/140</Text>
+                </View>
                 {loading ? (
                   <LoadingButton
                     containerStyle={styles.leaderRejectBtn}

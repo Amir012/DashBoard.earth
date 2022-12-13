@@ -5,7 +5,8 @@ import Typography from "constants/Typography";
 export const styles = StyleSheet.create({
     verifiedModalImage: {
         height: 300,
-        width: '100%',
+        position:'absolute',
+        width:'100%',
         backgroundColor: Colors.warmNeutralGround,
         borderTopLeftRadius: 15,
         borderTopRightRadius: 15
@@ -44,6 +45,8 @@ export const styles = StyleSheet.create({
         marginRight: 16
     },
     doItModalView: {
+        position:'absolute',
+        width:'100%',
         borderTopLeftRadius: 15,
         borderTopRightRadius: 15,
         backgroundColor: Colors.warmNeutralGround
@@ -66,7 +69,7 @@ export const styles = StyleSheet.create({
     },
     rejectedLocalLeaderMessage: {
         ...Typography.hyperLinkSmall,
-        marginTop:30,
+        marginTop:25,
         color: Colors.primaryGround900
     }
 })
