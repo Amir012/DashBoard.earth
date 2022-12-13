@@ -393,6 +393,15 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 16,
     ...Typography.Bodyregular
   },
+  leaderRejectInputView: {
+    marginVertical:5,
+    backgroundColor: Colors.warmNeutralGround,
+    borderColor: Colors.black,
+    height: 103,
+    textAlignVertical: 'top',
+    paddingHorizontal: 16,
+    ...Typography.Bodyregular
+  },
   leaderRejectBtn: {
     backgroundColor: Colors.lightGreen,
     marginHorizontal: 60,

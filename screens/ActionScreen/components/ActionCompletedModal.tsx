@@ -28,7 +28,7 @@ const ActionCompletedModal: React.FC<Props> = ({pressDoItWithAnalytics, pressSha
             <View style={styles.verifiedModalRowView}>
                 <VerifiedIcon />
                 <Text style={[styles.verifiedModalText, { textAlign: 'center' }]}>
-                    {`You completed this action on \n${date}`}
+                    {`${LanguageTranslation('ACTION_COMPLETE_DATE', language)} \n${date}`}
                 </Text>
             </View>
             <View style={{ position: 'absolute', marginTop: 110, width: '100%' }}>

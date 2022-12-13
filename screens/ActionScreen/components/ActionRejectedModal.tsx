@@ -22,8 +22,7 @@ const ActionRejectedModal: React.FC<Props> = ({ notesForRejection, setActionReje
             style={styles.rejectedModalImage}
             resizeMode="cover"
             borderTopLeftRadius={15}
-            borderTopRightRadius={15}
-        >
+            borderTopRightRadius={15}>
             <View style={styles.verifiedModalRowView}>
                 <RejectShort />
                 <Text style={[styles.verifiedModalText, { textAlign: 'center', }]}>

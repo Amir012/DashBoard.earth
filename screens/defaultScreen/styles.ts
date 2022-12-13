@@ -119,6 +119,7 @@ export const styles = StyleSheet.create({
   },
   quantitativeMainContainer: {
     flexDirection: 'row',
+    color: Colors.black,
     justifyContent: 'center',
     marginBottom: 10,
   },
