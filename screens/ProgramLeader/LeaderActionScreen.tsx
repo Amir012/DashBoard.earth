@@ -9,11 +9,12 @@ import Reject from 'assets/svg/reject.svg';
 import CrossWhite from 'assets/svg/CrossWhite.svg';
 import RejectShort from 'assets/svg/rejectShort.svg';
 import { LanguageTranslation } from 'utils/LanguageData';
-import { useRecoilState, useRecoilValue } from 'recoil';
-import { LanguageData, LoggedInUserId } from 'services/state';
+import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
+import { LanguageData, localLeaderNotesArray, LoggedInUserId } from 'services/state';
 import { ActivityIndicator } from 'react-native-paper';
 import { styles } from './styles';
 import Colors from 'constants/Colors';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 import Button from 'components/Button';
 import { analytics } from 'services/analytics';
 import { useSegment } from 'hooks/useSegment';
@@ -40,6 +41,8 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const [totalChar, setTotalChar] = useState(0);
   const [rejectionNotes, setNotes] = useState('');
   const { Segment } = useSegment();
+  const setLocalLeaderNotesArray = useSetRecoilState<any>(localLeaderNotesArray);
+  const getLocalLeaderNotesArray = useRecoilValue<any>(localLeaderNotesArray);
   const { stepData, allStepsData, actionRecord, groupId, trackId, actionData } =
     route?.params;
   const [allSteps, setAllStepsData] = useState(allStepsData);
@@ -142,7 +145,7 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const [RejectLocaleAction] = useMutation(
     REJECT_LOCALE_LEADER_ACTION
   )
-
+  
   const handleNavigation = async (status: string) => {
     setLoading(true);
     if (status === 'Success') {
@@ -177,6 +180,10 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
         },
         refetchQueries: [GET_NEED_TO_VERIFY_ACTIONS],
       });
+      let emptyArray: any = [];
+      getLocalLeaderNotesArray?.map((item: any)=> emptyArray.push(item))
+      emptyArray.push(rejectionNotes);
+      setLocalLeaderNotesArray(emptyArray);
       analyticsCall('action item verification rejected', stepDataValue);
       let dataIs = allSteps;
       let updateAllsteps = allSteps?.findIndex(
@@ -271,9 +278,15 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
                 style={styles.leaderApproveBtn}
               />
               <TouchableOpacity
-                style={{ alignSelf: 'center' }}
+                style={{ alignSelf: 'center', flexDirection:'row' }}
                 onPress={() => handleBackNavigation()}
               >
+                <MaterialCommunityIcons
+                  style={{ marginTop: 15 }}
+                  name='chevron-left'
+                  size={24}
+                  color={Colors.black}
+                />
                 <Text style={styles.leaderApproveReturnBtn}>
                   {LanguageTranslation('LOCAL_LEADER_RETURN', language[0])}
                 </Text>
@@ -330,9 +343,15 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
                   />
                 )}
                 <TouchableOpacity
-                  style={{ alignSelf: 'center', marginBottom: 24, marginTop: 20 }}
+                  style={{ alignSelf: 'center', flexDirection:'row', marginBottom: 24, marginTop: 20 }}
                   onPress={() => handleBackNavigation()}
                 >
+                  <MaterialCommunityIcons
+                    style={{ marginTop: -2 }}
+                    name='chevron-left'
+                    size={24}
+                    color={Colors.black}
+                  />
                   <Text style={styles.leaderRejectReturnBtn}>
                     {LanguageTranslation('LOCAL_LEADER_RETURN', language[0])}
                   </Text>
