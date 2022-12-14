@@ -21,8 +21,8 @@ import {
   GET_NEED_TO_VERIFY_ACTIONS,
   GET_PROGRAM_TRACKS,
 } from 'modules/Program';
-import { useRecoilValue } from 'recoil';
-import { LoggedInUserId } from 'services/state';
+import { useRecoilValue, useSetRecoilState } from 'recoil';
+import { localLeaderNotesArray, LoggedInUserId } from 'services/state';
 import { GET_USER_NAME } from 'modules/Actions';
 import Markdown from "react-native-markdown-display";
 interface Props {
@@ -38,6 +38,8 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const { Segment } = useSegment();
   const [approveUserAction] = useMutation(CREATE_USER_ACTION_VERIFICATION);
   const getUserID = useRecoilValue(LoggedInUserId);
+  const getLocalLeaderNotesArray = useRecoilValue<any>(localLeaderNotesArray);
+  const setLocalLeaderNotesArray = useSetRecoilState<any>(localLeaderNotesArray);
 
   const { data: verifyData, loading: verifyLoading } = useQuery(
     GET_NEED_TO_VERIFY_ACTIONS,
@@ -116,7 +118,7 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
       $submitting_residentId: actionData?.user?.id || '',
       $userName: actionData?.user?.displayName,
       $LocalleaderContactInformation: UserInfo?.user?.userProfile?.localLeaderInfo || '',
-      // $RejectionReasons: ''
+      $RejectionReasons: getLocalLeaderNotesArray || []
     });
     Segment?.cio?.track(getUserID, {
       name: 'action verification', data: {
@@ -130,9 +132,10 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
         submitting_residentId: actionData?.user?.id || '',
         userName: actionData?.user?.displayName,
         LocalleaderContactInformation: UserInfo?.user?.userProfile?.localLeaderInfo || '',
-        // RejectionReasons: ''
+        RejectionReasons: getLocalLeaderNotesArray || []
       }
     });
+    setLocalLeaderNotesArray([]);
   }
 
   const handlePressComplete = async () => {
@@ -281,7 +284,7 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
                     styles.button,
                     {
                       backgroundColor: rejectedKey
-                        ? Colors.milanoRed
+                        ? Colors.lightGreen
                         : Colors.lightGreen,
                     },
                   ]}
@@ -292,14 +295,14 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
                     styles.button,
                     {
                       backgroundColor: rejectedKey
-                        ? Colors.milanoRed
+                        ? Colors.lightGreen
                         : Colors.lightGreen,
                     },
                   ]}
                   labelStyle={[
                     styles.buttonLabel,
                     {
-                      color: rejectedKey ? Colors.white : Colors.black,
+                      color: rejectedKey ? Colors.black : Colors.black,
                     },
                   ]}
                   type='primary'

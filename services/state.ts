@@ -71,6 +71,11 @@ export const UserSavedLocationWithBound = atom({
   default: {},
 });
 
+export const localLeaderNotesArray = atom({
+  key: 'localLeaderNotesArray',
+  default: [],
+});
+
 export const UserSavedBounds = atom({
   key: 'boundsLocation',
   default: null,
