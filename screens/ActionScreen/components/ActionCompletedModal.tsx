@@ -31,7 +31,7 @@ const ActionCompletedModal: React.FC<Props> = ({pressDoItWithAnalytics, pressSha
                     {`${LanguageTranslation('ACTION_COMPLETE_DATE', language)} \n${date}`}
                 </Text>
             </View>
-            <View style={{ position: 'absolute', marginTop: 110, width: '100%' }}>
+            <View style={{ position: 'absolute', marginTop: 80, width: '100%' }}>
                 <Button
                     label={LanguageTranslation('ACTION_COMPLETE_SHARE', language)}
                     style={styles.verifiedModalBtn}

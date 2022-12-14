@@ -86,6 +86,7 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
     item?.groupsByTrackGroupTrackIdAndGroupId?.nodes?.map((value: any) => {
       leaderData = value?.groupMembershipsByEntityId?.nodes[0];
     });
+    console.log(leaderData);
     let trackName = item?.localeStrings?.name;
     let groupName = item?.groupsByTrackGroupTrackIdAndGroupId?.nodes[0]?.name;
     let params = item;

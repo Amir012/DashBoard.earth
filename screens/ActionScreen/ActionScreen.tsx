@@ -675,8 +675,13 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const nl2br = (str: any, is_xhtml: any) => {
     if(str){
-      var breakTag = (is_xhtml || typeof is_xhtml === 'undefined') ? '\n' : '<br>';
-      return ('•  ' + str)?.replace(/([^>\r\n]?)(\r\n|\n\r|\r|\n)/g, '$1' + breakTag + '$2•  ');
+      var breakTag = '\n';
+      let dataIs = ('•  ' + str)?.replace(/([^>\r\n]?)(\r\n|\n\r|\r|\n)/g, '$1' + breakTag + '$2•  ');
+      if(dataIs.lastIndexOf("\n")>0) {
+        return dataIs.substring(0, dataIs.lastIndexOf("\n"));
+      } else {
+        return dataIs
+      }
     }
     return '';
  } 
@@ -700,7 +705,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
                 setActionPendingModalView(true);
                 setStatrtingActionDate(actionData?.updatedAt)
                 Animated.timing(smallheightValue, {
-                  toValue: 300,
+                  toValue: 220,
                   duration: 500,
                   useNativeDriver: false,
                 }).start();
@@ -722,7 +727,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
               setUpdatingActionDate(moment(actionData?.verifiedDate)?.format('DD-MM-YYYY'));
               setActionVerifiedModalView(true);
               Animated.timing(smallheightValue, {
-                toValue: 300,
+                toValue: 220,
                 duration: 500,
                 useNativeDriver: false,
               }).start();
@@ -738,7 +743,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
             setStatrtingActionDate(moment(actionData?.updatedAt)?.format('DD-MM-YYYY'));
             setActionCompletedModalView(true);
             Animated.timing(smallheightValue, {
-              toValue: 300,
+              toValue: 220,
               duration: 500,
               useNativeDriver: false,
             }).start();
@@ -763,12 +768,10 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     setActionVerifiedModalView(false);
     setActionCompletedModalView(false);
     setModalClicked(modalName);
-    setTimeout(() => {
-      setDoItModalView(true)
-    }, 400)
+    setDoItModalView(true)
     Animated.timing(doItAgianModal, {
-      toValue: 270,
-      duration: 800,
+      toValue: 220,
+      duration: 400,
       useNativeDriver: false,
     }).start();
   };
@@ -854,6 +857,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
           }}>
         <DoItModal
           setParentModalBack={setParentModalBack}
+          modalClicked={modalClicked}
           setDoItModalView={setDoItModalView}
         />
         </Animated.View>}
@@ -877,7 +881,6 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         <Animated.View style={{
             height: smallheightValue,
             bottom:0,
-            marginBottom: -5,
             position:'absolute',
             width:'100%',
           }}>

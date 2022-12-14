@@ -208,7 +208,7 @@ export const USER_INPUT_OBJECT_IMPACTS = gql`
       nodes {
         name
         id
-        userActions {
+        userActions(condition: {verified: true}) {
           totalCount
           nodes {
             userActionItems {
@@ -265,7 +265,7 @@ export const GET_ALL_USER_IMPACTS = gql`
                 localeStrings {
                   title
                 }
-                userActions(condition: {complete: true, userId: $userId }) {
+                userActions(condition: {verified: true, complete: true, userId: $userId }) {
                   totalCount
                 }
                 actionImpacts {

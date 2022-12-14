@@ -53,6 +53,7 @@ import {
   CallDeepLinkAnalytic,
   getIsLeader,
   getLocaleLeaderData,
+  getResidentLocaleLeaderData,
   getTrackList,
 } from "./components/subComponents/DetailRefactoring";
 import LocaleLeaderCard from "./components/LocaleLeaderCard";
@@ -301,7 +302,10 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
 
   React.useEffect(() => {
     if (!localeLeaderLoading && localeLeaderData) {
-      let data: any = getLocaleLeaderData(localeLeaderData, 'data');
+      let data: any = getLocaleLeaderData(localeLeaderData, 'data', loggedInUserId);
+      if(data?.localeLeaderArray?.length <= 0){
+        data = getResidentLocaleLeaderData(localeLeaderData, 'data', loggedInUserId);
+      }
       setLocaleLeaderArray(data?.localeLeaderArray);
     }
   }, [localeLeaderData, localeLeaderLoading, data]);
