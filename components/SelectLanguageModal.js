@@ -95,7 +95,7 @@ export default function SelectLanguageModal({ Navigation, Visibility, onPressBac
     <Modal visible={Visibility}>
       <View style={styles.mainContainer}>
         <View style={styles.flexDirection}>
-          <Text style={[styles.selectLanguage, Typography.Bodybold]}>Select lanaguage</Text>
+          <Text style={[styles.selectLanguage, Typography.Bodybold]}>Select language</Text>
           <TouchableOpacity
             style={{ justifyContent: 'center', alignSelf: 'center' }}
             onPress={onPressBack}

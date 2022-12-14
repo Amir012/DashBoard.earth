@@ -66,6 +66,11 @@ export const UserSavedLocation = atom({
   default: {},
 });
 
+export const LocaleLeaderGroupName = atom({
+  key: 'localeLeaderGroupName',
+  default: null,
+});
+
 export const UserSavedLocationWithBound = atom({
   key: 'locationWithBound',
   default: {},

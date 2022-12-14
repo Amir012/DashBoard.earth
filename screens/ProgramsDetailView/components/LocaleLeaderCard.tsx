@@ -5,8 +5,8 @@ import Typography from 'constants/Typography';
 import ProgramLeader from './ProgramLeader';
 import { analytics } from 'services/analytics';
 import { useSegment } from '../../../hooks/useSegment';
-import { LoggedInUserId } from '../../../services/state';
-import { useRecoilValue } from 'recoil';
+import { LocaleLeaderGroupName, LoggedInUserId } from '../../../services/state';
+import { useRecoilValue, useSetRecoilState } from 'recoil';
 
 interface Props {
   navigation: any;
@@ -31,15 +31,17 @@ const LocaleLeaderCard: React.FC<Props> = ({
   const { Segment } = useSegment();
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const [leaderData, setLeaderData] = React.useState(null);
+  const setLocaleLeaderGroupName = useSetRecoilState(LocaleLeaderGroupName);
 
   const navigateToProgramLeader = (item: any) => {
     analytics.track('local leader dashboard opened', { trackName, groupName });
     Segment?.cio?.track(loggedInUserId, { name: 'local leader dashboard opened', data: { trackName, groupName } });
+    setLocaleLeaderGroupName(item?.groupName);
     navigation.navigate('ProgramsLeaderDashBoard', {
       params: trackDetail,
       item,
       trackName,
-      groupName,
+      groupName: item?.groupName,
     });
   };
   React.useEffect(() => {

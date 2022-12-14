@@ -104,7 +104,7 @@ export const getLocaleLeaderData = (localeLeaderData, data, loggedInUserId) => {
         (item) => item?.groupMembershipsByEntityId?.nodes?.find((value)=> 
         {
           if(value?.actor?.id === loggedInUserId){
-            array.push(value);
+            array.push({...value,groupName: item?.name});
           }
         })
       );

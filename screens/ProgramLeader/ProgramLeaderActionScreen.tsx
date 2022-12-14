@@ -22,7 +22,7 @@ import {
   GET_PROGRAM_TRACKS,
 } from 'modules/Program';
 import { useRecoilValue, useSetRecoilState } from 'recoil';
-import { localLeaderNotesArray, LoggedInUserId } from 'services/state';
+import { LocaleLeaderGroupName, localLeaderNotesArray, LoggedInUserId } from 'services/state';
 import { GET_USER_NAME } from 'modules/Actions';
 import Markdown from "react-native-markdown-display";
 interface Props {
@@ -36,6 +36,7 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const { actionRecord, groupId, trackId, groupName } = route?.params;
   const [actionData, setActionData] = useState<any>();
   const { Segment } = useSegment();
+  const getLocaleLeaderGroupName = useRecoilValue(LocaleLeaderGroupName);
   const [approveUserAction] = useMutation(CREATE_USER_ACTION_VERIFICATION);
   const getUserID = useRecoilValue(LoggedInUserId);
   const getLocalLeaderNotesArray = useRecoilValue<any>(localLeaderNotesArray);
@@ -109,7 +110,7 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const handleActionVerificationAnalytics = (response: any) => {
     analytics.track('action verification', {
       $track_name: actionData?.track?.localeStrings?.name || '',
-      $group_Name: groupName,
+      $group_Name: getLocaleLeaderGroupName || '',
       $action_Title: actionData?.action?.localeStrings?.title,
       $user_actionId: actionData?.id,
       $user_action_verificationId: response?.data?.createUserActionVerification?.userActionVerification?.id,
@@ -123,7 +124,7 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
     Segment?.cio?.track(getUserID, {
       name: 'action verification', data: {
         track_name: actionData?.track?.localeStrings?.name || '',
-        group_name: groupName,
+        group_name: getLocaleLeaderGroupName || '',
         action_Title: actionData?.action?.localeStrings?.title,
         user_actionId: actionData?.id,
         user_action_verificationId: response?.data?.createUserActionVerification?.userActionVerification?.id,
