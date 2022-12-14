@@ -14,7 +14,7 @@ import Button from 'components/Button';
 import { analytics } from 'services/analytics';
 import { useSegment } from 'hooks/useSegment';
 import { default as ProgressImage } from 'react-native-image-progress';
-import { LanguageData, LoggedInUserId, ObjectArrayList, ObjectTypeData, OwnerID, TrackId } from 'services/state';
+import { LanguageData, LocaleLeaderGroupName, LoggedInUserId, ObjectArrayList, ObjectTypeData, OwnerID, TrackId } from 'services/state';
 import { useRecoilValue, useSetRecoilState } from 'recoil';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { myPathRecurringDay } from 'screens/ProgramsDetailView/components/subComponents/DateDisplay';
@@ -35,6 +35,7 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
   const setOwnerId = useSetRecoilState(OwnerID);
   const getObjectTypeData = useRecoilValue(ObjectTypeData);
   const setTrackId = useSetRecoilState(TrackId);
+  const setLocaleLeaderGroupName = useSetRecoilState(LocaleLeaderGroupName);
   const noActionTitle = LanguageTranslation(
     'PATH_CARD_LOCAL_LEADER_HELP_RESIDENTS',
     language
@@ -84,9 +85,9 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
   const handleLeaderNavigation = (item: any) => {
     let leaderData;
     item?.groupsByTrackGroupTrackIdAndGroupId?.nodes?.map((value: any) => {
-      leaderData = value?.groupMembershipsByEntityId?.nodes[0];
+      leaderData = {...value?.groupMembershipsByEntityId?.nodes[0],groupName: value?.name};
+      setLocaleLeaderGroupName(value?.name);
     });
-    console.log(leaderData);
     let trackName = item?.localeStrings?.name;
     let groupName = item?.groupsByTrackGroupTrackIdAndGroupId?.nodes[0]?.name;
     let params = item;
