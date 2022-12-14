@@ -71,24 +71,43 @@ export const CallDeepLinkAnalytic = (memberData, loggedInUserId) => {
   }
 };
 
-export const getLocaleLeaderData = (localeLeaderData, data) => {
+export const getResidentLocaleLeaderData = (localeLeaderData, data, loggedInUserId) => {
+    let array = [];
+    if (localeLeaderData) {
+      const isLeaderData =
+        localeLeaderData?.tracks?.nodes[0]?.groupsByTrackGroupTrackIdAndGroupId?.nodes?.find(
+          (item) => item?.groupMembershipsByEntityId?.nodes?.length > 0
+        );
+      if (isLeaderData) {
+        array.push(isLeaderData?.groupMembershipsByEntityId);
+      } else if (
+        data?.track?.groupsByTrackGroupTrackIdAndGroupId?.nodes?.length > 0 &&
+        data?.track?.groupsByTrackGroupTrackIdAndGroupId?.nodes[0]?.groupMembershipsByEntityId?.nodes
+          ?.length > 0
+      ) {
+        array.push(
+          data?.track?.groupsByTrackGroupTrackIdAndGroupId?.nodes[0]?.groupMembershipsByEntityId
+        );
+      }
+    }
+    let localeData = {
+      localeLeaderArray: array,
+    };
+    return localeData;
+  };
+  
+
+export const getLocaleLeaderData = (localeLeaderData, data, loggedInUserId) => {
   let array = [];
   if (localeLeaderData) {
-    const isLeaderData =
       localeLeaderData?.tracks?.nodes[0]?.groupsByTrackGroupTrackIdAndGroupId?.nodes?.find(
-        (item) => item?.groupMembershipsByEntityId?.nodes?.length > 0
+        (item) => item?.groupMembershipsByEntityId?.nodes?.find((value)=> 
+        {
+          if(value?.actor?.id === loggedInUserId){
+            array.push(value);
+          }
+        })
       );
-    if (isLeaderData) {
-      array.push(isLeaderData?.groupMembershipsByEntityId);
-    } else if (
-      data?.track?.groupsByTrackGroupTrackIdAndGroupId?.nodes?.length > 0 &&
-      data?.track?.groupsByTrackGroupTrackIdAndGroupId?.nodes[0]?.groupMembershipsByEntityId?.nodes
-        ?.length > 0
-    ) {
-      array.push(
-        data?.track?.groupsByTrackGroupTrackIdAndGroupId?.nodes[0]?.groupMembershipsByEntityId
-      );
-    }
   }
   let localeData = {
     localeLeaderArray: array,

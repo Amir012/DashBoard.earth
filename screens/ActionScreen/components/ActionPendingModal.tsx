@@ -34,7 +34,7 @@ const ActionPendingModal: React.FC<Props> = ({ setActionPendingModalView, pressS
                     {`${LanguageTranslation('ACTION_COMPLETE_DATE', language)} ${date} ${LanguageTranslation('ACTION_COMPLETE_NOT_VERIFIED', language)}`}
                 </Text>
             </View>
-            <View style={{ position: 'absolute', marginTop: 110, width: '100%' }}>
+            <View style={{ position: 'absolute', marginTop: 85, width: '100%' }}>
                 <Button
                     label={LanguageTranslation('ACTION_COMPLETE_SHARE', language)}
                     style={styles.verifiedModalBtn}

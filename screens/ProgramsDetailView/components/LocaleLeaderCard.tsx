@@ -44,7 +44,7 @@ const LocaleLeaderCard: React.FC<Props> = ({
   };
   React.useEffect(() => {
     if (localeLeaderArray) {
-      localeLeaderArray[0]?.nodes?.filter((item: any) => {
+      localeLeaderArray?.filter((item: any) => {
         if (item?.actor?.id === loggedInUserId) {
           setLeaderData(item);
         }

@@ -4,7 +4,7 @@ import Typography from "constants/Typography";
 
 export const styles = StyleSheet.create({
     verifiedModalImage: {
-        height: 300,
+        height: 240,
         position:'absolute',
         width:'100%',
         backgroundColor: Colors.warmNeutralGround,
@@ -34,7 +34,7 @@ export const styles = StyleSheet.create({
     },
     verifiedModalRowSubView: {
         flexDirection: 'row',
-        marginTop: 40,
+        marginTop: 20,
         alignSelf: 'center',
     },
     underLineStyle: {

@@ -32,7 +32,7 @@ const ActionVerifiedModal: React.FC<Props> = ({ setActionVerifiedModalView, veri
                     {`${LanguageTranslation('ACTION_TOOK_THIS_ACTION', language)} ${date} ${LanguageTranslation('ACTION_VERIFIED_ON', language)} ${verified}.`}
                 </Text>
             </View>
-            <View style={{ position: 'absolute', marginTop: 110, width: '100%' }}>
+            <View style={{ position: 'absolute', marginTop: 85, width: '100%' }}>
                 <Button
                     label={LanguageTranslation('ACTION_COMPLETE_SHARE', language)}
                     style={styles.verifiedModalBtn}
