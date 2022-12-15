@@ -31,6 +31,7 @@ import {
   DELETE_SAVE_ACTION,
   GET_COMPLETED_ACTION_TOTAL,
   ALL_TRACKS_BY_ACTION,
+  GET_LOCAL_LEADER_INFO,
 } from 'modules/Actions';
 import Colors from 'constants/Colors';
 import Screen from 'components/Screen';
@@ -191,6 +192,13 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   );
 
+  const [localLeaderInfo, { data:LeaderInfo, loading:LeaderLoading }] = useLazyQuery(
+    GET_LOCAL_LEADER_INFO,
+    {
+      fetchPolicy: 'network-only',
+    }
+  );
+  
   const { data: calendarData } = useQuery(CALENDAR_TASK, {
     variables: { actionId: id },
     fetchPolicy: 'network-only',
@@ -687,6 +695,18 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     return '';
  } 
 
+ useEffect(()=>{
+  if(!LeaderLoading && LeaderInfo){
+    setLocaleLeaderInfo(LeaderInfo?.user?.userProfile?.localLeaderInfo);
+    setActionRejectedModalView(true);
+    Animated.timing(heightValue, {
+      toValue: 500,
+      duration: 500,
+      useNativeDriver: false,
+    }).start();
+  }
+},[LeaderInfo, LeaderLoading])
+
   useEffect(() => {
     if (data) {
       let index = 0;
@@ -713,14 +733,12 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
                 // Pending Verification
               } else {
                 let notesAre = actionData?.userActionVerifications?.nodes?.find((item:any)=> item?.notes !== null);
-                setLocaleLeaderInfo(notesAre?.user?.userProfile?.localLeaderInfo);
                 setNotesForRejection(nl2br(notesAre?.notes,undefined));
-                setActionRejectedModalView(true);
-                Animated.timing(heightValue, {
-                  toValue: 500,
-                  duration: 500,
-                  useNativeDriver: false,
-                }).start();
+                localLeaderInfo({
+                  variables: {
+                    userId: notesAre?.verifierId,
+                  },
+                });
                 // Needs Follow up
               }
             } else {
