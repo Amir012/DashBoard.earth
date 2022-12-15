@@ -48,6 +48,7 @@ import {
   getMultiStepAction,
   HandlePressSave,
   HandlePressShare,
+  HandlePressShareStatusesModal,
   HandlePressStep,
   IsCompletedAllRequiredSteps,
   NavigationHandler,
@@ -754,13 +755,9 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   }, [data])
 
-  const HandleShare = () => {
-    handlePressShare();
-  }
-
   const HandleShareCompletedModal = () => {
     AnalyticsForPopUpModal(trackName,actionTitle,'action share started completed modal',loggedInUserId);
-    handlePressShare();
+    HandlePressShareStatusesModal(data, id, trackId);
   }
 
   const handlePressDoIt = (modalName: string) => {
@@ -873,7 +870,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
             setActionVerifiedModalView={setActionVerifiedModalView}
             date={statrtingActionDate}
             verified={updatingActionDate}
-            pressShare={HandleShare}
+            pressShare={HandleShareCompletedModal}
             pressDoIt={()=>handlePressDoIt('ActionVerifiedModal')}
           />
         </Animated.View>}
@@ -901,7 +898,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
           }}>
           <ActionPendingModal
             setActionPendingModalView={setActionPendingModalView}
-            pressShare={HandleShare}
+            pressShare={HandleShareCompletedModal}
             pressDoIt={()=>handlePressDoIt('ActionPendingModal')}
             updateAt={statrtingActionDate}
           />
