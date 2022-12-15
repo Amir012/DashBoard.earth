@@ -40,8 +40,7 @@ export const styles = StyleSheet.create({
     underLineStyle: {
         backgroundColor:Colors.black, 
         height:1, 
-        width: 120, 
-        alignSelf:'center'
+        width: 88, 
     },
     verifiedDoitBtn: {
         color: Colors.primaryGround900,

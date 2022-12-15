@@ -31,13 +31,15 @@ const DoItModal: React.FC<Props> = ({ setDoItModalView, setParentModalBack, moda
             </View>
             <View>
                 <TouchableOpacity disabled={modalClicked === 'ActionPendingModal' ? true : false} onPress={() => setDoItModalView(false)} style={[styles.verifiedModalRowSubView]}>
-                    <Text style={[styles.verifiedDoitBtn,{color: modalClicked === 'ActionPendingModal'? Colors.iconGray : Colors.primaryGround900}]}>
-                        {LanguageTranslation('ACTION_COMPLETE_AGAIN', language)}
-                    </Text>
+                    <View>
+                        <Text style={[styles.verifiedDoitBtn,{color: modalClicked === 'ActionPendingModal'? Colors.iconGray : Colors.primaryGround900}]}>
+                            {LanguageTranslation('ACTION_COMPLETE_AGAIN', language)}
+                        </Text>
+                        <View style={[styles.underLineStyle,{backgroundColor: modalClicked === 'ActionPendingModal'? Colors.iconGray : Colors.primaryGround900}]}/>
+                    </View>
                     {modalClicked !== 'ActionPendingModal'?
                     <DoItIcon />:<DoItGreyIcon />}
                 </TouchableOpacity>
-                <View style={[styles.underLineStyle,{backgroundColor: modalClicked === 'ActionPendingModal'? Colors.iconGray : Colors.primaryGround900}]}/>
             </View>
         </View>
     )

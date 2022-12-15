@@ -42,16 +42,18 @@ const ActionPendingModal: React.FC<Props> = ({ setActionPendingModalView, pressS
                 />
                 <View>
                     <View style={styles.verifiedModalRowSubView}>
-                        <TouchableOpacity disabled={true} onPress={()=>setActionPendingModalView(false)}>
-                            <Text style={[styles.verifiedDoitBtn,{color:Colors.iconGray}]}>
-                                {LanguageTranslation('ACTION_COMPLETE_AGAIN', language)}
-                            </Text>
-                        </TouchableOpacity>
+                        <View>
+                            <TouchableOpacity disabled={true} onPress={()=>setActionPendingModalView(false)}>
+                                <Text style={[styles.verifiedDoitBtn,{color:Colors.iconGray}]}>
+                                    {LanguageTranslation('ACTION_COMPLETE_AGAIN', language)}
+                                </Text>
+                            </TouchableOpacity>
+                            <View style={[styles.underLineStyle,{backgroundColor:Colors.iconGray}]}/>
+                        </View>
                         <TouchableOpacity onPress={()=>pressDoIt()}>
                             <DoItIcon />
                         </TouchableOpacity>
                     </View>
-                    <View style={[styles.underLineStyle,{backgroundColor:Colors.iconGray}]}/>
                 </View>
             </View>
         </ImageBackground>
