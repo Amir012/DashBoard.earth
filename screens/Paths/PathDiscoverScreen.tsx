@@ -543,7 +543,7 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
   }, [userTracksData, trackNameData, programTrackEntered]);
 
   useEffect(() => {
-    if (languageData && !languageLoading) {
+    if (languageData?.languageDictionaries?.nodes?.length > 0 && !languageLoading) {
       setLanguageData(languageData);
     }
   }, [languageData, languageLoading]);

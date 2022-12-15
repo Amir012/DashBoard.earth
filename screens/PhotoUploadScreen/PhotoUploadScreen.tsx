@@ -215,6 +215,9 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
             } else if (result?.cancelled) {
               navigationGoBack();
             }
+          }else{
+            alert("Permission denied for library");
+            navigation.pop();
           }
         } else if (buttonIndex === 1 && !__DEV__) {
           const { status } = await Camera.requestCameraPermissionsAsync();

@@ -145,6 +145,35 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
       })
       .then((response: any) => {
         (async () => {
+          if (response) {
+            analytics.track("create alias", {
+              "Distinct ID": response?.data?.register?.apiToken?.userId,
+            });
+            Segment?.cio?.track(response?.data?.register?.apiToken?.userId, {
+              name: "create alias",
+              data: {
+                "Distinct ID": response?.data?.register?.apiToken?.userId,
+              },
+            });
+            analytics.track("onboarding - account creation");
+            Segment?.cio?.track(response?.data?.register?.apiToken?.userId, {
+              name: "onboarding - account creation",
+            });
+            Segment?.cio?.track(response?.data?.register?.apiToken?.userId, {
+              name: "onboarding - create account",
+              data: {
+                email,
+                "first name": firstName,
+                "last name": lastName,
+                "user Id": response?.data?.register?.apiToken?.userId,
+                date: new Date().toDateString(),
+              },
+            });
+            (async () => {
+              await AsyncStorage.setItem("SignUp", "false");
+            })();
+            sendEmail({ variables: { email } });
+          }
           if (ParamsList?.orgId) {
             createMembership({
               variables: {
@@ -165,39 +194,6 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             });
           }
         })();
-
-        if (response) {
-          (async () => {
-            await AsyncStorage.setItem("SignUp", "false");
-          })();
-          sendEmail({ variables: { email } }).then((res) => {
-            if (res) {
-              analytics.track("create alias", {
-                "Distinct ID": response?.data?.register?.apiToken?.userId,
-              });
-              Segment?.cio?.track(response?.data?.register?.apiToken?.userId, {
-                name: "create alias",
-                data: {
-                  "Distinct ID": response?.data?.register?.apiToken?.userId,
-                },
-              });
-              analytics.track("onboarding - account creation");
-              Segment?.cio?.track(response?.data?.register?.apiToken?.userId, {
-                name: "onboarding - account creation",
-              });
-              Segment?.cio?.track(response?.data?.register?.apiToken?.userId, {
-                name: "onboarding - create account",
-                data: {
-                  email,
-                  "first name": firstName,
-                  "last name": lastName,
-                  "user Id": response?.data?.register?.apiToken?.userId,
-                  date: new Date().toDateString(),
-                },
-              });
-            }
-          });
-        }
       });
   }, [email, password, passwordConfirm]);
 
@@ -269,6 +265,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
   useEffect(() => {
     if (registerError?.message === "ACCOUNT_EXISTS") {
       Alert.alert("Account with given email already exists");
+      setLoading(false);
     }
   }, [registerError]);
 

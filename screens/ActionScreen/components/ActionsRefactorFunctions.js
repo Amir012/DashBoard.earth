@@ -154,6 +154,36 @@ export const HandlePressShare = async (data, id, trackId, loggedInUserId) => {
   });
 };
 
+export const HandlePressShareStatusesModal = async (data, id, trackId) => {
+  const Response = await fetch(`https://api2.branch.io/v1/url`, {
+    headers: {
+      Accept: 'application/json',
+      'Content-Type': 'application/json',
+    },
+    method: 'POST',
+    body: JSON.stringify({
+      branch_key: Constants?.manifest2?.extra?.expoClient?.extra?.branchApiKey ?? Constants?.manifest?.extra?.branchApiKey,
+      data: {
+        $og_title: data?.action?.localeStrings?.title,
+        $og_description: data?.action?.localeStrings?.description,
+        $og_image_url: data?.action?.imageUrl,
+        $og_actionId: data?.action?.id,
+        actionId: id,
+        custom_integer: id,
+        random: id,
+        trackId: trackId,
+        custom_object: { random: id, actionId: id },
+      },
+    }),
+  });
+  const { url } = await Response.json();
+  return Share.share({
+    subject: data?.action?.localeStrings?.title,
+    message: url,
+    url,
+  });
+};
+
 export const UserActionItemId = (data) => {
   let result;
   data?.action?.actionItems?.nodes.map((notification) => {
