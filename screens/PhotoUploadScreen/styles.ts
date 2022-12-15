@@ -9,7 +9,7 @@ export const styles = StyleSheet.create({
   },
   resubmitScroll: {
     flexGrow: 1,
-    marginTop:35,
+    marginTop: 35,
     backgroundColor: Colors.secondrySkyGround,
     paddingHorizontal: 26,
   },
@@ -221,7 +221,7 @@ export const styles = StyleSheet.create({
   photoLocationImageForLoading: {
     width: '100%',
     height: '100%',
-    position:'absolute',
+    position: 'absolute',
     resizeMode: 'cover',
   },
   photoLocationButton: {
