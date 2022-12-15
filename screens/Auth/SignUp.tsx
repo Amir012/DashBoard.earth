@@ -147,7 +147,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
         (async () => {
           if (response) {
             analytics.track("create alias", {
-              "Distinct ID": response?.data?.register?.apiToken?.userId,
+              "distinct_id": response?.data?.register?.apiToken?.userId,
             });
             Segment?.cio?.track(response?.data?.register?.apiToken?.userId, {
               name: "create alias",
@@ -155,7 +155,9 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
                 "Distinct ID": response?.data?.register?.apiToken?.userId,
               },
             });
-            analytics.track("onboarding - account creation");
+            analytics.track("onboarding - account creation",{
+              "distinct_id": response?.data?.register?.apiToken?.userId,
+            });
             Segment?.cio?.track(response?.data?.register?.apiToken?.userId, {
               name: "onboarding - account creation",
             });
