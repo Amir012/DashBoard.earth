@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { View, Image, TouchableOpacity, Text } from 'react-native';
+import { View, Image, TouchableOpacity, Text, ScrollView } from 'react-native';
 import {
   ACTION_DETAILS,
   INCOMPLETE_USER_ACTIONS,
@@ -92,12 +92,12 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
   useEffect(() => {
     (async () => {
       let { status } = await Location.requestForegroundPermissionsAsync();
-      if(status === 'granted'){
+      OpenActionSheet();
+      if (status === 'granted') {
         let location: any = await Location.getCurrentPositionAsync({});
         setLatitude(location?.coords?.latitude);
         setLongitude(location?.coords?.longitude);
       }
-      OpenActionSheet();
     })();
   }, []);
 
@@ -255,11 +255,11 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
               navigationGoBack();
             }
           }
-        }else if (buttonIndex === 1 && __DEV__) {
+        } else if (buttonIndex === 1 && __DEV__) {
           alert("Not Allowed on simulator")
           OpenActionSheet();
         }
-         else if (buttonIndex === 2) {
+        else if (buttonIndex === 2) {
           navigationGoBack();
         }
       }
@@ -398,62 +398,64 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
     <View
       style={styles.photoLocationContainer}
     >
-      <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
-        <BackBold width={18} color={Colors.touchResponsiveItems} />
-      </TouchableOpacity>
-      {!imageLoading ? (
-        <>
-          {image ? (
-            <>
-              <View style={styles.photoUploadImageView}>
-                <View style={styles.photoUploadStayTune} opacity={0.8}>
-                  <TitleText style={styles.photoUploadTitle}>
-                    {route?.params?.paramValues?.stepData?.localeStrings
-                      ?.richCompletionConfirmation ||
-                      'Stay tuned, we will notify you as soon as the image is verified.'}
-                  </TitleText>
+      <ScrollView style={{ flexGrow: 1, backgroundColor: Colors.warmNeutralGround }} bounces={false} showsVerticalScrollIndicator={false}>
+        <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
+          <BackBold width={18} color={Colors.touchResponsiveItems} />
+        </TouchableOpacity>
+        {!imageLoading ? (
+          <>
+            {image ? (
+              <>
+                <View style={styles.photoUploadImageView}>
+                  <View style={styles.photoUploadStayTune} opacity={0.8}>
+                    <TitleText style={styles.photoUploadTitle}>
+                      {route?.params?.paramValues?.stepData?.localeStrings
+                        ?.richCompletionConfirmation ||
+                        'Stay tuned, we will notify you as soon as the image is verified.'}
+                    </TitleText>
+                  </View>
+                  <Image
+                    style={styles.photoUploadImage}
+                    source={{ uri: image }}
+                  />
                 </View>
-                <Image
-                  style={styles.photoUploadImage}
-                  source={{ uri: image }}
-                />
-              </View>
-              {loading ? (
-                <LoadingButton containerStyle={styles.photoUploadLoadingBtn} />
-              ) : (
-                <Button
-                  style={styles.photoUploadButton}
-                  label={
-                    route?.params?.paramValues?.stepData?.localeStrings
-                      ?.completedButtonText || 'Got it'
-                  }
-                  onPress={handleGetStarted}
-                />
-              )}
-            </>
-          ) : null}
-        </>
-      ) : (
-        <View style={styles.photoLocationImageViewForLoading}>
-          <Image resizeMode='contain' style={styles.photoLocationImageForLoading} source={{ uri: imageForLoading }} />
-          <View
-            style={{
-              width: '100%',
-              height: 151,
-              backgroundColor: Colors.warmNeutralGround,
-              position: 'absolute'
-            }}>{imageForLoading &&
-              <Text style={styles.photoLocationTitle}>
-                {LanguageTranslation('PHOTO_WAIT_PROCESSING', language[0])}
-              </Text>}
-            <ActivityIndicator
-              style={[{ width: '100%', marginTop: 100, position: 'absolute' }]}
-              color={Colors.black}
-              size="small"
-            />
+                {loading ? (
+                  <LoadingButton containerStyle={styles.photoUploadLoadingBtn} />
+                ) : (
+                  <Button
+                    style={styles.photoUploadButton}
+                    label={
+                      route?.params?.paramValues?.stepData?.localeStrings
+                        ?.completedButtonText || 'Got it'
+                    }
+                    onPress={handleGetStarted}
+                  />
+                )}
+              </>
+            ) : null}
+          </>
+        ) : (
+          <View style={styles.photoLocationImageViewForLoading}>
+            <Image resizeMode='contain' style={styles.photoLocationImageForLoading} source={{ uri: imageForLoading }} />
+            <View
+              style={{
+                width: '100%',
+                height: 151,
+                backgroundColor: Colors.warmNeutralGround,
+                position: 'absolute'
+              }}>{imageForLoading &&
+                <Text style={styles.photoLocationTitle}>
+                  {LanguageTranslation('PHOTO_WAIT_PROCESSING', language[0])}
+                </Text>}
+              <ActivityIndicator
+                style={[{ width: '100%', marginTop: 100, position: 'absolute' }]}
+                color={Colors.black}
+                size="small"
+              />
+            </View>
           </View>
-        </View>
-      )}
+        )}
+      </ScrollView>
     </View>
   );
 };
