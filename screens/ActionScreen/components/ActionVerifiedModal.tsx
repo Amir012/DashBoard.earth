@@ -40,16 +40,18 @@ const ActionVerifiedModal: React.FC<Props> = ({ setActionVerifiedModalView, veri
                 />
                 <View>
                     <View style={styles.verifiedModalRowSubView}>
-                        <TouchableOpacity onPress={()=>setActionVerifiedModalView(false)}>
-                            <Text style={styles.verifiedDoitBtn}>
-                                {LanguageTranslation('ACTION_COMPLETE_AGAIN', language)}
-                            </Text>
-                        </TouchableOpacity>
+                        <View>
+                            <TouchableOpacity onPress={()=>setActionVerifiedModalView(false)}>
+                                <Text style={styles.verifiedDoitBtn}>
+                                    {LanguageTranslation('ACTION_COMPLETE_AGAIN', language)}
+                                </Text>
+                            </TouchableOpacity>
+                            <View style={styles.underLineStyle}/>
+                        </View>
                         <TouchableOpacity onPress={()=>pressDoIt()}>
                             <DoItIcon />
                         </TouchableOpacity>
                     </View>
-                    <View style={styles.underLineStyle}/>
                 </View>
             </View>
         </ImageBackground>
