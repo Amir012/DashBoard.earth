@@ -48,15 +48,14 @@ export default function SelectLanguageModal({ Navigation, Visibility, onPressBac
       analytics.people_set({
         selected_language: 'en-us',
       });
-      // Segment?.cio?.identify(loggedInUserId, {
-      //   'Selected language': 'en-us',
-      //   email: loggedInUserEmail
-      // });
-      // Segment?.cio?.track(loggedInUserId, {
-      //   name: 'selected language', data: {
-      //     selected_language: 'en-us',
-      //   }
-      // });
+      Segment?.cio?.identify(loggedInUserId, {
+        'Selected language': 'en-us',
+      });
+      Segment?.cio?.track(loggedInUserId, {
+        name: 'selected language', data: {
+          selected_language: 'en-us',
+        }
+      });
       setLanguage('en-us');
       Navigation.reset({
         index: 0,
