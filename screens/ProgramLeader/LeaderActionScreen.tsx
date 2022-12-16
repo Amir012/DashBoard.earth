@@ -319,6 +319,7 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
                     placeholderTextColor={Colors.iconGray}
                     value={rejectionNotes}
                     keyboardType={'default'}
+                    blurOnSubmit={true}
                     returnKeyType={'next'}
                     onChangeText={(text) => {
                       setTotalChar(text?.length)
