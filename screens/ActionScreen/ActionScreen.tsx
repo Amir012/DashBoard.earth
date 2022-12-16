@@ -686,11 +686,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     if(str){
       var breakTag = '\n';
       let dataIs = ('•  ' + str)?.replace(/([^>\r\n]?)(\r\n|\n\r|\r|\n)/g, '$1' + breakTag + '$2•  ');
-      if(dataIs.lastIndexOf("\n")>0) {
-        return dataIs.substring(0, dataIs.lastIndexOf("\n"));
-      } else {
-        return dataIs
-      }
+      return dataIs;
     }
     return '';
  } 

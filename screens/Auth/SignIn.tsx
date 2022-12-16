@@ -103,6 +103,13 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
         await AsyncStorage.setItem('USER_ID', userId);
         await AsyncStorage.setItem('ADDRESS', 'true');
         await AsyncStorage.setItem("USER_EMAIL", email);
+        const localStoreLanguage = await AsyncStorage.getItem('Language');
+        if(localStoreLanguage){
+          Segment?.cio?.identify(userId, {
+            "Selected language": localStoreLanguage,
+            email: email,
+          });
+        }
         client.writeQuery({
           query: USER_ID,
           data: { getCurrentUserId: userId },

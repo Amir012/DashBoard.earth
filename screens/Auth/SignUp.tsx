@@ -171,6 +171,13 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
                 date: new Date().toDateString(),
               },
             });
+            const localStoreLanguage = await AsyncStorage.getItem('Language');
+            if(localStoreLanguage){
+              Segment?.cio?.identify(response?.data?.register?.apiToken?.userId, {
+                "Selected language": localStoreLanguage,
+                email: email,
+              });
+            }
             (async () => {
               await AsyncStorage.setItem("SignUp", "false");
             })();
