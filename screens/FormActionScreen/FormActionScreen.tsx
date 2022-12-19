@@ -122,10 +122,10 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
   }, [data]);
 
   useEffect(() => {
-    let isValid = inputError.find((val:any) => val !== '' && val !== undefined);
+    let isValid = inputError.find((val: any) => val !== '' && val !== undefined);
     let array = [];
-    compulsoryInput?.filter((item:any) =>
-      filledByUser?.filter((data:any) => {
+    compulsoryInput?.filter((item: any) =>
+      filledByUser?.filter((data: any) => {
         if (data?.id === item?.id && data?.text !== '') {
           array.push(data?.id);
         }
@@ -139,11 +139,11 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
     }
   }, [inputError, choiceValue, filledByUser, multipleChoiceCounter, checkBoxValue, isCheckBox]);
 
-  const handleQuestionsList = (questions:any, i:any) => (text:any) => {
-    let index = inputValue.findIndex((value:any) => value?.label === questions?.label);
+  const handleQuestionsList = (questions: any, i: any) => (text: any) => {
+    let index = inputValue.findIndex((value: any) => value?.label === questions?.label);
     if (text) {
       if (inputValue.length > 0) {
-        inputValue.find((item:any) => item.label === questions?.label);
+        inputValue.find((item: any) => item.label === questions?.label);
         if (inputValue) inputValue[index].text = text;
       }
       setquestionsInputValue(text);
@@ -151,7 +151,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
       setInputError([...inputError]);
     } else {
       if (inputValue.length > 0) {
-        inputValue.find((item:any) => item.label === questions?.Label);
+        inputValue.find((item: any) => item.label === questions?.Label);
         if (inputValue) inputValue[index].text = text;
       }
       setquestionsInputValue(text);
@@ -162,8 +162,8 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
     setInputValue([...inputValue]);
   };
 
-  const handleValue = (Label:any) => {
-    const data = inputValue.find((item:any) => item.label === Label);
+  const handleValue = (Label: any) => {
+    const data = inputValue.find((item: any) => item.label === Label);
     if (data?.text) {
       return data?.text;
     }
@@ -174,7 +174,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
   };
 
   const handleSubmitTerms = async () => {
-    const termsCondition = questionsList.find((item:any) => {
+    const termsCondition = questionsList.find((item: any) => {
       return ['agree-to-terms-and-conditions', 'terms-and-conditions-question-ui'].includes(
         item?.question?.questionType?.slug
       );
@@ -197,7 +197,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
         },
       });
     }
-    let unique: any = [...new Set(questionsList?.map((item:any) => item.pageNum))];
+    let unique: any = [...new Set(questionsList?.map((item: any) => item.pageNum))];
     if (unique?.length > currentPageNum + 1) {
       getFormQuestions(currentPageNum + 1);
     } else {
@@ -247,15 +247,17 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
     }
   };
 
-  const callAnalytics = (stringName:any) => {
+  const callAnalytics = (stringName: any) => {
     analytics.track(stringName, {
       actionTitle: title,
       actionItemDescription: stepData?.localeStrings?.description,
     });
-    Segment?.cio?.track(loggedInUserId,{name:stringName, data:{
-      actionTitle: title,
-      actionItemDescription: stepData?.localeStrings?.description,
-    }});
+    Segment?.cio?.track(loggedInUserId, {
+      name: stringName, data: {
+        actionTitle: title,
+        actionItemDescription: stepData?.localeStrings?.description,
+      }
+    });
   };
 
   const submitButton = () => {
@@ -265,9 +267,9 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
       )
     ) {
       handleTermsAndCondition();
-    } 
+    }
     else {
-      let unique: any = [...new Set(questionsList?.map((item:any) => item.pageNum))];
+      let unique: any = [...new Set(questionsList?.map((item: any) => item.pageNum))];
       if (unique?.length > currentPageNum + 1) {
         getFormQuestions(currentPageNum + 1);
       } else {
@@ -284,7 +286,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
     ) {
       return LanguageTranslation('NEXT', language[0]);
     } else {
-      let unique: any = [...new Set(questionsList?.map((item:any) => item.pageNum))];
+      let unique: any = [...new Set(questionsList?.map((item: any) => item.pageNum))];
       if (unique?.length > currentPageNum + 1) {
         return LanguageTranslation('NEXT', language[0]);
       }
@@ -304,10 +306,10 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
       let firstTitle = false;
       let pagesSepratingArray: any = [];
       let InputValueNew: any = [];
-      let unique: any = [...new Set(questionsList?.map((item:any) => item.pageNum))];
-      unique?.map((value:any) => {
+      let unique: any = [...new Set(questionsList?.map((item: any) => item.pageNum))];
+      unique?.map((value: any) => {
         tempArray = [];
-        questionsList?.filter((item:any) => {
+        questionsList?.filter((item: any) => {
           if (value === item.pageNum) {
             tempArray.push(item);
           }
@@ -319,7 +321,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
       setCommitToCareAction(null);
       setInfoWholeImage(null);
       setTermsAndCondition(0)
-      pagesSepratingArray[pageNumber]?.nodes?.filter((item:any) => {
+      pagesSepratingArray[pageNumber]?.nodes?.filter((item: any) => {
         if (!firstTitle) {
           firstTitle = true;
           setPageTitileLable(item?.pageTitle);
@@ -404,8 +406,8 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
     }
   };
 
-  const FilterQuestionId = (answer:any, id:any) => {
-    const result = answer?.find((item:any) => item?.questionId === id);
+  const FilterQuestionId = (answer: any, id: any) => {
+    const result = answer?.find((item: any) => item?.questionId === id);
     return result;
   };
 
@@ -425,8 +427,8 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
     return check;
   };
 
-  const onBlur = (answers:any, questions:any, i:any) => {
-    const data = inputValue.find((item:any) => item.label === questions?.label);
+  const onBlur = (answers: any, questions: any, i: any) => {
+    const data = inputValue.find((item: any) => item.label === questions?.label);
     const result = FilterQuestionId(answers, questions?.id);
     if (questionsInputValue || data?.text) {
       if (
@@ -442,7 +444,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
               formId,
               text: data?.text ?? questionsInputValue,
               userId: loggedInUserId,
-              questionValueId : result?.questionValueId,
+              questionValueId: result?.questionValueId,
               ownerId,
               id: result?.id,
             },
@@ -459,7 +461,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
     }
     setInputEnterByUserEnd(questions);
   };
-  const handleMultipleItems = (id:any, ListItems:any, label:any, question:any, i:any) => {
+  const handleMultipleItems = (id: any, ListItems: any, label: any, question: any, i: any) => {
     if (isKeyboardOpen) {
       Keyboard?.dismiss();
     } else {
@@ -472,14 +474,14 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
     }
   };
 
-  const setInputEnterByUserEnd = (questions:any) => {
+  const setInputEnterByUserEnd = (questions: any) => {
     let IdIs = questions?.id ? questions?.id : QuestionId;
     let isRequiredFiled = questions?.isRequired ? questions?.isRequired : QuestionIsRequired
-    const data = inputValue.find((item:any) => item.label === questions?.label);
+    const data = inputValue.find((item: any) => item.label === questions?.label);
     let textInput = data?.text ? data?.text : questionsInputValue;
-    const isInputAlready = filledByUser?.find((itemValue:any) => itemValue?.id === IdIs);
+    const isInputAlready = filledByUser?.find((itemValue: any) => itemValue?.id === IdIs);
     let inputIs = [{ isRequired: isRequiredFiled, id: IdIs, text: textInput }];
-    const inputExistIndex = filledByUser?.findIndex(({ id }:any) => id === IdIs)
+    const inputExistIndex = filledByUser?.findIndex(({ id }: any) => id === IdIs)
     let combinedInput = [...inputIs, ...filledByUser];
     if (!isInputAlready) {
       setFilledByUser([...combinedInput]);
@@ -489,13 +491,13 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
     }
   }
 
-  const handleItemsValue = (item:any) => {
+  const handleItemsValue = (item: any) => {
     setInputEnterByUserEnd(item);
     handleItems(item?.localeStrings?.text, label, userAnswers, QuestionId)
   };
 
 
-  const handleItems = (text:any, Label:any, answers:any, questionsId:any) => {
+  const handleItems = (text: any, Label: any, answers: any, questionsId: any) => {
     const { questionValueId, id } = FilterQuestionId(answers, questionsId);
     setLabel(text);
 
@@ -510,7 +512,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
           id,
         },
       });
-      const result = choiceValue.find((item:any, i:any) => {
+      const result = choiceValue.find((item: any, i: any) => {
         if (item?.id === questionsId) {
           choiceValue[i].text = text;
           return Label;
@@ -523,23 +525,23 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
     }
   };
 
-  const choiceValuehandling = (question:any) => {
+  const choiceValuehandling = (question: any) => {
     if (choiceValue.length > 0) {
-      const result = choiceValue.find((item:any) => item.id === question?.id);
+      const result = choiceValue.find((item: any) => item.id === question?.id);
       return result?.text;
     }
   };
 
-  const CheckValuehandling = (Label:any) => {
+  const CheckValuehandling = (Label: any) => {
     if (checkBoxValue.length > 0) {
-      const result = checkBoxValue.find((item:any) => item.label === Label);
+      const result = checkBoxValue.find((item: any) => item.label === Label);
       return result?.checked ? 'checked' : 'unchecked';
     }
   };
 
-  const handleCheckBox = (answers:any, questions:any, j:any) => {
+  const handleCheckBox = (answers: any, questions: any, j: any) => {
     const { questionValueId, questionId, id } = FilterQuestionId(answers, questions?.id);
-    const data: any = checkBoxValue.filter(({ checked, label }:any, i:any) => {
+    const data: any = checkBoxValue.filter(({ checked, label }: any, i: any) => {
       if (questions?.label === label) {
         checkBoxValue[i].checked = !checked;
         isCheckBox[i] = !checked;
@@ -618,11 +620,11 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
               <View style={{ paddingHorizontal: 20 }}>
                 {pageTitileLable && <Text style={styles.pageTitle}>{pageTitileLable}</Text>}
                 {pageDescriptionLable && <Text style={styles.pageDescripton}>{pageDescriptionLable}</Text>}
-                {textQuestion.map((item:any, i:any) => {
+                {textQuestion.map((item: any, i: any) => {
                   const { questionOrder, question } = item;
                   const Error = inputError[i];
                   return (
-                    <View key={question?.id}>
+                    <View key={item?.id}>
                       {item?.questionPrompt && <Text style={styles.questionPromptText}>{item?.questionPrompt}</Text>}
                       <TextInput
                         onBlur={() => onBlur(userAnswers, item, i)}
@@ -672,7 +674,6 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
                     </View>
                   );
                 })}
-
                 <FlatList
                   data={tempQuestionsList || []}
                   contentContainerStyle={{ paddingBottom: 33 }}
@@ -736,7 +737,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
                                 label={label}
                                 species={choiceListItems || []}
                                 setVisible={setVisible}
-                                onPress={(itemData:any) => handleItemsValue(itemData)}
+                                onPress={(itemData: any) => handleItemsValue(itemData)}
                               />
                             </View>
                           </Modal>
@@ -746,7 +747,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
                   )}
                 />
 
-                {tempQuestionsList?.map((item:any, i:any) => {
+                {tempQuestionsList?.map((item: any, i: any) => {
                   const { question } = item;
                   return (
                     <View key={question?.id}>
