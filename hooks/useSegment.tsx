@@ -8,12 +8,10 @@ const prod =
     ? true
     : false;
 
-const cio = new CIO("01e91161697458b438a4", "c1848adad406f59e911b");
+const siteId = !prod ? '01e91161697458b438a4' : 'e8cfabc7aa17cee5d32e';
+const apiKey = !prod ? 'c1848adad406f59e911b' : '5d40d47bcddf573c336d';
+const cio = new CIO(siteId, apiKey);
 
 const useSegment = () => ({ Segment: { cio } });
-
-// const siteId = !prod ? '01e91161697458b438a4' : 'e8cfabc7aa17cee5d32e';
-// const apiKey = !prod ? 'c1848adad406f59e911b' : '5d40d47bcddf573c336d';
-// const cio = new CIO(siteId, apiKey);
 
 export { useSegment };
