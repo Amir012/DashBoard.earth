@@ -18,6 +18,7 @@ import {
 } from "services/state";
 import { useRecoilValue, useSetRecoilState } from "recoil";
 import {
+  CREATE_USER_ADDRESS,
   CREATE_USER_LOCATION,
   UPDATE_USER_SETTINGS,
   USER_LOCATION_TYPE,
@@ -57,6 +58,8 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const [Coordinates, setCoordinates] = useState<any>(null);
   const [cityName, setCityName] = useState("");
   const hasBranchDeepLinkValue = useRecoilValue(hasBranchDeepLink);
+  const [createUserAddress] = useMutation(CREATE_USER_ADDRESS)
+  const [addressLineOne, setAddressLineOne] = useState("");
   const setUserSavedLocationWithBound = useSetRecoilState(
     UserSavedLocationWithBound
   );
@@ -150,6 +153,14 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
       let latitude = Coordinates?.lat;
       let longitude = Coordinates?.lng;
       setUploadingImage(true);
+      await createUserAddress({
+        variables: {
+          ownerId: userID,
+          postCode: zipCode,
+          addressLine1: addressLineOne,
+          other: apt,
+        }
+      });
       await createUserLocation({
         variables: {
           location: {
@@ -249,6 +260,7 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const setUserLocation = (data: any, details: any) => {
+    setAddressLineOne(data?.description)
     setCityName(data?.structured_formatting?.secondary_text);
     const zipResult = details?.address_components.find(
       (addressComponent: any) => addressComponent.types.includes("postal_code")
