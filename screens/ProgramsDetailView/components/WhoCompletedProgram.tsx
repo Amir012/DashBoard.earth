@@ -68,7 +68,7 @@ const WhoCompletedProgram: React.FC<Props> = ({ completors, totalCount }) => {
             );
           })}
           {moreCompletorsCount ? (
-            <TitleText style={styles.whoCompletedText}>
+            <TitleText style={[styles.whoCompletedText,{marginLeft:moreCompletorsCount < 4 ? 0: -10}]}>
               {moreCompletorsCount > 0 && `+${moreCompletorsCount} `}
               {LanguageTranslation('COMPLETED_THIS', language[0])}
             </TitleText>

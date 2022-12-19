@@ -127,7 +127,7 @@ export const ACTION_DETAILS = gql`
       completedActionText
       alreadyCompletedActionText
       description
-      userActions(first: 3, condition: { verified: true }) {
+      userActions(first: 3,orderBy:UPDATED_AT_DESC, condition: { verified: true }) {
         nodes {
           id
           user {

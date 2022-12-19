@@ -62,6 +62,9 @@ const Step: React.FC<Props> = ({
             <TitleText style={styles.titleText}>{title}</TitleText>
             <Duration
               icon={<Time />}
+              iconStyle={{
+                tintColor: Colors.warmNaturalType
+              }}
               style={styles.timeWrapper}
               duration={timeRequired}
               textStyle={{ color: Colors.warmNaturalType }}
@@ -133,6 +136,9 @@ const Step: React.FC<Props> = ({
           <TitleText style={styles.titleText}>{title}</TitleText>
           <Duration
             icon={<Time />}
+            iconStyle={{
+              tintColor: Colors.warmNaturalType
+            }}
             textStyle={{ color: Colors.warmNaturalType }}
             style={styles.timeWrapper}
             duration={timeRequired}

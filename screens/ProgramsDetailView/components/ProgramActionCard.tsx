@@ -93,9 +93,6 @@ const ProgramActionCard: React.FC<Props> = ({
     onPress(action);
   }, []);
 
-  React.useEffect(() => { }, []);
-  const hyphenatedTitle = useMemo(() => hyphenate(title), [title]);
-
   const handleImage = () => {
     setImage(!imageLoad);
   };
@@ -257,6 +254,9 @@ const ProgramActionCard: React.FC<Props> = ({
                   action?.timeRequired?.minutes === 0) ? null : (
                 <Duration
                   icon={<Time />}
+                  iconStyle={{
+                    tintColor: Colors.lightYellow
+                  }}
                   textStyle={{
                     color: Colors.lightYellow,
                     fontSize: 10,
@@ -273,7 +273,7 @@ const ProgramActionCard: React.FC<Props> = ({
               style={[styles.programActionTitle, Typography.HeadingSmall]}
               numberOfLines={2}
             >
-              {hyphenatedTitle || 'undefined'}
+              {title || 'undefined'}
             </TitleText>
             {discoveryDescription !== null ? (
               <RegularText
@@ -290,28 +290,6 @@ const ProgramActionCard: React.FC<Props> = ({
         </View>
       </View>
       {getStatusForAction(userActions?.nodes)}
-      {/* {userActions?.nodes[0]?.complete ||
-        userActions?.nodes[0]?.actionStarted ? (
-        <View style={{ height: 47, justifyContent: 'center' }}>
-          <RegularText
-            style={[styles.programActionButtonText, Typography.Label]}
-          >
-            {userActions?.nodes[0]?.complete
-              ? `${LanguageTranslation('COMPLETED', language[0])}`
-              : `${LanguageTranslation('RETURN_AND_FINISH', language[0])}`}
-          </RegularText>
-        </View>
-      ) : 
-      <>
-      {userActions?.nodes[1]?.complete ? (
-        <View style={{ height: 47, justifyContent: 'center' }}>
-          <RegularText
-            style={[styles.programActionButtonText, Typography.Label]}
-          >
-            {LanguageTranslation('COMPLETED', language[0])}
-          </RegularText>
-        </View>):null}
-      </>} */}
     </TouchableOpacity>
   );
 };

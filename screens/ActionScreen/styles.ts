@@ -329,14 +329,14 @@ export const styles = StyleSheet.create({
     marginTop: 44,
   },
   popupCrossIcon: {
-    marginTop: 52,
+    marginTop: 32,
+    padding:20,
     marginHorizontal: 26,
     alignSelf: 'flex-end',
   },
   popupTitle: {
     ...Typography.HeadingMedium,
     marginHorizontal: 26,
-    marginTop: 10,
     marginBottom: 20,
     color: Colors.primaryGround900,
   },
