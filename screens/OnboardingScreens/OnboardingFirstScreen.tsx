@@ -31,6 +31,10 @@ const OnboardingFirstScreen: React.FC<Props> = ({ navigation }) => {
         buttonClicked: 'SignUp',
       }
     });
+    analytics.track('onboarding - start');
+    Segment?.cio?.trackAnonymous({
+      name: 'onboarding - start'
+    });
     navigation.navigate('SignUp');
   }, []);
 
