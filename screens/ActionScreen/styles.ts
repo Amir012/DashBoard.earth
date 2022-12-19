@@ -3,15 +3,11 @@ import Colors from 'constants/Colors';
 import Typography from 'constants/Typography';
 
 export const mdStyles = StyleSheet.create({
-
   heading1: {
     ...Typography.HeadingSmall,
     textTransform: 'uppercase',
     letterSpacing: 0.5,
     color: Colors.mainlyGreen,
-  },
-  checkbox: {
-    paddingBottom: 20,
   },
   heading2: {
     ...Typography.Actiontitles,
@@ -37,7 +33,10 @@ export const mdStyles = StyleSheet.create({
     ...Typography.Bodyregular,
     color: Colors.mainlyGreen,
     marginBottom: 0, // DO NOT CHANGE THIS, it breaks the design
-  }
+  },
+  checkbox: {
+    paddingBottom: 20,
+  },
 });
 
 export const styles = StyleSheet.create({
@@ -223,7 +222,7 @@ export const styles = StyleSheet.create({
   congratsScroll: {
     flexGrow: 1,
     backgroundColor: Colors.secondrySkyGround,
-    marginTop:20
+    marginTop: 20
   },
   congratsTitle: {
     ...Typography.HeadingMedium,
@@ -233,7 +232,7 @@ export const styles = StyleSheet.create({
     marginTop: 26,
   },
   congratsImg: {
-    resizeMode:'cover',
+    resizeMode: 'cover',
     width: '100%',
     height: 350,
   },
@@ -247,8 +246,8 @@ export const styles = StyleSheet.create({
   congratsButton: {
     alignSelf: 'center',
     width: "88%",
-    marginBottom:26,
-    marginTop:13,
+    marginBottom: 26,
+    marginTop: 13,
     backgroundColor: Colors.activeButtonColor,
   },
   multiTreeTitle: {

@@ -7,7 +7,7 @@ import { mdStyles, styles } from '../styles';
 import { useRecoilValue } from 'recoil';
 import { LanguageData } from 'services/state';
 import { default as ProgressImage } from 'react-native-image-progress';
-import Markdown from 'react-native-markdown-renderer';
+import Markdown from 'react-native-markdown-display';
 import { ActivityIndicator } from 'react-native-paper';
 import { LanguageTranslation } from 'utils/LanguageData';
 

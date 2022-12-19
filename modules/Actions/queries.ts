@@ -474,6 +474,7 @@ export const ACTION_QUESTIONS = gql`
                   }
                   values: questionValuesByTemplateId(orderBy: VALUE_ORDER_ASC) {
                     nodes {
+                      id
                       localeStrings {
                         text
                         richDescription

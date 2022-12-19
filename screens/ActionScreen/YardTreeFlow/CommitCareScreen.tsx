@@ -5,7 +5,7 @@ import Colors from 'constants/Colors';
 import { styles } from '../styles';
 import { Checkbox } from 'react-native-paper';
 import Button from 'components/Button';
-import Markdown from 'react-native-markdown-renderer';
+import Markdown from 'react-native-markdown-display';
 import Typography from 'constants/Typography';
 
 interface Props {
@@ -60,13 +60,6 @@ const CommitCareScreen: React.FC<Props> = ({ commitToCareData, setVisible, onPre
 };
 
 export const mdStyles = StyleSheet.create({
-  heading2: {
-    ...Typography.Actiontitles,
-    textTransform: 'uppercase',
-    color: Colors.black,
-    letterSpacing: 0.5,
-    marginBottom: 0,
-  },
   heading1: {
     ...Typography.Actiontitles,
     textTransform: 'uppercase',
@@ -74,22 +67,12 @@ export const mdStyles = StyleSheet.create({
     letterSpacing: 0.5,
     marginBottom: 0,
   },
-  heading4: {
+  heading2: {
     ...Typography.Actiontitles,
     textTransform: 'uppercase',
     color: Colors.black,
     letterSpacing: 0.5,
     marginBottom: 0,
-  },
-  heading5: {
-    ...Typography.Actiontitles,
-    textTransform: 'uppercase',
-    color: Colors.black,
-    letterSpacing: 0.5,
-    marginBottom: 0,
-  },
-  checkbox: {
-    paddingBottom: 20,
   },
   heading3: {
     fontSize: 13,
@@ -101,10 +84,14 @@ export const mdStyles = StyleSheet.create({
   list_item: {
     color: 'white',
   },
-  text: {
+  bullet_list: {
+    marginVertical: 10
+  },
+  body: {
     ...Typography.Bodyregular,
     color: Colors.mainlyGreen,
     marginBottom: 0, // DO NOT CHANGE THIS, it breaks the design
+    marginHorizontal: 0
   },
 });
 
