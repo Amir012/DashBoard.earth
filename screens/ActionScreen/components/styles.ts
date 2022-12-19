@@ -28,7 +28,7 @@ export const styles = StyleSheet.create({
     },
     verifiedModalBtn: {
         backgroundColor: Colors.lightGreen,
-        width: '60%',
+        width: '70%',
         alignSelf: 'center',
         marginTop: 18
     },

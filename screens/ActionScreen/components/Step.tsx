@@ -31,7 +31,7 @@ const Step: React.FC<Props> = ({
   stepData,
   // isRequired,
 }) => {
-  const getIsActive = (stepValue) => {
+  const getIsActive = (stepValue: any) => {
     if (stepValue === 'more-info' || stepValue === 'webview') {
       return false;
     }
@@ -140,16 +140,29 @@ const Step: React.FC<Props> = ({
         </TouchableOpacity>
       </View>
       <View style={styles.checkboxWrapper}>
-        {isActive ? (
-          <Image
-            source={images.actionActive}
-            style={{
-              width: '100%',
-              height: '100%',
-              tintColor: rejected ? Colors.milanoRed : Colors.boldGreenGround,
-            }}
-          />
-        ) : (
+        {isActive || rejected ? (
+            <>
+              {rejected ? (
+                <Image
+                  source={require('../../../assets/images/XCircle.png')}
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    tintColor: Colors.milanoRed,
+                  }}
+                />
+              ) : (
+                <Image
+                  source={images.actionActive}
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    tintColor: Colors.boldGreenGround,
+                  }}
+                />
+              )}
+            </>
+          ) : (
           <Image
             source={images.actionDeactive}
             style={{
