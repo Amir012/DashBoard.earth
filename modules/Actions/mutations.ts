@@ -303,6 +303,29 @@ export const CREATE_USER_LOCATION = gql`
   }
 `;
 
+export const CREATE_USER_ADDRESS = gql`
+mutation createAddress($addressLine1:String!,$ownerId:UUID!,$postCode:String,$other:String){
+createAddress(input:{address:{addressLine1:$addressLine1,ownerId:$ownerId,postcode:$postCode,other:$other}}){
+  address{
+    addressLine1
+    postcode
+    other
+  }
+}
+}`;
+
+export const UPDATE_USER_ADDRESS = gql`
+mutation updateAdress($addressLine1:String!,$ownerId:UUID!,$postCode:String,$updateAddressId:UUID!,$other:String){
+updateAddress(input:{patch:{addressLine1:$addressLine1,ownerId:$ownerId,postcode:$postCode,other:$other},id:$updateAddressId}){
+  address{
+    addressLine1
+    state
+    postcode
+    other
+  }
+}
+}`
+
 export const TREES_COMPLETE_ACTION = gql`
   mutation completeUserAction($objectId: UUID!, $userId: UUID!, $userActionId: UUID!) {
     updateUserAction(input: { id: $userActionId, patch: { objectId: $objectId, complete: true } }) {
