@@ -9,12 +9,12 @@ import RejectShort from 'assets/svg/rejectShort.svg';
 import Markdown from "react-native-markdown-display";
 
 interface Props {
-    setActionRejectedModalView:any
+    setActionRejectedModalViewFun:any
     notesForRejection: any
     localeLeaderInfo: any
  }
 
-const ActionRejectedModal: React.FC<Props> = ({ notesForRejection, setActionRejectedModalView, localeLeaderInfo }) => {
+const ActionRejectedModal: React.FC<Props> = ({ notesForRejection, setActionRejectedModalViewFun, localeLeaderInfo }) => {
     const language = useRecoilValue(LanguageData);
     return (
         <ImageBackground
@@ -45,7 +45,7 @@ const ActionRejectedModal: React.FC<Props> = ({ notesForRejection, setActionReje
                     </Markdown>
             </ScrollView>
             <Button
-                onPress={()=>setActionRejectedModalView(false)}
+                onPress={()=>setActionRejectedModalViewFun()}
                 label={LanguageTranslation('ACTION_AGAIN', language)}
                 style={[styles.verifiedModalBtn, { marginBottom: 40 }]}
             />
