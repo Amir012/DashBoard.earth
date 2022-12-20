@@ -1,4 +1,4 @@
-import { StyleSheet } from 'react-native';
+import { Dimensions, StyleSheet } from 'react-native';
 import Colors from 'constants/Colors';
 import Typography from 'constants/Typography';
 
@@ -270,7 +270,8 @@ export const styles = StyleSheet.create({
   },
   leaderImg: {
     width: '88%',
-    height: 200,
+    height: undefined,
+    aspectRatio: 0.7,
     marginHorizontal: 26,
     borderRadius: 16,
     marginTop: 24,
@@ -394,7 +395,7 @@ export const styles = StyleSheet.create({
     ...Typography.Bodyregular
   },
   leaderRejectInputView: {
-    marginVertical:5,
+    marginVertical: 5,
     backgroundColor: Colors.warmNeutralGround,
     borderColor: Colors.black,
     height: 103,
