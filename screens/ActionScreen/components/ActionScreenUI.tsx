@@ -31,6 +31,7 @@ const ActionScreenUI = ({
   completors,
   steps,
   calendarData,
+  enableActionItems,
   handlePressAddToCalender,
   isMultiStepAction,
   stepsCount,
@@ -76,6 +77,9 @@ const ActionScreenUI = ({
   };
 
   const getIsActive = (result, step) => {
+    if(enableActionItems){
+      return true
+    }
     return result.complete === false
       ? completedSteps.indexOf(step.id) > -1
       : result.complete

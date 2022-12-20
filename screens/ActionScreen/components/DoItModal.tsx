@@ -10,11 +10,11 @@ import DoItIcon from 'assets/svg/DoIt.svg'
 import DoItGreyIcon from 'assets/svg/DoItGrey.svg'
 
 interface Props {
-    setDoItModalView: any
+    setDoItModalViewFun: any
     setParentModalBack: any
     modalClicked: any
 }
-const DoItModal: React.FC<Props> = ({ setDoItModalView, setParentModalBack, modalClicked }) => {
+const DoItModal: React.FC<Props> = ({ setDoItModalViewFun, setParentModalBack, modalClicked }) => {
     const language = useRecoilValue(LanguageData);
     return (
         <View style={styles.doItModalView}>
@@ -30,7 +30,7 @@ const DoItModal: React.FC<Props> = ({ setDoItModalView, setParentModalBack, moda
                 </Text>
             </View>
             <View>
-                <TouchableOpacity disabled={modalClicked === 'ActionPendingModal' ? true : false} onPress={() => setDoItModalView(false)} style={[styles.verifiedModalRowSubView]}>
+                <TouchableOpacity disabled={modalClicked === 'ActionPendingModal' ? true : false} onPress={() => setDoItModalViewFun()} style={[styles.verifiedModalRowSubView]}>
                     <View>
                         <Text style={[styles.verifiedDoitBtn,{color: modalClicked === 'ActionPendingModal'? Colors.iconGray : Colors.primaryGround900}]}>
                             {LanguageTranslation('ACTION_COMPLETE_AGAIN', language)}
