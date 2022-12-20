@@ -7,27 +7,26 @@ import {
   ScrollView,
   KeyboardAvoidingView,
   Platform,
-  Linking,
-  Alert,
 } from 'react-native';
 import { locationStyle, styles } from './styles';
 import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
-import { LanguageData, UserInfo, UserSavedLocation } from 'services/state';
+import { LanguageData, LoggedInUserId, UserInfo, UserSavedLocation } from 'services/state';
 import { LanguageTranslation } from 'utils/LanguageData';
 import CustomBackButton from 'screens/youScreen/components/CustomBackButton';
 import Input from 'components/Input';
 import { ActivityIndicator, TextInput } from 'react-native-paper';
 import Colors from 'constants/Colors';
-import * as Location from 'expo-location';
 import Button from 'components/Button';
 import { useMutation, useQuery } from '@apollo/client';
 import {
   CURRENT_USER_DATA,
+  GET_USER_ADDRESS,
   UPDATE_USER,
   UPDATE_USER_PROFILE_DATA,
 } from 'modules/Auth';
 import LoadingButton from 'components/LoadinButton';
 import CustomLocationInput from 'screens/Auth/component/CustomLocationInput';
+import { UPDATE_USER_ADDRESS } from 'modules/Actions';
 
 interface Props {
   navigation: any
@@ -49,6 +48,9 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
   const [focus, setFocus] = useState(false);
   const [updateProfileData] = useMutation(UPDATE_USER_PROFILE_DATA);
   const [updateUser] = useMutation(UPDATE_USER);
+  const [updateUserAddress] = useMutation(UPDATE_USER_ADDRESS);
+  const [userAddressUpdateId, setUserAddressUpdateId] = useState();
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
 
   const { data: userData, loading: loadingUserData } = useQuery(
     CURRENT_USER_DATA,
@@ -56,31 +58,13 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
       fetchPolicy: 'network-only',
     }
   );
+  const { data: userAddressData, } = useQuery(GET_USER_ADDRESS, {
+    variables: { userId: loggedInUserId },
+    fetchPolicy: "network-only",
+  });
 
   useEffect(() => {
-    if (userData) {
-      (async () => {
-        let { status } = await Location.requestForegroundPermissionsAsync();
-        if (status === "granted") {
-          let keys = {
-            latitude: userData?.getCurrentUser?.userSetting?.location?.x,
-            longitude: userData?.getCurrentUser?.userSetting?.location?.y,
-          };
-          const place = await Location.reverseGeocodeAsync(keys);
-          setSelectedAddress(
-            place[0]?.name + ',' + place[0]?.city + ',' + place[0]?.country
-          );
-        }else {
-          Alert.alert("Hold on!", "Please enable location permission from device settings", [
-            {
-              text: "Cancel",
-              onPress: () => null,
-              style: "cancel",
-            },
-            { text: "Go To Setting", onPress: () => Linking.openSettings() },
-          ]);
-        }
-      })();
+    if (userData && userAddressData) {
       let location = {
         lat: userData?.getCurrentUser?.userSetting?.location?.x,
         lng: userData?.getCurrentUser?.userSetting?.location?.y,
@@ -89,9 +73,12 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
       setFirstName(userData?.getCurrentUser?.userSetting?.firstName);
       setLastName(userData?.getCurrentUser?.userSetting?.lastName);
       setEmail(userData?.getCurrentUser?.emailsByOwnerId?.nodes[0]?.email);
-      setZip(userData?.getCurrentUser?.userSetting?.zip?.toString());
+      setSelectedAddress(userAddressData?.user?.addressesByOwnerId?.nodes[0]?.addressLine1);
+      setUserAddressUpdateId(userAddressData?.user?.addressesByOwnerId?.nodes[0]?.id);
+      setZip(userAddressData?.user?.addressesByOwnerId?.nodes[0]?.postcode);
+      setApt(userAddressData?.user?.addressesByOwnerId?.nodes[0]?.other);
     }
-  }, [userData, loadingUserData]);
+  }, [userData, loadingUserData, userAddressData]);
 
   const handleSettingNavigation = () => {
     navigation.goBack();
@@ -106,6 +93,15 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
       return
     }
     setLoading(true);
+    await updateUserAddress({
+      variables: {
+        addressLine1: selectedAddress,
+        ownerId: userData?.getCurrentUser?.id,
+        postCode: zipCode,
+        updateAddressId: userAddressUpdateId,
+        other: apt
+      }
+    });
     await updateProfileData({
       variables: {
         userSettingId: userData?.getCurrentUser?.userSetting?.id,
@@ -137,6 +133,7 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
     setLoading(false);
   };
   const setUserLocation = (data: any, details: any) => {
+    setSelectedAddress(data?.description)
     const zipResult = details?.address_components.find(
       (addressComponent: any) =>
         addressComponent.types.includes('postal_code')
