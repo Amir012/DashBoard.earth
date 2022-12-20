@@ -379,6 +379,7 @@ query programTracks($userId: UUID!, $location: GeoJSON) {
         displayName
       }
       photo
+      icon
       objects(condition: { ownerId: $userId }) {
         totalCount
         nodes {

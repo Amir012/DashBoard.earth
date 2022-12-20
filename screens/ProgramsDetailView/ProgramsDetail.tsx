@@ -388,7 +388,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
             alwaysBounceVertical={false}
             bounces={false}
           >
-            {windowWidth < 380 ? (
+            {windowWidth <= 390 ? (
               <>
                 {trackDetail?.localeStrings?.name?.length >= 21 ? (
                   <Image
@@ -410,7 +410,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
               </>
             ) : (
               <>
-                {trackDetail?.localeStrings?.name?.length > 23 ? (
+                {trackDetail?.localeStrings?.name?.length >= 21 ? (
                   <Image
                     source={require("../../assets/images/previewBackground.png")}
                     style={[
@@ -432,70 +432,36 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
             <TouchableOpacity style={styles.backButton} onPress={handleBack}>
               <BackWhite width={18} color={Colors.touchResponsiveItems} />
             </TouchableOpacity>
-            {windowWidth < 380 ? (
-              <>
-                {trackDetail?.localeStrings?.name?.length >= 21 ? (
-                  <View style={styles.positionView}>
-                    <Text
-                      style={[styles.titleText, Typography.OnboardingType]}
-                      numberOfLines={2}
-                    >
-                      {trackDetail?.localeStrings?.name}
-                    </Text>
-                    <Text style={[styles.descriptionText, Typography.Label]}>
-                      {"in partnership with"}
-                    </Text>
-                  </View>
-                ) : (
-                  <View style={styles.positionView}>
-                    <Text
-                      style={[styles.titleText, Typography.OnboardingType]}
-                      numberOfLines={1}
-                    >
-                      {trackDetail?.localeStrings?.name}
-                    </Text>
-                    <Text style={[styles.descriptionText, Typography.Label]}>
-                      {"in partnership with"}
-                    </Text>
-                  </View>
-                )}
-              </>
-            ) : (
-              <>
-                {trackDetail?.localeStrings?.name?.length > 23 ? (
-                  <View style={styles.positionView}>
-                    <Text
-                      style={[styles.titleText, Typography.OnboardingType]}
-                      numberOfLines={2}
-                    >
-                      {trackDetail?.localeStrings?.name}
-                    </Text>
-                    <Text style={[styles.descriptionText, Typography.Label]}>
-                      {"in partnership with"}
-                    </Text>
-                  </View>
-                ) : (
-                  <View style={styles.positionView}>
-                    <Text
-                      style={[styles.titleText, Typography.OnboardingType]}
-                      numberOfLines={1}
-                    >
-                      {trackDetail?.localeStrings?.name}
-                    </Text>
-                    <Text style={[styles.descriptionText, Typography.Label]}>
-                      {`in partnership ${LanguageTranslation(
-                        "WITH",
-                        language[0]
-                      )}`}
-                    </Text>
-                  </View>
-                )}
-              </>
-            )}
+              {data?.track?.partnerTrue?.nodes?.length > 0? 
+                <View style={styles.positionView}>
+                  <Text
+                    style={[styles.titleText, Typography.OnboardingType]}
+                    numberOfLines={2}
+                  >
+                    {trackDetail?.localeStrings?.name}
+                  </Text>
+                  <Text style={[styles.descriptionText, Typography.Label]}>
+                    {`in partnership ${LanguageTranslation(
+                      "WITH",
+                      language[0]
+                    )}`}
+                  </Text>
+                </View>:
+                <View style={styles.positionView}>
+                  <Text
+                    style={[styles.titleText, Typography.OnboardingType]}
+                    numberOfLines={2}>
+                    {trackDetail?.localeStrings?.name}
+                  </Text>
+                  <Text style={[styles.descriptionText, Typography.Label]}>
+                    {displayOwner}
+                  </Text>
+                </View>
+              }
             <View>
               {
                 data?.track?.partnerTrue?.nodes?.length > 0 ? (
-                  <View style={{ marginTop: -20 }}>
+                  <View style={{ marginTop: trackDetail?.localeStrings?.name?.length >= 21 ? -20 : -10 }}>
                     <TrackPatners
                       labelStyle={[
                         { color: Colors.boldBlue, textTransform: "capitalize" },
@@ -615,7 +581,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
               <View
                 style={{
                   backgroundColor: Colors.waterGreen,
-                  marginTop: impactDataArray?.length > 0 ? 22 : 42,
+                  marginTop: impactDataArray?.length > 0 ? 21 : 42,
                 }}
               >
                 <Text style={[styles.projectTitle, Typography.HeadingSmall]}>
