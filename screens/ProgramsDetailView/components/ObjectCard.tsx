@@ -1,6 +1,6 @@
 import Colors from 'constants/Colors';
 import React, { useState } from 'react';
-import { View, Text, FlatList } from 'react-native';
+import { View, Text } from 'react-native';
 import { useRecoilState } from 'recoil';
 import { LanguageData } from 'services/state';
 import { LanguageTranslation } from 'utils/LanguageData';
@@ -14,7 +14,7 @@ interface Props {
   ObjectImpact?: any;
   loading?: boolean
 }
-const ObjectCard: React.FC<Props> = ({ data, ObjectImpact, loading }) => {
+const ObjectCard: React.FC<Props> = ({ data, ObjectImpact }) => {
   const language = useRecoilState(LanguageData);
   const [impactData, setImpactData] = useState([]);
 
@@ -26,19 +26,19 @@ const ObjectCard: React.FC<Props> = ({ data, ObjectImpact, loading }) => {
 
   const getImpactUnitValue = (impact: any) => {
     let DataArray: any = [];
-    let count: number = 0;
+    let count: any = 0;
     let imp;
-    const data = impact?.type?.impactsByImpactObjectTypeId?.nodes?.find(({ dataTags }) =>
+    const data = impact?.type?.impactsByImpactObjectTypeId?.nodes?.find(({dataTags}:any) =>
       dataTags?.find((item: any) => item === 'order-1')
     );
-    const result = impactData?.filter((item) => item?.id === impact?.id);
+    const result = impactData?.filter((item:any) => item?.id === impact?.id);
     if (result) {
-      result?.map((val) =>
+      result?.map((val:any) =>
         val?.userActions?.nodes?.map((vals: any) =>
           vals?.userActionItems?.nodes?.map((items: any) => DataArray?.push(items))
         )
       );
-      DataArray.map(({ numeric }) => {
+      DataArray.map(({ numeric }:any) => {
         if (numeric) {
           count = parseFloat(count) + parseFloat(numeric);
         }
@@ -53,7 +53,7 @@ const ObjectCard: React.FC<Props> = ({ data, ObjectImpact, loading }) => {
   };
 
   const getDescription = (impact: any) => {
-    const data = impact?.type?.impactsByImpactObjectTypeId?.nodes?.find(({ dataTags }) =>
+    const data = impact?.type?.impactsByImpactObjectTypeId?.nodes?.find(({ dataTags }:any) =>
       dataTags?.find((item: any) => item === 'order-1')
     );
     if (data) {
@@ -62,7 +62,7 @@ const ObjectCard: React.FC<Props> = ({ data, ObjectImpact, loading }) => {
   };
 
   const getRichDescription = (impact: any) => {
-    const data = impact?.type?.impactsByImpactObjectTypeId?.nodes?.find(({ dataTags }) =>
+    const data = impact?.type?.impactsByImpactObjectTypeId?.nodes?.find(({ dataTags }:any) =>
       dataTags?.find((item: any) => item === 'order-1')
     );
     if (data) {
@@ -71,27 +71,18 @@ const ObjectCard: React.FC<Props> = ({ data, ObjectImpact, loading }) => {
   };
 
   return (
-    <>
-      <Text style={styles.objectTitle}>{LanguageTranslation('YOUR_PROJECTS', language[0])}</Text>
-      <Text style={styles.objectSubHeading}>
-        {LanguageTranslation('YOUR_PROJECTS_DESCRIPTION', language[0])}
-      </Text>
-      <FlatList
-        bounces={false}
-        scrollEnabled={false}
-        showsVerticalScrollIndicator={false}
-        data={data}
-        renderItem={({ item }: any) => {
-          return (
-            <>
+    <View>
+        <Text style={styles.objectTitle}>{LanguageTranslation('YOUR_PROJECTS', language[0])}</Text>
+        <Text style={styles.objectSubHeading}>
+          {LanguageTranslation('YOUR_PROJECTS_DESCRIPTION', language[0])}
+        </Text>
+        {data?.map((item_value:any)=>
+            <View key={item_value?.id}>
               <Text style={styles.objectDes}>
-                {LanguageTranslation(item?.objectType, language[0]) || item?.objectType}
+                {LanguageTranslation(item_value?.objectType, language[0]) || item_value?.objectType}
               </Text>
-              <FlatList
-                data={item?.nodes}
-                showsVerticalScrollIndicator={false}
-                renderItem={({ item }: any) => (
-                  <View>
+              {item_value?.nodes?.map((item:any)=>
+                <View key={item?.id}>
                     <View style={styles.objectContainer}>
                       <View style={styles.objectRow}>
                         <ProgressImage
@@ -125,15 +116,12 @@ const ObjectCard: React.FC<Props> = ({ data, ObjectImpact, loading }) => {
                         </View>
                       </View>
                     </View>
-                  </View>
-                )}
-              />
-            </>
-          );
-        }}
-        keyExtractor={(item: { id: string }) => item.id}
-      />
-    </>
+                </View>
+              )}
+
+            </View>
+          )}
+    </View>
   );
 };
 export default ObjectCard;

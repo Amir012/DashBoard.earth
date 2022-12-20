@@ -15,7 +15,7 @@ import Colors from 'constants/Colors';
 import Typography from 'constants/Typography';
 import { default as ProgressImage } from 'react-native-image-progress';
 import { ActivityIndicator } from 'react-native-paper';
-import Markdown from "react-native-markdown-renderer";
+import Markdown from "react-native-markdown-display";
 import { LanguageTranslation } from 'utils/LanguageData';
 
 interface Props {
@@ -85,11 +85,10 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
             navigation.navigate("Root");
         } else {
             createUserMembershipFortrack({
-                variables: { trackId: Data?.id, userId: loggedInUserId, joinedAt: new Date()},
+                variables: { trackId: Data?.id, userId: loggedInUserId, joinedAt: new Date() },
                 refetchQueries: [GET_PROGRAM_TRACKS],
             })
                 .then((response) => {
-                    console.log(response);
                     if (groupId) {
                         createGroupMembership({
                             variables: { userId: loggedInUserId, groupId },
@@ -102,7 +101,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
                     });
                     Segment?.cio?.track(loggedInUserId, {
                         name: "program - membership", data: {
-                            $track_name: Data?.localeStrings?.name,
+                            'Track Name': Data?.localeStrings?.name,
                         }
                     });
                     if (hasBranchDeepLinkValue === false && ParamsList?.trackId) {
@@ -125,13 +124,13 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
     };
 
     const NotificationPermision = async () => {
-        let permission:any;
-        let token:any;
-        let platform:any = Platform.OS;
-        try{
+        let permission: any;
+        let token: any;
+        let platform: any = Platform.OS;
+        try {
             permission = await Notifications.requestPermissionsAsync();
             token = (await Notifications.getDevicePushTokenAsync()).data;
-        }catch(error){
+        } catch (error) {
             //There is nothing to do for this case till now
         }
         if (permission?.status === "granted") {
@@ -147,7 +146,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
             Segment?.cio?.identify(loggedInUserId, {
                 "notifcations settings": "yes",
                 push_token: token || '',
-                email:loggedInUserEmail,
+                email: loggedInUserEmail,
             });
             Segment?.cio?.addDevice(loggedInUserId, token, platform, { primary: true });
         } else if (permission?.status === "denied") {
@@ -159,11 +158,11 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
                 name: "notifications preferences", data: {
                     "notifcations settings": "no",
                 }
-                });
+            });
             Segment?.cio?.identify(loggedInUserId, {
                 "notifcations settings": "no",
                 push_token: token || '',
-                email:loggedInUserEmail,
+                email: loggedInUserEmail,
             });
         }
     };

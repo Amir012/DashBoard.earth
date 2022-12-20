@@ -29,12 +29,7 @@ import { ActivityIndicator } from 'react-native-paper';
 import WhoCompleted from 'screens/ActionScreen/components/WhoCompleted';
 import { styles } from './styles';
 interface Props {
-  route: {
-    params: {
-      trackItem: null;
-      deepLink: null;
-    };
-  };
+  route: any;
   navigation: any;
 }
 
@@ -48,7 +43,7 @@ const ProgramLeaderDashboard: React.FC<Props> = ({ navigation, route }) => {
   const [verifyDataIs, setVerifyData] = React.useState([]);
   const getUserID = useRecoilValue(LoggedInUserId);
   const language = useRecoilState(LanguageData);
-  const getLocation = useRecoilValue(UserSavedLocation);
+  const getLocation = useRecoilValue<any>(UserSavedLocation);
   const setLocation = useSetRecoilState(UserSavedLocation);
 
   const [getUserLocation, { data: locationData }] = useLazyQuery(
@@ -83,48 +78,48 @@ const ProgramLeaderDashboard: React.FC<Props> = ({ navigation, route }) => {
       fetchPolicy: 'no-cache',
     });
 
-    React.useEffect(()=>{
-      if(!getLocation){
-          getUserLocation({
-            variables: { userId: getUserID },
-          });
-      }
-      else{
-        getWhoCompleted({
-          variables: {
-            location: {
-              type: 'Point',
-              coordinates: getLocation?.coordinates
-            },
-            trackId,
+  React.useEffect(() => {
+    if (!getLocation) {
+      getUserLocation({
+        variables: { userId: getUserID },
+      });
+    }
+    else {
+      getWhoCompleted({
+        variables: {
+          location: {
+            type: 'Point',
+            coordinates: getLocation?.coordinates
           },
-        });
-      }
-    },[getLocation, setLocation, getLocation])
+          trackId,
+        },
+      });
+    }
+  }, [getLocation, setLocation, getLocation])
 
-    React.useEffect(()=>{
-      if(locationData){
-        const location = {
-          type: 'Point',
-          coordinates: [
-            locationData?.userSettings?.nodes[0]?.location?.geojson
-              ?.coordinates[0],
-            locationData?.userSettings?.nodes[0]?.location?.geojson
-              ?.coordinates[1],
-          ],
-        };
-        setLocation(location);
-      }
-    },[locationData])
+  React.useEffect(() => {
+    if (locationData) {
+      const location = {
+        type: 'Point',
+        coordinates: [
+          locationData?.userSettings?.nodes[0]?.location?.geojson
+            ?.coordinates[0],
+          locationData?.userSettings?.nodes[0]?.location?.geojson
+            ?.coordinates[1],
+        ],
+      };
+      setLocation(location);
+    }
+  }, [locationData])
 
   React.useEffect(() => {
     if (!verifyLoading && verifyData) {
-      let verfiy:any = [];
+      let verfiy: any = [];
       verifyData?.group?.usersByGroupMemberEntityIdAndActorId?.nodes?.map(
-        (item:any) => {
-          item?.userActions?.nodes?.map((value:any) => {
-            value?.userActionItems?.nodes?.map((actionValue:any) => {
-              let isExist = verfiy?.find((existData:any)=> existData?.userActionId === value?.id)
+        (item: any) => {
+          item?.userActions?.nodes?.map((value: any) => {
+            value?.userActionItems?.nodes?.map((actionValue: any) => {
+              let isExist = verfiy?.find((existData: any) => existData?.userActionId === value?.id)
               if (!isExist && actionValue?.actionItem?.selfVerifiable === false) {
                 verfiy.push({
                   trackName: value?.track?.name,
@@ -136,7 +131,7 @@ const ProgramLeaderDashboard: React.FC<Props> = ({ navigation, route }) => {
           });
         }
       );
-      verfiy?.sort(function(a:any,b:any){
+      verfiy?.sort(function (a: any, b: any) {
         return Number(new Date(a?.updatedAt)) - Number(new Date(b?.updatedAt));
       });
       setVerifyData(verfiy);
@@ -145,103 +140,103 @@ const ProgramLeaderDashboard: React.FC<Props> = ({ navigation, route }) => {
 
   return (
     <View style={{ flex: 1, backgroundColor: Colors.newGroundGreen }}>
-      <View style={{marginTop:35}}/>
-        <View style={styles.dashboardMain}>
-          <ScrollView bounces={false} showsVerticalScrollIndicator={false}>
-            <Image
-              style={styles.dashboardImg}
-              source={require('../../assets/images/leaderBackground.png')}
+      <View style={{ marginTop: 35 }} />
+      <View style={styles.dashboardMain}>
+        <ScrollView bounces={false} showsVerticalScrollIndicator={false}>
+          <Image
+            style={styles.dashboardImg}
+            source={require('../../assets/images/leaderBackground.png')}
+          />
+          <TouchableOpacity
+            style={styles.dashboardBackButton}
+            onPress={() => navigation.goBack()}
+          >
+            <Ionicons
+              name='chevron-back-outline'
+              size={30}
+              color={Colors.warmNaturalType}
             />
-            <TouchableOpacity
-              style={styles.dashboardBackButton}
-              onPress={() => navigation.goBack()}
+          </TouchableOpacity>
+          <View style={styles.dashboardPositionView}>
+            <Text
+              style={[styles.dashboardTitleText, Typography.Headinglarge]}
+              numberOfLines={2}
             >
-              <Ionicons
-                name='chevron-back-outline'
-                size={30}
-                color={Colors.warmNaturalType}
-              />
-            </TouchableOpacity>
-            <View style={styles.dashboardPositionView}>
-              <Text
-                style={[styles.dashboardTitleText, Typography.Headinglarge]}
-                numberOfLines={2}
-              >
-                {trackDetails?.localeStrings?.name}
-              </Text>
-              <Text style={[styles.dashboardDescriptionText, Typography.Label]}>
-                {displayName}
-              </Text>
-              <View style={{ marginTop: 13 }}>
-                {verifyLoading && WhoCompletedLoading ? (
-                  <ActivityIndicator
-                    color={Colors.warmNaturalType}
-                    size={'small'}
-                    style={{ position: 'absolute' }}
-                  />
-                ) : (
-                  <>
-                    {WhoCompletedData?.tracks?.nodes.length > 0 ? (
-                      <WhoCompleted
-                        completors={WhoCompletedData?.tracks?.nodes[0]?.groupsByTrackGroupTrackIdAndGroupId?.nodes[0]?.groupMembersByEntityId?.nodes.map(
-                          (a:any) => a.actor
-                        )}
-                        totalCount={
-                          WhoCompletedData?.tracks?.nodes[0]
-                            ?.groupsByTrackGroupTrackIdAndGroupId?.nodes[0]
-                            ?.groupMembersByEntityId?.totalCount ?? 'undefined'
-                        }
-                        labelStyle={{ color: Colors.warmNaturalType }}
-                      />
-                    ) : null}
-                  </>
-                )}
-              </View>
-            </View>
-            <View style={styles.dashboardTabView}>
-              <Text
-                style={[styles.dashboardActivityTitle, Typography.HeadingSmall]}
-              >
-                {LanguageTranslation('YOUR_PROGRAM_ACTIVITY', language[0])}
-              </Text>
-              {verifyLoading ? (
+              {trackDetails?.localeStrings?.name}
+            </Text>
+            <Text style={[styles.dashboardDescriptionText, Typography.Label]}>
+              {displayName}
+            </Text>
+            <View style={{ marginTop: 13 }}>
+              {verifyLoading && WhoCompletedLoading ? (
                 <ActivityIndicator
-                  color={Colors.boldGreenGround}
+                  color={Colors.warmNaturalType}
                   size={'small'}
-                  style={{ flex: 1, alignSelf: 'center', marginVertical: 100 }}
+                  style={{ position: 'absolute' }}
                 />
               ) : (
-                <ProgramTabBar
-                  userData={data}
-                  actionData={actionData}
-                  verifyData={verifyDataIs}
-                  trackName={trackName}
-                  groupName={groupName}
-                >
-                  {(selectedTab: string) => {
-                    switch (selectedTab) {
-                      case TABS.MEMBERS:
-                        return <ProgramMemberTab userData={data} />;
-                      case TABS.PROGRESS:
-                        return <ProgressTab userData={actionData} />;
-                      case TABS.VERIFY:
-                        return (
-                          <VerifyTab
-                            userData={verifyDataIs}
-                            trackId={trackId}
-                            groupId={groupId}
-                            trackName={trackName}
-                            groupName={groupName}
-                          />
-                        );
-                      default:
-                    }
-                  }}
-                </ProgramTabBar>
+                <>
+                  {WhoCompletedData?.tracks?.nodes.length > 0 ? (
+                    <WhoCompleted
+                      completors={WhoCompletedData?.tracks?.nodes[0]?.groupsByTrackGroupTrackIdAndGroupId?.nodes[0]?.groupMembersByEntityId?.nodes.map(
+                        (a: any) => a.actor
+                      )}
+                      totalCount={
+                        WhoCompletedData?.tracks?.nodes[0]
+                          ?.groupsByTrackGroupTrackIdAndGroupId?.nodes[0]
+                          ?.groupMembersByEntityId?.totalCount ?? 'undefined'
+                      }
+                      labelStyle={{ color: Colors.warmNaturalType }}
+                    />
+                  ) : null}
+                </>
               )}
             </View>
-          </ScrollView>
-        </View>
+          </View>
+          <View style={styles.dashboardTabView}>
+            <Text
+              style={[styles.dashboardActivityTitle, Typography.HeadingSmall]}
+            >
+              {LanguageTranslation('YOUR_PROGRAM_ACTIVITY', language[0])}
+            </Text>
+            {verifyLoading ? (
+              <ActivityIndicator
+                color={Colors.boldGreenGround}
+                size={'small'}
+                style={{ flex: 1, alignSelf: 'center', marginVertical: 100 }}
+              />
+            ) : (
+              <ProgramTabBar
+                userData={data}
+                actionData={actionData}
+                verifyData={verifyDataIs}
+                trackName={trackName}
+                groupName={groupName}
+              >
+                {(selectedTab: string) => {
+                  switch (selectedTab) {
+                    case TABS.MEMBERS:
+                      return <ProgramMemberTab userData={data} />;
+                    case TABS.PROGRESS:
+                      return <ProgressTab userData={actionData} />;
+                    case TABS.VERIFY:
+                      return (
+                        <VerifyTab
+                          userData={verifyDataIs}
+                          trackId={trackId}
+                          groupId={groupId}
+                          trackName={trackName}
+                          groupName={groupName}
+                        />
+                      );
+                    default:
+                  }
+                }}
+              </ProgramTabBar>
+            )}
+          </View>
+        </ScrollView>
+      </View>
     </View>
   );
 };

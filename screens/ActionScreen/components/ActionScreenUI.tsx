@@ -14,7 +14,7 @@ import AudioAction from './Audio';
 import { LanguageTranslation } from 'utils/LanguageData';
 import RegularText from 'components/RegularText';
 import { IsCalenderEnabled } from './CalendarStep';
-import Markdown from 'react-native-markdown-renderer';
+import Markdown from 'react-native-markdown-display';
 import numToWords from 'utils/numToWords';
 import Step from './Step';
 import Button from 'components/Button';
@@ -44,10 +44,10 @@ const ActionScreenUI = ({
   isCompletedAllRequiredSteps,
   handleSubmit,
   notificationStep,
-}) => {
+}:any) => {
   const language = useRecoilState(LanguageData);
   const navigation = useNavigation();
-  const buttonEnabled = (isMultiSteps) => {
+  const buttonEnabled = (isMultiSteps:any) => {
     return isMultiSteps ? buttonDisabled : false;
   };
 
@@ -63,22 +63,22 @@ const ActionScreenUI = ({
     }
   }, [data]);
 
-  const handleCheckBoxStatus = (resultvalue, notification) => {
+  const handleCheckBoxStatus = (resultvalue:any, notification:any) => {
     let statusIs = 'unchecked'
-    if(resultvalue === false){
-      if(completedSteps.indexOf(notification.id) > -1){
+    if (resultvalue === false) {
+      if (completedSteps.indexOf(notification.id) > -1) {
         statusIs = 'checked';
       }
-    }else if(resultvalue.complete){
+    } else if (resultvalue.complete) {
       statusIs = 'checked';
     }
     return statusIs;
   };
 
-  const getIsActive = (result,step) =>{
+  const getIsActive = (result, step) => {
     return result.complete === false
-                        ? completedSteps.indexOf(step.id) > -1
-                        : result.complete
+      ? completedSteps.indexOf(step.id) > -1
+      : result.complete
   }
 
   return (
@@ -94,8 +94,8 @@ const ActionScreenUI = ({
           totalCount={data?.action?.userActions?.totalCount ?? undefined}
         />
         {data?.action?.timeRequired === null ||
-        (data?.action?.timeRequired?.hours === 0 &&
-          data?.action?.timeRequired?.minutes === 0) ? null : (
+          (data?.action?.timeRequired?.hours === 0 &&
+            data?.action?.timeRequired?.minutes === 0) ? null : (
           <Duration
             textStyle={{
               color: Colors.lightGround400,
@@ -116,7 +116,7 @@ const ActionScreenUI = ({
       />
       {steps?.map((step) => {
         return (
-          <>
+          <View key={step?.id}>
             {step?.itemType?.name === 'Video' && step?.url ? (
               <WebView
                 style={styles.webView}
@@ -135,7 +135,7 @@ const ActionScreenUI = ({
                 }}
               />
             ) : null}
-          </>
+          </View>
         );
       })}
       <RegularText style={styles.source}>
@@ -180,24 +180,24 @@ const ActionScreenUI = ({
               }
             });
             return (
-              <>
+              <View key={step?.id}>
                 {step?.itemType?.name.trim() != 'Add To Calendar' &&
-                step?.itemType?.name?.trim() != 'Video' &&
-                step?.itemType?.name?.trim() != 'audio' &&
-                step?.itemType?.slug?.trim() != 'update-object-avatar-image' &&
-                step?.itemType?.slug?.trim() != 'action-congratulation-impact' &&
-                step?.itemType?.slug?.trim() != 'notification-request' &&
-                step?.itemType?.slug?.trim() != 'action-congratulation-impact-you-screen' ? (
+                  step?.itemType?.name?.trim() != 'Video' &&
+                  step?.itemType?.name?.trim() != 'audio' &&
+                  step?.itemType?.slug?.trim() != 'update-object-avatar-image' &&
+                  step?.itemType?.slug?.trim() != 'action-congratulation-impact' &&
+                  step?.itemType?.slug?.trim() != 'notification-request' &&
+                  step?.itemType?.slug?.trim() != 'action-congratulation-impact-you-screen' ? (
                   <Step
                     key={step?.id}
                     title={step?.localeStrings?.callToAction || 'No description'}
                     timeRequired={step?.timeRequired}
                     onPressItem={() => handlePressStep(step)}
                     stepData={step?.itemType?.slug}
-                    isActive={getIsActive(result,step)}
+                    isActive={getIsActive(result, step)}
                   />
                 ) : null}
-              </>
+              </View>
             );
           })}
         </View>
@@ -211,14 +211,14 @@ const ActionScreenUI = ({
             }
           });
           return (
-            <View style={styles.settingModal}>
+            <View style={styles.settingModal} key={notification.id}>
               <Checkbox.Android
                 disabled={result.complete}
                 onPress={() => handleCheckBoxPress(settingModal)}
                 status={handleCheckBoxStatus(result, notification)}
                 checkBoxColor={Colors.boldBlue}
               />
-              <Text style={{ marginLeft: 10,alignSelf:'center', color: Colors.boldBlue }}>
+              <Text style={{ marginLeft: 10, alignSelf: 'center', color: Colors.boldBlue }}>
                 {result?.actionItem?.localeStrings?.callToAction}
               </Text>
             </View>

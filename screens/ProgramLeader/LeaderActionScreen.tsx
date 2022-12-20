@@ -1,35 +1,48 @@
 import React, { useEffect, useState } from 'react';
-import { ScrollView, Image, View, TouchableOpacity, Text } from 'react-native';
+import { ScrollView, Image, View, TouchableOpacity, Text, ImageBackground, TextInput, Platform, KeyboardAvoidingView, TouchableWithoutFeedback, Keyboard } from 'react-native';
 import { default as ProgressImage } from 'react-native-image-progress';
 import { Ionicons } from '@expo/vector-icons';
 import Typography from 'constants/Typography';
 import Approve from 'assets/svg/approve.svg';
 import ApproveShort from 'assets/svg/shortApprove.svg';
 import Reject from 'assets/svg/reject.svg';
+import CrossWhite from 'assets/svg/CrossWhite.svg';
 import RejectShort from 'assets/svg/rejectShort.svg';
 import { LanguageTranslation } from 'utils/LanguageData';
-import { useRecoilState, useRecoilValue } from 'recoil';
-import { LanguageData, LoggedInUserId } from 'services/state';
+import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
+import { LanguageData, localLeaderNotesArray, LoggedInUserId } from 'services/state';
 import { ActivityIndicator } from 'react-native-paper';
 import { styles } from './styles';
 import Colors from 'constants/Colors';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 import Button from 'components/Button';
 import { analytics } from 'services/analytics';
 import { useSegment } from 'hooks/useSegment';
 import {
   CREATE_USER_ACTION_ITEM_VERIFICATION,
   GET_NEED_TO_VERIFY_ACTIONS,
+  REJECT_LOCALE_LEADER_ACTION,
 } from 'modules/Program';
 import { useMutation, useQuery } from '@apollo/client';
 import { CURRENT_USER_DATA } from 'modules/Auth';
 import Input from 'components/Input';
+import LoadingButton from 'components/LoadinButton';
+
+interface Props {
+  navigation: any;
+  route: any
+}
 
 const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
-  const [stepDataValue, setStepDataValue] = useState({});
+  const [stepDataValue, setStepDataValue] = useState<any>({});
   const [loading, setLoading] = useState(false);
   const [userName, setUserName] = useState('');
   const loggedInUserId = useRecoilValue(LoggedInUserId);
+  const [totalChar, setTotalChar] = useState(0);
+  const [rejectionNotes, setNotes] = useState('');
   const { Segment } = useSegment();
+  const setLocalLeaderNotesArray = useSetRecoilState<any>(localLeaderNotesArray);
+  const getLocalLeaderNotesArray = useRecoilValue<any>(localLeaderNotesArray);
   const { stepData, allStepsData, actionRecord, groupId, trackId, actionData } =
     route?.params;
   const [allSteps, setAllStepsData] = useState(allStepsData);
@@ -39,21 +52,23 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
     fetchPolicy: 'network-only',
   });
 
-  useEffect(()=>{
+  useEffect(() => {
     analyticsCall('action item verification started', stepData);
-  },[stepData])
+  }, [stepData])
 
-  const analyticsCall = (string: any, stepDataResult: any) =>{
+  const analyticsCall = (string: any, stepDataResult: any) => {
     analytics.track(string, {
       $action_title: stepDataResult?.action?.localeStrings?.title || '',
       $action_item_title: stepDataResult?.actionItem?.localeStrings?.callToAction || '',
       $track_name: actionData?.track?.localeStrings?.name || ''
     });
-    Segment?.cio?.track(loggedInUserId,{name:string, data:{
-      $action_title: stepDataResult?.action?.localeStrings?.title || '',
-      $action_item_title: stepDataResult?.actionItem?.localeStrings?.callToAction || '',
-      $track_name: actionData?.track?.localeStrings?.name || ''  
-    }});
+    Segment?.cio?.track(loggedInUserId, {
+      name: string, data: {
+        $action_title: stepDataResult?.action?.localeStrings?.title || '',
+        $action_item_title: stepDataResult?.actionItem?.localeStrings?.callToAction || '',
+        $track_name: actionData?.track?.localeStrings?.name || ''
+      }
+    });
   }
 
   useEffect(() => {
@@ -73,6 +88,8 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
   }, [userData]);
 
   const handleBackNavigation = () => {
+    setTotalChar(0);
+    setNotes('')
     navigation.navigate('ProgramLeaderActionScreen', {
       actionRecord,
       trackId,
@@ -80,17 +97,17 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
     });
   };
 
-  const setNextItem = (itemValue, string, indexZero) => {
+  const setNextItem = (itemValue: any, string: any, indexZero: any) => {
     setBtnView('');
     if (string === 'next') {
       const stepIndex = allSteps?.findIndex(
-        (item) => item?.id === itemValue?.id
+        (item: any) => item?.id === itemValue?.id
       );
       let stepDataIs = allSteps?.find(
-        (item) => item?.id === allSteps[stepIndex + 1]?.id
+        (item: any) => item?.id === allSteps[stepIndex + 1]?.id
       );
       if (indexZero) {
-        stepDataIs = allSteps?.find((item) => item?.id === allSteps[0]?.id);
+        stepDataIs = allSteps?.find((item: any) => item?.id === allSteps[0]?.id);
       }
       if (stepDataIs?.verified === stepDataIs?.rejected) {
         if (allSteps.length > stepIndex + 1) {
@@ -100,7 +117,7 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
         }
       } else {
         const totalComplete = allSteps?.filter(
-          (item) => item?.verified !== item?.rejected
+          (item: any) => item?.verified !== item?.rejected
         );
         if (totalComplete?.length === allSteps?.length) {
           handleBackNavigation();
@@ -109,7 +126,7 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
         }
       }
     } else {
-      const stepDataIs = allSteps?.find((item) => item?.id === itemValue?.id);
+      const stepDataIs = allSteps?.find((item: any) => item?.id === itemValue?.id);
       setStepDataValue(stepDataIs);
     }
   };
@@ -125,7 +142,10 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const [approveLocaleAction] = useMutation(
     CREATE_USER_ACTION_ITEM_VERIFICATION
   );
-
+  const [RejectLocaleAction] = useMutation(
+    REJECT_LOCALE_LEADER_ACTION
+  )
+  
   const handleNavigation = async (status: string) => {
     setLoading(true);
     if (status === 'Success') {
@@ -140,7 +160,7 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
       analyticsCall('action item verification approved', stepDataValue);
       let dataIs = allSteps;
       let updateAllsteps = allSteps?.findIndex(
-        (item) => item?.id === stepDataValue?.id
+        (item: any) => item?.id === stepDataValue?.id
       );
       dataIs[updateAllsteps] = {
         ...stepDataValue,
@@ -151,18 +171,23 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
       setLoading(false);
       setBtnView('Approve');
     } else {
-      await approveLocaleAction({
+      await RejectLocaleAction({
         variables: {
           userActionItemId: stepDataValue?.id,
           verified: false,
           reject: true,
+          notes: rejectionNotes
         },
         refetchQueries: [GET_NEED_TO_VERIFY_ACTIONS],
       });
+      let emptyArray: any = [];
+      getLocalLeaderNotesArray?.map((item: any)=> emptyArray.push(item))
+      emptyArray.push(rejectionNotes);
+      setLocalLeaderNotesArray(emptyArray);
       analyticsCall('action item verification rejected', stepDataValue);
       let dataIs = allSteps;
       let updateAllsteps = allSteps?.findIndex(
-        (item) => item?.id === stepDataValue?.id
+        (item: any) => item?.id === stepDataValue?.id
       );
       dataIs[updateAllsteps] = {
         ...stepDataValue,
@@ -171,7 +196,9 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
       };
       setAllStepsData([...dataIs]);
       setLoading(false);
-      setBtnView('Reject');
+      setNextItem(stepDataValue, 'next', false);
+      setTotalChar(0);
+      setNotes('');
     }
   };
 
@@ -184,6 +211,9 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
           width: '100%',
         }}
       />
+      <KeyboardAvoidingView
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
+        style={{flex:1}}>
       <View
         style={{
           flex: 1,
@@ -192,6 +222,7 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
       >
         <ScrollView
           style={{ flexGrow: 1, marginTop: 7 }}
+          keyboardShouldPersistTaps='handled'
           showsVerticalScrollIndicator={false}
           bounces={false}
         >
@@ -204,14 +235,16 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
           {formDataEnabled ? (
             <>
               {stepDataValue?.userForms?.nodes[0]?.userAnswers?.nodes?.map(
-                (item) => {
+                (item: any) => {
                   return (
-                    <Input
-                      label={item?.question?.localeStrings?.label}
-                      inputStyle={styles.input}
-                      value={item?.text}
-                      editable={false}
-                    />
+                    <View key={item?.id}>
+                      <Input
+                        label={item?.question?.localeStrings?.label}
+                        inputStyle={styles.input}
+                        value={item?.text}
+                        editable={false}
+                      />
+                    </View>
                   );
                 }
               )}
@@ -245,36 +278,87 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
                 style={styles.leaderApproveBtn}
               />
               <TouchableOpacity
-                style={{ alignSelf: 'center' }}
+                style={{ alignSelf: 'center', flexDirection:'row' }}
                 onPress={() => handleBackNavigation()}
               >
+                <MaterialCommunityIcons
+                  style={{ marginTop: 15 }}
+                  name='chevron-left'
+                  size={24}
+                  color={Colors.black}
+                />
                 <Text style={styles.leaderApproveReturnBtn}>
-                  {'< Return to action page'}
+                  {LanguageTranslation('LOCAL_LEADER_RETURN', language[0])}
                 </Text>
               </TouchableOpacity>
             </View>
           ) : btnView === 'Reject' ? (
-            <View style={styles.leaderApproveView}>
-              <View style={styles.leaderApproveRowView}>
-                <RejectShort />
-                <Text style={styles.leaderApproveHeading}>
-                  {`Item has been Rejected by \n${userName}`}
-                </Text>
+            <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
+              <View style={styles.leaderRejectView}>
+                <ImageBackground
+                  source={require("../../assets/images/RejectBackground.png")}
+                  style={styles.leaderRejectImage}
+                  borderTopLeftRadius={15}
+                  borderTopRightRadius={15}
+                >
+                  <View style={styles.leaderRejectRowView}>
+                    <RejectShort />
+                    <Text style={styles.leaderRejectText}>
+                      {LanguageTranslation('LOCAL_LEADER_MESSAGE', language[0])}
+                    </Text>
+                    <TouchableOpacity onPress={() => handleBackNavigation()}>
+                      <CrossWhite />
+                    </TouchableOpacity>
+                  </View>
+                </ImageBackground>
+                <View style={{marginTop:20, marginHorizontal:26, borderRadius:5, borderWidth:1}}>
+                  <TextInput
+                    maxLength={140}
+                    style={styles.leaderRejectInputView}
+                    placeholder={LanguageTranslation('LOCAL_LEADER_EXPLAIN', language[0])}
+                    placeholderTextColor={Colors.iconGray}
+                    value={rejectionNotes}
+                    keyboardType={'default'}
+                    blurOnSubmit={true}
+                    returnKeyType={'next'}
+                    onChangeText={(text) => {
+                      setTotalChar(text?.length)
+                      setNotes(text)
+                    }}
+                    underlineColorAndroid='transparent'
+                    multiline={true}
+                    numberOfLines={3}
+                  />
+                  <Text style={{paddingHorizontal:10, paddingBottom:10, color:Colors.iconGray ,textAlign:'right'}}>{totalChar}/140</Text>
+                </View>
+                {loading ? (
+                  <LoadingButton
+                    containerStyle={styles.leaderRejectBtn}
+                  />
+                ) : (
+                  <Button
+                    onPress={() => handleNavigation('Reject')}
+                    label={LanguageTranslation('LOCAL_LEADER_SAVE_GO', language[0])}
+                    style={styles.leaderRejectBtn}
+                    disabled={!rejectionNotes}
+                  />
+                )}
+                <TouchableOpacity
+                  style={{ alignSelf: 'center', flexDirection:'row', marginBottom: 24, marginTop: 20 }}
+                  onPress={() => handleBackNavigation()}
+                >
+                  <MaterialCommunityIcons
+                    style={{ marginTop: -2 }}
+                    name='chevron-left'
+                    size={24}
+                    color={Colors.black}
+                  />
+                  <Text style={styles.leaderRejectReturnBtn}>
+                    {LanguageTranslation('LOCAL_LEADER_RETURN', language[0])}
+                  </Text>
+                </TouchableOpacity>
               </View>
-              <Button
-                onPress={() => setNextItem(stepDataValue, 'next', false)}
-                label='Next Item'
-                style={styles.leaderApproveBtn}
-              />
-              <TouchableOpacity
-                style={{ alignSelf: 'center' }}
-                onPress={() => handleBackNavigation()}
-              >
-                <Text style={styles.leaderApproveReturnBtn}>
-                  {'< Return to action page'}
-                </Text>
-              </TouchableOpacity>
-            </View>
+            </TouchableWithoutFeedback>
           ) : (
             <>
               {loading ? (
@@ -310,7 +394,7 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
                   >
                     <TouchableOpacity
                       style={{ alignSelf: 'flex-end' }}
-                      onPress={() => handleNavigation('Reject')}
+                      onPress={() => setBtnView('Reject')}
                     >
                       <View style={{ alignSelf: 'center' }}>
                         <Reject />
@@ -326,6 +410,7 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
           )}
         </View>
       </View>
+      </KeyboardAvoidingView>
       <Image
         source={require('../../assets/images/leaderHeader.png')}
         style={styles.leaderbackImg}

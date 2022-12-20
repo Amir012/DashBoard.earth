@@ -37,8 +37,12 @@ export const getTrackList = (OrgListValue) => {
   });
   array.filter((item, index) => {
     if (count === 0) {
-      if (!item?.action?.userActions?.nodes[0]?.complete) {
-        if (item?.action?.userActions?.nodes[0]?.actionStarted) indexValue = index;
+      let indexNo = 0;
+      if(item?.action?.userActions?.nodes?.length > 1 && item?.action?.userActions?.nodes[0]?.complete === false && item?.action?.userActions?.nodes[0]?.actionStarted === null){
+        indexNo = 1
+      }
+      if (!item?.action?.userActions?.nodes[indexNo]?.complete) {
+        if (item?.action?.userActions?.nodes[indexNo]?.actionStarted) indexValue = index;
         else indexValue = index;
         count++;
       }
@@ -67,24 +71,43 @@ export const CallDeepLinkAnalytic = (memberData, loggedInUserId) => {
   }
 };
 
-export const getLocaleLeaderData = (localeLeaderData, data) => {
+export const getResidentLocaleLeaderData = (localeLeaderData, data, loggedInUserId) => {
+    let array = [];
+    if (localeLeaderData) {
+      const isLeaderData =
+        localeLeaderData?.tracks?.nodes[0]?.groupsByTrackGroupTrackIdAndGroupId?.nodes?.find(
+          (item) => item?.groupMembershipsByEntityId?.nodes?.length > 0
+        );
+      if (isLeaderData) {
+        array.push(isLeaderData?.groupMembershipsByEntityId);
+      } else if (
+        data?.track?.groupsByTrackGroupTrackIdAndGroupId?.nodes?.length > 0 &&
+        data?.track?.groupsByTrackGroupTrackIdAndGroupId?.nodes[0]?.groupMembershipsByEntityId?.nodes
+          ?.length > 0
+      ) {
+        array.push(
+          data?.track?.groupsByTrackGroupTrackIdAndGroupId?.nodes[0]?.groupMembershipsByEntityId
+        );
+      }
+    }
+    let localeData = {
+      localeLeaderArray: array,
+    };
+    return localeData;
+  };
+  
+
+export const getLocaleLeaderData = (localeLeaderData, data, loggedInUserId) => {
   let array = [];
   if (localeLeaderData) {
-    const isLeaderData =
       localeLeaderData?.tracks?.nodes[0]?.groupsByTrackGroupTrackIdAndGroupId?.nodes?.find(
-        (item) => item?.groupMembershipsByEntityId?.nodes?.length > 0
+        (item) => item?.groupMembershipsByEntityId?.nodes?.find((value)=> 
+        {
+          if(value?.actor?.id === loggedInUserId){
+            array.push({...value,groupName: item?.name});
+          }
+        })
       );
-    if (isLeaderData) {
-      array.push(isLeaderData?.groupMembershipsByEntityId);
-    } else if (
-      data?.track?.groupsByTrackGroupTrackIdAndGroupId?.nodes?.length > 0 &&
-      data?.track?.groupsByTrackGroupTrackIdAndGroupId?.nodes[0]?.groupMembershipsByEntityId?.nodes
-        ?.length > 0
-    ) {
-      array.push(
-        data?.track?.groupsByTrackGroupTrackIdAndGroupId?.nodes[0]?.groupMembershipsByEntityId
-      );
-    }
   }
   let localeData = {
     localeLeaderArray: array,

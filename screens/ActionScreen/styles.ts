@@ -3,15 +3,17 @@ import Colors from 'constants/Colors';
 import Typography from 'constants/Typography';
 
 export const mdStyles = StyleSheet.create({
+  heading1: {
+    ...Typography.HeadingSmall,
+    textTransform: 'uppercase',
+    letterSpacing: 0.5,
+    color: Colors.mainlyGreen,
+  },
   heading2: {
     ...Typography.Actiontitles,
     textTransform: 'uppercase',
-    color: Colors.boldBlue,
     letterSpacing: 0.5,
-    marginBottom: 0,
-  },
-  checkbox: {
-    paddingBottom: 20,
+    color: Colors.mainlyGreen,
   },
   heading3: {
     fontSize: 13,
@@ -21,12 +23,19 @@ export const mdStyles = StyleSheet.create({
     marginBottom: 0,
   },
   list_item: {
-    color: 'white',
+    color: 'black',
+    paddingVertical: 10
   },
-  text: {
+  bullet_list: {
+    marginVertical: 10
+  },
+  body: {
     ...Typography.Bodyregular,
     color: Colors.mainlyGreen,
     marginBottom: 0, // DO NOT CHANGE THIS, it breaks the design
+  },
+  checkbox: {
+    paddingBottom: 20,
   },
 });
 
@@ -213,7 +222,7 @@ export const styles = StyleSheet.create({
   congratsScroll: {
     flexGrow: 1,
     backgroundColor: Colors.secondrySkyGround,
-    marginTop:20
+    marginTop: 20
   },
   congratsTitle: {
     ...Typography.HeadingMedium,
@@ -223,7 +232,7 @@ export const styles = StyleSheet.create({
     marginTop: 26,
   },
   congratsImg: {
-    resizeMode:'cover',
+    resizeMode: 'cover',
     width: '100%',
     height: 350,
   },
@@ -237,8 +246,8 @@ export const styles = StyleSheet.create({
   congratsButton: {
     alignSelf: 'center',
     width: "88%",
-    marginBottom:26,
-    marginTop:13,
+    marginBottom: 26,
+    marginTop: 13,
     backgroundColor: Colors.activeButtonColor,
   },
   multiTreeTitle: {

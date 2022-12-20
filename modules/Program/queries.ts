@@ -25,6 +25,7 @@ export const GET_GROUPS = gql`
 export const GET_PROGRAM_TRACK_MEMBERS = gql`
   query GetProgramTrackMembers($trackId: UUID!) {
     track(id: $trackId) {
+      id
       userTracks(
         condition: { isPartner: false }
         orderBy: CREATED_AT_DESC
@@ -33,6 +34,7 @@ export const GET_PROGRAM_TRACK_MEMBERS = gql`
       ) {
         totalCount
         nodes {
+          id
           user {
             displayName
             profilePicture
@@ -46,8 +48,10 @@ export const GET_PROGRAM_TRACK_MEMBERS = gql`
 export const GET_USER_MEMBERSHIP = gql`
   query getUserMemberships($id: UUID!) {
     user(id: $id) {
+      id
       membershipsByActorId {
         nodes {
+          id
           entity {
             displayName
           }
@@ -297,7 +301,9 @@ query programTracks($userId: UUID!, $location: GeoJSON) {
       ) {
         totalCount
         nodes {
+          id
           user {
+            id
             displayName
             profilePicture
           }
@@ -311,7 +317,9 @@ query programTracks($userId: UUID!, $location: GeoJSON) {
       ) {
         totalCount
         nodes {
+          id
           user {
+            id
             displayName
             profilePicture
           }
@@ -335,7 +343,6 @@ query programTracks($userId: UUID!, $location: GeoJSON) {
                 userProfile {
                   localLeaderInfo
                 }
-                displayName
                 profilePicture
               }
             }
@@ -545,7 +552,9 @@ export const GET_PROGRAM_WHO_COMPLETED = gql`
             groupMembersByEntityId {
               totalCount
               nodes {
+                id
                 actor {
+                  id
                   profilePicture
                   displayName
                 }
@@ -568,6 +577,7 @@ export const GET_PROGRAM_MEMBERS = gql`
           displayName
           profilePicture
           createdAt
+          id
         }
       }
     }
@@ -577,10 +587,12 @@ export const GET_PROGRAM_MEMBERS = gql`
 export const GET_PROGRAM_ACTION_IN_PROGRESS = gql`
   query getActionsInProgress($groupId: UUID!, $trackId: UUID!) {
     group(id: $groupId) {
+      id
       name
       usersByGroupMemberEntityIdAndActorId(orderBy: UPDATED_AT_DESC) {
         totalCount
         nodes {
+          id
           displayName
           userActions(
             condition: { complete: false, trackId: $trackId }
@@ -620,9 +632,11 @@ export const GET_PROGRAM_ACTION_IN_PROGRESS = gql`
 export const GET_NEED_TO_VERIFY_ACTIONS = gql`
   query getGroupActionsForVerification($groupId: UUID!, $trackId: UUID!) {
     group(id: $groupId) {
+      id
       usersByGroupMemberEntityIdAndActorId {
         totalCount
         nodes {
+          id
           displayName
           userActions(
             orderBy: UPDATED_AT_ASC
@@ -673,6 +687,7 @@ export const GET_NEED_TO_VERIFY_ACTIONS = gql`
                     nodes {
                       userAnswers {
                         nodes {
+                          id
                           question{
                             localeStrings{
                               label
@@ -739,30 +754,31 @@ export const GET_NEED_TO_VERIFY_ACTIONS = gql`
 `;
 
 export const GET_PROGRAM_IMPACTS_LIST = gql`
-query getProgramImpactsWithDataTags($trackId: UUID!) {
-  trackActions(condition: { trackId: $trackId }) {
-    nodes {
-      action {
-        title
-        userActions(condition: { complete: true, trackId: $trackId }) {
-          totalCount
-        }
-        impactsByActionImpactActionIdAndImpactId {
-          nodes {
-            impactUnitValue
-            description
-            name
-            id
-            dataTags
-            localeStrings{
+  query getProgramImpactsWithDataTags($trackId: UUID!) {
+    trackActions(condition: { trackId: $trackId }) {
+      nodes {
+        action {
+          id
+          title
+          userActions(condition: {verified: true, complete: true, trackId: $trackId }) {
+            totalCount
+          }
+          impactsByActionImpactActionIdAndImpactId {
+            nodes {
+              impactUnitValue
               description
+              name
+              id
+              dataTags
+              localeStrings{
+                description
+              }
             }
           }
         }
       }
     }
   }
-}
 `;
 
 export const GET_PROGRAM_OBJECT_CARE_ACTIONS = gql`
@@ -948,6 +964,7 @@ export const GET_PROGRAM_TRACK_ACTIONS = gql`
       ) {
         totalCount
         nodes {
+          id
           user {
             displayName
             profilePicture
@@ -969,7 +986,9 @@ export const GET_PROGRAM_TRACK_ACTIONS = gql`
           id
           groupMembershipsByEntityId(condition: { isOwner: true }) {
             nodes {
+              id
               actor {
+                id
                 profilePicture
                 userProfile {
                   localLeaderInfo
@@ -994,6 +1013,7 @@ export const GET_PROGRAM_TRACK_ACTIONS = gql`
       trackActions(orderBy: TRACK_ORDER_ASC) {
         nodes {
           action {
+            selfVerifiable
             startDate
             endDate
             localeStrings {
@@ -1017,7 +1037,9 @@ export const GET_PROGRAM_TRACK_ACTIONS = gql`
             ) {
               totalCount
               nodes {
+                id
                 user {
+                  id
                   displayName
                   profilePicture
                   userSetting {
@@ -1039,7 +1061,9 @@ export const GET_PROGRAM_TRACK_ACTIONS = gql`
             ) {
               totalCount
               nodes {
+                id
                 user {
+                  id
                   displayName
                   profilePicture
                   userSetting {
@@ -1048,8 +1072,11 @@ export const GET_PROGRAM_TRACK_ACTIONS = gql`
                 }
                 action {
                   title
+                  selfVerifiable
                 }
+                verified
                 complete
+                rejected
                 actionStarted
                 updatedAt
               }
@@ -1074,6 +1101,7 @@ export const GET_SOCIAL_ACTION_AND_IMPACT = gql`
       condition: { complete: true, trackId: $trackId }
     ) {
       nodes {
+        id
         updatedAt
         user {
           displayName
@@ -1093,6 +1121,7 @@ export const GET_SOCIAL_ACTION_AND_IMPACT = gql`
             filter: { dataTags: { contains: "order-1" } }
           ) {
             nodes {
+              id
               description
               impactUnitValue
             }

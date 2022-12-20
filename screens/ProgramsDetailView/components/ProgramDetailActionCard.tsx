@@ -75,6 +75,12 @@ const ProgramDetailActionCard: React.FC<Props> = ({
     }
   };
 
+  const getCompletorUser = (item:any) =>{
+    let array:any = [];
+    item?.action?.allUserActions?.nodes?.map((a:any) => array.push({...a.user, id:a.id}));
+    return array;
+  }
+
   return (
     <FlatList
       ref={reference}
@@ -89,7 +95,8 @@ const ProgramDetailActionCard: React.FC<Props> = ({
       horizontal={true}
       showsHorizontalScrollIndicator={false}
       contentContainerStyle={{ marginLeft: 10, paddingRight: 16 }}
-      data={completeActionsData}
+      data={completeActionsData || []}
+      keyExtractor={(item) => item?.action?.id || item?.id}
       renderItem={({ item }: any) => (
         <View style={{ flexDirection: 'row' }}>
           {item?.tag === 'Event' ? (
@@ -116,7 +123,7 @@ const ProgramDetailActionCard: React.FC<Props> = ({
                   data={data}
                   containerStyle={{ width: 273, marginHorizontal: 13 }}
                   trackTitle={data?.track?.owner?.displayName}
-                  completors={item?.action?.allUserActions?.nodes.map((a: any) => a.user)}
+                  completors={getCompletorUser(item)}
                   action={item?.action}
                   onPress={() => navigateToAction(item)}
                   screenName={'ProgramDetail'}
@@ -126,7 +133,6 @@ const ProgramDetailActionCard: React.FC<Props> = ({
           )}
         </View>
       )}
-      keyExtractor={(item: { id: string }) => item.id}
     />
   );
 };

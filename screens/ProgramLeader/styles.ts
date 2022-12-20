@@ -180,15 +180,6 @@ export const styles = StyleSheet.create({
     marginTop: 7,
     marginHorizontal: 26,
     flexDirection: 'row',
-    // position: 'absolute',
-    // top: 40,
-  },
-  leaderActionRowViewOne: {
-    marginTop: 7,
-    marginHorizontal: 26,
-    flexDirection: 'row',
-    position: 'absolute',
-    top: 40,
   },
   leaderResidentText: {
     width: '95%',
@@ -303,9 +294,9 @@ export const styles = StyleSheet.create({
     width: '70%',
     alignSelf: 'center',
   },
-  leaderLoadingState:{
+  leaderLoadingState: {
     marginVertical: 52,
-    paddingVertical:20,
+    paddingVertical: 20,
     width: '100%',
   },
   leaderBtnText: {
@@ -328,7 +319,6 @@ export const styles = StyleSheet.create({
     shadowOpacity: 0.27,
     shadowRadius: 4.65,
     elevation: 6,
-    // marginTop: 147,
   },
   leaderApproveRowView: {
     marginHorizontal: 26,
@@ -354,6 +344,75 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
     textDecorationLine: 'underline',
   },
+  leaderRejectView: {
+    width: '100%',
+    backgroundColor: Colors.warmNeutralGround,
+    position: 'absolute',
+    bottom: 0,
+    borderTopLeftRadius: 15,
+    borderTopRightRadius: 15,
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: 3,
+    },
+    shadowOpacity: 0.27,
+    shadowRadius: 4.65,
+    elevation: 6,
+    // marginTop: 147,
+  },
+  leaderRejectImage: {
+    width: '102%',
+    height: 140,
+    marginLeft: -10,
+    borderTopLeftRadius: 15,
+    borderTopRightRadius: 15,
+  },
+  leaderRejectRowView: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginHorizontal: 26,
+    marginTop: 32
+  },
+  leaderRejectText: {
+    ...Typography.SubHeader1,
+    marginHorizontal: 9,
+    color: Colors.warmNaturalType,
+    textAlign: 'center'
+  },
+  leaderRejectInput: {
+    backgroundColor: Colors.warmNeutralGround,
+    marginHorizontal: 26,
+    marginTop: 13,
+    borderRadius: 5,
+    borderWidth: 1,
+    borderColor: Colors.black,
+    height: 123,
+    textAlignVertical: 'top',
+    paddingHorizontal: 16,
+    ...Typography.Bodyregular
+  },
+  leaderRejectInputView: {
+    marginVertical:5,
+    backgroundColor: Colors.warmNeutralGround,
+    borderColor: Colors.black,
+    height: 103,
+    textAlignVertical: 'top',
+    paddingHorizontal: 16,
+    ...Typography.Bodyregular
+  },
+  leaderRejectBtn: {
+    backgroundColor: Colors.lightGreen,
+    marginHorizontal: 60,
+    marginTop: 24,
+  },
+  leaderRejectReturnBtn: {
+    ...Typography.BodyText,
+    color: Colors.primaryGround900,
+    textAlign: 'center',
+    textDecorationLine: 'underline',
+  },
 
   // Program Leader Action Screen
   leaderActionRowViewOne: {
@@ -366,15 +425,18 @@ export const styles = StyleSheet.create({
 });
 
 export const mdStyles = StyleSheet.create({
+  heading1: {
+    ...Typography.HeadingSmall,
+    textTransform: 'uppercase',
+    letterSpacing: 0.5,
+    color: Colors.mainlyGreen,
+  },
   heading2: {
     ...Typography.Actiontitles,
     textTransform: 'uppercase',
     color: Colors.boldBlue,
     letterSpacing: 0.5,
     marginBottom: 0,
-  },
-  checkbox: {
-    paddingBottom: 20,
   },
   heading3: {
     fontSize: 13,
@@ -386,9 +448,13 @@ export const mdStyles = StyleSheet.create({
   list_item: {
     color: 'white',
   },
-  text: {
+  bullet_list: {
+    marginVertical: 10
+  },
+  body: {
     ...Typography.Bodyregular,
     color: Colors.mainlyGreen,
     marginBottom: 0, // DO NOT CHANGE THIS, it breaks the design
+    marginHorizontal: 0
   },
 });

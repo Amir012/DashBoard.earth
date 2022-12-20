@@ -208,7 +208,7 @@ export const USER_INPUT_OBJECT_IMPACTS = gql`
       nodes {
         name
         id
-        userActions {
+        userActions(condition: {verified: true}) {
           totalCount
           nodes {
             userActionItems {
@@ -228,15 +228,22 @@ export const GET_USER_ACTIONS_TOTAL_COUNT = gql`
     userTracks(condition: { userId: $userId,isPartner: false },) {
       totalCount
       nodes{
+        id
         trackId
       }
     }
     user(id: $userId) {
       userActions(orderBy: CREATED_AT_DESC, first: $first, condition: { complete: true }) {
         totalCount
+        nodes{
+          id
+        }
       }
       userSavedActions(first: $first, offset: $offset, orderBy: UPDATED_AT_DESC) {
         totalCount
+        nodes{
+          id
+        }
       }
     }
   }
@@ -258,7 +265,7 @@ export const GET_ALL_USER_IMPACTS = gql`
                 localeStrings {
                   title
                 }
-                userActions(condition: {complete: true, userId: $userId }) {
+                userActions(condition: {verified: true, complete: true, userId: $userId }) {
                   totalCount
                 }
                 actionImpacts {

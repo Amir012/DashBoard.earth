@@ -6,6 +6,11 @@ import moment from 'moment';
 import { useSetRecoilState } from 'recoil';
 import { FromYouTab } from 'services/state';
 
+interface Props {
+  data: any;
+  onPress: any
+}
+
 const YourActionCard: React.FC<Props> = ({ data, onPress }) => {
   const setFromYouTab = useSetRecoilState(FromYouTab);
 

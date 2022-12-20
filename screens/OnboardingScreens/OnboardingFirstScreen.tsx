@@ -25,10 +25,15 @@ const OnboardingFirstScreen: React.FC<Props> = ({ navigation }) => {
     analytics.track('Signup clicked', {
       buttonClicked: 'SignUp',
     });
-    Segment?.cio?.trackAnonymous({name:'Signup clicked',
-      data:{
+    Segment?.cio?.trackAnonymous({
+      name: 'Signup clicked',
+      data: {
         buttonClicked: 'SignUp',
       }
+    });
+    analytics.track('onboarding - start');
+    Segment?.cio?.trackAnonymous({
+      name: 'onboarding - start'
     });
     navigation.navigate('SignUp');
   }, []);
@@ -37,17 +42,15 @@ const OnboardingFirstScreen: React.FC<Props> = ({ navigation }) => {
     analytics.track('SignIn clicked', {
       buttonClicked: 'SignIn',
     });
-    Segment?.cio?.trackAnonymous({name:'SignIn clicked',
-    data:{
-      buttonClicked: 'SignIn',
-    }
-  });
+    Segment?.cio?.trackAnonymous({
+      name: 'SignIn clicked',
+      data: {
+        buttonClicked: 'SignIn',
+      }
+    });
     navigation.navigate('SignIn');
   }, []);
 
-  const handlePressBack = () => {
-    //Doing nothing for the time being
-  };
   const handleLanguage = () => {
     setLanguageSelection(true);
   };
@@ -63,7 +66,6 @@ const OnboardingFirstScreen: React.FC<Props> = ({ navigation }) => {
           <HeaderLanguage
             right
             title={'DASHBOARD.EARTH'}
-            onPressBack={handlePressBack}
             onPressLangugae={handleLanguage}
           />
           <SelectLanguageModal

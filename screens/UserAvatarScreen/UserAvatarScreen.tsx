@@ -14,17 +14,20 @@ import * as ImageManipulator from 'expo-image-manipulator';
 import { useMutation } from '@apollo/client';
 import {
   CURRENT_USER_DATA,
-  CURRENT_USER_DATA_AND_TREES,
   USER_PROFILE_PICTURE,
 } from '../../modules/Auth';
-import { GET_ACTIONS } from '../../modules/Actions';
 import { ActivityIndicator } from 'react-native-paper';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { useRecoilState } from 'recoil';
 import { LanguageData } from 'services/state';
 import { styles } from './styles';
 
-const PhotoUploadScreen = ({ route, navigation }) => {
+interface Props {
+  route: any;
+  navigation: any
+}
+
+const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
   const language = useRecoilState(LanguageData);
   const { loggedInUserId } = route.params;
   const data = route?.params?.data?.getCurrentUser;
@@ -38,14 +41,14 @@ const PhotoUploadScreen = ({ route, navigation }) => {
     },
   });
 
-  const saveImage = async (img) => {
-    const generateRNFile = (uri, name) => {
+  const saveImage = async (img: any) => {
+    const generateRNFile = (uri: any, name: string) => {
       return uri
         ? new ReactNativeFile({
-            uri,
-            type: mime.lookup(uri) || 'image',
-            name,
-          })
+          uri,
+          type: mime.lookup(uri) || 'image',
+          name,
+        })
         : null;
     };
 
@@ -57,7 +60,7 @@ const PhotoUploadScreen = ({ route, navigation }) => {
     const files = generateRNFile(manipResult.uri, `picture-${Date.now()}`);
     setUploadingImage(true);
     updatePicture({
-      refetchQueries: [CURRENT_USER_DATA_AND_TREES, GET_ACTIONS, CURRENT_USER_DATA],
+      refetchQueries: [CURRENT_USER_DATA],
       variables: { userId: loggedInUserId, profilePicture: files },
     });
   };
@@ -99,7 +102,7 @@ const PhotoUploadScreen = ({ route, navigation }) => {
         if (buttonIndex === 1) {
           const { status } = await Camera.requestPermissionsAsync();
           if (status !== 'granted') {
-            const result = await ImagePicker.launchCameraAsync({
+            const result: any = await ImagePicker.launchCameraAsync({
               mediaTypes: ImagePicker.MediaTypeOptions.All,
               allowsEditing: true,
               aspect: [4, 3],
@@ -108,7 +111,7 @@ const PhotoUploadScreen = ({ route, navigation }) => {
             setImage(result.uri);
             await saveImage(result.uri);
           } else {
-            const result = await ImagePicker.launchCameraAsync({
+            const result: any = await ImagePicker.launchCameraAsync({
               mediaTypes: ImagePicker.MediaTypeOptions.All,
               allowsEditing: true,
               aspect: [4, 3],
@@ -143,7 +146,6 @@ const PhotoUploadScreen = ({ route, navigation }) => {
             ) : (
               <ProfilePicture
                 Styles={styles.profile}
-                navigation={navigation}
                 displayName={data?.displayName}
                 profilePicture={{ url: image }}
               />

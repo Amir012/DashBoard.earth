@@ -4,9 +4,6 @@ import Colors from 'constants/Colors';
 import { File } from 'modules/types';
 import TitleText from 'components/TitleText';
 import Typography from 'constants/Typography';
-import { LanguageTranslation } from 'utils/LanguageData';
-import { useRecoilState } from 'recoil';
-import { LanguageData } from 'services/state';
 interface Completor {
   id: string;
   displayName: string;
@@ -38,7 +35,6 @@ function stringToColor(string: string) {
 }
 
 const WhoCompleted: React.FC<Props> = ({ completors, totalCount, labelStyle, members }) => {
-  const language = useRecoilState(LanguageData);
   const moreCompletorsCount = totalCount - 3;
   return (
     <View style={{marginTop:10}}>

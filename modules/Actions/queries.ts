@@ -1,90 +1,5 @@
 import { gql } from '@apollo/client';
 
-export const GET_ACTIONS = gql`
-  query GetActions($limit: Int, $offset: Int) {
-    getCurrentUser {
-      id
-      profilePicture
-      displayName
-    }
-    actions(
-      first: $limit
-      offset: $offset
-      filter: { dataTags: { distinctFrom: "admin-preview" } }
-    ) {
-      totalCount
-      pageInfo {
-        endCursor
-        startCursor
-        hasNextPage
-      }
-      nodes {
-        userActions(condition: { verified: true }) {
-          nodes {
-            user {
-              displayName
-              profilePicture
-              userSetting {
-                zip
-              }
-            }
-          }
-          totalCount
-        }
-        localeStrings {
-          discoveryDescription
-          discoveryHeader
-          title
-          callToAction
-        }
-        url
-        discoveryDescription
-        discoveryHeader
-        endDate
-        id
-        photo
-        title
-        timeRequired {
-          minutes
-          hours
-        }
-        callToAction
-        trackActions {
-          nodes {
-            id
-            track {
-              name
-            }
-            trackOrder
-          }
-        }
-        url
-      }
-    }
-    userFilterActions: getCurrentUser {
-      userSavedActions {
-        nodes {
-          actionId
-        }
-      }
-      userPassActions {
-        nodes {
-          actionId
-        }
-      }
-      userActions(condition: { complete: true }) {
-        totalCount
-        nodes {
-          user {
-            username
-          }
-          actionId
-        }
-      }
-    }
-  }
-`;
-
 export const CALENDAR_TASK = gql`
   query getCalendarActionItem($actionId: UUID!) {
     actions(condition: { id: $actionId }) {
@@ -111,14 +26,15 @@ export const CALENDAR_TASK = gql`
 export const IMPACT_DETAILS = gql`
   query getImpactDetail($actionId: UUID!) {
     action(id: $actionId) {
+      id
       impactsByActionImpactActionIdAndImpactId {
         nodes {
+          id
           localeStrings {
             richDescription
             description
           }
           dataTags
-          id
           name
           impactType
           impactUnit {
@@ -137,12 +53,26 @@ export const IMPACT_DETAILS = gql`
 export const ALL_TRACKS_BY_ACTION = gql`
   query getAllTracksByActions($actionId: UUID!) {
     action(id: $actionId) {
+      id
       trackActions {
         nodes {
+          id
           track {
             name
           }
         }
+      }
+    }
+  }
+`;
+
+export const GET_LOCAL_LEADER_INFO = gql`
+  query getLocalLeaderInfo($userId: UUID!) {
+    user(id: $userId){
+      displayName
+      id
+      userProfile{
+        localLeaderInfo
       }
     }
   }
@@ -179,8 +109,10 @@ export const ACTION_DETAILS = gql`
       activityFeedText
       goals {
         nodes {
+          id
           actionGoals {
             nodes {
+              id
               goal {
                 name
               }
@@ -208,6 +140,33 @@ export const ACTION_DETAILS = gql`
         }
         totalCount
       }
+      actionStatusUserActions: userActions(orderBy:UPDATED_AT_DESC, first: 2,condition:{userId:$userId}) {
+        nodes {
+          id
+          actionStarted
+          verifiedDate
+          updatedAt
+          complete
+          verified
+          rejected
+          userActionVerifications{
+            nodes{
+              id
+              user{
+                userProfile{
+                  id
+                  localLeaderInfo
+                }
+              }
+              verifierId
+              notes
+            }
+          }
+          action{
+            selfVerifiable
+          }
+        }
+      }
       myReactions: userActionReactions(condition: { reacterId: $userId }) {
         totalCount
         nodes {
@@ -215,6 +174,7 @@ export const ACTION_DETAILS = gql`
         }
       }
       owner {
+        id
         profilePicture
         organizationProfileByOrganizationId {
           localeStrings {
@@ -231,6 +191,7 @@ export const ACTION_DETAILS = gql`
           name
           media
           action {
+            id
             localeStrings {
               title
             }
@@ -269,6 +230,7 @@ export const ACTION_DETAILS = gql`
       }
     }
     userFilterActions: getCurrentUser {
+      id
       userSavedActions {
         nodes {
           id
@@ -476,6 +438,7 @@ export const ACTION_QUESTIONS = gql`
             nodes {
               pageNum
               pageTitle
+              pageDescription
               pageCta
               questionOrder
               question {
@@ -564,10 +527,10 @@ export const INCOMPLETE_USER_ACTIONS = gql`
       filter: { complete: { equalTo: false } }
     ) {
       nodes {
+        id
         object {
           id
         }
-        id
       }
     }
   }
@@ -579,6 +542,9 @@ export const GET_COMPLETED_ACTION_TOTAL = gql`
       filter: { complete: { equalTo: true } }
     ) {
       totalCount
+      nodes{
+        id
+      }
     }
   }
 `;
@@ -671,6 +637,10 @@ export const GET_USER_TRACKS = gql`
 export const GET_USER_NAME = gql`
 query getUserName($userId:UUID!){
   user(id:$userId){
+    id
+    userProfile{
+      localLeaderInfo
+    }
     displayName
   }
 }

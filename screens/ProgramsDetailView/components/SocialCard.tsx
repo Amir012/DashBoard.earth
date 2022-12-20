@@ -63,9 +63,11 @@ const SocialCard: React.FC<Props> = ({ data, navigation, trackName }) => {
     analytics.track('Social action feed tap', {
       TrackName: item?.track?.name,
     });
-    Segment?.cio?.track(getUserID,{name:'Social action feed tap', data:{
-      TrackName: item?.track?.name,
-    }});
+    Segment?.cio?.track(getUserID, {
+      name: 'Social action feed tap', data: {
+        TrackName: item?.track?.name,
+      }
+    });
     navigation.navigate('ActionScreen', {
       trackTitle: item?.track?.name,
       id: item?.action?.id,
@@ -79,9 +81,11 @@ const SocialCard: React.FC<Props> = ({ data, navigation, trackName }) => {
     analytics.track('Social action feed swipe', {
       TrackName: trackName,
     });
-    Segment?.cio?.track(getUserID,{name:'Social action feed swipe', data:{
-      TrackName: trackName,
-    }});
+    Segment?.cio?.track(getUserID, {
+      name: 'Social action feed swipe', data: {
+        TrackName: trackName,
+      }
+    });
   };
   return (
     <>
@@ -105,6 +109,7 @@ const SocialCard: React.FC<Props> = ({ data, navigation, trackName }) => {
               ? socialData?.map((item: any, index: any) => {
                 return (
                   <TouchableOpacity
+                    key={item?.action?.id}
                     onPress={() => handleNavigation(item)}
                     style={styles.socialCard}
                   >
@@ -139,7 +144,7 @@ const SocialCard: React.FC<Props> = ({ data, navigation, trackName }) => {
                     </View>
                     <View style={{ paddingRight: 13, flex: 1 }}>
                       {DaysDifference(item) === 1 ? (
-                        <Text style={styles.socialTime}>{`${AdayAgo.replace(
+                        <Text style={styles.socialTime}>{`${AdayAgo?.replace(
                           '(X)',
                           ''
                         )}`}</Text>
@@ -147,7 +152,7 @@ const SocialCard: React.FC<Props> = ({ data, navigation, trackName }) => {
                         <Text style={styles.socialTime}>{`Today`}</Text>
                       ) : (
                         <Text style={styles.socialTime}>
-                          {` ${DaysDifference(item)} ${daysAgo.replace(
+                          {` ${DaysDifference(item)} ${daysAgo?.replace(
                             '(X)',
                             ''
                           )}`}

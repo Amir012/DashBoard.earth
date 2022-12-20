@@ -1,13 +1,11 @@
 import React, { useCallback, useMemo, useState, useEffect } from 'react';
-import { Image, View, Text } from 'react-native';
-import wait from 'utils/wait';
+import { Image, View, Text, Dimensions, Animated } from 'react-native';
 import { RouteProp, useIsFocused } from '@react-navigation/native';
 import { ParamList } from 'navigation/tabs/types';
 import { WebView } from 'react-native-webview';
 import { useLazyQuery, useMutation, useQuery } from '@apollo/client';
 
 import { StackNavigationProp } from '@react-navigation/stack';
-import Modal from 'react-native-modal';
 import {
   deepLinkModal,
   FromYouTab,
@@ -33,8 +31,8 @@ import {
   DELETE_SAVE_ACTION,
   GET_COMPLETED_ACTION_TOTAL,
   ALL_TRACKS_BY_ACTION,
+  GET_LOCAL_LEADER_INFO,
 } from 'modules/Actions';
-import { CURRENT_USER_DATA_AND_TREES, USER_ID } from 'modules/Auth';
 import Colors from 'constants/Colors';
 import Screen from 'components/Screen';
 import {
@@ -44,12 +42,14 @@ import {
   userActionState,
 } from 'services/state';
 import {
+  AnalyticsForPopUpModal,
   AnalyticsImpactActionComplete,
   AnalyticsOnCompletionOfAction,
   AnalyticsOnstartedOfAction,
   getMultiStepAction,
   HandlePressSave,
   HandlePressShare,
+  HandlePressShareStatusesModal,
   HandlePressStep,
   IsCompletedAllRequiredSteps,
   NavigationHandler,
@@ -60,8 +60,9 @@ import Header, { HeaderShadow } from './components/Header';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { ACCESS_TOKEN } from '../../services/storage';
 import { useSetRecoilState, useRecoilValue } from 'recoil';
-import { ActivityIndicator } from 'react-native-paper';
+import { ActivityIndicator, Modal } from 'react-native-paper';
 import { styles } from './styles';
+import { BottomSheet } from 'react-native-btr';
 import {
   GET_PROGRAM_IMPACTS_LIST,
   GET_PROGRAM_OBJECT_CARE_ACTIONS,
@@ -73,18 +74,26 @@ import ActionScreenUI from './components/ActionScreenUI';
 import Button from 'components/Button';
 import { analytics } from 'services/analytics';
 import { useSegment } from 'hooks/useSegment';
+import ActionVerifiedModal from './components/ActionVerifiedModal';
+import ActionPendingModal from './components/ActionPendingModal';
+import DoItModal from './components/DoItModal';
+import ActionRejectedModal from './components/ActionRejectedModal';
+import ActionCompletedModal from './components/ActionCompletedModal';
+import moment from 'moment';
 interface Props {
   route: RouteProp<ParamList, 'ActionScreen'>;
   navigation: StackNavigationProp<ParamList, 'ActionScreen'>;
 }
 
 const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
-  const getLocationForBounds = useRecoilValue(UserSavedBounds);
-  const SetBranchDeepLink = useSetRecoilState(hasBranchDeepLink);
-  const getObjectList = useRecoilValue(ObjectArrayList);
-  const setFromYouTab = useSetRecoilState(FromYouTab);
+  const getLocationForBounds = useRecoilValue<any>(UserSavedBounds);
+  const SetBranchDeepLink = useSetRecoilState<any>(hasBranchDeepLink);
+  const getObjectList = useRecoilValue<any>(ObjectArrayList);
+  const setFromYouTab = useSetRecoilState<any>(FromYouTab);
   let trackId: any = useRecoilValue(TrackId);
   const { Segment } = useSegment();
+  const deviceHeight = Dimensions.get('window').height
+  const deviceWidth = Dimensions.get('window').width
 
   if (!trackId) {
     trackId = route?.params?.trackId;
@@ -97,9 +106,6 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   let Saved: any;
   let trackName: any;
   let previousScreen: any = 'ProgramDetailScreen';
-  if (route && route.state) {
-    id = route?.state?.routes[0]?.name;
-  }
   if (route?.params) {
     id = getObjectList?.id || route?.params?.id;
     latest = route?.params?.latest;
@@ -120,7 +126,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const setSavedActionsTab = useSetRecoilState(newStateSavedTab);
   const SethasBranchDeepLink = useSetRecoilState(hasBranchDeepLink);
-  const [userActionId, setuserActionId] = useState<Array<string>>([]);
+  const [userActionId, setuserActionId] = useState<any>([]);
   const [completeStepData, setCompleteStepData] = useState<Array<string>>([]);
   const [userActionList, setUserActionList] = useState<Array<string>>([]);
   const [buttonDisabled, setButton] = useState(true);
@@ -137,6 +143,19 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const actionTitle = route?.params?.actionTitle;
   const deeplinkModalValue = useRecoilValue(deepLinkModal);
   const setDeepLinkModal = useSetRecoilState(deepLinkModal);
+  const [DoItModalView, setDoItModalView] = useState(false);
+  const [modalClicked, setModalClicked] = useState('');
+  const [actionPendingModalView, setActionPendingModalView] = useState(false);
+  const [actionVerifiedModalView, setActionVerifiedModalView] = useState(false);
+  const [actionCompletedModalView, setActionCompletedModalView] = useState(false);
+  const [actionRejectedModalView, setActionRejectedModalView] = useState(false);
+  const [localeLeaderInfo, setLocaleLeaderInfo] = useState("");
+  const [notesForRejection, setNotesForRejection] = useState("");
+  const [updatingActionDate, setUpdatingActionDate] = useState('');
+  const [statrtingActionDate, setStatrtingActionDate] = useState('');
+  const [heightValue, setHeightValue] = useState(new Animated.Value(0));
+  const [smallheightValue, setSmallheightValue] = useState(new Animated.Value(0));
+  const [doItAgianModal, setDoItAgianModal] = useState(new Animated.Value(0));
 
   useEffect(() => {
     photoUploadParam({});
@@ -159,8 +178,8 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   useEffect(() => {
     if (!TrackListLoading && TrackListData) {
       let array: any = [];
-      TrackListData?.action?.trackActions?.nodes?.map(({ track }) =>
-        array?.push(track?.name)
+      TrackListData?.action?.trackActions?.nodes?.map((item: any) =>
+        array?.push(item?.track?.name)
       );
       setTrackNameList(array);
     }
@@ -173,6 +192,13 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   );
 
+  const [localLeaderInfo, { data:LeaderInfo, loading:LeaderLoading }] = useLazyQuery(
+    GET_LOCAL_LEADER_INFO,
+    {
+      fetchPolicy: 'network-only',
+    }
+  );
+  
   const { data: calendarData } = useQuery(CALENDAR_TASK, {
     variables: { actionId: id },
     fetchPolicy: 'network-only',
@@ -186,17 +212,17 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     if (!loading && data?.userAction && isMultiStepAction) {
       setUserActionList([...data?.userAction?.userActionItems?.nodes]);
       const stepsData = data?.userAction?.userActionItems?.nodes?.filter(
-        (item) =>
+        (item: any) =>
           item?.actionItem?.itemOrder !== 0 &&
           item?.actionItem?.itemOrder !== null
       );
-      const buttonsDisabled = stepsData?.every((item, i) => {
+      const buttonsDisabled = stepsData?.every((item: any) => {
         return item.complete === true;
       });
       if (data?.action?.actionItems?.nodes.length > 0) {
         let count = 0;
-        data?.action?.actionItems?.nodes.map((step) => {
-          data?.userAction?.userActionItems?.nodes.find((item, index) => {
+        data?.action?.actionItems?.nodes.map((step: any) => {
+          data?.userAction?.userActionItems?.nodes.find((item: any) => {
             if (item.actionItemId == step.id) {
               if (item?.complete) {
                 setOneStepComplet(true);
@@ -240,8 +266,8 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const checkStepCompeletion = () => {
     if (data) {
-      data?.action?.actionItems?.nodes.map((step) => {
-        data?.userAction?.userActionItems?.nodes.find((item, index) => {
+      data?.action?.actionItems?.nodes.map((step: any) => {
+        data?.userAction?.userActionItems?.nodes.find((item: any) => {
           if (item.actionItemId == step.id) {
             if (item?.complete) {
               setOneStepComplet(true);
@@ -279,14 +305,15 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const userActionSaveId = useMemo(() => {
     const userSavedActions =
-      data?.userFilterActions?.userSavedActions?.nodes.filter(
+      data?.userFilterActions?.userSavedActions?.nodes?.find(
         (node: any) => node.actionId === id
       );
-    if (userSavedActions && userSavedActions[0]) {
-      return userSavedActions[0].id;
+    if (userSavedActions) {
+      return userSavedActions?.id;
     }
     return null;
   }, [data, id]);
+
   const [complete] = useMutation(COMPLETE_ACTION);
   const [treesCompletion] = useMutation(TREES_COMPLETE_ACTION);
 
@@ -324,8 +351,8 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
             objectArrayList?.length >
             InCompleteuserActionsData?.userActions?.nodes?.length
           ) {
-            InCompleteuserActionsData?.userActions?.nodes?.map((item) => {
-              objectArrayList?.map((value) => {
+            InCompleteuserActionsData?.userActions?.nodes?.map((item: any) => {
+              objectArrayList?.map((value: any) => {
                 if (value !== item?.object?.id) {
                   createUserAction(value);
                 }
@@ -349,7 +376,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
             objectArrayList?.length >
             InCompleteuserActionsData?.userActions?.nodes?.length
           ) {
-            objectArrayList?.map((item) => {
+            objectArrayList?.map((item: any) => {
               createUserAction(item);
             });
           } else {
@@ -360,7 +387,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   }, [InCompleteuserActionsData, InCompleteuserActionsLoading]);
 
-  const createUserAction = (objectID) => {
+  const createUserAction = (objectID: any) => {
     if (objectID) {
       createUserActions({
         variables: {
@@ -380,16 +407,19 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const [completedSteps, setCompletedSteps] = useState<Array<string>>([]);
-  const completors = useMemo(
-    () => data?.action?.userActions?.nodes.map((a) => a.user),
-    [data]
-  );
+
+  const completors = useMemo(() => {
+    let array: any = [];
+    data?.action?.userActions?.nodes?.map((a: any) => array.push({ ...a.user, id: a.id }));
+    return array;
+  }, [data]);
+
   const steps = useMemo(() => {
     let stepData = data?.action?.actionItems?.nodes;
     if (data?.action?.actionItems?.nodes?.length > 0) {
       setCompleteStepData(stepData);
       stepData = data?.action?.actionItems?.nodes?.filter(
-        (item) => item?.itemOrder !== 0 && item?.itemOrder !== null
+        (item: any) => item?.itemOrder !== 0 && item?.itemOrder !== null
       );
     }
     return stepData;
@@ -407,7 +437,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     callFunction(null);
   };
 
-  const callFunction = async (multiStepData) => {
+  const callFunction = async (multiStepData: any) => {
     _askForCalendarPermissions(
       multiStepData,
       calendarData,
@@ -420,7 +450,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     );
   };
 
-  const callTreeMutation = async (objectId, userActionIdValue) => {
+  const callTreeMutation = async (objectId: any, userActionIdValue: any) => {
     let responseData;
     await treesCompletion({
       variables: {
@@ -434,7 +464,6 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         GET_PROGRAM_IMPACTS_LIST,
         GET_PROGRAM_TRACKS,
         GET_PROGRAM_OBJECT_CARE_ACTIONS,
-        CURRENT_USER_DATA_AND_TREES,
         INCOMPLETE_USER_ACTIONS,
       ],
     }).then(async (response) => {
@@ -445,7 +474,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const handlePressComplete = async () => {
     const dataTags = route?.params?.dataTags?.find(
-      (item) => item.toLowerCase() === 'mixpanel impact'
+      (item: any) => item.toLowerCase() === 'mixpanel impact'
     );
     if (dataTags?.toLowerCase() === 'mixpanel impact') {
       AnalyticsImpactActionComplete(
@@ -470,7 +499,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     );
     if (objectId) {
       if (objectArrayList?.length > 0) {
-        objectArrayList?.map(async (value, index) => {
+        objectArrayList?.map(async (value: any, index: any) => {
           result = await callTreeMutation(value, userActionId[index]?.id);
           if (index === objectArrayList?.length - 1) {
             const { userAction } =
@@ -499,7 +528,6 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
           GET_PROGRAM_TRACKS,
           GET_PROGRAM_OBJECT_CARE_ACTIONS,
           INCOMPLETE_USER_ACTIONS,
-          CURRENT_USER_DATA_AND_TREES,
         ],
       });
     }
@@ -550,17 +578,17 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     HandlePressShare(data, id, trackId, loggedInUserId);
   }, [data]);
 
-  const completeMutation = async (step) => {
+  const completeMutation = async (step: any) => {
     const SelectedUserActionItem =
       data?.userAction?.userActionItems?.nodes.find(
-        (item) => item?.actionItem?.id === step.id
+        (item: any) => item?.actionItem?.id === step.id
       );
     completeUserAction({
       variables: { userActionItemId: SelectedUserActionItem?.id },
       refetchQueries: [
-        GET_PROGRAM_TRACK_ACTIONS,
-        GET_PROGRAM_TRACKS,
-        GET_PROGRAM_OBJECT_CARE_ACTIONS,
+        ACTION_DETAILS,
+        GET_PROGRAM_IMPACTS_LIST,
+        INCOMPLETE_USER_ACTIONS,
       ],
     }).then((response) => {
       setCompletedSteps([
@@ -602,7 +630,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   }
 
-  const handleCheckBoxPress = (checked) => {
+  const handleCheckBoxPress = (checked: any) => {
     setSettingModal(!checked);
     isChecked(checked);
   };
@@ -654,6 +682,129 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     SetBranchDeepLink(true);
   }, []);
 
+  const nl2br = (str: any, is_xhtml: any) => {
+    if(str){
+      var breakTag = '\n';
+      let dataIs = ('•  ' + str)?.replace(/([^>\r\n]?)(\r\n|\n\r|\r|\n)/g, '$1' + breakTag + '$2•  ');
+      return dataIs;
+    }
+    return '';
+ } 
+
+ useEffect(()=>{
+  if(!LeaderLoading && LeaderInfo){
+    setLocaleLeaderInfo(LeaderInfo?.user?.userProfile?.localLeaderInfo);
+    setActionRejectedModalView(true);
+    Animated.timing(heightValue, {
+      toValue: 500,
+      duration: 500,
+      useNativeDriver: false,
+    }).start();
+  }
+},[LeaderInfo, LeaderLoading])
+
+  useEffect(() => {
+    if (data) {
+      let index = 0;
+      if (data?.action?.actionStatusUserActions?.nodes?.length > 1 && data?.action?.actionStatusUserActions?.nodes[0]?.complete === false && data?.action?.actionStatusUserActions?.nodes[0]?.actionStarted === null) {
+        index = 1
+      }
+      let actionData = data?.action?.actionStatusUserActions?.nodes[index];
+      if (actionData) {
+        if (actionData?.action?.selfVerifiable === false) {
+          if (actionData?.complete === false) {
+            // if(actionData?.actionStarted !== null){
+            //   // RETURN_AND_FINISH
+            // }
+          } else {
+            if (actionData?.verified === false) {
+              if (actionData?.rejected === false) {
+                setActionPendingModalView(true);
+                setStatrtingActionDate(actionData?.updatedAt)
+                Animated.timing(smallheightValue, {
+                  toValue: 220,
+                  duration: 500,
+                  useNativeDriver: false,
+                }).start();
+                // Pending Verification
+              } else {
+                let notesAre = actionData?.userActionVerifications?.nodes?.find((item:any)=> item?.notes !== null);
+                setNotesForRejection(nl2br(notesAre?.notes,undefined));
+                localLeaderInfo({
+                  variables: {
+                    userId: notesAre?.verifierId,
+                  },
+                });
+                // Needs Follow up
+              }
+            } else {
+              setStatrtingActionDate(moment(actionData?.updatedAt)?.format('DD-MM-YYYY'));
+              setUpdatingActionDate(moment(actionData?.verifiedDate)?.format('DD-MM-YYYY'));
+              setActionVerifiedModalView(true);
+              Animated.timing(smallheightValue, {
+                toValue: 220,
+                duration: 500,
+                useNativeDriver: false,
+              }).start();
+              // Verified
+            }
+          }
+        } else {
+          if (actionData?.complete === false) {
+            // if(actionData?.actionStarted !== null){
+            //   // RETURN_AND_FINISH
+            // }
+          } else {
+            setStatrtingActionDate(moment(actionData?.updatedAt)?.format('DD-MM-YYYY'));
+            setActionCompletedModalView(true);
+            Animated.timing(smallheightValue, {
+              toValue: 220,
+              duration: 500,
+              useNativeDriver: false,
+            }).start();
+            // COMPLETED
+          }
+        }
+      }
+    }
+  }, [data])
+
+  const HandleShareCompletedModal = () => {
+    AnalyticsForPopUpModal(trackName,actionTitle,'action share started completed modal',loggedInUserId);
+    HandlePressShareStatusesModal(data, id, trackId);
+  }
+
+  const handlePressDoIt = (modalName: string) => {
+    setActionPendingModalView(false);
+    setActionVerifiedModalView(false);
+    setActionCompletedModalView(false);
+    setModalClicked(modalName);
+    setDoItModalView(true)
+    Animated.timing(doItAgianModal, {
+      toValue: 220,
+      duration: 400,
+      useNativeDriver: false,
+    }).start();
+  };
+
+  const setParentModalBack = () => {
+    if(modalClicked === 'ActionCompletedModal'){
+      setActionCompletedModalView(true);
+      setDoItModalView(false);
+    }else if(modalClicked === 'ActionPendingModal'){
+      setActionPendingModalView(true);
+      setDoItModalView(false);
+    }else if(modalClicked === 'ActionVerifiedModal'){
+      setActionVerifiedModalView(true);
+      setDoItModalView(false);
+    }
+  };
+
+  const handlePressDoItCompletedModal = () => {
+    setActionCompletedModalView(false);
+    AnalyticsForPopUpModal(trackName,actionTitle,'clicked repeat action',loggedInUserId);
+  };
+
   return (
     <Screen style={styles.container}>
       <Header
@@ -694,7 +845,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         />
       )}
       <HeaderShadow />
-      <Modal isVisible={programDetailModal}>
+      <Modal visible={programDetailModal}>
         <View style={styles.modalContainer}>
           <Text
             style={styles.modalTitle}
@@ -706,7 +857,81 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
           />
         </View>
       </Modal>
-    </Screen>
+      {DoItModalView &&
+        <Animated.View style={{
+            height: doItAgianModal,
+            bottom:0,
+            marginBottom: -5,
+            position:'absolute',
+            backgroundColor: Colors.warmNeutralGround,
+            width:'100%',
+          }}>
+        <DoItModal
+          setParentModalBack={setParentModalBack}
+          modalClicked={modalClicked}
+          setDoItModalView={setDoItModalView}
+        />
+        </Animated.View>}
+      {actionVerifiedModalView &&
+        <Animated.View style={{
+            height: smallheightValue,
+            bottom:0,
+            marginBottom: -5,
+            position:'absolute',
+            width:'100%',
+          }}>
+          <ActionVerifiedModal
+            setActionVerifiedModalView={setActionVerifiedModalView}
+            date={statrtingActionDate}
+            verified={updatingActionDate}
+            pressShare={HandleShareCompletedModal}
+            pressDoIt={()=>handlePressDoIt('ActionVerifiedModal')}
+          />
+        </Animated.View>}
+      {actionCompletedModalView &&
+        <Animated.View style={{
+            height: smallheightValue,
+            bottom:0,
+            position:'absolute',
+            width:'100%',
+          }}>
+          <ActionCompletedModal
+            pressDoItWithAnalytics={handlePressDoItCompletedModal}
+            date={statrtingActionDate}
+            pressShare={HandleShareCompletedModal}
+            pressDoIt={()=>handlePressDoIt('ActionCompletedModal')}
+          />
+          </Animated.View>}
+      {actionPendingModalView &&
+        <Animated.View style={{
+            height: smallheightValue,
+            bottom:0,
+            marginBottom: -5,
+            position:'absolute',
+            width:'100%',
+          }}>
+          <ActionPendingModal
+            setActionPendingModalView={setActionPendingModalView}
+            pressShare={HandleShareCompletedModal}
+            pressDoIt={()=>handlePressDoIt('ActionPendingModal')}
+            updateAt={statrtingActionDate}
+          />
+        </Animated.View>}
+      {actionRejectedModalView &&
+        <Animated.View style={{
+            height: heightValue,
+            bottom:0,
+            marginBottom: -5,
+            position:'absolute',
+            width:'100%',
+          }}>
+        <ActionRejectedModal
+          localeLeaderInfo={localeLeaderInfo}
+          notesForRejection={notesForRejection}
+          setActionRejectedModalView={setActionRejectedModalView}
+        />
+        </Animated.View>}
+    </Screen >
   );
 };
 

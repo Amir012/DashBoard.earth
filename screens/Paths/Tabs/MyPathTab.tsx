@@ -4,23 +4,20 @@ import {
   View,
   Text,
   SafeAreaView,
-  ScrollView,
   FlatList,
   TouchableOpacity,
 } from 'react-native';
-import { ActivityIndicator, ProgressBar } from 'react-native-paper';
+import { ActivityIndicator } from 'react-native-paper';
 import { styles } from './styles';
 import AttentionBell from 'assets/svg/attentionBell.svg';
-import HideIcon from 'assets/svg/hideIcon.svg';
 import Button from 'components/Button';
 import { analytics } from 'services/analytics';
 import { useSegment } from 'hooks/useSegment';
 import { default as ProgressImage } from 'react-native-image-progress';
-import { LanguageData, LoggedInUserEmail, LoggedInUserId, ObjectArrayList, ObjectTypeData, OwnerID, TrackId } from 'services/state';
+import { LanguageData, LocaleLeaderGroupName, LoggedInUserId, ObjectArrayList, ObjectTypeData, OwnerID, TrackId } from 'services/state';
 import { useRecoilValue, useSetRecoilState } from 'recoil';
 import { LanguageTranslation } from 'utils/LanguageData';
-import { MatureTreeRecuringCA } from 'screens/ProgramsDetailView/components/subComponents/RecurringCareAction';
-import { getRecurringDay, myPathRecurringDay } from 'screens/ProgramsDetailView/components/subComponents/DateDisplay';
+import { myPathRecurringDay } from 'screens/ProgramsDetailView/components/subComponents/DateDisplay';
 import { myPathMatureTreeRecuringCA } from '../Components/MyPathRecurringCareAction';
 
 interface Props {
@@ -35,19 +32,12 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
   const { Segment } = useSegment();
   const language = useRecoilValue(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
-  const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
   const setOwnerId = useSetRecoilState(OwnerID);
   const getObjectTypeData = useRecoilValue(ObjectTypeData);
   const setTrackId = useSetRecoilState(TrackId);
-  const hideTitle = LanguageTranslation('MY_PATHS_HIDE', language);
-  const showTitle = LanguageTranslation('MY_PATHS_VIEW', language);
-  const review = LanguageTranslation('PATH_CARD_ACTIONS_FOR_REVIEW', language);
+  const setLocaleLeaderGroupName = useSetRecoilState(LocaleLeaderGroupName);
   const noActionTitle = LanguageTranslation(
     'PATH_CARD_LOCAL_LEADER_HELP_RESIDENTS',
-    language
-  );
-  const reviewButton = LanguageTranslation(
-    'PATH_CARD_REVIEW_ACTIONS_BUTTON',
     language
   );
   const viewDashboard = LanguageTranslation(
@@ -61,35 +51,6 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
     }
   }, [PathData]);
 
-  const handleShow = (index: any, item: any) => {
-    let emptyArray = PathData;
-    emptyArray[index] = { ...item, complete: !item?.complete };
-    setData([...emptyArray]);
-  };
-
-  const getProgress = (item: any) => {
-    if (item?.trackActions?.totalCount > 0) {
-      let progress;
-      const trackActions = item?.trackActions?.totalCount;
-      let emptyArray: any = [];
-      item?.userActions?.nodes?.map((value: any) => {
-        if (item?.id === value?.trackId) {
-          let exist = emptyArray?.find(
-            (dataIs: any) => dataIs?.action?.id === value?.action?.id
-          );
-          if (!exist) {
-            emptyArray.push(value);
-          }
-        }
-      });
-      const uniqueList = emptyArray?.filter((value: any) => value?.complete);
-      progress = uniqueList?.length / trackActions;
-      return Math.round(progress * 10) / 10;
-    } else {
-      return 1;
-    }
-  };
-
   const handleTakeAction = (item: any) => {
     if (!item) {
       navigation.replace('ProgramSelection');
@@ -102,10 +63,6 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
           $track_name: item?.localeStrings?.name,
         }
       });
-      // Segment?.cio?.identify(loggedInUserId,{
-      //   $track_name: item?.localeStrings?.name,
-      //   email: loggedInUserEmail
-      // });
       setOwnerId(item?.ownerId);
       setTrackId(item?.id);
       navigation.navigate('ProgramsDetail', {
@@ -128,7 +85,8 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
   const handleLeaderNavigation = (item: any) => {
     let leaderData;
     item?.groupsByTrackGroupTrackIdAndGroupId?.nodes?.map((value: any) => {
-      leaderData = value?.groupMembershipsByEntityId?.nodes[0];
+      leaderData = {...value?.groupMembershipsByEntityId?.nodes[0],groupName: value?.name};
+      setLocaleLeaderGroupName(value?.name);
     });
     let trackName = item?.localeStrings?.name;
     let groupName = item?.groupsByTrackGroupTrackIdAndGroupId?.nodes[0]?.name;
@@ -148,7 +106,7 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
       getObjectTypeData,
       item
     );
-    const { matureActionsArray } = careData;
+    const { matureActionsArray }:any = careData;
     matureActionsArray?.map((data: any, index: any) => {
       if (
         !dueDate &&
@@ -175,7 +133,7 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
       getObjectTypeData,
       item
     );
-    const { matureActionsArray } = careData;
+    const { matureActionsArray }:any = careData;
     careActionData = matureActionsArray;
     matureActionsArray?.map((data: any) => {
       if (
@@ -187,7 +145,7 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
       }
     });
     const distinctArray = [...new Set(getCareAction(item)?.uniqueIds?.map((value: any) => value?.id))];
-    let data = {
+    let data:any = {
       objectId: 'treeObjectId',
       objectArrayList: distinctArray,
       trackTitle: item?.localeStrings?.name,
@@ -229,8 +187,12 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
     let indexValue: any = null;
     item?.trackActions?.nodes?.map((value: any, index: any) => {
       if (count === 0) {
-        if (value?.action?.userActions?.nodes[0]?.complete !== true) {
-          if (value?.action?.userActions?.nodes[0]?.actionStarted !== null || value?.action?.userActions?.nodes[0]?.actionStarted !== undefined) {
+        let indexNo = 0;
+        if(value?.action?.userActions?.nodes?.length > 1 && value?.action?.userActions?.nodes[0]?.complete === false && value?.action?.userActions?.nodes[0]?.actionStarted === null){
+          indexNo = 1
+        }
+        if (value?.action?.userActions?.nodes[indexNo]?.complete !== true) {
+          if (value?.action?.userActions?.nodes[indexNo]?.actionStarted !== null || value?.action?.userActions?.nodes[indexNo]?.actionStarted !== undefined) {
             indexValue = value;
             indexIs = index;
           } else {
@@ -251,50 +213,16 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
       {loading ? (
         <ActivityIndicator color={Colors.newGroundGreen} size={'small'} />
       ) : (
-        <ScrollView
+        <View
           style={styles.myPathScroll}
-          bounces={false}
-          showsVerticalScrollIndicator={false}
         >
           <FlatList
             data={data}
-            contentContainerStyle={{ marginBottom: 24 }}
+            contentContainerStyle={{ paddingTop: 24 }}
             bounces={false}
             keyExtractor={(item: { id: string }) => item.id}
             showsVerticalScrollIndicator={false}
-            renderItem={({ item, index }: any) => (
-              // <>
-              //   {item?.complete ? (
-              //     <TouchableOpacity style={styles.myPathContainerOne}>
-              //       <View
-              //         style={{
-              //           backgroundColor: Colors.warmNeutralGround,
-              //           borderRadius: 10,
-              //         }}
-              //       >
-              //         <Text style={styles.myPathHideTitle} numberOfLines={1}>
-              //           {item?.localeStrings?.name}
-              //         </Text>
-              //         <Text style={styles.myPathHideDes} numberOfLines={1}>
-              //           {item?.owner?.displayName}
-              //         </Text>
-              //       </View>
-              //       <View style={styles.myPathHideRowView}>
-              //         <Text style={styles.myPathCompletedText}>
-              //           {'Completed'}
-              //         </Text>
-              //         <TouchableOpacity
-              //           onPress={() => handleShow(index, item)}
-              //           style={styles.myPathHideButtonOne}
-              //         >
-              //           <Text style={styles.myPathHideBtnText}>
-              //             {showTitle ? showTitle : 'VIEW'}
-              //           </Text>
-              //           <HideIcon />
-              //         </TouchableOpacity>
-              //       </View>
-              //     </TouchableOpacity>
-              //   ) : (
+            renderItem={({ item }: any) => (
               <TouchableOpacity
                 onPress={() => handleTakeAction(item)}
                 style={styles.myPathContainer}
@@ -312,11 +240,6 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
                   {item?.localeStrings?.name}
                 </Text>
                 <View style={{ marginHorizontal: 13 }}>
-                  {/* <ProgressBar
-                        progress={getProgress(item)}
-                        color={Colors.yellow}
-                        style={styles.myPathProgress}
-                      /> */}
                   {getLocaleLeaderData(item) ? (
                     <TouchableOpacity
                       style={[
@@ -384,25 +307,12 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
                     </>
                   )}
                 </View>
-                {/* <TouchableOpacity
-                      onPress={() => handleShow(index, item)}
-                      style={styles.myPathHideButton}
-                    >
-                      <Text style={styles.myPathHideBtnText}>
-                        {hideTitle ? hideTitle : 'HIDE'}
-                      </Text>
-                      <HideIcon />
-                    </TouchableOpacity> */}
               </TouchableOpacity>
             )}
-          //   </>
-          // )}
           />
-        </ScrollView>
+        </View>
       )}
     </SafeAreaView>
   );
 };
 export default MyPathTab;
-
-

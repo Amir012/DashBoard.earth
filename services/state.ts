@@ -41,6 +41,11 @@ export const Pages = atom({
   default: 1,
 });
 
+export const SelectedLanguageString = atom({
+  key: 'selectedLanguage',
+  default: '',
+});
+
 export const LoggedInUserId = atom({
   key: 'userId',
   default: '',
@@ -61,9 +66,19 @@ export const UserSavedLocation = atom({
   default: {},
 });
 
+export const LocaleLeaderGroupName = atom({
+  key: 'localeLeaderGroupName',
+  default: null,
+});
+
 export const UserSavedLocationWithBound = atom({
   key: 'locationWithBound',
   default: {},
+});
+
+export const localLeaderNotesArray = atom({
+  key: 'localLeaderNotesArray',
+  default: [],
 });
 
 export const UserSavedBounds = atom({

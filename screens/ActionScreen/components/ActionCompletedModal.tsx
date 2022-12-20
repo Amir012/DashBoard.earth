@@ -1,0 +1,60 @@
+import React from 'react';
+import { View, Text, ImageBackground, TouchableOpacity } from 'react-native';
+import { styles } from './styles';
+import VerifiedIcon from 'assets/svg/VerifiedIcon.svg';
+import Button from 'components/Button';
+import { LanguageTranslation } from 'utils/LanguageData';
+import { LanguageData } from 'services/state';
+import { useRecoilValue } from 'recoil';
+import DoItIcon from 'assets/svg/DoIt.svg'
+
+interface Props {
+    pressDoItWithAnalytics: any
+    pressShare: any
+    pressDoIt: any
+    date:any
+}
+
+const ActionCompletedModal: React.FC<Props> = ({pressDoItWithAnalytics, pressShare, pressDoIt, date }) => {
+    const language = useRecoilValue(LanguageData);
+    return (
+        <ImageBackground
+            source={require("../../../assets/images/verifiedBackground.png")}
+            style={styles.verifiedModalImage}
+            resizeMode="cover"
+            borderTopLeftRadius={15}
+            borderTopRightRadius={15}
+        >
+            <View style={styles.verifiedModalRowView}>
+                <VerifiedIcon />
+                <Text style={[styles.verifiedModalText, { textAlign: 'center' }]}>
+                    {`${LanguageTranslation('ACTION_COMPLETE_DATE', language)} \n${date}`}
+                </Text>
+            </View>
+            <View style={{ position: 'absolute', marginTop: 80, width: '100%' }}>
+                <Button
+                    label={LanguageTranslation('ACTION_COMPLETE_SHARE', language)}
+                    style={styles.verifiedModalBtn}
+                    onPress={pressShare}
+                />
+                <View>
+                    <View style={styles.verifiedModalRowSubView}>
+                        <View>
+                            <TouchableOpacity onPress={()=>pressDoItWithAnalytics()}>
+                                <Text style={styles.verifiedDoitBtn}>
+                                    {LanguageTranslation('ACTION_COMPLETE_AGAIN', language)}
+                                </Text>
+                            </TouchableOpacity>
+                            <View style={styles.underLineStyle}/>
+                        </View>
+                        <TouchableOpacity onPress={()=>pressDoIt()}>
+                            <DoItIcon />
+                        </TouchableOpacity>
+                    </View>
+                </View>
+            </View>
+        </ImageBackground>
+    )
+}
+export default ActionCompletedModal
+

@@ -1,6 +1,5 @@
 import React, { useEffect } from "react";
 import { ScrollView, View } from "react-native";
-import * as Updates from "expo-updates";
 import Header from "components/Header";
 import TitleText from "components/TitleText";
 import { styles } from "./styles";
@@ -11,12 +10,8 @@ import LoadingButton from "components/LoadinButton";
 import { useRecoilValue } from "recoil";
 import { LanguageTranslation } from "utils/LanguageData";
 import { LanguageData } from "services/state";
-interface Props {
-  route: any;
-  navigation: any;
-}
 
-const AppAutoUpdateScreen: React.FC<Props> = () => {
+const AppAutoUpdateScreen = () => {
   const [loading, setLoading] = React.useState(true);
   const language = useRecoilValue(LanguageData);
 

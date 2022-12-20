@@ -1,5 +1,5 @@
 import React from 'react';
-import { ScrollView, View, Image, Platform } from 'react-native';
+import { ScrollView, View, Platform } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Header from 'components/Header';
 import TitleText from 'components/TitleText';
@@ -12,11 +12,7 @@ import { LanguageData } from 'services/state';
 import { useRecoilValue } from 'recoil';
 import { LanguageTranslation } from 'utils/LanguageData';
 
-interface Props {
-  route: any;
-  navigation: any;
-}
-const AppUpdateScreen: React.FC<Props> = () => {
+const AppUpdateScreen = () => {
   const language = useRecoilValue(LanguageData);
 
   const updateHandler = () => {

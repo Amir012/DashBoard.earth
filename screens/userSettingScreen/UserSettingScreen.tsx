@@ -133,6 +133,8 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
     navigation.navigate('UserAccountDetails');
   };
   const handleLogout = useCallback(async () => {
+    analytics.track('logout', { 'logged in': false });
+    Segment?.cio?.track(loggedInUserId, { name: 'logout', data: { 'logged in': false } });
     AsyncStorage.removeItem('pagination');
     AsyncStorage.removeItem('ADDRESS');
     AsyncStorage.removeItem(ACCESS_TOKEN).then(() => {
@@ -149,10 +151,7 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
       client.resetStore();
       resetList();
       BranchParams();
-      analytics.track('logout', { 'logged in': false });
-      Segment?.cio?.track(loggedInUserId, { name: 'logout', data: { 'logged in': false } });
       analytics.reset();
-      // Segment.reset();
     });
   }, []);
   return (

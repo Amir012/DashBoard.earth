@@ -16,6 +16,24 @@ import Input from "components/Input";
 import { useApolloClient, useMutation } from "@apollo/client";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { CREATE_MEMBERSHIP_MUTATION } from "../../modules/Actions";
+import { TextInput } from "react-native-paper";
+import { GET_ORGANIZATION } from "../../modules/Actions";
+import { ACCESS_TOKEN } from "services/storage";
+import RegularText from "components/RegularText";
+import { EsTermsURI, termsURI } from "services/links";
+import { analytics } from "services/analytics";
+import { useSegment } from "hooks/useSegment";
+import { useRecoilValue, useSetRecoilState } from "recoil";
+import Typography from "constants/Typography";
+import { LanguageTranslation } from "utils/LanguageData";
+import LoadingButton from "components/LoadinButton";
+import { styles } from "./styles";
+import {
+  isEmailValid,
+  isPasswordValid,
+  isPasswordsMatch,
+  isNameValid,
+} from "../Auth/helpers";
 import {
   REGISTER,
   CREATE_USER_SETTINGS_AND_PROFILE,
@@ -23,30 +41,13 @@ import {
   USER_ID,
   SEND_EMAIL_VERIFICATION,
 } from "modules/Auth";
-import { GET_ORGANIZATION } from "../../modules/Actions";
-import { ACCESS_TOKEN } from "services/storage";
-import RegularText from "components/RegularText";
-import { EsTermsURI, termsURI } from "services/links";
-import { analytics } from "services/analytics";
-import { useSegment } from "hooks/useSegment";
-import {
-  isEmailValid,
-  isPasswordValid,
-  isPasswordsMatch,
-  isNameValid,
-} from "../Auth/helpers";
-import { TextInput } from "react-native-paper";
 import {
   BranchParamsList,
   LanguageData,
   LoggedInUserEmail,
   LoggedInUserId,
 } from "../../services/state";
-import { useRecoilValue, useSetRecoilState } from "recoil";
-import Typography from "constants/Typography";
-import { LanguageTranslation } from "utils/LanguageData";
-import LoadingButton from "components/LoadinButton";
-import { styles } from "./styles";
+
 interface Props {
   navigation: any;
   route: any;
@@ -62,6 +63,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
   const [password, setPassword] = useState("");
   const [passwordConfirm, setPasswordConfirm] = useState("");
   const { Segment } = useSegment();
+  const client = useApolloClient();
   const [createMembership] = useMutation(CREATE_MEMBERSHIP_MUTATION);
   const ParamsList: any = useRecoilValue(BranchParamsList);
   const [emailError, setEmailError] = useState<string | undefined>(undefined);
@@ -94,8 +96,6 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
     firstName.length === 0 ||
     lastName.length === 0;
 
-  const client = useApolloClient();
-
   const [register, { data: registerResponse, error: registerError }] =
     useMutation<RegisterResponse>(REGISTER);
 
@@ -118,7 +118,6 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
       setFirstNameError("Name is too long");
       return;
     }
-
     if (!isNameValid(lastName)) {
       setLastNameError("Name is too long");
       return;
@@ -146,6 +145,44 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
       })
       .then((response: any) => {
         (async () => {
+          if (response) {
+            analytics.track("create alias", {
+              "distinct_id": response?.data?.register?.apiToken?.userId,
+            });
+            Segment?.cio?.track(response?.data?.register?.apiToken?.userId, {
+              name: "create alias",
+              data: {
+                "Distinct ID": response?.data?.register?.apiToken?.userId,
+              },
+            });
+            analytics.track("onboarding - account creation",{
+              "distinct_id": response?.data?.register?.apiToken?.userId,
+            });
+            Segment?.cio?.track(response?.data?.register?.apiToken?.userId, {
+              name: "onboarding - account creation",
+            });
+            Segment?.cio?.track(response?.data?.register?.apiToken?.userId, {
+              name: "onboarding - create account",
+              data: {
+                email,
+                "first name": firstName,
+                "last name": lastName,
+                "user Id": response?.data?.register?.apiToken?.userId,
+                date: new Date().toDateString(),
+              },
+            });
+            const localStoreLanguage = await AsyncStorage.getItem('Language');
+            if(localStoreLanguage){
+              Segment?.cio?.identify(response?.data?.register?.apiToken?.userId, {
+                "Selected language": localStoreLanguage,
+                email: email,
+              });
+            }
+            (async () => {
+              await AsyncStorage.setItem("SignUp", "false");
+            })();
+            sendEmail({ variables: { email } });
+          }
           if (ParamsList?.orgId) {
             createMembership({
               variables: {
@@ -166,39 +203,6 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             });
           }
         })();
-
-        if (response) {
-          (async () => {
-            await AsyncStorage.setItem("SignUp", "false");
-          })();
-          sendEmail({ variables: { email } }).then((res) => {
-            if (res) {
-              analytics.track("create alias", {
-                "Distinct ID": response?.data?.register?.apiToken?.userId,
-              });
-              Segment?.cio?.track(response?.data?.register?.apiToken?.userId, {
-                name: "create alias",
-                data: {
-                  "Distinct ID": response?.data?.register?.apiToken?.userId,
-                },
-              });
-              analytics.track("onboarding - account creation");
-              Segment?.cio?.track(response?.data?.register?.apiToken?.userId, {
-                name: "onboarding - account creation",
-              });
-              Segment?.cio?.track(response?.data?.register?.apiToken?.userId, {
-                name: "onboarding - create account",
-                data: {
-                  email,
-                  "first name": firstName,
-                  "last name": lastName,
-                  "user Id": response?.data?.register?.apiToken?.userId,
-                  date: new Date().toDateString(),
-                },
-              });
-            }
-          });
-        }
       });
   }, [email, password, passwordConfirm]);
 
@@ -270,16 +274,10 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
   useEffect(() => {
     if (registerError?.message === "ACCOUNT_EXISTS") {
       Alert.alert("Account with given email already exists");
+      setLoading(false);
     }
   }, [registerError]);
 
-  useEffect(() => {
-    if (settingsResponse) {
-    }
-  }, [settingsResponse]);
-  const HandlerFirstName = (e: any) => {
-    setFirstName(e);
-  };
   const handleGoBack = async () => {
     await AsyncStorage.setItem("SignUp", "false");
     if (route?.params?.alreadyAccount) {
@@ -336,7 +334,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             value={firstName}
             ref={firstNameRef}
             inputStyle={styles.LaSignupInputOne}
-            onChangeText={HandlerFirstName}
+            onChangeText={setFirstName}
             returnKeyType="next"
             onSubmitEditing={() => lastNameRef?.current?.focus()}
             textContentType="givenName"

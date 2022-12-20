@@ -56,8 +56,6 @@ export const styles = StyleSheet.create({
 
   // SignUp screen
   LaSignupMain: {
-    // height: Dimensions.get('screen').height,
-    // flexGrow: 1,
     backgroundColor: Colors.warmNeutralGround,
   },
   LaSignupBackButton: {
@@ -167,7 +165,6 @@ export const styles = StyleSheet.create({
   },
   LaAddressImg: {
     width: 370,
-    // height: 380,
     alignSelf: 'flex-end',
     marginTop: 80,
   },

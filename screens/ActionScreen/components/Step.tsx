@@ -15,10 +15,10 @@ import Time from 'assets/svg/time.svg';
 interface Props {
   title: string;
   onPressItem: () => void;
-  timeRequired: any;
-  isActive: boolean;
-  rejected: boolean;
-  stepData: any;
+  timeRequired?: any;
+  isActive?: boolean;
+  rejected?: boolean;
+  stepData?: any;
   // isRequired: boolean;
 }
 
@@ -31,8 +31,8 @@ const Step: React.FC<Props> = ({
   stepData,
   // isRequired,
 }) => {
-  const getIsActive = (stepValue) =>{
-    if(stepValue === 'more-info' || stepValue === 'webview'){
+  const getIsActive = (stepValue: any) => {
+    if (stepValue === 'more-info' || stepValue === 'webview') {
       return false;
     }
     return isActive;
@@ -47,8 +47,8 @@ const Step: React.FC<Props> = ({
               backgroundColor: rejected
                 ? Colors.milanoRed
                 : isActive
-                ? Colors?.newGroundGreen
-                : Colors.activeButtonColor,
+                  ? Colors?.newGroundGreen
+                  : Colors.activeButtonColor,
               borderRadius: 15,
               flex: 1,
             })
@@ -118,8 +118,8 @@ const Step: React.FC<Props> = ({
             backgroundColor: rejected
               ? Colors.milanoRed
               : isActive
-              ? Colors.newGroundGreen
-              : Colors?.activeButtonColor,
+                ? Colors.newGroundGreen
+                : Colors?.activeButtonColor,
             borderRadius: 15,
             flex: 1,
           })
@@ -140,16 +140,29 @@ const Step: React.FC<Props> = ({
         </TouchableOpacity>
       </View>
       <View style={styles.checkboxWrapper}>
-        {isActive ? (
-          <Image
-            source={images.actionActive}
-            style={{
-              width: '100%',
-              height: '100%',
-              tintColor: rejected ? Colors.milanoRed : Colors.boldGreenGround,
-            }}
-          />
-        ) : (
+        {isActive || rejected ? (
+            <>
+              {rejected ? (
+                <Image
+                  source={require('../../../assets/images/XCircle.png')}
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    tintColor: Colors.milanoRed,
+                  }}
+                />
+              ) : (
+                <Image
+                  source={images.actionActive}
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    tintColor: Colors.boldGreenGround,
+                  }}
+                />
+              )}
+            </>
+          ) : (
           <Image
             source={images.actionDeactive}
             style={{

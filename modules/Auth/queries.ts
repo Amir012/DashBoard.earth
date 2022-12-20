@@ -101,39 +101,6 @@ export const CURRENT_USER_DATA = gql`
         lastName
         zip
       }
-      userSavedActions {
-        totalCount
-      }
-    }
-  }
-`;
-
-// move this to trees later
-export const CURRENT_USER_DATA_AND_TREES = gql`
-  query getGetCurrentUserAndTreesQuery($userId: UUID!) {
-    user(id: $userId) {
-      displayName
-      profilePicture
-      userActions(condition: { complete: true }) {
-        totalCount
-      }
-      userSetting {
-        zip
-      }
-      userSavedActions {
-        totalCount
-      }
-    }
-    objects(
-      condition: {
-        typeId: "3b71372f-777a-5d81-ac75-7ab1616c30d5"
-        ownerId: $userId
-      }
-    ) {
-      totalCount
-      nodes {
-        name
-      }
     }
   }
 `;
@@ -155,6 +122,7 @@ export const COMPLETED_USER_ACTION = gql`
           updatedAt
           objectId
           action {
+            id
             localeStrings {
               activityFeedText
               title
@@ -164,10 +132,12 @@ export const COMPLETED_USER_ACTION = gql`
             activityFeedText
             title
             callToAction
-            id
           }
           userActionReactions {
             totalCount
+            nodes{
+              id
+            }
           }
         }
       }
@@ -176,47 +146,51 @@ export const COMPLETED_USER_ACTION = gql`
 `;
 
 export const SAVED_USER_ACTION = gql`
-  query SavedActionsForMyDashboard(
-    $userId: UUID!
-    $first: Int!
-    $offset: Int!
-  ) {
-    user(id: $userId) {
-      userSavedActions(
-        first: $first
-        offset: $offset
-        orderBy: UPDATED_AT_DESC
-      ) {
-        totalCount
-        nodes {
-          updatedAt
-          action {
-            trackActions {
-              nodes {
-                track {
-                  name
-                }
+query SavedActionsForMyDashboard(
+  $userId: UUID!
+  $first: Int!
+  $offset: Int!
+) {
+  user(id: $userId) {
+    id
+    userSavedActions(
+      first: $first
+      offset: $offset
+      orderBy: UPDATED_AT_DESC
+    ) {
+      totalCount
+      nodes {
+        id
+        updatedAt
+        action {
+          id
+          trackActions {
+            nodes {
+              id
+              track {
+                id
+                name
               }
             }
-            localeStrings {
-              title
-              callToAction
-              discoveryDescription
-            }
-            id
-            slug
-            photo
-            title
-            timeRequired {
-              minutes
-              hours
-            }
-            callToAction
           }
+          localeStrings {
+            title
+            callToAction
+            discoveryDescription
+          }
+          slug
+          photo
+          title
+          timeRequired {
+            minutes
+            hours
+          }
+          callToAction
         }
       }
     }
   }
+}
 `;
 
 export const GET_ZIP_CODES = gql`

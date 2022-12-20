@@ -9,21 +9,16 @@ import { useSegment } from '../../hooks/useSegment';
 import { analytics } from 'services/analytics';
 import { ProgramsDetail } from '../../screens/ProgramsDetailView';
 import FormActionScreen from '../../screens/FormActionScreen';
-
-import YardTreeHome from 'screens/ActionScreen/YardTreeFlow/YardTreeHomeScreen';
 import { useIsFocused } from '@react-navigation/native';
-import NiceJobCongrats from 'screens/MapScreen/components/WellDoneOverlay/NiceJobQuantitative';
-import NiceJobModal from 'screens/MapScreen/components/WellDoneOverlay/niceJobModal';
-import ProgramDiscoverScreen from 'screens/Program/ProgramDiscoverScreen';
+import NiceJobCongrats from 'screens/defaultScreen/NiceJobQuantitative';
+import NiceJobModal from 'screens/defaultScreen/niceJobModal';
 import ProgramLeaderDashboard from 'screens/ProgramLeader/ProgramLeaderDashboard';
-import LeaderActionResponse from 'screens/ProgramLeader/LeaderActionResponse';
 import CompostLogScreen from 'screens/ImpactScreens/CompostLogScreen';
 import CompostMoreInfo from 'screens/ImpactScreens/CompostMoreInfo';
 import DefaultCongratsScreen from 'screens/defaultScreen/defaultCongratsScreen';
-import GreatJobOverlay from 'screens/MapScreen/components/WellDoneOverlay/GreatJobOverlay';
+import GreatJobOverlay from 'screens/defaultScreen/GreatJobOverlay';
 import YardCongratsScreen from 'screens/ActionScreen/YardTreeFlow/YardCongratsScreen';
 import PathDiscoverScreen from 'screens/Paths/PathDiscoverScreen';
-import ProgramDetailsScreen from 'screens/Program/components/ProgramDetailsScreen';
 import PathPreviewScreen from 'screens/Paths/PathPreviewScreen';
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
@@ -38,7 +33,7 @@ function ActionsNavigator({ navigation, route, ...others }) {
       analytics.track('navigation - discover');
       (async () => {
         const userId: any = await AsyncStorage.getItem("USER_ID");
-        Segment?.cio?.track(userId,{name:'navigation - discover'});
+        Segment?.cio?.track(userId, { name: 'navigation - discover' });
       })();
     }
   }, [isFocused]);
@@ -70,14 +65,6 @@ function ActionsNavigator({ navigation, route, ...others }) {
       <ActionsStack.Screen
         name='YardCongratsScreen'
         component={YardCongratsScreen}
-        options={{
-          gestureEnabled: false,
-          headerShown: false,
-        }}
-      />
-      <ActionsStack.Screen
-        name='TrackDetailScreen'
-        component={ProgramDetailsScreen}
         options={{
           gestureEnabled: false,
           headerShown: false,
@@ -130,15 +117,6 @@ function ActionsNavigator({ navigation, route, ...others }) {
         }}
       />
       <ActionsStack.Screen
-        name='YardTreeHomeScreen'
-        component={YardTreeHome}
-        options={{
-          headerShown: false,
-          gestureEnabled: false,
-        }}
-      />
-
-      <ActionsStack.Screen
         name='NiceJobModal'
         component={NiceJobModal}
         options={() => ({
@@ -166,14 +144,6 @@ function ActionsNavigator({ navigation, route, ...others }) {
         component={ProgramLeaderDashboard}
         options={{
           headerShown: false,
-        }}
-      />
-      <ActionsStack.Screen
-        name='LeaderActionResponse'
-        component={LeaderActionResponse}
-        options={{
-          headerShown: false,
-          gestureEnabled: false,
         }}
       />
     </ActionsStack.Navigator>

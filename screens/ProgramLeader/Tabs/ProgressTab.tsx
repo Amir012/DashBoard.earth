@@ -1,6 +1,6 @@
 import * as React from 'react';
 import Typography from 'constants/Typography';
-import { Text, View, Image } from 'react-native';
+import { Text, View } from 'react-native';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { useRecoilState } from 'recoil';
 import { LanguageData } from 'services/state';
@@ -11,7 +11,7 @@ import Colors from 'constants/Colors';
 import { ActivityIndicator } from 'react-native-paper';
 import { default as ProgressImage } from 'react-native-image-progress';
 
-const ProgressTab = (userData) => {
+const ProgressTab = (userData: any) => {
   const [ProgressData, setProgressData] = React.useState([]);
   const language = useRecoilState(LanguageData);
   const daysAgo = LanguageTranslation('DAYS_AGO', language[0]);
@@ -20,11 +20,11 @@ const ProgressTab = (userData) => {
   React.useEffect(() => {
     let dataArr: any = [];
     if (userData?.userData?.group?.usersByGroupMemberEntityIdAndActorId?.nodes.length > 0) {
-      userData?.userData?.group?.usersByGroupMemberEntityIdAndActorId?.nodes.map((item) => {
+      userData?.userData?.group?.usersByGroupMemberEntityIdAndActorId?.nodes.map((item: any) => {
         if (item?.userActions?.nodes.length > 0) {
-          item?.userActions?.nodes.map((val) => {
+          item?.userActions?.nodes.map((val: any) => {
             if (val?.userActionItems.nodes.length > 0) {
-              val?.userActionItems.nodes.map((data) => {
+              val?.userActionItems.nodes.map((data: any) => {
                 dataArr.push(data);
               });
             }
@@ -50,16 +50,16 @@ const ProgressTab = (userData) => {
       </Text>
       {sortedProgressData ? (
         <View>
-          {sortedProgressData?.map((item) => {
+          {sortedProgressData?.map((item: any) => {
             return (
-              <View style={styles.progressContainer}>
+              <View style={styles.progressContainer} key={item?.id}>
                 {item?.user?.profilePicture?.url ? (
                   <ProgressImage
-                  renderIndicator={() => <ActivityIndicator color={Colors.warmNeutralGround} />}
-                  style={styles.verifyProfileImg}
-                  source={{ uri: item?.user?.profilePicture?.url }}
-                  borderRadius={100}
-                />
+                    renderIndicator={() => <ActivityIndicator color={Colors.warmNeutralGround} />}
+                    style={styles.verifyProfileImg}
+                    source={{ uri: item?.user?.profilePicture?.url }}
+                    borderRadius={100}
+                  />
                 ) : (
                   <View style={[styles.verifyLeaderView]}>
                     <Text style={[styles.memberLeaderText, Typography.HeadingSmall]}>

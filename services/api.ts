@@ -5,7 +5,6 @@ import { onError } from '@apollo/client/link/error';
 import { GraphQLError } from 'graphql';
 import { ACCESS_TOKEN } from './storage';
 import { createUploadLink } from 'apollo-upload-client';
-import { offsetLimitPagination } from '@apollo/client/utilities';
 import Constants from 'expo-constants';
 
 const httpLink = createUploadLink({
@@ -53,9 +52,56 @@ const authLink = setContext(async (_, { headers, isPublic }) => {
 
 export const apiClient = new ApolloClient({
   link: from([authLink, errorLink, httpLink]),
-  cache:new InMemoryCache(),
-  onError: ({ networkError, graphQLErrors }) => {
-    console.log('graphQLErrors', graphQLErrors);
-    console.log('networkError', networkError);
-  },
+  cache:new InMemoryCache({
+    typePolicies: {
+      ActionLocaleStrings: {
+        keyFields: false,
+        merge: true
+      },
+      ActionItemLocaleStrings:{
+        keyFields: false,
+        merge: true
+      },
+      ImpactLocaleStrings: {
+        keyFields: false,
+        merge: true
+      },
+      User: {
+        keyFields: false,
+        merge: true
+      },
+      GeometryPoint: {
+        keyFields: false,
+        merge: true
+      },
+      Action:{
+        keyFields: false,
+        merge: true
+      },
+      TrackLocaleStrings:{
+        keyFields: false,
+        merge: true
+      },
+      ObjectType:{
+        keyFields: false,
+        merge: true
+      },
+      Query: {
+        fields: {
+          title: {
+            keyArgs: false,
+            merge: true
+          },
+          richDescription: {
+            keyArgs: false,
+            merge: true
+          },
+          name: {
+            keyArgs: false,
+            merge: true
+          }
+        }
+      }
+    },
+  })
 });
