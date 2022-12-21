@@ -96,6 +96,7 @@ export class ExpoMixpanelAnalytics {
         let props = propsValue;
         if(props){
           Object.assign(props, {distinct_id: result});
+          // added distinctId
         }else{
           props = {distinct_id: result ?? ''}
         }
@@ -228,3 +229,5 @@ export class ExpoMixpanelAnalytics {
 }
 
 export default ExpoMixpanelAnalytics;
+
+
