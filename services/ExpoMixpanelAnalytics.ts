@@ -90,12 +90,24 @@ export class ExpoMixpanelAnalytics {
     } catch {}
   }
 
-  track(name: string, props?: any) {
-    this.queue.push({
-      name,
-      props,
+  track(name: string, propsValue?: any) {
+    AsyncStorage.getItem('USER_ID', (_, result) => {
+      if (result) {
+        let props = propsValue;
+        if(props){
+          Object.assign(props, {distinct_id: result});
+        }else{
+          props = {distinct_id: result ?? ''}
+        }
+        try {
+          this.queue.push({
+            name,
+            props
+          });
+          this._flush();
+        } catch {}
+      }
     });
-    this._flush();
   }
 
   identify(userId?: string) {
