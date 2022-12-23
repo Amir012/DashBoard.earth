@@ -61,27 +61,26 @@ const ProgramActionCard: React.FC<Props> = ({
   const { Segment } = useSegment();
   const [imageLoad, setImage] = useState(true);
 
-
   const handlePress = useCallback(() => {
     analytics.track('action card - open program', {
-      ownerName: trackTitle,
-      type: callToAction,
-      title: title,
-      id: action?.id,
+      $ownerName: trackTitle,
+      $type: callToAction,
+      $name: action?.title,
+      $id: action?.id,
       '# users completed': userActions?.totalCount ?? 'undefined',
-      previous_screen: screenName,
-      action_program_name: trackName,
-      action_tags: action?.tags,
+      $previous_screen: screenName,
+      $action_program_name: trackName,
+      $action_tags: action?.tags,
     });
     Segment?.cio?.track(loggedInUserId,{name:'action card - open program', data:{
-      ownerName: trackTitle,
-      type: callToAction,
-      title: title,
+      'OwnerName': trackTitle,
+      'Type': callToAction,
+      'Name': action?.title,
       id: action?.id,
       '# users completed': userActions?.totalCount ?? 'undefined',
-      previous_screen: screenName,
-      action_program_name: trackName,
-      action_tags: action?.tags,
+      'Previous screen': screenName,
+      'Action program name': trackName,
+      'Action tags': action?.tags,
     }});
     // Segment.identify(loggedInUserId);
     analytics.people_set_once({

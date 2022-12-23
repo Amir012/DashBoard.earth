@@ -46,6 +46,8 @@ const ProgramCongrats: React.FC<Props> = ({ route }) => {
               screen: mainScreen ? mainScreen : "Programs",
               params: {
                 child: {
+                  trackNameWithoutLocale: route?.params?.data?.localeStrings?.name,
+                  ownerName: route?.params?.data?.owner?.displayName,
                   trackName: route?.params?.data?.localeStrings?.name,
                   ownerId: route?.params?.data?.ownerId,
                   trackId: route?.params?.data?.id,

@@ -56,11 +56,13 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
       navigation.replace('ProgramSelection');
     } else {
       analytics.track('program detail page - open', {
-        $track_name: item?.localeStrings?.name,
+        $track_name: item?.name,
+        $path_owner_name: item?.owner?.displayName
       });
       Segment?.cio?.track(loggedInUserId, {
         name: 'program detail page - open', data: {
-          $track_name: item?.localeStrings?.name,
+          'Track Name': item?.name,
+          'Path Owner Name': item?.owner?.displayName
         }
       });
       setOwnerId(item?.ownerId);

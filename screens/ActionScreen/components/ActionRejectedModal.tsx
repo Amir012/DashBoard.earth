@@ -16,6 +16,15 @@ interface Props {
 
 const ActionRejectedModal: React.FC<Props> = ({ notesForRejection, setActionRejectedModalViewFun, localeLeaderInfo }) => {
     const language = useRecoilValue(LanguageData);
+    const nl2br = (str: any) => {
+        if(str){
+          var breakTag = '\n';
+          let dataIs = (str)?.replace(/([^>\r\n]?)(\r\n|\n\r|\r|\n)/g, '$1' + breakTag + '$2');
+          dataIs = dataIs?.replace(/['"]+/g, '')?.replace(/[\[\]']+/g,'')
+          return dataIs;
+        }
+        return '';
+     } 
     return (
         <ImageBackground
             source={require("../../../assets/images/RejectedBackground.png")}
@@ -30,10 +39,18 @@ const ActionRejectedModal: React.FC<Props> = ({ notesForRejection, setActionReje
                 </Text>
             </View>
             <ScrollView bounces={false} style={{ flex: 1, marginHorizontal: 26, marginTop: 60 }}>
-                <Text style={styles.rejectedModalMessage}>
-                    {notesForRejection ?? `Please upload another photo with the full tree in the picture frame.
-                    \nPlease resubmit form with more details included.`}
-                </Text>
+                {notesForRejection?.map((item: any)=>{
+                    return (
+                        <View style={{flexDirection:'row'}}>
+                            <Text style={[styles.rejectedModalMessage,{width:'5%'}]}>
+                                •
+                            </Text>
+                            <Text style={[styles.rejectedModalMessage,{width:'95%'}]}>
+                                {nl2br(item)}{`\n`}
+                            </Text>
+                        </View>
+                    )
+                })}
                 <Text style={styles.rejectedLocalLeaderMessage}>
                     {LanguageTranslation('LOCAL_LEADER_COMPLETE_AGAIN', language)}
                 </Text>

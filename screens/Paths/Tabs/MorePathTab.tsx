@@ -52,12 +52,14 @@ const MorePathTab: React.FC<Props> = ({
 
   const handleNavigation = (item: any) => {
     analytics.track("navigation - programs preview", {
-      $track_name: item?.localeStrings?.name,
+      $track_name: item?.name,
+      $path_owner_name: item?.owner?.displayName
     });
     Segment?.cio?.track(loggedInUserId, {
       name: "navigation - programs preview",
       data: {
-        $track_name: item?.localeStrings?.name,
+        'Track Name': item?.name,
+        'Path Owner Name': item?.owner?.displayName
       },
     });
     analytics.track("Visited Path Preview", {
