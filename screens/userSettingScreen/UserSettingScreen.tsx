@@ -137,6 +137,7 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
     Segment?.cio?.track(loggedInUserId, { name: 'logout', data: { 'logged in': false } });
     AsyncStorage.removeItem('pagination');
     AsyncStorage.removeItem('ADDRESS');
+    AsyncStorage.removeItem('USER_ID');
     AsyncStorage.removeItem(ACCESS_TOKEN).then(() => {
       navigation.reset({
         index: 0,
