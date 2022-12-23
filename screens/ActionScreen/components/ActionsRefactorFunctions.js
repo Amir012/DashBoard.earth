@@ -446,7 +446,8 @@ export const NavigationHandler = async (
 };
 
 export const AnalyticsOnCompletionOfAction = (
-  trackNameList,
+  objectId,
+  actionOwnerName,
   trackName,
   data,
   completedUserActions,
@@ -456,27 +457,30 @@ export const AnalyticsOnCompletionOfAction = (
   const { Segment } = useSegment();
   analytics.track('navigation - completed actions');
   analytics.track('action card - completed', {
-    type: data?.action?.callToAction,
-    title: data?.action?.title,
-    action_tags: data?.action?.tags,
-    id: data?.action?.id,
-    action_program_name: trackName,
+    $action_owner_name: actionOwnerName,
+    $care_track_name: objectId ? trackName : "",
+    $type: data?.action?.callToAction,
+    $name: data?.action?.title,
+    $action_tags: data?.action?.tags,
+    $id: data?.action?.id,
+    $action_program_name: trackName,
     '# users completed': data?.action?.userActions?.totalCount ?? undefined,
-    '# action completed':
-      completedUserActions?.userActions?.totalCount ?? undefined,
-    previous_screen: previousScreen,
+    '# action completed': completedUserActions?.userActions?.totalCount ?? undefined,
+    $previous_screen: previousScreen,
   });
   Segment?.cio?.track(loggedInUserId, {
     name: 'action card - completed', data: {
-      type: data?.action?.callToAction,
-      title: data?.action?.title,
-      action_tags: data?.action?.tags,
+      'Action owner name': actionOwnerName,
+      'Type': data?.action?.callToAction,
+      'Care track name': objectId ? trackName : "",
+      'Name': data?.action?.title,
+      'Action tags': data?.action?.tags,
       id: data?.action?.id,
-      action_program_name: trackName,
+      'Action program name': trackName,
       '# users completed': data?.action?.userActions?.totalCount ?? undefined,
       '# action completed':
         completedUserActions?.userActions?.totalCount ?? undefined,
-      previous_screen: previousScreen,
+      'Previous screen': previousScreen,
     }
   });
   analytics.people_set_once({
@@ -488,7 +492,8 @@ export const AnalyticsOnCompletionOfAction = (
 };
 
 export const AnalyticsOnstartedOfAction = (
-  trackNameList,
+  objectId,
+  actionOwnerName,
   trackName,
   data,
   completedUserActions,
@@ -497,27 +502,31 @@ export const AnalyticsOnstartedOfAction = (
 ) => {
   const { Segment } = useSegment();
   analytics.track('action card - started', {
-    type: data?.action?.callToAction,
-    title: data?.action?.title,
-    action_tags: data?.action?.tags,
+    $action_owner_name: actionOwnerName,
+    $care_track_name: objectId ? trackName : "",
+    $type: data?.action?.callToAction,
+    $name: data?.action?.title,
+    $action_tags: data?.action?.tags,
     id: data?.action?.id,
-    action_program_name: trackName,
+    $action_program_name: trackName,
     '# users completed': data?.action?.userActions?.totalCount ?? undefined,
     '# action completed':
       completedUserActions?.userActions?.totalCount ?? undefined,
-    previous_screen: previousScreen,
+    $previous_screen: previousScreen,
   });
   Segment?.cio?.track(loggedInUserId, {
     name: 'action card - started', data: {
-      type: data?.action?.callToAction,
-      title: data?.action?.title,
-      action_tags: data?.action?.tags,
+      'Action owner name': actionOwnerName,
+      'Type': data?.action?.callToAction,
+      'Care track name': objectId ? trackName : "",
+      'Name': data?.action?.title,
+      'Action tags': data?.action?.tags,
       id: data?.action?.id,
-      action_program_name: trackName,
+      'Action program name': trackName,
       '# users completed': data?.action?.userActions?.totalCount ?? undefined,
       '# action completed':
         completedUserActions?.userActions?.totalCount ?? undefined,
-      previous_screen: previousScreen,
+      'Previous screen': previousScreen,
     }
   });
   analytics.people_set_once({

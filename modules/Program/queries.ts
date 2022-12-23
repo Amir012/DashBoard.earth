@@ -368,6 +368,7 @@ query programTracks($userId: UUID!, $location: GeoJSON) {
           }
         }
       }
+      name
       localeStrings {
         name
         description
@@ -871,10 +872,20 @@ export const GET_PROGRAM_OBJECT_CARE_ACTIONS = gql`
                             nodes {
                               action {
                                 id
+                                userActions(
+                                  first: 2
+                                  orderBy: UPDATED_AT_DESC
+                                  condition: { userId: $userId }
+                                ) {
+                                  totalCount
+                                }
                                 localeStrings {
                                   title
                                   discoveryDescription
                                 }
+                                name
+                                callToAction
+                                tags
                                 title
                                 discoveryDescription
                                 timeRequired {
@@ -914,10 +925,20 @@ export const GET_PROGRAM_OBJECT_CARE_ACTIONS = gql`
                     trackOrder
                     action {
                       id
+                      userActions(
+                        first: 2
+                        orderBy: UPDATED_AT_DESC
+                        condition: { userId: $userId }
+                      ) {
+                        totalCount
+                      }
                       localeStrings {
                         title
                         discoveryDescription
                       }
+                      name
+                      callToAction
+                      tags
                       title
                       discoveryDescription
                       timeRequired {

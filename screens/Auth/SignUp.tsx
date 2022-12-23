@@ -146,6 +146,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
       .then((response: any) => {
         (async () => {
           if (response) {
+            const localStoreLanguage = await AsyncStorage.getItem('Language');
             analytics.track("create alias", {
               "distinct_id": response?.data?.register?.apiToken?.userId,
             });
@@ -158,8 +159,15 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             analytics.track("onboarding - account creation",{
               "distinct_id": response?.data?.register?.apiToken?.userId,
             });
+            analytics.people_set({
+              $language_code: localStoreLanguage,
+            });
             Segment?.cio?.track(response?.data?.register?.apiToken?.userId, {
               name: "onboarding - account creation",
+            });
+            Segment?.cio?.identify(response?.data?.register?.apiToken?.userId, {
+              "language code": localStoreLanguage,
+              email: email,
             });
             Segment?.cio?.track(response?.data?.register?.apiToken?.userId, {
               name: "onboarding - create account",
@@ -171,7 +179,6 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
                 date: new Date().toDateString(),
               },
             });
-            const localStoreLanguage = await AsyncStorage.getItem('Language');
             if(localStoreLanguage){
               Segment?.cio?.identify(response?.data?.register?.apiToken?.userId, {
                 "Selected language": localStoreLanguage,

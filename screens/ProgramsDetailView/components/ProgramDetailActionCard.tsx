@@ -113,6 +113,7 @@ const ProgramDetailActionCard: React.FC<Props> = ({
                   TreesData={TreesData}
                   trackTitle={data?.track?.owner?.displayName}
                   action={item}
+                  trackName={trackDetail?.name}
                   onPress={() => navigateToAction(item)}
                   screenName={'ProgramDetail'}
                 />

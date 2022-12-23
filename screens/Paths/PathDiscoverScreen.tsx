@@ -180,11 +180,13 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
     if (route?.params?.child?.trackId && deeplinkModalValue === false) {
       analytics.identify(loggedInUserId);
       analytics.track('program detail page - open', {
-        $track_name: route?.params?.child?.trackName,
+        $track_name: route?.params?.child?.trackNameWithoutLocale,
+        $path_owner_name: route?.params?.child?.ownerName
       });
       Segment?.cio?.track(loggedInUserId, {
         name: 'program detail page - open', data: {
-          $track_name: route?.params?.child?.trackName,
+          'Track Name': route?.params?.child?.trackNameWithoutLocale,
+          'Path Owner Name': route?.params?.child?.ownerName
         }
       });
       navigation.navigate('Root', {

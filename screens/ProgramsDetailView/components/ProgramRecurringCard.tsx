@@ -13,6 +13,10 @@ import { styles } from "../styles";
 import moment from "moment";
 import BellIcon from "assets/svg/BellIcon.svg";
 import AttentionBellIcon from "assets/svg/AttentionBellIcon.svg";
+import { useSegment } from "hooks/useSegment";
+import { analytics } from "services/analytics";
+import { useRecoilValue } from "recoil";
+import { LoggedInUserId } from "services/state";
 
 interface Props {
   action?: any;
@@ -22,22 +26,48 @@ interface Props {
   trackActions?: Array<any>;
   BackgroundColor?: any;
   trackTitle?: string;
+  trackName?: any;
   TreesData?: any;
   screenName?: string;
 }
 
 const ProgramRecurringCard: React.FC<Props> = ({
   TreesData,
+  trackTitle,
   action,
   onPress,
+  trackName,
   disabled,
   screenName,
 }) => {
-  let { title, discoveryDescription } = action;
+  const { Segment } = useSegment();
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
+  let { title, discoveryDescription, userActions, callToAction, tags } = action;
   title = action?.localeStrings?.title;
   discoveryDescription = action?.localeStrings?.discoveryDescription;
-
   const handlePress = useCallback(() => {
+    analytics.track('action card - open program', {
+      $ownerName: trackTitle,
+      $care_track_name: TreesData?.track?.name,
+      $type: callToAction,
+      $name: action?.title,
+      $id: action?.id,
+      '# users completed': userActions?.totalCount ?? 'undefined',
+      $previous_screen: screenName,
+      $action_program_name: TreesData?.track?.name,
+      $action_tags: tags || [],
+    });
+    Segment?.cio?.track(loggedInUserId,{name:'action card - open program', data:{
+      'OwnerName': trackTitle,
+      'Type': callToAction,
+      'Care track name': TreesData?.track?.name,
+      'Name': action?.title,
+      id: action?.id,
+      '# users completed': userActions?.totalCount ?? 'undefined',
+      'Previous screen': screenName,
+      'Action program name': TreesData?.track?.name,
+      'Action tags': tags || [],
+    }});
     onPress(action);
   }, []);
 

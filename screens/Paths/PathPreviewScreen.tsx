@@ -97,11 +97,13 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
                     setLoading(false);
                     setDisabledMe(false);
                     analytics.track("program - membership", {
-                        $track_name: Data?.localeStrings?.name,
+                        $track_name: Data?.name,
+                        $path_owner_name: Data?.owner?.displayName
                     });
                     Segment?.cio?.track(loggedInUserId, {
                         name: "program - membership", data: {
-                            'Track Name': Data?.localeStrings?.name,
+                            'Track Name': Data?.name,
+                            'Path Owner Name':Data?.owner?.displayName
                         }
                     });
                     if (hasBranchDeepLinkValue === false && ParamsList?.trackId) {

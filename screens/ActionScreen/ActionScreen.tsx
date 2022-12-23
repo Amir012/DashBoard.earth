@@ -285,8 +285,9 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     }
     if (isFocused && oneStepComplete && isStepClicked) {
       AnalyticsOnstartedOfAction(
-        trackNameList,
-        trackName,
+        objectId,
+        data?.action?.owner?.displayName,
+        data?.track?.name,
         data,
         completedUserActions,
         previousScreen,
@@ -365,6 +366,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         }
         actionDetailQuery({
           variables: {
+            trackId: trackId,
             actionId: id,
             userId: loggedInUserId,
             userActionId: InCompleteuserActionsData?.userActions?.nodes[0].id,
@@ -491,8 +493,9 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     SetuserActionState(false);
     isCheckUserActionState(false);
     AnalyticsOnCompletionOfAction(
-      trackNameList,
-      trackName,
+      objectId,
+      data?.action?.owner?.displayName,
+      data?.track?.name,
       data,
       completedUserActions,
       previousScreen,
@@ -683,15 +686,6 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     SetBranchDeepLink(true);
   }, []);
 
-  const nl2br = (str: any, is_xhtml: any) => {
-    if(str){
-      var breakTag = '\n';
-      let dataIs = ('•  ' + str)?.replace(/([^>\r\n]?)(\r\n|\n\r|\r|\n)/g, '$1' + breakTag + '$2•  ');
-      return dataIs;
-    }
-    return '';
- } 
-
  useEffect(()=>{
   if(!LeaderLoading && LeaderInfo){
     setLocaleLeaderInfo(LeaderInfo?.user?.userProfile?.localLeaderInfo);
@@ -731,7 +725,9 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
                 // Pending Verification
               } else {
                 let notesAre = actionData?.userActionVerifications?.nodes?.find((item:any)=> item?.notes !== null);
-                setNotesForRejection(nl2br(notesAre?.notes,undefined));
+                let arrayIs = notesAre?.notes?.split(',');
+                // console.log(arrayIs);
+                setNotesForRejection(arrayIs);
                 localLeaderInfo({
                   variables: {
                     userId: notesAre?.verifierId,

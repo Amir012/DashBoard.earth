@@ -79,13 +79,19 @@ export const GET_LOCAL_LEADER_INFO = gql`
 `;
 
 export const ACTION_DETAILS = gql`
-  query ActionDetail($actionId: UUID!, $userId: UUID!, $userActionId: UUID!) {
+  query ActionDetail($trackId: UUID!, $actionId: UUID!, $userId: UUID!, $userActionId: UUID!) {
+    track(id:$trackId){
+      name
+    }
     action(id: $actionId) {
       objectTypeId
       objectType {
         name
       }
       url
+      owner{
+        displayName
+      }
       id
       tags
       shareImage
