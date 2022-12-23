@@ -48,6 +48,23 @@ export const styles = StyleSheet.create({
     marginHorizontal: 26,
     marginTop: 24
   },
+  positionView: {
+    // position: 'absolute',
+    // marginHorizontal: 26,
+    // marginTop: 74,
+  },
+  indicatorView: {
+    marginHorizontal: 26,
+    marginTop: 25,
+    justifyContent: 'center',
+  },
+  animatedImage: {
+    width: 64,
+    height: 64,
+    borderRadius: 100,
+    alignSelf: 'flex-start',
+    resizeMode: 'cover',
+  },
   partnerTitleText: {
     ...Typography.SubHeader2,
     marginHorizontal: 26,

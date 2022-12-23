@@ -1,5 +1,5 @@
 import React, { useCallback, useMemo, useState, useEffect } from 'react';
-import { Image, View, Text, Dimensions, Animated } from 'react-native';
+import { Image, View, Text, Dimensions, Animated, Platform } from 'react-native';
 import { RouteProp, useIsFocused } from '@react-navigation/native';
 import { ParamList } from 'navigation/tabs/types';
 import { WebView } from 'react-native-webview';
@@ -145,6 +145,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const setDeepLinkModal = useSetRecoilState(deepLinkModal);
   const [DoItModalView, setDoItModalView] = useState(false);
   const [modalClicked, setModalClicked] = useState('');
+  const [enableActionItems, setEnableActionItems] = useState(false);
   const [actionPendingModalView, setActionPendingModalView] = useState(false);
   const [actionVerifiedModalView, setActionVerifiedModalView] = useState(false);
   const [actionCompletedModalView, setActionCompletedModalView] = useState(false);
@@ -720,6 +721,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
             if (actionData?.verified === false) {
               if (actionData?.rejected === false) {
                 setActionPendingModalView(true);
+                setEnableActionItems(true);
                 setStatrtingActionDate(actionData?.updatedAt)
                 Animated.timing(smallheightValue, {
                   toValue: 220,
@@ -735,12 +737,14 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
                     userId: notesAre?.verifierId,
                   },
                 });
+                setEnableActionItems(true);
                 // Needs Follow up
               }
             } else {
               setStatrtingActionDate(moment(actionData?.updatedAt)?.format('DD-MM-YYYY'));
               setUpdatingActionDate(moment(actionData?.verifiedDate)?.format('DD-MM-YYYY'));
               setActionVerifiedModalView(true);
+              setEnableActionItems(true);
               Animated.timing(smallheightValue, {
                 toValue: 220,
                 duration: 500,
@@ -757,6 +761,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
           } else {
             setStatrtingActionDate(moment(actionData?.updatedAt)?.format('DD-MM-YYYY'));
             setActionCompletedModalView(true);
+            setEnableActionItems(true);
             Animated.timing(smallheightValue, {
               toValue: 220,
               duration: 500,
@@ -781,7 +786,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     setModalClicked(modalName);
     setDoItModalView(true)
     Animated.timing(doItAgianModal, {
-      toValue: 220,
+      toValue: Platform.OS === 'ios' ? 220 : 240,
       duration: 400,
       useNativeDriver: false,
     }).start();
@@ -800,7 +805,23 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   };
 
+  const setDoItModalViewFun = () => {
+    setEnableActionItems(false);
+    setDoItModalView(false);
+  };
+
+  const setActionVerifiedModalViewFun = () => {
+    setEnableActionItems(false);
+    setActionVerifiedModalView(false);
+  };
+
+  const setActionRejectedModalViewFun = () => {
+    setEnableActionItems(false);
+    setActionRejectedModalView(false);
+  };
+
   const handlePressDoItCompletedModal = () => {
+    setEnableActionItems(false);
     setActionCompletedModalView(false);
     AnalyticsForPopUpModal(trackName,actionTitle,'clicked repeat action',loggedInUserId);
   };
@@ -825,6 +846,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
       ) : (
         <ActionScreenUI
           buttonDisabled={buttonDisabled}
+          enableActionItems={enableActionItems}
           data={data}
           completors={completors}
           steps={steps}
@@ -869,7 +891,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         <DoItModal
           setParentModalBack={setParentModalBack}
           modalClicked={modalClicked}
-          setDoItModalView={setDoItModalView}
+          setDoItModalViewFun={setDoItModalViewFun}
         />
         </Animated.View>}
       {actionVerifiedModalView &&
@@ -881,7 +903,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
             width:'100%',
           }}>
           <ActionVerifiedModal
-            setActionVerifiedModalView={setActionVerifiedModalView}
+            setActionVerifiedModalViewFun={setActionVerifiedModalViewFun}
             date={statrtingActionDate}
             verified={updatingActionDate}
             pressShare={HandleShareCompletedModal}
@@ -928,7 +950,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         <ActionRejectedModal
           localeLeaderInfo={localeLeaderInfo}
           notesForRejection={notesForRejection}
-          setActionRejectedModalView={setActionRejectedModalView}
+          setActionRejectedModalViewFun={setActionRejectedModalViewFun}
         />
         </Animated.View>}
     </Screen >

@@ -16,6 +16,7 @@ import { styles } from './styles';
 interface Props {
   navigation: any;
 }
+
 const OnboardingFirstScreen: React.FC<Props> = ({ navigation }) => {
   const { Segment } = useSegment();
   const [languageSelection, setLanguageSelection] = useState(false);

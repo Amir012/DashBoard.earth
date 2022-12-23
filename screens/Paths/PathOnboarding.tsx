@@ -397,6 +397,7 @@ const PathOnboarding: React.FC<Props> = ({ navigation, route }) => {
           <FlatList
             data={programsList}
             bounces={false}
+            contentContainerStyle={{paddingBottom:30}}
             keyExtractor={(item: { id: string }) => item.id}
             ListHeaderComponent={flatListHeader}
             showsVerticalScrollIndicator={false}
