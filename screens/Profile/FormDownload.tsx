@@ -81,6 +81,9 @@ const FormDownload: React.FC = () => {
       });
       formName =
         formData?.nodes[0]?.form?.name?.split(' ')?.join('-') || 'FormList';
+        if(formName?.length > 31){
+          formName = formName?.substring(0,31);
+        }
       ws = XLSX.utils.json_to_sheet(finalResult);
       wb = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(wb, ws, formName);
