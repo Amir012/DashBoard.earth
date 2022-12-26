@@ -19,7 +19,9 @@
     "submit-android": "eas build -p android --profile candidate --auto-submit",
     "update-stage": "API_URL=https://api.stage.dbe.la/graphql eas update --branch staging-408",
     "update-prod": "API_URL=https://api.dbe.la/graphql eas update --branch production-408",
-    "update-candidate": "API_URL=https://api.dbe.la/graphql eas update --branch production-408-final"
+    "update-candidate": "API_URL=https://api.dbe.la/graphql eas update --branch production-408-final",
+    "dev-update": "API_URL=https://api.dbe.la/graphql eas update --branch staging-406"
+
   },
   "dependencies": {
     "@config-plugins/react-native-branch": "^3.0.0",
