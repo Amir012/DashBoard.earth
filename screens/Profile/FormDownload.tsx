@@ -60,13 +60,14 @@ const FormDownload: React.FC = () => {
     let result: any = {};
     let finalResult: any = [];
     let DataIs;
-    var formName;
-    var ws;
-    var wb;
+    let formName;
+    let ws;
+    let wb;
     if (formData?.nodes?.length > 0) {
       formData?.nodes?.map((item: any) => {
+        result = {};
         DataIs = item?.userAnswers?.nodes;
-        for (var i = 0; i < item?.userAnswers?.nodes.length; i++) {
+        for (let i = 0; i < DataIs?.length; i++) {
           result[`${DataIs[i]?.question?.name}`] = DataIs[i]?.text;
         }
         finalResult.push({
