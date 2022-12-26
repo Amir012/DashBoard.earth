@@ -18,7 +18,7 @@
     "submit-ios": "eas build -p ios --profile candidate --auto-submit",
     "submit-android": "eas build -p android --profile candidate --auto-submit",
     "update-stage": "API_URL=https://api.stage.dbe.la/graphql eas update --branch staging-408",
-    "update-prod": "API_URL=https://api.dbe.la/graphql eas update --branch production-408",
+    "update-prod": "API_URL=https://api.dbe.la/graphql eas update --branch production-408-unchanged",
     "update-candidate": "API_URL=https://api.dbe.la/graphql eas update --branch production-408-final",
     "update-dev": "API_URL=https://api.dbe.la/graphql eas update --branch staging-406"
   },
