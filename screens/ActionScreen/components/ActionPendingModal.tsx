@@ -19,7 +19,7 @@ interface Props {
 
 const ActionPendingModal: React.FC<Props> = ({ setActionPendingModalView, pressShare, pressDoIt, updateAt }) => {
     const language = useRecoilValue(LanguageData);
-    const date = moment(updateAt).format('DD-MM-YYYY');
+    const date = moment(updateAt).format('MM-DD-YYYY');
     return (
         <ImageBackground
             source={require("../../../assets/images/verifiedBackground.png")}

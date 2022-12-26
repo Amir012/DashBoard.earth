@@ -97,6 +97,12 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
     });
   };
 
+  const handleRejectNavigation = () => {
+    setTotalChar(0);
+    setNotes('');
+    setBtnView('');
+  };
+
   const setNextItem = (itemValue: any, string: any, indexZero: any) => {
     setBtnView('');
     if (string === 'next') {
@@ -226,7 +232,7 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
           showsVerticalScrollIndicator={false}
           bounces={false}
         >
-          <Text style={styles.leaderTitle}>
+          <Text style={[styles.leaderTitle,{textTransform:'uppercase'}]}>
             {stepDataValue?.actionItem?.localeStrings?.callToAction}
           </Text>
           <Text style={styles.leaderSubTitle}>
@@ -303,10 +309,10 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
                 >
                   <View style={styles.leaderRejectRowView}>
                     <RejectShort />
-                    <Text style={styles.leaderRejectText}>
+                    <Text style={styles.leaderRejectText} numberOfLines={2}>
                       {LanguageTranslation('LOCAL_LEADER_MESSAGE', language[0])}
                     </Text>
-                    <TouchableOpacity onPress={() => handleBackNavigation()}>
+                    <TouchableOpacity onPress={() => handleRejectNavigation()}>
                       <CrossWhite />
                     </TouchableOpacity>
                   </View>
@@ -376,13 +382,13 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
                   >
                     <TouchableOpacity
                       style={{ alignSelf: 'flex-start' }}
-                      onPress={() => handleNavigation('Success')}
+                      onPress={() => setBtnView('Reject')}
                     >
                       <View style={{ alignSelf: 'center' }}>
-                        <Approve />
+                        <Reject />
                       </View>
                       <Text style={[styles.leaderBtnText, Typography.BodyText]}>
-                        {LanguageTranslation('APPROVE', language[0])}
+                        {LanguageTranslation('REJECT', language[0])}
                       </Text>
                     </TouchableOpacity>
                   </View>
@@ -392,15 +398,15 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
                       alignSelf: 'center',
                     }}
                   >
-                    <TouchableOpacity
+                     <TouchableOpacity
                       style={{ alignSelf: 'flex-end' }}
-                      onPress={() => setBtnView('Reject')}
+                      onPress={() => handleNavigation('Success')}
                     >
                       <View style={{ alignSelf: 'center' }}>
-                        <Reject />
+                        <Approve />
                       </View>
                       <Text style={[styles.leaderBtnText, Typography.BodyText]}>
-                        {LanguageTranslation('REJECT', language[0])}
+                        {LanguageTranslation('APPROVE', language[0])}
                       </Text>
                     </TouchableOpacity>
                   </View>

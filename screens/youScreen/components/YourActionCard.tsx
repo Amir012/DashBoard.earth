@@ -22,7 +22,7 @@ const YourActionCard: React.FC<Props> = ({ data, onPress }) => {
   const handlePress = () => {
     setFromYouTab(true);
     if (data) {
-      onPress(data?.action?.id, data?.objectId);
+      onPress(data?.action?.id, data?.objectId, data?.track?.id);
     }
   };
 
