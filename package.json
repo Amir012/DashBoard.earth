@@ -20,7 +20,7 @@
     "update-stage": "API_URL=https://api.stage.dbe.la/graphql eas update --branch staging-408",
     "update-prod": "API_URL=https://api.dbe.la/graphql eas update --branch production-408-unchanged",
     "update-candidate": "API_URL=https://api.dbe.la/graphql eas update --branch production-408-final",
-    "update-dev": "API_URL=https://api.dbe.la/graphql eas update --branch staging-406"
+    "update-dev": "API_URL=https://api.stage.dbe.la/graphql eas update --branch staging-406"
   },
   "dependencies": {
     "@config-plugins/react-native-branch": "^3.0.0",
