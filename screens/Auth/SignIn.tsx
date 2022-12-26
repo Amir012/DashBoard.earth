@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { SafeAreaView, ScrollView, KeyboardAvoidingView, Platform } from 'react-native';
+import { SafeAreaView, ScrollView, Text, KeyboardAvoidingView, Platform } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useApolloClient, useLazyQuery, useMutation } from '@apollo/client';
 import Header from 'components/Header';
@@ -8,7 +8,7 @@ import Screen from 'components/Screen';
 import Button from 'components/Button';
 import Input from 'components/Input';
 import { TextInput } from 'react-native-paper';
-import { LOGIN, IS_LOGGED_IN, USER_ID, LoginResponse, CURRENT_USER_DISPLAY_NAME } from 'modules/Auth';
+import { LOGIN, IS_LOGGED_IN, USER_ID, LoginResponse, CURRENT_USER_DISPLAY_NAME, SOCIAL_LOGIN } from 'modules/Auth';
 import { ACCESS_TOKEN } from 'services/storage';
 import { analytics } from 'services/analytics';
 import { useSegment } from 'hooks/useSegment';
@@ -21,6 +21,12 @@ import { styles } from './styles';
 import { GET_USER_LOCATION } from 'modules/Program';
 import CustomForgotButton from './component/CustomForgotButton';
 import * as Notifications from "expo-notifications";
+import TitleText from 'components/TitleText';
+import * as AppleAuthentication from 'expo-apple-authentication';
+import ButtonSocialLogin from 'components/ButtonSocialLogin';
+import AppleSvg from 'assets/svg/apple.svg';
+import GoogleSvg from 'assets/svg/google.svg';
+import FacebookSvg from 'assets/svg/facebook.svg';
 
 interface Props {
   navigation: any
@@ -40,19 +46,53 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
   const { Segment } = useSegment();
   const notFilled = password.length === 0 || email.length === 0;
   const client = useApolloClient();
-  const [login, { data: loginResponse }] =
+  const [login, { data: loginResponseSimple }] =
     useMutation<LoginResponse>(LOGIN);
+
+  const [SocialLogin, { data: socialLoginResponse }] =
+    useMutation<LoginResponse>(SOCIAL_LOGIN);
 
   const handleNext = useCallback(async () => {
     setLoading(true);
     if (!isEmailValid(email)) {
       setEmailError(
-        `${LanguageTranslation('email_incorrect_format', language)}`
+        LanguageTranslation('email_incorrect_format', language)
       );
       return;
     }
     login({ variables: { email, password } });
   }, [email, password]);
+
+  const appleLogin = (async () => {
+    try {
+      const credential = await AppleAuthentication.signInAsync({
+        requestedScopes: [
+          AppleAuthentication.AppleAuthenticationScope.FULL_NAME,
+          AppleAuthentication.AppleAuthenticationScope.EMAIL,
+        ],
+      });
+      setEmail(credential?.email || '');
+      SocialLogin({ variables: { email:credential?.email,socialtype:'APPLE', socialid:credential?.identityToken } });
+      console.log(JSON.stringify(credential), ' success ');
+      // signed in
+    } catch (e:any) {
+      if (e?.code === 'ERR_CANCELED') {
+        console.log(JSON.stringify(e)," error if");
+        // handle that the user canceled the sign-in flow
+      } else {
+        console.log(JSON.stringify(e)," error else");
+        // handle other errors
+      }
+    }
+  });
+
+  const facebookLogin = (async () => {
+    console.log("Facebook Login")
+  });
+
+  const googleLogin = (async () => {
+    console.log("Google Login")
+  });
 
   useEffect(() => {
     if (emailError) setEmailError(undefined);
@@ -75,7 +115,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
         setUserId(userID);
       }
     })();
-  }, [loginResponse])
+  }, [loginResponseSimple, socialLoginResponse])
 
   useEffect(() => {
     if (locationData && !locationLoading && userData) {
@@ -92,6 +132,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
 
   useEffect(() => {
     (async () => {
+      let loginResponse = loginResponseSimple || socialLoginResponse
       if (loginResponse) {
         if (!loginResponse?.login?.apiToken) {
           setLoading(false);
@@ -158,7 +199,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
         await getUserLocation({ variables: { userId } });
       }
     })();
-  }, [loginResponse]);
+  }, [loginResponseSimple, socialLoginResponse]);
 
   return (
     <Screen style={styles.SignIncontainer}>
@@ -176,6 +217,48 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
             keyboardShouldPersistTaps='handled'
             bounces={false}
           >
+            <TitleText style={styles.headerText}>{LanguageTranslation('LOG_IN_PLEASE', language)}</TitleText>
+            <ButtonSocialLogin
+                style={styles.buttonSocialLoginStyle}
+                type='primary'
+                SocialSvg={GoogleSvg}
+                labelStyle={styles.buttonTextSocial}
+                label={LanguageTranslation('SIGN_UP_CONTINUE_GOOGLE', language)}
+                onPress={googleLogin}
+                disabled={false}
+              />
+               <ButtonSocialLogin
+                style={styles.buttonSocialLoginStyle}
+                type='primary'
+                SocialSvg={FacebookSvg}
+                labelStyle={styles.buttonTextSocial}
+                label={LanguageTranslation('SIGN_UP_CONTINUE_FACEBOOK', language)}
+                onPress={facebookLogin}
+                disabled={false}
+              />
+              {/* <AppleAuthentication.AppleAuthenticationButton
+                buttonType={AppleAuthentication.AppleAuthenticationButtonType.SIGN_IN}
+                buttonStyle={AppleAuthentication.AppleAuthenticationButtonStyle.WHITE}
+                style={{
+                  marginTop: 20,
+                  borderWidth:0.5,
+                  borderRadius:22,
+                  marginHorizontal: 15,
+                  padding:22,
+                  backgroundColor: Colors.white,
+                }}
+                onPress={appleLogin}
+              /> */}
+               <ButtonSocialLogin
+                style={styles.buttonSocialLoginStyle}
+                type='primary'
+                SocialSvg={AppleSvg}
+                labelStyle={styles.buttonTextSocial}
+                label={LanguageTranslation('SIGN_UP_CONTINUE_APPLE', language)}
+                onPress={appleLogin}
+                disabled={false}
+              />
+            <Text style={styles.orCenterText}>-  or  -</Text>
             <Input
               right={<TextInput.Icon name={'email'} color={Colors.iconGray} />}
               label={LanguageTranslation('EMAIL', language)}
@@ -206,6 +289,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
               secureTextEntry={PVisible}
               textContentType='password'
             />
+            <CustomForgotButton navigation={navigation} />
             {loading ? (
               <LoadingButton containerStyle={styles.button} />
             ) : (
@@ -218,7 +302,6 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
                 disabled={notFilled}
               />
             )}
-            <CustomForgotButton navigation={navigation} />
           </ScrollView>
         </KeyboardAvoidingView>
       </SafeAreaView>

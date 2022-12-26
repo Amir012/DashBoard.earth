@@ -62,6 +62,29 @@ export const LOGIN = gql`
   }
 `;
 
+export const SOCIAL_LOGIN = gql`
+  mutation loginSocialNew($email: String!, $socialType: Socialtype!, $socialid: String!) {
+    loginSocial(input:{email:$email, socialtype:$socialType, socialid:$socialid}){
+      clientMutationId
+      apiToken{
+        accessToken
+        userId
+      }
+    }
+  }
+`;
+
+export const SOCIAL_REGISTER = gql`
+mutation Register($email: String!, $socialid: String!, $socialtype: Socialtype!) {
+  registerSocial(input: { email: $email, socialid:$socialid,socialtype: $socialtype }) {
+    apiToken {
+      accessToken
+      userId
+    }
+  }
+}
+`;
+
 export const UPDATE_USER = gql`
   mutation UpdateUser($displayName: String!, $userId: UUID!) {
     updateUser(input: { patch: { displayName: $displayName }, id: $userId }) {
