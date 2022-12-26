@@ -116,6 +116,9 @@ export const COMPLETED_USER_ACTION = gql`
       ) {
         totalCount
         nodes {
+          track{
+            id
+          }
           id
           verifiedDate
           createdAt

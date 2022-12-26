@@ -363,22 +363,22 @@ export const styles = StyleSheet.create({
     // marginTop: 147,
   },
   leaderRejectImage: {
-    width: '102%',
+    width: '100%',
     height: 140,
-    marginLeft: -10,
+    marginTop: -10,
     borderTopLeftRadius: 15,
     borderTopRightRadius: 15,
   },
   leaderRejectRowView: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'center',
-    marginHorizontal: 26,
+    marginHorizontal: 20,
     marginTop: 32
   },
   leaderRejectText: {
     ...Typography.SubHeader1,
-    marginHorizontal: 9,
+    flex:1,
+    marginHorizontal: 15,
     color: Colors.warmNaturalType,
     textAlign: 'center'
   },

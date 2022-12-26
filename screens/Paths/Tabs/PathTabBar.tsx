@@ -110,7 +110,6 @@ const PathTabBar: React.FC<TabProps> = ({ navigation, children, initialPath, rou
           'Path Owner Name': route?.params?.child?.ownerName
         }
       });
-      alert('test');
       navigation.navigate('ProgramsDetail', {
         ownerId: route?.params?.child?.ownerId,
         trackId: route?.params?.child?.trackId,

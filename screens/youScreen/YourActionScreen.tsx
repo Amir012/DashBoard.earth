@@ -37,9 +37,10 @@ const YourActionScreen: React.FC<Props> = ({ navigation }) => {
     navigation.navigate('UserSettingScreen');
   };
 
-  const handleItemPress = (actionId: string, objectId: string) => {
+  const handleItemPress = (actionId: string, objectId: string, trackId: string) => {
     navigation.navigate('TreeActionScreen', {
       objectId,
+      trackId,
       Saved: true,
       learnMore: true,
       id: actionId,

@@ -80,6 +80,7 @@ import DoItModal from './components/DoItModal';
 import ActionRejectedModal from './components/ActionRejectedModal';
 import ActionCompletedModal from './components/ActionCompletedModal';
 import moment from 'moment';
+import { COMPLETED_USER_ACTION } from 'modules/Auth';
 interface Props {
   route: RouteProp<ParamList, 'ActionScreen'>;
   navigation: StackNavigationProp<ParamList, 'ActionScreen'>;
@@ -462,6 +463,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         userActionId: userActionIdValue,
       },
       refetchQueries: [
+        COMPLETED_USER_ACTION,
         GET_PROGRAM_TRACK_ACTIONS,
         ACTION_DETAILS,
         GET_PROGRAM_IMPACTS_LIST,
@@ -526,6 +528,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
       result = await complete({
         variables: { userId: loggedInUserId, userActionId },
         refetchQueries: [
+          COMPLETED_USER_ACTION,
           GET_PROGRAM_TRACK_ACTIONS,
           ACTION_DETAILS,
           GET_PROGRAM_IMPACTS_LIST,
@@ -737,8 +740,8 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
                 // Needs Follow up
               }
             } else {
-              setStatrtingActionDate(moment(actionData?.updatedAt)?.format('DD-MM-YYYY'));
-              setUpdatingActionDate(moment(actionData?.verifiedDate)?.format('DD-MM-YYYY'));
+              setStatrtingActionDate(moment(actionData?.updatedAt)?.format('MM-DD-YYYY'));
+              setUpdatingActionDate(moment(actionData?.verifiedDate)?.format('MM-DD-YYYY'));
               setActionVerifiedModalView(true);
               setEnableActionItems(true);
               Animated.timing(smallheightValue, {
@@ -755,7 +758,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
             //   // RETURN_AND_FINISH
             // }
           } else {
-            setStatrtingActionDate(moment(actionData?.updatedAt)?.format('DD-MM-YYYY'));
+            setStatrtingActionDate(moment(actionData?.updatedAt)?.format('MM-DD-YYYY'));
             setActionCompletedModalView(true);
             setEnableActionItems(true);
             Animated.timing(smallheightValue, {
