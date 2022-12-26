@@ -8,6 +8,7 @@ import {
   KeyboardAvoidingView,
   Platform,
 } from 'react-native';
+import * as Location from 'expo-location';
 import { locationStyle, styles } from './styles';
 import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
 import { LanguageData, LoggedInUserId, UserInfo, UserSavedLocation } from 'services/state';
@@ -26,7 +27,8 @@ import {
 } from 'modules/Auth';
 import LoadingButton from 'components/LoadinButton';
 import CustomLocationInput from 'screens/Auth/component/CustomLocationInput';
-import { UPDATE_USER_ADDRESS } from 'modules/Actions';
+import { CREATE_USER_ADDRESS, UPDATE_USER_ADDRESS } from 'modules/Actions';
+import { GET_PROGRAM_TRACKS } from 'modules/Program';
 
 interface Props {
   navigation: any
@@ -49,6 +51,7 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
   const [updateProfileData] = useMutation(UPDATE_USER_PROFILE_DATA);
   const [updateUser] = useMutation(UPDATE_USER);
   const [updateUserAddress] = useMutation(UPDATE_USER_ADDRESS);
+  const [createUserAddress] = useMutation(CREATE_USER_ADDRESS);
   const [userAddressUpdateId, setUserAddressUpdateId] = useState();
   const loggedInUserId = useRecoilValue(LoggedInUserId);
 
@@ -63,8 +66,35 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
     fetchPolicy: "network-only",
   });
 
+  const createUserAddressFun =  async() => {
+    (async () => {
+      let { status } = await Location.requestForegroundPermissionsAsync();
+      if (status === "granted") {
+        let keys = {
+          latitude: userData?.getCurrentUser?.userSetting?.location?.x,
+          longitude: userData?.getCurrentUser?.userSetting?.location?.y,
+        };
+        const place = await Location.reverseGeocodeAsync(keys);
+        let addressLineOne = place[0]?.name + ',' + place[0]?.city + ',' + place[0]?.country
+        await createUserAddress({
+          variables: {
+            ownerId: loggedInUserId,
+            postCode: userData?.getCurrentUser?.userSetting?.zip?.toString(),
+            addressLine1: addressLineOne,
+            other: apt,
+          },
+          refetchQueries:[GET_USER_ADDRESS]
+        });
+      }
+    })();
+  }
+
   useEffect(() => {
     if (userData && userAddressData) {
+      if(userAddressData?.user?.addressesByOwnerId?.nodes?.length <= 0){
+        createUserAddressFun();
+        return
+      }
       let location = {
         lat: userData?.getCurrentUser?.userSetting?.location?.x,
         lng: userData?.getCurrentUser?.userSetting?.location?.y,
@@ -100,7 +130,8 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
         postCode: zipCode,
         updateAddressId: userAddressUpdateId,
         other: apt
-      }
+      },
+      refetchQueries:[GET_PROGRAM_TRACKS]
     });
     await updateProfileData({
       variables: {
@@ -127,7 +158,7 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
         displayName,
         userId: userData?.getCurrentUser?.id,
       },
-      refetchQueries: [CURRENT_USER_DATA],
+      refetchQueries: [CURRENT_USER_DATA, GET_PROGRAM_TRACKS],
     })
     navigation.goBack();
     setLoading(false);

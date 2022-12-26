@@ -32,12 +32,12 @@ const ActionRejectedModal: React.FC<Props> = ({ notesForRejection, setActionReje
             resizeMode='stretch'
             borderTopLeftRadius={15}
             borderTopRightRadius={15}>
-            <View style={styles.verifiedModalRowView}>
+            <View style={[styles.verifiedModalRowView,{height:100}]}>
                 <Text style={[styles.verifiedModalText, { width:'100%', textAlign: 'center', }]}>
                     {LanguageTranslation('ACTION_REJECTED', language)}
                 </Text>
             </View>
-            <ScrollView bounces={false} style={{ flex: 1, marginHorizontal: 26, marginTop: 65 }}>
+            <ScrollView bounces={false} style={{ flex: 1, marginHorizontal: 26, marginTop: 40 }}>
                 {notesForRejection?.map((item: any)=>{
                     return (
                         <View style={{flexDirection:'row'}}>
