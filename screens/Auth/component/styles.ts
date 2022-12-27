@@ -6,6 +6,7 @@ export const styles = StyleSheet.create({
   ForgotLink: {
     color: Colors.tagText,
     marginTop: 20,
+    marginHorizontal:15
   },
   underline: {
     ...Typography.hyperLink,

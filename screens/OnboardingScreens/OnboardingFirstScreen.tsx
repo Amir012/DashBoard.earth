@@ -36,7 +36,7 @@ const OnboardingFirstScreen: React.FC<Props> = ({ navigation }) => {
     Segment?.cio?.trackAnonymous({
       name: 'onboarding - start'
     });
-    navigation.navigate('SignUp');
+    navigation.navigate('SignUpSocialScreen');
   }, []);
 
   const handleSignIn = useCallback(() => {

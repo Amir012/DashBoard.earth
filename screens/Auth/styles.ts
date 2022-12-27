@@ -4,20 +4,17 @@ import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
   SignIncontainer: {
-    paddingTop: 15,
     flex: 1,
     backgroundColor: Colors.warmNeutralGround,
   },
   screen: {
-    paddingTop: 40,
     flex: 1,
   },
   scrollView: {
-    paddingHorizontal: 25,
+    paddingHorizontal: 20,
     flex: 1,
   },
   scrollViewContainer: {
-    justifyContent: 'center',
     flexGrow: 1,
   },
   button: {
@@ -25,11 +22,49 @@ export const styles = StyleSheet.create({
     marginHorizontal: 15,
     backgroundColor: Colors.activeButtonColor,
   },
+  buttonSocialLoginStyle: {
+    marginTop: 20,
+    borderWidth:0.5,
+    marginHorizontal: 15,
+    backgroundColor: Colors.white,
+  },
+  buttonSocialLoginStyleSignUp: {
+    marginTop: 20,
+    borderWidth:0.5,
+    marginHorizontal: 25,
+    backgroundColor: Colors.white,
+  },
   buttonText: {
     ...Typography.ButtonCopy,
     color: Colors.primaryGround900,
   },
-
+  orCenterText: {
+    ...Typography.memberNumbers,
+    alignSelf:'center',
+    marginTop:50,
+    marginBottom:40,
+    color: Colors.primaryGround900,
+  },
+  headerText: {
+    ...Typography.ButtonCopy,
+    alignSelf:'center',
+    marginVertical:30,
+    color: Colors.primaryGround900,
+  },
+  headerTextSignUp: {
+    ...Typography.ButtonCopy,
+    alignSelf:'center',
+    marginVertical:30,
+    paddingHorizontal:20,
+    color: Colors.primaryGround900,
+  },
+  buttonTextSocial: {
+    fontSize: 14,
+    fontFamily: 'gilroy-bold',
+    lineHeight: 16,
+    marginHorizontal:20,
+    color: Colors.primaryGround900,
+  },
   // Forgot screen
   forgotScrollViewContainer: {
     justifyContent: 'space-between',
@@ -56,6 +91,10 @@ export const styles = StyleSheet.create({
 
   // SignUp screen
   LaSignupMain: {
+    backgroundColor: Colors.warmNeutralGround,
+  },
+  LaSignupMainSocial: {
+    marginTop:35,
     backgroundColor: Colors.warmNeutralGround,
   },
   LaSignupBackButton: {
@@ -91,6 +130,22 @@ export const styles = StyleSheet.create({
     marginTop: 4,
     marginHorizontal: 26,
     textAlign: 'center',
+    color: Colors.primaryGround900,
+  },
+  alreadyAccount: {
+    ...Typography.formLinks,
+    textAlign: 'center',
+    position:'absolute',
+    bottom:0,
+    marginBottom: 80,
+    alignSelf:'center',
+    color: Colors.white,
+  },
+  notHaveAccount: {
+    ...Typography.formLinks,
+    position:'absolute',
+    bottom:0,
+    alignSelf:'center',
     color: Colors.primaryGround900,
   },
   LaSignupButton: {

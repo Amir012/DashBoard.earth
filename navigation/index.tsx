@@ -66,6 +66,7 @@ import ProgramLeaderActionScreen from "screens/ProgramLeader/ProgramLeaderAction
 import PledgeShareScreen from "screens/PledgeScreen/PledgeShareScreen";
 import PathPreviewScreen from "screens/Paths/PathPreviewScreen";
 import AppAutoUpdateScreen from "screens/OnboardingScreens/AppAutoUpdateScreen";
+import SignUpSocialScreen from "screens/Auth/SignUpSocialScreen";
 
 const Stack = createStackNavigator();
 const androidWriteKey = "EakT1zQn6Oz2PfaWa04q6ag2qhIy0sAx";
@@ -242,6 +243,13 @@ const RootNavigator = () => {
       <Stack.Screen
         name="ForgotPassword"
         component={ForgotPasswordScreen}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="SignUpSocialScreen"
+        component={SignUpSocialScreen}
         options={{
           headerShown: false,
         }}
