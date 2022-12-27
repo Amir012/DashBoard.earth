@@ -22,7 +22,6 @@ import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
 import { CREATE_MEMBERSHIP_MUTATION, GET_ORGANIZATION } from 'modules/Actions';
 import { ACCESS_TOKEN } from 'services/storage';
-import LoadingButton from 'components/LoadinButton';
 import { LoginButton, AccessToken, Profile, LoginManager, AuthenticationToken } from 'react-native-fbsdk-next';
 import {
   GoogleSignin,
@@ -57,7 +56,6 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
   };
   GoogleSignin.configure();
 
-
   const signIn = async () => {
     try {
       await GoogleSignin.hasPlayServices();
@@ -87,32 +85,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         // some other error happened
       }
     }
-
-    // try {
-    //   promptAsync();
-    //   alert(JSON.stringify("testing"))
-    //   // await GoogleSignin.hasPlayServices();
-    //   // const userInfo = await GoogleSignin.signIn();
-    //   // alert(JSON.stringify(userInfo));
-    // } catch (error:any) {
-    //   alert(JSON.stringify(error))
-    //   // if (error?.code === statusCodes.SIGN_IN_CANCELLED) {
-    //   //   // user cancelled the login flow
-    //   // } else if (error?.code === statusCodes.IN_PROGRESS) {
-    //   //   // operation (e.g. sign in) is in progress already
-    //   // } else if (error?.code === statusCodes.PLAY_SERVICES_NOT_AVAILABLE) {
-    //   //   // play services not available or outdated
-    //   // } else {
-    //   //   // some other error happened
-    //   // }
-    // }
   };
-    // const [resquest, response, promptAsync] = Google?.useIdTokenAuthRequest({
-  //   clientId: "57421375169-gjocqlmc8gtmu70ra5ls3c2fmkehlnb5.apps.googleusercontent.com",
-  //   iosClientId: "57421375169-c6n7c3mc1efuql9m4d63jt2aaqft9vth.apps.googleusercontent.com",
-  //   androidClientId: "57421375169-0bla6cbrcrncsjc2fj44vempogmm4kdk.apps.googleusercontent.com",
-  // });
-  // const useProxy = useProxyEnabled(redirectUriOptions);
 
   const signUpSuccess = (response:any, userEmail:any, firstName: any, lastName: any) => {
       (async () => {
@@ -265,34 +238,6 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
     console.log("Facebook Login")
   });
 
-
-  // const [resquest, response, promptAsync] = Google?.useIdTokenAuthRequest({
-  //   clientId: "57421375169-gjocqlmc8gtmu70ra5ls3c2fmkehlnb5.apps.googleusercontent.com",
-  //   iosClientId: "57421375169-c6n7c3mc1efuql9m4d63jt2aaqft9vth.apps.googleusercontent.com",
-  //   androidClientId: "57421375169-0bla6cbrcrncsjc2fj44vempogmm4kdk.apps.googleusercontent.com",
-  // });
-
-  // console.log(response, " testing ");
-
-  // useEffect(()=>{
-  //   console.log(JSON.stringify(response), " response ", resquest);
-  //   if(response?.type === "success"){
-  //     console.log(response?.authentication?.accessToken);
-  //     fetchUserInfo(response?.authentication?.accessToken);
-  //   }
-  // },[response])
-
-  // const fetchUserInfo= async(token: any) => {
-  //   let response = await fetch("https://www.googleapis.com/userinfo/v2/me",{
-  //     headers: {
-  //       Authorization: `Bearer ${token}`
-  //     }
-  //   })
-  //   let userInfo = await response?.json();
-  //   console.log(userInfo);
-  // }
-
-
   const googleLogin = (async () => {
     signIn();
   });
@@ -362,12 +307,15 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           <TitleText style={{ alignSelf:"center", color: Colors.mainlyGreen}}>{LanguageTranslation('SIGN_UP', language)}</TitleText>
           <TitleText style={styles.headerTextSignUp}>{LanguageTranslation('SIGN_UP_CREATE_ACCOUNT', language)}</TitleText>
           <LoginButton
-            style={{        
+          
+            style={{
+              borderRadius:100,
                   marginTop: 20,
                   marginHorizontal: 25,
                   padding:24,
-                  backgroundColor: Colors.white,
+                  backgroundColor: Colors.primaryGround900,
             }}
+            
             onLoginFinished={
                 (error, result) => {
                     if (error) {
@@ -398,7 +346,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
               onPress={googleLogin}
               disabled={false}
             />
-             <ButtonSocialLogin
+             {/* <ButtonSocialLogin
               style={styles.buttonSocialLoginStyleSignUp}
               type='primary'
               SocialSvg={FacebookSvg}
@@ -406,36 +354,31 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
               label={LanguageTranslation('SIGN_UP_CONTINUE_FACEBOOK', language)}
               onPress={facebookLogin}
               disabled={false}
-            />
-          {loading ? 
-            <LoadingButton
-              containerStyle={[
-                styles.buttonSocialLoginStyleSignUp,
-                { backgroundColor: Colors.black }
-              ]}
-            />
-           :
-          // <AppleAuthentication.AppleAuthenticationButton
-          //   buttonType={AppleAuthentication.AppleAuthenticationButtonType.SIGN_IN}
-          //   buttonStyle={AppleAuthentication.AppleAuthenticationButtonStyle.BLACK}
-          //   cornerRadius={20}
-          //   style={{
-          //     marginTop: 20,
-          //     marginHorizontal: 25,
-          //     padding:24,
-          //     backgroundColor: Colors.white,
-          //   }}
-          //   onPress={appleLogin}
-          // />
-            <ButtonSocialLogin
-              style={styles.buttonSocialLoginStyleSignUp}
-              type='primary'
-              SocialSvg={AppleSvg}
-              labelStyle={styles.buttonTextSocial}
-              label={LanguageTranslation('SIGN_UP_CONTINUE_APPLE', language)}
+            /> */}
+          {Platform.OS === 'ios' ? 
+            <AppleAuthentication.AppleAuthenticationButton
+              buttonType={AppleAuthentication.AppleAuthenticationButtonType.SIGN_IN}
+              buttonStyle={AppleAuthentication.AppleAuthenticationButtonStyle.BLACK}
+              cornerRadius={20}
+              style={{
+                marginTop: 20,
+                marginHorizontal: 25,
+                padding:24,
+                backgroundColor: Colors.white,
+              }}
               onPress={appleLogin}
-              disabled={false}
-            /> 
+            />
+             // <ButtonSocialLogin
+            //   style={styles.buttonSocialLoginStyleSignUp}
+            //   type='primary'
+            //   SocialSvg={AppleSvg}
+            //   labelStyle={styles.buttonTextSocial}
+            //   label={LanguageTranslation('SIGN_UP_CONTINUE_APPLE', language)}
+            //   onPress={appleLogin}
+            //   disabled={false}
+            // /> 
+           :
+          null
           }
           <Text style={styles.orCenterText}>-  or  -</Text>
      
