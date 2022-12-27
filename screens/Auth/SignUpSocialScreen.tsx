@@ -326,6 +326,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           "limited",
           "my_nonce"
         );
+        alert("result", result);
         console.log(result);
         if (Platform.OS === "ios") {
           const result = await AuthenticationToken.getAuthenticationTokenIOS();
