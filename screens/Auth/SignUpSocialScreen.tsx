@@ -112,6 +112,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         });
       alert(JSON.stringify(userInfo));
     } catch (error: any) {
+      alert(JSON.stringify(error));
       console.log("-----error-----", error);
       if (error?.code === statusCodes.SIGN_IN_CANCELLED) {
         // user cancelled the login flow
