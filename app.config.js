@@ -66,6 +66,7 @@ export default () => (
       },
       assetBundlePatterns: ["**/*"],
       ios: {
+        usesAppleSignIn:true,
         supportsTablet: false,
         bundleIdentifier: "com.dbe.dashboardearth",
         buildNumber: "2",
