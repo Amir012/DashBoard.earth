@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { SafeAreaView, ScrollView, Text, KeyboardAvoidingView, View, Platform, Image } from 'react-native';
+import { SafeAreaView, ScrollView, Text, KeyboardAvoidingView, View, Platform, Image, TouchableOpacity } from 'react-native';
 import Header from 'components/Header';
 import Colors from 'constants/Colors';
 import Button from 'components/Button';
@@ -117,8 +117,9 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           AppleAuthentication.AppleAuthenticationScope.EMAIL,
         ],
       });
+      alert(JSON.stringify(credential));
       setLoading(true);
-      socialRegister({ variables: { email:credential?.email,socialtype:'APPLE', socialid:credential?.identityToken } })
+      socialRegister({ variables: { email:credential?.email || '',socialtype:'APPLE', socialid:credential?.identityToken } })
       .catch((error) => {
         setLoading(false);
         console.log( ' testing ', error);
@@ -127,68 +128,12 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         }
       })
       .then((response: any) => {
-        (async () => {
-          if (response) {
-            analytics.track("create alias", {
-              "distinct_id": response?.data?.registerSocial?.apiToken?.userId,
-            });
-            Segment?.cio?.track(response?.data?.registerSocial?.apiToken?.userId, {
-              name: "create alias",
-              data: {
-                "Distinct ID": response?.data?.registerSocial?.apiToken?.userId,
-              },
-            });
-            analytics.track("onboarding - account creation",{
-              "distinct_id": response?.data?.registerSocial?.apiToken?.userId,
-            });
-            Segment?.cio?.track(response?.data?.registerSocial?.apiToken?.userId, {
-              name: "onboarding - account creation",
-            });
-            Segment?.cio?.track(response?.data?.registerSocial?.apiToken?.userId, {
-              name: "onboarding - create account",
-              data: {
-                email: credential?.email || '',
-                "first name": credential?.fullName?.givenName,
-                "last name": credential?.fullName?.familyName,
-                "user Id": response?.data?.registerSocial?.apiToken?.userId,
-                date: new Date().toDateString(),
-              },
-            });
-            const localStoreLanguage = await AsyncStorage.getItem('Language');
-            if(localStoreLanguage){
-              Segment?.cio?.identify(response?.data?.registerSocial?.apiToken?.userId, {
-                "Selected language": localStoreLanguage,
-                email: credential?.email || '',
-              });
-            }
-            sendEmail({ variables: { email: credential?.email } });
-          }
-          if (ParamsList?.orgId) {
-            createMembership({
-              variables: {
-                actorId: response?.data?.register?.apiToken?.userId,
-                entityId: ParamsList?.data?.orgId || ParamsList?.orgId,
-              },
-              refetchQueries: [GET_ORGANIZATION],
-            }).then((res) => {
-              if (
-                res?.data?.createMembership?.membership?.entity?.displayName
-              ) {
-                analytics.people_union({
-                  $org_memberships:
-                    res?.data?.createMembership?.membership?.entity
-                      ?.displayName,
-                });
-              }
-            });
-          }
-          console.log( ' testing  jsbh');
-          signUpSuccess(response, credential)
-        })();
+        successCallFun(response, credential);
       // console.log(JSON.stringify(credential), ' success ');
       // signed in
     })
     } catch (e:any) {
+      alert(JSON.stringify(e));
       setLoading(false);
       console.log(JSON.stringify(e));
       if (e?.code == 'ERR_CANCELED') {
@@ -200,6 +145,67 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
       }
     }
   });
+
+  const successCallFun = (response:any, credential:any) => {
+    (async () => {
+      if (response) {
+        analytics.track("create alias", {
+          "distinct_id": response?.data?.registerSocial?.apiToken?.userId,
+        });
+        Segment?.cio?.track(response?.data?.registerSocial?.apiToken?.userId, {
+          name: "create alias",
+          data: {
+            "Distinct ID": response?.data?.registerSocial?.apiToken?.userId,
+          },
+        });
+        analytics.track("onboarding - account creation",{
+          "distinct_id": response?.data?.registerSocial?.apiToken?.userId,
+        });
+        Segment?.cio?.track(response?.data?.registerSocial?.apiToken?.userId, {
+          name: "onboarding - account creation",
+        });
+        Segment?.cio?.track(response?.data?.registerSocial?.apiToken?.userId, {
+          name: "onboarding - create account",
+          data: {
+            email: credential?.email || '',
+            "first name": credential?.fullName?.givenName,
+            "last name": credential?.fullName?.familyName,
+            "user Id": response?.data?.registerSocial?.apiToken?.userId,
+            date: new Date().toDateString(),
+          },
+        });
+        const localStoreLanguage = await AsyncStorage.getItem('Language');
+        if(localStoreLanguage){
+          Segment?.cio?.identify(response?.data?.registerSocial?.apiToken?.userId, {
+            "Selected language": localStoreLanguage,
+            email: credential?.email || '',
+          });
+        }
+        sendEmail({ variables: { email: credential?.email } });
+      }
+      if (ParamsList?.orgId) {
+        createMembership({
+          variables: {
+            actorId: response?.data?.register?.apiToken?.userId,
+            entityId: ParamsList?.data?.orgId || ParamsList?.orgId,
+          },
+          refetchQueries: [GET_ORGANIZATION],
+        }).then((res) => {
+          if (
+            res?.data?.createMembership?.membership?.entity?.displayName
+          ) {
+            analytics.people_union({
+              $org_memberships:
+                res?.data?.createMembership?.membership?.entity
+                  ?.displayName,
+            });
+          }
+        });
+      }
+      console.log( ' testing  jsbh');
+      signUpSuccess(response, credential)
+    })();
+  }
 
   const facebookLogin = (async () => {
     console.log("Facebook Login")
@@ -313,7 +319,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           //   onPress={appleLogin}
           // />
             <ButtonSocialLogin
-              style={styles.buttonSocialLoginStyle}
+              style={styles.buttonSocialLoginStyleSignUp}
               type='primary'
               SocialSvg={AppleSvg}
               labelStyle={styles.buttonTextSocial}
@@ -325,7 +331,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           <Text style={styles.orCenterText}>-  or  -</Text>
      
             <Button
-              style={styles.button}
+              style={[styles.button,{marginHorizontal:25}]}
               type='primary'
               labelStyle={styles.buttonText}
               label={LanguageTranslation('SIGN_UP_WITH_EMAIL', language)}
@@ -349,6 +355,12 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
                 {LanguageTranslation("T&C", language)}
               </RegularText>
             </View>
+              <RegularText
+                  onPress={()=>navigation.replace('SignIn')}
+                  style={styles.alreadyAccount}
+                >
+                  {LanguageTranslation("SIGN_UP_ALREADY_LOG_IN", language)}
+              </RegularText>
           </View>
         </ScrollView>
     </View>

@@ -27,6 +27,7 @@ import ButtonSocialLogin from 'components/ButtonSocialLogin';
 import AppleSvg from 'assets/svg/apple.svg';
 import GoogleSvg from 'assets/svg/google.svg';
 import FacebookSvg from 'assets/svg/facebook.svg';
+import RegularText from 'components/RegularText';
 
 interface Props {
   navigation: any
@@ -294,7 +295,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
               <LoadingButton containerStyle={styles.button} />
             ) : (
               <Button
-                style={styles.button}
+                style={[styles.button,{marginBottom:50}]}
                 type='primary'
                 labelStyle={styles.buttonText}
                 label={LanguageTranslation('SIGN_IN', language)}
@@ -302,6 +303,12 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
                 disabled={notFilled}
               />
             )}
+              <RegularText
+                  onPress={()=>navigation.replace('SignUpSocialScreen')}
+                  style={styles.notHaveAccount}
+                >
+                  {`Don’t have an account? Sign up`}
+              </RegularText>
           </ScrollView>
         </KeyboardAvoidingView>
       </SafeAreaView>

@@ -132,6 +132,22 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
     color: Colors.primaryGround900,
   },
+  alreadyAccount: {
+    ...Typography.formLinks,
+    textAlign: 'center',
+    position:'absolute',
+    bottom:0,
+    marginBottom: 80,
+    alignSelf:'center',
+    color: Colors.white,
+  },
+  notHaveAccount: {
+    ...Typography.formLinks,
+    position:'absolute',
+    bottom:0,
+    alignSelf:'center',
+    color: Colors.primaryGround900,
+  },
   LaSignupButton: {
     marginHorizontal: 26,
     backgroundColor: Colors.lightGreen,

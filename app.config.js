@@ -26,6 +26,7 @@ export default () => (
       icon: "./assets/images/icons.png",
       scheme: "dashboard-earth",
       plugins: [
+        "expo-apple-authentication",
         "@logrocket/react-native",
         [
           "@config-plugins/react-native-branch",
