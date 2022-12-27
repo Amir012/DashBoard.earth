@@ -325,7 +325,6 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           "public_profile",
           "email",
         ]);
-        alert(JSON.stringify(result));
         console.log(result);
         if (Platform.OS === "ios") {
           const result = await AuthenticationToken.getAuthenticationTokenIOS();
@@ -338,15 +337,9 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           currentProfile
         ) {
           if (currentProfile) {
-            alert(
-              "The current logged user is: " +
-                currentProfile.name +
-                ". His profile id is: " +
-                currentProfile.userID
-            );
+            alert("The current logged user is: " + currentProfile);
           }
         });
-        alert(JSON.stringify(currentProfile));
       }
     })();
   }, [fbSignUpCall]);
@@ -385,11 +378,6 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
               AccessToken?.getCurrentAccessToken()
                 ?.then((data) => {
                   setFbSignUpCall(data);
-                  alert(
-                    JSON.stringify(
-                      JSON.stringify(data?.accessToken) + JSON.stringify(result)
-                    )
-                  );
                 })
                 .catch((error) =>
                   alert(JSON.stringify(error) + " error result ")
