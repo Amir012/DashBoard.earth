@@ -20,7 +20,7 @@ export default () => (
       // owner:"usmanzulfi1997",
       // owner: 'saim30',
       owner: "dashboard",
-      version: "4.0.8",
+      version: "4.0.9",
       sdkVersion: "45.0.0",
       orientation: "portrait",
       icon: "./assets/images/icons.png",
@@ -68,7 +68,7 @@ export default () => (
         usesAppleSignIn:true,
         supportsTablet: false,
         bundleIdentifier: "com.dbe.dashboardearth",
-        buildNumber: "2",
+        buildNumber: "1",
         infoPlist: {
           UIBackgroundModes: ["remote-notification"],
           NSCameraUsageDescription: "Allow access to your camera so that you can upload a profile picture or submit photos to demonstrate positive actions you have taken in the app.",

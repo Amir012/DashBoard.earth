@@ -1,6 +1,6 @@
 {
   "name": "Dashboard.Earth",
-  "version": "4.0.8",
+  "version": "4.0.9",
   "scripts": {
     "start": "expo start --dev-client",
     "stage": "API_URL=https://api.stage.dbe.la/graphql expo start",
