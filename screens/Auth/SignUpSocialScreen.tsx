@@ -321,11 +321,10 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
   useEffect(() => {
     (async () => {
       if (fbSignUpCall) {
-        const result = await LoginManager.logInWithPermissions(
-          ["public_profile", "email"],
-          "limited",
-          "my_nonce"
-        );
+        const result = await LoginManager.logInWithPermissions([
+          "public_profile",
+          "email",
+        ]);
         alert(JSON.stringify(result));
         console.log(result);
         if (Platform.OS === "ios") {
