@@ -23,6 +23,12 @@ import { useSegment } from "hooks/useSegment";
 import { CREATE_MEMBERSHIP_MUTATION, GET_ORGANIZATION } from 'modules/Actions';
 import { ACCESS_TOKEN } from 'services/storage';
 import LoadingButton from 'components/LoadinButton';
+import { LoginButton, AccessToken, Profile, LoginManager, AuthenticationToken } from 'react-native-fbsdk-next';
+import {
+  GoogleSignin,
+  GoogleSigninButton,
+  statusCodes,
+} from '@react-native-google-signin/google-signin';
 interface Props {
   navigation: any;
   route: any;
@@ -31,6 +37,7 @@ interface Props {
 const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
   const [loading, setLoading] = useState(false);
+  const [fbSignUpCall, setFbSignUpCall] = useState(null);
   const [defaultLanguage, setDefaultLanguage] = useState();
   const { Segment } = useSegment();
   const client = useApolloClient();
@@ -48,8 +55,57 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
   const handleNext = () => {
     navigation.navigate('SignUp')
   };
+  GoogleSignin.configure();
+
 
   const signIn = async () => {
+    try {
+      await GoogleSignin.hasPlayServices();
+      const userInfo = await GoogleSignin.signIn();
+      socialRegister({ variables: { email:userInfo?.user?.email || '',socialtype:'Google', socialid:userInfo?.idToken } })
+      .catch((error) => {
+        setLoading(false);
+        console.log( ' testing ', error);
+        if (error?.message === "PASSWORD_INSECURE") {
+          alert("Password is Insecure");
+        }
+      })
+      .then((response: any) => {
+        successCallFun(response, userInfo?.user?.email, userInfo?.user?.name, userInfo?.user?.familyName);
+      // console.log(JSON.stringify(credential), ' success ');
+      // signed in
+    })
+      alert(JSON.stringify(userInfo));
+    } catch (error:any) {
+      if (error?.code === statusCodes.SIGN_IN_CANCELLED) {
+        // user cancelled the login flow
+      } else if (error?.code === statusCodes.IN_PROGRESS) {
+        // operation (e.g. sign in) is in progress already
+      } else if (error?.code === statusCodes.PLAY_SERVICES_NOT_AVAILABLE) {
+        // play services not available or outdated
+      } else {
+        // some other error happened
+      }
+    }
+
+    // try {
+    //   promptAsync();
+    //   alert(JSON.stringify("testing"))
+    //   // await GoogleSignin.hasPlayServices();
+    //   // const userInfo = await GoogleSignin.signIn();
+    //   // alert(JSON.stringify(userInfo));
+    // } catch (error:any) {
+    //   alert(JSON.stringify(error))
+    //   // if (error?.code === statusCodes.SIGN_IN_CANCELLED) {
+    //   //   // user cancelled the login flow
+    //   // } else if (error?.code === statusCodes.IN_PROGRESS) {
+    //   //   // operation (e.g. sign in) is in progress already
+    //   // } else if (error?.code === statusCodes.PLAY_SERVICES_NOT_AVAILABLE) {
+    //   //   // play services not available or outdated
+    //   // } else {
+    //   //   // some other error happened
+    //   // }
+    // }
   };
     // const [resquest, response, promptAsync] = Google?.useIdTokenAuthRequest({
   //   clientId: "57421375169-gjocqlmc8gtmu70ra5ls3c2fmkehlnb5.apps.googleusercontent.com",
@@ -58,24 +114,22 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
   // });
   // const useProxy = useProxyEnabled(redirectUriOptions);
 
-  const signUpSuccess = (response: any, credential: any) => {
+  const signUpSuccess = (response:any, userEmail:any, firstName: any, lastName: any) => {
       (async () => {
         let selectedLanguage: any = await AsyncStorage.getItem("Language");
         setDefaultLanguage(selectedLanguage);
         if (registerResponse) {
-          let firstName = credential?.fullName?.givenName;
-          let lastName = credential?.fullName?.familyName; 
           const { userId, accessToken } = response?.data?.registerSocial?.apiToken;
           Segment?.cio?.identify(userId, {
             first_name: firstName,
             last_name: lastName,
-            email: credential?.email,
+            email: userEmail,
           });
           setUserID(userId);
-          setUserEmail(credential?.email);
+          setUserEmail(userEmail);
           await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
           await AsyncStorage.setItem("USER_ID", userId);
-          await AsyncStorage.setItem("USER_EMAIL", credential?.email);
+          await AsyncStorage.setItem("USER_EMAIL", userEmail);
           console.log( ' testing ');
           client.writeQuery({
             query: USER_ID,
@@ -92,7 +146,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
             analytics.people_set({
               $first_name: firstName,
               $last_name: lastName,
-              $email: credential?.email,
+              $email: userEmail,
               $date: new Date().toDateString(),
             });
             await AsyncStorage.setItem(
@@ -128,7 +182,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         }
       })
       .then((response: any) => {
-        successCallFun(response, credential);
+        successCallFun(response, credential?.email, credential?.fullName?.givenName, credential?.fullName?.familyName);
       // console.log(JSON.stringify(credential), ' success ');
       // signed in
     })
@@ -146,7 +200,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   });
 
-  const successCallFun = (response:any, credential:any) => {
+  const successCallFun = (response:any, userEmail:any, firstName: any, lastName: any) => {
     (async () => {
       if (response) {
         analytics.track("create alias", {
@@ -167,9 +221,9 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         Segment?.cio?.track(response?.data?.registerSocial?.apiToken?.userId, {
           name: "onboarding - create account",
           data: {
-            email: credential?.email || '',
-            "first name": credential?.fullName?.givenName,
-            "last name": credential?.fullName?.familyName,
+            email: userEmail || '',
+            "first name": firstName,
+            "last name": lastName,
             "user Id": response?.data?.registerSocial?.apiToken?.userId,
             date: new Date().toDateString(),
           },
@@ -178,10 +232,10 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         if(localStoreLanguage){
           Segment?.cio?.identify(response?.data?.registerSocial?.apiToken?.userId, {
             "Selected language": localStoreLanguage,
-            email: credential?.email || '',
+            email: userEmail || '',
           });
         }
-        sendEmail({ variables: { email: credential?.email } });
+        sendEmail({ variables: { email: userEmail } });
       }
       if (ParamsList?.orgId) {
         createMembership({
@@ -203,7 +257,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         });
       }
       console.log( ' testing  jsbh');
-      signUpSuccess(response, credential)
+      signUpSuccess(response, userEmail, firstName, lastName)
     })();
   }
 
@@ -261,6 +315,39 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
     });
   };
 
+  useEffect(()=>{
+    (async () => {
+      if(fbSignUpCall){
+        const result = await LoginManager.logInWithPermissions(
+          ['public_profile', 'email'],
+          'limited',
+          'my_nonce'
+        );
+        console.log(result);
+        if (Platform.OS === 'ios') {
+          const result = await AuthenticationToken.getAuthenticationTokenIOS();
+          console.log(result?.authenticationToken);
+        } else {
+          const result = await AccessToken.getCurrentAccessToken();
+          console.log(result?.accessToken);
+        }
+        const currentProfile = Profile.getCurrentProfile().then(
+          function(currentProfile) {
+            if (currentProfile) {
+              alert("The current logged user is: " +
+                currentProfile.name
+                + ". His profile id is: " +
+                currentProfile.userID
+              );
+            }
+          }
+        );
+        alert(JSON.stringify(currentProfile));
+      }
+    })();
+
+  },[fbSignUpCall])
+
   return (
     <View style={{ flex: 1, backgroundColor: Colors.warmNeutralGround }}>
         <ScrollView
@@ -274,12 +361,34 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           />
           <TitleText style={{ alignSelf:"center", color: Colors.mainlyGreen}}>{LanguageTranslation('SIGN_UP', language)}</TitleText>
           <TitleText style={styles.headerTextSignUp}>{LanguageTranslation('SIGN_UP_CREATE_ACCOUNT', language)}</TitleText>
-          {/* <GoogleSigninButton
-            style={{ width: 192, height: 48 }}
-            size={GoogleSigninButton.Size.Wide}
-            color={GoogleSigninButton.Color.Dark}
-            onPress={googleLogin}
-          />; */}
+          <LoginButton
+            style={{        
+                  marginTop: 20,
+                  marginHorizontal: 25,
+                  padding:24,
+                  backgroundColor: Colors.white,
+            }}
+            onLoginFinished={
+                (error, result) => {
+                    if (error) {
+                        alert("login has error: " + JSON.stringify(error));
+                    } else if (result?.isCancelled) {
+                        alert("login is cancelled.");
+                    } else {
+
+                        AccessToken?.getCurrentAccessToken()?.then(
+                            (data) => {
+                                setFbSignUpCall(data);
+                                alert(JSON.stringify(JSON.stringify(data?.accessToken) + JSON.stringify(result)))
+                            }
+                        ).catch((error)=> alert(JSON.stringify(error)+ " error result "))
+                    }
+                }
+            }
+            onLogoutFinished={() => console.log("logout.")} 
+            loginTrackingIOS={'limited'}
+            nonceIOS={'my_nonce'}
+            />
           <ButtonSocialLogin
               style={styles.buttonSocialLoginStyleSignUp}
               type='primary'
