@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { SafeAreaView, ScrollView, Text, KeyboardAvoidingView, Platform } from 'react-native';
+import { SafeAreaView, ScrollView, Text, KeyboardAvoidingView, Platform, View } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useApolloClient, useLazyQuery, useMutation } from '@apollo/client';
 import Header from 'components/Header';
@@ -16,7 +16,7 @@ import { isEmailValid } from './helpers';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { LanguageData, LoggedInUserEmail, LoggedInUserId, UserSavedLocationWithBound } from 'services/state';
 import { useRecoilValue, useSetRecoilState } from 'recoil';
-import LoadingButton from 'components/LoadinButton';
+import CustomeLoadingButton from 'components/CustomeLoadingButton';
 import { styles } from './styles';
 import { GET_USER_LOCATION } from 'modules/Program';
 import CustomForgotButton from './component/CustomForgotButton';
@@ -33,6 +33,13 @@ import {
   GoogleSigninButton,
   statusCodes,
 } from "@react-native-google-signin/google-signin";
+import {
+  AccessToken,
+  Profile,
+  LoginManager,
+  AuthenticationToken,
+} from "react-native-fbsdk-next";
+import LoadingButton from 'components/LoadinButton';
 
 interface Props {
   navigation: any
@@ -45,6 +52,8 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
+  const [googleLoading, setGoogleLoading] = useState(false);
+  const [faceBookLoading, setFaceBookLoading] = useState(false);
   const setUserId = useSetRecoilState(LoggedInUserId);
   const setUserEmail = useSetRecoilState(LoggedInUserEmail);
   const setUserSavedLocationWithBound = useSetRecoilState(UserSavedLocationWithBound);
@@ -57,10 +66,6 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
 
   const [SocialLogin, { data: socialLoginResponse, error: socialLoginError }] =
     useMutation<LoginResponse>(SOCIAL_LOGIN);
-
-    useEffect(()=>{
-      alert(JSON.stringify(socialLoginError)+ " error is ")
-    },[socialLoginError])
 
   const handleNext = useCallback(async () => {
     setLoading(true);
@@ -82,7 +87,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
         ],
       });
       setEmail(credential?.email || '');
-      SocialLogin({ variables: { email:credential?.email,socialtype:'APPLE', socialid:credential?.identityToken } });
+      SocialLogin({ variables: { email:credential?.email,socialType:'APPLE', socialid:credential?.identityToken } });
       console.log(JSON.stringify(credential), ' success ');
       // signed in
     } catch (e:any) {
@@ -97,36 +102,68 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
   });
 
   const facebookLogin = (async () => {
-    console.log("Facebook Login")
+    LoginManager.logInWithPermissions(['public_profile', 'email']).then(
+      async(result: any) =>{
+        if (result.isCancelled) {
+          console.log('Login cancelled')
+        } else {
+          setFaceBookLoading(true);
+          let token: any = '';
+          if (Platform.OS === "ios") {
+            token = await AuthenticationToken.getAuthenticationTokenIOS();
+          } else {
+            token = await AccessToken.getCurrentAccessToken();
+          }
+          initUser(token?.accessToken);
+        }
+      }
+    )
   });
-  GoogleSignin.configure();
-
+  const initUser = async(token: any) =>{
+    fetch('https://graph.facebook.com/v2.5/me?fields=id,email,name,friends&access_token=' + token)
+    .then((response) => response.json())
+    .then((json) => {
+      Segment?.cio?.trackAnonymous({
+        name: 'FaceBook SignIn',
+        data: {
+          id: json?.id,
+          email : json?.email,
+          token : token,
+        }
+      });
+      SocialLogin({
+        variables: {
+          email: json?.email,
+          socialType: "FACEBOOK",
+          socialid: json?.id,
+        },
+      });
+    });
+  }
+  GoogleSignin.configure({
+    webClientId:
+      "57421375169-gjocqlmc8gtmu70ra5ls3c2fmkehlnb5.apps.googleusercontent.com",
+  });
   const signIn = async () => {
     try {
       await GoogleSignin.hasPlayServices();
       const userInfo = await GoogleSignin.signIn();
+      Segment?.cio?.trackAnonymous({
+        name: 'Google Login',
+        data: {
+          email : userInfo?.user?.email,
+          token : userInfo?.idToken,
+        }
+      });
       SocialLogin({
         variables: {
           email: userInfo?.user?.email || "",
-          socialtype: "GOOGLE",
           socialid: userInfo?.idToken,
+          socialType: "GOOGLE",
         },
-      })
-        .catch((error) => {
-          setLoading(false);
-          console.log(" testing ", error);
-          if (error?.message === "PASSWORD_INSECURE") {
-            alert("Password is Insecure");
-          }
-        })
-        .then((response: any) => {
-          alert(JSON.stringify(response));
-          // console.log(JSON.stringify(credential), ' success ');
-          // signed in
-        });
-      alert(JSON.stringify(userInfo));
+      });
     } catch (error: any) {
-      alert(JSON.stringify(error));
+      setGoogleLoading(false);
       console.log("-----error-----", error);
       if (error?.code === statusCodes.SIGN_IN_CANCELLED) {
         // user cancelled the login flow
@@ -141,6 +178,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
   };
 
   const googleLogin = (async () => {
+    setGoogleLoading(true);
     signIn();
     console.log("Google Login")
   });
@@ -183,14 +221,22 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
 
   useEffect(() => {
     (async () => {
-      let loginResponse = loginResponseSimple || socialLoginResponse
+      let loginResponse: any = loginResponseSimple || socialLoginResponse
       if (loginResponse) {
-        if (!loginResponse?.login?.apiToken) {
-          setLoading(false);
-          alert('Error' + ' Invalid email or password');
-          return;
+        if(!socialLoginResponse){
+          if (!loginResponse?.login?.apiToken) {
+            setLoading(false);
+            alert('Error' + ' Invalid email or password');
+            return;
+          }
+        }else{
+          if (!loginResponse?.loginSocial?.apiToken) {
+            setLoading(false);
+            alert('Error' + ' Invalid email or password');
+            return;
+          }
         }
-        const { userId, accessToken } = loginResponse?.login?.apiToken;
+        const { userId, accessToken } = loginResponse?.login?.apiToken || loginResponse?.loginSocial?.apiToken;
         await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
         await AsyncStorage.setItem('USER_ID', userId);
         await AsyncStorage.setItem('ADDRESS', 'true');
@@ -249,12 +295,14 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
         await getUserDisplayName();
         await getUserLocation({ variables: { userId } });
       }
+      setGoogleLoading(false);
+      setFaceBookLoading(false);
     })();
-  }, [loginResponseSimple, socialLoginResponse]);
+  }, [loginResponseSimple, socialLoginResponse, socialLoginError]);
 
   return (
-    <Screen style={styles.SignIncontainer}>
-      <SafeAreaView style={styles.SignIncontainer}>
+    <View style={styles.SignIncontainer}>
+      <SafeAreaView style={[styles.SignIncontainer, {paddingVertical:30}]}>
         <Header
           customBack={() => navigation.navigate('Onboarding1')}
           showBackButton
@@ -269,6 +317,8 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
             bounces={false}
           >
             <TitleText style={styles.headerText}>{LanguageTranslation('LOG_IN_PLEASE', language)}</TitleText>
+            {googleLoading ? 
+              <CustomeLoadingButton indicatorColor={Colors.primaryGround900} containerStyle={styles.buttonSocialLoginStyle} />:
             <ButtonSocialLogin
                 style={styles.buttonSocialLoginStyle}
                 type='primary'
@@ -277,7 +327,9 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
                 label={LanguageTranslation('SIGN_UP_CONTINUE_GOOGLE', language)}
                 onPress={googleLogin}
                 disabled={false}
-              />
+              />}
+            {faceBookLoading ? 
+              <CustomeLoadingButton indicatorColor={Colors.primaryGround900} containerStyle={styles.buttonSocialLoginStyle} />:
                <ButtonSocialLogin
                 style={styles.buttonSocialLoginStyle}
                 type='primary'
@@ -286,7 +338,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
                 label={LanguageTranslation('SIGN_UP_CONTINUE_FACEBOOK', language)}
                 onPress={facebookLogin}
                 disabled={false}
-              />
+              />}
               {/* <AppleAuthentication.AppleAuthenticationButton
                 buttonType={AppleAuthentication.AppleAuthenticationButtonType.SIGN_IN}
                 buttonStyle={AppleAuthentication.AppleAuthenticationButtonStyle.WHITE}
@@ -316,7 +368,6 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
               error={emailError}
               value={email}
               onChangeText={setEmail}
-              autoFocus
               returnKeyType='next'
               onSubmitEditing={() => passwordRef.current?.focus()}
               textContentType='emailAddress'
@@ -362,7 +413,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
           </ScrollView>
         </KeyboardAvoidingView>
       </SafeAreaView>
-    </Screen>
+    </View>
   );
 };
 export default SignInScreen;
