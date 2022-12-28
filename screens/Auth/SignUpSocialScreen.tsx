@@ -325,7 +325,6 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
                 navigation.replace("SignIn");
               }
             }).then((response: any) => {
-              alert("response : "+JSON.stringify(response));
               successCallFun(
                 response,
                 json?.email,
