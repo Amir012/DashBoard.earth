@@ -87,7 +87,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
         ],
       });
       setEmail(credential?.email || '');
-      SocialLogin({ variables: { email:credential?.email,socialType:'APPLE', socialid:credential?.identityToken } });
+      SocialLogin({ variables: { email:credential?.email || "",socialType:'APPLE', socialid:credential?.identityToken } });
       console.log(JSON.stringify(credential), ' success ');
       // signed in
     } catch (e:any) {
@@ -337,6 +337,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
                 }}
                 onPress={appleLogin}
               /> */}
+              {Platform.OS ==="ios"?
                <ButtonSocialLogin
                 style={styles.buttonSocialLoginStyle}
                 type='primary'
@@ -345,7 +346,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
                 label={LanguageTranslation('SIGN_UP_CONTINUE_APPLE', language)}
                 onPress={appleLogin}
                 disabled={false}
-              />
+              />:null}
             <Text style={styles.orCenterText}>-  or  -</Text>
             <Input
               right={<TextInput.Icon name={'email'} color={Colors.iconGray} />}

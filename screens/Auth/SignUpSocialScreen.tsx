@@ -405,7 +405,15 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
               disabled={false}
             />}
         {Platform.OS === "ios" ? (
-          <AppleAuthentication.AppleAuthenticationButton
+          <>
+          {loading ? 
+              <CustomeLoadingButton indicatorColor={Colors.primaryGround900} containerStyle={{
+                marginTop: 20,
+                marginHorizontal: 25,
+                padding: 24,
+                backgroundColor: Colors.white,
+              }} />:
+              <AppleAuthentication.AppleAuthenticationButton
             buttonType={
               AppleAuthentication.AppleAuthenticationButtonType.SIGN_IN
             }
@@ -420,7 +428,8 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
               backgroundColor: Colors.white,
             }}
             onPress={appleLogin}
-          />
+          />}
+          </>
         ) : // <ButtonSocialLogin
         //   style={styles.buttonSocialLoginStyleSignUp}
         //   type='primary'
