@@ -337,7 +337,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           currentProfile
         ) {
           if (currentProfile) {
-            alert("The current logged user is: " + currentProfile);
+            alert(JSON.stringify(currentProfile));
           }
         });
       }
