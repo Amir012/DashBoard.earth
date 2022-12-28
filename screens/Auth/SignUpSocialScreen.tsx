@@ -74,16 +74,19 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
   const [createUserSettings, { data: settingsResponse }] = useMutation<unknown>(
     CREATE_USER_SETTINGS_AND_PROFILE
   );
-  useEffect(()=>{
-    alert(JSON.stringify(registerError)+ " error ")
-  },[registerError])
+  useEffect(() => {
+    alert(JSON.stringify(registerError) + " error ");
+  }, [registerError]);
   const [sendEmail] = useMutation<unknown>(SEND_EMAIL_VERIFICATION);
   const [createMembership] = useMutation(CREATE_MEMBERSHIP_MUTATION);
 
   const handleNext = () => {
     navigation.navigate("SignUp");
   };
-  GoogleSignin.configure();
+  GoogleSignin.configure({
+    webClientId:
+      "57421375169-gjocqlmc8gtmu70ra5ls3c2fmkehlnb5.apps.googleusercontent.com",
+  });
   // GoogleSignin.configure(
   //   {
   //     //webClientId is required if you need offline access
@@ -109,7 +112,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
       })
         .catch((error) => {
           setLoading(false);
-          alert(" testing "+ JSON.stringify(error));
+          alert(" testing " + JSON.stringify(error));
           if (error?.message === "PASSWORD_INSECURE") {
             alert("Password is Insecure");
           }
