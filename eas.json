@@ -66,6 +66,7 @@
         "API_URL": "https://api.stage.dbe.la/graphql"
       },
       "ios": {
+        "image": "macos-monterey-12.6-xcode-14.1",
         "simulator": false
       },
       "android": {
