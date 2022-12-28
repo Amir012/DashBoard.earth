@@ -91,7 +91,7 @@ export default () => ({
       usesAppleSignIn: true,
       supportsTablet: false,
       bundleIdentifier: "com.dbe.dashboardearth",
-      buildNumber: "1",
+      buildNumber: "2",
       infoPlist: {
         FacebookAppID: "502763768214419",
         FacebookClientToken: "6a09f0ce6765a7be2361556c64d5b13e",
