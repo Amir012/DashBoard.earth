@@ -123,14 +123,6 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
     fetch('https://graph.facebook.com/v2.5/me?fields=id,email,name,friends&access_token=' + token)
     .then((response) => response.json())
     .then((json) => {
-      Segment?.cio?.trackAnonymous({
-        name: 'FaceBook SignIn',
-        data: {
-          id: json?.id,
-          email : json?.email,
-          token : token,
-        }
-      });
       SocialLogin({
         variables: {
           email: json?.email,
@@ -148,13 +140,6 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
     try {
       await GoogleSignin.hasPlayServices();
       const userInfo = await GoogleSignin.signIn();
-      Segment?.cio?.trackAnonymous({
-        name: 'Google Login',
-        data: {
-          email : userInfo?.user?.email,
-          token : userInfo?.idToken,
-        }
-      });
       SocialLogin({
         variables: {
           email: userInfo?.user?.email || "",

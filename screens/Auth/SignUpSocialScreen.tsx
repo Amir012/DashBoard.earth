@@ -94,13 +94,6 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
     try {
       await GoogleSignin.hasPlayServices();
       const userInfo = await GoogleSignin.signIn();
-      Segment?.cio?.trackAnonymous({
-        name: 'Google SignUp',
-        data: {
-          email : userInfo?.user?.email,
-          token : userInfo?.idToken,
-        }
-      });
       socialRegister({
         variables: {
           email: userInfo?.user?.email || "",
@@ -303,14 +296,6 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         currentProfile
       ) =>{
         if (currentProfile) {
-          Segment?.cio?.trackAnonymous({
-            name: 'FaceBook SignUp',
-            data: {
-              id: json?.id,
-              email : json?.email,
-              token : token,
-            }
-          });
           let {firstName,lastName} = currentProfile;
           socialRegister({
             variables: {
