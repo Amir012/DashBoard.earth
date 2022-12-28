@@ -26,6 +26,11 @@ export default () => (
       icon: "./assets/images/icons.png",
       scheme: "dashboard-earth",
       plugins: [
+        ["expo-build-properties",
+        { "ios": {
+          "deploymentTarget": "13.0"
+        }
+      }],
         "expo-apple-authentication",
         [ 
           "react-native-fbsdk-next",
