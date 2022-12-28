@@ -75,7 +75,7 @@ export const SOCIAL_LOGIN = gql`
 `;
 
 export const SOCIAL_REGISTER = gql`
-mutation Register($email: String!, $socialid: String!, $socialtype: Socialtype!) {
+mutation RegisterSocial($email: String!, $socialid: String!, $socialtype: Socialtype!) {
   registerSocial(input: { email: $email, socialid:$socialid,socialtype: $socialtype }) {
     apiToken {
       accessToken

@@ -74,6 +74,9 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
   const [createUserSettings, { data: settingsResponse }] = useMutation<unknown>(
     CREATE_USER_SETTINGS_AND_PROFILE
   );
+  useEffect(()=>{
+    alert(JSON.stringify(registerError)+ " error ")
+  },[registerError])
   const [sendEmail] = useMutation<unknown>(SEND_EMAIL_VERIFICATION);
   const [createMembership] = useMutation(CREATE_MEMBERSHIP_MUTATION);
 
@@ -81,26 +84,38 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
     navigation.navigate("SignUp");
   };
   GoogleSignin.configure();
+  // GoogleSignin.configure(
+  //   {
+  //     //webClientId is required if you need offline access
+  //     offlineAccess: true,
+  //     iosClientId: '57421375169-c6n7c3mc1efuql9m4d63jt2aaqft9vth.apps.googleusercontent.com',
+  //     webClientId:'57421375169-gjocqlmc8gtmu70ra5ls3c2fmkehlnb5.apps.googleusercontent.com',
+  //     androidClientId: '57421375169-0bla6cbrcrncsjc2fj44vempogmm4kdk.apps.googleusercontent.com',
+  //     scopes: ['profile', 'email']
+  //   });
 
   const signIn = async () => {
     try {
       await GoogleSignin.hasPlayServices();
       const userInfo = await GoogleSignin.signIn();
+      let token = GoogleSignin?.getTokens();
+      alert(JSON.stringify(token));
       socialRegister({
         variables: {
           email: userInfo?.user?.email || "",
-          socialtype: "Google",
-          socialid: userInfo?.idToken,
+          socialtype: "GOOGLE",
+          socialid: userInfo?.idToken || token,
         },
       })
         .catch((error) => {
           setLoading(false);
-          console.log(" testing ", error);
+          alert(" testing "+ JSON.stringify(error));
           if (error?.message === "PASSWORD_INSECURE") {
             alert("Password is Insecure");
           }
         })
         .then((response: any) => {
+          alert(JSON.stringify(response));
           successCallFun(
             response,
             userInfo?.user?.email,

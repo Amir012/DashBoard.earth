@@ -28,6 +28,11 @@ import AppleSvg from 'assets/svg/apple.svg';
 import GoogleSvg from 'assets/svg/google.svg';
 import FacebookSvg from 'assets/svg/facebook.svg';
 import RegularText from 'components/RegularText';
+import {
+  GoogleSignin,
+  GoogleSigninButton,
+  statusCodes,
+} from "@react-native-google-signin/google-signin";
 
 interface Props {
   navigation: any
@@ -50,8 +55,12 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
   const [login, { data: loginResponseSimple }] =
     useMutation<LoginResponse>(LOGIN);
 
-  const [SocialLogin, { data: socialLoginResponse }] =
+  const [SocialLogin, { data: socialLoginResponse, error: socialLoginError }] =
     useMutation<LoginResponse>(SOCIAL_LOGIN);
+
+    useEffect(()=>{
+      alert(JSON.stringify(socialLoginError)+ " error is ")
+    },[socialLoginError])
 
   const handleNext = useCallback(async () => {
     setLoading(true);
@@ -90,8 +99,49 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
   const facebookLogin = (async () => {
     console.log("Facebook Login")
   });
+  GoogleSignin.configure();
+
+  const signIn = async () => {
+    try {
+      await GoogleSignin.hasPlayServices();
+      const userInfo = await GoogleSignin.signIn();
+      SocialLogin({
+        variables: {
+          email: userInfo?.user?.email || "",
+          socialtype: "GOOGLE",
+          socialid: userInfo?.idToken,
+        },
+      })
+        .catch((error) => {
+          setLoading(false);
+          console.log(" testing ", error);
+          if (error?.message === "PASSWORD_INSECURE") {
+            alert("Password is Insecure");
+          }
+        })
+        .then((response: any) => {
+          alert(JSON.stringify(response));
+          // console.log(JSON.stringify(credential), ' success ');
+          // signed in
+        });
+      alert(JSON.stringify(userInfo));
+    } catch (error: any) {
+      alert(JSON.stringify(error));
+      console.log("-----error-----", error);
+      if (error?.code === statusCodes.SIGN_IN_CANCELLED) {
+        // user cancelled the login flow
+      } else if (error?.code === statusCodes.IN_PROGRESS) {
+        // operation (e.g. sign in) is in progress already
+      } else if (error?.code === statusCodes.PLAY_SERVICES_NOT_AVAILABLE) {
+        // play services not available or outdated
+      } else {
+        // some other error happened
+      }
+    }
+  };
 
   const googleLogin = (async () => {
+    signIn();
     console.log("Google Login")
   });
 
