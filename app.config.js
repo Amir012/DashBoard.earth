@@ -87,6 +87,7 @@ export default () => ({
     },
     assetBundlePatterns: ["**/*"],
     ios: {
+      bitcode: "Debug",
       usesAppleSignIn: true,
       supportsTablet: false,
       bundleIdentifier: "com.dbe.dashboardearth",
