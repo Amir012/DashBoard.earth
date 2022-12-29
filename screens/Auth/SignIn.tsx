@@ -1,10 +1,9 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { SafeAreaView, ScrollView, Text, KeyboardAvoidingView, Platform, View } from 'react-native';
+import { ScrollView, Text, KeyboardAvoidingView, Platform, View } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useApolloClient, useLazyQuery, useMutation } from '@apollo/client';
 import Header from 'components/Header';
 import Colors from 'constants/Colors';
-import Screen from 'components/Screen';
 import Button from 'components/Button';
 import Input from 'components/Input';
 import { TextInput } from 'react-native-paper';
@@ -86,8 +85,15 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
           AppleAuthentication.AppleAuthenticationScope.EMAIL,
         ],
       });
+      Segment?.cio?.trackAnonymous({
+        name: 'Apple SignIn',
+        data: {
+          email:credential?.email || "",
+          code: credential?.user,
+        }
+      });
       setEmail(credential?.email || '');
-      SocialLogin({ variables: { email:credential?.email || "",socialType:'APPLE', socialid:credential?.identityToken } });
+      SocialLogin({ variables: { email:credential?.email || "",socialType:'APPLE', socialid: credential?.user } });
       console.log(JSON.stringify(credential), ' success ');
       // signed in
     } catch (e:any) {
@@ -286,12 +292,10 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
   }, [loginResponseSimple, socialLoginResponse, socialLoginError]);
 
   return (
-    <View style={styles.SignIncontainer}>
-      <SafeAreaView style={[styles.SignIncontainer, {paddingVertical:30}]}>
+    <View style={[styles.SignIncontainer, {paddingVertical:30}]}>
         <Header
           customBack={() => navigation.navigate('Onboarding1')}
           showBackButton
-          title={LanguageTranslation('WELCOME', language)}
           titleStyle={{ color: Colors.mainlyGreen }}
         />
         <KeyboardAvoidingView style={styles.screen}>
@@ -301,7 +305,26 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
             keyboardShouldPersistTaps='handled'
             bounces={false}
           >
-            <TitleText style={styles.headerText}>{LanguageTranslation('LOG_IN_PLEASE', language)}</TitleText>
+            <TitleText style={styles.WelcomText}>{LanguageTranslation('WELCOME', language)}</TitleText>
+            <Text style={styles.headerText}>{LanguageTranslation('LOG_IN_PLEASE', language)}</Text>
+            <ButtonSocialLogin
+                style={styles.buttonSocialLoginStyle}
+                type='primary'
+                SocialSvg={GoogleSvg}
+                labelStyle={styles.buttonTextSocial}
+                label={LanguageTranslation('SIGN_UP_CONTINUE_GOOGLE', language)}
+                onPress={googleLogin}
+                disabled={false}
+              />
+              <ButtonSocialLogin
+                style={styles.buttonSocialLoginStyle}
+                type='primary'
+                SocialSvg={FacebookSvg}
+                labelStyle={styles.buttonTextSocial}
+                label={LanguageTranslation('SIGN_UP_CONTINUE_FACEBOOK', language)}
+                onPress={facebookLogin}
+                disabled={false}
+              />
             {/* {googleLoading ? 
               <CustomeLoadingButton indicatorColor={Colors.primaryGround900} containerStyle={styles.buttonSocialLoginStyle} />:
             <ButtonSocialLogin
@@ -347,12 +370,13 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
                 onPress={appleLogin}
                 disabled={false}
               />:null}
-            <Text style={styles.orCenterText}>-  or  -</Text>
+            <Text style={styles.orCenterText}>-   or   -</Text>
             <Input
               right={<TextInput.Icon name={'email'} color={Colors.iconGray} />}
               label={LanguageTranslation('EMAIL', language)}
               error={emailError}
               value={email}
+              colorProp={Colors.iconGray}
               onChangeText={setEmail}
               returnKeyType='next'
               onSubmitEditing={() => passwordRef.current?.focus()}
@@ -369,6 +393,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
                   color={Colors.iconGray}
                 />
               }
+              colorProp={Colors.iconGray}
               ref={passwordRef}
               value={password}
               onChangeText={setPassword}
@@ -382,10 +407,10 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
               <LoadingButton containerStyle={styles.button} />
             ) : (
               <Button
-                style={[styles.button,{marginBottom:50}]}
+                style={[styles.button,{marginBottom:25}]}
                 type='primary'
                 labelStyle={styles.buttonText}
-                label={LanguageTranslation('SIGN_IN', language)}
+                label={LanguageTranslation('LOG_IN', language)}
                 onPress={handleNext}
                 disabled={notFilled}
               />
@@ -398,8 +423,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
               </RegularText>
           </ScrollView>
         </KeyboardAvoidingView>
-      </SafeAreaView>
-    </View>
+     </View>
   );
 };
 export default SignInScreen;

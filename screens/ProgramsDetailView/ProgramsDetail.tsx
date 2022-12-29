@@ -324,7 +324,10 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
       let color = dataTags?.find((s: any) => s.includes("color"));
       setColorProps(color?.substr(color.length - 7));
       setTrackDetail(data?.track);
-      setDisplayOwner("with " + data?.track?.owner?.displayName);
+      setDisplayOwner(`${LanguageTranslation(
+        "WITH",
+        language[0]
+        )} ` + data?.track?.owner?.displayName);
       setTrackList(data?.track?.trackActions?.nodes);
     }
   }, [data, loading]);
@@ -428,7 +431,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
             <TouchableOpacity style={styles.backButton} onPress={handleBack}>
               <BackWhite width={18} color={Colors.touchResponsiveItems} />
             </TouchableOpacity>
-              {data?.track?.partnerTrue?.nodes?.length > 0? 
+              {data?.track?.partnerTrue?.nodes?.length > 1? 
                 <View style={styles.positionView}>
                   <Text
                     style={[styles.titleText, Typography.OnboardingType]}
@@ -437,10 +440,10 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
                     {trackDetail?.localeStrings?.name}
                   </Text>
                   <Text style={[styles.descriptionText, Typography.Label]}>
-                    {`in partnership ${LanguageTranslation(
-                      "WITH",
-                      language[0]
-                    )}`}
+                  {`${LanguageTranslation(
+                                    "PATH_IN_PARTNERSHIP",
+                                    language[0]
+                                    )}`}
                   </Text>
                 </View>:
                 <View style={styles.positionView}>
