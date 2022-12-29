@@ -68,6 +68,7 @@ export const styles = StyleSheet.create({
   partnerTitleText: {
     ...Typography.SubHeader2,
     marginHorizontal: 26,
+    textTransform: 'uppercase',
     color: Colors.motivateToStart,
     marginTop: 10
   },

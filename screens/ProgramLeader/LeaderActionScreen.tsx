@@ -308,8 +308,7 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
                   borderTopRightRadius={15}
                 >
                   <View style={styles.leaderRejectRowView}>
-                    <RejectShort />
-                    <Text style={styles.leaderRejectText} numberOfLines={2}>
+                    <Text style={[styles.leaderRejectText,{marginHorizontal: 25}]} numberOfLines={2}>
                       {LanguageTranslation('LOCAL_LEADER_MESSAGE', language[0])}
                     </Text>
                     <TouchableOpacity onPress={() => handleRejectNavigation()}>

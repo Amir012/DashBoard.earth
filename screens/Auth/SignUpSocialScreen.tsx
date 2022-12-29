@@ -191,11 +191,18 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         ],
       });
       setLoading(true);
+      Segment?.cio?.trackAnonymous({
+        name: 'Apple SignUp',
+        data: {
+          email:credential?.email || "",
+          code: credential?.user,
+        }
+      });
       socialRegister({
         variables: {
           email: credential?.email || "",
           socialtype: "APPLE",
-          socialid: credential?.identityToken,
+          socialid: credential?.user,
         },
       })
         .catch((error) => {
@@ -377,12 +384,30 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           customBack={() => navigation.navigate("Onboarding1")}
           showBackButton
         />
-        <TitleText style={{ alignSelf: "center", color: Colors.mainlyGreen }}>
+        <TitleText style={{textTransform:'capitalize', alignSelf: "center", color: Colors.mainlyGreen }}>
           {LanguageTranslation("SIGN_UP", language)}
         </TitleText>
-        <TitleText style={styles.headerTextSignUp}>
+        <TitleText style={[styles.headerTextSignUp,{textTransform:'none' }]}>
           {LanguageTranslation("SIGN_UP_CREATE_ACCOUNT", language)}
         </TitleText>
+        <ButtonSocialLogin
+          style={styles.buttonSocialLoginStyleSignUp}
+          type="primary"
+          SocialSvg={GoogleSvg}
+          labelStyle={styles.buttonTextSocial}
+          label={LanguageTranslation("SIGN_UP_CONTINUE_GOOGLE", language)}
+          onPress={googleLogin}
+          disabled={false}
+        />
+         <ButtonSocialLogin
+              style={styles.buttonSocialLoginStyleSignUp}
+              type='primary'
+              SocialSvg={FacebookSvg}
+              labelStyle={styles.buttonTextSocial}
+              label={LanguageTranslation('SIGN_UP_CONTINUE_FACEBOOK', language)}
+              onPress={facebookLogin}
+              disabled={false}
+            />
         {/* {googleLoading ? 
               <CustomeLoadingButton indicatorColor={Colors.primaryGround900} containerStyle={styles.buttonSocialLoginStyleSignUp} />:
         <ButtonSocialLogin
@@ -468,14 +493,8 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
             source={require("../../assets/images/signUpBG.png")}
           />
           <View style={{ position: "absolute", alignSelf: "center" }}>
-            <RegularText style={styles.LaSignupTermText}>
+            <RegularText style={[styles.LaSignupTermText,{marginHorizontal: 60}]} numberOfLines={2}>
               {`${LanguageTranslation("email_password_terms", language)} `}
-            </RegularText>
-            <RegularText
-              onPress={handleTermsPress}
-              style={styles.LaSignupLinkText}
-            >
-              {LanguageTranslation("T&C", language)}
             </RegularText>
           </View>
           <RegularText

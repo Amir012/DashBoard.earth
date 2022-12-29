@@ -45,10 +45,17 @@ export const styles = StyleSheet.create({
     marginBottom:40,
     color: Colors.primaryGround900,
   },
+  WelcomText: {
+    ...Typography.OnboardingType,
+    alignSelf:'center',
+    marginTop:10,
+    color: Colors.primaryGround900,
+  },
   headerText: {
     ...Typography.ButtonCopy,
     alignSelf:'center',
-    marginVertical:30,
+    marginTop:25,
+    marginBottom:20,
     color: Colors.primaryGround900,
   },
   headerTextSignUp: {
@@ -143,8 +150,6 @@ export const styles = StyleSheet.create({
   },
   notHaveAccount: {
     ...Typography.formLinks,
-    position:'absolute',
-    bottom:0,
     alignSelf:'center',
     color: Colors.primaryGround900,
   },

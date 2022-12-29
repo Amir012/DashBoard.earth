@@ -247,18 +247,26 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
                     <TouchableOpacity style={styles.previewBackButton} onPress={handleBack}>
                         <BackWhite width={24} />
                     </TouchableOpacity>
-                    {Data?.partnerTrue?.nodes?.length > 0 ? 
+                    {Data?.partnerTrue?.nodes?.length > 1 ? 
                         <View style={styles.positionView}>
-                        <Text style={[styles.trackTitleText]}
-                            numberOfLines={2}>
-                            {Data?.localeStrings?.name}
-                        </Text>
-                        <Text style={[styles.partnerTitleText]}>
-                            {`in partnership ${LanguageTranslation(
-                            "WITH",
-                            language
-                            )}`}
-                        </Text>
+                            <Text style={[styles.trackTitleText]}
+                                numberOfLines={2}>
+                                {Data?.localeStrings?.name}
+                            </Text>
+                            {Data?.partnerTrue?.nodes?.length > 1 ?
+                                <Text style={[styles.partnerTitleText]}>
+                                    {`${LanguageTranslation(
+                                    "PATH_IN_PARTNERSHIP",
+                                    language
+                                    )}`}
+                                </Text>:
+                                <Text style={[styles.partnerTitleText]}>
+                                    {`${LanguageTranslation(
+                                    "WITH",
+                                    language
+                                    )}`}
+                                </Text>
+                            }
                         </View>
                         :
                         <View style={styles.positionView}>
@@ -267,12 +275,16 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
                             numberOfLines={2}>
                             {Data?.localeStrings?.name}
                         </Text>
+
                         <Text style={[styles.partnerTitleText]}>
-                            {Data?.owner?.displayName}
+                        {`${LanguageTranslation(
+                                    "WITH",
+                                    language
+                                    )} ${Data?.owner?.displayName}`}
                         </Text>
                         </View>
                     }
-                    {Data?.partnerTrue?.nodes?.length > 0 ?
+                    {Data?.partnerTrue?.nodes?.length > 1 ?
                     <View style={{ marginTop: Data?.localeStrings?.name?.length>=21 ? 56 : 46 }}>
                         <TrackPatners
                             labelStyle={[
