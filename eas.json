@@ -36,7 +36,6 @@
       },
       "channel": "production-409-final",
       "ios": {
-        "image": "macos-big-sur-11.4-xcode-13.0",
         "simulator": false
       },
       "android": {
@@ -52,7 +51,6 @@
       },
       "channel": "production-409",
       "ios": {
-        "image": "macos-big-sur-11.4-xcode-13.0",
         "scheme": "Dashboard.Earth",
         "simulator": false
       },
@@ -68,7 +66,6 @@
         "API_URL": "https://api.stage.dbe.la/graphql"
       },
       "ios": {
-        "image": "macos-big-sur-11.4-xcode-13.0",
         "simulator": false
       },
       "android": {

@@ -27,6 +27,8 @@ import AppleSvg from 'assets/svg/apple.svg';
 import GoogleSvg from 'assets/svg/google.svg';
 import FacebookSvg from 'assets/svg/facebook.svg';
 import RegularText from 'components/RegularText';
+// import Facebook from 'expo-auth-session/providers/facebook';
+// import * as AuthSession from 'expo-auth-session';
 // import {
 //   GoogleSignin,
 //   GoogleSigninButton,
@@ -38,10 +40,31 @@ import RegularText from 'components/RegularText';
 //   LoginManager,
 //   AuthenticationToken,
 // } from "react-native-fbsdk-next";
+import {
+  useAuthRequest,
+  makeRedirectUri,
+  AuthRequestConfig,
+  DiscoveryDocument
+} from 'expo-auth-session'
 import LoadingButton from 'components/LoadinButton';
 
 interface Props {
   navigation: any
+}
+
+const discovery: DiscoveryDocument = {
+  authorizationEndpoint: 'https://www.facebook.com/v6.0/dialog/oauth',
+  tokenEndpoint: 'https://graph.facebook.com/v6.0/oauth/access_token'
+}
+const config: AuthRequestConfig = {
+  clientId: '502763768214419',
+  scopes: ['public_profile', 'user_likes'],
+  redirectUri: makeRedirectUri({
+    native: 'fb502763768214419://authorize'
+  }),
+  extraParams: {
+    display: Platform.select({ web: 'popup' })!
+  }
 }
 
 const SignInScreen: React.FC<Props> = ({ navigation }) => {
@@ -60,6 +83,61 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
   const { Segment } = useSegment();
   const notFilled = password.length === 0 || email.length === 0;
   const client = useApolloClient();
+
+  const [request, response, promptAsync] = useAuthRequest(config, discovery)
+  // const [request, response, promptAsync] = Facebook.useAuthRequest(
+  //   {
+  //     clientId: "502763768214419", // Must be defined in JavaScript, won't use app.json values.
+  //     redirectUri: AuthSession.makeRedirectUri({ useProxy: true }), // useProxy here…
+  //   },
+  //   { useProxy: true } // …and also here
+  // );
+  
+//   const [request, response, promptAsync] = Google.useAuthRequest({
+//     responseType: "id_token",
+//     androidClientId: process.env.GOOGLE_CLIENT_ID_ANDROID,
+//     expoClientId: process.env.GOOGLE_CLIENT_WEB_EXPO,
+//     scopes: ["email"]
+//  });
+
+  useEffect(()=>{
+    alert(JSON.stringify(response));
+  },[response, request])
+  
+  const facebookLogin = (async () => {
+    alert('test')
+    promptAsync();
+    // LoginManager.logInWithPermissions(['public_profile', 'email']).then(
+    //   async(result: any) =>{
+    //     if (result.isCancelled) {
+    //       console.log('Login cancelled')
+    //     } else {
+    //       setFaceBookLoading(true);
+    //       let token: any = '';
+    //       if (Platform.OS === "ios") {
+    //         token = await AuthenticationToken.getAuthenticationTokenIOS();
+    //       } else {
+    //         token = await AccessToken.getCurrentAccessToken();
+    //       }
+    //       initUser(token?.accessToken);
+    //     }
+    //   }
+    // )
+  });
+  const initUser = async(token: any) =>{
+    fetch('https://graph.facebook.com/v2.5/me?fields=id,email,name,friends&access_token=' + token)
+    .then((response) => response.json())
+    .then((json) => {
+      SocialLogin({
+        variables: {
+          email: json?.email,
+          socialType: "FACEBOOK",
+          socialid: json?.id,
+        },
+      });
+    });
+  }
+
   const [login, { data: loginResponseSimple }] =
     useMutation<LoginResponse>(LOGIN);
 
@@ -107,37 +185,6 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
     }
   });
 
-  const facebookLogin = (async () => {
-    // LoginManager.logInWithPermissions(['public_profile', 'email']).then(
-    //   async(result: any) =>{
-    //     if (result.isCancelled) {
-    //       console.log('Login cancelled')
-    //     } else {
-    //       setFaceBookLoading(true);
-    //       let token: any = '';
-    //       if (Platform.OS === "ios") {
-    //         token = await AuthenticationToken.getAuthenticationTokenIOS();
-    //       } else {
-    //         token = await AccessToken.getCurrentAccessToken();
-    //       }
-    //       initUser(token?.accessToken);
-    //     }
-    //   }
-    // )
-  });
-  const initUser = async(token: any) =>{
-    fetch('https://graph.facebook.com/v2.5/me?fields=id,email,name,friends&access_token=' + token)
-    .then((response) => response.json())
-    .then((json) => {
-      SocialLogin({
-        variables: {
-          email: json?.email,
-          socialType: "FACEBOOK",
-          socialid: json?.id,
-        },
-      });
-    });
-  }
   // GoogleSignin.configure({
   //   webClientId:
   //     "57421375169-gjocqlmc8gtmu70ra5ls3c2fmkehlnb5.apps.googleusercontent.com",

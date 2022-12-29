@@ -74,8 +74,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
   const setUserID = useSetRecoilState(LoggedInUserId);
   const setUserEmail = useSetRecoilState(LoggedInUserEmail);
   const ParamsList: any = useRecoilValue(BranchParamsList);
-  const [socialRegister] =
-    useMutation<RegisterResponse>(SOCIAL_REGISTER);
+  const [socialRegister] = useMutation<RegisterResponse>(SOCIAL_REGISTER);
   const [createUserSettings] = useMutation<unknown>(
     CREATE_USER_SETTINGS_AND_PROFILE
   );
@@ -156,24 +155,28 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         const displayName = `${firstName} ${lastName.charAt(0).toUpperCase()}`;
         await createUserSettings({
           variables: { userId, displayName, firstName, lastName },
-        }).then(async (res: any) => {
-          analytics.identify(userId);
-          analytics.alias();
-          analytics.people_set({
-            $first_name: firstName,
-            $last_name: lastName,
-            $email: userEmail,
-            $date: new Date().toDateString(),
-          });
-          await AsyncStorage.setItem(
-            "ID",
-            res?.data?.createUserSetting?.userSetting?.id
+        })
+          .then(async (res: any) => {
+            analytics.identify(userId);
+            analytics.alias();
+            analytics.people_set({
+              $first_name: firstName,
+              $last_name: lastName,
+              $email: userEmail,
+              $date: new Date().toDateString(),
+            });
+            await AsyncStorage.setItem(
+              "ID",
+              res?.data?.createUserSetting?.userSetting?.id
+            );
+            navigation.navigate("WelcomeScreen", {
+              Previous_Screen: "LAWin",
+              userSettingId: res?.data?.createUserSetting?.userSetting?.id,
+            });
+          })
+          .catch((error) =>
+            alert("createUserSettings error" + JSON.stringify(error))
           );
-          navigation.navigate("WelcomeScreen", {
-            Previous_Screen: "LAWin",
-            userSettingId: res?.data?.createUserSetting?.userSetting?.id,
-          });
-        }).catch((error)=> alert("createUserSettings error"+JSON.stringify(error)));
       }
     })();
     setLoading(false);
@@ -192,11 +195,11 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
       });
       setLoading(true);
       Segment?.cio?.trackAnonymous({
-        name: 'Apple SignUp',
+        name: "Apple SignUp",
         data: {
-          email:credential?.email || "",
+          email: credential?.email || "",
           code: credential?.user,
-        }
+        },
       });
       socialRegister({
         variables: {
@@ -219,7 +222,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           // signed in
         });
     } catch (e: any) {
-      alert("error is here : "+JSON.stringify(e));
+      alert("error is here : " + JSON.stringify(e));
       setLoading(false);
       console.log(JSON.stringify(e));
       if (e?.code == "ERR_CANCELED") {
@@ -275,7 +278,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
             }
           );
         }
-        sendEmail({ variables: { email: userEmail } })
+        sendEmail({ variables: { email: userEmail } });
       }
       if (ParamsList?.orgId) {
         createMembership({
@@ -296,7 +299,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
       signUpSuccess(response, userEmail, firstName, lastName);
     })();
   };
-  const initUser = async(token: any) =>{
+  const initUser = async (token: any) => {
     // fetch('https://graph.facebook.com/v2.5/me?fields=id,email,name,friends&access_token=' + token)
     // .then((response) => response.json())
     // .then((json) => {
@@ -328,7 +331,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
     //     }
     //   });
     // });
-  }
+  };
 
   const facebookLogin = async () => {
     // LoginManager.logInWithPermissions(['public_profile', 'email']).then(
@@ -384,10 +387,16 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           customBack={() => navigation.navigate("Onboarding1")}
           showBackButton
         />
-        <TitleText style={{textTransform:'capitalize', alignSelf: "center", color: Colors.mainlyGreen }}>
+        <TitleText
+          style={{
+            textTransform: "capitalize",
+            alignSelf: "center",
+            color: Colors.mainlyGreen,
+          }}
+        >
           {LanguageTranslation("SIGN_UP", language)}
         </TitleText>
-        <TitleText style={[styles.headerTextSignUp,{textTransform:'none' }]}>
+        <TitleText style={[styles.headerTextSignUp, { textTransform: "none" }]}>
           {LanguageTranslation("SIGN_UP_CREATE_ACCOUNT", language)}
         </TitleText>
         <ButtonSocialLogin
@@ -399,15 +408,15 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           onPress={googleLogin}
           disabled={false}
         />
-         <ButtonSocialLogin
-              style={styles.buttonSocialLoginStyleSignUp}
-              type='primary'
-              SocialSvg={FacebookSvg}
-              labelStyle={styles.buttonTextSocial}
-              label={LanguageTranslation('SIGN_UP_CONTINUE_FACEBOOK', language)}
-              onPress={facebookLogin}
-              disabled={false}
-            />
+        <ButtonSocialLogin
+          style={styles.buttonSocialLoginStyleSignUp}
+          type="primary"
+          SocialSvg={FacebookSvg}
+          labelStyle={styles.buttonTextSocial}
+          label={LanguageTranslation("SIGN_UP_CONTINUE_FACEBOOK", language)}
+          onPress={facebookLogin}
+          disabled={false}
+        />
         {/* {googleLoading ? 
               <CustomeLoadingButton indicatorColor={Colors.primaryGround900} containerStyle={styles.buttonSocialLoginStyleSignUp} />:
         <ButtonSocialLogin
@@ -469,10 +478,10 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         null} */}
         <ButtonSocialLogin
           style={styles.buttonSocialLoginStyleSignUp}
-          type='primary'
+          type="primary"
           SocialSvg={AppleSvg}
           labelStyle={styles.buttonTextSocial}
-          label={LanguageTranslation('SIGN_UP_CONTINUE_APPLE', language)}
+          label={LanguageTranslation("SIGN_UP_CONTINUE_APPLE", language)}
           onPress={appleLogin}
           disabled={false}
         />
@@ -493,7 +502,10 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
             source={require("../../assets/images/signUpBG.png")}
           />
           <View style={{ position: "absolute", alignSelf: "center" }}>
-            <RegularText style={[styles.LaSignupTermText,{marginHorizontal: 60}]} numberOfLines={2}>
+            <RegularText
+              style={[styles.LaSignupTermText, { marginHorizontal: 60 }]}
+              numberOfLines={2}
+            >
               {`${LanguageTranslation("email_password_terms", language)} `}
             </RegularText>
           </View>
