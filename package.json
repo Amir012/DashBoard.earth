@@ -10,7 +10,7 @@
     "ios": "API_URL=https://api.stage.dbe.la/graphql expo run:ios",
     "build-android-stage": "eas build -p android --profile staging",
     "auto": "eas build -p ios --profile candidate --auto-submit",
-    "build-android-prod": "eas build -p android --profile production",
+    "build-android-prod": "eas build  --clear-cache -p android --profile production",
     "build-ios-stage": "eas build --clear-cache -p ios --profile staging",
     "build-ios-candidate": "eas build -p ios --profile candidate",
     "build-android-candidate": "eas build -p android --profile candidate",
