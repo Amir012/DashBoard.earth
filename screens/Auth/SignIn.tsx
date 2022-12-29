@@ -28,17 +28,17 @@ import AppleSvg from 'assets/svg/apple.svg';
 import GoogleSvg from 'assets/svg/google.svg';
 import FacebookSvg from 'assets/svg/facebook.svg';
 import RegularText from 'components/RegularText';
-import {
-  GoogleSignin,
-  GoogleSigninButton,
-  statusCodes,
-} from "@react-native-google-signin/google-signin";
-import {
-  AccessToken,
-  Profile,
-  LoginManager,
-  AuthenticationToken,
-} from "react-native-fbsdk-next";
+// import {
+//   GoogleSignin,
+//   GoogleSigninButton,
+//   statusCodes,
+// } from "@react-native-google-signin/google-signin";
+// import {
+//   AccessToken,
+//   Profile,
+//   LoginManager,
+//   AuthenticationToken,
+// } from "react-native-fbsdk-next";
 import LoadingButton from 'components/LoadinButton';
 
 interface Props {
@@ -102,22 +102,22 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
   });
 
   const facebookLogin = (async () => {
-    LoginManager.logInWithPermissions(['public_profile', 'email']).then(
-      async(result: any) =>{
-        if (result.isCancelled) {
-          console.log('Login cancelled')
-        } else {
-          setFaceBookLoading(true);
-          let token: any = '';
-          if (Platform.OS === "ios") {
-            token = await AuthenticationToken.getAuthenticationTokenIOS();
-          } else {
-            token = await AccessToken.getCurrentAccessToken();
-          }
-          initUser(token?.accessToken);
-        }
-      }
-    )
+    // LoginManager.logInWithPermissions(['public_profile', 'email']).then(
+    //   async(result: any) =>{
+    //     if (result.isCancelled) {
+    //       console.log('Login cancelled')
+    //     } else {
+    //       setFaceBookLoading(true);
+    //       let token: any = '';
+    //       if (Platform.OS === "ios") {
+    //         token = await AuthenticationToken.getAuthenticationTokenIOS();
+    //       } else {
+    //         token = await AccessToken.getCurrentAccessToken();
+    //       }
+    //       initUser(token?.accessToken);
+    //     }
+    //   }
+    // )
   });
   const initUser = async(token: any) =>{
     fetch('https://graph.facebook.com/v2.5/me?fields=id,email,name,friends&access_token=' + token)
@@ -132,34 +132,34 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
       });
     });
   }
-  GoogleSignin.configure({
-    webClientId:
-      "57421375169-gjocqlmc8gtmu70ra5ls3c2fmkehlnb5.apps.googleusercontent.com",
-  });
+  // GoogleSignin.configure({
+  //   webClientId:
+  //     "57421375169-gjocqlmc8gtmu70ra5ls3c2fmkehlnb5.apps.googleusercontent.com",
+  // });
   const signIn = async () => {
-    try {
-      await GoogleSignin.hasPlayServices();
-      const userInfo = await GoogleSignin.signIn();
-      SocialLogin({
-        variables: {
-          email: userInfo?.user?.email || "",
-          socialid: userInfo?.idToken,
-          socialType: "GOOGLE",
-        },
-      });
-    } catch (error: any) {
-      setGoogleLoading(false);
-      console.log("-----error-----", error);
-      if (error?.code === statusCodes.SIGN_IN_CANCELLED) {
-        // user cancelled the login flow
-      } else if (error?.code === statusCodes.IN_PROGRESS) {
-        // operation (e.g. sign in) is in progress already
-      } else if (error?.code === statusCodes.PLAY_SERVICES_NOT_AVAILABLE) {
-        // play services not available or outdated
-      } else {
-        // some other error happened
-      }
-    }
+    // try {
+    //   await GoogleSignin.hasPlayServices();
+    //   const userInfo = await GoogleSignin.signIn();
+    //   SocialLogin({
+    //     variables: {
+    //       email: userInfo?.user?.email || "",
+    //       socialid: userInfo?.idToken,
+    //       socialType: "GOOGLE",
+    //     },
+    //   });
+    // } catch (error: any) {
+    //   setGoogleLoading(false);
+    //   console.log("-----error-----", error);
+    //   if (error?.code === statusCodes.SIGN_IN_CANCELLED) {
+    //     // user cancelled the login flow
+    //   } else if (error?.code === statusCodes.IN_PROGRESS) {
+    //     // operation (e.g. sign in) is in progress already
+    //   } else if (error?.code === statusCodes.PLAY_SERVICES_NOT_AVAILABLE) {
+    //     // play services not available or outdated
+    //   } else {
+    //     // some other error happened
+    //   }
+    // }
   };
 
   const googleLogin = (async () => {
@@ -302,7 +302,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
             bounces={false}
           >
             <TitleText style={styles.headerText}>{LanguageTranslation('LOG_IN_PLEASE', language)}</TitleText>
-            {googleLoading ? 
+            {/* {googleLoading ? 
               <CustomeLoadingButton indicatorColor={Colors.primaryGround900} containerStyle={styles.buttonSocialLoginStyle} />:
             <ButtonSocialLogin
                 style={styles.buttonSocialLoginStyle}
@@ -323,7 +323,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
                 label={LanguageTranslation('SIGN_UP_CONTINUE_FACEBOOK', language)}
                 onPress={facebookLogin}
                 disabled={false}
-              />}
+              />} */}
               {/* <AppleAuthentication.AppleAuthenticationButton
                 buttonType={AppleAuthentication.AppleAuthenticationButtonType.SIGN_IN}
                 buttonStyle={AppleAuthentication.AppleAuthenticationButtonStyle.WHITE}
