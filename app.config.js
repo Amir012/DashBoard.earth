@@ -33,20 +33,20 @@ export default () => ({
         },
       ],
       "expo-apple-authentication",
-      // [
-      //   "react-native-fbsdk-next",
-      //   {
-      //     appID: "502763768214419",
-      //     clientToken: "6a09f0ce6765a7be2361556c64d5b13e",
-      //     displayName: "Dashboard-Earth",
-      //     scheme: "fb502763768214419",
-      //     advertiserIDCollectionEnabled: false,
-      //     autoLogAppEventsEnabled: false,
-      //     isAutoInitEnabled: true,
-      //     iosUserTrackingPermission:
-      //       "This identifier will be used to deliver personalized ads to you.",
-      //   },
-      // ],
+      [
+        "react-native-fbsdk-next",
+        {
+          appID: "502763768214419",
+          clientToken: "6a09f0ce6765a7be2361556c64d5b13e",
+          displayName: "Dashboard-Earth",
+          scheme: "fb502763768214419",
+          advertiserIDCollectionEnabled: false,
+          autoLogAppEventsEnabled: false,
+          isAutoInitEnabled: true,
+          iosUserTrackingPermission:
+            "This identifier will be used to deliver personalized ads to you.",
+        },
+      ],
       "@logrocket/react-native",
       [
         "@config-plugins/react-native-branch",
