@@ -42,19 +42,20 @@ import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
 import { CREATE_MEMBERSHIP_MUTATION, GET_ORGANIZATION } from "modules/Actions";
 import { ACCESS_TOKEN } from "services/storage";
-import {
-  AccessToken,
-  Profile,
-  LoginManager,
-  AuthenticationToken,
-} from "react-native-fbsdk-next";
-import {
-  GoogleSignin,
-  GoogleSigninButton,
-  statusCodes,
-} from "@react-native-google-signin/google-signin";
+// import {
+//   AccessToken,
+//   Profile,
+//   LoginManager,
+//   AuthenticationToken,
+// } from "react-native-fbsdk-next";
+// import {
+//   GoogleSignin,
+//   GoogleSigninButton,
+//   statusCodes,
+// } from "@react-native-google-signin/google-signin";
 import { async } from "@firebase/util";
 import CustomeLoadingButton from "components/CustomeLoadingButton";
+
 interface Props {
   navigation: any;
   route: any;
@@ -85,47 +86,47 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
   const handleNext = () => {
     navigation.navigate("SignUp");
   };
-  GoogleSignin.configure({
-    webClientId:
-      "57421375169-gjocqlmc8gtmu70ra5ls3c2fmkehlnb5.apps.googleusercontent.com",
-  });
+  // GoogleSignin.configure({
+  //   webClientId:
+  //     "57421375169-gjocqlmc8gtmu70ra5ls3c2fmkehlnb5.apps.googleusercontent.com",
+  // });
 
   const signIn = async () => {
-    try {
-      await GoogleSignin.hasPlayServices();
-      const userInfo = await GoogleSignin.signIn();
-      socialRegister({
-        variables: {
-          email: userInfo?.user?.email || "",
-          socialid: userInfo?.idToken,
-          socialtype: "GOOGLE",
-        },
-      }).catch((error) => {
-          setLoading(false);
-          if (error?.message === "ACCOUNT_EXISTS" || error?.message === "EMAIL_EXISTS_DIFF_SOCIALTYPE_GOOGLE") {
-            alert("The user email already exist with some other platform!");
-            navigation.replace("SignIn");
-          }
-        }).then((response: any) => {
-          successCallFun(
-            response,
-            userInfo?.user?.email,
-            userInfo?.user?.name,
-            userInfo?.user?.familyName
-          );
-        });
-    } catch (error: any) {
-      console.log("-----error-----", error);
-      if (error?.code === statusCodes.SIGN_IN_CANCELLED) {
-        // user cancelled the login flow
-      } else if (error?.code === statusCodes.IN_PROGRESS) {
-        // operation (e.g. sign in) is in progress already
-      } else if (error?.code === statusCodes.PLAY_SERVICES_NOT_AVAILABLE) {
-        // play services not available or outdated
-      } else {
-        // some other error happened
-      }
-    }
+    // try {
+    //   await GoogleSignin.hasPlayServices();
+    //   const userInfo = await GoogleSignin.signIn();
+    //   socialRegister({
+    //     variables: {
+    //       email: userInfo?.user?.email || "",
+    //       socialid: userInfo?.idToken,
+    //       socialtype: "GOOGLE",
+    //     },
+    //   }).catch((error) => {
+    //       setLoading(false);
+    //       if (error?.message === "ACCOUNT_EXISTS" || error?.message === "EMAIL_EXISTS_DIFF_SOCIALTYPE_GOOGLE") {
+    //         alert("The user email already exist with some other platform!");
+    //         navigation.replace("SignIn");
+    //       }
+    //     }).then((response: any) => {
+    //       successCallFun(
+    //         response,
+    //         userInfo?.user?.email,
+    //         userInfo?.user?.name,
+    //         userInfo?.user?.familyName
+    //       );
+    //     });
+    // } catch (error: any) {
+    //   console.log("-----error-----", error);
+    //   if (error?.code === statusCodes.SIGN_IN_CANCELLED) {
+    //     // user cancelled the login flow
+    //   } else if (error?.code === statusCodes.IN_PROGRESS) {
+    //     // operation (e.g. sign in) is in progress already
+    //   } else if (error?.code === statusCodes.PLAY_SERVICES_NOT_AVAILABLE) {
+    //     // play services not available or outdated
+    //   } else {
+    //     // some other error happened
+    //   }
+    // }
   };
 
   const signUpSuccess = (
@@ -289,58 +290,58 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
     })();
   };
   const initUser = async(token: any) =>{
-    fetch('https://graph.facebook.com/v2.5/me?fields=id,email,name,friends&access_token=' + token)
-    .then((response) => response.json())
-    .then((json) => {
-      Profile.getCurrentProfile().then((
-        currentProfile
-      ) =>{
-        if (currentProfile) {
-          let {firstName,lastName} = currentProfile;
-          socialRegister({
-            variables: {
-              email: json?.email,
-              socialtype: "FACEBOOK",
-              socialid: json?.id,
-            },
-          }).catch((error) => {
-              setLoading(false);
-              if (error?.message === "ACCOUNT_EXISTS" || error?.message === "EMAIL_EXISTS_DIFF_SOCIALTYPE_FACEBOOK") {
-                alert("The user email already exist with some other platform!");
-                navigation.replace("SignIn");
-              }
-            }).then((response: any) => {
-              successCallFun(
-                response,
-                json?.email,
-                firstName,
-                lastName
-              );
-            });
-        }
-      });
-    });
+    // fetch('https://graph.facebook.com/v2.5/me?fields=id,email,name,friends&access_token=' + token)
+    // .then((response) => response.json())
+    // .then((json) => {
+    //   Profile.getCurrentProfile().then((
+    //     currentProfile
+    //   ) =>{
+    //     if (currentProfile) {
+    //       let {firstName,lastName} = currentProfile;
+    //       socialRegister({
+    //         variables: {
+    //           email: json?.email,
+    //           socialtype: "FACEBOOK",
+    //           socialid: json?.id,
+    //         },
+    //       }).catch((error) => {
+    //           setLoading(false);
+    //           if (error?.message === "ACCOUNT_EXISTS" || error?.message === "EMAIL_EXISTS_DIFF_SOCIALTYPE_FACEBOOK") {
+    //             alert("The user email already exist with some other platform!");
+    //             navigation.replace("SignIn");
+    //           }
+    //         }).then((response: any) => {
+    //           successCallFun(
+    //             response,
+    //             json?.email,
+    //             firstName,
+    //             lastName
+    //           );
+    //         });
+    //     }
+    //   });
+    // });
   }
 
   const facebookLogin = async () => {
-    LoginManager.logInWithPermissions(['public_profile', 'email']).then(
-      async(result: any) =>{
-        if (result.isCancelled) {
-          console.log('Login cancelled')
-        } else {
-          setFaceBookLoading(true);
-          let token: any;
-          if (Platform.OS === "ios") {
-            token = await AuthenticationToken.getAuthenticationTokenIOS();
-          } else {
-            token = await AccessToken.getCurrentAccessToken();
-          }
-          if(token){
-            initUser(token?.accessToken);
-          }
-        }
-      }
-    )
+    // LoginManager.logInWithPermissions(['public_profile', 'email']).then(
+    //   async(result: any) =>{
+    //     if (result.isCancelled) {
+    //       console.log('Login cancelled')
+    //     } else {
+    //       setFaceBookLoading(true);
+    //       let token: any;
+    //       if (Platform.OS === "ios") {
+    //         token = await AuthenticationToken.getAuthenticationTokenIOS();
+    //       } else {
+    //         token = await AccessToken.getCurrentAccessToken();
+    //       }
+    //       if(token){
+    //         initUser(token?.accessToken);
+    //       }
+    //     }
+    //   }
+    // )
   };
 
   const googleLogin = async () => {
@@ -382,7 +383,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         <TitleText style={styles.headerTextSignUp}>
           {LanguageTranslation("SIGN_UP_CREATE_ACCOUNT", language)}
         </TitleText>
-        {googleLoading ? 
+        {/* {googleLoading ? 
               <CustomeLoadingButton indicatorColor={Colors.primaryGround900} containerStyle={styles.buttonSocialLoginStyleSignUp} />:
         <ButtonSocialLogin
           style={styles.buttonSocialLoginStyleSignUp}
@@ -430,7 +431,8 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
             onPress={appleLogin}
           />}
           </>
-        ) : // <ButtonSocialLogin
+        ) :
+         // <ButtonSocialLogin
         //   style={styles.buttonSocialLoginStyleSignUp}
         //   type='primary'
         //   SocialSvg={AppleSvg}
@@ -439,7 +441,16 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         //   onPress={appleLogin}
         //   disabled={false}
         // />
-        null}
+        null} */}
+        <ButtonSocialLogin
+          style={styles.buttonSocialLoginStyleSignUp}
+          type='primary'
+          SocialSvg={AppleSvg}
+          labelStyle={styles.buttonTextSocial}
+          label={LanguageTranslation('SIGN_UP_CONTINUE_APPLE', language)}
+          onPress={appleLogin}
+          disabled={false}
+        />
         <Text style={styles.orCenterText}>- or -</Text>
 
         <Button
