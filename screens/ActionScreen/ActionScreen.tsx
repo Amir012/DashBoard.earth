@@ -578,7 +578,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const handlePressSave = async () => {
-    HandlePressSave(userActionSaveId, deleteSave, save, data, loggedInUserId);
+    HandlePressSave(userActionSaveId, deleteSave, save, data, loggedInUserId, id,trackId);
   };
 
   const handlePressShare = useCallback(async () => {

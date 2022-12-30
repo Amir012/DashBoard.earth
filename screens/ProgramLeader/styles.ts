@@ -269,7 +269,7 @@ export const styles = StyleSheet.create({
     marginTop: 26,
   },
   leaderImg: {
-    width: '88%',
+    width: '86%',
     height: undefined,
     aspectRatio: 0.7,
     marginHorizontal: 26,

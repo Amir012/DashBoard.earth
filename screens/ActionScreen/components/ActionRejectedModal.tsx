@@ -38,9 +38,9 @@ const ActionRejectedModal: React.FC<Props> = ({ notesForRejection, setActionReje
                 </Text>
             </View>
             <ScrollView bounces={false} style={{ flex: 1, marginHorizontal: 26, marginTop: 40 }}>
-                {notesForRejection?.map((item: any)=>{
+                {notesForRejection?.map((item: any, index:any)=>{
                     return (
-                        <View style={{flexDirection:'row'}}>
+                        <View key={index} style={{flexDirection:'row'}}>
                             <Text style={[styles.rejectedModalMessage,{width:'5%'}]}>
                                 •
                             </Text>
