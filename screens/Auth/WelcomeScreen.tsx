@@ -20,7 +20,7 @@ import { useRecoilValue, useSetRecoilState } from "recoil";
 import {
   CREATE_USER_ADDRESS,
   CREATE_USER_LOCATION,
-  UPDATE_USER_ADDRESS,
+  UPDATE_USER_ADDRESS_CITY_STATE,
   UPDATE_USER_SETTINGS,
   USER_LOCATION_TYPE,
 } from "modules/Actions";
@@ -58,8 +58,10 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const ParamsList: any = useRecoilValue(BranchParamsList);
   const [Coordinates, setCoordinates] = useState<any>(null);
   const [cityName, setCityName] = useState("");
+  const [stateName, setStateName] = useState("");
+  const [cityNameIs, setCityNameIs] = useState("");
   const hasBranchDeepLinkValue = useRecoilValue(hasBranchDeepLink);
-  const [updateUserAddress] = useMutation(UPDATE_USER_ADDRESS);
+  const [updateUserAddress] = useMutation(UPDATE_USER_ADDRESS_CITY_STATE);
   const [createUserAddress] = useMutation(CREATE_USER_ADDRESS)
   const [addressLineOne, setAddressLineOne] = useState("");
   const setUserSavedLocationWithBound = useSetRecoilState(
@@ -164,6 +166,8 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
       if(userAddressData?.user?.addressesByOwnerId?.nodes?.length > 0){
         await updateUserAddress({
           variables: {
+            city: cityNameIs,
+            state: stateName,
             addressLine1: addressLineOne,
             ownerId: userID,
             postCode: zipCode,
@@ -174,6 +178,8 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
       }else{
         await createUserAddress({
           variables: {
+            city: cityNameIs,
+            state: stateName,
             ownerId: userID,
             postCode: zipCode,
             addressLine1: addressLineOne,
@@ -280,12 +286,20 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
     navigation.navigate("OnboardingCityScreen", { key: "NonLA" });
   };
 
-  const setUserLocation = (data: any, details: any) => {
+  const setUserLocation = async(data: any, details: any) => {
     setAddressLineOne(data?.description)
     setCityName(data?.structured_formatting?.secondary_text);
     const zipResult = details?.address_components.find(
       (addressComponent: any) => addressComponent.types.includes("postal_code")
     )?.short_name;
+    await fetch('https://maps.googleapis.com/maps/api/geocode/json?address=' + details?.geometry?.location?.lat + ',' + details?.geometry?.location?.lng + '&key=AIzaSyAUyfI0da05cjaZ6B5zusJ9eqs00AIfakw')
+        .then((response) => response.json())
+        .then((responseJson) => {
+            let state = responseJson.results[0].address_components.filter((x:any) => x.types.filter((t:any) => t == 'administrative_area_level_1').length > 0)[0].short_name;
+            let city = responseJson.results[0].address_components.filter((x:any) => x.types.filter((t:any) => t == 'administrative_area_level_2').length > 0)[0].short_name;
+            setStateName(state || "");
+            setCityNameIs(city || "")
+    })
     const Coords = details?.geometry?.location;
     setCoordinates(Coords);
     if (zipResult) {

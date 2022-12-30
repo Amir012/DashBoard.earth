@@ -27,7 +27,7 @@ import {
 } from 'modules/Auth';
 import LoadingButton from 'components/LoadinButton';
 import CustomLocationInput from 'screens/Auth/component/CustomLocationInput';
-import { CREATE_USER_ADDRESS, UPDATE_USER_ADDRESS } from 'modules/Actions';
+import { CREATE_USER_ADDRESS, UPDATE_USER_ADDRESS, UPDATE_USER_ADDRESS_CITY_STATE } from 'modules/Actions';
 import { GET_PROGRAM_TRACKS } from 'modules/Program';
 
 interface Props {
@@ -48,9 +48,11 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
   const [zipError, setZipError] = useState('');
   const [apt, setApt] = useState('');
   const [focus, setFocus] = useState(false);
+  const [stateName, setStateName] = useState("");
+  const [cityNameIs, setCityNameIs] = useState("");
   const [updateProfileData] = useMutation(UPDATE_USER_PROFILE_DATA);
   const [updateUser] = useMutation(UPDATE_USER);
-  const [updateUserAddress] = useMutation(UPDATE_USER_ADDRESS);
+  const [updateUserAddress] = useMutation(UPDATE_USER_ADDRESS_CITY_STATE);
   const [createUserAddress] = useMutation(CREATE_USER_ADDRESS);
   const [userAddressUpdateId, setUserAddressUpdateId] = useState();
   const loggedInUserId = useRecoilValue(LoggedInUserId);
@@ -74,10 +76,13 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
           latitude: userData?.getCurrentUser?.userSetting?.location?.x,
           longitude: userData?.getCurrentUser?.userSetting?.location?.y,
         };
+        getCityName(userData?.getCurrentUser?.userSetting?.location?.x,userData?.getCurrentUser?.userSetting?.location?.y)
         const place = await Location.reverseGeocodeAsync(keys);
         let addressLineOne = place[0]?.name + ',' + place[0]?.city + ',' + place[0]?.country
         await createUserAddress({
           variables: {
+            city: cityNameIs,
+            state: stateName,
             ownerId: loggedInUserId,
             postCode: userData?.getCurrentUser?.userSetting?.zip?.toString(),
             addressLine1: addressLineOne,
@@ -89,12 +94,24 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
     })();
   }
 
+  const getCityName = async(lat:any, lng:any) => {
+    await fetch('https://maps.googleapis.com/maps/api/geocode/json?address=' + lat + ',' + lng + '&key=AIzaSyAUyfI0da05cjaZ6B5zusJ9eqs00AIfakw')
+    .then((response) => response.json())
+    .then((responseJson) => {
+        let state = responseJson.results[0].address_components.filter((x:any) => x.types.filter((t:any) => t == 'administrative_area_level_1').length > 0)[0].short_name;
+        let city = responseJson.results[0].address_components.filter((x:any) => x.types.filter((t:any) => t == 'administrative_area_level_2').length > 0)[0].short_name;
+        setStateName(state || "");
+        setCityNameIs(city || "")
+    })
+  }
+
   useEffect(() => {
     if (userData && userAddressData) {
       if(userAddressData?.user?.addressesByOwnerId?.nodes?.length <= 0){
         createUserAddressFun();
         return
       }
+      getCityName(userData?.getCurrentUser?.userSetting?.location?.x, userData?.getCurrentUser?.userSetting?.location?.y)
       let location = {
         lat: userData?.getCurrentUser?.userSetting?.location?.x,
         lng: userData?.getCurrentUser?.userSetting?.location?.y,
@@ -125,6 +142,8 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
     setLoading(true);
     await updateUserAddress({
       variables: {
+        city: cityNameIs,
+        state: stateName,
         addressLine1: selectedAddress,
         ownerId: userData?.getCurrentUser?.id,
         postCode: zipCode,
@@ -170,6 +189,7 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
         addressComponent.types.includes('postal_code')
     )?.short_name;
     const Coords = details?.geometry?.location;
+    getCityName(details?.geometry?.location?.lat, details?.geometry?.location?.lng);
     setCoordinates(Coords);
     if (zipResult) {
       setZip(zipResult);
