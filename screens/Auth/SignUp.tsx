@@ -288,14 +288,16 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
   const handleGoBack = async () => {
     await AsyncStorage.setItem("SignUp", "false");
     if (route?.params?.alreadyAccount) {
+      console.log(" test ");
       navigation.navigate("GetStarted");
     } else {
+      console.log(" testing it is ");
       navigation.goBack();
     }
   };
 
   return (
-    <View style={{ flex: 1, backgroundColor: Colors.warmNeutralGround }}>
+    <View style={{ flex: 1, backgroundColor: Colors.warmNeutralGround, paddingTop:35 }}>
       <KeyboardAvoidingView
         style={{ flex: 1 }}
         behavior={Platform.OS === "ios" ? "padding" : undefined}

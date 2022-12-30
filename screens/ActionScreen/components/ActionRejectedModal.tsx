@@ -16,12 +16,14 @@ interface Props {
 
 const ActionRejectedModal: React.FC<Props> = ({ notesForRejection, setActionRejectedModalViewFun, localeLeaderInfo }) => {
     const language = useRecoilValue(LanguageData);
-    const nl2br = (str: any) => {
+
+    const nl2br = (str: any, is_xhtml:any) => {
         if(str){
-          var breakTag = '\n';
-          let dataIs = (str)?.replace(/([^>\r\n]?)(\r\n|\n\r|\r|\n)/g, '$1' + breakTag + '$2');
-          dataIs = dataIs?.replace(/['"]+/g, '')?.replace(/[\[\]']+/g,'')
-          return dataIs;
+            let breakTag = (is_xhtml || typeof is_xhtml === 'undefined') ? `\n` : '<br>';
+            let dataIs =  (str + '')?.replace(/[\[\]']+/g,'')?.replace(/([^>\r\n]?)(\r\n|\n\r|\r|\n)/g, '$1' + breakTag + '$2');
+            dataIs = dataIs?.replace(/['"]+/g, '');
+            dataIs = dataIs.replace(/\\n/g, "\n");
+            return dataIs;
         }
         return '';
      } 
@@ -45,7 +47,7 @@ const ActionRejectedModal: React.FC<Props> = ({ notesForRejection, setActionReje
                                 •
                             </Text>
                             <Text style={[styles.rejectedModalMessage,{width:'95%'}]}>
-                                {nl2br(item)}{`\n`}
+                                {nl2br(item,undefined)}{`\n`}
                             </Text>
                         </View>
                     )

@@ -728,8 +728,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
                 // Pending Verification
               } else {
                 let notesAre = actionData?.userActionVerifications?.nodes?.find((item:any)=> item?.notes !== null);
-                let arrayIs = notesAre?.notes?.split(',');
-                // console.log(arrayIs);
+                let arrayIs = JSON.parse(notesAre?.notes);
                 setNotesForRejection(arrayIs);
                 localLeaderInfo({
                   variables: {
