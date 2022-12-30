@@ -58,7 +58,9 @@ export const HandlePressSave = async (
   deleteSave,
   save,
   data,
-  loggedInUserId
+  loggedInUserId,
+  actionId,
+  trackId
 ) => {
   const { Segment } = useSegment();
   if (userActionSaveId !== null) {
@@ -96,6 +98,7 @@ export const HandlePressSave = async (
       $bookmarks: 1,
     });
     await save({
+      variables: { userId: loggedInUserId,actionId, trackId},
       refetchQueries: [
         ACTION_DETAILS,
         SAVED_USER_ACTION,

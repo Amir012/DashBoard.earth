@@ -20,6 +20,7 @@ import { useRecoilValue, useSetRecoilState } from "recoil";
 import {
   CREATE_USER_ADDRESS,
   CREATE_USER_LOCATION,
+  UPDATE_USER_ADDRESS,
   UPDATE_USER_SETTINGS,
   USER_LOCATION_TYPE,
 } from "modules/Actions";
@@ -35,7 +36,7 @@ import LoadingButton from "components/LoadinButton";
 import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
 import { styles } from "./styles";
-import { CURRENT_USER_DATA, GET_ZIP_CODES } from "modules/Auth";
+import { CURRENT_USER_DATA, GET_USER_ADDRESS, GET_ZIP_CODES } from "modules/Auth";
 import { GET_SINGLE_TRACK_NAME, GET_USER_LOCATION } from "modules/Program";
 import CustomLocationInput from "./component/CustomLocationInput";
 
@@ -58,6 +59,7 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const [Coordinates, setCoordinates] = useState<any>(null);
   const [cityName, setCityName] = useState("");
   const hasBranchDeepLinkValue = useRecoilValue(hasBranchDeepLink);
+  const [updateUserAddress] = useMutation(UPDATE_USER_ADDRESS);
   const [createUserAddress] = useMutation(CREATE_USER_ADDRESS)
   const [addressLineOne, setAddressLineOne] = useState("");
   const setUserSavedLocationWithBound = useSetRecoilState(
@@ -65,6 +67,11 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
   );
   const [userID, setUserId] = React.useState(null);
   const [Id, setId] = React.useState(null);
+
+  const { data: userAddressData, } = useQuery(GET_USER_ADDRESS, {
+    variables: { userId: loggedInUserId },
+    fetchPolicy: "network-only",
+  });
 
   const { data: locationTypeData, loading: locationTypeLoading } = useQuery(
     USER_LOCATION_TYPE,
@@ -150,17 +157,31 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
         setZipError(LanguageTranslation("ENTER_ADDRESS_INVALID", language))
         return
       }
+
       let latitude = Coordinates?.lat;
       let longitude = Coordinates?.lng;
       setUploadingImage(true);
-      await createUserAddress({
-        variables: {
-          ownerId: userID,
-          postCode: zipCode,
-          addressLine1: addressLineOne,
-          other: apt,
-        }
-      });
+      if(userAddressData?.user?.addressesByOwnerId?.nodes?.length > 0){
+        await updateUserAddress({
+          variables: {
+            addressLine1: addressLineOne,
+            ownerId: userID,
+            postCode: zipCode,
+            updateAddressId: userAddressData?.user?.addressesByOwnerId?.nodes[0]?.id,
+            other: apt
+          }
+        });
+      }else{
+        await createUserAddress({
+          variables: {
+            ownerId: userID,
+            postCode: zipCode,
+            addressLine1: addressLineOne,
+            other: apt,
+          },
+          refetchQueries:[GET_USER_ADDRESS]
+        });
+      }
       await createUserLocation({
         variables: {
           location: {

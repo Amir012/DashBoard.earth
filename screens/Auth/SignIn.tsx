@@ -374,7 +374,9 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
         showBackButton
         titleStyle={{ color: Colors.mainlyGreen }}
       />
-      <KeyboardAvoidingView style={styles.screen}>
+      <KeyboardAvoidingView style={styles.screen}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      >
         <ScrollView
           style={styles.scrollView}
           contentContainerStyle={styles.scrollViewContainer}
@@ -457,6 +459,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
             label={LanguageTranslation("EMAIL", language)}
             error={emailError}
             value={email}
+            autoFocus={true}
             colorProp={Colors.iconGray}
             onChangeText={setEmail}
             returnKeyType="next"

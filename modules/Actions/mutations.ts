@@ -68,8 +68,8 @@ export const DELETE_SAVE_ACTION = gql`
 `;
 
 export const SAVE_ACTION = gql`
-  mutation CreateUserSavedAction($userId: UUID!, $actionId: UUID!) {
-    createUserSavedAction(input: { userSavedAction: { userId: $userId, actionId: $actionId } }) {
+  mutation CreateUserSavedAction($userId: UUID!, $actionId: UUID!, $trackId:UUID!) {
+    createUserSavedAction(input: { userSavedAction: {trackId:$trackId, userId: $userId, actionId: $actionId } }) {
       clientMutationId
     }
   }
@@ -304,10 +304,23 @@ export const CREATE_USER_LOCATION = gql`
 `;
 
 export const CREATE_USER_ADDRESS = gql`
-mutation createAddress($addressLine1:String!,$ownerId:UUID!,$postCode:String,$other:String){
-createAddress(input:{address:{addressLine1:$addressLine1,ownerId:$ownerId,postcode:$postCode,other:$other}}){
+  mutation createAddress($city:String,$state:String,$addressLine1:String!,$ownerId:UUID!,$postCode:String,$other:String){
+    createAddress(input:{address:{city:$city,state:$state,addressLine1:$addressLine1,ownerId:$ownerId,postcode:$postCode,other:$other}}){
+      address{
+        addressLine1
+        postcode
+        other
+      }
+    }
+  }
+`;
+
+export const UPDATE_USER_ADDRESS_CITY_STATE = gql`
+mutation updateAdress($city:String,$state:String,$addressLine1:String!,$ownerId:UUID!,$postCode:String,$updateAddressId:UUID!,$other:String){
+updateAddress(input:{patch:{city:$city,state:$state,addressLine1:$addressLine1,ownerId:$ownerId,postcode:$postCode,other:$other},id:$updateAddressId}){
   address{
     addressLine1
+    state
     postcode
     other
   }
@@ -324,7 +337,7 @@ updateAddress(input:{patch:{addressLine1:$addressLine1,ownerId:$ownerId,postcode
     other
   }
 }
-}`
+}`;
 
 export const TREES_COMPLETE_ACTION = gql`
   mutation completeUserAction($objectId: UUID!, $userId: UUID!, $userActionId: UUID!) {

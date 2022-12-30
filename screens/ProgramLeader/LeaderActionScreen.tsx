@@ -285,6 +285,7 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
                   renderIndicator={() => (
                     <ActivityIndicator color={Colors.boldGreenGround} />
                   )}
+                  resizeMode={'stretch'}
                   style={styles.leaderImg}
                   source={{ uri: stepDataValue?.image?.url }}
                   borderRadius={15}
@@ -372,7 +373,6 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
                       placeholderTextColor={Colors.iconGray}
                       value={rejectionNotes}
                       keyboardType={"default"}
-                      blurOnSubmit={true}
                       onChangeText={(text) => {
                         setTotalChar(text?.length);
                         setNotes(text);
