@@ -292,14 +292,6 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
     const zipResult = details?.address_components.find(
       (addressComponent: any) => addressComponent.types.includes("postal_code")
     )?.short_name;
-    await fetch('https://maps.googleapis.com/maps/api/geocode/json?address=' + details?.geometry?.location?.lat + ',' + details?.geometry?.location?.lng + '&key=AIzaSyAUyfI0da05cjaZ6B5zusJ9eqs00AIfakw')
-        .then((response) => response.json())
-        .then((responseJson) => {
-            let state = responseJson.results[0].address_components.filter((x:any) => x.types.filter((t:any) => t == 'administrative_area_level_1').length > 0)[0].short_name;
-            let city = responseJson.results[0].address_components.filter((x:any) => x.types.filter((t:any) => t == 'administrative_area_level_2').length > 0)[0].short_name;
-            setStateName(state || "");
-            setCityNameIs(city || "")
-    })
     const Coords = details?.geometry?.location;
     setCoordinates(Coords);
     if (zipResult) {
@@ -309,6 +301,14 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
       setZip("");
       setZipError("")
     }
+    await fetch('https://maps.googleapis.com/maps/api/geocode/json?address=' + details?.geometry?.location?.lat + ',' + details?.geometry?.location?.lng + '&key=AIzaSyAUyfI0da05cjaZ6B5zusJ9eqs00AIfakw')
+      .then((response) => response.json())
+      .then((responseJson) => {
+        let state = responseJson.results[0].address_components.filter((x:any) => x.types.filter((t:any) => t == 'administrative_area_level_1').length > 0)[0].short_name;
+        let city = responseJson.results[0].address_components.filter((x:any) => x.types.filter((t:any) => t == 'administrative_area_level_2').length > 0)[0].short_name;
+        setStateName(state || "");
+        setCityNameIs(city || "")
+    })
   };
 
   return (

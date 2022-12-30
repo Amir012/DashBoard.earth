@@ -76,7 +76,6 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
           latitude: userData?.getCurrentUser?.userSetting?.location?.x,
           longitude: userData?.getCurrentUser?.userSetting?.location?.y,
         };
-        getCityName(userData?.getCurrentUser?.userSetting?.location?.x,userData?.getCurrentUser?.userSetting?.location?.y)
         const place = await Location.reverseGeocodeAsync(keys);
         let addressLineOne = place[0]?.name + ',' + place[0]?.city + ',' + place[0]?.country
         await createUserAddress({
@@ -90,6 +89,7 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
           },
           refetchQueries:[GET_USER_ADDRESS]
         });
+        getCityName(userData?.getCurrentUser?.userSetting?.location?.x,userData?.getCurrentUser?.userSetting?.location?.y)
       }
     })();
   }
@@ -111,7 +111,6 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
         createUserAddressFun();
         return
       }
-      getCityName(userData?.getCurrentUser?.userSetting?.location?.x, userData?.getCurrentUser?.userSetting?.location?.y)
       let location = {
         lat: userData?.getCurrentUser?.userSetting?.location?.x,
         lng: userData?.getCurrentUser?.userSetting?.location?.y,
@@ -124,6 +123,7 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
       setUserAddressUpdateId(userAddressData?.user?.addressesByOwnerId?.nodes[0]?.id);
       setZip(userAddressData?.user?.addressesByOwnerId?.nodes[0]?.postcode);
       setApt(userAddressData?.user?.addressesByOwnerId?.nodes[0]?.other);
+      getCityName(userData?.getCurrentUser?.userSetting?.location?.x, userData?.getCurrentUser?.userSetting?.location?.y)
     }
   }, [userData, loadingUserData, userAddressData]);
 
@@ -189,7 +189,6 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
         addressComponent.types.includes('postal_code')
     )?.short_name;
     const Coords = details?.geometry?.location;
-    getCityName(details?.geometry?.location?.lat, details?.geometry?.location?.lng);
     setCoordinates(Coords);
     if (zipResult) {
       setZip(zipResult);
@@ -198,6 +197,7 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
       setZip('');
       setZipError("")
     }
+    getCityName(details?.geometry?.location?.lat, details?.geometry?.location?.lng);
   };
   return (
     <View style={styles.resetPasswordMain}>
