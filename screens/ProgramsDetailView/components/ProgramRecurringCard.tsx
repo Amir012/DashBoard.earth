@@ -46,27 +46,21 @@ const ProgramRecurringCard: React.FC<Props> = ({
   title = action?.localeStrings?.title;
   discoveryDescription = action?.localeStrings?.discoveryDescription;
   const handlePress = useCallback(() => {
-    analytics.track('action card - open program', {
-      $ownerName: trackTitle,
-      $care_track_name: TreesData?.track?.name,
-      $type: callToAction,
-      $name: action?.title,
-      $id: action?.id,
-      '# users completed': userActions?.totalCount ?? 'undefined',
-      $previous_screen: screenName,
+    analytics.track('recurring action card - open program', {
+      $actionOwnerName: trackTitle,
+      $uuid: action?.id,
+      $title: action?.title,
       $action_program_name: TreesData?.track?.name,
       $action_tags: tags || [],
+      $object_path_name: TreesData?.track?.name,
     });
-    Segment?.cio?.track(loggedInUserId,{name:'action card - open program', data:{
-      'OwnerName': trackTitle,
-      'Type': callToAction,
-      'Care track name': TreesData?.track?.name,
-      'Name': action?.title,
-      id: action?.id,
-      '# users completed': userActions?.totalCount ?? 'undefined',
-      'Previous screen': screenName,
+    Segment?.cio?.track(loggedInUserId,{name:'recurring action card - open program', data:{
+      'Action Owner Name': trackTitle,
+      'UUID': action?.id,
+      'Title': action?.title,
       'Action program name': TreesData?.track?.name,
       'Action tags': tags || [],
+      'Object path name': TreesData?.track?.name,
     }});
     onPress(action);
   }, []);
