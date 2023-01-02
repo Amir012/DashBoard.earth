@@ -145,6 +145,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const deeplinkModalValue = useRecoilValue(deepLinkModal);
   const setDeepLinkModal = useSetRecoilState(deepLinkModal);
   const [DoItModalView, setDoItModalView] = useState(false);
+  const [loadingModal, setLoadingModal] = useState(true);
   const [modalClicked, setModalClicked] = useState('');
   const [enableActionItems, setEnableActionItems] = useState(false);
   const [actionPendingModalView, setActionPendingModalView] = useState(false);
@@ -769,6 +770,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
           }
         }
       }
+      setLoadingModal(false);
     }
   }, [data])
 
@@ -835,7 +837,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         onPressSave={handlePressSave}
         onPressShare={handlePressShare}
       />
-      {!data || loading ? (
+      {loadingModal ? (
         <ActivityIndicator
           style={{ flex: 1 }}
           color={Colors.boldGreenGround}

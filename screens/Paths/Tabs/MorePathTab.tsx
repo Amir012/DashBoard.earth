@@ -125,6 +125,12 @@ const MorePathTab: React.FC<Props> = ({
     return array;
   };
 
+  const checkSvg = (item:any) =>{
+    return item?.icon?.url.substr(
+      item?.icon?.url.length - 3
+  )};
+
+
   return (
     <SafeAreaView style={styles.morePathMain}>
       {loading ? (
@@ -159,6 +165,32 @@ const MorePathTab: React.FC<Props> = ({
                       />
                       <View style={{ flexDirection: "row" }}>
                         <View style={{ width: "70%" }}>
+                        {item?.partnerTrue?.nodes?.length <= 0 ? 
+                        <>
+                      {item?.icon?.url || item?.photo?.url ? (
+                          <View style={styles.indicatorView}>
+                              {checkSvg(item) != "svg" && checkSvg(item) != undefined ? (
+                                <ProgressImage
+                                  renderIndicator={() => (
+                                    <ActivityIndicator color={Colors.warmNaturalType} />
+                                  )}
+                                  borderRadius={100}
+                                  style={styles.animatedImage}
+                                  source={{ uri: item?.icon?.url }}
+                                />
+                              ) : (
+                                <ProgressImage
+                                  renderIndicator={() => (
+                                    <ActivityIndicator color={Colors.warmNaturalType} />
+                                  )}
+                                  borderRadius={100}
+                                  style={[styles.animatedImage]}
+                                  source={{ uri: item?.photo?.url }}
+                                />
+                              )}
+                          </View>
+                        ) : null}
+                        </>:null}
                           <TrackPatners
                             labelStyle={[
                               {

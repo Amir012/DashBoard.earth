@@ -21,6 +21,18 @@ export const styles = StyleSheet.create({
     color: Colors.primaryGround900,
   },
 
+  animatedImage: {
+    width: 64,
+    height: 64,
+    borderRadius: 100,
+    alignSelf: 'flex-start',
+    resizeMode: 'cover',
+  },
+  indicatorView: {
+    marginLeft: 26,
+    marginTop: -40,
+    justifyContent: 'center',
+  },
   // My Path Tab
   myPathMain: {
     flex: 1,

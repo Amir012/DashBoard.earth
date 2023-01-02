@@ -39,7 +39,7 @@ const ActionRejectedModal: React.FC<Props> = ({ notesForRejection, setActionReje
                     {LanguageTranslation('ACTION_REJECTED', language)}
                 </Text>
             </View>
-            <ScrollView bounces={false} style={{ flex: 1, marginHorizontal: 26, marginTop: 40 }}>
+            <ScrollView bounces={false} style={{ flex: 1, marginHorizontal: 26, marginTop: 45 }}>
                 {notesForRejection?.map((item: any, index:any)=>{
                     return (
                         <View key={index} style={{flexDirection:'row'}}>
@@ -52,7 +52,7 @@ const ActionRejectedModal: React.FC<Props> = ({ notesForRejection, setActionReje
                         </View>
                     )
                 })}
-                <Text style={styles.rejectedLocalLeaderMessage}>
+                <Text style={[styles.rejectedLocalLeaderMessage,{marginTop:10}]}>
                     {LanguageTranslation('LOCAL_LEADER_COMPLETE_AGAIN', language)}
                 </Text>
                 <Text style={styles.rejectedLocalLeaderMessage}>

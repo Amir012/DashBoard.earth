@@ -72,7 +72,7 @@ export const styles = StyleSheet.create({
     },
     rejectedLocalLeaderMessage: {
         ...Typography.hyperLinkSmall,
-        marginTop:25,
+        marginTop:20,
         color: Colors.primaryGround900
     }
 })
