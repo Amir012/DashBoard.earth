@@ -73,6 +73,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
   const SetBranchDeepLink = useSetRecoilState(hasBranchDeepLink);
   const setOwnerId = useSetRecoilState(OwnerID);
   const setTrackId = useSetRecoilState(TrackId);
+  const [disableBackClick, setDisableBackClick] = React.useState(false);
   const SetuserActionState = useSetRecoilState(userActionState);
   const [trackDetail, setTrackDetail] = React.useState<any>([]);
   const [impactDataArray, setImpactDataArray] = React.useState([]);
@@ -324,10 +325,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
       let color = dataTags?.find((s: any) => s.includes("color"));
       setColorProps(color?.substr(color.length - 7));
       setTrackDetail(data?.track);
-      setDisplayOwner(`${LanguageTranslation(
-        "WITH",
-        language[0]
-        )} ` + data?.track?.owner?.displayName);
+      setDisplayOwner(data?.track?.owner?.displayName);
       setTrackList(data?.track?.trackActions?.nodes);
     }
   }, [data, loading]);
@@ -351,6 +349,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
   );
 
   const handleBack = () => {
+    setDisableBackClick(true);
     navigation.goBack();
   };
 
@@ -428,7 +427,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
                 )}
               </>
             )}
-            <TouchableOpacity style={styles.backButton} onPress={handleBack}>
+            <TouchableOpacity disabled={disableBackClick} style={styles.backButton} onPress={handleBack}>
               <BackWhite width={18} color={Colors.touchResponsiveItems} />
             </TouchableOpacity>
               {data?.track?.partnerTrue?.nodes?.length > 1? 
@@ -453,7 +452,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
                     {trackDetail?.localeStrings?.name}
                   </Text>
                   <Text style={[styles.descriptionText, Typography.Label]}>
-                    {displayOwner}
+                    {`${LanguageTranslation("WITH",language[0])} ${displayOwner}`}
                   </Text>
                 </View>
               }

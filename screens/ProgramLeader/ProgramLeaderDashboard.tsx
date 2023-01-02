@@ -40,6 +40,7 @@ const ProgramLeaderDashboard: React.FC<Props> = ({ navigation, route }) => {
   const groupId = route?.params?.item?.entityId;
   const displayName = `With ${route?.params?.params?.owner?.displayName}`;
   const trackDetails = route?.params?.params;
+  const [disableBackClick, setDisableBackClick] = React.useState(false);
   const [verifyDataIs, setVerifyData] = React.useState([]);
   const getUserID = useRecoilValue(LoggedInUserId);
   const language = useRecoilState(LanguageData);
@@ -148,8 +149,11 @@ const ProgramLeaderDashboard: React.FC<Props> = ({ navigation, route }) => {
             source={require('../../assets/images/leaderBackground.png')}
           />
           <TouchableOpacity
+            disabled={disableBackClick}
             style={styles.dashboardBackButton}
-            onPress={() => navigation.goBack()}
+            onPress={() => {
+              setDisableBackClick(true)
+              navigation.goBack()}}
           >
             <Ionicons
               name='chevron-back-outline'
