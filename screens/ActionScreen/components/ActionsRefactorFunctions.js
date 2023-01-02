@@ -449,6 +449,7 @@ export const NavigationHandler = async (
 };
 
 export const AnalyticsOnCompletionOfAction = (
+  trackNameList,
   objectId,
   actionOwnerName,
   trackName,
@@ -459,33 +460,53 @@ export const AnalyticsOnCompletionOfAction = (
 ) => {
   const { Segment } = useSegment();
   analytics.track('navigation - completed actions');
-  analytics.track('action card - completed', {
-    $action_owner_name: actionOwnerName,
-    $care_track_name: objectId ? trackName : "",
-    $type: data?.action?.callToAction,
-    $name: data?.action?.title,
-    $action_tags: data?.action?.tags,
-    $id: data?.action?.id,
-    $action_program_name: trackName,
-    '# users completed': data?.action?.userActions?.totalCount ?? undefined,
-    '# action completed': completedUserActions?.userActions?.totalCount ?? undefined,
-    $previous_screen: previousScreen,
-  });
-  Segment?.cio?.track(loggedInUserId, {
-    name: 'action card - completed', data: {
-      'Action owner name': actionOwnerName,
-      'Type': data?.action?.callToAction,
-      'Care track name': objectId ? trackName : "",
-      'Name': data?.action?.title,
-      'Action tags': data?.action?.tags,
-      id: data?.action?.id,
-      'Action program name': trackName,
+  if(objectId){
+    analytics.track('recurring action card - completed', {
+      $actionOwnerName: actionOwnerName,
+      $uuid: data?.action?.id,
+      $title: data?.action?.title,
+      $action_program_name: trackNameList,
+      $action_tags: data?.action?.tags || [],
+      $object_path_name: trackName,
+    });
+    Segment?.cio?.track(loggedInUserId,{name:'recurring action card - completed', data:{
+      'Action Owner Name': actionOwnerName,
+      'UUID': data?.action?.id,
+      'Title': data?.action?.title,
+      'Action program name': trackNameList,
+      'Action tags': data?.action?.tags || [],
+      'Object path name': trackName,
+    }});
+  }else{
+    analytics.track('action card - completed', {
+      $action_owner_name: actionOwnerName,
+      $care_track_name: objectId ? trackName : "",
+      $type: data?.action?.callToAction,
+      $name: data?.action?.title,
+      $action_tags: data?.action?.tags,
+      $id: data?.action?.id,
+      $action_program_name: trackName,
       '# users completed': data?.action?.userActions?.totalCount ?? undefined,
-      '# action completed':
-        completedUserActions?.userActions?.totalCount ?? undefined,
-      'Previous screen': previousScreen,
-    }
-  });
+      '# action completed': completedUserActions?.userActions?.totalCount ?? undefined,
+      $previous_screen: previousScreen,
+    });
+    Segment?.cio?.track(loggedInUserId, {
+      name: 'action card - completed', data: {
+        'Action owner name': actionOwnerName,
+        'Type': data?.action?.callToAction,
+        'Care track name': objectId ? trackName : "",
+        'Name': data?.action?.title,
+        'Action tags': data?.action?.tags,
+        id: data?.action?.id,
+        'Action program name': trackName,
+        '# users completed': data?.action?.userActions?.totalCount ?? undefined,
+        '# action completed':
+          completedUserActions?.userActions?.totalCount ?? undefined,
+        'Previous screen': previousScreen,
+      }
+    });
+  }
+
   analytics.people_set_once({
     $completed_actions: 0,
   });
@@ -495,6 +516,7 @@ export const AnalyticsOnCompletionOfAction = (
 };
 
 export const AnalyticsOnstartedOfAction = (
+  trackNameList,
   objectId,
   actionOwnerName,
   trackName,
@@ -504,34 +526,54 @@ export const AnalyticsOnstartedOfAction = (
   loggedInUserId
 ) => {
   const { Segment } = useSegment();
-  analytics.track('action card - started', {
-    $action_owner_name: actionOwnerName,
-    $care_track_name: objectId ? trackName : "",
-    $type: data?.action?.callToAction,
-    $name: data?.action?.title,
-    $action_tags: data?.action?.tags,
-    id: data?.action?.id,
-    $action_program_name: trackName,
-    '# users completed': data?.action?.userActions?.totalCount ?? undefined,
-    '# action completed':
-      completedUserActions?.userActions?.totalCount ?? undefined,
-    $previous_screen: previousScreen,
-  });
-  Segment?.cio?.track(loggedInUserId, {
-    name: 'action card - started', data: {
-      'Action owner name': actionOwnerName,
-      'Type': data?.action?.callToAction,
-      'Care track name': objectId ? trackName : "",
-      'Name': data?.action?.title,
-      'Action tags': data?.action?.tags,
+  if(objectId){
+    analytics.track('recurring action - started', {
+      $actionOwnerName: actionOwnerName,
+      $uuid: data?.action?.id,
+      $title: data?.action?.title,
+      $action_program_name: trackNameList,
+      $action_tags: data?.action?.tags || [],
+      $object_path_name: trackName,
+    });
+    Segment?.cio?.track(loggedInUserId,{name:'recurring action - started', 
+    data:{
+      'Action Owner Name': actionOwnerName,
+      'UUID': data?.action?.id,
+      'Title': data?.action?.title,
+      'Action program name': trackNameList,
+      'Action tags': data?.action?.tags || [],
+      'Object path name': trackName,
+    }});
+  }else{
+    analytics.track('action card - started', {
+      $action_owner_name: actionOwnerName,
+      $care_track_name: objectId ? trackName : "",
+      $type: data?.action?.callToAction,
+      $name: data?.action?.title,
+      $action_tags: data?.action?.tags,
       id: data?.action?.id,
-      'Action program name': trackName,
+      $action_program_name: trackName,
       '# users completed': data?.action?.userActions?.totalCount ?? undefined,
       '# action completed':
         completedUserActions?.userActions?.totalCount ?? undefined,
-      'Previous screen': previousScreen,
-    }
-  });
+      $previous_screen: previousScreen,
+    });
+    Segment?.cio?.track(loggedInUserId, {
+      name: 'action card - started', data: {
+        'Action owner name': actionOwnerName,
+        'Type': data?.action?.callToAction,
+        'Care track name': objectId ? trackName : "",
+        'Name': data?.action?.title,
+        'Action tags': data?.action?.tags,
+        id: data?.action?.id,
+        'Action program name': trackName,
+        '# users completed': data?.action?.userActions?.totalCount ?? undefined,
+        '# action completed':
+          completedUserActions?.userActions?.totalCount ?? undefined,
+        'Previous screen': previousScreen,
+      }
+    });
+  }
   analytics.people_set_once({
     $completed_actions: 0,
   });

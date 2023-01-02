@@ -59,6 +59,10 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const [Coordinates, setCoordinates] = useState<any>(null);
   const [cityName, setCityName] = useState("");
   const [stateName, setStateName] = useState("");
+  const [countyProvince, setCountyProvince] = useState("");
+  const [addressLine1, setAddressLine1] = useState("");
+  const [addressLine2, setAddressLine2] = useState("");
+  const [addressLine3, setAddressLine3] = useState("");
   const [cityNameIs, setCityNameIs] = useState("");
   const hasBranchDeepLinkValue = useRecoilValue(hasBranchDeepLink);
   const [updateUserAddress] = useMutation(UPDATE_USER_ADDRESS_CITY_STATE);
@@ -166,9 +170,11 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
       if(userAddressData?.user?.addressesByOwnerId?.nodes?.length > 0){
         await updateUserAddress({
           variables: {
+            addressLine3: addressLine3,
+            county: countyProvince,
             city: cityNameIs,
             state: stateName,
-            addressLine1: addressLineOne,
+            addressLine1: addressLine1 === "" ? addressLineOne : addressLine1,
             ownerId: userID,
             postCode: zipCode,
             updateAddressId: userAddressData?.user?.addressesByOwnerId?.nodes[0]?.id,
@@ -178,11 +184,13 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
       }else{
         await createUserAddress({
           variables: {
+            addressLine3: addressLine3,
+            county: countyProvince,
             city: cityNameIs,
             state: stateName,
             ownerId: userID,
             postCode: zipCode,
-            addressLine1: addressLineOne,
+            addressLine1: addressLine1 === "" ? addressLineOne : addressLine1,
             other: apt,
           },
           refetchQueries:[GET_USER_ADDRESS]
@@ -304,11 +312,28 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
     await fetch('https://maps.googleapis.com/maps/api/geocode/json?address=' + details?.geometry?.location?.lat + ',' + details?.geometry?.location?.lng + '&key=AIzaSyAUyfI0da05cjaZ6B5zusJ9eqs00AIfakw')
       .then((response) => response.json())
       .then((responseJson) => {
-        let state = responseJson.results[0].address_components.filter((x:any) => x.types.filter((t:any) => t == 'administrative_area_level_1').length > 0)[0].short_name;
-        let city = responseJson.results[0].address_components.filter((x:any) => x.types.filter((t:any) => t == 'administrative_area_level_2').length > 0)[0].short_name;
-        setStateName(state || "");
-        setCityNameIs(city || "")
-    })
+        if(responseJson){
+          let state = responseJson.results[0].address_components.filter((x:any) => x.types.filter((t:any) => t == 'administrative_area_level_1').length > 0)[0].short_name;
+          let city = responseJson.results[0].address_components.filter((x:any) => x.types.filter((t:any) => t == 'locality').length > 0)[0].short_name;
+          let county = responseJson.results[0].address_components.filter((x:any) => x.types.filter((t:any) => t == 'administrative_area_level_2').length > 0)[0].short_name;
+          let address1 = responseJson.results[0].address_components.filter((x:any) => x.types.filter((t:any) => t == 'street_number').length > 0)[0].short_name + " "+ responseJson.results[0].address_components.filter((x:any) => x.types.filter((t:any) => t == 'route').length > 0)[0].short_name;
+          let address3 = responseJson.results[0].address_components.filter((x:any) => x.types.filter((t:any) => t == 'neighborhood').length > 0)[0].short_name;
+  
+          setAddressLine1(address1 || "");
+          setAddressLine2("");
+          setAddressLine3(address3 || "");
+          setCountyProvince(county || "");
+          setStateName(state || "");
+          setCityNameIs(city || "")
+        }
+    }).catch((error)=> {
+      setAddressLine1("");
+      setAddressLine2("");
+      setAddressLine3("");
+      setCountyProvince("");
+      setStateName("");
+      setCityNameIs("")
+    });
   };
 
   return (

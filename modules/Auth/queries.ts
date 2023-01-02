@@ -211,6 +211,9 @@ query getUserAddress($userId:UUID!){
   user(id:$userId){
     addressesByOwnerId{
       nodes{
+        addressLine3
+        countyProvince
+        state
         addressLine1
         postcode
         id

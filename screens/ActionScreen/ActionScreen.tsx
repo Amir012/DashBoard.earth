@@ -287,6 +287,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     }
     if (isFocused && oneStepComplete && isStepClicked) {
       AnalyticsOnstartedOfAction(
+        trackNameList,
         objectId,
         data?.action?.owner?.displayName,
         data?.track?.name,
@@ -496,6 +497,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     SetuserActionState(false);
     isCheckUserActionState(false);
     AnalyticsOnCompletionOfAction(
+      trackNameList,
       objectId,
       data?.action?.owner?.displayName,
       data?.track?.name,
