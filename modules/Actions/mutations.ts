@@ -304,8 +304,8 @@ export const CREATE_USER_LOCATION = gql`
 `;
 
 export const CREATE_USER_ADDRESS = gql`
-  mutation createAddress($city:String,$state:String,$addressLine1:String!,$ownerId:UUID!,$postCode:String,$other:String){
-    createAddress(input:{address:{city:$city,state:$state,addressLine1:$addressLine1,ownerId:$ownerId,postcode:$postCode,other:$other}}){
+  mutation createAddress($county:String,$addressLine3:String,$city:String,$state:String,$addressLine1:String!,$ownerId:UUID!,$postCode:String,$other:String){
+    createAddress(input:{address:{countyProvince:$county,addressLine3:$addressLine3,city:$city,state:$state,addressLine1:$addressLine1,ownerId:$ownerId,postcode:$postCode,other:$other}}){
       address{
         addressLine1
         postcode
@@ -316,8 +316,8 @@ export const CREATE_USER_ADDRESS = gql`
 `;
 
 export const UPDATE_USER_ADDRESS_CITY_STATE = gql`
-mutation updateAdress($city:String,$state:String,$addressLine1:String!,$ownerId:UUID!,$postCode:String,$updateAddressId:UUID!,$other:String){
-updateAddress(input:{patch:{city:$city,state:$state,addressLine1:$addressLine1,ownerId:$ownerId,postcode:$postCode,other:$other},id:$updateAddressId}){
+mutation updateAdress($county:String,$addressLine3:String,$city:String,$state:String,$addressLine1:String!,$ownerId:UUID!,$postCode:String,$updateAddressId:UUID!,$other:String){
+updateAddress(input:{patch:{countyProvince:$county,addressLine3:$addressLine3,city:$city,state:$state,addressLine1:$addressLine1,ownerId:$ownerId,postcode:$postCode,other:$other},id:$updateAddressId}){
   address{
     addressLine1
     state

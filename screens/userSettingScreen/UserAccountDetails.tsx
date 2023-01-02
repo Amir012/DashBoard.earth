@@ -50,6 +50,10 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
   const [focus, setFocus] = useState(false);
   const [stateName, setStateName] = useState("");
   const [cityNameIs, setCityNameIs] = useState("");
+  const [countyProvince, setCountyProvince] = useState("");
+  const [addressLine1, setAddressLine1] = useState("");
+  const [addressLine2, setAddressLine2] = useState("");
+  const [addressLine3, setAddressLine3] = useState("");
   const [updateProfileData] = useMutation(UPDATE_USER_PROFILE_DATA);
   const [updateUser] = useMutation(UPDATE_USER);
   const [updateUserAddress] = useMutation(UPDATE_USER_ADDRESS_CITY_STATE);
@@ -80,11 +84,13 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
         let addressLineOne = place[0]?.name + ',' + place[0]?.city + ',' + place[0]?.country
         await createUserAddress({
           variables: {
+            addressLine3: addressLine3,
+            county: countyProvince,
             city: cityNameIs,
             state: stateName,
             ownerId: loggedInUserId,
             postCode: userData?.getCurrentUser?.userSetting?.zip?.toString(),
-            addressLine1: addressLineOne,
+            addressLine1: addressLine1 === "" ? addressLineOne : addressLine1,
             other: apt,
           },
           refetchQueries:[GET_USER_ADDRESS]
@@ -98,10 +104,18 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
     await fetch('https://maps.googleapis.com/maps/api/geocode/json?address=' + lat + ',' + lng + '&key=AIzaSyAUyfI0da05cjaZ6B5zusJ9eqs00AIfakw')
     .then((response) => response.json())
     .then((responseJson) => {
-        let state = responseJson.results[0].address_components.filter((x:any) => x.types.filter((t:any) => t == 'administrative_area_level_1').length > 0)[0].short_name;
-        let city = responseJson.results[0].address_components.filter((x:any) => x.types.filter((t:any) => t == 'administrative_area_level_2').length > 0)[0].short_name;
-        setStateName(state || "");
-        setCityNameIs(city || "")
+      let state = responseJson.results[0].address_components.filter((x:any) => x.types.filter((t:any) => t == 'administrative_area_level_1').length > 0)[0].short_name;
+      let city = responseJson.results[0].address_components.filter((x:any) => x.types.filter((t:any) => t == 'locality').length > 0)[0].short_name;
+      let county = responseJson.results[0].address_components.filter((x:any) => x.types.filter((t:any) => t == 'administrative_area_level_2').length > 0)[0].short_name;
+      let address1 = responseJson.results[0].address_components.filter((x:any) => x.types.filter((t:any) => t == 'street_number').length > 0)[0].short_name + " "+ responseJson.results[0].address_components.filter((x:any) => x.types.filter((t:any) => t == 'route').length > 0)[0].short_name;
+      let address3 = responseJson.results[0].address_components.filter((x:any) => x.types.filter((t:any) => t == 'neighborhood').length > 0)[0].short_name;
+
+      setAddressLine1(address1 || "");
+      setAddressLine2("");
+      setAddressLine3(address3 || "");
+      setCountyProvince(county || "");
+      setStateName(state || "");
+      setCityNameIs(city || "")
     })
   }
 
@@ -119,7 +133,7 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
       setFirstName(userData?.getCurrentUser?.userSetting?.firstName);
       setLastName(userData?.getCurrentUser?.userSetting?.lastName);
       setEmail(userData?.getCurrentUser?.emailsByOwnerId?.nodes[0]?.email);
-      setSelectedAddress(userAddressData?.user?.addressesByOwnerId?.nodes[0]?.addressLine1);
+      setSelectedAddress(userAddressData?.user?.addressesByOwnerId?.nodes[0]?.addressLine1+","+userAddressData?.user?.addressesByOwnerId?.nodes[0]?.countyProvince+","+userAddressData?.user?.addressesByOwnerId?.nodes[0]?.state);
       setUserAddressUpdateId(userAddressData?.user?.addressesByOwnerId?.nodes[0]?.id);
       setZip(userAddressData?.user?.addressesByOwnerId?.nodes[0]?.postcode);
       setApt(userAddressData?.user?.addressesByOwnerId?.nodes[0]?.other);
@@ -142,9 +156,11 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
     setLoading(true);
     await updateUserAddress({
       variables: {
+        addressLine3: addressLine3,
+        county: countyProvince,
         city: cityNameIs,
         state: stateName,
-        addressLine1: selectedAddress,
+        addressLine1: addressLine1 === "" ? selectedAddress : addressLine1,
         ownerId: userData?.getCurrentUser?.id,
         postCode: zipCode,
         updateAddressId: userAddressUpdateId,
