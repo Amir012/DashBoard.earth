@@ -33,11 +33,13 @@ interface Props {
 const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const [loading, setLoading] = useState(false);
   const [rejectedKey, IsRejectedKey] = useState(false);
+  const [disableBackClick, setDisableBackClick] = React.useState(false);
   const { actionRecord, groupId, trackId, groupName } = route?.params;
   const [actionData, setActionData] = useState<any>();
   const { Segment } = useSegment();
   const getLocaleLeaderGroupName = useRecoilValue(LocaleLeaderGroupName);
   const [approveUserAction] = useMutation(CREATE_USER_ACTION_VERIFICATION);
+
   const getUserID = useRecoilValue(LoggedInUserId);
   const getLocalLeaderNotesArray = useRecoilValue<any>(localLeaderNotesArray);
   const setLocalLeaderNotesArray = useSetRecoilState<any>(localLeaderNotesArray);
@@ -80,7 +82,7 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   useEffect(() => {
-    if (!verifyLoading && verifyData) {
+    if (!verifyLoading && verifyData && actionRecord?.userActionId) {
       let verfiy: any = [];
       verifyData?.group?.usersByGroupMemberEntityIdAndActorId?.nodes?.map(
         (item: any) => {
@@ -100,10 +102,12 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
       let actionDataIs = verfiy?.find(
         (item: any) => item?.userActionId === actionRecord?.userActionId
       );
-      setActionData(actionDataIs);
-      IsRejectedKey(
-        actionDataIs?.userActionItems?.nodes?.find((item: any) => item?.rejected)
-      );
+      if(actionDataIs){
+        setActionData(actionDataIs);
+        IsRejectedKey(
+          actionDataIs?.userActionItems?.nodes?.find((item: any) => item?.rejected)
+        );
+      }
     }
   }, [verifyData, verifyLoading]);
 
@@ -142,6 +146,7 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const handlePressComplete = async () => {
     setLoading(true);
     await approveUserAction({
+      fetchPolicy:'network-only',
       variables: {
         userActionId: actionData?.id,
         verified: rejectedKey ? false : true,
@@ -320,8 +325,11 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
           />
           <View style={styles.leaderActionRowViewOne}>
             <TouchableOpacity
+              disabled={disableBackClick}
               style={{ alignSelf: 'flex-start' }}
-              onPress={() => navigation.pop()}
+              onPress={() => {
+                setDisableBackClick(true);
+                navigation.pop()}}
             >
               <Ionicons
                 name='chevron-back-outline'
