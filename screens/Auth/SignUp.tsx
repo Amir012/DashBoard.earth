@@ -146,45 +146,6 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
       .then((response: any) => {
         (async () => {
           if (response) {
-            const localStoreLanguage = await AsyncStorage.getItem('Language');
-            analytics.track("create alias", {
-              "distinct_id": response?.data?.register?.apiToken?.userId,
-            });
-            Segment?.cio?.track(response?.data?.register?.apiToken?.userId, {
-              name: "create alias",
-              data: {
-                "Distinct ID": response?.data?.register?.apiToken?.userId,
-              },
-            });
-            analytics.track("onboarding - account creation",{
-              "distinct_id": response?.data?.register?.apiToken?.userId,
-            });
-            analytics.people_set({
-              $language_code: localStoreLanguage,
-            });
-            Segment?.cio?.track(response?.data?.register?.apiToken?.userId, {
-              name: "onboarding - account creation",
-            });
-            Segment?.cio?.identify(response?.data?.register?.apiToken?.userId, {
-              "language code": localStoreLanguage,
-              email: email,
-            });
-            Segment?.cio?.track(response?.data?.register?.apiToken?.userId, {
-              name: "onboarding - create account",
-              data: {
-                email,
-                "first name": firstName,
-                "last name": lastName,
-                "user Id": response?.data?.register?.apiToken?.userId,
-                date: new Date().toDateString(),
-              },
-            });
-            if(localStoreLanguage){
-              Segment?.cio?.identify(response?.data?.register?.apiToken?.userId, {
-                "Selected language": localStoreLanguage,
-                email: email,
-              });
-            }
             (async () => {
               await AsyncStorage.setItem("SignUp", "false");
             })();
@@ -255,21 +216,63 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
           await createUserSettings({
             variables: { userId, displayName, firstName, lastName },
           }).then(async (res: any) => {
+            const localStoreLanguage = await AsyncStorage.getItem("Language");
+
             analytics.identify(userId);
             analytics.alias();
             analytics.people_set({
               $first_name: firstName,
               $last_name: lastName,
+              $Selected_language: localStoreLanguage,
               $email: email,
               $date: new Date().toDateString(),
             });
+            analytics.track("create alias", {
+              distinct_id: userId,
+            });
+            Segment?.cio?.track(userId, {
+              name: "create alias",
+              data: {
+                "Distinct ID": userId,
+              },
+            });
+            analytics.track("onboarding - account creation", {
+              distinct_id: userId,
+            });
+            analytics.people_set({
+              $language_code: localStoreLanguage,
+            });
+            Segment?.cio?.track(userId, {
+              name: "onboarding - account creation",
+            });
+            Segment?.cio?.identify(userId, {
+              "language code": localStoreLanguage,
+              email: email,
+            });
+            Segment?.cio?.track(userId, {
+              name: "onboarding - create account",
+              data: {
+                email,
+                "first name": firstName,
+                "last name": lastName,
+                "user Id": userId,
+                date: new Date().toDateString(),
+              },
+            });
+            if (localStoreLanguage) {
+              Segment?.cio?.identify(userId, {
+                "Selected language": localStoreLanguage,
+                email: email,
+              });
+            }
+
             await AsyncStorage.setItem(
               "ID",
               res?.data?.createUserSetting?.userSetting?.id
             );
-            navigation.navigate('WelcomeScreen', {
-              Previous_Screen: 'LAWin',
-              userSettingId: res?.data?.createUserSetting?.userSetting?.id
+            navigation.navigate("WelcomeScreen", {
+              Previous_Screen: "LAWin",
+              userSettingId: res?.data?.createUserSetting?.userSetting?.id,
             });
           });
         }
@@ -295,7 +298,13 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   return (
-    <View style={{ flex: 1, backgroundColor: Colors.warmNeutralGround, paddingTop:35 }}>
+    <View
+      style={{
+        flex: 1,
+        backgroundColor: Colors.warmNeutralGround,
+        paddingTop: 35,
+      }}
+    >
       <KeyboardAvoidingView
         style={{ flex: 1 }}
         behavior={Platform.OS === "ios" ? "padding" : undefined}
