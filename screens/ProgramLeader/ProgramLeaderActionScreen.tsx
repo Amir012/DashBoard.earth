@@ -275,7 +275,7 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
                             onPressItem={() => handlePressStep(step)}
                             isActive={
                               (step?.verified && !step?.rejected) ||
-                              (!step?.verified && step?.rejected)
+                              (!step?.verified && step?.rejected) 
                             }
                           />
                         </View>
