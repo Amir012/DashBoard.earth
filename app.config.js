@@ -80,6 +80,7 @@ export default () => ({
     },
     assetBundlePatterns: ["**/*"],
     ios: {
+      googleServicesFile: "./GoogleService-Info.plist",
       usesAppleSignIn: true,
       supportsTablet: false,
       bundleIdentifier: "com.dbe.dashboardearth",
