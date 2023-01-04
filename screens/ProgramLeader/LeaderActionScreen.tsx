@@ -72,7 +72,6 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
   });
 
   useEffect(() => {
-    console.log("........///", userData);
     analyticsCall("action item verification started", stepData);
   }, [stepData]);
 
@@ -96,11 +95,6 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     if (stepDataValue) {
-      console.log(
-        "Plant_Tree_Component///",
-        stepDataValue?.actionItem?.itemType
-      );
-
       if (stepDataValue?.actionItem?.itemType?.slug === "form") {
         setFormDataEnabled(true);
       } else {

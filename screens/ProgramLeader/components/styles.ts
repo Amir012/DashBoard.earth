@@ -153,13 +153,11 @@ export const Plant_Tree_css = StyleSheet.create({
     color: Colors.primaryGround900,
     ...Typography.Actiontitles,
     marginHorizontal: 25,
-    marginRight:30
-  
+    marginRight: 30,
   },
   Plant_Tree_Heading_Prgraph: {
     color: Colors.primaryGround900,
     marginHorizontal: 25,
-    // fontFamily: "Lato_700Bold",
     ...Typography.Tree_Plant_Paragraph,
     paddingBottom: 10,
   },
@@ -168,6 +166,6 @@ export const Plant_Tree_css = StyleSheet.create({
     width: 335,
     borderRadius: 15,
     marginHorizontal: 25,
-    marginVertical:20
+    marginVertical: 20,
   },
 });
