@@ -83,7 +83,7 @@ export default () => ({
       usesAppleSignIn: true,
       supportsTablet: false,
       bundleIdentifier: "com.dbe.dashboardearth",
-      buildNumber: "5",
+      buildNumber: "6",
       infoPlist: {
         UIBackgroundModes: ["remote-notification"],
         NSCameraUsageDescription:
