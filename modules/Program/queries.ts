@@ -377,6 +377,7 @@ query programTracks($userId: UUID!, $location: GeoJSON) {
       id
       feedOrder
       owner {
+        profilePicture
         displayName
       }
       photo
@@ -1027,6 +1028,7 @@ export const GET_PROGRAM_TRACK_ACTIONS = gql`
       name
       id
       owner {
+        profilePicture
         displayName
       }
       isPrivate
