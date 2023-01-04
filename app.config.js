@@ -19,11 +19,25 @@ export default () => ({
     // owner: 'saim30',
     owner: "dashboard",
     version: "4.0.9",
-    sdkVersion: "45.0.0",
+    sdkVersion: "46.0.0",
     orientation: "portrait",
     icon: "./assets/images/icons.png",
     scheme: "dashboard-earth",
     plugins: [
+      [
+        "react-native-fbsdk-next",
+        {
+          appID: "502763768214419",
+          clientToken: "6a09f0ce6765a7be2361556c64d5b13e",
+          displayName: "Dashboard-Earth",
+          scheme: "fb502763768214419",
+          advertiserIDCollectionEnabled: false,
+          autoLogAppEventsEnabled: false,
+          isAutoInitEnabled: true,
+          iosUserTrackingPermission:
+            "This identifier will be used to deliver personalized ads to you.",
+        },
+      ],      
       "expo-build-properties",
       "expo-apple-authentication",
       "@logrocket/react-native",
