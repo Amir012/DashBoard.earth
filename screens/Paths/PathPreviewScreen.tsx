@@ -181,6 +181,30 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
     const handleBack = () => {
         navigation.pop();
     };
+
+    const getPartnerUser = (item: any, String: string) => {
+        let array: any = [];
+        if (String === "TrackPatners") {
+          if(item?.owner?.profilePicture){
+            array.push({ ...item?.owner, id: item?.ownerId })
+            item?.partnerTrue?.nodes?.map((a: any, index:any) =>{
+              if(index <3)
+                array.push({ ...a.user, id: a.id })
+              }
+            );
+          }else{
+            item?.partnerTrue?.nodes?.map((a: any) =>
+              array.push({ ...a.user, id: a.id })
+            );
+          }
+        } else {
+          item?.userTracks?.nodes?.map((a: any) =>
+            array.push({ ...a.user, id: a.id })
+          );
+        }
+        return array;
+      };
+
     const windowWidth = Dimensions.get('window').width;
     return (
         <View style={styles.previewMain}>
@@ -285,48 +309,33 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
                         </View>
                     }
                     {Data?.partnerTrue?.nodes?.length > 1 ?
-                    <View style={{ marginTop: Data?.localeStrings?.name?.length>=21 ? 56 : 46 }}>
-                        <TrackPatners
-                            labelStyle={[
-                                { color: Colors.boldBlue, textTransform: "capitalize" },
-                                Typography.memberText,
-                            ]}
-                            containerStyle={{ marginRight: 23 }}
-                            imageStyle={{ marginRight: 23 }}
-                            completors={
-                                Data?.partnerTrue?.nodes?.map(
-                                    (a: any) => a.user
-                                ) || []
-                            }
-                            members
-                            totalCount={
-                                Data?.userTracks?.totalCount ??
-                                "undefined"
-                            }
-                        />
-                    </View>: 
+                        <View style={{ marginTop: Data?.localeStrings?.name?.length>=21 ? 56 : 46 }}>
+                            <TrackPatners
+                                labelStyle={[
+                                    { color: Colors.boldBlue, textTransform: "capitalize" },
+                                    Typography.memberText,
+                                ]}
+                                containerStyle={{ marginRight: 23 }}
+                                imageStyle={{ marginRight: 23 }}
+                                completors={getPartnerUser(Data, "TrackPatners")}
+                                members
+                                totalCount={
+                                    Data?.userTracks?.totalCount ??
+                                    "undefined"
+                                }
+                            />
+                        </View>: 
                         <>
-                        {Data?.icon?.url || Data?.photo?.url ? (
+                        {Data?.owner?.profilePicture?.url ? (
                           <View style={styles.indicatorView}>
-                            {checkSvg != "svg" && checkSvg != undefined ? (
                               <ProgressImage
                                 renderIndicator={() => (
                                   <ActivityIndicator color={Colors.warmNaturalType} />
                                 )}
                                 borderRadius={100}
                                 style={styles.animatedImage}
-                                source={{ uri: Data?.icon?.url }}
+                                source={{ uri: Data?.owner?.profilePicture?.url }}
                               />
-                            ) : (
-                              <ProgressImage
-                                renderIndicator={() => (
-                                  <ActivityIndicator color={Colors.warmNaturalType} />
-                                )}
-                                borderRadius={100}
-                                style={[styles.animatedImage]}
-                                source={{ uri: Data?.photo?.url }}
-                              />
-                            )}
                           </View>
                         ) : null}
                       </>

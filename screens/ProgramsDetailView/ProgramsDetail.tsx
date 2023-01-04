@@ -362,12 +362,25 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
   const getPartnerUser = (item: any, String: string) => {
     let array: any = [];
     if (String === "TrackPatners") {
-      item?.track?.partnerTrue?.nodes?.map((a: any) => array.push({ ...a.user, id: a.id }));
+      if(item?.owner?.profilePicture){
+        array.push({ ...item?.owner, id: item?.ownerId })
+        item?.partnerTrue?.nodes?.map((a: any, index:any) =>{
+          if(index <3)
+            array.push({ ...a.user, id: a.id })
+          }
+        );
+      }else{
+        item?.partnerTrue?.nodes?.map((a: any) =>
+          array.push({ ...a.user, id: a.id })
+        );
+      }
     } else {
-      item?.track?.userTracks?.nodes?.map((a: any) => array.push({ ...a.user, id: a.id }));
+      item?.userTracks?.nodes?.map((a: any) =>
+        array.push({ ...a.user, id: a.id })
+      );
     }
     return array;
-  }
+  };
 
   return (
     <View style={styles.containerView}>
@@ -457,8 +470,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
                 </View>
               }
             <View>
-              {
-                data?.track?.partnerTrue?.nodes?.length > 0 ? (
+              {data?.track?.partnerTrue?.nodes?.length > 0 ? (
                   <View style={{ marginTop: trackDetail?.localeStrings?.name?.length >= 21 ? -20 : -10 }}>
                     <TrackPatners
                       labelStyle={[
@@ -467,37 +479,26 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
                       ]}
                       containerStyle={{ marginRight: 23, backgroundColor: "red" }}
                       imageStyle={{ marginRight: 23 }}
-                      completors={getPartnerUser(data, "TrackPatners")}
+                      completors={getPartnerUser(data?.track, "TrackPatners")}
                       members
                       totalCount={data?.track?.partnerTrue?.totalCount ?? "undefined"}
                     />
                   </View>
                 ) : (
-                  <>
-                    {trackDetail?.icon?.url || trackDetail?.photo?.url ? (
+                 <>
+                    {trackDetail?.owner?.profilePicture?.url ? 
                       <View style={styles.indicatorView}>
-                        {checkSvg != "svg" && checkSvg != undefined ? (
-                          <ProgressImage
-                            renderIndicator={() => (
+                              <ProgressImage
+                                renderIndicator={() => (
                               <ActivityIndicator color={Colors.warmNaturalType} />
-                            )}
-                            borderRadius={100}
-                            style={styles.animatedImage}
-                            source={{ uri: trackDetail?.icon?.url }}
-                          />
-                        ) : (
-                          <ProgressImage
-                            renderIndicator={() => (
-                              <ActivityIndicator color={Colors.warmNaturalType} />
-                            )}
-                            borderRadius={100}
-                            style={[styles.animatedImage]}
-                            source={{ uri: trackDetail?.photo?.url }}
-                          />
-                        )}
-                      </View>
-                    ) : null}
-                  </>
+                              )}
+                                borderRadius={100}
+                                style={styles.animatedImage}
+                                source={{ uri: trackDetail?.owner?.profilePicture?.url }}
+                              />
+                            </View>
+                            :null}
+                        </>
                 )
               }
             </View>

@@ -110,13 +110,21 @@ const MorePathTab: React.FC<Props> = ({
   };
 
 
-
   const getPartnerUser = (item: any, String: string) => {
     let array: any = [];
     if (String === "TrackPatners") {
-      item?.partnerTrue?.nodes?.map((a: any) =>
-        array.push({ ...a.user, id: a.id })
-      );
+      if(item?.owner?.profilePicture){
+        array.push({ ...item?.owner, id: item?.ownerId })
+        item?.partnerTrue?.nodes?.map((a: any, index:any) =>{
+          if(index <3)
+            array.push({ ...a.user, id: a.id })
+          }
+        );
+      }else{
+        item?.partnerTrue?.nodes?.map((a: any) =>
+          array.push({ ...a.user, id: a.id })
+        );
+      }
     } else {
       item?.userTracks?.nodes?.map((a: any) =>
         array.push({ ...a.user, id: a.id })
@@ -165,32 +173,7 @@ const MorePathTab: React.FC<Props> = ({
                       />
                       <View style={{ flexDirection: "row" }}>
                         <View style={{ width: "70%" }}>
-                        {item?.partnerTrue?.nodes?.length <= 0 ? 
-                        <>
-                      {item?.icon?.url || item?.photo?.url ? (
-                          <View style={styles.indicatorView}>
-                              {checkSvg(item) != "svg" && checkSvg(item) != undefined ? (
-                                <ProgressImage
-                                  renderIndicator={() => (
-                                    <ActivityIndicator color={Colors.warmNaturalType} />
-                                  )}
-                                  borderRadius={100}
-                                  style={styles.animatedImage}
-                                  source={{ uri: item?.icon?.url }}
-                                />
-                              ) : (
-                                <ProgressImage
-                                  renderIndicator={() => (
-                                    <ActivityIndicator color={Colors.warmNaturalType} />
-                                  )}
-                                  borderRadius={100}
-                                  style={[styles.animatedImage]}
-                                  source={{ uri: item?.photo?.url }}
-                                />
-                              )}
-                          </View>
-                        ) : null}
-                        </>:null}
+                      {item?.partnerTrue?.nodes ? (
                           <TrackPatners
                             labelStyle={[
                               {
@@ -205,6 +188,23 @@ const MorePathTab: React.FC<Props> = ({
                               item?.userTracks?.totalCount ?? "undefined"
                             }
                           />
+                        ) :
+                        <>
+                        {item?.owner?.profilePicture?.url ? 
+                          <View style={styles.indicatorView}>
+                                  <ProgressImage
+                                    renderIndicator={() => (
+                                      <ActivityIndicator color={Colors.warmNaturalType} />
+                                    )}
+                                    borderRadius={100}
+                                    style={styles.animatedImage}
+                                    source={{ uri: item?.owner?.profilePicture?.url }}
+                                  />
+                            </View>
+                            :null}
+                        </>
+                        }
+                          
                         </View>
                         <WhoCompleted
                           labelStyle={[
