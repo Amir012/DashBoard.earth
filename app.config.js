@@ -25,6 +25,7 @@ export default () => ({
     scheme: "dashboard-earth",
     plugins: [
       [
+        "@react-native-google-signin/google-signin",
         "react-native-fbsdk-next",
         {
           appID: "502763768214419",
