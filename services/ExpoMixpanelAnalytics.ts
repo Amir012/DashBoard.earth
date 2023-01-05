@@ -92,21 +92,22 @@ export class ExpoMixpanelAnalytics {
 
   track(name: string, propsValue?: any) {
     AsyncStorage.getItem('USER_ID', (_, result) => {
+      let props = propsValue;
       if (result) {
-        let props = propsValue;
         if(props){
           Object.assign(props, {distinct_id: result});
           // added distinctId
         }else{
           props = {distinct_id: result ?? ''}
         }
-        try {
-          this.queue.push({
-            name,
-            props
-          });
-          this._flush();
-        } catch {}
+      }
+      try {
+        this.queue.push({
+          name,
+          props
+        });
+        this._flush();
+      } catch (e){
       }
     });
   }
