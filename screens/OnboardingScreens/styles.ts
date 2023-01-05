@@ -147,7 +147,7 @@ export const styles = StyleSheet.create({
   LaThankyouDetail: {
     ...Typography.HeadingSmall,
     marginHorizontal: 26,
-    marginTop: 80,
+    marginTop: 100,
     color: Colors.primaryGround900,
     textAlign: 'center',
   },

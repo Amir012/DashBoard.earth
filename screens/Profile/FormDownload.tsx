@@ -1,20 +1,21 @@
-import React, { useEffect, useState } from 'react';
-import { View, ScrollView, Text, ImageBackground, Image } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
-import Button from 'components/Button';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useLazyQuery } from '@apollo/client';
-import Colors from 'constants/Colors';
-import { LanguageTranslation } from 'utils/LanguageData';
-import { useRecoilValue } from 'recoil';
-import { LanguageData, UserInfo } from 'services/state';
-import XLSX from 'xlsx';
-import * as FileSystem from 'expo-file-system';
-import * as Sharing from 'expo-sharing';
-import { GET_FORMS_ANSWERS } from 'modules/Forms';
-import { ActivityIndicator } from 'react-native-paper';
-import { styles } from './styles';
-import CustomBackButton from 'screens/youScreen/components/CustomBackButton';
+import React, { useEffect, useState } from "react";
+import { View, ScrollView, Text, ImageBackground, Image } from "react-native";
+import { useNavigation } from "@react-navigation/native";
+import Button from "components/Button";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useLazyQuery } from "@apollo/client";
+import Colors from "constants/Colors";
+import { LanguageTranslation } from "utils/LanguageData";
+import { useRecoilValue } from "recoil";
+import { LanguageData, UserInfo } from "services/state";
+import XLSX from "xlsx";
+import * as FileSystem from "expo-file-system";
+import * as Sharing from "expo-sharing";
+import { GET_FORMS_ANSWERS } from "modules/Forms";
+import { ActivityIndicator } from "react-native-paper";
+import { styles } from "./styles";
+import CustomBackButton from "screens/youScreen/components/CustomBackButton";
+import moment from "moment";
 
 const FormDownload: React.FC = () => {
   const userdata = useRecoilValue<any>(UserInfo);
@@ -24,19 +25,17 @@ const FormDownload: React.FC = () => {
   const [getFormUserAnswers, { data, loading }] = useLazyQuery(
     GET_FORMS_ANSWERS,
     {
-      fetchPolicy: 'network-only',
+      fetchPolicy: "network-only",
     }
   );
-
   useEffect(() => {
     (async () => {
-      const userId: any = await AsyncStorage.getItem('USER_ID');
+      const userId: any = await AsyncStorage.getItem("USER_ID");
       if (userId) {
         getFormUserAnswers({ variables: { userId } });
       }
     })();
   }, []);
-
   useEffect(() => {
     if (data && !loading) {
       const finalArray: any = [];
@@ -68,39 +67,53 @@ const FormDownload: React.FC = () => {
         result = {};
         DataIs = item?.userAnswers?.nodes;
         for (let i = 0; i < DataIs?.length; i++) {
-          result[`${DataIs[i]?.question?.name}`] = DataIs[i]?.text;
+          result[`${DataIs[i]?.question?.label}`] = DataIs[i]?.text;
         }
         finalResult.push({
           FormName: item?.form?.name,
           ...result,
           UserDisplayName: item?.user?.displayName,
-          ID: item?.formId,
-          UpdatedAt: item?.updatedAt,
+          UserFormId: item?.id,
+          FormId: item?.formId,
+          UpdatedAt: moment(item?.updatedAt),
           Owner: item?.owner?.displayName,
         });
       });
+      finalResult.sort(
+        (a: any, b: any) => Date.parse(a?.UpdatedAt) - Date.parse(b?.UpdatedAt)
+      );
+      let newArray: any = [];
+      finalResult.map((item: any) => {
+        newArray.push({
+          ...item,
+          UpdatedAt: moment(item?.UpdatedAt).format("MM/DD/YYYY - LT"),
+        });
+      });
       formName =
-        formData?.nodes[0]?.form?.name?.split(' ')?.join('-') || 'FormList';
-        if(formName?.length > 31){
-          formName = formName?.substring(0,31);
-        }
-      ws = XLSX.utils.json_to_sheet(finalResult);
+        formData?.nodes[0]?.form?.name?.split(" ")?.join("-") || "FormList";
+      if (formName?.length > 31) {
+        formName = formName?.substring(0, 31);
+      }
+      ws = XLSX.utils.json_to_sheet(newArray);
       wb = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(wb, ws, formName);
       const wbout = XLSX.write(wb, {
-        type: 'base64',
-        bookType: 'xlsx',
+        type: "base64",
+        bookType: "xlsx",
       });
-      const uri = FileSystem.cacheDirectory + `${formName}.xlsx`;
+      const Current_Date = new Date();
+      const uri =
+        FileSystem.cacheDirectory +
+        `${Current_Date} Form export for ${formName}.xlsx`;
       FileSystem.writeAsStringAsync(uri, wbout, {
         encoding: FileSystem.EncodingType.Base64,
       });
 
       Sharing.shareAsync(uri, {
         mimeType:
-          'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-        dialogTitle: 'MyWater data',
-        UTI: 'com.microsoft.excel.xlsx',
+          "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        dialogTitle: "MyWater data",
+        UTI: "com.microsoft.excel.xlsx",
       });
     }
   };
@@ -120,29 +133,30 @@ const FormDownload: React.FC = () => {
       />
       <Text style={styles.formUserName}>
         {userdata?.getCurrentUser?.displayName
-          ? `${LanguageTranslation('HEY', language)} ${userdata?.getCurrentUser?.displayName
-          }`
+          ? `${LanguageTranslation("HEY", language)} ${
+              userdata?.getCurrentUser?.displayName
+            }`
           : null}
       </Text>
       <ImageBackground
         style={styles.formBackImg}
-        source={require('../../assets/images/YouBackground.png')}
+        source={require("../../assets/images/YouBackground.png")}
       >
         <Image
           style={styles.formUserProfile}
-          resizeMode='cover'
+          resizeMode="cover"
           source={
             userdata?.getCurrentUser?.profilePicture
               ? { uri: userdata?.getCurrentUser?.profilePicture?.url }
-              : require('../../assets/images/confirmation.png')
+              : require("../../assets/images/confirmation.png")
           }
         />
         <ScrollView
           style={{ marginTop: 100 }}
           showsVerticalScrollIndicator={false}
         >
-          <Text style={styles.formHeader}>
-            {LanguageTranslation('FORMS_DOWNLOAD', language)}
+          <Text style={[styles.formHeader, { marginVertical: 15 }]}>
+            {LanguageTranslation("FORMS_DOWNLOAD", language)}
           </Text>
           <View style={styles.formInner}>
             <View
@@ -151,13 +165,16 @@ const FormDownload: React.FC = () => {
               {formDataList?.length > 0 ? (
                 formDataList?.map((item: any) => {
                   return (
-                    <View key={item?.formId} style={{ marginHorizontal: 26, marginTop: 20 }}>
+                    <View
+                      key={item?.formId}
+                      style={{ marginHorizontal: 26, marginTop: 20 }}
+                    >
                       <Text style={styles.formTitle}>
                         {item?.nodes[0]?.form?.name}
                       </Text>
                       <Button
                         style={styles.formButtonHeight}
-                        label={'Export'}
+                        label={"Export"}
                         onPress={() => Share(item)}
                       />
                       <View style={styles.formBorder} />
@@ -175,7 +192,7 @@ const FormDownload: React.FC = () => {
                   ) : (
                     <ActivityIndicator
                       style={{ flex: 1 }}
-                      size={'small'}
+                      size={"small"}
                       color={Colors.lightGreen}
                     />
                   )}
@@ -185,12 +202,12 @@ const FormDownload: React.FC = () => {
           </View>
           <Button
             style={styles.formButton}
-            label={LanguageTranslation('DONE', language)}
-            onPress={() => navigation.navigate('MyDashboard')}
+            label={LanguageTranslation("DONE", language)}
+            onPress={() => navigation.navigate("MyDashboard")}
           />
         </ScrollView>
       </ImageBackground>
     </View>
   );
-}
+};
 export default FormDownload;
