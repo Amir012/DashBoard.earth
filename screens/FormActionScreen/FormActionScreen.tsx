@@ -496,6 +496,12 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
     handleItems(item?.localeStrings?.text, label, userAnswers, QuestionId)
   };
 
+  const handleClearItem = (question_id: any) => {
+    if (choiceValue.length > 0) {
+      const indexValue = choiceValue.findIndex((item: any) => item.id === question_id);
+      choiceValue?.splice(indexValue, 1)
+    }
+  };
 
   const handleItems = (text: any, Label: any, answers: any, questionsId: any) => {
     const { questionValueId, id } = FilterQuestionId(answers, questionsId);
@@ -735,6 +741,9 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
                             >
                               <YardAvailableTrees
                                 label={label}
+                                questionId={QuestionId}
+                                choiceValue={choiceValue}
+                                clearSelection={(itemData: any) => handleClearItem(itemData)}
                                 species={choiceListItems || []}
                                 setVisible={setVisible}
                                 onPress={(itemData: any) => handleItemsValue(itemData)}
