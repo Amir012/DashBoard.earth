@@ -18,7 +18,7 @@ export default () => ({
     // owner:"usmanzulfi1997",
     // owner: 'saim30',
     owner: "dashboard",
-    version: "4.0.9",
+    version: "4.0.10",
     sdkVersion: "45.0.0",
     orientation: "portrait",
     icon: "./assets/images/icons.png",
@@ -68,7 +68,7 @@ export default () => ({
       usesAppleSignIn: true,
       supportsTablet: false,
       bundleIdentifier: "com.dbe.dashboardearth",
-      buildNumber: "5",
+      buildNumber: "1",
       infoPlist: {
         UIBackgroundModes: ["remote-notification"],
         NSCameraUsageDescription:
@@ -110,7 +110,7 @@ export default () => ({
     android: {
       package: "com.dbe.dashboardearth.v2",
       googleServicesFile: "./google-services.json",
-      versionCode: 409,
+      versionCode: 410,
       useNextNotificationsApi: true,
       permissions: [
         "ACCESS_FINE_LOCATION",
