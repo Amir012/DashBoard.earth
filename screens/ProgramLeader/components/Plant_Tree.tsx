@@ -3,8 +3,10 @@ import React, { useState } from "react";
 import Input from "components/Input";
 import { Plant_Tree_css } from "./styles";
 import Colors from "constants/Colors";
+import TitleText from "components/TitleText";
+import Typography from "constants/Typography";
 
-const Plant_Tree = () => {
+const Plant_Tree = (props) => {
   const [MaturityInput, setMaturityInput] = useState("");
   const DATA_FLAT = [
     {
@@ -19,8 +21,9 @@ const Plant_Tree = () => {
 
   return (
     <View>
+      <TitleText numberOfLines={2} style={[{textTransform: 'uppercase', marginHorizontal:26,color: Colors.mainlyGreen, ...Typography.HeadingMedium}]}>{props?.stepDataValue?.action?.localeStrings?.title}</TitleText>
       <Text style={Plant_Tree_css.Plant_Tree_Heading_Prgraph}>
-        {`Verify item submission instructions Lorem ipsum dolor sit amet, consectetuer elit. Donec Ddio. Quisque volutpat Lorem ipsum dolor sit amet.`}
+      {props?.stepDataValue?.action?.localeStrings?.discoveryDescription}
       </Text>
       <FlatList
         data={DATA_FLAT}

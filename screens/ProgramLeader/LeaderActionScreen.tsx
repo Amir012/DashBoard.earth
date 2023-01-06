@@ -282,9 +282,11 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
               </>
             ) : (
               <View>
-                {stepDataValue?.actionItem?.itemType ===
-                "update-object-avatar-image" ? (
-                  <Plant_Tree />
+                {stepDataValue?.actionItem?.itemType?.slug ===
+                "object-creation" ? (
+                  <Plant_Tree 
+                    stepDataValue={stepDataValue}
+                  />
                 ) : (
                   <ProgressImage
                     renderIndicator={() => (
