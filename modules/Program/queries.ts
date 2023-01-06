@@ -686,6 +686,23 @@ export const GET_NEED_TO_VERIFY_ACTIONS = gql`
                   rejected
                   createdAt
                   id
+                  object{
+                    name
+                    type{
+                      name
+                    }
+                    photo
+                    objectAttributes{
+                      nodes{
+                        value{
+                          name
+                        }
+                        objectTypeAttribute{
+                          name
+                        }
+                      }
+                    }
+                  }
                   userForms {
                     nodes {
                       userAnswers {

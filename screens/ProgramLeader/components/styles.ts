@@ -162,7 +162,8 @@ export const Plant_Tree_css = StyleSheet.create({
     paddingBottom: 10,
   },
   image_Main: {
-    height: 200,
+    height: undefined,
+    aspectRatio:1,
     width: 335,
     borderRadius: 15,
     marginHorizontal: 25,
