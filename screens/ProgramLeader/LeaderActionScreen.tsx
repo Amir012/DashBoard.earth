@@ -43,6 +43,7 @@ import { useMutation, useQuery } from "@apollo/client";
 import { CURRENT_USER_DATA } from "modules/Auth";
 import Input from "components/Input";
 import LoadingButton from "components/LoadinButton";
+import Plant_Tree from "./components/Plant_Tree";
 
 interface Props {
   navigation: any;
@@ -281,15 +282,22 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
               </>
             ) : (
               <View>
-                <ProgressImage
-                  renderIndicator={() => (
-                    <ActivityIndicator color={Colors.boldGreenGround} />
-                  )}
-                  resizeMode={'stretch'}
-                  style={styles.leaderImg}
-                  source={{ uri: stepDataValue?.image?.url }}
-                  borderRadius={15}
-                />
+                {stepDataValue?.actionItem?.itemType?.slug ===
+                "object-creation" ? (
+                  <Plant_Tree 
+                    stepDataValue={stepDataValue}
+                  />
+                ) : (
+                  <ProgressImage
+                    renderIndicator={() => (
+                      <ActivityIndicator color={Colors.boldGreenGround} />
+                    )}
+                    resizeMode={"stretch"}
+                    style={styles.leaderImg}
+                    source={{ uri: stepDataValue?.image?.url }}
+                    borderRadius={15}
+                  />
+                )}
               </View>
             )}
           </ScrollView>

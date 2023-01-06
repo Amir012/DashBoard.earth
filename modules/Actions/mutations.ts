@@ -128,6 +128,7 @@ export const CREATE_USER_ACTIONS = gql`
 export const COMPLETE_USER_ACTION = gql`
   mutation completeUserActionItem(
     $userActionItemId: UUID!
+    $objectId: UUID!
     $image: Upload
     $DateTime: Datetime
     $location: GeoJSON
@@ -135,7 +136,7 @@ export const COMPLETE_USER_ACTION = gql`
     updateUserActionItem(
       input: {
         id: $userActionItemId
-        patch: { imageUpload: $image, datetime: $DateTime, location: $location, complete: true }
+        patch: {objectId:$objectId, imageUpload: $image, datetime: $DateTime, location: $location, complete: true }
       }
     ) {
       userActionItem {

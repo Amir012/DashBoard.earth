@@ -42,7 +42,6 @@ interface Props {
   route: any;
   navigation: any
 }
-
 const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
   const language = useRecoilState(LanguageData);
   const { simplePhotoUplloading, stepDataObject } = route?.params;
@@ -165,7 +164,7 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
         });
       }
       await completeUserAction({
-        variables: { userActionItemId },
+        variables: {objectId: treeIdIs, userActionItemId },
         refetchQueries: [GET_PROGRAM_TRACK_ACTIONS],
       }).then((response) => {
         handlePress(treeIdIs);
@@ -349,6 +348,7 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
     }
     await completeUserAction({
       variables: {
+        objectId: treeIdIs,
         userActionItemId: SelectedUserActionItem?.id || userActionItemId,
         image: file,
         DateTime: finalDate,
