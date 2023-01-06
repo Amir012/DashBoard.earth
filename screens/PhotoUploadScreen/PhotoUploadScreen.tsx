@@ -42,7 +42,6 @@ interface Props {
   route: any;
   navigation: any
 }
-
 const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
   const language = useRecoilState(LanguageData);
   const { simplePhotoUplloading, stepDataObject } = route?.params;
