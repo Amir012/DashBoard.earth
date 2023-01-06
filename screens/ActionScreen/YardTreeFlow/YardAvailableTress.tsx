@@ -1,6 +1,6 @@
 import React from 'react';
 import { TouchableOpacity, Text, View, FlatList } from 'react-native';
-import Cross from 'assets/svg/cross.svg';
+import Cross from 'assets/svg/crossX.svg';
 import Colors from 'constants/Colors';
 import Button from 'components/Button';
 import { mdStyles, styles } from '../styles';
@@ -15,14 +15,24 @@ interface Props {
   label: string;
   species: any;
   onPress: any;
-  setVisible: any
+  clearSelection: any;
+  setVisible: any;
+  choiceValue: any;
+  questionId: any;
 }
 
-const YardAvailableTrees: React.FC<Props> = ({ label, species, onPress, setVisible }) => {
+const YardAvailableTrees: React.FC<Props> = ({ choiceValue,questionId,label,clearSelection, species, onPress, setVisible }) => {
   const language = useRecoilValue(LanguageData);
 
   const handleBack = () => {
     setVisible(false);
+  };
+
+  const choiceValuehandling = () => {
+    if (choiceValue?.length > 0) {
+      const result = choiceValue.find((item: any) => item.id === questionId);
+      return result?.text;
+    }
   };
 
   const handleSubmit = (item: any) => {
@@ -30,12 +40,26 @@ const YardAvailableTrees: React.FC<Props> = ({ label, species, onPress, setVisib
     onPress(item);
   };
 
+  const handleClearSelection = () => {
+    clearSelection(questionId);
+    setVisible(false);
+  };
+
   return (
     <View style={styles.rightTreeContainer}>
       <TouchableOpacity style={styles.popupCrossIcon} onPress={handleBack}>
         <Cross />
       </TouchableOpacity>
-      <Text style={styles.popupTitle}>{label}</Text>
+      <Text style={styles.popupTitle}>{`Available trees`}</Text>
+      {choiceValuehandling() &&
+      <View style={{flexDirection:'row',marginHorizontal:26, justifyContent:'space-between'}}>
+        <Text style={[styles.selectedPopupTitle,{ width:'43%'}]}>Selected Species:{`\n`}{`${choiceValuehandling()}`}</Text>
+        <Button
+          label={'Clear Selection'}
+          style={styles.clearPopupBtn}
+          onPress={handleClearSelection}
+        />
+      </View>}
       <View style={{ flex: 1, backgroundColor: Colors.warmNeutralGround }}>
         <FlatList
           data={species}

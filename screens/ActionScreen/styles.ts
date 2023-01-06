@@ -340,6 +340,11 @@ export const styles = StyleSheet.create({
     marginBottom: 20,
     color: Colors.primaryGround900,
   },
+  selectedPopupTitle: {
+    ...Typography.hyperLinkSmall,
+    marginBottom: 20,
+    color: Colors.primaryGround900,
+  },
   popupInfoContainer: {
     width: '100%',
     flexDirection: 'row',
@@ -369,6 +374,11 @@ export const styles = StyleSheet.create({
     width: 169,
     backgroundColor: Colors.lightGreen,
     marginTop: 15,
+    height: 29,
+  },
+  clearPopupBtn: {
+    width: 189,
+    backgroundColor: Colors.lightGreen,
     height: 29,
   },
   modalContainer: {
