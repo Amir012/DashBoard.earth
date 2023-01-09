@@ -230,16 +230,6 @@
 // };
 // export default SignInScreen;
 
-
-
-
-
-
-
-
-
-
-
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
   ScrollView,
@@ -249,7 +239,12 @@ import {
   View,
 } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { useApolloClient, useLazyQuery, useMutation } from "@apollo/client";
+import {
+  useApolloClient,
+  useLazyQuery,
+  useMutation,
+  useQuery,
+} from "@apollo/client";
 import Header from "components/Header";
 import Colors from "constants/Colors";
 import Button from "components/Button";
@@ -264,6 +259,7 @@ import {
   SOCIAL_LOGIN,
   SOCIAL_LOGIN_NEW,
   GET_USER_ADDRESS,
+  CREATE_USER_SETTINGS_AND_PROFILE,
 } from "modules/Auth";
 import { ACCESS_TOKEN } from "services/storage";
 import { analytics } from "services/analytics";
@@ -279,7 +275,7 @@ import {
 import { useRecoilValue, useSetRecoilState } from "recoil";
 import CustomeLoadingButton from "components/CustomeLoadingButton";
 import { styles } from "./styles";
-import { GET_USER_LOCATION } from "modules/Program";
+import { GET_USER_EMAIL, GET_USER_LOCATION } from "modules/Program";
 import CustomForgotButton from "./component/CustomForgotButton";
 import * as Notifications from "expo-notifications";
 import TitleText from "components/TitleText";
@@ -314,21 +310,6 @@ interface Props {
   navigation: any;
 }
 
-// const discovery: DiscoveryDocument = {
-//   authorizationEndpoint: 'https://www.facebook.com/v6.0/dialog/oauth',
-//   tokenEndpoint: 'https://graph.facebook.com/v6.0/oauth/access_token'
-// }
-// const config: AuthRequestConfig = {
-//   clientId: '502763768214419',
-//   scopes: ['public_profile', 'user_likes'],
-//   redirectUri: makeRedirectUri({
-//     native: 'fb502763768214419://authorize'
-//   }),
-//   extraParams: {
-//     display: Platform.select({ web: 'popup' })!
-//   }
-// }
-
 const SignInScreen: React.FC<Props> = ({ navigation }) => {
   const [PVisible, setPVisible] = useState(true);
   const language = useRecoilValue(LanguageData);
@@ -336,6 +317,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
+  const [appleLoading, setAppleLoading] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
   const [faceBookLoading, setFaceBookLoading] = useState(false);
   const setUserId = useSetRecoilState(LoggedInUserId);
@@ -347,72 +329,19 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
   const { Segment } = useSegment();
   const notFilled = password.length === 0 || email.length === 0;
   const client = useApolloClient();
-  const [socialLogin, { data: loginResponseSocial }] =
-  useMutation<LoginResponse>(SOCIAL_LOGIN_NEW);
+  const [socialLogin, { data: loginResponseSocial, error: loginResponError }] : any =
+    useMutation<LoginResponse>(SOCIAL_LOGIN_NEW);
+  const [userAddress, { data: userAddressData, error: userAddressError }] =
+    useLazyQuery(GET_USER_ADDRESS, {
+      fetchPolicy: "network-only",
+    });
 
-
-  // const [request, response, promptAsync] = useAuthRequest(config, discovery);
-  // const [request, response, promptAsync] = Facebook.useAuthRequest(
-  //   {
-  //     clientId: "502763768214419", // Must be defined in JavaScript, won't use app.json values.
-  //     redirectUri: AuthSession.makeRedirectUri({ useProxy: true }), // useProxy here…
-  //   },
-  //   { useProxy: true } // …and also here
-  // );
-
-  //   const [request, response, promptAsync] = Google.useAuthRequest({
-  //     responseType: "id_token",
-  //     androidClientId: process.env.GOOGLE_CLIENT_ID_ANDROID,
-  //     expoClientId: process.env.GOOGLE_CLIENT_WEB_EXPO,
-  //     scopes: ["email"]
-  //  });
-
-  // useEffect(() => {
-  //   alert(JSON.stringify(response));
-  // }, [response, request]);
-
-  // const facebookLogin = async () => {
-  //   alert("test");
-  //   promptAsync();
-  // LoginManager.logInWithPermissions(['public_profile', 'email']).then(
-  //   async(result: any) =>{
-  //     if (result.isCancelled) {
-  //       console.log('Login cancelled')
-  //     } else {
-  //       setFaceBookLoading(true);
-  //       let token: any = '';
-  //       if (Platform.OS === "ios") {
-  //         token = await AuthenticationToken.getAuthenticationTokenIOS();
-  //       } else {
-  //         token = await AccessToken.getCurrentAccessToken();
-  //       }
-  //       initUser(token?.accessToken);
-  //     }
-  //   }
-  // )
-  // };
-  const initUser = async (token: any) => {
-    fetch(
-      "https://graph.facebook.com/v2.5/me?fields=id,email,name,friends&access_token=" +
-        token
-    )
-      .then((response) => response.json())
-      .then((json) => {
-        SocialLogin({
-          variables: {
-            email: json?.email,
-            socialType: "FACEBOOK",
-            socialid: json?.id,
-          },
-        });
-      });
-  };
+    const [createUserSettings] = useMutation<unknown>(
+      CREATE_USER_SETTINGS_AND_PROFILE
+    );
 
   const [login, { data: loginResponseSimple }] =
     useMutation<LoginResponse>(LOGIN);
-
-  const [SocialLogin, { data: socialLoginResponse, error: socialLoginError }] =
-    useMutation<LoginResponse>(SOCIAL_LOGIN);
 
   const handleNext = useCallback(async () => {
     setLoading(true);
@@ -425,6 +354,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
 
   const appleLogin = async () => {
     try {
+      setAppleLoading(true);
       const credential = await AppleAuthentication.signInAsync({
         requestedScopes: [
           AppleAuthentication.AppleAuthenticationScope.FULL_NAME,
@@ -445,48 +375,18 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
           socialType: "APPLE",
           socialid: credential?.user,
         },
+      }).then(async(response:any)=>{
+        await AsyncStorage.setItem(ACCESS_TOKEN, response?.data?.socialSignon?.result?.apitoken?.accessToken);
+        await AsyncStorage.setItem("USER_ID", response?.data?.socialSignon?.result?.apitoken?.userId);
       });
-      console.log(JSON.stringify(credential), " success ");
       // signed in
     } catch (e: any) {
-      if (e?.code === "ERR_CANCELED") {
-        console.log(JSON.stringify(e), " error if");
-        // handle that the user canceled the sign-in flow
-      } else {
-        console.log(JSON.stringify(e), " error else");
-        // handle other errors
-      }
+      setAppleLoading(false);
     }
   };
 
-  // GoogleSignin.configure({
-  //   webClientId:
-  //     "57421375169-gjocqlmc8gtmu70ra5ls3c2fmkehlnb5.apps.googleusercontent.com",
-  // });
   const signIn = async () => {
-    // try {
-    //   await GoogleSignin.hasPlayServices();
-    //   const userInfo = await GoogleSignin.signIn();
-    //   SocialLogin({
-    //     variables: {
-    //       email: userInfo?.user?.email || "",
-    //       socialid: userInfo?.idToken,
-    //       socialType: "GOOGLE",
-    //     },
-    //   });
-    // } catch (error: any) {
-    //   setGoogleLoading(false);
-    //   console.log("-----error-----", error);
-    //   if (error?.code === statusCodes.SIGN_IN_CANCELLED) {
-    //     // user cancelled the login flow
-    //   } else if (error?.code === statusCodes.IN_PROGRESS) {
-    //     // operation (e.g. sign in) is in progress already
-    //   } else if (error?.code === statusCodes.PLAY_SERVICES_NOT_AVAILABLE) {
-    //     // play services not available or outdated
-    //   } else {
-    //     // some other error happened
-    //   }
-    // }
+
   };
 
   const googleLogin = async () => {
@@ -504,10 +404,16 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
       fetchPolicy: "no-cache",
     });
 
-  const [getUserDisplayName, { data: userData, loading: userDataLoading }] =
-    useLazyQuery(CURRENT_USER_DISPLAY_NAME, {
+  const [getUserEmail, { data: userEmail, error: userEmailError }] = useLazyQuery(GET_USER_EMAIL, {
+    fetchPolicy: "no-cache",
+  });
+
+  const [getUserDisplayName, { data: userData }] = useLazyQuery(
+    CURRENT_USER_DISPLAY_NAME,
+    {
       fetchPolicy: "no-cache",
-    });
+    }
+  );
 
   useEffect(() => {
     (async () => {
@@ -516,41 +422,94 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
         setUserId(userID);
       }
     })();
-  }, [loginResponseSimple, socialLoginResponse]);
+  }, [loginResponseSimple, loginResponseSocial]);
 
   useEffect(() => {
-    if (locationData && !locationLoading && userData) {
+    if (userAddressData?.user?.addressesByOwnerId?.nodes?.length <= 0) {
+      setAppleLoading(false);
+      navigation.navigate("WelcomeScreen", {
+        Previous_Screen: "LAWin",
+        userSettingId: null,
+      });
+    } else if (locationData && !locationLoading && userData) {
       setUserSavedLocationWithBound(locationData);
       Segment?.cio?.identify(userData?.getCurrentUser?.id, {
         first_name: userData?.getCurrentUser?.userSetting?.firstName,
         last_name: userData?.getCurrentUser?.userSetting?.lastName,
         email: email,
       });
+      setAppleLoading(false);
       setLoading(false);
       navigation.replace("Root");
     }
-  }, [locationData, locationLoading, userData]);
+  }, [locationData, locationLoading, userData, userAddressData]);
+
+  useEffect(() => {
+    if (loginResponseSocial) {
+      getUserEmail({ variables: { userId: loginResponseSocial?.socialSignon?.result?.apitoken?.userId } });
+      userAddress({
+        variables: {
+          userId: loginResponseSocial?.socialSignon?.result?.apitoken?.userId,
+        },
+      });
+    }
+  }, [loginResponseSocial]);
+
+  useEffect(()=>{
+    if(loginResponseSocial?.socialSignon?.result?.isNewUser && userEmail){
+      const displayName = `${userEmail?.getCurrentUser?.userSetting?.firstName} ${userEmail?.getCurrentUser?.userSetting?.lastName?.charAt(0).toUpperCase()}`;
+      let {userId} = loginResponseSocial?.socialSignon?.result?.apitoken;
+      createUserSettings({
+        variables: { userId, displayName: displayName || "", firstName: userEmail?.getCurrentUser?.userSetting?.firstName || "", lastName: userEmail?.getCurrentUser?.userSetting?.lastName || "" },
+      })
+        .then(async (res: any) => {
+          analytics.identify(userId);
+          analytics.alias();
+          analytics.people_set({
+            $first_name: userEmail?.getCurrentUser?.userSetting?.firstName,
+            $last_name: userEmail?.getCurrentUser?.userSetting?.lastName,
+            $email: userEmail?.user?.emailsByOwnerId?.nodes[0]?.email,
+            $date: new Date().toDateString(),
+          });
+          await AsyncStorage.setItem(
+            "ID",
+            res?.data?.createUserSetting?.userSetting?.id
+          );
+          navigation.navigate("WelcomeScreen", {
+            Previous_Screen: "LAWin",
+            userSettingId: res?.data?.createUserSetting?.userSetting?.id,
+          });
+        })
+        .catch((error) =>
+          alert("createUserSettings error" + JSON.stringify(error))
+        );
+    }
+  },[loginResponseSocial, userEmail])
 
   useEffect(() => {
     (async () => {
-      let loginResponse: any = loginResponseSimple || socialLoginResponse;
-      if (loginResponse) {
-        if (!socialLoginResponse) {
+      let loginResponse: any = loginResponseSimple || loginResponseSocial;
+      if (!loginResponse?.socialSignon?.result?.isNewUser && userEmail) {
+        if (!loginResponseSocial) {
           if (!loginResponse?.login?.apiToken) {
             setLoading(false);
-            alert("Error" + " Invalid email or password");
+            alert("Error" + " Invalid email or password ne wn");
             return;
           }
         } else {
-          if (!loginResponse?.loginSocial?.apiToken) {
+          if (!loginResponse?.socialSignon?.result?.apitoken) {
             setLoading(false);
             alert("Error" + " Invalid email or password");
             return;
           }
         }
+        let email = "";
+        if(userEmail?.user?.emailsByOwnerId?.nodes?.length > 0){
+          email = userEmail?.user?.emailsByOwnerId?.nodes[0]?.email
+        }
         const { userId, accessToken } =
           loginResponse?.login?.apiToken ||
-          loginResponse?.loginSocial?.apiToken;
+          loginResponse?.socialSignon?.result?.apitoken;
         await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
         await AsyncStorage.setItem("USER_ID", userId);
         await AsyncStorage.setItem("ADDRESS", "true");
@@ -607,12 +566,13 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
           },
         });
         await getUserDisplayName();
+        await userAddress({ variables: { userId } });
         await getUserLocation({ variables: { userId } });
       }
       setGoogleLoading(false);
       setFaceBookLoading(false);
     })();
-  }, [loginResponseSimple, socialLoginResponse, socialLoginError]);
+  }, [loginResponseSimple, loginResponseSocial, loginResponError, userEmail]);
 
   return (
     <View style={[styles.SignIncontainer, { paddingVertical: 30 }]}>
@@ -621,8 +581,9 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
         showBackButton
         titleStyle={{ color: Colors.mainlyGreen }}
       />
-      <KeyboardAvoidingView style={styles.screen}
-        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      <KeyboardAvoidingView
+        style={styles.screen}
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
       >
         <ScrollView
           style={styles.scrollView}
@@ -690,7 +651,10 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
                 onPress={appleLogin}
               /> */}
           {Platform.OS === "ios" ? (
-            <ButtonSocialLogin
+            <>{appleLoading ? 
+              <CustomeLoadingButton indicatorColor={Colors.primaryGround900} containerStyle={styles.buttonSocialLoginStyle} />
+              :
+              <ButtonSocialLogin
               style={styles.buttonSocialLoginStyle}
               type="primary"
               SocialSvg={AppleSvg}
@@ -699,6 +663,8 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
               onPress={appleLogin}
               disabled={false}
             />
+            }
+            </>
           ) : null}
           <Text style={styles.orCenterText}>- or -</Text>
           <Input

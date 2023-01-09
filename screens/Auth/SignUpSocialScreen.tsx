@@ -32,29 +32,22 @@ import RegularText from "components/RegularText";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import {
   CREATE_USER_SETTINGS_AND_PROFILE,
+  GET_USER_ADDRESS,
+  LoginResponse,
   RegisterResponse,
   SEND_EMAIL_VERIFICATION,
+  SOCIAL_LOGIN_NEW,
   SOCIAL_REGISTER,
   USER_ID,
 } from "modules/Auth";
-import { useApolloClient, useMutation } from "@apollo/client";
+import { useApolloClient, useLazyQuery, useMutation } from "@apollo/client";
 import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
 import { CREATE_MEMBERSHIP_MUTATION, GET_ORGANIZATION } from "modules/Actions";
 import { ACCESS_TOKEN } from "services/storage";
-// import {
-//   AccessToken,
-//   Profile,
-//   LoginManager,
-//   AuthenticationToken,
-// } from "react-native-fbsdk-next";
-// import {
-//   GoogleSignin,
-//   GoogleSigninButton,
-//   statusCodes,
-// } from "@react-native-google-signin/google-signin";
-import { async } from "@firebase/util";
 import CustomeLoadingButton from "components/CustomeLoadingButton";
+import { GET_USER_EMAIL } from "modules/Program";
+import { async } from "@firebase/util";
 
 interface Props {
   navigation: any;
@@ -69,15 +62,23 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
   const [faceBookLoading, setFaceBookLoading] = useState(false);
   const [appleLoading, setAppleLoading] = useState(false);
 
+  const [getUserEmail, { data: userEmail }] = useLazyQuery(GET_USER_EMAIL, {
+    fetchPolicy: "no-cache",
+  });
   const { Segment } = useSegment();
   const client = useApolloClient();
   const setUserID = useSetRecoilState(LoggedInUserId);
   const setUserEmail = useSetRecoilState(LoggedInUserEmail);
   const ParamsList: any = useRecoilValue(BranchParamsList);
-  const [socialRegister] = useMutation<RegisterResponse>(SOCIAL_REGISTER);
   const [createUserSettings] = useMutation<unknown>(
     CREATE_USER_SETTINGS_AND_PROFILE
   );
+  const [socialRegister,{data:SocialResponse}]:any = useMutation<LoginResponse>(SOCIAL_LOGIN_NEW);
+
+  const [userAddress, { data: userAddressData, error: userAddressError }] =
+  useLazyQuery(GET_USER_ADDRESS, {
+    fetchPolicy: "network-only",
+  });
 
   const [sendEmail] = useMutation<unknown>(SEND_EMAIL_VERIFICATION);
   const [createMembership] = useMutation(CREATE_MEMBERSHIP_MUTATION);
@@ -85,48 +86,29 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
   const handleNext = () => {
     navigation.navigate("SignUp");
   };
-  // GoogleSignin.configure({
-  //   webClientId:
-  //     "57421375169-gjocqlmc8gtmu70ra5ls3c2fmkehlnb5.apps.googleusercontent.com",
-  // });
 
   const signIn = async () => {
-    // try {
-    //   await GoogleSignin.hasPlayServices();
-    //   const userInfo = await GoogleSignin.signIn();
-    //   socialRegister({
-    //     variables: {
-    //       email: userInfo?.user?.email || "",
-    //       socialid: userInfo?.idToken,
-    //       socialtype: "GOOGLE",
-    //     },
-    //   }).catch((error) => {
-    //       setLoading(false);
-    //       if (error?.message === "ACCOUNT_EXISTS" || error?.message === "EMAIL_EXISTS_DIFF_SOCIALTYPE_GOOGLE") {
-    //         alert("The user email already exist with some other platform!");
-    //         navigation.replace("SignIn");
-    //       }
-    //     }).then((response: any) => {
-    //       successCallFun(
-    //         response,
-    //         userInfo?.user?.email,
-    //         userInfo?.user?.name,
-    //         userInfo?.user?.familyName
-    //       );
-    //     });
-    // } catch (error: any) {
-    //   console.log("-----error-----", error);
-    //   if (error?.code === statusCodes.SIGN_IN_CANCELLED) {
-    //     // user cancelled the login flow
-    //   } else if (error?.code === statusCodes.IN_PROGRESS) {
-    //     // operation (e.g. sign in) is in progress already
-    //   } else if (error?.code === statusCodes.PLAY_SERVICES_NOT_AVAILABLE) {
-    //     // play services not available or outdated
-    //   } else {
-    //     // some other error happened
-    //   }
-    // }
   };
+
+    useEffect(()=>{
+    if(SocialResponse){
+      (async () => {
+        await userAddress({ variables: { userId: SocialResponse?.socialSignon?.result?.apitoken?.userId } });
+        await getUserEmail({ variables: { userId: SocialResponse?.socialSignon?.result?.apitoken?.userId } });
+      })();
+    }
+  },[SocialResponse])
+
+  useEffect(()=>{
+    if(userEmail && userAddressData){
+      successCallFun(
+        SocialResponse,
+        userEmail?.user?.emailsByOwnerId?.nodes[0]?.email,
+        userEmail?.getCurrentUser?.userSetting?.firstName,
+        userEmail?.getCurrentUser?.userSetting?.lastName
+      );
+    }
+  },[userEmail, userAddressData, userAddressError])
 
   const signUpSuccess = (
     response: any,
@@ -137,7 +119,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
     (async () => {
       if (response) {
         const { userId, accessToken } =
-          response?.data?.registerSocial?.apiToken;
+        response?.socialSignon?.result?.apitoken;
         Segment?.cio?.identify(userId, {
           first_name: firstName,
           last_name: lastName,
@@ -152,31 +134,42 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           query: USER_ID,
           data: { getCurrentUserId: userId },
         });
-        const displayName = `${firstName} ${lastName.charAt(0).toUpperCase()}`;
-        await createUserSettings({
-          variables: { userId, displayName, firstName, lastName },
-        })
-          .then(async (res: any) => {
-            analytics.identify(userId);
-            analytics.alias();
-            analytics.people_set({
-              $first_name: firstName,
-              $last_name: lastName,
-              $email: userEmail,
-              $date: new Date().toDateString(),
-            });
-            await AsyncStorage.setItem(
-              "ID",
-              res?.data?.createUserSetting?.userSetting?.id
+        if(response?.socialSignon?.result?.isNewUser){
+          const displayName = `${firstName} ${lastName?.charAt(0).toUpperCase()}`;
+          await createUserSettings({
+            variables: { userId, displayName: displayName || "", firstName: firstName || "", lastName: lastName || "" },
+          })
+            .then(async (res: any) => {
+              analytics.identify(userId);
+              analytics.alias();
+              analytics.people_set({
+                $first_name: firstName,
+                $last_name: lastName,
+                $email: userEmail,
+                $date: new Date().toDateString(),
+              });
+              await AsyncStorage.setItem(
+                "ID",
+                res?.data?.createUserSetting?.userSetting?.id
+              );
+              navigation.navigate("WelcomeScreen", {
+                Previous_Screen: "LAWin",
+                userSettingId: res?.data?.createUserSetting?.userSetting?.id,
+              });
+            })
+            .catch((error) =>
+              alert("createUserSettings error" + JSON.stringify(error))
             );
+        }else{
+          if(userAddressData?.user?.addressesByOwnerId?.nodes?.length <= 0){
             navigation.navigate("WelcomeScreen", {
               Previous_Screen: "LAWin",
-              userSettingId: res?.data?.createUserSetting?.userSetting?.id,
+              userSettingId: null,
             });
-          })
-          .catch((error) =>
-            alert("createUserSettings error" + JSON.stringify(error))
-          );
+          }else{
+            navigation.replace("Root");
+          }
+        }
       }
     })();
     setLoading(false);
@@ -187,13 +180,13 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const appleLogin = async () => {
     try {
+      setLoading(true);
       const credential = await AppleAuthentication.signInAsync({
         requestedScopes: [
           AppleAuthentication.AppleAuthenticationScope.FULL_NAME,
           AppleAuthentication.AppleAuthenticationScope.EMAIL,
         ],
       });
-      setLoading(true);
       Segment?.cio?.trackAnonymous({
         name: "Apple SignUp",
         data: {
@@ -204,34 +197,15 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
       socialRegister({
         variables: {
           email: credential?.email || "",
-          socialtype: "APPLE",
+          socialType: "APPLE",
           socialid: credential?.user,
         },
+      }).then(async(response:any)=>{
+        await AsyncStorage.setItem(ACCESS_TOKEN, response?.data?.socialSignon?.result?.apitoken?.accessToken);
+        await AsyncStorage.setItem("USER_ID", response?.data?.socialSignon?.result?.apitoken?.userId);
       })
-        .catch((error) => {
-          setLoading(false);
-        })
-        .then((response: any) => {
-          successCallFun(
-            response,
-            credential?.email,
-            credential?.fullName?.givenName,
-            credential?.fullName?.familyName
-          );
-          // console.log(JSON.stringify(credential), ' success ');
-          // signed in
-        });
     } catch (e: any) {
-      alert("error is here : " + JSON.stringify(e));
       setLoading(false);
-      console.log(JSON.stringify(e));
-      if (e?.code == "ERR_CANCELED") {
-        console.log(JSON.stringify(e), " error if");
-        // handle that the user canceled the sign-in flow
-      } else {
-        console.log(JSON.stringify(e), " error else");
-        // handle other errors
-      }
     }
   };
 
@@ -244,34 +218,34 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
     (async () => {
       if (response) {
         analytics.track("create alias", {
-          distinct_id: response?.data?.registerSocial?.apiToken?.userId,
+          distinct_id: response?.socialSignon?.result?.apitoken?.userId,
         });
-        Segment?.cio?.track(response?.data?.registerSocial?.apiToken?.userId, {
+        Segment?.cio?.track(response?.socialSignon?.result?.apitoken?.userId, {
           name: "create alias",
           data: {
-            "Distinct ID": response?.data?.registerSocial?.apiToken?.userId,
+            "Distinct ID": response?.socialSignon?.result?.apitoken?.userId,
           },
         });
         analytics.track("onboarding - account creation", {
-          distinct_id: response?.data?.registerSocial?.apiToken?.userId,
+          distinct_id: response?.socialSignon?.result?.apitoken?.userId,
         });
-        Segment?.cio?.track(response?.data?.registerSocial?.apiToken?.userId, {
+        Segment?.cio?.track(response?.socialSignon?.result?.apitoken?.userId, {
           name: "onboarding - account creation",
         });
-        Segment?.cio?.track(response?.data?.registerSocial?.apiToken?.userId, {
+        Segment?.cio?.track(response?.socialSignon?.result?.apitoken?.userId, {
           name: "onboarding - create account",
           data: {
             email: userEmail || "",
             "first name": firstName,
             "last name": lastName,
-            "user Id": response?.data?.registerSocial?.apiToken?.userId,
+            "user Id": response?.socialSignon?.result?.apitoken?.userId,
             date: new Date().toDateString(),
           },
         });
         const localStoreLanguage = await AsyncStorage.getItem("Language");
         if (localStoreLanguage) {
           Segment?.cio?.identify(
-            response?.data?.registerSocial?.apiToken?.userId,
+            response?.socialSignon?.result?.apitoken?.userId,
             {
               "Selected language": localStoreLanguage,
               email: userEmail || "",
@@ -283,7 +257,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
       if (ParamsList?.orgId) {
         createMembership({
           variables: {
-            actorId: response?.data?.register?.apiToken?.userId,
+            actorId: response?.socialSignon?.result?.apitoken?.userId,
             entityId: ParamsList?.data?.orgId || ParamsList?.orgId,
           },
           refetchQueries: [GET_ORGANIZATION],
@@ -299,59 +273,8 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
       signUpSuccess(response, userEmail, firstName, lastName);
     })();
   };
-  const initUser = async (token: any) => {
-    // fetch('https://graph.facebook.com/v2.5/me?fields=id,email,name,friends&access_token=' + token)
-    // .then((response) => response.json())
-    // .then((json) => {
-    //   Profile.getCurrentProfile().then((
-    //     currentProfile
-    //   ) =>{
-    //     if (currentProfile) {
-    //       let {firstName,lastName} = currentProfile;
-    //       socialRegister({
-    //         variables: {
-    //           email: json?.email,
-    //           socialtype: "FACEBOOK",
-    //           socialid: json?.id,
-    //         },
-    //       }).catch((error) => {
-    //           setLoading(false);
-    //           if (error?.message === "ACCOUNT_EXISTS" || error?.message === "EMAIL_EXISTS_DIFF_SOCIALTYPE_FACEBOOK") {
-    //             alert("The user email already exist with some other platform!");
-    //             navigation.replace("SignIn");
-    //           }
-    //         }).then((response: any) => {
-    //           successCallFun(
-    //             response,
-    //             json?.email,
-    //             firstName,
-    //             lastName
-    //           );
-    //         });
-    //     }
-    //   });
-    // });
-  };
 
   const facebookLogin = async () => {
-    // LoginManager.logInWithPermissions(['public_profile', 'email']).then(
-    //   async(result: any) =>{
-    //     if (result.isCancelled) {
-    //       console.log('Login cancelled')
-    //     } else {
-    //       setFaceBookLoading(true);
-    //       let token: any;
-    //       if (Platform.OS === "ios") {
-    //         token = await AuthenticationToken.getAuthenticationTokenIOS();
-    //       } else {
-    //         token = await AccessToken.getCurrentAccessToken();
-    //       }
-    //       if(token){
-    //         initUser(token?.accessToken);
-    //       }
-    //     }
-    //   }
-    // )
   };
 
   const googleLogin = async () => {
@@ -476,6 +399,13 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         //   disabled={false}
         // />
         null} */}
+        {loading ? 
+              <CustomeLoadingButton indicatorColor={Colors.primaryGround900} containerStyle={{
+                marginTop: 20,
+                marginHorizontal: 25,
+                padding: 24,
+                backgroundColor: Colors.white,
+              }} />:
         <ButtonSocialLogin
           style={styles.buttonSocialLoginStyleSignUp}
           type="primary"
@@ -484,7 +414,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           label={LanguageTranslation("SIGN_UP_CONTINUE_APPLE", language)}
           onPress={appleLogin}
           disabled={false}
-        />
+        />}
         <Text style={styles.orCenterText}>- or -</Text>
 
         <Button
