@@ -329,16 +329,18 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
   const { Segment } = useSegment();
   const notFilled = password.length === 0 || email.length === 0;
   const client = useApolloClient();
-  const [socialLogin, { data: loginResponseSocial, error: loginResponError }] : any =
-    useMutation<LoginResponse>(SOCIAL_LOGIN_NEW);
+  const [
+    socialLogin,
+    { data: loginResponseSocial, error: loginResponError },
+  ]: any = useMutation<LoginResponse>(SOCIAL_LOGIN_NEW);
   const [userAddress, { data: userAddressData, error: userAddressError }] =
     useLazyQuery(GET_USER_ADDRESS, {
       fetchPolicy: "network-only",
     });
 
-    const [createUserSettings] = useMutation<unknown>(
-      CREATE_USER_SETTINGS_AND_PROFILE
-    );
+  const [createUserSettings] = useMutation<unknown>(
+    CREATE_USER_SETTINGS_AND_PROFILE
+  );
 
   const [login, { data: loginResponseSimple }] =
     useMutation<LoginResponse>(LOGIN);
@@ -349,7 +351,16 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
       setEmailError(LanguageTranslation("email_incorrect_format", language));
       return;
     }
-    login({ variables: { email, password } });
+    await login({ variables: { email, password } }).then(async (response: any) => {
+      await AsyncStorage.setItem(
+        ACCESS_TOKEN,
+        response?.data?.login?.apiToken?.accessToken
+      );
+      await AsyncStorage.setItem(
+        "USER_ID",
+        response?.data?.login?.apiToken?.userId
+      );
+    });;
   }, [email, password]);
 
   const appleLogin = async () => {
@@ -375,9 +386,15 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
           socialType: "APPLE",
           socialid: credential?.user,
         },
-      }).then(async(response:any)=>{
-        await AsyncStorage.setItem(ACCESS_TOKEN, response?.data?.socialSignon?.result?.apitoken?.accessToken);
-        await AsyncStorage.setItem("USER_ID", response?.data?.socialSignon?.result?.apitoken?.userId);
+      }).then(async (response: any) => {
+        await AsyncStorage.setItem(
+          ACCESS_TOKEN,
+          response?.data?.socialSignon?.result?.apitoken?.accessToken
+        );
+        await AsyncStorage.setItem(
+          "USER_ID",
+          response?.data?.socialSignon?.result?.apitoken?.userId
+        );
       });
       // signed in
     } catch (e: any) {
@@ -385,9 +402,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
     }
   };
 
-  const signIn = async () => {
-
-  };
+  const signIn = async () => {};
 
   const googleLogin = async () => {
     setGoogleLoading(true);
@@ -404,9 +419,10 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
       fetchPolicy: "no-cache",
     });
 
-  const [getUserEmail, { data: userEmail, error: userEmailError }] = useLazyQuery(GET_USER_EMAIL, {
-    fetchPolicy: "no-cache",
-  });
+  const [getUserEmail, { data: userEmail, error: userEmailError }] =
+    useLazyQuery(GET_USER_EMAIL, {
+      fetchPolicy: "no-cache",
+    });
 
   const [getUserDisplayName, { data: userData }] = useLazyQuery(
     CURRENT_USER_DISPLAY_NAME,
@@ -445,22 +461,35 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
   }, [locationData, locationLoading, userData, userAddressData]);
 
   useEffect(() => {
-    if (loginResponseSocial) {
-      getUserEmail({ variables: { userId: loginResponseSocial?.socialSignon?.result?.apitoken?.userId } });
+    if (loginResponseSocial || loginResponseSimple) {
+      let loginResponse: any = loginResponseSimple || loginResponseSocial;
+      const { userId } =
+        loginResponse?.login?.apiToken ||
+        loginResponse?.socialSignon?.result?.apitoken;
+      getUserEmail({ variables: { userId } });
       userAddress({
         variables: {
-          userId: loginResponseSocial?.socialSignon?.result?.apitoken?.userId,
+          userId,
         },
       });
     }
-  }, [loginResponseSocial]);
+  }, [loginResponseSocial, loginResponseSimple]);
 
-  useEffect(()=>{
-    if(loginResponseSocial?.socialSignon?.result?.isNewUser && userEmail){
-      const displayName = `${userEmail?.getCurrentUser?.userSetting?.firstName} ${userEmail?.getCurrentUser?.userSetting?.lastName?.charAt(0).toUpperCase()}`;
-      let {userId} = loginResponseSocial?.socialSignon?.result?.apitoken;
+  useEffect(() => {
+    if (loginResponseSocial?.socialSignon?.result?.isNewUser && userEmail) {
+      const displayName = `${
+        userEmail?.getCurrentUser?.userSetting?.firstName
+      } ${userEmail?.getCurrentUser?.userSetting?.lastName
+        ?.charAt(0)
+        .toUpperCase()}`;
+      let { userId } = loginResponseSocial?.socialSignon?.result?.apitoken;
       createUserSettings({
-        variables: { userId, displayName: displayName || "", firstName: userEmail?.getCurrentUser?.userSetting?.firstName || "", lastName: userEmail?.getCurrentUser?.userSetting?.lastName || "" },
+        variables: {
+          userId,
+          displayName: displayName || "",
+          firstName: userEmail?.getCurrentUser?.userSetting?.firstName || "",
+          lastName: userEmail?.getCurrentUser?.userSetting?.lastName || "",
+        },
       })
         .then(async (res: any) => {
           analytics.identify(userId);
@@ -484,11 +513,12 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
           alert("createUserSettings error" + JSON.stringify(error))
         );
     }
-  },[loginResponseSocial, userEmail])
+  }, [loginResponseSocial, userEmail]);
 
   useEffect(() => {
     (async () => {
       let loginResponse: any = loginResponseSimple || loginResponseSocial;
+      // console.log(loginResponse,userEmail);
       if (!loginResponse?.socialSignon?.result?.isNewUser && userEmail) {
         if (!loginResponseSocial) {
           if (!loginResponse?.login?.apiToken) {
@@ -504,8 +534,8 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
           }
         }
         let email = "";
-        if(userEmail?.user?.emailsByOwnerId?.nodes?.length > 0){
-          email = userEmail?.user?.emailsByOwnerId?.nodes[0]?.email
+        if (userEmail?.user?.emailsByOwnerId?.nodes?.length > 0) {
+          email = userEmail?.user?.emailsByOwnerId?.nodes[0]?.email;
         }
         const { userId, accessToken } =
           loginResponse?.login?.apiToken ||
@@ -651,19 +681,26 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
                 onPress={appleLogin}
               /> */}
           {Platform.OS === "ios" ? (
-            <>{appleLoading ? 
-              <CustomeLoadingButton indicatorColor={Colors.primaryGround900} containerStyle={styles.buttonSocialLoginStyle} />
-              :
-              <ButtonSocialLogin
-              style={styles.buttonSocialLoginStyle}
-              type="primary"
-              SocialSvg={AppleSvg}
-              labelStyle={styles.buttonTextSocial}
-              label={LanguageTranslation("SIGN_UP_CONTINUE_APPLE", language)}
-              onPress={appleLogin}
-              disabled={false}
-            />
-            }
+            <>
+              {appleLoading ? (
+                <CustomeLoadingButton
+                  indicatorColor={Colors.primaryGround900}
+                  containerStyle={styles.buttonSocialLoginStyle}
+                />
+              ) : (
+                <ButtonSocialLogin
+                  style={styles.buttonSocialLoginStyle}
+                  type="primary"
+                  SocialSvg={AppleSvg}
+                  labelStyle={styles.buttonTextSocial}
+                  label={LanguageTranslation(
+                    "SIGN_UP_CONTINUE_APPLE",
+                    language
+                  )}
+                  onPress={appleLogin}
+                  disabled={false}
+                />
+              )}
             </>
           ) : null}
           <Text style={styles.orCenterText}>- or -</Text>
