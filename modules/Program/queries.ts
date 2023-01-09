@@ -225,6 +225,25 @@ export const GET_USER_LOCATION = gql`
   }
 `;
 
+export const GET_USER_EMAIL = gql`
+  query getUserEmail($userId: UUID!){
+    getCurrentUser{
+      userSetting{
+        firstName
+        lastName
+      }
+    }
+    user(id: $userId){
+      id
+      emailsByOwnerId{
+        nodes{
+          email
+        }
+      }
+    }
+  }
+`;
+
 export const GET_PROGRAM_TRACKS = gql`
 query programTracks($userId: UUID!, $location: GeoJSON) {
   userTracks(condition: { userId: $userId }, orderBy: UPDATED_BY_ASC) {
