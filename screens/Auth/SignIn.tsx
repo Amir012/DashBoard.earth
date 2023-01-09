@@ -463,15 +463,17 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
   useEffect(() => {
     if (loginResponseSocial || loginResponseSimple) {
       let loginResponse: any = loginResponseSimple || loginResponseSocial;
-      const { userId } =
-        loginResponse?.login?.apiToken ||
-        loginResponse?.socialSignon?.result?.apitoken;
+      if (!loginErrorHandle(loginResponse)) {
+        const userId =
+          loginResponse?.login?.apiToken?.userId ||
+          loginResponse?.socialSignon?.result?.apitoken?.userId;
       getUserEmail({ variables: { userId } });
       userAddress({
         variables: {
           userId,
         },
-      });
+      }); 
+      }
     }
   }, [loginResponseSocial, loginResponseSimple]);
 
@@ -515,89 +517,98 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
     }
   }, [loginResponseSocial, userEmail]);
 
-  useEffect(() => {
-    (async () => {
-      let loginResponse: any = loginResponseSimple || loginResponseSocial;
-      // console.log(loginResponse,userEmail);
-      if (!loginResponse?.socialSignon?.result?.isNewUser && userEmail) {
-        if (!loginResponseSocial) {
+  const loginErrorHandle = (loginResponse: any) => {
+    let error = false;
+    if (!loginResponseSocial) {
           if (!loginResponse?.login?.apiToken) {
             setLoading(false);
-            alert("Error" + " Invalid email or password ne wn");
-            return;
+            alert("Error" + " Invalid email or password");
+            error = true;
+            setLoading(false);
           }
         } else {
           if (!loginResponse?.socialSignon?.result?.apitoken) {
             setLoading(false);
             alert("Error" + " Invalid email or password");
-            return;
+            error = true;
+            setLoading(false);
           }
-        }
-        let email = "";
-        if (userEmail?.user?.emailsByOwnerId?.nodes?.length > 0) {
-          email = userEmail?.user?.emailsByOwnerId?.nodes[0]?.email;
-        }
-        const { userId, accessToken } =
-          loginResponse?.login?.apiToken ||
-          loginResponse?.socialSignon?.result?.apitoken;
-        await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
-        await AsyncStorage.setItem("USER_ID", userId);
-        await AsyncStorage.setItem("ADDRESS", "true");
-        await AsyncStorage.setItem("USER_EMAIL", email);
-        const localStoreLanguage = await AsyncStorage.getItem("Language");
-        if (localStoreLanguage) {
-          Segment?.cio?.identify(userId, {
-            "Selected language": localStoreLanguage,
-            email: email,
-          });
-        }
-        client.writeQuery({
-          query: USER_ID,
-          data: { getCurrentUserId: userId },
-        });
-        client.writeQuery({
-          query: IS_LOGGED_IN,
-          data: {
-            isLoggedIn: await AsyncStorage.getItem(ACCESS_TOKEN),
-          },
-        });
-        setUserId(userId);
-        setUserEmail(email);
-        let permission: any;
-        let token: any = "";
-        let platform: any = Platform.OS;
-        try {
-          permission = await Notifications.requestPermissionsAsync();
-          token = (await Notifications.getDevicePushTokenAsync()).data;
-        } catch {}
-        if (permission?.status === "granted") {
-          analytics.people_set({ $notifcations_preferences: "yes" });
-          Segment?.cio?.identify(userId, {
-            "notifcations settings": "yes",
-            push_token: token || "",
-            email: email,
-          });
-          if (token !== "") {
-            Segment?.cio?.addDevice(userId, token, platform, { primary: true });
+    }
+    return error;
+  }
+
+  useEffect(() => {
+    (async () => {
+      let loginResponse: any = loginResponseSimple || loginResponseSocial;
+      // console.log(loginResponse,userEmail);
+      if (!loginResponse?.socialSignon?.result?.isNewUser && userEmail) {
+        if (!loginErrorHandle(loginResponse)) {
+          let email = "";
+          if (userEmail?.user?.emailsByOwnerId?.nodes?.length > 0) {
+            email = userEmail?.user?.emailsByOwnerId?.nodes[0]?.email;
           }
-        } else if (permission?.status === "denied") {
-          analytics.people_set({ $notifcations_preferences: "no" });
-          Segment?.cio?.identify(userId, {
-            "notifcations settings": "no",
-            push_token: token || "",
-            email: email,
+          const { userId, accessToken } =
+            loginResponse?.login?.apiToken ||
+            loginResponse?.socialSignon?.result?.apitoken;
+          await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
+          await AsyncStorage.setItem("USER_ID", userId);
+          await AsyncStorage.setItem("ADDRESS", "true");
+          await AsyncStorage.setItem("USER_EMAIL", email);
+          const localStoreLanguage = await AsyncStorage.getItem("Language");
+          if (localStoreLanguage) {
+            Segment?.cio?.identify(userId, {
+              "Selected language": localStoreLanguage,
+              email: email,
+            });
+          }
+          client.writeQuery({
+            query: USER_ID,
+            data: { getCurrentUserId: userId },
           });
+          client.writeQuery({
+            query: IS_LOGGED_IN,
+            data: {
+              isLoggedIn: await AsyncStorage.getItem(ACCESS_TOKEN),
+            },
+          });
+          setUserId(userId);
+          setUserEmail(email);
+          let permission: any;
+          let token: any = "";
+          let platform: any = Platform.OS;
+          try {
+            permission = await Notifications.requestPermissionsAsync();
+            token = (await Notifications.getDevicePushTokenAsync()).data;
+          } catch { }
+          if (permission?.status === "granted") {
+            analytics.people_set({ $notifcations_preferences: "yes" });
+            Segment?.cio?.identify(userId, {
+              "notifcations settings": "yes",
+              push_token: token || "",
+              email: email,
+            });
+            if (token !== "") {
+              Segment?.cio?.addDevice(userId, token, platform, { primary: true });
+            }
+          } else if (permission?.status === "denied") {
+            analytics.people_set({ $notifcations_preferences: "no" });
+            Segment?.cio?.identify(userId, {
+              "notifcations settings": "no",
+              push_token: token || "",
+              email: email,
+            });
+          }
+          analytics.track("login", { "logged in": true });
+          Segment?.cio?.track(userId, {
+            name: "login",
+            data: {
+              "logged in": true,
+            },
+          });
+          await getUserDisplayName();
+          await userAddress({ variables: { userId } });
+          await getUserLocation({ variables: { userId } });
         }
-        analytics.track("login", { "logged in": true });
-        Segment?.cio?.track(userId, {
-          name: "login",
-          data: {
-            "logged in": true,
-          },
-        });
-        await getUserDisplayName();
-        await userAddress({ variables: { userId } });
-        await getUserLocation({ variables: { userId } });
       }
       setGoogleLoading(false);
       setFaceBookLoading(false);

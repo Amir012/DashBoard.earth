@@ -1,33 +1,34 @@
-import { StyleSheet } from 'react-native';
-import Colors from 'constants/Colors';
-import Typography from 'constants/Typography';
+import { StyleSheet } from "react-native";
+import Colors from "constants/Colors";
+import Typography from "constants/Typography";
+import { Platform } from "react-native";
 
 export const mdStyles = StyleSheet.create({
   heading1: {
     ...Typography.HeadingSmall,
-    textTransform: 'uppercase',
+    textTransform: "uppercase",
     letterSpacing: 0.5,
     color: Colors.mainlyGreen,
   },
   heading2: {
     ...Typography.Actiontitles,
-    textTransform: 'uppercase',
+    textTransform: "uppercase",
     letterSpacing: 0.5,
     color: Colors.mainlyGreen,
   },
   heading3: {
     fontSize: 13,
-    fontWeight: 'bold',
+    fontWeight: "bold",
     color: Colors.boldBlue,
     letterSpacing: 0.5,
     marginBottom: 0,
   },
   list_item: {
-    color: 'black',
-    paddingVertical: 10
+    color: "black",
+    paddingVertical: 10,
   },
   bullet_list: {
-    marginVertical: 10
+    marginVertical: 10,
   },
   body: {
     ...Typography.Bodyregular,
@@ -45,9 +46,9 @@ export const styles = StyleSheet.create({
     backgroundColor: Colors.warmNeutralGround,
   },
   settingModal: {
-    flexDirection: 'row',
+    flexDirection: "row",
     marginBottom: 20,
-    alignItems: 'center',
+    alignItems: "center",
   },
   screen: {
     flex: 1,
@@ -62,14 +63,14 @@ export const styles = StyleSheet.create({
   buttons: {
     borderColor: Colors.boldBlue,
     padding: 5,
-    justifyContent: 'center',
+    justifyContent: "center",
     marginLeft: 10,
-    width: '50%',
+    width: "50%",
     marginRight: 5,
     borderWidth: 1,
-    flexDirection: 'row',
+    flexDirection: "row",
     marginTop: 10,
-    alignItems: 'center',
+    alignItems: "center",
     borderRadius: 20,
   },
   screenWrapper: {
@@ -78,7 +79,7 @@ export const styles = StyleSheet.create({
     paddingBottom: 10,
   },
   multiStepWrapper: {
-    width: '100%',
+    width: "100%",
     marginBottom: 10,
   },
   multiStepCountText: {
@@ -88,37 +89,37 @@ export const styles = StyleSheet.create({
     paddingBottom: 20,
   },
   title: {
-    textTransform: 'none',
-    textAlign: 'center',
+    textTransform: "none",
+    textAlign: "center",
     color: Colors.mainlyGreen,
     marginTop: 4,
   },
   TreeTitle: {
-    textTransform: 'none',
+    textTransform: "none",
     color: Colors.mainlyGreen,
     marginTop: 4,
   },
   top: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     marginBottom: 20,
   },
   image: {
-    width: '100%',
-    alignSelf: 'center',
+    width: "100%",
+    alignSelf: "center",
     height: 186,
     marginBottom: 10,
-    resizeMode: 'cover',
+    resizeMode: "cover",
     borderRadius: 15,
   },
   treeImage: {
-    width: '100%',
-    alignSelf: 'center',
+    width: "100%",
+    alignSelf: "center",
     height: 210,
     marginBottom: 10,
-    backgroundColor: 'red',
-    resizeMode: 'cover',
+    backgroundColor: "red",
+    resizeMode: "cover",
     borderRadius: 15,
   },
   webView: {
@@ -129,14 +130,14 @@ export const styles = StyleSheet.create({
   source: {
     color: Colors.mainlyGreen,
     fontSize: 12,
-    textAlign: 'right',
-    flexDirection: 'row',
+    textAlign: "right",
+    flexDirection: "row",
     lineHeight: 22,
     marginRight: 10,
   },
   link: {
     color: Colors.primaryGround900,
-    textDecorationLine: 'underline',
+    textDecorationLine: "underline",
     marginLeft: 5,
   },
   button: {
@@ -147,7 +148,7 @@ export const styles = StyleSheet.create({
   },
   buttonCalender: {
     marginTop: 10,
-    width: '60%',
+    width: "60%",
   },
   buttonLabel: {
     color: Colors.primaryGround900,
@@ -158,7 +159,7 @@ export const styles = StyleSheet.create({
   remove: {
     color: Colors.touchResponsiveItems,
     fontSize: 14,
-    textAlign: 'center',
+    textAlign: "center",
   },
   commitMain: {
     flex: 1,
@@ -176,7 +177,7 @@ export const styles = StyleSheet.create({
     ...Typography.HeadingMedium,
     color: Colors.mainlyGreen,
     marginHorizontal: 26,
-    textAlign: 'center',
+    textAlign: "center",
     marginTop: 13,
   },
   commitSubTitle: {
@@ -192,11 +193,11 @@ export const styles = StyleSheet.create({
     marginTop: 20,
   },
   commitRowView: {
-    flexDirection: 'row',
-    justifyContent: 'flex-start',
+    flexDirection: "row",
+    justifyContent: "flex-start",
     marginHorizontal: 16,
     marginTop: 20,
-    alignItems: 'center',
+    alignItems: "center",
   },
   commitAgreeText: {
     ...Typography.Bodyregular,
@@ -209,11 +210,11 @@ export const styles = StyleSheet.create({
     marginHorizontal: 26,
   },
   commitButton: {
-    position: 'absolute',
+    position: "absolute",
     bottom: 52,
-    width: '88%',
+    width: "88%",
     backgroundColor: Colors.lightGreen,
-    alignSelf: 'center',
+    alignSelf: "center",
   },
   congratsMain: {
     flex: 1,
@@ -222,18 +223,18 @@ export const styles = StyleSheet.create({
   congratsScroll: {
     flexGrow: 1,
     backgroundColor: Colors.secondrySkyGround,
-    marginTop: 20
+    marginTop: 20,
   },
   congratsTitle: {
     ...Typography.HeadingMedium,
     marginHorizontal: 26,
-    textAlign: 'center',
+    textAlign: "center",
     color: Colors.primaryGround900,
     marginTop: 26,
   },
   congratsImg: {
-    resizeMode: 'cover',
-    width: '100%',
+    resizeMode: "cover",
+    width: "100%",
     height: 350,
   },
   congratsDes: {
@@ -244,7 +245,7 @@ export const styles = StyleSheet.create({
     marginBottom: 70,
   },
   congratsButton: {
-    alignSelf: 'center',
+    alignSelf: "center",
     width: "88%",
     marginBottom: 26,
     marginTop: 13,
@@ -260,7 +261,7 @@ export const styles = StyleSheet.create({
   },
   buttonSelection: {
     marginLeft: 13,
-    justifyContent: 'center',
+    justifyContent: "center",
     height: 45,
   },
   children: {
@@ -273,15 +274,15 @@ export const styles = StyleSheet.create({
     height: 600,
   },
   multiTreeButton: {
-    position: 'absolute',
-    width: '88%',
+    position: "absolute",
+    width: "88%",
     backgroundColor: Colors.lightGreen,
-    alignSelf: 'center',
+    alignSelf: "center",
   },
   picksRowView: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     marginTop: 13,
   },
   picksImg: {
@@ -293,7 +294,7 @@ export const styles = StyleSheet.create({
   subTitle: {
     ...Typography.Bodyregular,
     marginLeft: 16,
-    width: '70%',
+    width: "70%",
     color: Colors.primaryGround900,
   },
   rightTreeContainer: {
@@ -308,18 +309,18 @@ export const styles = StyleSheet.create({
     ...Typography.HeadingMedium,
     color: Colors.primaryGround900,
     marginHorizontal: 26,
-    textAlign: 'center',
+    textAlign: "center",
     marginTop: 10,
   },
   rightTreeDes: {
     ...Typography.Bodybold,
     color: Colors.primaryGround900,
     marginHorizontal: 26,
-    textAlign: 'left',
+    textAlign: "left",
     marginTop: 20,
   },
   rightTreeImage: {
-    width: '100%',
+    width: "100%",
     height: 420,
     marginTop: 20,
   },
@@ -329,10 +330,10 @@ export const styles = StyleSheet.create({
     marginTop: 44,
   },
   popupCrossIcon: {
-    marginTop: 32,
-    padding:20,
+    marginTop: Platform.OS === "android" ? 16 : 32,
+    padding: 20,
     marginHorizontal: 26,
-    alignSelf: 'flex-end',
+    alignSelf: "flex-end",
   },
   popupTitle: {
     ...Typography.HeadingMedium,
@@ -346,9 +347,9 @@ export const styles = StyleSheet.create({
     color: Colors.primaryGround900,
   },
   popupInfoContainer: {
-    width: '100%',
-    flexDirection: 'row',
-    justifyContent: 'space-between',
+    width: "100%",
+    flexDirection: "row",
+    justifyContent: "space-between",
     paddingHorizontal: 26,
     paddingVertical: 13,
     backgroundColor: Colors.warmNeutralGround,
@@ -359,7 +360,7 @@ export const styles = StyleSheet.create({
     borderRadius: 100,
   },
   popupDataView: {
-    width: '70%',
+    width: "70%",
   },
   popupDataTitle: {
     ...Typography.HeadingSmall,
