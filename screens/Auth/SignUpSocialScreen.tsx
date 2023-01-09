@@ -177,7 +177,6 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
     setFaceBookLoading(false);
     setAppleLoading(false);
   };
-
   const appleLogin = async () => {
     try {
       setLoading(true);
