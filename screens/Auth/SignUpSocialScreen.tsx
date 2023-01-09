@@ -321,7 +321,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         <TitleText style={[styles.headerTextSignUp, { textTransform: "none" }]}>
           {LanguageTranslation("SIGN_UP_CREATE_ACCOUNT", language)}
         </TitleText>
-        <ButtonSocialLogin
+        {/* <ButtonSocialLogin
           style={styles.buttonSocialLoginStyleSignUp}
           type="primary"
           SocialSvg={GoogleSvg}
@@ -338,7 +338,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           label={LanguageTranslation("SIGN_UP_CONTINUE_FACEBOOK", language)}
           onPress={facebookLogin}
           disabled={false}
-        />
+        /> */}
         {/* {googleLoading ? 
               <CustomeLoadingButton indicatorColor={Colors.primaryGround900} containerStyle={styles.buttonSocialLoginStyleSignUp} />:
         <ButtonSocialLogin
@@ -424,7 +424,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           onPress={handleNext}
         />
 
-        <View style={{ marginTop: 40, width: "100%" }}>
+        <View style={{ marginTop: 140, width: "100%" }}>
           <Image
             style={{ width: "100%", height: 270 }}
             resizeMode={"cover"}
