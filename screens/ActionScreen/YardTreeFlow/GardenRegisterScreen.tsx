@@ -168,7 +168,7 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
           });
         });
         await completeUserAction({
-          variables: { userActionItemId: userActionList[0]?.id },
+          variables: { objectId: treeIdIs,userActionItemId: userActionList[0]?.id },
           refetchQueries: [GET_PROGRAM_TRACK_ACTIONS, GET_PROGRAM_TRACKS],
         });
         analytics.track('action item - object creation completed', {

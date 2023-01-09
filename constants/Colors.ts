@@ -62,6 +62,7 @@ export default {
   disableButton: '#F6EEE7',
   secondrySkyGround: '#D3EEEE',
   faloralWhite: '#F8F7F4',
+  BorderColor:'#5F6368',
 
   // Sprint 17
   darkGray: '#1E1E1E',
