@@ -127,7 +127,6 @@ const FormDownload: React.FC = () => {
       });
       const date = new Date();
       const Current_Date = toJSONLocal(date)
-      console.log(Current_Date);
       const uri =
         Platform.OS === "ios"
           ? FileSystem.cacheDirectory + `${formName}.xlsx`
