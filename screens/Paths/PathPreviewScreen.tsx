@@ -271,13 +271,13 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
                     <TouchableOpacity style={styles.previewBackButton} onPress={handleBack}>
                         <BackWhite width={24} />
                     </TouchableOpacity>
-                    {Data?.partnerTrue?.nodes?.length > 1 ? 
+                    {getPartnerUser(Data, "TrackPatners")?.length > 1 ? 
                         <View style={styles.positionView}>
                             <Text style={[styles.trackTitleText]}
                                 numberOfLines={2}>
                                 {Data?.localeStrings?.name}
                             </Text>
-                            {Data?.partnerTrue?.nodes?.length > 1 ?
+                            {getPartnerUser(Data, "TrackPatners")?.length > 1 ?
                                 <Text style={[styles.partnerTitleText]}>
                                     {`${LanguageTranslation(
                                     "PATH_IN_PARTNERSHIP",
@@ -308,7 +308,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
                         </Text>
                         </View>
                     }
-                    {Data?.partnerTrue?.nodes?.length > 1 ?
+                    {getPartnerUser(Data, "TrackPatners")?.length > 1 ?
                         <View style={{ marginTop: Data?.localeStrings?.name?.length>=21 ? 56 : 46 }}>
                             <TrackPatners
                                 labelStyle={[

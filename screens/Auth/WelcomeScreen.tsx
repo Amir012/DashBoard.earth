@@ -313,12 +313,52 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
       .then((response) => response.json())
       .then((responseJson) => {
         if(responseJson){
-          let state = responseJson.results[0].address_components.filter((x:any) => x.types.filter((t:any) => t == 'administrative_area_level_1').length > 0)[0].short_name;
-          let city = responseJson.results[0].address_components.filter((x:any) => x.types.filter((t:any) => t == 'locality').length > 0)[0].short_name;
-          let county = responseJson.results[0].address_components.filter((x:any) => x.types.filter((t:any) => t == 'administrative_area_level_2').length > 0)[0].short_name;
-          let address1 = responseJson.results[0].address_components.filter((x:any) => x.types.filter((t:any) => t == 'street_number').length > 0)[0].short_name + " "+ responseJson.results[0].address_components.filter((x:any) => x.types.filter((t:any) => t == 'route').length > 0)[0].short_name;
-          let address3 = responseJson.results[0].address_components.filter((x:any) => x.types.filter((t:any) => t == 'neighborhood').length > 0)[0].short_name;
+          let state = responseJson?.results[0]?.address_components?.filter(
+            (x: any) =>
+              x?.types?.filter((t: any) => t == "administrative_area_level_1")
+                .length > 0
+          )[0]?.short_name;
+          let city = responseJson?.results[0]?.address_components?.filter(
+            (x: any) => x?.types?.filter((t: any) => t == "locality").length > 0
+          )[0]?.short_name;
+          let county = responseJson?.results[0]?.address_components?.filter(
+            (x: any) =>
+              x?.types?.filter((t: any) => t == "administrative_area_level_2")
+                .length > 0
+          )[0]?.short_name;
+          let address1 = "";
+          if(responseJson?.results[0]?.address_components?.filter(
+            (x: any) =>
+              x?.types?.filter((t: any) => t == "street_number" || t == "premise").length > 0
+          )[0]?.short_name){
+            address1 = responseJson?.results[0]?.address_components?.filter(
+              (x: any) =>
+                x?.types?.filter((t: any) => t == "street_number" || t == "premise").length > 0
+            )[0]?.short_name
+          }else{
+            address1 = responseJson?.results[1]?.address_components?.filter(
+              (x: any) =>
+                x?.types?.filter((t: any) => t == "street_number" || t == "premise").length > 0
+            )[0]?.short_name
+          }
   
+          if(responseJson?.results[0]?.address_components.filter(
+            (x: any) => x?.types?.filter((t: any) => t == "route" || t == "sublocality_level_2").length > 0
+          )[0]?.short_name){
+            address1 = address1 + " " +responseJson?.results[0]?.address_components.filter(
+              (x: any) => x?.types?.filter((t: any) => t == "route" || t == "sublocality_level_2").length > 0
+            )[0]?.short_name
+          }else{
+            address1 = address1 + " " + responseJson?.results[1]?.address_components.filter(
+              (x: any) => x?.types?.filter((t: any) => t == "route" || t == "sublocality_level_2").length > 0
+            )[0]?.short_name
+          }        
+          let address3 = responseJson?.results[0]?.address_components?.filter(
+            (x: any) => x?.types?.filter((t: any) => t == "neighborhood").length > 0
+          )[0]?.short_name || responseJson?.results[1]?.address_components?.filter(
+            (x: any) => x?.types?.filter((t: any) => t == "neighborhood").length > 0
+          )[0]?.short_name
+
           setAddressLine1(address1 || "");
           setAddressLine2("");
           setAddressLine3(address3 || "");

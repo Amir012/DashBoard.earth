@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState } from "react";
 import {
   View,
   Text,
@@ -7,46 +7,55 @@ import {
   ScrollView,
   KeyboardAvoidingView,
   Platform,
-} from 'react-native';
-import * as Location from 'expo-location';
-import { locationStyle, styles } from './styles';
-import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
-import { LanguageData, LoggedInUserId, UserInfo, UserSavedLocation } from 'services/state';
-import { LanguageTranslation } from 'utils/LanguageData';
-import CustomBackButton from 'screens/youScreen/components/CustomBackButton';
-import Input from 'components/Input';
-import { ActivityIndicator, TextInput } from 'react-native-paper';
-import Colors from 'constants/Colors';
-import Button from 'components/Button';
-import { useMutation, useQuery } from '@apollo/client';
+} from "react-native";
+import * as Location from "expo-location";
+import { locationStyle, styles } from "./styles";
+import { useRecoilState, useRecoilValue, useSetRecoilState } from "recoil";
+import {
+  LanguageData,
+  LoggedInUserId,
+  UserInfo,
+  UserSavedLocation,
+} from "services/state";
+import { LanguageTranslation } from "utils/LanguageData";
+import CustomBackButton from "screens/youScreen/components/CustomBackButton";
+import Input from "components/Input";
+import { ActivityIndicator, TextInput } from "react-native-paper";
+import Colors from "constants/Colors";
+import Button from "components/Button";
+import { useMutation, useQuery } from "@apollo/client";
 import {
   CURRENT_USER_DATA,
   GET_USER_ADDRESS,
   UPDATE_USER,
   UPDATE_USER_PROFILE_DATA,
-} from 'modules/Auth';
-import LoadingButton from 'components/LoadinButton';
-import CustomLocationInput from 'screens/Auth/component/CustomLocationInput';
-import { CREATE_USER_ADDRESS, UPDATE_USER_ADDRESS, UPDATE_USER_ADDRESS_CITY_STATE } from 'modules/Actions';
-import { GET_PROGRAM_TRACKS } from 'modules/Program';
+} from "modules/Auth";
+import LoadingButton from "components/LoadinButton";
+import CustomLocationInput from "screens/Auth/component/CustomLocationInput";
+import {
+  CREATE_USER_ADDRESS,
+  UPDATE_USER_ADDRESS,
+  UPDATE_USER_ADDRESS_CITY_STATE,
+} from "modules/Actions";
+import { GET_PROGRAM_TRACKS } from "modules/Program";
 
 interface Props {
-  navigation: any
+  navigation: any;
 }
 
 const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
   const data = useRecoilValue<any>(UserInfo);
   const language = useRecoilState(LanguageData);
-  const [firstName, setFirstName] = useState('');
-  const [lastName, setLastName] = useState('');
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
   const [selectedAddress, setSelectedAddress] = useState<any>();
   const setLocation = useSetRecoilState(UserSavedLocation);
-  const [email, setEmail] = useState('');
+  const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [Coordinates, setCoordinates] = useState<any>(null);
-  const [zipCode, setZip] = useState('');
-  const [zipError, setZipError] = useState('');
-  const [apt, setApt] = useState('');
+  const [zipCode, setZip] = useState("");
+  const [zipError, setZipError] = useState("");
+  const [apt, setApt] = useState("");
   const [focus, setFocus] = useState(false);
   const [stateName, setStateName] = useState("");
   const [cityNameIs, setCityNameIs] = useState("");
@@ -64,15 +73,15 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
   const { data: userData, loading: loadingUserData } = useQuery(
     CURRENT_USER_DATA,
     {
-      fetchPolicy: 'network-only',
+      fetchPolicy: "network-only",
     }
   );
-  const { data: userAddressData, } = useQuery(GET_USER_ADDRESS, {
+  const { data: userAddressData } = useQuery(GET_USER_ADDRESS, {
     variables: { userId: loggedInUserId },
     fetchPolicy: "network-only",
   });
 
-  const createUserAddressFun =  async() => {
+  const createUserAddressFun = async () => {
     (async () => {
       let { status } = await Location.requestForegroundPermissionsAsync();
       if (status === "granted") {
@@ -81,7 +90,8 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
           longitude: userData?.getCurrentUser?.userSetting?.location?.y,
         };
         const place = await Location.reverseGeocodeAsync(keys);
-        let addressLineOne = place[0]?.name + ',' + place[0]?.city + ',' + place[0]?.country
+        let addressLineOne =
+          place[0]?.name + "," + place[0]?.city + "," + place[0]?.country;
         await createUserAddress({
           variables: {
             addressLine3: addressLine3,
@@ -93,37 +103,86 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
             addressLine1: addressLine1 === "" ? addressLineOne : addressLine1,
             other: apt,
           },
-          refetchQueries:[GET_USER_ADDRESS]
+          refetchQueries: [GET_USER_ADDRESS],
         });
-        getCityName(userData?.getCurrentUser?.userSetting?.location?.x,userData?.getCurrentUser?.userSetting?.location?.y)
+        getCityName(
+          userData?.getCurrentUser?.userSetting?.location?.x,
+          userData?.getCurrentUser?.userSetting?.location?.y
+        );
       }
     })();
-  }
+  };
 
-  const getCityName = async(lat:any, lng:any) => {
-    await fetch('https://maps.googleapis.com/maps/api/geocode/json?address=' + lat + ',' + lng + '&key=AIzaSyAUyfI0da05cjaZ6B5zusJ9eqs00AIfakw')
-    .then((response) => response.json())
-    .then((responseJson) => {
-      let state = responseJson.results[0].address_components.filter((x:any) => x.types.filter((t:any) => t == 'administrative_area_level_1').length > 0)[0].short_name;
-      let city = responseJson.results[0].address_components.filter((x:any) => x.types.filter((t:any) => t == 'locality').length > 0)[0].short_name;
-      let county = responseJson.results[0].address_components.filter((x:any) => x.types.filter((t:any) => t == 'administrative_area_level_2').length > 0)[0].short_name;
-      let address1 = responseJson.results[0].address_components.filter((x:any) => x.types.filter((t:any) => t == 'street_number').length > 0)[0].short_name + " "+ responseJson.results[0].address_components.filter((x:any) => x.types.filter((t:any) => t == 'route').length > 0)[0].short_name;
-      let address3 = responseJson.results[0].address_components.filter((x:any) => x.types.filter((t:any) => t == 'neighborhood').length > 0)[0].short_name;
+  const getCityName = async (lat: any, lng: any) => {
+    await fetch(
+      "https://maps.googleapis.com/maps/api/geocode/json?address=" +
+        lat +
+        "," +
+        lng +
+        "&key=AIzaSyAUyfI0da05cjaZ6B5zusJ9eqs00AIfakw"
+    )
+      .then((response) => response.json())
+      .then((responseJson) => {
+        let state = responseJson?.results[0]?.address_components?.filter(
+          (x: any) =>
+            x?.types?.filter((t: any) => t == "administrative_area_level_1")
+              .length > 0
+        )[0]?.short_name;
+        let city = responseJson?.results[0]?.address_components?.filter(
+          (x: any) => x?.types?.filter((t: any) => t == "locality").length > 0
+        )[0]?.short_name;
+        let county = responseJson?.results[0]?.address_components?.filter(
+          (x: any) =>
+            x?.types?.filter((t: any) => t == "administrative_area_level_2")
+              .length > 0
+        )[0]?.short_name;
+        let address1 = "";
+        if(responseJson?.results[0]?.address_components?.filter(
+          (x: any) =>
+            x?.types?.filter((t: any) => t == "street_number" || t == "premise").length > 0
+        )[0]?.short_name){
+          address1 = responseJson?.results[0]?.address_components?.filter(
+            (x: any) =>
+              x?.types?.filter((t: any) => t == "street_number" || t == "premise").length > 0
+          )[0]?.short_name
+        }else{
+          address1 = responseJson?.results[1]?.address_components?.filter(
+            (x: any) =>
+              x?.types?.filter((t: any) => t == "street_number" || t == "premise").length > 0
+          )[0]?.short_name
+        }
 
-      setAddressLine1(address1 || "");
-      setAddressLine2("");
-      setAddressLine3(address3 || "");
-      setCountyProvince(county || "");
-      setStateName(state || "");
-      setCityNameIs(city || "")
-    })
-  }
+        if(responseJson?.results[0]?.address_components.filter(
+          (x: any) => x?.types?.filter((t: any) => t == "route" || t == "sublocality_level_2").length > 0
+        )[0]?.short_name){
+          address1 = address1 + " " +responseJson?.results[0]?.address_components.filter(
+            (x: any) => x?.types?.filter((t: any) => t == "route" || t == "sublocality_level_2").length > 0
+          )[0]?.short_name
+        }else{
+          address1 = address1 + " " + responseJson?.results[1]?.address_components.filter(
+            (x: any) => x?.types?.filter((t: any) => t == "route" || t == "sublocality_level_2").length > 0
+          )[0]?.short_name
+        }        
+        let address3 = responseJson?.results[0]?.address_components?.filter(
+          (x: any) => x?.types?.filter((t: any) => t == "neighborhood").length > 0
+        )[0]?.short_name || responseJson?.results[1]?.address_components?.filter(
+          (x: any) => x?.types?.filter((t: any) => t == "neighborhood").length > 0
+        )[0]?.short_name
+
+        setAddressLine1(address1 || "");
+        setAddressLine2("");
+        setAddressLine3(address3 || "");
+        setCountyProvince(county || "");
+        setStateName(state || "");
+        setCityNameIs(city || "");
+      });
+  };
 
   useEffect(() => {
     if (userData && userAddressData) {
-      if(userAddressData?.user?.addressesByOwnerId?.nodes?.length <= 0){
+      if (userAddressData?.user?.addressesByOwnerId?.nodes?.length <= 0) {
         createUserAddressFun();
-        return
+        return;
       }
       let location = {
         lat: userData?.getCurrentUser?.userSetting?.location?.x,
@@ -133,11 +192,22 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
       setFirstName(userData?.getCurrentUser?.userSetting?.firstName);
       setLastName(userData?.getCurrentUser?.userSetting?.lastName);
       setEmail(userData?.getCurrentUser?.emailsByOwnerId?.nodes[0]?.email);
-      setSelectedAddress(userAddressData?.user?.addressesByOwnerId?.nodes[0]?.addressLine1+","+userAddressData?.user?.addressesByOwnerId?.nodes[0]?.countyProvince+","+userAddressData?.user?.addressesByOwnerId?.nodes[0]?.state);
-      setUserAddressUpdateId(userAddressData?.user?.addressesByOwnerId?.nodes[0]?.id);
+      setSelectedAddress(
+        userAddressData?.user?.addressesByOwnerId?.nodes[0]?.addressLine1 +
+          "," +
+          userAddressData?.user?.addressesByOwnerId?.nodes[0]?.countyProvince +
+          "," +
+          userAddressData?.user?.addressesByOwnerId?.nodes[0]?.state
+      );
+      setUserAddressUpdateId(
+        userAddressData?.user?.addressesByOwnerId?.nodes[0]?.id
+      );
       setZip(userAddressData?.user?.addressesByOwnerId?.nodes[0]?.postcode);
       setApt(userAddressData?.user?.addressesByOwnerId?.nodes[0]?.other);
-      getCityName(userData?.getCurrentUser?.userSetting?.location?.x, userData?.getCurrentUser?.userSetting?.location?.y)
+      getCityName(
+        userData?.getCurrentUser?.userSetting?.location?.x,
+        userData?.getCurrentUser?.userSetting?.location?.y
+      );
     }
   }, [userData, loadingUserData, userAddressData]);
 
@@ -150,8 +220,8 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
 
   const updateProfile = async () => {
     if (!zipCode) {
-      setZipError(LanguageTranslation("ENTER_ADDRESS_INVALID", language[0]))
-      return
+      setZipError(LanguageTranslation("ENTER_ADDRESS_INVALID", language[0]));
+      return;
     }
     setLoading(true);
     await updateUserAddress({
@@ -164,9 +234,9 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
         ownerId: userData?.getCurrentUser?.id,
         postCode: zipCode,
         updateAddressId: userAddressUpdateId,
-        other: apt
+        other: apt,
       },
-      refetchQueries:[GET_PROGRAM_TRACKS]
+      refetchQueries: [GET_PROGRAM_TRACKS],
     });
     await updateProfileData({
       variables: {
@@ -176,13 +246,13 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
         firstName,
         zip: parseInt(zipCode) || 0,
         location: {
-          type: 'Point',
+          type: "Point",
           coordinates: [Coordinates?.lat, Coordinates?.lng],
         },
       },
     }).then((response) => {
       let locationData = {
-        type: 'Point',
+        type: "Point",
         coordinates: [Coordinates?.lat, Coordinates?.lng],
       };
       setLocation(locationData);
@@ -194,37 +264,39 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
         userId: userData?.getCurrentUser?.id,
       },
       refetchQueries: [CURRENT_USER_DATA, GET_PROGRAM_TRACKS],
-    })
+    });
     navigation.goBack();
     setLoading(false);
   };
   const setUserLocation = (data: any, details: any) => {
-    setSelectedAddress(data?.description)
+    setSelectedAddress(data?.description);
     const zipResult = details?.address_components.find(
-      (addressComponent: any) =>
-        addressComponent.types.includes('postal_code')
+      (addressComponent: any) => addressComponent.types.includes("postal_code")
     )?.short_name;
     const Coords = details?.geometry?.location;
     setCoordinates(Coords);
     if (zipResult) {
       setZip(zipResult);
-      setZipError("")
+      setZipError("");
     } else {
-      setZip('');
-      setZipError("")
+      setZip("");
+      setZipError("");
     }
-    getCityName(details?.geometry?.location?.lat, details?.geometry?.location?.lng);
+    getCityName(
+      details?.geometry?.location?.lat,
+      details?.geometry?.location?.lng
+    );
   };
   return (
     <View style={styles.resetPasswordMain}>
       <KeyboardAvoidingView
         style={styles.resetPasswordMain}
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        behavior={Platform.OS === "ios" ? "padding" : undefined}
       >
         {loadingUserData ? (
           <ActivityIndicator
             color={Colors.boldGreenGround}
-            size='small'
+            size="small"
             style={{ flex: 1 }}
           />
         ) : (
@@ -232,7 +304,7 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
             style={styles.resetPasswordScroll}
             bounces={false}
             showsVerticalScrollIndicator={false}
-            keyboardShouldPersistTaps='always'
+            keyboardShouldPersistTaps="always"
           >
             <CustomBackButton
               onPress={handleBackNavigation}
@@ -240,62 +312,62 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
             />
             {userData?.getCurrentUser?.displayName && (
               <Text style={styles.resetPasswordTitle}>{`${LanguageTranslation(
-                'HEY',
+                "HEY",
                 language[0]
               )} ${userData?.getCurrentUser?.displayName}`}</Text>
             )}
             <View style={{ flex: 1 }}>
               <ImageBackground
                 style={styles.detailBackImg}
-                source={require('../../assets/images/YouBackground.png')}
+                source={require("../../assets/images/YouBackground.png")}
               >
                 <Image
                   style={styles.resetPasswordUserProfile}
-                  resizeMode='cover'
+                  resizeMode="cover"
                   source={
                     data?.getCurrentUser?.profilePicture
                       ? { uri: data?.getCurrentUser?.profilePicture?.url }
-                      : require('../../assets/images/confirmation.png')
+                      : require("../../assets/images/confirmation.png")
                   }
                 />
                 <Input
-                  label={'Enter First Name'}
+                  label={"Enter First Name"}
                   inputStyle={styles.inputTwo}
                   value={firstName}
                   onChangeText={(text) => setFirstName(text)}
                   autoFocus
                 />
                 <Input
-                  label={'Enter Last Name'}
+                  label={"Enter Last Name"}
                   inputStyle={styles.input}
                   value={lastName}
                   onChangeText={(text) => setLastName(text)}
                 />
                 <Input
                   right={
-                    <TextInput.Icon name={'email'} color={Colors.iconGray} />
+                    <TextInput.Icon name={"email"} color={Colors.iconGray} />
                   }
-                  label={'Enter Email'}
+                  label={"Enter Email"}
                   editable={false}
                   inputStyle={styles.input}
                   value={email}
                   onChangeText={setEmail}
-                  keyboardType='email-address'
+                  keyboardType="email-address"
                   colorProp={"#D3D3D3"}
                   outlineColor={"#D3D3D3"}
                   textColorProp={Colors.suvaGray}
                 />
                 <View style={styles.InputRowView}>
                   <TextInput
-                    mode='outlined'
-                    autoCapitalize='none'
-                    label={LanguageTranslation('APT', language[0])}
+                    mode="outlined"
+                    autoCapitalize="none"
+                    label={LanguageTranslation("APT", language[0])}
                     value={apt}
                     outlineColor={Colors.iconGray}
                     activeOutlineColor={Colors.boldBlue}
-                    underlineColor='transparent'
-                    activeUnderlineColor='transparent'
-                    underlineColorAndroid='transparent'
+                    underlineColor="transparent"
+                    activeUnderlineColor="transparent"
+                    underlineColorAndroid="transparent"
                     placeholderTextColor={Colors.primaryGround900}
                     onChangeText={(text) => setApt(text)}
                     style={styles.welcomeInputApt}
@@ -309,15 +381,15 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
                     }}
                   />
                   <TextInput
-                    mode='outlined'
-                    autoCapitalize='none'
-                    label={LanguageTranslation('ZIP', language[0])}
-                    value={zipCode === '0' ? '' : zipCode}
+                    mode="outlined"
+                    autoCapitalize="none"
+                    label={LanguageTranslation("ZIP", language[0])}
+                    value={zipCode === "0" ? "" : zipCode}
                     outlineColor={Colors.iconGray}
                     activeOutlineColor={Colors.boldBlue}
-                    underlineColor='transparent'
-                    activeUnderlineColor='transparent'
-                    underlineColorAndroid='transparent'
+                    underlineColor="transparent"
+                    activeUnderlineColor="transparent"
+                    underlineColorAndroid="transparent"
                     placeholderTextColor={Colors.primaryGround900}
                     onChangeText={(text) => setZip(text)}
                     style={styles.welcomeInputZip}
@@ -331,12 +403,17 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
                     }}
                   />
                 </View>
-                {zipError !== "" && <Text style={styles.zipErrorText}>{zipError}</Text>}
+                {zipError !== "" && (
+                  <Text style={styles.zipErrorText}>{zipError}</Text>
+                )}
                 <>
                   {focus ? (
                     <>
                       <CustomLocationInput
-                        placeholder={LanguageTranslation('STREET_ADDRESS', language)}
+                        placeholder={LanguageTranslation(
+                          "STREET_ADDRESS",
+                          language
+                        )}
                         onPress={(data: any, details: any) =>
                           setUserLocation(data, details)
                         }
@@ -344,20 +421,25 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
                         textInputProps={{
                           clearButtonMode: false,
                           autoFocus: true,
-                          onChangeText: (text: any) => { setZip(""), setZipError("") }
+                          onChangeText: (text: any) => {
+                            setZip(""), setZipError("");
+                          },
                         }}
                       />
                     </>
                   ) : (
                     <Input
-                      label={selectedAddress ? selectedAddress : LanguageTranslation('STREET_ADDRESS', language)}
+                      label={
+                        selectedAddress
+                          ? selectedAddress
+                          : LanguageTranslation("STREET_ADDRESS", language)
+                      }
                       inputStyle={styles.input}
                       value={selectedAddress}
                       onFocus={() => setFocus(true)}
                     />
                   )}
                 </>
-
               </ImageBackground>
             </View>
             {loading ? (
@@ -365,7 +447,7 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
             ) : (
               <Button
                 disabled={!lastName || !firstName}
-                label={LanguageTranslation('DONE', language[0])}
+                label={LanguageTranslation("DONE", language[0])}
                 style={styles.resetPasswordBtnOne}
                 onPress={() => updateProfile()}
               />
