@@ -37,7 +37,7 @@ const FormDownload: React.FC = () => {
       fetchPolicy: "network-only",
     }
   );
-  // console.log(error,data,loggedInUserId);
+
   useEffect(() => {
     (async () => {
       const userId: any = await AsyncStorage.getItem("USER_ID");
@@ -46,6 +46,7 @@ const FormDownload: React.FC = () => {
       }
     })();
   }, []);
+
   useEffect(() => {
     if (data && !loading) {
       let arrayIs: any = [];
@@ -73,6 +74,12 @@ const FormDownload: React.FC = () => {
       setFormDataList(finalArray);
     }
   }, [data, loading]);
+
+  function toJSONLocal(date:any) {
+    let local = new Date(date);
+    local.setMinutes(date?.getMinutes() - date?.getTimezoneOffset());
+    return local?.toJSON()?.slice(0, 10);
+  }
 
   const Share = (formData: any) => {
     let result: any = {};
@@ -118,7 +125,9 @@ const FormDownload: React.FC = () => {
         type: "base64",
         bookType: "xlsx",
       });
-      const Current_Date = moment().format("MM/DD/YYY");
+      const date = new Date();
+      const Current_Date = toJSONLocal(date)
+      console.log(Current_Date);
       const uri =
         Platform.OS === "ios"
           ? FileSystem.cacheDirectory + `${formName}.xlsx`
