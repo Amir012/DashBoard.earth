@@ -351,16 +351,18 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
       setEmailError(LanguageTranslation("email_incorrect_format", language));
       return;
     }
-    await login({ variables: { email, password } }).then(async (response: any) => {
-      await AsyncStorage.setItem(
-        ACCESS_TOKEN,
-        response?.data?.login?.apiToken?.accessToken
-      );
-      await AsyncStorage.setItem(
-        "USER_ID",
-        response?.data?.login?.apiToken?.userId
-      );
-    });;
+    await login({ variables: { email, password } }).then(
+      async (response: any) => {
+        await AsyncStorage.setItem(
+          ACCESS_TOKEN,
+          response?.data?.login?.apiToken?.accessToken
+        );
+        await AsyncStorage.setItem(
+          "USER_ID",
+          response?.data?.login?.apiToken?.userId
+        );
+      }
+    );
   }, [email, password]);
 
   const appleLogin = async () => {
@@ -372,6 +374,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
           AppleAuthentication.AppleAuthenticationScope.EMAIL,
         ],
       });
+
       Segment?.cio?.trackAnonymous({
         name: "Apple SignIn",
         data: {
@@ -467,12 +470,12 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
         const userId =
           loginResponse?.login?.apiToken?.userId ||
           loginResponse?.socialSignon?.result?.apitoken?.userId;
-      getUserEmail({ variables: { userId } });
-      userAddress({
-        variables: {
-          userId,
-        },
-      }); 
+        getUserEmail({ variables: { userId } });
+        userAddress({
+          variables: {
+            userId,
+          },
+        });
       }
     }
   }, [loginResponseSocial, loginResponseSimple]);
@@ -520,22 +523,22 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
   const loginErrorHandle = (loginResponse: any) => {
     let error = false;
     if (!loginResponseSocial) {
-          if (!loginResponse?.login?.apiToken) {
-            setLoading(false);
-            alert("Error" + " Invalid email or password");
-            error = true;
-            setLoading(false);
-          }
-        } else {
-          if (!loginResponse?.socialSignon?.result?.apitoken) {
-            setLoading(false);
-            alert("Error" + " Invalid email or password");
-            error = true;
-            setLoading(false);
-          }
+      if (!loginResponse?.login?.apiToken) {
+        setLoading(false);
+        alert("Error" + " Invalid email or password");
+        error = true;
+        setLoading(false);
+      }
+    } else {
+      if (!loginResponse?.socialSignon?.result?.apitoken) {
+        setLoading(false);
+        alert("Error" + " Invalid email or password");
+        error = true;
+        setLoading(false);
+      }
     }
     return error;
-  }
+  };
 
   useEffect(() => {
     (async () => {
@@ -579,7 +582,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
           try {
             permission = await Notifications.requestPermissionsAsync();
             token = (await Notifications.getDevicePushTokenAsync()).data;
-          } catch { }
+          } catch {}
           if (permission?.status === "granted") {
             analytics.people_set({ $notifcations_preferences: "yes" });
             Segment?.cio?.identify(userId, {
@@ -588,7 +591,9 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
               email: email,
             });
             if (token !== "") {
-              Segment?.cio?.addDevice(userId, token, platform, { primary: true });
+              Segment?.cio?.addDevice(userId, token, platform, {
+                primary: true,
+              });
             }
           } else if (permission?.status === "denied") {
             analytics.people_set({ $notifcations_preferences: "no" });
@@ -714,7 +719,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
               )}
             </>
           ) : null}
-          <Text style={styles.orCenterText}>- or -</Text>
+          <Text style={styles.orCenterText}>{Platform.OS === "ios" && '- or -'}</Text>
           <Input
             right={<TextInput.Icon name={"email"} color={Colors.iconGray} />}
             label={LanguageTranslation("EMAIL", language)}

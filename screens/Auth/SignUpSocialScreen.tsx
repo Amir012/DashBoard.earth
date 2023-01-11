@@ -73,34 +73,38 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
   const [createUserSettings] = useMutation<unknown>(
     CREATE_USER_SETTINGS_AND_PROFILE
   );
-  const [socialRegister,{data:SocialResponse}]:any = useMutation<LoginResponse>(SOCIAL_LOGIN_NEW);
+  const [socialRegister, { data: SocialResponse }]: any =
+    useMutation<LoginResponse>(SOCIAL_LOGIN_NEW);
 
   const [userAddress, { data: userAddressData, error: userAddressError }] =
-  useLazyQuery(GET_USER_ADDRESS, {
-    fetchPolicy: "network-only",
-  });
-
+    useLazyQuery(GET_USER_ADDRESS, {
+      fetchPolicy: "network-only",
+    });
   const [sendEmail] = useMutation<unknown>(SEND_EMAIL_VERIFICATION);
   const [createMembership] = useMutation(CREATE_MEMBERSHIP_MUTATION);
-
   const handleNext = () => {
     navigation.navigate("SignUp");
   };
-
-  const signIn = async () => {
-  };
-
-    useEffect(()=>{
-    if(SocialResponse){
+  const signIn = async () => {};
+  useEffect(() => {
+    if (SocialResponse) {
       (async () => {
-        await userAddress({ variables: { userId: SocialResponse?.socialSignon?.result?.apitoken?.userId } });
-        await getUserEmail({ variables: { userId: SocialResponse?.socialSignon?.result?.apitoken?.userId } });
+        await userAddress({
+          variables: {
+            userId: SocialResponse?.socialSignon?.result?.apitoken?.userId,
+          },
+        });
+        await getUserEmail({
+          variables: {
+            userId: SocialResponse?.socialSignon?.result?.apitoken?.userId,
+          },
+        });
       })();
     }
-  },[SocialResponse])
+  }, [SocialResponse]);
 
-  useEffect(()=>{
-    if(userEmail && userAddressData){
+  useEffect(() => {
+    if (userEmail && userAddressData) {
       successCallFun(
         SocialResponse,
         userEmail?.user?.emailsByOwnerId?.nodes[0]?.email,
@@ -108,7 +112,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         userEmail?.getCurrentUser?.userSetting?.lastName
       );
     }
-  },[userEmail, userAddressData, userAddressError])
+  }, [userEmail, userAddressData, userAddressError]);
 
   const signUpSuccess = (
     response: any,
@@ -119,7 +123,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
     (async () => {
       if (response) {
         const { userId, accessToken } =
-        response?.socialSignon?.result?.apitoken;
+          response?.socialSignon?.result?.apitoken;
         Segment?.cio?.identify(userId, {
           first_name: firstName,
           last_name: lastName,
@@ -134,10 +138,17 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           query: USER_ID,
           data: { getCurrentUserId: userId },
         });
-        if(response?.socialSignon?.result?.isNewUser){
-          const displayName = `${firstName} ${lastName?.charAt(0).toUpperCase()}`;
+        if (response?.socialSignon?.result?.isNewUser) {
+          const displayName = `${firstName} ${lastName
+            ?.charAt(0)
+            .toUpperCase()}`;
           await createUserSettings({
-            variables: { userId, displayName: displayName || "", firstName: firstName || "", lastName: lastName || "" },
+            variables: {
+              userId,
+              displayName: displayName || "",
+              firstName: firstName || "",
+              lastName: lastName || "",
+            },
           })
             .then(async (res: any) => {
               analytics.identify(userId);
@@ -160,13 +171,13 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
             .catch((error) =>
               alert("createUserSettings error" + JSON.stringify(error))
             );
-        }else{
-          if(userAddressData?.user?.addressesByOwnerId?.nodes?.length <= 0){
+        } else {
+          if (userAddressData?.user?.addressesByOwnerId?.nodes?.length <= 0) {
             navigation.navigate("WelcomeScreen", {
               Previous_Screen: "LAWin",
               userSettingId: null,
             });
-          }else{
+          } else {
             navigation.replace("Root");
           }
         }
@@ -186,28 +197,33 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           AppleAuthentication.AppleAuthenticationScope.EMAIL,
         ],
       });
-      Segment?.cio?.trackAnonymous({
-        name: "Apple SignUp",
-        data: {
-          email: credential?.email || "",
-          code: credential?.user,
-        },
-      });
+      if (credential?.email == null) {
+        setLoading(false);
+        navigation.navigate("GetEmailScreen", {
+          Social_SignUp_Data: credential,
+        });
+        return;
+      }
       socialRegister({
         variables: {
           email: credential?.email || "",
           socialType: "APPLE",
           socialid: credential?.user,
         },
-      }).then(async(response:any)=>{
-        await AsyncStorage.setItem(ACCESS_TOKEN, response?.data?.socialSignon?.result?.apitoken?.accessToken);
-        await AsyncStorage.setItem("USER_ID", response?.data?.socialSignon?.result?.apitoken?.userId);
-      })
+      }).then(async (response: any) => {
+        await AsyncStorage.setItem(
+          ACCESS_TOKEN,
+          response?.data?.socialSignon?.result?.apitoken?.accessToken
+        );
+        await AsyncStorage.setItem(
+          "USER_ID",
+          response?.data?.socialSignon?.result?.apitoken?.userId
+        );
+      });
     } catch (e: any) {
       setLoading(false);
     }
   };
-
   const successCallFun = (
     response: any,
     userEmail: any,
@@ -273,8 +289,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
     })();
   };
 
-  const facebookLogin = async () => {
-  };
+  const facebookLogin = async () => {};
 
   const googleLogin = async () => {
     setGoogleLoading(true);
@@ -398,24 +413,30 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         //   disabled={false}
         // />
         null} */}
-        {loading ? 
-              <CustomeLoadingButton indicatorColor={Colors.primaryGround900} containerStyle={{
-                marginTop: 20,
-                marginHorizontal: 25,
-                padding: 24,
-                backgroundColor: Colors.white,
-              }} />:
-        <ButtonSocialLogin
-          style={styles.buttonSocialLoginStyleSignUp}
-          type="primary"
-          SocialSvg={AppleSvg}
-          labelStyle={styles.buttonTextSocial}
-          label={LanguageTranslation("SIGN_UP_CONTINUE_APPLE", language)}
-          onPress={appleLogin}
-          disabled={false}
-        />}
+        {loading ? (
+          <CustomeLoadingButton
+            indicatorColor={Colors.primaryGround900}
+            containerStyle={{
+              marginTop: 20,
+              marginHorizontal: 25,
+              padding: 24,
+              backgroundColor: Colors.white,
+            }}
+          />
+        ) : (
+          <View>
+            <ButtonSocialLogin
+              style={styles.buttonSocialLoginStyleSignUp}
+              type="primary"
+              SocialSvg={AppleSvg}
+              labelStyle={styles.buttonTextSocial}
+              label={LanguageTranslation("SIGN_UP_CONTINUE_APPLE", language)}
+              onPress={appleLogin}
+              disabled={false}
+            />
+          </View>
+        )}
         <Text style={styles.orCenterText}>- or -</Text>
-
         <Button
           style={[styles.button, { marginHorizontal: 25 }]}
           type="primary"

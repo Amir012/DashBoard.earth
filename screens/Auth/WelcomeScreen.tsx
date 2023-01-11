@@ -348,6 +348,7 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
         <Text style={styles.LaAddressTitle}>
           {LanguageTranslation("ENTER_ADDRESS", language)}
         </Text>
+      
         <Text style={styles.LaAddressDes}>
           {LanguageTranslation("ENTER_ADDRESS_SUB_TITLE", language)}
         </Text>
