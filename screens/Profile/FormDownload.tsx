@@ -1,5 +1,12 @@
 import React, { useEffect, useState } from "react";
-import { View, ScrollView, Text, ImageBackground, Image, Platform } from "react-native";
+import {
+  View,
+  ScrollView,
+  Text,
+  ImageBackground,
+  Image,
+  Platform,
+} from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import Button from "components/Button";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -26,7 +33,7 @@ const FormDownload: React.FC = () => {
   const [getFormUserAnswers, { data, loading, error }] = useLazyQuery(
     GET_FORMS_ANSWERS,
     {
-      variables:{userId: loggedInUserId},
+      variables: { userId: loggedInUserId },
       fetchPolicy: "network-only",
     }
   );
@@ -41,14 +48,14 @@ const FormDownload: React.FC = () => {
   }, []);
   useEffect(() => {
     if (data && !loading) {
-      let arrayIs:any = [];
-      data?.memberships?.nodes?.map(({entity}:any)=>{
-        entity?.formsByOwnerId?.nodes?.map((item:any)=>{
-          item?.userForms?.nodes?.map((value:any)=>{
-            arrayIs.push({...value})
-          })
-        })
-      })
+      let arrayIs: any = [];
+      data?.memberships?.nodes?.map(({ entity }: any) => {
+        entity?.formsByOwnerId?.nodes?.map((item: any) => {
+          item?.userForms?.nodes?.map((value: any) => {
+            arrayIs.push({ ...value });
+          });
+        });
+      });
       const finalArray: any = [];
       const uniqueList = [
         ...new Set(arrayIs?.map((value: any) => value?.formId)),
@@ -56,14 +63,14 @@ const FormDownload: React.FC = () => {
 
       uniqueList?.map((item) => {
         let emptyArray: any = [];
-          arrayIs?.map((formData: any) => {
-            if (formData?.formId === item) {
-              emptyArray.push(formData);
-            }
-          });
+        arrayIs?.map((formData: any) => {
+          if (formData?.formId === item) {
+            emptyArray.push(formData);
+          }
+        });
         finalArray.push({ nodes: [...emptyArray], formId: item });
       });
-      setFormDataList( finalArray);
+      setFormDataList(finalArray);
     }
   }, [data, loading]);
 
@@ -82,23 +89,21 @@ const FormDownload: React.FC = () => {
           result[`${DataIs[i]?.question?.label}`] = DataIs[i]?.text;
         }
         finalResult.push({
-          FormName: item?.form?.name,
           ...result,
-          UserDisplayName: item?.user?.displayName,
           UserFormId: item?.id,
-          FormId: item?.formId,
-          UpdatedAt: moment(item?.updatedAt),
-          Owner: item?.owner?.displayName,
+          "Data/time of submission": moment(item?.updatedAt),
         });
       });
       finalResult.sort(
-        (a: any, b: any) => Date.parse(a?.UpdatedAt) - Date.parse(b?.UpdatedAt)
+        (a: any, b: any) => Date.parse(b?.UpdatedAt) - Date.parse(a?.UpdatedAt)
       );
       let newArray: any = [];
       finalResult.map((item: any) => {
         newArray.push({
           ...item,
-          UpdatedAt: moment(item?.UpdatedAt).format("MM/DD/YYYY - LT"),
+          "Data/time of submission": moment(item?.UpdatedAt).format(
+            "MM/DD/YYYY - LT"
+          ),
         });
       });
       formName =
@@ -113,10 +118,12 @@ const FormDownload: React.FC = () => {
         type: "base64",
         bookType: "xlsx",
       });
-      const Current_Date = new Date();
-      const uri = Platform.OS === "ios" ? FileSystem.cacheDirectory +
-      `${formName}.xlsx` : FileSystem.cacheDirectory +
-      `${Current_Date} Form export for ${formName}.xlsx`;; 
+      const Current_Date = moment().format("MM/DD/YYY");
+      const uri =
+        Platform.OS === "ios"
+          ? FileSystem.cacheDirectory + `${formName}.xlsx`
+          : FileSystem.cacheDirectory +
+            `${Current_Date} Form export for ${formName}.xlsx`;
       FileSystem.writeAsStringAsync(uri, wbout, {
         encoding: FileSystem.EncodingType.Base64,
       });
