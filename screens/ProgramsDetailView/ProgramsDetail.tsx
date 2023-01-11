@@ -443,7 +443,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
             <TouchableOpacity disabled={disableBackClick} style={styles.backButton} onPress={handleBack}>
               <BackWhite width={18} color={Colors.touchResponsiveItems} />
             </TouchableOpacity>
-              {data?.track?.partnerTrue?.nodes?.length > 1? 
+              {getPartnerUser(data?.track, "TrackPatners")?.length > 1? 
                 <View style={styles.positionView}>
                   <Text
                     style={[styles.titleText, Typography.OnboardingType]}

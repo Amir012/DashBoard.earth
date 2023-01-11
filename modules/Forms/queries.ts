@@ -23,34 +23,48 @@ export const GET_FORM_LENGTH = gql`
 `;
 
 export const GET_FORMS_ANSWERS = gql`
-  query formAnswers {
-    userForms(condition: { complete: true }) {
+  query($userId: UUID!) {
+    memberships(condition: { isApproved: true, actorId: $userId }) {
       totalCount
       nodes {
-        user {
-          displayName
-        }
-        updatedAt
-        owner {
-          displayName
-        }
-        id
-        formId
-        form {
-          name
-          formQuestions {
+        entity {
+          formsByOwnerId {
+            totalCount
             nodes {
-              questionOrder
-            }
-          }
-        }
-        userAnswers(orderBy: UPDATED_AT_DESC) {
-          nodes {
-            text
-            question {
-              label
               name
-              questionPrompt
+              ownerId
+              userForms(condition: { complete: true }) {
+                totalCount
+                nodes {
+                  user {
+                    displayName
+                  }
+                  updatedAt
+                  owner {
+                    displayName
+                  }
+                  id
+                  formId
+                  form {
+                    name
+                    formQuestions {
+                      nodes {
+                        questionOrder
+                      }
+                    }
+                  }
+                  userAnswers(orderBy: UPDATED_AT_DESC) {
+                    nodes {
+                      text
+                      question {
+                        label
+                        name
+                        questionPrompt
+                      }
+                    }
+                  }
+                }
+              }
             }
           }
         }

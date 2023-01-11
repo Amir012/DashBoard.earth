@@ -1,5 +1,12 @@
 import React, { useEffect, useState } from "react";
-import { View, ScrollView, Text, ImageBackground, Image } from "react-native";
+import {
+  View,
+  ScrollView,
+  Text,
+  ImageBackground,
+  Image,
+  Platform,
+} from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import Button from "components/Button";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -7,7 +14,7 @@ import { useLazyQuery } from "@apollo/client";
 import Colors from "constants/Colors";
 import { LanguageTranslation } from "utils/LanguageData";
 import { useRecoilValue } from "recoil";
-import { LanguageData, UserInfo } from "services/state";
+import { LanguageData, LoggedInUserId, UserInfo } from "services/state";
 import XLSX from "xlsx";
 import * as FileSystem from "expo-file-system";
 import * as Sharing from "expo-sharing";
@@ -20,14 +27,17 @@ import moment from "moment";
 const FormDownload: React.FC = () => {
   const userdata = useRecoilValue<any>(UserInfo);
   const navigation = useNavigation<any>();
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
   const language = useRecoilValue(LanguageData);
   const [formDataList, setFormDataList] = useState<any>(null);
-  const [getFormUserAnswers, { data, loading }] = useLazyQuery(
+  const [getFormUserAnswers, { data, loading, error }] = useLazyQuery(
     GET_FORMS_ANSWERS,
     {
+      variables: { userId: loggedInUserId },
       fetchPolicy: "network-only",
     }
   );
+
   useEffect(() => {
     (async () => {
       const userId: any = await AsyncStorage.getItem("USER_ID");
@@ -36,15 +46,25 @@ const FormDownload: React.FC = () => {
       }
     })();
   }, []);
+
   useEffect(() => {
     if (data && !loading) {
+      let arrayIs: any = [];
+      data?.memberships?.nodes?.map(({ entity }: any) => {
+        entity?.formsByOwnerId?.nodes?.map((item: any) => {
+          item?.userForms?.nodes?.map((value: any) => {
+            arrayIs.push({ ...value });
+          });
+        });
+      });
       const finalArray: any = [];
       const uniqueList = [
-        ...new Set(data?.userForms?.nodes?.map((value: any) => value?.formId)),
+        ...new Set(arrayIs?.map((value: any) => value?.formId)),
       ];
+
       uniqueList?.map((item) => {
         let emptyArray: any = [];
-        data?.userForms?.nodes?.map((formData: any) => {
+        arrayIs?.map((formData: any) => {
           if (formData?.formId === item) {
             emptyArray.push(formData);
           }
@@ -54,6 +74,12 @@ const FormDownload: React.FC = () => {
       setFormDataList(finalArray);
     }
   }, [data, loading]);
+
+  function toJSONLocal(date:any) {
+    let local = new Date(date);
+    local.setMinutes(date?.getMinutes() - date?.getTimezoneOffset());
+    return local?.toJSON()?.slice(0, 10);
+  }
 
   const Share = (formData: any) => {
     let result: any = {};
@@ -70,23 +96,21 @@ const FormDownload: React.FC = () => {
           result[`${DataIs[i]?.question?.label}`] = DataIs[i]?.text;
         }
         finalResult.push({
-          FormName: item?.form?.name,
           ...result,
-          UserDisplayName: item?.user?.displayName,
           UserFormId: item?.id,
-          FormId: item?.formId,
-          UpdatedAt: moment(item?.updatedAt),
-          Owner: item?.owner?.displayName,
+          "Data/time of submission": moment(item?.updatedAt),
         });
       });
       finalResult.sort(
-        (a: any, b: any) => Date.parse(a?.UpdatedAt) - Date.parse(b?.UpdatedAt)
+        (a: any, b: any) => Date.parse(b?.UpdatedAt) - Date.parse(a?.UpdatedAt)
       );
       let newArray: any = [];
       finalResult.map((item: any) => {
         newArray.push({
           ...item,
-          UpdatedAt: moment(item?.UpdatedAt).format("MM/DD/YYYY - LT"),
+          "Data/time of submission": moment(item?.UpdatedAt).format(
+            "MM/DD/YYYY - LT"
+          ),
         });
       });
       formName =
@@ -101,10 +125,13 @@ const FormDownload: React.FC = () => {
         type: "base64",
         bookType: "xlsx",
       });
-      const Current_Date = new Date();
+      const date = new Date();
+      const Current_Date = toJSONLocal(date)
       const uri =
-        FileSystem.cacheDirectory +
-        `${Current_Date} Form export for ${formName}.xlsx`;
+        Platform.OS === "ios"
+          ? FileSystem.cacheDirectory + `${formName}.xlsx`
+          : FileSystem.cacheDirectory +
+            `${Current_Date} Form export for ${formName}.xlsx`;
       FileSystem.writeAsStringAsync(uri, wbout, {
         encoding: FileSystem.EncodingType.Base64,
       });
