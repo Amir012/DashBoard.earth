@@ -120,12 +120,12 @@ const FormDownload: React.FC = () => {
       finalResult.map((item: any) => {
         newArray.push({
           ...item,
-          "Data/time of submission": moment(item?.UpdatedAt).format(
+          "Data/time of submission": moment(item['Data/time of submission']).format(
             "MM/DD/YYYY - LT"
           ),
         });
       });
-      
+
       formName =
         formData?.nodes[0]?.form?.name?.split(" ")?.join("-") || "FormList";
       if (formName?.length > 31) {
@@ -140,11 +140,7 @@ const FormDownload: React.FC = () => {
       });
       const date = new Date();
       const Current_Date = toJSONLocal(date)
-      const uri =
-        Platform.OS === "ios"
-          ? FileSystem.cacheDirectory + `${formName}.xlsx`
-          : FileSystem.cacheDirectory +
-            `${Current_Date} Form export for ${formName}.xlsx`;
+      const uri = FileSystem.cacheDirectory + `FormSubmissions-${Current_Date}.xlsx`;
       FileSystem.writeAsStringAsync(uri, wbout, {
         encoding: FileSystem.EncodingType.Base64,
       });
