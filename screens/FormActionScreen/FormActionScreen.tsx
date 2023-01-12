@@ -117,6 +117,16 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
   let count = 0;
   useEffect(() => {
     if (data) {
+      if (data?.userForms?.totalCount > 0) {
+        setuserAnswers(data?.userForms?.nodes[0]?.userAnswers?.nodes);
+        setUserFormId(data?.userForms?.nodes[0]?.id);
+      } else {
+        if (formId) {
+          createUserForm({ variables: { formId, userActionId, userActionItemId } }).then((res) => {
+            setUserFormId(res?.data?.createUserForm?.userForm?.id);
+          });
+        }
+      }
       getFormQuestions(0);
     }
   }, [data]);
@@ -385,16 +395,6 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
       setCheckBoxValue(checkBoxValue);
       setInputValue(InputValueNew);
     }
-    if (data?.userForms?.totalCount > 0) {
-      setuserAnswers(data?.userForms?.nodes[0]?.userAnswers?.nodes);
-      setUserFormId(data?.userForms?.nodes[0]?.id);
-    } else {
-      if (formId) {
-        createUserForm({ variables: { formId, userActionId, userActionItemId } }).then((res) => {
-          setUserFormId(res?.data?.createUserForm?.userForm?.id);
-        });
-      }
-    }
     setLoadingData(false);
   };
 
@@ -500,6 +500,17 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
     if (choiceValue.length > 0) {
       const indexValue = choiceValue.findIndex((item: any) => item.id === question_id);
       choiceValue?.splice(indexValue, 1)
+      const { questionValueId, id } = FilterQuestionId(userAnswers, QuestionId);
+      updateUserAnswer({
+        variables: {
+          formId,
+          text:"",
+          userId: loggedInUserId,
+          questionValueId,
+          ownerId,
+          id,
+        },
+      });
     }
   };
 

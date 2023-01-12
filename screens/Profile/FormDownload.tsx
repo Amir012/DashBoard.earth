@@ -57,6 +57,7 @@ const FormDownload: React.FC = () => {
           });
         });
       });
+
       const finalArray: any = [];
       const uniqueList = [
         ...new Set(arrayIs?.map((value: any) => value?.formId)),
@@ -75,7 +76,7 @@ const FormDownload: React.FC = () => {
     }
   }, [data, loading]);
 
-  function toJSONLocal(date:any) {
+  function toJSONLocal(date: any) {
     let local = new Date(date);
     local.setMinutes(date?.getMinutes() - date?.getTimezoneOffset());
     return local?.toJSON()?.slice(0, 10);
@@ -84,26 +85,37 @@ const FormDownload: React.FC = () => {
   const Share = (formData: any) => {
     let result: any = {};
     let finalResult: any = [];
-    let DataIs;
+    let DataIs: any;
     let formName;
     let ws;
     let wb;
     if (formData?.nodes?.length > 0) {
       formData?.nodes?.map((item: any) => {
         result = {};
+        const uniqueOrderList = [
+          ...new Set(item?.form?.formQuestions?.nodes?.map((value: any) => value?.questionId)),
+        ];
         DataIs = item?.userAnswers?.nodes;
-        for (let i = 0; i < DataIs?.length; i++) {
-          result[`${DataIs[i]?.question?.label}`] = DataIs[i]?.text;
-        }
-        finalResult.push({
-          ...result,
-          UserFormId: item?.id,
-          "Data/time of submission": moment(item?.updatedAt),
-        });
+
+        uniqueOrderList?.map((uniqueQuestionId:any)=>{
+          item?.userAnswers?.nodes?.map((item:any)=>{
+            if(uniqueQuestionId === item?.question?.id){
+              result[`${item?.question?.label}`] = item?.text;
+            }
+          })
+          finalResult.push({
+            ...result,
+            UserFormId: item?.id,
+            "Data/time of submission": moment(item?.updatedAt),
+          });
+        })
       });
       finalResult.sort(
-        (a: any, b: any) => Date.parse(b?.UpdatedAt) - Date.parse(a?.UpdatedAt)
+        (a: any, b: any) =>
+          Date.parse(b["Data/time of submission"]) -
+          Date.parse(a["Data/time of submission"])
       );
+
       let newArray: any = [];
       finalResult.map((item: any) => {
         newArray.push({
@@ -113,6 +125,7 @@ const FormDownload: React.FC = () => {
           ),
         });
       });
+      
       formName =
         formData?.nodes[0]?.form?.name?.split(" ")?.join("-") || "FormList";
       if (formName?.length > 31) {
