@@ -32,6 +32,7 @@ import { BranchParamsList } from "services/state";
 import { useSetRecoilState } from "recoil";
 import { CREATE_MEMBERSHIP_MUTATION, GET_ORGANIZATION } from "modules/Actions";
 import Typography from "constants/Typography";
+import LoadingButton from "components/LoadinButton";
 interface Props {
   navigation: any;
   route: any;
@@ -94,12 +95,14 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
     if (SocialError) {
       if (SocialError?.toString() === "Error: SOCIALID_EXISTS_DIFF_EMAIL") {
         setErrorMessage("User exist with different email");
+        setLoading(false);
       }
     }
   }, [SocialError]);
 
   const handleNext = () => {
     if (validateEmail()) {
+      setLoading(true);
       socialRegister({
         variables: {
           email: email,
@@ -251,9 +254,9 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
                 userSettingId: res?.data?.createUserSetting?.userSetting?.id,
               });
             })
-            .catch((error: any) =>
-              alert("createUserSettings error" + JSON.stringify(error))
-            );
+            // .catch((error: any) =>
+            //   alert("createUserSettings error" + JSON.stringify(error))
+            // );
         } else {
           if (userAddressData?.user?.addressesByOwnerId?.nodes?.length <= 0) {
             navigation.navigate("WelcomeScreen", {
@@ -314,6 +317,9 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
           errorContainer={{ marginLeft: 11 }}
         />
       </ScrollView>
+      {loading ? (
+            <LoadingButton containerStyle={[styles.button, { marginBottom: 25 }]} />
+          ) : (
       <Button
         style={[styles.button, { marginBottom: 25 }]}
         type="primary"
@@ -321,7 +327,7 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
         label={"Create Account"}
         onPress={handleNext}
         disabled={email.length <= 0}
-      />
+      />)}
     </SafeAreaView>
   );
 };

@@ -398,6 +398,12 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
           "USER_ID",
           response?.data?.socialSignon?.result?.apitoken?.userId
         );
+      }).catch((error:any)=>{
+        setAppleLoading(false);
+        if(error?.toString() === "Error: Email_IS_Null"){
+          alert("Email is not register, Please SignUp before LogIn");
+          navigation.navigate("SignUpSocialScreen");
+        }
       });
       // signed in
     } catch (e: any) {
