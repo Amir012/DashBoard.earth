@@ -500,6 +500,17 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
     if (choiceValue.length > 0) {
       const indexValue = choiceValue.findIndex((item: any) => item.id === question_id);
       choiceValue?.splice(indexValue, 1)
+      const { questionValueId, id } = FilterQuestionId(userAnswers, QuestionId);
+      updateUserAnswer({
+        variables: {
+          formId,
+          text:"",
+          userId: loggedInUserId,
+          questionValueId,
+          ownerId,
+          id,
+        },
+      });
     }
   };
 

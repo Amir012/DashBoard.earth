@@ -3,7 +3,7 @@ import { View, Image, TouchableOpacity, Text, ScrollView } from 'react-native';
 import {
   ACTION_DETAILS,
   INCOMPLETE_USER_ACTIONS,
-  COMPLETE_USER_ACTION,
+  COMPLETE_USER_ACTION_WITH_OBJECT,
 } from '../../modules/Actions';
 import Colors from 'constants/Colors';
 import Button from 'components/Button';
@@ -47,7 +47,7 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
   const { simplePhotoUplloading, stepDataObject } = route?.params;
   const selectMatureTree = route?.params?.selectMatureTree;
   const { Segment } = useSegment();
-  const [completeUserAction] = useMutation(COMPLETE_USER_ACTION);
+  const [completeUserAction] = useMutation(COMPLETE_USER_ACTION_WITH_OBJECT);
   const [file, setFile] = useState();
   const [imageData, setImageData] = useState<any>();
   const [image, setImage] = useState();

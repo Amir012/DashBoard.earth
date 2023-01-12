@@ -75,7 +75,7 @@ const FormDownload: React.FC = () => {
     }
   }, [data, loading]);
 
-  function toJSONLocal(date:any) {
+  function toJSONLocal(date: any) {
     let local = new Date(date);
     local.setMinutes(date?.getMinutes() - date?.getTimezoneOffset());
     return local?.toJSON()?.slice(0, 10);
@@ -102,7 +102,9 @@ const FormDownload: React.FC = () => {
         });
       });
       finalResult.sort(
-        (a: any, b: any) => Date.parse(b?.UpdatedAt) - Date.parse(a?.UpdatedAt)
+        (a: any, b: any) =>
+          Date.parse(b["Data/time of submission"]) -
+          Date.parse(a["Data/time of submission"])
       );
       let newArray: any = [];
       finalResult.map((item: any) => {
