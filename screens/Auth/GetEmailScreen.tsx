@@ -1,0 +1,335 @@
+import { SafeAreaView, ScrollView, StyleSheet, Text, View } from "react-native";
+import React, { useEffect, useRef, useState } from "react";
+import Header from "components/Header";
+import Colors from "constants/Colors";
+import TitleText from "components/TitleText";
+import { LanguageTranslation } from "utils/LanguageData";
+import { styles } from "./styles";
+import { useRecoilValue } from "recoil";
+import {
+  LanguageData,
+  LoggedInUserEmail,
+  LoggedInUserId,
+} from "services/state";
+import Input from "components/Input";
+import { TextInput } from "react-native-paper";
+import Button from "components/Button";
+import { useSegment } from "hooks/useSegment";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { ACCESS_TOKEN } from "services/storage";
+import {
+  CREATE_USER_SETTINGS_AND_PROFILE,
+  GET_USER_ADDRESS,
+  LoginResponse,
+  SEND_EMAIL_VERIFICATION,
+  SOCIAL_LOGIN_NEW,
+  USER_ID,
+} from "modules/Auth";
+import { useApolloClient, useLazyQuery, useMutation } from "@apollo/client";
+import { GET_USER_EMAIL } from "modules/Program";
+import { analytics } from "services/analytics";
+import { BranchParamsList } from "services/state";
+import { useSetRecoilState } from "recoil";
+import { CREATE_MEMBERSHIP_MUTATION, GET_ORGANIZATION } from "modules/Actions";
+import Typography from "constants/Typography";
+import LoadingButton from "components/LoadinButton";
+interface Props {
+  navigation: any;
+  route: any;
+}
+
+const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
+  const language = useRecoilValue(LanguageData);
+  const passwordRef = useRef<HTMLButtonElement>(null);
+  const [email, setEmail] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [appleLoading, setAppleLoading] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<any>("");
+  const client = useApolloClient();
+  const credential = route?.params?.Social_SignUp_Data;
+  const { Segment } = useSegment();
+  const ParamsList: any = useRecoilValue(BranchParamsList);
+  const [sendEmail] = useMutation<unknown>(SEND_EMAIL_VERIFICATION);
+  const [socialRegister, { data: SocialResponse, error: SocialError }]: any =
+    useMutation<LoginResponse>(SOCIAL_LOGIN_NEW);
+  const [userAddress, { data: userAddressData, error: userAddressError }] =
+    useLazyQuery(GET_USER_ADDRESS, {
+      fetchPolicy: "network-only",
+    });
+  const [createMembership] = useMutation(CREATE_MEMBERSHIP_MUTATION);
+  const [getUserEmail, { data: userEmail }] = useLazyQuery(GET_USER_EMAIL, {
+    fetchPolicy: "no-cache",
+  });
+  const [createUserSettings] = useMutation<unknown>(
+    CREATE_USER_SETTINGS_AND_PROFILE
+  );
+  const setUserEmail = useSetRecoilState(LoggedInUserEmail);
+  const setUserID = useSetRecoilState(LoggedInUserId);
+
+  const validateEmail = () => {
+    return String(email)
+      .toLowerCase()
+      .match(
+        /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
+      );
+  };
+
+  useEffect(() => {
+    if (SocialResponse) {
+      (async () => {
+        await userAddress({
+          variables: {
+            userId: SocialResponse?.socialSignon?.result?.apitoken?.userId,
+          },
+        });
+        await getUserEmail({
+          variables: {
+            userId: SocialResponse?.socialSignon?.result?.apitoken?.userId,
+          },
+        });
+      })();
+    }
+  }, [SocialResponse]);
+
+  useEffect(() => {
+    if (SocialError) {
+      if (SocialError?.toString() === "Error: SOCIALID_EXISTS_DIFF_EMAIL") {
+        setErrorMessage("User exist with different email");
+        setLoading(false);
+      }
+    }
+  }, [SocialError]);
+
+  const handleNext = () => {
+    if (validateEmail()) {
+      setLoading(true);
+      socialRegister({
+        variables: {
+          email: email,
+          socialType: "APPLE",
+          socialid: credential?.user,
+        },
+      }).then(async (response: any) => {
+        await AsyncStorage.setItem(
+          ACCESS_TOKEN,
+          response?.data?.socialSignon?.result?.apitoken?.accessToken
+        );
+        await AsyncStorage.setItem(
+          "USER_ID",
+          response?.data?.socialSignon?.result?.apitoken?.userId
+        );
+      });
+    } else {
+      setErrorMessage("Please enter valid email");
+    }
+  };
+
+  useEffect(() => {
+    if (userEmail && userAddressData) {
+      successCallFun(
+        SocialResponse,
+        userEmail?.user?.emailsByOwnerId?.nodes[0]?.email || email,
+        userEmail?.getCurrentUser?.userSetting?.firstName || "",
+        userEmail?.getCurrentUser?.userSetting?.lastName || ""
+      );
+    }
+  }, [userEmail, userAddressData, userAddressError]);
+
+  const successCallFun = (
+    response: any,
+    userEmail: any,
+    firstName: any,
+    lastName: any
+  ) => {
+    (async () => {
+      if (response) {
+        analytics.track("create alias", {
+          distinct_id: response?.socialSignon?.result?.apitoken?.userId,
+        });
+        Segment?.cio?.track(response?.socialSignon?.result?.apitoken?.userId, {
+          name: "create alias",
+          data: {
+            "Distinct ID": response?.socialSignon?.result?.apitoken?.userId,
+          },
+        });
+        analytics.track("onboarding - account creation", {
+          distinct_id: response?.socialSignon?.result?.apitoken?.userId,
+        });
+        Segment?.cio?.track(response?.socialSignon?.result?.apitoken?.userId, {
+          name: "onboarding - account creation",
+        });
+        Segment?.cio?.track(response?.socialSignon?.result?.apitoken?.userId, {
+          name: "onboarding - create account",
+          data: {
+            email: userEmail || "",
+            "first name": firstName,
+            "last name": lastName,
+            "user Id": response?.socialSignon?.result?.apitoken?.userId,
+            date: new Date().toDateString(),
+          },
+        });
+        const localStoreLanguage = await AsyncStorage.getItem("Language");
+        if (localStoreLanguage) {
+          Segment?.cio?.identify(
+            response?.socialSignon?.result?.apitoken?.userId,
+            {
+              "Selected language": localStoreLanguage,
+              email: userEmail || "",
+            }
+          );
+        }
+        sendEmail({ variables: { email: userEmail } });
+      }
+      if (ParamsList?.orgId) {
+        createMembership({
+          variables: {
+            actorId: response?.socialSignon?.result?.apitoken?.userId,
+            entityId: ParamsList?.data?.orgId || ParamsList?.orgId,
+          },
+          refetchQueries: [GET_ORGANIZATION],
+        }).then((res) => {
+          if (res?.data?.createMembership?.membership?.entity?.displayName) {
+            analytics.people_union({
+              $org_memberships:
+                res?.data?.createMembership?.membership?.entity?.displayName,
+            });
+          }
+        });
+      }
+      signUpSuccess(response, userEmail, firstName, lastName);
+    })();
+  };
+
+  const signUpSuccess = (
+    response: any,
+    userEmail: any,
+    firstName: any,
+    lastName: any
+  ) => {
+    (async () => {
+      if (response) {
+        const { userId, accessToken } =
+          response?.socialSignon?.result?.apitoken;
+        Segment?.cio?.identify(userId, {
+          first_name: firstName,
+          last_name: lastName,
+          email: userEmail,
+        });
+        setUserID(userId);
+        setUserEmail(userEmail);
+        await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
+        await AsyncStorage.setItem("USER_ID", userId);
+        await AsyncStorage.setItem("USER_EMAIL", userEmail);
+        client.writeQuery({
+          query: USER_ID,
+          data: { getCurrentUserId: userId },
+        });
+        if (response?.socialSignon?.result?.isNewUser) {
+          const displayName = `${firstName} ${lastName
+            ?.charAt(0)
+            .toUpperCase()}`;
+          await createUserSettings({
+            variables: {
+              userId,
+              displayName: displayName || "",
+              firstName: firstName || "",
+              lastName: lastName || "",
+            },
+          })
+            .then(async (res: any) => {
+              analytics.identify(userId);
+              analytics.alias();
+              analytics.people_set({
+                $first_name: firstName,
+                $last_name: lastName,
+                $email: userEmail,
+                $date: new Date().toDateString(),
+              });
+              await AsyncStorage.setItem(
+                "ID",
+                res?.data?.createUserSetting?.userSetting?.id
+              );
+              navigation.navigate("WelcomeScreen", {
+                Previous_Screen: "LAWin",
+                userSettingId: res?.data?.createUserSetting?.userSetting?.id,
+              });
+            })
+            // .catch((error: any) =>
+            //   alert("createUserSettings error" + JSON.stringify(error))
+            // );
+        } else {
+          if (userAddressData?.user?.addressesByOwnerId?.nodes?.length <= 0) {
+            navigation.navigate("WelcomeScreen", {
+              Previous_Screen: "LAWin",
+              userSettingId: null,
+            });
+          } else {
+            navigation.replace("Root");
+          }
+        }
+      }
+    })();
+    setLoading(false);
+    setAppleLoading(false);
+  };
+
+  return (
+    <SafeAreaView style={styles.Container}>
+      <ScrollView>
+        <Header
+          customBack={() => navigation.goBack()}
+          showBackButton
+          titleStyle={{ color: Colors.mainlyGreen }}
+        />
+        <TitleText style={styles.WelcomText}>
+          {LanguageTranslation("WELCOME", language)}
+        </TitleText>
+
+        <Text style={styles.messageText}>
+          We require a valid email address to create an account, but Apple did
+          not provide one. Please enter an email address to proceed.
+        </Text>
+        <Input
+          right={
+            <TextInput.Icon
+              name={"email"}
+              color={errorMessage !== "" ? Colors.error : Colors.iconGray}
+            />
+          }
+          label={LanguageTranslation("EMAIL", language)}
+          value={email}
+          autoFocus={true}
+          onChangeText={(e) => {
+            setEmail(e);
+            if (errorMessage !== "") {
+              setErrorMessage("");
+            }
+          }}
+          returnKeyType="next"
+          onSubmitEditing={() => passwordRef.current?.focus()}
+          textContentType="emailAddress"
+          keyboardType="email-address"
+          autoCapitalize="none"
+          inputStyle={styles.textInput}
+          colorProp={errorMessage !== "" ? Colors.error : Colors.iconGray}
+          outlineProp={errorMessage !== "" ? Colors.error : Colors.iconGray}
+          error={errorMessage !== "" ? errorMessage : null}
+          errorContainer={{ marginLeft: 11 }}
+        />
+      </ScrollView>
+      {loading ? (
+            <LoadingButton containerStyle={[styles.button, { marginBottom: 25 }]} />
+          ) : (
+      <Button
+        style={[styles.button, { marginBottom: 25 }]}
+        type="primary"
+        labelStyle={styles.buttonText}
+        label={"Create Account"}
+        onPress={handleNext}
+        disabled={email.length <= 0}
+      />)}
+    </SafeAreaView>
+  );
+};
+
+export default GetEmailScreen;

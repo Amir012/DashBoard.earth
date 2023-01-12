@@ -208,19 +208,9 @@
 //   },
 // });
 
-
-
-
-
-
-
-
-
-
-
-import Colors from 'constants/Colors';
-import Typography from 'constants/Typography';
-import { StyleSheet } from 'react-native';
+import Colors from "constants/Colors";
+import Typography from "constants/Typography";
+import { StyleSheet } from "react-native";
 
 export const styles = StyleSheet.create({
   SignIncontainer: {
@@ -244,13 +234,13 @@ export const styles = StyleSheet.create({
   },
   buttonSocialLoginStyle: {
     marginTop: 20,
-    borderWidth:0.5,
+    borderWidth: 0.5,
     marginHorizontal: 15,
     backgroundColor: Colors.white,
   },
   buttonSocialLoginStyleSignUp: {
     marginTop: 20,
-    borderWidth:0.5,
+    borderWidth: 0.5,
     marginHorizontal: 25,
     backgroundColor: Colors.white,
   },
@@ -260,47 +250,47 @@ export const styles = StyleSheet.create({
   },
   orCenterText: {
     ...Typography.memberNumbers,
-    alignSelf:'center',
-    marginTop:50,
-    marginBottom:40,
+    alignSelf: "center",
+    marginTop: 50,
+    marginBottom: 40,
     color: Colors.primaryGround900,
   },
   WelcomText: {
     ...Typography.OnboardingType,
-    alignSelf:'center',
-    marginTop:10,
+    alignSelf: "center",
+    marginTop: 10,
     color: Colors.primaryGround900,
   },
   headerText: {
     ...Typography.ButtonCopy,
-    alignSelf:'center',
-    marginTop:25,
-    marginBottom:20,
+    alignSelf: "center",
+    marginTop: 25,
+    marginBottom: 20,
     color: Colors.primaryGround900,
   },
   headerTextSignUp: {
     ...Typography.ButtonCopy,
-    alignSelf:'center',
-    marginVertical:30,
-    paddingHorizontal:20,
+    alignSelf: "center",
+    marginVertical: 30,
+    paddingHorizontal: 20,
     color: Colors.primaryGround900,
   },
   buttonTextSocial: {
     fontSize: 14,
-    fontFamily: 'gilroy-bold',
+    fontFamily: "gilroy-bold",
     lineHeight: 16,
-    marginHorizontal:20,
+    marginHorizontal: 20,
     color: Colors.primaryGround900,
   },
   // Forgot screen
   forgotScrollViewContainer: {
-    justifyContent: 'space-between',
+    justifyContent: "space-between",
     flexGrow: 1,
   },
   forgotTitle: {
     fontSize: 15,
     color: Colors.black,
-    textAlign: 'center',
+    textAlign: "center",
   },
   forgotInput: {
     marginBottom: 24,
@@ -321,19 +311,19 @@ export const styles = StyleSheet.create({
     backgroundColor: Colors.warmNeutralGround,
   },
   LaSignupMainSocial: {
-    marginTop:35,
+    marginTop: 35,
     backgroundColor: Colors.warmNeutralGround,
   },
   LaSignupBackButton: {
     marginTop: 52,
     marginHorizontal: 26,
-    alignSelf: 'flex-start',
+    alignSelf: "flex-start",
   },
   LaSignupTitle: {
     ...Typography.Headinglarge,
     marginHorizontal: 26,
     marginTop: 26,
-    textAlign: 'center',
+    textAlign: "center",
     color: Colors.primaryGround900,
   },
   LaSignupInput: {
@@ -348,38 +338,39 @@ export const styles = StyleSheet.create({
   LaSignupTermText: {
     ...Typography.formLinks,
     marginHorizontal: 26,
-    textAlign: 'center',
+    textAlign: "center",
     color: Colors.primaryGround900,
   },
   LaSignupLinkText: {
     ...Typography.formLinks,
-    textDecorationLine: 'underline',
+    textDecorationLine: "underline",
     marginTop: 4,
     marginHorizontal: 26,
-    textAlign: 'center',
+    textAlign: "center",
     color: Colors.primaryGround900,
   },
   alreadyAccount: {
     ...Typography.formLinks,
-    textAlign: 'center',
-    position:'absolute',
-    bottom:0,
+    textAlign: "center",
+    position: "absolute",
+    bottom: 0,
     marginBottom: 80,
-    alignSelf:'center',
+    alignSelf: "center",
     color: Colors.white,
   },
   notHaveAccount: {
     ...Typography.formLinks,
-    alignSelf:'center',
+    alignSelf: "center",
     color: Colors.primaryGround900,
+    marginTop: 10,
   },
   LaSignupButton: {
     marginHorizontal: 26,
     backgroundColor: Colors.lightGreen,
-    width: '88%',
+    width: "88%",
     // marginTop: 90
-    position: 'absolute',
-    bottom: 60
+    position: "absolute",
+    bottom: 60,
   },
   LaSignupButtonText: {
     ...Typography.ButtonCopy,
@@ -398,11 +389,11 @@ export const styles = StyleSheet.create({
   LaAddressBackButton: {
     marginHorizontal: 26,
     marginTop: 52,
-    alignSelf: 'flex-start',
+    alignSelf: "flex-start",
   },
   LaAddressTitle: {
     ...Typography.Headinglarge,
-    textAlign: 'center',
+    textAlign: "center",
     marginTop: 26,
     marginHorizontal: 26,
     color: Colors.primaryGround900,
@@ -412,55 +403,82 @@ export const styles = StyleSheet.create({
     color: Colors.primaryGround900,
     marginHorizontal: 26,
     marginTop: 16,
-    textAlign: 'center',
+    textAlign: "center",
   },
   LaAddressRowView: {
     marginTop: 92,
     marginHorizontal: 23,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
+    flexDirection: "row",
+    justifyContent: "space-between",
   },
   LaAddressInputApt: {
     ...Typography.Bodyregular,
-    width: '57%',
+    width: "57%",
     height: 56,
   },
   LaAddressInputZip: {
     ...Typography.Bodyregular,
     height: 56,
-    width: '37%',
+    width: "37%",
   },
   LaAddressSubTitle: {
     ...Typography.Bodyregular,
     marginHorizontal: 26,
     marginTop: 40,
-    textAlign: 'center',
-    textDecorationLine: 'underline',
+    textAlign: "center",
+    textDecorationLine: "underline",
   },
   zipErrorText: {
     ...Typography.memberText,
     color: Colors.error,
     marginTop: 5,
-    marginHorizontal: 26
+    marginHorizontal: 26,
   },
   LaAddressImg: {
     width: 370,
-    alignSelf: 'flex-end',
+    alignSelf: "flex-end",
     marginTop: 80,
   },
   LaAddressBtn: {
     backgroundColor: Colors.lightGreen,
     top: 550,
-    width: '88%',
-    alignSelf: 'center',
-    position: 'absolute',
+    width: "88%",
+    alignSelf: "center",
+    position: "absolute",
   },
+  //GetEmailScreen
+  Container: {
+    marginHorizontal: 5,
+    paddingVertical: 30,
+    backgroundColor: Colors.warmNeutralGround,
+    flex: 1,
+  },
+  messageText: {
+    color: Colors.error,
+    ...Typography.hyperLinkSmall,
+    marginHorizontal: 10,
+    // textAlign: 'center',
+    marginTop: 27,
+    marginBottom: 8,
+    alignSelf: "center",
+  },
+  textInput: {
+    marginVertical: 8,
+    marginHorizontal: 21,
+    height: 55,
+  },
+  customErrorMessage: {
+      color: "red",
+        marginLeft: 25,
+    marginTop: 2,
+        
+  }
 });
 
 export const locationStyle = StyleSheet.create({
   description: {
     fontSize: 15,
-    fontFamily: 'Lato_400Regular',
+    fontFamily: "Lato_400Regular",
     lineHeight: 17,
     color: Colors.primaryGround900,
   },
@@ -469,9 +487,9 @@ export const locationStyle = StyleSheet.create({
   },
   container: {
     marginTop: 30,
-    width: '88%',
-    position: 'absolute',
-    alignSelf: 'center',
+    width: "88%",
+    position: "absolute",
+    alignSelf: "center",
     borderRadius: 2,
     marginBottom: 50,
   },
@@ -481,7 +499,7 @@ export const locationStyle = StyleSheet.create({
   textInput: {
     height: 56,
     borderWidth: 1,
-    justifyContent: 'center',
+    justifyContent: "center",
     paddingLeft: 16,
     backgroundColor: Colors.warmNeutralGround,
     borderColor: Colors.iconGray,

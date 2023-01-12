@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 import {
   View,
   StyleSheet,
@@ -6,11 +6,11 @@ import {
   ViewStyle,
   TextInputProps,
   TextStyle,
-} from 'react-native';
-import Colors from 'constants/Colors';
-import RegularText from './RegularText';
-import Typography from 'constants/Typography';
-import { TextInput } from 'react-native-paper';
+} from "react-native";
+import Colors from "constants/Colors";
+import RegularText from "./RegularText";
+import Typography from "constants/Typography";
+import { TextInput } from "react-native-paper";
 
 interface Props extends TextInputProps {
   style?: StyleProp<ViewStyle>;
@@ -22,8 +22,9 @@ interface Props extends TextInputProps {
   label?: any;
   colorProp?: any;
   textColorProp?: any;
+  outlineProp?: any;
   errorStyle?: any;
-  underline?:any;
+  underline?: any;
   errorContainer?: any;
 }
 
@@ -40,6 +41,7 @@ const Input: React.FC<Props> = React.forwardRef<TextInput, Props>(
       right,
       label,
       colorProp,
+      outlineProp,
       textColorProp,
       ...rest
     },
@@ -51,14 +53,14 @@ const Input: React.FC<Props> = React.forwardRef<TextInput, Props>(
         borderWidth: 0.2,
         borderRadius: 3.5,
         height: 48,
-        flexDirection: 'row',
-        justifyContent: 'space-between',
+        flexDirection: "row",
+        justifyContent: "space-between",
       },
       label: {
         color: Colors.progressBarCompleted,
       },
       error: {
-        color: 'red',
+        color: "red",
         marginLeft: 15,
         marginTop: 2,
       },
@@ -76,14 +78,14 @@ const Input: React.FC<Props> = React.forwardRef<TextInput, Props>(
         <TextInput
           ref={ref}
           right={right}
-          mode='outlined'
-          autoCapitalize='none'
+          mode="outlined"
+          autoCapitalize="none"
           label={label}
-          outlineColor={Colors.iconGray}
-          activeOutlineColor={colorProp? colorProp : Colors.boldBlue}
-          underlineColor='transparent'
-          activeUnderlineColor='transparent'
-          underlineColorAndroid='transparent'
+          outlineColor={outlineProp ? outlineProp : Colors.iconGray}
+          activeOutlineColor={colorProp ? colorProp : Colors.boldBlue}
+          underlineColor="transparent"
+          activeUnderlineColor="transparent"
+          underlineColorAndroid="transparent"
           placeholderTextColor={Colors.primaryGround900}
           style={[
             styles.input,
@@ -106,7 +108,7 @@ const Input: React.FC<Props> = React.forwardRef<TextInput, Props>(
             <RegularText
               style={[styles.error, Typography.Bodyregular, errorStyle]}
             >
-              {error || 'undefined'}
+              {error || "undefined"}
             </RegularText>
           </View>
         )}

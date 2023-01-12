@@ -24,6 +24,7 @@ import GreatJobOverlay from "screens/defaultScreen/GreatJobOverlay";
 import MoreInfoActionDetail from "screens/ActionScreen/components/MoreInfoActionDetail";
 import DetailPhotoUpload from "screens/ActionScreen/components/DetailPhotoUpload";
 import RegisterYourTree from "screens/ActionScreen/components/RegisterYourTree";
+import GetEmailScreen from "screens/Auth/GetEmailScreen";
 import Constants from "expo-constants";
 import {
   OnboardingFirstScreen,
@@ -349,6 +350,13 @@ const RootNavigator = () => {
       <Stack.Screen
         name="SignUp"
         component={SignUpScreen}
+        options={{
+          headerShown: false,
+        }}
+      />
+        <Stack.Screen
+        name="GetEmailScreen"
+        component={GetEmailScreen}
         options={{
           headerShown: false,
         }}
