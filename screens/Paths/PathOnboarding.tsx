@@ -101,7 +101,7 @@ const PathOnboarding: React.FC<Props> = ({ navigation, route }) => {
         $track_name: item?.localeStrings?.name,
       }
     });
-    navigation.navigate('PathPreviewScreen', { param: item, GroupsData });
+    navigation.navigate('PathPreviewScreen', { screenName: "PathOnBoarding",param: item, GroupsData });
   };
 
   const [getProgramtracks, { data, loading }] = useLazyQuery(

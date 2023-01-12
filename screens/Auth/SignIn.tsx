@@ -1,47 +1,65 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { SafeAreaView, ScrollView, KeyboardAvoidingView, Platform } from 'react-native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useApolloClient, useLazyQuery, useMutation } from '@apollo/client';
-import Header from 'components/Header';
-import Colors from 'constants/Colors';
-import Screen from 'components/Screen';
-import Button from 'components/Button';
-import Input from 'components/Input';
-import { TextInput } from 'react-native-paper';
-import { LOGIN, IS_LOGGED_IN, USER_ID, LoginResponse, CURRENT_USER_DISPLAY_NAME, SOCIAL_LOGIN_NEW } from 'modules/Auth';
-import { ACCESS_TOKEN } from 'services/storage';
-import { analytics } from 'services/analytics';
-import { useSegment } from 'hooks/useSegment';
-import { isEmailValid } from './helpers';
-import { LanguageTranslation } from 'utils/LanguageData';
-import { LanguageData, LoggedInUserEmail, LoggedInUserId, UserSavedLocationWithBound } from 'services/state';
-import { useRecoilValue, useSetRecoilState } from 'recoil';
-import LoadingButton from 'components/LoadinButton';
-import { styles } from './styles';
-import { GET_USER_LOCATION } from 'modules/Program';
-import CustomForgotButton from './component/CustomForgotButton';
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import {
+  SafeAreaView,
+  ScrollView,
+  KeyboardAvoidingView,
+  Platform,
+} from "react-native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useApolloClient, useLazyQuery, useMutation } from "@apollo/client";
+import Header from "components/Header";
+import Colors from "constants/Colors";
+import Screen from "components/Screen";
+import Button from "components/Button";
+import Input from "components/Input";
+import { TextInput } from "react-native-paper";
+import {
+  LOGIN,
+  IS_LOGGED_IN,
+  USER_ID,
+  LoginResponse,
+  CURRENT_USER_DISPLAY_NAME,
+  SOCIAL_LOGIN_NEW,
+} from "modules/Auth";
+import { ACCESS_TOKEN } from "services/storage";
+import { analytics } from "services/analytics";
+import { useSegment } from "hooks/useSegment";
+import { isEmailValid } from "./helpers";
+import { LanguageTranslation } from "utils/LanguageData";
+import {
+  LanguageData,
+  LoggedInUserEmail,
+  LoggedInUserId,
+  UserSavedLocationWithBound,
+} from "services/state";
+import { useRecoilValue, useSetRecoilState } from "recoil";
+import LoadingButton from "components/LoadinButton";
+import { styles } from "./styles";
+import { GET_USER_LOCATION } from "modules/Program";
+import CustomForgotButton from "./component/CustomForgotButton";
 import * as Notifications from "expo-notifications";
 
 interface Props {
-  navigation: any
+  navigation: any;
 }
 
 const SignInScreen: React.FC<Props> = ({ navigation }) => {
   const [PVisible, setPVisible] = useState(true);
   const language = useRecoilValue(LanguageData);
   const passwordRef = useRef<HTMLButtonElement>(null);
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const setUserId = useSetRecoilState(LoggedInUserId);
   const setUserEmail = useSetRecoilState(LoggedInUserEmail);
-  const setUserSavedLocationWithBound = useSetRecoilState(UserSavedLocationWithBound);
+  const setUserSavedLocationWithBound = useSetRecoilState(
+    UserSavedLocationWithBound
+  );
   const [emailError, setEmailError] = useState<string | undefined>(undefined);
   const { Segment } = useSegment();
   const notFilled = password.length === 0 || email.length === 0;
   const client = useApolloClient();
-  const [login, { data: loginResponse }] =
-    useMutation<LoginResponse>(LOGIN);
+  const [login, { data: loginResponse }] = useMutation<LoginResponse>(LOGIN);
 
   const [socialLogin, { data: loginResponseSocial }] =
     useMutation<LoginResponse>(SOCIAL_LOGIN_NEW);
@@ -50,7 +68,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
     setLoading(true);
     if (!isEmailValid(email)) {
       setEmailError(
-        `${LanguageTranslation('email_incorrect_format', language)}`
+        `${LanguageTranslation("email_incorrect_format", language)}`
       );
       return;
     }
@@ -63,22 +81,22 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
 
   const [getUserLocation, { data: locationData, loading: locationLoading }] =
     useLazyQuery(GET_USER_LOCATION, {
-      fetchPolicy: 'no-cache',
+      fetchPolicy: "no-cache",
     });
 
   const [getUserDisplayName, { data: userData, loading: userDataLoading }] =
     useLazyQuery(CURRENT_USER_DISPLAY_NAME, {
-      fetchPolicy: 'no-cache',
+      fetchPolicy: "no-cache",
     });
 
   useEffect(() => {
     (async () => {
-      let userID = await AsyncStorage.getItem('USER_ID');
+      let userID = await AsyncStorage.getItem("USER_ID");
       if (userID) {
         setUserId(userID);
       }
     })();
-  }, [loginResponse])
+  }, [loginResponse]);
 
   useEffect(() => {
     if (locationData && !locationLoading && userData) {
@@ -89,7 +107,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
         email: email,
       });
       setLoading(false);
-      navigation.replace('Root');
+      navigation.replace("Root");
     }
   }, [locationData, locationLoading, userData]);
 
@@ -98,16 +116,16 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
       if (loginResponse) {
         if (!loginResponse?.login?.apiToken) {
           setLoading(false);
-          alert('Error' + ' Invalid email or password');
+          alert("Error" + " Invalid email or password");
           return;
         }
         const { userId, accessToken } = loginResponse?.login?.apiToken;
         await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
-        await AsyncStorage.setItem('USER_ID', userId);
-        await AsyncStorage.setItem('ADDRESS', 'true');
+        await AsyncStorage.setItem("USER_ID", userId);
+        await AsyncStorage.setItem("ADDRESS", "true");
         await AsyncStorage.setItem("USER_EMAIL", email);
-        const localStoreLanguage = await AsyncStorage.getItem('Language');
-        if(localStoreLanguage){
+        const localStoreLanguage = await AsyncStorage.getItem("Language");
+        if (localStoreLanguage) {
           Segment?.cio?.identify(userId, {
             "Selected language": localStoreLanguage,
             email: email,
@@ -131,31 +149,31 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
         try {
           permission = await Notifications.requestPermissionsAsync();
           token = (await Notifications.getDevicePushTokenAsync()).data;
-        } catch { }
+        } catch {}
         if (permission?.status === "granted") {
           analytics.people_set({ $notifcations_preferences: "yes" });
           Segment?.cio?.identify(userId, {
             "notifcations settings": "yes",
-            push_token: token || '',
+            push_token: token || "",
             email: email,
           });
-          if(token !== ""){
+          if (token !== "") {
             Segment?.cio?.addDevice(userId, token, platform, { primary: true });
           }
         } else if (permission?.status === "denied") {
           analytics.people_set({ $notifcations_preferences: "no" });
           Segment?.cio?.identify(userId, {
             "notifcations settings": "no",
-            push_token: token || '',
+            push_token: token || "",
             email: email,
           });
         }
-        analytics.track('login', { 'logged in': true });
+        analytics.track("login", { "logged in": true });
         Segment?.cio?.track(userId, {
-          name: 'login',
+          name: "login",
           data: {
-            'logged in': true
-          }
+            "logged in": true,
+          },
         });
         await getUserDisplayName();
         await getUserLocation({ variables: { userId } });
@@ -167,36 +185,36 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
     <Screen style={styles.SignIncontainer}>
       <SafeAreaView style={styles.SignIncontainer}>
         <Header
-          customBack={() => navigation.navigate('Onboarding1')}
+          customBack={() => navigation.navigate("Onboarding1")}
           showBackButton
-          title={LanguageTranslation('WELCOME', language)}
+          title={LanguageTranslation("WELCOME", language)}
           titleStyle={{ color: Colors.mainlyGreen }}
         />
         <KeyboardAvoidingView style={styles.screen}>
           <ScrollView
             style={styles.scrollView}
             contentContainerStyle={styles.scrollViewContainer}
-            keyboardShouldPersistTaps='handled'
+            keyboardShouldPersistTaps="handled"
             bounces={false}
           >
             <Input
-              right={<TextInput.Icon name={'email'} color={Colors.iconGray} />}
-              label={LanguageTranslation('EMAIL', language)}
+              right={<TextInput.Icon name={"email"} color={Colors.iconGray} />}
+              label={LanguageTranslation("EMAIL", language)}
               error={emailError}
               value={email}
               onChangeText={setEmail}
               autoFocus
-              returnKeyType='next'
+              returnKeyType="next"
               onSubmitEditing={() => passwordRef.current?.focus()}
-              textContentType='emailAddress'
-              keyboardType='email-address'
-              autoCapitalize='none'
+              textContentType="emailAddress"
+              keyboardType="email-address"
+              autoCapitalize="none"
             />
             <Input
-              label={LanguageTranslation('PASSWORD', language)}
+              label={LanguageTranslation("PASSWORD", language)}
               right={
                 <TextInput.Icon
-                  name={PVisible ? 'eye' : 'eye-off'}
+                  name={PVisible ? "eye" : "eye-off"}
                   onPress={() => setPVisible(!PVisible)}
                   color={Colors.iconGray}
                 />
@@ -204,19 +222,19 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
               ref={passwordRef}
               value={password}
               onChangeText={setPassword}
-              returnKeyType='next'
+              returnKeyType="next"
               onSubmitEditing={notFilled ? undefined : handleNext}
               secureTextEntry={PVisible}
-              textContentType='password'
+              textContentType="password"
             />
             {loading ? (
               <LoadingButton containerStyle={styles.button} />
             ) : (
               <Button
                 style={styles.button}
-                type='primary'
+                type="primary"
                 labelStyle={styles.buttonText}
-                label={LanguageTranslation('SIGN_IN', language)}
+                label={LanguageTranslation("SIGN_IN", language)}
                 onPress={handleNext}
                 disabled={notFilled}
               />
@@ -229,10 +247,6 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
   );
 };
 export default SignInScreen;
-
-
-
-
 
 // import React, { useCallback, useEffect, useRef, useState } from "react";
 // import {
@@ -379,13 +393,9 @@ export default SignInScreen;
 //         ],
 //       });
 
-//       Segment?.cio?.trackAnonymous({
-//         name: "Apple SignIn",
-//         data: {
-//           email: credential?.email || "",
-//           code: credential?.user,
-//         },
-//       });
+//       analytics.track("Clicked sign up with Apple");
+//       Segment?.cio?.trackAnonymous({ name: "Clicked sign up with Apple" });
+
 //       setEmail(credential?.email || "");
 //       socialLogin({
 //         variables: {
@@ -553,7 +563,7 @@ export default SignInScreen;
 //   useEffect(() => {
 //     (async () => {
 //       let loginResponse: any = loginResponseSimple || loginResponseSocial;
-//       // console.log(loginResponse,userEmail);
+//      
 //       if (!loginResponse?.socialSignon?.result?.isNewUser && userEmail) {
 //         if (!loginErrorHandle(loginResponse)) {
 //           let email = "";
@@ -671,7 +681,7 @@ export default SignInScreen;
 //             // onPress={facebookLogin}
 //             disabled={false}
 //           /> */}
-//           {/* {googleLoading ? 
+//           {/* {googleLoading ?
 //               <CustomeLoadingButton indicatorColor={Colors.primaryGround900} containerStyle={styles.buttonSocialLoginStyle} />:
 //             <ButtonSocialLogin
 //                 style={styles.buttonSocialLoginStyle}
@@ -682,7 +692,7 @@ export default SignInScreen;
 //                 onPress={googleLogin}
 //                 disabled={false}
 //               />}
-//             {faceBookLoading ? 
+//             {faceBookLoading ?
 //               <CustomeLoadingButton indicatorColor={Colors.primaryGround900} containerStyle={styles.buttonSocialLoginStyle} />:
 //                <ButtonSocialLogin
 //                 style={styles.buttonSocialLoginStyle}
