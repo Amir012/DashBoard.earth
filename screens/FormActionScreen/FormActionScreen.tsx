@@ -117,6 +117,16 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
   let count = 0;
   useEffect(() => {
     if (data) {
+      if (data?.userForms?.totalCount > 0) {
+        setuserAnswers(data?.userForms?.nodes[0]?.userAnswers?.nodes);
+        setUserFormId(data?.userForms?.nodes[0]?.id);
+      } else {
+        if (formId) {
+          createUserForm({ variables: { formId, userActionId, userActionItemId } }).then((res) => {
+            setUserFormId(res?.data?.createUserForm?.userForm?.id);
+          });
+        }
+      }
       getFormQuestions(0);
     }
   }, [data]);
@@ -384,16 +394,6 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
       SetmultipleChoiceCounter(count);
       setCheckBoxValue(checkBoxValue);
       setInputValue(InputValueNew);
-    }
-    if (data?.userForms?.totalCount > 0) {
-      setuserAnswers(data?.userForms?.nodes[0]?.userAnswers?.nodes);
-      setUserFormId(data?.userForms?.nodes[0]?.id);
-    } else {
-      if (formId) {
-        createUserForm({ variables: { formId, userActionId, userActionItemId } }).then((res) => {
-          setUserFormId(res?.data?.createUserForm?.userForm?.id);
-        });
-      }
     }
     setLoadingData(false);
   };

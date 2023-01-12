@@ -70,6 +70,10 @@ export const apiClient = new ApolloClient({
         keyFields: false,
         merge: true
       },
+      Form: {
+        keyFields: false,
+        merge: true
+      },
       GeometryPoint: {
         keyFields: false,
         merge: true
