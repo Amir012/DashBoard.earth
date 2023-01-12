@@ -76,6 +76,15 @@ const FormDownload: React.FC = () => {
     }
   }, [data, loading]);
 
+  function getFormattedDate(date:any) {
+    let year = date?.getFullYear();
+    let month = (1 + date?.getMonth())?.toString();
+    month = month?.length > 1 ? month : '0' + month;
+    let day = date?.getDate()?.toString();
+    day = day?.length > 1 ? day : '0' + day;
+    return month + '/' + day + '/' + year;
+  }
+
   function toJSONLocal(date: any) {
     let local = new Date(date);
     local.setMinutes(date?.getMinutes() - date?.getTimezoneOffset());
@@ -139,7 +148,7 @@ const FormDownload: React.FC = () => {
         bookType: "xlsx",
       });
       const date = new Date();
-      const Current_Date = toJSONLocal(date)
+      const Current_Date = getFormattedDate(date)
       const uri = FileSystem.cacheDirectory + `FormSubmissions-${Current_Date}.xlsx`;
       FileSystem.writeAsStringAsync(uri, wbout, {
         encoding: FileSystem.EncodingType.Base64,
