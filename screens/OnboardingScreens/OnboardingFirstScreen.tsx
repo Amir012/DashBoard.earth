@@ -37,7 +37,8 @@ const OnboardingFirstScreen: React.FC<Props> = ({ navigation }) => {
       name: 'onboarding - start'
     });
     if (Platform.OS === "ios") {
-       navigation.navigate('SignUpSocialScreen');
+      navigation.navigate('SignUp');
+      //  navigation.navigate('SignUpSocialScreen');
     } else {
        navigation.navigate('SignUp');
     }
