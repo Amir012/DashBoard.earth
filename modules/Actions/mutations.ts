@@ -125,8 +125,8 @@ export const CREATE_USER_ACTIONS = gql`
   }
 `;
 
-export const COMPLETE_USER_ACTION = gql`
-  mutation completeUserActionItem(
+export const COMPLETE_USER_ACTION_WITH_OBJECT = gql`
+  mutation completeUserActionItemWithObject(
     $userActionItemId: UUID!
     $objectId: UUID!
     $image: Upload
@@ -137,6 +137,35 @@ export const COMPLETE_USER_ACTION = gql`
       input: {
         id: $userActionItemId
         patch: {objectId:$objectId, imageUpload: $image, datetime: $DateTime, location: $location, complete: true }
+      }
+    ) {
+      userActionItem {
+        actionItem {
+          richCompletionConfirmation
+        }
+        id
+        complete
+        datetime
+        image
+        location {
+          geojson
+        }
+      }
+    }
+  }
+`;
+
+export const COMPLETE_USER_ACTION = gql`
+  mutation completeUserActionItem(
+    $userActionItemId: UUID!
+    $image: Upload
+    $DateTime: Datetime
+    $location: GeoJSON
+  ) {
+    updateUserActionItem(
+      input: {
+        id: $userActionItemId
+        patch: {imageUpload: $image, datetime: $DateTime, location: $location, complete: true }
       }
     ) {
       userActionItem {

@@ -57,6 +57,7 @@ const FormDownload: React.FC = () => {
           });
         });
       });
+
       const finalArray: any = [];
       const uniqueList = [
         ...new Set(arrayIs?.map((value: any) => value?.formId)),
@@ -75,7 +76,16 @@ const FormDownload: React.FC = () => {
     }
   }, [data, loading]);
 
-  function toJSONLocal(date:any) {
+  function getFormattedDate(date:any) {
+    let year = date?.getFullYear();
+    let month = (1 + date?.getMonth())?.toString();
+    month = month?.length > 1 ? month : '0' + month;
+    let day = date?.getDate()?.toString();
+    day = day?.length > 1 ? day : '0' + day;
+    return month + '/' + day + '/' + year;
+  }
+
+  function toJSONLocal(date: any) {
     let local = new Date(date);
     local.setMinutes(date?.getMinutes() - date?.getTimezoneOffset());
     return local?.toJSON()?.slice(0, 10);
@@ -84,35 +94,47 @@ const FormDownload: React.FC = () => {
   const Share = (formData: any) => {
     let result: any = {};
     let finalResult: any = [];
-    let DataIs;
+    let DataIs: any;
     let formName;
     let ws;
     let wb;
     if (formData?.nodes?.length > 0) {
       formData?.nodes?.map((item: any) => {
         result = {};
+        const uniqueOrderList = [
+          ...new Set(item?.form?.formQuestions?.nodes?.map((value: any) => value?.questionId)),
+        ];
         DataIs = item?.userAnswers?.nodes;
-        for (let i = 0; i < DataIs?.length; i++) {
-          result[`${DataIs[i]?.question?.label}`] = DataIs[i]?.text;
-        }
-        finalResult.push({
-          ...result,
-          UserFormId: item?.id,
-          "Data/time of submission": moment(item?.updatedAt),
-        });
+
+        uniqueOrderList?.map((uniqueQuestionId:any)=>{
+          item?.userAnswers?.nodes?.map((item:any)=>{
+            if(uniqueQuestionId === item?.question?.id){
+              result[`${item?.question?.label}`] = item?.text;
+            }
+          })
+          finalResult.push({
+            ...result,
+            UserFormId: item?.id,
+            "Data/time of submission": moment(item?.updatedAt),
+          });
+        })
       });
       finalResult.sort(
-        (a: any, b: any) => Date.parse(b?.UpdatedAt) - Date.parse(a?.UpdatedAt)
+        (a: any, b: any) =>
+          Date.parse(b["Data/time of submission"]) -
+          Date.parse(a["Data/time of submission"])
       );
+
       let newArray: any = [];
       finalResult.map((item: any) => {
         newArray.push({
           ...item,
-          "Data/time of submission": moment(item?.UpdatedAt).format(
+          "Data/time of submission": moment(item['Data/time of submission']).format(
             "MM/DD/YYYY - LT"
           ),
         });
       });
+
       formName =
         formData?.nodes[0]?.form?.name?.split(" ")?.join("-") || "FormList";
       if (formName?.length > 31) {
@@ -126,12 +148,8 @@ const FormDownload: React.FC = () => {
         bookType: "xlsx",
       });
       const date = new Date();
-      const Current_Date = toJSONLocal(date)
-      const uri =
-        Platform.OS === "ios"
-          ? FileSystem.cacheDirectory + `${formName}.xlsx`
-          : FileSystem.cacheDirectory +
-            `${Current_Date} Form export for ${formName}.xlsx`;
+      const Current_Date = getFormattedDate(date)
+      const uri = FileSystem.cacheDirectory + `FormSubmissions-${Current_Date}.xlsx`;
       FileSystem.writeAsStringAsync(uri, wbout, {
         encoding: FileSystem.EncodingType.Base64,
       });

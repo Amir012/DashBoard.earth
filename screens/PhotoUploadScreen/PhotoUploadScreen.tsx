@@ -3,6 +3,7 @@ import { View, Image, TouchableOpacity, Text, ScrollView } from 'react-native';
 import {
   ACTION_DETAILS,
   INCOMPLETE_USER_ACTIONS,
+  COMPLETE_USER_ACTION_WITH_OBJECT,
   COMPLETE_USER_ACTION,
 } from '../../modules/Actions';
 import Colors from 'constants/Colors';
@@ -47,6 +48,7 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
   const { simplePhotoUplloading, stepDataObject } = route?.params;
   const selectMatureTree = route?.params?.selectMatureTree;
   const { Segment } = useSegment();
+  const [completeUserActionWithObject] = useMutation(COMPLETE_USER_ACTION_WITH_OBJECT);
   const [completeUserAction] = useMutation(COMPLETE_USER_ACTION);
   const [file, setFile] = useState();
   const [imageData, setImageData] = useState<any>();
@@ -110,6 +112,7 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
     setLoading(true);
     let treeIdIs: any = null;
     if (!trackId) {
+      console.log(trackId);
       handlePress(treeIdIs);
     } else {
       await createTree({
@@ -163,12 +166,21 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
           tree_maturity: selectMatureTree?.name,
         });
       }
-      await completeUserAction({
-        variables: {objectId: treeIdIs, userActionItemId },
-        refetchQueries: [GET_PROGRAM_TRACK_ACTIONS],
-      }).then((response) => {
-        handlePress(treeIdIs);
-      });
+      if(treeIdIs){
+        await completeUserActionWithObject({
+          variables: {objectId: treeIdIs, userActionItemId },
+          refetchQueries: [GET_PROGRAM_TRACK_ACTIONS],
+        }).then((response) => {
+          handlePress(treeIdIs);
+        });
+      }else{
+        await completeUserAction({
+          variables: { userActionItemId },
+          refetchQueries: [GET_PROGRAM_TRACK_ACTIONS],
+        }).then((response) => {
+          handlePress(treeIdIs);
+        });
+      }
     }
   };
 
@@ -346,56 +358,108 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
         await AsyncStorage.removeItem('TREE_ID');
       });
     }
-    await completeUserAction({
-      variables: {
-        objectId: treeIdIs,
-        userActionItemId: SelectedUserActionItem?.id || userActionItemId,
-        image: file,
-        DateTime: finalDate,
-        location: {
-          type: 'Point',
-          coordinates: [latitude, longitude],
+    if(treeIdIs){
+      await completeUserActionWithObject({
+        variables: {
+          objectId: treeIdIs,
+          userActionItemId: SelectedUserActionItem?.id || userActionItemId,
+          image: file,
+          DateTime: finalDate,
+          location: {
+            type: 'Point',
+            coordinates: [latitude, longitude],
+          },
         },
-      },
-      refetchQueries: [
-        ACTION_DETAILS,
-        GET_PROGRAM_OBJECT_CARE_ACTIONS,
-        GET_PROGRAM_TRACK_ACTIONS,
-        INCOMPLETE_USER_ACTIONS,
-      ],
-    })
-      .then((response) => {
-        setLoading(false);
-        callSegmentForPhoto(
-          'action item - verification photo upload completed'
-        );
-        if (stepData?.itemType?.name === 'update object avatar image') {
-          if (!simplePhotoUplloading) {
+        refetchQueries: [
+          ACTION_DETAILS,
+          GET_PROGRAM_OBJECT_CARE_ACTIONS,
+          GET_PROGRAM_TRACK_ACTIONS,
+          INCOMPLETE_USER_ACTIONS,
+        ],
+      })
+        .then((response) => {
+          setLoading(false);
+          callSegmentForPhoto(
+            'action item - verification photo upload completed'
+          );
+          if (stepData?.itemType?.name === 'update object avatar image') {
+            if (!simplePhotoUplloading) {
+              if (fromYouTab) {
+                setFromYouTab(false);
+                navigation.navigate('TreeActionScreen', { id: actionId });
+              } else {
+                navigation.navigate('ActionScreen', { id: actionId });
+              }
+            } else {
+              navigation.replace('RegisterSuccessScreen', {
+                id: actionId,
+                data: response,
+                objectName: treeName,
+              });
+            }
+          } else {
             if (fromYouTab) {
               setFromYouTab(false);
               navigation.navigate('TreeActionScreen', { id: actionId });
             } else {
               navigation.navigate('ActionScreen', { id: actionId });
             }
-          } else {
-            navigation.replace('RegisterSuccessScreen', {
-              id: actionId,
-              data: response,
-              objectName: treeName,
-            });
           }
-        } else {
-          if (fromYouTab) {
-            setFromYouTab(false);
-            navigation.navigate('TreeActionScreen', { id: actionId });
-          } else {
-            navigation.navigate('ActionScreen', { id: actionId });
-          }
-        }
+        })
+        .catch((error) => {
+          console.log('error: ', error);
+        });
+    }else{
+      await completeUserAction({
+        variables: {
+          userActionItemId: SelectedUserActionItem?.id || userActionItemId,
+          image: file,
+          DateTime: finalDate,
+          location: {
+            type: 'Point',
+            coordinates: [latitude, longitude],
+          },
+        },
+        refetchQueries: [
+          ACTION_DETAILS,
+          GET_PROGRAM_OBJECT_CARE_ACTIONS,
+          GET_PROGRAM_TRACK_ACTIONS,
+          INCOMPLETE_USER_ACTIONS,
+        ],
       })
-      .catch((error) => {
-        console.log('error: ', error);
-      });
+        .then((response) => {
+          setLoading(false);
+          callSegmentForPhoto(
+            'action item - verification photo upload completed'
+          );
+          if (stepData?.itemType?.name === 'update object avatar image') {
+            if (!simplePhotoUplloading) {
+              if (fromYouTab) {
+                setFromYouTab(false);
+                navigation.navigate('TreeActionScreen', { id: actionId });
+              } else {
+                navigation.navigate('ActionScreen', { id: actionId });
+              }
+            } else {
+              navigation.replace('RegisterSuccessScreen', {
+                id: actionId,
+                data: response,
+                objectName: treeName,
+              });
+            }
+          } else {
+            if (fromYouTab) {
+              setFromYouTab(false);
+              navigation.navigate('TreeActionScreen', { id: actionId });
+            } else {
+              navigation.navigate('ActionScreen', { id: actionId });
+            }
+          }
+        })
+        .catch((error) => {
+          console.log('error: ', error);
+        });
+    }
   };
   return (
     <View

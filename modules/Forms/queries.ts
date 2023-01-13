@@ -47,8 +47,9 @@ export const GET_FORMS_ANSWERS = gql`
                   formId
                   form {
                     name
-                    formQuestions {
+                    formQuestions(orderBy:QUESTION_ORDER_DESC) {
                       nodes {
+                        questionId
                         questionOrder
                       }
                     }
@@ -57,6 +58,7 @@ export const GET_FORMS_ANSWERS = gql`
                     nodes {
                       text
                       question {
+                        id
                         label
                         name
                         questionPrompt
