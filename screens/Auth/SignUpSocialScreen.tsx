@@ -80,12 +80,16 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
     useLazyQuery(GET_USER_ADDRESS, {
       fetchPolicy: "network-only",
     });
+
   const [sendEmail] = useMutation<unknown>(SEND_EMAIL_VERIFICATION);
   const [createMembership] = useMutation(CREATE_MEMBERSHIP_MUTATION);
+
   const handleNext = () => {
     navigation.navigate("SignUp");
   };
+
   const signIn = async () => {};
+
   useEffect(() => {
     if (SocialResponse) {
       (async () => {
@@ -197,13 +201,8 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           AppleAuthentication.AppleAuthenticationScope.EMAIL,
         ],
       });
-      if (credential?.email == null) {
-        setLoading(false);
-        navigation.navigate("GetEmailScreen", {
-          Social_SignUp_Data: credential,
-        });
-        return;
-      }
+      analytics.track("Clicked sign up with Apple");
+      Segment?.cio?.trackAnonymous({ name: "Clicked sign up with Apple" });
       socialRegister({
         variables: {
           email: credential?.email || "",
@@ -224,6 +223,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
       setLoading(false);
     }
   };
+
   const successCallFun = (
     response: any,
     userEmail: any,
@@ -424,19 +424,18 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
             }}
           />
         ) : (
-          <View>
-            <ButtonSocialLogin
-              style={styles.buttonSocialLoginStyleSignUp}
-              type="primary"
-              SocialSvg={AppleSvg}
-              labelStyle={styles.buttonTextSocial}
-              label={LanguageTranslation("SIGN_UP_CONTINUE_APPLE", language)}
-              onPress={appleLogin}
-              disabled={false}
-            />
-          </View>
+          <ButtonSocialLogin
+            style={styles.buttonSocialLoginStyleSignUp}
+            type="primary"
+            SocialSvg={AppleSvg}
+            labelStyle={styles.buttonTextSocial}
+            label={LanguageTranslation("SIGN_UP_CONTINUE_APPLE", language)}
+            onPress={appleLogin}
+            disabled={false}
+          />
         )}
         <Text style={styles.orCenterText}>- or -</Text>
+
         <Button
           style={[styles.button, { marginHorizontal: 25 }]}
           type="primary"

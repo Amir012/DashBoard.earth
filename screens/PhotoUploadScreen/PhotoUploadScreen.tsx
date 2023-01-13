@@ -162,7 +162,7 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
           }
         });
         analytics.track('action completion - tree registered', {
-          action_program_name: singleTrackdata?.track?.name,
+          'action_program_name': singleTrackdata?.track?.name,
           tree_maturity: selectMatureTree?.name,
         });
       }
