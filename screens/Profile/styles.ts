@@ -16,6 +16,7 @@ export const styles = StyleSheet.create({
     alignSelf: 'center',
   },
   formBackImg: {
+    flex: 1,
     marginTop: 36,
     width: '100%',
     height: 730,

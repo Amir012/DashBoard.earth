@@ -82,7 +82,7 @@ const FormDownload: React.FC = () => {
     month = month?.length > 1 ? month : '0' + month;
     let day = date?.getDate()?.toString();
     day = day?.length > 1 ? day : '0' + day;
-    return month + '/' + day + '/' + year;
+    return month + '-' + day + '-' + year;
   }
 
   function toJSONLocal(date: any) {
@@ -94,7 +94,6 @@ const FormDownload: React.FC = () => {
   const Share = (formData: any) => {
     let result: any = {};
     let finalResult: any = [];
-    let DataIs: any;
     let formName;
     let ws;
     let wb;
@@ -104,8 +103,6 @@ const FormDownload: React.FC = () => {
         const uniqueOrderList = [
           ...new Set(item?.form?.formQuestions?.nodes?.map((value: any) => value?.questionId)),
         ];
-        DataIs = item?.userAnswers?.nodes;
-
         uniqueOrderList?.map((uniqueQuestionId:any)=>{
           item?.userAnswers?.nodes?.map((item:any)=>{
             if(uniqueQuestionId === item?.question?.id){
@@ -147,8 +144,7 @@ const FormDownload: React.FC = () => {
         type: "base64",
         bookType: "xlsx",
       });
-      const date = new Date();
-      const Current_Date = getFormattedDate(date)
+      const Current_Date = getFormattedDate(new Date())
       const uri = FileSystem.cacheDirectory + `FormSubmissions-${Current_Date}.xlsx`;
       FileSystem.writeAsStringAsync(uri, wbout, {
         encoding: FileSystem.EncodingType.Base64,
@@ -197,7 +193,7 @@ const FormDownload: React.FC = () => {
           }
         />
         <ScrollView
-          style={{ marginTop: 100 }}
+          style={{ marginTop: 100, flexGrow:1 }}
           showsVerticalScrollIndicator={false}
         >
           <Text style={[styles.formHeader, { marginVertical: 15 }]}>
