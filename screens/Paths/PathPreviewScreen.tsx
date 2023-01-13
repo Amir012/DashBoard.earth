@@ -105,11 +105,6 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
   const handleGetStarted = async () => {
     setLoading(true);
     setDisabledMe(false);
-    if (route?.params?.screenName === "PathOnBoarding") {
-      analytics.track("onboarding - complete");
-      Segment?.cio?.track(loggedInUserId, { name: "onboarding - complete" });
-    }
-    console.log("loggedInUserId ///", loggedInUserId);
     if (alreadyEnrolled) {
       setLoading(false);
       navigation.navigate("Root");

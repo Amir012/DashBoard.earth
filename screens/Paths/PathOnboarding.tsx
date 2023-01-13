@@ -82,6 +82,13 @@ const PathOnboarding: React.FC<Props> = ({ navigation, route }) => {
     language
   );
 
+  useEffect(()=> {
+    if(route?.params?.screenName){
+      analytics.track("onboarding - complete");
+      Segment?.cio?.track(loggedInUserId, { name: "onboarding - complete" });
+    }
+  },[route])
+
   const handleNavigation = (item: any) => {
     analytics.track("navigation - programs preview", {
       $track_name: item?.localeStrings?.name,
@@ -101,7 +108,7 @@ const PathOnboarding: React.FC<Props> = ({ navigation, route }) => {
         $track_name: item?.localeStrings?.name,
       }
     });
-    navigation.navigate('PathPreviewScreen', { screenName: "PathOnBoarding",param: item, GroupsData });
+    navigation.navigate('PathPreviewScreen', { param: item, GroupsData });
   };
 
   const [getProgramtracks, { data, loading }] = useLazyQuery(

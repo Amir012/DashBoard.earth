@@ -197,7 +197,7 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
             }
           });
           analytics.track('action completion - tree registered', {
-            action_program_name: singleTrackdata?.track?.name,
+            'action_program_name': singleTrackdata?.track?.name,
             tree_maturity: selectMatureTree?.name,
           });
         }

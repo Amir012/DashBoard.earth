@@ -69,8 +69,8 @@ const ProgramActionCard: React.FC<Props> = ({
       $id: action?.id,
       '# users completed': userActions?.totalCount ?? 'undefined',
       $previous_screen: screenName,
-      $action_program_name: trackName,
-      $action_tags: action?.tags,
+      'action_program_name': trackName,
+      'action_tags': action?.tags,
     });
     Segment?.cio?.track(loggedInUserId,{name:'action card - open program', data:{
       'OwnerName': trackTitle,
