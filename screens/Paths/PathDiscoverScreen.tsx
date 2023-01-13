@@ -240,7 +240,7 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
   }, [programTrackData, programTrackLoading]);
 
   const setProgramTrackListFun = () => {
-    if (programTrackData?.userTracks?.totalCount <= 8) {
+    if (programTrackData?.userTracks?.totalCount <= 0) {
       navigation.navigate('PathOnboarding');
     } else {
       let completeData: any = [];
