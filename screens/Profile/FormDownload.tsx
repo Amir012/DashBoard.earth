@@ -109,19 +109,20 @@ const FormDownload: React.FC = () => {
               result[`${item?.question?.label}`] = item?.text;
             }
           })
-          finalResult.push({
-            ...result,
-            UserFormId: item?.id,
-            "Data/time of submission": moment(item?.updatedAt),
-          });
         })
+        finalResult.push({
+          ...result,
+          UserFormId: item?.id,
+          "Data/time of submission": moment(item?.updatedAt),
+        });
       });
+
       finalResult.sort(
         (a: any, b: any) =>
           Date.parse(b["Data/time of submission"]) -
           Date.parse(a["Data/time of submission"])
       );
-
+      
       let newArray: any = [];
       finalResult.map((item: any) => {
         newArray.push({
