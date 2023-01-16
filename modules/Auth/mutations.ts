@@ -62,6 +62,26 @@ export const LOGIN = gql`
   }
 `;
 
+export const SOCIAL_LOGIN_NEW = gql`
+  mutation loginSocialNew(
+    $email: String!
+    $socialType: Socialtype!
+    $socialid: String!
+  ) {
+    socialSignon(
+      input: { email: $email, socialtype: $socialType, socialid: $socialid,rememberMe: true }
+    ) {
+      result {
+        isNewUser
+        apitoken {
+          accessToken
+          userId
+        }
+      }
+    }
+  }
+`;
+
 export const SOCIAL_LOGIN = gql`
   mutation loginSocialNew($email: String!, $socialType: Socialtype!, $socialid: String!) {
     loginSocial(input:{email:$email, socialtype:$socialType, socialid:$socialid}){

@@ -50,8 +50,8 @@ const ProgramRecurringCard: React.FC<Props> = ({
       $actionOwnerName: trackTitle,
       $uuid: action?.id,
       $title: action?.title,
-      $action_program_name: TreesData?.track?.name,
-      $action_tags: tags || [],
+      'action_program_name': TreesData?.track?.name,
+      'action_tags': tags || [],
       $object_path_name: TreesData?.track?.name,
     });
     Segment?.cio?.track(loggedInUserId,{name:'recurring action card - open program', data:{

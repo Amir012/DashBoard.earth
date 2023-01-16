@@ -20,7 +20,7 @@ import { default as ProgressImage } from 'react-native-image-progress';
 import { LanguageData, LoggedInUserId, ObjectTypeData, PhotoUploadParams } from 'services/state';
 import Typography from 'constants/Typography';
 import { AddAttributes, CreateObject } from 'modules/Objects';
-import { COMPLETE_USER_ACTION } from 'modules/Actions';
+import { COMPLETE_USER_ACTION_WITH_OBJECT } from 'modules/Actions';
 import { GET_PROGRAM_TRACKS, GET_PROGRAM_TRACK_ACTIONS, GET_SINGLE_TRACK_NAME } from 'modules/Program';
 import LoadingButton from 'components/LoadinButton';
 import { useSegment } from 'hooks/useSegment';
@@ -68,7 +68,7 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
   const [addAtributes] = useMutation(AddAttributes, {
     refetchQueries: [{ query: OBJECT_LIST }],
   });
-  const [completeUserAction] = useMutation(COMPLETE_USER_ACTION);
+  const [completeUserAction] = useMutation(COMPLETE_USER_ACTION_WITH_OBJECT);
 
   const selectSpecies = (item: any) => () => {
     setVisible(false);
@@ -168,7 +168,7 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
           });
         });
         await completeUserAction({
-          variables: { userActionItemId: userActionList[0]?.id },
+          variables: { objectId: treeIdIs,userActionItemId: userActionList[0]?.id },
           refetchQueries: [GET_PROGRAM_TRACK_ACTIONS, GET_PROGRAM_TRACKS],
         });
         analytics.track('action item - object creation completed', {
@@ -197,7 +197,7 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
             }
           });
           analytics.track('action completion - tree registered', {
-            action_program_name: singleTrackdata?.track?.name,
+            'action_program_name': singleTrackdata?.track?.name,
             tree_maturity: selectMatureTree?.name,
           });
         }

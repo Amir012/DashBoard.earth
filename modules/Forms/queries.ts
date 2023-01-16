@@ -1,8 +1,10 @@
-import { gql } from '@apollo/client';
+import { gql } from "@apollo/client";
 
 export const GET_FORM_LENGTH = gql`
   query form($formId: UUID!, $userId: UUID) {
-    userForms(condition: { complete: false, formId: $formId, userId: $userId }) {
+    userForms(
+      condition: { complete: false, formId: $formId, userId: $userId }
+    ) {
       totalCount
       nodes {
         id
@@ -21,28 +23,50 @@ export const GET_FORM_LENGTH = gql`
 `;
 
 export const GET_FORMS_ANSWERS = gql`
-  query formAnswers {
-    userForms(condition: { complete: true }) {
+  query($userId: UUID!) {
+    memberships(condition: { isApproved: true, actorId: $userId }) {
       totalCount
       nodes {
-        user {
-          displayName
-        }
-        updatedAt
-        owner {
-          displayName
-        }
-        id
-        formId
-        form {
-          name
-        }
-        userAnswers {
-          nodes {
-            text
-            question {
+        entity {
+          formsByOwnerId {
+            totalCount
+            nodes {
               name
-              questionPrompt
+              ownerId
+              userForms(condition: { complete: true }) {
+                totalCount
+                nodes {
+                  user {
+                    displayName
+                  }
+                  updatedAt
+                  owner {
+                    displayName
+                  }
+                  id
+                  formId
+                  form {
+                    name
+                    formQuestions(orderBy:QUESTION_ORDER_DESC) {
+                      nodes {
+                        questionId
+                        questionOrder
+                      }
+                    }
+                  }
+                  userAnswers(orderBy: UPDATED_AT_DESC) {
+                    nodes {
+                      text
+                      question {
+                        id
+                        label
+                        name
+                        questionPrompt
+                      }
+                    }
+                  }
+                }
+              }
             }
           }
         }

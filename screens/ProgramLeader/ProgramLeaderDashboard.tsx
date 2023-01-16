@@ -135,6 +135,9 @@ const ProgramLeaderDashboard: React.FC<Props> = ({ navigation, route }) => {
       verfiy?.sort(function (a: any, b: any) {
         return Number(new Date(a?.createdAt)) - Number(new Date(b?.createdAt));
       });
+      // verfiy?.map(function (a: any) {
+      //   console.log(new Date(a?.createdAt));
+      // });
       setVerifyData(verfiy);
     }
   }, [verifyData, verifyLoading]);

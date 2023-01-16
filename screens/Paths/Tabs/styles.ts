@@ -24,6 +24,7 @@ export const styles = StyleSheet.create({
   animatedImage: {
     width: 64,
     height: 64,
+    borderWidth:0.5,
     borderRadius: 100,
     alignSelf: 'flex-start',
     resizeMode: 'cover',

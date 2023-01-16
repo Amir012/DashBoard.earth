@@ -267,7 +267,7 @@ const YouScreen: React.FC<Props> = ({ navigation }) => {
         <TouchableOpacity
           style={[
             styles.youScreenBackButton,
-            { marginTop: Platform.OS === 'ios' ? 0 : 30 },
+            { marginTop: Platform.OS === 'ios' ? 10 : 30 },
           ]}
           onPress={handleSettingNavigation}
         >

@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from 'react';
-import { ScrollView, View, ImageBackground, Dimensions } from 'react-native';
+import { ScrollView, View, ImageBackground, Dimensions, Platform } from 'react-native';
 import Header from 'components/Header';
 import HeaderLanguage from 'components/HeaderLanguage';
 import TitleText from 'components/TitleText';
@@ -36,7 +36,13 @@ const OnboardingFirstScreen: React.FC<Props> = ({ navigation }) => {
     Segment?.cio?.trackAnonymous({
       name: 'onboarding - start'
     });
-    navigation.navigate('SignUp');
+    if (Platform.OS === "ios") {
+      navigation.navigate('SignUp');
+      //  navigation.navigate('SignUpSocialScreen');
+    } else {
+       navigation.navigate('SignUp');
+    }
+   
   }, []);
 
   const handleSignIn = useCallback(() => {

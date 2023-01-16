@@ -225,6 +225,25 @@ export const GET_USER_LOCATION = gql`
   }
 `;
 
+export const GET_USER_EMAIL = gql`
+  query getUserEmail($userId: UUID!){
+    getCurrentUser{
+      userSetting{
+        firstName
+        lastName
+      }
+    }
+    user(id: $userId){
+      id
+      emailsByOwnerId{
+        nodes{
+          email
+        }
+      }
+    }
+  }
+`;
+
 export const GET_PROGRAM_TRACKS = gql`
 query programTracks($userId: UUID!, $location: GeoJSON) {
   userTracks(condition: { userId: $userId }, orderBy: UPDATED_BY_ASC) {
@@ -377,6 +396,7 @@ query programTracks($userId: UUID!, $location: GeoJSON) {
       id
       feedOrder
       owner {
+        profilePicture
         displayName
       }
       photo
@@ -685,6 +705,23 @@ export const GET_NEED_TO_VERIFY_ACTIONS = gql`
                   rejected
                   createdAt
                   id
+                  object{
+                    name
+                    type{
+                      name
+                    }
+                    photo
+                    objectAttributes{
+                      nodes{
+                        value{
+                          name
+                        }
+                        objectTypeAttribute{
+                          name
+                        }
+                      }
+                    }
+                  }
                   userForms {
                     nodes {
                       userAnswers {
@@ -741,6 +778,7 @@ export const GET_NEED_TO_VERIFY_ACTIONS = gql`
                   action {
                     localeStrings {
                       title
+                      discoveryDescription
                       notificationText
                     }
                     photo
@@ -1027,6 +1065,7 @@ export const GET_PROGRAM_TRACK_ACTIONS = gql`
       name
       id
       owner {
+        profilePicture
         displayName
       }
       isPrivate

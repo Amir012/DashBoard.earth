@@ -416,7 +416,13 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
               resizeMode={"cover"}
               source={require("../../assets/images/signUpBG.png")}
             />
-            <View style={{ position: "absolute", alignSelf: "center" }}>
+            <View
+              style={{
+                position: "absolute",
+                alignSelf: "center",
+                marginHorizontal: 15,
+              }}
+            >
               <RegularText style={styles.LaSignupTermText}>
                 {`${LanguageTranslation("email_password_terms", language)} `}
               </RegularText>

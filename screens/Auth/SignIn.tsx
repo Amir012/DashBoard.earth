@@ -51,7 +51,18 @@
 //       );
 //       return;
 //     }
-//     login({ variables: { email, password } });
+//     await login({ variables: { email, password } }).then(
+//       async (response: any) => {
+//         await AsyncStorage.setItem(
+//           ACCESS_TOKEN,
+//           response?.data?.login?.apiToken?.accessToken
+//         );
+//         await AsyncStorage.setItem(
+//           "USER_ID",
+//           response?.data?.login?.apiToken?.userId
+//         );
+//       }
+//     );
 //   }, [email, password]);
 
 //   useEffect(() => {
@@ -68,6 +79,13 @@
 //       fetchPolicy: 'no-cache',
 //     });
 
+//   const [getUserDisplayName, { data: userData }] = useLazyQuery(
+//     CURRENT_USER_DISPLAY_NAME,
+//     {
+//       fetchPolicy: "no-cache",
+//     }
+//   );
+
 //   useEffect(() => {
 //     (async () => {
 //       let userID = await AsyncStorage.getItem('USER_ID');
@@ -78,17 +96,101 @@
 //   }, [loginResponse])
 
 //   useEffect(() => {
-//     if (locationData && !locationLoading && userData) {
+//     if (userAddressData?.user?.addressesByOwnerId?.nodes?.length <= 0) {
+//       setAppleLoading(false);
+//       navigation.navigate("WelcomeScreen", {
+//         Previous_Screen: "LAWin",
+//         userSettingId: null,
+//       });
+//     } else if (locationData && !locationLoading && userData) {
 //       setUserSavedLocationWithBound(locationData);
 //       Segment?.cio?.identify(userData?.getCurrentUser?.id, {
 //         first_name: userData?.getCurrentUser?.userSetting?.firstName,
 //         last_name: userData?.getCurrentUser?.userSetting?.lastName,
 //         email: email,
 //       });
+//       setAppleLoading(false);
 //       setLoading(false);
 //       navigation.replace('Root');
 //     }
-//   }, [locationData, locationLoading, userData]);
+//   }, [locationData, locationLoading, userData, userAddressData]);
+
+//   useEffect(() => {
+//     if (loginResponseSocial || loginResponseSimple) {
+//       let loginResponse: any = loginResponseSimple || loginResponseSocial;
+//       if (!loginErrorHandle(loginResponse)) {
+//         const userId =
+//           loginResponse?.login?.apiToken?.userId ||
+//           loginResponse?.socialSignon?.result?.apitoken?.userId;
+//         getUserEmail({ variables: { userId } });
+//         userAddress({
+//           variables: {
+//             userId,
+//           },
+//         });
+//       }
+//     }
+//   }, [loginResponseSocial, loginResponseSimple]);
+
+//   useEffect(() => {
+//     if (loginResponseSocial?.socialSignon?.result?.isNewUser && userEmail) {
+//       const displayName = `${
+//         userEmail?.getCurrentUser?.userSetting?.firstName
+//       } ${userEmail?.getCurrentUser?.userSetting?.lastName
+//         ?.charAt(0)
+//         .toUpperCase()}`;
+//       let { userId } = loginResponseSocial?.socialSignon?.result?.apitoken;
+//       createUserSettings({
+//         variables: {
+//           userId,
+//           displayName: displayName || "",
+//           firstName: userEmail?.getCurrentUser?.userSetting?.firstName || "",
+//           lastName: userEmail?.getCurrentUser?.userSetting?.lastName || "",
+//         },
+//       })
+//         .then(async (res: any) => {
+//           analytics.identify(userId);
+//           analytics.alias();
+//           analytics.people_set({
+//             $first_name: userEmail?.getCurrentUser?.userSetting?.firstName,
+//             $last_name: userEmail?.getCurrentUser?.userSetting?.lastName,
+//             $email: userEmail?.user?.emailsByOwnerId?.nodes[0]?.email,
+//             $date: new Date().toDateString(),
+//           });
+//           await AsyncStorage.setItem(
+//             "ID",
+//             res?.data?.createUserSetting?.userSetting?.id
+//           );
+//           navigation.navigate("WelcomeScreen", {
+//             Previous_Screen: "LAWin",
+//             userSettingId: res?.data?.createUserSetting?.userSetting?.id,
+//           });
+//         })
+//         .catch((error) =>
+//           alert("createUserSettings error" + JSON.stringify(error))
+//         );
+//     }
+//   }, [loginResponseSocial, userEmail]);
+
+//   const loginErrorHandle = (loginResponse: any) => {
+//     let error = false;
+//     if (!loginResponseSocial) {
+//       if (!loginResponse?.login?.apiToken) {
+//         setLoading(false);
+//         alert("Error" + " Invalid email or password");
+//         error = true;
+//         setLoading(false);
+//       }
+//     } else {
+//       if (!loginResponse?.socialSignon?.result?.apitoken) {
+//         setLoading(false);
+//         alert("Error" + " Invalid email or password");
+//         error = true;
+//         setLoading(false);
+//       }
+//     }
+//     return error;
+//   };
 
 //   useEffect(() => {
 //     (async () => {
@@ -146,6 +248,9 @@
 //             push_token: token || '',
 //             email: email,
 //           });
+//           await getUserDisplayName();
+//           await userAddress({ variables: { userId } });
+//           await getUserLocation({ variables: { userId } });
 //         }
 //         analytics.track('login', { 'logged in': true });
 //         Segment?.cio?.track(userId, {
@@ -312,20 +417,20 @@ interface Props {
   navigation: any;
 }
 
-// const discovery: DiscoveryDocument = {
-//   authorizationEndpoint: 'https://www.facebook.com/v6.0/dialog/oauth',
-//   tokenEndpoint: 'https://graph.facebook.com/v6.0/oauth/access_token'
-// }
-// const config: AuthRequestConfig = {
-//   clientId: '502763768214419',
-//   scopes: ['public_profile', 'user_likes'],
-//   redirectUri: makeRedirectUri({
-//     native: 'fb502763768214419://authorize'
-//   }),
-//   extraParams: {
-//     display: Platform.select({ web: 'popup' })!
-//   }
-// }
+const discovery: DiscoveryDocument = {
+  authorizationEndpoint: 'https://www.facebook.com/v6.0/dialog/oauth',
+  tokenEndpoint: 'https://graph.facebook.com/v6.0/oauth/access_token'
+}
+const config: AuthRequestConfig = {
+  clientId: '502763768214419',
+  scopes: ['public_profile', 'user_likes'],
+  redirectUri: makeRedirectUri({
+    native: 'fb502763768214419://authorize'
+  }),
+  extraParams: {
+    display: Platform.select({ web: 'popup' })!
+  }
+}
 
 const SignInScreen: React.FC<Props> = ({ navigation }) => {
   const [PVisible, setPVisible] = useState(true);
@@ -386,7 +491,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
 
 
 
-  // const [request, response, promptAsync] = useAuthRequest(config, discovery);
+  const [request, response, promptAsync] = useAuthRequest(config, discovery);
   // const [request, response, promptAsync] = Facebook.useAuthRequest(
   //   {
   //     clientId: "502763768214419", // Must be defined in JavaScript, won't use app.json values.
@@ -402,30 +507,30 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
   //     scopes: ["email"]
   //  });
 
-  // useEffect(() => {
-  //   alert(JSON.stringify(response));
-  // }, [response, request]);
+  useEffect(() => {
+    alert(JSON.stringify(response));
+  }, [response, request]);
 
-  // const facebookLogin = async () => {
-  //   alert("test");
-  //   promptAsync();
-  // LoginManager.logInWithPermissions(['public_profile', 'email']).then(
-  //   async(result: any) =>{
-  //     if (result.isCancelled) {
-  //       console.log('Login cancelled')
-  //     } else {
-  //       setFaceBookLoading(true);
-  //       let token: any = '';
-  //       if (Platform.OS === "ios") {
-  //         token = await AuthenticationToken.getAuthenticationTokenIOS();
-  //       } else {
-  //         token = await AccessToken.getCurrentAccessToken();
-  //       }
-  //       initUser(token?.accessToken);
-  //     }
-  //   }
-  // )
-  // };
+  const facebookLogin = async () => {
+    alert("test");
+    promptAsync();
+  LoginManager.logInWithPermissions(['public_profile', 'email']).then(
+    async(result: any) =>{
+      if (result.isCancelled) {
+        console.log('Login cancelled')
+      } else {
+        setFaceBookLoading(true);
+        let token: any = '';
+        if (Platform.OS === "ios") {
+          token = await AuthenticationToken.getAuthenticationTokenIOS();
+        } else {
+          token = await AccessToken.getCurrentAccessToken();
+        }
+        initUser(token?.accessToken);
+      }
+    }
+  )
+  };
   const initUser = async (token: any) => {
     fetch(
       "https://graph.facebook.com/v2.5/me?fields=id,email,name,friends&access_token=" +
@@ -494,34 +599,34 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
     }
   };
 
-  // GoogleSignin.configure({
-  //   webClientId:
-  //     "57421375169-gjocqlmc8gtmu70ra5ls3c2fmkehlnb5.apps.googleusercontent.com",
-  // });
+  GoogleSignin.configure({
+    webClientId:
+      "57421375169-gjocqlmc8gtmu70ra5ls3c2fmkehlnb5.apps.googleusercontent.com",
+  });
   const signIn = async () => {
-    // try {
-    //   await GoogleSignin.hasPlayServices();
-    //   const userInfo = await GoogleSignin.signIn();
-    //   SocialLogin({
-    //     variables: {
-    //       email: userInfo?.user?.email || "",
-    //       socialid: userInfo?.idToken,
-    //       socialType: "GOOGLE",
-    //     },
-    //   });
-    // } catch (error: any) {
-    //   setGoogleLoading(false);
-    //   console.log("-----error-----", error);
-    //   if (error?.code === statusCodes.SIGN_IN_CANCELLED) {
-    //     // user cancelled the login flow
-    //   } else if (error?.code === statusCodes.IN_PROGRESS) {
-    //     // operation (e.g. sign in) is in progress already
-    //   } else if (error?.code === statusCodes.PLAY_SERVICES_NOT_AVAILABLE) {
-    //     // play services not available or outdated
-    //   } else {
-    //     // some other error happened
-    //   }
-    // }
+    try {
+      await GoogleSignin.hasPlayServices();
+      const userInfo = await GoogleSignin.signIn();
+      SocialLogin({
+        variables: {
+          email: userInfo?.user?.email || "",
+          socialid: userInfo?.idToken,
+          socialType: "GOOGLE",
+        },
+      });
+    } catch (error: any) {
+      setGoogleLoading(false);
+      console.log("-----error-----", error);
+      if (error?.code === statusCodes.SIGN_IN_CANCELLED) {
+        // user cancelled the login flow
+      } else if (error?.code === statusCodes.IN_PROGRESS) {
+        // operation (e.g. sign in) is in progress already
+      } else if (error?.code === statusCodes.PLAY_SERVICES_NOT_AVAILABLE) {
+        // play services not available or outdated
+      } else {
+        // some other error happened
+      }
+    }
   };
 
   const googleLogin = async () => {
@@ -686,7 +791,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
             SocialSvg={FacebookSvg}
             labelStyle={styles.buttonTextSocial}
             label={LanguageTranslation("SIGN_UP_CONTINUE_FACEBOOK", language)}
-            // onPress={facebookLogin}
+            onPress={facebookLogin}
             disabled={false}
           />
           {/* {googleLoading ? 

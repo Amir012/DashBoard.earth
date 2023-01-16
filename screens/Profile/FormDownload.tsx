@@ -1,36 +1,46 @@
-import React, { useEffect, useState } from 'react';
-import { View, ScrollView, Text, ImageBackground, Image } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
-import Button from 'components/Button';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useLazyQuery } from '@apollo/client';
-import Colors from 'constants/Colors';
-import { LanguageTranslation } from 'utils/LanguageData';
-import { useRecoilValue } from 'recoil';
-import { LanguageData, UserInfo } from 'services/state';
-import XLSX from 'xlsx';
-import * as FileSystem from 'expo-file-system';
-import * as Sharing from 'expo-sharing';
-import { GET_FORMS_ANSWERS } from 'modules/Forms';
-import { ActivityIndicator } from 'react-native-paper';
-import { styles } from './styles';
-import CustomBackButton from 'screens/youScreen/components/CustomBackButton';
+import React, { useEffect, useState } from "react";
+import {
+  View,
+  ScrollView,
+  Text,
+  ImageBackground,
+  Image,
+  Platform,
+} from "react-native";
+import { useNavigation } from "@react-navigation/native";
+import Button from "components/Button";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useLazyQuery } from "@apollo/client";
+import Colors from "constants/Colors";
+import { LanguageTranslation } from "utils/LanguageData";
+import { useRecoilValue } from "recoil";
+import { LanguageData, LoggedInUserId, UserInfo } from "services/state";
+import XLSX from "xlsx";
+import * as FileSystem from "expo-file-system";
+import * as Sharing from "expo-sharing";
+import { GET_FORMS_ANSWERS } from "modules/Forms";
+import { ActivityIndicator } from "react-native-paper";
+import { styles } from "./styles";
+import CustomBackButton from "screens/youScreen/components/CustomBackButton";
+import moment from "moment";
 
 const FormDownload: React.FC = () => {
   const userdata = useRecoilValue<any>(UserInfo);
   const navigation = useNavigation<any>();
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
   const language = useRecoilValue(LanguageData);
   const [formDataList, setFormDataList] = useState<any>(null);
-  const [getFormUserAnswers, { data, loading }] = useLazyQuery(
+  const [getFormUserAnswers, { data, loading, error }] = useLazyQuery(
     GET_FORMS_ANSWERS,
     {
-      fetchPolicy: 'network-only',
+      variables: { userId: loggedInUserId },
+      fetchPolicy: "network-only",
     }
   );
 
   useEffect(() => {
     (async () => {
-      const userId: any = await AsyncStorage.getItem('USER_ID');
+      const userId: any = await AsyncStorage.getItem("USER_ID");
       if (userId) {
         getFormUserAnswers({ variables: { userId } });
       }
@@ -39,13 +49,23 @@ const FormDownload: React.FC = () => {
 
   useEffect(() => {
     if (data && !loading) {
+      let arrayIs: any = [];
+      data?.memberships?.nodes?.map(({ entity }: any) => {
+        entity?.formsByOwnerId?.nodes?.map((item: any) => {
+          item?.userForms?.nodes?.map((value: any) => {
+            arrayIs.push({ ...value });
+          });
+        });
+      });
+
       const finalArray: any = [];
       const uniqueList = [
-        ...new Set(data?.userForms?.nodes?.map((value: any) => value?.formId)),
+        ...new Set(arrayIs?.map((value: any) => value?.formId)),
       ];
+
       uniqueList?.map((item) => {
         let emptyArray: any = [];
-        data?.userForms?.nodes?.map((formData: any) => {
+        arrayIs?.map((formData: any) => {
           if (formData?.formId === item) {
             emptyArray.push(formData);
           }
@@ -56,51 +76,86 @@ const FormDownload: React.FC = () => {
     }
   }, [data, loading]);
 
+  function getFormattedDate(date:any) {
+    let year = date?.getFullYear();
+    let month = (1 + date?.getMonth())?.toString();
+    month = month?.length > 1 ? month : '0' + month;
+    let day = date?.getDate()?.toString();
+    day = day?.length > 1 ? day : '0' + day;
+    return month + '-' + day + '-' + year;
+  }
+
+  function toJSONLocal(date: any) {
+    let local = new Date(date);
+    local.setMinutes(date?.getMinutes() - date?.getTimezoneOffset());
+    return local?.toJSON()?.slice(0, 10);
+  }
+
   const Share = (formData: any) => {
     let result: any = {};
     let finalResult: any = [];
-    let DataIs;
     let formName;
     let ws;
     let wb;
     if (formData?.nodes?.length > 0) {
       formData?.nodes?.map((item: any) => {
         result = {};
-        DataIs = item?.userAnswers?.nodes;
-        for (let i = 0; i < DataIs?.length; i++) {
-          result[`${DataIs[i]?.question?.name}`] = DataIs[i]?.text;
-        }
+        const uniqueOrderList = [
+          ...new Set(item?.form?.formQuestions?.nodes?.map((value: any) => value?.questionId)),
+        ];
+        uniqueOrderList?.map((uniqueQuestionId:any)=>{
+          item?.userAnswers?.nodes?.map((item:any)=>{
+            if(uniqueQuestionId === item?.question?.id){
+              result[`${item?.question?.label}`] = item?.text;
+            }
+          })
+        })
         finalResult.push({
-          FormName: item?.form?.name,
           ...result,
-          UserDisplayName: item?.user?.displayName,
-          ID: item?.formId,
-          UpdatedAt: item?.updatedAt,
-          Owner: item?.owner?.displayName,
+          UserFormId: item?.id,
+          "Data/time of submission": moment(item?.updatedAt),
         });
       });
+
+      finalResult.sort(
+        (a: any, b: any) =>
+          Date.parse(b["Data/time of submission"]) -
+          Date.parse(a["Data/time of submission"])
+      );
+      
+      let newArray: any = [];
+      finalResult.map((item: any) => {
+        newArray.push({
+          ...item,
+          "Data/time of submission": moment(item['Data/time of submission']).format(
+            "MM/DD/YYYY - LT"
+          ),
+        });
+      });
+
       formName =
-        formData?.nodes[0]?.form?.name?.split(' ')?.join('-') || 'FormList';
-        if(formName?.length > 31){
-          formName = formName?.substring(0,31);
-        }
-      ws = XLSX.utils.json_to_sheet(finalResult);
+        formData?.nodes[0]?.form?.name?.split(" ")?.join("-") || "FormList";
+      if (formName?.length > 31) {
+        formName = formName?.substring(0, 31);
+      }
+      ws = XLSX.utils.json_to_sheet(newArray);
       wb = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(wb, ws, formName);
       const wbout = XLSX.write(wb, {
-        type: 'base64',
-        bookType: 'xlsx',
+        type: "base64",
+        bookType: "xlsx",
       });
-      const uri = FileSystem.cacheDirectory + `${formName}.xlsx`;
+      const Current_Date = getFormattedDate(new Date())
+      const uri = FileSystem.cacheDirectory + `FormSubmissions-${Current_Date}.xlsx`;
       FileSystem.writeAsStringAsync(uri, wbout, {
         encoding: FileSystem.EncodingType.Base64,
       });
 
       Sharing.shareAsync(uri, {
         mimeType:
-          'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-        dialogTitle: 'MyWater data',
-        UTI: 'com.microsoft.excel.xlsx',
+          "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        dialogTitle: "MyWater data",
+        UTI: "com.microsoft.excel.xlsx",
       });
     }
   };
@@ -120,29 +175,30 @@ const FormDownload: React.FC = () => {
       />
       <Text style={styles.formUserName}>
         {userdata?.getCurrentUser?.displayName
-          ? `${LanguageTranslation('HEY', language)} ${userdata?.getCurrentUser?.displayName
-          }`
+          ? `${LanguageTranslation("HEY", language)} ${
+              userdata?.getCurrentUser?.displayName
+            }`
           : null}
       </Text>
       <ImageBackground
         style={styles.formBackImg}
-        source={require('../../assets/images/YouBackground.png')}
+        source={require("../../assets/images/YouBackground.png")}
       >
         <Image
           style={styles.formUserProfile}
-          resizeMode='cover'
+          resizeMode="cover"
           source={
             userdata?.getCurrentUser?.profilePicture
               ? { uri: userdata?.getCurrentUser?.profilePicture?.url }
-              : require('../../assets/images/confirmation.png')
+              : require("../../assets/images/confirmation.png")
           }
         />
         <ScrollView
-          style={{ marginTop: 100 }}
+          style={{ marginTop: 100, flexGrow:1 }}
           showsVerticalScrollIndicator={false}
         >
-          <Text style={styles.formHeader}>
-            {LanguageTranslation('FORMS_DOWNLOAD', language)}
+          <Text style={[styles.formHeader, { marginVertical: 15 }]}>
+            {LanguageTranslation("FORMS_DOWNLOAD", language)}
           </Text>
           <View style={styles.formInner}>
             <View
@@ -151,13 +207,16 @@ const FormDownload: React.FC = () => {
               {formDataList?.length > 0 ? (
                 formDataList?.map((item: any) => {
                   return (
-                    <View key={item?.formId} style={{ marginHorizontal: 26, marginTop: 20 }}>
+                    <View
+                      key={item?.formId}
+                      style={{ marginHorizontal: 26, marginTop: 20 }}
+                    >
                       <Text style={styles.formTitle}>
                         {item?.nodes[0]?.form?.name}
                       </Text>
                       <Button
                         style={styles.formButtonHeight}
-                        label={'Export'}
+                        label={"Export"}
                         onPress={() => Share(item)}
                       />
                       <View style={styles.formBorder} />
@@ -175,7 +234,7 @@ const FormDownload: React.FC = () => {
                   ) : (
                     <ActivityIndicator
                       style={{ flex: 1 }}
-                      size={'small'}
+                      size={"small"}
                       color={Colors.lightGreen}
                     />
                   )}
@@ -185,12 +244,12 @@ const FormDownload: React.FC = () => {
           </View>
           <Button
             style={styles.formButton}
-            label={LanguageTranslation('DONE', language)}
-            onPress={() => navigation.navigate('MyDashboard')}
+            label={LanguageTranslation("DONE", language)}
+            onPress={() => navigation.navigate("MyDashboard")}
           />
         </ScrollView>
       </ImageBackground>
     </View>
   );
-}
+};
 export default FormDownload;

@@ -9,6 +9,11 @@ export default {
     fontFamily: 'Lato_700Bold',
     lineHeight: 17,
   },
+   Tree_Plant_Paragraph: {
+    fontSize: 16,
+    fontFamily: 'Lato_700Bold',
+    lineHeight: 22,
+  },
   formLinks: {
     fontSize: 14,
     fontFamily: 'Lato_700Bold',

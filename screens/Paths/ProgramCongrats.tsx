@@ -11,10 +11,10 @@ import { styles } from "./styles";
 
 interface Props {
   route: any
+  navigation: any
 }
 
-const ProgramCongrats: React.FC<Props> = ({ route }) => {
-  const navigation = useNavigation();
+const ProgramCongrats: React.FC<Props> = ({ route, navigation }) => {
   const language = useRecoilValue(LanguageData);
   const setOwnerId = useSetRecoilState(OwnerID);
   const setTrackId = useSetRecoilState(TrackId);
