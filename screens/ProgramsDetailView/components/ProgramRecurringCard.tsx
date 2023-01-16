@@ -58,8 +58,8 @@ const ProgramRecurringCard: React.FC<Props> = ({
       'Action Owner Name': trackTitle,
       'UUID': action?.id,
       'Title': action?.title,
-      'Action program name': TreesData?.track?.name,
-      'Action tags': tags || [],
+      'action_program_name': TreesData?.track?.name,
+      'action_tags': tags || [],
       'Object path name': TreesData?.track?.name,
     }});
     onPress(action);

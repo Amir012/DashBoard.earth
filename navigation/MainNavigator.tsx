@@ -180,10 +180,9 @@ export const MainNavigation = ({ navigation }) => {
           ],
         }).then((res) => {
           if (res?.data?.createMembership?.membership?.entity?.displayName) {
-            analytics.people_union({
-              $org_memberships:
-                res?.data?.createMembership?.membership?.entity?.displayName,
-            });
+            analytics.getPeople().union('org_memberships',[
+              res?.data?.createMembership?.membership?.entity?.displayName
+            ]);
           }
         });
       }

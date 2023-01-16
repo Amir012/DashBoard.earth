@@ -65,9 +65,7 @@ export const CallDeepLinkAnalytic = (memberData, loggedInUserId) => {
   if (selectedData) {
     analytics.track('org membership added:', selectedData);
     Segment?.cio?.track(loggedInUserId,{name:'org membership added:', selectedData});
-    analytics.people_union({
-      $org_memberships: selectedData,
-    });
+    analytics.getPeople().union('org_memberships',[selectedData]);
   }
 };
 

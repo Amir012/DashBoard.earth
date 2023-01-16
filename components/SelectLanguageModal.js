@@ -41,7 +41,7 @@ export default function SelectLanguageModal({ Navigation, Visibility, onPressBac
       analytics.track('selected language', {
         selected_language: 'en-us',
       });
-      analytics.people_set({
+      analytics.getPeople().set({
         selected_language: 'en-us',
       });
       Segment?.cio?.trackAnonymous({
@@ -64,7 +64,7 @@ export default function SelectLanguageModal({ Navigation, Visibility, onPressBac
       analytics.track('selected language', {
         selected_language: 'es-mx',
       });
-      analytics.people_set({
+      analytics.getPeople().set({
         selected_language: 'es-mx',
       });
       Segment?.cio?.trackAnonymous({

@@ -64,9 +64,7 @@ export default function BottomTabNavigator({ navigation }) {
       //   $org_memberships: selectedData || [],
       // });
       if (selectedData) {
-        analytics.people_union({
-          $org_memberships: selectedData,
-        });
+        analytics.getPeople().union('org_memberships', [selectedData]);
       }
     }
   }, [data]);

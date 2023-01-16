@@ -71,7 +71,7 @@ export const HandlePressSave = async (
         GET_PROGRAM_OBJECT_CARE_ACTIONS,
       ],
     });
-    analytics.people_increment({
+    analytics.getPeople().increment({
       $bookmarks: -1,
     });
   } else {
@@ -91,10 +91,10 @@ export const HandlePressSave = async (
         '# users completed': data?.action?.userActions?.totalCount ?? undefined,
       }
     });
-    analytics.people_set_once({
+    analytics.getPeople().setOnce({
       $bookmarks: 0,
     });
-    analytics.people_increment({
+    analytics.getPeople().increment({
       $bookmarks: 1,
     });
     await save({
@@ -473,8 +473,8 @@ export const AnalyticsOnCompletionOfAction = (
       'Action Owner Name': actionOwnerName,
       'UUID': data?.action?.id,
       'Title': data?.action?.title,
-      'Action program name': trackNameList,
-      'Action tags': data?.action?.tags || [],
+      'action_program_name': trackNameList,
+      'action_tags': data?.action?.tags || [],
       'Object path name': trackName,
     }});
   }else{
@@ -496,9 +496,9 @@ export const AnalyticsOnCompletionOfAction = (
         'Type': data?.action?.callToAction,
         'Care track name': objectId ? trackName : "",
         'Name': data?.action?.title,
-        'Action tags': data?.action?.tags,
+        'action_tags': data?.action?.tags,
         id: data?.action?.id,
-        'Action program name': trackName,
+        'action_program_name': trackName,
         '# users completed': data?.action?.userActions?.totalCount ?? undefined,
         '# action completed':
           completedUserActions?.userActions?.totalCount ?? undefined,
@@ -507,10 +507,10 @@ export const AnalyticsOnCompletionOfAction = (
     });
   }
 
-  analytics.people_set_once({
+  analytics.getPeople().setOnce({
     $completed_actions: 0,
   });
-  analytics.people_increment({
+  analytics.getPeople().increment({
     $completed_actions: 1,
   });
 };
@@ -540,8 +540,8 @@ export const AnalyticsOnstartedOfAction = (
       'Action Owner Name': actionOwnerName,
       'UUID': data?.action?.id,
       'Title': data?.action?.title,
-      'Action program name': trackNameList,
-      'Action tags': data?.action?.tags || [],
+      'action_program_name': trackNameList,
+      'action_tags': data?.action?.tags || [],
       'Object path name': trackName,
     }});
   }else{
@@ -564,9 +564,9 @@ export const AnalyticsOnstartedOfAction = (
         'Type': data?.action?.callToAction,
         'Care track name': objectId ? trackName : "",
         'Name': data?.action?.title,
-        'Action tags': data?.action?.tags,
+        'action_tags': data?.action?.tags,
         id: data?.action?.id,
-        'Action program name': trackName,
+        'action_program_name': trackName,
         '# users completed': data?.action?.userActions?.totalCount ?? undefined,
         '# action completed':
           completedUserActions?.userActions?.totalCount ?? undefined,
@@ -574,10 +574,10 @@ export const AnalyticsOnstartedOfAction = (
       }
     });
   }
-  analytics.people_set_once({
+  analytics.getPeople().setOnce({
     $completed_actions: 0,
   });
-  analytics.people_increment({
+  analytics.getPeople().increment({
     $completed_actions: 1,
   });
 };

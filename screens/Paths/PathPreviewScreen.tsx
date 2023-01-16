@@ -166,7 +166,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
       //There is nothing to do for this case till now
     }
     if (permission?.status === "granted") {
-      analytics.people_set({ $notifcations_preferences: "yes" });
+      analytics.getPeople().set({ $notifcations_preferences: "yes" });
       analytics.track("notifications preferences", {
         "notifcations settings": "yes",
       });
@@ -185,7 +185,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
         primary: true,
       });
     } else if (permission?.status === "denied") {
-      analytics.people_set({ $notifcations_preferences: "no" });
+      analytics.getPeople().set({ $notifcations_preferences: "no" });
       analytics.track("notifications preferences", {
         "notifcations settings": "no",
       });

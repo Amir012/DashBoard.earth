@@ -127,6 +127,41 @@ export class ExpoMixpanelAnalytics {
     this._flush();
   }
 
+  createAlias() {
+  try{
+
+    const options = {
+      method: 'POST',
+      headers: {authentication:"6d53bc76be380060e3cb2a2d38184f73",  accept: 'application/json', 'content-type': 'application/json'},
+      body: JSON.stringify([
+        {
+          event: '$merge',
+          properties: {
+            $distinct_ids: ['dcfa189f-11d0-4307-a215-0f7648f322c7', 'dc7fbf00-1b6d-4f87-60ee-f5726382d33f']
+          }
+        }
+      ])
+    };
+    
+    fetch('https://api-eu.mixpanel.com/import?strict=1&project_id=0e580d73c59e60a34506725ffb87c93c', options)
+      .then(response => response.json())
+      .then(response => console.log(response))
+      .catch(err => console.error(err));
+  }
+  catch(e){
+console.log("error",e)
+  }
+    // this.queue.push({
+    //   name: '$create_alias',
+    //     properties: {
+    //       distinct_id: "dc7fbf00-1b6d-4f87-60ee-f5726382d33f",
+    //       alias: "dcfa189f-11d0-4307-a215-0f7648f322c7",
+    //       token: "0e580d73c59e60a34506725ffb87c93c"
+    //   },
+    // });
+    // this._flush();
+  }
+
   reset() {
     this.identify(this.clientId);
     try {

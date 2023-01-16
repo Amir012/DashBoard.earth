@@ -37,7 +37,6 @@ const OnboardingWelcome: React.FC<Props> = ({ navigation }) => {
   const { Segment } = useSegment();
   const [loading, setLoading] = useState(true);
   const ParamsList: any = useRecoilValue(BranchParamsList);
-
   const [userLanguage, { data, loading: langugaeLoading }] = useLazyQuery(
     GET_LANGUAGE_VARIABLES,
     {

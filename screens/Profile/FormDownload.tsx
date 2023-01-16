@@ -111,9 +111,9 @@ const FormDownload: React.FC = () => {
           })
         })
         finalResult.push({
-          ...result,
-          UserFormId: item?.id,
           "Data/time of submission": moment(item?.updatedAt),
+          UserFormId: item?.id,
+          ...result,
         });
       });
 

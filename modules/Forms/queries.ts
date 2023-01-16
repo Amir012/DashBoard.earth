@@ -47,7 +47,7 @@ export const GET_FORMS_ANSWERS = gql`
                   formId
                   form {
                     name
-                    formQuestions(orderBy:QUESTION_ORDER_DESC) {
+                    formQuestions(orderBy:QUESTION_ORDER_ASC) {
                       nodes {
                         questionId
                         questionOrder

@@ -97,7 +97,7 @@ const OnboardingCityScreen: React.FC<Props> = ({ navigation, route }) => {
         }
       });
     } else {
-      analytics.people_set({ $isLAResident: 'true' });
+      analytics.getPeople().set({ $isLAResident: 'true' });
       analytics.track('onboarding - joined waitlist', {
         isLAResident: 'true',
         city: city,

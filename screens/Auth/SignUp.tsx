@@ -162,11 +162,10 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
               if (
                 res?.data?.createMembership?.membership?.entity?.displayName
               ) {
-                analytics.people_union({
-                  $org_memberships:
+                analytics.getPeople().union("org_memberships",[
                     res?.data?.createMembership?.membership?.entity
                       ?.displayName,
-                });
+                ]);
               }
             });
           }
@@ -219,17 +218,17 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             const localStoreLanguage = await AsyncStorage.getItem("Language");
 
             analytics.identify(userId);
-            analytics.alias();
-            analytics.people_set({
+            analytics.alias('Create Alias', userId);
+            analytics?.getPeople()?.set({
               $first_name: firstName,
               $last_name: lastName,
               $Selected_language: localStoreLanguage,
               $email: email,
               $date: new Date().toDateString(),
             });
-            analytics.track("create alias", {
-              distinct_id: userId,
-            });
+            // analytics.track("create alias", {
+            //   distinct_id: userId,
+            // });
             Segment?.cio?.track(userId, {
               name: "create alias",
               data: {
@@ -239,7 +238,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             analytics.track("onboarding - account creation", {
               distinct_id: userId,
             });
-            analytics.people_set({
+            analytics?.getPeople()?.set({
               $language_code: localStoreLanguage,
             });
             Segment?.cio?.track(userId, {

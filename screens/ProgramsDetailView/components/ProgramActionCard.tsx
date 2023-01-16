@@ -79,14 +79,15 @@ const ProgramActionCard: React.FC<Props> = ({
       id: action?.id,
       '# users completed': userActions?.totalCount ?? 'undefined',
       'Previous screen': screenName,
-      'Action program name': trackName,
-      'Action tags': action?.tags,
+      'action_program_name': trackName,
+      'action_tags': action?.tags,
     }});
     // Segment.identify(loggedInUserId);
-    analytics.people_set_once({
+    analytics.getPeople().setOnce({
       $action_cards_opened: 0,
     });
-    analytics.people_increment({
+    
+    analytics.getPeople().increment({
       $action_cards_opened: 1,
     });
     onPress(action);

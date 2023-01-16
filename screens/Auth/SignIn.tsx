@@ -332,16 +332,6 @@
 // };
 // export default SignInScreen;
 
-
-
-
-
-
-
-
-
-
-
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
   ScrollView,
@@ -389,8 +379,8 @@ import AppleSvg from "assets/svg/apple.svg";
 import GoogleSvg from "assets/svg/google.svg";
 import FacebookSvg from "assets/svg/facebook.svg";
 import RegularText from "components/RegularText";
-import Facebook from 'expo-auth-session/providers/facebook';
-import * as AuthSession from 'expo-auth-session';
+import Facebook from "expo-auth-session/providers/facebook";
+import * as AuthSession from "expo-auth-session";
 import {
   GoogleSignin,
   GoogleSigninButton,
@@ -406,9 +396,13 @@ import {
   useAuthRequest,
   makeRedirectUri,
   AuthRequestConfig,
-  DiscoveryDocument
-} from 'expo-auth-session';
-import { getAuth, FacebookAuthProvider, signInWithCredential } from 'firebase/auth';
+  DiscoveryDocument,
+} from "expo-auth-session";
+import {
+  getAuth,
+  FacebookAuthProvider,
+  signInWithCredential,
+} from "firebase/auth";
 // import { firebase } from '../../confige';
 import LoadingButton from "components/LoadinButton";
 import { async } from "@firebase/util";
@@ -418,19 +412,19 @@ interface Props {
 }
 
 const discovery: DiscoveryDocument = {
-  authorizationEndpoint: 'https://www.facebook.com/v6.0/dialog/oauth',
-  tokenEndpoint: 'https://graph.facebook.com/v6.0/oauth/access_token'
-}
+  authorizationEndpoint: "https://www.facebook.com/v6.0/dialog/oauth",
+  tokenEndpoint: "https://graph.facebook.com/v6.0/oauth/access_token",
+};
 const config: AuthRequestConfig = {
-  clientId: '502763768214419',
-  scopes: ['public_profile', 'user_likes'],
+  clientId: "502763768214419",
+  scopes: ["public_profile", "user_likes"],
   redirectUri: makeRedirectUri({
-    native: '502763768214419://authorize'
+    native: "502763768214419://authorize",
   }),
   extraParams: {
-    display: Platform.select({ web: 'popup' })!
-  }
-}
+    display: Platform.select({ web: "popup" })!,
+  },
+};
 
 const SignInScreen: React.FC<Props> = ({ navigation }) => {
   const [PVisible, setPVisible] = useState(true);
@@ -468,33 +462,37 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
   //  });
 
   useEffect(() => {
-    alert(JSON.stringify(response));
+    console.log(JSON.stringify(response));
   }, [response, request]);
 
-  const currentProfile = Profile.getCurrentProfile().then(
-  function(currentProfile) {
+  const currentProfile = Profile.getCurrentProfile().then(function (
+    currentProfile
+  ) {
     if (currentProfile) {
-      console.log("The current logged user is: " +
-        currentProfile.name
-        + ". His profile id is: " +
-        currentProfile.userID
+      console.log(
+        "The current logged user is: " +
+          currentProfile.name +
+          ". His profile id is: " +
+          currentProfile.userID
       );
     }
-  }
-);
+  });
 
   const facebookLogin = async () => {
     // alert("test");
     promptAsync();
     try {
-      const result = await LoginManager.logInWithPermissions(['public_profile', 'email']).then(
-        async (result: any) => {
-          alert(result);
+      const result = await LoginManager.logInWithPermissions([
+        "public_profile",
+        "email",
+      ])
+        .then(async (result: any) => {
+          // alert(result);
           if (result.isCancelled) {
-            console.log('Login cancelled')
+            console.log("Login cancelled");
           } else {
             setFaceBookLoading(true);
-            let token: any = '';
+            let token: any = "";
             if (Platform.OS === "ios") {
               token = await AuthenticationToken.getAuthenticationTokenIOS();
             } else {
@@ -502,22 +500,20 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
             }
             initUser(token?.accessToken);
           }
-        }
-      ).catch((e) => {
-        console.log("Facebook Error",e);
-         
-      });
+        })
+        .catch((e) => {
+          console.log("Facebook Error", e);
+        });
       console.log(result, " here is the result");
-    if (Platform.OS === 'ios') {
-      const result = await AuthenticationToken.getAuthenticationTokenIOS();
-      console.log(result?.authenticationToken);
-    } else {
-      const result = await AccessToken.getCurrentAccessToken();
-      console.log(result?.accessToken);
-    }
-    }
-    catch(e) {
-      console.log("Error",e);
+      if (Platform.OS === "ios") {
+        const result = await AuthenticationToken.getAuthenticationTokenIOS();
+        console.log(result?.authenticationToken);
+      } else {
+        const result = await AccessToken.getCurrentAccessToken();
+        console.log(result?.accessToken);
+      }
+    } catch (e) {
+      console.log("Error", e);
     }
   };
   const initUser = async (token: any) => {
@@ -711,7 +707,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
           token = (await Notifications.getDevicePushTokenAsync()).data;
         } catch {}
         if (permission?.status === "granted") {
-          analytics.people_set({ $notifcations_preferences: "yes" });
+          analytics.getPeople().set({ $notifcations_preferences: "yes" });
           Segment?.cio?.identify(userId, {
             "notifcations settings": "yes",
             push_token: token || "",
@@ -721,7 +717,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
             Segment?.cio?.addDevice(userId, token, platform, { primary: true });
           }
         } else if (permission?.status === "denied") {
-          analytics.people_set({ $notifcations_preferences: "no" });
+          analytics.getPeople().set({ $notifcations_preferences: "no" });
           Segment?.cio?.identify(userId, {
             "notifcations settings": "no",
             push_token: token || "",
@@ -750,8 +746,9 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
         showBackButton
         titleStyle={{ color: Colors.mainlyGreen }}
       />
-      <KeyboardAvoidingView style={styles.screen}
-        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      <KeyboardAvoidingView
+        style={styles.screen}
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
       >
         <ScrollView
           style={styles.scrollView}

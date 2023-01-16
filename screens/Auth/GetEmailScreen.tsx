@@ -189,10 +189,9 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
           refetchQueries: [GET_ORGANIZATION],
         }).then((res) => {
           if (res?.data?.createMembership?.membership?.entity?.displayName) {
-            analytics.people_union({
-              $org_memberships:
+            analytics.getPeople().union("org_memberships",[
                 res?.data?.createMembership?.membership?.entity?.displayName,
-            });
+            ]);
           }
         });
       }
@@ -238,8 +237,8 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
           })
             .then(async (res: any) => {
               analytics.identify(userId);
-              analytics.alias();
-              analytics.people_set({
+              analytics.alias('Create Alias', userId);
+              analytics.getPeople().set({
                 $first_name: firstName,
                 $last_name: lastName,
                 $email: userEmail,
