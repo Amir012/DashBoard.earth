@@ -389,8 +389,8 @@ import AppleSvg from "assets/svg/apple.svg";
 import GoogleSvg from "assets/svg/google.svg";
 import FacebookSvg from "assets/svg/facebook.svg";
 import RegularText from "components/RegularText";
-// import Facebook from 'expo-auth-session/providers/facebook';
-// import * as AuthSession from 'expo-auth-session';
+import Facebook from 'expo-auth-session/providers/facebook';
+import * as AuthSession from 'expo-auth-session';
 import {
   GoogleSignin,
   GoogleSigninButton,
@@ -425,7 +425,7 @@ const config: AuthRequestConfig = {
   clientId: '502763768214419',
   scopes: ['public_profile', 'user_likes'],
   redirectUri: makeRedirectUri({
-    native: 'fb502763768214419://authorize'
+    native: '502763768214419://authorize'
   }),
   extraParams: {
     display: Platform.select({ web: 'popup' })!
@@ -451,46 +451,6 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
   const notFilled = password.length === 0 || email.length === 0;
   const client = useApolloClient();
 
-
-
-
-
-  // const [initializing, setInitializing] = useState(true);
-  // const [user, setUser] = useState();
-
-  // function onAuthStateChange(user:any){
-  //   setUser(user);
-  //   if(initializing) setInitializing(false);
-  // }
-
-  // useEffect(()=>{
-  //   const subscriber = firebase?.auth()?.onAuthStateChanged(onAuthStateChange);
-  //   return subscriber;
-  // },[])
-
-  // const signInWithFb = async() => {
-  //   try{
-  //     await LoginManager?.logInWithPermissions(['public_profile','email']);
-  //     const data = await AccessToken?.getCurrentAccessToken();
-  //     if(!data){
-  //       return
-  //     }
-  //     const facebookCredential = FacebookAuthProvider?.credential(data?.accessToken);
-  //     const auth = getAuth();
-  //     const response = await signInWithCredential(auth, facebookCredential);
-  //     console.log(response);
-  //   }catch(e){
-  //     console.log(e);
-  //   }
-  // }
-
-
-
-
-
-
-
-
   const [request, response, promptAsync] = useAuthRequest(config, discovery);
   // const [request, response, promptAsync] = Facebook.useAuthRequest(
   //   {
@@ -511,25 +471,54 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
     alert(JSON.stringify(response));
   }, [response, request]);
 
-  const facebookLogin = async () => {
-    alert("test");
-    promptAsync();
-  LoginManager.logInWithPermissions(['public_profile', 'email']).then(
-    async(result: any) =>{
-      if (result.isCancelled) {
-        console.log('Login cancelled')
-      } else {
-        setFaceBookLoading(true);
-        let token: any = '';
-        if (Platform.OS === "ios") {
-          token = await AuthenticationToken.getAuthenticationTokenIOS();
-        } else {
-          token = await AccessToken.getCurrentAccessToken();
-        }
-        initUser(token?.accessToken);
-      }
+  const currentProfile = Profile.getCurrentProfile().then(
+  function(currentProfile) {
+    if (currentProfile) {
+      console.log("The current logged user is: " +
+        currentProfile.name
+        + ". His profile id is: " +
+        currentProfile.userID
+      );
     }
-  )
+  }
+);
+
+  const facebookLogin = async () => {
+    // alert("test");
+    promptAsync();
+    try {
+      const result = await LoginManager.logInWithPermissions(['public_profile', 'email']).then(
+        async (result: any) => {
+          alert(result);
+          if (result.isCancelled) {
+            console.log('Login cancelled')
+          } else {
+            setFaceBookLoading(true);
+            let token: any = '';
+            if (Platform.OS === "ios") {
+              token = await AuthenticationToken.getAuthenticationTokenIOS();
+            } else {
+              token = await AccessToken.getCurrentAccessToken();
+            }
+            initUser(token?.accessToken);
+          }
+        }
+      ).catch((e) => {
+        console.log("Facebook Error",e);
+         
+      });
+      console.log(result, " here is the result");
+    if (Platform.OS === 'ios') {
+      const result = await AuthenticationToken.getAuthenticationTokenIOS();
+      console.log(result?.authenticationToken);
+    } else {
+      const result = await AccessToken.getCurrentAccessToken();
+      console.log(result?.accessToken);
+    }
+    }
+    catch(e) {
+      console.log("Error",e);
+    }
   };
   const initUser = async (token: any) => {
     fetch(
