@@ -22,6 +22,12 @@
 	<string>4.1.0</string>
 	<key>CFBundleSignature</key>
 	<string>????</string>
+	<key>CFBundleTypeRole</key>
+	<string>Editor</string>
+	<key>CFBundleURLSchemes</key>
+	<array>
+		<string>fb502763768214419</string>
+	</array>
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>
@@ -32,9 +38,23 @@
 				<string>com.googleusercontent.apps.57421375169-c6n7c3mc1efuql9m4d63jt2aaqft9vth</string>
 			</array>
 		</dict>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>fb502763768214419</string>
+			</array>
+		</dict>
 	</array>
 	<key>CFBundleVersion</key>
-	<string>2</string>
+	<string>3</string>
+	<key>FacebookAppID</key>
+	<string>502763768214419</string>
+	<key>FacebookClientToken</key>
+	<string>6a09f0ce6765a7be2361556c64d5b13e</string>
+	<key>FacebookDisplayName</key>
+	<string>Dashboard-Earth</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>LSRequiresIPhoneOS</key>
@@ -107,17 +127,5 @@
 		<key>live</key>
 		<string>key_live_ad7AnrH3Y90rNGVaviWH2nnbyqgLNvZH</string>
 	</dict>
-  <key>FacebookAppID</key>
-<string>502763768214419</string>
-<key>FacebookClientToken</key>
-<string>6a09f0ce6765a7be2361556c64d5b13e</string>
-<key>FacebookDisplayName</key>
-<string>Dashboard-Earth</string>
-<key>CFBundleTypeRole</key>
-      <string>Editor</string>
-      <key>CFBundleURLSchemes</key>
-      <array>
-         <string>fb502763768214419</string>
-      </array>
 </dict>
 </plist>
