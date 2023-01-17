@@ -7,7 +7,7 @@ import { ParamList } from 'navigation/tabs/types';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { default as ProgressImage } from 'react-native-image-progress';
 import Markdown from 'react-native-markdown-display';
-import { Camera } from 'expo-camera';
+// import { Camera } from 'expo-camera';
 import * as ImagePicker from 'expo-image-picker';
 import BackArrow from 'assets/svg/back-dark.svg';
 import { analytics } from 'services/analytics';
@@ -45,33 +45,33 @@ const DetailPhotoUpload: React.FC<Props> = ({ navigation, route }) => {
   }:any = paramValues;
   const { Segment } = useSegment();
 
-  const handleGetStarted = async () => {
-    analytics.track('action item - photo upload started', { title });
-    Segment?.cio?.track(loggedInUserId,{name:'action item - photo upload started', data:{
-      title,
-    }});
-    const paramsValues = {
-      stepData,
-      userActionItemId: id ? id : userActionItemId,
-      selectedSpecies,
-      userActionList,
-      userActionId,
-      selectMatureTree,
-      actionId,
-      treeName,
-      objectType,
-      trackId,
-      title,
-    };
-    photoUploadParam(paramsValues);
-    await ImagePicker.requestMediaLibraryPermissionsAsync();
-    await Camera.requestCameraPermissionsAsync();
-    if (route?.params?.userLocationSetup) {
-      navigation.navigate('PhotoLocationUpdate', { paramValues });
-    } else {
-      navigation.navigate('PhotoUpload', {selectMatureTree:selectMatureTreeValue, stepDataObject, paramValues, simplePhotoUplloading });
-    }
-  };
+  // const handleGetStarted = async () => {
+  //   analytics.track('action item - photo upload started', { title });
+  //   Segment?.cio?.track(loggedInUserId,{name:'action item - photo upload started', data:{
+  //     title,
+  //   }});
+  //   const paramsValues = {
+  //     stepData,
+  //     userActionItemId: id ? id : userActionItemId,
+  //     selectedSpecies,
+  //     userActionList,
+  //     userActionId,
+  //     selectMatureTree,
+  //     actionId,
+  //     treeName,
+  //     objectType,
+  //     trackId,
+  //     title,
+  //   };
+  //   photoUploadParam(paramsValues);
+  //   await ImagePicker.requestMediaLibraryPermissionsAsync();
+  //   await Camera.requestCameraPermissionsAsync();
+  //   if (route?.params?.userLocationSetup) {
+  //     navigation.navigate('PhotoLocationUpdate', { paramValues });
+  //   } else {
+  //     navigation.navigate('PhotoUpload', {selectMatureTree:selectMatureTreeValue, stepDataObject, paramValues, simplePhotoUplloading });
+  //   }
+  // };
 
   const backNavigation = () => {
     if (route?.params?.userLocationSetup) {
@@ -120,7 +120,9 @@ const DetailPhotoUpload: React.FC<Props> = ({ navigation, route }) => {
           </RegularText>
           <Markdown style={mdStyles}>{stepData?.localeStrings?.richDescription ?? ''}</Markdown>
         </View>
-        <TouchableOpacity style={styles.captureImage} onPress={handleGetStarted}>
+        <TouchableOpacity style={styles.captureImage}
+          // onPress={handleGetStarted}
+        >
           <PhotoUpload />
         </TouchableOpacity>
       </View>

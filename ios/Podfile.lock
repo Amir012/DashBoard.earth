@@ -23,8 +23,6 @@ PODS:
     - ExpoModulesCore
   - EXCalendar (10.3.0):
     - ExpoModulesCore
-  - EXCamera (12.4.0):
-    - ExpoModulesCore
   - EXConstants (13.2.4):
     - ExpoModulesCore
   - EXFileSystem (14.1.0):
@@ -499,7 +497,6 @@ DEPENDENCIES:
   - EXAV (from `../node_modules/expo-av/ios`)
   - EXBlur (from `../node_modules/expo-blur/ios`)
   - EXCalendar (from `../node_modules/expo-calendar/ios`)
-  - EXCamera (from `../node_modules/expo-camera/ios`)
   - EXConstants (from `../node_modules/expo-constants/ios`)
   - EXFileSystem (from `../node_modules/expo-file-system/ios`)
   - EXFont (from `../node_modules/expo-font/ios`)
@@ -610,8 +607,6 @@ EXTERNAL SOURCES:
     :path: "../node_modules/expo-blur/ios"
   EXCalendar:
     :path: "../node_modules/expo-calendar/ios"
-  EXCamera:
-    :path: "../node_modules/expo-camera/ios"
   EXConstants:
     :path: "../node_modules/expo-constants/ios"
   EXFileSystem:
@@ -771,7 +766,6 @@ SPEC CHECKSUMS:
   EXAV: 596506c9bee54ad52f2f3b625cdaeb9d9f2dd6b7
   EXBlur: a3556f992ca1cdf117f0e19d6e4775f3406e77c3
   EXCalendar: 0a9ccd782a7a63034fc92d18cf23ca25414593bc
-  EXCamera: 244e86a86693f2e661f8ac58868e3d2d7917df38
   EXConstants: 7c44785d41d8e959d527d23d29444277a4d1ee73
   EXFileSystem: 927e0a8885aa9c49e50fc38eaba2c2389f2f1019
   EXFont: 06df627203afcb8a3b3152ec06eb2f11f46f0cff

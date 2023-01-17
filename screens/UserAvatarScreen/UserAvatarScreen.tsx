@@ -7,7 +7,7 @@ import ProfilePicture from 'components/ProfilePicture';
 import Screen from 'components/Screen';
 import * as ImagePicker from 'expo-image-picker';
 import { useActionSheet } from '@expo/react-native-action-sheet';
-import { Camera } from 'expo-camera';
+// import { Camera } from 'expo-camera';
 import { ReactNativeFile } from 'apollo-upload-client';
 import * as mime from 'react-native-mime-types';
 import * as ImageManipulator from 'expo-image-manipulator';
@@ -35,95 +35,95 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
   const [uploadingImage, setUploadingImage] = useState(false);
   const { showActionSheetWithOptions } = useActionSheet();
 
-  const [updatePicture] = useMutation(USER_PROFILE_PICTURE, {
-    onCompleted: () => {
-      setUploadingImage(false);
-    },
-  });
+  // const [updatePicture] = useMutation(USER_PROFILE_PICTURE, {
+  //   onCompleted: () => {
+  //     setUploadingImage(false);
+  //   },
+  // });
 
-  const saveImage = async (img: any) => {
-    const generateRNFile = (uri: any, name: string) => {
-      return uri
-        ? new ReactNativeFile({
-          uri,
-          type: mime.lookup(uri) || 'image',
-          name,
-        })
-        : null;
-    };
+  // const saveImage = async (img: any) => {
+  //   const generateRNFile = (uri: any, name: string) => {
+  //     return uri
+  //       ? new ReactNativeFile({
+  //         uri,
+  //         type: mime.lookup(uri) || 'image',
+  //         name,
+  //       })
+  //       : null;
+  //   };
 
-    const file = generateRNFile(img, `picture-${Date.now()}`);
+  //   const file = generateRNFile(img, `picture-${Date.now()}`);
 
-    const manipResult = await ImageManipulator.manipulateAsync(img.localUri || file.uri, [
-      { resize: { width: 600, height: 600 } },
-    ]);
-    const files = generateRNFile(manipResult.uri, `picture-${Date.now()}`);
-    setUploadingImage(true);
-    updatePicture({
-      refetchQueries: [CURRENT_USER_DATA],
-      variables: { userId: loggedInUserId, profilePicture: files },
-    });
-  };
+  //   const manipResult = await ImageManipulator.manipulateAsync(img.localUri || file.uri, [
+  //     { resize: { width: 600, height: 600 } },
+  //   ]);
+  //   const files = generateRNFile(manipResult.uri, `picture-${Date.now()}`);
+  //   setUploadingImage(true);
+  //   updatePicture({
+  //     refetchQueries: [CURRENT_USER_DATA],
+  //     variables: { userId: loggedInUserId, profilePicture: files },
+  //   });
+  // };
 
-  const OpenActionSheet = () => {
-    const options = [
-      `${LanguageTranslation('LIBRARY', language[0])}`,
-      `${LanguageTranslation('CAMERA', language[0])}`,
-      `${LanguageTranslation('cancel', language[0])}`,
-    ];
-    const destructiveButtonIndex = 0;
-    const cancelButtonIndex = 2;
+  // const OpenActionSheet = () => {
+  //   const options = [
+  //     `${LanguageTranslation('LIBRARY', language[0])}`,
+  //     `${LanguageTranslation('CAMERA', language[0])}`,
+  //     `${LanguageTranslation('cancel', language[0])}`,
+  //   ];
+  //   const destructiveButtonIndex = 0;
+  //   const cancelButtonIndex = 2;
 
-    showActionSheetWithOptions(
-      {
-        options,
-        cancelButtonIndex,
-        destructiveButtonIndex,
-      },
-      async (buttonIndex) => {
-        if (buttonIndex === 0) {
-          const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
-          if (status === 'granted') {
-            let result: any = await ImagePicker.launchImageLibraryAsync({
-              mediaTypes: ImagePicker.MediaTypeOptions.All,
-              allowsEditing: true,
-              aspect: [4, 3],
-              quality: 1,
-            });
-            if (result.type === 'image' && !result.cancelled) {
-              setImage(result.uri);
-            } else {
-              setImage(result.uri);
-              Alert.alert(JSON.stringify('Invalid Image'));
-            }
-            await saveImage(result.uri);
-          }
-        }
-        if (buttonIndex === 1) {
-          const { status } = await Camera.requestPermissionsAsync();
-          if (status !== 'granted') {
-            const result: any = await ImagePicker.launchCameraAsync({
-              mediaTypes: ImagePicker.MediaTypeOptions.All,
-              allowsEditing: true,
-              aspect: [4, 3],
-              quality: 1,
-            });
-            setImage(result.uri);
-            await saveImage(result.uri);
-          } else {
-            const result: any = await ImagePicker.launchCameraAsync({
-              mediaTypes: ImagePicker.MediaTypeOptions.All,
-              allowsEditing: true,
-              aspect: [4, 3],
-              quality: 1,
-            });
-            setImage(result.uri);
-            await saveImage(result.uri);
-          }
-        }
-      }
-    );
-  };
+  //   showActionSheetWithOptions(
+  //     {
+  //       options,
+  //       cancelButtonIndex,
+  //       destructiveButtonIndex,
+  //     },
+  //     async (buttonIndex) => {
+  //       if (buttonIndex === 0) {
+  //         const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
+  //         if (status === 'granted') {
+  //           let result: any = await ImagePicker.launchImageLibraryAsync({
+  //             mediaTypes: ImagePicker.MediaTypeOptions.All,
+  //             allowsEditing: true,
+  //             aspect: [4, 3],
+  //             quality: 1,
+  //           });
+  //           if (result.type === 'image' && !result.cancelled) {
+  //             setImage(result.uri);
+  //           } else {
+  //             setImage(result.uri);
+  //             Alert.alert(JSON.stringify('Invalid Image'));
+  //           }
+  //           await saveImage(result.uri);
+  //         }
+  //       }
+  //       if (buttonIndex === 1) {
+  //         const { status } = await Camera.requestPermissionsAsync();
+  //         if (status !== 'granted') {
+  //           const result: any = await ImagePicker.launchCameraAsync({
+  //             mediaTypes: ImagePicker.MediaTypeOptions.All,
+  //             allowsEditing: true,
+  //             aspect: [4, 3],
+  //             quality: 1,
+  //           });
+  //           setImage(result.uri);
+  //           await saveImage(result.uri);
+  //         } else {
+  //           const result: any = await ImagePicker.launchCameraAsync({
+  //             mediaTypes: ImagePicker.MediaTypeOptions.All,
+  //             allowsEditing: true,
+  //             aspect: [4, 3],
+  //             quality: 1,
+  //           });
+  //           setImage(result.uri);
+  //           await saveImage(result.uri);
+  //         }
+  //       }
+  //     }
+  //   );
+  // };
   return (
     <Screen style={styles.container}>
       <View style={styles.header}>
@@ -156,7 +156,7 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
       <Text style={styles.displayName}>{data?.displayName}</Text>
       <View style={styles.divider} />
       <Button
-        onPress={OpenActionSheet}
+        // onPress={OpenActionSheet}
         style={styles.change}
         label={LanguageTranslation('CHANGE_IMAGE', language[0])}
       />

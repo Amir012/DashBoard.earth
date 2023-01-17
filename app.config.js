@@ -159,7 +159,7 @@ export default () => ({
         },
       },
     },
-    runtimeVersion: "exposdk:45.0.0",
+    runtimeVersion: "exposdk:46.0.0",
     // runtimeVersion: {
     //   policy: "sdkVersion"
     // }

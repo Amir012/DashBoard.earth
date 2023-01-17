@@ -26,7 +26,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as ImagePicker from 'expo-image-picker';
 import * as ImageManipulator from 'expo-image-manipulator';
 import { ActivityIndicator } from 'react-native-paper';
-import { Camera } from 'expo-camera';
+// import { Camera } from 'expo-camera';
 import * as Location from 'expo-location';
 import { LanguageTranslation } from 'utils/LanguageData';
 import LoadingButton from 'components/LoadinButton';
@@ -112,7 +112,6 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
     setLoading(true);
     let treeIdIs: any = null;
     if (!trackId) {
-      console.log(trackId);
       handlePress(treeIdIs);
     } else {
       await createTree({
@@ -185,99 +184,96 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
   };
 
   const OpenActionSheet = () => {
-    const options = [
-      LanguageTranslation('LIBRARY', language[0]),
-      LanguageTranslation('CAMERA', language[0]),
-      LanguageTranslation('cancel', language[0]),
-    ];
-    const destructiveButtonIndex = 0;
-    const cancelButtonIndex = 2;
+  //   const options = [
+  //     LanguageTranslation('LIBRARY', language[0]),
+  //     LanguageTranslation('CAMERA', language[0]),
+  //     LanguageTranslation('cancel', language[0]),
+  //   ];
+  //   const destructiveButtonIndex = 0;
+  //   const cancelButtonIndex = 2;
 
-    showActionSheetWithOptions(
-      {
-        options,
-        cancelButtonIndex,
-        destructiveButtonIndex,
-      },
-      async (buttonIndex) => {
-        callSegmentForPhoto('action item - photo upload completed');
-        if (buttonIndex === 0) {
-          const { status } =
-            await ImagePicker.requestMediaLibraryPermissionsAsync();
-          if (status === 'granted') {
-            setImageLoading(true);
-            let result: any = await ImagePicker.launchImageLibraryAsync({
-              mediaTypes: ImagePicker.MediaTypeOptions.All,
-              aspect: [4, 3],
-              quality: 1,
-              exif: true,
-            });
-            if (!result?.cancelled) {
-              setImageForLoading(result?.uri);
-              callSegmentForPhoto(
-                'action item - verification photo location started'
-              );
-              if (!result?.exif?.GPSLatitude || !result?.exif?.GPSLongitude) {
-              } else {
-                setLatitude(result?.exif?.GPSLatitude);
-                setLongitude(result?.exif?.GPSLongitude);
-              }
-              setDataForImage(result);
-            } else if (result?.cancelled) {
-              navigationGoBack();
-            }
-          }else{
-            alert("Permission denied for library");
-            navigation.pop();
-          }
-        } else if (buttonIndex === 1 && !__DEV__) {
-          const { status } = await Camera.requestCameraPermissionsAsync();
-          if (status !== 'granted') {
-            setImageLoading(true);
-            let result: any = await ImagePicker.launchCameraAsync({
-              mediaTypes: ImagePicker.MediaTypeOptions.All,
-              allowsEditing: true,
-              aspect: [4, 3],
-              quality: 1,
-              exif: true,
-            });
-            if (!result?.cancelled) {
-              setImageForLoading(result?.uri);
-              callSegmentForPhoto(
-                'action item - verification photo location started'
-              );
-              setDataForImage(result);
-            } else if (result?.cancelled) {
-              navigationGoBack();
-            }
-          } else {
-            let result: any = await ImagePicker.launchCameraAsync({
-              mediaTypes: ImagePicker.MediaTypeOptions.All,
-              allowsEditing: true,
-              aspect: [4, 3],
-              quality: 1,
-              exif: true,
-            });
-            setImageLoading(true);
-            if (!result?.cancelled) {
-              setImageForLoading(result?.uri);
-              callSegmentForPhoto(
-                'action item - verification photo location started'
-              );
-              setDataForImage(result);
-            } else if (result?.cancelled) {
-              navigationGoBack();
-            }
-          }
-        } else if (buttonIndex === 1 && __DEV__) {
-          alert("Not Allowed on simulator")
-          OpenActionSheet();
-        }
-        else if (buttonIndex === 2) {
-          navigationGoBack();
-        }
-      }
-    );
+  //   showActionSheetWithOptions(
+  //     {
+  //       options,
+  //       cancelButtonIndex,
+  //       destructiveButtonIndex,
+  //     },
+  //     async (buttonIndex) => {
+  //       callSegmentForPhoto('action item - photo upload completed');
+  //       if (buttonIndex === 0) {
+  //         const { status } =
+  //           await ImagePicker.requestMediaLibraryPermissionsAsync();
+  //         if (status === 'granted') {
+  //           setImageLoading(true);
+  //           let result: any = await ImagePicker.launchImageLibraryAsync({
+  //             mediaTypes: ImagePicker.MediaTypeOptions.All,
+  //             quality: 1,
+  //             exif: true,
+  //           });
+  //           if (!result?.cancelled) {
+  //             setImageForLoading(result?.uri);
+  //             callSegmentForPhoto(
+  //               'action item - verification photo location started'
+  //             );
+  //             if (!result?.exif?.GPSLatitude || !result?.exif?.GPSLongitude) {
+  //             } else {
+  //               setLatitude(result?.exif?.GPSLatitude);
+  //               setLongitude(result?.exif?.GPSLongitude);
+  //             }
+  //             setDataForImage(result);
+  //           } else if (result?.cancelled) {
+  //             navigationGoBack();
+  //           }
+  //         }else{
+  //           alert("Permission denied for library");
+  //           navigation.pop();
+  //         }
+  //       } else if (buttonIndex === 1) {
+  //         const { status } = await Camera.requestCameraPermissionsAsync();
+  //         if (status !== 'granted') {
+  //           setImageLoading(true);
+  //           let result: any = await ImagePicker.launchCameraAsync({
+  //             mediaTypes: ImagePicker.MediaTypeOptions.All,
+  //             allowsEditing: true,
+  //             quality: 1,
+  //             exif: true,
+  //           });
+  //           if (!result?.cancelled) {
+  //             setImageForLoading(result?.uri);
+  //             callSegmentForPhoto(
+  //               'action item - verification photo location started'
+  //             );
+  //             setDataForImage(result);
+  //           } else if (result?.cancelled) {
+  //             navigationGoBack();
+  //           }
+  //         } else {
+  //           let result: any = await ImagePicker.launchCameraAsync({
+  //             mediaTypes: ImagePicker.MediaTypeOptions.All,
+  //             allowsEditing: true,
+  //             quality: 1,
+  //             exif: true,
+  //           });
+  //           setImageLoading(true);
+  //           if (!result?.cancelled) {
+  //             setImageForLoading(result?.uri);
+  //             callSegmentForPhoto(
+  //               'action item - verification photo location started'
+  //             );
+  //             setDataForImage(result);
+  //           } else if (result?.cancelled) {
+  //             navigationGoBack();
+  //           }
+  //         }
+  //       } else if (buttonIndex === 1 && __DEV__) {
+  //         alert("Not Allowed on simulator")
+  //         OpenActionSheet();
+  //       }
+  //       else if (buttonIndex === 2) {
+  //         navigationGoBack();
+  //       }
+  //     }
+  //   );
   };
 
   const navigationGoBack = () => {
@@ -287,7 +283,7 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
   const setDataForImage = async (result: any) => {
     if (result) {
       let manip;
-      if (result.height <= result.width) {
+      if (result?.height <= result?.width) {
         manip = await ImageManipulator.manipulateAsync(result?.uri, [
           { resize: { width: 1000 } },
         ]);
@@ -469,7 +465,7 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
         <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
           <BackBold width={18} color={Colors.touchResponsiveItems} />
         </TouchableOpacity>
-        {!imageLoading ? (
+        {imageForLoading ? (
           <>
             {image ? (
               <>
@@ -495,7 +491,7 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
                       route?.params?.paramValues?.stepData?.localeStrings
                         ?.completedButtonText || 'Got it'
                     }
-                    onPress={handleGetStarted}
+                    // onPress={handleGetStarted}
                   />
                 )}
               </>
@@ -507,9 +503,8 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
             <View
               style={{
                 width: '100%',
-                height: 151,
+                height: 170,
                 backgroundColor: Colors.warmNeutralGround,
-                position: 'absolute'
               }}>{imageForLoading &&
                 <Text style={styles.photoLocationTitle}>
                   {LanguageTranslation('PHOTO_WAIT_PROCESSING', language[0])}
