@@ -22,7 +22,7 @@ import { OBJECT_LIST } from '../../modules/Objects/queries';
 import * as ImagePicker from 'expo-image-picker';
 import * as ImageManipulator from 'expo-image-manipulator';
 import { ActivityIndicator } from 'react-native-paper';
-// import { Camera } from 'expo-camera';
+import { Camera } from 'expo-camera';
 import * as Location from 'expo-location';
 import { LanguageTranslation } from 'utils/LanguageData';
 import LoadingButton from 'components/LoadinButton';
@@ -116,134 +116,134 @@ const PhotoLocationUpdate: React.FC<Props> = ({ route, navigation }) => {
   useEffect(() => {
     (async () => {
       await Location.requestForegroundPermissionsAsync();
-      // OpenActionSheet();
+      OpenActionSheet();
     })();
   }, []);
 
-  // const OpenActionSheet = async () => {
-  //   const options = [
-  //     LanguageTranslation('LIBRARY', language[0]),
-  //     LanguageTranslation('CAMERA', language[0]),
-  //     LanguageTranslation('cancel', language[0]),
-  //   ];
-  //   const destructiveButtonIndex = 0;
-  //   const cancelButtonIndex = 2;
-  //   showActionSheetWithOptions(
-  //     {
-  //       options,
-  //       cancelButtonIndex,
-  //       destructiveButtonIndex,
-  //     },
-  //     async (buttonIndex) => {
-  //       callSegmentForPhoto('action item - photo upload completed');
-  //       if (buttonIndex === 0) {
-  //         const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
-  //         if (status === 'granted') {
-  //           setImageLoading(true);
-  //           let result: any = await ImagePicker.launchImageLibraryAsync({
-  //             mediaTypes: ImagePicker.MediaTypeOptions.All,
-  //             aspect: [4, 3],
-  //             quality: 1,
-  //             exif: true,
-  //           });
-  //           if (!result?.cancelled) {
-  //             setImageForLoading(result?.uri);
-  //             callSegmentForPhoto('action item - verification photo location started');
-  //             if (result?.exif?.GPSLatitude && result?.exif?.GPSLongitude) {
-  //               setLatitude(result?.exif?.GPSLatitude);
-  //               setLongitude(result?.exif?.GPSLongitude);
-  //               let locationData = {
-  //                 type: 'Point',
-  //                 coordinates: [result?.exif?.GPSLatitude, result?.exif?.GPSLongitude],
-  //               };
-  //               if (stepData?.itemType?.slug === 'verification-photo-upload-home') {
-  //                 await userExistInPolygonForHome({
-  //                   variables: { userId: loggedInUserId, photoLocation: locationData },
-  //                 });
-  //               } else {
-  //                 await userExistInPolygon({
-  //                   variables: { actionItemId: stepData?.id, photoLocation: locationData },
-  //                 });
-  //               }
-  //               await setDataForImage(result, 'Library', locationData);
-  //               setLocationFrom('Photo exif data');
-  //             } else {
-  //               setBtnDis(false);
-  //               await setDataForImage(result, 'Library', null);
-  //               setLocationFrom('Photo exif data');
-  //             }
-  //           } else if (result?.cancelled) {
-  //             navigationGoBack();
-  //           }
-  //         }
-  //       } else if (buttonIndex === 1 && !__DEV__) {
-  //         const { status } = await Camera.requestCameraPermissionsAsync();
-  //         if (status !== 'granted') {
-  //           setImageLoading(true);
-  //           let result: any = await ImagePicker.launchCameraAsync({
-  //             mediaTypes: ImagePicker.MediaTypeOptions.All,
-  //             allowsEditing: true,
-  //             aspect: [4, 3],
-  //             quality: 1,
-  //             exif: true,
-  //           });
-  //           if (!result?.cancelled) {
-  //             setImageForLoading(result?.uri);
-  //             callSegmentForPhoto('action item - verification photo location started');
-  //             await setDataForImage(result, 'Camera', null);
-  //           } else if (result?.cancelled) {
-  //             navigationGoBack();
-  //           }
-  //         } else {
-  //           setImageLoading(true);
-  //           let result: any = await ImagePicker.launchCameraAsync({
-  //             mediaTypes: ImagePicker.MediaTypeOptions.All,
-  //             allowsEditing: true,
-  //             aspect: [4, 3],
-  //             quality: 1,
-  //             exif: true,
-  //           });
-  //           if (!result?.cancelled) {
-  //             setImageForLoading(result?.uri);
-  //             let latitudeValue, longitudeValue, location;
-  //             let {status} = await Location.requestForegroundPermissionsAsync();
-  //             if(status === 'granted'){
-  //               location = await Location.getCurrentPositionAsync();
-  //             }
-  //             callSegmentForPhoto('action item - verification photo location started');
-  //             if (location?.coords?.latitude && location?.coords?.longitude) {
-  //               latitudeValue = location?.coords?.latitude;
-  //               longitudeValue = location?.coords?.longitude;
-  //             }
-  //             let locationData = {
-  //               type: 'Point',
-  //               coordinates: [latitudeValue, longitudeValue],
-  //             };
-  //             if (stepData?.itemType?.slug === 'verification-photo-upload-home') {
-  //               await userExistInPolygonForHome({
-  //                 variables: { userId: loggedInUserId, photoLocation: locationData },
-  //               });
-  //             } else {
-  //               await userExistInPolygon({
-  //                 variables: { actionItemId: stepData?.id, photoLocation: locationData },
-  //               });
-  //             }
-  //             setLocationFrom('Camera device location');
-  //             await setDataForImage(result, 'Camera', location);
-  //           } else if (result?.cancelled) {
-  //             navigationGoBack();
-  //           }
-  //         }
-  //       }else if (buttonIndex === 1 && __DEV__) {
-  //         alert("Not Allowed on simulator")
-  //         OpenActionSheet();
-  //       }
-  //        else if (buttonIndex === 2) {
-  //         navigationGoBack();
-  //       }
-  //     }
-  //   );
-  // };
+  const OpenActionSheet = async () => {
+    const options = [
+      LanguageTranslation('LIBRARY', language[0]),
+      LanguageTranslation('CAMERA', language[0]),
+      LanguageTranslation('cancel', language[0]),
+    ];
+    const destructiveButtonIndex = 0;
+    const cancelButtonIndex = 2;
+    showActionSheetWithOptions(
+      {
+        options,
+        cancelButtonIndex,
+        destructiveButtonIndex,
+      },
+      async (buttonIndex) => {
+        callSegmentForPhoto('action item - photo upload completed');
+        if (buttonIndex === 0) {
+          const { status } = await ImagePicker.requestMediaLibraryPermissionsAsync();
+          if (status === 'granted') {
+            setImageLoading(true);
+            let result: any = await ImagePicker.launchImageLibraryAsync({
+              mediaTypes: ImagePicker.MediaTypeOptions.All,
+              aspect: [4, 3],
+              quality: 1,
+              exif: true,
+            });
+            if (!result?.cancelled) {
+              setImageForLoading(result?.uri);
+              callSegmentForPhoto('action item - verification photo location started');
+              if (result?.exif?.GPSLatitude && result?.exif?.GPSLongitude) {
+                setLatitude(result?.exif?.GPSLatitude);
+                setLongitude(result?.exif?.GPSLongitude);
+                let locationData = {
+                  type: 'Point',
+                  coordinates: [result?.exif?.GPSLatitude, result?.exif?.GPSLongitude],
+                };
+                if (stepData?.itemType?.slug === 'verification-photo-upload-home') {
+                  await userExistInPolygonForHome({
+                    variables: { userId: loggedInUserId, photoLocation: locationData },
+                  });
+                } else {
+                  await userExistInPolygon({
+                    variables: { actionItemId: stepData?.id, photoLocation: locationData },
+                  });
+                }
+                await setDataForImage(result, 'Library', locationData);
+                setLocationFrom('Photo exif data');
+              } else {
+                setBtnDis(false);
+                await setDataForImage(result, 'Library', null);
+                setLocationFrom('Photo exif data');
+              }
+            } else if (result?.cancelled) {
+              navigationGoBack();
+            }
+          }
+        } else if (buttonIndex === 1 && !__DEV__) {
+          const { status } = await Camera.requestCameraPermissionsAsync();
+          if (status !== 'granted') {
+            setImageLoading(true);
+            let result: any = await ImagePicker.launchCameraAsync({
+              mediaTypes: ImagePicker.MediaTypeOptions.All,
+              allowsEditing: true,
+              aspect: [4, 3],
+              quality: 1,
+              exif: true,
+            });
+            if (!result?.cancelled) {
+              setImageForLoading(result?.uri);
+              callSegmentForPhoto('action item - verification photo location started');
+              await setDataForImage(result, 'Camera', null);
+            } else if (result?.cancelled) {
+              navigationGoBack();
+            }
+          } else {
+            setImageLoading(true);
+            let result: any = await ImagePicker.launchCameraAsync({
+              mediaTypes: ImagePicker.MediaTypeOptions.All,
+              allowsEditing: true,
+              aspect: [4, 3],
+              quality: 1,
+              exif: true,
+            });
+            if (!result?.cancelled) {
+              setImageForLoading(result?.uri);
+              let latitudeValue, longitudeValue, location;
+              let {status} = await Location.requestForegroundPermissionsAsync();
+              if(status === 'granted'){
+                location = await Location.getCurrentPositionAsync();
+              }
+              callSegmentForPhoto('action item - verification photo location started');
+              if (location?.coords?.latitude && location?.coords?.longitude) {
+                latitudeValue = location?.coords?.latitude;
+                longitudeValue = location?.coords?.longitude;
+              }
+              let locationData = {
+                type: 'Point',
+                coordinates: [latitudeValue, longitudeValue],
+              };
+              if (stepData?.itemType?.slug === 'verification-photo-upload-home') {
+                await userExistInPolygonForHome({
+                  variables: { userId: loggedInUserId, photoLocation: locationData },
+                });
+              } else {
+                await userExistInPolygon({
+                  variables: { actionItemId: stepData?.id, photoLocation: locationData },
+                });
+              }
+              setLocationFrom('Camera device location');
+              await setDataForImage(result, 'Camera', location);
+            } else if (result?.cancelled) {
+              navigationGoBack();
+            }
+          }
+        }else if (buttonIndex === 1 && __DEV__) {
+          alert("Not Allowed on simulator")
+          OpenActionSheet();
+        }
+         else if (buttonIndex === 2) {
+          navigationGoBack();
+        }
+      }
+    );
+  };
 
   useEffect(() => {
     if (userLiesData && !userLiesLoading) {
@@ -257,65 +257,65 @@ const PhotoLocationUpdate: React.FC<Props> = ({ route, navigation }) => {
     }
   }, [userLiesHomeData, userLiesHomeLoading]);
 
-  // const handleGetStarted = async () => {
-  //   setLoading(true);
-  //   if (
-  //     userLiesData?.actionItems?.nodes?.length > 0 ||
-  //     userLiesHomeData?.userSettings?.nodes?.length > 0
-  //   ) {
-  //     let treeIdIs: any = null;
-  //     if (!trackId) {
-  //       handlePress(treeIdIs);
-  //     } else {
-  //       await createTree({
-  //         variables: {
-  //           name: treeName || 'Apple',
-  //           typeId: objectType?.id,
-  //           trackId: trackId,
-  //         },
-  //       }).then((res) => {
-  //         treeIdIs = res?.data?.createObject?.object?.id;
-  //       });
-  //       selectedSpecies?.map(async (item: any) => {
-  //         await addAtributes({
-  //           variables: {
-  //             text: item?.name,
-  //             image: item?.photo,
-  //             description: item?.description,
-  //             objectId: treeIdIs,
-  //             attrId: item?.attributeId, // species
-  //             valueId: item?.id, // which species
-  //           },
-  //         });
-  //       });
-  //       await completeUserAction({
-  //         variables: { userActionItemId },
-  //         refetchQueries: [GET_PROGRAM_TRACK_ACTIONS],
-  //       }).then((response) => {
-  //         handlePress(treeIdIs);
-  //       });
-  //     }
-  //   } else {
-  //     let dataIs = {
-  //       validationDetail: locationFrom,
-  //       actionTitle: stepData?.action?.localeStrings?.title,
-  //       actionItemDescription: stepData?.name,
-  //       actionItemType: stepData?.itemType?.name,
-  //       validationStatus: false,
-  //       userActionId: userActionId,
-  //     };
-  //     navigation.replace('ResubmitScreen', {
-  //       params: userActionItemId,
-  //       analyticsData: dataIs,
-  //       location: {
-  //         type: 'Point',
-  //         coordinates: [latitude, longitude],
-  //       },
-  //       file: file,
-  //     });
-  //     setLoading(false);
-  //   }
-  // };
+  const handleGetStarted = async () => {
+    setLoading(true);
+    if (
+      userLiesData?.actionItems?.nodes?.length > 0 ||
+      userLiesHomeData?.userSettings?.nodes?.length > 0
+    ) {
+      let treeIdIs: any = null;
+      if (!trackId) {
+        handlePress(treeIdIs);
+      } else {
+        await createTree({
+          variables: {
+            name: treeName || 'Apple',
+            typeId: objectType?.id,
+            trackId: trackId,
+          },
+        }).then((res) => {
+          treeIdIs = res?.data?.createObject?.object?.id;
+        });
+        selectedSpecies?.map(async (item: any) => {
+          await addAtributes({
+            variables: {
+              text: item?.name,
+              image: item?.photo,
+              description: item?.description,
+              objectId: treeIdIs,
+              attrId: item?.attributeId, // species
+              valueId: item?.id, // which species
+            },
+          });
+        });
+        await completeUserAction({
+          variables: { userActionItemId },
+          refetchQueries: [GET_PROGRAM_TRACK_ACTIONS],
+        }).then((response) => {
+          handlePress(treeIdIs);
+        });
+      }
+    } else {
+      let dataIs = {
+        validationDetail: locationFrom,
+        actionTitle: stepData?.action?.localeStrings?.title,
+        actionItemDescription: stepData?.name,
+        actionItemType: stepData?.itemType?.name,
+        validationStatus: false,
+        userActionId: userActionId,
+      };
+      navigation.replace('ResubmitScreen', {
+        params: userActionItemId,
+        analyticsData: dataIs,
+        location: {
+          type: 'Point',
+          coordinates: [latitude, longitude],
+        },
+        file: file,
+      });
+      setLoading(false);
+    }
+  };
 
   const navigationGoBack = () => {
     navigation.goBack();
@@ -545,7 +545,7 @@ const PhotoLocationUpdate: React.FC<Props> = ({ route, navigation }) => {
                           style={styles.photoLocationButton}
                           disabled={btnDis}
                           label={stepData?.localeStrings?.completedButtonText || 'Got it'}
-                          // onPress={handleGetStarted}
+                          onPress={handleGetStarted}
                         />
                       )}
                     </>

@@ -1,25 +1,31 @@
-import React from 'react';
-import { ScrollView, View, Image, StyleSheet, TouchableOpacity } from 'react-native';
-import RegularText from 'components/RegularText';
-import Colors from 'constants/Colors';
-import { RouteProp } from '@react-navigation/native';
-import { ParamList } from 'navigation/tabs/types';
-import { StackNavigationProp } from '@react-navigation/stack';
-import { default as ProgressImage } from 'react-native-image-progress';
-import Markdown from 'react-native-markdown-display';
-// import { Camera } from 'expo-camera';
-import * as ImagePicker from 'expo-image-picker';
-import BackArrow from 'assets/svg/back-dark.svg';
-import { analytics } from 'services/analytics';
-import { useSegment } from '../../../hooks/useSegment';
-import PhotoUpload from 'assets/svg/photo-upload.svg';
-import { ActivityIndicator } from 'react-native-paper';
-import { useRecoilValue, useSetRecoilState } from 'recoil';
-import { FromYouTab, LoggedInUserId, PhotoUploadParams } from 'services/state';
+import React from "react";
+import {
+  ScrollView,
+  View,
+  Image,
+  StyleSheet,
+  TouchableOpacity,
+} from "react-native";
+import RegularText from "components/RegularText";
+import Colors from "constants/Colors";
+import { RouteProp } from "@react-navigation/native";
+import { ParamList } from "navigation/tabs/types";
+import { StackNavigationProp } from "@react-navigation/stack";
+import { default as ProgressImage } from "react-native-image-progress";
+import Markdown from "react-native-markdown-display";
+import { Camera } from "expo-camera";
+import * as ImagePicker from "expo-image-picker";
+import BackArrow from "assets/svg/back-dark.svg";
+import { analytics } from "services/analytics";
+import { useSegment } from "../../../hooks/useSegment";
+import PhotoUpload from "assets/svg/photo-upload.svg";
+import { ActivityIndicator } from "react-native-paper";
+import { useRecoilValue, useSetRecoilState } from "recoil";
+import { FromYouTab, LoggedInUserId, PhotoUploadParams } from "services/state";
 
 interface Props {
-  route: RouteProp<ParamList, 'MoreInfoActionDetail'>;
-  navigation: StackNavigationProp<ParamList, 'MoreInfoActionDetail'>;
+  route: RouteProp<ParamList, "MoreInfoActionDetail">;
+  navigation: StackNavigationProp<ParamList, "MoreInfoActionDetail">;
 }
 
 const DetailPhotoUpload: React.FC<Props> = ({ navigation, route }) => {
@@ -42,43 +48,51 @@ const DetailPhotoUpload: React.FC<Props> = ({ navigation, route }) => {
     selectMatureTree,
     objectType,
     userActionItemId,
-  }:any = paramValues;
+  }: any = paramValues;
   const { Segment } = useSegment();
 
-  // const handleGetStarted = async () => {
-  //   analytics.track('action item - photo upload started', { title });
-  //   Segment?.cio?.track(loggedInUserId,{name:'action item - photo upload started', data:{
-  //     title,
-  //   }});
-  //   const paramsValues = {
-  //     stepData,
-  //     userActionItemId: id ? id : userActionItemId,
-  //     selectedSpecies,
-  //     userActionList,
-  //     userActionId,
-  //     selectMatureTree,
-  //     actionId,
-  //     treeName,
-  //     objectType,
-  //     trackId,
-  //     title,
-  //   };
-  //   photoUploadParam(paramsValues);
-  //   await ImagePicker.requestMediaLibraryPermissionsAsync();
-  //   await Camera.requestCameraPermissionsAsync();
-  //   if (route?.params?.userLocationSetup) {
-  //     navigation.navigate('PhotoLocationUpdate', { paramValues });
-  //   } else {
-  //     navigation.navigate('PhotoUpload', {selectMatureTree:selectMatureTreeValue, stepDataObject, paramValues, simplePhotoUplloading });
-  //   }
-  // };
+  const handleGetStarted = async () => {
+    analytics.track("action item - photo upload started", { title });
+    Segment?.cio?.track(loggedInUserId, {
+      name: "action item - photo upload started",
+      data: {
+        title,
+      },
+    });
+    const paramsValues = {
+      stepData,
+      userActionItemId: id ? id : userActionItemId,
+      selectedSpecies,
+      userActionList,
+      userActionId,
+      selectMatureTree,
+      actionId,
+      treeName,
+      objectType,
+      trackId,
+      title,
+    };
+    photoUploadParam(paramsValues);
+    await ImagePicker.requestMediaLibraryPermissionsAsync();
+    await Camera.requestCameraPermissionsAsync();
+    if (route?.params?.userLocationSetup) {
+      navigation.navigate("PhotoLocationUpdate", { paramValues });
+    } else {
+      navigation.navigate("PhotoUpload", {
+        selectMatureTree: selectMatureTreeValue,
+        stepDataObject,
+        paramValues,
+        simplePhotoUplloading,
+      });
+    }
+  };
 
   const backNavigation = () => {
     if (route?.params?.userLocationSetup) {
       if (fromYouTab) {
-        navigation.navigate('TreeActionScreen', { id: actionId });
+        navigation.navigate("TreeActionScreen", { id: actionId });
       } else {
-        navigation.navigate('ActionScreen', { id: actionId });
+        navigation.navigate("ActionScreen", { id: actionId });
       }
     } else {
       navigation.goBack();
@@ -86,16 +100,21 @@ const DetailPhotoUpload: React.FC<Props> = ({ navigation, route }) => {
   };
 
   return (
-    <ScrollView contentContainerStyle={styles.container} alwaysBounceVertical={false}>
+    <ScrollView
+      contentContainerStyle={styles.container}
+      alwaysBounceVertical={false}
+    >
       <View style={[styles.containerHeader, styles.header]}>
         <TouchableOpacity onPress={backNavigation} style={styles.backButton}>
-          <BackArrow color={'green'} />
+          <BackArrow color={"green"} />
         </TouchableOpacity>
       </View>
       {stepData?.url ? (
-        <View style={{ justifyContent: 'center', alignItems: 'center' }}>
+        <View style={{ justifyContent: "center", alignItems: "center" }}>
           <ProgressImage
-            renderIndicator={() => <ActivityIndicator color={Colors.boldGreenGround} />}
+            renderIndicator={() => (
+              <ActivityIndicator color={Colors.boldGreenGround} />
+            )}
             style={styles.image}
             borderTopLeftRadius={16}
             borderBottomRightRadius={16}
@@ -103,9 +122,11 @@ const DetailPhotoUpload: React.FC<Props> = ({ navigation, route }) => {
           />
         </View>
       ) : (
-        <View style={{ justifyContent: 'center', alignItems: 'center' }}>
+        <View style={{ justifyContent: "center", alignItems: "center" }}>
           <ProgressImage
-            renderIndicator={() => <ActivityIndicator color={Colors.boldGreenGround} />}
+            renderIndicator={() => (
+              <ActivityIndicator color={Colors.boldGreenGround} />
+            )}
             style={styles.image}
             borderTopLeftRadius={16}
             borderBottomRightRadius={16}
@@ -118,10 +139,13 @@ const DetailPhotoUpload: React.FC<Props> = ({ navigation, route }) => {
           <RegularText style={styles.headerTitle}>
             {stepData?.localeStrings?.callToAction || null}
           </RegularText>
-          <Markdown style={mdStyles}>{stepData?.localeStrings?.richDescription ?? ''}</Markdown>
+          <Markdown style={mdStyles}>
+            {stepData?.localeStrings?.richDescription ?? ""}
+          </Markdown>
         </View>
-        <TouchableOpacity style={styles.captureImage}
-          // onPress={handleGetStarted}
+        <TouchableOpacity
+          style={styles.captureImage}
+          onPress={handleGetStarted}
         >
           <PhotoUpload />
         </TouchableOpacity>
@@ -136,42 +160,42 @@ const mdStyles = StyleSheet.create({
   },
   heading1: {
     fontSize: 13,
-    fontWeight: 'bold',
+    fontWeight: "bold",
     color: Colors.touchResponsiveItems,
     letterSpacing: 0.5,
     marginBottom: 0,
-    textAlign: 'center',
+    textAlign: "center",
   },
   heading2: {
     fontSize: 15,
-    fontWeight: 'bold',
-    textTransform: 'uppercase',
+    fontWeight: "bold",
+    textTransform: "uppercase",
     color: Colors.touchResponsiveItems,
     letterSpacing: 0.5,
     marginBottom: 0,
-    textAlign: 'center',
+    textAlign: "center",
   },
   heading3: {
     fontSize: 13,
-    fontWeight: 'bold',
+    fontWeight: "bold",
     color: Colors.touchResponsiveItems,
     letterSpacing: 0.5,
     marginBottom: 0,
-    textAlign: 'center',
+    textAlign: "center",
   },
   list_item: {
-    color: 'black',
-    paddingVertical: 10
+    color: "black",
+    paddingVertical: 10,
   },
   bullet_list: {
-    marginVertical: 10
+    marginVertical: 10,
   },
   body: {
     fontSize: 15,
     lineHeight: 19,
     color: Colors.lowContrastGround800,
     marginBottom: 0,
-    alignSelf:'center',
+    alignSelf: "center",
   },
 });
 
@@ -188,24 +212,24 @@ const styles = StyleSheet.create({
   headerTitle: {
     fontSize: 24,
     lineHeight: 25,
-    fontWeight: 'bold',
+    fontWeight: "bold",
     color: Colors.lowContrastGround800,
-    textAlign: 'center',
+    textAlign: "center",
   },
   containerHeader: {
-    flexDirection: 'row',
+    flexDirection: "row",
   },
   captureImage: {
-    alignItems: 'center',
+    alignItems: "center",
     marginVertical: 50,
   },
   image: {
-    width: '85%',
+    width: "85%",
     height: undefined,
     aspectRatio: 1.7,
     marginBottom: 10,
-    alignSelf: 'center',
-    resizeMode: 'stretch',
+    alignSelf: "center",
+    resizeMode: "stretch",
     borderTopLeftRadius: 16,
     borderBottomRightRadius: 16,
   },
@@ -216,8 +240,8 @@ const styles = StyleSheet.create({
     marginTop: 40,
   },
   flexDirection: {
-    flexDirection: 'row',
-    justifyContent: 'flex-end',
+    flexDirection: "row",
+    justifyContent: "flex-end",
     padding: 20,
   },
   source: {
