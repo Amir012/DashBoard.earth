@@ -17,6 +17,7 @@
 		C7CF771A0BEE9440A75E212A /* libPods-DashboardEarth.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 40EBBA1363ABD874624EB1C4 /* libPods-DashboardEarth.a */; };
 		FA03C50129718ED700363DB3 /* DashboardEarth.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA03C50029718ED700363DB3 /* DashboardEarth.swift */; };
 		FAB8AA64297550DE0074C1BB /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = FAB8AA63297550DE0074C1BB /* GoogleService-Info.plist */; };
+		634254AA18A64FA4ABB9D832 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 660FCBB02BB64E1F9FF89BE4 /* GoogleService-Info.plist */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -37,6 +38,7 @@
 		FA03C50029718ED700363DB3 /* DashboardEarth.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardEarth.swift; sourceTree = "<group>"; };
 		FAB8AA63297550DE0074C1BB /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "GoogleService-Info.plist"; path = "../GoogleService-Info.plist"; sourceTree = "<group>"; };
 		FAC715A2D49A985799AEE119 /* ExpoModulesProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-DashboardEarth/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
+		660FCBB02BB64E1F9FF89BE4 /* GoogleService-Info.plist */ = {isa = PBXFileReference; name = "GoogleService-Info.plist"; path = "DashboardEarth/GoogleService-Info.plist"; sourceTree = "<group>"; fileEncoding = 4; lastKnownFileType = text.plist.xml; explicitFileType = undefined; includeInIndex = 0; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -63,6 +65,7 @@
 				13B07FB71A68108700A75B9A /* main.m */,
 				AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */,
 				BFB06FE2115A4BEB8A57CC09 /* noop-file.swift */,
+				660FCBB02BB64E1F9FF89BE4 /* GoogleService-Info.plist */,
 			);
 			name = DashboardEarth;
 			sourceTree = "<group>";
@@ -208,6 +211,7 @@
 				BB2F792D24A3F905000567C9 /* Expo.plist in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
 				3E461D99554A48A4959DE609 /* SplashScreen.storyboard in Resources */,
+				634254AA18A64FA4ABB9D832 /* GoogleService-Info.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -365,10 +369,10 @@
 				);
 				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_DEBUG";
 				PRODUCT_BUNDLE_IDENTIFIER = com.dbe.dashboardearth;
-				PRODUCT_NAME = DashboardEarth;
+				PRODUCT_NAME = "DashboardEarth";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 1;
+				TARGETED_DEVICE_FAMILY = "1";
 				VERSIONING_SYSTEM = "apple-generic";
 			};
 			name = Debug;
@@ -393,9 +397,9 @@
 				);
 				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_RELEASE";
 				PRODUCT_BUNDLE_IDENTIFIER = com.dbe.dashboardearth;
-				PRODUCT_NAME = DashboardEarth;
+				PRODUCT_NAME = "DashboardEarth";
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 1;
+				TARGETED_DEVICE_FAMILY = "1";
 				VERSIONING_SYSTEM = "apple-generic";
 			};
 			name = Release;

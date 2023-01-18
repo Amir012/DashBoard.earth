@@ -22,7 +22,6 @@ import { OBJECT_LIST } from '../../modules/Objects/queries';
 import * as ImagePicker from 'expo-image-picker';
 import * as ImageManipulator from 'expo-image-manipulator';
 import { ActivityIndicator } from 'react-native-paper';
-// import { Camera } from 'expo-camera';
 import * as Location from 'expo-location';
 import { LanguageTranslation } from 'utils/LanguageData';
 import LoadingButton from 'components/LoadinButton';
@@ -177,63 +176,63 @@ const PhotoLocationUpdate: React.FC<Props> = ({ route, navigation }) => {
             }
           }
         } else if (buttonIndex === 1 && !__DEV__) {
-          // const { status } = await Camera.requestCameraPermissionsAsync();
-          // if (status !== 'granted') {
-          //   setImageLoading(true);
-          //   let result: any = await ImagePicker.launchCameraAsync({
-          //     mediaTypes: ImagePicker.MediaTypeOptions.All,
-          //     allowsEditing: true,
-          //     aspect: [4, 3],
-          //     quality: 1,
-          //     exif: true,
-          //   });
-          //   if (!result?.cancelled) {
-          //     setImageForLoading(result?.uri);
-          //     callSegmentForPhoto('action item - verification photo location started');
-          //     await setDataForImage(result, 'Camera', null);
-          //   } else if (result?.cancelled) {
-          //     navigationGoBack();
-          //   }
-          // } else {
-          //   setImageLoading(true);
-          //   let result: any = await ImagePicker.launchCameraAsync({
-          //     mediaTypes: ImagePicker.MediaTypeOptions.All,
-          //     allowsEditing: true,
-          //     aspect: [4, 3],
-          //     quality: 1,
-          //     exif: true,
-          //   });
-          //   if (!result?.cancelled) {
-          //     setImageForLoading(result?.uri);
-          //     let latitudeValue, longitudeValue, location;
-          //     let {status} = await Location.requestForegroundPermissionsAsync();
-          //     if(status === 'granted'){
-          //       location = await Location.getCurrentPositionAsync();
-          //     }
-          //     callSegmentForPhoto('action item - verification photo location started');
-          //     if (location?.coords?.latitude && location?.coords?.longitude) {
-          //       latitudeValue = location?.coords?.latitude;
-          //       longitudeValue = location?.coords?.longitude;
-          //     }
-          //     let locationData = {
-          //       type: 'Point',
-          //       coordinates: [latitudeValue, longitudeValue],
-          //     };
-          //     if (stepData?.itemType?.slug === 'verification-photo-upload-home') {
-          //       await userExistInPolygonForHome({
-          //         variables: { userId: loggedInUserId, photoLocation: locationData },
-          //       });
-          //     } else {
-          //       await userExistInPolygon({
-          //         variables: { actionItemId: stepData?.id, photoLocation: locationData },
-          //       });
-          //     }
-          //     setLocationFrom('Camera device location');
-          //     await setDataForImage(result, 'Camera', location);
-          //   } else if (result?.cancelled) {
-          //     navigationGoBack();
-          //   }
-          // }
+          const { status } = await ImagePicker.requestCameraPermissionsAsync();
+          if (status !== 'granted') {
+            setImageLoading(true);
+            let result: any = await ImagePicker.launchCameraAsync({
+              mediaTypes: ImagePicker.MediaTypeOptions.All,
+              allowsEditing: true,
+              aspect: [4, 3],
+              quality: 1,
+              exif: true,
+            });
+            if (!result?.cancelled) {
+              setImageForLoading(result?.uri);
+              callSegmentForPhoto('action item - verification photo location started');
+              await setDataForImage(result, 'Camera', null);
+            } else if (result?.cancelled) {
+              navigationGoBack();
+            }
+          } else {
+            setImageLoading(true);
+            let result: any = await ImagePicker.launchCameraAsync({
+              mediaTypes: ImagePicker.MediaTypeOptions.All,
+              allowsEditing: true,
+              aspect: [4, 3],
+              quality: 1,
+              exif: true,
+            });
+            if (!result?.cancelled) {
+              setImageForLoading(result?.uri);
+              let latitudeValue, longitudeValue, location;
+              let {status} = await Location.requestForegroundPermissionsAsync();
+              if(status === 'granted'){
+                location = await Location.getCurrentPositionAsync();
+              }
+              callSegmentForPhoto('action item - verification photo location started');
+              if (location?.coords?.latitude && location?.coords?.longitude) {
+                latitudeValue = location?.coords?.latitude;
+                longitudeValue = location?.coords?.longitude;
+              }
+              let locationData = {
+                type: 'Point',
+                coordinates: [latitudeValue, longitudeValue],
+              };
+              if (stepData?.itemType?.slug === 'verification-photo-upload-home') {
+                await userExistInPolygonForHome({
+                  variables: { userId: loggedInUserId, photoLocation: locationData },
+                });
+              } else {
+                await userExistInPolygon({
+                  variables: { actionItemId: stepData?.id, photoLocation: locationData },
+                });
+              }
+              setLocationFrom('Camera device location');
+              await setDataForImage(result, 'Camera', location);
+            } else if (result?.cancelled) {
+              navigationGoBack();
+            }
+          }
         }else if (buttonIndex === 1 && __DEV__) {
           alert("Not Allowed on simulator")
           OpenActionSheet();
