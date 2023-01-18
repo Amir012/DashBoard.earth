@@ -7,7 +7,7 @@ import ProfilePicture from "components/ProfilePicture";
 import Screen from "components/Screen";
 import * as ImagePicker from "expo-image-picker";
 import { useActionSheet } from "@expo/react-native-action-sheet";
-import { Camera } from "expo-camera";
+// import { Camera } from "expo-camera";
 import { ReactNativeFile } from "apollo-upload-client";
 import * as mime from "react-native-mime-types";
 import * as ImageManipulator from "expo-image-manipulator";
@@ -99,26 +99,26 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
           }
         }
         if (buttonIndex === 1) {
-          const { status } = await Camera.requestPermissionsAsync();
-          if (status !== "granted") {
-            const result: any = await ImagePicker.launchCameraAsync({
-              mediaTypes: ImagePicker.MediaTypeOptions.All,
-              allowsEditing: true,
-              aspect: [4, 3],
-              quality: 1,
-            });
-            setImage(result.uri);
-            await saveImage(result.uri);
-          } else {
-            const result: any = await ImagePicker.launchCameraAsync({
-              mediaTypes: ImagePicker.MediaTypeOptions.All,
-              allowsEditing: true,
-              aspect: [4, 3],
-              quality: 1,
-            });
-            setImage(result.uri);
-            await saveImage(result.uri);
-          }
+          // const { status } = await Camera.requestPermissionsAsync();
+          // if (status !== "granted") {
+          //   const result: any = await ImagePicker.launchCameraAsync({
+          //     mediaTypes: ImagePicker.MediaTypeOptions.All,
+          //     allowsEditing: true,
+          //     aspect: [4, 3],
+          //     quality: 1,
+          //   });
+          //   setImage(result.uri);
+          //   await saveImage(result.uri);
+          // } else {
+          //   const result: any = await ImagePicker.launchCameraAsync({
+          //     mediaTypes: ImagePicker.MediaTypeOptions.All,
+          //     allowsEditing: true,
+          //     aspect: [4, 3],
+          //     quality: 1,
+          //   });
+          //   setImage(result.uri);
+          //   await saveImage(result.uri);
+          // }
         }
       }
     );
