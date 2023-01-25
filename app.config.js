@@ -24,16 +24,7 @@ export default () => ({
     icon: "./assets/images/icons.png",
     scheme: "dashboard-earth",
     plugins: [
-      [
-      "react-native-vision-camera",
-      {
-        "cameraPermissionText": "$(PRODUCT_NAME) needs access to your Camera.",
-
-        // optionally, if you want to record audio:
-        "enableMicrophonePermission": true,
-        "microphonePermissionText": "$(PRODUCT_NAME) needs access to your Microphone."
-      }
-    ],
+      
       [
         "react-native-fbsdk-next",
         {
