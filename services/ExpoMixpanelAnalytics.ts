@@ -111,7 +111,6 @@ export class ExpoMixpanelAnalytics {
       }
     });
   }
-
   identify(userId?: string) {
     this.userId = userId;
   }

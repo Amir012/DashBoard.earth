@@ -3,18 +3,13 @@ import React from "react";
 import Input from "components/Input";
 import { Plant_Tree_css } from "./styles";
 import Colors from "constants/Colors";
-import TitleText from "components/TitleText";
 import { ActivityIndicator } from "react-native-paper";
 import { default as ProgressImage } from "react-native-image-progress";
 
 const Plant_Tree = (props) => {
 
   return (
-    <View>
-      {/* <TitleText numberOfLines={2} style={[{textTransform: 'uppercase', marginHorizontal:26,color: Colors.mainlyGreen, ...Typography.HeadingMedium}]}>{props?.stepDataValue?.action?.localeStrings?.title}</TitleText> */}
-      <Text style={Plant_Tree_css.Plant_Tree_Heading_Prgraph}>
-      {props?.stepDataValue?.action?.localeStrings?.discoveryDescription}
-      </Text>
+    <View style={{marginTop:20}}>
       <Input
         label={props?.stepDataValue?.object?.type?.name || "Tree Name"}
         editable={false}

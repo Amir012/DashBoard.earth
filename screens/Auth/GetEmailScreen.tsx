@@ -154,9 +154,13 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
         });
         analytics.track("onboarding - account creation", {
           distinct_id: response?.socialSignon?.result?.apitoken?.userId,
+          "authentication source" : "Apple"
         });
         Segment?.cio?.track(response?.socialSignon?.result?.apitoken?.userId, {
           name: "onboarding - account creation",
+          data: {
+            "authentication source" : "Apple"
+          }
         });
         Segment?.cio?.track(response?.socialSignon?.result?.apitoken?.userId, {
           name: "onboarding - create account",
@@ -168,16 +172,7 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
             date: new Date().toDateString(),
           },
         });
-        const localStoreLanguage = await AsyncStorage.getItem("Language");
-        if (localStoreLanguage) {
-          Segment?.cio?.identify(
-            response?.socialSignon?.result?.apitoken?.userId,
-            {
-              "Selected language": localStoreLanguage,
-              email: userEmail || "",
-            }
-          );
-        }
+        
         sendEmail({ variables: { email: userEmail } });
       }
       if (ParamsList?.orgId) {

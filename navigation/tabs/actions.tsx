@@ -1,15 +1,12 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import {
   createStackNavigator,
   CardStyleInterpolators,
 } from '@react-navigation/stack';
 import ActionScreen from 'screens/ActionScreen';
 import { ActionsTabParamList } from './types';
-import { useSegment } from '../../hooks/useSegment';
-import { analytics } from 'services/analytics';
 import { ProgramsDetail } from '../../screens/ProgramsDetailView';
 import FormActionScreen from '../../screens/FormActionScreen';
-import { useIsFocused } from '@react-navigation/native';
 import NiceJobCongrats from 'screens/defaultScreen/NiceJobQuantitative';
 import NiceJobModal from 'screens/defaultScreen/niceJobModal';
 import ProgramLeaderDashboard from 'screens/ProgramLeader/ProgramLeaderDashboard';
@@ -20,23 +17,10 @@ import GreatJobOverlay from 'screens/defaultScreen/GreatJobOverlay';
 import YardCongratsScreen from 'screens/ActionScreen/YardTreeFlow/YardCongratsScreen';
 import PathDiscoverScreen from 'screens/Paths/PathDiscoverScreen';
 import PathPreviewScreen from 'screens/Paths/PathPreviewScreen';
-import AsyncStorage from "@react-native-async-storage/async-storage";
 
 const ActionsStack = createStackNavigator<ActionsTabParamList>();
 
 function ActionsNavigator({ navigation, route, ...others }) {
-  const { Segment } = useSegment();
-  const isFocused = useIsFocused();
-
-  useEffect(() => {
-    if (isFocused) {
-      analytics.track('navigation - discover');
-      (async () => {
-        const userId: any = await AsyncStorage.getItem("USER_ID");
-        Segment?.cio?.track(userId, { name: 'navigation - discover' });
-      })();
-    }
-  }, [isFocused]);
 
   return (
     <ActionsStack.Navigator

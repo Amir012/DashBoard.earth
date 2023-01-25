@@ -65,7 +65,7 @@ const ProgramActionCard: React.FC<Props> = ({
     analytics.track('action card - open program', {
       $ownerName: trackTitle,
       $type: callToAction,
-      $name: action?.title,
+      'action_name': action?.title,
       $id: action?.id,
       '# users completed': userActions?.totalCount ?? 'undefined',
       $previous_screen: screenName,
@@ -75,7 +75,7 @@ const ProgramActionCard: React.FC<Props> = ({
     Segment?.cio?.track(loggedInUserId,{name:'action card - open program', data:{
       'OwnerName': trackTitle,
       'Type': callToAction,
-      'Name': action?.title,
+      'action_name': action?.title,
       id: action?.id,
       '# users completed': userActions?.totalCount ?? 'undefined',
       'Previous screen': screenName,

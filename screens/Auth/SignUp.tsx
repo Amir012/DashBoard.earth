@@ -222,7 +222,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             analytics?.getPeople()?.set({
               $first_name: firstName,
               $last_name: lastName,
-              $Selected_language: localStoreLanguage,
+              'language code': localStoreLanguage,
               $email: email,
               $date: new Date().toDateString(),
             });
@@ -237,12 +237,16 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             });
             analytics.track("onboarding - account creation", {
               distinct_id: userId,
+              "authentication source" : "Email"
             });
             analytics?.getPeople()?.set({
-              $language_code: localStoreLanguage,
+              "language code": localStoreLanguage,
             });
             Segment?.cio?.track(userId, {
               name: "onboarding - account creation",
+              data: {
+                "authentication source" : "Email"
+              }
             });
             Segment?.cio?.identify(userId, {
               "language code": localStoreLanguage,
@@ -260,7 +264,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             });
             if (localStoreLanguage) {
               Segment?.cio?.identify(userId, {
-                "Selected language": localStoreLanguage,
+                "language code": localStoreLanguage,
                 email: email,
               });
             }
@@ -278,10 +282,10 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
       })();
     }
     setLoading(false);
-  }, [registerResponse, registerError]);
+  }, [registerResponse]);
 
   useEffect(() => {
-    if (registerError?.message === "ACCOUNT_EXISTS") {
+    if (registerError?.message === "ACCOUNT_EXISTS" && registerResponse === undefined) {
       Alert.alert("Account with given email already exists");
       setLoading(false);
     }
@@ -415,13 +419,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
               resizeMode={"cover"}
               source={require("../../assets/images/signUpBG.png")}
             />
-            <View
-              style={{
-                position: "absolute",
-                alignSelf: "center",
-                marginHorizontal: 15,
-              }}
-            >
+            <View style={{ position: "absolute", alignSelf: "center", marginHorizontal:15 }}>
               <RegularText style={styles.LaSignupTermText}>
                 {`${LanguageTranslation("email_password_terms", language)} `}
               </RegularText>

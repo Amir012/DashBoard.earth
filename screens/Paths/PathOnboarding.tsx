@@ -65,6 +65,7 @@ const PathOnboarding: React.FC<Props> = ({ navigation, route }) => {
   const setUserID = useSetRecoilState(LoggedInUserId);
   const ParamsList = useRecoilValue<any>(BranchParamsList);
   const hasBranchDeepLinkValue = useRecoilValue(hasBranchDeepLink);
+  const SetBranchDeepLink = useSetRecoilState(hasBranchDeepLink);
   const [selectionModal, setSelectionModal] = useState(false);
   const { Segment } = useSegment();
   const [programsList, setProgramsList] = useState([]);
@@ -356,6 +357,7 @@ const PathOnboarding: React.FC<Props> = ({ navigation, route }) => {
                 }
               });
             }
+            SetBranchDeepLink(true);
             setSelectionModal(true);
           }
         }

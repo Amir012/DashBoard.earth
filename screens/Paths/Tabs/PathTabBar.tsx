@@ -100,16 +100,6 @@ const PathTabBar: React.FC<TabProps> = ({ navigation, children, initialPath, rou
   useEffect(() => {
     if (route?.params?.child?.trackId && deeplinkModalValue === false) {
       analytics.identify(loggedInUserId);
-      analytics.track('program detail page - open', {
-        $track_name: route?.params?.child?.trackNameWithoutLocale,
-        $path_owner_name: route?.params?.child?.ownerName
-      });
-      Segment?.cio?.track(loggedInUserId, {
-        name: 'program detail page - open', data: {
-          'Track Name': route?.params?.child?.trackNameWithoutLocale,
-          'Path Owner Name': route?.params?.child?.ownerName
-        }
-      });
       navigation.navigate('ProgramsDetail', {
         ownerId: route?.params?.child?.ownerId,
         trackId: route?.params?.child?.trackId,

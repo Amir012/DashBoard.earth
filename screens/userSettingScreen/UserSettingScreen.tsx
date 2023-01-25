@@ -63,45 +63,51 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
   const handleEnglish = () => {
     (async () => {
       await AsyncStorage.setItem('Language', 'en-us');
-      analytics.track('selected language', {
-        selected_language: 'en-us',
+      analytics.track('selected language user settings', {
+        'language code': 'en-us',
       });
-      analytics.getPeople().set({
-        selected_language: 'en-us',
+      analytics.getPeople()?.set({
+        'language code': 'en-us',
       });
       Segment?.cio?.identify(loggedInUserId, {
-        'Selected language': 'en-us',
+        'language code': 'en-us',
         email: loggedInUserEmail
       });
       Segment?.cio?.track(loggedInUserId, {
-        name: 'selected language', data: {
-          selected_language: 'en-us',
+        name: 'selected language user settings', data: {
+          'language code': 'en-us',
         }
       });
       setLanguage('en-us');
-      Updates.reloadAsync();
+      navigation.reset({
+        index: 0,
+        routes: [{ name: 'Loading' }],
+      });    
     })();
   };
   const handleSpenish = () => {
     (async () => {
       await AsyncStorage.setItem('Language', 'es-mx');
-      analytics.track('selected language', {
-        selected_language: 'es-mx',
+      analytics.track('selected language user settings', {
+        'language code': 'es-mx',
       });
       analytics.getPeople().set({
-        selected_language: 'es-mx',
+        'language code': 'es-mx',
       });
       Segment?.cio?.identify(loggedInUserId, {
-        'Selected language': 'es-mx',
+        'language code': 'es-mx',
         email: loggedInUserEmail
       });
       Segment?.cio?.track(loggedInUserId, {
-        name: 'selected language', data: {
-          selected_language: 'es-mx',
+        name: 'selected language user settings', data: {
+          'language code': 'es-mx',
         }
       });
       setLanguage('es-mx');
-      Updates.reloadAsync();
+      navigation.reset({
+        index: 0,
+        routes: [{ name: 'Loading' }],
+      });     
     })();
   };
 
@@ -132,9 +138,11 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
   const handleUserDetail = () => {
     navigation.navigate('UserAccountDetails');
   };
-  const handleLogout = useCallback(async () => {
+  const handleLogout = async () => {
     analytics.track('logout', { 'logged in': false });
-    Segment?.cio?.track(loggedInUserId, { name: 'logout', data: { 'logged in': false } });
+    if(loggedInUserId){
+      Segment?.cio?.track(loggedInUserId, { name: 'logout', data: { 'logged in': false } });
+    }
     AsyncStorage.removeItem('pagination');
     AsyncStorage.removeItem('ADDRESS');
     AsyncStorage.removeItem('USER_ID');
@@ -154,7 +162,8 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
       BranchParams();
       analytics.reset();
     });
-  }, []);
+  };
+  
   return (
     <View style={styles.settingMain}>
       <ScrollView

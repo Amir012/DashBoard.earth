@@ -337,6 +337,7 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
                 <LoadingButton containerStyle={styles.button} />
               ) : (
                 <Button
+                  disabled={treeName === '' && true}
                   style={styles.button}
                   label={`${LanguageTranslation('NEXT', language[0])}`}
                   onPress={() => updateImage()}

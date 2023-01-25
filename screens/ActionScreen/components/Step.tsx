@@ -233,7 +233,6 @@ const styles = StyleSheet.create({
     },
     shadowOpacity: 0.35,
     shadowRadius: 2,
-    elevation: 1.5,
   },
   contentWrapperInactive: {
     shadowOpacity: 0,

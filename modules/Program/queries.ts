@@ -690,6 +690,7 @@ export const GET_NEED_TO_VERIFY_ACTIONS = gql`
                 }
                 localeStrings {
                   title
+                  callToAction
                   discoveryDescription
                   notificationText
                 }
@@ -778,6 +779,7 @@ export const GET_NEED_TO_VERIFY_ACTIONS = gql`
                   action {
                     localeStrings {
                       title
+                      callToAction
                       discoveryDescription
                       notificationText
                     }

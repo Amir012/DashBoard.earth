@@ -55,7 +55,7 @@ const YardAvailableTrees: React.FC<Props> = ({ choiceValue,questionId,label,clea
       <View style={{flexDirection:'row',marginHorizontal:26, justifyContent:'space-between'}}>
         <Text style={[styles.selectedPopupTitle,{ width:'43%'}]}>Selected Species:{`\n`}{`${choiceValuehandling()}`}</Text>
         <Button
-          label={'Clear Selection'}
+          label={LanguageTranslation('MULTIPLE_CHOICE_CLEAR_SELECTION', language)}
           style={styles.clearPopupBtn}
           onPress={handleClearSelection}
         />

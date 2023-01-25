@@ -258,18 +258,6 @@ export const HandlePressStep = async (
       }),
     });
     const { url } = await Response.json();
-    analytics.track('action item - pledge opened', {
-      actionTitle: data?.action?.localeStrings?.title,
-      actionItemTitle: step?.localeStrings?.name,
-      trackName: trackName
-    });
-    Segment?.cio?.track(loggedInUserId, {
-      name: 'action item - pledge opened', data: {
-        actionTitle: data?.action?.localeStrings?.title,
-        actionItemTitle: step?.localeStrings?.name,
-        trackName: trackName
-      }
-    });
     navigation.navigate('PledgeScreen', {
       stepData: step,
       data,
@@ -482,7 +470,7 @@ export const AnalyticsOnCompletionOfAction = (
       $action_owner_name: actionOwnerName,
       $care_track_name: objectId ? trackName : "",
       $type: data?.action?.callToAction,
-      $name: data?.action?.title,
+      'action_name': data?.action?.title,
       'action_tags': data?.action?.tags,
       $id: data?.action?.id,
       'action_program_name': trackName,
@@ -495,7 +483,7 @@ export const AnalyticsOnCompletionOfAction = (
         'Action owner name': actionOwnerName,
         'Type': data?.action?.callToAction,
         'Care track name': objectId ? trackName : "",
-        'Name': data?.action?.title,
+        'action_name': data?.action?.title,
         'action_tags': data?.action?.tags,
         id: data?.action?.id,
         'action_program_name': trackName,
@@ -549,7 +537,7 @@ export const AnalyticsOnstartedOfAction = (
       $action_owner_name: actionOwnerName,
       $care_track_name: objectId ? trackName : "",
       $type: data?.action?.callToAction,
-      $name: data?.action?.title,
+      'action_name': data?.action?.title,
       'action_tags': data?.action?.tags,
       id: data?.action?.id,
       'action_program_name': trackName,
@@ -563,7 +551,7 @@ export const AnalyticsOnstartedOfAction = (
         'Action owner name': actionOwnerName,
         'Type': data?.action?.callToAction,
         'Care track name': objectId ? trackName : "",
-        'Name': data?.action?.title,
+        'action_name': data?.action?.title,
         'action_tags': data?.action?.tags,
         id: data?.action?.id,
         'action_program_name': trackName,

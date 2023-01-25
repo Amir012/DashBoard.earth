@@ -26,7 +26,6 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as ImagePicker from "expo-image-picker";
 import * as ImageManipulator from "expo-image-manipulator";
 import { ActivityIndicator } from "react-native-paper";
-import { Camera } from "react-native-vision-camera";
 import * as Location from "expo-location";
 import { LanguageTranslation } from "utils/LanguageData";
 import LoadingButton from "components/LoadinButton";
@@ -56,7 +55,7 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
   const [completeUserActionWithObject] = useMutation(
     COMPLETE_USER_ACTION_WITH_OBJECT
   );
-  const [completeUserAction] = useMutation(COMPLETE_USER_ACTION);
+  const [completeUserAction, {loading: userActionLoading}] = useMutation(COMPLETE_USER_ACTION);
   const [file, setFile] = useState();
   const [imageData, setImageData] = useState<any>();
   const [image, setImage] = useState();
@@ -66,7 +65,7 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
   const [imageLoading, setImageLoading] = useState(false);
   const { showActionSheetWithOptions } = useActionSheet();
 
-  const [updatePicture] = useMutation(UpdateObjectPictureWithLocation);
+  const [updatePicture, {loading: pictureLoading}] = useMutation(UpdateObjectPictureWithLocation);
   const [latitude, setLatitude] = useState();
   const [longitude, setLongitude] = useState();
   const paramValues = useRecoilValue<any>(PhotoUploadParams);
@@ -85,10 +84,10 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
     userActionItemId,
   } = paramValues;
 
-  const [createTree] = useMutation(CreateObject, {
+  const [createTree, {loading: treeCreateLoading}] = useMutation(CreateObject, {
     refetchQueries: [{ query: OBJECT_LIST }],
   });
-  const [addAtributes] = useMutation(AddAttributes, {
+  const [addAtributes, {loading: attributeLoading}] = useMutation(AddAttributes, {
     refetchQueries: [{ query: OBJECT_LIST }],
   });
 
@@ -213,7 +212,6 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
           const { status } =
             await ImagePicker.requestMediaLibraryPermissionsAsync();
           if (status === "granted") {
-            setImageLoading(true);
             let result: any = await ImagePicker.launchImageLibraryAsync({
               mediaTypes: ImagePicker.MediaTypeOptions.All,
               quality: 1,
@@ -229,6 +227,7 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
                 setLatitude(result?.exif?.GPSLatitude);
                 setLongitude(result?.exif?.GPSLongitude);
               }
+              setImageLoading(true);
               setDataForImage(result);
             } else if (result?.cancelled) {
               navigationGoBack();
@@ -240,7 +239,6 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
         } else if (buttonIndex === 1) {
           const {status} = await ImagePicker.requestCameraPermissionsAsync();
           if (status !== "granted") {
-            setImageLoading(true);
             let result: any = await ImagePicker.launchCameraAsync({
               mediaTypes: ImagePicker.MediaTypeOptions.All,
               allowsEditing: true,
@@ -252,6 +250,7 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
               callSegmentForPhoto(
                 "action item - verification photo location started"
               );
+              setImageLoading(true);
               setDataForImage(result);
             } else if (result?.cancelled) {
               navigationGoBack();
@@ -263,12 +262,12 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
               quality: 1,
               exif: true,
             });
-            setImageLoading(true);
             if (!result?.cancelled) {
               setImageForLoading(result?.uri);
               callSegmentForPhoto(
                 "action item - verification photo location started"
               );
+              setImageLoading(true);
               setDataForImage(result);
             } else if (result?.cancelled) {
               navigationGoBack();
@@ -307,8 +306,6 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
       setLoading(false);
       if (simplePhotoUplloading) {
         setSpecificLoading(true);
-      } else {
-        setImageLoading(false);
       }
     }
   };
@@ -466,6 +463,7 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
         });
     }
   };
+  
   return (
     <View style={styles.photoLocationContainer}>
       <ScrollView
@@ -475,6 +473,7 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
       >
         <TouchableOpacity
           style={styles.backButton}
+          disabled={imageLoading || loading || userActionLoading || attributeLoading || treeCreateLoading || pictureLoading ? true : false}
           onPress={() => navigation.goBack()}
         >
           <BackBold width={18} color={Colors.touchResponsiveItems} />
@@ -522,16 +521,14 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
             />
             <View
               style={{
-                width: "100%",
+                width: '100%',
                 height: 170,
                 backgroundColor: Colors.warmNeutralGround,
-              }}
-            >
-              {imageForLoading && (
+              }}>{imageForLoading &&
                 <Text style={styles.photoLocationTitle}>
                   {LanguageTranslation("PHOTO_WAIT_PROCESSING", language[0])}
                 </Text>
-              )}
+              }
               <ActivityIndicator
                 style={[
                   { width: "100%", marginTop: 100, position: "absolute" },

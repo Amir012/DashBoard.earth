@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, Share, Dimensions, Platform } from 'react-native';
 import { styles } from './styles';
 import BackBold from 'assets/svg/BackBold.svg';
@@ -71,9 +71,26 @@ const PledgeScreen: React.FC<Props> = ({ route, navigation }) => {
     });
     setLoading(false);
   };
+
   const handleBack = () => {
     navigation.goBack();
   };
+  
+  useEffect(()=> {
+    analytics.track('action item - pledge opened', {
+      actionTitle: data?.action?.title,
+      actionItemTitle: stepData?.name,
+      trackName: trackName
+    });
+    Segment?.cio?.track(loggedInUserId, {
+      name: 'action item - pledge opened', data: {
+        actionTitle: data?.action?.title,
+        actionItemTitle: stepData?.name,
+        trackName: trackName
+      }
+    });
+  },[])
+  
   const handleAnalytics = () => {
     analytics.track('Started pledge share', {
       trackName: trackName,

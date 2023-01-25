@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import Colors from "constants/Colors";
@@ -31,6 +31,7 @@ import { useRecoilState } from "recoil";
 import { LanguageData } from "services/state";
 import { GET_USER_MEMBERSHIP } from "modules/Program";
 import { StackActions, useNavigation } from "@react-navigation/native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 const BottomTab = createBottomTabNavigator<BottomTabParamList>();
 
@@ -60,14 +61,20 @@ export default function BottomTabNavigator({ navigation }) {
       const selectedData = data?.user?.membershipsByActorId?.nodes.map(
         (item) => item?.entity?.displayName
       );
-      // Segment.identifyWithTraits(loggedInUserId, {
-      //   $org_memberships: selectedData || [],
-      // });
       if (selectedData) {
         analytics.getPeople().union('org_memberships', [selectedData]);
       }
     }
   }, [data]);
+
+  useEffect(() => {
+      (async () => {
+        const userId: any = await AsyncStorage.getItem("USER_ID");
+        Segment?.cio?.track(userId, { name: 'navigation - discover' });
+        analytics.track('navigation - discover');
+      })();
+  }, []);
+
   return (
     <>
       <BottomTab.Navigator

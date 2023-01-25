@@ -142,9 +142,8 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
     fetchPolicy: 'network-only',
   });
 
-  const { data: userTracksData } =
-    useQuery(GET_USER_TRACKS, {
-      variables: { userId: loggedInUserId },
+  const [getUserTrack, { data: userTracksData }] =
+    useLazyQuery(GET_USER_TRACKS, {
       fetchPolicy: 'network-only',
     });
 
@@ -357,6 +356,7 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
       (async () => {
         let trackIdIS = ParamsList?.trackId;
         if (trackIdIS) {
+          await getUserTrack({variables: { userId: loggedInUserId }})
           await trackName({ variables: { trackId: trackIdIS } });
           await getTrackName({ variables: { trackId: trackIdIS } });
         }
@@ -376,6 +376,7 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
       analytics.identify(loggedInUserId);
       (async () => {
         if (
+          userTracksData &&
           ParamsList?.trackId &&
           programTrackList?.length > 0 &&
           programTrackEntered &&
@@ -384,7 +385,6 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
           let trackIdIS = ParamsList?.trackId;
           let actionIdIs = ParamsList?.actionId;
           if (programTrackList?.length > 0 && programTrackEntered) {
-            setTimeout(() => {
               const trackIdExist = userTracksData?.userTracks?.nodes?.find(
                 (item: any) => item?.trackId == trackIdIS
               );
@@ -521,7 +521,6 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
                   }
                 }
               }
-            }, 1500);
           }
         } else if (
           ParamsList?.trackId &&

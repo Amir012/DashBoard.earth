@@ -215,12 +215,12 @@ export const styles = StyleSheet.create({
   photoLocationImageViewForLoading: {
     width: '100%',
     height: '90%',
+    backgroundColor:Colors.warmNeutralGround,
     justifyContent: 'center',
     borderRadius: 10,
   },
   photoLocationImageForLoading: {
     width: '100%',
-    height: '100%',
     position: 'absolute',
     resizeMode: 'cover',
   },

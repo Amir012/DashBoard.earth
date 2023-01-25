@@ -378,7 +378,7 @@ export const styles = StyleSheet.create({
     height: 29,
   },
   clearPopupBtn: {
-    width: 189,
+    width: 200,
     backgroundColor: Colors.lightGreen,
     height: 29,
   },

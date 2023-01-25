@@ -260,9 +260,10 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
             <Text style={[styles.leaderTitle, { textTransform: "uppercase" }]}>
               {stepDataValue?.actionItem?.localeStrings?.callToAction}
             </Text>
+            {stepDataValue?.actionItem?.localeStrings?.notificationText &&
             <Text style={styles.leaderSubTitle}>
               {stepDataValue?.actionItem?.localeStrings?.notificationText}
-            </Text>
+            </Text>}
             {formDataEnabled ? (
               <>
                 {stepDataValue?.userForms?.nodes[0]?.userAnswers?.nodes?.map(

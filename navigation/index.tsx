@@ -87,18 +87,17 @@ const RootNavigator = () => {
     };
   }, []);
 
-  const handleChange = (newState) => {
+  const handleChange = (newState:any) => {
     (async () => {
       const userId: any = await AsyncStorage.getItem("USER_ID");
       if (newState === "active") {
         Segment?.cio?.track(userId, { name: "Session-Started", data: { date: new Date() } });
         analytics.track("Session-Started", { date: new Date() });
-      } else {
+      } else if(newState === "background"){
         Segment?.cio?.track(userId, { name: "Session-Ended", data: { date: new Date() } });
         analytics.track("Session-Ended", { date: new Date() });
       }
     })();
-
   };
 
   return (

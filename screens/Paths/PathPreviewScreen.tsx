@@ -23,7 +23,6 @@ import {
 import {
   ADD_GROUP_MEMBERSHIP,
   ADD_USER_TO_PROGRAM,
-  GET_PROGRAM_TRACKS,
   GET_USER_PROGRAM_TRACKS,
 } from "modules/Program";
 import { useMutation, useQuery } from "@apollo/client";
@@ -114,8 +113,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
           trackId: Data?.id,
           userId: loggedInUserId,
           joinedAt: new Date(),
-        },
-        refetchQueries: [GET_PROGRAM_TRACKS],
+        }
       })
         .then((response) => {
           if (groupId) {
@@ -126,25 +124,25 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
           setLoading(false);
           setDisabledMe(false);
           analytics.track("program - membership", {
-            $track_name: Data?.name,
-            $path_owner_name: Data?.owner?.displayName,
+            "$track_name": Data?.name,
+            "Path Owner Name": Data?.owner?.displayName,
           });
           Segment?.cio?.track(loggedInUserId, {
             name: "program - membership",
             data: {
-              "Track Name": Data?.name,
+              "$track_name": Data?.name,
               "Path Owner Name": Data?.owner?.displayName,
             },
           });
           if (hasBranchDeepLinkValue === false && ParamsList?.trackId) {
             setDeepLinkModal(true);
-            navigation.navigate("ProgramCongrats", {
+            navigation.replace("ProgramCongrats", {
               ProgramDetails: true,
               data: Data,
             });
           } else {
             setDeepLinkModal(false);
-            navigation.navigate("ProgramCongrats", { data: Data });
+            navigation.replace("ProgramCongrats", { data: Data });
           }
         })
         .catch((error) => {
@@ -166,7 +164,10 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
       //There is nothing to do for this case till now
     }
     if (permission?.status === "granted") {
-      analytics.getPeople().set({ $notifcations_preferences: "yes" });
+      analytics.getPeople().set({ 
+        "Push token": token || '',
+        $notifcations_preferences: "yes" 
+      });
       analytics.track("notifications preferences", {
         "notifcations settings": "yes",
       });
@@ -185,7 +186,9 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
         primary: true,
       });
     } else if (permission?.status === "denied") {
-      analytics.getPeople().set({ $notifcations_preferences: "no" });
+      analytics.getPeople().set({ 
+        "Push token": token || '',
+        $notifcations_preferences: "no" });
       analytics.track("notifications preferences", {
         "notifcations settings": "no",
       });
