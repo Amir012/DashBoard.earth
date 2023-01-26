@@ -59,6 +59,7 @@
         "gradleCommand": ":app:assembleRelease"
       }
     },
+    
     "staging": {
       "channel": "staging-410-sdk",
       "env": {
