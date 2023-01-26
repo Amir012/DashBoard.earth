@@ -13,7 +13,7 @@
   },
   "build": {
     "development": {
-      "channel": "production-410-sdk",
+      "channel": "production-500",
       "developmentClient": true,
       "distribution": "internal",
       "env": {
@@ -34,7 +34,7 @@
         "APP_ENV": "production",
         "API_URL": "https://api.dbe.la/graphql"
       },
-      "channel": "production-410-final",
+      "channel": "production-500-final",
       "ios": {
         "simulator": false
       },
@@ -49,9 +49,9 @@
         "APP_ENV": "production",
         "API_URL": "https://api.dbe.la/graphql"
       },
-      "channel": "production-410-sdk",
+      "channel": "production-500",
       "ios": {
-        "scheme": "Dashboard.Earth",
+         "image": "macos-monterey-12.4-xcode-13.4",
         "simulator": false
       },
       "android": {
@@ -60,7 +60,7 @@
       }
     },
     "staging": {
-      "channel": "staging-410-sdk",
+      "channel": "staging-500",
       "env": {
         "APP_ENV": "staging",
         "API_URL": "https://api.stage.dbe.la/graphql"
