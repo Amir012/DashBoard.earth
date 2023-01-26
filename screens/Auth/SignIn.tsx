@@ -339,6 +339,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
   const [loading, setLoading] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
   const [faceBookLoading, setFaceBookLoading] = useState(false);
+  const [sourceLogin, setSourceLogin] = useState(null);
   const [faceBookLoginSuccess, setFaceBookLoginSuccess] = useState(false);
   const setUserId = useSetRecoilState(LoggedInUserId);
   const setUserEmail = useSetRecoilState(LoggedInUserEmail);
@@ -374,6 +375,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
                 socialid: currentProfile?.userID,
               },
             });
+            setSourceLogin("Facebook");
             setFaceBookLoginSuccess(false);
           }else{
             setFaceBookLoading(false);
@@ -439,13 +441,6 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
           AppleAuthentication.AppleAuthenticationScope.EMAIL,
         ],
       });
-      Segment?.cio?.trackAnonymous({
-        name: "Apple SignIn",
-        data: {
-          email: credential?.email || "",
-          code: credential?.user,
-        },
-      });
       setEmail(credential?.email || "");
       SocialLogin({
         variables: {
@@ -454,6 +449,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
           socialid: credential?.user,
         },
       });
+      setSourceLogin("Apple");
       console.log(JSON.stringify(credential), " success ");
       // signed in
     } catch (e: any) {
@@ -482,6 +478,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
           socialType: "GOOGLE",
         },
       });
+      setSourceLogin("Google");
     } catch (error: any) {
       setGoogleLoading(false);
       console.log("-----error-----", error);
@@ -618,6 +615,15 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
             "logged in": true,
           },
         });
+        if(sourceLogin){
+          analytics.track("successful sign in", { "authentication source": sourceLogin });
+          Segment?.cio?.track(userId, {
+            name: "successful sign in",
+            data: {
+              "authentication source": sourceLogin,
+            },
+          });
+        }
         await getUserDisplayName();
         await getUserLocation({ variables: { userId } });
       }

@@ -207,7 +207,6 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
   }, [SocialResponse, SocialResponseNew]);
 
   useEffect(() => {
-    console.log("testing ", userEmailError, userAddressError, userAddressData);
     if (userEmail && userAddressData) {
       let response = SocialResponse || SocialResponseNew;
       if (firstName !== "" && lastName !== "" && email) {
@@ -323,7 +322,8 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           AppleAuthentication.AppleAuthenticationScope.EMAIL,
         ],
       });
-      if (credential?.email) {
+      if (!credential?.email) {
+        setLoading(false);
         navigation.navigate("GetEmailScreen", {
           Social_SignUp_Data: credential,
         });
