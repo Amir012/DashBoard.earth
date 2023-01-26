@@ -373,11 +373,9 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
           );
           const { email } = await response.json();
           EMAIL = email;
-          console.log("-----email----", EMAIL);
         }
         await Profile.getCurrentProfile().then(function (currentProfile) {
           if (currentProfile) {
-            console.log("-----EMAIL----", EMAIL);
             SocialLogin({
               variables: {
                 email: currentProfile?.email || EMAIL,

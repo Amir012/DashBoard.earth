@@ -1,11 +1,5 @@
 import React, { useEffect, useState } from "react";
-import {
-  ScrollView,
-  Text,
-  View,
-  Platform,
-  Image,
-} from "react-native";
+import { ScrollView, Text, View, Platform, Image } from "react-native";
 import Header from "components/Header";
 import Colors from "constants/Colors";
 import Button from "components/Button";
@@ -47,10 +41,7 @@ import {
   GoogleSignin,
   statusCodes,
 } from "@react-native-google-signin/google-signin";
-import {
-  Profile,
-  LoginManager,
-} from "react-native-fbsdk-next";
+import { AccessToken, Profile, LoginManager } from "react-native-fbsdk-next";
 
 interface Props {
   navigation: any;
@@ -128,7 +119,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
   const [createMembership] = useMutation(CREATE_MEMBERSHIP_MUTATION);
 
   const handleNext = () => {
-    signUpEvent("clicked sign up with Email","Email")
+    signUpEvent("clicked sign up with Email", "Email");
     navigation.navigate("SignUp");
   };
 
@@ -301,19 +292,21 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
     setFaceBookLoading(false);
   };
 
-  const signUpEvent = (eventName:any ,source:any) => {
+  const signUpEvent = (eventName: any, source: any) => {
     analytics.track(eventName, {
       "authentication source": source,
     });
-    Segment?.cio?.trackAnonymous({ name: eventName ,
-    data: {
-      "authentication source": source,
-    }});
-  }
+    Segment?.cio?.trackAnonymous({
+      name: eventName,
+      data: {
+        "authentication source": source,
+      },
+    });
+  };
 
   const appleLogin = async () => {
     try {
-      signUpEvent("clicked sign up with Apple","Apple")
+      signUpEvent("clicked sign up with Apple", "Apple");
       setSocialLoginPlatform("Apple");
       setLoading(true);
       const credential = await AppleAuthentication.signInAsync({
@@ -429,6 +422,17 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
   useEffect(() => {
     if (faceBookLoginSuccess) {
       (async () => {
+        let EMAIL;
+        if (Platform.OS === "android") {
+          let token = await AccessToken.getCurrentAccessToken();
+          const response = await fetch(
+            "https://graph.facebook.com/v2.5/me?fields=id,email,name,friends&access_token=" +
+              token?.accessToken
+          );
+          const { email } = await response.json();
+          EMAIL = email;
+          console.log("-----email----", EMAIL);
+        }
         await Profile.getCurrentProfile().then(function (currentProfile) {
           if (currentProfile) {
             setFirstName(currentProfile?.firstName || "");
@@ -436,7 +440,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
             setEmail(currentProfile?.email || "");
             socialRegisterNew({
               variables: {
-                email: currentProfile?.email,
+                email: currentProfile?.email || EMAIL,
                 socialid: currentProfile?.userID,
                 socialtype: "FACEBOOK",
               },
@@ -465,7 +469,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const facebookLogin = async () => {
     try {
-      signUpEvent("clicked sign up with Facebook","Facebook")
+      signUpEvent("clicked sign up with Facebook", "Facebook");
       setSocialLoginPlatform("Facebook");
       setFaceBookLoading(true);
       await LoginManager.logInWithPermissions(["public_profile", "email"])
@@ -487,7 +491,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const googleLogin = async () => {
     setGoogleLoading(true);
-    signUpEvent("clicked sign up with Google","Google")
+    signUpEvent("clicked sign up with Google", "Google");
     setSocialLoginPlatform("Google");
     signIn();
   };
