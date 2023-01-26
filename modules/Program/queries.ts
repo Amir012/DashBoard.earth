@@ -302,7 +302,6 @@ query programTracks($userId: UUID!, $location: GeoJSON) {
     }
   }
   tracks(
-    condition: {id: "dcfff80a-c15d-44dd-084d-68651a9ad649"}
     filter: {
       or: [
         { isBounds: { equalTo: false } }
