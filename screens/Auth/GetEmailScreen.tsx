@@ -154,13 +154,9 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
         });
         analytics.track("onboarding - account creation", {
           distinct_id: response?.socialSignon?.result?.apitoken?.userId,
-          "authentication source" : "Apple"
         });
         Segment?.cio?.track(response?.socialSignon?.result?.apitoken?.userId, {
           name: "onboarding - account creation",
-          data: {
-            "authentication source" : "Apple"
-          }
         });
         Segment?.cio?.track(response?.socialSignon?.result?.apitoken?.userId, {
           name: "onboarding - create account",

@@ -140,9 +140,7 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
   };
   const handleLogout = async () => {
     analytics.track('logout', { 'logged in': false });
-    if(loggedInUserId){
-      Segment?.cio?.track(loggedInUserId, { name: 'logout', data: { 'logged in': false } });
-    }
+    Segment?.cio?.track(loggedInUserId, { name: 'logout', data: { 'logged in': false } });
     AsyncStorage.removeItem('pagination');
     AsyncStorage.removeItem('ADDRESS');
     AsyncStorage.removeItem('USER_ID');

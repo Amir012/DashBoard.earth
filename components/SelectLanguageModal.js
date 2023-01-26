@@ -38,16 +38,16 @@ export default function SelectLanguageModal({ Navigation, Visibility, onPressBac
   const handleEnglish = () => {
     (async () => {
       await AsyncStorage.setItem('Language', 'en-us');
-      analytics.track('selected language', {
-        selected_language: 'en-us',
+      analytics.track('selected language onboarding', {
+        'language code': 'en-us',
       });
       analytics.getPeople().set({
-        selected_language: 'en-us',
+        'language code': 'en-us',
       });
       Segment?.cio?.trackAnonymous({
-        name: 'Selected language',
+        name: 'selected language onboarding',
         data: {
-          'Selected language': 'en-us',
+          'language code': 'en-us',
         }
       });
       setLanguage('en-us');
@@ -55,22 +55,22 @@ export default function SelectLanguageModal({ Navigation, Visibility, onPressBac
         index: 0,
         routes: [{ name: 'GetStarted' }],
       });
-      onPressBack();
     })();
   };
+  
   const handleSpenish = () => {
     (async () => {
       await AsyncStorage.setItem('Language', 'es-mx');
-      analytics.track('selected language', {
-        selected_language: 'es-mx',
+      analytics.track('selected language onboarding', {
+        'language code': 'es-mx',
       });
       analytics.getPeople().set({
-        selected_language: 'es-mx',
+        'language code': 'es-mx',
       });
       Segment?.cio?.trackAnonymous({
-        name: 'Selected language',
+        name: 'selected language onboarding',
         data: {
-          'Selected language': 'es-mx',
+          'language code': 'es-mx',
         }
       });
       setLanguage('es-mx');
@@ -78,7 +78,6 @@ export default function SelectLanguageModal({ Navigation, Visibility, onPressBac
         index: 0,
         routes: [{ name: 'GetStarted' }],
       });
-      onPressBack();
     })();
   };
   return (
