@@ -465,6 +465,12 @@ export const ACTION_QUESTIONS = gql`
                 isPrivate
                 template {
                   name
+                  userQuestionTemplateAnswers{
+                    totalCount
+                    nodes{
+                      answer
+                    }
+                  }
                   questionPrompt
                   description
                   richDescription
