@@ -106,8 +106,6 @@
     <string>Allow access to your photo library so that you can upload a profile picture or submit photos to demonstrate positive actions you have taken in the app.</string>
     <key>NSRemindersUsageDescription</key>
     <string>Allow $(PRODUCT_NAME) to access your reminders</string>
-    <key>NSUserTrackingUsageDescription</key>
-    <string>This identifier will be used to deliver personalized ads to you.</string>
     <key>SKAdNetworkItems</key>
     <array>
       <dict>
