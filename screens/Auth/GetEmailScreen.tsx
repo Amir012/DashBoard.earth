@@ -41,7 +41,7 @@ interface Props {
 
 const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
-  const passwordRef = useRef<HTMLButtonElement>(null);
+  const emailRef = useRef<HTMLButtonElement>(null);
   const [email, setEmail] = useState("");
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
@@ -105,7 +105,7 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
   useEffect(() => {
     if (SocialError) {
       if (SocialError?.toString() === "Error: SOCIALID_EXISTS_DIFF_EMAIL") {
-        setErrorMessage("User exist with different email");
+        setErrorMessage("This Social Id is already associated with other email");
         setLoading(false);
       }
     }
@@ -314,6 +314,7 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
             error={firstNameError}
             colorProp={Colors.primaryGround900}
             value={firstName}
+            autoFocus={true}
             ref={firstNameRef}
             inputStyle={styles.textInput}
             onChangeText={setFirstName}
@@ -331,7 +332,7 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
             value={lastName}
             onChangeText={setLastName}
             returnKeyType="next"
-            onSubmitEditing={() => passwordRef?.current?.focus()}
+            onSubmitEditing={() => emailRef?.current?.focus()}
             textContentType="familyName"
           />
                   <Input
@@ -343,14 +344,12 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
           }
           label={LanguageTranslation("EMAIL", language)}
           value={email}
-          autoFocus={true}
           onChangeText={(e) => {
             setEmail(e);
             if (errorMessage !== "") {
               setErrorMessage("");
             }
           }}
-          onSubmitEditing={() => firstNameRef?.current?.focus()}
           textContentType="emailAddress"
           keyboardType="email-address"
           autoCapitalize="none"
