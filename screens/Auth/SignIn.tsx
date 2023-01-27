@@ -150,9 +150,9 @@
 //           token = (await Notifications?.getDevicePushTokenAsync())?.data;
 //         } catch { }
 //         if (permission?.status === "granted") {
-//           analytics.getPeople().set({ 
+//           analytics.getPeople().set({
 //             "Push token": token || '',
-//             $notifcations_preferences: "yes" 
+//             $notifcations_preferences: "yes"
 //           });
 //           Segment?.cio?.identify(userId, {
 //             "notifcations settings": "yes",
@@ -163,9 +163,9 @@
 //             Segment?.cio?.addDevice(userId, token, platform, { primary: true });
 //           }
 //         } else if (permission?.status === "denied") {
-//           analytics.getPeople().set({ 
+//           analytics.getPeople().set({
 //             "Push token": token || '',
-//             $notifcations_preferences: "no" 
+//             $notifcations_preferences: "no"
 //           });
 //           Segment?.cio?.identify(userId, {
 //             "notifcations settings": "no",
@@ -253,15 +253,6 @@
 // };
 // export default SignInScreen;
 
-
-
-
-
-
-
-
-
-
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
   ScrollView,
@@ -314,10 +305,7 @@ import {
   GoogleSignin,
   statusCodes,
 } from "@react-native-google-signin/google-signin";
-import {
-  Profile,
-  LoginManager
-} from "react-native-fbsdk-next";
+import { AccessToken, Profile, LoginManager } from "react-native-fbsdk-next";
 import {
   useAuthRequest,
   makeRedirectUri,
@@ -339,6 +327,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
   const [loading, setLoading] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
   const [faceBookLoading, setFaceBookLoading] = useState(false);
+  const [sourceLogin, setSourceLogin] = useState(null);
   const [faceBookLoginSuccess, setFaceBookLoginSuccess] = useState(false);
   const setUserId = useSetRecoilState(LoggedInUserId);
   const setUserEmail = useSetRecoilState(LoggedInUserEmail);
@@ -350,47 +339,65 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
   const notFilled = password.length === 0 || email.length === 0;
   const client = useApolloClient();
 
-  const signUpEvent = (eventName:any ,source:any) => {
+  const signUpEvent = (eventName: any, source: any) => {
     analytics.track(eventName, {
       "authentication source": source,
     });
-    Segment?.cio?.trackAnonymous({ name: eventName ,
-    data: {
-      "authentication source": source,
-    }});
-  }
+    Segment?.cio?.trackAnonymous({
+      name: eventName,
+      data: {
+        "authentication source": source,
+      },
+    });
+  };
+  const initUser = async () => {
+    let token = await AccessToken.getCurrentAccessToken();
+    const response = await fetch(
+      "https://graph.facebook.com/v2.5/me?fields=id,email,name,friends&access_token=" +
+        token?.accessToken
+    );
+    const { email } = await response.json();
 
-  useEffect(()=>{
-    if(faceBookLoginSuccess){
+    return email;
+  };
+
+  useEffect(() => {
+    if (faceBookLoginSuccess) {
       (async () => {
-        await Profile.getCurrentProfile().then(function (
-          currentProfile
-        ) {
+        let EMAIL;
+        if (Platform.OS === "android") {
+          let token = await AccessToken.getCurrentAccessToken();
+          const response = await fetch(
+            "https://graph.facebook.com/v2.5/me?fields=id,email,name,friends&access_token=" +
+              token?.accessToken
+          );
+          const { email } = await response.json();
+          EMAIL = email;
+        }
+        await Profile.getCurrentProfile().then(function (currentProfile) {
           if (currentProfile) {
             SocialLogin({
               variables: {
-                email: currentProfile?.email || "",
+                email: currentProfile?.email || EMAIL,
                 socialType: "FACEBOOK",
                 socialid: currentProfile?.userID,
               },
             });
+            setSourceLogin("Facebook");
             setFaceBookLoginSuccess(false);
-          }else{
+          } else {
             setFaceBookLoading(false);
           }
         });
       })();
     }
-  },[faceBookLoginSuccess])
+  }, [faceBookLoginSuccess]);
 
   const facebookLogin = async () => {
     try {
-      signUpEvent("clicked sign in with Facebook","Facebook")
+      signUpEvent("clicked sign in with Facebook", "Facebook");
       setFaceBookLoading(true);
-      await LoginManager.logInWithPermissions([
-        "public_profile",
-        "email",
-      ])
+      await LoginManager.logInWithPermissions(["public_profile", "email"])
         .then(async (result: any) => {
           if (result.isCancelled) {
             setFaceBookLoading(false);
@@ -419,32 +426,25 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
       setEmailError(LanguageTranslation("email_incorrect_format", language));
       return;
     }
-    signUpEvent("clicked sign in with Email","Email")
+    signUpEvent("clicked sign in with Email", "Email");
     login({ variables: { email, password } });
   }, [email, password]);
 
-  useEffect(()=>{
-    if(socialLoginError?.toString() === 'Error: ACCOUNT_NOT_EXISTS'){
-      alert("Account with given email not exist please register first!")
-      navigation?.replace('SignUpSocialScreen');
+  useEffect(() => {
+    if (socialLoginError?.toString() === "Error: ACCOUNT_NOT_EXISTS") {
+      alert("Account with given email not exist please register first!");
+      navigation?.replace("SignUpSocialScreen");
     }
-  },[socialLoginError])
+  }, [socialLoginError]);
 
   const appleLogin = async () => {
     try {
-      signUpEvent("clicked sign in with Apple","Apple")
+      signUpEvent("clicked sign in with Apple", "Apple");
       const credential = await AppleAuthentication.signInAsync({
         requestedScopes: [
           AppleAuthentication.AppleAuthenticationScope.FULL_NAME,
           AppleAuthentication.AppleAuthenticationScope.EMAIL,
         ],
-      });
-      Segment?.cio?.trackAnonymous({
-        name: "Apple SignIn",
-        data: {
-          email: credential?.email || "",
-          code: credential?.user,
-        },
       });
       setEmail(credential?.email || "");
       SocialLogin({
@@ -454,6 +454,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
           socialid: credential?.user,
         },
       });
+      setSourceLogin("Apple");
       console.log(JSON.stringify(credential), " success ");
       // signed in
     } catch (e: any) {
@@ -482,6 +483,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
           socialType: "GOOGLE",
         },
       });
+      setSourceLogin("Google");
     } catch (error: any) {
       setGoogleLoading(false);
       console.log("-----error-----", error);
@@ -499,7 +501,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
 
   const googleLogin = async () => {
     setGoogleLoading(true);
-    signUpEvent("clicked sign in with Google","Google")
+    signUpEvent("clicked sign in with Google", "Google");
     signIn();
   };
 
@@ -618,6 +620,17 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
             "logged in": true,
           },
         });
+        if (sourceLogin) {
+          analytics.track("successful sign in", {
+            "authentication source": sourceLogin,
+          });
+          Segment?.cio?.track(userId, {
+            name: "successful sign in",
+            data: {
+              "authentication source": sourceLogin,
+            },
+          });
+        }
         await getUserDisplayName();
         await getUserLocation({ variables: { userId } });
       }
@@ -667,28 +680,38 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
             onPress={facebookLogin}
             disabled={false}
           /> */}
-          {googleLoading ? 
-              <CustomeLoadingButton indicatorColor={Colors.primaryGround900} containerStyle={styles.buttonSocialLoginStyle} />:
+          {googleLoading ? (
+            <CustomeLoadingButton
+              indicatorColor={Colors.primaryGround900}
+              containerStyle={styles.buttonSocialLoginStyle}
+            />
+          ) : (
             <ButtonSocialLogin
-                style={styles.buttonSocialLoginStyle}
-                type='primary'
-                SocialSvg={GoogleSvg}
-                labelStyle={styles.buttonTextSocial}
-                label={LanguageTranslation('SIGN_UP_CONTINUE_GOOGLE', language)}
-                onPress={googleLogin}
-                disabled={false}
-              />}
-            {faceBookLoading ? 
-              <CustomeLoadingButton indicatorColor={Colors.primaryGround900} containerStyle={styles.buttonSocialLoginStyle} />:
-               <ButtonSocialLogin
-                style={styles.buttonSocialLoginStyle}
-                type='primary'
-                SocialSvg={FacebookSvg}
-                labelStyle={styles.buttonTextSocial}
-                label={LanguageTranslation('SIGN_UP_CONTINUE_FACEBOOK', language)}
-                onPress={facebookLogin}
-                disabled={false}
-              />}
+              style={styles.buttonSocialLoginStyle}
+              type="primary"
+              SocialSvg={GoogleSvg}
+              labelStyle={styles.buttonTextSocial}
+              label={LanguageTranslation("SIGN_UP_CONTINUE_GOOGLE", language)}
+              onPress={googleLogin}
+              disabled={false}
+            />
+          )}
+          {faceBookLoading ? (
+            <CustomeLoadingButton
+              indicatorColor={Colors.primaryGround900}
+              containerStyle={styles.buttonSocialLoginStyle}
+            />
+          ) : (
+            <ButtonSocialLogin
+              style={styles.buttonSocialLoginStyle}
+              type="primary"
+              SocialSvg={FacebookSvg}
+              labelStyle={styles.buttonTextSocial}
+              label={LanguageTranslation("SIGN_UP_CONTINUE_FACEBOOK", language)}
+              onPress={facebookLogin}
+              disabled={false}
+            />
+          )}
           {Platform.OS === "ios" ? (
             <ButtonSocialLogin
               style={styles.buttonSocialLoginStyle}
