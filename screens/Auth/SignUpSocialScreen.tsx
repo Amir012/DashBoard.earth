@@ -431,7 +431,6 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           const JSON = await response.json();
           User = JSON;
         }
-        console.log("User", User);
         await Profile.getCurrentProfile().then(function (currentProfile) {
           if (currentProfile) {
             setFirstName(currentProfile?.firstName || User?.first_name);
