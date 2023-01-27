@@ -327,7 +327,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
               color={Colors.primaryGround900}
             />
           </TouchableOpacity>
-          <Text style={styles.LaSignupTitle}>{"Join Dashboard.Earth"}</Text>
+          <Text style={styles.LaSignupTitle}>{LanguageTranslation("SIGN_UP", language)}</Text>
           <Input
             errorContainer={{ marginLeft: 11 }}
             label={LanguageTranslation("EMAIL_ADDRESS", language)}
