@@ -222,35 +222,36 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
     }
     return FiledAwnser?.answer;
   };
+
   const handleTermsAndCondition = () => {
     sheetRef.current.open();
   };
 
   const handleSubmitTerms = async () => {
-    const termsCondition = questionsList.find((item: any) => {
-      return [
-        "agree-to-terms-and-conditions",
-        "terms-and-conditions-question-ui",
-      ].includes(item?.question?.questionType?.slug);
-    });
-    if (termsCondition) {
-      const { questionValueId, questionId, id } = FilterQuestionId(
-        userAnswers,
-        termsCondition?.question?.id
-      );
-      setInputEnterByUserEnd(termsCondition?.question);
-      await updateUserAnswer({
-        variables: {
-          formId,
-          checkbox: true,
-          text: "true",
-          userId: loggedInUserId,
-          questionValueId,
-          ownerId,
-          id,
-        },
-      });
-    }
+    // const termsCondition = questionsList.find((item: any) => {
+    //   return [
+    //     "agree-to-terms-and-conditions",
+    //     "terms-and-conditions-question-ui",
+    //   ].includes(item?.question?.questionType?.slug);
+    // });
+    // if (termsCondition) {
+    //   const { questionValueId, questionId, id } = FilterQuestionId(
+    //     userAnswers,
+    //     termsCondition?.question?.id
+    //   );
+    //   setInputEnterByUserEnd(termsCondition?.question);
+    //   await updateUserAnswer({
+    //     variables: {
+    //       formId,
+    //       checkbox: true,
+    //       text: "true",
+    //       userId: loggedInUserId,
+    //       questionValueId,
+    //       ownerId,
+    //       id,
+    //     },
+    //   });
+    // }
     let unique: any = [
       ...new Set(questionsList?.map((item: any) => item.pageNum)),
     ];
@@ -365,7 +366,9 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
     setLoadingData(true);
     if (questionsList.length > 0) {
       setFilledByUser([]);
+      setChoiceValue([]);
       let fillByUserNew: any = [];
+      let fillByUserMultipleChoice: any = [];
       let multiplAndBoxArray: any = [];
       let isRequiredInput: any = [];
       let isRequired: any = [];
@@ -451,6 +454,15 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
           item?.question?.template?.values?.nodes?.length > 0
         ) {
           count++;
+          item?.question?.template?.userQuestionTemplateAnswers?.nodes?.find(
+            (value: any) => {
+              if (value?.answer !== "") {
+                  let inputIs = { text: value?.answer, label: item?.question?.localeStrings?.label, id: item?.question?.id };
+                  fillByUserMultipleChoice.push(inputIs);
+                  return;
+                };              
+              }
+          );          
           multiplAndBoxArray.push({
             ...item,
             questionPrompt: item?.question?.localeStrings?.questionPrompt,
@@ -502,11 +514,13 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
         }
       });
       if(fillByUserNew?.length > 0){
-        setFilledByUser([...fillByUserNew]);
+        setFilledByUser([...fillByUserNew, ...fillByUserMultipleChoice]);
+      }
+      if(fillByUserMultipleChoice?.length){
+        setChoiceValue([...fillByUserMultipleChoice]);
       }
 
       setInputError([]);
-      setChoiceValue([]);
       setCompulsoryInput(isRequired);
       setTempQuestionsList(multiplAndBoxArray);
       setTextQuestions(textQuestions);
@@ -683,6 +697,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
           ownerId,
           id,
         },
+        refetchQueries: [ACTION_QUESTIONS]
       });
     }
   };
@@ -706,6 +721,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
           ownerId,
           id,
         },
+        refetchQueries: [ACTION_QUESTIONS]
       });
       const result = choiceValue.find((item: any, i: any) => {
         if (item?.id === questionsId) {
