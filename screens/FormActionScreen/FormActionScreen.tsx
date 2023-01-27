@@ -516,7 +516,8 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
       if(fillByUserNew?.length > 0){
         setFilledByUser([...fillByUserNew, ...fillByUserMultipleChoice]);
       }
-      if(fillByUserMultipleChoice?.length){
+      if(fillByUserMultipleChoice?.length > 0){
+        setFilledByUser([...fillByUserNew, ...fillByUserMultipleChoice]);
         setChoiceValue([...fillByUserMultipleChoice]);
       }
 
@@ -644,36 +645,6 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
       });
       setFilledByUser([...filledByUser]);
     }
-  };
-
-  const setInputEnterByUserEndNew = (questions: any) => {
-    let IdIs = questions?.id ? questions?.id : QuestionId;
-    let isRequiredFiled = questions?.isRequired
-      ? questions?.isRequired
-      : QuestionIsRequired;
-    const data = inputValue.find(
-      (item: any) => item.label === questions?.label
-    );
-    let textInput = data?.text ? data?.text : questionsInputValue;
-    const isInputAlready = filledByUser?.find(
-      (itemValue: any) => itemValue?.id === IdIs
-    );
-    let inputIs = [{ isRequired: isRequiredFiled, id: IdIs, text: textInput }];
-    const inputExistIndex = filledByUser?.findIndex(
-      ({ id }: any) => id === IdIs
-    );
-    let combinedInput = [...filledByUser, ...inputIs];
-    if (!isInputAlready) {
-      setFilledByUser([...combinedInput]);
-    } else if (isInputAlready) {
-      filledByUser?.splice(inputExistIndex, 1, {
-        isRequired: isRequiredFiled,
-        id: IdIs,
-        text: textInput,
-      });
-      setFilledByUser([...filledByUser]);
-    }
-    return filledByUser;
   };
 
   const handleItemsValue = (item: any, value: any) => {
