@@ -755,7 +755,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
               style={[styles.LaSignupTermText, { marginHorizontal: 60 }]}
               numberOfLines={2}
             >
-              {`${LanguageTranslation("email_password_terms", language)} `}
+              {LanguageTranslation("email_password_terms", language)}
             </RegularText>
           </View>
           <RegularText
