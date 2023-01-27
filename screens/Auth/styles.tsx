@@ -258,8 +258,8 @@ export const styles = StyleSheet.create({
   orCenterText: {
     ...Typography.memberNumbers,
     alignSelf: "center",
-    marginTop: 50,
-    marginBottom: 40,
+    marginTop: 40,
+    marginBottom: 20,
     color: Colors.primaryGround900,
   },
   WelcomText: {
@@ -463,11 +463,10 @@ export const styles = StyleSheet.create({
   messageText: {
     color: Colors.error,
     ...Typography.hyperLinkSmall,
-    marginHorizontal: 10,
+    marginHorizontal: 20,
     // textAlign: 'center',
     marginTop: 27,
     marginBottom: 8,
-    alignSelf: "center",
   },
   textInput: {
     marginVertical: 8,

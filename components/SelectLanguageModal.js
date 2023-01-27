@@ -53,7 +53,7 @@ export default function SelectLanguageModal({ Navigation, Visibility, onPressBac
       setLanguage('en-us');
       Navigation.reset({
         index: 0,
-        routes: [{ name: 'GetStarted' }],
+        routes: [{ name: 'Loading' }],
       });
       onPressBack();
     })();
@@ -76,7 +76,7 @@ export default function SelectLanguageModal({ Navigation, Visibility, onPressBac
       setLanguage('es-mx');
       Navigation.reset({
         index: 0,
-        routes: [{ name: 'GetStarted' }],
+        routes: [{ name: 'Loading' }],
       });
       onPressBack();
     })();

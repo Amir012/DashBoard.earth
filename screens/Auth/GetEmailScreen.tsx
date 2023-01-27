@@ -33,6 +33,7 @@ import { useSetRecoilState } from "recoil";
 import { CREATE_MEMBERSHIP_MUTATION, GET_ORGANIZATION } from "modules/Actions";
 import Typography from "constants/Typography";
 import LoadingButton from "components/LoadinButton";
+import { isNameValid } from "./helpers";
 interface Props {
   navigation: any;
   route: any;
@@ -42,6 +43,16 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
   const passwordRef = useRef<HTMLButtonElement>(null);
   const [email, setEmail] = useState("");
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
+  const [firstNameError, setFirstNameError] = useState<string | undefined>(
+    undefined
+  );
+  const [lastNameError, setLastNameError] = useState<string | undefined>(
+    undefined
+  );
+  const lastNameRef = useRef<HTMLButtonElement>(null);
+  const firstNameRef = useRef<HTMLButtonElement>(null);
   const [loading, setLoading] = useState(false);
   const [appleLoading, setAppleLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<any>("");
@@ -100,7 +111,21 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   }, [SocialError]);
 
+  const notFilled =
+  email?.length === 0 ||
+  firstName?.length === 0 ||
+  lastName?.length === 0;
+
+
   const handleNext = () => {
+    if (!isNameValid(firstName)) {
+      setFirstNameError("Name is too long");
+      return;
+    }
+    if (!isNameValid(lastName)) {
+      setLastNameError("Name is too long");
+      return;
+    }
     if (validateEmail()) {
       setLoading(true);
       socialRegister({
@@ -128,9 +153,9 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
     if (userEmail && userAddressData) {
       successCallFun(
         SocialResponse,
-        userEmail?.user?.emailsByOwnerId?.nodes[0]?.email || email,
-        userEmail?.getCurrentUser?.userSetting?.firstName || "",
-        userEmail?.getCurrentUser?.userSetting?.lastName || ""
+        email,
+        firstName,
+        lastName
       );
     }
   }, [userEmail, userAddressData, userAddressError]);
@@ -284,6 +309,32 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
           not provide one. Please enter an email address to proceed.
         </Text>
         <Input
+            errorContainer={{ marginLeft: 11 }}
+            label={LanguageTranslation("FIRST_NAME", language)}
+            error={firstNameError}
+            colorProp={Colors.primaryGround900}
+            value={firstName}
+            ref={firstNameRef}
+            inputStyle={styles.textInput}
+            onChangeText={setFirstName}
+            returnKeyType="next"
+            onSubmitEditing={() => lastNameRef?.current?.focus()}
+            textContentType="givenName"
+          />
+          <Input
+            errorContainer={{ marginLeft: 11 }}
+            label={LanguageTranslation("LAST_NAME", language)}
+            error={lastNameError}
+            colorProp={Colors.primaryGround900}
+            ref={lastNameRef}
+            inputStyle={styles.textInput}
+            value={lastName}
+            onChangeText={setLastName}
+            returnKeyType="next"
+            onSubmitEditing={() => passwordRef?.current?.focus()}
+            textContentType="familyName"
+          />
+                  <Input
           right={
             <TextInput.Icon
               name={"email"}
@@ -299,8 +350,7 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
               setErrorMessage("");
             }
           }}
-          returnKeyType="next"
-          onSubmitEditing={() => passwordRef.current?.focus()}
+          onSubmitEditing={() => firstNameRef?.current?.focus()}
           textContentType="emailAddress"
           keyboardType="email-address"
           autoCapitalize="none"
@@ -320,7 +370,7 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
         labelStyle={styles.buttonText}
         label={"Create Account"}
         onPress={handleNext}
-        disabled={email.length <= 0}
+        disabled={notFilled}
       />)}
     </SafeAreaView>
   );
