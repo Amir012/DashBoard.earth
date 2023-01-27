@@ -350,7 +350,6 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
     lastName: any
   ) => {
     (async () => {
-      console.log(response, " responseresponseresponse");
       let userId =
         response?.socialSignon?.result?.apitoken?.userId ||
         response?.registerSocial?.apiToken?.userId;
@@ -422,26 +421,26 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
   useEffect(() => {
     if (faceBookLoginSuccess) {
       (async () => {
-        let EMAIL;
+        let User;
         if (Platform.OS === "android") {
           let token = await AccessToken.getCurrentAccessToken();
           const response = await fetch(
-            "https://graph.facebook.com/v2.5/me?fields=id,email,name,friends&access_token=" +
+            "https://graph.facebook.com/v2.5/me?fields=id,email,name,first_name,last_name,friends&access_token=" +
               token?.accessToken
           );
-          const { email } = await response.json();
-          EMAIL = email;
-          console.log("-----email----", EMAIL);
+          const JSON = await response.json();
+          User = JSON;
         }
+        console.log("User", User);
         await Profile.getCurrentProfile().then(function (currentProfile) {
           if (currentProfile) {
-            setFirstName(currentProfile?.firstName || "");
-            setLastName(currentProfile?.lastName || "");
-            setEmail(currentProfile?.email || "");
+            setFirstName(currentProfile?.firstName || User?.first_name);
+            setLastName(currentProfile?.lastName || User?.last_name);
+            setEmail(currentProfile?.email || User?.email);
             socialRegisterNew({
               variables: {
-                email: currentProfile?.email || EMAIL,
-                socialid: currentProfile?.userID,
+                email: currentProfile?.email || User?.email,
+                socialid: currentProfile?.userID || User?.id,
                 socialtype: "FACEBOOK",
               },
             })
