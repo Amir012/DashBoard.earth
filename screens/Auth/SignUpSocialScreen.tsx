@@ -258,7 +258,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
     } else {
       SocialLogin({
         variables: {
-          email: socialPlatformData?.email || "EMAIL",
+          email: socialPlatformData?.email || email,
           socialType: "FACEBOOK",
           socialid: socialPlatformData?.userID || socialPlatformData?.id,
         },
