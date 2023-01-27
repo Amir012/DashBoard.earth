@@ -7,6 +7,7 @@
     "prod": "API_URL=https://api.dbe.la/graphql expo start",
     "create-channel": "eas channel:create production-4",
     "android": "expo run:android",
+    "native-ios": "npx react-native run-ios --simulator='iPhone 14 Pro'",
     "ios": "API_URL=https://api.dbe.la/graphql expo run:ios",
     "ios-stage": "API_URL=https://api.stage.dbe.la/graphql expo run:ios",
     "auto": "eas build -p ios --profile candidate --auto-submit",
