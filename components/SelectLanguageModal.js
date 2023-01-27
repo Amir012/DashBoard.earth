@@ -38,14 +38,14 @@ export default function SelectLanguageModal({ Navigation, Visibility, onPressBac
   const handleEnglish = () => {
     (async () => {
       await AsyncStorage.setItem('Language', 'en-us');
-      analytics.track('selected language', {
+      analytics.track('selected language onboarding', {
         selected_language: 'en-us',
       });
       analytics.getPeople().set({
         selected_language: 'en-us',
       });
       Segment?.cio?.trackAnonymous({
-        name: 'Selected language',
+        name: 'Selected language onboarding',
         data: {
           'Selected language': 'en-us',
         }
@@ -53,7 +53,7 @@ export default function SelectLanguageModal({ Navigation, Visibility, onPressBac
       setLanguage('en-us');
       Navigation.reset({
         index: 0,
-        routes: [{ name: 'GetStarted' }],
+        routes: [{ name: 'Loading' }],
       });
       onPressBack();
     })();
@@ -61,14 +61,14 @@ export default function SelectLanguageModal({ Navigation, Visibility, onPressBac
   const handleSpenish = () => {
     (async () => {
       await AsyncStorage.setItem('Language', 'es-mx');
-      analytics.track('selected language', {
+      analytics.track('selected language onboarding', {
         selected_language: 'es-mx',
       });
       analytics.getPeople().set({
         selected_language: 'es-mx',
       });
       Segment?.cio?.trackAnonymous({
-        name: 'Selected language',
+        name: 'Selected language onboarding',
         data: {
           'Selected language': 'es-mx',
         }
@@ -76,7 +76,7 @@ export default function SelectLanguageModal({ Navigation, Visibility, onPressBac
       setLanguage('es-mx');
       Navigation.reset({
         index: 0,
-        routes: [{ name: 'GetStarted' }],
+        routes: [{ name: 'Loading' }],
       });
       onPressBack();
     })();

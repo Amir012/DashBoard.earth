@@ -327,7 +327,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
   const [loading, setLoading] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
   const [faceBookLoading, setFaceBookLoading] = useState(false);
-  const [sourceLogin, setSourceLogin] = useState(null);
+  const [sourceLogin, setSourceLogin] = useState<any>(null);
   const [faceBookLoginSuccess, setFaceBookLoginSuccess] = useState(false);
   const setUserId = useSetRecoilState(LoggedInUserId);
   const setUserEmail = useSetRecoilState(LoggedInUserEmail);
@@ -350,21 +350,11 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
       },
     });
   };
-  const initUser = async () => {
-    let token = await AccessToken.getCurrentAccessToken();
-    const response = await fetch(
-      "https://graph.facebook.com/v2.5/me?fields=id,email,name,friends&access_token=" +
-        token?.accessToken
-    );
-    const { email } = await response.json();
-
-    return email;
-  };
 
   useEffect(() => {
     if (faceBookLoginSuccess) {
       (async () => {
-        let EMAIL;
+        let EMAIL:any;
         if (Platform.OS === "android") {
           let token = await AccessToken.getCurrentAccessToken();
           const response = await fetch(

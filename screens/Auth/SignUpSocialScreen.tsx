@@ -9,6 +9,7 @@ import {
   LanguageData,
   LoggedInUserEmail,
   LoggedInUserId,
+  UserSavedLocationWithBound,
 } from "services/state";
 import { useRecoilValue, useSetRecoilState } from "recoil";
 import { styles } from "./styles";
@@ -22,9 +23,12 @@ import RegularText from "components/RegularText";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import {
   CREATE_USER_SETTINGS_AND_PROFILE,
+  CURRENT_USER_DISPLAY_NAME,
   GET_USER_ADDRESS,
+  IS_LOGGED_IN,
   LoginResponse,
   SEND_EMAIL_VERIFICATION,
+  SOCIAL_LOGIN,
   SOCIAL_LOGIN_NEW,
   SOCIAL_REGISTER,
   USER_ID,
@@ -35,7 +39,7 @@ import { useSegment } from "hooks/useSegment";
 import { CREATE_MEMBERSHIP_MUTATION, GET_ORGANIZATION } from "modules/Actions";
 import { ACCESS_TOKEN } from "services/storage";
 import CustomeLoadingButton from "components/CustomeLoadingButton";
-import { GET_USER_EMAIL } from "modules/Program";
+import { GET_USER_EMAIL, GET_USER_LOCATION } from "modules/Program";
 
 import {
   GoogleSignin,
@@ -52,17 +56,35 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
   const [loading, setLoading] = useState(false);
   const [socialLoginPlatform, setSocialLoginPlatform] = useState("");
+  const setUserId = useSetRecoilState(LoggedInUserId);
+  const [socialPlatformData, setSocialPlatformData] = useState<any>(null);
   const [googleLoading, setGoogleLoading] = useState(false);
   const [faceBookLoading, setFaceBookLoading] = useState(false);
   const [faceBookLoginSuccess, setFaceBookLoginSuccess] = useState(false);
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
-
+  const setUserSavedLocationWithBound = useSetRecoilState(
+    UserSavedLocationWithBound
+  );
   const [getUserEmail, { data: userEmail, error: userEmailError }] =
     useLazyQuery(GET_USER_EMAIL, {
       fetchPolicy: "no-cache",
     });
+
+  const [getUserLocation, { data: locationData, loading: locationLoading }] =
+    useLazyQuery(GET_USER_LOCATION, {
+      fetchPolicy: "no-cache",
+    });
+
+  const [getUserDisplayName, { data: userData, loading: userDataLoading }] =
+    useLazyQuery(CURRENT_USER_DISPLAY_NAME, {
+      fetchPolicy: "no-cache",
+    });
+
+  const [SocialLogin, { data: socialLoginResponse }] =
+    useMutation<LoginResponse>(SOCIAL_LOGIN);
+
   const { Segment } = useSegment();
   const client = useApolloClient();
   const setUserID = useSetRecoilState(LoggedInUserId);
@@ -88,26 +110,161 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     if (
-      socialLoginError?.toString() ===
+      socialLoginErrorNew?.toString() ===
       "Error: EMAIL_EXISTS_DIFF_SOCIALTYPE_GOOGLE"
     ) {
-      alert(
-        "You already registered with Other Social Platform, With the same email"
-      );
+      alert("You already registered with this email address on Google");
       reloadingFalse();
-      navigation.replace("SignIn");
     } else if (
       socialLoginErrorNew?.toString() ===
-        "Error: EMAIL_EXISTS_DIFF_SOCIALTYPE_GOOGLE" ||
-      socialLoginErrorNew?.toString() === "Error: ACCOUNT_EXISTS"
+      "Error: EMAIL_EXISTS_DIFF_SOCIALTYPE_FACEBOOK"
     ) {
-      alert(
-        "You already registered with Other Social Platform, With the same email"
-      );
+      alert("You already registered with this email address on Facebook");
       reloadingFalse();
-      navigation.replace("SignIn");
+    } else if (socialLoginErrorNew?.toString() === "Error: ACCOUNT_EXISTS") {
+      callLoginMutaion();
     }
-  }, [socialLoginError, socialLoginErrorNew]);
+  }, [socialLoginErrorNew]);
+
+  useEffect(() => {
+    (async () => {
+      let userID = await AsyncStorage.getItem("USER_ID");
+      if (userID) {
+        setUserId(userID);
+      }
+    })();
+  }, [socialLoginResponse]);
+
+  useEffect(() => {
+    if (locationData && !locationLoading && userData) {
+      setUserSavedLocationWithBound(locationData);
+      Segment?.cio?.identify(userData?.getCurrentUser?.id, {
+        first_name: userData?.getCurrentUser?.userSetting?.firstName,
+        last_name: userData?.getCurrentUser?.userSetting?.lastName,
+        email: email,
+      });
+      reloadingFalse();
+      navigation.replace("Root");
+    }
+  }, [locationData, locationLoading, userData]);
+
+  useEffect(() => {
+    (async () => {
+      let loginResponse: any = socialLoginResponse;
+      if (loginResponse) {
+        if (!socialLoginResponse) {
+          if (!loginResponse?.login?.apiToken) {
+            setLoading(false);
+            alert("Error" + " Invalid email or password");
+            return;
+          }
+        } else {
+          if (!loginResponse?.loginSocial?.apiToken) {
+            setLoading(false);
+            alert("Error" + " Invalid email or password");
+            return;
+          }
+        }
+        const { userId, accessToken } =
+          loginResponse?.login?.apiToken ||
+          loginResponse?.loginSocial?.apiToken;
+        await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
+        await AsyncStorage.setItem("USER_ID", userId);
+        await AsyncStorage.setItem("ADDRESS", "true");
+        await AsyncStorage.setItem("USER_EMAIL", email);
+        const localStoreLanguage = await AsyncStorage.getItem("Language");
+        if (localStoreLanguage) {
+          Segment?.cio?.identify(userId, {
+            "language code": localStoreLanguage,
+            email: email,
+          });
+        }
+        client.writeQuery({
+          query: USER_ID,
+          data: { getCurrentUserId: userId },
+        });
+        client.writeQuery({
+          query: IS_LOGGED_IN,
+          data: {
+            isLoggedIn: await AsyncStorage.getItem(ACCESS_TOKEN),
+          },
+        });
+        setUserId(userId);
+        setUserEmail(email);
+        let permission: any;
+        let token: any = "";
+        let platform: any = Platform.OS;
+        // try{
+        // permission = await Notifications?.requestPermissionsAsync();
+        // console.log(permission, " permission");
+        // token = (await Notifications?.getDevicePushTokenAsync()).data;
+        // console.log(token, " token");
+        // }catch(error){
+        //   console.log(token, " token");
+        // }
+        if (permission?.status === "granted") {
+          analytics.getPeople().set({ $notifcations_preferences: "yes" });
+          Segment?.cio?.identify(userId, {
+            "notifcations settings": "yes",
+            push_token: token || "",
+            email: email,
+          });
+          if (token !== "") {
+            Segment?.cio?.addDevice(userId, token, platform, { primary: true });
+          }
+        } else if (permission?.status === "denied") {
+          analytics.getPeople().set({ $notifcations_preferences: "no" });
+          Segment?.cio?.identify(userId, {
+            "notifcations settings": "no",
+            push_token: token || "",
+            email: email,
+          });
+        }
+        analytics.track("login", { "logged in": true });
+        Segment?.cio?.track(userId, {
+          name: "login",
+          data: {
+            "logged in": true,
+          },
+        });
+        if (socialLoginPlatform) {
+          analytics.track("successful sign in", {
+            "authentication source": socialLoginPlatform,
+          });
+          Segment?.cio?.track(userId, {
+            name: "successful sign in",
+            data: {
+              "authentication source": socialLoginPlatform,
+            },
+          });
+        }
+        await getUserDisplayName();
+        await getUserLocation({ variables: { userId } });
+      }
+      setGoogleLoading(false);
+      setFaceBookLoading(false);
+    })();
+  }, [socialLoginResponse]);
+
+  const callLoginMutaion = () => {
+    if (socialLoginPlatform === "Google") {
+      SocialLogin({
+        variables: {
+          email: socialPlatformData?.email || "",
+          socialType: "GOOGLE",
+          socialid: socialPlatformData?.id,
+        },
+      });
+    } else {
+      SocialLogin({
+        variables: {
+          email: socialPlatformData?.email || "EMAIL",
+          socialType: "FACEBOOK",
+          socialid: socialPlatformData?.userID || socialPlatformData?.id,
+        },
+      });
+    }
+  };
 
   const reloadingFalse = () => {
     setGoogleLoading(false);
@@ -137,6 +294,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         reloadingFalse();
         return;
       }
+      setSocialPlatformData(userInfo?.user);
       setFirstName(userInfo?.user?.givenName || "");
       setLastName(userInfo?.user?.familyName || "");
       setEmail(userInfo?.user?.email || "");
@@ -315,6 +473,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           AppleAuthentication.AppleAuthenticationScope.EMAIL,
         ],
       });
+      setSocialPlatformData(credential);
       if (!credential?.email) {
         setLoading(false);
         navigation.navigate("GetEmailScreen", {
@@ -421,7 +580,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
   useEffect(() => {
     if (faceBookLoginSuccess) {
       (async () => {
-        let User;
+        let User: any;
         if (Platform.OS === "android") {
           let token = await AccessToken.getCurrentAccessToken();
           const response = await fetch(
@@ -436,6 +595,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
             setFirstName(currentProfile?.firstName || User?.first_name);
             setLastName(currentProfile?.lastName || User?.last_name);
             setEmail(currentProfile?.email || User?.email);
+            setSocialPlatformData(currentProfile || User);
             socialRegisterNew({
               variables: {
                 email: currentProfile?.email || User?.email,
@@ -584,7 +744,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           onPress={handleNext}
         />
 
-        <View style={{ marginTop: 140, width: "100%" }}>
+        <View style={{ marginTop: 80, width: "100%" }}>
           <Image
             style={{ width: "100%", height: 270 }}
             resizeMode={"cover"}
