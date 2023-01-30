@@ -388,9 +388,9 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
             if (!simplePhotoUplloading) {
               if (fromYouTab) {
                 setFromYouTab(false);
-                navigation.navigate("TreeActionScreen", { id: actionId });
+                navigation.navigate("TreeActionScreen", { id: actionId, objectId: treeIdIs });
               } else {
-                navigation.navigate("ActionScreen", { id: actionId });
+                navigation.navigate("ActionScreen", { id: actionId, objectId: treeIdIs });
               }
             } else {
               navigation.replace("RegisterSuccessScreen", {
@@ -402,9 +402,9 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
           } else {
             if (fromYouTab) {
               setFromYouTab(false);
-              navigation.navigate("TreeActionScreen", { id: actionId });
+              navigation.navigate("TreeActionScreen", { id: actionId, objectId: treeIdIs });
             } else {
-              navigation.navigate("ActionScreen", { id: actionId });
+              navigation.navigate("ActionScreen", { id: actionId, objectId: treeIdIs });
             }
           }
         })

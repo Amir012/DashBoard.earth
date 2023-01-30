@@ -288,7 +288,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
   const [createMembership] = useMutation(CREATE_MEMBERSHIP_MUTATION);
 
   const handleNext = () => {
-    signUpEvent("clicked sign up with Email", "Email");
+    signUpEvent("clicked sign up with", "Email");
     navigation.navigate("SignUp");
   };
 
@@ -477,7 +477,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
   const appleLogin = async () => {
     let credential: any;
     try {
-      signUpEvent("clicked sign up with Apple", "Apple");
+      signUpEvent("clicked sign up with", "Apple");
       setSocialLoginPlatform("Apple");
       setLoading(true);
       credential = await AppleAuthentication.signInAsync({
@@ -643,7 +643,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const facebookLogin = async () => {
     try {
-      signUpEvent("clicked sign up with Facebook", "Facebook");
+      signUpEvent("clicked sign up with", "Facebook");
       setSocialLoginPlatform("Facebook");
       setFaceBookLoading(true);
       await LoginManager.logInWithPermissions(["public_profile", "email"])
@@ -666,7 +666,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const googleLogin = async () => {
     setGoogleLoading(true);
-    signUpEvent("clicked sign up with Google", "Google");
+    signUpEvent("clicked sign up with", "Google");
     setSocialLoginPlatform("Google");
     signIn();
   };

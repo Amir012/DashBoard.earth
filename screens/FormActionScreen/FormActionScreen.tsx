@@ -707,20 +707,9 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
     }
   };
 
-  const choiceValuehandling = (question: any, item: any) => {
-    let FiledAwnser =
-      item?.question?.template?.userQuestionTemplateAnswers?.nodes.find(
-        (value: any) => {
-          if (value?.answer !== "") return value?.answer;
-        }
-      );
-    if (choiceValue.length > 0) {
-      const result = choiceValue.find((item: any) => item.id === question?.id);
-
+  const choiceValuehandling = (question: any) => {
+      const result = choiceValue?.find((item: any) => item?.id === question?.id);
       return result?.text;
-    }
-
-    return FiledAwnser?.answer;
   };
 
   const CheckValuehandling = (Label: any) => {
@@ -963,8 +952,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
                                   marginBottom: 10,
                                 }}
                                 value={choiceValuehandling(
-                                  item?.question,
-                                  item
+                                  item?.question
                                 )}
                               />
                             </Center>
