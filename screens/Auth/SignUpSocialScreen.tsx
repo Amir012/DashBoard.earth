@@ -69,7 +69,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
   const setUserSavedLocationWithBound = useSetRecoilState(
     UserSavedLocationWithBound
   );
-  const [getUserEmail, { data: userEmail, error: userEmailError }] =
+  const [getUserEmail, { data: userEmailResponse, error: userEmailError }] =
     useLazyQuery(GET_USER_EMAIL, {
       fetchPolicy: "no-cache",
     });
@@ -360,20 +360,20 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
   }, [SocialResponse, SocialResponseNew]);
 
   useEffect(() => {
-    if (userEmail && userAddressData) {
+    if (userEmailResponse && userAddressData) {
       let response = SocialResponse || SocialResponseNew;
       if (firstName !== "" && lastName !== "" && email) {
         successCallFun(response, email, firstName, lastName);
       } else {
         successCallFun(
           response,
-          userEmail?.user?.emailsByOwnerId?.nodes[0]?.email,
-          userEmail?.getCurrentUser?.userSetting?.firstName,
-          userEmail?.getCurrentUser?.userSetting?.lastName
+          userEmailResponse?.user?.emailsByOwnerId?.nodes[0]?.email,
+          userEmailResponse?.getCurrentUser?.userSetting?.firstName,
+          userEmailResponse?.getCurrentUser?.userSetting?.lastName
         );
       }
     }
-  }, [userEmail, userAddressData, userAddressError, userEmailError]);
+  }, [userEmailResponse, userAddressData, userAddressError, userEmailError]);
 
   const signUpSuccess = (
     response: any,
@@ -400,44 +400,46 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           query: USER_ID,
           data: { getCurrentUserId: userId },
         });
-        if (response?.socialSignon?.result?.isNewUser || !socialLoginErrorNew) {
-          const displayName = `${firstName} ${lastName
-            ?.charAt(0)
-            ?.toUpperCase()}`;
-          console.log(
-            userId,
-            displayName,
-            firstName,
-            lastName,
-            " displayNamedisplayName"
-          );
-          await createUserSettings({
-            variables: {
-              userId,
-              displayName: displayName || "",
-              firstName: firstName || "",
-              lastName: lastName || "",
-            },
-          }).then(async (res: any) => {
-            analytics.identify(userId);
-            analytics.alias("Create Alias", userId);
-            analytics.getPeople().set({
-              $first_name: firstName,
-              $last_name: lastName,
-              $email: userEmail,
-              $date: new Date().toDateString(),
-            });
-            await AsyncStorage.setItem(
-              "ID",
-              res?.data?.createUserSetting?.userSetting?.id
-            );
-            navigation.navigate("WelcomeScreen", {
-              Previous_Screen: "LAWin",
-              userSettingId: res?.data?.createUserSetting?.userSetting?.id,
-            });
-          });
-        } else {
-          console.log(userAddressData);
+          if(!userEmailResponse?.getCurrentUser?.userSetting){
+            if (response?.socialSignon?.result?.isNewUser || !socialLoginErrorNew) {
+              const displayName = `${firstName} ${lastName
+                ?.charAt(0)
+                ?.toUpperCase()}`;
+              console.log(
+                userId,
+                displayName,
+                firstName,
+                lastName,
+                " displayNamedisplayName"
+              );
+              await createUserSettings({
+                variables: {
+                  userId,
+                  displayName: displayName || "",
+                  firstName: firstName || "",
+                  lastName: lastName || "",
+                },
+              }).then(async (res: any) => {
+                analytics.identify(userId);
+                analytics.alias("Create Alias", userId);
+                analytics.getPeople().set({
+                  $first_name: firstName,
+                  $last_name: lastName,
+                  $email: userEmail,
+                  $date: new Date().toDateString(),
+                });
+                await AsyncStorage.setItem(
+                  "ID",
+                  res?.data?.createUserSetting?.userSetting?.id
+                );
+                navigation.navigate("WelcomeScreen", {
+                  Previous_Screen: "LAWin",
+                  userSettingId: res?.data?.createUserSetting?.userSetting?.id,
+                });
+              });
+            }
+          }
+         else {
           if (userAddressData?.user?.addressesByOwnerId?.nodes?.length <= 0) {
             navigation.navigate("WelcomeScreen", {
               Previous_Screen: "LAWin",
@@ -502,6 +504,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           navigation.navigate("GetEmailScreen", {
             Social_SignUp_Data: credential,
           });
+          setLoading(false);
         }
       });
     } catch (e: any) {
@@ -525,10 +528,6 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         response?.socialSignon?.result?.apitoken?.userId ||
         response?.registerSocial?.apiToken?.userId;
       if (response) {
-        console.log(
-          userId,
-          " response?.socialSignon?.result?.apitoken?.userId"
-        );
         analytics.track("create alias", {
           distinct_id: userId,
         });
@@ -584,7 +583,6 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           }
         });
       }
-      console.log(userEmail, firstName, lastName, " userEmailuserEmail");
       signUpSuccess(response, userEmail, firstName, lastName);
     })();
   };

@@ -107,6 +107,9 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
       if (SocialError?.toString() === "Error: SOCIALID_EXISTS_DIFF_EMAIL") {
         setErrorMessage("This Social Id is already associated with other email");
         setLoading(false);
+      }else if(SocialError?.toString() === "EMAIL_EXISTS_DIFF_SOCIALTYPE_APPLE"){
+        setErrorMessage("This Social Id is already associated with other email");
+        setLoading(false);
       }
     }
   }, [SocialError]);
