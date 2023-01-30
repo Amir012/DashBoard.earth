@@ -295,10 +295,9 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
   });
 
   const signIn = async () => {
-    let userInfo:any;
     try {
       await GoogleSignin.hasPlayServices();
-      userInfo = await GoogleSignin.signIn();
+      let userInfo = await GoogleSignin.signIn();
       setSocialPlatformData(userInfo?.user);
       setFirstName(userInfo?.user?.givenName || "");
       setLastName(userInfo?.user?.familyName || "");
@@ -321,9 +320,6 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           );
         })
         .catch((error: any) => {
-          if (!userInfo?.user?.email) {
-            navigation.navigate("GetEmailScreen", { Social_SignUp_Data: userInfo });
-          }
           reloadingFalse();
         });
     } catch (error: any) {
@@ -337,9 +333,6 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         // some other error happened
       }
       console.log(error, " error ");
-      if (!userInfo?.user?.email) {
-        navigation.navigate("GetEmailScreen", { Social_SignUp_Data: userInfo });
-      }
       reloadingFalse();
     }
   };
@@ -474,24 +467,18 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const appleLogin = async () => {
+    let credential: any;
     try {
       signUpEvent("clicked sign up with Apple", "Apple");
       setSocialLoginPlatform("Apple");
       setLoading(true);
-      const credential = await AppleAuthentication.signInAsync({
+      credential = await AppleAuthentication.signInAsync({
         requestedScopes: [
           AppleAuthentication.AppleAuthenticationScope.FULL_NAME,
           AppleAuthentication.AppleAuthenticationScope.EMAIL,
         ],
       });
       setSocialPlatformData(credential);
-      if (!credential?.email) {
-        setLoading(false);
-        navigation.navigate("GetEmailScreen", {
-          Social_SignUp_Data: credential,
-        });
-        return;
-      }
       setFirstName(credential?.fullName || "");
       setLastName("");
       setEmail(credential?.email || "");
@@ -510,8 +497,19 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           "USER_ID",
           response?.data?.socialSignon?.result?.apitoken?.userId
         );
+      }).catch((error:any)=> {
+        if (!credential?.email && credential) {
+          navigation.navigate("GetEmailScreen", {
+            Social_SignUp_Data: credential,
+          });
+        }
       });
     } catch (e: any) {
+      if (!credential?.email && credential) {
+        navigation.navigate("GetEmailScreen", {
+          Social_SignUp_Data: credential,
+        });
+      }
       setLoading(false);
     }
   };
