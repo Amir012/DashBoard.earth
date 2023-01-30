@@ -620,7 +620,6 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           }
           await Profile.getCurrentProfile().then(function (currentProfile) {
             if (currentProfile) {
-              alert(JSON.stringify(currentProfile));
               setFirstName(currentProfile?.firstName || User?.first_name);
               setLastName(currentProfile?.lastName || User?.last_name);
               setEmail(currentProfile?.email || User?.email);
@@ -643,7 +642,6 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
                   );
                 })
                 .catch((error: any) => {
-                  alert(JSON.stringify(error));
                   reloadingFalse();
                 });
               setFaceBookLoginSuccess(false);
