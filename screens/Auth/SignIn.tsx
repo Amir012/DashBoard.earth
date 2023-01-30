@@ -707,7 +707,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
               style={styles.buttonSocialLoginStyle}
               type="primary"
               SocialSvg={AppleSvg}
-              labelStyle={styles.buttonTextSocial}
+              labelStyle={styles.buttonTextSocialApple}
               label={LanguageTranslation("SIGN_UP_CONTINUE_APPLE", language)}
               onPress={appleLogin}
               disabled={false}
@@ -719,7 +719,6 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
             label={LanguageTranslation("EMAIL", language)}
             error={emailError}
             value={email}
-            autoFocus={true}
             colorProp={Colors.iconGray}
             onChangeText={setEmail}
             returnKeyType="next"

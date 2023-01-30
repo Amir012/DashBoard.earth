@@ -46,6 +46,7 @@ import {
   statusCodes,
 } from "@react-native-google-signin/google-signin";
 import { AccessToken, Profile, LoginManager } from "react-native-fbsdk-next";
+import { EsTermsURI, termsURI } from "services/links";
 
 interface Props {
   navigation: any;
@@ -64,6 +65,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
+  const [defaultLanguage, setDefaultLanguage] = useState();
   const setUserSavedLocationWithBound = useSetRecoilState(
     UserSavedLocationWithBound
   );
@@ -134,6 +136,13 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
       }
     })();
   }, [socialLoginResponse]);
+
+  useEffect(() => {
+    (async () => {
+      let selectedLanguage: any = await AsyncStorage.getItem("Language");
+      setDefaultLanguage(selectedLanguage);
+    })();
+  }, []);
 
   useEffect(() => {
     if (locationData && !locationLoading && userData) {
@@ -286,14 +295,10 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
   });
 
   const signIn = async () => {
+    let userInfo:any;
     try {
       await GoogleSignin.hasPlayServices();
-      const userInfo = await GoogleSignin.signIn();
-      if (!userInfo?.user?.email) {
-        navigation.navigate("GetEmailScreen", { Social_SignUp_Data: userInfo });
-        reloadingFalse();
-        return;
-      }
+      userInfo = await GoogleSignin.signIn();
       setSocialPlatformData(userInfo?.user);
       setFirstName(userInfo?.user?.givenName || "");
       setLastName(userInfo?.user?.familyName || "");
@@ -316,6 +321,9 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           );
         })
         .catch((error: any) => {
+          if (!userInfo?.user?.email) {
+            navigation.navigate("GetEmailScreen", { Social_SignUp_Data: userInfo });
+          }
           reloadingFalse();
         });
     } catch (error: any) {
@@ -329,6 +337,9 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         // some other error happened
       }
       console.log(error, " error ");
+      if (!userInfo?.user?.email) {
+        navigation.navigate("GetEmailScreen", { Social_SignUp_Data: userInfo });
+      }
       reloadingFalse();
     }
   };
@@ -481,6 +492,9 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         });
         return;
       }
+      setFirstName(credential?.fullName || "");
+      setLastName("");
+      setEmail(credential?.email || "");
       socialRegister({
         variables: {
           email: credential?.email || "",
@@ -634,8 +648,9 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         .then(async (result: any) => {
           if (result.isCancelled) {
             setFaceBookLoading(false);
+          } else {
+            setFaceBookLoginSuccess(true);
           }
-          setFaceBookLoginSuccess(true);
         })
         .catch((e) => {
           setFaceBookLoading(false);
@@ -652,6 +667,12 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
     signUpEvent("clicked sign up with Google", "Google");
     setSocialLoginPlatform("Google");
     signIn();
+  };
+
+  const handleTermsPress = () => {
+    navigation.navigate("WebView", {
+      uri: defaultLanguage == "es-mx" ? EsTermsURI : termsURI,
+    });
   };
 
   return (
@@ -714,19 +735,14 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
             {loading ? (
               <CustomeLoadingButton
                 indicatorColor={Colors.primaryGround900}
-                containerStyle={{
-                  marginTop: 20,
-                  marginHorizontal: 25,
-                  padding: 24,
-                  backgroundColor: Colors.white,
-                }}
+                containerStyle={styles.buttonSocialLoginStyleSignUp}
               />
             ) : (
               <ButtonSocialLogin
                 style={styles.buttonSocialLoginStyleSignUp}
                 type="primary"
                 SocialSvg={AppleSvg}
-                labelStyle={styles.buttonTextSocial}
+                labelStyle={styles.buttonTextSocialApple}
                 label={LanguageTranslation("SIGN_UP_CONTINUE_APPLE", language)}
                 onPress={appleLogin}
                 disabled={false}
@@ -756,6 +772,12 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
               numberOfLines={2}
             >
               {LanguageTranslation("email_password_terms", language)}
+            </RegularText>
+            <RegularText
+              onPress={handleTermsPress}
+              style={styles.LaSignupLinkText}
+            >
+              {LanguageTranslation("T&C", language)}
             </RegularText>
           </View>
           <RegularText
