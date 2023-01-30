@@ -283,9 +283,9 @@ export const styles = StyleSheet.create({
     color: Colors.primaryGround900,
   },
   buttonTextSocial: {
-    fontSize: 14,
+    fontSize: 15,
     fontFamily: "gilroy-bold",
-    lineHeight: 16,
+    lineHeight: 20,
     marginHorizontal: 20,
     color: Colors.primaryGround900,
   },

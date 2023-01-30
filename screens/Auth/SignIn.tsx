@@ -719,7 +719,6 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
             label={LanguageTranslation("EMAIL", language)}
             error={emailError}
             value={email}
-            autoFocus={true}
             colorProp={Colors.iconGray}
             onChangeText={setEmail}
             returnKeyType="next"
