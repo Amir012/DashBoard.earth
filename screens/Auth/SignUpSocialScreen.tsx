@@ -33,6 +33,7 @@ import {
   SOCIAL_REGISTER,
   USER_ID,
 } from "modules/Auth";
+import * as Notifications from "expo-notifications";
 import { useApolloClient, useLazyQuery, useMutation } from "@apollo/client";
 import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
@@ -146,6 +147,9 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     if (locationData && !locationLoading && userData) {
+      (async () => {
+        await AsyncStorage.setItem("ADDRESS", "true");
+      })();
       setUserSavedLocationWithBound(locationData);
       Segment?.cio?.identify(userData?.getCurrentUser?.id, {
         first_name: userData?.getCurrentUser?.userSetting?.firstName,
@@ -179,7 +183,6 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           loginResponse?.loginSocial?.apiToken;
         await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
         await AsyncStorage.setItem("USER_ID", userId);
-        await AsyncStorage.setItem("ADDRESS", "true");
         await AsyncStorage.setItem("USER_EMAIL", email);
         const localStoreLanguage = await AsyncStorage.getItem("Language");
         if (localStoreLanguage) {
@@ -203,14 +206,14 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         let permission: any;
         let token: any = "";
         let platform: any = Platform.OS;
-        // try{
-        // permission = await Notifications?.requestPermissionsAsync();
-        // console.log(permission, " permission");
-        // token = (await Notifications?.getDevicePushTokenAsync()).data;
-        // console.log(token, " token");
-        // }catch(error){
-        //   console.log(token, " token");
-        // }
+        try{
+          permission = await Notifications?.requestPermissionsAsync();
+          console.log(permission, " permission");
+          token = (await Notifications?.getDevicePushTokenAsync()).data;
+          console.log(token, " token");
+          }catch(error){
+            console.log(token, " token");
+          }
         if (permission?.status === "granted") {
           analytics.getPeople().set({ $notifcations_preferences: "yes" });
           Segment?.cio?.identify(userId, {
@@ -432,6 +435,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
                   "ID",
                   res?.data?.createUserSetting?.userSetting?.id
                 );
+                await AsyncStorage.setItem("ADDRESS", "true");
                 navigation.navigate("WelcomeScreen", {
                   Previous_Screen: "LAWin",
                   userSettingId: res?.data?.createUserSetting?.userSetting?.id,
@@ -441,11 +445,13 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           }
          else {
           if (userAddressData?.user?.addressesByOwnerId?.nodes?.length <= 0) {
+            await AsyncStorage.setItem("ADDRESS", "true");
             navigation.navigate("WelcomeScreen", {
               Previous_Screen: "LAWin",
               userSettingId: null,
             });
           } else {
+            await AsyncStorage.setItem("ADDRESS", "true");
             navigation.replace("Root");
           }
         }
