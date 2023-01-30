@@ -124,6 +124,11 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
     ) {
       alert("You already registered with this email address on Facebook");
       reloadingFalse();
+    } else if (
+      socialLoginErrorNew?.toString() === "Error: SOCIALID_EXISTS_DIFF_EMAIL"
+    ) {
+      alert("You already registered with this email on other platform");
+      reloadingFalse();
     } else if (socialLoginErrorNew?.toString() === "Error: ACCOUNT_EXISTS") {
       callLoginMutaion();
     }
@@ -206,14 +211,14 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         let permission: any;
         let token: any = "";
         let platform: any = Platform.OS;
-        try{
+        try {
           permission = await Notifications?.requestPermissionsAsync();
           console.log(permission, " permission");
           token = (await Notifications?.getDevicePushTokenAsync()).data;
           console.log(token, " token");
-          }catch(error){
-            console.log(token, " token");
-          }
+        } catch (error) {
+          console.log(token, " token");
+        }
         if (permission?.status === "granted") {
           analytics.getPeople().set({ $notifcations_preferences: "yes" });
           Segment?.cio?.identify(userId, {
@@ -403,47 +408,49 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           query: USER_ID,
           data: { getCurrentUserId: userId },
         });
-          if(!userEmailResponse?.getCurrentUser?.userSetting){
-            if (response?.socialSignon?.result?.isNewUser || !socialLoginErrorNew) {
-              const displayName = `${firstName} ${lastName
-                ?.charAt(0)
-                ?.toUpperCase()}`;
-              console.log(
+        if (!userEmailResponse?.getCurrentUser?.userSetting) {
+          if (
+            response?.socialSignon?.result?.isNewUser ||
+            !socialLoginErrorNew
+          ) {
+            const displayName = `${firstName} ${lastName
+              ?.charAt(0)
+              ?.toUpperCase()}`;
+            console.log(
+              userId,
+              displayName,
+              firstName,
+              lastName,
+              " displayNamedisplayName"
+            );
+            await createUserSettings({
+              variables: {
                 userId,
-                displayName,
-                firstName,
-                lastName,
-                " displayNamedisplayName"
-              );
-              await createUserSettings({
-                variables: {
-                  userId,
-                  displayName: displayName || "",
-                  firstName: firstName || "",
-                  lastName: lastName || "",
-                },
-              }).then(async (res: any) => {
-                analytics.identify(userId);
-                analytics.alias("Create Alias", userId);
-                analytics.getPeople().set({
-                  $first_name: firstName,
-                  $last_name: lastName,
-                  $email: userEmail,
-                  $date: new Date().toDateString(),
-                });
-                await AsyncStorage.setItem(
-                  "ID",
-                  res?.data?.createUserSetting?.userSetting?.id
-                );
-                await AsyncStorage.setItem("ADDRESS", "true");
-                navigation.navigate("WelcomeScreen", {
-                  Previous_Screen: "LAWin",
-                  userSettingId: res?.data?.createUserSetting?.userSetting?.id,
-                });
+                displayName: displayName || "",
+                firstName: firstName || "",
+                lastName: lastName || "",
+              },
+            }).then(async (res: any) => {
+              analytics.identify(userId);
+              analytics.alias("Create Alias", userId);
+              analytics.getPeople().set({
+                $first_name: firstName,
+                $last_name: lastName,
+                $email: userEmail,
+                $date: new Date().toDateString(),
               });
-            }
+              await AsyncStorage.setItem(
+                "ID",
+                res?.data?.createUserSetting?.userSetting?.id
+              );
+              await AsyncStorage.setItem("ADDRESS", "true");
+              navigation.navigate("WelcomeScreen", {
+                Previous_Screen: "LAWin",
+                userSettingId: res?.data?.createUserSetting?.userSetting?.id,
+              });
+            });
           }
-         else {
+        } else {
           if (userAddressData?.user?.addressesByOwnerId?.nodes?.length <= 0) {
             await AsyncStorage.setItem("ADDRESS", "true");
             navigation.navigate("WelcomeScreen", {
@@ -496,23 +503,25 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           socialType: "APPLE",
           socialid: credential?.user,
         },
-      }).then(async (response: any) => {
-        await AsyncStorage.setItem(
-          ACCESS_TOKEN,
-          response?.data?.socialSignon?.result?.apitoken?.accessToken
-        );
-        await AsyncStorage.setItem(
-          "USER_ID",
-          response?.data?.socialSignon?.result?.apitoken?.userId
-        );
-      }).catch((error:any)=> {
-        if (!credential?.email && credential) {
-          navigation.navigate("GetEmailScreen", {
-            Social_SignUp_Data: credential,
-          });
-          setLoading(false);
-        }
-      });
+      })
+        .then(async (response: any) => {
+          await AsyncStorage.setItem(
+            ACCESS_TOKEN,
+            response?.data?.socialSignon?.result?.apitoken?.accessToken
+          );
+          await AsyncStorage.setItem(
+            "USER_ID",
+            response?.data?.socialSignon?.result?.apitoken?.userId
+          );
+        })
+        .catch((error: any) => {
+          if (!credential?.email && credential) {
+            navigation.navigate("GetEmailScreen", {
+              Social_SignUp_Data: credential,
+            });
+            setLoading(false);
+          }
+        });
     } catch (e: any) {
       if (!credential?.email && credential) {
         navigation.navigate("GetEmailScreen", {
@@ -597,46 +606,54 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
     if (faceBookLoginSuccess) {
       (async () => {
         let User: any;
-        if (Platform.OS === "android") {
-          let token = await AccessToken.getCurrentAccessToken();
-          const response = await fetch(
-            "https://graph.facebook.com/v2.5/me?fields=id,email,name,first_name,last_name,friends&access_token=" +
-              token?.accessToken
-          );
-          const JSON = await response.json();
-          User = JSON;
-        }
-        await Profile.getCurrentProfile().then(function (currentProfile) {
-          if (currentProfile) {
-            setFirstName(currentProfile?.firstName || User?.first_name);
-            setLastName(currentProfile?.lastName || User?.last_name);
-            setEmail(currentProfile?.email || User?.email);
-            setSocialPlatformData(currentProfile || User);
-            socialRegisterNew({
-              variables: {
-                email: currentProfile?.email || User?.email,
-                socialid: currentProfile?.userID || User?.id,
-                socialtype: "FACEBOOK",
-              },
-            })
-              .then(async (response: any) => {
-                await AsyncStorage.setItem(
-                  ACCESS_TOKEN,
-                  response?.data?.registerSocial?.apiToken?.accessToken
-                );
-                await AsyncStorage.setItem(
-                  "USER_ID",
-                  response?.data?.registerSocial?.apiToken?.userId
-                );
-              })
-              .catch((error: any) => {
-                reloadingFalse();
-              });
-            setFaceBookLoginSuccess(false);
-          } else {
-            setFaceBookLoading(false);
+        try {
+          if (Platform.OS === "android") {
+            let token = await AccessToken.getCurrentAccessToken();
+
+            const response = await fetch(
+              "https://graph.facebook.com/v2.5/me?fields=id,email,name,first_name,last_name,friends&access_token=" +
+                token?.accessToken
+            );
+            const JSON = await response.json();
+
+            User = JSON;
           }
-        });
+          await Profile.getCurrentProfile().then(function (currentProfile) {
+            if (currentProfile) {
+              alert(JSON.stringify(currentProfile));
+              setFirstName(currentProfile?.firstName || User?.first_name);
+              setLastName(currentProfile?.lastName || User?.last_name);
+              setEmail(currentProfile?.email || User?.email);
+              setSocialPlatformData(currentProfile || User);
+              socialRegisterNew({
+                variables: {
+                  email: currentProfile?.email || User?.email,
+                  socialid: currentProfile?.userID || User?.id,
+                  socialtype: "FACEBOOK",
+                },
+              })
+                .then(async (response: any) => {
+                  await AsyncStorage.setItem(
+                    ACCESS_TOKEN,
+                    response?.data?.registerSocial?.apiToken?.accessToken
+                  );
+                  await AsyncStorage.setItem(
+                    "USER_ID",
+                    response?.data?.registerSocial?.apiToken?.userId
+                  );
+                })
+                .catch((error: any) => {
+                  alert(JSON.stringify(error));
+                  reloadingFalse();
+                });
+              setFaceBookLoginSuccess(false);
+            } else {
+              setFaceBookLoading(false);
+            }
+          });
+        } catch (e) {
+          alert(JSON.stringify(e));
+        }
       })();
     }
   }, [faceBookLoginSuccess]);
