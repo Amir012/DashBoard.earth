@@ -742,7 +742,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
                 style={styles.buttonSocialLoginStyleSignUp}
                 type="primary"
                 SocialSvg={AppleSvg}
-                labelStyle={styles.buttonTextSocial}
+                labelStyle={styles.buttonTextSocialApple}
                 label={LanguageTranslation("SIGN_UP_CONTINUE_APPLE", language)}
                 onPress={appleLogin}
                 disabled={false}

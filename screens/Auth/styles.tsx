@@ -289,6 +289,13 @@ export const styles = StyleSheet.create({
     marginHorizontal: 20,
     color: Colors.primaryGround900,
   },
+  buttonTextSocialApple: {
+    fontSize: 15,
+    fontFamily: "gilroy-bold",
+    lineHeight: 20,
+    marginHorizontal: 15,
+    color: Colors.primaryGround900,
+  },
   // Forgot screen
   forgotScrollViewContainer: {
     justifyContent: "space-between",
