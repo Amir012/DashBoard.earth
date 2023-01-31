@@ -490,7 +490,6 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           AppleAuthentication.AppleAuthenticationScope.EMAIL,
         ],
       });
-      alert(JSON.stringify(credential));
       setSocialPlatformData(credential);
       setFirstName(credential?.fullName?.givenName || "");
       setLastName(credential?.fullName?.familyName || "");
