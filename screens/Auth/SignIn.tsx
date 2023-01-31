@@ -387,6 +387,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
     try {
       signUpEvent("clicked sign in with", "Facebook");
       setFaceBookLoading(true);
+      LoginManager.logOut();
       await LoginManager.logInWithPermissions(["public_profile", "email"])
         .then(async (result: any) => {
           if (result.isCancelled) {

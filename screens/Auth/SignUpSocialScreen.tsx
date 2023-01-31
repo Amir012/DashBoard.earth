@@ -125,6 +125,12 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
       alert("You already registered with this email address on Facebook");
       reloadingFalse();
     } else if (
+      socialLoginErrorNew?.toString() ===
+      "Error: EMAIL_EXISTS_DIFF_SOCIALTYPE_APPLE"
+    ) {
+      alert("You already registered with this email address on Apple");
+      reloadingFalse();
+    } else if (
       socialLoginErrorNew?.toString() === "Error: SOCIALID_EXISTS_DIFF_EMAIL"
     ) {
       alert("You already registered with this email on other platform");
@@ -609,13 +615,11 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         try {
           if (Platform.OS === "android") {
             let token = await AccessToken.getCurrentAccessToken();
-
             const response = await fetch(
               "https://graph.facebook.com/v2.5/me?fields=id,email,name,first_name,last_name,friends&access_token=" +
                 token?.accessToken
             );
             const JSON = await response.json();
-
             User = JSON;
           }
           await Profile.getCurrentProfile().then(function (currentProfile) {
@@ -650,7 +654,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
             }
           });
         } catch (e) {
-          alert(JSON.stringify(e));
+          console.log(JSON.stringify(e));
         }
       })();
     }
@@ -661,6 +665,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
       signUpEvent("clicked sign up with", "Facebook");
       setSocialLoginPlatform("Facebook");
       setFaceBookLoading(true);
+      LoginManager.logOut();
       await LoginManager.logInWithPermissions(["public_profile", "email"])
         .then(async (result: any) => {
           if (result.isCancelled) {
