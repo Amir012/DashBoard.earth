@@ -137,6 +137,8 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
       reloadingFalse();
     } else if (socialLoginErrorNew?.toString() === "Error: ACCOUNT_EXISTS") {
       callLoginMutaion();
+    } else{
+      reloadingFalse();
     }
   }, [socialLoginErrorNew]);
 
@@ -158,9 +160,6 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     if (locationData && !locationLoading && userData) {
-      (async () => {
-        await AsyncStorage.setItem("ADDRESS", "true");
-      })();
       setUserSavedLocationWithBound(locationData);
       Segment?.cio?.identify(userData?.getCurrentUser?.id, {
         first_name: userData?.getCurrentUser?.userSetting?.firstName,
@@ -174,24 +173,20 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     (async () => {
-      let loginResponse: any = socialLoginResponse;
+      let loginResponse: any = socialLoginResponse || SocialResponse;
       if (loginResponse) {
-        if (!socialLoginResponse) {
-          if (!loginResponse?.login?.apiToken) {
-            setLoading(false);
-            alert("Error" + " Invalid email or password");
-            return;
-          }
-        } else {
-          if (!loginResponse?.loginSocial?.apiToken) {
-            setLoading(false);
-            alert("Error" + " Invalid email or password");
-            return;
-          }
+        if (!loginResponse?.loginSocial?.apiToken && socialLoginResponse) {
+          setLoading(false);
+          alert("Error" + " Invalid email or password");
+          return;
+        }else if (SocialResponse && !loginResponse?.socialSignon?.result?.apitoken) {
+          setLoading(false);
+          alert("Error" + " Invalid email or password");
+          return;
         }
         const { userId, accessToken } =
           loginResponse?.login?.apiToken ||
-          loginResponse?.loginSocial?.apiToken;
+          loginResponse?.loginSocial?.apiToken || loginResponse?.socialSignon?.result?.apitoken;
         await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
         await AsyncStorage.setItem("USER_ID", userId);
         await AsyncStorage.setItem("USER_EMAIL", email);
@@ -267,7 +262,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
       setGoogleLoading(false);
       setFaceBookLoading(false);
     })();
-  }, [socialLoginResponse]);
+  }, [socialLoginResponse, SocialResponse]);
 
   const callLoginMutaion = () => {
     if (socialLoginPlatform === "Google") {
@@ -354,7 +349,6 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
   useEffect(() => {
     (async () => {
       if (SocialResponse || SocialResponseNew) {
-        console.log(SocialResponseNew, " SocialResponseNew");
         let response = SocialResponse || SocialResponseNew;
         let userID =
           response?.socialSignon?.result?.apitoken?.userId ||
@@ -422,13 +416,6 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
             const displayName = `${firstName} ${lastName
               ?.charAt(0)
               ?.toUpperCase()}`;
-            console.log(
-              userId,
-              displayName,
-              firstName,
-              lastName,
-              " displayNamedisplayName"
-            );
             await createUserSettings({
               variables: {
                 userId,
@@ -465,7 +452,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
             });
           } else {
             await AsyncStorage.setItem("ADDRESS", "true");
-            navigation.replace("Root");
+            // navigation.replace("Root");
           }
         }
       }
