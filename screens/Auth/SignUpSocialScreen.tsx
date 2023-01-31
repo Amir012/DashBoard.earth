@@ -137,7 +137,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
       reloadingFalse();
     } else if (socialLoginErrorNew?.toString() === "Error: ACCOUNT_EXISTS") {
       callLoginMutaion();
-    } else{
+    } else {
       reloadingFalse();
     }
   }, [socialLoginErrorNew]);
@@ -179,14 +179,18 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           setLoading(false);
           alert("Error" + " Invalid email or password");
           return;
-        }else if (SocialResponse && !loginResponse?.socialSignon?.result?.apitoken) {
+        } else if (
+          SocialResponse &&
+          !loginResponse?.socialSignon?.result?.apitoken
+        ) {
           setLoading(false);
           alert("Error" + " Invalid email or password");
           return;
         }
         const { userId, accessToken } =
           loginResponse?.login?.apiToken ||
-          loginResponse?.loginSocial?.apiToken || loginResponse?.socialSignon?.result?.apitoken;
+          loginResponse?.loginSocial?.apiToken ||
+          loginResponse?.socialSignon?.result?.apitoken;
         await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
         await AsyncStorage.setItem("USER_ID", userId);
         await AsyncStorage.setItem("USER_EMAIL", email);
@@ -486,9 +490,10 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           AppleAuthentication.AppleAuthenticationScope.EMAIL,
         ],
       });
+      alert(JSON.stringify(credential));
       setSocialPlatformData(credential);
-      setFirstName(credential?.fullName || "");
-      setLastName("");
+      setFirstName(credential?.fullName?.givenName || "");
+      setLastName(credential?.fullName?.familyName || "");
       setEmail(credential?.email || "");
       socialRegister({
         variables: {
