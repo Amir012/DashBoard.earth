@@ -385,14 +385,15 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
 
   const facebookLogin = async () => {
     try {
-      signUpEvent("clicked sign in with Facebook", "Facebook");
+      signUpEvent("clicked sign in with", "Facebook");
       setFaceBookLoading(true);
       await LoginManager.logInWithPermissions(["public_profile", "email"])
         .then(async (result: any) => {
           if (result.isCancelled) {
             setFaceBookLoading(false);
+          }else{
+            setFaceBookLoginSuccess(true);
           }
-          setFaceBookLoginSuccess(true);
         })
         .catch((e) => {
           setFaceBookLoading(false);
@@ -416,20 +417,20 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
       setEmailError(LanguageTranslation("email_incorrect_format", language));
       return;
     }
-    signUpEvent("clicked sign in with Email", "Email");
+    signUpEvent("clicked sign in with", "Email");
     login({ variables: { email, password } });
   }, [email, password]);
 
   useEffect(() => {
     if (socialLoginError?.toString() === "Error: ACCOUNT_NOT_EXISTS") {
-      alert("Account with given email not exist please register first!");
+      alert(LanguageTranslation("SOCIAL_LOG_IN_NO_ACCOUNT_SUB_TITLE", language));
       navigation?.replace("SignUpSocialScreen");
     }
   }, [socialLoginError]);
 
   const appleLogin = async () => {
     try {
-      signUpEvent("clicked sign in with Apple", "Apple");
+      signUpEvent("clicked sign in with", "Apple");
       const credential = await AppleAuthentication.signInAsync({
         requestedScopes: [
           AppleAuthentication.AppleAuthenticationScope.FULL_NAME,
@@ -491,7 +492,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
 
   const googleLogin = async () => {
     setGoogleLoading(true);
-    signUpEvent("clicked sign in with Google", "Google");
+    signUpEvent("clicked sign in with", "Google");
     signIn();
   };
 
