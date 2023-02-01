@@ -44,7 +44,7 @@ const TrackPatners: React.FC<Props> = ({ completors, totalCount, labelStyle, mem
   const moreCompletorsCount = totalCount - 3;
   return (
     <>
-      {completors.length > 0 ? (
+      {completors?.length > 0 ? (
         <View style={styles.images}>
           {completors?.slice(0, 4).map((c, i) => {
             if (!c) return null;

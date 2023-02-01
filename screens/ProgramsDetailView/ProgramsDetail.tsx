@@ -470,7 +470,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
                 </View>
               }
             <View>
-              {data?.track?.partnerTrue?.nodes?.length > 0 ? (
+              {/* {data?.track?.partnerTrue?.nodes?.length > 0 ? (
                   <View style={{ marginTop: trackDetail?.localeStrings?.name?.length >= 21 ? -20 : -10 }}>
                     <TrackPatners
                       labelStyle={[
@@ -500,7 +500,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
                             :null}
                         </>
                 )
-              }
+              } */}
             </View>
             <View
               style={{

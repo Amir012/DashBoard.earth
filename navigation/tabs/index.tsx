@@ -9,6 +9,8 @@ import { BottomTabParamList } from "./types";
 import ActionsNavigator from "./actions";
 import DashboardNavigator from "./dashboard";
 import ActiveUser from "./icons/ActiveUser.svg";
+import PartnersActive from "../../assets/svg/partners-active";
+import Partners from "../../assets/svg/partners";
 import User from "../../assets/svg/User.svg";
 import Program from "../../assets/svg/Program.svg";
 import InactiveProgram from "../../assets/svg/InactiveProgram.svg";
@@ -32,6 +34,7 @@ import { LanguageData } from "services/state";
 import { GET_USER_MEMBERSHIP } from "modules/Program";
 import { StackActions, useNavigation } from "@react-navigation/native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import partnersNavigator from "./partners";
 
 const BottomTab = createBottomTabNavigator<BottomTabParamList>();
 
@@ -62,17 +65,17 @@ export default function BottomTabNavigator({ navigation }) {
         (item) => item?.entity?.displayName
       );
       if (selectedData) {
-        analytics.getPeople().union('org_memberships', [selectedData]);
+        analytics.getPeople().union("org_memberships", [selectedData]);
       }
     }
   }, [data]);
 
   useEffect(() => {
-      (async () => {
-        const userId: any = await AsyncStorage.getItem("USER_ID");
-        Segment?.cio?.track(userId, { name: 'navigation - discover' });
-        analytics.track('navigation - discover');
-      })();
+    (async () => {
+      const userId: any = await AsyncStorage.getItem("USER_ID");
+      Segment?.cio?.track(userId, { name: "navigation - discover" });
+      analytics.track("navigation - discover");
+    })();
   }, []);
 
   return (
@@ -88,8 +91,8 @@ export default function BottomTabNavigator({ navigation }) {
             height: 62 + insets.bottom,
             borderTopWidth: 1,
             borderTopColor: Colors.progressBar,
-            paddingLeft: 180,
-            paddingRight: 30,
+            // paddingLeft: 180,
+            // paddingRight: 30,
             paddingBottom: insets.bottom > 4 ? insets.bottom - 4 : 5,
           },
           tabBarIconStyle: { flex: undefined, height: 37 },
@@ -109,7 +112,9 @@ export default function BottomTabNavigator({ navigation }) {
             tabPress: () => {
               navigation.navigate("ProgramDiscoveryList");
               analytics.track("navigation - programs");
-              Segment?.cio?.track(loggedInUserId,{name:"navigation - programs"});
+              Segment?.cio?.track(loggedInUserId, {
+                name: "navigation - programs",
+              });
               setUserAction(true);
               hasBranchDeepLinkValue(true);
             },
@@ -123,12 +128,38 @@ export default function BottomTabNavigator({ navigation }) {
         />
 
         <BottomTab.Screen
+          name={`${LanguageTranslation("PRIMARY_NAV_PARTNERS", language)}`}
+          component={partnersNavigator}
+          listeners={{
+            tabPress: () => {
+              analytics.track("navigation - my dashboard");
+              Segment?.cio?.track(loggedInUserId, {
+                name: "navigation - my dashboard",
+              });
+              setUserAction(true);
+              hasBranchDeepLinkValue(true);
+              navigation.navigate("LocalPartners");
+            },
+          }}
+          options={{
+            tabBarHideOnKeyboard: true,
+            headerShown: false,
+            tabBarIcon: ({ focused }) =>
+              focused ? <PartnersActive/> : <Partners/>,
+            title: "PARTNERS",
+          }}
+        />
+        {/* //////////Partners end */}
+
+        <BottomTab.Screen
           name={`${LanguageTranslation("YOU", language) || "You"}`}
           component={DashboardNavigator}
           listeners={{
             tabPress: () => {
               analytics.track("navigation - my dashboard");
-              Segment?.cio?.track(loggedInUserId,{name:"navigation - my dashboard"});
+              Segment?.cio?.track(loggedInUserId, {
+                name: "navigation - my dashboard",
+              });
               setUserAction(true);
               hasBranchDeepLinkValue(true);
               navigation.navigate("MyDashboard");
