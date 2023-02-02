@@ -21,7 +21,7 @@ interface Props {
 const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
 
-  const [data, setData] = useState([
+  const data = ([
     {
       id: "1",
       title: "City Plants",

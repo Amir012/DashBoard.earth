@@ -6,7 +6,7 @@ import {
   TouchableOpacity,
   FlatList,
 } from "react-native";
-import React from "react";
+import React, { useState } from "react";
 import Colors from "constants/Colors";
 import BackWhite from "../../assets/svg/BackWhite.svg";
 import Typography from "constants/Typography";
@@ -26,7 +26,11 @@ interface Props {
   programList: any;
 }
 const IndividualPartner: React.FC<Props> = ({ navigation, programList }) => {
+  const [temp_State, settemp_State] = useState(true); //this is temporary state remove while integration
   const language = useRecoilValue(LanguageData);
+
+  const data = [{ id: "1" }, { id: "2" }, { id: "3" }, { id: "4" }];
+
   const HeaderList = () => {
     return (
       <View style={styles.headercontainer}>
@@ -61,14 +65,32 @@ const IndividualPartner: React.FC<Props> = ({ navigation, programList }) => {
       </View>
     );
   };
+
+  const ListEmpty = () => {
+    return (
+      <View style={styles.emptylist_Container}>
+        <Text style={styles.emptylist_Heading}>
+          There are currently no available paths for this organization, based on
+          your location settings.
+        </Text>
+        <TouchableOpacity>
+          <Text style={styles.emptylist_Underline}>
+            Explore more paths available in your location for other
+            organizations
+          </Text>
+        </TouchableOpacity>
+      </View>
+    );
+  };
+
   return (
     <View style={styles.conntainer}>
       <StatusBar backgroundColor={Colors.boldBlue} />
-
       <FlatList
-        data={[{ id: "1" }, { id: "2" }, { id: "3" }, { id: "4" }]}
+        data={data}
         bounces={false}
         ListHeaderComponent={HeaderList}
+        ListEmptyComponent={ListEmpty}
         contentContainerStyle={{ paddingBottom: 24 }}
         keyExtractor={(item: { id: string }) => item?.id}
         showsVerticalScrollIndicator={false}

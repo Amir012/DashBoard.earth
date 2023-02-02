@@ -42,8 +42,8 @@ export const styles = StyleSheet.create({
   header_detail: {
     ...Typography.hyperLinkSmall,
     marginTop: 18,
-      color: Colors.primaryGround900,
-    marginBottom:25
+    color: Colors.primaryGround900,
+    marginBottom: 25,
   },
   //IndividualPartner
   backButton: {
@@ -125,7 +125,11 @@ export const styles = StyleSheet.create({
     marginTop: 20,
     letterSpacing: 2,
   },
-  avtarImage: { marginHorizontal: 30, position: "absolute", marginTop: 180 },
+  avtarImage: {
+    marginHorizontal: 30,
+    position: "absolute",
+    marginTop: 180,
+  },
   individualDescription: {
     marginTop: 40,
     marginHorizontal: 26,
@@ -134,5 +138,22 @@ export const styles = StyleSheet.create({
   individualTextTitle: {
     color: Colors.primaryGround900,
     ...Typography.Individualdescription,
+  },
+  emptylist_Container: {
+    backgroundColor: Colors.boldBlue,
+    marginHorizontal: 25,
+    padding: 23,
+    marginTop: 80,
+    borderRadius: 15,
+  },
+  emptylist_Heading: {
+    color: Colors.warmNaturalType,
+    ...Typography.OnboardingBranding,
+  },
+  emptylist_Underline: {
+    marginTop: 15,
+    textDecorationLine: "underline",
+    ...Typography.Individualdescription,
+    color: Colors.lightGreen,
   },
 });
