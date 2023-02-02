@@ -141,7 +141,6 @@ const PhotoLocationUpdate: React.FC<Props> = ({ route, navigation }) => {
             setImageLoading(true);
             let result: any = await ImagePicker.launchImageLibraryAsync({
               mediaTypes: ImagePicker.MediaTypeOptions.All,
-              aspect: [4, 3],
               quality: 1,
               exif: true,
             });
@@ -182,7 +181,6 @@ const PhotoLocationUpdate: React.FC<Props> = ({ route, navigation }) => {
             let result: any = await ImagePicker.launchCameraAsync({
               mediaTypes: ImagePicker.MediaTypeOptions.All,
               allowsEditing: true,
-              aspect: [4, 3],
               quality: 1,
               exif: true,
             });
@@ -198,7 +196,6 @@ const PhotoLocationUpdate: React.FC<Props> = ({ route, navigation }) => {
             let result: any = await ImagePicker.launchCameraAsync({
               mediaTypes: ImagePicker.MediaTypeOptions.All,
               allowsEditing: true,
-              aspect: [4, 3],
               quality: 1,
               exif: true,
             });

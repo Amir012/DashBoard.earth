@@ -66,6 +66,7 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
     route?.params;
   const [allSteps, setAllStepsData] = useState(allStepsData);
   const [formDataEnabled, setFormDataEnabled] = useState(false);
+  const [formData, setFormData] = useState<any>(null);
 
   const { data: userData } = useQuery(CURRENT_USER_DATA, {
     fetchPolicy: "network-only",
@@ -95,7 +96,19 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     if (stepDataValue) {
+      let array:any = [];
       if (stepDataValue?.actionItem?.itemType?.slug === "form") {
+        stepDataValue?.userForms?.nodes[0]?.form?.formQuestions?.nodes?.map(
+          (item:any) =>
+            stepDataValue?.userForms?.nodes[0]?.userAnswers?.nodes?.map(
+              (value:any) => {
+                if(value?.question?.id === item?.question?.id){
+                  array.push(value);
+                }
+              }
+            )
+        );
+        setFormData(array);
         setFormDataEnabled(true);
       } else {
         setFormDataEnabled(false);
@@ -260,13 +273,14 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
             <Text style={[styles.leaderTitle, { textTransform: "uppercase" }]}>
               {stepDataValue?.actionItem?.localeStrings?.callToAction}
             </Text>
-            {stepDataValue?.actionItem?.localeStrings?.notificationText &&
-            <Text style={styles.leaderSubTitle}>
-              {stepDataValue?.actionItem?.localeStrings?.notificationText}
-            </Text>}
+            {stepDataValue?.actionItem?.localeStrings?.notificationText && (
+              <Text style={styles.leaderSubTitle}>
+                {stepDataValue?.actionItem?.localeStrings?.notificationText}
+              </Text>
+            )}
             {formDataEnabled ? (
               <>
-                {stepDataValue?.userForms?.nodes[0]?.userAnswers?.nodes?.map(
+                {formData?.map(
                   (item: any) => {
                     return (
                       <View key={item?.id}>
@@ -285,9 +299,7 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
               <View>
                 {stepDataValue?.actionItem?.itemType?.slug ===
                 "object-creation" ? (
-                  <Plant_Tree 
-                    stepDataValue={stepDataValue}
-                  />
+                  <Plant_Tree stepDataValue={stepDataValue} />
                 ) : (
                   <ProgressImage
                     renderIndicator={() => (
