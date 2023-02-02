@@ -209,4 +209,25 @@ export default {
     fontFamily: 'DelaGothicOne-Regular',
     lineHeight: 31,
   },
+  //Sprint 33
+  PartnerHeader: {
+    fontFamily: 'gilroy-bold',
+    fontSize: 35,
+     lineHeight:36,
+  },
+    Description: {
+    fontSize: 17,
+    fontFamily: 'gilroy-bold',
+     lineHeight:17,
+  },
+      HeadinglargeIndividual: {
+    fontSize: 35,
+    fontFamily: 'gilroy-bold',
+    lineHeight: 37,
+  },
+       Individualdescription: {
+    fontSize: 15,
+    fontFamily: 'Lato_700Bold',
+    lineHeight: 20,
+  },
 };
