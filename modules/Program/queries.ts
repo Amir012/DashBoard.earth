@@ -733,6 +733,7 @@ export const GET_NEED_TO_VERIFY_ACTIONS = gql`
                               label
                               name
                             }
+                            id
                             name
                           }
                           questionId
@@ -741,6 +742,15 @@ export const GET_NEED_TO_VERIFY_ACTIONS = gql`
                         }
                       }
                       form {
+                        formQuestions(orderBy: QUESTION_ORDER_ASC){
+                          nodes{
+                            questionOrder
+                            question{
+                              id
+                              name
+                            }
+                          }
+                        }
                         questions {
                           totalCount
                           nodes {
