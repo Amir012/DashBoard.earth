@@ -305,7 +305,7 @@ import {
   GoogleSignin,
   statusCodes,
 } from "@react-native-google-signin/google-signin";
-import { AccessToken, Profile, LoginManager } from "react-native-fbsdk-next";
+import { AccessToken, Profile, LoginManager,AppEventsLogger } from "react-native-fbsdk-next";
 import {
   useAuthRequest,
   makeRedirectUri,
@@ -387,6 +387,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
     try {
       signUpEvent("clicked sign in with", "Facebook");
       setFaceBookLoading(true);
+        AppEventsLogger.logPurchase(15, 'USD',);
       LoginManager.logOut();
       await LoginManager.logInWithPermissions(["public_profile", "email"])
         .then(async (result: any) => {
