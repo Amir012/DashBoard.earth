@@ -389,6 +389,9 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
       setFaceBookLoading(true);
         AppEventsLogger.logPurchase(15, 'USD',);
       LoginManager.logOut();
+      if (Platform.OS === "android") {
+        LoginManager.setLoginBehavior("web_only")
+      }
       await LoginManager.logInWithPermissions(["public_profile", "email"])
         .then(async (result: any) => {
           if (result.isCancelled) {
