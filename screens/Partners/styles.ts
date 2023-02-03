@@ -1,0 +1,159 @@
+import { StyleSheet } from "react-native";
+import Colors from "constants/Colors";
+import Typography from "constants/Typography";
+
+export const styles = StyleSheet.create({
+  //localPartner
+  conntainer: {
+    backgroundColor: Colors.waterGreen,
+    flex: 1,
+  },
+  flatlistoutercontainer: {
+    paddingHorizontal: 25,
+  },
+  flatInercontainer: {
+    backgroundColor: Colors.warmNeutralGround,
+    marginVertical: 10,
+    flexDirection: "row",
+    paddingVertical: 12,
+    paddingHorizontal: 10,
+    borderRadius: 10,
+  },
+  descriptionText: {
+    marginHorizontal: 10,
+    width: "83%",
+  },
+  flatitemTitle: {
+    ...Typography.HeadingSmall,
+    paddingBottom: 5,
+    color: Colors.primaryGround900,
+  },
+  flat_detail_text: {
+    ...Typography.hyperLinkSmall,
+    color: Colors.primaryGround900,
+  },
+  headercontainer: {
+    // marginBottom: 20,
+  },
+  header_title: {
+    ...Typography.PartnerHeader,
+    color: Colors.primaryGround900,
+  },
+  header_detail: {
+    ...Typography.hyperLinkSmall,
+    marginTop: 18,
+    color: Colors.primaryGround900,
+    marginBottom: 25,
+  },
+  //IndividualPartner
+  backButton: {
+    marginTop: 50,
+  },
+  morePathMainContainer: {
+    borderRadius: 13,
+    backgroundColor: Colors.boldBlue,
+    marginHorizontal: 26,
+    marginTop: 24,
+  },
+  morePathSubContainer: {
+    backgroundColor: Colors.warmNeutralGround,
+    borderRadius: 13,
+  },
+  morePathImage: {
+    width: "100%",
+    height: 156,
+    borderTopLeftRadius: 13,
+    borderTopRightRadius: 13,
+  },
+  indicatorView: {
+    marginLeft: 26,
+    marginTop: -40,
+    justifyContent: "center",
+  },
+  animatedImage: {
+    width: 64,
+    height: 64,
+    borderWidth: 0.5,
+    borderRadius: 100,
+    alignSelf: "flex-start",
+    resizeMode: "cover",
+  },
+  morePathTitle: {
+    marginHorizontal: 26,
+    marginTop: 15,
+    ...Typography.HeadingSmall,
+    color: Colors.primaryGround900,
+  },
+  morePathDescription: {
+    ...Typography.BodyregularFontWeight,
+    marginHorizontal: 26,
+    color: Colors.primaryGround900,
+    marginTop: 10,
+    marginBottom: 24,
+  },
+  morePathBtn: {
+    backgroundColor: Colors.activeButtonColor,
+    marginVertical: 16,
+    height: 29,
+    width: "60%",
+    alignSelf: "center",
+  },
+  morePathNewView: {
+    backgroundColor: Colors.lightYellow,
+    alignSelf: "flex-start",
+    borderTopLeftRadius: 10,
+    borderBottomRightRadius: 10,
+    position: "absolute",
+    top: 0,
+    left: 0,
+  },
+  morePathNewtext: {
+    ...Typography.ButtonCopy,
+    color: Colors.accentGray,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    textTransform: "uppercase",
+  },
+  BackgroundImage: {
+    height: 220,
+    width: "100%",
+  },
+  headerTitle: {
+    ...Typography.HeadinglargeIndividual,
+    color: Colors.warmNeutralGround,
+    width: 230,
+    marginTop: 20,
+    letterSpacing: 2,
+  },
+  avtarImage: {
+    marginHorizontal: 30,
+    position: "absolute",
+    marginTop: 180,
+  },
+  individualDescription: {
+    marginTop: 40,
+    marginHorizontal: 26,
+    marginBottom: 5,
+  },
+  individualTextTitle: {
+    color: Colors.primaryGround900,
+    ...Typography.Individualdescription,
+  },
+  emptylist_Container: {
+    backgroundColor: Colors.boldBlue,
+    marginHorizontal: 25,
+    padding: 23,
+    marginTop: 80,
+    borderRadius: 15,
+  },
+  emptylist_Heading: {
+    color: Colors.warmNaturalType,
+    ...Typography.OnboardingBranding,
+  },
+  emptylist_Underline: {
+    marginTop: 15,
+    textDecorationLine: "underline",
+    ...Typography.Individualdescription,
+    color: Colors.lightGreen,
+  },
+});

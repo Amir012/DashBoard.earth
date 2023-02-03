@@ -38,7 +38,7 @@ const WhoCompleted: React.FC<Props> = ({ completors, totalCount, labelStyle, mem
   const moreCompletorsCount = totalCount - 3;
   return (
     <View style={{marginTop:10}}>
-      {completors.length > 0 ? (
+      {completors?.length > 0 ? (
         <View style={styles.images}>
           {completors?.slice(0, 3).map((c, i) => {
             if (!c) return null;

@@ -141,6 +141,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const [trackNameList, setTrackNameList] = useState();
   const [notificationStep, setNotificationStep] = useState();
   const [settingModal, setSettingModal] = React.useState(false);
+  const [savePressed, setSavePressed] = React.useState(false);
   const [checked, isChecked] = React.useState(false);
   const [checkUserActionState, isCheckUserActionState] = React.useState(true);
   const [oneStepComplete, setOneStepComplet] = React.useState(false);
@@ -591,6 +592,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const handlePressSave = async () => {
+    setSavePressed(true);
     HandlePressSave(
       userActionSaveId,
       deleteSave,
@@ -723,7 +725,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   }, [LeaderInfo, LeaderLoading]);
 
   useEffect(() => {
-    if (data) {
+    if (data && !savePressed) {
       let index = 0;
       if (
         data?.action?.actionStatusUserActions?.nodes?.length > 1 &&

@@ -85,12 +85,6 @@ const FormDownload: React.FC = () => {
     return month + '-' + day + '-' + year;
   }
 
-  function toJSONLocal(date: any) {
-    let local = new Date(date);
-    local.setMinutes(date?.getMinutes() - date?.getTimezoneOffset());
-    return local?.toJSON()?.slice(0, 10);
-  }
-
   const Share = (formData: any) => {
     let result: any = {};
     let finalResult: any = [];
@@ -103,42 +97,36 @@ const FormDownload: React.FC = () => {
         const uniqueOrderList = [
           ...new Set(item?.form?.formQuestions?.nodes?.map((value: any) => value?.questionId)),
         ];
+        let emptyString:any = "";
         uniqueOrderList?.map((uniqueQuestionId:any)=>{
           item?.userAnswers?.nodes?.map((item:any)=>{
             if(uniqueQuestionId === item?.question?.id){
-              result[`${item?.question?.label}`] = item?.text;
+              let dataIs = Object?.keys(result);
+              let exist = dataIs?.find((keyName:any)=> keyName === item?.question?.label);
+              if(exist){
+                emptyString = emptyString + " "
+                result[`${item?.question?.label}${emptyString}`] = item?.text;
+              }else{
+                result[`${item?.question?.label}`] = item?.text;
+              }
             }
           })
         })
         finalResult.push({
-          "Data/time of submission": moment(item?.updatedAt),
+          "Data/time of submission": moment(item?.updatedAt).format(
+            "MM/DD/YYYY - LT"
+          ),
           UserFormId: item?.id,
           ...result,
         });
       });
-
-      finalResult.sort(
-        (a: any, b: any) =>
-          Date.parse(b["Data/time of submission"]) -
-          Date.parse(a["Data/time of submission"])
-      );
       
-      let newArray: any = [];
-      finalResult.map((item: any) => {
-        newArray.push({
-          ...item,
-          "Data/time of submission": moment(item['Data/time of submission']).format(
-            "MM/DD/YYYY - LT"
-          ),
-        });
-      });
-
       formName =
         formData?.nodes[0]?.form?.name?.split(" ")?.join("-") || "FormList";
       if (formName?.length > 31) {
         formName = formName?.substring(0, 31);
       }
-      ws = XLSX.utils.json_to_sheet(newArray);
+      ws = XLSX.utils.json_to_sheet(finalResult);
       wb = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(wb, ws, formName);
       const wbout = XLSX.write(wb, {

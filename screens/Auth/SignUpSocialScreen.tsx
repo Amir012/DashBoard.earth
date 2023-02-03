@@ -46,7 +46,7 @@ import {
   GoogleSignin,
   statusCodes,
 } from "@react-native-google-signin/google-signin";
-import { AccessToken, Profile, LoginManager } from "react-native-fbsdk-next";
+import { AccessToken, Profile, LoginManager,AppEventsLogger } from "react-native-fbsdk-next";
 import { EsTermsURI, termsURI } from "services/links";
 
 interface Props {
@@ -656,6 +656,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
       signUpEvent("clicked sign up with", "Facebook");
       setSocialLoginPlatform("Facebook");
       setFaceBookLoading(true);
+      AppEventsLogger.logPurchase(15, 'USD',);
       LoginManager.logOut();
       if (Platform.OS === "android") {
         LoginManager.setLoginBehavior("web_only")
