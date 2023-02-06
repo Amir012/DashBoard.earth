@@ -43,7 +43,7 @@
     "apollo-upload-client": "17.0.0",
     "customerio-reactnative": "^2.0.1",
     "deprecated-react-native-prop-types": "^2.3.0",
-    "eas-cli": "^3.3.2",
+    "eas-cli": "^3.5.2",
     "expo": "~46.0.19",
     "expo-apple-authentication": "~4.3.0",
     "expo-asset": "~8.6.3",
