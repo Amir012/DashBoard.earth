@@ -63,7 +63,7 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
   const { Segment } = useSegment();
   const setLanguageData = useSetRecoilState(LanguageData);
   const language = useRecoilState(LanguageData);
-  const IsOrganizationJoin = useRecoilState(organizationJoin);
+  const IsOrganizationJoin = useRecoilValue(organizationJoin);
   const setTrackTypeData = useSetRecoilState(TrackTypeData);
   const setLocationTypeData = useSetRecoilState(LocationTypeData);
   const IsPartnerTrackAvaiable = useRecoilValue<any>(partnerTrackAvaiable);

@@ -37,7 +37,7 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
   const SetBranchDeepLink = useSetRecoilState(hasBranchDeepLink);
   const userSavedLocationWithBound = useRecoilValue<any>(UserSavedLocationWithBound);
   const ParamsList = useRecoilValue<any>(BranchParamsList);
-  const IsOrganizationJoin = useRecoilState(organizationJoin);
+  const IsOrganizationJoin = useRecoilValue(organizationJoin);
   const { data: localPartnerData } = useQuery(GET_LOCAL_PARTNERS_DATA, {
     variables: {
       userId: loggedInUserId,
