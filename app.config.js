@@ -19,7 +19,7 @@ export default () => ({
     // owner: 'saim30',
     owner: "dashboard",
     sdkVersion: "46.0.0",
-    version: "5.0.1",
+    version: "5.0.2",
     orientation: "portrait",
     icon: "./assets/images/icons.png",
     scheme: "dashboard-earth",
@@ -85,7 +85,7 @@ export default () => ({
       usesAppleSignIn: true,
       supportsTablet: false,
       bundleIdentifier: "com.dbe.dashboardearth",
-      buildNumber: "2",
+      buildNumber: "1",
       infoPlist: {
         FacebookAppID: "502763768214419",
         FacebookClientToken: "6a09f0ce6765a7be2361556c64d5b13e",
@@ -131,7 +131,7 @@ export default () => ({
     android: {
       package: "com.dbe.dashboardearth.v2",
       googleServicesFile: "./google-services.json",
-      versionCode: 501,
+      versionCode: 502,
       useNextNotificationsApi: true,
       permissions: [
         "ACCESS_FINE_LOCATION",

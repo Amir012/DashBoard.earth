@@ -748,10 +748,10 @@ export const GET_NEED_TO_VERIFY_ACTIONS = gql`
                         }
                       }
                       form {
-                        formQuestions(orderBy: QUESTION_ORDER_ASC) {
-                          nodes {
+                        formQuestions(orderBy: QUESTION_ORDER_ASC){
+                          nodes{
                             questionOrder
-                            question {
+                            question{
                               id
                               name
                             }

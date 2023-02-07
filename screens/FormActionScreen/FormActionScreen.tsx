@@ -113,7 +113,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
   const [loadingData, setLoadingData] = useState<any>(true);
   const isKeyboardOpen = useKeyboard();
 
-  const [createUserForm] = useMutation(UserFormMutation, {
+  const [createUserForm, {data: userFormData}] = useMutation(UserFormMutation, {
     onCompleted: (response) => {
       setuserAnswers([
         ...response?.createUserForm?.userForm?.userAnswers.nodes,
@@ -140,11 +140,13 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
   });
 
   let count = 0;
+
   useEffect(() => {
     if (data) {
       if (data?.userForms?.totalCount > 0) {
         setuserAnswers(data?.userForms?.nodes[0]?.userAnswers?.nodes);
         setUserFormId(data?.userForms?.nodes[0]?.id);
+        getFormQuestions(0);
       } else {
         if (formId) {
           createUserForm({
@@ -154,9 +156,14 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
           });
         }
       }
-      getFormQuestions(0);
     }
   }, [data]);
+
+  useEffect(() => {
+    if(userFormData?.createUserForm?.userForm?.userAnswers.nodes?.length > 0){
+      getFormQuestions(0);
+    }
+  }, [userFormData]);
 
   useEffect(() => {
     let isValid = inputError.find(
@@ -457,6 +464,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
           item?.question?.template?.userQuestionTemplateAnswers?.nodes?.find(
             (value: any) => {
               if (value?.answer !== "") {
+                  updateAutoAnswersRecord(value?.answer, item?.question?.id);
                   let inputIs = { text: value?.answer, label: item?.question?.localeStrings?.label, id: item?.question?.id };
                   fillByUserMultipleChoice.push(inputIs);
                   return;
@@ -501,6 +509,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
           let dataIs = item?.question?.template?.userQuestionTemplateAnswers?.nodes?.find(
             (value: any) => {
               if (value?.answer !== "") {
+                  updateAutoAnswersRecord(value?.answer, item?.question?.id);
                   let inputIs = { isRequired: item?.question?.isRequired, id: item?.question?.id, text: value?.answer };
                   fillByUserNew.push(inputIs);
                   return value?.answer
@@ -560,6 +569,22 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
     }
     return check;
   };
+
+  const updateAutoAnswersRecord = (textString: any, questionId: any) => {
+    let userAnswersAre =  data?.userForms?.nodes[0]?.userAnswers?.nodes || userFormData?.createUserForm?.userForm?.userAnswers.nodes
+    let userFormId =  data?.userForms?.nodes[0]?.id || userFormData?.createUserForm?.userForm?.id
+    const result = FilterQuestionId(userAnswersAre, questionId);
+    updateUserAnswer({
+      variables: {
+        formId: userFormId,
+        text: textString,
+        userId: loggedInUserId,
+        questionValueId: result?.questionValueId,
+        ownerId,
+        id: result?.id
+      },
+    });
+  }
 
   const onBlur = (answers: any, questions: any, i: any) => {
     const data = inputValue.find(

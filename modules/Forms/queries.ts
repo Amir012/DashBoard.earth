@@ -33,7 +33,7 @@ export const GET_FORMS_ANSWERS = gql`
             nodes {
               name
               ownerId
-              userForms(condition: { complete: true }) {
+              userForms(condition: { complete: true },orderBy:UPDATED_AT_DESC) {
                 totalCount
                 nodes {
                   user {

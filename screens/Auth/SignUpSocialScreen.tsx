@@ -46,7 +46,7 @@ import {
   GoogleSignin,
   statusCodes,
 } from "@react-native-google-signin/google-signin";
-import { AccessToken, Profile, LoginManager } from "react-native-fbsdk-next";
+import { AccessToken, Profile, LoginManager,AppEventsLogger } from "react-native-fbsdk-next";
 import { EsTermsURI, termsURI } from "services/links";
 
 interface Props {
@@ -160,6 +160,9 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     if (locationData && !locationLoading && userData) {
+      (async () => {
+        await AsyncStorage.setItem("ADDRESS", "true");
+      })();
       setUserSavedLocationWithBound(locationData);
       Segment?.cio?.identify(userData?.getCurrentUser?.id, {
         first_name: userData?.getCurrentUser?.userSetting?.firstName,
@@ -440,7 +443,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
                 "ID",
                 res?.data?.createUserSetting?.userSetting?.id
               );
-              await AsyncStorage.setItem("ADDRESS", "true");
+              await AsyncStorage.setItem("ADDRESS", "false");
               navigation.navigate("WelcomeScreen", {
                 Previous_Screen: "LAWin",
                 userSettingId: res?.data?.createUserSetting?.userSetting?.id,
@@ -449,14 +452,11 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           }
         } else {
           if (userAddressData?.user?.addressesByOwnerId?.nodes?.length <= 0) {
-            await AsyncStorage.setItem("ADDRESS", "true");
+            await AsyncStorage.setItem("ADDRESS", "false");
             navigation.navigate("WelcomeScreen", {
               Previous_Screen: "LAWin",
               userSettingId: null,
             });
-          } else {
-            await AsyncStorage.setItem("ADDRESS", "true");
-            // navigation.replace("Root");
           }
         }
       }
@@ -656,7 +656,11 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
       signUpEvent("clicked sign up with", "Facebook");
       setSocialLoginPlatform("Facebook");
       setFaceBookLoading(true);
+      AppEventsLogger.logPurchase(15, 'USD',);
       LoginManager.logOut();
+      if (Platform.OS === "android") {
+        LoginManager.setLoginBehavior("web_only")
+      }
       await LoginManager.logInWithPermissions(["public_profile", "email"])
         .then(async (result: any) => {
           if (result.isCancelled) {

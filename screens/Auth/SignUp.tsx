@@ -10,6 +10,7 @@ import {
   Platform,
 } from "react-native";
 import { FontAwesome } from "@expo/vector-icons";
+import { CioLogLevel, CustomerIO, CustomerioConfig, CustomerIOEnv, Region } from 'customerio-reactnative';
 import Colors from "constants/Colors";
 import Button from "components/Button";
 import Input from "components/Input";
@@ -47,6 +48,7 @@ import {
   LoggedInUserEmail,
   LoggedInUserId,
 } from "../../services/state";
+import { BranchEvent } from "react-native-branch";
 
 interface Props {
   navigation: any;
@@ -216,9 +218,33 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             variables: { userId, displayName, firstName, lastName },
           }).then(async (res: any) => {
             const localStoreLanguage = await AsyncStorage.getItem("Language");
+            try{
+            const env = new CustomerIOEnv()
+            env.siteId = "e8cfabc7aa17cee5d32e"
+            env.apiKey = "5d40d47bcddf573c336d"
+            const data = new CustomerioConfig()
+            data.logLevel = CioLogLevel.debug
+            data.autoTrackDeviceAttributes = true              
+            CustomerIO.initialize(env, data).then((response:any)=> {
+              console.log(response);
+            }).catch((error:any)=> {
+              console.log(error, " errorIsHere");
+            })
 
+            }catch(error){
+              console.log(JSON.stringify(error), " testingErrorItIS")
+            }
             analytics.identify(userId);
             analytics.alias('Create Alias', userId);
+            if (ParamsList?.trackId || ParamsList?.actionId) {
+              analytics.track("branch - account creation");
+              let params: any = {
+                alias: "my custom alias for branch",
+              }
+              let event = new BranchEvent(BranchEvent.CompleteRegistration, params);
+              event.logEvent();
+  
+            }
             analytics?.getPeople()?.set({
               $first_name: firstName,
               $last_name: lastName,
