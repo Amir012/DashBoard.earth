@@ -1,24 +1,28 @@
 import {
   FlatList,
-  StyleSheet,
   Text,
   View,
-  SafeAreaView,
   TouchableOpacity,
 } from "react-native";
 import React, { useEffect, useState } from "react";
 import { styles } from "./styles";
-import { ActivityIndicator, Avatar } from "react-native-paper";
+import Button from "components/Button";
+import { Avatar } from "react-native-paper";
 import { LanguageTranslation } from "utils/LanguageData";
-import { useRecoilValue, useSetRecoilState } from "recoil";
-import { GET_GROUPS, GET_LOCAL_PARTNERS_DATA } from "modules/Program";
+import { useRecoilState, useRecoilValue, useSetRecoilState } from "recoil";
+import { GET_LOCAL_PARTNERS_DATA } from "modules/Program";
 import { useQuery } from "@apollo/client";
-import { default as ProgressImage } from "react-native-image-progress";
+import { ActivityIndicator } from 'react-native-paper';
+import Modal from "react-native-modal";
 import {
+  BranchParamsList,
+  hasBranchDeepLink,
   LanguageData,
   LoggedInUserId,
+  organizationJoin,
   UserSavedLocationWithBound,
 } from "services/state";
+import Colors from "constants/Colors";
 interface Props {
   navigation: any;
   route: any;
@@ -27,8 +31,13 @@ interface Props {
 const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
+  const [partnerList, setPartnerList] = useState([]);
+  const [partnerListLoading, setPartnerListLoading] = useState(true);
+  const [partnerExist, setPartnerExist] = useState(false);
+  const SetBranchDeepLink = useSetRecoilState(hasBranchDeepLink);
   const userSavedLocationWithBound = useRecoilValue<any>(UserSavedLocationWithBound);
-
+  const ParamsList = useRecoilValue<any>(BranchParamsList);
+  const IsOrganizationJoin = useRecoilState(organizationJoin);
   const { data: localPartnerData } = useQuery(GET_LOCAL_PARTNERS_DATA, {
     variables: {
       userId: loggedInUserId,
@@ -58,22 +67,45 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
     );
   };
 
+  useEffect(()=> {
+    if(localPartnerData){
+      setPartnerList(localPartnerData?.organizationProfiles?.nodes);
+      setPartnerListLoading(false);
+    }
+    if(!IsOrganizationJoin && localPartnerData?.organizationProfiles?.nodes?.length > 0 && ParamsList){
+      if(ParamsList && ParamsList?.orgId){
+        let exist = localPartnerData?.organizationProfiles?.nodes?.find((item:any)=> item?.organization?.id === ParamsList?.orgId)
+        if(exist){
+          setTimeout(() => {
+            navigation.navigate("IndividualPartner", { data:exist, deepLink: ParamsList });
+          }, 1000);
+        }else{
+          SetBranchDeepLink(true);
+          setPartnerExist(true);
+        }
+      }
+    }
+
+  },[localPartnerData, ParamsList])
+
   return (
     <View style={styles.conntainer}>
+      {partnerListLoading ?  
+      <ActivityIndicator
+        style={[{ height: '100%', alignSelf:'center' }]}
+        color={Colors.black}
+        size="small"
+      />  :
       <View style={styles.flatlistoutercontainer}>
         <FlatList
-          data={localPartnerData?.organizationProfiles?.nodes}
+          data={partnerList}
           ListHeaderComponent={HeaderList}
-          ListEmptyComponent={<View style={{backgroundColor:'red'}} />}
           ListFooterComponent={<View style={{ height: 70 }} />}
           showsVerticalScrollIndicator={false}
           keyExtractor={(item) => item?.id}
           style={{paddingVertical: 61}}
           renderItem={({ item }) => (
-            <View>
               <TouchableOpacity style={styles.flatInercontainer} onPress={() => HandleNext(item)}>
-                <Text>{item?.index}</Text>
-              
                   <Avatar.Image
                     size={45}
                     source={{ uri: item?.organization?.profilePicture?.url }}
@@ -86,10 +118,21 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
                   </View>
              
               </TouchableOpacity>
-            </View>
           )}
         />
-      </View>
+      </View>}
+      <Modal isVisible={partnerExist}>
+        <View style={styles.modalContainer}>
+          <Text style={styles.modalTitle}>
+            {LanguageTranslation("LOCAL_PARTNER_NOT_AVAILABLE", language)}
+          </Text>
+          <Button
+            label= {"OK"}
+            style={styles.modalBtn}
+            onPress={() => setPartnerExist(false)}
+          />
+        </View>
+      </Modal>
     </View>
   );
 };

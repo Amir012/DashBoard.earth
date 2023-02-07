@@ -30,10 +30,8 @@ import {
 import { useRoute } from "@react-navigation/native";
 
 import { LanguageTranslation } from "utils/LanguageData";
-import { useRecoilState } from "recoil";
 import { LanguageData } from "services/state";
 import { GET_USER_MEMBERSHIP } from "modules/Program";
-import { StackActions, useNavigation } from "@react-navigation/native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import PartnersNavigator from "./partners";
 
@@ -41,7 +39,7 @@ const BottomTab = createBottomTabNavigator<BottomTabParamList>();
 
 export default function BottomTabNavigator({ navigation }) {
   const { Segment } = useSegment();
-  const userSavedLocationWithBound = useRecoilValue<any>(partnerTrackAvaiable);
+  const IsPartnerTrackAvaiable = useRecoilValue<any>(partnerTrackAvaiable);
   const language = useRecoilValue(LanguageData);
   const insets = useSafeAreaInsets();
   const hasBranchDeepLinkValue = useSetRecoilState(hasBranchDeepLink);
@@ -92,8 +90,8 @@ export default function BottomTabNavigator({ navigation }) {
             height: 62 + insets.bottom,
             borderTopWidth: 1,
             borderTopColor: Colors.progressBar,
-            paddingLeft: !userSavedLocationWithBound && 180,
-            paddingRight: !userSavedLocationWithBound && 30,
+            paddingLeft: !IsPartnerTrackAvaiable && 180,
+            paddingRight: !IsPartnerTrackAvaiable && 30,
             paddingBottom: insets.bottom > 4 ? insets.bottom - 4 : 5,
           },
           tabBarIconStyle: { flex: undefined, height: 37 },
@@ -127,7 +125,7 @@ export default function BottomTabNavigator({ navigation }) {
               focused ? <Program /> : <InactiveProgram />,
           }}
         />
-        {userSavedLocationWithBound && (
+        {IsPartnerTrackAvaiable && (
           <BottomTab.Screen
             name={`${LanguageTranslation("PRIMARY_NAV_PARTNERS", language)}`}
             component={PartnersNavigator}
@@ -135,6 +133,10 @@ export default function BottomTabNavigator({ navigation }) {
               tabPress: () => {
                 setUserAction(true);
                 hasBranchDeepLinkValue(true);
+                analytics.track("clicked partner tab");
+                Segment?.cio?.track(loggedInUserId, {
+                  name: "clicked partner tab",
+                });
               },
             }}
             options={{

@@ -6,6 +6,7 @@ import {
 import LocalPartners from "screens/Partners/LocalPartners";
 import IndividualPartner from "screens/Partners/IndividualPartner";
 import PathPreviewScreen from "screens/Paths/PathPreviewScreen";
+import ProgramCongrats from "screens/Paths/ProgramCongrats";
 const PartnersStack = createStackNavigator();
 
 function PartnersNavigator({ navigation, route, ...others }) {
@@ -33,6 +34,14 @@ function PartnersNavigator({ navigation, route, ...others }) {
       <PartnersStack.Screen
         name="PathPreview"
         component={PathPreviewScreen}
+        options={{
+          headerShown: false,
+          gestureEnabled: false,
+        }}
+      />
+      <PartnersStack.Screen
+        name="ProgramCongrats"
+        component={ProgramCongrats}
         options={{
           headerShown: false,
           gestureEnabled: false,

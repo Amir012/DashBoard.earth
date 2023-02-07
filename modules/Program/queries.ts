@@ -1238,6 +1238,7 @@ export const GET_LOCAL_PARTNERS_DATA = gql`
         name
         description
         organization {
+          id
           profilePicture
           tracks: tracksByOwnerId(
             filter: {

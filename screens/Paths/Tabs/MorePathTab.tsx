@@ -62,15 +62,6 @@ const MorePathTab: React.FC<Props> = ({
         'Path Owner Name': item?.owner?.displayName
       },
     });
-    analytics.track("Visited Path Preview", {
-      $track_name: item?.localeStrings?.name,
-    });
-    Segment?.cio?.track(loggedInUserId, {
-      name: "Visited Path Preview",
-      data: {
-        $track_name: item?.localeStrings?.name,
-      },
-    });
     navigation.navigate("PathPreviewScreenTab", { param: item, GroupsData });
   };
 
