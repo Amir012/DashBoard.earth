@@ -73,8 +73,8 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
       setPartnerListLoading(false);
     }
     if(!IsOrganizationJoin && localPartnerData?.organizationProfiles?.nodes?.length > 0 && ParamsList){
-      if(ParamsList && ParamsList?.orgId){
-        let exist = localPartnerData?.organizationProfiles?.nodes?.find((item:any)=> item?.organization?.id === ParamsList?.orgId)
+      if(ParamsList && ParamsList?.orgHomePage){
+        let exist = localPartnerData?.organizationProfiles?.nodes?.find((item:any)=> item?.organization?.id === ParamsList?.orgHomePage)
         if(exist){
           setTimeout(() => {
             navigation.navigate("IndividualPartner", { data:exist, deepLink: ParamsList });

@@ -379,7 +379,7 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
     if (hasBranchDeepLinkValue === false) {
       analytics.identify(loggedInUserId);
       (async () => {
-        if(!IsOrganizationJoin && IsPartnerTrackAvaiable && programTrackData?.userTracks?.nodes?.length > 0 && programTrackEntered && programTrackList?.length > 0 && userTracksData  && ParamsList?.orgId){
+        if(!IsOrganizationJoin && IsPartnerTrackAvaiable && programTrackData?.userTracks?.nodes?.length > 0 && programTrackEntered && programTrackList?.length > 0 && userTracksData  && ParamsList?.orgHomePage){
           if (
             ParamsList?.trackId
           ) {
@@ -539,6 +539,8 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
                 }
               });
               navigation.navigate('LocalPartners');
+          }else if(ParamsList?.orgHomePage){
+            navigation.navigate('LocalPartners');
           }
         }
         else if (

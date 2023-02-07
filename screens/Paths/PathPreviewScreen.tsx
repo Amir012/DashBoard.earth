@@ -107,13 +107,13 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
     if (Data) {
       analytics.track("Visited Path Preview", {
         $track_name: Data?.localeStrings?.name,
-        $view_source: ParamsList?.orgId ? "partner page" : "onboarding page"
+        $view_source: ParamsList?.orgHomePage ? "partner page" : "onboarding page"
       });
       Segment?.cio?.track(loggedInUserId, {
         name: "Visited Path Preview",
         data: {
           $track_name: Data?.localeStrings?.name,
-          $view_source: ParamsList?.orgId ? "partner page" : "onboarding page"
+          $view_source: ParamsList?.orgHomePage ? "partner page" : "onboarding page"
         },
       });
     }
@@ -144,18 +144,18 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
           analytics.track("program - membership", {
             $track_name: Data?.name,
             "Path Owner Name": Data?.owner?.displayName,
-            "membership source": ParamsList?.orgId ? "partner page" : "onboarding page"
+            "membership source": ParamsList?.orgHomePage ? "partner page" : "onboarding page"
           });
           Segment?.cio?.track(loggedInUserId, {
             name: "program - membership",
             data: {
               $track_name: Data?.name,
               "Path Owner Name": Data?.owner?.displayName,
-              "membership source": ParamsList?.orgId ? "partner page" : "onboarding page"
+              "membership source": ParamsList?.orgHomePage ? "partner page" : "onboarding page"
             },
           });
           if (hasBranchDeepLinkValue === false) {
-            if (ParamsList?.orgId || ParamsList?.trackId) {
+            if (ParamsList?.orgHomePage || ParamsList?.trackId) {
               setOrganizationJoin(true);
               navigation.replace("ProgramCongrats", {
                 ProgramDetails: true,
