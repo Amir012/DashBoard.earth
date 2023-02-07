@@ -29,7 +29,7 @@ import {
 } from "services/state";
 import { useRecoilValue, useSetRecoilState } from "recoil";
 import { useQuery } from "@apollo/client";
-import { GET_GROUPS } from "modules/Program";
+import { GET_GROUPS, GET_USER_JOINED_TRACKS } from "modules/Program";
 interface Props {
   navigation: any;
   route: any;
@@ -45,22 +45,61 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
   const { Segment } = useSegment();
   const SetBranchDeepLink = useSetRecoilState(hasBranchDeepLink);
   const [trackExist, setTrackExist] = useState(false);
-  const trackList = route?.params?.data;
+  const track = route?.params?.data;
   const deepLink = route?.params?.deepLink;
+  const [loadingTrack, setLoadingTrack] = useState(true);
+  const [trackListUnique, setTrackListUnique] = useState([]);
+
+  const { data: userJoinedData, loading: userJoinedLoading } = useQuery(
+    GET_USER_JOINED_TRACKS,
+    {
+      variables: { userId: loggedInUserId },
+      fetchPolicy: "no-cache",
+    }
+  );
 
   useEffect(() => {
-    if (route?.params?.deepLink) {
-      let exist = trackList?.organization?.tracks?.nodes?.find(
+    if (trackListUnique && deepLink) {
+      let exist = trackListUnique?.find(
         (item: any) => item?.id === deepLink?.trackId
       );
       if (exist) {
         navigation.navigate("PathPreview", { param: exist, GroupsData });
-      } else {
+      }
+      else{
         SetBranchDeepLink(true);
         setTrackExist(true);
-      }
     }
-  }, []);
+    }
+  }, [trackListUnique, deepLink]);
+
+  useEffect(() => {
+    let array: any = [];
+    let finalArray: any = [];
+    if (track && userJoinedData) {
+      track?.organization?.tracks?.nodes?.filter((item: any) => {
+        let existTrack = array?.find((value: any) => value?.id === item?.id);
+        if (!existTrack) {
+          if (item?.bounds === undefined || item?.bounds === null) {
+            array.push(item);
+          }
+        }
+      });
+      array?.map((item: any) => {
+        let existTrack = userJoinedData?.userTracks?.nodes?.find(
+          (value: any) => value?.trackId === item?.id
+        );
+        if (!existTrack) {
+          finalArray.push(item);
+        }
+      });
+      finalArray.sort(function (a: any, b: any) {
+        return a?.feedOrder - b?.feedOrder;
+      });
+      setTrackListUnique([...finalArray]);
+      setLoadingTrack(false);
+    }
+  }, [track, userJoinedData]);
 
   const getPartnerUser = (item: any, String: string) => {
     let array: any = [];
@@ -85,15 +124,15 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     analytics.track("Viewed partner page", {
-      "organization name": trackList?.name,
+      "organization name": track?.name,
     });
     Segment?.cio?.track(loggedInUserId, {
       name: "Viewed partner page",
       data: {
-        "organization name": trackList?.name,
+        "organization name": track?.name,
       },
     });
-  }, [trackList]);
+  }, [track]);
 
   const { data: GroupsData } = useQuery(GET_GROUPS, {
     variables: {
@@ -122,20 +161,18 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
               <BackWhite color={Colors.touchResponsiveItems} />
             </TouchableOpacity>
             <Text numberOfLines={2} style={styles.headerTitle}>
-              {trackList?.name}
+              {track?.name}
             </Text>
           </View>
         </ImageBackground>
         <View style={styles.avtarImage}>
           <Avatar.Image
             size={70}
-            source={{ uri: trackList?.organization?.profilePicture?.url }}
+            source={{ uri: track?.organization?.profilePicture?.url }}
           />
         </View>
         <View style={styles.individualDescription}>
-          <Text style={styles.individualTextTitle}>
-            {trackList?.description}
-          </Text>
+          <Text style={styles.individualTextTitle}>{track?.description}</Text>
         </View>
       </View>
     );
@@ -160,80 +197,95 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
 
   return (
     <View style={styles.conntainer}>
-      <View style={{ paddingTop: 35,backgroundColor:Colors.boldBlue  }} />
+      <View style={{ paddingTop: 35, backgroundColor: Colors.boldBlue }} />
+
       <ScrollView showsVerticalScrollIndicator={false} bounces={false}>
-      {HeaderList()}
-      <FlatList
-        data={trackList?.organization?.tracks?.nodes}
-        bounces={false}
-        ListEmptyComponent={ListEmpty}
-        contentContainerStyle={{ paddingBottom: 24 }}
-        keyExtractor={(item: { id: string }) => item?.id}
-        showsVerticalScrollIndicator={false}
-        renderItem={({ item }: any) => (
-          <TouchableOpacity
-            onPress={() =>
-              navigation.navigate("PathPreview", { param: item, GroupsData })
-            }
-            style={styles.morePathMainContainer}
-          >
-            <View style={styles.morePathSubContainer}>
-              <ProgressImage
-                renderIndicator={() => (
-                  <ActivityIndicator color={Colors.boldGreenGround} />
-                )}
-                style={styles.morePathImage}
-                source={{ uri: item?.photo?.url }}
-                borderTopLeftRadius={15}
-                borderTopRightRadius={15}
-              />
-
-              <View style={{ flexDirection: "row" }}>
-                <View style={{ width: "70%" }}>
-                  <TrackPatners
-                    labelStyle={[
-                      {
-                        color: Colors.boldBlue,
-                        textTransform: "capitalize",
-                      },
-                      Typography.memberText,
-                    ]}
-                    completors={getPartnerUser(item, "TrackPatners")}
-                    members
-                    totalCount={item?.userTracks?.totalCount ?? 0}
+        {HeaderList()}
+        {loadingTrack ? (
+          <ActivityIndicator
+            style={[{ height: "100%", alignSelf: "center" }]}
+            color={Colors.black}
+            size="small"
+          />
+        ) : (
+          <FlatList
+            data={trackListUnique}
+            bounces={false}
+            ListEmptyComponent={ListEmpty}
+            contentContainerStyle={{ paddingBottom: 24 }}
+            keyExtractor={(item: { id: string }) => item?.id}
+            showsVerticalScrollIndicator={false}
+            renderItem={({ item }: any) => (
+              <TouchableOpacity
+                onPress={() =>
+                  navigation.navigate("PathPreview", {
+                    param: item,
+                    GroupsData,
+                  })
+                }
+                style={styles.morePathMainContainer}
+              >
+                <View style={styles.morePathSubContainer}>
+                  <ProgressImage
+                    renderIndicator={() => (
+                      <ActivityIndicator color={Colors.boldGreenGround} />
+                    )}
+                    style={styles.morePathImage}
+                    source={{ uri: item?.photo?.url }}
+                    borderTopLeftRadius={15}
+                    borderTopRightRadius={15}
                   />
-                </View>
-                <WhoCompleted
-                  labelStyle={[
-                    {
-                      color: Colors.boldBlue,
-                      textTransform: "capitalize",
-                    },
-                    Typography.memberText,
-                  ]}
-                  completors={getPartnerUser(item, "WhoCompleted")}
-                  members
-                  totalCount={item?.userTracks?.totalCount ?? 0}
-                />
-              </View>
 
-              <Text numberOfLines={2} style={styles.morePathTitle}>
-                {item?.name}
-              </Text>
-              <Text style={styles.morePathDescription} numberOfLines={3}>
-                {item?.localeStrings?.description}
-              </Text>
-            </View>
-            <Button
-              onPress={() =>
-                navigation.navigate("PathPreview", { param: item, GroupsData })
-              }
-              style={styles.morePathBtn}
-              label={LanguageTranslation("Learn_more", language)}
-            />
-          </TouchableOpacity>
+                  <View style={{ flexDirection: "row" }}>
+                    <View style={{ width: "70%" }}>
+                      <TrackPatners
+                        labelStyle={[
+                          {
+                            color: Colors.boldBlue,
+                            textTransform: "capitalize",
+                          },
+                          Typography.memberText,
+                        ]}
+                        completors={getPartnerUser(item, "TrackPatners")}
+                        members
+                        totalCount={item?.userTracks?.totalCount ?? 0}
+                      />
+                    </View>
+                    <WhoCompleted
+                      labelStyle={[
+                        {
+                          color: Colors.boldBlue,
+                          textTransform: "capitalize",
+                        },
+                        Typography.memberText,
+                      ]}
+                      completors={getPartnerUser(item, "WhoCompleted")}
+                      members
+                      totalCount={item?.userTracks?.totalCount ?? 0}
+                    />
+                  </View>
+
+                  <Text numberOfLines={2} style={styles.morePathTitle}>
+                    {item?.name}
+                  </Text>
+                  <Text style={styles.morePathDescription} numberOfLines={3}>
+                    {item?.localeStrings?.description}
+                  </Text>
+                </View>
+                <Button
+                  onPress={() =>
+                    navigation.navigate("PathPreview", {
+                      param: item,
+                      GroupsData,
+                    })
+                  }
+                  style={styles.morePathBtn}
+                  label={LanguageTranslation("Learn_more", language)}
+                />
+              </TouchableOpacity>
+            )}
+          />
         )}
-      />
       </ScrollView>
       <Modal isVisible={trackExist}>
         <View style={styles.modalContainer}>

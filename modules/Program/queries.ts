@@ -247,6 +247,21 @@ export const GET_USER_EMAIL = gql`
   }
 `;
 
+
+export const GET_USER_JOINED_TRACKS = gql`
+query getJoinedTrack($userId: UUID!) {
+  userTracks(condition: { userId: $userId }, orderBy: UPDATED_BY_ASC) {
+    totalCount
+    nodes {
+      trackId
+      user {
+        displayName
+        profilePicture
+      }
+    }
+  }
+}`;
+
 export const GET_PROGRAM_TRACKS = gql`
   query programTracks($userId: UUID!, $location: GeoJSON) {
     userTracks(condition: { userId: $userId }, orderBy: UPDATED_BY_ASC) {
@@ -1230,7 +1245,7 @@ export const GET_SINGLE_ACTION_NAME = gql`
 `;
 
 export const GET_LOCAL_PARTNERS_DATA = gql`
-  query LocalPartners($userId: UUID!, $location: GeoJSON) {
+  query LocalPartnersData($userId: UUID!, $location: GeoJSON) {
     organizationProfiles {
       totalCount
       nodes {

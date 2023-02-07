@@ -9,7 +9,7 @@ import PathPreviewScreen from "screens/Paths/PathPreviewScreen";
 import ProgramCongrats from "screens/Paths/ProgramCongrats";
 const PartnersStack = createStackNavigator();
 
-function PartnersNavigator({ navigation, route, ...others }) {
+function PartnersNavigator() {
   return (
     <PartnersStack.Navigator
       initialRouteName="LocalPartners"

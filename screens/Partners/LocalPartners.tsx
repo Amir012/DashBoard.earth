@@ -28,7 +28,7 @@ interface Props {
   route: any;
 }
 
-const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
+const LocalPartners: React.FC<Props> = ({ navigation }) => {
   const language = useRecoilValue(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const [partnerList, setPartnerList] = useState([]);
