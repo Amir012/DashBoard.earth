@@ -5,9 +5,10 @@ import {
 } from "@react-navigation/stack";
 import LocalPartners from "screens/Partners/LocalPartners";
 import IndividualPartner from "screens/Partners/IndividualPartner";
+import PathPreviewScreen from "screens/Paths/PathPreviewScreen";
 const PartnersStack = createStackNavigator();
 
-function partnersNavigator({ navigation, route, ...others }) {
+function PartnersNavigator({ navigation, route, ...others }) {
   return (
     <PartnersStack.Navigator
       initialRouteName="LocalPartners"
@@ -29,8 +30,16 @@ function partnersNavigator({ navigation, route, ...others }) {
           headerShown: false,
         }}
       />
+      <PartnersStack.Screen
+        name="PathPreview"
+        component={PathPreviewScreen}
+        options={{
+          headerShown: false,
+          gestureEnabled: false,
+        }}
+      />
     </PartnersStack.Navigator>
   );
 }
 
-export default partnersNavigator;
+export default PartnersNavigator;

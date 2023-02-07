@@ -6,7 +6,7 @@ import {
   TouchableOpacity,
   FlatList,
 } from "react-native";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Colors from "constants/Colors";
 import BackWhite from "../../assets/svg/BackWhite.svg";
 import Typography from "constants/Typography";
@@ -18,19 +18,20 @@ import { ActivityIndicator } from "react-native-paper";
 import TrackPatners from "../../components/TrackPatners";
 import WhoCompleted from "components/WhoCompleted";
 import { LanguageTranslation } from "utils/LanguageData";
-import { LanguageData, LoggedInUserId } from "services/state";
+import { LanguageData, LoggedInUserId, UserSavedLocationWithBound } from "services/state";
 import { useRecoilValue } from "recoil";
+import { useQuery } from "@apollo/client";
+import { GET_GROUPS } from "modules/Program";
 interface Props {
   navigation: any;
   route: any;
   programList: any;
 }
-const IndividualPartner: React.FC<Props> = ({ navigation, programList }) => {
-  const [temp_State, settemp_State] = useState(true); //this is temporary state remove while integration
+
+const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
-
-  const data = [{ id: "1" }, { id: "2" }, { id: "3" }, { id: "4" }];
-
+    const userSavedLocationWithBound = useRecoilValue<any>(UserSavedLocationWithBound);
+  const trackList = route?.params?.data;
   const HeaderList = () => {
     return (
       <View style={styles.headercontainer}>
@@ -44,22 +45,22 @@ const IndividualPartner: React.FC<Props> = ({ navigation, programList }) => {
               style={styles.backButton}
               onPress={() => navigation.goBack()}
             >
-              <BackWhite width={18} color={Colors.touchResponsiveItems} />
+              <BackWhite color={Colors.touchResponsiveItems} />
             </TouchableOpacity>
-
-            <Text style={styles.headerTitle}>Surfrider Foundation</Text>
+            <Text numberOfLines={2} style={styles.headerTitle}>
+              {trackList?.name}
+            </Text>
           </View>
         </ImageBackground>
         <View style={styles.avtarImage}>
           <Avatar.Image
             size={70}
-            source={require("../../assets/images/Group12.png")}
+            source={{ uri: trackList?.organization?.profilePicture?.url }}
           />
         </View>
         <View style={styles.individualDescription}>
           <Text style={styles.individualTextTitle}>
-            This is a description of Surfrider. Explore their paths below.
-            Really long description that extends to several lines here.
+            {trackList?.description}
           </Text>
         </View>
       </View>
@@ -83,11 +84,45 @@ const IndividualPartner: React.FC<Props> = ({ navigation, programList }) => {
     );
   };
 
+  const getPartnerUser = (item: any, String: string) => {
+    let array: any = [];
+    if (String === "TrackPatners") {
+      if (item?.owner?.profilePicture) {
+        array.push({ ...item?.owner, id: item?.ownerId });
+        item?.partnerTrue?.nodes?.map((a: any, index: any) => {
+          if (index < 3) array.push({ ...a.user, id: a.id });
+        });
+      } else {
+        item?.partnerTrue?.nodes?.map((a: any) =>
+          array.push({ ...a.user, id: a.id })
+        );
+      }
+    } else {
+      item?.userTracks?.nodes?.map((a: any) =>
+        array.push({ ...a.user, id: a.id })
+      );
+    }
+    return array;
+  };
+
+
+  const { data: GroupsData } = useQuery(GET_GROUPS, {
+    variables: {
+      location: {
+        type: "Point",
+        coordinates: userSavedLocationWithBound?.userSettings?.nodes[0]
+          ?.location?.geojson?.coordinates || [0, 0],
+      }
+    },
+    fetchPolicy: "no-cache",
+  });
+
+
   return (
     <View style={styles.conntainer}>
-      <StatusBar backgroundColor={Colors.boldBlue} />
+      <View style={{ marginTop: 35 }} />
       <FlatList
-        data={data}
+        data={trackList?.organization?.tracks?.nodes}
         bounces={false}
         ListHeaderComponent={HeaderList}
         ListEmptyComponent={ListEmpty}
@@ -96,7 +131,7 @@ const IndividualPartner: React.FC<Props> = ({ navigation, programList }) => {
         showsVerticalScrollIndicator={false}
         renderItem={({ item }: any) => (
           <View>
-            <TouchableOpacity style={styles.morePathMainContainer}>
+            <TouchableOpacity onPress={() => navigation.navigate("PathPreview",{ param: item, GroupsData })} style={styles.morePathMainContainer}>
               <View style={styles.morePathSubContainer}>
                 <ProgressImage
                   renderIndicator={() => (
@@ -107,9 +142,23 @@ const IndividualPartner: React.FC<Props> = ({ navigation, programList }) => {
                   borderTopLeftRadius={15}
                   borderTopRightRadius={15}
                 />
+
                 <View style={{ flexDirection: "row" }}>
                   <View style={{ width: "70%" }}>
-                    {/* <TrackPatners
+                    <TrackPatners
+                      labelStyle={[
+                        {
+                          color: Colors.boldBlue,
+                          textTransform: "capitalize",
+                        },
+                        Typography.memberText,
+                      ]}
+                      completors={getPartnerUser(item, "TrackPatners")}
+                      members
+                      totalCount={item?.userTracks?.totalCount ?? 0}
+                    />
+                  </View>
+                  <WhoCompleted
                     labelStyle={[
                       {
                         color: Colors.boldBlue,
@@ -117,44 +166,21 @@ const IndividualPartner: React.FC<Props> = ({ navigation, programList }) => {
                       },
                       Typography.memberText,
                     ]}
-                    completors={"TrackPatners"}
+                    completors={getPartnerUser(item, "WhoCompleted")}
                     members
-                    totalCount={12}
-                  /> */}
-
-                    <View style={styles.indicatorView}>
-                      <ProgressImage
-                        renderIndicator={() => (
-                          <ActivityIndicator color={Colors.warmNaturalType} />
-                        )}
-                        borderRadius={100}
-                        style={styles.animatedImage}
-                        source={{ uri: item?.owner?.profilePicture?.url }}
-                      />
-                    </View>
-                  </View>
-                  {/* <WhoCompleted
-                  labelStyle={[
-                    {
-                      color: Colors.boldBlue,
-                      textTransform: "capitalize",
-                    },
-                    Typography.memberText,
-                  ]}
-                    completors={"WhoCompleted"}
-                  members
-                  totalCount={12}
-                /> */}
+                    totalCount={item?.userTracks?.totalCount ?? 0}
+                  />
                 </View>
 
-                <Text style={styles.morePathTitle}>Shady Blocks</Text>
+                <Text numberOfLines={2} style={styles.morePathTitle}>
+                  {item?.name}
+                </Text>
                 <Text style={styles.morePathDescription} numberOfLines={3}>
-                  Plant trees and to reduce temperature in your local
-                  environment.
+                  {item?.localeStrings?.description}
                 </Text>
               </View>
               <Button
-                //onPress={() => handleNavigation(item)}
+                onPress={() => navigation.navigate("PathPreview",{ param: item, GroupsData })}
                 style={styles.morePathBtn}
                 label={LanguageTranslation("Learn_more", language)}
               />

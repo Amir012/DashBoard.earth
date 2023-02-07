@@ -1234,6 +1234,7 @@ export const GET_LOCAL_PARTNERS_DATA = gql`
     organizationProfiles {
       totalCount
       nodes {
+        id
         name
         description
         organization {
@@ -1507,3 +1508,23 @@ export const GET_LOCAL_PARTNERS_DATA = gql`
     }
   }
 `;
+
+export const AVAILABLE_PATH = gql`
+    query partnerTrackData($location: GeoJSON) {
+    tracks(
+      filter: {
+        or: [
+          { isBounds: { equalTo: false } }
+          { bounds: { contains: $location } }
+        ]
+        feedOrder: { isNull: false }
+      }
+      orderBy: FEED_ORDER_ASC
+    ) {
+      totalCount
+    }
+  }
+`;
+
+
+  

@@ -21,6 +21,7 @@ import {
   userActionState,
   hasBranchDeepLink,
   JoinNewPath,
+  partnerTrackAvaiable,
 } from "../../services/state";
 import {
   GET_ORGANIZATION,
@@ -34,12 +35,13 @@ import { LanguageData } from "services/state";
 import { GET_USER_MEMBERSHIP } from "modules/Program";
 import { StackActions, useNavigation } from "@react-navigation/native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import partnersNavigator from "./partners";
+import PartnersNavigator from "./partners";
 
 const BottomTab = createBottomTabNavigator<BottomTabParamList>();
 
 export default function BottomTabNavigator({ navigation }) {
   const { Segment } = useSegment();
+  const userSavedLocationWithBound = useRecoilValue<any>(partnerTrackAvaiable);
   const language = useRecoilValue(LanguageData);
   const insets = useSafeAreaInsets();
   const hasBranchDeepLinkValue = useSetRecoilState(hasBranchDeepLink);
@@ -48,7 +50,7 @@ export default function BottomTabNavigator({ navigation }) {
   const [createMembership] = useMutation(CREATE_MEMBERSHIP_MUTATION);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const setUserAction = useSetRecoilState(userActionState);
-  const BranchParams = useRecoilValue(BranchParamsList);
+  const BranchParams = useRecoilValue<any>(BranchParamsList);
   const route = useRoute();
 
   const { data } = useQuery(GET_USER_MEMBERSHIP, {
@@ -62,7 +64,7 @@ export default function BottomTabNavigator({ navigation }) {
         refetchQueries: [GET_ORGANIZATION],
       });
       const selectedData = data?.user?.membershipsByActorId?.nodes.map(
-        (item) => item?.entity?.displayName
+        (item:any) => item?.entity?.displayName
       );
       if (selectedData) {
         analytics.getPeople().union("org_memberships", [selectedData]);
@@ -77,7 +79,6 @@ export default function BottomTabNavigator({ navigation }) {
       analytics.track("navigation - discover");
     })();
   }, []);
-
   return (
     <>
       <BottomTab.Navigator
@@ -91,8 +92,8 @@ export default function BottomTabNavigator({ navigation }) {
             height: 62 + insets.bottom,
             borderTopWidth: 1,
             borderTopColor: Colors.progressBar,
-            // paddingLeft: 180,
-            // paddingRight: 30,
+            paddingLeft: !userSavedLocationWithBound && 180,
+            paddingRight: !userSavedLocationWithBound && 30,
             paddingBottom: insets.bottom > 4 ? insets.bottom - 4 : 5,
           },
           tabBarIconStyle: { flex: undefined, height: 37 },
@@ -126,30 +127,25 @@ export default function BottomTabNavigator({ navigation }) {
               focused ? <Program /> : <InactiveProgram />,
           }}
         />
-
-        <BottomTab.Screen
-          name={`${LanguageTranslation("PRIMARY_NAV_PARTNERS", language)}`}
-          component={partnersNavigator}
-          listeners={{
-            tabPress: () => {
-              analytics.track("navigation - my dashboard");
-              Segment?.cio?.track(loggedInUserId, {
-                name: "navigation - my dashboard",
-              });
-              setUserAction(true);
-              hasBranchDeepLinkValue(true);
-              navigation.navigate("LocalPartners");
-            },
-          }}
-          options={{
-            tabBarHideOnKeyboard: true,
-            headerShown: false,
-            tabBarIcon: ({ focused }) =>
-              focused ? <PartnersActive/> : <Partners/>,
-            title: "PARTNERS",
-          }}
-        />
-        {/* //////////Partners end */}
+        {userSavedLocationWithBound && (
+          <BottomTab.Screen
+            name={`${LanguageTranslation("PRIMARY_NAV_PARTNERS", language)}`}
+            component={PartnersNavigator}
+            listeners={{
+              tabPress: () => {
+                setUserAction(true);
+                hasBranchDeepLinkValue(true);
+              },
+            }}
+            options={{
+              tabBarHideOnKeyboard: true,
+              headerShown: false,
+              tabBarIcon: ({ focused }) =>
+                focused ? <PartnersActive /> : <Partners />,
+              title: "PARTNERS",
+            }}
+          />
+        )}
 
         <BottomTab.Screen
           name={`${LanguageTranslation("YOU", language) || "You"}`}

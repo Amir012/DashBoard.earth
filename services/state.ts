@@ -76,6 +76,11 @@ export const UserSavedLocationWithBound = atom({
   default: {},
 });
 
+export const partnerTrackAvaiable = atom({
+  key: 'partnerTrackAvaiable',
+  default: {},
+});
+
 export const localLeaderNotesArray = atom({
   key: 'localLeaderNotesArray',
   default: [],

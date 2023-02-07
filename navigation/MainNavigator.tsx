@@ -12,6 +12,7 @@ import {
   LanguageData,
   LoggedInUserEmail,
   LoggedInUserId,
+  partnerTrackAvaiable,
   SelectedLanguageString,
   UserSavedLocationWithBound,
 } from "../services/state";
@@ -33,9 +34,13 @@ import { ActivityIndicator } from "react-native-paper";
 import OnboardingWelcome from "screens/OnboardingScreens/OnboardingGetStarted";
 import PathOnboarding from "screens/Paths/PathOnboarding";
 import WelcomeScreen from "screens/Auth/WelcomeScreen";
-import { GET_PROGRAM_TRACK_ACTIONS, GET_USER_LOCATION } from "modules/Program";
+import {
+  AVAILABLE_PATH,
+  GET_PROGRAM_TRACK_ACTIONS,
+  GET_USER_LOCATION,
+} from "modules/Program";
 import Colors from "constants/Colors";
-import * as Notifications from 'expo-notifications';
+import * as Notifications from "expo-notifications";
 import NetInfo from "@react-native-community/netinfo";
 
 Notifications.setNotificationHandler({
@@ -63,9 +68,12 @@ export const MainNavigation = ({ navigation }) => {
   const setUserSavedLocationWithBound = useSetRecoilState(
     UserSavedLocationWithBound
   );
+  const setPartnerTrackAvaiable = useSetRecoilState(
+    partnerTrackAvaiable
+  );
   const [createMembership] = useMutation(CREATE_MEMBERSHIP_MUTATION);
 
-  NetInfo.addEventListener(state => {
+  NetInfo.addEventListener((state) => {
     if (!state.isConnected) {
       navigation.navigate("NetworkErrorScreen");
     }
@@ -96,12 +104,15 @@ export const MainNavigation = ({ navigation }) => {
         if (isAvailable) {
           navigation.navigate("AppAutoUpdateScreen");
         }
-      } catch (error) {
-      }
+      } catch (error) {}
     }
   };
 
-  useEffect(()=>{
+  const [availablePath, { data: availAblePartnerTrack, loading: availAbleTrackLoading ,error: errorPartnerTrack }] = useLazyQuery(AVAILABLE_PATH, {
+    fetchPolicy: "network-only",
+  });
+
+  useEffect(() => {
     if (AppState.currentState === "active") {
       checkAppUpdates();
     }
@@ -110,7 +121,8 @@ export const MainNavigation = ({ navigation }) => {
     });
   });
 
-  const lastNotificationResponse:any = Notifications.useLastNotificationResponse();
+  const lastNotificationResponse: any =
+    Notifications.useLastNotificationResponse();
   useEffect(() => {
     (async () => {
       const token: any = await AsyncStorage.getItem(ACCESS_TOKEN);
@@ -131,39 +143,54 @@ export const MainNavigation = ({ navigation }) => {
       setUserId(userId);
       setAddress(address);
       setLoggedIn(token);
-      let ParamsList:any = await Branch.getLatestReferringParams();
-      if (
-        lastNotificationResponse &&
-        lastNotificationResponse?.notification
-      ) {
-          (async () => {
-            if(Platform.OS === 'android'){
-              if(lastNotificationResponse?.notification?.request?.trigger?.remoteMessage?.data?.actionId){
-                ParamsList = {
-                  trackId: lastNotificationResponse?.notification?.request?.trigger?.remoteMessage?.data?.trackId,
-                  actionId: lastNotificationResponse?.notification?.request?.trigger?.remoteMessage?.data?.actionId
-                };
-              }else{
-                ParamsList = {
-                  trackId: lastNotificationResponse?.notification?.request?.trigger?.remoteMessage?.data?.trackId
-                };
-              }
-            }else{
-              if(lastNotificationResponse?.notification?.request?.trigger?.payload?.actionId){
-                ParamsList = {
-                  trackId: lastNotificationResponse?.notification?.request?.trigger?.payload?.trackId,
-                  actionId: lastNotificationResponse?.notification?.request?.trigger?.payload?.actionId
-                };
-              }else{
-                ParamsList = {
-                  trackId: lastNotificationResponse?.notification?.request?.trigger?.payload?.trackId
-                };
-              }
+      let ParamsList: any = await Branch.getLatestReferringParams();
+      if (lastNotificationResponse && lastNotificationResponse?.notification) {
+        (async () => {
+          if (Platform.OS === "android") {
+            if (
+              lastNotificationResponse?.notification?.request?.trigger
+                ?.remoteMessage?.data?.actionId
+            ) {
+              ParamsList = {
+                trackId:
+                  lastNotificationResponse?.notification?.request?.trigger
+                    ?.remoteMessage?.data?.trackId,
+                actionId:
+                  lastNotificationResponse?.notification?.request?.trigger
+                    ?.remoteMessage?.data?.actionId,
+              };
+            } else {
+              ParamsList = {
+                trackId:
+                  lastNotificationResponse?.notification?.request?.trigger
+                    ?.remoteMessage?.data?.trackId,
+              };
             }
-            setBranchParams(ParamsList);
-            SetBranchDeepLink(false);
-          })();
-      }else{
+          } else {
+            if (
+              lastNotificationResponse?.notification?.request?.trigger?.payload
+                ?.actionId
+            ) {
+              ParamsList = {
+                trackId:
+                  lastNotificationResponse?.notification?.request?.trigger
+                    ?.payload?.trackId,
+                actionId:
+                  lastNotificationResponse?.notification?.request?.trigger
+                    ?.payload?.actionId,
+              };
+            } else {
+              ParamsList = {
+                trackId:
+                  lastNotificationResponse?.notification?.request?.trigger
+                    ?.payload?.trackId,
+              };
+            }
+          }
+          setBranchParams(ParamsList);
+          SetBranchDeepLink(false);
+        })();
+      } else {
         setBranchParams(ParamsList);
       }
       if (ParamsList?.data?.orgId || ParamsList?.orgId) {
@@ -180,9 +207,11 @@ export const MainNavigation = ({ navigation }) => {
           ],
         }).then((res) => {
           if (res?.data?.createMembership?.membership?.entity?.displayName) {
-            analytics.getPeople().union('org_memberships',[
-              res?.data?.createMembership?.membership?.entity?.displayName
-            ]);
+            analytics
+              .getPeople()
+              .union("org_memberships", [
+                res?.data?.createMembership?.membership?.entity?.displayName,
+              ]);
           }
         });
       }
@@ -199,9 +228,27 @@ export const MainNavigation = ({ navigation }) => {
 
   useEffect(() => {
     if (locationData && !locationLoading) {
+      (async () => {
       setUserSavedLocationWithBound(locationData);
+       await availablePath({
+         variables: {
+           location: {
+              type: 'Point',
+              coordinates: locationData?.userSettings?.nodes[0]?.location?.geojson?.coordinates || [0, 0],
+            },
+          }
+       })
+      })();
     }
   }, [locationData, locationLoading]);
+
+  useEffect(() => {
+    if (availAblePartnerTrack?.tracks?.totalCount > 0) {
+      setPartnerTrackAvaiable(true);
+    } else {
+      setPartnerTrackAvaiable(false);
+    }
+  },[availAblePartnerTrack])
 
   useEffect(() => {
     if (data) {
@@ -246,7 +293,7 @@ export const MainNavigation = ({ navigation }) => {
     navigation.navigate("SignUp", { alreadyAccount: true });
   };
 
-  if (loadings || loadingsLangugaeData || TrackDataLoading || locationLoading) {
+  if (loadings || loadingsLangugaeData || availAbleTrackLoading || TrackDataLoading || locationLoading) {
     return (
       <Screen style={{ backgroundColor: Colors.waterGreen }}>
         <ActivityIndicator

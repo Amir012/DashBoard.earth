@@ -10,6 +10,7 @@ export const styles = StyleSheet.create({
   },
   flatlistoutercontainer: {
     paddingHorizontal: 25,
+    marginTop: 35,
   },
   flatInercontainer: {
     backgroundColor: Colors.warmNeutralGround,
@@ -47,7 +48,7 @@ export const styles = StyleSheet.create({
   },
   //IndividualPartner
   backButton: {
-    marginTop: 50,
+    marginTop: 20,
   },
   morePathMainContainer: {
     borderRadius: 13,
@@ -121,9 +122,8 @@ export const styles = StyleSheet.create({
   headerTitle: {
     ...Typography.HeadinglargeIndividual,
     color: Colors.warmNeutralGround,
-    width: 230,
-    marginTop: 20,
-    letterSpacing: 2,
+    width: '90%',
+    marginTop: 30,
   },
   avtarImage: {
     marginHorizontal: 30,

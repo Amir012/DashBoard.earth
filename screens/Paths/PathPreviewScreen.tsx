@@ -113,7 +113,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
           trackId: Data?.id,
           userId: loggedInUserId,
           joinedAt: new Date(),
-        }
+        },
       })
         .then((response) => {
           if (groupId) {
@@ -124,13 +124,13 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
           setLoading(false);
           setDisabledMe(false);
           analytics.track("program - membership", {
-            "$track_name": Data?.name,
+            $track_name: Data?.name,
             "Path Owner Name": Data?.owner?.displayName,
           });
           Segment?.cio?.track(loggedInUserId, {
             name: "program - membership",
             data: {
-              "$track_name": Data?.name,
+              $track_name: Data?.name,
               "Path Owner Name": Data?.owner?.displayName,
             },
           });
@@ -164,9 +164,9 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
       //There is nothing to do for this case till now
     }
     if (permission?.status === "granted") {
-      analytics.getPeople().set({ 
-        "Push token": token || '',
-        $notifcations_preferences: "yes" 
+      analytics.getPeople().set({
+        "Push token": token || "",
+        $notifcations_preferences: "yes",
       });
       analytics.track("notifications preferences", {
         "notifcations settings": "yes",
@@ -186,9 +186,10 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
         primary: true,
       });
     } else if (permission?.status === "denied") {
-      analytics.getPeople().set({ 
-        "Push token": token || '',
-        $notifcations_preferences: "no" });
+      analytics.getPeople().set({
+        "Push token": token || "",
+        $notifcations_preferences: "no",
+      });
       analytics.track("notifications preferences", {
         "notifcations settings": "no",
       });
@@ -205,8 +206,6 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
       });
     }
   };
-
-  const checkSvg = Data?.icon?.url.substr(Data?.icon?.url.length - 3);
 
   useEffect(() => {
     analytics.track("splash screen");
