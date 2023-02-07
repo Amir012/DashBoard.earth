@@ -101,14 +101,6 @@ const PathOnboarding: React.FC<Props> = ({ navigation, route }) => {
         'Path Owner Name': item?.owner?.displayName
       }
     });
-    analytics.track('Visited Path Preview', {
-      $track_name: item?.localeStrings?.name,
-    });
-    Segment?.cio?.track(loggedInUserId, {
-      name: "Visited Path Preview", data: {
-        $track_name: item?.localeStrings?.name,
-      }
-    });
     navigation.navigate('PathPreviewScreen', { param: item, GroupsData });
   };
 

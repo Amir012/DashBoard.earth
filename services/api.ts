@@ -58,6 +58,14 @@ export const apiClient = new ApolloClient({
         keyFields: false,
         merge: true
       },
+      Track: {
+        keyFields: false,
+        merge: true
+      },
+      TracksConnection: {
+        keyFields: false,
+        merge: true
+      },
       ActionItemLocaleStrings:{
         keyFields: false,
         merge: true

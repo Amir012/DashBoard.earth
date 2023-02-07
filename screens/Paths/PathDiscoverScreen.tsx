@@ -29,6 +29,8 @@ import {
   JoinNewPath,
   UserSavedLocationWithBound,
   SelectedLanguageString,
+  partnerTrackAvaiable,
+  organizationJoin,
 } from 'services/state';
 import { ACCESS_TOKEN } from 'services/storage';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -61,8 +63,10 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
   const { Segment } = useSegment();
   const setLanguageData = useSetRecoilState(LanguageData);
   const language = useRecoilState(LanguageData);
+  const IsOrganizationJoin = useRecoilValue(organizationJoin);
   const setTrackTypeData = useSetRecoilState(TrackTypeData);
   const setLocationTypeData = useSetRecoilState(LocationTypeData);
+  const IsPartnerTrackAvaiable = useRecoilValue<any>(partnerTrackAvaiable);
   const setObjectTypeData = useSetRecoilState(ObjectTypeData);
   const setLocaleLeader = useSetRecoilState(LocaleLedaerData);
   const setLocation = useSetRecoilState(UserSavedLocation);
@@ -375,7 +379,171 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
     if (hasBranchDeepLinkValue === false) {
       analytics.identify(loggedInUserId);
       (async () => {
-        if (
+        if(!IsOrganizationJoin && IsPartnerTrackAvaiable && programTrackData?.userTracks?.nodes?.length > 0 && programTrackEntered && programTrackList?.length > 0 && userTracksData  && ParamsList?.orgHomePage){
+          if (
+            ParamsList?.trackId
+          ) {
+            let trackIdIS = ParamsList?.trackId;
+            let actionIdIs = ParamsList?.actionId;
+            if (programTrackList?.length > 0 && programTrackEntered) {
+                const trackIdExist = userTracksData?.userTracks?.nodes?.find(
+                  (item: any) => item?.trackId == trackIdIS
+                );
+                const item = programTrackList?.find(
+                  (track: any) => track?.id == trackIdIS
+                );
+                if (trackIdIS && actionIdIs) {
+                  if (userTracksData && trackNameData) {
+                    if (trackNameData?.track === null) {
+                      analytics.track('deep linking - taken to path preview', {
+                        trackName: singleTrackdata?.track?.name,
+                      });
+                      Segment?.cio?.track(loggedInUserId, {
+                        name: 'deep linking - taken to path preview',
+                        data: {
+                          trackName: singleTrackdata?.track?.name,
+                        }
+                      }
+                      );
+                      navigation.navigate('LocalPartners', {ParamsList});
+                    } else if (trackNameData?.track !== null) {
+                      const actionIdData =
+                        trackNameData?.trackActions?.nodes?.find(
+                          (item: any) => item?.action?.id == actionIdIs
+                        );
+                      if (trackNameData && trackIdExist && actionIdData) {
+                        if (deeplinkModalValue) {
+                          analytics.track(
+                            'deep linking - taken through onboarding to action',
+                            {
+                              trackName: trackNameData?.track?.name,
+                              actionName: actionIdData?.action?.title,
+                            }
+                          );
+                          Segment?.cio?.track(loggedInUserId,
+                            {
+                              name: 'deep linking - taken through onboarding to action',
+                              data: {
+                                trackName: trackNameData?.track?.name,
+                                actionName: actionIdData?.action?.title,
+                              }
+                            }
+                          );
+                        } else {
+                          analytics.track('deep linking - taken to action', {
+                            trackName: trackNameData?.track?.name,
+                            actionName: actionIdData?.action?.title,
+                          });
+                          Segment?.cio?.track(loggedInUserId,
+                            {
+                              name: 'deep linking - taken to action',
+                              data: {
+                                trackName: trackNameData?.track?.name,
+                                actionName: actionIdData?.action?.title,
+                              }
+                            }
+                          );
+                        }
+                        navigation.navigate('ActionScreen', {
+                          trackTitle: trackNameData?.track?.name,
+                          id: actionIdData?.action?.id,
+                          trackId: ParamsList?.trackId,
+                          dataTags: trackNameData?.track?.dataTags,
+                          deepLinkData: item,
+                        });
+                        SetBranchDeepLink(true);
+                      } else if (trackIdExist?.trackId) {
+                        analytics.track('deep linking - taken to path detail', {
+                          trackName: trackNameData?.track?.name,
+                        });
+                        Segment?.cio?.track(loggedInUserId,
+                          {
+                            name: 'deep linking - taken to path detail',
+                            data: {
+                              trackName: trackNameData?.track?.name,
+                            }
+                          }
+                        );
+                        navigation.navigate('ProgramsDetail', {
+                          ownerId: item?.ownerId,
+                          trackId: item?.id,
+                          trackItem: item,
+                        });
+                        SetBranchDeepLink(true);
+                      } else if (!trackIdExist) {
+                        analytics.track('deep linking - taken to path preview', {
+                          trackName: singleTrackdata?.track?.name,
+                        });
+                        Segment?.cio?.track(loggedInUserId,
+                          {
+                            name: 'deep linking - taken to path preview',
+                            data: {
+                              trackName: singleTrackdata?.track?.name,
+                            }
+                          }
+                        );
+                        navigation.navigate('LocalPartners', {ParamsList});
+                      }
+                    }
+                  }
+                } else if (ParamsList?.trackId) {
+                  if (trackNameData?.track !== null) {
+                    if (trackIdExist?.trackId) {
+                      analytics.track('deep linking - taken to path detail', {
+                        trackName: trackNameData?.track?.name,
+                      });
+                      Segment?.cio?.track(loggedInUserId,
+                        {
+                          name: 'deep linking - taken to path detail',
+                          data: {
+                            trackName: trackNameData?.track?.name,
+                          }
+                        }
+                      );
+                      navigation.navigate('ProgramsDetail', {
+                        ownerId: item?.ownerId,
+                        trackId: item?.id,
+                        trackItem: item,
+                      });
+                      SetBranchDeepLink(true);
+                    } else if (!trackIdExist) {
+                      analytics.track('deep linking - taken to path preview', {
+                        trackName: singleTrackdata?.track?.name,
+                      });
+                      Segment?.cio?.track(loggedInUserId,
+                        {
+                          name: 'deep linking - taken to path preview',
+                          data: {
+                            trackName: singleTrackdata?.track?.name,
+                          }
+                        }
+                      );
+                      navigation.navigate('LocalPartners', {ParamsList});
+                    }
+                  }
+                }
+            }
+          } else if (
+            ParamsList?.trackId &&
+            programTrackData?.userTracks?.nodes?.length === 0 &&
+            programTrackList?.length === 0
+          ) {
+            analytics.track('deep linking - taken to path preview', {
+              trackName: singleTrackdata?.track?.name,
+            });
+            Segment?.cio?.track(loggedInUserId,
+              {
+                name: 'deep linking - taken to path preview',
+                data: {
+                  trackName: singleTrackdata?.track?.name,
+                }
+              });
+              navigation.navigate('LocalPartners', {ParamsList});
+          }else if(ParamsList?.orgHomePage){
+            navigation.navigate('LocalPartners', {ParamsList});
+          }
+        }
+        else if (
           userTracksData &&
           ParamsList?.trackId &&
           programTrackList?.length > 0 &&

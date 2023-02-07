@@ -10,6 +10,7 @@ export const styles = StyleSheet.create({
   },
   flatlistoutercontainer: {
     paddingHorizontal: 25,
+    marginTop: 35,
   },
   flatInercontainer: {
     backgroundColor: Colors.warmNeutralGround,
@@ -47,7 +48,7 @@ export const styles = StyleSheet.create({
   },
   //IndividualPartner
   backButton: {
-    marginTop: 50,
+    marginTop: 20,
   },
   morePathMainContainer: {
     borderRadius: 13,
@@ -121,9 +122,8 @@ export const styles = StyleSheet.create({
   headerTitle: {
     ...Typography.HeadinglargeIndividual,
     color: Colors.warmNeutralGround,
-    width: 230,
-    marginTop: 20,
-    letterSpacing: 2,
+    width: '90%',
+    marginTop: 30,
   },
   avtarImage: {
     marginHorizontal: 30,
@@ -155,5 +155,50 @@ export const styles = StyleSheet.create({
     textDecorationLine: "underline",
     ...Typography.Individualdescription,
     color: Colors.lightGreen,
+  },
+
+
+
+  // Program Screen Modal
+  modalContainer: {
+    marginHorizontal: 26,
+    backgroundColor: Colors.warmNeutralGround,
+    borderTopLeftRadius: 15,
+    borderBottomRightRadius: 15,
+  },
+  modalTitle: {
+    paddingLeft: 26,
+    paddingRight: 6,
+    paddingTop: 26,
+    ...Typography.Bodyregular,
+    color: Colors.black,
+  },
+  modalBtn: {
+    marginHorizontal: 13,
+    backgroundColor: Colors.lightGreen,
+    marginTop: 15,
+    marginBottom: 30,
+  },
+  emptyText: {
+    ...Typography.HeadingMedium,
+    color: Colors.primaryGround900,
+    textAlign: 'center',
+    paddingHorizontal: 26,
+    marginTop: 29,
+  },
+  emptyTextOne: {
+    ...Typography.HeadingMedium,
+    color: Colors.primaryGround900,
+    textAlign: 'center',
+    paddingHorizontal: 26,
+    marginTop: 9,
+  },
+  emptyPathView: {
+    flexGrow: 1,
+    backgroundColor: Colors.waterGreen,
+  },
+  emptyImage: {
+    width: '100%',
+    height: 358,
   },
 });

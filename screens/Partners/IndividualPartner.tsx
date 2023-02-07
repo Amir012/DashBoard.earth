@@ -2,15 +2,18 @@ import {
   Text,
   View,
   ImageBackground,
-  StatusBar,
   TouchableOpacity,
   FlatList,
+  ScrollView,
 } from "react-native";
-import React, { useState } from "react";
+import { analytics } from "services/analytics";
+import { useSegment } from "hooks/useSegment";
+import React, { useEffect, useState } from "react";
 import Colors from "constants/Colors";
 import BackWhite from "../../assets/svg/BackWhite.svg";
 import Typography from "constants/Typography";
 import { Avatar } from "react-native-paper";
+import Modal from "react-native-modal";
 import { styles } from "./styles";
 import Button from "components/Button";
 import { default as ProgressImage } from "react-native-image-progress";
@@ -18,18 +21,129 @@ import { ActivityIndicator } from "react-native-paper";
 import TrackPatners from "../../components/TrackPatners";
 import WhoCompleted from "components/WhoCompleted";
 import { LanguageTranslation } from "utils/LanguageData";
-import { LanguageData, LoggedInUserId } from "services/state";
-import { useRecoilValue } from "recoil";
+import {
+  hasBranchDeepLink,
+  LanguageData,
+  LoggedInUserId,
+  UserSavedLocationWithBound,
+} from "services/state";
+import { useRecoilValue, useSetRecoilState } from "recoil";
+import { useQuery } from "@apollo/client";
+import { GET_GROUPS, GET_USER_JOINED_TRACKS } from "modules/Program";
 interface Props {
   navigation: any;
   route: any;
   programList: any;
 }
-const IndividualPartner: React.FC<Props> = ({ navigation, programList }) => {
-  const [temp_State, settemp_State] = useState(true); //this is temporary state remove while integration
-  const language = useRecoilValue(LanguageData);
 
-  const data = [{ id: "1" }, { id: "2" }, { id: "3" }, { id: "4" }];
+const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
+  const language = useRecoilValue(LanguageData);
+  const userSavedLocationWithBound = useRecoilValue<any>(
+    UserSavedLocationWithBound
+  );
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
+  const { Segment } = useSegment();
+  const SetBranchDeepLink = useSetRecoilState(hasBranchDeepLink);
+  const [trackExist, setTrackExist] = useState(false);
+  const track = route?.params?.data;
+  const deepLink = route?.params?.deepLink;
+  const [loadingTrack, setLoadingTrack] = useState(true);
+  const [trackListUnique, setTrackListUnique] = useState(null);
+
+  const { data: userJoinedData, loading: userJoinedLoading } = useQuery(
+    GET_USER_JOINED_TRACKS,
+    {
+      variables: { userId: loggedInUserId },
+      fetchPolicy: "no-cache",
+    }
+  );
+
+  useEffect(() => {
+    if (trackListUnique?.length >= 0 && deepLink) {
+      let exist = trackListUnique?.find(
+        (item: any) => item?.id === deepLink?.trackId
+      );
+      if (exist) {
+        navigation.navigate("PathPreview", { param: exist, GroupsData });
+      }
+      else{
+        SetBranchDeepLink(true);
+        setTrackExist(true);
+    }
+    }
+  }, [trackListUnique, deepLink]);
+
+  useEffect(() => {
+    let array: any = [];
+    let finalArray: any = [];
+    if (track && userJoinedData) {
+      track?.organization?.tracks?.nodes?.filter((item: any) => {
+        let existTrack = array?.find((value: any) => value?.id === item?.id);
+        if (!existTrack) {
+          if (item?.bounds === undefined || item?.bounds === null) {
+            array.push(item);
+          }
+        }
+      });
+      array?.map((item: any) => {
+        let existTrack = userJoinedData?.userTracks?.nodes?.find(
+          (value: any) => value?.trackId === item?.id
+        );
+        if (!existTrack) {
+          finalArray.push(item);
+        }
+      });
+      finalArray.sort(function (a: any, b: any) {
+        return a?.feedOrder - b?.feedOrder;
+      });
+      setTrackListUnique([...finalArray]);
+      setLoadingTrack(false);
+    }
+  }, [track, userJoinedData]);
+
+  const getPartnerUser = (item: any, String: string) => {
+    let array: any = [];
+    if (String === "TrackPatners") {
+      if (item?.owner?.profilePicture) {
+        array.push({ ...item?.owner, id: item?.ownerId });
+        item?.partnerTrue?.nodes?.map((a: any, index: any) => {
+          if (index < 3) array.push({ ...a.user, id: a.id });
+        });
+      } else {
+        item?.partnerTrue?.nodes?.map((a: any) =>
+          array.push({ ...a.user, id: a.id })
+        );
+      }
+    } else {
+      item?.userTracks?.nodes?.map((a: any) =>
+        array.push({ ...a.user, id: a.id })
+      );
+    }
+    return array;
+  };
+
+  useEffect(() => {
+    analytics.track("Viewed partner page", {
+      "organization name": track?.name,
+    });
+    Segment?.cio?.track(loggedInUserId, {
+      name: "Viewed partner page",
+      data: {
+        "organization name": track?.name,
+      },
+    });
+  }, [track]);
+
+  const { data: GroupsData } = useQuery(GET_GROUPS, {
+    variables: {
+      location: {
+        type: "Point",
+        coordinates: userSavedLocationWithBound?.userSettings?.nodes[0]
+          ?.location?.geojson?.coordinates || [0, 0],
+      },
+    },
+    fetchPolicy: "no-cache",
+  });
 
   const HeaderList = () => {
     return (
@@ -44,23 +158,21 @@ const IndividualPartner: React.FC<Props> = ({ navigation, programList }) => {
               style={styles.backButton}
               onPress={() => navigation.goBack()}
             >
-              <BackWhite width={18} color={Colors.touchResponsiveItems} />
+              <BackWhite color={Colors.touchResponsiveItems} />
             </TouchableOpacity>
-
-            <Text style={styles.headerTitle}>Surfrider Foundation</Text>
+            <Text numberOfLines={2} style={styles.headerTitle}>
+              {track?.name}
+            </Text>
           </View>
         </ImageBackground>
         <View style={styles.avtarImage}>
           <Avatar.Image
             size={70}
-            source={require("../../assets/images/Group12.png")}
+            source={{ uri: track?.organization?.profilePicture?.url }}
           />
         </View>
         <View style={styles.individualDescription}>
-          <Text style={styles.individualTextTitle}>
-            This is a description of Surfrider. Explore their paths below.
-            Really long description that extends to several lines here.
-          </Text>
+          <Text style={styles.individualTextTitle}>{track?.description}</Text>
         </View>
       </View>
     );
@@ -85,83 +197,110 @@ const IndividualPartner: React.FC<Props> = ({ navigation, programList }) => {
 
   return (
     <View style={styles.conntainer}>
-      <StatusBar backgroundColor={Colors.boldBlue} />
-      <FlatList
-        data={data}
-        bounces={false}
-        ListHeaderComponent={HeaderList}
-        ListEmptyComponent={ListEmpty}
-        contentContainerStyle={{ paddingBottom: 24 }}
-        keyExtractor={(item: { id: string }) => item?.id}
-        showsVerticalScrollIndicator={false}
-        renderItem={({ item }: any) => (
-          <View>
-            <TouchableOpacity style={styles.morePathMainContainer}>
-              <View style={styles.morePathSubContainer}>
-                <ProgressImage
-                  renderIndicator={() => (
-                    <ActivityIndicator color={Colors.boldGreenGround} />
-                  )}
-                  style={styles.morePathImage}
-                  source={{ uri: item?.photo?.url }}
-                  borderTopLeftRadius={15}
-                  borderTopRightRadius={15}
-                />
-                <View style={{ flexDirection: "row" }}>
-                  <View style={{ width: "70%" }}>
-                    {/* <TrackPatners
-                    labelStyle={[
-                      {
-                        color: Colors.boldBlue,
-                        textTransform: "capitalize",
-                      },
-                      Typography.memberText,
-                    ]}
-                    completors={"TrackPatners"}
-                    members
-                    totalCount={12}
-                  /> */}
+      <View style={{ paddingTop: 35, backgroundColor: Colors.boldBlue }} />
 
-                    <View style={styles.indicatorView}>
-                      <ProgressImage
-                        renderIndicator={() => (
-                          <ActivityIndicator color={Colors.warmNaturalType} />
-                        )}
-                        borderRadius={100}
-                        style={styles.animatedImage}
-                        source={{ uri: item?.owner?.profilePicture?.url }}
+      <ScrollView showsVerticalScrollIndicator={false} bounces={false}>
+        {HeaderList()}
+        {loadingTrack ? (
+          <ActivityIndicator
+            style={[{ height: "100%", alignSelf: "center" }]}
+            color={Colors.black}
+            size="small"
+          />
+        ) : (
+          <FlatList
+            data={trackListUnique || []}
+            bounces={false}
+            ListEmptyComponent={ListEmpty}
+            contentContainerStyle={{ paddingBottom: 24 }}
+            keyExtractor={(item: { id: string }) => item?.id}
+            showsVerticalScrollIndicator={false}
+            renderItem={({ item }: any) => (
+              <TouchableOpacity
+                onPress={() =>
+                  navigation.navigate("PathPreview", {
+                    param: item,
+                    GroupsData,
+                  })
+                }
+                style={styles.morePathMainContainer}
+              >
+                <View style={styles.morePathSubContainer}>
+                  <ProgressImage
+                    renderIndicator={() => (
+                      <ActivityIndicator color={Colors.boldGreenGround} />
+                    )}
+                    style={styles.morePathImage}
+                    source={{ uri: item?.photo?.url }}
+                    borderTopLeftRadius={15}
+                    borderTopRightRadius={15}
+                  />
+
+                  <View style={{ flexDirection: "row" }}>
+                    <View style={{ width: "70%" }}>
+                      <TrackPatners
+                        labelStyle={[
+                          {
+                            color: Colors.boldBlue,
+                            textTransform: "capitalize",
+                          },
+                          Typography.memberText,
+                        ]}
+                        completors={getPartnerUser(item, "TrackPatners")}
+                        members
+                        totalCount={item?.userTracks?.totalCount ?? 0}
                       />
                     </View>
+                    <WhoCompleted
+                      labelStyle={[
+                        {
+                          color: Colors.boldBlue,
+                          textTransform: "capitalize",
+                        },
+                        Typography.memberText,
+                      ]}
+                      completors={getPartnerUser(item, "WhoCompleted")}
+                      members
+                      totalCount={item?.userTracks?.totalCount ?? 0}
+                    />
                   </View>
-                  {/* <WhoCompleted
-                  labelStyle={[
-                    {
-                      color: Colors.boldBlue,
-                      textTransform: "capitalize",
-                    },
-                    Typography.memberText,
-                  ]}
-                    completors={"WhoCompleted"}
-                  members
-                  totalCount={12}
-                /> */}
-                </View>
 
-                <Text style={styles.morePathTitle}>Shady Blocks</Text>
-                <Text style={styles.morePathDescription} numberOfLines={3}>
-                  Plant trees and to reduce temperature in your local
-                  environment.
-                </Text>
-              </View>
-              <Button
-                //onPress={() => handleNavigation(item)}
-                style={styles.morePathBtn}
-                label={LanguageTranslation("Learn_more", language)}
-              />
-            </TouchableOpacity>
-          </View>
+                  <Text numberOfLines={2} style={styles.morePathTitle}>
+                    {item?.name}
+                  </Text>
+                  <Text style={styles.morePathDescription} numberOfLines={3}>
+                    {item?.localeStrings?.description}
+                  </Text>
+                </View>
+                <Button
+                  onPress={() =>
+                    navigation.navigate("PathPreview", {
+                      param: item,
+                      GroupsData,
+                    })
+                  }
+                  style={styles.morePathBtn}
+                  label={LanguageTranslation("Learn_more", language)}
+                />
+              </TouchableOpacity>
+            )}
+          />
         )}
-      />
+      </ScrollView>
+      <Modal isVisible={trackExist}>
+        <View style={styles.modalContainer}>
+          <Text style={styles.modalTitle}>
+            {
+              "We’re sorry, this path is not available in your area. Please choose another path where you live."
+            }
+          </Text>
+          <Button
+            label="browse paths"
+            style={styles.modalBtn}
+            onPress={() => setTrackExist(false)}
+          />
+        </View>
+      </Modal>
     </View>
   );
 };

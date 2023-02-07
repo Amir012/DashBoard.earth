@@ -31,6 +31,11 @@ export const hasBranchDeepLink = atom({
   default: false,
 });
 
+export const organizationJoin = atom({
+  key: 'organizationJoin',
+  default: false,
+});
+
 export const OrganisationsList = atom({
   key: 'OrganisationsList',
   default: 0,
@@ -76,6 +81,11 @@ export const UserSavedLocationWithBound = atom({
   default: {},
 });
 
+export const partnerTrackAvaiable = atom({
+  key: 'partnerTrackAvaiable',
+  default: {},
+});
+
 export const localLeaderNotesArray = atom({
   key: 'localLeaderNotesArray',
   default: [],
@@ -89,6 +99,11 @@ export const UserSavedBounds = atom({
 export const BranchParamsList = atom({
   key: 'BranchParams',
   default: {
+    //Green peace deep link with org, track and action id
+    // orgHomePage: "dc6c4876-9028-4dc2-4728-1f613d0b1d30",
+    // trackId: "dc6c9f4a-fe5a-4dab-52f3-86f0c1944f15",
+    // actionId: "dc6cd582-0d99-465d-eddb-eb56fef7b751"
+
     //City Plant deep link with track and action id
     // trackId: 'dc2bb9db-f958-4d35-964b-894fc7ebf7bf',
     // actionId: 'dcecffaa-b98f-4ec1-b457-4a0a3ddeb27c'
