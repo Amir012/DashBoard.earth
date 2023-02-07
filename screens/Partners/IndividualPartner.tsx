@@ -48,7 +48,7 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
   const track = route?.params?.data;
   const deepLink = route?.params?.deepLink;
   const [loadingTrack, setLoadingTrack] = useState(true);
-  const [trackListUnique, setTrackListUnique] = useState([]);
+  const [trackListUnique, setTrackListUnique] = useState(null);
 
   const { data: userJoinedData, loading: userJoinedLoading } = useQuery(
     GET_USER_JOINED_TRACKS,
@@ -59,7 +59,7 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
   );
 
   useEffect(() => {
-    if (trackListUnique && deepLink) {
+    if (trackListUnique?.length >= 0 && deepLink) {
       let exist = trackListUnique?.find(
         (item: any) => item?.id === deepLink?.trackId
       );
@@ -209,7 +209,7 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
           />
         ) : (
           <FlatList
-            data={trackListUnique}
+            data={trackListUnique || []}
             bounces={false}
             ListEmptyComponent={ListEmpty}
             contentContainerStyle={{ paddingBottom: 24 }}

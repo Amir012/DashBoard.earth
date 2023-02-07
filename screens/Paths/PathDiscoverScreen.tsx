@@ -405,7 +405,7 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
                         }
                       }
                       );
-                      navigation.navigate('LocalPartners');
+                      navigation.navigate('LocalPartners', {ParamsList});
                     } else if (trackNameData?.track !== null) {
                       const actionIdData =
                         trackNameData?.trackActions?.nodes?.find(
@@ -482,7 +482,7 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
                             }
                           }
                         );
-                        navigation.navigate('LocalPartners');
+                        navigation.navigate('LocalPartners', {ParamsList});
                       }
                     }
                   }
@@ -518,7 +518,7 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
                           }
                         }
                       );
-                      navigation.navigate('LocalPartners');
+                      navigation.navigate('LocalPartners', {ParamsList});
                     }
                   }
                 }
@@ -538,9 +538,9 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
                   trackName: singleTrackdata?.track?.name,
                 }
               });
-              navigation.navigate('LocalPartners');
+              navigation.navigate('LocalPartners', {ParamsList});
           }else if(ParamsList?.orgHomePage){
-            navigation.navigate('LocalPartners');
+            navigation.navigate('LocalPartners', {ParamsList});
           }
         }
         else if (

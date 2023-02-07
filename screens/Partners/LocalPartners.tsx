@@ -28,7 +28,7 @@ interface Props {
   route: any;
 }
 
-const LocalPartners: React.FC<Props> = ({ navigation }) => {
+const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const [partnerList, setPartnerList] = useState([]);
@@ -36,8 +36,9 @@ const LocalPartners: React.FC<Props> = ({ navigation }) => {
   const [partnerExist, setPartnerExist] = useState(false);
   const SetBranchDeepLink = useSetRecoilState(hasBranchDeepLink);
   const userSavedLocationWithBound = useRecoilValue<any>(UserSavedLocationWithBound);
-  const ParamsList = useRecoilValue<any>(BranchParamsList);
+  const ParamsList = route?.params?.ParamsList;
   const IsOrganizationJoin = useRecoilValue(organizationJoin);
+
   const { data: localPartnerData } = useQuery(GET_LOCAL_PARTNERS_DATA, {
     variables: {
       userId: loggedInUserId,
@@ -76,9 +77,7 @@ const LocalPartners: React.FC<Props> = ({ navigation }) => {
       if(ParamsList && ParamsList?.orgHomePage){
         let exist = localPartnerData?.organizationProfiles?.nodes?.find((item:any)=> item?.organization?.id === ParamsList?.orgHomePage)
         if(exist){
-          setTimeout(() => {
-            navigation.navigate("IndividualPartner", { data:exist, deepLink: ParamsList });
-          }, 1000);
+          navigation.navigate("IndividualPartner", { data:exist, deepLink: ParamsList });
         }else{
           SetBranchDeepLink(true);
           setPartnerExist(true);
