@@ -658,24 +658,6 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
           <Text style={styles.headerText}>
             {LanguageTranslation("LOG_IN_PLEASE", language)}
           </Text>
-          {/* <ButtonSocialLogin
-            style={styles.buttonSocialLoginStyle}
-            type="primary"
-            SocialSvg={GoogleSvg}
-            labelStyle={styles.buttonTextSocial}
-            label={LanguageTranslation("SIGN_UP_CONTINUE_GOOGLE", language)}
-            onPress={googleLogin}
-            disabled={false}
-          />
-          <ButtonSocialLogin
-            style={styles.buttonSocialLoginStyle}
-            type="primary"
-            SocialSvg={FacebookSvg}
-            labelStyle={styles.buttonTextSocial}
-            label={LanguageTranslation("SIGN_UP_CONTINUE_FACEBOOK", language)}
-            onPress={facebookLogin}
-            disabled={false}
-          /> */}
           {googleLoading ? (
             <CustomeLoadingButton
               indicatorColor={Colors.primaryGround900}

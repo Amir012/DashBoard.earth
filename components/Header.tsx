@@ -51,6 +51,8 @@ const styles = StyleSheet.create({
     paddingTop: 15,
   },
   backButton: {
+    paddingVertical:10,
+    paddingHorizontal:15,
     paddingLeft: 20,
   },
   titleText: {

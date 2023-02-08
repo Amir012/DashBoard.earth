@@ -70,7 +70,17 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(()=> {
     if(localPartnerData){
-      setPartnerList(localPartnerData?.organizationProfiles?.nodes);
+      let sortedNames = localPartnerData?.organizationProfiles?.nodes.sort(function (a:any, b:any) {
+        let nameA = a?.name.toLowerCase(), nameB = b?.name.toLowerCase();
+        if (nameA < nameB) {
+          return -1;
+        }
+        if (nameA > nameB) {
+          return 1;
+        }
+        return 0;
+      });
+      setPartnerList(sortedNames);
       setPartnerListLoading(false);
     }
   },[localPartnerData])
