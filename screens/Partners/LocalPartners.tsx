@@ -76,7 +76,6 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
   },[localPartnerData])
 
   useEffect(()=> {
-    console.log(ParamsList)
     if(!IsOrganizationJoin && localPartnerData?.organizationProfiles?.nodes?.length > 0 && ParamsList){
       if(ParamsList && ParamsList?.orgHomePage){
         let exist = localPartnerData?.organizationProfiles?.nodes?.find((item:any)=> item?.organization?.id === ParamsList?.orgHomePage)
@@ -90,7 +89,7 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
         }
       }
     }
-  },[localPartnerData])
+  },[localPartnerData,ParamsList])
 
   return (
     <View style={styles.conntainer}>
