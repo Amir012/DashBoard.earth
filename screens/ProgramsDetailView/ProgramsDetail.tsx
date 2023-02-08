@@ -98,7 +98,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
   const impactTitle = LanguageTranslation("IMPACTS", language);
   const impactDescription = LanguageTranslation(
     "PATH_IMPACT_DESCRIPTION",
-    language 
+    language
   );
 
   React.useEffect(() => {
@@ -122,12 +122,12 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
     fetchPolicy: "network-only",
   });
 
-  const [
-    objectImpact,
-    { data: ObjectImpactData },
-  ] = useLazyQuery(USER_INPUT_OBJECT_IMPACTS, {
-    fetchPolicy: "network-only",
-  });
+  const [objectImpact, { data: ObjectImpactData }] = useLazyQuery(
+    USER_INPUT_OBJECT_IMPACTS,
+    {
+      fetchPolicy: "network-only",
+    }
+  );
 
   const [
     socialAction,
@@ -212,7 +212,10 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
       let array = [];
       let combindedArray = [];
       array = [...goodToKnowList];
-      const MatureTreeSata: any = MatureTreeRecuringCA(objectTypeData, TreesData);
+      const MatureTreeSata: any = MatureTreeRecuringCA(
+        objectTypeData,
+        TreesData
+      );
       const { matureActionsArray } = MatureTreeSata;
       combindedArray = [...matureActionsArray];
       array = [...array, ...matureActionsArray];
@@ -294,7 +297,11 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
           (val: any) => val?.type?.name === item?.name
         );
         if (result.length > 0) {
-          ObjectData.push({ nodes: [...result], id: item?.id, objectType: item?.name });
+          ObjectData.push({
+            nodes: [...result],
+            id: item?.id,
+            objectType: item?.name,
+          });
         }
       });
       setObjectsData(ObjectData);
@@ -303,9 +310,17 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
 
   React.useEffect(() => {
     if (!localeLeaderLoading && localeLeaderData) {
-      let data: any = getLocaleLeaderData(localeLeaderData, 'data', loggedInUserId);
-      if(data?.localeLeaderArray?.length <= 0){
-        data = getResidentLocaleLeaderData(localeLeaderData, 'data', loggedInUserId);
+      let data: any = getLocaleLeaderData(
+        localeLeaderData,
+        "data",
+        loggedInUserId
+      );
+      if (data?.localeLeaderArray?.length <= 0) {
+        data = getResidentLocaleLeaderData(
+          localeLeaderData,
+          "data",
+          loggedInUserId
+        );
       }
       setLocaleLeaderArray(data?.localeLeaderArray);
     }
@@ -362,14 +377,12 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
   const getPartnerUser = (item: any, String: string) => {
     let array: any = [];
     if (String === "TrackPatners") {
-      if(item?.owner?.profilePicture){
-        array.push({ ...item?.owner, id: item?.ownerId })
-        item?.partnerTrue?.nodes?.map((a: any, index:any) =>{
-          if(index <3)
-            array.push({ ...a.user, id: a.id })
-          }
-        );
-      }else{
+      if (item?.owner?.profilePicture) {
+        array.push({ ...item?.owner, id: item?.ownerId });
+        item?.partnerTrue?.nodes?.map((a: any, index: any) => {
+          if (index < 3) array.push({ ...a.user, id: a.id });
+        });
+      } else {
         item?.partnerTrue?.nodes?.map((a: any) =>
           array.push({ ...a.user, id: a.id })
         );
@@ -440,64 +453,80 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
                 )}
               </>
             )}
-            <TouchableOpacity disabled={disableBackClick} style={styles.backButton} onPress={handleBack}>
+            <TouchableOpacity
+              disabled={disableBackClick}
+              style={styles.backButton}
+              onPress={handleBack}
+            >
               <BackWhite width={18} color={Colors.touchResponsiveItems} />
             </TouchableOpacity>
-              {getPartnerUser(data?.track, "TrackPatners")?.length > 1? 
-                <View style={styles.positionView}>
-                  <Text
-                    style={[styles.titleText, Typography.OnboardingType]}
-                    numberOfLines={2}
-                  >
-                    {trackDetail?.localeStrings?.name}
-                  </Text>
-                  <Text style={[styles.descriptionText, Typography.Label]}>
-                 {LanguageTranslation("PATH_IN_PARTNERSHIP",language)}
-                  </Text>
-                </View>:
-                <View style={styles.positionView}>
-                  <Text
-                    style={[styles.titleText, Typography.OnboardingType]}
-                    numberOfLines={2}>
-                    {trackDetail?.localeStrings?.name}
-                  </Text>
-                  <Text style={[styles.descriptionText, Typography.Label]}>
-                    {`${LanguageTranslation("WITH",language)} ${displayOwner}`}
-                  </Text>
-                </View>
-              }
+            {getPartnerUser(data?.track, "TrackPatners")?.length > 1 ? (
+              <View style={styles.positionView}>
+                <Text
+                  style={[styles.titleText, Typography.OnboardingType]}
+                  numberOfLines={2}
+                >
+                  {trackDetail?.localeStrings?.name}
+                </Text>
+                <Text style={[styles.descriptionText, Typography.Label]}>
+                  {LanguageTranslation("PATH_IN_PARTNERSHIP", language)}
+                </Text>
+              </View>
+            ) : (
+              <View style={styles.positionView}>
+                <Text
+                  style={[styles.titleText, Typography.OnboardingType]}
+                  numberOfLines={2}
+                >
+                  {trackDetail?.localeStrings?.name}
+                </Text>
+                <Text style={[styles.descriptionText, Typography.Label]}>
+                  {`${LanguageTranslation("WITH", language)} ${displayOwner}`}
+                </Text>
+              </View>
+            )}
             <View>
-              {/* {data?.track?.partnerTrue?.nodes?.length > 0 ? (
-                  <View style={{ marginTop: trackDetail?.localeStrings?.name?.length >= 21 ? -20 : -10 }}>
-                    <TrackPatners
-                      labelStyle={[
-                        { color: Colors.boldBlue, textTransform: "capitalize" },
-                        Typography.memberText,
-                      ]}
-                      containerStyle={{ marginRight: 23, backgroundColor: "red" }}
-                      imageStyle={{ marginRight: 23 }}
-                      completors={getPartnerUser(data?.track, "TrackPatners")}
-                      members
-                      totalCount={data?.track?.partnerTrue?.totalCount ?? "undefined"}
-                    />
-                  </View>
-                ) : (
-                 <>
-                    {trackDetail?.owner?.profilePicture?.url ? 
-                      <View style={styles.indicatorView}>
-                              <ProgressImage
-                                renderIndicator={() => (
-                              <ActivityIndicator color={Colors.warmNaturalType} />
-                              )}
-                                borderRadius={100}
-                                style={styles.animatedImage}
-                                source={{ uri: trackDetail?.owner?.profilePicture?.url }}
-                              />
-                            </View>
-                            :null}
-                        </>
-                )
-              } */}
+              {data?.track?.partnerTrue?.nodes?.length > 0 ? (
+                <View
+                  style={{
+                    marginTop:
+                      trackDetail?.localeStrings?.name?.length >= 21
+                        ? -20
+                        : -10,
+                  }}
+                >
+                  <TrackPatners
+                    labelStyle={[
+                      { color: Colors.boldBlue, textTransform: "capitalize" },
+                      Typography.memberText,
+                    ]}
+                    containerStyle={{ marginRight: 23, backgroundColor: "red" }}
+                    imageStyle={{ marginRight: 23 }}
+                    completors={getPartnerUser(data?.track, "TrackPatners")}
+                    members
+                    totalCount={
+                      data?.track?.partnerTrue?.totalCount ?? "undefined"
+                    }
+                  />
+                </View>
+              ) : (
+                <>
+                  {trackDetail?.owner?.profilePicture?.url ? (
+                    <View style={styles.indicatorView}>
+                      <ProgressImage
+                        renderIndicator={() => (
+                          <ActivityIndicator color={Colors.warmNaturalType} />
+                        )}
+                        borderRadius={100}
+                        style={styles.animatedImage}
+                        source={{
+                          uri: trackDetail?.owner?.profilePicture?.url,
+                        }}
+                      />
+                    </View>
+                  ) : null}
+                </>
+              )}
             </View>
             <View
               style={{
@@ -534,9 +563,8 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
                   </Text>
                   <Text style={[styles.subHeading, Typography.Label]}>
                     {impactDescription
-                      ? impactDescription 
-                      :  LanguageTranslation("IMPACT_FROM_ACTIONS", language)
-                    }
+                      ? impactDescription
+                      : LanguageTranslation("IMPACT_FROM_ACTIONS", language)}
                   </Text>
                   <View style={{ marginRight: 26, marginLeft: 13 }}>
                     <FlatList
