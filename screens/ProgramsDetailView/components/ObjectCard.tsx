@@ -1,7 +1,7 @@
 import Colors from 'constants/Colors';
 import React, { useState } from 'react';
 import { View, Text } from 'react-native';
-import { useRecoilState } from 'recoil';
+import { useRecoilValue } from 'recoil';
 import { LanguageData } from 'services/state';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { countValue } from '../ProgramRefectorFunction';
@@ -15,7 +15,7 @@ interface Props {
   loading?: boolean
 }
 const ObjectCard: React.FC<Props> = ({ data, ObjectImpact }) => {
-  const language = useRecoilState(LanguageData);
+  const language = useRecoilValue(LanguageData);
   const [impactData, setImpactData] = useState([]);
 
   React.useEffect(() => {
@@ -72,14 +72,14 @@ const ObjectCard: React.FC<Props> = ({ data, ObjectImpact }) => {
 
   return (
     <View>
-        <Text style={styles.objectTitle}>{LanguageTranslation('YOUR_PROJECTS', language[0])}</Text>
+        <Text style={styles.objectTitle}>{LanguageTranslation('YOUR_PROJECTS', language)}</Text>
         <Text style={styles.objectSubHeading}>
-          {LanguageTranslation('YOUR_PROJECTS_DESCRIPTION', language[0])}
+          {LanguageTranslation('YOUR_PROJECTS_DESCRIPTION', language)}
         </Text>
         {data?.map((item_value:any)=>
             <View key={item_value?.id}>
               <Text style={styles.objectDes}>
-                {LanguageTranslation(item_value?.objectType, language[0]) || item_value?.objectType}
+                {LanguageTranslation(item_value?.objectType, language) || item_value?.objectType}
               </Text>
               {item_value?.nodes?.map((item:any)=>
                 <View key={item?.id}>

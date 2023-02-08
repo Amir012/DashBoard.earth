@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo } from "react";
+import React, { useCallback } from "react";
 import { View, TouchableOpacity } from "react-native";
 import TitleText from "components/TitleText";
 import RegularText from "components/RegularText";
@@ -16,7 +16,8 @@ import AttentionBellIcon from "assets/svg/AttentionBellIcon.svg";
 import { useSegment } from "hooks/useSegment";
 import { analytics } from "services/analytics";
 import { useRecoilValue } from "recoil";
-import { LoggedInUserId } from "services/state";
+import { LanguageData, LoggedInUserId } from "services/state";
+import { LanguageTranslation } from "utils/LanguageData";
 
 interface Props {
   action?: any;
@@ -41,6 +42,7 @@ const ProgramRecurringCard: React.FC<Props> = ({
   screenName,
 }) => {
   const { Segment } = useSegment();
+  const language = useRecoilValue(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   let { title, discoveryDescription, userActions, callToAction, tags } = action;
   title = action?.localeStrings?.title;
@@ -85,9 +87,8 @@ const ProgramRecurringCard: React.FC<Props> = ({
     }
     return actionDay;
   };
-
-  const dateDisplaying = (dateIs: any, intervalDate: any, title: string) => {
-    let display = "Today";
+  const dateDisplaying = (dateIs: any, intervalDate: any, title: string,) => {
+     let display = LanguageTranslation("TODAY", language);
     let start = moment(dateIs).format("YYYY-MM-DD");
     let end = moment();
     let days = end.diff(start, "days");
@@ -145,7 +146,7 @@ const ProgramRecurringCard: React.FC<Props> = ({
                 }}
               >
                 <TitleText style={[styles.headerTitle]} numberOfLines={1}>
-                  {"ONGOING CARE"}
+                      {LanguageTranslation("ONGOING_CARE", language)}
                 </TitleText>
                 <TitleText
                   style={[styles.RecurringHeaderDate]}

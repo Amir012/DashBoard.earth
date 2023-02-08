@@ -52,7 +52,7 @@ const RegisterSuccessScreen: React.FC<Props> = ({ navigation, route }) => {
           {`“${objectName}” ${LanguageTranslation('IS_REGISTERED', language[0])}`}
         </Text>
         <View style={{ marginHorizontal: 26, marginTop: 16 }}>
-          <Markdown style={mdStyles}>{richCompletionConfirmation ?? undefined}</Markdown>
+          <Markdown style={mdStyles}>{richCompletionConfirmation ?? ''}</Markdown>
         </View>
         <Button
           style={styles.button}
