@@ -1,36 +1,34 @@
-import React, { useState, useCallback, useMemo } from 'react';
-import { Image, View, TouchableOpacity } from 'react-native';
-import TitleText from 'components/TitleText';
-import RegularText from 'components/RegularText';
-import Colors from 'constants/Colors';
-import { Action } from 'modules/Actions';
-import { analytics } from 'services/analytics';
-import { hyphenateSync as hyphenate } from 'hyphen/en';
-import { ActivityIndicator } from 'react-native-paper';
-import { useSegment } from '../../../hooks/useSegment';
-import Typography from 'constants/Typography';
-import Duration from 'components/Duration';
-import { LanguageTranslation } from 'utils/LanguageData';
-import Time from 'assets/svg/clockTransparent.svg';
-import WhoCompletedProgram from 'screens/ProgramsDetailView/components/WhoCompletedProgram';
-import { useRecoilState, useRecoilValue } from 'recoil';
-import { LanguageData, LoggedInUserId } from 'services/state';
-import { styles } from './styles';
-
+import React, { useState, useCallback } from "react";
+import { Image, View, TouchableOpacity } from "react-native";
+import TitleText from "components/TitleText";
+import RegularText from "components/RegularText";
+import Colors from "constants/Colors";
+import { Action } from "modules/Actions";
+import { analytics } from "services/analytics";
+import { ActivityIndicator } from "react-native-paper";
+import { useSegment } from "../../../hooks/useSegment";
+import Typography from "constants/Typography";
+import Duration from "components/Duration";
+import { LanguageTranslation } from "utils/LanguageData";
+import Time from "assets/svg/clockTransparent.svg";
+import WhoCompletedProgram from "screens/ProgramsDetailView/components/WhoCompletedProgram";
+import { useRecoilValue } from "recoil";
+import { LanguageData, LoggedInUserId } from "services/state";
+import { styles } from "./styles";
 
 interface Props {
   action?: any;
   onPress(action: Action): void;
   disabled?: boolean;
   trackName?: any;
-  data?:any;
+  data?: any;
   goals?: object;
   trackActions?: any;
   BackgroundColor?: any;
   containerStyle?: any;
   trackTitle?: string;
   completors?: any;
-  screenName?: string
+  screenName?: string;
 }
 
 const ProgramActionCard: React.FC<Props> = ({
@@ -45,7 +43,7 @@ const ProgramActionCard: React.FC<Props> = ({
   disabled,
   containerStyle,
 }) => {
-  const language = useRecoilState(LanguageData);
+  const language = useRecoilValue(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   let {
     photo,
@@ -62,31 +60,34 @@ const ProgramActionCard: React.FC<Props> = ({
   const [imageLoad, setImage] = useState(true);
 
   const handlePress = useCallback(() => {
-    analytics.track('action card - open program', {
+    analytics.track("action card - open program", {
       $ownerName: trackTitle,
       $type: callToAction,
-      'action_name': action?.title,
+      action_name: action?.title,
       $id: action?.id,
-      '# users completed': userActions?.totalCount ?? 'undefined',
+      "# users completed": userActions?.totalCount ?? "undefined",
       $previous_screen: screenName,
-      'action_program_name': trackName,
-      'action_tags': action?.tags,
+      action_program_name: trackName,
+      action_tags: action?.tags,
     });
-    Segment?.cio?.track(loggedInUserId,{name:'action card - open program', data:{
-      'OwnerName': trackTitle,
-      'Type': callToAction,
-      'action_name': action?.title,
-      id: action?.id,
-      '# users completed': userActions?.totalCount ?? 'undefined',
-      'Previous screen': screenName,
-      'action_program_name': trackName,
-      'action_tags': action?.tags,
-    }});
+    Segment?.cio?.track(loggedInUserId, {
+      name: "action card - open program",
+      data: {
+        OwnerName: trackTitle,
+        Type: callToAction,
+        action_name: action?.title,
+        id: action?.id,
+        "# users completed": userActions?.totalCount ?? "undefined",
+        "Previous screen": screenName,
+        action_program_name: trackName,
+        action_tags: action?.tags,
+      },
+    });
     // Segment.identify(loggedInUserId);
     analytics.getPeople().setOnce({
       $action_cards_opened: 0,
     });
-    
+
     analytics.getPeople().increment({
       $action_cards_opened: 1,
     });
@@ -97,109 +98,145 @@ const ProgramActionCard: React.FC<Props> = ({
     setImage(!imageLoad);
   };
 
-  const getColorForAction = (useractionsData:any) => {
+  const getColorForAction = (useractionsData: any) => {
     let index = 0;
-    if(useractionsData?.length > 1 && useractionsData[0]?.complete === false && useractionsData[0]?.actionStarted === null){
-      index = 1
+    if (
+      useractionsData?.length > 1 &&
+      useractionsData[0]?.complete === false &&
+      useractionsData[0]?.actionStarted === null
+    ) {
+      index = 1;
     }
-    let actionData = useractionsData[index];   
-    if(actionData){
-      let colorIs = 'transparent';
-      if(actionData?.action?.selfVerifiable === false){
-        if(actionData?.complete === false){
-          if(actionData?.actionStarted !== null){
+    let actionData = useractionsData[index];
+    if (actionData) {
+      let colorIs = "transparent";
+      if (actionData?.action?.selfVerifiable === false) {
+        if (actionData?.complete === false) {
+          if (actionData?.actionStarted !== null) {
             colorIs = Colors.accentCoral;
           }
-        }else{
-          if(actionData?.verified === false){
-            if(actionData?.rejected === false){
+        } else {
+          if (actionData?.verified === false) {
+            if (actionData?.rejected === false) {
               colorIs = Colors.lightYellow;
-            }else{
+            } else {
               colorIs = Colors.milanoRed;
             }
-          }else{
+          } else {
             colorIs = Colors.newGroundGreen;
           }
         }
-      }else{
-        if(actionData?.complete === false){
-          if(actionData?.actionStarted !== null){
+      } else {
+        if (actionData?.complete === false) {
+          if (actionData?.actionStarted !== null) {
             colorIs = Colors.accentCoral;
           }
-        }else{
+        } else {
           colorIs = Colors.mainlyBlue;
         }
       }
       return colorIs;
     }
-  }
+  };
 
-  const getStatusForAction = (useractionsData:any) => {
+  const getStatusForAction = (useractionsData: any) => {
     let index = 0;
-    if(useractionsData?.length > 1 && useractionsData[0]?.complete === false && useractionsData[0]?.actionStarted === null){
-      index = 1
+    if (
+      useractionsData?.length > 1 &&
+      useractionsData[0]?.complete === false &&
+      useractionsData[0]?.actionStarted === null
+    ) {
+      index = 1;
     }
     let actionData = useractionsData[index];
-    if(actionData){
-      if(actionData?.action?.selfVerifiable === false){
-        if(actionData?.complete === false){
-          if(actionData?.actionStarted !== null){
-            return(
-              <View style={{ height: 47, justifyContent: 'center' }}>
-                <RegularText style={[styles.programActionButtonText, Typography.Label,{color:Colors.black}]}>
-                    {LanguageTranslation('RETURN_AND_FINISH', language[0])}
+    if (actionData) {
+      if (actionData?.action?.selfVerifiable === false) {
+        if (actionData?.complete === false) {
+          if (actionData?.actionStarted !== null) {
+            return (
+              <View style={{ height: 47, justifyContent: "center" }}>
+                <RegularText
+                  style={[
+                    styles.programActionButtonText,
+                    Typography.Label,
+                    { color: Colors.black },
+                  ]}
+                >
+                  {LanguageTranslation("RETURN_AND_FINISH", language)}
                 </RegularText>
               </View>
-            )
+            );
           }
-        }else{
-          if(actionData?.verified === false){
-            if(actionData?.rejected === false){
-              return(
-                <View style={{ height: 47, justifyContent: 'center' }}>
-                  <RegularText style={[styles.programActionButtonText, Typography.Label,{color:Colors.black}]}>
-                    Pending Verification
+        } else {
+          if (actionData?.verified === false) {
+            if (actionData?.rejected === false) {
+              return (
+                <View style={{ height: 47, justifyContent: "center" }}>
+                  <RegularText
+                    style={[
+                      styles.programActionButtonText,
+                      Typography.Label,
+                      { color: Colors.black },
+                    ]}
+                  >
+                    {LanguageTranslation("ACTION_COMPLETE_PENDING", language)}
                   </RegularText>
                 </View>
-              )
-            }else{
-              return(
-                <View style={{ height: 47, justifyContent: 'center' }}>
-                  <RegularText style={[styles.programActionButtonText, Typography.Label]}>
+              );
+            } else {
+              return (
+                <View style={{ height: 47, justifyContent: "center" }}>
+                  <RegularText
+                    style={[styles.programActionButtonText, Typography.Label]}
+                  >
                     Needs Follow up
                   </RegularText>
-                </View>)
+                </View>
+              );
             }
-          }else{
-            return(
-              <View style={{ height: 47, justifyContent: 'center' }}>
-                <RegularText style={[styles.programActionButtonText, Typography.Label]}>
+          } else {
+            return (
+              <View style={{ height: 47, justifyContent: "center" }}>
+                <RegularText
+                  style={[styles.programActionButtonText, Typography.Label]}
+                >
                   Verified
                 </RegularText>
-              </View>)
+              </View>
+            );
           }
         }
-      }else{
-        if(actionData?.complete === false){
-          if(actionData?.actionStarted !== null){
-            return(
-              <View style={{ height: 47, justifyContent: 'center' }}>
-                <RegularText style={[styles.programActionButtonText, Typography.Label,{color:Colors.black}]}>
-                    {LanguageTranslation('RETURN_AND_FINISH', language[0])}
+      } else {
+        if (actionData?.complete === false) {
+          if (actionData?.actionStarted !== null) {
+            return (
+              <View style={{ height: 47, justifyContent: "center" }}>
+                <RegularText
+                  style={[
+                    styles.programActionButtonText,
+                    Typography.Label,
+                    { color: Colors.black },
+                  ]}
+                >
+                  {LanguageTranslation("RETURN_AND_FINISH", language)}
                 </RegularText>
-              </View>)
+              </View>
+            );
           }
-        }else{
-          return(
-            <View style={{ height: 47, justifyContent: 'center' }}>
-              <RegularText style={[styles.programActionButtonText, Typography.Label]}>
-                  {LanguageTranslation('COMPLETED', language[0])}
+        } else {
+          return (
+            <View style={{ height: 47, justifyContent: "center" }}>
+              <RegularText
+                style={[styles.programActionButtonText, Typography.Label]}
+              >
+                {LanguageTranslation("COMPLETED", language)}
               </RegularText>
-            </View>)
+            </View>
+          );
         }
       }
     }
-  }
+  };
 
   return (
     <TouchableOpacity
@@ -208,7 +245,7 @@ const ProgramActionCard: React.FC<Props> = ({
       style={[
         styles.programActionContainer,
         {
-          backgroundColor:  getColorForAction(userActions?.nodes)
+          backgroundColor: getColorForAction(userActions?.nodes),
         },
         containerStyle,
       ]}
@@ -223,17 +260,17 @@ const ProgramActionCard: React.FC<Props> = ({
           },
         ]}
       >
-        <View style={{ width: '100%' }}>
+        <View style={{ width: "100%" }}>
           <View style={styles.programActionImageBackground}>
             <View
               style={[
                 styles.programActionImageBackground,
-                { position: 'absolute', justifyContent: 'center' },
+                { position: "absolute", justifyContent: "center" },
               ]}
             >
               <ActivityIndicator
                 color={Colors.warmNeutralGround}
-                size='small'
+                size="small"
               />
             </View>
             <Image
@@ -247,23 +284,23 @@ const ProgramActionCard: React.FC<Props> = ({
             <View style={styles.programActionTop}>
               <WhoCompletedProgram
                 completors={completors || []}
-                totalCount={allUserActions?.totalCount ?? 'undefined'}
+                totalCount={allUserActions?.totalCount ?? "undefined"}
               />
               {action?.timeRequired === null ||
-                (action?.timeRequired?.hours === 0 &&
-                  action?.timeRequired?.minutes === 0) ? null : (
+              (action?.timeRequired?.hours === 0 &&
+                action?.timeRequired?.minutes === 0) ? null : (
                 <Duration
                   icon={<Time />}
                   iconStyle={{
-                    tintColor: Colors.lightYellow
+                    tintColor: Colors.lightYellow,
                   }}
                   textStyle={{
                     color: Colors.lightYellow,
                     fontSize: 10,
-                    fontFamily: 'karla-bold',
+                    fontFamily: "karla-bold",
                     lineHeight: 16,
                   }}
-                  duration={action?.timeRequired ?? 'undefined'}
+                  duration={action?.timeRequired ?? "undefined"}
                 />
               )}
             </View>
@@ -273,7 +310,7 @@ const ProgramActionCard: React.FC<Props> = ({
               style={[styles.programActionTitle, Typography.HeadingSmall]}
               numberOfLines={2}
             >
-              {title || 'undefined'}
+              {title || "undefined"}
             </TitleText>
             {discoveryDescription !== null ? (
               <RegularText

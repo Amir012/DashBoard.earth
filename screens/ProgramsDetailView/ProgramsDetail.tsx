@@ -87,7 +87,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
   const trackTypeData = useRecoilValue<any>(TrackTypeData);
   const objectTypeData = useRecoilValue<any>(ObjectTypeData);
   const userLocation = useRecoilValue(UserSavedLocation);
-  const language = useRecoilState(LanguageData);
+  const language = useRecoilValue(LanguageData);
   const [colorProps, setColorProps] = React.useState(null);
   const [loadingData, setLoadingData] = React.useState(true);
   const [indexState, setIndexState] = React.useState(0);
@@ -95,10 +95,10 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
   const [createUserMembershipFortrack] = useMutation(ADD_USER_TO_PROGRAM);
   const [ObjectsData, setObjectsData] = React.useState<any>();
   const setJoinNewPath = useSetRecoilState(JoinNewPath);
-  const impactTitle = LanguageTranslation("IMPACTS", language[0]);
+  const impactTitle = LanguageTranslation("IMPACTS", language);
   const impactDescription = LanguageTranslation(
     "PATH_IMPACT_DESCRIPTION",
-    language[0]
+    language 
   );
 
   React.useEffect(() => {
@@ -452,10 +452,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
                     {trackDetail?.localeStrings?.name}
                   </Text>
                   <Text style={[styles.descriptionText, Typography.Label]}>
-                  {`${LanguageTranslation(
-                                    "PATH_IN_PARTNERSHIP",
-                                    language[0]
-                                    )}`}
+                 {LanguageTranslation("PATH_IN_PARTNERSHIP",language)}
                   </Text>
                 </View>:
                 <View style={styles.positionView}>
@@ -465,7 +462,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
                     {trackDetail?.localeStrings?.name}
                   </Text>
                   <Text style={[styles.descriptionText, Typography.Label]}>
-                    {`${LanguageTranslation("WITH",language[0])} ${displayOwner}`}
+                    {`${LanguageTranslation("WITH",language)} ${displayOwner}`}
                   </Text>
                 </View>
               }
@@ -537,8 +534,9 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
                   </Text>
                   <Text style={[styles.subHeading, Typography.Label]}>
                     {impactDescription
-                      ? impactDescription
-                      : "From Actions members have taken so far"}
+                      ? impactDescription 
+                      :  LanguageTranslation("IMPACT_FROM_ACTIONS", language)
+                    }
                   </Text>
                   <View style={{ marginRight: 26, marginLeft: 13 }}>
                     <FlatList
@@ -584,7 +582,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
                 }}
               >
                 <Text style={[styles.projectTitle, Typography.HeadingSmall]}>
-                  {LanguageTranslation("TAKE_ACTION", language[0])}
+                  {LanguageTranslation("TAKE_ACTION", language)}
                 </Text>
                 <Text style={[styles.projectDes, Typography.Bodyregular]}>
                   {trackDetail?.localeStrings?.description}

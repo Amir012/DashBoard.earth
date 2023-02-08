@@ -122,7 +122,7 @@ const PathTabBar: React.FC<TabProps> = ({ navigation, children, initialPath, rou
       <View style={styles.container}>
         <TabItem
           isActive={selectedTab === TABS.MYPATHS}
-          title={'MY PATHS'}
+          title={LanguageTranslation("MY_PROGRAMS", language)}
           onPress={handleMemberPress}
           left={true}
         />

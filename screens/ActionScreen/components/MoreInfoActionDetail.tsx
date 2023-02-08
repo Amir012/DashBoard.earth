@@ -64,7 +64,7 @@ const MoreInfoActionDetail: React.FC<Props> = ({ navigation, route }) => {
           <TouchableOpacity onPress={backNavigation} style={styles.backButton}>
             <Image style={{ tintColor: Colors.mainlyGreen }} source={images.backIcon} />
           </TouchableOpacity>
-          <RegularText style={styles.headerTitle}>{stepData?.callToAction || null}</RegularText>
+          <RegularText style={styles.headerTitle}>{stepData?.localeStrings?.callToAction || null}</RegularText>
         </View>
         {stepData?.image ? (
           <>
@@ -85,10 +85,10 @@ const MoreInfoActionDetail: React.FC<Props> = ({ navigation, route }) => {
           </>
         ) : null}
         <View style={styles.content}>
-          <Markdown style={mdStyles}>{stepData?.richDescription ?? ''}</Markdown>
+          <Markdown style={mdStyles}>{stepData?.localeStrings?.richDescription ?? ''}</Markdown>
           <Button
             style={{ margin: 10, backgroundColor: Colors.lightGreen }}
-            label={stepData?.completedButtonText ?? 'Got it'}
+            label={stepData?.localeStrings?.completedButtonText ?? 'Got it'}
             onPress={handleGetStarted}
           />
         </View>

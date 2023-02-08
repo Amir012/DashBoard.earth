@@ -1,27 +1,32 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ScrollView, View, TouchableOpacity, Animated } from 'react-native';
-import Header from 'components/Header';
-import TitleText from 'components/TitleText';
-import Button from 'components/Button';
-import Colors from 'constants/Colors';
-import CactusRight from 'assets/svg/CactusRight.svg';
-import CactusLeft from 'assets/svg/CactusLeft.svg';
-import MoreInfo from 'assets/svg/more_info.svg';
-import Screen from 'components/Screen';
-import Markdown from 'react-native-markdown-renderer';
-import LearnMoreModal from 'components/LearnMoreModal';
-import RBSheet from 'react-native-raw-bottom-sheet';
-import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
-import { FromYouTab, ImpactValue, LanguageData, userActionState } from '../../services/state';
-import { LanguageTranslation } from 'utils/LanguageData';
-import { countValue } from 'screens/ProgramsDetailView/ProgramRefectorFunction';
-import { NiceJobQuantitativeMdStyles, styles } from './styles';
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import { ScrollView, View, TouchableOpacity, Animated } from "react-native";
+import Header from "components/Header";
+import TitleText from "components/TitleText";
+import Button from "components/Button";
+import Colors from "constants/Colors";
+import CactusRight from "assets/svg/CactusRight.svg";
+import CactusLeft from "assets/svg/CactusLeft.svg";
+import MoreInfo from "assets/svg/more_info.svg";
+import Screen from "components/Screen";
+import Markdown from "react-native-markdown-renderer";
+import LearnMoreModal from "components/LearnMoreModal";
+import RBSheet from "react-native-raw-bottom-sheet";
+import { useRecoilState, useRecoilValue, useSetRecoilState } from "recoil";
+import {
+  FromYouTab,
+  ImpactValue,
+  LanguageData,
+  userActionState,
+} from "../../services/state";
+import { LanguageTranslation } from "utils/LanguageData";
+import { countValue } from "screens/ProgramsDetailView/ProgramRefectorFunction";
+import { NiceJobQuantitativeMdStyles, styles } from "./styles";
 interface Props {
   route: any;
   navigation: any;
 }
 const NiceJobCongrats: React.FC<Props> = ({ navigation, route }) => {
-  const language = useRecoilState(LanguageData);
+  const language = useRecoilValue(LanguageData);
   const ImpactValues = useRecoilState(ImpactValue);
   const setFromYouTab = useSetRecoilState(FromYouTab);
   const fromYouTab = useRecoilValue(FromYouTab);
@@ -42,17 +47,19 @@ const NiceJobCongrats: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     if (impactData) {
-      impactData?.action?.impactsByActionImpactActionIdAndImpactId?.nodes?.map((data: any) => {
-        data?.dataTags?.map((item: any) => {
-          if (item === 'order-1') {
-            setOrderOne(data);
-          } else if (item === 'order-2') {
-            setOrderTwo(data);
-          } else if (item === 'order-3') {
-            setOrderThree(data);
-          }
-        });
-      });
+      impactData?.action?.impactsByActionImpactActionIdAndImpactId?.nodes?.map(
+        (data: any) => {
+          data?.dataTags?.map((item: any) => {
+            if (item === "order-1") {
+              setOrderOne(data);
+            } else if (item === "order-2") {
+              setOrderTwo(data);
+            } else if (item === "order-3") {
+              setOrderThree(data);
+            }
+          });
+        }
+      );
     }
   }, []);
 
@@ -63,17 +70,18 @@ const NiceJobCongrats: React.FC<Props> = ({ navigation, route }) => {
         navigation.goBack();
         setFromYouTab(false);
       } else {
-        navigation.replace('ProgramsDetail', { trackId });
+        navigation.replace("ProgramsDetail", { trackId });
       }
     } else {
       setUserAction(true);
-      navigation.navigate('ProgramDiscoveryList');
+      navigation.navigate("ProgramDiscoveryList");
     }
   }, []);
 
   const handleLearnMore = useCallback(() => {
-    navigation.navigate('NiceJobModal', {
-      Data: impactData?.action?.impactsByActionImpactActionIdAndImpactId?.nodes[0],
+    navigation.navigate("NiceJobModal", {
+      Data: impactData?.action?.impactsByActionImpactActionIdAndImpactId
+        ?.nodes[0],
     });
   }, []);
   const [size, setSize] = useState(new Animated.Value(140));
@@ -95,48 +103,69 @@ const NiceJobCongrats: React.FC<Props> = ({ navigation, route }) => {
   return (
     <Screen>
       <ScrollView contentContainerStyle={styles.qunatitativeContainer}>
-        <Header title="Nice Job" titleStyle={styles.quantitativeHeaderTitle} />
-        <Animated.View style={[styles.quantitativeiImageLeft, { height: size, width: width }]}>
+        <Header
+          title={LanguageTranslation("nice_job", language)}
+          titleStyle={styles.quantitativeHeaderTitle}
+        />
+        <Animated.View
+          style={[
+            styles.quantitativeiImageLeft,
+            { height: size, width: width },
+          ]}
+        >
           <CactusLeft style={[{ transform: [{ scale: 1.2 }] }]} />
         </Animated.View>
-        <View style={{ flex: 1, justifyContent: 'space-between' }}>
+        <View style={{ flex: 1, justifyContent: "space-between" }}>
           <View>
-            <Animated.View style={[styles.quantitativeImage, { height: size, width: width }]}>
+            <Animated.View
+              style={[styles.quantitativeImage, { height: size, width: width }]}
+            >
               <CactusRight style={[{ transform: [{ scale: 1.2 }] }]} />
             </Animated.View>
             <TitleText style={styles.quantitativeTitleText}>
-              {countValue(ImpactUnitValue) || ''}
+              {countValue(ImpactUnitValue) || ""}
             </TitleText>
-            <Markdown style={NiceJobQuantitativeMdStyles}>{orderOne?.localeStrings?.description ?? ''}</Markdown>
+            <Markdown style={NiceJobQuantitativeMdStyles}>
+              {orderOne?.localeStrings?.description ?? ""}
+            </Markdown>
             <View style={styles.quantitativeMainContainer}>
               <View style={styles.quantitativeBoxStyle}>
                 <TitleText style={styles.quantitativeDailyShower}>
-                  {countValue(orderTwo?.impactUnitValue) || ''}
+                  {countValue(orderTwo?.impactUnitValue) || ""}
                 </TitleText>
-                <TitleText style={styles.quantitativeSmallTextTilte} numberOfLines={2}>
+                <TitleText
+                  style={styles.quantitativeSmallTextTilte}
+                  numberOfLines={2}
+                >
                   {orderTwo?.localeStrings?.description}
                 </TitleText>
               </View>
               <View style={styles.quantitativeBoxStyle}>
                 <TitleText style={styles.quantitativeDailyShowerOne}>
-                  {countValue(orderThree?.impactUnitValue) || ''}
+                  {countValue(orderThree?.impactUnitValue) || ""}
                 </TitleText>
-                <TitleText style={styles.quantitativeSmallTextTilte} numberOfLines={2}>
+                <TitleText
+                  style={styles.quantitativeSmallTextTilte}
+                  numberOfLines={2}
+                >
                   {orderThree?.localeStrings?.description}
                 </TitleText>
               </View>
             </View>
           </View>
           <View style={styles.quantitativeBottomContent}>
-            <TouchableOpacity style={styles.quantitativeMainContainer} onPress={handleLearnMore}>
+            <TouchableOpacity
+              style={styles.quantitativeMainContainer}
+              onPress={handleLearnMore}
+            >
               <TitleText>
-                {LanguageTranslation('more_info', language[0])}
+                {LanguageTranslation("more_info", language)}
               </TitleText>
-              <MoreInfo style={{ alignSelf: 'center' }} />
+              <MoreInfo style={{ alignSelf: "center" }} />
             </TouchableOpacity>
             <Button
               style={{ backgroundColor: Colors.lightGreen }}
-              label="next action"
+              label={LanguageTranslation("next_action", language)}
               onPress={handleGetStarted}
             />
           </View>
@@ -148,7 +177,10 @@ const NiceJobCongrats: React.FC<Props> = ({ navigation, route }) => {
           customStyles={{ container: { borderRadius: 40 } }}
         >
           <LearnMoreModal
-            Data={impactData?.action?.impactsByActionImpactActionIdAndImpactId?.nodes[0]}
+            Data={
+              impactData?.action?.impactsByActionImpactActionIdAndImpactId
+                ?.nodes[0]
+            }
             onPressBack={() => {
               sheetRef?.current?.close();
             }}

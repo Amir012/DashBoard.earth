@@ -1,34 +1,56 @@
-import React, { useEffect, useState } from 'react';
-import { ScrollView, View, Text, Image, StyleSheet, TouchableOpacity, KeyboardAvoidingView, Platform, FlatList } from 'react-native';
-import AntDesign from 'react-native-vector-icons/AntDesign';
-import { TextInput } from 'react-native-paper';
-import { Center } from 'native-base';
-import { OBJECT_CREATION_ACTION_ITEMS, OBJECT_LIST } from 'modules/Objects/queries';
-import Button from 'components/Button';
-import Colors from 'constants/Colors';
-import { RouteProp } from '@react-navigation/native';
-import { ParamList } from 'navigation/tabs/types';
-import { StackNavigationProp } from '@react-navigation/stack';
-import { ActivityIndicator } from 'react-native-paper';
-import { useMutation, useQuery } from '@apollo/client';
-import { images } from 'assets/images';
-import Screen from 'components/Screen';
-import Modal from 'react-native-modal';
-import { LanguageTranslation } from 'utils/LanguageData';
-import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
-import { default as ProgressImage } from 'react-native-image-progress';
-import { LanguageData, LoggedInUserId, ObjectTypeData, PhotoUploadParams } from 'services/state';
-import Typography from 'constants/Typography';
-import { AddAttributes, CreateObject } from 'modules/Objects';
-import { COMPLETE_USER_ACTION_WITH_OBJECT } from 'modules/Actions';
-import { GET_PROGRAM_TRACKS, GET_PROGRAM_TRACK_ACTIONS, GET_SINGLE_TRACK_NAME } from 'modules/Program';
-import LoadingButton from 'components/LoadinButton';
-import { useSegment } from 'hooks/useSegment';
-import { analytics } from 'services/analytics';
+import React, { useEffect, useState } from "react";
+import {
+  ScrollView,
+  View,
+  Text,
+  Image,
+  StyleSheet,
+  TouchableOpacity,
+  KeyboardAvoidingView,
+  Platform,
+  FlatList,
+} from "react-native";
+import AntDesign from "react-native-vector-icons/AntDesign";
+import { TextInput } from "react-native-paper";
+import { Center } from "native-base";
+import {
+  OBJECT_CREATION_ACTION_ITEMS,
+  OBJECT_LIST,
+} from "modules/Objects/queries";
+import Button from "components/Button";
+import Colors from "constants/Colors";
+import { RouteProp } from "@react-navigation/native";
+import { ParamList } from "navigation/tabs/types";
+import { StackNavigationProp } from "@react-navigation/stack";
+import { ActivityIndicator } from "react-native-paper";
+import { useMutation, useQuery } from "@apollo/client";
+import { images } from "assets/images";
+import Screen from "components/Screen";
+import Modal from "react-native-modal";
+import { LanguageTranslation } from "utils/LanguageData";
+import { useRecoilState, useRecoilValue, useSetRecoilState } from "recoil";
+import { default as ProgressImage } from "react-native-image-progress";
+import {
+  LanguageData,
+  LoggedInUserId,
+  ObjectTypeData,
+  PhotoUploadParams,
+} from "services/state";
+import Typography from "constants/Typography";
+import { AddAttributes, CreateObject } from "modules/Objects";
+import { COMPLETE_USER_ACTION_WITH_OBJECT } from "modules/Actions";
+import {
+  GET_PROGRAM_TRACKS,
+  GET_PROGRAM_TRACK_ACTIONS,
+  GET_SINGLE_TRACK_NAME,
+} from "modules/Program";
+import LoadingButton from "components/LoadinButton";
+import { useSegment } from "hooks/useSegment";
+import { analytics } from "services/analytics";
 
 interface Props {
-  route: RouteProp<ParamList, 'MoreInfoActionDetail'>;
-  navigation: StackNavigationProp<ParamList, 'MoreInfoActionDetail'>;
+  route: RouteProp<ParamList, "MoreInfoActionDetail">;
+  navigation: StackNavigationProp<ParamList, "MoreInfoActionDetail">;
 }
 
 const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
@@ -51,20 +73,18 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
   const { Segment } = useSegment();
   const { loading, data } = useQuery(OBJECT_CREATION_ACTION_ITEMS, {
     variables: { actionId: actionId },
+    
     fetchPolicy: 'network-only',
-  });
+  });  
 
   const [createTree] = useMutation(CreateObject, {
     refetchQueries: [{ query: OBJECT_LIST }],
   });
 
-  const { data: singleTrackdata } = useQuery(
-    GET_SINGLE_TRACK_NAME,
-    {
-      variables: { trackId },
-      fetchPolicy: 'no-cache',
-    }
-  );
+  const { data: singleTrackdata } = useQuery(GET_SINGLE_TRACK_NAME,{
+    variables: { trackId },
+    fetchPolicy: "no-cache",
+  });
   const [addAtributes] = useMutation(AddAttributes, {
     refetchQueries: [{ query: OBJECT_LIST }],
   });
@@ -77,22 +97,22 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
     );
     item = { ...item, attributeId: dataIs?.id };
     if (dataIs?.name === "tree maturity") {
-      setSelectMatureTree(item)
+      setSelectMatureTree(item);
     }
     if (selectedSpecies?.length > 0) {
-        selectedSpecies[dataIs?.attrOrder - 1] = item;
-        setselectedSpecies([...selectedSpecies]);
+      selectedSpecies[dataIs?.attrOrder - 1] = item;
+      setselectedSpecies([...selectedSpecies]);
     } else {
-        selectedSpecies[0] = item;
-        setselectedSpecies([...selectedSpecies]);
+      selectedSpecies[0] = item;
+      setselectedSpecies([...selectedSpecies]);
     }
-      let arrayIs:any = [];
-      selectedSpecies?.map((item:any)=> {
-        if(item){
-          arrayIs.push(item);
-        }
-      })
-      setselectedSpecies([...arrayIs]);
+    let arrayIs: any = [];
+    selectedSpecies?.map((item: any) => {
+      if (item) {
+        arrayIs.push(item);
+      }
+    });
+    setselectedSpecies([...arrayIs]);
   };
 
   const handleValue = (attributeList: any) => {
@@ -102,22 +122,26 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
     return data?.name;
   };
 
+
   useEffect(() => {
     if (!loading && data) {
-      const objectData = objectTypeData?.find(
+      let objectData = objectTypeData?.find(
         (item: any) => item?.name === data?.action?.objectType?.name
       );
       if (objectData) {
-        setObjectType(objectData);
+        let dataIs = {...objectData, name: data?.action?.objectType?.localeStrings?.name?.toString()}
+        setObjectType(dataIs);
       }
       const uploadExist = data?.action?.actionItems?.nodes?.find(
-        ({ itemType: { slug } }:any) => slug === 'update-object-avatar-image'
+        ({ itemType: { slug } }: any) => slug === "update-object-avatar-image"
       );
       if (uploadExist) {
         setImageAvatar({ ...uploadExist, url: stepData?.image?.url });
       }
       setSpecies(
-        data?.action?.objectType?.attrs?.nodes?.filter((item: any) => item?.values?.nodes?.length > 0)
+        data?.action?.objectType?.attrs?.nodes?.filter(
+          (item: any) => item?.values?.nodes?.length > 0
+        )
       );
     }
   }, [data, loading]);
@@ -138,7 +162,7 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
           title: imageAvatar?.localeStrings?.name,
         };
         photoUploadParam(paramsValues);
-        navigation.navigate('DetailPhotoUpload', {
+        navigation.navigate("DetailPhotoUpload", {
           stepDataObject: stepData,
           selectMatureTree,
           simplePhotoUplloading: true,
@@ -148,7 +172,7 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
         let treeIdIs: any;
         await createTree({
           variables: {
-            name: treeName || 'Apple',
+            name: treeName || "Apple",
             typeId: objectType?.id,
             trackId: trackId,
           },
@@ -168,45 +192,50 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
           });
         });
         await completeUserAction({
-          variables: { objectId: treeIdIs,userActionItemId: userActionList[0]?.id },
+          variables: {
+            objectId: treeIdIs,
+            userActionItemId: userActionList[0]?.id,
+          },
           refetchQueries: [GET_PROGRAM_TRACK_ACTIONS, GET_PROGRAM_TRACKS],
         });
-        analytics.track('action item - object creation completed', {
+        analytics.track("action item - object creation completed", {
           actionTitle: stepData?.action?.localeStrings?.title,
           actionItemDescription: stepData?.localeStrings?.description,
           actionObjectTypeAssocation: objectType?.name,
           objectAttributeOrder_1_Value: selectedSpecies[0]?.name,
           objectAttributeOrder_2_Value: selectedSpecies[1]?.name,
-          objectAttributeOrder_3_Value: selectedSpecies[2]?.name || '',
+          objectAttributeOrder_3_Value: selectedSpecies[2]?.name || "",
         });
         Segment?.cio?.track(loggedInUserId, {
-          name: 'action item - object creation completed', data: {
+          name: "action item - object creation completed",
+          data: {
             actionTitle: stepData?.action?.localeStrings?.title,
             actionItemDescription: stepData?.localeStrings?.description,
             actionObjectTypeAssocation: objectType?.name,
             objectAttributeOrder_1_Value: selectedSpecies[0]?.name,
             objectAttributeOrder_2_Value: selectedSpecies[1]?.name,
-            objectAttributeOrder_3_Value: selectedSpecies[2]?.name || '',
-          }
+            objectAttributeOrder_3_Value: selectedSpecies[2]?.name || "",
+          },
         });
-        if (selectMatureTree !== '') {
+        if (selectMatureTree !== "") {
           Segment?.cio?.track(loggedInUserId, {
-            name: 'action completion - tree registered', data: {
+            name: "action completion - tree registered",
+            data: {
               action_program_name: singleTrackdata?.track?.name,
               tree_maturity: selectMatureTree?.name,
-            }
+            },
           });
-          analytics.track('action completion - tree registered', {
-            'action_program_name': singleTrackdata?.track?.name,
+          analytics.track("action completion - tree registered", {
+            action_program_name: singleTrackdata?.track?.name,
             tree_maturity: selectMatureTree?.name,
           });
         }
 
         setLoadingMutation(false);
-        navigation.replace('RegisterSuccessScreen');
+        navigation.replace("RegisterSuccessScreen");
       }
     } else {
-      alert('Select Attributes first');
+      alert("Select Attributes first");
     }
   };
 
@@ -220,16 +249,20 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   useEffect(() => {
-    if (stepData?.action?.localeStrings?.title || stepData?.localeStrings?.description) {
-      analytics.track('action item - object creation started', {
+    if (
+      stepData?.action?.localeStrings?.title ||
+      stepData?.localeStrings?.description
+    ) {
+      analytics.track("action item - object creation started", {
         actionTitle: stepData?.action?.localeStrings?.title,
         actionItemDescription: stepData?.localeStrings?.description,
       });
       Segment?.cio?.track(loggedInUserId, {
-        name: 'action item - object creation started', data: {
+        name: "action item - object creation started",
+        data: {
           actionTitle: stepData?.action?.localeStrings?.title,
           actionItemDescription: stepData?.localeStrings?.description,
-        }
+        },
       });
     }
   }, [stepData]);
@@ -237,16 +270,28 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
     <Screen style={styles.mainContainer}>
       <KeyboardAvoidingView
         style={{ flex: 1 }}
-        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
       >
-        <ScrollView keyboardShouldPersistTaps="always" contentContainerStyle={styles.container}>
+        <ScrollView
+          keyboardShouldPersistTaps="always"
+          contentContainerStyle={styles.container}
+        >
           <TouchableOpacity onPress={backNavigation} style={styles.backButton}>
-            <Image source={images.backIcon} style={{ tintColor: Colors.mainlyGreen }} />
+            <Image
+              source={images.backIcon}
+              style={{ tintColor: Colors.mainlyGreen }}
+            />
           </TouchableOpacity>
-          <Text style={styles.title}>{stepDataGardenValue?.localeStrings?.richDescription}</Text>
-          <Text style={styles.des}>{stepDataGardenValue?.localeStrings?.richCompletionConfirmation}</Text>
+          <Text style={styles.title}>
+            {stepDataGardenValue?.localeStrings?.richDescription}
+          </Text>
+          <Text style={styles.des}>
+            {stepDataGardenValue?.localeStrings?.richCompletionConfirmation}
+          </Text>
           <ProgressImage
-            renderIndicator={() => <ActivityIndicator color={Colors.boldGreenGround} />}
+            renderIndicator={() => (
+              <ActivityIndicator color={Colors.boldGreenGround} />
+            )}
             resizeMode="contain"
             style={styles.img}
             source={{ uri: stepDataGardenValue?.image?.url }}
@@ -258,9 +303,9 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
                 label={
                   objectType?.name
                     ? `${LanguageTranslation(
-                      'NAME_YOUR',
-                      language[0]
-                    )} ${objectType?.name.toLowerCase()}`
+                        "NAME_YOUR",
+                        language[0]
+                      )} ${objectType?.name.toLowerCase()}`
                     : null
                 }
                 style={[styles.input, Typography.Bodyregular]}
@@ -277,41 +322,56 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
               />
               {!loading && Species
                 ? Species?.map((item: any, index: any) => (
-                  <TouchableOpacity key={item?.id} onPress={() => getAttributeOrder(index, item)} style={{ marginTop: 20 }}>
-                    <TextInput
-                      label={item?.label}
-                      onTouchStart={() => getAttributeOrder(index, item)}
-                      mode="outlined"
-                      style={[styles.inputOne, Typography.Bodyregular]}
-                      right={
-                        <TextInput.Icon
-                          name={() => <AntDesign name="caretdown" color="#5F6368" size={12} />}
-                          onPress={() => getAttributeOrder(index, item)}
-                        />
-                      }
-                      value={handleValue(item?.values)}
-                      placeholder={item?.label}
-                      placeholderTextColor={Colors.black}
-                      editable={false}
-                      theme={{
-                        colors: {
-                          primary: Colors.boldBlue,
-                          text: Colors.black,
-                          background: Colors.waterGreen,
-                          placeholder: Colors.iconGray,
-                        },
-                      }}
-                    />
-                  </TouchableOpacity>
-                ))
+                    <TouchableOpacity
+                      key={item?.id}
+                      onPress={() => getAttributeOrder(index, item)}
+                      style={{ marginTop: 20 }}
+                    >
+                      <TextInput
+                        label={item?.label}
+                        onTouchStart={() => getAttributeOrder(index, item)}
+                        mode="outlined"
+                        style={[styles.inputOne, Typography.Bodyregular]}
+                        right={
+                          <TextInput.Icon
+                            name={() => (
+                              <AntDesign
+                                name="caretdown"
+                                color="#5F6368"
+                                size={12}
+                              />
+                            )}
+                            onPress={() => getAttributeOrder(index, item)}
+                          />
+                        }
+                        value={handleValue(item?.values)}
+                        placeholder={item?.label}
+                        placeholderTextColor={Colors.black}
+                        editable={false}
+                        theme={{
+                          colors: {
+                            primary: Colors.boldBlue,
+                            text: Colors.black,
+                            background: Colors.waterGreen,
+                            placeholder: Colors.iconGray,
+                          },
+                        }}
+                      />
+                    </TouchableOpacity>
+                  ))
                 : null}
-              <Modal isVisible={visible} onBackButtonPress={() => setVisible(false)} onBackdropPress={() => setVisible(false)} onDismiss={() => setVisible(false)}>
+              <Modal
+                isVisible={visible}
+                onBackButtonPress={() => setVisible(false)}
+                onBackdropPress={() => setVisible(false)}
+                onDismiss={() => setVisible(false)}
+              >
                 <View style={styles.modal}>
                   <Center style={{ flex: 1 }}>
                     {!loading && specificSpecies ? (
                       <FlatList
                         data={specificSpecies}
-                        style={{ width: '100%' }}
+                        style={{ width: "100%" }}
                         keyExtractor={(item: { id: string }) => item.id}
                         showsVerticalScrollIndicator={false}
                         renderItem={({ item }: any) => (
@@ -322,11 +382,16 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
                             >
                               <Text style={styles.children}>{item?.name}</Text>
                             </TouchableOpacity>
-                            <View style={{ borderColor: '#212121', borderWidth: 0.5, width: '100%' }} />
+                            <View
+                              style={{
+                                borderColor: "#212121",
+                                borderWidth: 0.5,
+                                width: "100%",
+                              }}
+                            />
                           </>
                         )}
                       />
-
                     ) : (
                       <ActivityIndicator color={Colors.warmNaturalType} />
                     )}
@@ -337,15 +402,18 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
                 <LoadingButton containerStyle={styles.button} />
               ) : (
                 <Button
-                  disabled={treeName === '' && true}
+                  disabled={treeName === "" && true}
                   style={styles.button}
-                  label={`${LanguageTranslation('NEXT', language[0])}`}
+                  label={`${LanguageTranslation("NEXT", language[0])}`}
                   onPress={() => updateImage()}
                 />
               )}
             </>
           ) : (
-            <ActivityIndicator style={{ marginTop: 100 }} color={Colors.boldGreenGround} />
+            <ActivityIndicator
+              style={{ marginTop: 100 }}
+              color={Colors.boldGreenGround}
+            />
           )}
         </ScrollView>
       </KeyboardAvoidingView>
@@ -369,7 +437,7 @@ const styles = StyleSheet.create({
     ...Typography.HeadingMedium,
     color: Colors.primaryGround900,
     marginTop: 13,
-    textAlign: 'center',
+    textAlign: "center",
   },
   des: {
     ...Typography.Bodyregular,
@@ -384,7 +452,7 @@ const styles = StyleSheet.create({
     height: 55,
   },
   img: {
-    width: '100%',
+    width: "100%",
     height: 232,
     marginTop: 40,
   },
@@ -394,9 +462,9 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.lightGreen,
   },
   buttonSelection: {
-    width: '100%',
+    width: "100%",
     paddingLeft: 13,
-    justifyContent: 'center',
+    justifyContent: "center",
     height: 45,
   },
   children: {
@@ -407,7 +475,6 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     backgroundColor: Colors.faloralWhite,
     height: 600,
-
   },
 });
 

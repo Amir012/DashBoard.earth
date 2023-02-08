@@ -10,7 +10,7 @@ import React, { useState } from "react";
 import { styles } from "./styles";
 import { Avatar } from "react-native-paper";
 import { LanguageTranslation } from "utils/LanguageData";
-import { LanguageData,} from "services/state";
+import { LanguageData } from "services/state";
 import { useRecoilValue } from "recoil";
 
 interface Props {
@@ -21,7 +21,7 @@ interface Props {
 const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
 
-  const data = ([
+  const data = [
     {
       id: "1",
       title: "City Plants",
@@ -56,7 +56,7 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
         "This is a description of LA Waterkeeper. Explore their paths. Longer description",
       logo: require("../../assets/images/Group12.png"),
     },
-  ]);
+  ];
   const HeaderList = () => {
     return (
       <View style={styles.headercontainer}>

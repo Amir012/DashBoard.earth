@@ -29,6 +29,9 @@ export const OBJECT_CREATION_ACTION_ITEMS = gql`
       objectType {
         id
         name
+        localeStrings{
+          name
+        }
         attrs: objectTypeAttributes(
           orderBy: ATTR_ORDER_ASC
           filter: { attrOrder: { greaterThan: 0 } }
