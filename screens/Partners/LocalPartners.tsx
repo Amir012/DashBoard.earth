@@ -73,19 +73,24 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
       setPartnerList(localPartnerData?.organizationProfiles?.nodes);
       setPartnerListLoading(false);
     }
+  },[localPartnerData])
+
+  useEffect(()=> {
+    console.log(ParamsList)
     if(!IsOrganizationJoin && localPartnerData?.organizationProfiles?.nodes?.length > 0 && ParamsList){
       if(ParamsList && ParamsList?.orgHomePage){
         let exist = localPartnerData?.organizationProfiles?.nodes?.find((item:any)=> item?.organization?.id === ParamsList?.orgHomePage)
         if(exist){
-          navigation.navigate("IndividualPartner", { data:exist, deepLink: ParamsList });
+          setTimeout(() => {
+            navigation.navigate("IndividualPartner", { data:exist, deepLink: ParamsList });
+          }, 1000);
         }else{
           SetBranchDeepLink(true);
           setPartnerExist(true);
         }
       }
     }
-
-  },[localPartnerData, ParamsList])
+  },[localPartnerData])
 
   return (
     <View style={styles.conntainer}>

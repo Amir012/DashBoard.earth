@@ -363,6 +363,9 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
           await getUserTrack({variables: { userId: loggedInUserId }})
           await trackName({ variables: { trackId: trackIdIS } });
           await getTrackName({ variables: { trackId: trackIdIS } });
+        } 
+        else if(ParamsList?.orgHomePage){
+          await getUserTrack({variables: { userId: loggedInUserId }})
         }
       })();
     }

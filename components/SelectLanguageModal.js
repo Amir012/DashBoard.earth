@@ -38,14 +38,14 @@ export default function SelectLanguageModal({ Navigation, Visibility, onPressBac
   const handleEnglish = () => {
     (async () => {
       await AsyncStorage.setItem('Language', 'en-us');
-      analytics.track('selected language onboarding', {
+      analytics.track('selected_language_onboarding', {
         selected_language: 'en-us',
       });
       analytics.getPeople().set({
         selected_language: 'en-us',
       });
       Segment?.cio?.trackAnonymous({
-        name: 'Selected language onboarding',
+        name: 'selected_language_onboarding',
         data: {
           'Selected language': 'en-us',
         }
