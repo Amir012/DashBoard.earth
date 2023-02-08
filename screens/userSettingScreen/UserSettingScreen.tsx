@@ -63,19 +63,19 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
   const handleEnglish = () => {
     (async () => {
       await AsyncStorage.setItem('Language', 'en-us');
-      analytics.track('selected language user settings', {
-        'language code': 'en-us',
+      analytics.track('language_selected_settings', {
+        'language_code': 'en-us',
       });
       analytics.getPeople()?.set({
-        'language code': 'en-us',
+        'language_code': 'en-us',
       });
       Segment?.cio?.identify(loggedInUserId, {
-        'language code': 'en-us',
+        'language_code': 'en-us',
         email: loggedInUserEmail
       });
       Segment?.cio?.track(loggedInUserId, {
-        name: 'selected language user settings', data: {
-          'language code': 'en-us',
+        name: 'language_selected_settings', data: {
+          'language_code': 'en-us',
         }
       });
       setLanguage('en-us');
@@ -88,19 +88,19 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
   const handleSpenish = () => {
     (async () => {
       await AsyncStorage.setItem('Language', 'es-mx');
-      analytics.track('selected language user settings', {
-        'language code': 'es-mx',
+      analytics.track('language_selected_settings', {
+        'language_code': 'es-mx',
       });
       analytics.getPeople().set({
-        'language code': 'es-mx',
+        'language_code': 'es-mx',
       });
       Segment?.cio?.identify(loggedInUserId, {
-        'language code': 'es-mx',
+        'language_code': 'es-mx',
         email: loggedInUserEmail
       });
       Segment?.cio?.track(loggedInUserId, {
-        name: 'selected language user settings', data: {
-          'language code': 'es-mx',
+        name: 'language_selected_settings', data: {
+          'language_code': 'es-mx',
         }
       });
       setLanguage('es-mx');

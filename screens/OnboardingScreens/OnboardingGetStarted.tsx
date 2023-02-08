@@ -15,15 +15,8 @@ import { useSegment } from "hooks/useSegment";
 import { styles } from "./styles";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useLazyQuery, useQuery } from "@apollo/client";
-import {
-  LanguageData,
-  TrackTypeData,
-  BranchParamsList,
-} from "services/state";
-import {
-  GET_LANGUAGE_VARIABLES,
-  GET_TRACK_TYPES,
-} from "modules/Actions";
+import { LanguageData, TrackTypeData, BranchParamsList } from "services/state";
+import { GET_LANGUAGE_VARIABLES, GET_TRACK_TYPES } from "modules/Actions";
 
 interface Props {
   navigation: any;
@@ -68,10 +61,7 @@ const OnboardingWelcome: React.FC<Props> = ({ navigation }) => {
     AsyncStorage.getItem("Language").then(async (data) => {
       if (isMounted) {
         if (data) {
-          if (
-            data === "en" ||
-            data.toLocaleLowerCase() === "en-us"
-          ) {
+          if (data === "en" || data.toLocaleLowerCase() === "en-us") {
             await AsyncStorage.setItem("Language", "en-us");
             callLanguageApi("en-us");
           } else {
@@ -89,8 +79,10 @@ const OnboardingWelcome: React.FC<Props> = ({ navigation }) => {
           });
         }
       }
-    })
-    return () => { isMounted = false };
+    });
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   useEffect(() => {
@@ -105,11 +97,11 @@ const OnboardingWelcome: React.FC<Props> = ({ navigation }) => {
   };
 
   const handlePress = () => {
-    analytics.track("Clicked get started");
+    analytics.track("get_started_clicked");
     Segment?.cio?.trackAnonymous({
-      name: "Clicked get started",
+      name: "get_started_clicked",
     });
-    if (ParamsList?.trackId || ParamsList?.actionId) {
+    if (ParamsList?.orgHomePage || ParamsList?.trackId || ParamsList?.actionId) {
       navigation.navigate("SignUp");
     } else {
       navigation.navigate("Onboarding1");
@@ -117,9 +109,9 @@ const OnboardingWelcome: React.FC<Props> = ({ navigation }) => {
   };
 
   const handleNonResident = () => {
-    analytics.track("onboarding - clicked not an LA resident");
+    analytics.track("onboarding_not_an_LA_resident_clicked");
     Segment?.cio?.trackAnonymous({
-      name: "onboarding - clicked not an LA resident",
+      name: "onboarding_not_an_LA_resident_clicked",
     });
     navigation.navigate("OnboardingCityScreen", { key: "NonLA" });
   };
@@ -144,7 +136,7 @@ const OnboardingWelcome: React.FC<Props> = ({ navigation }) => {
               right
               title={"DASHBOARD.EARTH"}
               onPressLangugae={handleLanguage}
-              onPressBack={() => { }}
+              onPressBack={() => {}}
             />
             <SelectLanguageModal
               Visibility={languageSelection}

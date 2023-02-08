@@ -30,6 +30,7 @@ import {
 import { useRecoilValue, useSetRecoilState } from "recoil";
 import { useQuery } from "@apollo/client";
 import { GET_GROUPS, GET_USER_JOINED_TRACKS } from "modules/Program";
+import TitleText from "components/TitleText";
 interface Props {
   navigation: any;
   route: any;
@@ -65,11 +66,10 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
       );
       if (exist) {
         navigation.navigate("PathPreview", { param: exist, GroupsData });
-      }
-      else{
+      } else {
         SetBranchDeepLink(true);
         setTrackExist(true);
-    }
+      }
     }
   }, [trackListUnique, deepLink]);
 
@@ -145,6 +145,15 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
     fetchPolicy: "no-cache",
   });
 
+  const getOrgName = (orgName: any) => {
+    const array = orgName?.split(" ");
+    let combinedText = array[0]?.charAt(0)?.toUpperCase();
+    if (array[1]) {
+      combinedText = combinedText + array[1]?.charAt(0)?.toUpperCase();
+    }
+    return combinedText;
+  };
+
   const HeaderList = () => {
     return (
       <View style={styles.headercontainer}>
@@ -153,7 +162,7 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
           style={styles.BackgroundImage}
           source={require("../../assets/images/Backgroudn_holding_shape.png")}
         >
-          <View style={{ paddingHorizontal: 26 }}>
+          <View style={{ paddingHorizontal: 26, marginTop: 30 }}>
             <TouchableOpacity
               style={styles.backButton}
               onPress={() => navigation.goBack()}
@@ -166,10 +175,22 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
           </View>
         </ImageBackground>
         <View style={styles.avtarImage}>
-          <Avatar.Image
-            size={70}
-            source={{ uri: track?.organization?.profilePicture?.url }}
-          />
+          {track?.organization?.profilePicture?.url ? (
+            <ProgressImage
+              renderIndicator={() => (
+                <ActivityIndicator color={Colors.black} size="small" />
+              )}
+              borderRadius={100}
+              style={styles.animatedImage}
+              source={{ uri: track?.organization?.profilePicture?.url }}
+            />
+          ) : (
+            <View style={styles.titleView}>
+              <TitleText style={styles.nameTitle}>
+                {getOrgName(track?.name)}
+              </TitleText>
+            </View>
+          )}
         </View>
         <View style={styles.individualDescription}>
           <Text style={styles.individualTextTitle}>{track?.description}</Text>

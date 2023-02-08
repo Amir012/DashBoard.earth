@@ -285,12 +285,13 @@ import {
   LanguageData,
   LoggedInUserEmail,
   LoggedInUserId,
+  partnerTrackAvaiable,
   UserSavedLocationWithBound,
 } from "services/state";
 import { useRecoilValue, useSetRecoilState } from "recoil";
 import CustomeLoadingButton from "components/CustomeLoadingButton";
 import { styles } from "./styles";
-import { GET_USER_LOCATION } from "modules/Program";
+import { AVAILABLE_PATH, GET_USER_LOCATION } from "modules/Program";
 import CustomForgotButton from "./component/CustomForgotButton";
 import * as Notifications from "expo-notifications";
 import TitleText from "components/TitleText";
@@ -305,7 +306,12 @@ import {
   GoogleSignin,
   statusCodes,
 } from "@react-native-google-signin/google-signin";
-import { AccessToken, Profile, LoginManager,AppEventsLogger } from "react-native-fbsdk-next";
+import {
+  AccessToken,
+  Profile,
+  LoginManager,
+  AppEventsLogger,
+} from "react-native-fbsdk-next";
 import {
   useAuthRequest,
   makeRedirectUri,
@@ -331,6 +337,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
   const [faceBookLoginSuccess, setFaceBookLoginSuccess] = useState(false);
   const setUserId = useSetRecoilState(LoggedInUserId);
   const setUserEmail = useSetRecoilState(LoggedInUserEmail);
+  const setPartnerTrackAvaiable = useSetRecoilState(partnerTrackAvaiable);
   const setUserSavedLocationWithBound = useSetRecoilState(
     UserSavedLocationWithBound
   );
@@ -339,14 +346,21 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
   const notFilled = password.length === 0 || email.length === 0;
   const client = useApolloClient();
 
+  const [availablePath, { data: availAblePartnerTrack }] = useLazyQuery(
+    AVAILABLE_PATH,
+    {
+      fetchPolicy: "network-only",
+    }
+  );
+
   const signUpEvent = (eventName: any, source: any) => {
     analytics.track(eventName, {
-      "authentication source": source,
+      authentication_source: source,
     });
     Segment?.cio?.trackAnonymous({
       name: eventName,
       data: {
-        "authentication source": source,
+        authentication_source: source,
       },
     });
   };
@@ -354,7 +368,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
   useEffect(() => {
     if (faceBookLoginSuccess) {
       (async () => {
-        let EMAIL:any;
+        let EMAIL: any;
         if (Platform.OS === "android") {
           let token = await AccessToken.getCurrentAccessToken();
           const response = await fetch(
@@ -385,18 +399,18 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
 
   const facebookLogin = async () => {
     try {
-      signUpEvent("clicked sign in with", "Facebook");
+      signUpEvent("sign_in_with_clicked", "Facebook");
       setFaceBookLoading(true);
-        AppEventsLogger.logPurchase(15, 'USD',);
+      AppEventsLogger.logPurchase(15, "USD");
       LoginManager.logOut();
       if (Platform.OS === "android") {
-        LoginManager.setLoginBehavior("web_only")
+        LoginManager.setLoginBehavior("web_only");
       }
       await LoginManager.logInWithPermissions(["public_profile", "email"])
         .then(async (result: any) => {
           if (result.isCancelled) {
             setFaceBookLoading(false);
-          }else{
+          } else {
             setFaceBookLoginSuccess(true);
           }
         })
@@ -422,20 +436,22 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
       setEmailError(LanguageTranslation("email_incorrect_format", language));
       return;
     }
-    signUpEvent("clicked sign in with", "Email");
+    signUpEvent("sign_in_with_clicked", "Email");
     login({ variables: { email, password } });
   }, [email, password]);
 
   useEffect(() => {
     if (socialLoginError?.toString() === "Error: ACCOUNT_NOT_EXISTS") {
-      alert(LanguageTranslation("SOCIAL_LOG_IN_NO_ACCOUNT_SUB_TITLE", language));
+      alert(
+        LanguageTranslation("SOCIAL_LOG_IN_NO_ACCOUNT_SUB_TITLE", language)
+      );
       navigation?.replace("SignUpSocialScreen");
     }
   }, [socialLoginError]);
 
   const appleLogin = async () => {
     try {
-      signUpEvent("clicked sign in with", "Apple");
+      signUpEvent("sign_in_with_clicked", "Apple");
       const credential = await AppleAuthentication.signInAsync({
         requestedScopes: [
           AppleAuthentication.AppleAuthenticationScope.FULL_NAME,
@@ -497,7 +513,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
 
   const googleLogin = async () => {
     setGoogleLoading(true);
-    signUpEvent("clicked sign in with", "Google");
+    signUpEvent("sign_in_with_clicked", "Google");
     signIn();
   };
 
@@ -525,6 +541,20 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
   }, [loginResponseSimple, socialLoginResponse]);
 
   useEffect(() => {
+    if(availAblePartnerTrack){
+      if (availAblePartnerTrack?.tracks?.totalCount > 0) {
+        setPartnerTrackAvaiable(true);
+        setLoading(false);
+        navigation.replace("Root");
+      } else {
+        setPartnerTrackAvaiable(false);
+        setLoading(false);
+        navigation.replace("Root");
+      }
+    }
+  }, [availAblePartnerTrack]);
+
+  useEffect(() => {
     if (locationData && !locationLoading && userData) {
       setUserSavedLocationWithBound(locationData);
       Segment?.cio?.identify(userData?.getCurrentUser?.id, {
@@ -532,8 +562,15 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
         last_name: userData?.getCurrentUser?.userSetting?.lastName,
         email: email,
       });
-      setLoading(false);
-      navigation.replace("Root");
+      availablePath({
+        variables: {
+          location: {
+            type: "Point",
+            coordinates: locationData?.userSettings?.nodes[0]?.location?.geojson
+              ?.coordinates || [0, 0],
+          },
+        },
+      });
     }
   }, [locationData, locationLoading, userData]);
 
@@ -583,18 +620,18 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
         let permission: any;
         let token: any = "";
         let platform: any = Platform.OS;
-        try{
+        try {
           permission = await Notifications?.requestPermissionsAsync();
           console.log(permission, " permission");
           token = (await Notifications?.getDevicePushTokenAsync()).data;
           console.log(token, " token");
-          }catch(error){
-            console.log(token, " token");
-          }
+        } catch (error) {
+          console.log(token, " token");
+        }
         if (permission?.status === "granted") {
           analytics.getPeople().set({ $notifcations_preferences: "yes" });
           Segment?.cio?.identify(userId, {
-            "notifcations settings": "yes",
+            notifcations_settings: "yes",
             push_token: token || "",
             email: email,
           });
@@ -604,7 +641,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
         } else if (permission?.status === "denied") {
           analytics.getPeople().set({ $notifcations_preferences: "no" });
           Segment?.cio?.identify(userId, {
-            "notifcations settings": "no",
+            notifcations_settings: "no",
             push_token: token || "",
             email: email,
           });
@@ -617,13 +654,13 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
           },
         });
         if (sourceLogin) {
-          analytics.track("successful sign in", {
-            "authentication source": sourceLogin,
+          analytics.track("ssigned_in_successfully", {
+            authentication_source: sourceLogin,
           });
           Segment?.cio?.track(userId, {
-            name: "successful sign in",
+            name: "signed_in_successfully",
             data: {
-              "authentication source": sourceLogin,
+              authentication_source: sourceLogin,
             },
           });
         }

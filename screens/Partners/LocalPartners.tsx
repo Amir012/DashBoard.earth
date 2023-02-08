@@ -1,18 +1,14 @@
-import {
-  FlatList,
-  Text,
-  View,
-  TouchableOpacity,
-} from "react-native";
+import { FlatList, Text, View, TouchableOpacity } from "react-native";
 import React, { useEffect, useState } from "react";
 import { styles } from "./styles";
 import Button from "components/Button";
 import { Avatar } from "react-native-paper";
+import { default as ProgressImage } from "react-native-image-progress";
 import { LanguageTranslation } from "utils/LanguageData";
 import { useRecoilState, useRecoilValue, useSetRecoilState } from "recoil";
 import { GET_LOCAL_PARTNERS_DATA } from "modules/Program";
 import { useQuery } from "@apollo/client";
-import { ActivityIndicator } from 'react-native-paper';
+import { ActivityIndicator } from "react-native-paper";
 import Modal from "react-native-modal";
 import {
   BranchParamsList,
@@ -23,6 +19,7 @@ import {
   UserSavedLocationWithBound,
 } from "services/state";
 import Colors from "constants/Colors";
+import TitleText from "components/TitleText";
 interface Props {
   navigation: any;
   route: any;
@@ -35,7 +32,9 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
   const [partnerListLoading, setPartnerListLoading] = useState(true);
   const [partnerExist, setPartnerExist] = useState(false);
   const SetBranchDeepLink = useSetRecoilState(hasBranchDeepLink);
-  const userSavedLocationWithBound = useRecoilValue<any>(UserSavedLocationWithBound);
+  const userSavedLocationWithBound = useRecoilValue<any>(
+    UserSavedLocationWithBound
+  );
   const ParamsList = route?.params?.ParamsList;
   const IsOrganizationJoin = useRecoilValue(organizationJoin);
 
@@ -46,13 +45,13 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
         type: "Point",
         coordinates: userSavedLocationWithBound?.userSettings?.nodes[0]
           ?.location?.geojson?.coordinates || [0, 0],
-      }
+      },
     },
     fetchPolicy: "no-cache",
   });
-  
+
   const HandleNext = (item: any) => {
-    navigation.navigate("IndividualPartner", { data:item });
+    navigation.navigate("IndividualPartner", { data: item });
   };
 
   const HeaderList = () => {
@@ -68,79 +67,117 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
     );
   };
 
-  useEffect(()=> {
-    if(localPartnerData){
-      let sortedNames = localPartnerData?.organizationProfiles?.nodes.sort(function (a:any, b:any) {
-        let nameA = a?.name.toLowerCase(), nameB = b?.name.toLowerCase();
-        if (nameA < nameB) {
-          return -1;
+  useEffect(() => {
+    if (localPartnerData) {
+      let sortedNames = localPartnerData?.organizationProfiles?.nodes.sort(
+        function (a: any, b: any) {
+          let nameA = a?.name.toLowerCase(),
+            nameB = b?.name.toLowerCase();
+          if (nameA < nameB) {
+            return -1;
+          }
+          if (nameA > nameB) {
+            return 1;
+          }
+          return 0;
         }
-        if (nameA > nameB) {
-          return 1;
-        }
-        return 0;
-      });
+      );
       setPartnerList(sortedNames);
       setPartnerListLoading(false);
     }
-  },[localPartnerData])
+  }, [localPartnerData]);
 
-  useEffect(()=> {
-    if(!IsOrganizationJoin && localPartnerData?.organizationProfiles?.nodes?.length > 0 && ParamsList){
-      if(ParamsList && ParamsList?.orgHomePage){
-        let exist = localPartnerData?.organizationProfiles?.nodes?.find((item:any)=> item?.organization?.id === ParamsList?.orgHomePage)
-        if(exist){
+  useEffect(() => {
+    if (
+      !IsOrganizationJoin &&
+      localPartnerData?.organizationProfiles?.nodes?.length > 0 &&
+      ParamsList
+    ) {
+      if (ParamsList && ParamsList?.orgHomePage) {
+        let exist = localPartnerData?.organizationProfiles?.nodes?.find(
+          (item: any) => item?.organization?.id === ParamsList?.orgHomePage
+        );
+        if (exist) {
           setTimeout(() => {
-            navigation.navigate("IndividualPartner", { data:exist, deepLink: ParamsList });
+            navigation.navigate("IndividualPartner", {
+              data: exist,
+              deepLink: ParamsList,
+            });
           }, 1000);
-        }else{
+        } else {
           SetBranchDeepLink(true);
           setPartnerExist(true);
         }
       }
     }
-  },[localPartnerData,ParamsList])
+  }, [localPartnerData, ParamsList]);
+
+  const getOrgName = (orgName: any) => {
+    const array = orgName?.split(" ");
+    let combinedText = array[0]?.charAt(0)?.toUpperCase();
+    if (array[1]) {
+      combinedText = combinedText + array[1]?.charAt(0)?.toUpperCase();
+    }
+    return combinedText;
+  };
 
   return (
     <View style={styles.conntainer}>
-      {partnerListLoading ?  
-      <ActivityIndicator
-        style={[{ height: '100%', alignSelf:'center' }]}
-        color={Colors.black}
-        size="small"
-      />  :
-      <View style={styles.flatlistoutercontainer}>
-        <FlatList
-          data={partnerList}
-          ListHeaderComponent={HeaderList}
-          ListFooterComponent={<View style={{ height: 70 }} />}
-          showsVerticalScrollIndicator={false}
-          keyExtractor={(item) => item?.id}
-          style={{paddingVertical: 61}}
-          renderItem={({ item }) => (
-              <TouchableOpacity style={styles.flatInercontainer} onPress={() => HandleNext(item)}>
-                  <Avatar.Image
-                    size={45}
+      {partnerListLoading ? (
+        <ActivityIndicator
+          style={[{ height: "100%", alignSelf: "center" }]}
+          color={Colors.black}
+          size="small"
+        />
+      ) : (
+        <View style={styles.flatlistoutercontainer}>
+          <FlatList
+            data={partnerList}
+            ListHeaderComponent={HeaderList}
+            ListFooterComponent={<View style={{ height: 70 }} />}
+            showsVerticalScrollIndicator={false}
+            keyExtractor={(item: any) => item?.id}
+            style={{ paddingVertical: 61 }}
+            renderItem={({ item }: any) => (
+              <TouchableOpacity
+                style={styles.flatInercontainer}
+                onPress={() => HandleNext(item)}
+              >
+                {item?.organization?.profilePicture?.url ? (
+                  <ProgressImage
+                    renderIndicator={() => (
+                      <ActivityIndicator color={Colors.black} size="small" />
+                    )}
+                    borderRadius={100}
+                    style={styles.animatedImage}
                     source={{ uri: item?.organization?.profilePicture?.url }}
                   />
-                  <View style={styles.descriptionText}>
-                    <Text style={styles.flatitemTitle}>{item?.name}</Text>
-                    <Text style={styles.flat_detail_text}>
-                      {item?.description}
-                    </Text>
+                ) : (
+                  <View style={styles.titleView}>
+                    <TitleText style={styles.nameTitle}>
+                      {getOrgName(item?.name)}
+                    </TitleText>
                   </View>
-             
+                )}
+
+                <View style={styles.descriptionText}>
+                  <Text style={styles.flatitemTitle}>{item?.name}</Text>
+                  <Text style={styles.flat_detail_text}>
+                    {item?.description}
+                  </Text>
+                </View>
               </TouchableOpacity>
-          )}
-        />
-      </View>}
+            )}
+          />
+        </View>
+      )}
       <Modal isVisible={partnerExist}>
         <View style={styles.modalContainer}>
           <Text style={styles.modalTitle}>
             {LanguageTranslation("LOCAL_PARTNER_NOT_AVAILABLE", language)}
           </Text>
           <Button
-            label= {"OK"}
+            label={"OK"}
             style={styles.modalBtn}
             onPress={() => setPartnerExist(false)}
           />

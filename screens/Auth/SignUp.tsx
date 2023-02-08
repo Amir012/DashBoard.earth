@@ -261,18 +261,20 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
                 "Distinct ID": userId,
               },
             });
-            analytics.track("onboarding - account creation", {
+            analytics.track("onboarding_account_created", {
               distinct_id: userId,
-              "authentication source" : "Email"
+              language_code: localStoreLanguage ? localStoreLanguage : "",
+              authentication_source: "Email",
+            });
+            Segment?.cio?.track(userId, {
+              name: "onboarding_account_created",
+              data: {
+                language_code: localStoreLanguage ? localStoreLanguage : "",
+                authentication_source: "Email",
+              },
             });
             analytics?.getPeople()?.set({
               "language code": localStoreLanguage,
-            });
-            Segment?.cio?.track(userId, {
-              name: "onboarding - account creation",
-              data: {
-                "authentication source" : "Email"
-              }
             });
             Segment?.cio?.identify(userId, {
               "language code": localStoreLanguage,

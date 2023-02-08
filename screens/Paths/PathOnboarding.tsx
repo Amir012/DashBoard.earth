@@ -1,10 +1,5 @@
 import React, { useEffect, useState } from "react";
-import {
-  View,
-  Text,
-  FlatList,
-  TouchableOpacity,
-} from "react-native";
+import { View, Text, FlatList, TouchableOpacity } from "react-native";
 import { styles } from "./Tabs/styles";
 import Union from "assets/svg/Union.svg";
 import Modal from "react-native-modal";
@@ -19,6 +14,7 @@ import {
 } from "modules/Actions";
 import { useLazyQuery, useQuery } from "@apollo/client";
 import {
+  AVAILABLE_PATH,
   GET_GROUPS,
   GET_PROGRAM_TRACKS,
   GET_SINGLE_ACTION_NAME,
@@ -39,6 +35,7 @@ import {
   UserSavedBounds,
   UserSavedLocation,
   ProgramJoin,
+  partnerTrackAvaiable,
 } from "services/state";
 import { useSegment } from "hooks/useSegment";
 import { analytics } from "services/analytics";
@@ -51,7 +48,7 @@ import Typography from "constants/Typography";
 
 interface Props {
   navigation: any;
-  route: any
+  route: any;
 }
 const PathOnboarding: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
@@ -72,6 +69,7 @@ const PathOnboarding: React.FC<Props> = ({ navigation, route }) => {
   const [loadingTrack, setLoadingTrack] = useState(true);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const setProgrammeJoin = useSetRecoilState(ProgramJoin);
+  const setPartnerTrackAvaiable = useSetRecoilState(partnerTrackAvaiable);
 
   const subTitle = LanguageTranslation("ALL_PATHS_SUBTITLE", language);
   const allPathTitle = LanguageTranslation(
@@ -83,25 +81,41 @@ const PathOnboarding: React.FC<Props> = ({ navigation, route }) => {
     language
   );
 
-  useEffect(()=> {
-    if(route?.params?.screenName){
+  const [availablePath, { data: availAblePartnerTrack }] = useLazyQuery(
+    AVAILABLE_PATH,
+    {
+      fetchPolicy: "network-only",
+    }
+  );
+
+  useEffect(() => {
+    if (route?.params?.screenName) {
       analytics.track("onboarding - complete");
       Segment?.cio?.track(loggedInUserId, { name: "onboarding - complete" });
     }
-  },[route])
+  }, [route]);
+
+  useEffect(() => {
+    if (availAblePartnerTrack?.tracks?.totalCount > 0) {
+      setPartnerTrackAvaiable(true);
+    } else {
+      setPartnerTrackAvaiable(false);
+    }
+  }, [availAblePartnerTrack]);
 
   const handleNavigation = (item: any) => {
     analytics.track("navigation - programs preview", {
       $track_name: item?.localeStrings?.name,
-      $path_owner_name: item?.owner?.displayName
+      $path_owner_name: item?.owner?.displayName,
     });
     Segment?.cio?.track(loggedInUserId, {
-      name: "navigation - programs preview", data: {
-        'Track Name': item?.localeStrings?.name,
-        'Path Owner Name': item?.owner?.displayName
-      }
+      name: "navigation - programs preview",
+      data: {
+        "Track Name": item?.localeStrings?.name,
+        "Path Owner Name": item?.owner?.displayName,
+      },
     });
-    navigation.navigate('PathPreviewScreen', { param: item, GroupsData });
+    navigation.navigate("PathPreviewScreen", { param: item, GroupsData });
   };
 
   const [getProgramtracks, { data, loading }] = useLazyQuery(
@@ -242,6 +256,15 @@ const PathOnboarding: React.FC<Props> = ({ navigation, route }) => {
       if (locationData?.userSettings?.nodes[0]?.bounds) {
         setLocationForBounds(locationData?.userSettings?.nodes[0]?.bounds);
       }
+      availablePath({
+        variables: {
+          location: {
+            type: "Point",
+            coordinates: locationData?.userSettings?.nodes[0]?.location?.geojson
+              ?.coordinates || [0, 0],
+          },
+        },
+      });
       getProgramtracks({
         variables: {
           userId: loggedInUserId,
@@ -269,9 +292,7 @@ const PathOnboarding: React.FC<Props> = ({ navigation, route }) => {
     let finalArray: any = [];
     if (!loading && data) {
       data?.tracks?.nodes?.filter((item: any) => {
-        let existTrack = array?.find(
-          (value: any) => value?.id === item?.id
-        );
+        let existTrack = array?.find((value: any) => value?.id === item?.id);
         if (!existTrack) {
           if (item?.bounds === undefined || item?.bounds === null) {
             array.push(item);
@@ -332,10 +353,11 @@ const PathOnboarding: React.FC<Props> = ({ navigation, route }) => {
                 }
               );
               Segment?.cio?.track(loggedInUserId, {
-                name: 'deep linking - taken through onboarding to unavailable path message', data: {
+                name: "deep linking - taken through onboarding to unavailable path message",
+                data: {
                   $track_name: singleTrackdata?.track?.name,
-                  $action_name: singleActiondata?.action?.title
-                }
+                  $action_name: singleActiondata?.action?.title,
+                },
               });
             } else {
               analytics.track("deep linking - unavailable path message", {
@@ -343,10 +365,11 @@ const PathOnboarding: React.FC<Props> = ({ navigation, route }) => {
                 actionName: singleActiondata?.action?.title,
               });
               Segment?.cio?.track(loggedInUserId, {
-                name: 'deep linking - unavailable path message', data: {
+                name: "deep linking - unavailable path message",
+                data: {
                   $track_name: singleTrackdata?.track?.name,
-                  $action_name: singleActiondata?.action?.title
-                }
+                  $action_name: singleActiondata?.action?.title,
+                },
               });
             }
             SetBranchDeepLink(true);
@@ -375,20 +398,18 @@ const PathOnboarding: React.FC<Props> = ({ navigation, route }) => {
             : "Pick one or more paths to guide your actions and track your impact."}
         </Text>
       </View>
-    )
-  }
+    );
+  };
 
   const getPartnerUser = (item: any, String: string) => {
     let array: any = [];
     if (String === "TrackPatners") {
-      if(item?.owner?.profilePicture){
-        array.push({ ...item?.owner, id: item?.ownerId })
-        item?.partnerTrue?.nodes?.map((a: any, index:any) =>{
-          if(index <3)
-            array.push({ ...a.user, id: a.id })
-          }
-        );
-      }else{
+      if (item?.owner?.profilePicture) {
+        array.push({ ...item?.owner, id: item?.ownerId });
+        item?.partnerTrue?.nodes?.map((a: any, index: any) => {
+          if (index < 3) array.push({ ...a.user, id: a.id });
+        });
+      } else {
         item?.partnerTrue?.nodes?.map((a: any) =>
           array.push({ ...a.user, id: a.id })
         );
@@ -401,10 +422,9 @@ const PathOnboarding: React.FC<Props> = ({ navigation, route }) => {
     return array;
   };
 
-  const checkSvg = (item:any) =>{
-    return item?.icon?.url.substr(
-      item?.icon?.url.length - 3
-  )};
+  const checkSvg = (item: any) => {
+    return item?.icon?.url.substr(item?.icon?.url.length - 3);
+  };
 
   return (
     <View style={styles.morePathMain}>
@@ -412,13 +432,11 @@ const PathOnboarding: React.FC<Props> = ({ navigation, route }) => {
       {loadingTrack ? (
         <ActivityIndicator color={Colors.boldGreenGround} />
       ) : (
-        <View
-          style={styles.morePathScroll}
-        >
+        <View style={styles.morePathScroll}>
           <FlatList
             data={programsList}
             bounces={false}
-            contentContainerStyle={{paddingBottom:30}}
+            contentContainerStyle={{ paddingBottom: 30 }}
             keyExtractor={(item: { id: string }) => item.id}
             ListHeaderComponent={flatListHeader}
             showsVerticalScrollIndicator={false}
@@ -437,39 +455,43 @@ const PathOnboarding: React.FC<Props> = ({ navigation, route }) => {
                     borderTopLeftRadius={15}
                     borderTopRightRadius={15}
                   />
-                  <View style={{ flexDirection: 'row', }}>
-                    <View style={{ width: '70%', }}>
-                    {item?.partnerTrue?.nodes ? (
-                          <TrackPatners
-                            labelStyle={[
-                              {
-                                color: Colors.boldBlue,
-                                textTransform: "capitalize",
-                              },
-                              Typography.memberText,
-                            ]}
-                            completors={getPartnerUser(item, "TrackPatners")}
-                            members
-                            totalCount={
-                              item?.userTracks?.totalCount ?? "undefined"
-                            }
-                          />
-                        ) :
+                  <View style={{ flexDirection: "row" }}>
+                    <View style={{ width: "70%" }}>
+                      {item?.partnerTrue?.nodes ? (
+                        <TrackPatners
+                          labelStyle={[
+                            {
+                              color: Colors.boldBlue,
+                              textTransform: "capitalize",
+                            },
+                            Typography.memberText,
+                          ]}
+                          completors={getPartnerUser(item, "TrackPatners")}
+                          members
+                          totalCount={
+                            item?.userTracks?.totalCount ?? "undefined"
+                          }
+                        />
+                      ) : (
                         <>
-                        {item?.owner?.profilePicture?.url ? 
-                          <View style={styles.indicatorView}>
-                                  <ProgressImage
-                                    renderIndicator={() => (
-                                      <ActivityIndicator color={Colors.warmNaturalType} />
-                                    )}
-                                    borderRadius={100}
-                                    style={styles.animatedImage}
-                                    source={{ uri: item?.owner?.profilePicture?.url }}
+                          {item?.owner?.profilePicture?.url ? (
+                            <View style={styles.indicatorView}>
+                              <ProgressImage
+                                renderIndicator={() => (
+                                  <ActivityIndicator
+                                    color={Colors.warmNaturalType}
                                   />
+                                )}
+                                borderRadius={100}
+                                style={styles.animatedImage}
+                                source={{
+                                  uri: item?.owner?.profilePicture?.url,
+                                }}
+                              />
                             </View>
-                            :null}
+                          ) : null}
                         </>
-                        }
+                      )}
                     </View>
                     <WhoCompleted
                       labelStyle={[
@@ -478,10 +500,7 @@ const PathOnboarding: React.FC<Props> = ({ navigation, route }) => {
                       ]}
                       completors={getPartnerUser(item, "WhoCompleted")}
                       members
-                      totalCount={
-                        item?.userTracks?.totalCount ??
-                        "undefined"
-                      }
+                      totalCount={item?.userTracks?.totalCount ?? "undefined"}
                     />
                   </View>
                   <Text style={styles.morePathTitle}>
