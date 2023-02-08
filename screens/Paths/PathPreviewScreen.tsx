@@ -19,6 +19,7 @@ import {
   LanguageData,
   LoggedInUserEmail,
   LoggedInUserId,
+  organizationJoin,
 } from "services/state";
 import {
   ADD_GROUP_MEMBERSHIP,
@@ -49,6 +50,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
   const GroupsData = route?.params?.GroupsData;
   const { Segment } = useSegment();
   const setDeepLinkModal = useSetRecoilState(deepLinkModal);
+  const setOrganizationJoin = useSetRecoilState(organizationJoin);
   const [alreadyEnrolled, setAlreadyEnrolled] = React.useState(false);
   const [loading, setLoading] = React.useState(false);
   const [groupId, setGroupId] = React.useState(null);
@@ -101,6 +103,22 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   }, [trackData]);
 
+  useEffect(() => {
+    if (Data) {
+      analytics.track("Visited Path Preview", {
+        $track_name: Data?.localeStrings?.name,
+        $view_source: ParamsList?.orgHomePage ? "partner page" : "onboarding page"
+      });
+      Segment?.cio?.track(loggedInUserId, {
+        name: "Visited Path Preview",
+        data: {
+          $track_name: Data?.localeStrings?.name,
+          $view_source: ParamsList?.orgHomePage ? "partner page" : "onboarding page"
+        },
+      });
+    }
+  }, [Data]);
+
   const handleGetStarted = async () => {
     setLoading(true);
     setDisabledMe(false);
@@ -113,7 +131,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
           trackId: Data?.id,
           userId: loggedInUserId,
           joinedAt: new Date(),
-        }
+        },
       })
         .then((response) => {
           if (groupId) {
@@ -124,26 +142,32 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
           setLoading(false);
           setDisabledMe(false);
           analytics.track("program - membership", {
-            "$track_name": Data?.name,
+            $track_name: Data?.name,
             "Path Owner Name": Data?.owner?.displayName,
+            "membership source": ParamsList?.orgHomePage ? "partner page" : "onboarding page"
           });
           Segment?.cio?.track(loggedInUserId, {
             name: "program - membership",
             data: {
-              "$track_name": Data?.name,
+              $track_name: Data?.name,
               "Path Owner Name": Data?.owner?.displayName,
+              "membership source": ParamsList?.orgHomePage ? "partner page" : "onboarding page"
             },
           });
-          if (hasBranchDeepLinkValue === false && ParamsList?.trackId) {
-            setDeepLinkModal(true);
-            navigation.replace("ProgramCongrats", {
-              ProgramDetails: true,
-              data: Data,
-            });
+          if (hasBranchDeepLinkValue === false) {
+            if (ParamsList?.orgHomePage || ParamsList?.trackId) {
+              setOrganizationJoin(true);
+              navigation.replace("ProgramCongrats", {
+                ProgramDetails: true,
+                data: Data,
+              });
+              setDeepLinkModal(true);
+            }
           } else {
             setDeepLinkModal(false);
             navigation.replace("ProgramCongrats", { data: Data });
           }
+          33;
         })
         .catch((error) => {
           setLoading(false);
@@ -164,9 +188,9 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
       //There is nothing to do for this case till now
     }
     if (permission?.status === "granted") {
-      analytics.getPeople().set({ 
-        "Push token": token || '',
-        $notifcations_preferences: "yes" 
+      analytics.getPeople().set({
+        "Push token": token || "",
+        $notifcations_preferences: "yes",
       });
       analytics.track("notifications preferences", {
         "notifcations settings": "yes",
@@ -186,9 +210,10 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
         primary: true,
       });
     } else if (permission?.status === "denied") {
-      analytics.getPeople().set({ 
-        "Push token": token || '',
-        $notifcations_preferences: "no" });
+      analytics.getPeople().set({
+        "Push token": token || "",
+        $notifcations_preferences: "no",
+      });
       analytics.track("notifications preferences", {
         "notifcations settings": "no",
       });
@@ -205,8 +230,6 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
       });
     }
   };
-
-  const checkSvg = Data?.icon?.url.substr(Data?.icon?.url.length - 3);
 
   useEffect(() => {
     analytics.track("splash screen");
