@@ -46,8 +46,8 @@ const MorePathTab: React.FC<Props> = ({
   );
   let totalCount = 10;
   useEffect(() => {
-    analytics.track("Visited More Paths");
-    Segment?.cio?.track(loggedInUserId, { name: "Visited More Paths" });
+    analytics.track("more_paths_visited");
+    Segment?.cio?.track(loggedInUserId, { name: "more_paths_visited" });
   }, []);
 
   const handleNavigation = (item: any) => {

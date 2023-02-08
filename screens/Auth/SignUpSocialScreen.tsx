@@ -46,7 +46,12 @@ import {
   GoogleSignin,
   statusCodes,
 } from "@react-native-google-signin/google-signin";
-import { AccessToken, Profile, LoginManager,AppEventsLogger } from "react-native-fbsdk-next";
+import {
+  AccessToken,
+  Profile,
+  LoginManager,
+  AppEventsLogger,
+} from "react-native-fbsdk-next";
 import { EsTermsURI, termsURI } from "services/links";
 
 interface Props {
@@ -230,7 +235,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         if (permission?.status === "granted") {
           analytics.getPeople().set({ $notifcations_preferences: "yes" });
           Segment?.cio?.identify(userId, {
-            "notifcations settings": "yes",
+            notifcations_settings: "yes",
             push_token: token || "",
             email: email,
           });
@@ -240,7 +245,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         } else if (permission?.status === "denied") {
           analytics.getPeople().set({ $notifcations_preferences: "no" });
           Segment?.cio?.identify(userId, {
-            "notifcations settings": "no",
+            notifcations_settings: "no",
             push_token: token || "",
             email: email,
           });
@@ -253,13 +258,13 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           },
         });
         if (socialLoginPlatform) {
-          analytics.track("successful sign in", {
-            "authentication source": socialLoginPlatform,
+          analytics.track("signed_in_successfully", {
+            authentication_source: socialLoginPlatform,
           });
           Segment?.cio?.track(userId, {
-            name: "successful sign in",
+            name: "signed_in_successfully",
             data: {
-              "authentication source": socialLoginPlatform,
+              authentication_source: socialLoginPlatform,
             },
           });
         }
@@ -301,7 +306,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
   const [createMembership] = useMutation(CREATE_MEMBERSHIP_MUTATION);
 
   const handleNext = () => {
-    signUpEvent("clicked sign up with", "Email");
+    signUpEvent("sign_up_with_clicked", "Email");
     navigation.navigate("SignUp");
   };
 
@@ -468,12 +473,12 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const signUpEvent = (eventName: any, source: any) => {
     analytics.track(eventName, {
-      "authentication source": source,
+      authentication_source: source,
     });
     Segment?.cio?.trackAnonymous({
       name: eventName,
       data: {
-        "authentication source": source,
+        authentication_source: source,
       },
     });
   };
@@ -481,7 +486,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
   const appleLogin = async () => {
     let credential: any;
     try {
-      signUpEvent("clicked sign up with", "Apple");
+      signUpEvent("sign_up_with_clicked", "Apple");
       setSocialLoginPlatform("Apple");
       setLoading(true);
       credential = await AppleAuthentication.signInAsync({
@@ -549,14 +554,17 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
             "Distinct ID": userId,
           },
         });
-        analytics.track("onboarding - account creation", {
+        const localStoreLanguage = await AsyncStorage.getItem("Language");
+        analytics.track("onboarding_account_created", {
           distinct_id: userId,
-          "authentication source": socialLoginPlatform,
+          language_code: localStoreLanguage ? localStoreLanguage : "",
+          authentication_source: socialLoginPlatform,
         });
         Segment?.cio?.track(userId, {
-          name: "onboarding - account creation",
+          name: "onboarding_account_created",
           data: {
-            "authentication source": socialLoginPlatform,
+            language_code: localStoreLanguage ? localStoreLanguage : "",
+            authentication_source: socialLoginPlatform,
           },
         });
         Segment?.cio?.track(userId, {
@@ -569,7 +577,6 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
             date: new Date().toDateString(),
           },
         });
-        const localStoreLanguage = await AsyncStorage.getItem("Language");
         if (localStoreLanguage) {
           Segment?.cio?.identify(userId, {
             "language code": localStoreLanguage,
@@ -653,13 +660,13 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const facebookLogin = async () => {
     try {
-      signUpEvent("clicked sign up with", "Facebook");
+      signUpEvent("sign_up_with_clicked", "Facebook");
       setSocialLoginPlatform("Facebook");
       setFaceBookLoading(true);
-      AppEventsLogger.logPurchase(15, 'USD',);
+      AppEventsLogger.logPurchase(15, "USD");
       LoginManager.logOut();
       if (Platform.OS === "android") {
-        LoginManager.setLoginBehavior("web_only")
+        LoginManager.setLoginBehavior("web_only");
       }
       await LoginManager.logInWithPermissions(["public_profile", "email"])
         .then(async (result: any) => {
@@ -681,7 +688,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const googleLogin = async () => {
     setGoogleLoading(true);
-    signUpEvent("clicked sign up with", "Google");
+    signUpEvent("sign_up_with_clicked", "Google");
     setSocialLoginPlatform("Google");
     signIn();
   };

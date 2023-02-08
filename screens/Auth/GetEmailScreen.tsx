@@ -105,15 +105,26 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
   useEffect(() => {
     if (SocialError) {
       if (SocialError?.toString() === "Error: SOCIALID_EXISTS_DIFF_EMAIL") {
-        setErrorMessage("This Social Id is already associated with other email");
+        setErrorMessage(
+          "This Social Id is already associated with other email"
+        );
         setLoading(false);
-      }else if(SocialError?.toString() === "EMAIL_EXISTS_DIFF_SOCIALTYPE_APPLE"){
-        setErrorMessage("This Social Id is already associated with other email");
+      } else if (
+        SocialError?.toString() === "EMAIL_EXISTS_DIFF_SOCIALTYPE_APPLE"
+      ) {
+        setErrorMessage(
+          "This Social Id is already associated with other email"
+        );
         setLoading(false);
-      }else if(SocialError?.toString() === "Error: EMAIL_EXISTS_DIFF_SOCIALTYPE_GOOGLE"){
+      } else if (
+        SocialError?.toString() === "Error: EMAIL_EXISTS_DIFF_SOCIALTYPE_GOOGLE"
+      ) {
         setErrorMessage("This Social Id is already associated with Google");
         setLoading(false);
-      }else if(SocialError?.toString() === "Error: EMAIL_EXISTS_DIFF_SOCIALTYPE_FACEBOOK"){
+      } else if (
+        SocialError?.toString() ===
+        "Error: EMAIL_EXISTS_DIFF_SOCIALTYPE_FACEBOOK"
+      ) {
         setErrorMessage("This Social Id is already associated with Facebook");
         setLoading(false);
       }
@@ -121,10 +132,7 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
   }, [SocialError]);
 
   const notFilled =
-  email?.length === 0 ||
-  firstName?.length === 0 ||
-  lastName?.length === 0;
-
+    email?.length === 0 || firstName?.length === 0 || lastName?.length === 0;
 
   const handleNext = () => {
     if (!isNameValid(firstName)) {
@@ -160,16 +168,11 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     if (userEmail && userAddressData) {
-      successCallFun(
-        SocialResponse,
-        email,
-        firstName,
-        lastName
-      );
+      successCallFun(SocialResponse, email, firstName, lastName);
     }
   }, [userEmail, userAddressData, userAddressError]);
 
-  const successCallFun = (
+  const successCallFun = async (
     response: any,
     userEmail: any,
     firstName: any,
@@ -186,15 +189,18 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
             "Distinct ID": response?.socialSignon?.result?.apitoken?.userId,
           },
         });
-        analytics.track("onboarding - account creation", {
+        const localStoreLanguage = await AsyncStorage.getItem("Language");
+        analytics.track("onboarding_account_created", {
           distinct_id: response?.socialSignon?.result?.apitoken?.userId,
-          "authentication source" : "Apple"
+          language_code: localStoreLanguage ? localStoreLanguage : "",
+          authentication_source: "Apple",
         });
         Segment?.cio?.track(response?.socialSignon?.result?.apitoken?.userId, {
-          name: "onboarding - account creation",
+          name: "onboarding_account_created",
           data: {
-            "authentication source" : "Apple"
-          }
+            language_code: localStoreLanguage ? localStoreLanguage : "",
+            authentication_source: "Apple",
+          },
         });
         Segment?.cio?.track(response?.socialSignon?.result?.apitoken?.userId, {
           name: "onboarding - create account",
@@ -206,7 +212,7 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
             date: new Date().toDateString(),
           },
         });
-        
+
         sendEmail({ variables: { email: userEmail } });
       }
       if (ParamsList?.orgId) {
@@ -218,9 +224,11 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
           refetchQueries: [GET_ORGANIZATION],
         }).then((res) => {
           if (res?.data?.createMembership?.membership?.entity?.displayName) {
-            analytics.getPeople().union("org_memberships",[
+            analytics
+              .getPeople()
+              .union("org_memberships", [
                 res?.data?.createMembership?.membership?.entity?.displayName,
-            ]);
+              ]);
           }
         });
       }
@@ -263,28 +271,27 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
               firstName: firstName || "",
               lastName: lastName || "",
             },
-          })
-            .then(async (res: any) => {
-              analytics.identify(userId);
-              analytics.alias('Create Alias', userId);
-              analytics.getPeople().set({
-                $first_name: firstName,
-                $last_name: lastName,
-                $email: userEmail,
-                $date: new Date().toDateString(),
-              });
-              await AsyncStorage.setItem(
-                "ID",
-                res?.data?.createUserSetting?.userSetting?.id
-              );
-              navigation.navigate("WelcomeScreen", {
-                Previous_Screen: "LAWin",
-                userSettingId: res?.data?.createUserSetting?.userSetting?.id,
-              });
-            })
-            // .catch((error: any) =>
-            //   alert("createUserSettings error" + JSON.stringify(error))
-            // );
+          }).then(async (res: any) => {
+            analytics.identify(userId);
+            analytics.alias("Create Alias", userId);
+            analytics.getPeople().set({
+              $first_name: firstName,
+              $last_name: lastName,
+              $email: userEmail,
+              $date: new Date().toDateString(),
+            });
+            await AsyncStorage.setItem(
+              "ID",
+              res?.data?.createUserSetting?.userSetting?.id
+            );
+            navigation.navigate("WelcomeScreen", {
+              Previous_Screen: "LAWin",
+              userSettingId: res?.data?.createUserSetting?.userSetting?.id,
+            });
+          });
+          // .catch((error: any) =>
+          //   alert("createUserSettings error" + JSON.stringify(error))
+          // );
         } else {
           if (userAddressData?.user?.addressesByOwnerId?.nodes?.length <= 0) {
             navigation.navigate("WelcomeScreen", {
@@ -318,33 +325,33 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
           not provide one. Please enter an email address to proceed.
         </Text>
         <Input
-            errorContainer={{ marginLeft: 11 }}
-            label={LanguageTranslation("FIRST_NAME", language)}
-            error={firstNameError}
-            colorProp={Colors.primaryGround900}
-            value={firstName}
-            autoFocus={true}
-            ref={firstNameRef}
-            inputStyle={styles.textInput}
-            onChangeText={setFirstName}
-            returnKeyType="next"
-            onSubmitEditing={() => lastNameRef?.current?.focus()}
-            textContentType="givenName"
-          />
-          <Input
-            errorContainer={{ marginLeft: 11 }}
-            label={LanguageTranslation("LAST_NAME", language)}
-            error={lastNameError}
-            colorProp={Colors.primaryGround900}
-            ref={lastNameRef}
-            inputStyle={styles.textInput}
-            value={lastName}
-            onChangeText={setLastName}
-            returnKeyType="next"
-            onSubmitEditing={() => emailRef?.current?.focus()}
-            textContentType="familyName"
-          />
-                  <Input
+          errorContainer={{ marginLeft: 11 }}
+          label={LanguageTranslation("FIRST_NAME", language)}
+          error={firstNameError}
+          colorProp={Colors.primaryGround900}
+          value={firstName}
+          autoFocus={true}
+          ref={firstNameRef}
+          inputStyle={styles.textInput}
+          onChangeText={setFirstName}
+          returnKeyType="next"
+          onSubmitEditing={() => lastNameRef?.current?.focus()}
+          textContentType="givenName"
+        />
+        <Input
+          errorContainer={{ marginLeft: 11 }}
+          label={LanguageTranslation("LAST_NAME", language)}
+          error={lastNameError}
+          colorProp={Colors.primaryGround900}
+          ref={lastNameRef}
+          inputStyle={styles.textInput}
+          value={lastName}
+          onChangeText={setLastName}
+          returnKeyType="next"
+          onSubmitEditing={() => emailRef?.current?.focus()}
+          textContentType="familyName"
+        />
+        <Input
           right={
             <TextInput.Icon
               name={"email"}
@@ -370,16 +377,17 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
         />
       </ScrollView>
       {loading ? (
-            <LoadingButton containerStyle={[styles.button, { marginBottom: 25 }]} />
-          ) : (
-      <Button
-        style={[styles.button, { marginBottom: 25 }]}
-        type="primary"
-        labelStyle={styles.buttonText}
-        label={"Create Account"}
-        onPress={handleNext}
-        disabled={notFilled}
-      />)}
+        <LoadingButton containerStyle={[styles.button, { marginBottom: 25 }]} />
+      ) : (
+        <Button
+          style={[styles.button, { marginBottom: 25 }]}
+          type="primary"
+          labelStyle={styles.buttonText}
+          label={"Create Account"}
+          onPress={handleNext}
+          disabled={notFilled}
+        />
+      )}
     </SafeAreaView>
   );
 };

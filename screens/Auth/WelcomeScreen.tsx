@@ -245,17 +245,10 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
     );
     (async () => {
       analytics.track(
-        'onboarding - address',
-        {
-          city: cityName || '',
-          zipCode: zipCode || '',
-        }
+        'address_entered'
       );
       Segment?.cio?.track(loggedInUserId, {
-        name: "onboarding - address", data: {
-          city: cityName || '',
-          zipCode: zipCode || '',
-        }
+        name: "address_entered"
       });
       if (ZipData) {
         await AsyncStorage.setItem("ADDRESS", "true");
@@ -287,9 +280,9 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const handleNonResident = () => {
-    analytics.track('onboarding - clicked not an LA resident');
+    analytics.track('onboarding_not_an_LA_resident_clicked');
     Segment?.cio?.trackAnonymous({
-      name: 'onboarding - clicked not an LA resident'
+      name: 'onboarding_not_an_LA_resident_clicked'
     });
     navigation.navigate("OnboardingCityScreen", { key: "NonLA" });
   };

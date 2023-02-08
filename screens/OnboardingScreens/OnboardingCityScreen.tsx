@@ -63,9 +63,9 @@ const OnboardingCityScreen: React.FC<Props> = ({ navigation, route }) => {
   }, [email, firstName, lastName]);
 
   useEffect(() => {
-    analytics.track('onboarding - viewed waitlist page');
+    analytics.track('onboarding_waitlist_page_viewed');
     Segment?.cio?.trackAnonymous({
-      name: 'onboarding - viewed waitlist page'
+      name: 'onboarding_waitlist_page_viewed'
     });
   }, [])
 
@@ -88,24 +88,22 @@ const OnboardingCityScreen: React.FC<Props> = ({ navigation, route }) => {
       }
     }
     if (key) {
-      analytics.track('onboarding - joined waitlist', {
-        city: city,
+      analytics.track('onboarding_waitlist_joined', {
+        waitlist_city: city,
       });
       Segment?.cio?.trackAnonymous({
-        name: 'onboarding - joined waitlist', data: {
-          city: city,
+        name: 'onboarding_waitlist_joined', data: {
+          waitlist_city: city,
         }
       });
     } else {
       analytics.getPeople().set({ $isLAResident: 'true' });
-      analytics.track('onboarding - joined waitlist', {
-        isLAResident: 'true',
-        city: city,
+      analytics.track('onboarding_waitlist_joined', {
+        waitlist_city: city,
       });
       Segment?.cio?.trackAnonymous({
-        name: 'onboarding - joined waitlist', data: {
-          isLAResident: 'true',
-          city: city,
+        name: 'onboarding_waitlist_joined', data: {
+          waitlist_city: city,
         }
       });
     }

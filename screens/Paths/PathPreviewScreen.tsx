@@ -105,17 +105,17 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     if (Data) {
-      analytics.track("Visited Path Preview", {
-        $track_name: Data?.localeStrings?.name,
-        $view_source: ParamsList?.orgHomePage
+      analytics.track("path_preview_visited", {
+        track_name: Data?.localeStrings?.name,
+        view_source: ParamsList?.orgHomePage
           ? "partner page"
           : "onboarding page",
       });
       Segment?.cio?.track(loggedInUserId, {
-        name: "Visited Path Preview",
+        name: "path_preview_visited",
         data: {
-          $track_name: Data?.localeStrings?.name,
-          $view_source: ParamsList?.orgHomePage
+          track_name: Data?.localeStrings?.name,
+          view_source: ParamsList?.orgHomePage
             ? "partner page"
             : "onboarding page",
         },
@@ -146,19 +146,19 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
           }
           setLoading(false);
           setDisabledMe(false);
-          analytics.track("program - membership", {
-            $track_name: Data?.name,
-            "Path Owner Name": Data?.owner?.displayName,
-            "membership source": ParamsList?.orgHomePage
+          analytics.track("path_joined", {
+            track_name: Data?.name,
+            track_owner: Data?.owner?.displayName,
+            membership_source: ParamsList?.orgHomePage
               ? "partner page"
               : "onboarding page",
           });
           Segment?.cio?.track(loggedInUserId, {
-            name: "program - membership",
+            name: "path_joined",
             data: {
-              $track_name: Data?.name,
-              "Path Owner Name": Data?.owner?.displayName,
-              "membership source": ParamsList?.orgHomePage
+              track_name: Data?.name,
+              track_owner: Data?.owner?.displayName,
+              membership_source: ParamsList?.orgHomePage
                 ? "partner page"
                 : "onboarding page",
             },
@@ -206,20 +206,20 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
     }
     if (permission?.status === "granted") {
       analytics.getPeople().set({
-        "Push token": token || "",
-        $notifcations_preferences: "yes",
+        push_token: token || "",
+        notifcations_settings: "yes",
       });
-      analytics.track("notifications preferences", {
-        "notifcations settings": "yes",
+      analytics.track("notification_settings", {
+        notifcations_settings: "yes",
       });
       Segment?.cio?.track(loggedInUserId, {
-        name: "notifications preferences",
+        name: "notification_settings",
         data: {
-          "notifcations settings": "yes",
+          notifcations_settings: "yes",
         },
       });
       Segment?.cio?.identify(loggedInUserId, {
-        "notifcations settings": "yes",
+        notifcations_settings: "yes",
         push_token: token || "",
         email: loggedInUserEmail,
       });
@@ -228,20 +228,20 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
       });
     } else if (permission?.status === "denied") {
       analytics.getPeople().set({
-        "Push token": token || "",
+        push_token: token || "",
         $notifcations_preferences: "no",
       });
-      analytics.track("notifications preferences", {
-        "notifcations settings": "no",
+      analytics.track("notification_settings", {
+        notifcations_settings: "no",
       });
       Segment?.cio?.track(loggedInUserId, {
-        name: "notifications preferences",
+        name: "notification_settings",
         data: {
-          "notifcations settings": "no",
+          notifcations_settings: "no",
         },
       });
       Segment?.cio?.identify(loggedInUserId, {
-        "notifcations settings": "no",
+        notifcations_settings: "no",
         push_token: token || "",
         email: loggedInUserEmail,
       });
