@@ -285,12 +285,13 @@ import {
   LanguageData,
   LoggedInUserEmail,
   LoggedInUserId,
+  partnerTrackAvaiable,
   UserSavedLocationWithBound,
 } from "services/state";
 import { useRecoilValue, useSetRecoilState } from "recoil";
 import CustomeLoadingButton from "components/CustomeLoadingButton";
 import { styles } from "./styles";
-import { GET_USER_LOCATION } from "modules/Program";
+import { AVAILABLE_PATH, GET_USER_LOCATION } from "modules/Program";
 import CustomForgotButton from "./component/CustomForgotButton";
 import * as Notifications from "expo-notifications";
 import TitleText from "components/TitleText";
@@ -336,6 +337,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
   const [faceBookLoginSuccess, setFaceBookLoginSuccess] = useState(false);
   const setUserId = useSetRecoilState(LoggedInUserId);
   const setUserEmail = useSetRecoilState(LoggedInUserEmail);
+  const setPartnerTrackAvaiable = useSetRecoilState(partnerTrackAvaiable);
   const setUserSavedLocationWithBound = useSetRecoilState(
     UserSavedLocationWithBound
   );
@@ -343,6 +345,13 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
   const { Segment } = useSegment();
   const notFilled = password.length === 0 || email.length === 0;
   const client = useApolloClient();
+
+  const [availablePath, { data: availAblePartnerTrack }] = useLazyQuery(
+    AVAILABLE_PATH,
+    {
+      fetchPolicy: "network-only",
+    }
+  );
 
   const signUpEvent = (eventName: any, source: any) => {
     analytics.track(eventName, {
@@ -532,6 +541,20 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
   }, [loginResponseSimple, socialLoginResponse]);
 
   useEffect(() => {
+    if(availAblePartnerTrack){
+      if (availAblePartnerTrack?.tracks?.totalCount > 0) {
+        setPartnerTrackAvaiable(true);
+        setLoading(false);
+        navigation.replace("Root");
+      } else {
+        setPartnerTrackAvaiable(false);
+        setLoading(false);
+        navigation.replace("Root");
+      }
+    }
+  }, [availAblePartnerTrack]);
+
+  useEffect(() => {
     if (locationData && !locationLoading && userData) {
       setUserSavedLocationWithBound(locationData);
       Segment?.cio?.identify(userData?.getCurrentUser?.id, {
@@ -539,8 +562,15 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
         last_name: userData?.getCurrentUser?.userSetting?.lastName,
         email: email,
       });
-      setLoading(false);
-      navigation.replace("Root");
+      availablePath({
+        variables: {
+          location: {
+            type: "Point",
+            coordinates: locationData?.userSettings?.nodes[0]?.location?.geojson
+              ?.coordinates || [0, 0],
+          },
+        },
+      });
     }
   }, [locationData, locationLoading, userData]);
 

@@ -101,7 +101,7 @@ const OnboardingWelcome: React.FC<Props> = ({ navigation }) => {
     Segment?.cio?.trackAnonymous({
       name: "get_started_clicked",
     });
-    if (ParamsList?.trackId || ParamsList?.actionId) {
+    if (ParamsList?.orgHomePage || ParamsList?.trackId || ParamsList?.actionId) {
       navigation.navigate("SignUp");
     } else {
       navigation.navigate("Onboarding1");

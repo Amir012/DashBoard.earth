@@ -72,12 +72,24 @@ export const styles = StyleSheet.create({
     justifyContent: "center",
   },
   animatedImage: {
-    width: 64,
-    height: 64,
-    borderWidth: 0.5,
+    height: 60,
+    width: 60,
+    borderWidth:0.5,
     borderRadius: 100,
-    alignSelf: "flex-start",
-    resizeMode: "cover",
+    backgroundColor:Colors.warmNaturalType
+  },
+  titleView: {
+    height: 50,
+    width: 50,
+    borderWidth:0.5,
+    borderRadius: 100,
+    justifyContent: 'center',
+    backgroundColor:Colors.warmNaturalType,
+    alignItems:'center'
+  },
+  nameTitle: {
+    fontSize: 15,
+    color: Colors.black,
   },
   morePathTitle: {
     marginHorizontal: 26,
@@ -117,6 +129,7 @@ export const styles = StyleSheet.create({
   },
   BackgroundImage: {
     height: 220,
+    marginTop: -30,
     width: "100%",
   },
   headerTitle: {
@@ -128,7 +141,7 @@ export const styles = StyleSheet.create({
   avtarImage: {
     marginHorizontal: 30,
     position: "absolute",
-    marginTop: 180,
+    marginTop: 150,
   },
   individualDescription: {
     marginTop: 40,
