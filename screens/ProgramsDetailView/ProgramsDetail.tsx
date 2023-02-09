@@ -638,7 +638,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
                 trackName={trackDetail?.localeStrings?.name}
                 navigation={navigation}
               />
-            )}
+             )}
             {ObjectsData?.length > 0 && (
               <View style={{ marginHorizontal: 26 }}>
                 <ObjectCard

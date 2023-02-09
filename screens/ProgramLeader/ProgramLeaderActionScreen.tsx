@@ -1,35 +1,43 @@
-import React, { useEffect, useState } from 'react';
-import { ScrollView, Image, View, Text, TouchableOpacity } from 'react-native';
-import { default as ProgressImage } from 'react-native-image-progress';
-import { useFocusEffect } from '@react-navigation/native';
-import { Ionicons } from '@expo/vector-icons';
-import Colors from 'constants/Colors';
-import Screen from 'components/Screen';
-import { analytics } from 'services/analytics';
-import { useSegment } from 'hooks/useSegment';
-import { ActivityIndicator } from 'react-native-paper';
-import { mdStyles, styles } from './styles';
-import Button from 'components/Button';
-import RegularText from 'components/RegularText';
-import Typography from 'constants/Typography';
-import TitleText from 'components/TitleText';
-import Step from 'screens/ActionScreen/components/Step';
-import LoadingButton from 'components/LoadinButton';
-import { useMutation, useQuery } from '@apollo/client';
+import React, { useEffect, useState } from "react";
+import { ScrollView, Image, View, Text, TouchableOpacity } from "react-native";
+import { default as ProgressImage } from "react-native-image-progress";
+import { useFocusEffect } from "@react-navigation/native";
+import { Ionicons } from "@expo/vector-icons";
+import Colors from "constants/Colors";
+import Screen from "components/Screen";
+import { analytics } from "services/analytics";
+import { useSegment } from "hooks/useSegment";
+import { ActivityIndicator } from "react-native-paper";
+import { mdStyles, styles } from "./styles";
+import Button from "components/Button";
+import RegularText from "components/RegularText";
+import Typography from "constants/Typography";
+import TitleText from "components/TitleText";
+import Step from "screens/ActionScreen/components/Step";
+import LoadingButton from "components/LoadinButton";
+import { useMutation, useQuery } from "@apollo/client";
 import {
   CREATE_USER_ACTION_VERIFICATION,
   GET_NEED_TO_VERIFY_ACTIONS,
   GET_PROGRAM_TRACKS,
-} from 'modules/Program';
-import { useRecoilValue, useSetRecoilState } from 'recoil';
-import { LocaleLeaderGroupName, localLeaderNotesArray, LoggedInUserId } from 'services/state';
-import { GET_USER_NAME } from 'modules/Actions';
+} from "modules/Program";
+import { useRecoilState, useRecoilValue, useSetRecoilState } from "recoil";
+import {
+  LocaleLeaderGroupName,
+  localLeaderNotesArray,
+  LoggedInUserId,
+  LanguageData,
+} from "services/state";
+import { GET_USER_NAME } from "modules/Actions";
 import Markdown from "react-native-markdown-display";
+import axios from "axios";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { ACCESS_TOKEN } from "services/storage";
+import { CURRENT_USER_DATA } from "modules/Auth";
 interface Props {
   route: any;
   navigation: any;
 }
-
 const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const [loading, setLoading] = useState(false);
   const [rejectedKey, IsRejectedKey] = useState(false);
@@ -39,54 +47,71 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const { Segment } = useSegment();
   const getLocaleLeaderGroupName = useRecoilValue(LocaleLeaderGroupName);
   const [approveUserAction] = useMutation(CREATE_USER_ACTION_VERIFICATION);
+  const language = useRecoilState(LanguageData);
 
   const getUserID = useRecoilValue(LoggedInUserId);
   const getLocalLeaderNotesArray = useRecoilValue<any>(localLeaderNotesArray);
-  const setLocalLeaderNotesArray = useSetRecoilState<any>(localLeaderNotesArray);
-
+  const setLocalLeaderNotesArray = useSetRecoilState<any>(
+    localLeaderNotesArray
+  );
+  const [currentToken, setTocken] = useState<any>();
+  const [Notes, setNotes] = useState<any>();
   const { data: verifyData, loading: verifyLoading } = useQuery(
     GET_NEED_TO_VERIFY_ACTIONS,
     {
       variables: { groupId, trackId },
-      fetchPolicy: 'network-only',
+      fetchPolicy: "network-only",
     }
   );
-  const { data: UserInfo } = useQuery(
-    GET_USER_NAME, {
+  const { data: UserInfo } = useQuery(GET_USER_NAME, {
     variables: { userId: getUserID },
-    fetchPolicy: 'network-only'
-  }
-  )
+    fetchPolicy: "network-only",
+  });
+  const { data: userData } = useQuery(CURRENT_USER_DATA, {
+    fetchPolicy: "network-only",
+  });
 
   useFocusEffect(
     React.useCallback(() => {
       if (actionData) {
         IsRejectedKey(
-          actionData?.userActionItems?.nodes?.find((item: any) => item?.rejected)
+          actionData?.userActionItems?.nodes?.find(
+            (item: any) => item?.rejected
+          )
         );
       }
     }, [actionData])
   );
 
   const handleAnalyticsCall = () => {
-    analytics.track('action verification rejected', {
-      action_title: actionData?.action?.localeStrings?.title || '',
-      track_name: actionData?.track?.localeStrings?.name || '',
+    analytics.track("action verification rejected", {
+      action_title: actionData?.action?.localeStrings?.title || "",
+      track_name: actionData?.track?.localeStrings?.name || "",
     });
     Segment?.cio?.track(getUserID, {
-      name: 'action verification rejected', data: {
-        action_title: actionData?.action?.localeStrings?.title || '',
-        track_name: actionData?.track?.localeStrings?.name || '',
-      }
+      name: "action verification rejected",
+      data: {
+        action_title: actionData?.action?.localeStrings?.title || "",
+        track_name: actionData?.track?.localeStrings?.name || "",
+      },
     });
   };
 
   useEffect(() => {
     if (!verifyLoading && verifyData && actionRecord?.userActionId) {
       let verfiy: any = [];
+      let notesAre: any = [];
       verifyData?.group?.usersByGroupMemberEntityIdAndActorId?.nodes?.map(
         (item: any) => {
           item?.userActions?.nodes?.map((value: any) => {
+            value?.action?.userActions?.nodes[0]?.userActionItemVerifications?.nodes?.map(
+              (item: any) => {
+                if (item?.notes !== null) {
+                  notesAre.push(item?.notes);
+                }
+              }
+            );
+            setNotes(notesAre);
             value?.userActionItems?.nodes?.map((actionValue: any) => {
               if (actionValue?.actionItem?.selfVerifiable === false) {
                 verfiy.push({
@@ -102,73 +127,79 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
       let actionDataIs = verfiy?.find(
         (item: any) => item?.userActionId === actionRecord?.userActionId
       );
-      if(actionDataIs){
+      if (actionDataIs) {
         setActionData(actionDataIs);
         IsRejectedKey(
-          actionDataIs?.userActionItems?.nodes?.find((item: any) => item?.rejected)
+          actionDataIs?.userActionItems?.nodes?.find(
+            (item: any) => item?.rejected
+          )
         );
       }
     }
   }, [verifyData, verifyLoading]);
 
   const handleActionVerificationAnalytics = (response: any) => {
-    analytics.track('action verification', {
-      $track_name: actionData?.track?.localeStrings?.name || '',
-      $group_Name: getLocaleLeaderGroupName || '',
+    analytics.track("action verification", {
+      $track_name: actionData?.track?.localeStrings?.name || "",
+      $group_Name: getLocaleLeaderGroupName || "",
       $action_Title: actionData?.action?.localeStrings?.title,
       $user_actionId: actionData?.id,
-      $user_action_verificationId: response?.data?.createUserActionVerification?.userActionVerification?.id,
+      $user_action_verificationId:
+        response?.data?.createUserActionVerification?.userActionVerification
+          ?.id,
       $verification_status: rejectedKey ? false : true,
-      $verifier_userName: UserInfo?.user?.displayName || '',
-      $submitting_residentId: actionData?.user?.id || '',
+      $verifier_userName: UserInfo?.user?.displayName || "",
+      $submitting_residentId: actionData?.user?.id || "",
       $userName: actionData?.user?.displayName,
-      $LocalleaderContactInformation: UserInfo?.user?.userProfile?.localLeaderInfo || '',
-      $RejectionReasons: getLocalLeaderNotesArray || []
+      $LocalleaderContactInformation:
+        UserInfo?.user?.userProfile?.localLeaderInfo || "",
+      $RejectionReasons: getLocalLeaderNotesArray || [],
     });
     Segment?.cio?.track(getUserID, {
-      name: 'action verification', data: {
-        track_name: actionData?.track?.localeStrings?.name || '',
-        group_name: getLocaleLeaderGroupName || '',
+      name: "action verification",
+      data: {
+        track_name: actionData?.track?.localeStrings?.name || "",
+        group_name: getLocaleLeaderGroupName || "",
         action_Title: actionData?.action?.localeStrings?.title,
         user_actionId: actionData?.id,
-        user_action_verificationId: response?.data?.createUserActionVerification?.userActionVerification?.id,
+        user_action_verificationId:
+          response?.data?.createUserActionVerification?.userActionVerification
+            ?.id,
         verification_status: rejectedKey ? false : true,
-        verifier_userName: UserInfo?.user?.displayName || '',
-        submitting_residentId: actionData?.user?.id || '',
+        verifier_userName: UserInfo?.user?.displayName || "",
+        submitting_residentId: actionData?.user?.id || "",
         userName: actionData?.user?.displayName,
-        LocalleaderContactInformation: UserInfo?.user?.userProfile?.localLeaderInfo || '',
-        RejectionReasons: getLocalLeaderNotesArray || []
-      }
+        LocalleaderContactInformation:
+          UserInfo?.user?.userProfile?.localLeaderInfo || "",
+        RejectionReasons: getLocalLeaderNotesArray || [],
+      },
     });
     setLocalLeaderNotesArray([]);
-  }
+  };
 
   const handlePressComplete = async () => {
     setLoading(true);
     await approveUserAction({
-      fetchPolicy:'network-only',
+      fetchPolicy: "network-only",
       variables: {
         userActionId: actionData?.id,
         verified: rejectedKey ? false : true,
         reject: rejectedKey ? true : false,
       },
-      refetchQueries: [
-        GET_NEED_TO_VERIFY_ACTIONS,
-        GET_PROGRAM_TRACKS,
-      ],
-    })
-      .then((response) => {
-        handleActionVerificationAnalytics(response)
-        navigation.pop();
-        setLoading(false);
-      })
+      refetchQueries: [GET_NEED_TO_VERIFY_ACTIONS, GET_PROGRAM_TRACKS],
+    }).then((response) => {
+      handleActionVerificationAnalytics(response);
+      navigation.pop();
+      setLoading(false);
+    });
     if (rejectedKey) {
       handleAnalyticsCall();
+      SEND_EMAIL();
     }
   };
 
   const handlePressStep = (step: any) => {
-    navigation.navigate('LeaderActionScreen', {
+    navigation.navigate("LeaderActionScreen", {
       actionRecord,
       groupId,
       trackId,
@@ -182,8 +213,62 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
     let emptyArray = actionData?.userActionItems?.nodes?.filter(
       (item: any) => item?.actionItem?.selfVerifiable === false
     );
-    return emptyArray
+    return emptyArray;
   };
+  const SEND_EMAIL = () => {
+    var data = JSON.stringify({
+      templateId: "rejected_user_action",
+      lang: language[0]?.languageDictionaries?.nodes[0]?.langCode,
+      templateData: {
+        resident: {
+          firstName: actionData?.user?.displayName,
+          lastName: "",
+          email: actionData?.user?.emailsByOwnerId?.nodes[0]?.email,
+        },
+        leader: {
+          firstName: userData?.getCurrentUser?.displayName,
+          lastName: "",
+          email: userData?.getCurrentUser?.emailsByOwnerId?.nodes[0]?.email,
+        },
+        action: {
+          name: actionData?.action?.localeStrings?.title,
+          deepLink: "www.google.com",
+        },
+        organization: {
+          name: actionData?.action?.localeStrings?.discoveryDescription,
+        },
+        rejectionMsg: Notes,
+      },
+      emailData: {
+        recipient: actionData?.user?.emailsByOwnerId?.nodes[0]?.email,
+      },
+    });
+
+    var config = {
+      method: "post",
+      url: "https://6sxejkkml2.execute-api.us-east-1.amazonaws.com/staging/email",
+      headers: {
+        Authorization: "Bearer " + currentToken,
+      },
+      data: data,
+    };
+    axios(config)
+      .then(function (response: any) {
+        response.data
+      })
+      .catch(function (error: any) {
+        console.log("Send Email Api Error", JSON.stringify(error));
+      });
+  };
+
+  useEffect(() => {
+    (async () => {
+      const token = await AsyncStorage.getItem(ACCESS_TOKEN);
+      if (token) {
+        setTocken(token);
+      }
+    })();
+  });
 
   const buttonEnabled = () => {
     let emptyArray = actionData?.userActionItems?.nodes?.filter(
@@ -199,7 +284,7 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
     <Screen>
       {verifyLoading ? (
         <ActivityIndicator
-          size={'small'}
+          size={"small"}
           style={{ flex: 1 }}
           color={Colors.boldGreenGround}
         />
@@ -209,7 +294,7 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
             style={{
               height: 40,
               backgroundColor: Colors.newGroundGreen,
-              width: '100%',
+              width: "100%",
             }}
           />
           <View style={{ flex: 1, marginTop: 40 }}>
@@ -245,8 +330,7 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
                 }}
               />
               <Markdown style={mdStyles}>
-                {actionData?.action?.localeStrings?.discoveryDescription ??
-                  ''}
+                {actionData?.action?.localeStrings?.discoveryDescription ?? ""}
               </Markdown>
               <View
                 style={{
@@ -269,13 +353,13 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
                             key={step?.id}
                             title={
                               step?.actionItem?.localeStrings?.callToAction ||
-                              'No description'
+                              "No description"
                             }
                             timeRequired={step?.actionItem?.timeRequired}
                             onPressItem={() => handlePressStep(step)}
                             isActive={
                               (step?.verified && !step?.rejected) ||
-                              (!step?.verified && step?.rejected) 
+                              (!step?.verified && step?.rejected)
                             }
                           />
                         </View>
@@ -311,8 +395,8 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
                       color: rejectedKey ? Colors.black : Colors.black,
                     },
                   ]}
-                  type='primary'
-                  label={rejectedKey ? 'reject action' : 'approve action'}
+                  type="primary"
+                  label={rejectedKey ? "reject action" : "approve action"}
                   onPress={() => handlePressComplete()}
                   disabled={buttonEnabled()}
                 />
@@ -320,19 +404,20 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
             </ScrollView>
           </View>
           <Image
-            source={require('../../assets/images/leaderHeader.png')}
+            source={require("../../assets/images/leaderHeader.png")}
             style={styles.leaderbackImg}
           />
           <View style={styles.leaderActionRowViewOne}>
             <TouchableOpacity
               disabled={disableBackClick}
-              style={{ alignSelf: 'flex-start' }}
+              style={{ alignSelf: "flex-start" }}
               onPress={() => {
                 setDisableBackClick(true);
-                navigation.pop()}}
+                navigation.pop();
+              }}
             >
               <Ionicons
-                name='chevron-back-outline'
+                name="chevron-back-outline"
                 size={30}
                 color={Colors.warmNaturalType}
               />
