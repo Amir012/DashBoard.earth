@@ -190,6 +190,11 @@ export const LocaleLedaerData = atom({
   default: [],
 });
 
+export const actionDetailOpen = atom({
+  key: 'actionDetailOpen',
+  default: false,
+});
+
 export const PhotoUploadParams = atom({
   key: 'PhotoUploadParams',
   default: {},

@@ -14,6 +14,7 @@ import { useLazyQuery, useMutation, useQuery } from "@apollo/client";
 
 import { StackNavigationProp } from "@react-navigation/stack";
 import {
+  actionDetailOpen,
   deepLinkModal,
   FromYouTab,
   hasBranchDeepLink,
@@ -88,6 +89,7 @@ import ActionRejectedModal from "./components/ActionRejectedModal";
 import ActionCompletedModal from "./components/ActionCompletedModal";
 import moment from "moment";
 import { COMPLETED_USER_ACTION } from "modules/Auth";
+import { TRACK_OBJECT_DATA } from "modules/Objects";
 interface Props {
   route: RouteProp<ParamList, "ActionScreen">;
   navigation: StackNavigationProp<ParamList, "ActionScreen">;
@@ -146,6 +148,8 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const [checkUserActionState, isCheckUserActionState] = React.useState(true);
   const [oneStepComplete, setOneStepComplet] = React.useState(false);
   const photoUploadParam = useSetRecoilState(PhotoUploadParams);
+  const setActionDetailOpen = useSetRecoilState(actionDetailOpen);
+  const getActionDetailOpen = useRecoilValue(actionDetailOpen);
   const [loader, setLoader] = useState(false);
   const [isStepClicked, setStepClick] = React.useState(false);
   const [stepsCount, setStepsCount] = React.useState(0);
@@ -198,6 +202,20 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
       setTrackNameList(array);
     }
   }, [TrackListData, TrackListLoading]);
+
+
+  useEffect(()=>{
+    if(objectId && objectArrayList?.length > 0){
+      callTrackObject({variables: {objectId: objectArrayList[0]}})
+    }
+  },[])
+
+  const [callTrackObject, { data: trackObject, error: trackObjectError }] = useLazyQuery(
+    TRACK_OBJECT_DATA,
+    {
+      fetchPolicy: "network-only",
+    }
+  );
 
   const [actionDetailQuery, { data, loading, error }] = useLazyQuery(
     ACTION_DETAILS,
@@ -295,15 +313,12 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
       checkStepCompeletion();
     }
     if (isFocused && oneStepComplete && isStepClicked) {
+      let userActionIdIs = userActionId[0]?.id || userActionId;
       AnalyticsOnstartedOfAction(
-        trackNameList,
-        objectId,
-        data?.action?.owner?.displayName,
-        data?.track?.name,
         data,
-        completedUserActions,
-        previousScreen,
-        loggedInUserId
+        userActionIdIs,
+        trackObject,
+        loggedInUserId,
       );
       setStepClick(false);
     }
@@ -431,6 +446,57 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     return array;
   }, [data]);
 
+  useEffect(()=>{
+    if(data && userActionId && !getActionDetailOpen){
+      let imapcts;
+      if(data?.action?.actionImpacts?.nodes?.length > 0){
+        imapcts = data?.action?.actionImpacts?.nodes?.find((item:any)=> 
+        item?.impact?.dataTags?.find((value:any)=>
+          value === "mixpanel-impact"
+        ))
+      }  
+      let userActionIdIs = userActionId[0]?.id || userActionId;
+      analytics.track("action_opened", {
+        action_name: data?.action?.title,
+        action_title: data.action?.localeStrings?.title,
+        action_tags: data.action?.tags,
+        action_owner: data.action?.owner?.displayName,
+        track_name: data?.track?.name,
+        track_owner: data?.track?.owner?.displayName,
+        object_track_name: trackObject?.object?.track?.name || "",
+        recurring: data?.action?.isRecurring,
+        user_action_id: userActionIdIs,
+        num_times_action_completed: data?.action?.userActions?.totalCount,
+        impact_name: imapcts?.impact?.name || "",
+        impact_type: imapcts?.impact?.type || "",
+        impact_unit: imapcts?.impact?.unit?.name || "",
+        impact_unit_value: imapcts?.impact?.unitValue || "",
+        impact_description: imapcts?.impact?.description || "",
+      });
+      Segment?.cio?.track(loggedInUserId, {
+        name: "action_opened",
+        data: {
+          action_name: data?.action?.title,
+        action_title: data.action?.localeStrings?.title,
+        action_tags: data.action?.tags,
+        action_owner: data.action?.owner?.displayName,
+        track_name: data?.track?.name,
+        track_owner: data?.track?.owner?.displayName,
+        object_track_name: trackObject?.object?.track?.name || "",
+        recurring: data?.action?.isRecurring,
+        user_action_id: userActionIdIs,
+        num_times_action_completed: data?.action?.userActions?.totalCount,
+        impact_name: imapcts?.impact?.name || "",
+        impact_type: imapcts?.impact?.type || "",
+        impact_unit: imapcts?.impact?.unit?.name || "",
+        impact_unit_value: imapcts?.impact?.unitValue || "",
+        impact_description: imapcts?.impact?.description || "",
+        },
+      });
+      setActionDetailOpen(true);
+    }
+  },[data, userActionId])
+
   const steps = useMemo(() => {
     let stepData = data?.action?.actionItems?.nodes;
     if (data?.action?.actionItems?.nodes?.length > 0) {
@@ -507,15 +573,13 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     let result: any;
     SetuserActionState(false);
     isCheckUserActionState(false);
+    let userActionIdIs = userActionId[0]?.id || userActionId;
+    trackObject
     AnalyticsOnCompletionOfAction(
-      trackNameList,
-      objectId,
-      data?.action?.owner?.displayName,
-      data?.track?.name,
       data,
-      completedUserActions,
-      previousScreen,
-      loggedInUserId
+      userActionIdIs,
+      trackObject,
+      loggedInUserId,
     );
     if (objectId) {
       if (objectArrayList?.length > 0) {
@@ -605,7 +669,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const handlePressShare = useCallback(async () => {
-    HandlePressShare(data, id, trackId, loggedInUserId);
+    HandlePressShare(data,trackObject, id, trackId, loggedInUserId);
   }, [data]);
 
   const completeMutation = async (step: any) => {
@@ -813,9 +877,9 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const HandleShareCompletedModal = () => {
     AnalyticsForPopUpModal(
-      trackName,
-      actionTitle,
-      "action share started completed modal",
+      data,
+      trackObject,
+      "share_completed_action_clicked",
       loggedInUserId
     );
     HandlePressShareStatusesModal(data, id, trackId);
@@ -866,9 +930,9 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     setEnableActionItems(false);
     setActionCompletedModalView(false);
     AnalyticsForPopUpModal(
-      trackName,
-      actionTitle,
-      "clicked repeat action",
+      data,
+      trackObject,
+      "repeat_action_clicked",
       loggedInUserId
     );
   };

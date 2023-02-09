@@ -1117,6 +1117,24 @@ export const GET_PROGRAM_TRACK_ACTIONS = gql`
               discoveryDescription
               callToAction
             }
+            owner{
+              displayName
+            }
+            actionImpacts{
+              nodes{
+                impact{
+                  dataTags
+                  name
+                  unit {
+                    id
+                    name
+                  }
+                  type
+                  unitValue
+                  description
+                }
+              }
+            }
             tags
             title
             callToAction

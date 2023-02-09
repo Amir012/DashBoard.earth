@@ -82,15 +82,33 @@ export const ACTION_DETAILS = gql`
   query ActionDetail($trackId: UUID!, $actionId: UUID!, $userId: UUID!, $userActionId: UUID!) {
     track(id:$trackId){
       name
+      owner {
+        displayName
+      }
     }
     action(id: $actionId) {
       objectTypeId
       objectType {
         name
       }
+      isRecurring
       url
       owner{
         displayName
+      }
+      actionImpacts{
+        nodes{
+          impact{
+            dataTags
+            name
+            type
+            unit{
+              name
+            }
+            unitValue
+            description
+          }
+        }
       }
       id
       tags
@@ -181,6 +199,7 @@ export const ACTION_DETAILS = gql`
       }
       owner {
         id
+        displayName
         profilePicture
         organizationProfileByOrganizationId {
           localeStrings {
@@ -250,6 +269,7 @@ export const ACTION_DETAILS = gql`
         }
       }
       userActions(condition: { complete: true }) {
+        totalCount
         nodes {
           id
           actionId

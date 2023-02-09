@@ -21,6 +21,16 @@ export const SPECIES_LIST = gql`
   }
 `;
 
+export const TRACK_OBJECT_DATA = gql`
+query getObjectTrackData($objectId: UUID!) {
+  object(id:$objectId){
+    track{
+      name
+    }
+  }
+}
+`;
+
 export const OBJECT_CREATION_ACTION_ITEMS = gql`
   query objectCreationActionsAndActionItems($actionId: UUID!) {
     action(id: $actionId) {

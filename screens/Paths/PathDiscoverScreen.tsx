@@ -31,6 +31,7 @@ import {
   SelectedLanguageString,
   partnerTrackAvaiable,
   organizationJoin,
+  actionDetailOpen,
 } from 'services/state';
 import { ACCESS_TOKEN } from 'services/storage';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -62,6 +63,7 @@ interface Props {
 const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
   const { Segment } = useSegment();
   const setLanguageData = useSetRecoilState(LanguageData);
+  const setActionDetailOpen = useSetRecoilState(actionDetailOpen);
   const language = useRecoilState(LanguageData);
   const IsOrganizationJoin = useRecoilValue(organizationJoin);
   const setTrackTypeData = useSetRecoilState(TrackTypeData);
@@ -106,6 +108,7 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
 
   useFocusEffect(
     React.useCallback(() => {
+      setActionDetailOpen(false);
       const onBackPress = () => {
         return true;
       };
