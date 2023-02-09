@@ -7,6 +7,9 @@ import NetInfo from '@react-native-community/netinfo';
 import { reloadAsync } from 'expo-updates';
 import LoadingButton from 'components/LoadinButton';
 import { styles } from './styles';
+import { LanguageTranslation } from 'utils/LanguageData';
+import { useRecoilValue } from 'recoil';
+import { LanguageData } from 'services/state';
 
 interface Props {
   navigation: any
@@ -14,7 +17,7 @@ interface Props {
 
 const NetworkErrorScreen: React.FC<Props> = ({ navigation }) => {
   const [loading, setLoading] = useState(false);
-
+  const language = useRecoilValue(LanguageData);
   NetInfo.addEventListener(state => {
     if (state.isConnected) {
       reloadAsync();
@@ -35,12 +38,12 @@ const NetworkErrorScreen: React.FC<Props> = ({ navigation }) => {
   return (
     <Screen style={{ flex: 1, backgroundColor: Colors.waterGreen, justifyContent: 'center' }}>
       <Text style={styles.title}>
-        Oops! Something went wrong. Please check your internet connection and try again.
+       {LanguageTranslation("NO_INTERNET_TEXT",language)}
       </Text>
       {loading ? (
         <LoadingButton containerStyle={styles.btn} />
       ) : (
-        <Button style={styles.btn} onPress={HandlePress} label="Try Again" />
+        <Button style={styles.btn} onPress={HandlePress} label={LanguageTranslation("NO_INTERNET_CTA",language)}/>
       )}
     </Screen>
   );
