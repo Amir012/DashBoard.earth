@@ -7,6 +7,7 @@ import LocalPartners from "screens/Partners/LocalPartners";
 import IndividualPartner from "screens/Partners/IndividualPartner";
 import PathPreviewScreen from "screens/Paths/PathPreviewScreen";
 import ProgramCongrats from "screens/Paths/ProgramCongrats";
+import PathDiscoverScreen from "screens/Paths/PathDiscoverScreen";
 const PartnersStack = createStackNavigator();
 
 function PartnersNavigator() {
@@ -47,6 +48,15 @@ function PartnersNavigator() {
           gestureEnabled: false,
         }}
       />
+      <PartnersStack.Screen
+        name="PathDiscoverScreen"
+        component={PathDiscoverScreen}
+        options={{
+          headerShown: false,
+          gestureEnabled: false,
+        }}
+      />
+      
     </PartnersStack.Navigator>
   );
 }

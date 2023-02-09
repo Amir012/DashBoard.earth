@@ -85,18 +85,11 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
           }
         }
       });
-      array?.map((item: any) => {
-        let existTrack = userJoinedData?.userTracks?.nodes?.find(
-          (value: any) => value?.trackId === item?.id
-        );
-        if (!existTrack) {
-          finalArray.push(item);
-        }
-      });
-      finalArray.sort(function (a: any, b: any) {
+     
+      array.sort(function (a: any, b: any) {
         return a?.feedOrder - b?.feedOrder;
       });
-      setTrackListUnique([...finalArray]);
+      setTrackListUnique([...array]);
       setLoadingTrack(false);
     }
   }, [track, userJoinedData]);
