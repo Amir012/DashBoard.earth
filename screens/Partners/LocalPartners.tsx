@@ -66,7 +66,7 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
       </View>
     );
   };
-
+         
   useEffect(() => {
     if (localPartnerData) {
       let sortedNames = localPartnerData?.organizationProfiles?.nodes.sort(
@@ -82,7 +82,14 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
           return 0;
         }
       );
-      setPartnerList(sortedNames);
+          let tracks: any = []
+
+      sortedNames?.map((item: any) => {
+      if (item?.organization?.tracks?.totalCount > 0) {
+        tracks.push(item)
+      }
+    })
+      setPartnerList(tracks);
       setPartnerListLoading(false);
     }
   }, [localPartnerData]);

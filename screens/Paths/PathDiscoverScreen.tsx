@@ -736,7 +736,6 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   }, [objectTypeData, objectTypeLoading]);
 
-
   return (
     <View style={styles.main}>
       <View style={styles.background} />

@@ -22,7 +22,7 @@ export const styles = StyleSheet.create({
   },
   descriptionText: {
     marginHorizontal: 10,
-    width: "83%",
+    width: "73%",
   },
   flatitemTitle: {
     ...Typography.HeadingSmall,
@@ -75,14 +75,16 @@ export const styles = StyleSheet.create({
     height: 60,
     width: 60,
     borderWidth:0.5,
-    borderRadius: 100,
+    borderRadius: 30,
+    justifyContent: 'center',
+      alignItems:'center',
     backgroundColor:Colors.warmNaturalType
   },
   titleView: {
-    height: 50,
-    width: 50,
+    height: 60,
+    width: 60,
     borderWidth:0.5,
-    borderRadius: 100,
+    borderRadius: 30,
     justifyContent: 'center',
     backgroundColor:Colors.warmNaturalType,
     alignItems:'center'
