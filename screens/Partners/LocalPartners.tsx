@@ -169,7 +169,7 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
 
                 <View style={styles.descriptionText}>
                   <Text style={styles.flatitemTitle}>{item?.name}</Text>
-                  <Text style={styles.flat_detail_text}>
+                  <Text numberOfLines={4} style={styles.flat_detail_text}>
                     {item?.description}
                   </Text>
                 </View>
