@@ -1,12 +1,13 @@
-import * as React from "react";
-import { View, Text } from "react-native";
-import { styles } from "../styles";
-import Typography from "constants/Typography";
-import ProgramLeader from "./ProgramLeader";
-import { analytics } from "services/analytics";
-import { useSegment } from "../../../hooks/useSegment";
-import { LocaleLeaderGroupName, LoggedInUserId } from "../../../services/state";
-import { useRecoilValue, useSetRecoilState } from "recoil";
+import * as React from 'react';
+import { View, Text } from 'react-native';
+import { styles } from '../styles';
+import Typography from 'constants/Typography';
+import ProgramLeader from './ProgramLeader';
+import { analytics } from 'services/analytics';
+import { useSegment } from '../../../hooks/useSegment';
+import { LanguageData, LocaleLeaderGroupName, LoggedInUserId } from '../../../services/state';
+import { useRecoilValue, useSetRecoilState } from 'recoil';
+import { LanguageTranslation } from 'utils/LanguageData';
 
 interface Props {
   navigation: any;
@@ -29,6 +30,7 @@ const LocaleLeaderCard: React.FC<Props> = ({
 }) => {
   const { Segment } = useSegment();
   const loggedInUserId = useRecoilValue(LoggedInUserId);
+  const language = useRecoilValue(LanguageData);
   const [leaderData, setLeaderData] = React.useState(null);
   const setLocaleLeaderGroupName = useSetRecoilState(LocaleLeaderGroupName);
 
@@ -66,16 +68,8 @@ const LocaleLeaderCard: React.FC<Props> = ({
     <View>
       {localeLeaderArray?.length > 0 || localeLeaderArray?.nodes?.length > 0 ? (
         <>
-          <Text
-            style={[
-              styles.leaderText,
-              { marginTop: 15 },
-              Typography.HeadingSmall,
-            ]}
-          >
-            {isLeader
-              ? "Connect with your members"
-              : "Connect with your local leaders"}
+          <Text style={[styles.leaderText, { marginTop: 15 }, Typography.HeadingSmall]}>
+            {isLeader ? 'Connect with your members' : LanguageTranslation("CONTACT_WITH_YOUR_LOCAL_LEADER", language)}
           </Text>
           <Text style={[styles.leaderDes, Typography.Bodyregular]}>
             {`${data?.track?.groupsByTrackGroupTrackIdAndGroupId?.nodes[0].description}`}

@@ -247,20 +247,20 @@ export const GET_USER_EMAIL = gql`
   }
 `;
 
-
 export const GET_USER_JOINED_TRACKS = gql`
-query getJoinedTrack($userId: UUID!) {
-  userTracks(condition: { userId: $userId }, orderBy: UPDATED_BY_ASC) {
-    totalCount
-    nodes {
-      trackId
-      user {
-        displayName
-        profilePicture
+  query getJoinedTrack($userId: UUID!) {
+    userTracks(condition: { userId: $userId }, orderBy: UPDATED_BY_ASC) {
+      totalCount
+      nodes {
+        trackId
+        user {
+          displayName
+          profilePicture
+        }
       }
     }
   }
-}`;
+`;
 
 export const GET_PROGRAM_TRACKS = gql`
   query programTracks($userId: UUID!, $location: GeoJSON) {
@@ -702,6 +702,15 @@ export const GET_NEED_TO_VERIFY_ACTIONS = gql`
               rejected
               action {
                 id
+                userActions(first : 1,condition:{complete: true}, orderBy: UPDATED_AT_DESC){
+                  nodes{
+							      userActionItemVerifications{
+                      nodes{
+                        notes
+                      }
+                    }
+                  }
+                }
                 owner {
                   organizationProfileByOrganizationId {
                     localeStrings {
@@ -720,6 +729,11 @@ export const GET_NEED_TO_VERIFY_ACTIONS = gql`
               }
               user {
                 id
+                emailsByOwnerId {
+                  nodes {
+                    email
+                  }
+                }
                 profilePicture
                 displayName
               }
@@ -764,10 +778,10 @@ export const GET_NEED_TO_VERIFY_ACTIONS = gql`
                         }
                       }
                       form {
-                        formQuestions(orderBy: QUESTION_ORDER_ASC){
-                          nodes{
+                        formQuestions(orderBy: QUESTION_ORDER_ASC) {
+                          nodes {
                             questionOrder
-                            question{
+                            question {
                               id
                               name
                             }
@@ -785,6 +799,11 @@ export const GET_NEED_TO_VERIFY_ACTIONS = gql`
                   }
                   user {
                     id
+                    emailsByOwnerId {
+                      nodes {
+                        email
+                      }
+                    }
                     profilePicture
                     displayName
                   }
@@ -1545,7 +1564,7 @@ export const GET_LOCAL_PARTNERS_DATA = gql`
 `;
 
 export const AVAILABLE_PATH = gql`
-    query partnerTrackData($location: GeoJSON) {
+  query partnerTrackData($location: GeoJSON) {
     tracks(
       filter: {
         or: [
@@ -1560,6 +1579,3 @@ export const AVAILABLE_PATH = gql`
     }
   }
 `;
-
-
-  

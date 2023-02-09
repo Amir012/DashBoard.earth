@@ -119,13 +119,20 @@ export const getIMpactTag1_1List = (item, impactData1_1) => {
     });
     return emptyArray;
   };
+  
 export const setMoreInfofunc = (indexValue, item, impactData, analytics, Segment, loggedInUserId) => {
-    const type = getImpactType(item);
-    analytics.track('You impact more info tap', {
-      ImpactType: type,
+    let imapcts;
+    if (item?.actionImpacts?.nodes?.length > 0) {
+      imapcts = item?.actionImpacts?.nodes?.find((item) =>
+        item?.impact?.dataTags?.find((value) => value === "mixpanel-impact")
+      );
+    }
+    const type = getImpactType(imapcts);
+    analytics.track('you_impact_more_info_tapped', {
+      impact_type: type || "",
     });
-    Segment?.cio?.track(loggedInUserId,{name:'You impact more info tap', data:{
-      ImpactType: type,
+    Segment?.cio?.track(loggedInUserId,{name:'you_impact_more_info_tapped', data:{
+      impact_type: type || "",
     }});
     if (impactData[indexValue].show === true) {
       impactData[indexValue].show = false;

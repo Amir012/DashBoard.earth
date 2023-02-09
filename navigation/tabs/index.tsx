@@ -110,10 +110,6 @@ export default function BottomTabNavigator({ navigation }) {
           listeners={({ navigation }) => ({
             tabPress: () => {
               navigation.navigate("ProgramDiscoveryList");
-              analytics.track("navigation - programs");
-              Segment?.cio?.track(loggedInUserId, {
-                name: "navigation - programs",
-              });
               setUserAction(true);
               hasBranchDeepLinkValue(true);
             },
@@ -133,9 +129,9 @@ export default function BottomTabNavigator({ navigation }) {
               tabPress: () => {
                 setUserAction(true);
                 hasBranchDeepLinkValue(true);
-                analytics.track("clicked partner tab");
+                analytics.track("partner_tab_clicked");
                 Segment?.cio?.track(loggedInUserId, {
-                  name: "clicked partner tab",
+                  name: "partner_tab_clicked",
                 });
               },
             }}

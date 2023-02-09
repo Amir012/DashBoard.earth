@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Image, View, TouchableOpacity, Text, Linking } from 'react-native';
 import { Action } from 'modules/Actions';
 import Typography from 'constants/Typography';
@@ -38,8 +38,7 @@ const ProgramLeader: React.FC<Props> = ({ isOwner, action, onPress, trackName, g
       user_name: action?.actor?.displayName
     }});
   }
-
-  const onLinkPress = (url) => {
+  const onLinkPress = (url:any) => {
     if (url.includes("@")) {
       callAnalytics("mailto")
       Linking.openURL(url);

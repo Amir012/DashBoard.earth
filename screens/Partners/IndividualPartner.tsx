@@ -123,13 +123,13 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
   };
 
   useEffect(() => {
-    analytics.track("Viewed partner page", {
-      "organization name": track?.name,
+    analytics.track("partner_page_viewed", {
+      "organization": track?.name,
     });
     Segment?.cio?.track(loggedInUserId, {
-      name: "Viewed partner page",
+      name: "partner_page_viewed",
       data: {
-        "organization name": track?.name,
+        "organization": track?.name,
       },
     });
   }, [track]);
