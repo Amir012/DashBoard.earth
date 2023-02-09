@@ -40,12 +40,12 @@ const YouSavedScreen: React.FC<Props> = ({ navigation }) => {
   };
 
   const handleItemPress = (item: any) => {
-    analytics.track('Tapped a saved action', {
-      TrackName: item?.action?.trackActions?.nodes[0]?.track?.name,
+    analytics.track('saved_action_tapped', {
+      track_name: item?.action?.trackActions?.nodes[0]?.track?.name,
     });
     Segment?.cio?.track(loggedInUserId, {
-      name: 'Tapped a saved action', data: {
-        TrackName: item?.action?.trackActions?.nodes[0]?.track?.name,
+      name: 'saved_action_tapped', data: {
+        track_name: item?.action?.trackActions?.nodes[0]?.track?.name,
       }
     });
     navigation.navigate('TreeActionScreen', {

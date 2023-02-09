@@ -102,24 +102,24 @@ const ProgramTabBar: React.FC<TabProps> = ({
     analytics.track(trackAction, { trackName, groupName });
     Segment?.cio?.track(loggedInUserId, {
       name: trackAction, data: {
-        trackName,
-        groupName,
+        track_name: trackName,
+        group_name: groupName,
       }
     });
   };
 
   const handleProgressPress = () => {
-    handler('local leader dashboard action list viewed');
+    handler('local_leader_dashboard_action_list_viewed');
     setSelectedTab(TABS.PROGRESS);
   };
 
   const handleVerifyPress = () => {
-    handler('local leader dashboard verification list viewed');
+    handler('local_leader_dashboard_verification_list_viewed');
     setSelectedTab(TABS.VERIFY);
   };
 
   const handleMemberPress = () => {
-    handler('local leader dashboard member list viewed');
+    handler('local_leader_dashboard_member_list_viewed');
     setSelectedTab(TABS.MEMBERS);
   };
 

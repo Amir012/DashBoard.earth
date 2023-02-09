@@ -73,24 +73,13 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
   });
 
   useEffect(() => {
-    analyticsCall("action item verification started", stepData);
+    analyticsCall("action_item_verification_started");
   }, [stepData]);
 
-  const analyticsCall = (string: any, stepDataResult: any) => {
-    analytics.track(string, {
-      $action_title: stepDataResult?.action?.localeStrings?.title || "",
-      $action_item_title:
-        stepDataResult?.actionItem?.localeStrings?.callToAction || "",
-      $track_name: actionData?.track?.localeStrings?.name || "",
-    });
+  const analyticsCall = (string: any) => {
+    analytics.track(string);
     Segment?.cio?.track(loggedInUserId, {
-      name: string,
-      data: {
-        $action_title: stepDataResult?.action?.localeStrings?.title || "",
-        $action_item_title:
-          stepDataResult?.actionItem?.localeStrings?.callToAction || "",
-        $track_name: actionData?.track?.localeStrings?.name || "",
-      },
+      name: string
     });
   };
 
@@ -200,7 +189,7 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
         },
         refetchQueries: [GET_NEED_TO_VERIFY_ACTIONS],
       });
-      analyticsCall("action item verification approved", stepDataValue);
+      analyticsCall("action_item_verification_approved");
       let dataIs = allSteps;
       let updateAllsteps = allSteps?.findIndex(
         (item: any) => item?.id === stepDataValue?.id
@@ -227,7 +216,7 @@ const LeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
       getLocalLeaderNotesArray?.map((item: any) => emptyArray.push(item));
       emptyArray.push(rejectionNotes);
       setLocalLeaderNotesArray(emptyArray);
-      analyticsCall("action item verification rejected", stepDataValue);
+      analyticsCall("action_item_verification_rejected");
       let dataIs = allSteps;
       let updateAllsteps = allSteps?.findIndex(
         (item: any) => item?.id === stepDataValue?.id

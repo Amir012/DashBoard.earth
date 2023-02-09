@@ -718,6 +718,7 @@ export const GET_NEED_TO_VERIFY_ACTIONS = gql`
                     }
                   }
                 }
+                title
                 localeStrings {
                   title
                   callToAction
@@ -1135,6 +1136,24 @@ export const GET_PROGRAM_TRACK_ACTIONS = gql`
               title
               discoveryDescription
               callToAction
+            }
+            owner{
+              displayName
+            }
+            actionImpacts{
+              nodes{
+                impact{
+                  dataTags
+                  name
+                  unit {
+                    id
+                    name
+                  }
+                  type
+                  unitValue
+                  description
+                }
+              }
             }
             tags
             title

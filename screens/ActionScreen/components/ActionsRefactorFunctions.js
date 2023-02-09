@@ -108,24 +108,24 @@ export const HandlePressSave = async (
   }
 };
 
-export const HandlePressShare = async (data, id, trackId, loggedInUserId) => {
+export const HandlePressShare = async (data,trackObject, id, trackId, loggedInUserId) => {
   const { Segment } = useSegment();
-  analytics.track('action card - share', {
-    id: data?.action?.id,
-    trackId: trackId,
-    title: data?.action?.localeStrings?.title,
-    type: data?.action?.localeStrings?.callToAction,
-    '# users completed': data?.action?.userActions?.totalCount ?? undefined,
-    'est. completion time (min)': data?.action?.timeRequired,
+    analytics.track("share_action_detail_clicked", {
+    action_name: data?.action?.title,
+    action_title: data.action?.localeStrings?.title,
+    action_owner: data.action?.owner?.displayName,
+    track_name: data?.track?.name,
+    track_owner: data?.track?.owner?.displayName,
+    object_track_name: trackObject?.object?.track?.name || ""
   });
   Segment?.cio?.track(loggedInUserId, {
-    name: 'action card - share', data: {
-      id: data?.action?.id,
-      trackId: trackId,
-      title: data?.action?.localeStrings?.title,
-      type: data?.action?.localeStrings?.callToAction,
-      '# users completed': data?.action?.userActions?.totalCount ?? undefined,
-      'est. completion time (min)': data?.action?.timeRequired,
+    name: "share_action_detail_clicked", data: {
+      action_name: data?.action?.title,
+      action_title: data.action?.localeStrings?.title,
+      action_owner: data.action?.owner?.displayName,
+      track_name: data?.track?.name,
+      track_owner: data?.track?.owner?.displayName,
+      object_track_name: trackObject?.object?.track?.name || "" 
     }
   });
   const Response = await fetch(`https://api2.branch.io/v1/url`, {
@@ -437,64 +437,56 @@ export const NavigationHandler = async (
 };
 
 export const AnalyticsOnCompletionOfAction = (
-  trackNameList,
-  objectId,
-  actionOwnerName,
-  trackName,
   data,
-  completedUserActions,
-  previousScreen,
+  userActionIdIs,
+  trackObject,
   loggedInUserId
 ) => {
   const { Segment } = useSegment();
   analytics.track('navigation - completed actions');
-  if(objectId){
-    analytics.track('recurring action card - completed', {
-      $actionOwnerName: actionOwnerName,
-      $uuid: data?.action?.id,
-      $title: data?.action?.title,
-      'action_program_name': trackNameList,
-      'action_tags': data?.action?.tags || [],
-      $object_path_name: trackName,
-    });
-    Segment?.cio?.track(loggedInUserId,{name:'recurring action card - completed', data:{
-      'Action Owner Name': actionOwnerName,
-      'UUID': data?.action?.id,
-      'Title': data?.action?.title,
-      'action_program_name': trackNameList,
-      'action_tags': data?.action?.tags || [],
-      'Object path name': trackName,
-    }});
-  }else{
-    analytics.track('action card - completed', {
-      $action_owner_name: actionOwnerName,
-      $care_track_name: objectId ? trackName : "",
-      $type: data?.action?.callToAction,
-      'action_name': data?.action?.title,
-      'action_tags': data?.action?.tags,
-      $id: data?.action?.id,
-      'action_program_name': trackName,
-      '# users completed': data?.action?.userActions?.totalCount ?? undefined,
-      '# action completed': completedUserActions?.userActions?.totalCount ?? undefined,
-      $previous_screen: previousScreen,
-    });
-    Segment?.cio?.track(loggedInUserId, {
-      name: 'action card - completed', data: {
-        'Action owner name': actionOwnerName,
-        'Type': data?.action?.callToAction,
-        'Care track name': objectId ? trackName : "",
-        'action_name': data?.action?.title,
-        'action_tags': data?.action?.tags,
-        id: data?.action?.id,
-        'action_program_name': trackName,
-        '# users completed': data?.action?.userActions?.totalCount ?? undefined,
-        '# action completed':
-          completedUserActions?.userActions?.totalCount ?? undefined,
-        'Previous screen': previousScreen,
-      }
-    });
+  let imapcts;
+  if (data?.action?.actionImpacts?.nodes?.length > 0) {
+    imapcts = data?.action?.actionImpacts?.nodes?.find((item) =>
+      item?.impact?.dataTags?.find((value) => value === "mixpanel-impact")
+    );
   }
-
+  analytics.track("action_completed", {
+    action_name: data?.action?.title,
+    action_title: data.action?.localeStrings?.title,
+    action_tags: data.action?.tags,
+    action_owner: data.action?.owner?.displayName,
+    track_name: data?.track?.name,
+    track_owner: data?.track?.owner?.displayName,
+    object_track_name: trackObject?.object?.track?.name || "",
+    recurring: data?.action?.isRecurring,
+    user_action_id: userActionIdIs,
+    num_times_action_completed: data?.action?.userActions?.totalCount,
+    impact_name: imapcts?.impact?.name || "",
+    impact_type: imapcts?.impact?.type || "",
+    impact_unit: imapcts?.impact?.unit?.name || "",
+    impact_unit_value: imapcts?.impact?.unitValue || "",
+    impact_description: imapcts?.impact?.description || "",
+  });
+  Segment?.cio?.track(loggedInUserId, {
+    name: "action_completed",
+    data: {
+      action_name: data?.action?.title,
+      action_title: data.action?.localeStrings?.title,
+      action_tags: data.action?.tags,
+      action_owner: data.action?.owner?.displayName,
+      track_name: data?.track?.name,
+      track_owner: data?.track?.owner?.displayName,
+      object_track_name: trackObject?.object?.track?.name || "",
+      recurring: data?.action?.isRecurring,
+      user_action_id: userActionIdIs,
+      num_times_action_completed: data?.action?.userActions?.totalCount,
+      impact_name: imapcts?.impact?.name || "",
+      impact_type: imapcts?.impact?.type || "",
+      impact_unit: imapcts?.impact?.unit?.name || "",
+      impact_unit_value: imapcts?.impact?.unitValue || "",
+      impact_description: imapcts?.impact?.description || "",
+    },
+  });
   analytics.getPeople().setOnce({
     $completed_actions: 0,
   });
@@ -504,64 +496,55 @@ export const AnalyticsOnCompletionOfAction = (
 };
 
 export const AnalyticsOnstartedOfAction = (
-  trackNameList,
-  objectId,
-  actionOwnerName,
-  trackName,
   data,
-  completedUserActions,
-  previousScreen,
-  loggedInUserId
+  userActionIdIs,
+  trackObject,
+  loggedInUserId,
 ) => {
   const { Segment } = useSegment();
-  if(objectId){
-    analytics.track('recurring action - started', {
-      $actionOwnerName: actionOwnerName,
-      $uuid: data?.action?.id,
-      $title: data?.action?.title,
-      'action_program_name': trackNameList,
-      'action_tags': data?.action?.tags || [],
-      $object_path_name: trackName,
-    });
-    Segment?.cio?.track(loggedInUserId,{name:'recurring action - started', 
-    data:{
-      'Action Owner Name': actionOwnerName,
-      'UUID': data?.action?.id,
-      'Title': data?.action?.title,
-      'action_program_name': trackNameList,
-      'action_tags': data?.action?.tags || [],
-      'Object path name': trackName,
-    }});
-  }else{
-    analytics.track('action card - started', {
-      $action_owner_name: actionOwnerName,
-      $care_track_name: objectId ? trackName : "",
-      $type: data?.action?.callToAction,
-      'action_name': data?.action?.title,
-      'action_tags': data?.action?.tags,
-      id: data?.action?.id,
-      'action_program_name': trackName,
-      '# users completed': data?.action?.userActions?.totalCount ?? undefined,
-      '# action completed':
-        completedUserActions?.userActions?.totalCount ?? undefined,
-      $previous_screen: previousScreen,
-    });
-    Segment?.cio?.track(loggedInUserId, {
-      name: 'action card - started', data: {
-        'Action owner name': actionOwnerName,
-        'Type': data?.action?.callToAction,
-        'Care track name': objectId ? trackName : "",
-        'action_name': data?.action?.title,
-        'action_tags': data?.action?.tags,
-        id: data?.action?.id,
-        'action_program_name': trackName,
-        '# users completed': data?.action?.userActions?.totalCount ?? undefined,
-        '# action completed':
-          completedUserActions?.userActions?.totalCount ?? undefined,
-        'Previous screen': previousScreen,
-      }
-    });
+    let imapcts;
+  if (data?.action?.actionImpacts?.nodes?.length > 0) {
+    imapcts = data?.action?.actionImpacts?.nodes?.find((item) =>
+      item?.impact?.dataTags?.find((value) => value === "mixpanel-impact")
+    );
   }
+  analytics.track("action_started", {
+    action_name: data?.action?.title,
+    action_title: data.action?.localeStrings?.title,
+    action_tags: data.action?.tags,
+    action_owner: data.action?.owner?.displayName,
+    track_name: data?.track?.name,
+    track_owner: data?.track?.owner?.displayName,
+    object_track_name: trackObject?.object?.track?.name || "",
+    recurring: data?.action?.isRecurring,
+    user_action_id: userActionIdIs,
+    num_times_action_completed: data?.action?.userActions?.totalCount,
+    impact_name: imapcts?.impact?.name || "",
+    impact_type: imapcts?.impact?.type || "",
+    impact_unit: imapcts?.impact?.unit?.name || "",
+    impact_unit_value: imapcts?.impact?.unitValue || "",
+    impact_description: imapcts?.impact?.description || "",
+  });
+  Segment?.cio?.track(loggedInUserId, {
+    name: "action_started",
+    data: {
+      action_name: data?.action?.title,
+      action_title: data.action?.localeStrings?.title,
+      action_tags: data.action?.tags,
+      action_owner: data.action?.owner?.displayName,
+      track_name: data?.track?.name,
+      track_owner: data?.track?.owner?.displayName,
+      object_track_name: trackObject?.object?.track?.name || "",
+      recurring: data?.action?.isRecurring,
+      user_action_id: userActionIdIs,
+      num_times_action_completed: data?.action?.userActions?.totalCount,
+      impact_name: imapcts?.impact?.name || "",
+      impact_type: imapcts?.impact?.type || "",
+      impact_unit: imapcts?.impact?.unit?.name || "",
+      impact_unit_value: imapcts?.impact?.unitValue || "",
+      impact_description: imapcts?.impact?.description || "",
+    },
+  });
   analytics.getPeople().setOnce({
     $completed_actions: 0,
   });
@@ -618,20 +601,28 @@ export const AnalyticsImpactActionComplete = (
 
 
 export const AnalyticsForPopUpModal = (
-  trackName,
-  actionTitle,
+  data,
+  trackObject,
   eventName,
   loggedInUserId
 ) => {
   const { Segment } = useSegment();
   analytics.track(eventName, {
-    title: actionTitle,
-    trackName: trackName
+    action_name: data?.action?.title,
+    action_title: data.action?.localeStrings?.title,
+    action_owner: data.action?.owner?.displayName,
+    track_name: data?.track?.name,
+    track_owner: data?.track?.owner?.displayName,
+    object_track_name: trackObject?.object?.track?.name || ""
   });
   Segment?.cio?.track(loggedInUserId, {
     name: eventName, data: {
-      title: actionTitle,
-      trackName: trackName    
+      action_name: data?.action?.title,
+      action_title: data.action?.localeStrings?.title,
+      action_owner: data.action?.owner?.displayName,
+      track_name: data?.track?.name,
+      track_owner: data?.track?.owner?.displayName,
+      object_track_name: trackObject?.object?.track?.name || "" 
     }
   });
 };

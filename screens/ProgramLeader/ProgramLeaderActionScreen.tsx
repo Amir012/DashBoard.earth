@@ -47,7 +47,7 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const { Segment } = useSegment();
   const getLocaleLeaderGroupName = useRecoilValue(LocaleLeaderGroupName);
   const [approveUserAction] = useMutation(CREATE_USER_ACTION_VERIFICATION);
-  const language = useRecoilState(LanguageData);
+  const language = useRecoilValue(LanguageData);
 
   const getUserID = useRecoilValue(LoggedInUserId);
   const getLocalLeaderNotesArray = useRecoilValue<any>(localLeaderNotesArray);
@@ -100,18 +100,9 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
   useEffect(() => {
     if (!verifyLoading && verifyData && actionRecord?.userActionId) {
       let verfiy: any = [];
-      let notesAre: any = [];
       verifyData?.group?.usersByGroupMemberEntityIdAndActorId?.nodes?.map(
         (item: any) => {
           item?.userActions?.nodes?.map((value: any) => {
-            value?.action?.userActions?.nodes[0]?.userActionItemVerifications?.nodes?.map(
-              (item: any) => {
-                if (item?.notes !== null) {
-                  notesAre.push(item?.notes);
-                }
-              }
-            );
-            setNotes(notesAre);
             value?.userActionItems?.nodes?.map((actionValue: any) => {
               if (actionValue?.actionItem?.selfVerifiable === false) {
                 verfiy.push({
@@ -128,6 +119,15 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
         (item: any) => item?.userActionId === actionRecord?.userActionId
       );
       if (actionDataIs) {
+        let notesAre: any = [];
+        actionDataIs?.action?.userActions?.nodes[0]?.userActionItemVerifications?.nodes?.map(
+          (item: any) => {
+            if (item?.notes !== null) {
+              notesAre.push(item?.notes);
+            }
+          }
+        );
+        setNotes(notesAre);
         setActionData(actionDataIs);
         IsRejectedKey(
           actionDataIs?.userActionItems?.nodes?.find(
@@ -139,39 +139,47 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
   }, [verifyData, verifyLoading]);
 
   const handleActionVerificationAnalytics = (response: any) => {
-    analytics.track("action verification", {
-      $track_name: actionData?.track?.localeStrings?.name || "",
-      $group_Name: getLocaleLeaderGroupName || "",
-      $action_Title: actionData?.action?.localeStrings?.title,
-      $user_actionId: actionData?.id,
-      $user_action_verificationId:
+    analytics.track("action_verification", {
+      track_name: actionData?.track?.localeStrings?.name || "",
+      group_name: getLocaleLeaderGroupName || "",
+      action_title: actionData?.action?.localeStrings?.title,
+      action_name: actionData?.action?.title,
+      object_track_name: "",
+      user_action_id: actionData?.id,
+      user_action_verification_id:
         response?.data?.createUserActionVerification?.userActionVerification
           ?.id,
-      $verification_status: rejectedKey ? false : true,
-      $verifier_userName: UserInfo?.user?.displayName || "",
-      $submitting_residentId: actionData?.user?.id || "",
-      $userName: actionData?.user?.displayName,
-      $LocalleaderContactInformation:
+      verification_status: rejectedKey ? false : true,
+      verifier_user_name: UserInfo?.user?.displayName || "",
+      submitting_resident_email:
+        actionData?.user?.emailsByOwnerId?.nodes[0]?.email || "",
+      submitting_resident_id: actionData?.user?.id || "",
+      user_name: actionData?.user?.displayName,
+      local_leader_display_name:
         UserInfo?.user?.userProfile?.localLeaderInfo || "",
-      $RejectionReasons: getLocalLeaderNotesArray || [],
+      rejection_reasons: Notes || [],
     });
     Segment?.cio?.track(getUserID, {
-      name: "action verification",
+      name: "action_verification",
       data: {
         track_name: actionData?.track?.localeStrings?.name || "",
         group_name: getLocaleLeaderGroupName || "",
-        action_Title: actionData?.action?.localeStrings?.title,
-        user_actionId: actionData?.id,
-        user_action_verificationId:
+        action_title: actionData?.action?.localeStrings?.title,
+        action_name: actionData?.action?.title,
+        object_track_name: "",
+        user_action_id: actionData?.id,
+        user_action_verification_id:
           response?.data?.createUserActionVerification?.userActionVerification
             ?.id,
         verification_status: rejectedKey ? false : true,
-        verifier_userName: UserInfo?.user?.displayName || "",
-        submitting_residentId: actionData?.user?.id || "",
-        userName: actionData?.user?.displayName,
-        LocalleaderContactInformation:
+        verifier_user_name: UserInfo?.user?.displayName || "",
+        submitting_resident_email:
+          actionData?.user?.emailsByOwnerId?.nodes[0]?.email || "",
+        submitting_resident_id: actionData?.user?.id || "",
+        user_name: actionData?.user?.displayName,
+        local_leader_display_name:
           UserInfo?.user?.userProfile?.localLeaderInfo || "",
-        RejectionReasons: getLocalLeaderNotesArray || [],
+        rejection_reasons: Notes || [],
       },
     });
     setLocalLeaderNotesArray([]);
@@ -215,10 +223,11 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
     );
     return emptyArray;
   };
+
   const SEND_EMAIL = () => {
     var data = JSON.stringify({
       templateId: "rejected_user_action",
-      lang: language[0]?.languageDictionaries?.nodes[0]?.langCode,
+      lang: language?.languageDictionaries?.nodes[0]?.langCode,
       templateData: {
         resident: {
           firstName: actionData?.user?.displayName,
@@ -254,7 +263,7 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
     };
     axios(config)
       .then(function (response: any) {
-        response.data
+        response.data;
       })
       .catch(function (error: any) {
         console.log("Send Email Api Error", JSON.stringify(error));

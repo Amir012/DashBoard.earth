@@ -93,6 +93,14 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
     let trackName = item?.localeStrings?.name;
     let groupName = item?.groupsByTrackGroupTrackIdAndGroupId?.nodes[0]?.name;
     let params = item;
+    analytics.track('local_leader_dashboard_opened', { 
+      track_name: trackName,
+      group_name: groupName,
+     });
+    Segment?.cio?.track(loggedInUserId, { name: 'local_leader_dashboard_opened', data: { 
+      track_name: trackName,
+      group_name: groupName,
+     } });
     navigation.navigate('ProgramsLeaderDashBoard', {
       params: params,
       item: leaderData,

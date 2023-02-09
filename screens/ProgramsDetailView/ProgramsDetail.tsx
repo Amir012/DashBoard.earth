@@ -18,6 +18,7 @@ import { ActivityIndicator } from "react-native-paper";
 import Typography from "constants/Typography";
 import { LanguageTranslation } from "utils/LanguageData";
 import {
+  actionDetailOpen,
   hasBranchDeepLink,
   JoinNewPath,
   LanguageData,
@@ -71,6 +72,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
   const { trackId, ownerId, deepLink, previousScreen } = route?.params;
   const setObjectList = useSetRecoilState(ObjectArrayList);
   const SetBranchDeepLink = useSetRecoilState(hasBranchDeepLink);
+  const setActionDetailOpen = useSetRecoilState(actionDetailOpen);
   const setOwnerId = useSetRecoilState(OwnerID);
   const setTrackId = useSetRecoilState(TrackId);
   const [disableBackClick, setDisableBackClick] = React.useState(false);
@@ -138,6 +140,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
 
   useFocusEffect(
     React.useCallback(() => {
+      setActionDetailOpen(false);
       objectImpact({
         variables: { userId: loggedInUserId },
       });

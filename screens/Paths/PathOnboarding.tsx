@@ -346,29 +346,25 @@ const PathOnboarding: React.FC<Props> = ({ navigation, route }) => {
           } else {
             if (route?.params?.key) {
               analytics.track(
-                "deep linking - taken through onboarding to unavailable path message",
+                "onboarding_from_deep_link",
                 {
-                  trackName: singleTrackdata?.track?.name,
-                  actionName: singleActiondata?.action?.title,
+                  track_name: singleTrackdata?.track?.name,
                 }
               );
               Segment?.cio?.track(loggedInUserId, {
-                name: "deep linking - taken through onboarding to unavailable path message",
+                name: "onboarding_from_deep_link",
                 data: {
-                  $track_name: singleTrackdata?.track?.name,
-                  $action_name: singleActiondata?.action?.title,
+                  track_name: singleTrackdata?.track?.name,
                 },
               });
             } else {
-              analytics.track("deep linking - unavailable path message", {
-                trackName: singleTrackdata?.track?.name,
-                actionName: singleActiondata?.action?.title,
+              analytics.track("unavailable_path_message_from_deep_link", {
+                track_name: singleTrackdata?.track?.name,
               });
               Segment?.cio?.track(loggedInUserId, {
-                name: "deep linking - unavailable path message",
+                name: "unavailable_path_message_from_deep_link",
                 data: {
-                  $track_name: singleTrackdata?.track?.name,
-                  $action_name: singleActiondata?.action?.title,
+                  track_name: singleTrackdata?.track?.name,
                 },
               });
             }

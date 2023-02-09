@@ -60,13 +60,13 @@ const SocialCard: React.FC<Props> = ({ data, navigation, trackName }) => {
     }
   };
   const handleNavigation = (item: any) => {
-    analytics.track("Social action feed tap", {
-      TrackName: item?.track?.name,
+    analytics.track("social_feed_tap", {
+      track_name: item?.track?.name,
     });
     Segment?.cio?.track(getUserID, {
-      name: "Social action feed tap",
+      name: "social_feed_tap",
       data: {
-        TrackName: item?.track?.name,
+        track_name: item?.track?.name,
       },
     });
     navigation.navigate("ActionScreen", {
@@ -79,13 +79,13 @@ const SocialCard: React.FC<Props> = ({ data, navigation, trackName }) => {
     });
   };
   const handleIndexChanged = () => {
-    analytics.track("Social action feed swipe", {
-      TrackName: trackName,
+    analytics.track("social_feed_swipe", {
+      track_name: trackName,
     });
     Segment?.cio?.track(getUserID, {
-      name: "Social action feed swipe",
+      name: "social_feed_swipe",
       data: {
-        TrackName: trackName,
+        track_name: trackName,
       },
     });
   };

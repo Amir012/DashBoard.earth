@@ -234,12 +234,12 @@ const YouScreen: React.FC<Props> = ({ navigation }) => {
   };
   useEffect(() => {
     if (filteredImpactdata) {
-      analytics.track('You page viewed', {
-        NumImpactCards: filteredImpactdata?.length,
+      analytics.track('you_page_viewed', {
+        num_impact_cards: filteredImpactdata?.length,
       });
       Segment?.cio?.track(loggedInUserId, {
-        name: 'You page viewed', data: {
-          NumImpactCards: filteredImpactdata?.length,
+        name: 'you_page_viewed', data: {
+          num_impact_cards: filteredImpactdata?.length,
         }
       });
     }
@@ -247,14 +247,14 @@ const YouScreen: React.FC<Props> = ({ navigation }) => {
 
   const handlePressSavedAction = () => {
     navigation.navigate('YouSavedScreen');
-    analytics.track('Viewed saved actions');
-    Segment?.cio?.track(loggedInUserId, { name: 'Viewed saved actions' });
+    analytics.track('saved_actions_viewed');
+    Segment?.cio?.track(loggedInUserId, { name: 'saved_actions_viewed' });
   };
 
   const handlePressCompleteAction = () => {
     navigation.navigate('YourActionScreen');
-    analytics.track('Viewed completed');
-    Segment?.cio?.track(loggedInUserId, { name: 'Viewed completed' });
+    analytics.track('completed_actions_viewed');
+    Segment?.cio?.track(loggedInUserId, { name: 'completed_actions_viewed' });
   };
 
   return (

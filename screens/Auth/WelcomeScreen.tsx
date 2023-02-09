@@ -254,15 +254,15 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
         await AsyncStorage.setItem("ADDRESS", "true");
         if (ParamsList?.trackId || ParamsList?.actionId) {
           analytics.track(
-            "deep linking - taken through onboarding to path preview",
+            "onboarding_to_path_preview_from_deep_link",
             {
-              trackName: singleTrackdata?.track?.name,
+              track_name: singleTrackdata?.track?.name,
             }
           );
           Segment?.cio?.track(loggedInUserId, {
-            name: "deep linking - taken through onboarding to path preview",
+            name: "onboarding_to_path_preview_from_deep_link",
             data: {
-              trackName: singleTrackdata?.track?.name,
+              track_name: singleTrackdata?.track?.name,
             }
           });
           navigation.navigate("PathOnboarding", { key: "fromOnboaring",screenName: "welcomeScreen" });

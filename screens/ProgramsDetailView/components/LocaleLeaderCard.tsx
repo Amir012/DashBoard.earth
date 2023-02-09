@@ -16,9 +16,8 @@ interface Props {
   isLeader: any;
   data: any;
   trackName: String;
-  groupName: String
+  groupName: String;
 }
-
 
 const LocaleLeaderCard: React.FC<Props> = ({
   navigation,
@@ -36,10 +35,19 @@ const LocaleLeaderCard: React.FC<Props> = ({
   const setLocaleLeaderGroupName = useSetRecoilState(LocaleLeaderGroupName);
 
   const navigateToProgramLeader = (item: any) => {
-    analytics.track('local leader dashboard opened', { trackName, groupName });
-    Segment?.cio?.track(loggedInUserId, { name: 'local leader dashboard opened', data: { trackName, groupName } });
+    analytics.track("local_leader_dashboard_opened", {
+      track_name: trackName,
+      group_name: groupName,
+    });
+    Segment?.cio?.track(loggedInUserId, {
+      name: "local_leader_dashboard_opened",
+      data: {
+        track_name: trackName,
+        group_name: groupName,
+      },
+    });
     setLocaleLeaderGroupName(item?.groupName);
-    navigation.navigate('ProgramsLeaderDashBoard', {
+    navigation.navigate("ProgramsLeaderDashBoard", {
       params: trackDetail,
       item,
       trackName,
