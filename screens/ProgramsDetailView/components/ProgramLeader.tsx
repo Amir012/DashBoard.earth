@@ -25,17 +25,17 @@ const ProgramLeader: React.FC<Props> = ({ isOwner, action, onPress, trackName, g
   const { Segment } = useSegment();
 
   const callAnalytics = (myCode: any) => {
-    analytics.track('local leader contact information clicked', {
-      trackName,
-      groupName,
+    analytics.track('local_leader_contact_info_clicked', {
+      track_name: trackName,
+      group_name: groupName,
       md_code: myCode,
-      local_leader_display_name: action?.actor?.displayName
+      user_name: action?.actor?.displayName
     });
-    Segment?.cio?.track(getUserID,{name:'local leader contact information clicked', data:{
-      trackName,
-      groupName,
+    Segment?.cio?.track(getUserID,{name:'local_leader_contact_info_clicked', data:{
+      track_name: trackName,
+      group_name: groupName,
       md_code: myCode,
-      local_leader_display_name: action?.actor?.displayName
+      user_name: action?.actor?.displayName
     }});
   }
 

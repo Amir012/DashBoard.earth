@@ -1,12 +1,12 @@
-import * as React from 'react';
-import { View, Text } from 'react-native';
-import { styles } from '../styles';
-import Typography from 'constants/Typography';
-import ProgramLeader from './ProgramLeader';
-import { analytics } from 'services/analytics';
-import { useSegment } from '../../../hooks/useSegment';
-import { LocaleLeaderGroupName, LoggedInUserId } from '../../../services/state';
-import { useRecoilValue, useSetRecoilState } from 'recoil';
+import * as React from "react";
+import { View, Text } from "react-native";
+import { styles } from "../styles";
+import Typography from "constants/Typography";
+import ProgramLeader from "./ProgramLeader";
+import { analytics } from "services/analytics";
+import { useSegment } from "../../../hooks/useSegment";
+import { LocaleLeaderGroupName, LoggedInUserId } from "../../../services/state";
+import { useRecoilValue, useSetRecoilState } from "recoil";
 
 interface Props {
   navigation: any;
@@ -15,9 +15,8 @@ interface Props {
   isLeader: any;
   data: any;
   trackName: String;
-  groupName: String
+  groupName: String;
 }
-
 
 const LocaleLeaderCard: React.FC<Props> = ({
   navigation,
@@ -34,10 +33,19 @@ const LocaleLeaderCard: React.FC<Props> = ({
   const setLocaleLeaderGroupName = useSetRecoilState(LocaleLeaderGroupName);
 
   const navigateToProgramLeader = (item: any) => {
-    analytics.track('local leader dashboard opened', { trackName, groupName });
-    Segment?.cio?.track(loggedInUserId, { name: 'local leader dashboard opened', data: { trackName, groupName } });
+    analytics.track("local_leader_dashboard_opened", {
+      track_name: trackName,
+      group_name: groupName,
+    });
+    Segment?.cio?.track(loggedInUserId, {
+      name: "local_leader_dashboard_opened",
+      data: {
+        track_name: trackName,
+        group_name: groupName,
+      },
+    });
     setLocaleLeaderGroupName(item?.groupName);
-    navigation.navigate('ProgramsLeaderDashBoard', {
+    navigation.navigate("ProgramsLeaderDashBoard", {
       params: trackDetail,
       item,
       trackName,
@@ -58,8 +66,16 @@ const LocaleLeaderCard: React.FC<Props> = ({
     <View>
       {localeLeaderArray?.length > 0 || localeLeaderArray?.nodes?.length > 0 ? (
         <>
-          <Text style={[styles.leaderText, { marginTop: 15 }, Typography.HeadingSmall]}>
-            {isLeader ? 'Connect with your members' : 'Connect with your local leaders'}
+          <Text
+            style={[
+              styles.leaderText,
+              { marginTop: 15 },
+              Typography.HeadingSmall,
+            ]}
+          >
+            {isLeader
+              ? "Connect with your members"
+              : "Connect with your local leaders"}
           </Text>
           <Text style={[styles.leaderDes, Typography.Bodyregular]}>
             {`${data?.track?.groupsByTrackGroupTrackIdAndGroupId?.nodes[0].description}`}

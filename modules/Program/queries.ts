@@ -709,6 +709,7 @@ export const GET_NEED_TO_VERIFY_ACTIONS = gql`
                     }
                   }
                 }
+                title
                 localeStrings {
                   title
                   callToAction
