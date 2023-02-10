@@ -248,11 +248,6 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   };
 
-  useEffect(() => {
-    analytics.track("splash_screen_viewed");
-    Segment?.cio?.track(loggedInUserId, { name: "splash_screen_viewed" });
-  }, []);
-
   const handleBack = () => {
     navigation.pop();
   };
