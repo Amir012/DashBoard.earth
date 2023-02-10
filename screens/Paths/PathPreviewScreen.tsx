@@ -125,7 +125,6 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const handleGetStarted = async () => {
     setLoading(true);
-    console.log(loggedInUserId, Data?.id, alreadyEnrolled);
     setDisabledMe(false);
     if (alreadyEnrolled) {
       setLoading(false);

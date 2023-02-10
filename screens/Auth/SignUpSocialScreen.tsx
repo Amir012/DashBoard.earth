@@ -9,6 +9,7 @@ import {
   LanguageData,
   LoggedInUserEmail,
   LoggedInUserId,
+  partnerTrackAvaiable,
   UserSavedLocationWithBound,
 } from "services/state";
 import { useRecoilValue, useSetRecoilState } from "recoil";
@@ -40,7 +41,7 @@ import { useSegment } from "hooks/useSegment";
 import { CREATE_MEMBERSHIP_MUTATION, GET_ORGANIZATION } from "modules/Actions";
 import { ACCESS_TOKEN } from "services/storage";
 import CustomeLoadingButton from "components/CustomeLoadingButton";
-import { GET_USER_EMAIL, GET_USER_LOCATION } from "modules/Program";
+import { AVAILABLE_PATH, GET_USER_EMAIL, GET_USER_LOCATION } from "modules/Program";
 
 import {
   GoogleSignin,
@@ -72,6 +73,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
   const [defaultLanguage, setDefaultLanguage] = useState();
+  const setPartnerTrackAvaiable = useSetRecoilState(partnerTrackAvaiable);
   const setUserSavedLocationWithBound = useSetRecoilState(
     UserSavedLocationWithBound
   );
@@ -163,6 +165,28 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
     })();
   }, []);
 
+  const [availablePath, { data: availAblePartnerTrack }] = useLazyQuery(
+    AVAILABLE_PATH,
+    {
+      fetchPolicy: "network-only",
+    }
+  );
+
+  useEffect(() => {
+    if(availAblePartnerTrack){
+      if (availAblePartnerTrack?.tracks?.totalCount > 0) {
+        setPartnerTrackAvaiable(true);
+        setLoading(false);
+        navigation.replace("Root");
+      } else {
+        setPartnerTrackAvaiable(false);
+        setLoading(false);
+        navigation.replace("Root");
+      }
+      reloadingFalse();
+    }
+  }, [availAblePartnerTrack]);
+
   useEffect(() => {
     if (locationData && !locationLoading && userData) {
       (async () => {
@@ -174,9 +198,17 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         last_name: userData?.getCurrentUser?.userSetting?.lastName,
         email: email,
       });
+      availablePath({
+        variables: {
+          location: {
+            type: "Point",
+            coordinates: locationData?.userSettings?.nodes[0]?.location?.geojson
+              ?.coordinates || [0, 0],
+          },
+        },
+      });         
       reloadingFalse();
-      navigation.replace("Root");
-    }
+     }
   }, [locationData, locationLoading, userData]);
 
   useEffect(() => {
@@ -437,7 +469,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
               },
             }).then(async (res: any) => {
               analytics.identify(userId);
-              analytics.alias("Create Alias", userId);
+              analytics.alias("create_alias", userId);
               analytics.getPeople().set({
                 $first_name: firstName,
                 $last_name: lastName,
@@ -545,15 +577,6 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         response?.socialSignon?.result?.apitoken?.userId ||
         response?.registerSocial?.apiToken?.userId;
       if (response) {
-        analytics.track("create alias", {
-          distinct_id: userId,
-        });
-        Segment?.cio?.track(userId, {
-          name: "create alias",
-          data: {
-            "Distinct ID": userId,
-          },
-        });
         const localStoreLanguage = await AsyncStorage.getItem("Language");
         analytics.track("onboarding_account_created", {
           distinct_id: userId,
@@ -565,16 +588,6 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           data: {
             language_code: localStoreLanguage ? localStoreLanguage : "",
             authentication_source: socialLoginPlatform,
-          },
-        });
-        Segment?.cio?.track(userId, {
-          name: "onboarding - create account",
-          data: {
-            email: userEmail || "",
-            "first name": firstName,
-            "last name": lastName,
-            "user Id": userId,
-            date: new Date().toDateString(),
           },
         });
         if (localStoreLanguage) {

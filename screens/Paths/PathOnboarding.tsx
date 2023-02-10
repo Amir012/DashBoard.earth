@@ -89,13 +89,6 @@ const PathOnboarding: React.FC<Props> = ({ navigation, route }) => {
   );
 
   useEffect(() => {
-    if (route?.params?.screenName) {
-      analytics.track("onboarding - complete");
-      Segment?.cio?.track(loggedInUserId, { name: "onboarding - complete" });
-    }
-  }, [route]);
-
-  useEffect(() => {
     if (availAblePartnerTrack?.tracks?.totalCount > 0) {
       setPartnerTrackAvaiable(true);
     } else {

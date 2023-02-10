@@ -17,6 +17,7 @@ import {
   ImpactValue,
   LanguageData,
   userActionState,
+  OwnerID
 } from "../../services/state";
 import { LanguageTranslation } from "utils/LanguageData";
 import { countValue } from "screens/ProgramsDetailView/ProgramRefectorFunction";
@@ -27,6 +28,8 @@ interface Props {
 }
 const NiceJobCongrats: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
+    const ownerId = useRecoilValue(OwnerID);
+
   const ImpactValues = useRecoilState(ImpactValue);
   const setFromYouTab = useSetRecoilState(FromYouTab);
   const fromYouTab = useRecoilValue(FromYouTab);
@@ -70,7 +73,7 @@ const NiceJobCongrats: React.FC<Props> = ({ navigation, route }) => {
         navigation.goBack();
         setFromYouTab(false);
       } else {
-        navigation.replace("ProgramsDetail", { trackId });
+        navigation.replace("ProgramsDetail", {ownerId, trackId });
       }
     } else {
       setUserAction(true);

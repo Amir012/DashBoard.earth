@@ -143,7 +143,7 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
       track_name: actionData?.track?.localeStrings?.name || "",
       group_name: getLocaleLeaderGroupName || "",
       action_title: actionData?.action?.localeStrings?.title,
-      action_name: actionData?.action?.title,
+      action_name: actionData?.action?.name,
       object_track_name: "",
       user_action_id: actionData?.id,
       user_action_verification_id:
@@ -165,7 +165,7 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
         track_name: actionData?.track?.localeStrings?.name || "",
         group_name: getLocaleLeaderGroupName || "",
         action_title: actionData?.action?.localeStrings?.title,
-        action_name: actionData?.action?.title,
+        action_name: actionData?.action?.name,
         object_track_name: "",
         user_action_id: actionData?.id,
         user_action_verification_id:

@@ -133,6 +133,7 @@ export const ACTION_DETAILS = gql`
         activityFeedText
         completedActionText
       }
+      name
       title
       callToAction
       photo
@@ -675,6 +676,10 @@ query getActionDetailInfo($actionId: UUID!) {
   action(id: $actionId) {
     id
     title
+    name
+    localeStrings{
+      title
+    }
     objectType {
       name
       objectTypeAttributes(
