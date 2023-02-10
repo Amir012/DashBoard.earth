@@ -36,6 +36,7 @@ import {
   COMPLETE_USER_ACTION_FOR_COMPOST_WITHOUT_OBJECT,
   INCOMPLETE_USER_ACTIONS,
 } from 'modules/Actions';
+import { actionItemAnalytics } from 'screens/ActionScreen/components/ActionsRefactorFunctions';
 
 interface Props {
   navigation: any;
@@ -104,6 +105,7 @@ const CompostLogScreen: React.FC<Props> = ({ navigation, route }) => {
       );
       setLoading(true);
       if (ObjectsData?.length > 0) {
+        actionItemAnalytics("action_item_completed",loggedInUserId, data?.track,data?.action, stepData);
         await completeUserAction({
           variables: {
             userActionItemId: SelectedUserActionItem?.id,
@@ -135,6 +137,7 @@ const CompostLogScreen: React.FC<Props> = ({ navigation, route }) => {
           ],
         });
       } else {
+        actionItemAnalytics("action_item_completed",loggedInUserId, data?.track,data?.action, stepData);
         await completeUserActionWithoutObject({
           variables: {
             userActionItemId: SelectedUserActionItem?.id,

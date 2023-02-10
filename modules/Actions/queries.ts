@@ -96,6 +96,17 @@ export const ACTION_DETAILS = gql`
       owner{
         displayName
       }
+      objectType {
+        name
+        objectTypeAttributes(
+          orderBy: ATTR_ORDER_ASC
+          filter: { attrOrder: { greaterThan: 0 } }
+        ) {
+          nodes {
+            label
+          }
+        }
+      }
       actionImpacts{
         nodes{
           impact{
@@ -644,6 +655,9 @@ export const GET_TRACK_NAME = gql`
     track(id: $trackId) {
       name
       dataTags
+      owner{
+        displayName
+      }
     }
     trackActions {
       nodes {
@@ -654,6 +668,29 @@ export const GET_TRACK_NAME = gql`
       }
     }
   }
+`;
+
+export const GET_ACTION_NAME = gql`
+query getActionDetailInfo($actionId: UUID!) {
+  action(id: $actionId) {
+    id
+    title
+    objectType {
+      name
+      objectTypeAttributes(
+        orderBy: ATTR_ORDER_ASC
+        filter: { attrOrder: { greaterThan: 0 } }
+      ) {
+        nodes {
+          label
+        }
+      }
+    }
+    localeStrings {
+      title
+    }
+  }
+}
 `;
 
 export const GET_USER_TRACKS = gql`

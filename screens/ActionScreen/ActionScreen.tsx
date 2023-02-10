@@ -50,8 +50,8 @@ import {
   userActionState,
 } from "services/state";
 import {
+  actionItemAnalytics,
   AnalyticsForPopUpModal,
-  AnalyticsImpactActionComplete,
   AnalyticsOnCompletionOfAction,
   AnalyticsOnstartedOfAction,
   getMultiStepAction,
@@ -557,18 +557,6 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const handlePressComplete = async () => {
-    const dataTags = route?.params?.dataTags?.find(
-      (item: any) => item.toLowerCase() === "mixpanel impact"
-    );
-    if (dataTags?.toLowerCase() === "mixpanel impact") {
-      AnalyticsImpactActionComplete(
-        trackName,
-        actionTitle,
-        userActionId,
-        impactData,
-        loggedInUserId
-      );
-    }
     setLoader(true);
     let result: any;
     SetuserActionState(false);
@@ -677,6 +665,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
       data?.userAction?.userActionItems?.nodes.find(
         (item: any) => item?.actionItem?.id === step.id
       );
+    actionItemAnalytics("action_item_completed",loggedInUserId, data?.track,data?.action, step);
     completeUserAction({
       variables: { userActionItemId: SelectedUserActionItem?.id },
       refetchQueries: [

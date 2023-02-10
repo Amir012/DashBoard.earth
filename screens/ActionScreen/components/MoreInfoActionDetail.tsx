@@ -7,7 +7,6 @@ import { RouteProp } from '@react-navigation/native';
 import { ParamList } from 'navigation/tabs/types';
 import { StackNavigationProp } from '@react-navigation/stack';
 import Markdown from 'react-native-markdown-renderer';
-import { StackActions } from '@react-navigation/native';
 import { useMutation } from '@apollo/client';
 import { COMPLETE_USER_ACTION } from 'modules/Actions';
 import { images } from 'assets/images';
@@ -15,6 +14,9 @@ import Screen from 'components/Screen';
 import { GET_PROGRAM_TRACKS, GET_PROGRAM_TRACK_ACTIONS } from 'modules/Program';
 import { default as ProgressImage } from 'react-native-image-progress';
 import { ActivityIndicator } from 'react-native-paper';
+import { actionItemAnalytics } from './ActionsRefactorFunctions';
+import { LoggedInUserId } from 'services/state';
+import { useRecoilValue } from 'recoil';
 
 interface Props {
   route: RouteProp<ParamList, 'MoreInfoActionDetail'>;
@@ -22,22 +24,24 @@ interface Props {
 }
 
 const MoreInfoActionDetail: React.FC<Props> = ({ navigation, route }) => {
-  let stepData, id, actionId, link, urlLink;
+  let stepData: any, id: any, actionId: any, link: any, urlLink: any, data: any;
   if (route?.params) {
     stepData = route?.params?.stepData;
     id = route?.params?.id;
+    data = route?.params?.data;
     actionId = route?.params?.actionId;
     link = route?.params?.link;
     urlLink = route?.params?.urlLink;
   }
   const [completeUserAction] = useMutation(COMPLETE_USER_ACTION, {});
-  const popAction = StackActions.pop(1);
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
 
   const handleGetStarted = () => {
     completeUserAction({
       variables: { userActionItemId: id },
       refetchQueries: [GET_PROGRAM_TRACK_ACTIONS, GET_PROGRAM_TRACKS],
     });
+    actionItemAnalytics("action_item_completed",loggedInUserId, data?.track,data?.action, stepData);
     navigation.navigate('ActionScreen', { id: actionId });
   };
 
