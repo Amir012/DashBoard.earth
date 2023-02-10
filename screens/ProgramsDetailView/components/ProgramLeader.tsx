@@ -70,6 +70,7 @@ const ProgramLeader: React.FC<Props> = ({ isOwner, action, onPress, trackName, g
             width: '60%',
             marginTop: 17,
             marginRight: 4,
+            paddingRight:20,
           }}
         >
           {action?.actor?.userProfile ? (
