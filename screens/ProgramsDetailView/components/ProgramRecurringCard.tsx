@@ -48,22 +48,6 @@ const ProgramRecurringCard: React.FC<Props> = ({
   title = action?.localeStrings?.title;
   discoveryDescription = action?.localeStrings?.discoveryDescription;
   const handlePress = useCallback(() => {
-    analytics.track('recurring action card - open program', {
-      $actionOwnerName: trackTitle,
-      $uuid: action?.id,
-      $title: action?.title,
-      'action_program_name': TreesData?.track?.name,
-      'action_tags': tags || [],
-      $object_path_name: TreesData?.track?.name,
-    });
-    Segment?.cio?.track(loggedInUserId,{name:'recurring action card - open program', data:{
-      'Action Owner Name': trackTitle,
-      'UUID': action?.id,
-      'Title': action?.title,
-      'action_program_name': TreesData?.track?.name,
-      'action_tags': tags || [],
-      'Object path name': TreesData?.track?.name,
-    }});
     onPress(action);
   }, []);
 

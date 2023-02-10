@@ -36,15 +36,23 @@ const PledgeShareScreen: React.FC<Props> = ({ route, navigation }) => {
     navigation.pop();
   };
   const handleAnalytics = () => {
-    analytics.track("Started pledge share", {
-      trackName: trackName,
-      actionTitle: stepData?.action?.localeStrings?.title,
+    analytics.track("action_item_shared", {
+      action_name: data?.action?.title,
+      action_title: data?.action?.localeStrings?.title,
+      action_item_type: stepData?.itemType?.name,
+      action_item_title: stepData?.name,
+      track_name: data?.track?.name,
+      track_owner: data?.track?.owner?.displayName
     });
     Segment?.cio?.track(loggedInUserId, {
-      name: "Started pledge share",
+      name: "action_item_shared",
       data: {
-        trackName: trackName,
-        actionTitle: stepData?.action?.localeStrings?.title,
+        action_name: data?.action?.title,
+        action_title: data?.action?.localeStrings?.title,
+        action_item_type: stepData?.itemType?.name,
+        action_item_title: stepData?.name,
+        track_name: data?.track?.name,
+        track_owner: data?.track?.owner?.displayName
       },
     });
   };

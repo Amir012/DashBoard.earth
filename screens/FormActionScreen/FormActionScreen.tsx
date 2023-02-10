@@ -121,10 +121,6 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
     },
   });
 
-  useEffect(() => {
-    callAnalytics("action item - form started");
-  }, [title]);
-
   const [buttonDisabled, setButtonDisabled] = useState<any>(true);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const [TermsAndCondition, setTermsAndCondition] = useState<any>(0);
@@ -278,7 +274,6 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
       completeUserFormMutation({
         variables: { userFormId: userFormId },
       });
-      callAnalytics("action item - form completed");
       if (
         stepData?.localeStrings?.richDescription ||
         stepData?.image?.url ||
@@ -306,7 +301,6 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
     await completeUserFormMutation({
       variables: { userFormId },
     });
-    callAnalytics("action item - form completed");
     if (
       stepData?.localeStrings?.richDescription ||
       stepData?.image?.url ||
@@ -316,20 +310,6 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
     } else {
       setSuccess(true);
     }
-  };
-
-  const callAnalytics = (stringName: any) => {
-    analytics.track(stringName, {
-      actionTitle: title,
-      actionItemDescription: stepData?.localeStrings?.description,
-    });
-    Segment?.cio?.track(loggedInUserId, {
-      name: stringName,
-      data: {
-        actionTitle: title,
-        actionItemDescription: stepData?.localeStrings?.description,
-      },
-    });
   };
 
   const submitButton = () => {

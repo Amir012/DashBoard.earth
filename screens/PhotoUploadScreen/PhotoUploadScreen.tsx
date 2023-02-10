@@ -5,6 +5,8 @@ import {
   INCOMPLETE_USER_ACTIONS,
   COMPLETE_USER_ACTION_WITH_OBJECT,
   COMPLETE_USER_ACTION,
+  GET_TRACK_NAME,
+  GET_ACTION_NAME,
 } from "../../modules/Actions";
 import Colors from "constants/Colors";
 import Button from "components/Button";
@@ -42,6 +44,7 @@ import {
   GET_SINGLE_TRACK_NAME,
 } from "modules/Program";
 import { styles } from "./styles";
+import { actionItemAnalytics } from "screens/ActionScreen/components/ActionsRefactorFunctions";
 
 interface Props {
   route: any;
@@ -91,6 +94,16 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
     refetchQueries: [{ query: OBJECT_LIST }],
   });
 
+  const { data: trackData } = useQuery(GET_TRACK_NAME, {
+    variables: { trackId: trackId },
+    fetchPolicy: 'network-only',
+  });  
+
+  const { data: actionData } = useQuery(GET_ACTION_NAME, {
+    variables: { actionId: actionId },
+    fetchPolicy: 'network-only',
+  });  
+
   const { data: singleTrackdata } = useQuery(GET_SINGLE_TRACK_NAME, {
     variables: { trackId },
     fetchPolicy: "no-cache",
@@ -129,6 +142,8 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
       }).then((res) => {
         treeIdIs = res?.data?.createObject?.object?.id;
       });
+      actionItemAnalytics("action_item_completed",loggedInUserId, trackData?.track, actionData?.action, stepData);
+
       selectedSpecies?.map(async (item: any) => {
         await addAtributes({
           variables: {
@@ -141,38 +156,6 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
           },
         });
       });
-      analytics.track("action item - object creation completed", {
-        actionTitle: stepDataObject?.action?.localeStrings?.title,
-        actionItemDescription: stepDataObject?.localeStrings?.description,
-        actionObjectTypeAssocation: objectType?.name,
-        objectAttributeOrder_1_Value: selectedSpecies[0]?.name,
-        objectAttributeOrder_2_Value: selectedSpecies[1]?.name,
-        objectAttributeOrder_3_Value: selectedSpecies[2]?.name || "",
-      });
-      Segment?.cio?.track(loggedInUserId, {
-        name: "action item - object creation completed",
-        data: {
-          actionTitle: stepDataObject?.action?.localeStrings?.title,
-          actionItemDescription: stepDataObject?.localeStrings?.description,
-          actionObjectTypeAssocation: objectType?.name,
-          objectAttributeOrder_1_Value: selectedSpecies[0]?.name,
-          objectAttributeOrder_2_Value: selectedSpecies[1]?.name,
-          objectAttributeOrder_3_Value: selectedSpecies[2]?.name || "",
-        },
-      });
-      if (selectMatureTree && selectMatureTree !== "") {
-        Segment?.cio?.track(loggedInUserId, {
-          name: "action completion - tree registered",
-          data: {
-            action_program_name: singleTrackdata?.track?.name,
-            tree_maturity: selectMatureTree?.name,
-          },
-        });
-        analytics.track("action completion - tree registered", {
-          action_program_name: singleTrackdata?.track?.name,
-          tree_maturity: selectMatureTree?.name,
-        });
-      }
       if (treeIdIs) {
         await completeUserActionWithObject({
           variables: { objectId: treeIdIs, userActionItemId },
@@ -181,6 +164,7 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
           handlePress(treeIdIs);
         });
       } else {
+        actionItemAnalytics("action_item_completed",loggedInUserId, trackData?.track,actionData?.action, stepData);
         await completeUserAction({
           variables: { userActionItemId },
           refetchQueries: [GET_PROGRAM_TRACK_ACTIONS],
@@ -412,6 +396,7 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
           console.log("error: ", error);
         });
     } else {
+      actionItemAnalytics("action_item_completed",loggedInUserId, trackData?.track,actionData?.action, stepData);
       await completeUserAction({
         variables: {
           userActionItemId: SelectedUserActionItem?.id || userActionItemId,

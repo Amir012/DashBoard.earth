@@ -222,16 +222,13 @@ export const HandlePressStep = async (
   trackName,
   loggedInUserId
 ) => {
-  const { Segment } = useSegment();
   const SelectedUserActionItem = userActionList.find(
     (item) => item?.actionItem?.id === step.id
   );
   const tagLink =
     data?.action?.owner?.organizationProfileByOrganizationId?.name ?? undefined;
   const url = data?.action?.url;
-  // const navigateToImpact = completeStepData?.find(
-  //   (step) => step?.itemType?.slug === 'impact-input-numeric'
-  // );
+  actionItemAnalytics("action_item_opened",loggedInUserId, data?.track,data?.action, step);
   let imageURlIS = step?.badgeImage?.url ?? data?.action?.shareImage?.url ??
     'https://images.squarespace-cdn.com/content/v1/625e14c7b6ec2f6407ae876e/8903d766-b280-4749-84a7-80f03b5085c0/DBE+Seafoam+Logo.png?format=1500w';
   if (step?.itemType?.slug === 'pledge') {
@@ -270,6 +267,7 @@ export const HandlePressStep = async (
   } else if (step?.itemType?.slug === 'more-info') {
     navigation.navigate('MoreInfoActionDetail', {
       stepData: step,
+      data:data,
       id: SelectedUserActionItem?.id,
       actionId: id,
       link: tagLink,
@@ -377,6 +375,43 @@ export const HandlePressStep = async (
     }
   }
 };
+
+export const actionItemAnalytics = (eventName,loggedInUserId, track,action, step) => {
+  const { Segment } = useSegment();
+  let object1, object2, object3;
+  if(action?.objectType?.objectTypeAttributes?.nodes?.length > 0){
+    object1 = action?.objectType?.objectTypeAttributes?.nodes[0]?.label
+    object2 = action?.objectType?.objectTypeAttributes?.nodes[1]?.label
+    object3 = action?.objectType?.objectTypeAttributes?.nodes[2]?.label
+  }
+  analytics.track(eventName, {
+    action_name: action?.title,
+    action_title: action?.localeStrings?.title,
+    action_item_type: step?.itemType?.name,
+    action_item_title: step?.name,
+    track_name: track?.name,
+    track_owner: track?.owner?.displayName,
+    action_object_type: action?.objectType?.name || "",
+    object_attribute_1: object1 || "",
+    object_attribute_2: object2 || "",
+    object_attribute_3: object3 || "",
+  });
+  Segment?.cio?.track(loggedInUserId, {
+    name: eventName,
+    data: {
+      action_name: action?.title,
+      action_title: action?.localeStrings?.title,
+      action_item_type: step?.itemType?.name,
+      action_item_title: step?.name,
+      track_name: track?.name,
+      track_owner: track?.owner?.displayName,
+      action_object_type: action?.objectType?.name || "",
+      object_attribute_1: object1 || "",
+      object_attribute_2: object2 || "",
+      object_attribute_3: object3 || "",
+    },
+  });
+}
 
 export const callSegmentForPhoto = (actionName, data, loggedInUserId) => {
   const { Segment } = useSegment();
@@ -552,53 +587,6 @@ export const AnalyticsOnstartedOfAction = (
     $completed_actions: 1,
   });
 };
-
-export const AnalyticsImpactActionComplete = (
-  trackName,
-  actionTitle,
-  userActionId,
-  impactData,
-  loggedInUserId
-) => {
-  const { Segment } = useSegment();
-  analytics.track('action completed impact', {
-    trackName,
-    actionTitle,
-    userActionId,
-    impactType:
-      impactData?.action?.impactsByActionImpactActionIdAndImpactId?.nodes[0]
-        ?.impactType,
-    impactName:
-      impactData?.action?.impactsByActionImpactActionIdAndImpactId?.nodes[0]
-        ?.name,
-    impactUnitValue:
-      impactData?.action?.impactsByActionImpactActionIdAndImpactId?.nodes[0]
-        ?.impactUnitValue,
-    impactUnit:
-      impactData?.action?.impactsByActionImpactActionIdAndImpactId?.nodes[0]
-        ?.impactUnit?.name,
-  });
-  Segment?.cio?.track(loggedInUserId, {
-    name: 'action completed impact', data: {
-      trackName,
-      actionTitle,
-      userActionId,
-      impactType:
-        impactData?.action?.impactsByActionImpactActionIdAndImpactId?.nodes[0]
-          ?.impactType,
-      impactName:
-        impactData?.action?.impactsByActionImpactActionIdAndImpactId?.nodes[0]
-          ?.name,
-      impactUnitValue:
-        impactData?.action?.impactsByActionImpactActionIdAndImpactId?.nodes[0]
-          ?.impactUnitValue,
-      impactUnit:
-        impactData?.action?.impactsByActionImpactActionIdAndImpactId?.nodes[0]
-          ?.impactUnit?.name,
-    }
-  });
-};
-
 
 export const AnalyticsForPopUpModal = (
   data,

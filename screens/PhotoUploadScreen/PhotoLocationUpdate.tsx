@@ -396,27 +396,6 @@ const PhotoLocationUpdate: React.FC<Props> = ({ route, navigation }) => {
     }
   };
 
-  const AnalyticsPhotoValidation = (actionName: string, userActionId: any) => {
-    analytics.track(actionName, {
-      validationDetail: locationFrom,
-      actionTitle: stepData?.action?.localeStrings?.title,
-      actionItemDescription: stepData?.name,
-      actionItemType: stepData?.itemType?.name,
-      validationStatus: 1,
-      userActionId: userActionId,
-    });
-    Segment?.cio?.track(loggedInUserId, {
-      name: actionName, data: {
-        validationDetail: locationFrom,
-        actionTitle: stepData?.localeStrings?.title,
-        actionItemDescription: stepData?.itemType?.name,
-        actionItemType: stepData?.itemType?.name,
-        validationStatus: 1,
-        userActionId: userActionId,
-      }
-    });
-  };
-
   const handlePress = async (treeIdIs: any) => {
     let finalDate = null;
     if (imageData?.exif?.DateTimeOriginal) {
@@ -451,7 +430,6 @@ const PhotoLocationUpdate: React.FC<Props> = ({ route, navigation }) => {
       refetchQueries: [ACTION_DETAILS, GET_PROGRAM_TRACK_ACTIONS, INCOMPLETE_USER_ACTIONS],
     })
       .then((response) => {
-        AnalyticsPhotoValidation('photo validation', userActionId);
         setLoading(false);
         callSegmentForPhoto('action item - verification photo upload completed');
         if (stepData?.itemType?.slug === 'update-object-avatar-image') {

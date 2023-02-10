@@ -83,7 +83,7 @@ const ActionScreenUI = ({
     return statusIs;
   };
 
-  const getIsActive = (result, step) => {
+  const getIsActive = (result: any, step: any) => {
     if (enableActionItems) {
       return true;
     }

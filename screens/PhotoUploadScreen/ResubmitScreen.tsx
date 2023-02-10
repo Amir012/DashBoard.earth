@@ -61,27 +61,6 @@ const ResubmitScreen: React.FC<Props> = ({ route, navigation }) => {
     })();
   }, []);
 
-  const analyticsCall = (actionName: any) => {
-    analytics.track(actionName, {
-      validationDetail: analyticsData?.validationDetail,
-      actionTitle: analyticsData?.actionTitle,
-      actionItemDescription: analyticsData?.actionItemDescription,
-      actionItemType: analyticsData?.actionItemType,
-      validationStatus: 0,
-      userActionId: analyticsData?.userActionId,
-    });
-    Segment?.cio?.track(loggedInUserId, {
-      name: actionName, data: {
-        validationDetail: analyticsData?.validationDetail,
-        actionTitle: analyticsData?.actionTitle,
-        actionItemDescription: analyticsData?.actionItemDescription,
-        actionItemType: analyticsData?.actionItemType,
-        validationStatus: 0,
-        userActionId: analyticsData?.userActionId,
-      }
-    });
-  };
-
   const [createTree] = useMutation(CreateObject, {
     refetchQueries: [{ query: OBJECT_LIST }],
   });
@@ -126,7 +105,6 @@ const ResubmitScreen: React.FC<Props> = ({ route, navigation }) => {
         handlePress(treeIdIs);
       });
     }
-    analyticsCall('photo validation');
   };
   const callSegmentForPhoto = (actionName: string) => {
     if (title) {

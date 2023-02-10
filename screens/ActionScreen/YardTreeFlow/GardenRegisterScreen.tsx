@@ -38,7 +38,7 @@ import {
 } from "services/state";
 import Typography from "constants/Typography";
 import { AddAttributes, CreateObject } from "modules/Objects";
-import { COMPLETE_USER_ACTION_WITH_OBJECT } from "modules/Actions";
+import { COMPLETE_USER_ACTION_WITH_OBJECT, GET_TRACK_NAME } from "modules/Actions";
 import {
   GET_PROGRAM_TRACKS,
   GET_PROGRAM_TRACK_ACTIONS,
@@ -47,6 +47,7 @@ import {
 import LoadingButton from "components/LoadinButton";
 import { useSegment } from "hooks/useSegment";
 import { analytics } from "services/analytics";
+import { actionItemAnalytics } from "../components/ActionsRefactorFunctions";
 
 interface Props {
   route: RouteProp<ParamList, "MoreInfoActionDetail">;
@@ -77,6 +78,10 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
     fetchPolicy: 'network-only',
   });  
 
+  const { data: trackData } = useQuery(GET_TRACK_NAME, {
+    variables: { trackId: trackId },
+    fetchPolicy: 'network-only',
+  });  
   const [createTree] = useMutation(CreateObject, {
     refetchQueries: [{ query: OBJECT_LIST }],
   });
@@ -191,6 +196,7 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
             },
           });
         });
+        actionItemAnalytics("action_item_completed",loggedInUserId, trackData?.track,data?.action, stepData);
         await completeUserAction({
           variables: {
             objectId: treeIdIs,
@@ -198,39 +204,6 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
           },
           refetchQueries: [GET_PROGRAM_TRACK_ACTIONS, GET_PROGRAM_TRACKS],
         });
-        analytics.track("action item - object creation completed", {
-          actionTitle: stepData?.action?.localeStrings?.title,
-          actionItemDescription: stepData?.localeStrings?.description,
-          actionObjectTypeAssocation: objectType?.name,
-          objectAttributeOrder_1_Value: selectedSpecies[0]?.name,
-          objectAttributeOrder_2_Value: selectedSpecies[1]?.name,
-          objectAttributeOrder_3_Value: selectedSpecies[2]?.name || "",
-        });
-        Segment?.cio?.track(loggedInUserId, {
-          name: "action item - object creation completed",
-          data: {
-            actionTitle: stepData?.action?.localeStrings?.title,
-            actionItemDescription: stepData?.localeStrings?.description,
-            actionObjectTypeAssocation: objectType?.name,
-            objectAttributeOrder_1_Value: selectedSpecies[0]?.name,
-            objectAttributeOrder_2_Value: selectedSpecies[1]?.name,
-            objectAttributeOrder_3_Value: selectedSpecies[2]?.name || "",
-          },
-        });
-        if (selectMatureTree !== "") {
-          Segment?.cio?.track(loggedInUserId, {
-            name: "action completion - tree registered",
-            data: {
-              action_program_name: singleTrackdata?.track?.name,
-              tree_maturity: selectMatureTree?.name,
-            },
-          });
-          analytics.track("action completion - tree registered", {
-            action_program_name: singleTrackdata?.track?.name,
-            tree_maturity: selectMatureTree?.name,
-          });
-        }
-
         setLoadingMutation(false);
         navigation.replace("RegisterSuccessScreen");
       }
@@ -248,24 +221,6 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
     navigation.goBack();
   };
 
-  useEffect(() => {
-    if (
-      stepData?.action?.localeStrings?.title ||
-      stepData?.localeStrings?.description
-    ) {
-      analytics.track("action item - object creation started", {
-        actionTitle: stepData?.action?.localeStrings?.title,
-        actionItemDescription: stepData?.localeStrings?.description,
-      });
-      Segment?.cio?.track(loggedInUserId, {
-        name: "action item - object creation started",
-        data: {
-          actionTitle: stepData?.action?.localeStrings?.title,
-          actionItemDescription: stepData?.localeStrings?.description,
-        },
-      });
-    }
-  }, [stepData]);
   return (
     <Screen style={styles.mainContainer}>
       <KeyboardAvoidingView

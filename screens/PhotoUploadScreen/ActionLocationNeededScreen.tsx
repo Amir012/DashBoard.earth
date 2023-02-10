@@ -257,7 +257,6 @@ const ActionLocationNeededScreen: React.FC<Props> = ({ navigation, route }) => {
           INCOMPLETE_USER_ACTIONS,
         ],
       }).then((response) => {
-        AnalyticsPhotoValidation('photo validation', userActionId);
         setLoading(false);
         callSegmentForPhoto('action item - verification photo upload completed');
         navigation.navigate('PhotoUploadSuccessScreen', { id: actionId, res: response });
@@ -285,26 +284,6 @@ const ActionLocationNeededScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   };
 
-  const AnalyticsPhotoValidation = (actionName: string, userActionIdIs: any) => {
-    analytics.track(actionName, {
-      validationDetail: locationFrom,
-      actionTitle: stepData?.action?.localeStrings?.title,
-      actionItemDescription: stepData?.name,
-      actionItemType: stepData?.itemType?.name,
-      validationStatus: 1,
-      userActionId: userActionIdIs,
-    });
-    Segment?.cio?.track(loggedInUserId, {
-      name: actionName, data: {
-        validationDetail: locationFrom,
-        actionTitle: stepData?.localeStrings?.title,
-        actionItemDescription: stepData?.name,
-        actionItemType: stepData?.itemType?.name,
-        validationStatus: 1,
-        userActionId: userActionIdIs,
-      }
-    });
-  };
 
   const handleBack = () => {
     navigation.goBack();

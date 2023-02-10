@@ -20,6 +20,7 @@ import { LanguageData, LoggedInUserId } from 'services/state';
 import { useRecoilValue } from 'recoil';
 import { analytics } from 'services/analytics';
 import { useSegment } from 'hooks/useSegment';
+import { actionItemAnalytics } from 'screens/ActionScreen/components/ActionsRefactorFunctions';
 
 interface Props {
   route: any;
@@ -49,18 +50,7 @@ const PledgeScreen: React.FC<Props> = ({ route, navigation }) => {
         GET_PROGRAM_OBJECT_CARE_ACTIONS,
       ],
     });
-    analytics.track('action item - pledge submitted', {
-      actionTitle: data?.action?.localeStrings?.title,
-      actionItemTitle: stepData?.localeStrings?.name,
-      trackName: trackName
-    });
-    Segment?.cio?.track(loggedInUserId, {
-      name: 'action item - pledge submitted', data: {
-        actionTitle: data?.action?.localeStrings?.title,
-        actionItemTitle: stepData?.localeStrings?.name,
-        trackName: trackName
-      }
-    });
+    actionItemAnalytics("action_item_completed",loggedInUserId, data?.track,data?.action, stepData);
     navigation.navigate('PledgeShareScreen', {
       trackName,
       stepData,
@@ -76,31 +66,25 @@ const PledgeScreen: React.FC<Props> = ({ route, navigation }) => {
     navigation.goBack();
   };
   
-  useEffect(()=> {
-    analytics.track('action item - pledge opened', {
-      actionTitle: data?.action?.title,
-      actionItemTitle: stepData?.name,
-      trackName: trackName
-    });
-    Segment?.cio?.track(loggedInUserId, {
-      name: 'action item - pledge opened', data: {
-        actionTitle: data?.action?.title,
-        actionItemTitle: stepData?.name,
-        trackName: trackName
-      }
-    });
-  },[])
-  
   const handleAnalytics = () => {
-    analytics.track('Started pledge share', {
-      trackName: trackName,
-      actionTitle: stepData?.action?.localeStrings?.title,
+    analytics.track("action_item_shared", {
+      action_name: data?.action?.title,
+      action_title: data?.action?.localeStrings?.title,
+      action_item_type: stepData?.itemType?.name,
+      action_item_title: stepData?.name,
+      track_name: data?.track?.name,
+      track_owner: data?.track?.owner?.displayName
     });
     Segment?.cio?.track(loggedInUserId, {
-      name: 'Started pledge share', data: {
-        trackName: trackName,
-        actionTitle: stepData?.action?.localeStrings?.title,
-      }
+      name: "action_item_shared",
+      data: {
+        action_name: data?.action?.title,
+        action_title: data?.action?.localeStrings?.title,
+        action_item_type: stepData?.itemType?.name,
+        action_item_title: stepData?.name,
+        track_name: data?.track?.name,
+        track_owner: data?.track?.owner?.displayName
+      },
     });
   }
   const handlePledgeScreen = async () => {
