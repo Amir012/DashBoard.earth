@@ -38,7 +38,7 @@ const VerifyTab: React.FC<Props> = ({
     analytics.track('action_verification_opened', {
       track_name: trackName,
       group_name: groupName,
-      action_name: item?.action?.title,
+      action_name: item?.action?.name,
       action_title: item?.action?.localeStrings?.title,
       user_action_id: item?.id,
     });
@@ -46,7 +46,7 @@ const VerifyTab: React.FC<Props> = ({
       name: 'action_verification_opened', data: {
         track_name: trackName,
         group_name: groupName,
-        action_name: item?.action?.title,
+        action_name: item?.action?.name,
         action_title: item?.action?.localeStrings?.title,
         user_action_id: item?.id,
       }

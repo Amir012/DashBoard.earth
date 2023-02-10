@@ -73,9 +73,28 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
     }
   }, [trackListUnique, deepLink]);
 
+  const navigateDetailPage = (item: any) => {
+    const trackIds = [
+      ...new Set(
+        userJoinedData?.userTracks?.nodes?.map((item: any) => item?.trackId)
+      ),
+    ];
+    let data = trackIds?.find((trackID) => trackID === item?.id);
+    if (data) {
+      navigation.navigate("PathPreview", {
+        param: item,
+        GroupsData,
+      });
+    } else {
+      navigation.navigate("PathPreview", {
+        param: item,
+        GroupsData,
+      });
+    }
+  };
+
   useEffect(() => {
     let array: any = [];
-    let finalArray: any = [];
     if (track && userJoinedData) {
       track?.organization?.tracks?.nodes?.filter((item: any) => {
         let existTrack = array?.find((value: any) => value?.id === item?.id);
@@ -85,7 +104,6 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
           }
         }
       });
-     
       array.sort(function (a: any, b: any) {
         return a?.feedOrder - b?.feedOrder;
       });
@@ -117,12 +135,12 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     analytics.track("partner_page_viewed", {
-      "organization": track?.name,
+      organization: track?.name,
     });
     Segment?.cio?.track(loggedInUserId, {
       name: "partner_page_viewed",
       data: {
-        "organization": track?.name,
+        organization: track?.name,
       },
     });
   }, [track]);
@@ -231,12 +249,7 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
             showsVerticalScrollIndicator={false}
             renderItem={({ item }: any) => (
               <TouchableOpacity
-                onPress={() =>
-                  navigation.navigate("PathPreview", {
-                    param: item,
-                    GroupsData,
-                  })
-                }
+                onPress={() => navigateDetailPage(item)}
                 style={styles.morePathMainContainer}
               >
                 <View style={styles.morePathSubContainer}>
@@ -287,12 +300,7 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
                   </Text>
                 </View>
                 <Button
-                  onPress={() =>
-                    navigation.navigate("PathPreview", {
-                      param: item,
-                      GroupsData,
-                    })
-                  }
+                  onPress={() => navigateDetailPage(item)}
                   style={styles.morePathBtn}
                   label={LanguageTranslation("Learn_more", language)}
                 />

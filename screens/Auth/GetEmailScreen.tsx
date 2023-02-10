@@ -180,15 +180,6 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
   ) => {
     (async () => {
       if (response) {
-        analytics.track("create alias", {
-          distinct_id: response?.socialSignon?.result?.apitoken?.userId,
-        });
-        Segment?.cio?.track(response?.socialSignon?.result?.apitoken?.userId, {
-          name: "create alias",
-          data: {
-            "Distinct ID": response?.socialSignon?.result?.apitoken?.userId,
-          },
-        });
         const localStoreLanguage = await AsyncStorage.getItem("Language");
         analytics.track("onboarding_account_created", {
           distinct_id: response?.socialSignon?.result?.apitoken?.userId,
@@ -202,17 +193,6 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
             authentication_source: "Apple",
           },
         });
-        Segment?.cio?.track(response?.socialSignon?.result?.apitoken?.userId, {
-          name: "onboarding - create account",
-          data: {
-            email: userEmail || "",
-            "first name": firstName,
-            "last name": lastName,
-            "user Id": response?.socialSignon?.result?.apitoken?.userId,
-            date: new Date().toDateString(),
-          },
-        });
-
         sendEmail({ variables: { email: userEmail } });
       }
       if (ParamsList?.orgId) {
@@ -273,7 +253,7 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
             },
           }).then(async (res: any) => {
             analytics.identify(userId);
-            analytics.alias("Create Alias", userId);
+            analytics.alias("create_alias", userId);
             analytics.getPeople().set({
               $first_name: firstName,
               $last_name: lastName,

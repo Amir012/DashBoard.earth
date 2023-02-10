@@ -68,7 +68,7 @@ const PledgeScreen: React.FC<Props> = ({ route, navigation }) => {
   
   const handleAnalytics = () => {
     analytics.track("action_item_shared", {
-      action_name: data?.action?.title,
+      action_name: data?.action?.name,
       action_title: data?.action?.localeStrings?.title,
       action_item_type: stepData?.itemType?.name,
       action_item_title: stepData?.name,
@@ -78,7 +78,7 @@ const PledgeScreen: React.FC<Props> = ({ route, navigation }) => {
     Segment?.cio?.track(loggedInUserId, {
       name: "action_item_shared",
       data: {
-        action_name: data?.action?.title,
+        action_name: data?.action?.name,
         action_title: data?.action?.localeStrings?.title,
         action_item_type: stepData?.itemType?.name,
         action_item_title: stepData?.name,

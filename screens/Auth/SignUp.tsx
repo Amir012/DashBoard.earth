@@ -235,7 +235,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
               console.log(JSON.stringify(error), " testingErrorItIS")
             }
             analytics.identify(userId);
-            analytics.alias('Create Alias', userId);
+            analytics.alias('create_alias', userId);
             if (ParamsList?.trackId || ParamsList?.actionId) {
               analytics.track("branch - account creation");
               let params: any = {
@@ -251,15 +251,6 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
               'language code': localStoreLanguage,
               $email: email,
               $date: new Date().toDateString(),
-            });
-            // analytics.track("create alias", {
-            //   distinct_id: userId,
-            // });
-            Segment?.cio?.track(userId, {
-              name: "create alias",
-              data: {
-                "Distinct ID": userId,
-              },
             });
             analytics.track("onboarding_account_created", {
               distinct_id: userId,
@@ -279,16 +270,6 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             Segment?.cio?.identify(userId, {
               "language code": localStoreLanguage,
               email: email,
-            });
-            Segment?.cio?.track(userId, {
-              name: "onboarding - create account",
-              data: {
-                email,
-                "first name": firstName,
-                "last name": lastName,
-                "user Id": userId,
-                date: new Date().toDateString(),
-              },
             });
             if (localStoreLanguage) {
               Segment?.cio?.identify(userId, {

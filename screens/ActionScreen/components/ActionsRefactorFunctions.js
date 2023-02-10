@@ -111,7 +111,7 @@ export const HandlePressSave = async (
 export const HandlePressShare = async (data,trackObject, id, trackId, loggedInUserId) => {
   const { Segment } = useSegment();
     analytics.track("share_action_detail_clicked", {
-    action_name: data?.action?.title,
+    action_name: data?.action?.name,
     action_title: data.action?.localeStrings?.title,
     action_owner: data.action?.owner?.displayName,
     track_name: data?.track?.name,
@@ -120,7 +120,7 @@ export const HandlePressShare = async (data,trackObject, id, trackId, loggedInUs
   });
   Segment?.cio?.track(loggedInUserId, {
     name: "share_action_detail_clicked", data: {
-      action_name: data?.action?.title,
+      action_name: data?.action?.name,
       action_title: data.action?.localeStrings?.title,
       action_owner: data.action?.owner?.displayName,
       track_name: data?.track?.name,
@@ -385,7 +385,7 @@ export const actionItemAnalytics = (eventName,loggedInUserId, track,action, step
     object3 = action?.objectType?.objectTypeAttributes?.nodes[2]?.label
   }
   analytics.track(eventName, {
-    action_name: action?.title,
+    action_name: action?.name,
     action_title: action?.localeStrings?.title,
     action_item_type: step?.itemType?.name,
     action_item_title: step?.name,
@@ -399,7 +399,7 @@ export const actionItemAnalytics = (eventName,loggedInUserId, track,action, step
   Segment?.cio?.track(loggedInUserId, {
     name: eventName,
     data: {
-      action_name: action?.title,
+      action_name: action?.name,
       action_title: action?.localeStrings?.title,
       action_item_type: step?.itemType?.name,
       action_item_title: step?.name,
@@ -486,7 +486,7 @@ export const AnalyticsOnCompletionOfAction = (
     );
   }
   analytics.track("action_completed", {
-    action_name: data?.action?.title,
+    action_name: data?.action?.name,
     action_title: data.action?.localeStrings?.title,
     action_tags: data.action?.tags,
     action_owner: data.action?.owner?.displayName,
@@ -505,7 +505,7 @@ export const AnalyticsOnCompletionOfAction = (
   Segment?.cio?.track(loggedInUserId, {
     name: "action_completed",
     data: {
-      action_name: data?.action?.title,
+      action_name: data?.action?.name,
       action_title: data.action?.localeStrings?.title,
       action_tags: data.action?.tags,
       action_owner: data.action?.owner?.displayName,
@@ -544,7 +544,7 @@ export const AnalyticsOnstartedOfAction = (
     );
   }
   analytics.track("action_started", {
-    action_name: data?.action?.title,
+    action_name: data?.action?.name,
     action_title: data.action?.localeStrings?.title,
     action_tags: data.action?.tags,
     action_owner: data.action?.owner?.displayName,
@@ -563,7 +563,7 @@ export const AnalyticsOnstartedOfAction = (
   Segment?.cio?.track(loggedInUserId, {
     name: "action_started",
     data: {
-      action_name: data?.action?.title,
+      action_name: data?.action?.name,
       action_title: data.action?.localeStrings?.title,
       action_tags: data.action?.tags,
       action_owner: data.action?.owner?.displayName,
@@ -596,7 +596,7 @@ export const AnalyticsForPopUpModal = (
 ) => {
   const { Segment } = useSegment();
   analytics.track(eventName, {
-    action_name: data?.action?.title,
+    action_name: data?.action?.name,
     action_title: data.action?.localeStrings?.title,
     action_owner: data.action?.owner?.displayName,
     track_name: data?.track?.name,
@@ -605,7 +605,7 @@ export const AnalyticsForPopUpModal = (
   });
   Segment?.cio?.track(loggedInUserId, {
     name: eventName, data: {
-      action_name: data?.action?.title,
+      action_name: data?.action?.name,
       action_title: data.action?.localeStrings?.title,
       action_owner: data.action?.owner?.displayName,
       track_name: data?.track?.name,

@@ -36,6 +36,10 @@ export const OBJECT_CREATION_ACTION_ITEMS = gql`
     action(id: $actionId) {
       id
       title
+      name
+      localeStrings{
+        title
+      }      
       objectType {
         id
         name

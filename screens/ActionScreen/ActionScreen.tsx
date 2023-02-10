@@ -203,19 +203,16 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   }, [TrackListData, TrackListLoading]);
 
-
-  useEffect(()=>{
-    if(objectId && objectArrayList?.length > 0){
-      callTrackObject({variables: {objectId: objectArrayList[0]}})
+  useEffect(() => {
+    if (objectId && objectArrayList?.length > 0) {
+      callTrackObject({ variables: { objectId: objectArrayList[0] } });
     }
-  },[])
+  }, []);
 
-  const [callTrackObject, { data: trackObject, error: trackObjectError }] = useLazyQuery(
-    TRACK_OBJECT_DATA,
-    {
+  const [callTrackObject, { data: trackObject, error: trackObjectError }] =
+    useLazyQuery(TRACK_OBJECT_DATA, {
       fetchPolicy: "network-only",
-    }
-  );
+    });
 
   const [actionDetailQuery, { data, loading, error }] = useLazyQuery(
     ACTION_DETAILS,
@@ -318,7 +315,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         data,
         userActionIdIs,
         trackObject,
-        loggedInUserId,
+        loggedInUserId
       );
       setStepClick(false);
     }
@@ -446,18 +443,19 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     return array;
   }, [data]);
 
-  useEffect(()=>{
-    if(data && userActionId && !getActionDetailOpen){
+  useEffect(() => {
+    if (data && userActionId && !getActionDetailOpen) {
       let imapcts;
-      if(data?.action?.actionImpacts?.nodes?.length > 0){
-        imapcts = data?.action?.actionImpacts?.nodes?.find((item:any)=> 
-        item?.impact?.dataTags?.find((value:any)=>
-          value === "mixpanel-impact"
-        ))
-      }  
+      if (data?.action?.actionImpacts?.nodes?.length > 0) {
+        imapcts = data?.action?.actionImpacts?.nodes?.find((item: any) =>
+          item?.impact?.dataTags?.find(
+            (value: any) => value === "mixpanel-impact"
+          )
+        );
+      }
       let userActionIdIs = userActionId[0]?.id || userActionId;
       analytics.track("action_opened", {
-        action_name: data?.action?.title,
+        action_name: data?.action?.name,
         action_title: data.action?.localeStrings?.title,
         action_tags: data.action?.tags,
         action_owner: data.action?.owner?.displayName,
@@ -476,26 +474,26 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
       Segment?.cio?.track(loggedInUserId, {
         name: "action_opened",
         data: {
-          action_name: data?.action?.title,
-        action_title: data.action?.localeStrings?.title,
-        action_tags: data.action?.tags,
-        action_owner: data.action?.owner?.displayName,
-        track_name: data?.track?.name,
-        track_owner: data?.track?.owner?.displayName,
-        object_track_name: trackObject?.object?.track?.name || "",
-        recurring: data?.action?.isRecurring,
-        user_action_id: userActionIdIs,
-        num_times_action_completed: data?.action?.userActions?.totalCount,
-        impact_name: imapcts?.impact?.name || "",
-        impact_type: imapcts?.impact?.type || "",
-        impact_unit: imapcts?.impact?.unit?.name || "",
-        impact_unit_value: imapcts?.impact?.unitValue || "",
-        impact_description: imapcts?.impact?.description || "",
+          action_name: data?.action?.name,
+          action_title: data.action?.localeStrings?.title,
+          action_tags: data.action?.tags,
+          action_owner: data.action?.owner?.displayName,
+          track_name: data?.track?.name,
+          track_owner: data?.track?.owner?.displayName,
+          object_track_name: trackObject?.object?.track?.name || "",
+          recurring: data?.action?.isRecurring,
+          user_action_id: userActionIdIs,
+          num_times_action_completed: data?.action?.userActions?.totalCount,
+          impact_name: imapcts?.impact?.name || "",
+          impact_type: imapcts?.impact?.type || "",
+          impact_unit: imapcts?.impact?.unit?.name || "",
+          impact_unit_value: imapcts?.impact?.unitValue || "",
+          impact_description: imapcts?.impact?.description || "",
         },
       });
       setActionDetailOpen(true);
     }
-  },[data, userActionId])
+  }, [data, userActionId]);
 
   const steps = useMemo(() => {
     let stepData = data?.action?.actionItems?.nodes;
@@ -562,12 +560,12 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     SetuserActionState(false);
     isCheckUserActionState(false);
     let userActionIdIs = userActionId[0]?.id || userActionId;
-    trackObject
+    trackObject;
     AnalyticsOnCompletionOfAction(
       data,
       userActionIdIs,
       trackObject,
-      loggedInUserId,
+      loggedInUserId
     );
     if (objectId) {
       if (objectArrayList?.length > 0) {
@@ -657,7 +655,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const handlePressShare = useCallback(async () => {
-    HandlePressShare(data,trackObject, id, trackId, loggedInUserId);
+    HandlePressShare(data, trackObject, id, trackId, loggedInUserId);
   }, [data]);
 
   const completeMutation = async (step: any) => {
@@ -665,7 +663,13 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
       data?.userAction?.userActionItems?.nodes.find(
         (item: any) => item?.actionItem?.id === step.id
       );
-    actionItemAnalytics("action_item_completed",loggedInUserId, data?.track,data?.action, step);
+    actionItemAnalytics(
+      "action_item_completed",
+      loggedInUserId,
+      data?.track,
+      data?.action,
+      step
+    );
     completeUserAction({
       variables: { userActionItemId: SelectedUserActionItem?.id },
       refetchQueries: [

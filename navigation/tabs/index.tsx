@@ -70,13 +70,6 @@ export default function BottomTabNavigator({ navigation }) {
     }
   }, [data]);
 
-  useEffect(() => {
-    (async () => {
-      const userId: any = await AsyncStorage.getItem("USER_ID");
-      Segment?.cio?.track(userId, { name: "navigation - discover" });
-      analytics.track("navigation - discover");
-    })();
-  }, []);
   return (
     <>
       <BottomTab.Navigator
@@ -153,10 +146,6 @@ export default function BottomTabNavigator({ navigation }) {
           component={DashboardNavigator}
           listeners={{
             tabPress: () => {
-              analytics.track("navigation - my dashboard");
-              Segment?.cio?.track(loggedInUserId, {
-                name: "navigation - my dashboard",
-              });
               setUserAction(true);
               hasBranchDeepLinkValue(true);
               navigation.navigate("MyDashboard");
