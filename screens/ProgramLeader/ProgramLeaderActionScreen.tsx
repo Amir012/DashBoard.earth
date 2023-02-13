@@ -10,6 +10,7 @@ import { useSegment } from "hooks/useSegment";
 import { ActivityIndicator } from "react-native-paper";
 import { mdStyles, styles } from "./styles";
 import Button from "components/Button";
+import Constants from "expo-constants";
 import RegularText from "components/RegularText";
 import Typography from "constants/Typography";
 import TitleText from "components/TitleText";
@@ -44,6 +45,7 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const [disableBackClick, setDisableBackClick] = React.useState(false);
   const { actionRecord, groupId, trackId, groupName } = route?.params;
   const [actionData, setActionData] = useState<any>();
+  const [deepLink, setDeepLink] = useState<any>(null);
   const { Segment } = useSegment();
   const getLocaleLeaderGroupName = useRecoilValue(LocaleLeaderGroupName);
   const [approveUserAction] = useMutation(CREATE_USER_ACTION_VERIFICATION);
@@ -224,6 +226,36 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
     return emptyArray;
   };
 
+  useEffect(() => {
+    (async () => {
+      const Response = await fetch(`https://api2.branch.io/v1/url`, {
+        headers: {
+          Accept: "application/json",
+          "Content-Type": "application/json",
+        },
+        method: "POST",
+        body: JSON.stringify({
+          branch_key:
+            Constants?.manifest2?.extra?.expoClient?.extra?.branchApiKey ??
+            Constants?.manifest?.extra?.branchApiKey,
+          data: {
+            $og_title:actionData?.action?.localeStrings?.title,
+            $og_description: actionData?.action?.localeStrings?.description,
+            $og_image_url: actionData?.action?.imageUrl,
+            $og_actionId: actionData?.action?.id,
+            actionId: actionData?.action?.id,
+            custom_integer: actionData?.action?.id,
+            random: actionData?.action?.id,
+            trackId: trackId,
+            custom_object: { random: actionData?.action?.id, actionId: actionData?.action?.id },
+          },
+        }),
+      });
+      const { url } = await Response.json();
+      setDeepLink(url);
+    })();
+  }, []);
+
   const SEND_EMAIL = () => {
     var data = JSON.stringify({
       templateId: "rejected_user_action",
@@ -241,7 +273,7 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
         },
         action: {
           name: actionData?.action?.localeStrings?.title,
-          deepLink: "www.google.com",
+          deepLink: deepLink || "www.google.com",
         },
         organization: {
           name: actionData?.action?.localeStrings?.discoveryDescription,
