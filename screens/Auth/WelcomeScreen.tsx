@@ -14,6 +14,7 @@ import {
   hasBranchDeepLink,
   LanguageData,
   LoggedInUserId,
+  partnerTrackAvaiable,
   UserSavedLocationWithBound,
 } from "services/state";
 import { useRecoilValue, useSetRecoilState } from "recoil";
@@ -37,7 +38,7 @@ import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
 import { styles } from "./styles";
 import { CURRENT_USER_DATA, GET_USER_ADDRESS, GET_ZIP_CODES } from "modules/Auth";
-import { GET_SINGLE_TRACK_NAME, GET_USER_LOCATION } from "modules/Program";
+import { AVAILABLE_PATH, GET_SINGLE_TRACK_NAME, GET_USER_LOCATION } from "modules/Program";
 import CustomLocationInput from "./component/CustomLocationInput";
 
 interface Props {
@@ -68,6 +69,7 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const [updateUserAddress] = useMutation(UPDATE_USER_ADDRESS_CITY_STATE);
   const [createUserAddress] = useMutation(CREATE_USER_ADDRESS)
   const [addressLineOne, setAddressLineOne] = useState("");
+  const setPartnerTrackAvaiable = useSetRecoilState(partnerTrackAvaiable);
   const setUserSavedLocationWithBound = useSetRecoilState(
     UserSavedLocationWithBound
   );
@@ -78,6 +80,13 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
     variables: { userId: loggedInUserId },
     fetchPolicy: "network-only",
   });
+
+  const [availablePath, { data: availAblePartnerTrack }] = useLazyQuery(
+    AVAILABLE_PATH,
+    {
+      fetchPolicy: "network-only",
+    }
+  );
 
   const { data: locationTypeData, loading: locationTypeLoading } = useQuery(
     USER_LOCATION_TYPE,
@@ -234,10 +243,30 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     if (locationData && !locationLoading) {
+      availablePath({
+        variables: {
+          location: {
+            type: "Point",
+            coordinates: locationData?.userSettings?.nodes[0]?.location?.geojson
+              ?.coordinates || [0, 0],
+          },
+        },
+      });
       setUserSavedLocationWithBound(locationData);
-      imageUploading();
     }
   }, [locationData, locationLoading]);
+
+  useEffect(()=>{
+    if (availAblePartnerTrack?.tracks?.totalCount > 0) {
+      setPartnerTrackAvaiable(true);
+      imageUploading();
+    } else {
+      if(availAblePartnerTrack){
+        setPartnerTrackAvaiable(false);
+        imageUploading();
+      }
+    }
+  },[availAblePartnerTrack])
 
   const imageUploading = () => {
     const ZipData = zipCodeData?.zipCodes?.nodes?.find(
@@ -252,7 +281,7 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
       });
       if (ZipData) {
         await AsyncStorage.setItem("ADDRESS", "true");
-        if (ParamsList?.trackId || ParamsList?.actionId) {
+        if (ParamsList?.trackId || ParamsList?.actionId || ParamsList?.orgHomePage) {
           analytics.track(
             "onboarding_to_path_preview_from_deep_link",
             {
@@ -265,7 +294,11 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
               track_name: singleTrackdata?.track?.name,
             }
           });
-          navigation.navigate("PathOnboarding", { key: "fromOnboaring",screenName: "welcomeScreen" });
+          if(ParamsList?.orgHomePage){
+            navigation.replace("Root");
+          }else{
+            navigation.navigate("PathOnboarding", { key: "fromOnboaring",screenName: "welcomeScreen" });
+          }
         } else {
           navigation.navigate("PathOnboarding", {screenName: "welcomeScreen"});
         }

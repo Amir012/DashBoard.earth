@@ -14,7 +14,6 @@ import {
 } from "modules/Actions";
 import { useLazyQuery, useQuery } from "@apollo/client";
 import {
-  AVAILABLE_PATH,
   GET_GROUPS,
   GET_PROGRAM_TRACKS,
   GET_SINGLE_ACTION_NAME,
@@ -35,7 +34,6 @@ import {
   UserSavedBounds,
   UserSavedLocation,
   ProgramJoin,
-  partnerTrackAvaiable,
 } from "services/state";
 import { useSegment } from "hooks/useSegment";
 import { analytics } from "services/analytics";
@@ -69,7 +67,6 @@ const PathOnboarding: React.FC<Props> = ({ navigation, route }) => {
   const [loadingTrack, setLoadingTrack] = useState(true);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const setProgrammeJoin = useSetRecoilState(ProgramJoin);
-  const setPartnerTrackAvaiable = useSetRecoilState(partnerTrackAvaiable);
 
   const subTitle = LanguageTranslation("ALL_PATHS_SUBTITLE", language);
   const allPathTitle = LanguageTranslation(
@@ -80,21 +77,6 @@ const PathOnboarding: React.FC<Props> = ({ navigation, route }) => {
     "ALL_PATHS_DESCRIPTION",
     language
   );
-
-  const [availablePath, { data: availAblePartnerTrack }] = useLazyQuery(
-    AVAILABLE_PATH,
-    {
-      fetchPolicy: "network-only",
-    }
-  );
-
-  useEffect(() => {
-    if (availAblePartnerTrack?.tracks?.totalCount > 0) {
-      setPartnerTrackAvaiable(true);
-    } else {
-      setPartnerTrackAvaiable(false);
-    }
-  }, [availAblePartnerTrack]);
 
   const handleNavigation = (item: any) => {
     navigation.navigate("PathPreviewScreen", { param: item, GroupsData });
@@ -238,15 +220,6 @@ const PathOnboarding: React.FC<Props> = ({ navigation, route }) => {
       if (locationData?.userSettings?.nodes[0]?.bounds) {
         setLocationForBounds(locationData?.userSettings?.nodes[0]?.bounds);
       }
-      availablePath({
-        variables: {
-          location: {
-            type: "Point",
-            coordinates: locationData?.userSettings?.nodes[0]?.location?.geojson
-              ?.coordinates || [0, 0],
-          },
-        },
-      });
       getProgramtracks({
         variables: {
           userId: loggedInUserId,

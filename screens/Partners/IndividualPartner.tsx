@@ -73,6 +73,8 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
     }
   }, [trackListUnique, deepLink]);
 
+  const mainScreen = LanguageTranslation("PROGRAMS", language);
+
   const navigateDetailPage = (item: any) => {
     const trackIds = [
       ...new Set(
@@ -81,9 +83,16 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
     ];
     let data = trackIds?.find((trackID) => trackID === item?.id);
     if (data) {
-      navigation.navigate("PathPreview", {
-        param: item,
-        GroupsData,
+      navigation.replace("Root", {
+        screen: mainScreen? mainScreen : "Programs",
+        params:{
+          screen:"ProgramsDetail",
+          params:{
+            trackId: item?.id,
+            ownerId: item?.ownerId,
+            trackItem: item,
+          }
+        }
       });
     } else {
       navigation.navigate("PathPreview", {
