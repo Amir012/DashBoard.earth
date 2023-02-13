@@ -255,7 +255,7 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
   }, [programTrackData, programTrackLoading]);
 
   const setProgramTrackListFun = () => {
-    if (programTrackData?.userTracks?.totalCount <= 0) {
+    if (programTrackData?.userTracks?.totalCount <= 0 && !ParamsList?.orgHomePage) {
       navigation.navigate("PathOnboarding");
     } else {
       let completeData: any = [];
@@ -443,9 +443,9 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
         if (
           !IsOrganizationJoin &&
           IsPartnerTrackAvaiable &&
-          programTrackData?.userTracks?.nodes?.length > 0 &&
+          programTrackData?.userTracks?.nodes?.length >= 0 &&
           programTrackEntered &&
-          programTrackList?.length > 0 &&
+          programTrackList?.length >= 0 &&
           userTracksData &&
           ParamsList?.orgHomePage
         ) {
@@ -527,9 +527,9 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
         } else if (
           userTracksData &&
           ParamsList?.trackId &&
-          programTrackList?.length > 0 &&
+          programTrackList?.length >= 0 &&
           programTrackEntered &&
-          programTrackData?.userTracks?.nodes?.length > 0
+          programTrackData?.userTracks?.nodes?.length >= 0
         ) {
           let trackIdIS = ParamsList?.trackId;
           let actionIdIs = ParamsList?.actionId;

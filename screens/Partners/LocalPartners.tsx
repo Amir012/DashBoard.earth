@@ -97,11 +97,11 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
   useEffect(() => {
     if (
       !IsOrganizationJoin &&
-      localPartnerData?.organizationProfiles?.nodes?.length > 0 &&
+      partnerList?.length > 0 &&
       ParamsList
     ) {
       if (ParamsList && ParamsList?.orgHomePage) {
-        let exist = localPartnerData?.organizationProfiles?.nodes?.find(
+        let exist = partnerList?.find(
           (item: any) => item?.organization?.id === ParamsList?.orgHomePage
         );
         if (exist) {
@@ -117,7 +117,7 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
         }
       }
     }
-  }, [localPartnerData, ParamsList]);
+  }, [partnerList, ParamsList]);
 
   const getOrgName = (orgName: any) => {
     const array = orgName?.split(" ");

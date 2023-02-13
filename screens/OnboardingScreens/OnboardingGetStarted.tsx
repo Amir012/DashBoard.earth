@@ -102,7 +102,7 @@ const OnboardingWelcome: React.FC<Props> = ({ navigation }) => {
       name: "get_started_clicked",
     });
     if (ParamsList?.orgHomePage || ParamsList?.trackId || ParamsList?.actionId) {
-      navigation.navigate("SignUp");
+      navigation.navigate("SignUpSocialScreen");
     } else {
       navigation.navigate("Onboarding1");
     }

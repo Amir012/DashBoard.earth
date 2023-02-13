@@ -362,13 +362,13 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
     setIndexState(data?.index);
   };
 
-  const checkSvg = trackDetail?.icon?.url.substr(
-    trackDetail?.icon?.url.length - 3
-  );
-
   const handleBack = () => {
     setDisableBackClick(true);
-    navigation.goBack();
+    if(navigation.getState()?.index === 1){
+      navigation.goBack();
+    }else{
+      navigation.replace("Root");
+    }
   };
 
   React.useEffect(() => {

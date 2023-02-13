@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react";
 import { useApolloClient, useLazyQuery, useQuery } from "@apollo/client";
 import { Platform, AppState } from "react-native";
 import { ACCESS_TOKEN } from "services/storage";
-import { useSetRecoilState } from "recoil";
+import { useRecoilValue, useSetRecoilState } from "recoil";
 import BottomTabNavigator from "./tabs";
 import * as Updates from "expo-updates";
 import {
@@ -64,6 +64,7 @@ export const MainNavigation = ({ navigation }) => {
   const setUserId = useSetRecoilState(LoggedInUserId);
   const selectedLanguageString = useSetRecoilState(SelectedLanguageString);
   const setBranchParams = useSetRecoilState(BranchParamsList);
+  const getBranchParams = useRecoilValue(BranchParamsList);
   const setLanguageData = useSetRecoilState(LanguageData);
   const setUserSavedLocationWithBound = useSetRecoilState(
     UserSavedLocationWithBound
@@ -315,7 +316,7 @@ export const MainNavigation = ({ navigation }) => {
             <>
               {isAddress === "true" ? (
                 <>
-                  {userTracksData?.userTracks?.nodes?.length <= 0 ? (
+                  {userTracksData?.userTracks?.nodes?.length <= 0 && !getBranchParams ? (
                     <PathOnboarding {...{ navigation }} />
                   ) : (
                     <BottomTabNavigator {...{ navigation }} />
