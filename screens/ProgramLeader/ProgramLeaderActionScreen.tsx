@@ -122,7 +122,11 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
       );
       if (actionDataIs) {
         let notesAre: any = [];
-        actionDataIs?.action?.userActions?.nodes[0]?.userActionItemVerifications?.nodes?.map(
+        let actionItemOrder = actionDataIs?.action?.userActions?.nodes[0]?.userActionItemVerifications?.nodes;
+        actionItemOrder?.sort(function(a:any, b:any) { 
+          return b?.actionItem?.itemOrder - a?.actionItem?.itemOrder;
+        });
+        actionItemOrder?.map(
           (item: any) => {
             if (item?.notes !== null) {
               notesAre.push(item?.notes);
@@ -241,7 +245,7 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
           data: {
             $og_title:actionData?.action?.localeStrings?.title,
             $og_description: actionData?.action?.localeStrings?.description,
-            $og_image_url: actionData?.action?.imageUrl,
+            $og_image_url: actionData?.action?.photo?.url,
             $og_actionId: actionData?.action?.id,
             actionId: actionData?.action?.id,
             custom_integer: actionData?.action?.id,

@@ -702,11 +702,13 @@ export const GET_NEED_TO_VERIFY_ACTIONS = gql`
               rejected
               action {
                 id
-                imageUrl
                 userActions(first : 1,condition:{complete: true}, orderBy: UPDATED_AT_DESC){
                   nodes{
 							      userActionItemVerifications{
                       nodes{
+                        actionItem{
+                          itemOrder
+                        }
                         notes
                       }
                     }
