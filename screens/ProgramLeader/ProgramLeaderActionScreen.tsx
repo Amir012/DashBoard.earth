@@ -122,6 +122,11 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
       );
       if (actionDataIs) {
         let notesAre: any = [];
+        let sortedActionItems = actionDataIs?.userActionItems?.nodes?.sort(function(a:any, b:any) { 
+          return a?.actionItem?.itemOrder - b?.actionItem?.itemOrder;
+        });
+        actionDataIs.userActionItems.nodes = sortedActionItems;
+        setActionData(actionDataIs);
         let actionItemOrder = actionDataIs?.action?.userActions?.nodes[0]?.userActionItemVerifications?.nodes;
         actionItemOrder?.sort(function(a:any, b:any) { 
           return a?.actionItem?.itemOrder - b?.actionItem?.itemOrder;
@@ -134,7 +139,6 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
           }
         );
         setNotes(notesAre);
-        setActionData(actionDataIs);
         IsRejectedKey(
           actionDataIs?.userActionItems?.nodes?.find(
             (item: any) => item?.rejected
@@ -277,7 +281,7 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
         },
         action: {
           name: actionData?.action?.localeStrings?.title,
-          deepLink: deepLink || "www.google.com",
+          deepLink: deepLink,
         },
         organization: {
           name: actionData?.action?.localeStrings?.discoveryDescription,

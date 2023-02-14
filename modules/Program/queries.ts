@@ -708,6 +708,7 @@ export const GET_NEED_TO_VERIFY_ACTIONS = gql`
                       nodes{
                         actionItem{
                           name
+                          callToAction
                           itemOrder
                         }
                         notes
