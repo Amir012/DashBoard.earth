@@ -68,7 +68,9 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
         navigation.navigate("PathPreview", { param: exist, GroupsData });
       } else {
         SetBranchDeepLink(true);
-        setTrackExist(true);
+        if(deepLink?.trackId){
+          setTrackExist(true);
+        }
       }
     }
   }, [trackListUnique, deepLink]);
