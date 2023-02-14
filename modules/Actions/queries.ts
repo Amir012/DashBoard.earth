@@ -118,6 +118,13 @@ export const ACTION_DETAILS = gql`
             }
             unitValue
             description
+            impactType
+            impactObjectType{
+              name
+            }
+            impactUnit{
+              name
+            }
           }
         }
       }
