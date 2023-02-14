@@ -437,6 +437,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
       return;
     }
     signUpEvent("sign_in_with_clicked", "Email");
+    setSourceLogin("Email");
     login({ variables: { email, password } });
   }, [email, password]);
 
