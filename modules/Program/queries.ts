@@ -707,6 +707,7 @@ export const GET_NEED_TO_VERIFY_ACTIONS = gql`
 							      userActionItemVerifications{
                       nodes{
                         actionItem{
+                          name
                           itemOrder
                         }
                         notes
@@ -812,6 +813,8 @@ export const GET_NEED_TO_VERIFY_ACTIONS = gql`
                     displayName
                   }
                   actionItem {
+                    name
+                    itemOrder
                     itemType {
                       slug
                     }

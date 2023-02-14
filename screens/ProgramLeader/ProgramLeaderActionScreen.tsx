@@ -124,7 +124,7 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
         let notesAre: any = [];
         let actionItemOrder = actionDataIs?.action?.userActions?.nodes[0]?.userActionItemVerifications?.nodes;
         actionItemOrder?.sort(function(a:any, b:any) { 
-          return b?.actionItem?.itemOrder - a?.actionItem?.itemOrder;
+          return a?.actionItem?.itemOrder - b?.actionItem?.itemOrder;
         });
         actionItemOrder?.map(
           (item: any) => {
