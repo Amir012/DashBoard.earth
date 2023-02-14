@@ -654,7 +654,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
           },
         });
         if (sourceLogin) {
-          analytics.track("ssigned_in_successfully", {
+          analytics.track("signed_in_successfully", {
             authentication_source: sourceLogin,
           });
           Segment?.cio?.track(userId, {
