@@ -370,12 +370,10 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
     if (hasBranchDeepLinkValue === false) {
       (async () => {
         let trackIdIS = ParamsList?.trackId;
-        if (trackIdIS) {
+        if (ParamsList?.trackId || ParamsList?.orgHomePage) {
           await getUserTrack({ variables: { userId: loggedInUserId } });
           await trackName({ variables: { trackId: trackIdIS } });
           await getTrackName({ variables: { trackId: trackIdIS } });
-        } else if (ParamsList?.orgHomePage) {
-          await getUserTrack({ variables: { userId: loggedInUserId } });
         }
       })();
     }
@@ -447,6 +445,7 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
           programTrackEntered &&
           programTrackList?.length >= 0 &&
           userTracksData &&
+          trackNameData &&
           ParamsList?.orgHomePage
         ) {
           if (ParamsList?.trackId) {
@@ -516,6 +515,7 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
             }
           } else if (
             ParamsList?.trackId &&
+            trackNameData &&
             programTrackData?.userTracks?.nodes?.length === 0 &&
             programTrackList?.length === 0
           ) {
@@ -529,6 +529,7 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
           ParamsList?.trackId &&
           programTrackList?.length >= 0 &&
           programTrackEntered &&
+          trackNameData &&
           programTrackData?.userTracks?.nodes?.length >= 0
         ) {
           let trackIdIS = ParamsList?.trackId;
@@ -596,6 +597,7 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
           }
         } else if (
           ParamsList?.trackId &&
+          trackNameData &&
           programTrackData?.userTracks?.nodes?.length === 0 &&
           programTrackList?.length === 0
         ) {
