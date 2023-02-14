@@ -1,29 +1,37 @@
-import Colors from 'constants/Colors';
-import React, { useEffect, useState } from 'react';
+import Colors from "constants/Colors";
+import React, { useEffect, useState } from "react";
 import {
   View,
   Text,
   SafeAreaView,
   FlatList,
   TouchableOpacity,
-} from 'react-native';
-import { ActivityIndicator } from 'react-native-paper';
-import { styles } from './styles';
-import AttentionBell from 'assets/svg/attentionBell.svg';
-import Button from 'components/Button';
-import { analytics } from 'services/analytics';
-import { useSegment } from 'hooks/useSegment';
-import { default as ProgressImage } from 'react-native-image-progress';
-import { LanguageData, LocaleLeaderGroupName, LoggedInUserId, ObjectArrayList, ObjectTypeData, OwnerID, TrackId } from 'services/state';
-import { useRecoilValue, useSetRecoilState } from 'recoil';
-import { LanguageTranslation } from 'utils/LanguageData';
-import { myPathRecurringDay } from 'screens/ProgramsDetailView/components/subComponents/DateDisplay';
-import { myPathMatureTreeRecuringCA } from '../Components/MyPathRecurringCareAction';
+} from "react-native";
+import { ActivityIndicator } from "react-native-paper";
+import { styles } from "./styles";
+import AttentionBell from "assets/svg/attentionBell.svg";
+import Button from "components/Button";
+import { analytics } from "services/analytics";
+import { useSegment } from "hooks/useSegment";
+import { default as ProgressImage } from "react-native-image-progress";
+import {
+  LanguageData,
+  LocaleLeaderGroupName,
+  LoggedInUserId,
+  ObjectArrayList,
+  ObjectTypeData,
+  OwnerID,
+  TrackId,
+} from "services/state";
+import { useRecoilValue, useSetRecoilState } from "recoil";
+import { LanguageTranslation } from "utils/LanguageData";
+import { myPathRecurringDay } from "screens/ProgramsDetailView/components/subComponents/DateDisplay";
+import { myPathMatureTreeRecuringCA } from "../Components/MyPathRecurringCareAction";
 
 interface Props {
   navigation: any;
   PathData: any;
-  loading: boolean
+  loading: boolean;
 }
 
 const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
@@ -37,11 +45,11 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
   const setTrackId = useSetRecoilState(TrackId);
   const setLocaleLeaderGroupName = useSetRecoilState(LocaleLeaderGroupName);
   const noActionTitle = LanguageTranslation(
-    'PATH_CARD_LOCAL_LEADER_HELP_RESIDENTS',
+    "PATH_CARD_LOCAL_LEADER_HELP_RESIDENTS",
     language
   );
   const viewDashboard = LanguageTranslation(
-    'PATH_CARD_LOCAL_LEADER_VIEW_DASHBOARD_BUTTON',
+    "PATH_CARD_LOCAL_LEADER_VIEW_DASHBOARD_BUTTON",
     language
   );
 
@@ -53,22 +61,22 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
 
   const handleTakeAction = (item: any) => {
     if (!item) {
-      navigation.replace('ProgramSelection');
+      navigation.replace("ProgramSelection");
     } else {
       analytics.track("path_detail_viewed", {
         track_name: item?.name,
-        track_owner: item?.owner?.displayName
+        track_owner: item?.owner?.displayName,
       });
       Segment?.cio?.track(loggedInUserId, {
         name: "path_detail_viewed",
         data: {
           track_name: item?.name,
-          track_owner: item?.owner?.displayName
+          track_owner: item?.owner?.displayName,
         },
       });
       setOwnerId(item?.ownerId);
       setTrackId(item?.id);
-      navigation.navigate('ProgramsDetail', {
+      navigation.navigate("ProgramsDetail", {
         ownerId: item?.ownerId,
         trackId: item?.id,
         trackItem: item,
@@ -88,21 +96,27 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
   const handleLeaderNavigation = (item: any) => {
     let leaderData;
     item?.groupsByTrackGroupTrackIdAndGroupId?.nodes?.map((value: any) => {
-      leaderData = {...value?.groupMembershipsByEntityId?.nodes[0],groupName: value?.name};
+      leaderData = {
+        ...value?.groupMembershipsByEntityId?.nodes[0],
+        groupName: value?.name,
+      };
       setLocaleLeaderGroupName(value?.name);
     });
     let trackName = item?.localeStrings?.name;
     let groupName = item?.groupsByTrackGroupTrackIdAndGroupId?.nodes[0]?.name;
     let params = item;
-    analytics.track('local_leader_dashboard_opened', { 
+    analytics.track("local_leader_dashboard_opened", {
       track_name: trackName,
       group_name: groupName,
-     });
-    Segment?.cio?.track(loggedInUserId, { name: 'local_leader_dashboard_opened', data: { 
-      track_name: trackName,
-      group_name: groupName,
-     } });
-    navigation.navigate('ProgramsLeaderDashBoard', {
+    });
+    Segment?.cio?.track(loggedInUserId, {
+      name: "local_leader_dashboard_opened",
+      data: {
+        track_name: trackName,
+        group_name: groupName,
+      },
+    });
+    navigation.navigate("ProgramsLeaderDashBoard", {
       params: params,
       item: leaderData,
       trackName,
@@ -113,22 +127,19 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
   const getCareAction = (item: any) => {
     let careActionData = null;
     let dueDate = false;
-    let careData = myPathMatureTreeRecuringCA(
-      getObjectTypeData,
-      item
-    );
-    const { matureActionsArray }:any = careData;
+    let careData = myPathMatureTreeRecuringCA(getObjectTypeData, item);
+    const { matureActionsArray }: any = careData;
     matureActionsArray?.map((data: any, index: any) => {
       if (
         !dueDate &&
-        ['Now', 'Today'].includes(myPathRecurringDay(data, item))
+        ["Now", "Today"].includes(myPathRecurringDay(data, item))
       ) {
         dueDate = true;
         careActionData = data;
       }
     });
-    return careActionData
-  }
+    return careActionData;
+  };
 
   const getResident = (item: any) => {
     const indexValue = getIndexValue(item);
@@ -137,27 +148,28 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
 
   const NavigateToCareAction = (item: any) => {
     let careActionData;
-    const trackId = item?.id
-    const ownerId = item?.ownerId
+    const trackId = item?.id;
+    const ownerId = item?.ownerId;
     let dueDate = false;
-    let careData = myPathMatureTreeRecuringCA(
-      getObjectTypeData,
-      item
-    );
-    const { matureActionsArray }:any = careData;
+    let careData = myPathMatureTreeRecuringCA(getObjectTypeData, item);
+    const { matureActionsArray }: any = careData;
     careActionData = matureActionsArray;
     matureActionsArray?.map((data: any) => {
       if (
         !dueDate &&
-        ['Now', 'Today'].includes(myPathRecurringDay(data, item))
+        ["Now", "Today"].includes(myPathRecurringDay(data, item))
       ) {
         dueDate = true;
         careActionData = data;
       }
     });
-    const distinctArray = [...new Set(getCareAction(item)?.uniqueIds?.map((value: any) => value?.id))];
-    let data:any = {
-      objectId: 'treeObjectId',
+    const distinctArray = [
+      ...new Set(
+        getCareAction(item)?.uniqueIds?.map((value: any) => value?.id)
+      ),
+    ];
+    let data: any = {
+      objectId: "treeObjectId",
       objectArrayList: distinctArray,
       trackTitle: item?.localeStrings?.name,
       id: careActionData?.id,
@@ -167,8 +179,8 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
       actionTitle: careActionData?.localeStrings?.title,
     };
     setObjectList(data);
-    navigation.navigate('ActionScreen', {
-      objectId: 'treeObjectId',
+    navigation.navigate("ActionScreen", {
+      objectId: "treeObjectId",
       objectArrayList: distinctArray,
       trackTitle: item?.localeStrings?.name,
       id: careActionData?.id,
@@ -177,12 +189,12 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
       dataTags: careActionData?.dataTags,
       actionTitle: careActionData?.localeStrings?.title,
     });
-  }
+  };
 
   const navigateToAction = (item: any) => {
     setObjectList(null);
     let indexValue = getIndexValue(item);
-    navigation.navigate('ActionScreen', {
+    navigation.navigate("ActionScreen", {
       trackTitle: item?.localeStrings?.name,
       id: indexValue?.action?.id,
       trackId: item?.id,
@@ -199,11 +211,20 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
     item?.trackActions?.nodes?.map((value: any, index: any) => {
       if (count === 0) {
         let indexNo = 0;
-        if(value?.action?.userActions?.nodes?.length > 1 && value?.action?.userActions?.nodes[0]?.complete === false && value?.action?.userActions?.nodes[0]?.actionStarted === null){
-          indexNo = 1
+        if (
+          value?.action?.userActions?.nodes?.length > 1 &&
+          value?.action?.userActions?.nodes[0]?.complete === false &&
+          value?.action?.userActions?.nodes[0]?.actionStarted === null
+        ) {
+          indexNo = 1;
         }
         if (value?.action?.userActions?.nodes[indexNo]?.complete !== true) {
-          if (value?.action?.userActions?.nodes[indexNo]?.actionStarted !== null || value?.action?.userActions?.nodes[indexNo]?.actionStarted !== undefined) {
+          if (
+            value?.action?.userActions?.nodes[indexNo]?.actionStarted !==
+              null ||
+            value?.action?.userActions?.nodes[indexNo]?.actionStarted !==
+              undefined
+          ) {
             indexValue = value;
             indexIs = index;
           } else {
@@ -216,17 +237,20 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
         }
       }
     });
-    return indexValue
-  }
+    return indexValue;
+  };
 
   return (
     <SafeAreaView style={styles.myPathMain}>
       {loading ? (
-        <ActivityIndicator color={Colors.newGroundGreen} size={'small'} />
+        <ActivityIndicator color={Colors.newGroundGreen} size={"small"} />
       ) : (
-        <View
-          style={styles.myPathScroll}
-        >
+        <View style={styles.myPathScroll}>
+          {data?.length <= 0 && (
+            <Text style={styles.emptyMyPathState}>
+              {LanguageTranslation("MY_PATHS_EMPTY_STATE", language)}
+            </Text>
+          )}
           <FlatList
             data={data}
             contentContainerStyle={{ paddingTop: 24 }}
@@ -247,7 +271,10 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
                   borderTopRightRadius={10}
                   source={{ uri: item?.photo?.url }}
                 />
-                <Text style={[styles.myPathTitle, { marginBottom: 24 }]} numberOfLines={1}>
+                <Text
+                  style={[styles.myPathTitle, { marginBottom: 24 }]}
+                  numberOfLines={1}
+                >
                   {item?.localeStrings?.name}
                 </Text>
                 <View style={{ marginHorizontal: 13 }}>
@@ -262,59 +289,72 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
                       onPress={() => handleLeaderNavigation(item)}
                     >
                       <View style={styles.myPathRowView}>
-                        <Text
-                          style={styles.myPathNextText}
-                          numberOfLines={1}
-                        >
+                        <Text style={styles.myPathNextText} numberOfLines={1}>
                           {noActionTitle}
                         </Text>
                       </View>
                       <Button
                         onPress={() => handleLeaderNavigation(item)}
                         style={styles.myPathButton}
-                        label={
-                          viewDashboard
-                            ? viewDashboard
-                            : 'VIEW DASHBOARD'
-                        }
+                        label={viewDashboard ? viewDashboard : "VIEW DASHBOARD"}
                       />
                     </TouchableOpacity>
                   ) : (
                     <>
-                      {
-                        getResident(item) ? (
-                          <TouchableOpacity
-                            style={[
-                              styles.myPathSubContainer,
-                              {
-                                backgroundColor: Colors.boldBlue,
-                              },
-                            ]}
-                            onPress={() => getCareAction(item) ? NavigateToCareAction(item) : navigateToAction(item)}
-                          >
-                            <View style={styles.myPathRowView}>
-                              {getCareAction(item) ?
-                                <Text
-                                  style={styles.myPathNextText}
-                                  numberOfLines={1}
-                                >
-                                  {`Next: ${getCareAction(item)?.localeStrings?.title}`}
-                                </Text> : <Text
-                                  style={styles.myPathNextText}
-                                  numberOfLines={1}
-                                >
-                                  {`Next: ${getResident(item)?.action?.localeStrings?.title}`}
-                                </Text>}
-                              {getCareAction(item) ? <AttentionBell /> : null}
-                            </View>
-                            <Button
-                              onPress={() => getCareAction(item) ? NavigateToCareAction(item) : navigateToAction(item)}
-                              style={styles.myPathButton}
-                              label={getCareAction(item) ? getCareAction(item)?.localeStrings?.callToAction : getResident(item)?.action?.localeStrings?.callToAction}
-                            />
-                          </TouchableOpacity>
-                        ) : null
-                      }
+                      {getResident(item) ? (
+                        <TouchableOpacity
+                          style={[
+                            styles.myPathSubContainer,
+                            {
+                              backgroundColor: Colors.boldBlue,
+                            },
+                          ]}
+                          onPress={() =>
+                            getCareAction(item)
+                              ? NavigateToCareAction(item)
+                              : navigateToAction(item)
+                          }
+                        >
+                          <View style={styles.myPathRowView}>
+                            {getCareAction(item) ? (
+                              <Text
+                                style={styles.myPathNextText}
+                                numberOfLines={1}
+                              >
+                                {`Next: ${
+                                  getCareAction(item)?.localeStrings?.title
+                                }`}
+                              </Text>
+                            ) : (
+                              <Text
+                                style={styles.myPathNextText}
+                                numberOfLines={1}
+                              >
+                                {`Next: ${
+                                  getResident(item)?.action?.localeStrings
+                                    ?.title
+                                }`}
+                              </Text>
+                            )}
+                            {getCareAction(item) ? <AttentionBell /> : null}
+                          </View>
+                          <Button
+                            onPress={() =>
+                              getCareAction(item)
+                                ? NavigateToCareAction(item)
+                                : navigateToAction(item)
+                            }
+                            style={styles.myPathButton}
+                            label={
+                              getCareAction(item)
+                                ? getCareAction(item)?.localeStrings
+                                    ?.callToAction
+                                : getResident(item)?.action?.localeStrings
+                                    ?.callToAction
+                            }
+                          />
+                        </TouchableOpacity>
+                      ) : null}
                     </>
                   )}
                 </View>

@@ -50,7 +50,7 @@ const YardAvailableTrees: React.FC<Props> = ({ choiceValue,questionId,label,clea
       <TouchableOpacity style={styles.popupCrossIcon} onPress={handleBack}>
         <Cross />
       </TouchableOpacity>
-      <Text style={styles.popupTitle}>{`Available trees`}</Text>
+      <Text style={styles.popupTitle} numberOfLines={2}>{label}</Text>
       {choiceValuehandling() &&
       <View style={{flexDirection:'row',marginHorizontal:26, justifyContent:'space-between'}}>
         <Text style={[styles.selectedPopupTitle,{ width:'43%'}]}>Selected Species:{`\n`}{`${choiceValuehandling()}`}</Text>

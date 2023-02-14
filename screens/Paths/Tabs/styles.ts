@@ -68,6 +68,12 @@ export const styles = StyleSheet.create({
     marginTop: 8,
     ...Typography.HeadingSmall,
   },
+  emptyMyPathState: {
+    color: Colors.primaryGround900,
+    marginHorizontal: 26,
+    marginVertical: 60,
+    ...Typography.HeadingSmall,
+  },
   myPathProgress: {
     height: 10,
     borderRadius: 50,
