@@ -34,6 +34,7 @@ import {
   UserSavedBounds,
   UserSavedLocation,
   ProgramJoin,
+  MemberShipSource,
 } from "services/state";
 import { useSegment } from "hooks/useSegment";
 import { analytics } from "services/analytics";
@@ -67,7 +68,7 @@ const PathOnboarding: React.FC<Props> = ({ navigation, route }) => {
   const [loadingTrack, setLoadingTrack] = useState(true);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const setProgrammeJoin = useSetRecoilState(ProgramJoin);
-
+  const setMemberShipSource = useSetRecoilState(MemberShipSource);
   const subTitle = LanguageTranslation("ALL_PATHS_SUBTITLE", language);
   const allPathTitle = LanguageTranslation(
     "PATHS_NAVIGATION_ALL_PATHS",
@@ -79,6 +80,7 @@ const PathOnboarding: React.FC<Props> = ({ navigation, route }) => {
   );
 
   const handleNavigation = (item: any) => {
+    setMemberShipSource("all paths")
     navigation.navigate("PathPreviewScreen", { param: item, GroupsData });
   };
 

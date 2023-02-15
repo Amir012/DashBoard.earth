@@ -96,6 +96,11 @@ export const UserSavedBounds = atom({
   default: null,
 });
 
+export const MemberShipSource = atom({
+  key: 'member_ship_source',
+  default: "",
+});
+
 export const BranchParamsList = atom({
   key: 'BranchParams',
   default: {

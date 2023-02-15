@@ -12,12 +12,12 @@ PODS:
     - CustomerIOMessagingInApp (~> 2.0.0)
     - CustomerIOTracking (~> 2.0.0)
     - React-Core
-  - CustomerIOCommon (2.0.4)
-  - CustomerIOMessagingInApp (2.0.4):
-    - CustomerIOTracking (= 2.0.4)
+  - CustomerIOCommon (2.0.5)
+  - CustomerIOMessagingInApp (2.0.5):
+    - CustomerIOTracking (= 2.0.5)
     - Gist (~> 2.2.1)
-  - CustomerIOTracking (2.0.4):
-    - CustomerIOCommon (= 2.0.4)
+  - CustomerIOTracking (2.0.5):
+    - CustomerIOCommon (= 2.0.5)
   - DoubleConversion (1.1.6)
   - EASClient (0.3.0):
     - ExpoModulesCore
@@ -778,9 +778,9 @@ SPEC CHECKSUMS:
   boost: a7c83b31436843459a1961bfd74b96033dc77234
   Branch: 4ac024cb3c29b0ef628048694db3c4cfa679beb0
   customerio-reactnative: 83c7837f8321bead6c684ea34bad1afa11b3cd84
-  CustomerIOCommon: 1dfb940151c44dfb91a7e38096b1c21a533c1655
-  CustomerIOMessagingInApp: 1261512937431f760e2b02e7306c85413fff40be
-  CustomerIOTracking: 09b081c9c562a39ef6841e54668ca9a6fe94f4f5
+  CustomerIOCommon: ebee65a00704d6acaf467a5732b4421ff7ef5012
+  CustomerIOMessagingInApp: fc41e91562342e0ed393dddea393afb38d162e06
+  CustomerIOTracking: b55595723d69c2f07d562ea1433a4190f614c37b
   DoubleConversion: 5189b271737e1565bdce30deb4a08d647e3f5f54
   EASClient: a2581835cf9b97d0defd5d630fc6eb1bf77045e7
   EXAppleAuthentication: b9e9d8fa9b0cc5277b2121eb809cf0f57c2496a7

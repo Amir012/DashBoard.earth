@@ -19,6 +19,7 @@ import {
   LanguageData,
   LoggedInUserEmail,
   LoggedInUserId,
+  MemberShipSource,
   organizationJoin,
 } from "services/state";
 import {
@@ -56,6 +57,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
   const [groupId, setGroupId] = React.useState(null);
   const [disabledMe, setDisabledMe] = React.useState(true);
   const ParamsList = useRecoilValue<any>(BranchParamsList);
+  const getMemberShipSource = useRecoilValue<any>(MemberShipSource);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
   const hasBranchDeepLinkValue = useRecoilValue(hasBranchDeepLink);
@@ -107,17 +109,13 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
     if (Data) {
       analytics.track("path_preview_visited", {
         track_name: Data?.localeStrings?.name,
-        view_source: ParamsList?.orgHomePage
-          ? "partner page"
-          : "onboarding page",
+        view_source: ParamsList?.trackId ? "deep link" : getMemberShipSource 
       });
       Segment?.cio?.track(loggedInUserId, {
         name: "path_preview_visited",
         data: {
           track_name: Data?.localeStrings?.name,
-          view_source: ParamsList?.orgHomePage
-            ? "partner page"
-            : "onboarding page",
+          view_source: ParamsList?.trackId ? "deep link" : getMemberShipSource 
         },
       });
     }
@@ -148,18 +146,14 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
           analytics.track("path_joined", {
             track_name: Data?.name,
             track_owner: Data?.owner?.displayName,
-            membership_source: ParamsList?.orgHomePage
-              ? "partner page"
-              : "onboarding page",
+            membership_source: ParamsList?.trackId ? "deep link" : getMemberShipSource 
           });
           Segment?.cio?.track(loggedInUserId, {
             name: "path_joined",
             data: {
               track_name: Data?.name,
               track_owner: Data?.owner?.displayName,
-              membership_source: ParamsList?.orgHomePage
-                ? "partner page"
-                : "onboarding page",
+              membership_source: ParamsList?.trackId ? "deep link" : getMemberShipSource 
             },
           });
           if (hasBranchDeepLinkValue === false && ParamsList?.trackId) {

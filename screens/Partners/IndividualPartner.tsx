@@ -25,6 +25,7 @@ import {
   hasBranchDeepLink,
   LanguageData,
   LoggedInUserId,
+  MemberShipSource,
   UserSavedLocationWithBound,
 } from "services/state";
 import { useRecoilValue, useSetRecoilState } from "recoil";
@@ -50,6 +51,7 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
   const deepLink = route?.params?.deepLink;
   const [loadingTrack, setLoadingTrack] = useState(true);
   const [trackListUnique, setTrackListUnique] = useState(null);
+  const setMemberShipSource = useSetRecoilState(MemberShipSource);
 
   const { data: userJoinedData, loading: userJoinedLoading } = useQuery(
     GET_USER_JOINED_TRACKS,
@@ -97,6 +99,7 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
         }
       });
     } else {
+      setMemberShipSource("partner path")
       navigation.navigate("PathPreview", {
         param: item,
         GroupsData,

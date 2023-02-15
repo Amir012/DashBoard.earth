@@ -11,8 +11,8 @@ import { styles } from "./styles";
 import Union from "assets/svg/Union.svg";
 import Button from "components/Button";
 import { LanguageTranslation } from "utils/LanguageData";
-import { LanguageData, LoggedInUserId } from "services/state";
-import { useRecoilValue } from "recoil";
+import { LanguageData, LoggedInUserId, MemberShipSource } from "services/state";
+import { useRecoilValue, useSetRecoilState } from "recoil";
 import { ActivityIndicator } from "react-native-paper";
 import { default as ProgressImage } from "react-native-image-progress";
 import WhoCompleted from "../../../components/WhoCompleted";
@@ -44,13 +44,14 @@ const MorePathTab: React.FC<Props> = ({
     "MORE_PATHS_CHECK_BACK",
     language
   );
-  let totalCount = 10;
+  const setMemberShipSource = useSetRecoilState(MemberShipSource);
   useEffect(() => {
     analytics.track("more_paths_visited");
     Segment?.cio?.track(loggedInUserId, { name: "more_paths_visited" });
   }, []);
 
   const handleNavigation = (item: any) => {
+    setMemberShipSource("more paths");
     navigation.navigate("PathPreviewScreenTab", { param: item, GroupsData });
   };
 

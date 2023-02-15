@@ -445,7 +445,6 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
           programTrackEntered &&
           programTrackList?.length >= 0 &&
           userTracksData &&
-          trackNameData &&
           ParamsList?.orgHomePage
         ) {
           if (ParamsList?.trackId) {
