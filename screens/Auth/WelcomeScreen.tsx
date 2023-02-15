@@ -8,6 +8,7 @@ import {
   TouchableOpacity,
   BackHandler,
   Platform,
+  Dimensions,
 } from "react-native";
 import {
   BranchParamsList,
@@ -25,7 +26,7 @@ import {
   UPDATE_USER_SETTINGS,
   USER_LOCATION_TYPE,
 } from "modules/Actions";
-import { FontAwesome } from "@expo/vector-icons";
+import { Entypo, FontAwesome } from "@expo/vector-icons";
 import Colors from "constants/Colors";
 import Button from "components/Button";
 import { TextInput } from "react-native-paper";
@@ -37,10 +38,20 @@ import LoadingButton from "components/LoadinButton";
 import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
 import { styles } from "./styles";
-import { CURRENT_USER_DATA, GET_USER_ADDRESS, GET_ZIP_CODES } from "modules/Auth";
-import { AVAILABLE_PATH, GET_SINGLE_TRACK_NAME, GET_USER_LOCATION } from "modules/Program";
+import {
+  CURRENT_USER_DATA,
+  GET_USER_ADDRESS,
+  GET_ZIP_CODES,
+} from "modules/Auth";
+import {
+  AVAILABLE_PATH,
+  GET_SINGLE_TRACK_NAME,
+  GET_USER_LOCATION,
+} from "modules/Program";
+import Modal from "react-native-modal";
+import Union from "../../assets/svg/Union_cross.svg";
 import CustomLocationInput from "./component/CustomLocationInput";
-
+import Typography from "constants/Typography";
 interface Props {
   navigation: any;
   route: any;
@@ -67,7 +78,7 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const [cityNameIs, setCityNameIs] = useState("");
   const hasBranchDeepLinkValue = useRecoilValue(hasBranchDeepLink);
   const [updateUserAddress] = useMutation(UPDATE_USER_ADDRESS_CITY_STATE);
-  const [createUserAddress] = useMutation(CREATE_USER_ADDRESS)
+  const [createUserAddress] = useMutation(CREATE_USER_ADDRESS);
   const [addressLineOne, setAddressLineOne] = useState("");
   const setPartnerTrackAvaiable = useSetRecoilState(partnerTrackAvaiable);
   const setUserSavedLocationWithBound = useSetRecoilState(
@@ -75,8 +86,9 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
   );
   const [userID, setUserId] = React.useState(null);
   const [Id, setId] = React.useState(null);
+  const [visible, setVisible] = useState<any>(false);
 
-  const { data: userAddressData, } = useQuery(GET_USER_ADDRESS, {
+  const { data: userAddressData } = useQuery(GET_USER_ADDRESS, {
     variables: { userId: loggedInUserId },
     fetchPolicy: "network-only",
   });
@@ -109,6 +121,38 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const { data: zipCodeData } = useQuery(GET_ZIP_CODES, {
     fetchPolicy: "network-only",
   });
+
+  const skipLoction = async () => {
+    let latitude = "34.053477";
+    let longitude = "-118.242893";
+    setUploadingImage(true);
+    setZip("90012");
+    await createUserLocation({
+      variables: {
+        location: {
+          type: "Point",
+          coordinates: [latitude, longitude],
+        },
+        userId: userID,
+        name: locationTypeId?.name ?? "",
+        typeId: locationTypeId?.id ?? "",
+      },
+    });
+    await UpdateUserSetting({
+      variables: {
+        zip: parseInt(zipCode),
+        location: {
+          type: "Point",
+          coordinates: [latitude, longitude],
+        },
+        userId: userID,
+        id: Id,
+      },
+    }).then((response) => {
+      getUserLocation({ variables: { userId: userID } });
+    });
+    setVisible(false);
+  };
 
   useEffect(() => {
     if (!locationTypeLoading && locationTypeData) {
@@ -169,14 +213,14 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const updateUserSetting = async () => {
     if (Coordinates) {
       if (!zipCode) {
-        setZipError(LanguageTranslation("ENTER_ADDRESS_INVALID", language))
-        return
+        setZipError(LanguageTranslation("ENTER_ADDRESS_INVALID", language));
+        return;
       }
 
       let latitude = Coordinates?.lat;
       let longitude = Coordinates?.lng;
       setUploadingImage(true);
-      if(userAddressData?.user?.addressesByOwnerId?.nodes?.length > 0){
+      if (userAddressData?.user?.addressesByOwnerId?.nodes?.length > 0) {
         await updateUserAddress({
           variables: {
             addressLine3: addressLine3,
@@ -186,11 +230,12 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
             addressLine1: addressLine1 === "" ? addressLineOne : addressLine1,
             ownerId: userID,
             postCode: zipCode,
-            updateAddressId: userAddressData?.user?.addressesByOwnerId?.nodes[0]?.id,
-            other: apt
-          }
+            updateAddressId:
+              userAddressData?.user?.addressesByOwnerId?.nodes[0]?.id,
+            other: apt,
+          },
         });
-      }else{
+      } else {
         await createUserAddress({
           variables: {
             addressLine3: addressLine3,
@@ -202,7 +247,7 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
             addressLine1: addressLine1 === "" ? addressLineOne : addressLine1,
             other: apt,
           },
-          refetchQueries:[GET_USER_ADDRESS]
+          refetchQueries: [GET_USER_ADDRESS],
         });
       }
       await createUserLocation({
@@ -256,51 +301,55 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   }, [locationData, locationLoading]);
 
-  useEffect(()=>{
+  useEffect(() => {
     if (availAblePartnerTrack?.tracks?.totalCount > 0) {
       setPartnerTrackAvaiable(true);
       imageUploading();
     } else {
-      if(availAblePartnerTrack){
+      if (availAblePartnerTrack) {
         setPartnerTrackAvaiable(false);
         imageUploading();
       }
     }
-  },[availAblePartnerTrack])
+  }, [availAblePartnerTrack]);
 
   const imageUploading = () => {
     const ZipData = zipCodeData?.zipCodes?.nodes?.find(
       (item: any) => parseInt(zipCode) === item?.zip
     );
     (async () => {
-      analytics.track(
-        'address_entered'
-      );
+      analytics.track("address_entered");
       Segment?.cio?.track(loggedInUserId, {
-        name: "address_entered"
+        name: "address_entered",
       });
       if (ZipData) {
         await AsyncStorage.setItem("ADDRESS", "true");
-        if (ParamsList?.trackId || ParamsList?.actionId || ParamsList?.orgHomePage) {
-          analytics.track(
-            "onboarding_to_path_preview_from_deep_link",
-            {
-              track_name: singleTrackdata?.track?.name,
-            }
-          );
+        if (
+          ParamsList?.trackId ||
+          ParamsList?.actionId ||
+          ParamsList?.orgHomePage
+        ) {
+          analytics.track("onboarding_to_path_preview_from_deep_link", {
+            track_name: singleTrackdata?.track?.name,
+          });
           Segment?.cio?.track(loggedInUserId, {
             name: "onboarding_to_path_preview_from_deep_link",
             data: {
               track_name: singleTrackdata?.track?.name,
-            }
+            },
           });
-          if(ParamsList?.orgHomePage){
+          if (ParamsList?.orgHomePage) {
             navigation.replace("Root");
-          }else{
-            navigation.navigate("PathOnboarding", { key: "fromOnboaring",screenName: "welcomeScreen" });
+          } else {
+            navigation.navigate("PathOnboarding", {
+              key: "fromOnboaring",
+              screenName: "welcomeScreen",
+            });
           }
         } else {
-          navigation.navigate("PathOnboarding", {screenName: "welcomeScreen"});
+          navigation.navigate("PathOnboarding", {
+            screenName: "welcomeScreen",
+          });
         }
       } else {
         navigation.navigate("OnboardingCityScreen", {
@@ -313,15 +362,15 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const handleNonResident = () => {
-    analytics.track('onboarding_not_an_LA_resident_clicked');
+    analytics.track("onboarding_not_an_LA_resident_clicked");
     Segment?.cio?.trackAnonymous({
-      name: 'onboarding_not_an_LA_resident_clicked'
+      name: "onboarding_not_an_LA_resident_clicked",
     });
     navigation.navigate("OnboardingCityScreen", { key: "NonLA" });
   };
 
-  const setUserLocation = async(data: any, details: any) => {
-    setAddressLineOne(data?.description)
+  const setUserLocation = async (data: any, details: any) => {
+    setAddressLineOne(data?.description);
     setCityName(data?.structured_formatting?.secondary_text);
     const zipResult = details?.address_components.find(
       (addressComponent: any) => addressComponent.types.includes("postal_code")
@@ -330,15 +379,21 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
     setCoordinates(Coords);
     if (zipResult) {
       setZip(zipResult);
-      setZipError("")
+      setZipError("");
     } else {
       setZip("");
-      setZipError("")
+      setZipError("");
     }
-    await fetch('https://maps.googleapis.com/maps/api/geocode/json?address=' + details?.geometry?.location?.lat + ',' + details?.geometry?.location?.lng + '&key=AIzaSyAUyfI0da05cjaZ6B5zusJ9eqs00AIfakw')
+    await fetch(
+      "https://maps.googleapis.com/maps/api/geocode/json?address=" +
+        details?.geometry?.location?.lat +
+        "," +
+        details?.geometry?.location?.lng +
+        "&key=AIzaSyAUyfI0da05cjaZ6B5zusJ9eqs00AIfakw"
+    )
       .then((response) => response.json())
       .then((responseJson) => {
-        if(responseJson){
+        if (responseJson) {
           let state = responseJson?.results[0]?.address_components?.filter(
             (x: any) =>
               x?.types?.filter((t: any) => t == "administrative_area_level_1")
@@ -353,53 +408,83 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
                 .length > 0
           )[0]?.short_name;
           let address1 = "";
-          if(responseJson?.results[0]?.address_components?.filter(
-            (x: any) =>
-              x?.types?.filter((t: any) => t == "street_number" || t == "premise").length > 0
-          )[0]?.short_name){
+          if (
+            responseJson?.results[0]?.address_components?.filter(
+              (x: any) =>
+                x?.types?.filter(
+                  (t: any) => t == "street_number" || t == "premise"
+                ).length > 0
+            )[0]?.short_name
+          ) {
             address1 = responseJson?.results[0]?.address_components?.filter(
               (x: any) =>
-                x?.types?.filter((t: any) => t == "street_number" || t == "premise").length > 0
-            )[0]?.short_name
-          }else{
+                x?.types?.filter(
+                  (t: any) => t == "street_number" || t == "premise"
+                ).length > 0
+            )[0]?.short_name;
+          } else {
             address1 = responseJson?.results[1]?.address_components?.filter(
               (x: any) =>
-                x?.types?.filter((t: any) => t == "street_number" || t == "premise").length > 0
-            )[0]?.short_name
+                x?.types?.filter(
+                  (t: any) => t == "street_number" || t == "premise"
+                ).length > 0
+            )[0]?.short_name;
           }
-  
-          if(responseJson?.results[0]?.address_components.filter(
-            (x: any) => x?.types?.filter((t: any) => t == "route" || t == "sublocality_level_2").length > 0
-          )[0]?.short_name){
-            address1 = address1 + " " +responseJson?.results[0]?.address_components.filter(
-              (x: any) => x?.types?.filter((t: any) => t == "route" || t == "sublocality_level_2").length > 0
+
+          if (
+            responseJson?.results[0]?.address_components.filter(
+              (x: any) =>
+                x?.types?.filter(
+                  (t: any) => t == "route" || t == "sublocality_level_2"
+                ).length > 0
             )[0]?.short_name
-          }else{
-            address1 = address1 + " " + responseJson?.results[1]?.address_components.filter(
-              (x: any) => x?.types?.filter((t: any) => t == "route" || t == "sublocality_level_2").length > 0
-            )[0]?.short_name
-          }        
-          let address3 = responseJson?.results[0]?.address_components?.filter(
-            (x: any) => x?.types?.filter((t: any) => t == "neighborhood").length > 0
-          )[0]?.short_name || responseJson?.results[1]?.address_components?.filter(
-            (x: any) => x?.types?.filter((t: any) => t == "neighborhood").length > 0
-          )[0]?.short_name
+          ) {
+            address1 =
+              address1 +
+              " " +
+              responseJson?.results[0]?.address_components.filter(
+                (x: any) =>
+                  x?.types?.filter(
+                    (t: any) => t == "route" || t == "sublocality_level_2"
+                  ).length > 0
+              )[0]?.short_name;
+          } else {
+            address1 =
+              address1 +
+              " " +
+              responseJson?.results[1]?.address_components.filter(
+                (x: any) =>
+                  x?.types?.filter(
+                    (t: any) => t == "route" || t == "sublocality_level_2"
+                  ).length > 0
+              )[0]?.short_name;
+          }
+          let address3 =
+            responseJson?.results[0]?.address_components?.filter(
+              (x: any) =>
+                x?.types?.filter((t: any) => t == "neighborhood").length > 0
+            )[0]?.short_name ||
+            responseJson?.results[1]?.address_components?.filter(
+              (x: any) =>
+                x?.types?.filter((t: any) => t == "neighborhood").length > 0
+            )[0]?.short_name;
 
           setAddressLine1(address1 || "");
           setAddressLine2("");
           setAddressLine3(address3 || "");
           setCountyProvince(county || "");
           setStateName(state || "");
-          setCityNameIs(city || "")
+          setCityNameIs(city || "");
         }
-    }).catch((error)=> {
-      setAddressLine1("");
-      setAddressLine2("");
-      setAddressLine3("");
-      setCountyProvince("");
-      setStateName("");
-      setCityNameIs("")
-    });
+      })
+      .catch((error) => {
+        setAddressLine1("");
+        setAddressLine2("");
+        setAddressLine3("");
+        setCountyProvince("");
+        setStateName("");
+        setCityNameIs("");
+      });
   };
 
   return (
@@ -414,11 +499,11 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
         <Text style={styles.LaAddressTitle}>
           {LanguageTranslation("ENTER_ADDRESS", language)}
         </Text>
-      
+
         <Text style={styles.LaAddressDes}>
           {LanguageTranslation("ENTER_ADDRESS_SUB_TITLE", language)}
         </Text>
-        <View >
+        <View>
           <View style={styles.LaAddressRowView}>
             <TextInput
               mode="outlined"
@@ -465,7 +550,52 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
               }}
             />
           </View>
-          {zipError !== "" && <Text style={styles.zipErrorText}>{zipError}</Text>}
+          <TouchableOpacity
+            onPress={() => setVisible(true)}
+            style={styles.SkipAdressContainer}
+          >
+            <Text style={styles.SkipAdress}>
+              {LanguageTranslation("ADDRESS_SKIP_BUTTON", language) ||
+                "skip for now"}
+            </Text>
+          </TouchableOpacity>
+          <Modal
+            animationType="slide"
+            transparent={true}
+            onBackdropPress={() => setVisible(!visible)}
+            onRequestClose={() => setVisible(!visible)}
+            visible={visible}
+          >
+            <View style={styles.containerStyle}>
+              <View style={styles.modalContainer}>
+                <TouchableOpacity
+                  style={styles.Modalclose}
+                  onPress={() => setVisible(!visible)}
+                >
+                  <Union />
+                </TouchableOpacity>
+                <Text style={styles.modalDescription}>
+                  {LanguageTranslation("ADDRESS_CONFIRM_MESSAGE", language) ||
+                    "Your experience will be based on available actions at City Hall. Update your address in your profile any time!"}
+                </Text>
+
+                <TouchableOpacity
+                  onPress={() => skipLoction()}
+                  style={styles.okButton}
+                >
+                  <Text style={styles.okay}>
+                    {LanguageTranslation(
+                      "ADDRESS_CONFIRM_OK_BUTTON",
+                      language
+                    ) || "Okay"}
+                  </Text>
+                </TouchableOpacity>
+              </View>
+            </View>
+          </Modal>
+          {zipError !== "" && (
+            <Text style={styles.zipErrorText}>{zipError}</Text>
+          )}
           <TouchableOpacity onPress={handleNonResident}>
             <Text style={styles.LaAddressSubTitle}>
               {LanguageTranslation("NOT_AN_LA_RESIDENT", language)}
@@ -479,7 +609,9 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
             textInputProps={{
               clearButtonMode: false,
               autoFocus: true,
-              onChangeText: (text: any) => { setZip(""), setZipError(""), setCoordinates(null) }
+              onChangeText: (text: any) => {
+                setZip(""), setZipError(""), setCoordinates(null);
+              },
             }}
           />
         </View>
