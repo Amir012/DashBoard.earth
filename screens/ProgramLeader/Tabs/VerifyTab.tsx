@@ -41,6 +41,7 @@ const VerifyTab: React.FC<Props> = ({
       action_name: item?.action?.name,
       action_title: item?.action?.localeStrings?.title,
       user_action_id: item?.id,
+      object_track_name: "",
     });
     Segment?.cio?.track(loggedInUserId, {
       name: 'action_verification_opened', data: {
@@ -49,6 +50,7 @@ const VerifyTab: React.FC<Props> = ({
         action_name: item?.action?.name,
         action_title: item?.action?.localeStrings?.title,
         user_action_id: item?.id,
+        object_track_name: "",
       }
     });
     navigation.navigate('ProgramLeaderActionScreen', {
