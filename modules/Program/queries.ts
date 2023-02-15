@@ -702,6 +702,7 @@ export const GET_NEED_TO_VERIFY_ACTIONS = gql`
               rejected
               action {
                 id
+                name
                 userActions(first : 1,condition:{complete: true}, orderBy: UPDATED_AT_DESC){
                   nodes{
 							      userActionItemVerifications{
@@ -836,6 +837,7 @@ export const GET_NEED_TO_VERIFY_ACTIONS = gql`
                   verified
                   image
                   action {
+                    name
                     localeStrings {
                       title
                       callToAction

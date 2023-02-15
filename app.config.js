@@ -19,7 +19,7 @@ export default () => ({
     // owner: 'saim30',
     owner: "dashboard",
     sdkVersion: "46.0.0",
-    version: "5.0.2",
+    version: "5.0.3",
     orientation: "portrait",
     icon: "./assets/images/icons.png",
     scheme: "dashboard-earth",
@@ -131,7 +131,7 @@ export default () => ({
     android: {
       package: "com.dbe.dashboardearth.v2",
       googleServicesFile: "./google-services.json",
-      versionCode: 502,
+      versionCode: 503,
       useNextNotificationsApi: true,
       permissions: [
         "ACCESS_FINE_LOCATION",
