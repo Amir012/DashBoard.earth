@@ -208,10 +208,6 @@
 //   },
 // });
 
-
-
-
-
 import Colors from "constants/Colors";
 import Typography from "constants/Typography";
 import { StyleSheet } from "react-native";
@@ -231,7 +227,7 @@ export const styles = StyleSheet.create({
     flex: 1,
   },
   scrollViewContainer: {
-    justifyContent: 'center',
+    justifyContent: "center",
     flexGrow: 1,
   },
   button: {
@@ -448,6 +444,42 @@ export const styles = StyleSheet.create({
     marginTop: 5,
     marginHorizontal: 26,
   },
+  containerStyle: {
+    alignItems: "center",
+    backgroundColor: "transparent",
+  },
+  modalContainer: {
+    width: "98.5%",
+    height: "57%",
+    borderRadius: 15,
+    backgroundColor: Colors.secondrySkyGround,
+    marginTop: 5,
+  },
+  Modalclose: {
+    flexDirection: "row-reverse",
+    paddingHorizontal: 22,
+    marginTop: 10,
+    paddingVertical: 15,
+  },
+  modalDescription: {
+    ...Typography.welcomelocationpopup,
+    marginHorizontal: 40,
+    marginTop: 10,
+    color: Colors.black,
+  },
+  okay: {
+    padding: 10,
+    color: Colors.black,
+    paddingHorizontal: 15,
+  },
+  okButton: {
+    backgroundColor: Colors.lightGreen,
+    alignSelf: "flex-end",
+    margin: 20,
+    marginTop: 25,
+    borderRadius: 5,
+  },
+
   LaAddressImg: {
     width: 370,
     alignSelf: "flex-end",
@@ -459,6 +491,17 @@ export const styles = StyleSheet.create({
     width: "88%",
     alignSelf: "center",
     position: "absolute",
+  },
+  SkipAdress: {
+    textDecorationLine: "underline",
+    ...Typography.Bodyregular,
+    color: Colors.black,
+  },
+  SkipAdressContainer: {
+    justifyContent: "center",
+    alignSelf: "center",
+    marginTop: 15,
+    padding: 10,
   },
   //GetEmailScreen
   Container: {
@@ -481,11 +524,10 @@ export const styles = StyleSheet.create({
     height: 55,
   },
   customErrorMessage: {
-      color: "red",
-        marginLeft: 25,
+    color: "red",
+    marginLeft: 25,
     marginTop: 2,
-        
-  }
+  },
 });
 
 export const locationStyle = StyleSheet.create({

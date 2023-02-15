@@ -776,7 +776,7 @@ SPEC CHECKSUMS:
   AppAuth: 8fca6b5563a5baef2c04bee27538025e4ceb2add
   ASN1Decoder: 6110fdeacfdb41559b1481457a1645be716610aa
   boost: a7c83b31436843459a1961bfd74b96033dc77234
-  Branch: 4ac024cb3c29b0ef628048694db3c4cfa679beb0
+  Branch: 74cc856025984f691833c8fa332834ac38a0cf4e
   customerio-reactnative: 83c7837f8321bead6c684ea34bad1afa11b3cd84
   CustomerIOCommon: ebee65a00704d6acaf467a5732b4421ff7ef5012
   CustomerIOMessagingInApp: fc41e91562342e0ed393dddea393afb38d162e06
