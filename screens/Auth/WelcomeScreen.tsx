@@ -126,7 +126,7 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
     let latitude = "34.053477";
     let longitude = "-118.242893";
     setUploadingImage(true);
-    setZip('90012')
+    setZip("90012");
     await createUserLocation({
       variables: {
         location: {
@@ -152,10 +152,8 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
       getUserLocation({ variables: { userId: userID } });
     });
     setVisible(false);
-  
   };
 
-  
   useEffect(() => {
     if (!locationTypeLoading && locationTypeData) {
       let typeId = locationTypeData?.userLocationTypes?.nodes?.find(
@@ -556,9 +554,11 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
             onPress={() => setVisible(true)}
             style={styles.SkipAdressContainer}
           >
-            <Text style={styles.SkipAdress}>Skip for now</Text>
+            <Text style={styles.SkipAdress}>
+              {LanguageTranslation("ADDRESS_SKIP_BUTTON", language) ||
+                "skip for now"}
+            </Text>
           </TouchableOpacity>
-
           <Modal
             animationType="slide"
             transparent={true}
@@ -575,15 +575,20 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
                   <Union />
                 </TouchableOpacity>
                 <Text style={styles.modalDescription}>
-                  Your experience will be based on available actions at City
-                  Hall. You can update your address in your profile any time!
+                  {LanguageTranslation("ADDRESS_CONFIRM_MESSAGE", language) ||
+                    "Your experience will be based on available actions at City Hall. Update your address in your profile any time!"}
                 </Text>
 
                 <TouchableOpacity
                   onPress={() => skipLoction()}
                   style={styles.okButton}
                 >
-                  <Text style={styles.okay}>Okay</Text>
+                  <Text style={styles.okay}>
+                    {LanguageTranslation(
+                      "ADDRESS_CONFIRM_OK_BUTTON",
+                      language
+                    ) || "Okay"}
+                  </Text>
                 </TouchableOpacity>
               </View>
             </View>
