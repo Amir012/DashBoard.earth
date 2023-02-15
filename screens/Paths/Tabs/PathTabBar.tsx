@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { View, TouchableOpacity, Text } from 'react-native';
-import { useRecoilValue } from 'recoil';
+import { useRecoilValue, useSetRecoilState } from 'recoil';
 import {
   deepLinkModal,
   LanguageData,
   LoggedInUserId,
+  MemberShipSource,
 } from '../../../services/state';
 import { styles } from './styles';
 import { TABS } from '../PathConstants';
@@ -85,6 +86,7 @@ const PathTabBar: React.FC<TabProps> = ({ navigation, children, initialPath, rou
     'PATHS_NAVIGATION_MORE_PATHS',
     language
   );
+  const setMemberShipSource = useSetRecoilState(MemberShipSource);
 
   const myPathTitle = LanguageTranslation(
     'PATHS_NAVIGATION_ALL_PATHS',
@@ -111,6 +113,7 @@ const PathTabBar: React.FC<TabProps> = ({ navigation, children, initialPath, rou
   }, []);
 
   const handleMorePathPress = () => {
+    setMemberShipSource("more paths");
     setSelectedTab(TABS.MOREPATHS);
   };
   const handleMemberPress = () => {

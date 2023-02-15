@@ -80,7 +80,6 @@ const PathOnboarding: React.FC<Props> = ({ navigation, route }) => {
   );
 
   const handleNavigation = (item: any) => {
-    setMemberShipSource("all paths")
     navigation.navigate("PathPreviewScreen", { param: item, GroupsData });
   };
 
@@ -181,6 +180,7 @@ const PathOnboarding: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     if (languageData && !languageLoading) {
+      setMemberShipSource("all paths")
       setLanguageData(languageData);
     }
   }, [languageData, languageLoading]);

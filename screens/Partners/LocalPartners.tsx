@@ -2,19 +2,18 @@ import { FlatList, Text, View, TouchableOpacity } from "react-native";
 import React, { useEffect, useState } from "react";
 import { styles } from "./styles";
 import Button from "components/Button";
-import { Avatar } from "react-native-paper";
 import { default as ProgressImage } from "react-native-image-progress";
 import { LanguageTranslation } from "utils/LanguageData";
-import { useRecoilState, useRecoilValue, useSetRecoilState } from "recoil";
+import { useRecoilValue, useSetRecoilState } from "recoil";
 import { GET_LOCAL_PARTNERS_DATA } from "modules/Program";
 import { useQuery } from "@apollo/client";
 import { ActivityIndicator } from "react-native-paper";
 import Modal from "react-native-modal";
 import {
-  BranchParamsList,
   hasBranchDeepLink,
   LanguageData,
   LoggedInUserId,
+  MemberShipSource,
   organizationJoin,
   UserSavedLocationWithBound,
 } from "services/state";
@@ -37,6 +36,7 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
   );
   const ParamsList = route?.params?.ParamsList;
   const IsOrganizationJoin = useRecoilValue(organizationJoin);
+  const setMemberShipSource = useSetRecoilState(MemberShipSource);
 
   const { data: localPartnerData } = useQuery(GET_LOCAL_PARTNERS_DATA, {
     variables: {
@@ -51,6 +51,7 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
   });
 
   const HandleNext = (item: any) => {
+    setMemberShipSource("partner path")
     navigation.navigate("IndividualPartner", { data: item });
   };
 

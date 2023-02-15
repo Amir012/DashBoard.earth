@@ -44,14 +44,12 @@ const MorePathTab: React.FC<Props> = ({
     "MORE_PATHS_CHECK_BACK",
     language
   );
-  const setMemberShipSource = useSetRecoilState(MemberShipSource);
   useEffect(() => {
     analytics.track("more_paths_visited");
     Segment?.cio?.track(loggedInUserId, { name: "more_paths_visited" });
   }, []);
 
   const handleNavigation = (item: any) => {
-    setMemberShipSource("more paths");
     navigation.navigate("PathPreviewScreenTab", { param: item, GroupsData });
   };
 
