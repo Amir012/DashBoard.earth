@@ -30,6 +30,7 @@ import { useRecoilValue, useSetRecoilState } from "recoil";
 import { useQuery } from "@apollo/client";
 import { GET_GROUPS, GET_USER_JOINED_TRACKS } from "modules/Program";
 import TitleText from "components/TitleText";
+import global from "services/global";
 interface Props {
   navigation: any;
   route: any;
@@ -67,7 +68,7 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
         navigation.navigate("PathPreview", { param: exist, GroupsData });
       } else {
         SetBranchDeepLink(true);
-        if(deepLink?.trackId){
+        if (deepLink?.trackId) {
           setTrackExist(true);
         }
       }
@@ -84,6 +85,7 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
     ];
     let data = trackIds?.find((trackID) => trackID === item?.id);
     if (data) {
+      global.partnerTabclicked = true;
       navigation.replace("Root", {
         screen: mainScreen? mainScreen : "Programs",
         params:{
@@ -95,6 +97,25 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
           }
         }
       });
+      // navigation.reset({
+      //   index: 0,
+      //   routes: [
+      //     {
+      //       name: "Root"
+      //     },
+      //     {
+      //   name: mainScreen? mainScreen : "Programs",
+      // params: {
+      //         screen: "ProgramsDetail",
+      //         params: {
+      //           trackId: item?.id,
+      //           ownerId: item?.ownerId,
+      //           trackItem: item,
+      //         },
+      //       },
+      //     },
+      //   ],
+      // });
     } else {
       navigation.navigate("PathPreview", {
         param: item,

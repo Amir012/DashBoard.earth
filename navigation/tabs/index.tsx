@@ -15,6 +15,7 @@ import User from "../../assets/svg/User.svg";
 import Program from "../../assets/svg/Program.svg";
 import InactiveProgram from "../../assets/svg/InactiveProgram.svg";
 import { useSegment } from "hooks/useSegment";
+import global from "../../services/global";
 import {
   BranchParamsList,
   LoggedInUserId,
@@ -100,9 +101,15 @@ export default function BottomTabNavigator({ navigation }) {
         <BottomTab.Screen
           name={`${LanguageTranslation("PROGRAMS", language) || "Programs"}`}
           component={ActionsNavigator}
-          listeners={({ navigation }) => ({
+          listeners={() => ({
             tabPress: () => {
-              navigation.navigate("ProgramDiscoveryList");
+              if(global.partnerTabclicked){
+                global.partnerTabclicked = false
+                navigation.replace("ProgramDiscoveryList");
+              }else{
+                navigation.navigate("ProgramDiscoveryList");
+              }
+
               setUserAction(true);
               hasBranchDeepLinkValue(true);
             },

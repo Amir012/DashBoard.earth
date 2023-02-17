@@ -127,12 +127,11 @@ export const setMoreInfofunc = (indexValue, item, impactData, analytics, Segment
         item?.impact?.dataTags?.find((value) => value === "mixpanel-impact")
       );
     }
-    const type = getImpactType(imapcts);
     analytics.track('you_impact_more_info_tapped', {
-      impact_type: type || "",
+      impact_type: imapcts?.impact?.impactType || "",
     });
     Segment?.cio?.track(loggedInUserId,{name:'you_impact_more_info_tapped', data:{
-      impact_type: type || "",
+      impact_type: imapcts?.impact?.impactType || "",
     }});
     if (impactData[indexValue].show === true) {
       impactData[indexValue].show = false;
