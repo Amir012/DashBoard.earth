@@ -258,9 +258,9 @@ export const styles = StyleSheet.create({
   HeadingTitle: {
     ...Typography.SubHeader_Onboarding,
     color: Colors.warmNeutralGround,
-    marginLeft:isAndroid? 25:25,
+    marginLeft:25,
     width:isAndroid? 230:240,
-    marginTop: isAndroid? 10:10,
+    marginTop: 10,
     
   },
   bottomAreaContainer: {

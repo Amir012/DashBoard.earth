@@ -1,4 +1,4 @@
-import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import React from "react";
 import Colors from "constants/Colors";
 import BackBold from "../../assets/svg/BackBold.svg";
@@ -20,6 +20,7 @@ const OnboardingScreenFirst: React.FC<Props> = ({ navigation }) => {
 
   return (
     <View style={styles.onboardingContainer}>
+      <ScrollView>
       <TouchableOpacity
         style={styles.backarrow}
         onPress={() => navigation.goBack()}
@@ -49,8 +50,10 @@ const OnboardingScreenFirst: React.FC<Props> = ({ navigation }) => {
       </View>
       <View style={styles.continueBtnContainer}>
         <ContinueButton onPress={() => navigation.navigate("OnboardingScreenSecond")} lable="Continue" />
-      </View>
+        </View>
+        </ScrollView>
     </View>
+    
   );
 };
 

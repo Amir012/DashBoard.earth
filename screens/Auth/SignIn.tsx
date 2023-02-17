@@ -676,7 +676,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
   return (
     <View style={[styles.SignIncontainer, { paddingVertical: 30 }]}>
       <Header
-        customBack={() => navigation.navigate("Onboarding1")}
+        customBack={() => navigation.goBack()}
         showBackButton
         titleStyle={{ color: Colors.mainlyGreen }}
       />

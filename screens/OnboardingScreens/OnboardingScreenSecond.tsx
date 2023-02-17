@@ -5,6 +5,7 @@ import {
   TouchableOpacity,
   View,
   Image,
+  ScrollView,
 } from "react-native";
 import React from "react";
 import { styles } from "./styles";
@@ -43,6 +44,7 @@ const OnboardingScreenSecond: React.FC<Props> = ({ navigation }) => {
 
   return (
     <View style={styles.container1}>
+      <ScrollView>
       <TouchableOpacity
         style={styles.BackButton}
         onPress={() => navigation.goBack()}
@@ -87,9 +89,10 @@ const OnboardingScreenSecond: React.FC<Props> = ({ navigation }) => {
               language
             ) || "Get started!"
           }
-          onPress={() => alert(1)}
+          onPress={() => navigation.navigate("SignUp")}
         />
-      </View>
+        </View>
+        </ScrollView>
     </View>
   );
 };
