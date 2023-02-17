@@ -8,16 +8,6 @@ PODS:
   - ASN1Decoder (1.8.0)
   - boost (1.76.0)
   - Branch (1.43.2)
-  - customerio-reactnative (2.0.1):
-    - CustomerIOMessagingInApp (~> 2.0.0)
-    - CustomerIOTracking (~> 2.0.0)
-    - React-Core
-  - CustomerIOCommon (2.0.5)
-  - CustomerIOMessagingInApp (2.0.5):
-    - CustomerIOTracking (= 2.0.5)
-    - Gist (~> 2.2.1)
-  - CustomerIOTracking (2.0.5):
-    - CustomerIOCommon (= 2.0.5)
   - DoubleConversion (1.1.6)
   - EASClient (0.3.0):
     - ExpoModulesCore
@@ -127,7 +117,6 @@ PODS:
   - FBSDKShareKit (15.0.0):
     - FBSDKCoreKit (= 15.0.0)
   - fmt (6.2.1)
-  - Gist (2.2.4)
   - glog (0.3.5)
   - GoogleSignIn (6.2.4):
     - AppAuth (~> 1.5)
@@ -501,7 +490,6 @@ PODS:
 
 DEPENDENCIES:
   - boost (from `../node_modules/react-native/third-party-podspecs/boost.podspec`)
-  - customerio-reactnative (from `../node_modules/customerio-reactnative`)
   - DoubleConversion (from `../node_modules/react-native/third-party-podspecs/DoubleConversion.podspec`)
   - EASClient (from `../node_modules/expo-eas-client/ios`)
   - EXAppleAuthentication (from `../node_modules/expo-apple-authentication/ios`)
@@ -589,9 +577,6 @@ SPEC REPOS:
     - AppAuth
     - ASN1Decoder
     - Branch
-    - CustomerIOCommon
-    - CustomerIOMessagingInApp
-    - CustomerIOTracking
     - FBAEMKit
     - FBSDKCoreKit
     - FBSDKCoreKit_Basics
@@ -599,7 +584,6 @@ SPEC REPOS:
     - FBSDKLoginKit
     - FBSDKShareKit
     - fmt
-    - Gist
     - GoogleSignIn
     - GTMAppAuth
     - GTMSessionFetcher
@@ -609,8 +593,6 @@ SPEC REPOS:
 EXTERNAL SOURCES:
   boost:
     :podspec: "../node_modules/react-native/third-party-podspecs/boost.podspec"
-  customerio-reactnative:
-    :path: "../node_modules/customerio-reactnative"
   DoubleConversion:
     :podspec: "../node_modules/react-native/third-party-podspecs/DoubleConversion.podspec"
   EASClient:
@@ -777,10 +759,6 @@ SPEC CHECKSUMS:
   ASN1Decoder: 6110fdeacfdb41559b1481457a1645be716610aa
   boost: a7c83b31436843459a1961bfd74b96033dc77234
   Branch: 4ac024cb3c29b0ef628048694db3c4cfa679beb0
-  customerio-reactnative: 83c7837f8321bead6c684ea34bad1afa11b3cd84
-  CustomerIOCommon: ebee65a00704d6acaf467a5732b4421ff7ef5012
-  CustomerIOMessagingInApp: fc41e91562342e0ed393dddea393afb38d162e06
-  CustomerIOTracking: b55595723d69c2f07d562ea1433a4190f614c37b
   DoubleConversion: 5189b271737e1565bdce30deb4a08d647e3f5f54
   EASClient: a2581835cf9b97d0defd5d630fc6eb1bf77045e7
   EXAppleAuthentication: b9e9d8fa9b0cc5277b2121eb809cf0f57c2496a7
@@ -826,7 +804,6 @@ SPEC CHECKSUMS:
   FBSDKLoginKit: 11995469cd7da16fd4d5245e8d2ec61060479270
   FBSDKShareKit: 9501792c3024580809f811a8a549868699d9bd32
   fmt: ff9d55029c625d3757ed641535fd4a75fedc7ce9
-  Gist: df62edf9ce6ff2a4b6dbcf2b4f7c020d3ec260a4
   glog: 3d02b25ca00c2d456734d0bcff864cbc62f6ae1a
   GoogleSignIn: 5651ce3a61e56ca864160e79b484cd9ed3f49b7a
   GTMAppAuth: 0ff230db599948a9ad7470ca667337803b3fc4dd
