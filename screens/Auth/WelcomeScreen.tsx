@@ -127,6 +127,7 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
     let longitude = "-118.242893";
     setUploadingImage(true);
     setZip("90012");
+    setVisible(!visible);
     await createUserLocation({
       variables: {
         location: {
@@ -151,7 +152,6 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
     }).then((response) => {
       getUserLocation({ variables: { userId: userID } });
     });
-    setVisible(false);
   };
 
   useEffect(() => {
