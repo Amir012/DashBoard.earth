@@ -26,9 +26,7 @@ import DetailPhotoUpload from "screens/ActionScreen/components/DetailPhotoUpload
 import RegisterYourTree from "screens/ActionScreen/components/RegisterYourTree";
 import GetEmailScreen from "screens/Auth/GetEmailScreen";
 import Constants from "expo-constants";
-import {
-  OnboardingFirstScreen,
-} from "screens/OnboardingScreens";
+import { OnboardingFirstScreen } from "screens/OnboardingScreens";
 import * as Linking from "expo-linking";
 import { useSegment } from "hooks/useSegment";
 import BottomTabNavigator from "./tabs";
@@ -38,6 +36,8 @@ import ProgramCongrats from "screens/Paths/ProgramCongrats";
 import WelcomeScreen from "screens/Auth/WelcomeScreen";
 import OnboardingLetsGo from "screens/OnboardingScreens/onboardingLetsGo";
 import OnboardingWelcome from "screens/OnboardingScreens/OnboardingGetStarted";
+import OnboardingScreenFirst from "screens/OnboardingScreens/OnboardingScreenFirst";
+import OnboardingScreenSecond from "screens/OnboardingScreens/OnboardingScreenSecond";
 import FormDownload from "screens/Profile/FormDownload";
 import LeaderActionScreen from "screens/ProgramLeader/LeaderActionScreen";
 import GardenRegisterScreen from "screens/ActionScreen/YardTreeFlow/GardenRegisterScreen";
@@ -88,13 +88,13 @@ const RootNavigator = () => {
     };
   }, []);
 
-  const handleChange = (newState:any) => {
+  const handleChange = (newState: any) => {
     (async () => {
       const userId: any = await AsyncStorage.getItem("USER_ID");
       if (newState === "active") {
-        Segment?.cio?.track(userId, { name: "session_started"});
+        Segment?.cio?.track(userId, { name: "session_started" });
         analytics.track("session_started");
-      } else if(newState === "background"){
+      } else if (newState === "background") {
         Segment?.cio?.track(userId, { name: "session_ended" });
         analytics.track("session_ended");
       }
@@ -354,7 +354,7 @@ const RootNavigator = () => {
           headerShown: false,
         }}
       />
-        <Stack.Screen
+      <Stack.Screen
         name="GetEmailScreen"
         component={GetEmailScreen}
         options={{
@@ -386,6 +386,23 @@ const RootNavigator = () => {
           gestureEnabled: false,
         }}
       />
+      <Stack.Screen
+        name="OnboardingScreenFirst"
+        component={OnboardingScreenFirst}
+        options={{
+          headerShown: false,
+          gestureEnabled: false,
+        }}
+      />
+          <Stack.Screen
+        name="OnboardingScreenSecond"
+        component={OnboardingScreenSecond}
+        options={{
+          headerShown: false,
+          gestureEnabled: false,
+        }}
+      />
+      
       <Stack.Screen
         name="OnboardingLetsGo"
         component={OnboardingLetsGo}

@@ -1,7 +1,7 @@
-import Colors from 'constants/Colors';
-import Typography from 'constants/Typography';
-import { StyleSheet } from 'react-native';
-
+import Colors from "constants/Colors";
+import Typography from "constants/Typography";
+import { Platform, StyleSheet } from "react-native";
+const isAndroid = Platform.OS === "android";
 export const styles = StyleSheet.create({
   // LA GET STARTED SCREEN
   LaGetStartedMain: {
@@ -14,43 +14,43 @@ export const styles = StyleSheet.create({
   },
   LaGetStartedImg: {
     height: 431,
-    width: '100%',
-    position: 'absolute',
+    width: "100%",
+    position: "absolute",
     bottom: 0,
   },
   LaGetStartedDes: {
     ...Typography.OnboardingType,
     marginTop: 40,
-    textAlign: 'left',
+    textAlign: "left",
     color: Colors.primaryGround900,
-    textTransform: 'none',
+    textTransform: "none",
     paddingHorizontal: 26,
   },
   LaGetStartedButton: {
-    position: 'absolute',
-    width: '88%',
+    position: "absolute",
+    width: "88%",
     bottom: 123,
-    alignSelf: 'center',
+    alignSelf: "center",
     backgroundColor: Colors.activeButtonColor,
   },
   LaGetStartedBtn: {
-    width: '88%',
-    alignSelf: 'center',
-    position: 'absolute',
+    width: "88%",
+    alignSelf: "center",
+    position: "absolute",
     bottom: 52,
   },
   LaGetStartedSubTitle: {
     ...Typography.hyperLinkSmall,
-    textDecorationLine: 'underline',
-    textAlign: 'center',
+    textDecorationLine: "underline",
+    textAlign: "center",
     color: Colors.warmNaturalType,
   },
 
   // LA RESIDENT FIRST SCREEN
 
   LaFirstScreenBackImg: {
-    height: '100%',
-    width: '100%',
+    height: "100%",
+    width: "100%",
   },
   LaFirstScreenHeader: {
     ...Typography.HeadingSmall,
@@ -58,8 +58,8 @@ export const styles = StyleSheet.create({
   },
   LaFirstScreenTitle: {
     ...Typography.OnboardingType,
-    alignSelf: 'center',
-    textTransform: 'none',
+    alignSelf: "center",
+    textTransform: "none",
     marginHorizontal: 26,
   },
   LaFirstScreenButtonView: {
@@ -74,13 +74,13 @@ export const styles = StyleSheet.create({
   LaSignupBackButton: {
     marginTop: 52,
     marginHorizontal: 26,
-    alignSelf: 'flex-start',
+    alignSelf: "flex-start",
   },
   LaSignupTitle: {
     ...Typography.Headinglarge,
     marginHorizontal: 26,
     marginTop: 26,
-    textAlign: 'center',
+    textAlign: "center",
     color: Colors.warmNaturalType,
   },
   LaSignupInput: {
@@ -96,15 +96,15 @@ export const styles = StyleSheet.create({
     ...Typography.hyperLinkSmall,
     marginTop: 20,
     marginHorizontal: 26,
-    textAlign: 'center',
+    textAlign: "center",
     color: Colors.warmNaturalType,
   },
   LaSignupLinkText: {
     ...Typography.hyperLinkSmall,
-    textDecorationLine: 'underline',
+    textDecorationLine: "underline",
     marginTop: 4,
     marginHorizontal: 26,
-    textAlign: 'center',
+    textAlign: "center",
     color: Colors.warmNaturalType,
   },
   LaSignupButton: {
@@ -122,11 +122,11 @@ export const styles = StyleSheet.create({
     backgroundColor: Colors.warmNeutralGround,
   },
   LaThankyouImg: {
-    width: '100%',
-    height: '100%',
+    width: "100%",
+    height: "100%",
   },
   LaThankyouBackBtn: {
-    alignSelf: 'flex-start',
+    alignSelf: "flex-start",
     marginHorizontal: 26,
     marginTop: 52,
   },
@@ -135,21 +135,21 @@ export const styles = StyleSheet.create({
     marginHorizontal: 26,
     color: Colors.warmNaturalType,
     marginTop: 20,
-    textAlign: 'center',
+    textAlign: "center",
   },
   LaThankyouDes: {
     ...Typography.HeadingSmall,
     marginHorizontal: 100,
     color: Colors.warmNaturalType,
     marginTop: 13,
-    textAlign: 'center',
+    textAlign: "center",
   },
   LaThankyouDetail: {
     ...Typography.HeadingSmall,
     marginHorizontal: 26,
     marginTop: 100,
     color: Colors.primaryGround900,
-    textAlign: 'center',
+    textAlign: "center",
   },
   LaThankyouBtn: {
     marginHorizontal: 26,
@@ -167,26 +167,26 @@ export const styles = StyleSheet.create({
     backgroundColor: Colors.waterGreen,
   },
   LaCityBackImg: {
-    height: '100%',
-    width: '100%',
-    position: 'absolute'
+    height: "100%",
+    width: "100%",
+    position: "absolute",
   },
   LaCityBackButton: {
     marginHorizontal: 26,
-    alignSelf: 'flex-start'
+    alignSelf: "flex-start",
   },
   LaCityHeader: {
     ...Typography.Headinglarge,
     marginHorizontal: 26,
     marginTop: 26,
-    textAlign: 'center',
+    textAlign: "center",
     color: Colors.mainlyGreen,
   },
   LaCityDes: {
     ...Typography.Bodybold,
     marginHorizontal: 26,
     marginTop: 20,
-    textAlign: 'center',
+    textAlign: "center",
     color: Colors.primaryGround900,
   },
   LaCityInput: {
@@ -194,8 +194,8 @@ export const styles = StyleSheet.create({
   },
   LaCityBtn: {
     marginVertical: 26,
-    width: '88%',
-    alignSelf: 'center',
+    width: "88%",
+    alignSelf: "center",
     backgroundColor: Colors.lightGreen,
   },
   LaCityBtnText: {
@@ -216,39 +216,164 @@ export const styles = StyleSheet.create({
   },
   updateContent: {
     flex: 1,
-    alignItems: 'center',
-    justifyContent: 'space-between',
+    alignItems: "center",
+    justifyContent: "space-between",
     paddingTop: 15,
-    marginTop: 65
+    marginTop: 65,
   },
   updateBottomContent: {
-    width: '100%',
-    alignItems: 'center',
+    width: "100%",
+    alignItems: "center",
     marginTop: 10,
     paddingHorizontal: 25,
     marginBottom: 58,
   },
   updateOnboardingText: {
     ...Typography.SubHeader1,
-    textAlign: 'center',
+    textAlign: "center",
     color: Colors.primaryGround900,
     marginHorizontal: 26,
-    textTransform: 'none',
+    textTransform: "none",
   },
   reloadButton: {
-    width: '88%',
-    alignSelf: 'center',
+    width: "88%",
+    alignSelf: "center",
     backgroundColor: Colors.activeButtonColor,
-    position: 'absolute',
-    bottom: 52
-  }
+    position: "absolute",
+    bottom: 52,
+  },
+  //OnboardingGetStarted New Screen
+  Container: {
+    backgroundColor: Colors.newGroundGreen,
+    height: "100%",
+    width: "100%",
+  },
+  background: {
+    resizeMode: "contain",
+    height: "80%",
+    width: "100%",
+    alignSelf: "center",
+    marginTop: 80,
+  },
+  HeadingTitle: {
+    ...Typography.SubHeader_Onboarding,
+    color: Colors.warmNeutralGround,
+    marginLeft:isAndroid? 25:25,
+    width:isAndroid? 230:240,
+    marginTop: isAndroid? 10:10,
+    
+  },
+  bottomAreaContainer: {
+    justifyContent: "space-between",
+    flexDirection: "row",
+    paddingHorizontal: 24,
+    alignItems: "center",
+  },
+  alreadyLoginButton: {
+    width: "60%",
+    color: Colors.warmNeutralGround,
+    ...Typography.LineTextSmall,
+  },
+  continueButton: {
+    flexDirection: "row",
+    alignItems: "center",
+  },
+  arrowButton: {
+    backgroundColor: Colors.lightGreen,
+    padding: 15,
+    marginHorizontal: 5,
+    borderRadius: 5,
+  },
+  Continuetext: {
+    color: Colors.lightGreen,
+    ...Typography.continueButton,
+  },
+  onboardingContainer: {
+    backgroundColor: Colors.warmNeutralGround,
+    flex: 1,
+    paddingTop: 50,
+    paddingLeft: 40,
+  },
+  inerContainer: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    paddingRight: 40,
+    marginTop: 30,
+  },
+  inerContainer1: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    paddingRight: 40,
+    marginTop: 10,
+  },
+  actionTrack: {
+    color: Colors.primaryGround900,
+    ...Typography.PrimaryHeading,
+    width: "50%",
+  },
+  backarrow: {
+    marginTop: 20,
+  },
+  continueBtnContainer: {
+    flexDirection: "row-reverse",
+    marginVertical: 20,
+    marginHorizontal: 20,
+  },
+  container1: {
+    backgroundColor: Colors.warmNeutralGround,
+    flex: 1,
+  },
+  BackButton: {
+    marginTop: 70,
+    marginHorizontal: 30,
+  },
+  headingLabel: {
+    ...Typography.OnboardingType,
+    marginVertical: 30,
+    paddingHorizontal: 30,
+  },
+  BkgImage: {
+    height: 430,
+    width: "100%",
+  },
+  flatContainer: {
+    marginTop: 290,
+  },
+  flatImage: {
+    height: 60,
+    width: 60,
+    borderRadius: 30,
+    position: "absolute",
+    marginLeft:15
+  },
+  flatText: {
+    width: 88,
+    marginTop: 60,
+    textAlign: "center",
+    ...Typography.SubHeader2,
+    color: Colors.warmNeutralGround,
+    height:80
+  },
+  NotLaresidentlink: {
+    justifyContent: "space-between",
+    flexDirection: "row",
+    marginVertical: 20,
+    marginHorizontal: 30,
+    marginTop: 80,
+  },
+  NotLaresidentText: {
+    width: "40%",
+    ...Typography.LineTextSmall,
+    color: Colors.primaryGround900,
+  },
 });
 
-
-export const locationStyle = ({
+export const locationStyle = {
   description: {
     fontSize: 15,
-    fontFamily: 'Lato_400Regular',
+    fontFamily: "Lato_400Regular",
     lineHeight: 17,
     color: Colors.primaryGround900,
   },
@@ -257,16 +382,16 @@ export const locationStyle = ({
   },
   container: {
     marginTop: 40,
-    width: '88%',
+    width: "88%",
     borderRadius: 2,
-    alignSelf: 'center',
+    alignSelf: "center",
   },
   textInput: {
     height: 56,
     borderWidth: 1,
-    justifyContent: 'center',
+    justifyContent: "center",
     paddingLeft: 16,
     backgroundColor: Colors.warmNeutralGround,
     borderColor: Colors.iconGray,
   },
-})
+};

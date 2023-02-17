@@ -113,6 +113,11 @@ export default {
     fontFamily: "gilroy-bold",
     lineHeight: 24,
   },
+   SubHeader_Onboarding: {
+    fontSize: 25,
+    fontFamily: "gilroy-bold",
+    lineHeight: 28,
+  },
   SubHeader2: {
     fontSize: 14,
     fontFamily: "gilroy-bold",
@@ -234,5 +239,15 @@ export default {
     fontSize: 18,
     fontFamily: "Lato_700Bold",
     lineHeight: 25,
+  },
+   continueButton: {
+    fontSize: 20,
+    fontFamily: "gilroy-bold",
+    lineHeight: 31,
+  },
+     PrimaryHeading: {
+    fontSize: 29,
+    fontFamily: "gilroy-bold",
+    lineHeight: 31,
   },
 };
