@@ -208,7 +208,7 @@ const OnboardingGetStarted: React.FC<Props> = ({ navigation }) => {
         </Text>
       </ImageBackground>
       <View style={styles.bottomAreaContainer}>
-        <TouchableOpacity>
+        <TouchableOpacity onPress={()=>navigation.navigate('SignIn')}>
           <Text style={styles.alreadyLoginButton}>
             {LanguageTranslation("SIGN_UP_ALREADY_LOG_IN", language)}
           </Text>
