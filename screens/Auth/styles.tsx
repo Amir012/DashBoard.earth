@@ -317,6 +317,12 @@ export const styles = StyleSheet.create({
   },
 
   // SignUp screen
+    titleText: {
+    fontSize: 16,
+    marginLeft: 20,
+    alignSelf: "center",
+    color: Colors.error,
+  },
   LaSignupMain: {
     backgroundColor: Colors.warmNeutralGround,
   },
@@ -447,24 +453,24 @@ export const styles = StyleSheet.create({
   containerStyle: {
     alignItems: "center",
     backgroundColor: "transparent",
+    marginBottom: 235,
   },
   modalContainer: {
-    width: "98.5%",
-    height: "57%",
+    width: "99%",
+    height: 255,
     borderRadius: 15,
     backgroundColor: Colors.secondrySkyGround,
-    marginTop: 5,
   },
   Modalclose: {
     flexDirection: "row-reverse",
     paddingHorizontal: 22,
-    marginTop: 10,
+    paddingTop: 25,
     paddingVertical: 15,
   },
   modalDescription: {
     ...Typography.welcomelocationpopup,
     marginHorizontal: 40,
-    marginTop: 10,
+    paddingTop: 10,
     color: Colors.black,
   },
   okay: {
@@ -476,6 +482,7 @@ export const styles = StyleSheet.create({
     backgroundColor: Colors.lightGreen,
     alignSelf: "flex-end",
     margin: 20,
+    // paddingTop:20,
     marginTop: 25,
     borderRadius: 5,
   },

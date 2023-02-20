@@ -184,7 +184,6 @@
 
 import React from "react";
 import { ImageBackground, Text, TouchableOpacity, View } from "react-native";
-import Colors from "constants/Colors";
 import { LanguageTranslation } from "utils/LanguageData";
 import { LanguageData } from "services/state";
 import { useRecoilValue } from "recoil";
