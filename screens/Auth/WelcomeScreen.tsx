@@ -580,7 +580,13 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
                 </Text>
 
                 <TouchableOpacity
-                  onPress={() => skipLoction()}
+                  onPress={() => {
+                    analytics.track("address_skipped");
+                    Segment?.cio?.trackAnonymous({
+                      name: "address_skipped",
+                    });
+                    skipLoction();
+                  }}
                   style={styles.okButton}
                 >
                   <Text style={styles.okay}>

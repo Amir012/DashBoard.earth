@@ -69,9 +69,7 @@ export const MainNavigation = ({ navigation }) => {
   const setUserSavedLocationWithBound = useSetRecoilState(
     UserSavedLocationWithBound
   );
-  const setPartnerTrackAvaiable = useSetRecoilState(
-    partnerTrackAvaiable
-  );
+  const setPartnerTrackAvaiable = useSetRecoilState(partnerTrackAvaiable);
   const [createMembership] = useMutation(CREATE_MEMBERSHIP_MUTATION);
 
   NetInfo.addEventListener((state) => {
@@ -109,7 +107,14 @@ export const MainNavigation = ({ navigation }) => {
     }
   };
 
-  const [availablePath, { data: availAblePartnerTrack, loading: availAbleTrackLoading ,error: errorPartnerTrack }] = useLazyQuery(AVAILABLE_PATH, {
+  const [
+    availablePath,
+    {
+      data: availAblePartnerTrack,
+      loading: availAbleTrackLoading,
+      error: errorPartnerTrack,
+    },
+  ] = useLazyQuery(AVAILABLE_PATH, {
     fetchPolicy: "network-only",
   });
 
@@ -194,6 +199,39 @@ export const MainNavigation = ({ navigation }) => {
       } else {
         setBranchParams(ParamsList);
       }
+      alert(
+        "~channel : " +
+          ParamsList["~channel"] +
+          "\n" +
+          "~feature : " +
+          ParamsList["~feature"] +
+          "\n" +
+          "~tags : " +
+          ParamsList["~tags"] +
+          "\n" +
+          "~campaign : " +
+          ParamsList["~campaign"] +
+          "\n" +
+          "~creation_source : " +
+          ParamsList["~creation_source"] +
+          "\n" +
+          "~referring_link : " +
+          ParamsList["~referring_link"] +
+          "\n" +
+          "+is_first_session : " +
+          ParamsList["+is_first_session"] +
+          "\n" +
+          "+clicked_branch_link : " +
+          ParamsList["+clicked_branch_link"] +
+          "\n" +
+          "~id : " +
+          ParamsList["~id"] +
+          "\n" +
+          "+referrer : " +
+          ParamsList["+referrer"] +
+          "\n\n" +
+          JSON.stringify(ParamsList)
+      );
       if (ParamsList?.data?.orgId || ParamsList?.orgId) {
         setLoading(true);
         await createMembership({
@@ -230,15 +268,16 @@ export const MainNavigation = ({ navigation }) => {
   useEffect(() => {
     if (locationData && !locationLoading) {
       (async () => {
-      setUserSavedLocationWithBound(locationData);
-       await availablePath({
-         variables: {
-           location: {
-              type: 'Point',
-              coordinates: locationData?.userSettings?.nodes[0]?.location?.geojson?.coordinates || [0, 0],
+        setUserSavedLocationWithBound(locationData);
+        await availablePath({
+          variables: {
+            location: {
+              type: "Point",
+              coordinates: locationData?.userSettings?.nodes[0]?.location
+                ?.geojson?.coordinates || [0, 0],
             },
-          }
-       })
+          },
+        });
       })();
     }
   }, [locationData, locationLoading]);
@@ -249,7 +288,7 @@ export const MainNavigation = ({ navigation }) => {
     } else {
       setPartnerTrackAvaiable(false);
     }
-  },[availAblePartnerTrack])
+  }, [availAblePartnerTrack]);
 
   useEffect(() => {
     if (data) {
@@ -294,7 +333,13 @@ export const MainNavigation = ({ navigation }) => {
     navigation.navigate("SignUp", { alreadyAccount: true });
   };
 
-  if (loadings || loadingsLangugaeData || availAbleTrackLoading || TrackDataLoading || locationLoading) {
+  if (
+    loadings ||
+    loadingsLangugaeData ||
+    availAbleTrackLoading ||
+    TrackDataLoading ||
+    locationLoading
+  ) {
     return (
       <Screen style={{ backgroundColor: Colors.waterGreen }}>
         <ActivityIndicator
@@ -316,7 +361,8 @@ export const MainNavigation = ({ navigation }) => {
             <>
               {isAddress === "true" ? (
                 <>
-                  {userTracksData?.userTracks?.nodes?.length <= 0 && !getBranchParams ? (
+                  {userTracksData?.userTracks?.nodes?.length <= 0 &&
+                  !getBranchParams ? (
                     <PathOnboarding {...{ navigation }} />
                   ) : (
                     <BottomTabNavigator {...{ navigation }} />

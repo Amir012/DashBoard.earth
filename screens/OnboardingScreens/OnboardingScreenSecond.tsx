@@ -105,7 +105,13 @@ const OnboardingScreenSecond: React.FC<Props> = ({ navigation }) => {
                 language
               ) || "Get started!"
             }
-            onPress={() => navigation.navigate("SignUpSocialScreen")}
+            onPress={() => {
+              analytics.track("onboarding_partner_page_complete");
+              Segment?.cio?.trackAnonymous({
+                name: "onboarding_partner_page_complete",
+              });
+              navigation.navigate("SignUpSocialScreen");
+            }}
           />
         </View>
       </ScrollView>

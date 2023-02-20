@@ -182,7 +182,7 @@
 // };
 // export default OnboardingWelcome;
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { ImageBackground, Text, TouchableOpacity, View } from "react-native";
 import { LanguageTranslation } from "utils/LanguageData";
 import { LanguageData } from "services/state";
@@ -191,6 +191,8 @@ import { styles } from "./styles";
 import ContinueButton from "./components/ContinueButton";
 import HeaderLanguage from "components/HeaderLanguage";
 import SelectLanguageModal from "components/SelectLanguageModal";
+import { analytics } from "services/analytics";
+import { useSegment } from "hooks/useSegment";
 interface Props {
   navigation: any;
 }
@@ -201,6 +203,12 @@ const OnboardingGetStarted: React.FC<Props> = ({ navigation }) => {
   const handleLanguage = () => {
     setLanguageSelection(true);
   };
+  const { Segment } = useSegment();
+
+  useEffect(() => {
+    analytics.track("splash_screen_viewed");
+    Segment?.cio?.trackAnonymous({ name: "splash_screen_viewed" });
+  }, []);
 
   return (
     <View style={styles.Container}>
@@ -230,13 +238,28 @@ const OnboardingGetStarted: React.FC<Props> = ({ navigation }) => {
         </Text>
       </ImageBackground>
       <View style={styles.bottomAreaContainer}>
-        <TouchableOpacity onPress={() => navigation.navigate("SignIn")}>
+        <TouchableOpacity
+          onPress={() => {
+            analytics.track("onboarding_sign_in_clicked");
+            Segment?.cio?.trackAnonymous({
+              name: "onboarding_sign_in_clicked",
+            });
+            navigation.navigate("SignIn");
+          }}
+        >
           <Text style={styles.alreadyLoginButton}>
-            {LanguageTranslation("SIGN_UP_ALREADY_LOG_IN", language) || "Already have an account? Log in"}
+            {LanguageTranslation("SIGN_UP_ALREADY_LOG_IN", language) ||
+              "Already have an account? Log in"}
           </Text>
         </TouchableOpacity>
         <ContinueButton
-          onPress={() => navigation.navigate("OnboardingScreenFirst")}
+          onPress={() => {
+            analytics.track("get_started_clicked");
+            Segment?.cio?.trackAnonymous({
+              name: "get_started_clicked",
+            });
+            navigation.navigate("OnboardingScreenFirst");
+          }}
           lable={
             LanguageTranslation(
               "ONBOARDING_SCREEN_CONTINUE_BUTTON",
