@@ -100,7 +100,7 @@ const OnboardingScreenSecond: React.FC<Props> = ({ navigation }) => {
               language
             ) || "Get started!"
           }
-          onPress={() => navigation.navigate("SignUp")}
+          onPress={() => navigation.navigate("SignUpSocialScreen")}
         />
         </View>
         </ScrollView>
