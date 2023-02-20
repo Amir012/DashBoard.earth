@@ -720,7 +720,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         showsVerticalScrollIndicator={false}
       >
         <Header
-          customBack={() => navigation.navigate("Onboarding1")}
+          customBack={() => navigation.pop()}
           showBackButton
         />
         <TitleText
