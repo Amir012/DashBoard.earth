@@ -16,6 +16,8 @@ import { useRecoilValue } from "recoil";
 import ContinueButton from "./components/ContinueButton";
 import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
+import Typography from "constants/Typography";
+import Colors from "constants/Colors";
 interface Props {
   navigation: any;
 }
@@ -45,65 +47,68 @@ const OnboardingScreenSecond: React.FC<Props> = ({ navigation }) => {
     },
   ];
 
-    const handleNonResident = () => {
-      analytics.track("onboarding_not_an_LA_resident_clicked");
-      Segment?.cio?.trackAnonymous({
-        name: "onboarding_not_an_LA_resident_clicked",
-      });
-      navigation.navigate("OnboardingCityScreen", { key: "NonLA" });
-    };
+  const handleNonResident = () => {
+    analytics.track("onboarding_not_an_LA_resident_clicked");
+    Segment?.cio?.trackAnonymous({
+      name: "onboarding_not_an_LA_resident_clicked",
+    });
+    navigation.navigate("OnboardingCityScreen", { key: "NonLA" });
+  };
 
   return (
     <View style={styles.container1}>
       <ScrollView>
-      <TouchableOpacity
-        style={styles.BackButton}
-        onPress={() => navigation.goBack()}
-      >
-        <BackBold />
-      </TouchableOpacity>
-      <Text style={styles.headingLabel}>
-        {LanguageTranslation("ONBOARDING_SCREEN_TAKE_ACTION", language) ||
-          "Connect with what’s happening near you"}
-      </Text>
-      <ImageBackground
-        resizeMode="cover"
-        style={styles.BkgImage}
-        source={require("../../assets/images/cleaning.png")}
-      >
-        <FlatList
-          data={data}
-          contentContainerStyle={{
-            flexDirection: "row",
-            marginHorizontal: 20,
-          }}
-          keyExtractor={(item: { id: string }) => item.id}
-          renderItem={({ item }: any) => (
-            <View style={styles.flatContainer}>
-              <Image source={item.image} style={styles.flatImage} />
-              <Text style={styles.flatText}>{item.name}</Text>
-            </View>
-          )}
-        />
-      </ImageBackground>
-      <View style={styles.NotLaresidentlink}>
-        <TouchableOpacity onPress={handleNonResident} style={styles.NotLaresidentText}>
-          <Text>
-            {LanguageTranslation("NOT_AN_LA_RESIDENT", language) ||
-              "Not an LA resident? Bring Dashboard.Earth to your city."}
-          </Text>
+        <TouchableOpacity
+          style={styles.BackButton}
+          onPress={() => navigation.goBack()}
+        >
+          <BackBold />
         </TouchableOpacity>
-        <ContinueButton
-          lable={
-            LanguageTranslation(
-              "ONBOARDING_SCREEN_GET_STARTED_BUTTON",
-              language
-            ) || "Get started!"
-          }
-          onPress={() => navigation.navigate("SignUpSocialScreen")}
-        />
+        <Text style={styles.headingLabel}>
+          {LanguageTranslation("ONBOARDING_SCREEN_TAKE_ACTION", language) ||
+            "Connect with what’s happening near you"}
+        </Text>
+        <ImageBackground
+          resizeMode="cover"
+          style={styles.BkgImage}
+          source={require("../../assets/images/cleaning.png")}
+        >
+          <FlatList
+            data={data}
+            contentContainerStyle={{
+              flexDirection: "row",
+              marginHorizontal: 20,
+            }}
+            keyExtractor={(item: { id: string }) => item.id}
+            renderItem={({ item }: any) => (
+              <View style={styles.flatContainer}>
+                <Image source={item.image} style={styles.flatImage} />
+                <Text style={styles.flatText}>{item.name}</Text>
+              </View>
+            )}
+          />
+        </ImageBackground>
+        <View style={styles.NotLaresidentlink}>
+          <TouchableOpacity
+            onPress={handleNonResident}
+            style={styles.NotLaresidentText}
+          >
+            <Text style={styles.NotAnLaRas}>
+              {LanguageTranslation("NOT_AN_LA_RESIDENT", language) ||
+                "Not an LA resident? Bring Dashboard.Earth to your city."}
+            </Text>
+          </TouchableOpacity>
+          <ContinueButton
+            lable={
+              LanguageTranslation(
+                "ONBOARDING_SCREEN_GET_STARTED_BUTTON",
+                language
+              ) || "Get started!"
+            }
+            onPress={() => navigation.navigate("SignUpSocialScreen")}
+          />
         </View>
-        </ScrollView>
+      </ScrollView>
     </View>
   );
 };

@@ -182,38 +182,61 @@
 // };
 // export default OnboardingWelcome;
 
-import React from "react";
+import React, { useState } from "react";
 import { ImageBackground, Text, TouchableOpacity, View } from "react-native";
 import { LanguageTranslation } from "utils/LanguageData";
 import { LanguageData } from "services/state";
 import { useRecoilValue } from "recoil";
 import { styles } from "./styles";
 import ContinueButton from "./components/ContinueButton";
+import HeaderLanguage from "components/HeaderLanguage";
+import SelectLanguageModal from "components/SelectLanguageModal";
 interface Props {
   navigation: any;
 }
 
 const OnboardingGetStarted: React.FC<Props> = ({ navigation }) => {
   const language = useRecoilValue(LanguageData);
+  const [languageSelection, setLanguageSelection] = useState(false);
+  const handleLanguage = () => {
+    setLanguageSelection(true);
+  };
+
   return (
     <View style={styles.Container}>
       <ImageBackground
         source={require("../../assets/images/Vector_Onboarding.png")}
         style={styles.background}
       >
+        <View style={styles.LanguageModalContainer}>
+          <HeaderLanguage
+            right
+            title={"DASHBOARD.EARTH"}
+            onPressLangugae={handleLanguage}
+            onPressBack={() => {}}
+          />
+          <SelectLanguageModal
+            Visibility={languageSelection}
+            Navigation={navigation}
+            onPressBack={() => {
+              setLanguageSelection(false);
+            }}
+          />
+        </View>
+
         <Text style={styles.HeadingTitle}>
           {LanguageTranslation("ONBOARDING_SCREEN_YOUR_GUIDE", language) ||
             "Your guide to climate resilience in Los Angeles"}
         </Text>
       </ImageBackground>
       <View style={styles.bottomAreaContainer}>
-        <TouchableOpacity onPress={()=>navigation.navigate('SignIn')}>
+        <TouchableOpacity onPress={() => navigation.navigate("SignIn")}>
           <Text style={styles.alreadyLoginButton}>
-            {LanguageTranslation("SIGN_UP_ALREADY_LOG_IN", language)}
+            {LanguageTranslation("SIGN_UP_ALREADY_LOG_IN", language) || "Already have an account? Log in"}
           </Text>
         </TouchableOpacity>
         <ContinueButton
-          onPress={()=> navigation.navigate("OnboardingScreenFirst")}
+          onPress={() => navigation.navigate("OnboardingScreenFirst")}
           lable={
             LanguageTranslation(
               "ONBOARDING_SCREEN_CONTINUE_BUTTON",
