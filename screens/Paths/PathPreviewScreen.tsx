@@ -200,19 +200,19 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
     if (permission?.status === "granted") {
       analytics.getPeople().set({
         push_token: token || "",
-        notifcations_settings: "yes",
+        notifications_settings: "yes",
       });
       analytics.track("notification_settings", {
-        notifcations_settings: "yes",
+        notifications_settings: "yes",
       });
       Segment?.cio?.track(loggedInUserId, {
         name: "notification_settings",
         data: {
-          notifcations_settings: "yes",
+          notifications_settings: "yes",
         },
       });
       Segment?.cio?.identify(loggedInUserId, {
-        notifcations_settings: "yes",
+        notifications_settings: "yes",
         push_token: token || "",
         email: loggedInUserEmail,
       });
@@ -225,16 +225,16 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
         $notifcations_preferences: "no",
       });
       analytics.track("notification_settings", {
-        notifcations_settings: "no",
+        notifications_settings: "no",
       });
       Segment?.cio?.track(loggedInUserId, {
         name: "notification_settings",
         data: {
-          notifcations_settings: "no",
+          notifications_settings: "no",
         },
       });
       Segment?.cio?.identify(loggedInUserId, {
-        notifcations_settings: "no",
+        notifications_settings: "no",
         push_token: token || "",
         email: loggedInUserEmail,
       });

@@ -97,7 +97,9 @@ const FormDownload: React.FC = () => {
         const uniqueOrderList = [
           ...new Set(item?.form?.formQuestions?.nodes?.map((value: any) => value?.questionId)),
         ];
+
         let emptyString:any = "";
+        
         uniqueOrderList?.map((uniqueQuestionId:any)=>{
           item?.userAnswers?.nodes?.map((item:any)=>{
             if(uniqueQuestionId === item?.question?.id){
