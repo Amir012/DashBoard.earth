@@ -222,7 +222,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
     } else if (permission?.status === "denied") {
       analytics.getPeople().set({
         push_token: token || "",
-        $notifcations_preferences: "no",
+        $notifications_preferences: "no",
       });
       analytics.track("notification_settings", {
         notifications_settings: "no",

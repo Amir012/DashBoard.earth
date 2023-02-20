@@ -265,7 +265,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           console.log(token, " token");
         }
         if (permission?.status === "granted") {
-          analytics.getPeople().set({ $notifcations_preferences: "yes" });
+          analytics.getPeople().set({ $notifications_preferences: "yes" });
           Segment?.cio?.identify(userId, {
             notifications_settings: "yes",
             push_token: token || "",
@@ -275,7 +275,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
             Segment?.cio?.addDevice(userId, token, platform, { primary: true });
           }
         } else if (permission?.status === "denied") {
-          analytics.getPeople().set({ $notifcations_preferences: "no" });
+          analytics.getPeople().set({ $notifications_preferences: "no" });
           Segment?.cio?.identify(userId, {
             notifications_settings: "no",
             push_token: token || "",

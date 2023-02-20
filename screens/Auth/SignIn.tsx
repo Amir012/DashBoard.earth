@@ -630,7 +630,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
           console.log(token, " token");
         }
         if (permission?.status === "granted") {
-          analytics.getPeople().set({ $notifcations_preferences: "yes" });
+          analytics.getPeople().set({ $notifications_preferences: "yes" });
           Segment?.cio?.identify(userId, {
             notifications_settings: "yes",
             push_token: token || "",
@@ -640,7 +640,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
             Segment?.cio?.addDevice(userId, token, platform, { primary: true });
           }
         } else if (permission?.status === "denied") {
-          analytics.getPeople().set({ $notifcations_preferences: "no" });
+          analytics.getPeople().set({ $notifications_preferences: "no" });
           Segment?.cio?.identify(userId, {
             notifications_settings: "no",
             push_token: token || "",
