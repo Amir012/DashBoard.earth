@@ -48,7 +48,7 @@ import {
   LoggedInUserId,
 } from "../../services/state";
 import { BranchEvent } from "react-native-branch";
-
+import Constants from "expo-constants";
 interface Props {
   navigation: any;
   route: any;
@@ -163,10 +163,12 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
               if (
                 res?.data?.createMembership?.membership?.entity?.displayName
               ) {
-                analytics.getPeople().union("org_memberships",[
+                analytics
+                  .getPeople()
+                  .union("org_memberships", [
                     res?.data?.createMembership?.membership?.entity
                       ?.displayName,
-                ]);
+                  ]);
               }
             });
           }
@@ -218,20 +220,22 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
           }).then(async (res: any) => {
             const localStoreLanguage = await AsyncStorage.getItem("Language");
             analytics.identify(userId);
-            analytics.alias('create_alias', userId);
+            analytics.alias("create_alias", userId);
             if (ParamsList?.trackId || ParamsList?.actionId) {
               analytics.track("branch - account creation");
               let params: any = {
                 alias: "my custom alias for branch",
-              }
-              let event = new BranchEvent(BranchEvent.CompleteRegistration, params);
+              };
+              let event = new BranchEvent(
+                BranchEvent.CompleteRegistration,
+                params
+              );
               event.logEvent();
-  
             }
             analytics?.getPeople()?.set({
               $first_name: firstName,
               $last_name: lastName,
-              'language code': localStoreLanguage,
+              "language code": localStoreLanguage,
               $email: email,
               $date: new Date().toDateString(),
             });
@@ -277,7 +281,10 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
   }, [registerResponse]);
 
   useEffect(() => {
-    if (registerError?.message === "ACCOUNT_EXISTS" && registerResponse === undefined) {
+    if (
+      registerError?.message === "ACCOUNT_EXISTS" &&
+      registerResponse === undefined
+    ) {
       Alert.alert("Account with given email already exists");
       setLoading(false);
     }
@@ -319,7 +326,15 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
               color={Colors.primaryGround900}
             />
           </TouchableOpacity>
-          <Text style={styles.LaSignupTitle}>{LanguageTranslation("SIGN_UP", language)}</Text>
+          {Constants?.manifest2?.extra?.expoClient?.extra?.API_URL ===
+            "https://api.stage.dbe.la/graphql" ||
+          Constants?.manifest?.extra?.API_URL ===
+            "https://api.stage.dbe.la/graphql" ? (
+            <Text style={styles.titleText}>Stage-DB Sprint33 (3 Feb)</Text>
+          ) : null}
+          <Text style={styles.LaSignupTitle}>
+            {LanguageTranslation("SIGN_UP", language)}
+          </Text>
           <Input
             errorContainer={{ marginLeft: 11 }}
             label={LanguageTranslation("EMAIL_ADDRESS", language)}
@@ -411,7 +426,13 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
               resizeMode={"cover"}
               source={require("../../assets/images/signUpBG.png")}
             />
-            <View style={{ position: "absolute", alignSelf: "center", marginHorizontal:15 }}>
+            <View
+              style={{
+                position: "absolute",
+                alignSelf: "center",
+                marginHorizontal: 15,
+              }}
+            >
               <RegularText style={styles.LaSignupTermText}>
                 {`${LanguageTranslation("email_password_terms", language)} `}
               </RegularText>
