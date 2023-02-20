@@ -542,7 +542,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
   }, [loginResponseSimple, socialLoginResponse]);
 
   useEffect(() => {
-    if(availAblePartnerTrack){
+    if (availAblePartnerTrack) {
       if (availAblePartnerTrack?.tracks?.totalCount > 0) {
         setPartnerTrackAvaiable(true);
         setLoading(false);
@@ -630,7 +630,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
           console.log(token, " token");
         }
         if (permission?.status === "granted") {
-          analytics.getPeople().set({ $notifications_preferences: "yes" });
+          analytics.getPeople().set({ notifications_settings: "yes" });
           Segment?.cio?.identify(userId, {
             notifications_settings: "yes",
             push_token: token || "",
@@ -640,7 +640,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
             Segment?.cio?.addDevice(userId, token, platform, { primary: true });
           }
         } else if (permission?.status === "denied") {
-          analytics.getPeople().set({ $notifications_preferences: "no" });
+          analytics.getPeople().set({ notifications_settings: "no" });
           Segment?.cio?.identify(userId, {
             notifications_settings: "no",
             push_token: token || "",
