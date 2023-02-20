@@ -197,12 +197,12 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
           "," +
           userAddressData?.user?.addressesByOwnerId?.nodes[0]?.countyProvince +
           "," +
-          userAddressData?.user?.addressesByOwnerId?.nodes[0]?.state
+          userAddressData?.user?.addressesByOwnerId?.nodes[0]?.state 
       );
       setUserAddressUpdateId(
         userAddressData?.user?.addressesByOwnerId?.nodes[0]?.id
       );
-      setZip(userAddressData?.user?.addressesByOwnerId?.nodes[0]?.postcode);
+      setZip(userAddressData?.user?.addressesByOwnerId?.nodes[0]?.postcode || "90012");
       setApt(userAddressData?.user?.addressesByOwnerId?.nodes[0]?.other);
       getCityName(
         userData?.getCurrentUser?.userSetting?.location?.x,
