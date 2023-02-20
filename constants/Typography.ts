@@ -250,4 +250,9 @@ export default {
     fontFamily: "gilroy-bold",
     lineHeight: 31,
   },
+       NotAnLA: {
+    fontSize: 14,
+    fontFamily: "gilroy-bold",
+    lineHeight: 20,
+  },
 };

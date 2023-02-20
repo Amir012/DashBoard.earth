@@ -255,13 +255,18 @@ export const styles = StyleSheet.create({
     alignSelf: "center",
     marginTop: 80,
   },
+  LanguageModalContainer: {
+    zIndex: 1,
+    marginHorizontal: 27,
+    marginTop: 6,
+  },
   HeadingTitle: {
     ...Typography.SubHeader_Onboarding,
     color: Colors.warmNeutralGround,
-    marginLeft:25,
-    width:isAndroid? 230:240,
-    marginTop: 10,
-    
+    marginLeft: 35,
+    width: isAndroid ? 230 : 245,
+    position: "absolute",
+    top: 19,
   },
   bottomAreaContainer: {
     justifyContent: "space-between",
@@ -292,14 +297,14 @@ export const styles = StyleSheet.create({
     backgroundColor: Colors.warmNeutralGround,
     flex: 1,
     paddingTop: 50,
-    paddingLeft: 40,
+    paddingLeft: 28,
   },
   inerContainer: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
     paddingRight: 40,
-    marginTop: 30,
+    marginTop: 20,
   },
   inerContainer1: {
     flexDirection: "row",
@@ -320,6 +325,7 @@ export const styles = StyleSheet.create({
     flexDirection: "row-reverse",
     marginVertical: 20,
     marginHorizontal: 20,
+    marginTop: 60,
   },
   container1: {
     backgroundColor: Colors.warmNeutralGround,
@@ -346,7 +352,7 @@ export const styles = StyleSheet.create({
     width: 60,
     borderRadius: 30,
     position: "absolute",
-    marginLeft:15
+    marginLeft: 15,
   },
   flatText: {
     width: 88,
@@ -354,7 +360,7 @@ export const styles = StyleSheet.create({
     textAlign: "center",
     ...Typography.SubHeader2,
     color: Colors.warmNeutralGround,
-    height:80
+    height: 80,
   },
   NotLaresidentlink: {
     justifyContent: "space-between",
@@ -364,10 +370,12 @@ export const styles = StyleSheet.create({
     marginTop: 80,
   },
   NotLaresidentText: {
-    width: "40%",
+    width: "45%",
     ...Typography.LineTextSmall,
     color: Colors.primaryGround900,
   },
+  NotAnLaRas:{
+    ...Typography.NotAnLA,color:Colors.primaryGround900,textDecorationLine:'underline'}
 });
 
 export const locationStyle = {
