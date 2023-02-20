@@ -142,6 +142,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
       .catch((error) => {
         if (error?.message === "PASSWORD_INSECURE") {
           Alert.alert("Password is Insecure");
+          setLoading(false);
         }
       })
       .then((response: any) => {

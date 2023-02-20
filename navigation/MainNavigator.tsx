@@ -56,7 +56,7 @@ export const MainNavigation = ({ navigation }) => {
   const [isLoggedIn, setLoggedIn] = useState(null);
   const [isAddress, setAddress] = useState(null);
   const [isUpdate, setUpdate] = useState(false);
-  const [loadings, setLoading] = useState(false);
+  const [loadings, setLoading] = useState(true);
   const [signUpUser, setSignUpUser] = useState("");
   const [loadingsLangugaeData, setLoadingsLangugaeData] = useState(false);
   const SetBranchDeepLink = useSetRecoilState(hasBranchDeepLink);

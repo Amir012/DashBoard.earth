@@ -14,11 +14,14 @@ import { LanguageTranslation } from "utils/LanguageData";
 import { LanguageData } from "services/state";
 import { useRecoilValue } from "recoil";
 import ContinueButton from "./components/ContinueButton";
+import { analytics } from "services/analytics";
+import { useSegment } from "hooks/useSegment";
 interface Props {
   navigation: any;
 }
 const OnboardingScreenSecond: React.FC<Props> = ({ navigation }) => {
   const language = useRecoilValue(LanguageData);
+  const { Segment } = useSegment();
   const data = [
     {
       id: "1",
@@ -41,6 +44,14 @@ const OnboardingScreenSecond: React.FC<Props> = ({ navigation }) => {
       image: require("../../assets/images/onboarding1.png"),
     },
   ];
+
+    const handleNonResident = () => {
+      analytics.track("onboarding_not_an_LA_resident_clicked");
+      Segment?.cio?.trackAnonymous({
+        name: "onboarding_not_an_LA_resident_clicked",
+      });
+      navigation.navigate("OnboardingCityScreen", { key: "NonLA" });
+    };
 
   return (
     <View style={styles.container1}>
@@ -76,7 +87,7 @@ const OnboardingScreenSecond: React.FC<Props> = ({ navigation }) => {
         />
       </ImageBackground>
       <View style={styles.NotLaresidentlink}>
-        <TouchableOpacity style={styles.NotLaresidentText}>
+        <TouchableOpacity onPress={handleNonResident} style={styles.NotLaresidentText}>
           <Text>
             {LanguageTranslation("NOT_AN_LA_RESIDENT", language) ||
               "Not an LA resident? Bring Dashboard.Earth to your city."}
