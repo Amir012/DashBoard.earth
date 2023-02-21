@@ -690,6 +690,11 @@ export const GET_NEED_TO_VERIFY_ACTIONS = gql`
             }
           ) {
             nodes {
+              object{
+                track{
+                  name
+                }
+              }
               track {
                 localeStrings {
                   name

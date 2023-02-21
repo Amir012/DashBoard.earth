@@ -196,7 +196,11 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
             },
           });
         });
-        actionItemAnalytics("action_item_completed",loggedInUserId, trackData?.track,data?.action, stepData);
+        if(selectedSpecies?.length > 0 && data){
+          data.action = {...data.action, selectedSpecies};
+        }
+        actionItemAnalytics("action_item_completed",loggedInUserId, trackData?.track, data?.action, stepData);
+        
         await completeUserAction({
           variables: {
             objectId: treeIdIs,
