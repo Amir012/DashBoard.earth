@@ -214,10 +214,6 @@ const OnboardingGetStarted: React.FC<Props> = ({ navigation }) => {
     Segment?.cio?.trackAnonymous({ name: "splash_screen_viewed" });
   }, []);
 
-
-
-// /////////adding
- 
   const setLanguageData = useSetRecoilState(LanguageData);
   const [loading, setLoading] = useState(true);
   const [userLanguage, { data, loading: langugaeLoading }] = useLazyQuery(
@@ -268,9 +264,6 @@ const OnboardingGetStarted: React.FC<Props> = ({ navigation }) => {
       setLoading(false);
     }
   }, [data, langugaeLoading]);
-
-///////Ending
-
 
   return (
     <View style={styles.Container}>
