@@ -57,6 +57,9 @@ export const OBJECT_CREATION_ACTION_ITEMS = gql`
             attrOrder
             values: objectTypeValuesByAttrId(orderBy: NAME_ASC) {
               nodes {
+                localeStrings{
+                  name
+                }
                 valueOrder
                 name
                 id

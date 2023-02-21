@@ -321,7 +321,7 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
                                 style={styles.myPathNextText}
                                 numberOfLines={1}
                               >
-                                {`Next: ${
+                                {`${LanguageTranslation("MY_PATH_CARD_NEXT", language)}: ${
                                   getCareAction(item)?.localeStrings?.title
                                 }`}
                               </Text>
@@ -330,7 +330,7 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
                                 style={styles.myPathNextText}
                                 numberOfLines={1}
                               >
-                                {`Next: ${
+                                {`${LanguageTranslation("MY_PATH_CARD_NEXT", language)}: ${
                                   getResident(item)?.action?.localeStrings
                                     ?.title
                                 }`}
