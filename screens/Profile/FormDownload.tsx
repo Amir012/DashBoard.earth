@@ -23,6 +23,8 @@ import { ActivityIndicator } from "react-native-paper";
 import { styles } from "./styles";
 import CustomBackButton from "screens/youScreen/components/CustomBackButton";
 import moment from "moment";
+import { analytics } from "services/analytics";
+import { useSegment } from "hooks/useSegment";
 
 const FormDownload: React.FC = () => {
   const userdata = useRecoilValue<any>(UserInfo);
@@ -30,6 +32,7 @@ const FormDownload: React.FC = () => {
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const language = useRecoilValue(LanguageData);
   const [formDataList, setFormDataList] = useState<any>(null);
+  const { Segment } = useSegment();
   const [getFormUserAnswers, { data, loading, error }] = useLazyQuery(
     GET_FORMS_ANSWERS,
     {
@@ -53,11 +56,10 @@ const FormDownload: React.FC = () => {
       data?.memberships?.nodes?.map(({ entity }: any) => {
         entity?.formsByOwnerId?.nodes?.map((item: any) => {
           item?.userForms?.nodes?.map((value: any) => {
-            arrayIs.push({ ...value });
+            arrayIs.push({ ...value, action: item?.action });
           });
         });
       });
-
       const finalArray: any = [];
       const uniqueList = [
         ...new Set(arrayIs?.map((value: any) => value?.formId)),
@@ -72,6 +74,7 @@ const FormDownload: React.FC = () => {
         });
         finalArray.push({ nodes: [...emptyArray], formId: item });
       });
+
       setFormDataList(finalArray);
     }
   }, [data, loading]);
@@ -83,6 +86,20 @@ const FormDownload: React.FC = () => {
     let day = date?.getDate()?.toString();
     day = day?.length > 1 ? day : '0' + day;
     return month + '-' + day + '-' + year;
+  }
+
+  const formExportAnalytics = (formData: any) => {
+    analytics.track("export_data", {
+      action_name: formData?.nodes[0]?.action?.name,
+      action_owner: formData?.nodes[0]?.action?.owner?.displayName
+    });
+    Segment?.cio?.track(loggedInUserId, {
+      name: "export_data",
+      data: {
+        action_name: formData?.nodes[0]?.action?.name,
+        action_owner: formData?.nodes[0]?.action?.owner?.displayName
+      },
+    });
   }
 
   const Share = (formData: any) => {
@@ -128,6 +145,7 @@ const FormDownload: React.FC = () => {
       if (formName?.length > 31) {
         formName = formName?.substring(0, 31);
       }
+      formExportAnalytics(formData)
       ws = XLSX.utils.json_to_sheet(finalResult);
       wb = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(wb, ws, formName);

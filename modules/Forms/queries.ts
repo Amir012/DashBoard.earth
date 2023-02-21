@@ -31,6 +31,12 @@ export const GET_FORMS_ANSWERS = gql`
           formsByOwnerId {
             totalCount
             nodes {
+              action{
+                name
+                owner{
+                  displayName
+                }
+              }
               name
               ownerId
               userForms(condition: { complete: true },orderBy:UPDATED_AT_DESC) {
