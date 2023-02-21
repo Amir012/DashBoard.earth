@@ -582,7 +582,7 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
                 <TouchableOpacity
                   onPress={() => {
                     analytics.track("address_skipped");
-                    Segment?.cio?.trackAnonymous({
+                    Segment?.cio?.track(loggedInUserId, {
                       name: "address_skipped",
                     });
                     skipLoction();
