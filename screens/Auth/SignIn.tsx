@@ -600,6 +600,8 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
         await AsyncStorage.setItem("ADDRESS", "true");
         await AsyncStorage.setItem("USER_EMAIL", email);
         const localStoreLanguage = await AsyncStorage.getItem("Language");
+        analytics.identify(userId);
+        analytics.alias("create_alias", userId);
         if (localStoreLanguage) {
           Segment?.cio?.identify(userId, {
             "language code": localStoreLanguage,
