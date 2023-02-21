@@ -379,10 +379,10 @@ export const HandlePressStep = async (
 export const actionItemAnalytics = (eventName,loggedInUserId, track,action, step) => {
   const { Segment } = useSegment();
   let object1, object2, object3;
-  if(action?.objectType?.objectTypeAttributes?.nodes?.length > 0){
-    object1 = action?.objectType?.objectTypeAttributes?.nodes[0]?.label
-    object2 = action?.objectType?.objectTypeAttributes?.nodes[1]?.label
-    object3 = action?.objectType?.objectTypeAttributes?.nodes[2]?.label
+  if(action?.selectedSpecies?.length > 0){
+    object1 = action?.selectedSpecies[0]?.name
+    object2 = action?.selectedSpecies[1]?.name
+    object3 = action?.selectedSpecies[2]?.name
   }
   analytics.track(eventName, {
     action_name: action?.name,

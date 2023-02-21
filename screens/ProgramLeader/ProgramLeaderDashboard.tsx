@@ -123,7 +123,8 @@ const ProgramLeaderDashboard: React.FC<Props> = ({ navigation, route }) => {
               let isExist = verfiy?.find((existData: any) => existData?.userActionId === value?.id)
               if (!isExist && actionValue?.actionItem?.selfVerifiable === false) {
                 verfiy.push({
-                  trackName: value?.track?.name,
+                  trackName: value?.track?.name, 
+                  object: value?.object,
                   userActionId: value?.id,
                   ...value,
                 });

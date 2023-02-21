@@ -142,7 +142,6 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
       }).then((res) => {
         treeIdIs = res?.data?.createObject?.object?.id;
       });
-      actionItemAnalytics("action_item_completed",loggedInUserId, trackData?.track, actionData?.action, stepData);
 
       selectedSpecies?.map(async (item: any) => {
         await addAtributes({
@@ -156,6 +155,10 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
           },
         });
       });
+      if(selectedSpecies?.length > 0 && actionData){
+        actionData.action = {...actionData.action, selectedSpecies};
+      }
+      actionItemAnalytics("action_item_completed",loggedInUserId, trackData?.track,actionData?.action, stepData);
       if (treeIdIs) {
         await completeUserActionWithObject({
           variables: { objectId: treeIdIs, userActionItemId },
@@ -164,7 +167,6 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
           handlePress(treeIdIs);
         });
       } else {
-        actionItemAnalytics("action_item_completed",loggedInUserId, trackData?.track,actionData?.action, stepData);
         await completeUserAction({
           variables: { userActionItemId },
           refetchQueries: [GET_PROGRAM_TRACK_ACTIONS],
@@ -396,6 +398,9 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
           console.log("error: ", error);
         });
     } else {
+      if(selectedSpecies?.length > 0){
+        actionData.action = {...actionData.action, selectedSpecies};
+      }
       actionItemAnalytics("action_item_completed",loggedInUserId, trackData?.track,actionData?.action, stepData);
       await completeUserAction({
         variables: {

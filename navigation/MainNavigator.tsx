@@ -199,39 +199,39 @@ export const MainNavigation = ({ navigation }) => {
       } else {
         setBranchParams(ParamsList);
       }
-      alert(
-        "~channel : " +
-          ParamsList["~channel"] +
-          "\n" +
-          "~feature : " +
-          ParamsList["~feature"] +
-          "\n" +
-          "~tags : " +
-          ParamsList["~tags"] +
-          "\n" +
-          "~campaign : " +
-          ParamsList["~campaign"] +
-          "\n" +
-          "~creation_source : " +
-          ParamsList["~creation_source"] +
-          "\n" +
-          "~referring_link : " +
-          ParamsList["~referring_link"] +
-          "\n" +
-          "+is_first_session : " +
-          ParamsList["+is_first_session"] +
-          "\n" +
-          "+clicked_branch_link : " +
-          ParamsList["+clicked_branch_link"] +
-          "\n" +
-          "~id : " +
-          ParamsList["~id"] +
-          "\n" +
-          "+referrer : " +
-          ParamsList["+referrer"] +
-          "\n\n" +
-          JSON.stringify(ParamsList)
-      );
+      // alert(
+      //   "~channel : " +
+      //     ParamsList["~channel"] +
+      //     "\n" +
+      //     "~feature : " +
+      //     ParamsList["~feature"] +
+      //     "\n" +
+      //     "~tags : " +
+      //     ParamsList["~tags"] +
+      //     "\n" +
+      //     "~campaign : " +
+      //     ParamsList["~campaign"] +
+      //     "\n" +
+      //     "~creation_source : " +
+      //     ParamsList["~creation_source"] +
+      //     "\n" +
+      //     "~referring_link : " +
+      //     ParamsList["~referring_link"] +
+      //     "\n" +
+      //     "+is_first_session : " +
+      //     ParamsList["+is_first_session"] +
+      //     "\n" +
+      //     "+clicked_branch_link : " +
+      //     ParamsList["+clicked_branch_link"] +
+      //     "\n" +
+      //     "~id : " +
+      //     ParamsList["~id"] +
+      //     "\n" +
+      //     "+referrer : " +
+      //     ParamsList["+referrer"] +
+      //     "\n\n" +
+      //     JSON.stringify(ParamsList)
+      // );
       if (ParamsList?.data?.orgId || ParamsList?.orgId) {
         setLoading(true);
         await createMembership({
