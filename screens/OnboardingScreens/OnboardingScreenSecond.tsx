@@ -65,7 +65,7 @@ const OnboardingScreenSecond: React.FC<Props> = ({ navigation }) => {
           <BackBold />
         </TouchableOpacity>
         <Text style={styles.headingLabel}>
-          {LanguageTranslation("ONBOARDING_SCREEN_TAKE_ACTION", language) ||
+          {LanguageTranslation("ONBOARDING_SCREEN_CONNECT_WITH", language) ||
             "Connect with what’s happening near you"}
         </Text>
         <ImageBackground
@@ -75,10 +75,7 @@ const OnboardingScreenSecond: React.FC<Props> = ({ navigation }) => {
         >
           <FlatList
             data={data}
-            contentContainerStyle={{
-              flexDirection: "row",
-              marginHorizontal: 20,
-            }}
+            contentContainerStyle={styles.ContantContainerFlat}
             keyExtractor={(item: { id: string }) => item.id}
             renderItem={({ item }: any) => (
               <View style={styles.flatContainer}>
