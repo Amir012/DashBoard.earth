@@ -124,7 +124,7 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
     const data: any = selectedSpecies.find((item: any) =>
       attributeList?.nodes?.find((data: any) => item?.id === data?.id)
     );
-    return data?.name;
+    return data?.localeStrings?.name;
   };
 
 
@@ -339,7 +339,7 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
                               style={styles.buttonSelection}
                               onPress={selectSpecies(item)}
                             >
-                              <Text style={styles.children}>{item?.name}</Text>
+                              <Text style={styles.children}>{item?.localeStrings?.name}</Text>
                             </TouchableOpacity>
                             <View
                               style={{

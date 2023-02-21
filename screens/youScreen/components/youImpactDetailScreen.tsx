@@ -54,8 +54,8 @@ const YouImpactDetailScreen: React.FC<Props> = ({
   }, [impactData]);
 
   const moveTonextIndex = () => {
-    analytics.track('you_impact_card_swipte');
-    Segment?.cio?.track(loggedInUserId, { name: 'you_impact_card_swipte' });
+    analytics.track('you_impact_card_swiped');
+    Segment?.cio?.track(loggedInUserId, { name: 'you_impact_card_swiped' });
     if (flatlistIndex < impactDataList?.length - 1) {
       ref.current?.scrollToIndex({
         index: flatlistIndex + 1,
@@ -75,8 +75,8 @@ const YouImpactDetailScreen: React.FC<Props> = ({
     []
   );
   const handleSwipeAnalytics = () => {
-    analytics.track('you_impact_card_swipte');
-    Segment?.cio?.track(loggedInUserId, { name: 'you_impact_card_swipte' });
+    analytics.track('you_impact_card_swiped');
+    Segment?.cio?.track(loggedInUserId, { name: 'you_impact_card_swiped' });
   };
   return (
     <View>

@@ -189,8 +189,9 @@ const ActionScreenUI = ({
         <View style={styles.multiStepWrapper}>
           {stepsCount > 0 ? (
             <TitleText style={[mdStyles.heading2, styles.multiStepCountText]}>
-              {numToWords(stepsCount)}
-              {stepsCount > 1 ? " STEPS" : " STEP"}
+              {stepsCount > 1 ? 
+              LanguageTranslation(numToWords(stepsCount)+"_STEPS", language[0]) : 
+              LanguageTranslation(numToWords(stepsCount)+"_STEP", language[0])}
             </TitleText>
           ) : null}
           {steps?.map((step) => {

@@ -69,10 +69,10 @@ const LocaleLeaderCard: React.FC<Props> = ({
       {localeLeaderArray?.length > 0 || localeLeaderArray?.nodes?.length > 0 ? (
         <>
           <Text style={[styles.leaderText, { marginTop: 15 }, Typography.HeadingSmall]}>
-            {isLeader ? 'Connect with your members' : LanguageTranslation("CONTACT_WITH_YOUR_LOCAL_LEADER", language)}
+            {isLeader ? 'Connect with your members' : LanguageTranslation("CONTACT_YOUR_LOCAL_LEADER", language)}
           </Text>
           <Text style={[styles.leaderDes, Typography.Bodyregular]}>
-            {`${data?.track?.groupsByTrackGroupTrackIdAndGroupId?.nodes[0].description}`}
+            {LanguageTranslation("CONTACT_YOUR_LOCAL_LEADER_SUBHEADING", language) || data?.track?.groupsByTrackGroupTrackIdAndGroupId?.nodes[0].description}
           </Text>
           {leaderData ? (
             <ProgramLeader
