@@ -344,6 +344,10 @@ export const styles = StyleSheet.create({
     height: 430,
     width: "100%",
   },
+  ContantContainerFlat:{
+              flexDirection: "row",
+              marginHorizontal:isAndroid? 5:15,
+            },
   flatContainer: {
     marginTop: 290,
   },
@@ -355,7 +359,7 @@ export const styles = StyleSheet.create({
     marginLeft: 15,
   },
   flatText: {
-    width: 88,
+    width:!isAndroid? 90:85,
     marginTop: 60,
     textAlign: "center",
     ...Typography.SubHeader2,

@@ -38,7 +38,10 @@ import {
 } from "services/state";
 import Typography from "constants/Typography";
 import { AddAttributes, CreateObject } from "modules/Objects";
-import { COMPLETE_USER_ACTION_WITH_OBJECT, GET_TRACK_NAME } from "modules/Actions";
+import {
+  COMPLETE_USER_ACTION_WITH_OBJECT,
+  GET_TRACK_NAME,
+} from "modules/Actions";
 import {
   GET_PROGRAM_TRACKS,
   GET_PROGRAM_TRACK_ACTIONS,
@@ -62,31 +65,31 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
   const paramValues = useRecoilValue<any>(PhotoUploadParams);
   const { stepData, id, actionId, trackId, userActionList } = paramValues;
   let stepDataGardenValue = route?.params?.stepData;
-  const [treeName, setTreeName] = useState('');
+  const [treeName, setTreeName] = useState("");
   const [visible, setVisible] = useState(false);
   const [loadingMutation, setLoadingMutation] = useState(false);
   const [objectType, setObjectType] = useState<any>({});
   const [selectedSpecies, setselectedSpecies] = useState<any>([]);
-  const [selectMatureTree, setSelectMatureTree] = useState<any>('');
+  const [selectMatureTree, setSelectMatureTree] = useState<any>("");
   const [Species, setSpecies] = useState<any>(null);
   const [specificSpecies, setSpecificSpecies] = useState(null);
   const [imageAvatar, setImageAvatar] = useState<any>(null);
   const { Segment } = useSegment();
   const { loading, data } = useQuery(OBJECT_CREATION_ACTION_ITEMS, {
     variables: { actionId: actionId },
-    
-    fetchPolicy: 'network-only',
-  });  
+
+    fetchPolicy: "network-only",
+  });
 
   const { data: trackData } = useQuery(GET_TRACK_NAME, {
     variables: { trackId: trackId },
-    fetchPolicy: 'network-only',
-  });  
+    fetchPolicy: "network-only",
+  });
   const [createTree] = useMutation(CreateObject, {
     refetchQueries: [{ query: OBJECT_LIST }],
   });
 
-  const { data: singleTrackdata } = useQuery(GET_SINGLE_TRACK_NAME,{
+  const { data: singleTrackdata } = useQuery(GET_SINGLE_TRACK_NAME, {
     variables: { trackId },
     fetchPolicy: "no-cache",
   });
@@ -127,14 +130,16 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
     return data?.localeStrings?.name;
   };
 
-
   useEffect(() => {
     if (!loading && data) {
       let objectData = objectTypeData?.find(
         (item: any) => item?.name === data?.action?.objectType?.name
       );
       if (objectData) {
-        let dataIs = {...objectData, name: data?.action?.objectType?.localeStrings?.name?.toString()}
+        let dataIs = {
+          ...objectData,
+          name: data?.action?.objectType?.localeStrings?.name?.toString(),
+        };
         setObjectType(dataIs);
       }
       const uploadExist = data?.action?.actionItems?.nodes?.find(
@@ -196,11 +201,17 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
             },
           });
         });
-        if(selectedSpecies?.length > 0 && data){
-          data.action = {...data.action, selectedSpecies};
+        if (selectedSpecies?.length > 0 && data) {
+          data.action = { ...data.action, selectedSpecies };
         }
-        actionItemAnalytics("action_item_completed",loggedInUserId, trackData?.track, data?.action, stepData);
-        
+        actionItemAnalytics(
+          "action_item_completed",
+          loggedInUserId,
+          trackData?.track,
+          data?.action,
+          stepData
+        );
+
         await completeUserAction({
           variables: {
             objectId: treeIdIs,
@@ -216,7 +227,7 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   };
 
-  const getAttributeOrder = (index, item) => {
+  const getAttributeOrder = (index: any, item: any) => {
     setSpecificSpecies(item?.values?.nodes);
     setVisible(true);
   };
@@ -279,6 +290,7 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
                   },
                 }}
               />
+
               {!loading && Species
                 ? Species?.map((item: any, index: any) => (
                     <TouchableOpacity

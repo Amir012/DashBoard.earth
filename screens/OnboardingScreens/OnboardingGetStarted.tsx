@@ -185,14 +185,18 @@
 import React, { useEffect, useState } from "react";
 import { ImageBackground, Text, TouchableOpacity, View } from "react-native";
 import { LanguageTranslation } from "utils/LanguageData";
-import { LanguageData } from "services/state";
-import { useRecoilValue } from "recoil";
+import {LanguageData} from "services/state";
+import { useRecoilValue, useSetRecoilState } from "recoil";
 import { styles } from "./styles";
 import ContinueButton from "./components/ContinueButton";
 import HeaderLanguage from "components/HeaderLanguage";
 import SelectLanguageModal from "components/SelectLanguageModal";
 import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import * as Localization from "expo-localization";
+import { useLazyQuery } from "@apollo/client";
+import { GET_LANGUAGE_VARIABLES } from "modules/Actions";
 interface Props {
   navigation: any;
 }
@@ -209,6 +213,57 @@ const OnboardingGetStarted: React.FC<Props> = ({ navigation }) => {
     analytics.track("splash_screen_viewed");
     Segment?.cio?.trackAnonymous({ name: "splash_screen_viewed" });
   }, []);
+
+  const setLanguageData = useSetRecoilState(LanguageData);
+  const [loading, setLoading] = useState(true);
+  const [userLanguage, { data, loading: langugaeLoading }] = useLazyQuery(
+    GET_LANGUAGE_VARIABLES,
+    {
+      fetchPolicy: "network-only",
+    }
+  );
+
+  const callLanguageApi = (languageCode: string) => {
+    userLanguage({
+      variables: { langCode: languageCode },
+    });
+  };
+
+  useEffect(() => {
+    let isMounted = true;
+    AsyncStorage.getItem("Language").then(async (data) => {
+      if (isMounted) {
+        if (data) {
+          if (data === "en" || data.toLocaleLowerCase() === "en-us") {
+            await AsyncStorage.setItem("Language", "en-us");
+            callLanguageApi("en-us");
+          } else {
+            await AsyncStorage.setItem("Language", "es-mx");
+            callLanguageApi("es-mx");
+          }
+        } else {
+          Localization.getLocalizationAsync()?.then((response) => {
+            const spanish = response?.locale?.substring(0, 2);
+            if (spanish === "es") {
+              callLanguageApi("es-mx");
+            } else {
+              callLanguageApi("en-us");
+            }
+          });
+        }
+      }
+    });
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (data && !langugaeLoading) {
+      setLanguageData(data);
+      setLoading(false);
+    }
+  }, [data, langugaeLoading]);
 
   return (
     <View style={styles.Container}>
