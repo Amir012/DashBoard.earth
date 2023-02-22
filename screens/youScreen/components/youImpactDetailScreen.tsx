@@ -182,7 +182,7 @@ const YouImpactDetailScreen: React.FC<Props> = ({
                       style={{ flexDirection: 'row', justifyContent: 'center' }}
                     >
                       <Text style={styles.moreInfo}>
-                        {LanguageTranslation('MORE_INFO', language)}
+                        {LanguageTranslation('MORE_INFO_ACA', language)}
                       </Text>
                       {!item?.show ? (
                         <AntDesign
