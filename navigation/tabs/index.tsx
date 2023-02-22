@@ -124,7 +124,7 @@ export default function BottomTabNavigator({ navigation }) {
         {IsPartnerTrackAvaiable && (
           <BottomTab.Screen
             name={`${
-              LanguageTranslation("PRIMARY_NAV_PARTNERS", language) ||
+              LanguageTranslation("NAVBAR_PARTNERS_BUTTON", language) ||
               "PARTNERS"
             }`}
             component={PartnersNavigator}
