@@ -143,7 +143,7 @@ export default function BottomTabNavigator({ navigation }) {
               headerShown: false,
               tabBarIcon: ({ focused }) =>
                 focused ? <PartnersActive /> : <Partners />,
-              title: LanguageTranslation("PRIMARY_NAV_PARTNERS", language),
+              title: LanguageTranslation("NAVBAR_PARTNERS_BUTTON", language),
             }}
           />
         )}
