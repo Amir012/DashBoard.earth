@@ -65,7 +65,12 @@ const OnboardingScreenFirst: React.FC<Props> = ({ navigation }) => {
               });
               navigation.navigate("OnboardingScreenSecond");
             }}
-            lable="Continue"
+            lable={
+            LanguageTranslation(
+              "ONBOARDING_SCREEN_CONTINUE_BUTTON",
+              language
+            ) || "Continue"
+          }
           />
         </View>
       </ScrollView>
