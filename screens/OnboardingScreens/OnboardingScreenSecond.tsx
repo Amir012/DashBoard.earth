@@ -16,8 +16,6 @@ import { useRecoilValue } from "recoil";
 import ContinueButton from "./components/ContinueButton";
 import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
-import Typography from "constants/Typography";
-import Colors from "constants/Colors";
 interface Props {
   navigation: any;
 }
@@ -28,7 +26,7 @@ const OnboardingScreenSecond: React.FC<Props> = ({ navigation }) => {
     {
       id: "1",
       name: "Nature For All",
-      image: require("../../assets/images/Group12.png"),
+      image: require("../../assets/images/NatureForAll.png"),
     },
     {
       id: "2",
@@ -43,7 +41,7 @@ const OnboardingScreenSecond: React.FC<Props> = ({ navigation }) => {
     {
       id: "4",
       name: "Los Angeles Waterkeeper",
-      image: require("../../assets/images/onboarding1.png"),
+      image: require("../../assets/images/WaterKeeper.png"),
     },
   ];
 
@@ -80,7 +78,7 @@ const OnboardingScreenSecond: React.FC<Props> = ({ navigation }) => {
             renderItem={({ item }: any) => (
               <View style={styles.flatContainer}>
                 <Image source={item.image} style={styles.flatImage} />
-                <Text style={styles.flatText}>{item.name}</Text>
+                <Text style={styles.flatText }>{item.name}</Text>
               </View>
             )}
           />
