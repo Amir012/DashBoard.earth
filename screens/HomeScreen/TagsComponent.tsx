@@ -1,0 +1,410 @@
+
+import React, { useEffect, useState } from "react";
+import { View, Text, FlatList, TouchableOpacity } from "react-native";
+import { styles } from "./styles";
+import Union from "assets/svg/Union.svg";
+import Modal from "react-native-modal";
+import Button from "components/Button";
+import { default as ProgressImage } from "react-native-image-progress";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import {
+  GET_LANGUAGE_VARIABLES,
+  GET_OBJECT_TYPES,
+  GET_TRACK_TYPES,
+  USER_LOCATION_TYPE,
+} from "modules/Actions";
+import { useLazyQuery, useQuery } from "@apollo/client";
+import {
+  GET_GROUPS,
+  GET_PROGRAM_TRACKS,
+  GET_SINGLE_ACTION_NAME,
+  GET_SINGLE_TRACK_NAME,
+  GET_USER_LOCATION,
+  IS_CURRENT_USER_MEMBER_OF_ANY_GROUP,
+} from "modules/Program";
+import { useRecoilValue, useSetRecoilState } from "recoil";
+import {
+  BranchParamsList,
+  hasBranchDeepLink,
+  LanguageData,
+  LocaleLedaerData,
+  LocationTypeData,
+  LoggedInUserId,
+  ObjectTypeData,
+  TrackTypeData,
+  UserSavedBounds,
+  UserSavedLocation,
+  ProgramJoin,
+  MemberShipSource,
+} from "services/state";
+import { useSegment } from "hooks/useSegment";
+import { analytics } from "services/analytics";
+import { ActivityIndicator } from "react-native-paper";
+import Colors from "constants/Colors";
+import { LanguageTranslation } from "utils/LanguageData";
+import WhoCompleted from "components/WhoCompleted";
+import TrackPatners from "components/TrackPatners";
+import Typography from "constants/Typography";
+import { background } from "native-base/lib/typescript/theme/styled-system";
+import { Image, ScrollView } from "native-base";
+import { max } from "moment";
+import TreeListComponent from "./TreeListComponent";
+const topics = [
+  { text: 'Entertainment' }, { text: 'Cats' }, { text: 'Robots' }, { text: 'Party' }, { text: 'World' }, { text: 'Books' }, { text: 'Fashion' }, { text: 'Applications' }, { text: 'Photography' }, { text: 'Ideas' }, { text: 'War' }, { text: 'Business' }, { text: 'Theater' }, { text: 'Job' }
+]
+interface Props {
+  navigation: any;
+  route: any;
+}
+const TagsComponent: React.FC<Props> = ({ navigation, route }) => {
+
+
+  const language = useRecoilValue(LanguageData);
+  const setLanguageData = useSetRecoilState(LanguageData);
+  const setTrackTypeData = useSetRecoilState(TrackTypeData);
+  const setLocationTypeData = useSetRecoilState(LocationTypeData);
+  const setObjectTypeData = useSetRecoilState(ObjectTypeData);
+  const setLocaleLeader = useSetRecoilState(LocaleLedaerData);
+  const setLocation = useSetRecoilState(UserSavedLocation);
+  const setLocationForBounds = useSetRecoilState(UserSavedBounds);
+  const setUserID = useSetRecoilState(LoggedInUserId);
+  const ParamsList = useRecoilValue<any>(BranchParamsList);
+  const hasBranchDeepLinkValue = useRecoilValue(hasBranchDeepLink);
+  const SetBranchDeepLink = useSetRecoilState(hasBranchDeepLink);
+  const [selectionModal, setSelectionModal] = useState(false);
+  const { Segment } = useSegment();
+  const [programsList, setProgramsList] = useState([]);
+  const [loadingTrack, setLoadingTrack] = useState(true);
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
+  const setProgrammeJoin = useSetRecoilState(ProgramJoin);
+  const setMemberShipSource = useSetRecoilState(MemberShipSource);
+  const subTitle = LanguageTranslation("ALL_PATHS_SUBTITLE", language);
+  const { topicContainer, topicText, title } = styles
+
+  const allPathTitle = LanguageTranslation(
+    "PATHS_NAVIGATION_ALL_PATHS",
+    language
+  );
+  const PathDescription = LanguageTranslation(
+    "ALL_PATHS_DESCRIPTION",
+    language
+  );
+
+  const handleNavigation = (item: any) => {
+    navigation.navigate("PathPreviewScreen", { param: item, GroupsData });
+  };
+
+  const [getProgramtracks, { data, loading }] = useLazyQuery(
+    GET_PROGRAM_TRACKS,
+    {
+      fetchPolicy: "no-cache",
+    }
+  );
+
+  const [getGroups, { data: GroupsData }] = useLazyQuery(GET_GROUPS, {
+    fetchPolicy: "no-cache",
+  });
+
+  const { data: locationData, loading: locationLoading } = useQuery(
+    GET_USER_LOCATION,
+    {
+      variables: { userId: loggedInUserId },
+      fetchPolicy: "no-cache",
+    }
+  );
+
+  const {
+    data: currentuserlocalLeaderData,
+    loading: currentuserlocalLeaderLoading,
+    error: currentuserlocalLeaderError,
+  } = useQuery(IS_CURRENT_USER_MEMBER_OF_ANY_GROUP, {
+    variables: { userId: loggedInUserId },
+    fetchPolicy: "network-only",
+  });
+
+  const [getTrackName, { data: singleTrackdata }] = useLazyQuery(
+    GET_SINGLE_TRACK_NAME,
+    {
+      fetchPolicy: "no-cache",
+    }
+  );
+
+  const [getActionName, { data: singleActiondata }] = useLazyQuery(
+    GET_SINGLE_ACTION_NAME,
+    {
+      fetchPolicy: "no-cache",
+    }
+  );
+
+  const [userLanguage, { data: languageData, loading: languageLoading }] =
+    useLazyQuery(GET_LANGUAGE_VARIABLES, {
+      fetchPolicy: "network-only",
+    });
+
+  const { data: trackTypeData, loading: trackTypeLoading } = useQuery(
+    GET_TRACK_TYPES,
+    {
+      fetchPolicy: "network-only",
+    }
+  );
+
+  const { data: objectTypeData, loading: objectTypeLoading } = useQuery(
+    GET_OBJECT_TYPES,
+    {
+      fetchPolicy: "network-only",
+    }
+  );
+
+  const { data: locationTypeData, loading: locationTypeLoading } = useQuery(
+    USER_LOCATION_TYPE,
+    {
+      fetchPolicy: "network-only",
+    }
+  );
+  useEffect(() => {
+    setProgrammeJoin(false);
+  });
+
+  useEffect(() => {
+    setUserID(loggedInUserId);
+    (async () => {
+      const selectedLanguage = await AsyncStorage.getItem("Language");
+      if (selectedLanguage) {
+        userLanguage({
+          variables: { langCode: selectedLanguage },
+        });
+      }
+    })();
+  }, []);
+
+  React.useEffect(() => {
+    if (!currentuserlocalLeaderLoading && currentuserlocalLeaderData) {
+      if (currentuserlocalLeaderData?.groupMemberships?.nodes?.length > 0) {
+        setLocaleLeader(currentuserlocalLeaderData?.groupMemberships?.nodes);
+      }
+    }
+  }, [
+    currentuserlocalLeaderData,
+    currentuserlocalLeaderLoading,
+    currentuserlocalLeaderError,
+  ]);
+
+  useEffect(() => {
+    if (languageData && !languageLoading) {
+      setMemberShipSource("all paths")
+      setLanguageData(languageData);
+    }
+  }, [languageData, languageLoading]);
+
+  useEffect(() => {
+    if (trackTypeData && !trackTypeLoading) {
+      var careData = trackTypeData?.trackTypes?.nodes?.find(
+        (item: any) => item?.ref === "CARE"
+      );
+      setTrackTypeData(careData);
+    }
+  }, [trackTypeData, trackTypeLoading]);
+
+  useEffect(() => {
+    if (objectTypeData && !objectTypeLoading) {
+      var objectData = objectTypeData?.objectTypes?.nodes;
+      setObjectTypeData(objectData);
+    }
+  }, [objectTypeData, objectTypeLoading]);
+
+  React.useEffect(() => {
+    if (locationTypeData && !locationTypeLoading) {
+      setLocationTypeData(locationTypeData?.userLocationTypes?.nodes);
+    }
+  }, [locationTypeData, locationTypeLoading]);
+
+  useEffect(() => {
+    if (!locationLoading && locationData) {
+      const location = {
+        type: "Point",
+        coordinates: [
+          locationData?.userSettings?.nodes[0]?.location?.geojson
+            ?.coordinates[0],
+          locationData?.userSettings?.nodes[0]?.location?.geojson
+            ?.coordinates[1],
+        ],
+      };
+      setLocation(location);
+      if (locationData?.userSettings?.nodes[0]?.bounds) {
+        setLocationForBounds(locationData?.userSettings?.nodes[0]?.bounds);
+      }
+      getProgramtracks({
+        variables: {
+          userId: loggedInUserId,
+          location: {
+            type: "Point",
+            coordinates: locationData?.userSettings?.nodes[0]?.location?.geojson
+              ?.coordinates || [0, 0],
+          },
+        },
+      });
+      getGroups({
+        variables: {
+          location: {
+            type: "Point",
+            coordinates: locationData?.userSettings?.nodes[0]?.location?.geojson
+              ?.coordinates || [0, 0],
+          },
+        },
+      });
+    }
+  }, [locationData, locationLoading]);
+
+  useEffect(() => {
+    let array: any = [];
+    let finalArray: any = [];
+    if (!loading && data) {
+      data?.tracks?.nodes?.filter((item: any) => {
+        let existTrack = array?.find((value: any) => value?.id === item?.id);
+        if (!existTrack) {
+          if (item?.bounds === undefined || item?.bounds === null) {
+            array.push(item);
+          }
+        }
+      });
+      array?.map((item: any) => {
+        let existTrack = data?.userTracks?.nodes?.find(
+          (value: any) => value?.trackId === item?.id
+        );
+        if (!existTrack) {
+          finalArray.push(item);
+        }
+      });
+      finalArray.sort(function (a: any, b: any) {
+        return a?.feedOrder - b?.feedOrder;
+      });
+      setProgramsList([...finalArray]);
+      setLoadingTrack(false);
+    }
+  }, [data, loading]);
+
+  useEffect(() => {
+    if (hasBranchDeepLinkValue === false) {
+      (async () => {
+        let trackIdIS = ParamsList?.trackId;
+        if (trackIdIS) {
+          await getTrackName({ variables: { trackId: trackIdIS } });
+          await getActionName({
+            variables: { actionId: ParamsList?.actionId },
+          });
+        }
+      })();
+    }
+  }, [ParamsList]);
+
+  useEffect(() => {
+    if (hasBranchDeepLinkValue === false) {
+      analytics.identify(loggedInUserId);
+      if (ParamsList?.trackId) {
+        if (programsList?.length > 0) {
+          const ProgramData = programsList?.find(
+            (item: any) => item?.id == ParamsList?.trackId
+          );
+          if (ProgramData) {
+            navigation.navigate("PathPreviewScreen", {
+              param: ProgramData,
+              GroupsData,
+              deepLink: true,
+            });
+          } else {
+            if (route?.params?.key) {
+              analytics.track(
+                "onboarding_from_deep_link",
+                {
+                  track_name: singleTrackdata?.track?.name,
+                }
+              );
+              Segment?.cio?.track(loggedInUserId, {
+                name: "onboarding_from_deep_link",
+                data: {
+                  track_name: singleTrackdata?.track?.name,
+                },
+              });
+            } else {
+              analytics.track("unavailable_path_message_from_deep_link", {
+                track_name: singleTrackdata?.track?.name,
+              });
+              Segment?.cio?.track(loggedInUserId, {
+                name: "unavailable_path_message_from_deep_link",
+                data: {
+                  track_name: singleTrackdata?.track?.name,
+                },
+              });
+            }
+            SetBranchDeepLink(true);
+            setSelectionModal(true);
+          }
+        }
+      }
+    }
+  }, [programsList]);
+
+
+
+  const getPartnerUser = (item: any, String: string) => {
+    let array: any = [];
+    if (String === "TrackPatners") {
+      if (item?.owner?.profilePicture) {
+        array.push({ ...item?.owner, id: item?.ownerId });
+        item?.partnerTrue?.nodes?.map((a: any, index: any) => {
+          if (index < 3) array.push({ ...a.user, id: a.id });
+        });
+      } else {
+        item?.partnerTrue?.nodes?.map((a: any) =>
+          array.push({ ...a.user, id: a.id })
+        );
+      }
+    } else {
+      item?.userTracks?.nodes?.map((a: any) =>
+        array.push({ ...a.user, id: a.id })
+      );
+    }
+    return array;
+  };
+
+  const checkSvg = (item: any) => {
+    return item?.icon?.url.substr(item?.icon?.url.length - 3);
+  };
+  const numColumns = Math.ceil(topics.length / 2);
+  return (
+
+    
+            <View style={{ flexDirection: 'row' }}>
+
+              <ScrollView
+                horizontal
+                showsVerticalScrollIndicator={false}
+                showsHorizontalScrollIndicator={false}
+                contentContainerStyle={{ paddingLeft: 21 }}>
+                <FlatList
+                  scrollEnabled={false}
+                  contentContainerStyle={{
+                    alignSelf: 'flex-start',
+                    height: 110,
+                  }}
+                  numColumns={numColumns}
+                  showsVerticalScrollIndicator={false}
+                  showsHorizontalScrollIndicator={false}
+                  data={topics}
+                  renderItem={({ item }: any) => (
+                    <TouchableOpacity
+                      onPress={() => { console.log(item) }}
+                    >
+                      <View style={{ paddingRight: 6, marginBottom: 11 }}>
+                        <Text style={styles.tags}>{item?.text}</Text>
+                      </View>
+
+                    </TouchableOpacity>)}
+                />
+              </ScrollView>
+            </View >
+          
+  );
+};
+export default TagsComponent;
+

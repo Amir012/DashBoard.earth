@@ -17,6 +17,7 @@ import GreatJobOverlay from 'screens/defaultScreen/GreatJobOverlay';
 import YardCongratsScreen from 'screens/ActionScreen/YardTreeFlow/YardCongratsScreen';
 import PathDiscoverScreen from 'screens/Paths/PathDiscoverScreen';
 import PathPreviewScreen from 'screens/Paths/PathPreviewScreen';
+import ActionFirstScreen from 'screens/Action/ActionFirstScreen';
 
 const ActionsStack = createStackNavigator<ActionsTabParamList>();
 
@@ -24,7 +25,7 @@ function ActionsNavigator({ navigation, route, ...others }) {
 
   return (
     <ActionsStack.Navigator
-      initialRouteName='ProgramDiscoveryList'
+      initialRouteName='ActionFirstScreen'
       screenOptions={{
         headerShown: false,
       }}
@@ -44,6 +45,13 @@ function ActionsNavigator({ navigation, route, ...others }) {
         component={FormActionScreen}
         options={{
           headerShown: false,
+        }}
+      />
+      <ActionsStack.Screen
+        name='ActionFirstScreen'
+        component={ActionFirstScreen}
+        options={{
+          // headerShown: false,
         }}
       />
       <ActionsStack.Screen
