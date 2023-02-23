@@ -344,10 +344,10 @@ export const styles = StyleSheet.create({
     height: 430,
     width: "100%",
   },
-  ContantContainerFlat: {
-    flexDirection: "row",
-    marginHorizontal: isAndroid ? 5 : 15,
-  },
+  ContantContainerFlat:{
+              flexDirection: "row",
+              marginHorizontal:isAndroid? 5:15,
+            },
   flatContainer: {
     marginTop: 290,
   },
@@ -359,7 +359,7 @@ export const styles = StyleSheet.create({
     marginLeft: 15,
   },
   flatText: {
-    width: !isAndroid ? 85.7 : 87,
+    width:!isAndroid? 90:85,
     marginTop: 60,
     textAlign: "center",
     ...Typography.SubHeader2,
@@ -378,11 +378,8 @@ export const styles = StyleSheet.create({
     ...Typography.LineTextSmall,
     color: Colors.primaryGround900,
   },
-  NotAnLaRas: {
-    ...Typography.NotAnLA,
-    color: Colors.primaryGround900,
-    textDecorationLine: "underline",
-  },
+  NotAnLaRas:{
+    ...Typography.NotAnLA,color:Colors.primaryGround900,textDecorationLine:'underline'}
 });
 
 export const locationStyle = {
