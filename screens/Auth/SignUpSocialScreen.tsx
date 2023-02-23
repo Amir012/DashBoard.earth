@@ -54,6 +54,7 @@ import {
   AppEventsLogger,
 } from "react-native-fbsdk-next";
 import { EsTermsURI, termsURI } from "services/links";
+import { actionItemAnalytics } from "./component/AnalyticsFunction";
 
 interface Props {
   navigation: any;
@@ -578,6 +579,9 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         response?.registerSocial?.apiToken?.userId;
       if (response) {
         const localStoreLanguage = await AsyncStorage.getItem("Language");
+        if (ParamsList?.orgHomePage || ParamsList?.trackId || ParamsList?.actionId) {
+          actionItemAnalytics(ParamsList, userId, userEmail);
+        }
         analytics.track("onboarding_account_created", {
           distinct_id: userId,
           language_code: localStoreLanguage ? localStoreLanguage : "",

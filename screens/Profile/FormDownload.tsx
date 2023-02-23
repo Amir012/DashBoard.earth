@@ -141,8 +141,8 @@ const FormDownload: React.FC = () => {
         });
       });
       formName = formData?.name?.split(" ")?.join("-") || "FormList";
-      if (formName?.length > 31) {
-        formName = formName?.substring(0, 31);
+      if (formName?.length > 10) {
+        formName = formName?.substring(0, 10);
       }
       formExportAnalytics(formData);
       ws = XLSX.utils.json_to_sheet(finalResult);
@@ -154,7 +154,7 @@ const FormDownload: React.FC = () => {
       });
       const Current_Date = getFormattedDate(new Date());
       const uri =
-        FileSystem.cacheDirectory + `FormSubmissions-${Current_Date}.xlsx`;
+        FileSystem.cacheDirectory + `${Current_Date}-Export-for-${formName}.csv`;
       FileSystem.writeAsStringAsync(uri, wbout, {
         encoding: FileSystem.EncodingType.Base64,
       });
