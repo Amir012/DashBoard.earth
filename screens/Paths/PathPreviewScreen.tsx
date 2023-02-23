@@ -109,13 +109,13 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
     if (Data) {
       analytics.track("path_preview_visited", {
         track_name: Data?.localeStrings?.name,
-        view_source: ParamsList?.trackId ? "deep link" : getMemberShipSource 
+        view_source: ParamsList?.trackId ? "deep link" : getMemberShipSource,
       });
       Segment?.cio?.track(loggedInUserId, {
         name: "path_preview_visited",
         data: {
           track_name: Data?.localeStrings?.name,
-          view_source: ParamsList?.trackId ? "deep link" : getMemberShipSource 
+          view_source: ParamsList?.trackId ? "deep link" : getMemberShipSource,
         },
       });
     }
@@ -146,14 +146,18 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
           analytics.track("path_joined", {
             track_name: Data?.name,
             track_owner: Data?.owner?.displayName,
-            membership_source: ParamsList?.trackId ? "deep link" : getMemberShipSource 
+            membership_source: ParamsList?.trackId
+              ? "deep link"
+              : getMemberShipSource,
           });
           Segment?.cio?.track(loggedInUserId, {
             name: "path_joined",
             data: {
               track_name: Data?.name,
               track_owner: Data?.owner?.displayName,
-              membership_source: ParamsList?.trackId ? "deep link" : getMemberShipSource 
+              membership_source: ParamsList?.trackId
+                ? "deep link"
+                : getMemberShipSource,
             },
           });
           if (hasBranchDeepLinkValue === false && ParamsList?.trackId) {
@@ -200,19 +204,19 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
     if (permission?.status === "granted") {
       analytics.getPeople().set({
         push_token: token || "",
-        notifications_settings: "yes",
+        notifications_setting: "yes",
       });
-      analytics.track("notification_settings", {
-        notifications_settings: "yes",
+      analytics.track("notification_setting", {
+        notifications_setting: "yes",
       });
       Segment?.cio?.track(loggedInUserId, {
-        name: "notification_settings",
+        name: "notification_setting",
         data: {
-          notifications_settings: "yes",
+          notifications_setting: "yes",
         },
       });
       Segment?.cio?.identify(loggedInUserId, {
-        notifications_settings: "yes",
+        notifications_setting: "yes",
         push_token: token || "",
         email: loggedInUserEmail,
       });
@@ -222,19 +226,19 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
     } else if (permission?.status === "denied") {
       analytics.getPeople().set({
         push_token: token || "",
-        notifications_settings: "no",
+        notifications_setting: "no",
       });
-      analytics.track("notification_settings", {
-        notifications_settings: "no",
+      analytics.track("notification_setting", {
+        notifications_setting: "no",
       });
       Segment?.cio?.track(loggedInUserId, {
-        name: "notification_settings",
+        name: "notification_setting",
         data: {
-          notifications_settings: "no",
+          notifications_setting: "no",
         },
       });
       Segment?.cio?.identify(loggedInUserId, {
-        notifications_settings: "no",
+        notifications_setting: "no",
         push_token: token || "",
         email: loggedInUserEmail,
       });
