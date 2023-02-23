@@ -109,13 +109,13 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
     if (Data) {
       analytics.track("path_preview_visited", {
         track_name: Data?.localeStrings?.name,
-        view_source: ParamsList?.trackId ? "deep link" : getMemberShipSource 
+        view_source: ParamsList?.trackId ? "deep link" : getMemberShipSource,
       });
       Segment?.cio?.track(loggedInUserId, {
         name: "path_preview_visited",
         data: {
           track_name: Data?.localeStrings?.name,
-          view_source: ParamsList?.trackId ? "deep link" : getMemberShipSource 
+          view_source: ParamsList?.trackId ? "deep link" : getMemberShipSource,
         },
       });
     }
@@ -146,14 +146,18 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
           analytics.track("path_joined", {
             track_name: Data?.name,
             track_owner: Data?.owner?.displayName,
-            membership_source: ParamsList?.trackId ? "deep link" : getMemberShipSource 
+            membership_source: ParamsList?.trackId
+              ? "deep link"
+              : getMemberShipSource,
           });
           Segment?.cio?.track(loggedInUserId, {
             name: "path_joined",
             data: {
               track_name: Data?.name,
               track_owner: Data?.owner?.displayName,
-              membership_source: ParamsList?.trackId ? "deep link" : getMemberShipSource 
+              membership_source: ParamsList?.trackId
+                ? "deep link"
+                : getMemberShipSource,
             },
           });
           if (hasBranchDeepLinkValue === false && ParamsList?.trackId) {
@@ -203,7 +207,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
         notifications_settings: "yes",
       });
       analytics.track("notification_settings", {
-        notifications_settings: "yes",
+        notifications_settingTechtiz: "yes",
       });
       Segment?.cio?.track(loggedInUserId, {
         name: "notification_settings",
