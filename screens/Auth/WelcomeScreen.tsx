@@ -8,7 +8,6 @@ import {
   TouchableOpacity,
   BackHandler,
   Platform,
-  Dimensions,
 } from "react-native";
 import {
   BranchParamsList,
@@ -150,19 +149,19 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
         id: Id,
       },
     })
-       await createUserAddress({
-          variables: {
-            addressLine3: "200 N Spring St, Los Angeles",
-            county: "United States",
-            city: "Los Angeles",
-            state: "California",
-            ownerId: userID,
-            postCode: "90012",
-            addressLine1: "200 N Spring St, Los Angeles, CA 90012, USA",
-            other: apt,
-          },
-          refetchQueries: [GET_USER_ADDRESS],
-        })
+    await createUserAddress({
+      variables: {
+        addressLine3: "200 N Spring St, Los Angeles",
+        county: "United States",
+        city: "Los Angeles",
+        state: "California",
+        ownerId: userID,
+        postCode: "90012",
+        addressLine1: "200 N Spring St, Los Angeles, CA 90012, USA",
+        other: apt,
+      },
+      refetchQueries: [GET_USER_ADDRESS],
+    })
       .then((response) => {
       getUserLocation({ variables: { userId: userID } });
     });
@@ -564,7 +563,6 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
               }}
             />
           </View>
-        
           <Modal
             animationType="slide"
             transparent={true}
@@ -608,7 +606,8 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
           {zipError !== "" && (
             <Text style={styles.zipErrorText}>{zipError}</Text>
           )}
-            <TouchableOpacity
+          <TouchableOpacity
+            disabled={uploadingImage}
             onPress={() => setVisible(true)}
             style={styles.SkipAdressContainer}
           >
