@@ -157,7 +157,7 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
             city: "Los Angeles",
             state: "California",
             ownerId: userID,
-            postCode: "CA 90012",
+            postCode: "90012",
             addressLine1: "200 N Spring St, Los Angeles, CA 90012, USA",
             other: apt,
           },
