@@ -219,7 +219,7 @@ const FormDownload: React.FC = () => {
                       key={item?.id}
                       style={{ marginHorizontal: 26, marginTop: 20 }}
                     >
-                      <Text style={styles.formTitle}>{item?.name}</Text>
+                      <Text style={styles.formTitle}>{item?.localeStrings?.name}</Text>
                       <Button
                         style={styles.formButtonHeight}
                         label={LanguageTranslation("EXPORT", language)}

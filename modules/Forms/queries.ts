@@ -31,6 +31,9 @@ export const GET_FORMS_ANSWERS = gql`
           actionsByOwnerId {
             totalCount
             nodes {
+              localeStrings{
+                name
+              }
               name
               owner{
                 displayName
