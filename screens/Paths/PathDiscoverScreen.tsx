@@ -647,7 +647,7 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
                 <MyPathTab
                   navigation={navigation}
                   PathData={programTrackList}
-                  loading={loadingTrack}
+                  loading={loadingMorePath}
                 />
               );
             case TABS.MOREPATHS:
