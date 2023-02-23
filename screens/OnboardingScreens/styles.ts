@@ -359,7 +359,7 @@ export const styles = StyleSheet.create({
     marginLeft: 15,
   },
   flatText: {
-    width: !isAndroid ? 90 : 87,
+    width: !isAndroid ? 85.7 : 87,
     marginTop: 60,
     textAlign: "center",
     ...Typography.SubHeader2,
