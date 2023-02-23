@@ -6,7 +6,6 @@ import {
   View,
   Image,
   ScrollView,
-  Platform,
 } from "react-native";
 import React from "react";
 import { styles } from "./styles";
@@ -23,7 +22,6 @@ interface Props {
 const OnboardingScreenSecond: React.FC<Props> = ({ navigation }) => {
   const language = useRecoilValue(LanguageData);
   const { Segment } = useSegment();
-  const isAndroid = Platform.OS === "android";
   const data = [
     {
       id: "1",
