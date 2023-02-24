@@ -232,6 +232,8 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           loginResponse?.login?.apiToken ||
           loginResponse?.loginSocial?.apiToken ||
           loginResponse?.socialSignon?.result?.apitoken;
+        analytics.identify(userId);
+        analytics.alias("create_alias", userId)
         await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
         await AsyncStorage.setItem("USER_ID", userId);
         await AsyncStorage.setItem("USER_EMAIL", email);
@@ -257,13 +259,15 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         let permission: any;
         let token: any = "";
         let platform: any = Platform.OS;
-        try {
-          permission = await Notifications?.requestPermissionsAsync();
-          console.log(permission, " permission");
-          token = (await Notifications?.getDevicePushTokenAsync()).data;
-          console.log(token, " token");
-        } catch (error) {
-          console.log(token, " token");
+        if(!__DEV__){
+          try {
+            permission = await Notifications?.requestPermissionsAsync();
+            console.log(permission, " permission");
+            token = (await Notifications?.getDevicePushTokenAsync()).data;
+            console.log(token, " token");
+          } catch (error) {
+            console.log(token, " token");
+          }
         }
         if (permission?.status === "granted") {
           analytics.getPeople().set({ notifications_setting: "yes" });
