@@ -214,7 +214,7 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
         return;
       }
     }
-  }, [userData, loadingUserData]);
+  }, [userData, loadingUserData,userAddressData]);
 
   const handleSettingNavigation = () => {
     navigation.goBack();
