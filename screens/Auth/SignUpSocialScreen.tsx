@@ -580,7 +580,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
       if (response) {
         const localStoreLanguage = await AsyncStorage.getItem("Language");
         if (ParamsList?.orgHomePage || ParamsList?.trackId || ParamsList?.actionId) {
-          actionItemAnalytics(ParamsList, userId, userEmail);
+          actionItemAnalytics(ParamsList, userId, userEmail,Segment);
         }
         analytics.track("onboarding_account_created", {
           distinct_id: userId,

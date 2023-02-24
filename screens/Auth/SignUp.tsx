@@ -224,7 +224,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             analytics.identify(userId);
             analytics.alias("create_alias", userId);
             if (ParamsList?.orgHomePage || ParamsList?.trackId || ParamsList?.actionId) {
-              actionItemAnalytics(ParamsList, userId, email);
+              actionItemAnalytics(ParamsList, userId, email, Segment);
             }
             if (ParamsList?.orgHomePage || ParamsList?.trackId || ParamsList?.actionId) {
               analytics.track("branch - account creation");

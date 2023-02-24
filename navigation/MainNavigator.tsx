@@ -42,6 +42,7 @@ import {
 import Colors from "constants/Colors";
 import * as Notifications from "expo-notifications";
 import NetInfo from "@react-native-community/netinfo";
+import { branchLinkFollowedAnonymous } from "screens/Auth/component/AnalyticsFunction";
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -199,40 +200,46 @@ export const MainNavigation = ({ navigation }) => {
       } else {
         setBranchParams(ParamsList);
       }
-      if(ParamsList.orgHomePage || ParamsList.trackId){
-              alert(
-        "~channel : " +
-          ParamsList["~channel"] +
-          "\n" +
-          "~feature : " +
-          ParamsList["~feature"] +
-          "\n" +
-          "~tags : " +
-          ParamsList["~tags"] +
-          "\n" +
-          "~campaign : " +
-          ParamsList["~campaign"] +
-          "\n" +
-          "~creation_source : " +
-          ParamsList["~creation_source"] +
-          "\n" +
-          "~referring_link : " +
-          ParamsList["~referring_link"] +
-          "\n" +
-          "+is_first_session : " +
-          ParamsList["+is_first_session"] +
-          "\n" +
-          "+clicked_branch_link : " +
-          ParamsList["+clicked_branch_link"] +
-          "\n" +
-          "~id : " +
-          ParamsList["~id"] +
-          "\n" +
-          "+referrer : " +
-          ParamsList["+referrer"] +
-          "\n\n" +
-          JSON.stringify(ParamsList)
-      );
+      // if(ParamsList.orgHomePage || ParamsList.trackId){
+      //         alert(
+      //   "~channel : " +
+      //     ParamsList["~channel"] +
+      //     "\n" +
+      //     "~feature : " +
+      //     ParamsList["~feature"] +
+      //     "\n" +
+      //     "~tags : " +
+      //     ParamsList["~tags"] +
+      //     "\n" +
+      //     "~campaign : " +
+      //     ParamsList["~campaign"] +
+      //     "\n" +
+      //     "~creation_source : " +
+      //     ParamsList["~creation_source"] +
+      //     "\n" +
+      //     "~referring_link : " +
+      //     ParamsList["~referring_link"] +
+      //     "\n" +
+      //     "+is_first_session : " +
+      //     ParamsList["+is_first_session"] +
+      //     "\n" +
+      //     "+clicked_branch_link : " +
+      //     ParamsList["+clicked_branch_link"] +
+      //     "\n" +
+      //     "~id : " +
+      //     ParamsList["~id"] +
+      //     "\n" +
+      //     "+referrer : " +
+      //     ParamsList["+referrer"] +
+      //     "\n\n" +
+      //     JSON.stringify(ParamsList)
+      // );
+      // }
+
+      if(userId){
+        if (ParamsList?.orgHomePage || ParamsList?.trackId || ParamsList?.actionId) {
+          branchLinkFollowedAnonymous(ParamsList,Segment);
+        }
       }
       if (ParamsList?.data?.orgId || ParamsList?.orgId) {
         setLoading(true);
