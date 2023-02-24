@@ -17,6 +17,7 @@ import BackWhite from "assets/svg/BackWhite.svg";
 import { ActivityIndicator } from "react-native-paper";
 import Typography from "constants/Typography";
 import { LanguageTranslation } from "utils/LanguageData";
+import global from "services/global"
 import {
   actionDetailOpen,
   hasBranchDeepLink,
@@ -364,9 +365,10 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
 
   const handleBack = () => {
     setDisableBackClick(true);
-    if(navigation.getState()?.index === 1){
+    if(navigation.getState()?.index === 1 && !global.allPathJoinedClicked){
       navigation.goBack();
     }else{
+      global.allPathJoinedClicked = false;
       navigation.replace("Root");
     }
   };

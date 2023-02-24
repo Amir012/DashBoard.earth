@@ -17,8 +17,6 @@ export default function useCachedResources() {
         SplashScreen.preventAutoHideAsync();
 
         // Load fonts
-        analytics.track("splash_screen_viewed");
-        Segment?.cio?.trackAnonymous({ name: "splash_screen_viewed" });
         await Font.loadAsync({
           ...Ionicons.font,
           'gilroy-bold': require('../assets/fonts/Gilroy-Bold.otf'),

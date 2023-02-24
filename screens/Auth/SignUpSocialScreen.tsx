@@ -54,6 +54,7 @@ import {
   AppEventsLogger,
 } from "react-native-fbsdk-next";
 import { EsTermsURI, termsURI } from "services/links";
+import { actionItemAnalytics } from "./component/AnalyticsFunction";
 
 interface Props {
   navigation: any;
@@ -265,9 +266,9 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           console.log(token, " token");
         }
         if (permission?.status === "granted") {
-          analytics.getPeople().set({ $notifcations_preferences: "yes" });
+          analytics.getPeople().set({ notifications_setting: "yes" });
           Segment?.cio?.identify(userId, {
-            notifcations_settings: "yes",
+            notifications_setting: "yes",
             push_token: token || "",
             email: email,
           });
@@ -275,9 +276,9 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
             Segment?.cio?.addDevice(userId, token, platform, { primary: true });
           }
         } else if (permission?.status === "denied") {
-          analytics.getPeople().set({ $notifcations_preferences: "no" });
+          analytics.getPeople().set({ notifications_setting: "no" });
           Segment?.cio?.identify(userId, {
-            notifcations_settings: "no",
+            notifications_setting: "no",
             push_token: token || "",
             email: email,
           });
@@ -578,6 +579,9 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         response?.registerSocial?.apiToken?.userId;
       if (response) {
         const localStoreLanguage = await AsyncStorage.getItem("Language");
+        if (ParamsList?.orgHomePage || ParamsList?.trackId || ParamsList?.actionId) {
+          actionItemAnalytics(ParamsList, userId, userEmail);
+        }
         analytics.track("onboarding_account_created", {
           distinct_id: userId,
           language_code: localStoreLanguage ? localStoreLanguage : "",
@@ -720,7 +724,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         showsVerticalScrollIndicator={false}
       >
         <Header
-          customBack={() => navigation.navigate("Onboarding1")}
+          customBack={() => navigation.pop()}
           showBackButton
         />
         <TitleText

@@ -23,6 +23,8 @@ import { ActivityIndicator } from "react-native-paper";
 import { styles } from "./styles";
 import CustomBackButton from "screens/youScreen/components/CustomBackButton";
 import moment from "moment";
+import { analytics } from "services/analytics";
+import { useSegment } from "hooks/useSegment";
 
 const FormDownload: React.FC = () => {
   const userdata = useRecoilValue<any>(UserInfo);
@@ -30,6 +32,7 @@ const FormDownload: React.FC = () => {
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const language = useRecoilValue(LanguageData);
   const [formDataList, setFormDataList] = useState<any>(null);
+  const { Segment } = useSegment();
   const [getFormUserAnswers, { data, loading, error }] = useLazyQuery(
     GET_FORMS_ANSWERS,
     {
@@ -51,39 +54,38 @@ const FormDownload: React.FC = () => {
     if (data && !loading) {
       let arrayIs: any = [];
       data?.memberships?.nodes?.map(({ entity }: any) => {
-        entity?.formsByOwnerId?.nodes?.map((item: any) => {
-          item?.userForms?.nodes?.map((value: any) => {
-            arrayIs.push({ ...value });
-          });
-        });
-      });
-
-      const finalArray: any = [];
-      const uniqueList = [
-        ...new Set(arrayIs?.map((value: any) => value?.formId)),
-      ];
-
-      uniqueList?.map((item) => {
-        let emptyArray: any = [];
-        arrayIs?.map((formData: any) => {
-          if (formData?.formId === item) {
-            emptyArray.push(formData);
+        entity?.actionsByOwnerId?.nodes?.map((item: any) => {
+          if (item?.userActions?.totalCount > 0) {
+            arrayIs.push({ ...item });
           }
         });
-        finalArray.push({ nodes: [...emptyArray], formId: item });
       });
-      setFormDataList(finalArray);
+      setFormDataList(arrayIs);
     }
   }, [data, loading]);
 
-  function getFormattedDate(date:any) {
+  function getFormattedDate(date: any) {
     let year = date?.getFullYear();
     let month = (1 + date?.getMonth())?.toString();
-    month = month?.length > 1 ? month : '0' + month;
+    month = month?.length > 1 ? month : "0" + month;
     let day = date?.getDate()?.toString();
-    day = day?.length > 1 ? day : '0' + day;
-    return month + '-' + day + '-' + year;
+    day = day?.length > 1 ? day : "0" + day;
+    return month + "-" + day + "-" + year;
   }
+
+  const formExportAnalytics = (formData: any) => {
+    analytics.track("export_data", {
+      action_name: formData?.name,
+      action_owner: formData?.owner?.displayName,
+    });
+    Segment?.cio?.track(loggedInUserId, {
+      name: "export_data",
+      data: {
+        action_name: formData?.name,
+        action_owner: formData?.owner?.displayName,
+      },
+    });
+  };
 
   const Share = (formData: any) => {
     let result: any = {};
@@ -91,41 +93,58 @@ const FormDownload: React.FC = () => {
     let formName;
     let ws;
     let wb;
-    if (formData?.nodes?.length > 0) {
-      formData?.nodes?.map((item: any) => {
-        result = {};
-        const uniqueOrderList = [
-          ...new Set(item?.form?.formQuestions?.nodes?.map((value: any) => value?.questionId)),
-        ];
-        let emptyString:any = "";
-        uniqueOrderList?.map((uniqueQuestionId:any)=>{
-          item?.userAnswers?.nodes?.map((item:any)=>{
-            if(uniqueQuestionId === item?.question?.id){
-              let dataIs = Object?.keys(result);
-              let exist = dataIs?.find((keyName:any)=> keyName === item?.question?.label);
-              if(exist){
-                emptyString = emptyString + " "
-                result[`${item?.question?.label}${emptyString}`] = item?.text;
-              }else{
-                result[`${item?.question?.label}`] = item?.text;
-              }
-            }
-          })
+    let actionItemRecord: any;
+    if (formData?.userActions?.totalCount > 0) {
+      formData?.userActions?.nodes?.map((item: any) => {
+        actionItemRecord = {};
+        item?.userActionItems?.nodes?.map((actionItemData:any)=>{
+          if(actionItemData?.userForms?.totalCount > 0){
+            actionItemData?.userForms?.nodes?.map((formResult: any) => {
+              result = {
+                "Form Name": formResult?.form?.name
+              };
+              const uniqueOrderList = [
+                ...new Set(formResult?.form?.formQuestions?.nodes?.map((value: any) => value?.questionId)),
+              ];
+              let emptyString:any = "";
+              uniqueOrderList?.map((uniqueQuestionId:any)=>{
+                formResult?.userAnswers?.nodes?.map((item:any)=>{
+                  if(uniqueQuestionId === item?.question?.id){
+                    let dataIs = Object?.keys(result);
+                    let exist = dataIs?.find((keyName:any)=> keyName === item?.question?.label);
+                    if(exist){
+                      emptyString = emptyString + " "
+                      result[`${item?.question?.label}${emptyString}`] = item?.text;
+                    }else{
+                      result[`${item?.question?.label}`] = item?.text;
+                    }
+                  }
+                })
+              })
+              actionItemRecord = {...actionItemRecord,...result};
+            });
+          }else{
+            actionItemRecord[`${actionItemData?.actionItem?.name}/complete`] = actionItemData?.complete;
+            actionItemRecord[`${actionItemData?.actionItem?.name}/Photo`] = actionItemData?.image?.url;
+            actionItemRecord[`${actionItemData?.actionItem?.name}/Photo Location`] = actionItemData?.location ? actionItemData?.location?.x + "," + actionItemData?.location?.y: "";  
+          }
         })
         finalResult.push({
-          "Data/time of submission": moment(item?.updatedAt).format(
+          "Action Name": formData?.name,
+          "Date action taken": moment(item?.updatedAt).format(
             "MM/DD/YYYY - LT"
           ),
-          UserFormId: item?.id,
-          ...result,
+          "Action status verified": item?.verified,
+          "Action status rejected": item?.rejected,
+          ...actionItemRecord,
+          "User Action id": item?.id
         });
       });
-      
-      formName =
-        formData?.nodes[0]?.form?.name?.split(" ")?.join("-") || "FormList";
-      if (formName?.length > 31) {
-        formName = formName?.substring(0, 31);
+      formName = formData?.name?.split(" ")?.join("-") || "FormList";
+      if (formName?.length > 10) {
+        formName = formName?.substring(0, 10);
       }
+      formExportAnalytics(formData);
       ws = XLSX.utils.json_to_sheet(finalResult);
       wb = XLSX.utils.book_new();
       XLSX.utils.book_append_sheet(wb, ws, formName);
@@ -133,8 +152,9 @@ const FormDownload: React.FC = () => {
         type: "base64",
         bookType: "xlsx",
       });
-      const Current_Date = getFormattedDate(new Date())
-      const uri = FileSystem.cacheDirectory + `FormSubmissions-${Current_Date}.xlsx`;
+      const Current_Date = getFormattedDate(new Date());
+      const uri =
+        FileSystem.cacheDirectory + `${Current_Date}-Export-for-${formName}.csv`;
       FileSystem.writeAsStringAsync(uri, wbout, {
         encoding: FileSystem.EncodingType.Base64,
       });
@@ -182,11 +202,11 @@ const FormDownload: React.FC = () => {
           }
         />
         <ScrollView
-          style={{ marginTop: 100, flexGrow:1 }}
+          style={{ marginTop: 100, flexGrow: 1 }}
           showsVerticalScrollIndicator={false}
         >
           <Text style={[styles.formHeader, { marginVertical: 15 }]}>
-            {LanguageTranslation("FORMS_DOWNLOAD", language)}
+            {LanguageTranslation("ACTION_EXPORT", language)}
           </Text>
           <View style={styles.formInner}>
             <View
@@ -196,15 +216,13 @@ const FormDownload: React.FC = () => {
                 formDataList?.map((item: any) => {
                   return (
                     <View
-                      key={item?.formId}
+                      key={item?.id}
                       style={{ marginHorizontal: 26, marginTop: 20 }}
                     >
-                      <Text style={styles.formTitle}>
-                        {item?.nodes[0]?.form?.name}
-                      </Text>
+                      <Text style={styles.formTitle}>{item?.localeStrings?.name}</Text>
                       <Button
                         style={styles.formButtonHeight}
-                        label={"Export"}
+                        label={LanguageTranslation("EXPORT", language)}
                         onPress={() => Share(item)}
                       />
                       <View style={styles.formBorder} />

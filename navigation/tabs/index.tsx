@@ -153,9 +153,10 @@ export default function BottomTabNavigator({ navigation }) {
         />
         {IsPartnerTrackAvaiable && (
           <BottomTab.Screen
-            name={`${LanguageTranslation("PARTNERS", language) ||
-              "Partners"
-              }`}
+            name={`${
+              LanguageTranslation("NAVBAR_PARTNERS_BUTTON", language) ||
+              "PARTNERS"
+            }`}
             component={PartnersNavigator}
             listeners={{
               tabPress: () => {
@@ -171,8 +172,8 @@ export default function BottomTabNavigator({ navigation }) {
               tabBarHideOnKeyboard: true,
               headerShown: false,
               tabBarIcon: ({ focused }) =>
-                focused ? <Partners/> : <PartnersActive/>,
-              title: LanguageTranslation("PARTNERS", language),
+                focused ? <PartnersActive /> : <Partners />,
+              title: LanguageTranslation("NAVBAR_PARTNERS_BUTTON", language),
             }}
           />
         )}

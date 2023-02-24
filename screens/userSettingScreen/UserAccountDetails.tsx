@@ -70,13 +70,14 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
   const [userAddressUpdateId, setUserAddressUpdateId] = useState();
   const loggedInUserId = useRecoilValue(LoggedInUserId);
 
-  const { data: userData, loading: loadingUserData } = useQuery(
+  const { data: userData,error: userError, loading: loadingUserData } = useQuery(
     CURRENT_USER_DATA,
     {
       fetchPolicy: "network-only",
     }
   );
-  const { data: userAddressData } = useQuery(GET_USER_ADDRESS, {
+
+  const { data: userAddressData, error: UserAddress } = useQuery(GET_USER_ADDRESS, {
     variables: { userId: loggedInUserId },
     fetchPolicy: "network-only",
   });
@@ -89,6 +90,7 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
           latitude: userData?.getCurrentUser?.userSetting?.location?.x,
           longitude: userData?.getCurrentUser?.userSetting?.location?.y,
         };
+        console.log(userData?.getCurrentUser?.userSetting?.location?.x);
         const place = await Location.reverseGeocodeAsync(keys);
         let addressLineOne =
           place[0]?.name + "," + place[0]?.city + "," + place[0]?.country;
@@ -180,25 +182,27 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
 
   useEffect(() => {
     if (userData && userAddressData) {
-      if (userAddressData?.user?.addressesByOwnerId?.nodes?.length <= 0) {
-        createUserAddressFun();
-        return;
+      // if (userAddressData?.user?.addressesByOwnerId?.nodes?.length <= 0) {
+      //   createUserAddressFun();
+      //   return;
+      // }
+      if(userData?.getCurrentUser?.userSetting?.location){
+        let location = {
+          lat: userData?.getCurrentUser?.userSetting?.location?.x,
+          lng: userData?.getCurrentUser?.userSetting?.location?.y,
+        };
+        setCoordinates(location);
+        setSelectedAddress(
+          userAddressData?.user?.addressesByOwnerId?.nodes[0]?.addressLine1 +
+            "," +
+            userAddressData?.user?.addressesByOwnerId?.nodes[0]?.countyProvince +
+            "," +
+            userAddressData?.user?.addressesByOwnerId?.nodes[0]?.state 
+        );
       }
-      let location = {
-        lat: userData?.getCurrentUser?.userSetting?.location?.x,
-        lng: userData?.getCurrentUser?.userSetting?.location?.y,
-      };
-      setCoordinates(location);
       setFirstName(userData?.getCurrentUser?.userSetting?.firstName);
       setLastName(userData?.getCurrentUser?.userSetting?.lastName);
       setEmail(userData?.getCurrentUser?.emailsByOwnerId?.nodes[0]?.email);
-      setSelectedAddress(
-        userAddressData?.user?.addressesByOwnerId?.nodes[0]?.addressLine1 +
-          "," +
-          userAddressData?.user?.addressesByOwnerId?.nodes[0]?.countyProvince +
-          "," +
-          userAddressData?.user?.addressesByOwnerId?.nodes[0]?.state
-      );
       setUserAddressUpdateId(
         userAddressData?.user?.addressesByOwnerId?.nodes[0]?.id
       );
@@ -209,7 +213,7 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
         userData?.getCurrentUser?.userSetting?.location?.y
       );
     }
-  }, [userData, loadingUserData, userAddressData]);
+  }, [userData, loadingUserData]);
 
   const handleSettingNavigation = () => {
     navigation.goBack();
@@ -224,20 +228,37 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
       return;
     }
     setLoading(true);
-    await updateUserAddress({
-      variables: {
-        addressLine3: addressLine3,
-        county: countyProvince,
-        city: cityNameIs,
-        state: stateName,
-        addressLine1: addressLine1 === "" ? selectedAddress : addressLine1,
-        ownerId: userData?.getCurrentUser?.id,
-        postCode: zipCode,
-        updateAddressId: userAddressUpdateId,
-        other: apt,
-      },
-      refetchQueries: [GET_PROGRAM_TRACKS],
-    });
+
+    if(userData?.getCurrentUser?.userSetting?.location){
+      await updateUserAddress({
+        variables: {
+          addressLine3: addressLine3,
+          county: countyProvince,
+          city: cityNameIs,
+          state: stateName,
+          addressLine1: addressLine1 === "" ? selectedAddress : addressLine1,
+          ownerId: userData?.getCurrentUser?.id,
+          postCode: zipCode,
+          updateAddressId: userAddressUpdateId,
+          other: apt,
+        },
+        refetchQueries: [GET_PROGRAM_TRACKS],
+      });
+    }else{
+      await createUserAddress({
+        variables: {
+          addressLine3: addressLine3,
+          county: countyProvince,
+          city: cityNameIs,
+          state: stateName,
+          ownerId: loggedInUserId,
+          postCode: userData?.getCurrentUser?.userSetting?.zip?.toString(),
+          addressLine1: addressLine1 === "" ? selectedAddress : addressLine1,
+          other: apt,
+        },
+        refetchQueries: [GET_USER_ADDRESS],
+      });
+    }
     await updateProfileData({
       variables: {
         userSettingId: userData?.getCurrentUser?.userSetting?.id,

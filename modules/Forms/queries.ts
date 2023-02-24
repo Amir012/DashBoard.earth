@@ -28,40 +28,79 @@ export const GET_FORMS_ANSWERS = gql`
       totalCount
       nodes {
         entity {
-          formsByOwnerId {
+          actionsByOwnerId {
             totalCount
             nodes {
+              localeStrings{
+                name
+              }
               name
-              ownerId
-              userForms(condition: { complete: true },orderBy:UPDATED_AT_DESC) {
+              owner{
+                displayName
+              }
+              id
+              userActions(condition: { complete: true } orderBy: UPDATED_AT_DESC) {
                 totalCount
                 nodes {
-                  user {
-                    displayName
-                  }
-                  updatedAt
-                  owner {
-                    displayName
-                  }
                   id
-                  formId
-                  form {
+                  action {
                     name
-                    formQuestions(orderBy:QUESTION_ORDER_ASC) {
-                      nodes {
-                        questionId
-                        questionOrder
-                      }
-                    }
                   }
-                  userAnswers(orderBy: UPDATED_AT_DESC) {
+                  verified
+                  complete
+                  rejected
+                  updatedAt
+                  userActionItems {
+                    totalCount
                     nodes {
-                      text
-                      question {
-                        id
-                        label
+                      actionItem {
                         name
-                        questionPrompt
+                        itemType {
+                          name
+                        }
+                      }
+                      image
+                      complete
+                      location {
+                        x
+                        y
+                      }
+                      userForms(
+                        condition: { complete: true }
+                        orderBy: UPDATED_AT_DESC
+                      ) {
+                        totalCount
+                        nodes {
+                          user {
+                            displayName
+                          }
+                          updatedAt
+                          owner {
+                            displayName
+                          }
+                          id
+                          formId
+                          form {
+                            name
+                            formQuestions(orderBy: QUESTION_ORDER_ASC) {
+                              nodes {
+                                questionId
+                                questionOrder
+                              }
+                            }
+                          }
+                          userAnswers(orderBy: UPDATED_AT_DESC) {
+                            nodes {
+                              text
+                              question {
+                                id
+                                label
+                                name
+                                questionPrompt
+                              }
+                            }
+                          }
+                        }
                       }
                     }
                   }

@@ -109,6 +109,7 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
               if (actionValue?.actionItem?.selfVerifiable === false) {
                 verfiy.push({
                   trackName: value?.track?.name,
+                  object: value?.object,
                   userActionId: value?.id,
                   ...value,
                 });
@@ -154,7 +155,7 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
       group_name: getLocaleLeaderGroupName || "",
       action_title: actionData?.action?.localeStrings?.title,
       action_name: actionData?.action?.name,
-      object_track_name: "",
+      object_track_name: actionData?.object?.track?.name || "",
       user_action_id: actionData?.id,
       user_action_verification_id:
         response?.data?.createUserActionVerification?.userActionVerification
@@ -176,7 +177,7 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
         group_name: getLocaleLeaderGroupName || "",
         action_title: actionData?.action?.localeStrings?.title,
         action_name: actionData?.action?.name,
-        object_track_name: "",
+        object_track_name: actionData?.object?.track?.name || "",
         user_action_id: actionData?.id,
         user_action_verification_id:
           response?.data?.createUserActionVerification?.userActionVerification

@@ -12,6 +12,7 @@ import {
   GET_TRACK_TYPES,
   USER_LOCATION_TYPE,
 } from "modules/Actions";
+import global from "services/global";
 import { useLazyQuery, useQuery } from "@apollo/client";
 import {
   GET_GROUPS,
@@ -180,6 +181,7 @@ const PathOnboarding: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     if (languageData && !languageLoading) {
+      global.allPathJoinedClicked = true;
       setMemberShipSource("all paths")
       setLanguageData(languageData);
     }

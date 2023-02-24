@@ -75,10 +75,8 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
   const [success, setSuccess] = useState<any>(false);
   const [userAnswers, setuserAnswers] = useState<any>([]);
   const sheetRef = useRef<any>();
-  const { Segment } = useSegment();
-  const [tempQuestionsList, setTempQuestionsList] =
     useState<any>(questionsList);
-  const [textQuestion, setTextQuestions] = useState<any>([]);
+  const [completeQuestionsList, setCompleteQuestionsList] = useState<any>([]);
   const [pageTitileLable, setPageTitileLable] = useState<any>("");
   const [pageDescriptionLable, setPageDescriptionLable] = useState<any>("");
   const [currentPageNum, setcurrentPageNum] = useState<any>(0);
@@ -356,12 +354,11 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
       setChoiceValue([]);
       let fillByUserNew: any = [];
       let fillByUserMultipleChoice: any = [];
-      let multiplAndBoxArray: any = [];
       let isRequiredInput: any = [];
       let isRequired: any = [];
       setcurrentPageNum(pageNumber);
       let tempArray: any = [];
-      let textQuestions: any = [];
+      let text_and_multiple_Questions: any = [];
       let firstTitle = false;
       let pagesSepratingArray: any = [];
       let InputValueNew: any = [];
@@ -408,7 +405,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
             "long-text",
           ].includes(item?.question?.questionType?.slug.trim())
         ) {
-          textQuestions.push({
+          text_and_multiple_Questions.push({
             ...item?.question,
             questionPrompt: item?.question?.localeStrings?.questionPrompt,
             pageTitle: item?.pageTitle,
@@ -418,11 +415,6 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
           checkBoxValue.push({
             checked: false,
             label: item?.question?.label,
-          });
-          multiplAndBoxArray.push({
-            ...item,
-            questionPrompt: item?.question?.localeStrings?.questionPrompt,
-            pageTitle: item?.pageTitle,
           });
         }
         if (
@@ -441,7 +433,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
           item?.question?.template?.values?.nodes?.length > 0
         ) {
           count++;
-          item?.question?.template?.userQuestionTemplateAnswers?.nodes?.find(
+          let dataIs = item?.question?.template?.userQuestionTemplateAnswers?.nodes?.find(
             (value: any) => {
               if (value?.answer !== "") {
                   updateAutoAnswersRecord(value?.answer, item?.question?.id);
@@ -451,7 +443,11 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
                 };              
               }
           );          
-          multiplAndBoxArray.push({
+          InputValueNew.push({
+            text: item?.question?.values?.nodes[0]?.text || dataIs?.answer,
+            label: item?.question?.label,
+          });
+          text_and_multiple_Questions.push({
             ...item,
             questionPrompt: item?.question?.localeStrings?.questionPrompt,
             pageTitle: item?.pageTitle,
@@ -512,8 +508,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
 
       setInputError([]);
       setCompulsoryInput(isRequired);
-      setTempQuestionsList(multiplAndBoxArray);
-      setTextQuestions(textQuestions);
+      setCompleteQuestionsList(text_and_multiple_Questions);
       SetmultipleChoiceCounter(count);
       setCheckBoxValue(checkBoxValue);
       setInputValue(InputValueNew);
@@ -581,6 +576,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
         questions?.questionType?.slug === "phone-number"
       ) {
         if (validData(questions?.questionType?.slug, data?.text)) {
+          inputError[i] = ``;
           updateUserAnswer({
             variables: {
               formId,
@@ -609,7 +605,6 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
     ListItems: any,
     label: any,
     question: any,
-    i: any
   ) => {
     if (isKeyboardOpen) {
       Keyboard?.dismiss();
@@ -762,7 +757,6 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
           id,
         },
       });
-      // choiceValue.push({ text, label: Label });
     }
     setCheckBoxValue([...checkBoxValue]);
   };
@@ -824,11 +818,129 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
                     {pageDescriptionLable}
                   </Text>
                 )}
-                {textQuestion.map((item: any, i: any) => {
-                  const { questionOrder, question } = item;
+
+                {completeQuestionsList?.map((item:any, i: any)=> {
+                  const { question } = item;
                   const Error = inputError[i];
                   return (
-                    <View key={item?.id}>
+                    <>
+                      {item?.question?.questionType?.slug ===
+                      "multiple-choice" ? (
+                        <View>
+                          {item?.questionPrompt && (
+                            <Text style={styles.questionPromptText}>
+                              {item?.questionPrompt}
+                            </Text>
+                          )}
+                          <TouchableOpacity
+                            onPress={() => {
+                              handleMultipleItems(
+                                item?.question?.id,
+                                item?.question?.template?.values?.nodes,
+                                item?.question?.localeStrings?.label,
+                                item?.question
+                              );
+                            }}
+                          >
+                            <Text style={{ marginBottom: 3, marginTop: 17 }}>
+                              {item?.question?.localeStrings?.label}
+                            </Text>
+                            <Center
+                              style={{
+                                borderColor: Colors.primaryGround900,
+                                borderRadius: 5,
+                                borderWidth: 0.5,
+                                flexDirection: "row",
+                                paddingTop: 0,
+                                margin: 0,
+                              }}
+                            >
+                              <Input
+                                editable={false}
+                                placeholder={`select ${item?.question?.localeStrings?.label}`}
+                                InputRightElement={
+                                  <AntDesign
+                                    style={{ marginRight: 13 }}
+                                    name="caretdown"
+                                    size={12}
+                                    color={Colors.primaryGround900}
+                                  />
+                                }
+                                onTouchStart={() => {
+                                  handleMultipleItems(
+                                    item?.question?.id,
+                                    item?.question?.template?.values?.nodes,
+                                    item?.question?.localeStrings?.label,
+                                    item?.question,
+                                  );
+                                }}
+                                style={{
+                                  color: Colors.primaryGround900,
+                                  marginTop: 10,
+                                  fontSize: 15,
+                                  marginBottom: 10,
+                                }}
+                                value={choiceValuehandling(
+                                  item?.question
+                                )}
+                              />
+                            </Center>
+                          </TouchableOpacity>
+                          <Modal
+                            animationType={"slide"}
+                            transparent={false}
+                            onRequestClose={() => setVisible(false)}
+                            visible={visible}
+                          >
+                            <View
+                              style={{
+                                borderRadius: 20,
+                                width: "100%",
+                                height: "100%",
+                              }}
+                            >
+                              <YardAvailableTrees
+                                label={label}
+                                questionId={QuestionId}
+                                choiceValue={choiceValue}
+                                clearSelection={(itemData: any) =>
+                                  handleClearItem(itemData)
+                                }
+                                species={choiceListItems || []}
+                                setVisible={setVisible}
+                                onPress={(itemData: any) =>
+                                  handleItemsValue(itemData, item)
+                                }
+                              />
+                            </View>
+                          </Modal>
+                        </View>
+                      ) 
+                    :
+                    <>
+                      {question?.questionType?.slug === "checkbox" ? (
+                        <View style={styles.checked}>
+                          <Checkbox.Android
+                            onClick={() =>
+                              handleCheckBox(userAnswers, question, i)
+                            }
+                            isChecked={CheckValuehandling(question?.label)}
+                            checkBoxColor={Colors.boldGreenGround}
+                            style={styles.checkbox}
+                          />
+                          <Text
+                            style={{
+                              flex: 1,
+                              flexWrap: "wrap",
+                              color: Colors.primaryGround900,
+                              marginTop: 20,
+                            }}
+                          >
+                            {question?.localeStrings?.questionPrompt}
+                          </Text>
+                        </View>
+                      ) : 
+                      <View key={item?.id}>
                       {item?.questionPrompt && (
                         <Text style={styles.questionPromptText}>
                           {item?.questionPrompt}
@@ -889,141 +1001,11 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
                         </Text>
                       )}
                     </View>
-                  );
-                })}
-                <FlatList
-                  data={tempQuestionsList || []}
-                  contentContainerStyle={{ paddingBottom: 33 }}
-                  showsVerticalScrollIndicator={false}
-                  keyExtractor={(item) => item?.question?.id}
-                  renderItem={({ item, index }) => (
-                    <>
-                      {item?.question?.questionType?.slug ===
-                      "multiple-choice" ? (
-                        <View>
-                          {item?.questionPrompt && (
-                            <Text style={styles.questionPromptText}>
-                              {item?.questionPrompt}
-                            </Text>
-                          )}
-                          <TouchableOpacity
-                            onPress={() => {
-                              handleMultipleItems(
-                                item?.question?.id,
-                                item?.question?.template?.values?.nodes,
-                                item?.question?.localeStrings?.label,
-                                item?.question,
-                                index
-                              );
-                            }}
-                          >
-                            <Text style={{ marginBottom: 3, marginTop: 17 }}>
-                              {item?.question?.localeStrings?.label}
-                            </Text>
-                            <Center
-                              style={{
-                                borderColor: Colors.primaryGround900,
-                                borderRadius: 5,
-                                borderWidth: 0.5,
-                                flexDirection: "row",
-                                paddingTop: 0,
-                                margin: 0,
-                              }}
-                            >
-                              <Input
-                                editable={false}
-                                placeholder={`select ${item?.question?.localeStrings?.label}`}
-                                InputRightElement={
-                                  <AntDesign
-                                    style={{ marginRight: 13 }}
-                                    name="caretdown"
-                                    size={12}
-                                    color={Colors.primaryGround900}
-                                  />
-                                }
-                                onTouchStart={() => {
-                                  handleMultipleItems(
-                                    item?.question?.id,
-                                    item?.question?.template?.values?.nodes,
-                                    item?.question?.localeStrings?.label,
-                                    item?.question,
-                                    index
-                                  );
-                                }}
-                                style={{
-                                  color: Colors.primaryGround900,
-                                  marginTop: 10,
-                                  fontSize: 15,
-                                  marginBottom: 10,
-                                }}
-                                value={choiceValuehandling(
-                                  item?.question
-                                )}
-                              />
-                            </Center>
-                          </TouchableOpacity>
-                          <Modal
-                            animationType={"slide"}
-                            transparent={false}
-                            onRequestClose={() => setVisible(false)}
-                            visible={visible}
-                          >
-                            <View
-                              style={{
-                                borderRadius: 20,
-                                width: "100%",
-                                height: "100%",
-                              }}
-                            >
-                              <YardAvailableTrees
-                                label={label}
-                                questionId={QuestionId}
-                                choiceValue={choiceValue}
-                                clearSelection={(itemData: any) =>
-                                  handleClearItem(itemData)
-                                }
-                                species={choiceListItems || []}
-                                setVisible={setVisible}
-                                onPress={(itemData: any) =>
-                                  handleItemsValue(itemData, item)
-                                }
-                              />
-                            </View>
-                          </Modal>
-                        </View>
-                      ) : null}
+                    }
                     </>
-                  )}
-                />
-
-                {tempQuestionsList?.map((item: any, i: any) => {
-                  const { question } = item;
-                  return (
-                    <View key={question?.id}>
-                      {question?.questionType?.slug === "checkbox" ? (
-                        <View style={styles.checked}>
-                          <Checkbox.Android
-                            onClick={() =>
-                              handleCheckBox(userAnswers, question, i)
-                            }
-                            isChecked={CheckValuehandling(question?.label)}
-                            checkBoxColor={Colors.boldGreenGround}
-                            style={styles.checkbox}
-                          />
-                          <Text
-                            style={{
-                              flex: 1,
-                              flexWrap: "wrap",
-                              color: Colors.primaryGround900,
-                              marginTop: 20,
-                            }}
-                          >
-                            {question?.localeStrings?.questionPrompt}
-                          </Text>
-                        </View>
-                      ) : null}
-                    </View>
-                  );
+                    }
+                    </>
+                  )
                 })}
 
                 {!commitToCareAction && !infoWholeImage ? (

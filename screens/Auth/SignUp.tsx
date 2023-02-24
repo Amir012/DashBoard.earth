@@ -49,6 +49,7 @@ import {
 } from "../../services/state";
 import { BranchEvent } from "react-native-branch";
 import Constants from "expo-constants";
+import { actionItemAnalytics } from "./component/AnalyticsFunction";
 interface Props {
   navigation: any;
   route: any;
@@ -142,6 +143,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
       .catch((error) => {
         if (error?.message === "PASSWORD_INSECURE") {
           Alert.alert("Password is Insecure");
+          setLoading(false);
         }
       })
       .then((response: any) => {
@@ -221,7 +223,10 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             const localStoreLanguage = await AsyncStorage.getItem("Language");
             analytics.identify(userId);
             analytics.alias("create_alias", userId);
-            if (ParamsList?.trackId || ParamsList?.actionId) {
+            if (ParamsList?.orgHomePage || ParamsList?.trackId || ParamsList?.actionId) {
+              actionItemAnalytics(ParamsList, userId, email);
+            }
+            if (ParamsList?.orgHomePage || ParamsList?.trackId || ParamsList?.actionId) {
               analytics.track("branch - account creation");
               let params: any = {
                 alias: "my custom alias for branch",

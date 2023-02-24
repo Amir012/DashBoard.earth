@@ -95,10 +95,10 @@ const SocialCard: React.FC<Props> = ({ data, navigation, trackName }) => {
         <>
           <View style={styles.socialMargin}>
             <Text style={styles.socialTitle}>
-              {LanguageTranslation("Comunity_Feed_Title", language)}
+              {LanguageTranslation("COMMUNITY_FEED_TITLE", language[0])}
             </Text>
             <Text style={styles.socialDes}>
-              {LanguageTranslation("Comunity_Feed_Sub_Title", language)}
+              {LanguageTranslation("COMMUNITY_FEED_SUB_TITLE", language[0])}
             </Text>
           </View>
           <Swiper

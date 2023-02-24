@@ -8,7 +8,6 @@ import {
   TouchableOpacity,
   BackHandler,
   Platform,
-  Dimensions,
 } from "react-native";
 import {
   BranchParamsList,
@@ -149,7 +148,21 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
         userId: userID,
         id: Id,
       },
-    }).then((response) => {
+    })
+    await createUserAddress({
+      variables: {
+        addressLine3: "200 N Spring St, Los Angeles",
+        county: "United States",
+        city: "Los Angeles",
+        state: "California",
+        ownerId: userID,
+        postCode: "90012",
+        addressLine1: "200 N Spring St, Los Angeles, CA 90012, USA",
+        other: apt,
+      },
+      refetchQueries: [GET_USER_ADDRESS],
+    })
+      .then((response) => {
       getUserLocation({ variables: { userId: userID } });
     });
   };
@@ -550,15 +563,6 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
               }}
             />
           </View>
-          <TouchableOpacity
-            onPress={() => setVisible(true)}
-            style={styles.SkipAdressContainer}
-          >
-            <Text style={styles.SkipAdress}>
-              {LanguageTranslation("ADDRESS_SKIP_BUTTON", language) ||
-                "skip for now"}
-            </Text>
-          </TouchableOpacity>
           <Modal
             animationType="slide"
             transparent={true}
@@ -580,7 +584,13 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
                 </Text>
 
                 <TouchableOpacity
-                  onPress={() => skipLoction()}
+                  onPress={() => {
+                    analytics.track("address_skipped");
+                    Segment?.cio?.track(loggedInUserId, {
+                      name: "address_skipped",
+                    });
+                    skipLoction();
+                  }}
                   style={styles.okButton}
                 >
                   <Text style={styles.okay}>
@@ -596,6 +606,16 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
           {zipError !== "" && (
             <Text style={styles.zipErrorText}>{zipError}</Text>
           )}
+          <TouchableOpacity
+            disabled={uploadingImage}
+            onPress={() => setVisible(true)}
+            style={styles.SkipAdressContainer}
+          >
+            <Text style={styles.SkipAdress}>
+              {LanguageTranslation("ADDRESS_SKIP_BUTTON", language) ||
+                "skip for now"}
+            </Text>
+          </TouchableOpacity>
           <TouchableOpacity onPress={handleNonResident}>
             <Text style={styles.LaAddressSubTitle}>
               {LanguageTranslation("NOT_AN_LA_RESIDENT", language)}

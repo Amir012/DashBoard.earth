@@ -92,7 +92,7 @@ const MoreInfoActionDetail: React.FC<Props> = ({ navigation, route }) => {
           <Markdown style={mdStyles}>{stepData?.localeStrings?.richDescription ?? ''}</Markdown>
           <Button
             style={{ margin: 10, backgroundColor: Colors.lightGreen }}
-            label={stepData?.localeStrings?.completedButtonText ?? 'Got it'}
+            label={stepData?.localeStrings?.completedButtonText ?? ' '}
             onPress={handleGetStarted}
           />
         </View>
