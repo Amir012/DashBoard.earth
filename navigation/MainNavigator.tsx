@@ -43,6 +43,7 @@ import Colors from "constants/Colors";
 import * as Notifications from "expo-notifications";
 import NetInfo from "@react-native-community/netinfo";
 import { branchLinkFollowedAnonymous } from "screens/Auth/component/AnalyticsFunction";
+import { useSegment } from "hooks/useSegment";
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -67,6 +68,7 @@ export const MainNavigation = ({ navigation }) => {
   const setBranchParams = useSetRecoilState(BranchParamsList);
   const getBranchParams = useRecoilValue(BranchParamsList);
   const setLanguageData = useSetRecoilState(LanguageData);
+  const {Segment} = useSegment();
   const setUserSavedLocationWithBound = useSetRecoilState(
     UserSavedLocationWithBound
   );

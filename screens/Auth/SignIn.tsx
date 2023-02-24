@@ -290,13 +290,11 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
     if (availAblePartnerTrack) {
       if (availAblePartnerTrack?.tracks?.totalCount > 0) {
         setPartnerTrackAvaiable(true);
-        setLoading(false);
-        navigation.replace("Root");
       } else {
         setPartnerTrackAvaiable(false);
-        setLoading(false);
-        navigation.replace("Root");
       }
+      setLoading(false);
+      navigation.replace("Root");
     }
   }, [availAblePartnerTrack]);
 
@@ -368,13 +366,15 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
         let permission: any;
         let token: any = "";
         let platform: any = Platform.OS;
-        try {
-          permission = await Notifications?.requestPermissionsAsync();
-          console.log(permission, " permission");
-          token = (await Notifications?.getDevicePushTokenAsync()).data;
-          console.log(token, " token");
-        } catch (error) {
-          console.log(token, " token");
+        if(!__DEV__){
+          try {
+            permission = await Notifications?.requestPermissionsAsync();
+            console.log(permission, " permission");
+            token = (await Notifications?.getDevicePushTokenAsync()).data;
+            console.log(token, " token");
+          } catch (error) {
+            console.log(token, " token");
+          }
         }
         if (permission?.status === "granted") {
           analytics.getPeople().set({ notifications_setting: "yes" });
