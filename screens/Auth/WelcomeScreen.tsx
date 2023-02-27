@@ -370,7 +370,6 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
           previousScreen: "WelcomeScreen",
         });
       }
-      setUploadingImage(false);
     })();
   };
 
