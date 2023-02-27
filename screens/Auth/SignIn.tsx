@@ -121,6 +121,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
               token?.accessToken
           );
           const { email } = await response.json();
+          setEmail(email || "");
           EMAIL = email;
         }
         await Profile.getCurrentProfile().then(function (currentProfile) {
@@ -234,6 +235,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
     try {
       await GoogleSignin.hasPlayServices();
       const userInfo = await GoogleSignin.signIn();
+      setEmail(userInfo?.user?.email || "");
       SocialLogin({
         variables: {
           email: userInfo?.user?.email || "",
