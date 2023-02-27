@@ -5,6 +5,7 @@ import PathTabBar from "./Tabs/PathTabBar";
 import MyPathTab from "./Tabs/MyPathTab";
 import MorePathTab from "./Tabs/MorePathTab";
 import { styles } from "./styles";
+import global from '../../services/global'
 import {
   useRecoilState,
   useRecoilValue,
@@ -372,10 +373,9 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
   useEffect(() => {
     if (hasBranchDeepLinkValue === false) {
       (async () => {
-        if(loggedInUserId){
-          if (ParamsList?.orgHomePage || ParamsList?.trackId || ParamsList?.actionId) {
+        if(loggedInUserId && !global?.pathLinkFollowed){
+          global.pathLinkFollowed = true;
             branchLinkFollowed(ParamsList, loggedInUserId, loggedInUserEmail,Segment);
-          }
         }
         let trackIdIS = ParamsList?.trackId;
         if (ParamsList?.trackId || ParamsList?.orgHomePage) {

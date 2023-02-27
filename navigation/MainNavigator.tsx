@@ -42,7 +42,10 @@ import {
 import Colors from "constants/Colors";
 import * as Notifications from "expo-notifications";
 import NetInfo from "@react-native-community/netinfo";
-import { branchLinkFollowedAnonymous } from "screens/Auth/component/AnalyticsFunction";
+import {
+  branchLinkFollowed,
+  branchLinkFollowedAnonymous,
+} from "screens/Auth/component/AnalyticsFunction";
 import { useSegment } from "hooks/useSegment";
 
 Notifications.setNotificationHandler({
@@ -68,7 +71,7 @@ export const MainNavigation = ({ navigation }) => {
   const setBranchParams = useSetRecoilState(BranchParamsList);
   const getBranchParams = useRecoilValue(BranchParamsList);
   const setLanguageData = useSetRecoilState(LanguageData);
-  const {Segment} = useSegment();
+  const { Segment } = useSegment();
   const setUserSavedLocationWithBound = useSetRecoilState(
     UserSavedLocationWithBound
   );
@@ -238,10 +241,8 @@ export const MainNavigation = ({ navigation }) => {
       // );
       // }
 
-      if(userId){
-        if (ParamsList?.orgHomePage || ParamsList?.trackId || ParamsList?.actionId) {
-          branchLinkFollowedAnonymous(ParamsList,Segment);
-        }
+      if (!userId) {
+        branchLinkFollowedAnonymous(ParamsList, Segment);
       }
       if (ParamsList?.data?.orgId || ParamsList?.orgId) {
         setLoading(true);
