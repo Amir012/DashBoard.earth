@@ -27,17 +27,17 @@ export const actionItemAnalytics = (
   });
   if (parmalist["+is_first_session"] === true) {
     analytics?.getPeople()?.set({
-      branch_feature: parmalist["~feature"],
-      branch_channel: parmalist["~channel"],
-      branch_campaign: parmalist["~campaign"],
-      branch_tags: parmalist["~tags"],
+      branch_feature: parmalist["~feature"] || "",
+      branch_channel: parmalist["~channel"] || "",
+      branch_campaign: parmalist["~campaign"] || "",
+      branch_tags: parmalist["~tags"] || "",
     });
     Segment?.cio?.identify(userId, {
       email: email,
-      branch_feature: parmalist["~feature"],
-      branch_channel: parmalist["~channel"],
-      branch_campaign: parmalist["~campaign"],
-      branch_tags: parmalist["~tags"],
+      branch_feature: parmalist["~feature"] || "",
+      branch_channel: parmalist["~channel"] || "",
+      branch_campaign: parmalist["~campaign"] || "",
+      branch_tags: parmalist["~tags"] || "",
     });
   }
 };

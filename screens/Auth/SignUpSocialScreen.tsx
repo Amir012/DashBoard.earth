@@ -41,7 +41,11 @@ import { useSegment } from "hooks/useSegment";
 import { CREATE_MEMBERSHIP_MUTATION, GET_ORGANIZATION } from "modules/Actions";
 import { ACCESS_TOKEN } from "services/storage";
 import CustomeLoadingButton from "components/CustomeLoadingButton";
-import { AVAILABLE_PATH, GET_USER_EMAIL, GET_USER_LOCATION } from "modules/Program";
+import {
+  AVAILABLE_PATH,
+  GET_USER_EMAIL,
+  GET_USER_LOCATION,
+} from "modules/Program";
 
 import {
   GoogleSignin,
@@ -174,7 +178,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
   );
 
   useEffect(() => {
-    if(availAblePartnerTrack){
+    if (availAblePartnerTrack) {
       if (availAblePartnerTrack?.tracks?.totalCount > 0) {
         setPartnerTrackAvaiable(true);
         setLoading(false);
@@ -207,9 +211,9 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
               ?.coordinates || [0, 0],
           },
         },
-      });         
+      });
       reloadingFalse();
-     }
+    }
   }, [locationData, locationLoading, userData]);
 
   useEffect(() => {
@@ -233,14 +237,14 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           loginResponse?.loginSocial?.apiToken ||
           loginResponse?.socialSignon?.result?.apitoken;
         analytics.identify(userId);
-        analytics.alias("create_alias", userId)
+        analytics.alias("create_alias", userId);
         await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
         await AsyncStorage.setItem("USER_ID", userId);
         await AsyncStorage.setItem("USER_EMAIL", email);
         const localStoreLanguage = await AsyncStorage.getItem("Language");
         if (localStoreLanguage) {
           Segment?.cio?.identify(userId, {
-            "language code": localStoreLanguage,
+            language_code: localStoreLanguage,
             email: email,
           });
         }
@@ -259,7 +263,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         let permission: any;
         let token: any = "";
         let platform: any = Platform.OS;
-        if(!__DEV__){
+        if (!__DEV__) {
           try {
             permission = await Notifications?.requestPermissionsAsync();
             console.log(permission, " permission");
@@ -583,8 +587,12 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         response?.registerSocial?.apiToken?.userId;
       if (response) {
         const localStoreLanguage = await AsyncStorage.getItem("Language");
-        if (ParamsList?.orgHomePage || ParamsList?.trackId || ParamsList?.actionId) {
-          actionItemAnalytics(ParamsList, userId, userEmail,Segment);
+        if (
+          ParamsList?.orgHomePage ||
+          ParamsList?.trackId ||
+          ParamsList?.actionId
+        ) {
+          actionItemAnalytics(ParamsList, userId, userEmail, Segment);
         }
         analytics.track("onboarding_account_created", {
           distinct_id: userId,
@@ -600,7 +608,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         });
         if (localStoreLanguage) {
           Segment?.cio?.identify(userId, {
-            "language code": localStoreLanguage,
+            language_code: localStoreLanguage,
             email: userEmail || "",
           });
         }
@@ -727,10 +735,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         bounces={false}
         showsVerticalScrollIndicator={false}
       >
-        <Header
-          customBack={() => navigation.pop()}
-          showBackButton
-        />
+        <Header customBack={() => navigation.pop()} showBackButton />
         <TitleText
           style={{
             textTransform: "capitalize",

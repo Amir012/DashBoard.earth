@@ -347,7 +347,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
         analytics.alias("create_alias", userId);
         if (localStoreLanguage) {
           Segment?.cio?.identify(userId, {
-            "language code": localStoreLanguage,
+            language_code: localStoreLanguage,
             email: email,
           });
         }
@@ -366,7 +366,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
         let permission: any;
         let token: any = "";
         let platform: any = Platform.OS;
-        if(!__DEV__){
+        if (!__DEV__) {
           try {
             permission = await Notifications?.requestPermissionsAsync();
             console.log(permission, " permission");
