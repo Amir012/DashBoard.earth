@@ -16,6 +16,7 @@ import {
   SelectedLanguageString,
   UserSavedLocationWithBound,
 } from "../services/state";
+import global from '../services/global'
 import Branch from "../utils/Branch";
 import { VERSION_CHECK } from "modules/Auth";
 import { analytics } from "services/analytics";
@@ -241,7 +242,8 @@ export const MainNavigation = ({ navigation }) => {
       // );
       // }
 
-      if (!userId) {
+      if (!userId && !global?.pathLinkFollowed) {
+        global.pathLinkFollowed = true;
         branchLinkFollowedAnonymous(ParamsList, Segment);
       }
       if (ParamsList?.data?.orgId || ParamsList?.orgId) {
