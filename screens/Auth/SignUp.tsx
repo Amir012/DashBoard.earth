@@ -149,6 +149,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
       .then((response: any) => {
         (async () => {
           if (response) {
+            setUserEmail(email);
             (async () => {
               await AsyncStorage.setItem("SignUp", "false");
             })();
@@ -205,7 +206,6 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             email: email,
           });
           setUserID(userId);
-          setUserEmail(email);
           await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
           await AsyncStorage.setItem("USER_ID", userId);
           await AsyncStorage.setItem("USER_EMAIL", email);
