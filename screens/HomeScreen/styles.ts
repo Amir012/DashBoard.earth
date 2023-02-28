@@ -28,7 +28,6 @@ export const styles = StyleSheet.create({
     height: 280,
     width: "100%",
   },
-
   // More Path Tab
   morePathMain: {
     flex: 1,
