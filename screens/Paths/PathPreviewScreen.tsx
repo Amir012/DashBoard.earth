@@ -63,7 +63,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
   const hasBranchDeepLinkValue = useRecoilValue(hasBranchDeepLink);
   const [createUserMembershipFortrack] = useMutation(ADD_USER_TO_PROGRAM, {});
   const [createGroupMembership] = useMutation(ADD_GROUP_MEMBERSHIP, {});
-
+  
   React.useEffect(() => {
     // console.log("GroupsData//////",GroupsData);
     // console.log("Data /////",Data);
@@ -126,7 +126,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
     setDisabledMe(false);
     if (alreadyEnrolled) {
       setLoading(false);
-      navigation.navigate("Root");
+      navigation.navigate("PathDiscoverScreen");
     } else {
       createUserMembershipFortrack({
         variables: {

@@ -8,12 +8,14 @@ import { analytics } from "services/analytics";
 import { BottomTabParamList } from "./types";
 import ActionsNavigator from "./actions";
 import DashboardNavigator from "./dashboard";
-import ActiveUser from "./icons/ActiveUser.svg";
-import PartnersActive from "../../assets/svg/partners-active";
-import Partners from "../../assets/svg/partners";
+import ActiveUser from "../../assets/svg/ActiveUser.svg";
+import PartnersActive from "../../assets/svg/partners-active.svg";
+import Partners from "../../assets/svg/partners.svg";
+import HomeInProgress from '../../assets/svg/HomeInProgress.svg'
+import Home from '../../assets/svg/Home.svg'
+import ActionProgress from '../../assets/svg/ActionProgress.svg'
 import User from "../../assets/svg/User.svg";
-import Program from "../../assets/svg/Program.svg";
-import InactiveProgram from "../../assets/svg/InactiveProgram.svg";
+import Action from '../../assets/svg/Action.svg'
 import { useSegment } from "hooks/useSegment";
 import global from "../../services/global";
 import {
@@ -35,7 +37,8 @@ import { LanguageData } from "services/state";
 import { GET_USER_MEMBERSHIP } from "modules/Program";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import PartnersNavigator from "./partners";
-
+import HomeScreen from "screens/HomeScreen/Homescreen";
+import ActionScreen from "screens/Action/ActionScreen";
 const BottomTab = createBottomTabNavigator<BottomTabParamList>();
 
 export default function BottomTabNavigator({ navigation }) {
@@ -63,7 +66,7 @@ export default function BottomTabNavigator({ navigation }) {
         refetchQueries: [GET_ORGANIZATION],
       });
       const selectedData = data?.user?.membershipsByActorId?.nodes.map(
-        (item:any) => item?.entity?.displayName
+        (item: any) => item?.entity?.displayName
       );
       if (selectedData) {
         analytics.getPeople().union("org_memberships", [selectedData]);
@@ -76,38 +79,65 @@ export default function BottomTabNavigator({ navigation }) {
       <BottomTab.Navigator
         screenOptions={{
           lazy: false,
-          tabBarInactiveBackgroundColor: Colors.bottomeBoldBlue,
+          tabBarInactiveBackgroundColor: Colors.BottomGreen,
           tabBarActiveTintColor: Colors.activeButtonColor,
           tabBarInactiveTintColor: Colors.white,
           tabBarStyle: {
-            backgroundColor: Colors.bottomeBoldBlue,
+            backgroundColor: Colors.BottomGreen,
             height: 62 + insets.bottom,
             borderTopWidth: 1,
             borderTopColor: Colors.progressBar,
             paddingLeft: !IsPartnerTrackAvaiable ? 180 : 0,
-            paddingRight: !IsPartnerTrackAvaiable ? 30: 0,
+            paddingRight: !IsPartnerTrackAvaiable ? 30 : 0,
             paddingBottom: insets.bottom > 4 ? insets.bottom - 4 : 5,
+            
           },
           tabBarIconStyle: { flex: undefined, height: 37 },
           tabBarLabelStyle: {
+            color:'white',
             fontFamily: "gilroy-bold",
             fontSize: 13,
             textTransform: "uppercase",
+            
           },
         }}
         barStyle={{ backgroundColor: "green" }}
-        initialRouteName="ProgramDiscoveryList"
+        initialRouteName="HomeScreen"
       >
         <BottomTab.Screen
-          name={`${LanguageTranslation("PROGRAMS", language) || "Programs"}`}
-          component={ActionsNavigator}
+          name={`${LanguageTranslation("Home", language) || "Home"}`}
+          component={HomeScreen}
           listeners={() => ({
             tabPress: () => {
-              if(global.partnerTabclicked){
+              navigation.navigate("Home");
+
+              // if (global.partnerTabclicked) {
+              //   global.partnerTabclicked = false
+              //   navigation.replace("ProgramDiscoveryList");
+              // } else {
+              // }
+
+              // setUserAction(true);
+              // hasBranchDeepLinkValue(true);
+            },
+          })}
+          options={{
+            tabBarHideOnKeyboard: true,
+            headerShown: false,
+            tabBarIcon: ({ focused }) =>
+              focused ? <HomeInProgress /> : <Home />,
+          }}
+        />
+        <BottomTab.Screen
+          name={`${LanguageTranslation("Actions", language) || "Actions"}`}
+          component={ActionsNavigator} //ActionScreen
+          listeners={() => ({
+            tabPress: () => {
+              if (global.partnerTabclicked) {
                 global.partnerTabclicked = false
-                navigation.replace("ProgramDiscoveryList");
-              }else{
-                navigation.navigate("ProgramDiscoveryList");
+                navigation.replace("ActionFirstScreen");//ProgramDiscoveryList
+              } else {
+                navigation.navigate("ActionFirstScreen");//ProgramDiscoveryList
               }
 
               setUserAction(true);
@@ -118,7 +148,7 @@ export default function BottomTabNavigator({ navigation }) {
             tabBarHideOnKeyboard: true,
             headerShown: false,
             tabBarIcon: ({ focused }) =>
-              focused ? <Program /> : <InactiveProgram />,
+              focused ? <ActionProgress /> : <Action />,
           }}
         />
         {IsPartnerTrackAvaiable && (
@@ -149,7 +179,7 @@ export default function BottomTabNavigator({ navigation }) {
         )}
 
         <BottomTab.Screen
-          name={`${LanguageTranslation("YOU", language) || "You"}`}
+          name={`${LanguageTranslation("Me", language) || "Me"}`}
           component={DashboardNavigator}
           listeners={{
             tabPress: () => {
@@ -161,10 +191,11 @@ export default function BottomTabNavigator({ navigation }) {
           options={{
             tabBarHideOnKeyboard: true,
             headerShown: false,
-            tabBarIcon: ({ focused }) => (focused ? <ActiveUser /> : <User />),
-            title: LanguageTranslation("YOU", language),
+            tabBarIcon: ({ focused }) => (focused ? <User /> : <ActiveUser />),
+            title: LanguageTranslation("Me", language),
           }}
         />
+
       </BottomTab.Navigator>
     </>
   );

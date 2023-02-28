@@ -255,4 +255,9 @@ export default {
     fontFamily: "gilroy-bold",
     lineHeight: 20,
   },
+   TagsText: {
+    fontSize: 16,
+    fontFamily: "Lato_400Regular",
+    lineHeight: 17,
+  },
 };
