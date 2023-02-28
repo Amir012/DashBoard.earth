@@ -48,14 +48,14 @@ function PartnersNavigator() {
           gestureEnabled: false,
         }}
       />
-      {/* <PartnersStack.Screen
+      <PartnersStack.Screen
         name="PathDiscoverScreen"
         component={PathDiscoverScreen}
         options={{
           headerShown: false,
           gestureEnabled: false,
         }}
-      /> */}
+      />
       
     </PartnersStack.Navigator>
   );

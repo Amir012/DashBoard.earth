@@ -1594,14 +1594,3 @@ export const AVAILABLE_PATH = gql`
     }
   }
 `;
-
-export const AVAI = gql`
-query  {
-  viewTrackAndTrackActionDatatags {
-    totalCount
-    nodes {
-      dataTags
-    }
-  }
-}
-`;
