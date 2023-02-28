@@ -96,7 +96,6 @@ export const styles = StyleSheet.create({
     display: "flex",
     flexDirection: "row",
   },
-
   tags: {
     ...Typography.TagsText,
     borderWidth: 1.5,
