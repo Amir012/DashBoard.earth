@@ -37,19 +37,12 @@ import { useSegment } from "hooks/useSegment";
 import { analytics } from "services/analytics";
 import { ActivityIndicator } from "react-native-paper";
 import Colors from "constants/Colors";
-import { LanguageTranslation } from "utils/LanguageData";
-import WhoCompleted from "components/WhoCompleted";
-import TrackPatners from "components/TrackPatners";
-import Typography from "constants/Typography";
-import { background } from "native-base/lib/typescript/theme/styled-system";
-import { Image, ScrollView } from "native-base";
-import { max } from "moment";
 interface Props {
     navigation: any;
-    // route: any;
+    route: any;
     // onPress:any
   }
-const TreeListComponent: React.FC<Props> = ({ navigation, }) => {
+const TreeListComponent: React.FC<Props> = ({ navigation,route }) => {
 
 
     const language = useRecoilValue(LanguageData);
@@ -71,32 +64,19 @@ const TreeListComponent: React.FC<Props> = ({ navigation, }) => {
     const loggedInUserId = useRecoilValue(LoggedInUserId);
     const setProgrammeJoin = useSetRecoilState(ProgramJoin);
     const setMemberShipSource = useSetRecoilState(MemberShipSource);
-    const subTitle = LanguageTranslation("ALL_PATHS_SUBTITLE", language);
     const { topicContainer, topicText, title } = styles
-    const allPathTitle = LanguageTranslation(
-        "PATHS_NAVIGATION_ALL_PATHS",
-        language
-    );
-    const PathDescription = LanguageTranslation(
-        "ALL_PATHS_DESCRIPTION",
-        language
-    );
-
     const handleNavigation = (item: any) => {
         navigation.navigate("PathPreviewScreen", { param: item, GroupsData });
     };
-
     const [getProgramtracks, { data, loading }] = useLazyQuery(
         GET_PROGRAM_TRACKS,
         {
             fetchPolicy: "no-cache",
         }
     );
-
     const [getGroups, { data: GroupsData }] = useLazyQuery(GET_GROUPS, {
         fetchPolicy: "no-cache",
     });
-
     const { data: locationData, loading: locationLoading } = useQuery(
         GET_USER_LOCATION,
         {
@@ -104,7 +84,6 @@ const TreeListComponent: React.FC<Props> = ({ navigation, }) => {
             fetchPolicy: "no-cache",
         }
     );
-
     const {
         data: currentuserlocalLeaderData,
         loading: currentuserlocalLeaderLoading,
@@ -120,8 +99,6 @@ const TreeListComponent: React.FC<Props> = ({ navigation, }) => {
             fetchPolicy: "no-cache",
         }
     );
-    
-
     const [getActionName, { data: singleActiondata }] = useLazyQuery(
         GET_SINGLE_ACTION_NAME,
         {
@@ -140,14 +117,12 @@ const TreeListComponent: React.FC<Props> = ({ navigation, }) => {
             fetchPolicy: "network-only",
         }
     );
-
     const { data: objectTypeData, loading: objectTypeLoading } = useQuery(
         GET_OBJECT_TYPES,
         {
             fetchPolicy: "network-only",
         }
     );
-
     const { data: locationTypeData, loading: locationTypeLoading } = useQuery(
         USER_LOCATION_TYPE,
         {
@@ -383,7 +358,6 @@ const TreeListComponent: React.FC<Props> = ({ navigation, }) => {
                             <TouchableOpacity
                                 onPress={()=>handleNavigation(item)}
                                 style={styles.morePathMainContainer}
-
                             >
                                 <View >
                                     <ProgressImage
@@ -394,24 +368,19 @@ const TreeListComponent: React.FC<Props> = ({ navigation, }) => {
                                         source={{ uri: item?.photo?.url }}
                                         borderRadius={9}
                                     />
-
                                     <Text style={styles.morePathTitle}>
                                         {item?.localeStrings?.name}{" "}
                                     </Text>
                                     <Text style={styles.morePathDescription} numberOfLines={3}>
                                         {item?.localeStrings?.description}{" "}
                                     </Text>
-                                    {/* </View> */}
+                              
                                 </View>
-
                             </TouchableOpacity>
                         )}
                     />
                 </View>
             )}
-
-
-
         </View>
     );
 };

@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from "react";
 import { View, Text, FlatList, TouchableOpacity } from "react-native";
 import { styles } from "./styles";
@@ -48,8 +47,6 @@ interface Props {
   route: any;
 }
 const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
-
-
   const language = useRecoilValue(LanguageData);
   const setLanguageData = useSetRecoilState(LanguageData);
   const setTrackTypeData = useSetRecoilState(TrackTypeData);
@@ -70,7 +67,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const setProgrammeJoin = useSetRecoilState(ProgramJoin);
   const setMemberShipSource = useSetRecoilState(MemberShipSource);
   const subTitle = LanguageTranslation("ALL_PATHS_SUBTITLE", language);
-  const { topicContainer, topicText, title } = styles
+  const { topicContainer, topicText, title } = styles;
 
   const allPathTitle = LanguageTranslation(
     "PATHS_NAVIGATION_ALL_PATHS",
@@ -182,7 +179,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     if (languageData && !languageLoading) {
-      setMemberShipSource("all paths")
+      setMemberShipSource("all paths");
       setLanguageData(languageData);
     }
   }, [languageData, languageLoading]);
@@ -304,12 +301,9 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
             });
           } else {
             if (route?.params?.key) {
-              analytics.track(
-                "onboarding_from_deep_link",
-                {
-                  track_name: singleTrackdata?.track?.name,
-                }
-              );
+              analytics.track("onboarding_from_deep_link", {
+                track_name: singleTrackdata?.track?.name,
+              });
               Segment?.cio?.track(loggedInUserId, {
                 name: "onboarding_from_deep_link",
                 data: {
@@ -334,7 +328,6 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
       }
     }
   }, [programsList]);
-
 
   const getPartnerUser = (item: any, String: string) => {
     let array: any = [];
@@ -362,41 +355,44 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   return (
-
     <View style={styles.morePathMain}>
       <ScrollView>
-        <View style={{ display: 'flex', flexDirection: 'row', justifyContent: 'space-between', marginTop: 53, paddingLeft: 22 }}>
-          <Text style={styles.featured}>
-            FEATURES
-          </Text>
+        <View
+          style={{
+            // display: "flex",
+            flexDirection: "row",
+            justifyContent: "space-between",
+            marginTop: 55,
+            paddingHorizontal: 20,
+            alignItems: "center",
+          }}
+        >
+          <Text style={styles.featured}>FEATURES</Text>
           <Text style={styles.seeall} onPress={() => handleNavigation()}>
             VIEW ALL
           </Text>
-
         </View>
         <TreeListComponent navigation={navigation} />
-        <View>
-          <Text style={styles.Impact}>IMPACT & INSPIRATION</Text>
-          <Swiper
-          activeDotColor={'#EB7F65'}
-          dotColor={'#999999'}
-          height= {230}
+
+        <Text style={styles.Impact}>IMPACT & INSPIRATION</Text>
+        <Swiper
+          paginationStyle={{ marginTop: 50 }}
+          activeDotColor={"#EB7F65"}
+          dotColor={"#999999"}
+          height={245}
           autoplay={false}
         >
-          {
-            imageswiper?.map((item) => {
-              return (
-                
-                  <Image style={styles.socialImg}
-                    alt='data'
-                    source={item?.source}
-                     />
-              );
-            })
-          }
+          {imageswiper?.map((item) => {
+            return (
+              <Image
+                style={styles.socialImg}
+                alt="data"
+                source={item?.source}
+              />
+            );
+          })}
         </Swiper>
-        </View>
-        
+
         <View>
           <Text style={styles.explore}>EXPLORE</Text>
           <View>
@@ -410,4 +406,3 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   );
 };
 export default HomeScreen;
-
