@@ -62,6 +62,7 @@ export const GET_FORMS_ANSWERS = gql`
                       image
                       complete
                       location {
+                        geojson
                         x
                         y
                       }
