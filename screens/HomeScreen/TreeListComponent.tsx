@@ -46,10 +46,10 @@ import { Image, ScrollView } from "native-base";
 import { max } from "moment";
 interface Props {
     navigation: any;
-    route: any;
-    onPress:any
+    // route: any;
+    // onPress:any
   }
-const TreeListComponent: React.FC<Props> = ({ navigation, route,onPress }) => {
+const TreeListComponent: React.FC<Props> = ({ navigation, }) => {
 
 
     const language = useRecoilValue(LanguageData);
@@ -73,7 +73,6 @@ const TreeListComponent: React.FC<Props> = ({ navigation, route,onPress }) => {
     const setMemberShipSource = useSetRecoilState(MemberShipSource);
     const subTitle = LanguageTranslation("ALL_PATHS_SUBTITLE", language);
     const { topicContainer, topicText, title } = styles
-
     const allPathTitle = LanguageTranslation(
         "PATHS_NAVIGATION_ALL_PATHS",
         language
@@ -84,7 +83,6 @@ const TreeListComponent: React.FC<Props> = ({ navigation, route,onPress }) => {
     );
 
     const handleNavigation = (item: any) => {
-        // console.log(item,'hello')
         navigation.navigate("PathPreviewScreen", { param: item, GroupsData });
     };
 
@@ -122,6 +120,7 @@ const TreeListComponent: React.FC<Props> = ({ navigation, route,onPress }) => {
             fetchPolicy: "no-cache",
         }
     );
+    
 
     const [getActionName, { data: singleActiondata }] = useLazyQuery(
         GET_SINGLE_ACTION_NAME,
@@ -129,7 +128,7 @@ const TreeListComponent: React.FC<Props> = ({ navigation, route,onPress }) => {
             fetchPolicy: "no-cache",
         }
     );
-
+    
     const [userLanguage, { data: languageData, loading: languageLoading }] =
         useLazyQuery(GET_LANGUAGE_VARIABLES, {
             fetchPolicy: "network-only",
@@ -274,6 +273,7 @@ const TreeListComponent: React.FC<Props> = ({ navigation, route,onPress }) => {
             });
             setProgramsList([...finalArray]);
             setLoadingTrack(false);
+            
         }
     }, [data, loading]);
 
@@ -338,7 +338,7 @@ const TreeListComponent: React.FC<Props> = ({ navigation, route,onPress }) => {
         }
     }, [programsList]);
 
-
+    
 
     const getPartnerUser = (item: any, String: string) => {
         let array: any = [];

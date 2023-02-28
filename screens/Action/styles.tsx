@@ -64,7 +64,7 @@ export const styles = StyleSheet.create({
     morePathSubContainer: {
         backgroundColor: '#FAF6EA',
         height:320,
-        borderRadius: 13,
+        borderRadius: 9,
     },
     morePathImage: {
         width: '100%',

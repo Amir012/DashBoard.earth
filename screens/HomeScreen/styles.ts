@@ -170,6 +170,22 @@ export const styles = StyleSheet.create({
     color: 'black',
     borderRadius: 20,
   },
+  selectedtags:{
+    textAlign: 'center',
+    textAlignVertical: 'center',
+    paddingHorizontal: 10,
+    // width: 90,
+    fontFamily: 'Lato',
+    fontWeight: '400',
+    height: 40,
+    top: 10,
+    borderStyle: "solid",
+    borderWidth: 1.5,
+    borderColor: '#C9EBD4',
+    color: 'black',
+    borderRadius: 20,
+    backgroundColor:'#C9EBD4'
+  },
   //swiper
   socialImg: {
     alignSelf: 'center',
@@ -186,7 +202,9 @@ backButton: {
   marginTop:29,
   paddingLeft: 20,
 },
-
+filtercall:{
+  backgroundColor:'red'
+},
 
 });
 

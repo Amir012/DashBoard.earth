@@ -2,10 +2,6 @@
 import React, { useEffect, useState } from "react";
 import { View, Text, FlatList, TouchableOpacity } from "react-native";
 import { styles } from "./styles";
-import Union from "assets/svg/Union.svg";
-import Modal from "react-native-modal";
-import Button from "components/Button";
-import ImageProgress, { default as ProgressImage } from "react-native-image-progress";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import {
   GET_LANGUAGE_VARIABLES,
@@ -40,25 +36,13 @@ import {
 } from "services/state";
 import { useSegment } from "hooks/useSegment";
 import { analytics } from "services/analytics";
-import { ActivityIndicator } from "react-native-paper";
-import Colors from "constants/Colors";
 import { LanguageTranslation } from "utils/LanguageData";
-import WhoCompleted from "components/WhoCompleted";
-import TrackPatners from "components/TrackPatners";
-import Typography from "constants/Typography";
-import { background } from "native-base/lib/typescript/theme/styled-system";
 import { Image, ScrollView } from "native-base";
-import { max } from "moment";
 import TreeListComponent from "./TreeListComponent";
 import TagsComponent from "./TagsComponent";
-import SocialCard from "screens/ProgramsDetailView/components/SocialCard";
-import MorePathTab from "screens/Paths/Tabs/MorePathTab";
-import Morepathdummy from "screens/Action/Morepathdummy";
+import ExportButton from "./Export";
 // import IndividualPartner from '../Partners/IndividualPartner'
-const topics = [
-  { text: 'Entertainment' }, { text: 'Cats' }, { text: 'Robots' }, { text: 'Party' }, { text: 'World' }, { text: 'Books' }, { text: 'Fashion' }, { text: 'Applications' }, { text: 'Photography' }, { text: 'Ideas' }, { text: 'War' }, { text: 'Business' }, { text: 'Theater' }, { text: 'Job' }
-]
-const imageswiper = [{ source: require('../../assets/images/cleaning.png') }, { source: require('../../assets/images/Impact&Inspiration.png') }, { source: require('../../assets/images/Impact&Inspiration.png') }]
+const imageswiper = [{ source: require('../../assets/images/Impact&Inspiration.png') }, { source: require('../../assets/images/Impact&Inspiration.png') }, { source: require('../../assets/images/Impact&Inspiration.png') }, { source: require('../../assets/images/Impact&Inspiration.png') }]
 interface Props {
   navigation: any;
   route: any;
@@ -376,7 +360,6 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const checkSvg = (item: any) => {
     return item?.icon?.url.substr(item?.icon?.url.length - 3);
   };
-  const numColumns = Math.ceil(topics.length / 2);
 
   return (
 
@@ -417,9 +400,9 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
         <View>
           <Text style={styles.explore}>EXPLORE</Text>
           <View>
-            <TagsComponent />
-            {/* <IndividualPartner/> */}
-            {/* <Morepathdummy navigation={navigation}/> */}
+            <TagsComponent 
+            id={""}
+            navigation={navigation} />
           </View>
         </View>
       </ScrollView>

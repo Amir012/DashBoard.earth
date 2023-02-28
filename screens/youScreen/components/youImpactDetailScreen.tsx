@@ -33,6 +33,7 @@ interface Props {
   impactData1_2: any;
   impactData1_3: any;
   impactData: any
+  handlePressMyPath:any;
 }
 
 const YouImpactDetailScreen: React.FC<Props> = ({
@@ -42,6 +43,7 @@ const YouImpactDetailScreen: React.FC<Props> = ({
   impactData1_2,
   impactData1_3,
   impactData,
+  handlePressMyPath,
 }) => {
   const language = useRecoilValue(LanguageData);
   const { Segment } = useSegment();
@@ -261,6 +263,12 @@ const YouImpactDetailScreen: React.FC<Props> = ({
       <View
         style={{ backgroundColor: Colors.warmNaturalType, marginVertical: 40 }}
       >
+        <CustomYouButton containerStyle={{ marginTop: 20, backgroundColor: Colors.secondrySkyGround }}
+                  source={require('../../../assets/images/Bookmark.png')}
+                  title={"My Paths"} //its a hard code data
+                  description={'See all the the paths you’ve joined '}
+                  onPress={handlePressMyPath}
+                />
         <CustomYouButton
           containerStyle={{ marginTop: 20 }}
           source={require('../../../assets/images/savedAction.png')}
@@ -273,10 +281,10 @@ const YouImpactDetailScreen: React.FC<Props> = ({
         />
         <CustomYouButton
           containerStyle={{
-            marginTop: 39,
+            marginTop: 20,
             backgroundColor: Colors.secondrySkyGround,
           }}
-          source={require('../../../assets/images/savedAction.png')}
+          source={require('../../../assets/images/Bookmark.png')}
           title={LanguageTranslation('ACTIONS_YOU_HAVE_TAKEN', language)}
           description={LanguageTranslation(
             'ACTIONS_YOU_HAVE_TAKEN_SUBTITLE',

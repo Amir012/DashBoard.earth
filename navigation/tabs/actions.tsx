@@ -30,7 +30,7 @@ function ActionsNavigator({ navigation, route, ...others }) {
         headerShown: false,
       }}
     >
-      <ActionsStack.Screen name='ProgramDiscoveryList'>
+      {/* <ActionsStack.Screen name='ProgramDiscoveryList'>
         {(props) => (
           <PathDiscoverScreen
             {...props}
@@ -38,7 +38,7 @@ function ActionsNavigator({ navigation, route, ...others }) {
             navigation={navigation}
           />
         )}
-      </ActionsStack.Screen>
+      </ActionsStack.Screen> */}
 
       <ActionsStack.Screen
         name='FormActionScreen'
