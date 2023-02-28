@@ -95,7 +95,6 @@ const FormDownload: React.FC = () => {
     let wb;
     let actionItemRecord: any;
     if (formData?.userActions?.totalCount > 0) {
-      let emptyStringNew: any = "";
       formData?.userActions?.nodes?.map((item: any) => {
         actionItemRecord = {};
         item?.userActionItems?.nodes?.map((actionItemData: any) => {
@@ -132,35 +131,17 @@ const FormDownload: React.FC = () => {
               actionItemRecord = { ...actionItemRecord, ...result };
             });
           } else {
-            let dataIs = Object?.keys(actionItemRecord);
-            let exist = dataIs?.find(
-              (keyName: any) =>
-                keyName?.includes(actionItemData?.actionItem?.name) === true
-            );
-            if (exist) {
-              emptyStringNew = emptyStringNew + " ";
-              actionItemRecord[
-                `${actionItemData?.actionItem?.name}/complete${emptyStringNew}`
-              ] = actionItemData?.complete;
-              actionItemRecord[
-                `${actionItemData?.actionItem?.name}/Photo${emptyStringNew}`
-              ] = actionItemData?.image?.url;
-              actionItemRecord[
-                `${actionItemData?.actionItem?.name}/Photo Location${emptyStringNew}`
-              ] = actionItemData?.location?.geojson?.coordinates;
-            } else {
-              actionItemRecord[`${actionItemData?.actionItem?.name}/complete`] =
-                actionItemData?.complete;
-              actionItemRecord[`${actionItemData?.actionItem?.name}/Photo`] =
-                actionItemData?.image?.url;
-              actionItemRecord[
-                `${actionItemData?.actionItem?.name}/Photo Location`
-              ] = actionItemData?.location?.geojson?.coordinates
-                ? actionItemData?.location?.geojson?.coordinates[0] +
-                  "," +
-                  actionItemData?.location?.geojson?.coordinates[1]
-                : "0,0";
-            }
+            actionItemRecord[`${actionItemData?.actionItem?.name}/complete`] =
+              actionItemData?.complete;
+            actionItemRecord[`${actionItemData?.actionItem?.name}/Photo`] =
+              actionItemData?.image?.url;
+            actionItemRecord[
+              `${actionItemData?.actionItem?.name}/Photo Location`
+            ] = actionItemData?.location?.geojson?.coordinates
+              ? actionItemData?.location?.geojson?.coordinates[0] +
+                "," +
+                actionItemData?.location?.geojson?.coordinates[1]
+              : "0,0";
           }
         });
         finalResult.push({
