@@ -43,19 +43,18 @@ const ProgramCongrats: React.FC<Props> = ({ route, navigation }) => {
           label={LanguageTranslation("GET_STARTED", language)}
           onPress={() => {
             navigation.replace("Root", {
-              screen: mainScreen ? mainScreen : "Programs",
-              params: {
-                child: {
-                  trackNameWithoutLocale: route?.params?.data?.localeStrings?.name,
-                  ownerName: route?.params?.data?.owner?.displayName,
-                  trackName: route?.params?.data?.localeStrings?.name,
+              screen: LanguageTranslation("Me", language) || "Me",
+              params:{
+                screen:"ProgramsDetail",
+                params:{
                   ownerId: route?.params?.data?.ownerId,
                   trackId: route?.params?.data?.id,
                   trackItem: route?.params?.data,
                   previousScreen: "ProgramCongrats",
-                },
-              },
+                }
+              }
             });
+            
           }}
         />
       </View>

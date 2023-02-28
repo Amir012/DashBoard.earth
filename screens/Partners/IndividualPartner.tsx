@@ -87,7 +87,7 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
     if (data) {
       global.partnerTabclicked = true;
       navigation.replace("Root", {
-        screen: mainScreen? mainScreen : "Programs",
+        screen: LanguageTranslation("Me", language) || "Me",
         params:{
           screen:"ProgramsDetail",
           params:{

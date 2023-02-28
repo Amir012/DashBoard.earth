@@ -16,6 +16,7 @@ import ResetPasswordScreen from 'screens/userSettingScreen/ResetPasswordScreen';
 import UserAccountDetails from 'screens/userSettingScreen/UserAccountDetails';
 import PathDiscoverScreen from 'screens/Paths/PathDiscoverScreen';
 import PathPreviewScreen from 'screens/Paths/PathPreviewScreen';
+import { ProgramsDetail } from 'screens/ProgramsDetailView';
 const DashboardStack = createStackNavigator<DashboardTabParamList>();
 
 const DashboardNavigator = ({ navigation }) => {
@@ -99,6 +100,14 @@ const DashboardNavigator = ({ navigation }) => {
         options={{
           headerShown: false,
           // gestureEnabled: false,
+        }}
+      />
+      <DashboardStack.Screen
+        name='ProgramsDetail'
+        component={ProgramsDetail}
+        options={{
+          gestureEnabled: false,
+          headerShown: false,
         }}
       />
     </DashboardStack.Navigator>

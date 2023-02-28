@@ -32,7 +32,7 @@ const DefaultCongratsScreen: React.FC<Props> = ({ route, navigation }) => {
           {LanguageTranslation('ACTION_COMPLETION_TITLE', language[0])}
         </Text>
         <Text style={[styles.congratsDescription, Typography.HeadingSmall]}>
-          {LanguageTranslation('ACTION_COMPLETION_SUBTITLE', language[0])}
+        {LanguageTranslation('ACTION_COMPLETION_SUBTITLE', language[0])}
         </Text>
         <Image
           style={styles.congratsImage}
