@@ -395,20 +395,20 @@ return (
       </View>
       <View style={{ display: 'flex', flexDirection: 'column', paddingTop: 15, paddingLeft: 24 }}>
         <Text style={styles.actions}>
-          Actions
+        {LanguageTranslation("ACTIONS_ACTIONS", language)}
         </Text>
-        <Text >One time climate actions you can do today!</Text>
+        <Text >{LanguageTranslation("ACTIONS_ACTIONS_DESCRIPTION", language)}</Text>
       </View>
       <TreeListComponent navigation={navigation} />
       <View style={{ display: 'flex', flexDirection: 'row', justifyContent: "space-between", marginTop: 32, paddingLeft: 24 }}>
         <Text style={styles.actions}>
-          Paths
+          {LanguageTranslation("ACTIONS_PATHS", language)}
         </Text>
         <Text style={styles.seeall} onPress={() => {navigation.navigate('PathDiscoverScreen')}}>
-          VIEW ALL
+          {LanguageTranslation("HOME_VIEWALL_BUTTON", language)}
         </Text>
       </View>
-      <Text style={styles.details}>Join curated, longer projects that we’ve broken down in steps.</Text>
+      <Text style={styles.details}>{LanguageTranslation("ACTIONS_PATHS_DESCRIPTION", language)}</Text>
       <MorePathdummy navigation={navigation} />
       <View>
       </View>

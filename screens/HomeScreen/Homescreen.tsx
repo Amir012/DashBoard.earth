@@ -359,16 +359,16 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
             marginTop: 55,
             paddingHorizontal: 20,
             alignItems: "center",
-          }}
+          }}//IMPACT & INSPIRATION
         >
-          <Text style={styles.featured}>FEATURES</Text>
+          <Text style={styles.featured}>{LanguageTranslation("HOME_FEATURED", language)}</Text>
           <Text style={styles.seeall} onPress={() => handleNavigation()}>
-            VIEW ALL
+          {LanguageTranslation("HOME_VIEWALL_BUTTON", language)}
           </Text>
         </View>
         <TreeListComponent navigation={navigation} />
 
-        <Text style={styles.Impact}>IMPACT & INSPIRATION</Text>
+        <Text style={styles.Impact}>{LanguageTranslation("HOME_IMPACT", language)}</Text>
         <Swiper
           paginationStyle={{ marginTop: 50 }}
           activeDotColor={"#EB7F65"}
@@ -388,7 +388,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
         </Swiper>
 
         <View>
-          <Text style={styles.explore}>EXPLORE</Text>
+          <Text style={styles.explore}>{LanguageTranslation("HOME_EXPLORE", language)}</Text>
           <View>
             <TagsComponent id={""} navigation={navigation} />
           </View>
