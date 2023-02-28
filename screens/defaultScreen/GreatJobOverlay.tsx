@@ -6,9 +6,10 @@ import Colors from 'constants/Colors';
 import { images } from 'assets/images';
 import Markdown from 'react-native-markdown-display';
 import { useRecoilValue, useSetRecoilState } from 'recoil';
-import { FromYouTab, userActionState } from '../../services/state';
+import { FromYouTab, LanguageData, userActionState } from '../../services/state';
 import Screen from 'components/Screen';
 import { GreatJobOverlayMdStyles, styles } from './styles';
+import { LanguageTranslation } from 'utils/LanguageData';
 
 interface Props {
   route: any;
@@ -18,6 +19,7 @@ interface Props {
 const GreatJobOverlay: React.FC<Props> = ({ navigation, route }) => {
   const setUserAction = useSetRecoilState(userActionState);
   const setFromYouTab = useSetRecoilState(FromYouTab);
+  const language = useRecoilValue(LanguageData);
   const fromYouTab = useRecoilValue(FromYouTab);
   let data, trackId: any, orgId: any;
   if (route?.params) {
@@ -49,7 +51,7 @@ const GreatJobOverlay: React.FC<Props> = ({ navigation, route }) => {
         contentContainerStyle={styles.greatJobOverlayContainer}
       >
         <Header
-          title="Great Job!"
+           title={LanguageTranslation("ACTION_COMPLETION_TITLE", language)}
           containerStyle={styles.greatJobOverlayHeader}
           titleStyle={styles.greatJobOverlayHeaderTitle}
         />
@@ -65,7 +67,7 @@ const GreatJobOverlay: React.FC<Props> = ({ navigation, route }) => {
           <View style={styles.greatJobOverlayBottomContent}>
             <Button
               style={{ backgroundColor: Colors.lightGreen }}
-              label="take another action"
+              label= {LanguageTranslation("TAKE_ANOTHER_ACTION", language)}
               onPress={handleGetStarted}
             />
           </View>
