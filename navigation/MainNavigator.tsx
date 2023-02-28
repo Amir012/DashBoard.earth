@@ -242,10 +242,13 @@ export const MainNavigation = ({ navigation }) => {
       // );
       // }
 
-      if (!userId && !global?.pathLinkFollowed) {
-        global.pathLinkFollowed = true;
-        branchLinkFollowedAnonymous(ParamsList, Segment);
+      if (!userId && global?.pathLinkFollowed === false) {
+        if(ParamsList?.orgHomePage || ParamsList?.trackId){
+          global.pathLinkFollowed = true;
+          branchLinkFollowedAnonymous(ParamsList, Segment);
+        }
       }
+      
       if (ParamsList?.data?.orgId || ParamsList?.orgId) {
         setLoading(true);
         await createMembership({
