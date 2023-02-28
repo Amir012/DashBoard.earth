@@ -70,6 +70,7 @@ const Morepathdummy: React.FC<Props> = ({ navigation, route }) => {
   const setProgrammeJoin = useSetRecoilState(ProgramJoin);
   const setMemberShipSource = useSetRecoilState(MemberShipSource);
   const subTitle = LanguageTranslation("ALL_PATHS_SUBTITLE", language);
+  
   const allPathTitle = LanguageTranslation(
     "PATHS_NAVIGATION_ALL_PATHS",
     language
@@ -361,9 +362,9 @@ const Morepathdummy: React.FC<Props> = ({ navigation, route }) => {
 
   return (
     <View style={styles.morePathMain}>
-      <View  />
+      <View />
       {loadingTrack ? (
-        <ActivityIndicator />
+        <ActivityIndicator color={Colors.boldGreenGround} />
       ) : (
         <View style={styles.morePathScroll}>
           <FlatList
