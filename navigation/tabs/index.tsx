@@ -105,7 +105,7 @@ export default function BottomTabNavigator({ navigation }) {
         initialRouteName="HomeScreen"
       >
         <BottomTab.Screen
-          name={`${LanguageTranslation("Home", language) || "Home"}`}
+          name={`${LanguageTranslation("NAVBAR_HOME_BUTTON", language) || "Home"}`}
           component={HomeScreen}
           listeners={() => ({
             tabPress: () => {
@@ -129,7 +129,7 @@ export default function BottomTabNavigator({ navigation }) {
           }}
         />
         <BottomTab.Screen
-          name={`${LanguageTranslation("Actions", language) || "Actions"}`}
+          name={`${LanguageTranslation("NAVBAR_ACTIONS_BUTTON", language) || "Actions"}`}
           component={ActionsNavigator} //ActionScreen
           listeners={() => ({
             tabPress: () => {
@@ -172,14 +172,14 @@ export default function BottomTabNavigator({ navigation }) {
               tabBarHideOnKeyboard: true,
               headerShown: false,
               tabBarIcon: ({ focused }) =>
-                focused ? <PartnersActive /> : <Partners />,
+                focused ? <Partners /> : <PartnersActive />,
               title: LanguageTranslation("NAVBAR_PARTNERS_BUTTON", language),
             }}
           />
         )}
 
         <BottomTab.Screen
-          name={`${LanguageTranslation("Me", language) || "Me"}`}
+          name={`${LanguageTranslation("NAVBAR_ME_BUTTON", language) || "Me"}`}
           component={DashboardNavigator}
           listeners={{
             tabPress: () => {

@@ -17,7 +17,7 @@ export const styles = StyleSheet.create({
 
   featured: {
     width: 108,
-    color: Colors.black,
+    color: Colors.BottomGreen,
     ...Typography.OnboardingBranding,
   },
   seeall: {
@@ -62,10 +62,10 @@ export const styles = StyleSheet.create({
 
   Impact: {
     marginTop: 25,
-
+  
     width: 236,
     marginLeft: 23,
-    color: Colors.black,
+    color: Colors.BottomGreen,
     ...Typography.OnboardingBranding,
   },
   image2: {
