@@ -8,8 +8,7 @@ import { createUploadLink } from 'apollo-upload-client';
 import Constants from 'expo-constants';
 
 const httpLink = createUploadLink({
-  uri:'https://api.stage.dbe.la/graphql'
-  // Constants?.manifest2?.extra?.expoClient?.extra?.API_URL ?? Constants?.manifest?.extra?.API_URL // TODO: use env vars
+  uri:Constants?.manifest2?.extra?.expoClient?.extra?.API_URL ?? Constants?.manifest?.extra?.API_URL // TODO: use env vars
 });
 
 const errorLink = onError(({ response, graphQLErrors, networkError }) => {
@@ -40,7 +39,7 @@ const authLink = setContext(async (_, { headers, isPublic }) => {
   const accessToken = await AsyncStorage.getItem(ACCESS_TOKEN);
   const USER_ID = await AsyncStorage.getItem('USER_ID');
 
-  // console.log("Bearer", accessToken,USER_ID );
+  // console.log(USER_ID, accessToken);
 
   return {
     headers: {

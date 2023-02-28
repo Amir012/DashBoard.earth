@@ -726,23 +726,3 @@ query getUserName($userId:UUID!){
   }
 }
 `
-export const FilterCompare=gql`
-query FilteredTrackbyDataTags($dataTags: [String]) {
-
-  tracks(filter: 
-
-    {
-
-      dataTags: {overlaps: $dataTags}
-
-    }) {
-    totalCount
-    nodes {
-      id
-      name
-      dataTags 
-    }
-
-  }
-
-}`

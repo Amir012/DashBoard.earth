@@ -7,7 +7,6 @@ import {
   TouchableOpacity,
   ScrollView,
   SafeAreaView,
-  ScrollViewBase,
 } from 'react-native';
 import { styles } from './styles';
 import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
@@ -30,7 +29,6 @@ import YouImpactDetailScreen from './components/youImpactDetailScreen';
 import { useFocusEffect } from '@react-navigation/native';
 import { useSegment } from 'hooks/useSegment';
 import { analytics } from 'services/analytics';
-import CustomYouButton from './components/CustomYouButton';
 
 interface Props {
   navigation: any
@@ -258,11 +256,6 @@ const YouScreen: React.FC<Props> = ({ navigation }) => {
     analytics.track('completed_actions_viewed');
     Segment?.cio?.track(loggedInUserId, { name: 'completed_actions_viewed' });
   };
-  const handlePressMyPath = () => {
-    navigation.navigate('PathDiscoverScreen');
-    // analytics.track('completed_actions_viewed');
-    // Segment?.cio?.track(loggedInUserId, { name: 'completed_actions_viewed' });
-  };
 
   return (
     <SafeAreaView style={styles.youScreenMain}>
@@ -326,8 +319,7 @@ const YouScreen: React.FC<Props> = ({ navigation }) => {
             <>
               {TotalCountData?.userTracks?.totalCount === 0 &&
                 TotalCountData?.user?.userSavedActions?.totalCount === 0 ? (
-                  <NoProgramCard />
-                
+                <NoProgramCard />
               ) : TotalCountData?.userTracks?.totalCount > 0 ? (
                 <YouImpactDetailScreen
                   impactData={filteredImpactdata}
@@ -335,27 +327,15 @@ const YouScreen: React.FC<Props> = ({ navigation }) => {
                   impactData1_2={filteredImpactdata1_2}
                   impactData1_3={filteredImpactdata1_3}
                   navigation={navigation}
-                  handlePressMyPath={() => handlePressMyPath()}
-                onPressSavedAction={() => handlePressSavedAction()}
-                onPressAction={() => handlePressCompleteAction()}
+                  onPressSavedAction={() => handlePressSavedAction()}
+                  onPressAction={() => handlePressCompleteAction()}
                 />
-
               ) : (
-                <>
-                <CustomYouButton containerStyle={{ marginTop: 39, backgroundColor: Colors.secondrySkyGround }}
-                  source={require('../../assets/images/Bookmark.png')}
-                  title={"My Paths"}
-                  description={'See all the the paths you’ve joined '}
-                  onPress={()=>{handlePressMyPath()}}
-                />
                 <VersionTwoCard
                   onPressSavedAction={() => handlePressSavedAction()}
                   onPressAction={() => handlePressCompleteAction()}
-                /></>
-              
-              )
-              }
-              
+                />
+              )}
             </>
           )}
         </View>
@@ -364,5 +344,3 @@ const YouScreen: React.FC<Props> = ({ navigation }) => {
   );
 };
 export default YouScreen;
-
-                

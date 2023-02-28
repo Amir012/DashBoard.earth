@@ -14,8 +14,6 @@ import YouSavedScreen from 'screens/youScreen/YouSavedScreen';
 import UserSettingScreen from 'screens/userSettingScreen/UserSettingScreen';
 import ResetPasswordScreen from 'screens/userSettingScreen/ResetPasswordScreen';
 import UserAccountDetails from 'screens/userSettingScreen/UserAccountDetails';
-import PathDiscoverScreen from 'screens/Paths/PathDiscoverScreen';
-import PathPreviewScreen from 'screens/Paths/PathPreviewScreen';
 const DashboardStack = createStackNavigator<DashboardTabParamList>();
 
 const DashboardNavigator = ({ navigation }) => {
@@ -83,22 +81,6 @@ const DashboardNavigator = ({ navigation }) => {
         component={DeleteQueryScreen}
         options={{
           headerShown: false,
-        }}
-      />
-      <DashboardStack.Screen
-        name="PathDiscoverScreen"
-        component={PathDiscoverScreen}
-        options={{
-          headerShown: false,
-          // gestureEnabled: false,
-        }}
-      />
-      <DashboardStack.Screen
-        name="PathPreviewScreenTab"
-        component={PathPreviewScreen}
-        options={{
-          headerShown: false,
-          // gestureEnabled: false,
         }}
       />
     </DashboardStack.Navigator>
