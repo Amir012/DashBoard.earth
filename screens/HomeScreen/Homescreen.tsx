@@ -41,7 +41,12 @@ import TreeListComponent from "./TreeListComponent";
 import TagsComponent from "./TagsComponent";
 import ExportButton from "./Export";
 // import IndividualPartner from '../Partners/IndividualPartner'
-const imageswiper = [{ source: require('../../assets/images/Impact&Inspiration.png') }, { source: require('../../assets/images/Impact&Inspiration.png') }, { source: require('../../assets/images/Impact&Inspiration.png') }, { source: require('../../assets/images/Impact&Inspiration.png') }]
+const imageswiper = [
+  { source: require("../../assets/images/Impact&Inspiration.png") },
+  { source: require("../../assets/images/Impact&Inspiration.png") },
+  { source: require("../../assets/images/Impact&Inspiration.png") },
+  { source: require("../../assets/images/Impact&Inspiration.png") },
+];
 interface Props {
   navigation: any;
   route: any;
@@ -66,17 +71,6 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const setProgrammeJoin = useSetRecoilState(ProgramJoin);
   const setMemberShipSource = useSetRecoilState(MemberShipSource);
-  const subTitle = LanguageTranslation("ALL_PATHS_SUBTITLE", language);
-  const { topicContainer, topicText, title } = styles;
-
-  const allPathTitle = LanguageTranslation(
-    "PATHS_NAVIGATION_ALL_PATHS",
-    language
-  );
-  const PathDescription = LanguageTranslation(
-    "ALL_PATHS_DESCRIPTION",
-    language
-  );
 
   const handleNavigation = () => {
     navigation.navigate("ActionFirstScreen");
@@ -396,9 +390,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
         <View>
           <Text style={styles.explore}>EXPLORE</Text>
           <View>
-            <TagsComponent 
-            id={""}
-            navigation={navigation} />
+            <TagsComponent id={""} navigation={navigation} />
           </View>
         </View>
       </ScrollView>

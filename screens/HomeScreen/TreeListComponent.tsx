@@ -64,7 +64,7 @@ const TreeListComponent: React.FC<Props> = ({ navigation,route }) => {
     const loggedInUserId = useRecoilValue(LoggedInUserId);
     const setProgrammeJoin = useSetRecoilState(ProgramJoin);
     const setMemberShipSource = useSetRecoilState(MemberShipSource);
-    const { topicContainer, topicText, title } = styles
+    const {  title } = styles
     const handleNavigation = (item: any) => {
         navigation.navigate("PathPreviewScreen", { param: item, GroupsData });
     };

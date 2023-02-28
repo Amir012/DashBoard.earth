@@ -1,6 +1,5 @@
 import Colors from "constants/Colors";
 import Typography from "constants/Typography";
-// import typography from "native-base/lib/typescript/theme/base/typography";
 import { Platform, StyleSheet } from "react-native";
 export const styles = StyleSheet.create({
   inerContainer: {
@@ -8,22 +7,18 @@ export const styles = StyleSheet.create({
     justifyContent: "space-between",
     alignItems: "center",
     paddingRight: 40,
-    // marginTop: 30,
   },
   inerContainer1: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
     paddingRight: 40,
-    // marginTop: 10,
   },
-  title: {
-    // display: 'flex', flexDirection: 'row', justifyContent: 'space-between',backgroundColor:'red'
-  },
+
   featured: {
     width: 108,
     color: Colors.black,
-    ...Typography.OnboardingBranding
+    ...Typography.OnboardingBranding,
   },
   seeall: {
     color: Colors.BottomGreen,
@@ -33,17 +28,16 @@ export const styles = StyleSheet.create({
     height: 280,
     width: "100%",
   },
-
   // More Path Tab
   morePathMain: {
     flex: 1,
-    backgroundColor: "#FFFDF5",
+    backgroundColor: Colors.warmNeutralGround,
   },
   morePathMainContainer: {
     width: 311,
     marginHorizontal: 5,
     marginTop: 6,
-    backgroundColor: "#3A3AA5",
+    backgroundColor: Colors.boldBlue,
     borderRadius: 9,
   },
 
@@ -56,14 +50,14 @@ export const styles = StyleSheet.create({
     marginHorizontal: 24,
     marginTop: 5,
     color: Colors.warmNaturalType,
-    ...Typography.OnboardingBranding
+    ...Typography.OnboardingBranding,
   },
   morePathDescription: {
     width: 261,
     marginHorizontal: 26,
     color: Colors.warmNaturalType,
     paddingVertical: 10,
-    ...Typography.Tree_Plant_Paragraph
+    ...Typography.Tree_Plant_Paragraph,
   },
 
   Impact: {
@@ -73,8 +67,6 @@ export const styles = StyleSheet.create({
     marginLeft: 23,
     color: Colors.black,
     ...Typography.OnboardingBranding,
-
-    
   },
   image2: {
     paddingRight: 23,
@@ -99,50 +91,27 @@ export const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "center",
   },
-  topicContainer: {
-    borderWidth: 1,
-    borderColor: "#ecd9d9",
-    borderBottomWidth: 2,
-    borderRadius: 10,
-    paddingHorizontal: 10,
-    height: 38,
-    justifyContent: "center",
-    alignItems: "center",
-    flexDirection: "row",
-    margin: 5,
-    backgroundColor: "#FFF",
-  },
+
   cateview: {
     display: "flex",
     flexDirection: "row",
   },
-  topicText: {
-    fontSize: 14,
-    fontWeight: "500",
-    marginLeft: 5,
-  },
   tags: {
-  ...Typography.TagsText,
+    ...Typography.TagsText,
     borderWidth: 1.5,
     borderColor: Colors.BottomGreen,
     color: Colors.black,
     borderRadius: 20,
     padding: 12,
   },
-  selectedtags:{
-    textAlign: 'center',
-    textAlignVertical: 'center',
-    paddingHorizontal: 10,
-    fontFamily: 'Lato',
-    fontWeight: '400',
-    height: 40,
-    top: 10,
-    borderStyle: "solid",
+  selectedtags: {
+    ...Typography.TagsText,
     borderWidth: 1.5,
-    borderColor: '#C9EBD4',
-    color: 'black',
+    backgroundColor: Colors.waterGreen,
+    padding: 12,
     borderRadius: 20,
-    backgroundColor:'#C9EBD4'
+    borderColor: Colors.BottomGreen,
+    overflow: "hidden",
   },
   socialImg: {
     alignSelf: "center",
@@ -150,19 +119,11 @@ export const styles = StyleSheet.create({
     height: 180,
     width: 382,
     borderRadius: 20,
-    resizeMode:'cover',
-    paddingBottom:20
+    resizeMode: "cover",
+    paddingBottom: 20,
   },
   backButton: {
     marginTop: 29,
     paddingLeft: 20,
   },
-backButton: {
-  marginTop:29,
-  paddingLeft: 20,
-},
-filtercall:{
-  backgroundColor:'red'
-},
-
 });

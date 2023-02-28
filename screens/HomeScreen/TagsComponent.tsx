@@ -38,7 +38,7 @@ const TagsComponent: React.FC<Props> = ({ navigation, id }) => {
         horizontal
         showsVerticalScrollIndicator={false}
         showsHorizontalScrollIndicator={false}
-        contentContainerStyle={{ paddingLeft: 21 }}>
+        contentContainerStyle={{ paddingLeft: 21,marginTop:10 }}>
         {numColumns== 2 ?
           <FlatList
             key={'_'}
@@ -71,7 +71,7 @@ const TagsComponent: React.FC<Props> = ({ navigation, id }) => {
           scrollEnabled={false}
           contentContainerStyle={{
             alignSelf: 'flex-start',
-            height: 110,
+            // height: 110,
           }}
           numColumns={numColumns}
           showsVerticalScrollIndicator={false}
@@ -81,11 +81,11 @@ const TagsComponent: React.FC<Props> = ({ navigation, id }) => {
             <TouchableOpacity
             onPress={() => {handleCategory(item)}}
             >
-              <View style={{ paddingRight: 6, marginBottom: 11 }}>
-                <Text style={
-                  id === item?.dataTags
+              <View style={[{ paddingRight: 6, marginBottom: 11 },id === item?.dataTags
                     ? styles.selectedtags
-                     :styles.tags
+                     :styles.tags]}>
+                <Text style={
+                  {}
                 }>{item?.dataTags}</Text>
               </View>
 
