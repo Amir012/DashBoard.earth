@@ -3,8 +3,6 @@ import Typography from "constants/Typography";
 // import typography from "native-base/lib/typescript/theme/base/typography";
 import { Platform, StyleSheet } from "react-native";
 export const styles = StyleSheet.create({
-
-
   inerContainer: {
     flexDirection: "row",
     justifyContent: "space-between",
@@ -23,158 +21,118 @@ export const styles = StyleSheet.create({
     // display: 'flex', flexDirection: 'row', justifyContent: 'space-between',backgroundColor:'red'
   },
   featured: {
-    height: 20,
     width: 108,
-    // marginTop: 5,
-    fontFamily: 'Inter',
-    fontSize: 21,
-    lineHeight: 20,
-    letterSpacing: 0.02,
-    fontWeight: "700",
-    color: Colors.BottomGreen,
-
+    color: Colors.black,
+    ...Typography.OnboardingBranding
   },
   seeall: {
     color: Colors.BottomGreen,
-    marginTop: -3,
-    marginRight: 30,
-    fontFamily: 'Lato',
-    fontWeight: '800',
+    ...Typography.memberText,
   },
   mainView: {
-    height: 260, width: '100%'
+    height: 280,
+    width: "100%",
   },
 
   // More Path Tab
   morePathMain: {
     flex: 1,
-    backgroundColor: '#FFFDF5',
+    backgroundColor: "#FFFDF5",
   },
   morePathMainContainer: {
     width: 311,
     marginHorizontal: 5,
     marginTop: 6,
-    backgroundColor: '#3A3AA5',
-    borderRadius: 9
+    backgroundColor: "#3A3AA5",
+    borderRadius: 9,
   },
 
-  //FlatList Image
   morePathImage: {
     width: 311,
     height: 123,
-
   },
   morePathTitle: {
-    height: 50,
     width: 264,
     marginHorizontal: 24,
     marginTop: 5,
-    fontFamily: 'Lato',
-    fontSize: 20,
-    fontWeight: '700',
-    color: '#FAF6EA',
-    // backgroundColor:'red',
-
-
+    color: Colors.warmNaturalType,
+    ...Typography.OnboardingBranding
   },
   morePathDescription: {
-    height: 40,
     width: 261,
-    fontFamily: 'Lato',
-    fontWeight: '700',
     marginHorizontal: 26,
-    color: '#FAF6EA',
-    fontSize: 16,
+    color: Colors.warmNaturalType,
+    paddingVertical: 10,
+    ...Typography.Tree_Plant_Paragraph
   },
 
   Impact: {
-    marginTop: 19,
-    height: 20,
+    marginTop: 25,
+
     width: 236,
     marginLeft: 23,
-    ...Typography.fonts,
-    fontSize: 20,
-    lineHeight: 20,
-    letterSpacing: 0.02,
-    textAlign: "left",
-    fontWeight: '700',
-    color: Colors.BottomGreen,
+    color: Colors.black,
+    ...Typography.OnboardingBranding,
+
+    
   },
-  // image: {
-  //   height: 180,
-  //   width: '100%'
-  // },
   image2: {
     paddingRight: 23,
-    // backgroundColor:'red',
     paddingLeft: 23,
-    alignSelf: 'center',
-    justifyContent: 'center',
+    alignSelf: "center",
+    justifyContent: "center",
     marginTop: 10,
     height: 180,
     width: 344,
     borderRadius: 20,
-
   },
   explore: {
     paddingLeft: 23,
-    // marginTop: 20,
-    fontFamily: 'Inter',
     fontSize: 20,
-    fontWeight: '700',
+    fontWeight: "700",
     lineHeight: 20,
     letterSpacing: 0.02,
-    textAlign: 'left',
-    //Sprint 35 Color
+    textAlign: "left",
     color: Colors.BottomGreen,
   },
   container: {
     flex: 1,
-    justifyContent: 'center'
-
+    justifyContent: "center",
   },
   topicContainer: {
     borderWidth: 1,
-    borderColor: '#ecd9d9',
+    borderColor: "#ecd9d9",
     borderBottomWidth: 2,
     borderRadius: 10,
     paddingHorizontal: 10,
     height: 38,
-    justifyContent: 'center',
-    alignItems: 'center',
-    flexDirection: 'row',
+    justifyContent: "center",
+    alignItems: "center",
+    flexDirection: "row",
     margin: 5,
-    backgroundColor: '#FFF'
+    backgroundColor: "#FFF",
   },
   cateview: {
-    display: 'flex', flexDirection: "row"
+    display: "flex",
+    flexDirection: "row",
   },
   topicText: {
     fontSize: 14,
-    fontWeight: '500',
-    marginLeft: 5
+    fontWeight: "500",
+    marginLeft: 5,
   },
-
   tags: {
-    textAlign: 'center',
-    textAlignVertical: 'center',
-    paddingHorizontal: 10,
-    // width: 90,
-    fontFamily: 'Lato',
-    fontWeight: '400',
-    height: 40,
-    top: 10,
-    borderStyle: "solid",
+  ...Typography.TagsText,
     borderWidth: 1.5,
     borderColor: Colors.BottomGreen,
-    color: 'black',
+    color: Colors.black,
     borderRadius: 20,
+    padding: 12,
   },
   selectedtags:{
     textAlign: 'center',
     textAlignVertical: 'center',
     paddingHorizontal: 10,
-    // width: 90,
     fontFamily: 'Lato',
     fontWeight: '400',
     height: 40,
@@ -186,18 +144,19 @@ export const styles = StyleSheet.create({
     borderRadius: 20,
     backgroundColor:'#C9EBD4'
   },
-  //swiper
   socialImg: {
-    alignSelf: 'center',
-    marginTop: 5,
+    alignSelf: "center",
+    marginVertical: 12,
     height: 180,
-    width: 342,
-    borderRadius: 10,
-    // paddingHorizontal: 23
-    paddingLeft:20,
-    paddingRight:23,
+    width: 382,
+    borderRadius: 20,
+    resizeMode:'cover',
+    paddingBottom:20
   },
-//new file
+  backButton: {
+    marginTop: 29,
+    paddingLeft: 20,
+  },
 backButton: {
   marginTop:29,
   paddingLeft: 20,
@@ -207,10 +166,3 @@ filtercall:{
 },
 
 });
-
-// morePathSubContainer: {
-//   height:320,
-//   width:311,
-//   backgroundColor: 'transparent',
-//   borderRadius:90,
-// },
