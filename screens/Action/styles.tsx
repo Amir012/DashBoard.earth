@@ -11,7 +11,7 @@ export const styles = StyleSheet.create({
     actions:{
         fontWeight:"800",
         fontSize:20,
-        fontFamily:'Lato',
+        // fontFamily:'Lato',
         color:Colors.BottomGreen,
     },
     seeall:{

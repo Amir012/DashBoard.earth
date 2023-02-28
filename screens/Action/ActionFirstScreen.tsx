@@ -87,21 +87,8 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
   const setProgrammeJoin = useSetRecoilState(ProgramJoin);
   const setMemberShipSource = useSetRecoilState(MemberShipSource);
   const subTitle = LanguageTranslation("ALL_PATHS_SUBTITLE", language);
-  const { topicContainer, topicText, title } = styles
- 
-  const allPathTitle = LanguageTranslation(
-    "PATHS_NAVIGATION_ALL_PATHS",
-    language
-  );
-  const PathDescription = LanguageTranslation(
-    "ALL_PATHS_DESCRIPTION",
-    language
-  );
 
-  const handleNavigation = () => {
-    navigation.navigate("ProgramDiscoveryList");
-    console.log("hello")
-  };
+ 
 
   const [getProgramtracks, { data, loading }] = useLazyQuery(
     GET_PROGRAM_TRACKS,
@@ -170,7 +157,7 @@ const { data: locationTypeData, loading: locationTypeLoading } = useQuery(
     fetchPolicy: "network-only",
   }
 );
-//Filter tags Query
+
 const { data:Filtertag,error, loading:loadingfiltertag } = useQuery(FilterCompare,{
   variables: { dataTags: route?.params?.idValue },
   fetchPolicy:'network-only'
@@ -178,7 +165,6 @@ const { data:Filtertag,error, loading:loadingfiltertag } = useQuery(FilterCompar
 }
 );
 
-// console.log(JSON.stringify(data1,null,2),error)
 useEffect(() => {
   setProgrammeJoin(false);
 });

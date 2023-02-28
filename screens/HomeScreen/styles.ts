@@ -1,6 +1,5 @@
 import Colors from "constants/Colors";
 import Typography from "constants/Typography";
-// import typography from "native-base/lib/typescript/theme/base/typography";
 import { Platform, StyleSheet } from "react-native";
 export const styles = StyleSheet.create({
   inerContainer: {
@@ -8,18 +7,14 @@ export const styles = StyleSheet.create({
     justifyContent: "space-between",
     alignItems: "center",
     paddingRight: 40,
-    // marginTop: 30,
   },
   inerContainer1: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
     paddingRight: 40,
-    // marginTop: 10,
   },
-  title: {
-    // display: 'flex', flexDirection: 'row', justifyContent: 'space-between',backgroundColor:'red'
-  },
+
   featured: {
     width: 108,
     color: Colors.black,
@@ -37,13 +32,13 @@ export const styles = StyleSheet.create({
   // More Path Tab
   morePathMain: {
     flex: 1,
-    backgroundColor: "#FFFDF5",
+    backgroundColor: Colors.warmNeutralGround,
   },
   morePathMainContainer: {
     width: 311,
     marginHorizontal: 5,
     marginTop: 6,
-    backgroundColor: "#3A3AA5",
+    backgroundColor: Colors.boldBlue,
     borderRadius: 9,
   },
 
@@ -97,28 +92,12 @@ export const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "center",
   },
-  topicContainer: {
-    borderWidth: 1,
-    borderColor: "#ecd9d9",
-    borderBottomWidth: 2,
-    borderRadius: 10,
-    paddingHorizontal: 10,
-    height: 38,
-    justifyContent: "center",
-    alignItems: "center",
-    flexDirection: "row",
-    margin: 5,
-    backgroundColor: "#FFF",
-  },
+
   cateview: {
     display: "flex",
     flexDirection: "row",
   },
-  topicText: {
-    fontSize: 14,
-    fontWeight: "500",
-    marginLeft: 5,
-  },
+
   tags: {
     ...Typography.TagsText,
     borderWidth: 1.5,
@@ -128,6 +107,7 @@ export const styles = StyleSheet.create({
     padding: 12,
   },
   selectedtags: {
+    ...Typography.TagsText,
     borderWidth: 1.5,
     backgroundColor: Colors.waterGreen,
     padding: 12,
@@ -147,12 +127,5 @@ export const styles = StyleSheet.create({
   backButton: {
     marginTop: 29,
     paddingLeft: 20,
-  },
-  backButton: {
-    marginTop: 29,
-    paddingLeft: 20,
-  },
-  filtercall: {
-    backgroundColor: "red",
   },
 });
