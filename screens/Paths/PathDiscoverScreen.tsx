@@ -5,6 +5,7 @@ import PathTabBar from "./Tabs/PathTabBar";
 import MyPathTab from "./Tabs/MyPathTab";
 import MorePathTab from "./Tabs/MorePathTab";
 import { styles } from "./styles";
+import global from '../../services/global'
 import {
   useRecoilState,
   useRecoilValue,
@@ -32,6 +33,7 @@ import {
   partnerTrackAvaiable,
   organizationJoin,
   actionDetailOpen,
+  LoggedInUserEmail,
 } from "services/state";
 import { ACCESS_TOKEN } from "services/storage";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -54,6 +56,7 @@ import { analytics } from "services/analytics";
 import { LanguageTranslation } from "utils/LanguageData";
 import { useIsFocused } from "@react-navigation/native";
 import { useFocusEffect } from "@react-navigation/native";
+import { branchLinkFollowed } from "screens/Auth/component/AnalyticsFunction";
 
 interface Props {
   navigation: any;
@@ -78,6 +81,7 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
   );
   const mainScreen = LanguageTranslation("PROGRAMS", language[0]);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
+  const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
   const hasBranchDeepLinkValue = useRecoilValue(hasBranchDeepLink);
   const ParamsList = useRecoilValue<any>(BranchParamsList);
   const SetBranchDeepLink = useSetRecoilState(hasBranchDeepLink);
@@ -369,6 +373,10 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
   useEffect(() => {
     if (hasBranchDeepLinkValue === false) {
       (async () => {
+        if(loggedInUserId && !global?.pathLinkFollowed){
+          global.pathLinkFollowed = true;
+            branchLinkFollowed(ParamsList, loggedInUserId, loggedInUserEmail,Segment);
+        }
         let trackIdIS = ParamsList?.trackId;
         if (ParamsList?.trackId || ParamsList?.orgHomePage) {
           await getUserTrack({ variables: { userId: loggedInUserId } });

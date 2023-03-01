@@ -39,7 +39,6 @@ import { LanguageTranslation } from "utils/LanguageData";
 import { Image, ScrollView } from "native-base";
 import TreeListComponent from "./TreeListComponent";
 import TagsComponent from "./TagsComponent";
-import ExportButton from "./Export";
 // import IndividualPartner from '../Partners/IndividualPartner'
 const imageswiper = [
   { source: require("../../assets/images/Impact&Inspiration.png") },

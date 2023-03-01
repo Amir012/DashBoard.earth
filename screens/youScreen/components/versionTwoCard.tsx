@@ -5,21 +5,18 @@ import { useRecoilState } from 'recoil';
 import { LanguageData } from 'services/state';
 import CustomYouButton from './CustomYouButton';
 import Colors from 'constants/Colors';
-import { ScrollView } from 'react-native-gesture-handler';
 
 interface Props {
   onPressSavedAction: any;
-  onPressAction: any;
-  // OnPressPath:any;
+  onPressAction: any
 }
 
 const VersionTwoCard: React.FC<Props> = ({ onPressSavedAction, onPressAction }) => {
   const language = useRecoilState(LanguageData);
   return (
     <View>
-      <ScrollView>
       <CustomYouButton
-        containerStyle={{ marginTop: -10 }}
+        containerStyle={{ marginTop: 50 }}
         source={require('../../../assets/images/savedAction.png')}
         title={LanguageTranslation('saved_actions', language[0])}
         description={LanguageTranslation('SAVED_ACTIONS_SUBTITLE', language[0])}
@@ -27,14 +24,11 @@ const VersionTwoCard: React.FC<Props> = ({ onPressSavedAction, onPressAction }) 
       />
       <CustomYouButton
         containerStyle={{ marginTop: 39, backgroundColor: Colors.secondrySkyGround }}
-        source={require('../../../assets/images/Bookmark.png')}
+        source={require('../../../assets/images/savedAction.png')}
         title={LanguageTranslation('ACTIONS_YOU_HAVE_TAKEN', language[0])}
         description={LanguageTranslation('ACTIONS_YOU_HAVE_TAKEN_SUBTITLE', language[0])}
         onPress={onPressAction}
       />
-      
-      </ScrollView>
-      
     </View>
   );
 };

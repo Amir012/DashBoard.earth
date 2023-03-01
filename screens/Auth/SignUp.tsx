@@ -149,6 +149,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
       .then((response: any) => {
         (async () => {
           if (response) {
+            setUserEmail(email);
             (async () => {
               await AsyncStorage.setItem("SignUp", "false");
             })();
@@ -205,7 +206,6 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             email: email,
           });
           setUserID(userId);
-          setUserEmail(email);
           await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
           await AsyncStorage.setItem("USER_ID", userId);
           await AsyncStorage.setItem("USER_EMAIL", email);
@@ -223,10 +223,18 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             const localStoreLanguage = await AsyncStorage.getItem("Language");
             analytics.identify(userId);
             analytics.alias("create_alias", userId);
-            if (ParamsList?.orgHomePage || ParamsList?.trackId || ParamsList?.actionId) {
-              actionItemAnalytics(ParamsList, userId, email);
+            if (
+              ParamsList?.orgHomePage ||
+              ParamsList?.trackId ||
+              ParamsList?.actionId
+            ) {
+              actionItemAnalytics(ParamsList, userId, email, Segment);
             }
-            if (ParamsList?.orgHomePage || ParamsList?.trackId || ParamsList?.actionId) {
+            if (
+              ParamsList?.orgHomePage ||
+              ParamsList?.trackId ||
+              ParamsList?.actionId
+            ) {
               analytics.track("branch - account creation");
               let params: any = {
                 alias: "my custom alias for branch",
@@ -238,11 +246,11 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
               event.logEvent();
             }
             analytics?.getPeople()?.set({
-              $first_name: firstName,
-              $last_name: lastName,
-              "language code": localStoreLanguage,
-              $email: email,
-              $date: new Date().toDateString(),
+              first_name: firstName,
+              last_name: lastName,
+              language_code: localStoreLanguage,
+              email: email,
+              date: new Date().toDateString(),
             });
             analytics.track("onboarding_account_created", {
               distinct_id: userId,
@@ -257,15 +265,15 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
               },
             });
             analytics?.getPeople()?.set({
-              "language code": localStoreLanguage,
+              language_code: localStoreLanguage,
             });
             Segment?.cio?.identify(userId, {
-              "language code": localStoreLanguage,
+              language_code: localStoreLanguage,
               email: email,
             });
             if (localStoreLanguage) {
               Segment?.cio?.identify(userId, {
-                "language code": localStoreLanguage,
+                language_code: localStoreLanguage,
                 email: email,
               });
             }

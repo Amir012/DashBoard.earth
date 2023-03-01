@@ -228,7 +228,7 @@ export const HandlePressStep = async (
   const tagLink =
     data?.action?.owner?.organizationProfileByOrganizationId?.name ?? undefined;
   const url = data?.action?.url;
-  actionItemAnalytics("action_item_opened",loggedInUserId, data?.track,data?.action, step);
+  actionItemAnalyticsOpened("action_item_opened",loggedInUserId, data?.track,data?.action, step);
   let imageURlIS = step?.badgeImage?.url ?? data?.action?.shareImage?.url ??
     'https://images.squarespace-cdn.com/content/v1/625e14c7b6ec2f6407ae876e/8903d766-b280-4749-84a7-80f03b5085c0/DBE+Seafoam+Logo.png?format=1500w';
   if (step?.itemType?.slug === 'pledge') {
@@ -409,6 +409,31 @@ export const actionItemAnalytics = (eventName,loggedInUserId, track,action, step
       object_attribute_1: object1 || "",
       object_attribute_2: object2 || "",
       object_attribute_3: object3 || "",
+    },
+  });
+}
+
+export const actionItemAnalyticsOpened = (eventName,loggedInUserId, track,action, step) => {
+  const { Segment } = useSegment();
+  analytics.track(eventName, {
+    action_name: action?.name,
+    action_title: action?.localeStrings?.title,
+    action_item_type: step?.itemType?.name,
+    action_item_title: step?.name,
+    track_name: track?.name,
+    track_owner: track?.owner?.displayName,
+    action_object_type: action?.objectType?.name || ""
+  });
+  Segment?.cio?.track(loggedInUserId, {
+    name: eventName,
+    data: {
+      action_name: action?.name,
+      action_title: action?.localeStrings?.title,
+      action_item_type: step?.itemType?.name,
+      action_item_title: step?.name,
+      track_name: track?.name,
+      track_owner: track?.owner?.displayName,
+      action_object_type: action?.objectType?.name || ""
     },
   });
 }

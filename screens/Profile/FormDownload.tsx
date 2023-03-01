@@ -97,38 +97,53 @@ const FormDownload: React.FC = () => {
     if (formData?.userActions?.totalCount > 0) {
       formData?.userActions?.nodes?.map((item: any) => {
         actionItemRecord = {};
-        item?.userActionItems?.nodes?.map((actionItemData:any)=>{
-          if(actionItemData?.userForms?.totalCount > 0){
+        item?.userActionItems?.nodes?.map((actionItemData: any) => {
+          if (actionItemData?.userForms?.totalCount > 0) {
             actionItemData?.userForms?.nodes?.map((formResult: any) => {
               result = {
-                "Form Name": formResult?.form?.name
+                "Form Name": formResult?.form?.name,
               };
               const uniqueOrderList = [
-                ...new Set(formResult?.form?.formQuestions?.nodes?.map((value: any) => value?.questionId)),
+                ...new Set(
+                  formResult?.form?.formQuestions?.nodes?.map(
+                    (value: any) => value?.questionId
+                  )
+                ),
               ];
-              let emptyString:any = "";
-              uniqueOrderList?.map((uniqueQuestionId:any)=>{
-                formResult?.userAnswers?.nodes?.map((item:any)=>{
-                  if(uniqueQuestionId === item?.question?.id){
+              let emptyString: any = "";
+              uniqueOrderList?.map((uniqueQuestionId: any) => {
+                formResult?.userAnswers?.nodes?.map((item: any) => {
+                  if (uniqueQuestionId === item?.question?.id) {
                     let dataIs = Object?.keys(result);
-                    let exist = dataIs?.find((keyName:any)=> keyName === item?.question?.label);
-                    if(exist){
-                      emptyString = emptyString + " "
-                      result[`${item?.question?.label}${emptyString}`] = item?.text;
-                    }else{
+                    let exist = dataIs?.find(
+                      (keyName: any) => keyName === item?.question?.label
+                    );
+                    if (exist) {
+                      emptyString = emptyString + " ";
+                      result[`${item?.question?.label}${emptyString}`] =
+                        item?.text;
+                    } else {
                       result[`${item?.question?.label}`] = item?.text;
                     }
                   }
-                })
-              })
-              actionItemRecord = {...actionItemRecord,...result};
+                });
+              });
+              actionItemRecord = { ...actionItemRecord, ...result };
             });
-          }else{
-            actionItemRecord[`${actionItemData?.actionItem?.name}/complete`] = actionItemData?.complete;
-            actionItemRecord[`${actionItemData?.actionItem?.name}/Photo`] = actionItemData?.image?.url;
-            actionItemRecord[`${actionItemData?.actionItem?.name}/Photo Location`] = actionItemData?.location ? actionItemData?.location?.x + "," + actionItemData?.location?.y: "";  
+          } else {
+            actionItemRecord[`${actionItemData?.actionItem?.name}/complete`] =
+              actionItemData?.complete;
+            actionItemRecord[`${actionItemData?.actionItem?.name}/Photo`] =
+              actionItemData?.image?.url;
+            actionItemRecord[
+              `${actionItemData?.actionItem?.name}/Photo Location`
+            ] = actionItemData?.location?.geojson?.coordinates
+              ? actionItemData?.location?.geojson?.coordinates[0] +
+                "," +
+                actionItemData?.location?.geojson?.coordinates[1]
+              : "0,0";
           }
-        })
+        });
         finalResult.push({
           "Action Name": formData?.name,
           "Date action taken": moment(item?.updatedAt).format(
@@ -137,7 +152,7 @@ const FormDownload: React.FC = () => {
           "Action status verified": item?.verified,
           "Action status rejected": item?.rejected,
           ...actionItemRecord,
-          "User Action id": item?.id
+          "User Action id": item?.id,
         });
       });
       formName = formData?.name?.split(" ")?.join("-") || "FormList";
@@ -154,7 +169,8 @@ const FormDownload: React.FC = () => {
       });
       const Current_Date = getFormattedDate(new Date());
       const uri =
-        FileSystem.cacheDirectory + `${Current_Date}-Export-for-${formName}.csv`;
+        FileSystem.cacheDirectory +
+        `${Current_Date}-Export-for-${formName}.csv`;
       FileSystem.writeAsStringAsync(uri, wbout, {
         encoding: FileSystem.EncodingType.Base64,
       });
@@ -219,7 +235,9 @@ const FormDownload: React.FC = () => {
                       key={item?.id}
                       style={{ marginHorizontal: 26, marginTop: 20 }}
                     >
-                      <Text style={styles.formTitle}>{item?.localeStrings?.name}</Text>
+                      <Text style={styles.formTitle}>
+                        {item?.localeStrings?.name}
+                      </Text>
                       <Button
                         style={styles.formButtonHeight}
                         label={LanguageTranslation("EXPORT", language)}

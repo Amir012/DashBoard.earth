@@ -365,12 +365,12 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
           });
         }
       } else {
+        setUploadingImage(false)
         navigation.navigate("OnboardingCityScreen", {
           description: cityName,
           previousScreen: "WelcomeScreen",
         });
       }
-      setUploadingImage(false);
     })();
   };
 

@@ -1,74 +1,141 @@
-import { useSegment } from "hooks/useSegment";
 import { analytics } from "services/analytics";
 
-export const actionItemAnalytics = (parmalist:any, userId:any, email:any) => {
-    const { Segment } = useSegment();
-    if(parmalist["+is_first_session"] === true){
-      analytics?.getPeople()?.set({
-        branch_feature: parmalist["~feature"],
-        branch_channel: parmalist["~channel"],
-        branch_campaign: parmalist["~campaign"],
-        branch_tags: parmalist["~tags"]
-      });
-      Segment?.cio?.identify(userId, {
-        email: email,
-        branch_feature: parmalist["~feature"],
-        branch_channel: parmalist["~channel"],
-        branch_campaign: parmalist["~campaign"],
-        branch_tags: parmalist["~tags"]
-      });
-    }
-    analytics.track("branch_account_created", {
-      branch_link_title: parmalist["$marketing"],
+export const actionItemAnalytics = (
+  parmalist: any,
+  userId: any,
+  email: any,
+  Segment: any
+) => {
+  analytics.track("branch_account_created", {
+    branch_link_title: parmalist["$marketing_title"] || "",
+    branch_feature: parmalist["~feature"] || "",
+    branch_channel: parmalist["~channel"] || "",
+    branch_campaign: parmalist["~campaign"] || "",
+    branch_tags: parmalist["~tags"] || "",
+    branch_first_session: parmalist["+is_first_session"] ? true : false,
+  });
+  Segment?.cio?.track(userId, {
+    name: "branch_account_created",
+    data: {
+      branch_link_title: parmalist["$marketing_title"] || "",
+      branch_feature: parmalist["~feature"] || "",
+      branch_channel: parmalist["~channel"] || "",
+      branch_campaign: parmalist["~campaign"] || "",
+      branch_tags: parmalist["~tags"] || "",
+      branch_first_session: parmalist["+is_first_session"] ? true : false,
+    },
+  });
+  if (parmalist["+is_first_session"] === true) {
+    analytics?.getPeople()?.set({
+      branch_feature: parmalist["~feature"] || "",
+      branch_channel: parmalist["~channel"] || "",
+      branch_campaign: parmalist["~campaign"] || "",
+      branch_tags: parmalist["~tags"] || "",
+    });
+    Segment?.cio?.identify(userId, {
+      email: email,
+      branch_feature: parmalist["~feature"] || "",
+      branch_channel: parmalist["~channel"] || "",
+      branch_campaign: parmalist["~campaign"] || "",
+      branch_tags: parmalist["~tags"] || "",
+    });
+  }
+};
+
+export const branchLinkFollowed = (
+  parmalist: any,
+  userId: any,
+  email: any,
+  Segment: any
+) => {
+  analytics.track("branch_link_followed", {
+    branch_link_title: parmalist["$marketing_title"] || "",
+    branch_feature: parmalist["~feature"] || "",
+    branch_channel: parmalist["~channel"] || "",
+    branch_campaign: parmalist["~campaign"] || "",
+    branch_tags: parmalist["~tags"] || "",
+    branch_first_session: parmalist["+is_first_session"] ? true : false,
+  });
+  Segment?.cio?.track(userId, {
+    name: "branch_link_followed",
+    data: {
+      branch_link_title: parmalist["$marketing_title"] || "",
+      branch_feature: parmalist["~feature"] || "",
+      branch_channel: parmalist["~channel"] || "",
+      branch_campaign: parmalist["~campaign"] || "",
+      branch_tags: parmalist["~tags"] || "",
+      branch_first_session: parmalist["+is_first_session"] ? true : false,
+    },
+  });
+  analytics?.getPeople()?.set({
+    branch_last_touch_feature: parmalist["~feature"] || "",
+    branch_last_touch_channel: parmalist["~channel"] || "",
+    branch_last_touch_campaign: parmalist["~campaign"] || "",
+    branch_last_touch_tags: parmalist["~tags"] || "",
+    branch_first_session: parmalist["+is_first_session"] ? true : false,
+  });
+  Segment?.cio?.identify(userId, {
+    email: email,
+    branch_last_touch_feature: parmalist["~feature"],
+    branch_last_touch_channel: parmalist["~channel"],
+    branch_last_touch_campaign: parmalist["~campaign"],
+    branch_last_touch_tags: parmalist["~tags"],
+    branch_first_session: parmalist["+is_first_session"] ? true : false,
+  });
+};
+
+export const branchLinkFollowedAnonymous = (parmalist: any, Segment: any) => {
+  analytics.track("branch_link_followed", {
+    branch_link_title: parmalist["$marketing_title"] || "",
+    branch_feature: parmalist["~feature"] || "",
+    branch_channel: parmalist["~channel"] || "",
+    branch_campaign: parmalist["~campaign"] || "",
+    branch_tags: parmalist["~tags"] || "",
+    branch_first_session: parmalist["+is_first_session"] ? true : false,
+  });
+  Segment?.cio?.trackAnonymous({
+    name: "branch_link_followed",
+    data: {
+      branch_link_title: parmalist["$marketing_title"],
       branch_feature: parmalist["~feature"],
       branch_channel: parmalist["~channel"],
       branch_campaign: parmalist["~campaign"],
       branch_tags: parmalist["~tags"],
-      branch_first_session: parmalist["+is_first_session"]
-    });
-    Segment?.cio?.track(userId, {
-      name: "branch_account_created",
-      data: {
-        branch_link_title: parmalist["$marketing"],
-        branch_feature: parmalist["~feature"],
-        branch_channel: parmalist["~channel"],
-        branch_campaign: parmalist["~campaign"],
-        branch_tags: parmalist["~tags"],
-        branch_first_session: parmalist["+is_first_session"]
-      },
-    });
-  }
+      branch_first_session: parmalist["+is_first_session"] ? true : false,
+    },
+  });
+};
 
-  // alert(
-      //   "~channel : " +
-      //     ParamsList["~channel"] +
-      //     "\n" +
-      //     "~feature : " +
-      //     ParamsList["~feature"] +
-      //     "\n" +
-      //     "~tags : " +
-      //     ParamsList["~tags"] +
-      //     "\n" +
-      //     "~campaign : " +
-      //     ParamsList["~campaign"] +
-      //     "\n" +
-      //     "~creation_source : " +
-      //     ParamsList["~creation_source"] +
-      //     "\n" +
-      //     "~referring_link : " +
-      //     ParamsList["~referring_link"] +
-      //     "\n" +
-      //     "+is_first_session : " +
-      //     ParamsList["+is_first_session"] +
-      //     "\n" +
-      //     "+clicked_branch_link : " +
-      //     ParamsList["+clicked_branch_link"] +
-      //     "\n" +
-      //     "~id : " +
-      //     ParamsList["~id"] +
-      //     "\n" +
-      //     "+referrer : " +
-      //     ParamsList["+referrer"] +
-      //     "\n\n" +
-      //     JSON.stringify(ParamsList)
-      // );
+// alert(
+//   "~channel : " +
+//     ParamsList["~channel"] +
+//     "\n" +
+//     "~feature : " +
+//     ParamsList["~feature"] +
+//     "\n" +
+//     "~tags : " +
+//     ParamsList["~tags"] +
+//     "\n" +
+//     "~campaign : " +
+//     ParamsList["~campaign"] +
+//     "\n" +
+//     "~creation_source : " +
+//     ParamsList["~creation_source"] +
+//     "\n" +
+//     "~referring_link : " +
+//     ParamsList["~referring_link"] +
+//     "\n" +
+//     "+is_first_session : " +
+//     ParamsList["+is_first_session"] +
+//     "\n" +
+//     "+clicked_branch_link : " +
+//     ParamsList["+clicked_branch_link"] +
+//     "\n" +
+//     "~id : " +
+//     ParamsList["~id"] +
+//     "\n" +
+//     "+referrer : " +
+//     ParamsList["+referrer"] +
+//     "\n\n" +
+//     JSON.stringify(ParamsList)
+// );

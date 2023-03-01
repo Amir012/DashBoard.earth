@@ -63,9 +63,10 @@ export default {
   secondrySkyGround: '#D3EEEE',
   faloralWhite: '#F8F7F4',
   BorderColor:'#5F6368',
-  BottomGreen:'#007569',
+
   // Sprint 17
   darkGray: '#1E1E1E',
+  BottomGreen:'#007569',
 
   //Sprint 20
   lightBrume: '#D8D6D4',

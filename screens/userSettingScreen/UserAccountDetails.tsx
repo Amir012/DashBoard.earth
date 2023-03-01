@@ -82,6 +82,7 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
     fetchPolicy: "network-only",
   });
 
+
   const createUserAddressFun = async () => {
     (async () => {
       let { status } = await Location.requestForegroundPermissionsAsync();
@@ -182,10 +183,9 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
 
   useEffect(() => {
     if (userData && userAddressData) {
-      // if (userAddressData?.user?.addressesByOwnerId?.nodes?.length <= 0) {
-      //   createUserAddressFun();
-      //   return;
-      // }
+      setFirstName(userData?.getCurrentUser?.userSetting?.firstName);
+      setLastName(userData?.getCurrentUser?.userSetting?.lastName);
+      setEmail(userData?.getCurrentUser?.emailsByOwnerId?.nodes[0]?.email);
       if(userData?.getCurrentUser?.userSetting?.location){
         let location = {
           lat: userData?.getCurrentUser?.userSetting?.location?.x,
@@ -199,21 +199,22 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
             "," +
             userAddressData?.user?.addressesByOwnerId?.nodes[0]?.state 
         );
+        setUserAddressUpdateId(
+          userAddressData?.user?.addressesByOwnerId?.nodes[0]?.id
+        );
+        setZip(userAddressData?.user?.addressesByOwnerId?.nodes[0]?.postcode);
+        setApt(userAddressData?.user?.addressesByOwnerId?.nodes[0]?.other);
+        getCityName(
+          userData?.getCurrentUser?.userSetting?.location?.x,
+          userData?.getCurrentUser?.userSetting?.location?.y
+        );
       }
-      setFirstName(userData?.getCurrentUser?.userSetting?.firstName);
-      setLastName(userData?.getCurrentUser?.userSetting?.lastName);
-      setEmail(userData?.getCurrentUser?.emailsByOwnerId?.nodes[0]?.email);
-      setUserAddressUpdateId(
-        userAddressData?.user?.addressesByOwnerId?.nodes[0]?.id
-      );
-      setZip(userAddressData?.user?.addressesByOwnerId?.nodes[0]?.postcode);
-      setApt(userAddressData?.user?.addressesByOwnerId?.nodes[0]?.other);
-      getCityName(
-        userData?.getCurrentUser?.userSetting?.location?.x,
-        userData?.getCurrentUser?.userSetting?.location?.y
-      );
+      if (userAddressData?.user?.addressesByOwnerId?.nodes?.length <= 0) {
+        createUserAddressFun();
+        return;
+      }
     }
-  }, [userData, loadingUserData]);
+  }, [userData, loadingUserData,userAddressData]);
 
   const handleSettingNavigation = () => {
     navigation.goBack();
@@ -354,14 +355,14 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
                 <Input
                   label={"Enter First Name"}
                   inputStyle={styles.inputTwo}
-                  value={firstName}
+                  value={firstName || userData?.getCurrentUser?.userSetting?.firstName}
                   onChangeText={(text) => setFirstName(text)}
                   autoFocus
                 />
                 <Input
                   label={"Enter Last Name"}
                   inputStyle={styles.input}
-                  value={lastName}
+                  value={lastName || userData?.getCurrentUser?.userSetting?.lastName}
                   onChangeText={(text) => setLastName(text)}
                 />
                 <Input
@@ -371,7 +372,7 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
                   label={"Enter Email"}
                   editable={false}
                   inputStyle={styles.input}
-                  value={email}
+                  value={email || userData?.getCurrentUser?.emailsByOwnerId?.nodes[0]?.email}
                   onChangeText={setEmail}
                   keyboardType="email-address"
                   colorProp={"#D3D3D3"}

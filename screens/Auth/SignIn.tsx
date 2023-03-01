@@ -121,6 +121,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
               token?.accessToken
           );
           const { email } = await response.json();
+          setEmail(email || "");
           EMAIL = email;
         }
         await Profile.getCurrentProfile().then(function (currentProfile) {
@@ -234,6 +235,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
     try {
       await GoogleSignin.hasPlayServices();
       const userInfo = await GoogleSignin.signIn();
+      setEmail(userInfo?.user?.email || "");
       SocialLogin({
         variables: {
           email: userInfo?.user?.email || "",
@@ -290,13 +292,11 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
     if (availAblePartnerTrack) {
       if (availAblePartnerTrack?.tracks?.totalCount > 0) {
         setPartnerTrackAvaiable(true);
-        setLoading(false);
-        navigation.replace("Root");
       } else {
         setPartnerTrackAvaiable(false);
-        setLoading(false);
-        navigation.replace("Root");
       }
+      setLoading(false);
+      navigation.replace("Root");
     }
   }, [availAblePartnerTrack]);
 
@@ -349,7 +349,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
         analytics.alias("create_alias", userId);
         if (localStoreLanguage) {
           Segment?.cio?.identify(userId, {
-            "language code": localStoreLanguage,
+            language_code: localStoreLanguage,
             email: email,
           });
         }
@@ -368,13 +368,15 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
         let permission: any;
         let token: any = "";
         let platform: any = Platform.OS;
-        try {
-          permission = await Notifications?.requestPermissionsAsync();
-          console.log(permission, " permission");
-          token = (await Notifications?.getDevicePushTokenAsync()).data;
-          console.log(token, " token");
-        } catch (error) {
-          console.log(token, " token");
+        if (!__DEV__) {
+          try {
+            permission = await Notifications?.requestPermissionsAsync();
+            console.log(permission, " permission");
+            token = (await Notifications?.getDevicePushTokenAsync()).data;
+            console.log(token, " token");
+          } catch (error) {
+            console.log(token, " token");
+          }
         }
         if (permission?.status === "granted") {
           analytics.getPeople().set({ notifications_setting: "yes" });
