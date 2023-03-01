@@ -161,14 +161,14 @@ const SocialCard: React.FC<Props> = ({ data, navigation, trackName }) => {
                           </Text>
                         )}
                         <Text style={styles.socialDetail} numberOfLines={2}>
-                          {item?.action?.activityFeedText}
+                          {item?.action?.localeStrings?.activityFeedText}
                         </Text>
                         {getImpacts(item) && (
                           <View style={styles.socialRowView}>
                             <Trajectory />
                             <Text style={styles.socialImpact} numberOfLines={2}>
                               {getImpacts(item)?.impactUnitValue}{" "}
-                              {getImpacts(item)?.description}
+                              {getImpacts(item)?.localeStrings?.description}
                             </Text>
                           </View>
                         )}

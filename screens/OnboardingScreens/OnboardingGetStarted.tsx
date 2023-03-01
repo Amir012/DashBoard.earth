@@ -288,8 +288,7 @@ const OnboardingGetStarted: React.FC<Props> = ({ navigation }) => {
         </View>
 
         <Text style={styles.HeadingTitle}>
-          {LanguageTranslation("ONBOARDING_SCREEN_YOUR_GUIDE", language) ||
-            "Your guide to climate resilience in Los Angeles"}
+          {LanguageTranslation("ONBOARDING_SCREEN_YOUR_GUIDE", language)}
         </Text>
       </ImageBackground>
       <View style={styles.bottomAreaContainer}>
