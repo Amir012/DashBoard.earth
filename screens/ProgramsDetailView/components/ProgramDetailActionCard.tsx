@@ -53,24 +53,26 @@ const ProgramDetailActionCard: React.FC<Props> = ({
         actionTitle,
       };
       setInRecoil(data);
-      navigation.navigate('ActionScreen', {
-        objectId: 'treeObjectId',
-        objectArrayList: distinctArray,
-        trackTitle: item?.name,
-        id: item?.id,
-        ownerId,
-        trackId,
-        dataTags,
-        actionTitle,
+      // navigation.navigate('ActionScreen', {
+      //   objectId: 'treeObjectId',
+      //   objectArrayList: distinctArray,
+      //   trackTitle: item?.name,
+      //   id: item?.id,
+      //   ownerId,
+      //   trackId,
+      //   dataTags,
+      //   actionTitle,
+      navigation.navigate("",{
       });
     } else {
-      navigation.navigate('ActionScreen', {
-        trackTitle: trackDetail?.name,
-        id: item?.action ? item?.action?.id : item?.id,
-        trackId,
-        ownerId,
-        dataTags,
-        actionTitle,
+      // navigation.navigate('ActionScreen', {
+      //   trackTitle: trackDetail?.name,
+      //   id: item?.action ? item?.action?.id : item?.id,
+      //   trackId,
+      //   ownerId,
+      //   dataTags,
+      //   actionTitle,
+      navigation.navigate("HomeScreen",{
       });
     }
   };

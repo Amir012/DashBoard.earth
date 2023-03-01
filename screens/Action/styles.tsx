@@ -55,7 +55,7 @@ export const styles = StyleSheet.create({
     },
     //changed
     morePathMainContainer: {
-        width: 311,
+        width: 320,
         marginHorizontal: 5,
         marginTop: 6,
         backgroundColor: '#EB7F65',

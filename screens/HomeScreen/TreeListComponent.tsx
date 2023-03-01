@@ -339,6 +339,12 @@ const TreeListComponent: React.FC<Props> = ({ navigation,route }) => {
     const checkSvg = (item: any) => {
         return item?.icon?.url.substr(item?.icon?.url.length - 3);
     };
+    const isempty=()=>{
+        return(<View style={styles.emptyListView}>
+            <Text style={{width:311,height:125,borderRadius:9,padding:11,color:Colors.text,backgroundColor:Colors.boldBlue,paddingTop:20}}>It looks like we don’t have any actions that fit your search! Check out the paths below, or change your filters to explore other options. </Text>
+        </View>);
+    }
+    const value=[];
 
     return (
 
@@ -350,6 +356,7 @@ const TreeListComponent: React.FC<Props> = ({ navigation,route }) => {
                     <FlatList
                         horizontal
                         data={programsList}
+                        ListEmptyComponent={isempty}
                         bounces={false}
                         contentContainerStyle={{ paddingLeft: 20, }}
                         keyExtractor={(item: { id: string }) => item.id}

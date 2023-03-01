@@ -25,7 +25,7 @@ export const styles = StyleSheet.create({
     ...Typography.memberText,
   },
   mainView: {
-    height: 280,
+    height: 270,
     width: "100%",
   },
   // More Path Tab
@@ -48,7 +48,7 @@ export const styles = StyleSheet.create({
   morePathTitle: {
     width: 264,
     marginHorizontal: 24,
-    marginTop: 5,
+    marginTop: 12,
     color: Colors.warmNaturalType,
     ...Typography.OnboardingBranding,
   },
@@ -125,5 +125,10 @@ export const styles = StyleSheet.create({
   backButton: {
     marginTop: 29,
     paddingLeft: 20,
+  },
+  emptyListView:{
+    marginTop:30,
+    paddingHorizontal:24,
+    ...Typography.TagsText,
   },
 });

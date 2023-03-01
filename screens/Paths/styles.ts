@@ -15,6 +15,11 @@ export const styles = StyleSheet.create({
     backgroundColor: Colors.activeButtonColor,
   },
 
+//   backButton:{
+//     paddingTop:51,
+//     paddingLeft:15,
+//     color:'black',
+// },
   // Path Preview Screen 
   previewMain: {
     flex: 1,

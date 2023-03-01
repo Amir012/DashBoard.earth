@@ -1,4 +1,4 @@
-import { View, BackHandler } from "react-native";
+import { View, BackHandler, TouchableOpacity, Text } from "react-native";
 import React, { useState, useCallback, useEffect } from "react";
 import { TABS } from "./PathConstants";
 import PathTabBar from "./Tabs/PathTabBar";
@@ -57,7 +57,7 @@ import { LanguageTranslation } from "utils/LanguageData";
 import { useIsFocused } from "@react-navigation/native";
 import { useFocusEffect } from "@react-navigation/native";
 import { branchLinkFollowed } from "screens/Auth/component/AnalyticsFunction";
-
+import BackArrow from "assets/svg/back-dark.svg";
 interface Props {
   navigation: any;
   route: any;
@@ -642,7 +642,10 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
 
   return (
     <View style={styles.main}>
-      <View style={styles.background} />
+      <View style={styles.background} ><TouchableOpacity onPress={() => { navigation.navigate('MyDashboard') }} style={styles.backButton}>
+        <BackArrow style={{marginTop:35,paddingLeft:40}}color={"black"} />
+      </TouchableOpacity></View>
+
       <PathTabBar
         initialPath={initialPath}
         navigation={navigation}
@@ -652,6 +655,7 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
           switch (selectedTab) {
             case TABS.MYPATHS:
               return (
+                
                 <MyPathTab
                   navigation={navigation}
                   PathData={programTrackList}
