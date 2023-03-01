@@ -61,8 +61,7 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
 
   const handleTakeAction = (item: any) => {
     if (!item) {
-      // navigation.replace("ProgramSelection");
-      alert("hello")
+      navigation.replace("ProgramSelection");
     } else {
       analytics.track("path_detail_viewed", {
         track_name: item?.name,

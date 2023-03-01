@@ -8,6 +8,7 @@ export const styles = StyleSheet.create({
     marginHorizontal: 26,
     alignItems: 'center',
     justifyContent: 'space-between',
+    
   },
   noProgramImage: {
     height: 209,
@@ -56,6 +57,7 @@ export const styles = StyleSheet.create({
   youButtonContainer: {
     flex: 1,
     marginRight: 26,
+    
   },
   youButtonRow: {
     flexDirection: 'row',

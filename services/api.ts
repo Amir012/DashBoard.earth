@@ -7,8 +7,9 @@ import { ACCESS_TOKEN } from './storage';
 import { createUploadLink } from 'apollo-upload-client';
 import Constants from 'expo-constants';
 
+
 const httpLink = createUploadLink({
-  uri:Constants?.manifest2?.extra?.expoClient?.extra?.API_URL ?? Constants?.manifest?.extra?.API_URL // TODO: use env vars
+  uri:"https://api.stage.dbe.la/graphql" // TODO: use env vars
 });
 
 const errorLink = onError(({ response, graphQLErrors, networkError }) => {

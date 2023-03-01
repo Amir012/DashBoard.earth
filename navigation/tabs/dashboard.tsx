@@ -17,6 +17,7 @@ import UserAccountDetails from 'screens/userSettingScreen/UserAccountDetails';
 import PathDiscoverScreen from 'screens/Paths/PathDiscoverScreen';
 import PathPreviewScreen from 'screens/Paths/PathPreviewScreen';
 import { ProgramsDetail } from 'screens/ProgramsDetailView';
+import ActionScreen from 'screens/ActionScreen';
 const DashboardStack = createStackNavigator<DashboardTabParamList>();
 
 const DashboardNavigator = ({ navigation }) => {
@@ -107,6 +108,13 @@ const DashboardNavigator = ({ navigation }) => {
         component={ProgramsDetail}
         options={{
           gestureEnabled: false,
+          headerShown: false,
+        }}
+      />
+      <DashboardStack.Screen
+        name="ActionScreenNew"
+        component={ActionScreen}
+        options={{
           headerShown: false,
         }}
       />

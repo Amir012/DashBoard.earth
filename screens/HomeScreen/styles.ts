@@ -53,11 +53,13 @@ export const styles = StyleSheet.create({
     ...Typography.OnboardingBranding,
   },
   morePathDescription: {
-    width: 261,
+    width: 270,
+    height:100,
     marginHorizontal: 26,
     color: Colors.warmNaturalType,
-    paddingVertical: 10,
+    paddingVertical: 8,
     ...Typography.Tree_Plant_Paragraph,
+  
   },
 
   Impact: {

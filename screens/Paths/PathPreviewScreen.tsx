@@ -126,7 +126,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
     setDisabledMe(false);
     if (alreadyEnrolled) {
       setLoading(false);
-      navigation.navigate("Root");
+      navigation.navigate("PathDiscoverScreen");
     } else {
       createUserMembershipFortrack({
         variables: {

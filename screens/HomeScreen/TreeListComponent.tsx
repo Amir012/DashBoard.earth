@@ -378,7 +378,7 @@ const TreeListComponent: React.FC<Props> = ({ navigation,route }) => {
                                     <Text style={styles.morePathTitle}>
                                         {item?.localeStrings?.name}{" "}
                                     </Text>
-                                    <Text style={styles.morePathDescription} numberOfLines={3}>
+                                    <Text style={styles.morePathDescription} numberOfLines={4}>
                                         {item?.localeStrings?.description}{" "}
                                     </Text>
                               

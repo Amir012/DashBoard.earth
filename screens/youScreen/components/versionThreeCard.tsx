@@ -1,8 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { Text, View, Image } from 'react-native';
-import { useRecoilValue } from 'recoil';
-import { LanguageData } from 'services/state';
-import { LanguageTranslation } from 'utils/LanguageData';
 import { styles } from './styles';
 
 interface Props {
@@ -15,7 +12,6 @@ const VersionThreeCard: React.FC<Props> = ({
   impactData,
 }) => {
   const [impactDataList, setImpactDataList] = useState({});
-  const language = useRecoilValue(LanguageData);
 
   useEffect(() => {
     setImpactDataList(impactData);
@@ -48,10 +44,9 @@ const VersionThreeCard: React.FC<Props> = ({
     return icon;
   };
 
-
   return (
     <View style={[{ ...styleProp, height: 170 }]}>
-      <Text style={styles.KnowText}>{LanguageTranslation('DID_YOU_KNOW', language)}</Text>
+      <Text style={styles.KnowText}>{'Did you know?'}</Text>
       <View style={styles.impactRowViewVersionThree}>
         <Image
           source={
