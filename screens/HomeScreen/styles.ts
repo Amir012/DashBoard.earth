@@ -34,7 +34,8 @@ export const styles = StyleSheet.create({
     backgroundColor: Colors.warmNeutralGround,
   },
   morePathMainContainer: {
-    width: 311,
+    width: 273,
+    // height:273,
     marginHorizontal: 5,
     marginTop: 6,
     backgroundColor: Colors.boldBlue,
@@ -42,18 +43,18 @@ export const styles = StyleSheet.create({
   },
 
   morePathImage: {
-    width: 311,
+    width: 273,
     height: 123,
   },
   morePathTitle: {
-    width: 264,
+    width: 273,
     marginHorizontal: 24,
     marginTop: 12,
     color: Colors.warmNaturalType,
     ...Typography.OnboardingBranding,
   },
   morePathDescription: {
-    width: 270,
+    width: 230,
     height:100,
     marginHorizontal: 26,
     color: Colors.warmNaturalType,
@@ -64,7 +65,6 @@ export const styles = StyleSheet.create({
 
   Impact: {
     marginTop: 25,
-  
     width: 236,
     marginLeft: 23,
     color: Colors.BottomGreen,
@@ -130,7 +130,7 @@ export const styles = StyleSheet.create({
   },
   emptyListView:{
     marginTop:30,
-    paddingHorizontal:24,
-    ...Typography.TagsText,
+    paddingHorizontal:2,
+    ...Typography.Bodyregular,
   },
 });

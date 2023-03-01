@@ -4,6 +4,11 @@ import { color } from "native-base/lib/typescript/theme/styled-system";
 // import typography from "native-base/lib/typescript/theme/base/typography";
 import { Platform, StyleSheet } from "react-native";
 export const styles = StyleSheet.create({
+    emptyListView:{
+        marginTop:30,
+        paddingHorizontal:2,
+        ...Typography.Bodyregular,
+      },
     backButton:{
         paddingTop:51,
         paddingLeft:15,

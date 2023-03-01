@@ -359,7 +359,12 @@ const Morepathdummy: React.FC<Props> = ({ navigation, route }) => {
   const checkSvg = (item: any) => {
     return item?.icon?.url.substr(item?.icon?.url.length - 3);
   };
-
+  const isempty=()=>{
+    return(<View style={styles.emptyListView}>
+        <Text style={{width:311,height:125,borderRadius:9,padding:11,color:Colors.text,backgroundColor: '#EB7F65',paddingTop:20}}>It looks like we don’t have any paths that fit your search! Change your filters to explore other options.</Text>
+    </View>);
+}
+const value=[];
   return (
     <View style={styles.morePathMain}>
       <View />
@@ -370,6 +375,7 @@ const Morepathdummy: React.FC<Props> = ({ navigation, route }) => {
           <FlatList
             horizontal
             data={programsList}
+            ListEmptyComponent={isempty}
             bounces={false}
             contentContainerStyle={{ paddingBottom: 20,paddingLeft:24 }}
             keyExtractor={(item: { id: string }) => item.id}
