@@ -1266,12 +1266,18 @@ export const GET_SOCIAL_ACTION_AND_IMPACT = gql`
           id
           title
           activityFeedText
+          localeStrings{
+            activityFeedText
+          }
           impactsByActionImpactActionIdAndImpactId(
             filter: { dataTags: { contains: "order-1" } }
           ) {
             nodes {
               id
               description
+              localeStrings{
+                description
+              }
               impactUnitValue
             }
           }
@@ -1605,3 +1611,25 @@ query  {
   }
 }
 `;
+export const GET_USER = gql`
+query FilteredTrackbyDataTags($dataags: [String], $location: GeoJSON) {
+  tracks(
+    filter: {
+      or: [
+        { isBounds: { equalTo: false } }
+        { bounds: { contains: $location } }
+      ]
+      feedOrder: { isNull: false }
+      dataTags: { overlaps: $dataags }
+    }
+  ) {
+    totalCount
+    nodes {
+      id
+      name
+      dataTags
+      feedOrder
+    }
+  }
+}
+`
