@@ -1,0 +1,134 @@
+import Colors from "constants/Colors";
+import Typography from "constants/Typography";
+import { Platform, StyleSheet } from "react-native";
+export const styles = StyleSheet.create({
+  inerContainer: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    paddingRight: 40,
+  },
+  inerContainer1: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    paddingRight: 40,
+  },
+
+  featured: {
+    width: 108,
+    color: Colors.BottomGreen,
+    ...Typography.OnboardingBranding,
+  },
+  seeall: {
+    color: Colors.BottomGreen,
+    ...Typography.memberText,
+  },
+  mainView: {
+    height: 270,
+    width: "100%",
+  },
+  // More Path Tab
+  morePathMain: {
+    flex: 1,
+    backgroundColor: Colors.warmNeutralGround,
+  },
+  morePathMainContainer: {
+    width: 311,
+    marginHorizontal: 5,
+    marginTop: 6,
+    backgroundColor: Colors.boldBlue,
+    borderRadius: 9,
+  },
+
+  morePathImage: {
+    width: 311,
+    height: 123,
+  },
+  morePathTitle: {
+    width: 264,
+    marginHorizontal: 24,
+    marginTop: 12,
+    color: Colors.warmNaturalType,
+    ...Typography.OnboardingBranding,
+  },
+  morePathDescription: {
+    width: 261,
+    marginHorizontal: 26,
+    color: Colors.warmNaturalType,
+    paddingVertical: 10,
+    ...Typography.Tree_Plant_Paragraph,
+  },
+
+  Impact: {
+    marginTop: 25,
+  
+    width: 236,
+    marginLeft: 23,
+    color: Colors.BottomGreen,
+    ...Typography.OnboardingBranding,
+  },
+  image2: {
+    paddingRight: 23,
+    paddingLeft: 23,
+    alignSelf: "center",
+    justifyContent: "center",
+    marginTop: 10,
+    height: 180,
+    width: 344,
+    borderRadius: 20,
+  },
+  explore: {
+    paddingLeft: 23,
+    fontSize: 20,
+    fontWeight: "700",
+    lineHeight: 20,
+    letterSpacing: 0.02,
+    textAlign: "left",
+    color: Colors.BottomGreen,
+  },
+  container: {
+    flex: 1,
+    justifyContent: "center",
+  },
+
+  cateview: {
+    display: "flex",
+    flexDirection: "row",
+  },
+  tags: {
+    ...Typography.TagsText,
+    borderWidth: 1.5,
+    borderColor: Colors.BottomGreen,
+    color: Colors.black,
+    borderRadius: 20,
+    padding: 12,
+  },
+  selectedtags: {
+    ...Typography.TagsText,
+    borderWidth: 1.5,
+    backgroundColor: Colors.waterGreen,
+    padding: 12,
+    borderRadius: 20,
+    borderColor: Colors.BottomGreen,
+    overflow: "hidden",
+  },
+  socialImg: {
+    alignSelf: "center",
+    marginVertical: 12,
+    height: 180,
+    width: 382,
+    borderRadius: 20,
+    resizeMode: "cover",
+    paddingBottom: 20,
+  },
+  backButton: {
+    marginTop: 29,
+    paddingLeft: 20,
+  },
+  emptyListView:{
+    marginTop:30,
+    paddingHorizontal:24,
+    ...Typography.TagsText,
+  },
+});

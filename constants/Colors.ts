@@ -66,6 +66,7 @@ export default {
 
   // Sprint 17
   darkGray: '#1E1E1E',
+  BottomGreen:'#007569',
 
   //Sprint 20
   lightBrume: '#D8D6D4',
