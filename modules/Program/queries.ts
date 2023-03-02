@@ -1650,6 +1650,12 @@ export const FILTERD_TRACKS_ACTION_LIST = gql`
         }
         actionId
         action {
+          id
+          photo
+          localeStrings{
+            name
+            description
+          }
           name
         }
         dataTags

@@ -8,6 +8,13 @@ export const styles = StyleSheet.create({
     alignItems: "center",
     paddingRight: 40,
   },
+  HomeContainer: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    marginTop: 55,
+    paddingHorizontal: 20,
+    alignItems: "center",
+  },
   inerContainer1: {
     flexDirection: "row",
     justifyContent: "space-between",
@@ -48,19 +55,18 @@ export const styles = StyleSheet.create({
   },
   morePathTitle: {
     width: 273,
-    marginHorizontal: 24,
+    paddingHorizontal: 24,
     marginTop: 12,
     color: Colors.warmNaturalType,
     ...Typography.OnboardingBranding,
   },
   morePathDescription: {
     width: 230,
-    height:100,
+    height: 100,
     marginHorizontal: 26,
     color: Colors.warmNaturalType,
     paddingVertical: 8,
     ...Typography.Tree_Plant_Paragraph,
-  
   },
 
   Impact: {
@@ -128,9 +134,19 @@ export const styles = StyleSheet.create({
     marginTop: 29,
     paddingLeft: 20,
   },
-  emptyListView:{
-    marginTop:30,
-    paddingHorizontal:2,
-    ...Typography.Bodyregular,
+  emptyListView: {
+    marginTop: 30,
+    marginHorizontal: 22,
+    backgroundColor: Colors.boldBlue,
+    width: 331,
+    height: 155,
+    borderRadius: 15,
+    padding: 15,
+    justifyContent: "center",
+    alignSelf: "center",
+  },
+  emptylisttext: {
+    ...Typography.BodyregularEmptyState,
+    color: Colors.text,
   },
 });

@@ -86,15 +86,7 @@ const Morepathdummy: React.FC<Props> = ({
     return (
       <View style={styles.emptyListView}>
         <Text
-          style={{
-            width: 311,
-            height: 125,
-            borderRadius: 9,
-            padding: 11,
-            color: Colors.text,
-            backgroundColor: "#EB7F65",
-            paddingTop: 20,
-          }}
+          style={styles.emptylisttext}
         >
           It looks like we don’t have any paths that fit your search! Change
           your filters to explore other options.

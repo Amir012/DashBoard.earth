@@ -9,7 +9,6 @@ import {
 import { styles } from "./styles";
 import { useQuery } from "@apollo/client";
 import { AVAI } from "modules/Program";
-import wait from "utils/wait";
 interface Props {
   navigation: any;
   dataTagsList: any;
@@ -28,7 +27,6 @@ const TagsComponent: React.FC<Props> = ({
   const handleCategory = (item: any) => {
     setSelectedCategory(item?.dataTags);
     onPress(item?.dataTags);
-    // navigation.navigate('ActionFirstScreen', { idValue: item?.dataTags })
   };
 
   const [numColumns, setNumColumns] = useState(1);
@@ -91,7 +89,6 @@ const TagsComponent: React.FC<Props> = ({
             horizontal={true}
             contentContainerStyle={{
               alignSelf: "flex-start",
-              // height: 110,
             }}
             showsVerticalScrollIndicator={false}
             showsHorizontalScrollIndicator={false}
