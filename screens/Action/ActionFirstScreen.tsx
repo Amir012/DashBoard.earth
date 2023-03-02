@@ -69,7 +69,7 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
 
   return (
     <View style={styles.morePathMain}>
-      <ScrollView>
+      <ScrollView showsVerticalScrollIndicator={false}>
         <TouchableOpacity
           onPress={() => {
             navigation.navigate("Home");

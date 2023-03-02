@@ -96,18 +96,16 @@ const Morepathdummy: React.FC<Props> = ({
   };
 
   return (
-    <View style={styles.morePathMain}>
-      <View />
+    <View>
       {allTracksLoading ? (
         <ActivityIndicator color={Colors.boldGreenGround} />
       ) : (
-        <View style={styles.morePathScroll}>
           <FlatList
             horizontal
             data={actionList || []}
             ListEmptyComponent={isempty}
             bounces={false}
-            contentContainerStyle={{ paddingBottom: 20, paddingLeft: 24,}}
+            contentContainerStyle={{ paddingBottom: 20, paddingLeft: 14,}}
             keyExtractor={(item: { id: string }) => item.id}
             showsVerticalScrollIndicator={false}
             renderItem={({ item }: any) => (
@@ -193,7 +191,6 @@ const Morepathdummy: React.FC<Props> = ({
               </TouchableOpacity>
             )}
           />
-        </View>
       )}
     </View>
   );
