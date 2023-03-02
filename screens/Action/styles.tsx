@@ -48,6 +48,7 @@ export const styles = StyleSheet.create({
   backButton: {
     paddingTop: 51,
     marginLeft: 26,
+    padding:5
   },
   actions: {
     fontWeight: "800",
@@ -71,12 +72,12 @@ export const styles = StyleSheet.create({
 
   morePathMain: {
     flex: 1,
-    backgroundColor: "#FFFDF5",
+    backgroundColor: Colors.warmNeutralGround,
     justifyContent: "center",
   },
   morePathScroll: {
     flex: 1,
-    backgroundColor: "#FFFDF5",
+    backgroundColor: Colors.warmNeutralGround,
   },
   morePathRowView: {
     flexDirection: "row",
@@ -100,7 +101,7 @@ export const styles = StyleSheet.create({
     borderRadius: 15,
   },
   morePathSubContainer: {
-    backgroundColor: "#FAF6EA",
+    backgroundColor: Colors.warmNaturalType,
     height: 320,
     borderRadius: 9,
   },
