@@ -47,7 +47,7 @@ export const styles = StyleSheet.create({
   },
   backButton: {
     paddingTop: 51,
-    paddingLeft: 15,
+    marginLeft: 26,
   },
   actions: {
     fontWeight: "800",
