@@ -189,7 +189,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
 
   return (
     <View style={styles.morePathMain}>
-      <ScrollView>
+      <ScrollView showsVerticalScrollIndicator={false}>
         <View style={styles.HomeContainer}>
           <Text style={styles.featured}>
             {LanguageTranslation("HOME_FEATURED", language)}

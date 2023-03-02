@@ -2,17 +2,15 @@ import Colors from "constants/Colors";
 import Typography from "constants/Typography";
 import { color } from "native-base/lib/typescript/theme/styled-system";
 // import typography from "native-base/lib/typescript/theme/base/typography";
-import { Platform, StyleSheet } from "react-native";
+import { Dimensions, StyleSheet } from "react-native";
+let deviceWidth = Dimensions.get('window').width
 export const styles = StyleSheet.create({
   emptyListView: {
     marginTop: 30,
-    marginHorizontal: 22,
     backgroundColor: Colors.accentCoral,
-    width: 331,
-    height: 155,
-    borderRadius: 15,
-    padding: 15,
-    justifyContent: "center",
+    width: deviceWidth/1.08,
+    borderRadius: 20,
+    padding: 35,
     alignSelf: "center",
   },
   InerContainerActionFirst: {
@@ -48,6 +46,7 @@ export const styles = StyleSheet.create({
   backButton: {
     paddingTop: 51,
     marginLeft: 26,
+    padding:5
   },
   actions: {
     fontWeight: "800",
@@ -71,12 +70,12 @@ export const styles = StyleSheet.create({
 
   morePathMain: {
     flex: 1,
-    backgroundColor: "#FFFDF5",
+    backgroundColor: Colors.warmNeutralGround,
     justifyContent: "center",
   },
   morePathScroll: {
     flex: 1,
-    backgroundColor: "#FFFDF5",
+    backgroundColor: Colors.warmNeutralGround,
   },
   morePathRowView: {
     flexDirection: "row",
@@ -100,7 +99,7 @@ export const styles = StyleSheet.create({
     borderRadius: 15,
   },
   morePathSubContainer: {
-    backgroundColor: "#FAF6EA",
+    backgroundColor: Colors.warmNaturalType,
     height: 320,
     borderRadius: 9,
   },

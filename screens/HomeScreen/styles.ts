@@ -1,6 +1,7 @@
 import Colors from "constants/Colors";
 import Typography from "constants/Typography";
-import { Platform, StyleSheet } from "react-native";
+import { Dimensions, Platform, StyleSheet } from "react-native";
+let deviceWidth = Dimensions.get("window").width;
 
 export const styles = StyleSheet.create({
   inerContainer: {
@@ -139,12 +140,11 @@ export const styles = StyleSheet.create({
   },
   emptyListView: {
     marginTop: 30,
-    marginHorizontal: 22,
     backgroundColor: Colors.boldBlue,
-    width: 331,
+    width: deviceWidth / 1.1,
     height: 155,
-    borderRadius: 15,
-    padding: 15,
+    borderRadius: 20,
+    padding: 25,
     justifyContent: "center",
     alignSelf: "center",
   },

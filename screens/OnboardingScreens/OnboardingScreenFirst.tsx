@@ -18,7 +18,7 @@ import { LanguageData } from "services/state";
 import { useRecoilValue } from "recoil";
 import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
-
+import Constants from "expo-constants";
 interface Props {
   navigation: any;
 }
@@ -35,6 +35,15 @@ const OnboardingScreenFirst: React.FC<Props> = ({ navigation }) => {
         >
           <BackBold />
         </TouchableOpacity>
+            <View>
+
+    {Constants?.manifest2?.extra?.expoClient?.extra?.API_URL ===
+            "https://api.stage.dbe.la/graphql" ||
+          Constants?.manifest?.extra?.API_URL ===
+            "https://api.stage.dbe.la/graphql" ? (
+            <Text style={styles.titleText}>Stage-DB Sprint33 (3 Feb)</Text>
+          ) : null}
+</View>
         <View style={styles.inerContainer}>
           <Text style={styles.actionTrack}>
             {LanguageTranslation("ONBOARDING_SCREEN_TAKE_ACTION", language) ||

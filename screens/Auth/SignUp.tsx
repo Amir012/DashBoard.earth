@@ -48,7 +48,6 @@ import {
   LoggedInUserId,
 } from "../../services/state";
 import { BranchEvent } from "react-native-branch";
-import Constants from "expo-constants";
 import { actionItemAnalytics } from "./component/AnalyticsFunction";
 interface Props {
   navigation: any;
@@ -339,12 +338,6 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
               color={Colors.primaryGround900}
             />
           </TouchableOpacity>
-          {Constants?.manifest2?.extra?.expoClient?.extra?.API_URL ===
-            "https://api.stage.dbe.la/graphql" ||
-          Constants?.manifest?.extra?.API_URL ===
-            "https://api.stage.dbe.la/graphql" ? (
-            <Text style={styles.titleText}>Stage-DB Sprint33 (3 Feb)</Text>
-          ) : null}
           <Text style={styles.LaSignupTitle}>
             {LanguageTranslation("SIGN_UP", language)}
           </Text>
