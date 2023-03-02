@@ -90,15 +90,15 @@ export default function BottomTabNavigator({ navigation }) {
             paddingLeft: !IsPartnerTrackAvaiable ? 180 : 0,
             paddingRight: !IsPartnerTrackAvaiable ? 30 : 0,
             paddingBottom: insets.bottom > 4 ? insets.bottom - 4 : 5,
-            
+
           },
           tabBarIconStyle: { flex: undefined, height: 37 },
           tabBarLabelStyle: {
-            color:'white',
+            color: 'white',
             fontFamily: "gilroy-bold",
             fontSize: 13,
             textTransform: "uppercase",
-            
+
           },
         }}
         barStyle={{ backgroundColor: "green" }}
@@ -109,6 +109,7 @@ export default function BottomTabNavigator({ navigation }) {
           component={HomeScreen}
           listeners={() => ({
             tabPress: () => {
+
               navigation.navigate("Home");
 
               // if (global.partnerTabclicked) {
@@ -122,8 +123,10 @@ export default function BottomTabNavigator({ navigation }) {
             },
           })}
           options={{
+            tabBarLabelStyle: { textTransform: 'none', color: 'white', fontSize: 15, fontWeight: '700' },
             tabBarHideOnKeyboard: true,
             headerShown: false,
+
             tabBarIcon: ({ focused }) =>
               focused ? <HomeInProgress /> : <Home />,
           }}
@@ -145,6 +148,7 @@ export default function BottomTabNavigator({ navigation }) {
             },
           })}
           options={{
+            tabBarLabelStyle: { textTransform: 'none', color: 'white', fontSize: 15, fontWeight: '700' },
             tabBarHideOnKeyboard: true,
             headerShown: false,
             tabBarIcon: ({ focused }) =>
@@ -153,10 +157,9 @@ export default function BottomTabNavigator({ navigation }) {
         />
         {IsPartnerTrackAvaiable && (
           <BottomTab.Screen
-            name={`${
-              LanguageTranslation("NAVBAR_PARTNERS_BUTTON", language) ||
+            name={`${LanguageTranslation("NAVBAR_PARTNERS_BUTTON", language) ||
               "PARTNERS"
-            }`}
+              }`}
             component={PartnersNavigator}
             listeners={{
               tabPress: () => {
@@ -169,6 +172,7 @@ export default function BottomTabNavigator({ navigation }) {
               },
             }}
             options={{
+              tabBarLabelStyle: { textTransform: 'none', color: 'white', fontSize: 15, fontWeight: '700' },
               tabBarHideOnKeyboard: true,
               headerShown: false,
               tabBarIcon: ({ focused }) =>
@@ -189,6 +193,7 @@ export default function BottomTabNavigator({ navigation }) {
             },
           }}
           options={{
+            tabBarLabelStyle: { textTransform: 'none', color: 'white', fontSize: 15, fontWeight: '700' },
             tabBarHideOnKeyboard: true,
             headerShown: false,
             tabBarIcon: ({ focused }) => (focused ? <User /> : <ActiveUser />),
