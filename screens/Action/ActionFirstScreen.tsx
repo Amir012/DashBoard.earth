@@ -76,7 +76,7 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
           }}
           style={styles.backButton}
         >
-          <BackArrow color={"green"} />
+          <BackArrow/>
         </TouchableOpacity>
         <View>
           <TagsComponent

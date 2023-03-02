@@ -306,6 +306,12 @@ export const styles = StyleSheet.create({
     paddingRight: 40,
     marginTop: 20,
   },
+     titleText: {
+    fontSize: 16,
+    marginLeft: 20,
+    alignSelf: "center",
+    color: Colors.error,
+  },
   inerContainer1: {
     flexDirection: "row",
     justifyContent: "space-between",

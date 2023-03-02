@@ -105,7 +105,7 @@ const DetailPhotoUpload: React.FC<Props> = ({ navigation, route }) => {
     >
       <View style={[styles.containerHeader, styles.header]}>
         <TouchableOpacity onPress={backNavigation} style={styles.backButton}>
-          <BackArrow color={"green"} />
+          <BackArrow />
         </TouchableOpacity>
       </View>
       {stepData?.url ? (
