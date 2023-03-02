@@ -690,8 +690,8 @@ export const GET_NEED_TO_VERIFY_ACTIONS = gql`
             }
           ) {
             nodes {
-              object{
-                track{
+              object {
+                track {
                   name
                 }
               }
@@ -708,11 +708,15 @@ export const GET_NEED_TO_VERIFY_ACTIONS = gql`
               action {
                 id
                 name
-                userActions(first : 1,condition:{complete: true}, orderBy: UPDATED_AT_DESC){
-                  nodes{
-							      userActionItemVerifications{
-                      nodes{
-                        actionItem{
+                userActions(
+                  first: 1
+                  condition: { complete: true }
+                  orderBy: UPDATED_AT_DESC
+                ) {
+                  nodes {
+                    userActionItemVerifications {
+                      nodes {
+                        actionItem {
                           name
                           callToAction
                           itemOrder
@@ -1152,12 +1156,12 @@ export const GET_PROGRAM_TRACK_ACTIONS = gql`
               discoveryDescription
               callToAction
             }
-            owner{
+            owner {
               displayName
             }
-            actionImpacts{
-              nodes{
-                impact{
+            actionImpacts {
+              nodes {
+                impact {
                   dataTags
                   name
                   unit {
@@ -1266,7 +1270,7 @@ export const GET_SOCIAL_ACTION_AND_IMPACT = gql`
           id
           title
           activityFeedText
-          localeStrings{
+          localeStrings {
             activityFeedText
           }
           impactsByActionImpactActionIdAndImpactId(
@@ -1275,7 +1279,7 @@ export const GET_SOCIAL_ACTION_AND_IMPACT = gql`
             nodes {
               id
               description
-              localeStrings{
+              localeStrings {
                 description
               }
               impactUnitValue
@@ -1602,37 +1606,37 @@ export const AVAILABLE_PATH = gql`
 `;
 
 export const AVAI = gql`
-query  {
-  viewTrackAndTrackActionDatatags {
-    totalCount
-    nodes {
-      dataTags
+  query {
+    viewTrackAndTrackActionDatatags {
+      totalCount
+      nodes {
+        dataTags
+      }
     }
   }
-}
 `;
 export const GET_USER = gql`
-query FilteredTrackbyDataTags($dataags: [String], $location: GeoJSON) {
-  tracks(
-    filter: {
-      or: [
-        { isBounds: { equalTo: false } }
-        { bounds: { contains: $location } }
-      ]
-      feedOrder: { isNull: false }
-      dataTags: { overlaps: $dataags }
-    }
-  ) {
-    totalCount
-    nodes {
-      id
-      name
-      dataTags
-      feedOrder
+  query FilteredTrackbyDataTags($dataags: [String], $location: GeoJSON) {
+    tracks(
+      filter: {
+        or: [
+          { isBounds: { equalTo: false } }
+          { bounds: { contains: $location } }
+        ]
+        feedOrder: { isNull: false }
+        dataTags: { overlaps: $dataags }
+      }
+    ) {
+      totalCount
+      nodes {
+        id
+        name
+        dataTags
+        feedOrder
+      }
     }
   }
-}
-`
+`;
 
 export const FILTERD_TRACKS_ACTION_LIST = gql`
   query FilteredTrackActionsbyDataTags($datatags: [String]) {
@@ -1654,6 +1658,35 @@ export const FILTERD_TRACKS_ACTION_LIST = gql`
     tracks(filter: { dataTags: { overlaps: $datatags } }) {
       totalCount
       nodes {
+        partnerTrue: userTracks(
+          first: 4
+          orderBy: UPDATED_BY_ASC
+          condition: { isPartner: true }
+        ) {
+          totalCount
+          nodes {
+            id
+            user {
+              displayName
+              profilePicture
+            }
+          }
+        }
+        userTracks(
+          condition: { isPartner: false }
+          orderBy: CREATED_AT_DESC
+          first: 4
+          filter: { joinedAt: { isNull: false } }
+        ) {
+          totalCount
+          nodes {
+            id
+            user {
+              displayName
+              profilePicture
+            }
+          }
+        }
         id
         name
         localeStrings {

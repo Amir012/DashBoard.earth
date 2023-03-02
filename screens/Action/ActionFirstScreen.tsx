@@ -87,8 +87,13 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
   const [tracksList, setTracksList] = useState([]);
   const [actionList, setActionList] = useState([]);
-  const [dataTagsList, setDataTagsList] = useState([route?.params?.idValue]);
+  const [dataTagsList, setDataTagsList] = useState<any>([]);
 
+  useEffect(() => {
+    if (route?.params?.idValue) {
+      setDataTagsList([route?.params?.idValue]);
+    }
+  }, [route]);
   const [
     getTracksAndActionsByDataTags,
     { data: trackActionByDatatags, loading: trackActionLoading },
@@ -112,23 +117,22 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     if (!trackActionLoading && trackActionByDatatags) {
-      console.log(trackActionByDatatags);
       setTracksList(trackActionByDatatags?.tracks?.nodes);
       setActionList(trackActionByDatatags?.trackActions?.nodes);
     }
   }, [trackActionByDatatags, trackActionLoading]);
 
   const setDataTags = (dataTag: any) => {
-    let list = dataTagsList; 
-    const exist = dataTagsList?.find((item)=> item === dataTag)
-    if(exist){
-      const index = dataTagsList?.findIndex((item)=> item === dataTag)
-      list.slice(index, 1);
-    }else{
+    let list = dataTagsList;
+    const exist = dataTagsList?.find((item: any) => item === dataTag);
+    if (exist) {
+      const index = dataTagsList?.findIndex((item: any) => item === dataTag);
+      list.splice(index, 1);
+    } else {
       list.push(dataTag);
     }
-    console.log(JSON.stringify(dataTagsList, null ,2));
-    // setDataTags([...list]);
+    getTracksAndActions(dataTagsList);
+    setDataTagsList([...list]);
   };
 
   return (
@@ -195,7 +199,7 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
         </Text>
         <MorePathdummy
           allTracksLoading={trackActionLoading}
-          actionList={actionList}
+          actionList={tracksList}
           navigation={navigation}
         />
         <View></View>

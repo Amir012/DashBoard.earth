@@ -61,6 +61,27 @@ const Morepathdummy: React.FC<Props> = ({
     navigation.navigate("PathPreviewScreen", { param: item, GroupsData: "" });
   };
 
+  const getPartnerUser = (item: any, String: string) => {
+    let array: any = [];
+    if (String === "TrackPatners") {
+      if (item?.owner?.profilePicture) {
+        array.push({ ...item?.owner, id: item?.ownerId });
+        item?.partnerTrue?.nodes?.map((a: any, index: any) => {
+          if (index < 3) array.push({ ...a.user, id: a.id });
+        });
+      } else {
+        item?.partnerTrue?.nodes?.map((a: any) =>
+          array.push({ ...a.user, id: a.id })
+        );
+      }
+    } else {
+      item?.userTracks?.nodes?.map((a: any) =>
+        array.push({ ...a.user, id: a.id })
+      );
+    }
+    return array;
+  };
+
   const isempty = () => {
     return (
       <View style={styles.emptyListView}>
@@ -81,6 +102,7 @@ const Morepathdummy: React.FC<Props> = ({
       </View>
     );
   };
+
   return (
     <View style={styles.morePathMain}>
       <View />
@@ -93,7 +115,7 @@ const Morepathdummy: React.FC<Props> = ({
             data={actionList || []}
             ListEmptyComponent={isempty}
             bounces={false}
-            contentContainerStyle={{ paddingBottom: 20, paddingLeft: 24 }}
+            contentContainerStyle={{ paddingBottom: 20, paddingLeft: 24,}}
             keyExtractor={(item: { id: string }) => item.id}
             showsVerticalScrollIndicator={false}
             renderItem={({ item }: any) => (

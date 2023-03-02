@@ -78,7 +78,7 @@ const TagsComponent: React.FC<Props> = ({
                       getSelectedTags(item) ? styles.selectedtags : styles.tags
                     }
                   >
-                    {item}
+                    {item?.dataTags}
                   </Text>
                 </View>
               </TouchableOpacity>

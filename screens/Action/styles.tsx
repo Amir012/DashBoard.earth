@@ -9,6 +9,18 @@ export const styles = StyleSheet.create({
         paddingHorizontal:2,
         ...Typography.Bodyregular,
       },
+        animatedImage: {
+    width: 64,
+    height: 64,
+    borderRadius: 100,
+    alignSelf: 'flex-start',
+    resizeMode: 'cover',
+  },
+        indicatorView: {
+    marginHorizontal: 26,
+    marginTop: 25,
+    justifyContent: 'center',
+  },
     backButton:{
         paddingTop:51,
         paddingLeft:15,
@@ -61,10 +73,10 @@ export const styles = StyleSheet.create({
     //changed
     morePathMainContainer: {
         width: 320,
-        marginHorizontal: 5,
+        marginHorizontal: 10,
         marginTop: 6,
         backgroundColor: '#EB7F65',
-        borderRadius: 9
+        borderRadius: 15
     },
     morePathSubContainer: {
         backgroundColor: '#FAF6EA',
