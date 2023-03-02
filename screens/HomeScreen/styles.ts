@@ -1,6 +1,6 @@
 import Colors from "constants/Colors";
 import Typography from "constants/Typography";
-import { Dimensions, StyleSheet } from "react-native";
+import { Dimensions, Platform, StyleSheet } from "react-native";
 let deviceWidth = Dimensions.get("window").width;
 
 export const styles = StyleSheet.create({
@@ -125,12 +125,14 @@ export const styles = StyleSheet.create({
   },
   socialImg: {
     alignSelf: "center",
-    marginVertical: 12,
+    marginVertical: 10,
     height: 180,
-    width: 382,
+    width:Platform.OS === "android" ? '90%' : '90%',
     borderRadius: 20,
     resizeMode: "cover",
     paddingBottom: 20,
+
+
   },
   backButton: {
     marginTop: 29,

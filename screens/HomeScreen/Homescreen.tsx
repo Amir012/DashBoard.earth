@@ -13,6 +13,7 @@ import Swiper from "react-native-swiper";
 import {
   GET_ALL_ACTIONS,
   GET_GROUPS,
+  GET_Impact_Images,
   GET_PROGRAM_TRACKS,
   GET_SINGLE_ACTION_NAME,
   GET_SINGLE_TRACK_NAME,
@@ -63,10 +64,18 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const setUserID = useSetRecoilState(LoggedInUserId);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const setMemberShipSource = useSetRecoilState(MemberShipSource);
-
+  const [impactImageData,setImpactImageData]=useState([]);
   const { data: allActionList, loading: allActionLoading } = useQuery(
     GET_ALL_ACTIONS,
     {
+      fetchPolicy: "no-cache",
+    }
+  );
+  
+  const { data: InsprationImageData, loading: InsperationImageLoading } = useQuery(
+    GET_Impact_Images,
+    {
+      variables: { dataTags: "homepage-impact" },
       fetchPolicy: "no-cache",
     }
   );
@@ -104,6 +113,12 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   );
 
+  useEffect(()=>{
+    if(!InsperationImageLoading && InsprationImageData){
+      setImpactImageData(InsprationImageData?.impacts?.nodes)
+    }
+  },[InsprationImageData,InsperationImageLoading])
+
   useEffect(() => {
     setUserID(loggedInUserId);
     (async () => {
@@ -136,6 +151,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     if (objectTypeData && !objectTypeLoading) {
       var objectData = objectTypeData?.objectTypes?.nodes;
       setObjectTypeData(objectData);
+      
     }
   }, [objectTypeData, objectTypeLoading]);
 
@@ -198,13 +214,16 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
           height={245}
           autoplay={false}
         >
-          {imageswiper?.map((item) => {
+          {impactImageData.map((item) => {
             return (
-              <Image
+            <Image
                 style={styles.socialImg}
                 alt="data"
-                source={item?.source}
+                height={180}
+                width={180}
+                source={{uri:item?.image?.url}}
               />
+              
             );
           })}
         </Swiper>

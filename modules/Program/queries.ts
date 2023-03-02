@@ -1736,3 +1736,13 @@ export const GET_ALL_ACTIONS = gql`
     }
   }
 `;
+export const GET_Impact_Images = gql`
+query getImpactImage {
+  impacts(filter: {dataTags: {equalTo: "homepage-impact"}}) {
+    nodes {
+      image
+    }
+  }
+}
+  
+`;
