@@ -364,21 +364,21 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
       setFirstName(userInfo?.user?.givenName || "");
       setLastName(userInfo?.user?.familyName || "");
       setEmail(userInfo?.user?.email || "");
-      socialRegisterNew({
+      socialRegister({
         variables: {
           email: userInfo?.user?.email,
           socialid: userInfo?.user?.id,
-          socialtype: "GOOGLE",
+          socialType: "GOOGLE",
         },
       })
         .then(async (response: any) => {
           await AsyncStorage.setItem(
             ACCESS_TOKEN,
-            response?.data?.registerSocial?.apiToken?.accessToken
+            response?.data?.socialSignon?.result?.apitoken?.accessToken
           );
           await AsyncStorage.setItem(
             "USER_ID",
-            response?.data?.registerSocial?.apiToken?.userId
+            response?.data?.socialSignon?.result?.apitoken?.userId
           );
         })
         .catch((error: any) => {
@@ -655,21 +655,21 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
               setLastName(currentProfile?.lastName || User?.last_name);
               setEmail(currentProfile?.email || User?.email);
               setSocialPlatformData(currentProfile || User);
-              socialRegisterNew({
+              socialRegister({
                 variables: {
                   email: currentProfile?.email || User?.email,
                   socialid: currentProfile?.userID || User?.id,
-                  socialtype: "FACEBOOK",
+                  socialType: "FACEBOOK",
                 },
               })
                 .then(async (response: any) => {
                   await AsyncStorage.setItem(
                     ACCESS_TOKEN,
-                    response?.data?.registerSocial?.apiToken?.accessToken
+                    response?.data?.socialSignon?.result?.apitoken?.accessToken
                   );
                   await AsyncStorage.setItem(
                     "USER_ID",
-                    response?.data?.registerSocial?.apiToken?.userId
+                    response?.data?.socialSignon?.result?.apitoken?.userId
                   );
                 })
                 .catch((error: any) => {

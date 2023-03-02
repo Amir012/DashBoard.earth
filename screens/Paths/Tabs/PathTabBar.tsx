@@ -1,18 +1,18 @@
-import React, { useState, useEffect } from 'react';
-import { View, TouchableOpacity, Text } from 'react-native';
-import { useRecoilValue, useSetRecoilState } from 'recoil';
+import React, { useState, useEffect } from "react";
+import { View, TouchableOpacity, Text } from "react-native";
+import { useRecoilValue, useSetRecoilState } from "recoil";
 import {
   deepLinkModal,
   LanguageData,
   LoggedInUserId,
   MemberShipSource,
-} from '../../../services/state';
-import { styles } from './styles';
-import { TABS } from '../PathConstants';
-import Colors from 'constants/Colors';
-import { analytics } from 'services/analytics';
-import { useSegment } from 'hooks/useSegment';
-import { LanguageTranslation } from 'utils/LanguageData';
+} from "../../../services/state";
+import { styles } from "./styles";
+import { TABS } from "../PathConstants";
+import Colors from "constants/Colors";
+import { analytics } from "services/analytics";
+import { useSegment } from "hooks/useSegment";
+import { LanguageTranslation } from "utils/LanguageData";
 
 interface TabItemProps {
   title: string;
@@ -42,7 +42,16 @@ const TabItem: React.FC<TabItemProps> = ({
             },
           ]}
         >
-          <Text style={styles.tabText}>{title ?? 'undefined'}</Text>
+          <Text
+            style={[
+              styles.tabText,
+              {
+                color: isActive ? Colors.primaryGround900 : Colors.iconGray,
+              },
+            ]}
+          >
+            {title ?? "undefined"}
+          </Text>
         </TouchableOpacity>
       ) : (
         <TouchableOpacity
@@ -50,9 +59,9 @@ const TabItem: React.FC<TabItemProps> = ({
           style={[
             styles.tabView,
             {
-              flexDirection: 'row',
-              justifyContent: 'center',
-              alignItems: 'center',
+              flexDirection: "row",
+              justifyContent: "center",
+              alignItems: "center",
               backgroundColor: isActive
                 ? Colors.waterGreen
                 : Colors.activeButtonColor,
@@ -60,7 +69,16 @@ const TabItem: React.FC<TabItemProps> = ({
             },
           ]}
         >
-          <Text style={styles.tabText}>{title ?? 'undefined'}</Text>
+          <Text
+            style={[
+              styles.tabText,
+              {
+                color: isActive ? Colors.primaryGround900 : Colors.iconGray,
+              },
+            ]}
+          >
+            {title ?? "undefined"}
+          </Text>
         </TouchableOpacity>
       )}
     </>
@@ -72,10 +90,15 @@ interface TabProps {
   initialPath: any;
   children: (selectedTab: string) => React.ReactNode;
   navigation: any;
-  route: any
+  route: any;
 }
 
-const PathTabBar: React.FC<TabProps> = ({ navigation, children, initialPath, route }) => {
+const PathTabBar: React.FC<TabProps> = ({
+  navigation,
+  children,
+  initialPath,
+  route,
+}) => {
   const [selectedTab, setSelectedTab] = useState(TABS.MYPATHS);
   const language = useRecoilValue(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
@@ -83,13 +106,13 @@ const PathTabBar: React.FC<TabProps> = ({ navigation, children, initialPath, rou
   const [loadingNextScreen, isDataFromPreviousScreen] = useState(true);
   const { Segment } = useSegment();
   const morePathTitle = LanguageTranslation(
-    'PATHS_NAVIGATION_MORE_PATHS',
+    "PATHS_NAVIGATION_MORE_PATHS",
     language
   );
   const setMemberShipSource = useSetRecoilState(MemberShipSource);
 
   const myPathTitle = LanguageTranslation(
-    'PATHS_NAVIGATION_ALL_PATHS',
+    "PATHS_NAVIGATION_ALL_PATHS",
     language
   );
 
@@ -97,16 +120,16 @@ const PathTabBar: React.FC<TabProps> = ({ navigation, children, initialPath, rou
     if (initialPath === true) {
       handleMemberPress();
     }
-  }, [])
+  }, []);
 
   useEffect(() => {
     if (route?.params?.child?.trackId && deeplinkModalValue === false) {
       analytics.identify(loggedInUserId);
-      navigation.navigate('ProgramsDetail', {
+      navigation.navigate("ProgramsDetail", {
         ownerId: route?.params?.child?.ownerId,
         trackId: route?.params?.child?.trackId,
         trackItem: route?.params?.child?.trackItem,
-        previousScreen: 'ProgramCongrats',
+        previousScreen: "ProgramCongrats",
       });
     }
     isDataFromPreviousScreen(false);
@@ -131,7 +154,7 @@ const PathTabBar: React.FC<TabProps> = ({ navigation, children, initialPath, rou
         />
         <TabItem
           isActive={selectedTab === TABS.MOREPATHS}
-          title={morePathTitle ? morePathTitle : 'More Paths'}
+          title={morePathTitle ? morePathTitle : "More Paths"}
           onPress={handleMorePathPress}
           left={false}
         />

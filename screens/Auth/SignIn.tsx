@@ -19,7 +19,7 @@ import {
   USER_ID,
   LoginResponse,
   CURRENT_USER_DISPLAY_NAME,
-  SOCIAL_LOGIN,
+  SOCIAL_LOGIN_NEW,
 } from "modules/Auth";
 import { ACCESS_TOKEN } from "services/storage";
 import { analytics } from "services/analytics";
@@ -174,7 +174,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
     useMutation<LoginResponse>(LOGIN);
 
   const [SocialLogin, { data: socialLoginResponse, error: socialLoginError }] =
-    useMutation<LoginResponse>(SOCIAL_LOGIN);
+    useMutation<LoginResponse>(SOCIAL_LOGIN_NEW);
 
   const handleNext = useCallback(async () => {
     setLoading(true);
@@ -331,7 +331,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
             return;
           }
         } else {
-          if (!loginResponse?.loginSocial?.apiToken) {
+          if (!loginResponse?.socialSignon?.result?.apitoken) {
             setLoading(false);
             alert("Error" + " Invalid email or password");
             return;
@@ -339,7 +339,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
         }
         const { userId, accessToken } =
           loginResponse?.login?.apiToken ||
-          loginResponse?.loginSocial?.apiToken;
+          loginResponse?.socialSignon?.result?.apitoken;
         await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
         await AsyncStorage.setItem("USER_ID", userId);
         await AsyncStorage.setItem("ADDRESS", "true");
