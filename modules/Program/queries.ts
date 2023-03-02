@@ -1633,3 +1633,53 @@ query FilteredTrackbyDataTags($dataags: [String], $location: GeoJSON) {
   }
 }
 `
+
+export const FILTERD_TRACKS_ACTION_LIST = gql`
+  query FilteredTrackActionsbyDataTags($datatags: [String]) {
+    trackActions(filter: { dataTags: { overlaps: $datatags } }) {
+      totalCount
+      nodes {
+        id
+        trackId
+        track {
+          name
+        }
+        actionId
+        action {
+          name
+        }
+        dataTags
+      }
+    }
+    tracks(filter: { dataTags: { overlaps: $datatags } }) {
+      totalCount
+      nodes {
+        id
+        name
+        localeStrings {
+          description
+        }
+        photo
+        dataTags
+        feedOrder
+      }
+    }
+  }
+`;
+
+export const GET_ALL_ACTIONS = gql`
+  query getAllAction {
+    actions {
+      nodes {
+        id
+        name
+        localeStrings {
+          description
+          name
+          activityFeedText
+        }
+        photo
+      }
+    }
+  }
+`;
