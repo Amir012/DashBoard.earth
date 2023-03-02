@@ -184,7 +184,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
         </View>
         <TreeListComponent
           allActionLoading={allActionLoading}
-          tracksList={allActionList?.actions?.nodes}
+          tracksList={allActionList?.trackActions?.nodes}
           navigation={navigation}
         />
 

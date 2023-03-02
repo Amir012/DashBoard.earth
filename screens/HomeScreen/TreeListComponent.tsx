@@ -4,6 +4,8 @@ import { styles } from "./styles";
 import { default as ProgressImage } from "react-native-image-progress";
 import { ActivityIndicator } from "react-native-paper";
 import Colors from "constants/Colors";
+import { useSetRecoilState } from "recoil";
+import { TrackId } from "services/state";
 interface Props {
   navigation: any;
   tracksList: any;
@@ -15,9 +17,11 @@ const TreeListComponent: React.FC<Props> = ({
   tracksList,
   allActionLoading,
 }) => {
+  const setTrackId = useSetRecoilState(TrackId);
   const handleNavigation = (item: any) => {
+    setTrackId(item?.trackId);
     navigation.navigate("ActionScreen", {
-      id: item?.action?.id ? item?.action?.id : item?.id,
+      id: item?.action?.id,
     });
   };
 
@@ -58,19 +62,15 @@ const TreeListComponent: React.FC<Props> = ({
                     )}
                     style={styles.morePathImage}
                     source={{
-                      uri: item?.action?.photo?.url
-                        ? item?.action?.photo?.url
-                        : item?.photo?.url,
+                      uri: item?.action?.photo?.url,
                     }}
                     borderRadius={9}
                   />
                   <Text style={styles.morePathTitle} numberOfLines={2}>
                     {item?.action?.localeStrings?.name}
-                    {item?.localeStrings?.name}
                   </Text>
                   <Text style={styles.morePathDescription} numberOfLines={3}>
                     {item?.action?.localeStrings?.description}
-                    {item?.localeStrings?.description}
                   </Text>
                 </View>
               </TouchableOpacity>

@@ -1712,16 +1712,26 @@ export const FILTERD_TRACKS_ACTION_LIST = gql`
 
 export const GET_ALL_ACTIONS = gql`
   query getAllAction {
-    actions {
+    trackActions(first:10) {
+      totalCount
       nodes {
         id
-        name
-        localeStrings {
-          description
+        trackId
+        track {
           name
-          activityFeedText
         }
-        photo
+        actionId
+        action {
+          id
+          name
+          localeStrings {
+            description
+            name
+            activityFeedText
+          }
+          photo
+          }
+        dataTags
       }
     }
   }
