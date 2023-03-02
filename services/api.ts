@@ -9,7 +9,7 @@ import Constants from 'expo-constants';
 
 
 const httpLink = createUploadLink({
-  uri:"https://api.stage.dbe.la/graphql" // TODO: use env vars
+  uri:"API_URL=https://api.dbe.la/graphql" // TODO: use env vars
 });
 
 const errorLink = onError(({ response, graphQLErrors, networkError }) => {

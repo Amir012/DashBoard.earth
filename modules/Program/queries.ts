@@ -1313,6 +1313,10 @@ export const GET_LOCAL_PARTNERS_DATA = gql`
       totalCount
       nodes {
         id
+        localeStrings{
+          name
+          description
+        }
         name
         description
         organization {
