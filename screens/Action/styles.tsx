@@ -4,134 +4,155 @@ import { color } from "native-base/lib/typescript/theme/styled-system";
 // import typography from "native-base/lib/typescript/theme/base/typography";
 import { Platform, StyleSheet } from "react-native";
 export const styles = StyleSheet.create({
-    emptyListView:{
-        marginTop:30,
-        paddingHorizontal:2,
-        ...Typography.Bodyregular,
-      },
-        animatedImage: {
+  emptyListView: {
+    marginTop: 30,
+    marginHorizontal: 22,
+    backgroundColor: Colors.accentCoral,
+    width: 331,
+    height: 155,
+    borderRadius: 15,
+    padding: 15,
+    justifyContent: "center",
+    alignSelf: "center",
+  },
+  InerContainerActionFirst: {
+    display: "flex",
+    flexDirection: "column",
+    paddingTop: 15,
+    paddingLeft: 24,
+  },
+  Sction: {
+    display: "flex",
+    flexDirection: "row",
+    justifyContent: "space-between",
+    marginTop: 32,
+    paddingLeft: 24,
+  },
+  emptylisttext: {
+    ...Typography.BodyregularEmptyState,
+    color: Colors.text,
+  },
+
+  animatedImage: {
     width: 64,
     height: 64,
     borderRadius: 100,
-    alignSelf: 'flex-start',
-    resizeMode: 'cover',
+    alignSelf: "flex-start",
+    resizeMode: "cover",
   },
-        indicatorView: {
+  indicatorView: {
     marginHorizontal: 26,
     marginTop: 25,
-    justifyContent: 'center',
+    justifyContent: "center",
   },
-    backButton:{
-        paddingTop:51,
-        paddingLeft:15,
-    },
-    actions:{
-        fontWeight:"800",
-        fontSize:20,
-        // fontFamily:'Lato',
-        color:Colors.BottomGreen,
-    },
-    seeall:{
-        color:Colors.BottomGreen,
-        paddingRight:16,
-        fontSize:12,
-        fontWeight:'800',
-        paddingTop:6,
-    },
-    details:{
-        height: 40,
-        width: 273,
-        left: 24,
-        fontWeight:'400'
+  backButton: {
+    paddingTop: 51,
+    marginLeft: 26,
+  },
+  actions: {
+    fontWeight: "800",
+    fontSize: 20,
+    // fontFamily:'Lato',
+    color: Colors.BottomGreen,
+  },
+  seeall: {
+    color: Colors.BottomGreen,
+    paddingRight: 16,
+    fontSize: 12,
+    fontWeight: "800",
+    paddingTop: 6,
+  },
+  details: {
+    height: 40,
+    width: 273,
+    left: 24,
+    fontWeight: "400",
+  },
 
-    },
-
-
-
-    morePathMain: {
-        flex: 1,
-        backgroundColor: '#FFFDF5',
-        justifyContent: 'center',
-    },
-    morePathScroll: {
-        flex: 1,
-        backgroundColor: '#FFFDF5',
-    },
-    morePathRowView: {
-        flexDirection: 'row',
-        justifyContent: 'flex-start',
-        alignItems: 'center',
-        marginHorizontal: 26,
-        marginVertical: 24
-    },
-    morePathHeadingText: {
-        ...Typography.ButtonCopy,
-        color: Colors.boldBlue,
-        textTransform: 'uppercase',
-        paddingRight: 2,
-    },
-    //changed
-    morePathMainContainer: {
-        width: 320,
-        marginHorizontal: 10,
-        marginTop: 6,
-        backgroundColor: '#EB7F65',
-        borderRadius: 15
-    },
-    morePathSubContainer: {
-        backgroundColor: '#FAF6EA',
-        height:320,
-        borderRadius: 9,
-    },
-    morePathImage: {
-        width: '100%',
-        height: 140,
-        borderTopLeftRadius: 13,
-        borderTopRightRadius: 13,
-    },
-    morePathTitle: {
-        marginHorizontal: 26,
-        marginTop: 15,
-        ...Typography.HeadingSmall,
-        color: Colors.primaryGround900,
-    },
-    actionCardSubTitleText: {
-        ...Typography.Label,
-        textTransform: 'uppercase',
-        color: Colors.techNotes,
-        marginTop: 3,
-        paddingHorizontal: 26,
-    },
-    morePathDescription: {
-        ...Typography.BodyregularFontWeight,
-        marginHorizontal: 26,
-        color: Colors.primaryGround900,
-        marginTop: 10,
-        marginBottom: 24,
-    },
-    morePathBtn: {
-        backgroundColor: Colors.activeButtonColor,
-        marginVertical: 16,
-        height: 29,
-        width: "60%",
-        alignSelf: 'center',
-    },
-    morePathNewView: {
-        backgroundColor: Colors.lightYellow,
-        alignSelf: 'flex-start',
-        borderTopLeftRadius: 10,
-        borderBottomRightRadius: 10,
-        position: 'absolute',
-        top: 0,
-        left: 0,
-    },
-    morePathNewtext: {
-        ...Typography.ButtonCopy,
-        color: Colors.accentGray,
-        paddingHorizontal: 12,
-        paddingVertical: 6,
-        textTransform: 'uppercase',
-    },
+  morePathMain: {
+    flex: 1,
+    backgroundColor: "#FFFDF5",
+    justifyContent: "center",
+  },
+  morePathScroll: {
+    flex: 1,
+    backgroundColor: "#FFFDF5",
+  },
+  morePathRowView: {
+    flexDirection: "row",
+    justifyContent: "flex-start",
+    alignItems: "center",
+    marginHorizontal: 26,
+    marginVertical: 24,
+  },
+  morePathHeadingText: {
+    ...Typography.ButtonCopy,
+    color: Colors.boldBlue,
+    textTransform: "uppercase",
+    paddingRight: 2,
+  },
+  //changed
+  morePathMainContainer: {
+    width: 320,
+    marginHorizontal: 10,
+    marginTop: 6,
+    backgroundColor: Colors.accentCoral,
+    borderRadius: 15,
+  },
+  morePathSubContainer: {
+    backgroundColor: "#FAF6EA",
+    height: 320,
+    borderRadius: 9,
+  },
+  morePathImage: {
+    width: "100%",
+    height: 140,
+    borderTopLeftRadius: 13,
+    borderTopRightRadius: 13,
+  },
+  morePathTitle: {
+    marginHorizontal: 26,
+    marginTop: 15,
+    ...Typography.HeadingSmall,
+    color: Colors.primaryGround900,
+  },
+  actionCardSubTitleText: {
+    ...Typography.Label,
+    textTransform: "uppercase",
+    color: Colors.techNotes,
+    marginTop: 3,
+    paddingHorizontal: 26,
+  },
+  morePathDescription: {
+    ...Typography.BodyregularFontWeight,
+    marginHorizontal: 26,
+    color: Colors.primaryGround900,
+    marginTop: 10,
+    marginBottom: 24,
+  },
+  morePathBtn: {
+    backgroundColor: Colors.activeButtonColor,
+    marginVertical: 16,
+    height: 29,
+    width: "60%",
+    alignSelf: "center",
+  },
+  morePathNewView: {
+    backgroundColor: Colors.lightYellow,
+    alignSelf: "flex-start",
+    borderTopLeftRadius: 10,
+    borderBottomRightRadius: 10,
+    position: "absolute",
+    top: 0,
+    left: 0,
+  },
+  morePathNewtext: {
+    ...Typography.ButtonCopy,
+    color: Colors.accentGray,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    textTransform: "uppercase",
+  },
 });
 
 // morePathSubContainer: {

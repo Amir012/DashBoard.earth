@@ -39,6 +39,11 @@ export default {
     fontFamily: "Lato_400Regular",
     lineHeight: 17,
   },
+    BodyregularEmptyState: {
+    fontSize: 17,
+    fontFamily: "Lato_400Regular",
+    lineHeight: 20,
+  },
   BodyregularFontWeight: {
     fontSize: 15,
     fontWeight: "600",

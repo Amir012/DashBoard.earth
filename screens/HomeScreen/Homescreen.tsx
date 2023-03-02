@@ -40,6 +40,7 @@ import { LanguageTranslation } from "utils/LanguageData";
 import { Image, ScrollView } from "native-base";
 import TreeListComponent from "./TreeListComponent";
 import TagsComponent from "./TagsComponent";
+import Colors from "constants/Colors";
 // import IndividualPartner from '../Partners/IndividualPartner'
 const imageswiper = [
   { source: require("../../assets/images/Impact&Inspiration.png") },
@@ -167,22 +168,13 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const onPress = (item: any) => {
-    navigation.navigate("ActionFirstScreen", {idValue: item});
+    navigation.navigate("ActionFirstScreen", { idValue: item });
   };
 
   return (
     <View style={styles.morePathMain}>
       <ScrollView>
-        <View
-          style={{
-            // display: "flex",
-            flexDirection: "row",
-            justifyContent: "space-between",
-            marginTop: 55,
-            paddingHorizontal: 20,
-            alignItems: "center",
-          }} //IMPACT & INSPIRATION
-        >
+        <View style={styles.HomeContainer}>
           <Text style={styles.featured}>
             {LanguageTranslation("HOME_FEATURED", language)}
           </Text>
@@ -201,7 +193,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
         </Text>
         <Swiper
           paginationStyle={{ marginTop: 50 }}
-          activeDotColor={"#EB7F65"}
+          activeDotColor={Colors.accentCoral}
           dotColor={"#999999"}
           height={245}
           autoplay={false}

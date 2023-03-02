@@ -1313,6 +1313,10 @@ export const GET_LOCAL_PARTNERS_DATA = gql`
       totalCount
       nodes {
         id
+        localeStrings{
+          name
+          description
+        }
         name
         description
         organization {
@@ -1650,6 +1654,12 @@ export const FILTERD_TRACKS_ACTION_LIST = gql`
         }
         actionId
         action {
+          id
+          photo
+          localeStrings{
+            name
+            description
+          }
           name
         }
         dataTags
