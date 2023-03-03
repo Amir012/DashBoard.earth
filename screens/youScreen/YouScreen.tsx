@@ -21,17 +21,17 @@ import { default as ProgressImage } from 'react-native-image-progress';
 import {
   GET_ALL_USER_IMPACTS,
   GET_USER_ACTIONS_TOTAL_COUNT,
-} from 'modules/Objects';
-import { ActivityIndicator } from 'react-native-paper';
-import Colors from 'constants/Colors';
-import Setting from 'assets/svg/setting.svg';
-import TitleText from 'components/TitleText';
-import YouImpactDetailScreen from './components/youImpactDetailScreen';
-import { useFocusEffect } from '@react-navigation/native';
-import { useSegment } from 'hooks/useSegment';
-import { analytics } from 'services/analytics';
-import CustomYouButton from './components/CustomYouButton';
-
+} from "modules/Objects";
+import { ActivityIndicator } from "react-native-paper";
+import Colors from "constants/Colors";
+import Setting from "assets/svg/setting.svg";
+import TitleText from "components/TitleText";
+import YouImpactDetailScreen from "./components/youImpactDetailScreen";
+import { useFocusEffect } from "@react-navigation/native";
+import { useSegment } from "hooks/useSegment";
+import { analytics } from "services/analytics";
+import CustomYouButton from "./components/CustomYouButton";
+import BackArrow from "assets/svg/back-dark.svg";
 interface Props {
   navigation: any
 }
@@ -271,15 +271,31 @@ const YouScreen: React.FC<Props> = ({ navigation }) => {
         bounces={true}
         showsVerticalScrollIndicator={false}
       >
-        <TouchableOpacity
-          style={[
-            styles.youScreenBackButton,
-            { marginTop: Platform.OS === 'ios' ? 10 : 30 },
-          ]}
-          onPress={handleSettingNavigation}
+        <View
+          style={{
+            justifyContent: "space-between",
+            alignItems: "center",
+            flexDirection: "row",
+            marginHorizontal: 26,
+          }}
         >
-          <Setting />
-        </TouchableOpacity>
+          <TouchableOpacity
+            onPress={() => {
+              navigation.navigate("Home");
+            }}
+            style={styles.backButton}
+          >
+            <BackArrow />
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={{ marginTop: Platform.OS === "ios" ? 10 : 30 }}
+            onPress={handleSettingNavigation}
+          >
+            <Setting />
+          </TouchableOpacity>
+        </View>
+
         <Text style={styles.youScreenUserName}>
           {data?.getCurrentUser?.displayName
             ? `${LanguageTranslation('HEY', language[0])} ${data?.getCurrentUser?.displayName
@@ -364,5 +380,3 @@ const YouScreen: React.FC<Props> = ({ navigation }) => {
   );
 };
 export default YouScreen;
-
-                

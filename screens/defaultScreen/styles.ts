@@ -60,6 +60,7 @@ export const styles = StyleSheet.create({
   greatJobOverlayHeaderTitle: {
     ...Typography.HeadingMedium,
     color: Colors.primaryGround900,
+    textTransform:'none'
   },
   greatJobOverlayContent: {
     flex: 1,

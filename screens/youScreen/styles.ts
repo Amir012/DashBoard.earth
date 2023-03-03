@@ -14,9 +14,8 @@ export const styles = StyleSheet.create({
     right: -6,
     bottom: 26,
   },
-  youScreenBackButton: {
-    marginHorizontal: 26,
-    alignSelf: 'flex-end',
+  backButton: {
+    padding:5
   },
   nameTitle: {
     ...Typography.HeadingMedium,
