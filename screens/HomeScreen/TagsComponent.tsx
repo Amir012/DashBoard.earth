@@ -49,7 +49,7 @@ const TagsComponent: React.FC<Props> = ({
         horizontal
         showsVerticalScrollIndicator={false}
         showsHorizontalScrollIndicator={false}
-        contentContainerStyle={{ paddingLeft: 21, marginTop: 10 }}
+        contentContainerStyle={{ paddingLeft: 20, marginTop: 10 }}
       >
         {numColumns >= 2 ? (
           <FlatList
