@@ -43,7 +43,6 @@ const TagsComponent: React.FC<Props> = ({
     const exist = dataTagsList?.find((val: any) => val === item?.dataTags);
     return exist ? true : false;
   };
-
   return (
     <View style={{ flexDirection: "row" }}>
       <ScrollView
@@ -64,6 +63,7 @@ const TagsComponent: React.FC<Props> = ({
             showsVerticalScrollIndicator={false}
             showsHorizontalScrollIndicator={false}
             data={data?.viewTrackAndTrackActionDatatags?.nodes}
+            
             renderItem={({ item }: any) => (
               <TouchableOpacity
                 onPress={() => {
@@ -76,7 +76,7 @@ const TagsComponent: React.FC<Props> = ({
                       getSelectedTags(item) ? styles.selectedtags : styles.tags
                     }
                   >
-                    {item?.dataTags}
+                    {item?.dataTags?.includes('-') ? item?.dataTags?.split('-')[1] :item?.dataTags}
                   </Text>
                 </View>
               </TouchableOpacity>

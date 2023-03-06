@@ -212,7 +212,8 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
           activeDotColor={Colors.accentCoral}
           dotColor={"#999999"}
           height={245}
-          autoplay={false}
+          autoplay={true}
+          autoplayTimeout={5}
         >
           {impactImageData.map((item) => {
             return (

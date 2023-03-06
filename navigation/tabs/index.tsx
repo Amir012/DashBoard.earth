@@ -14,7 +14,7 @@ import Partners from "../../assets/svg/partners.svg";
 import HomeInProgress from '../../assets/svg/HomeInProgress.svg'
 import Home from '../../assets/svg/Home.svg'
 import ActionProgress from '../../assets/svg/ActionProgress.svg'
-import User from "../../assets/svg/User.svg";
+import User from "../../assets/svg/UserActive.svg";
 import Action from '../../assets/svg/Action.svg'
 import { useSegment } from "hooks/useSegment";
 import global from "../../services/global";

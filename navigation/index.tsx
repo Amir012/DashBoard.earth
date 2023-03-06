@@ -62,7 +62,7 @@ import OnboardingCityScreen from "screens/OnboardingScreens/OnboardingCityScreen
 import LAThankYouScreen from "screens/OnboardingScreens/LAThankyouScreen";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import PathOnboarding from "screens/Paths/PathOnboarding";
-
+import HomeScren from "screens/HomeScreen/Homescreen"; 
 import ProgramLeaderActionScreen from "screens/ProgramLeader/ProgramLeaderActionScreen";
 import PledgeShareScreen from "screens/PledgeScreen/PledgeShareScreen";
 import PathPreviewScreen from "screens/Paths/PathPreviewScreen";
@@ -369,7 +369,7 @@ const RootNavigator = () => {
           gestureEnabled: false,
         }}
       />
-      <Stack.Screen
+       <Stack.Screen
         name="PathOnboarding"
         component={PathOnboarding}
         options={{
@@ -377,7 +377,14 @@ const RootNavigator = () => {
           gestureEnabled: false,
         }}
       />
-
+      <Stack.Screen
+        name="HomeScreen"
+        component={HomeScren}
+        options={{
+          headerShown: false,
+          gestureEnabled: false,
+        }}
+      />
       <Stack.Screen
         name="GetStarted"
         component={OnboardingWelcome}
