@@ -72,7 +72,7 @@ const TagsComponent: React.FC<Props> = ({
                 }}
               >
                 <View 
-                style={{ paddingRight: Platform.OS === 'ios'? 6:10, marginBottom: 11 }}
+                style={styles.platormStyle}
                 >
                   <Text
                     style={
@@ -97,7 +97,7 @@ const TagsComponent: React.FC<Props> = ({
             showsHorizontalScrollIndicator={false}
             data={data?.viewTrackAndTrackActionDatatags?.nodes}
             renderItem={({ item }: any) => (
-              <TouchableOpacity
+              <TouchableOpacity style={styles.platormStyle}
                 onPress={() => {
                   handleCategory(item);
                 }}
