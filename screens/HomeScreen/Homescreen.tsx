@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { View, Text, FlatList, TouchableOpacity } from "react-native";
 import { styles } from "./styles";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -86,6 +86,12 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const { Segment } = useSegment();
   const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
   const [impactImageData, setImpactImageData] = useState([]);
+  const swiperRef = useRef(null);
+  const next = () => {
+    if (!!swiperRef) {
+      swiperRef.current.scrollBy(1);
+    }
+  };
   const { data: allActionList, loading: allActionLoading } = useQuery(
     GET_ALL_ACTIONS,
     {
@@ -131,7 +137,6 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
       fetchPolicy: "network-only",
     }
   );
-
   useEffect(() => {
     if (!InsperationImageLoading && InsprationImageData) {
       setImpactImageData(InsprationImageData?.impacts?.nodes);
@@ -548,22 +553,31 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
           {LanguageTranslation("HOME_IMPACT", language)}
         </Text>
         <Swiper
+          ref={swiperRef}
           paginationStyle={{ marginTop: 50 }}
           activeDotColor={Colors.accentCoral}
           dotColor={"#999999"}
-          activeDotStyle={{backgroundColor:Colors.accentCoral,height:11,width:11,borderRadius:20}}
+          activeDotStyle={{
+            backgroundColor: Colors.accentCoral,
+            height: 11,
+            width: 11,
+            borderRadius: 20,
+          }}
           height={245}
-          autoplay={false}
+          autoplay={true}
+          autoplayTimeout={5}
         >
           {impactImageData.map((item) => {
             return (
-              <Image
-                style={styles.socialImg}
-                alt="data"
-                height={180}
-                width={180}
-                source={{ uri: item?.image?.url }}
-              />
+              <TouchableOpacity onPress={() => next()}>
+                <Image
+                  style={styles.socialImg}
+                  alt="data"
+                  height={180}
+                  width={180}
+                  source={{ uri: item?.image?.url }}
+                />
+              </TouchableOpacity>
             );
           })}
         </Swiper>
