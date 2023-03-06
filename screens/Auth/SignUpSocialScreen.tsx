@@ -125,34 +125,34 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     if (
-      socialLoginErrorNew?.toString() ===
+      socialLoginError?.toString() ===
       "Error: EMAIL_EXISTS_DIFF_SOCIALTYPE_GOOGLE"
     ) {
       alert("You already registered with this email address on Google");
       reloadingFalse();
     } else if (
-      socialLoginErrorNew?.toString() ===
+      socialLoginError?.toString() ===
       "Error: EMAIL_EXISTS_DIFF_SOCIALTYPE_FACEBOOK"
     ) {
       alert("You already registered with this email address on Facebook");
       reloadingFalse();
     } else if (
-      socialLoginErrorNew?.toString() ===
+      socialLoginError?.toString() ===
       "Error: EMAIL_EXISTS_DIFF_SOCIALTYPE_APPLE"
     ) {
       alert("You already registered with this email address on Apple");
       reloadingFalse();
     } else if (
-      socialLoginErrorNew?.toString() === "Error: SOCIALID_EXISTS_DIFF_EMAIL"
+      socialLoginError?.toString() === "Error: SOCIALID_EXISTS_DIFF_EMAIL"
     ) {
       alert("You already registered with this email on other platform");
       reloadingFalse();
-    } else if (socialLoginErrorNew?.toString() === "Error: ACCOUNT_EXISTS") {
+    } else if (socialLoginError?.toString() === "Error: ACCOUNT_EXISTS") {
       callLoginMutaion();
     } else {
       reloadingFalse();
     }
-  }, [socialLoginErrorNew]);
+  }, [socialLoginError]);
 
   useEffect(() => {
     (async () => {
