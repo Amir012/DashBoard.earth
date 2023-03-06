@@ -63,6 +63,9 @@ export default () => ({
     extra: {
       API_URL: process.env.API_URL ?? "https://api.dbe.la/graphql",
       production: false,
+      expoClient:{
+        version: "5.0.3",
+      },
       zipCodeApiKey:
         "HLtYzSLRcvz7Q3XoZpPwFQvUxzysFiGXJ7Bo3Gmr4jRybNomzZ8UohC81ngIG84Z",
       branchApiKey: "key_live_ad7AnrH3Y90rNGVaviWH2nnbyqgLNvZH",

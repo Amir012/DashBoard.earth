@@ -16,9 +16,9 @@ import {
   SelectedLanguageString,
   UserSavedLocationWithBound,
 } from "../services/state";
-import global from '../services/global'
+import global from "../services/global";
 import Branch from "../utils/Branch";
-import { VERSION_CHECK } from "modules/Auth";
+import { GET_EMAIL, VERSION_CHECK } from "modules/Auth";
 import { analytics } from "services/analytics";
 import {
   GET_ORGANISATION_ACTIONS,
@@ -86,6 +86,10 @@ export const MainNavigation = ({ navigation }) => {
   });
 
   const { data, error, loading } = useQuery(VERSION_CHECK, {
+    fetchPolicy: "network-only",
+  });
+
+  const { data: userEmail } = useQuery(GET_EMAIL, {
     fetchPolicy: "network-only",
   });
 
@@ -243,12 +247,12 @@ export const MainNavigation = ({ navigation }) => {
       // }
 
       if (!userId && global?.pathLinkFollowed === false) {
-        if(ParamsList?.orgHomePage || ParamsList?.trackId){
+        if (ParamsList?.orgHomePage || ParamsList?.trackId) {
           global.pathLinkFollowed = true;
           branchLinkFollowedAnonymous(ParamsList, Segment);
         }
       }
-      
+
       if (ParamsList?.data?.orgId || ParamsList?.orgId) {
         setLoading(true);
         await createMembership({
@@ -308,13 +312,19 @@ export const MainNavigation = ({ navigation }) => {
   }, [availAblePartnerTrack]);
 
   useEffect(() => {
-    if (data) {
+    if (
+      userEmail?.getCurrentUser?.userSetting?.user?.emailsByOwnerId?.nodes[0]
+    ) {
       setUserEmail(
-        data?.getCurrentUser?.userSetting?.user?.emailsByOwnerId?.nodes[0]
-          ?.email
+        userEmail?.getCurrentUser?.userSetting?.user?.emailsByOwnerId?.nodes[0]
       );
+    }
+  }, [userEmail]);
+
+  useEffect(() => {
+    if (data) {
       (async () => {
-        let appJSONVersion = Constants?.manifest2?.extra?.expoClient?.version;
+        let appJSONVersion = Constants?.manifest2?.extra?.expoClient?.version || Constants?.manifest?.extra?.expoClient?.version;
         let isoVersion = data?.appConstants?.nodes?.find(
           (version) => version?.name === "ios-version"
         );
