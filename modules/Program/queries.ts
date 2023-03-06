@@ -1786,6 +1786,9 @@ query TracksAndTrackActions{
           }
         }
       }
+      owner{
+        displayName
+      }
       userTracks(
         condition: { isPartner: false }
         orderBy: CREATED_AT_DESC
@@ -1804,6 +1807,7 @@ query TracksAndTrackActions{
       id
       name
       localeStrings {
+        name
         description
       }
       photo

@@ -73,7 +73,7 @@ const NiceJobCongrats: React.FC<Props> = ({ navigation, route }) => {
         navigation.goBack();
         setFromYouTab(false);
       } else {
-        navigation.replace("ProgramsDetail", {ownerId, trackId });
+        navigation.replace("ActionFirstScreen", {ownerId, trackId });
       }
     } else {
       setUserAction(true);

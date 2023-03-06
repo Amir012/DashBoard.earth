@@ -5,6 +5,7 @@ import {
   FlatList,
   TouchableOpacity,
   ScrollView,
+  Platform,
 } from "react-native";
 import { styles } from "./styles";
 import { useQuery } from "@apollo/client";
@@ -70,7 +71,9 @@ const TagsComponent: React.FC<Props> = ({
                   handleCategory(item);
                 }}
               >
-                <View style={{ paddingRight: 6, marginBottom: 11 }}>
+                <View 
+                style={{ paddingRight: Platform.OS === 'ios'? 6:10, marginBottom: 11 }}
+                >
                   <Text
                     style={
                       getSelectedTags(item) ? styles.selectedtags : styles.tags

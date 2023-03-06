@@ -365,9 +365,11 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
   const handleBack = () => {
     setDisableBackClick(true);
     if(navigation.getState()?.index === 1){
-      navigation.navigate('PathDiscoverScreen')   //navigation.goBack();
+      navigation.goBack();
+      // navigation.navigate('PathDiscoverScreen')   //
     }else{
-      navigation.replace("PathDiscoverScreen");   //PathDiscoverScreen replace with Root
+      // navigation.replace("PathDiscoverScreen");   //PathDiscoverScreen replace with Root
+     navigation.navigate("PathDiscoverScreen");
     }
   };
 

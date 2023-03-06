@@ -69,6 +69,7 @@ import PathPreviewScreen from "screens/Paths/PathPreviewScreen";
 import AppAutoUpdateScreen from "screens/OnboardingScreens/AppAutoUpdateScreen";
 import SignUpSocialScreen from "screens/Auth/SignUpSocialScreen";
 import IndividualPartner from "screens/Partners/IndividualPartner";
+import { ProgramsDetail } from "screens/ProgramsDetailView";
 
 const Stack = createStackNavigator();
 const androidWriteKey = "EakT1zQn6Oz2PfaWa04q6ag2qhIy0sAx";
@@ -391,6 +392,14 @@ const RootNavigator = () => {
         options={{
           headerShown: false,
           gestureEnabled: false,
+        }}
+      />
+      <Stack.Screen
+        name='ProgramsDetail'
+        component={ProgramsDetail}
+        options={{
+          gestureEnabled: false,
+          headerShown: false,
         }}
       />
       <Stack.Screen
