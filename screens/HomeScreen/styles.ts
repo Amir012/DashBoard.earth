@@ -27,11 +27,11 @@ export const styles = StyleSheet.create({
   featured: {
     width: 108,
     color: Colors.BottomGreen,
-    ...Typography.OnboardingBranding,
+    ...Typography.HomeScreen_heading,
   },
   seeall: {
     color: Colors.BottomGreen,
-    ...Typography.memberText,
+    ...Typography.HomeScreen_seeall,
   },
   mainView: {
     height: 270,
@@ -74,9 +74,9 @@ export const styles = StyleSheet.create({
   Impact: {
     marginTop: 25,
     width: 236,
-    marginLeft: 23,
+    marginLeft:20,
     color: Colors.BottomGreen,
-    ...Typography.OnboardingBranding,
+    ...Typography.HomeScreen_heading,
   },
   image2: {
     paddingRight: 23,
@@ -89,13 +89,12 @@ export const styles = StyleSheet.create({
     borderRadius: 20,
   },
   explore: {
-    paddingLeft: 23,
-    fontSize: 20,
-    fontWeight: "700",
-    lineHeight: 20,
+    paddingLeft: 20,
+    // fontWeight: "700",
     letterSpacing: 0.02,
     textAlign: "left",
     color: Colors.BottomGreen,
+    ...Typography.HomeScreen_heading,
   },
   container: {
     flex: 1,
@@ -110,6 +109,7 @@ export const styles = StyleSheet.create({
     ...Typography.TagsText,
     borderWidth: 1.5,
     borderColor: Colors.BottomGreen,
+    alignSelf:"center",
     color: Colors.black,
     borderRadius: 20,
     padding: 12,

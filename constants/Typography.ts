@@ -4,6 +4,11 @@ export default {
     fontFamily: "Lato_700Bold",
     lineHeight: 13,
   },
+  HomeScreen_seeall: {
+    fontSize: 14,
+    fontFamily: "Lato_700Bold",
+    lineHeight: 17,
+  },
   hyperLinkSmall: {
     fontSize: 15,
     fontFamily: "Lato_700Bold",
@@ -59,6 +64,11 @@ export default {
     fontFamily: "Lato_700Bold",
     lineHeight: 23,
   },
+  HomeScreen_heading: {
+    fontSize: 24,
+    fontFamily: "gilroy-bold",
+    lineHeight: 23,
+  },
   Actiontitles: {
     fontSize: 18,
     fontFamily: "gilroy-bold",
@@ -73,6 +83,11 @@ export default {
     fontSize: 15,
     fontFamily: "gilroy-bold",
     lineHeight: 16,
+  },
+  TagsText:{
+    fontSize: 16,
+    fontFamily: "Lato_400Regular",
+    lineHeight: 17,
   },
   memberNumbers: {
     fontSize: 21,
