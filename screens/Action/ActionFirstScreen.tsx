@@ -2,8 +2,8 @@ import React, { useEffect, useState } from "react";
 import { View, Text, ScrollView, TouchableOpacity } from "react-native";
 import { styles } from "../Action/styles";
 import BackArrow from "assets/svg/back-dark.svg";
-import { useLazyQuery } from "@apollo/client";
-import { FILTERD_TRACKS_ACTION_LIST } from "modules/Program";
+import { useLazyQuery, useQuery } from "@apollo/client";
+import { FILTERD_TRACKS_ACTION_LIST, GET_All_Track_and_Action } from "modules/Program";
 import { useRecoilValue } from "recoil";
 import { LanguageData } from "services/state";
 import { LanguageTranslation } from "utils/LanguageData";
@@ -20,7 +20,6 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
   const [tracksList, setTracksList] = useState([]);
   const [actionList, setActionList] = useState([]);
   const [dataTagsList, setDataTagsList] = useState<any>([]);
-
   useEffect(() => {
     if (route?.params?.idValue) {
       setDataTagsList([route?.params?.idValue]);
@@ -30,6 +29,7 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
     getTracksAndActionsByDataTags,
     { data: trackActionByDatatags, loading: trackActionLoading },
   ] = useLazyQuery(FILTERD_TRACKS_ACTION_LIST, {
+    variables: { datatags: dataTagsList },
     fetchPolicy: "network-only",
   });
 
@@ -43,17 +43,21 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const getTracksAndActions = (dataagsIs: any) => {
     getTracksAndActionsByDataTags({
-      variables: { datatags: `${dataagsIs}` },
+      variables: { datatags: dataagsIs },
     });
   };
-
+  const {data,loading,error}=useQuery(GET_All_Track_and_Action,{fetchPolicy:'network-only'});
   useEffect(() => {
-    if (!trackActionLoading && trackActionByDatatags) {
+    if (dataTagsList.length==0 && !loading && data) {
+        setTracksList(data?.tracks?.nodes);
+        setActionList(data?.trackActions?.nodes);
+      
+    }
+    else if(dataTagsList!=null){
       setTracksList(trackActionByDatatags?.tracks?.nodes);
       setActionList(trackActionByDatatags?.trackActions?.nodes);
     }
-  }, [trackActionByDatatags, trackActionLoading]);
-
+  }, [data,loading,trackActionByDatatags, trackActionLoading]);
   const setDataTags = (dataTag: any) => {
     let list = dataTagsList;
     const exist = dataTagsList?.find((item: any) => item === dataTag);
