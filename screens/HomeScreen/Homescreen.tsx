@@ -50,6 +50,7 @@ import TreeListComponent from "./TreeListComponent";
 import TagsComponent from "./TagsComponent";
 import Colors from "constants/Colors";
 import { branchLinkFollowed } from "screens/Auth/component/AnalyticsFunction";
+import { Circle } from "react-native-svg";
 // import IndividualPartner from '../Partners/IndividualPartner'
 const imageswiper = [
   { source: require("../../assets/images/Impact&Inspiration.png") },
@@ -550,9 +551,9 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
           paginationStyle={{ marginTop: 50 }}
           activeDotColor={Colors.accentCoral}
           dotColor={"#999999"}
+          activeDotStyle={{backgroundColor:Colors.accentCoral,height:11,width:11,borderRadius:20}}
           height={245}
-          autoplay={true}
-          autoplayTimeout={5}
+          autoplay={false}
         >
           {impactImageData.map((item) => {
             return (

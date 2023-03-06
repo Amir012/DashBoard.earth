@@ -32,6 +32,7 @@ export const styles = StyleSheet.create({
   seeall: {
     color: Colors.BottomGreen,
     ...Typography.HomeScreen_seeall,
+    fontWeight:'800'
   },
   mainView: {
     height: 270,
@@ -116,11 +117,9 @@ export const styles = StyleSheet.create({
   },
   selectedtags: {
     ...Typography.TagsText,
-    borderWidth: 1.5,
     backgroundColor: Colors.waterGreen,
     padding: 12,
     borderRadius: 20,
-    borderColor: Colors.BottomGreen,
     overflow: "hidden",
   },
   socialImg: {
@@ -131,8 +130,6 @@ export const styles = StyleSheet.create({
     borderRadius: 20,
     resizeMode: "cover",
     paddingBottom: 20,
-
-
   },
   backButton: {
     marginTop: 29,

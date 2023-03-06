@@ -1712,7 +1712,7 @@ export const FILTERD_TRACKS_ACTION_LIST = gql`
 
 export const GET_ALL_ACTIONS = gql`
   query getAllAction {
-    trackActions(first:10) {
+    trackActions(first:10,orderBy:FEATURED_ORDER_ASC) {
       totalCount
       nodes {
         id
