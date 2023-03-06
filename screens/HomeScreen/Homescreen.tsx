@@ -42,6 +42,7 @@ import { Image, ScrollView } from "native-base";
 import TreeListComponent from "./TreeListComponent";
 import TagsComponent from "./TagsComponent";
 import Colors from "constants/Colors";
+import { Circle } from "react-native-svg";
 // import IndividualPartner from '../Partners/IndividualPartner'
 const imageswiper = [
   { source: require("../../assets/images/Impact&Inspiration.png") },
@@ -112,7 +113,6 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
       fetchPolicy: "network-only",
     }
   );
-
   useEffect(()=>{
     if(!InsperationImageLoading && InsprationImageData){
       setImpactImageData(InsprationImageData?.impacts?.nodes)
@@ -211,9 +211,9 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
           paginationStyle={{ marginTop: 50 }}
           activeDotColor={Colors.accentCoral}
           dotColor={"#999999"}
+          activeDotStyle={{backgroundColor:Colors.accentCoral,height:11,width:11,borderRadius:20}}
           height={245}
-          autoplay={true}
-          autoplayTimeout={5}
+          autoplay={false}
         >
           {impactImageData.map((item) => {
             return (
@@ -223,8 +223,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
                 height={180}
                 width={180}
                 source={{uri:item?.image?.url}}
-              />
-              
+              />        
             );
           })}
         </Swiper>

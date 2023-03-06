@@ -98,7 +98,7 @@ const Morepathdummy: React.FC<Props> = ({
   return (
     <View>
       {allTracksLoading ? (
-        <ActivityIndicator color={Colors.boldGreenGround} />
+        <ActivityIndicator color={Colors.boldGreenGround} style={{paddingTop:15}} />
       ) : (
           <FlatList
             horizontal
