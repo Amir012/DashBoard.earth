@@ -4,12 +4,13 @@ import { styles } from "../Action/styles";
 import BackArrow from "assets/svg/back-dark.svg";
 import { useLazyQuery, useQuery } from "@apollo/client";
 import { FILTERD_TRACKS_ACTION_LIST, GET_All_Track_and_Action } from "modules/Program";
-import { useRecoilValue } from "recoil";
-import { LanguageData } from "services/state";
+import { useRecoilValue, useSetRecoilState } from "recoil";
+import { LanguageData, ObjectArrayList } from "services/state";
 import { LanguageTranslation } from "utils/LanguageData";
 import TreeListComponent from "./../HomeScreen/TreeListComponent";
 import TagsComponent from "./../HomeScreen/TagsComponent";
 import MorePathdummy from "./Morepathdummy";
+import { useFocusEffect } from "@react-navigation/native";
 
 interface Props {
   navigation: any;
@@ -19,7 +20,14 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
   const [tracksList, setTracksList] = useState([]);
   const [actionList, setActionList] = useState([]);
+  const setObjectList = useSetRecoilState(ObjectArrayList);
   const [dataTagsList, setDataTagsList] = useState<any>([]);
+   useFocusEffect(
+    React.useCallback(() => {
+      setObjectList(null);
+      
+    }, [])
+  );
   useEffect(() => {
     if (route?.params?.idValue) {
       setDataTagsList([route?.params?.idValue]);

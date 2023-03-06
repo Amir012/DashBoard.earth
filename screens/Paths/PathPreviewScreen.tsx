@@ -86,7 +86,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
     variables: { trackId: Data?.id, userId: loggedInUserId },
     fetchPolicy: "network-only",
   });
-
+  
   React.useEffect(() => {
     if (trackData) {
       const alreadyEnroll = trackData?.userTracks?.nodes?.find(
@@ -366,7 +366,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
               </Text>
             </View>
           )}
-          {getPartnerUser(Data, "TrackPatners")?.length > 1 ? (
+          {getPartnerUser(Data, "TrackPatners")?.length > 0 ? (
             <View
               style={{
                 marginTop: Data?.localeStrings?.name?.length >= 21 ? 56 : 46,
