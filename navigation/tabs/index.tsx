@@ -37,7 +37,7 @@ import { LanguageData } from "services/state";
 import { GET_USER_MEMBERSHIP } from "modules/Program";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import PartnersNavigator from "./partners";
-import HomeScreen from "screens/HomeScreen/Homescreen";
+import HomeNavigator from './Home'
 import ActionScreen from "screens/Action/ActionScreen";
 const BottomTab = createBottomTabNavigator<BottomTabParamList>();
 
@@ -106,12 +106,10 @@ export default function BottomTabNavigator({ navigation }) {
       >
         <BottomTab.Screen
           name={`${LanguageTranslation("NAVBAR_HOME_BUTTON", language) || "Home"}`}
-          component={HomeScreen}
+          component={HomeNavigator}
           listeners={() => ({
             tabPress: () => {
-
-              navigation.navigate("Home");
-
+              navigation.navigate("Homescreen");
               // if (global.partnerTabclicked) {
               //   global.partnerTabclicked = false
               //   navigation.replace("ProgramDiscoveryList");
