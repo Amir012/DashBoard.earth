@@ -109,9 +109,7 @@ export default function BottomTabNavigator({ navigation }) {
           component={HomeScreen}
           listeners={() => ({
             tabPress: () => {
-
-              navigation.navigate("Home");
-
+              navigation.navigate("Homescreen");
               // if (global.partnerTabclicked) {
               //   global.partnerTabclicked = false
               //   navigation.replace("ProgramDiscoveryList");

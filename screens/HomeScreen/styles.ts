@@ -117,11 +117,9 @@ export const styles = StyleSheet.create({
   },
   selectedtags: {
     ...Typography.TagsText,
-    borderWidth: 1.5,
     backgroundColor: Colors.waterGreen,
     padding: 12,
     borderRadius: 20,
-    borderColor: Colors.BottomGreen,
     overflow: "hidden",
   },
   socialImg: {
