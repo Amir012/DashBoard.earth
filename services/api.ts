@@ -12,6 +12,8 @@ const httpLink = createUploadLink({
   uri:Constants?.manifest2?.extra?.expoClient?.extra?.production === true
   ? "https://api.dbe.la/graphql"
   : "https://api.stage.dbe.la/graphql", // TODO: use env vars
+
+  // uri:"https://api.dbe.la/graphql"
 });
 
 const errorLink = onError(({ response, graphQLErrors, networkError }) => {

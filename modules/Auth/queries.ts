@@ -20,6 +20,11 @@ export const VERSION_CHECK = gql`
         value
       }
     }
+  }
+`;
+
+export const GET_EMAIL = gql`
+  query getCurrentUserEmail {
     getCurrentUser {
       userSetting {
         user{
