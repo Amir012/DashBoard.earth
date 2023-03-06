@@ -5,11 +5,14 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import {
   GET_LANGUAGE_VARIABLES,
   GET_OBJECT_TYPES,
+  GET_TRACK_NAME,
   GET_TRACK_TYPES,
+  GET_USER_TRACKS,
   USER_LOCATION_TYPE,
 } from "modules/Actions";
 import { useLazyQuery, useQuery } from "@apollo/client";
 import Swiper from "react-native-swiper";
+import global from "../../services/global";
 import {
   GET_ALL_ACTIONS,
   GET_GROUPS,
@@ -33,7 +36,11 @@ import {
   UserSavedBounds,
   UserSavedLocation,
   ProgramJoin,
-  MemberShipSource,
+  LoggedInUserEmail,
+  organizationJoin,
+  partnerTrackAvaiable,
+  UserSavedLocationWithBound,
+  deepLinkModal,
 } from "services/state";
 import { useSegment } from "hooks/useSegment";
 import { analytics } from "services/analytics";
@@ -42,6 +49,7 @@ import { Image, ScrollView } from "native-base";
 import TreeListComponent from "./TreeListComponent";
 import TagsComponent from "./TagsComponent";
 import Colors from "constants/Colors";
+import { branchLinkFollowed } from "screens/Auth/component/AnalyticsFunction";
 import { Circle } from "react-native-svg";
 // import IndividualPartner from '../Partners/IndividualPartner'
 const imageswiper = [
@@ -62,24 +70,34 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const setObjectTypeData = useSetRecoilState(ObjectTypeData);
   const setLocation = useSetRecoilState(UserSavedLocation);
   const setLocationForBounds = useSetRecoilState(UserSavedBounds);
+  const deeplinkModalValue = useRecoilValue(deepLinkModal);
+  const [programTrackList, setProgramTrackList] = useState([]);
+  const [programTrackEntered, setProgramTrackEntered] = useState(false);
+  const IsPartnerTrackAvaiable = useRecoilValue<any>(partnerTrackAvaiable);
+  const IsOrganizationJoin = useRecoilValue(organizationJoin);
+  const hasBranchDeepLinkValue = useRecoilValue(hasBranchDeepLink);
+  const ParamsList = useRecoilValue<any>(BranchParamsList);
+  const SetBranchDeepLink = useSetRecoilState(hasBranchDeepLink);
+  const userSavedLocationWithBound = useRecoilValue<any>(
+    UserSavedLocationWithBound
+  );
   const setUserID = useSetRecoilState(LoggedInUserId);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
-  const setMemberShipSource = useSetRecoilState(MemberShipSource);
-  const [impactImageData,setImpactImageData]=useState([]);
+  const { Segment } = useSegment();
+  const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
+  const [impactImageData, setImpactImageData] = useState([]);
   const { data: allActionList, loading: allActionLoading } = useQuery(
     GET_ALL_ACTIONS,
     {
       fetchPolicy: "no-cache",
     }
   );
-  
-  const { data: InsprationImageData, loading: InsperationImageLoading } = useQuery(
-    GET_Impact_Images,
-    {
+
+  const { data: InsprationImageData, loading: InsperationImageLoading } =
+    useQuery(GET_Impact_Images, {
       variables: { dataTags: "homepage-impact" },
       fetchPolicy: "no-cache",
-    }
-  );
+    });
 
   const { data: locationData, loading: locationLoading } = useQuery(
     GET_USER_LOCATION,
@@ -113,11 +131,12 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
       fetchPolicy: "network-only",
     }
   );
-  useEffect(()=>{
-    if(!InsperationImageLoading && InsprationImageData){
-      setImpactImageData(InsprationImageData?.impacts?.nodes)
+
+  useEffect(() => {
+    if (!InsperationImageLoading && InsprationImageData) {
+      setImpactImageData(InsprationImageData?.impacts?.nodes);
     }
-  },[InsprationImageData,InsperationImageLoading])
+  }, [InsprationImageData, InsperationImageLoading]);
 
   useEffect(() => {
     setUserID(loggedInUserId);
@@ -133,7 +152,6 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     if (languageData && !languageLoading) {
-      setMemberShipSource("all paths");
       setLanguageData(languageData);
     }
   }, [languageData, languageLoading]);
@@ -151,7 +169,6 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     if (objectTypeData && !objectTypeLoading) {
       var objectData = objectTypeData?.objectTypes?.nodes;
       setObjectTypeData(objectData);
-      
     }
   }, [objectTypeData, objectTypeLoading]);
 
@@ -187,6 +204,329 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     navigation.navigate("ActionFirstScreen", { idValue: item });
   };
 
+  const [getUserTrack, { data: userTracksData }] = useLazyQuery(
+    GET_USER_TRACKS,
+    {
+      fetchPolicy: "network-only",
+    }
+  );
+
+  const [trackName, { data: trackNameData }] = useLazyQuery(GET_TRACK_NAME, {
+    fetchPolicy: "network-only",
+  });
+
+  const { data: programTrackData, loading: programTrackLoading } = useQuery(
+    GET_PROGRAM_TRACKS,
+    {
+      variables: {
+        userId: loggedInUserId,
+        location: {
+          type: "Point",
+          coordinates: userSavedLocationWithBound?.userSettings?.nodes[0]
+            ?.location?.geojson?.coordinates || [0, 0],
+        },
+      },
+      fetchPolicy: "network-only",
+    }
+  );
+
+  const setProgramTrackListFun = () => {
+    let completeData: any = [];
+    const trackIds = [
+      ...new Set(
+        programTrackData?.userTracks?.nodes?.map((item: any) => item?.trackId)
+      ),
+    ];
+    for (let i = 0; i < trackIds?.length; i++) {
+      const idExist = programTrackData?.tracks?.nodes.find(
+        (item: any) => trackIds[i] === item?.id
+      );
+      if (idExist) {
+        let trackData;
+        programTrackData?.tracks?.nodes?.map((item: any) => {
+          if (trackIds[i] === item?.id) {
+            trackData = item;
+          }
+        });
+        let existData = programTrackData?.tracks?.nodes?.find(
+          (item: any) => trackIds[i] === item?.id
+        );
+
+        completeData.push({
+          track: trackData,
+          ...existData,
+          userActions: programTrackData?.userActions,
+          completedUserActions: programTrackData?.completedUserActions,
+        });
+      }
+    }
+    setProgramTrackList([...completeData]);
+    setProgramTrackEntered(true);
+  };
+
+  useEffect(() => {
+    if (programTrackData && !programTrackLoading) {
+      setProgramTrackListFun();
+    }
+  }, [programTrackData, programTrackLoading]);
+
+  useEffect(() => {
+    if (hasBranchDeepLinkValue === false) {
+      (async () => {
+        if (loggedInUserId && !global?.pathLinkFollowed) {
+          global.pathLinkFollowed = true;
+          branchLinkFollowed(
+            ParamsList,
+            loggedInUserId,
+            loggedInUserEmail,
+            Segment
+          );
+        }
+        let trackIdIS = ParamsList?.trackId;
+        if (ParamsList?.trackId || ParamsList?.orgHomePage) {
+          await getUserTrack({ variables: { userId: loggedInUserId } });
+          await trackName({ variables: { trackId: trackIdIS } });
+          await getTrackName({ variables: { trackId: trackIdIS } });
+        }
+      })();
+    }
+  }, [ParamsList]);
+
+  const [getTrackName, { data: singleTrackdata }] = useLazyQuery(
+    GET_SINGLE_TRACK_NAME,
+    {
+      fetchPolicy: "no-cache",
+    }
+  );
+
+  const deepLinkPathPreview = (trackName: any) => {
+    analytics.track("path_preview_from_deep_link", {
+      track_name: trackName,
+    });
+    Segment?.cio?.track(loggedInUserId, {
+      name: "path_preview_from_deep_link",
+      data: {
+        track_name: trackName,
+      },
+    });
+  };
+
+  const deepLinkActionScreen = (trackName: any) => {
+    analytics.track("action_from_deep_link", {
+      track_name: trackName,
+    });
+    Segment?.cio?.track(loggedInUserId, {
+      name: "action_from_deep_link",
+      data: {
+        track_name: trackName,
+      },
+    });
+  };
+
+  const deepLinkToPathDetail = (trackName: any) => {
+    analytics.track("path_detail_from_deep_link", {
+      track_name: trackName,
+    });
+    Segment?.cio?.track(loggedInUserId, {
+      name: "path_detail_from_deep_link",
+      data: {
+        track_name: trackName,
+      },
+    });
+  };
+
+  const deepLinkOnboardingToActionScreen = (trackName: any) => {
+    analytics.track("onboarding_to_action_from_deep_link", {
+      track_name: trackName,
+    });
+    Segment?.cio?.track(loggedInUserId, {
+      name: "onboarding_to_action_from_deep_link",
+      data: {
+        track_name: trackName,
+      },
+    });
+  };
+
+  useEffect(() => {
+    if (hasBranchDeepLinkValue === false) {
+      analytics.identify(loggedInUserId);
+      (async () => {
+        if (
+          !IsOrganizationJoin &&
+          IsPartnerTrackAvaiable &&
+          programTrackData?.userTracks?.nodes?.length >= 0 &&
+          programTrackEntered &&
+          programTrackList?.length >= 0 &&
+          userTracksData &&
+          ParamsList?.orgHomePage
+        ) {
+          if (ParamsList?.trackId) {
+            let trackIdIS = ParamsList?.trackId;
+            let actionIdIs = ParamsList?.actionId;
+            if (programTrackList?.length > 0 && programTrackEntered) {
+              const trackIdExist = userTracksData?.userTracks?.nodes?.find(
+                (item: any) => item?.trackId == trackIdIS
+              );
+              const item = programTrackList?.find(
+                (track: any) => track?.id == trackIdIS
+              );
+              if (trackIdIS && actionIdIs) {
+                if (userTracksData && trackNameData) {
+                  if (trackNameData?.track === null) {
+                    deepLinkPathPreview(singleTrackdata?.track?.name);
+                    navigation.navigate("LocalPartners", { ParamsList });
+                  } else if (trackNameData?.track !== null) {
+                    const actionIdData =
+                      trackNameData?.trackActions?.nodes?.find(
+                        (item: any) => item?.action?.id == actionIdIs
+                      );
+                    if (trackNameData && trackIdExist && actionIdData) {
+                      if (deeplinkModalValue) {
+                        deepLinkOnboardingToActionScreen(
+                          trackNameData?.track?.name
+                        );
+                      } else {
+                        deepLinkActionScreen(trackNameData?.track?.name);
+                      }
+                      navigation.navigate("ActionScreen", {
+                        trackTitle: trackNameData?.track?.name,
+                        id: actionIdData?.action?.id,
+                        trackId: ParamsList?.trackId,
+                        dataTags: trackNameData?.track?.dataTags,
+                        deepLinkData: item,
+                      });
+                      SetBranchDeepLink(true);
+                    } else if (trackIdExist?.trackId) {
+                      deepLinkToPathDetail(trackNameData?.track?.name);
+                      navigation.navigate("ProgramsDetail", {
+                        ownerId: item?.ownerId,
+                        trackId: item?.id,
+                        trackItem: item,
+                      });
+                      SetBranchDeepLink(true);
+                    } else if (!trackIdExist) {
+                      deepLinkPathPreview(singleTrackdata?.track?.name);
+                      navigation.navigate("LocalPartners", { ParamsList });
+                    }
+                  }
+                }
+              } else if (ParamsList?.trackId) {
+                if (trackNameData?.track !== null) {
+                  if (trackIdExist?.trackId) {
+                    deepLinkToPathDetail(trackNameData?.track?.name);
+                    navigation.navigate("ProgramsDetail", {
+                      ownerId: item?.ownerId,
+                      trackId: item?.id,
+                      trackItem: item,
+                    });
+                    SetBranchDeepLink(true);
+                  } else if (!trackIdExist) {
+                    deepLinkPathPreview(singleTrackdata?.track?.name);
+                    navigation.navigate("LocalPartners", { ParamsList });
+                  }
+                }
+              }
+            } else {
+              deepLinkPathPreview(singleTrackdata?.track?.name);
+              navigation.navigate("LocalPartners", { ParamsList });
+            }
+          } else if (
+            ParamsList?.trackId &&
+            trackNameData &&
+            programTrackData?.userTracks?.nodes?.length === 0 &&
+            programTrackList?.length === 0
+          ) {
+            deepLinkPathPreview(singleTrackdata?.track?.name);
+            navigation.navigate("LocalPartners", { ParamsList });
+          } else if (ParamsList?.orgHomePage) {
+            navigation.navigate("LocalPartners", { ParamsList });
+          }
+        } else if (
+          userTracksData &&
+          ParamsList?.trackId &&
+          programTrackList?.length >= 0 &&
+          programTrackEntered &&
+          trackNameData &&
+          programTrackData?.userTracks?.nodes?.length >= 0
+        ) {
+          let trackIdIS = ParamsList?.trackId;
+          let actionIdIs = ParamsList?.actionId;
+          if (programTrackList?.length > 0 && programTrackEntered) {
+            const trackIdExist = userTracksData?.userTracks?.nodes?.find(
+              (item: any) => item?.trackId == trackIdIS
+            );
+            const item = programTrackList?.find(
+              (track: any) => track?.id == trackIdIS
+            );
+            if (trackIdIS && actionIdIs) {
+              if (userTracksData && trackNameData) {
+                if (trackNameData?.track === null) {
+                  deepLinkPathPreview(singleTrackdata?.track?.name);
+                  navigation.replace("PathOnboarding");
+                } else if (trackNameData?.track !== null) {
+                  const actionIdData = trackNameData?.trackActions?.nodes?.find(
+                    (item: any) => item?.action?.id == actionIdIs
+                  );
+                  if (trackNameData && trackIdExist && actionIdData) {
+                    if (deeplinkModalValue) {
+                      deepLinkOnboardingToActionScreen(
+                        trackNameData?.track?.name
+                      );
+                    } else {
+                      deepLinkActionScreen(trackNameData?.track?.name);
+                    }
+                    navigation.navigate("ActionScreen", {
+                      trackTitle: trackNameData?.track?.name,
+                      id: actionIdData?.action?.id,
+                      trackId: ParamsList?.trackId,
+                      dataTags: trackNameData?.track?.dataTags,
+                      deepLinkData: item,
+                    });
+                    SetBranchDeepLink(true);
+                  } else if (trackIdExist?.trackId) {
+                    deepLinkToPathDetail(trackNameData?.track?.name);
+                    navigation.navigate("ProgramsDetail", {
+                      ownerId: item?.ownerId,
+                      trackId: item?.id,
+                      trackItem: item,
+                    });
+                    SetBranchDeepLink(true);
+                  } else if (!trackIdExist) {
+                    deepLinkPathPreview(singleTrackdata?.track?.name);
+                    navigation.replace("PathOnboarding");
+                  }
+                }
+              }
+            } else if (ParamsList?.trackId) {
+              if (trackNameData?.track !== null) {
+                if (trackIdExist?.trackId) {
+                  deepLinkToPathDetail(trackNameData?.track?.name);
+                  navigation.navigate("ProgramsDetail", {
+                    ownerId: item?.ownerId,
+                    trackId: item?.id,
+                    trackItem: item,
+                  });
+                  SetBranchDeepLink(true);
+                } else if (!trackIdExist) {
+                  deepLinkPathPreview(singleTrackdata?.track?.name);
+                  navigation.replace("PathOnboarding");
+                }
+              }
+            }
+          }
+        } else if (
+          ParamsList?.trackId &&
+          trackNameData &&
+          programTrackData?.userTracks?.nodes?.length === 0 &&
+          programTrackList?.length === 0
+        ) {
+          deepLinkPathPreview(singleTrackdata?.track?.name);
+          navigation.replace("PathOnboarding");
+        }
+      })();
+    }
+  }, [userTracksData, trackNameData, programTrackEntered]);
+
   return (
     <View style={styles.morePathMain}>
       <ScrollView showsVerticalScrollIndicator={false}>
@@ -217,13 +557,13 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
         >
           {impactImageData.map((item) => {
             return (
-            <Image
+              <Image
                 style={styles.socialImg}
                 alt="data"
                 height={180}
                 width={180}
-                source={{uri:item?.image?.url}}
-              />        
+                source={{ uri: item?.image?.url }}
+              />
             );
           })}
         </Swiper>

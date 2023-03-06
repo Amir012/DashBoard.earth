@@ -1,15 +1,19 @@
-import React, { useCallback } from 'react';
-import { ScrollView, View, Image } from 'react-native';
-import Header from 'components/Header';
-import Button from 'components/Button';
-import Colors from 'constants/Colors';
-import { images } from 'assets/images';
-import Markdown from 'react-native-markdown-display';
-import { useRecoilValue, useSetRecoilState } from 'recoil';
-import { FromYouTab, LanguageData, userActionState } from '../../services/state';
-import Screen from 'components/Screen';
-import { GreatJobOverlayMdStyles, styles } from './styles';
-import { LanguageTranslation } from 'utils/LanguageData';
+import React, { useCallback } from "react";
+import { ScrollView, View, Image } from "react-native";
+import Header from "components/Header";
+import Button from "components/Button";
+import Colors from "constants/Colors";
+import { images } from "assets/images";
+import Markdown from "react-native-markdown-display";
+import { useRecoilValue, useSetRecoilState } from "recoil";
+import {
+  FromYouTab,
+  LanguageData,
+  userActionState,
+} from "../../services/state";
+import Screen from "components/Screen";
+import { GreatJobOverlayMdStyles, styles } from "./styles";
+import { LanguageTranslation } from "utils/LanguageData";
 
 interface Props {
   route: any;
@@ -35,11 +39,11 @@ const GreatJobOverlay: React.FC<Props> = ({ navigation, route }) => {
         navigation.goBack();
         setFromYouTab(false);
       } else {
-        navigation.navigate('ProgramsDetail', { trackId, orgId });
+        navigation.navigate("ProgramsDetail", { trackId, orgId });
       }
     } else {
       setUserAction(true);
-      navigation.navigate('ProgramDiscoveryList');
+      navigation.navigate("ProgramDiscoveryList");
     }
   }, []);
 
@@ -51,7 +55,7 @@ const GreatJobOverlay: React.FC<Props> = ({ navigation, route }) => {
         contentContainerStyle={styles.greatJobOverlayContainer}
       >
         <Header
-           title={LanguageTranslation("ACTION_COMPLETION_TITLE", language)}
+          title={LanguageTranslation("ACTION_COMPLETION_TITLE", language)}
           containerStyle={styles.greatJobOverlayHeader}
           titleStyle={styles.greatJobOverlayHeaderTitle}
         />
@@ -66,8 +70,9 @@ const GreatJobOverlay: React.FC<Props> = ({ navigation, route }) => {
           </Markdown>
           <View style={styles.greatJobOverlayBottomContent}>
             <Button
+              labelStyle={{ textTransform: "none" }}
               style={{ backgroundColor: Colors.lightGreen }}
-              label= {LanguageTranslation("TAKE_ANOTHER_ACTION", language)}
+              label={LanguageTranslation("TAKE_ANOTHER_ACTION", language)}
               onPress={handleGetStarted}
             />
           </View>

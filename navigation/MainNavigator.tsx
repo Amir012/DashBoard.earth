@@ -376,7 +376,7 @@ export const MainNavigation = ({ navigation }) => {
             navigteFunction()
           ) : (
             <>
-              {isAddress === "true" ? (
+              {isAddress === "true" || isAddress === null ? (
                 <>
                   {userTracksData?.userTracks?.nodes?.length <= 0 &&
                   !getBranchParams ? (

@@ -13,7 +13,7 @@ import { FontAwesome } from "@expo/vector-icons";
 import Colors from "constants/Colors";
 import Button from "components/Button";
 import Input from "components/Input";
-import { useApolloClient, useMutation } from "@apollo/client";
+import { useApolloClient, useLazyQuery, useMutation } from "@apollo/client";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { CREATE_MEMBERSHIP_MUTATION } from "../../modules/Actions";
 import { TextInput } from "react-native-paper";
@@ -46,9 +46,11 @@ import {
   LanguageData,
   LoggedInUserEmail,
   LoggedInUserId,
+  partnerTrackAvaiable,
 } from "../../services/state";
 import { BranchEvent } from "react-native-branch";
 import { actionItemAnalytics } from "./component/AnalyticsFunction";
+import { AVAILABLE_PATH, GET_USER_LOCATION } from "modules/Program";
 interface Props {
   navigation: any;
   route: any;
@@ -65,6 +67,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
   const [passwordConfirm, setPasswordConfirm] = useState("");
   const { Segment } = useSegment();
   const client = useApolloClient();
+  const setPartnerTrackAvaiable = useSetRecoilState(partnerTrackAvaiable);
   const [createMembership] = useMutation(CREATE_MEMBERSHIP_MUTATION);
   const ParamsList: any = useRecoilValue(BranchParamsList);
   const [emailError, setEmailError] = useState<string | undefined>(undefined);
@@ -99,6 +102,18 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const [register, { data: registerResponse, error: registerError }] =
     useMutation<RegisterResponse>(REGISTER);
+
+    const [availablePath, { data: availAblePartnerTrack }] = useLazyQuery(
+      AVAILABLE_PATH,
+      {
+        fetchPolicy: "network-only",
+      }
+    );
+
+    const [getUserLocation, { data: locationData, loading: locationLoading }] =
+    useLazyQuery(GET_USER_LOCATION, {
+      fetchPolicy: "no-cache",
+    });
 
   useEffect(() => {
     setItemForSignUp();
@@ -276,21 +291,42 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
                 email: email,
               });
             }
-
             await AsyncStorage.setItem(
               "ID",
               res?.data?.createUserSetting?.userSetting?.id
             );
-            navigation.navigate("WelcomeScreen", {
-              Previous_Screen: "LAWin",
-              userSettingId: res?.data?.createUserSetting?.userSetting?.id,
-            });
+            await getUserLocation({ variables: { userId } });
           });
         }
       })();
     }
-    setLoading(false);
   }, [registerResponse]);
+
+  useEffect(() => {
+    if (locationData && !locationLoading) {
+      availablePath({
+        variables: {
+          location: {
+            type: "Point",
+            coordinates: locationData?.userSettings?.nodes[0]?.location?.geojson
+              ?.coordinates || [0, 0],
+          },
+        },
+      });
+    }
+  }, [locationData, locationLoading]);
+
+  useEffect(() => {
+    if (availAblePartnerTrack) {
+      if (availAblePartnerTrack?.tracks?.totalCount > 0) {
+        setPartnerTrackAvaiable(true);
+      } else {
+        setPartnerTrackAvaiable(false);
+      }
+      setLoading(false);
+      navigation.replace("Root");
+    }
+  }, [availAblePartnerTrack]);
 
   useEffect(() => {
     if (
