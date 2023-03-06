@@ -1643,71 +1643,71 @@ export const GET_USER = gql`
 `;
 
 export const FILTERD_TRACKS_ACTION_LIST = gql`
-  query FilteredTrackActionsbyDataTags($datatags: [String]) {
-    trackActions(filter: { dataTags: { overlaps: $datatags } }) {
-      totalCount
-      nodes {
-        id
-        trackId
-        track {
-          name
-        }
-        actionId
-        action {
+    query FilteredTrackActionsbyDataTags($datatags: [String]) {
+      trackActions(filter: { dataTags: { overlaps: $datatags } }) {
+        totalCount
+        nodes {
           id
-          photo
-          localeStrings{
+          trackId
+          track {
             name
+          }
+          actionId
+          action {
+            id
+            photo
+            localeStrings{
+              name
+              description
+            }
+            name
+          }
+          dataTags
+        }
+      }
+      tracks(filter: { dataTags: { overlaps: $datatags } }) {
+        totalCount
+        nodes {
+          partnerTrue: userTracks(
+            first: 4
+            orderBy: UPDATED_BY_ASC
+            condition: { isPartner: true }
+          ) {
+            totalCount
+            nodes {
+              id
+              user {
+                displayName
+                profilePicture
+              }
+            }
+          }
+          userTracks(
+            condition: { isPartner: false }
+            orderBy: CREATED_AT_DESC
+            first: 4
+            filter: { joinedAt: { isNull: false } }
+          ) {
+            totalCount
+            nodes {
+              id
+              user {
+                displayName
+                profilePicture
+              }
+            }
+          }
+          id
+          name
+          localeStrings {
             description
           }
-          name
+          photo
+          dataTags
+          feedOrder
         }
-        dataTags
       }
     }
-    tracks(filter: { dataTags: { overlaps: $datatags } }) {
-      totalCount
-      nodes {
-        partnerTrue: userTracks(
-          first: 4
-          orderBy: UPDATED_BY_ASC
-          condition: { isPartner: true }
-        ) {
-          totalCount
-          nodes {
-            id
-            user {
-              displayName
-              profilePicture
-            }
-          }
-        }
-        userTracks(
-          condition: { isPartner: false }
-          orderBy: CREATED_AT_DESC
-          first: 4
-          filter: { joinedAt: { isNull: false } }
-        ) {
-          totalCount
-          nodes {
-            id
-            user {
-              displayName
-              profilePicture
-            }
-          }
-        }
-        id
-        name
-        localeStrings {
-          description
-        }
-        photo
-        dataTags
-        feedOrder
-      }
-    }
-  }
 `;
 
 export const GET_ALL_ACTIONS = gql`
@@ -1746,3 +1746,69 @@ query getImpactImage {
 }
   
 `;
+export const GET_All_Track_and_Action= gql`
+query TracksAndTrackActions{
+  trackActions(first:10){
+    totalCount
+    nodes {
+      id
+      trackId
+      track {
+        name
+      }
+      actionId
+      action {
+        id
+        photo
+        localeStrings{
+          name
+          description
+        }
+        name
+      }
+      dataTags
+    }
+  }
+  tracks(first:10){
+    totalCount
+    nodes {
+      partnerTrue: userTracks(
+        first: 4
+        orderBy: UPDATED_BY_ASC
+        condition: { isPartner: true }
+      ) {
+        totalCount
+        nodes {
+          id
+          user {
+            displayName
+            profilePicture
+          }
+        }
+      }
+      userTracks(
+        condition: { isPartner: false }
+        orderBy: CREATED_AT_DESC
+        first: 4
+        filter: { joinedAt: { isNull: false } }
+      ) {
+        totalCount
+        nodes {
+          id
+          user {
+            displayName
+            profilePicture
+          }
+        }
+      }
+      id
+      name
+      localeStrings {
+        description
+      }
+      photo
+      dataTags
+      feedOrder
+    }
+  }
+}`;

@@ -1,4 +1,4 @@
-import { StyleSheet } from 'react-native';
+import { Platform, StyleSheet } from 'react-native';
 import Colors from 'constants/Colors';
 import Typography from 'constants/Typography';
 
@@ -15,6 +15,7 @@ export const styles = StyleSheet.create({
     bottom: 26,
   },
   backButton: {
+    marginTop: Platform.OS === "ios" ? 10 : 30,
     padding:5
   },
   nameTitle: {
