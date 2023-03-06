@@ -65,9 +65,6 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
   const [createGroupMembership] = useMutation(ADD_GROUP_MEMBERSHIP, {});
 
   React.useEffect(() => {
-    // console.log("GroupsData//////",GroupsData);
-    // console.log("Data /////",Data);
-
     if (
       GroupsData?.groups?.nodes?.length > 0 &&
       Data?.trackGroups?.nodes?.length > 0
@@ -146,7 +143,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
           analytics.track("path_joined", {
             track_name: Data?.name,
             track_owner: Data?.owner?.displayName,
-            membership_source: ParamsList?.trackId
+            membership_source: ParamsList?.trackId && !hasBranchDeepLinkValue
               ? "deep link"
               : getMemberShipSource,
           });
@@ -155,7 +152,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
             data: {
               track_name: Data?.name,
               track_owner: Data?.owner?.displayName,
-              membership_source: ParamsList?.trackId
+              membership_source: ParamsList?.trackId && !hasBranchDeepLinkValue
                 ? "deep link"
                 : getMemberShipSource,
             },
