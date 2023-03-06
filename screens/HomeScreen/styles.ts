@@ -32,7 +32,7 @@ export const styles = StyleSheet.create({
   seeall: {
     color: Colors.BottomGreen,
     ...Typography.HomeScreen_seeall,
-    fontWeight:'800'
+    fontWeight: '800'
   },
   mainView: {
     height: 270,
@@ -75,7 +75,7 @@ export const styles = StyleSheet.create({
   Impact: {
     marginTop: 25,
     width: 236,
-    marginLeft:20,
+    marginLeft: 20,
     color: Colors.BottomGreen,
     ...Typography.HomeScreen_heading,
   },
@@ -106,11 +106,14 @@ export const styles = StyleSheet.create({
     display: "flex",
     flexDirection: "row",
   },
+  platormStyle: {
+    paddingRight: Platform.OS === 'ios' ? 6 : 10, marginBottom: 11
+  },
   tags: {
     ...Typography.TagsText,
     borderWidth: 1.5,
     borderColor: Colors.BottomGreen,
-    alignSelf:"center",
+    alignSelf: "center",
     color: Colors.black,
     borderRadius: 20,
     padding: 12,
@@ -126,7 +129,7 @@ export const styles = StyleSheet.create({
     alignSelf: "center",
     marginVertical: 10,
     height: 180,
-    width:Platform.OS === "android" ? '90%' : '90%',
+    width: Platform.OS === "android" ? '90%' : '90%',
     borderRadius: 20,
     resizeMode: "cover",
     paddingBottom: 20,
