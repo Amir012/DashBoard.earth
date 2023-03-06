@@ -32,6 +32,7 @@ export const styles = StyleSheet.create({
   seeall: {
     color: Colors.BottomGreen,
     ...Typography.HomeScreen_seeall,
+    fontWeight:'800'
   },
   mainView: {
     height: 270,
@@ -131,8 +132,6 @@ export const styles = StyleSheet.create({
     borderRadius: 20,
     resizeMode: "cover",
     paddingBottom: 20,
-
-
   },
   backButton: {
     marginTop: 29,

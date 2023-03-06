@@ -39,7 +39,7 @@ const TreeListComponent: React.FC<Props> = ({
   return (
     <View>
       {allActionLoading ? (
-        <ActivityIndicator color={Colors.boldGreenGround} />
+        <ActivityIndicator color={Colors.boldGreenGround} style={{paddingTop:15}} />
       ) : (
         <View style={styles.mainView}>
           <FlatList
