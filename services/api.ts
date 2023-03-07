@@ -7,7 +7,6 @@ import { ACCESS_TOKEN } from './storage';
 import { createUploadLink } from 'apollo-upload-client';
 import Constants from 'expo-constants';
 
-
 const httpLink = createUploadLink({
   uri:Constants?.manifest2?.extra?.expoClient?.extra?.production === true
   ? "https://api.dbe.la/graphql"

@@ -14,7 +14,7 @@ import {
 import Screen from "components/Screen";
 import { GreatJobOverlayMdStyles, styles } from "./styles";
 import { LanguageTranslation } from "utils/LanguageData";
-
+import global from "services/global";
 interface Props {
   route: any;
   navigation: any;
@@ -39,7 +39,18 @@ const GreatJobOverlay: React.FC<Props> = ({ navigation, route }) => {
         navigation.goBack();
         setFromYouTab(false);
       } else {
-        navigation.navigate("ProgramsDetail", { trackId, orgId });
+        global.meTabClicked = true;
+        navigation.replace("Root", {
+          screen: LanguageTranslation("Me", language) || "Me",
+          params: {
+            screen: "ProgramsDetail",
+            params: {
+              trackId: trackId,
+              ownerId: orgId,
+              trackItem: "",
+            },
+          },
+        });
       }
     } else {
       setUserAction(true);

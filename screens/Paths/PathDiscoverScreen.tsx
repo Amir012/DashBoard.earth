@@ -5,7 +5,7 @@ import PathTabBar from "./Tabs/PathTabBar";
 import MyPathTab from "./Tabs/MyPathTab";
 import MorePathTab from "./Tabs/MorePathTab";
 import { styles } from "./styles";
-import global from '../../services/global'
+import global from "../../services/global";
 import {
   useRecoilState,
   useRecoilValue,
@@ -260,66 +260,62 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
   }, [programTrackData, programTrackLoading]);
 
   const setProgramTrackListFun = () => {
-    if (programTrackData?.userTracks?.totalCount <= 0 && !ParamsList?.orgHomePage) {
-      navigation.navigate("PathOnboarding");
-    } else {
-      let completeData: any = [];
-      const trackIds = [
-        ...new Set(
-          programTrackData?.userTracks?.nodes?.map((item: any) => item?.trackId)
-        ),
-      ];
-      for (let i = 0; i < trackIds?.length; i++) {
-        const idExist = programTrackData?.tracks?.nodes.find(
+    let completeData: any = [];
+    const trackIds = [
+      ...new Set(
+        programTrackData?.userTracks?.nodes?.map((item: any) => item?.trackId)
+      ),
+    ];
+    for (let i = 0; i < trackIds?.length; i++) {
+      const idExist = programTrackData?.tracks?.nodes.find(
+        (item: any) => trackIds[i] === item?.id
+      );
+      if (idExist) {
+        let trackData;
+        programTrackData?.tracks?.nodes?.map((item: any) => {
+          if (trackIds[i] === item?.id) {
+            trackData = item;
+          }
+        });
+        let existData = programTrackData?.tracks?.nodes?.find(
           (item: any) => trackIds[i] === item?.id
         );
-        if (idExist) {
-          let trackData;
-          programTrackData?.tracks?.nodes?.map((item: any) => {
-            if (trackIds[i] === item?.id) {
-              trackData = item;
-            }
-          });
-          let existData = programTrackData?.tracks?.nodes?.find(
-            (item: any) => trackIds[i] === item?.id
-          );
 
-          completeData.push({
-            track: trackData,
-            ...existData,
-            userActions: programTrackData?.userActions,
-            completedUserActions: programTrackData?.completedUserActions,
-          });
+        completeData.push({
+          track: trackData,
+          ...existData,
+          userActions: programTrackData?.userActions,
+          completedUserActions: programTrackData?.completedUserActions,
+        });
+      }
+    }
+    setProgramTrackList([...completeData]);
+    setLoadingTrack(false);
+    setProgramTrackEntered(true);
+
+    let array: any = [];
+    let finalArray: any = [];
+    programTrackData?.tracks?.nodes?.filter((item: any) => {
+      let existTrack = array?.find((value: any) => value?.id === item?.id);
+      if (!existTrack) {
+        if (item?.bounds === undefined || item?.bounds === null) {
+          array.push(item);
         }
       }
-      setProgramTrackList([...completeData]);
-      setLoadingTrack(false);
-      setProgramTrackEntered(true);
-
-      let array: any = [];
-      let finalArray: any = [];
-      programTrackData?.tracks?.nodes?.filter((item: any) => {
-        let existTrack = array?.find((value: any) => value?.id === item?.id);
-        if (!existTrack) {
-          if (item?.bounds === undefined || item?.bounds === null) {
-            array.push(item);
-          }
-        }
-      });
-      array?.map((item: any) => {
-        let existTrack = programTrackData?.userTracks?.nodes?.find(
-          (value: any) => value?.trackId === item?.id
-        );
-        if (!existTrack) {
-          finalArray.push(item);
-        }
-      });
-      finalArray.sort(function (a: any, b: any) {
-        return a?.feedOrder - b?.feedOrder;
-      });
-      setProgramsList([...finalArray]);
-      setLoadingMorePath(false);
-    }
+    });
+    array?.map((item: any) => {
+      let existTrack = programTrackData?.userTracks?.nodes?.find(
+        (value: any) => value?.trackId === item?.id
+      );
+      if (!existTrack) {
+        finalArray.push(item);
+      }
+    });
+    finalArray.sort(function (a: any, b: any) {
+      return a?.feedOrder - b?.feedOrder;
+    });
+    setProgramsList([...finalArray]);
+    setLoadingMorePath(false);
   };
 
   const { data: languageData, loading: languageLoading } = useQuery(
@@ -374,9 +370,14 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
   useEffect(() => {
     if (hasBranchDeepLinkValue === false) {
       (async () => {
-        if(loggedInUserId && !global?.pathLinkFollowed){
+        if (loggedInUserId && !global?.pathLinkFollowed) {
           global.pathLinkFollowed = true;
-            branchLinkFollowed(ParamsList, loggedInUserId, loggedInUserEmail,Segment);
+          branchLinkFollowed(
+            ParamsList,
+            loggedInUserId,
+            loggedInUserEmail,
+            Segment
+          );
         }
         let trackIdIS = ParamsList?.trackId;
         if (ParamsList?.trackId || ParamsList?.orgHomePage) {
@@ -478,7 +479,9 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
                       );
                     if (trackNameData && trackIdExist && actionIdData) {
                       if (deeplinkModalValue) {
-                        deepLinkOnboardingToActionScreen(trackNameData?.track?.name);
+                        deepLinkOnboardingToActionScreen(
+                          trackNameData?.track?.name
+                        );
                       } else {
                         deepLinkActionScreen(trackNameData?.track?.name);
                       }
@@ -560,7 +563,9 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
                   );
                   if (trackNameData && trackIdExist && actionIdData) {
                     if (deeplinkModalValue) {
-                      deepLinkOnboardingToActionScreen(trackNameData?.track?.name);
+                      deepLinkOnboardingToActionScreen(
+                        trackNameData?.track?.name
+                      );
                     } else {
                       deepLinkActionScreen(trackNameData?.track?.name);
                     }
@@ -643,11 +648,15 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
 
   return (
     <View style={styles.main}>
-      <View style={styles.background} >
-        <TouchableOpacity onPress={() => { navigation.navigate('MyDashboard') }} 
-        style={styles.backButton}>
-        <BackArrow color={Colors.primaryGround900} />
-      </TouchableOpacity>
+      <View style={styles.background}>
+        <TouchableOpacity
+          onPress={() => {
+            navigation.navigate("MyDashboard");
+          }}
+          style={styles.backButton}
+        >
+          <BackArrow color={Colors.primaryGround900} />
+        </TouchableOpacity>
       </View>
 
       <PathTabBar
@@ -659,7 +668,6 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
           switch (selectedTab) {
             case TABS.MYPATHS:
               return (
-                
                 <MyPathTab
                   navigation={navigation}
                   PathData={programTrackList}

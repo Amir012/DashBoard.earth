@@ -218,9 +218,14 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
             userActionItemId: userActionList[0]?.id,
           },
           refetchQueries: [GET_PROGRAM_TRACK_ACTIONS, GET_PROGRAM_TRACKS],
+        }).then((response) => {
+          navigation.replace("RegisterSuccessScreen", {
+            id: actionId,
+            data: response,
+            objectName: treeName,
+          });
         });
         setLoadingMutation(false);
-        navigation.replace("RegisterSuccessScreen");
       }
     } else {
       alert("Select Attributes first");
@@ -351,7 +356,9 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
                               style={styles.buttonSelection}
                               onPress={selectSpecies(item)}
                             >
-                              <Text style={styles.children}>{item?.localeStrings?.name}</Text>
+                              <Text style={styles.children}>
+                                {item?.localeStrings?.name}
+                              </Text>
                             </TouchableOpacity>
                             <View
                               style={{
