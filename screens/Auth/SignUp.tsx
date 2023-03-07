@@ -324,7 +324,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
         setPartnerTrackAvaiable(false);
       }
       setLoading(false);
-      navigation.replace("Root");
+      navigation.replace("WelcomeScreen");
     }
   }, [availAblePartnerTrack]);
 
