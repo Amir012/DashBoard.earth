@@ -7,7 +7,7 @@ import Button from "components/Button";
 import { default as ProgressImage } from "react-native-image-progress";
 import { useRecoilValue } from "recoil";
 import {
-  LanguageData
+  LanguageData, LoggedInUserId
 } from "services/state";
 import { ActivityIndicator } from "react-native-paper";
 import Colors from "constants/Colors";
@@ -15,6 +15,9 @@ import { LanguageTranslation } from "utils/LanguageData";
 import WhoCompleted from "components/WhoCompleted";
 import TrackPatners from "components/TrackPatners";
 import Typography from "constants/Typography";
+import { GET_USER_JOINED_TRACKS } from "modules/Program";
+import { useQuery } from "@apollo/client";
+import global from 'services/global';
 
 interface Props {
   navigation: any;
@@ -27,9 +30,39 @@ const Morepathdummy: React.FC<Props> = ({
   actionList,
 }) => {
   const language = useRecoilValue(LanguageData);
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
+
+  const { data: userJoinedData, loading: userJoinedLoading } = useQuery(
+    GET_USER_JOINED_TRACKS,
+    {
+      variables: { userId: loggedInUserId },
+      fetchPolicy: "no-cache",
+    }
+  );
 
   const handleNavigation = (item: any) => {
-    navigation.navigate("PathPreviewScreen", { param: item, GroupsData: "" });
+    const trackIds = [
+      ...new Set(
+        userJoinedData?.userTracks?.nodes?.map((item: any) => item?.trackId)
+      ),
+    ];
+    let data = trackIds?.find((trackID) => trackID === item?.id);
+    if (data) {
+      global.meTabClicked = true;
+      navigation.replace("Root", {
+        screen: LanguageTranslation("Me", language) || "Me",
+        params:{
+          screen:"ProgramsDetail",
+          params:{
+            trackId: item?.id,
+            ownerId: item?.ownerId,
+            trackItem: item,
+          }
+        }
+      });
+    } else {
+      navigation.navigate("PathPreviewScreen", { param: item, GroupsData: "" });
+    }
   };
 
   const getPartnerUser = (item: any, String: string) => {

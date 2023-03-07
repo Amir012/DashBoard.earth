@@ -554,6 +554,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         .catch((error: any) => {
           if (!credential?.email && credential) {
             navigation.navigate("GetEmailScreen", {
+              locationData,
               Social_SignUp_Data: credential,
             });
             setLoading(false);
@@ -562,6 +563,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
     } catch (e: any) {
       if (!credential?.email && credential) {
         navigation.navigate("GetEmailScreen", {
+          locationData,
           Social_SignUp_Data: credential,
         });
       }

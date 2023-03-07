@@ -187,7 +187,12 @@ export default function BottomTabNavigator({ navigation }) {
             tabPress: () => {
               setUserAction(true);
               hasBranchDeepLinkValue(true);
-              navigation.navigate("MyDashboard");
+              if (global.meTabClicked) {
+                global.meTabClicked = false
+                navigation.replace("MyDashboard");
+              } else {
+                navigation.navigate("MyDashboard");
+              }
             },
           }}
           options={{

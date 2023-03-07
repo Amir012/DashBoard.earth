@@ -10,6 +10,7 @@ import {
   LanguageData,
   LoggedInUserEmail,
   LoggedInUserId,
+  partnerTrackAvaiable,
 } from "services/state";
 import Input from "components/Input";
 import { TextInput } from "react-native-paper";
@@ -25,8 +26,9 @@ import {
   SOCIAL_LOGIN_NEW,
   USER_ID,
 } from "modules/Auth";
+
 import { useApolloClient, useLazyQuery, useMutation } from "@apollo/client";
-import { GET_USER_EMAIL } from "modules/Program";
+import { AVAILABLE_PATH, GET_USER_EMAIL } from "modules/Program";
 import { analytics } from "services/analytics";
 import { BranchParamsList } from "services/state";
 import { useSetRecoilState } from "recoil";
@@ -58,7 +60,9 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
   const [errorMessage, setErrorMessage] = useState<any>("");
   const client = useApolloClient();
   const credential = route?.params?.Social_SignUp_Data;
+  const locationData = route?.params?.locationData;
   const { Segment } = useSegment();
+  const setPartnerTrackAvaiable = useSetRecoilState(partnerTrackAvaiable);
   const ParamsList: any = useRecoilValue(BranchParamsList);
   const [sendEmail] = useMutation<unknown>(SEND_EMAIL_VERIFICATION);
   const [socialRegister, { data: SocialResponse, error: SocialError }]: any =
@@ -67,6 +71,12 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
     useLazyQuery(GET_USER_ADDRESS, {
       fetchPolicy: "network-only",
     });
+  const [availablePath, { data: availAblePartnerTrack }] = useLazyQuery(
+    AVAILABLE_PATH,
+    {
+      fetchPolicy: "network-only",
+    }
+  );
   const [createMembership] = useMutation(CREATE_MEMBERSHIP_MUTATION);
   const [getUserEmail, { data: userEmail }] = useLazyQuery(GET_USER_EMAIL, {
     fetchPolicy: "no-cache",
@@ -88,6 +98,17 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
   useEffect(() => {
     if (SocialResponse) {
       (async () => {
+        if (locationData) {
+          await availablePath({
+            variables: {
+              location: {
+                type: "Point",
+                coordinates: locationData?.userSettings?.nodes[0]?.location
+                  ?.geojson?.coordinates || [0, 0],
+              },
+            },
+          });
+        }
         await userAddress({
           variables: {
             userId: SocialResponse?.socialSignon?.result?.apitoken?.userId,
@@ -269,18 +290,13 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
               userSettingId: res?.data?.createUserSetting?.userSetting?.id,
             });
           });
-          // .catch((error: any) =>
-          //   alert("createUserSettings error" + JSON.stringify(error))
-          // );
         } else {
-          if (userAddressData?.user?.addressesByOwnerId?.nodes?.length <= 0) {
-            navigation.navigate("WelcomeScreen", {
-              Previous_Screen: "LAWin",
-              userSettingId: null,
-            });
+          if (availAblePartnerTrack?.tracks?.totalCount > 0) {
+            setPartnerTrackAvaiable(true);
           } else {
-            navigation.replace("Root");
+            setPartnerTrackAvaiable(false);
           }
+          navigation.replace("Root");
         }
       }
     })();

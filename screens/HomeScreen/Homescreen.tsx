@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { View, Text, FlatList, TouchableOpacity } from "react-native";
 import { styles } from "./styles";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -10,7 +10,7 @@ import {
   GET_USER_TRACKS,
   USER_LOCATION_TYPE,
 } from "modules/Actions";
-import { useLazyQuery, useQuery } from "@apollo/client";
+import { useApolloClient, useLazyQuery, useQuery } from "@apollo/client";
 import Swiper from "react-native-swiper";
 import global from "../../services/global";
 import {
@@ -23,7 +23,7 @@ import {
   GET_USER_LOCATION,
   IS_CURRENT_USER_MEMBER_OF_ANY_GROUP,
 } from "modules/Program";
-import { useRecoilValue, useSetRecoilState } from "recoil";
+import { useRecoilValue, useResetRecoilState, useSetRecoilState } from "recoil";
 import {
   BranchParamsList,
   hasBranchDeepLink,
@@ -51,6 +51,8 @@ import TagsComponent from "./TagsComponent";
 import Colors from "constants/Colors";
 import { branchLinkFollowed } from "screens/Auth/component/AnalyticsFunction";
 import { Circle } from "react-native-svg";
+import { ACCESS_TOKEN } from "services/storage";
+import { IS_LOGGED_IN } from "modules/Auth";
 // import IndividualPartner from '../Partners/IndividualPartner'
 const imageswiper = [
   { source: require("../../assets/images/Impact&Inspiration.png") },
@@ -87,6 +89,28 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
   const [impactImageData, setImpactImageData] = useState([]);
   const swiperRef = useRef(null);
+  const resetList = useResetRecoilState(LoggedInUserId);
+  const client = useApolloClient();
+
+  const handleLogout = useCallback(async () => {
+    AsyncStorage.removeItem("pagination");
+    AsyncStorage.removeItem("ADDRESS");
+    AsyncStorage.removeItem(ACCESS_TOKEN).then(() => {
+      client.writeQuery({
+        query: IS_LOGGED_IN,
+        data: {
+          isLoggedIn: false,
+        },
+      });
+      client.resetStore();
+      resetList();
+      navigation.reset({
+        index: 0,
+        routes: [{ name: "GetStarted" }],
+      });
+    });
+  }, []);
+
   const next = () => {
     if (!!swiperRef) {
       swiperRef.current.scrollBy(1);
@@ -130,6 +154,15 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
       fetchPolicy: "network-only",
     }
   );
+
+  useEffect(() => {
+    (async () => {
+      const token = await AsyncStorage.getItem(ACCESS_TOKEN);
+      if (!token) {
+        handleLogout();
+      }
+    })();
+  }, [objectTypeData]);
 
   const { data: locationTypeData, loading: locationTypeLoading } = useQuery(
     USER_LOCATION_TYPE,
