@@ -14,6 +14,12 @@ export const styles = StyleSheet.create({
     width: '100%',
     backgroundColor: Colors.activeButtonColor,
   },
+  backButton: {
+    marginTop: 45,
+    paddingLeft: 26,
+    padding: 5,
+    marginBottom: 10,
+  },
 
 //   backButton:{
 //     paddingTop:51,

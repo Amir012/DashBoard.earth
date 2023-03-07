@@ -46,7 +46,7 @@ const TabItem: React.FC<TabItemProps> = ({
             style={[
               styles.tabText,
               {
-                color: isActive ? Colors.primaryGround900 : Colors.iconGray,
+                color: Colors.primaryGround900,
               },
             ]}
           >
@@ -73,7 +73,7 @@ const TabItem: React.FC<TabItemProps> = ({
             style={[
               styles.tabText,
               {
-                color: isActive ? Colors.primaryGround900 : Colors.iconGray,
+                color: Colors.primaryGround900,
               },
             ]}
           >
