@@ -1682,6 +1682,9 @@ export const FILTERD_TRACKS_ACTION_LIST = gql`
               }
             }
           }
+          owner{
+            displayName
+          }
           userTracks(
             condition: { isPartner: false }
             orderBy: CREATED_AT_DESC
@@ -1701,6 +1704,7 @@ export const FILTERD_TRACKS_ACTION_LIST = gql`
           name
           localeStrings {
             description
+            name
           }
           photo
           dataTags
@@ -1816,3 +1820,11 @@ query TracksAndTrackActions{
     }
   }
 }`;
+export const GET_SpacificTrackOrder=gql`
+query getSpacificTrackOrder($trackId:UUID!) {
+  track(id: $trackId) {
+    
+    dataTags
+    feedOrder
+  }
+}`
