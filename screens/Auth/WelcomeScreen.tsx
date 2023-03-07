@@ -353,17 +353,9 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
           });
           if (ParamsList?.orgHomePage) {
             navigation.replace("Root");
-          } else {
-            navigation.navigate("PathOnboarding", {
-              key: "fromOnboaring",
-              screenName: "welcomeScreen",
-            });
-          }
+          } else {navigation.navigate("Root")}
         } else {
-          navigation.navigate("PathOnboarding", {
-            screenName: "welcomeScreen",
-          });
-        }
+          navigation.navigate("Root")}
       } else {
         setUploadingImage(false)
         navigation.navigate("OnboardingCityScreen", {
