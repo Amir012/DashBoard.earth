@@ -1,7 +1,8 @@
 import Colors from 'constants/Colors';
 import Typography from 'constants/Typography';
-import { StyleSheet } from 'react-native';
+import { StyleSheet,Dimensions } from 'react-native';
 
+const width = Dimensions.get('window').width;
 export const styles = StyleSheet.create({
   backButtonRowView: {
     flexDirection: 'row',
@@ -127,6 +128,9 @@ export const styles = StyleSheet.create({
     color: Colors.mainlyGreen,
     marginHorizontal: 26,
     marginTop: 20,
+  },
+  listHeaderComponent:{
+   width:width
   },
   versionThreeDes: {
     ...Typography.Bodyregular,

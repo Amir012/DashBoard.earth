@@ -91,14 +91,27 @@ const YouImpactDetailScreen: React.FC<Props> = ({
           />
         </View>
       ) : null}
+        {impactDataList.length > 4 ? (
+          <View style={styles.listHeaderComponent}>
+            <Text style={styles.versionThreeTitle}>
+              {LanguageTranslation("YOUR_IMPACTS", language)}
+            </Text>
+            <Text style={styles.versionThreeDes}>
+              {LanguageTranslation("YOUR_IMPACT_TEXT", language)}
+            </Text>
+          </View>
+        ) : (
+          <View style={styles.listHeaderComponent}>
+            <Text style={styles.versionThreeTitle}>
+              {LanguageTranslation("YOUR_IMPACTS", language)}
+            </Text>
+            <Text style={styles.versionThreeDes}>
+              {LanguageTranslation("YOUR_IMPACT_TEXT", language)}
+            </Text>
+          </View>
+        )}
       {impactDataList?.length > 0 ? (
         <>
-          <Text style={styles.versionThreeTitle}>
-            {LanguageTranslation('YOUR_IMPACTS', language)}
-          </Text>
-          <Text style={styles.versionThreeDes}>
-            {LanguageTranslation('YOUR_IMPACT_TEXT', language)}
-          </Text>
           <View style={{ flexDirection: 'row' }}>
             <FlatList
               ref={ref}
