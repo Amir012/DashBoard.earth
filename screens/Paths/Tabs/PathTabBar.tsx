@@ -42,14 +42,7 @@ const TabItem: React.FC<TabItemProps> = ({
             },
           ]}
         >
-          <Text
-            style={[
-              styles.tabText,
-              {
-                color: Colors.primaryGround900,
-              },
-            ]}
-          >
+          <Text style={isActive ? styles.tabText : styles.tabTextSimple}>
             {title ?? "undefined"}
           </Text>
         </TouchableOpacity>
@@ -69,14 +62,7 @@ const TabItem: React.FC<TabItemProps> = ({
             },
           ]}
         >
-          <Text
-            style={[
-              styles.tabText,
-              {
-                color: Colors.primaryGround900,
-              },
-            ]}
-          >
+          <Text style={isActive ? styles.tabText : styles.tabTextSimple}>
             {title ?? "undefined"}
           </Text>
         </TouchableOpacity>
