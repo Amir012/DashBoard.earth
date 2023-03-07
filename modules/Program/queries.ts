@@ -388,6 +388,7 @@ export const GET_PROGRAM_TRACKS = gql`
         }
         ownerId
         feedOrder
+        dataTags
         id
         trackGroups {
           nodes {

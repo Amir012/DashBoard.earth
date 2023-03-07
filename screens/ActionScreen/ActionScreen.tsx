@@ -470,6 +470,10 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         impact_unit: imapcts?.impact?.impactUnit?.name || "",
         impact_unit_value: imapcts?.impact?.unitValue || "",
         impact_description: imapcts?.impact?.description || "",
+        track_action_order:data?.trackAction?.trackOrder,
+        track_action_data_tags:data?.trackAction?.dataTags,
+        // previous_screen:,
+        track_action_featured_order:data?.trackAction?.featuredOrder,
       });
       Segment?.cio?.track(loggedInUserId, {
         name: "action_opened",

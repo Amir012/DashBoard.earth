@@ -110,6 +110,15 @@ export default function BottomTabNavigator({ navigation }) {
           listeners={() => ({
             tabPress: () => {
               navigation.navigate("Homescreen");
+              analytics.track("home_tab_tapped", {
+                
+              });
+              Segment?.cio?.track(loggedInUserId, {
+                name: "home_tab_tapped",
+                data: {
+                  
+                },
+              });
               // if (global.partnerTabclicked) {
               //   global.partnerTabclicked = false
               //   navigation.replace("ProgramDiscoveryList");
@@ -136,9 +145,14 @@ export default function BottomTabNavigator({ navigation }) {
             tabPress: () => {
               if (global.partnerTabclicked) {
                 global.partnerTabclicked = false
+                
                 navigation.replace("ActionFirstScreen");//ProgramDiscoveryList
               } else {
                 navigation.navigate("ActionFirstScreen");//ProgramDiscoveryList
+                analytics.track("action_tab_tapped");
+                Segment?.cio?.track(loggedInUserId, {
+                  name: "action_tab_tapped"
+                });
               }
 
               setUserAction(true);
