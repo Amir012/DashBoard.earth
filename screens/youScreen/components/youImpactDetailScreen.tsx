@@ -91,7 +91,7 @@ const YouImpactDetailScreen: React.FC<Props> = ({
           />
         </View>
       ) : null}
-        {impactDataList.length > 4 ? (
+        {impactDataList.length > 0 ? (
           <View style={styles.listHeaderComponent}>
             <Text style={styles.versionThreeTitle}>
               {LanguageTranslation("YOUR_IMPACTS", language)}
@@ -276,7 +276,7 @@ const YouImpactDetailScreen: React.FC<Props> = ({
       <View
         style={{ backgroundColor: Colors.warmNaturalType, marginVertical: 40 }}
       >
-        <CustomYouButton containerStyle={{ marginTop: 20, backgroundColor: Colors.secondrySkyGround }}
+        <CustomYouButton containerStyle={{ marginTop: 20, backgroundColor: Colors.secondrySkyGround, }}
                   source={require('../../../assets/images/Bookmark.png')}
                   title={"My Paths"} //its a hard code data
                   description={'See all the the paths you’ve joined '}
