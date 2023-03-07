@@ -91,7 +91,7 @@ const YouImpactDetailScreen: React.FC<Props> = ({
           />
         </View>
       ) : null}
-        {impactDataList.length > 0 ? (
+        {impactDataList?.length > 0 ? (
           <View style={styles.listHeaderComponent}>
             <Text style={styles.versionThreeTitle}>
               {LanguageTranslation("YOUR_IMPACTS", language)}
