@@ -173,6 +173,11 @@ export default {
     fontFamily: "gilroy-bold",
     lineHeight: 22,
   },
+    Headingsimple: {
+    fontSize: 20,
+    // fontFamily: "gilroy-bold",
+    lineHeight: 22,
+  },
   NumericLarge: {
     fontSize: 180,
     fontFamily: "gilroy-bold",

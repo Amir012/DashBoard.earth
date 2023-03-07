@@ -20,6 +20,11 @@ export const styles = StyleSheet.create({
     ...Typography.HeadingSmall,
     color: Colors.primaryGround900,
   },
+  tabTextSimple: {
+    color: Colors.primaryGround900,
+    ...Typography.Headingsimple,
+    alignSelf: "center",
+  },
 
   animatedImage: {
     width: 64,
