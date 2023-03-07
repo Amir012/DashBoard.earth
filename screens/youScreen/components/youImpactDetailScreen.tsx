@@ -91,14 +91,27 @@ const YouImpactDetailScreen: React.FC<Props> = ({
           />
         </View>
       ) : null}
+        {impactDataList.length > 0 ? (
+          <View style={styles.listHeaderComponent}>
+            <Text style={styles.versionThreeTitle}>
+              {LanguageTranslation("YOUR_IMPACTS", language)}
+            </Text>
+            <Text style={styles.versionThreeDes}>
+              {LanguageTranslation("YOUR_IMPACT_TEXT", language)}
+            </Text>
+          </View>
+        ) : (
+          <View style={styles.listHeaderComponent}>
+            <Text style={styles.versionThreeTitle}>
+              {LanguageTranslation("YOUR_IMPACTS", language)}
+            </Text>
+            <Text style={styles.versionThreeDes}>
+              {LanguageTranslation("YOUR_IMPACT_TEXT", language)}
+            </Text>
+          </View>
+        )}
       {impactDataList?.length > 0 ? (
         <>
-          <Text style={styles.versionThreeTitle}>
-            {LanguageTranslation('YOUR_IMPACTS', language)}
-          </Text>
-          <Text style={styles.versionThreeDes}>
-            {LanguageTranslation('YOUR_IMPACT_TEXT', language)}
-          </Text>
           <View style={{ flexDirection: 'row' }}>
             <FlatList
               ref={ref}
@@ -263,7 +276,7 @@ const YouImpactDetailScreen: React.FC<Props> = ({
       <View
         style={{ backgroundColor: Colors.warmNaturalType, marginVertical: 40 }}
       >
-        <CustomYouButton containerStyle={{ marginTop: 20, backgroundColor: Colors.secondrySkyGround }}
+        <CustomYouButton containerStyle={{ marginTop: 20, backgroundColor: Colors.secondrySkyGround, }}
                   source={require('../../../assets/images/Bookmark.png')}
                   title={"My Paths"} //its a hard code data
                   description={'See all the the paths you’ve joined '}
