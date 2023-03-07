@@ -119,6 +119,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const { data: allActionList, loading: allActionLoading } = useQuery(
     GET_ALL_ACTIONS,
     {
+      variables: { userId: loggedInUserId },
       fetchPolicy: "no-cache",
     }
   );

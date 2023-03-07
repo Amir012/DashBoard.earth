@@ -1715,7 +1715,7 @@ export const FILTERD_TRACKS_ACTION_LIST = gql`
 `;
 
 export const GET_ALL_ACTIONS = gql`
-  query getAllAction {
+  query getAllAction($userId: UUID) {
     trackActions(first:10,orderBy:FEATURED_ORDER_ASC) {
       totalCount
       nodes {
@@ -1725,7 +1725,33 @@ export const GET_ALL_ACTIONS = gql`
           name
         }
         actionId
-        action {
+          action {
+            userActions(
+              first: 2
+              orderBy: UPDATED_AT_DESC
+              condition: { userId: $userId }
+            ) {
+              nodes {
+                id
+                user {
+                  id
+                  displayName
+                  profilePicture
+                  userSetting {
+                    zip
+                  }
+                }
+                action {
+                  title
+                  selfVerifiable
+                }
+                verified
+                complete
+                rejected
+                actionStarted
+                updatedAt
+              }
+            }
           id
           name
           localeStrings {
@@ -1762,6 +1788,32 @@ query TracksAndTrackActions{
       }
       actionId
       action {
+        userActions(
+          first: 2
+          orderBy: UPDATED_AT_DESC
+          condition: { userId: $userId }
+        ) {
+          nodes {
+            id
+            user {
+              id
+              displayName
+              profilePicture
+              userSetting {
+                zip
+              }
+            }
+            action {
+              title
+              selfVerifiable
+            }
+            verified
+            complete
+            rejected
+            actionStarted
+            updatedAt
+          }
+        }
         id
         photo
         localeStrings{

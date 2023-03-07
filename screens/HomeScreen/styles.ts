@@ -10,6 +10,13 @@ export const styles = StyleSheet.create({
     alignItems: "center",
     paddingRight: 40,
   },
+  programActionButtonText: {
+    color: Colors.warmNaturalType,
+    textAlign: 'center',
+    textTransform: 'uppercase',
+    paddingBottom: 17,
+    paddingTop: 13,
+  },
   HomeContainer: {
     flexDirection: "row",
     justifyContent: "space-between",
@@ -35,7 +42,6 @@ export const styles = StyleSheet.create({
     fontWeight: '800'
   },
   mainView: {
-    height: 270,
     width: "100%",
   },
   // More Path Tab
@@ -45,11 +51,10 @@ export const styles = StyleSheet.create({
   },
   morePathMainContainer: {
     width: 273,
-    // height:273,
-    marginHorizontal: 5,
-    marginTop: 6,
+    height: 270,
     backgroundColor: Colors.boldBlue,
-    borderRadius: 9,
+    borderTopRightRadius: 9,
+    borderTopLeftRadius: 9,
   },
 
   morePathImage: {

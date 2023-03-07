@@ -4,8 +4,11 @@ import { styles } from "./styles";
 import { default as ProgressImage } from "react-native-image-progress";
 import { ActivityIndicator } from "react-native-paper";
 import Colors from "constants/Colors";
-import { useSetRecoilState } from "recoil";
-import { TrackId } from "services/state";
+import { useRecoilValue, useSetRecoilState } from "recoil";
+import { LanguageData, TrackId } from "services/state";
+import RegularText from "components/RegularText";
+import Typography from "constants/Typography";
+import { LanguageTranslation } from "utils/LanguageData";
 interface Props {
   navigation: any;
   tracksList: any;
@@ -18,11 +21,158 @@ const TreeListComponent: React.FC<Props> = ({
   allActionLoading,
 }) => {
   const setTrackId = useSetRecoilState(TrackId);
+  const language = useRecoilValue(LanguageData);
+
   const handleNavigation = (item: any) => {
     setTrackId(item?.trackId);
     navigation.navigate("ActionScreen", {
       id: item?.action?.id,
     });
+  };
+
+  const getStatusForAction = (useractionsData: any) => {
+    let index = 0;
+    if (
+      useractionsData?.length > 1 &&
+      useractionsData[0]?.complete === false &&
+      useractionsData[0]?.actionStarted === null
+    ) {
+      index = 1;
+    }
+
+    if (useractionsData?.length > 0) {
+      let actionData = useractionsData[index];
+      if (actionData) {
+        if (actionData?.action?.selfVerifiable === false) {
+          if (actionData?.complete === false) {
+            if (actionData?.actionStarted !== null) {
+              return (
+                <View style={{ height: 47, justifyContent: "center" }}>
+                  <RegularText
+                    style={[
+                      styles.programActionButtonText,
+                      Typography.Label,
+                      { color: Colors.black },
+                    ]}
+                  >
+                    {LanguageTranslation("RETURN_AND_FINISH", language)}
+                  </RegularText>
+                </View>
+              );
+            }
+          } else {
+            if (actionData?.verified === false) {
+              if (actionData?.rejected === false) {
+                return (
+                  <View style={{ height: 47, justifyContent: "center" }}>
+                    <RegularText
+                      style={[
+                        styles.programActionButtonText,
+                        Typography.Label,
+                        { color: Colors.black },
+                      ]}
+                    >
+                      {LanguageTranslation("ACTION_COMPLETE_PENDING", language)}
+                    </RegularText>
+                  </View>
+                );
+              } else {
+                return (
+                  <View style={{ height: 47, justifyContent: "center" }}>
+                    <RegularText
+                      style={[styles.programActionButtonText, Typography.Label]}
+                    >
+                      Needs Follow up
+                    </RegularText>
+                  </View>
+                );
+              }
+            } else {
+              return (
+                <View style={{ height: 47, justifyContent: "center" }}>
+                  <RegularText
+                    style={[styles.programActionButtonText, Typography.Label]}
+                  >
+                    Verified
+                  </RegularText>
+                </View>
+              );
+            }
+          }
+        } else {
+          if (actionData?.complete === false) {
+            if (actionData?.actionStarted !== null) {
+              return (
+                <View style={{ height: 47, justifyContent: "center" }}>
+                  <RegularText
+                    style={[
+                      styles.programActionButtonText,
+                      Typography.Label,
+                      { color: Colors.black },
+                    ]}
+                  >
+                    {LanguageTranslation("RETURN_AND_FINISH", language)}
+                  </RegularText>
+                </View>
+              );
+            }
+          } else {
+            return (
+              <View style={{ height: 47, justifyContent: "center" }}>
+                <RegularText
+                  style={[styles.programActionButtonText, Typography.Label]}
+                >
+                  {LanguageTranslation("COMPLETED", language)}
+                </RegularText>
+              </View>
+            );
+          }
+        }
+      }
+    }
+  };
+
+  const getColorForAction = (useractionsData: any) => {
+    let index = 0;
+    if (
+      useractionsData?.length > 1 &&
+      useractionsData[0]?.complete === false &&
+      useractionsData[0]?.actionStarted === null
+    ) {
+      index = 1;
+    }
+    if (useractionsData?.length > 0) {
+      let actionData = useractionsData[index];
+      if (actionData) {
+        let colorIs = "transparent";
+        if (actionData?.action?.selfVerifiable === false) {
+          if (actionData?.complete === false) {
+            if (actionData?.actionStarted !== null) {
+              colorIs = Colors.accentCoral;
+            }
+          } else {
+            if (actionData?.verified === false) {
+              if (actionData?.rejected === false) {
+                colorIs = Colors.lightYellow;
+              } else {
+                colorIs = Colors.milanoRed;
+              }
+            } else {
+              colorIs = Colors.newGroundGreen;
+            }
+          }
+        } else {
+          if (actionData?.complete === false) {
+            if (actionData?.actionStarted !== null) {
+              colorIs = Colors.accentCoral;
+            }
+          } else {
+            colorIs = Colors.mainlyBlue;
+          }
+        }
+        return colorIs;
+      }
+    }
   };
 
   const isempty = () => {
@@ -39,23 +189,25 @@ const TreeListComponent: React.FC<Props> = ({
   return (
     <View>
       {allActionLoading ? (
-        <ActivityIndicator color={Colors.boldGreenGround} style={{paddingTop:15}} />
+        <ActivityIndicator
+          color={Colors.boldGreenGround}
+          style={{ paddingTop: 15 }}
+        />
       ) : (
-        <View style={styles.mainView}>
           <FlatList
             horizontal
             data={tracksList || []}
             ListEmptyComponent={isempty}
             bounces={false}
-            contentContainerStyle={{ paddingHorizontal: 17 }}
-            keyExtractor={(item: { id: string }) => item.id}
+            contentContainerStyle={{ paddingHorizontal: 10 }}
+            keyExtractor={(item: { id: string }) => item?.id}
             showsHorizontalScrollIndicator={false}
             renderItem={({ item }: any) => (
               <TouchableOpacity
+              style={{borderRadius:9, marginHorizontal: 10, backgroundColor:'red'}}
                 onPress={() => handleNavigation(item)}
-                style={styles.morePathMainContainer}
               >
-                <View>
+                <View style={styles.morePathMainContainer}>
                   <ProgressImage
                     renderIndicator={() => (
                       <ActivityIndicator color={Colors.boldGreenGround} />
@@ -73,10 +225,21 @@ const TreeListComponent: React.FC<Props> = ({
                     {item?.action?.localeStrings?.description}
                   </Text>
                 </View>
+                <View
+                  style={{
+                    width: 273,    
+                    borderBottomRightRadius: 9,
+                    borderBottomLeftRadius: 9,
+                    backgroundColor: getColorForAction(
+                      item?.action?.userActions?.nodes
+                    ),
+                  }}
+                >
+                  {getStatusForAction(item?.action?.userActions?.nodes)}
+                </View>
               </TouchableOpacity>
             )}
           />
-        </View>
       )}
     </View>
   );
