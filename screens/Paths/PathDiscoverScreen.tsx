@@ -58,6 +58,7 @@ import { useIsFocused } from "@react-navigation/native";
 import { useFocusEffect } from "@react-navigation/native";
 import { branchLinkFollowed } from "screens/Auth/component/AnalyticsFunction";
 import BackArrow from "assets/svg/back-dark.svg";
+import Colors from "constants/Colors";
 interface Props {
   navigation: any;
   route: any;
@@ -642,9 +643,12 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
 
   return (
     <View style={styles.main}>
-      <View style={styles.background} ><TouchableOpacity onPress={() => { navigation.navigate('MyDashboard') }} style={styles.backButton}>
-        <BackArrow style={{marginTop:35,paddingLeft:40}}color={"black"} />
-      </TouchableOpacity></View>
+      <View style={styles.background} >
+        <TouchableOpacity onPress={() => { navigation.navigate('MyDashboard') }} 
+        style={styles.backButton}>
+        <BackArrow color={Colors.primaryGround900} />
+      </TouchableOpacity>
+      </View>
 
       <PathTabBar
         initialPath={initialPath}
