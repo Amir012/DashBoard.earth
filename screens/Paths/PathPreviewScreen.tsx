@@ -25,6 +25,7 @@ import {
 import {
   ADD_GROUP_MEMBERSHIP,
   ADD_USER_TO_PROGRAM,
+  GET_SpacificTrackOrder,
   GET_USER_PROGRAM_TRACKS,
 } from "modules/Program";
 import { useMutation, useQuery } from "@apollo/client";
@@ -77,7 +78,11 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
       setGroupId(data?.group?.id);
     }
   }, [GroupsData]);
-
+  const { data: TracksOrder, loading: tracksorderloading, error } = useQuery(GET_SpacificTrackOrder,
+    {
+      variables: { trackId: Data?.id },
+      fetchPolicy: "network-only"
+    })
   const {
     data: trackData,
     loading: trackLoading,
@@ -86,7 +91,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
     variables: { trackId: Data?.id, userId: loggedInUserId },
     fetchPolicy: "network-only",
   });
-  
+
   React.useEffect(() => {
     if (trackData) {
       const alreadyEnroll = trackData?.userTracks?.nodes?.find(
@@ -101,22 +106,25 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
       }
     }
   }, [trackData]);
-
   useEffect(() => {
-    if (Data) {
+    if (Data && TracksOrder) {
       analytics.track("path_preview_visited", {
         track_name: Data?.localeStrings?.name,
         view_source: ParamsList?.trackId ? "deep link" : getMemberShipSource,
+        track_feed_order: TracksOrder?.track?.feedOrder,
+        track_data_tags: TracksOrder?.track?.dataTags,
       });
       Segment?.cio?.track(loggedInUserId, {
         name: "path_preview_visited",
         data: {
           track_name: Data?.localeStrings?.name,
           view_source: ParamsList?.trackId ? "deep link" : getMemberShipSource,
+          track_feed_order: TracksOrder?.track?.feedOrder,
+          track_data_tags: TracksOrder?.track?.dataTags,
         },
       });
     }
-  }, [Data]);
+  }, [Data, TracksOrder]);
 
   const handleGetStarted = async () => {
     setLoading(true);
@@ -146,6 +154,8 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
             membership_source: ParamsList?.trackId && !hasBranchDeepLinkValue
               ? "deep link"
               : getMemberShipSource,
+            track_feed_order: TracksOrder?.track?.feedOrder,
+            track_data_tags: TracksOrder?.track?.dataTags,
           });
           Segment?.cio?.track(loggedInUserId, {
             name: "path_joined",
@@ -155,6 +165,8 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
               membership_source: ParamsList?.trackId && !hasBranchDeepLinkValue
                 ? "deep link"
                 : getMemberShipSource,
+              track_feed_order: TracksOrder?.track?.feedOrder,
+              track_data_tags: TracksOrder?.track?.dataTags,
             },
           });
           if (hasBranchDeepLinkValue === false && ParamsList?.trackId) {
@@ -360,9 +372,8 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
               </Text>
 
               <Text style={[styles.partnerTitleText]}>
-                {`${LanguageTranslation("WITH", language)} ${
-                  Data?.owner?.displayName
-                }`}
+                {`${LanguageTranslation("WITH", language)} ${Data?.owner?.displayName
+                  }`}
               </Text>
             </View>
           )}
