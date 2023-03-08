@@ -1644,7 +1644,7 @@ export const GET_USER = gql`
 `;
 
 export const FILTERD_TRACKS_ACTION_LIST = gql`
-    query FilteredTrackActionsbyDataTags($datatags: [String]) {
+    query FilteredTrackActionsbyDataTags($datatags: [String],$userId: UUID) {
       trackActions(filter: { dataTags: { overlaps: $datatags } }) {
         totalCount
         nodes {
@@ -1655,6 +1655,32 @@ export const FILTERD_TRACKS_ACTION_LIST = gql`
           }
           actionId
           action {
+            userActions(
+              first: 2
+              orderBy: UPDATED_AT_DESC
+              condition: { userId: $userId }
+            ) {
+              nodes {
+                id
+                user {
+                  id
+                  displayName
+                  profilePicture
+                  userSetting {
+                    zip
+                  }
+                }
+                action {
+                  title
+                  selfVerifiable
+                }
+                verified
+                complete
+                rejected
+                actionStarted
+                updatedAt
+              }
+            }
             id
             photo
             localeStrings{
@@ -1778,7 +1804,7 @@ query getImpactImage {
   
 `;
 export const GET_All_Track_and_Action= gql`
-query TracksAndTrackActions{
+query TracksAndTrackActions($userId: UUID){
   trackActions(first:10){
     totalCount
     nodes {

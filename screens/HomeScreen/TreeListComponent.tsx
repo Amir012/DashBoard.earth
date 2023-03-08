@@ -194,52 +194,54 @@ const TreeListComponent: React.FC<Props> = ({
           style={{ paddingTop: 15 }}
         />
       ) : (
-          <FlatList
-            horizontal
-            data={tracksList || []}
-            ListEmptyComponent={isempty}
-            bounces={false}
-            contentContainerStyle={{ paddingHorizontal: 10 }}
-            keyExtractor={(item: { id: string }) => item?.id}
-            showsHorizontalScrollIndicator={false}
-            renderItem={({ item }: any) => (
-              <TouchableOpacity
-              style={{borderRadius:9, marginHorizontal: 10, backgroundColor:'red'}}
-                onPress={() => handleNavigation(item)}
-              >
-                <View style={styles.morePathMainContainer}>
-                  <ProgressImage
-                    renderIndicator={() => (
-                      <ActivityIndicator color={Colors.boldGreenGround} />
-                    )}
-                    style={styles.morePathImage}
-                    source={{
-                      uri: item?.action?.photo?.url,
-                    }}
-                    borderRadius={9}
-                  />
-                  <Text style={styles.morePathTitle} numberOfLines={2}>
-                    {item?.action?.localeStrings?.name}
-                  </Text>
-                  <Text style={styles.morePathDescription} numberOfLines={3}>
-                    {item?.action?.localeStrings?.description}
-                  </Text>
-                </View>
-                <View
-                  style={{
-                    width: 273,    
-                    borderBottomRightRadius: 9,
-                    borderBottomLeftRadius: 9,
-                    backgroundColor: getColorForAction(
-                      item?.action?.userActions?.nodes
-                    ),
+        <FlatList
+          horizontal
+          data={tracksList || []}
+          ListEmptyComponent={isempty}
+          bounces={false}
+          contentContainerStyle={{ paddingHorizontal: 10 }}
+          keyExtractor={(item: { id: string }) => item?.id}
+          showsHorizontalScrollIndicator={false}
+          renderItem={({ item }: any) => (
+            <TouchableOpacity
+              style={{  marginHorizontal: 10 }}
+              onPress={() => handleNavigation(item)}
+            >
+              <View style={[styles.morePathMainContainer,{borderRadius: 9}]}>
+                <ProgressImage
+                  renderIndicator={() => (
+                    <ActivityIndicator color={Colors.boldGreenGround} />
+                  )}
+                  style={styles.morePathImage}
+                  source={{
+                    uri: item?.action?.photo?.url,
                   }}
-                >
-                  {getStatusForAction(item?.action?.userActions?.nodes)}
-                </View>
-              </TouchableOpacity>
-            )}
-          />
+                  borderRadius={9}
+                />
+                <Text style={styles.morePathTitle} numberOfLines={2}>
+                  {item?.action?.localeStrings?.name}
+                </Text>
+                <Text style={styles.morePathDescription} numberOfLines={3}>
+                  {item?.action?.localeStrings?.description}
+                </Text>
+              </View>
+              <View
+                style={{
+                  width: 273,
+                  height: 50,
+                  marginTop: -7,
+                  borderBottomRightRadius: 9,
+                  borderBottomLeftRadius: 9,
+                  backgroundColor: getColorForAction(
+                    item?.action?.userActions?.nodes
+                  ),
+                }}
+              >
+                {getStatusForAction(item?.action?.userActions?.nodes)}
+              </View>
+            </TouchableOpacity>
+          )}
+        />
       )}
     </View>
   );
