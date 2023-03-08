@@ -47,8 +47,8 @@ const Morepathdummy: React.FC<Props> = ({
       ),
     ];
     let data = trackIds?.find((trackID) => trackID === item?.id);
+    global.meTabClicked = true;
     if (data) {
-      global.meTabClicked = true;
       navigation.replace("Root", {
         screen: LanguageTranslation("Me", language) || "Me",
         params:{
