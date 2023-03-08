@@ -112,7 +112,7 @@ const Morepathdummy: React.FC<Props> = ({
             contentContainerStyle={{ paddingBottom: 20, paddingLeft: 14,}}
             keyExtractor={(item: { id: string }) => item.id}
             showsVerticalScrollIndicator={false}
-            renderItem={({ item }: any) => (
+            renderItem={({ item }: any) => ( 
               <TouchableOpacity
                 onPress={() => handleNavigation(item)}
                 style={styles.morePathMainContainer}
@@ -126,7 +126,7 @@ const Morepathdummy: React.FC<Props> = ({
                     source={{ uri: item?.photo?.url }}
                     borderTopLeftRadius={9}
                     borderTopRightRadius={9}
-                  />
+                  /> 
                   <View style={{ flexDirection: "row" }}>
                     <View style={{ width: "70%" }}>
                       {item?.partnerTrue?.nodes ? (

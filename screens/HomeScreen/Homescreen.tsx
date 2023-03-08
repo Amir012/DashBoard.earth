@@ -241,6 +241,27 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const onPress = (item: any) => {
     navigation.navigate("ActionFirstScreen", { idValue: item });
+    analytics.track("filter_pressed_home_screen", {
+      filter_name:item,
+      filter_screen:"Home Screen",
+    });
+    analytics?.getPeople()?.set({
+      filter_name:item,
+      filter_screen:"Home Screen",
+    });
+    Segment?.cio?.track(loggedInUserId, {
+      name: "filter_pressed_home_screen",
+      data: {
+        filter_name:item,
+        filter_screen:"Home Screen",
+
+      },
+    });
+    Segment?.cio?.identify(loggedInUserId, {
+      name:'filter_pressed_home_screen',
+      filter_name: item,
+      email: loggedInUserEmail,
+    });
   };
 
   const [getUserTrack, { data: userTracksData }] = useLazyQuery(
