@@ -20,6 +20,9 @@ import {
   LoginResponse,
   CURRENT_USER_DISPLAY_NAME,
   SOCIAL_LOGIN_NEW,
+  GET_USER_ADDRESS,
+  SEND_EMAIL_VERIFICATION,
+  CREATE_USER_SETTINGS_AND_PROFILE,
 } from "modules/Auth";
 import { ACCESS_TOKEN } from "services/storage";
 import { analytics } from "services/analytics";
@@ -27,6 +30,7 @@ import { useSegment } from "hooks/useSegment";
 import { isEmailValid } from "./helpers";
 import { LanguageTranslation } from "utils/LanguageData";
 import {
+  BranchParamsList,
   LanguageData,
   LoggedInUserEmail,
   LoggedInUserId,
@@ -36,7 +40,11 @@ import {
 import { useRecoilValue, useSetRecoilState } from "recoil";
 import CustomeLoadingButton from "components/CustomeLoadingButton";
 import { styles } from "./styles";
-import { AVAILABLE_PATH, GET_USER_LOCATION } from "modules/Program";
+import {
+  AVAILABLE_PATH,
+  GET_USER_EMAIL,
+  GET_USER_LOCATION,
+} from "modules/Program";
 import CustomForgotButton from "./component/CustomForgotButton";
 import * as Notifications from "expo-notifications";
 import TitleText from "components/TitleText";
@@ -64,6 +72,8 @@ import {
   DiscoveryDocument,
 } from "expo-auth-session";
 import LoadingButton from "components/LoadinButton";
+import { CREATE_MEMBERSHIP_MUTATION, GET_ORGANIZATION } from "modules/Actions";
+import { actionItemAnalytics } from "./component/AnalyticsFunction";
 
 interface Props {
   navigation: any;
@@ -76,6 +86,8 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
   const [googleLoading, setGoogleLoading] = useState(false);
   const [faceBookLoading, setFaceBookLoading] = useState(false);
   const [sourceLogin, setSourceLogin] = useState<any>(null);
@@ -83,6 +95,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
   const setUserId = useSetRecoilState(LoggedInUserId);
   const setUserEmail = useSetRecoilState(LoggedInUserEmail);
   const setPartnerTrackAvaiable = useSetRecoilState(partnerTrackAvaiable);
+  const ParamsList: any = useRecoilValue(BranchParamsList);
   const setUserSavedLocationWithBound = useSetRecoilState(
     UserSavedLocationWithBound
   );
@@ -114,6 +127,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
     if (faceBookLoginSuccess) {
       (async () => {
         let EMAIL: any;
+        let User: any;
         if (Platform.OS === "android") {
           let token = await AccessToken.getCurrentAccessToken();
           const response = await fetch(
@@ -123,15 +137,28 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
           const { email } = await response.json();
           setEmail(email || "");
           EMAIL = email;
+          User = await response.json();
         }
         await Profile.getCurrentProfile().then(function (currentProfile) {
           if (currentProfile) {
+            setFirstName(currentProfile?.firstName || User?.first_name);
+            setLastName(currentProfile?.lastName || User?.last_name);
+            setEmail(currentProfile?.email || User?.email);
             SocialLogin({
               variables: {
                 email: currentProfile?.email || EMAIL,
                 socialType: "FACEBOOK",
                 socialid: currentProfile?.userID,
               },
+            }).then(async (response: any) => {
+              await AsyncStorage.setItem(
+                ACCESS_TOKEN,
+                response?.data?.socialSignon?.result?.apitoken?.accessToken
+              );
+              await AsyncStorage.setItem(
+                "USER_ID",
+                response?.data?.socialSignon?.result?.apitoken?.userId
+              );
             });
             setSourceLogin("Facebook");
             setFaceBookLoginSuccess(false);
@@ -205,6 +232,8 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
           AppleAuthentication.AppleAuthenticationScope.EMAIL,
         ],
       });
+      setFirstName(credential?.fullName?.givenName || "");
+      setLastName(credential?.fullName?.familyName || "");
       setEmail(credential?.email || "");
       SocialLogin({
         variables: {
@@ -212,6 +241,15 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
           socialType: "APPLE",
           socialid: credential?.user,
         },
+      }).then(async (response: any) => {
+        await AsyncStorage.setItem(
+          ACCESS_TOKEN,
+          response?.data?.socialSignon?.result?.apitoken?.accessToken
+        );
+        await AsyncStorage.setItem(
+          "USER_ID",
+          response?.data?.socialSignon?.result?.apitoken?.userId
+        );
       });
       setSourceLogin("Apple");
       console.log(JSON.stringify(credential), " success ");
@@ -235,6 +273,8 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
     try {
       await GoogleSignin.hasPlayServices();
       const userInfo = await GoogleSignin.signIn();
+      setFirstName(userInfo?.user?.givenName || "");
+      setLastName(userInfo?.user?.familyName || "");
       setEmail(userInfo?.user?.email || "");
       SocialLogin({
         variables: {
@@ -242,6 +282,15 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
           socialid: userInfo?.user?.id,
           socialType: "GOOGLE",
         },
+      }).then(async (response: any) => {
+        await AsyncStorage.setItem(
+          ACCESS_TOKEN,
+          response?.data?.socialSignon?.result?.apitoken?.accessToken
+        );
+        await AsyncStorage.setItem(
+          "USER_ID",
+          response?.data?.socialSignon?.result?.apitoken?.userId
+        );
       });
       setSourceLogin("Google");
     } catch (error: any) {
@@ -320,10 +369,202 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
     }
   }, [locationData, locationLoading, userData]);
 
+  const [getUserEmail, { data: userEmailResponse, error: userEmailError }] =
+    useLazyQuery(GET_USER_EMAIL, {
+      fetchPolicy: "no-cache",
+    });
+
+  const [userAddress, { data: userAddressData, error: userAddressError }] =
+    useLazyQuery(GET_USER_ADDRESS, {
+      fetchPolicy: "network-only",
+    });
+
   useEffect(() => {
     (async () => {
+      if (
+        socialLoginResponse &&
+        socialLoginResponse?.socialSignon?.result?.isNewUser
+      ) {
+        let userID =
+          socialLoginResponse?.socialSignon?.result?.apitoken?.userId ||
+          socialLoginResponse?.registerSocial?.apiToken?.userId;
+        await userAddress({
+          variables: {
+            userId: userID,
+          },
+        });
+        await getUserEmail({
+          variables: {
+            userId: userID,
+          },
+        });
+      }
+    })();
+  }, [socialLoginResponse]);
+
+  const [sendEmail] = useMutation<unknown>(SEND_EMAIL_VERIFICATION);
+  const [createMembership] = useMutation(CREATE_MEMBERSHIP_MUTATION);
+  const [createUserSettings] = useMutation<unknown>(
+    CREATE_USER_SETTINGS_AND_PROFILE
+  );
+
+  useEffect(() => {
+    if (userEmailResponse && userAddressData) {
+      let response = socialLoginResponse;
+      if (firstName !== "" && lastName !== "" && email) {
+        successCallFun(response, email, firstName, lastName);
+      } else {
+        successCallFun(
+          response,
+          userEmailResponse?.user?.emailsByOwnerId?.nodes[0]?.email,
+          userEmailResponse?.getCurrentUser?.userSetting?.firstName,
+          userEmailResponse?.getCurrentUser?.userSetting?.lastName
+        );
+      }
+    }
+  }, [userEmailResponse, userAddressData, userAddressError, userEmailError]);
+
+  const successCallFun = (
+    response: any,
+    userEmail: any,
+    firstName: any,
+    lastName: any
+  ) => {
+    (async () => {
+      let userId =
+        response?.socialSignon?.result?.apitoken?.userId ||
+        response?.registerSocial?.apiToken?.userId;
+      if (response) {
+        const localStoreLanguage = await AsyncStorage.getItem("Language");
+        if (
+          ParamsList?.orgHomePage ||
+          ParamsList?.trackId ||
+          ParamsList?.actionId
+        ) {
+          actionItemAnalytics(ParamsList, userId, userEmail, Segment);
+        }
+        analytics.track("onboarding_account_created", {
+          distinct_id: userId,
+          language_code: localStoreLanguage ? localStoreLanguage : "",
+          authentication_source: sourceLogin,
+        });
+        Segment?.cio?.track(userId, {
+          name: "onboarding_account_created",
+          data: {
+            language_code: localStoreLanguage ? localStoreLanguage : "",
+            authentication_source: sourceLogin,
+          },
+        });
+        if (localStoreLanguage) {
+          Segment?.cio?.identify(userId, {
+            language_code: localStoreLanguage,
+            email: userEmail || "",
+          });
+        }
+        sendEmail({ variables: { email: userEmail } });
+      }
+      if (ParamsList?.orgId) {
+        createMembership({
+          variables: {
+            actorId: userId,
+            entityId: ParamsList?.data?.orgId || ParamsList?.orgId,
+          },
+          refetchQueries: [GET_ORGANIZATION],
+        }).then((res) => {
+          if (res?.data?.createMembership?.membership?.entity?.displayName) {
+            analytics
+              .getPeople()
+              .union("org_memberships", [
+                res?.data?.createMembership?.membership?.entity?.displayName,
+              ]);
+          }
+        });
+      }
+      signUpSuccess(response, userEmail, firstName, lastName);
+    })();
+  };
+
+  const signUpSuccess = (
+    response: any,
+    userEmail: any,
+    firstName: any,
+    lastName: any
+  ) => {
+    (async () => {
+      if (response) {
+        const { userId, accessToken } =
+          response?.socialSignon?.result?.apitoken ||
+          response?.registerSocial?.apiToken;
+        Segment?.cio?.identify(userId, {
+          first_name: firstName,
+          last_name: lastName,
+          email: userEmail,
+        });
+        setUserId(userId);
+        setUserEmail(userEmail);
+        await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
+        await AsyncStorage.setItem("USER_ID", userId);
+        await AsyncStorage.setItem("USER_EMAIL", userEmail);
+        client.writeQuery({
+          query: USER_ID,
+          data: { getCurrentUserId: userId },
+        });
+        if (!userEmailResponse?.getCurrentUser?.userSetting) {
+          if (response?.socialSignon?.result?.isNewUser || !socialLoginError) {
+            const displayName = `${firstName} ${lastName
+              ?.charAt(0)
+              ?.toUpperCase()}`;
+            await createUserSettings({
+              variables: {
+                userId,
+                displayName: displayName || "",
+                firstName: firstName || "",
+                lastName: lastName || "",
+              },
+            }).then(async (res: any) => {
+              analytics.identify(userId);
+              analytics.alias("create_alias", userId);
+              analytics.getPeople().set({
+                $first_name: firstName,
+                $last_name: lastName,
+                $email: userEmail,
+                $date: new Date().toDateString(),
+              });
+              await AsyncStorage.setItem(
+                "ID",
+                res?.data?.createUserSetting?.userSetting?.id
+              );
+              await AsyncStorage.setItem("ADDRESS", "false");
+              navigation.navigate("WelcomeScreen", {
+                Previous_Screen: "LAWin",
+                userSettingId: res?.data?.createUserSetting?.userSetting?.id,
+              });
+            });
+          }
+        } else {
+          if (userAddressData?.user?.addressesByOwnerId?.nodes?.length <= 0) {
+            await AsyncStorage.setItem("ADDRESS", "false");
+            navigation.navigate("WelcomeScreen");
+          }
+        }
+      }
+    })();
+    setLoading(false);
+    setGoogleLoading(false);
+    setFaceBookLoading(false);
+  };
+
+  useEffect(() => {
+    (async () => {
+      let simpleLogin = true;
       let loginResponse: any = loginResponseSimple || socialLoginResponse;
-      if (loginResponse) {
+      if (
+        socialLoginResponse &&
+        !socialLoginResponse?.socialSignon?.result?.isNewUser
+      ) {
+        simpleLogin = false;
+      }
+      if (loginResponse && !simpleLogin) {
         if (!socialLoginResponse) {
           if (!loginResponse?.login?.apiToken) {
             setLoading(false);

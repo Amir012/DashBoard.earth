@@ -113,10 +113,6 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
     { data: SocialResponse, error: socialLoginError },
   ]: any = useMutation<LoginResponse>(SOCIAL_LOGIN_NEW);
 
-  const [
-    socialRegisterNew,
-    { data: SocialResponseNew, error: socialLoginErrorNew },
-  ]: any = useMutation(SOCIAL_REGISTER);
 
   const [userAddress, { data: userAddressData, error: userAddressError }] =
     useLazyQuery(GET_USER_ADDRESS, {
@@ -218,14 +214,13 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     (async () => {
-      let loginResponse: any = socialLoginResponse || SocialResponse;
-      if (loginResponse) {
+      let loginResponse: any = SocialResponse;
+      if (loginResponse && !SocialResponse?.socialSignon?.result?.isNewUser) {
         if (!loginResponse?.loginSocial?.apiToken && socialLoginResponse) {
           setLoading(false);
           alert("Error" + " Invalid email or password");
           return;
         } else if (
-          SocialResponse &&
           !loginResponse?.socialSignon?.result?.apitoken
         ) {
           setLoading(false);
@@ -401,8 +396,8 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     (async () => {
-      if (SocialResponse || SocialResponseNew) {
-        let response = SocialResponse || SocialResponseNew;
+      if (SocialResponse) {
+        let response = SocialResponse;
         let userID =
           response?.socialSignon?.result?.apitoken?.userId ||
           response?.registerSocial?.apiToken?.userId;
@@ -418,11 +413,11 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         });
       }
     })();
-  }, [SocialResponse, SocialResponseNew]);
+  }, [SocialResponse]);
 
   useEffect(() => {
     if (userEmailResponse && userAddressData) {
-      let response = SocialResponse || SocialResponseNew;
+      let response = SocialResponse;
       if (firstName !== "" && lastName !== "" && email) {
         successCallFun(response, email, firstName, lastName);
       } else {
@@ -464,7 +459,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         if (!userEmailResponse?.getCurrentUser?.userSetting) {
           if (
             response?.socialSignon?.result?.isNewUser ||
-            !socialLoginErrorNew
+            !socialLoginError
           ) {
             const displayName = `${firstName} ${lastName
               ?.charAt(0)
