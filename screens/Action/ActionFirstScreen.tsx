@@ -8,7 +8,12 @@ import {
   GET_All_Track_and_Action,
 } from "modules/Program";
 import { useRecoilValue, useSetRecoilState } from "recoil";
-import { LanguageData, LoggedInUserId, ObjectArrayList } from "services/state";
+import {
+  LanguageData,
+  LoggedInUserId,
+  ObjectArrayList,
+  UserSavedLocationWithBound,
+} from "services/state";
 import { LanguageTranslation } from "utils/LanguageData";
 import TreeListComponent from "./../HomeScreen/TreeListComponent";
 import TagsComponent from "./../HomeScreen/TagsComponent";
@@ -26,6 +31,9 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const setObjectList = useSetRecoilState(ObjectArrayList);
   const [dataTagsList, setDataTagsList] = useState<any>([]);
+  const userSavedLocationWithBound = useRecoilValue<any>(
+    UserSavedLocationWithBound
+  );
   useFocusEffect(
     React.useCallback(() => {
       setObjectList(null);
@@ -36,10 +44,10 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
       setDataTagsList([route?.params?.idValue]);
     }
   }, [route]);
-  
+
   const [
     getTracksAndActionsByDataTags,
-    { data: trackActionByDatatags, loading: trackActionLoading },
+    { data: trackActionByDatatags,error: trackError, loading: trackActionLoading },
   ] = useLazyQuery(FILTERD_TRACKS_ACTION_LIST, {
     fetchPolicy: "network-only",
   });
@@ -54,11 +62,26 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const getTracksAndActions = (dataagsIs: any) => {
     getTracksAndActionsByDataTags({
-      variables: { datatags: dataagsIs, userId: loggedInUserId },
+      variables: {
+        datatags: dataagsIs,
+        userId: loggedInUserId,
+        location: {
+          type: "Point",
+          coordinates: userSavedLocationWithBound?.userSettings?.nodes[0]
+            ?.location?.geojson?.coordinates || [0, 0],
+        },
+      },
     });
   };
   const { data, loading, error } = useQuery(GET_All_Track_and_Action, {
-    variables: { userId: loggedInUserId },
+    variables: {
+      userId: loggedInUserId,
+      location: {
+        type: "Point",
+        coordinates: userSavedLocationWithBound?.userSettings?.nodes[0]
+          ?.location?.geojson?.coordinates || [0, 0],
+      },
+    },
     fetchPolicy: "network-only",
   });
   useEffect(() => {

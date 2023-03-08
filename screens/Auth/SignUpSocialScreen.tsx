@@ -489,14 +489,17 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
                 "ID",
                 res?.data?.createUserSetting?.userSetting?.id
               );
-              // await AsyncStorage.setItem("ADDRESS", "false");
-              navigation.navigate("Root");
+              await AsyncStorage.setItem("ADDRESS", "false");
+              navigation.navigate("WelcomeScreen", {
+                Previous_Screen: "LAWin",
+                userSettingId: res?.data?.createUserSetting?.userSetting?.id,
+              });
             });
           }
         } else {
           if (userAddressData?.user?.addressesByOwnerId?.nodes?.length <= 0) {
-            // await AsyncStorage.setItem("ADDRESS", "false");
-            navigation.navigate("Root");
+            await AsyncStorage.setItem("ADDRESS", "false");
+            navigation.navigate("WelcomeScreen");
           }
         }
       }
