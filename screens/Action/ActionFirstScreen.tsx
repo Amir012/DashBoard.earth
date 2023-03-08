@@ -3,9 +3,12 @@ import { View, Text, ScrollView, TouchableOpacity } from "react-native";
 import { styles } from "../Action/styles";
 import BackArrow from "assets/svg/back-dark.svg";
 import { useLazyQuery, useQuery } from "@apollo/client";
-import { FILTERD_TRACKS_ACTION_LIST, GET_All_Track_and_Action } from "modules/Program";
+import {
+  FILTERD_TRACKS_ACTION_LIST,
+  GET_All_Track_and_Action,
+} from "modules/Program";
 import { useRecoilValue, useSetRecoilState } from "recoil";
-import { LanguageData, ObjectArrayList } from "services/state";
+import { LanguageData, LoggedInUserId, ObjectArrayList } from "services/state";
 import { LanguageTranslation } from "utils/LanguageData";
 import TreeListComponent from "./../HomeScreen/TreeListComponent";
 import TagsComponent from "./../HomeScreen/TagsComponent";
@@ -20,12 +23,12 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
   const [tracksList, setTracksList] = useState([]);
   const [actionList, setActionList] = useState([]);
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
   const setObjectList = useSetRecoilState(ObjectArrayList);
   const [dataTagsList, setDataTagsList] = useState<any>([]);
-   useFocusEffect(
+  useFocusEffect(
     React.useCallback(() => {
       setObjectList(null);
-      
     }, [])
   );
   useEffect(() => {
@@ -33,11 +36,11 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
       setDataTagsList([route?.params?.idValue]);
     }
   }, [route]);
+  
   const [
     getTracksAndActionsByDataTags,
     { data: trackActionByDatatags, loading: trackActionLoading },
   ] = useLazyQuery(FILTERD_TRACKS_ACTION_LIST, {
-    variables: { datatags: dataTagsList },
     fetchPolicy: "network-only",
   });
 
@@ -51,21 +54,22 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const getTracksAndActions = (dataagsIs: any) => {
     getTracksAndActionsByDataTags({
-      variables: { datatags: dataagsIs },
+      variables: { datatags: dataagsIs, userId: loggedInUserId },
     });
   };
-  const {data,loading,error}=useQuery(GET_All_Track_and_Action,{fetchPolicy:'network-only'});
+  const { data, loading, error } = useQuery(GET_All_Track_and_Action, {
+    variables: { userId: loggedInUserId },
+    fetchPolicy: "network-only",
+  });
   useEffect(() => {
-    if (dataTagsList.length==0 && !loading && data) {
-        setTracksList(data?.tracks?.nodes);
-        setActionList(data?.trackActions?.nodes);
-      
-    }
-    else if(dataTagsList!=null){
+    if (dataTagsList.length == 0 && !loading && data) {
+      setTracksList(data?.tracks?.nodes);
+      setActionList(data?.trackActions?.nodes);
+    } else if (dataTagsList != null) {
       setTracksList(trackActionByDatatags?.tracks?.nodes);
       setActionList(trackActionByDatatags?.trackActions?.nodes);
     }
-  }, [data,loading,trackActionByDatatags, trackActionLoading]);
+  }, [data, loading, trackActionByDatatags, trackActionLoading]);
   const setDataTags = (dataTag: any) => {
     let list = dataTagsList;
     const exist = dataTagsList?.find((item: any) => item === dataTag);
@@ -88,7 +92,7 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
           }}
           style={styles.backButton}
         >
-          <BackArrow/>
+          <BackArrow />
         </TouchableOpacity>
         <View>
           <TagsComponent
