@@ -224,9 +224,10 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
   }, [socialLoginError]);
 
   const appleLogin = async () => {
+    let credential: any;
     try {
       signUpEvent("sign_in_with_clicked", "Apple");
-      const credential = await AppleAuthentication.signInAsync({
+      credential = await AppleAuthentication.signInAsync({
         requestedScopes: [
           AppleAuthentication.AppleAuthenticationScope.FULL_NAME,
           AppleAuthentication.AppleAuthenticationScope.EMAIL,
@@ -241,20 +242,35 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
           socialType: "APPLE",
           socialid: credential?.user,
         },
-      }).then(async (response: any) => {
-        await AsyncStorage.setItem(
-          ACCESS_TOKEN,
-          response?.data?.socialSignon?.result?.apitoken?.accessToken
-        );
-        await AsyncStorage.setItem(
-          "USER_ID",
-          response?.data?.socialSignon?.result?.apitoken?.userId
-        );
-      });
+      })
+        .then(async (response: any) => {
+          await AsyncStorage.setItem(
+            ACCESS_TOKEN,
+            response?.data?.socialSignon?.result?.apitoken?.accessToken
+          );
+          await AsyncStorage.setItem(
+            "USER_ID",
+            response?.data?.socialSignon?.result?.apitoken?.userId
+          );
+        })
+        .catch((error: any) => {
+          if (!credential?.email && credential) {
+            navigation.navigate("GetEmailScreen", {
+              locationData,
+              Social_SignUp_Data: credential,
+            });
+          }
+        });
       setSourceLogin("Apple");
       console.log(JSON.stringify(credential), " success ");
       // signed in
     } catch (e: any) {
+      if (!credential?.email && credential) {
+        navigation.navigate("GetEmailScreen", {
+          locationData,
+          Social_SignUp_Data: credential,
+        });
+      }
       if (e?.code === "ERR_CANCELED") {
         console.log(JSON.stringify(e), " error if");
         // handle that the user canceled the sign-in flow
