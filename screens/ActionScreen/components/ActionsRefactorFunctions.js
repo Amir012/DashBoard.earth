@@ -110,7 +110,7 @@ export const HandlePressSave = async (
 
 export const HandlePressShare = async (data,trackObject, id, trackId, loggedInUserId) => {
   const { Segment } = useSegment();
-    analytics.track("share_action_detail_clicked", {
+  analytics.track("share_action_detail_clicked", {
     action_name: data?.action?.name,
     action_title: data.action?.localeStrings?.title,
     action_owner: data.action?.owner?.displayName,
@@ -125,7 +125,7 @@ export const HandlePressShare = async (data,trackObject, id, trackId, loggedInUs
       action_owner: data.action?.owner?.displayName,
       track_name: data?.track?.name,
       track_owner: data?.track?.owner?.displayName,
-      object_track_name: trackObject?.object?.track?.name || "" 
+      object_track_name: trackObject?.object?.track?.name || ""
     }
   });
   const Response = await fetch(`https://api2.branch.io/v1/url`, {
@@ -526,6 +526,10 @@ export const AnalyticsOnCompletionOfAction = (
     impact_unit: imapcts?.impact?.impactUnit?.name || "",
     impact_unit_value: imapcts?.impact?.unitValue || "",
     impact_description: imapcts?.impact?.description || "",
+    track_action_data_tags: data?.trackAction?.dataTags,
+    track_action_order: data?.trackAction?.trackOrder,
+    track_action_featured_order: data?.trackAction?.featuredOrder,
+    // previous_screen:,
   });
   Segment?.cio?.track(loggedInUserId, {
     name: "action_completed",
@@ -545,6 +549,9 @@ export const AnalyticsOnCompletionOfAction = (
       impact_unit: imapcts?.impact?.impactUnit?.name || "",
       impact_unit_value: imapcts?.impact?.unitValue || "",
       impact_description: imapcts?.impact?.description || "",
+      track_action_data_tags: data?.trackAction?.dataTags,
+      track_action_order: data?.trackAction?.trackOrder,
+      track_action_featured_order: data?.trackAction?.featuredOrder,
     },
   });
   analytics.getPeople().setOnce({
@@ -562,7 +569,7 @@ export const AnalyticsOnstartedOfAction = (
   loggedInUserId,
 ) => {
   const { Segment } = useSegment();
-    let imapcts;
+  let imapcts;
   if (data?.action?.actionImpacts?.nodes?.length > 0) {
     imapcts = data?.action?.actionImpacts?.nodes?.find((item) =>
       item?.impact?.dataTags?.find((value) => value === "mixpanel-impact")
@@ -584,6 +591,10 @@ export const AnalyticsOnstartedOfAction = (
     impact_unit: imapcts?.impact?.impactUnit?.name || "",
     impact_unit_value: imapcts?.impact?.unitValue || "",
     impact_description: imapcts?.impact?.description || "",
+    track_action_data_tags: data?.trackAction?.dataTags,
+    track_action_order: data?.trackAction?.trackOrder,
+    track_action_featured_order: data?.trackAction?.featuredOrder,
+    // previous_screen
   });
   Segment?.cio?.track(loggedInUserId, {
     name: "action_started",
@@ -603,6 +614,10 @@ export const AnalyticsOnstartedOfAction = (
       impact_unit: imapcts?.impact?.impactUnit?.name || "",
       impact_unit_value: imapcts?.impact?.unitValue || "",
       impact_description: imapcts?.impact?.description || "",
+      track_action_data_tags: data?.trackAction?.dataTags,
+      track_action_order: data?.trackAction?.trackOrder,
+      track_action_featured_order: data?.trackAction?.featuredOrder,
+      // previous_screen
     },
   });
   analytics.getPeople().setOnce({
@@ -635,7 +650,7 @@ export const AnalyticsForPopUpModal = (
       action_owner: data.action?.owner?.displayName,
       track_name: data?.track?.name,
       track_owner: data?.track?.owner?.displayName,
-      object_track_name: trackObject?.object?.track?.name || "" 
+      object_track_name: trackObject?.object?.track?.name || ""
     }
   });
 };
