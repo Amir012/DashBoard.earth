@@ -59,7 +59,7 @@ const CustomNotificationPreferenceButton: React.FC<Props> = ({
       ) : (
         <View style={styles.notificationBtnView}>
           <Text style={styles.languageBtnTitle}>
-            {LanguageTranslation("NOTIFICATION_PREFERENCES", languages)}s
+            {LanguageTranslation("NOTIFICATION_PREFERENCES", languages)}
           </Text>
           <Button
             label={LanguageTranslation("APPBUILD_UPDATE_BUTTON", languages)}

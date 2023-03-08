@@ -1644,7 +1644,7 @@ export const GET_USER = gql`
 `;
 
 export const FILTERD_TRACKS_ACTION_LIST = gql`
-    query FilteredTrackActionsbyDataTags($datatags: [String],$userId: UUID) {
+    query FilteredTrackActionsbyDataTags($datatags: [String],$userId: UUID, $location: GeoJSON) {
       trackActions(filter: { dataTags: { overlaps: $datatags } }) {
         totalCount
         nodes {
@@ -1692,7 +1692,15 @@ export const FILTERD_TRACKS_ACTION_LIST = gql`
           dataTags
         }
       }
-      tracks(filter: { dataTags: { overlaps: $datatags } }) {
+      tracks(filter: {
+        or: [
+          { isBounds: { equalTo: false } }
+          { bounds: { contains: $location } }
+        ]
+        feedOrder: { isNull: false }
+        dataTags: { overlaps: $datatags }
+      })
+      {
         totalCount
         nodes {
           partnerTrue: userTracks(
@@ -1804,7 +1812,7 @@ query getImpactImage {
   
 `;
 export const GET_All_Track_and_Action= gql`
-query TracksAndTrackActions($userId: UUID){
+query TracksAndTrackActions($userId: UUID, $location: GeoJSON){
   trackActions(first:10){
     totalCount
     nodes {
@@ -1852,7 +1860,13 @@ query TracksAndTrackActions($userId: UUID){
       dataTags
     }
   }
-  tracks(first:10){
+  tracks(filter: {
+      or: [
+        { isBounds: { equalTo: false } }
+        { bounds: { contains: $location } }
+      ]
+      feedOrder: { isNull: false }
+    }){
     totalCount
     nodes {
       partnerTrue: userTracks(
