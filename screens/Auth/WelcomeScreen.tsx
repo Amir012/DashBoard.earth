@@ -9,10 +9,12 @@ import {
   BackHandler,
   Platform,
 } from "react-native";
+import * as Notifications from "expo-notifications";
 import {
   BranchParamsList,
   hasBranchDeepLink,
   LanguageData,
+  LoggedInUserEmail,
   LoggedInUserId,
   partnerTrackAvaiable,
   UserSavedLocationWithBound,
@@ -58,6 +60,7 @@ interface Props {
 const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
+  const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
   const [locationTypeId, setLocationTypeId] = useState<any>(null);
   const [apt, setApt] = useState("");
   const { Segment } = useSegment();
@@ -148,7 +151,7 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
         userId: userID,
         id: Id,
       },
-    })
+    });
     await createUserAddress({
       variables: {
         addressLine3: "200 N Spring St, Los Angeles",
@@ -161,8 +164,7 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
         other: apt,
       },
       refetchQueries: [GET_USER_ADDRESS],
-    })
-      .then((response) => {
+    }).then((response) => {
       getUserLocation({ variables: { userId: userID } });
     });
   };
@@ -300,6 +302,42 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   useEffect(() => {
+    (async () => {
+      let permission: any;
+      let token: any = "";
+      let platform: any = Platform.OS;
+      if (!__DEV__) {
+        try {
+          permission = await Notifications?.requestPermissionsAsync();
+          console.log(permission, " permission");
+          token = (await Notifications?.getDevicePushTokenAsync()).data;
+          console.log(token, " token");
+        } catch (error) {
+          console.log(token, " token");
+        }
+      }
+      if (permission?.status === "granted") {
+        analytics.getPeople().set({ notifications_setting: "yes" });
+        Segment?.cio?.identify(loggedInUserId, {
+          notifications_setting: "yes",
+          push_token: token || "",
+          email: loggedInUserEmail,
+        });
+        if (token !== "") {
+          Segment?.cio?.addDevice(loggedInUserId, token, platform, { primary: true });
+        }
+      } else if (permission?.status === "denied") {
+        analytics.getPeople().set({ notifications_setting: "no" });
+        Segment?.cio?.identify(loggedInUserId, {
+          notifications_setting: "no",
+          push_token: token || "",
+          email: loggedInUserEmail,
+        });
+      }
+    })();
+  }, []);
+
+  useEffect(() => {
     if (locationData && !locationLoading) {
       availablePath({
         variables: {
@@ -353,11 +391,14 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
           });
           if (ParamsList?.orgHomePage) {
             navigation.replace("Root");
-          } else {navigation.navigate("Root")}
+          } else {
+            navigation.navigate("Root");
+          }
         } else {
-          navigation.navigate("Root")}
+          navigation.navigate("Root");
+        }
       } else {
-        setUploadingImage(false)
+        setUploadingImage(false);
         navigation.navigate("OnboardingCityScreen", {
           description: cityName,
           previousScreen: "WelcomeScreen",
