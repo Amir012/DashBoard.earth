@@ -23,6 +23,7 @@ import {
   OwnerID,
   TrackId,
 } from "services/state";
+import global from "services/global";
 import { useRecoilValue, useSetRecoilState } from "recoil";
 import { LanguageTranslation } from "utils/LanguageData";
 import { myPathRecurringDay } from "screens/ProgramsDetailView/components/subComponents/DateDisplay";
@@ -66,16 +67,16 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
       analytics.track("path_detail_viewed", {
         track_name: item?.name,
         track_owner: item?.owner?.displayName,
-        track_feed_order:item?.track?.feedOrder,
-        track_data_tags:item?.track?.dataTags,
+        track_feed_order: item?.track?.feedOrder,
+        track_data_tags: item?.track?.dataTags,
       });
       Segment?.cio?.track(loggedInUserId, {
         name: "path_detail_viewed",
         data: {
           track_name: item?.name,
           track_owner: item?.owner?.displayName,
-          track_feed_order:item?.track?.feedOrder,
-          track_data_tags:item?.track?.dataTags,
+          track_feed_order: item?.track?.feedOrder,
+          track_data_tags: item?.track?.dataTags,
         },
       });
       setOwnerId(item?.ownerId);
@@ -183,7 +184,8 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
       actionTitle: careActionData?.localeStrings?.title,
     };
     setObjectList(data);
-    navigation.navigate("ActionScreen", {
+    global.navigation_tap = "PathDiscoverScreen";
+    navigation.navigate("ActionScreenNew", {
       objectId: "treeObjectId",
       objectArrayList: distinctArray,
       trackTitle: item?.localeStrings?.name,
@@ -198,7 +200,8 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
   const navigateToAction = (item: any) => {
     setObjectList(null);
     let indexValue = getIndexValue(item);
-    navigation.navigate("ActionScreen", {
+    global.navigation_tap = "PathDiscoverScreen";
+    navigation.navigate("ActionScreenNew", {
       trackTitle: item?.localeStrings?.name,
       id: indexValue?.action?.id,
       trackId: item?.id,
@@ -325,7 +328,10 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
                                 style={styles.myPathNextText}
                                 numberOfLines={1}
                               >
-                                {`${LanguageTranslation("MY_PATH_CARD_NEXT", language)}: ${
+                                {`${LanguageTranslation(
+                                  "MY_PATH_CARD_NEXT",
+                                  language
+                                )}: ${
                                   getCareAction(item)?.localeStrings?.title
                                 }`}
                               </Text>
@@ -334,7 +340,10 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
                                 style={styles.myPathNextText}
                                 numberOfLines={1}
                               >
-                                {`${LanguageTranslation("MY_PATH_CARD_NEXT", language)}: ${
+                                {`${LanguageTranslation(
+                                  "MY_PATH_CARD_NEXT",
+                                  language
+                                )}: ${
                                   getResident(item)?.action?.localeStrings
                                     ?.title
                                 }`}

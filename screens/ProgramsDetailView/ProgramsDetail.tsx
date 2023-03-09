@@ -17,6 +17,7 @@ import BackWhite from "assets/svg/BackWhite.svg";
 import { ActivityIndicator } from "react-native-paper";
 import Typography from "constants/Typography";
 import { LanguageTranslation } from "utils/LanguageData";
+import global from "services/global";
 import {
   actionDetailOpen,
   hasBranchDeepLink,
@@ -140,6 +141,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
 
   useFocusEffect(
     React.useCallback(() => {
+      global.meTabClicked = true;
       setActionDetailOpen(false);
       objectImpact({
         variables: { userId: loggedInUserId },
@@ -364,12 +366,13 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
 
   const handleBack = () => {
     setDisableBackClick(true);
-    if(navigation.getState()?.index === 1){
+    global.meTabClicked = false;
+    if (navigation.getState()?.index === 1) {
       navigation.goBack();
       // navigation.navigate('PathDiscoverScreen')   //
-    }else{
+    } else {
       // navigation.replace("PathDiscoverScreen");   //PathDiscoverScreen replace with Root
-     navigation.navigate("PathDiscoverScreen");
+      navigation.navigate("PathDiscoverScreen");
     }
   };
 
@@ -643,7 +646,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
                 trackName={trackDetail?.localeStrings?.name}
                 navigation={navigation}
               />
-             )}
+            )}
             {ObjectsData?.length > 0 && (
               <View style={{ marginHorizontal: 26 }}>
                 <ObjectCard

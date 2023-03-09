@@ -72,6 +72,9 @@ import { ActivityIndicator, Modal } from "react-native-paper";
 import { styles } from "./styles";
 import { BottomSheet } from "react-native-btr";
 import {
+  FILTERD_TRACKS_ACTION_LIST,
+  GET_ALL_ACTIONS,
+  GET_All_Track_and_Action,
   GET_PROGRAM_IMPACTS_LIST,
   GET_PROGRAM_OBJECT_CARE_ACTIONS,
   GET_PROGRAM_TRACKS,
@@ -126,6 +129,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
       getObjectList?.objectArrayList || route?.params?.objectArrayList;
     Saved = route?.params?.Saved;
   }
+
   const { deepLinkData, ownerId } = route?.params;
   const setNewUserAction = useSetRecoilState(newUserActionState);
   const SetuserActionState = useSetRecoilState(userActionState);
@@ -220,6 +224,8 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
       fetchPolicy: "network-only",
     }
   );
+
+  console.log(data)
 
   const [localLeaderInfo, { data: LeaderInfo, loading: LeaderLoading }] =
     useLazyQuery(GET_LOCAL_LEADER_INFO, {
@@ -548,6 +554,9 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         userActionId: userActionIdValue,
       },
       refetchQueries: [
+        GET_All_Track_and_Action,
+        FILTERD_TRACKS_ACTION_LIST,
+        GET_ALL_ACTIONS,
         COMPLETED_USER_ACTION,
         GET_PROGRAM_TRACK_ACTIONS,
         ACTION_DETAILS,
@@ -600,6 +609,9 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
       result = await complete({
         variables: { userId: loggedInUserId, userActionId },
         refetchQueries: [
+          GET_All_Track_and_Action,
+          FILTERD_TRACKS_ACTION_LIST,
+          GET_ALL_ACTIONS,
           COMPLETED_USER_ACTION,
           GET_PROGRAM_TRACK_ACTIONS,
           ACTION_DETAILS,

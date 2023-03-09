@@ -16,7 +16,7 @@ export const styles = StyleSheet.create({
   InerContainerActionFirst: {
     display: "flex",
     flexDirection: "column",
-    paddingTop: 15,
+    paddingVertical: 13,
     paddingLeft: 24,
   },
   Sction: {
@@ -51,6 +51,7 @@ export const styles = StyleSheet.create({
   actions: {
     fontWeight: "800",
     fontSize: 20,
+    paddingBottom:8,
     // fontFamily:'Lato',
     color: Colors.BottomGreen,
   },
