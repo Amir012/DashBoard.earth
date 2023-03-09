@@ -161,7 +161,7 @@ const NiceJobCongrats: React.FC<Props> = ({ navigation, route }) => {
               style={styles.quantitativeMainContainer}
               onPress={handleLearnMore}
             >
-              <TitleText>
+              <TitleText style={styles.MoreInfoText}>
                 {LanguageTranslation("more_info", language)}
               </TitleText>
               <MoreInfo style={{ alignSelf: "center" }} />

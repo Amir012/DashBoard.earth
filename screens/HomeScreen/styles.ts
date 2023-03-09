@@ -23,6 +23,7 @@ export const styles = StyleSheet.create({
     marginTop: 55,
     paddingHorizontal: 20,
     alignItems: "center",
+    marginBottom:10
   },
   inerContainer1: {
     flexDirection: "row",
