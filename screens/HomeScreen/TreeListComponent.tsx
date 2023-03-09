@@ -9,22 +9,25 @@ import { LanguageData, TrackId } from "services/state";
 import RegularText from "components/RegularText";
 import Typography from "constants/Typography";
 import { LanguageTranslation } from "utils/LanguageData";
+import global from "services/global";
 interface Props {
   navigation: any;
   tracksList: any;
   allActionLoading: any;
-  // onPress:any
+  screen:any
 }
 const TreeListComponent: React.FC<Props> = ({
   navigation,
   tracksList,
   allActionLoading,
+  screen
 }) => {
   const setTrackId = useSetRecoilState(TrackId);
   const language = useRecoilValue(LanguageData);
 
   const handleNavigation = (item: any) => {
     setTrackId(item?.trackId);
+    global.navigation_tap = screen;
     navigation.navigate("ActionScreen", {
       id: item?.action?.id,
     });

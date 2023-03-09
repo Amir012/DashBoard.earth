@@ -100,6 +100,7 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
   const [programsList, setProgramsList] = useState([]);
   const [initialPath, setInitialPath] = useState(false);
   const isFocused = useIsFocused();
+  global.navigation_tap="PathDiscoverScreen";
 
   useEffect(() => {
     if (isFocused && fromJoinedPath) {

@@ -21,7 +21,7 @@ import Colors from "constants/Colors";
 import { useSegment } from "hooks/useSegment";
 import { analytics } from "services/analytics";
 import Typography from "constants/Typography";
-
+import global from 'services/global'
 interface Props {
   programList: any;
   loading: boolean;
