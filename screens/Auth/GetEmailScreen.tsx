@@ -28,7 +28,11 @@ import {
 } from "modules/Auth";
 
 import { useApolloClient, useLazyQuery, useMutation } from "@apollo/client";
-import { AVAILABLE_PATH, GET_USER_EMAIL } from "modules/Program";
+import {
+  AVAILABLE_PATH,
+  GET_USER_EMAIL,
+  GET_USER_LOCATION,
+} from "modules/Program";
 import { analytics } from "services/analytics";
 import { BranchParamsList } from "services/state";
 import { useSetRecoilState } from "recoil";
@@ -60,7 +64,6 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
   const [errorMessage, setErrorMessage] = useState<any>("");
   const client = useApolloClient();
   const credential = route?.params?.Social_SignUp_Data;
-  const locationData = route?.params?.locationData;
   const { Segment } = useSegment();
   const setPartnerTrackAvaiable = useSetRecoilState(partnerTrackAvaiable);
   const ParamsList: any = useRecoilValue(BranchParamsList);
@@ -71,7 +74,7 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
     useLazyQuery(GET_USER_ADDRESS, {
       fetchPolicy: "network-only",
     });
-  const [availablePath, { data: availAblePartnerTrack }] = useLazyQuery(
+  const [availablePath, { data: availAblePartnerTrack, error }] = useLazyQuery(
     AVAILABLE_PATH,
     {
       fetchPolicy: "network-only",
@@ -95,20 +98,19 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
       );
   };
 
+  const [getUserLocation, { data: locationData, loading: locationLoading }] =
+    useLazyQuery(GET_USER_LOCATION, {
+      fetchPolicy: "no-cache",
+    });
+
   useEffect(() => {
     if (SocialResponse) {
       (async () => {
-        if (locationData) {
-          await availablePath({
-            variables: {
-              location: {
-                type: "Point",
-                coordinates: locationData?.userSettings?.nodes[0]?.location
-                  ?.geojson?.coordinates || [0, 0],
-              },
-            },
-          });
-        }
+        await getUserLocation({
+          variables: {
+            userId: SocialResponse?.socialSignon?.result?.apitoken?.userId,
+          },
+        });
         await userAddress({
           variables: {
             userId: SocialResponse?.socialSignon?.result?.apitoken?.userId,
@@ -188,10 +190,24 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   useEffect(() => {
-    if (userEmail && userAddressData) {
+    if (locationData) {
+      availablePath({
+        variables: {
+          location: {
+            type: "Point",
+            coordinates: locationData?.userSettings?.nodes[0]?.location
+              ?.geojson?.coordinates || [0, 0],
+          },
+        },
+      });
+    }
+  }, [locationData]);
+
+  useEffect(() => {
+    if (availAblePartnerTrack) {
       successCallFun(SocialResponse, email, firstName, lastName);
     }
-  }, [userEmail, userAddressData, userAddressError]);
+  }, [availAblePartnerTrack]);
 
   const successCallFun = async (
     response: any,

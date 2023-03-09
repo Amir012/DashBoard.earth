@@ -189,11 +189,9 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
         })
         .catch((e) => {
           setFaceBookLoading(false);
-          console.log("Facebook Error", e);
         });
     } catch (e) {
       setFaceBookLoading(false);
-      console.log("Error", e);
     }
   };
 
@@ -215,13 +213,43 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
   }, [email, password]);
 
   useEffect(() => {
-    if (socialLoginError?.toString() === "Error: ACCOUNT_NOT_EXISTS") {
+    if (
+      socialLoginError?.toString() ===
+      "Error: EMAIL_EXISTS_DIFF_SOCIALTYPE_GOOGLE"
+    ) {
+      alert("You already registered with this email address on Google");
+      reloadingFalse();
+    } else if (
+      socialLoginError?.toString() ===
+      "Error: EMAIL_EXISTS_DIFF_SOCIALTYPE_FACEBOOK"
+    ) {
+      alert("You already registered with this email address on Facebook");
+      reloadingFalse();
+    } else if (
+      socialLoginError?.toString() ===
+      "Error: EMAIL_EXISTS_DIFF_SOCIALTYPE_APPLE"
+    ) {
+      alert("You already registered with this email address on Apple");
+      reloadingFalse();
+    } else if (
+      socialLoginError?.toString() === "Error: SOCIALID_EXISTS_DIFF_EMAIL"
+    ) {
+      alert("You already registered with this email on other platform");
+      reloadingFalse();
+    } else if (socialLoginError?.toString() === "Error: ACCOUNT_NOT_EXISTS") {
       alert(
         LanguageTranslation("SOCIAL_LOG_IN_NO_ACCOUNT_SUB_TITLE", language)
       );
       navigation?.replace("SignUpSocialScreen");
     }
+    console.log(socialLoginError)
   }, [socialLoginError]);
+
+  const reloadingFalse = () => {
+    setGoogleLoading(false);
+    setFaceBookLoading(false);
+    setLoading(false);
+  };
 
   const appleLogin = async () => {
     let credential: any;
@@ -572,13 +600,13 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
 
   useEffect(() => {
     (async () => {
-      let simpleLogin = true;
+      let simpleLogin = false;
       let loginResponse: any = loginResponseSimple || socialLoginResponse;
       if (
         socialLoginResponse &&
-        !socialLoginResponse?.socialSignon?.result?.isNewUser
+        socialLoginResponse?.socialSignon?.result?.isNewUser
       ) {
-        simpleLogin = false;
+        simpleLogin = true;
       }
       if (loginResponse && !simpleLogin) {
         if (!socialLoginResponse) {
