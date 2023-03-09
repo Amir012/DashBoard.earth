@@ -1314,7 +1314,7 @@ export const GET_LOCAL_PARTNERS_DATA = gql`
       totalCount
       nodes {
         id
-        localeStrings{
+        localeStrings {
           name
           description
         }
@@ -1644,114 +1644,15 @@ export const GET_USER = gql`
 `;
 
 export const FILTERD_TRACKS_ACTION_LIST = gql`
-    query FilteredTrackActionsbyDataTags($datatags: [String],$userId: UUID, $location: GeoJSON) {
-      trackActions(filter: { dataTags: { overlaps: $datatags } }) {
-        totalCount
-        nodes {
-          id
-          trackId
-          track {
-            name
-          }
-          actionId
-          action {
-            userActions(
-              first: 2
-              orderBy: UPDATED_AT_DESC
-              condition: { userId: $userId }
-            ) {
-              nodes {
-                id
-                user {
-                  id
-                  displayName
-                  profilePicture
-                  userSetting {
-                    zip
-                  }
-                }
-                action {
-                  title
-                  selfVerifiable
-                }
-                verified
-                complete
-                rejected
-                actionStarted
-                updatedAt
-              }
-            }
-            id
-            photo
-            localeStrings{
-              name
-              description
-            }
-            name
-          }
-          dataTags
-        }
-      }
-      tracks(filter: {
-        or: [
-          { isBounds: { equalTo: false } }
-          { bounds: { contains: $location } }
-        ]
-        feedOrder: { isNull: false }
-        dataTags: { overlaps: $datatags }
-      })
-      {
-        totalCount
-        nodes {
-          partnerTrue: userTracks(
-            first: 4
-            orderBy: UPDATED_BY_ASC
-            condition: { isPartner: true }
-          ) {
-            totalCount
-            nodes {
-              id
-              user {
-                displayName
-                profilePicture
-              }
-            }
-          }
-          owner{
-            displayName
-          }
-          userTracks(
-            condition: { isPartner: false }
-            orderBy: CREATED_AT_DESC
-            first: 4
-            filter: { joinedAt: { isNull: false } }
-          ) {
-            totalCount
-            nodes {
-              id
-              user {
-                displayName
-                profilePicture
-              }
-            }
-          }
-          id
-          name
-          localeStrings {
-            description
-            name
-          }
-          photo
-          dataTags
-          feedOrder
-        }
-      }
-    }
-`;
-
-export const GET_ALL_ACTIONS = gql`
-  query getAllAction($userId: UUID) {
-    trackActions(first:10,orderBy:FEATURED_ORDER_ASC) {
+  query FilteredTrackActionsbyDataTags(
+    $datatags: [String]
+    $userId: UUID
+    $location: GeoJSON
+  ) {
+    trackActions(
+      filter: { dataTags: { overlaps: $datatags } }
+      orderBy: UPDATED_BY_DESC
+    ) {
       totalCount
       nodes {
         id
@@ -1760,33 +1661,140 @@ export const GET_ALL_ACTIONS = gql`
           name
         }
         actionId
-          action {
-            userActions(
-              first: 2
-              orderBy: UPDATED_AT_DESC
-              condition: { userId: $userId }
-            ) {
-              nodes {
+        action {
+          userActions(
+            first: 2
+            orderBy: UPDATED_AT_DESC
+            condition: { userId: $userId }
+          ) {
+            nodes {
+              id
+              user {
                 id
-                user {
-                  id
-                  displayName
-                  profilePicture
-                  userSetting {
-                    zip
-                  }
+                displayName
+                profilePicture
+                userSetting {
+                  zip
                 }
-                action {
-                  title
-                  selfVerifiable
-                }
-                verified
-                complete
-                rejected
-                actionStarted
-                updatedAt
               }
+              action {
+                title
+                selfVerifiable
+              }
+              verified
+              complete
+              rejected
+              actionStarted
+              updatedAt
             }
+          }
+          id
+          photo
+          localeStrings {
+            name
+            description
+          }
+          name
+        }
+        dataTags
+      }
+    }
+    tracks(
+      filter: {
+        or: [
+          { isBounds: { equalTo: false } }
+          { bounds: { contains: $location } }
+        ]
+        feedOrder: { isNull: false }
+        dataTags: { overlaps: $datatags }
+      }
+    ) {
+      totalCount
+      nodes {
+        partnerTrue: userTracks(
+          first: 4
+          orderBy: UPDATED_BY_ASC
+          condition: { isPartner: true }
+        ) {
+          totalCount
+          nodes {
+            id
+            user {
+              displayName
+              profilePicture
+            }
+          }
+        }
+        owner {
+          displayName
+        }
+        userTracks(
+          condition: { isPartner: false }
+          orderBy: CREATED_AT_DESC
+          first: 4
+          filter: { joinedAt: { isNull: false } }
+        ) {
+          totalCount
+          nodes {
+            id
+            user {
+              displayName
+              profilePicture
+            }
+          }
+        }
+        id
+        name
+        localeStrings {
+          description
+          name
+        }
+        photo
+        dataTags
+        feedOrder
+      }
+    }
+  }
+`;
+
+export const GET_ALL_ACTIONS = gql`
+  query getAllAction($userId: UUID) {
+    trackActions(first: 10, orderBy: FEATURED_ORDER_ASC) {
+      totalCount
+      nodes {
+        id
+        trackId
+        track {
+          name
+        }
+        actionId
+        action {
+          userActions(
+            first: 2
+            orderBy: UPDATED_AT_DESC
+            condition: { userId: $userId }
+          ) {
+            nodes {
+              id
+              user {
+                id
+                displayName
+                profilePicture
+                userSetting {
+                  zip
+                }
+              }
+              action {
+                title
+                selfVerifiable
+              }
+              verified
+              complete
+              rejected
+              actionStarted
+              updatedAt
+            }
+          }
           id
           name
           localeStrings {
@@ -1795,129 +1803,131 @@ export const GET_ALL_ACTIONS = gql`
             activityFeedText
           }
           photo
-          }
+        }
         dataTags
       }
     }
   }
 `;
 export const GET_Impact_Images = gql`
-query getImpactImage {
-  impacts(filter: {dataTags: {equalTo: "homepage-impact"}}) {
-    nodes {
-      image
+  query getImpactImage {
+    impacts(filter: { dataTags: { equalTo: "homepage-impact" } }) {
+      nodes {
+        image
+      }
     }
   }
-}
-  
 `;
-export const GET_All_Track_and_Action= gql`
-query TracksAndTrackActions($userId: UUID, $location: GeoJSON){
-  trackActions(first:10){
-    totalCount
-    nodes {
-      id
-      trackId
-      track {
-        name
+export const GET_All_Track_and_Action = gql`
+  query TracksAndTrackActions($userId: UUID, $location: GeoJSON) {
+    trackActions(first: 10) {
+      totalCount
+      nodes {
+        id
+        trackId
+        track {
+          name
+        }
+        actionId
+        action {
+          userActions(
+            first: 2
+            orderBy: UPDATED_AT_DESC
+            condition: { userId: $userId }
+          ) {
+            nodes {
+              id
+              user {
+                id
+                displayName
+                profilePicture
+                userSetting {
+                  zip
+                }
+              }
+              action {
+                title
+                selfVerifiable
+              }
+              verified
+              complete
+              rejected
+              actionStarted
+              updatedAt
+            }
+          }
+          id
+          photo
+          localeStrings {
+            name
+            description
+          }
+          name
+        }
+        dataTags
       }
-      actionId
-      action {
-        userActions(
-          first: 2
-          orderBy: UPDATED_AT_DESC
-          condition: { userId: $userId }
+    }
+    tracks(
+      filter: {
+        or: [
+          { isBounds: { equalTo: false } }
+          { bounds: { contains: $location } }
+        ]
+        feedOrder: { isNull: false }
+      }
+    ) {
+      totalCount
+      nodes {
+        partnerTrue: userTracks(
+          first: 4
+          orderBy: UPDATED_BY_ASC
+          condition: { isPartner: true }
         ) {
+          totalCount
           nodes {
             id
             user {
-              id
               displayName
               profilePicture
-              userSetting {
-                zip
-              }
             }
-            action {
-              title
-              selfVerifiable
+          }
+        }
+        owner {
+          displayName
+        }
+        userTracks(
+          condition: { isPartner: false }
+          orderBy: CREATED_AT_DESC
+          first: 4
+          filter: { joinedAt: { isNull: false } }
+        ) {
+          totalCount
+          nodes {
+            id
+            user {
+              displayName
+              profilePicture
             }
-            verified
-            complete
-            rejected
-            actionStarted
-            updatedAt
           }
         }
         id
-        photo
-        localeStrings{
+        name
+        localeStrings {
           name
           description
         }
-        name
+        photo
+        dataTags
+        feedOrder
       }
-      dataTags
     }
   }
-  tracks(filter: {
-      or: [
-        { isBounds: { equalTo: false } }
-        { bounds: { contains: $location } }
-      ]
-      feedOrder: { isNull: false }
-    }){
-    totalCount
-    nodes {
-      partnerTrue: userTracks(
-        first: 4
-        orderBy: UPDATED_BY_ASC
-        condition: { isPartner: true }
-      ) {
-        totalCount
-        nodes {
-          id
-          user {
-            displayName
-            profilePicture
-          }
-        }
-      }
-      owner{
-        displayName
-      }
-      userTracks(
-        condition: { isPartner: false }
-        orderBy: CREATED_AT_DESC
-        first: 4
-        filter: { joinedAt: { isNull: false } }
-      ) {
-        totalCount
-        nodes {
-          id
-          user {
-            displayName
-            profilePicture
-          }
-        }
-      }
-      id
-      name
-      localeStrings {
-        name
-        description
-      }
-      photo
+`;
+export const GET_SpacificTrackOrder = gql`
+  query getSpacificTrackOrder($trackId: UUID!) {
+    track(id: $trackId) {
       dataTags
       feedOrder
     }
   }
-}`;
-export const GET_SpacificTrackOrder=gql`
-query getSpacificTrackOrder($trackId:UUID!) {
-  track(id: $trackId) {
-    
-    dataTags
-    feedOrder
-  }
-}`
+`;

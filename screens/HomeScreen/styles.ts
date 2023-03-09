@@ -20,7 +20,7 @@ export const styles = StyleSheet.create({
   HomeContainer: {
     flexDirection: "row",
     justifyContent: "space-between",
-    marginTop: 55,
+    marginTop: 20,
     paddingHorizontal: 20,
     alignItems: "center",
     marginBottom:10

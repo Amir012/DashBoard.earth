@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { View, Text, FlatList, TouchableOpacity } from "react-native";
+import { View, Text, FlatList, TouchableOpacity, Platform } from "react-native";
 import { styles } from "./styles";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import {
@@ -589,7 +589,9 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
 
   return (
     <View style={styles.morePathMain}>
+       <View style={{marginTop:Platform.OS == 'ios'&&  35}} >
       <ScrollView showsVerticalScrollIndicator={false}>
+       
         <View style={styles.HomeContainer}>
           <Text style={styles.featured}>
             {LanguageTranslation("HOME_FEATURED", language)}
@@ -650,7 +652,9 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
             />
           </View>
         </View>
+     
       </ScrollView>
+         </View>
     </View>
   );
 };
