@@ -7,7 +7,7 @@ import { LanguageTranslation } from 'utils/LanguageData';
 import { styles } from './styles';
 import { useRecoilState, useRecoilValue } from 'recoil';
 import { FromYouTab, LanguageData } from 'services/state';
-
+import global from '../../services/global';
 interface Props {
   route: any;
   navigation: any;
@@ -21,7 +21,30 @@ const DefaultCongratsScreen: React.FC<Props> = ({ route, navigation }) => {
     if (fromYouTab) {
       navigation.goBack();
     } else {
-      navigation.navigate('ProgramsDetail', { trackId });
+        if(global.navigation_tap==="HomeScreen"){
+          navigation.replace("Root", {
+            screen: global.navigation_tap,
+            params:{
+              screen:global.navigation_tap, 
+            }
+          });
+        }
+        else if(global.navigation_tap==="PathDiscoverScreen"){
+          navigation.replace("Root", {
+            screen: LanguageTranslation("Me", language) || "Me",
+            params: {
+              screen: "ProgramsDetail",
+              params: {
+                trackId: trackId,
+                // ownerId: orgId,
+                trackItem: "",
+              },
+            },
+          });
+        }
+        else{
+          navigation.navigate(global.navigation_tap)
+        } 
     }
   };
 

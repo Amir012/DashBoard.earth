@@ -10,7 +10,7 @@ import Markdown from 'react-native-markdown-display';
 import { FromYouTab, LanguageData } from 'services/state';
 import { default as ProgressImage } from 'react-native-image-progress';
 import { ActivityIndicator } from 'react-native-paper';
-
+import global from "services/global"
 interface Props {}
 
 const RegisterSuccessScreen: React.FC<Props> = ({ navigation, route }) => {
@@ -26,7 +26,11 @@ const RegisterSuccessScreen: React.FC<Props> = ({ navigation, route }) => {
   const backNavigation = () => {
     if (fromYouTab) {
       navigation.navigate('TreeActionScreen', { id: actionId });
-    } else {
+    }
+    else if(global.navigation_tap==="PathDiscoverScreen"){
+      navigation.navigate("ActionScreenNew",{id:actionId})
+    }
+    else {
       navigation.navigate('ActionScreen', { id: actionId });
     }
   };

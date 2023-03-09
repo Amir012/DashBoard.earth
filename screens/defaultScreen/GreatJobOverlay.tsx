@@ -40,6 +40,13 @@ const GreatJobOverlay: React.FC<Props> = ({ navigation, route }) => {
         setFromYouTab(false);
       } else {
         global.meTabClicked = true;
+        if(global.navigation_tap==="HomeScreen" ){
+        navigation.replace("Root", {
+          screen: global.navigation_tap,
+          
+        });
+      }
+      else if(global.navigation_tap==="PathDiscoverScreen"){
         navigation.replace("Root", {
           screen: LanguageTranslation("Me", language) || "Me",
           params: {
@@ -52,6 +59,10 @@ const GreatJobOverlay: React.FC<Props> = ({ navigation, route }) => {
           },
         });
       }
+      else{
+        navigation.navigate(global.navigation_tap);
+      } 
+  }  
     } else {
       setUserAction(true);
       navigation.navigate("ProgramDiscoveryList");

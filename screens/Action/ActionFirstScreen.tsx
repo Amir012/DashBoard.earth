@@ -19,7 +19,7 @@ import TreeListComponent from "./../HomeScreen/TreeListComponent";
 import TagsComponent from "./../HomeScreen/TagsComponent";
 import MorePathdummy from "./Morepathdummy";
 import { useFocusEffect } from "@react-navigation/native";
-
+import global from "services/global";
 interface Props {
   navigation: any;
   route: any;
@@ -136,6 +136,7 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
           allActionLoading={trackActionLoading}
           tracksList={actionList}
           navigation={navigation}
+          screen={"ActionFirstScreen"}
         />
         <View style={styles.Sction}>
           <Text style={styles.actions}>
@@ -156,7 +157,7 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
         <MorePathdummy
           allTracksLoading={trackActionLoading}
           actionList={tracksList}
-          navigation={navigation}
+          navigation={navigation}       
         />
       </ScrollView>
     </View>

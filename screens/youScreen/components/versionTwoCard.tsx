@@ -19,14 +19,14 @@ const VersionTwoCard: React.FC<Props> = ({ onPressSavedAction, onPressAction }) 
     <View>
       <ScrollView>
       <CustomYouButton
-        containerStyle={{ marginTop: -10 }}
+        containerStyle={{ marginTop: 20 }}
         source={require('../../../assets/images/savedAction.png')}
         title={LanguageTranslation('saved_actions', language[0])}
         description={LanguageTranslation('SAVED_ACTIONS_SUBTITLE', language[0])}
         onPress={onPressSavedAction}
       />
       <CustomYouButton
-        containerStyle={{ marginTop: 39, backgroundColor: Colors.secondrySkyGround }}
+        containerStyle={{ marginTop: 20, backgroundColor: Colors.secondrySkyGround }}
         source={require('../../../assets/images/Bookmark.png')}
         title={LanguageTranslation('ACTIONS_YOU_HAVE_TAKEN', language[0])}
         description={LanguageTranslation('ACTIONS_YOU_HAVE_TAKEN_SUBTITLE', language[0])}

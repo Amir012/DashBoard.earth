@@ -22,6 +22,7 @@ import {
 import { LanguageTranslation } from "utils/LanguageData";
 import { countValue } from "screens/ProgramsDetailView/ProgramRefectorFunction";
 import { NiceJobQuantitativeMdStyles, styles } from "./styles";
+import global from 'services/global'
 interface Props {
   route: any;
   navigation: any;
@@ -73,7 +74,32 @@ const NiceJobCongrats: React.FC<Props> = ({ navigation, route }) => {
         navigation.goBack();
         setFromYouTab(false);
       } else {
-        navigation.replace("ActionFirstScreen", {ownerId, trackId });
+        if(global.navigation_tap==="HomeScreen"){
+          navigation.replace("Root", {
+            screen: global.navigation_tap,
+            param:{
+              ownerId,
+              trackId,
+            }
+          });
+        }
+        else if(global.navigation_tap==="PathDiscoverScreen"){
+          navigation.replace("Root", {
+            screen: LanguageTranslation("Me", language) || "Me",
+            params: {
+              screen: "ProgramsDetail",
+              params: {
+                trackId: trackId,
+                // ownerId: orgId,
+                trackItem: "",
+              },
+            },
+          });
+        }
+        else{
+          navigation.replace(global.navigation_tap, {ownerId, trackId });
+        } 
+        
       }
     } else {
       setUserAction(true);

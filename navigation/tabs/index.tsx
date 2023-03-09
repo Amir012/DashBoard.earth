@@ -109,7 +109,6 @@ export default function BottomTabNavigator({ navigation }) {
           component={HomeScreen}
           listeners={() => ({
             tabPress: () => {
-              navigation.navigate("Homescreen");
               analytics.track("home_tab_tapped", {
                 
               });
