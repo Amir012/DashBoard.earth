@@ -13,7 +13,7 @@ export const styles = StyleSheet.create({
     color: Colors.boldBlue,
     fontFamily: "gilroy-bold",
     fontSize: 20,
-    textTransform: "uppercase",
+    textTransform: "none",
     paddingHorizontal: 10,
   },
   congratsHeaderTitle: {
