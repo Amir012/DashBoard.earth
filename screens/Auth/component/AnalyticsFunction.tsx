@@ -25,7 +25,6 @@ export const actionItemAnalytics = (
       branch_first_session: parmalist["+is_first_session"] ? true : false,
     },
   });
-  if (parmalist["+is_first_session"] === true) {
     analytics?.getPeople()?.set({
       branch_feature: parmalist["~feature"] || "",
       branch_channel: parmalist["~channel"] || "",
@@ -39,7 +38,6 @@ export const actionItemAnalytics = (
       branch_campaign: parmalist["~campaign"] || "",
       branch_tags: parmalist["~tags"] || "",
     });
-  }
 };
 
 export const branchLinkFollowed = (

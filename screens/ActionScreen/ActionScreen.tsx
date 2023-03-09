@@ -476,10 +476,9 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         impact_unit: imapcts?.impact?.impactUnit?.name || "",
         impact_unit_value: imapcts?.impact?.unitValue || "",
         impact_description: imapcts?.impact?.description || "",
-        track_action_order:data?.trackAction?.trackOrder,
-        track_action_data_tags:data?.trackAction?.dataTags,
-        // previous_screen:,
-        track_action_featured_order:data?.trackAction?.featuredOrder,
+        track_action_data_tags: data?.action?.trackActions?.nodes?.length> 0 ? data?.action?.trackActions?.nodes[0]?.dataTags: [],
+        track_action_order: data?.action?.trackActions?.nodes?.length> 0 ? data?.action?.trackActions?.nodes[0]?.trackOrder: "",
+        track_action_featured_order: data?.action?.trackActions?.nodes?.length> 0 ? data?.action?.trackActions?.nodes[0]?.featuredOrder: "",
       });
       Segment?.cio?.track(loggedInUserId, {
         name: "action_opened",
@@ -499,10 +498,9 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
           impact_unit: imapcts?.impact?.impactUnit?.name || "",
           impact_unit_value: imapcts?.impact?.unitValue || "",
           impact_description: imapcts?.impact?.description || "",
-          track_action_order:data?.trackAction?.trackOrder,
-          track_action_data_tags:data?.trackAction?.dataTags,
-          // previous_screen:,
-          track_action_featured_order:data?.trackAction?.featuredOrder,
+          track_action_data_tags: data?.action?.trackActions?.nodes?.length> 0 ? data?.action?.trackActions?.nodes[0]?.dataTags: [],
+          track_action_order: data?.action?.trackActions?.nodes?.length> 0 ? data?.action?.trackActions?.nodes[0]?.trackOrder: "",
+          track_action_featured_order: data?.action?.trackActions?.nodes?.length> 0 ? data?.action?.trackActions?.nodes[0]?.featuredOrder: "",
         },
       });
       setActionDetailOpen(true);

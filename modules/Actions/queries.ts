@@ -86,15 +86,20 @@ export const ACTION_DETAILS = gql`
         displayName
       }
     }
-    trackAction(id:$trackId){
-      featuredOrder
-      dataTags
-      trackOrder
-    }
     action(id: $actionId) {
       objectTypeId
       objectType {
         name
+      }
+      trackActions(condition:{actionId: $actionId}) {
+        nodes {
+          featuredOrder
+          trackOrder
+          dataTags
+          track {
+            name
+          }
+        }
       }
       isRecurring
       url
