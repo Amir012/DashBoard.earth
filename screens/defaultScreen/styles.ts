@@ -9,6 +9,13 @@ export const styles = StyleSheet.create({
     marginTop: 25,
     backgroundColor: Colors.boldBlue,
   },
+  MoreInfoText: {
+    color: Colors.boldBlue,
+    fontFamily: "gilroy-bold",
+    fontSize: 20,
+    textTransform: "uppercase",
+    paddingHorizontal: 10,
+  },
   congratsHeaderTitle: {
     marginTop: 45,
     color: Colors.warmNaturalType,

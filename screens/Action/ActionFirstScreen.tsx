@@ -42,6 +42,8 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
   useEffect(() => {
     if (route?.params?.idValue) {
       setDataTagsList([route?.params?.idValue]);
+    } else {
+      setDataTagsList([]);
     }
   }, [route]);
 
