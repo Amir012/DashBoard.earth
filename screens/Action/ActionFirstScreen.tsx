@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { View, Text, ScrollView, TouchableOpacity } from "react-native";
+import { View, Text, ScrollView, TouchableOpacity,Platform } from "react-native";
 import { styles } from "../Action/styles";
 import BackArrow from "assets/svg/back-dark.svg";
 import { useLazyQuery, useQuery } from "@apollo/client";
@@ -110,25 +110,52 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
 
   return (
     <View style={styles.morePathMain}>
-      <ScrollView showsVerticalScrollIndicator={false}>
-        <TouchableOpacity
-          onPress={() => {
-            navigation.navigate("Home");
-          }}
-          style={styles.backButton}
-        >
-          <BackArrow />
-        </TouchableOpacity>
-        <View>
-          <TagsComponent
-            onPress={setDataTags}
-            dataTagsList={dataTagsList}
+       <ScrollView showsVerticalScrollIndicator={false}>
+      <View style={{ marginTop: Platform.OS == "ios" && 35 }}>
+       
+          <TouchableOpacity
+            onPress={() => {
+              navigation.navigate("Home");
+            }}
+            style={styles.backButton}
+          >
+            <BackArrow />
+          </TouchableOpacity>
+          <View>
+            <TagsComponent
+              onPress={setDataTags}
+              dataTagsList={dataTagsList}
+              navigation={navigation}
+            />
+          </View>
+          <View style={styles.InerContainerActionFirst}>
+            <Text style={styles.actions}>
+              {LanguageTranslation("ACTIONS_ACTIONS", language)}
+            </Text>
+            <Text>
+              {LanguageTranslation("ACTIONS_ACTIONS_DESCRIPTION", language)}
+            </Text>
+          </View>
+          <TreeListComponent
+            allActionLoading={trackActionLoading}
+            tracksList={actionList}
             navigation={navigation}
           />
-        </View>
-        <View style={styles.InerContainerActionFirst}>
-          <Text style={styles.actions}>
-            {LanguageTranslation("ACTIONS_ACTIONS", language)}
+          <View style={styles.Sction}>
+            <Text style={styles.actions}>
+              {LanguageTranslation("ACTIONS_PATHS", language)}
+            </Text>
+            <Text
+              style={styles.seeall}
+              onPress={() => {
+                navigation.navigate("PathDiscoverScreen");
+              }}
+            >
+              {LanguageTranslation("HOME_VIEWALL_BUTTON", language)}
+            </Text>
+          </View>
+          <Text style={styles.details}>
+            {LanguageTranslation("ACTIONS_PATHS_DESCRIPTION", language)}
           </Text>
           <Text>
             {LanguageTranslation("ACTIONS_ACTIONS_DESCRIPTION", language)}
