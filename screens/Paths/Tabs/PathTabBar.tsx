@@ -13,6 +13,7 @@ import Colors from "constants/Colors";
 import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
 import { LanguageTranslation } from "utils/LanguageData";
+import { useFocusEffect } from "@react-navigation/native";
 
 interface TabItemProps {
   title: string;
@@ -101,12 +102,19 @@ const PathTabBar: React.FC<TabProps> = ({
     "PATHS_NAVIGATION_ALL_PATHS",
     language
   );
-
+  useFocusEffect(
+    React.useCallback(() => {
+      if(route?.params?.switchTab){
+        setSelectedTab(TABS.MOREPATHS);
+      }
+    }, [route])
+  );
+  
   useEffect(() => {
     if (initialPath === true) {
       handleMemberPress();
     }
-  }, []);
+  }, [initialPath]);
 
   useEffect(() => {
     if (route?.params?.child?.trackId && deeplinkModalValue === false) {
@@ -126,13 +134,13 @@ const PathTabBar: React.FC<TabProps> = ({
     setSelectedTab(TABS.MOREPATHS);
   };
   const handleMemberPress = () => {
-    setSelectedTab(TABS.MYPATHS);
+      setSelectedTab(TABS.MYPATHS);
   };
 
   return (
     <>
       <View style={styles.container}>
-        <TabItem
+        <TabItem 
           isActive={selectedTab === TABS.MYPATHS}
           title={LanguageTranslation("MY_PROGRAMS", language)}
           onPress={handleMemberPress}

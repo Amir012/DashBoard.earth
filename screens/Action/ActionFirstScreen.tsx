@@ -149,7 +149,7 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
           <Text
             style={styles.seeall}
             onPress={() => {
-              navigation.navigate("PathDiscoverScreen");
+              navigation.navigate("PathDiscoverScreen", { switchTab: true });
             }}
           >
             {LanguageTranslation("HOME_VIEWALL_BUTTON", language)}
