@@ -56,7 +56,6 @@ import { analytics } from "services/analytics";
 import { LanguageTranslation } from "utils/LanguageData";
 import { useIsFocused } from "@react-navigation/native";
 import { useFocusEffect } from "@react-navigation/native";
-import { branchLinkFollowed } from "screens/Auth/component/AnalyticsFunction";
 import BackArrow from "assets/svg/back-dark.svg";
 import Colors from "constants/Colors";
 interface Props {
@@ -371,15 +370,6 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
   useEffect(() => {
     if (hasBranchDeepLinkValue === false) {
       (async () => {
-        if (loggedInUserId && !global?.pathLinkFollowed) {
-          global.pathLinkFollowed = true;
-          branchLinkFollowed(
-            ParamsList,
-            loggedInUserId,
-            loggedInUserEmail,
-            Segment
-          );
-        }
         let trackIdIS = ParamsList?.trackId;
         if (ParamsList?.trackId || ParamsList?.orgHomePage) {
           await getUserTrack({ variables: { userId: loggedInUserId } });

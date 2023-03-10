@@ -44,7 +44,6 @@ import Colors from "constants/Colors";
 import * as Notifications from "expo-notifications";
 import NetInfo from "@react-native-community/netinfo";
 import {
-  branchLinkFollowed,
   branchLinkFollowedAnonymous,
 } from "screens/Auth/component/AnalyticsFunction";
 import { useSegment } from "hooks/useSegment";
