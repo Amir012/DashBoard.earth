@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from "react";
 import {
   Text,
   View,
@@ -7,24 +7,34 @@ import {
   TouchableOpacity,
   NativeSyntheticEvent,
   NativeScrollEvent,
-} from 'react-native';
-import { mdStyles, styles } from './styles';
-import Markdown from 'react-native-markdown-display';
-import { LanguageTranslation } from 'utils/LanguageData';
-import { useRecoilValue } from 'recoil';
-import { LanguageData, LoggedInUserId } from 'services/state';
-import { AntDesign } from '@expo/vector-icons';
-import Arrow_Vector from 'assets/svg/arrow_vector.svg';
-import CustomYouButton from './CustomYouButton';
-import Colors from 'constants/Colors';
-import { countValue } from 'screens/ProgramsDetailView/ProgramRefectorFunction';
-import TitleText from 'components/TitleText';
-import Typography from 'constants/Typography';
-import ArrowRight from 'assets/svg/arrow-right-new.svg';
-import VersionThreeCard from './versionThreeCard';
-import { useSegment } from 'hooks/useSegment';
-import { analytics } from 'services/analytics';
-import { getColorForThirdIndex, getImpactDiscription, getImpactDiscription1_, getIMpactTag1_1List, getImpactType, getImpactUnitValue, getImpactUnitValue1_2, getImpactUnitValue1_3, setMoreInfofunc } from '../hooks/youScreenFun';
+} from "react-native";
+import { mdStyles, styles } from "./styles";
+import Markdown from "react-native-markdown-display";
+import { LanguageTranslation } from "utils/LanguageData";
+import { useRecoilValue } from "recoil";
+import { LanguageData, LoggedInUserId } from "services/state";
+import { AntDesign } from "@expo/vector-icons";
+import Arrow_Vector from "assets/svg/arrow_vector.svg";
+import CustomYouButton from "./CustomYouButton";
+import Colors from "constants/Colors";
+import { countValue } from "screens/ProgramsDetailView/ProgramRefectorFunction";
+import TitleText from "components/TitleText";
+import Typography from "constants/Typography";
+import ArrowRight from "assets/svg/arrow-right-new.svg";
+import VersionThreeCard from "./versionThreeCard";
+import { useSegment } from "hooks/useSegment";
+import { analytics } from "services/analytics";
+import {
+  getColorForThirdIndex,
+  getImpactDiscription,
+  getImpactDiscription1_,
+  getIMpactTag1_1List,
+  getImpactType,
+  getImpactUnitValue,
+  getImpactUnitValue1_2,
+  getImpactUnitValue1_3,
+  setMoreInfofunc,
+} from "../hooks/youScreenFun";
 
 interface Props {
   onPressSavedAction: any;
@@ -32,8 +42,8 @@ interface Props {
   impactData1_1: any;
   impactData1_2: any;
   impactData1_3: any;
-  impactData: any
-  handlePressMyPath:any;
+  impactData: any;
+  handlePressMyPath: any;
 }
 
 const YouImpactDetailScreen: React.FC<Props> = ({
@@ -56,8 +66,8 @@ const YouImpactDetailScreen: React.FC<Props> = ({
   }, [impactData]);
 
   const moveTonextIndex = () => {
-    analytics.track('you_impact_card_swipte');
-    Segment?.cio?.track(loggedInUserId, { name: 'you_impact_card_swipte' });
+    analytics.track("you_impact_card_swipte");
+    Segment?.cio?.track(loggedInUserId, { name: "you_impact_card_swipte" });
     if (flatlistIndex < impactDataList?.length - 1) {
       ref.current?.scrollToIndex({
         index: flatlistIndex + 1,
@@ -77,23 +87,23 @@ const YouImpactDetailScreen: React.FC<Props> = ({
     []
   );
   const handleSwipeAnalytics = () => {
-    analytics.track('you_impact_card_swipte');
-    Segment?.cio?.track(loggedInUserId, { name: 'you_impact_card_swipte' });
+    analytics.track("you_impact_card_swipte");
+    Segment?.cio?.track(loggedInUserId, { name: "you_impact_card_swipte" });
   };
   return (
     <View>
       {impactDataList?.length > 0 ? (
         <View style={styles.versionThreeGifView}>
           <Image
-            style={{ height: '100%', width: '100%', borderRadius: 15 }}
-            resizeMode='contain'
-            source={require('../../../assets/images/Gif.gif')}
+            style={{ height: "100%", width: "100%", borderRadius: 15 }}
+            resizeMode="contain"
+            source={require("../../../assets/images/Gif.gif")}
           />
         </View>
       ) : null}
       {impactDataList?.length > 0 ? (
         <>
-        <View style={styles.listHeaderComponent}>
+          <View style={styles.listHeaderComponent}>
             <Text style={styles.versionThreeTitle}>
               {LanguageTranslation("YOUR_IMPACTS", language)}
             </Text>
@@ -101,7 +111,7 @@ const YouImpactDetailScreen: React.FC<Props> = ({
               {LanguageTranslation("YOUR_IMPACT_TEXT", language)}
             </Text>
           </View>
-          <View style={{ flexDirection: 'row' }}>
+          <View style={{ flexDirection: "row" }}>
             <FlatList
               ref={ref}
               onScrollBeginDrag={handleSwipeAnalytics}
@@ -128,47 +138,53 @@ const YouImpactDetailScreen: React.FC<Props> = ({
                       {getImpactUnitValue(item)}
                     </Text>
                     <Text style={styles.impectDes}>
-                      {getImpactDiscription(item, 'discription')}
+                      {getImpactDiscription(item, "discription")}
                     </Text>
                     <View style={styles.impactHorizontalBorderOne} />
                     {getImpactUnitValue1_2(item, impactData1_2) > 0 ||
-                      getImpactUnitValue1_3(item, impactData1_3) > 0 ? (
+                    getImpactUnitValue1_3(item, impactData1_3) > 0 ? (
                       <View>
                         <Text style={styles.impactThemeText}>
-                          {LanguageTranslation(
-                            'THATS_EQUIVALENT_TO',
-                            language
-                          )}
+                          {LanguageTranslation("THATS_EQUIVALENT_TO", language)}
                         </Text>
                         <View style={styles.impactHorizontalBorderOne} />
                         <View style={styles.impactRowView}>
                           <View style={styles.BoxStyle}>
-                            {getImpactUnitValue1_2(item, impactData1_2) > 0 &&
+                            {getImpactUnitValue1_2(item, impactData1_2) > 0 && (
                               <>
                                 <TitleText style={[styles.impact1_2]}>
                                   {getImpactUnitValue1_2(item, impactData1_2)}
                                 </TitleText>
                                 <TitleText
-                                  style={[styles.smallTextTilte, Typography.Label]}
+                                  style={[
+                                    styles.smallTextTilte,
+                                    Typography.Label,
+                                  ]}
                                   numberOfLines={2}
                                 >
-                                  {getImpactDiscription1_('2', item)}
+                                  {getImpactDiscription1_("2", item)}
                                 </TitleText>
-                              </>}
+                              </>
+                            )}
                           </View>
                           <View style={styles.impactVerticalBorderOne} />
                           <View style={styles.BoxStyle}>
-                            {getImpactUnitValue1_3(item, impactData1_3) > 0 &&
+                            {getImpactUnitValue1_3(item, impactData1_3) > 0 && (
                               <>
                                 <TitleText style={[styles.impact1_3]}>
                                   {getImpactUnitValue1_3(item, impactData1_3)}
                                 </TitleText>
                                 <TitleText
-                                  style={[styles.smallTextTilte, Typography.Label]}
-                                  numberOfLines={2}>
-                                  {getImpactDiscription1_('3', item)}
+                                  style={[
+                                    styles.smallTextTilte,
+                                    Typography.Label,
+                                  ]}
+                                  numberOfLines={2}
+                                >
+                                  {getImpactDiscription1_("3", item)}
                                 </TitleText>
-                              </>}
+                              </>
+                            )}
                           </View>
                         </View>
                       </View>
@@ -182,22 +198,33 @@ const YouImpactDetailScreen: React.FC<Props> = ({
                     )}
                     <View style={styles.impactHorizontalBorderTwo} />
                     <TouchableOpacity
-                      onPress={() => { setImpactDataList(setMoreInfofunc(index, item, impactData, analytics, Segment, loggedInUserId)) }}
-                      style={{ flexDirection: 'row', justifyContent: 'center' }}
+                      onPress={() => {
+                        setImpactDataList(
+                          setMoreInfofunc(
+                            index,
+                            item,
+                            impactData,
+                            analytics,
+                            Segment,
+                            loggedInUserId
+                          )
+                        );
+                      }}
+                      style={{ flexDirection: "row", justifyContent: "center" }}
                     >
                       <Text style={styles.moreInfo}>
-                        {LanguageTranslation('MORE_INFO', language)}
+                        {LanguageTranslation("MORE_INFO", language)}
                       </Text>
                       {!item?.show ? (
                         <AntDesign
                           style={styles.dropdownIcon}
-                          name='down'
+                          name="down"
                           size={20}
                         />
                       ) : (
                         <AntDesign
                           style={styles.dropdownIcon}
-                          name='up'
+                          name="up"
                           size={20}
                         />
                       )}
@@ -206,48 +233,56 @@ const YouImpactDetailScreen: React.FC<Props> = ({
                       <>
                         <Text style={styles.moreInfoDes}>
                           {LanguageTranslation(
-                            'YOU_PAGE_IMPACT_MORE_INFO_TEXT',
+                            "YOU_PAGE_IMPACT_MORE_INFO_TEXT",
                             language
                           )}
                         </Text>
-                        {getIMpactTag1_1List(item, impactData1_1)?.map((item) => {
-                          return (
-                            <View key={item?.id}>
-                              {countValue(
-                                item?.impactUnitValue
-                              ) !== 0 ?
-                                <>
-                                  <Text style={styles.actionName}>
-                                    {item?.actionTitle}
-                                  </Text>
-                                  <View style={styles.impactRowView1_1}>
-                                    <TitleText style={[styles.youImpact1_2, { fontSize: 26 }]}>
-                                      {countValue(
-                                        item?.impactUnitValue
-                                      )}
-                                    </TitleText>
-                                    <View style={styles.impactVerticalBorderOne} />
-                                    <TitleText
-                                      style={[
-                                        styles.smallTextTilte1_1,
-                                        Typography.Label,
-                                      ]}
-                                      numberOfLines={2}
-                                    >
-                                      {item?.impact?.description}
-                                    </TitleText>
-                                  </View>
-                                  <View style={styles.sourceImpact}>
-                                    <Arrow_Vector />
-                                    <Markdown style={mdStyles}>
-                                      {item?.impact?.richDescription || ''}
-                                    </Markdown>
-                                  </View>
-                                  <View style={styles.impactHorizontalBorderOne} />
-                                </> : null}
-                            </View>
-                          );
-                        })}
+                        {getIMpactTag1_1List(item, impactData1_1)?.map(
+                          (item) => {
+                            return (
+                              <View key={item?.id}>
+                                {countValue(item?.impactUnitValue) !== 0 ? (
+                                  <>
+                                    <Text style={styles.actionName}>
+                                      {item?.actionTitle}
+                                    </Text>
+                                    <View style={styles.impactRowView1_1}>
+                                      <TitleText
+                                        style={[
+                                          styles.youImpact1_2,
+                                          { fontSize: 26 },
+                                        ]}
+                                      >
+                                        {countValue(item?.impactUnitValue)}
+                                      </TitleText>
+                                      <View
+                                        style={styles.impactVerticalBorderOne}
+                                      />
+                                      <TitleText
+                                        style={[
+                                          styles.smallTextTilte1_1,
+                                          Typography.Label,
+                                        ]}
+                                        numberOfLines={2}
+                                      >
+                                        {item?.impact?.description}
+                                      </TitleText>
+                                    </View>
+                                    <View style={styles.sourceImpact}>
+                                      <Arrow_Vector />
+                                      <Markdown style={mdStyles}>
+                                        {item?.impact?.richDescription || ""}
+                                      </Markdown>
+                                    </View>
+                                    <View
+                                      style={styles.impactHorizontalBorderOne}
+                                    />
+                                  </>
+                                ) : null}
+                              </View>
+                            );
+                          }
+                        )}
                       </>
                     ) : null}
                   </View>
@@ -261,24 +296,36 @@ const YouImpactDetailScreen: React.FC<Props> = ({
             </View>
           </View>
         </>
-      ) : null}
+      ) : (
+        <View style={styles.listHeaderComponent}>
+          <Text style={styles.versionThreeTitle}>
+            {LanguageTranslation("YOUR_IMPACTS", language)}
+          </Text>
+          <Text style={styles.versionThreeDes}>
+            When actions you are taking in the app, data about your impact will
+            be shown here. Check this space to see your impact grow!
+            {/* {LanguageTranslation("YOUR_IMPACT_TEXT", language)} */}
+          </Text>
+        </View>
+      )}
       <View
         style={{ backgroundColor: Colors.warmNaturalType, marginVertical: 40 }}
       >
-        <CustomYouButton containerStyle={{ marginTop: 20, backgroundColor: Colors.secondrySkyGround, }}
-                  source={require('../../../assets/images/Bookmark.png')}
-                  title={"My Paths"} //its a hard code data
-                  description={'See all the the paths you’ve joined '}
-                  onPress={handlePressMyPath}
-                />
+        <CustomYouButton
+          containerStyle={{
+            marginTop: 20,
+            backgroundColor: Colors.secondrySkyGround,
+          }}
+          source={require("../../../assets/images/Bookmark.png")}
+          title={"My Paths"} //its a hard code data
+          description={"See all the the paths you’ve joined "}
+          onPress={handlePressMyPath}
+        />
         <CustomYouButton
           containerStyle={{ marginTop: 20 }}
-          source={require('../../../assets/images/savedAction.png')}
-          title={LanguageTranslation('saved_actions', language)}
-          description={LanguageTranslation(
-            'SAVED_ACTIONS_SUBTITLE',
-            language
-          )}
+          source={require("../../../assets/images/savedAction.png")}
+          title={LanguageTranslation("saved_actions", language)}
+          description={LanguageTranslation("SAVED_ACTIONS_SUBTITLE", language)}
           onPress={onPressSavedAction}
         />
         <CustomYouButton
@@ -286,10 +333,10 @@ const YouImpactDetailScreen: React.FC<Props> = ({
             marginTop: 20,
             backgroundColor: Colors.secondrySkyGround,
           }}
-          source={require('../../../assets/images/Bookmark.png')}
-          title={LanguageTranslation('ACTIONS_YOU_HAVE_TAKEN', language)}
+          source={require("../../../assets/images/Bookmark.png")}
+          title={LanguageTranslation("ACTIONS_YOU_HAVE_TAKEN", language)}
           description={LanguageTranslation(
-            'ACTIONS_YOU_HAVE_TAKEN_SUBTITLE',
+            "ACTIONS_YOU_HAVE_TAKEN_SUBTITLE",
             language
           )}
           onPress={onPressAction}
