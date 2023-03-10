@@ -113,7 +113,6 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
     { data: SocialResponse, error: socialLoginError },
   ]: any = useMutation<LoginResponse>(SOCIAL_LOGIN_NEW);
 
-
   const [userAddress, { data: userAddressData, error: userAddressError }] =
     useLazyQuery(GET_USER_ADDRESS, {
       fetchPolicy: "network-only",
@@ -199,6 +198,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         last_name: userData?.getCurrentUser?.userSetting?.lastName,
         email: email,
       });
+      notificationPrompt(userData?.getCurrentUser?.id);
       availablePath({
         variables: {
           location: {
@@ -212,6 +212,38 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   }, [locationData, locationLoading, userData]);
 
+  const notificationPrompt = async (userID: any) => {
+    let permission: any;
+    let token: any = "";
+    let platform: any = Platform.OS;
+    if (!__DEV__) {
+      try {
+        permission = await Notifications?.requestPermissionsAsync();
+        token = (await Notifications?.getDevicePushTokenAsync()).data;
+      } catch (error) {}
+    }
+    if (permission?.status === "granted") {
+      analytics.getPeople().set({ notifications_setting: "yes" });
+      Segment?.cio?.identify(userID, {
+        notifications_setting: "yes",
+        push_token: token || "",
+        email: email,
+      });
+      if (token !== "") {
+        Segment?.cio?.addDevice(userID, token, platform, {
+          primary: true,
+        });
+      }
+    } else if (permission?.status === "denied") {
+      analytics.getPeople().set({ notifications_setting: "no" });
+      Segment?.cio?.identify(userID, {
+        notifications_setting: "no",
+        push_token: token || "",
+        email: email,
+      });
+    }
+  };
+
   useEffect(() => {
     (async () => {
       let loginResponse: any = SocialResponse;
@@ -220,9 +252,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           setLoading(false);
           alert("Error" + " Invalid email or password");
           return;
-        } else if (
-          !loginResponse?.socialSignon?.result?.apitoken
-        ) {
+        } else if (!loginResponse?.socialSignon?.result?.apitoken) {
           setLoading(false);
           alert("Error" + " Invalid email or password");
           return;
@@ -255,37 +285,6 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         });
         setUserId(userId);
         setUserEmail(email);
-        let permission: any;
-        let token: any = "";
-        let platform: any = Platform.OS;
-        if (!__DEV__) {
-          try {
-            permission = await Notifications?.requestPermissionsAsync();
-            console.log(permission, " permission");
-            token = (await Notifications?.getDevicePushTokenAsync()).data;
-            console.log(token, " token");
-          } catch (error) {
-            console.log(token, " token");
-          }
-        }
-        if (permission?.status === "granted") {
-          analytics.getPeople().set({ notifications_setting: "yes" });
-          Segment?.cio?.identify(userId, {
-            notifications_setting: "yes",
-            push_token: token || "",
-            email: email,
-          });
-          if (token !== "") {
-            Segment?.cio?.addDevice(userId, token, platform, { primary: true });
-          }
-        } else if (permission?.status === "denied") {
-          analytics.getPeople().set({ notifications_setting: "no" });
-          Segment?.cio?.identify(userId, {
-            notifications_setting: "no",
-            push_token: token || "",
-            email: email,
-          });
-        }
         analytics.track("login", { "logged in": true });
         Segment?.cio?.track(userId, {
           name: "login",
@@ -457,10 +456,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           data: { getCurrentUserId: userId },
         });
         if (!userEmailResponse?.getCurrentUser?.userSetting) {
-          if (
-            response?.socialSignon?.result?.isNewUser ||
-            !socialLoginError
-          ) {
+          if (response?.socialSignon?.result?.isNewUser || !socialLoginError) {
             const displayName = `${firstName} ${lastName
               ?.charAt(0)
               ?.toUpperCase()}`;
