@@ -254,11 +254,11 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
       data: {
         filter_name:item,
         filter_screen:"Home Screen",
-
       },
     });
     Segment?.cio?.identify(loggedInUserId, {
       filter_name: item,
+      filter_screen:"Home Screen",
       email: loggedInUserEmail,
     });
   };
