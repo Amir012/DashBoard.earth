@@ -111,7 +111,7 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
   return (
     <View style={styles.morePathMain}>
        <ScrollView showsVerticalScrollIndicator={false}>
-      <View style={{ marginTop: Platform.OS == "ios" && 35 }}>
+      <View style={{ marginTop: 35 }}>
        
           <TouchableOpacity
             onPress={() => {

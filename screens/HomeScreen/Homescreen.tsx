@@ -589,7 +589,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
 
   return (
     <View style={styles.morePathMain}>
-       <View style={{marginTop:Platform.OS == 'ios'&&  35}} >
+       <View style={{marginTop: 35 }} >
       <ScrollView showsVerticalScrollIndicator={false}>
        
         <View style={styles.HomeContainer}>
