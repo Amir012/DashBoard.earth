@@ -64,21 +64,6 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
     if (!item) {
       navigation.replace("ProgramSelection");
     } else {
-      analytics.track("path_detail_viewed", {
-        track_name: item?.name,
-        track_owner: item?.owner?.displayName,
-        track_feed_order: item?.track?.feedOrder,
-        track_data_tags: item?.track?.dataTags,
-      });
-      Segment?.cio?.track(loggedInUserId, {
-        name: "path_detail_viewed",
-        data: {
-          track_name: item?.name,
-          track_owner: item?.owner?.displayName,
-          track_feed_order: item?.track?.feedOrder,
-          track_data_tags: item?.track?.dataTags,
-        },
-      });
       setOwnerId(item?.ownerId);
       setTrackId(item?.id);
       navigation.navigate("ProgramsDetail", {

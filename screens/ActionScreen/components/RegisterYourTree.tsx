@@ -39,7 +39,7 @@ import get from 'lodash.get';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { useRecoilState, useRecoilValue } from 'recoil';
 import { LanguageData, LoggedInUserId, OwnerID, TrackTypeData } from 'services/state';
-import { GET_PROGRAM_OBJECT_CARE_ACTIONS, GET_PROGRAM_TRACK_ACTIONS } from 'modules/Program';
+import { FILTERD_TRACKS_ACTION_LIST, GET_ALL_ACTIONS, GET_All_Track_and_Action, GET_PROGRAM_OBJECT_CARE_ACTIONS, GET_PROGRAM_TRACK_ACTIONS } from 'modules/Program';
 
 interface Props {
   route: RouteProp<ParamList, 'MoreInfoActionDetail'>;
@@ -212,7 +212,10 @@ const RegisterYourTree: React.FC<Props> = ({ navigation, route }) => {
         });
         completeUserAction({
           variables: { userActionItemId: id },
-          refetchQueries: [GET_PROGRAM_TRACK_ACTIONS],
+          refetchQueries: [GET_PROGRAM_TRACK_ACTIONS,         
+            GET_All_Track_and_Action,
+            FILTERD_TRACKS_ACTION_LIST,
+            GET_ALL_ACTIONS],
         }).then((respons) => { });
         (async () => {
           await AsyncStorage.setItem('TREE_ID', res?.data?.createObject?.object?.id);

@@ -37,6 +37,9 @@ import {
   GET_PROGRAM_TRACK_ACTIONS,
   IS_USER_LIES_IN_POLYGON_FOR_HOME_LOCATION,
   IS_USER_LIES_IN_POLYGON,
+  GET_ALL_ACTIONS,
+  GET_All_Track_and_Action,
+  FILTERD_TRACKS_ACTION_LIST,
 } from 'modules/Program';
 import { styles } from './styles';
 import moment from 'moment';
@@ -286,7 +289,10 @@ const PhotoLocationUpdate: React.FC<Props> = ({ route, navigation }) => {
         });
         await completeUserAction({
           variables: { userActionItemId },
-          refetchQueries: [GET_PROGRAM_TRACK_ACTIONS],
+          refetchQueries: [GET_PROGRAM_TRACK_ACTIONS,
+            GET_All_Track_and_Action,
+            FILTERD_TRACKS_ACTION_LIST,
+            GET_ALL_ACTIONS],
         }).then((response) => {
           handlePress(treeIdIs);
         });

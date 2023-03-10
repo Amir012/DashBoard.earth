@@ -196,17 +196,6 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
   useEffect(() => {
     if (route?.params?.child?.trackId && deeplinkModalValue === false) {
       analytics.identify(loggedInUserId);
-      analytics.track("path_detail_viewed", {
-        track_name: route?.params?.child?.trackNameWithoutLocale,
-        track_owner: route?.params?.child?.ownerName,
-      });
-      Segment?.cio?.track(loggedInUserId, {
-        name: "path_detail_viewed",
-        data: {
-          track_name: route?.params?.child?.trackNameWithoutLocale,
-          track_owner: route?.params?.child?.ownerName,
-        },
-      });
       navigation.navigate("Root", {
         screen: mainScreen ? mainScreen : "Programs",
         params: {

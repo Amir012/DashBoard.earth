@@ -692,6 +692,9 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
       variables: { userActionItemId: SelectedUserActionItem?.id },
       refetchQueries: [
         ACTION_DETAILS,
+        GET_All_Track_and_Action,
+        FILTERD_TRACKS_ACTION_LIST,
+        GET_ALL_ACTIONS,
         GET_PROGRAM_IMPACTS_LIST,
         INCOMPLETE_USER_ACTIONS,
       ],

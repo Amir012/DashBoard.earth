@@ -39,6 +39,9 @@ import {
   PhotoUploadParams,
 } from "services/state";
 import {
+  FILTERD_TRACKS_ACTION_LIST,
+  GET_ALL_ACTIONS,
+  GET_All_Track_and_Action,
   GET_PROGRAM_OBJECT_CARE_ACTIONS,
   GET_PROGRAM_TRACK_ACTIONS,
   GET_SINGLE_TRACK_NAME,
@@ -58,7 +61,8 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
   const [completeUserActionWithObject] = useMutation(
     COMPLETE_USER_ACTION_WITH_OBJECT
   );
-  const [completeUserAction, {loading: userActionLoading}] = useMutation(COMPLETE_USER_ACTION);
+  const [completeUserAction, { loading: userActionLoading }] =
+    useMutation(COMPLETE_USER_ACTION);
   const [file, setFile] = useState();
   const [imageData, setImageData] = useState<any>();
   const [image, setImage] = useState();
@@ -68,7 +72,9 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
   const [imageLoading, setImageLoading] = useState(false);
   const { showActionSheetWithOptions } = useActionSheet();
 
-  const [updatePicture, {loading: pictureLoading}] = useMutation(UpdateObjectPictureWithLocation);
+  const [updatePicture, { loading: pictureLoading }] = useMutation(
+    UpdateObjectPictureWithLocation
+  );
   const [latitude, setLatitude] = useState();
   const [longitude, setLongitude] = useState();
   const paramValues = useRecoilValue<any>(PhotoUploadParams);
@@ -87,22 +93,28 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
     userActionItemId,
   } = paramValues;
 
-  const [createTree, {loading: treeCreateLoading}] = useMutation(CreateObject, {
-    refetchQueries: [{ query: OBJECT_LIST }],
-  });
-  const [addAtributes, {loading: attributeLoading}] = useMutation(AddAttributes, {
-    refetchQueries: [{ query: OBJECT_LIST }],
-  });
+  const [createTree, { loading: treeCreateLoading }] = useMutation(
+    CreateObject,
+    {
+      refetchQueries: [{ query: OBJECT_LIST }],
+    }
+  );
+  const [addAtributes, { loading: attributeLoading }] = useMutation(
+    AddAttributes,
+    {
+      refetchQueries: [{ query: OBJECT_LIST }],
+    }
+  );
 
   const { data: trackData } = useQuery(GET_TRACK_NAME, {
     variables: { trackId: trackId },
-    fetchPolicy: 'network-only',
-  });  
+    fetchPolicy: "network-only",
+  });
 
   const { data: actionData } = useQuery(GET_ACTION_NAME, {
     variables: { actionId: actionId },
-    fetchPolicy: 'network-only',
-  });  
+    fetchPolicy: "network-only",
+  });
 
   const { data: singleTrackdata } = useQuery(GET_SINGLE_TRACK_NAME, {
     variables: { trackId },
@@ -155,10 +167,16 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
           },
         });
       });
-      if(selectedSpecies?.length > 0 && actionData){
-        actionData.action = {...actionData.action, selectedSpecies};
+      if (selectedSpecies?.length > 0 && actionData) {
+        actionData.action = { ...actionData.action, selectedSpecies };
       }
-      actionItemAnalytics("action_item_completed",loggedInUserId, trackData?.track,actionData?.action, stepData);
+      actionItemAnalytics(
+        "action_item_completed",
+        loggedInUserId,
+        trackData?.track,
+        actionData?.action,
+        stepData
+      );
       if (treeIdIs) {
         await completeUserActionWithObject({
           variables: { objectId: treeIdIs, userActionItemId },
@@ -169,7 +187,12 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
       } else {
         await completeUserAction({
           variables: { userActionItemId },
-          refetchQueries: [GET_PROGRAM_TRACK_ACTIONS],
+          refetchQueries: [
+            GET_PROGRAM_TRACK_ACTIONS,
+            GET_All_Track_and_Action,
+            FILTERD_TRACKS_ACTION_LIST,
+            GET_ALL_ACTIONS,
+          ],
         }).then((response) => {
           handlePress(treeIdIs);
         });
@@ -223,7 +246,7 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
             navigation.pop();
           }
         } else if (buttonIndex === 1) {
-          const {status} = await ImagePicker.requestCameraPermissionsAsync();
+          const { status } = await ImagePicker.requestCameraPermissionsAsync();
           if (status !== "granted") {
             let result: any = await ImagePicker.launchCameraAsync({
               mediaTypes: ImagePicker.MediaTypeOptions.All,
@@ -374,9 +397,15 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
             if (!simplePhotoUplloading) {
               if (fromYouTab) {
                 setFromYouTab(false);
-                navigation.navigate("TreeActionScreen", { id: actionId, objectId: treeIdIs });
+                navigation.navigate("TreeActionScreen", {
+                  id: actionId,
+                  objectId: treeIdIs,
+                });
               } else {
-                navigation.navigate("ActionScreen", { id: actionId, objectId: treeIdIs });
+                navigation.navigate("ActionScreen", {
+                  id: actionId,
+                  objectId: treeIdIs,
+                });
               }
             } else {
               navigation.replace("RegisterSuccessScreen", {
@@ -388,9 +417,15 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
           } else {
             if (fromYouTab) {
               setFromYouTab(false);
-              navigation.navigate("TreeActionScreen", { id: actionId, objectId: treeIdIs });
+              navigation.navigate("TreeActionScreen", {
+                id: actionId,
+                objectId: treeIdIs,
+              });
             } else {
-              navigation.navigate("ActionScreen", { id: actionId, objectId: treeIdIs });
+              navigation.navigate("ActionScreen", {
+                id: actionId,
+                objectId: treeIdIs,
+              });
             }
           }
         })
@@ -398,10 +433,16 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
           console.log("error: ", error);
         });
     } else {
-      if(selectedSpecies?.length > 0){
-        actionData.action = {...actionData.action, selectedSpecies};
+      if (selectedSpecies?.length > 0) {
+        actionData.action = { ...actionData.action, selectedSpecies };
       }
-      actionItemAnalytics("action_item_completed",loggedInUserId, trackData?.track,actionData?.action, stepData);
+      actionItemAnalytics(
+        "action_item_completed",
+        loggedInUserId,
+        trackData?.track,
+        actionData?.action,
+        stepData
+      );
       await completeUserAction({
         variables: {
           userActionItemId: SelectedUserActionItem?.id || userActionItemId,
@@ -413,6 +454,9 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
           },
         },
         refetchQueries: [
+          GET_All_Track_and_Action,
+          FILTERD_TRACKS_ACTION_LIST,
+          GET_ALL_ACTIONS,
           ACTION_DETAILS,
           GET_PROGRAM_OBJECT_CARE_ACTIONS,
           GET_PROGRAM_TRACK_ACTIONS,
@@ -453,7 +497,7 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
         });
     }
   };
-  
+
   return (
     <View style={styles.photoLocationContainer}>
       <ScrollView
@@ -463,7 +507,16 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
       >
         <TouchableOpacity
           style={styles.backButton}
-          disabled={imageLoading || loading || userActionLoading || attributeLoading || treeCreateLoading || pictureLoading ? true : false}
+          disabled={
+            imageLoading ||
+            loading ||
+            userActionLoading ||
+            attributeLoading ||
+            treeCreateLoading ||
+            pictureLoading
+              ? true
+              : false
+          }
           onPress={() => navigation.goBack()}
         >
           <BackBold width={18} color={Colors.touchResponsiveItems} />
@@ -511,14 +564,16 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
             />
             <View
               style={{
-                width: '100%',
+                width: "100%",
                 height: 170,
                 backgroundColor: Colors.warmNeutralGround,
-              }}>{imageForLoading &&
+              }}
+            >
+              {imageForLoading && (
                 <Text style={styles.photoLocationTitle}>
                   {LanguageTranslation("PHOTO_WAIT_PROCESSING", language[0])}
                 </Text>
-              }
+              )}
               <ActivityIndicator
                 style={[
                   { width: "100%", marginTop: 100, position: "absolute" },

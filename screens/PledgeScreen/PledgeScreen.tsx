@@ -6,6 +6,9 @@ import { default as ProgressImage } from 'react-native-image-progress';
 import Colors from 'constants/Colors';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import {
+  FILTERD_TRACKS_ACTION_LIST,
+  GET_ALL_ACTIONS,
+  GET_All_Track_and_Action,
   GET_PROGRAM_OBJECT_CARE_ACTIONS,
   GET_PROGRAM_TRACK_ACTIONS,
 } from 'modules/Program';
@@ -46,6 +49,9 @@ const PledgeScreen: React.FC<Props> = ({ route, navigation }) => {
     await completeUserAction({
       variables: { userActionItemId: SelectedUserActionItem?.id },
       refetchQueries: [
+        GET_All_Track_and_Action,
+        FILTERD_TRACKS_ACTION_LIST,
+        GET_ALL_ACTIONS,
         GET_PROGRAM_TRACK_ACTIONS,
         GET_PROGRAM_OBJECT_CARE_ACTIONS,
       ],

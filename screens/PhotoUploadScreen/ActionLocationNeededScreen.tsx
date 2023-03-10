@@ -23,6 +23,9 @@ import {
   COMPLETE_USER_ACTION_FOR_NUMERIC_VALUE,
 } from '../../modules/Actions';
 import {
+  FILTERD_TRACKS_ACTION_LIST,
+  GET_ALL_ACTIONS,
+  GET_All_Track_and_Action,
   GET_PROGRAM_OBJECT_CARE_ACTIONS,
   GET_PROGRAM_TRACK_ACTIONS,
   GET_USER_LOCATION_BY_COORDS,
@@ -176,7 +179,10 @@ const ActionLocationNeededScreen: React.FC<Props> = ({ navigation, route }) => {
         });
         await completeUserAction({
           variables: { userActionItemId },
-          refetchQueries: [GET_PROGRAM_TRACK_ACTIONS],
+          refetchQueries: [GET_PROGRAM_TRACK_ACTIONS,
+            GET_All_Track_and_Action,
+            FILTERD_TRACKS_ACTION_LIST,
+            GET_ALL_ACTIONS],
         }).then((response) => {
           handlePress(treeIdIs);
         });

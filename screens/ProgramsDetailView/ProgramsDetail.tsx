@@ -20,6 +20,7 @@ import { LanguageTranslation } from "utils/LanguageData";
 import global from "services/global";
 import {
   actionDetailOpen,
+  BranchParamsList,
   hasBranchDeepLink,
   JoinNewPath,
   LanguageData,
@@ -64,6 +65,8 @@ import ObjectCard from "./components/ObjectCard";
 import { USER_INPUT_OBJECT_IMPACTS } from "modules/Objects";
 import SocialCard from "./components/SocialCard";
 import TrackPatners from "components/TrackPatners";
+import { analytics } from "services/analytics";
+import { useSegment } from "hooks/useSegment";
 interface Props {
   route: any;
   navigation: any;
@@ -363,6 +366,32 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
     setLoadingData(data?.loading);
     setIndexState(data?.index);
   };
+
+  const ParamsList = useRecoilValue<any>(BranchParamsList);
+  const {Segment} = useSegment();
+
+  React.useEffect(()=>{
+    if(data?.track){
+      analytics.track("path_detail_viewed", {
+        track_name: data?.track?.name,
+        track_owner: data?.track?.owner?.displayName,
+        track_data_tags: data?.track?.dataTags,
+        track_feed_order: data?.track?.feedOrder,
+        view_source: ParamsList?.trackId? "deep link" : "MyPath"
+      });
+      Segment?.cio?.track(loggedInUserId, {
+        name: "path_detail_viewed",
+        data: {
+          track_name: data?.track?.name,
+          track_owner: data?.track?.owner?.displayName,
+          track_data_tags: data?.track?.dataTags,
+          track_feed_order: data?.track?.feedOrder,
+          view_source: ParamsList?.trackId? "deep link" : "MyPath"
+        },
+      }); 
+    }
+  },[data])
+
 
   const handleBack = () => {
     setDisableBackClick(true);

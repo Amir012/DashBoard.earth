@@ -75,7 +75,7 @@ export const HandlePressSave = async (
       $bookmarks: -1,
     });
   } else {
-    analytics.track('action card - bookmark', {
+    {/*analytics.track('action card - bookmark', {
       type: data?.action?.localeStrings?.completedActionText || 'OK',
       title: data?.action?.localeStrings?.title,
       id: data?.action?.id,
@@ -90,7 +90,7 @@ export const HandlePressSave = async (
         'est. completion time (min)': data?.action?.timeRequired?.minutes,
         '# users completed': data?.action?.userActions?.totalCount ?? undefined,
       }
-    });
+    });*/}
     analytics.getPeople().setOnce({
       $bookmarks: 0,
     });

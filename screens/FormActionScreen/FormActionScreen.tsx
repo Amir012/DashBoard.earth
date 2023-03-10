@@ -44,7 +44,7 @@ import { LanguageTranslation } from "utils/LanguageData";
 import { useRecoilState } from "recoil";
 import { LanguageData } from "services/state";
 import Typography from "constants/Typography";
-import { GET_PROGRAM_TRACK_ACTIONS } from "modules/Program";
+import { FILTERD_TRACKS_ACTION_LIST, GET_ALL_ACTIONS, GET_All_Track_and_Action, GET_PROGRAM_TRACK_ACTIONS } from "modules/Program";
 import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
 import YardAvailableTrees from "screens/ActionScreen/YardTreeFlow/YardAvailableTress";
@@ -91,7 +91,6 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
     updateUserAnswerMutation,
     {}
   );
-  const [completeUserAction] = useMutation(COMPLETE_USER_ACTION);
   const [completeUserActionForForm] = useMutation(
     COMPLETE_USER_ACTION_FOR_FORM
   );
@@ -261,7 +260,9 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
     } else {
       await completeUserActionForForm({
         variables: { userActionItemId },
-        refetchQueries: [GET_PROGRAM_TRACK_ACTIONS],
+        refetchQueries: [GET_PROGRAM_TRACK_ACTIONS,        GET_All_Track_and_Action,
+        FILTERD_TRACKS_ACTION_LIST,
+        GET_ALL_ACTIONS,],
       })
         .then((res) => {
           setState(true);
@@ -287,7 +288,10 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
   const handleSubmit = async () => {
     await completeUserActionForForm({
       variables: { userActionItemId },
-      refetchQueries: [GET_PROGRAM_TRACK_ACTIONS],
+      refetchQueries: [GET_PROGRAM_TRACK_ACTIONS,        
+        GET_All_Track_and_Action,
+        FILTERD_TRACKS_ACTION_LIST,
+        GET_ALL_ACTIONS],
     })
       .then((res) => {
         setState(true);

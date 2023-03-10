@@ -258,7 +258,6 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
       },
     });
     Segment?.cio?.identify(loggedInUserId, {
-      name:'filter_pressed_home_screen',
       filter_name: item,
       email: loggedInUserEmail,
     });
@@ -335,12 +334,14 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
       (async () => {
         if (loggedInUserId && !global?.pathLinkFollowed) {
           global.pathLinkFollowed = true;
-          branchLinkFollowed(
-            ParamsList,
-            loggedInUserId,
-            loggedInUserEmail,
-            Segment
-          );
+          if(ParamsList?.trackId || ParamsList?.orgHomePage){
+            branchLinkFollowed(
+              ParamsList,
+              loggedInUserId,
+              loggedInUserEmail,
+              Segment
+            );
+          }
         }
         let trackIdIS = ParamsList?.trackId;
         if (ParamsList?.trackId || ParamsList?.orgHomePage) {

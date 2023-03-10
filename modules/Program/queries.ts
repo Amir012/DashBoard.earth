@@ -1136,6 +1136,7 @@ export const GET_PROGRAM_TRACK_ACTIONS = gql`
         }
       }
       icon
+      feedOrder
       dataTags
       name
       id
