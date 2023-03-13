@@ -52,7 +52,7 @@ export const styles = StyleSheet.create({
   },
   morePathMainContainer: {
     width: 273,
-    height: 270,
+    height: 290,
     backgroundColor: Colors.boldBlue,
     borderTopRightRadius: 9,
     borderTopLeftRadius: 9,
@@ -135,7 +135,7 @@ export const styles = StyleSheet.create({
     alignSelf: "center",
     marginVertical: 10,
     height: 180,
-    width: Platform.OS === "android" ? '90%' : '90%',
+    width: "90%",
     borderRadius: 20,
     resizeMode: "cover",
     paddingBottom: 20,
@@ -157,5 +157,33 @@ export const styles = StyleSheet.create({
   emptylisttext: {
     ...Typography.BodyregularEmptyState,
     color: Colors.text,
+  },
+});
+export const mdStyles = StyleSheet.create({
+  heading1: {
+    ...Typography.HeadingSmall,
+    textTransform: "none",
+    marginHorizontal: 5,
+    color: Colors.warmNaturalType,
+  },
+  heading2: {
+    ...Typography.HeadingSmall,
+    textTransform: "none",
+    marginTop: 5,
+    color: Colors.warmNaturalType,
+  },
+  heading3: {
+    ...Typography.HeadingSmall,
+    textTransform: "none",
+    color: Colors.warmNaturalType,
+  },
+  text: {
+    fontSize: 15,
+    paddingHorizontal: 25,
+    marginBottom: 0,
+    width: "100%",
+    alignSelf: "center",
+    color: Colors.warmNeutralGround,
+    height: 22,
   },
 });

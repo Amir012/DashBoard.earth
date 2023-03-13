@@ -225,8 +225,6 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   );
 
-  console.log(data)
-
   const [localLeaderInfo, { data: LeaderInfo, loading: LeaderLoading }] =
     useLazyQuery(GET_LOCAL_LEADER_INFO, {
       fetchPolicy: "network-only",
