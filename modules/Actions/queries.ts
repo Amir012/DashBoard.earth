@@ -720,6 +720,7 @@ export const GET_USER_TRACKS = gql`
     userTracks(condition: { userId: $userId }) {
       nodes {
         trackId
+        ownerId
       }
     }
   }

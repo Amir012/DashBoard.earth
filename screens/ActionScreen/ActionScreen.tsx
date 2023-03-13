@@ -787,10 +787,6 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   useEffect(() => {
-    SetBranchDeepLink(true);
-  }, []);
-
-  useEffect(() => {
     if (!LeaderLoading && LeaderInfo) {
       setLocaleLeaderInfo(LeaderInfo?.user?.userProfile?.localLeaderInfo);
       setActionRejectedModalView(true);
