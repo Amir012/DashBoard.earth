@@ -64,24 +64,21 @@ const TagsComponent: React.FC<Props> = ({
             showsVerticalScrollIndicator={false}
             showsHorizontalScrollIndicator={false}
             data={data?.viewTrackAndTrackActionDatatags?.nodes}
-            
             renderItem={({ item }: any) => (
-              <TouchableOpacity
-                onPress={() => {
-                  handleCategory(item);
-                }}
-              >
-                <View 
-                style={styles.platormStyle}
-                >
-                  <Text
-                    style={
-                      getSelectedTags(item) ? styles.selectedtags : styles.tags
-                    }
-                  >
-                    {item?.dataTags?.includes('-') ? item?.dataTags?.split('-')[1] :item?.dataTags}
-                  </Text>
-                </View>
+              <TouchableOpacity onPress={() => handleCategory(item)}>
+                {item?.dataTags?.includes("explore-") && (
+                  <View style={styles.platormStyle}>
+                    <Text
+                      style={
+                        getSelectedTags(item)
+                          ? styles.selectedtags
+                          : styles.tags
+                      }
+                    >
+                      {item?.dataTags?.split("-")[1]}
+                    </Text>
+                  </View>
+                )}
               </TouchableOpacity>
             )}
           />
@@ -97,19 +94,21 @@ const TagsComponent: React.FC<Props> = ({
             showsHorizontalScrollIndicator={false}
             data={data?.viewTrackAndTrackActionDatatags?.nodes}
             renderItem={({ item }: any) => (
-              <TouchableOpacity style={styles.platormStyle}
+              <TouchableOpacity
+                style={styles.platormStyle}
                 onPress={() => {
                   handleCategory(item);
                 }}
               >
-                <View
-                  style={[
-                    { paddingRight: 6, marginBottom: 11 },
-                    getSelectedTags(item) ? styles.selectedtags : styles.tags,
-                  ]}
-                >
-                  <Text style={{}}>{item?.dataTags}</Text>
-                </View>
+                {item?.dataTags?.includes("explore-") && (
+                  <View
+                    style={[
+                      getSelectedTags(item) ? styles.selectedtags : styles.tags,
+                    ]}
+                  >
+                    <Text style={{}}>{item?.dataTags?.split("-")[1]}</Text>
+                  </View>
+                )}
               </TouchableOpacity>
             )}
           />

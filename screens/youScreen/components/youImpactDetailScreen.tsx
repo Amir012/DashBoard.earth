@@ -302,9 +302,7 @@ const YouImpactDetailScreen: React.FC<Props> = ({
             {LanguageTranslation("YOUR_IMPACTS", language)}
           </Text>
           <Text style={styles.versionThreeDes}>
-            When actions you are taking in the app, data about your impact will
-            be shown here. Check this space to see your impact grow!
-            {/* {LanguageTranslation("YOUR_IMPACT_TEXT", language)} */}
+            {LanguageTranslation("YOU_PAGE_YOUR_IMPACTS_DESCRIPTION", language)}
           </Text>
         </View>
       )}
