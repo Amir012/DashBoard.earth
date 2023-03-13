@@ -1,6 +1,6 @@
 import React from "react";
 import { View, Text, FlatList, TouchableOpacity } from "react-native";
-import { styles } from "./styles";
+import { mdStyles,styles } from "./styles";
 import { default as ProgressImage } from "react-native-image-progress";
 import { ActivityIndicator } from "react-native-paper";
 import Colors from "constants/Colors";
@@ -10,6 +10,7 @@ import RegularText from "components/RegularText";
 import Typography from "constants/Typography";
 import { LanguageTranslation } from "utils/LanguageData";
 import global from "services/global";
+import Markdown from "react-native-markdown-renderer";
 interface Props {
   navigation: any;
   tracksList: any;
@@ -209,46 +210,46 @@ const TreeListComponent: React.FC<Props> = ({
           showsHorizontalScrollIndicator={false}
           renderItem={({ item }: any) => (
             <>
-            {item?.action ? 
-             <TouchableOpacity
-             style={{  marginHorizontal: 10 }}
-             onPress={() => handleNavigation(item)}
-           >
-             <View style={[styles.morePathMainContainer,{borderRadius: 9}]}>
-               <ProgressImage
-                 renderIndicator={() => (
-                   <ActivityIndicator color={Colors.boldGreenGround} />
-                 )}
-                 style={styles.morePathImage}
-                 source={{
-                   uri: item?.action?.photo?.url,
-                 }}
-                 borderRadius={9}
-               />
-               <Text style={styles.morePathTitle} numberOfLines={2}>
-                 {item?.action?.localeStrings?.name}
-               </Text>
-               <Text style={styles.morePathDescription} numberOfLines={3}>
-                 {item?.action?.localeStrings?.description}
-               </Text>
-             </View>
-             <View
-               style={{
-                 width: 273,
-                 height: 50,
-                 marginTop: -7,
-                 borderBottomRightRadius: 9,
-                 borderBottomLeftRadius: 9,
-                 backgroundColor: getColorForAction(
-                   item?.action?.userActions?.nodes
-                 ),
-               }}
-             >
-               {getStatusForAction(item?.action?.userActions?.nodes)}
-             </View>
-           </TouchableOpacity>:null}
+              {item?.action ? (
+                <TouchableOpacity
+                  style={{ marginHorizontal: 10 }}
+                  onPress={() => handleNavigation(item)}
+                >
+                  <View style={[styles.morePathMainContainer,{borderRadius: 9}]}>
+                    <ProgressImage
+                      renderIndicator={() => (
+                        <ActivityIndicator color={Colors.boldGreenGround} />
+                      )}
+                      style={styles.morePathImage}
+                      source={{
+                        uri: item?.action?.photo?.url,
+                      }}
+                      borderRadius={9}
+                    />
+                    <Text style={styles.morePathTitle} numberOfLines={2}>
+                      {item?.action?.localeStrings?.name}
+                    </Text>
+
+                    <Markdown style={mdStyles}>
+                      {item?.action?.localeStrings?.description ||''}
+                    </Markdown>
+                  </View>
+                  <View
+                    style={{
+                      width: 273,
+                      height: 50,
+                      marginTop: -7,
+                      borderBottomRightRadius: 9,
+                      borderBottomLeftRadius: 9,
+                      backgroundColor: getColorForAction(
+                        item?.action?.userActions?.nodes
+                      ),
+                    }}
+                  >
+                    {getStatusForAction(item?.action?.userActions?.nodes)}
+                  </View>
+                </TouchableOpacity>):null}
             </>
-           
           )}
         />
       )}
