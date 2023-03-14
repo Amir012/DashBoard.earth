@@ -10,7 +10,7 @@ import RegularText from "components/RegularText";
 import Typography from "constants/Typography";
 import { LanguageTranslation } from "utils/LanguageData";
 import global from "services/global";
-import Markdown from "react-native-markdown-renderer";
+import Markdown from "react-native-markdown-display";
 interface Props {
   navigation: any;
   tracksList: any;
@@ -229,7 +229,6 @@ const TreeListComponent: React.FC<Props> = ({
                     <Text style={styles.morePathTitle} numberOfLines={2}>
                       {item?.action?.localeStrings?.name}
                     </Text>
-
                     <Markdown style={mdStyles}>
                       {item?.action?.localeStrings?.description ||''}
                     </Markdown>

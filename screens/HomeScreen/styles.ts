@@ -160,30 +160,34 @@ export const styles = StyleSheet.create({
   },
 });
 export const mdStyles = StyleSheet.create({
-  heading1: {
-    ...Typography.HeadingSmall,
-    textTransform: "none",
-    marginHorizontal: 5,
-    color: Colors.warmNaturalType,
-  },
   heading2: {
     ...Typography.HeadingSmall,
-    textTransform: "none",
-    marginTop: 5,
-    color: Colors.warmNaturalType,
+    color: Colors.white,
+    paddingHorizontal:20,
+  },
+  heading1: {
+    ...Typography.Actiontitles,
+    color: Colors.white,
+    paddingHorizontal:20,
+  },
+  checkbox: {
+    paddingBottom: 20,
   },
   heading3: {
-    ...Typography.HeadingSmall,
-    textTransform: "none",
-    color: Colors.warmNaturalType,
+    fontSize: 13,
+    fontWeight: 'bold',
+    paddingHorizontal:20,
+    color: Colors.white,
+  },
+  paragraph: {
+    paddingTop:5,
+    paddingHorizontal:20,
   },
   text: {
     fontSize: 15,
     paddingHorizontal: 25,
-    marginBottom: 0,
     width: "100%",
-    alignSelf: "center",
     color: Colors.warmNeutralGround,
-    height: 22,
+    marginBottom: 0
   },
 });

@@ -110,8 +110,9 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
 
   return (
     <View style={styles.morePathMain}>
+            <View style={{ marginTop: 35 }}>
+
        <ScrollView showsVerticalScrollIndicator={false}>
-      <View style={{ marginTop: 35 }}>
           <TouchableOpacity
             onPress={() => {
               navigation.navigate("Home");
@@ -135,7 +136,6 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
               {LanguageTranslation("ACTIONS_ACTIONS_DESCRIPTION", language)}
             </Text>
           </View>
-        </View>
         <TreeListComponent
           allActionLoading={trackActionLoading}
           tracksList={actionList}
@@ -164,6 +164,7 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
           navigation={navigation}       
         />
       </ScrollView>
+      </View>
     </View>
   );
 };
