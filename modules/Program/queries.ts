@@ -1701,6 +1701,7 @@ export const FILTERD_TRACKS_ACTION_LIST = gql`
       }
     }
     tracks(
+      orderBy: UPDATED_AT_DESC
       filter: {
         or: [
           { isBounds: { equalTo: false } }
