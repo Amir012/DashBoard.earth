@@ -229,7 +229,7 @@ const TreeListComponent: React.FC<Props> = ({
                       {item?.action?.localeStrings?.name}
                     </Text>
                     <Markdown style={mdStyles}>
-                      {`${item?.action?.localeStrings?.description?.split(" ")?.slice(0, 15)?.join(" ")}${item?.action?.localeStrings?.description?.split(" ")?.slice(0, 16)?.length > 15 ? '...':''}`}
+                      {`${item?.action?.localeStrings?.description?.slice(0, 100)}${item?.action?.localeStrings?.description?.length > 100 ? '...':''}`}                   
                     </Markdown>                   
                   </View>
                   <View
