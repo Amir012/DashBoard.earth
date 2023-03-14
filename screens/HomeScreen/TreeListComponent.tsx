@@ -1,6 +1,6 @@
 import React from "react";
 import { View, Text, FlatList, TouchableOpacity } from "react-native";
-import { mdStyles,styles } from "./styles";
+import { mdStyles, styles } from "./styles";
 import { default as ProgressImage } from "react-native-image-progress";
 import { ActivityIndicator } from "react-native-paper";
 import Colors from "constants/Colors";
@@ -15,13 +15,13 @@ interface Props {
   navigation: any;
   tracksList: any;
   allActionLoading: any;
-  screen:any
+  screen: any;
 }
 const TreeListComponent: React.FC<Props> = ({
   navigation,
   tracksList,
   allActionLoading,
-  screen
+  screen,
 }) => {
   const setTrackId = useSetRecoilState(TrackId);
   const language = useRecoilValue(LanguageData);
@@ -214,7 +214,9 @@ const TreeListComponent: React.FC<Props> = ({
                   style={{ marginHorizontal: 10 }}
                   onPress={() => handleNavigation(item)}
                 >
-                  <View style={[styles.morePathMainContainer,{borderRadius: 9}]}>
+                  <View
+                    style={[styles.morePathMainContainer, { borderRadius: 9 }]}
+                  >
                     <ProgressImage
                       renderIndicator={() => (
                         <ActivityIndicator color={Colors.boldGreenGround} />
@@ -228,9 +230,12 @@ const TreeListComponent: React.FC<Props> = ({
                     <Text style={styles.morePathTitle} numberOfLines={2}>
                       {item?.action?.localeStrings?.name}
                     </Text>
-                    <Markdown style={mdStyles}>
-                      {`${item?.action?.localeStrings?.description?.slice(0, 100)}${item?.action?.localeStrings?.description?.length > 100 ? '...':''}`}                   
-                    </Markdown>                   
+                    <RegularText
+                      style={[Typography.Bodyregular, {marginTop:10, paddingHorizontal:25, color: Colors.white }]}
+                      numberOfLines={3}
+                    >
+                      {item?.action?.localeStrings?.discoveryDescription}
+                    </RegularText>
                   </View>
                   <View
                     style={{
@@ -246,7 +251,8 @@ const TreeListComponent: React.FC<Props> = ({
                   >
                     {getStatusForAction(item?.action?.userActions?.nodes)}
                   </View>
-                </TouchableOpacity>):null}
+                </TouchableOpacity>
+              ) : null}
             </>
           )}
         />

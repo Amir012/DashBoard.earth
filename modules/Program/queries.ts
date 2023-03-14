@@ -1693,6 +1693,7 @@ export const FILTERD_TRACKS_ACTION_LIST = gql`
           id
           photo
           localeStrings {
+            discoveryDescription
             name
             description
           }
@@ -1806,6 +1807,7 @@ export const GET_ALL_ACTIONS = gql`
           name
           localeStrings {
             description
+            discoveryDescription
             name
             activityFeedText
           }
@@ -1866,6 +1868,7 @@ export const GET_All_Track_and_Action = gql`
           id
           photo
           localeStrings {
+            discoveryDescription
             name
             description
           }
