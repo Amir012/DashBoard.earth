@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { View, Text, FlatList, TouchableOpacity, Platform } from "react-native";
+import { View, Text, FlatList, TouchableOpacity, Platform, BackHandler } from "react-native";
 import { styles } from "./styles";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import {
@@ -53,6 +53,7 @@ import { branchLinkFollowed } from "screens/Auth/component/AnalyticsFunction";
 import { Circle } from "react-native-svg";
 import { ACCESS_TOKEN } from "services/storage";
 import { IS_LOGGED_IN } from "modules/Auth";
+import { useFocusEffect } from "@react-navigation/native";
 // import IndividualPartner from '../Partners/IndividualPartner'
 const imageswiper = [
   { source: require("../../assets/images/Impact&Inspiration.png") },
@@ -110,6 +111,21 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
       });
     });
   }, []);
+
+ useFocusEffect(
+    React.useCallback(() => {
+      const onBackPress = () => {
+        return true;
+      };
+      BackHandler.addEventListener("hardwareBackPress", onBackPress);
+      return () => {
+        BackHandler.removeEventListener("hardwareBackPress", onBackPress);
+      };
+    }, [])
+  );
+
+
+
 
   const next = () => {
     if (!!swiperRef) {
