@@ -1762,7 +1762,11 @@ export const FILTERD_TRACKS_ACTION_LIST = gql`
 
 export const GET_ALL_ACTIONS = gql`
   query getAllAction($userId: UUID) {
-    trackActions(orderBy: UPDATED_AT_DESC, condition:{hideFromSearch: false}) {
+    trackActions(
+      filter: { dataTags: { overlaps: ["featured-content"] } }
+      orderBy: FEATURED_ORDER_ASC
+      condition: { hideFromSearch: false }
+    ) {
       totalCount
       nodes {
         id
