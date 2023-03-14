@@ -1733,7 +1733,7 @@ export const FILTERD_TRACKS_ACTION_LIST = gql`
         }
         userTracks(
           condition: { isPartner: false }
-          orderBy: CREATED_AT_DESC
+          orderBy: UPDATED_AT_DESC
           first: 4
           filter: { joinedAt: { isNull: false } }
         ) {
@@ -1875,6 +1875,7 @@ export const GET_All_Track_and_Action = gql`
       }
     }
     tracks(
+      orderBy: UPDATED_AT_DESC
       filter: {
         or: [
           { isBounds: { equalTo: false } }
@@ -1904,7 +1905,7 @@ export const GET_All_Track_and_Action = gql`
         }
         userTracks(
           condition: { isPartner: false }
-          orderBy: CREATED_AT_DESC
+          orderBy: UPDATED_AT_DESC
           first: 4
           filter: { joinedAt: { isNull: false } }
         ) {
