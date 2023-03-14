@@ -35,7 +35,6 @@ const TreeListComponent: React.FC<Props> = ({
       id: item?.action?.id,
     });
   };
-
   const getStatusForAction = (useractionsData: any) => {
     let index = 0;
     if (
@@ -230,14 +229,14 @@ const TreeListComponent: React.FC<Props> = ({
                       {item?.action?.localeStrings?.name}
                     </Text>
                     <Markdown style={mdStyles}>
-                      {item?.action?.localeStrings?.description ||''}
-                    </Markdown>
+                      {`${item?.action?.localeStrings?.description?.split(" ")?.slice(0, 15)?.join(" ")}${item?.action?.localeStrings?.description?.split(" ")?.slice(0, 16)?.length > 15 ? '...':''}`}
+                    </Markdown>                   
                   </View>
                   <View
                     style={{
                       width: 273,
                       height: 50,
-                      marginTop: -7,
+                      marginTop: -6,
                       borderBottomRightRadius: 9,
                       borderBottomLeftRadius: 9,
                       backgroundColor: getColorForAction(

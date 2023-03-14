@@ -180,14 +180,11 @@ export const mdStyles = StyleSheet.create({
     color: Colors.white,
   },
   paragraph: {
-    paddingTop:5,
     paddingHorizontal:20,
   },
   text: {
     fontSize: 15,
     paddingHorizontal: 25,
-    width: "100%",
     color: Colors.warmNeutralGround,
-    marginBottom: 0
   },
 });
