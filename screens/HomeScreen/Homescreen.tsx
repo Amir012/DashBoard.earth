@@ -1,5 +1,12 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { View, Text, FlatList, TouchableOpacity, Platform, BackHandler } from "react-native";
+import {
+  View,
+  Text,
+  FlatList,
+  TouchableOpacity,
+  Platform,
+  BackHandler,
+} from "react-native";
 import { styles } from "./styles";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import {
@@ -422,44 +429,79 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     if (hasBranchDeepLinkValue === false) {
-      if (!IsOrganizationJoin &&
+      if (ParamsList?.orgHomePage) {
+        navigation.navigate("LocalPartners", { ParamsList });
+        return;
+      } else if (
+        !IsOrganizationJoin &&
         IsPartnerTrackAvaiable &&
         programTrackEntered &&
         programTrackList?.length >= 0 &&
-        userTracksData &&
-        ParamsList?.orgHomePage) {
+        userTracksData
+      ) {
         if (ParamsList?.trackId) {
           let trackIdIS = ParamsList?.trackId;
           let actionIdIs = ParamsList?.actionId;
           const trackIdExist = userTracksData?.userTracks?.nodes?.find(
-            (item: any) => item?.trackId == trackIdIS,
+            (item: any) => item?.trackId == trackIdIS
           );
           if (userTracksData && trackNameData) {
             // alert(trackIdExist)
-            if(trackIdExist){
-              alert("hello")
-              navigation.replace("PathDiscoverScreen", {
-                screen: "ProgramsDetail",
-                  params:{
-                    trackId: trackIdExist?.trackId,
-                    ownerId: trackIdExist?.ownerId,
-                    trackItem: '',
-                  }
-              });
+            if (trackIdExist) {
+              if (ParamsList?.actionId) {
+                const actionIdData = trackNameData?.trackActions?.nodes?.find(
+                  (item: any) => item?.action?.id == actionIdIs
+                );
+                // navigation.replace("Root", {
+                //   screen: LanguageTranslation("Me", language) || "Me",
+                //   params: {
+                //       screen: "ActionScreenNew",
+                //       params: {
+                //         trackTitle: trackNameData?.track?.name,
+                //         id: actionIdData?.action?.id,
+                //         trackId: ParamsList?.trackId,
+                //         dataTags: trackNameData?.track?.dataTags,
+                //         deepLinkData: trackNameData?.track,
+                //     },
+                //   },
+                // });
+              } else {
+                navigation.replace("Root", {
+                  screen: LanguageTranslation("Me", language) || "Me",
+                  params: {
+                    screen: "ProgramsDetail",
+                    params: {
+                      trackId: trackIdExist?.trackId,
+                      ownerId: trackIdExist?.ownerId,
+                      trackItem: "",
+                    },
+                  },
+                });
+              }
               // navigation.navigate("PathDiscoverScreen", { switchTab: true });
-            }
-            else if(!trackIdExist){
-              alert("hello2")
+            } else if (!trackIdExist) {
+              alert("hello2");
               navigation.navigate("PathDiscoverScreen", {
-                switchTab: true
+                switchTab: true,
               });
               // navigation.navigate("PathDiscoverScreen", { switchTab: true });
             }
           }
         }
+      } else if (ParamsList?.actionId) {
+        const actionIdData = trackNameData?.trackActions?.nodes?.find(
+          (item: any) => item?.action?.id == ParamsList?.actionId
+        );
+        navigation.navigate("ActionScreen", {
+          trackTitle: trackNameData?.track?.name,
+          id: ParamsList?.actionId,
+          trackId: ParamsList?.trackId,
+          dataTags: trackNameData?.track?.dataTags,
+          deepLinkData: "",
+        });
       }
     }
-  }, [userTracksData, programTrackEntered])
+  }, [userTracksData, trackNameData, programTrackEntered]);
   // console.log(hasBranchDeepLinkValue)
   // useEffect(() => {
   //   if (hasBranchDeepLinkValue === false) {
@@ -643,14 +685,16 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
 
   return (
     <View style={styles.morePathMain}>
-      <View style={{ marginTop: 35 }} >
+      <View style={{ marginTop: 35 }}>
         <ScrollView showsVerticalScrollIndicator={false}>
-
           <View style={styles.HomeContainer}>
             <Text style={styles.featured}>
               {LanguageTranslation("HOME_FEATURED", language)}
             </Text>
-            <Text style={styles.seeall} onPress={() => handleNavigationSeeALl()}>
+            <Text
+              style={styles.seeall}
+              onPress={() => handleNavigationSeeALl()}
+            >
               {LanguageTranslation("HOME_VIEWALL_BUTTON", language)}
             </Text>
           </View>
@@ -706,7 +750,6 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
               />
             </View>
           </View>
-
         </ScrollView>
       </View>
     </View>
