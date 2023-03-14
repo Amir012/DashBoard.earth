@@ -1653,7 +1653,7 @@ export const FILTERD_TRACKS_ACTION_LIST = gql`
     trackActions(
       filter: { dataTags: { overlaps: $datatags } }
       orderBy: UPDATED_AT_DESC,
-      condition:{hideFromSearch: true}
+      condition:{hideFromSearch: false}
     ) {
       totalCount
       nodes {
@@ -1762,7 +1762,7 @@ export const FILTERD_TRACKS_ACTION_LIST = gql`
 
 export const GET_ALL_ACTIONS = gql`
   query getAllAction($userId: UUID) {
-    trackActions(orderBy: UPDATED_AT_DESC, condition:{hideFromSearch: true}) {
+    trackActions(orderBy: UPDATED_AT_DESC, condition:{hideFromSearch: false}) {
       totalCount
       nodes {
         id
@@ -1823,7 +1823,7 @@ export const GET_Impact_Images = gql`
 `;
 export const GET_All_Track_and_Action = gql`
   query TracksAndTrackActions($userId: UUID, $location: GeoJSON) {
-    trackActions(orderBy: UPDATED_AT_DESC,condition:{hideFromSearch: true}) {
+    trackActions(orderBy: UPDATED_AT_DESC,condition:{hideFromSearch: false}) {
       totalCount
       nodes {
         id
