@@ -193,6 +193,12 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         await AsyncStorage.setItem("ADDRESS", "true");
       })();
       setUserSavedLocationWithBound(locationData);
+      analytics?.getPeople()?.set({
+        first_name: userData?.getCurrentUser?.userSetting?.firstName,
+        last_name: userData?.getCurrentUser?.userSetting?.lastName,
+        $email: email,
+        date: new Date().toDateString(),
+      });
       Segment?.cio?.identify(userData?.getCurrentUser?.id, {
         first_name: userData?.getCurrentUser?.userSetting?.firstName,
         last_name: userData?.getCurrentUser?.userSetting?.lastName,
@@ -471,10 +477,10 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
               analytics.identify(userId);
               analytics.alias("create_alias", userId);
               analytics.getPeople().set({
-                $first_name: firstName,
-                $last_name: lastName,
+                first_name: firstName,
+                last_name: lastName,
                 $email: userEmail,
-                $date: new Date().toDateString(),
+                date: new Date().toDateString(),
               });
               await AsyncStorage.setItem(
                 "ID",
