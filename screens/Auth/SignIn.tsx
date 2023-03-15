@@ -5,6 +5,7 @@ import {
   KeyboardAvoidingView,
   Platform,
   View,
+  TouchableOpacity,
 } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useApolloClient, useLazyQuery, useMutation } from "@apollo/client";
@@ -74,7 +75,7 @@ import {
 import LoadingButton from "components/LoadinButton";
 import { CREATE_MEMBERSHIP_MUTATION, GET_ORGANIZATION } from "modules/Actions";
 import { actionItemAnalytics } from "./component/AnalyticsFunction";
-
+import BackBold from "../../assets/svg/BackBold.svg";
 interface Props {
   navigation: any;
 }
@@ -716,11 +717,12 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
 
   return (
     <View style={[styles.SignIncontainer, { paddingVertical: 30 }]}>
-      <Header
-        customBack={() => navigation.goBack()}
-        showBackButton
-        titleStyle={{ color: Colors.mainlyGreen }}
-      />
+      <TouchableOpacity
+        style={styles.backarrow}
+        onPress={() => navigation.goBack()}
+      >
+        <BackBold />
+      </TouchableOpacity>
       <KeyboardAvoidingView
         style={styles.screen}
         behavior={Platform.OS === "ios" ? "padding" : "height"}
