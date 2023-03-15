@@ -8,7 +8,9 @@ import {
   BackHandler,
 } from "react-native";
 import { styles } from "./styles";
+import Modal from "react-native-modal";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import Button from "components/Button";
 import {
   GET_LANGUAGE_VARIABLES,
   GET_OBJECT_TYPES,
@@ -22,6 +24,7 @@ import Swiper from "react-native-swiper";
 import global from "../../services/global";
 import {
   GET_ALL_ACTIONS,
+  GET_All_Track_and_Action,
   GET_GROUPS,
   GET_Impact_Images,
   GET_PROGRAM_TRACKS,
@@ -92,6 +95,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const userSavedLocationWithBound = useRecoilValue<any>(
     UserSavedLocationWithBound
   );
+  const [trackExist, setTrackExist] = useState(false);
   const setUserID = useSetRecoilState(LoggedInUserId);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const { Segment } = useSegment();
@@ -445,26 +449,29 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
           const trackIdExist = userTracksData?.userTracks?.nodes?.find(
             (item: any) => item?.trackId == trackIdIS
           );
-          if (userTracksData && trackNameData) {
-            // alert(trackIdExist)
+          const tracksId = programTrackData?.tracks?.nodes?.find(
+            (item: any) => item?.id == trackIdIS
+          );
+          if (!tracksId) {
+            console.log("hello2")
+            setTrackExist(true)
+            return
+          }
+          else if (userTracksData && trackNameData) {
             if (trackIdExist) {
               if (ParamsList?.actionId) {
-                const actionIdData = trackNameData?.trackActions?.nodes?.find(
-                  (item: any) => item?.action?.id == actionIdIs
+                const TrackactionIdData = allActionList?.trackActions?.nodes?.find(
+                  (item: any) => item?.Id == ParamsList?.actionId
                 );
-                // navigation.replace("Root", {
-                //   screen: LanguageTranslation("Me", language) || "Me",
-                //   params: {
-                //       screen: "ActionScreenNew",
-                //       params: {
-                //         trackTitle: trackNameData?.track?.name,
-                //         id: actionIdData?.action?.id,
-                //         trackId: ParamsList?.trackId,
-                //         dataTags: trackNameData?.track?.dataTags,
-                //         deepLinkData: trackNameData?.track,
-                //     },
-                //   },
-                // });
+                if (TrackactionIdData ) {
+                  navigation.navigate("ActionScreen", {
+                    trackTitle: TrackactionIdData?.track?.name,
+                    id: ParamsList?.actionId,
+                    trackId: TrackactionIdData?.trackId,
+                    dataTags: trackNameData?.track?.dataTags,
+                    deepLinkData: "",
+                  });
+                }
               } else {
                 navigation.replace("Root", {
                   screen: LanguageTranslation("Me", language) || "Me",
@@ -477,211 +484,38 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
                     },
                   },
                 });
+                // SetBranchDeepLink(true)
               }
-              // navigation.navigate("PathDiscoverScreen", { switchTab: true });
             } else if (!trackIdExist) {
-              alert("hello2");
               navigation.navigate("PathDiscoverScreen", {
                 switchTab: true,
               });
-              // navigation.navigate("PathDiscoverScreen", { switchTab: true });
             }
           }
         }
-      } else if (ParamsList?.actionId) {
-        const actionIdData = trackNameData?.trackActions?.nodes?.find(
-          (item: any) => item?.action?.id == ParamsList?.actionId
+      } else if (allActionList && !ParamsList?.TrackId && ParamsList?.actionId) {
+        const TrackactionIdData = allActionList?.trackActions?.nodes?.find(
+          (item: any) => item?.actionId == ParamsList?.actionId
         );
-        navigation.navigate("ActionScreen", {
-          trackTitle: trackNameData?.track?.name,
-          id: ParamsList?.actionId,
-          trackId: ParamsList?.trackId,
-          dataTags: trackNameData?.track?.dataTags,
-          deepLinkData: "",
-        });
+        if (TrackactionIdData) {
+          navigation.navigate("ActionScreen", {
+            trackTitle: TrackactionIdData?.track?.name,
+            id: ParamsList?.actionId,
+            trackId: TrackactionIdData?.trackId,
+            dataTags: trackNameData?.track?.dataTags,
+            deepLinkData: "",
+          });
+        }
+        else if(!TrackactionIdData) {
+          setTrackExist(true)
+          return
+        }
       }
+      
     }
-  }, [userTracksData, trackNameData, programTrackEntered]);
-  // console.log(hasBranchDeepLinkValue)
-  // useEffect(() => {
-  //   if (hasBranchDeepLinkValue === false) {
-  //     analytics.identify(loggedInUserId);
-  //     (async () => {
-  //       if (
-  //         !IsOrganizationJoin &&
-  //         IsPartnerTrackAvaiable &&
-  //         programTrackData?.userTracks?.nodes?.length >= 0 &&
-  //         programTrackEntered &&
-  //         programTrackList?.length >= 0 &&
-  //         userTracksData &&
-  //         ParamsList?.orgHomePage
-  //       ) {
-  //         if (ParamsList?.trackId) {
-  //           let trackIdIS = ParamsList?.trackId;
-  //           let actionIdIs = ParamsList?.actionId;
-  //           if (programTrackList?.length > 0 && programTrackEntered) {
-  //             const trackIdExist = userTracksData?.userTracks?.nodes?.find(
-  //               (item: any) => item?.trackId == trackIdIS
-  //             );
-  //             const item = programTrackList?.find(
-  //               (track: any) => track?.id == trackIdIS
-  //             );
-  //             if (trackIdIS && actionIdIs) {
-  //               if (userTracksData && trackNameData) {
-  //                 if (trackNameData?.track === null) {
-  //                   deepLinkPathPreview(singleTrackdata?.track?.name);
-  //                   navigation.navigate("LocalPartners", { ParamsList });
-  //                 } else if (trackNameData?.track !== null) {
-  //                   const actionIdData =
-  //                     trackNameData?.trackActions?.nodes?.find(
-  //                       (item: any) => item?.action?.id == actionIdIs
-  //                     );
-  //                   if (trackNameData && trackIdExist && actionIdData) {
-  //                     if (deeplinkModalValue) {
-  //                       deepLinkOnboardingToActionScreen(
-  //                         trackNameData?.track?.name
-  //                       );
-  //                     } else {
-  //                       deepLinkActionScreen(trackNameData?.track?.name);
-  //                     }
-  //                     navigation.navigate("ActionScreen", {
-  //                       trackTitle: trackNameData?.track?.name,
-  //                       id: actionIdData?.action?.id,
-  //                       trackId: ParamsList?.trackId,
-  //                       dataTags: trackNameData?.track?.dataTags,
-  //                       deepLinkData: item,
-  //                     });
-  //                     SetBranchDeepLink(true);
-  //                   } else if (trackIdExist?.trackId) {
-  //                     deepLinkToPathDetail(trackNameData?.track?.name);
-  //                     navigation.navigate("ProgramsDetail", {
-  //                       ownerId: item?.ownerId,
-  //                       trackId: item?.id,
-  //                       trackItem: item,
-  //                     });
-  //                     SetBranchDeepLink(true);
-  //                   } else if (!trackIdExist) {
-  //                     deepLinkPathPreview(singleTrackdata?.track?.name);
-  //                     navigation.navigate("LocalPartners", { ParamsList });
-  //                   }
-  //                 }
-  //               }
-  //             } else if (ParamsList?.trackId) {
-  //               if (trackNameData?.track !== null) {
-  //                 if (trackIdExist?.trackId) {
-  //                   deepLinkToPathDetail(trackNameData?.track?.name);
-  //                   navigation.navigate("ProgramsDetail", {
-  //                     ownerId: item?.ownerId,
-  //                     trackId: item?.id,
-  //                     trackItem: item,
-  //                   });
-  //                   SetBranchDeepLink(true);
-  //                 } else if (!trackIdExist) {
-  //                   deepLinkPathPreview(singleTrackdata?.track?.name);
-  //                   navigation.navigate("LocalPartners", { ParamsList });
-  //                 }
-  //               }
-  //             }
-  //           } else {
-  //             deepLinkPathPreview(singleTrackdata?.track?.name);
-  //             navigation.navigate("LocalPartners", { ParamsList });
-  //           }
-  //         } else if (
-  //           ParamsList?.trackId &&
-  //           trackNameData &&
-  //           programTrackData?.userTracks?.nodes?.length === 0 &&
-  //           programTrackList?.length === 0
-  //         ) {
-  //           deepLinkPathPreview(singleTrackdata?.track?.name);
-  //           navigation.navigate("LocalPartners", { ParamsList });
-  //         } else if (ParamsList?.orgHomePage) {
-  //           navigation.navigate("LocalPartners", { ParamsList });
-  //         }
-  //       } else if (
-  //         userTracksData &&
-  //         ParamsList?.trackId &&
-  //         programTrackList?.length >= 0 &&
-  //         programTrackEntered &&
-  //         trackNameData &&
-  //         programTrackData?.userTracks?.nodes?.length >= 0
-  //       ) {
-  //         let trackIdIS = ParamsList?.trackId;
-  //         let actionIdIs = ParamsList?.actionId;
-  //         if (programTrackList?.length > 0 && programTrackEntered) {
-  //           const trackIdExist = userTracksData?.userTracks?.nodes?.find(
-  //             (item: any) => item?.trackId == trackIdIS
-  //           );
-  //           const item = programTrackList?.find(
-  //             (track: any) => track?.id == trackIdIS
-  //           );
-  //           if (trackIdIS && actionIdIs) {
-  //             if (userTracksData && trackNameData) {
-  //               if (trackNameData?.track === null) {
-  //                 deepLinkPathPreview(singleTrackdata?.track?.name);
-  //                 navigation.replace("PathOnboarding");
-  //               } else if (trackNameData?.track !== null) {
-  //                 const actionIdData = trackNameData?.trackActions?.nodes?.find(
-  //                   (item: any) => item?.action?.id == actionIdIs
-  //                 );
-  //                 if (trackNameData && trackIdExist && actionIdData) {
-  //                   if (deeplinkModalValue) {
-  //                     deepLinkOnboardingToActionScreen(
-  //                       trackNameData?.track?.name
-  //                     );
-  //                   } else {
-  //                     deepLinkActionScreen(trackNameData?.track?.name);
-  //                   }
-  //                   navigation.navigate("ActionScreen", {
-  //                     trackTitle: trackNameData?.track?.name,
-  //                     id: actionIdData?.action?.id,
-  //                     trackId: ParamsList?.trackId,
-  //                     dataTags: trackNameData?.track?.dataTags,
-  //                     deepLinkData: item,
-  //                   });
-  //                   SetBranchDeepLink(true);
-  //                 } else if (trackIdExist?.trackId) {
-  //                   deepLinkToPathDetail(trackNameData?.track?.name);
-  //                   navigation.navigate("ProgramsDetail", {
-  //                     ownerId: item?.ownerId,
-  //                     trackId: item?.id,
-  //                     trackItem: item,
-  //                   });
-  //                   SetBranchDeepLink(true);
-  //                 } else if (!trackIdExist) {
-  //                   deepLinkPathPreview(singleTrackdata?.track?.name);
-  //                   navigation.replace("PathOnboarding");
-  //                 }
-  //               }
-  //             }
-  //           } else if (ParamsList?.trackId) {
-  //             if (trackNameData?.track !== null) {
-  //               if (trackIdExist?.trackId) {
-  //                 deepLinkToPathDetail(trackNameData?.track?.name);
-  //                 navigation.navigate("ProgramsDetail", {
-  //                   ownerId: item?.ownerId,
-  //                   trackId: item?.id,
-  //                   trackItem: item,
-  //                 });
-  //                 SetBranchDeepLink(true);
-  //               } else if (!trackIdExist) {
-  //                 deepLinkPathPreview(singleTrackdata?.track?.name);
-  //                 navigation.replace("PathOnboarding");
-  //               }
-  //             }
-  //           }
-  //         }
-  //       } else if (
-  //         ParamsList?.trackId &&
-  //         trackNameData &&
-  //         programTrackData?.userTracks?.nodes?.length === 0 &&
-  //         programTrackList?.length === 0
-  //       ) {
-  //         deepLinkPathPreview(singleTrackdata?.track?.name);
-  //         navigation.replace("PathOnboarding");
-  //       }
-  //     })();
-  //   }
-  // }, [userTracksData, trackNameData, programTrackEntered]);
+
+  }, [userTracksData, trackNameData, programTrackEntered, allActionList]);
+
 
   return (
     <View style={styles.morePathMain}>
@@ -752,6 +586,20 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
           </View>
         </ScrollView>
       </View>
+      <Modal isVisible={trackExist}>
+        <View style={styles.modalContainer}>
+          <Text style={styles.modalTitle}>
+            {
+              "This isn't available in your current location.Explore the app to find other option in your Area."
+            }
+          </Text>
+          <Button
+            label="OK"
+            style={styles.modalBtn}
+            onPress={() => setTrackExist(false)}
+          />
+        </View>
+      </Modal>
     </View>
   );
 };

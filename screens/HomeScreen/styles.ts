@@ -158,4 +158,45 @@ export const styles = StyleSheet.create({
     ...Typography.BodyregularEmptyState,
     color: Colors.text,
   },
+  modalContainer: {
+    marginHorizontal: 26,
+    backgroundColor: Colors.warmNeutralGround,
+    borderTopLeftRadius: 15,
+    borderBottomRightRadius: 15,
+  },
+  modalTitle: {
+    paddingLeft: 26,
+    paddingRight: 6,
+    paddingTop: 26,
+    ...Typography.Bodyregular,
+    color: Colors.black,
+  },
+  modalBtn: {
+    marginHorizontal: 13,
+    backgroundColor: Colors.lightGreen,
+    marginTop: 15,
+    marginBottom: 30,
+  },
+  emptyText: {
+    ...Typography.HeadingMedium,
+    color: Colors.primaryGround900,
+    textAlign: 'center',
+    paddingHorizontal: 26,
+    marginTop: 29,
+  },
+  emptyTextOne: {
+    ...Typography.HeadingMedium,
+    color: Colors.primaryGround900,
+    textAlign: 'center',
+    paddingHorizontal: 26,
+    marginTop: 9,
+  },
+  emptyPathView: {
+    flexGrow: 1,
+    backgroundColor: Colors.waterGreen,
+  },
+  emptyImage: {
+    width: '100%',
+    height: 358,
+  },
 });
