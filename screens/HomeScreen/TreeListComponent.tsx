@@ -228,7 +228,7 @@ const TreeListComponent: React.FC<Props> = ({
                       borderRadius={9}
                     />
                     <Text style={styles.morePathTitle} numberOfLines={2}>
-                      {item?.action?.localeStrings?.name}
+                      {item?.action?.localeStrings?.title}
                     </Text>
                     <RegularText
                       style={[Typography.Bodyregular, {marginTop:10, paddingHorizontal:25, color: Colors.white }]}
