@@ -349,13 +349,17 @@ const YouScreen: React.FC<Props> = ({ navigation }) => {
               {TotalCountData?.userTracks?.totalCount === 0 &&
               TotalCountData?.user?.userSavedActions?.totalCount === 0 ? (
                 <NoProgramCard />
-              ) : TotalCountData?.userTracks?.totalCount > 0 ? (
+              ) : TotalCountData?.userTracks?.totalCount > 0 ||
+                TotalCountData?.user?.userSavedActions?.totalCount > 0 ? (
                 <YouImpactDetailScreen
                   impactData={filteredImpactdata}
                   impactData1_1={filteredImpactdata1_1}
                   impactData1_2={filteredImpactdata1_2}
                   impactData1_3={filteredImpactdata1_3}
                   navigation={navigation}
+                  totalSavedAction={
+                    TotalCountData?.user?.userSavedActions?.totalCount
+                  }
                   handlePressMyPath={() => handlePressMyPath()}
                   onPressSavedAction={() => handlePressSavedAction()}
                   onPressAction={() => handlePressCompleteAction()}
