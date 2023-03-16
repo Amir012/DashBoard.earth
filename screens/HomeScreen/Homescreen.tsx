@@ -549,7 +549,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
       <View style={{ marginTop: 35 }}>
         <ScrollView showsVerticalScrollIndicator={false}>
           <View style={styles.HomeContainer}>
-            <Text style={styles.featured}>
+            <Text style={styles.featured} numberOfLines={1}>
               {LanguageTranslation("HOME_FEATURED", language)}
             </Text>
             <Text
@@ -566,7 +566,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
             screen={"HomeScreen"}
           />
 
-          <Text style={styles.Impact}>
+          <Text style={styles.Impact} numberOfLines={1}>
             {LanguageTranslation("HOME_IMPACT", language)}
           </Text>
           <Swiper

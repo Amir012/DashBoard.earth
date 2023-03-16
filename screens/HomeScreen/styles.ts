@@ -79,6 +79,7 @@ export const styles = StyleSheet.create({
   },
 
   Impact: {
+    width:'85%',
     marginTop: 25,
     marginLeft: 20,
     color: Colors.BottomGreen,
