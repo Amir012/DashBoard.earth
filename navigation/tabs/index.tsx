@@ -39,6 +39,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import PartnersNavigator from "./partners";
 import HomeScreen from "screens/HomeScreen/Homescreen";
 import ActionScreen from "screens/Action/ActionScreen";
+import { Text } from "react-native";
 const BottomTab = createBottomTabNavigator<BottomTabParamList>();
 
 export default function BottomTabNavigator({ navigation }) {
@@ -114,8 +115,7 @@ export default function BottomTabNavigator({ navigation }) {
               });
               Segment?.cio?.track(loggedInUserId, {
                 name: "home_tab_tapped",
-                data: {
-                  
+                data: {      
                 },
               });
               // if (global.partnerTabclicked) {
@@ -129,10 +129,9 @@ export default function BottomTabNavigator({ navigation }) {
             },
           })}
           options={{
-            tabBarLabelStyle: { textTransform: 'none', color: 'white', fontSize: 15, fontWeight: '700' },
+            tabBarLabel: ({focused}) => <Text style={{ textTransform: 'none',fontSize: 15, color:  'white',fontWeight:focused ? '700':'400'}}>{`${LanguageTranslation("NAVBAR_HOME_BUTTON", language) || "Home"}`}</Text>,
             tabBarHideOnKeyboard: true,
             headerShown: false,
-
             tabBarIcon: ({ focused }) =>
               focused ? <HomeInProgress /> : <Home />,
           }}
@@ -144,7 +143,6 @@ export default function BottomTabNavigator({ navigation }) {
             tabPress: () => {
               if (global.partnerTabclicked) {
                 global.partnerTabclicked = false
-                
                 navigation.replace("ActionFirstScreen");//ProgramDiscoveryList
               } else {
                 navigation.navigate("ActionFirstScreen");//ProgramDiscoveryList
@@ -153,13 +151,12 @@ export default function BottomTabNavigator({ navigation }) {
                   name: "action_tab_tapped"
                 });
               }
-
               setUserAction(true);
               hasBranchDeepLinkValue(true);
             },
           })}
           options={{
-            tabBarLabelStyle: { textTransform: 'none', color: 'white', fontSize: 15, fontWeight: '700' },
+            tabBarLabel: ({focused}) => <Text style={{ textTransform: 'none',fontSize: 15, color:  'white',fontWeight:focused ? '700':'400'}}>{`${LanguageTranslation("NAVBAR_ACTIONS_BUTTON", language) || "Actions"}`}</Text>,
             tabBarHideOnKeyboard: true,
             headerShown: false,
             tabBarIcon: ({ focused }) =>
@@ -183,7 +180,9 @@ export default function BottomTabNavigator({ navigation }) {
               },
             }}
             options={{
-              tabBarLabelStyle: { textTransform: 'none', color: 'white', fontSize: 15, fontWeight: '700' },
+            tabBarLabel: ({focused}) => <Text style={{ textTransform: 'none',fontSize: 15, color:  'white',fontWeight:focused ? '700':'400'}}>{`${LanguageTranslation("NAVBAR_PARTNERS_BUTTON", language) ||
+              "PARTNERS"
+              }`}</Text>,
               tabBarHideOnKeyboard: true,
               headerShown: false,
               tabBarIcon: ({ focused }) =>
@@ -192,7 +191,6 @@ export default function BottomTabNavigator({ navigation }) {
             }}
           />
         )}
-
         <BottomTab.Screen
           name={`${LanguageTranslation("NAVBAR_ME_BUTTON", language) || "Me"}`}
           component={DashboardNavigator}
@@ -209,7 +207,7 @@ export default function BottomTabNavigator({ navigation }) {
             },
           }}
           options={{
-            tabBarLabelStyle: { textTransform: 'none', color: 'white', fontSize: 15, fontWeight: '700' },
+            tabBarLabel: ({focused}) => <Text style={{ textTransform: 'none',fontSize: 15, color:  'white',fontWeight:focused ? '700':'400'}}>{`${LanguageTranslation("NAVBAR_ME_BUTTON", language) || "Me"}`}</Text>,
             tabBarHideOnKeyboard: true,
             headerShown: false,
             tabBarIcon: ({ focused }) => (focused ? <User /> : <ActiveUser />),
