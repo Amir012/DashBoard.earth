@@ -33,7 +33,7 @@ export const styles = StyleSheet.create({
   },
 
   featured: {
-    width: 108,
+   width:'70%',
     color: Colors.BottomGreen,
     ...Typography.HomeScreen_heading,
   },
@@ -80,7 +80,6 @@ export const styles = StyleSheet.create({
 
   Impact: {
     marginTop: 25,
-    width: 236,
     marginLeft: 20,
     color: Colors.BottomGreen,
     ...Typography.HomeScreen_heading,
