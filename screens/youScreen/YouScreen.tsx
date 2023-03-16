@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState } from "react";
 import {
   View,
   Text,
@@ -8,16 +8,16 @@ import {
   ScrollView,
   SafeAreaView,
   ScrollViewBase,
-} from 'react-native';
-import { styles } from './styles';
-import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
-import { LanguageData, LoggedInUserId, UserInfo } from 'services/state';
-import { LanguageTranslation } from 'utils/LanguageData';
-import NoProgramCard from './components/NoProgramCard';
-import VersionTwoCard from './components/versionTwoCard';
-import { useLazyQuery, useQuery } from '@apollo/client';
-import { CURRENT_USER_DATA } from 'modules/Auth';
-import { default as ProgressImage } from 'react-native-image-progress';
+} from "react-native";
+import { styles } from "./styles";
+import { useRecoilState, useRecoilValue, useSetRecoilState } from "recoil";
+import { LanguageData, LoggedInUserId, UserInfo } from "services/state";
+import { LanguageTranslation } from "utils/LanguageData";
+import NoProgramCard from "./components/NoProgramCard";
+import VersionTwoCard from "./components/versionTwoCard";
+import { useLazyQuery, useQuery } from "@apollo/client";
+import { CURRENT_USER_DATA } from "modules/Auth";
+import { default as ProgressImage } from "react-native-image-progress";
 import {
   GET_ALL_USER_IMPACTS,
   GET_USER_ACTIONS_TOTAL_COUNT,
@@ -33,7 +33,7 @@ import { analytics } from "services/analytics";
 import CustomYouButton from "./components/CustomYouButton";
 import BackArrow from "assets/svg/back-dark.svg";
 interface Props {
-  navigation: any
+  navigation: any;
 }
 
 const YouScreen: React.FC<Props> = ({ navigation }) => {
@@ -49,19 +49,19 @@ const YouScreen: React.FC<Props> = ({ navigation }) => {
   const [filteredImpactdata1_3, setFilteredImpactdata1_3] = useState();
 
   const handleSettingNavigation = () => {
-    navigation.navigate('UserSettingScreen');
+    navigation.navigate("UserSettingScreen");
   };
 
   const { data } = useQuery(CURRENT_USER_DATA);
   const [GetUserImpact, { data: UserImpacts, loading: UserImpactLoading }] =
     useLazyQuery(GET_ALL_USER_IMPACTS, {
-      fetchPolicy: 'network-only',
+      fetchPolicy: "network-only",
     });
   const [
     ActionTotalCount,
     { data: TotalCountData, loading: TotalCountLoading },
   ] = useLazyQuery(GET_USER_ACTIONS_TOTAL_COUNT, {
-    fetchPolicy: 'network-only',
+    fetchPolicy: "network-only",
   });
 
   const getImpactSeparatelist = (Tag1_1: any, tagStr: any) => {
@@ -70,7 +70,7 @@ const YouScreen: React.FC<Props> = ({ navigation }) => {
     Tag1_1?.map((value: any) => {
       lastDashIndex = 1;
       for (let i = 11; i < value?.length; i++) {
-        if (value[i] === '-' && lastDashIndex === 1) {
+        if (value[i] === "-" && lastDashIndex === 1) {
           lastDashIndex = i;
         }
       }
@@ -110,7 +110,7 @@ const YouScreen: React.FC<Props> = ({ navigation }) => {
               impact?.dataTags?.map((tag: any) => {
                 lastDashIndex = 1;
                 for (let i = 11; i < tag?.length; i++) {
-                  if (tag[i] === '-' && lastDashIndex === 1) {
+                  if (tag[i] === "-" && lastDashIndex === 1) {
                     lastDashIndex = i;
                   }
                 }
@@ -134,7 +134,7 @@ const YouScreen: React.FC<Props> = ({ navigation }) => {
           impact?.dataTags?.map((tag: any) => {
             lastDashIndex = 1;
             for (let i = 11; i < tag?.length; i++) {
-              if (tag[i] === '-' && lastDashIndex === 1) {
+              if (tag[i] === "-" && lastDashIndex === 1) {
                 lastDashIndex = i;
               }
             }
@@ -169,12 +169,16 @@ const YouScreen: React.FC<Props> = ({ navigation }) => {
           });
           let existData = finalImpactArray?.find((dataValue: any) =>
             dataValue?.actionImpacts?.nodes?.find((existTag: any) =>
-              existTag?.impact?.dataTags?.find((tagValue: any) => value === tagValue)
+              existTag?.impact?.dataTags?.find(
+                (tagValue: any) => value === tagValue
+              )
             )
           );
           let existIndex = finalImpactArray?.findIndex((dataValue: any) =>
             dataValue?.actionImpacts?.nodes?.find((existTag: any) =>
-              existTag?.impact?.dataTags?.find((tagValue: any) => value === tagValue)
+              existTag?.impact?.dataTags?.find(
+                (tagValue: any) => value === tagValue
+              )
             )
           );
           if (!existData && finalValue > 0) {
@@ -193,9 +197,9 @@ const YouScreen: React.FC<Props> = ({ navigation }) => {
           }
         });
       });
-      setFilteredImpactdata1_1(getImpactSeparatelist(Tag1_1, '1'));
-      setFilteredImpactdata1_2(getImpactSeparatelist(Tag1_1, '2'));
-      setFilteredImpactdata1_3(getImpactSeparatelist(Tag1_1, '3'));
+      setFilteredImpactdata1_1(getImpactSeparatelist(Tag1_1, "1"));
+      setFilteredImpactdata1_2(getImpactSeparatelist(Tag1_1, "2"));
+      setFilteredImpactdata1_3(getImpactSeparatelist(Tag1_1, "3"));
       setFilteredImpactdata(finalImpactArray);
     }
   }, [UserImpacts]);
@@ -222,44 +226,45 @@ const YouScreen: React.FC<Props> = ({ navigation }) => {
 
   useEffect(() => {
     if (data?.getCurrentUser?.displayName) {
-      const array = data?.getCurrentUser?.displayName?.split(' ');
+      const array = data?.getCurrentUser?.displayName?.split(" ");
       setFirstLetter(array[0]?.charAt(0)?.toUpperCase());
       setSecondLetter(array[1]?.charAt(0)?.toUpperCase());
     }
   }, [data]);
 
   const handleProfilePicture = () => {
-    navigation.navigate('userAvatarScreen', {
+    navigation.navigate("userAvatarScreen", {
       data,
       loggedInUserId,
     });
   };
   useEffect(() => {
     if (filteredImpactdata) {
-      analytics.track('you_page_viewed', {
+      analytics.track("you_page_viewed", {
         num_impact_cards: filteredImpactdata?.length,
       });
       Segment?.cio?.track(loggedInUserId, {
-        name: 'you_page_viewed', data: {
+        name: "you_page_viewed",
+        data: {
           num_impact_cards: filteredImpactdata?.length,
-        }
+        },
       });
     }
   }, [filteredImpactdata]);
 
   const handlePressSavedAction = () => {
-    navigation.navigate('YouSavedScreen');
-    analytics.track('saved_actions_viewed');
-    Segment?.cio?.track(loggedInUserId, { name: 'saved_actions_viewed' });
+    navigation.navigate("YouSavedScreen");
+    analytics.track("saved_actions_viewed");
+    Segment?.cio?.track(loggedInUserId, { name: "saved_actions_viewed" });
   };
 
   const handlePressCompleteAction = () => {
-    navigation.navigate('YourActionScreen');
-    analytics.track('completed_actions_viewed');
-    Segment?.cio?.track(loggedInUserId, { name: 'completed_actions_viewed' });
+    navigation.navigate("YourActionScreen");
+    analytics.track("completed_actions_viewed");
+    Segment?.cio?.track(loggedInUserId, { name: "completed_actions_viewed" });
   };
   const handlePressMyPath = () => {
-    navigation.navigate('PathDiscoverScreen');
+    navigation.navigate("PathDiscoverScreen");
     // analytics.track('completed_actions_viewed');
     // Segment?.cio?.track(loggedInUserId, { name: 'completed_actions_viewed' });
   };
@@ -298,17 +303,18 @@ const YouScreen: React.FC<Props> = ({ navigation }) => {
 
         <Text style={styles.youScreenUserName}>
           {data?.getCurrentUser?.displayName
-            ? `${LanguageTranslation('HEY', language[0])} ${data?.getCurrentUser?.displayName
-            }`
+            ? `${LanguageTranslation("HEY", language[0])} ${
+                data?.getCurrentUser?.displayName
+              }`
             : null}
         </Text>
 
         <Image
           style={styles.youScreenBackImg}
-          source={require('../../assets/images/YouBackground.png')}
+          source={require("../../assets/images/YouBackground.png")}
         />
         <TouchableOpacity
-          style={{ alignSelf: 'center', width: 90, height: 90 }}
+          style={{ alignSelf: "center", width: 90, height: 90 }}
           onPress={handleProfilePicture}
         >
           {data?.getCurrentUser?.profilePicture?.url ? (
@@ -316,7 +322,7 @@ const YouScreen: React.FC<Props> = ({ navigation }) => {
               renderIndicator={() => (
                 <ActivityIndicator color={Colors.boldGreenGround} />
               )}
-              resizeMode='cover'
+              resizeMode="cover"
               style={styles.youScreenUserProfile}
               borderRadius={100}
               source={{ uri: data?.getCurrentUser?.profilePicture?.url }}
@@ -332,7 +338,7 @@ const YouScreen: React.FC<Props> = ({ navigation }) => {
           )}
           <Image
             style={styles.plusButton}
-            source={require('../../assets/images/plusButton.png')}
+            source={require("../../assets/images/plusButton.png")}
           />
         </TouchableOpacity>
         <View style={{ marginTop: 26 }}>
@@ -341,9 +347,8 @@ const YouScreen: React.FC<Props> = ({ navigation }) => {
           ) : (
             <>
               {TotalCountData?.userTracks?.totalCount === 0 &&
-                TotalCountData?.user?.userSavedActions?.totalCount === 0 ? (
-                  <NoProgramCard />
-                
+              TotalCountData?.user?.userSavedActions?.totalCount === 0 ? (
+                <NoProgramCard />
               ) : TotalCountData?.userTracks?.totalCount > 0 ? (
                 <YouImpactDetailScreen
                   impactData={filteredImpactdata}
@@ -352,26 +357,29 @@ const YouScreen: React.FC<Props> = ({ navigation }) => {
                   impactData1_3={filteredImpactdata1_3}
                   navigation={navigation}
                   handlePressMyPath={() => handlePressMyPath()}
-                onPressSavedAction={() => handlePressSavedAction()}
-                onPressAction={() => handlePressCompleteAction()}
-                />
-
-              ) : (
-                <>
-                <CustomYouButton containerStyle={{ marginTop: 39, backgroundColor: Colors.secondrySkyGround }}
-                  source={require('../../assets/images/Bookmark.png')}
-                  title={"My Paths"}
-                  description={'See all the the paths you’ve joined '}
-                  onPress={()=>{handlePressMyPath()}}
-                />
-                <VersionTwoCard
                   onPressSavedAction={() => handlePressSavedAction()}
                   onPressAction={() => handlePressCompleteAction()}
-                /></>
-              
-              )
-              }
-              
+                />
+              ) : (
+                <>
+                  <CustomYouButton
+                    containerStyle={{
+                      marginTop: 39,
+                      backgroundColor: Colors.secondrySkyGround,
+                    }}
+                    source={require("../../assets/images/Bookmark.png")}
+                    title={"My Paths"}
+                    description={"See all the the paths you’ve joined "}
+                    onPress={() => {
+                      handlePressMyPath();
+                    }}
+                  />
+                  <VersionTwoCard
+                    onPressSavedAction={() => handlePressSavedAction()}
+                    onPressAction={() => handlePressCompleteAction()}
+                  />
+                </>
+              )}
             </>
           )}
         </View>

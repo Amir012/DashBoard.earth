@@ -1,21 +1,21 @@
-import React, { useMemo } from 'react';
-import { View, Text, FlatList } from 'react-native';
-import { styles } from './styles';
-import CustomBackButton from './components/CustomBackButton';
-import { useRecoilState, useRecoilValue } from 'recoil';
-import { LanguageData, LoggedInUserId } from 'services/state';
-import { LanguageTranslation } from 'utils/LanguageData';
-import Button from 'components/Button';
-import YourActionCard from './components/YourActionCard';
-import Colors from 'constants/Colors';
-import { useQuery } from '@apollo/client';
-import { SAVED_USER_ACTION } from 'modules/Auth';
-import { ActivityIndicator } from 'react-native-paper';
-import { useSegment } from 'hooks/useSegment';
-import { analytics } from 'services/analytics';
+import React, { useMemo } from "react";
+import { View, Text, FlatList } from "react-native";
+import { styles } from "./styles";
+import CustomBackButton from "./components/CustomBackButton";
+import { useRecoilState, useRecoilValue } from "recoil";
+import { LanguageData, LoggedInUserId } from "services/state";
+import { LanguageTranslation } from "utils/LanguageData";
+import Button from "components/Button";
+import YourActionCard from "./components/YourActionCard";
+import Colors from "constants/Colors";
+import { useQuery } from "@apollo/client";
+import { SAVED_USER_ACTION } from "modules/Auth";
+import { ActivityIndicator } from "react-native-paper";
+import { useSegment } from "hooks/useSegment";
+import { analytics } from "services/analytics";
 
 interface Props {
-  navigation: any
+  navigation: any;
 }
 
 const YouSavedScreen: React.FC<Props> = ({ navigation }) => {
@@ -36,19 +36,20 @@ const YouSavedScreen: React.FC<Props> = ({ navigation }) => {
   }, [data]);
 
   const handleSettingNavigation = () => {
-    navigation.navigate('UserSettingScreen');
+    navigation.navigate("UserSettingScreen");
   };
 
   const handleItemPress = (item: any) => {
-    analytics.track('saved_action_tapped', {
+    analytics.track("saved_action_tapped", {
       track_name: item?.action?.trackActions?.nodes[0]?.track?.name,
     });
     Segment?.cio?.track(loggedInUserId, {
-      name: 'saved_action_tapped', data: {
+      name: "saved_action_tapped",
+      data: {
         track_name: item?.action?.trackActions?.nodes[0]?.track?.name,
-      }
+      },
     });
-    navigation.navigate('TreeActionScreen', {
+    navigation.navigate("TreeActionScreen", {
       Saved: true,
       learnMore: true,
       id: item?.action?.id,
@@ -57,18 +58,17 @@ const YouSavedScreen: React.FC<Props> = ({ navigation }) => {
 
   return (
     <View style={styles.yourActionMain}>
-      <View style={{ backgroundColor: Colors.waterGreen, height: 44 }}></View>
       <View style={styles.yourActionScroll}>
         <CustomBackButton
           onPress={() => navigation.goBack()}
           onPressSetting={handleSettingNavigation}
         />
         <Text style={styles.youScreenTitle}>
-          {LanguageTranslation('saved_actions', language[0])}
+          {LanguageTranslation("saved_actions", language[0])}
         </Text>
         {loading ? (
           <ActivityIndicator
-            size='small'
+            size="small"
             color={Colors.black}
             style={{ marginTop: 28 }}
           />
@@ -81,7 +81,7 @@ const YouSavedScreen: React.FC<Props> = ({ navigation }) => {
             bounces={false}
             ListEmptyComponent={() => (
               <Text style={styles.youScreenDes}>
-                {'When you save program actions in the app, they appear here.'}
+                {"When you save program actions in the app, they appear here."}
               </Text>
             )}
             ItemSeparatorComponent={() => (
@@ -103,11 +103,6 @@ const YouSavedScreen: React.FC<Props> = ({ navigation }) => {
           />
         )}
       </View>
-      <Button
-        onPress={() => navigation.goBack()}
-        style={styles.yourActionBtn}
-        label={LanguageTranslation('BACK_TO_ACCOUNT', language[0])}
-      />
     </View>
   );
 };
