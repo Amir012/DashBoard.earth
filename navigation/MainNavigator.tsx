@@ -203,11 +203,11 @@ export const MainNavigation = ({ navigation }) => {
               };
             }
           }
-          // setBranchParams(ParamsList);
+          setBranchParams(ParamsList);
           SetBranchDeepLink(false);
         })();
       } else {
-        // setBranchParams(ParamsList);
+        setBranchParams(ParamsList);
       }
       // if(ParamsList.orgHomePage || ParamsList.trackId){
       //         alert(
