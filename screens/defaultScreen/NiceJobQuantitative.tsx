@@ -83,7 +83,8 @@ const NiceJobCongrats: React.FC<Props> = ({ navigation, route }) => {
             }
           });
         }
-        else if(global.navigation_tap==="PathDiscoverScreen"){
+        else if(global.navigation_tap==="PathDiscoverScreen" || global.navigation_tap==="LocalPartners"){
+          global.meTabClicked=true;
           navigation.replace("Root", {
             screen: LanguageTranslation("Me", language) || "Me",
             params: {
@@ -97,7 +98,7 @@ const NiceJobCongrats: React.FC<Props> = ({ navigation, route }) => {
           });
         }
         else{
-          navigation.replace(global.navigation_tap, {ownerId, trackId });
+          navigation.navigate(global.navigation_tap, {ownerId, trackId });
         } 
         
       }

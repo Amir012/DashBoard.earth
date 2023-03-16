@@ -161,6 +161,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
   });
 
   React.useEffect(() => {
+    global.previous_screen="path_detail"
     socialAction({
       variables: { trackId },
     });
@@ -409,17 +410,21 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
       }); 
     }
   },[data])
-  React.useEffect(() => {
-    // console.log(global.navigation_tap)
-  }, [global.navigation_tap])
+
 
   const handleBack = () => {
     global.meTabClicked = false;
+    console.log(global.navigation_tap)
     if (navigation.getState()?.index === 1) {
       navigation.goBack();
     } else {
       // navigation.replace("PathDiscoverScreen");   //PathDiscoverScreen replace with Root
       if (global.navigation_tap === "ActionFirstScreen") {
+        global.meTabClicked=true
+        navigation.navigate(global.navigation_tap)
+      }
+      else if(global.navigation_tap==="LocalPartners"){
+        alert("hello")
         global.meTabClicked=true
         navigation.navigate(global.navigation_tap)
       } else {
