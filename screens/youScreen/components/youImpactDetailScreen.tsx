@@ -44,6 +44,7 @@ interface Props {
   impactData1_3: any;
   impactData: any;
   handlePressMyPath: any;
+  totalSavedAction: any;
 }
 
 const YouImpactDetailScreen: React.FC<Props> = ({
@@ -54,6 +55,7 @@ const YouImpactDetailScreen: React.FC<Props> = ({
   impactData1_3,
   impactData,
   handlePressMyPath,
+  totalSavedAction,
 }) => {
   const language = useRecoilValue(LanguageData);
   const { Segment } = useSegment();
@@ -92,17 +94,25 @@ const YouImpactDetailScreen: React.FC<Props> = ({
   };
   return (
     <View>
-      {impactDataList?.length > 0 ? (
-        <View style={styles.versionThreeGifView}>
-          <Image
-            style={{ height: "100%", width: "100%", borderRadius: 15 }}
-            resizeMode="contain"
-            source={require("../../../assets/images/Gif.gif")}
-          />
+      {totalSavedAction > 0 && impactDataList?.length < 0 && (
+        <View style={styles.listHeaderComponent}>
+          <Text style={styles.versionThreeTitle}>
+            {LanguageTranslation("YOUR_IMPACTS", language)}
+          </Text>
+          <Text style={styles.versionThreeDes}>
+            {LanguageTranslation("YOU_PAGE_YOUR_IMPACTS_DESCRIPTION", language)}
+          </Text>
         </View>
-      ) : null}
+      )}
       {impactDataList?.length > 0 ? (
         <>
+          <View style={styles.versionThreeGifView}>
+            <Image
+              style={{ height: "100%", width: "100%", borderRadius: 15 }}
+              resizeMode="contain"
+              source={require("../../../assets/images/Gif.gif")}
+            />
+          </View>
           <View style={styles.listHeaderComponent}>
             <Text style={styles.versionThreeTitle}>
               {LanguageTranslation("YOUR_IMPACTS", language)}
