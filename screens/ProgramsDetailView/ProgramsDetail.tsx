@@ -67,6 +67,7 @@ import SocialCard from "./components/SocialCard";
 import TrackPatners from "components/TrackPatners";
 import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
+import { GET_TRACK_NAME } from "modules/Actions";
 interface Props {
   route: any;
   navigation: any;
@@ -156,6 +157,9 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
     useLazyQuery(GET_PROGRAM_OBJECT_CARE_ACTIONS, {
       fetchPolicy: "network-only",
     });
+  const [trackName, { data: trackNameData }] = useLazyQuery(GET_TRACK_NAME, {
+    fetchPolicy: "network-only",
+  });
 
   React.useEffect(() => {
     socialAction({
@@ -175,7 +179,22 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
       });
     }
   }, [data, loading]);
-
+  React.useEffect(() => {
+    if (ParamsList?.actionId) {
+      const TrackactionIdData = data?.track?.trackActions?.nodes?.find(
+        (item: any) => item?.actionId == ParamsList?.actionId
+      );
+      if (TrackactionIdData) {
+        navigation.navigate("ActionScreen", {
+          trackTitle: TrackactionIdData?.track?.name,
+          id: ParamsList?.actionId,
+          trackId: TrackactionIdData?.trackId,
+          dataTags: trackNameData?.track?.dataTags,
+          deepLinkData: "",
+        });
+      }
+    }
+  }, [data])
   const { data: impactData, loading: impactLoading } = useQuery(
     GET_PROGRAM_IMPACTS_LIST,
     {

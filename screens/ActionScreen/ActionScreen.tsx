@@ -100,13 +100,10 @@ interface Props {
 
 const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const getLocationForBounds = useRecoilValue<any>(UserSavedBounds);
-  const SetBranchDeepLink = useSetRecoilState<any>(hasBranchDeepLink);
   const getObjectList = useRecoilValue<any>(ObjectArrayList);
   const setFromYouTab = useSetRecoilState<any>(FromYouTab);
   let trackId: any = useRecoilValue(TrackId);
   const { Segment } = useSegment();
-  const deviceHeight = Dimensions.get("window").height;
-  const deviceWidth = Dimensions.get("window").width;
 
   if (!trackId) {
     trackId = route?.params?.trackId;
@@ -117,13 +114,10 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   let fromYouTab: any;
   let latest: any;
   let Saved: any;
-  let trackName: any;
-  let previousScreen: any = "ProgramDetailScreen";
   if (route?.params) {
     id = getObjectList?.id || route?.params?.id;
     latest = route?.params?.latest;
     fromYouTab = route?.params?.tree;
-    trackName = route?.params?.trackTitle;
     objectId = getObjectList?.objectId || route?.params?.objectId;
     objectArrayList =
       getObjectList?.objectArrayList || route?.params?.objectArrayList;
@@ -144,7 +138,6 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const [completeStepData, setCompleteStepData] = useState<Array<string>>([]);
   const [userActionList, setUserActionList] = useState<Array<string>>([]);
   const [buttonDisabled, setButton] = useState(true);
-  const [trackNameList, setTrackNameList] = useState();
   const [notificationStep, setNotificationStep] = useState();
   const [settingModal, setSettingModal] = React.useState(false);
   const [savePressed, setSavePressed] = React.useState(false);
@@ -157,7 +150,6 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const [loader, setLoader] = useState(false);
   const [isStepClicked, setStepClick] = React.useState(false);
   const [stepsCount, setStepsCount] = React.useState(0);
-  const actionTitle = route?.params?.actionTitle;
   const deeplinkModalValue = useRecoilValue(deepLinkModal);
   const setDeepLinkModal = useSetRecoilState(deepLinkModal);
   const [DoItModalView, setDoItModalView] = useState(false);
@@ -188,24 +180,6 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
       }
     })();
   }, []);
-
-  const { data: TrackListData, loading: TrackListLoading } = useQuery(
-    ALL_TRACKS_BY_ACTION,
-    {
-      variables: { actionId: id },
-      fetchPolicy: "network-only",
-    }
-  );
-
-  useEffect(() => {
-    if (!TrackListLoading && TrackListData) {
-      let array: any = [];
-      TrackListData?.action?.trackActions?.nodes?.map((item: any) =>
-        array?.push(item?.track?.name)
-      );
-      setTrackNameList(array);
-    }
-  }, [TrackListData, TrackListLoading]);
 
   useEffect(() => {
     if (objectId && objectArrayList?.length > 0) {
@@ -772,7 +746,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
       userActionId,
       callFunction,
       completeMutation,
-      trackName,
+      data?.track?.name,
       loggedInUserId
     );
     if (!oneStepComplete) {
@@ -783,10 +757,6 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const NotificationId = () => {
     return UserActionItemId(data);
   };
-
-  useEffect(() => {
-    SetBranchDeepLink(true);
-  }, []);
 
   useEffect(() => {
     if (!LeaderLoading && LeaderInfo) {
@@ -994,7 +964,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         <View style={styles.modalContainer}>
           <Text
             style={styles.modalTitle}
-          >{`You have been added to  ${trackName} path, which includes the ${data?.action?.localeStrings?.title} `}</Text>
+          >{`You have been added to  ${data?.track?.name} path, which includes the ${data?.action?.localeStrings?.title} `}</Text>
           <Button
             label="Got it"
             style={styles.modalBtn}

@@ -331,6 +331,7 @@ export const GET_PROGRAM_TRACKS = gql`
     ) {
       totalCount
       nodes {
+        id
         partnerTrue: userTracks(
           first: 4
           orderBy: UPDATED_BY_ASC
@@ -1099,6 +1100,7 @@ export const GET_PROGRAM_TRACK_ACTIONS = gql`
       ) {
         totalCount
         nodes {
+          trackId
           id
           user {
             displayName
@@ -1149,6 +1151,7 @@ export const GET_PROGRAM_TRACK_ACTIONS = gql`
       photo
       trackActions(orderBy: TRACK_ORDER_ASC) {
         nodes {
+          actionId
           action {
             selfVerifiable
             startDate
@@ -1751,6 +1754,7 @@ export const FILTERD_TRACKS_ACTION_LIST = gql`
         id
         name
         localeStrings {
+          richDescription
           description
           name
         }
@@ -1766,7 +1770,7 @@ export const GET_ALL_ACTIONS = gql`
   query getAllAction($userId: UUID) {
     trackActions(
       filter: { dataTags: { overlaps: ["featured-content"] } }
-      orderBy: FEATURED_ORDER_ASC
+      orderBy: FEATURED_ORDER_DESC
       condition: { hideFromSearch: false }
     ) {
       totalCount
@@ -1929,6 +1933,7 @@ export const GET_All_Track_and_Action = gql`
         localeStrings {
           name
           description
+          richDescription
         }
         photo
         dataTags
