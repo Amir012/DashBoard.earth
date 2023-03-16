@@ -218,6 +218,11 @@ export const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: Colors.warmNeutralGround,
   },
+  backarrow: {
+    paddingHorizontal: 30,
+    paddingVertical: 40,
+    width: "10%",
+  },
   screen: {
     paddingTop: 40,
     flex: 1,
@@ -317,7 +322,7 @@ export const styles = StyleSheet.create({
   },
 
   // SignUp screen
-    titleText: {
+  titleText: {
     fontSize: 16,
     marginLeft: 20,
     alignSelf: "center",

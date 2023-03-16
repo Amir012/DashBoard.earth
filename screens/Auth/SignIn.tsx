@@ -5,6 +5,7 @@ import {
   KeyboardAvoidingView,
   Platform,
   View,
+  TouchableOpacity,
 } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useApolloClient, useLazyQuery, useMutation } from "@apollo/client";
@@ -74,7 +75,7 @@ import {
 import LoadingButton from "components/LoadinButton";
 import { CREATE_MEMBERSHIP_MUTATION, GET_ORGANIZATION } from "modules/Actions";
 import { actionItemAnalytics } from "./component/AnalyticsFunction";
-
+import BackBold from "../../assets/svg/BackBold.svg";
 interface Props {
   navigation: any;
 }
@@ -242,7 +243,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
       );
       navigation?.replace("SignUpSocialScreen");
     }
-    console.log(socialLoginError)
+    console.log(socialLoginError);
   }, [socialLoginError]);
 
   const reloadingFalse = () => {
@@ -401,6 +402,13 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
         last_name: userData?.getCurrentUser?.userSetting?.lastName,
         email: email,
       });
+      analytics.getPeople().set({
+        first_name: userData?.getCurrentUser?.userSetting?.firstName,
+        last_name: userData?.getCurrentUser?.userSetting?.lastName,
+        $email: email,
+        date: new Date().toDateString(),
+      });
+      analytics.alias("create_alias", userData?.getCurrentUser?.id);
       availablePath({
         variables: {
           location: {
@@ -539,11 +547,6 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
         const { userId, accessToken } =
           response?.socialSignon?.result?.apitoken ||
           response?.registerSocial?.apiToken;
-        Segment?.cio?.identify(userId, {
-          first_name: firstName,
-          last_name: lastName,
-          email: userEmail,
-        });
         setUserId(userId);
         setUserEmail(userEmail);
         await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
@@ -569,10 +572,15 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
               analytics.identify(userId);
               analytics.alias("create_alias", userId);
               analytics.getPeople().set({
-                $first_name: firstName,
-                $last_name: lastName,
+                first_name: firstName,
+                last_name: lastName,
                 $email: userEmail,
-                $date: new Date().toDateString(),
+                date: new Date().toDateString(),
+              });
+              Segment?.cio?.identify(userId, {
+                first_name: firstName,
+                last_name: lastName,
+                email: userEmail,
               });
               await AsyncStorage.setItem(
                 "ID",
@@ -709,11 +717,12 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
 
   return (
     <View style={[styles.SignIncontainer, { paddingVertical: 30 }]}>
-      <Header
-        customBack={() => navigation.goBack()}
-        showBackButton
-        titleStyle={{ color: Colors.mainlyGreen }}
-      />
+      <TouchableOpacity
+        style={styles.backarrow}
+        onPress={() => navigation.goBack()}
+      >
+        <BackBold />
+      </TouchableOpacity>
       <KeyboardAvoidingView
         style={styles.screen}
         behavior={Platform.OS === "ios" ? "padding" : "height"}

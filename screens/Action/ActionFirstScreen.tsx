@@ -1,5 +1,10 @@
 import React, { useEffect, useState } from "react";
-import { View, Text, ScrollView, TouchableOpacity,Platform } from "react-native";
+import {
+  View,
+  Text,
+  ScrollView,
+  TouchableOpacity,
+} from "react-native";
 import { styles } from "../Action/styles";
 import BackArrow from "assets/svg/back-dark.svg";
 import { useLazyQuery, useQuery } from "@apollo/client";
@@ -19,7 +24,6 @@ import TreeListComponent from "./../HomeScreen/TreeListComponent";
 import TagsComponent from "./../HomeScreen/TagsComponent";
 import MorePathdummy from "./Morepathdummy";
 import { useFocusEffect } from "@react-navigation/native";
-import global from "services/global";
 interface Props {
   navigation: any;
   route: any;
@@ -49,7 +53,11 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const [
     getTracksAndActionsByDataTags,
-    { data: trackActionByDatatags,error: trackError, loading: trackActionLoading },
+    {
+      data: trackActionByDatatags,
+      error: trackError,
+      loading: trackActionLoading,
+    },
   ] = useLazyQuery(FILTERD_TRACKS_ACTION_LIST, {
     fetchPolicy: "network-only",
   });
@@ -110,60 +118,62 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
 
   return (
     <View style={styles.morePathMain}>
-       <ScrollView showsVerticalScrollIndicator={false}>
       <View style={{ marginTop: 35 }}>
-          <TouchableOpacity
-            onPress={() => {
-              navigation.navigate("Home");
-            }}
-            style={styles.backButton}
-          >
-            <BackArrow />
-          </TouchableOpacity>
-          <View>
-            <TagsComponent
-              onPress={setDataTags}
-              dataTagsList={dataTagsList}
+        <ScrollView style={{flexGrow:1}} showsVerticalScrollIndicator={false}>
+            <TouchableOpacity
+              onPress={() => {
+                navigation.navigate("Home");
+              }}
+              style={styles.backButton}
+            >
+              <BackArrow />
+            </TouchableOpacity>
+            <View>
+              <TagsComponent
+                onPress={setDataTags}
+                dataTagsList={dataTagsList}
+                navigation={navigation}
+              />
+            </View>
+            <View style={styles.InerContainerActionFirst}>
+              <Text style={styles.actions}>
+                {LanguageTranslation("ACTIONS_ACTIONS", language)}
+              </Text>
+              <Text>
+                {LanguageTranslation("ACTIONS_ACTIONS_DESCRIPTION", language)}
+              </Text>
+            </View>
+            <TreeListComponent
+              allActionLoading={trackActionLoading}
+              tracksList={actionList}
+              navigation={navigation}
+              screen={"ActionFirstScreen"}
+            />
+            <View style={styles.Sction}>
+              <Text style={styles.actions}>
+                {LanguageTranslation("ACTIONS_PATHS", language)}
+              </Text>
+              <Text
+                style={styles.seeall}
+                onPress={() => {
+                  navigation.navigate("PathDiscoverScreen", {
+                    switchTab: true,
+                  });
+                }}
+              >
+                {LanguageTranslation("HOME_VIEWALL_BUTTON", language)}
+              </Text>
+            </View>
+            <Text style={styles.details}>
+              {LanguageTranslation("ACTIONS_PATHS_DESCRIPTION", language)}
+            </Text>
+            <MorePathdummy
+              allTracksLoading={trackActionLoading}
+              actionList={tracksList}
               navigation={navigation}
             />
-          </View>
-          <View style={styles.InerContainerActionFirst}>
-            <Text style={styles.actions}>
-              {LanguageTranslation("ACTIONS_ACTIONS", language)}
-            </Text>
-            <Text>
-              {LanguageTranslation("ACTIONS_ACTIONS_DESCRIPTION", language)}
-            </Text>
-          </View>
-        </View>
-        <TreeListComponent
-          allActionLoading={trackActionLoading}
-          tracksList={actionList}
-          navigation={navigation}
-          screen={"ActionFirstScreen"}
-        />
-        <View style={styles.Sction}>
-          <Text style={styles.actions}>
-            {LanguageTranslation("ACTIONS_PATHS", language)}
-          </Text>
-          <Text
-            style={styles.seeall}
-            onPress={() => {
-              navigation.navigate("PathDiscoverScreen", { switchTab: true });
-            }}
-          >
-            {LanguageTranslation("HOME_VIEWALL_BUTTON", language)}
-          </Text>
-        </View>
-        <Text style={styles.details}>
-          {LanguageTranslation("ACTIONS_PATHS_DESCRIPTION", language)}
-        </Text>
-        <MorePathdummy
-          allTracksLoading={trackActionLoading}
-          actionList={tracksList}
-          navigation={navigation}       
-        />
-      </ScrollView>
+        </ScrollView>
+      </View>
     </View>
   );
 };

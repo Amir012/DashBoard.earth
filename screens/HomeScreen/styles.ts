@@ -33,7 +33,7 @@ export const styles = StyleSheet.create({
   },
 
   featured: {
-    width: 108,
+   width:'70%',
     color: Colors.BottomGreen,
     ...Typography.HomeScreen_heading,
   },
@@ -52,7 +52,7 @@ export const styles = StyleSheet.create({
   },
   morePathMainContainer: {
     width: 273,
-    height: 270,
+    height: 290,
     backgroundColor: Colors.boldBlue,
     borderTopRightRadius: 9,
     borderTopLeftRadius: 9,
@@ -80,7 +80,6 @@ export const styles = StyleSheet.create({
 
   Impact: {
     marginTop: 25,
-    width: 236,
     marginLeft: 20,
     color: Colors.BottomGreen,
     ...Typography.HomeScreen_heading,
@@ -135,7 +134,7 @@ export const styles = StyleSheet.create({
     alignSelf: "center",
     marginVertical: 10,
     height: 180,
-    width: Platform.OS === "android" ? '90%' : '90%',
+    width: "90%",
     borderRadius: 20,
     resizeMode: "cover",
     paddingBottom: 20,
@@ -198,5 +197,34 @@ export const styles = StyleSheet.create({
   emptyImage: {
     width: '100%',
     height: 358,
+  },
+});
+export const mdStyles = StyleSheet.create({
+  heading2: {
+    ...Typography.HeadingSmall,
+    color: Colors.white,
+    paddingHorizontal:20,
+  },
+  heading1: {
+    ...Typography.Actiontitles,
+    color: Colors.white,
+    paddingHorizontal:20,
+  },
+  checkbox: {
+    paddingBottom: 20,
+  },
+  heading3: {
+    fontSize: 13,
+    fontWeight: 'bold',
+    paddingHorizontal:20,
+    color: Colors.white,
+  },
+  paragraph: {
+    paddingHorizontal:20,
+  },
+  text: {
+    fontSize: 15,
+    paddingHorizontal: 25,
+    color: Colors.warmNeutralGround,
   },
 });

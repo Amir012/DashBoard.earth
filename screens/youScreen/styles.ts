@@ -73,11 +73,13 @@ export const styles = StyleSheet.create({
     width: '100%',
     height: '100%',
     backgroundColor: Colors.warmNeutralGround,
+ 
   },
   yourActionScroll: {
     flex: 1,
     backgroundColor: Colors.waterGreen,
-    marginBottom: 22,
+    // marginBottom: 22,
+    paddingVertical:60
   },
   yourActionBtn: {
     backgroundColor: Colors.lightGreen,

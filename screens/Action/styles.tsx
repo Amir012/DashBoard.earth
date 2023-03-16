@@ -72,7 +72,6 @@ export const styles = StyleSheet.create({
   morePathMain: {
     flex: 1,
     backgroundColor: Colors.warmNeutralGround,
-    justifyContent: "center",
   },
   morePathScroll: {
     flex: 1,

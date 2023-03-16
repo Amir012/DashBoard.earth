@@ -1,12 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import {
-  View,
-  Text,
-  FlatList,
-  TouchableOpacity,
-  Platform,
-  BackHandler,
-} from "react-native";
+import { View, Text, TouchableOpacity, BackHandler } from "react-native";
 import { styles } from "./styles";
 import Modal from "react-native-modal";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -24,33 +17,25 @@ import Swiper from "react-native-swiper";
 import global from "../../services/global";
 import {
   GET_ALL_ACTIONS,
-  GET_All_Track_and_Action,
-  GET_GROUPS,
   GET_Impact_Images,
   GET_PROGRAM_TRACKS,
-  GET_SINGLE_ACTION_NAME,
-  GET_SINGLE_TRACK_NAME,
   GET_USER_LOCATION,
-  IS_CURRENT_USER_MEMBER_OF_ANY_GROUP,
 } from "modules/Program";
 import { useRecoilValue, useResetRecoilState, useSetRecoilState } from "recoil";
 import {
   BranchParamsList,
   hasBranchDeepLink,
   LanguageData,
-  LocaleLedaerData,
   LocationTypeData,
   LoggedInUserId,
   ObjectTypeData,
   TrackTypeData,
   UserSavedBounds,
   UserSavedLocation,
-  ProgramJoin,
   LoggedInUserEmail,
   organizationJoin,
   partnerTrackAvaiable,
   UserSavedLocationWithBound,
-  deepLinkModal,
 } from "services/state";
 import { useSegment } from "hooks/useSegment";
 import { analytics } from "services/analytics";
@@ -60,18 +45,9 @@ import TreeListComponent from "./TreeListComponent";
 import TagsComponent from "./TagsComponent";
 import Colors from "constants/Colors";
 import { branchLinkFollowed } from "screens/Auth/component/AnalyticsFunction";
-import { Circle } from "react-native-svg";
 import { ACCESS_TOKEN } from "services/storage";
 import { IS_LOGGED_IN } from "modules/Auth";
-import { jsonEval } from "@firebase/util";
 import { useFocusEffect } from "@react-navigation/native";
-// import IndividualPartner from '../Partners/IndividualPartner'
-const imageswiper = [
-  { source: require("../../assets/images/Impact&Inspiration.png") },
-  { source: require("../../assets/images/Impact&Inspiration.png") },
-  { source: require("../../assets/images/Impact&Inspiration.png") },
-  { source: require("../../assets/images/Impact&Inspiration.png") },
-];
 interface Props {
   navigation: any;
   route: any;
@@ -84,7 +60,6 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const setObjectTypeData = useSetRecoilState(ObjectTypeData);
   const setLocation = useSetRecoilState(UserSavedLocation);
   const setLocationForBounds = useSetRecoilState(UserSavedBounds);
-  const deeplinkModalValue = useRecoilValue(deepLinkModal);
   const [programTrackList, setProgramTrackList] = useState([]);
   const [programTrackEntered, setProgramTrackEntered] = useState(false);
   const IsPartnerTrackAvaiable = useRecoilValue<any>(partnerTrackAvaiable);
@@ -123,6 +98,18 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
       });
     });
   }, []);
+
+ useFocusEffect(
+    React.useCallback(() => {
+      const onBackPress = () => {
+        return true;
+      };
+      BackHandler.addEventListener("hardwareBackPress", onBackPress);
+      return () => {
+        BackHandler.removeEventListener("hardwareBackPress", onBackPress);
+      };
+    }, [])
+  );
 
   const next = () => {
     if (!!swiperRef) {

@@ -1655,7 +1655,8 @@ export const FILTERD_TRACKS_ACTION_LIST = gql`
   ) {
     trackActions(
       filter: { dataTags: { overlaps: $datatags } }
-      orderBy: UPDATED_AT_DESC
+      orderBy: UPDATED_AT_DESC,
+      condition:{hideFromSearch: false}
     ) {
       totalCount
       nodes {
@@ -1695,7 +1696,9 @@ export const FILTERD_TRACKS_ACTION_LIST = gql`
           id
           photo
           localeStrings {
+            discoveryDescription
             name
+            title
             description
           }
           name
@@ -1704,6 +1707,7 @@ export const FILTERD_TRACKS_ACTION_LIST = gql`
       }
     }
     tracks(
+      orderBy: UPDATED_AT_DESC
       filter: {
         or: [
           { isBounds: { equalTo: false } }
@@ -1734,7 +1738,7 @@ export const FILTERD_TRACKS_ACTION_LIST = gql`
         }
         userTracks(
           condition: { isPartner: false }
-          orderBy: CREATED_AT_DESC
+          orderBy: UPDATED_AT_DESC
           first: 4
           filter: { joinedAt: { isNull: false } }
         ) {
@@ -1764,7 +1768,11 @@ export const FILTERD_TRACKS_ACTION_LIST = gql`
 
 export const GET_ALL_ACTIONS = gql`
   query getAllAction($userId: UUID) {
-    trackActions(orderBy: UPDATED_AT_DESC) {
+    trackActions(
+      filter: { dataTags: { overlaps: ["featured-content"] } }
+      orderBy: FEATURED_ORDER_DESC
+      condition: { hideFromSearch: false }
+    ) {
       totalCount
       nodes {
         id
@@ -1804,7 +1812,9 @@ export const GET_ALL_ACTIONS = gql`
           name
           localeStrings {
             description
+            discoveryDescription
             name
+            title
             activityFeedText
           }
           photo
@@ -1825,7 +1835,7 @@ export const GET_Impact_Images = gql`
 `;
 export const GET_All_Track_and_Action = gql`
   query TracksAndTrackActions($userId: UUID, $location: GeoJSON) {
-    trackActions(orderBy: UPDATED_AT_DESC) {
+    trackActions(orderBy: UPDATED_AT_DESC,condition:{hideFromSearch: false}) {
       totalCount
       nodes {
         id
@@ -1864,7 +1874,9 @@ export const GET_All_Track_and_Action = gql`
           id
           photo
           localeStrings {
+            discoveryDescription
             name
+            title
             description
           }
           name
@@ -1873,6 +1885,7 @@ export const GET_All_Track_and_Action = gql`
       }
     }
     tracks(
+      orderBy: UPDATED_AT_DESC
       filter: {
         or: [
           { isBounds: { equalTo: false } }
@@ -1902,7 +1915,7 @@ export const GET_All_Track_and_Action = gql`
         }
         userTracks(
           condition: { isPartner: false }
-          orderBy: CREATED_AT_DESC
+          orderBy: UPDATED_AT_DESC
           first: 4
           filter: { joinedAt: { isNull: false } }
         ) {
