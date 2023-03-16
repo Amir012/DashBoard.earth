@@ -268,7 +268,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
       fetchPolicy: "network-only",
     });
 
-  const [trackName, { data: trackNameData }] = useLazyQuery(GET_TRACK_NAME, {
+  const [trackName, { data: trackNameData, error: TrackNameError }] = useLazyQuery(GET_TRACK_NAME, {
     fetchPolicy: "network-only",
   });
 
@@ -450,7 +450,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
           navigation.navigate("LocalPartners", { ParamsList });
         }
         return;
-      } else if (ParamsList?.orgHomePage && userTracksError) {
+      } else if (ParamsList?.orgHomePage && TrackNameError) {
         navigation.navigate("LocalPartners", { ParamsList });
       } else if (
         !IsOrganizationJoin &&
@@ -467,7 +467,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
           const tracksId = programTrackData?.tracks?.nodes?.find(
             (item: any) => item?.id == trackIdIS
           );
-          console.log(JSON.stringify(tracksId?.name, null, 2), " shjbvhsdvghvshgvhgsdvghsd ")
+          
           if (!tracksId) {
             setTrackExist(true);
             return;
@@ -540,6 +540,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     userTracksData,
     trackNameData,
     userTracksError,
+    TrackNameError,
     programTrackEntered,
     allActionList,
   ]);
