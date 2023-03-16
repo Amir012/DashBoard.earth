@@ -171,6 +171,7 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
               allTracksLoading={trackActionLoading}
               actionList={tracksList}
               navigation={navigation}
+              screen={"ActionFirstScreen"}
             />
         </ScrollView>
       </View>

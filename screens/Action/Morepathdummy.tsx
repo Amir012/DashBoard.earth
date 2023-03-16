@@ -23,11 +23,13 @@ interface Props {
   navigation: any;
   allTracksLoading: any;
   actionList: any;
+  screen:any
 }
 const Morepathdummy: React.FC<Props> = ({
   navigation,
   allTracksLoading,
   actionList,
+  screen
 }) => {
   const language = useRecoilValue(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
@@ -46,6 +48,7 @@ const Morepathdummy: React.FC<Props> = ({
         userJoinedData?.userTracks?.nodes?.map((item: any) => item?.trackId)
       ),
     ];
+    global.navigation_tap = screen;
     let data = trackIds?.find((trackID) => trackID === item?.id);
     global.meTabClicked = true;
     if (data) {

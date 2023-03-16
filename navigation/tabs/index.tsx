@@ -198,14 +198,13 @@ export default function BottomTabNavigator({ navigation }) {
           component={DashboardNavigator}
           listeners={{
             tabPress: () => {
-              setUserAction(true);
-              hasBranchDeepLinkValue(true);
               if (global.meTabClicked) {
                 global.meTabClicked = false
                 navigation.replace("MyDashboard");
               } else {
                 navigation.navigate("MyDashboard");
-              }
+              } setUserAction(true);
+              hasBranchDeepLinkValue(true);
             },
           }}
           options={{

@@ -80,7 +80,6 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
   const setActionDetailOpen = useSetRecoilState(actionDetailOpen);
   const setOwnerId = useSetRecoilState(OwnerID);
   const setTrackId = useSetRecoilState(TrackId);
-  const [disableBackClick, setDisableBackClick] = React.useState(false);
   const SetuserActionState = useSetRecoilState(userActionState);
   const [trackDetail, setTrackDetail] = React.useState<any>([]);
   const [impactDataArray, setImpactDataArray] = React.useState([]);
@@ -410,17 +409,22 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
       }); 
     }
   },[data])
-
+  React.useEffect(() => {
+    // console.log(global.navigation_tap)
+  }, [global.navigation_tap])
 
   const handleBack = () => {
-    setDisableBackClick(true);
     global.meTabClicked = false;
     if (navigation.getState()?.index === 1) {
       navigation.goBack();
-      // navigation.navigate('PathDiscoverScreen')   //
     } else {
       // navigation.replace("PathDiscoverScreen");   //PathDiscoverScreen replace with Root
-      navigation.navigate("PathDiscoverScreen");
+      if (global.navigation_tap === "ActionFirstScreen") {
+        global.meTabClicked=true
+        navigation.navigate(global.navigation_tap)
+      } else {
+        navigation.navigate(global.navigation_tap);
+      }
     }
   };
 
@@ -510,7 +514,6 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
               </>
             )}
             <TouchableOpacity
-              disabled={disableBackClick}
               style={styles.backButton}
               onPress={handleBack}
             >
