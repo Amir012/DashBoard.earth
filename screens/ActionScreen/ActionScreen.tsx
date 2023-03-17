@@ -8,13 +8,13 @@ import {
   Platform,
 } from "react-native";
 import { RouteProp, useIsFocused } from "@react-navigation/native";
-import { ParamList } from "navigation/tabs/types";
 import { WebView } from "react-native-webview";
 import { useLazyQuery, useMutation, useQuery } from "@apollo/client";
 
 import { StackNavigationProp } from "@react-navigation/stack";
 import {
   actionDetailOpen,
+  BranchParamsList,
   deepLinkModal,
   FromYouTab,
   hasBranchDeepLink,
@@ -84,7 +84,7 @@ import { _askForCalendarPermissions } from "./components/CalendarStep";
 import ActionScreenUI from "./components/ActionScreenUI";
 import Button from "components/Button";
 import { analytics } from "services/analytics";
-import global from 'services/global'
+import global from "services/global";
 import { useSegment } from "hooks/useSegment";
 import ActionVerifiedModal from "./components/ActionVerifiedModal";
 import ActionPendingModal from "./components/ActionPendingModal";
@@ -102,6 +102,8 @@ interface Props {
 const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const getLocationForBounds = useRecoilValue<any>(UserSavedBounds);
   const getObjectList = useRecoilValue<any>(ObjectArrayList);
+  const ParamsList = useRecoilValue<any>(BranchParamsList);
+  const setBranchParams = useSetRecoilState(BranchParamsList);
   const setFromYouTab = useSetRecoilState<any>(FromYouTab);
   let trackId: any = useRecoilValue(TrackId);
   const { Segment } = useSegment();
@@ -294,7 +296,8 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         data,
         userActionIdIs,
         trackObject,
-        loggedInUserId
+        loggedInUserId,
+        ParamsList
       );
       setStepClick(false);
     }
@@ -421,7 +424,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     );
     return array;
   }, [data]);
- 
+
   useEffect(() => {
     if (data && userActionId && !getActionDetailOpen) {
       let imapcts;
@@ -433,6 +436,8 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         );
       }
       let userActionIdIs = userActionId[0]?.id || userActionId;
+      let previousDeepLink =
+        ParamsList?.actionId || ParamsList?.trackId ? true : false;
       analytics.track("action_opened", {
         action_name: data?.action?.name,
         action_title: data.action?.localeStrings?.title,
@@ -449,10 +454,21 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         impact_unit: imapcts?.impact?.impactUnit?.name || "",
         impact_unit_value: imapcts?.impact?.unitValue || "",
         impact_description: imapcts?.impact?.description || "",
-        track_action_data_tags: data?.action?.trackActions?.nodes?.length> 0 ? data?.action?.trackActions?.nodes[0]?.dataTags: [],
-        track_action_order: data?.action?.trackActions?.nodes?.length> 0 ? data?.action?.trackActions?.nodes[0]?.trackOrder: "",
-        track_action_featured_order: data?.action?.trackActions?.nodes?.length> 0 ? data?.action?.trackActions?.nodes[0]?.featuredOrder: "",
-        previous_screen:global.previous_screen||"home_tab",
+        track_action_data_tags:
+          data?.action?.trackActions?.nodes?.length > 0
+            ? data?.action?.trackActions?.nodes[0]?.dataTags
+            : [],
+        track_action_order:
+          data?.action?.trackActions?.nodes?.length > 0
+            ? data?.action?.trackActions?.nodes[0]?.trackOrder
+            : "",
+        track_action_featured_order:
+          data?.action?.trackActions?.nodes?.length > 0
+            ? data?.action?.trackActions?.nodes[0]?.featuredOrder
+            : "",
+        previous_screen: previousDeepLink
+          ? "deep_link"
+          : global.previous_screen || "home_tab",
       });
       Segment?.cio?.track(loggedInUserId, {
         name: "action_opened",
@@ -472,10 +488,21 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
           impact_unit: imapcts?.impact?.impactUnit?.name || "",
           impact_unit_value: imapcts?.impact?.unitValue || "",
           impact_description: imapcts?.impact?.description || "",
-          track_action_data_tags: data?.action?.trackActions?.nodes?.length> 0 ? data?.action?.trackActions?.nodes[0]?.dataTags: [],
-          track_action_order: data?.action?.trackActions?.nodes?.length> 0 ? data?.action?.trackActions?.nodes[0]?.trackOrder: "",
-          track_action_featured_order: data?.action?.trackActions?.nodes?.length> 0 ? data?.action?.trackActions?.nodes[0]?.featuredOrder: "",
-          previous_screen:global.previous_screen||"home_tab",
+          track_action_data_tags:
+            data?.action?.trackActions?.nodes?.length > 0
+              ? data?.action?.trackActions?.nodes[0]?.dataTags
+              : [],
+          track_action_order:
+            data?.action?.trackActions?.nodes?.length > 0
+              ? data?.action?.trackActions?.nodes[0]?.trackOrder
+              : "",
+          track_action_featured_order:
+            data?.action?.trackActions?.nodes?.length > 0
+              ? data?.action?.trackActions?.nodes[0]?.featuredOrder
+              : "",
+          previous_screen: previousDeepLink
+            ? "deep_link"
+            : global.previous_screen || "home_tab",
         },
       });
       setActionDetailOpen(true);
@@ -545,7 +572,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const handlePressComplete = async () => {
-    console.log(global.previous_screen)
+    console.log(global.previous_screen);
     setLoader(true);
     let result: any;
     SetuserActionState(false);
@@ -556,7 +583,9 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
       data,
       userActionIdIs,
       trackObject,
-      loggedInUserId
+      loggedInUserId,
+      ParamsList,
+      setBranchParams
     );
     if (objectId) {
       if (objectArrayList?.length > 0) {

@@ -105,7 +105,10 @@ const PathTabBar: React.FC<TabProps> = ({
   useFocusEffect(
     React.useCallback(() => {
       if(route?.params?.switchTab){
+        setMemberShipSource("more_paths");
         setSelectedTab(TABS.MOREPATHS);
+      }else{
+        setMemberShipSource("my_paths");
       }
     }, [route])
   );
@@ -130,10 +133,11 @@ const PathTabBar: React.FC<TabProps> = ({
   }, []);
 
   const handleMorePathPress = () => {
-    setMemberShipSource("more paths");
+    setMemberShipSource("more_paths");
     setSelectedTab(TABS.MOREPATHS);
   };
   const handleMemberPress = () => {
+      setMemberShipSource("my_paths");
       setSelectedTab(TABS.MYPATHS);
   };
 

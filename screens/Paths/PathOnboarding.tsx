@@ -182,7 +182,7 @@ const PathOnboarding: React.FC<Props> = ({ navigation, route }) => {
   useEffect(() => {
     if (languageData && !languageLoading) {
       global.allPathJoinedClicked = true;
-      setMemberShipSource("all paths")
+      setMemberShipSource("all_paths")
       setLanguageData(languageData);
     }
   }, [languageData, languageLoading]);

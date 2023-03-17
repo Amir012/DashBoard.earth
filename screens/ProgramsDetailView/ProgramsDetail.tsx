@@ -24,6 +24,7 @@ import {
   hasBranchDeepLink,
   JoinNewPath,
   LanguageData,
+  MemberShipSource,
   ObjectArrayList,
   ObjectTypeData,
   OwnerID,
@@ -81,10 +82,12 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
   const setOwnerId = useSetRecoilState(OwnerID);
   const setTrackId = useSetRecoilState(TrackId);
   const SetuserActionState = useSetRecoilState(userActionState);
+  const getMemberShipSource = useRecoilValue<any>(MemberShipSource);
   const [trackDetail, setTrackDetail] = React.useState<any>([]);
   const [impactDataArray, setImpactDataArray] = React.useState([]);
   const [displayOwner, setDisplayOwner] = React.useState("");
   const [goodToKnowList, setGoodToKnowList] = React.useState([]);
+  const hasBranchDeepLinkValue = useRecoilValue(hasBranchDeepLink);
   const [completeActionsData, setCompleteActionsData] = React.useState<any>([]);
   const [getspecificindex, setGetspecificindex] = React.useState(-1);
   const [localeLeaderArray, setLocaleLeaderArray] = React.useState([]);
@@ -161,7 +164,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
   });
 
   React.useEffect(() => {
-    global.previous_screen="path_detail"
+    global.previous_screen = "path_detail";
     socialAction({
       variables: { trackId },
     });
@@ -180,21 +183,23 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
     }
   }, [data, loading]);
   React.useEffect(() => {
-    if (ParamsList?.actionId) {
-      const TrackactionIdData = data?.track?.trackActions?.nodes?.find(
-        (item: any) => item?.actionId == ParamsList?.actionId
-      );
-      if (TrackactionIdData) {
-        navigation.navigate("ActionScreen", {
-          trackTitle: TrackactionIdData?.track?.name,
-          id: ParamsList?.actionId,
-          trackId: TrackactionIdData?.trackId,
-          dataTags: trackNameData?.track?.dataTags,
-          deepLinkData: "",
-        });
+    if (hasBranchDeepLinkValue === false) {
+      if (ParamsList?.actionId) {
+        const TrackactionIdData = data?.track?.trackActions?.nodes?.find(
+          (item: any) => item?.actionId == ParamsList?.actionId
+        );
+        if (TrackactionIdData) {
+          navigation.navigate("ActionScreen", {
+            trackTitle: TrackactionIdData?.track?.name,
+            id: ParamsList?.actionId,
+            trackId: TrackactionIdData?.trackId,
+            dataTags: trackNameData?.track?.dataTags,
+            deepLinkData: "",
+          });
+        }
       }
     }
-  }, [data])
+  }, [data]);
   const { data: impactData, loading: impactLoading } = useQuery(
     GET_PROGRAM_IMPACTS_LIST,
     {
@@ -387,16 +392,16 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const ParamsList = useRecoilValue<any>(BranchParamsList);
-  const {Segment} = useSegment();
+  const { Segment } = useSegment();
 
-  React.useEffect(()=>{
-    if(data?.track){
+  React.useEffect(() => {
+    if (data?.track) {
       analytics.track("path_detail_viewed", {
         track_name: data?.track?.name,
         track_owner: data?.track?.owner?.displayName,
         track_data_tags: data?.track?.dataTags,
         track_feed_order: data?.track?.feedOrder,
-        view_source: ParamsList?.trackId? "deep link" : "MyPath"
+        view_source: ParamsList?.trackId ? "deep link" : getMemberShipSource,
       });
       Segment?.cio?.track(loggedInUserId, {
         name: "path_detail_viewed",
@@ -405,12 +410,11 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
           track_owner: data?.track?.owner?.displayName,
           track_data_tags: data?.track?.dataTags,
           track_feed_order: data?.track?.feedOrder,
-          view_source: ParamsList?.trackId? "deep link" : "MyPath"
+          view_source: ParamsList?.trackId ? "deep link" : getMemberShipSource,
         },
-      }); 
+      });
     }
-  },[data])
-
+  }, [data]);
 
   const handleBack = () => {
     global.meTabClicked = false;
@@ -419,22 +423,20 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
     } else {
       // navigation.replace("PathDiscoverScreen");   //PathDiscoverScreen replace with Root
       if (global.navigation_tap === "ActionFirstScreen") {
-        global.meTabClicked=true
-        navigation.navigate(global.navigation_tap)
-      }else if(global.navigation_tap === "LocalPartners"){
-        global.meTabClicked=true
-        navigation.navigate(global.navigation_tap)
-      }
-      else if(global.navigation_tap==="HomeScreen"){
+        global.meTabClicked = true;
+        navigation.navigate(global.navigation_tap);
+      } else if (global.navigation_tap === "LocalPartners") {
+        global.meTabClicked = true;
+        navigation.navigate(global.navigation_tap);
+      } else if (global.navigation_tap === "HomeScreen") {
         navigation.replace("Root", {
           screen: global.navigation_tap,
-          params:{
-            screen:"HomeScreen",
-          }
+          params: {
+            screen: "HomeScreen",
+          },
         });
-      }
-       else {
-        global.meTabClicked=true
+      } else {
+        global.meTabClicked = true;
         navigation.navigate(global.navigation_tap);
       }
     }
@@ -525,10 +527,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
                 )}
               </>
             )}
-            <TouchableOpacity
-              style={styles.backButton}
-              onPress={handleBack}
-            >
+            <TouchableOpacity style={styles.backButton} onPress={handleBack}>
               <BackWhite width={18} color={Colors.touchResponsiveItems} />
             </TouchableOpacity>
             {getPartnerUser(data?.track, "TrackPatners")?.length > 1 ? (

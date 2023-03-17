@@ -1785,7 +1785,7 @@ export const GET_ALL_ACTIONS = gql`
   query getAllAction($userId: UUID) {
     trackActions(
       filter: { dataTags: { overlaps: ["featured-content"] } }
-      orderBy: FEATURED_ORDER_DESC
+      orderBy: FEATURED_ORDER_ASC
       condition: { hideFromSearch: false }
     ) {
       totalCount
