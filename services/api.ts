@@ -17,7 +17,7 @@ const httpLink = createUploadLink({
   // ? "https://api.dbe.la/graphql"
   // : "https://api.stage.dbe.la/graphql", // TODO: use env vars
 
-  uri:"https://api.dbe.la/graphql"
+  uri:"https://api.stage.dbe.la/graphql"
 });
 
 const errorLink = onError(({ response, graphQLErrors, networkError }) => {

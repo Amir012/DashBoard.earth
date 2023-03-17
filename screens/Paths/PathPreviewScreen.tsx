@@ -28,6 +28,7 @@ import {
   FILTERD_TRACKS_ACTION_LIST,
   GET_All_Track_and_Action,
   GET_SpacificTrackOrder,
+  GET_USER_JOINED_TRACKS,
   GET_USER_PROGRAM_TRACKS,
 } from "modules/Program";
 import { useMutation, useQuery } from "@apollo/client";
@@ -145,7 +146,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
           userId: loggedInUserId,
           joinedAt: new Date(),
         },
-        refetchQueries: [FILTERD_TRACKS_ACTION_LIST, GET_All_Track_and_Action],
+        refetchQueries: [GET_USER_JOINED_TRACKS],
       })
         .then((response) => {
           if (groupId) {

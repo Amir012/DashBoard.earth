@@ -1734,6 +1734,7 @@ export const FILTERD_TRACKS_ACTION_LIST = gql`
           }
         }
         owner {
+          profilePicture
           displayName
         }
         userTracks(
@@ -1925,6 +1926,7 @@ export const GET_All_Track_and_Action = gql`
           }
         }
         owner {
+          profilePicture
           displayName
         }
         userTracks(
