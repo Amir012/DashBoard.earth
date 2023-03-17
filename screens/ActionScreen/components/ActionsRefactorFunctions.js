@@ -1,11 +1,11 @@
-import { ACTION_DETAILS } from 'modules/Actions';
-import { SAVED_USER_ACTION } from 'modules/Auth';
-import { GET_PROGRAM_OBJECT_CARE_ACTIONS } from 'modules/Program';
-import { analytics } from 'services/analytics';
-import { useSegment } from 'hooks/useSegment';
-import Constants from 'expo-constants';
-import { Share } from 'react-native';
-import global from 'services/global'
+import { ACTION_DETAILS } from "modules/Actions";
+import { SAVED_USER_ACTION } from "modules/Auth";
+import { GET_PROGRAM_OBJECT_CARE_ACTIONS } from "modules/Program";
+import { analytics } from "services/analytics";
+import { useSegment } from "hooks/useSegment";
+import Constants from "expo-constants";
+import { Share } from "react-native";
+import global from "services/global";
 export const getMultiStepAction = (data) => {
   if (data && data?.action?.actionItems?.totalCount) {
     if (
@@ -15,7 +15,7 @@ export const getMultiStepAction = (data) => {
       return true;
     } else if (
       data?.action?.actionItems?.totalCount === 1 &&
-      data?.action?.actionItems?.nodes[0]?.itemType?.name === 'Video'
+      data?.action?.actionItems?.nodes[0]?.itemType?.name === "Video"
     ) {
       return false;
     }
@@ -42,7 +42,7 @@ export const IsCompletedAllRequiredSteps = (data) => {
       return true;
     } else if (
       data?.action?.actionItems?.totalCount === 1 &&
-      data?.action?.actionItems?.nodes[0]?.itemType?.name === 'Video'
+      data?.action?.actionItems?.nodes[0]?.itemType?.name === "Video"
     ) {
       return false;
     }
@@ -76,7 +76,8 @@ export const HandlePressSave = async (
       $bookmarks: -1,
     });
   } else {
-    {/*analytics.track('action card - bookmark', {
+    {
+      /*analytics.track('action card - bookmark', {
       type: data?.action?.localeStrings?.completedActionText || 'OK',
       title: data?.action?.localeStrings?.title,
       id: data?.action?.id,
@@ -91,7 +92,8 @@ export const HandlePressSave = async (
         'est. completion time (min)': data?.action?.timeRequired?.minutes,
         '# users completed': data?.action?.userActions?.totalCount ?? undefined,
       }
-    });*/}
+    });*/
+    }
     analytics.getPeople().setOnce({
       $bookmarks: 0,
     });
@@ -99,7 +101,7 @@ export const HandlePressSave = async (
       $bookmarks: 1,
     });
     await save({
-      variables: { userId: loggedInUserId,actionId, trackId},
+      variables: { userId: loggedInUserId, actionId, trackId },
       refetchQueries: [
         ACTION_DETAILS,
         SAVED_USER_ACTION,
@@ -109,7 +111,13 @@ export const HandlePressSave = async (
   }
 };
 
-export const HandlePressShare = async (data,trackObject, id, trackId, loggedInUserId) => {
+export const HandlePressShare = async (
+  data,
+  trackObject,
+  id,
+  trackId,
+  loggedInUserId
+) => {
   const { Segment } = useSegment();
   analytics.track("share_action_detail_clicked", {
     action_name: data?.action?.name,
@@ -117,26 +125,29 @@ export const HandlePressShare = async (data,trackObject, id, trackId, loggedInUs
     action_owner: data.action?.owner?.displayName,
     track_name: data?.track?.name,
     track_owner: data?.track?.owner?.displayName,
-    object_track_name: trackObject?.object?.track?.name || ""
+    object_track_name: trackObject?.object?.track?.name || "",
   });
   Segment?.cio?.track(loggedInUserId, {
-    name: "share_action_detail_clicked", data: {
+    name: "share_action_detail_clicked",
+    data: {
       action_name: data?.action?.name,
       action_title: data.action?.localeStrings?.title,
       action_owner: data.action?.owner?.displayName,
       track_name: data?.track?.name,
       track_owner: data?.track?.owner?.displayName,
-      object_track_name: trackObject?.object?.track?.name || ""
-    }
+      object_track_name: trackObject?.object?.track?.name || "",
+    },
   });
   const Response = await fetch(`https://api2.branch.io/v1/url`, {
     headers: {
-      Accept: 'application/json',
-      'Content-Type': 'application/json',
+      Accept: "application/json",
+      "Content-Type": "application/json",
     },
-    method: 'POST',
+    method: "POST",
     body: JSON.stringify({
-      branch_key: Constants?.manifest2?.extra?.expoClient?.extra?.branchApiKey ?? Constants?.manifest?.extra?.branchApiKey,
+      branch_key:
+        Constants?.manifest2?.extra?.expoClient?.extra?.branchApiKey ??
+        Constants?.manifest?.extra?.branchApiKey,
       data: {
         $og_title: data?.action?.localeStrings?.title,
         $og_description: data?.action?.localeStrings?.description,
@@ -161,12 +172,14 @@ export const HandlePressShare = async (data,trackObject, id, trackId, loggedInUs
 export const HandlePressShareStatusesModal = async (data, id, trackId) => {
   const Response = await fetch(`https://api2.branch.io/v1/url`, {
     headers: {
-      Accept: 'application/json',
-      'Content-Type': 'application/json',
+      Accept: "application/json",
+      "Content-Type": "application/json",
     },
-    method: 'POST',
+    method: "POST",
     body: JSON.stringify({
-      branch_key: Constants?.manifest2?.extra?.expoClient?.extra?.branchApiKey ?? Constants?.manifest?.extra?.branchApiKey,
+      branch_key:
+        Constants?.manifest2?.extra?.expoClient?.extra?.branchApiKey ??
+        Constants?.manifest?.extra?.branchApiKey,
       data: {
         $og_title: data?.action?.localeStrings?.title,
         $og_description: data?.action?.localeStrings?.description,
@@ -191,7 +204,7 @@ export const HandlePressShareStatusesModal = async (data, id, trackId) => {
 export const UserActionItemId = (data) => {
   let result;
   data?.action?.actionItems?.nodes.map((notification) => {
-    if (notification?.itemType?.name === 'notification request') {
+    if (notification?.itemType?.name === "notification request") {
       result = data?.userAction?.userActionItems?.nodes.find((item, i) => {
         if (item.actionItemId == notification.id) {
           return item;
@@ -229,19 +242,28 @@ export const HandlePressStep = async (
   const tagLink =
     data?.action?.owner?.organizationProfileByOrganizationId?.name ?? undefined;
   const url = data?.action?.url;
-  actionItemAnalyticsOpened("action_item_opened",loggedInUserId, data?.track,data?.action, step);
-  let imageURlIS = step?.badgeImage?.url ?? data?.action?.shareImage?.url ??
-    'https://images.squarespace-cdn.com/content/v1/625e14c7b6ec2f6407ae876e/8903d766-b280-4749-84a7-80f03b5085c0/DBE+Seafoam+Logo.png?format=1500w';
-  if (step?.itemType?.slug === 'pledge') {
+  actionItemAnalyticsOpened(
+    "action_item_opened",
+    loggedInUserId,
+    data?.track,
+    data?.action,
+    step
+  );
+  let imageURlIS =
+    step?.badgeImage?.url ??
+    data?.action?.shareImage?.url ??
+    "https://images.squarespace-cdn.com/content/v1/625e14c7b6ec2f6407ae876e/8903d766-b280-4749-84a7-80f03b5085c0/DBE+Seafoam+Logo.png?format=1500w";
+  if (step?.itemType?.slug === "pledge") {
     const Response = await fetch(`https://api2.branch.io/v1/url`, {
       headers: {
-        Accept: 'application/json',
-        'Content-Type': 'application/json',
+        Accept: "application/json",
+        "Content-Type": "application/json",
       },
-      method: 'POST',
+      method: "POST",
       body: JSON.stringify({
         branch_key:
-          Constants?.manifest2?.extra?.expoClient?.extra?.branchApiKey ?? Constants?.manifest?.extra?.branchApiKey,
+          Constants?.manifest2?.extra?.expoClient?.extra?.branchApiKey ??
+          Constants?.manifest?.extra?.branchApiKey,
         data: {
           $og_title: data?.action?.localeStrings?.title,
           $og_description: data?.action?.localeStrings?.description,
@@ -256,29 +278,29 @@ export const HandlePressStep = async (
       }),
     });
     const { url } = await Response.json();
-    navigation.navigate('PledgeScreen', {
+    navigation.navigate("PledgeScreen", {
       stepData: step,
       data,
       imageURlIS,
       userActionId,
       trackId: trackId,
       url: url,
-      trackName
+      trackName,
     });
-  } else if (step?.itemType?.slug === 'more-info') {
-    navigation.navigate('MoreInfoActionDetail', {
+  } else if (step?.itemType?.slug === "more-info") {
+    navigation.navigate("MoreInfoActionDetail", {
       stepData: step,
-      data:data,
+      data: data,
       id: SelectedUserActionItem?.id,
       actionId: id,
       link: tagLink,
       urlLink: url,
     });
   } else if (
-    ['create-a-tree', 'object-creation'].includes(step?.itemType?.slug)
+    ["create-a-tree", "object-creation"].includes(step?.itemType?.slug)
   ) {
-    if (step?.itemType?.slug === 'create-a-tree') {
-      navigation.navigate('GardenRegisterScreen', {
+    if (step?.itemType?.slug === "create-a-tree") {
+      navigation.navigate("GardenRegisterScreen", {
         stepData: step,
         id: SelectedUserActionItem?.id,
         actionId: id,
@@ -295,10 +317,10 @@ export const HandlePressStep = async (
         userActionList,
       };
       photoUploadParam(paramValues);
-      navigation.navigate('GardenRegisterScreen', { stepData: step });
+      navigation.navigate("GardenRegisterScreen", { stepData: step });
     }
-  } else if (step?.itemType?.slug === 'impact-input-numeric') {
-    navigation.navigate('CompostLogScreen', {
+  } else if (step?.itemType?.slug === "impact-input-numeric") {
+    navigation.navigate("CompostLogScreen", {
       stepData: step,
       data,
       ownerId,
@@ -309,13 +331,17 @@ export const HandlePressStep = async (
     });
   } else {
     if (
-      step?.itemType?.name === 'Verification Photo Upload' ||
-      step?.itemType?.name === 'Photo Upload' ||
-      step?.itemType?.slug === 'verification-photo-upload-home' ||
-      step?.itemType?.slug === 'verification-photo-upload-event' ||
-      step?.itemType?.slug === 'verification-photo-location'
+      step?.itemType?.name === "Verification Photo Upload" ||
+      step?.itemType?.name === "Photo Upload" ||
+      step?.itemType?.slug === "verification-photo-upload-home" ||
+      step?.itemType?.slug === "verification-photo-upload-event" ||
+      step?.itemType?.slug === "verification-photo-location"
     ) {
-      callSegmentForPhoto('action item - photo upload started', data, loggedInUserId);
+      callSegmentForPhoto(
+        "action item - photo upload started",
+        data,
+        loggedInUserId
+      );
       let paramValues = {
         stepData: step,
         id: SelectedUserActionItem?.id,
@@ -327,30 +353,30 @@ export const HandlePressStep = async (
       };
       photoUploadParam(paramValues);
       if (
-        step?.itemType?.slug === 'verification-photo-upload-home' ||
-        step?.itemType?.slug === 'verification-photo-upload-event' ||
-        step?.itemType?.slug === 'verification-photo-location'
+        step?.itemType?.slug === "verification-photo-upload-home" ||
+        step?.itemType?.slug === "verification-photo-upload-event" ||
+        step?.itemType?.slug === "verification-photo-location"
       ) {
         if (
-          step?.itemType?.slug === 'verification-photo-upload-home' &&
+          step?.itemType?.slug === "verification-photo-upload-home" &&
           getLocationForBounds === null
         ) {
-          navigation.navigate('UpdateUserLocation', { paramValues });
+          navigation.navigate("UpdateUserLocation", { paramValues });
         } else {
-          navigation.navigate('DetailPhotoUpload', {
+          navigation.navigate("DetailPhotoUpload", {
             paramValues,
             userLocationSetup: true,
           });
         }
       } else {
-        navigation.navigate('DetailPhotoUpload', { paramValues });
+        navigation.navigate("DetailPhotoUpload", { paramValues });
       }
-    } else if (step?.itemType?.name === 'Form') {
+    } else if (step?.itemType?.name === "Form") {
       if (
         !questionsLoading &&
         questionsData?.action?.forms?.nodes[0]?.questions?.nodes?.length > 0
       ) {
-        navigation.navigate('FormActionScreen', {
+        navigation.navigate("FormActionScreen", {
           title: data?.action?.localeStrings?.title,
           description: data?.action?.localeStrings?.description,
           Image: data?.action?.photo?.url,
@@ -366,24 +392,30 @@ export const HandlePressStep = async (
             questionsData?.action?.forms?.nodes[0]?.questions?.nodes,
         });
       }
-    } else if (step?.itemType?.slug === 'calendar-multi-step') {
+    } else if (step?.itemType?.slug === "calendar-multi-step") {
       callFunction(step);
     } else {
       completeMutation(step);
-      navigation.navigate('WebView', {
+      navigation.navigate("WebView", {
         uri: step.url,
       });
     }
   }
 };
 
-export const actionItemAnalytics = (eventName,loggedInUserId, track,action, step) => {
+export const actionItemAnalytics = (
+  eventName,
+  loggedInUserId,
+  track,
+  action,
+  step
+) => {
   const { Segment } = useSegment();
   let object1, object2, object3;
-  if(action?.selectedSpecies?.length > 0){
-    object1 = action?.selectedSpecies[0]?.name
-    object2 = action?.selectedSpecies[1]?.name
-    object3 = action?.selectedSpecies[2]?.name
+  if (action?.selectedSpecies?.length > 0) {
+    object1 = action?.selectedSpecies[0]?.name;
+    object2 = action?.selectedSpecies[1]?.name;
+    object3 = action?.selectedSpecies[2]?.name;
   }
   analytics.track(eventName, {
     action_name: action?.name,
@@ -412,9 +444,15 @@ export const actionItemAnalytics = (eventName,loggedInUserId, track,action, step
       object_attribute_3: object3 || "",
     },
   });
-}
+};
 
-export const actionItemAnalyticsOpened = (eventName,loggedInUserId, track,action, step) => {
+export const actionItemAnalyticsOpened = (
+  eventName,
+  loggedInUserId,
+  track,
+  action,
+  step
+) => {
   const { Segment } = useSegment();
   analytics.track(eventName, {
     action_name: action?.name,
@@ -423,7 +461,7 @@ export const actionItemAnalyticsOpened = (eventName,loggedInUserId, track,action
     action_item_title: step?.name,
     track_name: track?.name,
     track_owner: track?.owner?.displayName,
-    action_object_type: action?.objectType?.name || ""
+    action_object_type: action?.objectType?.name || "",
   });
   Segment?.cio?.track(loggedInUserId, {
     name: eventName,
@@ -434,18 +472,19 @@ export const actionItemAnalyticsOpened = (eventName,loggedInUserId, track,action
       action_item_title: step?.name,
       track_name: track?.name,
       track_owner: track?.owner?.displayName,
-      action_object_type: action?.objectType?.name || ""
+      action_object_type: action?.objectType?.name || "",
     },
   });
-}
+};
 
 export const callSegmentForPhoto = (actionName, data, loggedInUserId) => {
   const { Segment } = useSegment();
   analytics.track(actionName, { title: data?.action?.localeStrings?.title });
   Segment?.cio?.track(loggedInUserId, {
-    name: actionName, data: {
+    name: actionName,
+    data: {
       title: data?.action?.localeStrings?.title,
-    }
+    },
   });
 };
 
@@ -459,28 +498,28 @@ export const NavigationHandler = async (
   fromYouTab
 ) => {
   const navigateToYou = completeStepData?.find(
-    (step) => step?.itemType?.slug === 'action-congratulation-impact'
+    (step) => step?.itemType?.slug === "action-congratulation-impact"
   );
   if (
     impactData?.action?.impactsByActionImpactActionIdAndImpactId?.nodes.length >
-    0 &&
+      0 &&
     navigateToYou
   ) {
-    navigation.replace('NiceJob', {
+    navigation.replace("NiceJob", {
       impact: impactData,
       navigateToYou,
       trackId: trackId,
     });
   } else if (data?.action?.localeStrings?.completionRichText !== null) {
-    navigation.replace('GreatJobOverlay', {
+    navigation.replace("GreatJobOverlay", {
       actionData: data?.action,
       trackId: trackId,
     });
   } else if (
     data?.action?.actionItems?.nodes[0]?.itemType?.slug ===
-    'impact-input-numeric'
+    "impact-input-numeric"
   ) {
-    navigation.replace('NiceJob', {
+    navigation.replace("NiceJob", {
       userAction,
       impact: impactData,
       navigateToYou,
@@ -490,7 +529,7 @@ export const NavigationHandler = async (
     if (fromYouTab) {
       navigation.pop();
     } else {
-      navigation.replace('DefaultCongratsScreen', {
+      navigation.replace("DefaultCongratsScreen", {
         trackId: trackId,
       });
     }
@@ -501,16 +540,20 @@ export const AnalyticsOnCompletionOfAction = (
   data,
   userActionIdIs,
   trackObject,
-  loggedInUserId
+  loggedInUserId,
+  ParamsList,
+  setBranchParams
 ) => {
   const { Segment } = useSegment();
-  analytics.track('navigation - completed actions');
+  analytics.track("navigation - completed actions");
   let imapcts;
   if (data?.action?.actionImpacts?.nodes?.length > 0) {
     imapcts = data?.action?.actionImpacts?.nodes?.find((item) =>
       item?.impact?.dataTags?.find((value) => value === "mixpanel-impact")
     );
   }
+  let previousDeepLink =
+    ParamsList?.actionId || ParamsList?.trackId ? true : false;
   analytics.track("action_completed", {
     action_name: data?.action?.name,
     action_title: data?.action?.localeStrings?.title,
@@ -527,10 +570,21 @@ export const AnalyticsOnCompletionOfAction = (
     impact_unit: imapcts?.impact?.impactUnit?.name || "",
     impact_unit_value: imapcts?.impact?.unitValue || "",
     impact_description: imapcts?.impact?.description || "",
-    track_action_data_tags: data?.action?.trackActions?.nodes?.length> 0 ? data?.action?.trackActions?.nodes[0]?.dataTags: [],
-    track_action_order: data?.action?.trackActions?.nodes?.length> 0 ? data?.action?.trackActions?.nodes[0]?.trackOrder: "",
-    track_action_featured_order: data?.action?.trackActions?.nodes?.length> 0 ? data?.action?.trackActions?.nodes[0]?.featuredOrder: "",
-    previous_screen:global.previous_screen|| "home_tab",
+    track_action_data_tags:
+      data?.action?.trackActions?.nodes?.length > 0
+        ? data?.action?.trackActions?.nodes[0]?.dataTags
+        : [],
+    track_action_order:
+      data?.action?.trackActions?.nodes?.length > 0
+        ? data?.action?.trackActions?.nodes[0]?.trackOrder
+        : "",
+    track_action_featured_order:
+      data?.action?.trackActions?.nodes?.length > 0
+        ? data?.action?.trackActions?.nodes[0]?.featuredOrder
+        : "",
+    previous_screen: previousDeepLink
+      ? "deep_link"
+      : global.previous_screen || "home_tab",
   });
   Segment?.cio?.track(loggedInUserId, {
     name: "action_completed",
@@ -550,12 +604,24 @@ export const AnalyticsOnCompletionOfAction = (
       impact_unit: imapcts?.impact?.impactUnit?.name || "",
       impact_unit_value: imapcts?.impact?.unitValue || "",
       impact_description: imapcts?.impact?.description || "",
-      track_action_data_tags: data?.action?.trackActions?.nodes?.length> 0 ? data?.action?.trackActions?.nodes[0]?.dataTags: [],
-      track_action_order: data?.action?.trackActions?.nodes?.length> 0 ? data?.action?.trackActions?.nodes[0]?.trackOrder: "",
-      track_action_featured_order: data?.action?.trackActions?.nodes?.length> 0 ? data?.action?.trackActions?.nodes[0]?.featuredOrder: "",
-      previous_screen:global.previous_screen|| "home_tab",
+      track_action_data_tags:
+        data?.action?.trackActions?.nodes?.length > 0
+          ? data?.action?.trackActions?.nodes[0]?.dataTags
+          : [],
+      track_action_order:
+        data?.action?.trackActions?.nodes?.length > 0
+          ? data?.action?.trackActions?.nodes[0]?.trackOrder
+          : "",
+      track_action_featured_order:
+        data?.action?.trackActions?.nodes?.length > 0
+          ? data?.action?.trackActions?.nodes[0]?.featuredOrder
+          : "",
+      previous_screen: previousDeepLink
+        ? "deep_link"
+        : global.previous_screen || "home_tab",
     },
   });
+  setBranchParams(null);
   analytics.getPeople().setOnce({
     $completed_actions: 0,
   });
@@ -569,6 +635,7 @@ export const AnalyticsOnstartedOfAction = (
   userActionIdIs,
   trackObject,
   loggedInUserId,
+  ParamsList
 ) => {
   const { Segment } = useSegment();
   let imapcts;
@@ -577,6 +644,8 @@ export const AnalyticsOnstartedOfAction = (
       item?.impact?.dataTags?.find((value) => value === "mixpanel-impact")
     );
   }
+  let previousDeepLink =
+    ParamsList?.actionId || ParamsList?.trackId ? true : false;
   analytics.track("action_started", {
     action_name: data?.action?.name,
     action_title: data.action?.localeStrings?.title,
@@ -593,10 +662,21 @@ export const AnalyticsOnstartedOfAction = (
     impact_unit: imapcts?.impact?.impactUnit?.name || "",
     impact_unit_value: imapcts?.impact?.unitValue || "",
     impact_description: imapcts?.impact?.description || "",
-    track_action_data_tags: data?.action?.trackActions?.nodes?.length> 0 ? data?.action?.trackActions?.nodes[0]?.dataTags: [],
-    track_action_order: data?.action?.trackActions?.nodes?.length> 0 ? data?.action?.trackActions?.nodes[0]?.trackOrder: "",
-    track_action_featured_order: data?.action?.trackActions?.nodes?.length> 0 ? data?.action?.trackActions?.nodes[0]?.featuredOrder: "",
-    previous_screen:global.previous_screen|| "home_tab",
+    track_action_data_tags:
+      data?.action?.trackActions?.nodes?.length > 0
+        ? data?.action?.trackActions?.nodes[0]?.dataTags
+        : [],
+    track_action_order:
+      data?.action?.trackActions?.nodes?.length > 0
+        ? data?.action?.trackActions?.nodes[0]?.trackOrder
+        : "",
+    track_action_featured_order:
+      data?.action?.trackActions?.nodes?.length > 0
+        ? data?.action?.trackActions?.nodes[0]?.featuredOrder
+        : "",
+    previous_screen: previousDeepLink
+      ? "deep_link"
+      : global.previous_screen || "home_tab",
   });
   Segment?.cio?.track(loggedInUserId, {
     name: "action_started",
@@ -616,10 +696,21 @@ export const AnalyticsOnstartedOfAction = (
       impact_unit: imapcts?.impact?.impactUnit?.name || "",
       impact_unit_value: imapcts?.impact?.unitValue || "",
       impact_description: imapcts?.impact?.description || "",
-      track_action_data_tags: data?.action?.trackActions?.nodes?.length> 0 ? data?.action?.trackActions?.nodes[0]?.dataTags: [],
-      track_action_order: data?.action?.trackActions?.nodes?.length> 0 ? data?.action?.trackActions?.nodes[0]?.trackOrder: "",
-      track_action_featured_order: data?.action?.trackActions?.nodes?.length> 0 ? data?.action?.trackActions?.nodes[0]?.featuredOrder: "",
-      previous_screen:global.previous_screen|| "home_tab",
+      track_action_data_tags:
+        data?.action?.trackActions?.nodes?.length > 0
+          ? data?.action?.trackActions?.nodes[0]?.dataTags
+          : [],
+      track_action_order:
+        data?.action?.trackActions?.nodes?.length > 0
+          ? data?.action?.trackActions?.nodes[0]?.trackOrder
+          : "",
+      track_action_featured_order:
+        data?.action?.trackActions?.nodes?.length > 0
+          ? data?.action?.trackActions?.nodes[0]?.featuredOrder
+          : "",
+      previous_screen: previousDeepLink
+        ? "deep_link"
+        : global.previous_screen || "home_tab",
     },
   });
   analytics.getPeople().setOnce({
@@ -643,16 +734,17 @@ export const AnalyticsForPopUpModal = (
     action_owner: data.action?.owner?.displayName,
     track_name: data?.track?.name,
     track_owner: data?.track?.owner?.displayName,
-    object_track_name: trackObject?.object?.track?.name || ""
+    object_track_name: trackObject?.object?.track?.name || "",
   });
   Segment?.cio?.track(loggedInUserId, {
-    name: eventName, data: {
+    name: eventName,
+    data: {
       action_name: data?.action?.name,
       action_title: data.action?.localeStrings?.title,
       action_owner: data.action?.owner?.displayName,
       track_name: data?.track?.name,
       track_owner: data?.track?.owner?.displayName,
-      object_track_name: trackObject?.object?.track?.name || ""
-    }
+      object_track_name: trackObject?.object?.track?.name || "",
+    },
   });
 };

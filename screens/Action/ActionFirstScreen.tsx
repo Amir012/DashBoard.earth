@@ -16,6 +16,7 @@ import { useRecoilValue, useSetRecoilState } from "recoil";
 import {
   LanguageData,
   LoggedInUserId,
+  MemberShipSource,
   ObjectArrayList,
   UserSavedLocationWithBound,
 } from "services/state";
@@ -35,11 +36,13 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const setObjectList = useSetRecoilState(ObjectArrayList);
   const [dataTagsList, setDataTagsList] = useState<any>([]);
+  const setMemberShipSource = useSetRecoilState(MemberShipSource);
   const userSavedLocationWithBound = useRecoilValue<any>(
     UserSavedLocationWithBound
   );
   useFocusEffect(
     React.useCallback(() => {
+      setMemberShipSource("action_tab");
       setObjectList(null);
     }, [])
   );

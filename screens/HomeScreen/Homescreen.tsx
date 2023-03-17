@@ -420,6 +420,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     if (hasBranchDeepLinkValue === false) {
+      alert(hasBranchDeepLinkValue);
       if (ParamsList?.orgHomePage && ParamsList?.trackId && userTracksData) {
         const trackIdExist = userTracksData?.userTracks?.nodes?.find(
           (item: any) => item?.trackId == ParamsList?.trackId

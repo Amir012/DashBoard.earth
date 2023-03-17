@@ -53,7 +53,7 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
 
   const HandleNext = (item: any) => {
     global.navigation_tap="LocalPartners"
-    setMemberShipSource("partner path")
+    setMemberShipSource("partner_path")
     navigation.navigate("IndividualPartner", { data: item });
   };
 
