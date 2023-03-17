@@ -29,7 +29,7 @@ const DefaultCongratsScreen: React.FC<Props> = ({ route, navigation }) => {
             }
           });
         }
-        else if(global.navigation_tap==="PathDiscoverScreen"){
+        else if(global.navigation_tap==="PathDiscoverScreen" || global.navigation_tap==="ActionFirstScreen"){
           navigation.replace("Root", {
             screen: LanguageTranslation("Me", language) || "Me",
             params: {
@@ -42,7 +42,7 @@ const DefaultCongratsScreen: React.FC<Props> = ({ route, navigation }) => {
             },
           });
         }
-        else if(global.navigation_tap === "LocalPartners" || global.navigation_tap === "ActionFirstScreen"){
+        else if(global.navigation_tap === "LocalPartners"){
           global.meTabClicked=true
           navigation.navigate(global.navigation_tap)
         }

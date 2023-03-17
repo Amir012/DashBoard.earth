@@ -18,6 +18,8 @@ import PathDiscoverScreen from 'screens/Paths/PathDiscoverScreen';
 import PathPreviewScreen from 'screens/Paths/PathPreviewScreen';
 import { ProgramsDetail } from 'screens/ProgramsDetailView';
 import ActionScreen from 'screens/ActionScreen';
+import DefaultCongratsScreen from 'screens/defaultScreen/defaultCongratsScreen';
+import GreatJobOverlay from 'screens/defaultScreen/GreatJobOverlay';
 const DashboardStack = createStackNavigator<DashboardTabParamList>();
 
 const DashboardNavigator = ({ navigation }) => {
@@ -101,6 +103,22 @@ const DashboardNavigator = ({ navigation }) => {
         options={{
           headerShown: false,
           // gestureEnabled: false,
+        }}
+      />
+            <DashboardStack.Screen
+        name="DefaultCongratsScreen"
+        component={DefaultCongratsScreen}
+        options={{
+          gestureEnabled: false,
+          headerShown: false,
+        }}
+      />
+      <DashboardStack.Screen
+        name='GreatJobOverlay'
+        component={GreatJobOverlay}
+        options={{
+          gestureEnabled: false,
+          headerShown: false,
         }}
       />
       <DashboardStack.Screen

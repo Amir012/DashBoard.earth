@@ -59,8 +59,16 @@ const GreatJobOverlay: React.FC<Props> = ({ navigation, route }) => {
           },
         });
       }
+      else if(global.navigation_tap==="LocalPartners"){
+        navigation.navigate(global.navigation_tap)
+        global.meTabClicked=true;
+      }
+      else if(global.navigation_tap==="ActionFirstScreen"){
+        navigation.navigate(global.navigation_tap)
+        global.meTabClicked=true;
+      }
       else{
-        navigation.navigate(global.navigation_tap);
+        navigation.navigate(global.navigation_tap)
       } 
   }  
     } else {
