@@ -10,7 +10,7 @@ import RegularText from "components/RegularText";
 import Typography from "constants/Typography";
 import { LanguageTranslation } from "utils/LanguageData";
 import global from "services/global";
-import Markdown from "react-native-markdown-display";
+
 interface Props {
   navigation: any;
   tracksList: any;

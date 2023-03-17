@@ -52,7 +52,7 @@ export const styles = StyleSheet.create({
   },
   morePathMainContainer: {
     width: 273,
-    height: 290,
+    height: 270,
     backgroundColor: Colors.boldBlue,
     borderTopRightRadius: 9,
     borderTopLeftRadius: 9,
