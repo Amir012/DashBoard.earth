@@ -84,6 +84,7 @@ import { _askForCalendarPermissions } from "./components/CalendarStep";
 import ActionScreenUI from "./components/ActionScreenUI";
 import Button from "components/Button";
 import { analytics } from "services/analytics";
+import global from 'services/global'
 import { useSegment } from "hooks/useSegment";
 import ActionVerifiedModal from "./components/ActionVerifiedModal";
 import ActionPendingModal from "./components/ActionPendingModal";
@@ -451,6 +452,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         track_action_data_tags: data?.action?.trackActions?.nodes?.length> 0 ? data?.action?.trackActions?.nodes[0]?.dataTags: [],
         track_action_order: data?.action?.trackActions?.nodes?.length> 0 ? data?.action?.trackActions?.nodes[0]?.trackOrder: "",
         track_action_featured_order: data?.action?.trackActions?.nodes?.length> 0 ? data?.action?.trackActions?.nodes[0]?.featuredOrder: "",
+        previous_screen:global.previous_screen||"home_tab",
       });
       Segment?.cio?.track(loggedInUserId, {
         name: "action_opened",
@@ -473,6 +475,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
           track_action_data_tags: data?.action?.trackActions?.nodes?.length> 0 ? data?.action?.trackActions?.nodes[0]?.dataTags: [],
           track_action_order: data?.action?.trackActions?.nodes?.length> 0 ? data?.action?.trackActions?.nodes[0]?.trackOrder: "",
           track_action_featured_order: data?.action?.trackActions?.nodes?.length> 0 ? data?.action?.trackActions?.nodes[0]?.featuredOrder: "",
+          previous_screen:global.previous_screen||"home_tab",
         },
       });
       setActionDetailOpen(true);
@@ -542,6 +545,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const handlePressComplete = async () => {
+    console.log(global.previous_screen)
     setLoader(true);
     let result: any;
     SetuserActionState(false);

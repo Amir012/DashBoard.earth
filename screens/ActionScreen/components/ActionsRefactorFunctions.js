@@ -5,6 +5,7 @@ import { analytics } from 'services/analytics';
 import { useSegment } from 'hooks/useSegment';
 import Constants from 'expo-constants';
 import { Share } from 'react-native';
+import global from 'services/global'
 export const getMultiStepAction = (data) => {
   if (data && data?.action?.actionItems?.totalCount) {
     if (
@@ -512,9 +513,9 @@ export const AnalyticsOnCompletionOfAction = (
   }
   analytics.track("action_completed", {
     action_name: data?.action?.name,
-    action_title: data.action?.localeStrings?.title,
-    action_tags: data.action?.tags,
-    action_owner: data.action?.owner?.displayName,
+    action_title: data?.action?.localeStrings?.title,
+    action_tags: data?.action?.tags,
+    action_owner: data?.action?.owner?.displayName,
     track_name: data?.track?.name,
     track_owner: data?.track?.owner?.displayName,
     object_track_name: trackObject?.object?.track?.name || "",
@@ -529,15 +530,15 @@ export const AnalyticsOnCompletionOfAction = (
     track_action_data_tags: data?.action?.trackActions?.nodes?.length> 0 ? data?.action?.trackActions?.nodes[0]?.dataTags: [],
     track_action_order: data?.action?.trackActions?.nodes?.length> 0 ? data?.action?.trackActions?.nodes[0]?.trackOrder: "",
     track_action_featured_order: data?.action?.trackActions?.nodes?.length> 0 ? data?.action?.trackActions?.nodes[0]?.featuredOrder: "",
-    // previous_screen:,
+    previous_screen:global.previous_screen|| "home_tab",
   });
   Segment?.cio?.track(loggedInUserId, {
     name: "action_completed",
     data: {
       action_name: data?.action?.name,
-      action_title: data.action?.localeStrings?.title,
-      action_tags: data.action?.tags,
-      action_owner: data.action?.owner?.displayName,
+      action_title: data?.action?.localeStrings?.title,
+      action_tags: data?.action?.tags,
+      action_owner: data?.action?.owner?.displayName,
       track_name: data?.track?.name,
       track_owner: data?.track?.owner?.displayName,
       object_track_name: trackObject?.object?.track?.name || "",
@@ -552,6 +553,7 @@ export const AnalyticsOnCompletionOfAction = (
       track_action_data_tags: data?.action?.trackActions?.nodes?.length> 0 ? data?.action?.trackActions?.nodes[0]?.dataTags: [],
       track_action_order: data?.action?.trackActions?.nodes?.length> 0 ? data?.action?.trackActions?.nodes[0]?.trackOrder: "",
       track_action_featured_order: data?.action?.trackActions?.nodes?.length> 0 ? data?.action?.trackActions?.nodes[0]?.featuredOrder: "",
+      previous_screen:global.previous_screen|| "home_tab",
     },
   });
   analytics.getPeople().setOnce({
@@ -594,7 +596,7 @@ export const AnalyticsOnstartedOfAction = (
     track_action_data_tags: data?.action?.trackActions?.nodes?.length> 0 ? data?.action?.trackActions?.nodes[0]?.dataTags: [],
     track_action_order: data?.action?.trackActions?.nodes?.length> 0 ? data?.action?.trackActions?.nodes[0]?.trackOrder: "",
     track_action_featured_order: data?.action?.trackActions?.nodes?.length> 0 ? data?.action?.trackActions?.nodes[0]?.featuredOrder: "",
-    // previous_screen
+    previous_screen:global.previous_screen|| "home_tab",
   });
   Segment?.cio?.track(loggedInUserId, {
     name: "action_started",
@@ -617,7 +619,7 @@ export const AnalyticsOnstartedOfAction = (
       track_action_data_tags: data?.action?.trackActions?.nodes?.length> 0 ? data?.action?.trackActions?.nodes[0]?.dataTags: [],
       track_action_order: data?.action?.trackActions?.nodes?.length> 0 ? data?.action?.trackActions?.nodes[0]?.trackOrder: "",
       track_action_featured_order: data?.action?.trackActions?.nodes?.length> 0 ? data?.action?.trackActions?.nodes[0]?.featuredOrder: "",
-      // previous_screen
+      previous_screen:global.previous_screen|| "home_tab",
     },
   });
   analytics.getPeople().setOnce({

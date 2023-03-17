@@ -49,6 +49,7 @@ const Morepathdummy: React.FC<Props> = ({
       ),
     ];
     global.navigation_tap = screen;
+    global.previous_screen="action_tab"
     let data = trackIds?.find((trackID) => trackID === item?.id);
     global.meTabClicked = true;
     if (data) {

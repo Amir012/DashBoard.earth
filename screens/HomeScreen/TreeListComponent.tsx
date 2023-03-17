@@ -31,6 +31,13 @@ const TreeListComponent: React.FC<Props> = ({
     setTrackId(item?.trackId);
     setUserAction(true);
     global.navigation_tap = screen;
+  if(global.navigation_tap==="HomeScreen")
+  {
+    global.previous_screen="home_tab"
+  }
+  else{
+      global.previous_screen="action_tab"
+  }
     navigation.navigate("ActionScreen", {
       id: item?.action?.id,
     });

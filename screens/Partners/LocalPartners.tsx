@@ -23,6 +23,7 @@ interface Props {
   navigation: any;
   route: any;
 }
+import global from "services/global"
 
 const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
@@ -51,6 +52,7 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
   });
 
   const HandleNext = (item: any) => {
+    global.navigation_tap="LocalPartners"
     setMemberShipSource("partner path")
     navigation.navigate("IndividualPartner", { data: item });
   };
@@ -69,6 +71,7 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
   };
          
   useEffect(() => {
+    
     if (localPartnerData) {
       let sortedNames = localPartnerData?.organizationProfiles?.nodes.sort(
         function (a: any, b: any) {

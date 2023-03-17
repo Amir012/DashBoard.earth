@@ -64,6 +64,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
   const hasBranchDeepLinkValue = useRecoilValue(hasBranchDeepLink);
   const [createUserMembershipFortrack] = useMutation(ADD_USER_TO_PROGRAM, {});
   const [createGroupMembership] = useMutation(ADD_GROUP_MEMBERSHIP, {});
+  const SetBranchDeepLink = useSetRecoilState(hasBranchDeepLink);
 
   React.useEffect(() => {
     if (
@@ -255,6 +256,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const handleBack = () => {
+    SetBranchDeepLink(true);
     navigation.pop();
   };
 

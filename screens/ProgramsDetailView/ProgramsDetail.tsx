@@ -161,6 +161,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
   });
 
   React.useEffect(() => {
+    global.previous_screen="path_detail"
     socialAction({
       variables: { trackId },
     });
@@ -409,9 +410,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
       }); 
     }
   },[data])
-  React.useEffect(() => {
-    // console.log(global.navigation_tap)
-  }, [global.navigation_tap])
+
 
   const handleBack = () => {
     global.meTabClicked = false;
@@ -422,7 +421,20 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
       if (global.navigation_tap === "ActionFirstScreen") {
         global.meTabClicked=true
         navigation.navigate(global.navigation_tap)
-      } else {
+      }else if(global.navigation_tap === "LocalPartners"){
+        global.meTabClicked=true
+        navigation.navigate(global.navigation_tap)
+      }
+      else if(global.navigation_tap==="HomeScreen"){
+        navigation.replace("Root", {
+          screen: global.navigation_tap,
+          params:{
+            screen:"HomeScreen",
+          }
+        });
+      }
+       else {
+        global.meTabClicked=true
         navigation.navigate(global.navigation_tap);
       }
     }

@@ -1766,6 +1766,20 @@ export const FILTERD_TRACKS_ACTION_LIST = gql`
   }
 `;
 
+export const GET_ALL_DEFAULT_ACTIONS = gql`
+query defaultTrackActions {
+  trackActions(orderBy: UPDATED_AT_DESC,condition:{hideFromSearch: false}) {
+    nodes {
+      track{
+        name
+        dataTags
+      }
+      trackId
+      actionId
+    }
+  }
+}
+`;
 export const GET_ALL_ACTIONS = gql`
   query getAllAction($userId: UUID) {
     trackActions(

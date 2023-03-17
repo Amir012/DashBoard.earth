@@ -42,6 +42,10 @@ const DefaultCongratsScreen: React.FC<Props> = ({ route, navigation }) => {
             },
           });
         }
+        else if(global.navigation_tap === "LocalPartners" || global.navigation_tap === "ActionFirstScreen"){
+          global.meTabClicked=true
+          navigation.navigate(global.navigation_tap)
+        }
         else{
           navigation.navigate(global.navigation_tap)
         } 
