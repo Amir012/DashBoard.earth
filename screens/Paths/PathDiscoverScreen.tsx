@@ -427,8 +427,6 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
   useEffect(() => {
     if (hasBranchDeepLinkValue === false) {
       (async () => {
-        let trackIdIS = ParamsList?.trackId;
-        let actionIdIs = ParamsList?.actionId;
         if (programsList?.length >= 0 && programTrackEntered) {
           const item = programsList?.find(
             (track: any) => track?.id === ParamsList?.trackId

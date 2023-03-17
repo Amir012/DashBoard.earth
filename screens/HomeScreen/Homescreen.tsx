@@ -17,6 +17,7 @@ import Swiper from "react-native-swiper";
 import global from "../../services/global";
 import {
   GET_ALL_ACTIONS,
+  GET_ALL_DEFAULT_ACTIONS,
   GET_Impact_Images,
   GET_PROGRAM_TRACKS,
   GET_USER_LOCATION,
@@ -118,6 +119,14 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   };
   const { data: allActionList, loading: allActionLoading } = useQuery(
     GET_ALL_ACTIONS,
+    {
+      variables: { userId: loggedInUserId },
+      fetchPolicy: "no-cache",
+    }
+  );
+
+  const { data: allDefaultActionList, loading: allDefaultActionLoading } = useQuery(
+    GET_ALL_DEFAULT_ACTIONS,
     {
       variables: { userId: loggedInUserId },
       fetchPolicy: "no-cache",
@@ -417,8 +426,8 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
         );
         if (trackIdExist) {
           if (ParamsList?.actionId) {
-            const TrackactionIdData = allActionList?.trackActions?.nodes?.find(
-              (item: any) => item?.Id == ParamsList?.actionId
+            const TrackactionIdData = allDefaultActionList?.trackActions?.nodes?.find(
+              (item: any) => item?.actionId == ParamsList?.actionId
             );
             if (TrackactionIdData) {
               deepLinkActionScreen(TrackactionIdData?.track?.name);
@@ -457,7 +466,8 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
         IsPartnerTrackAvaiable &&
         programTrackEntered &&
         programTrackList?.length >= 0 &&
-        userTracksData
+        userTracksData&&
+        trackNameData
       ) {
         if (ParamsList?.trackId) {
           let trackIdIS = ParamsList?.trackId;
@@ -473,10 +483,10 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
             return;
           } else if (userTracksData && trackNameData) {
             if (trackIdExist) {
-              if (ParamsList?.actionId && allActionList) {
+              if (ParamsList?.actionId && allDefaultActionList) {
                 const TrackactionIdData =
-                  allActionList?.trackActions?.nodes?.find(
-                    (item: any) => item?.Id == ParamsList?.actionId
+                allDefaultActionList?.trackActions?.nodes?.find(
+                    (item: any) => item?.actionId == ParamsList?.actionId
                   );
                 if (TrackactionIdData) {
                   deepLinkActionScreen(TrackactionIdData?.track?.name);
@@ -490,6 +500,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
                   SetBranchDeepLink(true);
                 }
               } else {
+                global.navigation_tap="HomeScreen"
                 deepLinkToPathDetail(trackIdExist?.track?.name)
                 navigation.replace("Root", {
                   screen: LanguageTranslation("Me", language) || "Me",
@@ -504,7 +515,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
                 });
                 SetBranchDeepLink(true);
               }
-            } else if (!trackIdExist) {
+            } else if (tracksId) {
               deepLinkPathPreview(tracksId?.name)
               navigation.navigate("PathDiscoverScreen", {
                 switchTab: true,
@@ -513,11 +524,11 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
           }
         }
       } else if (
-        allActionList &&
+        allDefaultActionList &&
         !ParamsList?.TrackId &&
         ParamsList?.actionId
       ) {
-        const TrackactionIdData = allActionList?.trackActions?.nodes?.find(
+        const TrackactionIdData = allDefaultActionList?.trackActions?.nodes?.find(
           (item: any) => item?.actionId == ParamsList?.actionId
         );
         if (TrackactionIdData) {
@@ -526,7 +537,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
             trackTitle: TrackactionIdData?.track?.name,
             id: ParamsList?.actionId,
             trackId: TrackactionIdData?.trackId,
-            dataTags: trackNameData?.track?.dataTags,
+            dataTags: TrackactionIdData?.track?.dataTags,
             deepLinkData: "",
           });
           SetBranchDeepLink(true);
@@ -542,7 +553,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     userTracksError,
     TrackNameError,
     programTrackEntered,
-    allActionList,
+    allDefaultActionList,
   ]);
 
   return (

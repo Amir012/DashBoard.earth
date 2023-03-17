@@ -414,7 +414,6 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
 
   const handleBack = () => {
     global.meTabClicked = false;
-    console.log(global.navigation_tap)
     if (navigation.getState()?.index === 1) {
       navigation.goBack();
     } else {
@@ -422,12 +421,20 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
       if (global.navigation_tap === "ActionFirstScreen") {
         global.meTabClicked=true
         navigation.navigate(global.navigation_tap)
-      }
-      else if(global.navigation_tap==="LocalPartners"){
-        alert("hello")
+      }else if(global.navigation_tap === "LocalPartners"){
         global.meTabClicked=true
         navigation.navigate(global.navigation_tap)
-      } else {
+      }
+      else if(global.navigation_tap==="HomeScreen"){
+        navigation.replace("Root", {
+          screen: global.navigation_tap,
+          params:{
+            screen:"HomeScreen",
+          }
+        });
+      }
+       else {
+        global.meTabClicked=true
         navigation.navigate(global.navigation_tap);
       }
     }

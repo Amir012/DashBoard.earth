@@ -52,6 +52,7 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
   });
 
   const HandleNext = (item: any) => {
+    global.navigation_tap="LocalPartners"
     setMemberShipSource("partner path")
     navigation.navigate("IndividualPartner", { data: item });
   };
@@ -70,7 +71,7 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
   };
          
   useEffect(() => {
-    global.navigation_tap="LocalPartners"
+    
     if (localPartnerData) {
       let sortedNames = localPartnerData?.organizationProfiles?.nodes.sort(
         function (a: any, b: any) {

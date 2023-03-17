@@ -83,7 +83,21 @@ const NiceJobCongrats: React.FC<Props> = ({ navigation, route }) => {
             }
           });
         }
-        else if(global.navigation_tap==="PathDiscoverScreen" || global.navigation_tap==="LocalPartners"){
+        else if(global.navigation_tap==="PathDiscoverScreen"){
+          global.meTabClicked=true;
+          navigation.replace("Root", {
+            screen: LanguageTranslation("Me", language) || "Me",
+            params: {
+              screen: "ProgramsDetail",
+              params: {
+                trackId: trackId,
+                // ownerId: orgId,
+                trackItem: "",
+              },
+            },
+          });
+        }
+        else if(global.navigation_tap==="LocalPartners"){
           global.meTabClicked=true;
           navigation.replace("Root", {
             screen: LanguageTranslation("Me", language) || "Me",
