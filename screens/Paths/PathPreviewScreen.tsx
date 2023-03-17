@@ -25,6 +25,8 @@ import {
 import {
   ADD_GROUP_MEMBERSHIP,
   ADD_USER_TO_PROGRAM,
+  FILTERD_TRACKS_ACTION_LIST,
+  GET_All_Track_and_Action,
   GET_SpacificTrackOrder,
   GET_USER_PROGRAM_TRACKS,
 } from "modules/Program";
@@ -79,11 +81,14 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
       setGroupId(data?.group?.id);
     }
   }, [GroupsData]);
-  const { data: TracksOrder, loading: tracksorderloading, error } = useQuery(GET_SpacificTrackOrder,
-    {
-      variables: { trackId: Data?.id },
-      fetchPolicy: "network-only"
-    })
+  const {
+    data: TracksOrder,
+    loading: tracksorderloading,
+    error,
+  } = useQuery(GET_SpacificTrackOrder, {
+    variables: { trackId: Data?.id },
+    fetchPolicy: "network-only",
+  });
   const {
     data: trackData,
     loading: trackLoading,
@@ -140,6 +145,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
           userId: loggedInUserId,
           joinedAt: new Date(),
         },
+        refetchQueries: [FILTERD_TRACKS_ACTION_LIST, GET_All_Track_and_Action],
       })
         .then((response) => {
           if (groupId) {
@@ -152,9 +158,10 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
           analytics.track("path_joined", {
             track_name: Data?.name,
             track_owner: Data?.owner?.displayName,
-            membership_source: ParamsList?.trackId && !hasBranchDeepLinkValue
-              ? "deep link"
-              : getMemberShipSource,
+            membership_source:
+              ParamsList?.trackId && !hasBranchDeepLinkValue
+                ? "deep link"
+                : getMemberShipSource,
             track_feed_order: TracksOrder?.track?.feedOrder,
             track_data_tags: TracksOrder?.track?.dataTags,
           });
@@ -163,9 +170,10 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
             data: {
               track_name: Data?.name,
               track_owner: Data?.owner?.displayName,
-              membership_source: ParamsList?.trackId && !hasBranchDeepLinkValue
-                ? "deep link"
-                : getMemberShipSource,
+              membership_source:
+                ParamsList?.trackId && !hasBranchDeepLinkValue
+                  ? "deep link"
+                  : getMemberShipSource,
               track_feed_order: TracksOrder?.track?.feedOrder,
               track_data_tags: TracksOrder?.track?.dataTags,
             },
@@ -374,8 +382,9 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
               </Text>
 
               <Text style={[styles.partnerTitleText]}>
-                {`${LanguageTranslation("WITH", language)} ${Data?.owner?.displayName
-                  }`}
+                {`${LanguageTranslation("WITH", language)} ${
+                  Data?.owner?.displayName
+                }`}
               </Text>
             </View>
           )}
