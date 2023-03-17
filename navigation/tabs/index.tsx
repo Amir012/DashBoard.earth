@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React from "react";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import Colors from "constants/Colors";
@@ -11,11 +11,11 @@ import DashboardNavigator from "./dashboard";
 import ActiveUser from "../../assets/svg/ActiveUser.svg";
 import PartnersActive from "../../assets/svg/partners-active.svg";
 import Partners from "../../assets/svg/partners.svg";
-import HomeInProgress from '../../assets/svg/HomeInProgress.svg'
-import Home from '../../assets/svg/Home.svg'
-import ActionProgress from '../../assets/svg/ActionProgress.svg'
+import HomeInProgress from "../../assets/svg/HomeInProgress.svg";
+import Home from "../../assets/svg/Home.svg";
+import ActionProgress from "../../assets/svg/ActionProgress.svg";
 import User from "../../assets/svg/UserActive.svg";
-import Action from '../../assets/svg/Action.svg'
+import Action from "../../assets/svg/Action.svg";
 import { useSegment } from "hooks/useSegment";
 import global from "../../services/global";
 import {
@@ -39,7 +39,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import PartnersNavigator from "./partners";
 import HomeScreen from "screens/HomeScreen/Homescreen";
 import ActionScreen from "screens/Action/ActionScreen";
-import { Text } from "react-native";
+import { StyleSheet, Text } from "react-native";
 const BottomTab = createBottomTabNavigator<BottomTabParamList>();
 
 export default function BottomTabNavigator({ navigation }) {
@@ -91,32 +91,29 @@ export default function BottomTabNavigator({ navigation }) {
             paddingLeft: !IsPartnerTrackAvaiable ? 180 : 0,
             paddingRight: !IsPartnerTrackAvaiable ? 30 : 0,
             paddingBottom: insets.bottom > 4 ? insets.bottom - 4 : 5,
-
           },
           tabBarIconStyle: { flex: undefined, height: 37 },
           tabBarLabelStyle: {
-            color: 'white',
+            color: Colors.white,
             fontFamily: "gilroy-bold",
             fontSize: 13,
             textTransform: "uppercase",
-
           },
         }}
         barStyle={{ backgroundColor: "green" }}
         initialRouteName="HomeScreen"
       >
         <BottomTab.Screen
-          name={`${LanguageTranslation("NAVBAR_HOME_BUTTON", language) || "Home"}`}
+          name={`${
+            LanguageTranslation("NAVBAR_HOME_BUTTON", language) || "Home"
+          }`}
           component={HomeScreen}
           listeners={() => ({
             tabPress: () => {
-              analytics.track("home_tab_tapped", {
-                
-              });
+              analytics.track("home_tab_tapped", {});
               Segment?.cio?.track(loggedInUserId, {
                 name: "home_tab_tapped",
-                data: {      
-                },
+                data: {},
               });
               // if (global.partnerTabclicked) {
               //   global.partnerTabclicked = false
@@ -129,7 +126,16 @@ export default function BottomTabNavigator({ navigation }) {
             },
           })}
           options={{
-            tabBarLabel: ({focused}) => <Text style={{ textTransform: 'none',fontSize: 15, color:  'white',fontWeight:focused ? '700':'400'}}>{`${LanguageTranslation("NAVBAR_HOME_BUTTON", language) || "Home"}`}</Text>,
+            tabBarLabel: ({ focused }) => (
+              <Text
+                style={[
+                  { fontWeight: focused ? "700" : "400" },
+                  styles.bottomSheetLabel,
+                ]}
+              >{`${
+                LanguageTranslation("NAVBAR_HOME_BUTTON", language) || "Home"
+              }`}</Text>
+            ),
             tabBarHideOnKeyboard: true,
             headerShown: false,
             tabBarIcon: ({ focused }) =>
@@ -137,18 +143,20 @@ export default function BottomTabNavigator({ navigation }) {
           }}
         />
         <BottomTab.Screen
-          name={`${LanguageTranslation("NAVBAR_ACTIONS_BUTTON", language) || "Actions"}`}
+          name={`${
+            LanguageTranslation("NAVBAR_ACTIONS_BUTTON", language) || "Actions"
+          }`}
           component={ActionsNavigator} //ActionScreen
           listeners={() => ({
             tabPress: () => {
               if (global.partnerTabclicked) {
-                global.partnerTabclicked = false
-                navigation.replace("ActionFirstScreen");//ProgramDiscoveryList
+                global.partnerTabclicked = false;
+                navigation.replace("ActionFirstScreen"); //ProgramDiscoveryList
               } else {
-                navigation.navigate("ActionFirstScreen");//ProgramDiscoveryList
+                navigation.navigate("ActionFirstScreen"); //ProgramDiscoveryList
                 analytics.track("action_tab_tapped");
                 Segment?.cio?.track(loggedInUserId, {
-                  name: "action_tab_tapped"
+                  name: "action_tab_tapped",
                 });
               }
               setUserAction(true);
@@ -156,7 +164,17 @@ export default function BottomTabNavigator({ navigation }) {
             },
           })}
           options={{
-            tabBarLabel: ({focused}) => <Text style={{ textTransform: 'none',fontSize: 15, color:  'white',fontWeight:focused ? '700':'400'}}>{`${LanguageTranslation("NAVBAR_ACTIONS_BUTTON", language) || "Actions"}`}</Text>,
+            tabBarLabel: ({ focused }) => (
+              <Text
+                style={[
+                  { fontWeight: focused ? "700" : "400" },
+                  styles.bottomSheetLabel,
+                ]}
+              >{`${
+                LanguageTranslation("NAVBAR_ACTIONS_BUTTON", language) ||
+                "Actions"
+              }`}</Text>
+            ),
             tabBarHideOnKeyboard: true,
             headerShown: false,
             tabBarIcon: ({ focused }) =>
@@ -165,9 +183,10 @@ export default function BottomTabNavigator({ navigation }) {
         />
         {IsPartnerTrackAvaiable && (
           <BottomTab.Screen
-            name={`${LanguageTranslation("NAVBAR_PARTNERS_BUTTON", language) ||
+            name={`${
+              LanguageTranslation("NAVBAR_PARTNERS_BUTTON", language) ||
               "PARTNERS"
-              }`}
+            }`}
             component={PartnersNavigator}
             listeners={{
               tabPress: () => {
@@ -180,9 +199,18 @@ export default function BottomTabNavigator({ navigation }) {
               },
             }}
             options={{
-            tabBarLabel: ({focused}) => <Text style={{ textTransform: 'none',fontSize: 15, color:  'white',fontWeight:focused ? '700':'400'}}>{`${LanguageTranslation("NAVBAR_PARTNERS_BUTTON", language) ||
-              "PARTNERS"
-              }`}</Text>,
+              tabBarLabel: ({ focused }) => (
+                <Text
+                  numberOfLines={1}
+                  style={[
+                    { fontWeight: focused ? "700" : "400" },
+                    styles.bottomSheetLabel,
+                  ]}
+                >{`${
+                  LanguageTranslation("NAVBAR_PARTNERS_BUTTON", language) ||
+                  "PARTNERS"
+                }`}</Text>
+              ),
               tabBarHideOnKeyboard: true,
               headerShown: false,
               tabBarIcon: ({ focused }) =>
@@ -197,24 +225,40 @@ export default function BottomTabNavigator({ navigation }) {
           listeners={{
             tabPress: () => {
               if (global.meTabClicked) {
-                global.meTabClicked = false
+                global.meTabClicked = false;
                 navigation.replace("MyDashboard");
               } else {
                 navigation.navigate("MyDashboard");
-              } setUserAction(true);
+              }
+              setUserAction(true);
               hasBranchDeepLinkValue(true);
             },
           }}
           options={{
-            tabBarLabel: ({focused}) => <Text style={{ textTransform: 'none',fontSize: 15, color:  'white',fontWeight:focused ? '700':'400'}}>{`${LanguageTranslation("NAVBAR_ME_BUTTON", language) || "Me"}`}</Text>,
+            tabBarLabel: ({ focused }) => (
+              <Text
+                style={[
+                  { fontWeight: focused ? "700" : "400" },
+                  styles.bottomSheetLabel,
+                ]}
+              >{`${
+                LanguageTranslation("NAVBAR_ME_BUTTON", language) || "Me"
+              }`}</Text>
+            ),
             tabBarHideOnKeyboard: true,
             headerShown: false,
             tabBarIcon: ({ focused }) => (focused ? <User /> : <ActiveUser />),
             title: LanguageTranslation("Me", language),
           }}
         />
-
       </BottomTab.Navigator>
     </>
   );
 }
+const styles = StyleSheet.create({
+  bottomSheetLabel: {
+    textTransform: "none",
+    fontSize: 15,
+    color: Colors.white,
+  },
+});

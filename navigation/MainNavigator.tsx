@@ -315,7 +315,7 @@ export const MainNavigation = ({ navigation }) => {
       userEmail?.getCurrentUser?.userSetting?.user?.emailsByOwnerId?.nodes[0]
     ) {
       setUserEmail(
-        userEmail?.getCurrentUser?.userSetting?.user?.emailsByOwnerId?.nodes[0]
+        userEmail?.getCurrentUser?.userSetting?.user?.emailsByOwnerId?.nodes[0]?.email
       );
     }
   }, [userEmail]);
