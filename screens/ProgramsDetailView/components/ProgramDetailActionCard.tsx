@@ -3,7 +3,7 @@ import { View, FlatList } from 'react-native';
 import ImpactActionCard from './ImpactActionCard';
 import ProgramRecurringCard from './ProgramRecurringCard';
 import ProgramActionCard from './ProgramActionCard';
-
+import global from 'services/global'
 interface Props {
   setInRecoil?: any;
   trackName?: string;
@@ -36,6 +36,7 @@ const ProgramDetailActionCard: React.FC<Props> = ({
   colorProps,
 }) => {
   const navigateToAction = (item: any) => {
+    global.Programsdetail_navigation="ProgramsDetail"
     const dataTags = item?.action?.dataTags;
     const actionTitle = item?.action?.title;
     setOwnerId(ownerId);
