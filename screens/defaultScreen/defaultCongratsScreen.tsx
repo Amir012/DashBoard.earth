@@ -29,7 +29,7 @@ const DefaultCongratsScreen: React.FC<Props> = ({ route, navigation }) => {
             }
           });
         }
-        else if(global.navigation_tap==="PathDiscoverScreen" || global.navigation_tap==="ActionFirstScreen"){
+        else if(global.navigation_tap==="PathDiscoverScreen"){
           navigation.replace("Root", {
             screen: LanguageTranslation("Me", language) || "Me",
             params: {
