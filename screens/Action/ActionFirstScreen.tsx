@@ -58,7 +58,6 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
     getTracksAndActionsByDataTags,
     {
       data: trackActionByDatatags,
-      error: trackError,
       loading: trackActionLoading,
     },
   ] = useLazyQuery(FILTERD_TRACKS_ACTION_LIST, {
@@ -86,7 +85,7 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
       },
     });
   };
-  const { data, loading, error } = useQuery(GET_All_Track_and_Action, {
+  const { data, loading } = useQuery(GET_All_Track_and_Action, {
     variables: {
       userId: loggedInUserId,
       location: {

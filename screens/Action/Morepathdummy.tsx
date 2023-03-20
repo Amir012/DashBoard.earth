@@ -1,8 +1,6 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { View, Text, FlatList, TouchableOpacity } from "react-native";
 import { styles } from "./styles";
-import Union from "assets/svg/Union.svg";
-import Modal from "react-native-modal";
 import Button from "components/Button";
 import { default as ProgressImage } from "react-native-image-progress";
 import { useRecoilValue } from "recoil";
@@ -34,7 +32,7 @@ const Morepathdummy: React.FC<Props> = ({
   const language = useRecoilValue(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
 
-  const { data: userJoinedData, loading: userJoinedLoading } = useQuery(
+  const { data: userJoinedData } = useQuery(
     GET_USER_JOINED_TRACKS,
     {
       variables: { userId: loggedInUserId },
