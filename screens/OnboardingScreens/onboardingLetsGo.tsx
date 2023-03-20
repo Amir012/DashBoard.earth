@@ -24,7 +24,7 @@ const OnboardingLetsGo: React.FC<Props> = ({ navigation, route }) => {
   const key = route?.params?.key;
 
   const handlePress = () => {
-    navigation.navigate('PathOnboarding', { key: key });
+    // navigation.navigate('PathOnboarding', { key: key });
   };
 
   return (

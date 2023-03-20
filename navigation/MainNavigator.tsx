@@ -33,7 +33,6 @@ import CompareVersion from "utils/VersionCheck";
 import { useMutation } from "@apollo/client";
 import { ActivityIndicator } from "react-native-paper";
 import OnboardingWelcome from "screens/OnboardingScreens/OnboardingGetStarted";
-import PathOnboarding from "screens/Paths/PathOnboarding";
 import WelcomeScreen from "screens/Auth/WelcomeScreen";
 import {
   AVAILABLE_PATH,
@@ -389,7 +388,7 @@ export const MainNavigation = ({ navigation }) => {
                 <>
                   {userTracksData?.userTracks?.nodes?.length <= 0 &&
                   !getBranchParams ? (
-                    <PathOnboarding {...{ navigation }} />
+                    <BottomTabNavigator {...{ navigation }} />
                   ) : (
                     <BottomTabNavigator {...{ navigation }} />
                   )}
