@@ -100,7 +100,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     });
   }, []);
 
- useFocusEffect(
+  useFocusEffect(
     React.useCallback(() => {
       const onBackPress = () => {
         return true;
@@ -125,13 +125,11 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   );
 
-  const { data: allDefaultActionList, loading: allDefaultActionLoading } = useQuery(
-    GET_ALL_DEFAULT_ACTIONS,
-    {
+  const { data: allDefaultActionList, loading: allDefaultActionLoading } =
+    useQuery(GET_ALL_DEFAULT_ACTIONS, {
       variables: { userId: loggedInUserId },
       fetchPolicy: "no-cache",
-    }
-  );
+    });
 
   const { data: InsprationImageData, loading: InsperationImageLoading } =
     useQuery(GET_Impact_Images, {
@@ -277,9 +275,10 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
       fetchPolicy: "network-only",
     });
 
-  const [trackName, { data: trackNameData, error: TrackNameError }] = useLazyQuery(GET_TRACK_NAME, {
-    fetchPolicy: "network-only",
-  });
+  const [trackName, { data: trackNameData, error: TrackNameError }] =
+    useLazyQuery(GET_TRACK_NAME, {
+      fetchPolicy: "network-only",
+    });
 
   const { data: programTrackData, loading: programTrackLoading } = useQuery(
     GET_PROGRAM_TRACKS,
@@ -383,6 +382,33 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     });
   };
 
+  const unavialablePathAnalytic = (trackName: any) => {
+    analytics.track("unavailable_path_message_from_deep_link", {
+      track_name: trackName,
+    });
+    Segment?.cio?.track(loggedInUserId, {
+      name: "unavailable_path_message_from_deep_link",
+      data: {
+        track_name: trackName,
+      },
+    });
+  };
+
+  const onboardingToPathAnalytic = (trackName: any) => {
+    if (global.onBoardingFlow === true) {
+      global.onBoardingFlow = false;
+      analytics.track("onboarding_from_deep_link", {
+        track_name: trackName,
+      });
+      Segment?.cio?.track(loggedInUserId, {
+        name: "onboarding_from_deep_link",
+        data: {
+          track_name: trackName,
+        },
+      });
+    }
+  };
+
   const deepLinkToPathDetail = (trackName: any) => {
     analytics.track("path_detail_from_deep_link", {
       track_name: trackName,
@@ -406,18 +432,6 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     }, [])
   );
 
-  const deepLinkOnboardingToActionScreen = (trackName: any) => {
-    analytics.track("onboarding_to_action_from_deep_link", {
-      track_name: trackName,
-    });
-    Segment?.cio?.track(loggedInUserId, {
-      name: "onboarding_to_action_from_deep_link",
-      data: {
-        track_name: trackName,
-      },
-    });
-  };
-
   useEffect(() => {
     if (hasBranchDeepLinkValue === false) {
       if (ParamsList?.orgHomePage && ParamsList?.trackId && userTracksData) {
@@ -426,9 +440,10 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
         );
         if (trackIdExist) {
           if (ParamsList?.actionId) {
-            const TrackactionIdData = allDefaultActionList?.trackActions?.nodes?.find(
-              (item: any) => item?.actionId == ParamsList?.actionId
-            );
+            const TrackactionIdData =
+              allDefaultActionList?.trackActions?.nodes?.find(
+                (item: any) => item?.actionId == ParamsList?.actionId
+              );
             if (TrackactionIdData) {
               deepLinkActionScreen(TrackactionIdData?.track?.name);
               navigation.navigate("ActionScreen", {
@@ -441,7 +456,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
               SetBranchDeepLink(true);
             }
           } else {
-            deepLinkToPathDetail(trackIdExist?.track?.name)
+            deepLinkToPathDetail(trackIdExist?.track?.name);
             navigation.replace("Root", {
               screen: LanguageTranslation("Me", language) || "Me",
               params: {
@@ -458,6 +473,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
         } else if (!trackIdExist) {
           navigation.navigate("LocalPartners", { ParamsList });
         }
+        onboardingToPathAnalytic(trackNameData?.track?.name);
         return;
       } else if (ParamsList?.orgHomePage && TrackNameError) {
         navigation.navigate("LocalPartners", { ParamsList });
@@ -466,7 +482,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
         IsPartnerTrackAvaiable &&
         programTrackEntered &&
         programTrackList?.length >= 0 &&
-        userTracksData&&
+        userTracksData &&
         trackNameData
       ) {
         if (ParamsList?.trackId) {
@@ -477,15 +493,16 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
           const tracksId = programTrackData?.tracks?.nodes?.find(
             (item: any) => item?.id == trackIdIS
           );
-          
+          onboardingToPathAnalytic(trackNameData?.track?.name);
           if (!tracksId) {
+            unavialablePathAnalytic(trackNameData?.track?.name);
             setTrackExist(true);
             return;
           } else if (userTracksData && trackNameData) {
             if (trackIdExist) {
               if (ParamsList?.actionId && allDefaultActionList) {
                 const TrackactionIdData =
-                allDefaultActionList?.trackActions?.nodes?.find(
+                  allDefaultActionList?.trackActions?.nodes?.find(
                     (item: any) => item?.actionId == ParamsList?.actionId
                   );
                 if (TrackactionIdData) {
@@ -500,8 +517,8 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
                   SetBranchDeepLink(true);
                 }
               } else {
-                global.navigation_tap="HomeScreen"
-                deepLinkToPathDetail(trackIdExist?.track?.name)
+                global.navigation_tap = "HomeScreen";
+                deepLinkToPathDetail(trackIdExist?.track?.name);
                 navigation.replace("Root", {
                   screen: LanguageTranslation("Me", language) || "Me",
                   params: {
@@ -516,7 +533,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
                 SetBranchDeepLink(true);
               }
             } else if (tracksId) {
-              deepLinkPathPreview(tracksId?.name)
+              deepLinkPathPreview(tracksId?.name);
               navigation.navigate("PathDiscoverScreen", {
                 switchTab: true,
               });
@@ -528,9 +545,10 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
         !ParamsList?.TrackId &&
         ParamsList?.actionId
       ) {
-        const TrackactionIdData = allDefaultActionList?.trackActions?.nodes?.find(
-          (item: any) => item?.actionId == ParamsList?.actionId
-        );
+        const TrackactionIdData =
+          allDefaultActionList?.trackActions?.nodes?.find(
+            (item: any) => item?.actionId == ParamsList?.actionId
+          );
         if (TrackactionIdData) {
           deepLinkActionScreen(TrackactionIdData?.track?.name);
           navigation.navigate("ActionScreen", {
