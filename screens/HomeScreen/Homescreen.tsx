@@ -1,5 +1,11 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { View, Text, TouchableOpacity, BackHandler } from "react-native";
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  BackHandler,
+  Platform,
+} from "react-native";
 import { styles } from "./styles";
 import Modal from "react-native-modal";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -38,6 +44,7 @@ import {
   partnerTrackAvaiable,
   UserSavedLocationWithBound,
 } from "services/state";
+import * as Notifications from "expo-notifications";
 import { useSegment } from "hooks/useSegment";
 import { analytics } from "services/analytics";
 import { LanguageTranslation } from "utils/LanguageData";
@@ -420,6 +427,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
       },
     });
   };
+
   useFocusEffect(
     React.useCallback(() => {
       const onBackPress = () => {
@@ -431,6 +439,45 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
       };
     }, [])
   );
+
+  useEffect(() => {
+    if (global.onBoardingNotification) {
+      global.onBoardingNotification = false;
+      notificationPrompt();
+    }
+  }, []);
+
+  const notificationPrompt = async () => {
+    let permission: any;
+    let token: any = "";
+    let platform: any = Platform.OS;
+    if (!__DEV__) {
+      try {
+        permission = await Notifications?.requestPermissionsAsync();
+        token = (await Notifications?.getDevicePushTokenAsync()).data;
+      } catch (error) {}
+    }
+    if (permission?.status === "granted") {
+      analytics.getPeople().set({ notifications_setting: "yes" });
+      Segment?.cio?.identify(loggedInUserId, {
+        notifications_setting: "yes",
+        push_token: token || "",
+        email: loggedInUserEmail,
+      });
+      if (token !== "") {
+        Segment?.cio?.addDevice(loggedInUserId, token, platform, {
+          primary: true,
+        });
+      }
+    } else if (permission?.status === "denied") {
+      analytics.getPeople().set({ notifications_setting: "no" });
+      Segment?.cio?.identify(loggedInUserId, {
+        notifications_setting: "no",
+        push_token: token || "",
+        email: loggedInUserEmail,
+      });
+    }
+  };
 
   useEffect(() => {
     if (hasBranchDeepLinkValue === false) {

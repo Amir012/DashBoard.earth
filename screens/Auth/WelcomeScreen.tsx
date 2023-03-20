@@ -49,6 +49,7 @@ import {
   GET_SINGLE_TRACK_NAME,
   GET_USER_LOCATION,
 } from "modules/Program";
+import global from '../../services/global'
 import Modal from "react-native-modal";
 import Union from "../../assets/svg/Union_cross.svg";
 import CustomLocationInput from "./component/CustomLocationInput";
@@ -302,39 +303,7 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   useEffect(() => {
-    (async () => {
-      let permission: any;
-      let token: any = "";
-      let platform: any = Platform.OS;
-      if (!__DEV__) {
-        try {
-          permission = await Notifications?.requestPermissionsAsync();
-          console.log(permission, " permission");
-          token = (await Notifications?.getDevicePushTokenAsync()).data;
-          console.log(token, " token");
-        } catch (error) {
-          console.log(token, " token");
-        }
-      }
-      if (permission?.status === "granted") {
-        analytics.getPeople().set({ notifications_setting: "yes" });
-        Segment?.cio?.identify(loggedInUserId, {
-          notifications_setting: "yes",
-          push_token: token || "",
-          email: loggedInUserEmail,
-        });
-        if (token !== "") {
-          Segment?.cio?.addDevice(loggedInUserId, token, platform, { primary: true });
-        }
-      } else if (permission?.status === "denied") {
-        analytics.getPeople().set({ notifications_setting: "no" });
-        Segment?.cio?.identify(loggedInUserId, {
-          notifications_setting: "no",
-          push_token: token || "",
-          email: loggedInUserEmail,
-        });
-      }
-    })();
+    global.onBoardingNotification = true;
   }, []);
 
   useEffect(() => {

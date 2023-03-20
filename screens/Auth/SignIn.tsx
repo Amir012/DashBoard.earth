@@ -47,7 +47,6 @@ import {
   GET_USER_LOCATION,
 } from "modules/Program";
 import CustomForgotButton from "./component/CustomForgotButton";
-import * as Notifications from "expo-notifications";
 import TitleText from "components/TitleText";
 import * as AppleAuthentication from "expo-apple-authentication";
 import ButtonSocialLogin from "components/ButtonSocialLogin";
@@ -658,37 +657,6 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
         });
         setUserId(userId);
         setUserEmail(email);
-        let permission: any;
-        let token: any = "";
-        let platform: any = Platform.OS;
-        if (!__DEV__) {
-          try {
-            permission = await Notifications?.requestPermissionsAsync();
-            console.log(permission, " permission");
-            token = (await Notifications?.getDevicePushTokenAsync()).data;
-            console.log(token, " token");
-          } catch (error) {
-            console.log(token, " token");
-          }
-        }
-        if (permission?.status === "granted") {
-          analytics.getPeople().set({ notifications_setting: "yes" });
-          Segment?.cio?.identify(userId, {
-            notifications_setting: "yes",
-            push_token: token || "",
-            email: email,
-          });
-          if (token !== "") {
-            Segment?.cio?.addDevice(userId, token, platform, { primary: true });
-          }
-        } else if (permission?.status === "denied") {
-          analytics.getPeople().set({ notifications_setting: "no" });
-          Segment?.cio?.identify(userId, {
-            notifications_setting: "no",
-            push_token: token || "",
-            email: email,
-          });
-        }
         analytics.track("login", { "logged in": true });
         Segment?.cio?.track(userId, {
           name: "login",

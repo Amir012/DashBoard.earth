@@ -5,7 +5,7 @@ import { default as ProgressImage } from "react-native-image-progress";
 import { ActivityIndicator } from "react-native-paper";
 import Colors from "constants/Colors";
 import { useRecoilValue, useSetRecoilState } from "recoil";
-import { LanguageData, TrackId, userActionState } from "services/state";
+import { actionDetailOpen, LanguageData, TrackId, userActionState } from "services/state";
 import RegularText from "components/RegularText";
 import Typography from "constants/Typography";
 import { LanguageTranslation } from "utils/LanguageData";
@@ -25,6 +25,7 @@ const TreeListComponent: React.FC<Props> = ({
 }) => {
   const setTrackId = useSetRecoilState(TrackId);
   const language = useRecoilValue(LanguageData);
+  const setActionDetailOpen = useSetRecoilState(actionDetailOpen);
   const setUserAction = useSetRecoilState(userActionState);
 
   const handleNavigation = (item: any) => {
@@ -38,6 +39,7 @@ const TreeListComponent: React.FC<Props> = ({
   else{
       global.previous_screen="action_tab"
   }
+  setActionDetailOpen(false)
     navigation.navigate("ActionScreen", {
       id: item?.action?.id,
     });
