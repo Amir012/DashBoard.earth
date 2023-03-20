@@ -46,7 +46,8 @@ const GreatJobOverlay: React.FC<Props> = ({ navigation, route }) => {
           
         });
       }
-      else if(global.navigation_tap==="PathDiscoverScreen"){
+      else if(global.navigation_tap==="PathDiscoverScreen"||global.Programsdetail_navigation==="ProgramsDetail"){
+        global.Programsdetail_navigation="";
         navigation.replace("Root", {
           screen: LanguageTranslation("Me", language) || "Me",
           params: {

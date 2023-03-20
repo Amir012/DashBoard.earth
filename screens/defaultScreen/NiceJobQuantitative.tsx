@@ -97,8 +97,9 @@ const NiceJobCongrats: React.FC<Props> = ({ navigation, route }) => {
             },
           });
         }
-        else if(global.navigation_tap==="LocalPartners")
+        else if(global.navigation_tap==="LocalPartners"||global.Programsdetail_navigation==="ProgramsDetail")
          {
+          global.Programsdetail_navigation="";
           global.meTabClicked=true;
           navigation.replace("Root", {
             screen: LanguageTranslation("Me", language) || "Me",

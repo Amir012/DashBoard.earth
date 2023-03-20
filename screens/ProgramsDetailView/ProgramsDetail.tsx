@@ -417,6 +417,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
   }, [data]);
 
   const handleBack = () => {
+    global.Programsdetail_navigation="";
     global.meTabClicked = false;
     if (navigation.getState()?.index === 1) {
       navigation.goBack();
