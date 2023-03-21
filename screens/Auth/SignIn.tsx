@@ -126,7 +126,6 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
   useEffect(() => {
     if (faceBookLoginSuccess) {
       (async () => {
-        let EMAIL: any;
         let User: any;
         if (Platform.OS === "android") {
           let token = await AccessToken.getCurrentAccessToken();
@@ -134,10 +133,8 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
             "https://graph.facebook.com/v2.5/me?fields=id,email,name,friends&access_token=" +
               token?.accessToken
           );
-          const { email } = await response.json();
-          setEmail(email || "");
-          EMAIL = email;
           User = await response.json();
+          setEmail(User?.email);
         }
         await Profile.getCurrentProfile().then(function (currentProfile) {
           if (currentProfile) {
@@ -146,7 +143,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
             setEmail(currentProfile?.email || User?.email);
             SocialLogin({
               variables: {
-                email: currentProfile?.email || EMAIL,
+                email: currentProfile?.email || User?.email,
                 socialType: "FACEBOOK",
                 socialid: currentProfile?.userID,
               },
