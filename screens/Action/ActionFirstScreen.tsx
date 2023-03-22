@@ -15,6 +15,7 @@ import {
 import { useRecoilValue, useSetRecoilState } from "recoil";
 import {
   LanguageData,
+  LoggedInUserEmail,
   LoggedInUserId,
   MemberShipSource,
   ObjectArrayList,
@@ -25,11 +26,14 @@ import TreeListComponent from "./../HomeScreen/TreeListComponent";
 import TagsComponent from "./../HomeScreen/TagsComponent";
 import MorePathdummy from "./Morepathdummy";
 import { useFocusEffect } from "@react-navigation/native";
+import { useSegment } from "hooks/useSegment";
+import { analytics } from "services/analytics";
 interface Props {
   navigation: any;
   route: any;
 }
 const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
+  const { Segment } = useSegment();
   const language = useRecoilValue(LanguageData);
   const [tracksList, setTracksList] = useState([]);
   const [actionList, setActionList] = useState([]);
@@ -37,6 +41,7 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
   const setObjectList = useSetRecoilState(ObjectArrayList);
   const [dataTagsList, setDataTagsList] = useState<any>([]);
   const setMemberShipSource = useSetRecoilState(MemberShipSource);
+  const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
   const userSavedLocationWithBound = useRecoilValue<any>(
     UserSavedLocationWithBound
   );
@@ -105,7 +110,7 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
       setActionList(trackActionByDatatags?.trackActions?.nodes);
     }
   }, [data, loading, trackActionByDatatags, trackActionLoading]);
-  const setDataTags = (dataTag: any) => {
+  const DataTags = (dataTag: any) => {
     let list = dataTagsList;
     const exist = dataTagsList?.find((item: any) => item === dataTag);
     if (exist) {
@@ -113,9 +118,29 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
       list.splice(index, 1);
     } else {
       list.push(dataTag);
+      analytics.track("filter_pressed_home_screen", {
+        filter_name: dataTag,
+        filter_screen: "action_tab",
+      });
+      analytics?.getPeople()?.set({
+        filter_name: dataTag,
+        filter_screen: "action_tab",
+      });
+      Segment?.cio?.track(loggedInUserId, {
+        name: "filter_pressed_home_screen",
+        data: {
+          filter_name: dataTag,
+          filter_screen: "action_tab",
+        },
+      });
+      Segment?.cio?.identify(loggedInUserId, {
+        filter_name: dataTag,
+        filter_screen: "action_tab",
+        email: loggedInUserEmail,
+      });
     }
     getTracksAndActions(dataTagsList);
-    setDataTagsList([...list]);
+    setDataTagsList([...list]);    
   };
 
   return (
@@ -132,7 +157,7 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
             </TouchableOpacity>
             <View>
               <TagsComponent
-                onPress={setDataTags}
+                onPress={DataTags}
                 dataTagsList={dataTagsList}
                 navigation={navigation}
               />

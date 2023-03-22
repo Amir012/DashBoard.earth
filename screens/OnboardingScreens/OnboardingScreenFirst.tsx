@@ -4,8 +4,9 @@ import {
   Text,
   TouchableOpacity,
   View,
+  Image,
 } from "react-native";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Colors from "constants/Colors";
 import BackBold from "../../assets/svg/BackBold.svg";
 import Takeaction from "../../assets/svg/Takeaction.svg";
@@ -15,10 +16,15 @@ import { styles } from "./styles";
 import ContinueButton from "./components/ContinueButton";
 import { LanguageTranslation } from "utils/LanguageData";
 import { LanguageData } from "services/state";
-import { useRecoilValue } from "recoil";
+import { useRecoilValue, useSetRecoilState } from "recoil";
 import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
 import Constants from "expo-constants";
+import Arrow from '../../assets/svg/Arrow.svg';
+import global from 'services/global'
+import { useLazyQuery } from "@apollo/client";
+import { GET_LANGUAGE_VARIABLES } from "modules/Actions";
+import * as Localization from "expo-localization";
 interface Props {
   navigation: any;
 }
@@ -26,24 +32,82 @@ interface Props {
 const OnboardingScreenFirst: React.FC<Props> = ({ navigation }) => {
   const language = useRecoilValue(LanguageData);
   const { Segment } = useSegment();
+  // const handleLanguage = () => {
+  //   setLanguageSelection(true);
+  // };
+  useEffect(() => {
+    analytics.track("splash_screen_viewed");
+    Segment?.cio?.trackAnonymous({ name: "splash_screen_viewed" });
+  }, []);
+
+  const setLanguageData = useSetRecoilState(LanguageData);
+  const [loading, setLoading] = useState(true);
+  const [userLanguage, { data, loading: langugaeLoading }] = useLazyQuery(
+    GET_LANGUAGE_VARIABLES,
+    {
+      fetchPolicy: "network-only",
+    }
+  );
+  const callLanguageApi = (languageCode: string) => {
+    userLanguage({
+      variables: { langCode: languageCode },
+    });
+  };
+  // useEffect(() => {
+  //   let isMounted = true;
+  //   AsyncStorage.getItem("Language").then(async (data) => {
+  //     if (isMounted) {
+  //       if (data) {
+  //         if (data === "en" || data.toLocaleLowerCase() === "en-us") {
+  //           await AsyncStorage.setItem("Language", "en-us");
+  //           callLanguageApi("en-us");
+  //         } else {
+  //           await AsyncStorage.setItem("Language", "es-mx");
+  //           callLanguageApi("es-mx");
+  //         }
+  //       } else {
+  //         Localization.getLocalizationAsync()?.then((response) => {
+  //           const spanish = response?.locale?.substring(0, 2);
+  //           if (spanish === "es") {
+  //             callLanguageApi("es-mx");
+  //           } else {
+  //             callLanguageApi("en-us");
+  //           }
+  //         });
+  //       }
+  //     }
+  //   });
+  //   return () => {
+  //     isMounted = false;
+  //   };
+  // }, []);
+
+  useEffect(() => {
+    if (data && !langugaeLoading) {
+      setLanguageData(data);
+      setLoading(false);
+    }
+  }, [data, langugaeLoading]);
   return (
     <View style={styles.onboardingContainer}>
       <ScrollView>
         <TouchableOpacity
-          style={styles.backarrow}
-          onPress={() => navigation.goBack()}
+          style={styles.logo}
         >
-          <BackBold />
+          <Image
+            style={{ height: 75, width: 75 }}
+            source={require('../../assets/images/DBE_Logo.png')}
+          />
         </TouchableOpacity>
-            <View>
+        <View>
 
-    {Constants?.manifest2?.extra?.expoClient?.extra?.API_URL ===
+          {Constants?.manifest2?.extra?.expoClient?.extra?.API_URL ===
             "https://api.stage.dbe.la/graphql" ||
-          Constants?.manifest?.extra?.API_URL ===
+            Constants?.manifest?.extra?.API_URL ===
             "https://api.stage.dbe.la/graphql" ? (
             <Text style={styles.titleText}>Stage-DB Sprint33 (3 Feb)</Text>
           ) : null}
-</View>
+        </View>
         <View style={styles.inerContainer}>
           <Text style={styles.actionTrack}>
             {LanguageTranslation("ONBOARDING_SCREEN_TAKE_ACTION", language) ||
@@ -66,7 +130,7 @@ const OnboardingScreenFirst: React.FC<Props> = ({ navigation }) => {
           <Flower />
         </View>
         <View style={styles.continueBtnContainer}>
-          <ContinueButton
+          {/* <ContinueButton
             onPress={() => {
               analytics.track("onboarding_take_action_complete");
               Segment?.cio?.trackAnonymous({
@@ -80,7 +144,38 @@ const OnboardingScreenFirst: React.FC<Props> = ({ navigation }) => {
               language
             ) || "Continue"
           }
-          />
+          /> */}
+          <TouchableOpacity style={styles.Continue_Button}
+            onPress={() => {
+              analytics.track("onboarding_take_action_complete");
+              Segment?.cio?.trackAnonymous({
+                name: "onboarding_take_action_complete",
+              });
+              navigation.navigate("OnboardingScreenSecond");
+            }}>
+            <Text style={styles.Continuetext1}>{
+              LanguageTranslation(
+                "ONBOARDING_SCREEN_CONTINUE_BUTTON",
+                language
+              ) || "Continue"
+            }</Text>
+            <Arrow style={styles.arrowButton1} />
+          </TouchableOpacity>
+          <TouchableOpacity onPress={() => {
+            global.onBoardingFlow = true;
+            analytics.track("onboarding_sign_in_clicked");
+            Segment?.cio?.trackAnonymous({
+              name: "onboarding_sign_in_clicked",
+            });
+            navigation.navigate("SignIn");
+          }}>
+            <Text style={styles.Login}>{
+              LanguageTranslation(
+                "SIGN_UP_ALREADY_LOG_IN",
+                language
+              ) || "Already have an account? Log in"
+            }</Text>
+          </TouchableOpacity>
         </View>
       </ScrollView>
     </View>

@@ -369,9 +369,14 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
       (item: any) => parseInt(zipCode) === item?.zip
     );
     (async () => {
-      analytics.track("address_entered");
+      analytics.track("address_entered",{
+        zipecode:ZipData,
+      });
       Segment?.cio?.track(loggedInUserId, {
         name: "address_entered",
+        data:{
+          zipecode:ZipData,
+        }      
       });
       if (ZipData) {
         await AsyncStorage.setItem("ADDRESS", "true");

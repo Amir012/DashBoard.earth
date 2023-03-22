@@ -8,6 +8,10 @@ export const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: Colors.waterGreen,
   },
+  logo: {
+    alignItems: "center",
+    marginRight: 30,
+  },
   LaGetStartedHeader: {
     ...Typography.HeadingSmall,
     color: Colors.primaryGround900,
@@ -260,6 +264,15 @@ export const styles = StyleSheet.create({
     marginHorizontal: 27,
     marginTop: 6,
   },
+  Continue_Button: {
+    backgroundColor: Colors.lightGreen,
+    flexDirection: 'row',
+    alignItems: 'center',
+    width: 172,
+    height: 40,
+    borderRadius: 30,
+    justifyContent: "center",
+  },
   HeadingTitle: {
     ...Typography.SubHeader_Onboarding,
     color: Colors.warmNeutralGround,
@@ -289,8 +302,22 @@ export const styles = StyleSheet.create({
     marginHorizontal: 5,
     borderRadius: 5,
   },
+  arrowButton1: {
+    backgroundColor: Colors.lightGreen,
+    padding: 10,
+    marginHorizontal: 5,
+    borderRadius: 5,
+  },
   Continuetext: {
     color: Colors.lightGreen,
+    ...Typography.continueButton,
+  },
+  Continuetext1: {
+    color: Colors. primaryGround900,
+    ...Typography.continueButton,
+  },
+  GetStarted: {
+    color: Colors. primaryGround900,
     ...Typography.continueButton,
   },
   onboardingContainer: {
@@ -328,10 +355,20 @@ export const styles = StyleSheet.create({
     marginTop: 20,
   },
   continueBtnContainer: {
-    flexDirection: "row-reverse",
+    alignItems:'center',
     marginVertical: 20,
-    marginHorizontal: 20,
-    marginTop: 60,
+    marginRight:20,
+    // marginHorizontal: 20,
+    marginTop: 38,
+  },
+  Login:{
+    marginTop:16,
+    color:Colors.primaryGround900,
+    height:40,
+    width:116,
+    // ...Typography.NotAnLA,
+    fontSize:16,
+    fontWeight:"400",
   },
   container1: {
     backgroundColor: Colors.warmNeutralGround,
@@ -351,9 +388,9 @@ export const styles = StyleSheet.create({
     width: "100%",
   },
   ContantContainerFlat:{
-              flexDirection: "row",
-              marginHorizontal:isAndroid? 5:15,
-            },
+    flexDirection: "row",
+    marginHorizontal:isAndroid? 5:15,
+  },
   flatContainer: {
     marginTop: 290,
   },
@@ -365,7 +402,7 @@ export const styles = StyleSheet.create({
     marginLeft: 15,
   },
   flatText: {
-    width:!isAndroid? 90:85,
+    width: !isAndroid ? 90 : 85,
     marginTop: 60,
     textAlign: "center",
     ...Typography.SubHeader2,
@@ -373,19 +410,25 @@ export const styles = StyleSheet.create({
     height: 80,
   },
   NotLaresidentlink: {
-    justifyContent: "space-between",
-    flexDirection: "row",
+    // justifyContent: "space-between",
+    flexDirection: "column",
+    alignItems:'center',
     marginVertical: 20,
     marginHorizontal: 30,
-    marginTop: 80,
+    marginTop: 62,
   },
   NotLaresidentText: {
-    width: "45%",
+    width: 182,
+    height:60,
     ...Typography.LineTextSmall,
     color: Colors.primaryGround900,
+    marginTop:10
+    
   },
-  NotAnLaRas:{
-    ...Typography.NotAnLA,color:Colors.primaryGround900,textDecorationLine:'underline'}
+  NotAnLaRas: {
+    ...Typography.NotAnLA, color: Colors.primaryGround900, textDecorationLine: 'underline'
+   , textAlign:"center",
+  }
 });
 
 export const locationStyle = {
