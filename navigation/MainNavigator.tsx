@@ -46,6 +46,7 @@ import {
   branchLinkFollowedAnonymous,
 } from "screens/Auth/component/AnalyticsFunction";
 import { useSegment } from "hooks/useSegment";
+import OnboardingScreenFirst from "screens/OnboardingScreens/OnboardingScreenFirst";
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -408,7 +409,7 @@ export const MainNavigation = ({ navigation }) => {
               {signUpUser === "true" ? (
                 navigteToSignUp()
               ) : (
-                <OnboardingWelcome {...{ navigation }} />
+                <OnboardingScreenFirst {...{ navigation }} />//OnboardingWelcome
               )}
             </>
           )}

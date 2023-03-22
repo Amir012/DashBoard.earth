@@ -102,7 +102,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
       resetList();
       navigation.reset({
         index: 0,
-        routes: [{ name: "GetStarted" }],
+        routes: [{ name: "OnboardingScreenFirst" }],
       });
     });
   }, []);

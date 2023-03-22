@@ -16,6 +16,7 @@ import { useRecoilValue } from "recoil";
 import ContinueButton from "./components/ContinueButton";
 import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
+import Arrow from '../../assets/svg/Arrow.svg';
 interface Props {
   navigation: any;
 }
@@ -83,17 +84,8 @@ const OnboardingScreenSecond: React.FC<Props> = ({ navigation }) => {
             )}
           />
         </ImageBackground>
-        <View style={styles.NotLaresidentlink}>
-          <TouchableOpacity
-            onPress={handleNonResident}
-            style={styles.NotLaresidentText}
-          >
-            <Text style={styles.NotAnLaRas}>
-              {LanguageTranslation("NOT_AN_LA_RESIDENT", language) ||
-                "Not an LA resident? Bring Dashboard.Earth to your city."}
-            </Text>
-          </TouchableOpacity>
-          <ContinueButton
+        <View style={styles.NotLaresidentlink}>     
+          {/* <ContinueButton
             lable={
               LanguageTranslation(
                 "ONBOARDING_SCREEN_GET_STARTED_BUTTON",
@@ -107,7 +99,32 @@ const OnboardingScreenSecond: React.FC<Props> = ({ navigation }) => {
               });
               navigation.navigate("SignUpSocialScreen");
             }}
-          />
+          /> */}
+          <TouchableOpacity style={styles.Continue_Button}
+            onPress={() => {
+              analytics.track("onboarding_partner_page_complete");
+              Segment?.cio?.trackAnonymous({
+                name: "onboarding_partner_page_complete",
+              });
+              navigation.navigate("SignUpSocialScreen");
+            }}>
+            <Text style={styles.Continuetext1}>{
+              LanguageTranslation(
+                "ONBOARDING_SCREEN_GET_STARTED_BUTTON",
+                language
+              ) || "Get started!"
+            }</Text>
+            <Arrow style={styles.arrowButton1} />
+          </TouchableOpacity>
+          <TouchableOpacity
+            onPress={handleNonResident}
+            style={styles.NotLaresidentText}
+          >
+            <Text style={styles.NotAnLaRas}>
+              {LanguageTranslation("NOT_AN_LA_RESIDENT", language) ||
+                "Not an LA resident? Bring Dashboard.Earth to your city."}
+            </Text>
+          </TouchableOpacity>
         </View>
       </ScrollView>
     </View>
