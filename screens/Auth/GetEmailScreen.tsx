@@ -292,10 +292,10 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
             analytics.identify(userId);
             analytics.alias("create_alias", userId);
             analytics.getPeople().set({
-              $first_name: firstName,
-              $last_name: lastName,
-              $email: userEmail,
-              $date: new Date().toDateString(),
+              first_name: firstName,
+              last_name: lastName,
+              email: userEmail,
+              date: new Date().toDateString(),
             });
             await AsyncStorage.setItem(
               "ID",

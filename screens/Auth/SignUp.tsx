@@ -263,7 +263,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
               first_name: firstName,
               last_name: lastName,
               language_code: localStoreLanguage,
-              $email: email,
+              email: email,
               date: new Date().toDateString(),
             });
             analytics.track("onboarding_account_created", {
