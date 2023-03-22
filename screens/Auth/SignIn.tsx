@@ -401,7 +401,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
       analytics.getPeople().set({
         first_name: userData?.getCurrentUser?.userSetting?.firstName,
         last_name: userData?.getCurrentUser?.userSetting?.lastName,
-        email: email,
+        $email: email,
         date: new Date().toDateString(),
       });
       analytics.alias("create_alias", userData?.getCurrentUser?.id);
@@ -570,7 +570,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
               analytics.getPeople().set({
                 first_name: firstName,
                 last_name: lastName,
-                email: userEmail,
+                $email: userEmail,
                 date: new Date().toDateString(),
               });
               Segment?.cio?.identify(userId, {

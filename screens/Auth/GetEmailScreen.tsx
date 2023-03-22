@@ -294,7 +294,7 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
             analytics.getPeople().set({
               first_name: firstName,
               last_name: lastName,
-              email: userEmail,
+              $email: userEmail,
               date: new Date().toDateString(),
             });
             await AsyncStorage.setItem(
