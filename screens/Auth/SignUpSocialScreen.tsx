@@ -34,7 +34,6 @@ import {
   SOCIAL_REGISTER,
   USER_ID,
 } from "modules/Auth";
-import * as Notifications from "expo-notifications";
 import { useApolloClient, useLazyQuery, useMutation } from "@apollo/client";
 import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
@@ -204,7 +203,6 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         last_name: userData?.getCurrentUser?.userSetting?.lastName,
         email: email,
       });
-      notificationPrompt(userData?.getCurrentUser?.id);
       availablePath({
         variables: {
           location: {
@@ -217,38 +215,6 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
       reloadingFalse();
     }
   }, [locationData, locationLoading, userData]);
-
-  const notificationPrompt = async (userID: any) => {
-    let permission: any;
-    let token: any = "";
-    let platform: any = Platform.OS;
-    if (!__DEV__) {
-      try {
-        permission = await Notifications?.requestPermissionsAsync();
-        token = (await Notifications?.getDevicePushTokenAsync()).data;
-      } catch (error) {}
-    }
-    if (permission?.status === "granted") {
-      analytics.getPeople().set({ notifications_setting: "yes" });
-      Segment?.cio?.identify(userID, {
-        notifications_setting: "yes",
-        push_token: token || "",
-        email: email,
-      });
-      if (token !== "") {
-        Segment?.cio?.addDevice(userID, token, platform, {
-          primary: true,
-        });
-      }
-    } else if (permission?.status === "denied") {
-      analytics.getPeople().set({ notifications_setting: "no" });
-      Segment?.cio?.identify(userID, {
-        notifications_setting: "no",
-        push_token: token || "",
-        email: email,
-      });
-    }
-  };
 
   useEffect(() => {
     (async () => {
