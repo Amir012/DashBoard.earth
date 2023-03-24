@@ -1,26 +1,38 @@
-import React, { useCallback } from 'react';
-import { ScrollView, View, Image, StyleSheet, TouchableOpacity } from 'react-native';
-import RegularText from 'components/RegularText';
-import Button from 'components/Button';
-import Colors from 'constants/Colors';
-import { RouteProp } from '@react-navigation/native';
-import { ParamList } from 'navigation/tabs/types';
-import { StackNavigationProp } from '@react-navigation/stack';
-import Markdown from 'react-native-markdown-renderer';
-import { useMutation } from '@apollo/client';
-import { COMPLETE_USER_ACTION } from 'modules/Actions';
-import { images } from 'assets/images';
-import Screen from 'components/Screen';
-import { FILTERD_TRACKS_ACTION_LIST, GET_ALL_ACTIONS, GET_All_Track_and_Action, GET_PROGRAM_TRACKS, GET_PROGRAM_TRACK_ACTIONS } from 'modules/Program';
-import { default as ProgressImage } from 'react-native-image-progress';
-import { ActivityIndicator } from 'react-native-paper';
-import { actionItemAnalytics } from './ActionsRefactorFunctions';
-import { LoggedInUserId } from 'services/state';
-import { useRecoilValue } from 'recoil';
+import React, { useCallback, useState } from "react";
+import {
+  ScrollView,
+  View,
+  Image,
+  StyleSheet,
+  TouchableOpacity,
+} from "react-native";
+import RegularText from "components/RegularText";
+import Button from "components/Button";
+import Colors from "constants/Colors";
+import { RouteProp } from "@react-navigation/native";
+import { ParamList } from "navigation/tabs/types";
+import { StackNavigationProp } from "@react-navigation/stack";
+import Markdown from "react-native-markdown-renderer";
+import { useMutation } from "@apollo/client";
+import { COMPLETE_USER_ACTION } from "modules/Actions";
+import { images } from "assets/images";
+import Screen from "components/Screen";
+import {
+  FILTERD_TRACKS_ACTION_LIST,
+  GET_ALL_ACTIONS,
+  GET_All_Track_and_Action,
+  GET_PROGRAM_TRACKS,
+  GET_PROGRAM_TRACK_ACTIONS,
+} from "modules/Program";
+import { default as ProgressImage } from "react-native-image-progress";
+import { ActivityIndicator } from "react-native-paper";
+import { actionItemAnalytics } from "./ActionsRefactorFunctions";
+import { LoggedInUserId } from "services/state";
+import { useRecoilValue } from "recoil";
 
 interface Props {
-  route: RouteProp<ParamList, 'MoreInfoActionDetail'>;
-  navigation: StackNavigationProp<ParamList, 'MoreInfoActionDetail'>;
+  route: RouteProp<ParamList, "MoreInfoActionDetail">;
+  navigation: StackNavigationProp<ParamList, "MoreInfoActionDetail">;
 }
 
 const MoreInfoActionDetail: React.FC<Props> = ({ navigation, route }) => {
@@ -35,17 +47,29 @@ const MoreInfoActionDetail: React.FC<Props> = ({ navigation, route }) => {
   }
   const [completeUserAction] = useMutation(COMPLETE_USER_ACTION, {});
   const loggedInUserId = useRecoilValue(LoggedInUserId);
+  const [loading, setLoading] = useState(false);
 
-  const handleGetStarted = () => {
-    completeUserAction({
+  const handleGetStarted = async () => {
+    setLoading(true);
+    await completeUserAction({
       variables: { userActionItemId: id },
-      refetchQueries: [GET_PROGRAM_TRACK_ACTIONS, GET_PROGRAM_TRACKS,
+      refetchQueries: [
+        GET_PROGRAM_TRACK_ACTIONS,
+        GET_PROGRAM_TRACKS,
         GET_All_Track_and_Action,
         FILTERD_TRACKS_ACTION_LIST,
-        GET_ALL_ACTIONS],
+        GET_ALL_ACTIONS,
+      ],
     });
-    actionItemAnalytics("action_item_completed",loggedInUserId, data?.track,data?.action, stepData);
-    navigation.navigate('ActionScreen', { id: actionId });
+    actionItemAnalytics(
+      "action_item_completed",
+      loggedInUserId,
+      data?.track,
+      data?.action,
+      stepData
+    );
+    navigation.goBack();
+    setLoading(false);
   };
 
   const backNavigation = () => {
@@ -54,7 +78,7 @@ const MoreInfoActionDetail: React.FC<Props> = ({ navigation, route }) => {
 
   const handleOwnerLink = useCallback(() => {
     if (urlLink) {
-      navigation.navigate('WebView', {
+      navigation.navigate("WebView", {
         uri: urlLink,
       });
     }
@@ -69,14 +93,21 @@ const MoreInfoActionDetail: React.FC<Props> = ({ navigation, route }) => {
       >
         <View style={[styles.containerHeader, styles.header]}>
           <TouchableOpacity onPress={backNavigation} style={styles.backButton}>
-            <Image style={{ tintColor: Colors.mainlyGreen }} source={images.backIcon} />
+            <Image
+              style={{ tintColor: Colors.mainlyGreen }}
+              source={images.backIcon}
+            />
           </TouchableOpacity>
-          <RegularText style={styles.headerTitle}>{stepData?.localeStrings?.callToAction || null}</RegularText>
+          <RegularText style={styles.headerTitle}>
+            {stepData?.localeStrings?.callToAction || null}
+          </RegularText>
         </View>
         {stepData?.image ? (
           <>
             <ProgressImage
-              renderIndicator={() => <ActivityIndicator color={Colors.boldGreenGround} />}
+              renderIndicator={() => (
+                <ActivityIndicator color={Colors.boldGreenGround} />
+              )}
               resizeMode="stretch"
               style={styles.image}
               source={{ uri: stepData?.image?.url }}
@@ -85,19 +116,38 @@ const MoreInfoActionDetail: React.FC<Props> = ({ navigation, route }) => {
               <RegularText style={styles.source}>
                 Provided by
                 <TouchableOpacity onPress={handleOwnerLink}>
-                  <RegularText style={styles.link}>{link ?? 'undefined'}</RegularText>
+                  <RegularText style={styles.link}>
+                    {link ?? "undefined"}
+                  </RegularText>
                 </TouchableOpacity>
               </RegularText>
             </View>
           </>
         ) : null}
         <View style={styles.content}>
-          <Markdown style={mdStyles}>{stepData?.localeStrings?.richDescription ?? ''}</Markdown>
-          <Button
-            style={{ margin: 10, backgroundColor: Colors.lightGreen }}
-            label={stepData?.localeStrings?.completedButtonText ?? ' '}
-            onPress={handleGetStarted}
-          />
+          <Markdown style={mdStyles}>
+            {stepData?.localeStrings?.richDescription ?? ""}
+          </Markdown>
+          {loading ? (
+            <ActivityIndicator
+              style={{
+                alignItems: "center",
+                backgroundColor: Colors.lightGreen,
+                height: 44,
+                borderRadius: 44,
+                paddingHorizontal: 20,
+                margin: 10,
+              }}
+              color={Colors.warmNeutralGround}
+              size={"small"}
+            />
+          ) : (
+            <Button
+              style={{ margin: 10, backgroundColor: Colors.lightGreen }}
+              label={stepData?.localeStrings?.completedButtonText ?? " "}
+              onPress={handleGetStarted}
+            />
+          )}
         </View>
       </ScrollView>
     </Screen>
@@ -107,8 +157,8 @@ const MoreInfoActionDetail: React.FC<Props> = ({ navigation, route }) => {
 const mdStyles = StyleSheet.create({
   heading2: {
     fontSize: 15,
-    fontWeight: 'bold',
-    textTransform: 'uppercase',
+    fontWeight: "bold",
+    textTransform: "uppercase",
     color: Colors.boldGreenGround,
     letterSpacing: 0.5,
     marginBottom: 0,
@@ -116,8 +166,8 @@ const mdStyles = StyleSheet.create({
   },
   heading1: {
     fontSize: 15,
-    fontWeight: 'bold',
-    textTransform: 'uppercase',
+    fontWeight: "bold",
+    textTransform: "uppercase",
     color: Colors.boldGreenGround,
     letterSpacing: 0.5,
     marginBottom: 0,
@@ -125,8 +175,8 @@ const mdStyles = StyleSheet.create({
   },
   heading4: {
     fontSize: 15,
-    fontWeight: 'bold',
-    textTransform: 'uppercase',
+    fontWeight: "bold",
+    textTransform: "uppercase",
     color: Colors.boldGreenGround,
     letterSpacing: 0.5,
     marginBottom: 0,
@@ -138,7 +188,7 @@ const mdStyles = StyleSheet.create({
   },
   heading3: {
     fontSize: 13,
-    fontWeight: 'bold',
+    fontWeight: "bold",
     color: Colors.boldGreenGround,
     letterSpacing: 0.5,
     marginBottom: 0,
@@ -150,8 +200,8 @@ const mdStyles = StyleSheet.create({
     color: Colors.primaryGround900,
     paddingHorizontal: 15,
     marginBottom: 0,
-    width: '100%',
-    alignSelf: 'center',
+    width: "100%",
+    alignSelf: "center",
   },
 });
 
@@ -168,32 +218,32 @@ const styles = StyleSheet.create({
   headerTitle: {
     fontSize: 14,
     flex: 1,
-    textTransform: 'uppercase',
-    fontWeight: 'bold',
+    textTransform: "uppercase",
+    fontWeight: "bold",
     fontFamily: null,
-    textAlign: 'center',
+    textAlign: "center",
     marginEnd: 55,
     marginStart: 5,
     color: Colors.mainlyGreen,
   },
   containerHeader: {
-    flexDirection: 'row',
+    flexDirection: "row",
   },
   image: {
-    width: '85%',
+    width: "85%",
     height: undefined,
     aspectRatio: 1.7,
     marginBottom: 10,
-    alignSelf: 'center',
-    resizeMode: 'stretch',
+    alignSelf: "center",
+    resizeMode: "stretch",
     borderRadius: 16,
   },
   container: {
     flexGrow: 1,
   },
   flexDirection: {
-    flexDirection: 'row',
-    justifyContent: 'flex-end',
+    flexDirection: "row",
+    justifyContent: "flex-end",
     padding: 20,
   },
   source: {
@@ -204,13 +254,13 @@ const styles = StyleSheet.create({
   },
   link: {
     color: Colors.boldBlue,
-    textDecorationLine: 'underline',
+    textDecorationLine: "underline",
     marginLeft: 5,
   },
   content: {
     flex: 1,
     paddingHorizontal: 20,
-    justifyContent: 'space-between',
+    justifyContent: "space-between",
     paddingTop: 35,
     marginBottom: 30,
   },

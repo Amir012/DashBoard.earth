@@ -25,6 +25,7 @@ import global from 'services/global'
 import { useLazyQuery } from "@apollo/client";
 import { GET_LANGUAGE_VARIABLES } from "modules/Actions";
 import * as Localization from "expo-localization";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 interface Props {
   navigation: any;
 }
@@ -32,16 +33,13 @@ interface Props {
 const OnboardingScreenFirst: React.FC<Props> = ({ navigation }) => {
   const language = useRecoilValue(LanguageData);
   const { Segment } = useSegment();
-  // const handleLanguage = () => {
-  //   setLanguageSelection(true);
-  // };
+
   useEffect(() => {
     analytics.track("splash_screen_viewed");
     Segment?.cio?.trackAnonymous({ name: "splash_screen_viewed" });
   }, []);
 
   const setLanguageData = useSetRecoilState(LanguageData);
-  const [loading, setLoading] = useState(true);
   const [userLanguage, { data, loading: langugaeLoading }] = useLazyQuery(
     GET_LANGUAGE_VARIABLES,
     {
@@ -53,39 +51,39 @@ const OnboardingScreenFirst: React.FC<Props> = ({ navigation }) => {
       variables: { langCode: languageCode },
     });
   };
-  // useEffect(() => {
-  //   let isMounted = true;
-  //   AsyncStorage.getItem("Language").then(async (data) => {
-  //     if (isMounted) {
-  //       if (data) {
-  //         if (data === "en" || data.toLocaleLowerCase() === "en-us") {
-  //           await AsyncStorage.setItem("Language", "en-us");
-  //           callLanguageApi("en-us");
-  //         } else {
-  //           await AsyncStorage.setItem("Language", "es-mx");
-  //           callLanguageApi("es-mx");
-  //         }
-  //       } else {
-  //         Localization.getLocalizationAsync()?.then((response) => {
-  //           const spanish = response?.locale?.substring(0, 2);
-  //           if (spanish === "es") {
-  //             callLanguageApi("es-mx");
-  //           } else {
-  //             callLanguageApi("en-us");
-  //           }
-  //         });
-  //       }
-  //     }
-  //   });
-  //   return () => {
-  //     isMounted = false;
-  //   };
-  // }, []);
+
+  useEffect(() => {
+    let isMounted = true;
+    AsyncStorage.getItem("Language").then(async (data) => {
+      if (isMounted) {
+        if (data) {
+          if (data === "en" || data.toLocaleLowerCase() === "en-us") {
+            await AsyncStorage.setItem("Language", "en-us");
+            callLanguageApi("en-us");
+          } else {
+            await AsyncStorage.setItem("Language", "es-mx");
+            callLanguageApi("es-mx");
+          }
+        } else {
+          Localization.getLocalizationAsync()?.then((response) => {
+            const spanish = response?.locale?.substring(0, 2);
+            if (spanish === "es") {
+              callLanguageApi("es-mx");
+            } else {
+              callLanguageApi("en-us");
+            }
+          });
+        }
+      }
+    });
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   useEffect(() => {
     if (data && !langugaeLoading) {
       setLanguageData(data);
-      setLoading(false);
     }
   }, [data, langugaeLoading]);
   return (
