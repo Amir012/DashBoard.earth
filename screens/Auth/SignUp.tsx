@@ -341,7 +341,10 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
   const handleGoBack = async () => {
     await AsyncStorage.setItem("SignUp", "false");
     if (route?.params?.alreadyAccount) {
-      navigation.navigate("GetStarted");
+      navigation.reset({
+        index: 0,
+        routes: [{ name: "OnboardingScreenFirst" }],
+      });
     } else {
       navigation.goBack();
     }
