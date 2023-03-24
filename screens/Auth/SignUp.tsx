@@ -268,12 +268,14 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             });
             analytics.track("onboarding_account_created", {
               distinct_id: userId,
+              email: email,
               language_code: localStoreLanguage ? localStoreLanguage : "",
               authentication_source: "Email",
             });
             Segment?.cio?.track(userId, {
               name: "onboarding_account_created",
               data: {
+                email: email,
                 language_code: localStoreLanguage ? localStoreLanguage : "",
                 authentication_source: "Email",
               },

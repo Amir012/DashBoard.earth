@@ -558,12 +558,14 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         }
         analytics.track("onboarding_account_created", {
           distinct_id: userId,
+          email: userEmail,
           language_code: localStoreLanguage ? localStoreLanguage : "",
           authentication_source: socialLoginPlatform,
         });
         Segment?.cio?.track(userId, {
           name: "onboarding_account_created",
           data: {
+            email: userEmail,
             language_code: localStoreLanguage ? localStoreLanguage : "",
             authentication_source: socialLoginPlatform,
           },

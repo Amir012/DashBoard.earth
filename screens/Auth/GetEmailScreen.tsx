@@ -221,11 +221,13 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
         analytics.track("onboarding_account_created", {
           distinct_id: response?.socialSignon?.result?.apitoken?.userId,
           language_code: localStoreLanguage ? localStoreLanguage : "",
+          email: userEmail,
           authentication_source: "Apple",
         });
         Segment?.cio?.track(response?.socialSignon?.result?.apitoken?.userId, {
           name: "onboarding_account_created",
           data: {
+            email: userEmail,
             language_code: localStoreLanguage ? localStoreLanguage : "",
             authentication_source: "Apple",
           },

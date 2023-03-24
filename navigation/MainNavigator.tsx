@@ -155,6 +155,12 @@ export const MainNavigation = ({ navigation }) => {
         userLanguage({
           variables: { langCode: selectedLanguage },
         });
+      }else{
+        setLoadingsLangugaeData(true);
+        selectedLanguageString('en-us');
+        userLanguage({
+          variables: { langCode: 'en-us' },
+        });
       }
       setUserId(userId);
       setAddress(address);

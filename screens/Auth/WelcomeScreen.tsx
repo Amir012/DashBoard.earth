@@ -339,12 +339,12 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
     );
     (async () => {
       analytics.track("address_entered",{
-        zipecode:ZipData,
+        zipecode:ZipData?.zip,
       });
       Segment?.cio?.track(loggedInUserId, {
         name: "address_entered",
         data:{
-          zipecode:ZipData,
+          zipecode:ZipData?.zip,
         }      
       });
       if (ZipData) {
