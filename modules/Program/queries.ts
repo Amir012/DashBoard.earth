@@ -1614,7 +1614,7 @@ export const AVAILABLE_PATH = gql`
   }
 `;
 
-export const AVAI = gql`
+export const DATA_TAGS = gql`
   query {
     viewTrackAndTrackActionDatatags {
       totalCount
@@ -1707,7 +1707,7 @@ export const FILTERD_TRACKS_ACTION_LIST = gql`
       }
     }
     tracks(
-      orderBy: UPDATED_AT_DESC
+      orderBy: FEED_ORDER_ASC
       filter: {
         or: [
           { isBounds: { equalTo: false } }
@@ -1900,7 +1900,7 @@ export const GET_All_Track_and_Action = gql`
       }
     }
     tracks(
-      orderBy: UPDATED_AT_DESC
+      orderBy: FEED_ORDER_ASC
       filter: {
         or: [
           { isBounds: { equalTo: false } }

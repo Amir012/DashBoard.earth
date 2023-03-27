@@ -110,8 +110,9 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
       setActionList(trackActionByDatatags?.trackActions?.nodes);
     }
   }, [data, loading, trackActionByDatatags, trackActionLoading]);
+
   const DataTags = (dataTag: any) => {
-    let list = dataTagsList;
+    let list: any = [];
     const exist = dataTagsList?.find((item: any) => item === dataTag);
     if (exist) {
       const index = dataTagsList?.findIndex((item: any) => item === dataTag);
