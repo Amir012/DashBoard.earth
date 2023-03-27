@@ -1769,7 +1769,7 @@ export const FILTERD_TRACKS_ACTION_LIST = gql`
 
 export const GET_ALL_DEFAULT_ACTIONS = gql`
 query defaultTrackActions {
-  trackActions(orderBy: UPDATED_AT_DESC,condition:{hideFromSearch: false}) {
+  trackActions(orderBy: UPDATED_AT_DESC) {
     nodes {
       track{
         name

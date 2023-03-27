@@ -589,7 +589,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
         }
       } else if (
         allDefaultActionList &&
-        !ParamsList?.TrackId &&
+        !ParamsList?.trackId &&
         ParamsList?.actionId
       ) {
         const TrackactionIdData =
