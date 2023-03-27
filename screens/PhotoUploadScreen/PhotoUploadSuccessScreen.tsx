@@ -7,7 +7,7 @@ import { useRecoilState } from 'recoil';
 import { LanguageTranslation } from 'utils/LanguageData';
 import { mdStyles, styles } from './styles';
 import Markdown from 'react-native-markdown-renderer';
-
+import global from '../../services/global'
 interface Props {
   navigation: any;
   route: any
@@ -38,7 +38,12 @@ const PhotoUploadSuccessScreen: React.FC<Props> = ({ navigation, route }) => {
           labelStyle={styles.resubmitBtnText}
           label={LanguageTranslation('DONE', language[0])}
           style={styles.successBtn}
-          onPress={() => navigation.navigate('ActionScreen', { id: route?.params?.id })}
+          onPress={() => {
+            if(global.navigation_tap === "PathDiscoverScreen" || global.previous_screen === "path_detail"){
+              navigation.navigate("ActionScreenNew", { id: route?.params?.id });
+              return;
+            }
+            navigation.navigate('ActionScreen', { id: route?.params?.id })}}
         />
       </ScrollView>
     </SafeAreaView>

@@ -32,7 +32,7 @@ const DefaultCongratsScreen: React.FC<Props> = ({ route, navigation }) => {
         else if(global.navigation_tap==="PathDiscoverScreen"||global.Programsdetail_navigation==="ProgramsDetail"){
           global.Programsdetail_navigation="";
           navigation.replace("Root", {
-            screen: LanguageTranslation("Me", language) || "Me",
+            screen: LanguageTranslation("NAVBAR_ME_BUTTON", language) || "Me",
             params: {
               screen: "ProgramsDetail",
               params: {

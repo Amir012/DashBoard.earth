@@ -262,7 +262,8 @@ export const styles = StyleSheet.create({
   LanguageModalContainer: {
     zIndex: 1,
     marginHorizontal: 27,
-    marginTop: 6,
+    position:'absolute',
+    right: 0
   },
   Continue_Button: {
     backgroundColor: Colors.lightGreen,
@@ -365,8 +366,8 @@ export const styles = StyleSheet.create({
     marginTop:16,
     color:Colors.primaryGround900,
     height:40,
-    width:116,
-    // ...Typography.NotAnLA,
+    width:146,
+    textAlign:'center',
     fontSize:16,
     fontWeight:"400",
   },

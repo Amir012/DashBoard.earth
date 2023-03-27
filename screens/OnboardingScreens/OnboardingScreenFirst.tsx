@@ -1,37 +1,30 @@
-import {
-  ScrollView,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-  Image,
-} from "react-native";
+import { ScrollView, Text, TouchableOpacity, View, Image } from "react-native";
 import React, { useEffect, useState } from "react";
-import Colors from "constants/Colors";
-import BackBold from "../../assets/svg/BackBold.svg";
 import Takeaction from "../../assets/svg/Takeaction.svg";
 import Mobile from "../../assets/svg/Mobile.svg";
 import Flower from "../../assets/svg/flower.svg";
 import { styles } from "./styles";
-import ContinueButton from "./components/ContinueButton";
 import { LanguageTranslation } from "utils/LanguageData";
 import { LanguageData } from "services/state";
 import { useRecoilValue, useSetRecoilState } from "recoil";
 import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
 import Constants from "expo-constants";
-import Arrow from '../../assets/svg/Arrow.svg';
-import global from 'services/global'
+import Arrow from "../../assets/svg/Arrow.svg";
+import global from "services/global";
 import { useLazyQuery } from "@apollo/client";
 import { GET_LANGUAGE_VARIABLES } from "modules/Actions";
 import * as Localization from "expo-localization";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import HeaderLanguage from "components/HeaderLanguage";
+import SelectLanguageModal from "components/SelectLanguageModal";
 interface Props {
   navigation: any;
 }
 
 const OnboardingScreenFirst: React.FC<Props> = ({ navigation }) => {
   const language = useRecoilValue(LanguageData);
+  const [languageSelection, setLanguageSelection] = useState(false);
   const { Segment } = useSegment();
 
   useEffect(() => {
@@ -86,22 +79,39 @@ const OnboardingScreenFirst: React.FC<Props> = ({ navigation }) => {
       setLanguageData(data);
     }
   }, [data, langugaeLoading]);
+
+  const handleLanguage = () => {
+    setLanguageSelection(true);
+  };
+
   return (
     <View style={styles.onboardingContainer}>
       <ScrollView>
-        <TouchableOpacity
-          style={styles.logo}
-        >
+        <View style={styles.LanguageModalContainer}>
+          <HeaderLanguage
+            right
+            title={"DASHBOARD.EARTH"}
+            onPressLangugae={handleLanguage}
+            onPressBack={() => {}}
+          />
+          <SelectLanguageModal
+            Visibility={languageSelection}
+            Navigation={navigation}
+            onPressBack={() => {
+              setLanguageSelection(false);
+            }}
+          />
+        </View>
+        <TouchableOpacity style={styles.logo}>
           <Image
             style={{ height: 75, width: 75 }}
-            source={require('../../assets/images/DBE_Logo.png')}
+            source={require("../../assets/images/DBE_Logo.png")}
           />
         </TouchableOpacity>
         <View>
-
           {Constants?.manifest2?.extra?.expoClient?.extra?.API_URL ===
             "https://api.stage.dbe.la/graphql" ||
-            Constants?.manifest?.extra?.API_URL ===
+          Constants?.manifest?.extra?.API_URL ===
             "https://api.stage.dbe.la/graphql" ? (
             <Text style={styles.titleText}>Stage-DB Sprint33 (3 Feb)</Text>
           ) : null}
@@ -128,7 +138,8 @@ const OnboardingScreenFirst: React.FC<Props> = ({ navigation }) => {
           <Flower />
         </View>
         <View style={styles.continueBtnContainer}>
-          {/* <ContinueButton
+          <TouchableOpacity
+            style={styles.Continue_Button}
             onPress={() => {
               analytics.track("onboarding_take_action_complete");
               Segment?.cio?.trackAnonymous({
@@ -136,43 +147,29 @@ const OnboardingScreenFirst: React.FC<Props> = ({ navigation }) => {
               });
               navigation.navigate("OnboardingScreenSecond");
             }}
-            lable={
-            LanguageTranslation(
-              "ONBOARDING_SCREEN_CONTINUE_BUTTON",
-              language
-            ) || "Continue"
-          }
-          /> */}
-          <TouchableOpacity style={styles.Continue_Button}
-            onPress={() => {
-              analytics.track("onboarding_take_action_complete");
-              Segment?.cio?.trackAnonymous({
-                name: "onboarding_take_action_complete",
-              });
-              navigation.navigate("OnboardingScreenSecond");
-            }}>
-            <Text style={styles.Continuetext1}>{
-              LanguageTranslation(
+          >
+            <Text style={styles.Continuetext1}>
+              {LanguageTranslation(
                 "ONBOARDING_SCREEN_CONTINUE_BUTTON",
                 language
-              ) || "Continue"
-            }</Text>
+              ) || "Continue"}
+            </Text>
             <Arrow style={styles.arrowButton1} />
           </TouchableOpacity>
-          <TouchableOpacity onPress={() => {
-            global.onBoardingFlow = true;
-            analytics.track("onboarding_sign_in_clicked");
-            Segment?.cio?.trackAnonymous({
-              name: "onboarding_sign_in_clicked",
-            });
-            navigation.navigate("SignIn");
-          }}>
-            <Text style={styles.Login}>{
-              LanguageTranslation(
-                "SIGN_UP_ALREADY_LOG_IN",
-                language
-              ) || "Already have an account? Log in"
-            }</Text>
+          <TouchableOpacity
+            onPress={() => {
+              global.onBoardingFlow = true;
+              analytics.track("onboarding_sign_in_clicked");
+              Segment?.cio?.trackAnonymous({
+                name: "onboarding_sign_in_clicked",
+              });
+              navigation.navigate("SignIn");
+            }}
+          >
+            <Text style={styles.Login} numberOfLines={2}>
+              {LanguageTranslation("SIGN_UP_ALREADY_LOG_IN", language) ||
+                "Already have an account? Log in"}
+            </Text>
           </TouchableOpacity>
         </View>
       </ScrollView>
