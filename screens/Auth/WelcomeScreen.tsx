@@ -9,7 +9,6 @@ import {
   BackHandler,
   Platform,
 } from "react-native";
-import * as Notifications from "expo-notifications";
 import {
   BranchParamsList,
   hasBranchDeepLink,
@@ -27,7 +26,7 @@ import {
   UPDATE_USER_SETTINGS,
   USER_LOCATION_TYPE,
 } from "modules/Actions";
-import { Entypo, FontAwesome } from "@expo/vector-icons";
+import { FontAwesome } from "@expo/vector-icons";
 import Colors from "constants/Colors";
 import Button from "components/Button";
 import { TextInput } from "react-native-paper";
@@ -49,11 +48,10 @@ import {
   GET_SINGLE_TRACK_NAME,
   GET_USER_LOCATION,
 } from "modules/Program";
-import global from '../../services/global'
+import global from "../../services/global";
 import Modal from "react-native-modal";
 import Union from "../../assets/svg/Union_cross.svg";
 import CustomLocationInput from "./component/CustomLocationInput";
-import Typography from "constants/Typography";
 interface Props {
   navigation: any;
   route: any;
@@ -76,7 +74,6 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const [stateName, setStateName] = useState("");
   const [countyProvince, setCountyProvince] = useState("");
   const [addressLine1, setAddressLine1] = useState("");
-  const [addressLine2, setAddressLine2] = useState("");
   const [addressLine3, setAddressLine3] = useState("");
   const [cityNameIs, setCityNameIs] = useState("");
   const hasBranchDeepLinkValue = useRecoilValue(hasBranchDeepLink);
@@ -338,14 +335,21 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
       (item: any) => parseInt(zipCode) === item?.zip
     );
     (async () => {
-      analytics.track("address_entered",{
-        zipecode:ZipData?.zip,
+      analytics.track("address_entered", {
+        zipecode: ZipData?.zip,
       });
       Segment?.cio?.track(loggedInUserId, {
         name: "address_entered",
-        data:{
-          zipecode:ZipData?.zip,
-        }      
+        data: {
+          zipecode: ZipData?.zip,
+        },
+      });
+      analytics.getPeople().set({
+        zipecode: ZipData?.zip,
+      });
+      Segment?.cio?.identify(loggedInUserId, {
+        zipecode: ZipData?.zip,
+        email: loggedInUserEmail,
       });
       if (ZipData) {
         await AsyncStorage.setItem("ADDRESS", "true");
@@ -490,7 +494,6 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
             )[0]?.short_name;
 
           setAddressLine1(address1 || "");
-          setAddressLine2("");
           setAddressLine3(address3 || "");
           setCountyProvince(county || "");
           setStateName(state || "");
@@ -499,7 +502,6 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
       })
       .catch((error) => {
         setAddressLine1("");
-        setAddressLine2("");
         setAddressLine3("");
         setCountyProvince("");
         setStateName("");

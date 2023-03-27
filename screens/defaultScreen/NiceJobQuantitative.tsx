@@ -86,7 +86,7 @@ const NiceJobCongrats: React.FC<Props> = ({ navigation, route }) => {
         else if(global.navigation_tap==="PathDiscoverScreen"){
           global.meTabClicked=true;
           navigation.replace("Root", {
-            screen: LanguageTranslation("Me", language) || "Me",
+            screen: LanguageTranslation("NAVBAR_ME_BUTTON", language) || "Me",
             params: {
               screen: "ProgramsDetail",
               params: {
@@ -102,7 +102,7 @@ const NiceJobCongrats: React.FC<Props> = ({ navigation, route }) => {
           global.Programsdetail_navigation="";
           global.meTabClicked=true;
           navigation.replace("Root", {
-            screen: LanguageTranslation("Me", language) || "Me",
+            screen: LanguageTranslation("NAVBAR_ME_BUTTON", language) || "Me",
             params: {
               screen: "ProgramsDetail",
               params: {

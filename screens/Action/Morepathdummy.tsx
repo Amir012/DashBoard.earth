@@ -52,7 +52,7 @@ const Morepathdummy: React.FC<Props> = ({
     global.meTabClicked = true;
     if (data) {
       navigation.replace("Root", {
-        screen: LanguageTranslation("Me", language) || "Me",
+        screen: LanguageTranslation("NAVBAR_ME_BUTTON", language) || "Me",
         params:{
           screen:"ProgramsDetail",
           params:{

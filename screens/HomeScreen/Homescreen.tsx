@@ -505,7 +505,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
           } else {
             deepLinkToPathDetail(trackIdExist?.track?.name);
             navigation.replace("Root", {
-              screen: LanguageTranslation("Me", language) || "Me",
+              screen: LanguageTranslation("NAVBAR_ME_BUTTON", language) || "Me",
               params: {
                 screen: "ProgramsDetail",
                 params: {
@@ -542,9 +542,28 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
           );
           onboardingToPathAnalytic(trackNameData?.track?.name);
           if (!tracksId) {
-            unavialablePathAnalytic(trackNameData?.track?.name);
-            setTrackExist(true);
-            return;
+            if (ParamsList?.actionId && allDefaultActionList) {
+              const TrackactionIdData =
+                allDefaultActionList?.trackActions?.nodes?.find(
+                  (item: any) => item?.actionId == ParamsList?.actionId
+                );
+              if (TrackactionIdData) {
+                deepLinkActionScreen(TrackactionIdData?.track?.name);
+                navigation.navigate("ActionScreen", {
+                  trackTitle: TrackactionIdData?.track?.name,
+                  id: ParamsList?.actionId,
+                  trackId: TrackactionIdData?.trackId,
+                  dataTags: trackNameData?.track?.dataTags,
+                  deepLinkData: "",
+                });
+                SetBranchDeepLink(true);
+                return;
+              }
+            } else{
+              unavialablePathAnalytic(trackNameData?.track?.name);
+              setTrackExist(true);
+              return;
+            }
           } else if (userTracksData && trackNameData) {
             if (trackIdExist) {
               if (ParamsList?.actionId && allDefaultActionList) {
@@ -567,7 +586,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
                 global.navigation_tap = "HomeScreen";
                 deepLinkToPathDetail(trackIdExist?.track?.name);
                 navigation.replace("Root", {
-                  screen: LanguageTranslation("Me", language) || "Me",
+                  screen: LanguageTranslation("NAVBAR_ME_BUTTON", language) || "Me",
                   params: {
                     screen: "ProgramsDetail",
                     params: {

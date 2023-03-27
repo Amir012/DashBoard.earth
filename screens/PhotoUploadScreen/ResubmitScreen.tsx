@@ -30,6 +30,7 @@ import {
   GET_PROGRAM_TRACKS,
   GET_PROGRAM_TRACK_ACTIONS,
 } from "modules/Program";
+import global from '../../services/global'
 import { useSegment } from "hooks/useSegment";
 import { UpdateObjectPicture } from "../../modules/Objects";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -192,6 +193,10 @@ const ResubmitScreen: React.FC<Props> = ({ route, navigation }) => {
           setFromYouTab(false);
           navigation.navigate("TreeActionScreen", { id: actionId });
         } else {
+          if(global.navigation_tap === "PathDiscoverScreen" || global.previous_screen === "path_detail"){
+            navigation.navigate("ActionScreenNew", { id: actionId });
+            return;
+          }
           navigation.navigate("ActionScreen", { id: actionId });
         }
       })
