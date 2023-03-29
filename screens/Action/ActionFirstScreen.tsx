@@ -150,7 +150,7 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
         <ScrollView style={{flexGrow:1}} showsVerticalScrollIndicator={false}>
             <TouchableOpacity
               onPress={() => {
-                navigation.navigate("Home");
+                navigation.navigate(LanguageTranslation("NAVBAR_HOME_BUTTON", language) || "Home");
               }}
               style={styles.backButton}
             >
