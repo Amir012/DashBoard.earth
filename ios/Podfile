@@ -32,6 +32,7 @@ target 'DashboardEarth' do
   # if !ENV['CI']
   #   use_flipper!()
   # end
+  pod 'CustomerIO/MessagingPushAPN', '~> 2.0'
 
   post_install do |installer|
     react_native_post_install(installer)
@@ -63,4 +64,8 @@ target 'DashboardEarth' do
     end
   end
 
+end
+
+target 'NotificationService' do
+  pod 'CustomerIO/MessagingPushAPN', '~> 2.0'
 end

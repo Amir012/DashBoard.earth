@@ -91,7 +91,7 @@
     <key>NSCalendarsUsageDescription</key>
     <string>Allow $(PRODUCT_NAME) to access your calendars</string>
     <key>NSCameraUsageDescription</key>
-    <string>$(PRODUCT_NAME) needs access to your Camera.</string>
+    <string>Allow access to your camera so that you can upload a profile picture or submit photos to demonstrate positive actions you have taken in the app.</string>
     <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
     <string>Allow $(PRODUCT_NAME) to access your location</string>
     <key>NSLocationAlwaysUsageDescription</key>
@@ -106,6 +106,8 @@
     <string>Allow access to your photo library so that you can upload a profile picture or submit photos to demonstrate positive actions you have taken in the app.</string>
     <key>NSRemindersUsageDescription</key>
     <string>Allow $(PRODUCT_NAME) to access your reminders</string>
+    <key>NSUserTrackingUsageDescription</key>
+    <string>This identifier will be used to deliver personalized ads to you.</string>
     <key>SKAdNetworkItems</key>
     <array>
       <dict>
