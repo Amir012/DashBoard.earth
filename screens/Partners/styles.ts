@@ -5,7 +5,7 @@ import Typography from "constants/Typography";
 export const styles = StyleSheet.create({
   //localPartner
   conntainer: {
-    backgroundColor: Colors.waterGreen,
+    backgroundColor: Colors.warmNeutralGround,
     flex: 1,
   },
   flatlistoutercontainer: {
@@ -13,7 +13,7 @@ export const styles = StyleSheet.create({
     marginTop: 35,
   },
   flatInercontainer: {
-    backgroundColor: Colors.warmNeutralGround,
+    backgroundColor: Colors.secondrySkyGround,
     marginVertical: 10,
     flexDirection: "row",
     paddingVertical: 12,
