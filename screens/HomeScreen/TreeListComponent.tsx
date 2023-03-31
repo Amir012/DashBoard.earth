@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { View, Text, FlatList, TouchableOpacity } from "react-native";
 import { mdStyles, styles } from "./styles";
 import { default as ProgressImage } from "react-native-image-progress";
@@ -10,6 +10,10 @@ import RegularText from "components/RegularText";
 import Typography from "constants/Typography";
 import { LanguageTranslation } from "utils/LanguageData";
 import global from "services/global";
+import Duration from "components/Duration";
+import Time from "assets/svg/clockTransparent.svg";
+import WhoCompletedProgram from "screens/ProgramsDetailView/components/WhoCompletedProgram";
+import { getTrackList } from "screens/ProgramsDetailView/components/subComponents/DetailRefactoring";
 
 interface Props {
   navigation: any;
@@ -27,6 +31,21 @@ const TreeListComponent: React.FC<Props> = ({
   const language = useRecoilValue(LanguageData);
   const setActionDetailOpen = useSetRecoilState(actionDetailOpen);
   const setUserAction = useSetRecoilState(userActionState);
+  const [completeActionsData, setCompleteActionsData] = React.useState<any>([]);
+  React.useEffect(() => {
+    if (tracksList) {
+      setTrackList(tracksList);
+    }
+  }, [tracksList])
+  const setTrackList = (OrgListValue: any) => {
+    let data: any = getTrackList(OrgListValue);
+    setCompleteActionsData(data?.arrayValue);
+  };
+  const getCompletorUser = (item: any) => {
+    let array: any = [];
+    item?.action?.allUserActions?.nodes?.map((a: any) => { array.push({ ...a.user, id: a.id }) });
+    return array;
+  }
 
   const handleNavigation = (item: any) => {
     setTrackId(item?.trackId);
@@ -236,6 +255,31 @@ const TreeListComponent: React.FC<Props> = ({
                       }}
                       borderRadius={9}
                     />
+                    {getCompletorUser(item) ? (
+                      <View style={styles.programActionTop}>
+                        <WhoCompletedProgram
+                          completors={getCompletorUser(item) || []}
+                          totalCount={item?.action?.allUserActions?.totalCount ?? "undefined"}
+                        />
+                        {item?.action?.timeRequired === null ||
+                          (item?.action?.timeRequired?.hours === 0 &&
+                            item?.action?.timeRequired?.minutes === 0) ? null : (
+                          <Duration
+                            icon={<Time />}
+                            iconStyle={{
+                              tintColor: Colors.lightYellow,
+                            }}
+                            textStyle={{
+                              color: Colors.lightYellow,
+                              fontSize: 10,
+                              fontFamily: "karla-bold",
+                              lineHeight: 16,
+                            }}
+                            duration={item?.action?.timeRequired ?? "undefined"}
+                          />
+                        )}
+                      </View>
+                    ) : null}
                     <Text style={styles.morePathTitle} numberOfLines={2}>
                       {item?.action?.localeStrings?.title}
                     </Text>
