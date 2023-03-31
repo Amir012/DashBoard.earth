@@ -18,11 +18,11 @@ export const styles = StyleSheet.create({
   tabText: {
     alignSelf: 'center',
     ...Typography.HeadingSmall,
-    color: Colors.primaryGround900,
+    color: Colors.BottomGreen,
   },
   tabTextSimple: {
-    color: Colors.primaryGround900,
-    ...Typography.Headingsimple,
+    color: Colors.warmNeutralGround,
+    ...Typography.HeadingSmall,
     alignSelf: "center",
   },
 
@@ -42,18 +42,18 @@ export const styles = StyleSheet.create({
   // My Path Tab
   myPathMain: {
     flex: 1,
-    backgroundColor: Colors.waterGreen,
+    backgroundColor: Colors.warmNeutralGround,
     justifyContent: 'center',
   },
   myPathScroll: {
     flex: 1,
-    backgroundColor: Colors.waterGreen,
+    backgroundColor: Colors.warmNeutralGround,
   },
   myPathContainer: {
     marginHorizontal: 26,
     marginBottom: 24,
     borderRadius: 10,
-    backgroundColor: Colors.warmNeutralGround,
+    backgroundColor: Colors.warmNaturalType,
   },
   myPathContainerOne: {
     marginHorizontal: 26,
@@ -160,7 +160,7 @@ export const styles = StyleSheet.create({
     marginVertical: 4,
   },
   myPathCompletedText: {
-    color: Colors.warmNaturalType,
+    color: Colors.warmNeutralGround,
     ...Typography.hideButton,
     textTransform: 'uppercase',
   },
@@ -173,7 +173,7 @@ export const styles = StyleSheet.create({
   },
   morePathScroll: {
     flex: 1,
-    backgroundColor: Colors.waterGreen,
+    backgroundColor:Colors.warmNeutralGround,
   },
   morePathRowView: {
     flexDirection: 'row',
@@ -190,12 +190,12 @@ export const styles = StyleSheet.create({
   },
   morePathMainContainer: {
     borderRadius: 13,
-    backgroundColor: Colors.boldBlue,
+    backgroundColor: Colors.accentCoral,
     marginHorizontal: 26,
     marginTop: 24,
   },
   morePathSubContainer: {
-    backgroundColor: Colors.warmNeutralGround,
+    backgroundColor: Colors.warmNaturalType,
     borderRadius: 13,
   },
   morePathImage: {
