@@ -34,9 +34,9 @@ export default () => ({
               pushNotification: {
                 useRichPush: true,
                 env: {
-                    siteId: "<siteId>",
-                    apiKey: "<apiKey>",
-                    region: "<region>"
+                    siteId: "e8cfabc7aa17cee5d32e",
+                    apiKey: "5d40d47bcddf573c336d",
+                    region: "US"
                  }
               }
             }
