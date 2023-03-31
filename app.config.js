@@ -24,7 +24,24 @@ export default () => ({
     icon: "./assets/images/icons.png",
     scheme: "dashboard-earth",
     plugins: [
-      
+      [
+        "customerio-expo-plugin",
+        {
+            android: {
+              googleServicesFile: "./files/google-services.json"
+            },
+            ios: {
+              pushNotification: {
+                useRichPush: true,
+                env: {
+                    siteId: "<siteId>",
+                    apiKey: "<apiKey>",
+                    region: "<region>"
+                 }
+              }
+            }
+        }
+      ],
       [
         "react-native-fbsdk-next",
         {
