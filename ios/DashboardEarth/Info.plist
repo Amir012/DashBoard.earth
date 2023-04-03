@@ -22,8 +22,6 @@
     <string>5.0.6</string>
     <key>CFBundleSignature</key>
     <string>????</string>
-    <key>CFBundleTypeRole</key>
-    <string>Editor</string>
     <key>CFBundleURLSchemes</key>
     <array>
       <string>fb502763768214419</string>
@@ -99,7 +97,7 @@
     <key>NSLocationWhenInUseUsageDescription</key>
     <string>Dashboard.Earth would like to use your location to show you actions available in your area and to validate actions you take in the app.</string>
     <key>NSMicrophoneUsageDescription</key>
-    <string>$(PRODUCT_NAME) needs access to your Microphone.</string>
+    <string>Allow $(PRODUCT_NAME) to access your microphone</string>
     <key>NSPhotoLibraryAddUsageDescription</key>
     <string>Allow access to your camera so that you can upload a profile picture or submit photos to demonstrate positive actions you have taken in the app.</string>
     <key>NSPhotoLibraryUsageDescription</key>
