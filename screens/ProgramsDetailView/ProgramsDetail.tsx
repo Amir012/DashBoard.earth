@@ -401,7 +401,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
         track_owner: data?.track?.owner?.displayName,
         track_data_tags: data?.track?.dataTags,
         track_feed_order: data?.track?.feedOrder,
-        view_source: ParamsList?.trackId ? "deep link" : getMemberShipSource,
+        view_source: ParamsList?.trackId ? "deep_link" : getMemberShipSource,
       });
       Segment?.cio?.track(loggedInUserId, {
         name: "path_detail_viewed",
@@ -410,7 +410,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
           track_owner: data?.track?.owner?.displayName,
           track_data_tags: data?.track?.dataTags,
           track_feed_order: data?.track?.feedOrder,
-          view_source: ParamsList?.trackId ? "deep link" : getMemberShipSource,
+          view_source: ParamsList?.trackId ? "deep_link" : getMemberShipSource,
         },
       });
     }

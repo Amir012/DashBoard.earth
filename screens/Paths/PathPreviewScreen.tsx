@@ -117,7 +117,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
     if (Data && TracksOrder) {
       analytics.track("path_preview_visited", {
         track_name: Data?.localeStrings?.name,
-        view_source: ParamsList?.trackId ? "deep link" : getMemberShipSource,
+        view_source: ParamsList?.trackId ? "deep_link" : getMemberShipSource,
         track_feed_order: TracksOrder?.track?.feedOrder,
         track_data_tags: TracksOrder?.track?.dataTags,
       });
@@ -125,7 +125,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
         name: "path_preview_visited",
         data: {
           track_name: Data?.localeStrings?.name,
-          view_source: ParamsList?.trackId ? "deep link" : getMemberShipSource,
+          view_source: ParamsList?.trackId ? "deep_link" : getMemberShipSource,
           track_feed_order: TracksOrder?.track?.feedOrder,
           track_data_tags: TracksOrder?.track?.dataTags,
         },
@@ -161,7 +161,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
             track_owner: Data?.owner?.displayName,
             membership_source:
               ParamsList?.trackId && !hasBranchDeepLinkValue
-                ? "deep link"
+                ? "deep_link"
                 : getMemberShipSource,
             track_feed_order: TracksOrder?.track?.feedOrder,
             track_data_tags: TracksOrder?.track?.dataTags,
@@ -173,7 +173,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
               track_owner: Data?.owner?.displayName,
               membership_source:
                 ParamsList?.trackId && !hasBranchDeepLinkValue
-                  ? "deep link"
+                  ? "deep_link"
                   : getMemberShipSource,
               track_feed_order: TracksOrder?.track?.feedOrder,
               track_data_tags: TracksOrder?.track?.dataTags,
