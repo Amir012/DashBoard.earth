@@ -34,7 +34,7 @@ export { useSegment };
 
 // const siteId = prod ? "01e91161697458b438a4" : "e8cfabc7aa17cee5d32e";
 // const apiKey = prod ? "c1848adad406f59e911b" : "5d40d47bcddf573c336d";
-
+// env.region = Region.US
 // const data = new CustomerioConfig();
 // data.logLevel = CioLogLevel.debug;
 

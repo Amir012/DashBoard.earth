@@ -26,7 +26,7 @@ export default () => ({
     plugins: [
       [
         "customerio-expo-plugin",
-        {
+          {
             android: {
               googleServicesFile: "./files/google-services.json"
             },
@@ -40,8 +40,8 @@ export default () => ({
                  }
               }
             }
-        }
-      ],
+          }
+        ],
       [
         "react-native-fbsdk-next",
         {
