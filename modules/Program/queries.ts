@@ -1614,7 +1614,7 @@ export const AVAILABLE_PATH = gql`
   }
 `;
 
-export const AVAI = gql`
+export const DATA_TAGS = gql`
   query {
     viewTrackAndTrackActionDatatags {
       totalCount
@@ -1707,7 +1707,7 @@ export const FILTERD_TRACKS_ACTION_LIST = gql`
       }
     }
     tracks(
-      orderBy: UPDATED_AT_DESC
+      orderBy: FEED_ORDER_ASC
       filter: {
         or: [
           { isBounds: { equalTo: false } }
@@ -1797,11 +1797,43 @@ export const GET_ALL_ACTIONS = gql`
         }
         actionId
         action {
+          selfVerifiable
+            startDate
+            endDate
+            tags
+            title
+            id
+            callToAction
+            dataTags
+            allUserActions: userActions(
+              orderBy: UPDATED_AT_DESC
+              condition: { verified: true }
+            ) {
+              totalCount
+              nodes {
+                id
+                user {
+                  id
+                  displayName
+                  profilePicture
+                  userSetting {
+                    zip
+                  }
+                }
+                action {
+                  title
+                }
+                complete
+                actionStarted
+                updatedAt
+              }
+            }
           userActions(
             first: 2
             orderBy: UPDATED_AT_DESC
-            condition: { userId: $userId }
+            condition: { userId: $userId,verified: true }
           ) {
+            totalCount
             nodes {
               id
               user {
@@ -1830,9 +1862,14 @@ export const GET_ALL_ACTIONS = gql`
             discoveryDescription
             name
             title
+            callToAction
             activityFeedText
           }
           photo
+          timeRequired {
+            minutes
+            hours
+          }
         }
         dataTags
       }
@@ -1860,6 +1897,29 @@ export const GET_All_Track_and_Action = gql`
         }
         actionId
         action {
+          allUserActions: userActions(
+            orderBy: UPDATED_AT_DESC
+            condition: { verified: true }
+          ) {
+            totalCount
+            nodes {
+              id
+              user {
+                id
+                displayName
+                profilePicture
+                userSetting {
+                  zip
+                }
+              }
+              action {
+                title
+              }
+              complete
+              actionStarted
+              updatedAt
+            }
+          }
           userActions(
             first: 2
             orderBy: UPDATED_AT_DESC
@@ -1895,12 +1955,16 @@ export const GET_All_Track_and_Action = gql`
             description
           }
           name
+          timeRequired {
+            minutes
+            hours
+          }
         }
         dataTags
       }
     }
     tracks(
-      orderBy: UPDATED_AT_DESC
+      orderBy: FEED_ORDER_ASC
       filter: {
         or: [
           { isBounds: { equalTo: false } }
@@ -1951,6 +2015,7 @@ export const GET_All_Track_and_Action = gql`
           description
           richDescription
         }
+        
         photo
         dataTags
         feedOrder

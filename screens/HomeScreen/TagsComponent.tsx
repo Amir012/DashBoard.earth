@@ -9,7 +9,7 @@ import {
 } from "react-native";
 import { styles } from "./styles";
 import { useQuery } from "@apollo/client";
-import { AVAI } from "modules/Program";
+import { DATA_TAGS } from "modules/Program";
 interface Props {
   navigation: any;
   dataTagsList: any;
@@ -21,7 +21,7 @@ const TagsComponent: React.FC<Props> = ({
   onPress,
 }) => {
   const [selectedCategory, setSelectedCategory] = useState(0);
-  const { data, error, loading } = useQuery(AVAI, {
+  const { data, error, loading } = useQuery(DATA_TAGS, {
     fetchPolicy: "cache-and-network",
   });
 

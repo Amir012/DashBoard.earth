@@ -37,8 +37,8 @@ const TabItem: React.FC<TabItemProps> = ({
             styles.tabView,
             {
               backgroundColor: isActive
-                ? Colors.waterGreen
-                : Colors.activeButtonColor,
+                ? Colors.warmNeutralGround
+                : Colors.newGroundGreen,
               borderTopRightRadius: isActive ? 10 : 0,
             },
           ]}
@@ -57,8 +57,8 @@ const TabItem: React.FC<TabItemProps> = ({
               justifyContent: "center",
               alignItems: "center",
               backgroundColor: isActive
-                ? Colors.waterGreen
-                : Colors.activeButtonColor,
+                ? Colors.warmNeutralGround
+                : Colors.newGroundGreen,
               borderTopLeftRadius: isActive ? 10 : 0,
             },
           ]}

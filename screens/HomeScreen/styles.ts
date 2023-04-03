@@ -10,6 +10,14 @@ export const styles = StyleSheet.create({
     alignItems: "center",
     paddingRight: 40,
   },
+  programActionTop: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingHorizontal: 10,
+    marginBottom: 5,
+    paddingTop:2,
+  },
   programActionButtonText: {
     color: Colors.warmNaturalType,
     textAlign: 'center',
@@ -65,7 +73,7 @@ export const styles = StyleSheet.create({
   morePathTitle: {
     width: 273,
     paddingHorizontal: 24,
-    marginTop: 12,
+    marginTop: 6,
     color: Colors.warmNaturalType,
     ...Typography.OnboardingBranding,
   },

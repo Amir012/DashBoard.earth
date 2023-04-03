@@ -19,11 +19,9 @@
     <key>CFBundlePackageType</key>
     <string>$(PRODUCT_BUNDLE_PACKAGE_TYPE)</string>
     <key>CFBundleShortVersionString</key>
-    <string>5.0.3</string>
+    <string>5.0.6</string>
     <key>CFBundleSignature</key>
     <string>????</string>
-    <key>CFBundleTypeRole</key>
-    <string>Editor</string>
     <key>CFBundleURLSchemes</key>
     <array>
       <string>fb502763768214419</string>
@@ -51,7 +49,7 @@
       </dict>
     </array>
     <key>CFBundleVersion</key>
-    <string>2</string>
+    <string>1</string>
     <key>FacebookAdvertiserIDCollectionEnabled</key>
     <false/>
     <key>FacebookAppID</key>
@@ -91,7 +89,7 @@
     <key>NSCalendarsUsageDescription</key>
     <string>Allow $(PRODUCT_NAME) to access your calendars</string>
     <key>NSCameraUsageDescription</key>
-    <string>$(PRODUCT_NAME) needs access to your Camera.</string>
+    <string>Allow access to your camera so that you can upload a profile picture or submit photos to demonstrate positive actions you have taken in the app.</string>
     <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
     <string>Allow $(PRODUCT_NAME) to access your location</string>
     <key>NSLocationAlwaysUsageDescription</key>
@@ -99,13 +97,15 @@
     <key>NSLocationWhenInUseUsageDescription</key>
     <string>Dashboard.Earth would like to use your location to show you actions available in your area and to validate actions you take in the app.</string>
     <key>NSMicrophoneUsageDescription</key>
-    <string>$(PRODUCT_NAME) needs access to your Microphone.</string>
+    <string>Allow $(PRODUCT_NAME) to access your microphone</string>
     <key>NSPhotoLibraryAddUsageDescription</key>
     <string>Allow access to your camera so that you can upload a profile picture or submit photos to demonstrate positive actions you have taken in the app.</string>
     <key>NSPhotoLibraryUsageDescription</key>
     <string>Allow access to your photo library so that you can upload a profile picture or submit photos to demonstrate positive actions you have taken in the app.</string>
     <key>NSRemindersUsageDescription</key>
     <string>Allow $(PRODUCT_NAME) to access your reminders</string>
+    <key>NSUserTrackingUsageDescription</key>
+    <string>This identifier will be used to deliver personalized ads to you.</string>
     <key>SKAdNetworkItems</key>
     <array>
       <dict>

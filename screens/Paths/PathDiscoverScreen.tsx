@@ -56,7 +56,7 @@ import { analytics } from "services/analytics";
 import { LanguageTranslation } from "utils/LanguageData";
 import { useIsFocused } from "@react-navigation/native";
 import { useFocusEffect } from "@react-navigation/native";
-import BackArrow from "assets/svg/back-dark.svg";
+import BackArrow from "../../assets/svg/backIcon.svg";
 import Colors from "constants/Colors";
 interface Props {
   navigation: any;
