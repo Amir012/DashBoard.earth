@@ -181,6 +181,7 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
         <ImageBackground
           resizeMode={"stretch"}
           style={styles.BackgroundImage}
+          imageStyle={{tintColor: Colors.newGroundGreen}}
           source={require("../../assets/images/Backgroudn_holding_shape.png")}
         >
           <View style={{ paddingHorizontal: 26, marginTop: 30 }}>
@@ -239,7 +240,7 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
 
   return (
     <View style={styles.conntainer}>
-      <View style={{ paddingTop: 35, backgroundColor: Colors.boldBlue }} />
+      <View style={{ paddingTop: 35, backgroundColor: Colors.newGroundGreen }} />
 
       <ScrollView showsVerticalScrollIndicator={false} bounces={false}>
         {HeaderList()}

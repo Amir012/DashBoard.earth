@@ -1876,15 +1876,21 @@ export const GET_ALL_ACTIONS = gql`
     }
   }
 `;
+
 export const GET_Impact_Images = gql`
   query getImpactImage {
-    impacts(filter: { dataTags: { equalTo: "homepage-impact" } }) {
+    impacts(
+      orderBy: FEED_ORDER_ASC
+      filter: { dataTags: { equalTo: "homepage-impact" } }
+    ) {
       nodes {
         image
+        feedOrder
       }
     }
   }
 `;
+
 export const GET_All_Track_and_Action = gql`
   query TracksAndTrackActions($userId: UUID, $location: GeoJSON) {
     trackActions(orderBy: UPDATED_AT_DESC,condition:{hideFromSearch: false}) {
