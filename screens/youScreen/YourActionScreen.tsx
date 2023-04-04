@@ -2,10 +2,9 @@ import React, { useMemo } from 'react';
 import { View, Text, FlatList } from 'react-native';
 import { styles } from './styles';
 import CustomBackButton from './components/CustomBackButton';
-import { useRecoilState, useRecoilValue } from 'recoil';
-import { LanguageData, LoggedInUserId } from 'services/state';
+import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
+import { LanguageData, LoggedInUserId, TrackId } from 'services/state';
 import { LanguageTranslation } from 'utils/LanguageData';
-import Button from 'components/Button';
 import YourActionCard from './components/YourActionCard';
 import Colors from 'constants/Colors';
 import { useQuery } from '@apollo/client';
@@ -19,6 +18,7 @@ interface Props {
 const YourActionScreen: React.FC<Props> = ({ navigation }) => {
   const language = useRecoilState(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
+  const setTrackId = useSetRecoilState(TrackId);
 
   const { data, loading } = useQuery(COMPLETED_USER_ACTION, {
     fetchPolicy: 'network-only',
@@ -38,6 +38,7 @@ const YourActionScreen: React.FC<Props> = ({ navigation }) => {
   };
 
   const handleItemPress = (actionId: string, objectId: string, trackId: string) => {
+    setTrackId(trackId);
     navigation.navigate('TreeActionScreen', {
       objectId,
       trackId,
@@ -49,8 +50,7 @@ const YourActionScreen: React.FC<Props> = ({ navigation }) => {
 
   return (
     <View style={styles.yourActionMain}>
-      <View style={{ backgroundColor: Colors.secondrySkyGround, height: 44 }}></View>
-      <View style={styles.yourActionScrollOne}>
+      <View style={[styles.yourActionScrollOne,{paddingTop: 40}]}>
         <CustomBackButton
           onPress={() => navigation.goBack()}
           onPressSetting={handleSettingNavigation}
@@ -86,11 +86,6 @@ const YourActionScreen: React.FC<Props> = ({ navigation }) => {
           />
         )}
       </View>
-      <Button
-        onPress={() => navigation.goBack()}
-        style={styles.yourActionBtn}
-        label={LanguageTranslation('BACK_TO_ACCOUNT', language[0])}
-      />
     </View>
   );
 };
