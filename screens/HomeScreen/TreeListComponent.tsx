@@ -42,9 +42,12 @@ const TreeListComponent: React.FC<Props> = ({
     setCompleteActionsData(data?.arrayValue);
   };
   const getCompletorUser = (item: any) => {
-    let array: any = [];
-    item?.action?.allUserActions?.nodes?.map((a: any) => { array.push({ ...a.user, id: a.id }) });
-    return array;
+    if(item?.action?.allUserActions?.nodes?.length > 0){
+      let array: any = [];
+      item?.action?.allUserActions?.nodes?.map((a: any) => { array.push({ ...a.user, id: a.id }) });
+      return array;
+    }
+    return null;
   }
 
   const handleNavigation = (item: any) => {

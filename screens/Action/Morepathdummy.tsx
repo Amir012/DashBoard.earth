@@ -129,7 +129,7 @@ const Morepathdummy: React.FC<Props> = ({
                     borderTopLeftRadius={9}
                     borderTopRightRadius={9}
                   /> 
-                  <View style={{ flexDirection: "row" }}>
+                  <View style={{ flexDirection: "row", marginRight:5 }}>
                     <View style={{ width: "70%" }}>
                       {item?.partnerTrue?.nodes ? (
                         <TrackPatners
@@ -169,7 +169,7 @@ const Morepathdummy: React.FC<Props> = ({
                     </View>
                     <WhoCompleted
                       labelStyle={[
-                        { color: Colors.boldBlue, textTransform: "capitalize" },
+                        { color: Colors.accentCoral, textTransform: "capitalize" },
                         Typography.memberText,
                       ]}
                       completors={getPartnerUser(item, "WhoCompleted")}

@@ -292,7 +292,7 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
                     <WhoCompleted
                       labelStyle={[
                         {
-                          color: Colors.boldBlue,
+                          color: Colors.accentCoral,
                           textTransform: "capitalize",
                         },
                         Typography.memberText,

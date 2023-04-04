@@ -188,7 +188,7 @@ const MorePathTab: React.FC<Props> = ({
                         <WhoCompleted
                           labelStyle={[
                             {
-                              color: Colors.boldBlue,
+                              color: Colors.accentCoral,
                               textTransform: "capitalize",
                             },
                             Typography.memberText,

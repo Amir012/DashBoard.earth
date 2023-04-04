@@ -106,8 +106,10 @@ export const styles = StyleSheet.create({
   myPathButton: {
     backgroundColor: Colors.activeButtonColor,
     marginTop: 15,
+    height: 35,
+    width: "65%",
+    alignSelf: 'center',
     marginBottom: 22,
-    marginHorizontal: 44,
   },
   myPathHideButton: {
     flexDirection: 'row',
@@ -168,7 +170,7 @@ export const styles = StyleSheet.create({
   // More Path Tab
   morePathMain: {
     flex: 1,
-    backgroundColor: Colors.waterGreen,
+    backgroundColor: Colors.warmNeutralGround,
     justifyContent: 'center',
   },
   morePathScroll: {
@@ -227,8 +229,8 @@ export const styles = StyleSheet.create({
   morePathBtn: {
     backgroundColor: Colors.activeButtonColor,
     marginVertical: 16,
-    height: 29,
-    width: "60%",
+    height: 35,
+    width: "65%",
     alignSelf: 'center',
   },
   morePathNewView: {

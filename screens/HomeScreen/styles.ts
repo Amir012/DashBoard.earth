@@ -14,7 +14,8 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingHorizontal: 10,
+    paddingLeft: 24,
+    paddingRight: 10,
     marginBottom: 5,
     paddingTop:2,
   },
@@ -69,6 +70,7 @@ export const styles = StyleSheet.create({
   morePathImage: {
     width: 273,
     height: 123,
+    marginBottom: 2
   },
   morePathTitle: {
     width: 273,

@@ -77,10 +77,10 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   }, [route]);
 
-  const getTracksAndActions = (dataagsIs: any) => {
+  const getTracksAndActions = (datagsIs: any) => {
     getTracksAndActionsByDataTags({
       variables: {
-        datatags: dataagsIs,
+        datatags: datagsIs,
         userId: loggedInUserId,
         location: {
           type: "Point",
@@ -101,8 +101,9 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
     },
     fetchPolicy: "network-only",
   });
+
   useEffect(() => {
-    if (dataTagsList.length == 0 && !loading && data) {
+    if (dataTagsList?.length == 0 && !loading && data) {
       setTracksList(data?.tracks?.nodes);
       setActionList(data?.trackActions?.nodes);
     } else if (dataTagsList != null) {
@@ -140,9 +141,17 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
         email: loggedInUserEmail,
       });
     }
-    getTracksAndActions(dataTagsList);
+    getTracksAndActions(list);
     setDataTagsList([...list]);    
   };
+
+  const loadingState = () => {
+    if(dataTagsList?.length > 0){
+      return trackActionLoading;
+    }else{
+      return loading;
+    }
+  }
 
   return (
     <View style={styles.morePathMain}>
@@ -172,7 +181,7 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
               </Text>
             </View>
             <TreeListComponent
-              allActionLoading={trackActionLoading}
+              allActionLoading={loadingState()}
               tracksList={actionList}
               navigation={navigation}
               screen={"ActionFirstScreen"}
@@ -196,7 +205,7 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
               {LanguageTranslation("ACTIONS_PATHS_DESCRIPTION", language)}
             </Text>
             <MorePathdummy
-              allTracksLoading={trackActionLoading}
+              allTracksLoading={loadingState()}
               actionList={tracksList}
               navigation={navigation}
               screen={"ActionFirstScreen"}
