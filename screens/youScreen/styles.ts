@@ -70,9 +70,8 @@ export const styles = StyleSheet.create({
 
   // Your Action
   yourActionMain: {
-    width: '100%',
-    height: '100%',
-    backgroundColor: Colors.warmNeutralGround,
+    flex: 1,
+    backgroundColor: Colors.secondrySkyGround,
  
   },
   yourActionScroll: {
@@ -100,6 +99,6 @@ export const styles = StyleSheet.create({
   yourActionScrollOne: {
     flex: 1,
     backgroundColor: Colors.secondrySkyGround,
-    marginBottom: 22,
+    marginBottom: 5,
   },
 });
