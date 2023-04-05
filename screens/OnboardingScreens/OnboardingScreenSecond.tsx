@@ -26,7 +26,7 @@ const OnboardingScreenSecond: React.FC<Props> = ({ navigation }) => {
   const data = [
     {
       id: "1",
-      name: "Nature For All",
+      name: "TreePeople",
       image: require("../../assets/images/NatureForAll.png"),
     },
     {
