@@ -20,6 +20,7 @@ import { ProgramsDetail } from 'screens/ProgramsDetailView';
 import ActionScreen from 'screens/ActionScreen';
 import DefaultCongratsScreen from 'screens/defaultScreen/defaultCongratsScreen';
 import GreatJobOverlay from 'screens/defaultScreen/GreatJobOverlay';
+import ProgramLeaderDashboard from 'screens/ProgramLeader/ProgramLeaderDashboard';
 const DashboardStack = createStackNavigator<DashboardTabParamList>();
 
 const DashboardNavigator = ({ navigation }) => {
@@ -132,6 +133,13 @@ const DashboardNavigator = ({ navigation }) => {
       <DashboardStack.Screen
         name="ActionScreenNew"
         component={ActionScreen}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <DashboardStack.Screen
+        name='ProgramsLeaderDashBoard'
+        component={ProgramLeaderDashboard}
         options={{
           headerShown: false,
         }}

@@ -131,13 +131,7 @@ function ActionsNavigator({ navigation, route, ...others }) {
           headerShown: false,
         }}
       />
-      <ActionsStack.Screen
-        name='ProgramsLeaderDashBoard'
-        component={ProgramLeaderDashboard}
-        options={{
-          headerShown: false,
-        }}
-      />
+      
     </ActionsStack.Navigator>
   );
 }
