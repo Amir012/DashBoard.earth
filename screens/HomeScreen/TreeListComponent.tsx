@@ -4,8 +4,14 @@ import { mdStyles, styles } from "./styles";
 import { default as ProgressImage } from "react-native-image-progress";
 import { ActivityIndicator } from "react-native-paper";
 import Colors from "constants/Colors";
+import HalfSun from 'assets/svg/halfSun.svg';
 import { useRecoilValue, useSetRecoilState } from "recoil";
-import { actionDetailOpen, LanguageData, TrackId, userActionState } from "services/state";
+import {
+  actionDetailOpen,
+  LanguageData,
+  TrackId,
+  userActionState,
+} from "services/state";
 import RegularText from "components/RegularText";
 import Typography from "constants/Typography";
 import { LanguageTranslation } from "utils/LanguageData";
@@ -14,6 +20,7 @@ import Duration from "components/Duration";
 import Time from "assets/svg/clockTransparent.svg";
 import WhoCompletedProgram from "screens/ProgramsDetailView/components/WhoCompletedProgram";
 import { getTrackList } from "screens/ProgramsDetailView/components/subComponents/DetailRefactoring";
+import moment from "moment";
 
 interface Props {
   navigation: any;
@@ -36,36 +43,37 @@ const TreeListComponent: React.FC<Props> = ({
     if (tracksList) {
       setTrackList(tracksList);
     }
-  }, [tracksList])
+  }, [tracksList]);
   const setTrackList = (OrgListValue: any) => {
     let data: any = getTrackList(OrgListValue);
     setCompleteActionsData(data?.arrayValue);
   };
   const getCompletorUser = (item: any) => {
-    if(item?.action?.allUserActions?.nodes?.length > 0){
+    if (item?.action?.allUserActions?.nodes?.length > 0) {
       let array: any = [];
-      item?.action?.allUserActions?.nodes?.map((a: any) => { array.push({ ...a.user, id: a.id }) });
+      item?.action?.allUserActions?.nodes?.map((a: any) => {
+        array.push({ ...a.user, id: a.id });
+      });
       return array;
     }
     return null;
-  }
+  };
 
   const handleNavigation = (item: any) => {
     setTrackId(item?.trackId);
     setUserAction(true);
     global.navigation_tap = screen;
-  if(global.navigation_tap==="HomeScreen")
-  {
-    global.previous_screen="home_tab"
-  }
-  else{
-      global.previous_screen="action_tab"
-  }
-  setActionDetailOpen(false)
+    if (global.navigation_tap === "HomeScreen") {
+      global.previous_screen = "home_tab";
+    } else {
+      global.previous_screen = "action_tab";
+    }
+    setActionDetailOpen(false);
     navigation.navigate("ActionScreen", {
       id: item?.action?.id,
     });
   };
+
   const getStatusForAction = (useractionsData: any) => {
     let index = 0;
     if (
@@ -222,6 +230,11 @@ const TreeListComponent: React.FC<Props> = ({
     );
   };
 
+  const getDateAndMonth = (item: any) => {
+    const date = moment(item?.action?.endDate).format('DD');
+    const mnth = moment(item?.action?.endDate).format('MMM');
+    return mnth + '\n' + date;
+  }
   return (
     <View>
       {allActionLoading ? (
@@ -258,15 +271,28 @@ const TreeListComponent: React.FC<Props> = ({
                       }}
                       borderRadius={9}
                     />
+                    {item?.tag === "event" && item?.action?.endDate ? (
+                      <View style={{ position: "absolute", top: -1, left: -1 }}>
+                        <HalfSun />
+                        <Text
+                          style={[styles.impactDate, Typography.HeadingMedium]}
+                        >
+                          {getDateAndMonth(item)}
+                        </Text>
+                      </View>
+                    ) : null}
                     {getCompletorUser(item) ? (
                       <View style={styles.programActionTop}>
                         <WhoCompletedProgram
                           completors={getCompletorUser(item) || []}
-                          totalCount={item?.action?.allUserActions?.totalCount ?? "undefined"}
+                          totalCount={
+                            item?.action?.allUserActions?.totalCount ??
+                            "undefined"
+                          }
                         />
                         {item?.action?.timeRequired === null ||
-                          (item?.action?.timeRequired?.hours === 0 &&
-                            item?.action?.timeRequired?.minutes === 0) ? null : (
+                        (item?.action?.timeRequired?.hours === 0 &&
+                          item?.action?.timeRequired?.minutes === 0) ? null : (
                           <Duration
                             icon={<Time />}
                             iconStyle={{
@@ -287,7 +313,14 @@ const TreeListComponent: React.FC<Props> = ({
                       {item?.action?.localeStrings?.title}
                     </Text>
                     <RegularText
-                      style={[Typography.Bodyregular, {marginTop:10, paddingHorizontal:25, color: Colors.white }]}
+                      style={[
+                        Typography.Bodyregular,
+                        {
+                          marginTop: 10,
+                          paddingHorizontal: 25,
+                          color: Colors.white,
+                        },
+                      ]}
                       numberOfLines={3}
                     >
                       {item?.action?.localeStrings?.discoveryDescription}

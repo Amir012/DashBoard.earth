@@ -1695,6 +1695,8 @@ export const FILTERD_TRACKS_ACTION_LIST = gql`
           }
           id
           photo
+          dataTags
+          endDate
           localeStrings {
             discoveryDescription
             name
@@ -1952,6 +1954,8 @@ export const GET_All_Track_and_Action = gql`
               updatedAt
             }
           }
+          endDate
+          dataTags
           id
           photo
           localeStrings {
