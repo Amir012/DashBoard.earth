@@ -10,6 +10,14 @@ export const styles = StyleSheet.create({
     alignItems: "center",
     paddingRight: 40,
   },
+  impactDate: {
+    color: Colors.boldBlue,
+    position: 'absolute',
+    textAlign: 'center',
+    marginTop: 15,
+    left: 4,
+    width: 70,
+  },
   programActionTop: {
     flexDirection: 'row',
     justifyContent: 'space-between',

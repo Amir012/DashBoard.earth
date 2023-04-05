@@ -1,13 +1,8 @@
 import React, { useEffect, useState } from "react";
-import {
-  View,
-  Text,
-  ScrollView,
-  TouchableOpacity,
-} from "react-native";
+import { View, Text, ScrollView, TouchableOpacity } from "react-native";
 import { styles } from "../Action/styles";
 import BackArrow from "assets/svg/back-dark.svg";
-import { useLazyQuery, useQuery } from "@apollo/client";
+import { useLazyQuery } from "@apollo/client";
 import {
   FILTERD_TRACKS_ACTION_LIST,
   GET_All_Track_and_Action,
@@ -28,6 +23,7 @@ import MorePathdummy from "./Morepathdummy";
 import { useFocusEffect } from "@react-navigation/native";
 import { useSegment } from "hooks/useSegment";
 import { analytics } from "services/analytics";
+import moment from "moment";
 interface Props {
   navigation: any;
   route: any;
@@ -36,7 +32,7 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
   const { Segment } = useSegment();
   const language = useRecoilValue(LanguageData);
   const [tracksList, setTracksList] = useState([]);
-  const [actionList, setActionList] = useState([]);
+  const [actionList, setActionList] = useState<any>([]);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const setObjectList = useSetRecoilState(ObjectArrayList);
   const [dataTagsList, setDataTagsList] = useState<any>([]);
@@ -61,10 +57,7 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const [
     getTracksAndActionsByDataTags,
-    {
-      data: trackActionByDatatags,
-      loading: trackActionLoading,
-    },
+    { data: trackActionByDatatags, loading: trackActionLoading },
   ] = useLazyQuery(FILTERD_TRACKS_ACTION_LIST, {
     fetchPolicy: "network-only",
   });
@@ -73,9 +66,22 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
     if (route?.params?.idValue) {
       getTracksAndActions([`${route?.params?.idValue}`]);
     } else {
-      getTracksAndActions([]);
+      getAllTracks();
     }
   }, [route]);
+
+  const getAllTracks = () => {
+    getTracksAndActionsWithoutDataTags({
+      variables: {
+        userId: loggedInUserId,
+        location: {
+          type: "Point",
+          coordinates: userSavedLocationWithBound?.userSettings?.nodes[0]
+            ?.location?.geojson?.coordinates || [0, 0],
+        },
+      },
+    });
+  }
 
   const getTracksAndActions = (datagsIs: any) => {
     getTracksAndActionsByDataTags({
@@ -90,25 +96,57 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
       },
     });
   };
-  const { data, loading } = useQuery(GET_All_Track_and_Action, {
-    variables: {
-      userId: loggedInUserId,
-      location: {
-        type: "Point",
-        coordinates: userSavedLocationWithBound?.userSettings?.nodes[0]
-          ?.location?.geojson?.coordinates || [0, 0],
-      },
-    },
-    fetchPolicy: "network-only",
-  });
+
+  const [getTracksAndActionsWithoutDataTags, { data, loading }] = useLazyQuery(
+    GET_All_Track_and_Action,
+    {
+      fetchPolicy: "network-only",
+    }
+  );
+
+  const getEventResult = (trackActions: any) => {
+    let eventArray: any = [];
+    let actionsArray: any = [];
+    if(trackActions?.length > 0){
+      console.log(trackActions[0]?.action?.localeStrings?.name);
+      trackActions.map((item: any) => {
+        if (item?.action?.dataTags?.length > 0) {
+          const itemValue = item?.action?.dataTags?.find(
+            (dataTag: any) => dataTag === "event-action"
+          );
+          if (itemValue) {
+            const currentDate = moment().format("YYYY/MM/DD");
+            const endDateEvent = moment(item?.action?.endDate).format(
+              "YYYY/MM/DD"
+            );
+            if (currentDate <= endDateEvent) {
+              eventArray.push({ ...item, tag: "event" });
+            }else{
+              actionsArray.push({ ...item, tag: "action" });
+            }
+          }else{
+            actionsArray.push({...item});
+          }
+        }else{
+          actionsArray.push({...item});
+        }
+      });
+      setActionList([...eventArray, ...actionsArray]);
+    }else{
+      setActionList(trackActions);
+    }
+  };
 
   useEffect(() => {
-    if (dataTagsList?.length == 0 && !loading && data) {
+    if (dataTagsList?.length === 0 && !loading && data) {
       setTracksList(data?.tracks?.nodes);
-      setActionList(data?.trackActions?.nodes);
-    } else if (dataTagsList != null) {
+      getEventResult(data?.trackActions?.nodes);
+    } else if (
+      dataTagsList != null &&
+      trackActionByDatatags?.trackActions?.nodes
+    ) {
+      getEventResult(trackActionByDatatags?.trackActions?.nodes);
       setTracksList(trackActionByDatatags?.tracks?.nodes);
-      setActionList(trackActionByDatatags?.trackActions?.nodes);
     }
   }, [data, loading, trackActionByDatatags, trackActionLoading]);
 
@@ -141,75 +179,84 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
         email: loggedInUserEmail,
       });
     }
-    getTracksAndActions(list);
-    setDataTagsList([...list]);    
+    if(list?.length === 0){
+      getAllTracks();
+    }else{
+      getTracksAndActions(list);
+    }
+    setDataTagsList([...list]);
   };
 
   const loadingState = () => {
-    if(dataTagsList?.length > 0){
+    if (dataTagsList?.length > 0) {
       return trackActionLoading;
-    }else{
+    } else {
       return loading;
     }
-  }
+  };
 
   return (
     <View style={styles.morePathMain}>
       <View style={{ marginTop: 35 }}>
-        <ScrollView style={{flexGrow:1}} showsVerticalScrollIndicator={false}>
-            <TouchableOpacity
-              onPress={() => {
-                navigation.navigate(LanguageTranslation("NAVBAR_HOME_BUTTON", language) || "Home");
-              }}
-              style={styles.backButton}
-            >
-              <BackArrow />
-            </TouchableOpacity>
-            <View>
-              <TagsComponent
-                onPress={DataTags}
-                dataTagsList={dataTagsList}
-                navigation={navigation}
-              />
-            </View>
-            <View style={styles.InerContainerActionFirst}>
-              <Text style={styles.actions}>
-                {LanguageTranslation("ACTIONS_ACTIONS", language)}
-              </Text>
-              <Text>
-                {LanguageTranslation("ACTIONS_ACTIONS_DESCRIPTION", language)}
-              </Text>
-            </View>
-            <TreeListComponent
-              allActionLoading={loadingState()}
-              tracksList={actionList}
+        <ScrollView
+          style={{ flexGrow: 1 }}
+          showsVerticalScrollIndicator={false}
+        >
+          <TouchableOpacity
+            onPress={() => {
+              navigation.navigate(
+                LanguageTranslation("NAVBAR_HOME_BUTTON", language) || "Home"
+              );
+            }}
+            style={styles.backButton}
+          >
+            <BackArrow />
+          </TouchableOpacity>
+          <View>
+            <TagsComponent
+              onPress={DataTags}
+              dataTagsList={dataTagsList}
               navigation={navigation}
-              screen={"ActionFirstScreen"}
             />
-            <View style={styles.Sction}>
-              <Text style={styles.actions}>
-                {LanguageTranslation("ACTIONS_PATHS", language)}
-              </Text>
-              <Text
-                style={styles.seeall}
-                onPress={() => {
-                  navigation.navigate("PathDiscoverScreen", {
-                    switchTab: true,
-                  });
-                }}
-              >
-                {LanguageTranslation("HOME_VIEWALL_BUTTON", language)}
-              </Text>
-            </View>
-            <Text style={styles.details}>
-              {LanguageTranslation("ACTIONS_PATHS_DESCRIPTION", language)}
+          </View>
+          <View style={styles.InerContainerActionFirst}>
+            <Text style={styles.actions}>
+              {LanguageTranslation("ACTIONS_ACTIONS", language)}
             </Text>
-            <MorePathdummy
-              allTracksLoading={loadingState()}
-              actionList={tracksList}
-              navigation={navigation}
-              screen={"ActionFirstScreen"}
-            />
+            <Text>
+              {LanguageTranslation("ACTIONS_ACTIONS_DESCRIPTION", language)}
+            </Text>
+          </View>
+          <TreeListComponent
+            allActionLoading={loadingState()}
+            tracksList={actionList}
+            navigation={navigation}
+            screen={"ActionFirstScreen"}
+          />
+          <View style={styles.Sction}>
+            <Text style={styles.actions}>
+              {LanguageTranslation("ACTIONS_PATHS", language)}
+            </Text>
+            <Text
+              style={styles.seeall}
+              onPress={() => {
+                navigation.navigate("PathDiscoverScreen", {
+                  switchTab: true,
+                });
+              }}
+            >
+              {LanguageTranslation("HOME_VIEWALL_BUTTON", language)}
+            </Text>
+          </View>
+          <Text style={styles.details}>
+            {LanguageTranslation("ACTIONS_PATHS_DESCRIPTION", language)}
+          </Text>
+          <MorePathdummy
+            allTracksLoading={loadingState()}
+            actionList={tracksList}
+            navigation={navigation}
+            screen={"ActionFirstScreen"}
+          />
         </ScrollView>
       </View>
     </View>
