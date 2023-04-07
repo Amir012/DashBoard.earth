@@ -479,8 +479,8 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     if (global.onBoardingNotification) {
-      global.onBoardingNotification = false;
       notificationPrompt();
+      global.onBoardingNotification = false;
     }
   }, []);
 
@@ -495,6 +495,15 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
       } catch (error) {}
     }
     if (permission?.status === "granted") {
+      analytics.track("notification_setting", {
+        notifications_setting: "yes",
+      });
+      Segment?.cio?.track(loggedInUserId, {
+        name: "notification_setting",
+        data: {
+          notifications_setting: "yes",
+        },
+      });
       analytics.getPeople().set({ notifications_setting: "yes" });
       Segment?.cio?.identify(loggedInUserId, {
         notifications_setting: "yes",
@@ -507,6 +516,15 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
         });
       }
     } else if (permission?.status === "denied") {
+      analytics.track("notification_setting", {
+        notifications_setting: "no",
+      });
+      Segment?.cio?.track(loggedInUserId, {
+        name: "notification_setting",
+        data: {
+          notifications_setting: "no",
+        },
+      });
       analytics.getPeople().set({ notifications_setting: "no" });
       Segment?.cio?.identify(loggedInUserId, {
         notifications_setting: "no",
