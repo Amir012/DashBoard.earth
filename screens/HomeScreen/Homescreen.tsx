@@ -56,6 +56,7 @@ import { branchLinkFollowed } from "screens/Auth/component/AnalyticsFunction";
 import { ACCESS_TOKEN } from "services/storage";
 import { IS_LOGGED_IN } from "modules/Auth";
 import { useFocusEffect } from "@react-navigation/native";
+import moment from "moment";
 interface Props {
   navigation: any;
   route: any;
@@ -191,6 +192,43 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   }, [InsprationImageData, InsperationImageLoading]);
 
+  useEffect(() => {
+    getEventResult(allActionList?.trackActions?.nodes);
+  }, [allActionList])
+
+  const [actionList, setActionList] = useState<any>([]);
+  const getEventResult = (trackActions: any) => {
+    let eventArray: any = [];
+    let actionsArray: any = [];
+    if (trackActions?.length > 0) {
+      console.log(trackActions[0]?.action?.localeStrings?.name);
+      trackActions.map((item: any) => {
+        if (item?.action?.dataTags?.length > 0) {
+          const itemValue = item?.action?.dataTags?.find(
+            (dataTag: any) => dataTag === "event-action"
+          );
+          if (itemValue) {
+            const currentDate = moment().format("YYYY/MM/DD");
+            const endDateEvent = moment(item?.action?.endDate).format(
+              "YYYY/MM/DD"
+            );
+            if (currentDate <= endDateEvent) {
+              eventArray.push({ ...item, tag: "event" });
+            } else {
+              actionsArray.push({ ...item, tag: "action" });
+            }
+          } else {
+            actionsArray.push({ ...item });
+          }
+        } else {
+          actionsArray.push({ ...item });
+        }
+      });
+      setActionList([...eventArray, ...actionsArray]);
+    } else {
+      setActionList(trackActions);
+    }
+  };
   useEffect(() => {
     setUserID(loggedInUserId);
     (async () => {
@@ -657,7 +695,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
           </View>
           <TreeListComponent
             allActionLoading={allActionLoading}
-            tracksList={allActionList?.trackActions?.nodes}
+            tracksList={actionList}
             navigation={navigation}
             screen={"HomeScreen"}
           />
@@ -712,12 +750,16 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
       <Modal isVisible={trackExist}>
         <View style={styles.modalContainer}>
           <Text style={styles.modalTitle}>
-            {
-              "This isn't available in your current location.Explore the app to find other option in your Area."
-            }
+            {LanguageTranslation(
+              "HOME_ACTION_NOT_AVAILABLE_LOCATION",
+              language
+            )}
           </Text>
           <Button
-            label="OK"
+            label={LanguageTranslation(
+              "HOME_ACTION_NOT_AVAILABLE_LOCATION_BUTTON",
+              language
+            )}
             style={styles.modalBtn}
             onPress={() => setTrackExist(false)}
           />
