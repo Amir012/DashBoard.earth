@@ -51,6 +51,7 @@ const YouSavedScreen: React.FC<Props> = ({ navigation }) => {
     });
     navigation.navigate("TreeActionScreen", {
       Saved: true,
+      trackId: item?.trackId,
       learnMore: true,
       id: item?.action?.id,
     });

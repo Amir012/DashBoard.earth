@@ -108,7 +108,6 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
     let eventArray: any = [];
     let actionsArray: any = [];
     if(trackActions?.length > 0){
-      console.log(trackActions[0]?.action?.localeStrings?.name);
       trackActions.map((item: any) => {
         if (item?.action?.dataTags?.length > 0) {
           const itemValue = item?.action?.dataTags?.find(

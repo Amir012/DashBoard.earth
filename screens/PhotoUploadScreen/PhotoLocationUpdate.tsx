@@ -452,7 +452,6 @@ const PhotoLocationUpdate: React.FC<Props> = ({ route, navigation }) => {
         }
       })
       .catch((error) => {
-        console.log('error: ', error);
       });
   };
   return (

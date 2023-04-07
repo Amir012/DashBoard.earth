@@ -91,7 +91,6 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
           latitude: userData?.getCurrentUser?.userSetting?.location?.x,
           longitude: userData?.getCurrentUser?.userSetting?.location?.y,
         };
-        console.log(userData?.getCurrentUser?.userSetting?.location?.x);
         const place = await Location.reverseGeocodeAsync(keys);
         let addressLineOne =
           place[0]?.name + "," + place[0]?.city + "," + place[0]?.country;

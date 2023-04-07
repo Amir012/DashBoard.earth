@@ -307,7 +307,6 @@ const ProgramLeaderActionScreen: React.FC<Props> = ({ navigation, route }) => {
         response.data;
       })
       .catch(function (error: any) {
-        console.log("Send Email Api Error", JSON.stringify(error));
       });
   };
 

@@ -431,7 +431,6 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
           }
         })
         .catch((error) => {
-          console.log("error: ", error);
         });
     } else {
       if (selectedSpecies?.length > 0) {
@@ -502,7 +501,6 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
           }
         })
         .catch((error) => {
-          console.log("error: ", error);
         });
     }
   };

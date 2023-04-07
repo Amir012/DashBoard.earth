@@ -105,11 +105,13 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const ParamsList = useRecoilValue<any>(BranchParamsList);
   const setBranchParams = useSetRecoilState(BranchParamsList);
   const setFromYouTab = useSetRecoilState<any>(FromYouTab);
-  let trackId: any = useRecoilValue(TrackId);
+  let trackId: any;
   const { Segment } = useSegment();
 
-  if (!trackId) {
+  if (route?.params?.trackId) {
     trackId = route?.params?.trackId;
+  }else{
+    trackId = useRecoilValue(TrackId);
   }
   let id: any;
   let objectId: any;
@@ -572,7 +574,6 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const handlePressComplete = async () => {
-    console.log(global.previous_screen);
     setLoader(true);
     let result: any;
     SetuserActionState(false);

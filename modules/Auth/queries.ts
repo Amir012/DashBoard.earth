@@ -169,6 +169,7 @@ query SavedActionsForMyDashboard(
       totalCount
       nodes {
         id
+        trackId
         updatedAt
         action {
           id

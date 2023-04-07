@@ -46,12 +46,13 @@ const ImpactActionCard: React.FC<Props> = ({ onPressEvent, EventData, Background
     >
       <View style={styles.impactContainer}>
         <Image style={styles.impactImg} source={{ uri: EventData?.photo?.url }} />
+        {EventData?.endDate ? (
         <View style={{ position: 'absolute', top: -1, left: -1 }}>
           <HalfSun />
           <Text style={[styles.impactDate, Typography.HeadingMedium]}>
             {EndMonth} {EndDate}
           </Text>
-        </View>
+        </View>): null}
         <View style={{ marginTop: 10, marginHorizontal: 26 }}>
           <Duration
             icon={<Time />}

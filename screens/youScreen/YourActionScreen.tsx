@@ -2,8 +2,8 @@ import React, { useMemo } from 'react';
 import { View, Text, FlatList } from 'react-native';
 import { styles } from './styles';
 import CustomBackButton from './components/CustomBackButton';
-import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
-import { LanguageData, LoggedInUserId, TrackId } from 'services/state';
+import { useRecoilState, useRecoilValue } from 'recoil';
+import { LanguageData, LoggedInUserId } from 'services/state';
 import { LanguageTranslation } from 'utils/LanguageData';
 import YourActionCard from './components/YourActionCard';
 import Colors from 'constants/Colors';
@@ -18,7 +18,6 @@ interface Props {
 const YourActionScreen: React.FC<Props> = ({ navigation }) => {
   const language = useRecoilState(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
-  const setTrackId = useSetRecoilState(TrackId);
 
   const { data, loading } = useQuery(COMPLETED_USER_ACTION, {
     fetchPolicy: 'network-only',
@@ -38,7 +37,6 @@ const YourActionScreen: React.FC<Props> = ({ navigation }) => {
   };
 
   const handleItemPress = (actionId: string, objectId: string, trackId: string) => {
-    setTrackId(trackId);
     navigation.navigate('TreeActionScreen', {
       objectId,
       trackId,
