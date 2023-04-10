@@ -1738,7 +1738,9 @@ export const FILTERD_TRACKS_ACTION_LIST = gql`
         owner {
           profilePicture
           displayName
+          id
         }
+        ownerId
         userTracks(
           condition: { isPartner: false }
           orderBy: UPDATED_AT_DESC
@@ -2000,9 +2002,11 @@ export const GET_All_Track_and_Action = gql`
           }
         }
         owner {
+          id
           profilePicture
           displayName
         }
+        ownerId
         userTracks(
           condition: { isPartner: false }
           orderBy: UPDATED_AT_DESC
