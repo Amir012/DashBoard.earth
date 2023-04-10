@@ -141,6 +141,7 @@ const OnboardingScreenFirst: React.FC<Props> = ({ navigation }) => {
           <TouchableOpacity
             style={styles.Continue_Button}
             onPress={() => {
+              global.onBoardingNotification = true;
               analytics.track("onboarding_take_action_complete");
               Segment?.cio?.trackAnonymous({
                 name: "onboarding_take_action_complete",
@@ -159,6 +160,7 @@ const OnboardingScreenFirst: React.FC<Props> = ({ navigation }) => {
           <TouchableOpacity
             onPress={() => {
               global.onBoardingFlow = true;
+              global.onBoardingNotification = true;
               analytics.track("onboarding_sign_in_clicked");
               Segment?.cio?.trackAnonymous({
                 name: "onboarding_sign_in_clicked",
