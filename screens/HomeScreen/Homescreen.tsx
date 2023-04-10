@@ -194,7 +194,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     getEventResult(allActionList?.trackActions?.nodes);
-  }, [allActionList])
+  }, [allActionList]);
 
   const [actionList, setActionList] = useState<any>([]);
   const getEventResult = (trackActions: any) => {
@@ -487,12 +487,9 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     let permission: any;
     let token: any = "";
     let platform: any = Platform.OS;
-    if (!__DEV__) {
-      try {
-        permission = await Notifications?.requestPermissionsAsync();
-        token = (await Notifications?.getDevicePushTokenAsync()).data;
-      } catch (error) {}
-    }
+    try {
+      permission = await Notifications?.requestPermissionsAsync();
+    } catch (error) {}
     if (permission?.status === "granted") {
       analytics.track("notification_setting", {
         notifications_setting: "yes",
@@ -503,17 +500,6 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
           notifications_setting: "yes",
         },
       });
-      analytics.getPeople().set({ notifications_setting: "yes" });
-      Segment?.cio?.identify(loggedInUserId, {
-        notifications_setting: "yes",
-        push_token: token || "",
-        email: loggedInUserEmail,
-      });
-      if (token !== "") {
-        Segment?.cio?.addDevice(loggedInUserId, token, platform, {
-          primary: true,
-        });
-      }
     } else if (permission?.status === "denied") {
       analytics.track("notification_setting", {
         notifications_setting: "no",
@@ -524,14 +510,35 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
           notifications_setting: "no",
         },
       });
-      analytics.getPeople().set({ notifications_setting: "no" });
-      Segment?.cio?.identify(loggedInUserId, {
-        notifications_setting: "no",
-        push_token: token || "",
-        email: loggedInUserEmail,
-      });
     }
-      global.onBoardingNotification = false;
+    if (!__DEV__) {
+      try {
+        token = (await Notifications?.getDevicePushTokenAsync()).data;
+      } catch (error) {}
+    }
+    if (token) {
+      if (permission?.status === "granted") {
+        analytics.getPeople().set({ notifications_setting: "yes" });
+        Segment?.cio?.identify(loggedInUserId, {
+          notifications_setting: "yes",
+          push_token: token || "",
+          email: loggedInUserEmail,
+        });
+        if (token !== "") {
+          Segment?.cio?.addDevice(loggedInUserId, token, platform, {
+            primary: true,
+          });
+        }
+      } else if (permission?.status === "denied") {
+        analytics.getPeople().set({ notifications_setting: "no" });
+        Segment?.cio?.identify(loggedInUserId, {
+          notifications_setting: "no",
+          push_token: token || "",
+          email: loggedInUserEmail,
+        });
+      }
+    }
+    global.onBoardingNotification = false;
   };
 
   useEffect(() => {
@@ -614,7 +621,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
                 SetBranchDeepLink(true);
                 return;
               }
-            } else{
+            } else {
               unavialablePathAnalytic(trackNameData?.track?.name);
               setTrackExist(true);
               return;
@@ -641,7 +648,8 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
                 global.navigation_tap = "HomeScreen";
                 deepLinkToPathDetail(trackIdExist?.track?.name);
                 navigation.replace("Root", {
-                  screen: LanguageTranslation("NAVBAR_ME_BUTTON", language) || "Me",
+                  screen:
+                    LanguageTranslation("NAVBAR_ME_BUTTON", language) || "Me",
                   params: {
                     screen: "ProgramsDetail",
                     params: {
