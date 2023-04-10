@@ -42,7 +42,6 @@ import { default as ProgressImage } from "react-native-image-progress";
 import { ActivityIndicator } from "react-native-paper";
 import Markdown from "react-native-markdown-display";
 import { LanguageTranslation } from "utils/LanguageData";
-import { Item } from "react-native-paper/lib/typescript/components/List/List";
 
 interface Props {
   navigation: any;
@@ -50,9 +49,6 @@ interface Props {
 }
 
 const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
-  console.log(route?.id)
-  console.log(route?.params?.data?.id)
-  console.log(route?.params?.data)
   const language = useRecoilValue(LanguageData);
   const choose = LanguageTranslation("CHOOSE", language);
   const Data = route?.params?.param;
@@ -185,17 +181,9 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
           });
           if (hasBranchDeepLinkValue === false && ParamsList?.trackId) {
             setOrganizationJoin(true);
-            navigation.replace("Root", {
-              screen: LanguageTranslation("NAVBAR_ME_BUTTON", language) || "Me",
-              params:{
-                screen:"ProgramsDetail",
-                params:{
-                  ownerId: route?.params?.data?.ownerId,
-                  trackId: route?.params?.data?.id,
-                  trackItem: route?.params?.data,
-                  previousScreen: "ProgramCongrats",
-                }
-              }
+            navigation.replace("ProgramCongrats", {
+              ProgramDetails: true,
+              data: Data,
             });
             setDeepLinkModal(true);
           } else if (
@@ -203,32 +191,14 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
             ParamsList?.orgHomePage
           ) {
             setOrganizationJoin(true);
-            navigation.replace("Root", {
-              screen: LanguageTranslation("NAVBAR_ME_BUTTON", language) || "Me",
-              params:{
-                screen:"ProgramsDetail",
-                params:{
-                  ownerId: route?.params?.data?.ownerId,
-                  trackId: route?.params?.data?.id,
-                  trackItem: route?.params?.data,
-                  previousScreen: "ProgramCongrats",
-                }
-              }
+            navigation.replace("ProgramCongrats", {
+              ProgramDetails: true,
+              data: Data,
             });
             setDeepLinkModal(true);
           } else {
             setDeepLinkModal(false);
-            navigation.replace("Root", {
-              screen: LanguageTranslation("NAVBAR_ME_BUTTON", language) || "Me",
-              params:{
-                screen:"ProgramsDetail",
-                params:{
-                  trackId: route?.id,
-                  ownerId: item?.ownerId,
-                  trackItem: item,
-                }
-              }
-            });
+            navigation.replace("ProgramCongrats", { data: Data });
           }
           33;
         })
