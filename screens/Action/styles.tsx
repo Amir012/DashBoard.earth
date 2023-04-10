@@ -50,8 +50,8 @@ export const styles = StyleSheet.create({
   },
   actions: {
     fontWeight: "800",
-    fontSize: 20,
     paddingBottom:8,
+    ...Typography.HomeScreen_heading,
     // fontFamily:'Lato',
     color: Colors.BottomGreen,
   },
