@@ -478,9 +478,8 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   );
 
   useEffect(() => {
-    if (global.onBoardingNotification) {
+    if (global.onBoardingNotification === true) {
       notificationPrompt();
-      global.onBoardingNotification = false;
     }
   }, []);
 
@@ -532,6 +531,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
         email: loggedInUserEmail,
       });
     }
+      global.onBoardingNotification = false;
   };
 
   useEffect(() => {
