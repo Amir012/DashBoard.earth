@@ -70,6 +70,7 @@ const TreeListComponent: React.FC<Props> = ({
     }
     setActionDetailOpen(false);
     navigation.navigate("ActionScreen", {
+      trackId: item?.trackId,
       id: item?.action?.id,
     });
   };
