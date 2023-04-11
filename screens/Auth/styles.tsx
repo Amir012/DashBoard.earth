@@ -332,7 +332,7 @@ export const styles = StyleSheet.create({
     backgroundColor: Colors.warmNeutralGround,
   },
   LaSignupMainSocial: {
-    marginTop: 35,
+    marginTop: 80,
     backgroundColor: Colors.warmNeutralGround,
   },
   LaSignupBackButton: {

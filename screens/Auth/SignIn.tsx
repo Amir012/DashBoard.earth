@@ -684,12 +684,6 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
 
   return (
     <View style={[styles.SignIncontainer, { paddingVertical: 30 }]}>
-      <TouchableOpacity
-        style={styles.backarrow}
-        onPress={() => navigation.goBack()}
-      >
-        <BackBold />
-      </TouchableOpacity>
       <KeyboardAvoidingView
         style={styles.screen}
         behavior={Platform.OS === "ios" ? "padding" : "height"}
