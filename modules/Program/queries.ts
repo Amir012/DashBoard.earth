@@ -1615,14 +1615,17 @@ export const AVAILABLE_PATH = gql`
 `;
 
 export const DATA_TAGS = gql`
-  query {
-    viewTrackAndTrackActionDatatags {
-      totalCount
-      nodes {
-        dataTags
+query{
+  dataTags(filter: {name: {like: "explore-%"}}) {
+    totalCount
+    nodes {
+      localeStrings{
+        langCode
+        name
       }
     }
   }
+}
 `;
 export const GET_USER = gql`
   query FilteredTrackbyDataTags($dataags: [String], $location: GeoJSON) {
@@ -1667,6 +1670,29 @@ export const FILTERD_TRACKS_ACTION_LIST = gql`
         }
         actionId
         action {
+          allUserActions: userActions(
+            orderBy: UPDATED_AT_DESC
+            condition: { verified: true }
+          ) {
+            totalCount
+            nodes {
+              id
+              user {
+                id
+                displayName
+                profilePicture
+                userSetting {
+                  zip
+                }
+              }
+              action {
+                title
+              }
+              complete
+              actionStarted
+              updatedAt
+            }
+          }
           userActions(
             first: 2
             orderBy: UPDATED_AT_DESC
@@ -1704,6 +1730,10 @@ export const FILTERD_TRACKS_ACTION_LIST = gql`
             description
           }
           name
+          timeRequired {
+            minutes
+            hours
+          }
         }
         dataTags
       }
