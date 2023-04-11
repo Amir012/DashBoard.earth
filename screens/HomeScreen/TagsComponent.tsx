@@ -26,22 +26,21 @@ const TagsComponent: React.FC<Props> = ({
   });
 
   const handleCategory = (item: any) => {
-    setSelectedCategory(item?.dataTags);
-    onPress(item?.dataTags);
+    setSelectedCategory(item?.localeStrings?.name);
+    onPress(item?.localeStrings?.name);
   };
-
   const [numColumns, setNumColumns] = useState(1);
 
   useEffect(() => {
-    if (data?.viewTrackAndTrackActionDatatags?.nodes?.length > 0) {
+    if (data?.dataTags?.nodes?.length > 0) {
       setNumColumns(
-        Math.round((data?.viewTrackAndTrackActionDatatags?.nodes).length / 2)
+        Math.round((data?.dataTags?.nodes).length / 2)
       );
     }
   }, [data]);
 
   const getSelectedTags = (item: any) => {
-    const exist = dataTagsList?.find((val: any) => val === item?.dataTags);
+    const exist = dataTagsList?.find((val: any) => val === item?.localeStrings?.name);
     return exist ? true : false;
   };
   return (
@@ -63,10 +62,9 @@ const TagsComponent: React.FC<Props> = ({
             numColumns={numColumns}
             showsVerticalScrollIndicator={false}
             showsHorizontalScrollIndicator={false}
-            data={data?.viewTrackAndTrackActionDatatags?.nodes}
+            data={data?.dataTags?.nodes}
             renderItem={({ item }: any) => (
-              <TouchableOpacity onPress={() => handleCategory(item)}>
-                {item?.dataTags?.includes("explore-") && (
+              <TouchableOpacity onPress={() => handleCategory(item)}>              
                   <View style={styles.platormStyle}>
                     <Text
                       style={
@@ -75,10 +73,9 @@ const TagsComponent: React.FC<Props> = ({
                           : styles.tags
                       }
                     >
-                      {item?.dataTags?.split("-")[1]}
+                      {item?.localeStrings?.name?.split("-")[1]}
                     </Text>
                   </View>
-                )}
               </TouchableOpacity>
             )}
           />
@@ -92,7 +89,7 @@ const TagsComponent: React.FC<Props> = ({
             }}
             showsVerticalScrollIndicator={false}
             showsHorizontalScrollIndicator={false}
-            data={data?.viewTrackAndTrackActionDatatags?.nodes}
+            data={data?.dataTags?.nodes}
             renderItem={({ item }: any) => (
               <TouchableOpacity
                 style={styles.platormStyle}
@@ -100,7 +97,6 @@ const TagsComponent: React.FC<Props> = ({
                   handleCategory(item);
                 }}
               >
-                {item?.dataTags?.includes("explore-") && (
                   <View
                     style={[
                       getSelectedTags(item) ? styles.selectedtags : styles.tags,
@@ -108,7 +104,6 @@ const TagsComponent: React.FC<Props> = ({
                   >
                     <Text style={{}}>{item?.dataTags?.split("-")[1]}</Text>
                   </View>
-                )}
               </TouchableOpacity>
             )}
           />
