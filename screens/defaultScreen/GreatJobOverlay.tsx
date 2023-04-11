@@ -1,5 +1,5 @@
 import React, { useCallback } from "react";
-import { ScrollView, View, Image } from "react-native";
+import { ScrollView, View, Image,Text } from "react-native";
 import Header from "components/Header";
 import Button from "components/Button";
 import Colors from "constants/Colors";
@@ -43,7 +43,6 @@ const GreatJobOverlay: React.FC<Props> = ({ navigation, route }) => {
         if(global.navigation_tap==="HomeScreen" ){
         navigation.replace("Root", {
           screen: global.navigation_tap,
-          
         });
       }
       else if(global.navigation_tap==="PathDiscoverScreen"||global.Programsdetail_navigation==="ProgramsDetail"){
@@ -79,37 +78,68 @@ const GreatJobOverlay: React.FC<Props> = ({ navigation, route }) => {
   }, []);
 
   return (
-    <Screen style={styles.greatJobOverlayBackground}>
-      <ScrollView
-        showsVerticalScrollIndicator={false}
-        alwaysBounceVertical={false}
-        contentContainerStyle={styles.greatJobOverlayContainer}
-      >
-        <Header
-          title={LanguageTranslation("ACTION_COMPLETION_TITLE", language)}
-          containerStyle={styles.greatJobOverlayHeader}
-          titleStyle={styles.greatJobOverlayHeaderTitle}
-        />
-        <View style={styles.greatJobOverlayContent}>
-          <Image source={images.onboarding4} />
-          <Markdown style={GreatJobOverlayMdStyles}>
-            {data?.localeStrings?.completionRichText ||
-              `1.Making LA seven degrees cooler
+    // <Screen style={styles.greatJobOverlayBackground}>
+    //   <ScrollView
+    //     showsVerticalScrollIndicator={false}
+    //     alwaysBounceVertical={false}
+    //     contentContainerStyle={styles.greatJobOverlayContainer}
+    //   >
+    //     {/* <Header
+    //       title={LanguageTranslation("ACTION_COMPLETION_TITLE", language)}
+    //       containerStyle={styles.greatJobOverlayHeader}
+    //       titleStyle={styles.greatJobOverlayHeaderTitle}
+    //     />
+    //     <View style={styles.greatJobOverlayContent}>
+    //       <Image style={{width:'100%',height:350,resizeMode:'cover',}} source={images.graetJob} />
+    //       <Markdown style={GreatJobOverlayMdStyles}>
+    //         {data?.localeStrings?.completionRichText ||
+    //           `1.Making LA seven degrees cooler
+    //         \n2.Securing a safe and abundant local water supply
+    //         \n3.Safeguarding LA’s status as a biodiversity hotspot
+    //         \n4.Diverting 95% of all landfill waste`}
+    //       </Markdown>
+    //       <View style={styles.greatJobOverlayBottomContent}>
+    //         <Button
+    //           labelStyle={{ textTransform: "none" }}
+    //           style={{ backgroundColor: Colors.lightGreen }}
+    //           label={LanguageTranslation("TAKE_ANOTHER_ACTION", language)}
+    //           onPress={handleGetStarted}
+    //         />
+    //       </View>
+    //     </View> */}
+    //      <Image style={{width:'100%',height:350,resizeMode:'cover',}} source={images.graetJob} />
+    //   </ScrollView>
+    // </Screen>
+
+    <ScrollView style={styles.greatJobOverlayBackground}>
+      <View style={styles.greatJobOverlay}>
+        <Text style={styles.greatJobOverlayHeaderTitle}>
+          {LanguageTranslation("COMPLETED_ACTION_SCREEN_TITLE", language)}
+        </Text>
+        <Text style={styles.did_You_Know}>
+          {LanguageTranslation("ACTION_COMPLETION_TITLE", language)}
+        </Text>
+        <Markdown style={GreatJobOverlayMdStyles}>
+          {data?.localeStrings?.completionRichText ||
+            `1.Making LA seven degrees cooler
             \n2.Securing a safe and abundant local water supply
             \n3.Safeguarding LA’s status as a biodiversity hotspot
             \n4.Diverting 95% of all landfill waste`}
-          </Markdown>
-          <View style={styles.greatJobOverlayBottomContent}>
-            <Button
-              labelStyle={{ textTransform: "none" }}
-              style={{ backgroundColor: Colors.lightGreen }}
-              label={LanguageTranslation("TAKE_ANOTHER_ACTION", language)}
-              onPress={handleGetStarted}
-            />
-          </View>
+        </Markdown>
+        <View style={styles.greatJobOverlayBottomContent}>
+          <Button
+            labelStyle={{ textTransform: "none" }}
+            style={{ backgroundColor: Colors.lightGreen }}
+            label={LanguageTranslation(
+              "COMPLETED_ACTION_SCREEN_BUTTON",
+              language
+            )}
+            onPress={handleGetStarted}
+          />
         </View>
-      </ScrollView>
-    </Screen>
+      </View>
+      <Image style={styles.Overlay_Image} source={images.graetJob} />
+    </ScrollView>
   );
 };
 

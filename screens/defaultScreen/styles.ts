@@ -1,6 +1,6 @@
-import { StyleSheet } from 'react-native';
-import Colors from 'constants/Colors';
-import Typography from 'constants/Typography';
+import { StyleSheet } from "react-native";
+import Colors from "constants/Colors";
+import Typography from "constants/Typography";
 
 export const styles = StyleSheet.create({
   // Default Congrats
@@ -19,7 +19,7 @@ export const styles = StyleSheet.create({
   congratsHeaderTitle: {
     marginTop: 45,
     color: Colors.warmNaturalType,
-    textAlign: 'center',
+    textAlign: "center",
   },
   congratsDescription: {
     color: Colors.warmNaturalType,
@@ -28,7 +28,7 @@ export const styles = StyleSheet.create({
   },
   congratsImage: {
     height: 450,
-    width: '100%',
+    width: "100%",
     marginTop: 26,
   },
   congratsBtn: {
@@ -36,7 +36,7 @@ export const styles = StyleSheet.create({
     marginTop: 40,
     marginHorizontal: 29,
     marginBottom: 62,
-    alignSelf: 'center',
+    alignSelf: "center",
   },
 
   // Network Error Screen
@@ -51,38 +51,51 @@ export const styles = StyleSheet.create({
     marginHorizontal: 26,
   },
 
-  // Great Job Overlay 
-  greatJobOverlayHeader: {
-    marginTop: 25,
-  },
+  // Great Job Overlay
   greatJobOverlayBackground: {
-    backgroundColor: Colors.warmNeutralGround,
+    backgroundColor: Colors.secondrySkyGround,
+    flex: 1,
+    width: "100%",
   },
-  greatJobOverlayContainer: {
-    flexGrow: 1,
-    paddingVertical: 40,
-    justifyContent: 'center',
-    backgroundColor: Colors.warmNeutralGround,
+  greatJobOverlay: {
+    paddingHorizontal: 30,
+    paddingVertical: 30,
   },
   greatJobOverlayHeaderTitle: {
     ...Typography.HeadingMedium,
-    color: Colors.primaryGround900,
-    textTransform:'none'
+    color: Colors.newGroundGreen,
+    textTransform: "none",
+    fontSize: 30,
+    paddingTop: 120,
+    textAlign: "center",
   },
+  did_You_Know: {
+    ...Typography.HeadingMedium,
+    paddingTop: 60,
+  },
+  ///
+  greatJobOverlayContainer: {
+    flexGrow: 1,
+    marginTop: 90,
+    justifyContent: "center",
+    backgroundColor: Colors.secondrySkyGround,
+  },
+
   greatJobOverlayContent: {
     flex: 1,
-    alignItems: 'center',
-    justifyContent: 'space-between',
+    alignItems: "center",
+    justifyContent: "space-between",
     paddingTop: 15,
   },
   greatJobOverlayBottomContent: {
-    width: '100%',
-    alignItems: 'center',
-    marginVertical: 10,
+    width: "100%",
+    alignItems: "center",
+    marginVertical: 30,
     paddingHorizontal: 25,
   },
+  Overlay_Image:{ width: "100%", height: 350, resizeMode: "contain",},
 
-  // Nice Job Modal 
+  // Nice Job Modal
   niceJobModalContainer: {
     flex: 1,
     backgroundColor: Colors.warmNeutralGround,
@@ -97,10 +110,10 @@ export const styles = StyleSheet.create({
   niceJobModalTitle: {
     ...Typography.Label,
     color: Colors.white,
-    textAlign: 'center',
-    width: '85%',
+    textAlign: "center",
+    width: "85%",
     paddingLeft: 40,
-    textTransform: 'uppercase',
+    textTransform: "uppercase",
   },
   niceJobModalImpact: {
     ...Typography.HeadingMedium,
@@ -110,25 +123,25 @@ export const styles = StyleSheet.create({
     marginBottom: 20,
   },
   niceJobModalMaybeLater: {
-    alignSelf: 'center',
+    alignSelf: "center",
     paddingHorizontal: 15,
   },
   niceJobModalArrowDown: {
-    flexDirection: 'row',
+    flexDirection: "row",
     marginBottom: 10,
-    justifyContent: 'space-between',
+    justifyContent: "space-between",
   },
 
   // Nice Job Quantitative
   qunatitativeContainer: {
     backgroundColor: Colors.warmNeutralGround,
     flexGrow: 1,
-    justifyContent: 'center',
+    justifyContent: "center",
   },
   quantitativeMainContainer: {
-    flexDirection: 'row',
+    flexDirection: "row",
     color: Colors.black,
-    justifyContent: 'center',
+    justifyContent: "center",
     marginBottom: 10,
   },
   quantitativeHeaderTitle: {
@@ -140,55 +153,55 @@ export const styles = StyleSheet.create({
     top: 0,
     right: 0,
     marginRight: -145,
-    position: 'absolute',
-    resizeMode: 'cover',
+    position: "absolute",
+    resizeMode: "cover",
   },
   quantitativeiImageLeft: {
-    position: 'absolute',
-    resizeMode: 'cover',
+    position: "absolute",
+    resizeMode: "cover",
     marginLeft: 10,
     bottom: -20,
   },
   quantitativeBottomContent: {
-    width: '100%',
+    width: "100%",
     marginVertical: 30,
     paddingHorizontal: 25,
   },
   quantitativeTitleText: {
     ...Typography.NumericMedium,
-    alignSelf: 'center',
+    alignSelf: "center",
     marginTop: 52,
     color: Colors.boldBlue,
   },
   quantitativeBoxStyle: {
-    width: '40%',
-    height: '80%',
+    width: "40%",
+    height: "80%",
     margin: 20,
   },
   quantitativeDailyShower: {
     ...Typography.NumericSmall,
-    alignSelf: 'center',
+    alignSelf: "center",
     color: Colors.brown,
   },
   quantitativeDailyShowerOne: {
     ...Typography.NumericSmall,
-    alignSelf: 'center',
+    alignSelf: "center",
     color: Colors.accentYellow,
   },
   quantitativeSmallTextTilte: {
     ...Typography.Label,
-    textAlign: 'center',
+    textAlign: "center",
     paddingHorizontal: 5,
     color: Colors.primaryGround900,
-    textTransform: 'none',
+    textTransform: "none",
   },
 });
 
 export const NiceJobQuantitativeMdStyles = StyleSheet.create({
   heading2: {
     fontSize: 15,
-    fontWeight: 'bold',
-    textTransform: 'uppercase',
+    fontWeight: "bold",
+    textTransform: "uppercase",
     color: Colors.boldGreenGround,
     letterSpacing: 0.5,
     marginBottom: 0,
@@ -196,14 +209,14 @@ export const NiceJobQuantitativeMdStyles = StyleSheet.create({
   },
   heading3: {
     fontSize: 13,
-    fontWeight: 'bold',
+    fontWeight: "bold",
     color: Colors.boldGreenGround,
     letterSpacing: 0.5,
     marginBottom: 0,
     paddingHorizontal: 15,
   },
   list_item: {
-    color: 'white',
+    color: "white",
   },
   text: {
     ...Typography.HeadingMedium,
@@ -216,7 +229,7 @@ export const NiceJobQuantitativeMdStyles = StyleSheet.create({
 export const NiceJobModalMdStyle = StyleSheet.create({
   heading2: {
     ...Typography.HeadingSmall,
-    textTransform: 'uppercase',
+    textTransform: "uppercase",
     color: Colors.white,
     letterSpacing: 0.5,
     marginBottom: 0,
@@ -228,14 +241,14 @@ export const NiceJobModalMdStyle = StyleSheet.create({
   },
   heading3: {
     fontSize: 13,
-    fontWeight: 'bold',
+    fontWeight: "bold",
     color: Colors.waterGreen,
     letterSpacing: 0.5,
     marginBottom: 0,
     paddingHorizontal: 15,
   },
   list_item: {
-    color: 'white',
+    color: "white",
   },
   text: {
     ...Typography.Bodyregular,
@@ -247,27 +260,27 @@ export const NiceJobModalMdStyle = StyleSheet.create({
 export const GreatJobOverlayMdStyles = StyleSheet.create({
   heading1: {
     ...Typography.HeadingSmall,
-    textAlign: 'center',
+    textAlign: "center",
     color: Colors.primaryGround900,
     letterSpacing: 0.5,
     marginBottom: 0,
-    paddingHorizontal: 10,
+    // paddingHorizontal: 10,
     paddingVertical: 10,
   },
   heading2: {
     ...Typography.HeadingSmall,
-    textAlign: 'center',
+    textAlign: "center",
     color: Colors.primaryGround900,
     letterSpacing: 0.5,
     marginBottom: 0,
-    paddingHorizontal: 10,
+    // paddingHorizontal: 10,
     paddingVertical: 10,
   },
   heading3: {
     fontSize: 20,
-    paddingHorizontal: 30,
+    // paddingHorizontal: 30,
     paddingVertical: 10,
-    fontWeight: 'bold',
+    fontWeight: "bold",
     color: Colors.primaryGround900,
     letterSpacing: 0.5,
     marginBottom: 0,
@@ -281,7 +294,7 @@ export const GreatJobOverlayMdStyles = StyleSheet.create({
   },
   body: {
     ...Typography.Bodyregular,
-    paddingHorizontal: 30,
+    // paddingHorizontal: 30,
     color: Colors.primaryGround900,
     marginBottom: 0,
   },

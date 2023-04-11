@@ -143,9 +143,9 @@ PODS:
     - AppAuth/Core (~> 1.6)
     - GTMSessionFetcher/Core (< 3.0, >= 1.5)
   - GTMSessionFetcher/Core (2.3.0)
-  - LogRocket (1.10.1)
-  - logrocket-react-native (1.10.1):
-    - LogRocket (= 1.10.1)
+  - LogRocket (1.12.6)
+  - logrocket-react-native (1.12.6):
+    - LogRocket (= 1.12.6)
     - React
   - Mixpanel-swift (4.0.2):
     - Mixpanel-swift/Complete (= 4.0.2)
@@ -844,8 +844,8 @@ SPEC CHECKSUMS:
   GoogleSignIn: 5651ce3a61e56ca864160e79b484cd9ed3f49b7a
   GTMAppAuth: 0ff230db599948a9ad7470ca667337803b3fc4dd
   GTMSessionFetcher: 3a63d75eecd6aa32c2fc79f578064e1214dfdec2
-  LogRocket: f3c9770ee7ec8b0c80a6fb5e2c0671d6d3a110dc
-  logrocket-react-native: 36ac38c911565a3e9144a3ac886dcb8fa3af5030
+  LogRocket: e6a975f73b91a662e2da90523db2c4f7d620bc6d
+  logrocket-react-native: 3a8e34071e04bf699f8352a404fdee8560bb2f48
   Mixpanel-swift: 91fc28834402720682f4cce760e95571fbb388c3
   MixpanelReactNative: f509f0674e7f80a7a294ff5afa88ac1e8ec61640
   RCT-Folly: b9d9fe1fc70114b751c076104e52f3b1b5e5a95a
