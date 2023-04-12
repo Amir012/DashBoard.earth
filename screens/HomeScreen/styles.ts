@@ -145,7 +145,7 @@ export const styles = StyleSheet.create({
   selectedtags: {
     ...Typography.TagsText,
     backgroundColor: Colors.waterGreen,
-    padding: 12,
+    padding: 13.5,
     borderRadius: 20,
     overflow: "hidden",
   },
