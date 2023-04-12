@@ -54,20 +54,42 @@ const DefaultCongratsScreen: React.FC<Props> = ({ route, navigation }) => {
   };
 
   return (
-    <View style={{ flex: 1, backgroundColor: Colors.boldBlue }}>
-      <ScrollView style={styles.congratsMain} showsVerticalScrollIndicator={false}>
-        <Text style={[styles.congratsHeaderTitle, Typography.Headinglarge]}>
-          {LanguageTranslation('ACTION_COMPLETION_TITLE', language[0])}
-        </Text>
-        <Text style={[styles.congratsDescription, Typography.HeadingSmall]}>
+    // <View style={{ flex: 1, backgroundColor: Colors.boldBlue }}>
+    //   <ScrollView style={styles.congratsMain} showsVerticalScrollIndicator={false}>
+    //     <Text style={[styles.congratsHeaderTitle, Typography.Headinglarge]}>
+    //       {LanguageTranslation('ACTION_COMPLETION_TITLE', language[0])}
+    //     </Text>
+    //     <Text style={[styles.congratsDescription, Typography.HeadingSmall]}>
+    //     {LanguageTranslation('ACTION_COMPLETION_SUBTITLE', language[0])}
+    //     </Text>
+    //     <Image
+    //       style={styles.congratsImage}
+    //       resizeMode="cover"
+    //       source={require('../../assets/images/PlantWatering1.5.png')}
+    //     />
+    //     <Button
+    //       style={styles.congratsBtn}
+    //       label={LanguageTranslation('ACTION_COMPLETION_BUTTON', language[0])}
+    //       onPress={handleSubmit}
+    //     />
+    //   </ScrollView>
+    <View style={{ flex: 1, backgroundColor: Colors.warmNeutralGround,marginTop:30 }}>
+    <ScrollView style={styles.congratsMaindefault} showsVerticalScrollIndicator={false}>
+         <Text style={[styles.congratsHeaderTitle1, Typography.Headinglarge]}>
+           {LanguageTranslation('ACTION_COMPLETION_TITLE', language[0])}
+      </Text>
+      <View style={{alignSelf:'center',marginHorizontal:30,marginTop:20}}>
+  <Text style={[styles.congratsDescription1, Typography.HeadingSmall]}>
         {LanguageTranslation('ACTION_COMPLETION_SUBTITLE', language[0])}
-        </Text>
-        <Image
-          style={styles.congratsImage}
-          resizeMode="cover"
-          source={require('../../assets/images/PlantWatering1.5.png')}
+          </Text>
+      </View>
+      
+         <Image
+          style={styles.congratsImage1}
+          resizeMode="contain"
+          source={require('../../assets/images/TreeDefault.png')}
         />
-        <Button
+       <Button
           style={styles.congratsBtn}
           label={LanguageTranslation('ACTION_COMPLETION_BUTTON', language[0])}
           onPress={handleSubmit}

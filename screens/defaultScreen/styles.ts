@@ -9,6 +9,11 @@ export const styles = StyleSheet.create({
     marginTop: 25,
     backgroundColor: Colors.boldBlue,
   },
+  congratsMaindefault:{
+ flex: 1,
+    marginTop: 25,
+    backgroundColor: Colors.warmNeutralGround,
+  },
   MoreInfoText: {
     color: Colors.boldBlue,
     fontFamily: "gilroy-bold",
@@ -21,13 +26,30 @@ export const styles = StyleSheet.create({
     color: Colors.warmNaturalType,
     textAlign: "center",
   },
+    congratsHeaderTitle1: {
+    marginTop: 45,
+    color: Colors.newGroundGreen,
+    textAlign: "center",
+  },
   congratsDescription: {
     color: Colors.warmNaturalType,
     paddingHorizontal: 26,
     marginTop: 20,
   },
+    congratsDescription1: {
+    color: Colors.black,
+    // paddingHorizontal: 26,
+    marginTop: 20,
+    textAlign:'center'
+    
+  },
   congratsImage: {
     height: 450,
+    width: "100%",
+    marginTop: 26,
+  },
+   congratsImage1: {
+    height: 400,
     width: "100%",
     marginTop: 26,
   },
