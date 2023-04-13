@@ -294,22 +294,22 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     navigation.navigate("ActionFirstScreen", { idValue: item });
     analytics.track("filter_pressed_home_screen", {
       filter_name: item,
-      filter_screen: "Home Screen",
+      filter_screen: "home_tab",
     });
     analytics?.getPeople()?.set({
       filter_name: item,
-      filter_screen: "Home Screen",
+      filter_screen: "home_tab",
     });
     Segment?.cio?.track(loggedInUserId, {
       name: "filter_pressed_home_screen",
       data: {
         filter_name: item,
-        filter_screen: "Home Screen",
+        filter_screen: "home_tab",
       },
     });
     Segment?.cio?.identify(loggedInUserId, {
       filter_name: item,
-      filter_screen: "Home Screen",
+      filter_screen: "home_tab",
       email: loggedInUserEmail,
     });
   };

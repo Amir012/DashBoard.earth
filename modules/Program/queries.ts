@@ -1623,6 +1623,7 @@ query{
         langCode
         name
       }
+      name
     }
   }
 }
