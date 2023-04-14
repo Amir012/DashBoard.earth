@@ -33,14 +33,14 @@ const TagsComponent: React.FC<Props> = ({
 
   useEffect(() => {
     if (data?.dataTags?.nodes?.length > 0) {
-      setNumColumns(
-        Math.round((data?.dataTags?.nodes).length / 2)
-      );
+      setNumColumns(Math.round((data?.dataTags?.nodes).length / 2));
     }
   }, [data]);
 
   const getSelectedTags = (item: any) => {
-    const exist = dataTagsList?.find((val: any) => val === item?.localeStrings?.name);
+    const exist = dataTagsList?.find(
+      (val: any) => val === item?.localeStrings?.name
+    );
     return exist ? true : false;
   };
   return (
@@ -64,18 +64,16 @@ const TagsComponent: React.FC<Props> = ({
             showsHorizontalScrollIndicator={false}
             data={data?.dataTags?.nodes}
             renderItem={({ item }: any) => (
-              <TouchableOpacity onPress={() => handleCategory(item)}>              
-                  <View style={styles.platormStyle}>
-                    <Text
-                      style={
-                        getSelectedTags(item)
-                          ? styles.selectedtags
-                          : styles.tags
-                      }
-                    >
-                      {item?.localeStrings?.name?.split("-")[1]}
-                    </Text>
-                  </View>
+              <TouchableOpacity onPress={() => handleCategory(item)}>
+                <View style={styles.platormStyle}>
+                  <Text
+                    style={
+                      getSelectedTags(item) ? styles.selectedtags : styles.tags
+                    }
+                  >
+                    {item?.localeStrings?.name?.split("-")[1]}
+                  </Text>
+                </View>
               </TouchableOpacity>
             )}
           />
@@ -97,13 +95,13 @@ const TagsComponent: React.FC<Props> = ({
                   handleCategory(item);
                 }}
               >
-                  <View
-                    style={[
-                      getSelectedTags(item) ? styles.selectedtags : styles.tags,
-                    ]}
-                  >
-                    <Text style={{}}>{item?.dataTags?.split("-")[1]}</Text>
-                  </View>
+                <View
+                  style={[
+                    getSelectedTags(item) ? styles.selectedtags : styles.tags,
+                  ]}
+                >
+                  <Text style={{}}>{item?.dataTags?.split("-")[1]}</Text>
+                </View>
               </TouchableOpacity>
             )}
           />
