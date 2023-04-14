@@ -217,7 +217,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
           setDisabledMe(false);
         });
     }
-    NotificationPermision();
+    // NotificationPermision();
   };
 
   const NotificationPermision = async () => {

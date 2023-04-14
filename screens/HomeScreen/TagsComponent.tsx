@@ -24,10 +24,9 @@ const TagsComponent: React.FC<Props> = ({
   const { data, error, loading } = useQuery(DATA_TAGS, {
     fetchPolicy: "cache-and-network",
   });
-
   const handleCategory = (item: any) => {
-    setSelectedCategory(item?.localeStrings?.name);
-    onPress(item?.localeStrings?.name);
+    setSelectedCategory(item?.name);
+    onPress(item?.name);
   };
   const [numColumns, setNumColumns] = useState(1);
 
@@ -38,9 +37,7 @@ const TagsComponent: React.FC<Props> = ({
   }, [data]);
 
   const getSelectedTags = (item: any) => {
-    const exist = dataTagsList?.find(
-      (val: any) => val === item?.localeStrings?.name
-    );
+    const exist = dataTagsList?.find((val: any) => val === item?.name);
     return exist ? true : false;
   };
   return (

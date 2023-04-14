@@ -294,22 +294,22 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     navigation.navigate("ActionFirstScreen", { idValue: item });
     analytics.track("filter_pressed_home_screen", {
       filter_name: item,
-      filter_screen: "Home Screen",
+      filter_screen: "home_tab",
     });
     analytics?.getPeople()?.set({
       filter_name: item,
-      filter_screen: "Home Screen",
+      filter_screen: "home_tab",
     });
     Segment?.cio?.track(loggedInUserId, {
       name: "filter_pressed_home_screen",
       data: {
         filter_name: item,
-        filter_screen: "Home Screen",
+        filter_screen: "home_tab",
       },
     });
     Segment?.cio?.identify(loggedInUserId, {
       filter_name: item,
-      filter_screen: "Home Screen",
+      filter_screen: "home_tab",
       email: loggedInUserEmail,
     });
   };
@@ -514,30 +514,31 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     if (!__DEV__) {
       try {
         token = (await Notifications?.getDevicePushTokenAsync()).data;
+        if (token) {
+          if (permission?.status === "granted") {
+            analytics.getPeople().set({ notifications_setting: "yes" });
+            Segment?.cio?.identify(loggedInUserId, {
+              notifications_setting: "yes",
+              push_token: token || "",
+              email: loggedInUserEmail,
+            });
+            if (token !== "") {
+              Segment?.cio?.addDevice(loggedInUserId, token, platform, {
+                primary: true,
+              });
+            }
+          } else if (permission?.status === "denied") {
+            analytics.getPeople().set({ notifications_setting: "no" });
+            Segment?.cio?.identify(loggedInUserId, {
+              notifications_setting: "no",
+              push_token: token || "",
+              email: loggedInUserEmail,
+            });
+          }
+        }
       } catch (error) {}
     }
-    if (token) {
-      if (permission?.status === "granted") {
-        analytics.getPeople().set({ notifications_setting: "yes" });
-        Segment?.cio?.identify(loggedInUserId, {
-          notifications_setting: "yes",
-          push_token: token || "",
-          email: loggedInUserEmail,
-        });
-        if (token !== "") {
-          Segment?.cio?.addDevice(loggedInUserId, token, platform, {
-            primary: true,
-          });
-        }
-      } else if (permission?.status === "denied") {
-        analytics.getPeople().set({ notifications_setting: "no" });
-        Segment?.cio?.identify(loggedInUserId, {
-          notifications_setting: "no",
-          push_token: token || "",
-          email: loggedInUserEmail,
-        });
-      }
-    }
+
     global.onBoardingNotification = false;
   };
 
