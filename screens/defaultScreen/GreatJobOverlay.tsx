@@ -112,32 +112,33 @@ const GreatJobOverlay: React.FC<Props> = ({ navigation, route }) => {
     // </Screen>
 
     <ScrollView style={styles.greatJobOverlayBackground}>
-      <View style={styles.greatJobOverlay}>
-        <Text style={styles.greatJobOverlayHeaderTitle}>
-          {LanguageTranslation("COMPLETED_ACTION_SCREEN_TITLE", language)}
-        </Text>
-        <Text style={styles.did_You_Know}>
-          {LanguageTranslation("ACTION_COMPLETION_TITLE", language)}
-        </Text>
-        <Markdown style={GreatJobOverlayMdStyles}>
-          {data?.localeStrings?.completionRichText ||
+    
+        <View style={styles.greatJobOverlay}>
+          <Text style={styles.greatJobOverlayHeaderTitle}>
+            {LanguageTranslation("COMPLETED_ACTION_SCREEN_TITLE", language)}
+          </Text>
+          <Markdown style={GreatJobOverlayMdStyles}>
+            
+            {data?.localeStrings?.completionRichText ||
             `1.Making LA seven degrees cooler
             \n2.Securing a safe and abundant local water supply
             \n3.Safeguarding LA’s status as a biodiversity hotspot
             \n4.Diverting 95% of all landfill waste`}
-        </Markdown>
-        <View style={styles.greatJobOverlayBottomContent}>
-          <Button
-            labelStyle={{ textTransform: "none" }}
-            style={{ backgroundColor: Colors.lightGreen }}
-            label={LanguageTranslation(
-              "COMPLETED_ACTION_SCREEN_BUTTON",
-              language
-            )}
-            onPress={handleGetStarted}
-          />
+          </Markdown>
+          <View style={styles.greatJobOverlayBottomContent}>
+            <Button
+              labelStyle={{ textTransform: "none" }}
+              style={{ backgroundColor: Colors.lightGreen }}
+              label={LanguageTranslation(
+                "COMPLETED_ACTION_SCREEN_BUTTON",
+                language
+              )}
+              onPress={handleGetStarted}
+            />
+          </View>
         </View>
-      </View>
+   
+  
       <Image style={styles.Overlay_Image} source={images.graetJob} />
     </ScrollView>
   );
