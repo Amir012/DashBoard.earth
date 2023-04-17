@@ -228,6 +228,17 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
       setActionList(trackActions);
     }
   };
+  const [filterdstatus, setfilterdstatus] = useState();
+  useEffect(() => {
+    const filteredData = actionList?.filter((item: any) => {
+      if (item?.action?.userActions?.nodes?.length > 0) {
+        allActionList?.trackActions?.nodes.pop(item);
+        return false;
+      }
+      return true;
+    });
+    setfilterdstatus(filteredData);
+  }, [actionList]);
   useEffect(() => {
     setUserID(loggedInUserId);
     (async () => {
@@ -721,7 +732,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
           </View>
           <TreeListComponent
             allActionLoading={allActionLoading}
-            tracksList={actionList}
+            tracksList={filterdstatus}
             navigation={navigation}
             screen={"HomeScreen"}
           />
