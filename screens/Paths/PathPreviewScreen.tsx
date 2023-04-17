@@ -68,7 +68,6 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
   const [createUserMembershipFortrack] = useMutation(ADD_USER_TO_PROGRAM, {});
   const [createGroupMembership] = useMutation(ADD_GROUP_MEMBERSHIP, {});
   const SetBranchDeepLink = useSetRecoilState(hasBranchDeepLink);
-
   React.useEffect(() => {
     if (
       GroupsData?.groups?.nodes?.length > 0 &&
@@ -198,7 +197,18 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
             setDeepLinkModal(true);
           } else {
             setDeepLinkModal(false);
-            navigation.replace("ProgramCongrats", { data: Data });
+            navigation.replace("Root", {
+              screen: LanguageTranslation("NAVBAR_ME_BUTTON", language) || "Me",
+              params:{
+                screen:"ProgramsDetail",
+                params:{
+                  ownerId: Data?.ownerId,
+                  trackId: Data?.id,
+                  trackItem: Data,
+                  previousScreen: "ProgramCongrats",
+                }
+              }
+            });
           }
           33;
         })

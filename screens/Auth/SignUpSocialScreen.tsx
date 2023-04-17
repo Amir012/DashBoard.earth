@@ -699,7 +699,6 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         bounces={false}
         showsVerticalScrollIndicator={false}
       >
-        <Header customBack={() => navigation.pop()} showBackButton />
         <TitleText
           style={{
             textTransform: "capitalize",

@@ -6,4 +6,5 @@ export const images = {
   actionDeactive: require('./ActionDeactive.png'),
   clockIcon: require('./clockIcon.png'),
   backIcon: require('./back-icon.png'),
+  graetJob: require('../images/greatjoboverlay.png')
 };
