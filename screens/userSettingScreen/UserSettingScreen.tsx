@@ -159,7 +159,7 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
     AsyncStorage.removeItem(ACCESS_TOKEN).then(() => {
       navigation.reset({
         index: 0,
-        routes: [{ name: "OnboardingScreenFirst" }],
+        routes: [{ name: "SignUpSocialScreen" }],
       });
       client.writeQuery({
         query: IS_LOGGED_IN,
