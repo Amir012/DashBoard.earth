@@ -1,5 +1,5 @@
 import React, { useCallback } from "react";
-import { ScrollView, View, Image,Text } from "react-native";
+import { ScrollView, View, Image, Text, ImageBackground } from "react-native";
 import Header from "components/Header";
 import Button from "components/Button";
 import Colors from "constants/Colors";
@@ -111,16 +111,19 @@ const GreatJobOverlay: React.FC<Props> = ({ navigation, route }) => {
     //   </ScrollView>
     // </Screen>
 
-    <ScrollView style={styles.greatJobOverlayBackground}>
-    
+    <ImageBackground
+      resizeMode="cover"
+      style={{ flex: 1, width: "100%", height: "100%" }}
+      source={images.graetJob}
+    >
+      <ScrollView>
         <View style={styles.greatJobOverlay}>
           <Text style={styles.greatJobOverlayHeaderTitle}>
             {LanguageTranslation("COMPLETED_ACTION_SCREEN_TITLE", language)}
           </Text>
           <Markdown style={GreatJobOverlayMdStyles}>
-            
             {data?.localeStrings?.completionRichText ||
-            `1.Making LA seven degrees cooler
+              `1.Making LA seven degrees cooler
             \n2.Securing a safe and abundant local water supply
             \n3.Safeguarding LA’s status as a biodiversity hotspot
             \n4.Diverting 95% of all landfill waste`}
@@ -137,10 +140,8 @@ const GreatJobOverlay: React.FC<Props> = ({ navigation, route }) => {
             />
           </View>
         </View>
-   
-  
-      <Image style={styles.Overlay_Image} source={images.graetJob} />
-    </ScrollView>
+      </ScrollView>
+    </ImageBackground>
   );
 };
 

@@ -47,7 +47,7 @@ import {
 } from "screens/Auth/component/AnalyticsFunction";
 import { useSegment } from "hooks/useSegment";
 import OnboardingScreenFirst from "screens/OnboardingScreens/OnboardingScreenFirst";
-import SignInScreen from "screens/Auth/SignIn";
+import SignUpSocialScreen from "screens/Auth/SignUpSocialScreen";
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -416,7 +416,7 @@ export const MainNavigation = ({ navigation }) => {
               {signUpUser === "true" ? (
                 navigteToSignUp()
               ) : (
-                <SignInScreen {...{ navigation}}/>
+                <SignUpSocialScreen {...{ navigation}}/>
                 // <OnboardingScreenFirst {...{ navigation }} />//OnboardingWelcome
               )}
             </>

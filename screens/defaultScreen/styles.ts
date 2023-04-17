@@ -71,15 +71,11 @@ export const styles = StyleSheet.create({
   },
 
   // Great Job Overlay
-  greatJobOverlayBackground: {
-    backgroundColor: Colors.secondrySkyGround,
-    width: "100%",
-    height: "100%",
-  },
+
   greatJobOverlay: {
     paddingHorizontal: 30,
     marginTop: 30,
-    zIndex: 1,
+    
   },
   greatJobOverlayHeaderTitle: {
     ...Typography.HeadingMedium,
@@ -110,16 +106,10 @@ export const styles = StyleSheet.create({
   greatJobOverlayBottomContent: {
     width: "100%",
     alignItems: "center",
-    marginTop: 30,
+    marginVertical: 30,
     paddingHorizontal: 25,
   },
-  Overlay_Image: {
-    width: "100%",
-    resizeMode: "contain",
-    position: "absolute",
-    top: 160,
-    zIndex: 0,
-  },
+
 
   // Nice Job Modal
   niceJobModalContainer: {

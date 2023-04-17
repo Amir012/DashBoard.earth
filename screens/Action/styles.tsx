@@ -49,7 +49,6 @@ export const styles = StyleSheet.create({
     padding:5
   },
   actions: {
-    fontWeight: "800",
     paddingBottom:8,
     ...Typography.HomeScreen_heading,
     // fontFamily:'Lato',
