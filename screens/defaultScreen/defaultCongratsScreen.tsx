@@ -94,16 +94,17 @@ const DefaultCongratsScreen: React.FC<Props> = ({ route, navigation }) => {
             {LanguageTranslation("ACTION_COMPLETION_SUBTITLE", language[0])}
           </Text>
         </View>
-        <Image
-          style={styles.congratsImage1}
-          resizeMode="contain"
-          source={require("../../assets/images/TreeDefault.png")}
-        />
         <Button
           style={styles.congratsBtn}
           label={LanguageTranslation("ACTION_COMPLETION_BUTTON", language[0])}
           onPress={handleSubmit}
         />
+        <Image
+          style={styles.congratsImage1}
+          resizeMode="contain"
+          source={require("../../assets/images/TreeDefault.png")}
+        />
+        
       </ScrollView>
     </View>
   );

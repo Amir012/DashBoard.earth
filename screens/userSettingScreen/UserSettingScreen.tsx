@@ -1,34 +1,39 @@
-import React, { useEffect, useState, useCallback } from 'react';
+import React, { useEffect, useState, useCallback } from "react";
 import {
   View,
   Text,
   TouchableOpacity,
   ImageBackground,
   Linking,
-} from 'react-native';
-import { ScrollView } from 'react-native-gesture-handler';
-import { styles } from './styles';
-import { analytics } from 'services/analytics';
-import { useSegment } from 'hooks/useSegment';
-import * as Updates from 'expo-updates';
-import { termsURI, EsTermsURI } from 'services/links';
-import { IS_LOGGED_IN } from 'modules/Auth';
-import { useRecoilValue, useResetRecoilState } from 'recoil';
-import { BranchParamsList, LanguageData, LoggedInUserEmail, LoggedInUserId } from 'services/state';
-import { LanguageTranslation } from 'utils/LanguageData';
-import CustomBackButton from 'screens/youScreen/components/CustomBackButton';
-import SettingButton from './components/SettingButton';
-import { ACCESS_TOKEN } from 'services/storage';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import * as Localization from 'expo-localization';
-import Button from 'components/Button';
-import RegularText from 'components/RegularText';
-import { useApolloClient } from '@apollo/client';
-import CustomLanguageButton from './components/CustomLanguageButton';
-import CustomNotificationPreferenceButton from './components/CustomNotificationPreferenceButton';
+} from "react-native";
+import { ScrollView } from "react-native-gesture-handler";
+import { styles } from "./styles";
+import { analytics } from "services/analytics";
+import { useSegment } from "hooks/useSegment";
+import * as Updates from "expo-updates";
+import { termsURI, EsTermsURI } from "services/links";
+import { IS_LOGGED_IN } from "modules/Auth";
+import { useRecoilValue, useResetRecoilState } from "recoil";
+import {
+  BranchParamsList,
+  LanguageData,
+  LoggedInUserEmail,
+  LoggedInUserId,
+} from "services/state";
+import { LanguageTranslation } from "utils/LanguageData";
+import CustomBackButton from "screens/youScreen/components/CustomBackButton";
+import SettingButton from "./components/SettingButton";
+import { ACCESS_TOKEN } from "services/storage";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import * as Localization from "expo-localization";
+import Button from "components/Button";
+import RegularText from "components/RegularText";
+import { useApolloClient } from "@apollo/client";
+import CustomLanguageButton from "./components/CustomLanguageButton";
+import CustomNotificationPreferenceButton from "./components/CustomNotificationPreferenceButton";
 
 interface Props {
-  navigation: any
+  navigation: any;
 }
 
 const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
@@ -40,21 +45,21 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
   const [handlePopUp, setHandlePopUp] = useState(false);
   const BranchParams = useResetRecoilState(BranchParamsList);
   const languages = useRecoilValue(LanguageData);
-  const [language, setLanguage] = useState('');
+  const [language, setLanguage] = useState("");
   useEffect(() => {
     (async () => {
-      const localStoreLanguage = await AsyncStorage.getItem('Language');
+      const localStoreLanguage = await AsyncStorage.getItem("Language");
       if (localStoreLanguage) {
         setLanguage(localStoreLanguage);
       } else {
         const { locale } = await Localization.getLocalizationAsync();
         const spanish = locale.substring(0, 2);
-        if (spanish === 'es') {
-          await AsyncStorage.setItem('Language', 'es-mx');
-          setLanguage('es-mx');
+        if (spanish === "es") {
+          await AsyncStorage.setItem("Language", "es-mx");
+          setLanguage("es-mx");
         } else {
-          await AsyncStorage.setItem('Language', 'en-us');
-          setLanguage('en-us');
+          await AsyncStorage.setItem("Language", "en-us");
+          setLanguage("en-us");
         }
       }
     })();
@@ -62,52 +67,54 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
 
   const handleEnglish = () => {
     (async () => {
-      await AsyncStorage.setItem('Language', 'en-us');
-      analytics.track('language_selected_settings', {
-        'language_code': 'en-us',
+      await AsyncStorage.setItem("Language", "en-us");
+      analytics.track("language_selected_settings", {
+        language_code: "en-us",
       });
       analytics.getPeople()?.set({
-        'language_code': 'en-us',
+        language_code: "en-us",
       });
       Segment?.cio?.identify(loggedInUserId, {
-        'language_code': 'en-us',
-        email: loggedInUserEmail
+        language_code: "en-us",
+        email: loggedInUserEmail,
       });
       Segment?.cio?.track(loggedInUserId, {
-        name: 'language_selected_settings', data: {
-          'language_code': 'en-us',
-        }
+        name: "language_selected_settings",
+        data: {
+          language_code: "en-us",
+        },
       });
-      setLanguage('en-us');
+      setLanguage("en-us");
       navigation.reset({
         index: 0,
-        routes: [{ name: 'Loading' }],
-      });    
+        routes: [{ name: "Loading" }],
+      });
     })();
   };
   const handleSpenish = () => {
     (async () => {
-      await AsyncStorage.setItem('Language', 'es-mx');
-      analytics.track('language_selected_settings', {
-        'language_code': 'es-mx',
+      await AsyncStorage.setItem("Language", "es-mx");
+      analytics.track("language_selected_settings", {
+        language_code: "es-mx",
       });
       analytics.getPeople().set({
-        'language_code': 'es-mx',
+        language_code: "es-mx",
       });
       Segment?.cio?.identify(loggedInUserId, {
-        'language_code': 'es-mx',
-        email: loggedInUserEmail
+        language_code: "es-mx",
+        email: loggedInUserEmail,
       });
       Segment?.cio?.track(loggedInUserId, {
-        name: 'language_selected_settings', data: {
-          'language_code': 'es-mx',
-        }
+        name: "language_selected_settings",
+        data: {
+          language_code: "es-mx",
+        },
       });
-      setLanguage('es-mx');
+      setLanguage("es-mx");
       navigation.reset({
         index: 0,
-        routes: [{ name: 'Loading' }],
-      });     
+        routes: [{ name: "Loading" }],
+      });
     })();
   };
 
@@ -115,18 +122,18 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
     navigation.goBack();
   };
   const handleTermsLinkPress = () => {
-    navigation.navigate('WebView', {
-      uri: language == 'es-mx' ? EsTermsURI : termsURI,
+    navigation.navigate("WebView", {
+      uri: language == "es-mx" ? EsTermsURI : termsURI,
     });
   };
   const handleResetPasswordNavigation = () => {
-    navigation.navigate('ResetPasswordScreen');
+    navigation.navigate("ResetPasswordScreen");
   };
   const handleDeleteAccountNavigation = () => {
-    navigation.navigate('AccountDeletionScreen');
+    navigation.navigate("AccountDeletionScreen");
   };
   const handleFormDownload = () => {
-    navigation.navigate('FormDownload');
+    navigation.navigate("FormDownload");
   };
   const handleNotNow = () => {
     setHandlePopUp(false);
@@ -136,20 +143,23 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
     setHandlePopUp(false);
   };
   const handleUserDetail = () => {
-    navigation.navigate('UserAccountDetails');
+    navigation.navigate("UserAccountDetails");
   };
   const handleLogout = async () => {
-    analytics.track('logout', { 'logged in': false });
-    if(loggedInUserId){
-      Segment?.cio?.track(loggedInUserId, { name: 'logout', data: { 'logged in': false } });
+    analytics.track("logout", { "logged in": false });
+    if (loggedInUserId) {
+      Segment?.cio?.track(loggedInUserId, {
+        name: "logout",
+        data: { "logged in": false },
+      });
     }
-    AsyncStorage.removeItem('pagination');
-    AsyncStorage.removeItem('ADDRESS');
-    AsyncStorage.removeItem('USER_ID');
+    AsyncStorage.removeItem("pagination");
+    AsyncStorage.removeItem("ADDRESS");
+    AsyncStorage.removeItem("USER_ID");
     AsyncStorage.removeItem(ACCESS_TOKEN).then(() => {
       navigation.reset({
         index: 0,
-        routes: [{ name: 'OnboardingScreenFirst' }],
+        routes: [{ name: "OnboardingScreenFirst" }],
       });
       client.writeQuery({
         query: IS_LOGGED_IN,
@@ -163,7 +173,7 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
       analytics.reset();
     });
   };
-  
+
   return (
     <View style={styles.settingMain}>
       <ScrollView
@@ -177,18 +187,18 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
           onPress={handleBackNavigation}
         />
         <Text style={styles.userSettingTitle}>
-          {LanguageTranslation('SETTINGS_CAP', languages)}
+          {LanguageTranslation("SETTINGS_CAP", languages)}
         </Text>
         <ImageBackground
           style={styles.userSettingBackImg}
-          source={require('../../assets/images/YouBackground.png')}
+          source={require("../../assets/images/YouBackground.png")}
         >
           <View style={{ marginTop: 40 }}>
             <SettingButton
-              title={LanguageTranslation('ACCOUNT_DETAILS', languages)}
+              title={LanguageTranslation("ACCOUNT_DETAILS", languages)}
               onPress={handleUserDetail}
               description={LanguageTranslation(
-                'ACCOUNT_DETAILS_SUBTITLE',
+                "ACCOUNT_DETAILS_SUBTITLE",
                 languages
               )}
             />
@@ -206,27 +216,21 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
           />
           <SettingButton
             onPress={handleDeleteAccountNavigation}
-            title={LanguageTranslation('DELETE_ACCOUNT', languages)}
-            description={LanguageTranslation(
-              'DELETE_ACCOUNT_TEXT',
-              languages
-            )}
+            title={LanguageTranslation("DELETE_ACCOUNT", languages)}
+            description={LanguageTranslation("DELETE_ACCOUNT_TEXT", languages)}
           />
           <SettingButton
             onPress={handleResetPasswordNavigation}
-            title={LanguageTranslation('RESET_PASSWORD', languages)}
+            title={LanguageTranslation("RESET_PASSWORD", languages)}
             description={LanguageTranslation(
-              'RESET_YOUR_PASSWORD_TEXT',
+              "RESET_YOUR_PASSWORD_TEXT",
               languages
             )}
           />
           <SettingButton
             onPress={handleFormDownload}
-            title={LanguageTranslation('FORMS_DOWNLOAD_CAP', languages)}
-            description={LanguageTranslation(
-              'FORM_DOWNLOAD_TEXT',
-              languages
-            )}
+            title={LanguageTranslation("FORMS_DOWNLOAD_CAP", languages)}
+            description={LanguageTranslation("FORM_DOWNLOAD_TEXT", languages)}
           />
           <TouchableOpacity
             onPress={handleTermsLinkPress}
@@ -234,14 +238,14 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
           >
             <RegularText style={styles.settingTermsLinkText}>
               {LanguageTranslation(
-                'TERMS_CONDITIONS_PRIVACY_POLICY',
+                "TERMS_CONDITIONS_PRIVACY_POLICY",
                 languages
               )}
             </RegularText>
           </TouchableOpacity>
           <Button
             style={styles.settingLogoutBtn}
-            label={LanguageTranslation('LOGOUT', languages)}
+            label={LanguageTranslation("LOGOUT", languages)}
             onPress={handleLogout}
           />
         </ImageBackground>

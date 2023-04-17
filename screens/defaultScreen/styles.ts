@@ -9,8 +9,8 @@ export const styles = StyleSheet.create({
     marginTop: 25,
     backgroundColor: Colors.boldBlue,
   },
-  congratsMaindefault:{
- flex: 1,
+  congratsMaindefault: {
+    flex: 1,
     marginTop: 25,
     backgroundColor: Colors.warmNeutralGround,
   },
@@ -26,7 +26,7 @@ export const styles = StyleSheet.create({
     color: Colors.warmNaturalType,
     textAlign: "center",
   },
-    congratsHeaderTitle1: {
+  congratsHeaderTitle1: {
     marginTop: 45,
     color: Colors.newGroundGreen,
     textAlign: "center",
@@ -36,28 +36,25 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 26,
     marginTop: 20,
   },
-    congratsDescription1: {
+  congratsDescription1: {
     color: Colors.black,
     // paddingHorizontal: 26,
     marginTop: 20,
-    textAlign:'center'
-    
+    textAlign: "center",
   },
   congratsImage: {
     height: 450,
     width: "100%",
     marginTop: 26,
   },
-   congratsImage1: {
+  congratsImage1: {
     height: 400,
     width: "100%",
-    marginTop: 26,
   },
   congratsBtn: {
     backgroundColor: Colors.activeButtonColor,
-    marginTop: 40,
+    marginTop: 90,
     marginHorizontal: 29,
-    marginBottom: 62,
     alignSelf: "center",
   },
 
@@ -76,12 +73,13 @@ export const styles = StyleSheet.create({
   // Great Job Overlay
   greatJobOverlayBackground: {
     backgroundColor: Colors.secondrySkyGround,
-    flex: 1,
     width: "100%",
+    height: "100%",
   },
   greatJobOverlay: {
     paddingHorizontal: 30,
-    paddingVertical: 30,
+    marginTop: 30,
+    zIndex: 1,
   },
   greatJobOverlayHeaderTitle: {
     ...Typography.HeadingMedium,
@@ -112,10 +110,16 @@ export const styles = StyleSheet.create({
   greatJobOverlayBottomContent: {
     width: "100%",
     alignItems: "center",
-    marginVertical: 30,
+    marginTop: 30,
     paddingHorizontal: 25,
   },
-  Overlay_Image:{ width: "100%", height: 350, resizeMode: "contain",},
+  Overlay_Image: {
+    width: "100%",
+    resizeMode: "contain",
+    position: "absolute",
+    top: 160,
+    zIndex: 0,
+  },
 
   // Nice Job Modal
   niceJobModalContainer: {
@@ -308,11 +312,11 @@ export const GreatJobOverlayMdStyles = StyleSheet.create({
     marginBottom: 0,
   },
   list_item: {
-    color: 'black',
-    paddingVertical: 10
+    color: "black",
+    paddingVertical: 10,
   },
   bullet_list: {
-    marginVertical: 10
+    marginVertical: 10,
   },
   body: {
     ...Typography.Bodyregular,
