@@ -28,7 +28,17 @@ const DefaultCongratsScreen: React.FC<Props> = ({ route, navigation }) => {
             screen: global.navigation_tap,
           },
         });
-      } else if (
+      }
+      else if (global.navigation_tap === "ActionFirstScreen") {
+        alert(global.navigation_tap)
+        navigation.replace("Root", {
+          screen: LanguageTranslation("NAVBAR_ACTIONS_BUTTON", language) || "Actions",
+          params: {
+            screen: "ActionFirstScreen",
+          },
+        });
+      }
+      else if (
         global.navigation_tap === "PathDiscoverScreen" ||
         global.Programsdetail_navigation === "ProgramsDetail"
       ) {
@@ -104,7 +114,7 @@ const DefaultCongratsScreen: React.FC<Props> = ({ route, navigation }) => {
           resizeMode="contain"
           source={require("../../assets/images/TreeDefault.png")}
         />
-        
+
       </ScrollView>
     </View>
   );
