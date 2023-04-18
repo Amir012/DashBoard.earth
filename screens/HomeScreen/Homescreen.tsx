@@ -231,15 +231,21 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const [filterdstatus, setfilterdstatus] = useState([]);
   useEffect(() => {
     let array:any = [];
-    actionList?.map((item: any) => 
-      item?.action?.userActions?.nodes?.filter((data: any) => {
-        if (data?.complete !== true) {
-          array.push(item);
-        }
-      })
-    );
+    actionList?.map((item: any) => {
+      if(item?.action?.userActions?.nodes?.length>0){
+        item?.action?.userActions?.nodes?.filter((data: any) => {
+          if (data?.complete !== true) {
+            array.push(item);
+          }
+      }) 
+      }
+      else{
+        array.push(item)
+      }
+  });
     setfilterdstatus([...array]);
   }, [actionList]);
+  // console.log(filterdstatus)
   useEffect(() => {
     setUserID(loggedInUserId);
     (async () => {
