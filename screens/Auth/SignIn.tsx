@@ -74,7 +74,7 @@ import {
 import LoadingButton from "components/LoadinButton";
 import { CREATE_MEMBERSHIP_MUTATION, GET_ORGANIZATION } from "modules/Actions";
 import { actionItemAnalytics } from "./component/AnalyticsFunction";
-import BackBold from "../../assets/svg/BackBold.svg";
+import global from "../../services/global";
 interface Props {
   navigation: any;
 }
@@ -111,6 +111,10 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
     }
   );
 
+  useEffect(() => {
+    global.onBoardingNotification = true;
+  }, []);
+  
   const signUpEvent = (eventName: any, source: any) => {
     analytics.track(eventName, {
       authentication_source: source,
