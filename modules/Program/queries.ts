@@ -2008,6 +2008,7 @@ export const GET_All_Track_and_Action = gql`
     }
     tracks(
       orderBy: FEED_ORDER_ASC
+      condition:{hideFromSearch:false}
       filter: {
         or: [
           { isBounds: { equalTo: false } }
