@@ -92,14 +92,14 @@ function ActionsNavigator({ navigation, route, ...others }) {
           headerShown: false,
         }}
       />
-      <ActionsStack.Screen
+      {/* <ActionsStack.Screen
         name='DefaultCongratsScreen'
         component={DefaultCongratsScreen}
         options={{
           gestureEnabled: false,
           headerShown: false,
         }}
-      />
+      /> */}
       <ActionsStack.Screen
         name='CompostMoreInfo'
         component={CompostMoreInfo}
