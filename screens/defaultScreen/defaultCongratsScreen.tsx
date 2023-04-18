@@ -30,7 +30,6 @@ const DefaultCongratsScreen: React.FC<Props> = ({ route, navigation }) => {
         });
       }
       else if (global.navigation_tap === "ActionFirstScreen") {
-        alert(global.navigation_tap)
         navigation.replace("Root", {
           screen: LanguageTranslation("NAVBAR_ACTIONS_BUTTON", language) || "Actions",
           params: {
