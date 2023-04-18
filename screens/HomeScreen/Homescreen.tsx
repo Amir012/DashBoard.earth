@@ -228,16 +228,17 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
       setActionList(trackActions);
     }
   };
-  const [filterdstatus, setfilterdstatus] = useState();
+  const [filterdstatus, setfilterdstatus] = useState([]);
   useEffect(() => {
-    const filteredData = actionList?.filter((item: any) => {
-      if (item?.action?.userActions?.nodes?.length > 0) {
-        allActionList?.trackActions?.nodes.pop(item);
-        return false;
-      }
-      return true;
-    });
-    setfilterdstatus(filteredData);
+    let array:any = [];
+    actionList?.map((item: any) => 
+      item?.action?.userActions?.nodes?.filter((data: any) => {
+        if (data?.complete !== true) {
+          array.push(item);
+        }
+      })
+    );
+    setfilterdstatus([...array]);
   }, [actionList]);
   useEffect(() => {
     setUserID(loggedInUserId);
@@ -500,7 +501,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     let platform: any = Platform.OS;
     try {
       permission = await Notifications?.requestPermissionsAsync();
-    } catch (error) {}
+    } catch (error) { }
     if (permission?.status === "granted") {
       analytics.track("notification_setting", {
         notifications_setting: "yes",
@@ -547,7 +548,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
             });
           }
         }
-      } catch (error) {}
+      } catch (error) { }
     }
 
     global.onBoardingNotification = false;

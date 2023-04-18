@@ -1866,7 +1866,7 @@ export const GET_ALL_ACTIONS = gql`
           userActions(
             first: 2
             orderBy: UPDATED_AT_DESC
-            condition: { userId: $userId,verified: true }
+            condition: { userId: $userId}
           ) {
             totalCount
             nodes {
