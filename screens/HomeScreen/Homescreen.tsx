@@ -234,8 +234,11 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     actionList?.map((item: any) => {
       if(item?.action?.userActions?.nodes?.length>0){
         item?.action?.userActions?.nodes?.filter((data: any) => {
-          if (data?.complete !== true) {
+          if (data?.complete ===false) {
             array.push(item);
+          }
+          else if(data?.complete===true){
+            array.pop(item)
           }
       }) 
       }
