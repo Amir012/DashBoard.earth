@@ -217,63 +217,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
           setDisabledMe(false);
         });
     }
-    // NotificationPermision();
   };
-
-  const NotificationPermision = async () => {
-    let permission: any;
-    let token: any;
-    let platform: any = Platform.OS;
-    try {
-      permission = await Notifications.requestPermissionsAsync();
-      token = (await Notifications.getDevicePushTokenAsync()).data;
-    } catch (error) {
-      //There is nothing to do for this case till now
-    }
-    if (permission?.status === "granted") {
-      analytics.getPeople().set({
-        push_token: token || "",
-        notifications_setting: "yes",
-      });
-      analytics.track("notification_setting", {
-        notifications_setting: "yes",
-      });
-      Segment?.cio?.track(loggedInUserId, {
-        name: "notification_setting",
-        data: {
-          notifications_setting: "yes",
-        },
-      });
-      Segment?.cio?.identify(loggedInUserId, {
-        notifications_setting: "yes",
-        push_token: token || "",
-        email: loggedInUserEmail,
-      });
-      Segment?.cio?.addDevice(loggedInUserId, token, platform, {
-        primary: true,
-      });
-    } else if (permission?.status === "denied") {
-      analytics.getPeople().set({
-        push_token: token || "",
-        notifications_setting: "no",
-      });
-      analytics.track("notification_setting", {
-        notifications_setting: "no",
-      });
-      Segment?.cio?.track(loggedInUserId, {
-        name: "notification_setting",
-        data: {
-          notifications_setting: "no",
-        },
-      });
-      Segment?.cio?.identify(loggedInUserId, {
-        notifications_setting: "no",
-        push_token: token || "",
-        email: loggedInUserEmail,
-      });
-    }
-  };
-
   const handleBack = () => {
     if (
       ParamsList.trackId &&

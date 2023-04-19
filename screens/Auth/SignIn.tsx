@@ -390,6 +390,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
         setPartnerTrackAvaiable(false);
       }
       setLoading(false);
+      global.onBoardingNotification === true
       navigation.replace("Root");
     }
   }, [availAblePartnerTrack]);
