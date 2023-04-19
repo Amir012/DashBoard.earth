@@ -172,7 +172,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     new Animated.Value(0)
   );
   const [doItAgianModal, setDoItAgianModal] = useState(new Animated.Value(0));
-
+  const [backDisable, setbackDisable] = useState<any>(false);
   useEffect(() => {
     photoUploadParam({});
     (async () => {
@@ -641,6 +641,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const handlePressBack = () => {
+     setbackDisable(true);
     if (latest === true) {
       setSavedActionsTab(false);
       setActionsTab(true);
@@ -958,6 +959,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         title={""}
         isSaved={userActionSaveId !== null}
         saveDisabled={saving || deletingSave}
+        backDisable={backDisable}
         onPressBack={handlePressBack}
         onPressSave={handlePressSave}
         onPressShare={handlePressShare}
