@@ -75,6 +75,7 @@ import LoadingButton from "components/LoadinButton";
 import { CREATE_MEMBERSHIP_MUTATION, GET_ORGANIZATION } from "modules/Actions";
 import { actionItemAnalytics } from "./component/AnalyticsFunction";
 import global from "../../services/global";
+import {Ionicons} from '@expo/vector-icons';
 interface Props {
   navigation: any;
 }
@@ -688,7 +689,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
   }, [loginResponseSimple, socialLoginResponse]);
 
   return (
-    <View style={[styles.SignIncontainer, { paddingVertical: 30 }]}>
+    <View style={[styles.SignIncontainer]}>
       <KeyboardAvoidingView
         style={styles.screen}
         behavior={Platform.OS === "ios" ? "padding" : "height"}
@@ -699,6 +700,9 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
           keyboardShouldPersistTaps="handled"
           bounces={false}
         >
+             <TouchableOpacity style={{paddingHorizontal:8,}}  onPress={()=>navigation.navigate('SignUpSocialScreen')}>
+            <Ionicons name="chevron-back-sharp" size={30} color={Colors.black} />
+          </TouchableOpacity>
           <TitleText style={styles.WelcomText}>
             {LanguageTranslation("WELCOME", language)}
           </TitleText>

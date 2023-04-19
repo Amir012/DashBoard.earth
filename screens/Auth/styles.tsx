@@ -214,7 +214,7 @@ import { StyleSheet } from "react-native";
 
 export const styles = StyleSheet.create({
   SignIncontainer: {
-    paddingTop: 15,
+    //paddingTop: 15,
     flex: 1,
     backgroundColor: Colors.warmNeutralGround,
   },
@@ -224,7 +224,7 @@ export const styles = StyleSheet.create({
     width: "10%",
   },
   screen: {
-    paddingTop: 40,
+    paddingTop: 30,
     flex: 1,
   },
   scrollView: {

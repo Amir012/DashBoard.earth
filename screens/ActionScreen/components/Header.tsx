@@ -17,6 +17,7 @@ interface Props {
   onPressSave: () => void;
   onPressShare: () => void;
   right: any;
+  backDisable:any
 }
 
 const Header: React.FC<Props> = ({
@@ -27,6 +28,7 @@ const Header: React.FC<Props> = ({
   onPressSave,
   onPressShare,
   right,
+  backDisable
 }) => {
   const insets = useSafeAreaInsets();
   return (
@@ -40,7 +42,7 @@ const Header: React.FC<Props> = ({
     >
       <View style={styles.container}>
         <View style={styles.buttonsWrapper}>
-          <TouchableOpacity style={styles.button} onPress={onPressBack}>
+          <TouchableOpacity style={styles.button} disabled={backDisable} onPress={onPressBack}>
             <Ionicons name="chevron-back-sharp" size={26} color={Colors.boldBlue} />
           </TouchableOpacity>
         </View>

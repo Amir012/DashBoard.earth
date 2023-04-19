@@ -22,6 +22,7 @@ import FacebookSvg from "assets/svg/facebook.svg";
 import * as AppleAuthentication from "expo-apple-authentication";
 import RegularText from "components/RegularText";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import global from '../../services/global';
 import {
   CREATE_USER_SETTINGS_AND_PROFILE,
   CURRENT_USER_DISPLAY_NAME,
@@ -116,7 +117,9 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
     useLazyQuery(GET_USER_ADDRESS, {
       fetchPolicy: "network-only",
     });
-
+ useEffect(() => {
+    global.onBoardingNotification = true;
+  }, []);
   useEffect(() => {
     if (
       socialLoginError?.toString() ===
