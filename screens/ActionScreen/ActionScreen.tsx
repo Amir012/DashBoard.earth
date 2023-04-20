@@ -72,6 +72,7 @@ import { ActivityIndicator, Modal } from "react-native-paper";
 import { styles } from "./styles";
 import { BottomSheet } from "react-native-btr";
 import {
+  ADD_USER_TO_PROGRAM,
   FILTERD_TRACKS_ACTION_LIST,
   GET_ALL_ACTIONS,
   GET_All_Track_and_Action,
@@ -79,6 +80,8 @@ import {
   GET_PROGRAM_OBJECT_CARE_ACTIONS,
   GET_PROGRAM_TRACKS,
   GET_PROGRAM_TRACK_ACTIONS,
+  GET_USER_JOINED_TRACKS,
+  GET_USER_PROGRAM_TRACKS,
 } from "modules/Program";
 import { _askForCalendarPermissions } from "./components/CalendarStep";
 import ActionScreenUI from "./components/ActionScreenUI";
@@ -157,6 +160,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const [DoItModalView, setDoItModalView] = useState(false);
   const [loadingModal, setLoadingModal] = useState(true);
   const [modalClicked, setModalClicked] = useState("");
+  const [createUserMembershipFortrack] = useMutation(ADD_USER_TO_PROGRAM, {});
   const [enableActionItems, setEnableActionItems] = useState(false);
   const [actionPendingModalView, setActionPendingModalView] = useState(false);
   const [actionVerifiedModalView, setActionVerifiedModalView] = useState(false);
@@ -167,6 +171,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const [notesForRejection, setNotesForRejection] = useState("");
   const [updatingActionDate, setUpdatingActionDate] = useState("");
   const [statrtingActionDate, setStatrtingActionDate] = useState("");
+  const [alreadyEnrolled, setAlreadyEnrolled] = React.useState(false);
   const [heightValue, setHeightValue] = useState(new Animated.Value(0));
   const [smallheightValue, setSmallheightValue] = useState(
     new Animated.Value(0)
@@ -182,6 +187,28 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
       }
     })();
   }, []);
+
+  const {
+    data: trackData,
+    loading: trackLoading,
+    error: trackError,
+  } = useQuery(GET_USER_PROGRAM_TRACKS, {
+    variables: { trackId, userId: loggedInUserId },
+    fetchPolicy: "network-only",
+  });
+
+  React.useEffect(() => {
+    if (trackData) {
+      const alreadyEnroll = trackData?.userTracks?.nodes?.find(
+        (item: any) => item?.userId === loggedInUserId
+      );
+      if (alreadyEnroll) {
+        setAlreadyEnrolled(true);
+      } else {
+        setAlreadyEnrolled(false);
+      }
+    }
+  }, [trackData]);
 
   useEffect(() => {
     if (objectId && objectArrayList?.length > 0) {
@@ -627,6 +654,9 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     const { userAction } =
       result?.data?.updateUserAction || result?.data?.createUserAction;
     setNewUserAction(userAction);
+    if(alreadyEnrolled !== true){
+      createTrackMembership();
+    }
     NavigationHandler(
       completeStepData,
       userAction,
@@ -639,6 +669,20 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     setFromYouTab(false);
     setLoader(false);
   };
+
+  const createTrackMembership = () => {
+    createUserMembershipFortrack({
+      variables: {
+        trackId,
+        userId: loggedInUserId,
+        joinedAt: new Date(),
+      },
+      refetchQueries: [GET_USER_JOINED_TRACKS],
+    })
+      .then((response: any) => {
+        
+      });
+  }
 
   const handlePressBack = () => {
      setbackDisable(true);
