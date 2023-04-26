@@ -508,6 +508,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     let permission: any;
     let token: any = "";
     let platform: any = Platform.OS;
+    global.onBoardingNotification = false;
     try {
       permission = await Notifications?.requestPermissionsAsync();
     } catch (error) { }
@@ -559,8 +560,6 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
         }
       } catch (error) { }
     }
-
-    global.onBoardingNotification = false;
   };
 
   useEffect(() => {
