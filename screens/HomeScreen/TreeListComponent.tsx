@@ -6,6 +6,7 @@ import { ActivityIndicator } from "react-native-paper";
 import Colors from "constants/Colors";
 import HalfSun from 'assets/svg/halfSun.svg';
 import { useRecoilValue, useSetRecoilState } from "recoil";
+import Button from "components/Button";
 import {
   actionDetailOpen,
   LanguageData,
@@ -219,16 +220,30 @@ const TreeListComponent: React.FC<Props> = ({
       }
     }
   };
-
+  
   const isempty = () => {
-    return (
-      <View style={styles.emptyListView}>
-        <Text style={styles.emptylisttext}>
-          It looks like we don’t have any actions that fit your search! Check
-          out the paths below, or change your filters to explore other options.{" "}
+    if (global.navigation_tap === "ActionFirstScreen") {
+      return (
+        <View style={styles.emptyListView}>
+          <Text style={styles.emptylisttext}>
+            It looks like we don’t have any actions that fit your search! Check
+            out the paths below, or change your filters to explore other options.{" "}
+          </Text>
+        </View>)
+    }
+    else {
+      return (<View style={styles.emptyListViewHome}>
+        <Text style={styles.emptylisttextHome}>
+          Woohoo! You completed all the featured actions this week. Check back soon for some fresh ideas, and in the meantime, discover even more ways to take action below.{" "}
         </Text>
-      </View>
-    );
+        <Button
+          style={styles.congratsBtn}
+          label={"Explore"}
+          labelStyle={styles.ActionExplorebtn}
+          onPress={() => { navigation.navigate("ActionFirstScreen") }}
+        />
+      </View>)
+    }
   };
 
   const getDateAndMonth = (item: any) => {
@@ -249,7 +264,7 @@ const TreeListComponent: React.FC<Props> = ({
           data={tracksList || []}
           ListEmptyComponent={isempty}
           bounces={false}
-          contentContainerStyle={{ paddingHorizontal: 10 }}
+          contentContainerStyle={{ width: '100%', paddingHorizontal: 22 }}
           keyExtractor={(item: { id: string }) => item?.id}
           showsHorizontalScrollIndicator={false}
           renderItem={({ item }: any) => (
@@ -292,8 +307,8 @@ const TreeListComponent: React.FC<Props> = ({
                           }
                         />
                         {item?.action?.timeRequired === null ||
-                        (item?.action?.timeRequired?.hours === 0 &&
-                          item?.action?.timeRequired?.minutes === 0) ? null : (
+                          (item?.action?.timeRequired?.hours === 0 &&
+                            item?.action?.timeRequired?.minutes === 0) ? null : (
                           <Duration
                             icon={<Time />}
                             iconStyle={{

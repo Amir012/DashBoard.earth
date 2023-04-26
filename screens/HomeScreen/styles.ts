@@ -18,6 +18,15 @@ export const styles = StyleSheet.create({
     left: 4,
     width: 70,
   },
+   congratsBtn: {
+    backgroundColor: Colors.activeButtonColor,
+    marginTop: 25,
+    marginHorizontal: 29,
+    height:29,
+    width:"60%",
+    borderRadius:30,
+    alignSelf: "center",
+  },
   programActionTop: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -161,6 +170,26 @@ export const styles = StyleSheet.create({
   backButton: {
     marginTop: 29,
     paddingLeft: 20,
+  },
+  emptyListViewHome: {
+    marginTop: 30,
+    backgroundColor: Colors.secondrySkyGround,
+    width: '100%',
+    height: 206,
+    borderRadius: 20,
+    borderTopRightRadius:0,
+    padding: 25,
+    justifyContent: "center",
+    alignSelf: "center",
+  },
+  emptylisttextHome: {
+    ...Typography.BodyregularEmptyState,
+    color: Colors.primaryGround900,
+    fontStyle:'normal'
+  },
+  ActionExplorebtn:{
+    ...Typography.ButtonCopy,
+    color:Colors.primaryGround900
   },
   emptyListView: {
     marginTop: 30,
