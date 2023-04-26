@@ -522,6 +522,12 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
           notifications_setting: "yes",
         },
       });
+
+      analytics.getPeople().set({ notifications_setting: "yes" });
+      Segment?.cio?.identify(loggedInUserId, {
+        notifications_setting: "yes",
+        email: loggedInUserEmail,
+      });
     } else if (permission?.status === "denied") {
       analytics.track("notification_setting", {
         notifications_setting: "no",
@@ -532,7 +538,14 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
           notifications_setting: "no",
         },
       });
+
+      analytics.getPeople().set({ notifications_setting: "no" });
+      Segment?.cio?.identify(loggedInUserId, {
+        notifications_setting: "no",
+        email: loggedInUserEmail,
+      });
     }
+
     if (!__DEV__) {
       try {
         token = (await Notifications?.getDevicePushTokenAsync()).data;
@@ -540,7 +553,6 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
           if (permission?.status === "granted") {
             analytics.getPeople().set({ notifications_setting: "yes" });
             Segment?.cio?.identify(loggedInUserId, {
-              notifications_setting: "yes",
               push_token: token || "",
               email: loggedInUserEmail,
             });
@@ -552,7 +564,6 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
           } else if (permission?.status === "denied") {
             analytics.getPeople().set({ notifications_setting: "no" });
             Segment?.cio?.identify(loggedInUserId, {
-              notifications_setting: "no",
               push_token: token || "",
               email: loggedInUserEmail,
             });
