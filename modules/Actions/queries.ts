@@ -496,6 +496,11 @@ export const ACTION_QUESTIONS = gql`
               pageDescription
               pageCta
               questionOrder
+              localeStrings{
+                pageTitle
+                pageDescription
+                pageCta
+              }
               question {
                 localeStrings {
                   label

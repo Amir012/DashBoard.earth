@@ -7,6 +7,7 @@ import {
   TouchableOpacity,
   NativeSyntheticEvent,
   NativeScrollEvent,
+  Platform,
 } from "react-native";
 import { mdStyles, styles } from "./styles";
 import Markdown from "react-native-markdown-display";
@@ -24,6 +25,7 @@ import ArrowRight from "assets/svg/arrow-right-new.svg";
 import VersionThreeCard from "./versionThreeCard";
 import { useSegment } from "hooks/useSegment";
 import { analytics } from "services/analytics";
+import { BranchUniversalObject } from 'react-native-branch';
 import {
   getColorForThirdIndex,
   getImpactDiscription,
@@ -35,7 +37,8 @@ import {
   getImpactUnitValue1_3,
   setMoreInfofunc,
 } from "../hooks/youScreenFun";
-
+import Button from "components/Button";
+import { Share } from "react-native";
 interface Props {
   onPressSavedAction: any;
   onPressAction: any;
@@ -77,6 +80,20 @@ const YouImpactDetailScreen: React.FC<Props> = ({
         animated: true,
       });
       setFlatlistIndex(flatlistIndex + 1);
+    }
+  };
+  const playstore='Checkout this Link: https://play.google.com/store/apps/details?id=com.dbe.dashboardearth.v2&hl=en&gl=US'
+  const appstore='Checkout this Link:  https://apps.apple.com/us/app/dashboard-earth/id1444355623'
+  const shareContent = {
+    message: Platform.OS==='ios'?appstore:playstore,
+    title: 'DashBoard Earth!'
+  };
+  
+  const shareContentHandler = async () => {
+    try {
+      await Share.share(shareContent);
+    } catch (error) {
+      console.log(error.message);
     }
   };
   const onScroll = useCallback(
@@ -316,6 +333,12 @@ const YouImpactDetailScreen: React.FC<Props> = ({
           </Text>
         </View>
       )}
+      <Button
+          style={styles.congratsBtn}
+          label={"Refer a Friend!"}
+          labelStyle={styles.congratsBtnText}
+          onPress={shareContentHandler}
+        />
       <View
         style={{ backgroundColor: Colors.warmNaturalType, marginVertical: 40 }}
       >
