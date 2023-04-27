@@ -304,7 +304,7 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
                       style={{ marginTop: 20 }}
                     >
                       <TextInput
-                        label={item?.label}
+                        label={item?.localeStrings?.label}
                         onTouchStart={() => getAttributeOrder(index, item)}
                         mode="outlined"
                         style={[styles.inputOne, Typography.Bodyregular]}

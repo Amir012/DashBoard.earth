@@ -49,6 +49,11 @@ export default {
     fontFamily: "Lato_400Regular",
     lineHeight: 20,
   },
+  ActionExplore: {
+    fontSize: 16,
+    fontFamily: "Lato_400Regular",
+    lineHeight: 16,
+  },
   BodyregularFontWeight: {
     fontSize: 15,
     fontWeight: "600",
