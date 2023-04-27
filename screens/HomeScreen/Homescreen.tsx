@@ -88,7 +88,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const swiperRef = useRef(null);
   const resetList = useResetRecoilState(LoggedInUserId);
   const client = useApolloClient();
-
+  global.navigation_tap = "HomeScreen";
   const handleLogout = useCallback(async () => {
     AsyncStorage.removeItem("pagination");
     AsyncStorage.removeItem("ADDRESS");
@@ -230,22 +230,22 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   };
   const [filterdstatus, setfilterdstatus] = useState([]);
   useEffect(() => {
-    let array:any = [];
+    let array: any = [];
     actionList?.map((item: any) => {
-      if(item?.action?.userActions?.nodes?.length>0){
+      if (item?.action?.userActions?.nodes?.length > 0) {
         item?.action?.userActions?.nodes?.filter((data: any) => {
-          if (data?.complete ===false) {
+          if (data?.complete === false) {
             array.push(item);
           }
-          else if(data?.complete===true){
+          else if (data?.complete === true) {
             array.pop(item)
           }
-      }) 
+        })
       }
-      else{
+      else {
         array.push(item)
       }
-  });
+    });
     setfilterdstatus([...array]);
   }, [actionList]);
   // console.log(filterdstatus)

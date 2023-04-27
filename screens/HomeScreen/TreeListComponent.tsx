@@ -220,7 +220,6 @@ const TreeListComponent: React.FC<Props> = ({
       }
     }
   };
-  
   const isempty = () => {
     if (global.navigation_tap === "ActionFirstScreen") {
       return (
@@ -234,11 +233,11 @@ const TreeListComponent: React.FC<Props> = ({
     else {
       return (<View style={styles.emptyListViewHome}>
         <Text style={styles.emptylisttextHome}>
-          Woohoo! You completed all the featured actions this week. Check back soon for some fresh ideas, and in the meantime, discover even more ways to take action below.{" "}
+          {LanguageTranslation("FEATURED_ACTION_SCREEN_EMPTY_STATE", language)}
         </Text>
         <Button
           style={styles.congratsBtn}
-          label={"Explore"}
+          label={LanguageTranslation("FEATURED_ACTION_SCREEN_EMPTY_STATE_EXPLORE", language)}
           labelStyle={styles.ActionExplorebtn}
           onPress={() => { navigation.navigate("ActionFirstScreen") }}
         />
