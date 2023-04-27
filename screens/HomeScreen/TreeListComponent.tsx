@@ -263,7 +263,7 @@ const TreeListComponent: React.FC<Props> = ({
           data={tracksList || []}
           ListEmptyComponent={isempty}
           bounces={false}
-          contentContainerStyle={{ width: '100%', paddingHorizontal: 22 }}
+          contentContainerStyle={{paddingHorizontal: 22 }}
           keyExtractor={(item: { id: string }) => item?.id}
           showsHorizontalScrollIndicator={false}
           renderItem={({ item }: any) => (

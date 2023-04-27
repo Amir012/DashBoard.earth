@@ -174,7 +174,7 @@ export const styles = StyleSheet.create({
   emptyListViewHome: {
     marginTop: 30,
     backgroundColor: Colors.secondrySkyGround,
-    width: '100%',
+    width: deviceWidth / 1.1,
     height: 206,
     borderRadius: 20,
     borderTopRightRadius:0,
