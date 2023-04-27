@@ -88,7 +88,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const swiperRef = useRef(null);
   const resetList = useResetRecoilState(LoggedInUserId);
   const client = useApolloClient();
-
+  global.navigation_tap = "HomeScreen";
   const handleLogout = useCallback(async () => {
     AsyncStorage.removeItem("pagination");
     AsyncStorage.removeItem("ADDRESS");
@@ -103,7 +103,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
       resetList();
       navigation.reset({
         index: 0,
-        routes: [{ name: "OnboardingScreenFirst" }],
+        routes: [{ name: "SignUpSocialScreen" }],
       });
     });
   }, []);
@@ -230,22 +230,22 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   };
   const [filterdstatus, setfilterdstatus] = useState([]);
   useEffect(() => {
-    let array:any = [];
+    let array: any = [];
     actionList?.map((item: any) => {
-      if(item?.action?.userActions?.nodes?.length>0){
+      if (item?.action?.userActions?.nodes?.length > 0) {
         item?.action?.userActions?.nodes?.filter((data: any) => {
-          if (data?.complete ===false) {
+          if (data?.complete === false) {
             array.push(item);
           }
-          else if(data?.complete===true){
+          else if (data?.complete === true) {
             array.pop(item)
           }
-      }) 
+        })
       }
-      else{
+      else {
         array.push(item)
       }
-  });
+    });
     setfilterdstatus([...array]);
   }, [actionList]);
   // console.log(filterdstatus)
@@ -508,38 +508,50 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     let permission: any;
     let token: any = "";
     let platform: any = Platform.OS;
+    global.onBoardingNotification = false;
     try {
       permission = await Notifications?.requestPermissionsAsync();
     } catch (error) { }
     if (permission?.status === "granted") {
-      analytics.track("notification_setting", {
-        notifications_setting: "yes",
+      analytics.track("notification_settings", {
+        notifications_settings: "yes",
       });
       Segment?.cio?.track(loggedInUserId, {
-        name: "notification_setting",
+        name: "notification_settings",
         data: {
-          notifications_setting: "yes",
+          notifications_settings: "yes",
         },
+      });
+
+      analytics.getPeople().set({ notifications_settings: "yes" });
+      Segment?.cio?.identify(loggedInUserId, {
+        notifications_settings: "yes",
+        email: loggedInUserEmail,
       });
     } else if (permission?.status === "denied") {
-      analytics.track("notification_setting", {
-        notifications_setting: "no",
+      analytics.track("notification_settings", {
+        notifications_settings: "no",
       });
       Segment?.cio?.track(loggedInUserId, {
-        name: "notification_setting",
+        name: "notification_settings",
         data: {
-          notifications_setting: "no",
+          notifications_settings: "no",
         },
       });
+
+      analytics.getPeople().set({ notifications_settings: "no" });
+      Segment?.cio?.identify(loggedInUserId, {
+        notifications_setting: "no",
+        email: loggedInUserEmail,
+      });
     }
+
     if (!__DEV__) {
       try {
         token = (await Notifications?.getDevicePushTokenAsync()).data;
         if (token) {
           if (permission?.status === "granted") {
-            analytics.getPeople().set({ notifications_setting: "yes" });
             Segment?.cio?.identify(loggedInUserId, {
-              notifications_setting: "yes",
               push_token: token || "",
               email: loggedInUserEmail,
             });
@@ -549,9 +561,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
               });
             }
           } else if (permission?.status === "denied") {
-            analytics.getPeople().set({ notifications_setting: "no" });
             Segment?.cio?.identify(loggedInUserId, {
-              notifications_setting: "no",
               push_token: token || "",
               email: loggedInUserEmail,
             });
@@ -559,8 +569,6 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
         }
       } catch (error) { }
     }
-
-    global.onBoardingNotification = false;
   };
 
   useEffect(() => {

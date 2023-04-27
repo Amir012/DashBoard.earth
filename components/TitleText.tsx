@@ -5,10 +5,11 @@ interface Props extends TextProps {
   style?: StyleProp<TextStyle>;
   numberOfLines?: number;
   animated?: boolean;
+   
 }
-const TitleText: React.FC<Props> = ({ children, style, animated, ...props }) => {
+const TitleText: React.FC<Props> = ({ children, style, animated, ...props}) => {
   return animated ? (
-    <Animated.Text {...props} style={[styles.text, style]}>
+    <Animated.Text  {...props} style={[styles.text, style]}>
       {children}
     </Animated.Text>
   ) : (

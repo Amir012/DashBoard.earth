@@ -51,6 +51,9 @@ export const OBJECT_CREATION_ACTION_ITEMS = gql`
           filter: { attrOrder: { greaterThan: 0 } }
         ) {
           nodes {
+            localeStrings{
+              label
+            }
             label
             id
             name

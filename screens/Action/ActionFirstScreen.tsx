@@ -24,6 +24,7 @@ import { useFocusEffect } from "@react-navigation/native";
 import { useSegment } from "hooks/useSegment";
 import { analytics } from "services/analytics";
 import moment from "moment";
+import global from '../../services/global'
 interface Props {
   navigation: any;
   route: any;
@@ -41,6 +42,7 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
   const userSavedLocationWithBound = useRecoilValue<any>(
     UserSavedLocationWithBound
   );
+  global.navigation_tap="ActionFirstScreen"
   useFocusEffect(
     React.useCallback(() => {
       setMemberShipSource("action_tab");

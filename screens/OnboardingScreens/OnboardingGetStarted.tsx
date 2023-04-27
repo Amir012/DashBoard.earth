@@ -133,7 +133,7 @@ const OnboardingGetStarted: React.FC<Props> = ({ navigation }) => {
             Segment?.cio?.trackAnonymous({
               name: "get_started_clicked",
             });
-            navigation.navigate("OnboardingScreenFirst");
+            navigation.navigate("SignUpSocialScreen");
           }}
           lable={
             LanguageTranslation(

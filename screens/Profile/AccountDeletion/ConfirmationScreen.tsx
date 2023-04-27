@@ -16,7 +16,7 @@ const DeleteConfirmationScreen: React.FC<Props> = ({ navigation }) => {
   const handleSubmit = () => {
     navigation.reset({
       index: 0,
-      routes: [{ name: 'OnboardingScreenFirst' }],
+      routes: [{ name: 'SignUpSocialScreen' }],
     });
   };
 

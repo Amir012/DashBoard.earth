@@ -46,7 +46,6 @@ import {
   branchLinkFollowedAnonymous,
 } from "screens/Auth/component/AnalyticsFunction";
 import { useSegment } from "hooks/useSegment";
-import OnboardingScreenFirst from "screens/OnboardingScreens/OnboardingScreenFirst";
 import SignUpSocialScreen from "screens/Auth/SignUpSocialScreen";
 
 Notifications.setNotificationHandler({
@@ -417,7 +416,6 @@ export const MainNavigation = ({ navigation }) => {
                 navigteToSignUp()
               ) : (
                 <SignUpSocialScreen {...{ navigation}}/>
-                // <OnboardingScreenFirst {...{ navigation }} />//OnboardingWelcome
               )}
             </>
           )}

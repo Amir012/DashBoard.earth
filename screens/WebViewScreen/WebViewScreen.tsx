@@ -21,7 +21,7 @@ const WebViewScreen: React.FC<Props> = ({ route, navigation }) => {
   const resetNavigation = () => {
     navigation.reset({
       index: 0,
-      routes: [{ name: 'OnboardingScreenFirst' }],
+      routes: [{ name: 'SignUpSocialScreen' }],
     });
   };
   return (
