@@ -212,6 +212,7 @@ export const styles = StyleSheet.create({
   // Who Completed Program
   whoCompletedImages: {
     flexDirection: 'row',
+    width:150
   },
   whoCompletedImage: {
     borderWidth: 2,
