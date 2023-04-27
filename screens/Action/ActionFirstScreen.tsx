@@ -24,7 +24,7 @@ import { useFocusEffect } from "@react-navigation/native";
 import { useSegment } from "hooks/useSegment";
 import { analytics } from "services/analytics";
 import moment from "moment";
-import global from '../../services/global'
+import global from "../../services/global";
 interface Props {
   navigation: any;
   route: any;
@@ -42,7 +42,7 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
   const userSavedLocationWithBound = useRecoilValue<any>(
     UserSavedLocationWithBound
   );
-  global.navigation_tap="ActionFirstScreen"
+  global.navigation_tap = "ActionFirstScreen";
   useFocusEffect(
     React.useCallback(() => {
       setMemberShipSource("action_tab");
@@ -83,7 +83,7 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
         },
       },
     });
-  }
+  };
 
   const getTracksAndActions = (datagsIs: any) => {
     getTracksAndActionsByDataTags({
@@ -109,7 +109,7 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
   const getEventResult = (trackActions: any) => {
     let eventArray: any = [];
     let actionsArray: any = [];
-    if(trackActions?.length > 0){
+    if (trackActions?.length > 0) {
       trackActions.map((item: any) => {
         if (item?.action?.dataTags?.length > 0) {
           const itemValue = item?.action?.dataTags?.find(
@@ -122,18 +122,18 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
             );
             if (currentDate <= endDateEvent) {
               eventArray.push({ ...item, tag: "event" });
-            }else{
+            } else {
               actionsArray.push({ ...item, tag: "action" });
             }
-          }else{
-            actionsArray.push({...item});
+          } else {
+            actionsArray.push({ ...item });
           }
-        }else{
-          actionsArray.push({...item});
+        } else {
+          actionsArray.push({ ...item });
         }
       });
       setActionList([...eventArray, ...actionsArray]);
-    }else{
+    } else {
       setActionList(trackActions);
     }
   };
@@ -180,9 +180,9 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
         email: loggedInUserEmail,
       });
     }
-    if(list?.length === 0){
+    if (list?.length === 0) {
       getAllTracks();
-    }else{
+    } else {
       getTracksAndActions(list);
     }
     setDataTagsList([...list]);
@@ -205,9 +205,7 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
         >
           <TouchableOpacity
             onPress={() => {
-              navigation.navigate(
-                LanguageTranslation("NAVBAR_HOME_BUTTON", language) || "Home"
-              );
+              navigation.navigate("Home");
             }}
             style={styles.backButton}
           >
