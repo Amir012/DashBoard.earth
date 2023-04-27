@@ -555,6 +555,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
               push_token: token || "",
               email: loggedInUserEmail,
             });
+            analytics.getPeople().set({ push_token: token || "" });
             if (token !== "") {
               Segment?.cio?.addDevice(loggedInUserId, token, platform, {
                 primary: true,
@@ -565,6 +566,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
               push_token: token || "",
               email: loggedInUserEmail,
             });
+            analytics.getPeople().set({ push_token: token || "" });
           }
         }
       } catch (error) { }

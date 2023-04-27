@@ -205,9 +205,7 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
         >
           <TouchableOpacity
             onPress={() => {
-              navigation.navigate(
-                LanguageTranslation("NAVBAR_HOME_BUTTON", language) || "Home"
-              );
+              navigation.navigate("Home");
             }}
             style={styles.backButton}
           >
