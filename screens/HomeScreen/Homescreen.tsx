@@ -513,33 +513,33 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
       permission = await Notifications?.requestPermissionsAsync();
     } catch (error) { }
     if (permission?.status === "granted") {
-      analytics.track("notification_setting", {
-        notifications_setting: "yes",
+      analytics.track("notification_settings", {
+        notifications_settings: "yes",
       });
       Segment?.cio?.track(loggedInUserId, {
-        name: "notification_setting",
+        name: "notification_settings",
         data: {
-          notifications_setting: "yes",
+          notifications_settings: "yes",
         },
       });
 
-      analytics.getPeople().set({ notifications_setting: "yes" });
+      analytics.getPeople().set({ notifications_settings: "yes" });
       Segment?.cio?.identify(loggedInUserId, {
-        notifications_setting: "yes",
+        notifications_settings: "yes",
         email: loggedInUserEmail,
       });
     } else if (permission?.status === "denied") {
-      analytics.track("notification_setting", {
-        notifications_setting: "no",
+      analytics.track("notification_settings", {
+        notifications_settings: "no",
       });
       Segment?.cio?.track(loggedInUserId, {
-        name: "notification_setting",
+        name: "notification_settings",
         data: {
-          notifications_setting: "no",
+          notifications_settings: "no",
         },
       });
 
-      analytics.getPeople().set({ notifications_setting: "no" });
+      analytics.getPeople().set({ notifications_settings: "no" });
       Segment?.cio?.identify(loggedInUserId, {
         notifications_setting: "no",
         email: loggedInUserEmail,
@@ -551,7 +551,6 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
         token = (await Notifications?.getDevicePushTokenAsync()).data;
         if (token) {
           if (permission?.status === "granted") {
-            analytics.getPeople().set({ notifications_setting: "yes" });
             Segment?.cio?.identify(loggedInUserId, {
               push_token: token || "",
               email: loggedInUserEmail,
@@ -562,7 +561,6 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
               });
             }
           } else if (permission?.status === "denied") {
-            analytics.getPeople().set({ notifications_setting: "no" });
             Segment?.cio?.identify(loggedInUserId, {
               push_token: token || "",
               email: loggedInUserEmail,
