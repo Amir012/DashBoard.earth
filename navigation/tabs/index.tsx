@@ -104,9 +104,7 @@ export default function BottomTabNavigator({ navigation }) {
         initialRouteName="HomeScreen"
       >
         <BottomTab.Screen
-          name={`${
-            LanguageTranslation("NAVBAR_HOME_BUTTON", language) || "Home"
-          }`}
+          name={'Home'}
           component={HomeScreen}
           listeners={() => ({
             tabPress: () => {
