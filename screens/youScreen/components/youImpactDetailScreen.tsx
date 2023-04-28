@@ -8,6 +8,7 @@ import {
   NativeSyntheticEvent,
   NativeScrollEvent,
   Platform,
+  Share,
 } from "react-native";
 import { mdStyles, styles } from "./styles";
 import Markdown from "react-native-markdown-display";
@@ -38,7 +39,7 @@ import {
   setMoreInfofunc,
 } from "../hooks/youScreenFun";
 import Button from "components/Button";
-import { Share } from "react-native";
+
 interface Props {
   onPressSavedAction: any;
   onPressAction: any;
@@ -83,10 +84,13 @@ const YouImpactDetailScreen: React.FC<Props> = ({
     }
   };
   const playstore =
-    "https://play.google.com/store/apps/details?id=com.dbe.dashboardearth.v2&hl=en&gl=US";
+    "https://play.google.com/store/apps/details?id=com.dbe.dashboardearth.v2";
   const appstore = "https://apps.apple.com/us/app/dashboard-earth/id1444355623";
   const shareContent = {
-    url: Platform.OS === "ios" ? appstore : playstore,
+    url: Platform.OS == "android" ? playstore : appstore,
+    message:
+      Platform.OS == "android" &&
+      "https://play.google.com/store/apps/details?id=com.dbe.dashboardearth.v2",
     title: "DashBoard Earth!",
   };
 
