@@ -9,19 +9,23 @@ export const mdStyles = StyleSheet.create({
     textTransform: "uppercase",
     letterSpacing: 0.5,
     color: Colors.mainlyGreen,
+    paddingVertical: 15,
   },
   heading2: {
     ...Typography.Actiontitles,
     textTransform: "uppercase",
     letterSpacing: 0.5,
     color: Colors.mainlyGreen,
+    paddingVertical: 15,
   },
   heading3: {
-    fontSize: 13,
+    fontSize: 14,
     fontWeight: "bold",
     color: Colors.boldBlue,
     letterSpacing: 0.5,
     marginBottom: 0,
+    lineHeight: 17,
+    paddingVertical: 15,
   },
   list_item: {
     color: "black",
@@ -34,9 +38,18 @@ export const mdStyles = StyleSheet.create({
     ...Typography.Bodyregular,
     color: Colors.mainlyGreen,
     marginBottom: 0, // DO NOT CHANGE THIS, it breaks the design
+    fontSize: 16,
+    lineHeight: 21,
+    paddingVertical: 15,
   },
   checkbox: {
     paddingBottom: 20,
+    paddingVertical: 15,
+  },
+
+  link: {
+    color: Colors.newGroundGreen,
+    textDecorationLine: "underline",
   },
 });
 

@@ -25,7 +25,7 @@ import ArrowRight from "assets/svg/arrow-right-new.svg";
 import VersionThreeCard from "./versionThreeCard";
 import { useSegment } from "hooks/useSegment";
 import { analytics } from "services/analytics";
-import { BranchUniversalObject } from 'react-native-branch';
+import { BranchUniversalObject } from "react-native-branch";
 import {
   getColorForThirdIndex,
   getImpactDiscription,
@@ -82,13 +82,14 @@ const YouImpactDetailScreen: React.FC<Props> = ({
       setFlatlistIndex(flatlistIndex + 1);
     }
   };
-  const playstore='Checkout this Link: https://play.google.com/store/apps/details?id=com.dbe.dashboardearth.v2&hl=en&gl=US'
-  const appstore='Checkout this Link:  https://apps.apple.com/us/app/dashboard-earth/id1444355623'
+  const playstore =
+    "https://play.google.com/store/apps/details?id=com.dbe.dashboardearth.v2&hl=en&gl=US";
+  const appstore = "https://apps.apple.com/us/app/dashboard-earth/id1444355623";
   const shareContent = {
-    message: Platform.OS==='ios'?appstore:playstore,
-    title: 'DashBoard Earth!'
+    url: Platform.OS === "ios" ? appstore : playstore,
+    title: "DashBoard Earth!",
   };
-  
+
   const shareContentHandler = async () => {
     try {
       await Share.share(shareContent);
@@ -334,11 +335,11 @@ const YouImpactDetailScreen: React.FC<Props> = ({
         </View>
       )}
       <Button
-          style={styles.congratsBtn}
-          label={"Refer a Friend!"}
-          labelStyle={styles.congratsBtnText}
-          onPress={shareContentHandler}
-        />
+        style={styles.congratsBtn}
+        label={"Refer a Friend!"}
+        labelStyle={styles.congratsBtnText}
+        onPress={shareContentHandler}
+      />
       <View
         style={{ backgroundColor: Colors.warmNaturalType, marginVertical: 40 }}
       >
