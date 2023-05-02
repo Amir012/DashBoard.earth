@@ -1,6 +1,6 @@
-import { StyleSheet } from 'react-native';
-import Colors from 'constants/Colors';
-import Typography from 'constants/Typography';
+import { StyleSheet } from "react-native";
+import Colors from "constants/Colors";
+import Typography from "constants/Typography";
 
 export const styles = StyleSheet.create({
   pledgeMain: {
@@ -13,29 +13,29 @@ export const styles = StyleSheet.create({
     backgroundColor: Colors.secondrySkyGround,
   },
   headerView: {
-    flexDirection: 'row',
+    flexDirection: "row",
     marginTop: 20,
-    justifyContent: 'space-between',
+    justifyContent: "space-between",
     marginHorizontal: 26,
   },
   headerRowView: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignSelf: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignSelf: "center",
   },
   pledgeTitle: {
     marginHorizontal: 26,
-    textAlign: 'center',
+    textAlign: "center",
     marginTop: 26,
     ...Typography.HeadingMedium,
     color: Colors.primaryGround900,
   },
   pledgeImg: {
     height: 200,
-    width: '50%',
-    resizeMode: 'cover',
+    width: "50%",
+    resizeMode: "cover",
     marginTop: 40,
-    alignSelf: 'center',
+    alignSelf: "center",
   },
   pledgeHeading: {
     ...Typography.HeadingSmall,
@@ -46,11 +46,11 @@ export const styles = StyleSheet.create({
   pledgeContainer: {
     marginHorizontal: 26,
     marginTop: 30,
-    flexDirection: 'row',
+    flexDirection: "row",
   },
   pledgeDes: {
     ...Typography.Bodyregular,
-    alignSelf: 'center',
+    alignSelf: "center",
     marginLeft: 15,
     marginRight: 26,
     color: Colors.black,
@@ -59,18 +59,18 @@ export const styles = StyleSheet.create({
     marginHorizontal: 26,
     backgroundColor: Colors.lightGreen,
     marginTop: 52,
-    marginBottom: 52
+    marginBottom: 52,
   },
   pledgeSkipBtn: {
-    position: 'absolute',
+    position: "absolute",
     bottom: 28,
-    alignSelf: 'center',
+    alignSelf: "center",
   },
   pledgeSkipBtnText: {
     ...Typography.hyperLinkSmall,
     color: Colors.black,
-    textAlign: 'center',
-    textDecorationLine: 'underline',
+    textAlign: "center",
+    textDecorationLine: "underline",
   },
 
   // Pledge Success Screen
@@ -88,28 +88,28 @@ export const styles = StyleSheet.create({
     color: Colors.primaryGround900,
     marginHorizontal: 26,
     marginTop: 40,
-    textAlign: 'left',
+    textAlign: "left",
   },
   thankyouText: {
     ...Typography.HeadingSmall,
     color: Colors.primaryGround900,
     marginHorizontal: 26,
     marginTop: 40,
-    textAlign: 'center',
+    textAlign: "center",
   },
   pledgeSuccessImg: {
     height: 211,
-    width: '100%',
+    width: "100%",
     marginTop: 40,
-    alignSelf: 'center',
+    alignSelf: "center",
   },
 });
 
 export const mdStyles = StyleSheet.create({
   heading2: {
     fontSize: 15,
-    fontWeight: 'bold',
-    textTransform: 'uppercase',
+    fontWeight: "bold",
+    textTransform: "uppercase",
     color: Colors.boldGreenGround,
     letterSpacing: 0.5,
     marginBottom: 0,
@@ -117,8 +117,8 @@ export const mdStyles = StyleSheet.create({
   },
   heading1: {
     fontSize: 15,
-    fontWeight: 'bold',
-    textTransform: 'uppercase',
+    fontWeight: "bold",
+    textTransform: "uppercase",
     color: Colors.boldGreenGround,
     letterSpacing: 0.5,
     marginBottom: 0,
@@ -126,8 +126,8 @@ export const mdStyles = StyleSheet.create({
   },
   heading4: {
     fontSize: 15,
-    fontWeight: 'bold',
-    textTransform: 'uppercase',
+    fontWeight: "bold",
+    textTransform: "uppercase",
     color: Colors.boldGreenGround,
     letterSpacing: 0.5,
     marginBottom: 0,
@@ -139,7 +139,7 @@ export const mdStyles = StyleSheet.create({
   },
   heading3: {
     fontSize: 13,
-    fontWeight: 'bold',
+    fontWeight: "bold",
     color: Colors.boldGreenGround,
     letterSpacing: 0.5,
     marginBottom: 0,
@@ -151,7 +151,11 @@ export const mdStyles = StyleSheet.create({
     color: Colors.primaryGround900,
     paddingHorizontal: 15,
     marginBottom: 0,
-    width: '100%',
-    alignSelf: 'center',
+    width: "100%",
+    alignSelf: "center",
+  },
+  link: {
+    textDecorationLine: "underline",
+    color: Colors.newGroundGreen,
   },
 });
