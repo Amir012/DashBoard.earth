@@ -3,12 +3,12 @@ import Typography from "constants/Typography";
 import { color } from "native-base/lib/typescript/theme/styled-system";
 // import typography from "native-base/lib/typescript/theme/base/typography";
 import { Dimensions, StyleSheet } from "react-native";
-let deviceWidth = Dimensions.get('window').width
+let deviceWidth = Dimensions.get("window").width;
 export const styles = StyleSheet.create({
   emptyListView: {
     marginTop: 30,
     backgroundColor: Colors.accentCoral,
-    width: deviceWidth/1.08,
+    width: deviceWidth / 1.08,
     borderRadius: 20,
     padding: 35,
     alignSelf: "center",
@@ -46,10 +46,10 @@ export const styles = StyleSheet.create({
   backButton: {
     paddingTop: 15,
     marginLeft: 26,
-    padding:5
+    padding: 5,
   },
   actions: {
-    paddingBottom:8,
+    paddingBottom: 8,
     ...Typography.HomeScreen_heading,
     // fontFamily:'Lato',
     color: Colors.BottomGreen,
@@ -101,12 +101,13 @@ export const styles = StyleSheet.create({
     backgroundColor: Colors.warmNaturalType,
     height: 320,
     borderRadius: 9,
+    width: "99%",
+    alignSelf: "center",
   },
   morePathImage: {
-    width: "100%",
+    width: "101.3%",
     height: 140,
-    borderTopLeftRadius: 13,
-    borderTopRightRadius: 13,
+    marginLeft: -2.5,
   },
   morePathTitle: {
     marginHorizontal: 26,

@@ -59,12 +59,13 @@ export const styles = StyleSheet.create({
   morePathSubContainer: {
     backgroundColor: Colors.warmNeutralGround,
     borderRadius: 13,
+    width: "99%",
+    alignSelf: "center",
   },
   morePathImage: {
-    width: "100%",
+    width: "101.3%",
+    marginLeft: -2.5,
     height: 156,
-    borderTopLeftRadius: 13,
-    borderTopRightRadius: 13,
   },
   indicatorView: {
     marginLeft: 26,
@@ -74,20 +75,20 @@ export const styles = StyleSheet.create({
   animatedImage: {
     height: 60,
     width: 60,
-    borderWidth:0.5,
+    borderWidth: 0.5,
     borderRadius: 30,
-    justifyContent: 'center',
-      alignItems:'center',
-    backgroundColor:Colors.warmNaturalType
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: Colors.warmNaturalType,
   },
   titleView: {
     height: 60,
     width: 60,
-    borderWidth:0.5,
+    borderWidth: 0.5,
     borderRadius: 30,
-    justifyContent: 'center',
-    backgroundColor:Colors.warmNaturalType,
-    alignItems:'center'
+    justifyContent: "center",
+    backgroundColor: Colors.warmNaturalType,
+    alignItems: "center",
   },
   nameTitle: {
     fontSize: 15,
@@ -137,7 +138,7 @@ export const styles = StyleSheet.create({
   headerTitle: {
     ...Typography.HeadinglargeIndividual,
     color: Colors.warmNeutralGround,
-    width: '90%',
+    width: "90%",
     marginTop: 30,
   },
   avtarImage: {
@@ -172,8 +173,6 @@ export const styles = StyleSheet.create({
     color: Colors.lightGreen,
   },
 
-
-
   // Program Screen Modal
   modalContainer: {
     marginHorizontal: 26,
@@ -197,14 +196,14 @@ export const styles = StyleSheet.create({
   emptyText: {
     ...Typography.HeadingMedium,
     color: Colors.primaryGround900,
-    textAlign: 'center',
+    textAlign: "center",
     paddingHorizontal: 26,
     marginTop: 29,
   },
   emptyTextOne: {
     ...Typography.HeadingMedium,
     color: Colors.primaryGround900,
-    textAlign: 'center',
+    textAlign: "center",
     paddingHorizontal: 26,
     marginTop: 9,
   },
@@ -213,7 +212,7 @@ export const styles = StyleSheet.create({
     backgroundColor: Colors.waterGreen,
   },
   emptyImage: {
-    width: '100%',
+    width: "100%",
     height: 358,
   },
 });
