@@ -51,6 +51,7 @@ import {
 import { BranchEvent } from "react-native-branch";
 import { actionItemAnalytics } from "./component/AnalyticsFunction";
 import { AVAILABLE_PATH, GET_USER_LOCATION } from "modules/Program";
+import { callBranchWithoutVariable } from "./component/BranchEvent";
 interface Props {
   navigation: any;
   route: any;
@@ -280,6 +281,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
                 authentication_source: "Email",
               },
             });
+            callBranchWithoutVariable("onboarding_account_created");
             analytics?.getPeople()?.set({
               language_code: localStoreLanguage,
             });

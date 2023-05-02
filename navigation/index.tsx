@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Alert, AppState, ColorSchemeName } from "react-native";
+import { Alert, AppState, ColorSchemeName, Platform } from "react-native";
 import {
   NavigationContainer,
   DefaultTheme,
@@ -62,7 +62,7 @@ import OnboardingCityScreen from "screens/OnboardingScreens/OnboardingCityScreen
 import LAThankYouScreen from "screens/OnboardingScreens/LAThankyouScreen";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import PathOnboarding from "screens/Paths/PathOnboarding";
-import HomeScren from "screens/HomeScreen/Homescreen"; 
+import HomeScren from "screens/HomeScreen/Homescreen";
 import ProgramLeaderActionScreen from "screens/ProgramLeader/ProgramLeaderActionScreen";
 import PledgeShareScreen from "screens/PledgeScreen/PledgeShareScreen";
 import PathPreviewScreen from "screens/Paths/PathPreviewScreen";
@@ -70,6 +70,7 @@ import AppAutoUpdateScreen from "screens/OnboardingScreens/AppAutoUpdateScreen";
 import SignUpSocialScreen from "screens/Auth/SignUpSocialScreen";
 import IndividualPartner from "screens/Partners/IndividualPartner";
 import { ProgramsDetail } from "screens/ProgramsDetailView";
+import { callBranchWithoutVariable } from "screens/Auth/component/BranchEvent";
 
 const Stack = createStackNavigator();
 const androidWriteKey = "EakT1zQn6Oz2PfaWa04q6ag2qhIy0sAx";
@@ -89,12 +90,14 @@ const RootNavigator = () => {
     };
   }, []);
 
+
   const handleChange = (newState: any) => {
     (async () => {
       const userId: any = await AsyncStorage.getItem("USER_ID");
       if (newState === "active") {
         Segment?.cio?.track(userId, { name: "session_started" });
         analytics.track("session_started");
+        callBranchWithoutVariable("session_started");
       } else if (newState === "background") {
         Segment?.cio?.track(userId, { name: "session_ended" });
         analytics.track("session_ended");
@@ -370,7 +373,7 @@ const RootNavigator = () => {
           gestureEnabled: false,
         }}
       />
-       <Stack.Screen
+      <Stack.Screen
         name="PathOnboarding"
         component={PathOnboarding}
         options={{
@@ -395,7 +398,7 @@ const RootNavigator = () => {
         }}
       />
       <Stack.Screen
-        name='ProgramsDetail'
+        name="ProgramsDetail"
         component={ProgramsDetail}
         options={{
           gestureEnabled: false,
@@ -410,7 +413,7 @@ const RootNavigator = () => {
           gestureEnabled: false,
         }}
       />
-          <Stack.Screen
+      <Stack.Screen
         name="OnboardingScreenSecond"
         component={OnboardingScreenSecond}
         options={{
@@ -418,7 +421,7 @@ const RootNavigator = () => {
           gestureEnabled: false,
         }}
       />
-      
+
       <Stack.Screen
         name="OnboardingLetsGo"
         component={OnboardingLetsGo}

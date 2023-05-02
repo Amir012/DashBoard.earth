@@ -57,6 +57,14 @@ import { ACCESS_TOKEN } from "services/storage";
 import { IS_LOGGED_IN } from "modules/Auth";
 import { useFocusEffect } from "@react-navigation/native";
 import moment from "moment";
+import {
+  CioLogLevel,
+  CustomerIO,
+  CustomerioConfig,
+  CustomerIOEnv,
+  Region,
+} from "customerio-reactnative";
+import Constants from "expo-constants";
 interface Props {
   navigation: any;
   route: any;
@@ -236,14 +244,12 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
         item?.action?.userActions?.nodes?.filter((data: any) => {
           if (data?.complete === false) {
             array.push(item);
+          } else if (data?.complete === true) {
+            array.pop(item);
           }
-          else if (data?.complete === true) {
-            array.pop(item)
-          }
-        })
-      }
-      else {
-        array.push(item)
+        });
+      } else {
+        array.push(item);
       }
     });
     setfilterdstatus([...array]);
@@ -499,7 +505,29 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   );
 
   useEffect(() => {
-    if (global.onBoardingNotification === true) {
+    const customerData = new CustomerioConfig();
+    customerData.logLevel = CioLogLevel.debug;
+    customerData.enableInApp = true;
+
+    // In-app messages are optional and disabled by default
+    // To enable in-app messages, set enableInApp to true
+    customerData.enableInApp = true;
+    const prod =
+      Constants?.manifest2?.extra?.expoClient?.extra?.API_URL ===
+        "https://api.dbe.la/graphql" ||
+      Constants?.manifest?.extra?.API_URL === "https://api.dbe.la/graphql"
+        ? true
+        : false;
+    const env = new CustomerIOEnv();
+    env.siteId = prod ? "01e91161697458b438a4" : "e8cfabc7aa17cee5d32e";
+    env.apiKey = prod ? "c1848adad406f59e911b" : "5d40d47bcddf573c336d";
+    env.region = Region.US;
+
+    CustomerIO.initialize(env, customerData);
+  }, []);
+
+  useEffect(() => {
+    if (global.onBoardingNotification === false) {
       notificationPrompt();
     }
   }, []);
@@ -511,7 +539,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     global.onBoardingNotification = false;
     try {
       permission = await Notifications?.requestPermissionsAsync();
-    } catch (error) { }
+    } catch (error) {}
     if (permission?.status === "granted") {
       analytics.track("notification_settings", {
         notifications_settings: "yes",
@@ -551,6 +579,8 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
         token = (await Notifications?.getDevicePushTokenAsync()).data;
         if (token) {
           if (permission?.status === "granted") {
+            CustomerIO.identify(loggedInUserEmail, {});
+            CustomerIO.registerDeviceToken(token);
             Segment?.cio?.identify(loggedInUserId, {
               push_token: token || "",
               email: loggedInUserEmail,
@@ -569,7 +599,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
             analytics.getPeople().set({ push_token: token || "" });
           }
         }
-      } catch (error) { }
+      } catch (error) {}
     }
   };
 

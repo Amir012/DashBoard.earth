@@ -40,6 +40,7 @@ import { CREATE_MEMBERSHIP_MUTATION, GET_ORGANIZATION } from "modules/Actions";
 import Typography from "constants/Typography";
 import LoadingButton from "components/LoadinButton";
 import { isNameValid } from "./helpers";
+import { callBranchWithoutVariable } from "./component/BranchEvent";
 interface Props {
   navigation: any;
   route: any;
@@ -232,6 +233,7 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
             authentication_source: "Apple",
           },
         });
+        callBranchWithoutVariable("onboarding_account_created");
         sendEmail({ variables: { email: userEmail } });
       }
       if (ParamsList?.orgId) {

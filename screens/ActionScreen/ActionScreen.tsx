@@ -54,6 +54,7 @@ import {
   AnalyticsForPopUpModal,
   AnalyticsOnCompletionOfAction,
   AnalyticsOnstartedOfAction,
+  callBranchWithoutVariable,
   getMultiStepAction,
   HandlePressSave,
   HandlePressShare,
@@ -463,7 +464,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
       }
       let userActionIdIs = userActionId[0]?.id || userActionId;
       let previousDeepLink =
-        ParamsList?.actionId || ParamsList?.trackId ? true : false;
+      ParamsList?.actionId || ParamsList?.trackId ? true : false;
       analytics.track("action_opened", {
         action_name: data?.action?.name,
         action_title: data.action?.localeStrings?.title,
@@ -531,6 +532,10 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
             : global.previous_screen || "home_tab",
         },
       });
+      let dataIs = {
+        action_name: data?.action?.name
+      }
+      callBranchWithoutVariable("action_opened",dataIs);
       setActionDetailOpen(true);
     }
   }, [data, userActionId]);
