@@ -1,44 +1,56 @@
-import React, { useEffect, useState } from 'react';
-import { View, Text, ScrollView, TouchableOpacity, Share, Dimensions, Platform } from 'react-native';
-import { styles } from './styles';
-import BackBold from 'assets/svg/BackBold.svg';
-import { default as ProgressImage } from 'react-native-image-progress';
-import Colors from 'constants/Colors';
-import { MaterialCommunityIcons } from '@expo/vector-icons';
+import React, { useEffect, useState } from "react";
+import {
+  View,
+  Text,
+  ScrollView,
+  TouchableOpacity,
+  Share,
+  Dimensions,
+  Platform,
+} from "react-native";
+import { mdStyles, styles } from "./styles";
+import BackBold from "assets/svg/BackBold.svg";
+import { default as ProgressImage } from "react-native-image-progress";
+import Colors from "constants/Colors";
+import { MaterialCommunityIcons } from "@expo/vector-icons";
 import {
   FILTERD_TRACKS_ACTION_LIST,
   GET_ALL_ACTIONS,
   GET_All_Track_and_Action,
   GET_PROGRAM_OBJECT_CARE_ACTIONS,
   GET_PROGRAM_TRACK_ACTIONS,
-} from 'modules/Program';
-import { Checkbox } from 'react-native-paper';
-import Button from 'components/Button';
-import { ActivityIndicator } from 'react-native-paper';
-import LoadingButton from 'components/LoadinButton';
-import { useMutation } from '@apollo/client';
-import { COMPLETE_USER_ACTION } from 'modules/Actions';
-import { LanguageTranslation } from 'utils/LanguageData';
-import { LanguageData, LoggedInUserId } from 'services/state';
-import { useRecoilValue } from 'recoil';
-import { analytics } from 'services/analytics';
-import { useSegment } from 'hooks/useSegment';
-import { actionItemAnalytics } from 'screens/ActionScreen/components/ActionsRefactorFunctions';
+} from "modules/Program";
+import { Checkbox } from "react-native-paper";
+import Button from "components/Button";
+import { ActivityIndicator } from "react-native-paper";
+import LoadingButton from "components/LoadinButton";
+import { useMutation } from "@apollo/client";
+import { COMPLETE_USER_ACTION } from "modules/Actions";
+import { LanguageTranslation } from "utils/LanguageData";
+import { LanguageData, LoggedInUserId } from "services/state";
+import { useRecoilValue } from "recoil";
+import { analytics } from "services/analytics";
+import { useSegment } from "hooks/useSegment";
+import { actionItemAnalytics } from "screens/ActionScreen/components/ActionsRefactorFunctions";
+import Markdown from "react-native-markdown-renderer";
 
 interface Props {
   route: any;
-  navigation: any
+  navigation: any;
 }
 
 const PledgeScreen: React.FC<Props> = ({ route, navigation }) => {
   const { Segment } = useSegment();
-  const { stepData, data, userActionId, imageURlIS, url, trackName } = route?.params;
+  const { stepData, data, userActionId, imageURlIS, url, trackName } =
+    route?.params;
   const [completeUserAction] = useMutation(COMPLETE_USER_ACTION);
   const [checked, setChecked] = React.useState(false);
   const [loading, setLoading] = useState(false);
   const language = useRecoilValue(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
-  const title = stepData?.localeStrings?.notificationText ? stepData?.localeStrings?.notificationText : LanguageTranslation("PLEDGE_SOCIAL_SHARE_TEXT", language);
+  const title = stepData?.localeStrings?.notificationText
+    ? stepData?.localeStrings?.notificationText
+    : LanguageTranslation("PLEDGE_SOCIAL_SHARE_TEXT", language);
 
   const completeMutation = async () => {
     setLoading(true);
@@ -56,8 +68,14 @@ const PledgeScreen: React.FC<Props> = ({ route, navigation }) => {
         GET_PROGRAM_OBJECT_CARE_ACTIONS,
       ],
     });
-    actionItemAnalytics("action_item_completed",loggedInUserId, data?.track,data?.action, stepData);
-    navigation.navigate('PledgeShareScreen', {
+    actionItemAnalytics(
+      "action_item_completed",
+      loggedInUserId,
+      data?.track,
+      data?.action,
+      stepData
+    );
+    navigation.navigate("PledgeShareScreen", {
       trackName,
       stepData,
       data,
@@ -71,7 +89,7 @@ const PledgeScreen: React.FC<Props> = ({ route, navigation }) => {
   const handleBack = () => {
     navigation.goBack();
   };
-  
+
   const handleAnalytics = () => {
     analytics.track("action_item_shared", {
       action_name: data?.action?.name,
@@ -79,7 +97,7 @@ const PledgeScreen: React.FC<Props> = ({ route, navigation }) => {
       action_item_type: stepData?.itemType?.name,
       action_item_title: stepData?.name,
       track_name: data?.track?.name,
-      track_owner: data?.track?.owner?.displayName
+      track_owner: data?.track?.owner?.displayName,
     });
     Segment?.cio?.track(loggedInUserId, {
       name: "action_item_shared",
@@ -89,12 +107,12 @@ const PledgeScreen: React.FC<Props> = ({ route, navigation }) => {
         action_item_type: stepData?.itemType?.name,
         action_item_title: stepData?.name,
         track_name: data?.track?.name,
-        track_owner: data?.track?.owner?.displayName
+        track_owner: data?.track?.owner?.displayName,
       },
     });
-  }
+  };
   const handlePledgeScreen = async () => {
-    handleAnalytics()
+    handleAnalytics();
     if (Platform.OS === "ios") {
       Share.share({
         title: `${title}`,
@@ -109,7 +127,12 @@ const PledgeScreen: React.FC<Props> = ({ route, navigation }) => {
     }
   };
   return (
-    <View style={{ backgroundColor: Colors.secondrySkyGround, height: Dimensions.get("screen").height, }}>
+    <View
+      style={{
+        backgroundColor: Colors.secondrySkyGround,
+        height: Dimensions.get("screen").height,
+      }}
+    >
       <ScrollView
         style={styles.pledgeScroll}
         showsVerticalScrollIndicator={false}
@@ -125,7 +148,7 @@ const PledgeScreen: React.FC<Props> = ({ route, navigation }) => {
               style={{ marginLeft: 13 }}
             >
               <MaterialCommunityIcons
-                name='share-circle'
+                name="share-circle"
                 size={24}
                 color={Colors.techNotes}
               />
@@ -143,26 +166,27 @@ const PledgeScreen: React.FC<Props> = ({ route, navigation }) => {
         <View style={styles.pledgeContainer}>
           <Checkbox.Android
             onPress={() => setChecked(!checked)}
-            status={checked ? 'checked' : 'unchecked'}
+            status={checked ? "checked" : "unchecked"}
           />
-          <Text style={styles.pledgeDes}>
+          {/* <Text style={styles.pledgeDes}>
             {stepData?.localeStrings?.richDescription}
-          </Text>
+          </Text> */}
+          <Markdown style={mdStyles}>
+            {stepData?.localeStrings?.richDescription ?? undefined}
+          </Markdown>
         </View>
-        {
-          loading ? (
-            <LoadingButton containerStyle={styles.pledgeBtn} />
-          ) : (
-            <Button
-              disabled={checked === true ? false : true}
-              label={stepData?.localeStrings?.completedButtonText}
-              onPress={completeMutation}
-              style={styles.pledgeBtn}
-            />
-          )
-        }
-      </ScrollView >
-    </View >
+        {loading ? (
+          <LoadingButton containerStyle={styles.pledgeBtn} />
+        ) : (
+          <Button
+            disabled={checked === true ? false : true}
+            label={stepData?.localeStrings?.completedButtonText}
+            onPress={completeMutation}
+            style={styles.pledgeBtn}
+          />
+        )}
+      </ScrollView>
+    </View>
   );
 };
 export default PledgeScreen;

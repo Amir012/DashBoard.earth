@@ -17,6 +17,19 @@ export const styles = StyleSheet.create({
     marginHorizontal: 26,
     marginTop: 26,
   },
+  congratsBtn: {
+    backgroundColor: Colors.activeButtonColor,
+    marginTop: 30,
+    height:45,
+    width:"88%",
+    alignSelf: "center",
+    marginLeft:29,
+    marginRight:33,
+    borderRadius:20,
+  },
+  congratsBtnText: {
+    ...Typography.ButtonCopy,
+  },
   noProgramTitle: {
     ...Typography.HeadingMedium,
     marginTop: 20,

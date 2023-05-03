@@ -42,6 +42,7 @@ import { default as ProgressImage } from "react-native-image-progress";
 import { ActivityIndicator } from "react-native-paper";
 import Markdown from "react-native-markdown-display";
 import { LanguageTranslation } from "utils/LanguageData";
+import { callBranchWithoutVariable } from "screens/ActionScreen/components/ActionsRefactorFunctions";
 
 interface Props {
   navigation: any;
@@ -178,6 +179,10 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
               track_data_tags: TracksOrder?.track?.dataTags,
             },
           });
+          let dataIs = {
+            track_name: Data?.name,
+          };
+          callBranchWithoutVariable("path_joined", dataIs);
           if (hasBranchDeepLinkValue === false && ParamsList?.trackId) {
             setOrganizationJoin(true);
             navigation.replace("ProgramCongrats", {

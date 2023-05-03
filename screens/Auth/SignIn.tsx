@@ -76,6 +76,7 @@ import { CREATE_MEMBERSHIP_MUTATION, GET_ORGANIZATION } from "modules/Actions";
 import { actionItemAnalytics } from "./component/AnalyticsFunction";
 import global from "../../services/global";
 import {Ionicons} from '@expo/vector-icons';
+import { callBranchWithoutVariable } from "./component/BranchEvent";
 interface Props {
   navigation: any;
 }
@@ -511,6 +512,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
             authentication_source: sourceLogin,
           },
         });
+        callBranchWithoutVariable("onboarding_account_created");
         if (localStoreLanguage) {
           Segment?.cio?.identify(userId, {
             language_code: localStoreLanguage,

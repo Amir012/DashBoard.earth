@@ -386,8 +386,8 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
       pagesSepratingArray[pageNumber]?.nodes?.filter((item: any) => {
         if (!firstTitle) {
           firstTitle = true;
-          setPageTitileLable(item?.pageTitle);
-          setPageDescriptionLable(item?.pageDescription);
+          setPageTitileLable(item?.localeStrings?.pageTitle);
+          setPageDescriptionLable(item?.localeStrings?.pageDescription);
         }
         if (item?.question?.isRequired) {
           isRequired.push({
@@ -412,7 +412,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
           text_and_multiple_Questions.push({
             ...item?.question,
             questionPrompt: item?.question?.localeStrings?.questionPrompt,
-            pageTitle: item?.pageTitle,
+            pageTitle: item?.localeStrings?.pageTitle,
           });
         }
         if (item?.question?.questionType?.slug === "checkbox") {
@@ -429,7 +429,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
           setTermsAndCondition({
             ...item?.question,
             questionPrompt: item?.question?.localeStrings?.questionPrompt,
-            pageTitle: item?.pageTitle,
+            pageTitle: item?.localeStrings?.pageTitle,
           });
         }
         if (
@@ -454,14 +454,14 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
           text_and_multiple_Questions.push({
             ...item,
             questionPrompt: item?.question?.localeStrings?.questionPrompt,
-            pageTitle: item?.pageTitle,
+            pageTitle: item?.localeStrings?.pageTitle,
           });
         }
         if (item?.question?.questionType?.slug === "info-picture-whole-page") {
           setInfoWholeImage({
             ...item,
             questionPrompt: item?.question?.localeStrings?.questionPrompt,
-            pageTitle: item?.pageTitle,
+            pageTitle: item?.localeStrings?.pageTitle,
           });
           setVisibleInfoWhole(true);
         }
@@ -472,7 +472,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
           setCommitToCareAction({
             ...item,
             questionPrompt: item?.question?.localeStrings?.questionPrompt,
-            pageTitle: item?.pageTitle,
+            pageTitle: item?.localeStrings?.pageTitle,
           });
           setVisibleCommitToCare(true);
         }

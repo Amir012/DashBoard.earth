@@ -7,7 +7,10 @@ import {
   TouchableOpacity,
   NativeSyntheticEvent,
   NativeScrollEvent,
+  Platform,
+  Share,
 } from "react-native";
+import Constants from "expo-constants";
 import { mdStyles, styles } from "./styles";
 import Markdown from "react-native-markdown-display";
 import { LanguageTranslation } from "utils/LanguageData";
@@ -24,6 +27,7 @@ import ArrowRight from "assets/svg/arrow-right-new.svg";
 import VersionThreeCard from "./versionThreeCard";
 import { useSegment } from "hooks/useSegment";
 import { analytics } from "services/analytics";
+import { BranchUniversalObject } from "react-native-branch";
 import {
   getColorForThirdIndex,
   getImpactDiscription,
@@ -35,8 +39,10 @@ import {
   getImpactUnitValue1_3,
   setMoreInfofunc,
 } from "../hooks/youScreenFun";
+import Button from "components/Button";
 
 interface Props {
+  currentUserData: any;
   onPressSavedAction: any;
   onPressAction: any;
   impactData1_1: any;
@@ -48,6 +54,7 @@ interface Props {
 }
 
 const YouImpactDetailScreen: React.FC<Props> = ({
+  currentUserData,
   onPressSavedAction,
   onPressAction,
   impactData1_1,
@@ -77,6 +84,45 @@ const YouImpactDetailScreen: React.FC<Props> = ({
         animated: true,
       });
       setFlatlistIndex(flatlistIndex + 1);
+    }
+  };
+
+  const createDeepLLink = async() => {
+    let user = {
+      first_name: currentUserData?.getCurrentUser?.userSetting?.firstName,
+      last_name: currentUserData?.getCurrentUser?.userSetting?.lastName,
+      userId: currentUserData?.getCurrentUser?.id,
+      userEmail: currentUserData?.getCurrentUser?.emailsByOwnerId?.nodes[0]?.email
+    } 
+    const Response = await fetch(`https://api2.branch.io/v1/url`, {
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+      },
+      method: "POST",
+      body: JSON.stringify({
+        branch_key:
+          Constants?.manifest2?.extra?.expoClient?.extra?.branchApiKey ??
+          Constants?.manifest?.extra?.branchApiKey,
+        data: {
+          userObject: user, 
+          trackId: "",
+        },
+      }),
+    });
+    const { url } = await Response.json();
+    return Share.share({
+      subject: 'DashBoard Earth!',
+      message: url,
+      url,
+    });
+  }
+
+  const shareContentHandler = async () => {
+    try {
+      createDeepLLink();
+    } catch (error) {
+      console.log(error.message);
     }
   };
   const onScroll = useCallback(
@@ -316,6 +362,12 @@ const YouImpactDetailScreen: React.FC<Props> = ({
           </Text>
         </View>
       )}
+      <Button
+        style={styles.congratsBtn}
+        label={"Refer a Friend!"}
+        labelStyle={styles.congratsBtnText}
+        onPress={shareContentHandler}
+      />
       <View
         style={{ backgroundColor: Colors.warmNaturalType, marginVertical: 40 }}
       >

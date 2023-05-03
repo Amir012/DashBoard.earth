@@ -59,6 +59,7 @@ import {
 } from "react-native-fbsdk-next";
 import { EsTermsURI, termsURI } from "services/links";
 import { actionItemAnalytics } from "./component/AnalyticsFunction";
+import { callBranchWithoutVariable } from "./component/BranchEvent";
 
 interface Props {
   navigation: any;
@@ -573,6 +574,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
             authentication_source: socialLoginPlatform,
           },
         });
+        callBranchWithoutVariable("onboarding_account_created");
         if (localStoreLanguage) {
           Segment?.cio?.identify(userId, {
             language_code: localStoreLanguage,

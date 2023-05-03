@@ -4,39 +4,57 @@ import Typography from "constants/Typography";
 import { Platform } from "react-native";
 
 export const mdStyles = StyleSheet.create({
-  heading1: {
-    ...Typography.HeadingSmall,
-    textTransform: "uppercase",
-    letterSpacing: 0.5,
-    color: Colors.mainlyGreen,
-  },
   heading2: {
-    ...Typography.Actiontitles,
+    fontSize: 15,
+    fontWeight: "bold",
     textTransform: "uppercase",
+    color: Colors.boldGreenGround,
     letterSpacing: 0.5,
-    color: Colors.mainlyGreen,
+    marginBottom: 0,
+    paddingHorizontal: 15,
+  },
+  heading1: {
+    fontSize: 15,
+    fontWeight: "bold",
+    textTransform: "uppercase",
+    color: Colors.boldGreenGround,
+    letterSpacing: 0.5,
+    marginBottom: 0,
+    paddingHorizontal: 15,
+  },
+  heading4: {
+    fontSize: 15,
+    fontWeight: "bold",
+    textTransform: "uppercase",
+    color: Colors.boldGreenGround,
+    letterSpacing: 0.5,
+    marginBottom: 0,
+    paddingHorizontal: 15,
+  },
+  checkbox: {
+    paddingBottom: 20,
+    paddingHorizontal: 30,
   },
   heading3: {
     fontSize: 13,
     fontWeight: "bold",
-    color: Colors.boldBlue,
+    color: Colors.boldGreenGround,
     letterSpacing: 0.5,
     marginBottom: 0,
+    paddingHorizontal: 15,
   },
-  list_item: {
-    color: "black",
-    paddingVertical: 10,
+  text: {
+    fontSize: 15,
+    lineHeight: 19,
+    color: Colors.primaryGround900,
+    paddingHorizontal: 15,
+    marginBottom: 0,
+    width: "100%",
+    alignSelf: "center",
   },
-  bullet_list: {
-    marginVertical: 10,
-  },
-  body: {
-    ...Typography.Bodyregular,
-    color: Colors.mainlyGreen,
-    marginBottom: 0, // DO NOT CHANGE THIS, it breaks the design
-  },
-  checkbox: {
-    paddingBottom: 20,
+  link: {
+    textDecorationLine: "underline",
+    color: Colors.newGroundGreen,
   },
 });
 

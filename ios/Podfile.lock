@@ -8,7 +8,7 @@ PODS:
   - ASN1Decoder (1.8.0)
   - boost (1.76.0)
   - Branch (1.43.2)
-  - customerio-reactnative (2.2.0):
+  - customerio-reactnative (2.3.2):
     - CustomerIOMessagingInApp (~> 2.1.0-beta.2)
     - CustomerIOTracking (~> 2.1.0-beta.2)
     - React-Core
@@ -777,7 +777,7 @@ SPEC CHECKSUMS:
   ASN1Decoder: 6110fdeacfdb41559b1481457a1645be716610aa
   boost: a7c83b31436843459a1961bfd74b96033dc77234
   Branch: 4ac024cb3c29b0ef628048694db3c4cfa679beb0
-  customerio-reactnative: d53c03cf1ef3d1828309671d052822262d86a475
+  customerio-reactnative: 0158a9e3d7add691298d1f86fd46850305425ba0
   CustomerIOCommon: 923dd0108e4e72cc94552e880d340bef88abfbfc
   CustomerIOMessagingInApp: 4a02801021774f469941c6ec4cbc46dbcd567e98
   CustomerIOTracking: 2b1c78afc13c82c39ad6d2e430c7ac36ed45642d
@@ -877,4 +877,4 @@ SPEC CHECKSUMS:
 
 PODFILE CHECKSUM: a1d42c836f15d0923033de7ba623268f9ad81a70
 
-COCOAPODS: 1.12.0
+COCOAPODS: 1.11.3

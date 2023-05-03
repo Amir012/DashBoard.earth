@@ -4,7 +4,7 @@ import { GET_PROGRAM_OBJECT_CARE_ACTIONS } from "modules/Program";
 import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
 import Constants from "expo-constants";
-import { Share } from "react-native";
+import { Platform, Share } from "react-native";
 import global from "services/global";
 export const getMultiStepAction = (data) => {
   if (data && data?.action?.actionItems?.totalCount) {
@@ -621,6 +621,10 @@ export const AnalyticsOnCompletionOfAction = (
         : global.previous_screen || "home_tab",
     },
   });
+  let dataIs = {
+    action_name: data?.action?.name,
+  };
+  callBranchWithoutVariable("action_completed", dataIs);
   setBranchParams(null);
   analytics.getPeople().setOnce({
     $completed_actions: 0,
@@ -747,4 +751,27 @@ export const AnalyticsForPopUpModal = (
       object_track_name: trackObject?.object?.track?.name || "",
     },
   });
+};
+
+export const callBranchWithoutVariable = async (stringName, dataIs) => {
+
+  let platform = Platform.OS === "ios" ? "iOS" : "Android";
+  let data = {
+    method: "POST",
+    body: JSON.stringify({
+      branch_key: "key_live_ad7AnrH3Y90rNGVaviWH2nnbyqgLNvZH",
+      name: "Action_started_new",
+      user_data: {
+        os: platform,
+        environment: "FULL_APP",
+        android_id: "a12300000000",
+      },
+      event_data: {
+        description: {stringName: dataIs}
+      },
+    }),
+  };
+  await fetch("https://api2.branch.io/v2/event/custom", data).then((res) =>
+    console.log(res, "YAHOOOOOOOOOOOOOO.....", stringName, dataIs)
+  );
 };
