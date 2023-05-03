@@ -352,6 +352,7 @@ const YouScreen: React.FC<Props> = ({ navigation }) => {
               ) : TotalCountData?.userTracks?.totalCount > 0 ||
                 TotalCountData?.user?.userSavedActions?.totalCount > 0 ? (
                 <YouImpactDetailScreen
+                  currentUserData={data}
                   impactData={filteredImpactdata}
                   impactData1_1={filteredImpactdata1_1}
                   impactData1_2={filteredImpactdata1_2}

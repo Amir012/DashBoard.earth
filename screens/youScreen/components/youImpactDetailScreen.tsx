@@ -10,6 +10,7 @@ import {
   Platform,
   Share,
 } from "react-native";
+import Constants from "expo-constants";
 import { mdStyles, styles } from "./styles";
 import Markdown from "react-native-markdown-display";
 import { LanguageTranslation } from "utils/LanguageData";
@@ -41,6 +42,7 @@ import {
 import Button from "components/Button";
 
 interface Props {
+  currentUserData: any;
   onPressSavedAction: any;
   onPressAction: any;
   impactData1_1: any;
@@ -52,6 +54,7 @@ interface Props {
 }
 
 const YouImpactDetailScreen: React.FC<Props> = ({
+  currentUserData,
   onPressSavedAction,
   onPressAction,
   impactData1_1,
@@ -83,20 +86,41 @@ const YouImpactDetailScreen: React.FC<Props> = ({
       setFlatlistIndex(flatlistIndex + 1);
     }
   };
-  const playstore =
-    "https://play.google.com/store/apps/details?id=com.dbe.dashboardearth.v2";
-  const appstore = "https://apps.apple.com/us/app/dashboard-earth/id1444355623";
-  const shareContent = {
-    url: Platform.OS == "android" ? playstore : appstore,
-    message:
-      Platform.OS == "android" &&
-      "https://play.google.com/store/apps/details?id=com.dbe.dashboardearth.v2",
-    title: "DashBoard Earth!",
-  };
+
+  const createDeepLLink = async() => {
+    let user = {
+      first_name: currentUserData?.getCurrentUser?.userSetting?.firstName,
+      last_name: currentUserData?.getCurrentUser?.userSetting?.lastName,
+      userId: currentUserData?.getCurrentUser?.id,
+      userEmail: currentUserData?.getCurrentUser?.emailsByOwnerId?.nodes[0]?.email
+    } 
+    const Response = await fetch(`https://api2.branch.io/v1/url`, {
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+      },
+      method: "POST",
+      body: JSON.stringify({
+        branch_key:
+          Constants?.manifest2?.extra?.expoClient?.extra?.branchApiKey ??
+          Constants?.manifest?.extra?.branchApiKey,
+        data: {
+          userObject: user, 
+          trackId: "",
+        },
+      }),
+    });
+    const { url } = await Response.json();
+    return Share.share({
+      subject: 'DashBoard Earth!',
+      message: url,
+      url,
+    });
+  }
 
   const shareContentHandler = async () => {
     try {
-      await Share.share(shareContent);
+      createDeepLLink();
     } catch (error) {
       console.log(error.message);
     }
