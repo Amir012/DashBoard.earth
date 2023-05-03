@@ -27,7 +27,6 @@ import ArrowRight from "assets/svg/arrow-right-new.svg";
 import VersionThreeCard from "./versionThreeCard";
 import { useSegment } from "hooks/useSegment";
 import { analytics } from "services/analytics";
-import { BranchUniversalObject } from "react-native-branch";
 import {
   getColorForThirdIndex,
   getImpactDiscription,
@@ -40,6 +39,7 @@ import {
   setMoreInfofunc,
 } from "../hooks/youScreenFun";
 import Button from "components/Button";
+import { callBranchWithoutVariable } from "screens/ActionScreen/components/ActionsRefactorFunctions";
 
 interface Props {
   currentUserData: any;
@@ -91,9 +91,11 @@ const YouImpactDetailScreen: React.FC<Props> = ({
     let user = {
       first_name: currentUserData?.getCurrentUser?.userSetting?.firstName,
       last_name: currentUserData?.getCurrentUser?.userSetting?.lastName,
-      userId: currentUserData?.getCurrentUser?.id,
-      userEmail: currentUserData?.getCurrentUser?.emailsByOwnerId?.nodes[0]?.email
+      referral_code: currentUserData?.getCurrentUser?.id,
+      userEmail: currentUserData?.getCurrentUser?.emailsByOwnerId?.nodes[0]?.email,
+      userObject: currentUserData?.getCurrentUser
     } 
+    callBranchWithoutVariable("refer_a_user",user);
     const Response = await fetch(`https://api2.branch.io/v1/url`, {
       headers: {
         Accept: "application/json",
