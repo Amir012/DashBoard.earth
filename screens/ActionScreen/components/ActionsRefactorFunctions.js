@@ -735,11 +735,11 @@ export const AnalyticsForPopUpModal = (
   });
 };
 
-export const callBranchWithoutVariable = async (stringName, dataIs) => {
-  let platform = Platform.OS === "ios" ? "iOS" : "Android";
-  let customData = {
-    stringName: dataIs,
-  };
+export const callBranchWithoutVariable = async (
+  stringName,
+  dataIs
+) => {
+  let platform = Platform.OS === "ios" ? "Android" : "Android";
   let data = {
     method: "POST",
     body: JSON.stringify({
@@ -750,9 +750,7 @@ export const callBranchWithoutVariable = async (stringName, dataIs) => {
         environment: "FULL_APP",
         android_id: "a12300000000",
       },
-      custom_data: {
-        customData,
-      },
+      custom_data: dataIs,
     }),
   };
   await fetch("https://api2.branch.io/v2/event/custom", data).then((res) =>

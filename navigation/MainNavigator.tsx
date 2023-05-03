@@ -42,9 +42,7 @@ import {
 import Colors from "constants/Colors";
 import * as Notifications from "expo-notifications";
 import NetInfo from "@react-native-community/netinfo";
-import {
-  branchLinkFollowedAnonymous,
-} from "screens/Auth/component/AnalyticsFunction";
+import { branchLinkFollowedAnonymous } from "screens/Auth/component/AnalyticsFunction";
 import { useSegment } from "hooks/useSegment";
 import SignUpSocialScreen from "screens/Auth/SignUpSocialScreen";
 import { callBranchWithoutVariable } from "screens/ActionScreen/components/ActionsRefactorFunctions";
@@ -156,11 +154,11 @@ export const MainNavigation = ({ navigation }) => {
         userLanguage({
           variables: { langCode: selectedLanguage },
         });
-      }else{
+      } else {
         setLoadingsLangugaeData(true);
-        selectedLanguageString('en-us');
+        selectedLanguageString("en-us");
         userLanguage({
-          variables: { langCode: 'en-us' },
+          variables: { langCode: "en-us" },
         });
       }
       setUserId(userId);
@@ -251,8 +249,11 @@ export const MainNavigation = ({ navigation }) => {
       //     JSON.stringify(ParamsList)
       // );
       // }
-      if(ParamsList?.userObject){
-        callBranchWithoutVariable("branch_referer",ParamsList?.userObject);
+      if (ParamsList?.userObject) {
+        let dataObj = {
+          user_id: ParamsList?.userObject,
+        };
+        callBranchWithoutVariable("branch_referer", dataObj);
       }
 
       if (!userId && global?.pathLinkFollowed === false) {
@@ -325,7 +326,8 @@ export const MainNavigation = ({ navigation }) => {
       userEmail?.getCurrentUser?.userSetting?.user?.emailsByOwnerId?.nodes[0]
     ) {
       setUserEmail(
-        userEmail?.getCurrentUser?.userSetting?.user?.emailsByOwnerId?.nodes[0]?.email
+        userEmail?.getCurrentUser?.userSetting?.user?.emailsByOwnerId?.nodes[0]
+          ?.email
       );
     }
   }, [userEmail]);
@@ -333,7 +335,9 @@ export const MainNavigation = ({ navigation }) => {
   useEffect(() => {
     if (data) {
       (async () => {
-        let appJSONVersion = Constants?.manifest2?.extra?.expoClient?.version || Constants?.manifest?.extra?.expoClient?.version;
+        let appJSONVersion =
+          Constants?.manifest2?.extra?.expoClient?.version ||
+          Constants?.manifest?.extra?.expoClient?.version;
         let isoVersion = data?.appConstants?.nodes?.find(
           (version) => version?.name === "ios-version"
         );
@@ -419,7 +423,7 @@ export const MainNavigation = ({ navigation }) => {
               {signUpUser === "true" ? (
                 navigteToSignUp()
               ) : (
-                <SignUpSocialScreen {...{ navigation}}/>
+                <SignUpSocialScreen {...{ navigation }} />
               )}
             </>
           )}
