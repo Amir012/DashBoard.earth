@@ -21,7 +21,7 @@ import AudioAction from "./Audio";
 import { LanguageTranslation } from "utils/LanguageData";
 import RegularText from "components/RegularText";
 import { IsCalenderEnabled } from "./CalendarStep";
-import Markdown from "react-native-markdown-display";
+import Markdown from "react-native-markdown-renderer";
 import numToWords from "utils/numToWords";
 import Step from "./Step";
 import Button from "components/Button";
@@ -189,9 +189,15 @@ const ActionScreenUI = ({
         <View style={styles.multiStepWrapper}>
           {stepsCount > 0 ? (
             <TitleText style={[mdStyles.heading2, styles.multiStepCountText]}>
-              {stepsCount > 1 ? 
-              LanguageTranslation(numToWords(stepsCount)+"_STEPS", language[0]) : 
-              LanguageTranslation(numToWords(stepsCount)+"_STEP", language[0])}
+              {stepsCount > 1
+                ? LanguageTranslation(
+                    numToWords(stepsCount) + "_STEPS",
+                    language[0]
+                  )
+                : LanguageTranslation(
+                    numToWords(stepsCount) + "_STEP",
+                    language[0]
+                  )}
             </TitleText>
           ) : null}
           {steps?.map((step) => {
@@ -208,7 +214,8 @@ const ActionScreenUI = ({
                 step?.itemType?.name?.trim() != "Video" &&
                 step?.itemType?.name?.trim() != "audio" &&
                 step?.itemType?.slug?.trim() != "update-object-avatar-image" &&
-                step?.itemType?.slug?.trim() != "action-congratulation-impact" &&
+                step?.itemType?.slug?.trim() !=
+                  "action-congratulation-impact" &&
                 step?.itemType?.slug?.trim() != "notification-request" &&
                 step?.itemType?.slug?.trim() !=
                   "action-congratulation-impact-you-screen" ? (
