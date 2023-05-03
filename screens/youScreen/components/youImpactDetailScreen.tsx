@@ -89,13 +89,8 @@ const YouImpactDetailScreen: React.FC<Props> = ({
 
   const createDeepLLink = async() => {
     let user = {
-      first_name: currentUserData?.getCurrentUser?.userSetting?.firstName,
-      last_name: currentUserData?.getCurrentUser?.userSetting?.lastName,
-      referral_code: currentUserData?.getCurrentUser?.id,
-      userEmail: currentUserData?.getCurrentUser?.emailsByOwnerId?.nodes[0]?.email,
-      userObject: currentUserData?.getCurrentUser
+      UserId: currentUserData?.getCurrentUser?.id,
     } 
-    callBranchWithoutVariable("refer_a_user",user);
     const Response = await fetch(`https://api2.branch.io/v1/url`, {
       headers: {
         Accept: "application/json",

@@ -76,24 +76,6 @@ export const HandlePressSave = async (
       $bookmarks: -1,
     });
   } else {
-    {
-      /*analytics.track('action card - bookmark', {
-      type: data?.action?.localeStrings?.completedActionText || 'OK',
-      title: data?.action?.localeStrings?.title,
-      id: data?.action?.id,
-      'est. completion time (min)': data?.action?.timeRequired?.minutes,
-      '# users completed': data?.action?.userActions?.totalCount ?? undefined,
-    });
-    Segment?.cio?.track(loggedInUserId, {
-      name: 'action card - bookmark', data: {
-        type: data?.action?.localeStrings?.completedActionText || 'OK',
-        title: data?.action?.localeStrings?.title,
-        id: data?.action?.id,
-        'est. completion time (min)': data?.action?.timeRequired?.minutes,
-        '# users completed': data?.action?.userActions?.totalCount ?? undefined,
-      }
-    });*/
-    }
     analytics.getPeople().setOnce({
       $bookmarks: 0,
     });
@@ -754,20 +736,22 @@ export const AnalyticsForPopUpModal = (
 };
 
 export const callBranchWithoutVariable = async (stringName, dataIs) => {
-
   let platform = Platform.OS === "ios" ? "iOS" : "Android";
+  let customData = {
+    stringName: dataIs,
+  };
   let data = {
     method: "POST",
     body: JSON.stringify({
       branch_key: "key_live_ad7AnrH3Y90rNGVaviWH2nnbyqgLNvZH",
-      name: "Action_started_new",
+      name: stringName,
       user_data: {
         os: platform,
         environment: "FULL_APP",
         android_id: "a12300000000",
       },
-      event_data: {
-        description: {stringName: dataIs}
+      custom_data: {
+        customData,
       },
     }),
   };

@@ -47,6 +47,7 @@ import {
 } from "screens/Auth/component/AnalyticsFunction";
 import { useSegment } from "hooks/useSegment";
 import SignUpSocialScreen from "screens/Auth/SignUpSocialScreen";
+import { callBranchWithoutVariable } from "screens/ActionScreen/components/ActionsRefactorFunctions";
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -250,6 +251,9 @@ export const MainNavigation = ({ navigation }) => {
       //     JSON.stringify(ParamsList)
       // );
       // }
+      if(ParamsList?.userObject){
+        callBranchWithoutVariable("branch _referer",ParamsList?.userObject);
+      }
 
       if (!userId && global?.pathLinkFollowed === false) {
         if (ParamsList?.orgHomePage || ParamsList?.trackId) {
