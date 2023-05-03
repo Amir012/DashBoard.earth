@@ -247,7 +247,7 @@ export const styles = StyleSheet.create({
     backgroundColor: Colors.white,
   },
   buttonSocialLoginStyleSignUp: {
-    marginTop: 20,
+    marginTop: 10,
     borderWidth: 0.5,
     marginHorizontal: 25,
     backgroundColor: Colors.white,
@@ -279,7 +279,7 @@ export const styles = StyleSheet.create({
   headerTextSignUp: {
     ...Typography.ButtonCopy,
     alignSelf: "center",
-    marginVertical: 30,
+    marginVertical: 20,
     paddingHorizontal: 20,
     color: Colors.primaryGround900,
   },
