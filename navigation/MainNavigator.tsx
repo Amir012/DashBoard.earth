@@ -252,7 +252,7 @@ export const MainNavigation = ({ navigation }) => {
       // );
       // }
       if(ParamsList?.userObject){
-        callBranchWithoutVariable("branch _referer",ParamsList?.userObject);
+        callBranchWithoutVariable("branch_referer",ParamsList?.userObject);
       }
 
       if (!userId && global?.pathLinkFollowed === false) {
