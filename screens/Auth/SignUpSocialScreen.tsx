@@ -22,7 +22,7 @@ import FacebookSvg from "assets/svg/facebook.svg";
 import * as AppleAuthentication from "expo-apple-authentication";
 import RegularText from "components/RegularText";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import global from '../../services/global';
+import global from "../../services/global";
 import {
   CREATE_USER_SETTINGS_AND_PROFILE,
   CURRENT_USER_DISPLAY_NAME,
@@ -60,7 +60,8 @@ import {
 import { EsTermsURI, termsURI } from "services/links";
 import { actionItemAnalytics } from "./component/AnalyticsFunction";
 import { callBranchWithoutVariable } from "./component/BranchEvent";
-
+import HeaderLanguage from "components/HeaderLanguage";
+import SelectLanguageModal from "components/SelectLanguageModal";
 interface Props {
   navigation: any;
   route: any;
@@ -118,7 +119,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
     useLazyQuery(GET_USER_ADDRESS, {
       fetchPolicy: "network-only",
     });
- useEffect(() => {
+  useEffect(() => {
     global.onBoardingNotification = true;
   }, []);
   useEffect(() => {
@@ -696,6 +697,10 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
       uri: defaultLanguage == "es-mx" ? EsTermsURI : termsURI,
     });
   };
+  const [languageSelection, setLanguageSelection] = useState(false);
+  const handleLanguage = () => {
+    setLanguageSelection(true);
+  };
 
   return (
     <View style={{ flex: 1, backgroundColor: Colors.warmNeutralGround }}>
@@ -704,6 +709,20 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         bounces={false}
         showsVerticalScrollIndicator={false}
       >
+        <View style={{ marginHorizontal: 26, marginTop: 10 }}>
+          <HeaderLanguage
+            right
+            title={"DASHBOARD.EARTH"}
+            onPressLangugae={handleLanguage}
+          />
+          <SelectLanguageModal
+            Visibility={languageSelection}
+            Navigation={navigation}
+            onPressBack={() => {
+              setLanguageSelection(false);
+            }}
+          />
+        </View>
         <TitleText
           style={{
             textTransform: "capitalize",
