@@ -252,6 +252,16 @@ export const styles = StyleSheet.create({
     marginHorizontal: 25,
     backgroundColor: Colors.white,
   },
+  logoContainer: {
+    justifyContent: "center",
+    alignSelf: "center",
+    marginBottom: 30,
+    marginTop: -15,
+  },
+  Main_Logo: {
+    height: 70,
+    width: 70,
+  },
   buttonText: {
     ...Typography.ButtonCopy,
     color: Colors.primaryGround900,
@@ -332,7 +342,7 @@ export const styles = StyleSheet.create({
     backgroundColor: Colors.warmNeutralGround,
   },
   LaSignupMainSocial: {
-    marginTop: 80,
+    marginTop: 40,
     backgroundColor: Colors.warmNeutralGround,
   },
   LaSignupBackButton: {
