@@ -50,6 +50,7 @@ const MorePathTab: React.FC<Props> = ({
   }, []);
 
   const handleNavigation = (item: any) => {
+    global.moreTabClicked = true;
     navigation.navigate("PathPreviewScreenTab", { param: item, GroupsData });
   };
 

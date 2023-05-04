@@ -10,6 +10,7 @@ import {
 } from "react-native";
 import { mdStyles, styles } from "./styles";
 import BackWhite from "assets/svg/BackWhite.svg";
+import global from "services/global";
 import Button from "components/Button";
 import { useRecoilValue, useSetRecoilState } from "recoil";
 import {
@@ -203,14 +204,13 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
           } else {
             setDeepLinkModal(false);
             navigation.replace("Root", {
-              screen: LanguageTranslation("NAVBAR_ME_BUTTON", language) || "Me",
+              screen: "Me",
               params:{
                 screen:"ProgramsDetail",
                 params:{
                   ownerId: Data?.ownerId,
                   trackId: Data?.id,
                   trackItem: Data,
-                  previousScreen: "ProgramCongrats",
                 }
               }
             });
@@ -233,6 +233,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
     } else {
       navigation.pop();
     }
+    global.moreTabClicked = false;
     SetBranchDeepLink(true);
   };
 
