@@ -1,17 +1,17 @@
-import { ApolloClient, InMemoryCache, from } from '@apollo/client';
-import { setContext } from '@apollo/client/link/context';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { onError } from '@apollo/client/link/error';
-import { GraphQLError } from 'graphql';
-import { ACCESS_TOKEN } from './storage';
-import { createUploadLink } from 'apollo-upload-client';
-import Constants from 'expo-constants';
+import { ApolloClient, InMemoryCache, from } from "@apollo/client";
+import { setContext } from "@apollo/client/link/context";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { onError } from "@apollo/client/link/error";
+import { GraphQLError } from "graphql";
+import { ACCESS_TOKEN } from "./storage";
+import { createUploadLink } from "apollo-upload-client";
+import Constants from "expo-constants";
 
 const httpLink = createUploadLink({
-//   uri : Constants?.manifest2?.extra?.expoClient?.extra?.API_URL ===
-//   "https://api.stage.dbe.la/graphql" ||
-// Constants?.manifest?.extra?.API_URL ===
-//   "https://api.stage.dbe.la/graphql"? "https://api.stage.dbe.la/graphql" : "https://api.dbe.la/graphql",
+  //   uri : Constants?.manifest2?.extra?.expoClient?.extra?.API_URL ===
+  //   "https://api.stage.dbe.la/graphql" ||
+  // Constants?.manifest?.extra?.API_URL ===
+  //   "https://api.stage.dbe.la/graphql"? "https://api.stage.dbe.la/graphql" : "https://api.dbe.la/graphql",
 
   uri: "https://api.stage.dbe.la/graphql", // Stage Build
   // uri: "https://api.dbe.la/graphql", // Prod Build
@@ -22,11 +22,11 @@ const errorLink = onError(({ response, graphQLErrors, networkError }) => {
 
   if (graphQLErrors) {
     graphQLErrors.forEach(async ({ message, locations, path, extensions }) => {
-      if (extensions && extensions.code === 'UNAUTHENTICATED') {
+      if (extensions && extensions.code === "UNAUTHENTICATED") {
         await AsyncStorage.removeItem(ACCESS_TOKEN);
         // navigation.navigate('SignIn');
         // edit response so downstream can cat an error message
-        if (response) response.errors = [new GraphQLError('UNAUTHENTICATED')];
+        if (response) response.errors = [new GraphQLError("UNAUTHENTICATED")];
       }
     });
   }
@@ -41,9 +41,9 @@ const authLink = setContext(async (_, { headers, isPublic }) => {
   if (isPublic) {
     return {};
   }
-  const localStoreLanguage = await AsyncStorage.getItem('Language');
+  const localStoreLanguage = await AsyncStorage.getItem("Language");
   const accessToken = await AsyncStorage.getItem(ACCESS_TOKEN);
-  const USER_ID = await AsyncStorage.getItem('USER_ID');
+  const USER_ID = await AsyncStorage.getItem("USER_ID");
 
   // console.log(USER_ID, accessToken);
 
@@ -51,75 +51,75 @@ const authLink = setContext(async (_, { headers, isPublic }) => {
     headers: {
       ...headers,
       "Accept-Language": localStoreLanguage,
-      authorization: accessToken ? `Bearer ${accessToken}` : '',
+      authorization: accessToken ? `Bearer ${accessToken}` : "",
     },
   };
 });
 
 export const apiClient = new ApolloClient({
   link: from([authLink, errorLink, httpLink]),
-  cache:new InMemoryCache({
+  cache: new InMemoryCache({
     typePolicies: {
       ActionLocaleStrings: {
         keyFields: false,
-        merge: true
+        merge: true,
       },
       Track: {
         keyFields: false,
-        merge: true
+        merge: true,
       },
       TracksConnection: {
         keyFields: false,
-        merge: true
+        merge: true,
       },
-      ActionItemLocaleStrings:{
+      ActionItemLocaleStrings: {
         keyFields: false,
-        merge: true
+        merge: true,
       },
       ImpactLocaleStrings: {
         keyFields: false,
-        merge: true
+        merge: true,
       },
       User: {
         keyFields: false,
-        merge: true
+        merge: true,
       },
       Form: {
         keyFields: false,
-        merge: true
+        merge: true,
       },
       GeometryPoint: {
         keyFields: false,
-        merge: true
+        merge: true,
       },
-      Action:{
+      Action: {
         keyFields: false,
-        merge: true
+        merge: true,
       },
-      TrackLocaleStrings:{
+      TrackLocaleStrings: {
         keyFields: false,
-        merge: true
+        merge: true,
       },
-      ObjectType:{
+      ObjectType: {
         keyFields: false,
-        merge: true
+        merge: true,
       },
       Query: {
         fields: {
           title: {
             keyArgs: false,
-            merge: true
+            merge: true,
           },
           richDescription: {
             keyArgs: false,
-            merge: true
+            merge: true,
           },
           name: {
             keyArgs: false,
-            merge: true
-          }
-        }
-      }
+            merge: true,
+          },
+        },
+      },
     },
-  })
+  }),
 });

@@ -527,7 +527,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   }, []);
 
   useEffect(() => {
-    if (global.onBoardingNotification === false) {
+    if (global.onBoardingNotification === true) {
       notificationPrompt();
     }
   }, []);
