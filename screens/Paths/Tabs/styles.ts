@@ -66,9 +66,9 @@ export const styles = StyleSheet.create({
     backgroundColor: Colors.boldBlue,
   },
   myPathImg: {
-    width: "100%",
+    width: "101%",
     height: 140,
-    // marginLeft: -2,
+    marginLeft: -1.7,
   },
   myPathTitle: {
     color: Colors.primaryGround900,
