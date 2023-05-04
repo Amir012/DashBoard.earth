@@ -141,9 +141,7 @@ export default function BottomTabNavigator({ navigation }) {
           }}
         />
         <BottomTab.Screen
-          name={`${
-            LanguageTranslation("NAVBAR_ACTIONS_BUTTON", language) || "Actions"
-          }`}
+          name={"Actions"}
           component={ActionsNavigator} //ActionScreen
           listeners={() => ({
             tabPress: () => {
@@ -181,10 +179,7 @@ export default function BottomTabNavigator({ navigation }) {
         />
         {IsPartnerTrackAvaiable && (
           <BottomTab.Screen
-            name={`${
-              LanguageTranslation("NAVBAR_PARTNERS_BUTTON", language) ||
-              "PARTNERS"
-            }`}
+            name={"PARTNERS"}
             component={PartnersNavigator}
             listeners={{
               tabPress: () => {
@@ -218,7 +213,7 @@ export default function BottomTabNavigator({ navigation }) {
           />
         )}
         <BottomTab.Screen
-          name={`${LanguageTranslation("NAVBAR_ME_BUTTON", language) || "Me"}`}
+          name={"Me"}
           component={DashboardNavigator}
           listeners={{
             tabPress: () => {
