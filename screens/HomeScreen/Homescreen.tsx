@@ -508,6 +508,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     const customerData = new CustomerioConfig();
     customerData.logLevel = CioLogLevel.debug;
     customerData.enableInApp = true;
+    customerData.autoTrackPushEvents = true;
 
     // In-app messages are optional and disabled by default
     // To enable in-app messages, set enableInApp to true
