@@ -419,8 +419,19 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
   const handleBack = () => {
     global.Programsdetail_navigation="";
     global.meTabClicked = false;
-    if (navigation.getState()?.index === 1) {
-      navigation.goBack();
+    if (navigation.getState()?.index === 1 || global.moreTabClicked) {
+      if(global.moreTabClicked){
+        navigation.replace("Root", {
+          screen: "Me",
+          params:{
+            screen:"PathDiscoverScreen",
+          }
+        });
+        global.meTabClicked = true;
+      }else{
+        navigation.goBack();
+      }
+      global.moreTabClicked = false;
     } else {
       // navigation.replace("PathDiscoverScreen");   //PathDiscoverScreen replace with Root
       if (global.navigation_tap === "ActionFirstScreen") {
