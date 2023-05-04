@@ -512,7 +512,6 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
 
     // In-app messages are optional and disabled by default
     // To enable in-app messages, set enableInApp to true
-    customerData.enableInApp = true;
     const prod =
       Constants?.manifest2?.extra?.expoClient?.extra?.API_URL ===
         "https://api.dbe.la/graphql" ||
