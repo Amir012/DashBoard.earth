@@ -405,7 +405,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         );
       }
     }
-  }, [userEmailResponse, userAddressData, userAddressError, userEmailError]);
+  }, [userEmailResponse, userAddressData]);
 
   const signUpSuccess = (
     response: any,
@@ -434,6 +434,22 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         });
         if (!userEmailResponse?.getCurrentUser?.userSetting) {
           if (response?.socialSignon?.result?.isNewUser || !socialLoginError) {
+            const localStoreLanguage = await AsyncStorage.getItem("Language");
+            analytics.track("onboarding_account_created", {
+              distinct_id: userId,
+              email: userEmail,
+              language_code: localStoreLanguage ? localStoreLanguage : "",
+              authentication_source: socialLoginPlatform,
+            });
+            Segment?.cio?.track(userId, {
+              name: "onboarding_account_created",
+              data: {
+                email: userEmail,
+                language_code: localStoreLanguage ? localStoreLanguage : "",
+                authentication_source: socialLoginPlatform,
+              },
+            });
+            callBranchWithoutVariable("onboarding_account_created");
             const displayName = `${firstName} ${lastName
               ?.charAt(0)
               ?.toUpperCase()}`;
@@ -561,21 +577,6 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         ) {
           actionItemAnalytics(ParamsList, userId, userEmail, Segment);
         }
-        analytics.track("onboarding_account_created", {
-          distinct_id: userId,
-          email: userEmail,
-          language_code: localStoreLanguage ? localStoreLanguage : "",
-          authentication_source: socialLoginPlatform,
-        });
-        Segment?.cio?.track(userId, {
-          name: "onboarding_account_created",
-          data: {
-            email: userEmail,
-            language_code: localStoreLanguage ? localStoreLanguage : "",
-            authentication_source: socialLoginPlatform,
-          },
-        });
-        callBranchWithoutVariable("onboarding_account_created");
         if (localStoreLanguage) {
           Segment?.cio?.identify(userId, {
             language_code: localStoreLanguage,
