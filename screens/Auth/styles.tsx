@@ -382,11 +382,12 @@ export const styles = StyleSheet.create({
   alreadyAccount: {
     ...Typography.formLinks,
     textAlign: "center",
-    position: "absolute",
-    bottom: 0,
-    marginBottom: 80,
+    // position: "absolute",
+    // bottom: 0,
+    // marginBottom: 80,
     alignSelf: "center",
-    color: Colors.white,
+    color: Colors.black,
+    marginVertical: 10,
   },
   notHaveAccount: {
     ...Typography.formLinks,
@@ -457,6 +458,16 @@ export const styles = StyleSheet.create({
     marginTop: 40,
     textAlign: "center",
     textDecorationLine: "underline",
+  },
+  LaAddressSubTitlesocial: {
+    ...Typography.Bodyregular,
+    textDecorationLine: "underline",
+    textAlign: "center",
+    color: Colors.waterGreen,
+  },
+  NotanLACOntainer: {
+    marginHorizontal: 36,
+    marginTop: 150,
   },
   zipErrorText: {
     ...Typography.memberText,
