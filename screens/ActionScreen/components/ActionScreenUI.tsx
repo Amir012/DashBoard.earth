@@ -21,7 +21,7 @@ import AudioAction from "./Audio";
 import { LanguageTranslation } from "utils/LanguageData";
 import RegularText from "components/RegularText";
 import { IsCalenderEnabled } from "./CalendarStep";
-import Markdown from "react-native-markdown-renderer";
+import Markdown from "react-native-markdown-display";
 import numToWords from "utils/numToWords";
 import Step from "./Step";
 import Button from "components/Button";
@@ -91,6 +91,44 @@ const ActionScreenUI = ({
       ? completedSteps.indexOf(step.id) > -1
       : result.complete;
   };
+
+//   let markdownData = `# This is a h1
+//   ## this is a h2
+//   ### this is a h3
+//   its just the simplee text for checking the ui compatibality for the text field
+
+
+//   > Blockquotes can also be nested...
+//   >> ...by using additional greater-than signs right next to each other...
+
+//   **Its a bold text field**
+
+
+//   *Its an Italic text field*
+
+//   + Create a list by starting a line with
+//   + Sub-lists are made by indenting 2 spaces:
+//     - Marker character change forces new list start:
+//       * Ac tristique libero volutpat at
+//       + Facilisis in pretium nisl aliquet. This is a very long list item that will surely wrap onto the next line.
+//       - Nulla volutpat aliquam velit
+//   + Very easy!
+
+//   1. Lorem ipsum dolor sit amet
+//   2. Consectetur adipiscing elit. This is a very long list item that will surely wrap onto the next line.
+//   3. Integer molestie lorem at massa
+
+//   Start numbering with offset:
+
+
+//   | Option | Description |
+//   | ------ | ----------- |
+//   | data   | path to data files to supply the data that will be passed into templates. |
+//   | engine | engine to be used for processing templates. Handlebars is the default. |
+//   | ext    | extension to be used for dest files. |
+  
+//   [link text](https://www.google.com)
+// `;
 
   return (
     <ScrollView
@@ -177,8 +215,17 @@ const ActionScreenUI = ({
           padding: 12,
         }}
       />
-      <Markdown style={mdStyles}>
-        {data?.action?.localeStrings?.description ?? undefined}
+      <Markdown
+        style={{
+          body: { color: "black", fontSize: 15 },
+          heading1: { color: "black", fontWeight: "bold" },
+          heading2: { color: "black", fontWeight: "bold" },
+          heading3: { color: Colors.mainlyBlue, fontWeight: "bold" },
+          blockquote: { padding: 10, backgroundColor: Colors.warmNaturalType, marginLeft:0, borderRadius:10, borderColor: Colors.newGroundGreen, borderWidth:1 },
+          link: {color: Colors.newGroundGreen}
+        }}
+      >
+        {data?.action?.localeStrings?.description}
       </Markdown>
       <View
         style={{

@@ -4,48 +4,23 @@ import Typography from "constants/Typography";
 import { Platform } from "react-native";
 
 export const mdStyles = StyleSheet.create({
-  heading2: {
-    fontSize: 15,
-    fontWeight: "bold",
-    textTransform: "uppercase",
-    color: Colors.boldGreenGround,
-    letterSpacing: 0.5,
-    marginBottom: 0,
-    paddingHorizontal: 15,
-  },
   heading1: {
-    fontSize: 15,
     fontWeight: "bold",
-    textTransform: "uppercase",
-    color: Colors.boldGreenGround,
-    letterSpacing: 0.5,
-    marginBottom: 0,
-    paddingHorizontal: 15,
   },
-  heading4: {
-    fontSize: 15,
+  heading2: {
     fontWeight: "bold",
-    textTransform: "uppercase",
-    color: Colors.boldGreenGround,
-    letterSpacing: 0.5,
-    marginBottom: 0,
-    paddingHorizontal: 15,
+  },
+  heading3: {
+    fontWeight: "bold",
+    color: Colors.mainlyBlue,
   },
   checkbox: {
     paddingBottom: 20,
     paddingHorizontal: 30,
   },
-  heading3: {
-    fontSize: 13,
-    fontWeight: "bold",
-    color: Colors.boldGreenGround,
-    letterSpacing: 0.5,
-    marginBottom: 0,
-    paddingHorizontal: 15,
-  },
   text: {
     fontSize: 15,
-    lineHeight: 19,
+    lineHeight: 21,
     color: Colors.primaryGround900,
     paddingHorizontal: 15,
     marginBottom: 0,
