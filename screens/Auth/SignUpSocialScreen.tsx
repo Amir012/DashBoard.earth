@@ -3,6 +3,7 @@ import { ScrollView, Text, View, Platform, Image } from "react-native";
 import Header from "components/Header";
 import Colors from "constants/Colors";
 import Button from "components/Button";
+import Constants from "expo-constants";
 import { LanguageTranslation } from "utils/LanguageData";
 import {
   BranchParamsList,
@@ -710,7 +711,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         bounces={false}
         showsVerticalScrollIndicator={false}
       >
-        <View style={{ marginHorizontal: 26, marginTop: 10 }}>
+        <View style={{ marginHorizontal: 26, marginTop: 40 }}>
           <HeaderLanguage
             right
             title={"DASHBOARD.EARTH"}
@@ -724,6 +725,13 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
             }}
           />
         </View>
+        <View style={styles.logoContainer}>
+          <Image
+            source={require("../../assets/images/DBE_Logo.png")}
+            style={styles.Main_Logo}
+          />
+        </View>
+
         <TitleText
           style={{
             textTransform: "capitalize",
@@ -797,6 +805,16 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           label={LanguageTranslation("SIGN_UP_WITH_EMAIL", language)}
           onPress={handleNext}
         />
+        <View>
+          {Constants?.manifest2?.extra?.expoClient?.extra?.API_URL ===
+            "https://api.stage.dbe.la/graphql" ||
+          Constants?.manifest?.extra?.API_URL ===
+            "https://api.stage.dbe.la/graphql" ? (
+            <Text style={styles.titleText}>
+              Stage-DB Sprint39 {new Date().toDateString()}
+            </Text>
+          ) : null}
+        </View>
 
         <View style={{ marginTop: 80, width: "100%" }}>
           <Image
