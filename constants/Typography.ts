@@ -44,7 +44,7 @@ export default {
     fontFamily: "Lato_400Regular",
     lineHeight: 17,
   },
-    BodyregularEmptyState: {
+  BodyregularEmptyState: {
     fontSize: 17,
     fontFamily: "Lato_400Regular",
     lineHeight: 20,
@@ -89,7 +89,7 @@ export default {
     fontFamily: "gilroy-bold",
     lineHeight: 16,
   },
-  TagsText:{
+  TagsText: {
     fontSize: 16,
     fontFamily: "Lato_400Regular",
     lineHeight: 17,
@@ -138,7 +138,7 @@ export default {
     fontFamily: "gilroy-bold",
     lineHeight: 24,
   },
-   SubHeader_Onboarding: {
+  SubHeader_Onboarding: {
     fontSize: 25,
     fontFamily: "gilroy-bold",
     lineHeight: 28,
@@ -178,7 +178,7 @@ export default {
     fontFamily: "gilroy-bold",
     lineHeight: 22,
   },
-    Headingsimple: {
+  Headingsimple: {
     fontSize: 20,
     // fontFamily: "gilroy-bold",
     lineHeight: 22,
@@ -270,17 +270,17 @@ export default {
     fontFamily: "Lato_700Bold",
     lineHeight: 25,
   },
-   continueButton: {
+  continueButton: {
     fontSize: 20,
     fontFamily: "gilroy-bold",
     lineHeight: 31,
   },
-     PrimaryHeading: {
+  PrimaryHeading: {
     fontSize: 29,
     fontFamily: "gilroy-bold",
     lineHeight: 31,
   },
-       NotAnLA: {
+  NotAnLA: {
     fontSize: 14,
     fontFamily: "gilroy-bold",
     lineHeight: 20,

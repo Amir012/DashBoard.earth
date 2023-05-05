@@ -1,5 +1,12 @@
 import React, { useEffect, useState } from "react";
-import { ScrollView, Text, View, Platform, Image } from "react-native";
+import {
+  ScrollView,
+  Text,
+  View,
+  Platform,
+  Image,
+  TouchableOpacity,
+} from "react-native";
 import Header from "components/Header";
 import Colors from "constants/Colors";
 import Button from "components/Button";
@@ -704,6 +711,14 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
     setLanguageSelection(true);
   };
 
+  const handleNonResident = () => {
+    analytics.track("onboarding_not_an_LA_resident_clicked");
+    Segment?.cio?.trackAnonymous({
+      name: "onboarding_not_an_LA_resident_clicked",
+    });
+    navigation.navigate("OnboardingCityScreen", { key: "NonLA" });
+  };
+
   return (
     <View style={{ flex: 1, backgroundColor: Colors.warmNeutralGround }}>
       <ScrollView
@@ -712,6 +727,16 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         showsVerticalScrollIndicator={false}
       >
         <View style={{ marginHorizontal: 26, marginTop: 40 }}>
+          <View>
+            {Constants?.manifest2?.extra?.expoClient?.extra?.API_URL ===
+              "https://api.stage.dbe.la/graphql" ||
+            Constants?.manifest?.extra?.API_URL ===
+              "https://api.stage.dbe.la/graphql" ? (
+              <Text style={styles.titleText}>
+                Stage-DB Sprint39 {new Date().toDateString()}
+              </Text>
+            ) : null}
+          </View>
           <HeaderLanguage
             right
             title={"DASHBOARD.EARTH"}
@@ -805,18 +830,15 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           label={LanguageTranslation("SIGN_UP_WITH_EMAIL", language)}
           onPress={handleNext}
         />
-        <View>
-          {Constants?.manifest2?.extra?.expoClient?.extra?.API_URL ===
-            "https://api.stage.dbe.la/graphql" ||
-          Constants?.manifest?.extra?.API_URL ===
-            "https://api.stage.dbe.la/graphql" ? (
-            <Text style={styles.titleText}>
-              Stage-DB Sprint39 {new Date().toDateString()}
-            </Text>
-          ) : null}
-        </View>
 
-        <View style={{ marginTop: 80, width: "100%" }}>
+        <RegularText
+          onPress={() => navigation.replace("SignIn")}
+          style={styles.alreadyAccount}
+        >
+          {LanguageTranslation("SIGN_UP_ALREADY_LOG_IN", language)}
+        </RegularText>
+
+        <View style={{ marginTop: 30, width: "100%" }}>
           <Image
             style={{ width: "100%", height: 270 }}
             resizeMode={"cover"}
@@ -835,13 +857,15 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
             >
               {LanguageTranslation("T&C", language)}
             </RegularText>
+            <TouchableOpacity
+              style={styles.NotanLACOntainer}
+              onPress={handleNonResident}
+            >
+              <Text style={styles.LaAddressSubTitlesocial}>
+                {LanguageTranslation("NOT_AN_LA_RESIDENT", language)}
+              </Text>
+            </TouchableOpacity>
           </View>
-          <RegularText
-            onPress={() => navigation.replace("SignIn")}
-            style={styles.alreadyAccount}
-          >
-            {LanguageTranslation("SIGN_UP_ALREADY_LOG_IN", language)}
-          </RegularText>
         </View>
       </ScrollView>
     </View>
