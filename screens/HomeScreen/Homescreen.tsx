@@ -96,7 +96,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const swiperRef = useRef(null);
   const resetList = useResetRecoilState(LoggedInUserId);
   const client = useApolloClient();
-  global.navigation_tap = "HomeScreen";
+  
   const handleLogout = useCallback(async () => {
     AsyncStorage.removeItem("pagination");
     AsyncStorage.removeItem("ADDRESS");
@@ -318,6 +318,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const onPress = (item: any) => {
+    global.navigation_tap = "HomeScreen";
     navigation.navigate("ActionFirstScreen", { idValue: item });
     analytics.track("filter_pressed_home_screen", {
       filter_name: item,
@@ -707,7 +708,6 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
                   SetBranchDeepLink(true);
                 }
               } else {
-                global.navigation_tap = "HomeScreen";
                 deepLinkToPathDetail(trackIdExist?.track?.name);
                 navigation.replace("Root", {
                   screen: "Me",
