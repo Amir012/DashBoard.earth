@@ -52,6 +52,8 @@ import { BranchEvent } from "react-native-branch";
 import { actionItemAnalytics } from "./component/AnalyticsFunction";
 import { AVAILABLE_PATH, GET_USER_LOCATION } from "modules/Program";
 import { callBranchWithoutVariable } from "./component/BranchEvent";
+import HeaderLanguage from "components/HeaderLanguage";
+import SelectLanguageModal from "components/SelectLanguageModal";
 interface Props {
   navigation: any;
   route: any;
@@ -104,14 +106,14 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
   const [register, { data: registerResponse, error: registerError }] =
     useMutation<RegisterResponse>(REGISTER);
 
-    const [availablePath, { data: availAblePartnerTrack }] = useLazyQuery(
-      AVAILABLE_PATH,
-      {
-        fetchPolicy: "network-only",
-      }
-    );
+  const [availablePath, { data: availAblePartnerTrack }] = useLazyQuery(
+    AVAILABLE_PATH,
+    {
+      fetchPolicy: "network-only",
+    }
+  );
 
-    const [getUserLocation, { data: locationData, loading: locationLoading }] =
+  const [getUserLocation, { data: locationData, loading: locationLoading }] =
     useLazyQuery(GET_USER_LOCATION, {
       fetchPolicy: "no-cache",
     });
@@ -129,7 +131,10 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
   );
 
   const [sendEmail] = useMutation<unknown>(SEND_EMAIL_VERIFICATION);
-
+  const [languageSelection, setLanguageSelection] = useState(false);
+  const handleLanguage = () => {
+    setLanguageSelection(true);
+  };
   const handleNext = useCallback(() => {
     if (!isNameValid(firstName)) {
       setFirstNameError("Name is too long");
@@ -381,9 +386,30 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
               color={Colors.primaryGround900}
             />
           </TouchableOpacity>
+          <View style={{ marginHorizontal: 26, marginTop: -20 }}>
+            <HeaderLanguage
+              right
+              title={"DASHBOARD.EARTH"}
+              onPressLangugae={handleLanguage}
+            />
+            <SelectLanguageModal
+              Visibility={languageSelection}
+              Navigation={navigation}
+              onPressBack={() => {
+                setLanguageSelection(false);
+              }}
+            />
+          </View>
+          <View style={styles.logoContainer}>
+            <Image
+              source={require("../../assets/images/DBE_Logo.png")}
+              style={styles.Main_Logo}
+            />
+          </View>
           <Text style={styles.LaSignupTitle}>
             {LanguageTranslation("SIGN_UP", language)}
           </Text>
+
           <Input
             errorContainer={{ marginLeft: 11 }}
             label={LanguageTranslation("EMAIL_ADDRESS", language)}
