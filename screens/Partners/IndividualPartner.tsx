@@ -86,14 +86,14 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
       global.partnerTabclicked = true;
       navigation.replace("Root", {
         screen: "Me",
-        params:{
-          screen:"ProgramsDetail",
-          params:{
+        params: {
+          screen: "ProgramsDetail",
+          params: {
             trackId: item?.id,
             ownerId: item?.ownerId,
             trackItem: item,
-          }
-        }
+          },
+        },
       });
     } else {
       navigation.navigate("PathPreview", {
@@ -181,7 +181,7 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
         <ImageBackground
           resizeMode={"stretch"}
           style={styles.BackgroundImage}
-          imageStyle={{tintColor: Colors.newGroundGreen}}
+          imageStyle={{ tintColor: Colors.newGroundGreen }}
           source={require("../../assets/images/Backgroudn_holding_shape.png")}
         >
           <View style={{ paddingHorizontal: 26, marginTop: 30 }}>
@@ -240,7 +240,9 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
 
   return (
     <View style={styles.conntainer}>
-      <View style={{ paddingTop: 35, backgroundColor: Colors.newGroundGreen }} />
+      <View
+        style={{ paddingTop: 35, backgroundColor: Colors.newGroundGreen }}
+      />
 
       <ScrollView showsVerticalScrollIndicator={false} bounces={false}>
         {HeaderList()}
@@ -270,8 +272,8 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
                     )}
                     style={styles.morePathImage}
                     source={{ uri: item?.photo?.url }}
-                    borderTopLeftRadius={15}
-                    borderTopRightRadius={15}
+                    borderTopLeftRadius={10}
+                    borderTopRightRadius={10}
                   />
 
                   <View style={{ flexDirection: "row" }}>
