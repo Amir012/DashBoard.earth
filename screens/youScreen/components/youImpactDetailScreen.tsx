@@ -39,7 +39,6 @@ import {
   setMoreInfofunc,
 } from "../hooks/youScreenFun";
 import Button from "components/Button";
-import { callBranchWithoutVariable } from "screens/ActionScreen/components/ActionsRefactorFunctions";
 
 interface Props {
   currentUserData: any;

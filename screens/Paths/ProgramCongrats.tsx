@@ -43,7 +43,7 @@ const ProgramCongrats: React.FC<Props> = ({ route, navigation }) => {
           label={LanguageTranslation("GET_STARTED", language)}
           onPress={() => {
             navigation.replace("Root", {
-              screen: LanguageTranslation("NAVBAR_ME_BUTTON", language) || "Me",
+              screen: "Me",
               params:{
                 screen:"ProgramsDetail",
                 params:{

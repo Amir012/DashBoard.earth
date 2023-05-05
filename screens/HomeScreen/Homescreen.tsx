@@ -629,7 +629,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
           } else {
             deepLinkToPathDetail(trackIdExist?.track?.name);
             navigation.replace("Root", {
-              screen: LanguageTranslation("NAVBAR_ME_BUTTON", language) || "Me",
+              screen: "Me",
               params: {
                 screen: "ProgramsDetail",
                 params: {
@@ -710,8 +710,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
                 global.navigation_tap = "HomeScreen";
                 deepLinkToPathDetail(trackIdExist?.track?.name);
                 navigation.replace("Root", {
-                  screen:
-                    LanguageTranslation("NAVBAR_ME_BUTTON", language) || "Me",
+                  screen: "Me",
                   params: {
                     screen: "ProgramsDetail",
                     params: {
