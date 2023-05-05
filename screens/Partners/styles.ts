@@ -63,9 +63,9 @@ export const styles = StyleSheet.create({
     alignSelf: "center",
   },
   morePathImage: {
-    width: "101.3%",
-    marginLeft: -2.5,
-    height: 156,
+    width: "101%",
+    height: 140,
+    marginLeft: -1.8,
   },
   indicatorView: {
     marginLeft: 26,

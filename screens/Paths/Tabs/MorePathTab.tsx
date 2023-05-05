@@ -21,7 +21,7 @@ import Colors from "constants/Colors";
 import { useSegment } from "hooks/useSegment";
 import { analytics } from "services/analytics";
 import Typography from "constants/Typography";
-import global from 'services/global'
+import global from "services/global";
 interface Props {
   programList: any;
   loading: boolean;
@@ -89,18 +89,15 @@ const MorePathTab: React.FC<Props> = ({
     );
   };
 
-
   const getPartnerUser = (item: any, String: string) => {
     let array: any = [];
     if (String === "TrackPatners") {
-      if(item?.owner?.profilePicture){
-        array.push({ ...item?.owner, id: item?.ownerId })
-        item?.partnerTrue?.nodes?.map((a: any, index:any) =>{
-          if(index <3)
-            array.push({ ...a.user, id: a.id })
-          }
-        );
-      }else{
+      if (item?.owner?.profilePicture) {
+        array.push({ ...item?.owner, id: item?.ownerId });
+        item?.partnerTrue?.nodes?.map((a: any, index: any) => {
+          if (index < 3) array.push({ ...a.user, id: a.id });
+        });
+      } else {
         item?.partnerTrue?.nodes?.map((a: any) =>
           array.push({ ...a.user, id: a.id })
         );
@@ -113,11 +110,9 @@ const MorePathTab: React.FC<Props> = ({
     return array;
   };
 
-  const checkSvg = (item:any) =>{
-    return item?.icon?.url.substr(
-      item?.icon?.url.length - 3
-  )};
-
+  const checkSvg = (item: any) => {
+    return item?.icon?.url.substr(item?.icon?.url.length - 3);
+  };
 
   return (
     <SafeAreaView style={styles.morePathMain}>
@@ -148,43 +143,46 @@ const MorePathTab: React.FC<Props> = ({
                         )}
                         style={styles.morePathImage}
                         source={{ uri: item?.photo?.url }}
-                        borderTopLeftRadius={15}
-                        borderTopRightRadius={15}
+                        borderTopLeftRadius={10}
+                        borderTopRightRadius={10}
                       />
                       <View style={{ flexDirection: "row" }}>
                         <View style={{ width: "70%" }}>
-                      {item?.partnerTrue?.nodes ? (
-                          <TrackPatners
-                            labelStyle={[
-                              {
-                                color: Colors.boldBlue,
-                                textTransform: "capitalize",
-                              },
-                              Typography.memberText,
-                            ]}
-                            completors={getPartnerUser(item, "TrackPatners")}
-                            members
-                            totalCount={
-                              item?.userTracks?.totalCount ?? "undefined"
-                            }
-                          />
-                        ) :
-                        <>
-                        {item?.owner?.profilePicture?.url ? 
-                          <View style={styles.indicatorView}>
+                          {item?.partnerTrue?.nodes ? (
+                            <TrackPatners
+                              labelStyle={[
+                                {
+                                  color: Colors.boldBlue,
+                                  textTransform: "capitalize",
+                                },
+                                Typography.memberText,
+                              ]}
+                              completors={getPartnerUser(item, "TrackPatners")}
+                              members
+                              totalCount={
+                                item?.userTracks?.totalCount ?? "undefined"
+                              }
+                            />
+                          ) : (
+                            <>
+                              {item?.owner?.profilePicture?.url ? (
+                                <View style={styles.indicatorView}>
                                   <ProgressImage
                                     renderIndicator={() => (
-                                      <ActivityIndicator color={Colors.warmNaturalType} />
+                                      <ActivityIndicator
+                                        color={Colors.warmNaturalType}
+                                      />
                                     )}
                                     borderRadius={100}
                                     style={styles.animatedImage}
-                                    source={{ uri: item?.owner?.profilePicture?.url }}
+                                    source={{
+                                      uri: item?.owner?.profilePicture?.url,
+                                    }}
                                   />
-                            </View>
-                            :null}
-                        </>
-                        }
-                          
+                                </View>
+                              ) : null}
+                            </>
+                          )}
                         </View>
                         <WhoCompleted
                           labelStyle={[

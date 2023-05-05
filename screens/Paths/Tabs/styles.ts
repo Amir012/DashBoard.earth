@@ -66,9 +66,9 @@ export const styles = StyleSheet.create({
     backgroundColor: Colors.boldBlue,
   },
   myPathImg: {
-    width: "101%",
+    width: "100.6%",
     height: 140,
-    marginLeft: -1.7,
+    marginLeft: -1,
   },
   myPathTitle: {
     color: Colors.primaryGround900,
@@ -206,11 +206,10 @@ export const styles = StyleSheet.create({
     alignSelf: "center",
   },
   morePathImage: {
-    width: "101.3%",
-    marginLeft: -2.5,
-    height: 156,
-    borderTopLeftRadius: 13,
-    borderTopRightRadius: 13,
+    width: "101%",
+    height: 140,
+    marginLeft: -1.8,
+    paddingBottom: 20,
   },
   morePathTitle: {
     marginHorizontal: 26,
