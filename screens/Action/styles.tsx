@@ -105,9 +105,9 @@ export const styles = StyleSheet.create({
     alignSelf: "center",
   },
   morePathImage: {
-    width: "101.3%",
+    width: "101%",
     height: 140,
-    marginLeft: -2.5,
+    marginLeft: -1.8,
   },
   morePathTitle: {
     marginHorizontal: 26,
