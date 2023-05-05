@@ -42,7 +42,7 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
   const userSavedLocationWithBound = useRecoilValue<any>(
     UserSavedLocationWithBound
   );
-  global.navigation_tap = "ActionFirstScreen";
+  
   useFocusEffect(
     React.useCallback(() => {
       setMemberShipSource("action_tab");
@@ -50,6 +50,7 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
     }, [])
   );
   useEffect(() => {
+    
     if (route?.params?.idValue) {
       setDataTagsList([route?.params?.idValue]);
     } else {
@@ -152,6 +153,7 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
   }, [data, loading, trackActionByDatatags, trackActionLoading]);
 
   const DataTags = (dataTag: any) => {
+    global.navigation_tap = "ActionFirstScreen";
     let list: any = [];
     const exist = dataTagsList?.find((item: any) => item === dataTag);
     if (exist) {
