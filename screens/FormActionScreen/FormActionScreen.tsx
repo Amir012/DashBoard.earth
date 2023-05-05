@@ -78,6 +78,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
     useState<any>(questionsList);
   const [completeQuestionsList, setCompleteQuestionsList] = useState<any>([]);
   const [pageTitileLable, setPageTitileLable] = useState<any>("");
+  const [pageCTALable, setPageCTALable] = useState<any>("");
   const [pageDescriptionLable, setPageDescriptionLable] = useState<any>("");
   const [currentPageNum, setcurrentPageNum] = useState<any>(0);
   const [visible, setVisible] = useState<any>(false);
@@ -228,30 +229,6 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
   };
 
   const handleSubmitTerms = async () => {
-    // const termsCondition = questionsList.find((item: any) => {
-    //   return [
-    //     "agree-to-terms-and-conditions",
-    //     "terms-and-conditions-question-ui",
-    //   ].includes(item?.question?.questionType?.slug);
-    // });
-    // if (termsCondition) {
-    //   const { questionValueId, questionId, id } = FilterQuestionId(
-    //     userAnswers,
-    //     termsCondition?.question?.id
-    //   );
-    //   setInputEnterByUserEnd(termsCondition?.question);
-    //   await updateUserAnswer({
-    //     variables: {
-    //       formId,
-    //       checkbox: true,
-    //       text: "true",
-    //       userId: loggedInUserId,
-    //       questionValueId,
-    //       ownerId,
-    //       id,
-    //     },
-    //   });
-    // }
     let unique: any = [
       ...new Set(questionsList?.map((item: any) => item.pageNum)),
     ];
@@ -334,21 +311,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
   };
 
   const submitButtonLable = () => {
-    if (
-      ["agree-to-terms-and-conditions"].includes(
-        TermsAndCondition?.questionType?.slug
-      )
-    ) {
-      return LanguageTranslation("NEXT", language[0]);
-    } else {
-      let unique: any = [
-        ...new Set(questionsList?.map((item: any) => item.pageNum)),
-      ];
-      if (unique?.length > currentPageNum + 1) {
-        return LanguageTranslation("NEXT", language[0]);
-      }
-      return "Submit";
-    }
+      return pageCTALable;
   };
 
   const getFormQuestions = (pageNumber: any) => {
@@ -384,8 +347,10 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
       setInfoWholeImage(null);
       setTermsAndCondition(0);
       pagesSepratingArray[pageNumber]?.nodes?.filter((item: any) => {
+
         if (!firstTitle) {
           firstTitle = true;
+          setPageCTALable(item?.localeStrings?.pageCta);
           setPageTitileLable(item?.localeStrings?.pageTitle);
           setPageDescriptionLable(item?.localeStrings?.pageDescription);
         }

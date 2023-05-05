@@ -250,10 +250,7 @@ export const MainNavigation = ({ navigation }) => {
       // );
       // }
       if (ParamsList?.userObject) {
-        let dataObj = {
-          user_id: ParamsList?.userObject,
-        };
-        callBranchWithoutVariable("branch_referer", dataObj);
+        callBranchWithoutVariable("branch_referer", ParamsList?.userObject);
       }
 
       if (!userId && global?.pathLinkFollowed === false) {

@@ -353,7 +353,6 @@ export const styles = StyleSheet.create({
   LaSignupTitle: {
     ...Typography.Headinglarge,
     marginHorizontal: 26,
-    marginTop: 26,
     textAlign: "center",
     color: Colors.primaryGround900,
   },

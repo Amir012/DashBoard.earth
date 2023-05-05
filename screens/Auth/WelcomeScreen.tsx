@@ -300,6 +300,7 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   useEffect(() => {
+    AsyncStorage.setItem("ADDRESS", "false");
     global.onBoardingNotification = true;
   }, []);
 
