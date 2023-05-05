@@ -759,7 +759,6 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
 
         <TitleText
           style={{
-            textTransform: "capitalize",
             alignSelf: "center",
             color: Colors.mainlyGreen,
           }}
