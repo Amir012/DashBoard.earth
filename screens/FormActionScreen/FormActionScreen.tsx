@@ -44,7 +44,12 @@ import { LanguageTranslation } from "utils/LanguageData";
 import { useRecoilState } from "recoil";
 import { LanguageData } from "services/state";
 import Typography from "constants/Typography";
-import { FILTERD_TRACKS_ACTION_LIST, GET_ALL_ACTIONS, GET_All_Track_and_Action, GET_PROGRAM_TRACK_ACTIONS } from "modules/Program";
+import {
+  FILTERD_TRACKS_ACTION_LIST,
+  GET_ALL_ACTIONS,
+  GET_All_Track_and_Action,
+  GET_PROGRAM_TRACK_ACTIONS,
+} from "modules/Program";
 import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
 import YardAvailableTrees from "screens/ActionScreen/YardTreeFlow/YardAvailableTress";
@@ -75,7 +80,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
   const [success, setSuccess] = useState<any>(false);
   const [userAnswers, setuserAnswers] = useState<any>([]);
   const sheetRef = useRef<any>();
-    useState<any>(questionsList);
+  useState<any>(questionsList);
   const [completeQuestionsList, setCompleteQuestionsList] = useState<any>([]);
   const [pageTitileLable, setPageTitileLable] = useState<any>("");
   const [pageCTALable, setPageCTALable] = useState<any>("");
@@ -111,13 +116,16 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
   const [loadingData, setLoadingData] = useState<any>(true);
   const isKeyboardOpen = useKeyboard();
 
-  const [createUserForm, {data: userFormData}] = useMutation(UserFormMutation, {
-    onCompleted: (response) => {
-      setuserAnswers([
-        ...response?.createUserForm?.userForm?.userAnswers.nodes,
-      ]);
-    },
-  });
+  const [createUserForm, { data: userFormData }] = useMutation(
+    UserFormMutation,
+    {
+      onCompleted: (response) => {
+        setuserAnswers([
+          ...response?.createUserForm?.userForm?.userAnswers.nodes,
+        ]);
+      },
+    }
+  );
 
   const [buttonDisabled, setButtonDisabled] = useState<any>(true);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
@@ -154,7 +162,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
   }, [data]);
 
   useEffect(() => {
-    if(userFormData?.createUserForm?.userForm?.userAnswers.nodes?.length > 0){
+    if (userFormData?.createUserForm?.userForm?.userAnswers.nodes?.length > 0) {
       getFormQuestions(0);
     }
   }, [userFormData]);
@@ -237,9 +245,12 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
     } else {
       await completeUserActionForForm({
         variables: { userActionItemId },
-        refetchQueries: [GET_PROGRAM_TRACK_ACTIONS,        GET_All_Track_and_Action,
-        FILTERD_TRACKS_ACTION_LIST,
-        GET_ALL_ACTIONS,],
+        refetchQueries: [
+          GET_PROGRAM_TRACK_ACTIONS,
+          GET_All_Track_and_Action,
+          FILTERD_TRACKS_ACTION_LIST,
+          GET_ALL_ACTIONS,
+        ],
       })
         .then((res) => {
           setState(true);
@@ -265,10 +276,12 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
   const handleSubmit = async () => {
     await completeUserActionForForm({
       variables: { userActionItemId },
-      refetchQueries: [GET_PROGRAM_TRACK_ACTIONS,        
+      refetchQueries: [
+        GET_PROGRAM_TRACK_ACTIONS,
         GET_All_Track_and_Action,
         FILTERD_TRACKS_ACTION_LIST,
-        GET_ALL_ACTIONS],
+        GET_ALL_ACTIONS,
+      ],
     })
       .then((res) => {
         setState(true);
@@ -311,7 +324,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
   };
 
   const submitButtonLable = () => {
-      return pageCTALable;
+    return pageCTALable;
   };
 
   const getFormQuestions = (pageNumber: any) => {
@@ -347,7 +360,6 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
       setInfoWholeImage(null);
       setTermsAndCondition(0);
       pagesSepratingArray[pageNumber]?.nodes?.filter((item: any) => {
-
         if (!firstTitle) {
           firstTitle = true;
           setPageCTALable(item?.localeStrings?.pageCta);
@@ -402,16 +414,21 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
           item?.question?.template?.values?.nodes?.length > 0
         ) {
           count++;
-          let dataIs = item?.question?.template?.userQuestionTemplateAnswers?.nodes?.find(
-            (value: any) => {
-              if (value?.answer !== "") {
+          let dataIs =
+            item?.question?.template?.userQuestionTemplateAnswers?.nodes?.find(
+              (value: any) => {
+                if (value?.answer !== "") {
                   updateAutoAnswersRecord(value?.answer, item?.question?.id);
-                  let inputIs = { text: value?.answer, label: item?.question?.localeStrings?.label, id: item?.question?.id };
+                  let inputIs = {
+                    text: value?.answer,
+                    label: item?.question?.localeStrings?.label,
+                    id: item?.question?.id,
+                  };
                   fillByUserMultipleChoice.push(inputIs);
                   return;
-                };              
+                }
               }
-          );          
+            );
           InputValueNew.push({
             text: item?.question?.values?.nodes[0]?.text || dataIs?.answer,
             label: item?.question?.label,
@@ -451,26 +468,31 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
             "long-text",
           ].includes(item?.question?.questionType?.slug.trim())
         ) {
-          let dataIs = item?.question?.template?.userQuestionTemplateAnswers?.nodes?.find(
-            (value: any) => {
-              if (value?.answer !== "") {
+          let dataIs =
+            item?.question?.template?.userQuestionTemplateAnswers?.nodes?.find(
+              (value: any) => {
+                if (value?.answer !== "") {
                   updateAutoAnswersRecord(value?.answer, item?.question?.id);
-                  let inputIs = { isRequired: item?.question?.isRequired, id: item?.question?.id, text: value?.answer };
+                  let inputIs = {
+                    isRequired: item?.question?.isRequired,
+                    id: item?.question?.id,
+                    text: value?.answer,
+                  };
                   fillByUserNew.push(inputIs);
-                  return value?.answer
-                };              
+                  return value?.answer;
+                }
               }
-          );
+            );
           InputValueNew.push({
             text: item?.question?.values?.nodes[0]?.text || dataIs?.answer,
             label: item?.question?.label,
           });
         }
       });
-      if(fillByUserNew?.length > 0){
+      if (fillByUserNew?.length > 0) {
         setFilledByUser([...fillByUserNew, ...fillByUserMultipleChoice]);
       }
-      if(fillByUserMultipleChoice?.length > 0){
+      if (fillByUserMultipleChoice?.length > 0) {
         setFilledByUser([...fillByUserNew, ...fillByUserMultipleChoice]);
         setChoiceValue([...fillByUserMultipleChoice]);
       }
@@ -515,8 +537,12 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
   };
 
   const updateAutoAnswersRecord = (textString: any, questionId: any) => {
-    let userAnswersAre =  data?.userForms?.nodes[0]?.userAnswers?.nodes || userFormData?.createUserForm?.userForm?.userAnswers.nodes
-    let userFormId =  data?.userForms?.nodes[0]?.id || userFormData?.createUserForm?.userForm?.id
+    let userAnswersAre =
+      data?.userForms?.nodes[0]?.userAnswers?.nodes ||
+      userFormData?.createUserForm?.userForm?.userAnswers.nodes;
+    let userFormId =
+      data?.userForms?.nodes[0]?.id ||
+      userFormData?.createUserForm?.userForm?.id;
     const result = FilterQuestionId(userAnswersAre, questionId);
     updateUserAnswer({
       variables: {
@@ -525,10 +551,10 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
         userId: loggedInUserId,
         questionValueId: result?.questionValueId,
         ownerId,
-        id: result?.id
+        id: result?.id,
       },
     });
-  }
+  };
 
   const onBlur = (answers: any, questions: any, i: any) => {
     const data = inputValue.find(
@@ -573,7 +599,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
     id: any,
     ListItems: any,
     label: any,
-    question: any,
+    question: any
   ) => {
     if (isKeyboardOpen) {
       Keyboard?.dismiss();
@@ -637,7 +663,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
           ownerId,
           id,
         },
-        refetchQueries: [ACTION_QUESTIONS]
+        refetchQueries: [ACTION_QUESTIONS],
       });
     }
   };
@@ -661,7 +687,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
           ownerId,
           id,
         },
-        refetchQueries: [ACTION_QUESTIONS]
+        refetchQueries: [ACTION_QUESTIONS],
       });
       const result = choiceValue.find((item: any, i: any) => {
         if (item?.id === questionsId) {
@@ -677,8 +703,8 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
   };
 
   const choiceValuehandling = (question: any) => {
-      const result = choiceValue?.find((item: any) => item?.id === question?.id);
-      return result?.text;
+    const result = choiceValue?.find((item: any) => item?.id === question?.id);
+    return result?.text;
   };
 
   const CheckValuehandling = (Label: any) => {
@@ -788,7 +814,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
                   </Text>
                 )}
 
-                {completeQuestionsList?.map((item:any, i: any)=> {
+                {completeQuestionsList?.map((item: any, i: any) => {
                   const { question } = item;
                   const Error = inputError[i];
                   return (
@@ -840,7 +866,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
                                     item?.question?.id,
                                     item?.question?.template?.values?.nodes,
                                     item?.question?.localeStrings?.label,
-                                    item?.question,
+                                    item?.question
                                   );
                                 }}
                                 style={{
@@ -849,9 +875,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
                                   fontSize: 15,
                                   marginBottom: 10,
                                 }}
-                                value={choiceValuehandling(
-                                  item?.question
-                                )}
+                                value={choiceValuehandling(item?.question)}
                               />
                             </Center>
                           </TouchableOpacity>
@@ -884,97 +908,106 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
                             </View>
                           </Modal>
                         </View>
-                      ) 
-                    :
-                    <>
-                      {question?.questionType?.slug === "checkbox" ? (
-                        <View style={styles.checked}>
-                          <Checkbox.Android
-                            onClick={() =>
-                              handleCheckBox(userAnswers, question, i)
-                            }
-                            isChecked={CheckValuehandling(question?.label)}
-                            checkBoxColor={Colors.boldGreenGround}
-                            style={styles.checkbox}
-                          />
-                          <Text
-                            style={{
-                              flex: 1,
-                              flexWrap: "wrap",
-                              color: Colors.primaryGround900,
-                              marginTop: 20,
-                            }}
-                          >
-                            {question?.localeStrings?.questionPrompt}
-                          </Text>
-                        </View>
-                      ) : 
-                      <View key={item?.id}>
-                      {item?.questionPrompt && (
-                        <Text style={styles.questionPromptText}>
-                          {item?.questionPrompt}
-                        </Text>
-                      )}
+                      ) : (
+                        <>
+                          {question?.questionType?.slug === "checkbox" ? (
+                            <View style={styles.checked}>
+                              <Checkbox.Android
+                                onClick={() =>
+                                  handleCheckBox(userAnswers, question, i)
+                                }
+                                isChecked={CheckValuehandling(question?.label)}
+                                checkBoxColor={Colors.boldGreenGround}
+                                style={styles.checkbox}
+                              />
+                              <Text
+                                style={{
+                                  flex: 1,
+                                  flexWrap: "wrap",
+                                  color: Colors.primaryGround900,
+                                  marginTop: 20,
+                                }}
+                              >
+                                {question?.localeStrings?.questionPrompt}
+                              </Text>
+                            </View>
+                          ) : (
+                            <View key={item?.id}>
+                              {item?.questionPrompt && (
+                                <Text style={styles.questionPromptText}>
+                                  {item?.questionPrompt}
+                                </Text>
+                              )}
 
-                      <TextInput
-                        onBlur={() => onBlur(userAnswers, item, i)}
-                        onSubmitEditing={() => onBlur(userAnswers, item, i)}
-                        style={[
-                          styles.input,
-                          Typography.Bodyregular,
-                          { marginTop: 20 },
-                        ]}
-                        value={handleValue(item?.label, item)}
-                        outlineColor={Colors.iconGray}
-                        activeOutlineColor={Colors.lightGreen}
-                        underlineColor="transparent"
-                        activeUnderlineColor="transparent"
-                        underlineColorAndroid="transparent"
-                        mode="outlined"
-                        key={i}
-                        theme={{
-                          ...theme,
-                          colors: {
-                            primary: Colors.lightGreen,
-                            text: Colors.primaryGround900,
-                            background: Colors.warmNeutralGround,
-                            placeholder: Colors.iconGray,
-                          },
-                        }}
-                        keyboardType={
-                          item?.questionType?.slug === "phone-number"
-                            ? "phone-pad"
-                            : "default"
-                        }
-                        returnKeyType={Platform.OS === "ios" ? "next" : "go"}
-                        error={Error}
-                        label={item?.localeStrings?.label}
-                        onChangeText={handleQuestionsList(item, i, question)}
-                      />
-                      {Error ? (
-                        <Text style={{ marginTop: 4, color: Colors.error }}>
-                          {Error || ""}
-                        </Text>
-                      ) : null}
+                              <TextInput
+                                onBlur={() => onBlur(userAnswers, item, i)}
+                                onSubmitEditing={() =>
+                                  onBlur(userAnswers, item, i)
+                                }
+                                style={[
+                                  styles.input,
+                                  Typography.Bodyregular,
+                                  { marginTop: 20 },
+                                ]}
+                                value={handleValue(item?.label, item)}
+                                outlineColor={Colors.iconGray}
+                                activeOutlineColor={Colors.lightGreen}
+                                underlineColor="transparent"
+                                activeUnderlineColor="transparent"
+                                underlineColorAndroid="transparent"
+                                mode="outlined"
+                                key={i}
+                                theme={{
+                                  ...theme,
+                                  colors: {
+                                    primary: Colors.lightGreen,
+                                    text: Colors.primaryGround900,
+                                    background: Colors.warmNeutralGround,
+                                    placeholder: Colors.iconGray,
+                                  },
+                                }}
+                                keyboardType={
+                                  item?.questionType?.slug === "phone-number"
+                                    ? "phone-pad"
+                                    : "default"
+                                }
+                                returnKeyType={
+                                  Platform.OS === "ios" ? "next" : "go"
+                                }
+                                error={Error}
+                                label={item?.localeStrings?.label}
+                                onChangeText={handleQuestionsList(
+                                  item,
+                                  i,
+                                  question
+                                )}
+                              />
+                              {Error ? (
+                                <Text
+                                  style={{ marginTop: 4, color: Colors.error }}
+                                >
+                                  {Error || ""}
+                                </Text>
+                              ) : null}
 
-                      {item?.helpText && (
-                        <Text
-                          numberOfLines={1}
-                          style={{
-                            ...Typography.LineTextSmall,
-                            marginHorizontal: 10,
-                            marginTop: 4,
-                          }}
-                        >
-                          {item?.helpText}
-                        </Text>
+                              {item?.helpText && (
+                                <Text
+                                  numberOfLines={1}
+                                  style={{
+                                    ...Typography.LineTextSmall,
+                                    marginHorizontal: 10,
+                                    marginTop: 4,
+                                  }}
+                                >
+                                  {item?.helpText}
+                                </Text>
+                              )}
+                            </View>
+                          )}
+                        </>
                       )}
-                    </View>
-                    }
                     </>
-                    }
-                    </>
-                  )
+                  );
                 })}
 
                 {!commitToCareAction && !infoWholeImage ? (
@@ -982,6 +1015,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
                     disabled={buttonDisabled}
                     onPress={() => submitButton()}
                     style={[styles.ButtonTitle, { marginBottom: 20 }]}
+                    labelStyle={{ textTransform: "none" }}
                     label={submitButtonLable()}
                   />
                 ) : null}
