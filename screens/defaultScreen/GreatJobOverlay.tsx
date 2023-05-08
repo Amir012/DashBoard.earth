@@ -1,6 +1,5 @@
 import React, { useCallback } from "react";
 import { ScrollView, View, Image, Text, ImageBackground } from "react-native";
-import Header from "components/Header";
 import Button from "components/Button";
 import Colors from "constants/Colors";
 import { images } from "assets/images";
@@ -11,7 +10,6 @@ import {
   LanguageData,
   userActionState,
 } from "../../services/state";
-import Screen from "components/Screen";
 import { GreatJobOverlayMdStyles, styles } from "./styles";
 import { LanguageTranslation } from "utils/LanguageData";
 import global from "services/global";
@@ -78,39 +76,6 @@ const GreatJobOverlay: React.FC<Props> = ({ navigation, route }) => {
   }, []);
 
   return (
-    // <Screen style={styles.greatJobOverlayBackground}>
-    //   <ScrollView
-    //     showsVerticalScrollIndicator={false}
-    //     alwaysBounceVertical={false}
-    //     contentContainerStyle={styles.greatJobOverlayContainer}
-    //   >
-    //     {/* <Header
-    //       title={LanguageTranslation("ACTION_COMPLETION_TITLE", language)}
-    //       containerStyle={styles.greatJobOverlayHeader}
-    //       titleStyle={styles.greatJobOverlayHeaderTitle}
-    //     />
-    //     <View style={styles.greatJobOverlayContent}>
-    //       <Image style={{width:'100%',height:350,resizeMode:'cover',}} source={images.graetJob} />
-    //       <Markdown style={GreatJobOverlayMdStyles}>
-    //         {data?.localeStrings?.completionRichText ||
-    //           `1.Making LA seven degrees cooler
-    //         \n2.Securing a safe and abundant local water supply
-    //         \n3.Safeguarding LA’s status as a biodiversity hotspot
-    //         \n4.Diverting 95% of all landfill waste`}
-    //       </Markdown>
-    //       <View style={styles.greatJobOverlayBottomContent}>
-    //         <Button
-    //           labelStyle={{ textTransform: "none" }}
-    //           style={{ backgroundColor: Colors.lightGreen }}
-    //           label={LanguageTranslation("TAKE_ANOTHER_ACTION", language)}
-    //           onPress={handleGetStarted}
-    //         />
-    //       </View>
-    //     </View> */}
-    //      <Image style={{width:'100%',height:350,resizeMode:'cover',}} source={images.graetJob} />
-    //   </ScrollView>
-    // </Screen>
-
     <ImageBackground
       resizeMode="cover"
       style={{ flex: 1, width: "100%", height: "100%" }}

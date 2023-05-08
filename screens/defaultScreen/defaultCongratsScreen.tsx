@@ -29,11 +29,18 @@ const DefaultCongratsScreen: React.FC<Props> = ({ route, navigation }) => {
           },
         });
       }
-      else if (global.navigation_tap === "ActionFirstScreen") {
+      else if (
+        global.navigation_tap === "ActionFirstScreen" ||
+        global.Programsdetail_navigation === "ProgramsDetail"
+      ) {
         navigation.replace("Root", {
-          screen: "Actions",
+          screen: "Me",
           params: {
-            screen: "ActionFirstScreen",
+            screen: "ProgramsDetail",
+            params: {
+              trackId: trackId,
+              trackItem: "",
+            },
           },
         });
       }
@@ -53,6 +60,13 @@ const DefaultCongratsScreen: React.FC<Props> = ({ route, navigation }) => {
             },
           },
         });
+      } else if (global.navigation_tap === "ActionFirstScreen") {
+        navigation.replace("Root", {
+          screen: "Actions",
+          params: {
+            screen: "ActionFirstScreen",
+          },
+        });
       } else if (global.navigation_tap === "LocalPartners") {
         global.meTabClicked = true;
         navigation.navigate(global.navigation_tap);
@@ -63,30 +77,11 @@ const DefaultCongratsScreen: React.FC<Props> = ({ route, navigation }) => {
   };
 
   return (
-    // <View style={{ flex: 1, backgroundColor: Colors.boldBlue }}>
-    //   <ScrollView style={styles.congratsMain} showsVerticalScrollIndicator={false}>
-    //     <Text style={[styles.congratsHeaderTitle, Typography.Headinglarge]}>
-    //       {LanguageTranslation('ACTION_COMPLETION_TITLE', language[0])}
-    //     </Text>
-    //     <Text style={[styles.congratsDescription, Typography.HeadingSmall]}>
-    //     {LanguageTranslation('ACTION_COMPLETION_SUBTITLE', language[0])}
-    //     </Text>
-    //     <Image
-    //       style={styles.congratsImage}
-    //       resizeMode="cover"
-    //       source={require('../../assets/images/PlantWatering1.5.png')}
-    //     />
-    //     <Button
-    //       style={styles.congratsBtn}
-    //       label={LanguageTranslation('ACTION_COMPLETION_BUTTON', language[0])}
-    //       onPress={handleSubmit}
-    //     />
-    //   </ScrollView>
     <View
       style={{
         flex: 1,
         backgroundColor: Colors.warmNeutralGround,
-        marginTop: 30,
+        paddingTop: 10,
       }}
     >
       <ScrollView
