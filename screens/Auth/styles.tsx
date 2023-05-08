@@ -346,9 +346,9 @@ export const styles = StyleSheet.create({
     backgroundColor: Colors.warmNeutralGround,
   },
   LaSignupBackButton: {
-    marginTop: 15,
-    marginHorizontal: 26,
-    alignSelf: "flex-start",
+    marginHorizontal: 20,
+    width: 35,
+    padding: 10,
   },
   LaSignupTitle: {
     ...Typography.Headinglarge,
