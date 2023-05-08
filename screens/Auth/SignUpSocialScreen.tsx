@@ -844,18 +844,17 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
             source={require("../../assets/images/signUpBG.png")}
           />
           <View style={{ position: "absolute", alignSelf: "center" }}>
-            <RegularText
-              style={[styles.LaSignupTermText, { marginHorizontal: 60 }]}
+            <Text
+              style={[styles.LaSignupTermText1, { marginHorizontal: 60 }]}
               numberOfLines={2}
             >
               {LanguageTranslation("email_password_terms", language)}
-            </RegularText>
-            <RegularText
-              onPress={handleTermsPress}
-              style={styles.LaSignupLinkText}
-            >
+            </Text>
+
+            <Text onPress={handleTermsPress} style={styles.LaSignupLinkText1}>
               {LanguageTranslation("T&C", language)}
-            </RegularText>
+            </Text>
+
             <TouchableOpacity
               style={styles.NotanLACOntainer}
               onPress={handleNonResident}
