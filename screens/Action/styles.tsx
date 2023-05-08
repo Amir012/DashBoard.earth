@@ -47,6 +47,7 @@ export const styles = StyleSheet.create({
     paddingTop: 15,
     marginLeft: 26,
     padding: 5,
+    width: 40,
   },
   actions: {
     paddingBottom: 8,
