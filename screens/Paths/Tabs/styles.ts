@@ -55,9 +55,7 @@ export const styles = StyleSheet.create({
     borderRadius: 10,
     backgroundColor: Colors.warmNaturalType,
     borderColor: Colors.mainlyBlue,
-    borderBottomWidth: 1,
-    borderLeftWidth: 1,
-    borderRightWidth: 1,
+    borderWidth: 1,
   },
   myPathContainerOne: {
     marginHorizontal: 26,
@@ -69,6 +67,7 @@ export const styles = StyleSheet.create({
     width: "100.6%",
     height: 140,
     marginLeft: -1,
+    marginTop: -1,
   },
   myPathTitle: {
     color: Colors.primaryGround900,
@@ -204,12 +203,14 @@ export const styles = StyleSheet.create({
     borderRadius: 13,
     width: "99%",
     alignSelf: "center",
+    marginTop: 1,
   },
   morePathImage: {
     width: "101%",
     height: 140,
     marginLeft: -1.8,
     paddingBottom: 20,
+    marginTop: -1,
   },
   morePathTitle: {
     marginHorizontal: 26,

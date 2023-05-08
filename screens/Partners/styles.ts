@@ -61,11 +61,13 @@ export const styles = StyleSheet.create({
     borderRadius: 13,
     width: "99%",
     alignSelf: "center",
+    marginTop: 1,
   },
   morePathImage: {
     width: "101%",
     height: 140,
     marginLeft: -1.8,
+    marginTop: -1,
   },
   indicatorView: {
     marginLeft: 26,

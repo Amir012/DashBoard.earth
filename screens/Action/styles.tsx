@@ -93,21 +93,23 @@ export const styles = StyleSheet.create({
   morePathMainContainer: {
     width: 320,
     marginHorizontal: 10,
-    marginTop: 6,
+    marginTop: 16,
     backgroundColor: Colors.accentCoral,
     borderRadius: 15,
   },
   morePathSubContainer: {
     backgroundColor: Colors.warmNaturalType,
     height: 320,
-    borderRadius: 9,
+    borderRadius: 15,
     width: "99%",
     alignSelf: "center",
+    marginTop: 1,
   },
   morePathImage: {
     width: "101%",
     height: 140,
     marginLeft: -1.8,
+    marginTop: -1,
   },
   morePathTitle: {
     marginHorizontal: 26,
