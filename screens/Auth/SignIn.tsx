@@ -75,8 +75,9 @@ import LoadingButton from "components/LoadinButton";
 import { CREATE_MEMBERSHIP_MUTATION, GET_ORGANIZATION } from "modules/Actions";
 import { actionItemAnalytics } from "./component/AnalyticsFunction";
 import global from "../../services/global";
-import {Ionicons} from '@expo/vector-icons';
+import { Ionicons } from "@expo/vector-icons";
 import { callBranchWithoutVariable } from "./component/BranchEvent";
+import LogRocket from "@logrocket/react-native";
 interface Props {
   navigation: any;
 }
@@ -116,7 +117,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
   useEffect(() => {
     global.onBoardingNotification = true;
   }, []);
-  
+
   const signUpEvent = (eventName: any, source: any) => {
     analytics.track(eventName, {
       authentication_source: source,
@@ -392,7 +393,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
         setPartnerTrackAvaiable(false);
       }
       setLoading(false);
-      global.onBoardingNotification === true
+      global.onBoardingNotification === true;
       navigation.replace("Root");
     }
   }, [availAblePartnerTrack]);
@@ -410,6 +411,10 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
         last_name: userData?.getCurrentUser?.userSetting?.lastName,
         $email: email,
         date: new Date().toDateString(),
+      });
+      LogRocket.identify(userData?.getCurrentUser?.id, {
+        name: userData?.getCurrentUser?.userSetting?.firstName,
+        email: email,
       });
       analytics.alias("create_alias", userData?.getCurrentUser?.id);
       availablePath({
@@ -702,8 +707,15 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
           keyboardShouldPersistTaps="handled"
           bounces={false}
         >
-             <TouchableOpacity style={{paddingHorizontal:8,}}  onPress={()=>navigation.navigate('SignUpSocialScreen')}>
-            <Ionicons name="chevron-back-sharp" size={30} color={Colors.black} />
+          <TouchableOpacity
+            style={{ paddingHorizontal: 8 }}
+            onPress={() => navigation.navigate("SignUpSocialScreen")}
+          >
+            <Ionicons
+              name="chevron-back-sharp"
+              size={30}
+              color={Colors.black}
+            />
           </TouchableOpacity>
           <TitleText style={styles.WelcomText}>
             {LanguageTranslation("WELCOME", language)}
