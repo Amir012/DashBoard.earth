@@ -638,7 +638,8 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
             }
             textInputProps={{
               clearButtonMode: false,
-              autoFocus: true,
+              autoFocus: !uploadingImage ? true : false,
+              editable: !uploadingImage ? true : false,
               onChangeText: (text: any) => {
                 setZip(""), setZipError(""), setCoordinates(null);
               },
