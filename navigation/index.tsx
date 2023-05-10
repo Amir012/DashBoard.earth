@@ -523,7 +523,6 @@ const Navigation = ({ colorScheme }: { colorScheme: ColorSchemeName }) => {
           const LogRocket = require("@logrocket/react-native").default;
           LogRocket.init("vkwvfj/production-mobile-app");
         }
-        LogRocket.identify(userId);
       }
     })();
   }, []);
