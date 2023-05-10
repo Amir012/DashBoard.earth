@@ -2264,10 +2264,10 @@
     "@jridgewell/resolve-uri" "3.1.0"
     "@jridgewell/sourcemap-codec" "1.4.14"
 
-"@logrocket/react-native@^1.12.6":
-  version "1.12.6"
-  resolved "https://registry.yarnpkg.com/@logrocket/react-native/-/react-native-1.12.6.tgz#a656da1f71a2e511b364d47f54c4eb5c89ecb9d6"
-  integrity sha512-qcWgBE6+XGVvqy07uFgOqNnvB4wOZN+laqqW5GBi4liUwUYAe7BM4jfy+eWux68ZJVqoUAJw9TGaEuvF5pUeGg==
+"@logrocket/react-native@^1.16.0":
+  version "1.16.0"
+  resolved "https://registry.yarnpkg.com/@logrocket/react-native/-/react-native-1.16.0.tgz#88049eb6e0ee9acf0a286b5e09a34bdbe74b307b"
+  integrity sha512-lRbziPwJXJowstrOltgv6qL5uVl6WZLNr/0JL67roQvsT+3eIFewM3oR30M69sQCSHOHymNFbHqAGVdwb7AvsQ==
   dependencies:
     "@expo/config-plugins" "^5.0.1"
 
