@@ -4,7 +4,7 @@ import { mdStyles, styles } from "./styles";
 import { default as ProgressImage } from "react-native-image-progress";
 import { ActivityIndicator } from "react-native-paper";
 import Colors from "constants/Colors";
-import HalfSun from 'assets/svg/halfSun.svg';
+import HalfSun from "assets/svg/halfSun.svg";
 import { useRecoilValue, useSetRecoilState } from "recoil";
 import Button from "components/Button";
 import {
@@ -22,6 +22,10 @@ import Time from "assets/svg/clockTransparent.svg";
 import WhoCompletedProgram from "screens/ProgramsDetailView/components/WhoCompletedProgram";
 import { getTrackList } from "screens/ProgramsDetailView/components/subComponents/DetailRefactoring";
 import moment from "moment";
+import Good from "../../assets/svg/Good.svg";
+import Returnfinish from "../../assets/svg/Returnfinish.svg";
+import Needfollow from "../../assets/svg/NeedFollowup.svg";
+import Pending from "../../assets/svg/PendingIcon.svg";
 
 interface Props {
   navigation: any;
@@ -91,26 +95,10 @@ const TreeListComponent: React.FC<Props> = ({
       if (actionData) {
         if (actionData?.action?.selfVerifiable === false) {
           if (actionData?.complete === false) {
-            if (actionData?.actionStarted !== null) {
+            if (actionData?.actionStarted == null) {
               return (
                 <View style={{ height: 47, justifyContent: "center" }}>
-                  <RegularText
-                    style={[
-                      styles.programActionButtonText,
-                      Typography.Label,
-                      { color: Colors.black },
-                    ]}
-                  >
-                    {LanguageTranslation("RETURN_AND_FINISH", language)}
-                  </RegularText>
-                </View>
-              );
-            }
-          } else {
-            if (actionData?.verified === false) {
-              if (actionData?.rejected === false) {
-                return (
-                  <View style={{ height: 47, justifyContent: "center" }}>
+                  <View>
                     <RegularText
                       style={[
                         styles.programActionButtonText,
@@ -118,18 +106,77 @@ const TreeListComponent: React.FC<Props> = ({
                         { color: Colors.black },
                       ]}
                     >
-                      {LanguageTranslation("ACTION_COMPLETE_PENDING", language)}
+                      {LanguageTranslation("RETURN_AND_FINISH", language)}
                     </RegularText>
+                  </View>
+                </View>
+              );
+            }
+          } else {
+            if (actionData?.verified === false) {
+              if (actionData?.rejected === false) {
+                return (
+                  <View
+                    style={{
+                      justifyContent: "center",
+                      height: 35,
+                      paddingTop: 10,
+                    }}
+                  >
+                    <View
+                      style={[
+                        styles.UpdateUIMobileAction,
+                        {
+                          width: 175,
+                        },
+                      ]}
+                    >
+                      <RegularText
+                        style={[
+                          styles.programActionButtonText,
+                          Typography.Label,
+                          { color: Colors.black },
+                        ]}
+                      >
+                        {LanguageTranslation(
+                          "ACTION_COMPLETE_PENDING",
+                          language
+                        )}
+                      </RegularText>
+                      <Pending />
+                    </View>
                   </View>
                 );
               } else {
                 return (
-                  <View style={{ height: 47, justifyContent: "center" }}>
-                    <RegularText
-                      style={[styles.programActionButtonText, Typography.Label]}
+                  <View
+                    style={{
+                      justifyContent: "center",
+                      height: 35,
+                    }}
+                  >
+                    <View
+                      style={[
+                        styles.UpdateUIMobileAction,
+                        {
+                          width: 150,
+                        },
+                      ]}
                     >
-                      Needs Follow up
-                    </RegularText>
+                      <RegularText
+                        style={[
+                          styles.programActionButtonText,
+                          Typography.Label,
+                          { color: Colors.black, paddingTop: 10 },
+                        ]}
+                      >
+                        {LanguageTranslation(
+                          "ACTION_COMPLETE_FOLLOW_UP",
+                          language
+                        )}
+                      </RegularText>
+                      <Needfollow />
+                    </View>
                   </View>
                 );
               }
@@ -149,7 +196,34 @@ const TreeListComponent: React.FC<Props> = ({
           if (actionData?.complete === false) {
             if (actionData?.actionStarted !== null) {
               return (
-                <View style={{ height: 47, justifyContent: "center" }}>
+                <View
+                  style={{
+                    height: 35,
+                    justifyContent: "center",
+                    paddingTop: 10,
+                  }}
+                >
+                  <View style={[styles.UpdateUIMobileAction, { width: 160 }]}>
+                    <RegularText
+                      style={[
+                        styles.programActionButtonText,
+                        Typography.Label,
+                        { color: Colors.black },
+                      ]}
+                    >
+                      {LanguageTranslation("RETURN_AND_FINISH", language)}
+                    </RegularText>
+                    <Returnfinish />
+                  </View>
+                </View>
+              );
+            }
+          } else {
+            return (
+              <View
+                style={{ height: 35, justifyContent: "center", paddingTop: 10 }}
+              >
+                <View style={styles.UpdateUIMobileAction}>
                   <RegularText
                     style={[
                       styles.programActionButtonText,
@@ -157,19 +231,10 @@ const TreeListComponent: React.FC<Props> = ({
                       { color: Colors.black },
                     ]}
                   >
-                    {LanguageTranslation("RETURN_AND_FINISH", language)}
+                    {LanguageTranslation("COMPLETED", language)}
                   </RegularText>
+                  <Good />
                 </View>
-              );
-            }
-          } else {
-            return (
-              <View style={{ height: 47, justifyContent: "center" }}>
-                <RegularText
-                  style={[styles.programActionButtonText, Typography.Label]}
-                >
-                  {LanguageTranslation("COMPLETED", language)}
-                </RegularText>
               </View>
             );
           }
@@ -199,9 +264,9 @@ const TreeListComponent: React.FC<Props> = ({
           } else {
             if (actionData?.verified === false) {
               if (actionData?.rejected === false) {
-                colorIs = Colors.lightYellow;
+                colorIs = Colors.accentYellow;
               } else {
-                colorIs = Colors.milanoRed;
+                colorIs = Colors.error;
               }
             } else {
               colorIs = Colors.newGroundGreen;
@@ -213,7 +278,7 @@ const TreeListComponent: React.FC<Props> = ({
               colorIs = Colors.accentCoral;
             }
           } else {
-            colorIs = Colors.mainlyBlue;
+            colorIs = Colors.parrot;
           }
         }
         return colorIs;
@@ -226,30 +291,41 @@ const TreeListComponent: React.FC<Props> = ({
         <View style={styles.emptyListView}>
           <Text style={styles.emptylisttext}>
             It looks like we don’t have any actions that fit your search! Check
-            out the paths below, or change your filters to explore other options.{" "}
+            out the paths below, or change your filters to explore other
+            options.{" "}
           </Text>
-        </View>)
-    }
-    else {
-      return (<View style={styles.emptyListViewHome}>
-        <Text style={styles.emptylisttextHome}>
-          {LanguageTranslation("FEATURED_ACTION_SCREEN_EMPTY_STATE", language)}
-        </Text>
-        <Button
-          style={styles.congratsBtn}
-          label={LanguageTranslation("FEATURED_ACTION_SCREEN_EMPTY_STATE_EXPLORE", language)}
-          labelStyle={styles.ActionExplorebtn}
-          onPress={() => { navigation.navigate("ActionFirstScreen") }}
-        />
-      </View>)
+        </View>
+      );
+    } else {
+      return (
+        <View style={styles.emptyListViewHome}>
+          <Text style={styles.emptylisttextHome}>
+            {LanguageTranslation(
+              "FEATURED_ACTION_SCREEN_EMPTY_STATE",
+              language
+            )}
+          </Text>
+          <Button
+            style={styles.congratsBtn}
+            label={LanguageTranslation(
+              "FEATURED_ACTION_SCREEN_EMPTY_STATE_EXPLORE",
+              language
+            )}
+            labelStyle={styles.ActionExplorebtn}
+            onPress={() => {
+              navigation.navigate("ActionFirstScreen");
+            }}
+          />
+        </View>
+      );
     }
   };
 
   const getDateAndMonth = (item: any) => {
-    const date = moment(item?.action?.endDate).format('DD');
-    const mnth = moment(item?.action?.endDate).format('MMM');
-    return mnth + '\n' + date;
-  }
+    const date = moment(item?.action?.endDate).format("DD");
+    const mnth = moment(item?.action?.endDate).format("MMM");
+    return mnth + "\n" + date;
+  };
   return (
     <View>
       {allActionLoading ? (
@@ -263,7 +339,7 @@ const TreeListComponent: React.FC<Props> = ({
           data={tracksList || []}
           ListEmptyComponent={isempty}
           bounces={false}
-          contentContainerStyle={{paddingHorizontal: 22 }}
+          contentContainerStyle={{ paddingHorizontal: 22 }}
           keyExtractor={(item: { id: string }) => item?.id}
           showsHorizontalScrollIndicator={false}
           renderItem={({ item }: any) => (
@@ -286,6 +362,21 @@ const TreeListComponent: React.FC<Props> = ({
                       }}
                       borderRadius={9}
                     />
+                    <View
+                      style={{
+                        position: "absolute",
+                        right: 10,
+                        top: 10,
+                        paddingHorizontal: 15,
+                        alignSelf: "flex-end",
+                        borderRadius: 10,
+                        backgroundColor: getColorForAction(
+                          item?.action?.userActions?.nodes
+                        ),
+                      }}
+                    >
+                      {getStatusForAction(item?.action?.userActions?.nodes)}
+                    </View>
                     {item?.tag === "event" && item?.action?.endDate ? (
                       <View style={{ position: "absolute", top: -1, left: -1 }}>
                         <HalfSun />
@@ -304,10 +395,11 @@ const TreeListComponent: React.FC<Props> = ({
                             item?.action?.allUserActions?.totalCount ??
                             "undefined"
                           }
+                          completed
                         />
                         {item?.action?.timeRequired === null ||
-                          (item?.action?.timeRequired?.hours === 0 &&
-                            item?.action?.timeRequired?.minutes === 0) ? null : (
+                        (item?.action?.timeRequired?.hours === 0 &&
+                          item?.action?.timeRequired?.minutes === 0) ? null : (
                           <Duration
                             icon={<Time />}
                             iconStyle={{
@@ -341,20 +433,20 @@ const TreeListComponent: React.FC<Props> = ({
                       {item?.action?.localeStrings?.discoveryDescription}
                     </RegularText>
                   </View>
-                  <View
-                    style={{
-                      width: 273,
-                      height: 50,
-                      marginTop: -6,
-                      borderBottomRightRadius: 9,
-                      borderBottomLeftRadius: 9,
-                      backgroundColor: getColorForAction(
-                        item?.action?.userActions?.nodes
-                      ),
-                    }}
-                  >
-                    {getStatusForAction(item?.action?.userActions?.nodes)}
-                  </View>
+                  {/* <View
+                  style={{
+                    width: 273,
+                    height: 50,
+                    marginTop: -6,
+                    borderBottomRightRadius: 9,
+                    borderBottomLeftRadius: 9,
+                    backgroundColor: getColorForAction(
+                      item?.action?.userActions?.nodes
+                    ),
+                  }}
+                >
+                  {getStatusForAction(item?.action?.userActions?.nodes)}
+                </View> */}
                 </TouchableOpacity>
               ) : null}
             </>
