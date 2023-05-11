@@ -12,36 +12,41 @@ export const styles = StyleSheet.create({
   },
   impactDate: {
     color: Colors.boldBlue,
-    position: 'absolute',
-    textAlign: 'center',
+    position: "absolute",
+    textAlign: "center",
     marginTop: 15,
     left: 4,
     width: 70,
   },
-   congratsBtn: {
+  congratsBtn: {
     backgroundColor: Colors.activeButtonColor,
     marginTop: 25,
     marginHorizontal: 29,
-    height:29,
-    width:"60%",
-    borderRadius:30,
+    height: 29,
+    width: "60%",
+    borderRadius: 30,
     alignSelf: "center",
   },
   programActionTop: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     paddingLeft: 24,
     paddingRight: 10,
     marginBottom: 5,
-    paddingTop:2,
+    paddingTop: 2,
   },
   programActionButtonText: {
     color: Colors.warmNaturalType,
-    textAlign: 'center',
-    textTransform: 'uppercase',
+    textAlign: "center",
+    textTransform: "uppercase",
     paddingBottom: 17,
-    paddingTop: 13,
+  },
+  UpdateUIMobileAction: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    width: 100,
   },
   HomeContainer: {
     flexDirection: "row",
@@ -49,7 +54,7 @@ export const styles = StyleSheet.create({
     marginTop: 20,
     paddingHorizontal: 20,
     alignItems: "center",
-    marginBottom:10
+    marginBottom: 10,
   },
   inerContainer1: {
     flexDirection: "row",
@@ -59,14 +64,14 @@ export const styles = StyleSheet.create({
   },
 
   featured: {
-   width:'70%',
+    width: "70%",
     color: Colors.BottomGreen,
     ...Typography.HomeScreen_heading,
   },
   seeall: {
     color: Colors.BottomGreen,
     ...Typography.HomeScreen_seeall,
-    fontWeight: '800'
+    fontWeight: "800",
   },
   mainView: {
     width: "100%",
@@ -77,17 +82,17 @@ export const styles = StyleSheet.create({
     backgroundColor: Colors.warmNeutralGround,
   },
   morePathMainContainer: {
-    width: 273,
-    height: 270,
+    width: 275,
+    height: 272,
     backgroundColor: Colors.boldBlue,
     borderTopRightRadius: 9,
     borderTopLeftRadius: 9,
   },
 
   morePathImage: {
-    width: 273,
+    width: 275,
     height: 123,
-    marginBottom: 2
+    marginBottom: 2,
   },
   morePathTitle: {
     width: 273,
@@ -106,7 +111,7 @@ export const styles = StyleSheet.create({
   },
 
   Impact: {
-    width:'85%',
+    width: "85%",
     marginTop: 25,
     marginLeft: 20,
     color: Colors.BottomGreen,
@@ -140,7 +145,8 @@ export const styles = StyleSheet.create({
     flexDirection: "row",
   },
   platormStyle: {
-    paddingRight: Platform.OS === 'ios' ? 6 : 10, marginBottom: 11
+    paddingRight: Platform.OS === "ios" ? 6 : 10,
+    marginBottom: 11,
   },
   tags: {
     ...Typography.TagsText,
@@ -176,8 +182,8 @@ export const styles = StyleSheet.create({
     backgroundColor: Colors.secondrySkyGround,
     width: deviceWidth / 1.1,
     height: 206,
-    borderTopLeftRadius:20,
-    borderBottomRightRadius:20,
+    borderTopLeftRadius: 20,
+    borderBottomRightRadius: 20,
     padding: 25,
     justifyContent: "center",
     alignSelf: "center",
@@ -185,11 +191,11 @@ export const styles = StyleSheet.create({
   emptylisttextHome: {
     ...Typography.BodyregularEmptyState,
     color: Colors.primaryGround900,
-    fontStyle:'normal'
+    fontStyle: "normal",
   },
-  ActionExplorebtn:{
+  ActionExplorebtn: {
     ...Typography.ButtonCopy,
-    color:Colors.primaryGround900
+    color: Colors.primaryGround900,
   },
   emptyListView: {
     marginTop: 30,
@@ -227,14 +233,14 @@ export const styles = StyleSheet.create({
   emptyText: {
     ...Typography.HeadingMedium,
     color: Colors.primaryGround900,
-    textAlign: 'center',
+    textAlign: "center",
     paddingHorizontal: 26,
     marginTop: 29,
   },
   emptyTextOne: {
     ...Typography.HeadingMedium,
     color: Colors.primaryGround900,
-    textAlign: 'center',
+    textAlign: "center",
     paddingHorizontal: 26,
     marginTop: 9,
   },
@@ -243,7 +249,7 @@ export const styles = StyleSheet.create({
     backgroundColor: Colors.waterGreen,
   },
   emptyImage: {
-    width: '100%',
+    width: "100%",
     height: 358,
   },
 });
@@ -251,24 +257,24 @@ export const mdStyles = StyleSheet.create({
   heading2: {
     ...Typography.HeadingSmall,
     color: Colors.white,
-    paddingHorizontal:20,
+    paddingHorizontal: 20,
   },
   heading1: {
     ...Typography.Actiontitles,
     color: Colors.white,
-    paddingHorizontal:20,
+    paddingHorizontal: 20,
   },
   checkbox: {
     paddingBottom: 20,
   },
   heading3: {
     fontSize: 13,
-    fontWeight: 'bold',
-    paddingHorizontal:20,
+    fontWeight: "bold",
+    paddingHorizontal: 20,
     color: Colors.white,
   },
   paragraph: {
-    paddingHorizontal:20,
+    paddingHorizontal: 20,
   },
   text: {
     fontSize: 15,
