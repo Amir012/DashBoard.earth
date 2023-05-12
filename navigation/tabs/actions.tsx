@@ -54,14 +54,14 @@ function ActionsNavigator({ navigation, route, ...others }) {
           // headerShown: false,
         }}
       />
-      <ActionsStack.Screen
+      {/* <ActionsStack.Screen
         name='YardCongratsScreen'
         component={YardCongratsScreen}
         options={{
           gestureEnabled: false,
           headerShown: false,
         }}
-      />
+      /> */}
       <ActionsStack.Screen
         name='PathPreviewScreenTab'
         component={PathPreviewScreen}
