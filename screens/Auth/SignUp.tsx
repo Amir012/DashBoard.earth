@@ -54,6 +54,7 @@ import { AVAILABLE_PATH, GET_USER_LOCATION } from "modules/Program";
 import { callBranchWithoutVariable } from "./component/BranchEvent";
 import HeaderLanguage from "components/HeaderLanguage";
 import SelectLanguageModal from "components/SelectLanguageModal";
+import LogRocket from "@logrocket/react-native";
 interface Props {
   navigation: any;
   route: any;
@@ -183,6 +184,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
               },
               refetchQueries: [GET_ORGANIZATION],
             }).then((res) => {
+              alert("12");
               if (
                 res?.data?.createMembership?.membership?.entity?.displayName
               ) {
@@ -304,6 +306,10 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
               "ID",
               res?.data?.createUserSetting?.userSetting?.id
             );
+            LogRocket.identify(userId, {
+              name: firstName,
+              email: email,
+            });
             await getUserLocation({ variables: { userId } });
           });
         }

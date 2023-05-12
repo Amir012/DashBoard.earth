@@ -5,8 +5,8 @@ import { View, Text, Image, ScrollView } from "react-native";
 import Button from "components/Button";
 import { LanguageTranslation } from "utils/LanguageData";
 import { styles } from "./styles";
-import { useRecoilState, useRecoilValue } from "recoil";
-import { FromYouTab, LanguageData } from "services/state";
+import { useRecoilState, useRecoilValue, useSetRecoilState } from "recoil";
+import { FromYouTab, LanguageData, userActionState } from "services/state";
 import global from "../../services/global";
 interface Props {
   route: any;
@@ -14,65 +14,58 @@ interface Props {
 }
 
 const DefaultCongratsScreen: React.FC<Props> = ({ route, navigation }) => {
-  const { trackId } = route?.params;
+  let trackId: any, orgId: any;
+  if (route?.params) {
+    trackId = route?.params?.trackId;
+    orgId = route?.params?.orgId;
+  }
   const fromYouTab = useRecoilValue(FromYouTab);
+  const setUserAction = useSetRecoilState(userActionState);
+  const setFromYouTab = useSetRecoilState(FromYouTab);
   const language = useRecoilState(LanguageData);
+
   const handleSubmit = () => {
-    if (fromYouTab) {
-      navigation.goBack();
-    } else {
-      if (global.navigation_tap === "HomeScreen") {
+    if (trackId || fromYouTab) {
+      setUserAction(true);
+      if (fromYouTab) {
+        navigation.goBack();
+        setFromYouTab(false);
+      } else {
+        global.meTabClicked = true;
+        if(global.navigation_tap==="HomeScreen" ){
         navigation.replace("Root", {
           screen: global.navigation_tap,
-          params: {
-            screen: global.navigation_tap,
-          },
         });
       }
-      else if (
-        global.navigation_tap === "ActionFirstScreen" ||
-        global.Programsdetail_navigation === "ProgramsDetail"
-      ) {
+      else if(global.navigation_tap==="PathDiscoverScreen"||global.Programsdetail_navigation==="ProgramsDetail"){
+        global.Programsdetail_navigation="";
         navigation.replace("Root", {
           screen: "Me",
           params: {
             screen: "ProgramsDetail",
             params: {
               trackId: trackId,
+              ownerId: orgId,
               trackItem: "",
             },
           },
         });
       }
-      else if (
-        global.navigation_tap === "PathDiscoverScreen" ||
-        global.Programsdetail_navigation === "ProgramsDetail"
-      ) {
-        global.Programsdetail_navigation = "";
-        navigation.replace("Root", {
-          screen: "Me",
-          params: {
-            screen: "ProgramsDetail",
-            params: {
-              trackId: trackId,
-              // ownerId: orgId,
-              trackItem: "",
-            },
-          },
-        });
-      } else if (global.navigation_tap === "ActionFirstScreen") {
-        navigation.replace("Root", {
-          screen: "Actions",
-          params: {
-            screen: "ActionFirstScreen",
-          },
-        });
-      } else if (global.navigation_tap === "LocalPartners") {
-        global.meTabClicked = true;
-        navigation.navigate(global.navigation_tap);
-      } else {
-        navigation.navigate(global.navigation_tap);
+      else if(global.navigation_tap==="LocalPartners"){
+        navigation.navigate(global.navigation_tap)
+        global.meTabClicked=true;
       }
+      else if(global.navigation_tap==="ActionFirstScreen"){
+        navigation.navigate(global.navigation_tap)
+        global.meTabClicked=true;
+      }
+      else{
+        navigation.navigate(global.navigation_tap)
+      } 
+  }  
+    } else {
+      setUserAction(true);
+      navigation.navigate("ProgramDiscoveryList");
     }
   };
 

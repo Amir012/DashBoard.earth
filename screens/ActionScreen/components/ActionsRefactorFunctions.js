@@ -753,7 +753,5 @@ export const callBranchWithoutVariable = async (
       custom_data: dataIs,
     }),
   };
-  await fetch("https://api2.branch.io/v2/event/custom", data).then((res) =>
-    console.log(res, "YAHOOOOOOOOOOOOOO.....", stringName, dataIs)
-  );
+  await fetch("https://api2.branch.io/v2/event/custom", data)
 };

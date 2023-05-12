@@ -1,11 +1,11 @@
-import React from 'react';
-import { Image, View } from 'react-native';
-import { File } from 'modules/types';
-import TitleText from 'components/TitleText';
-import { LanguageTranslation } from 'utils/LanguageData';
-import { useRecoilState } from 'recoil';
-import { LanguageData } from 'services/state';
-import { styles } from './styles';
+import React from "react";
+import { Image, View } from "react-native";
+import { File } from "modules/types";
+import TitleText from "components/TitleText";
+import { LanguageTranslation } from "utils/LanguageData";
+import { useRecoilState } from "recoil";
+import { LanguageData } from "services/state";
+import { styles } from "./styles";
 interface Completor {
   id: string;
   displayName: string;
@@ -15,6 +15,7 @@ interface Completor {
 interface Props {
   completors: Completor[];
   totalCount: number;
+  completed: any;
 }
 
 function stringToColor(string: string) {
@@ -25,7 +26,7 @@ function stringToColor(string: string) {
   for (i = 0; i < newString.length; i += 1) {
     hash = newString.charCodeAt(i) + ((hash << 5) - hash);
   }
-  let color = '#';
+  let color = "#";
   for (i = 0; i < 3; i += 1) {
     const value = (hash >> (i * 8)) & 0xff;
     color += `00${value.toString(16)}`.substr(-2);
@@ -34,7 +35,11 @@ function stringToColor(string: string) {
   return color;
 }
 
-const WhoCompletedProgram: React.FC<Props> = ({ completors, totalCount }) => {
+const WhoCompletedProgram: React.FC<Props> = ({
+  completors,
+  totalCount,
+  completed,
+}) => {
   const language = useRecoilState(LanguageData);
   const moreCompletorsCount = totalCount - 3;
   return (
@@ -68,13 +73,33 @@ const WhoCompletedProgram: React.FC<Props> = ({ completors, totalCount }) => {
             );
           })}
           {moreCompletorsCount ? (
-            <TitleText numberOfLines={1} style={[styles.whoCompletedText,{marginLeft:moreCompletorsCount < 4 ? 0: -10}]}>
-              {moreCompletorsCount > 0 && `+${moreCompletorsCount} `}
-              {LanguageTranslation('COMPLETED_THIS', language[0])}
-            </TitleText>
+            <View>
+              {completed ? (
+                <TitleText
+                  numberOfLines={1}
+                  style={[
+                    styles.whoCompletedText,
+                    { marginLeft: moreCompletorsCount < 4 ? 0 : -10 },
+                  ]}
+                >
+                  {moreCompletorsCount > 0 && `+${moreCompletorsCount} `}
+                </TitleText>
+              ) : (
+                <TitleText
+                  numberOfLines={1}
+                  style={[
+                    styles.whoCompletedText,
+                    { marginLeft: moreCompletorsCount < 4 ? 0 : -10 },
+                  ]}
+                >
+                  {moreCompletorsCount > 0 && `+${moreCompletorsCount} `}
+                  {LanguageTranslation("COMPLETED_THIS", language[0])}
+                </TitleText>
+              )}
+            </View>
           ) : (
-            <TitleText numberOfLines={1}  style={styles.whoCompletedText}>
-              {LanguageTranslation('COMPLETED_THIS', language[0])}
+            <TitleText numberOfLines={1} style={styles.whoCompletedText}>
+              {LanguageTranslation("COMPLETED_THIS", language[0])}
             </TitleText>
           )}
         </View>

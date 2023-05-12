@@ -90,7 +90,6 @@ const RootNavigator = () => {
     };
   }, []);
 
-
   const handleChange = (newState: any) => {
     (async () => {
       const userId: any = await AsyncStorage.getItem("USER_ID");
@@ -521,10 +520,9 @@ const Navigation = ({ colorScheme }: { colorScheme: ColorSchemeName }) => {
       const userId: any = await AsyncStorage.getItem("USER_ID");
       if (userId) {
         if (Constants.appOwnership !== "expo") {
-          const LogRocket = require("@logrocket/react-native");
+          const LogRocket = require("@logrocket/react-native").default;
           LogRocket.init("vkwvfj/production-mobile-app");
         }
-        LogRocket.identify(userId);
       }
     })();
   }, []);
