@@ -1,9 +1,9 @@
-import * as React from 'react';
-import { View, FlatList } from 'react-native';
-import ImpactActionCard from './ImpactActionCard';
-import ProgramRecurringCard from './ProgramRecurringCard';
-import ProgramActionCard from './ProgramActionCard';
-import global from 'services/global'
+import * as React from "react";
+import { View, FlatList } from "react-native";
+import ImpactActionCard from "./ImpactActionCard";
+import ProgramRecurringCard from "./ProgramRecurringCard";
+import ProgramActionCard from "./ProgramActionCard";
+import global from "services/global";
 interface Props {
   setInRecoil?: any;
   trackName?: string;
@@ -17,7 +17,7 @@ interface Props {
   trackDetail?: any;
   data?: any;
   TreesData?: any;
-  colorProps?: any
+  colorProps?: any;
 }
 
 const ProgramDetailActionCard: React.FC<Props> = ({
@@ -36,15 +36,17 @@ const ProgramDetailActionCard: React.FC<Props> = ({
   colorProps,
 }) => {
   const navigateToAction = (item: any) => {
-    global.Programsdetail_navigation="ProgramsDetail"
+    global.Programsdetail_navigation = "ProgramsDetail";
     const dataTags = item?.action?.dataTags;
     const actionTitle = item?.action?.title;
     setOwnerId(ownerId);
     setTrackId(trackId);
     if (item?.isRecurring != null) {
-      const distinctArray = [...new Set(item?.uniqueIds?.map((value: any) => value?.id))];
+      const distinctArray = [
+        ...new Set(item?.uniqueIds?.map((value: any) => value?.id)),
+      ];
       let data = {
-        objectId: 'treeObjectId',
+        objectId: "treeObjectId",
         objectArrayList: distinctArray,
         trackTitle: item?.name,
         id: item?.id,
@@ -54,8 +56,8 @@ const ProgramDetailActionCard: React.FC<Props> = ({
         actionTitle,
       };
       setInRecoil(data);
-      navigation.navigate('ActionScreenNew', {
-        objectId: 'treeObjectId',
+      navigation.navigate("ActionScreenNew", {
+        objectId: "treeObjectId",
         objectArrayList: distinctArray,
         trackTitle: item?.name,
         id: item?.id,
@@ -65,7 +67,7 @@ const ProgramDetailActionCard: React.FC<Props> = ({
         actionTitle,
       });
     } else {
-      navigation.navigate('ActionScreenNew', {
+      navigation.navigate("ActionScreenNew", {
         trackTitle: trackDetail?.name,
         id: item?.action ? item?.action?.id : item?.id,
         trackId,
@@ -76,11 +78,13 @@ const ProgramDetailActionCard: React.FC<Props> = ({
     }
   };
 
-  const getCompletorUser = (item:any) =>{
-    let array:any = [];
-    item?.action?.allUserActions?.nodes?.map((a:any) => array.push({...a.user, id:a.id}));
+  const getCompletorUser = (item: any) => {
+    let array: any = [];
+    item?.action?.allUserActions?.nodes?.map((a: any) =>
+      array.push({ ...a.user, id: a.id })
+    );
     return array;
-  }
+  };
 
   return (
     <FlatList
@@ -90,7 +94,10 @@ const ProgramDetailActionCard: React.FC<Props> = ({
       onScrollToIndexFailed={(info) => {
         const wait = new Promise((resolve) => setTimeout(resolve, 500));
         wait.then(() => {
-          reference.current?.scrollToIndex({ index: info.index, animated: true });
+          reference.current?.scrollToIndex({
+            index: info.index,
+            animated: true,
+          });
         });
       }}
       horizontal={true}
@@ -99,8 +106,8 @@ const ProgramDetailActionCard: React.FC<Props> = ({
       data={completeActionsData || []}
       keyExtractor={(item) => item?.action?.id || item?.id}
       renderItem={({ item }: any) => (
-        <View style={{ flexDirection: 'row' }}>
-          {item?.tag === 'Event' ? (
+        <View style={{ flexDirection: "row" }}>
+          {item?.tag === "Event" ? (
             <ImpactActionCard
               BackgroundColor={colorProps}
               EventData={item?.action}
@@ -108,7 +115,7 @@ const ProgramDetailActionCard: React.FC<Props> = ({
             />
           ) : (
             <>
-              {item?.tag === 'care-action' ? (
+              {item?.tag === "care-action" ? (
                 <ProgramRecurringCard
                   BackgroundColor={colorProps}
                   TreesData={TreesData}
@@ -116,7 +123,7 @@ const ProgramDetailActionCard: React.FC<Props> = ({
                   action={item}
                   trackName={trackDetail?.name}
                   onPress={() => navigateToAction(item)}
-                  screenName={'ProgramDetail'}
+                  screenName={"ProgramDetail"}
                 />
               ) : (
                 <ProgramActionCard
@@ -128,7 +135,7 @@ const ProgramDetailActionCard: React.FC<Props> = ({
                   completors={getCompletorUser(item)}
                   action={item?.action}
                   onPress={() => navigateToAction(item)}
-                  screenName={'ProgramDetail'}
+                  screenName={"ProgramDetail"}
                 />
               )}
             </>

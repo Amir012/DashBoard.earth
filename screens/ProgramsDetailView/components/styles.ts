@@ -1,6 +1,6 @@
-import { Dimensions, Platform, StyleSheet } from 'react-native';
-import Colors from 'constants/Colors';
-import Typography from 'constants/Typography';
+import { Dimensions, Platform, StyleSheet } from "react-native";
+import Colors from "constants/Colors";
+import Typography from "constants/Typography";
 
 export const styles = StyleSheet.create({
   // Impact Action Card
@@ -27,21 +27,21 @@ export const styles = StyleSheet.create({
   },
   impactTitle: {
     width: 223,
-    alignSelf: 'center',
+    alignSelf: "center",
     color: Colors.warmNaturalType,
     marginTop: 9,
   },
   impactDes: {
     width: 223,
-    alignSelf: 'center',
+    alignSelf: "center",
     color: Colors.warmNaturalType,
     marginTop: 8,
     marginBottom: 13,
   },
   impactDate: {
     color: Colors.boldBlue,
-    position: 'absolute',
-    textAlign: 'center',
+    position: "absolute",
+    textAlign: "center",
     marginTop: 15,
     left: 4,
     width: 70,
@@ -55,13 +55,13 @@ export const styles = StyleSheet.create({
   },
   objectRow: {
     padding: 15,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
+    flexDirection: "row",
+    justifyContent: "space-between",
   },
   objectImg: {
     height: 80,
     width: 80,
-    alignSelf: 'center',
+    alignSelf: "center",
     borderRadius: 100,
   },
   objectSubHeading: {
@@ -91,21 +91,21 @@ export const styles = StyleSheet.create({
   },
   objectBorder: {
     borderWidth: 0.4,
-    width: '100%',
+    width: "100%",
     color: Colors.primaryGround900,
   },
   objectSubRow: {
-    flexDirection: 'row',
+    flexDirection: "row",
   },
   objectImpactUnitText: {
-    textAlign: 'center',
+    textAlign: "center",
     paddingTop: 3,
     paddingLeft: 5,
     ...Typography.ImpactNumeric,
     color: Colors.primaryGround900,
   },
   objectVerticalBorder: {
-    height: '100%',
+    height: "100%",
     marginHorizontal: 10,
     width: 1,
     backgroundColor: Colors.primaryGround900,
@@ -131,40 +131,51 @@ export const styles = StyleSheet.create({
   },
   programActionSubContainer: {
     height: 325,
-    flexDirection: 'row',
+    flexDirection: "row",
     borderRadius: 9,
   },
   programActionImageBackground: {
-    width: '100%',
+    width: "100%",
     height: 143,
     marginBottom: 12,
   },
   programActionImage: {
-    width: '100%',
+    width: "100%",
     height: 143,
-    resizeMode: 'cover',
+    resizeMode: "cover",
     borderTopLeftRadius: 9,
     borderTopRightRadius: 9,
   },
   programActionTitle: {
     color: Colors.white,
     marginBottom: 12,
-    textTransform: 'none',
+    textTransform: "none",
   },
   programActionDescription: {
     color: Colors.white,
   },
   programActionButtonText: {
     color: Colors.warmNaturalType,
-    textAlign: 'center',
-    textTransform: 'uppercase',
-    paddingBottom: 17,
-    paddingTop: 13,
+    textAlign: "center",
+    textTransform: "uppercase",
+  },
+  UpdateStatusbar: {
+    justifyContent: "center",
+    padding: 8,
+    flexDirection: "row",
+    alignItems: "center",
+    paddingHorizontal: 15,
+  },
+  UpdateUIMobileAction: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    width: 100,
   },
   programActionTop: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     paddingHorizontal: 16,
     marginBottom: 13,
   },
@@ -172,7 +183,7 @@ export const styles = StyleSheet.create({
   // Leader card style
   leaderTextTitle: {
     borderRadius: 45,
-    textTransform: 'uppercase',
+    textTransform: "uppercase",
     color: Colors.black,
   },
   leaderProfile: {
@@ -180,8 +191,8 @@ export const styles = StyleSheet.create({
     borderRadius: 15,
     marginHorizontal: 36,
     backgroundColor: Colors.boldBlue,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
+    flexDirection: "row",
+    justifyContent: "space-between",
   },
   leaderImage: {
     width: 90,
@@ -196,23 +207,23 @@ export const styles = StyleSheet.create({
     borderWidth: 2,
     borderColor: Colors.tagText,
     backgroundColor: Colors.contrastBlueNotForGround,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
     borderRadius: 45,
     marginLeft: 12,
     marginVertical: 17,
   },
   leaderContact: {
     color: Colors.lightGreen,
-    textDecorationLine: 'underline',
+    textDecorationLine: "underline",
     marginTop: 10,
     marginBottom: 26,
   },
 
   // Who Completed Program
   whoCompletedImages: {
-    flexDirection: 'row',
-    width:150
+    flexDirection: "row",
+    width: 150,
   },
   whoCompletedImage: {
     borderWidth: 2,
@@ -220,20 +231,20 @@ export const styles = StyleSheet.create({
     borderRadius: 15,
     width: 15,
     height: 17,
-    resizeMode: 'cover',
+    resizeMode: "cover",
   },
   whoCompletedText: {
-    color: Colors.waterGreen,
+    color: Colors.lightYellow,
     fontSize: 10,
-    alignSelf: 'center',
+    alignSelf: "center",
   },
   whoCompletedNoAvatarText: {
-    textAlign: 'center',
+    textAlign: "center",
     fontSize: 10,
   },
   whoCompltedNoAvatar: {
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
   },
 
   // Social Card
@@ -253,8 +264,8 @@ export const styles = StyleSheet.create({
   },
   socialCard: {
     marginTop: 13,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
+    flexDirection: "row",
+    justifyContent: "space-between",
     marginHorizontal: 26,
     backgroundColor: Colors.newGroundGreen,
     borderRadius: 10,
@@ -272,17 +283,17 @@ export const styles = StyleSheet.create({
     height: 70,
     borderRadius: 100,
     backgroundColor: Colors.contrastBlueNotForGround,
-    justifyContent: 'center',
+    justifyContent: "center",
   },
   socialDisplayText: {
-    alignSelf: 'center',
+    alignSelf: "center",
     color: Colors.black,
     ...Typography.Bodybold,
   },
   socialName: {
     ...Typography.Label,
     color: Colors.warmNaturalType,
-    alignSelf: 'center',
+    alignSelf: "center",
     marginTop: 7,
   },
   socialTime: {
@@ -295,9 +306,9 @@ export const styles = StyleSheet.create({
     marginTop: 7,
   },
   socialRowView: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    position: 'absolute',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    position: "absolute",
     bottom: 0,
     marginBottom: 13,
   },
@@ -329,7 +340,7 @@ export const mdStyles = StyleSheet.create({
   },
   heading3: {
     fontSize: 13,
-    fontWeight: 'bold',
+    fontWeight: "bold",
     color: Colors.white,
     letterSpacing: 0.5,
     marginBottom: 0,

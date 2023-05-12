@@ -97,18 +97,16 @@ const TreeListComponent: React.FC<Props> = ({
           if (actionData?.complete === false) {
             if (actionData?.actionStarted == null) {
               return (
-                <View style={{ height: 47, justifyContent: "center" }}>
-                  <View>
-                    <RegularText
-                      style={[
-                        styles.programActionButtonText,
-                        Typography.Label,
-                        { color: Colors.black },
-                      ]}
-                    >
-                      {LanguageTranslation("RETURN_AND_FINISH", language)}
-                    </RegularText>
-                  </View>
+                <View style={styles.updateStatusUI}>
+                  <RegularText
+                    style={[
+                      styles.programActionButtonText,
+                      Typography.Label,
+                      { color: Colors.black },
+                    ]}
+                  >
+                    {LanguageTranslation("RETURN_AND_FINISH", language)}
+                  </RegularText>
                 </View>
               );
             }
@@ -116,67 +114,35 @@ const TreeListComponent: React.FC<Props> = ({
             if (actionData?.verified === false) {
               if (actionData?.rejected === false) {
                 return (
-                  <View
-                    style={{
-                      justifyContent: "center",
-                      height: 35,
-                      paddingTop: 10,
-                    }}
-                  >
-                    <View
+                  <View style={styles.updateStatusUI}>
+                    <RegularText
                       style={[
-                        styles.UpdateUIMobileAction,
-                        {
-                          width: 175,
-                        },
+                        styles.programActionButtonText,
+                        Typography.Label,
+                        { color: Colors.black, paddingRight: 5 },
                       ]}
                     >
-                      <RegularText
-                        style={[
-                          styles.programActionButtonText,
-                          Typography.Label,
-                          { color: Colors.black },
-                        ]}
-                      >
-                        {LanguageTranslation(
-                          "ACTION_COMPLETE_PENDING",
-                          language
-                        )}
-                      </RegularText>
-                      <Pending />
-                    </View>
+                      {LanguageTranslation("ACTION_COMPLETE_PENDING", language)}
+                    </RegularText>
+                    <Pending />
                   </View>
                 );
               } else {
                 return (
-                  <View
-                    style={{
-                      justifyContent: "center",
-                      height: 35,
-                    }}
-                  >
-                    <View
+                  <View style={styles.updateStatusUI}>
+                    <RegularText
                       style={[
-                        styles.UpdateUIMobileAction,
-                        {
-                          width: 150,
-                        },
+                        styles.programActionButtonText,
+                        Typography.Label,
+                        { color: Colors.black, paddingRight: 5 },
                       ]}
                     >
-                      <RegularText
-                        style={[
-                          styles.programActionButtonText,
-                          Typography.Label,
-                          { color: Colors.black, paddingTop: 10 },
-                        ]}
-                      >
-                        {LanguageTranslation(
-                          "ACTION_COMPLETE_FOLLOW_UP",
-                          language
-                        )}
-                      </RegularText>
-                      <Needfollow />
-                    </View>
+                      {LanguageTranslation(
+                        "ACTION_COMPLETE_FOLLOW_UP",
+                        language
+                      )}
+                    </RegularText>
+                    <Needfollow />
                   </View>
                 );
               }
@@ -196,45 +162,33 @@ const TreeListComponent: React.FC<Props> = ({
           if (actionData?.complete === false) {
             if (actionData?.actionStarted !== null) {
               return (
-                <View
-                  style={{
-                    height: 35,
-                    justifyContent: "center",
-                    paddingTop: 10,
-                  }}
-                >
-                  <View style={[styles.UpdateUIMobileAction, { width: 160 }]}>
-                    <RegularText
-                      style={[
-                        styles.programActionButtonText,
-                        Typography.Label,
-                        { color: Colors.black },
-                      ]}
-                    >
-                      {LanguageTranslation("RETURN_AND_FINISH", language)}
-                    </RegularText>
-                    <Returnfinish />
-                  </View>
+                <View style={[styles.updateStatusUI]}>
+                  <RegularText
+                    style={[
+                      styles.programActionButtonText,
+                      Typography.Label,
+                      { color: Colors.black, paddingRight: 5 },
+                    ]}
+                  >
+                    {LanguageTranslation("RETURN_AND_FINISH", language)}
+                  </RegularText>
+                  <Returnfinish />
                 </View>
               );
             }
           } else {
             return (
-              <View
-                style={{ height: 35, justifyContent: "center", paddingTop: 10 }}
-              >
-                <View style={styles.UpdateUIMobileAction}>
-                  <RegularText
-                    style={[
-                      styles.programActionButtonText,
-                      Typography.Label,
-                      { color: Colors.black },
-                    ]}
-                  >
-                    {LanguageTranslation("COMPLETED", language)}
-                  </RegularText>
-                  <Good />
-                </View>
+              <View style={styles.updateStatusUI}>
+                <RegularText
+                  style={[
+                    styles.programActionButtonText,
+                    Typography.Label,
+                    { color: Colors.black },
+                  ]}
+                >
+                  {LanguageTranslation("COMPLETED", language)}
+                </RegularText>
+                <Good />
               </View>
             );
           }
@@ -365,10 +319,8 @@ const TreeListComponent: React.FC<Props> = ({
                     <View
                       style={{
                         position: "absolute",
-                        right: 10,
                         top: 10,
-                        paddingHorizontal: 15,
-                        alignSelf: "flex-end",
+                        right: 10,
                         borderRadius: 10,
                         backgroundColor: getColorForAction(
                           item?.action?.userActions?.nodes
@@ -433,20 +385,6 @@ const TreeListComponent: React.FC<Props> = ({
                       {item?.action?.localeStrings?.discoveryDescription}
                     </RegularText>
                   </View>
-                  {/* <View
-                  style={{
-                    width: 273,
-                    height: 50,
-                    marginTop: -6,
-                    borderBottomRightRadius: 9,
-                    borderBottomLeftRadius: 9,
-                    backgroundColor: getColorForAction(
-                      item?.action?.userActions?.nodes
-                    ),
-                  }}
-                >
-                  {getStatusForAction(item?.action?.userActions?.nodes)}
-                </View> */}
                 </TouchableOpacity>
               ) : null}
             </>
