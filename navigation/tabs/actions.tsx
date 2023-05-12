@@ -40,13 +40,14 @@ function ActionsNavigator({ navigation, route, ...others }) {
         )}
       </ActionsStack.Screen> */}
 
-      <ActionsStack.Screen
+      {/* <ActionsStack.Screen
         name='FormActionScreen'
         component={FormActionScreen}
         options={{
           headerShown: false,
         }}
-      />
+      /> */}
+      
       <ActionsStack.Screen
         name='ActionFirstScreen'
         component={ActionFirstScreen}
