@@ -96,7 +96,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const swiperRef = useRef(null);
   const resetList = useResetRecoilState(LoggedInUserId);
   const client = useApolloClient();
-  
+
   const handleLogout = useCallback(async () => {
     AsyncStorage.removeItem("pagination");
     AsyncStorage.removeItem("ADDRESS");

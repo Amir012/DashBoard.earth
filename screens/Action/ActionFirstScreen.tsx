@@ -42,7 +42,7 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
   const userSavedLocationWithBound = useRecoilValue<any>(
     UserSavedLocationWithBound
   );
-  
+
   useFocusEffect(
     React.useCallback(() => {
       setMemberShipSource("action_tab");
@@ -50,7 +50,6 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
     }, [])
   );
   useEffect(() => {
-    
     if (route?.params?.idValue) {
       setDataTagsList([route?.params?.idValue]);
     } else {
