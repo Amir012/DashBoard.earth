@@ -40,7 +40,13 @@ export const styles = StyleSheet.create({
     color: Colors.warmNaturalType,
     textAlign: "center",
     textTransform: "uppercase",
-    paddingBottom: 17,
+  },
+  updateStatusUI: {
+    justifyContent: "center",
+    padding: 8,
+    flexDirection: "row",
+    alignItems: "center",
+    paddingHorizontal: 15,
   },
   UpdateUIMobileAction: {
     flexDirection: "row",
@@ -112,7 +118,7 @@ export const styles = StyleSheet.create({
 
   Impact: {
     width: "85%",
-    marginTop: 25,
+    marginTop: 15,
     marginLeft: 20,
     color: Colors.BottomGreen,
     ...Typography.HomeScreen_heading,

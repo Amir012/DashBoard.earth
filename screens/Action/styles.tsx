@@ -23,7 +23,7 @@ export const styles = StyleSheet.create({
     display: "flex",
     flexDirection: "row",
     justifyContent: "space-between",
-    marginTop: 32,
+    marginTop: 30,
     paddingLeft: 24,
   },
   emptylisttext: {

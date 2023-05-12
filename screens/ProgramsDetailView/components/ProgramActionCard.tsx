@@ -15,6 +15,10 @@ import WhoCompletedProgram from "screens/ProgramsDetailView/components/WhoComple
 import { useRecoilValue } from "recoil";
 import { LanguageData, LoggedInUserId } from "services/state";
 import { styles } from "./styles";
+import Good from "../../../assets/svg/Good.svg";
+import Returnfinish from "../../../assets/svg/Returnfinish.svg";
+import Needfollow from "../../../assets/svg/NeedFollowup.svg";
+import Pending from "../../../assets/svg/PendingIcon.svg";
 
 interface Props {
   action?: any;
@@ -108,7 +112,7 @@ const ProgramActionCard: React.FC<Props> = ({
             colorIs = Colors.accentCoral;
           }
         } else {
-          colorIs = Colors.mainlyBlue;
+          colorIs = Colors.parrot;
         }
       }
       return colorIs;
@@ -130,7 +134,7 @@ const ProgramActionCard: React.FC<Props> = ({
         if (actionData?.complete === false) {
           if (actionData?.actionStarted !== null) {
             return (
-              <View style={{ height: 47, justifyContent: "center" }}>
+              <View style={{ justifyContent: "center", padding: 8 }}>
                 <RegularText
                   style={[
                     styles.programActionButtonText,
@@ -147,32 +151,38 @@ const ProgramActionCard: React.FC<Props> = ({
           if (actionData?.verified === false) {
             if (actionData?.rejected === false) {
               return (
-                <View style={{ height: 47, justifyContent: "center" }}>
+                <View style={styles.UpdateStatusbar}>
                   <RegularText
                     style={[
                       styles.programActionButtonText,
                       Typography.Label,
-                      { color: Colors.black },
+                      { color: Colors.black, paddingRight: 5 },
                     ]}
                   >
                     {LanguageTranslation("ACTION_COMPLETE_PENDING", language)}
                   </RegularText>
+                  <Pending />
                 </View>
               );
             } else {
               return (
-                <View style={{ height: 47, justifyContent: "center" }}>
+                <View style={styles.UpdateStatusbar}>
                   <RegularText
-                    style={[styles.programActionButtonText, Typography.Label]}
+                    style={[
+                      styles.programActionButtonText,
+                      Typography.Label,
+                      { color: Colors.black, paddingRight: 5 },
+                    ]}
                   >
-                    Needs Follow up
+                    {LanguageTranslation("ACTION_COMPLETE_FOLLOW_UP", language)}
                   </RegularText>
+                  <Needfollow />
                 </View>
               );
             }
           } else {
             return (
-              <View style={{ height: 47, justifyContent: "center" }}>
+              <View style={{ justifyContent: "center", padding: 8 }}>
                 <RegularText
                   style={[styles.programActionButtonText, Typography.Label]}
                 >
@@ -186,27 +196,33 @@ const ProgramActionCard: React.FC<Props> = ({
         if (actionData?.complete === false) {
           if (actionData?.actionStarted !== null) {
             return (
-              <View style={{ height: 47, justifyContent: "center" }}>
+              <View style={styles.UpdateStatusbar}>
                 <RegularText
                   style={[
                     styles.programActionButtonText,
                     Typography.Label,
-                    { color: Colors.black },
+                    { color: Colors.black, paddingRight: 5 },
                   ]}
                 >
                   {LanguageTranslation("RETURN_AND_FINISH", language)}
                 </RegularText>
+                <Returnfinish />
               </View>
             );
           }
         } else {
           return (
-            <View style={{ height: 47, justifyContent: "center" }}>
+            <View style={styles.UpdateStatusbar}>
               <RegularText
-                style={[styles.programActionButtonText, Typography.Label]}
+                style={[
+                  styles.programActionButtonText,
+                  Typography.Label,
+                  { color: Colors.black },
+                ]}
               >
                 {LanguageTranslation("COMPLETED", language)}
               </RegularText>
+              <Good />
             </View>
           );
         }
@@ -218,13 +234,7 @@ const ProgramActionCard: React.FC<Props> = ({
     <TouchableOpacity
       disabled={disabled}
       onPress={handlePress}
-      style={[
-        styles.programActionContainer,
-        {
-          backgroundColor: getColorForAction(userActions?.nodes),
-        },
-        containerStyle,
-      ]}
+      style={[styles.programActionContainer, containerStyle]}
     >
       <View
         style={[
@@ -255,6 +265,17 @@ const ProgramActionCard: React.FC<Props> = ({
               onLoadStart={handleImage}
               onLoadEnd={handleImage}
             />
+            <View
+              style={{
+                position: "absolute",
+                top: 10,
+                right: 10,
+                borderRadius: 10,
+                backgroundColor: getColorForAction(userActions?.nodes),
+              }}
+            >
+              {getStatusForAction(userActions?.nodes)}
+            </View>
           </View>
           {completors ? (
             <View style={styles.programActionTop}>
@@ -302,7 +323,6 @@ const ProgramActionCard: React.FC<Props> = ({
           </View>
         </View>
       </View>
-      {getStatusForAction(userActions?.nodes)}
     </TouchableOpacity>
   );
 };
