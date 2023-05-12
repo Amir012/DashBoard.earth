@@ -78,6 +78,14 @@ function ActionsNavigator({ navigation, route, ...others }) {
         })}
       />
       <ActionsStack.Screen
+        name="DefaultCongratsScreen"
+        component={DefaultCongratsScreen}
+        options={{
+          gestureEnabled: false,
+          headerShown: false,
+        }}
+      />
+      <ActionsStack.Screen
         name='GreatJobOverlay'
         component={GreatJobOverlay}
         options={{
