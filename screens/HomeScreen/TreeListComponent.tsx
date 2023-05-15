@@ -220,7 +220,7 @@ const TreeListComponent: React.FC<Props> = ({
                 colorIs = Colors.error;
               }
             } else {
-              colorIs = Colors.newGroundGreen;
+              colorIs = Colors.parrot;
             }
           }
         } else {

@@ -103,7 +103,7 @@ const ProgramActionCard: React.FC<Props> = ({
               colorIs = Colors.milanoRed;
             }
           } else {
-            colorIs = Colors.newGroundGreen;
+            colorIs = Colors.parrot;
           }
         }
       } else {
@@ -182,12 +182,17 @@ const ProgramActionCard: React.FC<Props> = ({
             }
           } else {
             return (
-              <View style={{ justifyContent: "center", padding: 8 }}>
+              <View style={styles.UpdateStatusbar}>
                 <RegularText
-                  style={[styles.programActionButtonText, Typography.Label]}
+                  style={[
+                    styles.programActionButtonText,
+                    Typography.Label,
+                    { color: Colors.black },
+                  ]}
                 >
-                  Verified
+                  {LanguageTranslation("COMPLETED", language)}
                 </RegularText>
+                <Good />
               </View>
             );
           }
