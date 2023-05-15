@@ -43,16 +43,7 @@ const TreeListComponent: React.FC<Props> = ({
   const language = useRecoilValue(LanguageData);
   const setActionDetailOpen = useSetRecoilState(actionDetailOpen);
   const setUserAction = useSetRecoilState(userActionState);
-  const [completeActionsData, setCompleteActionsData] = React.useState<any>([]);
-  React.useEffect(() => {
-    if (tracksList) {
-      setTrackList(tracksList);
-    }
-  }, [tracksList]);
-  const setTrackList = (OrgListValue: any) => {
-    let data: any = getTrackList(OrgListValue);
-    setCompleteActionsData(data?.arrayValue);
-  };
+
   const getCompletorUser = (item: any) => {
     if (item?.action?.allUserActions?.nodes?.length > 0) {
       let array: any = [];
@@ -97,16 +88,17 @@ const TreeListComponent: React.FC<Props> = ({
           if (actionData?.complete === false) {
             if (actionData?.actionStarted !== null) {
               return (
-                <View style={styles.updateStatusUI}>
+                <View style={[styles.updateStatusUI]}>
                   <RegularText
                     style={[
                       styles.programActionButtonText,
                       Typography.Label,
-                      { color: Colors.black },
+                      { color: Colors.black, paddingRight: 5 },
                     ]}
                   >
                     {LanguageTranslation("RETURN_AND_FINISH", language)}
                   </RegularText>
+                  <Returnfinish />
                 </View>
               );
             }
@@ -148,12 +140,17 @@ const TreeListComponent: React.FC<Props> = ({
               }
             } else {
               return (
-                <View style={{ height: 47, justifyContent: "center" }}>
+                <View style={styles.updateStatusUI}>
                   <RegularText
-                    style={[styles.programActionButtonText, Typography.Label]}
+                    style={[
+                      styles.programActionButtonText,
+                      Typography.Label,
+                      { color: Colors.black },
+                    ]}
                   >
-                    Verified
+                    {LanguageTranslation("COMPLETED", language)}
                   </RegularText>
+                  <Good />
                 </View>
               );
             }
