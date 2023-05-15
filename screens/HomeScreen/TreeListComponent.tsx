@@ -95,7 +95,7 @@ const TreeListComponent: React.FC<Props> = ({
       if (actionData) {
         if (actionData?.action?.selfVerifiable === false) {
           if (actionData?.complete === false) {
-            if (actionData?.actionStarted == null) {
+            if (actionData?.actionStarted !== null) {
               return (
                 <View style={styles.updateStatusUI}>
                   <RegularText
