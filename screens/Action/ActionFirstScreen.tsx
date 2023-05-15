@@ -228,6 +228,7 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
             </Text>
           </View>
           <TreeListComponent
+            home={false}
             allActionLoading={loadingState()}
             tracksList={actionList}
             navigation={navigation}
