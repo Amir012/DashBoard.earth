@@ -1,26 +1,27 @@
-import React, { useMemo } from 'react';
-import { View, Text, FlatList } from 'react-native';
-import { styles } from './styles';
-import CustomBackButton from './components/CustomBackButton';
-import { useRecoilState, useRecoilValue } from 'recoil';
-import { LanguageData, LoggedInUserId } from 'services/state';
-import { LanguageTranslation } from 'utils/LanguageData';
-import YourActionCard from './components/YourActionCard';
-import Colors from 'constants/Colors';
-import { useQuery } from '@apollo/client';
-import { COMPLETED_USER_ACTION } from 'modules/Auth';
-import { ActivityIndicator } from 'react-native-paper';
+import React, { useMemo } from "react";
+import { View, Text, FlatList } from "react-native";
+import { styles } from "./styles";
+import CustomBackButton from "./components/CustomBackButton";
+import { useRecoilState, useRecoilValue, useSetRecoilState } from "recoil";
+import { FromYouTab, LanguageData, LoggedInUserId } from "services/state";
+import { LanguageTranslation } from "utils/LanguageData";
+import YourActionCard from "./components/YourActionCard";
+import Colors from "constants/Colors";
+import { useQuery } from "@apollo/client";
+import { COMPLETED_USER_ACTION } from "modules/Auth";
+import { ActivityIndicator } from "react-native-paper";
 
 interface Props {
-  navigation: any
+  navigation: any;
 }
 
 const YourActionScreen: React.FC<Props> = ({ navigation }) => {
   const language = useRecoilState(LanguageData);
+  const setFromYouTab = useSetRecoilState(FromYouTab);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
 
   const { data, loading } = useQuery(COMPLETED_USER_ACTION, {
-    fetchPolicy: 'network-only',
+    fetchPolicy: "network-only",
     variables: {
       first: 200,
       userId: loggedInUserId,
@@ -33,11 +34,16 @@ const YourActionScreen: React.FC<Props> = ({ navigation }) => {
   }, [data]);
 
   const handleSettingNavigation = () => {
-    navigation.navigate('UserSettingScreen');
+    navigation.navigate("UserSettingScreen");
   };
 
-  const handleItemPress = (actionId: string, objectId: string, trackId: string) => {
-    navigation.navigate('TreeActionScreen', {
+  const handleItemPress = (
+    actionId: string,
+    objectId: string,
+    trackId: string
+  ) => {
+    setFromYouTab(true);
+    navigation.navigate("TreeActionScreen", {
       objectId,
       trackId,
       Saved: true,
@@ -48,16 +54,20 @@ const YourActionScreen: React.FC<Props> = ({ navigation }) => {
 
   return (
     <View style={styles.yourActionMain}>
-      <View style={[styles.yourActionScrollOne,{paddingTop: 40}]}>
+      <View style={[styles.yourActionScrollOne, { paddingTop: 40 }]}>
         <CustomBackButton
           onPress={() => navigation.goBack()}
           onPressSetting={handleSettingNavigation}
         />
         <Text style={styles.youScreenTitle}>
-          {LanguageTranslation('YOUR_ACTIONS', language[0])}
+          {LanguageTranslation("YOUR_ACTIONS", language[0])}
         </Text>
         {loading ? (
-          <ActivityIndicator size="small" color={Colors.black} style={{ marginTop: 28 }} />
+          <ActivityIndicator
+            size="small"
+            color={Colors.black}
+            style={{ marginTop: 28 }}
+          />
         ) : (
           <FlatList
             contentContainerStyle={{ marginBottom: 40, marginTop: 28 }}
@@ -77,10 +87,12 @@ const YourActionScreen: React.FC<Props> = ({ navigation }) => {
             )}
             ListEmptyComponent={() => (
               <Text style={styles.youScreenDes}>
-                {'When you take program actions in the app, they appear here.'}
+                {"When you take program actions in the app, they appear here."}
               </Text>
             )}
-            renderItem={({ item }: any) => <YourActionCard data={item} onPress={handleItemPress} />}
+            renderItem={({ item }: any) => (
+              <YourActionCard data={item} onPress={handleItemPress} />
+            )}
           />
         )}
       </View>

@@ -86,10 +86,10 @@ const YouImpactDetailScreen: React.FC<Props> = ({
     }
   };
 
-  const createDeepLLink = async() => {
+  const createDeepLLink = async () => {
     let user = {
       UserId: currentUserData?.getCurrentUser?.id,
-    } 
+    };
     const Response = await fetch(`https://api2.branch.io/v1/url`, {
       headers: {
         Accept: "application/json",
@@ -101,18 +101,18 @@ const YouImpactDetailScreen: React.FC<Props> = ({
           Constants?.manifest2?.extra?.expoClient?.extra?.branchApiKey ??
           Constants?.manifest?.extra?.branchApiKey,
         data: {
-          userObject: user, 
+          userObject: user,
           trackId: "",
         },
       }),
     });
     const { url } = await Response.json();
     return Share.share({
-      subject: 'DashBoard Earth!',
+      subject: "DashBoard Earth!",
       message: url,
       url,
     });
-  }
+  };
 
   const shareContentHandler = async () => {
     try {

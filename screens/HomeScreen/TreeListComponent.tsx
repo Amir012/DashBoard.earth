@@ -346,7 +346,6 @@ const TreeListComponent: React.FC<Props> = ({
                             item?.action?.allUserActions?.totalCount ??
                             "undefined"
                           }
-                          completed
                         />
                         {item?.action?.timeRequired === null ||
                         (item?.action?.timeRequired?.hours === 0 &&

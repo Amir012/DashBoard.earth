@@ -15,7 +15,6 @@ interface Completor {
 interface Props {
   completors: Completor[];
   totalCount: number;
-  completed: any;
 }
 
 function stringToColor(string: string) {
@@ -35,11 +34,7 @@ function stringToColor(string: string) {
   return color;
 }
 
-const WhoCompletedProgram: React.FC<Props> = ({
-  completors,
-  totalCount,
-  completed,
-}) => {
+const WhoCompletedProgram: React.FC<Props> = ({ completors, totalCount }) => {
   const language = useRecoilState(LanguageData);
   const moreCompletorsCount = totalCount - 3;
   return (
@@ -74,28 +69,15 @@ const WhoCompletedProgram: React.FC<Props> = ({
           })}
           {moreCompletorsCount ? (
             <View>
-              {completed ? (
-                <TitleText
-                  numberOfLines={1}
-                  style={[
-                    styles.whoCompletedText,
-                    { marginLeft: moreCompletorsCount < 4 ? 0 : -10 },
-                  ]}
-                >
-                  {moreCompletorsCount > 0 && `+${moreCompletorsCount} `}
-                </TitleText>
-              ) : (
-                <TitleText
-                  numberOfLines={1}
-                  style={[
-                    styles.whoCompletedText,
-                    { marginLeft: moreCompletorsCount < 4 ? 0 : -10 },
-                  ]}
-                >
-                  {moreCompletorsCount > 0 && `+${moreCompletorsCount} `}
-                  {LanguageTranslation("COMPLETED_THIS", language[0])}
-                </TitleText>
-              )}
+              <TitleText
+                numberOfLines={1}
+                style={[
+                  styles.whoCompletedText,
+                  { marginLeft: moreCompletorsCount < 4 ? 0 : -10 },
+                ]}
+              >
+                {moreCompletorsCount > 0 && `+${moreCompletorsCount} `}
+              </TitleText>
             </View>
           ) : (
             <TitleText numberOfLines={1} style={styles.whoCompletedText}>
