@@ -6,6 +6,8 @@ import { useSegment } from "hooks/useSegment";
 import Constants from "expo-constants";
 import { Platform, Share } from "react-native";
 import global from "services/global";
+import { LanguageTranslation } from "utils/LanguageData";
+
 export const getMultiStepAction = (data) => {
   if (data && data?.action?.actionItems?.totalCount) {
     if (
@@ -98,7 +100,8 @@ export const HandlePressShare = async (
   trackObject,
   id,
   trackId,
-  loggedInUserId
+  loggedInUserId,
+  language
 ) => {
   const { Segment } = useSegment();
   analytics.track("share_action_detail_clicked", {
@@ -131,9 +134,13 @@ export const HandlePressShare = async (
         Constants?.manifest2?.extra?.expoClient?.extra?.branchApiKey ??
         Constants?.manifest?.extra?.branchApiKey,
       data: {
-        $og_title: data?.action?.localeStrings?.title,
-        $og_description: data?.action?.localeStrings?.description,
+        feature: "action_detail",
+        channel: "in-app",
+        campaign: data?.action?.localeStrings?.title,
+        referringUserID: loggedInUserId,
+        image_url: data?.action?.imageUrl,
         $og_image_url: data?.action?.imageUrl,
+        $og_title: data?.action?.localeStrings?.title,
         $og_actionId: data?.action?.id,
         actionId: id,
         custom_integer: id,
@@ -146,7 +153,7 @@ export const HandlePressShare = async (
   const { url } = await Response.json();
   return Share.share({
     subject: data?.action?.localeStrings?.title,
-    message: url,
+    message: LanguageTranslation("SHARE_PROMPTED_TEXT_ACTION_DETAIL", language) || url,
     url,
   });
 };

@@ -14,7 +14,6 @@ import { analytics } from "services/analytics";
 import { PhotoUploadScreen } from "screens/PhotoUploadScreen";
 import SignUpScreen from "screens/Auth/SignUp";
 import SignInScreen from "screens/Auth/SignIn";
-import LogRocket from "@logrocket/react-native";
 import ForgotPasswordScreen from "screens/Auth/ForgotPassword";
 import SendEmailScreen from "screens/Auth/sendEmail";
 import WebViewScreen from "screens/WebViewScreen";
@@ -25,7 +24,6 @@ import MoreInfoActionDetail from "screens/ActionScreen/components/MoreInfoAction
 import DetailPhotoUpload from "screens/ActionScreen/components/DetailPhotoUpload";
 import RegisterYourTree from "screens/ActionScreen/components/RegisterYourTree";
 import GetEmailScreen from "screens/Auth/GetEmailScreen";
-import Constants from "expo-constants";
 import { OnboardingFirstScreen } from "screens/OnboardingScreens";
 import * as Linking from "expo-linking";
 import { useSegment } from "hooks/useSegment";
@@ -524,17 +522,6 @@ const RootNavigator = () => {
 
 const Navigation = ({ colorScheme }: { colorScheme: ColorSchemeName }) => {
   const [data, setData] = useState(null);
-  useEffect(() => {
-    (async () => {
-      const userId: any = await AsyncStorage.getItem("USER_ID");
-      if (userId) {
-        if (Constants.appOwnership !== "expo") {
-          const LogRocket = require("@logrocket/react-native").default;
-          LogRocket.init("vkwvfj/production-mobile-app");
-        }
-      }
-    })();
-  }, []);
 
   useEffect(() => {
     const getInitalUrl = async () => {

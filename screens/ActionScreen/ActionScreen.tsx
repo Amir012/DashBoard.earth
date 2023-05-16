@@ -3,21 +3,19 @@ import {
   Image,
   View,
   Text,
-  Dimensions,
   Animated,
   Platform,
 } from "react-native";
 import { RouteProp, useIsFocused } from "@react-navigation/native";
 import { WebView } from "react-native-webview";
 import { useLazyQuery, useMutation, useQuery } from "@apollo/client";
-
 import { StackNavigationProp } from "@react-navigation/stack";
 import {
   actionDetailOpen,
   BranchParamsList,
   deepLinkModal,
-  FromYouTab,
   hasBranchDeepLink,
+  LanguageData,
   LoggedInUserId,
   ObjectArrayList,
   PhotoUploadParams,
@@ -38,7 +36,6 @@ import {
   TREES_COMPLETE_ACTION,
   DELETE_SAVE_ACTION,
   GET_COMPLETED_ACTION_TOTAL,
-  ALL_TRACKS_BY_ACTION,
   GET_LOCAL_LEADER_INFO,
 } from "modules/Actions";
 import Colors from "constants/Colors";
@@ -71,7 +68,6 @@ import { ACCESS_TOKEN } from "../../services/storage";
 import { useSetRecoilState, useRecoilValue } from "recoil";
 import { ActivityIndicator, Modal } from "react-native-paper";
 import { styles } from "./styles";
-import { BottomSheet } from "react-native-btr";
 import {
   ADD_USER_TO_PROGRAM,
   FILTERD_TRACKS_ACTION_LIST,
@@ -108,7 +104,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const getObjectList = useRecoilValue<any>(ObjectArrayList);
   const ParamsList = useRecoilValue<any>(BranchParamsList);
   const setBranchParams = useSetRecoilState(BranchParamsList);
-  const setFromYouTab = useSetRecoilState<any>(FromYouTab);
+  const language = useRecoilValue(LanguageData);
   let trackId: any = useRecoilValue(TrackId);
   const { Segment } = useSegment();
   if (route?.params?.trackId) {
@@ -671,7 +667,6 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
       trackId,
       fromYouTab
     );
-    // setFromYouTab(false);
     setLoader(false);
   };
 
@@ -724,7 +719,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const handlePressShare = useCallback(async () => {
-    HandlePressShare(data, trackObject, id, trackId, loggedInUserId);
+    HandlePressShare(data, trackObject, id, trackId, loggedInUserId, language);
   }, [data]);
 
   const completeMutation = async (step: any) => {

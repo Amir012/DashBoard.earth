@@ -1,24 +1,25 @@
-import React from 'react';
-import { StatusBar } from 'expo-status-bar';
-import { LogBox } from 'react-native';
-import { ActionSheetProvider } from '@expo/react-native-action-sheet';
-import { Host } from 'react-native-portalize';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { ApolloProvider } from '@apollo/client';
-import { apiClient } from './services/api';
-import { RecoilRoot } from 'recoil';
-import useCachedResources from './hooks/useCachedResources';
-import useColorScheme from './hooks/useColorScheme';
-import Navigation from './navigation';
-import { NativeBaseProvider } from 'native-base';
-import { initializeApp } from 'firebase/app';
+import React from "react";
+import { StatusBar } from "expo-status-bar";
+import { LogBox } from "react-native";
+import { ActionSheetProvider } from "@expo/react-native-action-sheet";
+import { Host } from "react-native-portalize";
+import { SafeAreaProvider } from "react-native-safe-area-context";
+import { ApolloProvider } from "@apollo/client";
+import { apiClient } from "./services/api";
+import { RecoilRoot } from "recoil";
+import useCachedResources from "./hooks/useCachedResources";
+import useColorScheme from "./hooks/useColorScheme";
+import Navigation from "./navigation";
+import { NativeBaseProvider } from "native-base";
+import { initializeApp } from "firebase/app";
+import LogRocket from "@logrocket/react-native";
 
 import {
   useFonts,
   Lato_700Bold,
   Lato_400Regular,
   DelaGothicOne,
-} from '@expo-google-fonts/lato';
+} from "@expo-google-fonts/lato";
 
 export default function App() {
   const isLoadingComplete = useCachedResources();
@@ -38,26 +39,32 @@ export default function App() {
     return null;
   }
 
+  LogRocket.init("vkwvfj/production-mobile-app", {
+    console: {
+      isEnabled: false,
+    },
+  });
+
   LogBox.ignoreAllLogs();
 
   LogBox.ignoreLogs([
-    'componentWillMount',
-    'Unknown',
-    'componentWillReceiveProps',
-    'VirtualizedLists',
-    'EventEmitter.removeListener',
+    "componentWillMount",
+    "Unknown",
+    "componentWillReceiveProps",
+    "VirtualizedLists",
+    "EventEmitter.removeListener",
     `Can't perform a React state`,
-    'VirtualizedLists should never be nested',
+    "VirtualizedLists should never be nested",
   ]);
-  LogBox.ignoreLogs(['VirtualizedLists should never be nested']);
+  LogBox.ignoreLogs(["VirtualizedLists should never be nested"]);
 
-  const firebaseConfig:any = {
+  const firebaseConfig: any = {
     apiKey:
-      'AAAADV6UpsE:APA91bHop9TZ22aekZa35-buVMCD92nNmRzBJsoAORiHDWwR438WD3QEfJvFq7s8hIqYawezWr8YotFg3GeROcjdHBr16cqdo2IoLkdyfGczWGKty31dO54e5xfD5NpIPQjYu20mHJ0C',
-    authDomain: 'dashboard-earth-c28ea.firebaseapp.com',
-    databaseURL: 'https://dashboard-earth-c28ea.firebaseio.com',
-    projectId: 'dashboard-earth-c28ea',
-    storageBucket: 'dashboard-earth-c28ea.appspot.com',
+      "AAAADV6UpsE:APA91bHop9TZ22aekZa35-buVMCD92nNmRzBJsoAORiHDWwR438WD3QEfJvFq7s8hIqYawezWr8YotFg3GeROcjdHBr16cqdo2IoLkdyfGczWGKty31dO54e5xfD5NpIPQjYu20mHJ0C",
+    authDomain: "dashboard-earth-c28ea.firebaseapp.com",
+    databaseURL: "https://dashboard-earth-c28ea.firebaseio.com",
+    projectId: "dashboard-earth-c28ea",
+    storageBucket: "dashboard-earth-c28ea.appspot.com",
     messagingSenderId: 57421375169,
   };
 
