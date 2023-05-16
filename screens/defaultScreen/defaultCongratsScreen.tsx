@@ -25,44 +25,43 @@ const DefaultCongratsScreen: React.FC<Props> = ({ route, navigation }) => {
   const language = useRecoilState(LanguageData);
 
   const handleSubmit = () => {
-    if (trackId || fromYouTab) {
+    if (fromYouTab === true || trackId) {
       setUserAction(true);
-      if (fromYouTab) {
-        navigation.goBack();
+      if (fromYouTab === true) {
+        navigation.pop();
         setFromYouTab(false);
       } else {
         global.meTabClicked = true;
-        if(global.navigation_tap==="HomeScreen" ){
-        navigation.replace("Root", {
-          screen: global.navigation_tap,
-        });
-      }
-      else if(global.navigation_tap==="PathDiscoverScreen"||global.Programsdetail_navigation==="ProgramsDetail"){
-        global.Programsdetail_navigation="";
-        navigation.replace("Root", {
-          screen: "Me",
-          params: {
-            screen: "ProgramsDetail",
+        if (global.navigation_tap === "HomeScreen") {
+          navigation.replace("Root", {
+            screen: global.navigation_tap,
+          });
+        } else if (
+          global.navigation_tap === "PathDiscoverScreen" ||
+          global.Programsdetail_navigation === "ProgramsDetail"
+        ) {
+          global.Programsdetail_navigation = "";
+          navigation.replace("Root", {
+            screen: "Me",
             params: {
-              trackId: trackId,
-              ownerId: orgId,
-              trackItem: "",
+              screen: "ProgramsDetail",
+              params: {
+                trackId: trackId,
+                ownerId: orgId,
+                trackItem: "",
+              },
             },
-          },
-        });
+          });
+        } else if (global.navigation_tap === "LocalPartners") {
+          navigation.navigate(global.navigation_tap);
+          global.meTabClicked = true;
+        } else if (global.navigation_tap === "ActionFirstScreen") {
+          navigation.navigate(global.navigation_tap);
+          global.meTabClicked = true;
+        } else {
+          navigation.navigate(global.navigation_tap);
+        }
       }
-      else if(global.navigation_tap==="LocalPartners"){
-        navigation.navigate(global.navigation_tap)
-        global.meTabClicked=true;
-      }
-      else if(global.navigation_tap==="ActionFirstScreen"){
-        navigation.navigate(global.navigation_tap)
-        global.meTabClicked=true;
-      }
-      else{
-        navigation.navigate(global.navigation_tap)
-      } 
-  }  
     } else {
       setUserAction(true);
       navigation.navigate("ProgramDiscoveryList");
@@ -101,7 +100,6 @@ const DefaultCongratsScreen: React.FC<Props> = ({ route, navigation }) => {
           resizeMode="contain"
           source={require("../../assets/images/TreeDefault.png")}
         />
-
       </ScrollView>
     </View>
   );

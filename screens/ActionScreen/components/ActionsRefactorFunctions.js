@@ -508,13 +508,9 @@ export const NavigationHandler = async (
       trackId: trackId,
     });
   } else {
-    if (fromYouTab) {
-      navigation.pop();
-    } else {
       navigation.replace("DefaultCongratsScreen", {
         trackId: trackId,
       });
-    }
   }
 };
 

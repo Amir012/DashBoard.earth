@@ -134,16 +134,17 @@ const ProgramActionCard: React.FC<Props> = ({
         if (actionData?.complete === false) {
           if (actionData?.actionStarted !== null) {
             return (
-              <View style={{ justifyContent: "center", padding: 8 }}>
+              <View style={styles.UpdateStatusbar}>
                 <RegularText
                   style={[
                     styles.programActionButtonText,
                     Typography.Label,
-                    { color: Colors.black },
+                    { color: Colors.black, paddingRight: 5 },
                   ]}
                 >
                   {LanguageTranslation("RETURN_AND_FINISH", language)}
                 </RegularText>
+                <Returnfinish />
               </View>
             );
           }

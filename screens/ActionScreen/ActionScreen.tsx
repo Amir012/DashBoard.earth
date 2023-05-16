@@ -464,7 +464,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
       }
       let userActionIdIs = userActionId[0]?.id || userActionId;
       let previousDeepLink =
-      ParamsList?.actionId || ParamsList?.trackId ? true : false;
+        ParamsList?.actionId || ParamsList?.trackId ? true : false;
       analytics.track("action_opened", {
         action_name: data?.action?.name,
         action_title: data.action?.localeStrings?.title,
@@ -533,9 +533,9 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         },
       });
       let dataIs = {
-        action_name: data?.action?.name
-      }
-      callBranchWithoutVariable("action_opened",dataIs);
+        action_name: data?.action?.name,
+      };
+      callBranchWithoutVariable("action_opened", dataIs);
       setActionDetailOpen(true);
     }
   }, [data, userActionId]);
@@ -659,7 +659,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     const { userAction } =
       result?.data?.updateUserAction || result?.data?.createUserAction;
     setNewUserAction(userAction);
-    if(alreadyEnrolled !== true){
+    if (alreadyEnrolled !== true) {
       createTrackMembership();
     }
     NavigationHandler(
@@ -671,7 +671,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
       trackId,
       fromYouTab
     );
-    setFromYouTab(false);
+    // setFromYouTab(false);
     setLoader(false);
   };
 
@@ -683,14 +683,11 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         joinedAt: new Date(),
       },
       refetchQueries: [GET_USER_JOINED_TRACKS],
-    })
-      .then((response: any) => {
-        
-      });
-  }
+    }).then((response: any) => {});
+  };
 
   const handlePressBack = () => {
-     setbackDisable(true);
+    setbackDisable(true);
     if (latest === true) {
       setSavedActionsTab(false);
       setActionsTab(true);
