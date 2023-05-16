@@ -54,7 +54,7 @@ import TagsComponent from "./TagsComponent";
 import Colors from "constants/Colors";
 import { branchLinkFollowed } from "screens/Auth/component/AnalyticsFunction";
 import { ACCESS_TOKEN } from "services/storage";
-import { IS_LOGGED_IN } from "modules/Auth";
+import { CURRENT_USER_DISPLAY_NAME, IS_LOGGED_IN } from "modules/Auth";
 import { useFocusEffect } from "@react-navigation/native";
 import moment from "moment";
 import {
@@ -65,6 +65,7 @@ import {
   Region,
 } from "customerio-reactnative";
 import Constants from "expo-constants";
+import LogRocket from "@logrocket/react-native";
 interface Props {
   navigation: any;
   route: any;
@@ -127,6 +128,10 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
       };
     }, [])
   );
+
+  const { data: userData, loading: userDataLLoading } = useQuery(CURRENT_USER_DISPLAY_NAME, {
+    fetchPolicy: "no-cache",
+  });
 
   const next = () => {
     if (!!swiperRef) {
@@ -530,8 +535,15 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   useEffect(() => {
     if (global.onBoardingNotification === true) {
       notificationPrompt();
+    }else{
+      if (userData && !userDataLLoading) {
+        LogRocket.identify(loggedInUserId, {
+          name: userData?.getCurrentUser?.userSetting?.firstName,
+          email: loggedInUserEmail,
+        });
+      }
     }
-  }, []);
+  }, [userData]);
 
   const notificationPrompt = async () => {
     let permission: any;

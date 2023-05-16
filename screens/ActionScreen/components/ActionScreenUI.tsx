@@ -56,6 +56,9 @@ const ActionScreenUI = ({
   const language = useRecoilState(LanguageData);
   const navigation = useNavigation();
   const buttonEnabled = (isMultiSteps: any) => {
+    if(enableActionItems){
+      return true
+    }
     return isMultiSteps ? buttonDisabled : false;
   };
 
