@@ -387,6 +387,10 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
 
   useEffect(() => {
     if (availAblePartnerTrack) {
+      LogRocket.identify(userData?.getCurrentUser?.id, {
+        name: userData?.getCurrentUser?.userSetting?.firstName,
+        email: email,
+      });
       if (availAblePartnerTrack?.tracks?.totalCount > 0) {
         setPartnerTrackAvaiable(true);
       } else {
@@ -411,10 +415,6 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
         last_name: userData?.getCurrentUser?.userSetting?.lastName,
         $email: email,
         date: new Date().toDateString(),
-      });
-      LogRocket.identify(userData?.getCurrentUser?.id, {
-        name: userData?.getCurrentUser?.userSetting?.firstName,
-        email: email,
       });
       analytics.alias("create_alias", userData?.getCurrentUser?.id);
       availablePath({
@@ -598,6 +598,10 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
                 res?.data?.createUserSetting?.userSetting?.id
               );
               await AsyncStorage.setItem("ADDRESS", "false");
+              LogRocket.identify(userData?.getCurrentUser?.id, {
+                name: userData?.getCurrentUser?.userSetting?.firstName,
+                email: email,
+              });
               navigation.navigate("WelcomeScreen", {
                 Previous_Screen: "LAWin",
                 userSettingId: res?.data?.createUserSetting?.userSetting?.id,
@@ -606,6 +610,10 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
           }
         } else {
           if (userAddressData?.user?.addressesByOwnerId?.nodes?.length <= 0) {
+            LogRocket.identify(userData?.getCurrentUser?.id, {
+              name: userData?.getCurrentUser?.userSetting?.firstName,
+              email: email,
+            });
             await AsyncStorage.setItem("ADDRESS", "false");
             navigation.navigate("WelcomeScreen");
           }

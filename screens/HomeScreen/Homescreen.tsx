@@ -505,28 +505,27 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     }, [])
   );
 
-  useEffect(() => {
-    const customerData = new CustomerioConfig();
-    customerData.logLevel = CioLogLevel.debug;
-    customerData.enableInApp = true;
-    customerData.autoTrackPushEvents = true;
+  // useEffect(() => {
+  //   const customerData = new CustomerioConfig();
+  //   customerData.logLevel = CioLogLevel.debug;
+  //   customerData.enableInApp = true;
+  //   customerData.autoTrackPushEvents = true;
 
-    // In-app messages are optional and disabled by default
-    // To enable in-app messages, set enableInApp to true
-    const prod =
-      Constants?.manifest2?.extra?.expoClient?.extra?.API_URL ===
-        "https://api.dbe.la/graphql" ||
-      Constants?.manifest?.extra?.API_URL === "https://api.dbe.la/graphql"
-        ? true
-        : false;
-    const env = new CustomerIOEnv();
-    env.siteId = prod ? "01e91161697458b438a4" : "e8cfabc7aa17cee5d32e";
-    env.apiKey = prod ? "c1848adad406f59e911b" : "5d40d47bcddf573c336d";
-    env.region = Region.US;
+  //   // In-app messages are optional and disabled by default
+  //   // To enable in-app messages, set enableInApp to true
+  //   const prod =
+  //     Constants?.manifest2?.extra?.expoClient?.extra?.API_URL ===
+  //       "https://api.dbe.la/graphql" ||
+  //     Constants?.manifest?.extra?.API_URL === "https://api.dbe.la/graphql"
+  //       ? true
+  //       : false;
+  //   const env = new CustomerIOEnv();
+  //   env.siteId = prod ? "01e91161697458b438a4" : "e8cfabc7aa17cee5d32e";
+  //   env.apiKey = prod ? "c1848adad406f59e911b" : "5d40d47bcddf573c336d";
+  //   env.region = Region.US;
 
-    CustomerIO.initialize(env, customerData);
-  }, []);
-
+  //   CustomerIO.initialize(env, customerData);
+  // }, []);
   useEffect(() => {
     if (global.onBoardingNotification === true) {
       notificationPrompt();
@@ -540,7 +539,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     global.onBoardingNotification = false;
     try {
       permission = await Notifications?.requestPermissionsAsync();
-    } catch (error) {}
+    } catch (error) { }
     if (permission?.status === "granted") {
       analytics.track("notification_settings", {
         notifications_settings: "yes",
@@ -780,6 +779,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
             </Text>
           </View>
           <TreeListComponent
+            home={true}
             allActionLoading={allActionLoading}
             tracksList={filterdstatus}
             navigation={navigation}

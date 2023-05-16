@@ -18,6 +18,7 @@ import Button from "components/Button";
 import { useSegment } from "hooks/useSegment";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { ACCESS_TOKEN } from "services/storage";
+import LogRocket from "@logrocket/react-native";
 import {
   CREATE_USER_SETTINGS_AND_PROFILE,
   GET_USER_ADDRESS,
@@ -305,6 +306,10 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
               "ID",
               res?.data?.createUserSetting?.userSetting?.id
             );
+            LogRocket.identify(userId, {
+              name: firstName,
+              email: userEmail,
+            });
             navigation.navigate("WelcomeScreen", {
               Previous_Screen: "LAWin",
               userSettingId: res?.data?.createUserSetting?.userSetting?.id,
@@ -312,6 +317,10 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
           });
         } else {
           if (availAblePartnerTrack?.tracks?.totalCount > 0) {
+            LogRocket.identify(userId, {
+              name: firstName,
+              email: userEmail,
+            });
             setPartnerTrackAvaiable(true);
           } else {
             setPartnerTrackAvaiable(false);

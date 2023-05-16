@@ -7,7 +7,7 @@ import {
   Image,
   TouchableOpacity,
 } from "react-native";
-import Header from "components/Header";
+import LogRocket from "@logrocket/react-native";
 import Colors from "constants/Colors";
 import Button from "components/Button";
 import Constants from "expo-constants";
@@ -186,6 +186,10 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     if (availAblePartnerTrack) {
+      LogRocket.identify(userData?.getCurrentUser?.id, {
+        name: userData?.getCurrentUser?.userSetting?.firstName,
+        email: email,
+      });
       if (availAblePartnerTrack?.tracks?.totalCount > 0) {
         setPartnerTrackAvaiable(true);
         setLoading(false);
@@ -482,6 +486,10 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
                 res?.data?.createUserSetting?.userSetting?.id
               );
               await AsyncStorage.setItem("ADDRESS", "false");
+              LogRocket.identify(userData?.getCurrentUser?.id, {
+                name: userData?.getCurrentUser?.userSetting?.firstName,
+                email: email,
+              });
               navigation.navigate("WelcomeScreen", {
                 Previous_Screen: "LAWin",
                 userSettingId: res?.data?.createUserSetting?.userSetting?.id,
@@ -490,6 +498,10 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           }
         } else {
           if (userAddressData?.user?.addressesByOwnerId?.nodes?.length <= 0) {
+            LogRocket.identify(userData?.getCurrentUser?.id, {
+              name: userData?.getCurrentUser?.userSetting?.firstName,
+              email: email,
+            });
             await AsyncStorage.setItem("ADDRESS", "false");
             navigation.navigate("WelcomeScreen");
           }

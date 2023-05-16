@@ -32,27 +32,20 @@ interface Props {
   tracksList: any;
   allActionLoading: any;
   screen: any;
+  home:any;
 }
 const TreeListComponent: React.FC<Props> = ({
   navigation,
   tracksList,
   allActionLoading,
   screen,
+  home
 }) => {
   const setTrackId = useSetRecoilState(TrackId);
   const language = useRecoilValue(LanguageData);
   const setActionDetailOpen = useSetRecoilState(actionDetailOpen);
   const setUserAction = useSetRecoilState(userActionState);
-  const [completeActionsData, setCompleteActionsData] = React.useState<any>([]);
-  React.useEffect(() => {
-    if (tracksList) {
-      setTrackList(tracksList);
-    }
-  }, [tracksList]);
-  const setTrackList = (OrgListValue: any) => {
-    let data: any = getTrackList(OrgListValue);
-    setCompleteActionsData(data?.arrayValue);
-  };
+
   const getCompletorUser = (item: any) => {
     if (item?.action?.allUserActions?.nodes?.length > 0) {
       let array: any = [];
@@ -95,18 +88,19 @@ const TreeListComponent: React.FC<Props> = ({
       if (actionData) {
         if (actionData?.action?.selfVerifiable === false) {
           if (actionData?.complete === false) {
-            if (actionData?.actionStarted == null) {
+            if (actionData?.actionStarted !== null) {
               return (
-                <View style={styles.updateStatusUI}>
+                <View style={[styles.updateStatusUI]}>
                   <RegularText
                     style={[
                       styles.programActionButtonText,
                       Typography.Label,
-                      { color: Colors.black },
+                      { color: Colors.black, paddingRight: 5 },
                     ]}
                   >
                     {LanguageTranslation("RETURN_AND_FINISH", language)}
                   </RegularText>
+                  <Returnfinish />
                 </View>
               );
             }
@@ -148,12 +142,17 @@ const TreeListComponent: React.FC<Props> = ({
               }
             } else {
               return (
-                <View style={{ height: 47, justifyContent: "center" }}>
+                <View style={styles.updateStatusUI}>
                   <RegularText
-                    style={[styles.programActionButtonText, Typography.Label]}
+                    style={[
+                      styles.programActionButtonText,
+                      Typography.Label,
+                      { color: Colors.black },
+                    ]}
                   >
-                    Verified
+                    {LanguageTranslation("COMPLETED", language)}
                   </RegularText>
+                  <Good />
                 </View>
               );
             }
@@ -223,7 +222,7 @@ const TreeListComponent: React.FC<Props> = ({
                 colorIs = Colors.error;
               }
             } else {
-              colorIs = Colors.newGroundGreen;
+              colorIs = Colors.parrot;
             }
           }
         } else {
@@ -240,7 +239,7 @@ const TreeListComponent: React.FC<Props> = ({
     }
   };
   const isempty = () => {
-    if (global.navigation_tap === "ActionFirstScreen") {
+    if (home===false) {
       return (
         <View style={styles.emptyListView}>
           <Text style={styles.emptylisttext}>

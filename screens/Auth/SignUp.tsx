@@ -306,10 +306,6 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
               "ID",
               res?.data?.createUserSetting?.userSetting?.id
             );
-            LogRocket.identify(userId, {
-              name: firstName,
-              email: email,
-            });
             await getUserLocation({ variables: { userId } });
           });
         }
@@ -339,6 +335,10 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
         setPartnerTrackAvaiable(false);
       }
       setLoading(false);
+      LogRocket.identify(registerResponse?.register?.apiToken?.userId, {
+        name: firstName,
+        email: email,
+      });
       navigation.replace("WelcomeScreen");
     }
   }, [availAblePartnerTrack]);
