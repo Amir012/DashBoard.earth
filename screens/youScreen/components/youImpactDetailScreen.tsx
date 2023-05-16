@@ -101,6 +101,10 @@ const YouImpactDetailScreen: React.FC<Props> = ({
           Constants?.manifest2?.extra?.expoClient?.extra?.branchApiKey ??
           Constants?.manifest?.extra?.branchApiKey,
         data: {
+          feature: "referral",
+          channel: "in-app",
+          campaign: "referral",
+          referringUserID: loggedInUserId,
           userObject: user,
           trackId: "",
         },
@@ -108,8 +112,8 @@ const YouImpactDetailScreen: React.FC<Props> = ({
     });
     const { url } = await Response.json();
     return Share.share({
-      subject: "DashBoard Earth!",
-      message: url,
+      subject: LanguageTranslation("REFERRAL_LINK_TITLE_TEXT", language) || "DashBoard Earth!",
+      message: LanguageTranslation("REFERRAL_LINK_SHARE_PROMPT_TEXT", language) || url,
       url,
     });
   };

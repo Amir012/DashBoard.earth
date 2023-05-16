@@ -158,7 +158,7 @@ export const HandlePressShare = async (
   });
 };
 
-export const HandlePressShareStatusesModal = async (data, id, trackId) => {
+export const HandlePressShareStatusesModal = async (data, id, trackId,loggedInUserId) => {
   const Response = await fetch(`https://api2.branch.io/v1/url`, {
     headers: {
       Accept: "application/json",
@@ -170,6 +170,11 @@ export const HandlePressShareStatusesModal = async (data, id, trackId) => {
         Constants?.manifest2?.extra?.expoClient?.extra?.branchApiKey ??
         Constants?.manifest?.extra?.branchApiKey,
       data: {
+        feature: "completed_action",
+        channel: "in-app",
+        campaign: data?.action?.localeStrings?.title,
+        referringUserID: loggedInUserId,
+        image_url: data?.action?.imageUrl,
         $og_title: data?.action?.localeStrings?.title,
         $og_description: data?.action?.localeStrings?.description,
         $og_image_url: data?.action?.imageUrl,
@@ -185,7 +190,7 @@ export const HandlePressShareStatusesModal = async (data, id, trackId) => {
   const { url } = await Response.json();
   return Share.share({
     subject: data?.action?.localeStrings?.title,
-    message: url,
+    message: LanguageTranslation("SHARE_PROMPTED_TEXT_ACTION_COMPLETED", language) || url,
     url,
   });
 };
