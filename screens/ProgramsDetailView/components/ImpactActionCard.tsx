@@ -191,16 +191,7 @@ const ImpactActionCard: React.FC<Props> = ({
 
   return (
     <TouchableOpacity
-      style={[
-        styles.impactActionContainer,
-        {
-          backgroundColor: userActions?.nodes[0]?.complete
-            ? Colors.mainlyBlue
-            : userActions?.nodes[0]?.actionStarted
-            ? Colors.accentCoral
-            : "transparent",
-        },
-      ]}
+      style={styles.impactActionContainer}
       onPress={onPressEvent}
     >
       <View style={styles.impactContainer}>

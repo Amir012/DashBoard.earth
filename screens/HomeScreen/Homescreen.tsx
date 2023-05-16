@@ -531,7 +531,6 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
 
     CustomerIO.initialize(env, customerData);
   }, []);
-
   useEffect(() => {
     if (global.onBoardingNotification === true) {
       notificationPrompt();
@@ -552,7 +551,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     global.onBoardingNotification = false;
     try {
       permission = await Notifications?.requestPermissionsAsync();
-    } catch (error) {}
+    } catch (error) { }
     if (permission?.status === "granted") {
       analytics.track("notification_settings", {
         notifications_settings: "yes",
@@ -792,6 +791,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
             </Text>
           </View>
           <TreeListComponent
+            home={true}
             allActionLoading={allActionLoading}
             tracksList={filterdstatus}
             navigation={navigation}

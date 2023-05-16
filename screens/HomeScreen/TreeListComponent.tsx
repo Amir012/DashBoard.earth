@@ -32,12 +32,14 @@ interface Props {
   tracksList: any;
   allActionLoading: any;
   screen: any;
+  home:any;
 }
 const TreeListComponent: React.FC<Props> = ({
   navigation,
   tracksList,
   allActionLoading,
   screen,
+  home
 }) => {
   const setTrackId = useSetRecoilState(TrackId);
   const language = useRecoilValue(LanguageData);
@@ -237,7 +239,7 @@ const TreeListComponent: React.FC<Props> = ({
     }
   };
   const isempty = () => {
-    if (global.navigation_tap === "ActionFirstScreen") {
+    if (home===false) {
       return (
         <View style={styles.emptyListView}>
           <Text style={styles.emptylisttext}>
@@ -344,7 +346,6 @@ const TreeListComponent: React.FC<Props> = ({
                             item?.action?.allUserActions?.totalCount ??
                             "undefined"
                           }
-                          completed
                         />
                         {item?.action?.timeRequired === null ||
                         (item?.action?.timeRequired?.hours === 0 &&
