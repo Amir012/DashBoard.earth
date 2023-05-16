@@ -47,15 +47,19 @@ const YouScreen: React.FC<Props> = ({ navigation }) => {
   const [filteredImpactdata1_1, setFilteredImpactdata1_1] = useState();
   const [filteredImpactdata1_2, setFilteredImpactdata1_2] = useState();
   const [filteredImpactdata1_3, setFilteredImpactdata1_3] = useState();
+  const [UserImpacts, setUserImpacts] = useState();
 
   const handleSettingNavigation = () => {
     navigation.navigate("UserSettingScreen");
   };
 
   const { data } = useQuery(CURRENT_USER_DATA);
-  const [GetUserImpact, { data: UserImpacts, loading: UserImpactLoading }] =
+  const [GetUserImpact] =
     useLazyQuery(GET_ALL_USER_IMPACTS, {
       fetchPolicy: "network-only",
+      onCompleted(data) {
+        setUserImpacts(data);
+      },
     });
   const [
     ActionTotalCount,
