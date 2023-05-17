@@ -1,11 +1,5 @@
 import React, { useCallback, useMemo, useState, useEffect } from "react";
-import {
-  Image,
-  View,
-  Text,
-  Animated,
-  Platform,
-} from "react-native";
+import { Image, View, Text, Animated, Platform } from "react-native";
 import { RouteProp, useIsFocused } from "@react-navigation/native";
 import { WebView } from "react-native-webview";
 import { useLazyQuery, useMutation, useQuery } from "@apollo/client";
@@ -718,6 +712,45 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     );
   };
 
+  useEffect(() => {
+    if (savePressed) {
+      let previousDeepLink =
+        ParamsList?.actionId || ParamsList?.trackId ? true : false;
+      analytics.track("action_saved", {
+        action_name: data?.action?.name,
+        action_title: data.action?.localeStrings?.title,
+        action_tags: data.action?.tags,
+        action_owner: data.action?.owner?.displayName,
+        track_name: data?.track?.name,
+        track_owner: data?.track?.owner?.displayName,
+        track_action_data_tags:
+          data?.action?.trackActions?.nodes?.length > 0
+            ? data?.action?.trackActions?.nodes[0]?.dataTags
+            : [],
+        previous_screen: previousDeepLink
+          ? "deep_link"
+          : global.previous_screen || "home_tab",
+      });
+      Segment?.cio?.track(loggedInUserId, {
+        name: "action_saved",
+        data: {
+          action_name: data?.action?.name,
+          action_title: data.action?.localeStrings?.title,
+          action_tags: data.action?.tags,
+          action_owner: data.action?.owner?.displayName,
+          track_name: data?.track?.name,
+          track_owner: data?.track?.owner?.displayName,
+          track_action_data_tags:
+            data?.action?.trackActions?.nodes?.length > 0
+              ? data?.action?.trackActions?.nodes[0]?.dataTags
+              : [],
+          previous_screen: previousDeepLink
+            ? "deep_link"
+            : global.previous_screen || "home_tab",
+        },
+      });
+    }
+  }, [savePressed]);
   const handlePressShare = useCallback(async () => {
     HandlePressShare(data, trackObject, id, trackId, loggedInUserId, language);
   }, [data]);

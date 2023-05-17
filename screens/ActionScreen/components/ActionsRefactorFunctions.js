@@ -77,6 +77,7 @@ export const HandlePressSave = async (
     analytics.getPeople().increment({
       $bookmarks: -1,
     });
+
   } else {
     analytics.getPeople().setOnce({
       $bookmarks: 0,
@@ -84,6 +85,7 @@ export const HandlePressSave = async (
     analytics.getPeople().increment({
       $bookmarks: 1,
     });
+    
     await save({
       variables: { userId: loggedInUserId, actionId, trackId },
       refetchQueries: [

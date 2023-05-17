@@ -54,13 +54,12 @@ const YouScreen: React.FC<Props> = ({ navigation }) => {
   };
 
   const { data } = useQuery(CURRENT_USER_DATA);
-  const [GetUserImpact] =
-    useLazyQuery(GET_ALL_USER_IMPACTS, {
-      fetchPolicy: "network-only",
-      onCompleted(data) {
-        setUserImpacts(data);
-      },
-    });
+  const [GetUserImpact] = useLazyQuery(GET_ALL_USER_IMPACTS, {
+    fetchPolicy: "network-only",
+    onCompleted(data) {
+      setUserImpacts(data);
+    },
+  });
   const [
     ActionTotalCount,
     { data: TotalCountData, loading: TotalCountLoading },
@@ -269,8 +268,10 @@ const YouScreen: React.FC<Props> = ({ navigation }) => {
   };
   const handlePressMyPath = () => {
     navigation.navigate("PathDiscoverScreen");
-    // analytics.track('completed_actions_viewed');
-    // Segment?.cio?.track(loggedInUserId, { name: 'completed_actions_viewed' });
+    analytics.track("my_paths_clicked");
+    Segment?.cio?.track(loggedInUserId, {
+      name: "my_paths_clicked",
+    });
   };
 
   return (
