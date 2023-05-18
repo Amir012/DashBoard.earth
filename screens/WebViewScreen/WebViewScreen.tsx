@@ -24,6 +24,7 @@ const WebViewScreen: React.FC<Props> = ({ route, navigation }) => {
       routes: [{ name: 'SignUpSocialScreen' }],
     });
   };
+  
   return (
     <Screen>
       <View style={styles.headerView}>

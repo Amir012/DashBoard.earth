@@ -145,6 +145,11 @@ export const userActionState = atom({
   default: {},
 });
 
+export const PartnerData = atom({
+  key: 'partnerData',
+  default: {},
+});
+
 export const LanguageData = atom({
   key: 'LanguageVariables',
   default: {},

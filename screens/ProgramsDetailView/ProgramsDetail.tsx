@@ -28,6 +28,7 @@ import {
   ObjectArrayList,
   ObjectTypeData,
   OwnerID,
+  PartnerData,
   TrackId,
   TrackTypeData,
   userActionState,
@@ -75,8 +76,9 @@ interface Props {
 }
 
 const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
-  const { trackId, ownerId, deepLink, previousScreen } = route?.params;
+  const { trackId, ownerId, deepLink } = route?.params;
   const setObjectList = useSetRecoilState(ObjectArrayList);
+  const partnerData = useRecoilValue(PartnerData);
   const SetBranchDeepLink = useSetRecoilState(hasBranchDeepLink);
   const setActionDetailOpen = useSetRecoilState(actionDetailOpen);
   const setOwnerId = useSetRecoilState(OwnerID);
@@ -439,7 +441,12 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
         navigation.navigate(global.navigation_tap);
       } else if (global.navigation_tap === "LocalPartners") {
         global.meTabClicked = true;
-        navigation.navigate(global.navigation_tap);
+        navigation.navigate('PARTNERS', {
+          screen: "IndividualPartner",
+          params:{
+            data: partnerData
+          }
+        });
       } else if (global.navigation_tap === "HomeScreen") {
         navigation.replace("Root", {
           screen: global.navigation_tap,

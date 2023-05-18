@@ -15,6 +15,7 @@ import {
   LoggedInUserId,
   MemberShipSource,
   organizationJoin,
+  PartnerData,
   UserSavedLocationWithBound,
 } from "services/state";
 import Colors from "constants/Colors";
@@ -31,6 +32,7 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
   const [partnerList, setPartnerList] = useState([]);
   const [partnerListLoading, setPartnerListLoading] = useState(true);
   const [partnerExist, setPartnerExist] = useState(false);
+  const setPartnerData = useSetRecoilState(PartnerData);
   const SetBranchDeepLink = useSetRecoilState(hasBranchDeepLink);
   const userSavedLocationWithBound = useRecoilValue<any>(
     UserSavedLocationWithBound
@@ -54,10 +56,12 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
   const HandleNext = (item: any) => {
     global.navigation_tap="LocalPartners"
     setMemberShipSource("partner_path")
+    setPartnerData(item);
     navigation.navigate("IndividualPartner", { data: item });
   };
 
   const HeaderList = () => {
+    
     return (
       <View style={styles.headercontainer}>
         <Text style={styles.header_title}>
@@ -105,11 +109,12 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
       ParamsList
     ) {
       if (ParamsList && ParamsList?.orgHomePage) {
-        let exist = partnerList?.find(
+        let exist: any = partnerList?.find(
           (item: any) => item?.organization?.id === ParamsList?.orgHomePage
         );
         if (exist) {
           setTimeout(() => {
+            setPartnerData(exist);
             navigation.navigate("IndividualPartner", {
               data: exist,
               deepLink: ParamsList,

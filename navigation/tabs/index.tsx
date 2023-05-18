@@ -23,22 +23,18 @@ import {
   LoggedInUserId,
   userActionState,
   hasBranchDeepLink,
-  JoinNewPath,
   partnerTrackAvaiable,
 } from "../../services/state";
 import {
   GET_ORGANIZATION,
   CREATE_MEMBERSHIP_MUTATION,
 } from "../../modules/Actions";
-import { useRoute } from "@react-navigation/native";
 
 import { LanguageTranslation } from "utils/LanguageData";
 import { LanguageData } from "services/state";
 import { GET_USER_MEMBERSHIP } from "modules/Program";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import PartnersNavigator from "./partners";
 import HomeScreen from "screens/HomeScreen/Homescreen";
-import ActionScreen from "screens/Action/ActionScreen";
 import { StyleSheet, Text } from "react-native";
 const BottomTab = createBottomTabNavigator<BottomTabParamList>();
 
@@ -48,13 +44,10 @@ export default function BottomTabNavigator({ navigation }) {
   const language = useRecoilValue(LanguageData);
   const insets = useSafeAreaInsets();
   const hasBranchDeepLinkValue = useSetRecoilState(hasBranchDeepLink);
-  const setJoinNewPath = useSetRecoilState(JoinNewPath);
-  const fromJoinedPath = useRecoilValue(JoinNewPath);
   const [createMembership] = useMutation(CREATE_MEMBERSHIP_MUTATION);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const setUserAction = useSetRecoilState(userActionState);
   const BranchParams = useRecoilValue<any>(BranchParamsList);
-  const route = useRoute();
 
   const { data } = useQuery(GET_USER_MEMBERSHIP, {
     variables: { id: loggedInUserId },
@@ -113,14 +106,6 @@ export default function BottomTabNavigator({ navigation }) {
                 name: "home_tab_tapped",
                 data: {},
               });
-              // if (global.partnerTabclicked) {
-              //   global.partnerTabclicked = false
-              //   navigation.replace("ProgramDiscoveryList");
-              // } else {
-              // }
-
-              // setUserAction(true);
-              // hasBranchDeepLinkValue(true);
             },
           })}
           options={{
