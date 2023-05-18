@@ -202,7 +202,7 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
           });
         });
         if (selectedSpecies?.length > 0 && data) {
-          data.action = { ...data.action, selectedSpecies };
+          data.action = { ...data?.action, selectedSpecies };
         }
         actionItemAnalytics(
           "action_item_completed",

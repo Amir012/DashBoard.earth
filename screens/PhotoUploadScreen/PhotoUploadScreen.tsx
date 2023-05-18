@@ -21,7 +21,7 @@ import {
   OBJECT_LIST,
   UpdateObjectPictureWithLocation,
 } from "modules/Objects";
-import global from '../../services/global';
+import global from "../../services/global";
 import * as mime from "react-native-mime-types";
 import BackBold from "assets/svg/BackBold.svg";
 import { useActionSheet } from "@expo/react-native-action-sheet";
@@ -169,7 +169,7 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
         });
       });
       if (selectedSpecies?.length > 0 && actionData) {
-        actionData.action = { ...actionData.action, selectedSpecies };
+        actionData.action = { ...actionData?.action, selectedSpecies };
       }
       actionItemAnalytics(
         "action_item_completed",
@@ -430,11 +430,10 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
             }
           }
         })
-        .catch((error) => {
-        });
+        .catch((error) => {});
     } else {
       if (selectedSpecies?.length > 0) {
-        actionData.action = { ...actionData.action, selectedSpecies };
+        actionData.action = { ...actionData?.action, selectedSpecies };
       }
       actionItemAnalytics(
         "action_item_completed",
@@ -474,7 +473,10 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
                 setFromYouTab(false);
                 navigation.navigate("TreeActionScreen", { id: actionId });
               } else {
-                if(global.navigation_tap === "PathDiscoverScreen" || global.previous_screen === "path_detail"){
+                if (
+                  global.navigation_tap === "PathDiscoverScreen" ||
+                  global.previous_screen === "path_detail"
+                ) {
                   navigation.navigate("ActionScreenNew", { id: actionId });
                   return;
                 }
@@ -492,7 +494,10 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
               setFromYouTab(false);
               navigation.navigate("TreeActionScreen", { id: actionId });
             } else {
-              if(global.navigation_tap === "PathDiscoverScreen" || global.previous_screen === "path_detail"){
+              if (
+                global.navigation_tap === "PathDiscoverScreen" ||
+                global.previous_screen === "path_detail"
+              ) {
                 navigation.navigate("ActionScreenNew", { id: actionId });
                 return;
               }
@@ -500,8 +505,7 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
             }
           }
         })
-        .catch((error) => {
-        });
+        .catch((error) => {});
     }
   };
 

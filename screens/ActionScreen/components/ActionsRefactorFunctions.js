@@ -108,8 +108,8 @@ export const HandlePressShare = async (
   const { Segment } = useSegment();
   analytics.track("share_action_detail_clicked", {
     action_name: data?.action?.name,
-    action_title: data.action?.localeStrings?.title,
-    action_owner: data.action?.owner?.displayName,
+    action_title: data?.action?.localeStrings?.title,
+    action_owner: data?.action?.owner?.displayName,
     track_name: data?.track?.name,
     track_owner: data?.track?.owner?.displayName,
     object_track_name: trackObject?.object?.track?.name || "",
@@ -118,8 +118,8 @@ export const HandlePressShare = async (
     name: "share_action_detail_clicked",
     data: {
       action_name: data?.action?.name,
-      action_title: data.action?.localeStrings?.title,
-      action_owner: data.action?.owner?.displayName,
+      action_title: data?.action?.localeStrings?.title,
+      action_owner: data?.action?.owner?.displayName,
       track_name: data?.track?.name,
       track_owner: data?.track?.owner?.displayName,
       object_track_name: trackObject?.object?.track?.name || "",
@@ -646,9 +646,9 @@ export const AnalyticsOnstartedOfAction = (
     ParamsList?.actionId || ParamsList?.trackId ? true : false;
   analytics.track("action_started", {
     action_name: data?.action?.name,
-    action_title: data.action?.localeStrings?.title,
-    action_tags: data.action?.tags,
-    action_owner: data.action?.owner?.displayName,
+    action_title: data?.action?.localeStrings?.title,
+    action_tags: data?.action?.tags,
+    action_owner: data?.action?.owner?.displayName,
     track_name: data?.track?.name,
     track_owner: data?.track?.owner?.displayName,
     object_track_name: trackObject?.object?.track?.name || "",
@@ -680,9 +680,9 @@ export const AnalyticsOnstartedOfAction = (
     name: "action_started",
     data: {
       action_name: data?.action?.name,
-      action_title: data.action?.localeStrings?.title,
-      action_tags: data.action?.tags,
-      action_owner: data.action?.owner?.displayName,
+      action_title: data?.action?.localeStrings?.title,
+      action_tags: data?.action?.tags,
+      action_owner: data?.action?.owner?.displayName,
       track_name: data?.track?.name,
       track_owner: data?.track?.owner?.displayName,
       object_track_name: trackObject?.object?.track?.name || "",
@@ -728,8 +728,8 @@ export const AnalyticsForPopUpModal = (
   const { Segment } = useSegment();
   analytics.track(eventName, {
     action_name: data?.action?.name,
-    action_title: data.action?.localeStrings?.title,
-    action_owner: data.action?.owner?.displayName,
+    action_title: data?.action?.localeStrings?.title,
+    action_owner: data?.action?.owner?.displayName,
     track_name: data?.track?.name,
     track_owner: data?.track?.owner?.displayName,
     object_track_name: trackObject?.object?.track?.name || "",
@@ -738,8 +738,8 @@ export const AnalyticsForPopUpModal = (
     name: eventName,
     data: {
       action_name: data?.action?.name,
-      action_title: data.action?.localeStrings?.title,
-      action_owner: data.action?.owner?.displayName,
+      action_title: data?.action?.localeStrings?.title,
+      action_owner: data?.action?.owner?.displayName,
       track_name: data?.track?.name,
       track_owner: data?.track?.owner?.displayName,
       object_track_name: trackObject?.object?.track?.name || "",

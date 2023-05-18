@@ -457,9 +457,9 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         ParamsList?.actionId || ParamsList?.trackId ? true : false;
       analytics.track("action_opened", {
         action_name: data?.action?.name,
-        action_title: data.action?.localeStrings?.title,
-        action_tags: data.action?.tags,
-        action_owner: data.action?.owner?.displayName,
+        action_title: data?.action?.localeStrings?.title,
+        action_tags: data?.action?.tags,
+        action_owner: data?.action?.owner?.displayName,
         track_name: data?.track?.name,
         track_owner: data?.track?.owner?.displayName,
         object_track_name: trackObject?.object?.track?.name || "",
@@ -491,9 +491,9 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         name: "action_opened",
         data: {
           action_name: data?.action?.name,
-          action_title: data.action?.localeStrings?.title,
-          action_tags: data.action?.tags,
-          action_owner: data.action?.owner?.displayName,
+          action_title: data?.action?.localeStrings?.title,
+          action_tags: data?.action?.tags,
+          action_owner: data?.action?.owner?.displayName,
           track_name: data?.track?.name,
           track_owner: data?.track?.owner?.displayName,
           object_track_name: trackObject?.object?.track?.name || "",
@@ -718,9 +718,9 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         ParamsList?.actionId || ParamsList?.trackId ? true : false;
       analytics.track("action_saved", {
         action_name: data?.action?.name,
-        action_title: data.action?.localeStrings?.title,
-        action_tags: data.action?.tags,
-        action_owner: data.action?.owner?.displayName,
+        action_title: data?.action?.localeStrings?.title,
+        action_tags: data?.action?.tags,
+        action_owner: data?.action?.owner?.displayName,
         track_name: data?.track?.name,
         track_owner: data?.track?.owner?.displayName,
         track_action_data_tags:
@@ -735,9 +735,9 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         name: "action_saved",
         data: {
           action_name: data?.action?.name,
-          action_title: data.action?.localeStrings?.title,
-          action_tags: data.action?.tags,
-          action_owner: data.action?.owner?.displayName,
+          action_title: data?.action?.localeStrings?.title,
+          action_tags: data?.action?.tags,
+          action_owner: data?.action?.owner?.displayName,
           track_name: data?.track?.name,
           track_owner: data?.track?.owner?.displayName,
           track_action_data_tags:
