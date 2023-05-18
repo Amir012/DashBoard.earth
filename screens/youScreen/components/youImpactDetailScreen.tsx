@@ -101,6 +101,7 @@ const YouImpactDetailScreen: React.FC<Props> = ({
           Constants?.manifest2?.extra?.expoClient?.extra?.branchApiKey ??
           Constants?.manifest?.extra?.branchApiKey,
         data: {
+          admin_title: "refferal-" + loggedInUserId,
           feature: "referral",
           channel: "in-app",
           campaign: "referral",
@@ -112,14 +113,21 @@ const YouImpactDetailScreen: React.FC<Props> = ({
     });
     const { url } = await Response.json();
     return Share.share({
-      subject: LanguageTranslation("REFERRAL_LINK_TITLE_TEXT", language) || "DashBoard Earth!",
-      message: LanguageTranslation("REFERRAL_LINK_SHARE_PROMPT_TEXT", language) || url,
+      subject:
+        LanguageTranslation("REFERRAL_LINK_TITLE_TEXT", language) ||
+        "DashBoard Earth!",
+      message:
+        LanguageTranslation("REFERRAL_LINK_SHARE_PROMPT_TEXT", language) || url,
       url,
     });
   };
 
   const shareContentHandler = async () => {
     try {
+      analytics.track("reffer_friend_clicked");
+      Segment?.cio?.track(loggedInUserId, {
+        name: "reffer_friend_clicked",
+      });
       createDeepLLink();
     } catch (error) {
       console.log(error.message);

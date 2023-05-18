@@ -32,14 +32,14 @@ interface Props {
   tracksList: any;
   allActionLoading: any;
   screen: any;
-  home:any;
+  home: any;
 }
 const TreeListComponent: React.FC<Props> = ({
   navigation,
   tracksList,
   allActionLoading,
   screen,
-  home
+  home,
 }) => {
   const setTrackId = useSetRecoilState(TrackId);
   const language = useRecoilValue(LanguageData);
@@ -239,7 +239,7 @@ const TreeListComponent: React.FC<Props> = ({
     }
   };
   const isempty = () => {
-    if (home===false) {
+    if (home === false) {
       return (
         <View style={styles.emptyListView}>
           <Text style={styles.emptylisttext}>
