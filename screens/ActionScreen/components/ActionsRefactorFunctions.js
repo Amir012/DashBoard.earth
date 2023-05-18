@@ -136,6 +136,7 @@ export const HandlePressShare = async (
         Constants?.manifest2?.extra?.expoClient?.extra?.branchApiKey ??
         Constants?.manifest?.extra?.branchApiKey,
       data: {
+        admin_title: data?.action?.name +"-"+ loggedInUserId,
         feature: "action_detail",
         channel: "in-app",
         campaign: data?.action?.localeStrings?.title,
@@ -172,6 +173,7 @@ export const HandlePressShareStatusesModal = async (data, id, trackId,loggedInUs
         Constants?.manifest2?.extra?.expoClient?.extra?.branchApiKey ??
         Constants?.manifest?.extra?.branchApiKey,
       data: {
+        admin_title: data?.action?.name +"-"+ loggedInUserId,
         feature: "completed_action",
         channel: "in-app",
         campaign: data?.action?.localeStrings?.title,

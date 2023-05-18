@@ -101,6 +101,7 @@ const YouImpactDetailScreen: React.FC<Props> = ({
           Constants?.manifest2?.extra?.expoClient?.extra?.branchApiKey ??
           Constants?.manifest?.extra?.branchApiKey,
         data: {
+          admin_title: "refferal-" + loggedInUserId,
           feature: "referral",
           channel: "in-app",
           campaign: "referral",
