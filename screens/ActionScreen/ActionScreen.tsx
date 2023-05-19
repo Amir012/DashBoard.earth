@@ -971,7 +971,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
       "share_completed_action_clicked",
       loggedInUserId
     );
-    HandlePressShareStatusesModal(data, id, trackId, loggedInUserId);
+    HandlePressShareStatusesModal(data, id, trackId, loggedInUserId,language);
   };
 
   const handlePressDoIt = (modalName: string) => {

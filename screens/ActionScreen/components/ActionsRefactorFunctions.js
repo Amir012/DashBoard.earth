@@ -141,8 +141,8 @@ export const HandlePressShare = async (
         channel: "in-app",
         campaign: data?.action?.localeStrings?.title,
         referringUserID: loggedInUserId,
-        image_url: data?.action?.imageUrl,
-        $og_image_url: data?.action?.imageUrl,
+        image_url: data?.action?.photo?.url,
+        $og_image_url: data?.action?.photo?.url,
         $og_title: data?.action?.localeStrings?.title,
         $og_actionId: data?.action?.id,
         actionId: id,
@@ -161,7 +161,7 @@ export const HandlePressShare = async (
   });
 };
 
-export const HandlePressShareStatusesModal = async (data, id, trackId,loggedInUserId) => {
+export const HandlePressShareStatusesModal = async (data, id, trackId,loggedInUserId,language) => {
   const Response = await fetch(`https://api2.branch.io/v1/url`, {
     headers: {
       Accept: "application/json",
@@ -178,10 +178,10 @@ export const HandlePressShareStatusesModal = async (data, id, trackId,loggedInUs
         channel: "in-app",
         campaign: data?.action?.localeStrings?.title,
         referringUserID: loggedInUserId,
-        image_url: data?.action?.imageUrl,
+        image_url: data?.action?.photo?.url,
         $og_title: data?.action?.localeStrings?.title,
         $og_description: data?.action?.localeStrings?.description,
-        $og_image_url: data?.action?.imageUrl,
+        $og_image_url: data?.action?.photo?.url,
         $og_actionId: data?.action?.id,
         actionId: id,
         custom_integer: id,
