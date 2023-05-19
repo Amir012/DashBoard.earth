@@ -73,14 +73,14 @@ const WhoCompletedProgram: React.FC<Props> = ({ completors, totalCount }) => {
                 numberOfLines={1}
                 style={[
                   styles.whoCompletedText,
-                  { marginLeft: moreCompletorsCount < 4 ? 0 : -10 },
+                  { marginLeft: moreCompletorsCount < 1 ? 3 : -10, marginTop:2},
                 ]}
               >
-                {moreCompletorsCount > 0 && `+${moreCompletorsCount} `}
+                {moreCompletorsCount > 0 && `+${moreCompletorsCount} `}{LanguageTranslation("COMPLETED_THIS", language[0])}
               </TitleText>
             </View>
           ) : (
-            <TitleText numberOfLines={1} style={styles.whoCompletedText}>
+            <TitleText numberOfLines={1} style={[styles.whoCompletedText,{marginLeft: -8}]}>
               {LanguageTranslation("COMPLETED_THIS", language[0])}
             </TitleText>
           )}
