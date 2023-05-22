@@ -744,8 +744,14 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
               }
             } else if (tracksId) {
               deepLinkPathPreview(tracksId?.name);
-              navigation.navigate("PathDiscoverScreen", {
-                switchTab: true,
+              navigation.replace("Root", {
+                screen: "Me",
+                params: {
+                  screen: "PathDiscoverScreen",
+                  params:{
+                    switchTab: true,
+                  }
+                },
               });
             }
           }
