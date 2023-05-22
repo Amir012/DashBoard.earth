@@ -129,9 +129,12 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     }, [])
   );
 
-  const { data: userData, loading: userDataLLoading } = useQuery(CURRENT_USER_DISPLAY_NAME, {
-    fetchPolicy: "no-cache",
-  });
+  const { data: userData, loading: userDataLLoading } = useQuery(
+    CURRENT_USER_DISPLAY_NAME,
+    {
+      fetchPolicy: "no-cache",
+    }
+  );
 
   const next = () => {
     if (!!swiperRef) {
@@ -513,7 +516,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   useEffect(() => {
     const customerData = new CustomerioConfig();
     customerData.logLevel = CioLogLevel.debug;
-    if(Platform.OS === 'ios'){
+    if (Platform.OS === "ios") {
       customerData.enableInApp = true;
     }
     customerData.autoTrackPushEvents = true;
@@ -536,7 +539,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   useEffect(() => {
     if (global.onBoardingNotification === true) {
       notificationPrompt();
-    }else{
+    } else {
       if (userData && !userDataLLoading) {
         LogRocket.identify(loggedInUserId, {
           name: userData?.getCurrentUser?.userSetting?.firstName,
@@ -553,7 +556,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     global.onBoardingNotification = false;
     try {
       permission = await Notifications?.requestPermissionsAsync();
-    } catch (error) { }
+    } catch (error) {}
     if (permission?.status === "granted") {
       analytics.track("notification_settings", {
         notifications_settings: "yes",
@@ -642,6 +645,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
             }
           } else {
             deepLinkToPathDetail(trackIdExist?.track?.name);
+            global.navigation_tap = "HomeScreen";
             navigation.replace("Root", {
               screen: "Me",
               params: {
@@ -656,11 +660,13 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
             SetBranchDeepLink(true);
           }
         } else if (!trackIdExist) {
+          global.navigation_tap = "LocalPartners";
           navigation.navigate("LocalPartners", { ParamsList });
         }
         onboardingToPathAnalytic(trackNameData?.track?.name);
         return;
       } else if (ParamsList?.orgHomePage && TrackNameError) {
+        global.navigation_tap = "LocalPartners";
         navigation.navigate("LocalPartners", { ParamsList });
       } else if (
         !IsOrganizationJoin &&
@@ -722,6 +728,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
                 }
               } else {
                 deepLinkToPathDetail(trackIdExist?.track?.name);
+                global.navigation_tap = "HomeScreen";
                 navigation.replace("Root", {
                   screen: "Me",
                   params: {
