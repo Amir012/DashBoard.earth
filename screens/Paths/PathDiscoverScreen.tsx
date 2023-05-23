@@ -1,4 +1,4 @@
-import { View, BackHandler, TouchableOpacity, Text } from "react-native";
+import { View, BackHandler, TouchableOpacity } from "react-native";
 import React, { useState, useCallback, useEffect } from "react";
 import { TABS } from "./PathConstants";
 import PathTabBar from "./Tabs/PathTabBar";
@@ -12,8 +12,7 @@ import {
   useResetRecoilState,
   useSetRecoilState,
 } from "recoil";
-import { useApolloClient, useLazyQuery, useQuery } from "@apollo/client";
-import { useSegment } from "hooks/useSegment";
+import { useApolloClient, useQuery } from "@apollo/client";
 import {
   BranchParamsList,
   deepLinkModal,
@@ -30,10 +29,7 @@ import {
   JoinNewPath,
   UserSavedLocationWithBound,
   SelectedLanguageString,
-  partnerTrackAvaiable,
-  organizationJoin,
   actionDetailOpen,
-  LoggedInUserEmail,
 } from "services/state";
 import { ACCESS_TOKEN } from "services/storage";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -41,15 +37,12 @@ import { IS_LOGGED_IN } from "modules/Auth";
 import {
   GET_LANGUAGE_VARIABLES,
   GET_OBJECT_TYPES,
-  GET_TRACK_NAME,
   GET_TRACK_TYPES,
-  GET_USER_TRACKS,
   USER_LOCATION_TYPE,
 } from "modules/Actions";
 import {
   GET_GROUPS,
   GET_PROGRAM_TRACKS,
-  GET_SINGLE_TRACK_NAME,
   IS_CURRENT_USER_MEMBER_OF_ANY_GROUP,
 } from "modules/Program";
 import { analytics } from "services/analytics";
@@ -64,14 +57,11 @@ interface Props {
 }
 
 const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
-  const { Segment } = useSegment();
   const setLanguageData = useSetRecoilState(LanguageData);
   const setActionDetailOpen = useSetRecoilState(actionDetailOpen);
   const language = useRecoilState(LanguageData);
-  const IsOrganizationJoin = useRecoilValue(organizationJoin);
   const setTrackTypeData = useSetRecoilState(TrackTypeData);
   const setLocationTypeData = useSetRecoilState(LocationTypeData);
-  const IsPartnerTrackAvaiable = useRecoilValue<any>(partnerTrackAvaiable);
   const setObjectTypeData = useSetRecoilState(ObjectTypeData);
   const setLocaleLeader = useSetRecoilState(LocaleLedaerData);
   const setLocation = useSetRecoilState(UserSavedLocation);
@@ -81,7 +71,6 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
   );
   const mainScreen = LanguageTranslation("PROGRAMS", language[0]);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
-  const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
   const hasBranchDeepLinkValue = useRecoilValue(hasBranchDeepLink);
   const ParamsList = useRecoilValue<any>(BranchParamsList);
   const SetBranchDeepLink = useSetRecoilState(hasBranchDeepLink);
@@ -91,7 +80,6 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
   const setJoinNewPath = useSetRecoilState(JoinNewPath);
   const fromJoinedPath = useRecoilValue(JoinNewPath);
   const [programTrackList, setProgramTrackList] = useState([]);
-  const [loadingTrack, setLoadingTrack] = useState(true);
   const [loadingMorePath, setLoadingMorePath] = useState(true);
   const client = useApolloClient();
   const resetList = useResetRecoilState(LoggedInUserId);
@@ -104,7 +92,6 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
   useEffect(() => {
     if (isFocused && fromJoinedPath) {
       setInitialPath(true);
-      setLoadingTrack(true);
       setLoadingMorePath(true);
       setProgramTrackList([]);
       setProgramsList([]);
@@ -153,17 +140,6 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
     loading: objectTypeLoading,
     error: objectTypeError,
   } = useQuery(GET_OBJECT_TYPES, {
-    fetchPolicy: "network-only",
-  });
-
-  const [getUserTrack, { data: userTracksData }] = useLazyQuery(
-    GET_USER_TRACKS,
-    {
-      fetchPolicy: "network-only",
-    }
-  );
-
-  const [trackName, { data: trackNameData }] = useLazyQuery(GET_TRACK_NAME, {
     fetchPolicy: "network-only",
   });
 
@@ -279,7 +255,6 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
       }
     }
     setProgramTrackList([...completeData]);
-    setLoadingTrack(false);
     setProgramTrackEntered(true);
 
     let array: any = [];
@@ -357,91 +332,23 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
   ]);
 
   useEffect(() => {
-    if (hasBranchDeepLinkValue === false) {
-      (async () => {
-        let trackIdIS = ParamsList?.trackId;
-        if (ParamsList?.trackId || ParamsList?.orgHomePage) {
-          await getUserTrack({ variables: { userId: loggedInUserId } });
-          await trackName({ variables: { trackId: trackIdIS } });
-          await getTrackName({ variables: { trackId: trackIdIS } });
-        }
-      })();
-    }
-  }, [ParamsList]);
-
-  const [getTrackName, { data: singleTrackdata }] = useLazyQuery(
-    GET_SINGLE_TRACK_NAME,
-    {
-      fetchPolicy: "no-cache",
-    }
-  );
-
-  const deepLinkPathPreview = (trackName: any) => {
-    analytics.track("path_preview_from_deep_link", {
-      track_name: trackName,
-    });
-    Segment?.cio?.track(loggedInUserId, {
-      name: "path_preview_from_deep_link",
-      data: {
-        track_name: trackName,
-      },
-    });
-  };
-
-  const deepLinkActionScreen = (trackName: any) => {
-    analytics.track("action_from_deep_link", {
-      track_name: trackName,
-    });
-    Segment?.cio?.track(loggedInUserId, {
-      name: "action_from_deep_link",
-      data: {
-        track_name: trackName,
-      },
-    });
-  };
-
-  const deepLinkToPathDetail = (trackName: any) => {
-    analytics.track("path_detail_from_deep_link", {
-      track_name: trackName,
-    });
-    Segment?.cio?.track(loggedInUserId, {
-      name: "path_detail_from_deep_link",
-      data: {
-        track_name: trackName,
-      },
-    });
-  };
-
-  const deepLinkOnboardingToActionScreen = (trackName: any) => {
-    analytics.track("onboarding_to_action_from_deep_link", {
-      track_name: trackName,
-    });
-    Segment?.cio?.track(loggedInUserId, {
-      name: "onboarding_to_action_from_deep_link",
-      data: {
-        track_name: trackName,
-      },
-    });
-  };
-
-  useEffect(() => {
-    if (hasBranchDeepLinkValue === false) {
+    if (hasBranchDeepLinkValue === false && global.deepLinkFollow === false) {
       (async () => {
         if (programsList?.length >= 0 && programTrackEntered) {
           const item = programsList?.find(
             (track: any) => track?.id === ParamsList?.trackId
           );
+          global.deepLinkFollow = true;
           if (item) {
             navigation.navigate("PathPreviewScreenTab", {
               param: item,
               GroupsData,
             });
-            SetBranchDeepLink(true);
           }
         }
       })();
     }
-  }, [userTracksData, trackNameData, programTrackEntered]);
+  }, [programTrackEntered]);
 
   useEffect(() => {
     if (

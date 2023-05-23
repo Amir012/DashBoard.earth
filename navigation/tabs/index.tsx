@@ -94,7 +94,7 @@ export default function BottomTabNavigator({ navigation }) {
           },
         }}
         barStyle={{ backgroundColor: "green" }}
-        initialRouteName="HomeScreen"
+        initialRouteName="Home"
       >
         <BottomTab.Screen
           name={'Home'}

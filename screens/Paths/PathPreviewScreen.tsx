@@ -186,36 +186,19 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
           callBranchWithoutVariable("path_joined", dataIs);
           if (hasBranchDeepLinkValue === false && ParamsList?.trackId) {
             setOrganizationJoin(true);
-            navigation.replace("ProgramCongrats", {
-              ProgramDetails: true,
-              data: Data,
-            });
+            navigateToPathDetail();
             setDeepLinkModal(true);
           } else if (
             hasBranchDeepLinkValue === false &&
             ParamsList?.orgHomePage
           ) {
             setOrganizationJoin(true);
-            navigation.replace("ProgramCongrats", {
-              ProgramDetails: true,
-              data: Data,
-            });
+            navigateToPathDetail();
             setDeepLinkModal(true);
           } else {
             setDeepLinkModal(false);
-            navigation.replace("Root", {
-              screen: "Me",
-              params:{
-                screen:"ProgramsDetail",
-                params:{
-                  ownerId: Data?.ownerId,
-                  trackId: Data?.id,
-                  trackItem: Data,
-                }
-              }
-            });
+            navigateToPathDetail();
           }
-          33;
         })
         .catch((error) => {
           setLoading(false);
@@ -223,6 +206,20 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
         });
     }
   };
+
+  const navigateToPathDetail = () =>{
+    navigation.replace("Root", {
+      screen: "Me",
+      params:{
+        screen:"ProgramsDetail",
+        params:{
+          ownerId: Data?.ownerId,
+          trackId: Data?.id,
+          trackItem: Data,
+        }
+      }
+    });
+  }
   const handleBack = () => {
     if (
       ParamsList.trackId &&
