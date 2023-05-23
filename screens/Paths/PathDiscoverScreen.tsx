@@ -431,10 +431,12 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
           const item = programsList?.find(
             (track: any) => track?.id === ParamsList?.trackId
           );
-          if(item){
-            navigation.navigate("PathPreviewScreenTab", { param: item, GroupsData });
-          }else{
-
+          if (item) {
+            navigation.navigate("PathPreviewScreenTab", {
+              param: item,
+              GroupsData,
+            });
+            SetBranchDeepLink(true);
           }
         }
       })();

@@ -262,7 +262,6 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     });
     setfilterdstatus([...array]);
   }, [actionList]);
-  // console.log(filterdstatus)
   useEffect(() => {
     setUserID(loggedInUserId);
     (async () => {
@@ -748,9 +747,9 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
                 screen: "Me",
                 params: {
                   screen: "PathDiscoverScreen",
-                  params:{
+                  params: {
                     switchTab: true,
-                  }
+                  },
                 },
               });
             }
