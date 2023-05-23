@@ -178,6 +178,11 @@ export default {
     fontFamily: "gilroy-bold",
     lineHeight: 22,
   },
+  HeadingLanding: {
+    fontSize: 30,
+    fontFamily: "gilroy-bold",
+    lineHeight: 27,
+  },
   Headingsimple: {
     fontSize: 20,
     // fontFamily: "gilroy-bold",

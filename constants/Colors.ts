@@ -78,4 +78,7 @@ export default {
   milanoRed: "#C21700",
   //sprint 40
   parrot: "#BADE94",
+
+  //Sprint 41
+  background_New: "#F5F5F5",
 };

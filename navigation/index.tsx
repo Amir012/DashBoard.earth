@@ -70,6 +70,7 @@ import IndividualPartner from "screens/Partners/IndividualPartner";
 import { ProgramsDetail } from "screens/ProgramsDetailView";
 import { callBranchWithoutVariable } from "screens/Auth/component/BranchEvent";
 import YardCongratsScreen from "screens/ActionScreen/YardTreeFlow/YardCongratsScreen";
+import SignupSocialEmail from "screens/Auth/SignupSocialEmail";
 
 const Stack = createStackNavigator();
 const androidWriteKey = "EakT1zQn6Oz2PfaWa04q6ag2qhIy0sAx";
@@ -155,7 +156,7 @@ const RootNavigator = () => {
         }}
       />
       <Stack.Screen
-        name='YardCongratsScreen'
+        name="YardCongratsScreen"
         component={YardCongratsScreen}
         options={{
           gestureEnabled: false,
@@ -261,6 +262,13 @@ const RootNavigator = () => {
       <Stack.Screen
         name="SignUpSocialScreen"
         component={SignUpSocialScreen}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="SignupSocialEmail"
+        component={SignupSocialEmail}
         options={{
           headerShown: false,
         }}

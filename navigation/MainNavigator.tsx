@@ -45,6 +45,7 @@ import NetInfo from "@react-native-community/netinfo";
 import { branchLinkFollowedAnonymous } from "screens/Auth/component/AnalyticsFunction";
 import { useSegment } from "hooks/useSegment";
 import SignUpSocialScreen from "screens/Auth/SignUpSocialScreen";
+import SignupSocialEmail from "screens/Auth/SignupSocialEmail";
 import { callBranchWithoutVariable } from "screens/ActionScreen/components/ActionsRefactorFunctions";
 
 Notifications.setNotificationHandler({
@@ -420,6 +421,7 @@ export const MainNavigation = ({ navigation }) => {
               {signUpUser === "true" ? (
                 navigteToSignUp()
               ) : (
+                // <SignupSocialEmail {...{ navigation }} />
                 <SignUpSocialScreen {...{ navigation }} />
               )}
             </>
