@@ -581,6 +581,89 @@ export const styles = StyleSheet.create({
     marginLeft: 25,
     marginTop: 2,
   },
+  //SignupSocialEmail
+  containerSignupSocialEmail: {
+    backgroundColor: Colors.background_New,
+    flex: 1,
+  },
+  ImageContainer: {
+    width: "100%",
+    position: "absolute",
+    height: 270,
+  },
+  LanguageContainer: {
+    marginHorizontal: 26,
+    marginTop: 60,
+  },
+  LogoDefault: {
+    height: 80,
+    width: 80,
+    justifyContent: "center",
+    alignSelf: "center",
+    marginTop: -20,
+  },
+  textView: {
+    marginTop: 100,
+    alignSelf: "center",
+    paddingHorizontal: 45,
+  },
+  WelcomeText: {
+    ...Typography.HeadingLanding,
+    textAlign: "center",
+    color: Colors.primaryGround900,
+  },
+  GuideForClimateText: {
+    ...Typography.Headingsimple,
+    textAlign: "center",
+    color: Colors.black,
+    marginTop: 20,
+    paddingHorizontal: 50,
+  },
+  findText: {
+    ...Typography.Headingsimple,
+    textAlign: "center",
+    color: Colors.black,
+    marginTop: 20,
+  },
+  findInertext: {
+    paddingHorizontal: 60,
+    marginTop: 30,
+  },
+  StartedButton: {
+    backgroundColor: Colors.lightGreen,
+    width: "80%",
+    justifyContent: "center",
+    alignItems: "center",
+    alignSelf: "center",
+    height: 50,
+    borderRadius: 30,
+    marginTop: 48,
+  },
+  StartedButtonText: {
+    ...Typography.ButtonCopy,
+    color: Colors.primaryGround900,
+  },
+  loginButton: {
+    alignSelf: "center",
+    marginTop: 15,
+  },
+  termCondition: {
+    position: "absolute",
+    bottom: 80,
+    color: Colors.warmNeutralGround,
+    ...Typography.Individualdescription,
+    paddingHorizontal: 80,
+    alignSelf: "center",
+  },
+  termConditionSecond: {
+    textDecorationLine: "underline",
+    alignSelf: "center",
+    ...Typography.Individualdescription,
+    paddingHorizontal: 80,
+    color: Colors.warmNeutralGround,
+    position: "absolute",
+    bottom: 55,
+  },
 });
 
 export const locationStyle = StyleSheet.create({
