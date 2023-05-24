@@ -421,8 +421,8 @@ export const MainNavigation = ({ navigation }) => {
               {signUpUser === "true" ? (
                 navigteToSignUp()
               ) : (
-                // <SignupSocialEmail {...{ navigation }} />
-                <SignUpSocialScreen {...{ navigation }} />
+                <SignupSocialEmail {...{ navigation }} />
+                // <SignUpSocialScreen {...{ navigation }} />
               )}
             </>
           )}
