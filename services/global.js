@@ -8,6 +8,7 @@ let previous_screen = "home_tab";
 let onBoardingFlow = false;
 let onBoardingNotification = false;
 let Programsdetail_navigation = "";
+let deepLinkFollow = false;
 
 exports.Programsdetail_navigation = Programsdetail_navigation;
 exports.navigation_tap = navigation_tap;
@@ -19,3 +20,5 @@ exports.allPathJoinedClicked = allPathJoinedClicked;
 exports.pathLinkFollowed = pathLinkFollowed;
 exports.onBoardingFlow = onBoardingFlow;
 exports.onBoardingNotification = onBoardingNotification;
+exports.deepLinkFollow = deepLinkFollow;
+
