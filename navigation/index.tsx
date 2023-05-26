@@ -70,7 +70,7 @@ import IndividualPartner from "screens/Partners/IndividualPartner";
 import { ProgramsDetail } from "screens/ProgramsDetailView";
 import { callBranchWithoutVariable } from "screens/Auth/component/BranchEvent";
 import YardCongratsScreen from "screens/ActionScreen/YardTreeFlow/YardCongratsScreen";
-import SignupSocialEmail from "screens/Auth/SignupSocialEmail";
+import OnboardingDefaultFlow from "screens/Auth/SignupSocialEmail";
 
 const Stack = createStackNavigator();
 const androidWriteKey = "EakT1zQn6Oz2PfaWa04q6ag2qhIy0sAx";
@@ -267,8 +267,8 @@ const RootNavigator = () => {
         }}
       />
       <Stack.Screen
-        name="SignupSocialEmail"
-        component={SignupSocialEmail}
+        name="OnboardingDefaultFlow"
+        component={OnboardingDefaultFlow}
         options={{
           headerShown: false,
         }}

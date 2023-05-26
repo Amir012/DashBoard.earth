@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import Colors from "constants/Colors";
@@ -35,7 +35,11 @@ import { LanguageData } from "services/state";
 import { GET_USER_MEMBERSHIP } from "modules/Program";
 import PartnersNavigator from "./partners";
 import HomeScreen from "screens/HomeScreen/Homescreen";
-import { StyleSheet, Text } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
+import { TouchableOpacity } from "react-native";
+import Typography from "constants/Typography";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import DefaultUserModal from "components/DefaultUserModal";
 const BottomTab = createBottomTabNavigator<BottomTabParamList>();
 
 export default function BottomTabNavigator({ navigation }) {
@@ -48,11 +52,19 @@ export default function BottomTabNavigator({ navigation }) {
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const setUserAction = useSetRecoilState(userActionState);
   const BranchParams = useRecoilValue<any>(BranchParamsList);
-
+  const [anonymousUser, setanonymousUser] = useState<any>();
+  const [meTabModal, setmeTabModal] = useState(false);
   const { data } = useQuery(GET_USER_MEMBERSHIP, {
     variables: { id: loggedInUserId },
     fetchPolicy: "network-only",
   });
+  useEffect(() => {
+    (async () => {
+      const userInfo = await AsyncStorage.getItem("USER_INFO");
+      setanonymousUser(userInfo);
+    })();
+  }, [anonymousUser]);
+
   React.useEffect(() => {
     if (BranchParams?.orgId) {
       createMembership({
@@ -67,6 +79,10 @@ export default function BottomTabNavigator({ navigation }) {
       }
     }
   }, [data]);
+
+  const Close = () => {
+    setmeTabModal(false);
+  };
 
   return (
     <>
@@ -94,10 +110,10 @@ export default function BottomTabNavigator({ navigation }) {
           },
         }}
         barStyle={{ backgroundColor: "green" }}
-        initialRouteName="HomeScreen"
+        initialRouteName="Home"
       >
         <BottomTab.Screen
-          name={'Home'}
+          name={"Home"}
           component={HomeScreen}
           listeners={() => ({
             tabPress: () => {
@@ -197,19 +213,24 @@ export default function BottomTabNavigator({ navigation }) {
             }}
           />
         )}
+
         <BottomTab.Screen
           name={"Me"}
           component={DashboardNavigator}
           listeners={{
             tabPress: () => {
-              if (global.meTabClicked) {
-                global.meTabClicked = false;
-                navigation.replace("MyDashboard");
+              if (anonymousUser) {
+                setmeTabModal(true);
               } else {
-                navigation.navigate("MyDashboard");
+                if (global.meTabClicked) {
+                  global.meTabClicked = false;
+                  navigation.replace("MyDashboard");
+                } else {
+                  navigation.navigate("MyDashboard");
+                }
+                setUserAction(true);
+                hasBranchDeepLinkValue(true);
               }
-              setUserAction(true);
-              hasBranchDeepLinkValue(true);
             },
           }}
           options={{
@@ -230,6 +251,11 @@ export default function BottomTabNavigator({ navigation }) {
           }}
         />
       </BottomTab.Navigator>
+      <DefaultUserModal
+        navigation={navigation}
+        hide={() => Close()}
+        isVisible={meTabModal}
+      />
     </>
   );
 }

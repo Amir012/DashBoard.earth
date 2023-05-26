@@ -283,6 +283,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         setButton(false);
       }
       if (deeplinkModalValue) {
+        SethasBranchDeepLink(true);
         setProgramDetailModal(true);
         setDeepLinkModal(false);
       }

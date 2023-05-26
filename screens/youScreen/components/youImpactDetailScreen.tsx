@@ -112,14 +112,27 @@ const YouImpactDetailScreen: React.FC<Props> = ({
       }),
     });
     const { url } = await Response.json();
-    return Share.share({
-      subject:
-        LanguageTranslation("REFERRAL_LINK_TITLE_TEXT", language) ||
-        "DashBoard Earth!",
-      message:
-        LanguageTranslation("REFERRAL_LINK_SHARE_PROMPT_TEXT", language) || url,
-      url,
-    });
+    if (Platform.OS === "android") {
+      return Share.share({
+        subject:
+          LanguageTranslation("REFERRAL_LINK_TITLE_TEXT", language) ||
+          "DashBoard Earth!",
+        message:
+          LanguageTranslation("REFERRAL_LINK_SHARE_PROMPT_TEXT", language) +
+          "\n" +
+          url,
+      });
+    } else {
+      return Share.share({
+        subject:
+          LanguageTranslation("REFERRAL_LINK_TITLE_TEXT", language) ||
+          "DashBoard Earth!",
+        message:
+          LanguageTranslation("REFERRAL_LINK_SHARE_PROMPT_TEXT", language) ||
+          url,
+        url,
+      });
+    }
   };
 
   const shareContentHandler = async () => {

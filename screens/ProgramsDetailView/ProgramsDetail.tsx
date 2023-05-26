@@ -461,10 +461,6 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
     }
   };
 
-  React.useEffect(() => {
-    SetBranchDeepLink(true);
-  }, []);
-
   const windowWidth = Dimensions.get("window").width;
 
   const getPartnerUser = (item: any, String: string) => {

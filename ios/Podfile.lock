@@ -386,8 +386,8 @@ PODS:
     - ReactCommon/turbomodule/core
   - react-native-slider (4.2.3):
     - React-Core
-  - react-native-webview (8.0.4):
-    - React
+  - react-native-webview (11.23.0):
+    - React-Core
   - React-perflogger (0.69.9)
   - React-RCTActionSheet (0.69.9):
     - React-Core/RCTActionSheetHeaders (= 0.69.9)
@@ -855,7 +855,7 @@ SPEC CHECKSUMS:
   react-native-netinfo: 129bd99f607a2dc5bb096168f3e5c150fd1f1c95
   react-native-safe-area-context: 6c12e3859b6f27b25de4fee8201cfb858432d8de
   react-native-slider: 98b724cd3e44c3454a6d0724e796d4e9c52189ce
-  react-native-webview: 3f5aa91c3cb083ea4762e006b9653291a96a777a
+  react-native-webview: e771bc375f789ebfa02a26939a57dbc6fa897336
   React-perflogger: f6f4b3c63629ead2e8a5a22eaedd06368c31617a
   React-RCTActionSheet: 5e95058e99c53313d778d96b7f37697ce3a9418e
   React-RCTAnimation: c4f86d756d8398c674f61d00075993a368d83480
@@ -877,4 +877,4 @@ SPEC CHECKSUMS:
 
 PODFILE CHECKSUM: a1d42c836f15d0923033de7ba623268f9ad81a70
 
-COCOAPODS: 1.11.3
+COCOAPODS: 1.12.0

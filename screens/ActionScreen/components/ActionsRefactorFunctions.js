@@ -154,11 +154,18 @@ export const HandlePressShare = async (
     }),
   });
   const { url } = await Response.json();
-  return Share.share({
-    subject: data?.action?.localeStrings?.title,
-    message: LanguageTranslation("SHARE_PROMPTED_TEXT_ACTION_DETAIL", language) || url,
-    url,
-  });
+  if(Platform.OS === 'android'){
+    return Share.share({
+      subject: data?.action?.localeStrings?.title,
+      message: LanguageTranslation("SHARE_PROMPTED_TEXT_ACTION_DETAIL", language) +"\n"+ url,
+    });
+  }else{
+    return Share.share({
+      subject: data?.action?.localeStrings?.title,
+      message: LanguageTranslation("SHARE_PROMPTED_TEXT_ACTION_DETAIL", language) || url,
+      url: url,
+    });
+  }
 };
 
 export const HandlePressShareStatusesModal = async (data, id, trackId,loggedInUserId,language) => {
@@ -192,11 +199,18 @@ export const HandlePressShareStatusesModal = async (data, id, trackId,loggedInUs
     }),
   });
   const { url } = await Response.json();
-  return Share.share({
-    subject: data?.action?.localeStrings?.title,
-    message: LanguageTranslation("SHARE_PROMPTED_TEXT_ACTION_COMPLETED", language) || url,
-    url,
-  });
+  if(Platform.OS === 'android'){
+    return Share.share({
+      subject: data?.action?.localeStrings?.title,
+      message: LanguageTranslation("SHARE_PROMPTED_TEXT_ACTION_COMPLETED", language) +"\n"+ url,
+    });
+  }else{
+    return Share.share({
+      subject: data?.action?.localeStrings?.title,
+      message: LanguageTranslation("SHARE_PROMPTED_TEXT_ACTION_COMPLETED", language) || + url,
+      url: url,
+    });
+  }
 };
 
 export const UserActionItemId = (data) => {

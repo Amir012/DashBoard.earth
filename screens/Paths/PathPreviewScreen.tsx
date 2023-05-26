@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import {
   View,
   Text,
@@ -44,6 +44,8 @@ import { ActivityIndicator } from "react-native-paper";
 import Markdown from "react-native-markdown-display";
 import { LanguageTranslation } from "utils/LanguageData";
 import { callBranchWithoutVariable } from "screens/ActionScreen/components/ActionsRefactorFunctions";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import DefaultUserModal from "components/DefaultUserModal";
 
 interface Props {
   navigation: any;
@@ -61,6 +63,8 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
   const [alreadyEnrolled, setAlreadyEnrolled] = React.useState(false);
   const [loading, setLoading] = React.useState(false);
   const [groupId, setGroupId] = React.useState(null);
+  const [anonymousUser, setanonymousUser] = useState<any>();
+  const [meTabModal, setmeTabModal] = useState(false);
   const [disabledMe, setDisabledMe] = React.useState(true);
   const ParamsList = useRecoilValue<any>(BranchParamsList);
   const getMemberShipSource = useRecoilValue<any>(MemberShipSource);
@@ -70,6 +74,13 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
   const [createUserMembershipFortrack] = useMutation(ADD_USER_TO_PROGRAM, {});
   const [createGroupMembership] = useMutation(ADD_GROUP_MEMBERSHIP, {});
   const SetBranchDeepLink = useSetRecoilState(hasBranchDeepLink);
+
+  useEffect(() => {
+    (async () => {
+      const userInfo = await AsyncStorage.getItem("USER_INFO");
+      setanonymousUser(userInfo);
+    })();
+  }, [anonymousUser]);
   React.useEffect(() => {
     if (
       GroupsData?.groups?.nodes?.length > 0 &&
@@ -133,43 +144,37 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
       });
     }
   }, [Data, TracksOrder]);
-
+  const Close = () => {
+    setmeTabModal(false);
+  };
   const handleGetStarted = async () => {
-    setLoading(true);
-    setDisabledMe(false);
-    if (alreadyEnrolled) {
-      setLoading(false);
-      navigation.navigate("PathDiscoverScreen");
+    if (anonymousUser) {
+      setmeTabModal(true);
     } else {
-      createUserMembershipFortrack({
-        variables: {
-          trackId: Data?.id,
-          userId: loggedInUserId,
-          joinedAt: new Date(),
-        },
-        refetchQueries: [GET_USER_JOINED_TRACKS],
-      })
-        .then((response) => {
-          if (groupId) {
-            createGroupMembership({
-              variables: { userId: loggedInUserId, groupId },
-            });
-          }
-          setLoading(false);
-          setDisabledMe(false);
-          analytics.track("path_joined", {
-            track_name: Data?.name,
-            track_owner: Data?.owner?.displayName,
-            membership_source:
-              ParamsList?.trackId && !hasBranchDeepLinkValue
-                ? "deep_link"
-                : getMemberShipSource,
-            track_feed_order: TracksOrder?.track?.feedOrder,
-            track_data_tags: TracksOrder?.track?.dataTags,
-          });
-          Segment?.cio?.track(loggedInUserId, {
-            name: "path_joined",
-            data: {
+      setLoading(true);
+      setDisabledMe(false);
+      if (alreadyEnrolled) {
+        return;
+        setLoading(false);
+        navigation.navigate("PathDiscoverScreen");
+      } else {
+        createUserMembershipFortrack({
+          variables: {
+            trackId: Data?.id,
+            userId: loggedInUserId,
+            joinedAt: new Date(),
+          },
+          refetchQueries: [GET_USER_JOINED_TRACKS],
+        })
+          .then((response) => {
+            if (groupId) {
+              createGroupMembership({
+                variables: { userId: loggedInUserId, groupId },
+              });
+            }
+            setLoading(false);
+            setDisabledMe(false);
+            analytics.track("path_joined", {
               track_name: Data?.name,
               track_owner: Data?.owner?.displayName,
               membership_source:
@@ -178,50 +183,60 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
                   : getMemberShipSource,
               track_feed_order: TracksOrder?.track?.feedOrder,
               track_data_tags: TracksOrder?.track?.dataTags,
-            },
+            });
+            Segment?.cio?.track(loggedInUserId, {
+              name: "path_joined",
+              data: {
+                track_name: Data?.name,
+                track_owner: Data?.owner?.displayName,
+                membership_source:
+                  ParamsList?.trackId && !hasBranchDeepLinkValue
+                    ? "deep_link"
+                    : getMemberShipSource,
+                track_feed_order: TracksOrder?.track?.feedOrder,
+                track_data_tags: TracksOrder?.track?.dataTags,
+              },
+            });
+            let dataIs = {
+              track_name: Data?.name,
+            };
+            callBranchWithoutVariable("path_joined", dataIs);
+            if (hasBranchDeepLinkValue === false && ParamsList?.trackId) {
+              setOrganizationJoin(true);
+              navigateToPathDetail();
+              setDeepLinkModal(true);
+            } else if (
+              hasBranchDeepLinkValue === false &&
+              ParamsList?.orgHomePage
+            ) {
+              setOrganizationJoin(true);
+              navigateToPathDetail();
+              setDeepLinkModal(true);
+            } else {
+              setDeepLinkModal(false);
+              navigateToPathDetail();
+            }
+          })
+          .catch((error) => {
+            setLoading(false);
+            setDisabledMe(false);
           });
-          let dataIs = {
-            track_name: Data?.name,
-          };
-          callBranchWithoutVariable("path_joined", dataIs);
-          if (hasBranchDeepLinkValue === false && ParamsList?.trackId) {
-            setOrganizationJoin(true);
-            navigation.replace("ProgramCongrats", {
-              ProgramDetails: true,
-              data: Data,
-            });
-            setDeepLinkModal(true);
-          } else if (
-            hasBranchDeepLinkValue === false &&
-            ParamsList?.orgHomePage
-          ) {
-            setOrganizationJoin(true);
-            navigation.replace("ProgramCongrats", {
-              ProgramDetails: true,
-              data: Data,
-            });
-            setDeepLinkModal(true);
-          } else {
-            setDeepLinkModal(false);
-            navigation.replace("Root", {
-              screen: "Me",
-              params:{
-                screen:"ProgramsDetail",
-                params:{
-                  ownerId: Data?.ownerId,
-                  trackId: Data?.id,
-                  trackItem: Data,
-                }
-              }
-            });
-          }
-          33;
-        })
-        .catch((error) => {
-          setLoading(false);
-          setDisabledMe(false);
-        });
+      }
     }
+  };
+
+  const navigateToPathDetail = () => {
+    navigation.replace("Root", {
+      screen: "Me",
+      params: {
+        screen: "ProgramsDetail",
+        params: {
+          ownerId: Data?.ownerId,
+          trackId: Data?.id,
+          trackItem: Data,
+        },
+      },
+    });
   };
   const handleBack = () => {
     if (
@@ -413,6 +428,11 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
           />
         )}
       </ScrollView>
+      <DefaultUserModal
+        navigation={navigation}
+        hide={() => Close()}
+        isVisible={meTabModal}
+      />
     </View>
   );
 };
