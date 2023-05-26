@@ -11,7 +11,7 @@ import { useMutation } from "@apollo/client";
 import { ACCESS_TOKEN } from "services/storage";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
-const SignupSocialEmail = ({ navigation }) => {
+const OnboardingDefaultFlow = ({ navigation }) => {
   const [languageSelection, setLanguageSelection] = useState(false);
   const [defaultLanguage, setDefaultLanguage] = useState();
 
@@ -24,7 +24,6 @@ const SignupSocialEmail = ({ navigation }) => {
     });
   };
   useEffect(() => {
-    console.log(loginResponseSimple);
     (async () => {
       let selectedLanguage = await AsyncStorage.getItem("Language");
       setDefaultLanguage(selectedLanguage);
@@ -43,7 +42,6 @@ const SignupSocialEmail = ({ navigation }) => {
       .then(async (result) => {
         const accessToken = result?.data?.login?.apiToken?.accessToken;
         const userId = result?.data?.login?.apiToken?.userId;
-        console.log(accessToken, userId);
         if (accessToken && userId) {
           await AsyncStorage.setItem(
             ACCESS_TOKEN,
@@ -53,14 +51,16 @@ const SignupSocialEmail = ({ navigation }) => {
             "USER_ID",
             result?.data?.login?.apiToken?.userId
           );
+          await AsyncStorage.setItem("USER_INFO", "defaultUser");
           navigation.replace("Root");
+        } else {
+          alert("Please Login");
         }
       })
       .catch((error) => {
         console.error(error);
       });
   };
-
   return (
     <View style={styles.containerSignupSocialEmail}>
       <ScrollView>
@@ -130,4 +130,4 @@ const SignupSocialEmail = ({ navigation }) => {
   );
 };
 
-export default SignupSocialEmail;
+export default OnboardingDefaultFlow;

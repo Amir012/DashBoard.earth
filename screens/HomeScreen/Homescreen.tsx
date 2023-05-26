@@ -128,7 +128,6 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
       };
     }, [])
   );
-
   const { data: userData, loading: userDataLLoading } = useQuery(
     CURRENT_USER_DISPLAY_NAME,
     {

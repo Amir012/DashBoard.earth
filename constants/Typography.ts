@@ -290,4 +290,9 @@ export default {
     fontFamily: "gilroy-bold",
     lineHeight: 20,
   },
+  MeTabModal: {
+    fontSize: 18,
+    fontFamily: "Lato_700Bold",
+    lineHeight: 19,
+  },
 };
