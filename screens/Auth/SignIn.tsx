@@ -717,7 +717,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
         >
           <TouchableOpacity
             style={{ paddingHorizontal: 8 }}
-            onPress={() => navigation.navigate("SignUpSocialScreen")}
+            onPress={() => navigation.goBack()}
           >
             <Ionicons
               name="chevron-back-sharp"

@@ -3,38 +3,30 @@ import React, { useEffect, useState } from "react";
 import Typography from "constants/Typography";
 import Colors from "constants/Colors";
 import Modal from "react-native-modal";
-import { LanguageTranslation } from "utils/LanguageData";
-import { LanguageData } from "services/state";
-import { useApolloClient, useLazyQuery, useQuery } from "@apollo/client";
-import { GET_LANGUAGE_VARIABLES } from "modules/Actions";
-import { useRecoilValue, useSetRecoilState } from "recoil";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { LanguageTranslation } from "utils/LanguageData";
+import { useRecoilValue } from "recoil";
+import { LanguageData } from "services/state";
 interface Props {
   isVisible: any;
   hide: any;
   navigation: any;
+  customstyle: any;
 }
-const DefaultUserModal: React.FC<Props> = ({ isVisible, hide, navigation }) => {
+const DefaultUserModal: React.FC<Props> = ({
+  isVisible,
+  hide,
+  navigation,
+  customstyle,
+}) => {
   const [anonymousUser, setanonymousUser] = useState<any>();
   const language = useRecoilValue(LanguageData);
-  const setLanguageData = useSetRecoilState(LanguageData);
-
-  const [userLanguage, { data: languageData, loading: languageLoading }] =
-    useLazyQuery(GET_LANGUAGE_VARIABLES, {
-      fetchPolicy: "network-only",
-    });
   useEffect(() => {
     (async () => {
       const userInfo = await AsyncStorage.getItem("USER_INFO");
       setanonymousUser(userInfo);
     })();
   }, [anonymousUser]);
-
-  useEffect(() => {
-    if (LanguageData && !languageLoading) {
-      setLanguageData(LanguageData);
-    }
-  }, [languageData, languageLoading]);
 
   const handleNavigate = async () => {
     await AsyncStorage.removeItem("USER_INFO");
@@ -44,7 +36,7 @@ const DefaultUserModal: React.FC<Props> = ({ isVisible, hide, navigation }) => {
   return (
     <View>
       <Modal isVisible={isVisible}>
-        <View style={styles.container}>
+        <View style={customstyle ? customstyle : styles.container}>
           <TouchableOpacity onPress={hide} style={styles.ActionClose}>
             <Text style={styles.Cross}>X</Text>
           </TouchableOpacity>
