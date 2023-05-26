@@ -10,11 +10,14 @@ import { LOGIN } from "modules/Auth";
 import { useMutation } from "@apollo/client";
 import { ACCESS_TOKEN } from "services/storage";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { LanguageTranslation } from "utils/LanguageData";
+import { useRecoilValue } from "recoil";
+import { LanguageData } from "services/state";
 
 const OnboardingDefaultFlow = ({ navigation }) => {
   const [languageSelection, setLanguageSelection] = useState(false);
   const [defaultLanguage, setDefaultLanguage] = useState();
-
+  const language = useRecoilValue(LanguageData);
   const handleLanguage = () => {
     setLanguageSelection(true);
   };
@@ -53,8 +56,6 @@ const OnboardingDefaultFlow = ({ navigation }) => {
           );
           await AsyncStorage.setItem("USER_INFO", "defaultUser");
           navigation.replace("Root");
-        } else {
-          alert("Please Login");
         }
       })
       .catch((error) => {
@@ -87,13 +88,18 @@ const OnboardingDefaultFlow = ({ navigation }) => {
           style={styles.LogoDefault}
         />
         <View style={styles.textView}>
-          <Text style={styles.WelcomeText}>Welcome to Dashboard.Earth</Text>
+          <Text style={styles.WelcomeText}>
+            {LanguageTranslation("ONBOARDING_WELCOME_TITLE", language) ||
+              "Welcome to Dashboard.Earth,"}
+          </Text>
           <Text style={styles.GuideForClimateText}>
-            your guide to climate action in LA
+            {LanguageTranslation("ONBOARDING_WELCOME_SUBTITLE", language) ||
+              "your guide to climate action in LA"}
           </Text>
 
           <Text style={[styles.findText, styles.findInertext]}>
-            Find climate actions with rewards and incentives in your area.
+            {LanguageTranslation("ONBOARDING_WELCOME_SUBTITLE_TWO", language) ||
+              "Find climate actions with rewards and incentives in your area."}
           </Text>
         </View>
         <TouchableOpacity
@@ -101,12 +107,21 @@ const OnboardingDefaultFlow = ({ navigation }) => {
           activeOpacity={0.6}
           style={styles.StartedButton}
         >
-          <Text style={styles.StartedButtonText}>Get Started</Text>
+          <Text style={styles.StartedButtonText}>
+            {LanguageTranslation("ONBOARDING_WELCOME_CTA", language)}
+          </Text>
         </TouchableOpacity>
-        <TouchableOpacity activeOpacity={0.6} style={styles.loginButton}>
+        <TouchableOpacity
+          onPress={() => navigation.navigate("SignIn")}
+          activeOpacity={0.6}
+          style={styles.loginButton}
+        >
           <Text style={{ ...Typography.hyperLinkSmall }}>
-            Have an account?
-            <Text style={{ textDecorationLine: "underline" }}>Log in</Text>
+            {LanguageTranslation("ONBOARDING_WELCOME_SIGNED_UP", language)}
+
+            <Text style={{ textDecorationLine: "underline" }}>
+              {LanguageTranslation("LOG_IN", language)}
+            </Text>
           </Text>
         </TouchableOpacity>
 
@@ -115,14 +130,9 @@ const OnboardingDefaultFlow = ({ navigation }) => {
           style={{ height: 300 }}
           source={require("../../assets/images/signUpBG.png")}
         >
-          <Text style={styles.termCondition}>
-            By using the app, you agree to our
-          </Text>
-          <Text
-            onPress={() => handleTermsPress()}
-            style={styles.termConditionSecond}
-          >
-            Terms and Conditions
+          <Text style={styles.termCondition}></Text>
+          <Text onPress={() => handleTermsPress()} style={styles.termCondition}>
+            {LanguageTranslation(" email_password_terms", language)}
           </Text>
         </ImageBackground>
       </ScrollView>

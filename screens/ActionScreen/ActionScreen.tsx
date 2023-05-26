@@ -88,6 +88,7 @@ import ActionCompletedModal from "./components/ActionCompletedModal";
 import moment from "moment";
 import { COMPLETED_USER_ACTION } from "modules/Auth";
 import { TRACK_OBJECT_DATA } from "modules/Objects";
+import DefaultUserModal from "components/DefaultUserModal";
 interface Props {
   route: RouteProp<ParamList, "ActionScreen">;
   navigation: StackNavigationProp<ParamList, "ActionScreen">;
@@ -594,58 +595,64 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const handlePressComplete = async () => {
-    console.log(global.previous_screen);
-    setLoader(true);
-    let result: any;
-    SetuserActionState(false);
-    isCheckUserActionState(false);
-    let userActionIdIs = userActionId[0]?.id || userActionId;
-    trackObject;
-    AnalyticsOnCompletionOfAction(
-      data,
-      userActionIdIs,
-      trackObject,
-      loggedInUserId,
-      ParamsList,
-      setBranchParams
-    );
-    if (objectId) {
-      if (objectArrayList?.length > 0) {
-        objectArrayList?.map(async (value: any, index: any) => {
-          result = await callTreeMutation(value, userActionId[index]?.id);
-          if (index === objectArrayList?.length - 1) {
-            const { userAction } =
-              result?.data?.updateUserAction || result?.data?.createUserAction;
-            NavigationHandler(
-              completeStepData,
-              userAction,
-              navigation,
-              data,
-              impactData,
-              trackId,
-              fromYouTab
-            );
-          }
-        });
-      } else {
-        result = await callTreeMutation(objectId, userActionId);
-      }
+    if (anonymousUser) {
+      setmeTabModal(true);
+      return;
     } else {
-      result = await complete({
-        variables: { userId: loggedInUserId, userActionId },
-        refetchQueries: [
-          GET_All_Track_and_Action,
-          FILTERD_TRACKS_ACTION_LIST,
-          GET_ALL_ACTIONS,
-          COMPLETED_USER_ACTION,
-          GET_PROGRAM_TRACK_ACTIONS,
-          ACTION_DETAILS,
-          GET_PROGRAM_IMPACTS_LIST,
-          GET_PROGRAM_TRACKS,
-          GET_PROGRAM_OBJECT_CARE_ACTIONS,
-          INCOMPLETE_USER_ACTIONS,
-        ],
-      });
+      console.log(global.previous_screen);
+      setLoader(true);
+      let result: any;
+      SetuserActionState(false);
+      isCheckUserActionState(false);
+      let userActionIdIs = userActionId[0]?.id || userActionId;
+      trackObject;
+      AnalyticsOnCompletionOfAction(
+        data,
+        userActionIdIs,
+        trackObject,
+        loggedInUserId,
+        ParamsList,
+        setBranchParams
+      );
+      if (objectId) {
+        if (objectArrayList?.length > 0) {
+          objectArrayList?.map(async (value: any, index: any) => {
+            result = await callTreeMutation(value, userActionId[index]?.id);
+            if (index === objectArrayList?.length - 1) {
+              const { userAction } =
+                result?.data?.updateUserAction ||
+                result?.data?.createUserAction;
+              NavigationHandler(
+                completeStepData,
+                userAction,
+                navigation,
+                data,
+                impactData,
+                trackId,
+                fromYouTab
+              );
+            }
+          });
+        } else {
+          result = await callTreeMutation(objectId, userActionId);
+        }
+      } else {
+        result = await complete({
+          variables: { userId: loggedInUserId, userActionId },
+          refetchQueries: [
+            GET_All_Track_and_Action,
+            FILTERD_TRACKS_ACTION_LIST,
+            GET_ALL_ACTIONS,
+            COMPLETED_USER_ACTION,
+            GET_PROGRAM_TRACK_ACTIONS,
+            ACTION_DETAILS,
+            GET_PROGRAM_IMPACTS_LIST,
+            GET_PROGRAM_TRACKS,
+            GET_PROGRAM_OBJECT_CARE_ACTIONS,
+            INCOMPLETE_USER_ACTIONS,
+          ],
+        });
+      }
     }
     const { userAction } =
       result?.data?.updateUserAction || result?.data?.createUserAction;
@@ -834,31 +841,47 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
       ],
     });
   };
+  const [anonymousUser, setanonymousUser] = useState<any>();
+  const [meTabModal, setmeTabModal] = useState(false);
+  useEffect(() => {
+    (async () => {
+      const userInfo = await AsyncStorage.getItem("USER_INFO");
+      setanonymousUser(userInfo);
+    })();
+  }, [anonymousUser]);
 
+  const Close = () => {
+    setmeTabModal(false);
+  };
   const handlePressStep = (step: ActionItem) => {
-    HandlePressStep(
-      completeStepData,
-      getLocationForBounds,
-      navigation,
-      step,
-      userActionList,
-      data,
-      id,
-      ownerId,
-      impactData,
-      trackId,
-      photoUploadParam,
-      questionsData,
-      questionsLoading,
-      completors,
-      userActionId,
-      callFunction,
-      completeMutation,
-      data?.track?.name,
-      loggedInUserId
-    );
-    if (!oneStepComplete) {
-      setStepClick(true);
+    if (anonymousUser) {
+      setmeTabModal(true);
+      return;
+    } else {
+      HandlePressStep(
+        completeStepData,
+        getLocationForBounds,
+        navigation,
+        step,
+        userActionList,
+        data,
+        id,
+        ownerId,
+        impactData,
+        trackId,
+        photoUploadParam,
+        questionsData,
+        questionsLoading,
+        completors,
+        userActionId,
+        callFunction,
+        completeMutation,
+        data?.track?.name,
+        loggedInUserId
+      );
+      if (!oneStepComplete) {
+        setStepClick(true);
+      }
     }
   };
 
@@ -972,7 +995,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
       "share_completed_action_clicked",
       loggedInUserId
     );
-    HandlePressShareStatusesModal(data, id, trackId, loggedInUserId,language);
+    HandlePressShareStatusesModal(data, id, trackId, loggedInUserId, language);
   };
 
   const handlePressDoIt = (modalName: string) => {
@@ -1170,6 +1193,11 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
           />
         </Animated.View>
       )}
+      <DefaultUserModal
+        navigation={navigation}
+        hide={() => Close()}
+        isVisible={meTabModal}
+      />
     </Screen>
   );
 };
