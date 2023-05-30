@@ -166,6 +166,15 @@ export const styles = StyleSheet.create({
     marginHorizontal: 26,
     marginTop: 13,
   },
+  anonymous_modal:{
+    backgroundColor: Colors.mainlyBlue,
+    position: "absolute",
+    bottom: 60,
+    width: "100%",
+    height: 216,
+    borderTopLeftRadius: 25,
+    borderBottomRightRadius: 25,
+  },
   commitTitle: {
     ...Typography.HeadingMedium,
     color: Colors.mainlyGreen,

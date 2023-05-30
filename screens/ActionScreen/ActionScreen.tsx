@@ -597,7 +597,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const handlePressComplete = async () => {
     let result: any;
     if (anonymousUser) {
-      setactionSelected(true)
+      setactionSelected(false)
       setAnonymousModal(true);
     } else {
       console.log(global.previous_screen);
@@ -1196,6 +1196,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         </Animated.View>
       )}
       <DefaultUserModal
+        customstyle={actionSelected===false?styles.anonymous_modal:null}
         actionSelected={actionSelected}
         navigation={navigation}
         hide={() => Close()}
