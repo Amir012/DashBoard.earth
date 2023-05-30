@@ -6,6 +6,7 @@ import {
   Platform,
   Image,
   TouchableOpacity,
+  ImageBackground,
 } from "react-native";
 import LogRocket from "@logrocket/react-native";
 import Colors from "constants/Colors";
@@ -738,17 +739,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         bounces={false}
         showsVerticalScrollIndicator={false}
       >
-        <View style={{ marginHorizontal: 26, marginTop: 40 }}>
-          <View>
-            {Constants?.manifest2?.extra?.expoClient?.extra?.API_URL ===
-              "https://api.stage.dbe.la/graphql" ||
-            Constants?.manifest?.extra?.API_URL ===
-              "https://api.stage.dbe.la/graphql" ? (
-              <Text style={styles.titleText}>
-                Stage-DB Sprint39 {new Date().toDateString()}
-              </Text>
-            ) : null}
-          </View>
+        <View style={{ marginHorizontal: 26 }}>
           <HeaderLanguage
             right
             title={"DASHBOARD.EARTH"}
@@ -832,8 +823,6 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
             )}
           </>
         ) : null}
-        <Text style={styles.orCenterText}>- or -</Text>
-
         <Button
           style={[styles.button, { marginHorizontal: 25 }]}
           type="primary"
@@ -841,41 +830,48 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           label={LanguageTranslation("SIGN_UP_WITH_EMAIL", language)}
           onPress={handleNext}
         />
-
-        <RegularText
-          onPress={() => navigation.navigate("SignIn")}
-          style={styles.alreadyAccount}
+        <View>
+          {Constants?.manifest2?.extra?.expoClient?.extra?.API_URL ===
+            "https://api.stage.dbe.la/graphql" ||
+          Constants?.manifest?.extra?.API_URL ===
+            "https://api.stage.dbe.la/graphql" ? (
+            <Text style={styles.titleText}>
+              Stage-DB Sprint39 {new Date().toDateString()}
+            </Text>
+          ) : null}
+        </View>
+        <Text
+          style={[
+            styles.LaSignupTermText1,
+            { marginHorizontal: 60, marginTop: 20 },
+          ]}
+          numberOfLines={2}
         >
-          {LanguageTranslation("SIGN_UP_ALREADY_LOG_IN", language)}
-        </RegularText>
+          {LanguageTranslation("email_password_terms", language)}
+        </Text>
 
-        <View style={{ marginTop: 30, width: "100%" }}>
-          <Image
-            style={{ width: "100%", height: 270 }}
-            resizeMode={"cover"}
+        <Text onPress={handleTermsPress} style={styles.LaSignupLinkText1}>
+          {LanguageTranslation("T&C", language)}
+        </Text>
+
+        <View
+          style={{
+            marginTop: 20,
+            width: "100%",
+            height: 300,
+          }}
+        >
+          <ImageBackground
+            resizeMode="cover"
+            style={{ height: 300 }}
             source={require("../../assets/images/signUpBG.png")}
           />
-          <View style={{ position: "absolute", alignSelf: "center" }}>
-            <Text
-              style={[styles.LaSignupTermText1, { marginHorizontal: 60 }]}
-              numberOfLines={2}
-            >
-              {LanguageTranslation("email_password_terms", language)}
-            </Text>
-
-            <Text onPress={handleTermsPress} style={styles.LaSignupLinkText1}>
-              {LanguageTranslation("T&C", language)}
-            </Text>
-
-            <TouchableOpacity
-              style={styles.NotanLACOntainer}
-              onPress={handleNonResident}
-            >
-              <Text style={styles.LaAddressSubTitlesocial}>
-                {LanguageTranslation("NOT_AN_LA_RESIDENT", language)}
-              </Text>
-            </TouchableOpacity>
-          </View>
+          <RegularText
+            onPress={() => navigation.navigate("SignIn")}
+            style={styles.alreadyAccount}
+          >
+            {LanguageTranslation("SIGN_UP_ALREADY_LOG_IN", language)}
+          </RegularText>
         </View>
       </ScrollView>
     </View>

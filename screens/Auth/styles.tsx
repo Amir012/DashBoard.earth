@@ -403,11 +403,10 @@ export const styles = StyleSheet.create({
   alreadyAccount: {
     ...Typography.formLinks,
     textAlign: "center",
-    // position: "absolute",
-    // bottom: 0,
-    // marginBottom: 80,
     alignSelf: "center",
-    color: Colors.black,
+    position: "absolute",
+    bottom: 80,
+    color: Colors.white,
     marginVertical: 10,
   },
   notHaveAccount: {
@@ -606,7 +605,6 @@ export const styles = StyleSheet.create({
     marginTop: 75,
     alignSelf: "center",
     paddingHorizontal: 16,
-
   },
   WelcomeText: {
     ...Typography.HeadingLanding,
@@ -655,7 +653,7 @@ export const styles = StyleSheet.create({
     ...Typography.Individualdescription,
     paddingHorizontal: 80,
     alignSelf: "center",
-    textAlign:"center"
+    textAlign: "center",
   },
   termConditionSecond: {
     textDecorationLine: "underline",
