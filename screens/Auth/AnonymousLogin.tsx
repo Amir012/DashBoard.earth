@@ -11,13 +11,19 @@ import { useMutation } from "@apollo/client";
 import { ACCESS_TOKEN } from "services/storage";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { LanguageTranslation } from "utils/LanguageData";
-import { useRecoilValue } from "recoil";
+import { useRecoilValue, useSetRecoilState } from "recoil";
 import { LanguageData } from "services/state";
-
-const OnboardingDefaultFlow = ({ navigation }) => {
+import {
+  LoggedInUserId,
+} from "services/state";
+interface Props {
+  navigation:any;
+}
+const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
   const [languageSelection, setLanguageSelection] = useState(false);
   const [defaultLanguage, setDefaultLanguage] = useState();
   const language = useRecoilValue(LanguageData);
+  const setUserId = useSetRecoilState(LoggedInUserId);
   const handleLanguage = () => {
     setLanguageSelection(true);
   };
@@ -46,16 +52,14 @@ const OnboardingDefaultFlow = ({ navigation }) => {
         const accessToken = result?.data?.login?.apiToken?.accessToken;
         const userId = result?.data?.login?.apiToken?.userId;
         if (accessToken && userId) {
-          await AsyncStorage.setItem(
-            ACCESS_TOKEN,
-            result?.data?.login?.apiToken?.accessToken
-          );
-          await AsyncStorage.setItem(
-            "USER_ID",
-            result?.data?.login?.apiToken?.userId
-          );
+          setUserId(userId);
+          await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
+          await AsyncStorage.setItem("USER_ID", userId);
           await AsyncStorage.setItem("USER_INFO", "defaultUser");
-          navigation.replace("Root");
+          navigation.reset({
+            index: 0,
+            routes: [{ name: "Loading" }],
+          });
         }
       })
       .catch((error) => {
@@ -65,10 +69,6 @@ const OnboardingDefaultFlow = ({ navigation }) => {
   return (
     <View style={styles.containerSignupSocialEmail}>
       <ScrollView>
-        <Image
-          style={styles.ImageContainer}
-          source={require("../../assets/images/LongProgram.png")}
-        />
         <View style={styles.LanguageContainer}>
           <HeaderLanguage
             right
@@ -90,13 +90,8 @@ const OnboardingDefaultFlow = ({ navigation }) => {
         <View style={styles.textView}>
           <Text style={styles.WelcomeText}>
             {LanguageTranslation("ONBOARDING_WELCOME_TITLE", language) ||
-              "Welcome to Dashboard.Earth,"}
+              "Welcome to Dashboard.Earth"}
           </Text>
-          <Text style={styles.GuideForClimateText}>
-            {LanguageTranslation("ONBOARDING_WELCOME_SUBTITLE", language) ||
-              "your guide to climate action in LA"}
-          </Text>
-
           <Text style={[styles.findText, styles.findInertext]}>
             {LanguageTranslation("ONBOARDING_WELCOME_SUBTITLE_TWO", language) ||
               "Find climate actions with rewards and incentives in your area."}
@@ -127,12 +122,12 @@ const OnboardingDefaultFlow = ({ navigation }) => {
 
         <ImageBackground
           resizeMode="cover"
-          style={{ height: 300 }}
+          style={{ height: 300, marginTop: 40 }}
           source={require("../../assets/images/signUpBG.png")}
         >
           <Text style={styles.termCondition}></Text>
           <Text onPress={() => handleTermsPress()} style={styles.termCondition}>
-            {LanguageTranslation(" email_password_terms", language)}
+            {LanguageTranslation("email_password_terms", language)}
           </Text>
         </ImageBackground>
       </ScrollView>
@@ -140,4 +135,4 @@ const OnboardingDefaultFlow = ({ navigation }) => {
   );
 };
 
-export default OnboardingDefaultFlow;
+export default AnonymousLogin;

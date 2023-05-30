@@ -165,6 +165,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const [statrtingActionDate, setStatrtingActionDate] = useState("");
   const [alreadyEnrolled, setAlreadyEnrolled] = React.useState(false);
   const [heightValue, setHeightValue] = useState(new Animated.Value(0));
+  const [actionSelected,setactionSelected]=useState(false);
   const [smallheightValue, setSmallheightValue] = useState(
     new Animated.Value(0)
   );
@@ -304,7 +305,6 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
       });
     }
   };
-
   useEffect(() => {
     if (isFocused) {
       checkStepCompeletion();
@@ -595,13 +595,13 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const handlePressComplete = async () => {
+    let result: any;
     if (anonymousUser) {
-      setmeTabModal(true);
-      return;
+      setactionSelected(true)
+      setAnonymousModal(true);
     } else {
       console.log(global.previous_screen);
       setLoader(true);
-      let result: any;
       SetuserActionState(false);
       isCheckUserActionState(false);
       let userActionIdIs = userActionId[0]?.id || userActionId;
@@ -842,7 +842,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     });
   };
   const [anonymousUser, setanonymousUser] = useState<any>();
-  const [meTabModal, setmeTabModal] = useState(false);
+  const [anonymousModal, setAnonymousModal] = useState(false);
   useEffect(() => {
     (async () => {
       const userInfo = await AsyncStorage.getItem("USER_INFO");
@@ -851,11 +851,12 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   }, [anonymousUser]);
 
   const Close = () => {
-    setmeTabModal(false);
+    setAnonymousModal(false);
   };
   const handlePressStep = (step: ActionItem) => {
     if (anonymousUser) {
-      setmeTabModal(true);
+      setactionSelected(true);
+      setAnonymousModal(true);
       return;
     } else {
       HandlePressStep(
@@ -1058,6 +1059,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         isSaved={userActionSaveId !== null}
         saveDisabled={saving || deletingSave}
         backDisable={backDisable}
+        navigation={navigation}
         onPressBack={handlePressBack}
         onPressSave={handlePressSave}
         onPressShare={handlePressShare}
@@ -1194,9 +1196,10 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         </Animated.View>
       )}
       <DefaultUserModal
+        actionSelected={actionSelected}
         navigation={navigation}
         hide={() => Close()}
-        isVisible={meTabModal}
+        isVisible={anonymousModal}
       />
     </Screen>
   );

@@ -7,17 +7,20 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { LanguageTranslation } from "utils/LanguageData";
 import { useRecoilValue } from "recoil";
 import { LanguageData } from "services/state";
+import { ACCESS_TOKEN } from "services/storage";
 interface Props {
   isVisible: any;
   hide: any;
   navigation: any;
   customstyle: any;
+  actionSelected: any;
 }
 const DefaultUserModal: React.FC<Props> = ({
   isVisible,
   hide,
   navigation,
   customstyle,
+  actionSelected
 }) => {
   const [anonymousUser, setanonymousUser] = useState<any>();
   const language = useRecoilValue(LanguageData);
@@ -30,13 +33,13 @@ const DefaultUserModal: React.FC<Props> = ({
 
   const handleNavigate = async () => {
     await AsyncStorage.removeItem("USER_INFO");
+    await AsyncStorage.removeItem(ACCESS_TOKEN);
     navigation.replace("SignUpSocialScreen");
   };
 
   return (
-    <View>
       <Modal isVisible={isVisible}>
-        <View style={customstyle ? customstyle : styles.container}>
+        <View style={customstyle ? customstyle : actionSelected ? styles.action_container :styles.container}>
           <TouchableOpacity onPress={hide} style={styles.ActionClose}>
             <Text style={styles.Cross}>X</Text>
           </TouchableOpacity>
@@ -53,7 +56,6 @@ const DefaultUserModal: React.FC<Props> = ({
             </Text>
           </TouchableOpacity>
           <TouchableOpacity
-            onPress={() => alert("1")}
             activeOpacity={0.6}
             style={{ marginTop: 15 }}
           >
@@ -66,7 +68,6 @@ const DefaultUserModal: React.FC<Props> = ({
           </TouchableOpacity>
         </View>
       </Modal>
-    </View>
   );
 };
 
@@ -76,7 +77,16 @@ const styles = StyleSheet.create({
   container: {
     backgroundColor: Colors.mainlyBlue,
     position: "absolute",
-    bottom: 50,
+    bottom: -10,
+    width: "100%",
+    height: 216,
+    borderTopLeftRadius: 25,
+    borderBottomRightRadius: 25,
+  },
+  action_container:{
+    backgroundColor: Colors.mainlyBlue,
+    position: "absolute",
+    bottom: 130,
     width: "100%",
     height: 216,
     borderTopLeftRadius: 25,

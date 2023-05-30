@@ -20,6 +20,7 @@ interface Props {
   onPressShare: () => void;
   right: any;
   backDisable: any;
+  navigation:any;
 }
 
 const Header: React.FC<Props> = ({
@@ -49,19 +50,17 @@ const Header: React.FC<Props> = ({
   const insets = useSafeAreaInsets();
 
   const onPressShareFunction = () => {
-    if (anonymousUser) {
+    if (anonymousUser !== null) {
       setmeTabModal(true);
-      return;
     } else {
-      onPressShare;
+      onPressShare()
     }
   };
   const onPressSaveFunction = () => {
-    if (anonymousUser) {
+    if (anonymousUser !== null) {
       setmeTabModal(true);
-      return;
     } else {
-      onPressSave;
+      onPressSave();
     }
   };
 
@@ -198,8 +197,10 @@ const styles = StyleSheet.create({
   defaultModal: {
     backgroundColor: Colors.mainlyBlue,
     position: "absolute",
-    top: 90,
-    width: "100%",
+    bottom:"71%",
+    display:'flex',
+    alignSelf:"center",
+    width: 367,
     height: 216,
     borderTopLeftRadius: 25,
     borderBottomRightRadius: 25,

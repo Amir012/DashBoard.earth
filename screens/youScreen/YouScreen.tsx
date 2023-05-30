@@ -53,7 +53,13 @@ const YouScreen: React.FC<Props> = ({ navigation }) => {
     navigation.navigate("UserSettingScreen");
   };
 
-  const { data } = useQuery(CURRENT_USER_DATA);
+  const { data, refetch: refetchCurrentUser } = useQuery(CURRENT_USER_DATA, {
+    fetchPolicy: "cache-and-network",
+  });
+
+  useEffect(()=>{
+  },[refetchCurrentUser])
+  
   const [GetUserImpact] = useLazyQuery(GET_ALL_USER_IMPACTS, {
     fetchPolicy: "network-only",
     onCompleted(data) {

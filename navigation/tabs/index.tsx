@@ -217,22 +217,23 @@ export default function BottomTabNavigator({ navigation }) {
         <BottomTab.Screen
           name={"Me"}
           component={DashboardNavigator}
-          listeners={{
-            tabPress: () => {
+          listeners={({ navigation }) => ({
+            tabPress: (e) => {
               if (anonymousUser) {
+                e.preventDefault();
                 setmeTabModal(true);
               } else {
                 if (global.meTabClicked) {
                   global.meTabClicked = false;
                   navigation.replace("MyDashboard");
                 } else {
-                  navigation.navigate("MyDashboard");
+                navigation.navigate("MyDashboard");
                 }
                 setUserAction(true);
                 hasBranchDeepLinkValue(true);
               }
             },
-          }}
+          })}
           options={{
             tabBarLabel: ({ focused }) => (
               <Text

@@ -70,7 +70,7 @@ import IndividualPartner from "screens/Partners/IndividualPartner";
 import { ProgramsDetail } from "screens/ProgramsDetailView";
 import { callBranchWithoutVariable } from "screens/Auth/component/BranchEvent";
 import YardCongratsScreen from "screens/ActionScreen/YardTreeFlow/YardCongratsScreen";
-import OnboardingDefaultFlow from "screens/Auth/SignupSocialEmail";
+import AnonymousLogin from "screens/Auth/AnonymousLogin";
 
 const Stack = createStackNavigator();
 const androidWriteKey = "EakT1zQn6Oz2PfaWa04q6ag2qhIy0sAx";
@@ -267,8 +267,8 @@ const RootNavigator = () => {
         }}
       />
       <Stack.Screen
-        name="OnboardingDefaultFlow"
-        component={OnboardingDefaultFlow}
+        name="AnonymousLogin"
+        component={AnonymousLogin}
         options={{
           headerShown: false,
         }}

@@ -583,7 +583,7 @@ export const styles = StyleSheet.create({
   },
   //SignupSocialEmail
   containerSignupSocialEmail: {
-    backgroundColor: Colors.background_New,
+    backgroundColor: Colors.warmNeutralGround,
     flex: 1,
   },
   ImageContainer: {
@@ -603,9 +603,10 @@ export const styles = StyleSheet.create({
     marginTop: -20,
   },
   textView: {
-    marginTop: 100,
+    marginTop: 75,
     alignSelf: "center",
-    paddingHorizontal: 45,
+    paddingHorizontal: 16,
+
   },
   WelcomeText: {
     ...Typography.HeadingLanding,
@@ -622,22 +623,22 @@ export const styles = StyleSheet.create({
   findText: {
     ...Typography.Headingsimple,
     textAlign: "center",
-    color: Colors.black,
+    color: Colors.primaryGround900,
     marginTop: 20,
   },
   findInertext: {
-    paddingHorizontal: 60,
-    marginTop: 30,
+    paddingHorizontal: 16,
+    marginTop: 16,
   },
   StartedButton: {
     backgroundColor: Colors.lightGreen,
-    width: "80%",
+    width: "90%",
     justifyContent: "center",
     alignItems: "center",
     alignSelf: "center",
     height: 50,
     borderRadius: 30,
-    marginTop: 48,
+    marginTop: 32,
   },
   StartedButtonText: {
     ...Typography.ButtonCopy,
@@ -645,7 +646,7 @@ export const styles = StyleSheet.create({
   },
   loginButton: {
     alignSelf: "center",
-    marginTop: 15,
+    marginTop: 32,
   },
   termCondition: {
     position: "absolute",
@@ -654,6 +655,7 @@ export const styles = StyleSheet.create({
     ...Typography.Individualdescription,
     paddingHorizontal: 80,
     alignSelf: "center",
+    textAlign:"center"
   },
   termConditionSecond: {
     textDecorationLine: "underline",

@@ -10,8 +10,8 @@ export default {
     lineHeight: 17,
   },
   hyperLinkSmall: {
-    fontSize: 15,
-    fontFamily: "Lato_700Bold",
+    fontSize: 16,
+    fontFamily: "Lato_400Regular",
     lineHeight: 17,
   },
   Tree_Plant_Paragraph: {
@@ -267,7 +267,7 @@ export default {
   },
   Individualdescription: {
     fontSize: 15,
-    fontFamily: "Lato_700Bold",
+    fontFamily: "Lato_400Regular",
     lineHeight: 20,
   },
   welcomelocationpopup: {

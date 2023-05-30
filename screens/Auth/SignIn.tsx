@@ -54,7 +54,6 @@ import AppleSvg from "assets/svg/apple.svg";
 import GoogleSvg from "assets/svg/google.svg";
 import FacebookSvg from "assets/svg/facebook.svg";
 import RegularText from "components/RegularText";
-import * as AuthSession from "expo-auth-session";
 import {
   GoogleSignin,
   statusCodes,
@@ -65,12 +64,6 @@ import {
   LoginManager,
   AppEventsLogger,
 } from "react-native-fbsdk-next";
-import {
-  useAuthRequest,
-  makeRedirectUri,
-  AuthRequestConfig,
-  DiscoveryDocument,
-} from "expo-auth-session";
 import LoadingButton from "components/LoadinButton";
 import { CREATE_MEMBERSHIP_MUTATION, GET_ORGANIZATION } from "modules/Actions";
 import { actionItemAnalytics } from "./component/AnalyticsFunction";
@@ -602,7 +595,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
                 name: userData?.getCurrentUser?.userSetting?.firstName,
                 email: email,
               });
-              navigation.navigate("WelcomeScreen", {
+              navigation.replace("WelcomeScreen", {
                 Previous_Screen: "LAWin",
                 userSettingId: res?.data?.createUserSetting?.userSetting?.id,
               });
@@ -615,7 +608,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
               email: email,
             });
             await AsyncStorage.setItem("ADDRESS", "false");
-            navigation.navigate("WelcomeScreen");
+            navigation.replace("WelcomeScreen");
           }
         }
       }
@@ -717,7 +710,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
         >
           <TouchableOpacity
             style={{ paddingHorizontal: 8 }}
-            onPress={() => navigation.goBack()}
+            onPress={() => navigation.pop()}
           >
             <Ionicons
               name="chevron-back-sharp"

@@ -843,7 +843,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         />
 
         <RegularText
-          onPress={() => navigation.replace("SignIn")}
+          onPress={() => navigation.navigate("SignIn")}
           style={styles.alreadyAccount}
         >
           {LanguageTranslation("SIGN_UP_ALREADY_LOG_IN", language)}
