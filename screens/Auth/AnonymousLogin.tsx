@@ -120,7 +120,12 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
       >
         <Text style={{ ...Typography.hyperLinkSmall }}>
           {LanguageTranslation("ONBOARDING_WELCOME_SIGNED_UP", language)}
-          <Text style={{ textDecorationLine: "underline" }}>
+          <Text> </Text>
+          <Text
+            style={{
+              textDecorationLine: "underline",
+            }}
+          >
             {LanguageTranslation("LOG_IN", language)}
           </Text>
         </Text>
