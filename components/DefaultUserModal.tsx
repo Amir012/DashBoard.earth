@@ -20,7 +20,7 @@ const DefaultUserModal: React.FC<Props> = ({
   hide,
   navigation,
   customstyle,
-  actionSelected
+  actionSelected,
 }) => {
   const [anonymousUser, setanonymousUser] = useState<any>();
   const language = useRecoilValue(LanguageData);
@@ -38,36 +38,41 @@ const DefaultUserModal: React.FC<Props> = ({
   };
 
   return (
-      <Modal isVisible={isVisible}>
-        <View style={customstyle ? customstyle : actionSelected ? styles.action_container :styles.container}>
-          <TouchableOpacity onPress={hide} style={styles.ActionClose}>
-            <Text style={styles.Cross}>X</Text>
-          </TouchableOpacity>
-          <Text style={styles.title}>
-            {LanguageTranslation("LOGIN_POP_UP_TITLE", language)}
+    <Modal isVisible={isVisible}>
+      <View
+        style={
+          customstyle
+            ? customstyle
+            : actionSelected
+            ? styles.action_container
+            : styles.container
+        }
+      >
+        <TouchableOpacity onPress={hide} style={styles.ActionClose}>
+          <Text style={styles.Cross}>X</Text>
+        </TouchableOpacity>
+        <Text style={styles.title}>
+          {LanguageTranslation("LOGIN_POP_UP_TITLE", language)}
+        </Text>
+        <TouchableOpacity
+          onPress={handleNavigate}
+          activeOpacity={0.6}
+          style={styles.getstartedButton}
+        >
+          <Text style={styles.buttonTitle}>
+            {LanguageTranslation("LOGIN_POP_UP_CTA", language)}
           </Text>
-          <TouchableOpacity
-            onPress={handleNavigate}
-            activeOpacity={0.6}
-            style={styles.getstartedButton}
-          >
-            <Text style={styles.buttonTitle}>
-              {LanguageTranslation("LOGIN_POP_UP_CTA", language)}
+        </TouchableOpacity>
+        <TouchableOpacity activeOpacity={0.6} style={{ paddingVertical: 15 }}>
+          <Text style={styles.loginbutton}>
+            {LanguageTranslation("LOGIN_POP_UP_SUB_TEXT", language)}
+            <Text style={{ textDecorationLine: "underline" }}>
+              {LanguageTranslation("LOGIN_POP_UP_LOG_IN", language)}
             </Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            activeOpacity={0.6}
-            style={{ marginTop: 15 }}
-          >
-            <Text style={styles.loginbutton}>
-              {LanguageTranslation("LOGIN_POP_UP_SUB_TEXT", language)}
-              <Text style={{ textDecorationLine: "underline" }}>
-                {LanguageTranslation("LOGIN_POP_UP_LOG_IN", language)}
-              </Text>
-            </Text>
-          </TouchableOpacity>
-        </View>
-      </Modal>
+          </Text>
+        </TouchableOpacity>
+      </View>
+    </Modal>
   );
 };
 
@@ -77,13 +82,13 @@ const styles = StyleSheet.create({
   container: {
     backgroundColor: Colors.mainlyBlue,
     position: "absolute",
-    bottom: -10,
+    bottom: 5,
     width: "100%",
-    height: 216,
     borderTopLeftRadius: 25,
     borderBottomRightRadius: 25,
+    paddingVertical: 10,
   },
-  action_container:{
+  action_container: {
     backgroundColor: Colors.mainlyBlue,
     position: "absolute",
     bottom: 130,
@@ -103,6 +108,7 @@ const styles = StyleSheet.create({
     color: Colors.warmNeutralGround,
     ...Typography.Notifications,
     textAlign: "center",
+    marginHorizontal: 20,
   },
   getstartedButton: {
     backgroundColor: Colors.lightGreen,
