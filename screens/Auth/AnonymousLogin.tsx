@@ -16,6 +16,8 @@ import { LanguageData } from "services/state";
 import {
   LoggedInUserId,
 } from "services/state";
+import { analytics } from "services/analytics";
+import { useSegment } from "hooks/useSegment";
 interface Props {
   navigation:any;
 }
@@ -24,6 +26,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
   const [defaultLanguage, setDefaultLanguage] = useState();
   const language = useRecoilValue(LanguageData);
   const setUserId = useSetRecoilState(LoggedInUserId);
+  const { Segment } = useSegment();
   const handleLanguage = () => {
     setLanguageSelection(true);
   };
@@ -67,8 +70,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
       });
   };
   return (
-    <View style={styles.containerSignupSocialEmail}>
-      <ScrollView>
+      <ScrollView style={styles.containerSignupSocialEmail}>
         <View style={styles.LanguageContainer}>
           <HeaderLanguage
             right
@@ -93,7 +95,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
               "Welcome to Dashboard.Earth"}
           </Text>
           <Text style={[styles.findText, styles.findInertext]}>
-            {LanguageTranslation("ONBOARDING_WELCOME_SUBTITLE_TWO", language) ||
+            {LanguageTranslation("ONBOARDING_WELCOME_SUBTITLE", language) ||
               "Find climate actions with rewards and incentives in your area."}
           </Text>
         </View>
@@ -107,22 +109,27 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
           </Text>
         </TouchableOpacity>
         <TouchableOpacity
-          onPress={() => navigation.navigate("SignIn")}
+          onPress={() => {
+            navigation.navigate("SignIn");
+            analytics.track("get_started_clicked");
+            Segment?.cio?.trackAnonymous({
+              name: "get_started_clicked",
+            });
+          }}
           activeOpacity={0.6}
           style={styles.loginButton}
         >
           <Text style={{ ...Typography.hyperLinkSmall }}>
             {LanguageTranslation("ONBOARDING_WELCOME_SIGNED_UP", language)}
-
             <Text style={{ textDecorationLine: "underline" }}>
               {LanguageTranslation("LOG_IN", language)}
             </Text>
           </Text>
         </TouchableOpacity>
-
-        <ImageBackground
+       <View>
+       <ImageBackground
           resizeMode="cover"
-          style={{ height: 300, marginTop: 40 }}
+          style={{height: 300,marginTop:40 }}
           source={require("../../assets/images/signUpBG.png")}
         >
           <Text style={styles.termCondition}></Text>
@@ -130,8 +137,8 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
             {LanguageTranslation("email_password_terms", language)}
           </Text>
         </ImageBackground>
+       </View>
       </ScrollView>
-    </View>
   );
 };
 

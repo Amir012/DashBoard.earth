@@ -584,7 +584,7 @@ export const styles = StyleSheet.create({
   //SignupSocialEmail
   containerSignupSocialEmail: {
     backgroundColor: Colors.warmNeutralGround,
-    flex: 1,
+    flexGrow: 1,
   },
   ImageContainer: {
     width: "100%",
