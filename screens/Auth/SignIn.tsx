@@ -73,9 +73,10 @@ import { callBranchWithoutVariable } from "./component/BranchEvent";
 import LogRocket from "@logrocket/react-native";
 interface Props {
   navigation: any;
+  route: any;
 }
 
-const SignInScreen: React.FC<Props> = ({ navigation }) => {
+const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
   const [PVisible, setPVisible] = useState(true);
   const language = useRecoilValue(LanguageData);
   const passwordRef = useRef<HTMLButtonElement>(null);
@@ -131,7 +132,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
           let token = await AccessToken.getCurrentAccessToken();
           const response = await fetch(
             "https://graph.facebook.com/v2.5/me?fields=id,email,name,friends&access_token=" +
-              token?.accessToken
+            token?.accessToken
           );
           User = await response.json();
           setEmail(User?.email);
@@ -708,6 +709,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
           keyboardShouldPersistTaps="handled"
           bounces={false}
         >
+          {!route?.params?.backiconprops ?
           <TouchableOpacity
             style={{ paddingHorizontal: 8 }}
             onPress={() => navigation.pop()}
@@ -717,7 +719,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
               size={30}
               color={Colors.black}
             />
-          </TouchableOpacity>
+          </TouchableOpacity> : <></>}
           <TitleText style={styles.WelcomText}>
             {LanguageTranslation("WELCOME", language)}
           </TitleText>

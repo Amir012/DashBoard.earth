@@ -39,7 +39,7 @@ const DefaultUserModal: React.FC<Props> = ({
   const handlesubmit = async () => {
     await AsyncStorage.removeItem("USER_INFO");
     await AsyncStorage.removeItem(ACCESS_TOKEN);
-    navigation.replace("SignIn");
+    navigation.replace("SignIn",{backiconprops:true});
   };
 
   return (
