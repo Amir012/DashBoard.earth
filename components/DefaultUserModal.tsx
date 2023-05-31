@@ -36,6 +36,11 @@ const DefaultUserModal: React.FC<Props> = ({
     await AsyncStorage.removeItem(ACCESS_TOKEN);
     navigation.replace("SignUpSocialScreen");
   };
+  const handlesubmit = async () => {
+    await AsyncStorage.removeItem("USER_INFO");
+    await AsyncStorage.removeItem(ACCESS_TOKEN);
+    navigation.replace("SignIn");
+  };
 
   return (
     <Modal isVisible={isVisible}>
@@ -63,9 +68,14 @@ const DefaultUserModal: React.FC<Props> = ({
             {LanguageTranslation("LOGIN_POP_UP_CTA", language)}
           </Text>
         </TouchableOpacity>
-        <TouchableOpacity activeOpacity={0.6} style={{ paddingVertical: 15 }}>
+        <TouchableOpacity
+          onPress={handlesubmit}
+          activeOpacity={0.6}
+          style={{ paddingVertical: 15 }}
+        >
           <Text style={styles.loginbutton}>
-            {LanguageTranslation("LOGIN_POP_UP_SUB_TEXT", language)}
+            {LanguageTranslation("LOGIN_POP_UP_SUB_TEXT", language)}{" "}
+            <Text> </Text>
             <Text style={{ textDecorationLine: "underline" }}>
               {LanguageTranslation("LOGIN_POP_UP_LOG_IN", language)}
             </Text>
