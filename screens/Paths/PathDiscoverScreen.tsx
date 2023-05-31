@@ -382,7 +382,7 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
           onPress={() => {
             if(global.seeAll===true){
               navigation.navigate("ActionFirstScreen")
-              global.seeAll===false;
+              global.seeAll=false;
             }
             else{
               navigation.navigate("MyDashboard");
