@@ -71,6 +71,7 @@ import { actionItemAnalytics } from "./component/AnalyticsFunction";
 import { callBranchWithoutVariable } from "./component/BranchEvent";
 import HeaderLanguage from "components/HeaderLanguage";
 import SelectLanguageModal from "components/SelectLanguageModal";
+import { Ionicons } from "@expo/vector-icons";
 interface Props {
   navigation: any;
   route: any;
@@ -736,10 +737,18 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
     <View style={{ flexGrow: 1, backgroundColor: Colors.warmNeutralGround }}>
       <View
         style={styles.LaSignupMainSocial}
-      // bounces={false}
-      // showsVerticalScrollIndicator={false}
       >
-        <View style={{ marginHorizontal: 26 }}>
+        <View style={{ marginHorizontal: 26,display:"flex",flexDirection:"row",justifyContent:"space-between" }}>
+        <TouchableOpacity
+            style={{}}
+            onPress={() => navigation.replace("AnonymousLogin")}
+          >
+            <Ionicons
+              name="chevron-back-sharp"
+              size={30}
+              color={Colors.black}
+            />
+          </TouchableOpacity>
           <HeaderLanguage
             right
             title={"DASHBOARD.EARTH"}
