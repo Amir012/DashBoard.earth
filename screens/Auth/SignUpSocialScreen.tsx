@@ -636,7 +636,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
             let token = await AccessToken.getCurrentAccessToken();
             const response = await fetch(
               "https://graph.facebook.com/v2.5/me?fields=id,email,name,first_name,last_name,friends&access_token=" +
-                token?.accessToken
+              token?.accessToken
             );
             const JSON = await response.json();
             User = JSON;
@@ -733,11 +733,11 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   return (
-    <View style={{ flex: 1, backgroundColor: Colors.warmNeutralGround }}>
-      <ScrollView
+    <View style={{ flexGrow: 1, backgroundColor: Colors.warmNeutralGround }}>
+      <View
         style={styles.LaSignupMainSocial}
-        bounces={false}
-        showsVerticalScrollIndicator={false}
+      // bounces={false}
+      // showsVerticalScrollIndicator={false}
       >
         <View style={{ marginHorizontal: 26 }}>
           <HeaderLanguage
@@ -833,7 +833,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         <View>
           {Constants?.manifest2?.extra?.expoClient?.extra?.API_URL ===
             "https://api.stage.dbe.la/graphql" ||
-          Constants?.manifest?.extra?.API_URL ===
+            Constants?.manifest?.extra?.API_URL ===
             "https://api.stage.dbe.la/graphql" ? (
             <Text style={styles.titleText}>
               Stage-DB Sprint39 {new Date().toDateString()}
@@ -853,27 +853,27 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         <Text onPress={handleTermsPress} style={styles.LaSignupLinkText1}>
           {LanguageTranslation("T&C", language)}
         </Text>
-
-        <View
-          style={{
-            marginTop: 20,
-            width: "100%",
-            height: 300,
-          }}
+      </View>
+      <View
+        style={{
+          position: "absolute",
+          bottom: 0,
+          height: 250,
+          width: "100%",
+        }}
+      >
+        <ImageBackground
+          resizeMode="cover"
+          style={{ height: 300 }}
+          source={require("../../assets/images/signUpBG.png")}
+        />
+        <RegularText
+          onPress={() => navigation.navigate("SignIn")}
+          style={styles.alreadyAccount}
         >
-          <ImageBackground
-            resizeMode="cover"
-            style={{ height: 300 }}
-            source={require("../../assets/images/signUpBG.png")}
-          />
-          <RegularText
-            onPress={() => navigation.navigate("SignIn")}
-            style={styles.alreadyAccount}
-          >
-            {LanguageTranslation("SIGN_UP_ALREADY_LOG_IN", language)}
-          </RegularText>
-        </View>
-      </ScrollView>
+          {LanguageTranslation("SIGN_UP_ALREADY_LOG_IN", language)}
+        </RegularText>
+      </View>
     </View>
   );
 };

@@ -600,7 +600,6 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
       setactionSelected(false)
       setAnonymousModal(true);
     } else {
-      console.log(global.previous_screen);
       setLoader(true);
       SetuserActionState(false);
       isCheckUserActionState(false);

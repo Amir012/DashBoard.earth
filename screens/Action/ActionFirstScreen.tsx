@@ -195,8 +195,7 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
     } else {
       return loading;
     }
-  };
-
+  };  
   return (
     <View style={styles.morePathMain}>
       <View style={{ marginTop: 35 }}>
@@ -244,6 +243,7 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
                 navigation.navigate("PathDiscoverScreen", {
                   switchTab: true,
                 });
+                global.seeAll=true;
               }}
             >
               {LanguageTranslation("HOME_VIEWALL_BUTTON", language)}

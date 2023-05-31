@@ -9,7 +9,9 @@ let onBoardingFlow = false;
 let onBoardingNotification = false;
 let Programsdetail_navigation = "";
 let deepLinkFollow = false;
+let seeAll = false;
 
+exports.seeAll = seeAll;
 exports.Programsdetail_navigation = Programsdetail_navigation;
 exports.navigation_tap = navigation_tap;
 exports.previous_screen = previous_screen;
