@@ -618,6 +618,25 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   };
 
+  const handleActionNavigation = () => {
+    const TrackactionIdData = allDefaultActionList?.trackActions?.nodes?.find(
+      (item: any) => item?.actionId == ParamsList?.actionId
+    );
+    if (TrackactionIdData) {
+      global.navigation_tap = "HomeScreen";
+      deepLinkActionScreen(TrackactionIdData?.track?.name);
+      navigation.navigate("ActionScreen", {
+        trackTitle: TrackactionIdData?.track?.name,
+        id: ParamsList?.actionId,
+        trackId: TrackactionIdData?.trackId,
+        dataTags: trackNameData?.track?.dataTags,
+        deepLinkData: "",
+      });
+      SetBranchDeepLink(true);
+      return;
+    }
+  };
+
   useEffect(() => {
     if (hasBranchDeepLinkValue === false && global.deepLinkFollow === false) {
       if (ParamsList?.orgHomePage && ParamsList?.trackId && userTracksData) {
@@ -626,22 +645,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
         );
         if (trackIdExist) {
           if (ParamsList?.actionId) {
-            const TrackactionIdData =
-              allDefaultActionList?.trackActions?.nodes?.find(
-                (item: any) => item?.actionId == ParamsList?.actionId
-              );
-            if (TrackactionIdData) {
-              global.navigation_tap = "HomeScreen";
-              deepLinkActionScreen(TrackactionIdData?.track?.name);
-              navigation.navigate("ActionScreen", {
-                trackTitle: TrackactionIdData?.track?.name,
-                id: ParamsList?.actionId,
-                trackId: TrackactionIdData?.trackId,
-                dataTags: trackNameData?.track?.dataTags,
-                deepLinkData: "",
-              });
-              SetBranchDeepLink(true);
-            }
+            handleActionNavigation();
           } else {
             deepLinkToPathDetail(trackIdExist?.track?.name);
             global.navigation_tap = "HomeScreen";
@@ -686,23 +690,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
           onboardingToPathAnalytic(trackNameData?.track?.name);
           if (!tracksId) {
             if (ParamsList?.actionId && allDefaultActionList) {
-              const TrackactionIdData =
-                allDefaultActionList?.trackActions?.nodes?.find(
-                  (item: any) => item?.actionId == ParamsList?.actionId
-                );
-              if (TrackactionIdData) {
-                global.navigation_tap = "HomeScreen";
-                deepLinkActionScreen(TrackactionIdData?.track?.name);
-                navigation.navigate("ActionScreen", {
-                  trackTitle: TrackactionIdData?.track?.name,
-                  id: ParamsList?.actionId,
-                  trackId: TrackactionIdData?.trackId,
-                  dataTags: trackNameData?.track?.dataTags,
-                  deepLinkData: "",
-                });
-                SetBranchDeepLink(true);
-                return;
-              }
+              handleActionNavigation();
             } else {
               unavialablePathAnalytic(trackNameData?.track?.name);
               setTrackExist(true);
@@ -711,22 +699,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
           } else if (userTracksData && trackNameData) {
             if (trackIdExist) {
               if (ParamsList?.actionId && allDefaultActionList) {
-                const TrackactionIdData =
-                  allDefaultActionList?.trackActions?.nodes?.find(
-                    (item: any) => item?.actionId == ParamsList?.actionId
-                  );
-                if (TrackactionIdData) {
-                  global.navigation_tap = "HomeScreen";
-                  deepLinkActionScreen(TrackactionIdData?.track?.name);
-                  navigation.navigate("ActionScreen", {
-                    trackTitle: TrackactionIdData?.track?.name,
-                    id: ParamsList?.actionId,
-                    trackId: TrackactionIdData?.trackId,
-                    dataTags: trackNameData?.track?.dataTags,
-                    deepLinkData: "",
-                  });
-                  SetBranchDeepLink(true);
-                }
+                handleActionNavigation();
               } else {
                 deepLinkToPathDetail(trackIdExist?.track?.name);
                 global.navigation_tap = "HomeScreen";
@@ -744,16 +717,20 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
                 SetBranchDeepLink(true);
               }
             } else if (tracksId) {
-              deepLinkPathPreview(tracksId?.name);
-              navigation.replace("Root", {
-                screen: "Me",
-                params: {
-                  screen: "PathDiscoverScreen",
+              if (ParamsList?.actionId && allDefaultActionList) {
+                handleActionNavigation();
+              } else {
+                deepLinkPathPreview(tracksId?.name);
+                navigation.replace("Root", {
+                  screen: "Me",
                   params: {
-                    switchTab: true,
+                    screen: "PathDiscoverScreen",
+                    params: {
+                      switchTab: true,
+                    },
                   },
-                },
-              });
+                });
+              }
             }
           }
         }
