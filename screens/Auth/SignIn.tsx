@@ -240,7 +240,6 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
       );
       navigation?.replace("SignUpSocialScreen");
     }
-    console.log(socialLoginError);
   }, [socialLoginError]);
 
   const reloadingFalse = () => {

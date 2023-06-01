@@ -109,7 +109,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
 
       <TouchableOpacity
         onPress={() => {
-          navigation.navigate("SignIn", {backIcon: true});
+          navigation.navigate("SignIn", { backIcon: true });
           analytics.track("get_started_clicked");
           Segment?.cio?.trackAnonymous({
             name: "get_started_clicked",
@@ -143,12 +143,28 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
           style={{ height: 300 }}
           source={require("../../assets/images/signUpBG.png")}
         >
-          <Text
-            onPress={() => handleTermsPress()}
-            style={[styles.termCondition]}
+          <View
+            style={{
+              position: "absolute",
+              bottom: 80,
+              paddingHorizontal: 60,
+              alignSelf: "center",
+            }}
           >
-            {LanguageTranslation("email_password_terms", language)}
-          </Text>
+            <Text numberOfLines={2} style={[styles.termCondition]}>
+              {LanguageTranslation("email_password_terms", language)}
+            </Text>
+            <Text
+              numberOfLines={2}
+              onPress={handleTermsPress}
+              style={[
+                styles.termCondition,
+                { textDecorationLine: "underline" },
+              ]}
+            >
+              {LanguageTranslation("T&C", language)}
+            </Text>
+          </View>
         </ImageBackground>
       </View>
     </View>

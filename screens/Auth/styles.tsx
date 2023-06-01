@@ -405,7 +405,7 @@ export const styles = StyleSheet.create({
     textAlign: "center",
     alignSelf: "center",
     position: "absolute",
-    bottom: 80,
+    bottom: 60,
     color: Colors.white,
     marginVertical: 10,
   },
@@ -647,6 +647,12 @@ export const styles = StyleSheet.create({
     marginTop: 32,
   },
   termCondition: {
+    color: Colors.warmNeutralGround,
+    ...Typography.Individualdescription,
+    alignSelf: "center",
+    textAlign: "center",
+  },
+  termConditionLink: {
     position: "absolute",
     bottom: 80,
     color: Colors.warmNeutralGround,
