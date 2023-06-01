@@ -109,7 +109,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
 
       <TouchableOpacity
         onPress={() => {
-          navigation.navigate("SignIn");
+          navigation.navigate("SignIn", {backIcon: true});
           analytics.track("get_started_clicked");
           Segment?.cio?.trackAnonymous({
             name: "get_started_clicked",

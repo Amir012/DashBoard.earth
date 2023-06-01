@@ -697,6 +697,14 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
     })();
   }, [loginResponseSimple, socialLoginResponse]);
 
+  const handleBakc = () =>{
+    if(route?.params?.backIcon){
+      navigation.pop()
+    }else{
+      navigation.replace('AnonymousLogin');
+    }
+  }
+
   return (
     <View style={[styles.SignIncontainer]}>
       <KeyboardAvoidingView
@@ -709,17 +717,16 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
           keyboardShouldPersistTaps="handled"
           bounces={false}
         >
-          {!route?.params?.backiconprops ?
           <TouchableOpacity
             style={{ paddingHorizontal: 8 }}
-            onPress={() => navigation.pop()}
+            onPress={handleBakc}
           >
             <Ionicons
               name="chevron-back-sharp"
               size={30}
               color={Colors.black}
             />
-          </TouchableOpacity> : <></>}
+          </TouchableOpacity>
           <TitleText style={styles.WelcomText}>
             {LanguageTranslation("WELCOME", language)}
           </TitleText>
