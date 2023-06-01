@@ -631,6 +631,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
                 (item: any) => item?.actionId == ParamsList?.actionId
               );
             if (TrackactionIdData) {
+              global.navigation_tap = "HomeScreen";
               deepLinkActionScreen(TrackactionIdData?.track?.name);
               navigation.navigate("ActionScreen", {
                 trackTitle: TrackactionIdData?.track?.name,
@@ -690,6 +691,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
                   (item: any) => item?.actionId == ParamsList?.actionId
                 );
               if (TrackactionIdData) {
+                global.navigation_tap = "HomeScreen";
                 deepLinkActionScreen(TrackactionIdData?.track?.name);
                 navigation.navigate("ActionScreen", {
                   trackTitle: TrackactionIdData?.track?.name,
@@ -714,6 +716,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
                     (item: any) => item?.actionId == ParamsList?.actionId
                   );
                 if (TrackactionIdData) {
+                  global.navigation_tap = "HomeScreen";
                   deepLinkActionScreen(TrackactionIdData?.track?.name);
                   navigation.navigate("ActionScreen", {
                     trackTitle: TrackactionIdData?.track?.name,
@@ -764,6 +767,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
             (item: any) => item?.actionId == ParamsList?.actionId
           );
         if (TrackactionIdData) {
+          global.navigation_tap = "HomeScreen";
           deepLinkActionScreen(TrackactionIdData?.track?.name);
           navigation.navigate("ActionScreen", {
             trackTitle: TrackactionIdData?.track?.name,
