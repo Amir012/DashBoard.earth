@@ -649,7 +649,7 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
         await AsyncStorage.setItem("USER_ID", userId);
         await AsyncStorage.setItem("ADDRESS", "true");
         await AsyncStorage.setItem("USER_EMAIL", email);
-        if(email === "Joris+1001@dashboard.earth" && password === "rfhbHFRV@8GEz5"){
+        if(email?.toLowerCase() === "joris+1001@dashboard.earth"){
           await AsyncStorage.setItem("USER_INFO", "defaultUser");
         }
         const localStoreLanguage = await AsyncStorage.getItem("Language");
