@@ -91,6 +91,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
   const [email, setEmail] = useState("");
   const [defaultLanguage, setDefaultLanguage] = useState();
   const setPartnerTrackAvaiable = useSetRecoilState(partnerTrackAvaiable);
+  const [signUpSuccessCalled, setSignUpSuccessCalled] = useState(false);
   const setUserSavedLocationWithBound = useSetRecoilState(
     UserSavedLocationWithBound
   );
@@ -427,6 +428,10 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
     firstName: any,
     lastName: any
   ) => {
+    if (signUpSuccessCalled) {
+      return; // Exit the function if it has already been called
+    }
+    setSignUpSuccessCalled(true);
     (async () => {
       if (response) {
         const { userId, accessToken } =
