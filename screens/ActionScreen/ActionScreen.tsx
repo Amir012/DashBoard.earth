@@ -683,7 +683,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const handlePressBack = () => {
-    setbackDisable(true);
+    // setbackDisable(true);
     if (latest === true) {
       setSavedActionsTab(false);
       setActionsTab(true);
@@ -702,8 +702,8 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         trackItem: deepLinkData,
       });
     }
-    if (route?.params?.screen === "HomeScreen"){
-      navigation.navigate("Root")
+    if (route?.params?.screen){
+      navigation.navigate("Home")
     } else {
       navigation.goBack();
     }
@@ -1060,7 +1060,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         title={""}
         isSaved={userActionSaveId !== null}
         saveDisabled={saving || deletingSave}
-        backDisable={backDisable}
+        // backDisable={backDisable}
         navigation={navigation}
         onPressBack={handlePressBack}
         onPressSave={handlePressSave}

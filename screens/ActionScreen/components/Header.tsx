@@ -19,7 +19,7 @@ interface Props {
   onPressSave: () => void;
   onPressShare: () => void;
   right: any;
-  backDisable: any;
+  // backDisable: any;
   navigation: any;
 }
 
@@ -31,7 +31,7 @@ const Header: React.FC<Props> = ({
   onPressSave,
   onPressShare,
   right,
-  backDisable,
+  // backDisable,
   navigation,
 }) => {
   const [anonymousUser, setanonymousUser] = useState<any>();
@@ -81,7 +81,7 @@ const Header: React.FC<Props> = ({
         <View style={styles.buttonsWrapper}>
           <TouchableOpacity
             style={styles.button}
-            disabled={backDisable}
+            // disabled={backDisable}
             onPress={onPressBack}
           >
             <Ionicons
