@@ -1,5 +1,3 @@
-
-
 import Colors from "constants/Colors";
 import Typography from "constants/Typography";
 import { StyleSheet } from "react-native";
@@ -376,7 +374,7 @@ export const styles = StyleSheet.create({
   },
   //SignupSocialEmail
   containerSignupSocialEmail: {
-    justifyContent:'space-around',
+    justifyContent: "space-around",
     backgroundColor: Colors.warmNeutralGround,
     flexGrow: 1,
   },
@@ -446,6 +444,11 @@ export const styles = StyleSheet.create({
     ...Typography.Individualdescription,
     alignSelf: "center",
     textAlign: "center",
+  },
+  login_link_AnonymousUser_modal: {
+    borderBottomWidth: 1,
+    paddingBottom: 1,
+    borderBottomColor: Colors.black,
   },
   termConditionLink: {
     position: "absolute",

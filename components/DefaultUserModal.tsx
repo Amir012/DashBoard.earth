@@ -71,14 +71,27 @@ const DefaultUserModal: React.FC<Props> = ({
         <TouchableOpacity
           onPress={handlesubmit}
           activeOpacity={0.6}
-          style={{ paddingVertical: 15 }}
+          style={{
+            paddingVertical: 15,
+          }}
         >
-          <Text style={styles.loginbutton}>
-            {`${LanguageTranslation("LOGIN_POP_UP_SUB_TEXT", language)}  `}
-            <Text style={{ textDecorationLine: "underline" }}>
-              {LanguageTranslation("LOGIN_POP_UP_LOG_IN", language)}
-            </Text>
-          </Text>
+          <View
+            style={{
+              flexDirection: "row",
+              alignSelf: "center",
+            }}
+          >
+            <View>
+              <Text style={styles.loginbutton}>
+                {`${LanguageTranslation("LOGIN_POP_UP_SUB_TEXT", language)}  `}
+              </Text>
+            </View>
+            <View style={styles.login_link_AnonymousUser_modal}>
+              <Text style={styles.loginbutton}>
+                {LanguageTranslation("LOGIN_POP_UP_LOG_IN", language)}
+              </Text>
+            </View>
+          </View>
         </TouchableOpacity>
       </View>
     </Modal>
@@ -106,7 +119,7 @@ const styles = StyleSheet.create({
     borderTopLeftRadius: 25,
     borderBottomRightRadius: 25,
   },
-  ActionClose: { alignSelf: "flex-end", marginTop: 8},
+  ActionClose: { alignSelf: "flex-end", marginTop: 8 },
   Cross: {
     paddingHorizontal: 20,
     fontSize: 20,
@@ -138,5 +151,10 @@ const styles = StyleSheet.create({
     textAlign: "center",
     ...Typography.MeTabModal,
     color: Colors.warmNeutralGround,
+  },
+  login_link_AnonymousUser_modal: {
+    borderBottomWidth: 1,
+    paddingBottom: 1,
+    borderBottomColor: Colors.warmNaturalType,
   },
 });
