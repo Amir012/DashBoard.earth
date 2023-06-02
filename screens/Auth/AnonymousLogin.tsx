@@ -127,7 +127,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
             }}
           >
             <Text style={{ ...Typography.hyperLinkSmall }}>
-              {LanguageTranslation("ONBOARDING_WELCOME_SIGNED_UP", language)}
+              {`${LanguageTranslation("ONBOARDING_WELCOME_SIGNED_UP", language)}  `}
             </Text>
             <View style={styles.login_link_AnonymousUser_modal}>
               <Text>{LanguageTranslation("LOG_IN", language)}</Text>
