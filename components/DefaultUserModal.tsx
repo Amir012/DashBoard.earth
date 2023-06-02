@@ -74,8 +74,7 @@ const DefaultUserModal: React.FC<Props> = ({
           style={{ paddingVertical: 15 }}
         >
           <Text style={styles.loginbutton}>
-            {LanguageTranslation("LOGIN_POP_UP_SUB_TEXT", language)}{" "}
-            <Text> </Text>
+            {`${LanguageTranslation("LOGIN_POP_UP_SUB_TEXT", language)}  `}
             <Text style={{ textDecorationLine: "underline" }}>
               {LanguageTranslation("LOGIN_POP_UP_LOG_IN", language)}
             </Text>

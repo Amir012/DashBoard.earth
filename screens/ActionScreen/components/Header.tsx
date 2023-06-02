@@ -50,11 +50,7 @@ const Header: React.FC<Props> = ({
   const insets = useSafeAreaInsets();
 
   const onPressShareFunction = () => {
-    if (anonymousUser !== null) {
-      setmeTabModal(true);
-    } else {
       onPressShare();
-    }
   };
   const onPressSaveFunction = () => {
     if (anonymousUser !== null) {

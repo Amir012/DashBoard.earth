@@ -582,6 +582,7 @@ export const styles = StyleSheet.create({
   },
   //SignupSocialEmail
   containerSignupSocialEmail: {
+    justifyContent:'space-around',
     backgroundColor: Colors.warmNeutralGround,
     flexGrow: 1,
   },

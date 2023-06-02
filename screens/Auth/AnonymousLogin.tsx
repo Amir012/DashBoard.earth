@@ -68,7 +68,8 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
       });
   };
   return (
-    <ScrollView style={styles.containerSignupSocialEmail} scrollEnabled={false}>
+    <View style={styles.containerSignupSocialEmail}>
+      <View>
       <View style={styles.LanguageContainer}>
         <HeaderLanguage
           right
@@ -87,6 +88,8 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
         source={require("../../assets/images/DBE_Logo.png")}
         style={styles.LogoDefault}
       />
+      </View>
+      <View>
       <View style={styles.textView}>
         <Text style={styles.WelcomeText}>
           {LanguageTranslation("ONBOARDING_WELCOME_TITLE", language) ||
@@ -130,6 +133,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
           </Text>
         </Text>
       </TouchableOpacity>
+      </View>
       <View
         style={{
           marginTop: 80,
@@ -166,7 +170,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
           </View>
         </ImageBackground>
       </View>
-    </ScrollView>
+    </View>
   );
 };
 
