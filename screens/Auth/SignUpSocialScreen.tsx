@@ -739,7 +739,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   return (
-    <View style={{ flexGrow: 1, backgroundColor: Colors.warmNeutralGround }}>
+    <ScrollView style={{ flexGrow: 1, backgroundColor: Colors.warmNeutralGround }}>
       <View
         style={styles.LaSignupMainSocial}
       >
@@ -871,8 +871,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
       </View>
       <View
         style={{
-          position: "absolute",
-          bottom: 0,
+          marginTop: 20,
           height: 250,
           width: "100%",
         }}
@@ -889,7 +888,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           {LanguageTranslation("SIGN_UP_ALREADY_LOG_IN", language)}
         </RegularText>
       </View>
-    </View>
+    </ScrollView>
   );
 };
 
