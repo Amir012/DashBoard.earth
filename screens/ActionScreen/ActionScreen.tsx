@@ -264,7 +264,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
             step?.itemType?.slug?.trim() != "action-congratulation-impact" &&
             step?.itemType?.slug?.trim() != "notification-request" &&
             step?.itemType?.slug?.trim() !=
-              "action-congratulation-impact-you-screen" &&
+            "action-congratulation-impact-you-screen" &&
             step?.itemOrder !== 0 &&
             step?.itemOrder !== null
           ) {
@@ -402,7 +402,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
           if (
             objectArrayList?.length > 0 &&
             objectArrayList?.length >
-              InCompleteuserActionsData?.userActions?.nodes?.length
+            InCompleteuserActionsData?.userActions?.nodes?.length
           ) {
             objectArrayList?.map((item: any) => {
               createUserAction(item);
@@ -701,6 +701,9 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         trackId: deepLinkData?.id,
         trackItem: deepLinkData,
       });
+    }
+    if (route?.params?.screen === "HomeScreen"){
+      navigation.navigate("Root")
     } else {
       navigation.goBack();
     }
