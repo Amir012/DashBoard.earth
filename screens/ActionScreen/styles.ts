@@ -173,7 +173,6 @@ export const styles = StyleSheet.create({
     width: "100%",
     display: "flex",
     alignSelf: "center",
-    paddingVertical: 10,
     borderTopLeftRadius: 25,
     borderBottomRightRadius: 25,
   },

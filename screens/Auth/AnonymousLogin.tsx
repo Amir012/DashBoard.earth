@@ -68,7 +68,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
       });
   };
   return (
-    <View style={styles.containerSignupSocialEmail}>
+    <ScrollView style={styles.containerSignupSocialEmail} scrollEnabled={false}>
       <View style={styles.LanguageContainer}>
         <HeaderLanguage
           right
@@ -132,8 +132,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
       </TouchableOpacity>
       <View
         style={{
-          position: "absolute",
-          bottom: 0,
+          marginTop: 80,
           height: 300,
           width: "100%",
         }}
@@ -167,7 +166,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
           </View>
         </ImageBackground>
       </View>
-    </View>
+    </ScrollView>
   );
 };
 

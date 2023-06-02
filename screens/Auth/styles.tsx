@@ -238,7 +238,7 @@ export const styles = StyleSheet.create({
   button: {
     marginTop: 26,
     marginHorizontal: 15,
-    backgroundColor: Colors.activeButtonColor,
+    backgroundColor: Colors.lightGreen,
   },
   buttonSocialLoginStyle: {
     marginTop: 20,
@@ -255,12 +255,12 @@ export const styles = StyleSheet.create({
   logoContainer: {
     justifyContent: "center",
     alignSelf: "center",
-    marginBottom: 30,
+    marginBottom: 12,
     marginTop: -15,
   },
   Main_Logo: {
-    height: 70,
-    width: 70,
+    height: 65,
+    width: 65,
   },
   buttonText: {
     ...Typography.ButtonCopy,
@@ -287,7 +287,7 @@ export const styles = StyleSheet.create({
     color: Colors.primaryGround900,
   },
   headerTextSignUp: {
-    ...Typography.ButtonCopy,
+    ...Typography.Lato_700Bold,
     alignSelf: "center",
     marginVertical: 20,
     paddingHorizontal: 20,

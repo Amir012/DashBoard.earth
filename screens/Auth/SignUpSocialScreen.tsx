@@ -776,6 +776,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
 
         <TitleText
           style={{
+            textTransform: 'none',
             alignSelf: "center",
             color: Colors.mainlyGreen,
           }}

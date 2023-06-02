@@ -123,6 +123,11 @@ export default {
     lineHeight: 18,
     letterSpacing: 2,
   },
+  Lato_700Bold: {
+    fontSize: 15,
+    fontFamily: "Lato_700Bold",
+    lineHeight: 20,
+  },
   InvalidEntry: {
     fontSize: 14,
     fontFamily: "Lato_700Bold",
