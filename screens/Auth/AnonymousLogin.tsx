@@ -70,69 +70,70 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
   return (
     <View style={styles.containerSignupSocialEmail}>
       <View>
-      <View style={styles.LanguageContainer}>
-        <HeaderLanguage
-          right
-          title={"DASHBOARD.EARTH"}
-          onPressLangugae={handleLanguage}
+        <View style={styles.LanguageContainer}>
+          <HeaderLanguage
+            right
+            title={"DASHBOARD.EARTH"}
+            onPressLangugae={handleLanguage}
+          />
+          <SelectLanguageModal
+            Visibility={languageSelection}
+            Navigation={navigation}
+            onPressBack={() => {
+              setLanguageSelection(false);
+            }}
+          />
+        </View>
+        <Image
+          source={require("../../assets/images/DBE_Logo.png")}
+          style={styles.LogoDefault}
         />
-        <SelectLanguageModal
-          Visibility={languageSelection}
-          Navigation={navigation}
-          onPressBack={() => {
-            setLanguageSelection(false);
-          }}
-        />
-      </View>
-      <Image
-        source={require("../../assets/images/DBE_Logo.png")}
-        style={styles.LogoDefault}
-      />
       </View>
       <View>
-      <View style={styles.textView}>
-        <Text style={styles.WelcomeText}>
-          {LanguageTranslation("ONBOARDING_WELCOME_TITLE", language) ||
-            "Welcome to Dashboard.Earth"}
-        </Text>
-        <Text style={[styles.findText, styles.findInertext]}>
-          {LanguageTranslation("ONBOARDING_WELCOME_SUBTITLE", language) ||
-            "Find climate actions with rewards and incentives in your area."}
-        </Text>
-      </View>
-      <TouchableOpacity
-        onPress={() => handleSignin()}
-        activeOpacity={0.6}
-        style={styles.StartedButton}
-      >
-        <Text style={styles.StartedButtonText}>
-          {LanguageTranslation("ONBOARDING_WELCOME_CTA", language)}
-        </Text>
-      </TouchableOpacity>
+        <View style={styles.textView}>
+          <Text style={styles.WelcomeText}>
+            {LanguageTranslation("ONBOARDING_WELCOME_TITLE", language) ||
+              "Welcome to Dashboard.Earth"}
+          </Text>
+          <Text style={[styles.findText, styles.findInertext]}>
+            {LanguageTranslation("ONBOARDING_WELCOME_SUBTITLE", language) ||
+              "Find climate actions with rewards and incentives in your area."}
+          </Text>
+        </View>
+        <TouchableOpacity
+          onPress={() => handleSignin()}
+          activeOpacity={0.6}
+          style={styles.StartedButton}
+        >
+          <Text style={styles.StartedButtonText}>
+            {LanguageTranslation("ONBOARDING_WELCOME_CTA", language)}
+          </Text>
+        </TouchableOpacity>
 
-      <TouchableOpacity
-        onPress={() => {
-          navigation.navigate("SignIn", { backIcon: true });
-          analytics.track("get_started_clicked");
-          Segment?.cio?.trackAnonymous({
-            name: "get_started_clicked",
-          });
-        }}
-        activeOpacity={0.6}
-        style={styles.loginButton}
-      >
-        <Text style={{ ...Typography.hyperLinkSmall }}>
-          {LanguageTranslation("ONBOARDING_WELCOME_SIGNED_UP", language)}
-          <Text> </Text>
-          <Text
+        <TouchableOpacity
+          onPress={() => {
+            navigation.navigate("SignIn", { backIcon: true });
+            analytics.track("get_started_clicked");
+            Segment?.cio?.trackAnonymous({
+              name: "get_started_clicked",
+            });
+          }}
+          activeOpacity={0.6}
+          style={styles.loginButton}
+        >
+          <View
             style={{
-              textDecorationLine: "underline",
+              flexDirection: "row",
             }}
           >
-            {LanguageTranslation("LOG_IN", language)}
-          </Text>
-        </Text>
-      </TouchableOpacity>
+            <Text style={{ ...Typography.hyperLinkSmall }}>
+              {LanguageTranslation("ONBOARDING_WELCOME_SIGNED_UP", language)}
+            </Text>
+            <View style={styles.login_link_AnonymousUser_modal}>
+              <Text>{LanguageTranslation("LOG_IN", language)}</Text>
+            </View>
+          </View>
+        </TouchableOpacity>
       </View>
       <View
         style={{
