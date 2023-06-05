@@ -778,7 +778,7 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
               disabled={false}
             />
           ) : null}
-          <Text style={styles.orCenterText}>- or -</Text>
+          <Text style={styles.orCenterText}></Text>
           <Input
             right={<TextInput.Icon name={"email"} color={Colors.iconGray} />}
             label={LanguageTranslation("EMAIL", language)}
@@ -827,7 +827,7 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
             onPress={() => navigation.replace("SignUpSocialScreen")}
             style={styles.notHaveAccount}
           >
-            {`Don’t have an account? Sign up`}
+            {`Don’t have an account?  Sign up`}
           </RegularText>
         </ScrollView>
       </KeyboardAvoidingView>

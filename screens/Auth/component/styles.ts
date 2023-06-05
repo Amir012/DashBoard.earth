@@ -5,7 +5,7 @@ import { StyleSheet } from 'react-native';
 export const styles = StyleSheet.create({
   ForgotLink: {
     color: Colors.tagText,
-    marginTop: 20,
+    marginTop: 10,
     marginHorizontal:15
   },
   underline: {

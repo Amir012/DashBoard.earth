@@ -26,7 +26,7 @@ export const styles = StyleSheet.create({
     flexGrow: 1,
   },
   button: {
-    marginTop: 26,
+    marginTop: 36,
     marginHorizontal: 15,
     backgroundColor: Colors.lightGreen,
   },
@@ -61,13 +61,14 @@ export const styles = StyleSheet.create({
   orCenterText: {
     ...Typography.memberNumbers,
     alignSelf: "center",
-    marginTop: 40,
+    marginTop: 25,
     marginBottom: 20,
     color: Colors.primaryGround900,
   },
   WelcomText: {
     ...Typography.OnboardingType,
     alignSelf: "center",
+    textTransform:'none',
     marginTop: 10,
     color: Colors.primaryGround900,
   },
