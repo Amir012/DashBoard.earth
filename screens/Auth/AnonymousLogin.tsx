@@ -1,4 +1,4 @@
-import { Image, ImageBackground, ScrollView, Text, View } from "react-native";
+import { Dimensions, Image, ImageBackground, ScrollView, Text, View } from "react-native";
 import React, { useEffect, useState } from "react";
 import HeaderLanguage from "components/HeaderLanguage";
 import SelectLanguageModal from "components/SelectLanguageModal";
@@ -137,7 +137,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
       </View>
       <View
         style={{
-          marginBottom: -30,
+          marginTop: Dimensions.get('window').height > 800 ? 155 : 0,
           zIndex:-1,
           height: 300,
           width: "100%",

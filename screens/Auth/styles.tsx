@@ -373,7 +373,7 @@ export const styles = StyleSheet.create({
   },
   //SignupSocialEmail
   containerSignupSocialEmail: {
-    justifyContent: "space-around",
+    justifyContent: 'space-evenly',
     backgroundColor: Colors.warmNeutralGround,
     flexGrow: 1,
   },
@@ -394,7 +394,7 @@ export const styles = StyleSheet.create({
     marginTop: -20,
   },
   textView: {
-    marginTop: 45,
+    marginTop: 60,
     alignSelf: "center",
     paddingHorizontal: 16,
   },
@@ -437,7 +437,7 @@ export const styles = StyleSheet.create({
   },
   loginButton: {
     alignSelf: "center",
-    marginTop: 32,
+    marginTop: 52,
   },
   termCondition: {
     color: Colors.warmNeutralGround,
