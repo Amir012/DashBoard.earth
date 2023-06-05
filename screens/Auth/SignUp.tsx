@@ -392,20 +392,6 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
               color={Colors.primaryGround900}
             />
           </TouchableOpacity>
-          <View style={{ marginHorizontal: 26, marginTop: -20 }}>
-            <HeaderLanguage
-              right
-              title={"DASHBOARD.EARTH"}
-              onPressLangugae={handleLanguage}
-            />
-            <SelectLanguageModal
-              Visibility={languageSelection}
-              Navigation={navigation}
-              onPressBack={() => {
-                setLanguageSelection(false);
-              }}
-            />
-          </View>
           <View style={styles.logoContainer}>
             <Image
               source={require("../../assets/images/DBE_Logo.png")}
