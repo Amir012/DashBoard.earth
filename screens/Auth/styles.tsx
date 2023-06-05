@@ -171,7 +171,6 @@ export const styles = StyleSheet.create({
     marginHorizontal: 26,
     textAlign: "center",
     color: Colors.primaryGround900,
-    fontStyle: "italic",
     fontWeight: "bold",
   },
   LaSignupLinkText: {
