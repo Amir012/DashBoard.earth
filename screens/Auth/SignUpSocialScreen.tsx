@@ -7,6 +7,7 @@ import {
   Image,
   TouchableOpacity,
   ImageBackground,
+  Dimensions,
 } from "react-native";
 import LogRocket from "@logrocket/react-native";
 import Colors from "constants/Colors";
@@ -69,15 +70,15 @@ import {
 import { EsTermsURI, termsURI } from "services/links";
 import { actionItemAnalytics } from "./component/AnalyticsFunction";
 import { callBranchWithoutVariable } from "./component/BranchEvent";
-import HeaderLanguage from "components/HeaderLanguage";
-import SelectLanguageModal from "components/SelectLanguageModal";
 import { Ionicons } from "@expo/vector-icons";
 interface Props {
   navigation: any;
   route: any;
 }
-
 const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
+  const windowHeight = Dimensions.get('window').height;
+
+  console.log(windowHeight, " windowHeight");
   const language = useRecoilValue(LanguageData);
   const [loading, setLoading] = useState(false);
   const [socialLoginPlatform, setSocialLoginPlatform] = useState("");
@@ -602,7 +603,9 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           ParamsList?.trackId ||
           ParamsList?.actionId
         ) {
-          actionItemAnalytics(ParamsList, userId, userEmail, Segment);
+          if(SocialResponse?.socialSignon?.result?.isNewUser){
+            actionItemAnalytics(ParamsList, userId, userEmail, Segment);
+          }
         }
         if (localStoreLanguage) {
           Segment?.cio?.identify(userId, {
@@ -754,18 +757,6 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
               color={Colors.black}
             />
           </TouchableOpacity>
-          <HeaderLanguage
-            right
-            title={"DASHBOARD.EARTH"}
-            onPressLangugae={handleLanguage}
-          />
-          <SelectLanguageModal
-            Visibility={languageSelection}
-            Navigation={navigation}
-            onPressBack={() => {
-              setLanguageSelection(false);
-            }}
-          />
         </View>
         <View style={styles.logoContainer}>
           <Image
@@ -871,7 +862,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
       </View>
       <View
         style={{
-          marginTop: Platform.OS === 'android' ? 120 : 60,
+          marginTop: Dimensions.get('window').height > 810 ? Dimensions.get('window').height - 810 : 120,
           height: 250,
           width: "100%",
         }}

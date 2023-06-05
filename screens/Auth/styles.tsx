@@ -394,13 +394,14 @@ export const styles = StyleSheet.create({
     marginTop: -20,
   },
   textView: {
-    marginTop: 75,
+    marginTop: 45,
     alignSelf: "center",
     paddingHorizontal: 16,
   },
   WelcomeText: {
     ...Typography.HeadingLanding,
     textAlign: "center",
+    paddingTop:10,
     color: Colors.primaryGround900,
   },
   GuideForClimateText: {
@@ -446,7 +447,6 @@ export const styles = StyleSheet.create({
   },
   login_link_AnonymousUser_modal: {
     borderBottomWidth: 1,
-    paddingBottom: 1,
     borderBottomColor: Colors.black,
   },
   termConditionLink: {
