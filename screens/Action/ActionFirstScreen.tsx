@@ -244,6 +244,7 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
                 navigation.navigate("PathDiscoverScreen", {
                   switchTab: true,
                 });
+                global.modal_previous_screen="PathDiscoverScreen";
                 global.seeAll=true;
               }}
             >
