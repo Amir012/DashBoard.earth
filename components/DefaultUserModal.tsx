@@ -8,6 +8,9 @@ import { LanguageTranslation } from "utils/LanguageData";
 import { useRecoilValue } from "recoil";
 import { LanguageData } from "services/state";
 import { ACCESS_TOKEN } from "services/storage";
+import { analytics } from "services/analytics";
+import { useSegment } from "hooks/useSegment";
+import global from '../services/global'
 interface Props {
   isVisible: any;
   hide: any;
@@ -24,6 +27,7 @@ const DefaultUserModal: React.FC<Props> = ({
 }) => {
   const [anonymousUser, setanonymousUser] = useState<any>();
   const language = useRecoilValue(LanguageData);
+  const { Segment } = useSegment();
   useEffect(() => {
     (async () => {
       const userInfo = await AsyncStorage.getItem("USER_INFO");
@@ -32,6 +36,14 @@ const DefaultUserModal: React.FC<Props> = ({
   }, [anonymousUser]);
 
   const handleNavigate = async () => {
+    analytics.track('sign_up_modal_create_account_tapped', {
+      previous_screen: global.modal_previous_screen,
+    });
+    // Segment?.cio?.track(UserInfo, {
+    //   name: 'sign_up_modal_create_account_tapped', data: {
+    //     previous_screen:previoustab
+    //   }
+    // });
     await AsyncStorage.removeItem("USER_INFO");
     await AsyncStorage.removeItem(ACCESS_TOKEN);
     navigation.replace("SignUpSocialScreen");

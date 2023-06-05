@@ -320,6 +320,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   }, [locationData, locationLoading]);
 
   const handleNavigationSeeALl = () => {
+    global.modal_previous_screen="Action_tab"
     navigation.navigate("ActionFirstScreen");
   };
 

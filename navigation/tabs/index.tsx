@@ -117,6 +117,7 @@ export default function BottomTabNavigator({ navigation }) {
           component={HomeScreen}
           listeners={() => ({
             tabPress: () => {
+              global.modal_previous_screen="home_tab"
               analytics.track("home_tab_tapped", {});
               Segment?.cio?.track(loggedInUserId, {
                 name: "home_tab_tapped",
@@ -146,6 +147,7 @@ export default function BottomTabNavigator({ navigation }) {
           component={ActionsNavigator} //ActionScreen
           listeners={() => ({
             tabPress: () => {
+              global.modal_previous_screen="Action_tab"
               if (global.partnerTabclicked) {
                 global.partnerTabclicked = false;
                 navigation.replace("ActionFirstScreen"); //ProgramDiscoveryList
@@ -186,6 +188,7 @@ export default function BottomTabNavigator({ navigation }) {
               tabPress: () => {
                 setUserAction(true);
                 hasBranchDeepLinkValue(true);
+                global.modal_previous_screen="localPartner_tab"
                 analytics.track("partner_tab_clicked");
                 Segment?.cio?.track(loggedInUserId, {
                   name: "partner_tab_clicked",
