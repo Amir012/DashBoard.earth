@@ -320,7 +320,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   }, [locationData, locationLoading]);
 
   const handleNavigationSeeALl = () => {
-    global.modal_previous_screen="Action_tab"
+    global.modal_previous_screen = "Action_tab";
     navigation.navigate("ActionFirstScreen");
   };
 
@@ -536,16 +536,23 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     CustomerIO.initialize(env, customerData);
   }, []);
   useEffect(() => {
-    if (global.onBoardingNotification === true) {
-      notificationPrompt();
-    } else {
-      if (userData && !userDataLLoading) {
-        LogRocket.identify(loggedInUserId, {
-          name: userData?.getCurrentUser?.userSetting?.firstName,
-          email: loggedInUserEmail,
-        });
+    (async () => {
+      const userInfo = await AsyncStorage.getItem("USER_INFO");
+      if (global.onBoardingNotification === true) {
+        if (userInfo === "defaultUser" && userInfo) {
+          return;
+        } else {
+          notificationPrompt();
+        }
+      } else {
+        if (userData && !userDataLLoading) {
+          LogRocket.identify(loggedInUserId, {
+            name: userData?.getCurrentUser?.userSetting?.firstName,
+            email: loggedInUserEmail,
+          });
+        }
       }
-    }
+    })();
   }, [userData]);
 
   const notificationPrompt = async () => {
