@@ -382,6 +382,7 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
           onPress={() => {
             if(global.seeAll===true){
               navigation.navigate("ActionFirstScreen")
+              global.modal_previous_screen="Action_tab"
               global.seeAll=false;
             }
             else{
