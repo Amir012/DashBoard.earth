@@ -862,7 +862,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
       </View>
       <View
         style={{
-          marginTop: Dimensions.get('window').height > 810 ? Dimensions.get('window').height - 810 : 120,
+          marginTop: Platform.OS === 'android' ? 130: Dimensions.get('window').height > 810 ? Dimensions.get('window').height - 810 : 120,
           height: 250,
           width: "100%",
         }}

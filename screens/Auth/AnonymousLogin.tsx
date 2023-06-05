@@ -138,6 +138,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
       <View
         style={{
           marginBottom: -30,
+          zIndex:-1,
           height: 300,
           width: "100%",
         }}
