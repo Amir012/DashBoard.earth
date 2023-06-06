@@ -1,4 +1,12 @@
-import { Dimensions, Image, ImageBackground, ScrollView, Text, View } from "react-native";
+import {
+  Dimensions,
+  Image,
+  ImageBackground,
+  Platform,
+  ScrollView,
+  Text,
+  View,
+} from "react-native";
 import React, { useEffect, useState } from "react";
 import HeaderLanguage from "components/HeaderLanguage";
 import SelectLanguageModal from "components/SelectLanguageModal";
@@ -50,6 +58,10 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
       },
     })
       .then(async (result) => {
+        analytics.track("get_started_clicked");
+        Segment?.cio?.trackAnonymous({
+          name: "get_started_clicked",
+        });
         const accessToken = result?.data?.login?.apiToken?.accessToken;
         const userId = result?.data?.login?.apiToken?.userId;
         if (accessToken && userId) {
@@ -113,10 +125,6 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
         <TouchableOpacity
           onPress={() => {
             navigation.navigate("SignIn", { backIcon: true });
-            analytics.track("get_started_clicked");
-            Segment?.cio?.trackAnonymous({
-              name: "get_started_clicked",
-            });
           }}
           activeOpacity={0.6}
           style={styles.loginButton}
@@ -127,9 +135,17 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
             }}
           >
             <Text style={{ ...Typography.hyperLinkSmall }}>
-              {`${LanguageTranslation("ONBOARDING_WELCOME_SIGNED_UP", language)} `}
+              {`${LanguageTranslation(
+                "ONBOARDING_WELCOME_SIGNED_UP",
+                language
+              )} `}
             </Text>
-            <View style={styles.login_link_AnonymousUser_modal}>
+            <View
+              style={[
+                styles.login_link_AnonymousUser_modal,
+                { marginTop: Platform.OS === "android" ? -2 : 0 },
+              ]}
+            >
               <Text>{LanguageTranslation("LOG_IN", language)}</Text>
             </View>
           </View>
@@ -137,8 +153,8 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
       </View>
       <View
         style={{
-          marginTop: Dimensions.get('window').height > 800 ? 155 : 0,
-          zIndex:-1,
+          marginTop: Dimensions.get("window").height > 800 ? 155 : 0,
+          zIndex: -1,
           height: 300,
           width: "100%",
         }}
