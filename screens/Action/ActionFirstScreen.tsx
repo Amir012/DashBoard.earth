@@ -195,8 +195,7 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
     } else {
       return loading;
     }
-  };
-
+  };  
   return (
     <View style={styles.morePathMain}>
       <View style={{ marginTop: 35 }}>
@@ -207,6 +206,7 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
           <TouchableOpacity
             onPress={() => {
               navigation.navigate("Home");
+              global.modal_previous_screen="home_tab"
             }}
             style={styles.backButton}
           >
@@ -244,6 +244,8 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
                 navigation.navigate("PathDiscoverScreen", {
                   switchTab: true,
                 });
+                global.modal_previous_screen="PathDiscoverScreen";
+                global.seeAll=true;
               }}
             >
               {LanguageTranslation("HOME_VIEWALL_BUTTON", language)}

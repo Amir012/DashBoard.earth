@@ -10,8 +10,8 @@ export default {
     lineHeight: 17,
   },
   hyperLinkSmall: {
-    fontSize: 15,
-    fontFamily: "Lato_700Bold",
+    fontSize: 16,
+    fontFamily: "Lato_400Regular",
     lineHeight: 17,
   },
   Tree_Plant_Paragraph: {
@@ -123,6 +123,11 @@ export default {
     lineHeight: 18,
     letterSpacing: 2,
   },
+  Lato_700Bold: {
+    fontSize: 15,
+    fontFamily: "Lato_700Bold",
+    lineHeight: 20,
+  },
   InvalidEntry: {
     fontSize: 14,
     fontFamily: "Lato_700Bold",
@@ -177,6 +182,11 @@ export default {
     fontSize: 20,
     fontFamily: "gilroy-bold",
     lineHeight: 22,
+  },
+  HeadingLanding: {
+    fontSize: 30,
+    fontFamily: "gilroy-bold",
+    lineHeight: 27,
   },
   Headingsimple: {
     fontSize: 20,
@@ -262,7 +272,7 @@ export default {
   },
   Individualdescription: {
     fontSize: 15,
-    fontFamily: "Lato_700Bold",
+    fontFamily: "Lato_400Regular",
     lineHeight: 20,
   },
   welcomelocationpopup: {
@@ -284,5 +294,10 @@ export default {
     fontSize: 14,
     fontFamily: "gilroy-bold",
     lineHeight: 20,
+  },
+  MeTabModal: {
+    fontSize: 18,
+    fontFamily: "Lato_700Bold",
+    lineHeight: 19,
   },
 };

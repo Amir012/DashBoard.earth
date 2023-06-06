@@ -54,7 +54,6 @@ import AppleSvg from "assets/svg/apple.svg";
 import GoogleSvg from "assets/svg/google.svg";
 import FacebookSvg from "assets/svg/facebook.svg";
 import RegularText from "components/RegularText";
-import * as AuthSession from "expo-auth-session";
 import {
   GoogleSignin,
   statusCodes,
@@ -65,12 +64,6 @@ import {
   LoginManager,
   AppEventsLogger,
 } from "react-native-fbsdk-next";
-import {
-  useAuthRequest,
-  makeRedirectUri,
-  AuthRequestConfig,
-  DiscoveryDocument,
-} from "expo-auth-session";
 import LoadingButton from "components/LoadinButton";
 import { CREATE_MEMBERSHIP_MUTATION, GET_ORGANIZATION } from "modules/Actions";
 import { actionItemAnalytics } from "./component/AnalyticsFunction";
@@ -80,9 +73,10 @@ import { callBranchWithoutVariable } from "./component/BranchEvent";
 import LogRocket from "@logrocket/react-native";
 interface Props {
   navigation: any;
+  route: any;
 }
 
-const SignInScreen: React.FC<Props> = ({ navigation }) => {
+const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
   const [PVisible, setPVisible] = useState(true);
   const language = useRecoilValue(LanguageData);
   const passwordRef = useRef<HTMLButtonElement>(null);
@@ -138,7 +132,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
           let token = await AccessToken.getCurrentAccessToken();
           const response = await fetch(
             "https://graph.facebook.com/v2.5/me?fields=id,email,name,friends&access_token=" +
-              token?.accessToken
+            token?.accessToken
           );
           User = await response.json();
           setEmail(User?.email);
@@ -246,7 +240,6 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
       );
       navigation?.replace("SignUpSocialScreen");
     }
-    console.log(socialLoginError);
   }, [socialLoginError]);
 
   const reloadingFalse = () => {
@@ -602,7 +595,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
                 name: userData?.getCurrentUser?.userSetting?.firstName,
                 email: email,
               });
-              navigation.navigate("WelcomeScreen", {
+              navigation.replace("WelcomeScreen", {
                 Previous_Screen: "LAWin",
                 userSettingId: res?.data?.createUserSetting?.userSetting?.id,
               });
@@ -615,7 +608,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
               email: email,
             });
             await AsyncStorage.setItem("ADDRESS", "false");
-            navigation.navigate("WelcomeScreen");
+            navigation.replace("WelcomeScreen");
           }
         }
       }
@@ -656,6 +649,9 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
         await AsyncStorage.setItem("USER_ID", userId);
         await AsyncStorage.setItem("ADDRESS", "true");
         await AsyncStorage.setItem("USER_EMAIL", email);
+        if(email?.toLowerCase() === "joris+1001@dashboard.earth"){
+          await AsyncStorage.setItem("USER_INFO", "defaultUser");
+        }
         const localStoreLanguage = await AsyncStorage.getItem("Language");
         analytics.identify(userId);
         analytics.alias("create_alias", userId);
@@ -703,6 +699,14 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
     })();
   }, [loginResponseSimple, socialLoginResponse]);
 
+  const handleBakc = () =>{
+    if(route?.params?.backIcon){
+      navigation.pop()
+    }else{
+      navigation.replace('AnonymousLogin');
+    }
+  }
+
   return (
     <View style={[styles.SignIncontainer]}>
       <KeyboardAvoidingView
@@ -717,7 +721,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
         >
           <TouchableOpacity
             style={{ paddingHorizontal: 8 }}
-            onPress={() => navigation.navigate("SignUpSocialScreen")}
+            onPress={handleBakc}
           >
             <Ionicons
               name="chevron-back-sharp"
@@ -774,7 +778,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
               disabled={false}
             />
           ) : null}
-          <Text style={styles.orCenterText}>- or -</Text>
+          <Text style={styles.orCenterText}></Text>
           <Input
             right={<TextInput.Icon name={"email"} color={Colors.iconGray} />}
             label={LanguageTranslation("EMAIL", language)}
@@ -823,7 +827,7 @@ const SignInScreen: React.FC<Props> = ({ navigation }) => {
             onPress={() => navigation.replace("SignUpSocialScreen")}
             style={styles.notHaveAccount}
           >
-            {`Don’t have an account? Sign up`}
+            {`Don’t have an account?  Sign up`}
           </RegularText>
         </ScrollView>
       </KeyboardAvoidingView>

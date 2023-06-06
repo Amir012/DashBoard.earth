@@ -380,7 +380,14 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
       <View style={styles.background}>
         <TouchableOpacity
           onPress={() => {
-            navigation.navigate("MyDashboard");
+            if(global.seeAll===true){
+              navigation.navigate("ActionFirstScreen")
+              global.modal_previous_screen="Action_tab"
+              global.seeAll=false;
+            }
+            else{
+              navigation.navigate("MyDashboard");
+            }         
           }}
           style={styles.backButton}
         >

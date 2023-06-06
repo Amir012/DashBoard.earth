@@ -6,6 +6,8 @@ import {
   Platform,
   Image,
   TouchableOpacity,
+  ImageBackground,
+  Dimensions,
 } from "react-native";
 import LogRocket from "@logrocket/react-native";
 import Colors from "constants/Colors";
@@ -68,14 +70,15 @@ import {
 import { EsTermsURI, termsURI } from "services/links";
 import { actionItemAnalytics } from "./component/AnalyticsFunction";
 import { callBranchWithoutVariable } from "./component/BranchEvent";
-import HeaderLanguage from "components/HeaderLanguage";
-import SelectLanguageModal from "components/SelectLanguageModal";
+import { Ionicons } from "@expo/vector-icons";
 interface Props {
   navigation: any;
   route: any;
 }
-
 const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
+  const windowHeight = Dimensions.get('window').height;
+
+  console.log(windowHeight, " windowHeight");
   const language = useRecoilValue(LanguageData);
   const [loading, setLoading] = useState(false);
   const [socialLoginPlatform, setSocialLoginPlatform] = useState("");
@@ -89,6 +92,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
   const [email, setEmail] = useState("");
   const [defaultLanguage, setDefaultLanguage] = useState();
   const setPartnerTrackAvaiable = useSetRecoilState(partnerTrackAvaiable);
+  const [signUpSuccessCalled, setSignUpSuccessCalled] = useState(false);
   const setUserSavedLocationWithBound = useSetRecoilState(
     UserSavedLocationWithBound
   );
@@ -425,6 +429,10 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
     firstName: any,
     lastName: any
   ) => {
+    if (signUpSuccessCalled) {
+      return; // Exit the function if it has already been called
+    }
+    setSignUpSuccessCalled(true);
     (async () => {
       if (response) {
         const { userId, accessToken } =
@@ -595,7 +603,9 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           ParamsList?.trackId ||
           ParamsList?.actionId
         ) {
-          actionItemAnalytics(ParamsList, userId, userEmail, Segment);
+          if(SocialResponse?.socialSignon?.result?.isNewUser){
+            actionItemAnalytics(ParamsList, userId, userEmail, Segment);
+          }
         }
         if (localStoreLanguage) {
           Segment?.cio?.identify(userId, {
@@ -635,7 +645,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
             let token = await AccessToken.getCurrentAccessToken();
             const response = await fetch(
               "https://graph.facebook.com/v2.5/me?fields=id,email,name,first_name,last_name,friends&access_token=" +
-                token?.accessToken
+              token?.accessToken
             );
             const JSON = await response.json();
             User = JSON;
@@ -732,35 +742,21 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   return (
-    <View style={{ flex: 1, backgroundColor: Colors.warmNeutralGround }}>
-      <ScrollView
+    <ScrollView style={{ flexGrow: 1, backgroundColor: Colors.warmNeutralGround }}>
+      <View
         style={styles.LaSignupMainSocial}
-        bounces={false}
-        showsVerticalScrollIndicator={false}
       >
-        <View style={{ marginHorizontal: 26, marginTop: 40 }}>
-          <View>
-            {Constants?.manifest2?.extra?.expoClient?.extra?.API_URL ===
-              "https://api.stage.dbe.la/graphql" ||
-            Constants?.manifest?.extra?.API_URL ===
-              "https://api.stage.dbe.la/graphql" ? (
-              <Text style={styles.titleText}>
-                Stage-DB Sprint39 {new Date().toDateString()}
-              </Text>
-            ) : null}
-          </View>
-          <HeaderLanguage
-            right
-            title={"DASHBOARD.EARTH"}
-            onPressLangugae={handleLanguage}
-          />
-          <SelectLanguageModal
-            Visibility={languageSelection}
-            Navigation={navigation}
-            onPressBack={() => {
-              setLanguageSelection(false);
-            }}
-          />
+        <View style={{ marginHorizontal: 26,display:"flex",flexDirection:"row",justifyContent:"space-between" }}>
+        <TouchableOpacity
+            style={{}}
+            onPress={() => navigation.replace("AnonymousLogin")}
+          >
+            <Ionicons
+              name="chevron-back-sharp"
+              size={30}
+              color={Colors.black}
+            />
+          </TouchableOpacity>
         </View>
         <View style={styles.logoContainer}>
           <Image
@@ -771,6 +767,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
 
         <TitleText
           style={{
+            textTransform: 'none',
             alignSelf: "center",
             color: Colors.mainlyGreen,
           }}
@@ -832,8 +829,6 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
             )}
           </>
         ) : null}
-        <Text style={styles.orCenterText}>- or -</Text>
-
         <Button
           style={[styles.button, { marginHorizontal: 25 }]}
           type="primary"
@@ -841,44 +836,50 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           label={LanguageTranslation("SIGN_UP_WITH_EMAIL", language)}
           onPress={handleNext}
         />
+        <View>
+          {Constants?.manifest2?.extra?.expoClient?.extra?.API_URL ===
+            "https://api.stage.dbe.la/graphql" ||
+            Constants?.manifest?.extra?.API_URL ===
+            "https://api.stage.dbe.la/graphql" ? (
+            <Text style={styles.titleText}>
+              Stage-DB Sprint39 {new Date().toDateString()}
+            </Text>
+          ) : null}
+        </View>
+        <Text
+          style={[
+            styles.LaSignupTermText1,
+            { marginHorizontal: 60, marginTop: 20 },
+          ]}
+          numberOfLines={2}
+        >
+          {LanguageTranslation("email_password_terms", language)}
+        </Text>
 
+        <Text onPress={handleTermsPress} style={styles.LaSignupLinkText1}>
+          {LanguageTranslation("T&C", language)}
+        </Text>
+      </View>
+      <View
+        style={{
+          marginTop: Platform.OS === 'android' ? 155: Dimensions.get('window').height > 810 ? Dimensions.get('window').height - 810 : 120,
+          height: 250,
+          width: "100%",
+        }}
+      >
+        <ImageBackground
+          resizeMode="cover"
+          style={{ height: 300 }}
+          source={require("../../assets/images/signUpBG.png")}
+        />
         <RegularText
-          onPress={() => navigation.replace("SignIn")}
+          onPress={() => navigation.navigate("SignIn")}
           style={styles.alreadyAccount}
         >
           {LanguageTranslation("SIGN_UP_ALREADY_LOG_IN", language)}
         </RegularText>
-
-        <View style={{ marginTop: 30, width: "100%" }}>
-          <Image
-            style={{ width: "100%", height: 270 }}
-            resizeMode={"cover"}
-            source={require("../../assets/images/signUpBG.png")}
-          />
-          <View style={{ position: "absolute", alignSelf: "center" }}>
-            <Text
-              style={[styles.LaSignupTermText1, { marginHorizontal: 60 }]}
-              numberOfLines={2}
-            >
-              {LanguageTranslation("email_password_terms", language)}
-            </Text>
-
-            <Text onPress={handleTermsPress} style={styles.LaSignupLinkText1}>
-              {LanguageTranslation("T&C", language)}
-            </Text>
-
-            <TouchableOpacity
-              style={styles.NotanLACOntainer}
-              onPress={handleNonResident}
-            >
-              <Text style={styles.LaAddressSubTitlesocial}>
-                {LanguageTranslation("NOT_AN_LA_RESIDENT", language)}
-              </Text>
-            </TouchableOpacity>
-          </View>
-        </View>
-      </ScrollView>
-    </View>
+      </View>
+    </ScrollView>
   );
 };
 

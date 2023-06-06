@@ -26,14 +26,11 @@ const errorLink = onError(({ response, graphQLErrors, networkError }) => {
     graphQLErrors.forEach(async ({ message, locations, path, extensions }) => {
       if (extensions && extensions.code === "UNAUTHENTICATED") {
         await AsyncStorage.removeItem(ACCESS_TOKEN);
-        // navigation.navigate('SignIn');
-        // edit response so downstream can cat an error message
         if (response) response.errors = [new GraphQLError("UNAUTHENTICATED")];
       }
     });
   }
   if (networkError) {
-    // Alert.alert('Please check your internet.Network Error');
     console.log(`[Network error]: ${networkError}`);
     console.log(response, graphQLErrors, networkError);
   }
@@ -45,10 +42,8 @@ const authLink = setContext(async (_, { headers, isPublic }) => {
   }
   const localStoreLanguage = await AsyncStorage.getItem("Language");
   const accessToken = await AsyncStorage.getItem(ACCESS_TOKEN);
-  const USER_ID = await AsyncStorage.getItem("USER_ID");
-
+  // const USER_ID = await AsyncStorage.getItem("USER_ID");
   // console.log(USER_ID, accessToken);
-
   return {
     headers: {
       ...headers,
