@@ -78,7 +78,6 @@ interface Props {
 const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
   const windowHeight = Dimensions.get('window').height;
 
-  console.log(windowHeight, " windowHeight");
   const language = useRecoilValue(LanguageData);
   const [loading, setLoading] = useState(false);
   const [socialLoginPlatform, setSocialLoginPlatform] = useState("");
