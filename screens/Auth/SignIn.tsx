@@ -22,7 +22,6 @@ import {
   CURRENT_USER_DISPLAY_NAME,
   SOCIAL_LOGIN_NEW,
   GET_USER_ADDRESS,
-  SEND_EMAIL_VERIFICATION,
   CREATE_USER_SETTINGS_AND_PROFILE,
 } from "modules/Auth";
 import { ACCESS_TOKEN } from "services/storage";
@@ -455,7 +454,6 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
     })();
   }, [socialLoginResponse]);
 
-  const [sendEmail] = useMutation<unknown>(SEND_EMAIL_VERIFICATION);
   const [createMembership] = useMutation(CREATE_MEMBERSHIP_MUTATION);
   const [createUserSettings] = useMutation<unknown>(
     CREATE_USER_SETTINGS_AND_PROFILE
@@ -517,7 +515,6 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
             email: userEmail || "",
           });
         }
-        sendEmail({ variables: { email: userEmail } });
       }
       if (ParamsList?.orgId) {
         createMembership({

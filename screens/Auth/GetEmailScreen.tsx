@@ -23,7 +23,6 @@ import {
   CREATE_USER_SETTINGS_AND_PROFILE,
   GET_USER_ADDRESS,
   LoginResponse,
-  SEND_EMAIL_VERIFICATION,
   SOCIAL_LOGIN_NEW,
   USER_ID,
 } from "modules/Auth";
@@ -38,7 +37,6 @@ import { analytics } from "services/analytics";
 import { BranchParamsList } from "services/state";
 import { useSetRecoilState } from "recoil";
 import { CREATE_MEMBERSHIP_MUTATION, GET_ORGANIZATION } from "modules/Actions";
-import Typography from "constants/Typography";
 import LoadingButton from "components/LoadinButton";
 import { isNameValid } from "./helpers";
 import { callBranchWithoutVariable } from "./component/BranchEvent";
@@ -69,7 +67,6 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
   const { Segment } = useSegment();
   const setPartnerTrackAvaiable = useSetRecoilState(partnerTrackAvaiable);
   const ParamsList: any = useRecoilValue(BranchParamsList);
-  const [sendEmail] = useMutation<unknown>(SEND_EMAIL_VERIFICATION);
   const [socialRegister, { data: SocialResponse, error: SocialError }]: any =
     useMutation<LoginResponse>(SOCIAL_LOGIN_NEW);
   const [userAddress, { data: userAddressData, error: userAddressError }] =
@@ -235,7 +232,6 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
           },
         });
         callBranchWithoutVariable("onboarding_account_created");
-        sendEmail({ variables: { email: userEmail } });
       }
       if (ParamsList?.orgId) {
         createMembership({

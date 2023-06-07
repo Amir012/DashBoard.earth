@@ -39,10 +39,8 @@ import {
   GET_USER_ADDRESS,
   IS_LOGGED_IN,
   LoginResponse,
-  SEND_EMAIL_VERIFICATION,
   SOCIAL_LOGIN,
   SOCIAL_LOGIN_NEW,
-  SOCIAL_REGISTER,
   USER_ID,
 } from "modules/Auth";
 import { useApolloClient, useLazyQuery, useMutation } from "@apollo/client";
@@ -329,7 +327,6 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
     setLoading(false);
   };
 
-  const [sendEmail] = useMutation<unknown>(SEND_EMAIL_VERIFICATION);
   const [createMembership] = useMutation(CREATE_MEMBERSHIP_MUTATION);
 
   const handleNext = () => {
@@ -612,7 +609,6 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
             email: userEmail || "",
           });
         }
-        sendEmail({ variables: { email: userEmail } });
       }
       if (ParamsList?.orgId) {
         createMembership({

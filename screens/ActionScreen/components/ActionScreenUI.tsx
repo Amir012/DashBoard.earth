@@ -30,6 +30,7 @@ import { useRecoilState } from "recoil";
 import { LanguageData } from "services/state";
 import { useNavigation } from "@react-navigation/native";
 import { ActivityIndicator } from "react-native-paper";
+import MarkDown from "components/MarkDown";
 
 const ActionScreenUI = ({
   buttonDisabled,
@@ -55,8 +56,8 @@ const ActionScreenUI = ({
   const language = useRecoilState(LanguageData);
   const navigation = useNavigation();
   const buttonEnabled = (isMultiSteps: any) => {
-    if(enableActionItems){
-      return true
+    if (enableActionItems) {
+      return true;
     }
     return isMultiSteps ? buttonDisabled : false;
   };
@@ -179,37 +180,8 @@ const ActionScreenUI = ({
           padding: 12,
         }}
       />
-      <Markdown
-        style={{
-          body: { color: "black", fontSize: 15 },
-          heading1: {
-            color: Colors.mainlyGreen,
-            fontFamily: "gilroy-bold",
-            fontWeight: "bold",
-          },
-          heading2: {
-            fontWeight: "bold",
-            color: Colors.mainlyGreen,
-            fontFamily: "gilroy-bold",
-          },
-          heading3: {
-            color: Colors.mainlyBlue,
-            fontFamily: "gilroy-bold",
-            fontWeight: "bold",
-          },
-          blockquote: {
-            padding: 10,
-            backgroundColor: Colors.warmNaturalType,
-            marginLeft: 0,
-            borderRadius: 10,
-            borderColor: Colors.newGroundGreen,
-            borderWidth: 1,
-          },
-          link: { color: Colors.newGroundGreen },
-        }}
-      >
-        {data?.action?.localeStrings?.description}
-      </Markdown>
+      <MarkDown description={data?.action?.localeStrings?.description} />
+
       <View
         style={{
           padding: 12,
@@ -218,7 +190,13 @@ const ActionScreenUI = ({
       {isMultiStepAction && (
         <View style={styles.multiStepWrapper}>
           {stepsCount > 0 ? (
-            <TitleText style={[mdStyles.heading2,{fontSize: 16, color:Colors.boldGreenGround}, styles.multiStepCountText]}>
+            <TitleText
+              style={[
+                mdStyles.heading2,
+                { fontSize: 16, color: Colors.boldGreenGround },
+                styles.multiStepCountText,
+              ]}
+            >
               {stepsCount > 1
                 ? LanguageTranslation(
                     numToWords(stepsCount) + "_STEPS",
