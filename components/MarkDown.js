@@ -46,7 +46,7 @@ const styles = StyleSheet.create({
       paddingHorizontal: 20,
       backgroundColor: Colors.warmNaturalType,
       marginLeft: 0,
-      marginVertical: 10,
+      marginBottom: 10,
       borderRadius: 10,
       borderWidth: 3,
       borderColor: Colors.newGroundGreen,

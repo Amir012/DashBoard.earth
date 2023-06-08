@@ -238,9 +238,10 @@ export const ACTION_DETAILS = gql`
           website
         }
       }
-      actionItems(orderBy: ITEM_ORDER_ASC) {
+      actionItems(orderBy: ITEM_ORDER_ASC,condition: {isActive: true}) {
         nodes {
           url
+          isActive
           id
           name
           media
