@@ -73,7 +73,7 @@ export default function App() {
     {
       devKey: 'bpxnejQNSSoSFkTYZjCTiW',
       isDebug: false,
-      appId: '502763768214419',
+      appId: 'id1444355623',
       onInstallConversionDataListener: true, //Optional
       onDeepLinkListener: true, //Optional
       timeToWaitForATTUserAuthorization: 10 //for iOS 14.5
