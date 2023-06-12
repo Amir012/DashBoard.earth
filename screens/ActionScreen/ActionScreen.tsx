@@ -89,6 +89,7 @@ import moment from "moment";
 import { COMPLETED_USER_ACTION } from "modules/Auth";
 import { TRACK_OBJECT_DATA } from "modules/Objects";
 import DefaultUserModal from "components/DefaultUserModal";
+import { AppsFlyer } from "constants/AppsFlyer";
 interface Props {
   route: RouteProp<ParamList, "ActionScreen">;
   navigation: StackNavigationProp<ParamList, "ActionScreen">;
@@ -528,6 +529,9 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         action_name: data?.action?.name,
       };
       callBranchWithoutVariable("action_opened", dataIs);
+      const eventName = "action_completion";
+      const eventValues = { af_action_name: data?.action?.name };
+      AppsFlyer(eventName, eventValues);
       setActionDetailOpen(true);
     }
   }, [data, userActionId]);

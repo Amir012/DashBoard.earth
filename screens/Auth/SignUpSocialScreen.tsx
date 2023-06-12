@@ -69,6 +69,7 @@ import { EsTermsURI, termsURI } from "services/links";
 import { actionItemAnalytics } from "./component/AnalyticsFunction";
 import { callBranchWithoutVariable } from "./component/BranchEvent";
 import { Ionicons } from "@expo/vector-icons";
+import { AppsFlyer } from "constants/AppsFlyer";
 interface Props {
   navigation: any;
   route: any;
@@ -466,6 +467,9 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
               },
             });
             callBranchWithoutVariable("onboarding_account_created");
+            const eventName = "af_complete_registration";
+            const eventValues = {af_registration_method: socialLoginPlatform};
+            AppsFlyer(eventName,eventValues);
             const displayName = `${firstName} ${lastName
               ?.charAt(0)
               ?.toUpperCase()}`;

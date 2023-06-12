@@ -46,6 +46,7 @@ import { LanguageTranslation } from "utils/LanguageData";
 import { callBranchWithoutVariable } from "screens/ActionScreen/components/ActionsRefactorFunctions";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import DefaultUserModal from "components/DefaultUserModal";
+import { AppsFlyer } from "constants/AppsFlyer";
 
 interface Props {
   navigation: any;
@@ -201,6 +202,9 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
               track_name: Data?.name,
             };
             callBranchWithoutVariable("path_joined", dataIs);
+            const eventName = "path_joined";
+            const eventValues = { track_name: Data?.name };
+            AppsFlyer(eventName, eventValues);
             if (hasBranchDeepLinkValue === false && ParamsList?.trackId) {
               setOrganizationJoin(true);
               navigateToPathDetail();

@@ -24,7 +24,6 @@ import { LanguageData } from "services/state";
 import { LoggedInUserId } from "services/state";
 import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
-import appsFlyer from "react-native-appsflyer";
 interface Props {
   navigation: any;
 }
@@ -125,20 +124,6 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
 
         <TouchableOpacity
           onPress={() => {
-            // const eventName = "action_completed";
-            // const eventValues = {
-            //   title: "Create a tree",
-            // };
-            // appsFlyer.logEvent(
-            //   eventName,
-            //   eventValues,
-            //   (res) => {
-            //     console.log(res, "response");
-            //   },
-            //   (err) => {
-            //     console.error(err, "error");
-            //   }
-            // );
             navigation.navigate("SignIn", { backIcon: true });
           }}
           activeOpacity={0.6}
