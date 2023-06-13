@@ -20,7 +20,6 @@ import AudioAction from "./Audio";
 import { LanguageTranslation } from "utils/LanguageData";
 import RegularText from "components/RegularText";
 import { IsCalenderEnabled } from "./CalendarStep";
-import Markdown from "react-native-markdown-display";
 import numToWords from "utils/numToWords";
 import Step from "./Step";
 import Button from "components/Button";
