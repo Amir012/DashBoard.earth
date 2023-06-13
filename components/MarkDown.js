@@ -25,7 +25,6 @@ const styles = StyleSheet.create({
     heading2: {
       ...Typography.markDownH2,
       marginTop: 15,
-      fontWeight: "bold",
       color: Colors.mainlyGreen,
     },
     heading3: {
