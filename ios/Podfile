@@ -13,6 +13,9 @@ target 'DashboardEarth' do
   use_expo_modules!
   config = use_native_modules!
 
+  pod 'react-native-appsflyer',
+:path => '../node_modules/react-native-appsflyer'
+
   use_frameworks! :linkage => podfile_properties['ios.useFrameworks'].to_sym if podfile_properties['ios.useFrameworks']
 
   # Flags change depending on the env values.

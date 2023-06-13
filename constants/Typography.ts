@@ -1,4 +1,19 @@
 export default {
+  markDownH1: {
+    fontSize: 24,
+    fontFamily: "gilroy-bold",
+    lineHeight: 26,
+  },
+  markDownH2: {
+    fontSize: 20,
+    fontFamily: "gilroy-bold",
+    lineHeight: 22,
+  },
+  markDownH3: {
+    fontSize: 14,
+    fontFamily: "gilroy-bold",
+    lineHeight: 17,
+  },
   memberText: {
     fontSize: 12,
     fontFamily: "Lato_700Bold",

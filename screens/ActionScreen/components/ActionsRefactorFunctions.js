@@ -7,6 +7,7 @@ import Constants from "expo-constants";
 import { Platform, Share } from "react-native";
 import global from "services/global";
 import { LanguageTranslation } from "utils/LanguageData";
+import { AppsFlyer } from "constants/AppsFlyer";
 
 export const getMultiStepAction = (data) => {
   if (data && data?.action?.actionItems?.totalCount) {
@@ -77,7 +78,6 @@ export const HandlePressSave = async (
     analytics.getPeople().increment({
       $bookmarks: -1,
     });
-
   } else {
     analytics.getPeople().setOnce({
       $bookmarks: 0,
@@ -85,7 +85,7 @@ export const HandlePressSave = async (
     analytics.getPeople().increment({
       $bookmarks: 1,
     });
-    
+
     await save({
       variables: { userId: loggedInUserId, actionId, trackId },
       refetchQueries: [
@@ -136,7 +136,7 @@ export const HandlePressShare = async (
         Constants?.manifest2?.extra?.expoClient?.extra?.branchApiKey ??
         Constants?.manifest?.extra?.branchApiKey,
       data: {
-        admin_title: data?.action?.name +"-"+ loggedInUserId,
+        admin_title: data?.action?.name + "-" + loggedInUserId,
         feature: "action_detail",
         channel: "in-app",
         campaign: data?.action?.localeStrings?.title,
@@ -154,21 +154,32 @@ export const HandlePressShare = async (
     }),
   });
   const { url } = await Response.json();
-  if(Platform.OS === 'android'){
+  if (Platform.OS === "android") {
     return Share.share({
       subject: data?.action?.localeStrings?.title,
-      message: LanguageTranslation("SHARE_PROMPTED_TEXT_ACTION_DETAIL", language) +"\n"+ url,
+      message:
+        LanguageTranslation("SHARE_PROMPTED_TEXT_ACTION_DETAIL", language) +
+        "\n" +
+        url,
     });
-  }else{
+  } else {
     return Share.share({
       subject: data?.action?.localeStrings?.title,
-      message: LanguageTranslation("SHARE_PROMPTED_TEXT_ACTION_DETAIL", language) || url,
+      message:
+        LanguageTranslation("SHARE_PROMPTED_TEXT_ACTION_DETAIL", language) ||
+        url,
       url: url,
     });
   }
 };
 
-export const HandlePressShareStatusesModal = async (data, id, trackId,loggedInUserId,language) => {
+export const HandlePressShareStatusesModal = async (
+  data,
+  id,
+  trackId,
+  loggedInUserId,
+  language
+) => {
   const Response = await fetch(`https://api2.branch.io/v1/url`, {
     headers: {
       Accept: "application/json",
@@ -180,7 +191,7 @@ export const HandlePressShareStatusesModal = async (data, id, trackId,loggedInUs
         Constants?.manifest2?.extra?.expoClient?.extra?.branchApiKey ??
         Constants?.manifest?.extra?.branchApiKey,
       data: {
-        admin_title: data?.action?.name +"-"+ loggedInUserId,
+        admin_title: data?.action?.name + "-" + loggedInUserId,
         feature: "completed_action",
         channel: "in-app",
         campaign: data?.action?.localeStrings?.title,
@@ -199,15 +210,20 @@ export const HandlePressShareStatusesModal = async (data, id, trackId,loggedInUs
     }),
   });
   const { url } = await Response.json();
-  if(Platform.OS === 'android'){
+  if (Platform.OS === "android") {
     return Share.share({
       subject: data?.action?.localeStrings?.title,
-      message: LanguageTranslation("SHARE_PROMPTED_TEXT_ACTION_COMPLETED", language) +"\n"+ url,
+      message:
+        LanguageTranslation("SHARE_PROMPTED_TEXT_ACTION_COMPLETED", language) +
+        "\n" +
+        url,
     });
-  }else{
+  } else {
     return Share.share({
       subject: data?.action?.localeStrings?.title,
-      message: LanguageTranslation("SHARE_PROMPTED_TEXT_ACTION_COMPLETED", language) || + url,
+      message:
+        LanguageTranslation("SHARE_PROMPTED_TEXT_ACTION_COMPLETED", language) ||
+        +url,
       url: url,
     });
   }
@@ -538,9 +554,9 @@ export const NavigationHandler = async (
       trackId: trackId,
     });
   } else {
-      navigation.replace("DefaultCongratsScreen", {
-        trackId: trackId,
-      });
+    navigation.replace("DefaultCongratsScreen", {
+      trackId: trackId,
+    });
   }
 };
 
@@ -553,6 +569,9 @@ export const AnalyticsOnCompletionOfAction = (
   setBranchParams
 ) => {
   const { Segment } = useSegment();
+  const eventName = "action_completion";
+  const eventValues = { af_action_name: data?.action?.name };
+  AppsFlyer(eventName, eventValues);
   analytics.track("navigation - completed actions");
   let imapcts;
   if (data?.action?.actionImpacts?.nodes?.length > 0) {
@@ -761,10 +780,7 @@ export const AnalyticsForPopUpModal = (
   });
 };
 
-export const callBranchWithoutVariable = async (
-  stringName,
-  dataIs
-) => {
+export const callBranchWithoutVariable = async (stringName, dataIs) => {
   let platform = Platform.OS === "ios" ? "Android" : "Android";
   let data = {
     method: "POST",
@@ -779,5 +795,5 @@ export const callBranchWithoutVariable = async (
       custom_data: dataIs,
     }),
   };
-  await fetch("https://api2.branch.io/v2/event/custom", data)
+  await fetch("https://api2.branch.io/v2/event/custom", data);
 };

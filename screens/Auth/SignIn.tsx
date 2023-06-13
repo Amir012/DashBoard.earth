@@ -70,6 +70,7 @@ import global from "../../services/global";
 import { Ionicons } from "@expo/vector-icons";
 import { callBranchWithoutVariable } from "./component/BranchEvent";
 import LogRocket from "@logrocket/react-native";
+import { AppsFlyer } from "constants/AppsFlyer";
 interface Props {
   navigation: any;
   route: any;
@@ -509,6 +510,9 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
           },
         });
         callBranchWithoutVariable("onboarding_account_created");
+        const eventName = "af_complete_registration";
+        const eventValues = {af_registration_method: sourceLogin};
+        AppsFlyer(eventName,eventValues);
         if (localStoreLanguage) {
           Segment?.cio?.identify(userId, {
             language_code: localStoreLanguage,

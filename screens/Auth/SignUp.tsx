@@ -54,6 +54,7 @@ import { callBranchWithoutVariable } from "./component/BranchEvent";
 import HeaderLanguage from "components/HeaderLanguage";
 import SelectLanguageModal from "components/SelectLanguageModal";
 import LogRocket from "@logrocket/react-native";
+import { AppsFlyer } from "constants/AppsFlyer";
 interface Props {
   navigation: any;
   route: any;
@@ -285,6 +286,9 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
                 authentication_source: "Email",
               },
             });
+            const eventName = "af_complete_registration";
+            const eventValues = {af_registration_method: "Email"};
+            AppsFlyer(eventName,eventValues);
             callBranchWithoutVariable("onboarding_account_created");
             analytics?.getPeople()?.set({
               language_code: localStoreLanguage,
