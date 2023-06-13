@@ -16,20 +16,20 @@ export default MarkDown;
 
 const styles = StyleSheet.create({
   container: {
-    body: { color: "black", fontSize: 15, marginTop: 5 },
+    body: { color: Colors.black, fontSize: 15, marginTop: 0 },
     heading1: {
       ...Typography.markDownH1,
-      marginTop: 10,
+      marginBottom: 15,
       color: Colors.mainlyGreen,
     },
     heading2: {
       ...Typography.markDownH2,
-      marginTop: 15,
+      marginBottom: 15,
       color: Colors.mainlyGreen,
     },
     heading3: {
       ...Typography.markDownH3,
-      marginTop: 15,
+      marginBottom: 15,
       letterSpacing: 1,
       color: Colors.boldBlue,
     },
