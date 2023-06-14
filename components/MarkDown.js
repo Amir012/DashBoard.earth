@@ -6,9 +6,9 @@ import Typography from "constants/Typography";
 
 const MarkDown = ({ description, onLinkPress }) => {
   return (
-    <View>
-      <Markdown onLinkPress={onLinkPress} style={styles.container}>{description}</Markdown>
-    </View>
+    <Markdown onLinkPress={onLinkPress} style={styles.container}>
+      {description}
+    </Markdown>
   );
 };
 
@@ -33,12 +33,17 @@ const styles = StyleSheet.create({
       letterSpacing: 1,
       color: Colors.boldBlue,
     },
+    hr: {
+      borderBottomColor: Colors.mainlyGreen,
+      borderBottomWidth: 2,
+      marginTop: 15,
+    },
     blockquote: {
       paddingVertical: 10,
       paddingHorizontal: 20,
       backgroundColor: Colors.warmNaturalType,
       marginLeft: 0,
-      marginBottom: 10,
+      marginBottom: 20,
       borderRadius: 10,
       borderWidth: 3,
       borderColor: Colors.newGroundGreen,
