@@ -16,16 +16,16 @@ export default MarkDown;
 
 const styles = StyleSheet.create({
   container: {
-    body: { color: Colors.black, fontSize: 15, marginTop: 0 },
+    body: {color: Colors.primaryGround900, fontSize: 15, marginTop: 0 },
     heading1: {
       ...Typography.markDownH1,
       marginBottom: 15,
-      color: Colors.mainlyGreen,
+      color: Colors.primaryGround900,
     },
     heading2: {
       ...Typography.markDownH2,
       marginBottom: 15,
-      color: Colors.mainlyGreen,
+      color: Colors.primaryGround900,
     },
     heading3: {
       ...Typography.markDownH3,
@@ -34,7 +34,7 @@ const styles = StyleSheet.create({
       color: Colors.boldBlue,
     },
     hr: {
-      borderBottomColor: Colors.mainlyGreen,
+      borderBottomColor: Colors.primaryGround900,
       borderBottomWidth: 2,
       marginTop: 15,
     },
