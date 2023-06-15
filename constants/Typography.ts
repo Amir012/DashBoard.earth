@@ -14,6 +14,11 @@ export default {
     fontFamily: "gilroy-bold",
     lineHeight: 17,
   },
+  markDownText: {
+    fontSize: 16,
+    fontFamily: "Lato_400Regular",
+    lineHeight: 22,
+  },
   memberText: {
     fontSize: 12,
     fontFamily: "Lato_700Bold",

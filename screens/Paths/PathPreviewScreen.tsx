@@ -47,6 +47,7 @@ import { callBranchWithoutVariable } from "screens/ActionScreen/components/Actio
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import DefaultUserModal from "components/DefaultUserModal";
 import { AppsFlyer } from "constants/AppsFlyer";
+import { GET_USER_ACTIONS_TOTAL_COUNT } from "modules/Objects";
 
 interface Props {
   navigation: any;
@@ -155,9 +156,8 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
       setLoading(true);
       setDisabledMe(false);
       if (alreadyEnrolled) {
-        return;
         setLoading(false);
-        navigation.navigate("PathDiscoverScreen");
+        navigateToPathDetail();
       } else {
         createUserMembershipFortrack({
           variables: {
