@@ -312,6 +312,7 @@ export const ACTION_DETAILS = gql`
         nodes {
           id
           actionItem {
+            isActive
             itemOrder
           }
           actionItemId

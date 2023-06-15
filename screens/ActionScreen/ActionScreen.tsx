@@ -242,9 +242,10 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
       const stepsData = data?.userAction?.userActionItems?.nodes?.filter(
         (item: any) =>
           item?.actionItem?.itemOrder !== 0 &&
-          item?.actionItem?.itemOrder !== null
+          item?.actionItem?.itemOrder !== null &&
+          item?.actionItem?.isActive === true
       );
-      const buttonsDisabled = stepsData?.every((item: any) => {
+      const btnDisabled = stepsData?.every((item: any) => {
         return item.complete === true;
       });
       if (data?.action?.actionItems?.nodes.length > 0) {
@@ -282,7 +283,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
           setStepsCount(count);
         });
       }
-      if (buttonsDisabled) {
+      if (btnDisabled) {
         setButton(false);
       }
       if (deeplinkModalValue) {
