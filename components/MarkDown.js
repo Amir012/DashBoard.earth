@@ -17,7 +17,8 @@ export default MarkDown;
 const styles = StyleSheet.create({
   container: {
     body: {
-      ...Typography.markDownText,
+      fontSize: 16,
+      lineHeight: 22,
       color: Colors.primaryGround900,
       marginTop: 0,
     },
