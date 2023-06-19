@@ -39,10 +39,8 @@ import {
   GET_USER_ADDRESS,
   IS_LOGGED_IN,
   LoginResponse,
-  SEND_EMAIL_VERIFICATION,
   SOCIAL_LOGIN,
   SOCIAL_LOGIN_NEW,
-  SOCIAL_REGISTER,
   USER_ID,
 } from "modules/Auth";
 import { useApolloClient, useLazyQuery, useMutation } from "@apollo/client";
@@ -71,6 +69,7 @@ import { EsTermsURI, termsURI } from "services/links";
 import { actionItemAnalytics } from "./component/AnalyticsFunction";
 import { callBranchWithoutVariable } from "./component/BranchEvent";
 import { Ionicons } from "@expo/vector-icons";
+import { AppsFlyer } from "constants/AppsFlyer";
 interface Props {
   navigation: any;
   route: any;
@@ -78,7 +77,6 @@ interface Props {
 const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
   const windowHeight = Dimensions.get('window').height;
 
-  console.log(windowHeight, " windowHeight");
   const language = useRecoilValue(LanguageData);
   const [loading, setLoading] = useState(false);
   const [socialLoginPlatform, setSocialLoginPlatform] = useState("");
@@ -330,7 +328,6 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
     setLoading(false);
   };
 
-  const [sendEmail] = useMutation<unknown>(SEND_EMAIL_VERIFICATION);
   const [createMembership] = useMutation(CREATE_MEMBERSHIP_MUTATION);
 
   const handleNext = () => {
@@ -470,6 +467,9 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
               },
             });
             callBranchWithoutVariable("onboarding_account_created");
+            const eventName = "af_complete_registration";
+            const eventValues = {af_registration_method: socialLoginPlatform};
+            AppsFlyer(eventName,eventValues);
             const displayName = `${firstName} ${lastName
               ?.charAt(0)
               ?.toUpperCase()}`;
@@ -613,7 +613,6 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
             email: userEmail || "",
           });
         }
-        sendEmail({ variables: { email: userEmail } });
       }
       if (ParamsList?.orgId) {
         createMembership({

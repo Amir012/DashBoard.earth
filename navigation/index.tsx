@@ -71,6 +71,7 @@ import { ProgramsDetail } from "screens/ProgramsDetailView";
 import { callBranchWithoutVariable } from "screens/Auth/component/BranchEvent";
 import YardCongratsScreen from "screens/ActionScreen/YardTreeFlow/YardCongratsScreen";
 import AnonymousLogin from "screens/Auth/AnonymousLogin";
+import { AppsFlyer } from "constants/AppsFlyer";
 
 const Stack = createStackNavigator();
 const androidWriteKey = "EakT1zQn6Oz2PfaWa04q6ag2qhIy0sAx";
@@ -84,7 +85,9 @@ const RootNavigator = () => {
     //   iosWriteKey,
     // });
     AppState.addEventListener("change", handleChange);
-
+    const eventName = "af_session_started";
+    const eventValues = {};
+    AppsFlyer(eventName,eventValues);
     return () => {
       AppState.removeEventListener("change", handleChange);
     };

@@ -22,7 +22,6 @@ import {
   CURRENT_USER_DISPLAY_NAME,
   SOCIAL_LOGIN_NEW,
   GET_USER_ADDRESS,
-  SEND_EMAIL_VERIFICATION,
   CREATE_USER_SETTINGS_AND_PROFILE,
 } from "modules/Auth";
 import { ACCESS_TOKEN } from "services/storage";
@@ -71,6 +70,7 @@ import global from "../../services/global";
 import { Ionicons } from "@expo/vector-icons";
 import { callBranchWithoutVariable } from "./component/BranchEvent";
 import LogRocket from "@logrocket/react-native";
+import { AppsFlyer } from "constants/AppsFlyer";
 interface Props {
   navigation: any;
   route: any;
@@ -455,7 +455,6 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
     })();
   }, [socialLoginResponse]);
 
-  const [sendEmail] = useMutation<unknown>(SEND_EMAIL_VERIFICATION);
   const [createMembership] = useMutation(CREATE_MEMBERSHIP_MUTATION);
   const [createUserSettings] = useMutation<unknown>(
     CREATE_USER_SETTINGS_AND_PROFILE
@@ -511,13 +510,15 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
           },
         });
         callBranchWithoutVariable("onboarding_account_created");
+        const eventName = "af_complete_registration";
+        const eventValues = {af_registration_method: sourceLogin};
+        AppsFlyer(eventName,eventValues);
         if (localStoreLanguage) {
           Segment?.cio?.identify(userId, {
             language_code: localStoreLanguage,
             email: userEmail || "",
           });
         }
-        sendEmail({ variables: { email: userEmail } });
       }
       if (ParamsList?.orgId) {
         createMembership({

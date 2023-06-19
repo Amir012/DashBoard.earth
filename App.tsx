@@ -13,6 +13,7 @@ import Navigation from "./navigation";
 import { NativeBaseProvider } from "native-base";
 import { initializeApp } from "firebase/app";
 import LogRocket from "@logrocket/react-native";
+import appsFlyer from 'react-native-appsflyer';
 
 import {
   useFonts,
@@ -67,6 +68,23 @@ export default function App() {
     storageBucket: "dashboard-earth-c28ea.appspot.com",
     messagingSenderId: 57421375169,
   };
+
+  appsFlyer.initSdk(
+    {
+      devKey: 'bpxnejQNSSoSFkTYZjCTiW',
+      isDebug: false,
+      appId: 'id1444355623',
+      onInstallConversionDataListener: true, //Optional
+      onDeepLinkListener: true, //Optional
+      timeToWaitForATTUserAuthorization: 10 //for iOS 14.5
+    },
+    (result) => {
+      console.log(result);
+    },
+    (error) => {
+      console.error(error);
+    }
+  );
 
   initializeApp(firebaseConfig);
 

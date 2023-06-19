@@ -19,8 +19,8 @@
     "build-ios-prod": "eas build --clear-cache -p ios --profile production --local",
     "build-ios-candidate": "eas build -p ios --profile candidate",
     "build-android-candidate": "eas build -p android --profile candidate",
-    "update-stage": "API_URL=https://api.stage.dbe.la/graphql eas update --branch staging-510",
-    "update-prod": "API_URL=https://api.dbe.la/graphql eas update --branch production-510",
+    "update-stage": "API_URL=https://api.stage.dbe.la/graphql eas update --branch staging-511",
+    "update-prod": "API_URL=https://api.dbe.la/graphql eas update --branch production-511",
     "update-candidate": "API_URL=https://api.dbe.la/graphql eas update --branch production-409-final",
     "update-dev-stage": "API_URL=https://api.stage.dbe.la/graphql eas update --branch staging-406",
     "update-dev-prod": "API_URL=https://api.dbe.la/graphql eas update --branch production-406-final"
@@ -87,6 +87,7 @@
     "react": "18.0.0",
     "react-dom": "18.0.0",
     "react-native": "0.69.9",
+    "react-native-appsflyer": "6.10.2",
     "react-native-branch": "^5.4.0",
     "react-native-btr": "^2.2.0",
     "react-native-customerio": "^1.0.2",

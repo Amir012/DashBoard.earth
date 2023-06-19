@@ -5,6 +5,9 @@ PODS:
   - AppAuth/Core (1.6.2)
   - AppAuth/ExternalUserAgent (1.6.2):
     - AppAuth/Core
+  - AppsFlyerFramework (6.10.1):
+    - AppsFlyerFramework/Main (= 6.10.1)
+  - AppsFlyerFramework/Main (6.10.1)
   - ASN1Decoder (1.8.0)
   - boost (1.76.0)
   - Branch (1.43.2)
@@ -356,6 +359,9 @@ PODS:
   - React-jsinspector (0.69.9)
   - React-logger (0.69.9):
     - glog
+  - react-native-appsflyer (6.10.2):
+    - AppsFlyerFramework (= 6.10.1)
+    - React
   - react-native-branch (5.6.2):
     - Branch (= 1.43.2)
     - React-Core
@@ -558,6 +564,7 @@ DEPENDENCIES:
   - React-jsiexecutor (from `../node_modules/react-native/ReactCommon/jsiexecutor`)
   - React-jsinspector (from `../node_modules/react-native/ReactCommon/jsinspector`)
   - React-logger (from `../node_modules/react-native/ReactCommon/logger`)
+  - react-native-appsflyer (from `../node_modules/react-native-appsflyer`)
   - react-native-branch (from `../node_modules/react-native-branch`)
   - react-native-fbsdk-next (from `../node_modules/react-native-fbsdk-next`)
   - react-native-maps (from `../node_modules/react-native-maps`)
@@ -587,6 +594,7 @@ DEPENDENCIES:
 SPEC REPOS:
   trunk:
     - AppAuth
+    - AppsFlyerFramework
     - ASN1Decoder
     - Branch
     - CustomerIOCommon
@@ -721,6 +729,8 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native/ReactCommon/jsinspector"
   React-logger:
     :path: "../node_modules/react-native/ReactCommon/logger"
+  react-native-appsflyer:
+    :path: "../node_modules/react-native-appsflyer"
   react-native-branch:
     :path: "../node_modules/react-native-branch"
   react-native-fbsdk-next:
@@ -774,6 +784,7 @@ EXTERNAL SOURCES:
 
 SPEC CHECKSUMS:
   AppAuth: 3bb1d1cd9340bd09f5ed189fb00b1cc28e1e8570
+  AppsFlyerFramework: 88a6eed37ad52bcee4ad74232efa8e22809d06c9
   ASN1Decoder: 6110fdeacfdb41559b1481457a1645be716610aa
   boost: a7c83b31436843459a1961bfd74b96033dc77234
   Branch: 4ac024cb3c29b0ef628048694db3c4cfa679beb0
@@ -849,6 +860,7 @@ SPEC CHECKSUMS:
   React-jsiexecutor: 3b506d7fc50275bf44f8fd5624f23eaedd78bf78
   React-jsinspector: 5b92a5a30e02e1a21802f293cc71e05d887c7378
   React-logger: 96d904c5bc87c2660d48e6a36fb2edf65f9cfb11
+  react-native-appsflyer: 3c466bf329ee1bb556ed774af2b2cc5685c7325a
   react-native-branch: 4e42fda662d96893afbbd02839806931398e3d2e
   react-native-fbsdk-next: c78dede90e3c50ab6936a7d56c43e1a9eb37e25a
   react-native-maps: 8b8bfada2c86205a7f5a07dd1f92f29b33ea83aa
@@ -875,6 +887,6 @@ SPEC CHECKSUMS:
   RNSVG: 302bfc9905bd8122f08966dc2ce2d07b7b52b9f8
   Yoga: 7a4d48cfb35dfa542151e615fa73c1a0d88caf21
 
-PODFILE CHECKSUM: a1d42c836f15d0923033de7ba623268f9ad81a70
+PODFILE CHECKSUM: a97b95e096b4cc71070df70419dd03421e809a0a
 
 COCOAPODS: 1.11.3

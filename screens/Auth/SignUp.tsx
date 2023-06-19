@@ -39,7 +39,6 @@ import {
   CREATE_USER_SETTINGS_AND_PROFILE,
   RegisterResponse,
   USER_ID,
-  SEND_EMAIL_VERIFICATION,
 } from "modules/Auth";
 import {
   BranchParamsList,
@@ -55,6 +54,7 @@ import { callBranchWithoutVariable } from "./component/BranchEvent";
 import HeaderLanguage from "components/HeaderLanguage";
 import SelectLanguageModal from "components/SelectLanguageModal";
 import LogRocket from "@logrocket/react-native";
+import { AppsFlyer } from "constants/AppsFlyer";
 interface Props {
   navigation: any;
   route: any;
@@ -131,7 +131,6 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
     CREATE_USER_SETTINGS_AND_PROFILE
   );
 
-  const [sendEmail] = useMutation<unknown>(SEND_EMAIL_VERIFICATION);
   const [languageSelection, setLanguageSelection] = useState(false);
   const handleLanguage = () => {
     setLanguageSelection(true);
@@ -174,7 +173,6 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             (async () => {
               await AsyncStorage.setItem("SignUp", "false");
             })();
-            sendEmail({ variables: { email } });
           }
           if (ParamsList?.orgId) {
             createMembership({
@@ -288,6 +286,9 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
                 authentication_source: "Email",
               },
             });
+            const eventName = "af_complete_registration";
+            const eventValues = {af_registration_method: "Email"};
+            AppsFlyer(eventName,eventValues);
             callBranchWithoutVariable("onboarding_account_created");
             analytics?.getPeople()?.set({
               language_code: localStoreLanguage,

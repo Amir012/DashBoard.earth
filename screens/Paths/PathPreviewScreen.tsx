@@ -46,6 +46,8 @@ import { LanguageTranslation } from "utils/LanguageData";
 import { callBranchWithoutVariable } from "screens/ActionScreen/components/ActionsRefactorFunctions";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import DefaultUserModal from "components/DefaultUserModal";
+import { AppsFlyer } from "constants/AppsFlyer";
+import { GET_USER_ACTIONS_TOTAL_COUNT } from "modules/Objects";
 
 interface Props {
   navigation: any;
@@ -154,9 +156,8 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
       setLoading(true);
       setDisabledMe(false);
       if (alreadyEnrolled) {
-        return;
         setLoading(false);
-        navigation.navigate("PathDiscoverScreen");
+        navigateToPathDetail();
       } else {
         createUserMembershipFortrack({
           variables: {
@@ -201,6 +202,9 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
               track_name: Data?.name,
             };
             callBranchWithoutVariable("path_joined", dataIs);
+            const eventName = "path_joined";
+            const eventValues = { track_name: Data?.name };
+            AppsFlyer(eventName, eventValues);
             if (hasBranchDeepLinkValue === false && ParamsList?.trackId) {
               setOrganizationJoin(true);
               navigateToPathDetail();

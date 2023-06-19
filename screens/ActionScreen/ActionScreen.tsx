@@ -89,6 +89,7 @@ import moment from "moment";
 import { COMPLETED_USER_ACTION } from "modules/Auth";
 import { TRACK_OBJECT_DATA } from "modules/Objects";
 import DefaultUserModal from "components/DefaultUserModal";
+import { AppsFlyer } from "constants/AppsFlyer";
 interface Props {
   route: RouteProp<ParamList, "ActionScreen">;
   navigation: StackNavigationProp<ParamList, "ActionScreen">;
@@ -241,9 +242,10 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
       const stepsData = data?.userAction?.userActionItems?.nodes?.filter(
         (item: any) =>
           item?.actionItem?.itemOrder !== 0 &&
-          item?.actionItem?.itemOrder !== null
+          item?.actionItem?.itemOrder !== null &&
+          item?.actionItem?.isActive === true
       );
-      const buttonsDisabled = stepsData?.every((item: any) => {
+      const btnDisabled = stepsData?.every((item: any) => {
         return item.complete === true;
       });
       if (data?.action?.actionItems?.nodes.length > 0) {
@@ -281,7 +283,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
           setStepsCount(count);
         });
       }
-      if (buttonsDisabled) {
+      if (btnDisabled) {
         setButton(false);
       }
       if (deeplinkModalValue) {
@@ -528,6 +530,9 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         action_name: data?.action?.name,
       };
       callBranchWithoutVariable("action_opened", dataIs);
+      const eventName = "action_opened";
+      const eventValues = { af_action_name: data?.action?.name };
+      AppsFlyer(eventName, eventValues);
       setActionDetailOpen(true);
     }
   }, [data, userActionId]);
