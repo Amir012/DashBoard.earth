@@ -461,7 +461,7 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
       style={styles.photoLocationContainer}
     >
       <ScrollView style={{ flexGrow: 1, backgroundColor: Colors.warmNeutralGround }} bounces={false} showsVerticalScrollIndicator={false}>
-        <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
+        <TouchableOpacity style={{height:44,width:44,justifyContent:'center',alignItems:'center',backgroundColor:'red'}} onPress={() => navigation.goBack()}>
           <BackBold width={18} color={Colors.touchResponsiveItems} />
         </TouchableOpacity>
         {imageForLoading ? (

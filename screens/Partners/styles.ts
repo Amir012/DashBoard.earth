@@ -48,7 +48,10 @@ export const styles = StyleSheet.create({
   },
   //IndividualPartner
   backButton: {
-    marginTop: 20,
+    marginHorizontal:5,
+    height:44,
+    width:44,
+    justifyContent:'center',alignItems:'center'
   },
   morePathMainContainer: {
     borderRadius: 13,
@@ -138,6 +141,7 @@ export const styles = StyleSheet.create({
     width: "100%",
   },
   headerTitle: {
+    paddingHorizontal: 26,
     ...Typography.HeadinglargeIndividual,
     color: Colors.warmNeutralGround,
     width: "90%",

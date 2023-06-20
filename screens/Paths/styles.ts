@@ -49,9 +49,11 @@ export const styles = StyleSheet.create({
     marginTop: -10
   },
   previewBackButton: {
-    marginTop: 12,
     alignSelf: 'flex-start',
-    marginHorizontal: 26
+    marginHorizontal: 10,
+    height:44,width:44,
+    justifyContent:'center',
+    alignItems:'center'
   },
   trackTitleText: {
     ...Typography.Headinglarge,
