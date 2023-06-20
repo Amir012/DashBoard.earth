@@ -15,7 +15,7 @@ import { LanguageData, LoggedInUserId } from "services/state";
 import { LanguageTranslation } from "utils/LanguageData";
 import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
-import Markdown from "react-native-markdown-renderer";
+import MarkDown from "components/MarkDown";
 
 interface Props {
   route: any;
@@ -87,9 +87,8 @@ const PledgeShareScreen: React.FC<Props> = ({ route, navigation }) => {
           style={styles.pledgeSuccessImg}
           source={require("../../assets/images/raiseHand.png")}
         />
-        <Markdown style={mdStyles}>
-          {stepData?.localeStrings?.richCompletionConfirmation ?? ""}
-        </Markdown>
+        <MarkDown description={stepData?.localeStrings?.richCompletionConfirmation ?? ""} />
+          
       </ScrollView>
       <Button
         onPress={handlePledgeScreen}

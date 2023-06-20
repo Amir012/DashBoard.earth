@@ -41,7 +41,7 @@ import Colors from "constants/Colors";
 import Typography from "constants/Typography";
 import { default as ProgressImage } from "react-native-image-progress";
 import { ActivityIndicator } from "react-native-paper";
-import Markdown from "react-native-markdown-display";
+import MarkDown from "components/MarkDown";
 import { LanguageTranslation } from "utils/LanguageData";
 import { callBranchWithoutVariable } from "screens/ActionScreen/components/ActionsRefactorFunctions";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -411,10 +411,8 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
             </>
           )}
         </View>
-        <View style={{ marginTop: 41 }}>
-          <Markdown style={mdStyles}>
-            {Data?.localeStrings?.richDescription ?? "undefined"}
-          </Markdown>
+        <View style={{ marginTop: 41,paddingHorizontal:26 }}>
+        <MarkDown description={Data?.localeStrings?.richDescription ?? "undefined"} />
         </View>
         {!loading ? (
           <Button

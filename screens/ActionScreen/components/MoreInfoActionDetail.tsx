@@ -12,7 +12,7 @@ import Colors from "constants/Colors";
 import { RouteProp } from "@react-navigation/native";
 import { ParamList } from "navigation/tabs/types";
 import { StackNavigationProp } from "@react-navigation/stack";
-import Markdown from "react-native-markdown-renderer";
+import MarkDown from "components/MarkDown";
 import { useMutation } from "@apollo/client";
 import { COMPLETE_USER_ACTION } from "modules/Actions";
 import { images } from "assets/images";
@@ -125,9 +125,7 @@ const MoreInfoActionDetail: React.FC<Props> = ({ navigation, route }) => {
           </>
         ) : null}
         <View style={styles.content}>
-          <Markdown style={mdStyles}>
-            {stepData?.localeStrings?.richDescription ?? ""}
-          </Markdown>
+        <MarkDown description={stepData?.localeStrings?.richDescription ?? ""} />
           {loading ? (
             <ActivityIndicator
               style={{
