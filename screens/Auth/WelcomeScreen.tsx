@@ -287,6 +287,15 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
       }).then((response) => {
         getUserLocation({ variables: { userId: userID } });
       });
+      analytics.track("address_entered", {
+        zipecode: zipCode,
+      });
+      Segment?.cio?.track(loggedInUserId, {
+        name: "address_entered",
+        data: {
+          zipecode: zipCode,
+        },
+      });
     } else {
       Alert.alert("Hold on!", "You need to select your location first", [
         {
@@ -336,15 +345,6 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
       (item: any) => parseInt(zipCode) === item?.zip
     );
     (async () => {
-      analytics.track("address_entered", {
-        zipecode: ZipData?.zip,
-      });
-      Segment?.cio?.track(loggedInUserId, {
-        name: "address_entered",
-        data: {
-          zipecode: ZipData?.zip,
-        },
-      });
       analytics.getPeople().set({
         zipecode: ZipData?.zip,
       });
@@ -411,10 +411,10 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
     }
     await fetch(
       "https://maps.googleapis.com/maps/api/geocode/json?address=" +
-        details?.geometry?.location?.lat +
-        "," +
-        details?.geometry?.location?.lng +
-        "&key=AIzaSyAUyfI0da05cjaZ6B5zusJ9eqs00AIfakw"
+      details?.geometry?.location?.lat +
+      "," +
+      details?.geometry?.location?.lng +
+      "&key=AIzaSyAUyfI0da05cjaZ6B5zusJ9eqs00AIfakw"
     )
       .then((response) => response.json())
       .then((responseJson) => {
