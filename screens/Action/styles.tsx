@@ -44,10 +44,11 @@ export const styles = StyleSheet.create({
     justifyContent: "center",
   },
   backButton: {
-    paddingTop: 15,
-    marginLeft: 26,
-    padding: 5,
-    width: 40,
+    marginLeft: 10,
+    width: 44,
+    justifyContent:'center',
+    alignItems:'center',
+    height:44,
   },
   actions: {
     paddingBottom: 8,

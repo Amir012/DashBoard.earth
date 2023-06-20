@@ -721,7 +721,7 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
           bounces={false}
         >
           <TouchableOpacity
-            style={{ paddingHorizontal: 8 }}
+            style={[{ paddingHorizontal: 8 },styles.back_logo]}
             onPress={handleBakc}
           >
             <Ionicons

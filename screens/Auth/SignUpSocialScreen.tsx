@@ -747,7 +747,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
       >
         <View style={{ marginHorizontal: 26,display:"flex",flexDirection:"row",justifyContent:"space-between" }}>
         <TouchableOpacity
-            style={{}}
+            style={styles.back_logo}
             onPress={() => navigation.replace("AnonymousLogin")}
           >
             <Ionicons

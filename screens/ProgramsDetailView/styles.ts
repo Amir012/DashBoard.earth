@@ -30,8 +30,10 @@ export const styles = StyleSheet.create({
   },
   backButton: {
     position: 'absolute',
-    paddingLeft: 26,
-    marginTop: 26,
+    justifyContent:'center',
+    alignItems:'center',
+    height:44,
+    width:44,
   },
   ItemTitle: {
     flex: 3,

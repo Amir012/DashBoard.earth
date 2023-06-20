@@ -43,6 +43,12 @@ export const styles = StyleSheet.create({
     marginBottom: 200,
     marginTop: 100,
   },
+  backButton: {
+    width: 44,
+    justifyContent:'center',
+    alignItems:'center',
+    height:44,
+  },
   versionTwoTitle: {
     ...Typography.HeadingMedium,
     marginHorizontal: 26,

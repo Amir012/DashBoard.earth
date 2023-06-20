@@ -182,8 +182,8 @@ const styles = StyleSheet.create({
     justifyContent: "flex-end",
   },
   button: {
-    width: 40,
-    height: 50,
+    width: 44,
+    height: 54,
     alignItems: "center",
     justifyContent: "center",
   },

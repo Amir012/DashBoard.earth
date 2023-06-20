@@ -9,8 +9,12 @@ export const styles = StyleSheet.create({
     backgroundColor: Colors.warmNeutralGround,
   },
   backBtn: {
-    marginHorizontal: 26,
-    marginTop: 52,
+    marginHorizontal: 10,
+    marginTop: 42,
+    justifyContent:'center',
+    alignItems:'center',
+    height:44,
+    width:44,
   },
   title: {
     color: Colors.mainlyGreen,
