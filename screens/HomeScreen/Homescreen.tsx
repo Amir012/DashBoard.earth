@@ -502,9 +502,14 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
       },
     });
   };
+  const scrollRef = useRef();
 
   useFocusEffect(
     React.useCallback(() => {
+      scrollRef.current?.scrollTo({
+        y: 0,
+        animated: true,
+      });
       const onBackPress = () => {
         return true;
       };
@@ -783,7 +788,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   return (
     <View style={styles.morePathMain}>
       <View style={{ marginTop: 35 }}>
-        <ScrollView showsVerticalScrollIndicator={false}>
+        <ScrollView showsVerticalScrollIndicator={false} ref={scrollRef}>
           <View style={styles.HomeContainer}>
             <Text style={styles.featured} numberOfLines={1}>
               {LanguageTranslation("HOME_FEATURED", language)}

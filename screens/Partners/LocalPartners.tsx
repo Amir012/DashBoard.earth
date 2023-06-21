@@ -1,5 +1,5 @@
-import { FlatList, Text, View, TouchableOpacity } from "react-native";
-import React, { useEffect, useState } from "react";
+import { FlatList, Text, View, TouchableOpacity, ScrollView } from "react-native";
+import React, { useEffect, useRef, useState } from "react";
 import { styles } from "./styles";
 import Button from "components/Button";
 import { default as ProgressImage } from "react-native-image-progress";
@@ -25,6 +25,7 @@ interface Props {
   route: any;
 }
 import global from "services/global"
+import { useFocusEffect } from "@react-navigation/native";
 
 const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
@@ -137,6 +138,17 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
     return combinedText;
   };
 
+  const scrollRef = useRef();
+
+  useFocusEffect(
+    React.useCallback(() => {
+      scrollRef.current?.scrollTo({
+        y: 0,
+        animated: true,
+      });
+    }, [])
+  );
+
   return (
     <View style={styles.conntainer}>
       {partnerListLoading ? (
@@ -146,7 +158,7 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
           size="small"
         />
       ) : (
-        <View style={styles.flatlistoutercontainer}>
+        <ScrollView style={styles.flatlistoutercontainer} ref={scrollRef}>
           <FlatList
             data={partnerList}
             ListHeaderComponent={HeaderList}
@@ -185,7 +197,7 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
               </TouchableOpacity>
             )}
           />
-        </View>
+        </ScrollView>
       )}
       <Modal isVisible={partnerExist}>
         <View style={styles.modalContainer}>

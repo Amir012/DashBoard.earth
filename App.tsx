@@ -13,7 +13,7 @@ import Navigation from "./navigation";
 import { NativeBaseProvider } from "native-base";
 import { initializeApp } from "firebase/app";
 import LogRocket from "@logrocket/react-native";
-import appsFlyer from 'react-native-appsflyer';
+import appsFlyer from "react-native-appsflyer";
 
 import {
   useFonts,
@@ -71,12 +71,12 @@ export default function App() {
 
   appsFlyer.initSdk(
     {
-      devKey: 'bpxnejQNSSoSFkTYZjCTiW',
+      devKey: "bpxnejQNSSoSFkTYZjCTiW",
       isDebug: false,
-      appId: 'id1444355623',
+      appId: "id1444355623",
       onInstallConversionDataListener: true, //Optional
       onDeepLinkListener: true, //Optional
-      timeToWaitForATTUserAuthorization: 10 //for iOS 14.5
+      timeToWaitForATTUserAuthorization: 10, //for iOS 14.5
     },
     (result) => {
       console.log(result);
@@ -94,10 +94,10 @@ export default function App() {
         <ActionSheetProvider>
           <ApolloProvider client={apiClient}>
             <RecoilRoot>
+              <StatusBar style={"dark"} />
               <Host>
                 <Navigation colorScheme={colorScheme} />
               </Host>
-              <StatusBar />
             </RecoilRoot>
           </ApolloProvider>
         </ActionSheetProvider>
