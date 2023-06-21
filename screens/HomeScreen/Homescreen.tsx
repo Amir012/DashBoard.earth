@@ -463,7 +463,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     });
   };
 
-  const matchedNodes = impactImageData.filter(impactImageData => impactImageData?.dataTags?.some(tag => tag === selectedLanguage));
+  const matchedNodes = impactImageData.filter(impactImageData => impactImageData?.dataTags?.some(tag => tag?.toLowerCase() === selectedLanguage));
   const unavialablePathAnalytic = (trackName: any) => {
     analytics.track("unavailable_path_message_from_deep_link", {
       track_name: trackName,
