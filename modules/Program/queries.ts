@@ -1921,6 +1921,7 @@ export const GET_Impact_Images = gql`
       nodes {
         image
         feedOrder
+        dataTags
       }
     }
   }

@@ -85,6 +85,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const hasBranchDeepLinkValue = useRecoilValue(hasBranchDeepLink);
   const ParamsList = useRecoilValue<any>(BranchParamsList);
   const SetBranchDeepLink = useSetRecoilState(hasBranchDeepLink);
+  const [selectedLanguage, setSelectedLanguage] = useState("")
   const userSavedLocationWithBound = useRecoilValue<any>(
     UserSavedLocationWithBound
   );
@@ -266,6 +267,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     (async () => {
       const selectedLanguage = await AsyncStorage.getItem("Language");
       if (selectedLanguage) {
+        setSelectedLanguage(selectedLanguage)
         userLanguage({
           variables: { langCode: selectedLanguage },
         });
@@ -461,6 +463,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     });
   };
 
+  const matchedNodes = impactImageData.filter(impactImageData => impactImageData?.dataTags?.some(tag => tag === selectedLanguage));
   const unavialablePathAnalytic = (trackName: any) => {
     analytics.track("unavailable_path_message_from_deep_link", {
       track_name: trackName,
@@ -525,7 +528,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     const prod =
       Constants?.manifest2?.extra?.expoClient?.extra?.API_URL ===
         "https://api.dbe.la/graphql" ||
-      Constants?.manifest?.extra?.API_URL === "https://api.dbe.la/graphql"
+        Constants?.manifest?.extra?.API_URL === "https://api.dbe.la/graphql"
         ? true
         : false;
     const env = new CustomerIOEnv();
@@ -562,7 +565,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     global.onBoardingNotification = false;
     try {
       permission = await Notifications?.requestPermissionsAsync();
-    } catch (error) {}
+    } catch (error) { }
     if (permission?.status === "granted") {
       analytics.track("notification_settings", {
         notifications_settings: "yes",
@@ -622,7 +625,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
             analytics.getPeople().set({ push_token: token || "" });
           }
         }
-      } catch (error) {}
+      } catch (error) { }
     }
   };
 
@@ -818,7 +821,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
             autoplay={true}
             autoplayTimeout={5}
           >
-            {impactImageData.map((item) => {
+            {matchedNodes.map((item) => {
               return (
                 <TouchableOpacity onPress={() => next()}>
                   <Image
