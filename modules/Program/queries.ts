@@ -1741,6 +1741,7 @@ export const FILTERD_TRACKS_ACTION_LIST = gql`
     }
     tracks(
       orderBy: FEED_ORDER_ASC
+      condition:{hideFromSearch:false}
       filter: {
         or: [
           { isBounds: { equalTo: false } }
