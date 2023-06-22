@@ -14,9 +14,10 @@ export const styles = StyleSheet.create({
   },
   headerView: {
     flexDirection: "row",
-    marginTop: 20,
+    marginTop:10,
     justifyContent: "space-between",
-    marginHorizontal: 26,
+    backgroundColor:'red',
+    paddingRight:26,
   },
   headerRowView: {
     flexDirection: "row",
