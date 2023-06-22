@@ -11,7 +11,9 @@ let Programsdetail_navigation = "";
 let deepLinkFollow = false;
 let seeAll = false;
 let modal_previous_screen="home_tab"
+let friend_referer=false;
 
+exports.friend_referer=friend_referer;
 exports.modal_previous_screen = modal_previous_screen;
 exports.seeAll = seeAll;
 exports.Programsdetail_navigation = Programsdetail_navigation;
