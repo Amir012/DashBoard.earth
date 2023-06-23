@@ -55,7 +55,7 @@ import Colors from "constants/Colors";
 import { branchLinkFollowed } from "screens/Auth/component/AnalyticsFunction";
 import { ACCESS_TOKEN } from "services/storage";
 import { CURRENT_USER_DISPLAY_NAME, IS_LOGGED_IN } from "modules/Auth";
-import { useFocusEffect } from "@react-navigation/native";
+import { useFocusEffect, useScrollToTop } from "@react-navigation/native";
 import moment from "moment";
 import {
   CioLogLevel,
@@ -503,6 +503,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     });
   };
   const scrollRef = useRef();
+  useScrollToTop(scrollRef);
 
   useFocusEffect(
     React.useCallback(() => {

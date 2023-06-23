@@ -9,6 +9,7 @@ import { GET_LOCAL_PARTNERS_DATA } from "modules/Program";
 import { useQuery } from "@apollo/client";
 import { ActivityIndicator } from "react-native-paper";
 import Modal from "react-native-modal";
+
 import {
   hasBranchDeepLink,
   LanguageData,
@@ -25,7 +26,7 @@ interface Props {
   route: any;
 }
 import global from "services/global"
-import { useFocusEffect } from "@react-navigation/native";
+import { useFocusEffect, useScrollToTop } from "@react-navigation/native";
 
 const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
@@ -139,6 +140,7 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const scrollRef = useRef();
+  useScrollToTop(scrollRef);
 
   useFocusEffect(
     React.useCallback(() => {

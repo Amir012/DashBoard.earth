@@ -20,7 +20,7 @@ import { LanguageTranslation } from "utils/LanguageData";
 import TreeListComponent from "./../HomeScreen/TreeListComponent";
 import TagsComponent from "./../HomeScreen/TagsComponent";
 import MorePathdummy from "./Morepathdummy";
-import { useFocusEffect } from "@react-navigation/native";
+import { useFocusEffect, useScrollToTop } from "@react-navigation/native";
 import { useSegment } from "hooks/useSegment";
 import { analytics } from "services/analytics";
 import moment from "moment";
@@ -43,6 +43,7 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
     UserSavedLocationWithBound
   );
   const scrollRef = useRef();
+  useScrollToTop(scrollRef);
 
   useFocusEffect(
     React.useCallback(() => {
