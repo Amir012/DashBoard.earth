@@ -16,7 +16,6 @@ export const styles = StyleSheet.create({
     flexDirection: "row",
     marginTop:10,
     justifyContent: "space-between",
-    backgroundColor:'red',
     paddingRight:26,
   },
   headerRowView: {
