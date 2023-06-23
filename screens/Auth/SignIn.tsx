@@ -518,6 +518,9 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
             language_code: localStoreLanguage,
             email: userEmail || "",
           });
+          analytics.getPeople().set({
+            language_code: localStoreLanguage,
+          });
         }
       }
       if (ParamsList?.orgId) {
@@ -660,6 +663,9 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
           Segment?.cio?.identify(userId, {
             language_code: localStoreLanguage,
             email: email,
+          });
+          analytics.getPeople().set({
+            language_code: localStoreLanguage,
           });
         }
         client.writeQuery({
