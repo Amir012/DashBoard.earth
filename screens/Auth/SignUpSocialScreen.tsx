@@ -263,6 +263,9 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
             language_code: localStoreLanguage,
             email: email,
           });
+          analytics.getPeople().set({
+            language_code: localStoreLanguage,
+          });
         }
         client.writeQuery({
           query: USER_ID,
@@ -611,6 +614,9 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           Segment?.cio?.identify(userId, {
             language_code: localStoreLanguage,
             email: userEmail || "",
+          });
+          analytics.getPeople().set({
+            language_code: localStoreLanguage,
           });
         }
       }
