@@ -42,7 +42,7 @@ const PledgeShareScreen: React.FC<Props> = ({ route, navigation }) => {
       action_item_type: stepData?.itemType?.name,
       action_item_title: stepData?.name,
       track_name: data?.track?.name,
-      track_owner: data?.track?.owner?.displayName
+      track_owner: data?.track?.owner?.displayName,
     });
     Segment?.cio?.track(loggedInUserId, {
       name: "action_item_shared",
@@ -52,7 +52,7 @@ const PledgeShareScreen: React.FC<Props> = ({ route, navigation }) => {
         action_item_type: stepData?.itemType?.name,
         action_item_title: stepData?.name,
         track_name: data?.track?.name,
-        track_owner: data?.track?.owner?.displayName
+        track_owner: data?.track?.owner?.displayName,
       },
     });
   };
@@ -87,8 +87,13 @@ const PledgeShareScreen: React.FC<Props> = ({ route, navigation }) => {
           style={styles.pledgeSuccessImg}
           source={require("../../assets/images/raiseHand.png")}
         />
-        <MarkDown description={stepData?.localeStrings?.richCompletionConfirmation ?? ""} />
-          
+        <View style={{paddingHorizontal: 26}}>
+          <MarkDown
+            description={
+              stepData?.localeStrings?.richCompletionConfirmation ?? ""
+            }
+          />
+        </View>
       </ScrollView>
       <Button
         onPress={handlePledgeScreen}

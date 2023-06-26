@@ -48,6 +48,10 @@ export const styles = StyleSheet.create({
     marginTop: 30,
     flexDirection: "row",
   },
+  markDownView: {
+    marginTop: -5, 
+    paddingEnd: 26
+  },
   pledgeDes: {
     ...Typography.Bodyregular,
     alignSelf: "center",

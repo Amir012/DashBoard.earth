@@ -139,7 +139,15 @@ const PledgeScreen: React.FC<Props> = ({ route, navigation }) => {
         bounces={false}
       >
         <View style={styles.headerView}>
-          <TouchableOpacity onPress={handleBack} style={{height:44,width:44,justifyContent:'center',alignItems:'center'}}>
+          <TouchableOpacity
+            onPress={handleBack}
+            style={{
+              height: 44,
+              width: 44,
+              justifyContent: "center",
+              alignItems: "center",
+            }}
+          >
             <BackBold width={18} color={Colors.touchResponsiveItems} />
           </TouchableOpacity>
           <View style={styles.headerRowView}>
@@ -168,7 +176,11 @@ const PledgeScreen: React.FC<Props> = ({ route, navigation }) => {
             onPress={() => setChecked(!checked)}
             status={checked ? "checked" : "unchecked"}
           />
-          <MarkDown description={stepData?.localeStrings?.richDescription ?? ""}/>
+          <View style={[styles.markDownView]}>
+            <MarkDown
+              description={stepData?.localeStrings?.richDescription ?? ""}
+            />
+          </View>
         </View>
         {loading ? (
           <LoadingButton containerStyle={styles.pledgeBtn} />
