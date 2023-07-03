@@ -263,6 +263,9 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
             language_code: localStoreLanguage,
             email: email,
           });
+          analytics.getPeople().set({
+            language_code: localStoreLanguage,
+          });
         }
         client.writeQuery({
           query: USER_ID,
@@ -612,6 +615,9 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
             language_code: localStoreLanguage,
             email: userEmail || "",
           });
+          analytics.getPeople().set({
+            language_code: localStoreLanguage,
+          });
         }
       }
       if (ParamsList?.orgId) {
@@ -747,7 +753,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
       >
         <View style={{ marginHorizontal: 26,display:"flex",flexDirection:"row",justifyContent:"space-between" }}>
         <TouchableOpacity
-            style={{}}
+            style={styles.back_logo}
             onPress={() => navigation.replace("AnonymousLogin")}
           >
             <Ionicons

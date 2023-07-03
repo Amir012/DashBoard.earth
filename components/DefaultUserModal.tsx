@@ -61,8 +61,8 @@ const DefaultUserModal: React.FC<Props> = ({
           customstyle
             ? customstyle
             : actionSelected
-            ? styles.action_container
-            : styles.container
+              ? styles.action_container
+              : styles.container
         }
       >
         <TouchableOpacity onPress={hide} style={styles.ActionClose}>
@@ -88,10 +88,15 @@ const DefaultUserModal: React.FC<Props> = ({
           }}
         >
           <View
-            style={{
-              flexDirection: "row",
-              alignSelf: "center",
-            }}
+            style={[
+              {
+                justifyContent: 'center',
+                alignItems: 'center'
+              },
+              {
+                flexDirection: language?.languageDictionaries?.nodes[0]?.langCode === "en-us" ? 'row' : 'column',
+              },
+            ]}
           >
             <View>
               <Text style={styles.loginbutton}>
@@ -105,8 +110,8 @@ const DefaultUserModal: React.FC<Props> = ({
             </View>
           </View>
         </TouchableOpacity>
-      </View>
-    </Modal>
+      </View >
+    </Modal >
   );
 };
 

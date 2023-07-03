@@ -765,7 +765,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
       <Header
         showBackButton
         customBack={handleBackPress}
-        containerStyle={{ marginTop: 32 }}
+        containerStyle={{ marginTop: 28 }}
         titleStyle={styles.headerTitle}
       />
       <KeyboardAvoidingView

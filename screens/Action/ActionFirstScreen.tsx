@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { View, Text, ScrollView, TouchableOpacity } from "react-native";
 import { styles } from "../Action/styles";
 import BackArrow from "assets/svg/back-dark.svg";
@@ -20,7 +20,7 @@ import { LanguageTranslation } from "utils/LanguageData";
 import TreeListComponent from "./../HomeScreen/TreeListComponent";
 import TagsComponent from "./../HomeScreen/TagsComponent";
 import MorePathdummy from "./Morepathdummy";
-import { useFocusEffect } from "@react-navigation/native";
+import { useFocusEffect, useScrollToTop } from "@react-navigation/native";
 import { useSegment } from "hooks/useSegment";
 import { analytics } from "services/analytics";
 import moment from "moment";
@@ -42,9 +42,15 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
   const userSavedLocationWithBound = useRecoilValue<any>(
     UserSavedLocationWithBound
   );
+  const scrollRef = useRef();
+  useScrollToTop(scrollRef);
 
   useFocusEffect(
     React.useCallback(() => {
+      scrollRef.current?.scrollTo({
+        y: 0,
+        animated: true,
+      });
       setMemberShipSource("action_tab");
       setObjectList(null);
     }, [])
@@ -200,6 +206,7 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
     <View style={styles.morePathMain}>
       <View style={{ marginTop: 35 }}>
         <ScrollView
+          ref={scrollRef}
           style={{ flexGrow: 1 }}
           showsVerticalScrollIndicator={false}
         >

@@ -257,9 +257,13 @@ export const styles = StyleSheet.create({
   },
   // Back ButtonCopy
   backButton: {
-    marginHorizontal: 26,
+    marginHorizontal: 10,
     alignSelf: 'flex-start',
-    marginTop: 52,
+    marginTop: 32,
+    height: 44,
+    width: 44,
+    justifyContent: 'center',
+    alignItems: 'center'
   },
 });
 

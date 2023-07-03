@@ -200,13 +200,15 @@ const mdStyles = StyleSheet.create({
 
 const styles = StyleSheet.create({
   header: {
-    marginVertical: 20,
-    marginHorizontal: 20,
+    marginVertical: 10,
+    marginHorizontal: 10,
   },
   backButton: {
-    marginLeft: 10,
-    marginEnd: 15,
     marginTop: 2,
+    height:44,
+    width:44,
+    justifyContent:'center',
+    alignItems:'center'
   },
   headerTitle: {
     fontSize: 24,

@@ -55,7 +55,7 @@ import Colors from "constants/Colors";
 import { branchLinkFollowed } from "screens/Auth/component/AnalyticsFunction";
 import { ACCESS_TOKEN } from "services/storage";
 import { CURRENT_USER_DISPLAY_NAME, IS_LOGGED_IN } from "modules/Auth";
-import { useFocusEffect } from "@react-navigation/native";
+import { useFocusEffect, useScrollToTop } from "@react-navigation/native";
 import moment from "moment";
 import {
   CioLogLevel,
@@ -85,6 +85,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const hasBranchDeepLinkValue = useRecoilValue(hasBranchDeepLink);
   const ParamsList = useRecoilValue<any>(BranchParamsList);
   const SetBranchDeepLink = useSetRecoilState(hasBranchDeepLink);
+  const [selectedLanguage, setSelectedLanguage] = useState("")
   const userSavedLocationWithBound = useRecoilValue<any>(
     UserSavedLocationWithBound
   );
@@ -266,6 +267,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     (async () => {
       const selectedLanguage = await AsyncStorage.getItem("Language");
       if (selectedLanguage) {
+        setSelectedLanguage(selectedLanguage)
         userLanguage({
           variables: { langCode: selectedLanguage },
         });
@@ -461,6 +463,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     });
   };
 
+  const matchedNodes = impactImageData.filter(impactImageData => impactImageData?.dataTags?.some(tag => tag?.toLowerCase() === selectedLanguage));
   const unavialablePathAnalytic = (trackName: any) => {
     analytics.track("unavailable_path_message_from_deep_link", {
       track_name: trackName,
@@ -499,9 +502,15 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
       },
     });
   };
+  const scrollRef = useRef();
+  useScrollToTop(scrollRef);
 
   useFocusEffect(
     React.useCallback(() => {
+      scrollRef.current?.scrollTo({
+        y: 0,
+        animated: true,
+      });
       const onBackPress = () => {
         return true;
       };
@@ -525,7 +534,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     const prod =
       Constants?.manifest2?.extra?.expoClient?.extra?.API_URL ===
         "https://api.dbe.la/graphql" ||
-      Constants?.manifest?.extra?.API_URL === "https://api.dbe.la/graphql"
+        Constants?.manifest?.extra?.API_URL === "https://api.dbe.la/graphql"
         ? true
         : false;
     const env = new CustomerIOEnv();
@@ -562,7 +571,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     global.onBoardingNotification = false;
     try {
       permission = await Notifications?.requestPermissionsAsync();
-    } catch (error) {}
+    } catch (error) { }
     if (permission?.status === "granted") {
       analytics.track("notification_settings", {
         notifications_settings: "yes",
@@ -622,7 +631,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
             analytics.getPeople().set({ push_token: token || "" });
           }
         }
-      } catch (error) {}
+      } catch (error) { }
     }
   };
 
@@ -780,7 +789,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   return (
     <View style={styles.morePathMain}>
       <View style={{ marginTop: 35 }}>
-        <ScrollView showsVerticalScrollIndicator={false}>
+        <ScrollView showsVerticalScrollIndicator={false} ref={scrollRef}>
           <View style={styles.HomeContainer}>
             <Text style={styles.featured} numberOfLines={1}>
               {LanguageTranslation("HOME_FEATURED", language)}
@@ -818,7 +827,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
             autoplay={true}
             autoplayTimeout={5}
           >
-            {impactImageData.map((item) => {
+            {matchedNodes.map((item) => {
               return (
                 <TouchableOpacity onPress={() => next()}>
                   <Image

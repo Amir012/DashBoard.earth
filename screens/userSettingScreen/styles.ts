@@ -8,7 +8,11 @@ export const styles = StyleSheet.create({
     backgroundColor: Colors.warmNaturalType,
   },
   backButton: {
-    marginTop: 12,
+    height:44,
+    width:44,
+    justifyContent:'center',
+    marginLeft:2,
+    alignItems:'center',
   },
   userSettingTitle: {
     ...Typography.HeadingMedium,

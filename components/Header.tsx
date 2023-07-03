@@ -51,9 +51,12 @@ const styles = StyleSheet.create({
     paddingTop: 15,
   },
   backButton: {
-    paddingVertical:10,
     paddingHorizontal:15,
-    paddingLeft: 20,
+    width:44,
+    height:44,
+    justifyContent:'center',
+    alignItems:'center'
+
   },
   titleText: {
     textAlign: 'center',

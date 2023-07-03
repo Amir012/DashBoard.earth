@@ -15,7 +15,7 @@ import { LanguageData, LoggedInUserId } from "services/state";
 import { LanguageTranslation } from "utils/LanguageData";
 import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
-import Markdown from "react-native-markdown-renderer";
+import MarkDown from "components/MarkDown";
 
 interface Props {
   route: any;
@@ -42,7 +42,7 @@ const PledgeShareScreen: React.FC<Props> = ({ route, navigation }) => {
       action_item_type: stepData?.itemType?.name,
       action_item_title: stepData?.name,
       track_name: data?.track?.name,
-      track_owner: data?.track?.owner?.displayName
+      track_owner: data?.track?.owner?.displayName,
     });
     Segment?.cio?.track(loggedInUserId, {
       name: "action_item_shared",
@@ -52,7 +52,7 @@ const PledgeShareScreen: React.FC<Props> = ({ route, navigation }) => {
         action_item_type: stepData?.itemType?.name,
         action_item_title: stepData?.name,
         track_name: data?.track?.name,
-        track_owner: data?.track?.owner?.displayName
+        track_owner: data?.track?.owner?.displayName,
       },
     });
   };
@@ -87,9 +87,13 @@ const PledgeShareScreen: React.FC<Props> = ({ route, navigation }) => {
           style={styles.pledgeSuccessImg}
           source={require("../../assets/images/raiseHand.png")}
         />
-        <Markdown style={mdStyles}>
-          {stepData?.localeStrings?.richCompletionConfirmation ?? ""}
-        </Markdown>
+        <View style={{paddingHorizontal: 26}}>
+          <MarkDown
+            description={
+              stepData?.localeStrings?.richCompletionConfirmation ?? ""
+            }
+          />
+        </View>
       </ScrollView>
       <Button
         onPress={handlePledgeScreen}

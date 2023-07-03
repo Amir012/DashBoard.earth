@@ -518,6 +518,9 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
             language_code: localStoreLanguage,
             email: userEmail || "",
           });
+          analytics.getPeople().set({
+            language_code: localStoreLanguage,
+          });
         }
       }
       if (ParamsList?.orgId) {
@@ -661,6 +664,9 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
             language_code: localStoreLanguage,
             email: email,
           });
+          analytics.getPeople().set({
+            language_code: localStoreLanguage,
+          });
         }
         client.writeQuery({
           query: USER_ID,
@@ -721,7 +727,7 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
           bounces={false}
         >
           <TouchableOpacity
-            style={{ paddingHorizontal: 8 }}
+            style={[{ paddingHorizontal: 8 },styles.back_logo]}
             onPress={handleBakc}
           >
             <Ionicons

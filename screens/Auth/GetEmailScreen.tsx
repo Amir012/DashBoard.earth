@@ -231,6 +231,13 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
             authentication_source: "Apple",
           },
         });
+        Segment?.cio?.identify(response?.socialSignon?.result?.apitoken?.userId, {
+          language_code: localStoreLanguage,
+          email: userEmail || "",
+        });
+        analytics.getPeople().set({
+          language_code: localStoreLanguage,
+        });
         callBranchWithoutVariable("onboarding_account_created");
       }
       if (ParamsList?.orgId) {

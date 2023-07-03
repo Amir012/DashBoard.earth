@@ -1917,11 +1917,12 @@ export const GET_Impact_Images = gql`
   query getImpactImage {
     impacts(
       orderBy: FEED_ORDER_ASC
-      filter: { dataTags: { equalTo: "homepage-impact" } }
+      filter: {dataTags: { contains: "homepage-impact"}}
     ) {
       nodes {
         image
         feedOrder
+        dataTags
       }
     }
   }

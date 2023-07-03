@@ -140,8 +140,10 @@ export const styles = StyleSheet.create({
   },
   LaSignupBackButton: {
     marginHorizontal: 20,
-    width: 35,
-    padding: 10,
+    width: 44,
+    height:44,
+    alignItems:'center',
+    justifyContent:'center',
   },
   LaSignupTitle: {
     ...Typography.Headinglarge,
@@ -466,6 +468,12 @@ export const styles = StyleSheet.create({
     color: Colors.warmNeutralGround,
     position: "absolute",
     bottom: 55,
+  },
+  back_logo: {
+    height: 44,
+    width: 44,
+    alignItems: "center",
+    justifyContent: 'center',
   },
 });
 

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   View,
   Text,
@@ -27,7 +27,7 @@ import Colors from "constants/Colors";
 import Setting from "assets/svg/setting.svg";
 import TitleText from "components/TitleText";
 import YouImpactDetailScreen from "./components/youImpactDetailScreen";
-import { useFocusEffect } from "@react-navigation/native";
+import { useFocusEffect, useScrollToTop } from "@react-navigation/native";
 import { useSegment } from "hooks/useSegment";
 import { analytics } from "services/analytics";
 import CustomYouButton from "./components/CustomYouButton";
@@ -280,9 +280,13 @@ const YouScreen: React.FC<Props> = ({ navigation }) => {
     });
   };
 
+  const scrollRef = useRef();
+  useScrollToTop(scrollRef);
+
   return (
     <SafeAreaView style={styles.youScreenMain}>
       <ScrollView
+        ref={scrollRef}
         contentContainerStyle={{ flexGrow: 1 }}
         bounces={true}
         showsVerticalScrollIndicator={false}

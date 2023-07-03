@@ -184,7 +184,7 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
           imageStyle={{ tintColor: Colors.newGroundGreen }}
           source={require("../../assets/images/Backgroudn_holding_shape.png")}
         >
-          <View style={{ paddingHorizontal: 26, marginTop: 30 }}>
+          <View style={{  marginTop: 30 }}>
             <TouchableOpacity
               style={styles.backButton}
               onPress={() => navigation.goBack()}

@@ -290,13 +290,6 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             const eventValues = {af_registration_method: "Email"};
             AppsFlyer(eventName,eventValues);
             callBranchWithoutVariable("onboarding_account_created");
-            analytics?.getPeople()?.set({
-              language_code: localStoreLanguage,
-            });
-            Segment?.cio?.identify(userId, {
-              language_code: localStoreLanguage,
-              email: email,
-            });
             if (localStoreLanguage) {
               Segment?.cio?.identify(userId, {
                 language_code: localStoreLanguage,

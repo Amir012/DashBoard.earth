@@ -14,9 +14,9 @@ export const styles = StyleSheet.create({
   },
   headerView: {
     flexDirection: "row",
-    marginTop: 20,
+    marginTop:10,
     justifyContent: "space-between",
-    marginHorizontal: 26,
+    paddingRight:26,
   },
   headerRowView: {
     flexDirection: "row",
@@ -47,6 +47,10 @@ export const styles = StyleSheet.create({
     marginHorizontal: 26,
     marginTop: 30,
     flexDirection: "row",
+  },
+  markDownView: {
+    marginTop: -5, 
+    paddingEnd: 26
   },
   pledgeDes: {
     ...Typography.Bodyregular,

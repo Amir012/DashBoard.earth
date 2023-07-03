@@ -32,7 +32,7 @@ import { useRecoilValue } from "recoil";
 import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
 import { actionItemAnalytics } from "screens/ActionScreen/components/ActionsRefactorFunctions";
-import Markdown from "react-native-markdown-renderer";
+import MarkDown from "components/MarkDown";
 
 interface Props {
   route: any;
@@ -139,7 +139,15 @@ const PledgeScreen: React.FC<Props> = ({ route, navigation }) => {
         bounces={false}
       >
         <View style={styles.headerView}>
-          <TouchableOpacity onPress={handleBack}>
+          <TouchableOpacity
+            onPress={handleBack}
+            style={{
+              height: 44,
+              width: 44,
+              justifyContent: "center",
+              alignItems: "center",
+            }}
+          >
             <BackBold width={18} color={Colors.touchResponsiveItems} />
           </TouchableOpacity>
           <View style={styles.headerRowView}>
@@ -168,12 +176,11 @@ const PledgeScreen: React.FC<Props> = ({ route, navigation }) => {
             onPress={() => setChecked(!checked)}
             status={checked ? "checked" : "unchecked"}
           />
-          {/* <Text style={styles.pledgeDes}>
-            {stepData?.localeStrings?.richDescription}
-          </Text> */}
-          <Markdown style={mdStyles}>
-            {stepData?.localeStrings?.richDescription ?? undefined}
-          </Markdown>
+          <View style={[styles.markDownView]}>
+            <MarkDown
+              description={stepData?.localeStrings?.richDescription ?? ""}
+            />
+          </View>
         </View>
         {loading ? (
           <LoadingButton containerStyle={styles.pledgeBtn} />

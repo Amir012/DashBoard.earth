@@ -19,7 +19,7 @@ const CustomBackButton: React.FC<Props> = ({
 }) => {
   return (
     <View style={[styles.backButtonRowView, containerStyle]}>
-      <TouchableOpacity onPress={onPress}>
+      <TouchableOpacity onPress={onPress} style={styles.backButton}>
         <BackBold width={18} />
       </TouchableOpacity>
       {!disable && (
