@@ -63,6 +63,7 @@ export const styles = StyleSheet.create({
     ...Typography.HeadingMedium,
     marginHorizontal: 26,
     color: Colors.primaryGround900,
+    textAlign: "center",
   },
   btn: {
     marginTop: 100,
@@ -75,7 +76,6 @@ export const styles = StyleSheet.create({
   greatJobOverlay: {
     paddingHorizontal: 30,
     marginTop: 30,
-    
   },
   greatJobOverlayHeaderTitle: {
     ...Typography.HeadingMedium,
@@ -109,7 +109,6 @@ export const styles = StyleSheet.create({
     marginVertical: 30,
     paddingHorizontal: 25,
   },
-
 
   // Nice Job Modal
   niceJobModalContainer: {
