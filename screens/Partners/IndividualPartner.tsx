@@ -191,6 +191,7 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
       }
     }, [trackListUnique,authData])
   );
+  
   const HeaderList = () => {
     return (
       <View style={styles.headercontainer}>

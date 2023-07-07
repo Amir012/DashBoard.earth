@@ -34,14 +34,6 @@ const Header: React.FC<Props> = ({
   // backDisable,
   navigation,
 }) => {
-  const [anonymousUser, setanonymousUser] = useState<any>();
-  useEffect(() => {
-    (async () => {
-      const userInfo = await AsyncStorage.getItem("USER_INFO");
-      setanonymousUser(userInfo);
-    })();
-  }, [anonymousUser]);
-
   const insets = useSafeAreaInsets();
 
   const onPressShareFunction = () => {
