@@ -195,12 +195,14 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
       if (availAblePartnerTrack?.tracks?.totalCount > 0) {
         setPartnerTrackAvaiable(true);
         setLoading(false);
-        navigation.replace("Root");
       } else {
         setPartnerTrackAvaiable(false);
         setLoading(false);
-        navigation.replace("Root");
       }
+      navigation.reset({
+        index: 0,
+        routes: [{ name: "Root" }],
+      });
       reloadingFalse();
     }
   }, [availAblePartnerTrack]);

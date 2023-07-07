@@ -391,7 +391,10 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
       }
       setLoading(false);
       global.onBoardingNotification === true;
-      navigation.replace("Root");
+      navigation.reset({
+        index: 0,
+        routes: [{ name: "Root" }],
+      });
     }
   }, [availAblePartnerTrack]);
 

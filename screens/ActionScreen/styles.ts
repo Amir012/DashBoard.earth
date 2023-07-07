@@ -176,6 +176,16 @@ export const styles = StyleSheet.create({
     borderTopLeftRadius: 25,
     borderBottomRightRadius: 25,
   },
+  anonymous_saved:{
+    backgroundColor: Colors.mainlyBlue,
+    position: "absolute",
+    top: 30,
+    display: "flex",
+    alignSelf: "center",
+    width: "100%",
+    borderTopLeftRadius: 25,
+    borderBottomRightRadius: 25,
+  },
   commitTitle: {
     ...Typography.HeadingMedium,
     color: Colors.mainlyGreen,

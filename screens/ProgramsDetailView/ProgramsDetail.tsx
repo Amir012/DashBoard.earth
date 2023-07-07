@@ -432,12 +432,14 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
         global.meTabClicked = true;
       }else{
         navigation.goBack();
+        global.afterAuth=true;
       }
       global.moreTabClicked = false;
     } else {
       // navigation.replace("PathDiscoverScreen");   //PathDiscoverScreen replace with Root
       if (global.navigation_tap === "ActionFirstScreen") {
         global.meTabClicked = true;
+        global.afterAuth=true;
         navigation.navigate(global.navigation_tap);
       } else if (global.navigation_tap === "LocalPartners") {
         global.meTabClicked = true;
@@ -456,6 +458,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
         });
       } else {
         global.meTabClicked = true;
+        global.afterAuth=true;
         navigation.navigate(global.navigation_tap);
       }
     }
