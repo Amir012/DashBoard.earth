@@ -52,7 +52,9 @@ const NetworkErrorScreen: React.FC<Props> = ({ navigation }) => {
         <Button
           style={styles.btn}
           onPress={HandlePress}
-          label={LanguageTranslation("NO_INTERNET_CTA", language)}
+          label={
+            LanguageTranslation("NO_INTERNET_CTA", language) || "TRY AGAIN"
+          }
         />
       )}
     </Screen>
