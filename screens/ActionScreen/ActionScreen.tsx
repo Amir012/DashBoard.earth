@@ -6,6 +6,7 @@ import { useLazyQuery, useMutation, useQuery } from "@apollo/client";
 import { StackNavigationProp } from "@react-navigation/stack";
 import {
   actionDetailOpen,
+  afterAuthDataState,
   BranchParamsList,
   deepLinkModal,
   hasBranchDeepLink,
@@ -159,6 +160,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const [actionVerifiedModalView, setActionVerifiedModalView] = useState(false);
   const [actionCompletedModalView, setActionCompletedModalView] =
     useState(false);
+  const authData = useRecoilValue(afterAuthDataState)
   const [actionRejectedModalView, setActionRejectedModalView] = useState(false);
   const [localeLeaderInfo, setLocaleLeaderInfo] = useState("");
   const [notesForRejection, setNotesForRejection] = useState("");
@@ -190,6 +192,15 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     variables: { trackId, userId: loggedInUserId },
     fetchPolicy: "network-only",
   });
+
+  useEffect(()=>{
+    if(anonymousUser){
+      global.afterAuth=false;
+    }
+    else{
+      global.afterAuth=true;
+    }
+  },[])
 
   React.useEffect(() => {
     if (trackData) {
@@ -604,7 +615,9 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     if (anonymousUser) {
       setactionSelected(false)
       setAnonymousModal(true);
+      global.afterAuth=false;
     } else {
+      global.afterAuth=true;
       setLoader(true);
       SetuserActionState(false);
       isCheckUserActionState(false);
@@ -707,7 +720,16 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         trackItem: deepLinkData,
       });
     }
-    if (route?.params?.screen){
+    if (authData?.actionId && global.afterAuth===false) {
+      if (authData?.screenName === "HomeScreen") {
+        global.afterAuth = true;
+        navigation.navigate("Home")
+      } else if (authData?.screenName === "ActionFirstScreen") {
+        global.afterAuth = true;
+        navigation.goBack();
+      }
+    }
+    if (route?.params?.screen) {
       navigation.navigate("Home")
     } else {
       navigation.goBack();
@@ -716,15 +738,19 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const handlePressSave = async () => {
     setSavePressed(true);
-    HandlePressSave(
-      userActionSaveId,
-      deleteSave,
-      save,
-      data,
-      loggedInUserId,
-      id,
-      trackId
-    );
+    if(anonymousUser){
+      setAnonymousModal(true);
+    }else{
+      HandlePressSave(
+        userActionSaveId,
+        deleteSave,
+        save,
+        data,
+        loggedInUserId,
+        id,
+        trackId
+      );
+    }
   };
 
   useEffect(() => {
@@ -858,6 +884,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   }, [anonymousUser]);
 
   const Close = () => {
+    setSavePressed(false);
     setAnonymousModal(false);
   };
   const handlePressStep = (step: ActionItem) => {
@@ -1203,11 +1230,12 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         </Animated.View>
       )}
       <DefaultUserModal
-        customstyle={actionSelected===false?styles.anonymous_modal:null}
+        customstyle={savePressed ? styles.anonymous_saved  : actionSelected === false ? styles.anonymous_modal: null}
         actionSelected={actionSelected}
         navigation={navigation}
         hide={() => Close()}
         isVisible={anonymousModal}
+        route={route}
       />
     </Screen>
   );

@@ -5,18 +5,19 @@ import Colors from "constants/Colors";
 import Modal from "react-native-modal";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { LanguageTranslation } from "utils/LanguageData";
-import { useRecoilValue } from "recoil";
-import { LanguageData } from "services/state";
+import { useRecoilState, useRecoilValue } from "recoil";
+import { LanguageData, afterAuthDataState } from "services/state";
 import { ACCESS_TOKEN } from "services/storage";
 import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
-import global from '../services/global'
+import global from "../services/global";
 interface Props {
   isVisible: any;
   hide: any;
   navigation: any;
   customstyle: any;
   actionSelected: any;
+  route: any;
 }
 const DefaultUserModal: React.FC<Props> = ({
   isVisible,
@@ -24,10 +25,12 @@ const DefaultUserModal: React.FC<Props> = ({
   navigation,
   customstyle,
   actionSelected,
+  route,
 }) => {
   const [anonymousUser, setanonymousUser] = useState<any>();
   const language = useRecoilValue(LanguageData);
   const { Segment } = useSegment();
+  const [AfterAuthData, setAfterAuthData] = useRecoilState(afterAuthDataState);
   useEffect(() => {
     (async () => {
       const userInfo = await AsyncStorage.getItem("USER_INFO");
@@ -36,7 +39,7 @@ const DefaultUserModal: React.FC<Props> = ({
   }, [anonymousUser]);
 
   const handleNavigate = async () => {
-    analytics.track('sign_up_modal_create_account_tapped', {
+    analytics.track("sign_up_modal_create_account_tapped", {
       previous_screen: global.modal_previous_screen,
     });
     // Segment?.cio?.track(UserInfo, {
@@ -46,9 +49,36 @@ const DefaultUserModal: React.FC<Props> = ({
     // });
     await AsyncStorage.removeItem("USER_INFO");
     await AsyncStorage.removeItem(ACCESS_TOKEN);
+    handleAfterAuthData();
     navigation.replace("SignUpSocialScreen");
   };
+  const handleAfterAuthData = () => {
+    if (global.navigation_tap === "LocalPartners") {
+      setAfterAuthData({
+        orgId: route?.params?.param?.ownerId,
+        actionId: "",
+        trackId: route?.params?.trackId || route?.params?.param?.id,
+        screenName: "LocalPartners",
+      });
+    } else if (global.navigation_tap === "ActionFirstScreen") {
+      setAfterAuthData({
+        orgId: route?.params?.param?.ownerId,
+        actionId: route?.params?.id,
+        trackId: route?.params?.trackId || route?.params?.param?.id,
+        screenName: "ActionFirstScreen",
+      });
+    } else if (global.navigation_tap === "HomeScreen") {
+      setAfterAuthData({
+        orgId: route?.params?.orgId || "",
+        actionId: route?.params?.id,
+        trackId: route?.params?.trackId || route?.params?.param?.id,
+        screenName: "HomeScreen",
+      });
+    }
+  };
+
   const handlesubmit = async () => {
+    handleAfterAuthData();
     await AsyncStorage.removeItem("USER_INFO");
     await AsyncStorage.removeItem(ACCESS_TOKEN);
     navigation.replace("SignIn");
@@ -61,8 +91,8 @@ const DefaultUserModal: React.FC<Props> = ({
           customstyle
             ? customstyle
             : actionSelected
-              ? styles.action_container
-              : styles.container
+            ? styles.action_container
+            : styles.container
         }
       >
         <TouchableOpacity onPress={hide} style={styles.ActionClose}>
@@ -90,11 +120,14 @@ const DefaultUserModal: React.FC<Props> = ({
           <View
             style={[
               {
-                justifyContent: 'center',
-                alignItems: 'center'
+                justifyContent: "center",
+                alignItems: "center",
               },
               {
-                flexDirection: language?.languageDictionaries?.nodes[0]?.langCode === "en-us" ? 'row' : 'column',
+                flexDirection:
+                  language?.languageDictionaries?.nodes[0]?.langCode === "en-us"
+                    ? "row"
+                    : "column",
               },
             ]}
           >
@@ -110,8 +143,8 @@ const DefaultUserModal: React.FC<Props> = ({
             </View>
           </View>
         </TouchableOpacity>
-      </View >
-    </Modal >
+      </View>
+    </Modal>
   );
 };
 

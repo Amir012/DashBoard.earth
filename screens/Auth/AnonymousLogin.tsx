@@ -24,6 +24,7 @@ import { LanguageData } from "services/state";
 import { LoggedInUserId } from "services/state";
 import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
+import global from 'services/global';
 interface Props {
   navigation: any;
 }
@@ -49,8 +50,8 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
   }, [loginResponseSimple]);
 
   const [login, { data: loginResponseSimple }] = useMutation(LOGIN);
-
   const handleSignin = () => {
+    global.afterAuth=false;
     login({
       variables: {
         email: "Joris+1001@dashboard.earth",

@@ -434,6 +434,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
         navigation={navigation}
         hide={() => Close()}
         isVisible={meTabModal}
+        route={route}
       />
     </View>
   );

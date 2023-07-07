@@ -1,10 +1,14 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { View, Text, FlatList, TouchableOpacity } from "react-native";
 import { styles } from "./styles";
 import Button from "components/Button";
 import { default as ProgressImage } from "react-native-image-progress";
-import { useRecoilValue } from "recoil";
-import { LanguageData, LoggedInUserId } from "services/state";
+import { useRecoilValue, useSetRecoilState } from "recoil";
+import {
+  LanguageData,
+  LoggedInUserId,
+  afterAuthDataState,
+} from "services/state";
 import { ActivityIndicator } from "react-native-paper";
 import Colors from "constants/Colors";
 import { LanguageTranslation } from "utils/LanguageData";
@@ -20,20 +24,42 @@ interface Props {
   allTracksLoading: any;
   actionList: any;
   screen: any;
+  setTrackExist: any;
+  afterAuth: any;
 }
 const Morepathdummy: React.FC<Props> = ({
   navigation,
   allTracksLoading,
   actionList,
   screen,
+  setTrackExist,
+  afterAuth,
 }) => {
   const language = useRecoilValue(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
-
+  const setAuthData = useSetRecoilState(afterAuthDataState);
+  const authData = useRecoilValue(afterAuthDataState);
   const { data: userJoinedData } = useQuery(GET_USER_JOINED_TRACKS, {
     variables: { userId: loggedInUserId },
     fetchPolicy: "no-cache",
   });
+
+  useEffect(() => {
+    if (afterAuth && actionList) {
+      let trackNotExist = false;
+      actionList?.map((item: any) => {
+        if (item?.id === authData?.trackId) {
+          handleNavigation(item);
+          trackNotExist = true;
+          setAuthData(null);
+        }
+      });
+      if (!trackNotExist) {
+        setTrackExist(true);
+        setAuthData(null);
+      }
+    }
+  }, [actionList, afterAuth]);
 
   const handleNavigation = (item: any) => {
     const trackIds = [
@@ -41,7 +67,12 @@ const Morepathdummy: React.FC<Props> = ({
         userJoinedData?.userTracks?.nodes?.map((item: any) => item?.trackId)
       ),
     ];
-    global.navigation_tap = screen;
+    if (authData?.trackId) {
+      global.navigation_tap = authData?.screenName;
+      global.afterAuth = true;
+    } else {
+      global.navigation_tap = screen;
+    }
     global.previous_screen = "action_tab";
     let data = trackIds?.find((trackID) => trackID === item?.id);
     global.meTabClicked = true;

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { View, Text, ScrollView, TouchableOpacity } from "react-native";
 import { styles } from "../Action/styles";
+import Modal from "react-native-modal";
 import BackArrow from "assets/svg/back-dark.svg";
 import { useLazyQuery } from "@apollo/client";
 import {
@@ -15,6 +16,7 @@ import {
   MemberShipSource,
   ObjectArrayList,
   UserSavedLocationWithBound,
+  afterAuthDataState,
 } from "services/state";
 import { LanguageTranslation } from "utils/LanguageData";
 import TreeListComponent from "./../HomeScreen/TreeListComponent";
@@ -25,6 +27,7 @@ import { useSegment } from "hooks/useSegment";
 import { analytics } from "services/analytics";
 import moment from "moment";
 import global from "../../services/global";
+import Button from "components/Button";
 interface Props {
   navigation: any;
   route: any;
@@ -32,6 +35,7 @@ interface Props {
 const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
   const { Segment } = useSegment();
   const language = useRecoilValue(LanguageData);
+  const [AfterAuthActionNavigation, setAfterAuthActionNavigation] = useState(false);
   const [tracksList, setTracksList] = useState([]);
   const [actionList, setActionList] = useState<any>([]);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
@@ -39,6 +43,9 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
   const [dataTagsList, setDataTagsList] = useState<any>([]);
   const setMemberShipSource = useSetRecoilState(MemberShipSource);
   const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
+  const authData = useRecoilValue(afterAuthDataState);
+  const [afterAuthTrack, setAfterAuthTrack] = useState(false);
+  const [trackExist, setTrackExist] = useState(false);
   const userSavedLocationWithBound = useRecoilValue<any>(
     UserSavedLocationWithBound
   );
@@ -201,7 +208,29 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
     } else {
       return loading;
     }
-  };  
+  };
+
+  useFocusEffect(
+    React.useCallback(() => {
+      if (authData) {
+        if (authData?.actionId && actionList?.length > 0) {
+          actionList?.map((item: any) => {
+            if (item?.action?.id === authData?.actionId) {
+              setAfterAuthActionNavigation(true);
+            }
+          })
+        }
+        else if (authData?.trackId && tracksList?.length > 0) {
+          tracksList?.map((item: any) => {
+            if (item?.id === authData?.trackId) {
+              setAfterAuthTrack(true)
+            }
+          })
+        }
+      }
+    }, [actionList,tracksList])
+  );
+  
   return (
     <View style={styles.morePathMain}>
       <View style={{ marginTop: 35 }}>
@@ -213,7 +242,7 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
           <TouchableOpacity
             onPress={() => {
               navigation.navigate("Home");
-              global.modal_previous_screen="home_tab"
+              global.modal_previous_screen = "home_tab"
             }}
             style={styles.backButton}
           >
@@ -240,6 +269,7 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
             tracksList={actionList}
             navigation={navigation}
             screen={"ActionFirstScreen"}
+            afterAuthActionNavigation={AfterAuthActionNavigation}
           />
           <View style={styles.Sction}>
             <Text style={styles.actions}>
@@ -251,8 +281,8 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
                 navigation.navigate("PathDiscoverScreen", {
                   switchTab: true,
                 });
-                global.modal_previous_screen="PathDiscoverScreen";
-                global.seeAll=true;
+                global.modal_previous_screen = "PathDiscoverScreen";
+                global.seeAll = true;
               }}
             >
               {LanguageTranslation("HOME_VIEWALL_BUTTON", language)}
@@ -262,13 +292,33 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
             {LanguageTranslation("ACTIONS_PATHS_DESCRIPTION", language)}
           </Text>
           <MorePathdummy
+          setTrackExist={setTrackExist}
             allTracksLoading={loadingState()}
             actionList={tracksList}
             navigation={navigation}
             screen={"ActionFirstScreen"}
+            afterAuth={afterAuthTrack}
           />
         </ScrollView>
       </View>
+      <Modal isVisible={trackExist}>
+        <View style={styles.modalContainer}>
+          <Text style={styles.modalTitle}>
+            {LanguageTranslation(
+              "HOME_ACTION_NOT_AVAILABLE_LOCATION",
+              language
+            )}
+          </Text>
+          <Button
+            label={LanguageTranslation(
+              "HOME_ACTION_NOT_AVAILABLE_LOCATION_BUTTON",
+              language
+            )}
+            style={styles.modalBtn}
+            onPress={() => setTrackExist(false)}
+          />
+        </View>
+      </Modal>
     </View>
   );
 };
