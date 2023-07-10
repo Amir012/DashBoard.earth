@@ -347,34 +347,6 @@ const TreeListComponent: React.FC<Props> = ({
                         </Text>
                       </View>
                     ) : null}
-                    {getCompletorUser(item) ? (
-                      <View style={styles.programActionTop}>
-                        <WhoCompletedProgram
-                          completors={getCompletorUser(item) || []}
-                          totalCount={
-                            item?.action?.allUserActions?.totalCount ??
-                            "undefined"
-                          }
-                        />
-                        {item?.action?.timeRequired === null ||
-                        (item?.action?.timeRequired?.hours === 0 &&
-                          item?.action?.timeRequired?.minutes === 0) ? null : (
-                          <Duration
-                            icon={<Time />}
-                            iconStyle={{
-                              tintColor: Colors.lightYellow,
-                            }}
-                            textStyle={{
-                              color: Colors.lightYellow,
-                              fontSize: 10,
-                              fontFamily: "karla-bold",
-                              lineHeight: 16,
-                            }}
-                            duration={item?.action?.timeRequired ?? "undefined"}
-                          />
-                        )}
-                      </View>
-                    ) : null}
                     <Text style={styles.morePathTitle} numberOfLines={2}>
                       {item?.action?.localeStrings?.title}
                     </Text>
