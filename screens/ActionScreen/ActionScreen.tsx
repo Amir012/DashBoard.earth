@@ -174,6 +174,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   );
   const [doItAgianModal, setDoItAgianModal] = useState(new Animated.Value(0));
   const [backDisable, setbackDisable] = useState<any>(false);
+  const setAuthData = useSetRecoilState(afterAuthDataState);
   useEffect(() => {
     photoUploadParam({});
     (async () => {
@@ -618,6 +619,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
       global.afterAuth=false;
     } else {
       global.afterAuth=true;
+      setAuthData(null)
       setLoader(true);
       SetuserActionState(false);
       isCheckUserActionState(false);
@@ -723,9 +725,11 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     if (authData?.actionId && global.afterAuth===false) {
       if (authData?.screenName === "HomeScreen") {
         global.afterAuth = true;
+        setAuthData(null);
         navigation.navigate("Home")
       } else if (authData?.screenName === "ActionFirstScreen") {
         global.afterAuth = true;
+        setAuthData(null);
         navigation.goBack();
       }
     }

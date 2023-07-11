@@ -103,7 +103,7 @@ export const styles = StyleSheet.create({
   morePathTitle: {
     width: 273,
     paddingHorizontal: 24,
-    marginTop: 6,
+    marginTop: 18,
     color: Colors.warmNaturalType,
     ...Typography.OnboardingBranding,
   },

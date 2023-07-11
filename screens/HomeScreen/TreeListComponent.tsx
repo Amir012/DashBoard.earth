@@ -53,17 +53,6 @@ const TreeListComponent: React.FC<Props> = ({
       handleNavigation(authData)
     }
   })
-  const getCompletorUser = (item: any) => {
-    if (item?.action?.allUserActions?.nodes?.length > 0) {
-      let array: any = [];
-      item?.action?.allUserActions?.nodes?.map((a: any) => {
-        array.push({ ...a.user, id: a.id });
-      });
-      return array;
-    }
-    return null;
-  };
-
   const handleNavigation = (item: any) => {
     setTrackId(item?.trackId);
     setUserAction(true);
