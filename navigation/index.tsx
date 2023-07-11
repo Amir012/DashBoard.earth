@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Alert, AppState, ColorSchemeName, Platform } from "react-native";
 import {
   NavigationContainer,
@@ -85,13 +85,15 @@ const RootNavigator = () => {
     //   iosWriteKey,
     // });
     AppState.addEventListener("change", handleChange);
-    const eventName = "af_session_started";
-    const eventValues = {};
-    AppsFlyer(eventName,eventValues);
     return () => {
       AppState.removeEventListener("change", handleChange);
     };
   }, []);
+
+  let state = useRef(AppState.currentState);
+  useEffect(()=>{
+    handleChange(state?.current)
+  },[AppState])
 
   const handleChange = (newState: any) => {
     (async () => {
@@ -99,6 +101,9 @@ const RootNavigator = () => {
       if (newState === "active") {
         Segment?.cio?.track(userId, { name: "session_started" });
         analytics.track("session_started");
+        const eventName = "af_session_started";
+        const eventValues = {};
+        AppsFlyer(eventName, eventValues);
         callBranchWithoutVariable("session_started");
       } else if (newState === "background") {
         Segment?.cio?.track(userId, { name: "session_ended" });
