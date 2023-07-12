@@ -45,7 +45,7 @@ const Morepathdummy: React.FC<Props> = ({
   });
 
   useEffect(() => {
-    if (afterAuth && actionList) {
+    if (afterAuth && actionList && authData) {
       let trackNotExist = false;
       actionList?.map((item: any) => {
         if (item?.id === authData?.trackId) {
