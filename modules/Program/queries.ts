@@ -212,7 +212,14 @@ export const GET_USER_LOCATION_BY_COORDS = gql`
     }
   }
 `;
-
+export const GET_USER_SETTING_ID = gql`
+query getID($userId: UUID!){
+  userSettings(condition:{userId: $userId}){
+    nodes{
+      id
+    }
+  }
+}`
 export const GET_USER_LOCATION = gql`
   query userLocation($userId: UUID!) {
     userSettings(condition: { userId: $userId }) {

@@ -44,6 +44,7 @@ import {
   AVAILABLE_PATH,
   GET_USER_EMAIL,
   GET_USER_LOCATION,
+  GET_USER_SETTING_ID,
 } from "modules/Program";
 import CustomForgotButton from "./component/CustomForgotButton";
 import TitleText from "components/TitleText";
@@ -64,7 +65,7 @@ import {
   AppEventsLogger,
 } from "react-native-fbsdk-next";
 import LoadingButton from "components/LoadinButton";
-import { CREATE_MEMBERSHIP_MUTATION, GET_ORGANIZATION } from "modules/Actions";
+import { CREATE_MEMBERSHIP_MUTATION, GET_ORGANIZATION, UPDATE_USER_SETTINGS, UPDATE_USER_SETTINGS_NEIGHBORHOOD } from "modules/Actions";
 import { actionItemAnalytics } from "./component/AnalyticsFunction";
 import global from "../../services/global";
 import { Ionicons } from "@expo/vector-icons";
@@ -103,6 +104,12 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const [availablePath, { data: availAblePartnerTrack }] = useLazyQuery(
     AVAILABLE_PATH,
+    {
+      fetchPolicy: "network-only",
+    }
+  );
+  const [GET_USERSETTING_ID, { data: uer_stetting_id }] = useLazyQuery(
+    GET_USER_SETTING_ID,
     {
       fetchPolicy: "network-only",
     }
@@ -207,9 +214,38 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
     }
     signUpEvent("sign_in_with_clicked", "Email");
     setSourceLogin("Email");
+    skipLoction()
     login({ variables: { email, password } });
+    
   }, [email, password]);
-
+  const [UpdateUserSetting] = useMutation(UPDATE_USER_SETTINGS_NEIGHBORHOOD);
+  const location = {
+    type: "Point",
+    coordinates: ["34.481777", "-118.89"],
+  };
+  const skipLoction = async () => {
+    const userID=await AsyncStorage.getItem("USER_ID");
+    GET_USERSETTING_ID(
+      {variables:{
+        userId: userID,
+      }}
+    )
+    console.log(uer_stetting_id?.userSettings?.nodes[0]?.id,userID,"klasjdlkjl")
+    UpdateUserSetting({
+      variables: {
+        location: {
+          type: "Point",
+          coordinates: ["34.481777",  "-118.66"],
+        },
+        userId: userID,
+        id: uer_stetting_id?.userSettings?.nodes[0]?.id,
+      },
+    }).then((response) => {
+      getUserLocation({ variables: { userId: userID } });
+      console.log("response",locationData,response)
+    });
+  };
+  
   useEffect(() => {
     if (
       socialLoginError?.toString() ===
@@ -377,7 +413,6 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
       }
     })();
   }, [loginResponseSimple, socialLoginResponse]);
-
   useEffect(() => {
     if (availAblePartnerTrack) {
       LogRocket.identify(userData?.getCurrentUser?.id, {
@@ -391,10 +426,10 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
       }
       setLoading(false);
       global.onBoardingNotification === true;
-      navigation.reset({
-        index: 0,
-        routes: [{ name: "Root" }],
-      });
+      // navigation.reset({
+      //   index: 0,
+      //   routes: [{ name: "Root" }],
+      // });
     }
   }, [availAblePartnerTrack]);
 
@@ -633,6 +668,7 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
         socialLoginResponse &&
         socialLoginResponse?.socialSignon?.result?.isNewUser
       ) {
+        alert("12")
         simpleLogin = true;
       }
       if (loginResponse && !simpleLogin) {
@@ -684,6 +720,7 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
         setUserId(userId);
         setUserEmail(email);
         analytics.track("login", { "logged in": true });
+        console.log(userId,'kasjhdjkah')
         Segment?.cio?.track(userId, {
           name: "login",
           data: {
