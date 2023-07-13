@@ -44,7 +44,7 @@ const NetworkErrorScreen: React.FC<Props> = ({ navigation }) => {
       }}
     >
       <Text style={styles.title}>
-        {LanguageTranslation("NO_INTERNET_TEXT", language) || "No Internet"}
+       No Internet
       </Text>
       {loading ? (
         <LoadingButton containerStyle={styles.btn} />
@@ -52,9 +52,7 @@ const NetworkErrorScreen: React.FC<Props> = ({ navigation }) => {
         <Button
           style={styles.btn}
           onPress={HandlePress}
-          label={
-            LanguageTranslation("NO_INTERNET_CTA", language) || "TRY AGAIN"
-          }
+          label="TRY AGAIN"
         />
       )}
     </Screen>
