@@ -70,7 +70,16 @@ const TreeListComponent: React.FC<Props> = ({
       navigation_screen: screen,
     });
   };
-
+  const getCompletorUser = (item: any) => {
+    if (item?.action?.allUserActions?.nodes?.length > 0) {
+      let array: any = [];
+      item?.action?.allUserActions?.nodes?.map((a: any) => {
+        array.push({ ...a.user, id: a.id });
+      });
+      return array;
+    }
+    return null;
+  };
   const getStatusForAction = (useractionsData: any) => {
     let index = 0;
     if (
@@ -334,6 +343,27 @@ const TreeListComponent: React.FC<Props> = ({
                         >
                           {getDateAndMonth(item)}
                         </Text>
+                      </View>
+                    ) : null}
+                    {getCompletorUser(item) ? (
+                      <View style={styles.programActionTop}>
+                        {item?.action?.timeRequired === null ||
+                        (item?.action?.timeRequired?.hours === 0 &&
+                          item?.action?.timeRequired?.minutes === 0) ? null : (
+                          <Duration
+                            icon={<Time />}
+                            iconStyle={{
+                              tintColor: Colors.lightYellow,
+                            }}
+                            textStyle={{
+                              color: Colors.lightYellow,
+                              fontSize: 10,
+                              fontFamily: "karla-bold",
+                              lineHeight: 16,
+                            }}
+                            duration={item?.action?.timeRequired ?? "undefined"}
+                          />
+                        )}
                       </View>
                     ) : null}
                     <Text style={styles.morePathTitle} numberOfLines={2}>

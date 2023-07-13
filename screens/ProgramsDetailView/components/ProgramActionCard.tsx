@@ -283,7 +283,28 @@ const ProgramActionCard: React.FC<Props> = ({
               {getStatusForAction(userActions?.nodes)}
             </View>
           </View>
-          <View style={{ paddingHorizontal: 16, height: 110,marginTop:14 }}>
+          {completors ? (
+            <View style={styles.programActionTop}>
+              {action?.timeRequired === null ||
+              (action?.timeRequired?.hours === 0 &&
+                action?.timeRequired?.minutes === 0) ? null : (
+                <Duration
+                  icon={<Time />}
+                  iconStyle={{
+                    tintColor: Colors.lightYellow,
+                  }}
+                  textStyle={{
+                    color: Colors.lightYellow,
+                    fontSize: 10,
+                    fontFamily: "karla-bold",
+                    lineHeight: 16,
+                  }}
+                  duration={action?.timeRequired ?? "undefined"}
+                />
+              )}
+            </View>
+          ) : null}
+          <View style={{ paddingHorizontal: 16, height: 110 }}>
             <TitleText
               style={[styles.programActionTitle, Typography.HeadingSmall]}
               numberOfLines={2}

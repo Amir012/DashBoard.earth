@@ -29,7 +29,7 @@ export const styles = StyleSheet.create({
   },
   programActionTop: {
     flexDirection: "row",
-    justifyContent: "space-between",
+    justifyContent:"flex-end",
     alignItems: "center",
     paddingLeft: 24,
     paddingRight: 10,
@@ -103,7 +103,7 @@ export const styles = StyleSheet.create({
   morePathTitle: {
     width: 273,
     paddingHorizontal: 24,
-    marginTop: 18,
+    marginTop: 6,
     color: Colors.warmNaturalType,
     ...Typography.OnboardingBranding,
   },

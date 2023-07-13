@@ -132,6 +132,7 @@ const ProgramDetailActionCard: React.FC<Props> = ({
                   data={data}
                   containerStyle={{ width: 277, marginHorizontal: 13 }}
                   trackTitle={data?.track?.owner?.displayName}
+                  completors={getCompletorUser(item)}
                   action={item?.action}
                   onPress={() => navigateToAction(item)}
                   screenName={"ProgramDetail"}
