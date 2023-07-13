@@ -3,7 +3,6 @@ import {
   Image,
   ImageBackground,
   Platform,
-  ScrollView,
   Text,
   View,
 } from "react-native";
@@ -24,24 +23,34 @@ import { LanguageData } from "services/state";
 import { LoggedInUserId } from "services/state";
 import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
-import global from 'services/global';
+import global from "services/global";
+import SearchableDropdown from "react-native-searchable-dropdown";
+import Icon from "react-native-vector-icons/FontAwesome";
+import Colors from "constants/Colors";
+import { LA } from "../../components/Neighborhood";
 interface Props {
   navigation: any;
 }
 const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
   const [languageSelection, setLanguageSelection] = useState(false);
   const [defaultLanguage, setDefaultLanguage] = useState();
+  const [selectedLocation, setSelectedLocation] = useState();
+  const [isDropdownActive, setIsDropdownActive] = useState(false);
   const language = useRecoilValue(LanguageData);
   const setUserId = useSetRecoilState(LoggedInUserId);
   const { Segment } = useSegment();
+  const [login, { data: loginResponseSimple }] = useMutation(LOGIN);
+
   const handleLanguage = () => {
     setLanguageSelection(true);
   };
+
   const handleTermsPress = () => {
     navigation.navigate("WebView", {
       uri: defaultLanguage == "es-mx" ? EsTermsURI : termsURI,
     });
   };
+
   useEffect(() => {
     (async () => {
       let selectedLanguage = await AsyncStorage.getItem("Language");
@@ -49,9 +58,10 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
     })();
   }, [loginResponseSimple]);
 
-  const [login, { data: loginResponseSimple }] = useMutation(LOGIN);
-  const handleSignin = () => {
-    global.afterAuth=false;
+  const handleSignin = (item: any) => {
+    setSelectedLocation(item);
+
+    global.afterAuth = false;
     login({
       variables: {
         email: "Joris+1001@dashboard.earth",
@@ -63,23 +73,35 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
         Segment?.cio?.trackAnonymous({
           name: "get_started_clicked",
         });
+        analytics.track("user_neighborhood", {
+          neighborhood: item?.neighborhood,
+        });
+        analytics.getPeople().set({
+          neighborhood: item?.neighborhood,
+        });
         const accessToken = result?.data?.login?.apiToken?.accessToken;
         const userId = result?.data?.login?.apiToken?.userId;
         if (accessToken && userId) {
           setUserId(userId);
+          await AsyncStorage.setItem("LAT", item?.coords?.lat);
+          await AsyncStorage.setItem("LNG", item?.coords?.lng);
           await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
           await AsyncStorage.setItem("USER_ID", userId);
           await AsyncStorage.setItem("USER_INFO", "defaultUser");
-          navigation.reset({
-            index: 0,
-            routes: [{ name: "Loading" }],
-          });
         }
+        navigation.reset({
+          index: 0,
+          routes: [{ name: "Loading" }],
+        });
       })
       .catch((error) => {
         console.error(error);
       });
   };
+  const adressDropdownEfact = (item: boolean) => {
+    setIsDropdownActive(item);
+  };
+
   return (
     <View style={styles.containerSignupSocialEmail}>
       <View>
@@ -113,16 +135,46 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
               "Find climate actions with rewards and incentives in your area."}
           </Text>
         </View>
-        <TouchableOpacity
-          onPress={() => handleSignin()}
-          activeOpacity={0.6}
-          style={styles.StartedButton}
+        <View
+          style={[
+            styles.dropdownContainer,
+            {
+              backgroundColor: isDropdownActive
+                ? Colors.warmNaturalType
+                : Colors.lightGreen,
+            },
+          ]}
         >
-          <Text style={styles.StartedButtonText}>
-            {LanguageTranslation("ONBOARDING_WELCOME_CTA", language)}
-          </Text>
-        </TouchableOpacity>
+          {!isDropdownActive && (
+            <Icon
+              name="search"
+              size={20}
+              color={Colors.iconGray}
+              style={{ paddingHorizontal: 30 }}
+            />
+          )}
 
+          <SearchableDropdown
+            onTextChange={(text: any) => setSelectedLocation(text)}
+            onItemSelect={(item: any) => handleSignin(item)}
+            selectedItems={selectedLocation}
+            containerStyle={styles.ContainerDrop}
+            textInputStyle={{
+              padding: 12,
+              color: Colors.black,
+              ...Typography.ButtonCopy,
+            }}
+            itemStyle={styles.ItemstyleDropdown}
+            itemTextStyle={styles.itemTextDropdown}
+            itemsContainerStyle={styles.dropdownItemContainer}
+            items={LA}
+            placeholder="Find your neighborhood"
+            placeholderTextColor={Colors.black}
+            underlineColorAndroid="transparent"
+            onFocus={() => adressDropdownEfact(true)}
+            onBlur={() => adressDropdownEfact(false)}
+          />
+        </View>
         <TouchableOpacity
           onPress={() => {
             navigation.navigate("SignIn", { backIcon: true });

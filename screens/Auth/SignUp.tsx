@@ -45,6 +45,7 @@ import {
   LanguageData,
   LoggedInUserEmail,
   LoggedInUserId,
+  UserSavedLocationWithBound,
   partnerTrackAvaiable,
 } from "../../services/state";
 import { BranchEvent } from "react-native-branch";
@@ -94,6 +95,10 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
     undefined
   );
   const setUserID = useSetRecoilState(LoggedInUserId);
+  const SetUserSavedLocationWithBound = useSetRecoilState(
+    UserSavedLocationWithBound
+  );
+
   const setUserEmail = useSetRecoilState(LoggedInUserEmail);
   const [defaultLanguage, setDefaultLanguage] = useState();
 
@@ -127,9 +132,10 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
     await AsyncStorage.setItem("SignUp", "true");
   };
 
-  const [createUserSettings, { data: settingsResponse }] = useMutation<unknown>(
-    CREATE_USER_SETTINGS_AND_PROFILE
-  );
+  const [
+    createUserSettings,
+    { data: createUserSettingResponse, error: createUserSettingError },
+  ] = useMutation<unknown>(CREATE_USER_SETTINGS_AND_PROFILE);
 
   const [languageSelection, setLanguageSelection] = useState(false);
   const handleLanguage = () => {
@@ -182,7 +188,6 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
               },
               refetchQueries: [GET_ORGANIZATION],
             }).then((res) => {
-              alert("12");
               if (
                 res?.data?.createMembership?.membership?.entity?.displayName
               ) {
@@ -229,7 +234,12 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
           await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
           await AsyncStorage.setItem("USER_ID", userId);
           await AsyncStorage.setItem("USER_EMAIL", email);
-
+          const lat = await AsyncStorage.getItem("LAT");
+          const lng = await AsyncStorage.getItem("LNG");
+          const location = {
+            type: "Point",
+            coordinates: [lat, lng],
+          };
           client.writeQuery({
             query: USER_ID,
             data: { getCurrentUserId: userId },
@@ -238,7 +248,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             .charAt(0)
             .toUpperCase()}`;
           await createUserSettings({
-            variables: { userId, displayName, firstName, lastName },
+            variables: { location, userId, displayName, firstName, lastName },
           }).then(async (res: any) => {
             const localStoreLanguage = await AsyncStorage.getItem("Language");
             analytics.identify(userId);
@@ -287,8 +297,8 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
               },
             });
             const eventName = "af_complete_registration";
-            const eventValues = {af_registration_method: "Email"};
-            AppsFlyer(eventName,eventValues);
+            const eventValues = { af_registration_method: "Email" };
+            AppsFlyer(eventName, eventValues);
             callBranchWithoutVariable("onboarding_account_created");
             if (localStoreLanguage) {
               Segment?.cio?.identify(userId, {
@@ -305,10 +315,11 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
         }
       })();
     }
-  }, [registerResponse]);
+  }, [registerResponse, createUserSettingError]);
 
   useEffect(() => {
     if (locationData && !locationLoading) {
+      SetUserSavedLocationWithBound(locationData);
       availablePath({
         variables: {
           location: {
@@ -333,7 +344,11 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
         name: firstName,
         email: email,
       });
-      navigation.replace("WelcomeScreen");
+      navigation.reset({
+        index: 0,
+        routes: [{ name: "Root" }],
+      });
+      navigation.navigate("Root");
     }
   }, [availAblePartnerTrack]);
 

@@ -19,6 +19,7 @@ import {
   LanguageData,
   LoggedInUserEmail,
   LoggedInUserId,
+  UserSavedLocationWithBound,
 } from "services/state";
 import { LanguageTranslation } from "utils/LanguageData";
 import CustomBackButton from "screens/youScreen/components/CustomBackButton";
@@ -44,6 +45,7 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
   const client = useApolloClient();
   const [handlePopUp, setHandlePopUp] = useState(false);
   const BranchParams = useResetRecoilState(BranchParamsList);
+  const Bounds = useResetRecoilState(UserSavedLocationWithBound);
   const languages = useRecoilValue(LanguageData);
   const [language, setLanguage] = useState("");
   useEffect(() => {
@@ -170,6 +172,7 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
       client.resetStore();
       resetList();
       BranchParams();
+      // Bounds();
       analytics.reset();
     });
   };

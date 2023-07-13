@@ -35,7 +35,8 @@ interface Props {
 const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
   const { Segment } = useSegment();
   const language = useRecoilValue(LanguageData);
-  const [AfterAuthActionNavigation, setAfterAuthActionNavigation] = useState(false);
+  const [AfterAuthActionNavigation, setAfterAuthActionNavigation] =
+    useState(false);
   const [tracksList, setTracksList] = useState([]);
   const [actionList, setActionList] = useState<any>([]);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
@@ -218,19 +219,18 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
             if (item?.action?.id === authData?.actionId) {
               setAfterAuthActionNavigation(true);
             }
-          })
-        }
-        else if (authData?.trackId && tracksList?.length > 0) {
+          });
+        } else if (authData?.trackId && tracksList?.length > 0) {
           tracksList?.map((item: any) => {
             if (item?.id === authData?.trackId) {
-              setAfterAuthTrack(true)
+              setAfterAuthTrack(true);
             }
-          })
+          });
         }
       }
-    }, [actionList,tracksList])
+    }, [actionList, tracksList])
   );
-  
+
   return (
     <View style={styles.morePathMain}>
       <View style={{ marginTop: 35 }}>
@@ -242,7 +242,7 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
           <TouchableOpacity
             onPress={() => {
               navigation.navigate("Home");
-              global.modal_previous_screen = "home_tab"
+              global.modal_previous_screen = "home_tab";
             }}
             style={styles.backButton}
           >
@@ -292,7 +292,7 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
             {LanguageTranslation("ACTIONS_PATHS_DESCRIPTION", language)}
           </Text>
           <MorePathdummy
-          setTrackExist={setTrackExist}
+            setTrackExist={setTrackExist}
             allTracksLoading={loadingState()}
             actionList={tracksList}
             navigation={navigation}

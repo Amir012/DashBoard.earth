@@ -44,6 +44,7 @@ import {
   AVAILABLE_PATH,
   GET_USER_EMAIL,
   GET_USER_LOCATION,
+  GET_USER_SETTING_ID,
 } from "modules/Program";
 import CustomForgotButton from "./component/CustomForgotButton";
 import TitleText from "components/TitleText";
@@ -64,7 +65,12 @@ import {
   AppEventsLogger,
 } from "react-native-fbsdk-next";
 import LoadingButton from "components/LoadinButton";
-import { CREATE_MEMBERSHIP_MUTATION, GET_ORGANIZATION } from "modules/Actions";
+import {
+  CREATE_MEMBERSHIP_MUTATION,
+  GET_ORGANIZATION,
+  UPDATE_USER_SETTINGS,
+  UPDATE_USER_SETTINGS_NEIGHBORHOOD,
+} from "modules/Actions";
 import { actionItemAnalytics } from "./component/AnalyticsFunction";
 import global from "../../services/global";
 import { Ionicons } from "@expo/vector-icons";
@@ -107,6 +113,12 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
       fetchPolicy: "network-only",
     }
   );
+  const [GET_USERSETTING_ID, { data: uer_stetting_id }] = useLazyQuery(
+    GET_USER_SETTING_ID,
+    {
+      fetchPolicy: "network-only",
+    }
+  );
 
   useEffect(() => {
     global.onBoardingNotification = true;
@@ -132,7 +144,7 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
           let token = await AccessToken.getCurrentAccessToken();
           const response = await fetch(
             "https://graph.facebook.com/v2.5/me?fields=id,email,name,friends&access_token=" +
-            token?.accessToken
+              token?.accessToken
           );
           User = await response.json();
           setEmail(User?.email);
@@ -207,8 +219,37 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
     }
     signUpEvent("sign_in_with_clicked", "Email");
     setSourceLogin("Email");
+    skipLoction();
     login({ variables: { email, password } });
   }, [email, password]);
+  const [UpdateUserSetting] = useMutation(UPDATE_USER_SETTINGS_NEIGHBORHOOD);
+  const location = {
+    type: "Point",
+    coordinates: ["34.481777", "-118.89"],
+  };
+
+  const skipLoction = async () => {
+    const userID = await AsyncStorage.getItem("USER_ID");
+    const lat = await AsyncStorage.getItem("LAT");
+    const lng = await AsyncStorage.getItem("LNG");
+    GET_USERSETTING_ID({
+      variables: {
+        userId: userID,
+      },
+    });
+    UpdateUserSetting({
+      variables: {
+        location: {
+          type: "Point",
+          coordinates: [lat, lng],
+        },
+        userId: userID,
+        id: uer_stetting_id?.userSettings?.nodes[0]?.id,
+      },
+    }).then((response) => {
+      getUserLocation({ variables: { userId: userID } });
+    });
+  };
 
   useEffect(() => {
     if (
@@ -377,7 +418,6 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
       }
     })();
   }, [loginResponseSimple, socialLoginResponse]);
-
   useEffect(() => {
     if (availAblePartnerTrack) {
       LogRocket.identify(userData?.getCurrentUser?.id, {
@@ -514,8 +554,8 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
         });
         callBranchWithoutVariable("onboarding_account_created");
         const eventName = "af_complete_registration";
-        const eventValues = {af_registration_method: sourceLogin};
-        AppsFlyer(eventName,eventValues);
+        const eventValues = { af_registration_method: sourceLogin };
+        AppsFlyer(eventName, eventValues);
         if (localStoreLanguage) {
           Segment?.cio?.identify(userId, {
             language_code: localStoreLanguage,
@@ -602,9 +642,13 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
                 name: userData?.getCurrentUser?.userSetting?.firstName,
                 email: email,
               });
-              navigation.replace("WelcomeScreen", {
-                Previous_Screen: "LAWin",
-                userSettingId: res?.data?.createUserSetting?.userSetting?.id,
+              // navigation.replace("WelcomeScreen", {
+              //   Previous_Screen: "LAWin",
+              //   userSettingId: res?.data?.createUserSetting?.userSetting?.id,
+              // });
+              navigation.reset({
+                index: 0,
+                routes: [{ name: "Root" }],
               });
             });
           }
@@ -615,7 +659,10 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
               email: email,
             });
             await AsyncStorage.setItem("ADDRESS", "false");
-            navigation.replace("WelcomeScreen");
+            navigation.reset({
+              index: 0,
+              routes: [{ name: "Root" }],
+            });
           }
         }
       }
@@ -656,7 +703,7 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
         await AsyncStorage.setItem("USER_ID", userId);
         await AsyncStorage.setItem("ADDRESS", "true");
         await AsyncStorage.setItem("USER_EMAIL", email);
-        if(email?.toLowerCase() === "joris+1001@dashboard.earth"){
+        if (email?.toLowerCase() === "joris+1001@dashboard.earth") {
           await AsyncStorage.setItem("USER_INFO", "defaultUser");
         }
         const localStoreLanguage = await AsyncStorage.getItem("Language");
@@ -709,13 +756,13 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
     })();
   }, [loginResponseSimple, socialLoginResponse]);
 
-  const handleBakc = () =>{
-    if(route?.params?.backIcon){
-      navigation.pop()
-    }else{
-      navigation.replace('AnonymousLogin');
+  const handleBakc = () => {
+    if (route?.params?.backIcon) {
+      navigation.pop();
+    } else {
+      navigation.replace("AnonymousLogin");
     }
-  }
+  };
 
   return (
     <View style={[styles.SignIncontainer]}>
@@ -730,7 +777,7 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
           bounces={false}
         >
           <TouchableOpacity
-            style={[{ paddingHorizontal: 8 },styles.back_logo]}
+            style={[{ paddingHorizontal: 8 }, styles.back_logo]}
             onPress={handleBakc}
           >
             <Ionicons
