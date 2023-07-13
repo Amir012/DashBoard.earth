@@ -98,11 +98,6 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
       },
     });
   };
-  console.log(
-    "current:: ",
-    userSavedLocationWithBound?.userSettings?.nodes[0]?.location?.geojson
-      ?.coordinates
-  );
 
   const getTracksAndActions = (datagsIs: any) => {
     getTracksAndActionsByDataTags({

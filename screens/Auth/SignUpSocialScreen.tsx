@@ -210,12 +210,9 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
   }, [availAblePartnerTrack]);
 
   useEffect(() => {
-    alert("hellohappypypyp");
     if (locationError) {
-      alert(JSON.stringify(locationError));
     }
     if (locationData && !locationLoading) {
-      alert("treat from team");
       setUserSavedLocationWithBound(locationData);
     }
     if (locationData && !locationLoading && userData) {
@@ -310,9 +307,6 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           });
         }
         await getUserDisplayName();
-        alert("not happy");
-
-        alert("happys");
       }
       setGoogleLoading(false);
       setFaceBookLoading(false);
@@ -496,8 +490,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
             const displayName = `${firstName} ${lastName
               ?.charAt(0)
               ?.toUpperCase()}`;
-            alert("good");
-            console.log("selectedLocation", selectedLocation);
+
             await createUserSettings({
               variables: {
                 userId,
@@ -515,9 +508,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
                 $email: userEmail,
                 date: new Date().toDateString(),
               });
-              await getUserLocation({ variables: { userId } }).then(() => {
-                alert("scususususu");
-              });
+              await getUserLocation({ variables: { userId } }).then(() => {});
               await AsyncStorage.setItem(
                 "ID",
                 res?.data?.createUserSetting?.userSetting?.id
@@ -527,7 +518,6 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
                 name: userData?.getCurrentUser?.userSetting?.firstName,
                 email: email,
               });
-              alert("good2");
 
               navigation.reset({
                 index: 0,

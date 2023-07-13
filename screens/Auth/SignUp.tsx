@@ -188,7 +188,6 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
               },
               refetchQueries: [GET_ORGANIZATION],
             }).then((res) => {
-              alert("12");
               if (
                 res?.data?.createMembership?.membership?.entity?.displayName
               ) {
@@ -220,9 +219,6 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
   }, [email, firstName, lastName, password, passwordConfirm]);
 
   useEffect(() => {
-    if (createUserSettingError) {
-      console.log("erroceareter", createUserSettingError);
-    }
     if (registerResponse) {
       (async () => {
         let selectedLanguage: any = await AsyncStorage.getItem("Language");
@@ -254,11 +250,6 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
           await createUserSettings({
             variables: { location, userId, displayName, firstName, lastName },
           }).then(async (res: any) => {
-            console.log(
-              "resd",
-              res?.data?.createUserSetting?.userSetting?.user?.userLocation
-                ?.node
-            );
             const localStoreLanguage = await AsyncStorage.getItem("Language");
             analytics.identify(userId);
             analytics.alias("create_alias", userId);
@@ -328,12 +319,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     if (locationData && !locationLoading) {
-      console.log(
-        "locationData",
-        locationData?.userSettings?.nodes[0]?.location?.geojson?.coordinates
-      );
       SetUserSavedLocationWithBound(locationData);
-
       availablePath({
         variables: {
           location: {

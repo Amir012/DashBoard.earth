@@ -237,9 +237,6 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
         userId: userID,
       },
     });
-    console.log("UserID", userID);
-    console.log("User Setting:: ", uer_stetting_id?.userSettings?.nodes[0]?.id);
-
     UpdateUserSetting({
       variables: {
         location: {
@@ -251,7 +248,6 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
       },
     }).then((response) => {
       getUserLocation({ variables: { userId: userID } });
-      console.log("response", locationData, response);
     });
   };
 
@@ -684,7 +680,6 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
         socialLoginResponse &&
         socialLoginResponse?.socialSignon?.result?.isNewUser
       ) {
-        alert("12");
         simpleLogin = true;
       }
       if (loginResponse && !simpleLogin) {
@@ -736,7 +731,6 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
         setUserId(userId);
         setUserEmail(email);
         analytics.track("login", { "logged in": true });
-        // console.log(userId, "kasjhdjkah");
         Segment?.cio?.track(userId, {
           name: "login",
           data: {

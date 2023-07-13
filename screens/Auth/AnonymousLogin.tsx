@@ -13,8 +13,8 @@ import Typography from "constants/Typography";
 import { TouchableOpacity } from "react-native-gesture-handler";
 import { EsTermsURI, termsURI } from "services/links";
 import { styles } from "./styles";
-import { CURRENT_USER_DATA, LOGIN } from "modules/Auth";
-import { useLazyQuery, useMutation, useQuery } from "@apollo/client";
+import { LOGIN } from "modules/Auth";
+import { useMutation } from "@apollo/client";
 import { ACCESS_TOKEN } from "services/storage";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { LanguageTranslation } from "utils/LanguageData";
@@ -28,12 +28,6 @@ import SearchableDropdown from "react-native-searchable-dropdown";
 import Icon from "react-native-vector-icons/FontAwesome";
 import Colors from "constants/Colors";
 import { LA } from "../../components/Neighborhood";
-import { GET_USER_LOCATION } from "modules/Program";
-import {
-  CREATE_USER_LOCATION,
-  UPDATE_USER_SETTINGS,
-  USER_LOCATION_TYPE,
-} from "modules/Actions";
 interface Props {
   navigation: any;
 }
@@ -42,14 +36,10 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
   const [defaultLanguage, setDefaultLanguage] = useState();
   const [selectedLocation, setSelectedLocation] = useState();
   const [isDropdownActive, setIsDropdownActive] = useState(false);
-  const [locationTypeId, setLocationTypeId] = useState<any>(null);
-  const loggedInUserId = useRecoilValue(LoggedInUserId);
-  const [createUserLocation] = useMutation(CREATE_USER_LOCATION);
   const language = useRecoilValue(LanguageData);
   const setUserId = useSetRecoilState(LoggedInUserId);
   const { Segment } = useSegment();
   const [login, { data: loginResponseSimple }] = useMutation(LOGIN);
-  const [UpdateUserSetting] = useMutation(UPDATE_USER_SETTINGS);
 
   const handleLanguage = () => {
     setLanguageSelection(true);
@@ -83,6 +73,12 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
         Segment?.cio?.trackAnonymous({
           name: "get_started_clicked",
         });
+        analytics.track("user_neighborhood", {
+          neighborhood: item?.neighborhood,
+        });
+        analytics.getPeople().set({
+          neighborhood: item?.neighborhood,
+        });
         const accessToken = result?.data?.login?.apiToken?.accessToken;
         const userId = result?.data?.login?.apiToken?.userId;
         if (accessToken && userId) {
@@ -92,8 +88,6 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
           await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
           await AsyncStorage.setItem("USER_ID", userId);
           await AsyncStorage.setItem("USER_INFO", "defaultUser");
-          const location1 = await AsyncStorage.getItem("LAT");
-          const location2 = await AsyncStorage.getItem("LNG");
         }
         navigation.reset({
           index: 0,
@@ -164,7 +158,6 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
             onTextChange={(text: any) => setSelectedLocation(text)}
             onItemSelect={(item: any) => handleSignin(item)}
             selectedItems={selectedLocation}
-            onPress={(item: any) => alert("Testing")}
             containerStyle={styles.ContainerDrop}
             textInputStyle={{
               padding: 12,
@@ -182,16 +175,6 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
             onBlur={() => adressDropdownEfact(false)}
           />
         </View>
-
-        {/* <TouchableOpacity
-          onPress={() => handleSignin()}
-          activeOpacity={0.6}
-          style={styles.StartedButton}
-        >
-          <Text style={styles.StartedButtonText}>
-            {LanguageTranslation("ONBOARDING_WELCOME_CTA", language)}
-          </Text>
-        </TouchableOpacity> */}
         <TouchableOpacity
           onPress={() => {
             navigation.navigate("SignIn", { backIcon: true });
