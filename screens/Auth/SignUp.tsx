@@ -238,11 +238,11 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
           await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
           await AsyncStorage.setItem("USER_ID", userId);
           await AsyncStorage.setItem("USER_EMAIL", email);
-          // const lat = await AsyncStorage.getItem("LAT");
-          // const lng = await AsyncStorage.getItem("LONG");
+          const lat = await AsyncStorage.getItem("LAT");
+          const lng = await AsyncStorage.getItem("LNG");
           const location = {
             type: "Point",
-            coordinates: ["34.481777", "-118.666589"],
+            coordinates: [lat, lng],
           };
           client.writeQuery({
             query: USER_ID,

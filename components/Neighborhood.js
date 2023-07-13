@@ -1,5 +1,3 @@
-
-
 export const LA = [
     {
         neighborhood: "Acton",

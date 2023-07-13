@@ -646,9 +646,13 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
                 name: userData?.getCurrentUser?.userSetting?.firstName,
                 email: email,
               });
-              navigation.replace("WelcomeScreen", {
-                Previous_Screen: "LAWin",
-                userSettingId: res?.data?.createUserSetting?.userSetting?.id,
+              // navigation.replace("WelcomeScreen", {
+              //   Previous_Screen: "LAWin",
+              //   userSettingId: res?.data?.createUserSetting?.userSetting?.id,
+              // });
+              navigation.reset({
+                index: 0,
+                routes: [{ name: "Root" }],
               });
             });
           }
@@ -659,7 +663,10 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
               email: email,
             });
             await AsyncStorage.setItem("ADDRESS", "false");
-            navigation.replace("WelcomeScreen");
+            navigation.reset({
+              index: 0,
+              routes: [{ name: "Root" }],
+            });
           }
         }
       }

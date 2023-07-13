@@ -50,20 +50,6 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
   const { Segment } = useSegment();
   const [login, { data: loginResponseSimple }] = useMutation(LOGIN);
   const [UpdateUserSetting] = useMutation(UPDATE_USER_SETTINGS);
-  const { data: locationTypeData, loading: locationTypeLoading } = useQuery(
-    USER_LOCATION_TYPE,
-    {
-      fetchPolicy: "network-only",
-    }
-  );
-  const [getUserLocation, { data: locationData, loading: locationLoading }] =
-    useLazyQuery(GET_USER_LOCATION, {
-      fetchPolicy: "no-cache",
-    });
-
-  const { data: userData } = useQuery(CURRENT_USER_DATA, {
-    fetchPolicy: "network-only",
-  });
 
   const handleLanguage = () => {
     setLanguageSelection(true);
@@ -76,29 +62,15 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
   };
 
   useEffect(() => {
-    console.log(
-      "userSetting?.id:: ",
-      userData?.getCurrentUser?.userSetting?.id
-    );
-
     (async () => {
       let selectedLanguage = await AsyncStorage.getItem("Language");
       setDefaultLanguage(selectedLanguage);
     })();
   }, [loginResponseSimple]);
 
-  const handleLocationSelect = async (item: any) => {
+  const handleSignin = (item: any) => {
     setSelectedLocation(item);
-    await AsyncStorage.setItem("LAT", item?.coords?.lat);
-    await AsyncStorage.setItem("LNG", item?.coords?.lng);
-    handleSignin();
-    // navigation.reset({
-    //   index: 0,
-    //   routes: [{ name: "Loading" }],
-    // });
-  };
 
-  const handleSignin = () => {
     global.afterAuth = false;
     login({
       variables: {
@@ -115,47 +87,23 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
         const userId = result?.data?.login?.apiToken?.userId;
         if (accessToken && userId) {
           setUserId(userId);
+          await AsyncStorage.setItem("LAT", item?.coords?.lat);
+          await AsyncStorage.setItem("LNG", item?.coords?.lng);
           await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
           await AsyncStorage.setItem("USER_ID", userId);
           await AsyncStorage.setItem("USER_INFO", "defaultUser");
+          const location1 = await AsyncStorage.getItem("LAT");
+          const location2 = await AsyncStorage.getItem("LNG");
         }
-        updateUserSetting();
+        navigation.reset({
+          index: 0,
+          routes: [{ name: "Loading" }],
+        });
       })
       .catch((error) => {
         console.error(error);
       });
   };
-
-  const updateUserSetting = async () => {
-    try {
-      const latitude = await AsyncStorage.getItem("LAT");
-      const longitude = await AsyncStorage.getItem("LNG");
-      console.log(latitude, longitude, locationTypeData);
-
-      var typeIdData = locationTypeData?.userLocationTypes?.nodes?.find(
-        (locationType: any) => locationType?.name === "Neighbourhood"
-      );
-      console.log("typeIdData:: ", typeIdData);
-
-      await UpdateUserSetting({
-        variables: {
-          location: {
-            type: "Point",
-            coordinates: [latitude, longitude],
-          },
-          userId: loggedInUserId,
-          id: userData?.getCurrentUser?.userSetting?.id,
-        },
-      }).then((response) => {
-        getUserLocation({ variables: { userId: loggedInUserId } });
-      });
-      console.log("User setting updated successfully!");
-    } catch (error) {
-      console.error("Error:: ", error);
-      throw error;
-    }
-  };
-
   const adressDropdownEfact = (item: boolean) => {
     setIsDropdownActive(item);
   };
@@ -214,7 +162,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
 
           <SearchableDropdown
             onTextChange={(text: any) => setSelectedLocation(text)}
-            onItemSelect={(item: any) => handleLocationSelect(item)}
+            onItemSelect={(item: any) => handleSignin(item)}
             selectedItems={selectedLocation}
             onPress={(item: any) => alert("Testing")}
             containerStyle={styles.ContainerDrop}

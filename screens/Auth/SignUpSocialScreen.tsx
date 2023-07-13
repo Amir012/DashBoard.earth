@@ -75,7 +75,7 @@ interface Props {
   route: any;
 }
 const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
-  const windowHeight = Dimensions.get('window').height;
+  const windowHeight = Dimensions.get("window").height;
 
   const language = useRecoilValue(LanguageData);
   const [loading, setLoading] = useState(false);
@@ -99,10 +99,12 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
       fetchPolicy: "no-cache",
     });
 
-  const [getUserLocation, { data: locationData, loading: locationLoading }] =
-    useLazyQuery(GET_USER_LOCATION, {
-      fetchPolicy: "no-cache",
-    });
+  const [
+    getUserLocation,
+    { data: locationData, loading: locationLoading, error: locationError },
+  ] = useLazyQuery(GET_USER_LOCATION, {
+    fetchPolicy: "no-cache",
+  });
 
   const [getUserDisplayName, { data: userData, loading: userDataLoading }] =
     useLazyQuery(CURRENT_USER_DISPLAY_NAME, {
@@ -208,6 +210,14 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
   }, [availAblePartnerTrack]);
 
   useEffect(() => {
+    alert("hellohappypypyp");
+    if (locationError) {
+      alert(JSON.stringify(locationError));
+    }
+    if (locationData && !locationLoading) {
+      alert("treat from team");
+      setUserSavedLocationWithBound(locationData);
+    }
     if (locationData && !locationLoading && userData) {
       (async () => {
         await AsyncStorage.setItem("ADDRESS", "true");
@@ -235,7 +245,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
       });
       reloadingFalse();
     }
-  }, [locationData, locationLoading, userData]);
+  }, [locationError, locationData, locationLoading, userData]);
 
   useEffect(() => {
     (async () => {
@@ -300,7 +310,9 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           });
         }
         await getUserDisplayName();
-        await getUserLocation({ variables: { userId } });
+        alert("not happy");
+
+        alert("happys");
       }
       setGoogleLoading(false);
       setFaceBookLoading(false);
@@ -454,6 +466,12 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           query: USER_ID,
           data: { getCurrentUserId: userId },
         });
+        const lat = await AsyncStorage.getItem("LAT");
+        const lng = await AsyncStorage.getItem("LNG");
+        const selectedLocation = {
+          type: "Point",
+          coordinates: [lat, lng],
+        };
         if (!userEmailResponse?.getCurrentUser?.userSetting) {
           if (response?.socialSignon?.result?.isNewUser || !socialLoginError) {
             const localStoreLanguage = await AsyncStorage.getItem("Language");
@@ -473,17 +491,20 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
             });
             callBranchWithoutVariable("onboarding_account_created");
             const eventName = "af_complete_registration";
-            const eventValues = {af_registration_method: socialLoginPlatform};
-            AppsFlyer(eventName,eventValues);
+            const eventValues = { af_registration_method: socialLoginPlatform };
+            AppsFlyer(eventName, eventValues);
             const displayName = `${firstName} ${lastName
               ?.charAt(0)
               ?.toUpperCase()}`;
+            alert("good");
+            console.log("selectedLocation", selectedLocation);
             await createUserSettings({
               variables: {
                 userId,
                 displayName: displayName || "",
                 firstName: firstName || "",
                 lastName: lastName || "",
+                location: selectedLocation || "",
               },
             }).then(async (res: any) => {
               analytics.identify(userId);
@@ -494,6 +515,9 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
                 $email: userEmail,
                 date: new Date().toDateString(),
               });
+              await getUserLocation({ variables: { userId } }).then(() => {
+                alert("scususususu");
+              });
               await AsyncStorage.setItem(
                 "ID",
                 res?.data?.createUserSetting?.userSetting?.id
@@ -503,9 +527,11 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
                 name: userData?.getCurrentUser?.userSetting?.firstName,
                 email: email,
               });
-              navigation.navigate("WelcomeScreen", {
-                Previous_Screen: "LAWin",
-                userSettingId: res?.data?.createUserSetting?.userSetting?.id,
+              alert("good2");
+
+              navigation.reset({
+                index: 0,
+                routes: [{ name: "Root" }],
               });
             });
           }
@@ -516,7 +542,10 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
               email: email,
             });
             await AsyncStorage.setItem("ADDRESS", "false");
-            navigation.navigate("WelcomeScreen");
+            navigation.reset({
+              index: 0,
+              routes: [{ name: "Root" }],
+            });
           }
         }
       }
@@ -608,7 +637,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           ParamsList?.trackId ||
           ParamsList?.actionId
         ) {
-          if(SocialResponse?.socialSignon?.result?.isNewUser){
+          if (SocialResponse?.socialSignon?.result?.isNewUser) {
             actionItemAnalytics(ParamsList, userId, userEmail, Segment);
           }
         }
@@ -652,7 +681,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
             let token = await AccessToken.getCurrentAccessToken();
             const response = await fetch(
               "https://graph.facebook.com/v2.5/me?fields=id,email,name,first_name,last_name,friends&access_token=" +
-              token?.accessToken
+                token?.accessToken
             );
             const JSON = await response.json();
             User = JSON;
@@ -749,12 +778,19 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   return (
-    <ScrollView style={{ flexGrow: 1, backgroundColor: Colors.warmNeutralGround }}>
-      <View
-        style={styles.LaSignupMainSocial}
-      >
-        <View style={{ marginHorizontal: 26,display:"flex",flexDirection:"row",justifyContent:"space-between" }}>
-        <TouchableOpacity
+    <ScrollView
+      style={{ flexGrow: 1, backgroundColor: Colors.warmNeutralGround }}
+    >
+      <View style={styles.LaSignupMainSocial}>
+        <View
+          style={{
+            marginHorizontal: 26,
+            display: "flex",
+            flexDirection: "row",
+            justifyContent: "space-between",
+          }}
+        >
+          <TouchableOpacity
             style={styles.back_logo}
             onPress={() => navigation.replace("AnonymousLogin")}
           >
@@ -774,7 +810,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
 
         <TitleText
           style={{
-            textTransform: 'none',
+            textTransform: "none",
             alignSelf: "center",
             color: Colors.mainlyGreen,
           }}
@@ -846,7 +882,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         <View>
           {Constants?.manifest2?.extra?.expoClient?.extra?.API_URL ===
             "https://api.stage.dbe.la/graphql" ||
-            Constants?.manifest?.extra?.API_URL ===
+          Constants?.manifest?.extra?.API_URL ===
             "https://api.stage.dbe.la/graphql" ? (
             <Text style={styles.titleText}>
               Stage-DB Sprint39 {new Date().toDateString()}
@@ -869,7 +905,12 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
       </View>
       <View
         style={{
-          marginTop: Platform.OS === 'android' ? 155: Dimensions.get('window').height > 810 ? Dimensions.get('window').height - 810 : 120,
+          marginTop:
+            Platform.OS === "android"
+              ? 155
+              : Dimensions.get("window").height > 810
+              ? Dimensions.get("window").height - 810
+              : 120,
           height: 250,
           width: "100%",
         }}
