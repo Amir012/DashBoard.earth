@@ -42,8 +42,8 @@ const authLink = setContext(async (_, { headers, isPublic }) => {
   }
   const localStoreLanguage = await AsyncStorage.getItem("Language");
   const accessToken = await AsyncStorage.getItem(ACCESS_TOKEN);
-  // const USER_ID = await AsyncStorage.getItem("USER_ID");
-  // console.log(USER_ID, accessToken);
+  const USER_ID = await AsyncStorage.getItem("USER_ID");
+  console.log(USER_ID, accessToken);
   return {
     headers: {
       ...headers,

@@ -68,7 +68,7 @@ export const styles = StyleSheet.create({
   WelcomText: {
     ...Typography.OnboardingType,
     alignSelf: "center",
-    textTransform:'none',
+    textTransform: "none",
     marginTop: 10,
     color: Colors.primaryGround900,
   },
@@ -141,9 +141,9 @@ export const styles = StyleSheet.create({
   LaSignupBackButton: {
     marginHorizontal: 20,
     width: 44,
-    height:44,
-    alignItems:'center',
-    justifyContent:'center',
+    height: 44,
+    alignItems: "center",
+    justifyContent: "center",
   },
   LaSignupTitle: {
     ...Typography.Headinglarge,
@@ -375,9 +375,10 @@ export const styles = StyleSheet.create({
   },
   //SignupSocialEmail
   containerSignupSocialEmail: {
-    justifyContent: 'space-evenly',
+    justifyContent: "space-evenly",
     backgroundColor: Colors.warmNeutralGround,
     flexGrow: 1,
+    paddingTop: 40,
   },
   ImageContainer: {
     width: "100%",
@@ -403,7 +404,7 @@ export const styles = StyleSheet.create({
   WelcomeText: {
     ...Typography.HeadingLanding,
     textAlign: "center",
-    paddingTop:10,
+    paddingTop: 10,
     color: Colors.primaryGround900,
   },
   GuideForClimateText: {
@@ -441,6 +442,46 @@ export const styles = StyleSheet.create({
     alignSelf: "center",
     marginTop: 52,
   },
+  // Location
+  searchContainerLocation: {
+    marginTop: 20,
+    flexDirection: "row",
+    width: "80%",
+    alignItems: "center",
+    alignSelf: "center",
+    borderRadius: 10,
+    backgroundColor: Colors.warmNaturalType,
+  },
+  searchContainerFocusedLocation: {
+    backgroundColor: Colors.lightGreen,
+    borderTopLeftRadius: 10,
+    borderTopRightRadius: 10,
+  },
+  searchIconInsideLocationdropdown: {
+    paddingRight: 30,
+    paddingHorizontal: 10,
+  },
+  inputLocation: {
+    flex: 1,
+    paddingVertical: 20,
+    paddingHorizontal: 15,
+  },
+  resultsContainerLocation: {
+    backgroundColor: Colors.warmNaturalType,
+    width: "80%",
+    borderBottomRightRadius: 10,
+    borderBottomLeftRadius: 10,
+    alignSelf: "center",
+    borderTopWidth: 0.3,
+    borderTopColor: Colors.BorderColor,
+    paddingHorizontal: 10,
+  },
+  resultItemsLocation: {
+    paddingHorizontal: 10,
+    marginVertical: 15,
+  },
+
+  //
   termCondition: {
     color: Colors.warmNeutralGround,
     ...Typography.Individualdescription,
@@ -473,7 +514,42 @@ export const styles = StyleSheet.create({
     height: 44,
     width: 44,
     alignItems: "center",
-    justifyContent: 'center',
+    justifyContent: "center",
+  },
+  dropdownContainer: {
+    marginTop: 80,
+    width: "90%",
+    justifyContent: "center",
+    alignSelf: "center",
+    alignItems: "center",
+    borderRadius: 5,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.5,
+    shadowRadius: 2,
+    elevation: 2,
+    flexDirection: "row",
+    paddingVertical: 10,
+  },
+  dropdownItemContainer: {
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowRadius: 2,
+    elevation: 2,
+    maxHeight: 120,
+  },
+  itemTextDropdown: {
+    color: "#222",
+  },
+  ItemstyleDropdown: {
+    padding: 10,
+  },
+  ContainerDrop: {
+    width: 300,
+  },
+  textInputdropdown: {
+    padding: 22,
+    borderBottomWidth: 1,
   },
 });
 

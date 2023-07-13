@@ -798,28 +798,30 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     (async () => {
       const userInfo = await AsyncStorage.getItem("USER_INFO");
       if (!userInfo && authData) {
-        if (authData?.screenName === "HomeScreen" && filterdstatus?.length > 0) {
+        if (
+          authData?.screenName === "HomeScreen" &&
+          filterdstatus?.length > 0
+        ) {
           global.navigation_tap = authData?.screenName;
           let actionNotAtHome = false;
-           filterdstatus?.map((item: any) => {
+          filterdstatus?.map((item: any) => {
             if (item?.action?.id === authData?.actionId) {
               setAfterAuthActionNavigation(true);
               actionNotAtHome = true;
             }
           });
-          if(!actionNotAtHome){
+          if (!actionNotAtHome) {
             setTrackExist(true);
           }
           setAuthData(null);
         } else if (authData?.screenName === "ActionFirstScreen") {
           navigation.navigate("ActionFirstScreen");
-        }
-        else if (authData?.orgId) {
+        } else if (authData?.orgId) {
           navigation.navigate("LocalPartners");
         }
       }
     })();
-  }, [filterdstatus,authData]);
+  }, [filterdstatus, authData]);
 
   useFocusEffect(handleNavigation);
 

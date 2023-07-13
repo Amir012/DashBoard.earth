@@ -3,7 +3,6 @@ import {
   Image,
   ImageBackground,
   Platform,
-  ScrollView,
   Text,
   View,
 } from "react-native";
@@ -14,8 +13,8 @@ import Typography from "constants/Typography";
 import { TouchableOpacity } from "react-native-gesture-handler";
 import { EsTermsURI, termsURI } from "services/links";
 import { styles } from "./styles";
-import { LOGIN } from "modules/Auth";
-import { useMutation } from "@apollo/client";
+import { CURRENT_USER_DATA, LOGIN } from "modules/Auth";
+import { useLazyQuery, useMutation, useQuery } from "@apollo/client";
 import { ACCESS_TOKEN } from "services/storage";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { LanguageTranslation } from "utils/LanguageData";
@@ -24,34 +23,83 @@ import { LanguageData } from "services/state";
 import { LoggedInUserId } from "services/state";
 import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
-import global from 'services/global';
+import global from "services/global";
+import SearchableDropdown from "react-native-searchable-dropdown";
+import Icon from "react-native-vector-icons/FontAwesome";
+import Colors from "constants/Colors";
+import { LA } from "../../components/Neighborhood";
+import { GET_USER_LOCATION } from "modules/Program";
+import {
+  CREATE_USER_LOCATION,
+  UPDATE_USER_SETTINGS,
+  USER_LOCATION_TYPE,
+} from "modules/Actions";
 interface Props {
   navigation: any;
 }
 const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
   const [languageSelection, setLanguageSelection] = useState(false);
   const [defaultLanguage, setDefaultLanguage] = useState();
+  const [selectedLocation, setSelectedLocation] = useState();
+  const [isDropdownActive, setIsDropdownActive] = useState(false);
+  const [locationTypeId, setLocationTypeId] = useState<any>(null);
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
+  const [createUserLocation] = useMutation(CREATE_USER_LOCATION);
   const language = useRecoilValue(LanguageData);
   const setUserId = useSetRecoilState(LoggedInUserId);
   const { Segment } = useSegment();
+  const [login, { data: loginResponseSimple }] = useMutation(LOGIN);
+  const [UpdateUserSetting] = useMutation(UPDATE_USER_SETTINGS);
+  const { data: locationTypeData, loading: locationTypeLoading } = useQuery(
+    USER_LOCATION_TYPE,
+    {
+      fetchPolicy: "network-only",
+    }
+  );
+  const [getUserLocation, { data: locationData, loading: locationLoading }] =
+    useLazyQuery(GET_USER_LOCATION, {
+      fetchPolicy: "no-cache",
+    });
+
+  const { data: userData } = useQuery(CURRENT_USER_DATA, {
+    fetchPolicy: "network-only",
+  });
+
   const handleLanguage = () => {
     setLanguageSelection(true);
   };
+
   const handleTermsPress = () => {
     navigation.navigate("WebView", {
       uri: defaultLanguage == "es-mx" ? EsTermsURI : termsURI,
     });
   };
+
   useEffect(() => {
+    console.log(
+      "userSetting?.id:: ",
+      userData?.getCurrentUser?.userSetting?.id
+    );
+
     (async () => {
       let selectedLanguage = await AsyncStorage.getItem("Language");
       setDefaultLanguage(selectedLanguage);
     })();
   }, [loginResponseSimple]);
 
-  const [login, { data: loginResponseSimple }] = useMutation(LOGIN);
+  const handleLocationSelect = async (item: any) => {
+    setSelectedLocation(item);
+    await AsyncStorage.setItem("LAT", item?.coords?.lat);
+    await AsyncStorage.setItem("LNG", item?.coords?.lng);
+    handleSignin();
+    // navigation.reset({
+    //   index: 0,
+    //   routes: [{ name: "Loading" }],
+    // });
+  };
+
   const handleSignin = () => {
-    global.afterAuth=false;
+    global.afterAuth = false;
     login({
       variables: {
         email: "Joris+1001@dashboard.earth",
@@ -70,16 +118,48 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
           await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
           await AsyncStorage.setItem("USER_ID", userId);
           await AsyncStorage.setItem("USER_INFO", "defaultUser");
-          navigation.reset({
-            index: 0,
-            routes: [{ name: "Loading" }],
-          });
         }
+        updateUserSetting();
       })
       .catch((error) => {
         console.error(error);
       });
   };
+
+  const updateUserSetting = async () => {
+    try {
+      const latitude = await AsyncStorage.getItem("LAT");
+      const longitude = await AsyncStorage.getItem("LNG");
+      console.log(latitude, longitude, locationTypeData);
+
+      var typeIdData = locationTypeData?.userLocationTypes?.nodes?.find(
+        (locationType: any) => locationType?.name === "Neighbourhood"
+      );
+      console.log("typeIdData:: ", typeIdData);
+
+      await UpdateUserSetting({
+        variables: {
+          location: {
+            type: "Point",
+            coordinates: [latitude, longitude],
+          },
+          userId: loggedInUserId,
+          id: userData?.getCurrentUser?.userSetting?.id,
+        },
+      }).then((response) => {
+        getUserLocation({ variables: { userId: loggedInUserId } });
+      });
+      console.log("User setting updated successfully!");
+    } catch (error) {
+      console.error("Error:: ", error);
+      throw error;
+    }
+  };
+
+  const adressDropdownEfact = (item: boolean) => {
+    setIsDropdownActive(item);
+  };
+
   return (
     <View style={styles.containerSignupSocialEmail}>
       <View>
@@ -113,7 +193,49 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
               "Find climate actions with rewards and incentives in your area."}
           </Text>
         </View>
-        <TouchableOpacity
+        <View
+          style={[
+            styles.dropdownContainer,
+            {
+              backgroundColor: isDropdownActive
+                ? Colors.warmNaturalType
+                : Colors.lightGreen,
+            },
+          ]}
+        >
+          {!isDropdownActive && (
+            <Icon
+              name="search"
+              size={20}
+              color={Colors.iconGray}
+              style={{ paddingHorizontal: 30 }}
+            />
+          )}
+
+          <SearchableDropdown
+            onTextChange={(text: any) => setSelectedLocation(text)}
+            onItemSelect={(item: any) => handleLocationSelect(item)}
+            selectedItems={selectedLocation}
+            onPress={(item: any) => alert("Testing")}
+            containerStyle={styles.ContainerDrop}
+            textInputStyle={{
+              padding: 12,
+              color: Colors.black,
+              ...Typography.ButtonCopy,
+            }}
+            itemStyle={styles.ItemstyleDropdown}
+            itemTextStyle={styles.itemTextDropdown}
+            itemsContainerStyle={styles.dropdownItemContainer}
+            items={LA}
+            placeholder="Find your neighborhood"
+            placeholderTextColor={Colors.black}
+            underlineColorAndroid="transparent"
+            onFocus={() => adressDropdownEfact(true)}
+            onBlur={() => adressDropdownEfact(false)}
+          />
+        </View>
+
+        {/* <TouchableOpacity
           onPress={() => handleSignin()}
           activeOpacity={0.6}
           style={styles.StartedButton}
@@ -121,8 +243,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
           <Text style={styles.StartedButtonText}>
             {LanguageTranslation("ONBOARDING_WELCOME_CTA", language)}
           </Text>
-        </TouchableOpacity>
-
+        </TouchableOpacity> */}
         <TouchableOpacity
           onPress={() => {
             navigation.navigate("SignIn", { backIcon: true });
