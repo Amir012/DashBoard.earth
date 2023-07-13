@@ -7,9 +7,6 @@ import NetInfo from "@react-native-community/netinfo";
 import { reloadAsync } from "expo-updates";
 import LoadingButton from "components/LoadinButton";
 import { styles } from "./styles";
-import { LanguageTranslation } from "utils/LanguageData";
-import { useRecoilValue } from "recoil";
-import { LanguageData } from "services/state";
 
 interface Props {
   navigation: any;
@@ -17,7 +14,6 @@ interface Props {
 
 const NetworkErrorScreen: React.FC<Props> = ({ navigation }) => {
   const [loading, setLoading] = useState(false);
-  const language = useRecoilValue(LanguageData);
   NetInfo.addEventListener((state) => {
     if (state.isConnected) {
       reloadAsync();
