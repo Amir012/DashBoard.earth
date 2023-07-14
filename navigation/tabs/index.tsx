@@ -56,6 +56,7 @@ export default function BottomTabNavigator({ navigation }) {
   const [anonymousUser, setanonymousUser] = useState<any>();
   const [meTabModal, setmeTabModal] = useState(false);
   const setAuthData = useSetRecoilState(afterAuthDataState);
+  const [meTabScreen,setmeTabScreen]=useState(false)
   const { data } = useQuery(GET_USER_MEMBERSHIP, {
     variables: { id: loggedInUserId },
     fetchPolicy: "network-only",
@@ -84,6 +85,7 @@ export default function BottomTabNavigator({ navigation }) {
 
   const Close = () => {
     setmeTabModal(false);
+    setmeTabScreen(false);
   };
 
   return (
@@ -229,6 +231,7 @@ export default function BottomTabNavigator({ navigation }) {
             tabPress: (e) => {
               setAuthData(null);
               if (anonymousUser) {
+                setmeTabScreen(true);
                 e.preventDefault();
                 setmeTabModal(true);
               } else {
@@ -265,6 +268,7 @@ export default function BottomTabNavigator({ navigation }) {
         navigation={navigation}
         hide={() => Close()}
         isVisible={meTabModal}
+        meTabClick={meTabScreen}
       />
     </>
   );

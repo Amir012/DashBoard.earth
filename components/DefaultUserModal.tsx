@@ -18,6 +18,8 @@ interface Props {
   customstyle: any;
   actionSelected: any;
   route: any;
+  meTabClick:any;
+  ViewAll:any;
 }
 const DefaultUserModal: React.FC<Props> = ({
   isVisible,
@@ -26,6 +28,8 @@ const DefaultUserModal: React.FC<Props> = ({
   customstyle,
   actionSelected,
   route,
+  meTabClick,
+  ViewAll,
 }) => {
   const [anonymousUser, setanonymousUser] = useState<any>();
   const language = useRecoilValue(LanguageData);
@@ -53,34 +57,53 @@ const DefaultUserModal: React.FC<Props> = ({
     navigation.replace("SignUpSocialScreen");
   };
   const handleAfterAuthData = () => {
-    if (global.navigation_tap === "LocalPartners") {
+    if(meTabClick===true){
       setAfterAuthData({
-        orgId: route?.params?.param?.ownerId,
-        actionId: "",
-        trackId: route?.params?.trackId || route?.params?.param?.id,
-        screenName: "LocalPartners",
-      });
-    } else if (global.navigation_tap === "ActionFirstScreen") {
-      setAfterAuthData({
-        orgId: route?.params?.param?.ownerId,
-        actionId: route?.params?.id,
-        trackId: route?.params?.trackId || route?.params?.param?.id,
-        screenName: "ActionFirstScreen",
-      });
-    } else if (global.navigation_tap === "HomeScreen") {
-      setAfterAuthData({
-        orgId: route?.params?.orgId || "",
-        actionId: route?.params?.id,
-        trackId: route?.params?.trackId || route?.params?.param?.id,
-        screenName: "HomeScreen",
-      });
+        orgId:"",
+        actionId:"",
+        trackId:"",
+        screenName:"MyDashboard"
+      })
+    }
+    else{
+      if(ViewAll===true){
+        setAfterAuthData({
+          orgId:"",
+          actionId:"",
+          trackId:"",
+          screenName:"PathDiscoverScreen",
+        })
+      }
+      if (global.navigation_tap === "LocalPartners") {
+        setAfterAuthData({
+          orgId: route?.params?.param?.ownerId,
+          actionId: "",
+          trackId: route?.params?.trackId || route?.params?.param?.id,
+          screenName: "LocalPartners",
+        });
+      } else if (global.navigation_tap === "ActionFirstScreen") {
+        setAfterAuthData({
+          orgId: route?.params?.param?.ownerId,
+          actionId: route?.params?.id,
+          trackId: route?.params?.trackId || route?.params?.param?.id,
+          screenName: "ActionFirstScreen",
+        });
+      } else if (global.navigation_tap === "HomeScreen") {
+        setAfterAuthData({
+          orgId: route?.params?.orgId || "",
+          actionId: route?.params?.id,
+          trackId: route?.params?.trackId || route?.params?.param?.id,
+          screenName: "HomeScreen",
+        });
+      }
     }
   };
 
   const handlesubmit = async () => {
-    handleAfterAuthData();
+    
     await AsyncStorage.removeItem("USER_INFO");
     await AsyncStorage.removeItem(ACCESS_TOKEN);
+    handleAfterAuthData();
     navigation.replace("SignIn");
   };
 

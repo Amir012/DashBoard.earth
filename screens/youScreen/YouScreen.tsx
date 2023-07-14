@@ -11,7 +11,7 @@ import {
 } from "react-native";
 import { styles } from "./styles";
 import { useRecoilState, useRecoilValue, useSetRecoilState } from "recoil";
-import { LanguageData, LoggedInUserId, UserInfo } from "services/state";
+import { LanguageData, LoggedInUserId, UserInfo, afterAuthDataState } from "services/state";
 import { LanguageTranslation } from "utils/LanguageData";
 import NoProgramCard from "./components/NoProgramCard";
 import VersionTwoCard from "./components/versionTwoCard";
@@ -48,13 +48,14 @@ const YouScreen: React.FC<Props> = ({ navigation }) => {
   const [filteredImpactdata1_2, setFilteredImpactdata1_2] = useState();
   const [filteredImpactdata1_3, setFilteredImpactdata1_3] = useState();
   const [UserImpacts, setUserImpacts] = useState();
-
+  const setAuthData = useSetRecoilState(afterAuthDataState);
+  const authData=useRecoilValue(afterAuthDataState)
   const handleSettingNavigation = () => {
     navigation.navigate("UserSettingScreen");
   };
 
   const { data, refetch: refetchCurrentUser } = useQuery(CURRENT_USER_DATA, {
-    fetchPolicy: "cache-and-network",
+    fetchPolicy: "network-only",
   });
 
   useEffect(()=>{
@@ -72,7 +73,11 @@ const YouScreen: React.FC<Props> = ({ navigation }) => {
   ] = useLazyQuery(GET_USER_ACTIONS_TOTAL_COUNT, {
     fetchPolicy: "network-only",
   });
-
+  useFocusEffect(
+    React.useCallback(() => {
+      setAuthData(null);
+    },[authData])
+  );
   const getImpactSeparatelist = (Tag1_1: any, tagStr: any) => {
     let impactValue1_1: any = [];
     let lastDashIndex = 1;
@@ -301,6 +306,7 @@ const YouScreen: React.FC<Props> = ({ navigation }) => {
         >
           <TouchableOpacity
             onPress={() => {
+              setAuthData(null);
               navigation.navigate("Home");
             }}
             style={styles.backButton}

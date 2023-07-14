@@ -28,6 +28,8 @@ import { analytics } from "services/analytics";
 import moment from "moment";
 import global from "../../services/global";
 import Button from "components/Button";
+import DefaultUserModal from "components/DefaultUserModal";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 interface Props {
   navigation: any;
   route: any;
@@ -47,9 +49,18 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
   const authData = useRecoilValue(afterAuthDataState);
   const [afterAuthTrack, setAfterAuthTrack] = useState(false);
   const [trackExist, setTrackExist] = useState(false);
+  const [meTabModal, setmeTabModal] = useState(false);
+  const [ViewAll,setViewAll]=useState(false);
   const userSavedLocationWithBound = useRecoilValue<any>(
     UserSavedLocationWithBound
   );
+  const [anonymousUser, setanonymousUser] = useState<any>();
+  useEffect(() => {
+    (async () => {
+      const userInfo = await AsyncStorage.getItem("USER_INFO");
+      setanonymousUser(userInfo);
+    })();
+  }, [anonymousUser]);
   const scrollRef = useRef();
   useScrollToTop(scrollRef);
 
@@ -210,7 +221,10 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
       return loading;
     }
   };
-
+  const Close = () => {
+    setViewAll(false);
+    setmeTabModal(false);
+  };
   useFocusEffect(
     React.useCallback(() => {
       if (authData) {
@@ -278,11 +292,17 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
             <Text
               style={styles.seeall}
               onPress={() => {
-                navigation.navigate("PathDiscoverScreen", {
-                  switchTab: true,
-                });
-                global.modal_previous_screen = "PathDiscoverScreen";
-                global.seeAll = true;
+                if(anonymousUser){
+                  setmeTabModal(true);
+                  setViewAll(true);
+                }
+                else{
+                  navigation.navigate("PathDiscoverScreen", {
+                    switchTab: true,
+                  });
+                  global.modal_previous_screen = "PathDiscoverScreen";
+                  global.seeAll = true;
+                }
               }}
             >
               {LanguageTranslation("HOME_VIEWALL_BUTTON", language)}
@@ -301,6 +321,12 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
           />
         </ScrollView>
       </View>
+      <DefaultUserModal
+        navigation={navigation}
+        hide={() => Close()}
+        isVisible={meTabModal}
+        viewall={ViewAll}
+      />
       <Modal isVisible={trackExist}>
         <View style={styles.modalContainer}>
           <Text style={styles.modalTitle}>

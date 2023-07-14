@@ -793,7 +793,6 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   ]);
   const [AfterAuthActionNavigation, setAfterAuthActionNavigation] =
     useState(false);
-
   const handleNavigation = useCallback(() => {
     (async () => {
       const userInfo = await AsyncStorage.getItem("USER_INFO");
@@ -818,6 +817,9 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
           navigation.navigate("ActionFirstScreen");
         } else if (authData?.orgId) {
           navigation.navigate("LocalPartners");
+        }
+        else if(authData?.screenName==="MyDashboard"){
+          navigation.navigate("MyDashboard")
         }
       }
     })();
