@@ -28,6 +28,7 @@ import SearchableDropdown from "react-native-searchable-dropdown";
 import Icon from "react-native-vector-icons/FontAwesome";
 import Colors from "constants/Colors";
 import { LA } from "../../components/Neighborhood";
+import { KeyboardAvoidingView } from "react-native";
 interface Props {
   navigation: any;
 }
@@ -159,12 +160,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
         >
           {!isDropdownActive && (
             <View style={{ position: "absolute", left: 20 }}>
-              <Icon
-                name="search"
-                size={20}
-                color={Colors.iconGray}
-                style={{}}
-              />
+              <Icon name="search" size={20} color={Colors.black} style={{}} />
             </View>
           )}
           <SearchableDropdown
@@ -176,7 +172,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
             selectedItems={selectedLocation}
             itemTextStyle={styles.itemText}
             items={LA}
-            defaultIndex={2}
+            // defaultIndex={2}
             textInputStyle={styles.textInputContainer}
             itemsContainerStyle={styles.itemContainer}
             itemStyle={{
@@ -188,13 +184,12 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
               placeholder: "Find your neighborhood",
               underlineColorAndroid: "transparent",
               style: {
-                padding: 12,
+                // pad: 12,
+                paddingVertical: 15,
                 color: Colors.black,
                 ...Typography.ButtonCopy,
                 borderBottomWidth: isDropdownActive ? 0.2 : 0,
               },
-
-              // onTextChange: (text) => Alert.alert(text),
             }}
             underlineColorAndroid="transparent"
             onFocus={() => adressDropdownEfact(true)}
