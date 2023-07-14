@@ -49,6 +49,7 @@ const YouScreen: React.FC<Props> = ({ navigation }) => {
   const [filteredImpactdata1_3, setFilteredImpactdata1_3] = useState();
   const [UserImpacts, setUserImpacts] = useState();
   const setAuthData = useSetRecoilState(afterAuthDataState);
+  const authData=useRecoilValue(afterAuthDataState)
   const handleSettingNavigation = () => {
     navigation.navigate("UserSettingScreen");
   };
@@ -75,7 +76,7 @@ const YouScreen: React.FC<Props> = ({ navigation }) => {
   useFocusEffect(
     React.useCallback(() => {
       setAuthData(null);
-    },[])
+    },[authData])
   );
   const getImpactSeparatelist = (Tag1_1: any, tagStr: any) => {
     let impactValue1_1: any = [];
@@ -305,6 +306,7 @@ const YouScreen: React.FC<Props> = ({ navigation }) => {
         >
           <TouchableOpacity
             onPress={() => {
+              setAuthData(null);
               navigation.navigate("Home");
             }}
             style={styles.backButton}

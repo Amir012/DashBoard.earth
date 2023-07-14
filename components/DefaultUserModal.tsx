@@ -56,7 +56,6 @@ const DefaultUserModal: React.FC<Props> = ({
     handleAfterAuthData();
     navigation.replace("SignUpSocialScreen");
   };
-  console.log(meTabClick,'aksjdhasjkdhk')
   const handleAfterAuthData = () => {
     if(meTabClick===true){
       setAfterAuthData({
@@ -101,9 +100,10 @@ const DefaultUserModal: React.FC<Props> = ({
   };
 
   const handlesubmit = async () => {
-    handleAfterAuthData();
+    
     await AsyncStorage.removeItem("USER_INFO");
     await AsyncStorage.removeItem(ACCESS_TOKEN);
+    handleAfterAuthData();
     navigation.replace("SignIn");
   };
 

@@ -793,7 +793,6 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   ]);
   const [AfterAuthActionNavigation, setAfterAuthActionNavigation] =
     useState(false);
-  console.log(authData,'AmirALi')
   const handleNavigation = useCallback(() => {
     (async () => {
       const userInfo = await AsyncStorage.getItem("USER_INFO");
