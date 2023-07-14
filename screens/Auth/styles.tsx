@@ -272,6 +272,12 @@ export const styles = StyleSheet.create({
     textAlign: "center",
     textDecorationLine: "underline",
   },
+  notLaFlow: {
+    flexDirection: "row",
+    alignSelf: "center",
+    marginHorizontal: 26,
+    marginTop: 40,
+  },
   LaAddressSubTitlesocial: {
     ...Typography.Bodyregular,
     textDecorationLine: "underline",
@@ -378,7 +384,7 @@ export const styles = StyleSheet.create({
     justifyContent: "space-evenly",
     backgroundColor: Colors.warmNeutralGround,
     flexGrow: 1,
-    paddingTop: 40,
+    paddingTop: 20,
   },
   ImageContainer: {
     width: "100%",
@@ -387,7 +393,7 @@ export const styles = StyleSheet.create({
   },
   LanguageContainer: {
     marginHorizontal: 26,
-    marginTop: 60,
+    marginTop: 50,
   },
   LogoDefault: {
     height: 80,
@@ -517,7 +523,6 @@ export const styles = StyleSheet.create({
     justifyContent: "center",
   },
   dropdownContainer: {
-    marginTop: 80,
     width: "90%",
     justifyContent: "center",
     alignSelf: "center",
@@ -529,27 +534,23 @@ export const styles = StyleSheet.create({
     shadowRadius: 2,
     elevation: 2,
     flexDirection: "row",
-    paddingVertical: 10,
+    paddingVertical: 5,
+    zIndex: 1,
+    position: "absolute",
+    marginTop: 210,
   },
-  dropdownItemContainer: {
+  itemText: { color: "#222" },
+  textInputContainer: {
+    padding: 12,
+    color: Colors.black,
+    ...Typography.ButtonCopy,
+  },
+  itemContainer: {
     shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
     shadowRadius: 2,
     elevation: 2,
     maxHeight: 120,
-  },
-  itemTextDropdown: {
-    color: "#222",
-  },
-  ItemstyleDropdown: {
-    padding: 10,
-  },
-  ContainerDrop: {
-    width: 300,
-  },
-  textInputdropdown: {
-    padding: 22,
-    borderBottomWidth: 1,
   },
 });
 
