@@ -722,6 +722,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         trackItem: deepLinkData,
       });
     }
+    console.log(authData,global.afterAuth)
     if (authData?.actionId && global.afterAuth===false) {
       if (authData?.screenName === "HomeScreen") {
         global.afterAuth = true;
@@ -734,8 +735,10 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
       }
     }
     if (route?.params?.screen) {
+      setAuthData(null)
       navigation.navigate("Home")
     } else {
+      setAuthData(null)
       navigation.goBack();
     }
   };

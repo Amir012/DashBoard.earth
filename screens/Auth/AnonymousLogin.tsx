@@ -76,9 +76,10 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
         analytics.track("user_neighborhood", {
           neighborhood: item?.neighborhood,
         });
-        analytics.getPeople().set({
-          neighborhood: item?.neighborhood,
-        });
+        analytics.identify(item?.neighborhood);
+        // analytics.getPeople().set({
+        //   neighborhood: item?.neighborhood,
+        // });
         const accessToken = result?.data?.login?.apiToken?.accessToken;
         const userId = result?.data?.login?.apiToken?.userId;
         if (accessToken && userId) {
