@@ -813,7 +813,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
             setTrackExist(true);
           }
           setAuthData(null);
-        } else if (authData?.screenName === "ActionFirstScreen") {
+        } else if (authData?.screenName === "ActionFirstScreen"|| authData?.screenName ==="PathDiscoverScreen") {
           navigation.navigate("ActionFirstScreen");
         } else if (authData?.orgId) {
           navigation.navigate("LocalPartners");

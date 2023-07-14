@@ -19,7 +19,7 @@ interface Props {
   actionSelected: any;
   route: any;
   meTabClick:any;
-  ViewAll:any;
+  viewall:any;
 }
 const DefaultUserModal: React.FC<Props> = ({
   isVisible,
@@ -29,7 +29,7 @@ const DefaultUserModal: React.FC<Props> = ({
   actionSelected,
   route,
   meTabClick,
-  ViewAll,
+  viewall,
 }) => {
   const [anonymousUser, setanonymousUser] = useState<any>();
   const language = useRecoilValue(LanguageData);
@@ -41,7 +41,6 @@ const DefaultUserModal: React.FC<Props> = ({
       setanonymousUser(userInfo);
     })();
   }, [anonymousUser]);
-
   const handleNavigate = async () => {
     analytics.track("sign_up_modal_create_account_tapped", {
       previous_screen: global.modal_previous_screen,
@@ -66,7 +65,7 @@ const DefaultUserModal: React.FC<Props> = ({
       })
     }
     else{
-      if(ViewAll===true){
+      if(viewall===true){
         setAfterAuthData({
           orgId:"",
           actionId:"",
@@ -74,28 +73,31 @@ const DefaultUserModal: React.FC<Props> = ({
           screenName:"PathDiscoverScreen",
         })
       }
-      if (global.navigation_tap === "LocalPartners") {
-        setAfterAuthData({
-          orgId: route?.params?.param?.ownerId,
-          actionId: "",
-          trackId: route?.params?.trackId || route?.params?.param?.id,
-          screenName: "LocalPartners",
-        });
-      } else if (global.navigation_tap === "ActionFirstScreen") {
-        setAfterAuthData({
-          orgId: route?.params?.param?.ownerId,
-          actionId: route?.params?.id,
-          trackId: route?.params?.trackId || route?.params?.param?.id,
-          screenName: "ActionFirstScreen",
-        });
-      } else if (global.navigation_tap === "HomeScreen") {
-        setAfterAuthData({
-          orgId: route?.params?.orgId || "",
-          actionId: route?.params?.id,
-          trackId: route?.params?.trackId || route?.params?.param?.id,
-          screenName: "HomeScreen",
-        });
+      else{
+        if (global.navigation_tap === "LocalPartners") {
+          setAfterAuthData({
+            orgId: route?.params?.param?.ownerId,
+            actionId: "",
+            trackId: route?.params?.trackId || route?.params?.param?.id,
+            screenName: "LocalPartners",
+          });
+        } else if (global.navigation_tap === "ActionFirstScreen") {
+          setAfterAuthData({
+            orgId: route?.params?.param?.ownerId,
+            actionId: route?.params?.id,
+            trackId: route?.params?.trackId || route?.params?.param?.id,
+            screenName: "ActionFirstScreen",
+          });
+        } else if (global.navigation_tap === "HomeScreen") {
+          setAfterAuthData({
+            orgId: route?.params?.orgId || "",
+            actionId: route?.params?.id,
+            trackId: route?.params?.trackId || route?.params?.param?.id,
+            screenName: "HomeScreen",
+          });
+        }
       }
+      
     }
   };
 
