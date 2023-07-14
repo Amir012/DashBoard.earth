@@ -384,7 +384,7 @@ export const styles = StyleSheet.create({
     justifyContent: "space-evenly",
     backgroundColor: Colors.warmNeutralGround,
     flexGrow: 1,
-    paddingTop: 40,
+    paddingTop: 20,
   },
   ImageContainer: {
     width: "100%",
@@ -393,7 +393,7 @@ export const styles = StyleSheet.create({
   },
   LanguageContainer: {
     marginHorizontal: 26,
-    marginTop: 60,
+    marginTop: 50,
   },
   LogoDefault: {
     height: 80,
@@ -534,7 +534,7 @@ export const styles = StyleSheet.create({
     shadowRadius: 2,
     elevation: 2,
     flexDirection: "row",
-    paddingVertical: 10,
+    paddingVertical: 5,
     zIndex: 1,
     position: "absolute",
     marginTop: 210,

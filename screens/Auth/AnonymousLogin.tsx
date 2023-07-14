@@ -106,13 +106,6 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
     setSelectedLocation(text);
   };
 
-  const [selectedItems, setSelectedItems] = useState([]);
-
-  // const handleRemoveItem = (item, index) => {
-  //   const updatedItems = selectedItems.filter((item) => item.id !== item.id);
-  //   setSelectedItems(updatedItems);
-  // };
-
   const handleNonResident = () => {
     analytics.track("onboarding_not_an_LA_resident_clicked");
     Segment?.cio?.trackAnonymous({
@@ -197,7 +190,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
                 padding: 12,
                 color: Colors.black,
                 ...Typography.ButtonCopy,
-                borderBottomWidth: isDropdownActive && 0.2,
+                borderBottomWidth: isDropdownActive ? 0.2 : 0,
               },
 
               // onTextChange: (text) => Alert.alert(text),
