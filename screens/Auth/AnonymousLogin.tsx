@@ -102,6 +102,24 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
     setIsDropdownActive(item);
   };
 
+  const handleTextChange = (text: any) => {
+    setSelectedLocation(text);
+  };
+
+  const [selectedItems, setSelectedItems] = useState([]);
+
+  // const handleRemoveItem = (item, index) => {
+  //   const updatedItems = selectedItems.filter((item) => item.id !== item.id);
+  //   setSelectedItems(updatedItems);
+  // };
+
+  const handleNonResident = () => {
+    analytics.track("onboarding_not_an_LA_resident_clicked");
+    Segment?.cio?.trackAnonymous({
+      name: "onboarding_not_an_LA_resident_clicked",
+    });
+    navigation.navigate("OnboardingCityScreen", { key: "NonLA" });
+  };
   return (
     <View style={styles.containerSignupSocialEmail}>
       <View>
@@ -146,63 +164,68 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
           ]}
         >
           {!isDropdownActive && (
-            <Icon
-              name="search"
-              size={20}
-              color={Colors.iconGray}
-              style={{ paddingHorizontal: 30 }}
-            />
+            <View style={{ position: "absolute", left: 20 }}>
+              <Icon
+                name="search"
+                size={20}
+                color={Colors.iconGray}
+                style={{}}
+              />
+            </View>
           )}
-
           <SearchableDropdown
-            onTextChange={(text: any) => setSelectedLocation(text)}
             onItemSelect={(item: any) => handleSignin(item)}
-            selectedItems={selectedLocation}
-            containerStyle={styles.ContainerDrop}
-            textInputStyle={{
-              padding: 12,
-              color: Colors.black,
-              ...Typography.ButtonCopy,
+            containerStyle={{
+              padding: 5,
+              width: isDropdownActive ? 300 : 200,
             }}
-            itemStyle={styles.ItemstyleDropdown}
-            itemTextStyle={styles.itemTextDropdown}
-            itemsContainerStyle={styles.dropdownItemContainer}
+            selectedItems={selectedLocation}
+            itemTextStyle={styles.itemText}
             items={LA}
-            placeholder="Find your neighborhood"
+            defaultIndex={2}
+            textInputStyle={styles.textInputContainer}
+            itemsContainerStyle={styles.itemContainer}
+            itemStyle={{
+              padding: 10,
+            }}
+            resetValue={false}
             placeholderTextColor={Colors.black}
+            textInputProps={{
+              placeholder: "Find your neighborhood",
+              underlineColorAndroid: "transparent",
+              style: {
+                padding: 12,
+                color: Colors.black,
+                ...Typography.ButtonCopy,
+                borderBottomWidth: isDropdownActive && 0.2,
+              },
+
+              // onTextChange: (text) => Alert.alert(text),
+            }}
             underlineColorAndroid="transparent"
             onFocus={() => adressDropdownEfact(true)}
             onBlur={() => adressDropdownEfact(false)}
+            listProps={{
+              nestedScrollEnabled: true,
+            }}
           />
         </View>
-        <TouchableOpacity
-          onPress={() => {
-            navigation.navigate("SignIn", { backIcon: true });
-          }}
-          activeOpacity={0.6}
-          style={styles.loginButton}
-        >
-          <View
-            style={{
-              flexDirection: "row",
-            }}
+
+        <View style={{ zIndex: 0, top: 120 }}>
+          <TouchableOpacity
+            style={styles.notLaFlow}
+            onPress={handleNonResident}
           >
-            <Text style={{ ...Typography.hyperLinkSmall }}>
-              {`${LanguageTranslation(
-                "ONBOARDING_WELCOME_SIGNED_UP",
-                language
-              )} `}
-            </Text>
-            <View
-              style={[
-                styles.login_link_AnonymousUser_modal,
-                { marginTop: Platform.OS === "android" ? -2 : 0 },
-              ]}
+            <Text
+              style={{
+                ...Typography.Bodyregular,
+              }}
             >
-              <Text>{LanguageTranslation("LOG_IN", language)}</Text>
-            </View>
-          </View>
-        </TouchableOpacity>
+              Don't Live in LA?
+            </Text>
+            <Text style={{ textDecorationLine: "underline" }}> Click here</Text>
+          </TouchableOpacity>
+        </View>
       </View>
       <View
         style={{

@@ -272,6 +272,12 @@ export const styles = StyleSheet.create({
     textAlign: "center",
     textDecorationLine: "underline",
   },
+  notLaFlow: {
+    flexDirection: "row",
+    alignSelf: "center",
+    marginHorizontal: 26,
+    marginTop: 40,
+  },
   LaAddressSubTitlesocial: {
     ...Typography.Bodyregular,
     textDecorationLine: "underline",
@@ -517,7 +523,6 @@ export const styles = StyleSheet.create({
     justifyContent: "center",
   },
   dropdownContainer: {
-    marginTop: 80,
     width: "90%",
     justifyContent: "center",
     alignSelf: "center",
@@ -530,26 +535,22 @@ export const styles = StyleSheet.create({
     elevation: 2,
     flexDirection: "row",
     paddingVertical: 10,
+    zIndex: 1,
+    position: "absolute",
+    marginTop: 210,
   },
-  dropdownItemContainer: {
+  itemText: { color: "#222" },
+  textInputContainer: {
+    padding: 12,
+    color: Colors.black,
+    ...Typography.ButtonCopy,
+  },
+  itemContainer: {
     shadowColor: "#000",
     shadowOffset: { width: 0, height: 2 },
     shadowRadius: 2,
     elevation: 2,
     maxHeight: 120,
-  },
-  itemTextDropdown: {
-    color: "#222",
-  },
-  ItemstyleDropdown: {
-    padding: 10,
-  },
-  ContainerDrop: {
-    width: 300,
-  },
-  textInputdropdown: {
-    padding: 22,
-    borderBottomWidth: 1,
   },
 });
 
