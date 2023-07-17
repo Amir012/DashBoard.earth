@@ -110,7 +110,6 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
       },
     });
   };
-
   const getTracksAndActions = (datagsIs: any) => {
     getTracksAndActionsByDataTags({
       variables: {
@@ -296,11 +295,18 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
             <Text
               style={styles.seeall}
               onPress={() => {
+<<<<<<< Updated upstream
                 if(anonymousUser){
                   setViewAll(true);
                   setmeTabModal(true);
                 }
                 else{
+=======
+                if (anonymousUser) {
+                  setmeTabModal(true);
+                  setViewAll(true);
+                } else {
+>>>>>>> Stashed changes
                   navigation.navigate("PathDiscoverScreen", {
                     switchTab: true,
                   });
