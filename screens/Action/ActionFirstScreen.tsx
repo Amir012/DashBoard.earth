@@ -50,7 +50,7 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
   const [afterAuthTrack, setAfterAuthTrack] = useState(false);
   const [trackExist, setTrackExist] = useState(false);
   const [meTabModal, setmeTabModal] = useState(false);
-  const [ViewAll,setViewAll]=useState(false);
+  const [ViewAll, setViewAll] = useState(false);
   const setAuthData = useSetRecoilState(afterAuthDataState);
   const userSavedLocationWithBound = useRecoilValue<any>(
     UserSavedLocationWithBound
@@ -240,8 +240,7 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
               setAfterAuthTrack(true);
             }
           });
-        }
-        else if(authData?.screenName==="PathDiscoverScreen"){
+        } else if (authData?.screenName === "PathDiscoverScreen") {
           setAuthData(null);
         }
       }
@@ -295,18 +294,10 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
             <Text
               style={styles.seeall}
               onPress={() => {
-<<<<<<< Updated upstream
-                if(anonymousUser){
-                  setViewAll(true);
-                  setmeTabModal(true);
-                }
-                else{
-=======
                 if (anonymousUser) {
                   setmeTabModal(true);
                   setViewAll(true);
                 } else {
->>>>>>> Stashed changes
                   navigation.navigate("PathDiscoverScreen", {
                     switchTab: true,
                   });
