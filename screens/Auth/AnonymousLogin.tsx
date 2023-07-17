@@ -195,7 +195,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
                 resetValue={true}
                 placeholderTextColor={Colors.black}
                 textInputProps={{
-                  placeholder: "Find your neighborhood",
+                  placeholder:LanguageTranslation("ONBOARDING_FIND_YOUR_NEIGHBORHOOD", language) || "Find your neighborhood",
                   underlineColorAndroid: "transparent",
                   style: {
                     paddingVertical: 15,
@@ -223,11 +223,11 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
                     ...Typography.Bodyregular,
                   }}
                 >
-                  Don't Live in LA?
+                  {LanguageTranslation("ONBOARDING_NOT_AN_LA_RESIDENT",language)||
+                  "Don't live in LA?"}
                 </Text>
                 <Text style={{ textDecorationLine: "underline" }}>
-                  {" "}
-                  Click here
+                  {LanguageTranslation("ONBOARDING_NOT_AN_LA_RESIDENT_CLICK_HERE",language)||"Click here"}
                 </Text>
               </TouchableOpacity>
             </View>
