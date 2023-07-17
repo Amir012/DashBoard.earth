@@ -50,7 +50,7 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
   const [afterAuthTrack, setAfterAuthTrack] = useState(false);
   const [trackExist, setTrackExist] = useState(false);
   const [meTabModal, setmeTabModal] = useState(false);
-  const [ViewAll,setViewAll]=useState(false);
+  const [ViewAll, setViewAll] = useState(false);
   const setAuthData = useSetRecoilState(afterAuthDataState);
   const userSavedLocationWithBound = useRecoilValue<any>(
     UserSavedLocationWithBound
@@ -110,7 +110,6 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
       },
     });
   };
-
   const getTracksAndActions = (datagsIs: any) => {
     getTracksAndActionsByDataTags({
       variables: {
@@ -241,8 +240,7 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
               setAfterAuthTrack(true);
             }
           });
-        }
-        else if(authData?.screenName==="PathDiscoverScreen"){
+        } else if (authData?.screenName === "PathDiscoverScreen") {
           setAuthData(null);
         }
       }
@@ -296,11 +294,10 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
             <Text
               style={styles.seeall}
               onPress={() => {
-                if(anonymousUser){
-                  setViewAll(true);
+                if (anonymousUser) {
                   setmeTabModal(true);
-                }
-                else{
+                  setViewAll(true);
+                } else {
                   navigation.navigate("PathDiscoverScreen", {
                     switchTab: true,
                   });

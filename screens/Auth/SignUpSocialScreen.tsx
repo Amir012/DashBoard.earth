@@ -359,6 +359,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
       setFirstName(userInfo?.user?.givenName || "");
       setLastName(userInfo?.user?.familyName || "");
       setEmail(userInfo?.user?.email || "");
+
       socialRegister({
         variables: {
           email: userInfo?.user?.email,
@@ -518,7 +519,6 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
                 name: userData?.getCurrentUser?.userSetting?.firstName,
                 email: email,
               });
-
               navigation.reset({
                 index: 0,
                 routes: [{ name: "Root" }],

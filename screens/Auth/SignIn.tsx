@@ -44,7 +44,6 @@ import {
   AVAILABLE_PATH,
   GET_USER_EMAIL,
   GET_USER_LOCATION,
-  GET_USER_SETTING_ID,
 } from "modules/Program";
 import CustomForgotButton from "./component/CustomForgotButton";
 import TitleText from "components/TitleText";
@@ -65,12 +64,7 @@ import {
   AppEventsLogger,
 } from "react-native-fbsdk-next";
 import LoadingButton from "components/LoadinButton";
-import {
-  CREATE_MEMBERSHIP_MUTATION,
-  GET_ORGANIZATION,
-  UPDATE_USER_SETTINGS,
-  UPDATE_USER_SETTINGS_NEIGHBORHOOD,
-} from "modules/Actions";
+import { CREATE_MEMBERSHIP_MUTATION, GET_ORGANIZATION } from "modules/Actions";
 import { actionItemAnalytics } from "./component/AnalyticsFunction";
 import global from "../../services/global";
 import { Ionicons } from "@expo/vector-icons";
@@ -109,12 +103,6 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const [availablePath, { data: availAblePartnerTrack }] = useLazyQuery(
     AVAILABLE_PATH,
-    {
-      fetchPolicy: "network-only",
-    }
-  );
-  const [GET_USERSETTING_ID, { data: uer_stetting_id }] = useLazyQuery(
-    GET_USER_SETTING_ID,
     {
       fetchPolicy: "network-only",
     }
@@ -219,37 +207,8 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
     }
     signUpEvent("sign_in_with_clicked", "Email");
     setSourceLogin("Email");
-    skipLoction();
     login({ variables: { email, password } });
   }, [email, password]);
-  const [UpdateUserSetting] = useMutation(UPDATE_USER_SETTINGS_NEIGHBORHOOD);
-  const location = {
-    type: "Point",
-    coordinates: ["34.481777", "-118.89"],
-  };
-
-  const skipLoction = async () => {
-    const userID = await AsyncStorage.getItem("USER_ID");
-    const lat = await AsyncStorage.getItem("LAT");
-    const lng = await AsyncStorage.getItem("LNG");
-    GET_USERSETTING_ID({
-      variables: {
-        userId: userID,
-      },
-    });
-    UpdateUserSetting({
-      variables: {
-        location: {
-          type: "Point",
-          coordinates: [lat, lng],
-        },
-        userId: userID,
-        id: uer_stetting_id?.userSettings?.nodes[0]?.id,
-      },
-    }).then((response) => {
-      getUserLocation({ variables: { userId: userID } });
-    });
-  };
 
   useEffect(() => {
     if (
@@ -431,10 +390,7 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
       }
       setLoading(false);
       global.onBoardingNotification === true;
-      navigation.reset({
-        index: 0,
-        routes: [{ name: "Root" }],
-      });
+      navigation.replace("Root");
     }
   }, [availAblePartnerTrack]);
 
@@ -603,6 +559,12 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
         await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
         await AsyncStorage.setItem("USER_ID", userId);
         await AsyncStorage.setItem("USER_EMAIL", userEmail);
+        const lat = await AsyncStorage.getItem("LAT");
+        const lng = await AsyncStorage.getItem("LNG");
+        const selectedLocation = {
+          type: "Point",
+          coordinates: [lat, lng],
+        };
         client.writeQuery({
           query: USER_ID,
           data: { getCurrentUserId: userId },
@@ -618,6 +580,7 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
                 displayName: displayName || "",
                 firstName: firstName || "",
                 lastName: lastName || "",
+                location: selectedLocation,
               },
             }).then(async (res: any) => {
               analytics.identify(userId);
@@ -642,10 +605,6 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
                 name: userData?.getCurrentUser?.userSetting?.firstName,
                 email: email,
               });
-              // navigation.replace("WelcomeScreen", {
-              //   Previous_Screen: "LAWin",
-              //   userSettingId: res?.data?.createUserSetting?.userSetting?.id,
-              // });
               navigation.reset({
                 index: 0,
                 routes: [{ name: "Root" }],
@@ -659,10 +618,7 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
               email: email,
             });
             await AsyncStorage.setItem("ADDRESS", "false");
-            navigation.reset({
-              index: 0,
-              routes: [{ name: "Root" }],
-            });
+            navigation.replace("Root");
           }
         }
       }

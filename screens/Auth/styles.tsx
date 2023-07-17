@@ -381,7 +381,7 @@ export const styles = StyleSheet.create({
   },
   //SignupSocialEmail
   containerSignupSocialEmail: {
-    justifyContent: "space-evenly",
+    // justifyContent: "space-evenly",
     backgroundColor: Colors.warmNeutralGround,
     flexGrow: 1,
     paddingTop: 20,
