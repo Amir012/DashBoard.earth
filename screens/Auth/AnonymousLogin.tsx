@@ -77,6 +77,12 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
         Segment?.cio?.trackAnonymous({
           name: "get_started_clicked",
         });
+        Segment?.cio?.trackAnonymous({
+          name: "user_neighborhood",
+          data: {
+            neighborhood: item?.neighborhood,
+          },
+        });
         analytics.track("user_neighborhood", {
           neighborhood: item?.neighborhood,
         });

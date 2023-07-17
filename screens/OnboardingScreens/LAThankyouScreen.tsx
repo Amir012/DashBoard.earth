@@ -39,6 +39,7 @@ const LAThankYouScreen: React.FC<Props> = ({ navigation, route }) => {
     <View style={styles.LaThankyouMain}>
       <ImageBackground
         style={styles.LaThankyouImg}
+        resizeMode="stretch"
         source={require("../../assets/images/OnboardingThankyouBackground.png")}
       >
         <TouchableOpacity
@@ -53,9 +54,6 @@ const LAThankYouScreen: React.FC<Props> = ({ navigation, route }) => {
         </TouchableOpacity>
         <Text style={styles.LaThankyouTitle}>
           {LanguageTranslation("NON_RESIDENT_COMPLETION_TITLE", language)}
-        </Text>
-        <Text style={styles.LaThankyouDes}>
-          {LanguageTranslation("NON_RESIDENT_COMPLETION_SUB_TITLE", language)}
         </Text>
         <Text style={styles.LaThankyouDetail}>
           {LanguageTranslation("NON_RESIDENT_COMPLETION_TEXT", language)}
