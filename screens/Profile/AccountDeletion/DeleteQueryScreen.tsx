@@ -41,11 +41,12 @@ const DeleteQueryScreen: React.FC<Props> = ({ navigation }) => {
       client.resetStore();
       resetList();
       // analytics.track("logout", { "logged in": false });
+      analytics.track("account_deleted");
       Segment?.cio?.track(userId, {
         name: "account_deleted",
       });
       analytics.reset();
-      analytics.track("account_deleted");
+      
       // Segment.reset();
     });
   }, []);

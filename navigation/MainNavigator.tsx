@@ -408,7 +408,8 @@ export const MainNavigation = ({ navigation }) => {
                   )}
                 </>
               ) : (
-                <WelcomeScreen {...{ navigation }} />
+                <BottomTabNavigator {...{ navigation }} />
+                // <WelcomeScreen {...{ navigation }} />
               )}
             </>
           )}

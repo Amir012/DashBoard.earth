@@ -73,11 +73,13 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
       },
     })
       .then(async (result) => {
+        const accessToken = result?.data?.login?.apiToken?.accessToken;
+        const userId = result?.data?.login?.apiToken?.userId;
         analytics.track("get_started_clicked");
         Segment?.cio?.trackAnonymous({
           name: "get_started_clicked",
         });
-        Segment?.cio?.trackAnonymous({
+        Segment?.cio?.track(userId,{
           name: "user_neighborhood",
           data: {
             neighborhood: item?.neighborhood,
@@ -86,11 +88,13 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
         analytics.track("user_neighborhood", {
           neighborhood: item?.neighborhood,
         });
+        Segment?.cio?.identify(userId, {
+          email:'Joris+1001@dashboard.earth',
+          neighborhood: item?.neighborhood,
+        });
         analytics.getPeople().set({
           neighborhood: item?.neighborhood,
         });
-        const accessToken = result?.data?.login?.apiToken?.accessToken;
-        const userId = result?.data?.login?.apiToken?.userId;
         if (accessToken && userId) {
           setUserId(userId);
           await AsyncStorage.setItem("LAT", item?.coords?.lat);
@@ -192,7 +196,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
                 itemStyle={{
                   padding: 10,
                 }}
-                resetValue={true}
+                resetValue={false}
                 placeholderTextColor={Colors.black}
                 textInputProps={{
                   placeholder:LanguageTranslation("ONBOARDING_FIND_YOUR_NEIGHBORHOOD", language) || "Find your neighborhood",

@@ -495,12 +495,14 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
                   ) : (
                     <Input
                       label={
-                        selectedAddress
+                        selectedAddress === "undefined"
                           ? selectedAddress
-                          : LanguageTranslation("STREET_ADDRESS", language)
+                          : LanguageTranslation("STREET_ADDRESS", language) || "Street Address"
                       }
                       inputStyle={styles.input}
-                      value={selectedAddress}
+                      value={selectedAddress === "undefined"
+                        ? selectedAddress 
+                        : "Please Select a location"}
                       onFocus={() => setFocus(true)}
                     />
                   )}
