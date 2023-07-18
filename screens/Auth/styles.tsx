@@ -536,8 +536,7 @@ export const styles = StyleSheet.create({
     flexDirection: "row",
     paddingVertical: 5,
     zIndex: 1,
-    position: "absolute",
-    marginTop: 210,
+    marginTop: 30,
   },
   itemText: { color: "#222" },
   textInputContainer: {
@@ -548,6 +547,7 @@ export const styles = StyleSheet.create({
   },
   itemContainer: {
     elevation: 2,
+    marginTop: 5,
     maxHeight: 120,
   },
 });

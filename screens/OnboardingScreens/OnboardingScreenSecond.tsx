@@ -78,8 +78,8 @@ const OnboardingScreenSecond: React.FC<Props> = ({ navigation }) => {
             keyExtractor={(item: { id: string }) => item.id}
             renderItem={({ item }: any) => (
               <View style={styles.flatContainer}>
-                <Image source={item.image} style={styles.flatImage} />
-                <Text style={styles.flatText }>{item.name}</Text>
+                <Image source={item?.image} style={styles.flatImage} />
+                <Text style={styles.flatText }>{item?.name}</Text>
               </View>
             )}
           />

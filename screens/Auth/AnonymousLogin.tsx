@@ -113,9 +113,6 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
         console.error(error);
       });
   };
-  const adressDropdownEfact = (item: boolean) => {
-    setIsDropdownActive(item);
-  };
 
   const handleNonResident = () => {
     analytics.track("onboarding_not_an_LA_resident_clicked");
@@ -159,7 +156,14 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
             />
           </View>
           <View>
-            <View style={styles.textView}>
+            <View
+              style={[
+                styles.textView,
+                {
+                  marginTop: Dimensions.get("window").height < 800 ? 40 : 60,
+                },
+              ]}
+            >
               <Text style={styles.WelcomeText}>
                 {LanguageTranslation("ONBOARDING_WELCOME_TITLE", language) ||
                   "Welcome to Dashboard.Earth"}
@@ -182,7 +186,26 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
               {!isDropdownActive && (
                 <View
                   style={{
-                    padding: 20,
+                    position: "absolute",
+                    start: 0,
+                    paddingTop: 22,
+                    paddingBottom: 20,
+                    paddingHorizontal: 20,
+                    alignSelf: "flex-start",
+                  }}
+                >
+                  <Icon name="search" size={20} color={Colors.black} />
+                </View>
+              )}
+
+              {isDropdownActive && locationItem?.length <= 0 && (
+                <View
+                  style={{
+                    position: "absolute",
+                    start: 0,
+                    paddingTop: 22,
+                    paddingHorizontal: 20,
+                    alignSelf: "flex-start",
                   }}
                 >
                   <Icon name="search" size={20} color={Colors.black} />
@@ -192,7 +215,8 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
               <SearchableDropdown
                 onItemSelect={(item: any) => handleSignin(item)}
                 containerStyle={{
-                  padding: 5,
+                  paddingHorizontal: 20,
+                  paddingTop: 5,
                   flex: 1,
                 }}
                 selectedItems={selectedLocation}
@@ -200,23 +224,19 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
                 items={LA}
                 textInputStyle={styles.textInputContainer}
                 itemsContainerStyle={styles.itemContainer}
-                placeholder={
-                  LanguageTranslation(
-                    "ONBOARDING_FIND_YOUR_NEIGHBORHOOD",
-                    language
-                  ) || "Find your neighborhood"
-                }
                 itemStyle={{
-                  padding: 10,
+                  paddingVertical: 5,
+                  paddingHorizontal: 0,
                 }}
                 resetValue={false}
                 placeholderTextColor={Colors.black}
                 textInputProps={{
-                  placeholder:
-                    LanguageTranslation(
-                      "ONBOARDING_FIND_YOUR_NEIGHBORHOOD",
-                      language
-                    ) || "Find your neighborhood",
+                  placeholder: !isDropdownActive
+                    ? LanguageTranslation(
+                        "ONBOARDING_FIND_YOUR_NEIGHBORHOOD",
+                        language
+                      )
+                    : "",
                   underlineColorAndroid: "transparent",
                   style: {
                     paddingVertical: 15,
@@ -224,12 +244,13 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
                     ...Typography.ButtonCopy,
                     borderBottomWidth: isDropdownActive ? 0.2 : 0,
                     width: "100%",
-                    paddingHorizontal: 10,
+                    paddingHorizontal:
+                      isDropdownActive && locationItem?.length <= 0 ? 30 : 0,
                   },
                 }}
                 underlineColorAndroid="transparent"
-                onFocus={() => adressDropdownEfact(true)}
-                onBlur={() => adressDropdownEfact(false)}
+                onFocus={() => setIsDropdownActive(true)}
+                onBlur={() => setIsDropdownActive(false)}
                 onChangeText={(text: any) => setLocationItem(text)}
                 listProps={{
                   nestedScrollEnabled: true,
@@ -237,37 +258,36 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
               />
             </View>
 
-            <View style={{ zIndex: 0, top: 120 }}>
-              <TouchableOpacity
-                style={styles.notLaFlow}
-                onPress={handleNonResident}
+            <TouchableOpacity
+              style={styles.notLaFlow}
+              onPress={handleNonResident}
+            >
+              <Text
+                style={{
+                  ...Typography.Bodyregular,
+                }}
               >
-                <Text
-                  style={{
-                    ...Typography.Bodyregular,
-                  }}
-                >
-                  {LanguageTranslation(
-                    "ONBOARDING_NOT_AN_LA_RESIDENT",
-                    language
-                  ) || "Don't live in LA?"}
-                </Text>
-                <Text style={{ textDecorationLine: "underline" }}>
-                  {LanguageTranslation(
-                    "ONBOARDING_NOT_AN_LA_RESIDENT_CLICK_HERE",
-                    language
-                  ) || "Click here"}
-                </Text>
-              </TouchableOpacity>
-            </View>
+                {LanguageTranslation(
+                  "ONBOARDING_NOT_AN_LA_RESIDENT",
+                  language
+                ) || "Don't live in LA ?"}
+              </Text>
+              <Text style={{ textDecorationLine: "underline" }}>
+                {" "}
+                {LanguageTranslation(
+                  "ONBOARDING_NOT_AN_LA_RESIDENT_CLICK_HERE",
+                  language
+                ) || "Click here"}
+              </Text>
+            </TouchableOpacity>
           </View>
           <View
             style={{
-              marginTop: Dimensions.get("window").height > 800 ? 155 : 0,
-              zIndex: -1,
               height: 300,
               width: "100%",
               flex: 1,
+              position: "absolute",
+              bottom: 0,
               justifyContent: "flex-end",
             }}
           >
