@@ -135,14 +135,14 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
     let paddingHorizontal = 0;
     if (locationItem?.length <= 0) {
       if (!isDropdownActive && selectedLocation) {
-        paddingHorizontal = 35;
+        paddingHorizontal = 45;
         return;
       }
-      paddingHorizontal = 35;
+      paddingHorizontal = 45;
     } else if (selectedLocation) {
-      paddingHorizontal = 35;
+      paddingHorizontal = 45;
     } else if (!isDropdownActive && locationItem?.length > 0) {
-      paddingHorizontal = 35;
+      paddingHorizontal = 45;
     }
     return paddingHorizontal;
   };
@@ -215,6 +215,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
                 <View
                   style={{
                     position: "absolute",
+                    zIndex:0,
                     start: 0,
                     paddingTop: 22,
                     paddingBottom: 20,
@@ -243,8 +244,8 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
               <SearchableDropdown
                 onItemSelect={(item: any) => handleSignin(item)}
                 containerStyle={{
-                  paddingHorizontal: 20,
-                  paddingTop: 5,
+                  paddingHorizontal: isDropdownActive && 20,
+                  paddingTop: Platform.OS === 'android' ? 0 : 5,
                   flex: 1,
                 }}
                 selectedItems={selectedLocation}
@@ -296,6 +297,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
               <Text
                 style={{
                   ...Typography.Bodyregular,
+                  alignSelf:'center'
                 }}
               >
                 {LanguageTranslation(
