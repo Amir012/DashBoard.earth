@@ -261,7 +261,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
                 textInputProps={{
                   placeholder: !isDropdownActive
                     ? LanguageTranslation(
-                        "ONBOARDING_FIND_YOUR_NEIGHBORHOOD",
+                        "ONBOARDING_FIND_YOUR_NEIGHBOURHOOD",
                         language
                       )
                     : "",
