@@ -246,7 +246,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
                 containerStyle={{
                   paddingHorizontal: isDropdownActive ? 20 : 0,
                   paddingTop: Platform.OS === 'android' ? 0 : 5,
-                  flex: 1,
+                  flex: !isDropdownActive ? 0 : 1
                 }}
                 selectedItems={selectedLocation}
                 itemTextStyle={styles.itemText}
