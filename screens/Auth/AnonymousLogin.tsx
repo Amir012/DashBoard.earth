@@ -244,7 +244,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
               <SearchableDropdown
                 onItemSelect={(item: any) => handleSignin(item)}
                 containerStyle={{
-                  paddingHorizontal: isDropdownActive && 20,
+                  paddingHorizontal: isDropdownActive ? 20 : 0,
                   paddingTop: Platform.OS === 'android' ? 0 : 5,
                   flex: 1,
                 }}
