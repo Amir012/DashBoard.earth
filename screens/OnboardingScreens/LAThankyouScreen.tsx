@@ -55,17 +55,23 @@ const LAThankYouScreen: React.FC<Props> = ({ navigation, route }) => {
         <Text style={styles.LaThankyouTitle}>
           {LanguageTranslation("NON_RESIDENT_COMPLETION_TITLE", language)}
         </Text>
-        <View style={{marginTop:'35%',alignItems:'center',justifyContent:'center'}}>
-        <Text style={styles.LaThankyouDetail}>
-          {LanguageTranslation("NON_RESIDENT_COMPLETION_TEXT", language)}
-        </Text>
-        <Button
-          onPress={handleNext}
-          style={styles.LaThankyouBtn}
-          labelStyle={styles.LaThankyouBtnText}
-          type="primary"
-          label={LanguageTranslation("TAKE_SURVEY", language)}
-        />
+        <View
+          style={{
+            marginTop: "35%",
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
+          <Text style={styles.LaThankyouDetail}>
+            {LanguageTranslation("NON_RESIDENT_COMPLETION_TEXT", language)}
+          </Text>
+          <Button
+            onPress={handleNext}
+            style={styles.LaThankyouBtn}
+            labelStyle={styles.LaThankyouBtnText}
+            type="primary"
+            label={LanguageTranslation("TAKE_SURVEY", language)}
+          />
         </View>
       </ImageBackground>
     </View>

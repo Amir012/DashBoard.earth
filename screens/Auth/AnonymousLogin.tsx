@@ -39,6 +39,8 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
   const [defaultLanguage, setDefaultLanguage] = useState();
   const [selectedLocation, setSelectedLocation] = useState();
   const [isDropdownActive, setIsDropdownActive] = useState(false);
+  const [locationItem, setLocationItem] = useState("");
+
   const language = useRecoilValue(LanguageData);
   const setUserId = useSetRecoilState(LoggedInUserId);
   const { Segment } = useSegment();
@@ -63,7 +65,6 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
 
   const handleSignin = (item: any) => {
     setSelectedLocation(item);
-    adressDropdownEfact(false);
     setAuthData(null);
     global.afterAuth = false;
     login({
@@ -79,7 +80,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
         Segment?.cio?.trackAnonymous({
           name: "get_started_clicked",
         });
-        Segment?.cio?.track(userId,{
+        Segment?.cio?.track(userId, {
           name: "user_neighborhood",
           data: {
             neighborhood: item?.neighborhood,
@@ -89,7 +90,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
           neighborhood: item?.neighborhood,
         });
         Segment?.cio?.identify(userId, {
-          email:'Joris+1001@dashboard.earth',
+          email: "Joris+1001@dashboard.earth",
           neighborhood: item?.neighborhood,
         });
         analytics.getPeople().set({
@@ -125,6 +126,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
   };
   const handleScreenPress = () => {
     Keyboard.dismiss();
+    setSelectedLocation(null);
     setIsDropdownActive(false);
   };
   return (
@@ -178,39 +180,57 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
               ]}
             >
               {!isDropdownActive && (
-                <View style={{ position: "absolute", left: 20 }}>
+                <View
+                  style={{
+                    padding: 20,
+                  }}
+                >
                   <Icon name="search" size={20} color={Colors.black} />
                 </View>
               )}
+
               <SearchableDropdown
                 onItemSelect={(item: any) => handleSignin(item)}
                 containerStyle={{
                   padding: 5,
-                  width: isDropdownActive ? 300 : 200,
+                  flex: 1,
                 }}
                 selectedItems={selectedLocation}
                 itemTextStyle={styles.itemText}
                 items={LA}
                 textInputStyle={styles.textInputContainer}
                 itemsContainerStyle={styles.itemContainer}
+                placeholder={
+                  LanguageTranslation(
+                    "ONBOARDING_FIND_YOUR_NEIGHBORHOOD",
+                    language
+                  ) || "Find your neighborhood"
+                }
                 itemStyle={{
                   padding: 10,
                 }}
                 resetValue={false}
                 placeholderTextColor={Colors.black}
                 textInputProps={{
-                  placeholder:LanguageTranslation("ONBOARDING_FIND_YOUR_NEIGHBORHOOD", language) || "Find your neighborhood",
+                  placeholder:
+                    LanguageTranslation(
+                      "ONBOARDING_FIND_YOUR_NEIGHBORHOOD",
+                      language
+                    ) || "Find your neighborhood",
                   underlineColorAndroid: "transparent",
                   style: {
                     paddingVertical: 15,
                     color: Colors.black,
                     ...Typography.ButtonCopy,
                     borderBottomWidth: isDropdownActive ? 0.2 : 0,
+                    width: "100%",
+                    paddingHorizontal: 10,
                   },
                 }}
                 underlineColorAndroid="transparent"
                 onFocus={() => adressDropdownEfact(true)}
                 onBlur={() => adressDropdownEfact(false)}
+                onChangeText={(text: any) => setLocationItem(text)}
                 listProps={{
                   nestedScrollEnabled: true,
                 }}
@@ -227,11 +247,16 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
                     ...Typography.Bodyregular,
                   }}
                 >
-                  {LanguageTranslation("ONBOARDING_NOT_AN_LA_RESIDENT",language)||
-                  "Don't live in LA?"}
+                  {LanguageTranslation(
+                    "ONBOARDING_NOT_AN_LA_RESIDENT",
+                    language
+                  ) || "Don't live in LA?"}
                 </Text>
                 <Text style={{ textDecorationLine: "underline" }}>
-                  {LanguageTranslation("ONBOARDING_NOT_AN_LA_RESIDENT_CLICK_HERE",language)||"Click here"}
+                  {LanguageTranslation(
+                    "ONBOARDING_NOT_AN_LA_RESIDENT_CLICK_HERE",
+                    language
+                  ) || "Click here"}
                 </Text>
               </TouchableOpacity>
             </View>
@@ -247,8 +272,8 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
             }}
           >
             <ImageBackground
-              resizeMode="cover"
-              style={{ height: 280 }}
+              resizeMode="stretch"
+              style={{ height: 230 }}
               source={require("../../assets/images/signUpBG.png")}
             >
               <View
@@ -257,6 +282,8 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
                   bottom: 80,
                   paddingHorizontal: 60,
                   alignSelf: "center",
+                  flex: 1,
+                  justifyContent: "flex-end",
                 }}
               >
                 <Text numberOfLines={2} style={[styles.termCondition]}>

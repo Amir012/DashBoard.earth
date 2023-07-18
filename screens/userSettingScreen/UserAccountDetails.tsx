@@ -82,13 +82,14 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
     fetchPolicy: "network-only",
   });
 
-  const { data: userAddressData, error: UserAddress } = useQuery(
-    GET_USER_ADDRESS,
-    {
-      variables: { userId: loggedInUserId },
-      fetchPolicy: "network-only",
-    }
-  );
+  const {
+    loading: userAddressLoading,
+    data: userAddressData,
+    error: UserAddress,
+  } = useQuery(GET_USER_ADDRESS, {
+    variables: { userId: loggedInUserId },
+    fetchPolicy: "network-only",
+  });
   const createUserAddressFun = async () => {
     (async () => {
       let { status } = await Location.requestForegroundPermissionsAsync();
@@ -216,7 +217,7 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
   };
 
   useEffect(() => {
-    if (userData && userAddressData) {
+    if (userData && userAddressData && !userAddressLoading) {
       setFirstName(userData?.getCurrentUser?.userSetting?.firstName);
       setLastName(userData?.getCurrentUser?.userSetting?.lastName);
       setEmail(userData?.getCurrentUser?.emailsByOwnerId?.nodes[0]?.email);
@@ -226,6 +227,7 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
           lng: userData?.getCurrentUser?.userSetting?.location?.y,
         };
         setCoordinates(location);
+        // console.log("userAddressData?.user", userAddressData?.user);
         setSelectedAddress(
           userAddressData?.user?.addressesByOwnerId?.nodes[0]?.addressLine1 +
             "," +
@@ -350,7 +352,7 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
         style={styles.resetPasswordMain}
         behavior={Platform.OS === "ios" ? "padding" : undefined}
       >
-        {loadingUserData ? (
+        {loadingUserData && userAddressLoading ? (
           <ActivityIndicator
             color={Colors.boldGreenGround}
             size="small"
@@ -497,12 +499,15 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
                       label={
                         selectedAddress === "undefined"
                           ? selectedAddress
-                          : LanguageTranslation("STREET_ADDRESS", language) || "Street Address"
+                          : LanguageTranslation("STREET_ADDRESS", language) ||
+                            "Street Address"
                       }
                       inputStyle={styles.input}
-                      value={selectedAddress === "undefined"
-                        ? selectedAddress 
-                        : "Please Select a location"}
+                      value={
+                        selectedAddress === "undefined"
+                          ? selectedAddress
+                          : "Please Select a location"
+                      }
                       onFocus={() => setFocus(true)}
                     />
                   )}
