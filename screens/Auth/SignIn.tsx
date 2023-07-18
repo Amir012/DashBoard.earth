@@ -559,6 +559,8 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
         await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
         await AsyncStorage.setItem("USER_ID", userId);
         await AsyncStorage.setItem("USER_EMAIL", userEmail);
+        let typeid = await AsyncStorage.getItem("LOCATIONTYPEID");
+        let typename = await AsyncStorage.getItem("LOCATIONTYPENAME");
         const lat = await AsyncStorage.getItem("LAT");
         const lng = await AsyncStorage.getItem("LNG");
         const selectedLocation = {
@@ -581,6 +583,8 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
                 firstName: firstName || "",
                 lastName: lastName || "",
                 location: selectedLocation,
+                typeId: typeid,
+                name: typename,
               },
             }).then(async (res: any) => {
               analytics.identify(userId);

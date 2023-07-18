@@ -470,6 +470,8 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         if (!userEmailResponse?.getCurrentUser?.userSetting) {
           if (response?.socialSignon?.result?.isNewUser || !socialLoginError) {
             const localStoreLanguage = await AsyncStorage.getItem("Language");
+            let typeid = await AsyncStorage.getItem("LOCATIONTYPEID");
+            let typename = await AsyncStorage.getItem("LOCATIONTYPENAME");
             analytics.track("onboarding_account_created", {
               distinct_id: userId,
               email: userEmail,
@@ -499,6 +501,8 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
                 firstName: firstName || "",
                 lastName: lastName || "",
                 location: selectedLocation || "",
+                typeId: typeid,
+                name: typename,
               },
             }).then(async (res: any) => {
               analytics.identify(userId);

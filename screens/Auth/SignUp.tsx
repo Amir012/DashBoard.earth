@@ -221,6 +221,8 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
   useEffect(() => {
     if (registerResponse) {
       (async () => {
+        let typeid = await AsyncStorage.getItem("LOCATIONTYPEID");
+        let typename = await AsyncStorage.getItem("LOCATIONTYPENAME");
         let selectedLanguage: any = await AsyncStorage.getItem("Language");
         setDefaultLanguage(selectedLanguage);
         if (registerResponse) {
@@ -248,7 +250,15 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             .charAt(0)
             .toUpperCase()}`;
           await createUserSettings({
-            variables: { location, userId, displayName, firstName, lastName },
+            variables: {
+              userId,
+              displayName,
+              firstName,
+              lastName,
+              location,
+              typeId: typeid,
+              name: typename,
+            },
           }).then(async (res: any) => {
             const localStoreLanguage = await AsyncStorage.getItem("Language");
             analytics.identify(userId);

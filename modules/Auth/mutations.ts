@@ -137,6 +137,7 @@ export const CREATE_USER_SETTINGS_AND_PROFILE = gql`
     $firstName: String!
     $lastName: String!
     $location: GeoJSON
+    $typeId: UUID!
   ) {
     createUserSetting(
       input: {
@@ -162,6 +163,22 @@ export const CREATE_USER_SETTINGS_AND_PROFILE = gql`
               }
             }
           }
+        }
+      }
+    }
+    createUserLocation(
+      input: {
+        userLocation: { userId: $userId, coords: $location, typeId: $typeId }
+      }
+    ) {
+      userLocation {
+        id
+        name
+        coords {
+          geojson
+        }
+        type {
+          name
         }
       }
     }

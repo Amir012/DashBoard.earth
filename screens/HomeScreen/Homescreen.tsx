@@ -302,6 +302,17 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   React.useEffect(() => {
     if (locationTypeData && !locationTypeLoading) {
       setLocationTypeData(locationTypeData?.userLocationTypes?.nodes);
+      let typeId = locationTypeData?.userLocationTypes?.nodes?.find(
+        (locationType: any) => locationType?.name === "Neighbourhood"
+      );
+
+      if (typeId?.id) {
+        (async () => {
+          await AsyncStorage.setItem("LOCATIONTYPE", JSON.stringify(typeId));
+          await AsyncStorage.setItem("LOCATIONTYPEID", typeId?.id);
+          await AsyncStorage.setItem("LOCATIONTYPENAME", typeId?.name);
+        })();
+      }
     }
   }, [locationTypeData, locationTypeLoading]);
 
@@ -813,13 +824,15 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
             setTrackExist(true);
           }
           setAuthData(null);
-        } else if (authData?.screenName === "ActionFirstScreen"|| authData?.screenName ==="PathDiscoverScreen") {
+        } else if (
+          authData?.screenName === "ActionFirstScreen" ||
+          authData?.screenName === "PathDiscoverScreen"
+        ) {
           navigation.navigate("ActionFirstScreen");
         } else if (authData?.orgId) {
           navigation.navigate("LocalPartners");
-        }
-        else if(authData?.screenName==="MyDashboard"){
-          navigation.navigate("MyDashboard")
+        } else if (authData?.screenName === "MyDashboard") {
+          navigation.navigate("MyDashboard");
         }
       }
     })();

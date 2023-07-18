@@ -194,8 +194,8 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
         variables: {
           location: {
             type: "Point",
-            coordinates: locationData?.userSettings?.nodes[0]?.location
-              ?.geojson?.coordinates || [0, 0],
+            coordinates: locationData?.userSettings?.nodes[0]?.location?.geojson
+              ?.coordinates || [0, 0],
           },
         },
       });
@@ -231,10 +231,13 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
             authentication_source: "Apple",
           },
         });
-        Segment?.cio?.identify(response?.socialSignon?.result?.apitoken?.userId, {
-          language_code: localStoreLanguage,
-          email: userEmail || "",
-        });
+        Segment?.cio?.identify(
+          response?.socialSignon?.result?.apitoken?.userId,
+          {
+            language_code: localStoreLanguage,
+            email: userEmail || "",
+          }
+        );
         analytics.getPeople().set({
           language_code: localStoreLanguage,
         });
@@ -281,6 +284,8 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
         await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
         await AsyncStorage.setItem("USER_ID", userId);
         await AsyncStorage.setItem("USER_EMAIL", userEmail);
+        let typeid = await AsyncStorage.getItem("LOCATIONTYPEID");
+        let typename = await AsyncStorage.getItem("LOCATIONTYPENAME");
         client.writeQuery({
           query: USER_ID,
           data: { getCurrentUserId: userId },
@@ -295,6 +300,8 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
               displayName: displayName || "",
               firstName: firstName || "",
               lastName: lastName || "",
+              typeId: typeid,
+              name: typename,
             },
           }).then(async (res: any) => {
             analytics.identify(userId);

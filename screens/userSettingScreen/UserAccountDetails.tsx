@@ -47,9 +47,10 @@ interface Props {
 const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
   const data = useRecoilValue<any>(UserInfo);
   const language = useRecoilState(LanguageData);
+  const [screenLoading, setScreenLoading] = useState(true);
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
-  const [selectedAddress, setSelectedAddress] = useState<any>();
+  const [selectedAddress, setSelectedAddress] = useState<any>(undefined);
   const setLocation = useSetRecoilState(UserSavedLocation);
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
@@ -227,7 +228,6 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
           lng: userData?.getCurrentUser?.userSetting?.location?.y,
         };
         setCoordinates(location);
-        // console.log("userAddressData?.user", userAddressData?.user);
         setSelectedAddress(
           userAddressData?.user?.addressesByOwnerId?.nodes[0]?.addressLine1 +
             "," +
@@ -245,13 +245,14 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
           userData?.getCurrentUser?.userSetting?.location?.x,
           userData?.getCurrentUser?.userSetting?.location?.y
         );
+        setScreenLoading(false);
       }
       if (userAddressData?.user?.addressesByOwnerId?.nodes?.length <= 0) {
         createUserAddressFun();
         return;
       }
     }
-  }, [userData, loadingUserData, userAddressData]);
+  }, [userData, loadingUserData, userAddressData, userAddressLoading]);
 
   const handleSettingNavigation = () => {
     navigation.goBack();
@@ -352,7 +353,7 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
         style={styles.resetPasswordMain}
         behavior={Platform.OS === "ios" ? "padding" : undefined}
       >
-        {loadingUserData && userAddressLoading ? (
+        {loadingUserData && userAddressLoading && screenLoading ? (
           <ActivityIndicator
             color={Colors.boldGreenGround}
             size="small"
@@ -497,16 +498,16 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
                   ) : (
                     <Input
                       label={
-                        selectedAddress === "undefined"
-                          ? selectedAddress
-                          : LanguageTranslation("STREET_ADDRESS", language) ||
-                            "Street Address"
+                        LanguageTranslation("STREET_ADDRESS", language) ||
+                        "Street Address"
                       }
                       inputStyle={styles.input}
                       value={
-                        selectedAddress === "undefined"
-                          ? selectedAddress
-                          : "Please Select a location"
+                        userAddressData?.user?.addressesByOwnerId?.nodes[0]
+                          ?.addressLine1 === undefined ||
+                        selectedAddress === undefined
+                          ? ""
+                          : selectedAddress
                       }
                       onFocus={() => setFocus(true)}
                     />
