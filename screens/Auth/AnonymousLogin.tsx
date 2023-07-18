@@ -37,7 +37,7 @@ interface Props {
 const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
   const [languageSelection, setLanguageSelection] = useState(false);
   const [defaultLanguage, setDefaultLanguage] = useState();
-  const [selectedLocation, setSelectedLocation] = useState();
+  const [selectedLocation, setSelectedLocation] = useState(null);
   const [isDropdownActive, setIsDropdownActive] = useState(false);
   const [locationItem, setLocationItem] = useState("");
 
@@ -64,6 +64,9 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
   }, [loginResponseSimple]);
 
   const handleSignin = (item: any) => {
+    setLocationItem("");
+    setIsDropdownActive(true);
+    setIsDropdownActive(false);
     setSelectedLocation(item);
     setAuthData(null);
     global.afterAuth = false;
@@ -121,11 +124,36 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
     });
     navigation.navigate("OnboardingCityScreen", { key: "NonLA" });
   };
+
   const handleScreenPress = () => {
     Keyboard.dismiss();
     setSelectedLocation(null);
     setIsDropdownActive(false);
   };
+
+  const setPadding = () => {
+    let paddingHorizontal = 0;
+    if (locationItem?.length <= 0) {
+      if (!isDropdownActive && selectedLocation) {
+        paddingHorizontal = 35;
+        return;
+      }
+      paddingHorizontal = 35;
+    } else if (selectedLocation) {
+      paddingHorizontal = 35;
+    } else if (!isDropdownActive && locationItem?.length > 0) {
+      paddingHorizontal = 35;
+    }
+    return paddingHorizontal;
+  };
+
+  useEffect(() => {
+    if (!isDropdownActive) {
+      setLocationItem("");
+      // alert('shh')
+    }
+  }, [isDropdownActive]);
+
   return (
     <TouchableWithoutFeedback onPress={handleScreenPress}>
       <KeyboardAvoidingView
@@ -244,13 +272,16 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
                     ...Typography.ButtonCopy,
                     borderBottomWidth: isDropdownActive ? 0.2 : 0,
                     width: "100%",
-                    paddingHorizontal:
-                      isDropdownActive && locationItem?.length <= 0 ? 30 : 0,
+                    paddingHorizontal: setPadding(),
                   },
                 }}
                 underlineColorAndroid="transparent"
                 onFocus={() => setIsDropdownActive(true)}
-                onBlur={() => setIsDropdownActive(false)}
+                onBlur={() => {
+                  setSelectedLocation(null);
+                  setLocationItem("");
+                  setIsDropdownActive(false);
+                }}
                 onChangeText={(text: any) => setLocationItem(text)}
                 listProps={{
                   nestedScrollEnabled: true,
