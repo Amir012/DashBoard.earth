@@ -315,7 +315,9 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     if (locationTypeData && !locationTypeLoading) {
       setLocationTypeData(locationTypeData?.userLocationTypes?.nodes);
       let typeId = locationTypeData?.userLocationTypes?.nodes?.find(
-        (locationType: any) => locationType?.name?.toLowerCase() === "neighborhood" || locationType?.name?.toLowerCase() === "neighbourhood"
+        (locationType: any) =>
+          locationType?.name?.toLowerCase() === "neighborhood" ||
+          locationType?.name?.toLowerCase() === "neighbourhood"
       );
       if (typeId?.id) {
         (async () => {
@@ -766,22 +768,16 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
               if (ParamsList?.actionId && allDefaultActionList) {
                 handleActionNavigation();
               } else {
-                if(anonymousUser){
-                  setAnonymousDeepLink(true);
-                  return;
-                }
-                else if(!anonymousUser){
-                  deepLinkPathPreview(tracksId?.name);
-                  navigation.replace("Root", {
-                    screen: "Me",
+                deepLinkPathPreview(tracksId?.name);
+                navigation.replace("Root", {
+                  screen: "Me",
+                  params: {
+                    screen: "PathDiscoverScreen",
                     params: {
-                      screen: "PathDiscoverScreen",
-                      params: {
-                        switchTab: true,
-                      },
+                      switchTab: true,
                     },
-                  });
-                }
+                  },
+                });
               }
             }
           }
