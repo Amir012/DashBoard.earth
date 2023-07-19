@@ -214,7 +214,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
                 style={{
                   position: "absolute",
                   start: 0,
-                  paddingTop: 22,
+                  paddingTop: 25,
                   paddingBottom: 20,
                   paddingHorizontal: 20,
                   alignSelf: "flex-start",
@@ -229,7 +229,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
                 style={{
                   position: "absolute",
                   start: 0,
-                  paddingTop: 22,
+                  paddingTop: 25,
                   paddingHorizontal: 20,
                   alignSelf: "flex-start",
                 }}
@@ -261,7 +261,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
                   ? LanguageTranslation(
                       "ONBOARDING_FIND_YOUR_NEIGHBOURHOOD",
                       language
-                    )
+                    ) + "  "
                   : "",
                 underlineColorAndroid: "transparent",
                 style: {

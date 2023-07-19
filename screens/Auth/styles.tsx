@@ -485,9 +485,10 @@ export const styles = StyleSheet.create({
   },
 
   bottomBackgroundLayera: {
-    height: 240,
+    height: 260,
     position: "relative",
-    bottom: screenHeight < 690 ? -10 : -180,
+    zIndex: -1,
+    bottom: screenHeight < 690 ? 20 : screenHeight > 830 ? -120 : -65,
   },
   termCondition: {
     color: Colors.warmNeutralGround,
@@ -536,14 +537,12 @@ export const styles = StyleSheet.create({
     elevation: 2,
     flexDirection: "row",
     paddingVertical: 5,
-    // zIndex: 1,
     marginTop: 30,
   },
   itemText: { color: "#222" },
   textInputContainer: {
     padding: 12,
     color: Colors.black,
-    // backgroundColor: Colors.yellow,
     ...Typography.ButtonCopy,
   },
   itemContainer: {
@@ -584,4 +583,4 @@ export const locationStyle = StyleSheet.create({
   },
 });
 
-export const verticalOffset = Platform.OS === "android" ? -235 : -235;
+export const verticalOffset = Platform.OS === "android" ? -200 : -235;
