@@ -271,15 +271,15 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
     if (userData?.getCurrentUser?.userSetting?.location) {
       await updateUserAddress({
         variables: {
-          addressLine3: addressLine3,
-          county: countyProvince,
-          city: cityNameIs,
-          state: stateName,
+          addressLine3: addressLine3 || "",
+          county: countyProvince || "",
+          city: cityNameIs || "",
+          state: stateName || "",
           addressLine1: addressLine1 === "" ? selectedAddress : addressLine1,
           ownerId: userData?.getCurrentUser?.id,
-          postCode: zipCode,
+          postCode: zipCode || "",
           updateAddressId: userAddressUpdateId,
-          other: apt,
+          other: apt || "",
         },
         refetchQueries: [GET_PROGRAM_TRACKS],
       });
