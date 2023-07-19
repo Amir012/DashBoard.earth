@@ -29,7 +29,7 @@ export const styles = StyleSheet.create({
   },
   programActionTop: {
     flexDirection: "row",
-    justifyContent: "space-between",
+    justifyContent:"flex-end",
     alignItems: "center",
     paddingLeft: 24,
     paddingRight: 10,

@@ -21,6 +21,7 @@ import TrackPatners from "../../components/TrackPatners";
 import WhoCompleted from "components/WhoCompleted";
 import { LanguageTranslation } from "utils/LanguageData";
 import {
+  afterAuthDataState,
   hasBranchDeepLink,
   LanguageData,
   LoggedInUserId,
@@ -31,6 +32,7 @@ import { useQuery } from "@apollo/client";
 import { GET_GROUPS, GET_USER_JOINED_TRACKS } from "modules/Program";
 import TitleText from "components/TitleText";
 import global from "services/global";
+import { useFocusEffect } from "@react-navigation/native";
 interface Props {
   navigation: any;
   route: any;
@@ -43,8 +45,10 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
     UserSavedLocationWithBound
   );
   const loggedInUserId = useRecoilValue(LoggedInUserId);
+  const authData=useRecoilValue(afterAuthDataState)
   const { Segment } = useSegment();
   const SetBranchDeepLink = useSetRecoilState(hasBranchDeepLink);
+  const setAuthData = useSetRecoilState(afterAuthDataState);
   const [trackExist, setTrackExist] = useState(false);
   const track = route?.params?.data;
   const deepLink = route?.params?.deepLink;
@@ -174,7 +178,20 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
     }
     return combinedText;
   };
-
+  
+  useFocusEffect(
+    React.useCallback(() => {
+        if(authData && authData?.orgId && trackListUnique){
+          trackListUnique?.map((item:any)=>{
+            if (item?.id === authData?.trackId) {
+              navigateDetailPage(item)
+              setAuthData(null);
+            }
+          })
+      }
+    }, [trackListUnique,authData])
+  );
+  
   const HeaderList = () => {
     return (
       <View style={styles.headercontainer}>

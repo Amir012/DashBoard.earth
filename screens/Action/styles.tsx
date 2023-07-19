@@ -156,6 +156,25 @@ export const styles = StyleSheet.create({
     paddingVertical: 6,
     textTransform: "uppercase",
   },
+  modalContainer: {
+    marginHorizontal: 26,
+    backgroundColor: Colors.warmNeutralGround,
+    borderTopLeftRadius: 15,
+    borderBottomRightRadius: 15,
+  },
+  modalTitle: {
+    paddingLeft: 26,
+    paddingRight: 6,
+    paddingTop: 26,
+    ...Typography.Bodyregular,
+    color: Colors.black,
+  },
+  modalBtn: {
+    marginHorizontal: 13,
+    backgroundColor: Colors.lightGreen,
+    marginTop: 15,
+    marginBottom: 30,
+  },
 });
 
 // morePathSubContainer: {

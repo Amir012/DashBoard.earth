@@ -1,16 +1,16 @@
-import { RouteProp } from '@react-navigation/native';
-import { StackNavigationProp } from '@react-navigation/stack';
-import Screen from 'components/Screen';
-import Colors from 'constants/Colors';
-import { RootStackParamList } from 'navigation/types';
-import React from 'react';
-import { SafeAreaView, StyleSheet, TouchableOpacity, View } from 'react-native';
-import WebView from 'react-native-webview';
-import BackBold from 'assets/svg/BackBold.svg';
+import { RouteProp } from "@react-navigation/native";
+import { StackNavigationProp } from "@react-navigation/stack";
+import Screen from "components/Screen";
+import Colors from "constants/Colors";
+import { RootStackParamList } from "navigation/types";
+import React from "react";
+import { SafeAreaView, StyleSheet, TouchableOpacity, View } from "react-native";
+import WebView from "react-native-webview";
+import BackBold from "assets/svg/BackBold.svg";
 
 interface Props {
-  navigation: StackNavigationProp<RootStackParamList, 'WebView'>;
-  route: RouteProp<RootStackParamList, 'WebView'>;
+  navigation: StackNavigationProp<RootStackParamList, "WebView">;
+  route: RouteProp<RootStackParamList, "WebView">;
 }
 
 const WebViewScreen: React.FC<Props> = ({ route, navigation }) => {
@@ -21,10 +21,10 @@ const WebViewScreen: React.FC<Props> = ({ route, navigation }) => {
   const resetNavigation = () => {
     navigation.reset({
       index: 0,
-      routes: [{ name: 'SignUpSocialScreen' }],
+      routes: [{ name: "AnonymousLogin" }],
     });
   };
-  
+
   return (
     <Screen>
       <View style={styles.headerView}>
@@ -32,15 +32,22 @@ const WebViewScreen: React.FC<Props> = ({ route, navigation }) => {
           style={{
             marginHorizontal: 26,
             marginTop: 24,
-            alignSelf: 'flex-start',
+            alignSelf: "flex-start",
           }}
-          onPress={backKey === 'LAFlow' ? resetNavigation : handleBack}
+          onPress={backKey === "LAFlow" ? resetNavigation : handleBack}
         >
           <BackBold width={18} color={Colors.touchResponsiveItems} />
         </TouchableOpacity>
       </View>
       <SafeAreaView style={styles.container}>
-        <WebView source={route?.params} />
+        <WebView
+          source={route?.params}
+          mediaPlaybackRequiresUserAction={true}
+          allowsInlineMediaPlayback={true}
+          allowsFullscreenVideo={true}
+          domStorageEnabled={true}
+          allowFileAccess={false}
+        />
       </SafeAreaView>
     </Screen>
   );
@@ -51,10 +58,10 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   headerView: {
-    width: '100%',
+    width: "100%",
     height: 80,
     backgroundColor: Colors.lightGreen,
-    justifyContent: 'center',
+    justifyContent: "center",
   },
 });
 

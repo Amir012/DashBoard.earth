@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { View, Text, FlatList, TouchableOpacity } from "react-native";
-import { mdStyles, styles } from "./styles";
+import { styles } from "./styles";
 import { default as ProgressImage } from "react-native-image-progress";
 import { ActivityIndicator } from "react-native-paper";
 import Colors from "constants/Colors";
@@ -9,6 +9,7 @@ import { useRecoilValue, useSetRecoilState } from "recoil";
 import Button from "components/Button";
 import {
   actionDetailOpen,
+  afterAuthDataState,
   LanguageData,
   TrackId,
   userActionState,
@@ -20,7 +21,6 @@ import global from "services/global";
 import Duration from "components/Duration";
 import Time from "assets/svg/clockTransparent.svg";
 import WhoCompletedProgram from "screens/ProgramsDetailView/components/WhoCompletedProgram";
-import { getTrackList } from "screens/ProgramsDetailView/components/subComponents/DetailRefactoring";
 import moment from "moment";
 import Good from "../../assets/svg/Good.svg";
 import Returnfinish from "../../assets/svg/Returnfinish.svg";
@@ -33,6 +33,7 @@ interface Props {
   allActionLoading: any;
   screen: any;
   home: any;
+  afterAuthActionNavigation: any;
 }
 const TreeListComponent: React.FC<Props> = ({
   navigation,
@@ -40,23 +41,18 @@ const TreeListComponent: React.FC<Props> = ({
   allActionLoading,
   screen,
   home,
+  afterAuthActionNavigation,
 }) => {
   const setTrackId = useSetRecoilState(TrackId);
   const language = useRecoilValue(LanguageData);
   const setActionDetailOpen = useSetRecoilState(actionDetailOpen);
   const setUserAction = useSetRecoilState(userActionState);
-
-  const getCompletorUser = (item: any) => {
-    if (item?.action?.allUserActions?.nodes?.length > 0) {
-      let array: any = [];
-      item?.action?.allUserActions?.nodes?.map((a: any) => {
-        array.push({ ...a.user, id: a.id });
-      });
-      return array;
+  const authData = useRecoilValue(afterAuthDataState);
+  useEffect(() => {
+    if (afterAuthActionNavigation && authData) {
+      handleNavigation(authData)
     }
-    return null;
-  };
-
+  })
   const handleNavigation = (item: any) => {
     setTrackId(item?.trackId);
     setUserAction(true);
@@ -68,12 +64,22 @@ const TreeListComponent: React.FC<Props> = ({
     }
     setActionDetailOpen(false);
     navigation.navigate("ActionScreen", {
-      trackId: item?.trackId,
-      id: item?.action?.id,
+      trackId: item?.trackId || item?.trackId,
+      id: item?.action?.id || item?.actionId,
       screen: home,
+      navigation_screen: screen,
     });
   };
-
+  const getCompletorUser = (item: any) => {
+    if (item?.action?.allUserActions?.nodes?.length > 0) {
+      let array: any = [];
+      item?.action?.allUserActions?.nodes?.map((a: any) => {
+        array.push({ ...a.user, id: a.id });
+      });
+      return array;
+    }
+    return null;
+  };
   const getStatusForAction = (useractionsData: any) => {
     let index = 0;
     if (
@@ -341,13 +347,6 @@ const TreeListComponent: React.FC<Props> = ({
                     ) : null}
                     {getCompletorUser(item) ? (
                       <View style={styles.programActionTop}>
-                        <WhoCompletedProgram
-                          completors={getCompletorUser(item) || []}
-                          totalCount={
-                            item?.action?.allUserActions?.totalCount ??
-                            "undefined"
-                          }
-                        />
                         {item?.action?.timeRequired === null ||
                         (item?.action?.timeRequired?.hours === 0 &&
                           item?.action?.timeRequired?.minutes === 0) ? null : (

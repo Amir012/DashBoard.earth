@@ -11,6 +11,7 @@ import { ActivityIndicator } from "react-native-paper";
 import Modal from "react-native-modal";
 
 import {
+  afterAuthDataState,
   hasBranchDeepLink,
   LanguageData,
   LoggedInUserId,
@@ -42,6 +43,7 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
   const ParamsList = route?.params?.ParamsList;
   const IsOrganizationJoin = useRecoilValue(organizationJoin);
   const setMemberShipSource = useSetRecoilState(MemberShipSource);
+  const authData =useRecoilValue(afterAuthDataState);
 
   const { data: localPartnerData } = useQuery(GET_LOCAL_PARTNERS_DATA, {
     variables: {
@@ -54,6 +56,18 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
     },
     fetchPolicy: "no-cache",
   });
+
+  useFocusEffect(
+    React.useCallback(() => {
+        if(authData && authData?.orgId && partnerList){
+          partnerList?.map((item:any)=>{
+            if (item?.organization?.id === authData?.orgId) {
+              HandleNext(item)
+            }
+          })
+        }
+    }, [partnerList,authData])
+  );
 
   const HandleNext = (item: any) => {
     global.navigation_tap="LocalPartners"
@@ -77,7 +91,6 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
   };
          
   useEffect(() => {
-    
     if (localPartnerData) {
       let sortedNames = localPartnerData?.organizationProfiles?.nodes.sort(
         function (a: any, b: any) {
@@ -92,8 +105,7 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
           return 0;
         }
       );
-          let tracks: any = []
-
+      let tracks: any = []
       sortedNames?.map((item: any) => {
       if (item?.organization?.tracks?.totalCount > 0) {
         tracks.push(item)

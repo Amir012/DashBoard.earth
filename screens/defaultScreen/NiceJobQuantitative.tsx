@@ -17,19 +17,19 @@ import {
   ImpactValue,
   LanguageData,
   userActionState,
-  OwnerID
+  OwnerID,
 } from "../../services/state";
 import { LanguageTranslation } from "utils/LanguageData";
 import { countValue } from "screens/ProgramsDetailView/ProgramRefectorFunction";
 import { NiceJobQuantitativeMdStyles, styles } from "./styles";
-import global from 'services/global'
+import global from "services/global";
 interface Props {
   route: any;
   navigation: any;
 }
 const NiceJobCongrats: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
-    const ownerId = useRecoilValue(OwnerID);
+  const ownerId = useRecoilValue(OwnerID);
 
   const ImpactValues = useRecoilState(ImpactValue);
   const setFromYouTab = useSetRecoilState(FromYouTab);
@@ -74,49 +74,47 @@ const NiceJobCongrats: React.FC<Props> = ({ navigation, route }) => {
         navigation.goBack();
         setFromYouTab(false);
       } else {
-        if(global.navigation_tap==="HomeScreen"){
+        if (global.navigation_tap === "HomeScreen") {
           navigation.replace("Root", {
             screen: global.navigation_tap,
-            param:{
+            param: {
               ownerId,
               trackId,
-            }
+            },
           });
-        }
-        else if(global.navigation_tap==="PathDiscoverScreen"){
-          global.meTabClicked=true;
+        } else if (global.navigation_tap === "PathDiscoverScreen") {
+          global.meTabClicked = true;
           navigation.replace("Root", {
             screen: "Me",
             params: {
               screen: "ProgramsDetail",
               params: {
                 trackId: trackId,
-                // ownerId: orgId,
+                ownerId,
                 trackItem: "",
               },
             },
           });
-        }
-        else if(global.navigation_tap==="LocalPartners"||global.Programsdetail_navigation==="ProgramsDetail")
-         {
-          global.Programsdetail_navigation="";
-          global.meTabClicked=true;
+        } else if (
+          global.navigation_tap === "LocalPartners" ||
+          global.Programsdetail_navigation === "ProgramsDetail"
+        ) {
+          global.Programsdetail_navigation = "";
+          global.meTabClicked = true;
           navigation.replace("Root", {
             screen: "Me",
             params: {
               screen: "ProgramsDetail",
               params: {
                 trackId: trackId,
-                // ownerId: orgId,
+                ownerId,
                 trackItem: "",
               },
             },
           });
+        } else {
+          navigation.navigate(global.navigation_tap, { ownerId, trackId });
         }
-        else{
-          navigation.navigate(global.navigation_tap, {ownerId, trackId });
-        } 
-        
       }
     } else {
       setUserAction(true);

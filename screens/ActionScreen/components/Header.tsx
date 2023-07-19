@@ -34,30 +34,13 @@ const Header: React.FC<Props> = ({
   // backDisable,
   navigation,
 }) => {
-  const [anonymousUser, setanonymousUser] = useState<any>();
-  const [meTabModal, setmeTabModal] = useState(false);
-  useEffect(() => {
-    (async () => {
-      const userInfo = await AsyncStorage.getItem("USER_INFO");
-      setanonymousUser(userInfo);
-    })();
-  }, [anonymousUser]);
-
-  const Close = () => {
-    setmeTabModal(false);
-  };
-
   const insets = useSafeAreaInsets();
 
   const onPressShareFunction = () => {
       onPressShare();
   };
   const onPressSaveFunction = () => {
-    if (anonymousUser !== null) {
-      setmeTabModal(true);
-    } else {
       onPressSave();
-    }
   };
 
   return (
@@ -69,14 +52,6 @@ const Header: React.FC<Props> = ({
         },
       ]}
     >
-      <View>
-        <DefaultUserModal
-          customstyle={styles.defaultModal}
-          navigation={navigation}
-          hide={() => Close()}
-          isVisible={meTabModal}
-        />
-      </View>
       <View style={styles.container}>
         <View style={styles.buttonsWrapper}>
           <TouchableOpacity

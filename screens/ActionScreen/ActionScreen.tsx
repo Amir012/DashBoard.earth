@@ -6,6 +6,7 @@ import { useLazyQuery, useMutation, useQuery } from "@apollo/client";
 import { StackNavigationProp } from "@react-navigation/stack";
 import {
   actionDetailOpen,
+  afterAuthDataState,
   BranchParamsList,
   deepLinkModal,
   hasBranchDeepLink,
@@ -159,6 +160,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const [actionVerifiedModalView, setActionVerifiedModalView] = useState(false);
   const [actionCompletedModalView, setActionCompletedModalView] =
     useState(false);
+  const authData = useRecoilValue(afterAuthDataState)
   const [actionRejectedModalView, setActionRejectedModalView] = useState(false);
   const [localeLeaderInfo, setLocaleLeaderInfo] = useState("");
   const [notesForRejection, setNotesForRejection] = useState("");
@@ -172,6 +174,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   );
   const [doItAgianModal, setDoItAgianModal] = useState(new Animated.Value(0));
   const [backDisable, setbackDisable] = useState<any>(false);
+  const setAuthData = useSetRecoilState(afterAuthDataState);
   useEffect(() => {
     photoUploadParam({});
     (async () => {
@@ -190,6 +193,15 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     variables: { trackId, userId: loggedInUserId },
     fetchPolicy: "network-only",
   });
+
+  useEffect(()=>{
+    if(anonymousUser){
+      global.afterAuth=false;
+    }
+    else{
+      global.afterAuth=true;
+    }
+  },[])
 
   React.useEffect(() => {
     if (trackData) {
@@ -604,7 +616,10 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     if (anonymousUser) {
       setactionSelected(false)
       setAnonymousModal(true);
+      global.afterAuth=false;
     } else {
+      global.afterAuth=true;
+      setAuthData(null)
       setLoader(true);
       SetuserActionState(false);
       isCheckUserActionState(false);
@@ -707,24 +722,42 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         trackItem: deepLinkData,
       });
     }
-    if (route?.params?.screen){
+    console.log(authData,global.afterAuth)
+    if (authData?.actionId && global.afterAuth===false) {
+      if (authData?.screenName === "HomeScreen") {
+        global.afterAuth = true;
+        setAuthData(null);
+        navigation.navigate("Home")
+      } else if (authData?.screenName === "ActionFirstScreen") {
+        global.afterAuth = true;
+        setAuthData(null);
+        navigation.goBack();
+      }
+    }
+    if (route?.params?.screen) {
+      setAuthData(null)
       navigation.navigate("Home")
     } else {
+      setAuthData(null)
       navigation.goBack();
     }
   };
 
   const handlePressSave = async () => {
     setSavePressed(true);
-    HandlePressSave(
-      userActionSaveId,
-      deleteSave,
-      save,
-      data,
-      loggedInUserId,
-      id,
-      trackId
-    );
+    if(anonymousUser){
+      setAnonymousModal(true);
+    }else{
+      HandlePressSave(
+        userActionSaveId,
+        deleteSave,
+        save,
+        data,
+        loggedInUserId,
+        id,
+        trackId
+      );
+    }
   };
 
   useEffect(() => {
@@ -858,6 +891,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   }, [anonymousUser]);
 
   const Close = () => {
+    setSavePressed(false);
     setAnonymousModal(false);
   };
   const handlePressStep = (step: ActionItem) => {
@@ -1203,11 +1237,12 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         </Animated.View>
       )}
       <DefaultUserModal
-        customstyle={actionSelected===false?styles.anonymous_modal:null}
+        customstyle={savePressed ? styles.anonymous_saved  : actionSelected === false ? styles.anonymous_modal: null}
         actionSelected={actionSelected}
         navigation={navigation}
         hide={() => Close()}
         isVisible={anonymousModal}
+        route={route}
       />
     </Screen>
   );

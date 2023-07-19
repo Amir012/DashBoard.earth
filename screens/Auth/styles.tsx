@@ -1,7 +1,7 @@
 import Colors from "constants/Colors";
 import Typography from "constants/Typography";
-import { StyleSheet } from "react-native";
-
+import { StyleSheet, Dimensions, Platform } from "react-native";
+const screenHeight = Dimensions.get("screen").height;
 export const styles = StyleSheet.create({
   SignIncontainer: {
     //paddingTop: 15,
@@ -68,7 +68,7 @@ export const styles = StyleSheet.create({
   WelcomText: {
     ...Typography.OnboardingType,
     alignSelf: "center",
-    textTransform:'none',
+    textTransform: "none",
     marginTop: 10,
     color: Colors.primaryGround900,
   },
@@ -141,9 +141,9 @@ export const styles = StyleSheet.create({
   LaSignupBackButton: {
     marginHorizontal: 20,
     width: 44,
-    height:44,
-    alignItems:'center',
-    justifyContent:'center',
+    height: 44,
+    alignItems: "center",
+    justifyContent: "center",
   },
   LaSignupTitle: {
     ...Typography.Headinglarge,
@@ -272,6 +272,13 @@ export const styles = StyleSheet.create({
     textAlign: "center",
     textDecorationLine: "underline",
   },
+  notLaFlow: {
+    flexDirection: "row",
+    alignSelf: "center",
+    alignItems: "center",
+    marginHorizontal: 26,
+    marginTop: 40,
+  },
   LaAddressSubTitlesocial: {
     ...Typography.Bodyregular,
     textDecorationLine: "underline",
@@ -347,8 +354,7 @@ export const styles = StyleSheet.create({
     alignSelf: "center",
     marginTop: 15,
     padding: 10,
-  },
-  //GetEmailScreen
+  }, //GetEmailScreen
   Container: {
     marginHorizontal: 5,
     paddingVertical: 30,
@@ -373,12 +379,11 @@ export const styles = StyleSheet.create({
     marginLeft: 25,
     marginTop: 2,
   },
-  //SignupSocialEmail
   containerSignupSocialEmail: {
-    justifyContent: 'space-evenly',
-    backgroundColor: Colors.warmNeutralGround,
     flexGrow: 1,
+    backgroundColor: Colors.warmNeutralGround,
   },
+  verticalOffset: {},
   ImageContainer: {
     width: "100%",
     position: "absolute",
@@ -386,14 +391,13 @@ export const styles = StyleSheet.create({
   },
   LanguageContainer: {
     marginHorizontal: 26,
-    marginTop: 60,
+    marginTop: 50,
   },
   LogoDefault: {
     height: 80,
     width: 80,
     justifyContent: "center",
     alignSelf: "center",
-    marginTop: -20,
   },
   textView: {
     marginTop: 60,
@@ -403,7 +407,7 @@ export const styles = StyleSheet.create({
   WelcomeText: {
     ...Typography.HeadingLanding,
     textAlign: "center",
-    paddingTop:10,
+    paddingTop: 10,
     color: Colors.primaryGround900,
   },
   GuideForClimateText: {
@@ -441,6 +445,50 @@ export const styles = StyleSheet.create({
     alignSelf: "center",
     marginTop: 52,
   },
+  // Location
+  searchContainerLocation: {
+    marginTop: 20,
+    flexDirection: "row",
+    width: "80%",
+    alignItems: "center",
+    alignSelf: "center",
+    borderRadius: 10,
+    backgroundColor: Colors.warmNaturalType,
+  },
+  searchContainerFocusedLocation: {
+    backgroundColor: Colors.lightGreen,
+    borderTopLeftRadius: 10,
+    borderTopRightRadius: 10,
+  },
+  searchIconInsideLocationdropdown: {
+    paddingRight: 30,
+    paddingHorizontal: 10,
+  },
+  inputLocation: {
+    flex: 1,
+    paddingVertical: 20,
+    paddingHorizontal: 15,
+  },
+  resultsContainerLocation: {
+    backgroundColor: Colors.warmNaturalType,
+    width: "80%",
+    borderBottomRightRadius: 10,
+    borderBottomLeftRadius: 10,
+    alignSelf: "center",
+    borderTopWidth: 0.3,
+    borderTopColor: Colors.BorderColor,
+    paddingHorizontal: 10,
+  },
+  resultItemsLocation: {
+    paddingHorizontal: 10,
+    marginVertical: 15,
+  },
+
+  bottomBackgroundLayera: {
+    height: 240,
+    position: "relative",
+    bottom: screenHeight < 690 ? -10 : -180,
+  },
   termCondition: {
     color: Colors.warmNeutralGround,
     ...Typography.Individualdescription,
@@ -473,7 +521,35 @@ export const styles = StyleSheet.create({
     height: 44,
     width: 44,
     alignItems: "center",
-    justifyContent: 'center',
+    justifyContent: "center",
+  },
+  dropdownContainer: {
+    width: "90%",
+    justifyContent: "center",
+    alignSelf: "center",
+    alignItems: "center",
+    borderRadius: 5,
+    shadowColor: Colors.black,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.5,
+    shadowRadius: 2,
+    elevation: 2,
+    flexDirection: "row",
+    paddingVertical: 5,
+    // zIndex: 1,
+    marginTop: 30,
+  },
+  itemText: { color: "#222" },
+  textInputContainer: {
+    padding: 12,
+    color: Colors.black,
+    // backgroundColor: Colors.yellow,
+    ...Typography.ButtonCopy,
+  },
+  itemContainer: {
+    elevation: 2,
+    marginTop: 5,
+    maxHeight: 120,
   },
 });
 
@@ -507,3 +583,5 @@ export const locationStyle = StyleSheet.create({
     borderColor: Colors.iconGray,
   },
 });
+
+export const verticalOffset = Platform.OS === "android" ? -230 : -235;

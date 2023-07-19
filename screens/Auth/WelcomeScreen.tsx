@@ -368,13 +368,15 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
               track_name: singleTrackdata?.track?.name,
             },
           });
-          if (ParamsList?.orgHomePage) {
-            navigation.replace("Root");
-          } else {
-            navigation.navigate("Root");
-          }
+          navigation.reset({
+            index: 0,
+            routes: [{ name: "Root" }],
+          });
         } else {
-          navigation.navigate("Root");
+          navigation.reset({
+            index: 0,
+            routes: [{ name: "Root" }],
+          });
         }
       } else {
         setUploadingImage(false);
@@ -411,10 +413,10 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
     }
     await fetch(
       "https://maps.googleapis.com/maps/api/geocode/json?address=" +
-      details?.geometry?.location?.lat +
-      "," +
-      details?.geometry?.location?.lng +
-      "&key=AIzaSyAUyfI0da05cjaZ6B5zusJ9eqs00AIfakw"
+        details?.geometry?.location?.lat +
+        "," +
+        details?.geometry?.location?.lng +
+        "&key=AIzaSyAUyfI0da05cjaZ6B5zusJ9eqs00AIfakw"
     )
       .then((response) => response.json())
       .then((responseJson) => {

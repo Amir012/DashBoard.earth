@@ -16,6 +16,7 @@ import {
   LoggedInUserId,
   UserInfo,
   UserSavedLocation,
+  UserSavedLocationWithBound,
 } from "services/state";
 import { LanguageTranslation } from "utils/LanguageData";
 import CustomBackButton from "screens/youScreen/components/CustomBackButton";
@@ -46,9 +47,10 @@ interface Props {
 const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
   const data = useRecoilValue<any>(UserInfo);
   const language = useRecoilState(LanguageData);
+  const [screenLoading, setScreenLoading] = useState(true);
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
-  const [selectedAddress, setSelectedAddress] = useState<any>();
+  const [selectedAddress, setSelectedAddress] = useState<any>(undefined);
   const setLocation = useSetRecoilState(UserSavedLocation);
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
@@ -70,19 +72,25 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
   const [userAddressUpdateId, setUserAddressUpdateId] = useState();
   const loggedInUserId = useRecoilValue(LoggedInUserId);
 
-  const { data: userData,error: userError, loading: loadingUserData } = useQuery(
-    CURRENT_USER_DATA,
-    {
-      fetchPolicy: "network-only",
-    }
+  const userSavedLocationWithBound = useRecoilValue<any>(
+    UserSavedLocationWithBound
   );
-
-  const { data: userAddressData, error: UserAddress } = useQuery(GET_USER_ADDRESS, {
-    variables: { userId: loggedInUserId },
+  const {
+    data: userData,
+    error: userError,
+    loading: loadingUserData,
+  } = useQuery(CURRENT_USER_DATA, {
     fetchPolicy: "network-only",
   });
 
-
+  const {
+    loading: userAddressLoading,
+    data: userAddressData,
+    error: UserAddress,
+  } = useQuery(GET_USER_ADDRESS, {
+    variables: { userId: loggedInUserId },
+    fetchPolicy: "network-only",
+  });
   const createUserAddressFun = async () => {
     (async () => {
       let { status } = await Location.requestForegroundPermissionsAsync();
@@ -139,37 +147,66 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
               .length > 0
         )[0]?.short_name;
         let address1 = "";
-        if(responseJson?.results[0]?.address_components?.filter(
-          (x: any) =>
-            x?.types?.filter((t: any) => t == "street_number" || t == "premise").length > 0
-        )[0]?.short_name){
+        if (
+          responseJson?.results[0]?.address_components?.filter(
+            (x: any) =>
+              x?.types?.filter(
+                (t: any) => t == "street_number" || t == "premise"
+              ).length > 0
+          )[0]?.short_name
+        ) {
           address1 = responseJson?.results[0]?.address_components?.filter(
             (x: any) =>
-              x?.types?.filter((t: any) => t == "street_number" || t == "premise").length > 0
-          )[0]?.short_name
-        }else{
+              x?.types?.filter(
+                (t: any) => t == "street_number" || t == "premise"
+              ).length > 0
+          )[0]?.short_name;
+        } else {
           address1 = responseJson?.results[1]?.address_components?.filter(
             (x: any) =>
-              x?.types?.filter((t: any) => t == "street_number" || t == "premise").length > 0
-          )[0]?.short_name
+              x?.types?.filter(
+                (t: any) => t == "street_number" || t == "premise"
+              ).length > 0
+          )[0]?.short_name;
         }
 
-        if(responseJson?.results[0]?.address_components.filter(
-          (x: any) => x?.types?.filter((t: any) => t == "route" || t == "sublocality_level_2").length > 0
-        )[0]?.short_name){
-          address1 = address1 + " " +responseJson?.results[0]?.address_components.filter(
-            (x: any) => x?.types?.filter((t: any) => t == "route" || t == "sublocality_level_2").length > 0
+        if (
+          responseJson?.results[0]?.address_components.filter(
+            (x: any) =>
+              x?.types?.filter(
+                (t: any) => t == "route" || t == "sublocality_level_2"
+              ).length > 0
           )[0]?.short_name
-        }else{
-          address1 = address1 + " " + responseJson?.results[1]?.address_components.filter(
-            (x: any) => x?.types?.filter((t: any) => t == "route" || t == "sublocality_level_2").length > 0
-          )[0]?.short_name
-        }        
-        let address3 = responseJson?.results[0]?.address_components?.filter(
-          (x: any) => x?.types?.filter((t: any) => t == "neighborhood").length > 0
-        )[0]?.short_name || responseJson?.results[1]?.address_components?.filter(
-          (x: any) => x?.types?.filter((t: any) => t == "neighborhood").length > 0
-        )[0]?.short_name
+        ) {
+          address1 =
+            address1 +
+            " " +
+            responseJson?.results[0]?.address_components.filter(
+              (x: any) =>
+                x?.types?.filter(
+                  (t: any) => t == "route" || t == "sublocality_level_2"
+                ).length > 0
+            )[0]?.short_name;
+        } else {
+          address1 =
+            address1 +
+            " " +
+            responseJson?.results[1]?.address_components.filter(
+              (x: any) =>
+                x?.types?.filter(
+                  (t: any) => t == "route" || t == "sublocality_level_2"
+                ).length > 0
+            )[0]?.short_name;
+        }
+        let address3 =
+          responseJson?.results[0]?.address_components?.filter(
+            (x: any) =>
+              x?.types?.filter((t: any) => t == "neighborhood").length > 0
+          )[0]?.short_name ||
+          responseJson?.results[1]?.address_components?.filter(
+            (x: any) =>
+              x?.types?.filter((t: any) => t == "neighborhood").length > 0
+          )[0]?.short_name;
 
         setAddressLine1(address1 || "");
         setAddressLine2("");
@@ -181,11 +218,11 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
   };
 
   useEffect(() => {
-    if (userData && userAddressData) {
+    if (userData && userAddressData && !userAddressLoading) {
       setFirstName(userData?.getCurrentUser?.userSetting?.firstName);
       setLastName(userData?.getCurrentUser?.userSetting?.lastName);
       setEmail(userData?.getCurrentUser?.emailsByOwnerId?.nodes[0]?.email);
-      if(userData?.getCurrentUser?.userSetting?.location){
+      if (userData?.getCurrentUser?.userSetting?.location) {
         let location = {
           lat: userData?.getCurrentUser?.userSetting?.location?.x,
           lng: userData?.getCurrentUser?.userSetting?.location?.y,
@@ -194,9 +231,10 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
         setSelectedAddress(
           userAddressData?.user?.addressesByOwnerId?.nodes[0]?.addressLine1 +
             "," +
-            userAddressData?.user?.addressesByOwnerId?.nodes[0]?.countyProvince +
+            userAddressData?.user?.addressesByOwnerId?.nodes[0]
+              ?.countyProvince +
             "," +
-            userAddressData?.user?.addressesByOwnerId?.nodes[0]?.state 
+            userAddressData?.user?.addressesByOwnerId?.nodes[0]?.state
         );
         setUserAddressUpdateId(
           userAddressData?.user?.addressesByOwnerId?.nodes[0]?.id
@@ -207,13 +245,14 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
           userData?.getCurrentUser?.userSetting?.location?.x,
           userData?.getCurrentUser?.userSetting?.location?.y
         );
+        setScreenLoading(false);
       }
       if (userAddressData?.user?.addressesByOwnerId?.nodes?.length <= 0) {
         createUserAddressFun();
         return;
       }
     }
-  }, [userData, loadingUserData,userAddressData]);
+  }, [userData, loadingUserData, userAddressData, userAddressLoading]);
 
   const handleSettingNavigation = () => {
     navigation.goBack();
@@ -229,7 +268,7 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
     }
     setLoading(true);
 
-    if(userData?.getCurrentUser?.userSetting?.location){
+    if (userData?.getCurrentUser?.userSetting?.location) {
       await updateUserAddress({
         variables: {
           addressLine3: addressLine3,
@@ -244,7 +283,7 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
         },
         refetchQueries: [GET_PROGRAM_TRACKS],
       });
-    }else{
+    } else {
       await createUserAddress({
         variables: {
           addressLine3: addressLine3,
@@ -314,7 +353,7 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
         style={styles.resetPasswordMain}
         behavior={Platform.OS === "ios" ? "padding" : undefined}
       >
-        {loadingUserData ? (
+        {loadingUserData && userAddressLoading && screenLoading ? (
           <ActivityIndicator
             color={Colors.boldGreenGround}
             size="small"
@@ -354,14 +393,19 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
                 <Input
                   label={"Enter First Name"}
                   inputStyle={styles.inputTwo}
-                  value={firstName || userData?.getCurrentUser?.userSetting?.firstName}
+                  value={
+                    firstName ||
+                    userData?.getCurrentUser?.userSetting?.firstName
+                  }
                   onChangeText={(text) => setFirstName(text)}
                   autoFocus
                 />
                 <Input
                   label={"Enter Last Name"}
                   inputStyle={styles.input}
-                  value={lastName || userData?.getCurrentUser?.userSetting?.lastName}
+                  value={
+                    lastName || userData?.getCurrentUser?.userSetting?.lastName
+                  }
                   onChangeText={(text) => setLastName(text)}
                 />
                 <Input
@@ -371,7 +415,10 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
                   label={"Enter Email"}
                   editable={false}
                   inputStyle={styles.input}
-                  value={email || userData?.getCurrentUser?.emailsByOwnerId?.nodes[0]?.email}
+                  value={
+                    email ||
+                    userData?.getCurrentUser?.emailsByOwnerId?.nodes[0]?.email
+                  }
                   onChangeText={setEmail}
                   keyboardType="email-address"
                   colorProp={"#D3D3D3"}
@@ -451,12 +498,17 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
                   ) : (
                     <Input
                       label={
-                        selectedAddress
-                          ? selectedAddress
-                          : LanguageTranslation("STREET_ADDRESS", language)
+                        LanguageTranslation("STREET_ADDRESS", language) ||
+                        "Street Address"
                       }
                       inputStyle={styles.input}
-                      value={selectedAddress}
+                      value={
+                        userAddressData?.user?.addressesByOwnerId?.nodes[0]
+                          ?.addressLine1 === undefined ||
+                        selectedAddress === undefined
+                          ? ""
+                          : selectedAddress
+                      }
                       onFocus={() => setFocus(true)}
                     />
                   )}

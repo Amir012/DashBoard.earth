@@ -22,7 +22,7 @@ const LAThankYouScreen: React.FC<Props> = ({ navigation, route }) => {
   const handleGoBack = () => {
     navigation.reset({
       index: 0,
-      routes: [{ name: "SignUpSocialScreen" }],
+      routes: [{ name: "AnonymousLogin" }],
     });
   };
   const handleNext = () => {
@@ -39,6 +39,7 @@ const LAThankYouScreen: React.FC<Props> = ({ navigation, route }) => {
     <View style={styles.LaThankyouMain}>
       <ImageBackground
         style={styles.LaThankyouImg}
+        resizeMode="stretch"
         source={require("../../assets/images/OnboardingThankyouBackground.png")}
       >
         <TouchableOpacity
@@ -54,19 +55,24 @@ const LAThankYouScreen: React.FC<Props> = ({ navigation, route }) => {
         <Text style={styles.LaThankyouTitle}>
           {LanguageTranslation("NON_RESIDENT_COMPLETION_TITLE", language)}
         </Text>
-        <Text style={styles.LaThankyouDes}>
-          {LanguageTranslation("NON_RESIDENT_COMPLETION_SUB_TITLE", language)}
-        </Text>
-        <Text style={styles.LaThankyouDetail}>
-          {LanguageTranslation("NON_RESIDENT_COMPLETION_TEXT", language)}
-        </Text>
-        <Button
-          onPress={handleNext}
-          style={styles.LaThankyouBtn}
-          labelStyle={styles.LaThankyouBtnText}
-          type="primary"
-          label={LanguageTranslation("TAKE_SURVEY", language)}
-        />
+        <View
+          style={{
+            marginTop: "35%",
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
+          <Text style={styles.LaThankyouDetail}>
+            {LanguageTranslation("NON_RESIDENT_COMPLETION_TEXT", language)}
+          </Text>
+          <Button
+            onPress={handleNext}
+            style={styles.LaThankyouBtn}
+            labelStyle={styles.LaThankyouBtnText}
+            type="primary"
+            label={LanguageTranslation("TAKE_SURVEY", language)}
+          />
+        </View>
       </ImageBackground>
     </View>
   );

@@ -105,10 +105,6 @@ const ActionScreenUI = ({
         </TitleText>
       </View>
       <View style={styles.top}>
-        <WhoCompleted
-          completors={completors}
-          totalCount={data?.action?.userActions?.totalCount ?? undefined}
-        />
         {data?.action?.timeRequired === null ||
         (data?.action?.timeRequired?.hours === 0 &&
           data?.action?.timeRequired?.minutes === 0) ? null : (

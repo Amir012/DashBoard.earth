@@ -43,6 +43,8 @@ import {
   organizationJoin,
   partnerTrackAvaiable,
   UserSavedLocationWithBound,
+  afterAuthDataState,
+  locationTypeID,
 } from "services/state";
 import * as Notifications from "expo-notifications";
 import { useSegment } from "hooks/useSegment";
@@ -66,6 +68,7 @@ import {
 } from "customerio-reactnative";
 import Constants from "expo-constants";
 import LogRocket from "@logrocket/react-native";
+import DefaultUserModal from "components/DefaultUserModal";
 interface Props {
   navigation: any;
   route: any;
@@ -85,10 +88,12 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const hasBranchDeepLinkValue = useRecoilValue(hasBranchDeepLink);
   const ParamsList = useRecoilValue<any>(BranchParamsList);
   const SetBranchDeepLink = useSetRecoilState(hasBranchDeepLink);
-  const [selectedLanguage, setSelectedLanguage] = useState("")
+  const [selectedLanguage, setSelectedLanguage] = useState("");
   const userSavedLocationWithBound = useRecoilValue<any>(
     UserSavedLocationWithBound
   );
+  const setTypeID = useSetRecoilState(locationTypeID);
+  const typeID = useRecoilValue(locationTypeID);
   const [trackExist, setTrackExist] = useState(false);
   const setUserID = useSetRecoilState(LoggedInUserId);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
@@ -98,7 +103,16 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const swiperRef = useRef(null);
   const resetList = useResetRecoilState(LoggedInUserId);
   const client = useApolloClient();
-
+  const authData = useRecoilValue(afterAuthDataState);
+  const setAuthData = useSetRecoilState(afterAuthDataState);
+  const [anonymousDeepLink, setAnonymousDeepLink] = useState(false);
+  const [anonymousUser, setanonymousUser] = useState<any>();
+  useEffect(() => {
+    (async () => {
+      const userInfo = await AsyncStorage.getItem("USER_INFO");
+      setanonymousUser(userInfo);
+    })();
+  }, [anonymousUser]);
   const handleLogout = useCallback(async () => {
     AsyncStorage.removeItem("pagination");
     AsyncStorage.removeItem("ADDRESS");
@@ -117,7 +131,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
       });
     });
   }, []);
-
+  console.log(typeID);
   useFocusEffect(
     React.useCallback(() => {
       const onBackPress = () => {
@@ -267,7 +281,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     (async () => {
       const selectedLanguage = await AsyncStorage.getItem("Language");
       if (selectedLanguage) {
-        setSelectedLanguage(selectedLanguage)
+        setSelectedLanguage(selectedLanguage);
         userLanguage({
           variables: { langCode: selectedLanguage },
         });
@@ -300,6 +314,17 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   React.useEffect(() => {
     if (locationTypeData && !locationTypeLoading) {
       setLocationTypeData(locationTypeData?.userLocationTypes?.nodes);
+      let typeId = locationTypeData?.userLocationTypes?.nodes?.find(
+        (locationType: any) => locationType?.name?.toLowerCase() === "neighborhood" || locationType?.name?.toLowerCase() === "neighbourhood"
+      );
+      if (typeId?.id) {
+        (async () => {
+          await AsyncStorage.setItem("LOCATIONTYPE", JSON.stringify(typeId));
+          await AsyncStorage.setItem("LOCATIONTYPEID", typeId?.id);
+          await AsyncStorage.setItem("LOCATIONTYPENAME", typeId?.name);
+          setTypeID(typeId);
+        })();
+      }
     }
   }, [locationTypeData, locationTypeLoading]);
 
@@ -463,7 +488,11 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     });
   };
 
-  const matchedNodes = impactImageData.filter(impactImageData => impactImageData?.dataTags?.some(tag => tag?.toLowerCase() === selectedLanguage));
+  const matchedNodes = impactImageData.filter((impactImageData) =>
+    impactImageData?.dataTags?.some(
+      (tag) => tag?.toLowerCase() === selectedLanguage
+    )
+  );
   const unavialablePathAnalytic = (trackName: any) => {
     analytics.track("unavailable_path_message_from_deep_link", {
       track_name: trackName,
@@ -534,7 +563,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     const prod =
       Constants?.manifest2?.extra?.expoClient?.extra?.API_URL ===
         "https://api.dbe.la/graphql" ||
-        Constants?.manifest?.extra?.API_URL === "https://api.dbe.la/graphql"
+      Constants?.manifest?.extra?.API_URL === "https://api.dbe.la/graphql"
         ? true
         : false;
     const env = new CustomerIOEnv();
@@ -571,7 +600,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     global.onBoardingNotification = false;
     try {
       permission = await Notifications?.requestPermissionsAsync();
-    } catch (error) { }
+    } catch (error) {}
     if (permission?.status === "granted") {
       analytics.track("notification_settings", {
         notifications_settings: "yes",
@@ -631,7 +660,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
             analytics.getPeople().set({ push_token: token || "" });
           }
         }
-      } catch (error) { }
+      } catch (error) {}
     }
   };
 
@@ -737,16 +766,22 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
               if (ParamsList?.actionId && allDefaultActionList) {
                 handleActionNavigation();
               } else {
-                deepLinkPathPreview(tracksId?.name);
-                navigation.replace("Root", {
-                  screen: "Me",
-                  params: {
-                    screen: "PathDiscoverScreen",
+                if(anonymousUser){
+                  setAnonymousDeepLink(true);
+                  return;
+                }
+                else if(!anonymousUser){
+                  deepLinkPathPreview(tracksId?.name);
+                  navigation.replace("Root", {
+                    screen: "Me",
                     params: {
-                      switchTab: true,
+                      screen: "PathDiscoverScreen",
+                      params: {
+                        switchTab: true,
+                      },
                     },
-                  },
-                });
+                  });
+                }
               }
             }
           }
@@ -785,7 +820,48 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     programTrackEntered,
     allDefaultActionList,
   ]);
+  const [AfterAuthActionNavigation, setAfterAuthActionNavigation] =
+    useState(false);
+  const handleNavigation = useCallback(() => {
+    (async () => {
+      const userInfo = await AsyncStorage.getItem("USER_INFO");
+      if (!userInfo && authData) {
+        if (
+          authData?.screenName === "HomeScreen" &&
+          filterdstatus?.length > 0
+        ) {
+          global.navigation_tap = authData?.screenName;
+          let actionNotAtHome = false;
+          filterdstatus?.map((item: any) => {
+            if (item?.action?.id === authData?.actionId) {
+              setAfterAuthActionNavigation(true);
+              actionNotAtHome = true;
+            }
+          });
+          if (!actionNotAtHome) {
+            setTrackExist(true);
+          }
+          setAuthData(null);
+        } else if (
+          authData?.screenName === "ActionFirstScreen" ||
+          authData?.screenName === "PathDiscoverScreen"
+        ) {
+          navigation.navigate("ActionFirstScreen");
+        } else if (authData?.orgId) {
+          navigation.navigate("LocalPartners");
+        } else if (authData?.screenName === "MyDashboard") {
+          navigation.navigate("MyDashboard");
+        }
+      }
+    })();
+  }, [filterdstatus, authData]);
 
+  useFocusEffect(handleNavigation);
+  const Close = () => {
+    setAnonymousDeepLink(false);
+    SetBranchDeepLink(true);
+    // setmeTabModal(false);
+  };
   return (
     <View style={styles.morePathMain}>
       <View style={{ marginTop: 35 }}>
@@ -807,6 +883,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
             tracksList={filterdstatus}
             navigation={navigation}
             screen={"HomeScreen"}
+            afterAuthActionNavigation={AfterAuthActionNavigation}
           />
 
           <Text style={styles.Impact} numberOfLines={1}>
@@ -856,6 +933,11 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
           </View>
         </ScrollView>
       </View>
+      <DefaultUserModal
+        navigation={navigation}
+        hide={() => Close()}
+        isVisible={anonymousDeepLink}
+      />
       <Modal isVisible={trackExist}>
         <View style={styles.modalContainer}>
           <Text style={styles.modalTitle}>

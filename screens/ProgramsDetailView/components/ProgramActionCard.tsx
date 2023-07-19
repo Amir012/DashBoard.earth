@@ -285,10 +285,6 @@ const ProgramActionCard: React.FC<Props> = ({
           </View>
           {completors ? (
             <View style={styles.programActionTop}>
-              <WhoCompletedProgram
-                completors={completors || []}
-                totalCount={allUserActions?.totalCount ?? "undefined"}
-              />
               {action?.timeRequired === null ||
               (action?.timeRequired?.hours === 0 &&
                 action?.timeRequired?.minutes === 0) ? null : (

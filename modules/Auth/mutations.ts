@@ -1,4 +1,4 @@
-import { gql } from '@apollo/client';
+import { gql } from "@apollo/client";
 
 export const REGISTER = gql`
   mutation Register($email: String!, $password: String!) {
@@ -69,7 +69,12 @@ export const SOCIAL_LOGIN_NEW = gql`
     $socialid: String!
   ) {
     socialSignon(
-      input: { email: $email, socialtype: $socialType, socialid: $socialid,rememberMe: true }
+      input: {
+        email: $email
+        socialtype: $socialType
+        socialid: $socialid
+        rememberMe: true
+      }
     ) {
       result {
         isNewUser
@@ -83,10 +88,16 @@ export const SOCIAL_LOGIN_NEW = gql`
 `;
 
 export const SOCIAL_LOGIN = gql`
-  mutation loginSocialNew($email: String!, $socialType: Socialtype!, $socialid: String!) {
-    loginSocial(input:{email:$email, socialtype:$socialType, socialid:$socialid}){
+  mutation loginSocialNew(
+    $email: String!
+    $socialType: Socialtype!
+    $socialid: String!
+  ) {
+    loginSocial(
+      input: { email: $email, socialtype: $socialType, socialid: $socialid }
+    ) {
       clientMutationId
-      apiToken{
+      apiToken {
         accessToken
         userId
       }
@@ -95,8 +106,14 @@ export const SOCIAL_LOGIN = gql`
 `;
 
 export const SOCIAL_REGISTER = gql`
-  mutation RegisterSocial($email: String!, $socialid: String!, $socialtype: Socialtype!) {
-    registerSocial(input: { email: $email, socialid:$socialid, socialtype: $socialtype }) {
+  mutation RegisterSocial(
+    $email: String!
+    $socialid: String!
+    $socialtype: Socialtype!
+  ) {
+    registerSocial(
+      input: { email: $email, socialid: $socialid, socialtype: $socialtype }
+    ) {
       apiToken {
         accessToken
         userId
@@ -119,13 +136,50 @@ export const CREATE_USER_SETTINGS_AND_PROFILE = gql`
     $displayName: String!
     $firstName: String!
     $lastName: String!
+    $location: GeoJSON
+    $typeId: UUID!
   ) {
     createUserSetting(
-      input: { userSetting: { firstName: $firstName, lastName: $lastName, userId: $userId } }
+      input: {
+        userSetting: {
+          location: $location
+          firstName: $firstName
+          lastName: $lastName
+          userId: $userId
+        }
+      }
     ) {
       clientMutationId
       userSetting {
         id
+        user {
+          userLocations {
+            nodes {
+              location {
+                coords {
+                  x
+                  y
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    createUserLocation(
+      input: {
+        userLocation: { userId: $userId, coords: $location, typeId: $typeId }
+      }
+    ) {
+      userLocation {
+        id
+        name
+        coords {
+          geojson
+        }
+        type {
+          name
+        }
       }
     }
     createUserProfile(input: { userProfile: { userId: $userId } }) {
@@ -154,7 +208,9 @@ export const SEND_EMAIL_VERIFICATION = gql`
 
 export const USER_PROFILE_PICTURE = gql`
   mutation updateUserProfilePicture($userId: UUID!, $profilePicture: Upload!) {
-    updateUser(input: { patch: { profilePictureUpload: $profilePicture }, id: $userId }) {
+    updateUser(
+      input: { patch: { profilePictureUpload: $profilePicture }, id: $userId }
+    ) {
       clientMutationId
       user {
         profilePicture

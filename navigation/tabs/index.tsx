@@ -24,6 +24,7 @@ import {
   userActionState,
   hasBranchDeepLink,
   partnerTrackAvaiable,
+  afterAuthDataState,
 } from "../../services/state";
 import {
   GET_ORGANIZATION,
@@ -54,6 +55,8 @@ export default function BottomTabNavigator({ navigation }) {
   const BranchParams = useRecoilValue<any>(BranchParamsList);
   const [anonymousUser, setanonymousUser] = useState<any>();
   const [meTabModal, setmeTabModal] = useState(false);
+  const setAuthData = useSetRecoilState(afterAuthDataState);
+  const [meTabScreen,setmeTabScreen]=useState(false)
   const { data } = useQuery(GET_USER_MEMBERSHIP, {
     variables: { id: loggedInUserId },
     fetchPolicy: "network-only",
@@ -82,6 +85,7 @@ export default function BottomTabNavigator({ navigation }) {
 
   const Close = () => {
     setmeTabModal(false);
+    setmeTabScreen(false);
   };
 
   return (
@@ -117,6 +121,7 @@ export default function BottomTabNavigator({ navigation }) {
           component={HomeScreen}
           listeners={() => ({
             tabPress: () => {
+              setAuthData(null);
               global.modal_previous_screen="home_tab"
               analytics.track("home_tab_tapped", {});
               Segment?.cio?.track(loggedInUserId, {
@@ -147,6 +152,7 @@ export default function BottomTabNavigator({ navigation }) {
           component={ActionsNavigator} //ActionScreen
           listeners={() => ({
             tabPress: () => {
+              setAuthData(null);
               global.modal_previous_screen="Action_tab"
               if (global.partnerTabclicked) {
                 global.partnerTabclicked = false;
@@ -186,6 +192,7 @@ export default function BottomTabNavigator({ navigation }) {
             component={PartnersNavigator}
             listeners={{
               tabPress: () => {
+                setAuthData(null);
                 setUserAction(true);
                 hasBranchDeepLinkValue(true);
                 global.modal_previous_screen="localPartner_tab"
@@ -222,7 +229,9 @@ export default function BottomTabNavigator({ navigation }) {
           component={DashboardNavigator}
           listeners={({ navigation }) => ({
             tabPress: (e) => {
+              setAuthData(null);
               if (anonymousUser) {
+                setmeTabScreen(true);
                 e.preventDefault();
                 setmeTabModal(true);
               } else {
@@ -230,7 +239,7 @@ export default function BottomTabNavigator({ navigation }) {
                   global.meTabClicked = false;
                   navigation.replace("MyDashboard");
                 } else {
-                navigation.navigate("MyDashboard");
+                navigation.replace("MyDashboard");
                 }
                 setUserAction(true);
                 hasBranchDeepLinkValue(true);
@@ -259,6 +268,7 @@ export default function BottomTabNavigator({ navigation }) {
         navigation={navigation}
         hide={() => Close()}
         isVisible={meTabModal}
+        meTabClick={meTabScreen}
       />
     </>
   );
