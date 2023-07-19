@@ -306,9 +306,8 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     if (locationTypeData && !locationTypeLoading) {
       setLocationTypeData(locationTypeData?.userLocationTypes?.nodes);
       let typeId = locationTypeData?.userLocationTypes?.nodes?.find(
-        (locationType: any) => locationType?.name === "Neighbourhood"
+        (locationType: any) => locationType?.name?.toLowerCase() === "neighborhood" || locationType?.name?.toLowerCase() === "neighbourhood"
       );
-
       if (typeId?.id) {
         (async () => {
           await AsyncStorage.setItem("LOCATIONTYPE", JSON.stringify(typeId));

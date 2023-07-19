@@ -358,7 +358,6 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
         index: 0,
         routes: [{ name: "Root" }],
       });
-      navigation.navigate("Root");
     }
   }, [availAblePartnerTrack]);
 

@@ -30,7 +30,10 @@ import SearchableDropdown from "react-native-searchable-dropdown";
 import Icon from "react-native-vector-icons/FontAwesome";
 import Colors from "constants/Colors";
 import { LA } from "../../components/Neighborhood";
-import { KeyboardAvoidingView } from "react-native";
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view'
+
+const NEIGHBORHOOD_ITEMS = LA.map((item, index) => ({ ...item, id: index, name: item.neighborhood }))
+
 interface Props {
   navigation: any;
 }
@@ -125,28 +128,6 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
     navigation.navigate("OnboardingCityScreen", { key: "NonLA" });
   };
 
-  const handleScreenPress = () => {
-    Keyboard.dismiss();
-    setSelectedLocation(null);
-    setIsDropdownActive(false);
-  };
-
-  const setPadding = () => {
-    let paddingHorizontal = 0;
-    if (locationItem?.length <= 0) {
-      if (!isDropdownActive && selectedLocation) {
-        paddingHorizontal = 35;
-        return;
-      }
-      paddingHorizontal = 35;
-    } else if (selectedLocation) {
-      paddingHorizontal = 35;
-    } else if (!isDropdownActive && locationItem?.length > 0) {
-      paddingHorizontal = 35;
-    }
-    return paddingHorizontal;
-  };
-
   useEffect(() => {
     if (!isDropdownActive) {
       setLocationItem("");
@@ -154,189 +135,184 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
   }, [isDropdownActive]);
 
   return (
-    <TouchableWithoutFeedback onPress={handleScreenPress}>
-      <KeyboardAvoidingView
-        style={styles.containerSignupSocialEmail}
-        behavior={Platform.OS === "android" ? "height" : "position"}
-        keyboardVerticalOffset={verticalOffset}
-        enabled
-      >
-        <View>
-          <View style={styles.LanguageContainer}>
-            <HeaderLanguage
-              right
-              title={"DASHBOARD.EARTH"}
-              onPressLangugae={handleLanguage}
-            />
-            <SelectLanguageModal
-              Visibility={languageSelection}
-              Navigation={navigation}
-              onPressBack={() => {
-                setLanguageSelection(false);
-              }}
-            />
-          </View>
-
-          <Image
-            source={require("../../assets/images/DBE_Logo.png")}
-            style={styles.LogoDefault}
+    <KeyboardAwareScrollView
+      contentContainerStyle={styles.containerSignupSocialEmail}
+      bounces={false}
+      nestedScrollEnabled
+      keyboardShouldPersistTaps="handled"
+    >
+      <>
+        <View style={styles.LanguageContainer}>
+          <HeaderLanguage
+            right
+            title={"DASHBOARD.EARTH"}
+            onPressLangugae={handleLanguage}
           />
-          <View>
-            <View
-              style={[
-                styles.textView,
-                {
-                  marginTop: Dimensions.get("window").height < 800 ? 40 : 60,
-                },
-              ]}
-            >
-              <Text style={styles.WelcomeText}>
-                {LanguageTranslation("ONBOARDING_WELCOME_TITLE", language) ||
-                  "Welcome to Dashboard.Earth"}
-              </Text>
-              <Text style={[styles.findText, styles.findInertext]}>
-                {LanguageTranslation("ONBOARDING_WELCOME_SUBTITLE", language) ||
-                  "Find climate actions with rewards and incentives in your area."}
-              </Text>
-            </View>
-            <View
-              style={[
-                styles.dropdownContainer,
-                {
-                  backgroundColor: isDropdownActive
-                    ? Colors.warmNaturalType
-                    : Colors.lightGreen,
-                },
-              ]}
-            >
-              {!isDropdownActive && (
-                <View
-                  style={{
-                    position: "absolute",
-                    start: 0,
-                    paddingTop: 22,
-                    paddingBottom: 20,
-                    paddingHorizontal: 20,
-                    alignSelf: "flex-start",
-                  }}
-                >
-                  <Icon name="search" size={20} color={Colors.black} />
-                </View>
-              )}
-
-              {isDropdownActive && locationItem?.length <= 0 && (
-                <View
-                  style={{
-                    position: "absolute",
-                    start: 0,
-                    paddingTop: 22,
-                    paddingHorizontal: 20,
-                    alignSelf: "flex-start",
-                  }}
-                >
-                  <Icon name="search" size={20} color={Colors.black} />
-                </View>
-              )}
-
-              <SearchableDropdown
-                onItemSelect={(item: any) => handleSignin(item)}
-                containerStyle={{
-                  paddingHorizontal: 20,
-                  paddingTop: 5,
-                  flex: 1,
-                }}
-                selectedItems={selectedLocation}
-                itemTextStyle={styles.itemText}
-                items={LA}
-                textInputStyle={styles.textInputContainer}
-                itemsContainerStyle={styles.itemContainer}
-                itemStyle={{
-                  paddingVertical: 5,
-                  paddingHorizontal: 0,
-                }}
-                resetValue={false}
-                placeholderTextColor={Colors.black}
-                textInputProps={{
-                  placeholder: !isDropdownActive
-                    ? LanguageTranslation(
-                        "ONBOARDING_FIND_YOUR_NEIGHBOURHOOD",
-                        language
-                      )
-                    : "",
-                  underlineColorAndroid: "transparent",
-                  style: {
-                    paddingVertical: 15,
-                    color: Colors.black,
-                    ...Typography.ButtonCopy,
-                    borderBottomWidth: isDropdownActive ? 0.2 : 0,
-                    width: "100%",
-                    paddingHorizontal: setPadding(),
-                  },
-                }}
-                underlineColorAndroid="transparent"
-                onFocus={() => setIsDropdownActive(true)}
-                onBlur={() => {
-                  setSelectedLocation(null);
-                  setLocationItem("");
-                  setIsDropdownActive(false);
-                }}
-                onChangeText={(text: any) => setLocationItem(text)}
-                listProps={{
-                  nestedScrollEnabled: true,
-                }}
-              />
-            </View>
-          </View>
-          <TouchableOpacity
-            style={styles.notLaFlow}
-            onPress={handleNonResident}
-          >
-            <Text
-              style={{
-                ...Typography.Bodyregular,
-              }}
-            >
-              {LanguageTranslation("ONBOARDING_NOT_AN_LA_RESIDENT", language) ||
-                "Don't live in LA ?"}
-            </Text>
-            <Text style={{ textDecorationLine: "underline" }}>
-              {" "}
-              {LanguageTranslation(
-                "ONBOARDING_NOT_AN_LA_RESIDENT_CLICK_HERE",
-                language
-              ) || "Click here"}
-            </Text>
-          </TouchableOpacity>
-          <ImageBackground
-            resizeMode="stretch"
-            style={styles.bottomBackgroundLayera}
-            source={require("../../assets/images/signUpBG.png")}
-          >
-            <View
-              style={{
-                bottom: 80,
-                alignSelf: "center",
-                position: "absolute",
-              }}
-            >
-              <Text numberOfLines={2} style={[styles.termCondition]}>
-                {LanguageTranslation("email_password_terms", language)}
-              </Text>
-              <Text
-                numberOfLines={2}
-                onPress={handleTermsPress}
-                style={[
-                  styles.termCondition,
-                  { textDecorationLine: "underline" },
-                ]}
-              >
-                {LanguageTranslation("T&C", language)}
-              </Text>
-            </View>
-          </ImageBackground>
+          <SelectLanguageModal
+            Visibility={languageSelection}
+            Navigation={navigation}
+            onPressBack={() => {
+              setLanguageSelection(false);
+            }}
+          />
         </View>
-      </KeyboardAvoidingView>
-    </TouchableWithoutFeedback>
+        <Image
+          source={require("../../assets/images/DBE_Logo.png")}
+          style={styles.LogoDefault}
+        />
+      </>
+      <>
+        <View
+          style={[
+            styles.textView,
+            {
+              marginTop: Dimensions.get("window").height < 800 ? 40 : 60,
+            },
+          ]}
+        >
+          <Text style={styles.WelcomeText}>
+            {LanguageTranslation("ONBOARDING_WELCOME_TITLE", language) ||
+              "Welcome to Dashboard.Earth"}
+          </Text>
+          <Text style={[styles.findText, styles.findInertext]}>
+            {LanguageTranslation("ONBOARDING_WELCOME_SUBTITLE", language) ||
+              "Find climate actions with rewards and incentives in your area."}
+          </Text>
+        </View>
+        <View
+          style={[
+            styles.dropdownContainer,
+            {
+              backgroundColor: Colors.warmNaturalType,
+            },
+          ]}
+        >
+          <SearchableDropdown
+            onItemSelect={(item: any) => handleSignin(item)}
+            containerStyle={{
+              paddingHorizontal: 20,
+              paddingTop: Platform.OS === 'android' ? 0 : 5,
+              width: '100%',
+            }}
+            selectedItems={selectedLocation}
+            itemTextStyle={styles.itemText}
+            items={NEIGHBORHOOD_ITEMS}
+            itemsContainerStyle={styles.itemContainer}
+            itemStyle={{
+              paddingVertical: 5,
+              paddingHorizontal: 0,
+            }}
+            resetValue={false}
+            placeholderTextColor={Colors.suvaGray}
+            textInputProps={{
+              placeholder: LanguageTranslation(
+                "ONBOARDING_FIND_YOUR_NEIGHBOURHOOD",
+                language
+              ),
+              underlineColorAndroid: "transparent",
+              style: {
+                ...styles.textInputContainer,
+                paddingVertical: 15,
+                color: Colors.black,
+                ...Typography.ButtonCopy,
+                borderBottomWidth: isDropdownActive ? 0.2 : 0,
+                width: "100%",
+                paddingHorizontal: 32,
+              },
+            }}
+            underlineColorAndroid="transparent"
+            onFocus={() => setIsDropdownActive(true)}
+            onBlur={() => {
+              setSelectedLocation(null);
+              setLocationItem("");
+              setIsDropdownActive(false);
+            }}
+            onChangeText={(text: any) => setLocationItem(text)}
+            listProps={{
+              nestedScrollEnabled: true,
+            }}
+            
+          />
+          <View
+            style={{
+              position: "absolute",
+              start: 0,
+              paddingTop: 22,
+              paddingBottom: 20,
+              paddingHorizontal: 20,
+              alignSelf: "flex-start",
+            }}
+          >
+            <Icon name="search" size={20} color={Colors.black} />
+          </View>
+        </View>
+
+        <TouchableOpacity
+          style={styles.notLaFlow}
+          onPress={handleNonResident}
+        >
+          <Text
+            style={{
+              ...Typography.Bodyregular,
+              alignSelf:'center'
+            }}
+          >
+            {LanguageTranslation(
+              "ONBOARDING_NOT_AN_LA_RESIDENT",
+              language
+            ) || "Don't live in LA ?"}
+          </Text>
+          <Text style={{ textDecorationLine: "underline" }}>
+            {" "}
+            {LanguageTranslation(
+              "ONBOARDING_NOT_AN_LA_RESIDENT_CLICK_HERE",
+              language
+            ) || "Click here"}
+          </Text>
+        </TouchableOpacity>
+      </>
+      <View
+        style={{
+          height: 300,
+          width: "100%",
+          flex: 1,
+          position: "absolute",
+          bottom: 0,
+          justifyContent: "flex-end",
+        }}
+      >
+        <ImageBackground
+          resizeMode="stretch"
+          style={{ height: 230 }}
+          source={require("../../assets/images/signUpBG.png")}
+        >
+          <View
+            style={{
+              position: "absolute",
+              bottom: 80,
+              paddingHorizontal: 60,
+              alignSelf: "center",
+              flex: 1,
+              justifyContent: "flex-end",
+            }}
+          >
+            <Text numberOfLines={2} style={[styles.termCondition]}>
+              {LanguageTranslation("email_password_terms", language)}
+            </Text>
+            <Text
+              numberOfLines={2}
+              onPress={handleTermsPress}
+              style={[
+                styles.termCondition,
+                { textDecorationLine: "underline" },
+              ]}
+            >
+              {LanguageTranslation("T&C", language)}
+            </Text>
+          </View>
+        </ImageBackground>
+      </View>
+    </KeyboardAwareScrollView>
   );
 };
 
