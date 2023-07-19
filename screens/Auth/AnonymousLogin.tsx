@@ -8,7 +8,7 @@ import {
   TouchableWithoutFeedback,
   View,
 } from "react-native";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import HeaderLanguage from "components/HeaderLanguage";
 import SelectLanguageModal from "components/SelectLanguageModal";
 import Typography from "constants/Typography";
@@ -26,7 +26,7 @@ import { LoggedInUserId } from "services/state";
 import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
 import global from "services/global";
-import SearchableDropdown from "react-native-searchable-dropdown";
+import SearchableDropdown from "../../components/Searchable_dropdown";
 import Icon from "react-native-vector-icons/FontAwesome";
 import Colors from "constants/Colors";
 import { LA } from "../../components/Neighborhood";
@@ -66,7 +66,6 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
   const handleSignin = (item: any) => {
     setLocationItem("");
     setIsDropdownActive(true);
-    setIsDropdownActive(false);
     setSelectedLocation(item);
     setAuthData(null);
     global.afterAuth = false;
@@ -157,7 +156,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
     <TouchableWithoutFeedback onPress={handleScreenPress}>
       <KeyboardAvoidingView
         style={styles.containerSignupSocialEmail}
-        behavior={Platform.OS === "android" ? "height" : "position"}
+        behavior={"position"}
         keyboardVerticalOffset={verticalOffset}
         enabled
       >
@@ -199,93 +198,95 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
                   "Find climate actions with rewards and incentives in your area."}
               </Text>
             </View>
-            <View
-              style={[
-                styles.dropdownContainer,
-                {
-                  backgroundColor: isDropdownActive
-                    ? Colors.warmNaturalType
-                    : Colors.lightGreen,
-                },
-              ]}
-            >
-              {!isDropdownActive && (
-                <View
-                  style={{
-                    position: "absolute",
-                    start: 0,
-                    paddingTop: 22,
-                    paddingBottom: 20,
-                    paddingHorizontal: 20,
-                    alignSelf: "flex-start",
-                  }}
-                >
-                  <Icon name="search" size={20} color={Colors.black} />
-                </View>
-              )}
-
-              {isDropdownActive && locationItem?.length <= 0 && (
-                <View
-                  style={{
-                    position: "absolute",
-                    start: 0,
-                    paddingTop: 22,
-                    paddingHorizontal: 20,
-                    alignSelf: "flex-start",
-                  }}
-                >
-                  <Icon name="search" size={20} color={Colors.black} />
-                </View>
-              )}
-
-              <SearchableDropdown
-                onItemSelect={(item: any) => handleSignin(item)}
-                containerStyle={{
+          </View>
+          <View
+            style={[
+              styles.dropdownContainer,
+              {
+                backgroundColor: isDropdownActive
+                  ? Colors.warmNaturalType
+                  : Colors.lightGreen,
+              },
+            ]}
+          >
+            {!isDropdownActive && (
+              <View
+                style={{
+                  position: "absolute",
+                  start: 0,
+                  paddingTop: 22,
+                  paddingBottom: 20,
                   paddingHorizontal: 20,
-                  paddingTop: 5,
-                  flex: isDropdownActive ? 1 : 0,
+                  alignSelf: "flex-start",
                 }}
-                selectedItems={selectedLocation}
-                itemTextStyle={styles.itemText}
-                items={LA}
-                textInputStyle={styles.textInputContainer}
-                itemsContainerStyle={styles.itemContainer}
-                itemStyle={{
-                  paddingVertical: 5,
-                  paddingHorizontal: 0,
+              >
+                <Icon name="search" size={20} color={Colors.black} />
+              </View>
+            )}
+
+            {isDropdownActive && locationItem?.length <= 0 && (
+              <View
+                style={{
+                  position: "absolute",
+                  start: 0,
+                  paddingTop: 22,
+                  paddingHorizontal: 20,
+                  alignSelf: "flex-start",
                 }}
-                resetValue={false}
-                placeholderTextColor={Colors.black}
-                textInputProps={{
-                  placeholder: !isDropdownActive
-                    ? LanguageTranslation(
-                        "ONBOARDING_FIND_YOUR_NEIGHBOURHOOD",
-                        language
-                      )
-                    : "",
-                  underlineColorAndroid: "transparent",
-                  style: {
-                    paddingVertical: 15,
-                    color: Colors.black,
-                    ...Typography.ButtonCopy,
-                    borderBottomWidth: isDropdownActive ? 0.3 : 0,
-                    width: "100%",
-                    paddingHorizontal: setPadding(),
-                  },
-                }}
-                underlineColorAndroid="transparent"
-                onFocus={() => setIsDropdownActive(true)}
-                onBlur={() => {
-                  setSelectedLocation(null);
-                  setLocationItem("");
-                  setIsDropdownActive(false);
-                }}
-                onChangeText={(text: any) => setLocationItem(text)}
-                listProps={{
-                  nestedScrollEnabled: true,
-                }}
-              />
-            </View>
+              >
+                <Icon name="search" size={20} color={Colors.black} />
+              </View>
+            )}
+
+            <SearchableDropdown
+              onItemSelect={(item: any) => handleSignin(item)}
+              containerStyle={{
+                paddingHorizontal: 20,
+                paddingTop: 5,
+                flex: isDropdownActive ? 1 : 0,
+              }}
+              selectedItems={selectedLocation}
+              itemTextStyle={styles.itemText}
+              items={LA}
+              textInputStyle={styles.textInputContainer}
+              itemsContainerStyle={styles.itemContainer}
+              itemStyle={{
+                paddingVertical: 5,
+                paddingHorizontal: 0,
+              }}
+              resetValue={false}
+              placeholderTextColor={Colors.black}
+              textInputProps={{
+                placeholder: !isDropdownActive
+                  ? LanguageTranslation(
+                      "ONBOARDING_FIND_YOUR_NEIGHBOURHOOD",
+                      language
+                    )
+                  : "",
+                underlineColorAndroid: "transparent",
+                style: {
+                  paddingVertical: 15,
+                  color: Colors.black,
+                  ...Typography.ButtonCopy,
+                  borderBottomWidth: isDropdownActive ? 0.3 : 0,
+                  width: "100%",
+                  paddingHorizontal: setPadding(),
+                },
+              }}
+              underlineColorAndroid="transparent"
+              onBlur={() => {
+                setSelectedLocation(null);
+                setLocationItem("");
+                setIsDropdownActive(false);
+              }}
+              onFocus={() => {
+                setIsDropdownActive(true);
+              }}
+              onChangeText={(text: any) => setLocationItem(text)}
+              listProps={{
+                nestedScrollEnabled: true,
+              }}
+            />
           </View>
           {!isDropdownActive && (
             <TouchableOpacity

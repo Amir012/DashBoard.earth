@@ -320,9 +320,9 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
               name: firstName,
               email: userEmail,
             });
-            navigation.navigate("WelcomeScreen", {
-              Previous_Screen: "LAWin",
-              userSettingId: res?.data?.createUserSetting?.userSetting?.id,
+            navigation.reset({
+              index: 0,
+              routes: [{ name: "Root" }],
             });
           });
         } else {
