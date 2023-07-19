@@ -379,9 +379,7 @@ export const styles = StyleSheet.create({
     marginLeft: 25,
     marginTop: 2,
   },
-  //SignupSocialEmail
   containerSignupSocialEmail: {
-    // justifyContent: "space-evenly",
     backgroundColor: Colors.warmNeutralGround,
     flexGrow: 1,
     paddingTop: 20,
@@ -542,8 +540,8 @@ export const styles = StyleSheet.create({
   textInputContainer: {
     padding: 12,
     color: Colors.black,
+    // backgroundColor: Colors.yellow,
     ...Typography.ButtonCopy,
-    flex: 1,
   },
   itemContainer: {
     elevation: 2,
