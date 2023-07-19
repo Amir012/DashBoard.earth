@@ -754,22 +754,16 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
               if (ParamsList?.actionId && allDefaultActionList) {
                 handleActionNavigation();
               } else {
-                if(anonymousUser){
-                  setAnonymousDeepLink(true);
-                  return;
-                }
-                else if(!anonymousUser){
-                  deepLinkPathPreview(tracksId?.name);
-                  navigation.replace("Root", {
-                    screen: "Me",
+                deepLinkPathPreview(tracksId?.name);
+                navigation.replace("Root", {
+                  screen: "Me",
+                  params: {
+                    screen: "PathDiscoverScreen",
                     params: {
-                      screen: "PathDiscoverScreen",
-                      params: {
-                        switchTab: true,
-                      },
+                      switchTab: true,
                     },
-                  });
-                }
+                  },
+                });
               }
             }
           }
