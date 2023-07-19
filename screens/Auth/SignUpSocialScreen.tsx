@@ -530,7 +530,6 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
             });
           }
         } else {
-          if (userAddressData?.user?.addressesByOwnerId?.nodes?.length <= 0) {
             LogRocket.identify(userData?.getCurrentUser?.id, {
               name: userData?.getCurrentUser?.userSetting?.firstName,
               email: email,
@@ -540,7 +539,6 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
               index: 0,
               routes: [{ name: "Root" }],
             });
-          }
         }
       }
     })();
