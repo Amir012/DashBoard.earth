@@ -221,8 +221,6 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
   useEffect(() => {
     if (registerResponse) {
       (async () => {
-        let typeid = await AsyncStorage.getItem("LOCATIONTYPEID");
-        let typename = await AsyncStorage.getItem("LOCATIONTYPENAME");
         let selectedLanguage: any = await AsyncStorage.getItem("Language");
         setDefaultLanguage(selectedLanguage);
         if (registerResponse) {
@@ -236,12 +234,6 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
           await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
           await AsyncStorage.setItem("USER_ID", userId);
           await AsyncStorage.setItem("USER_EMAIL", email);
-          const lat = await AsyncStorage.getItem("LAT");
-          const lng = await AsyncStorage.getItem("LNG");
-          const location = {
-            type: "Point",
-            coordinates: [lat, lng],
-          };
           client.writeQuery({
             query: USER_ID,
             data: { getCurrentUserId: userId },
@@ -255,9 +247,6 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
               displayName,
               firstName,
               lastName,
-              location,
-              typeId: typeid,
-              name: typename,
             },
           }).then(async (res: any) => {
             const localStoreLanguage = await AsyncStorage.getItem("Language");

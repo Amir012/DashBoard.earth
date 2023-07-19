@@ -131,7 +131,6 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
       });
     });
   }, []);
-  console.log(typeID);
   useFocusEffect(
     React.useCallback(() => {
       const onBackPress = () => {
@@ -314,17 +313,6 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   React.useEffect(() => {
     if (locationTypeData && !locationTypeLoading) {
       setLocationTypeData(locationTypeData?.userLocationTypes?.nodes);
-      let typeId = locationTypeData?.userLocationTypes?.nodes?.find(
-        (locationType: any) => locationType?.name?.toLowerCase() === "neighborhood" || locationType?.name?.toLowerCase() === "neighbourhood"
-      );
-      if (typeId?.id) {
-        (async () => {
-          await AsyncStorage.setItem("LOCATIONTYPE", JSON.stringify(typeId));
-          await AsyncStorage.setItem("LOCATIONTYPEID", typeId?.id);
-          await AsyncStorage.setItem("LOCATIONTYPENAME", typeId?.name);
-          setTypeID(typeId);
-        })();
-      }
     }
   }, [locationTypeData, locationTypeLoading]);
 

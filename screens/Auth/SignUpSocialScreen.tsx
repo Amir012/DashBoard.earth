@@ -461,17 +461,9 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           query: USER_ID,
           data: { getCurrentUserId: userId },
         });
-        const lat = await AsyncStorage.getItem("LAT");
-        const lng = await AsyncStorage.getItem("LNG");
-        const selectedLocation = {
-          type: "Point",
-          coordinates: [lat, lng],
-        };
         if (!userEmailResponse?.getCurrentUser?.userSetting) {
           if (response?.socialSignon?.result?.isNewUser || !socialLoginError) {
             const localStoreLanguage = await AsyncStorage.getItem("Language");
-            let typeid = await AsyncStorage.getItem("LOCATIONTYPEID");
-            let typename = await AsyncStorage.getItem("LOCATIONTYPENAME");
             analytics.track("onboarding_account_created", {
               distinct_id: userId,
               email: userEmail,
@@ -500,9 +492,6 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
                 displayName: displayName || "",
                 firstName: firstName || "",
                 lastName: lastName || "",
-                location: selectedLocation || "",
-                typeId: typeid,
-                name: typename,
               },
             }).then(async (res: any) => {
               analytics.identify(userId);

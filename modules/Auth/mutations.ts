@@ -136,50 +136,13 @@ export const CREATE_USER_SETTINGS_AND_PROFILE = gql`
     $displayName: String!
     $firstName: String!
     $lastName: String!
-    $location: GeoJSON
-    $typeId: UUID!
   ) {
     createUserSetting(
-      input: {
-        userSetting: {
-          location: $location
-          firstName: $firstName
-          lastName: $lastName
-          userId: $userId
-        }
-      }
+      input: { userSetting: { firstName: $firstName, lastName: $lastName, userId: $userId } }
     ) {
       clientMutationId
       userSetting {
         id
-        user {
-          userLocations {
-            nodes {
-              location {
-                coords {
-                  x
-                  y
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-    createUserLocation(
-      input: {
-        userLocation: { userId: $userId, coords: $location, typeId: $typeId }
-      }
-    ) {
-      userLocation {
-        id
-        name
-        coords {
-          geojson
-        }
-        type {
-          name
-        }
       }
     }
     createUserProfile(input: { userProfile: { userId: $userId } }) {

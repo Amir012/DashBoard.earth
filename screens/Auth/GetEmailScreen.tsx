@@ -284,14 +284,6 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
         await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
         await AsyncStorage.setItem("USER_ID", userId);
         await AsyncStorage.setItem("USER_EMAIL", userEmail);
-        let typeid = await AsyncStorage.getItem("LOCATIONTYPEID");
-        let typename = await AsyncStorage.getItem("LOCATIONTYPENAME");
-        const lat = await AsyncStorage.getItem("LAT");
-        const lng = await AsyncStorage.getItem("LNG");
-        const location = {
-          type: "Point",
-          coordinates: [lat, lng],
-        };
         client.writeQuery({
           query: USER_ID,
           data: { getCurrentUserId: userId },
@@ -306,9 +298,6 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
               displayName: displayName || "",
               firstName: firstName || "",
               lastName: lastName || "",
-              location: location,
-              typeId: typeid,
-              name: typename,
             },
           }).then(async (res: any) => {
             analytics.identify(userId);

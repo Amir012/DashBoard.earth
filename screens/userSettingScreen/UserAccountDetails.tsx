@@ -506,7 +506,7 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
                         userAddressData?.user?.addressesByOwnerId?.nodes[0]
                           ?.addressLine1 === undefined ||
                         selectedAddress === undefined
-                          ? ""
+                          ? LanguageTranslation("PROFILE_SETTING_ADD_ADDRESS", language) ||"Select Your Location"
                           : selectedAddress
                       }
                       onFocus={() => setFocus(true)}
