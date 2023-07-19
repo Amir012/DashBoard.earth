@@ -14,7 +14,7 @@ import SelectLanguageModal from "components/SelectLanguageModal";
 import Typography from "constants/Typography";
 import { TouchableOpacity } from "react-native-gesture-handler";
 import { EsTermsURI, termsURI } from "services/links";
-import { styles } from "./styles";
+import { styles, verticalOffset } from "./styles";
 import { LOGIN } from "modules/Auth";
 import { useMutation } from "@apollo/client";
 import { ACCESS_TOKEN } from "services/storage";
@@ -150,39 +150,37 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
   useEffect(() => {
     if (!isDropdownActive) {
       setLocationItem("");
-      // alert('shh')
     }
   }, [isDropdownActive]);
 
   return (
     <TouchableWithoutFeedback onPress={handleScreenPress}>
       <KeyboardAvoidingView
-        style={{ flex: 1 }}
-        behavior={Platform.OS === "android" ? "height" : undefined}
-        keyboardVerticalOffset={Platform.OS === "android" ? -230 : 0}
+        style={styles.containerSignupSocialEmail}
+        behavior={Platform.OS === "android" ? "height" : "position"}
+        keyboardVerticalOffset={verticalOffset}
         enabled
       >
-        <View style={styles.containerSignupSocialEmail}>
-          <View>
-            <View style={styles.LanguageContainer}>
-              <HeaderLanguage
-                right
-                title={"DASHBOARD.EARTH"}
-                onPressLangugae={handleLanguage}
-              />
-              <SelectLanguageModal
-                Visibility={languageSelection}
-                Navigation={navigation}
-                onPressBack={() => {
-                  setLanguageSelection(false);
-                }}
-              />
-            </View>
-            <Image
-              source={require("../../assets/images/DBE_Logo.png")}
-              style={styles.LogoDefault}
+        <View>
+          <View style={styles.LanguageContainer}>
+            <HeaderLanguage
+              right
+              title={"DASHBOARD.EARTH"}
+              onPressLangugae={handleLanguage}
+            />
+            <SelectLanguageModal
+              Visibility={languageSelection}
+              Navigation={navigation}
+              onPressBack={() => {
+                setLanguageSelection(false);
+              }}
             />
           </View>
+
+          <Image
+            source={require("../../assets/images/DBE_Logo.png")}
+            style={styles.LogoDefault}
+          />
           <View>
             <View
               style={[
@@ -288,71 +286,54 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
                 }}
               />
             </View>
-
-            <TouchableOpacity
-              style={styles.notLaFlow}
-              onPress={handleNonResident}
-            >
-              <Text
-                style={{
-                  ...Typography.Bodyregular,
-                }}
-              >
-                {LanguageTranslation(
-                  "ONBOARDING_NOT_AN_LA_RESIDENT",
-                  language
-                ) || "Don't live in LA ?"}
-              </Text>
-              <Text style={{ textDecorationLine: "underline" }}>
-                {" "}
-                {LanguageTranslation(
-                  "ONBOARDING_NOT_AN_LA_RESIDENT_CLICK_HERE",
-                  language
-                ) || "Click here"}
-              </Text>
-            </TouchableOpacity>
           </View>
-          <View
-            style={{
-              height: 300,
-              width: "100%",
-              flex: 1,
-              position: "absolute",
-              bottom: 0,
-              justifyContent: "flex-end",
-            }}
+          <TouchableOpacity
+            style={styles.notLaFlow}
+            onPress={handleNonResident}
           >
-            <ImageBackground
-              resizeMode="stretch"
-              style={{ height: 230 }}
-              source={require("../../assets/images/signUpBG.png")}
+            <Text
+              style={{
+                ...Typography.Bodyregular,
+              }}
             >
-              <View
-                style={{
-                  position: "absolute",
-                  bottom: 80,
-                  paddingHorizontal: 60,
-                  alignSelf: "center",
-                  flex: 1,
-                  justifyContent: "flex-end",
-                }}
+              {LanguageTranslation("ONBOARDING_NOT_AN_LA_RESIDENT", language) ||
+                "Don't live in LA ?"}
+            </Text>
+            <Text style={{ textDecorationLine: "underline" }}>
+              {" "}
+              {LanguageTranslation(
+                "ONBOARDING_NOT_AN_LA_RESIDENT_CLICK_HERE",
+                language
+              ) || "Click here"}
+            </Text>
+          </TouchableOpacity>
+          <ImageBackground
+            resizeMode="stretch"
+            style={styles.bottomBackgroundLayera}
+            source={require("../../assets/images/signUpBG.png")}
+          >
+            <View
+              style={{
+                bottom: 80,
+                alignSelf: "center",
+                position: "absolute",
+              }}
+            >
+              <Text numberOfLines={2} style={[styles.termCondition]}>
+                {LanguageTranslation("email_password_terms", language)}
+              </Text>
+              <Text
+                numberOfLines={2}
+                onPress={handleTermsPress}
+                style={[
+                  styles.termCondition,
+                  { textDecorationLine: "underline" },
+                ]}
               >
-                <Text numberOfLines={2} style={[styles.termCondition]}>
-                  {LanguageTranslation("email_password_terms", language)}
-                </Text>
-                <Text
-                  numberOfLines={2}
-                  onPress={handleTermsPress}
-                  style={[
-                    styles.termCondition,
-                    { textDecorationLine: "underline" },
-                  ]}
-                >
-                  {LanguageTranslation("T&C", language)}
-                </Text>
-              </View>
-            </ImageBackground>
-          </View>
+                {LanguageTranslation("T&C", language)}
+              </Text>
+            </View>
+          </ImageBackground>
         </View>
       </KeyboardAvoidingView>
     </TouchableWithoutFeedback>
