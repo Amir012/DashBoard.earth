@@ -44,6 +44,7 @@ import {
   partnerTrackAvaiable,
   UserSavedLocationWithBound,
   afterAuthDataState,
+  locationTypeID,
 } from "services/state";
 import * as Notifications from "expo-notifications";
 import { useSegment } from "hooks/useSegment";
@@ -90,6 +91,8 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const userSavedLocationWithBound = useRecoilValue<any>(
     UserSavedLocationWithBound
   );
+  const setTypeID = useSetRecoilState(locationTypeID);
+  const typeID = useRecoilValue(locationTypeID);
   const [trackExist, setTrackExist] = useState(false);
   const setUserID = useSetRecoilState(LoggedInUserId);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
@@ -119,7 +122,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
       });
     });
   }, []);
-
+  console.log(typeID);
   useFocusEffect(
     React.useCallback(() => {
       const onBackPress = () => {
@@ -310,6 +313,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
           await AsyncStorage.setItem("LOCATIONTYPE", JSON.stringify(typeId));
           await AsyncStorage.setItem("LOCATIONTYPEID", typeId?.id);
           await AsyncStorage.setItem("LOCATIONTYPENAME", typeId?.name);
+          setTypeID(typeId);
         })();
       }
     }

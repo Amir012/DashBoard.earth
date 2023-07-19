@@ -1,7 +1,7 @@
 import Colors from "constants/Colors";
 import Typography from "constants/Typography";
-import { StyleSheet } from "react-native";
-
+import { StyleSheet, Dimensions, Platform } from "react-native";
+const screenHeight = Dimensions.get("screen").height;
 export const styles = StyleSheet.create({
   SignIncontainer: {
     //paddingTop: 15,
@@ -275,6 +275,7 @@ export const styles = StyleSheet.create({
   notLaFlow: {
     flexDirection: "row",
     alignSelf: "center",
+    alignItems: "center",
     marginHorizontal: 26,
     marginTop: 40,
   },
@@ -380,10 +381,10 @@ export const styles = StyleSheet.create({
     marginTop: 2,
   },
   containerSignupSocialEmail: {
-    backgroundColor: Colors.warmNeutralGround,
     flexGrow: 1,
-    paddingTop: 20,
+    backgroundColor: Colors.warmNeutralGround,
   },
+  verticalOffset: {},
   ImageContainer: {
     width: "100%",
     position: "absolute",
@@ -398,7 +399,6 @@ export const styles = StyleSheet.create({
     width: 80,
     justifyContent: "center",
     alignSelf: "center",
-    marginTop: -20,
   },
   textView: {
     marginTop: 60,
@@ -485,7 +485,11 @@ export const styles = StyleSheet.create({
     marginVertical: 15,
   },
 
-  //
+  bottomBackgroundLayera: {
+    height: 240,
+    position: "relative",
+    bottom: screenHeight < 690 ? -10 : -180,
+  },
   termCondition: {
     color: Colors.warmNeutralGround,
     ...Typography.Individualdescription,
@@ -533,7 +537,7 @@ export const styles = StyleSheet.create({
     elevation: 2,
     flexDirection: "row",
     paddingVertical: 5,
-    zIndex: 1,
+    // zIndex: 1,
     marginTop: 30,
   },
   itemText: { color: "#222" },
@@ -580,3 +584,5 @@ export const locationStyle = StyleSheet.create({
     borderColor: Colors.iconGray,
   },
 });
+
+export const verticalOffset = Platform.OS === "android" ? -230 : -265;

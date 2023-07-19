@@ -14,7 +14,7 @@ import SelectLanguageModal from "components/SelectLanguageModal";
 import Typography from "constants/Typography";
 import { TouchableOpacity } from "react-native-gesture-handler";
 import { EsTermsURI, termsURI } from "services/links";
-import { styles } from "./styles";
+import { styles, verticalOffset } from "./styles";
 import { LOGIN } from "modules/Auth";
 import { useMutation } from "@apollo/client";
 import { ACCESS_TOKEN } from "services/storage";
@@ -131,7 +131,6 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
   useEffect(() => {
     if (!isDropdownActive) {
       setLocationItem("");
-      // alert('shh')
     }
   }, [isDropdownActive]);
 
