@@ -68,6 +68,7 @@ import {
 } from "customerio-reactnative";
 import Constants from "expo-constants";
 import LogRocket from "@logrocket/react-native";
+import DefaultUserModal from "components/DefaultUserModal";
 interface Props {
   navigation: any;
   route: any;
@@ -104,6 +105,14 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const client = useApolloClient();
   const authData = useRecoilValue(afterAuthDataState);
   const setAuthData = useSetRecoilState(afterAuthDataState);
+  const [anonymousDeepLink, setAnonymousDeepLink] = useState(false);
+  const [anonymousUser, setanonymousUser] = useState<any>();
+  useEffect(() => {
+    (async () => {
+      const userInfo = await AsyncStorage.getItem("USER_INFO");
+      setanonymousUser(userInfo);
+    })();
+  }, [anonymousUser]);
   const handleLogout = useCallback(async () => {
     AsyncStorage.removeItem("pagination");
     AsyncStorage.removeItem("ADDRESS");
@@ -757,16 +766,22 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
               if (ParamsList?.actionId && allDefaultActionList) {
                 handleActionNavigation();
               } else {
-                deepLinkPathPreview(tracksId?.name);
-                navigation.replace("Root", {
-                  screen: "Me",
-                  params: {
-                    screen: "PathDiscoverScreen",
+                if(anonymousUser){
+                  setAnonymousDeepLink(true);
+                  return;
+                }
+                else if(!anonymousUser){
+                  deepLinkPathPreview(tracksId?.name);
+                  navigation.replace("Root", {
+                    screen: "Me",
                     params: {
-                      switchTab: true,
+                      screen: "PathDiscoverScreen",
+                      params: {
+                        switchTab: true,
+                      },
                     },
-                  },
-                });
+                  });
+                }
               }
             }
           }
@@ -842,7 +857,11 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   }, [filterdstatus, authData]);
 
   useFocusEffect(handleNavigation);
-
+  const Close = () => {
+    setAnonymousDeepLink(false);
+    SetBranchDeepLink(true);
+    // setmeTabModal(false);
+  };
   return (
     <View style={styles.morePathMain}>
       <View style={{ marginTop: 35 }}>
@@ -914,6 +933,11 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
           </View>
         </ScrollView>
       </View>
+      <DefaultUserModal
+        navigation={navigation}
+        hide={() => Close()}
+        isVisible={anonymousDeepLink}
+      />
       <Modal isVisible={trackExist}>
         <View style={styles.modalContainer}>
           <Text style={styles.modalTitle}>

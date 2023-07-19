@@ -239,7 +239,7 @@ export default function BottomTabNavigator({ navigation }) {
                   global.meTabClicked = false;
                   navigation.replace("MyDashboard");
                 } else {
-                navigation.navigate("MyDashboard");
+                navigation.replace("MyDashboard");
                 }
                 setUserAction(true);
                 hasBranchDeepLinkValue(true);
