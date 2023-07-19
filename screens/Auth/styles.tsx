@@ -584,4 +584,4 @@ export const locationStyle = StyleSheet.create({
   },
 });
 
-export const verticalOffset = Platform.OS === "android" ? -230 : -265;
+export const verticalOffset = Platform.OS === "android" ? -230 : -235;

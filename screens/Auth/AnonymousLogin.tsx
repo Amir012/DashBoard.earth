@@ -287,26 +287,30 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
               />
             </View>
           </View>
-          <TouchableOpacity
-            style={styles.notLaFlow}
-            onPress={handleNonResident}
-          >
-            <Text
-              style={{
-                ...Typography.Bodyregular,
-              }}
+          {!isDropdownActive && (
+            <TouchableOpacity
+              style={styles.notLaFlow}
+              onPress={handleNonResident}
             >
-              {LanguageTranslation("ONBOARDING_NOT_AN_LA_RESIDENT", language) ||
-                "Don't live in LA ?"}
-            </Text>
-            <Text style={{ textDecorationLine: "underline" }}>
-              {" "}
-              {LanguageTranslation(
-                "ONBOARDING_NOT_AN_LA_RESIDENT_CLICK_HERE",
-                language
-              ) || "Click here"}
-            </Text>
-          </TouchableOpacity>
+              <Text
+                style={{
+                  ...Typography.Bodyregular,
+                }}
+              >
+                {LanguageTranslation(
+                  "ONBOARDING_NOT_AN_LA_RESIDENT",
+                  language
+                ) || "Don't live in LA ?"}
+              </Text>
+              <Text style={{ textDecorationLine: "underline" }}>
+                {" "}
+                {LanguageTranslation(
+                  "ONBOARDING_NOT_AN_LA_RESIDENT_CLICK_HERE",
+                  language
+                ) || "Click here"}
+              </Text>
+            </TouchableOpacity>
+          )}
           <ImageBackground
             resizeMode="stretch"
             style={styles.bottomBackgroundLayera}
