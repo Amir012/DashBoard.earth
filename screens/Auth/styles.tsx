@@ -354,8 +354,7 @@ export const styles = StyleSheet.create({
     alignSelf: "center",
     marginTop: 15,
     padding: 10,
-  },
-  //GetEmailScreen
+  }, //GetEmailScreen
   Container: {
     marginHorizontal: 5,
     paddingVertical: 30,
