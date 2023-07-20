@@ -340,7 +340,7 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
           );
           global.deepLinkFollow = true;
           if (item) {
-            navigation.navigate("PathPreviewScreenTab", {
+            navigation.replace("PathPreviewScreenTab", {
               param: item,
               GroupsData,
             });

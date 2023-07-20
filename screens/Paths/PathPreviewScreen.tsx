@@ -147,11 +147,13 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   }, [Data, TracksOrder]);
   const Close = () => {
+    global.deepLinkFollow = true;
     setmeTabModal(false);
   };
   const handleGetStarted = async () => {
     if (anonymousUser) {
       setmeTabModal(true);
+      global.deepLinkFollow = false;
     } else {
       setLoading(true);
       setDisabledMe(false);
@@ -248,6 +250,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
       !ParamsList.orgHomePage &&
       hasBranchDeepLinkValue == false
     ) {
+      global.deepLinkBackClick = true;
       navigation.navigate("ActionFirstScreen");
     } else {
       navigation.pop();
