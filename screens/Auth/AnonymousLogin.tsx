@@ -193,7 +193,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
                 {LanguageTranslation("ONBOARDING_WELCOME_TITLE", language) ||
                   "Welcome to Dashboard.Earth"}
               </Text>
-              <Text style={[styles.findText, styles.findInertext]}>
+              <Text style={[styles.findText, styles.findInertext]} numberOfLines={2}>
                 {LanguageTranslation("ONBOARDING_WELCOME_SUBTITLE", language) ||
                   "Find climate actions with rewards and incentives in your area."}
               </Text>
@@ -319,6 +319,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
           >
             <View
               style={{
+                paddingHorizontal: 20,
                 bottom: 80,
                 alignSelf: "center",
                 position: "absolute",
