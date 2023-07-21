@@ -583,4 +583,79 @@ export const locationStyle = StyleSheet.create({
   },
 });
 
+export const userIntrestStyle = StyleSheet.create({
+  container: {
+    backgroundColor: Colors.warmNeutralGround,
+    flex: 1,
+    paddingVertical: 20,
+  },
+  backButtonContainer: {},
+  backButtonlogo: {
+    fontSize: 25,
+  },
+  skipTextContainer: {
+    color: Colors.black,
+    ...Typography.hyperLinkSmall,
+    textDecorationLine: "underline",
+  },
+  buttonContainer: {
+    marginVertical: 20,
+    marginTop: 40,
+    backgroundColor: Colors.lightGreen,
+    width: "83%",
+    alignSelf: "center",
+  },
+  headerContainer: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    paddingHorizontal: 30,
+  },
+  headingContainer: {
+    alignSelf: "center",
+    marginTop: 40,
+  },
+  titleText: {
+    textAlign: "center",
+    color: Colors.black,
+    ...Typography.markDownH1,
+  },
+  subHeading: {
+    ...Typography.hyperLinkSmall,
+    textAlign: "center",
+    marginVertical: 15,
+    paddingHorizontal: 50,
+    fontSize: 17,
+  },
+  listContainer: {
+    width: "44%",
+    height: 100,
+    marginLeft: 16,
+    marginTop: 20,
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: 5,
+    elevation: 3,
+    shadowColor: Colors.black,
+    shadowOffset: {
+      width: 0.3,
+      height: 2,
+    },
+    shadowOpacity: 0.4,
+    shadowRadius: 1,
+  },
+  userIntrestImage: {
+    height: 40,
+    width: 40,
+    resizeMode: "contain",
+    alignSelf: "center",
+    marginBottom: 10,
+  },
+  userIntrestText: {
+    textAlign: "center",
+    paddingHorizontal: 25,
+    ...Typography.hyperLink,
+  },
+});
+
 export const verticalOffset = Platform.OS === "android" ? -200 : -235;

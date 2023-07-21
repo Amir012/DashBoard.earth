@@ -67,53 +67,15 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
     setLocationItem("");
     setIsDropdownActive(true);
     setSelectedLocation(item);
-    setAuthData(null);
-    global.afterAuth = false;
-    login({
-      variables: {
-        email: "Joris+1001@dashboard.earth",
-        password: "rfhbHFRV@8GEz5",
-      },
-    })
-      .then(async (result) => {
-        const accessToken = result?.data?.login?.apiToken?.accessToken;
-        const userId = result?.data?.login?.apiToken?.userId;
-        analytics.track("get_started_clicked");
-        Segment?.cio?.trackAnonymous({
-          name: "get_started_clicked",
-        });
-        Segment?.cio?.track(userId, {
-          name: "user_neighborhood",
-          data: {
-            neighborhood: item?.neighborhood,
-          },
-        });
-        analytics.track("user_neighborhood", {
-          neighborhood: item?.neighborhood,
-        });
-        Segment?.cio?.identify(userId, {
-          email: "Joris+1001@dashboard.earth",
-          neighborhood: item?.neighborhood,
-        });
-        analytics.getPeople().set({
-          neighborhood: item?.neighborhood,
-        });
-        if (accessToken && userId) {
-          setUserId(userId);
-          await AsyncStorage.setItem("LAT", item?.coords?.lat);
-          await AsyncStorage.setItem("LNG", item?.coords?.lng);
-          await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
-          await AsyncStorage.setItem("USER_ID", userId);
-          await AsyncStorage.setItem("USER_INFO", "defaultUser");
-        }
-        navigation.reset({
-          index: 0,
-          routes: [{ name: "Loading" }],
-        });
-      })
-      .catch((error) => {
-        console.error(error);
-      });
+    async () => {
+      await AsyncStorage.setItem("LAT", item?.coords?.lat);
+      await AsyncStorage.setItem("LNG", item?.coords?.lng);
+    };
+    navigation.navigate("UserInterests");
+    // navigation.reset({
+    //   index: 0,
+    //   routes: [{ name: "Loading" }],
+    // });
   };
 
   const handleNonResident = () => {
@@ -205,7 +167,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
               {
                 backgroundColor: isDropdownActive
                   ? Colors.warmNaturalType
-                  : Colors.lightGreen,
+                  : Colors.waterGreen,
               },
             ]}
           >

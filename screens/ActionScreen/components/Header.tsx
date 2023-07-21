@@ -2,8 +2,8 @@ import React, { useEffect, useState } from "react";
 import { StyleSheet, View, Image, TouchableOpacity } from "react-native";
 import TitleText from "components/TitleText";
 import Colors from "constants/Colors";
-import SaveInactive from "assets/svg/save-inactive.svg";
-import SaveActive from "assets/svg/save-active.svg";
+import Unsave from "assets/svg/unsave1.svg";
+import SAVE from "assets/svg/SAVE1.svg";
 import { images } from "assets/images";
 import { LinearGradient } from "expo-linear-gradient";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -37,10 +37,10 @@ const Header: React.FC<Props> = ({
   const insets = useSafeAreaInsets();
 
   const onPressShareFunction = () => {
-      onPressShare();
+    onPressShare();
   };
   const onPressSaveFunction = () => {
-      onPressSave();
+    onPressSave();
   };
 
   return (
@@ -79,7 +79,7 @@ const Header: React.FC<Props> = ({
               disabled={saveDisabled}
               onPress={onPressSaveFunction}
             >
-              {isSaved ? <SaveActive /> : <SaveInactive />}
+              {isSaved ? <SAVE /> : <Unsave />}
             </TouchableOpacity>
 
             <TouchableOpacity
@@ -159,7 +159,7 @@ const styles = StyleSheet.create({
   button: {
     width: 44,
     height: 44,
-    marginTop:5,
+    marginTop: 5,
     alignItems: "center",
     justifyContent: "center",
   },
