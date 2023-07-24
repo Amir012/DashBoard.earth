@@ -18,16 +18,13 @@ export default {
               ActionFirstScreen: {
                 path: "ActionFirstScreen",
               },
-              PathPreviewScreenTab: {
-                path: "Root/Actions/ActionFirstScreen/PathPreviewScreenTab",
+              ActionScreen: {
+                path: "ActionScreen",
+              },
+              PathPreviewScreen: {
+                path: "PathPreviewScreen/:id",
               },
             },
-            // path: "Root/Actions/ActionFirstScreen/ProgramsDetail",
-            // screens: {
-            //   PathPreviewScreenTab: {
-            //     path: "PathPreviewScreenTab",
-            //   },
-            // },
           },
           PARTNERS: {
             path: "Root/PARTNERS",
