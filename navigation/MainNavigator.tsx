@@ -139,7 +139,7 @@ export const MainNavigation = ({ navigation }) => {
   });
 
   useEffect(() => {
-    let params: any = "/";
+    let params: any = "dashboard-earth://Root/Actions/PathPreviewScreen";
     CustomerIO.inAppMessaging().registerEventsListener((event) => {
       switch (event.eventType) {
         case InAppMessageEventType.messageShown:

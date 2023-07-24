@@ -11,15 +11,25 @@ export default {
         screens: {
           Home: {
             path: "Root/",
+            screens: {
+              ActionScreen: {
+                path: "ActionScreen/:id",
+              },
+            },
           },
           Actions: {
             path: "Root/Actions",
             screens: {
               ActionFirstScreen: {
                 path: "ActionFirstScreen",
+                screens: {
+                  ActionScreen: {
+                    path: "ActionScreen/:id",
+                  },
+                },
               },
               ActionScreen: {
-                path: "ActionScreen",
+                path: "ActionScreen/:id",
               },
               PathPreviewScreen: {
                 path: "PathPreviewScreen/:id",
