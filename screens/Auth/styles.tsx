@@ -488,11 +488,11 @@ export const styles = StyleSheet.create({
     height: 260,
     position: "relative",
     zIndex: -1,
-    bottom: screenHeight < 690 ? 20 : screenHeight > 830 ? -120 : -65,
+    bottom: screenHeight < 690 ? 20 : screenHeight <= 860 ? -120 : screenHeight < 895 ? -192 : screenHeight > 895 ? -192 : -65,
   },
   notLaText: {
     fontSize: 16,
-    fontFamily: "Glory-Medium",
+    // fontFamily: "Glory-Medium",
     lineHeight: 17,
   },
   termCondition: {
@@ -601,7 +601,7 @@ export const userIntrestStyle = StyleSheet.create({
   skipTextContainer: {
     color: Colors.mainlyGreen,
     fontSize: 16,
-    fontFamily: "Glory-Regular",
+    // fontFamily: "Glory-Regular",
     lineHeight: 17,
     textDecorationLine: "underline",
   },
@@ -629,7 +629,7 @@ export const userIntrestStyle = StyleSheet.create({
   },
   subHeading: {
     fontSize: 16,
-    fontFamily: "Glory-Medium",
+    // fontFamily: "Glory-Medium",
     lineHeight: 17,
     textAlign: "center",
     marginVertical: 15,
@@ -654,8 +654,8 @@ export const userIntrestStyle = StyleSheet.create({
     shadowRadius: 1,
   },
   userIntrestImage: {
-    height: 40,
-    width: 50,
+    height: 45,
+    width: 45,
     resizeMode: "contain",
     // alignSelf: "center",
     marginBottom: 10,
@@ -663,7 +663,7 @@ export const userIntrestStyle = StyleSheet.create({
   userIntrestText: {
     textAlign: "center",
     paddingHorizontal: 25,
-    fontSize: 12,
+    fontSize: 13,
     fontFamily: "gilroy-bold",
     lineHeight: 16,
     color: Colors.mainlyGreen,

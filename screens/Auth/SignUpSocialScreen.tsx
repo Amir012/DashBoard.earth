@@ -17,6 +17,7 @@ import { LanguageTranslation } from "utils/LanguageData";
 import {
   BranchParamsList,
   LanguageData,
+  LocationTypeData,
   LoggedInUserEmail,
   LoggedInUserId,
   partnerTrackAvaiable,
@@ -46,7 +47,7 @@ import {
 import { useApolloClient, useLazyQuery, useMutation } from "@apollo/client";
 import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
-import { CREATE_MEMBERSHIP_MUTATION, GET_ORGANIZATION } from "modules/Actions";
+import { CREATE_MEMBERSHIP_MUTATION, CREATE_USER_LOCATION, GET_ORGANIZATION } from "modules/Actions";
 import { ACCESS_TOKEN } from "services/storage";
 import CustomeLoadingButton from "components/CustomeLoadingButton";
 import {
@@ -89,6 +90,8 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
   const [defaultLanguage, setDefaultLanguage] = useState();
+  const locationTypeData = useRecoilValue(LocationTypeData);
+  const [createUserLocation] = useMutation(CREATE_USER_LOCATION);
   const setPartnerTrackAvaiable = useSetRecoilState(partnerTrackAvaiable);
   const [signUpSuccessCalled, setSignUpSuccessCalled] = useState(false);
   const setUserSavedLocationWithBound = useSetRecoilState(
@@ -485,13 +488,21 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
             const displayName = `${firstName} ${lastName
               ?.charAt(0)
               ?.toUpperCase()}`;
-
+              let location = await AsyncStorage.getItem("LOCATION");
+              location = JSON.parse(location);
+              let typeId = locationTypeData?.find(
+                (locationType: any) => locationType?.name === "home"
+              );
             await createUserSettings({
               variables: {
                 userId,
                 displayName: displayName || "",
                 firstName: firstName || "",
                 lastName: lastName || "",
+                location: {
+                  type: "Point",
+                  coordinates: [location?.lat, location?.lng],
+                },
               },
             }).then(async (res: any) => {
               analytics.identify(userId);
@@ -502,6 +513,19 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
                 $email: userEmail,
                 date: new Date().toDateString(),
               });
+              if (typeId) {
+                await createUserLocation({
+                  variables: {
+                    location: {
+                      type: "Point",
+                      coordinates: [location?.lat, location?.lng],
+                    },
+                    userId: userId,
+                    name: typeId?.name,
+                    typeId: typeId?.id,
+                  },
+                });
+              }
               await getUserLocation({ variables: { userId } }).then(() => {});
               await AsyncStorage.setItem(
                 "ID",

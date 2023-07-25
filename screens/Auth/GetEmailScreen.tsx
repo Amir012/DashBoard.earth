@@ -8,6 +8,7 @@ import { styles } from "./styles";
 import { useRecoilValue } from "recoil";
 import {
   LanguageData,
+  LocationTypeData,
   LoggedInUserEmail,
   LoggedInUserId,
   partnerTrackAvaiable,
@@ -36,7 +37,7 @@ import {
 import { analytics } from "services/analytics";
 import { BranchParamsList } from "services/state";
 import { useSetRecoilState } from "recoil";
-import { CREATE_MEMBERSHIP_MUTATION, GET_ORGANIZATION } from "modules/Actions";
+import { CREATE_MEMBERSHIP_MUTATION, CREATE_USER_LOCATION, GET_ORGANIZATION } from "modules/Actions";
 import LoadingButton from "components/LoadinButton";
 import { isNameValid } from "./helpers";
 import { callBranchWithoutVariable } from "./component/BranchEvent";
@@ -51,6 +52,8 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
   const [email, setEmail] = useState("");
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
+  const locationTypeData = useRecoilValue(LocationTypeData);
+  const [createUserLocation] = useMutation(CREATE_USER_LOCATION);
   const [firstNameError, setFirstNameError] = useState<string | undefined>(
     undefined
   );
@@ -288,6 +291,11 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
           query: USER_ID,
           data: { getCurrentUserId: userId },
         });
+        let location = await AsyncStorage.getItem("LOCATION");
+        location = JSON.parse(location);
+        let typeId = locationTypeData?.find(
+          (locationType: any) => locationType?.name === "home"
+        );
         if (response?.socialSignon?.result?.isNewUser) {
           const displayName = `${firstName} ${lastName
             ?.charAt(0)
@@ -298,6 +306,10 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
               displayName: displayName || "",
               firstName: firstName || "",
               lastName: lastName || "",
+              location: {
+                type: "Point",
+                coordinates: [location?.lat, location?.lng],
+              },
             },
           }).then(async (res: any) => {
             analytics.identify(userId);
@@ -312,6 +324,19 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
               "ID",
               res?.data?.createUserSetting?.userSetting?.id
             );
+            if (typeId) {
+              await createUserLocation({
+                variables: {
+                  location: {
+                    type: "Point",
+                    coordinates: [location?.lat, location?.lng],
+                  },
+                  userId: userId,
+                  name: typeId?.name,
+                  typeId: typeId?.id,
+                },
+              });
+            }
             LogRocket.identify(userId, {
               name: firstName,
               email: userEmail,
