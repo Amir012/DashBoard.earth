@@ -32,6 +32,7 @@ import { LanguageTranslation } from "utils/LanguageData";
 import {
   BranchParamsList,
   LanguageData,
+  LocationTypeData,
   LoggedInUserEmail,
   LoggedInUserId,
   partnerTrackAvaiable,
@@ -64,7 +65,7 @@ import {
   AppEventsLogger,
 } from "react-native-fbsdk-next";
 import LoadingButton from "components/LoadinButton";
-import { CREATE_MEMBERSHIP_MUTATION, GET_ORGANIZATION } from "modules/Actions";
+import { CREATE_MEMBERSHIP_MUTATION, CREATE_USER_LOCATION, GET_ORGANIZATION } from "modules/Actions";
 import { actionItemAnalytics } from "./component/AnalyticsFunction";
 import global from "../../services/global";
 import { Ionicons } from "@expo/vector-icons";
@@ -93,6 +94,8 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
   const setUserEmail = useSetRecoilState(LoggedInUserEmail);
   const setPartnerTrackAvaiable = useSetRecoilState(partnerTrackAvaiable);
   const ParamsList: any = useRecoilValue(BranchParamsList);
+  const locationTypeData = useRecoilValue(LocationTypeData);
+  const [createUserLocation] = useMutation(CREATE_USER_LOCATION);
   const setUserSavedLocationWithBound = useSetRecoilState(
     UserSavedLocationWithBound
   );
@@ -568,6 +571,11 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
         });
         if (!userEmailResponse?.getCurrentUser?.userSetting) {
           if (response?.socialSignon?.result?.isNewUser || !socialLoginError) {
+            let location = await AsyncStorage.getItem("LOCATION");
+            location = JSON.parse(location);
+            let typeId = locationTypeData?.find(
+              (locationType: any) => locationType?.name === "home"
+            );
             const displayName = `${firstName} ${lastName
               ?.charAt(0)
               ?.toUpperCase()}`;
@@ -577,6 +585,10 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
                 displayName: displayName || "",
                 firstName: firstName || "",
                 lastName: lastName || "",
+                location: {
+                  type: "Point",
+                  coordinates: [location?.lat, location?.lng],
+                },
               },
             }).then(async (res: any) => {
               analytics.identify(userId);

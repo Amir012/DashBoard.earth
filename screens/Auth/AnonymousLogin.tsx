@@ -100,8 +100,8 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
         });
         if (accessToken && userId) {
           setUserId(userId);
-          await AsyncStorage.setItem("LAT", item?.coords?.lat);
-          await AsyncStorage.setItem("LNG", item?.coords?.lng);
+          const location: any = { lat: item?.coords?.lat, lng: item?.coords?.lng };
+          await AsyncStorage.setItem("LOCATION", JSON.stringify(location));
           await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
           await AsyncStorage.setItem("USER_ID", userId);
           await AsyncStorage.setItem("USER_INFO", "defaultUser");
@@ -193,7 +193,10 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
                 {LanguageTranslation("ONBOARDING_WELCOME_TITLE", language) ||
                   "Welcome to Dashboard.Earth"}
               </Text>
-              <Text style={[styles.findText, styles.findInertext]} numberOfLines={2}>
+              <Text
+                style={[styles.findText, styles.findInertext]}
+                numberOfLines={2}
+              >
                 {LanguageTranslation("ONBOARDING_WELCOME_SUBTITLE", language) ||
                   "Find climate actions with rewards and incentives in your area."}
               </Text>

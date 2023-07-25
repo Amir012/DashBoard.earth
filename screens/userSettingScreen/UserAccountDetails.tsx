@@ -222,7 +222,7 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
       setFirstName(userData?.getCurrentUser?.userSetting?.firstName);
       setLastName(userData?.getCurrentUser?.userSetting?.lastName);
       setEmail(userData?.getCurrentUser?.emailsByOwnerId?.nodes[0]?.email);
-      if (userData?.getCurrentUser?.userSetting?.location) {
+      if (userAddressData?.user?.addressesByOwnerId?.nodes?.length > 0) {
         let location = {
           lat: userData?.getCurrentUser?.userSetting?.location?.x,
           lng: userData?.getCurrentUser?.userSetting?.location?.y,
@@ -268,7 +268,7 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
     }
     setLoading(true);
 
-    if (userData?.getCurrentUser?.userSetting?.location) {
+    if (userAddressData?.user?.addressesByOwnerId?.nodes?.length > 0) {
       await updateUserAddress({
         variables: {
           addressLine3: addressLine3 || "",

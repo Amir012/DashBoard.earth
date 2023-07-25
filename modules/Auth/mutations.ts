@@ -131,27 +131,35 @@ export const UPDATE_USER = gql`
 `;
 
 export const CREATE_USER_SETTINGS_AND_PROFILE = gql`
-  mutation CreateUserSettings(
-    $userId: UUID!
-    $displayName: String!
-    $firstName: String!
-    $lastName: String!
-  ) {
-    createUserSetting(
-      input: { userSetting: { firstName: $firstName, lastName: $lastName, userId: $userId } }
-    ) {
-      clientMutationId
-      userSetting {
-        id
+mutation CreateUserSettings(
+  $userId: UUID!
+  $displayName: String!
+  $firstName: String!
+  $lastName: String!
+  $location: GeoJSON
+) {
+  createUserSetting(
+    input: {
+      userSetting: {
+        firstName: $firstName
+        lastName: $lastName
+        userId: $userId
+        location: $location
       }
     }
-    createUserProfile(input: { userProfile: { userId: $userId } }) {
-      clientMutationId
-    }
-    updateUser(input: { patch: { displayName: $displayName }, id: $userId }) {
-      clientMutationId
+  ) {
+    clientMutationId
+    userSetting {
+      id
     }
   }
+  createUserProfile(input: { userProfile: { userId: $userId } }) {
+    clientMutationId
+  }
+  updateUser(input: { patch: { displayName: $displayName }, id: $userId }) {
+    clientMutationId
+  }
+}
 `;
 
 export const FORGOT_PASWORD = gql`

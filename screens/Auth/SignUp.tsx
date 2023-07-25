@@ -15,7 +15,10 @@ import Button from "components/Button";
 import Input from "components/Input";
 import { useApolloClient, useLazyQuery, useMutation } from "@apollo/client";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { CREATE_MEMBERSHIP_MUTATION } from "../../modules/Actions";
+import {
+  CREATE_MEMBERSHIP_MUTATION,
+  CREATE_USER_LOCATION,
+} from "../../modules/Actions";
 import { TextInput } from "react-native-paper";
 import { GET_ORGANIZATION } from "../../modules/Actions";
 import { ACCESS_TOKEN } from "services/storage";
@@ -43,6 +46,7 @@ import {
 import {
   BranchParamsList,
   LanguageData,
+  LocationTypeData,
   LoggedInUserEmail,
   LoggedInUserId,
   UserSavedLocationWithBound,
@@ -75,6 +79,8 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
   const setPartnerTrackAvaiable = useSetRecoilState(partnerTrackAvaiable);
   const [createMembership] = useMutation(CREATE_MEMBERSHIP_MUTATION);
   const ParamsList: any = useRecoilValue(BranchParamsList);
+  const locationTypeData = useRecoilValue(LocationTypeData);
+  const [createUserLocation] = useMutation(CREATE_USER_LOCATION);
   const [emailError, setEmailError] = useState<string | undefined>(undefined);
   const [passwordError, setPasswordError] = useState<string | undefined>(
     undefined
@@ -241,12 +247,21 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
           const displayName = `${firstName} ${lastName
             .charAt(0)
             .toUpperCase()}`;
+          let location = await AsyncStorage.getItem("LOCATION");
+          location = JSON.parse(location);
+          let typeId = locationTypeData?.find(
+            (locationType: any) => locationType?.name === "home"
+          );
           await createUserSettings({
             variables: {
               userId,
               displayName,
               firstName,
               lastName,
+              location: {
+                type: "Point",
+                coordinates: [location?.lat, location?.lng],
+              },
             },
           }).then(async (res: any) => {
             const localStoreLanguage = await AsyncStorage.getItem("Language");
@@ -297,6 +312,19 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             });
             const eventName = "af_complete_registration";
             const eventValues = { af_registration_method: "Email" };
+            if (typeId) {
+              await createUserLocation({
+                variables: {
+                  location: {
+                    type: "Point",
+                    coordinates: [location?.lat, location?.lng],
+                  },
+                  userId: userId,
+                  name: typeId?.name,
+                  typeId: typeId?.id,
+                },
+              });
+            }
             AppsFlyer(eventName, eventValues);
             callBranchWithoutVariable("onboarding_account_created");
             if (localStoreLanguage) {
