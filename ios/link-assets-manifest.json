@@ -1,0 +1,33 @@
+{
+  "migIndex": 1,
+  "data": [
+    {
+      "path": "assets/fonts/DelaGothicOne-Regular.ttf",
+      "sha1": "abef1637d9f09118f29e67ed870a1b06a78000c0"
+    },
+    {
+      "path": "assets/fonts/Gilroy-Bold.otf",
+      "sha1": "cc48618e85ee059e2018fe75f14996d0aca5663f"
+    },
+    {
+      "path": "assets/fonts/Glory-Medium.ttf",
+      "sha1": "4b5acca8aed5ea6bf6cb98c48709e9d067eb5a84"
+    },
+    {
+      "path": "assets/fonts/Glory-Regular.ttf",
+      "sha1": "ed2cb470bedf1bff85d356e5f171c7ede9f70f93"
+    },
+    {
+      "path": "assets/fonts/Glory-SemiBold.ttf",
+      "sha1": "4b79f9055cbf1645d606093c3097d40f00437c69"
+    },
+    {
+      "path": "assets/fonts/Karla-Bold.ttf",
+      "sha1": "d1e29bb065e39bee5f3940762e08eb83f30169c0"
+    },
+    {
+      "path": "assets/fonts/Karla-Regular.ttf",
+      "sha1": "942b22307cc30aa3085f15d6e658d872a5acc092"
+    }
+  ]
+}

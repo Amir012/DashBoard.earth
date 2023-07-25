@@ -1,5 +1,5 @@
 import { FlatList, Text, View, Image } from "react-native";
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { userIntrestStyle } from "./styles";
 import { TouchableOpacity } from "react-native";
 import Colors from "constants/Colors";
@@ -30,7 +30,6 @@ const UserInterests = ({ navigation }) => {
   const { Segment } = useSegment();
 
   const [selectedItems, setSelectedItems] = useState([]);
-  const [selectedName, setselectedName] = useState([]);
 
   const handleSignin = (item: any) => {
     setAuthData(null);
@@ -101,12 +100,12 @@ const UserInterests = ({ navigation }) => {
     {
       id: "4",
       name: LanguageTranslation("CLIMATE_SELECTORS_6", language),
-      image: require("../../assets/images/water.png"),
+      image: require("../../assets/images/Frame48097556.png"),
     },
     {
       id: "5",
       name: LanguageTranslation("CLIMATE_SELECTORS_3", language),
-      image: require("../../assets/images/prep.png"),
+      image: require("../../assets/images/Frame48097557.png"),
     },
     {
       id: "6",

@@ -490,6 +490,11 @@ export const styles = StyleSheet.create({
     zIndex: -1,
     bottom: screenHeight < 690 ? 20 : screenHeight > 830 ? -120 : -65,
   },
+  notLaText: {
+    fontSize: 16,
+    fontFamily: "Glory-Medium",
+    lineHeight: 17,
+  },
   termCondition: {
     color: Colors.warmNeutralGround,
     ...Typography.Individualdescription,
@@ -594,8 +599,10 @@ export const userIntrestStyle = StyleSheet.create({
     fontSize: 25,
   },
   skipTextContainer: {
-    color: Colors.black,
-    ...Typography.hyperLinkSmall,
+    color: Colors.mainlyGreen,
+    fontSize: 16,
+    fontFamily: "Glory-Regular",
+    lineHeight: 17,
     textDecorationLine: "underline",
   },
   buttonContainer: {
@@ -617,15 +624,17 @@ export const userIntrestStyle = StyleSheet.create({
   },
   titleText: {
     textAlign: "center",
-    color: Colors.black,
     ...Typography.markDownH1,
+    color: Colors.mainlyGreen,
   },
   subHeading: {
-    ...Typography.hyperLinkSmall,
+    fontSize: 16,
+    fontFamily: "Glory-Medium",
+    lineHeight: 17,
     textAlign: "center",
     marginVertical: 15,
     paddingHorizontal: 50,
-    fontSize: 17,
+    color: Colors.mainlyGreen,
   },
   listContainer: {
     width: "44%",
@@ -646,15 +655,18 @@ export const userIntrestStyle = StyleSheet.create({
   },
   userIntrestImage: {
     height: 40,
-    width: 40,
+    width: 50,
     resizeMode: "contain",
-    alignSelf: "center",
+    // alignSelf: "center",
     marginBottom: 10,
   },
   userIntrestText: {
     textAlign: "center",
     paddingHorizontal: 25,
-    ...Typography.hyperLink,
+    fontSize: 12,
+    fontFamily: "gilroy-bold",
+    lineHeight: 16,
+    color: Colors.mainlyGreen,
   },
 });
 

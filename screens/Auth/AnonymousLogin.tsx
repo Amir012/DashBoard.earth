@@ -255,11 +255,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
               style={styles.notLaFlow}
               onPress={handleNonResident}
             >
-              <Text
-                style={{
-                  ...Typography.Bodyregular,
-                }}
-              >
+              <Text style={styles.notLaText}>
                 {LanguageTranslation(
                   "ONBOARDING_NOT_AN_LA_RESIDENT",
                   language
