@@ -1,4 +1,4 @@
-import { FlatList, StyleSheet, Text, View, Image } from "react-native";
+import { FlatList, Text, View, Image } from "react-native";
 import React, { useEffect, useState } from "react";
 import { userIntrestStyle } from "./styles";
 import { TouchableOpacity } from "react-native";
@@ -11,7 +11,6 @@ import {
   afterAuthDataState,
 } from "services/state";
 import { LanguageTranslation } from "utils/LanguageData";
-import Typography from "constants/Typography";
 import Button from "components/Button";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { ACCESS_TOKEN } from "services/storage";
@@ -31,6 +30,7 @@ const UserInterests = ({ navigation }) => {
   const { Segment } = useSegment();
 
   const [selectedItems, setSelectedItems] = useState([]);
+  const [selectedName, setselectedName] = useState([]);
 
   const handleSignin = (item: any) => {
     setAuthData(null);
@@ -44,26 +44,17 @@ const UserInterests = ({ navigation }) => {
       .then(async (result) => {
         const accessToken = result?.data?.login?.apiToken?.accessToken;
         const userId = result?.data?.login?.apiToken?.userId;
-        analytics.track("get_started_clicked");
-        Segment?.cio?.trackAnonymous({
-          name: "get_started_clicked",
+        let selectedList = selectedItems.map((item) => item?.name);
+        analytics.track("climate_interest_selected", {
+          climate_interest: selectedList,
         });
         Segment?.cio?.track(userId, {
-          name: "user_neighborhood",
+          name: "climate_interest_selected",
           data: {
-            neighborhood: item?.neighborhood,
+            climate_interest: selectedList,
           },
         });
-        analytics.track("user_neighborhood", {
-          neighborhood: item?.neighborhood,
-        });
-        Segment?.cio?.identify(userId, {
-          email: "Joris+1001@dashboard.earth",
-          neighborhood: item?.neighborhood,
-        });
-        analytics.getPeople().set({
-          neighborhood: item?.neighborhood,
-        });
+
         if (accessToken && userId) {
           setUserId(userId);
           await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
@@ -80,11 +71,14 @@ const UserInterests = ({ navigation }) => {
       });
   };
 
-  const handlePress = (itemId: any) => {
-    if (selectedItems.includes(itemId)) {
-      setSelectedItems(selectedItems.filter((id) => id !== itemId));
+  const handlePress = (item: any) => {
+    let exist = selectedItems.find((value: any) => value?.id === item?.id);
+    if (exist) {
+      setSelectedItems(
+        selectedItems.filter((value: any) => value?.id !== item?.id)
+      );
     } else {
-      setSelectedItems([...selectedItems, itemId]);
+      setSelectedItems([...selectedItems, item]);
     }
   };
 
@@ -96,7 +90,7 @@ const UserInterests = ({ navigation }) => {
     },
     {
       id: "2",
-      name: LanguageTranslation("CLIMATE_SELECTORS_6", language),
+      name: LanguageTranslation("CLIMATE_SELECTORS_5", language),
       image: require("../../assets/images/Compost.png"),
     },
     {
@@ -106,7 +100,7 @@ const UserInterests = ({ navigation }) => {
     },
     {
       id: "4",
-      name: LanguageTranslation("CLIMATE_SELECTORS_7", language),
+      name: LanguageTranslation("CLIMATE_SELECTORS_6", language),
       image: require("../../assets/images/water.png"),
     },
     {
@@ -166,6 +160,10 @@ const UserInterests = ({ navigation }) => {
     );
   };
 
+  const getSelected = (id: any) => {
+    return selectedItems.find((value: any) => value?.id === id);
+  };
+
   return (
     <View style={userIntrestStyle.container}>
       <FlatList
@@ -173,7 +171,7 @@ const UserInterests = ({ navigation }) => {
         ListHeaderComponent={listHeader}
         ListFooterComponent={
           <Button
-            onPress={handleSignin}
+            onPress={(item) => handleSignin(item)}
             style={userIntrestStyle.buttonContainer}
             label="Next"
           />
@@ -185,10 +183,12 @@ const UserInterests = ({ navigation }) => {
         renderItem={({ item }: any) => (
           <>
             <TouchableOpacity
-              onPress={() => handlePress(item.id)}
+              onPress={() => {
+                handlePress(item);
+              }}
               style={[
                 {
-                  backgroundColor: selectedItems.includes(item.id)
+                  backgroundColor: getSelected(item?.id)
                     ? Colors.waterGreen
                     : "#f9f6ea",
                 },
@@ -196,7 +196,7 @@ const UserInterests = ({ navigation }) => {
               ]}
             >
               <Image
-                source={item.image}
+                source={item?.image}
                 style={userIntrestStyle.userIntrestImage}
               />
               <Text style={userIntrestStyle.userIntrestText}>{item?.name}</Text>
@@ -209,5 +209,3 @@ const UserInterests = ({ navigation }) => {
 };
 
 export default UserInterests;
-
-const styles = StyleSheet.create({});
