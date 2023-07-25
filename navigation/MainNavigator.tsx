@@ -1,10 +1,11 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import React, { useEffect, useState } from "react";
 import { useApolloClient, useLazyQuery, useQuery } from "@apollo/client";
-import { Platform, AppState } from "react-native";
+import { Platform, AppState, Linking } from "react-native";
 import { ACCESS_TOKEN } from "services/storage";
 import { useRecoilValue, useSetRecoilState } from "recoil";
 import BottomTabNavigator from "./tabs";
+import { CustomerIO, InAppMessageEventType } from "customerio-reactnative";
 import * as Updates from "expo-updates";
 import {
   BranchParamsList,
@@ -137,6 +138,32 @@ export const MainNavigation = ({ navigation }) => {
     });
   });
 
+  useEffect(() => {
+    let params: any = "dashboard-earth://Root/Actions/PathPreviewScreen";
+    CustomerIO.inAppMessaging().registerEventsListener((event) => {
+      switch (event.eventType) {
+        case InAppMessageEventType.messageShown:
+          // handle message shown
+          break;
+        case InAppMessageEventType.messageDismissed:
+          // handle message dismissed
+          break;
+        case InAppMessageEventType.errorWithMessage:
+          // handle message error
+          break;
+        case InAppMessageEventType.messageActionTaken:
+          params = event.actionValue;
+          alert(JSON.stringify(event) + " test ");
+          // event.actionValue => The type of action that triggered the event.
+          // event.actionName => The name of the action specified when building the in-app message.
+          // handle message action
+          break;
+      }
+    });
+
+    Linking.openURL(params);
+  }, []);
+
   const lastNotificationResponse: any =
     Notifications.useLastNotificationResponse();
   useEffect(() => {
@@ -250,8 +277,8 @@ export const MainNavigation = ({ navigation }) => {
       //     JSON.stringify(ParamsList)
       // );
       // }
-      if (ParamsList?.userObject && global.friend_referer===false) {
-        global.friend_referer=true;
+      if (ParamsList?.userObject && global.friend_referer === false) {
+        global.friend_referer = true;
         callBranchWithoutVariable("branch_referer", ParamsList?.userObject);
       }
 

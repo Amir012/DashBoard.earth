@@ -11,23 +11,30 @@ export default {
         screens: {
           Home: {
             path: "Root/",
+            screens: {
+              ActionScreen: {
+                path: "ActionScreen/:id",
+              },
+            },
           },
           Actions: {
             path: "Root/Actions",
             screens: {
               ActionFirstScreen: {
                 path: "ActionFirstScreen",
+                screens: {
+                  ActionScreen: {
+                    path: "ActionScreen/:id",
+                  },
+                },
               },
-              PathPreviewScreenTab: {
-                path: "Root/Actions/ActionFirstScreen/PathPreviewScreenTab",
+              ActionScreen: {
+                path: "ActionScreen/:id",
+              },
+              PathPreviewScreen: {
+                path: "PathPreviewScreen/:id",
               },
             },
-            // path: "Root/Actions/ActionFirstScreen/ProgramsDetail",
-            // screens: {
-            //   PathPreviewScreenTab: {
-            //     path: "PathPreviewScreenTab",
-            //   },
-            // },
           },
           PARTNERS: {
             path: "Root/PARTNERS",
