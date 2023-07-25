@@ -247,10 +247,6 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
         );
         setScreenLoading(false);
       }
-      if (userAddressData?.user?.addressesByOwnerId?.nodes?.length <= 0) {
-        createUserAddressFun();
-        return;
-      }
     }
   }, [userData, loadingUserData, userAddressData, userAddressLoading]);
 
