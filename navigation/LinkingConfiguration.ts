@@ -15,16 +15,16 @@ export default {
             path: "Root/",
           },
           Actions: {
-            path: "Actions",
+            path: "",
             screens: {
               ActionFirstScreen: {
                 path: "ActionFirstScreen",
               },
               ActionScreen: {
-                path: "actionId/:id/trackId/:trackId/from/:from",
+                path: "Actions/action/:id/track/:trackId/from/:from",
               },
               PathPreviewScreenTab: {
-                path: "PathPreviewScreen/:trackId/from/:from",
+                path: "Path/PathPreview/track/:trackId/from/:from",
               },
             },
           },
@@ -32,7 +32,7 @@ export default {
             path: "Partners",
             screens: {
               IndividualPartner: {
-                path: "IndividualPartner/:orgId/from/:from",
+                path: "PartnerProfile/:orgId/from/:from",
               },
             },
           },

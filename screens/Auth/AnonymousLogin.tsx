@@ -68,8 +68,11 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
     setIsDropdownActive(true);
     setSelectedLocation(item);
     async () => {
-      await AsyncStorage.setItem("LAT", item?.coords?.lat);
-      await AsyncStorage.setItem("LNG", item?.coords?.lng);
+      let location = {
+        lat: item?.coords?.lat,
+        lng: item?.coords?.lng
+      }
+      await AsyncStorage.setItem("LOCATION", JSON.stringify(location));
     };
     navigation.navigate("UserInterests");
     // navigation.reset({
