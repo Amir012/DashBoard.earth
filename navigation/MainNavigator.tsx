@@ -159,7 +159,6 @@ export const MainNavigation = ({ navigation }) => {
           break;
       }
     });
-
     Linking.openURL(params);
   }, []);
 

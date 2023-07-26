@@ -1,4 +1,3 @@
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Linking from "expo-linking";
 
 // npx uri-scheme open exp://192.168.13.26:19000/--/Root/discover/ActionScreen/dc4dcb63-76ed-4f1b-fad7-2027d7f8b106 --ios
@@ -21,7 +20,10 @@ export default {
                 path: "ActionFirstScreen",
               },
               ActionScreen: {
-                path: "Actions/action/:id/track/:trackId/from/:from",
+                path: "Actions/action/:id/track/:trackId",
+              },
+              HomeActionScreen: {
+                path: "Home/action/:id/track/:trackId",
               },
               PathPreviewScreenTab: {
                 path: "Path/PathPreview/track/:trackId/from/:from",

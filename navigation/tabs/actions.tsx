@@ -133,6 +133,13 @@ function ActionsNavigator({ navigation, route, ...others }) {
         })}
       />
       <ActionsStack.Screen
+        name='HomeActionScreen'
+        component={ActionScreen}
+        options={() => ({
+          headerShown: false,
+        })}
+      />
+      <ActionsStack.Screen
         name='ProgramsDetail'
         component={ProgramsDetail}
         options={{
