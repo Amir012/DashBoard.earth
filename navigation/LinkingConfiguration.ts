@@ -18,7 +18,7 @@ export default {
             },
           },
           Actions: {
-            path: "Root/Actions",
+            path: "Actions",
             screens: {
               ActionFirstScreen: {
                 path: "ActionFirstScreen",
@@ -36,8 +36,8 @@ export default {
               },
             },
           },
-          PARTNERS: {
-            path: "Root/PARTNERS",
+          Partners: {
+            path: "Partners",
             screens: {
               IndividualPartner: {
                 path: "IndividualPartner/:id",
@@ -45,7 +45,7 @@ export default {
             },
           },
           Me: {
-            path: "Root/Me",
+            path: "Me",
             screens: {
               YouSavedScreen: {
                 path: "YouSavedScreen",

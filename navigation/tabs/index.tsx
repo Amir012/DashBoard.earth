@@ -56,7 +56,7 @@ export default function BottomTabNavigator({ navigation }) {
   const [anonymousUser, setanonymousUser] = useState<any>();
   const [meTabModal, setmeTabModal] = useState(false);
   const setAuthData = useSetRecoilState(afterAuthDataState);
-  const [meTabScreen,setmeTabScreen]=useState(false)
+  const [meTabScreen, setmeTabScreen] = useState(false);
   const { data } = useQuery(GET_USER_MEMBERSHIP, {
     variables: { id: loggedInUserId },
     fetchPolicy: "network-only",
@@ -122,7 +122,7 @@ export default function BottomTabNavigator({ navigation }) {
           listeners={() => ({
             tabPress: () => {
               setAuthData(null);
-              global.modal_previous_screen="home_tab"
+              global.modal_previous_screen = "home_tab";
               analytics.track("home_tab_tapped", {});
               Segment?.cio?.track(loggedInUserId, {
                 name: "home_tab_tapped",
@@ -153,7 +153,7 @@ export default function BottomTabNavigator({ navigation }) {
           listeners={() => ({
             tabPress: () => {
               setAuthData(null);
-              global.modal_previous_screen="Action_tab"
+              global.modal_previous_screen = "Action_tab";
               if (global.partnerTabclicked) {
                 global.partnerTabclicked = false;
                 navigation.replace("ActionFirstScreen"); //ProgramDiscoveryList
@@ -188,14 +188,14 @@ export default function BottomTabNavigator({ navigation }) {
         />
         {IsPartnerTrackAvaiable && (
           <BottomTab.Screen
-            name={"PARTNERS"}
+            name={"Partners"}
             component={PartnersNavigator}
             listeners={{
               tabPress: () => {
                 setAuthData(null);
                 setUserAction(true);
                 hasBranchDeepLinkValue(true);
-                global.modal_previous_screen="localPartner_tab"
+                global.modal_previous_screen = "localPartner_tab";
                 analytics.track("partner_tab_clicked");
                 Segment?.cio?.track(loggedInUserId, {
                   name: "partner_tab_clicked",
@@ -212,7 +212,7 @@ export default function BottomTabNavigator({ navigation }) {
                   ]}
                 >{`${
                   LanguageTranslation("NAVBAR_PARTNERS_BUTTON", language) ||
-                  "PARTNERS"
+                  "Partners"
                 }`}</Text>
               ),
               tabBarHideOnKeyboard: true,
@@ -239,10 +239,10 @@ export default function BottomTabNavigator({ navigation }) {
                   global.meTabClicked = false;
                   navigation.replace("MyDashboard");
                 } else {
-                  if(global.deepLinkBackClick){
+                  if (global.deepLinkBackClick) {
                     global.deepLinkBackClick = false;
                     navigation.replace("MyDashboard");
-                  }else{
+                  } else {
                     navigation.navigate("MyDashboard");
                   }
                 }
