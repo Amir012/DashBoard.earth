@@ -21,10 +21,10 @@ export default {
                 path: "ActionFirstScreen",
               },
               ActionScreen: {
-                path: "ActionScreen/:trackId/:id",
+                path: "actionId/:id/trackId/:trackId/from/:from",
               },
               PathPreviewScreenTab: {
-                path: "PathPreviewScreen/:trackId",
+                path: "PathPreviewScreen/:trackId/from/:from",
               },
             },
           },
@@ -32,7 +32,7 @@ export default {
             path: "Partners",
             screens: {
               IndividualPartner: {
-                path: "IndividualPartner/:orgId",
+                path: "IndividualPartner/:orgId/from/:from",
               },
             },
           },
