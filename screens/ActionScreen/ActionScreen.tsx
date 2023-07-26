@@ -104,7 +104,6 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
   let trackId: any = useRecoilValue(TrackId);
   const { Segment } = useSegment();
-  alert(JSON.stringify(route?.params));
   if (route?.params?.trackId) {
     trackId = route?.params?.trackId;
   }

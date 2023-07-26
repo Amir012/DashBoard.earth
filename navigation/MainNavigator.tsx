@@ -139,7 +139,7 @@ export const MainNavigation = ({ navigation }) => {
   });
 
   useEffect(() => {
-    let params: any = "dashboard-earth://Root/Actions/PathPreviewScreen";
+    let params: any = "/";
     CustomerIO.inAppMessaging().registerEventsListener((event) => {
       switch (event.eventType) {
         case InAppMessageEventType.messageShown:
@@ -152,8 +152,7 @@ export const MainNavigation = ({ navigation }) => {
           // handle message error
           break;
         case InAppMessageEventType.messageActionTaken:
-          params = event.actionValue;
-          alert(JSON.stringify(event) + " test ");
+          params = event?.link;
           // event.actionValue => The type of action that triggered the event.
           // event.actionName => The name of the action specified when building the in-app message.
           // handle message action

@@ -1604,6 +1604,81 @@ export const GET_LOCAL_PARTNERS_DATA = gql`
   }
 `;
 
+export const GET_PARTNER_TRACK_DATA = gql`
+query LocalPartnerTrackData($orgId: UUID!, $location: GeoJSON) {
+  organizationProfile(id: $orgId) {
+    id
+    localeStrings {
+      name
+      description
+    }
+    organization {
+      id
+      profilePicture
+      tracks: tracksByOwnerId(
+        filter: {
+          or: [
+            { isBounds: { equalTo: false } }
+            { bounds: { contains: $location } }
+          ]
+          feedOrder: { isNull: false }
+        }
+        orderBy: FEED_ORDER_ASC
+      ) {
+        totalCount
+        nodes {
+          partnerTrue: userTracks(
+            first: 4
+            orderBy: UPDATED_BY_ASC
+            condition: { isPartner: true }
+          ) {
+            totalCount
+            nodes {
+              id
+              user {
+                id
+                displayName
+                profilePicture
+              }
+            }
+          }
+          userTracks(
+            orderBy: UPDATED_BY_ASC
+            filter: { joinedAt: { isNull: false } }
+            first: 4
+            condition: { isPartner: false }
+          ) {
+            totalCount
+            nodes {
+              id
+              user {
+                id
+                displayName
+                profilePicture
+              }
+            }
+          }
+          ownerId
+          id
+          name
+          localeStrings {
+            name
+            description
+            richDescription
+          }
+          owner {
+            profilePicture
+            displayName
+          }
+          photo
+          icon
+        }
+      }
+    }
+  }
+}
+`;
+
 export const AVAILABLE_PATH = gql`
   query partnerTrackData($location: GeoJSON) {
     tracks(
@@ -1933,6 +2008,58 @@ export const GET_Impact_Images = gql`
       }
     }
   }
+`;
+
+export const GET_PATH_PREVIEW_TRACK = gql`
+query pathPreview($trackId: UUID!) {
+  track(id: $trackId) {
+    partnerTrue: userTracks(
+      first: 4
+      orderBy: UPDATED_BY_ASC
+      condition: { isPartner: true }
+    ) {
+      totalCount
+      nodes {
+        id
+        user {
+          displayName
+          profilePicture
+        }
+      }
+    }
+    owner {
+      id
+      profilePicture
+      displayName
+    }
+    ownerId
+    userTracks(
+      condition: { isPartner: false, trackId: $trackId }
+      orderBy: UPDATED_AT_DESC
+      first: 4
+      filter: { joinedAt: { isNull: false } }
+    ) {
+      totalCount
+      nodes {
+        id
+        user {
+          displayName
+          profilePicture
+        }
+      }
+    }
+    id
+    name
+    localeStrings {
+      name
+      description
+      richDescription
+    }
+    photo
+    dataTags
+    feedOrder
+  }
+}
 `;
 
 export const GET_All_Track_and_Action = gql`
