@@ -20,13 +20,13 @@ export default {
                 path: "ActionFirstScreen",
               },
               ActionScreen: {
-                path: "actions/action_detail/:id/track/:trackId",
+                path: "action/action_detail/:id/track/:trackId",
               },
               HomeActionScreen: {
                 path: "home/action_detail/:id/track/:trackId",
               },
               PathPreviewScreenTab: {
-                path: "actions/paths/:trackId",
+                path: "action/paths/:trackId",
               },
             },
           },
