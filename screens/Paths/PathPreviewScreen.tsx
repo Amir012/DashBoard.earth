@@ -257,7 +257,11 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
       global.deepLinkBackClick = true;
       navigation.navigate("ActionFirstScreen");
     } else {
-      navigation.pop();
+      if(!route?.params?.hasOwnProperty('path')){
+        navigation.navigate("ActionFirstScreen");
+      }else{
+        navigation.pop();
+      }
     }
     global.moreTabClicked = false;
     SetBranchDeepLink(true);

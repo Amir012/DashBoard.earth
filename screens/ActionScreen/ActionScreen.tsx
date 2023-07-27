@@ -737,7 +737,15 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
       navigation.navigate("Home");
     } else {
       setAuthData(null);
-      navigation.goBack();
+      if(route?.name === "ActionScreen"){
+        navigation.navigate("ActionFirstScreen");
+      }else if(route?.name === "HomeActionScreen"){
+        navigation.replace("Root", {
+          screen: "HomeScreen",
+        });
+      }else{
+        navigation.goBack();
+      }
     }
   };
 

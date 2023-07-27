@@ -229,7 +229,15 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
           <View style={{ marginTop: 30 }}>
             <TouchableOpacity
               style={styles.backButton}
-              onPress={() => navigation.goBack()}
+              onPress={() => {
+                if(!route?.params?.hasOwnProperty('path')){
+                  navigation.navigate("Partners", {
+                    screen: "LocalPartners",
+                  });
+                }else{
+                  navigation.goBack()
+                }
+              }}
             >
               <BackWhite color={Colors.touchResponsiveItems} />
             </TouchableOpacity>

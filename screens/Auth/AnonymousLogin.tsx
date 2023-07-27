@@ -231,7 +231,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
                   ? LanguageTranslation(
                       "ONBOARDING_FIND_YOUR_NEIGHBOURHOOD",
                       language
-                    ) + "  "
+                    ) + "    "
                   : "",
                 underlineColorAndroid: "transparent",
                 style: {

@@ -160,10 +160,13 @@ export const MainNavigation = ({ navigation }) => {
           break;
       }
     });
-    // Linking.openURL("dashboard-earth://actions/paths/dc2bb9db-f958-4d35-964b-894fc7ebf7bf");
   }, []);
 
   const getBranchLink = (link: string) => {
+    if (link?.indexOf("dashboard-earth://") > -1) {
+      Linking.openURL(link);
+      return;
+    }
     const branch_key =
       Constants?.manifest2?.extra?.expoClient?.extra?.branchApiKey ??
       Constants?.manifest?.extra?.branchApiKey;
@@ -234,14 +237,15 @@ export const MainNavigation = ({ navigation }) => {
             Segment?.cio?.trackAnonymous({
               name: "lastNotificationResponse_testing",
               data: {
-                linkItIs: lastNotificationResponse?.notification?.request?.trigger?.payload
-                ?.CIO?.push?.link,
+                linkItIs:
+                  lastNotificationResponse?.notification?.request?.trigger
+                    ?.payload?.CIO?.push?.link,
               },
             });
             Segment?.cio?.trackAnonymous({
               name: "lastNotificationResponse",
               data: {
-                lastNotificationResponse: lastNotificationResponse
+                lastNotificationResponse: lastNotificationResponse,
               },
             });
             if (
