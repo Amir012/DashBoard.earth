@@ -721,7 +721,6 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         trackItem: deepLinkData,
       });
     }
-    console.log(authData, global.afterAuth);
     if (authData?.actionId && global.afterAuth === false) {
       if (authData?.screenName === "HomeScreen") {
         global.afterAuth = true;

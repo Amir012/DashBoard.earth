@@ -75,6 +75,8 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
       await AsyncStorage.setItem("LOCATION", JSON.stringify(location));
       navigation.navigate("UserInterests");
     })();
+    setSelectedLocation(null);
+
     // navigation.reset({
     //   index: 0,
     //   routes: [{ name: "Loading" }],

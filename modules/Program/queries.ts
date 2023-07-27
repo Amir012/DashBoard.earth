@@ -2011,7 +2011,17 @@ export const GET_Impact_Images = gql`
 `;
 
 export const GET_PATH_PREVIEW_TRACK = gql`
-query pathPreview($trackId: UUID!) {
+query pathPreview($trackId: UUID!, $userId: UUID!) {
+  userTracks(
+    condition: {userId: $userId }
+    orderBy: UPDATED_AT_DESC
+    filter: { joinedAt: { isNull: false } }
+  ) {
+    totalCount
+    nodes {
+      userId
+    }
+  }
   track(id: $trackId) {
     partnerTrue: userTracks(
       first: 4

@@ -88,7 +88,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
   const { data: trackData, loading: trackLoading } = useQuery(
     GET_PATH_PREVIEW_TRACK,
     {
-      variables: { trackId: route?.params?.trackId },
+      variables: { trackId: route?.params?.trackId, userId: loggedInUserId },
       fetchPolicy: "network-only",
     }
   );
@@ -118,7 +118,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
 
   React.useEffect(() => {
     if (trackData) {
-      const alreadyEnroll = trackData?.track?.userTracks?.nodes?.find(
+      const alreadyEnroll = trackData?.userTracks?.nodes?.find(
         (item: any) => item?.userId === loggedInUserId
       );
       if (alreadyEnroll) {

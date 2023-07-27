@@ -125,6 +125,8 @@ export const HandlePressShare = async (
       object_track_name: trackObject?.object?.track?.name || "",
     },
   });
+  let stackName = global.previous_screen === 'home_tab' ? 'home' : 'actions';
+  let deeplink = `dashboard-earth://${stackName}/action_detail/${id}/track/${trackId}`
   const Response = await fetch(`https://api2.branch.io/v1/url`, {
     headers: {
       Accept: "application/json",
@@ -145,6 +147,7 @@ export const HandlePressShare = async (
         $og_image_url: data?.action?.photo?.url,
         $og_title: data?.action?.localeStrings?.title,
         $og_actionId: data?.action?.id,
+        link: deeplink,
         actionId: id,
         custom_integer: id,
         random: id,
