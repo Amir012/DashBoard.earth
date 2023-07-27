@@ -20,21 +20,21 @@ export default {
                 path: "ActionFirstScreen",
               },
               ActionScreen: {
-                path: "Actions/action/:id/track/:trackId",
+                path: "actions/action_detail/:id/track/:trackId",
               },
               HomeActionScreen: {
-                path: "Home/action/:id/track/:trackId",
+                path: "home/action_detail/:id/track/:trackId",
               },
               PathPreviewScreenTab: {
-                path: "Path/PathPreview/track/:trackId/from/:from",
+                path: "actions/paths/:trackId",
               },
             },
           },
           Partners: {
-            path: "Partners",
+            path: "partners",
             screens: {
               IndividualPartner: {
-                path: "PartnerProfile/:orgId/from/:from",
+                path: "partner_profile/:orgId",
               },
             },
           },
