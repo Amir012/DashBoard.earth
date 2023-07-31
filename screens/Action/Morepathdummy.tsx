@@ -89,7 +89,7 @@ const Morepathdummy: React.FC<Props> = ({
         },
       });
     } else {
-      navigation.navigate("PathPreviewScreen", { param: item, GroupsData: "" });
+      navigation.navigate("PathPreviewScreen", {previousScreen: true, trackId: item?.id, GroupsData: "" });
     }
   };
 

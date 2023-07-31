@@ -342,6 +342,7 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
           if (item) {
             navigation.replace("PathPreviewScreenTab", {
               param: item,
+              previousScreen: true,
               GroupsData,
             });
           }

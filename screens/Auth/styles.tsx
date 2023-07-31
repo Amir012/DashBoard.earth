@@ -624,6 +624,7 @@ export const userIntrestStyle = StyleSheet.create({
   },
   titleText: {
     textAlign: "center",
+    paddingHorizontal: 16,
     ...Typography.markDownH1,
     color: Colors.mainlyGreen,
   },
@@ -638,7 +639,7 @@ export const userIntrestStyle = StyleSheet.create({
   },
   listContainer: {
     width: "44%",
-    height: 100,
+    height: 110,
     marginLeft: 16,
     marginTop: 20,
     alignItems: "center",
@@ -662,7 +663,7 @@ export const userIntrestStyle = StyleSheet.create({
   },
   userIntrestText: {
     textAlign: "center",
-    paddingHorizontal: 25,
+    paddingHorizontal: 15,
     fontSize: 13,
     fontFamily: "gilroy-bold",
     lineHeight: 16,

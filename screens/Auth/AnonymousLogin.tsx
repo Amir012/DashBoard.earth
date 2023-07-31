@@ -67,11 +67,28 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
     setLocationItem("");
     setIsDropdownActive(true);
     setSelectedLocation(item);
-    async () => {
-      await AsyncStorage.setItem("LAT", item?.coords?.lat);
-      await AsyncStorage.setItem("LNG", item?.coords?.lng);
-    };
-    navigation.navigate("UserInterests");
+    (async () => {
+      let location = {
+        lat: item?.coords?.lat,
+        lng: item?.coords?.lng
+      }
+      await AsyncStorage.setItem("LOCATION", JSON.stringify(location));
+      Segment?.cio?.trackAnonymous({
+        name: "user_neighborhood",
+        data: {
+          neighborhood: item?.neighborhood,
+        },
+      });
+      analytics.track("user_neighborhood", {
+        neighborhood: item?.neighborhood,
+      });
+      analytics.getPeople().set({
+        neighborhood: item?.neighborhood,
+      });
+      navigation.navigate("UserInterests");
+    })();
+    setSelectedLocation(null);
+
     // navigation.reset({
     //   index: 0,
     //   routes: [{ name: "Loading" }],
@@ -226,7 +243,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
                   ? LanguageTranslation(
                       "ONBOARDING_FIND_YOUR_NEIGHBOURHOOD",
                       language
-                    ) + "  "
+                    ) + "    "
                   : "",
                 underlineColorAndroid: "transparent",
                 style: {

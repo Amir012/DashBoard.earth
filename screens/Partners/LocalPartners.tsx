@@ -73,7 +73,7 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
     global.navigation_tap="LocalPartners"
     setMemberShipSource("partner_path")
     setPartnerData(item);
-    navigation.navigate("IndividualPartner", { data: item });
+    navigation.navigate("IndividualPartner", { orgId: item?.id });
   };
 
   const HeaderList = () => {
@@ -130,7 +130,7 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
           setTimeout(() => {
             setPartnerData(exist);
             navigation.navigate("IndividualPartner", {
-              data: exist,
+              orgId: exist.id,
               deepLink: ParamsList,
             });
           }, 1000);

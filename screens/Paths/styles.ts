@@ -20,6 +20,11 @@ export const styles = StyleSheet.create({
     padding: 5,
     marginBottom: 10,
   },
+  loading:{
+    flex:1, 
+    justifyContent:'center', 
+    backgroundColor: Colors.warmNeutralGround
+  },
 
 //   backButton:{
 //     paddingTop:51,

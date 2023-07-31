@@ -139,7 +139,6 @@ export const MainNavigation = ({ navigation }) => {
   });
 
   useEffect(() => {
-    let params: any = "dashboard-earth://Root/Actions/PathPreviewScreen";
     CustomerIO.inAppMessaging().registerEventsListener((event) => {
       switch (event.eventType) {
         case InAppMessageEventType.messageShown:
@@ -152,17 +151,40 @@ export const MainNavigation = ({ navigation }) => {
           // handle message error
           break;
         case InAppMessageEventType.messageActionTaken:
-          params = event.actionValue;
-          alert(JSON.stringify(event) + " test ");
+          if (event?.actionValue !== "gist://close") {
+            getBranchLink(event?.link);
+          }
           // event.actionValue => The type of action that triggered the event.
           // event.actionName => The name of the action specified when building the in-app message.
           // handle message action
           break;
       }
     });
-
-    Linking.openURL(params);
   }, []);
+
+  const getBranchLink = (link: string) => {
+    if (link?.indexOf("dashboard-earth://") > -1) {
+      Linking.openURL(link);
+      return;
+    }
+    const branch_key =
+      Constants?.manifest2?.extra?.expoClient?.extra?.branchApiKey ??
+      Constants?.manifest?.extra?.branchApiKey;
+    const options = { method: "GET", headers: { accept: "application/json" } };
+    fetch(
+      `https://api2.branch.io/v1/url?url=${link}&branch_key=${branch_key}`,
+      options
+    )
+      .then((response) => response.json())
+      .then((response) => {
+        if(response?.data?.link){
+          Linking.openURL(response?.data?.link);
+        }else{
+          setBranchParams(response?.data);
+        }
+      })
+      .catch((err) => console.error(err));
+  };
 
   const lastNotificationResponse: any =
     Notifications.useLastNotificationResponse();
@@ -216,7 +238,29 @@ export const MainNavigation = ({ navigation }) => {
               };
             }
           } else {
+            Segment?.cio?.trackAnonymous({
+              name: "lastNotificationResponse_testing",
+              data: {
+                linkItIs:
+                  lastNotificationResponse?.notification?.request?.trigger
+                    ?.payload?.CIO?.push?.link,
+              },
+            });
+            Segment?.cio?.trackAnonymous({
+              name: "lastNotificationResponse",
+              data: {
+                lastNotificationResponse: lastNotificationResponse,
+              },
+            });
             if (
+              lastNotificationResponse?.notification?.request?.trigger?.payload
+                ?.CIO?.push?.link
+            ) {
+              getBranchLink(
+                lastNotificationResponse?.notification?.request?.trigger
+                  ?.payload?.CIO?.push?.link
+              );
+            } else if (
               lastNotificationResponse?.notification?.request?.trigger?.payload
                 ?.actionId
             ) {

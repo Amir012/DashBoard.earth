@@ -44,16 +44,17 @@ const UserInterests = ({ navigation }) => {
         const accessToken = result?.data?.login?.apiToken?.accessToken;
         const userId = result?.data?.login?.apiToken?.userId;
         let selectedList = selectedItems.map((item) => item?.name);
-        analytics.track("climate_interest_selected", {
-          climate_interest: selectedList,
-        });
-        Segment?.cio?.track(userId, {
-          name: "climate_interest_selected",
-          data: {
+        if(item !== 'skip'){
+          analytics.track("climate_interest_selected", {
             climate_interest: selectedList,
-          },
-        });
-
+          });
+          Segment?.cio?.track(userId, {
+            name: "climate_interest_selected",
+            data: {
+              climate_interest: selectedList,
+            },
+          });
+        }
         if (accessToken && userId) {
           setUserId(userId);
           await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
@@ -141,7 +142,7 @@ const UserInterests = ({ navigation }) => {
             />
           </TouchableOpacity>
 
-          <TouchableOpacity onPress={handleSignin}>
+          <TouchableOpacity onPress={()=>handleSignin("skip")}>
             <Text style={userIntrestStyle.skipTextContainer}>
               {LanguageTranslation("CLIMATE_SELECTORS_SKIP", language)}
             </Text>
@@ -172,7 +173,7 @@ const UserInterests = ({ navigation }) => {
           <Button
             onPress={(item) => handleSignin(item)}
             style={userIntrestStyle.buttonContainer}
-            label="Next"
+            label={LanguageTranslation("CLIMATE_SELECTORS_CTA", language)}
           />
         }
         style={{ flexGrow: 1, marginTop: 30, alignSelf: "center" }}

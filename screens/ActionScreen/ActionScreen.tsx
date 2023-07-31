@@ -104,7 +104,6 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
   let trackId: any = useRecoilValue(TrackId);
   const { Segment } = useSegment();
-  alert(JSON.stringify(route?.params));
   if (route?.params?.trackId) {
     trackId = route?.params?.trackId;
   }
@@ -722,7 +721,6 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         trackItem: deepLinkData,
       });
     }
-    console.log(authData, global.afterAuth);
     if (authData?.actionId && global.afterAuth === false) {
       if (authData?.screenName === "HomeScreen") {
         global.afterAuth = true;
@@ -739,7 +737,15 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
       navigation.navigate("Home");
     } else {
       setAuthData(null);
-      navigation.goBack();
+      if(route?.name === "ActionScreen"){
+        navigation.navigate("ActionFirstScreen");
+      }else if(route?.name === "HomeActionScreen"){
+        navigation.replace("Root", {
+          screen: "HomeScreen",
+        });
+      }else{
+        navigation.goBack();
+      }
     }
   };
 
