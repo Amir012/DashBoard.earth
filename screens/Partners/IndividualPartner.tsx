@@ -89,7 +89,11 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
         (item: any) => item?.id === deepLink?.trackId
       );
       if (exist) {
-        navigation.navigate("PathPreview", { trackId: exist?.id, GroupsData });
+        navigation.navigate("PathPreview", {
+          previousScreen: true,
+          trackId: exist?.id,
+          GroupsData,
+        });
       } else {
         SetBranchDeepLink(true);
         if (deepLink?.trackId) {
@@ -122,6 +126,7 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
     } else {
       navigation.navigate("PathPreview", {
         trackId: item?.id,
+        previousScreen: true,
         GroupsData,
       });
     }
@@ -230,12 +235,12 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
             <TouchableOpacity
               style={styles.backButton}
               onPress={() => {
-                if(!route?.params?.hasOwnProperty('path')){
+                if (!route?.params?.hasOwnProperty("path")) {
                   navigation.navigate("Partners", {
                     screen: "LocalPartners",
                   });
-                }else{
-                  navigation.goBack()
+                } else {
+                  navigation.goBack();
                 }
               }}
             >

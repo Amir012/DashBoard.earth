@@ -57,6 +57,7 @@ export const styles = StyleSheet.create({
     borderRadius: 13,
     alignSelf:'center',
     borderLeftWidth:0.5,
+    width: '88%',
     borderRightWidth:0.5,
     borderColor: Colors.accentCoral,
     backgroundColor: Colors.accentCoral,
@@ -71,7 +72,7 @@ export const styles = StyleSheet.create({
     marginTop: 1,
   },
   morePathImage: {
-    width: "100%",
+    width: "101%",
     height: 140,
     alignSelf:'center',
     marginTop: -1,

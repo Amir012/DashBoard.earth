@@ -446,7 +446,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
         navigation.navigate("Partners", {
           screen: "IndividualPartner",
           params: {
-            data: partnerData,
+            orgId: partnerData?.id,
           },
         });
       } else if (global.navigation_tap === "HomeScreen") {

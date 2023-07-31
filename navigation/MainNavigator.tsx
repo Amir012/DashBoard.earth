@@ -177,7 +177,11 @@ export const MainNavigation = ({ navigation }) => {
     )
       .then((response) => response.json())
       .then((response) => {
-        Linking.openURL(response?.data?.link);
+        if(response?.data?.link){
+          Linking.openURL(response?.data?.link);
+        }else{
+          setBranchParams(response?.data);
+        }
       })
       .catch((err) => console.error(err));
   };
