@@ -250,8 +250,8 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const handleBack = () => {
     if (
-      ParamsList.trackId &&
-      !ParamsList.orgHomePage &&
+      ParamsList?.trackId &&
+      !ParamsList?.orgHomePage &&
       hasBranchDeepLinkValue == false
     ) {
       global.deepLinkBackClick = true;

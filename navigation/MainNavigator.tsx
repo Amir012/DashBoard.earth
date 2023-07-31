@@ -177,9 +177,9 @@ export const MainNavigation = ({ navigation }) => {
     )
       .then((response) => response.json())
       .then((response) => {
-        if(response?.data?.link){
+        if (response?.data?.link) {
           Linking.openURL(response?.data?.link);
-        }else{
+        } else {
           setBranchParams(response?.data);
         }
       })
@@ -220,6 +220,14 @@ export const MainNavigation = ({ navigation }) => {
           if (Platform.OS === "android") {
             if (
               lastNotificationResponse?.notification?.request?.trigger
+                ?.remoteMessage?.data?.link
+            ) {
+              getBranchLink(
+                lastNotificationResponse?.notification?.request?.trigger
+                  ?.remoteMessage?.data?.link
+              );
+            } else if (
+              lastNotificationResponse?.notification?.request?.trigger
                 ?.remoteMessage?.data?.actionId
             ) {
               ParamsList = {
@@ -238,20 +246,6 @@ export const MainNavigation = ({ navigation }) => {
               };
             }
           } else {
-            Segment?.cio?.trackAnonymous({
-              name: "lastNotificationResponse_testing",
-              data: {
-                linkItIs:
-                  lastNotificationResponse?.notification?.request?.trigger
-                    ?.payload?.CIO?.push?.link,
-              },
-            });
-            Segment?.cio?.trackAnonymous({
-              name: "lastNotificationResponse",
-              data: {
-                lastNotificationResponse: lastNotificationResponse,
-              },
-            });
             if (
               lastNotificationResponse?.notification?.request?.trigger?.payload
                 ?.CIO?.push?.link
@@ -280,10 +274,13 @@ export const MainNavigation = ({ navigation }) => {
               };
             }
           }
-          setBranchParams(ParamsList);
           SetBranchDeepLink(false);
         })();
-      } else {
+      }
+      if(ParamsList?.link){
+        getBranchLink(ParamsList?.link)
+        setBranchParams(null);
+      }else{
         setBranchParams(ParamsList);
       }
       // if(ParamsList.orgHomePage || ParamsList.trackId){
