@@ -73,6 +73,18 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
         lng: item?.coords?.lng
       }
       await AsyncStorage.setItem("LOCATION", JSON.stringify(location));
+      Segment?.cio?.trackAnonymous({
+        name: "user_neighborhood",
+        data: {
+          neighborhood: item?.neighborhood,
+        },
+      });
+      analytics.track("user_neighborhood", {
+        neighborhood: item?.neighborhood,
+      });
+      analytics.getPeople().set({
+        neighborhood: item?.neighborhood,
+      });
       navigation.navigate("UserInterests");
     })();
     setSelectedLocation(null);
