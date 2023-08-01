@@ -139,6 +139,18 @@ export const MainNavigation = ({ navigation }) => {
   });
 
   useEffect(() => {
+    // Notifications.addNotificationReceivedListener((notification) => {
+    //   Linking.openURL(notification?.request?.trigger?.payload?.CIO?.push?.link);
+    // });
+    Notifications.addNotificationResponseReceivedListener(
+      ({ notification }) => {
+        Linking.openURL(
+          notification?.request?.trigger?.payload?.CIO?.push?.link
+        );
+      }
+    );
+  });
+  useEffect(() => {
     CustomerIO.inAppMessaging().registerEventsListener((event) => {
       switch (event.eventType) {
         case InAppMessageEventType.messageShown:
