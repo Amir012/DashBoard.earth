@@ -164,8 +164,16 @@ export const MainNavigation = ({ navigation }) => {
 
   const getBranchLink = (link: string) => {
     if (link?.indexOf("dashboard-earth://") > -1) {
-      Linking.openURL(link);
-      return;
+      (async () => {
+        const token: any = await AsyncStorage.getItem(ACCESS_TOKEN);
+        if (token) {
+          Linking.openURL(link);
+        }
+
+        navigation.navigate("AnonymousLogin");
+
+        return;
+      })();
     }
     const branch_key =
       Constants?.manifest2?.extra?.expoClient?.extra?.branchApiKey ??
@@ -195,9 +203,11 @@ export const MainNavigation = ({ navigation }) => {
       const address: any = await AsyncStorage.getItem("ADDRESS");
       const selectedLanguage = await AsyncStorage.getItem("Language");
       const signUp: any = await AsyncStorage.getItem("SignUp");
+
       await getUserLocation({ variables: { userId } });
       userTracks({ variables: { userId } });
       setSignUpUser(signUp);
+
       if (selectedLanguage) {
         setLoadingsLangugaeData(true);
         selectedLanguageString(selectedLanguage);
@@ -277,10 +287,10 @@ export const MainNavigation = ({ navigation }) => {
           SetBranchDeepLink(false);
         })();
       }
-      if(ParamsList?.link){
-        getBranchLink(ParamsList?.link)
+      if (ParamsList?.link) {
+        getBranchLink(ParamsList?.link);
         setBranchParams(null);
-      }else{
+      } else {
         setBranchParams(ParamsList);
       }
       // if(ParamsList.orgHomePage || ParamsList.trackId){
