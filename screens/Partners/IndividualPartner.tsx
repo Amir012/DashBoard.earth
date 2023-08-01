@@ -178,15 +178,17 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
   };
 
   useEffect(() => {
-    analytics.track("partner_page_viewed", {
-      organization: trackData?.organizationProfile?.name,
-    });
-    Segment?.cio?.track(loggedInUserId, {
-      name: "partner_page_viewed",
-      data: {
+    if (trackData) {
+      analytics.track("partner_page_viewed", {
         organization: trackData?.organizationProfile?.name,
-      },
-    });
+      });
+      Segment?.cio?.track(loggedInUserId, {
+        name: "partner_page_viewed",
+        data: {
+          organization: trackData?.organizationProfile?.name,
+        },
+      });
+    }
   }, [trackData]);
 
   const { data: GroupsData } = useQuery(GET_GROUPS, {

@@ -144,9 +144,15 @@ export const MainNavigation = ({ navigation }) => {
     // });
     Notifications.addNotificationResponseReceivedListener(
       ({ notification }) => {
-        Linking.openURL(
-          notification?.request?.trigger?.payload?.CIO?.push?.link
-        );
+        if (Platform.OS === "android") {
+          Linking.openURL(
+            notification?.request?.trigger?.remoteMessage?.data?.link
+          );
+        } else {
+          Linking.openURL(
+            notification?.request?.trigger?.payload?.CIO?.push?.link
+          );
+        }
       }
     );
   });
