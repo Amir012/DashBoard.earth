@@ -65,6 +65,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
   const setOrganizationJoin = useSetRecoilState(organizationJoin);
   const [alreadyEnrolled, setAlreadyEnrolled] = React.useState(false);
   const [loading, setLoading] = React.useState(false);
+  const [trackLoading, setTrackLoading] = React.useState(true);
   const [groupId, setGroupId] = React.useState(null);
   const [anonymousUser, setanonymousUser] = useState<any>();
   const [meTabModal, setmeTabModal] = useState(false);
@@ -85,7 +86,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
     })();
   }, [anonymousUser]);
 
-  const { data: trackData, loading: trackLoading } = useQuery(
+  const { data: trackData } = useQuery(
     GET_PATH_PREVIEW_TRACK,
     {
       variables: { trackId: route?.params?.trackId, userId: loggedInUserId },
@@ -124,12 +125,26 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
       if (alreadyEnroll) {
         setDisabledMe(false);
         setAlreadyEnrolled(true);
+        global.navigation_tap = "ActionFirstScreen";
+        navigation.navigate("Root", {
+          screen: "Me",
+          params: {
+            screen: "ProgramsDetail",
+            params: {
+              ownerId: trackData?.track?.ownerId,
+              trackId: trackData?.track?.id,
+              trackItem: trackData,
+            },
+          },
+        });
       } else {
         setDisabledMe(false);
         setAlreadyEnrolled(false);
+        setTrackLoading(false);
       }
     }
   }, [trackData]);
+
   useEffect(() => {
     if (trackData && TracksOrder) {
       analytics.track("path_preview_visited", {

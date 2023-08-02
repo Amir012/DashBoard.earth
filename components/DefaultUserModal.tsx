@@ -77,7 +77,7 @@ const DefaultUserModal: React.FC<Props> = ({
       else{
         if (global.navigation_tap === "LocalPartners") {
           setAfterAuthData({
-            orgId: route?.params?.param?.ownerId,
+            orgId: route?.params?.param?.ownerId|| route?.params?.org_Id,
             actionId: "",
             trackId: route?.params?.trackId || route?.params?.param?.id,
             screenName: "LocalPartners",

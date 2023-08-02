@@ -61,7 +61,7 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
     React.useCallback(() => {
         if(authData && authData?.orgId && partnerList){
           partnerList?.map((item:any)=>{
-            if (item?.organization?.id === authData?.orgId) {
+            if (item?.id===authData?.orgId||item?.organization?.id === authData?.orgId) {
               HandleNext(item)
             }
           })

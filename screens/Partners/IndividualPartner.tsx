@@ -125,6 +125,7 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
       });
     } else {
       navigation.navigate("PathPreview", {
+        org_Id:route?.params?.orgId,
         trackId: item?.id,
         previousScreen: true,
         GroupsData,
