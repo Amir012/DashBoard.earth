@@ -25,6 +25,7 @@ import {
   hasBranchDeepLink,
   LanguageData,
   LoggedInUserId,
+  PartnerData,
   UserSavedLocationWithBound,
 } from "services/state";
 import { useRecoilValue, useSetRecoilState } from "recoil";
@@ -57,7 +58,12 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
   const deepLink = route?.params?.deepLink;
   const [loadingTrack, setLoadingTrack] = useState(true);
   const [trackListUnique, setTrackListUnique] = useState(null);
-
+  const setPartnerData = useSetRecoilState(PartnerData);
+  useEffect(() => {
+    if (route?.params?.orgId) {
+      setPartnerData(route?.params?.orgId);
+    }
+  }, [route]);
   const {
     data: trackData,
     loading: trackLoading,
@@ -125,7 +131,7 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
       });
     } else {
       navigation.navigate("PathPreview", {
-        org_Id:route?.params?.orgId,
+        org_Id: route?.params?.orgId,
         trackId: item?.id,
         previousScreen: true,
         GroupsData,

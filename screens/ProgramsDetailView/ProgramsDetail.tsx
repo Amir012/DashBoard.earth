@@ -435,7 +435,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
           global.meTabClicked = true;
           global.afterAuth = true;
           navigation.navigate(global.navigation_tap);
-        }else{
+        } else {
           navigation.goBack();
         }
         global.afterAuth = true;
@@ -452,7 +452,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
         navigation.navigate("Partners", {
           screen: "IndividualPartner",
           params: {
-            orgId: partnerData?.id,
+            orgId: partnerData || partnerData?.id,
           },
         });
       } else if (global.navigation_tap === "HomeScreen") {
