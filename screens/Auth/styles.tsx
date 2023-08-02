@@ -489,23 +489,19 @@ export const styles = StyleSheet.create({
     position: "relative",
     zIndex: -1,
     bottom:
-      Platform.OS === "ios"
-        ? screenHeight < 690
-          ? 20
-          : screenHeight <= 860
-          ? -120
-          : screenHeight < 895
-          ? -192
-          : screenHeight > 895
-          ? -192
-          : -65
-        : screenHeight <= 740
-        ? 10
-        : screenHeight <= 800
-        ? -20
-        : screenHeight < 900
-        ? -120
-        : -100,
+        screenHeight > 500 && screenHeight <= 600
+          ? 25
+          : screenHeight > 600 && screenHeight <= 700
+          ? 15
+          : screenHeight > 700 && screenHeight <= 800
+          ? -40
+          : screenHeight > 800 && screenHeight <= 860
+          ? -130
+          : screenHeight > 860 && screenHeight <= 900 
+          ? -170
+          : screenHeight > 900
+          ? -200
+          : 35
   },
   notLaText: {
     fontSize: 16,
