@@ -120,7 +120,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
   React.useEffect(() => {
     if (trackData) {
       const alreadyEnroll = trackData?.userTracks?.nodes?.find(
-        (item: any) => item?.userId === loggedInUserId
+        (item: any) => item?.trackId === route?.params?.trackId
       );
       if (alreadyEnroll) {
         setDisabledMe(false);
@@ -137,6 +137,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
             },
           },
         });
+        setTrackLoading(false);
       } else {
         setDisabledMe(false);
         setAlreadyEnrolled(false);
@@ -250,6 +251,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const navigateToPathDetail = () => {
+    alert('test');
     navigation.replace("Root", {
       screen: "Me",
       params: {

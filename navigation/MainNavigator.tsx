@@ -63,6 +63,7 @@ export const MainNavigation = ({ navigation }) => {
   const [isAddress, setAddress] = useState(null);
   const [isUpdate, setUpdate] = useState(false);
   const [loadings, setLoading] = useState(true);
+  const [availAbleTrackLoading, setAvailAbleTrackLoading] = useState(false);
   const [signUpUser, setSignUpUser] = useState("");
   const [loadingsLangugaeData, setLoadingsLangugaeData] = useState(false);
   const SetBranchDeepLink = useSetRecoilState(hasBranchDeepLink);
@@ -120,11 +121,7 @@ export const MainNavigation = ({ navigation }) => {
 
   const [
     availablePath,
-    {
-      data: availAblePartnerTrack,
-      loading: availAbleTrackLoading,
-      error: errorPartnerTrack,
-    },
+    { data: availAblePartnerTrack, error: errorPartnerTrack },
   ] = useLazyQuery(AVAILABLE_PATH, {
     fetchPolicy: "network-only",
   });
@@ -182,17 +179,13 @@ export const MainNavigation = ({ navigation }) => {
 
   const getBranchLink = (link: string) => {
     if (link?.indexOf("dashboard-earth://") > -1) {
-      (async () => {
-        const token: any = await AsyncStorage.getItem(ACCESS_TOKEN);
-        if (token) {
-          Linking.openURL(link);
-        }
-
-        navigation.navigate("AnonymousLogin");
-
-        return;
-      })();
+      Linking.openURL(link);
+      return;
     }
+    parseDeepLink(link);
+  };
+
+  const parseDeepLink = async (link: string) => {
     const branch_key =
       Constants?.manifest2?.extra?.expoClient?.extra?.branchApiKey ??
       Constants?.manifest?.extra?.branchApiKey;
@@ -217,6 +210,8 @@ export const MainNavigation = ({ navigation }) => {
   useEffect(() => {
     (async () => {
       const token: any = await AsyncStorage.getItem(ACCESS_TOKEN);
+      setLoggedIn(token);
+
       const userId: any = await AsyncStorage.getItem("USER_ID");
       const address: any = await AsyncStorage.getItem("ADDRESS");
       const selectedLanguage = await AsyncStorage.getItem("Language");
@@ -241,7 +236,6 @@ export const MainNavigation = ({ navigation }) => {
       }
       setUserId(userId);
       setAddress(address);
-      setLoggedIn(token);
       let ParamsList: any = await Branch.getLatestReferringParams();
       if (lastNotificationResponse && lastNotificationResponse?.notification) {
         (async () => {
@@ -306,7 +300,9 @@ export const MainNavigation = ({ navigation }) => {
         })();
       }
       if (ParamsList?.link) {
-        getBranchLink(ParamsList?.link);
+        if(token){
+          getBranchLink(ParamsList?.link);
+        }
         setBranchParams(null);
       } else {
         setBranchParams(ParamsList);
@@ -395,6 +391,7 @@ export const MainNavigation = ({ navigation }) => {
     if (locationData && !locationLoading) {
       (async () => {
         setUserSavedLocationWithBound(locationData);
+        setAvailAbleTrackLoading(true);
         await availablePath({
           variables: {
             location: {
@@ -411,6 +408,13 @@ export const MainNavigation = ({ navigation }) => {
   useEffect(() => {
     if (availAblePartnerTrack?.tracks?.totalCount > 0) {
       setPartnerTrackAvaiable(true);
+      (async () => {
+        const params = await Branch.getLatestReferringParams();
+        if(params["link"]?.indexOf("dashboard-earth://partners") > -1){
+          getBranchLink(params["link"]);
+        }
+      })();
+      setAvailAbleTrackLoading(false);
     } else {
       setPartnerTrackAvaiable(false);
     }

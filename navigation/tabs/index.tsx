@@ -45,7 +45,8 @@ const BottomTab = createBottomTabNavigator<BottomTabParamList>();
 
 export default function BottomTabNavigator({ navigation }) {
   const { Segment } = useSegment();
-  const IsPartnerTrackAvaiable = useRecoilValue<any>(partnerTrackAvaiable);
+  // const IsPartnerTrackAvaiable = useRecoilValue<any>(partnerTrackAvaiable);
+  const IsPartnerTrackAvaiable = true;
   const language = useRecoilValue(LanguageData);
   const insets = useSafeAreaInsets();
   const hasBranchDeepLinkValue = useSetRecoilState(hasBranchDeepLink);

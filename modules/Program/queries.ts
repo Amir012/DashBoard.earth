@@ -2016,11 +2016,11 @@ export const GET_PATH_PREVIEW_TRACK = gql`
   query pathPreview($trackId: UUID!, $userId: UUID!) {
     userTracks(
       condition: { userId: $userId }
-      orderBy: UPDATED_AT_DESC
-      filter: { joinedAt: { isNull: false } }
+      orderBy: UPDATED_BY_ASC
     ) {
       totalCount
       nodes {
+        trackId
         userId
       }
     }
