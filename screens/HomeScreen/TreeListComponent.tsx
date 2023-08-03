@@ -70,16 +70,16 @@ const TreeListComponent: React.FC<Props> = ({
       navigation_screen: screen,
     });
   };
-  const getCompletorUser = (item: any) => {
-    if (item?.action?.allUserActions?.nodes?.length > 0) {
-      let array: any = [];
-      item?.action?.allUserActions?.nodes?.map((a: any) => {
-        array.push({ ...a.user, id: a.id });
-      });
-      return array;
-    }
-    return null;
-  };
+  // const getCompletorUser = (item: any) => {
+  //   if (item?.action?.allUserActions?.nodes?.length > 0) {
+  //     let array: any = [];
+  //     item?.action?.allUserActions?.nodes?.map((a: any) => {
+  //       array.push({ ...a.user, id: a.id });
+  //     });
+  //     return array;
+  //   }
+  //   return null;
+  // };
   const getStatusForAction = (useractionsData: any) => {
     let index = 0;
     if (
@@ -299,7 +299,7 @@ const TreeListComponent: React.FC<Props> = ({
           data={tracksList || []}
           ListEmptyComponent={isempty}
           bounces={false}
-          contentContainerStyle={{ paddingHorizontal: 8, marginBottom: 10 }}
+          contentContainerStyle={{ paddingHorizontal: 5, marginBottom: 10 }}
           keyExtractor={(item: { id: string }) => item?.id}
           showsHorizontalScrollIndicator={false}
           renderItem={({ item }: any) => (
@@ -310,7 +310,7 @@ const TreeListComponent: React.FC<Props> = ({
                   onPress={() => handleNavigation(item)}
                 >
                   <View
-                    style={[styles.morePathMainContainer, { borderRadius: 9 }]}
+                    style={[styles.morePathMainContainer, { borderRadius: 10 }]}
                   >
                     <ProgressImage
                       renderIndicator={() => (
@@ -320,7 +320,8 @@ const TreeListComponent: React.FC<Props> = ({
                       source={{
                         uri: item?.action?.photo?.url,
                       }}
-                      borderRadius={9}
+                      borderTopLeftRadius={10}
+                      borderTopRightRadius={10}
                     />
                     <View
                       style={{

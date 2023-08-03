@@ -94,8 +94,6 @@ export const styles = StyleSheet.create({
     width: 260,
     height: 260,
     backgroundColor: Colors.boldBlue,
-    borderTopRightRadius: 9,
-    borderTopLeftRadius: 9,
   },
 
   morePathImage: {
