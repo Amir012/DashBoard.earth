@@ -5,6 +5,8 @@ import {
   TouchableOpacity,
   BackHandler,
   Platform,
+  Linking,
+  Alert,
 } from "react-native";
 import { styles } from "./styles";
 import Modal from "react-native-modal";
@@ -567,6 +569,31 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     global.onBoardingNotification = false;
     try {
       permission = await Notifications?.requestPermissionsAsync();
+      let extra = [
+        {
+          key: "android.provider.extra.APP_PACKAGE",
+          value: "com.dbe.dashboardearth.v2",
+        },
+      ];
+      if (permission?.status !== "granted" && Platform.OS === "android") {
+        Alert.alert(
+          "Notification Alert!",
+          "Please allow notification for better app performance",
+          [
+            { text: "Cancel", onPress: () => console.log("Cancel Pressed!") },
+            {
+              text: "OK",
+              onPress: async () =>
+                await Linking.sendIntent(
+                  "android.settings.APP_NOTIFICATION_SETTINGS",
+                  extra
+                ),
+            },
+          ],
+          { cancelable: false }
+        );
+        permission = await Notifications?.getPermissionsAsync();
+      }
     } catch (error) {}
     if (permission?.status === "granted") {
       analytics.track("notification_settings", {

@@ -43,7 +43,7 @@ import {
 import Colors from "constants/Colors";
 import * as Notifications from "expo-notifications";
 import NetInfo from "@react-native-community/netinfo";
-import { branchLinkFollowedAnonymous } from "screens/Auth/component/AnalyticsFunction";
+import { branchLinkFollowed, branchLinkFollowedAnonymous } from "screens/Auth/component/AnalyticsFunction";
 import { useSegment } from "hooks/useSegment";
 import SignUpSocialScreen from "screens/Auth/SignUpSocialScreen";
 import AnonymousLogin from "screens/Auth/AnonymousLogin";
@@ -348,7 +348,7 @@ export const MainNavigation = ({ navigation }) => {
       }
 
       if (!userId && global?.pathLinkFollowed === false) {
-        if (ParamsList?.orgHomePage || ParamsList?.trackId) {
+        if (ParamsList?.link || ParamsList?.orgHomePage || ParamsList?.trackId) {
           global.pathLinkFollowed = true;
           branchLinkFollowedAnonymous(ParamsList, Segment);
         }
@@ -428,6 +428,22 @@ export const MainNavigation = ({ navigation }) => {
         userEmail?.getCurrentUser?.userSetting?.user?.emailsByOwnerId?.nodes[0]
           ?.email
       );
+      (async () => {
+        const userId: any = await AsyncStorage.getItem("USER_ID");
+        if (userId && !global?.pathLinkFollowed) {
+          let ParamsList: any = await Branch.getLatestReferringParams();
+          global.pathLinkFollowed = true;
+          if (ParamsList?.link) {
+            branchLinkFollowed(
+              ParamsList,
+              userId,
+              userEmail?.getCurrentUser?.userSetting?.user?.emailsByOwnerId?.nodes[0]
+              ?.email,
+              Segment
+            );
+          }
+        }
+      })();
     }
   }, [userEmail]);
 
