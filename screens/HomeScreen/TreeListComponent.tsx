@@ -50,9 +50,9 @@ const TreeListComponent: React.FC<Props> = ({
   const authData = useRecoilValue(afterAuthDataState);
   useEffect(() => {
     if (afterAuthActionNavigation && authData) {
-      handleNavigation(authData)
+      handleNavigation(authData);
     }
-  })
+  });
   const handleNavigation = (item: any) => {
     setTrackId(item?.trackId);
     setUserAction(true);
@@ -299,7 +299,7 @@ const TreeListComponent: React.FC<Props> = ({
           data={tracksList || []}
           ListEmptyComponent={isempty}
           bounces={false}
-          contentContainerStyle={{ paddingHorizontal: 22 }}
+          contentContainerStyle={{ paddingHorizontal: 8, marginBottom: 10 }}
           keyExtractor={(item: { id: string }) => item?.id}
           showsHorizontalScrollIndicator={false}
           renderItem={({ item }: any) => (
@@ -345,7 +345,7 @@ const TreeListComponent: React.FC<Props> = ({
                         </Text>
                       </View>
                     ) : null}
-                    {getCompletorUser(item) ? (
+                    {/* {getCompletorUser(item) ? (
                       <View style={styles.programActionTop}>
                         {item?.action?.timeRequired === null ||
                         (item?.action?.timeRequired?.hours === 0 &&
@@ -365,16 +365,17 @@ const TreeListComponent: React.FC<Props> = ({
                           />
                         )}
                       </View>
-                    ) : null}
+                    ) : null} */}
                     <Text style={styles.morePathTitle} numberOfLines={2}>
                       {item?.action?.localeStrings?.title}
                     </Text>
                     <RegularText
                       style={[
-                        Typography.Bodyregular,
+                        Typography.Bodybold,
                         {
                           marginTop: 10,
-                          paddingHorizontal: 25,
+                          paddingLeft: 17,
+                          paddingRight: 5,
                           color: Colors.white,
                         },
                       ]}

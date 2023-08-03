@@ -29,7 +29,7 @@ export const styles = StyleSheet.create({
   },
   programActionTop: {
     flexDirection: "row",
-    justifyContent:"flex-end",
+    justifyContent: "flex-end",
     alignItems: "center",
     paddingLeft: 24,
     paddingRight: 10,
@@ -55,11 +55,11 @@ export const styles = StyleSheet.create({
     width: 100,
   },
   HomeContainer: {
-    flexDirection: "row",
+    flexDirection: "column",
     justifyContent: "space-between",
     marginTop: 20,
-    paddingHorizontal: 20,
-    alignItems: "center",
+    paddingHorizontal: 15,
+    // alignItems: "center",
     marginBottom: 10,
   },
   inerContainer1: {
@@ -71,11 +71,14 @@ export const styles = StyleSheet.create({
 
   featured: {
     width: "70%",
+    paddingTop: "5%",
     color: Colors.BottomGreen,
-    ...Typography.HomeScreen_heading,
+    ...Typography.HomeScreen_location_heading,
   },
   seeall: {
     color: Colors.BottomGreen,
+    paddingTop: 5,
+    letterSpacing: 1.68,
     ...Typography.HomeScreen_seeall,
     fontWeight: "800",
   },
@@ -88,22 +91,22 @@ export const styles = StyleSheet.create({
     backgroundColor: Colors.warmNeutralGround,
   },
   morePathMainContainer: {
-    width: 275,
-    height: 272,
+    width: 260,
+    height: 260,
     backgroundColor: Colors.boldBlue,
     borderTopRightRadius: 9,
     borderTopLeftRadius: 9,
   },
 
   morePathImage: {
-    width: 275,
+    width: 260,
     height: 123,
     marginBottom: 2,
   },
   morePathTitle: {
-    width: 273,
-    paddingHorizontal: 24,
-    marginTop: 6,
+    width: 260,
+    paddingLeft: 17,
+    marginTop: 15,
     color: Colors.warmNaturalType,
     ...Typography.OnboardingBranding,
   },
@@ -118,10 +121,11 @@ export const styles = StyleSheet.create({
 
   Impact: {
     width: "85%",
-    marginTop: 15,
-    marginLeft: 20,
+    paddingTop: 25,
+    paddingBottom: 5,
+    marginLeft: 15,
     color: Colors.BottomGreen,
-    ...Typography.HomeScreen_heading,
+    ...Typography.HomeScreen_location_heading,
   },
   image2: {
     paddingRight: 23,
@@ -171,10 +175,9 @@ export const styles = StyleSheet.create({
     overflow: "hidden",
   },
   socialImg: {
-    alignSelf: "center",
     marginVertical: 10,
-    height: 180,
-    width: "90%",
+    height: 240,
+    width: "92%",
     borderRadius: 20,
     resizeMode: "cover",
     paddingBottom: 20,

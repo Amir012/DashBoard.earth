@@ -69,6 +69,7 @@ import {
 import Constants from "expo-constants";
 import LogRocket from "@logrocket/react-native";
 import DefaultUserModal from "components/DefaultUserModal";
+import { isNetworkRequestInFlight } from "@apollo/client/core/networkStatus";
 interface Props {
   navigation: any;
   route: any;
@@ -107,6 +108,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const setAuthData = useSetRecoilState(afterAuthDataState);
   const [anonymousDeepLink, setAnonymousDeepLink] = useState(false);
   const [anonymousUser, setanonymousUser] = useState<any>();
+  const [neighboorhoodName, setNeighboorhoodName] = useState<any>();
   useEffect(() => {
     (async () => {
       const userInfo = await AsyncStorage.getItem("USER_INFO");
@@ -279,6 +281,10 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     setUserID(loggedInUserId);
     (async () => {
       const selectedLanguage = await AsyncStorage.getItem("Language");
+      const neighboorhood_name = await AsyncStorage.getItem(
+        "neighbourhood_name"
+      );
+      setNeighboorhoodName(neighboorhood_name);
       if (selectedLanguage) {
         setSelectedLanguage(selectedLanguage);
         userLanguage({
@@ -334,35 +340,10 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   }, [locationData, locationLoading]);
 
-  const handleNavigationSeeALl = () => {
-    global.modal_previous_screen = "Action_tab";
-    navigation.navigate("ActionFirstScreen");
-  };
-
-  const onPress = (item: any) => {
-    global.navigation_tap = "HomeScreen";
-    navigation.navigate("ActionFirstScreen", { idValue: item });
-    analytics.track("filter_pressed_home_screen", {
-      filter_name: item,
-      filter_screen: "home_tab",
-    });
-    analytics?.getPeople()?.set({
-      filter_name: item,
-      filter_screen: "home_tab",
-    });
-    Segment?.cio?.track(loggedInUserId, {
-      name: "filter_pressed_home_screen",
-      data: {
-        filter_name: item,
-        filter_screen: "home_tab",
-      },
-    });
-    Segment?.cio?.identify(loggedInUserId, {
-      filter_name: item,
-      filter_screen: "home_tab",
-      email: loggedInUserEmail,
-    });
-  };
+  // const handleNavigationSeeALl = () => {
+  //   global.modal_previous_screen = "Action_tab";
+  //   navigation.navigate("ActionFirstScreen");
+  // };
 
   const [getUserTrack, { data: userTracksData, error: userTracksError }] =
     useLazyQuery(GET_USER_TRACKS, {
@@ -844,18 +825,20 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   };
   return (
     <View style={styles.morePathMain}>
-      <View style={{ marginTop: 35 }}>
-        <ScrollView showsVerticalScrollIndicator={false} ref={scrollRef}>
+      <View style={{ marginTop: "8%" }}>
+        <ScrollView
+          style={{
+            paddingTop: "8%",
+          }}
+          showsVerticalScrollIndicator={false}
+          ref={scrollRef}
+        >
           <View style={styles.HomeContainer}>
             <Text style={styles.featured} numberOfLines={1}>
-              {LanguageTranslation("HOME_FEATURED", language)}
+              {LanguageTranslation("HOME_ACTIONS_FOR_YOU", language) ||
+                "Action for you in"}
             </Text>
-            <Text
-              style={styles.seeall}
-              onPress={() => handleNavigationSeeALl()}
-            >
-              {LanguageTranslation("HOME_VIEWALL_BUTTON", language)}
-            </Text>
+            <Text style={styles.seeall}>{neighboorhoodName}</Text>
           </View>
           <TreeListComponent
             home={true}
@@ -871,16 +854,17 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
           </Text>
           <Swiper
             ref={swiperRef}
-            paginationStyle={{ marginTop: 50 }}
+            paginationStyle={{ marginTop: 60 }}
             activeDotColor={Colors.accentCoral}
             dotColor={"#999999"}
+            style={{ paddingHorizontal: 15 }}
             activeDotStyle={{
               backgroundColor: Colors.accentCoral,
               height: 11,
               width: 11,
               borderRadius: 20,
             }}
-            height={245}
+            height={305}
             autoplay={true}
             autoplayTimeout={5}
           >
@@ -890,27 +874,14 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
                   <Image
                     style={styles.socialImg}
                     alt="data"
-                    height={180}
-                    width={180}
+                    height={240}
+                    width={360}
                     source={{ uri: item?.image?.url }}
                   />
                 </TouchableOpacity>
               );
             })}
           </Swiper>
-
-          <View>
-            <Text style={styles.explore}>
-              {LanguageTranslation("HOME_EXPLORE", language)}
-            </Text>
-            <View>
-              <TagsComponent
-                onPress={onPress}
-                dataTagsList={[]}
-                navigation={navigation}
-              />
-            </View>
-          </View>
         </ScrollView>
       </View>
       <DefaultUserModal

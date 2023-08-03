@@ -68,10 +68,12 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
     setIsDropdownActive(true);
     setSelectedLocation(item);
     (async () => {
+      let neighbourhood_name = item?.neighborhood;
       let location = {
         lat: item?.coords?.lat,
-        lng: item?.coords?.lng
-      }
+        lng: item?.coords?.lng,
+      };
+      await AsyncStorage.setItem("neighbourhood_name", neighbourhood_name);
       await AsyncStorage.setItem("LOCATION", JSON.stringify(location));
       Segment?.cio?.trackAnonymous({
         name: "user_neighborhood",
