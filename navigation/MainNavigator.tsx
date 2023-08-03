@@ -8,6 +8,7 @@ import BottomTabNavigator from "./tabs";
 import { CustomerIO, InAppMessageEventType } from "customerio-reactnative";
 import * as Updates from "expo-updates";
 import {
+  actionDetailOpen,
   BranchParamsList,
   hasBranchDeepLink,
   LanguageData,
@@ -43,7 +44,10 @@ import {
 import Colors from "constants/Colors";
 import * as Notifications from "expo-notifications";
 import NetInfo from "@react-native-community/netinfo";
-import { branchLinkFollowed, branchLinkFollowedAnonymous } from "screens/Auth/component/AnalyticsFunction";
+import {
+  branchLinkFollowed,
+  branchLinkFollowedAnonymous,
+} from "screens/Auth/component/AnalyticsFunction";
 import { useSegment } from "hooks/useSegment";
 import SignUpSocialScreen from "screens/Auth/SignUpSocialScreen";
 import AnonymousLogin from "screens/Auth/AnonymousLogin";
@@ -65,6 +69,7 @@ export const MainNavigation = ({ navigation }) => {
   const [loadings, setLoading] = useState(true);
   const [availAbleTrackLoading, setAvailAbleTrackLoading] = useState(false);
   const [signUpUser, setSignUpUser] = useState("");
+  const setActionDetailOpen = useSetRecoilState(actionDetailOpen);
   const [loadingsLangugaeData, setLoadingsLangugaeData] = useState(false);
   const SetBranchDeepLink = useSetRecoilState(hasBranchDeepLink);
   const setUserEmail = useSetRecoilState(LoggedInUserEmail);
@@ -142,10 +147,14 @@ export const MainNavigation = ({ navigation }) => {
     Notifications.addNotificationResponseReceivedListener(
       ({ notification }) => {
         if (Platform.OS === "android") {
+          setActionDetailOpen(false);
+          setPreviousScreen(notification?.request?.trigger?.remoteMessage?.data?.link);
           Linking.openURL(
             notification?.request?.trigger?.remoteMessage?.data?.link
           );
         } else {
+          setActionDetailOpen(false);
+          setPreviousScreen(notification?.request?.trigger?.payload?.CIO?.push?.link);
           Linking.openURL(
             notification?.request?.trigger?.payload?.CIO?.push?.link
           );
@@ -153,11 +162,13 @@ export const MainNavigation = ({ navigation }) => {
       }
     );
   });
+
   useEffect(() => {
     CustomerIO.inAppMessaging().registerEventsListener((event) => {
       switch (event.eventType) {
         case InAppMessageEventType.messageShown:
           // handle message shown
+          setActionDetailOpen(false);
           break;
         case InAppMessageEventType.messageDismissed:
           // handle message dismissed
@@ -167,6 +178,7 @@ export const MainNavigation = ({ navigation }) => {
           break;
         case InAppMessageEventType.messageActionTaken:
           if (event?.actionValue !== "gist://close") {
+            setPreviousScreen(link);
             getBranchLink(event?.link);
           }
           // event.actionValue => The type of action that triggered the event.
@@ -185,6 +197,16 @@ export const MainNavigation = ({ navigation }) => {
     parseDeepLink(link);
   };
 
+  const setPreviousScreen = (link: string) => {
+    if (link?.indexOf("dashboard-earth://home") > -1) {
+      global.navigation_tap = "HomeScreen";
+      global.previous_screen = "home_tab";
+    } else if (link?.indexOf("dashboard-earth://actions") > -1) {
+      global.navigation_tap = "ActionFirstScreen";
+      global.previous_screen = "action_tab";
+    }
+  };
+
   const parseDeepLink = async (link: string) => {
     const branch_key =
       Constants?.manifest2?.extra?.expoClient?.extra?.branchApiKey ??
@@ -197,6 +219,7 @@ export const MainNavigation = ({ navigation }) => {
       .then((response) => response.json())
       .then((response) => {
         if (response?.data?.link) {
+          setPreviousScreen(response?.data?.link);
           Linking.openURL(response?.data?.link);
         } else {
           setBranchParams(response?.data);
@@ -244,6 +267,8 @@ export const MainNavigation = ({ navigation }) => {
               lastNotificationResponse?.notification?.request?.trigger
                 ?.remoteMessage?.data?.link
             ) {
+
+              setActionDetailOpen(false);
               getBranchLink(
                 lastNotificationResponse?.notification?.request?.trigger
                   ?.remoteMessage?.data?.link
@@ -300,7 +325,7 @@ export const MainNavigation = ({ navigation }) => {
         })();
       }
       if (ParamsList?.link) {
-        if(token){
+        if (token) {
           getBranchLink(ParamsList?.link);
         }
         setBranchParams(null);
@@ -348,7 +373,11 @@ export const MainNavigation = ({ navigation }) => {
       }
 
       if (!userId && global?.pathLinkFollowed === false) {
-        if (ParamsList?.link || ParamsList?.orgHomePage || ParamsList?.trackId) {
+        if (
+          ParamsList?.link ||
+          ParamsList?.orgHomePage ||
+          ParamsList?.trackId
+        ) {
           global.pathLinkFollowed = true;
           branchLinkFollowedAnonymous(ParamsList, Segment);
         }
@@ -410,7 +439,7 @@ export const MainNavigation = ({ navigation }) => {
       setPartnerTrackAvaiable(true);
       (async () => {
         const params = await Branch.getLatestReferringParams();
-        if(params["link"]?.indexOf("dashboard-earth://partners") > -1){
+        if (params["link"]?.indexOf("dashboard-earth://partners") > -1) {
           getBranchLink(params["link"]);
         }
       })();
@@ -437,8 +466,8 @@ export const MainNavigation = ({ navigation }) => {
             branchLinkFollowed(
               ParamsList,
               userId,
-              userEmail?.getCurrentUser?.userSetting?.user?.emailsByOwnerId?.nodes[0]
-              ?.email,
+              userEmail?.getCurrentUser?.userSetting?.user?.emailsByOwnerId
+                ?.nodes[0]?.email,
               Segment
             );
           }

@@ -469,7 +469,9 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
       }
       let userActionIdIs = userActionId[0]?.id || userActionId;
       let previousDeepLink =
-        ParamsList?.actionId || ParamsList?.trackId ? true : false;
+        ParamsList?.link || ParamsList?.actionId || ParamsList?.trackId
+          ? true
+          : false;
       analytics.track("action_opened", {
         action_name: data?.action?.name,
         action_title: data?.action?.localeStrings?.title,
@@ -737,13 +739,13 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
       navigation.navigate("Home");
     } else {
       setAuthData(null);
-      if(route?.name === "ActionScreen"){
+      if (route?.name === "ActionScreen") {
         navigation.navigate("ActionFirstScreen");
-      }else if(route?.name === "HomeActionScreen"){
+      } else if (route?.name === "HomeActionScreen") {
         navigation.replace("Root", {
           screen: "HomeScreen",
         });
-      }else{
+      } else {
         navigation.goBack();
       }
     }

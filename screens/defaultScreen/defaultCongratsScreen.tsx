@@ -1,6 +1,6 @@
 import Colors from "constants/Colors";
 import Typography from "constants/Typography";
-import React from "react";
+import React, { useEffect } from "react";
 import { View, Text, Image, ScrollView } from "react-native";
 import Button from "components/Button";
 import { LanguageTranslation } from "utils/LanguageData";
@@ -19,6 +19,7 @@ const DefaultCongratsScreen: React.FC<Props> = ({ route, navigation }) => {
     trackId = route?.params?.trackId;
     orgId = route?.params?.orgId;
   }
+
   const fromYouTab = useRecoilValue(FromYouTab);
   const setUserAction = useSetRecoilState(userActionState);
   const setFromYouTab = useSetRecoilState(FromYouTab);
@@ -36,6 +37,12 @@ const DefaultCongratsScreen: React.FC<Props> = ({ route, navigation }) => {
           navigation.replace("Root", {
             screen: global.navigation_tap,
           });
+        } else if (global.navigation_tap === "LocalPartners") {
+          navigation.navigate(global.navigation_tap);
+          global.meTabClicked = true;
+        } else if (global.navigation_tap === "ActionFirstScreen") {
+          navigation.navigate(global.navigation_tap);
+          global.meTabClicked = true;
         } else if (
           global.navigation_tap === "PathDiscoverScreen" ||
           global.Programsdetail_navigation === "ProgramsDetail"
@@ -52,12 +59,6 @@ const DefaultCongratsScreen: React.FC<Props> = ({ route, navigation }) => {
               },
             },
           });
-        } else if (global.navigation_tap === "LocalPartners") {
-          navigation.navigate(global.navigation_tap);
-          global.meTabClicked = true;
-        } else if (global.navigation_tap === "ActionFirstScreen") {
-          navigation.navigate(global.navigation_tap);
-          global.meTabClicked = true;
         } else {
           navigation.navigate(global.navigation_tap);
         }
