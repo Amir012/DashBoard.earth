@@ -172,6 +172,12 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
     });
   }, []);
 
+  React.useEffect(()=>{
+    if(loading){
+      setLoadingData(true);
+    }
+  },[loading])
+
   React.useEffect(() => {
     if (!loading && data) {
       getObjectCareAction({
