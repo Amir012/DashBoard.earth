@@ -14,6 +14,11 @@ export default {
     fontFamily: "gilroy-bold",
     lineHeight: 17,
   },
+  NotLA: {
+    fontSize: 16,
+    fontFamily: "gilroy-bold",
+    lineHeight: 20,
+  },
   markDownText: {
     fontSize: 16,
     fontFamily: "Lato_400Regular",
@@ -23,6 +28,11 @@ export default {
     fontSize: 12,
     fontFamily: "Lato_700Bold",
     lineHeight: 13,
+  },
+  terms_condition: {
+    fontSize: 10,
+    fontFamily: "gilroy-bold",
+    lineHeight: 12,
   },
   HomeScreen_seeall: {
     fontSize: 22,

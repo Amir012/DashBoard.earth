@@ -277,7 +277,8 @@ export const styles = StyleSheet.create({
     alignSelf: "center",
     alignItems: "center",
     marginHorizontal: 26,
-    marginTop: 40,
+    marginBottom: 20,
+    // marginTop: 40,
   },
   LaAddressSubTitlesocial: {
     ...Typography.Bodyregular,
@@ -379,10 +380,10 @@ export const styles = StyleSheet.create({
     marginLeft: 25,
     marginTop: 2,
   },
-  containerSignupSocialEmail: {
-    flexGrow: 1,
-    backgroundColor: Colors.warmNeutralGround,
-  },
+  // containerSignupSocialEmail: {
+  //   flexGrow: 1,
+  //   backgroundColor: Colors.warmNeutralGround,
+  // },
   verticalOffset: {},
   ImageContainer: {
     width: "100%",
@@ -394,8 +395,9 @@ export const styles = StyleSheet.create({
     marginTop: 50,
   },
   LogoDefault: {
-    height: 80,
-    width: 80,
+    marginTop: 65,
+    height: 100,
+    width: 100,
     justifyContent: "center",
     alignSelf: "center",
   },
@@ -405,10 +407,10 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 16,
   },
   WelcomeText: {
-    ...Typography.HeadingLanding,
+    ...Typography.Headinglarge,
     textAlign: "center",
     paddingTop: 10,
-    color: Colors.primaryGround900,
+    color: Colors.warmNeutralGround,
   },
   GuideForClimateText: {
     ...Typography.Headingsimple,
@@ -424,8 +426,10 @@ export const styles = StyleSheet.create({
     marginTop: 20,
   },
   findInertext: {
+    color: Colors.warmNeutralGround,
+    ...Typography.markDownH2,
     paddingHorizontal: 16,
-    marginTop: 16,
+    paddingVertical: 20,
   },
   StartedButton: {
     backgroundColor: Colors.lightGreen,
@@ -489,34 +493,27 @@ export const styles = StyleSheet.create({
     position: "relative",
     zIndex: -1,
     bottom:
-        screenHeight > 500 && screenHeight <= 600
-          ? 65
-          : screenHeight > 600 && screenHeight <= 650
-          ? 45
-          : screenHeight > 650 && screenHeight <= 700 
-          ? 25
-          : screenHeight > 700 && screenHeight <= 800
-          ? -40
-          : screenHeight > 800 && screenHeight <= 830
-          ? -100
-          : screenHeight > 830 && screenHeight <= 860
-          ? -130
-          : screenHeight > 860 && screenHeight <= 900 
-          ? -150
-          : screenHeight > 900 
-          ? -175
-          : 35
+      screenHeight < 690
+        ? 20
+        : screenHeight <= 860
+        ? -130
+        : screenHeight < 895
+        ? -192
+        : screenHeight > 895
+        ? -192
+        : -65,
   },
   notLaText: {
-    fontSize: 16,
-    // fontFamily: "Glory-Medium",
-    lineHeight: 17,
+    color: Colors.warmNaturalType,
+    ...Typography.NotLA,
   },
   termCondition: {
     color: Colors.warmNeutralGround,
-    ...Typography.Individualdescription,
+    ...Typography.terms_condition,
+    width: 168,
     alignSelf: "center",
     textAlign: "center",
+    letterSpacing: 0.5,
   },
   login_link_AnonymousUser_modal: {
     borderBottomWidth: 1,
