@@ -123,7 +123,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
         setDisabledMe(false);
         setAlreadyEnrolled(true);
         global.navigation_tap = "ActionFirstScreen";
-        navigation.navigate("Root", {
+        navigation.replace("Root", {
           screen: "Me",
           params: {
             screen: "ProgramsDetail",

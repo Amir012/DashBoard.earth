@@ -178,8 +178,8 @@ export const MainNavigation = ({ navigation }) => {
           break;
         case InAppMessageEventType.messageActionTaken:
           if (event?.actionValue !== "gist://close") {
-            setPreviousScreen(event?.link);
-            getBranchLink(event?.link);
+            setPreviousScreen(event?.actionValue);
+            getBranchLink(event?.actionValue);
           }
           // event.actionValue => The type of action that triggered the event.
           // event.actionName => The name of the action specified when building the in-app message.
@@ -191,6 +191,7 @@ export const MainNavigation = ({ navigation }) => {
 
   const getBranchLink = (link: string) => {
     if (link?.indexOf("dashboard-earth://") > -1) {
+      setPreviousScreen(link);
       Linking.openURL(link);
       return;
     }

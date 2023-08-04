@@ -29,9 +29,9 @@ const DeleteQueryScreen: React.FC<Props> = ({ navigation }) => {
   const [loading, setLoading] = useState(false);
 
   const handleLogout = useCallback(async () => {
-    AsyncStorage.removeItem("pagination");
-    AsyncStorage.removeItem("ADDRESS");
-    AsyncStorage.removeItem(ACCESS_TOKEN).then(() => {
+    await AsyncStorage.removeItem("pagination");
+    await AsyncStorage.removeItem("ADDRESS");
+    await AsyncStorage.removeItem(ACCESS_TOKEN).then(() => {
       client.writeQuery({
         query: IS_LOGGED_IN,
         data: {
@@ -40,14 +40,7 @@ const DeleteQueryScreen: React.FC<Props> = ({ navigation }) => {
       });
       client.resetStore();
       resetList();
-      // analytics.track("logout", { "logged in": false });
-      analytics.track("account_deleted");
-      Segment?.cio?.track(userId, {
-        name: "account_deleted",
-      });
       analytics.reset();
-      
-      // Segment.reset();
     });
   }, []);
 
@@ -57,13 +50,17 @@ const DeleteQueryScreen: React.FC<Props> = ({ navigation }) => {
 
   const handleSubmit = () => {
     setLoading(true);
+    analytics.track("account_deleted");
+    Segment?.cio?.track(userId, {
+      name: "account_deleted",
+    });
     deleteUser({
       variables: { userId: userId },
     })
-      .then((res) => {
+      .then(async(res) => {
         setLoading(false);
+        await handleLogout();
         navigation.navigate("DeleteConfirmationScreen");
-        handleLogout();
       })
       .catch((err) => {
         setLoading(false);

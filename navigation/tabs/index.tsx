@@ -242,7 +242,10 @@ export default function BottomTabNavigator({ navigation }) {
                 } else {
                   if (global.deepLinkBackClick) {
                     global.deepLinkBackClick = false;
-                    navigation.replace("MyDashboard");
+                    navigation.reset({
+                      index: 0,
+                      routes: [{ name: "MyDashboard" }],
+                    });                  
                   } else {
                     navigation.navigate("MyDashboard");
                   }
