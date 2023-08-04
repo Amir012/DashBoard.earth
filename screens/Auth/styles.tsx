@@ -493,15 +493,23 @@ export const styles = StyleSheet.create({
     position: "relative",
     zIndex: -1,
     bottom:
-      screenHeight < 690
-        ? 20
-        : screenHeight <= 860
+      screenHeight > 500 && screenHeight <= 600
+        ? 65
+        : screenHeight > 600 && screenHeight <= 650
+        ? 45
+        : screenHeight > 650 && screenHeight <= 700
+        ? 25
+        : screenHeight > 700 && screenHeight <= 800
+        ? -40
+        : screenHeight > 800 && screenHeight <= 830
+        ? -100
+        : screenHeight > 830 && screenHeight <= 860
         ? -130
-        : screenHeight < 895
-        ? -192
-        : screenHeight > 895
-        ? -192
-        : -65,
+        : screenHeight > 860 && screenHeight <= 900
+        ? -150
+        : screenHeight > 900
+        ? -175
+        : 35,
   },
   notLaText: {
     color: Colors.warmNaturalType,

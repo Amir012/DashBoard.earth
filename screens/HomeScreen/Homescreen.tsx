@@ -835,8 +835,10 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
         >
           <View style={styles.HomeContainer}>
             <Text style={styles.featured} numberOfLines={1}>
-              {LanguageTranslation("HOME_ACTIONS_FOR_YOU", language) ||
-                "Action for you in"}
+              {neighboorhoodName
+                ? LanguageTranslation("HOME_ACTIONS_FOR_YOU", language) ||
+                  "Action for you in"
+                : "Recommended Actions"}
             </Text>
             <Text style={styles.seeall}>{neighboorhoodName}</Text>
           </View>

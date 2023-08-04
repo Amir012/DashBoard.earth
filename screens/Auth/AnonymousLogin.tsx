@@ -126,6 +126,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
     <ImageBackground
       source={require("../../assets/images/Neighborhood_background.png")}
       style={{ flex: 1 }}
+      resizeMode="stretch"
     >
       <TouchableWithoutFeedback onPress={handleScreenPress}>
         <KeyboardAvoidingView

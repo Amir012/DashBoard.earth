@@ -70,7 +70,7 @@ export const styles = StyleSheet.create({
   },
 
   featured: {
-    width: "70%",
+    width: "90%",
     paddingTop: "5%",
     color: Colors.BottomGreen,
     ...Typography.HomeScreen_location_heading,

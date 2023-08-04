@@ -1568,21 +1568,21 @@ export const LA = [
         },
     },
     {
-        neighborhood: "Unincorporated Catalina Island",
+        neighborhood: "Catalina Island",
         coords: {
             lat: "33.385952",
             lng: "-118.394515",
         },
     },
     {
-        neighborhood: "Unincorporated Santa Monica Mountains",
+        neighborhood: "Santa Monica Mountains",
         coords: {
             lat: "34.112220",
             lng: "-118.930642",
         },
     },
     {
-        neighborhood: "Unincorporated Santa Susana Mountains",
+        neighborhood: "Santa Susana Mountains",
         coords: {
             lat: "34.331887",
             lng: "-118.600584",
