@@ -178,7 +178,7 @@ export const MainNavigation = ({ navigation }) => {
           break;
         case InAppMessageEventType.messageActionTaken:
           if (event?.actionValue !== "gist://close") {
-            setPreviousScreen(link);
+            setPreviousScreen(event?.link);
             getBranchLink(event?.link);
           }
           // event.actionValue => The type of action that triggered the event.
