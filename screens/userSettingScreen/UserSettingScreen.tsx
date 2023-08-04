@@ -162,10 +162,6 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
     AsyncStorage.removeItem("ADDRESS");
     AsyncStorage.removeItem("USER_ID");
     AsyncStorage.removeItem(ACCESS_TOKEN).then(() => {
-      navigation.reset({
-        index: 0,
-        routes: [{ name: "AnonymousLogin" }],
-      });
       client.writeQuery({
         query: IS_LOGGED_IN,
         data: {
@@ -177,6 +173,11 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
       BranchParams();
       // Bounds();
       analytics.reset();
+      
+      navigation.reset({
+        index: 0,
+        routes: [{ name: "AnonymousLogin" }],
+      });
     });
   };
 

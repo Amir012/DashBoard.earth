@@ -186,15 +186,17 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     if (trackData) {
-      analytics.track("partner_page_viewed", {
-        organization: trackData?.organizationProfile?.name,
-      });
-      Segment?.cio?.track(loggedInUserId, {
-        name: "partner_page_viewed",
-        data: {
+      if(loggedInUserId){
+        analytics.track("partner_page_viewed", {
           organization: trackData?.organizationProfile?.name,
-        },
-      });
+        });
+        Segment?.cio?.track(loggedInUserId, {
+          name: "partner_page_viewed",
+          data: {
+            organization: trackData?.organizationProfile?.name,
+          },
+        });
+      }
     }
   }, [trackData]);
 
@@ -210,10 +212,13 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
   });
 
   const getOrgName = (orgName: any) => {
-    const array = orgName?.split(" ");
-    let combinedText = array[0]?.charAt(0)?.toUpperCase();
-    if (array[1]) {
-      combinedText = combinedText + array[1]?.charAt(0)?.toUpperCase();
+    let combinedText = "";
+    if(orgName){
+      const array = orgName?.split(" ");
+      combinedText = array[0]?.charAt(0)?.toUpperCase();
+      if (array[1]) {
+        combinedText = combinedText + array[1]?.charAt(0)?.toUpperCase();
+      }
     }
     return combinedText;
   };
