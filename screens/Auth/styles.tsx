@@ -488,7 +488,29 @@ export const styles = StyleSheet.create({
     height: 260,
     position: "relative",
     zIndex: -1,
-    bottom: screenHeight < 690 ? 20 : screenHeight <= 860 ? -120 : screenHeight < 895 ? -192 : screenHeight > 895 ? -192 : -65,
+    bottom:
+        screenHeight > 500 && screenHeight <= 600
+          ? 65
+          : screenHeight > 600 && screenHeight <= 650
+          ? 45
+          : screenHeight > 650 && screenHeight <= 700 
+          ? 25
+          : screenHeight > 700 && screenHeight <= 800
+          ? -40
+          : screenHeight > 800 && screenHeight <= 830
+          ? -100
+          : screenHeight > 830 && screenHeight <= 860
+          ? -130
+          : screenHeight > 860 && screenHeight <= 900 
+          ? -150
+          : screenHeight > 900 
+          ? -175
+          : 35
+  },
+  notLaText: {
+    fontSize: 16,
+    // fontFamily: "Glory-Medium",
+    lineHeight: 17,
   },
   termCondition: {
     color: Colors.warmNeutralGround,
@@ -580,6 +602,89 @@ export const locationStyle = StyleSheet.create({
     paddingLeft: 16,
     backgroundColor: Colors.warmNeutralGround,
     borderColor: Colors.iconGray,
+  },
+});
+
+export const userIntrestStyle = StyleSheet.create({
+  container: {
+    backgroundColor: Colors.warmNeutralGround,
+    flex: 1,
+    paddingVertical: 20,
+  },
+  backButtonContainer: {},
+  backButtonlogo: {
+    fontSize: 25,
+  },
+  skipTextContainer: {
+    color: Colors.mainlyGreen,
+    fontSize: 16,
+    // fontFamily: "Glory-Regular",
+    lineHeight: 17,
+    textDecorationLine: "underline",
+  },
+  buttonContainer: {
+    marginVertical: 20,
+    marginTop: 40,
+    backgroundColor: Colors.lightGreen,
+    width: "83%",
+    alignSelf: "center",
+  },
+  headerContainer: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    paddingHorizontal: 30,
+  },
+  headingContainer: {
+    alignSelf: "center",
+    marginTop: 40,
+  },
+  titleText: {
+    textAlign: "center",
+    paddingHorizontal: 16,
+    ...Typography.markDownH1,
+    color: Colors.mainlyGreen,
+  },
+  subHeading: {
+    fontSize: 16,
+    // fontFamily: "Glory-Medium",
+    lineHeight: 17,
+    textAlign: "center",
+    marginVertical: 15,
+    paddingHorizontal: 50,
+    color: Colors.mainlyGreen,
+  },
+  listContainer: {
+    width: "44%",
+    height: 110,
+    marginLeft: 16,
+    marginTop: 20,
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: 5,
+    elevation: 3,
+    shadowColor: Colors.black,
+    shadowOffset: {
+      width: 0.3,
+      height: 2,
+    },
+    shadowOpacity: 0.4,
+    shadowRadius: 1,
+  },
+  userIntrestImage: {
+    height: 45,
+    width: 45,
+    resizeMode: "contain",
+    // alignSelf: "center",
+    marginBottom: 10,
+  },
+  userIntrestText: {
+    textAlign: "center",
+    paddingHorizontal: 15,
+    fontSize: 13,
+    fontFamily: "gilroy-bold",
+    lineHeight: 16,
+    color: Colors.mainlyGreen,
   },
 });
 

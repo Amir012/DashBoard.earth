@@ -28,6 +28,7 @@ import {
   ADD_USER_TO_PROGRAM,
   FILTERD_TRACKS_ACTION_LIST,
   GET_All_Track_and_Action,
+  GET_PATH_PREVIEW_TRACK,
   GET_SpacificTrackOrder,
   GET_USER_JOINED_TRACKS,
   GET_USER_PROGRAM_TRACKS,
@@ -64,6 +65,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
   const setOrganizationJoin = useSetRecoilState(organizationJoin);
   const [alreadyEnrolled, setAlreadyEnrolled] = React.useState(false);
   const [loading, setLoading] = React.useState(false);
+  const [trackLoading, setTrackLoading] = React.useState(true);
   const [groupId, setGroupId] = React.useState(null);
   const [anonymousUser, setanonymousUser] = useState<any>();
   const [meTabModal, setmeTabModal] = useState(false);
@@ -83,54 +85,71 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
       setanonymousUser(userInfo);
     })();
   }, [anonymousUser]);
+
+  const { data: trackData } = useQuery(
+    GET_PATH_PREVIEW_TRACK,
+    {
+      variables: { trackId: route?.params?.trackId, userId: loggedInUserId },
+      fetchPolicy: "network-only",
+    }
+  );
+
   React.useEffect(() => {
     if (
       GroupsData?.groups?.nodes?.length > 0 &&
-      Data?.trackGroups?.nodes?.length > 0
+      trackData?.track?.trackGroups?.nodes?.length > 0
     ) {
-      const data = Data?.trackGroups?.nodes?.find((item: any) =>
+      const data = trackData?.track?.trackGroups?.nodes?.find((item: any) =>
         GroupsData?.groups?.nodes?.find(
           (value: any) => item?.group?.id === value?.id
         )
       );
       setGroupId(data?.group?.id);
     }
-  }, [GroupsData]);
+  }, [GroupsData, trackData]);
+
   const {
     data: TracksOrder,
     loading: tracksorderloading,
     error,
   } = useQuery(GET_SpacificTrackOrder, {
-    variables: { trackId: Data?.id },
-    fetchPolicy: "network-only",
-  });
-  const {
-    data: trackData,
-    loading: trackLoading,
-    error: trackError,
-  } = useQuery(GET_USER_PROGRAM_TRACKS, {
-    variables: { trackId: Data?.id, userId: loggedInUserId },
+    variables: { trackId: route?.params?.trackId },
     fetchPolicy: "network-only",
   });
 
   React.useEffect(() => {
     if (trackData) {
       const alreadyEnroll = trackData?.userTracks?.nodes?.find(
-        (item: any) => item?.userId === loggedInUserId
+        (item: any) => item?.trackId === route?.params?.trackId
       );
       if (alreadyEnroll) {
         setDisabledMe(false);
         setAlreadyEnrolled(true);
+        global.navigation_tap = "ActionFirstScreen";
+        navigation.replace("Root", {
+          screen: "Me",
+          params: {
+            screen: "ProgramsDetail",
+            params: {
+              ownerId: trackData?.track?.ownerId,
+              trackId: trackData?.track?.id,
+              trackItem: trackData,
+            },
+          },
+        });
+        setTrackLoading(false);
       } else {
         setDisabledMe(false);
         setAlreadyEnrolled(false);
+        setTrackLoading(false);
       }
     }
   }, [trackData]);
+
   useEffect(() => {
-    if (Data && TracksOrder) {
+    if (trackData && TracksOrder) {
       analytics.track("path_preview_visited", {
-        track_name: Data?.localeStrings?.name,
+        track_name: trackData?.track?.localeStrings?.name,
         view_source: ParamsList?.trackId ? "deep_link" : getMemberShipSource,
         track_feed_order: TracksOrder?.track?.feedOrder,
         track_data_tags: TracksOrder?.track?.dataTags,
@@ -138,14 +157,14 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
       Segment?.cio?.track(loggedInUserId, {
         name: "path_preview_visited",
         data: {
-          track_name: Data?.localeStrings?.name,
+          track_name: trackData?.track?.localeStrings?.name,
           view_source: ParamsList?.trackId ? "deep_link" : getMemberShipSource,
           track_feed_order: TracksOrder?.track?.feedOrder,
           track_data_tags: TracksOrder?.track?.dataTags,
         },
       });
     }
-  }, [Data, TracksOrder]);
+  }, [trackData?.track, TracksOrder]);
   const Close = () => {
     global.deepLinkFollow = true;
     setmeTabModal(false);
@@ -163,7 +182,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
       } else {
         createUserMembershipFortrack({
           variables: {
-            trackId: Data?.id,
+            trackId: trackData?.track?.id,
             userId: loggedInUserId,
             joinedAt: new Date(),
           },
@@ -178,8 +197,8 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
             setLoading(false);
             setDisabledMe(false);
             analytics.track("path_joined", {
-              track_name: Data?.name,
-              track_owner: Data?.owner?.displayName,
+              track_name: trackData?.track?.name,
+              track_owner: trackData?.track?.owner?.displayName,
               membership_source:
                 ParamsList?.trackId && !hasBranchDeepLinkValue
                   ? "deep_link"
@@ -190,8 +209,8 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
             Segment?.cio?.track(loggedInUserId, {
               name: "path_joined",
               data: {
-                track_name: Data?.name,
-                track_owner: Data?.owner?.displayName,
+                track_name: trackData?.track?.name,
+                track_owner: trackData?.track?.owner?.displayName,
                 membership_source:
                   ParamsList?.trackId && !hasBranchDeepLinkValue
                     ? "deep_link"
@@ -201,11 +220,11 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
               },
             });
             let dataIs = {
-              track_name: Data?.name,
+              track_name: trackData?.track?.name,
             };
             callBranchWithoutVariable("path_joined", dataIs);
             const eventName = "path_joined";
-            const eventValues = { track_name: Data?.name };
+            const eventValues = { track_name: trackData?.track?.name };
             AppsFlyer(eventName, eventValues);
             if (hasBranchDeepLinkValue === false && ParamsList?.trackId) {
               setOrganizationJoin(true);
@@ -237,23 +256,28 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
       params: {
         screen: "ProgramsDetail",
         params: {
-          ownerId: Data?.ownerId,
-          trackId: Data?.id,
-          trackItem: Data,
+          ownerId: trackData?.track?.ownerId,
+          trackId: trackData?.track?.id,
+          trackItem: trackData,
         },
       },
     });
   };
+
   const handleBack = () => {
     if (
-      ParamsList.trackId &&
-      !ParamsList.orgHomePage &&
+      ParamsList?.trackId &&
+      !ParamsList?.orgHomePage &&
       hasBranchDeepLinkValue == false
     ) {
       global.deepLinkBackClick = true;
       navigation.navigate("ActionFirstScreen");
     } else {
-      navigation.pop();
+      if(route?.params?.previousScreen){
+        navigation.pop();
+      }else{
+        navigation.navigate("ActionFirstScreen");
+      }
     }
     global.moreTabClicked = false;
     SetBranchDeepLink(true);
@@ -282,157 +306,182 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const windowWidth = Dimensions.get("window").width;
   return (
-    <View style={styles.previewMain}>
-      <ScrollView
-        style={styles.previewScroll}
-        showsVerticalScrollIndicator={false}
-        bounces={false}
-      >
-        {Data?.localeStrings?.name?.length >= 21 ? (
-          <ProgressImage
-            renderIndicator={() => (
-              <ActivityIndicator
-                color={Colors.boldGreenGround}
-                style={{ marginTop: 180 }}
-              />
-            )}
-            style={styles.trackImageOne}
-            source={{ uri: Data?.photo?.url }}
-          />
-        ) : (
-          <ProgressImage
-            renderIndicator={() => (
-              <ActivityIndicator
-                color={Colors.boldGreenGround}
-                style={{ marginTop: 180 }}
-              />
-            )}
-            style={styles.trackImage}
-            source={{ uri: Data?.photo?.url }}
-          />
-        )}
-        {windowWidth < 390 ? (
-          <>
-            {Data?.localeStrings?.name?.length >= 21 ? (
-              <Image
-                source={require("../../assets/images/previewBackground.png")}
-                style={styles.previewHeaderImageOne}
-              />
-            ) : (
-              <Image
-                source={require("../../assets/images/previewBackground.png")}
-                style={styles.previewHeaderImage}
-              />
-            )}
-          </>
-        ) : (
-          <>
-            {Data?.localeStrings?.name?.length >= 21 ? (
-              <Image
-                source={require("../../assets/images/previewBackground.png")}
-                style={styles.previewHeaderImageOne}
-              />
-            ) : (
-              <Image
-                source={require("../../assets/images/previewBackground.png")}
-                style={styles.previewHeaderImage}
-              />
-            )}
-          </>
-        )}
-        <Image
-          source={require("../../assets/images/previewBackground.png")}
-          style={styles.previewHeaderImage}
+    <View style={{flex:1}}>
+      {trackLoading ? (
+        <ActivityIndicator
+          style={styles.loading}
+          color={Colors.midGreen}
+          size="small"
         />
-        <View style={{ position: "absolute", top: 0 }}>
-          <TouchableOpacity
-            style={styles.previewBackButton}
-            onPress={handleBack}
-          >
-            <BackWhite width={24} />
-          </TouchableOpacity>
-          {getPartnerUser(Data, "TrackPatners")?.length > 1 ? (
-            <View style={styles.positionView}>
-              <Text style={[styles.trackTitleText]} numberOfLines={2}>
-                {Data?.localeStrings?.name}
-              </Text>
-              {getPartnerUser(Data, "TrackPatners")?.length > 1 ? (
-                <Text style={[styles.partnerTitleText]}>
-                  {`${LanguageTranslation("PATH_IN_PARTNERSHIP", language)}`}
-                </Text>
-              ) : (
-                <Text style={[styles.partnerTitleText]}>
-                  {`${LanguageTranslation("WITH", language)}`}
-                </Text>
-              )}
-            </View>
-          ) : (
-            <View style={styles.positionView}>
-              <Text style={[styles.trackTitleText]} numberOfLines={2}>
-                {Data?.localeStrings?.name}
-              </Text>
+      ) : (
+        <View style={styles.previewMain}>
 
-              <Text style={[styles.partnerTitleText]}>
-                {`${LanguageTranslation("WITH", language)} ${
-                  Data?.owner?.displayName
-                }`}
-              </Text>
-            </View>
+        <ScrollView
+          style={styles.previewScroll}
+          showsVerticalScrollIndicator={false}
+          bounces={false}
+        >
+          {trackData?.track?.localeStrings?.name?.length >= 21 ? (
+            <ProgressImage
+              renderIndicator={() => (
+                <ActivityIndicator
+                  color={Colors.boldGreenGround}
+                  style={{ marginTop: 180 }}
+                />
+              )}
+              style={styles.trackImageOne}
+              source={{ uri: trackData?.track?.photo?.url }}
+            />
+          ) : (
+            <ProgressImage
+              renderIndicator={() => (
+                <ActivityIndicator
+                  color={Colors.boldGreenGround}
+                  style={{ marginTop: 180 }}
+                />
+              )}
+              style={styles.trackImage}
+              source={{ uri: trackData?.track?.photo?.url }}
+            />
           )}
-          {getPartnerUser(Data, "TrackPatners")?.length > 0 ? (
-            <View
-              style={{
-                marginTop: Data?.localeStrings?.name?.length >= 21 ? 56 : 46,
-              }}
-            >
-              <TrackPatners
-                labelStyle={[
-                  { color: Colors.boldBlue, textTransform: "capitalize" },
-                  Typography.memberText,
-                ]}
-                containerStyle={{ marginRight: 23 }}
-                imageStyle={{ marginRight: 23 }}
-                completors={getPartnerUser(Data, "TrackPatners")}
-                members
-                totalCount={Data?.userTracks?.totalCount ?? "undefined"}
-              />
-            </View>
+          {windowWidth < 390 ? (
+            <>
+              {trackData?.track?.localeStrings?.name?.length >= 21 ? (
+                <Image
+                  source={require("../../assets/images/previewBackground.png")}
+                  style={styles.previewHeaderImageOne}
+                />
+              ) : (
+                <Image
+                  source={require("../../assets/images/previewBackground.png")}
+                  style={styles.previewHeaderImage}
+                />
+              )}
+            </>
           ) : (
             <>
-              {Data?.owner?.profilePicture?.url ? (
-                <View style={styles.indicatorView}>
-                  <ProgressImage
-                    renderIndicator={() => (
-                      <ActivityIndicator color={Colors.warmNaturalType} />
-                    )}
-                    borderRadius={100}
-                    style={styles.animatedImage}
-                    source={{ uri: Data?.owner?.profilePicture?.url }}
-                  />
-                </View>
-              ) : null}
+              {trackData?.track?.localeStrings?.name?.length >= 21 ? (
+                <Image
+                  source={require("../../assets/images/previewBackground.png")}
+                  style={styles.previewHeaderImageOne}
+                />
+              ) : (
+                <Image
+                  source={require("../../assets/images/previewBackground.png")}
+                  style={styles.previewHeaderImage}
+                />
+              )}
             </>
           )}
-        </View>
-        <View style={{ marginTop: 41,paddingHorizontal:26 }}>
-        <MarkDown description={Data?.localeStrings?.richDescription ?? "undefined"} />
-        </View>
-        {!loading ? (
-          <Button
-            style={styles.previewBtn}
-            disabled={disabledMe}
-            labelStyle={{ color: Colors.primaryGround900 }}
-            label={`${choose ? choose : "CHOOSE"} ${Data?.localeStrings?.name}`}
-            onPress={handleGetStarted}
+          <Image
+            source={require("../../assets/images/previewBackground.png")}
+            style={styles.previewHeaderImage}
           />
-        ) : (
-          <ActivityIndicator
-            style={styles.previewBtn}
-            color={Colors.warmNaturalType}
-            size="small"
-          />
-        )}
-      </ScrollView>
+          <View style={{ position: "absolute", top: 0 }}>
+            <TouchableOpacity
+              style={styles.previewBackButton}
+              onPress={handleBack}
+            >
+              <BackWhite width={24} />
+            </TouchableOpacity>
+            {getPartnerUser(trackData?.track, "TrackPatners")?.length > 1 ? (
+              <View style={styles.positionView}>
+                <Text style={[styles.trackTitleText]} numberOfLines={2}>
+                  {trackData?.track?.localeStrings?.name}
+                </Text>
+                {getPartnerUser(trackData?.track, "TrackPatners")?.length >
+                1 ? (
+                  <Text style={[styles.partnerTitleText]}>
+                    {`${LanguageTranslation("PATH_IN_PARTNERSHIP", language)}`}
+                  </Text>
+                ) : (
+                  <Text style={[styles.partnerTitleText]}>
+                    {`${LanguageTranslation("WITH", language)}`}
+                  </Text>
+                )}
+              </View>
+            ) : (
+              <View style={styles.positionView}>
+                <Text style={[styles.trackTitleText]} numberOfLines={2}>
+                  {trackData?.track?.localeStrings?.name}
+                </Text>
+
+                <Text style={[styles.partnerTitleText]}>
+                  {`${LanguageTranslation("WITH", language)} ${
+                    trackData?.track?.owner?.displayName
+                  }`}
+                </Text>
+              </View>
+            )}
+            {getPartnerUser(trackData?.track, "TrackPatners")?.length > 0 ? (
+              <View
+                style={{
+                  marginTop:
+                    trackData?.track?.localeStrings?.name?.length >= 21
+                      ? 56
+                      : 46,
+                }}
+              >
+                <TrackPatners
+                  labelStyle={[
+                    { color: Colors.boldBlue, textTransform: "capitalize" },
+                    Typography.memberText,
+                  ]}
+                  containerStyle={{ marginRight: 23 }}
+                  imageStyle={{ marginRight: 23 }}
+                  completors={getPartnerUser(trackData?.track, "TrackPatners")}
+                  members
+                  totalCount={
+                    trackData?.track?.userTracks?.totalCount ?? "undefined"
+                  }
+                />
+              </View>
+            ) : (
+              <>
+                {trackData?.track?.owner?.profilePicture?.url ? (
+                  <View style={styles.indicatorView}>
+                    <ProgressImage
+                      renderIndicator={() => (
+                        <ActivityIndicator color={Colors.warmNaturalType} />
+                      )}
+                      borderRadius={100}
+                      style={styles.animatedImage}
+                      source={{
+                        uri: trackData?.track?.owner?.profilePicture?.url,
+                      }}
+                    />
+                  </View>
+                ) : null}
+              </>
+            )}
+          </View>
+          <View style={{ marginTop: 41, paddingHorizontal: 26 }}>
+            <MarkDown
+              description={
+                trackData?.track?.localeStrings?.richDescription ?? "undefined"
+              }
+            />
+          </View>
+          {!loading ? (
+            <Button
+              style={styles.previewBtn}
+              disabled={disabledMe}
+              labelStyle={{ color: Colors.primaryGround900 }}
+              label={`${choose ? choose : "CHOOSE"} ${
+                trackData?.track?.localeStrings?.name
+              }`}
+              onPress={handleGetStarted}
+            />
+          ) : (
+            <ActivityIndicator
+              style={styles.previewBtn}
+              color={Colors.warmNaturalType}
+              size="small"
+            />
+          )}
+        </ScrollView>
+        </View>
+      )}
       <DefaultUserModal
         navigation={navigation}
         hide={() => Close()}

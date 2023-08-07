@@ -13,13 +13,14 @@ import { useSegment } from "hooks/useSegment";
 import * as Updates from "expo-updates";
 import { termsURI, EsTermsURI } from "services/links";
 import { IS_LOGGED_IN } from "modules/Auth";
-import { useRecoilValue, useResetRecoilState } from "recoil";
+import { useRecoilValue, useResetRecoilState, useSetRecoilState } from "recoil";
 import {
   BranchParamsList,
   LanguageData,
   LoggedInUserEmail,
   LoggedInUserId,
   UserSavedLocationWithBound,
+  afterAuthDataState,
 } from "services/state";
 import { LanguageTranslation } from "utils/LanguageData";
 import CustomBackButton from "screens/youScreen/components/CustomBackButton";
@@ -41,6 +42,7 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
   const resetList = useResetRecoilState(LoggedInUserId);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
+  const setAuthData = useSetRecoilState(afterAuthDataState);
   const { Segment } = useSegment();
   const client = useApolloClient();
   const [handlePopUp, setHandlePopUp] = useState(false);
@@ -155,14 +157,11 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
         data: { "logged in": false },
       });
     }
+    setAuthData(null);
     AsyncStorage.removeItem("pagination");
     AsyncStorage.removeItem("ADDRESS");
     AsyncStorage.removeItem("USER_ID");
     AsyncStorage.removeItem(ACCESS_TOKEN).then(() => {
-      navigation.reset({
-        index: 0,
-        routes: [{ name: "AnonymousLogin" }],
-      });
       client.writeQuery({
         query: IS_LOGGED_IN,
         data: {
@@ -174,6 +173,11 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
       BranchParams();
       // Bounds();
       analytics.reset();
+      
+      navigation.reset({
+        index: 0,
+        routes: [{ name: "AnonymousLogin" }],
+      });
     });
   };
 

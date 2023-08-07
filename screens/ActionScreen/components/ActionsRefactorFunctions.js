@@ -125,6 +125,8 @@ export const HandlePressShare = async (
       object_track_name: trackObject?.object?.track?.name || "",
     },
   });
+  let stackName = global.previous_screen === 'home_tab' ? 'home' : 'actions';
+  let deeplink = `dashboard-earth://${stackName}/action_detail/${id}/track/${trackId}`
   const Response = await fetch(`https://api2.branch.io/v1/url`, {
     headers: {
       Accept: "application/json",
@@ -145,10 +147,9 @@ export const HandlePressShare = async (
         $og_image_url: data?.action?.photo?.url,
         $og_title: data?.action?.localeStrings?.title,
         $og_actionId: data?.action?.id,
-        actionId: id,
+        link: deeplink,
         custom_integer: id,
         random: id,
-        trackId: trackId,
         custom_object: { random: id, actionId: id },
       },
     }),
@@ -180,6 +181,8 @@ export const HandlePressShareStatusesModal = async (
   loggedInUserId,
   language
 ) => {
+  let stackName = global.previous_screen === 'home_tab' ? 'home' : 'actions';
+  let deeplink = `dashboard-earth://${stackName}/action_detail/${id}/track/${trackId}`
   const Response = await fetch(`https://api2.branch.io/v1/url`, {
     headers: {
       Accept: "application/json",
@@ -201,10 +204,9 @@ export const HandlePressShareStatusesModal = async (
         $og_description: data?.action?.localeStrings?.description,
         $og_image_url: data?.action?.photo?.url,
         $og_actionId: data?.action?.id,
-        actionId: id,
+        link: deeplink,
         custom_integer: id,
         random: id,
-        trackId: trackId,
         custom_object: { random: id, actionId: id },
       },
     }),
@@ -277,6 +279,8 @@ export const HandlePressStep = async (
     data?.action,
     step
   );
+  let stackName = global.previous_screen === 'home_tab' ? 'home' : 'actions';
+  let deeplink = `dashboard-earth://${stackName}/action_detail/${id}/track/${trackId}`
   let imageURlIS =
     step?.badgeImage?.url ??
     data?.action?.shareImage?.url ??
@@ -297,10 +301,9 @@ export const HandlePressStep = async (
           $og_description: data?.action?.localeStrings?.description,
           $og_image_url: imageURlIS,
           $og_actionId: data?.action?.id,
-          actionId: id,
+          link: deeplink,
           custom_integer: id,
           random: id,
-          trackId: trackId,
           custom_object: { random: id, actionId: id },
         },
       }),

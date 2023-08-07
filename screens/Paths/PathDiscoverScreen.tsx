@@ -335,14 +335,14 @@ const PathDiscoverScreen: React.FC<Props> = ({ navigation, route }) => {
     if (hasBranchDeepLinkValue === false && global.deepLinkFollow === false) {
       (async () => {
         if (programsList?.length >= 0 && programTrackEntered) {
-          const item = programsList?.find(
+          const item: any = programsList?.find(
             (track: any) => track?.id === ParamsList?.trackId
           );
           global.deepLinkFollow = true;
           if (item) {
-            navigation.replace("PathPreviewScreenTab", {
-              param: item,
-              GroupsData,
+            navigation.navigate("PathPreviewScreenTab", {
+              trackId: item?.id,
+              previousScreen: true,
             });
           }
         }

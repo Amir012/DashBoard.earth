@@ -72,6 +72,7 @@ import { callBranchWithoutVariable } from "screens/Auth/component/BranchEvent";
 import YardCongratsScreen from "screens/ActionScreen/YardTreeFlow/YardCongratsScreen";
 import AnonymousLogin from "screens/Auth/AnonymousLogin";
 import { AppsFlyer } from "constants/AppsFlyer";
+import UserInterests from "screens/Auth/UserInterests";
 
 const Stack = createStackNavigator();
 const androidWriteKey = "EakT1zQn6Oz2PfaWa04q6ag2qhIy0sAx";
@@ -91,9 +92,9 @@ const RootNavigator = () => {
   }, []);
 
   let state = useRef(AppState.currentState);
-  useEffect(()=>{
-    handleChange(state?.current)
-  },[AppState])
+  useEffect(() => {
+    handleChange(state?.current);
+  }, [AppState]);
 
   const handleChange = (newState: any) => {
     (async () => {
@@ -390,6 +391,14 @@ const RootNavigator = () => {
       <Stack.Screen
         name="WelcomeScreen"
         component={WelcomeScreen}
+        options={{
+          headerShown: false,
+          gestureEnabled: false,
+        }}
+      />
+      <Stack.Screen
+        name="UserInterests"
+        component={UserInterests}
         options={{
           headerShown: false,
           gestureEnabled: false,

@@ -172,6 +172,12 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
     });
   }, []);
 
+  React.useEffect(()=>{
+    if(loading){
+      setLoadingData(true);
+    }
+  },[loading])
+
   React.useEffect(() => {
     if (!loading && data) {
       getObjectCareAction({
@@ -419,35 +425,41 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
   }, [data]);
 
   const handleBack = () => {
-    global.Programsdetail_navigation="";
+    global.Programsdetail_navigation = "";
     global.meTabClicked = false;
     if (navigation.getState()?.index === 1 || global.moreTabClicked) {
-      if(global.moreTabClicked){
+      if (global.moreTabClicked) {
         navigation.replace("Root", {
           screen: "Me",
-          params:{
-            screen:"PathDiscoverScreen",
-          }
+          params: {
+            screen: "PathDiscoverScreen",
+          },
         });
         global.meTabClicked = true;
-      }else{
-        navigation.goBack();
-        global.afterAuth=true;
+      } else {
+        if (global.navigation_tap === "ActionFirstScreen") {
+          global.meTabClicked = true;
+          global.afterAuth = true;
+          navigation.navigate(global.navigation_tap);
+        } else {
+          navigation.goBack();
+        }
+        global.afterAuth = true;
       }
       global.moreTabClicked = false;
     } else {
       // navigation.replace("PathDiscoverScreen");   //PathDiscoverScreen replace with Root
       if (global.navigation_tap === "ActionFirstScreen") {
         global.meTabClicked = true;
-        global.afterAuth=true;
+        global.afterAuth = true;
         navigation.navigate(global.navigation_tap);
       } else if (global.navigation_tap === "LocalPartners") {
         global.meTabClicked = true;
-        navigation.navigate('PARTNERS', {
+        navigation.navigate("Partners", {
           screen: "IndividualPartner",
-          params:{
-            data: partnerData
-          }
+          params: {
+            orgId: partnerData || partnerData?.id,
+          },
         });
       } else if (global.navigation_tap === "HomeScreen") {
         navigation.replace("Root", {
@@ -458,7 +470,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
         });
       } else {
         global.meTabClicked = true;
-        global.afterAuth=true;
+        global.afterAuth = true;
         navigation.navigate(global.navigation_tap);
       }
     }

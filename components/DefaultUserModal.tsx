@@ -42,6 +42,7 @@ const DefaultUserModal: React.FC<Props> = ({
     })();
   }, [anonymousUser]);
   const handleNavigate = async () => {
+    global.onBoardingNotification = true;
     analytics.track("sign_up_modal_create_account_tapped", {
       previous_screen: global.modal_previous_screen,
     });
@@ -76,7 +77,7 @@ const DefaultUserModal: React.FC<Props> = ({
       else{
         if (global.navigation_tap === "LocalPartners") {
           setAfterAuthData({
-            orgId: route?.params?.param?.ownerId,
+            orgId: route?.params?.param?.ownerId|| route?.params?.org_Id,
             actionId: "",
             trackId: route?.params?.trackId || route?.params?.param?.id,
             screenName: "LocalPartners",
@@ -102,7 +103,7 @@ const DefaultUserModal: React.FC<Props> = ({
   };
 
   const handlesubmit = async () => {
-    
+    global.onBoardingNotification = true;
     await AsyncStorage.removeItem("USER_INFO");
     await AsyncStorage.removeItem(ACCESS_TOKEN);
     handleAfterAuthData();

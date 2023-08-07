@@ -160,7 +160,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const [actionVerifiedModalView, setActionVerifiedModalView] = useState(false);
   const [actionCompletedModalView, setActionCompletedModalView] =
     useState(false);
-  const authData = useRecoilValue(afterAuthDataState)
+  const authData = useRecoilValue(afterAuthDataState);
   const [actionRejectedModalView, setActionRejectedModalView] = useState(false);
   const [localeLeaderInfo, setLocaleLeaderInfo] = useState("");
   const [notesForRejection, setNotesForRejection] = useState("");
@@ -168,7 +168,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const [statrtingActionDate, setStatrtingActionDate] = useState("");
   const [alreadyEnrolled, setAlreadyEnrolled] = React.useState(false);
   const [heightValue, setHeightValue] = useState(new Animated.Value(0));
-  const [actionSelected,setactionSelected]=useState(false);
+  const [actionSelected, setactionSelected] = useState(false);
   const [smallheightValue, setSmallheightValue] = useState(
     new Animated.Value(0)
   );
@@ -194,14 +194,13 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     fetchPolicy: "network-only",
   });
 
-  useEffect(()=>{
-    if(anonymousUser){
-      global.afterAuth=false;
+  useEffect(() => {
+    if (anonymousUser) {
+      global.afterAuth = false;
+    } else {
+      global.afterAuth = true;
     }
-    else{
-      global.afterAuth=true;
-    }
-  },[])
+  }, []);
 
   React.useEffect(() => {
     if (trackData) {
@@ -278,7 +277,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
             step?.itemType?.slug?.trim() != "action-congratulation-impact" &&
             step?.itemType?.slug?.trim() != "notification-request" &&
             step?.itemType?.slug?.trim() !=
-            "action-congratulation-impact-you-screen" &&
+              "action-congratulation-impact-you-screen" &&
             step?.itemOrder !== 0 &&
             step?.itemOrder !== null
           ) {
@@ -416,7 +415,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
           if (
             objectArrayList?.length > 0 &&
             objectArrayList?.length >
-            InCompleteuserActionsData?.userActions?.nodes?.length
+              InCompleteuserActionsData?.userActions?.nodes?.length
           ) {
             objectArrayList?.map((item: any) => {
               createUserAction(item);
@@ -470,7 +469,9 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
       }
       let userActionIdIs = userActionId[0]?.id || userActionId;
       let previousDeepLink =
-        ParamsList?.actionId || ParamsList?.trackId ? true : false;
+        ParamsList?.link || ParamsList?.actionId || ParamsList?.trackId
+          ? true
+          : false;
       analytics.track("action_opened", {
         action_name: data?.action?.name,
         action_title: data?.action?.localeStrings?.title,
@@ -614,12 +615,12 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const handlePressComplete = async () => {
     let result: any;
     if (anonymousUser) {
-      setactionSelected(false)
+      setactionSelected(false);
       setAnonymousModal(true);
-      global.afterAuth=false;
+      global.afterAuth = false;
     } else {
-      global.afterAuth=true;
-      setAuthData(null)
+      global.afterAuth = true;
+      setAuthData(null);
       setLoader(true);
       SetuserActionState(false);
       isCheckUserActionState(false);
@@ -722,12 +723,11 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         trackItem: deepLinkData,
       });
     }
-    console.log(authData,global.afterAuth)
-    if (authData?.actionId && global.afterAuth===false) {
+    if (authData?.actionId && global.afterAuth === false) {
       if (authData?.screenName === "HomeScreen") {
         global.afterAuth = true;
         setAuthData(null);
-        navigation.navigate("Home")
+        navigation.navigate("Home");
       } else if (authData?.screenName === "ActionFirstScreen") {
         global.afterAuth = true;
         setAuthData(null);
@@ -735,19 +735,27 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
       }
     }
     if (route?.params?.screen) {
-      setAuthData(null)
-      navigation.navigate("Home")
+      setAuthData(null);
+      navigation.navigate("Home");
     } else {
-      setAuthData(null)
-      navigation.goBack();
+      setAuthData(null);
+      if (route?.name === "ActionScreen") {
+        navigation.navigate("ActionFirstScreen");
+      } else if (route?.name === "HomeActionScreen") {
+        navigation.replace("Root", {
+          screen: "HomeScreen",
+        });
+      } else {
+        navigation.goBack();
+      }
     }
   };
 
   const handlePressSave = async () => {
     setSavePressed(true);
-    if(anonymousUser){
+    if (anonymousUser) {
       setAnonymousModal(true);
-    }else{
+    } else {
       HandlePressSave(
         userActionSaveId,
         deleteSave,
@@ -1237,7 +1245,13 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         </Animated.View>
       )}
       <DefaultUserModal
-        customstyle={savePressed ? styles.anonymous_saved  : actionSelected === false ? styles.anonymous_modal: null}
+        customstyle={
+          savePressed
+            ? styles.anonymous_saved
+            : actionSelected === false
+            ? styles.anonymous_modal
+            : null
+        }
         actionSelected={actionSelected}
         navigation={navigation}
         hide={() => Close()}

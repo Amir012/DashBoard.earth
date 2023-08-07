@@ -25,11 +25,16 @@ import {
   hasBranchDeepLink,
   LanguageData,
   LoggedInUserId,
+  PartnerData,
   UserSavedLocationWithBound,
 } from "services/state";
 import { useRecoilValue, useSetRecoilState } from "recoil";
 import { useQuery } from "@apollo/client";
-import { GET_GROUPS, GET_USER_JOINED_TRACKS } from "modules/Program";
+import {
+  GET_GROUPS,
+  GET_PARTNER_TRACK_DATA,
+  GET_USER_JOINED_TRACKS,
+} from "modules/Program";
 import TitleText from "components/TitleText";
 import global from "services/global";
 import { useFocusEffect } from "@react-navigation/native";
@@ -45,15 +50,36 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
     UserSavedLocationWithBound
   );
   const loggedInUserId = useRecoilValue(LoggedInUserId);
-  const authData=useRecoilValue(afterAuthDataState)
+  const authData = useRecoilValue(afterAuthDataState);
   const { Segment } = useSegment();
   const SetBranchDeepLink = useSetRecoilState(hasBranchDeepLink);
   const setAuthData = useSetRecoilState(afterAuthDataState);
   const [trackExist, setTrackExist] = useState(false);
-  const track = route?.params?.data;
   const deepLink = route?.params?.deepLink;
   const [loadingTrack, setLoadingTrack] = useState(true);
   const [trackListUnique, setTrackListUnique] = useState(null);
+  const setPartnerData = useSetRecoilState(PartnerData);
+  useEffect(() => {
+    if (route?.params?.orgId) {
+      setPartnerData(route?.params?.orgId);
+    }
+  }, [route]);
+  const {
+    data: trackData,
+    loading: trackLoading,
+    error,
+  } = useQuery(GET_PARTNER_TRACK_DATA, {
+    variables: {
+      userId: loggedInUserId,
+      orgId: route?.params?.orgId,
+      location: {
+        type: "Point",
+        coordinates: userSavedLocationWithBound?.userSettings?.nodes[0]
+          ?.location?.geojson?.coordinates || [0, 0],
+      },
+    },
+    fetchPolicy: "no-cache",
+  });
 
   const { data: userJoinedData, loading: userJoinedLoading } = useQuery(
     GET_USER_JOINED_TRACKS,
@@ -69,7 +95,11 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
         (item: any) => item?.id === deepLink?.trackId
       );
       if (exist) {
-        navigation.navigate("PathPreview", { param: exist, GroupsData });
+        navigation.navigate("PathPreview", {
+          previousScreen: true,
+          trackId: exist?.id,
+          GroupsData,
+        });
       } else {
         SetBranchDeepLink(true);
         if (deepLink?.trackId) {
@@ -101,7 +131,9 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
       });
     } else {
       navigation.navigate("PathPreview", {
-        param: item,
+        org_Id: route?.params?.orgId,
+        trackId: item?.id,
+        previousScreen: true,
         GroupsData,
       });
     }
@@ -109,22 +141,27 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     let array: any = [];
-    if (track && userJoinedData) {
-      track?.organization?.tracks?.nodes?.filter((item: any) => {
-        let existTrack = array?.find((value: any) => value?.id === item?.id);
-        if (!existTrack) {
-          if (item?.bounds === undefined || item?.bounds === null) {
-            array.push(item);
+    if (trackData && userJoinedData) {
+      trackData?.organizationProfile?.organization?.tracks?.nodes?.filter(
+        (item: any) => {
+          let existTrack = array?.find((value: any) => value?.id === item?.id);
+          if (!existTrack) {
+            if (item?.bounds === undefined || item?.bounds === null) {
+              array.push(item);
+            }
           }
         }
-      });
+      );
+      console.log("array", array[0]?.photo);
+
       array.sort(function (a: any, b: any) {
         return a?.feedOrder - b?.feedOrder;
       });
       setTrackListUnique([...array]);
+
       setLoadingTrack(false);
     }
-  }, [track, userJoinedData]);
+  }, [trackData, userJoinedData]);
 
   const getPartnerUser = (item: any, String: string) => {
     let array: any = [];
@@ -148,16 +185,20 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
   };
 
   useEffect(() => {
-    analytics.track("partner_page_viewed", {
-      organization: track?.name,
-    });
-    Segment?.cio?.track(loggedInUserId, {
-      name: "partner_page_viewed",
-      data: {
-        organization: track?.name,
-      },
-    });
-  }, [track]);
+    if (trackData) {
+      if(loggedInUserId){
+        analytics.track("partner_page_viewed", {
+          organization: trackData?.organizationProfile?.name,
+        });
+        Segment?.cio?.track(loggedInUserId, {
+          name: "partner_page_viewed",
+          data: {
+            organization: trackData?.organizationProfile?.name,
+          },
+        });
+      }
+    }
+  }, [trackData]);
 
   const { data: GroupsData } = useQuery(GET_GROUPS, {
     variables: {
@@ -171,27 +212,30 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
   });
 
   const getOrgName = (orgName: any) => {
-    const array = orgName?.split(" ");
-    let combinedText = array[0]?.charAt(0)?.toUpperCase();
-    if (array[1]) {
-      combinedText = combinedText + array[1]?.charAt(0)?.toUpperCase();
+    let combinedText = "";
+    if(orgName){
+      const array = orgName?.split(" ");
+      combinedText = array[0]?.charAt(0)?.toUpperCase();
+      if (array[1]) {
+        combinedText = combinedText + array[1]?.charAt(0)?.toUpperCase();
+      }
     }
     return combinedText;
   };
-  
+
   useFocusEffect(
     React.useCallback(() => {
-        if(authData && authData?.orgId && trackListUnique){
-          trackListUnique?.map((item:any)=>{
-            if (item?.id === authData?.trackId) {
-              navigateDetailPage(item)
-              setAuthData(null);
-            }
-          })
+      if (authData && authData?.orgId && trackListUnique) {
+        trackListUnique?.map((item: any) => {
+          if (item?.id === authData?.trackId) {
+            navigateDetailPage(item);
+            setAuthData(null);
+          }
+        });
       }
-    }, [trackListUnique,authData])
+    }, [trackListUnique, authData])
   );
-  
+
   const HeaderList = () => {
     return (
       <View style={styles.headercontainer}>
@@ -201,38 +245,53 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
           imageStyle={{ tintColor: Colors.newGroundGreen }}
           source={require("../../assets/images/Backgroudn_holding_shape.png")}
         >
-          <View style={{  marginTop: 30 }}>
+          <View style={{ marginTop: 30 }}>
             <TouchableOpacity
               style={styles.backButton}
-              onPress={() => navigation.goBack()}
+              onPress={() => {
+                if (!route?.params?.hasOwnProperty("path")) {
+                  navigation.navigate("Partners", {
+                    screen: "LocalPartners",
+                  });
+                } else {
+                  navigation.goBack();
+                }
+              }}
             >
               <BackWhite color={Colors.touchResponsiveItems} />
             </TouchableOpacity>
             <Text numberOfLines={2} style={styles.headerTitle}>
-              {track?.name}
+              {trackData?.organizationProfile?.localeStrings?.name}
             </Text>
           </View>
         </ImageBackground>
         <View style={styles.avtarImage}>
-          {track?.organization?.profilePicture?.url ? (
+          {trackData?.organizationProfile?.organization?.profilePicture?.url ? (
             <ProgressImage
               renderIndicator={() => (
                 <ActivityIndicator color={Colors.black} size="small" />
               )}
               borderRadius={100}
               style={styles.animatedImage}
-              source={{ uri: track?.organization?.profilePicture?.url }}
+              source={{
+                uri: trackData?.organizationProfile?.organization
+                  ?.profilePicture?.url,
+              }}
             />
           ) : (
             <View style={styles.titleView}>
               <TitleText style={styles.nameTitle}>
-                {getOrgName(track?.name)}
+                {getOrgName(
+                  trackData?.organizationProfile?.localeStrings?.name
+                )}
               </TitleText>
             </View>
           )}
         </View>
         <View style={styles.individualDescription}>
-          <Text style={styles.individualTextTitle}>{track?.description}</Text>
+          <Text style={styles.individualTextTitle}>
+            {trackData?.organizationProfile?.localeStrings?.description}
+          </Text>
         </View>
       </View>
     );
@@ -261,18 +320,22 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
         style={{ paddingTop: 35, backgroundColor: Colors.newGroundGreen }}
       />
 
-      <ScrollView showsVerticalScrollIndicator={false} bounces={false}>
-        {HeaderList()}
-        {loadingTrack ? (
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        bounces={false}
+        contentContainerStyle={{ flexGrow: 1 }}
+      >
+        {loadingTrack && trackLoading ? (
           <ActivityIndicator
-            style={[{ height: "100%", alignSelf: "center" }]}
-            color={Colors.black}
+            style={[{ height: "100%" }]}
+            color={Colors.newGroundGreen}
             size="small"
           />
         ) : (
           <FlatList
             data={trackListUnique || []}
             bounces={false}
+            ListHeaderComponent={HeaderList}
             ListEmptyComponent={ListEmpty}
             contentContainerStyle={{ paddingBottom: 24 }}
             keyExtractor={(item: { id: string }) => item?.id}
@@ -283,16 +346,17 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
                 style={styles.morePathMainContainer}
               >
                 <View style={styles.morePathSubContainer}>
-                  <ProgressImage
-                    renderIndicator={() => (
-                      <ActivityIndicator color={Colors.boldGreenGround} />
-                    )}
-                    style={styles.morePathImage}
-                    source={{ uri: item?.photo?.url }}
-                    borderTopLeftRadius={10}
-                    borderTopRightRadius={10}
-                  />
-
+                  <View>
+                    <ProgressImage
+                      renderIndicator={() => (
+                        <ActivityIndicator color={Colors.boldGreenGround} />
+                      )}
+                      style={styles.morePathImage}
+                      source={{ uri: item?.photo?.url }}
+                      borderTopLeftRadius={10}
+                      borderTopRightRadius={10}
+                    />
+                  </View>
                   <View style={{ flexDirection: "row" }}>
                     <View style={{ width: "70%" }}>
                       <TrackPatners

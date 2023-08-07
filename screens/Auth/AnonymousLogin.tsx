@@ -67,53 +67,32 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
     setLocationItem("");
     setIsDropdownActive(true);
     setSelectedLocation(item);
-    setAuthData(null);
-    global.afterAuth = false;
-    login({
-      variables: {
-        email: "Joris+1001@dashboard.earth",
-        password: "rfhbHFRV@8GEz5",
-      },
-    })
-      .then(async (result) => {
-        const accessToken = result?.data?.login?.apiToken?.accessToken;
-        const userId = result?.data?.login?.apiToken?.userId;
-        analytics.track("get_started_clicked");
-        Segment?.cio?.trackAnonymous({
-          name: "get_started_clicked",
-        });
-        Segment?.cio?.track(userId, {
-          name: "user_neighborhood",
-          data: {
-            neighborhood: item?.neighborhood,
-          },
-        });
-        analytics.track("user_neighborhood", {
+    (async () => {
+      let location = {
+        lat: item?.coords?.lat,
+        lng: item?.coords?.lng
+      }
+      await AsyncStorage.setItem("LOCATION", JSON.stringify(location));
+      Segment?.cio?.trackAnonymous({
+        name: "user_neighborhood",
+        data: {
           neighborhood: item?.neighborhood,
-        });
-        Segment?.cio?.identify(userId, {
-          email: "Joris+1001@dashboard.earth",
-          neighborhood: item?.neighborhood,
-        });
-        analytics.getPeople().set({
-          neighborhood: item?.neighborhood,
-        });
-        if (accessToken && userId) {
-          setUserId(userId);
-          const location: any = { lat: item?.coords?.lat, lng: item?.coords?.lng };
-          await AsyncStorage.setItem("LOCATION", JSON.stringify(location));
-          await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
-          await AsyncStorage.setItem("USER_ID", userId);
-          await AsyncStorage.setItem("USER_INFO", "defaultUser");
-        }
-        navigation.reset({
-          index: 0,
-          routes: [{ name: "Loading" }],
-        });
-      })
-      .catch((error) => {
-        console.error(error);
+        },
       });
+      analytics.track("user_neighborhood", {
+        neighborhood: item?.neighborhood,
+      });
+      analytics.getPeople().set({
+        neighborhood: item?.neighborhood,
+      });
+      navigation.navigate("UserInterests");
+    })();
+    setSelectedLocation(null);
+
+    // navigation.reset({
+    //   index: 0,
+    //   routes: [{ name: "Loading" }],
+    // });
   };
 
   const handleNonResident = () => {
@@ -208,7 +187,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
               {
                 backgroundColor: isDropdownActive
                   ? Colors.warmNaturalType
-                  : Colors.lightGreen,
+                  : Colors.waterGreen,
               },
             ]}
           >
@@ -264,7 +243,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
                   ? LanguageTranslation(
                       "ONBOARDING_FIND_YOUR_NEIGHBOURHOOD",
                       language
-                    ) + "  "
+                    ) + "    "
                   : "",
                 underlineColorAndroid: "transparent",
                 style: {
@@ -296,11 +275,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
               style={styles.notLaFlow}
               onPress={handleNonResident}
             >
-              <Text
-                style={{
-                  ...Typography.Bodyregular,
-                }}
-              >
+              <Text style={styles.notLaText}>
                 {LanguageTranslation(
                   "ONBOARDING_NOT_AN_LA_RESIDENT",
                   language

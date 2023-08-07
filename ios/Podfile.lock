@@ -50,7 +50,7 @@ PODS:
     - ExpoModulesCore
   - EXManifests (0.3.1):
     - EXJSONUtils
-  - EXNotifications (0.16.1):
+  - EXNotifications (0.18.1):
     - ExpoModulesCore
   - EXPermissions (13.2.0):
     - ExpoModulesCore
@@ -806,7 +806,7 @@ SPEC CHECKSUMS:
   EXJSONUtils: 2a74b8f40f1523cc3f92af99c91aa78201737a77
   EXLocation: b8cba3cb354bee6abb181c1dd245abe5aef22955
   EXManifests: b38dc61303f5eede990b4c8ecbfac32f82160e65
-  EXNotifications: 9a2aa201deb19dfe1dbe0e370eeb2922de0d2422
+  EXNotifications: dd628737af60fc8cc62dccebacd326b0fbbc0dcb
   EXPermissions: 3dbb869e7f96a5711314f73d48ddc2f28009a7f6
   Expo: 99284f9f697b6def5988fdf50652e21f062991e3
   ExpoAdapterBranch: bf08c1c02857b17cc5ba815d13a3be567f70d1db

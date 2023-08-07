@@ -1,4 +1,10 @@
-import { FlatList, Text, View, TouchableOpacity, ScrollView } from "react-native";
+import {
+  FlatList,
+  Text,
+  View,
+  TouchableOpacity,
+  ScrollView,
+} from "react-native";
 import React, { useEffect, useRef, useState } from "react";
 import { styles } from "./styles";
 import Button from "components/Button";
@@ -26,7 +32,7 @@ interface Props {
   navigation: any;
   route: any;
 }
-import global from "services/global"
+import global from "services/global";
 import { useFocusEffect, useScrollToTop } from "@react-navigation/native";
 
 const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
@@ -36,6 +42,8 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
   const [partnerListLoading, setPartnerListLoading] = useState(true);
   const [partnerExist, setPartnerExist] = useState(false);
   const setPartnerData = useSetRecoilState(PartnerData);
+  const partnerDatavalue = useRecoilValue(PartnerData);
+
   const SetBranchDeepLink = useSetRecoilState(hasBranchDeepLink);
   const userSavedLocationWithBound = useRecoilValue<any>(
     UserSavedLocationWithBound
@@ -43,8 +51,7 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
   const ParamsList = route?.params?.ParamsList;
   const IsOrganizationJoin = useRecoilValue(organizationJoin);
   const setMemberShipSource = useSetRecoilState(MemberShipSource);
-  const authData =useRecoilValue(afterAuthDataState);
-
+  const authData = useRecoilValue(afterAuthDataState);
   const { data: localPartnerData } = useQuery(GET_LOCAL_PARTNERS_DATA, {
     variables: {
       userId: loggedInUserId,
@@ -56,28 +63,28 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
     },
     fetchPolicy: "no-cache",
   });
-
   useFocusEffect(
     React.useCallback(() => {
-        if(authData && authData?.orgId && partnerList){
-          partnerList?.map((item:any)=>{
-            if (item?.organization?.id === authData?.orgId) {
-              HandleNext(item)
-            }
-          })
-        }
-    }, [partnerList,authData])
+      if (authData && authData?.orgId && partnerList) {
+        partnerList?.map((item: any) => {
+          if (
+            item?.id === authData?.orgId ||
+            item?.organization?.id === authData?.orgId
+          ) {
+            HandleNext(item);
+          }
+        });
+      }
+    }, [partnerList, authData])
   );
-
   const HandleNext = (item: any) => {
-    global.navigation_tap="LocalPartners"
-    setMemberShipSource("partner_path")
+    global.navigation_tap = "LocalPartners";
+    setMemberShipSource("partner_path");
     setPartnerData(item);
-    navigation.navigate("IndividualPartner", { data: item });
+    navigation.navigate("IndividualPartner", { orgId: item?.id });
   };
 
   const HeaderList = () => {
-    
     return (
       <View style={styles.headercontainer}>
         <Text style={styles.header_title}>
@@ -89,7 +96,7 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
       </View>
     );
   };
-         
+
   useEffect(() => {
     if (localPartnerData) {
       let sortedNames = localPartnerData?.organizationProfiles?.nodes.sort(
@@ -105,23 +112,19 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
           return 0;
         }
       );
-      let tracks: any = []
+      let tracks: any = [];
       sortedNames?.map((item: any) => {
-      if (item?.organization?.tracks?.totalCount > 0) {
-        tracks.push(item)
-      }
-    })
+        if (item?.organization?.tracks?.totalCount > 0) {
+          tracks.push(item);
+        }
+      });
       setPartnerList(tracks);
       setPartnerListLoading(false);
     }
   }, [localPartnerData]);
 
   useEffect(() => {
-    if (
-      !IsOrganizationJoin &&
-      partnerList?.length > 0 &&
-      ParamsList
-    ) {
+    if (!IsOrganizationJoin && partnerList?.length > 0 && ParamsList) {
       if (ParamsList && ParamsList?.orgHomePage) {
         let exist: any = partnerList?.find(
           (item: any) => item?.organization?.id === ParamsList?.orgHomePage
@@ -130,7 +133,7 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
           setTimeout(() => {
             setPartnerData(exist);
             navigation.navigate("IndividualPartner", {
-              data: exist,
+              orgId: exist.id,
               deepLink: ParamsList,
             });
           }, 1000);
@@ -203,7 +206,9 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
                 )}
 
                 <View style={styles.descriptionText}>
-                  <Text style={styles.flatitemTitle}>{item?.localeStrings?.name}</Text>
+                  <Text style={styles.flatitemTitle}>
+                    {item?.localeStrings?.name}
+                  </Text>
                   <Text numberOfLines={4} style={styles.flat_detail_text}>
                     {item?.localeStrings?.description}
                   </Text>

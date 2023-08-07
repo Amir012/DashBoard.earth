@@ -1,12 +1,14 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import React, { useEffect, useState } from "react";
 import { useApolloClient, useLazyQuery, useQuery } from "@apollo/client";
-import { Platform, AppState } from "react-native";
+import { Platform, AppState, Linking } from "react-native";
 import { ACCESS_TOKEN } from "services/storage";
 import { useRecoilValue, useSetRecoilState } from "recoil";
 import BottomTabNavigator from "./tabs";
+import { CustomerIO, InAppMessageEventType } from "customerio-reactnative";
 import * as Updates from "expo-updates";
 import {
+  actionDetailOpen,
   BranchParamsList,
   hasBranchDeepLink,
   LanguageData,
@@ -42,7 +44,10 @@ import {
 import Colors from "constants/Colors";
 import * as Notifications from "expo-notifications";
 import NetInfo from "@react-native-community/netinfo";
-import { branchLinkFollowedAnonymous } from "screens/Auth/component/AnalyticsFunction";
+import {
+  branchLinkFollowed,
+  branchLinkFollowedAnonymous,
+} from "screens/Auth/component/AnalyticsFunction";
 import { useSegment } from "hooks/useSegment";
 import SignUpSocialScreen from "screens/Auth/SignUpSocialScreen";
 import AnonymousLogin from "screens/Auth/AnonymousLogin";
@@ -62,7 +67,9 @@ export const MainNavigation = ({ navigation }) => {
   const [isAddress, setAddress] = useState(null);
   const [isUpdate, setUpdate] = useState(false);
   const [loadings, setLoading] = useState(true);
+  const [availAbleTrackLoading, setAvailAbleTrackLoading] = useState(false);
   const [signUpUser, setSignUpUser] = useState("");
+  const setActionDetailOpen = useSetRecoilState(actionDetailOpen);
   const [loadingsLangugaeData, setLoadingsLangugaeData] = useState(false);
   const SetBranchDeepLink = useSetRecoilState(hasBranchDeepLink);
   const setUserEmail = useSetRecoilState(LoggedInUserEmail);
@@ -119,11 +126,7 @@ export const MainNavigation = ({ navigation }) => {
 
   const [
     availablePath,
-    {
-      data: availAblePartnerTrack,
-      loading: availAbleTrackLoading,
-      error: errorPartnerTrack,
-    },
+    { data: availAblePartnerTrack, error: errorPartnerTrack },
   ] = useLazyQuery(AVAILABLE_PATH, {
     fetchPolicy: "network-only",
   });
@@ -137,18 +140,111 @@ export const MainNavigation = ({ navigation }) => {
     });
   });
 
+  useEffect(() => {
+    // Notifications.addNotificationReceivedListener((notification) => {
+    //   Linking.openURL(notification?.request?.trigger?.payload?.CIO?.push?.link);
+    // });
+    Notifications.addNotificationResponseReceivedListener(
+      ({ notification }) => {
+        if (Platform.OS === "android") {
+          setActionDetailOpen(false);
+          setPreviousScreen(notification?.request?.trigger?.remoteMessage?.data?.link);
+          Linking.openURL(
+            notification?.request?.trigger?.remoteMessage?.data?.link
+          );
+        } else {
+          setActionDetailOpen(false);
+          setPreviousScreen(notification?.request?.trigger?.payload?.CIO?.push?.link);
+          Linking.openURL(
+            notification?.request?.trigger?.payload?.CIO?.push?.link
+          );
+        }
+      }
+    );
+  });
+
+  useEffect(() => {
+    CustomerIO.inAppMessaging().registerEventsListener((event) => {
+      switch (event.eventType) {
+        case InAppMessageEventType.messageShown:
+          // handle message shown
+          setActionDetailOpen(false);
+          break;
+        case InAppMessageEventType.messageDismissed:
+          // handle message dismissed
+          break;
+        case InAppMessageEventType.errorWithMessage:
+          // handle message error
+          break;
+        case InAppMessageEventType.messageActionTaken:
+          if (event?.actionValue !== "gist://close") {
+            setPreviousScreen(event?.actionValue);
+            getBranchLink(event?.actionValue);
+          }
+          // event.actionValue => The type of action that triggered the event.
+          // event.actionName => The name of the action specified when building the in-app message.
+          // handle message action
+          break;
+      }
+    });
+  }, []);
+
+  const getBranchLink = (link: string) => {
+    if (link?.indexOf("dashboard-earth://") > -1) {
+      setPreviousScreen(link);
+      Linking.openURL(link);
+      return;
+    }
+    parseDeepLink(link);
+  };
+
+  const setPreviousScreen = (link: string) => {
+    if (link?.indexOf("dashboard-earth://home") > -1) {
+      global.navigation_tap = "HomeScreen";
+      global.previous_screen = "home_tab";
+    } else if (link?.indexOf("dashboard-earth://actions") > -1) {
+      global.navigation_tap = "ActionFirstScreen";
+      global.previous_screen = "action_tab";
+    }
+  };
+
+  const parseDeepLink = async (link: string) => {
+    const branch_key =
+      Constants?.manifest2?.extra?.expoClient?.extra?.branchApiKey ??
+      Constants?.manifest?.extra?.branchApiKey;
+    const options = { method: "GET", headers: { accept: "application/json" } };
+    fetch(
+      `https://api2.branch.io/v1/url?url=${link}&branch_key=${branch_key}`,
+      options
+    )
+      .then((response) => response.json())
+      .then((response) => {
+        if (response?.data?.link) {
+          setPreviousScreen(response?.data?.link);
+          Linking.openURL(response?.data?.link);
+        } else {
+          setBranchParams(response?.data);
+        }
+      })
+      .catch((err) => console.error(err));
+  };
+
   const lastNotificationResponse: any =
     Notifications.useLastNotificationResponse();
   useEffect(() => {
     (async () => {
       const token: any = await AsyncStorage.getItem(ACCESS_TOKEN);
+      setLoggedIn(token);
+
       const userId: any = await AsyncStorage.getItem("USER_ID");
       const address: any = await AsyncStorage.getItem("ADDRESS");
       const selectedLanguage = await AsyncStorage.getItem("Language");
       const signUp: any = await AsyncStorage.getItem("SignUp");
+
       await getUserLocation({ variables: { userId } });
       userTracks({ variables: { userId } });
       setSignUpUser(signUp);
+
       if (selectedLanguage) {
         setLoadingsLangugaeData(true);
         selectedLanguageString(selectedLanguage);
@@ -164,12 +260,21 @@ export const MainNavigation = ({ navigation }) => {
       }
       setUserId(userId);
       setAddress(address);
-      setLoggedIn(token);
       let ParamsList: any = await Branch.getLatestReferringParams();
       if (lastNotificationResponse && lastNotificationResponse?.notification) {
         (async () => {
           if (Platform.OS === "android") {
             if (
+              lastNotificationResponse?.notification?.request?.trigger
+                ?.remoteMessage?.data?.link
+            ) {
+
+              setActionDetailOpen(false);
+              getBranchLink(
+                lastNotificationResponse?.notification?.request?.trigger
+                  ?.remoteMessage?.data?.link
+              );
+            } else if (
               lastNotificationResponse?.notification?.request?.trigger
                 ?.remoteMessage?.data?.actionId
             ) {
@@ -191,6 +296,14 @@ export const MainNavigation = ({ navigation }) => {
           } else {
             if (
               lastNotificationResponse?.notification?.request?.trigger?.payload
+                ?.CIO?.push?.link
+            ) {
+              getBranchLink(
+                lastNotificationResponse?.notification?.request?.trigger
+                  ?.payload?.CIO?.push?.link
+              );
+            } else if (
+              lastNotificationResponse?.notification?.request?.trigger?.payload
                 ?.actionId
             ) {
               ParamsList = {
@@ -209,9 +322,14 @@ export const MainNavigation = ({ navigation }) => {
               };
             }
           }
-          setBranchParams(ParamsList);
           SetBranchDeepLink(false);
         })();
+      }
+      if (ParamsList?.link) {
+        if (token) {
+          getBranchLink(ParamsList?.link);
+        }
+        setBranchParams(null);
       } else {
         setBranchParams(ParamsList);
       }
@@ -250,13 +368,17 @@ export const MainNavigation = ({ navigation }) => {
       //     JSON.stringify(ParamsList)
       // );
       // }
-      if (ParamsList?.userObject && global.friend_referer===false) {
-        global.friend_referer=true;
+      if (ParamsList?.userObject && global.friend_referer === false) {
+        global.friend_referer = true;
         callBranchWithoutVariable("branch_referer", ParamsList?.userObject);
       }
 
       if (!userId && global?.pathLinkFollowed === false) {
-        if (ParamsList?.orgHomePage || ParamsList?.trackId) {
+        if (
+          ParamsList?.link ||
+          ParamsList?.orgHomePage ||
+          ParamsList?.trackId
+        ) {
           global.pathLinkFollowed = true;
           branchLinkFollowedAnonymous(ParamsList, Segment);
         }
@@ -299,6 +421,7 @@ export const MainNavigation = ({ navigation }) => {
     if (locationData && !locationLoading) {
       (async () => {
         setUserSavedLocationWithBound(locationData);
+        setAvailAbleTrackLoading(true);
         await availablePath({
           variables: {
             location: {
@@ -315,6 +438,13 @@ export const MainNavigation = ({ navigation }) => {
   useEffect(() => {
     if (availAblePartnerTrack?.tracks?.totalCount > 0) {
       setPartnerTrackAvaiable(true);
+      (async () => {
+        const params = await Branch.getLatestReferringParams();
+        if (params["link"]?.indexOf("dashboard-earth://partners") > -1) {
+          getBranchLink(params["link"]);
+        }
+      })();
+      setAvailAbleTrackLoading(false);
     } else {
       setPartnerTrackAvaiable(false);
     }
@@ -328,6 +458,22 @@ export const MainNavigation = ({ navigation }) => {
         userEmail?.getCurrentUser?.userSetting?.user?.emailsByOwnerId?.nodes[0]
           ?.email
       );
+      (async () => {
+        const userId: any = await AsyncStorage.getItem("USER_ID");
+        if (userId && !global?.pathLinkFollowed) {
+          let ParamsList: any = await Branch.getLatestReferringParams();
+          global.pathLinkFollowed = true;
+          if (ParamsList?.link) {
+            branchLinkFollowed(
+              ParamsList,
+              userId,
+              userEmail?.getCurrentUser?.userSetting?.user?.emailsByOwnerId
+                ?.nodes[0]?.email,
+              Segment
+            );
+          }
+        }
+      })();
     }
   }, [userEmail]);
 
