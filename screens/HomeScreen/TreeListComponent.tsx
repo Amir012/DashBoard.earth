@@ -306,7 +306,7 @@ const TreeListComponent: React.FC<Props> = ({
             <>
               {item?.action ? (
                 <TouchableOpacity
-                  style={{ marginHorizontal: 10 }}
+                  style={styles.Card_container}
                   onPress={() => handleNavigation(item)}
                 >
                   <View

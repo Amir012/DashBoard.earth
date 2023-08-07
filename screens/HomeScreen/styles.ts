@@ -48,6 +48,13 @@ export const styles = StyleSheet.create({
     alignItems: "center",
     paddingHorizontal: 15,
   },
+  Card_container: {
+    marginHorizontal: 10,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.4,
+    shadowRadius: 4,
+  },
   UpdateUIMobileAction: {
     flexDirection: "row",
     alignItems: "center",
@@ -177,7 +184,7 @@ export const styles = StyleSheet.create({
     height: 240,
     width: "92%",
     borderRadius: 20,
-    resizeMode: "cover",
+    resizeMode: "stretch",
     paddingBottom: 20,
   },
   backButton: {

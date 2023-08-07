@@ -867,7 +867,9 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
                   "Action for you in"
                 : "Recommended Actions"}
             </Text>
-            <Text style={styles.seeall}>{neighboorhoodName}</Text>
+            {neighboorhoodName ? (
+              <Text style={styles.seeall}>{neighboorhoodName}</Text>
+            ) : null}
           </View>
           <TreeListComponent
             home={true}
@@ -889,8 +891,8 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
             style={{ paddingHorizontal: 15 }}
             activeDotStyle={{
               backgroundColor: Colors.accentCoral,
-              height: 11,
-              width: 11,
+              height: 10,
+              width: 10,
               borderRadius: 20,
             }}
             height={305}
@@ -899,7 +901,16 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
           >
             {matchedNodes.map((item) => {
               return (
-                <TouchableOpacity onPress={() => next()}>
+                <TouchableOpacity
+                  onPress={() => next()}
+                  style={{
+                    shadowColor: "#000000",
+                    shadowOffset: { height: 4, width: 0 },
+                    shadowOpacity: 0.4,
+                    shadowRadius: 4,
+                    elevation: 2,
+                  }}
+                >
                   <Image
                     style={styles.socialImg}
                     alt="data"
