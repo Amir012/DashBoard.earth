@@ -137,7 +137,7 @@ const UserInterests = ({ navigation }) => {
 
     {
       id: "8",
-      Climate_interest: "Suprise",
+      Climate_interest: "SURPRISE",
       name: LanguageTranslation("CLIMATE_SELECTORS_8", language),
       image: require("../../assets/images/surprise.png"),
     },
