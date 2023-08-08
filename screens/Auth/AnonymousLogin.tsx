@@ -64,7 +64,6 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
   }, [loginResponseSimple]);
 
   const handleSignin = (item: any) => {
-    console.log(item);
     setLocationItem("");
     setIsDropdownActive(true);
     setSelectedLocation(item);

@@ -32,6 +32,11 @@ const UserInterests = ({ navigation }) => {
   const [selectedItems, setSelectedItems] = useState([]);
 
   const handleSignin = (item: any) => {
+    let climate_interset: any = [];
+    selectedItems?.map((value: any) => {
+      const uppercaseValue = value?.Climate_interest.toUpperCase();
+      climate_interset.push(uppercaseValue);
+    });
     setAuthData(null);
     global.afterAuth = false;
     login({
@@ -44,7 +49,7 @@ const UserInterests = ({ navigation }) => {
         const accessToken = result?.data?.login?.apiToken?.accessToken;
         const userId = result?.data?.login?.apiToken?.userId;
         let selectedList = selectedItems.map((item) => item?.name);
-        if(item !== 'skip'){
+        if (item !== "skip") {
           analytics.track("climate_interest_selected", {
             climate_interest: selectedList,
           });
@@ -60,6 +65,10 @@ const UserInterests = ({ navigation }) => {
           await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
           await AsyncStorage.setItem("USER_ID", userId);
           await AsyncStorage.setItem("USER_INFO", "defaultUser");
+          await AsyncStorage.setItem(
+            "climiate_interset",
+            JSON.stringify(climate_interset)
+          );
         }
         navigation.reset({
           index: 0,
@@ -85,42 +94,50 @@ const UserInterests = ({ navigation }) => {
   const data = [
     {
       id: "1",
+      Climate_interest: "Garden",
       name: LanguageTranslation("CLIMATE_SELECTORS_1", language),
       image: require("../../assets/images/trees.png"),
     },
     {
       id: "2",
+      Climate_interest: "Energy",
       name: LanguageTranslation("CLIMATE_SELECTORS_5", language),
       image: require("../../assets/images/Compost.png"),
     },
     {
       id: "3",
+      Climate_interest: "Disaster",
       name: LanguageTranslation("CLIMATE_SELECTORS_2", language),
       image: require("../../assets/images/energy.png"),
     },
     {
       id: "4",
+      Climate_interest: "Habits",
       name: LanguageTranslation("CLIMATE_SELECTORS_6", language),
       image: require("../../assets/images/Frame48097556.png"),
     },
     {
       id: "5",
+      Climate_interest: "Compost",
       name: LanguageTranslation("CLIMATE_SELECTORS_3", language),
       image: require("../../assets/images/Frame48097557.png"),
     },
     {
       id: "6",
+      Climate_interest: "Water",
       name: LanguageTranslation("CLIMATE_SELECTORS_7", language),
       image: require("../../assets/images/freeStuff.png"),
     },
     {
       id: "7",
+      Climate_interest: "Rebates",
       name: LanguageTranslation("CLIMATE_SELECTORS_4", language),
       image: require("../../assets/images/habits.png"),
     },
 
     {
       id: "8",
+      Climate_interest: "Suprise",
       name: LanguageTranslation("CLIMATE_SELECTORS_8", language),
       image: require("../../assets/images/surprise.png"),
     },
@@ -142,7 +159,7 @@ const UserInterests = ({ navigation }) => {
             />
           </TouchableOpacity>
 
-          <TouchableOpacity onPress={()=>handleSignin("skip")}>
+          <TouchableOpacity onPress={() => handleSignin("skip")}>
             <Text style={userIntrestStyle.skipTextContainer}>
               {LanguageTranslation("CLIMATE_SELECTORS_SKIP", language)}
             </Text>

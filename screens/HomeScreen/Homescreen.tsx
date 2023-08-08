@@ -172,11 +172,12 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
       fetchPolicy: "no-cache",
     });
 
-  const { data: InsprationImageData, loading: InsperationImageLoading } =
-    useQuery(GET_Impact_Images, {
-      variables: { dataTags: "homepage-impact" },
-      fetchPolicy: "no-cache",
-    });
+  const [
+    getClimateInterest,
+    { data: climateImpactData, loading: InsperationImageLoading, error },
+  ] = useLazyQuery(GET_Impact_Images, {
+    fetchPolicy: "no-cache",
+  });
 
   const { data: locationData, loading: locationLoading } = useQuery(
     GET_USER_LOCATION,
@@ -206,6 +207,18 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     (async () => {
+      let climate_interset: any = await AsyncStorage.getItem(
+        "climiate_interset"
+      );
+      climate_interset = JSON.parse(climate_interset);
+      if (climate_interset) {
+        getClimateInterest({
+          variables: {
+            dataTags: "homepage-impact",
+            climateInterest: climate_interset,
+          },
+        });
+      }
       const token = await AsyncStorage.getItem(ACCESS_TOKEN);
       if (!token) {
         handleLogout();
@@ -220,10 +233,15 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   );
   useEffect(() => {
-    if (!InsperationImageLoading && InsprationImageData) {
-      setImpactImageData(InsprationImageData?.impacts?.nodes);
+    if (!InsperationImageLoading && climateImpactData) {
+      let impact = climateImpactData?.impacts?.nodes?.filter((item: any) =>
+        item?.dataTags?.some(
+          (tag: any) => tag?.toLowerCase() === selectedLanguage
+        )
+      );
+      setImpactImageData(impact);
     }
-  }, [InsprationImageData, InsperationImageLoading]);
+  }, [climateImpactData, InsperationImageLoading]);
 
   useEffect(() => {
     getEventResult(allActionList?.trackActions?.nodes);
@@ -459,11 +477,6 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     });
   };
 
-  const matchedNodes = impactImageData.filter((impactImageData) =>
-    impactImageData?.dataTags?.some(
-      (tag) => tag?.toLowerCase() === selectedLanguage
-    )
-  );
   const unavialablePathAnalytic = (trackName: any) => {
     analytics.track("unavailable_path_message_from_deep_link", {
       track_name: trackName,
@@ -879,49 +892,52 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
             screen={"HomeScreen"}
             afterAuthActionNavigation={AfterAuthActionNavigation}
           />
-
-          <Text style={styles.Impact} numberOfLines={1}>
-            {LanguageTranslation("HOME_IMPACT", language)}
-          </Text>
-          <Swiper
-            ref={swiperRef}
-            paginationStyle={{ marginTop: 60 }}
-            activeDotColor={Colors.accentCoral}
-            dotColor={"#999999"}
-            style={{ paddingHorizontal: 15 }}
-            activeDotStyle={{
-              backgroundColor: Colors.accentCoral,
-              height: 10,
-              width: 10,
-              borderRadius: 20,
-            }}
-            height={305}
-            autoplay={true}
-            autoplayTimeout={5}
-          >
-            {matchedNodes.map((item) => {
-              return (
-                <TouchableOpacity
-                  onPress={() => next()}
-                  style={{
-                    shadowColor: "#000000",
-                    shadowOffset: { height: 4, width: 0 },
-                    shadowOpacity: 0.4,
-                    shadowRadius: 4,
-                    elevation: 2,
-                  }}
-                >
-                  <Image
-                    style={styles.socialImg}
-                    alt="data"
-                    height={240}
-                    width={360}
-                    source={{ uri: item?.image?.url }}
-                  />
-                </TouchableOpacity>
-              );
-            })}
-          </Swiper>
+          {climateImpactData?.impacts?.nodes?.length > 0 && (
+            <>
+              <Text style={styles.Impact} numberOfLines={1}>
+                {LanguageTranslation("HOME_IMPACT", language)}
+              </Text>
+              <Swiper
+                ref={swiperRef}
+                paginationStyle={{ marginTop: 60 }}
+                activeDotColor={Colors.accentCoral}
+                dotColor={"#999999"}
+                style={{ paddingHorizontal: 15 }}
+                activeDotStyle={{
+                  backgroundColor: Colors.accentCoral,
+                  height: 10,
+                  width: 10,
+                  borderRadius: 20,
+                }}
+                height={305}
+                autoplay={true}
+                autoplayTimeout={5}
+              >
+                {impactImageData.map((item) => {
+                  return (
+                    <TouchableOpacity
+                      onPress={() => next()}
+                      style={{
+                        shadowColor: "#000000",
+                        shadowOffset: { height: 4, width: 0 },
+                        shadowOpacity: 0.4,
+                        shadowRadius: 4,
+                        elevation: 2,
+                      }}
+                    >
+                      <Image
+                        style={styles.socialImg}
+                        alt="data"
+                        height={240}
+                        width={360}
+                        source={{ uri: item?.image?.url }}
+                      />
+                    </TouchableOpacity>
+                  );
+                })}
+              </Swiper>
+            </>
+          )}
         </ScrollView>
       </View>
       <DefaultUserModal
