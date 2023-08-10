@@ -469,7 +469,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
               <Button
                 style={styles.previewBtn}
                 disabled={disabledMe}
-                labelStyle={{ color: Colors.primaryGround900 }}
+                labelStyle={styles.buttonLabel}
                 label={
                   LanguageTranslation("JOIN_PATH", language) || "Join path"
                 }
