@@ -9,23 +9,16 @@ import {
   View,
 } from "react-native";
 import React, { useEffect, useState, useRef } from "react";
-import HeaderLanguage from "components/HeaderLanguage";
-import SelectLanguageModal from "components/SelectLanguageModal";
 import Typography from "constants/Typography";
 import { TouchableOpacity } from "react-native-gesture-handler";
 import { EsTermsURI, termsURI } from "services/links";
 import { styles, verticalOffset } from "./styles";
-import { LOGIN } from "modules/Auth";
-import { useMutation } from "@apollo/client";
-import { ACCESS_TOKEN } from "services/storage";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { LanguageTranslation } from "utils/LanguageData";
 import { useRecoilState, useRecoilValue, useSetRecoilState } from "recoil";
 import { LanguageData, afterAuthDataState } from "services/state";
-import { LoggedInUserId } from "services/state";
 import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
-import global from "services/global";
 import SearchableDropdown from "../../components/Searchable_dropdown";
 import Icon from "react-native-vector-icons/EvilIcons";
 import Colors from "constants/Colors";
@@ -35,20 +28,13 @@ interface Props {
   navigation: any;
 }
 const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
-  const [languageSelection, setLanguageSelection] = useState(false);
   const [defaultLanguage, setDefaultLanguage] = useState();
   const [selectedLocation, setSelectedLocation] = useState(null);
   const [isDropdownActive, setIsDropdownActive] = useState(false);
   const [locationItem, setLocationItem] = useState("");
 
   const language = useRecoilValue(LanguageData);
-  const setUserId = useSetRecoilState(LoggedInUserId);
   const { Segment } = useSegment();
-  const [login, { data: loginResponseSimple }] = useMutation(LOGIN);
-  const setAuthData = useSetRecoilState(afterAuthDataState);
-  const handleLanguage = () => {
-    setLanguageSelection(true);
-  };
 
   const handleTermsPress = () => {
     navigation.navigate("WebView", {
@@ -61,7 +47,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
       let selectedLanguage = await AsyncStorage.getItem("Language");
       setDefaultLanguage(selectedLanguage);
     })();
-  }, [loginResponseSimple]);
+  }, []);
 
   const handleSignin = (item: any) => {
     setLocationItem("");

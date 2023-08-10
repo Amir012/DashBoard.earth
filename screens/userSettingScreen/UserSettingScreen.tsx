@@ -33,6 +33,7 @@ import RegularText from "components/RegularText";
 import { useApolloClient } from "@apollo/client";
 import CustomLanguageButton from "./components/CustomLanguageButton";
 import CustomNotificationPreferenceButton from "./components/CustomNotificationPreferenceButton";
+import { CustomerIO } from "customerio-reactnative";
 
 interface Props {
   navigation: any;
@@ -150,6 +151,7 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
     navigation.navigate("UserAccountDetails");
   };
   const handleLogout = async () => {
+    CustomerIO?.clearIdentify();
     analytics.track("logout", { "logged in": false });
     if (loggedInUserId) {
       Segment?.cio?.track(loggedInUserId, {
@@ -173,10 +175,10 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
       BranchParams();
       // Bounds();
       analytics.reset();
-      
+
       navigation.reset({
         index: 0,
-        routes: [{ name: "AnonymousLogin" }],
+        routes: [{ name: "Loading" }],
       });
     });
   };
