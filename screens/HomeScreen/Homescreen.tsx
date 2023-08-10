@@ -954,7 +954,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
             paginationStyle={{ marginTop: 60 }}
             activeDotColor={Colors.accentCoral}
             dotColor={"#999999"}
-            style={{ paddingHorizontal: 15 }}
+            style={{ paddingHorizontal: 25 }}
             activeDotStyle={{
               backgroundColor: Colors.accentCoral,
               height: 10,
@@ -980,8 +980,6 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
                   <Image
                     style={styles.socialImg}
                     alt="data"
-                    height={240}
-                    width={360}
                     source={{ uri: item?.image?.url }}
                   />
                 </TouchableOpacity>

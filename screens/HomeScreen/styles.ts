@@ -48,6 +48,11 @@ export const styles = StyleSheet.create({
     alignItems: "center",
     paddingHorizontal: 15,
   },
+  actionList: {
+    paddingHorizontal: 15, 
+    justifyContent:'center',
+    marginBottom: 10 
+  },
   Card_container: {
     marginHorizontal: 10,
     shadowColor: "#000",
@@ -65,7 +70,7 @@ export const styles = StyleSheet.create({
     flexDirection: "column",
     justifyContent: "space-between",
     marginTop: 20,
-    paddingHorizontal: 15,
+    paddingHorizontal: 25,
     // alignItems: "center",
     marginBottom: 10,
   },
@@ -128,7 +133,7 @@ export const styles = StyleSheet.create({
     width: "85%",
     paddingTop: 25,
     paddingBottom: 5,
-    marginLeft: 15,
+    marginLeft: 25,
     color: Colors.BottomGreen,
     ...Typography.HomeScreen_location_heading,
   },
@@ -181,8 +186,8 @@ export const styles = StyleSheet.create({
   },
   socialImg: {
     marginVertical: 10,
-    height: 240,
-    width: "92%",
+    height: 235,
+    width: "88%",
     borderRadius: 20,
     resizeMode: "stretch",
     paddingBottom: 20,
@@ -190,6 +195,10 @@ export const styles = StyleSheet.create({
   backButton: {
     marginTop: 29,
     paddingLeft: 20,
+  },
+  emptyListContainer:{
+    marginLeft: 5,
+    justifyContent:'center'
   },
   emptyListViewHome: {
     marginTop: 30,

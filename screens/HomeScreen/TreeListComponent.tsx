@@ -258,24 +258,26 @@ const TreeListComponent: React.FC<Props> = ({
       );
     } else {
       return (
-        <View style={styles.emptyListViewHome}>
-          <Text style={styles.emptylisttextHome}>
-            {LanguageTranslation(
-              "FEATURED_ACTION_SCREEN_EMPTY_STATE",
-              language
-            )}
-          </Text>
-          <Button
-            style={styles.congratsBtn}
-            label={LanguageTranslation(
-              "FEATURED_ACTION_SCREEN_EMPTY_STATE_EXPLORE",
-              language
-            )}
-            labelStyle={styles.ActionExplorebtn}
-            onPress={() => {
-              navigation.navigate("ActionFirstScreen");
-            }}
-          />
+        <View style={styles.emptyListContainer}>
+          <View style={styles.emptyListViewHome}>
+            <Text style={styles.emptylisttextHome}>
+              {LanguageTranslation(
+                "FEATURED_ACTION_SCREEN_EMPTY_STATE",
+                language
+              )}
+            </Text>
+            <Button
+              style={styles.congratsBtn}
+              label={LanguageTranslation(
+                "FEATURED_ACTION_SCREEN_EMPTY_STATE_EXPLORE",
+                language
+              )}
+              labelStyle={styles.ActionExplorebtn}
+              onPress={() => {
+                navigation.navigate("ActionFirstScreen");
+              }}
+            />
+          </View>
         </View>
       );
     }
@@ -299,7 +301,7 @@ const TreeListComponent: React.FC<Props> = ({
           data={tracksList || []}
           ListEmptyComponent={isempty}
           bounces={false}
-          contentContainerStyle={{ paddingHorizontal: 5, marginBottom: 10 }}
+          contentContainerStyle={styles.actionList}
           keyExtractor={(item: { id: string }) => item?.id}
           showsHorizontalScrollIndicator={false}
           renderItem={({ item }: any) => (
