@@ -252,6 +252,13 @@ export const LA = [
         },
     },
     {
+        neighborhood: "Catalina Island",
+        coords: {
+            lat: "33.385952",
+            lng: "-118.394515",
+        },
+    },
+    {
         neighborhood: "Central-Alameda",
         coords: {
             lat: "34.005203",
@@ -1365,6 +1372,20 @@ export const LA = [
         },
     },
     {
+        neighborhood: "Santa Monica Mountains",
+        coords: {
+            lat: "34.112220",
+            lng: "-118.930642",
+        },
+    },
+    {
+        neighborhood: "Santa Susana Mountains",
+        coords: {
+            lat: "34.331887",
+            lng: "-118.600584",
+        },
+    },
+    {
         neighborhood: "Sawtelle",
         coords: {
             lat: "34.038615",
@@ -1565,27 +1586,6 @@ export const LA = [
         coords: {
             lat: "34.272606",
             lng: "-118.315444",
-        },
-    },
-    {
-        neighborhood: "Catalina Island",
-        coords: {
-            lat: "33.385952",
-            lng: "-118.394515",
-        },
-    },
-    {
-        neighborhood: "Santa Monica Mountains",
-        coords: {
-            lat: "34.112220",
-            lng: "-118.930642",
-        },
-    },
-    {
-        neighborhood: "Santa Susana Mountains",
-        coords: {
-            lat: "34.331887",
-            lng: "-118.600584",
         },
     },
     {
