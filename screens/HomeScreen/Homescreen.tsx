@@ -48,7 +48,6 @@ import {
   partnerTrackAvaiable,
   UserSavedLocationWithBound,
   afterAuthDataState,
-  locationTypeID,
 } from "services/state";
 import * as Notifications from "expo-notifications";
 import { useSegment } from "hooks/useSegment";
@@ -56,7 +55,6 @@ import { analytics } from "services/analytics";
 import { LanguageTranslation } from "utils/LanguageData";
 import { Image, ScrollView } from "native-base";
 import TreeListComponent from "./TreeListComponent";
-import TagsComponent from "./TagsComponent";
 import Colors from "constants/Colors";
 import { branchLinkFollowed } from "screens/Auth/component/AnalyticsFunction";
 import { ACCESS_TOKEN } from "services/storage";
@@ -73,21 +71,17 @@ import {
 import Constants from "expo-constants";
 import LogRocket from "@logrocket/react-native";
 import DefaultUserModal from "components/DefaultUserModal";
-import { isNetworkRequestInFlight } from "@apollo/client/core/networkStatus";
 interface Props {
   navigation: any;
   route: any;
 }
 const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
-  const setLanguageData = useSetRecoilState(LanguageData);
   const setTrackTypeData = useSetRecoilState(TrackTypeData);
   const setLocationTypeData = useSetRecoilState(LocationTypeData);
   const setObjectTypeData = useSetRecoilState(ObjectTypeData);
   const setLocation = useSetRecoilState(UserSavedLocation);
   const setLocationForBounds = useSetRecoilState(UserSavedBounds);
-  const [programTrackList, setProgramTrackList] = useState([]);
-  const [programTrackEntered, setProgramTrackEntered] = useState(false);
   const IsPartnerTrackAvaiable = useRecoilValue<any>(partnerTrackAvaiable);
   const IsOrganizationJoin = useRecoilValue(organizationJoin);
   const hasBranchDeepLinkValue = useRecoilValue(hasBranchDeepLink);
@@ -97,8 +91,8 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const userSavedLocationWithBound = useRecoilValue<any>(
     UserSavedLocationWithBound
   );
-  const setTypeID = useSetRecoilState(locationTypeID);
-  const typeID = useRecoilValue(locationTypeID);
+  const [AfterAuthActionNavigation, setAfterAuthActionNavigation] =
+  useState(false);
   const [trackExist, setTrackExist] = useState(false);
   const [filterdstatus, setfilterdstatus] = useState([]);
   const setUserID = useSetRecoilState(LoggedInUserId);
@@ -161,6 +155,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
       swiperRef.current.scrollBy(1);
     }
   };
+
   const { data: allActionList, loading: allActionLoading } = useQuery(
     GET_ALL_ACTIONS,
     {
@@ -180,13 +175,13 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   });
   const [
     getClimateInterest,
-    { data: climateImpactData, loading: InsperationImageLoading },
+    { data: climateImpactData},
   ] = useLazyQuery(GET_Climate_Impact_Image, {
     fetchPolicy: "no-cache",
   });
   const [
     getImpactImage,
-    { data: impactInspirationData, loading: impactInsperationLoading },
+    { data: impactInspirationData },
   ] = useLazyQuery(GET_Impact_Images, {
     fetchPolicy: "no-cache",
   });
@@ -217,6 +212,30 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   );
 
+  const { data: locationTypeData, loading: locationTypeLoading } = useQuery(
+    USER_LOCATION_TYPE,
+    {
+      fetchPolicy: "network-only",
+    }
+  );
+
+  const [getUserTrack, { data: userTracksData, error: userTracksError }] =
+    useLazyQuery(GET_USER_TRACKS, {
+      fetchPolicy: "network-only",
+    });
+
+  const [trackName, { data: trackNameData, error: TrackNameError }] =
+    useLazyQuery(GET_TRACK_NAME, {
+      fetchPolicy: "network-only",
+    });
+
+  const [
+    getProgramsList,
+    { data: programTrackData, loading: programTrackLoading },
+  ] = useLazyQuery(GET_PROGRAM_TRACKS, {
+    fetchPolicy: "network-only",
+  });
+
   useEffect(() => {
     (async () => {
       let climate_interset: any = await AsyncStorage.getItem(
@@ -226,7 +245,6 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
       if (climate_interset?.length > 0) {
         getClimateInterest({
           variables: {
-            dataTags: "homepage-impact",
             climateInterest: climate_interset,
           },
         });
@@ -243,6 +261,11 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
           },
         });
       }
+    })();
+  }, []);
+
+  useEffect(() => {
+    (async () => {
       const token = await AsyncStorage.getItem(ACCESS_TOKEN);
       if (!token) {
         handleLogout();
@@ -250,12 +273,6 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     })();
   }, [objectTypeData]);
 
-  const { data: locationTypeData, loading: locationTypeLoading } = useQuery(
-    USER_LOCATION_TYPE,
-    {
-      fetchPolicy: "network-only",
-    }
-  );
   useEffect(() => {
     if (climateImpactData || impactInspirationData) {
       let impactData = climateImpactData || impactInspirationData;
@@ -273,6 +290,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   }, [allActionList]);
 
   const [actionList, setActionList] = useState<any>([]);
+
   const getEventResult = (trackActions: any) => {
     let eventArray: any = [];
     let actionsArray: any = [];
@@ -307,63 +325,69 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const getClimateActionsList = (climateList: any) => {
     let array: any = [];
-    climateList?.trackActions?.nodes?.map((item: any) => {
-      if (item?.action?.userActions?.nodes?.length > 0) {
-        item?.action?.userActions?.nodes?.filter((data: any) => {
-          if (data?.complete === false) {
-            if (array?.length < 4) {
-              array.push(item);
+    if (climateActions?.trackActions?.nodes?.length > 0) {
+      climateList?.trackActions?.nodes?.map((item: any) => {
+        if (item?.action?.userActions?.nodes?.length > 0) {
+          item?.action?.userActions?.nodes?.filter((data: any) => {
+            if (data?.complete === false) {
+              if (array?.length < 4) {
+                array.push(item);
+              }
+            } else if (data?.complete === true) {
+              array.pop(item);
             }
-          } else if (data?.complete === true) {
-            array.pop(item);
+          });
+        } else {
+          if (array?.length < 4) {
+            array.push(item);
           }
-        });
-      } else {
-        if (array?.length < 4) {
-          array.push(item);
         }
-      }
-    });
+      });
+    }
     return array;
   };
 
   const getActionsList = (actionsList: any) => {
     let array: any = [];
-    actionsList?.map((item: any) => {
-      if (item?.action?.userActions?.nodes?.length > 0) {
-        item?.action?.userActions?.nodes?.filter((data: any) => {
-          if (data?.complete === false) {
-            array.push(item);
-          } else if (data?.complete === true) {
-            array.pop(item);
-          }
-        });
-      } else {
-        array.push(item);
-      }
-    });
+    if (actionsList?.length > 0) {
+      actionsList?.map((item: any) => {
+        if (item?.action?.userActions?.nodes?.length > 0) {
+          item?.action?.userActions?.nodes?.filter((data: any) => {
+            if (data?.complete === false) {
+              array.push(item);
+            } else if (data?.complete === true) {
+              array.pop(item);
+            }
+          });
+        } else {
+          array.push(item);
+        }
+      });
+    }
     return array;
   };
 
   useEffect(() => {
-    if (actionList && climateActions) {
+    if (actionList || climateActions) {
       setfilterdstatus([]);
       let climateArray = getClimateActionsList(climateActions);
       let array = getActionsList(actionList);
-      for (let i = 0; i <= 5 - climateArray?.length; i++) {
+      let length = climateArray?.length;
+      for (let i = 0; i < 5 - length; i++) {
         climateArray?.splice(i, 0, array[i]);
       }
       setfilterdstatus([...climateArray]);
     }
   }, [actionList, climateActions]);
+
   useEffect(() => {
-    setUserID(loggedInUserId);
     (async () => {
-      const selectedLanguage = await AsyncStorage.getItem("Language");
+      setUserID(loggedInUserId);
       const neighboorhood_name = await AsyncStorage.getItem(
         "neighbourhood_name"
       );
       setNeighboorhoodName(neighboorhood_name);
+      const selectedLanguage = await AsyncStorage.getItem("Language");
       if (selectedLanguage) {
         setSelectedLanguage(selectedLanguage);
         userLanguage({
@@ -372,12 +396,6 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
       }
     })();
   }, []);
-
-  useEffect(() => {
-    if (languageData && !languageLoading) {
-      setLanguageData(languageData);
-    }
-  }, [languageData, languageLoading]);
 
   useEffect(() => {
     if (trackTypeData && !trackTypeLoading) {
@@ -419,71 +437,6 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   }, [locationData, locationLoading]);
 
-  const [getUserTrack, { data: userTracksData, error: userTracksError }] =
-    useLazyQuery(GET_USER_TRACKS, {
-      fetchPolicy: "network-only",
-    });
-
-  const [trackName, { data: trackNameData, error: TrackNameError }] =
-    useLazyQuery(GET_TRACK_NAME, {
-      fetchPolicy: "network-only",
-    });
-
-  const { data: programTrackData, loading: programTrackLoading } = useQuery(
-    GET_PROGRAM_TRACKS,
-    {
-      variables: {
-        userId: loggedInUserId,
-        location: {
-          type: "Point",
-          coordinates: userSavedLocationWithBound?.userSettings?.nodes[0]
-            ?.location?.geojson?.coordinates || [0, 0],
-        },
-      },
-      fetchPolicy: "network-only",
-    }
-  );
-
-  const setProgramTrackListFun = () => {
-    let completeData: any = [];
-    const trackIds = [
-      ...new Set(
-        programTrackData?.userTracks?.nodes?.map((item: any) => item?.trackId)
-      ),
-    ];
-    for (let i = 0; i < trackIds?.length; i++) {
-      const idExist = programTrackData?.tracks?.nodes.find(
-        (item: any) => trackIds[i] === item?.id
-      );
-      if (idExist) {
-        let trackData;
-        programTrackData?.tracks?.nodes?.map((item: any) => {
-          if (trackIds[i] === item?.id) {
-            trackData = item;
-          }
-        });
-        let existData = programTrackData?.tracks?.nodes?.find(
-          (item: any) => trackIds[i] === item?.id
-        );
-
-        completeData.push({
-          track: trackData,
-          ...existData,
-          userActions: programTrackData?.userActions,
-          completedUserActions: programTrackData?.completedUserActions,
-        });
-      }
-    }
-    setProgramTrackList([...completeData]);
-    setProgramTrackEntered(true);
-  };
-
-  useEffect(() => {
-    if (programTrackData && !programTrackLoading) {
-      setProgramTrackListFun();
-    }
-  }, [programTrackData, programTrackLoading]);
-
   useEffect(() => {
     if (hasBranchDeepLinkValue === false) {
       (async () => {
@@ -500,6 +453,18 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
         }
         let trackIdIS = ParamsList?.trackId;
         if (ParamsList?.trackId || ParamsList?.orgHomePage) {
+          if(ParamsList?.trackId){
+            getProgramsList({
+              variables: {
+                userId: loggedInUserId,
+                location: {
+                  type: "Point",
+                  coordinates: userSavedLocationWithBound?.userSettings?.nodes[0]
+                    ?.location?.geojson?.coordinates || [0, 0],
+                },
+              },
+            })
+          }
           await getUserTrack({ variables: { userId: loggedInUserId } });
           await trackName({ variables: { trackId: trackIdIS } });
         }
@@ -781,8 +746,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
       } else if (
         !IsOrganizationJoin &&
         IsPartnerTrackAvaiable &&
-        programTrackEntered &&
-        programTrackList?.length >= 0 &&
+        programTrackData?.tracks?.nodes?.length > 0 &&
         userTracksData &&
         trackNameData
       ) {
@@ -870,13 +834,16 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   }, [
     userTracksData,
     trackNameData,
+    programTrackData,
     userTracksError,
     TrackNameError,
-    programTrackEntered,
     allDefaultActionList,
   ]);
-  const [AfterAuthActionNavigation, setAfterAuthActionNavigation] =
-    useState(false);
+
+  useEffect(()=>{
+    handleNavigation();
+  },[])
+
   const handleNavigation = useCallback(() => {
     (async () => {
       const userInfo = await AsyncStorage.getItem("USER_INFO");
@@ -911,12 +878,11 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     })();
   }, [filterdstatus, authData]);
 
-  useFocusEffect(handleNavigation);
   const Close = () => {
     setAnonymousDeepLink(false);
     SetBranchDeepLink(true);
-    // setmeTabModal(false);
   };
+
   return (
     <View style={styles.morePathMain}>
       <View style={{ marginTop: "8%" }}>
