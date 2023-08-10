@@ -24,8 +24,10 @@ import { useApolloClient, useLazyQuery, useQuery } from "@apollo/client";
 import Swiper from "react-native-swiper";
 import global from "../../services/global";
 import {
+  Climate_Action,
   GET_ALL_ACTIONS,
   GET_ALL_DEFAULT_ACTIONS,
+  GET_Climate_Impact_Image,
   GET_Impact_Images,
   GET_PROGRAM_TRACKS,
   GET_USER_LOCATION,
@@ -98,6 +100,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const setTypeID = useSetRecoilState(locationTypeID);
   const typeID = useRecoilValue(locationTypeID);
   const [trackExist, setTrackExist] = useState(false);
+  const [filterdstatus, setfilterdstatus] = useState([]);
   const setUserID = useSetRecoilState(LoggedInUserId);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const { Segment } = useSegment();
@@ -165,16 +168,25 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
       fetchPolicy: "no-cache",
     }
   );
-
-  const { data: allDefaultActionList, loading: allDefaultActionLoading } =
-    useQuery(GET_ALL_DEFAULT_ACTIONS, {
-      variables: { userId: loggedInUserId },
+  const [getClimateAction, { data: climateActions }] = useLazyQuery(
+    Climate_Action,
+    {
       fetchPolicy: "no-cache",
-    });
-
+    }
+  );
+  const { data: allDefaultActionList } = useQuery(GET_ALL_DEFAULT_ACTIONS, {
+    variables: { userId: loggedInUserId },
+    fetchPolicy: "no-cache",
+  });
   const [
     getClimateInterest,
-    { data: climateImpactData, loading: InsperationImageLoading, error },
+    { data: climateImpactData, loading: InsperationImageLoading },
+  ] = useLazyQuery(GET_Climate_Impact_Image, {
+    fetchPolicy: "no-cache",
+  });
+  const [
+    getImpactImage,
+    { data: impactInspirationData, loading: impactInsperationLoading },
   ] = useLazyQuery(GET_Impact_Images, {
     fetchPolicy: "no-cache",
   });
@@ -211,11 +223,23 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
         "climiate_interset"
       );
       climate_interset = JSON.parse(climate_interset);
-      if (climate_interset) {
+      if (climate_interset?.length > 0) {
         getClimateInterest({
           variables: {
             dataTags: "homepage-impact",
             climateInterest: climate_interset,
+          },
+        });
+        getClimateAction({
+          variables: {
+            userId: loggedInUserId,
+            climateInterest: climate_interset,
+          },
+        });
+      } else {
+        getImpactImage({
+          variables: {
+            dataTags: "homepage-impact",
           },
         });
       }
@@ -233,15 +257,16 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   );
   useEffect(() => {
-    if (!InsperationImageLoading && climateImpactData) {
-      let impact = climateImpactData?.impacts?.nodes?.filter((item: any) =>
+    if (climateImpactData || impactInspirationData) {
+      let impactData = climateImpactData || impactInspirationData;
+      let impact = impactData?.impacts?.nodes?.filter((item: any) =>
         item?.dataTags?.some(
           (tag: any) => tag?.toLowerCase() === selectedLanguage
         )
       );
       setImpactImageData(impact);
     }
-  }, [climateImpactData, InsperationImageLoading]);
+  }, [climateImpactData, impactInspirationData]);
 
   useEffect(() => {
     getEventResult(allActionList?.trackActions?.nodes);
@@ -279,10 +304,32 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
       setActionList(trackActions);
     }
   };
-  const [filterdstatus, setfilterdstatus] = useState([]);
-  useEffect(() => {
+
+  const getClimateActionsList = (climateList: any) => {
     let array: any = [];
-    actionList?.map((item: any) => {
+    climateList?.trackActions?.nodes?.map((item: any) => {
+      if (item?.action?.userActions?.nodes?.length > 0) {
+        item?.action?.userActions?.nodes?.filter((data: any) => {
+          if (data?.complete === false) {
+            if (array?.length < 4) {
+              array.push(item);
+            }
+          } else if (data?.complete === true) {
+            array.pop(item);
+          }
+        });
+      } else {
+        if (array?.length < 4) {
+          array.push(item);
+        }
+      }
+    });
+    return array;
+  };
+
+  const getActionsList = (actionsList: any) => {
+    let array: any = [];
+    actionsList?.map((item: any) => {
       if (item?.action?.userActions?.nodes?.length > 0) {
         item?.action?.userActions?.nodes?.filter((data: any) => {
           if (data?.complete === false) {
@@ -295,8 +342,20 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
         array.push(item);
       }
     });
-    setfilterdstatus([...array]);
-  }, [actionList]);
+    return array;
+  };
+
+  useEffect(() => {
+    if (actionList && climateActions) {
+      setfilterdstatus([]);
+      let climateArray = getClimateActionsList(climateActions);
+      let array = getActionsList(actionList);
+      for (let i = 0; i <= 5 - climateArray?.length; i++) {
+        climateArray?.splice(i, 0, array[i]);
+      }
+      setfilterdstatus([...climateArray]);
+    }
+  }, [actionList, climateActions]);
   useEffect(() => {
     setUserID(loggedInUserId);
     (async () => {
@@ -359,11 +418,6 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
       }
     }
   }, [locationData, locationLoading]);
-
-  // const handleNavigationSeeALl = () => {
-  //   global.modal_previous_screen = "Action_tab";
-  //   navigation.navigate("ActionFirstScreen");
-  // };
 
   const [getUserTrack, { data: userTracksData, error: userTracksError }] =
     useLazyQuery(GET_USER_TRACKS, {
@@ -892,52 +946,48 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
             screen={"HomeScreen"}
             afterAuthActionNavigation={AfterAuthActionNavigation}
           />
-          {climateImpactData?.impacts?.nodes?.length > 0 && (
-            <>
-              <Text style={styles.Impact} numberOfLines={1}>
-                {LanguageTranslation("HOME_IMPACT", language)}
-              </Text>
-              <Swiper
-                ref={swiperRef}
-                paginationStyle={{ marginTop: 60 }}
-                activeDotColor={Colors.accentCoral}
-                dotColor={"#999999"}
-                style={{ paddingHorizontal: 15 }}
-                activeDotStyle={{
-                  backgroundColor: Colors.accentCoral,
-                  height: 10,
-                  width: 10,
-                  borderRadius: 20,
-                }}
-                height={305}
-                autoplay={true}
-                autoplayTimeout={5}
-              >
-                {impactImageData.map((item) => {
-                  return (
-                    <TouchableOpacity
-                      onPress={() => next()}
-                      style={{
-                        shadowColor: "#000000",
-                        shadowOffset: { height: 4, width: 0 },
-                        shadowOpacity: 0.4,
-                        shadowRadius: 4,
-                        elevation: 2,
-                      }}
-                    >
-                      <Image
-                        style={styles.socialImg}
-                        alt="data"
-                        height={240}
-                        width={360}
-                        source={{ uri: item?.image?.url }}
-                      />
-                    </TouchableOpacity>
-                  );
-                })}
-              </Swiper>
-            </>
-          )}
+          <Text style={styles.Impact} numberOfLines={1}>
+            {LanguageTranslation("HOME_IMPACT", language)}
+          </Text>
+          <Swiper
+            ref={swiperRef}
+            paginationStyle={{ marginTop: 60 }}
+            activeDotColor={Colors.accentCoral}
+            dotColor={"#999999"}
+            style={{ paddingHorizontal: 15 }}
+            activeDotStyle={{
+              backgroundColor: Colors.accentCoral,
+              height: 10,
+              width: 10,
+              borderRadius: 20,
+            }}
+            height={305}
+            autoplay={true}
+            autoplayTimeout={5}
+          >
+            {impactImageData.map((item) => {
+              return (
+                <TouchableOpacity
+                  onPress={() => next()}
+                  style={{
+                    shadowColor: "#000000",
+                    shadowOffset: { height: 4, width: 0 },
+                    shadowOpacity: 0.4,
+                    shadowRadius: 4,
+                    elevation: 2,
+                  }}
+                >
+                  <Image
+                    style={styles.socialImg}
+                    alt="data"
+                    height={240}
+                    width={360}
+                    source={{ uri: item?.image?.url }}
+                  />
+                </TouchableOpacity>
+              );
+            })}
+          </Swiper>
         </ScrollView>
       </View>
       <DefaultUserModal

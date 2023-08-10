@@ -1,4 +1,11 @@
-import { SafeAreaView, ScrollView, StyleSheet, Text, View } from "react-native";
+import {
+  Alert,
+  SafeAreaView,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
 import React, { useEffect, useRef, useState } from "react";
 import Header from "components/Header";
 import Colors from "constants/Colors";
@@ -22,6 +29,7 @@ import { ACCESS_TOKEN } from "services/storage";
 import LogRocket from "@logrocket/react-native";
 import {
   CREATE_USER_SETTINGS_AND_PROFILE,
+  Create_User_Characteristic,
   GET_USER_ADDRESS,
   LoginResponse,
   SOCIAL_LOGIN_NEW,
@@ -37,7 +45,11 @@ import {
 import { analytics } from "services/analytics";
 import { BranchParamsList } from "services/state";
 import { useSetRecoilState } from "recoil";
-import { CREATE_MEMBERSHIP_MUTATION, CREATE_USER_LOCATION, GET_ORGANIZATION } from "modules/Actions";
+import {
+  CREATE_MEMBERSHIP_MUTATION,
+  CREATE_USER_LOCATION,
+  GET_ORGANIZATION,
+} from "modules/Actions";
 import LoadingButton from "components/LoadinButton";
 import { isNameValid } from "./helpers";
 import { callBranchWithoutVariable } from "./component/BranchEvent";
@@ -76,6 +88,10 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
     useLazyQuery(GET_USER_ADDRESS, {
       fetchPolicy: "network-only",
     });
+  const [
+    charactertistic,
+    { data: characteristicResponse, error: characteristicError },
+  ] = useMutation(Create_User_Characteristic);
   const [availablePath, { data: availAblePartnerTrack, error }] = useLazyQuery(
     AVAILABLE_PATH,
     {
@@ -287,6 +303,10 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
         await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
         await AsyncStorage.setItem("USER_ID", userId);
         await AsyncStorage.setItem("USER_EMAIL", userEmail);
+        let climate_interset: any = await AsyncStorage.getItem(
+          "climiate_interset"
+        );
+        climate_interset = JSON.parse(climate_interset);
         client.writeQuery({
           query: USER_ID,
           data: { getCurrentUserId: userId },
@@ -337,6 +357,12 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
                 },
               });
             }
+            await charactertistic({
+              variables: {
+                userId: userId,
+                climateInterest: climate_interset,
+              },
+            });
             LogRocket.identify(userId, {
               name: firstName,
               email: userEmail,

@@ -42,6 +42,7 @@ import {
   CREATE_USER_SETTINGS_AND_PROFILE,
   RegisterResponse,
   USER_ID,
+  Create_User_Characteristic,
 } from "modules/Auth";
 import {
   BranchParamsList,
@@ -117,7 +118,9 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const [register, { data: registerResponse, error: registerError }] =
     useMutation<RegisterResponse>(REGISTER);
-
+  const [charactertistic] = useMutation<RegisterResponse>(
+    Create_User_Characteristic
+  );
   const [availablePath, { data: availAblePartnerTrack }] = useLazyQuery(
     AVAILABLE_PATH,
     {
@@ -228,9 +231,17 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
     if (registerResponse) {
       (async () => {
         let selectedLanguage: any = await AsyncStorage.getItem("Language");
+        let climate_interset: any = await AsyncStorage.getItem(
+          "climiate_interset"
+        );
+        climate_interset = JSON.parse(climate_interset);
         setDefaultLanguage(selectedLanguage);
         if (registerResponse) {
           const { userId, accessToken } = registerResponse?.register?.apiToken;
+          setLoading(true);
+          charactertistic({
+            variables: { userId, climateInterest: climate_interset },
+          });
           Segment?.cio?.identify(userId, {
             first_name: firstName,
             last_name: lastName,

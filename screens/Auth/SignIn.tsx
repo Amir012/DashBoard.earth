@@ -6,6 +6,7 @@ import {
   Platform,
   View,
   TouchableOpacity,
+  Alert,
 } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useApolloClient, useLazyQuery, useMutation } from "@apollo/client";
@@ -23,6 +24,7 @@ import {
   SOCIAL_LOGIN_NEW,
   GET_USER_ADDRESS,
   CREATE_USER_SETTINGS_AND_PROFILE,
+  Create_User_Characteristic,
 } from "modules/Auth";
 import { ACCESS_TOKEN } from "services/storage";
 import { analytics } from "services/analytics";
@@ -65,7 +67,11 @@ import {
   AppEventsLogger,
 } from "react-native-fbsdk-next";
 import LoadingButton from "components/LoadinButton";
-import { CREATE_MEMBERSHIP_MUTATION, CREATE_USER_LOCATION, GET_ORGANIZATION } from "modules/Actions";
+import {
+  CREATE_MEMBERSHIP_MUTATION,
+  CREATE_USER_LOCATION,
+  GET_ORGANIZATION,
+} from "modules/Actions";
 import { actionItemAnalytics } from "./component/AnalyticsFunction";
 import global from "../../services/global";
 import { Ionicons } from "@expo/vector-icons";
@@ -99,6 +105,7 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
   const setUserSavedLocationWithBound = useSetRecoilState(
     UserSavedLocationWithBound
   );
+  const [charactertistic] = useMutation(Create_User_Characteristic);
   const [emailError, setEmailError] = useState<string | undefined>(undefined);
   const { Segment } = useSegment();
   const notFilled = password.length === 0 || email.length === 0;
@@ -396,7 +403,7 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
       navigation.reset({
         index: 0,
         routes: [{ name: "Root" }],
-      });    
+      });
     }
   }, [availAblePartnerTrack]);
 
@@ -572,6 +579,10 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
         if (!userEmailResponse?.getCurrentUser?.userSetting) {
           if (response?.socialSignon?.result?.isNewUser || !socialLoginError) {
             let location = await AsyncStorage.getItem("LOCATION");
+            let climate_interset: any = await AsyncStorage.getItem(
+              "climiate_interset"
+            );
+            climate_interset = JSON.parse(climate_interset);
             location = JSON.parse(location);
             let typeId = locationTypeData?.find(
               (locationType: any) => locationType?.name === "home"
@@ -612,6 +623,12 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
               LogRocket.identify(userData?.getCurrentUser?.id, {
                 name: userData?.getCurrentUser?.userSetting?.firstName,
                 email: email,
+              });
+              await charactertistic({
+                variables: {
+                  userId: userId,
+                  climateInterest: climate_interset,
+                },
               });
               navigation.reset({
                 index: 0,
