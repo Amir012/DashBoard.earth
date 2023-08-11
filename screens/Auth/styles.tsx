@@ -499,7 +499,9 @@ export const styles = StyleSheet.create({
         ? 45
         : screenHeight > 650 && screenHeight <= 700
         ? 25
-        : screenHeight > 700 && screenHeight <= 800
+        : screenHeight > 700 && screenHeight <= 750
+        ? 20
+        : screenHeight > 750 && screenHeight <= 800
         ? -40
         : screenHeight > 800 && screenHeight <= 830
         ? -100
@@ -507,9 +509,11 @@ export const styles = StyleSheet.create({
         ? -130
         : screenHeight > 860 && screenHeight <= 900
         ? -150
-        : screenHeight > 900
+        : screenHeight > 900 && screenHeight <= 1000 // Galaxy S23 condition
         ? -175
-        : 35,
+        : screenHeight > 1000 && screenHeight <= 1110 // Galaxy A8 condition
+        ? -230
+        : -225,
   },
   notLaText: {
     color: Colors.warmNaturalType,

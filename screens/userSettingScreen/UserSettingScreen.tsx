@@ -151,7 +151,6 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
     navigation.navigate("UserAccountDetails");
   };
   const handleLogout = async () => {
-    CustomerIO?.clearIdentify();
     analytics.track("logout", { "logged in": false });
     if (loggedInUserId) {
       Segment?.cio?.track(loggedInUserId, {
@@ -160,6 +159,7 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
       });
     }
     setAuthData(null);
+    CustomerIO?.clearIdentify();
     AsyncStorage.removeItem("pagination");
     AsyncStorage.removeItem("ADDRESS");
     AsyncStorage.removeItem("USER_ID");
