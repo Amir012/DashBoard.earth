@@ -2307,7 +2307,7 @@
     "@jridgewell/resolve-uri" "3.1.0"
     "@jridgewell/sourcemap-codec" "1.4.14"
 
-"@logrocket/react-native@^1.16.0":
+"@logrocket/react-native@1.16.0":
   version "1.16.0"
   resolved "https://registry.yarnpkg.com/@logrocket/react-native/-/react-native-1.16.0.tgz#88049eb6e0ee9acf0a286b5e09a34bdbe74b307b"
   integrity sha512-lRbziPwJXJowstrOltgv6qL5uVl6WZLNr/0JL67roQvsT+3eIFewM3oR30M69sQCSHOHymNFbHqAGVdwb7AvsQ==

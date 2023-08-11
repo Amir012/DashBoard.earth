@@ -106,6 +106,13 @@ export const styles = StyleSheet.create({
     width: 260,
     height: 260,
     backgroundColor: Colors.boldBlue,
+    borderRadius: 10,
+    shadowColor: "#000",
+    elevation: 8,
+    marginBottom: 7,
+    shadowOffset: { width: 0, height: 5 },
+    shadowOpacity: 0.4,
+    shadowRadius: 5,
   },
 
   morePathImage: {
@@ -192,6 +199,25 @@ export const styles = StyleSheet.create({
     resizeMode: "stretch",
     paddingBottom: 20,
   },
+  // testing'
+  heading: {  
+    fontSize: 18,  
+    fontWeight: '600',  
+    marginBottom: 13,  
+  },  
+  card: {  
+    backgroundColor: 'red',  
+    borderRadius: 8,  
+    paddingVertical: 45,  
+    paddingHorizontal: 25,  
+    width: '100%',  
+    marginVertical: 10,  
+  },  
+  elevation: {  
+    shadowColor: '#52006A',  
+    elevation: 5.5,  
+  },  
+  /////
   backButton: {
     marginTop: 29,
     paddingLeft: 20,

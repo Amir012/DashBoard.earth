@@ -185,7 +185,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
                   style={{
                     position: "absolute",
                     start: 0,
-                    paddingTop: 20,
+                    paddingTop:  Platform.OS ==='android' ? 15 : 22,
                     paddingBottom: 20,
                     paddingHorizontal: 20,
                     alignSelf: "flex-start",
@@ -200,7 +200,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
                   style={{
                     position: "absolute",
                     start: 0,
-                    paddingTop: 20,
+                    paddingTop:  Platform.OS ==='android' ? 15 : 22,
                     paddingHorizontal: 20,
                     alignSelf: "flex-start",
                   }}
@@ -213,7 +213,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
                 onItemSelect={(item: any) => handleSignin(item)}
                 containerStyle={{
                   paddingHorizontal: 20,
-                  paddingTop: 5,
+                  paddingVertical: Platform.OS ==='android' ? 0 : 5,
                   flex: isDropdownActive ? 1 : 0,
                 }}
                 selectedItems={selectedLocation}
@@ -236,7 +236,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
                     : "",
                   underlineColorAndroid: "transparent",
                   style: {
-                    paddingVertical: 15,
+                    paddingVertical: Platform.OS === 'android' ? 8 : 15,
                     color: Colors.black,
                     ...Typography.ButtonCopy,
                     borderBottomWidth: isDropdownActive ? 0.3 : 0,

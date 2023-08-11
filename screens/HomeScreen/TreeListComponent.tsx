@@ -312,7 +312,7 @@ const TreeListComponent: React.FC<Props> = ({
                   onPress={() => handleNavigation(item)}
                 >
                   <View
-                    style={[styles.morePathMainContainer, { borderRadius: 10 }]}
+                    style={styles.morePathMainContainer}
                   >
                     <ProgressImage
                       renderIndicator={() => (
