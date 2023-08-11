@@ -9,6 +9,7 @@ import {
   View,
 } from "react-native";
 import React, { useEffect, useState, useRef } from "react";
+import * as Localization from "expo-localization";
 import Typography from "constants/Typography";
 import { TouchableOpacity } from "react-native-gesture-handler";
 import { EsTermsURI, termsURI } from "services/links";
@@ -70,6 +71,33 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
     //   routes: [{ name: "Loading" }],
     // });
   };
+
+  useEffect(() => {
+    let isMounted = true;
+    AsyncStorage.getItem("Language").then(async (data) => {
+      if (isMounted) {
+        if (data) {
+          if (data === "en" || data.toLocaleLowerCase() === "en-us") {
+            await AsyncStorage.setItem("Language", "en-us");
+          } else {
+            await AsyncStorage.setItem("Language", "es-mx");
+          }
+        } else {
+          Localization.getLocalizationAsync()?.then(async (response) => {
+            const spanish = response?.locale?.substring(0, 2);
+            if (spanish === "es") {
+              await AsyncStorage.setItem("Language", "es-mx");
+            } else {
+              await AsyncStorage.setItem("Language", "en-us");
+            }
+          });
+        }
+      }
+    });
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   const handleNonResident = () => {
     analytics.track("onboarding_not_an_LA_resident_clicked");
