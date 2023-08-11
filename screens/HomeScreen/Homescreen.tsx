@@ -92,7 +92,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     UserSavedLocationWithBound
   );
   const [AfterAuthActionNavigation, setAfterAuthActionNavigation] =
-  useState(false);
+    useState(false);
   const [trackExist, setTrackExist] = useState(false);
   const [filterdstatus, setfilterdstatus] = useState([]);
   const setUserID = useSetRecoilState(LoggedInUserId);
@@ -173,18 +173,18 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     variables: { userId: loggedInUserId },
     fetchPolicy: "no-cache",
   });
-  const [
-    getClimateInterest,
-    { data: climateImpactData},
-  ] = useLazyQuery(GET_Climate_Impact_Image, {
-    fetchPolicy: "no-cache",
-  });
-  const [
-    getImpactImage,
-    { data: impactInspirationData },
-  ] = useLazyQuery(GET_Impact_Images, {
-    fetchPolicy: "no-cache",
-  });
+  const [getClimateInterest, { data: climateImpactData }] = useLazyQuery(
+    GET_Climate_Impact_Image,
+    {
+      fetchPolicy: "no-cache",
+    }
+  );
+  const [getImpactImage, { data: impactInspirationData }] = useLazyQuery(
+    GET_Impact_Images,
+    {
+      fetchPolicy: "no-cache",
+    }
+  );
 
   const { data: locationData, loading: locationLoading } = useQuery(
     GET_USER_LOCATION,
@@ -453,17 +453,17 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
         }
         let trackIdIS = ParamsList?.trackId;
         if (ParamsList?.trackId || ParamsList?.orgHomePage) {
-          if(ParamsList?.trackId){
+          if (ParamsList?.trackId) {
             getProgramsList({
               variables: {
                 userId: loggedInUserId,
                 location: {
                   type: "Point",
-                  coordinates: userSavedLocationWithBound?.userSettings?.nodes[0]
-                    ?.location?.geojson?.coordinates || [0, 0],
+                  coordinates: userSavedLocationWithBound?.userSettings
+                    ?.nodes[0]?.location?.geojson?.coordinates || [0, 0],
                 },
               },
-            })
+            });
           }
           await getUserTrack({ variables: { userId: loggedInUserId } });
           await trackName({ variables: { trackId: trackIdIS } });
@@ -594,10 +594,25 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     })();
   }, [userData]);
 
+  useEffect(() => {
+    (async () => {
+      let permission = await Notifications?.getPermissionsAsync();
+      let asyncPermission =  await AsyncStorage.getItem(
+        "notification_permission"
+      );
+      if(permission?.status === 'granted' && asyncPermission !== 'granted'){
+        await AsyncStorage.setItem(
+          "notification_permission",
+          permission?.status
+        );
+        pushDeviceToken(permission);
+      }
+
+    })();
+  }, []);
+
   const notificationPrompt = async () => {
     let permission: any;
-    let token: any = "";
-    let platform: any = Platform.OS;
     global.onBoardingNotification = false;
     try {
       permission = await Notifications?.requestPermissionsAsync();
@@ -607,6 +622,12 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
           value: "com.dbe.dashboardearth.v2",
         },
       ];
+      if (permission?.status !== "granted") {
+        await AsyncStorage.setItem(
+          "notification_permission",
+          permission?.status
+        );
+      }
       if (permission?.status !== "granted" && Platform.OS === "android") {
         Alert.alert(
           "Notification Alert!",
@@ -627,6 +648,12 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
         permission = await Notifications?.getPermissionsAsync();
       }
     } catch (error) {}
+    pushDeviceToken(permission);
+  };
+
+  const pushDeviceToken = async(permission: any) => {
+    let token: any = "";
+    let platform: any = Platform.OS;
     if (permission?.status === "granted") {
       analytics.track("notification_settings", {
         notifications_settings: "yes",
@@ -688,7 +715,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
         }
       } catch (error) {}
     }
-  };
+  }
 
   const handleActionNavigation = () => {
     const TrackactionIdData = allDefaultActionList?.trackActions?.nodes?.find(
@@ -840,9 +867,9 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     allDefaultActionList,
   ]);
 
-  useEffect(()=>{
+  useEffect(() => {
     handleNavigation();
-  },[])
+  }, []);
 
   const handleNavigation = useCallback(() => {
     (async () => {
