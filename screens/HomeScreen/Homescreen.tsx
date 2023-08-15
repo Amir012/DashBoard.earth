@@ -970,7 +970,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
             activeDotStyle={styles.activeDotStyle}
             height={305}
           >
-            {impactImageData.map((item) => {
+            {impactImageData?.map((item) => {
               return (
                 <TouchableOpacity
                   onPress={() => next()}
@@ -981,7 +981,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
                       renderIndicator={() => (
                         <ActivityIndicator color={Colors.boldGreenGround} />
                       )}
-                      resizeMode={""}
+                      resizeMode={"stretch"}
                       style={styles.socialImg}
                       source={{ uri: item?.image?.url }}
                       borderRadius={20}

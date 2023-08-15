@@ -194,6 +194,7 @@ export const styles = StyleSheet.create({
   socialImg: {
     height: 235,
     width: "100%",
+    backgroundColor:'white',
     borderRadius: 20,
     resizeMode: "stretch",
   },
@@ -205,7 +206,7 @@ export const styles = StyleSheet.create({
   },  
   card: {  
     borderRadius: 20,  
-    width: '102%',
+    width: '100%',
   },
   shadowProp: {
     shadowColor: 'black',

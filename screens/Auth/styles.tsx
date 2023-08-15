@@ -697,4 +697,4 @@ export const userIntrestStyle = StyleSheet.create({
   },
 });
 
-export const verticalOffset = Platform.OS === "android" ? -170 : -235;
+export const verticalOffset = Platform.OS === "android" ? -150 : -225;
