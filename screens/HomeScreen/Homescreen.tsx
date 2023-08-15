@@ -155,7 +155,9 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   },[])
 
   const next = () => {
+    if(!!swiperRef){
       swiperRef.current.scrollBy(1);
+    }
   };
 
   const { data: allActionList, loading: allActionLoading } = useQuery(

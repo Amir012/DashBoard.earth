@@ -205,7 +205,7 @@ export const styles = StyleSheet.create({
   },  
   card: {  
     borderRadius: 20,  
-    width: '100%',
+    width: '102%',
   },
   shadowProp: {
     shadowColor: 'black',
