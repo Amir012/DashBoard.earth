@@ -251,7 +251,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
       if (climate_interset?.length > 0) {
         getClimateInterest({
           variables: {
-            climateInterest: climate_interset,
+            climateInterest: [climate_interset[0]],
           },
         });
         getClimateAction({
