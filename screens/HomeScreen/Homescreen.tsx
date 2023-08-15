@@ -150,10 +150,12 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   );
 
+  useEffect(()=>{
+    next();
+  },[])
+
   const next = () => {
-    if (!!swiperRef) {
       swiperRef.current.scrollBy(1);
-    }
   };
 
   const { data: allActionList, loading: allActionLoading } = useQuery(
@@ -597,17 +599,16 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   useEffect(() => {
     (async () => {
       let permission = await Notifications?.getPermissionsAsync();
-      let asyncPermission =  await AsyncStorage.getItem(
+      let asyncPermission = await AsyncStorage.getItem(
         "notification_permission"
       );
-      if(permission?.status === 'granted' && asyncPermission !== 'granted'){
+      if (permission?.status === "granted" && asyncPermission !== "granted") {
         await AsyncStorage.setItem(
           "notification_permission",
           permission?.status
         );
         pushDeviceToken(permission);
       }
-
     })();
   }, []);
 
@@ -651,7 +652,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     pushDeviceToken(permission);
   };
 
-  const pushDeviceToken = async(permission: any) => {
+  const pushDeviceToken = async (permission: any) => {
     let token: any = "";
     let platform: any = Platform.OS;
     if (permission?.status === "granted") {
@@ -715,7 +716,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
         }
       } catch (error) {}
     }
-  }
+  };
 
   const handleActionNavigation = () => {
     const TrackactionIdData = allDefaultActionList?.trackActions?.nodes?.find(
@@ -944,37 +945,29 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
           </Text>
           <Swiper
             ref={swiperRef}
+            autoplay={true}
+            autoplayTimeout={5}
+            key={impactImageData?.length}
             paginationStyle={{ marginTop: 60 }}
             activeDotColor={Colors.accentCoral}
             dotColor={"#999999"}
-            style={{ paddingHorizontal: 25 }}
-            activeDotStyle={{
-              backgroundColor: Colors.accentCoral,
-              height: 10,
-              width: 10,
-              borderRadius: 20,
-            }}
+            dotStyle={{ marginTop: -50 }}
+            activeDotStyle={styles.activeDotStyle}
             height={305}
-            autoplay={true}
-            autoplayTimeout={5}
           >
             {impactImageData.map((item) => {
               return (
                 <TouchableOpacity
                   onPress={() => next()}
-                  style={{
-                    shadowColor: "#000000",
-                    shadowOffset: { height: 4, width: 0 },
-                    shadowOpacity: 0.4,
-                    shadowRadius: 4,
-                    elevation: 2,
-                  }}
+                  style={[styles.elevation]}
                 >
-                  <Image
-                    style={styles.socialImg}
-                    alt="data"
-                    source={{ uri: item?.image?.url }}
-                  />
+                  <View style={styles.card}>
+                    <Image
+                      style={[styles.socialImg]}
+                      alt="data"
+                      source={{ uri: item?.image?.url }}
+                    />
+                  </View>
                 </TouchableOpacity>
               );
             })}

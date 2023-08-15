@@ -111,7 +111,7 @@ export const styles = StyleSheet.create({
     elevation: 8,
     marginBottom: 7,
     shadowOffset: { width: 0, height: 5 },
-    shadowOpacity: 0.4,
+    shadowOpacity: 0.1,
     shadowRadius: 5,
   },
 
@@ -192,12 +192,10 @@ export const styles = StyleSheet.create({
     overflow: "hidden",
   },
   socialImg: {
-    marginVertical: 10,
     height: 235,
-    width: "88%",
+    width: "100%",
     borderRadius: 20,
     resizeMode: "stretch",
-    paddingBottom: 20,
   },
   // testing'
   heading: {  
@@ -206,16 +204,31 @@ export const styles = StyleSheet.create({
     marginBottom: 13,  
   },  
   card: {  
-    backgroundColor: 'red',  
-    borderRadius: 8,  
-    paddingVertical: 45,  
-    paddingHorizontal: 25,  
-    width: '100%',  
-    marginVertical: 10,  
-  },  
-  elevation: {  
-    shadowColor: '#52006A',  
-    elevation: 5.5,  
+    borderRadius: 20,  
+    width: '100%',
+  },
+  shadowProp: {
+    shadowColor: 'black',
+    shadowOffset: {width: 5, height: 14},
+    shadowOpacity: 0.5,
+    shadowRadius: 3,
+  },
+  activeDotStyle:{
+    marginTop: -50,
+    backgroundColor: Colors.accentCoral,
+    height: 10,
+    width: 10,
+    borderRadius: 20,
+  },
+  elevation: {
+    marginHorizontal: 25,
+    borderRadius: 15,
+    alignItems:'center',
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.4,
+    shadowRadius: 4,
+    elevation: 10,
   },  
   /////
   backButton: {
