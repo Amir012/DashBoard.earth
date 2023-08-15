@@ -6,11 +6,12 @@ import {
   BackHandler,
   Platform,
   Linking,
-  Alert,
+  Alert
 } from "react-native";
 import { styles } from "./styles";
 import Modal from "react-native-modal";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { default as ProgressImage } from 'react-native-image-progress';
 import Button from "components/Button";
 import {
   GET_LANGUAGE_VARIABLES,
@@ -71,6 +72,7 @@ import {
 import Constants from "expo-constants";
 import LogRocket from "@logrocket/react-native";
 import DefaultUserModal from "components/DefaultUserModal";
+import { ActivityIndicator } from "react-native-paper";
 interface Props {
   navigation: any;
   route: any;
@@ -150,12 +152,12 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   );
 
-  useEffect(()=>{
+  useEffect(() => {
     next();
-  },[])
+  }, []);
 
   const next = () => {
-    if(!!swiperRef){
+    if (!!swiperRef) {
       swiperRef.current.scrollBy(1);
     }
   };
@@ -964,10 +966,13 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
                   style={[styles.elevation]}
                 >
                   <View style={styles.card}>
-                    <Image
-                      style={[styles.socialImg]}
-                      alt="data"
+                    <ProgressImage
+                      renderIndicator={() => (
+                        <ActivityIndicator color={Colors.boldGreenGround} />
+                      )}
+                      style={styles.socialImg}
                       source={{ uri: item?.image?.url }}
+                      borderRadius={20}
                     />
                   </View>
                 </TouchableOpacity>
