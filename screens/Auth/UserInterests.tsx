@@ -33,10 +33,12 @@ const UserInterests = ({ navigation }) => {
 
   const handleSignin = (item: any) => {
     let climate_interset: any = [];
-    selectedItems?.map((value: any) => {
-      const uppercaseValue = value?.Climate_interest.toUpperCase();
-      climate_interset.push(uppercaseValue);
-    });
+    if (item !== "skip") {
+      selectedItems?.map((value: any) => {
+        const uppercaseValue = value?.Climate_interest.toUpperCase();
+        climate_interset.push(uppercaseValue);
+      });
+    }
     setAuthData(null);
     global.afterAuth = false;
     login({
