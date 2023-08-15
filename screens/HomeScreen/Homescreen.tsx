@@ -6,12 +6,12 @@ import {
   BackHandler,
   Platform,
   Linking,
-  Alert
+  Alert,
 } from "react-native";
 import { styles } from "./styles";
 import Modal from "react-native-modal";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { default as ProgressImage } from 'react-native-image-progress';
+import { default as ProgressImage } from "react-native-image-progress";
 import Button from "components/Button";
 import {
   GET_LANGUAGE_VARIABLES,
@@ -279,15 +279,25 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     })();
   }, [objectTypeData]);
 
+  useEffect(()=> {
+    if(climateImpactData?.impacts?.nodes?.length <= 0){
+      getImpactImage({
+        variables: {
+          dataTags: "homepage-impact",
+        },
+      });
+    }
+  },[climateImpactData])
+
   useEffect(() => {
     if (climateImpactData || impactInspirationData) {
-      let impactData = climateImpactData || impactInspirationData;
+      let impactData = impactInspirationData || climateImpactData;
       let impact = impactData?.impacts?.nodes?.filter((item: any) =>
         item?.dataTags?.some(
           (tag: any) => tag?.toLowerCase() === selectedLanguage
         )
       );
-      setImpactImageData(impact);
+      setImpactImageData([...impact]);
     }
   }, [climateImpactData, impactInspirationData]);
 
@@ -970,6 +980,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
                       renderIndicator={() => (
                         <ActivityIndicator color={Colors.boldGreenGround} />
                       )}
+                      resizeMode={"stretch"}
                       style={styles.socialImg}
                       source={{ uri: item?.image?.url }}
                       borderRadius={20}
