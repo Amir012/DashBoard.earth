@@ -169,7 +169,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
       fetchPolicy: "no-cache",
     }
   );
-  const [getClimateAction, { data: climateActions }] = useLazyQuery(
+  const [getClimateAction, { data: climateActions, loading: climateActionLoading }] = useLazyQuery(
     Climate_Action,
     {
       fetchPolicy: "no-cache",
@@ -257,7 +257,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
         getClimateAction({
           variables: {
             userId: loggedInUserId,
-            climateInterest: climate_interset,
+            climateInterest: [climate_interset[0]],
           },
         });
       } else {
@@ -384,17 +384,18 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   useEffect(() => {
-    if (actionList || climateActions) {
-      setfilterdstatus([]);
-      let climateArray = getClimateActionsList(climateActions);
-      let array = getActionsList(actionList);
-      let length = climateArray?.length;
-      for (let i = 0; i < 5 - length; i++) {
-        climateArray?.splice(i, 0, array[i]);
+    if (actionList && !allActionLoading || climateActions && !climateActionLoading) {
+      if(!climateActionLoading && !allActionLoading){
+        setfilterdstatus([]);
+        let climateArray = getClimateActionsList(climateActions);
+        let array = getActionsList(actionList);
+        if(array?.length > 0){
+          climateArray?.splice(0, 0, array[0]);
+        }
+        setfilterdstatus([...climateArray]);
       }
-      setfilterdstatus([...climateArray]);
     }
-  }, [actionList, climateActions]);
+  }, [actionList, climateActions, climateActionLoading]);
 
   useEffect(() => {
     (async () => {
@@ -948,7 +949,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
           </View>
           <TreeListComponent
             home={true}
-            allActionLoading={allActionLoading}
+            allActionLoading={allActionLoading || climateActionLoading}
             tracksList={filterdstatus}
             navigation={navigation}
             screen={"HomeScreen"}
@@ -980,7 +981,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
                       renderIndicator={() => (
                         <ActivityIndicator color={Colors.boldGreenGround} />
                       )}
-                      resizeMode={"stretch"}
+                      resizeMode={""}
                       style={styles.socialImg}
                       source={{ uri: item?.image?.url }}
                       borderRadius={20}
