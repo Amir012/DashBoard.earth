@@ -297,6 +297,13 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
           (tag: any) => tag?.toLowerCase() === selectedLanguage
         )
       );
+      if(impact?.length <= 0){
+        getImpactImage({
+          variables: {
+            dataTags: "homepage-impact",
+          },
+        });
+      }
       setImpactImageData([...impact]);
     }
   }, [climateImpactData, impactInspirationData]);
