@@ -885,7 +885,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     handleNavigation();
-  }, []);
+  }, [filterdstatus]);
 
   const handleNavigation = useCallback(() => {
     (async () => {
