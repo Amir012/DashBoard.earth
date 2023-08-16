@@ -225,11 +225,6 @@ export const styles = StyleSheet.create({
     marginHorizontal: 25,
     borderRadius: 15,
     alignItems:'center',
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.4,
-    shadowRadius: 4,
-    elevation: 10,
   },  
   /////
   backButton: {
