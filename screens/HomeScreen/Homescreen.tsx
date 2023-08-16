@@ -169,12 +169,12 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
       fetchPolicy: "no-cache",
     }
   );
-  const [getClimateAction, { data: climateActions, loading: climateActionLoading }] = useLazyQuery(
-    Climate_Action,
-    {
-      fetchPolicy: "no-cache",
-    }
-  );
+  const [
+    getClimateAction,
+    { data: climateActions, loading: climateActionLoading },
+  ] = useLazyQuery(Climate_Action, {
+    fetchPolicy: "no-cache",
+  });
   const { data: allDefaultActionList } = useQuery(GET_ALL_DEFAULT_ACTIONS, {
     variables: { userId: loggedInUserId },
     fetchPolicy: "no-cache",
@@ -279,15 +279,15 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     })();
   }, [objectTypeData]);
 
-  useEffect(()=> {
-    if(climateImpactData?.impacts?.nodes?.length <= 0){
+  useEffect(() => {
+    if (climateImpactData?.impacts?.nodes?.length <= 0) {
       getImpactImage({
         variables: {
           dataTags: "homepage-impact",
         },
       });
     }
-  },[climateImpactData])
+  }, [climateImpactData]);
 
   useEffect(() => {
     if (climateImpactData || impactInspirationData) {
@@ -297,7 +297,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
           (tag: any) => tag?.toLowerCase() === selectedLanguage
         )
       );
-      if(impact?.length <= 0){
+      if (impact?.length <= 0) {
         getImpactImage({
           variables: {
             dataTags: "homepage-impact",
@@ -391,12 +391,15 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   useEffect(() => {
-    if (actionList && !allActionLoading || climateActions && !climateActionLoading) {
-      if(!climateActionLoading && !allActionLoading){
+    if (
+      (actionList && !allActionLoading) ||
+      (climateActions && !climateActionLoading)
+    ) {
+      if (!climateActionLoading && !allActionLoading) {
         setfilterdstatus([]);
         let climateArray = getClimateActionsList(climateActions);
         let array = getActionsList(actionList);
-        if(array?.length > 0){
+        if (array?.length > 0) {
           climateArray?.splice(0, 0, array[0]);
         }
         setfilterdstatus([...climateArray]);
@@ -891,30 +894,41 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   ]);
 
   useEffect(() => {
-    handleNavigation();
+    if (authData?.screenName === "HomeScreen") {
+      (async () => {
+        console.log(JSON.stringify(authData));
+        const userInfo = await AsyncStorage.getItem("USER_INFO");
+        if (!userInfo && authData) {
+          if (
+            authData?.screenName === "HomeScreen" &&
+            filterdstatus?.length > 0
+          ) {
+            global.navigation_tap = authData?.screenName;
+            let actionNotAtHome = false;
+            filterdstatus?.map((item: any) => {
+              if (item?.action?.id === authData?.actionId) {
+                setAfterAuthActionNavigation(true);
+                actionNotAtHome = true;
+              }
+            });
+            if (!actionNotAtHome) {
+              setTrackExist(true);
+            }
+            setAuthData(null);
+          }
+        }
+      })();
+    }
   }, [filterdstatus]);
-
+  useEffect(() => {
+    handleNavigation();
+  }, []);
   const handleNavigation = useCallback(() => {
     (async () => {
+      console.log(JSON.stringify(authData));
       const userInfo = await AsyncStorage.getItem("USER_INFO");
       if (!userInfo && authData) {
         if (
-          authData?.screenName === "HomeScreen" &&
-          filterdstatus?.length > 0
-        ) {
-          global.navigation_tap = authData?.screenName;
-          let actionNotAtHome = false;
-          filterdstatus?.map((item: any) => {
-            if (item?.action?.id === authData?.actionId) {
-              setAfterAuthActionNavigation(true);
-              actionNotAtHome = true;
-            }
-          });
-          if (!actionNotAtHome) {
-            setTrackExist(true);
-          }
-          setAuthData(null);
-        } else if (
           authData?.screenName === "ActionFirstScreen" ||
           authData?.screenName === "PathDiscoverScreen"
         ) {
@@ -926,7 +940,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
         }
       }
     })();
-  }, [filterdstatus, authData]);
+  }, [authData]);
 
   const Close = () => {
     setAnonymousDeepLink(false);
