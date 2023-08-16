@@ -34,6 +34,7 @@ import { useApolloClient } from "@apollo/client";
 import CustomLanguageButton from "./components/CustomLanguageButton";
 import CustomNotificationPreferenceButton from "./components/CustomNotificationPreferenceButton";
 import { CustomerIO } from "customerio-reactnative";
+import * as Notifications from "expo-notifications";
 
 interface Props {
   navigation: any;
@@ -160,6 +161,10 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
     }
     setAuthData(null);
     CustomerIO?.clearIdentify();
+    let token = (await Notifications?.getDevicePushTokenAsync()).data;
+    if (token !== "") {
+      Segment?.cio?.deleteDevice(loggedInUserId, token);
+    }
     AsyncStorage.removeItem("pagination");
     AsyncStorage.removeItem("ADDRESS");
     AsyncStorage.removeItem("USER_ID");
