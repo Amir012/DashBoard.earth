@@ -161,10 +161,15 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
     }
     setAuthData(null);
     CustomerIO?.clearIdentify();
-    let token = (await Notifications?.getDevicePushTokenAsync()).data;
-    if (token !== "") {
-      Segment?.cio?.deleteDevice(loggedInUserId, token);
+    try{
+      if(!__DEV__){
+        let token = (await Notifications?.getDevicePushTokenAsync()).data;
+        if (token !== "") {
+          Segment?.cio?.deleteDevice(loggedInUserId, token);
+        }
+      }
     }
+    catch(error){}
     AsyncStorage.removeItem("pagination");
     AsyncStorage.removeItem("ADDRESS");
     AsyncStorage.removeItem("USER_ID");
