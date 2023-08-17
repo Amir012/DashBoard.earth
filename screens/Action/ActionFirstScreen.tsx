@@ -291,7 +291,7 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
             <Text style={styles.actions}>
               {LanguageTranslation("ACTIONS_PATHS", language)}
             </Text>
-            <Text
+            {/* <Text
               style={styles.seeall}
               onPress={() => {
                 if (anonymousUser) {
@@ -307,7 +307,7 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
               }}
             >
               {LanguageTranslation("HOME_VIEWALL_BUTTON", language)}
-            </Text>
+            </Text> */}
           </View>
           <Text style={styles.details}>
             {LanguageTranslation("ACTIONS_PATHS_DESCRIPTION", language)}

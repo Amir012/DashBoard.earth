@@ -11,6 +11,7 @@ import {
 import { styles } from "./styles";
 import Modal from "react-native-modal";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { default as ProgressImage } from "react-native-image-progress";
 import Button from "components/Button";
 import {
   GET_LANGUAGE_VARIABLES,
@@ -24,8 +25,10 @@ import { useApolloClient, useLazyQuery, useQuery } from "@apollo/client";
 import Swiper from "react-native-swiper";
 import global from "../../services/global";
 import {
+  Climate_Action,
   GET_ALL_ACTIONS,
   GET_ALL_DEFAULT_ACTIONS,
+  GET_Climate_Impact_Image,
   GET_Impact_Images,
   GET_PROGRAM_TRACKS,
   GET_USER_LOCATION,
@@ -46,7 +49,6 @@ import {
   partnerTrackAvaiable,
   UserSavedLocationWithBound,
   afterAuthDataState,
-  locationTypeID,
 } from "services/state";
 import * as Notifications from "expo-notifications";
 import { useSegment } from "hooks/useSegment";
@@ -54,7 +56,6 @@ import { analytics } from "services/analytics";
 import { LanguageTranslation } from "utils/LanguageData";
 import { Image, ScrollView } from "native-base";
 import TreeListComponent from "./TreeListComponent";
-import TagsComponent from "./TagsComponent";
 import Colors from "constants/Colors";
 import { branchLinkFollowed } from "screens/Auth/component/AnalyticsFunction";
 import { ACCESS_TOKEN } from "services/storage";
@@ -71,20 +72,18 @@ import {
 import Constants from "expo-constants";
 import LogRocket from "@logrocket/react-native";
 import DefaultUserModal from "components/DefaultUserModal";
+import { ActivityIndicator } from "react-native-paper";
 interface Props {
   navigation: any;
   route: any;
 }
 const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
-  const setLanguageData = useSetRecoilState(LanguageData);
   const setTrackTypeData = useSetRecoilState(TrackTypeData);
   const setLocationTypeData = useSetRecoilState(LocationTypeData);
   const setObjectTypeData = useSetRecoilState(ObjectTypeData);
   const setLocation = useSetRecoilState(UserSavedLocation);
   const setLocationForBounds = useSetRecoilState(UserSavedBounds);
-  const [programTrackList, setProgramTrackList] = useState([]);
-  const [programTrackEntered, setProgramTrackEntered] = useState(false);
   const IsPartnerTrackAvaiable = useRecoilValue<any>(partnerTrackAvaiable);
   const IsOrganizationJoin = useRecoilValue(organizationJoin);
   const hasBranchDeepLinkValue = useRecoilValue(hasBranchDeepLink);
@@ -94,9 +93,10 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const userSavedLocationWithBound = useRecoilValue<any>(
     UserSavedLocationWithBound
   );
-  const setTypeID = useSetRecoilState(locationTypeID);
-  const typeID = useRecoilValue(locationTypeID);
+  const [AfterAuthActionNavigation, setAfterAuthActionNavigation] =
+    useState(false);
   const [trackExist, setTrackExist] = useState(false);
+  const [filterdstatus, setfilterdstatus] = useState([]);
   const setUserID = useSetRecoilState(LoggedInUserId);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const { Segment } = useSegment();
@@ -109,6 +109,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const setAuthData = useSetRecoilState(afterAuthDataState);
   const [anonymousDeepLink, setAnonymousDeepLink] = useState(false);
   const [anonymousUser, setanonymousUser] = useState<any>();
+  const [neighboorhoodName, setNeighboorhoodName] = useState<any>();
   useEffect(() => {
     (async () => {
       const userInfo = await AsyncStorage.getItem("USER_INFO");
@@ -151,11 +152,16 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   );
 
+  useEffect(() => {
+    next();
+  }, []);
+
   const next = () => {
     if (!!swiperRef) {
       swiperRef.current.scrollBy(1);
     }
   };
+
   const { data: allActionList, loading: allActionLoading } = useQuery(
     GET_ALL_ACTIONS,
     {
@@ -163,18 +169,28 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
       fetchPolicy: "no-cache",
     }
   );
-
-  const { data: allDefaultActionList, loading: allDefaultActionLoading } =
-    useQuery(GET_ALL_DEFAULT_ACTIONS, {
-      variables: { userId: loggedInUserId },
+  const [
+    getClimateAction,
+    { data: climateActions, loading: climateActionLoading },
+  ] = useLazyQuery(Climate_Action, {
+    fetchPolicy: "no-cache",
+  });
+  const { data: allDefaultActionList } = useQuery(GET_ALL_DEFAULT_ACTIONS, {
+    variables: { userId: loggedInUserId },
+    fetchPolicy: "no-cache",
+  });
+  const [getClimateInterest, { data: climateImpactData }] = useLazyQuery(
+    GET_Climate_Impact_Image,
+    {
       fetchPolicy: "no-cache",
-    });
-
-  const { data: InsprationImageData, loading: InsperationImageLoading } =
-    useQuery(GET_Impact_Images, {
-      variables: { dataTags: "homepage-impact" },
+    }
+  );
+  const [getImpactImage, { data: impactInspirationData }] = useLazyQuery(
+    GET_Impact_Images,
+    {
       fetchPolicy: "no-cache",
-    });
+    }
+  );
 
   const { data: locationData, loading: locationLoading } = useQuery(
     GET_USER_LOCATION,
@@ -202,6 +218,58 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   );
 
+  const { data: locationTypeData, loading: locationTypeLoading } = useQuery(
+    USER_LOCATION_TYPE,
+    {
+      fetchPolicy: "network-only",
+    }
+  );
+
+  const [getUserTrack, { data: userTracksData, error: userTracksError }] =
+    useLazyQuery(GET_USER_TRACKS, {
+      fetchPolicy: "network-only",
+    });
+
+  const [trackName, { data: trackNameData, error: TrackNameError }] =
+    useLazyQuery(GET_TRACK_NAME, {
+      fetchPolicy: "network-only",
+    });
+
+  const [
+    getProgramsList,
+    { data: programTrackData, loading: programTrackLoading },
+  ] = useLazyQuery(GET_PROGRAM_TRACKS, {
+    fetchPolicy: "network-only",
+  });
+
+  useEffect(() => {
+    (async () => {
+      let climate_interset: any = await AsyncStorage.getItem(
+        "climiate_interset"
+      );
+      climate_interset = JSON.parse(climate_interset);
+      if (climate_interset?.length > 0) {
+        getClimateInterest({
+          variables: {
+            climateInterest: [climate_interset[0]],
+          },
+        });
+        getClimateAction({
+          variables: {
+            userId: loggedInUserId,
+            climateInterest: [climate_interset[0]],
+          },
+        });
+      } else {
+        getImpactImage({
+          variables: {
+            dataTags: "homepage-impact",
+          },
+        });
+      }
+    })();
+  }, []);
+
   useEffect(() => {
     (async () => {
       const token = await AsyncStorage.getItem(ACCESS_TOKEN);
@@ -211,23 +279,41 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     })();
   }, [objectTypeData]);
 
-  const { data: locationTypeData, loading: locationTypeLoading } = useQuery(
-    USER_LOCATION_TYPE,
-    {
-      fetchPolicy: "network-only",
-    }
-  );
   useEffect(() => {
-    if (!InsperationImageLoading && InsprationImageData) {
-      setImpactImageData(InsprationImageData?.impacts?.nodes);
+    if (climateImpactData?.impacts?.nodes?.length <= 0) {
+      getImpactImage({
+        variables: {
+          dataTags: "homepage-impact",
+        },
+      });
     }
-  }, [InsprationImageData, InsperationImageLoading]);
+  }, [climateImpactData]);
+
+  useEffect(() => {
+    if (climateImpactData || impactInspirationData) {
+      let impactData = impactInspirationData || climateImpactData;
+      let impact = impactData?.impacts?.nodes?.filter((item: any) =>
+        item?.dataTags?.some(
+          (tag: any) => tag?.toLowerCase() === selectedLanguage
+        )
+      );
+      if (impact?.length <= 0) {
+        getImpactImage({
+          variables: {
+            dataTags: "homepage-impact",
+          },
+        });
+      }
+      setImpactImageData([...impact]);
+    }
+  }, [climateImpactData, impactInspirationData]);
 
   useEffect(() => {
     getEventResult(allActionList?.trackActions?.nodes);
   }, [allActionList]);
 
   const [actionList, setActionList] = useState<any>([]);
+
   const getEventResult = (trackActions: any) => {
     let eventArray: any = [];
     let actionsArray: any = [];
@@ -259,27 +345,75 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
       setActionList(trackActions);
     }
   };
-  const [filterdstatus, setfilterdstatus] = useState([]);
-  useEffect(() => {
+
+  const getClimateActionsList = (climateList: any) => {
     let array: any = [];
-    actionList?.map((item: any) => {
-      if (item?.action?.userActions?.nodes?.length > 0) {
-        item?.action?.userActions?.nodes?.filter((data: any) => {
-          if (data?.complete === false) {
+    if (climateActions?.trackActions?.nodes?.length > 0) {
+      climateList?.trackActions?.nodes?.map((item: any) => {
+        if (item?.action?.userActions?.nodes?.length > 0) {
+          item?.action?.userActions?.nodes?.filter((data: any) => {
+            if (data?.complete === false) {
+              if (array?.length < 4) {
+                array.push(item);
+              }
+            } else if (data?.complete === true) {
+              array.pop(item);
+            }
+          });
+        } else {
+          if (array?.length < 4) {
             array.push(item);
-          } else if (data?.complete === true) {
-            array.pop(item);
           }
-        });
-      } else {
-        array.push(item);
-      }
-    });
-    setfilterdstatus([...array]);
-  }, [actionList]);
+        }
+      });
+    }
+    return array;
+  };
+
+  const getActionsList = (actionsList: any) => {
+    let array: any = [];
+    if (actionsList?.length > 0) {
+      actionsList?.map((item: any) => {
+        if (item?.action?.userActions?.nodes?.length > 0) {
+          item?.action?.userActions?.nodes?.filter((data: any) => {
+            if (data?.complete === false) {
+              array.push(item);
+            } else if (data?.complete === true) {
+              array.pop(item);
+            }
+          });
+        } else {
+          array.push(item);
+        }
+      });
+    }
+    return array;
+  };
+
   useEffect(() => {
-    setUserID(loggedInUserId);
+    if (
+      (actionList && !allActionLoading) ||
+      (climateActions && !climateActionLoading)
+    ) {
+      if (!climateActionLoading && !allActionLoading) {
+        setfilterdstatus([]);
+        let climateArray = getClimateActionsList(climateActions);
+        let array = getActionsList(actionList);
+        if (array?.length > 0) {
+          climateArray?.splice(0, 0, array[0]);
+        }
+        setfilterdstatus([...climateArray]);
+      }
+    }
+  }, [actionList, climateActions, climateActionLoading]);
+
+  useEffect(() => {
     (async () => {
+      setUserID(loggedInUserId);
+      const neighboorhood_name = await AsyncStorage.getItem(
+        "neighbourhood_name"
+      );
+      setNeighboorhoodName(neighboorhood_name);
       const selectedLanguage = await AsyncStorage.getItem("Language");
       if (selectedLanguage) {
         setSelectedLanguage(selectedLanguage);
@@ -289,12 +423,6 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
       }
     })();
   }, []);
-
-  useEffect(() => {
-    if (languageData && !languageLoading) {
-      setLanguageData(languageData);
-    }
-  }, [languageData, languageLoading]);
 
   useEffect(() => {
     if (trackTypeData && !trackTypeLoading) {
@@ -336,101 +464,6 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   }, [locationData, locationLoading]);
 
-  const handleNavigationSeeALl = () => {
-    global.modal_previous_screen = "Action_tab";
-    navigation.navigate("ActionFirstScreen");
-  };
-
-  const onPress = (item: any) => {
-    global.navigation_tap = "HomeScreen";
-    navigation.navigate("ActionFirstScreen", { idValue: item });
-    analytics.track("filter_pressed_home_screen", {
-      filter_name: item,
-      filter_screen: "home_tab",
-    });
-    analytics?.getPeople()?.set({
-      filter_name: item,
-      filter_screen: "home_tab",
-    });
-    Segment?.cio?.track(loggedInUserId, {
-      name: "filter_pressed_home_screen",
-      data: {
-        filter_name: item,
-        filter_screen: "home_tab",
-      },
-    });
-    Segment?.cio?.identify(loggedInUserId, {
-      filter_name: item,
-      filter_screen: "home_tab",
-      email: loggedInUserEmail,
-    });
-  };
-
-  const [getUserTrack, { data: userTracksData, error: userTracksError }] =
-    useLazyQuery(GET_USER_TRACKS, {
-      fetchPolicy: "network-only",
-    });
-
-  const [trackName, { data: trackNameData, error: TrackNameError }] =
-    useLazyQuery(GET_TRACK_NAME, {
-      fetchPolicy: "network-only",
-    });
-
-  const { data: programTrackData, loading: programTrackLoading } = useQuery(
-    GET_PROGRAM_TRACKS,
-    {
-      variables: {
-        userId: loggedInUserId,
-        location: {
-          type: "Point",
-          coordinates: userSavedLocationWithBound?.userSettings?.nodes[0]
-            ?.location?.geojson?.coordinates || [0, 0],
-        },
-      },
-      fetchPolicy: "network-only",
-    }
-  );
-
-  const setProgramTrackListFun = () => {
-    let completeData: any = [];
-    const trackIds = [
-      ...new Set(
-        programTrackData?.userTracks?.nodes?.map((item: any) => item?.trackId)
-      ),
-    ];
-    for (let i = 0; i < trackIds?.length; i++) {
-      const idExist = programTrackData?.tracks?.nodes.find(
-        (item: any) => trackIds[i] === item?.id
-      );
-      if (idExist) {
-        let trackData;
-        programTrackData?.tracks?.nodes?.map((item: any) => {
-          if (trackIds[i] === item?.id) {
-            trackData = item;
-          }
-        });
-        let existData = programTrackData?.tracks?.nodes?.find(
-          (item: any) => trackIds[i] === item?.id
-        );
-
-        completeData.push({
-          track: trackData,
-          ...existData,
-          userActions: programTrackData?.userActions,
-          completedUserActions: programTrackData?.completedUserActions,
-        });
-      }
-    }
-    setProgramTrackList([...completeData]);
-    setProgramTrackEntered(true);
-  };
-
-  useEffect(() => {
-    if (programTrackData && !programTrackLoading) {
-      setProgramTrackListFun();
-    }
-  }, [programTrackData, programTrackLoading]);
-
   useEffect(() => {
     if (hasBranchDeepLinkValue === false) {
       (async () => {
@@ -447,6 +480,18 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
         }
         let trackIdIS = ParamsList?.trackId;
         if (ParamsList?.trackId || ParamsList?.orgHomePage) {
+          if (ParamsList?.trackId) {
+            getProgramsList({
+              variables: {
+                userId: loggedInUserId,
+                location: {
+                  type: "Point",
+                  coordinates: userSavedLocationWithBound?.userSettings
+                    ?.nodes[0]?.location?.geojson?.coordinates || [0, 0],
+                },
+              },
+            });
+          }
           await getUserTrack({ variables: { userId: loggedInUserId } });
           await trackName({ variables: { trackId: trackIdIS } });
         }
@@ -478,11 +523,6 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     });
   };
 
-  const matchedNodes = impactImageData.filter((impactImageData) =>
-    impactImageData?.dataTags?.some(
-      (tag) => tag?.toLowerCase() === selectedLanguage
-    )
-  );
   const unavialablePathAnalytic = (trackName: any) => {
     analytics.track("unavailable_path_message_from_deep_link", {
       track_name: trackName,
@@ -581,10 +621,24 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     })();
   }, [userData]);
 
+  useEffect(() => {
+    (async () => {
+      let permission = await Notifications?.getPermissionsAsync();
+      let asyncPermission = await AsyncStorage.getItem(
+        "notification_permission"
+      );
+      if (permission?.status === "granted" && asyncPermission !== "granted") {
+        await AsyncStorage.setItem(
+          "notification_permission",
+          permission?.status
+        );
+        pushDeviceToken(permission);
+      }
+    })();
+  }, []);
+
   const notificationPrompt = async () => {
     let permission: any;
-    let token: any = "";
-    let platform: any = Platform.OS;
     global.onBoardingNotification = false;
     try {
       permission = await Notifications?.requestPermissionsAsync();
@@ -594,6 +648,12 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
           value: "com.dbe.dashboardearth.v2",
         },
       ];
+      if (permission?.status !== "granted") {
+        await AsyncStorage.setItem(
+          "notification_permission",
+          permission?.status
+        );
+      }
       if (permission?.status !== "granted" && Platform.OS === "android") {
         Alert.alert(
           "Notification Alert!",
@@ -614,6 +674,12 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
         permission = await Notifications?.getPermissionsAsync();
       }
     } catch (error) {}
+    pushDeviceToken(permission);
+  };
+
+  const pushDeviceToken = async (permission: any) => {
+    let token: any = "";
+    let platform: any = Platform.OS;
     if (permission?.status === "granted") {
       analytics.track("notification_settings", {
         notifications_settings: "yes",
@@ -733,8 +799,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
       } else if (
         !IsOrganizationJoin &&
         IsPartnerTrackAvaiable &&
-        programTrackEntered &&
-        programTrackList?.length >= 0 &&
+        programTrackData?.tracks?.nodes?.length > 0 &&
         userTracksData &&
         trackNameData
       ) {
@@ -822,34 +887,48 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   }, [
     userTracksData,
     trackNameData,
+    programTrackData,
     userTracksError,
     TrackNameError,
-    programTrackEntered,
     allDefaultActionList,
   ]);
-  const [AfterAuthActionNavigation, setAfterAuthActionNavigation] =
-    useState(false);
+
+  useEffect(() => {
+    if (authData?.screenName === "HomeScreen") {
+      (async () => {
+        console.log(JSON.stringify(authData));
+        const userInfo = await AsyncStorage.getItem("USER_INFO");
+        if (!userInfo && authData) {
+          if (
+            authData?.screenName === "HomeScreen" &&
+            filterdstatus?.length > 0
+          ) {
+            global.navigation_tap = authData?.screenName;
+            let actionNotAtHome = false;
+            filterdstatus?.map((item: any) => {
+              if (item?.action?.id === authData?.actionId) {
+                setAfterAuthActionNavigation(true);
+                actionNotAtHome = true;
+              }
+            });
+            if (!actionNotAtHome) {
+              setTrackExist(true);
+            }
+            setAuthData(null);
+          }
+        }
+      })();
+    }
+  }, [filterdstatus]);
+  useEffect(() => {
+    handleNavigation();
+  }, []);
   const handleNavigation = useCallback(() => {
     (async () => {
+      console.log(JSON.stringify(authData));
       const userInfo = await AsyncStorage.getItem("USER_INFO");
       if (!userInfo && authData) {
         if (
-          authData?.screenName === "HomeScreen" &&
-          filterdstatus?.length > 0
-        ) {
-          global.navigation_tap = authData?.screenName;
-          let actionNotAtHome = false;
-          filterdstatus?.map((item: any) => {
-            if (item?.action?.id === authData?.actionId) {
-              setAfterAuthActionNavigation(true);
-              actionNotAtHome = true;
-            }
-          });
-          if (!actionNotAtHome) {
-            setTrackExist(true);
-          }
-          setAuthData(null);
-        } else if (
           authData?.screenName === "ActionFirstScreen" ||
           authData?.screenName === "PathDiscoverScreen"
         ) {
@@ -861,83 +940,78 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
         }
       }
     })();
-  }, [filterdstatus, authData]);
+  }, [authData]);
 
-  useFocusEffect(handleNavigation);
   const Close = () => {
     setAnonymousDeepLink(false);
     SetBranchDeepLink(true);
-    // setmeTabModal(false);
   };
+
   return (
     <View style={styles.morePathMain}>
-      <View style={{ marginTop: 35 }}>
-        <ScrollView showsVerticalScrollIndicator={false} ref={scrollRef}>
+      <View style={{ marginTop: "8%" }}>
+        <ScrollView
+          style={{
+            paddingTop: "8%",
+          }}
+          showsVerticalScrollIndicator={false}
+          ref={scrollRef}
+        >
           <View style={styles.HomeContainer}>
             <Text style={styles.featured} numberOfLines={1}>
-              {LanguageTranslation("HOME_FEATURED", language)}
+              {neighboorhoodName
+                ? LanguageTranslation("HOME_ACTIONS_FOR_YOU", language) ||
+                  "Action for you in"
+                : "Recommended Actions"}
             </Text>
-            <Text
-              style={styles.seeall}
-              onPress={() => handleNavigationSeeALl()}
-            >
-              {LanguageTranslation("HOME_VIEWALL_BUTTON", language)}
-            </Text>
+            {neighboorhoodName ? (
+              <Text style={styles.seeall}>{neighboorhoodName}</Text>
+            ) : null}
           </View>
           <TreeListComponent
             home={true}
-            allActionLoading={allActionLoading}
+            allActionLoading={allActionLoading || climateActionLoading}
             tracksList={filterdstatus}
             navigation={navigation}
             screen={"HomeScreen"}
             afterAuthActionNavigation={AfterAuthActionNavigation}
           />
-
           <Text style={styles.Impact} numberOfLines={1}>
             {LanguageTranslation("HOME_IMPACT", language)}
           </Text>
           <Swiper
             ref={swiperRef}
-            paginationStyle={{ marginTop: 50 }}
-            activeDotColor={Colors.accentCoral}
-            dotColor={"#999999"}
-            activeDotStyle={{
-              backgroundColor: Colors.accentCoral,
-              height: 11,
-              width: 11,
-              borderRadius: 20,
-            }}
-            height={245}
             autoplay={true}
             autoplayTimeout={5}
+            key={impactImageData?.length}
+            paginationStyle={{ marginTop: 60 }}
+            activeDotColor={Colors.accentCoral}
+            dotColor={"#999999"}
+            dotStyle={{ marginTop: -50 }}
+            activeDotStyle={styles.activeDotStyle}
+            height={305}
           >
-            {matchedNodes.map((item) => {
+            {impactImageData?.map((item) => {
               return (
-                <TouchableOpacity onPress={() => next()}>
-                  <Image
-                    style={styles.socialImg}
-                    alt="data"
-                    height={180}
-                    width={180}
-                    source={{ uri: item?.image?.url }}
-                  />
+                <TouchableOpacity
+                  onPress={() => next()}
+                  style={[styles.elevation]}
+                >
+                  <View style={styles.card}>
+                    <ProgressImage
+                      renderIndicator={() => (
+                        <ActivityIndicator color={Colors.boldGreenGround} />
+                      )}
+                      resizeMode={"stretch"}
+                      style={styles.socialImg}
+                      source={{ uri: item?.image?.url }}
+                      borderRadius={20}
+                    />
+                  </View>
                 </TouchableOpacity>
               );
             })}
           </Swiper>
-
-          <View>
-            <Text style={styles.explore}>
-              {LanguageTranslation("HOME_EXPLORE", language)}
-            </Text>
-            <View>
-              <TagsComponent
-                onPress={onPress}
-                dataTagsList={[]}
-                navigation={navigation}
-              />
-            </View>
-          </View>
         </ScrollView>
       </View>
       <DefaultUserModal

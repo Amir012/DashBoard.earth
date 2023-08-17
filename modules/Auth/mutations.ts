@@ -10,7 +10,27 @@ export const REGISTER = gql`
     }
   }
 `;
-
+export const Create_User_Characteristic = gql`
+  mutation createUserCharacteristic(
+    $userId: UUID!
+    $climateInterest: [ClimateInterest]
+  ) {
+    createUserCharacteristic(
+      input: {
+        userCharacteristic: {
+          userId: $userId
+          climateInterest: $climateInterest
+        }
+      }
+    ) {
+      userCharacteristic {
+        id
+        userId
+        climateInterest
+      }
+    }
+  }
+`;
 export const UPDATE_USER_PROFILE_DATA = gql`
   mutation UserSettings(
     $userSettingId: UUID!
@@ -131,35 +151,35 @@ export const UPDATE_USER = gql`
 `;
 
 export const CREATE_USER_SETTINGS_AND_PROFILE = gql`
-mutation CreateUserSettings(
-  $userId: UUID!
-  $displayName: String!
-  $firstName: String!
-  $lastName: String!
-  $location: GeoJSON
-) {
-  createUserSetting(
-    input: {
-      userSetting: {
-        firstName: $firstName
-        lastName: $lastName
-        userId: $userId
-        location: $location
+  mutation CreateUserSettings(
+    $userId: UUID!
+    $displayName: String!
+    $firstName: String!
+    $lastName: String!
+    $location: GeoJSON
+  ) {
+    createUserSetting(
+      input: {
+        userSetting: {
+          firstName: $firstName
+          lastName: $lastName
+          userId: $userId
+          location: $location
+        }
+      }
+    ) {
+      clientMutationId
+      userSetting {
+        id
       }
     }
-  ) {
-    clientMutationId
-    userSetting {
-      id
+    createUserProfile(input: { userProfile: { userId: $userId } }) {
+      clientMutationId
+    }
+    updateUser(input: { patch: { displayName: $displayName }, id: $userId }) {
+      clientMutationId
     }
   }
-  createUserProfile(input: { userProfile: { userId: $userId } }) {
-    clientMutationId
-  }
-  updateUser(input: { patch: { displayName: $displayName }, id: $userId }) {
-    clientMutationId
-  }
-}
 `;
 
 export const FORGOT_PASWORD = gql`

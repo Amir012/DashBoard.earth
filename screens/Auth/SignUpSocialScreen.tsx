@@ -8,6 +8,7 @@ import {
   TouchableOpacity,
   ImageBackground,
   Dimensions,
+  Alert,
 } from "react-native";
 import LogRocket from "@logrocket/react-native";
 import Colors from "constants/Colors";
@@ -37,9 +38,11 @@ import global from "../../services/global";
 import {
   CREATE_USER_SETTINGS_AND_PROFILE,
   CURRENT_USER_DISPLAY_NAME,
+  Create_User_Characteristic,
   GET_USER_ADDRESS,
   IS_LOGGED_IN,
   LoginResponse,
+  RegisterResponse,
   SOCIAL_LOGIN,
   SOCIAL_LOGIN_NEW,
   USER_ID,
@@ -47,7 +50,11 @@ import {
 import { useApolloClient, useLazyQuery, useMutation } from "@apollo/client";
 import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
-import { CREATE_MEMBERSHIP_MUTATION, CREATE_USER_LOCATION, GET_ORGANIZATION } from "modules/Actions";
+import {
+  CREATE_MEMBERSHIP_MUTATION,
+  CREATE_USER_LOCATION,
+  GET_ORGANIZATION,
+} from "modules/Actions";
 import { ACCESS_TOKEN } from "services/storage";
 import CustomeLoadingButton from "components/CustomeLoadingButton";
 import {
@@ -129,7 +136,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
     socialRegister,
     { data: SocialResponse, error: socialLoginError },
   ]: any = useMutation<LoginResponse>(SOCIAL_LOGIN_NEW);
-
+  const [charactertistic] = useMutation(Create_User_Characteristic);
   const [userAddress, { data: userAddressData, error: userAddressError }] =
     useLazyQuery(GET_USER_ADDRESS, {
       fetchPolicy: "network-only",
@@ -488,11 +495,11 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
             const displayName = `${firstName} ${lastName
               ?.charAt(0)
               ?.toUpperCase()}`;
-              let location = await AsyncStorage.getItem("LOCATION");
-              location = JSON.parse(location);
-              let typeId = locationTypeData?.find(
-                (locationType: any) => locationType?.name === "home"
-              );
+            let location = await AsyncStorage.getItem("LOCATION");
+            location = JSON.parse(location);
+            let typeId = locationTypeData?.find(
+              (locationType: any) => locationType?.name === "home"
+            );
             await createUserSettings({
               variables: {
                 userId,
@@ -512,6 +519,17 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
                 last_name: lastName,
                 $email: userEmail,
                 date: new Date().toDateString(),
+              });
+              let climate_interset: any = await AsyncStorage.getItem(
+                "climiate_interset"
+              );
+              climate_interset = JSON.parse(climate_interset);
+
+              await charactertistic({
+                variables: {
+                  userId: userId,
+                  climateInterest: climate_interset,
+                },
               });
               if (typeId) {
                 await createUserLocation({
@@ -543,15 +561,15 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
             });
           }
         } else {
-            LogRocket.identify(userData?.getCurrentUser?.id, {
-              name: userData?.getCurrentUser?.userSetting?.firstName,
-              email: email,
-            });
-            await AsyncStorage.setItem("ADDRESS", "false");
-            navigation.reset({
-              index: 0,
-              routes: [{ name: "Root" }],
-            });
+          LogRocket.identify(userData?.getCurrentUser?.id, {
+            name: userData?.getCurrentUser?.userSetting?.firstName,
+            email: email,
+          });
+          await AsyncStorage.setItem("ADDRESS", "false");
+          navigation.reset({
+            index: 0,
+            routes: [{ name: "Root" }],
+          });
         }
       }
     })();

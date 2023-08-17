@@ -50,9 +50,9 @@ const TreeListComponent: React.FC<Props> = ({
   const authData = useRecoilValue(afterAuthDataState);
   useEffect(() => {
     if (afterAuthActionNavigation && authData) {
-      handleNavigation(authData)
+      handleNavigation(authData);
     }
-  })
+  });
   const handleNavigation = (item: any) => {
     setTrackId(item?.trackId);
     setUserAction(true);
@@ -70,16 +70,16 @@ const TreeListComponent: React.FC<Props> = ({
       navigation_screen: screen,
     });
   };
-  const getCompletorUser = (item: any) => {
-    if (item?.action?.allUserActions?.nodes?.length > 0) {
-      let array: any = [];
-      item?.action?.allUserActions?.nodes?.map((a: any) => {
-        array.push({ ...a.user, id: a.id });
-      });
-      return array;
-    }
-    return null;
-  };
+  // const getCompletorUser = (item: any) => {
+  //   if (item?.action?.allUserActions?.nodes?.length > 0) {
+  //     let array: any = [];
+  //     item?.action?.allUserActions?.nodes?.map((a: any) => {
+  //       array.push({ ...a.user, id: a.id });
+  //     });
+  //     return array;
+  //   }
+  //   return null;
+  // };
   const getStatusForAction = (useractionsData: any) => {
     let index = 0;
     if (
@@ -258,24 +258,26 @@ const TreeListComponent: React.FC<Props> = ({
       );
     } else {
       return (
-        <View style={styles.emptyListViewHome}>
-          <Text style={styles.emptylisttextHome}>
-            {LanguageTranslation(
-              "FEATURED_ACTION_SCREEN_EMPTY_STATE",
-              language
-            )}
-          </Text>
-          <Button
-            style={styles.congratsBtn}
-            label={LanguageTranslation(
-              "FEATURED_ACTION_SCREEN_EMPTY_STATE_EXPLORE",
-              language
-            )}
-            labelStyle={styles.ActionExplorebtn}
-            onPress={() => {
-              navigation.navigate("ActionFirstScreen");
-            }}
-          />
+        <View style={styles.emptyListContainer}>
+          <View style={styles.emptyListViewHome}>
+            <Text style={styles.emptylisttextHome}>
+              {LanguageTranslation(
+                "FEATURED_ACTION_SCREEN_EMPTY_STATE",
+                language
+              )}
+            </Text>
+            <Button
+              style={styles.congratsBtn}
+              label={LanguageTranslation(
+                "FEATURED_ACTION_SCREEN_EMPTY_STATE_EXPLORE",
+                language
+              )}
+              labelStyle={styles.ActionExplorebtn}
+              onPress={() => {
+                navigation.navigate("ActionFirstScreen");
+              }}
+            />
+          </View>
         </View>
       );
     }
@@ -299,18 +301,18 @@ const TreeListComponent: React.FC<Props> = ({
           data={tracksList || []}
           ListEmptyComponent={isempty}
           bounces={false}
-          contentContainerStyle={{ paddingHorizontal: 22 }}
+          contentContainerStyle={styles.actionList}
           keyExtractor={(item: { id: string }) => item?.id}
           showsHorizontalScrollIndicator={false}
           renderItem={({ item }: any) => (
             <>
               {item?.action ? (
                 <TouchableOpacity
-                  style={{ marginHorizontal: 10 }}
+                  style={styles.Card_container}
                   onPress={() => handleNavigation(item)}
                 >
                   <View
-                    style={[styles.morePathMainContainer, { borderRadius: 9 }]}
+                    style={styles.morePathMainContainer}
                   >
                     <ProgressImage
                       renderIndicator={() => (
@@ -320,7 +322,8 @@ const TreeListComponent: React.FC<Props> = ({
                       source={{
                         uri: item?.action?.photo?.url,
                       }}
-                      borderRadius={9}
+                      borderTopLeftRadius={10}
+                      borderTopRightRadius={10}
                     />
                     <View
                       style={{
@@ -345,7 +348,7 @@ const TreeListComponent: React.FC<Props> = ({
                         </Text>
                       </View>
                     ) : null}
-                    {getCompletorUser(item) ? (
+                    {/* {getCompletorUser(item) ? (
                       <View style={styles.programActionTop}>
                         {item?.action?.timeRequired === null ||
                         (item?.action?.timeRequired?.hours === 0 &&
@@ -365,16 +368,17 @@ const TreeListComponent: React.FC<Props> = ({
                           />
                         )}
                       </View>
-                    ) : null}
+                    ) : null} */}
                     <Text style={styles.morePathTitle} numberOfLines={2}>
                       {item?.action?.localeStrings?.title}
                     </Text>
                     <RegularText
                       style={[
-                        Typography.Bodyregular,
+                        Typography.Bodybold,
                         {
                           marginTop: 10,
-                          paddingHorizontal: 25,
+                          paddingLeft: 17,
+                          paddingRight: 5,
                           color: Colors.white,
                         },
                       ]}

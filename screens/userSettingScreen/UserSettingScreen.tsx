@@ -33,6 +33,8 @@ import RegularText from "components/RegularText";
 import { useApolloClient } from "@apollo/client";
 import CustomLanguageButton from "./components/CustomLanguageButton";
 import CustomNotificationPreferenceButton from "./components/CustomNotificationPreferenceButton";
+import { CustomerIO } from "customerio-reactnative";
+import * as Notifications from "expo-notifications";
 
 interface Props {
   navigation: any;
@@ -158,6 +160,16 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
       });
     }
     setAuthData(null);
+    CustomerIO?.clearIdentify();
+    try{
+      if(!__DEV__){
+        let token = (await Notifications?.getDevicePushTokenAsync()).data;
+        if (token !== "") {
+          Segment?.cio?.deleteDevice(loggedInUserId, token);
+        }
+      }
+    }
+    catch(error){}
     AsyncStorage.removeItem("pagination");
     AsyncStorage.removeItem("ADDRESS");
     AsyncStorage.removeItem("USER_ID");
@@ -173,10 +185,10 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
       BranchParams();
       // Bounds();
       analytics.reset();
-      
+
       navigation.reset({
         index: 0,
-        routes: [{ name: "AnonymousLogin" }],
+        routes: [{ name: "Loading" }],
       });
     });
   };

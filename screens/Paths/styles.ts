@@ -110,6 +110,10 @@ export const styles = StyleSheet.create({
     borderRadius: 44,
     height: 44
   },
+  buttonLabel: {
+    color: Colors.primaryGround900,
+    textTransform: "none",
+  },
 
   // Program Congrats
   congratsMain: {

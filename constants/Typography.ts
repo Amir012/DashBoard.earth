@@ -14,6 +14,11 @@ export default {
     fontFamily: "gilroy-bold",
     lineHeight: 17,
   },
+  NotLA: {
+    fontSize: 16,
+    fontFamily: "gilroy-bold",
+    lineHeight: 20,
+  },
   markDownText: {
     fontSize: 16,
     fontFamily: "Lato_400Regular",
@@ -24,10 +29,15 @@ export default {
     fontFamily: "Lato_700Bold",
     lineHeight: 13,
   },
+  terms_condition: {
+    fontSize: 10,
+    fontFamily: "gilroy-bold",
+    lineHeight: 12,
+  },
   HomeScreen_seeall: {
-    fontSize: 14,
-    fontFamily: "Lato_700Bold",
-    lineHeight: 17,
+    fontSize: 22,
+    fontFamily: "gilroy-bold",
+    lineHeight: 21,
   },
   hyperLinkSmall: {
     fontSize: 16,
@@ -64,6 +74,7 @@ export default {
     fontFamily: "Lato_400Regular",
     lineHeight: 17,
   },
+
   BodyregularEmptyState: {
     fontSize: 17,
     fontFamily: "Lato_400Regular",
@@ -93,6 +104,11 @@ export default {
     fontSize: 24,
     fontFamily: "gilroy-bold",
     lineHeight: 23,
+  },
+  HomeScreen_location_heading: {
+    fontSize: 28,
+    fontFamily: "gilroy-bold",
+    lineHeight: 21,
   },
   Actiontitles: {
     fontSize: 18,

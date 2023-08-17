@@ -177,8 +177,8 @@ export default function BottomTabNavigator({ navigation }) {
                   styles.bottomSheetLabel,
                 ]}
               >{`${
-                LanguageTranslation("NAVBAR_ACTIONS_BUTTON", language) ||
-                "Actions"
+                LanguageTranslation("NAVBAR_EXPLORE_BUTTON", language) ||
+                "Explore"
               }`}</Text>
             ),
             tabBarHideOnKeyboard: true,

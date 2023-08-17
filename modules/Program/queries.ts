@@ -1322,7 +1322,9 @@ export const GET_SINGLE_ACTION_NAME = gql`
 
 export const GET_LOCAL_PARTNERS_DATA = gql`
   query LocalPartnersData($userId: UUID!, $location: GeoJSON) {
-    organizationProfiles {
+    organizationProfiles(
+      filter: { id: { notEqualTo: "dc93ceff-9f37-434a-9eca-d4c39bff7933" } }
+    ) {
       totalCount
       nodes {
         id
@@ -1996,7 +1998,119 @@ export const GET_ALL_ACTIONS = gql`
     }
   }
 `;
-
+export const Climate_Action = gql`
+  query getAllClimateAction(
+    $userId: UUID
+    $climateInterest: [ClimateInterest!]
+  ) {
+    trackActions(
+      filter: { climateInterest: { in: $climateInterest } }
+      orderBy: FEATURED_ORDER_ASC
+      condition: { hideFromSearch: false }
+    ) {
+      totalCount
+      nodes {
+        id
+        climateInterest
+        trackId
+        track {
+          name
+        }
+        actionId
+        action {
+          selfVerifiable
+          startDate
+          endDate
+          tags
+          title
+          id
+          callToAction
+          dataTags
+          allUserActions: userActions(
+            orderBy: UPDATED_AT_DESC
+            condition: { verified: true }
+          ) {
+            totalCount
+            nodes {
+              id
+              user {
+                id
+                displayName
+                profilePicture
+                userSetting {
+                  zip
+                }
+              }
+              action {
+                title
+              }
+              complete
+              actionStarted
+              updatedAt
+            }
+          }
+          userActions(
+            first: 2
+            orderBy: UPDATED_AT_DESC
+            condition: { userId: $userId }
+          ) {
+            totalCount
+            nodes {
+              id
+              user {
+                id
+                displayName
+                profilePicture
+                userSetting {
+                  zip
+                }
+              }
+              action {
+                title
+                selfVerifiable
+              }
+              verified
+              complete
+              rejected
+              actionStarted
+              updatedAt
+            }
+          }
+          id
+          name
+          localeStrings {
+            description
+            discoveryDescription
+            name
+            title
+            callToAction
+            activityFeedText
+          }
+          photo
+          timeRequired {
+            minutes
+            hours
+          }
+        }
+        dataTags
+      }
+    }
+  }
+`;
+export const GET_Climate_Impact_Image = gql`
+  query getClimateImpactImage($climateInterest: [ClimateInterest!]) {
+    impacts(
+      orderBy: FEED_ORDER_ASC
+      filter: { climateInterest: { in: $climateInterest } }
+    ) {
+      nodes {
+        image
+        feedOrder
+        dataTags
+      }
+    }
+  }
+`;
 export const GET_Impact_Images = gql`
   query getImpactImage {
     impacts(
@@ -2014,10 +2128,7 @@ export const GET_Impact_Images = gql`
 
 export const GET_PATH_PREVIEW_TRACK = gql`
   query pathPreview($trackId: UUID!, $userId: UUID!) {
-    userTracks(
-      condition: { userId: $userId }
-      orderBy: UPDATED_BY_ASC
-    ) {
+    userTracks(condition: { userId: $userId }, orderBy: UPDATED_BY_ASC) {
       totalCount
       nodes {
         trackId
