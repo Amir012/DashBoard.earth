@@ -896,7 +896,6 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   useEffect(() => {
     if (authData?.screenName === "HomeScreen") {
       (async () => {
-        console.log(JSON.stringify(authData));
         const userInfo = await AsyncStorage.getItem("USER_INFO");
         if (!userInfo && authData) {
           if (
