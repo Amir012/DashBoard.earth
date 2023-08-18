@@ -37,12 +37,28 @@ const DefaultCongratsScreen: React.FC<Props> = ({ route, navigation }) => {
           navigation.replace("Root", {
             screen: global.navigation_tap,
           });
-        } else if (global.navigation_tap === "LocalPartners") {
+        } else if (global.navigation_tap === "LocalPartners" && global.Programsdetail_navigation==="") {
           navigation.navigate(global.navigation_tap);
           global.meTabClicked = true;
         } else if (global.navigation_tap === "ActionFirstScreen") {
+          if(global.Programsdetail_navigation==="ProgramsDetail"){
+            global.Programsdetail_navigation = "";
+            navigation.replace("Root", {
+              screen: "Me",
+              params: {
+                screen: "ProgramsDetail",
+                params: {
+                  trackId: trackId,
+                  ownerId: orgId,
+                  trackItem: "",
+                },
+              },
+            });
+          }
+         else{
           navigation.navigate(global.navigation_tap);
           global.meTabClicked = true;
+         }
         } else if (
           global.navigation_tap === "PathDiscoverScreen" ||
           global.Programsdetail_navigation === "ProgramsDetail"

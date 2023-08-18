@@ -925,7 +925,6 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   }, []);
   const handleNavigation = useCallback(() => {
     (async () => {
-      console.log(JSON.stringify(authData));
       const userInfo = await AsyncStorage.getItem("USER_INFO");
       if (!userInfo && authData) {
         if (
