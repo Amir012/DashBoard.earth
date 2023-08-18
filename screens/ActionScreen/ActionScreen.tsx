@@ -229,7 +229,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const [actionDetailQuery, { data, loading, error }] = useLazyQuery(
     ACTION_DETAILS,
     {
-      fetchPolicy: "network-only",
+      fetchPolicy: "no-cache",
     }
   );
 
@@ -383,6 +383,9 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   });
 
   useEffect(() => {
+    if(InCompleteuserActionsLoading){
+      setLoadingModal(true);
+    }
     if (!InCompleteuserActionsLoading && InCompleteuserActionsData) {
       if (InCompleteuserActionsData?.userActions?.nodes?.length > 0) {
         setuserActionId(InCompleteuserActionsData?.userActions?.nodes[0].id);
@@ -1113,7 +1116,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         onPressSave={handlePressSave}
         onPressShare={handlePressShare}
       />
-      {loadingModal ? (
+      {loading || loadingModal ? (
         <ActivityIndicator
           style={{ flex: 1 }}
           color={Colors.boldGreenGround}
