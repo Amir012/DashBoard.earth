@@ -152,7 +152,6 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
           }
         }
       );
-      console.log("array", array[0]?.photo);
 
       array.sort(function (a: any, b: any) {
         return a?.feedOrder - b?.feedOrder;
