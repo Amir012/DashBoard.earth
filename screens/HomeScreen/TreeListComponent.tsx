@@ -291,10 +291,12 @@ const TreeListComponent: React.FC<Props> = ({
   return (
     <View>
       {allActionLoading ? (
-        <ActivityIndicator
+       <View style={styles.loaderContainer}>
+         <ActivityIndicator
           color={Colors.boldGreenGround}
           style={{ paddingTop: 15 }}
         />
+       </View>
       ) : (
         <FlatList
           horizontal

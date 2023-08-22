@@ -18,6 +18,12 @@ export const styles = StyleSheet.create({
     left: 4,
     width: 70,
   },
+  loaderContainer: {
+    height: 260,
+    width: 260,
+    alignSelf: "center",
+    justifyContent: "center",
+  },
   congratsBtn: {
     backgroundColor: Colors.activeButtonColor,
     marginTop: 25,
@@ -49,7 +55,7 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 15,
   },
   actionList: {
-    paddingHorizontal: 15, 
+    paddingHorizontal: 15,
     justifyContent:'center',
     marginBottom: 10 
   },
@@ -199,13 +205,13 @@ export const styles = StyleSheet.create({
     resizeMode: "stretch",
   },
   // testing'
-  heading: {  
-    fontSize: 18,  
+  heading: {
+    fontSize: 18,
     fontWeight: '600',  
-    marginBottom: 13,  
-  },  
-  card: {  
-    borderRadius: 20,  
+    marginBottom: 13,
+  },
+  card: {
+    borderRadius: 20,
     width: '100%',
   },
   shadowProp: {
@@ -225,7 +231,7 @@ export const styles = StyleSheet.create({
     marginHorizontal: 25,
     borderRadius: 15,
     alignItems:'center',
-  },  
+  },
   /////
   backButton: {
     marginTop: 29,
