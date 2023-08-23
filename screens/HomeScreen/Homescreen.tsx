@@ -407,24 +407,23 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   }, [actionList, climateActions, climateActionLoading]);
 
-  useFocusEffect(
-    React.useCallback(() => {
-      (async () => {
-        setUserID(loggedInUserId);
-        const neighboorhood_name = await AsyncStorage.getItem(
-          "neighbourhood_name"
-        );
-        setNeighboorhoodName(neighboorhood_name);
-        const selectedLanguage = await AsyncStorage.getItem("Language");
-        if (selectedLanguage) {
-          setSelectedLanguage(selectedLanguage);
-          userLanguage({
-            variables: { langCode: selectedLanguage },
-          });
-        }
-      })();
-    }, [])
-  );
+  useEffect(() => {
+    (async () => {
+      setUserID(loggedInUserId);
+      const neighboorhood_name = await AsyncStorage.getItem(
+        "neighbourhood_name"
+      );
+      setNeighboorhoodName(neighboorhood_name);
+      const selectedLanguage = await AsyncStorage.getItem("Language");
+      if (selectedLanguage) {
+        setSelectedLanguage(selectedLanguage);
+        userLanguage({
+          variables: { langCode: selectedLanguage },
+        });
+      }
+    })();
+  }, []);
+
   useEffect(() => {
     if (trackTypeData && !trackTypeLoading) {
       var careData = trackTypeData?.trackTypes?.nodes?.find(

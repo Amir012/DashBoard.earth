@@ -628,6 +628,7 @@ export const userIntrestStyle = StyleSheet.create({
     color: Colors.mainlyGreen,
     fontSize: 16,
     // fontFamily: "Glory-Regular",
+    width:'80%',
     lineHeight: 17,
     textDecorationLine: "underline",
   },
