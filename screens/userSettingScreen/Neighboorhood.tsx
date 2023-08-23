@@ -102,7 +102,10 @@ const NeighborhoodScreen: React.FC<Props> = ({ navigation }) => {
       console.log(item);
       await AsyncStorage.setItem("neighbourhood_name", neighbourhood_name);
       await AsyncStorage.setItem("LOCATION", JSON.stringify(location));
-      navigation.goBack();
+      navigation.reset({
+        index: 0,
+        routes: [{ name: "Loading" }],
+      });
     })();
   };
   return (
