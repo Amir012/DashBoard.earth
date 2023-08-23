@@ -15,15 +15,20 @@ import Button from "components/Button";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { ACCESS_TOKEN } from "services/storage";
 import { useMutation } from "@apollo/client";
-import { LOGIN } from "modules/Auth";
+import { Create_User_Characteristic, LOGIN, Update_User_characteristic } from "modules/Auth";
 import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
 import global from "services/global";
-
-const UserInterests = ({ navigation }) => {
+import { Climate_Action, GET_Climate_Impact_Image, GET_Impact_Images } from "modules/Program";
+interface Props {
+  navigation: any;
+  route: any;
+}
+const UserInterests: React.FC<Props> = ({ navigation,route }) => {
   const language = useRecoilValue(LanguageData);
   const setUserId = useSetRecoilState(LoggedInUserId);
-
+  const [charactertistic] = useMutation(Create_User_Characteristic);
+  const [Updatecharactertistic] = useMutation(Update_User_characteristic);
   const [login, { data: loginResponseSimple }] = useMutation(LOGIN);
   const setAuthData = useSetRecoilState(afterAuthDataState);
 
@@ -81,7 +86,7 @@ const UserInterests = ({ navigation }) => {
         console.error(error);
       });
   };
-
+  
   const handlePress = (item: any) => {
     let exist = selectedItems.find((value: any) => value?.id === item?.id);
     if (exist) {
@@ -97,54 +102,113 @@ const UserInterests = ({ navigation }) => {
     {
       id: "1",
       Climate_interest: "Garden",
-      name: LanguageTranslation("CLIMATE_SELECTORS_1", language),
+      name: LanguageTranslation("CLIMATE_SELECTORS_TREES", language),
       image: require("../../assets/images/trees.png"),
     },
     {
       id: "2",
       Climate_interest: "Compost",
-      name: LanguageTranslation("CLIMATE_SELECTORS_5", language),
+      name: LanguageTranslation("CLIMATE_SELECTORS_COMPOST", language),
       image: require("../../assets/images/Compost.png"),
     },
     {
       id: "3",
       Climate_interest: "Energy",
-      name: LanguageTranslation("CLIMATE_SELECTORS_2", language),
+      name: LanguageTranslation("CLIMATE_SELECTORS_ENERGY", language),
       image: require("../../assets/images/energy.png"),
     },
     {
       id: "4",
       Climate_interest: "Water",
-      name: LanguageTranslation("CLIMATE_SELECTORS_6", language),
+      name: LanguageTranslation("CLIMATE_SELECTORS_WATER", language),
       image: require("../../assets/images/Frame48097556.png"),
     },
     {
       id: "5",
-      Climate_interest: "disaster",
-      name: LanguageTranslation("CLIMATE_SELECTORS_3", language),
-      image: require("../../assets/images/Frame48097557.png"),
+      Climate_interest: "Biodiversity",
+      name: LanguageTranslation("CLIMATE_SELECTORS_BIODIVERSITY", language),
+      image: require("../../assets/images/Biodiversity.png"),
     },
     {
       id: "6",
-      Climate_interest: "Rebates",
-      name: LanguageTranslation("CLIMATE_SELECTORS_7", language),
-      image: require("../../assets/images/freeStuff.png"),
+      Climate_interest: "Climate",
+      name: LanguageTranslation("CLIMATE_SELECTORS_CLIMATE_101", language),
+      image: require("../../assets/images/Frame48097557.png"),
     },
     {
       id: "7",
-      Climate_interest: "Habits",
-      name: LanguageTranslation("CLIMATE_SELECTORS_4", language),
-      image: require("../../assets/images/habits.png"),
+      Climate_interest: "Rebates",
+      name: LanguageTranslation("CLIMATE_SELECTORS_REBATES", language),
+      image: require("../../assets/images/Rebatests.png"),
     },
 
     {
       id: "8",
       Climate_interest: "SURPRISE",
-      name: LanguageTranslation("CLIMATE_SELECTORS_8", language),
+      name: LanguageTranslation("CLIMATE_SELECTORS_SUPRISE", language),
       image: require("../../assets/images/surprise.png"),
     },
   ];
+  const handleClimateChnage = async (item: any) => {
+    let climate_interset: any = [];
 
+      selectedItems?.map((value: any) => {
+        const uppercaseValue = value?.Climate_interest.toUpperCase();
+        climate_interset.push(uppercaseValue);
+      });
+      let selectedList = selectedItems.map((item) => item?.name);
+
+        const climate_id=await AsyncStorage.getItem("climateId");
+        const user_Id:any=await AsyncStorage.getItem("USER_ID");
+
+        await AsyncStorage.setItem(
+          "climiate_interset",
+          JSON.stringify(climate_interset)
+        );
+        analytics.track("climate_interest_selected", {
+          climate_interest: selectedList,
+        });
+        Segment?.cio?.track(user_Id, {
+          name: "climate_interest_selected",
+          data: {
+            climate_interest: selectedList,
+          },
+        });
+        if(climate_id){
+          try {
+            const { data } = await Updatecharactertistic({
+              variables: {
+                id: JSON.parse(climate_id),
+                climateInterest: climate_interset,
+              },
+              refetchQueries:[GET_Climate_Impact_Image,Climate_Action,GET_Impact_Images]
+            });
+        }catch (error) {
+          console.error("Mutation error:", error);
+        }
+      }
+        else{
+          await charactertistic({
+            variables: {
+              userId: user_Id,
+              climateInterest: climate_interset,
+            },
+          });
+        }
+        navigation.reset({
+          index: 0,
+          routes: [{ name: "Loading" }],
+        });
+      
+  };
+  const handleSaveChnages=(item:any)=>{
+    if(route?.params?.data==="meTab"){
+      handleClimateChnage(item)
+    }
+    else{
+      handleSignin(item)
+    }
+  }
   const listHeader = () => {
     return (
       <>
@@ -160,19 +224,23 @@ const UserInterests = ({ navigation }) => {
               style={userIntrestStyle.backButtonlogo}
             />
           </TouchableOpacity>
-
-          <TouchableOpacity onPress={() => handleSignin("skip")}>
-            <Text style={userIntrestStyle.skipTextContainer}>
-              {LanguageTranslation("CLIMATE_SELECTORS_SKIP", language)}
-            </Text>
-          </TouchableOpacity>
+          {route?.params?.data === "meTab" ? null : (
+            <TouchableOpacity onPress={() => handleSignin("skip")}>
+              <Text style={userIntrestStyle.skipTextContainer}>
+                {LanguageTranslation("CLIMATE_SELECTORS_SKIP", language)}
+              </Text>
+            </TouchableOpacity>
+          )}
         </View>
         <View style={userIntrestStyle.headingContainer}>
-          <Text style={userIntrestStyle.titleText}>
-            {LanguageTranslation("CLIMATE_SELECTORS_HEADER", language)}
+          <Text style={[userIntrestStyle.titleText, { paddingHorizontal: 60 }]}>
+            {LanguageTranslation("CLIMATE_SELECTORS_SETTINGS_HEADER", language)}
           </Text>
           <Text style={userIntrestStyle.subHeading}>
-            {LanguageTranslation("CLIMATE_SELECTORS_SUBHEADER", language)}
+            {LanguageTranslation(
+              "CLIMATE_SELECTORS_SETTINGS_SUBHEADER",
+              language
+            )}
           </Text>
         </View>
       </>
@@ -190,9 +258,12 @@ const UserInterests = ({ navigation }) => {
         ListHeaderComponent={listHeader}
         ListFooterComponent={
           <Button
-            onPress={(item) => handleSignin(item)}
+            onPress={(item) => handleSaveChnages(item)}
             style={userIntrestStyle.buttonContainer}
-            label={LanguageTranslation("CLIMATE_SELECTORS_CTA", language)}
+            label={LanguageTranslation(
+              "CLIMATE_SELECTORS_SETTINGS_SAVE",
+              language
+            )}
           />
         }
         style={{ flexGrow: 1, marginTop: 30, alignSelf: "center" }}

@@ -35,6 +35,7 @@ import CustomLanguageButton from "./components/CustomLanguageButton";
 import CustomNotificationPreferenceButton from "./components/CustomNotificationPreferenceButton";
 import { CustomerIO } from "customerio-reactnative";
 import * as Notifications from "expo-notifications";
+import LogoutModal from "components/LogoutModal";
 
 interface Props {
   navigation: any;
@@ -52,6 +53,7 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
   const Bounds = useResetRecoilState(UserSavedLocationWithBound);
   const languages = useRecoilValue(LanguageData);
   const [language, setLanguage] = useState("");
+  const [meTabModal, setmeTabModal] = useState(false);
   useEffect(() => {
     (async () => {
       const localStoreLanguage = await AsyncStorage.getItem("Language");
@@ -132,6 +134,12 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
       uri: language == "es-mx" ? EsTermsURI : termsURI,
     });
   };
+  const handleClimateNaviigation=()=>{
+    navigation.navigate('UserInterests', { data: 'meTab' });
+  }
+  const handleNeigbhorhoodNavigation=()=>{
+    navigation.navigate("NeighborhoodScreen")
+  }
   const handleResetPasswordNavigation = () => {
     navigation.navigate("ResetPasswordScreen");
   };
@@ -151,48 +159,11 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
   const handleUserDetail = () => {
     navigation.navigate("UserAccountDetails");
   };
-  const handleLogout = async () => {
-    analytics.track("logout", { "logged in": false });
-    if (loggedInUserId) {
-      Segment?.cio?.track(loggedInUserId, {
-        name: "logout",
-        data: { "logged in": false },
-      });
-    }
-    setAuthData(null);
-    CustomerIO?.clearIdentify();
-    try{
-      if(!__DEV__){
-        let token = (await Notifications?.getDevicePushTokenAsync()).data;
-        if (token !== "") {
-          Segment?.cio?.deleteDevice(loggedInUserId, token);
-        }
-      }
-    }
-    catch(error){}
-    AsyncStorage.removeItem("pagination");
-    AsyncStorage.removeItem("ADDRESS");
-    AsyncStorage.removeItem("USER_ID");
-    AsyncStorage.removeItem(ACCESS_TOKEN).then(() => {
-      client.writeQuery({
-        query: IS_LOGGED_IN,
-        data: {
-          isLoggedIn: false,
-        },
-      });
-      client.resetStore();
-      resetList();
-      BranchParams();
-      // Bounds();
-      analytics.reset();
 
-      navigation.reset({
-        index: 0,
-        routes: [{ name: "Loading" }],
-      });
-    });
+  const Close = () => {
+    setmeTabModal(false);
+    // setmeTabScreen(false);
   };
-
   return (
     <View style={styles.settingMain}>
       <ScrollView
@@ -213,20 +184,12 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
           source={require("../../assets/images/YouBackground.png")}
         >
           <View style={{ marginTop: 40 }}>
-            <SettingButton
-              title={LanguageTranslation("ACCOUNT_DETAILS", languages)}
-              onPress={handleUserDetail}
-              description={LanguageTranslation(
-                "ACCOUNT_DETAILS_SUBTITLE",
-                languages
-              )}
-            />
-          </View>
-          <CustomLanguageButton
+             <CustomLanguageButton
             language={language}
             onPressEnglish={() => handleEnglish()}
             onPressSpanish={() => handleSpenish()}
           />
+          </View>
           <CustomNotificationPreferenceButton
             handlePopUp={handlePopUp}
             onPressHandelNotNow={handleNotNow}
@@ -234,10 +197,31 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
             onPressHandleGoToSetting={handleGoToSetting}
           />
           <SettingButton
+              title={LanguageTranslation("ACCOUNT_DETAILS", languages)}
+              onPress={handleUserDetail}
+              description={LanguageTranslation(
+                "ACCOUNT_DETAILS_SUBTITLE",
+                languages
+              )}
+            />
+            <SettingButton
+            onPress={handleClimateNaviigation}
+            title={LanguageTranslation("EDIT_CLIMATE_INTERESTS", languages)}
+            description={LanguageTranslation(
+              "EDIT_CLIMATE_INTERESTS_SUBTITLE",
+              languages
+            )}
+          />
+          <SettingButton
+            onPress={handleNeigbhorhoodNavigation}
+            title={LanguageTranslation("EDIT_NEIGHBORHOOD", languages)||"Edit"}
+            description={LanguageTranslation("EDIT_NEIGHBORHOOD_SUBTITLE", languages)}
+          />
+          {/* <SettingButton
             onPress={handleDeleteAccountNavigation}
             title={LanguageTranslation("DELETE_ACCOUNT", languages)}
             description={LanguageTranslation("DELETE_ACCOUNT_TEXT", languages)}
-          />
+          /> */}
           <SettingButton
             onPress={handleResetPasswordNavigation}
             title={LanguageTranslation("RESET_PASSWORD", languages)}
@@ -251,7 +235,7 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
             title={LanguageTranslation("FORMS_DOWNLOAD_CAP", languages)}
             description={LanguageTranslation("FORM_DOWNLOAD_TEXT", languages)}
           />
-          <TouchableOpacity
+          {/* <TouchableOpacity
             onPress={handleTermsLinkPress}
             style={styles.settingTermsContainer}
           >
@@ -261,13 +245,25 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
                 languages
               )}
             </RegularText>
-          </TouchableOpacity>
+          </TouchableOpacity> */}
           <Button
             style={styles.settingLogoutBtn}
             label={LanguageTranslation("LOGOUT", languages)}
-            onPress={handleLogout}
+            // onPress={handleLogout}
+            onPress={()=>setmeTabModal(true)}
           />
+          <TouchableOpacity style={styles.deleteOpacity} onPress={()=>{handleDeleteAccountNavigation()}}>
+            <Text style={styles.deleteText}>
+              {LanguageTranslation("DELETE_ACCOUNT", languages)}
+            </Text>
+          </TouchableOpacity>
         </ImageBackground>
+        <LogoutModal
+        navigation={navigation}
+        hide={() => Close()}
+        isVisible={meTabModal}
+        // meTabClick={meTabScreen}
+      />
       </ScrollView>
     </View>
   );

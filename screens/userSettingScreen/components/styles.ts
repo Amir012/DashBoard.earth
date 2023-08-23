@@ -76,7 +76,6 @@ export const styles = StyleSheet.create({
   // Custom Notification Preference Button 
   notificationBtn: {
     backgroundColor: Colors.lightGreen,
-    alignSelf: 'flex-end',
     width: 169,
     height: 35,
     marginVertical: 30,

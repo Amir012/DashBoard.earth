@@ -32,6 +32,7 @@ import { useSegment } from "hooks/useSegment";
 import { analytics } from "services/analytics";
 import CustomYouButton from "./components/CustomYouButton";
 import BackArrow from "assets/svg/back-dark.svg";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 interface Props {
   navigation: any;
 }
@@ -73,6 +74,22 @@ const YouScreen: React.FC<Props> = ({ navigation }) => {
   ] = useLazyQuery(GET_USER_ACTIONS_TOTAL_COUNT, {
     fetchPolicy: "network-only",
   });
+  useEffect(() => {
+    saveData();
+  }, [TotalCountData]);
+
+  const saveData = async () => {
+    if (!TotalCountLoading && TotalCountData?.user?.userCharacteristic?.id) {
+      try {
+        await AsyncStorage.setItem(
+          'climateId',
+          JSON.stringify(TotalCountData.user.userCharacteristic.id)
+        );
+      } catch (error) {
+        console.error('Error saving data to AsyncStorage:', error);
+      }
+    }
+  };
   useFocusEffect(
     React.useCallback(() => {
       setAuthData(null);

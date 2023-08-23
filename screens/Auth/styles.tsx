@@ -689,10 +689,10 @@ export const userIntrestStyle = StyleSheet.create({
   },
   userIntrestText: {
     textAlign: "center",
-    paddingHorizontal: 15,
-    fontSize: 13,
+    paddingHorizontal: 22,
+    fontSize: 16,
     fontFamily: "gilroy-bold",
-    lineHeight: 16,
+    lineHeight: 17,
     color: Colors.mainlyGreen,
   },
 });

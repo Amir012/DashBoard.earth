@@ -31,6 +31,17 @@ export const Create_User_Characteristic = gql`
     }
   }
 `;
+export const Update_User_characteristic=gql`
+mutation updateUserCharacteristic($id: UUID!, $climateInterest: [ClimateInterest]) {
+
+  updateUserCharacteristic(input: {patch: {climateInterest: $climateInterest}, id: $id}) {
+    userCharacteristic {
+      id
+      userId
+      climateInterest
+      }
+    }
+  }`;
 export const UPDATE_USER_PROFILE_DATA = gql`
   mutation UserSettings(
     $userSettingId: UUID!
