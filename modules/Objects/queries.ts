@@ -268,6 +268,10 @@ export const GET_USER_ACTIONS_TOTAL_COUNT = gql`
           id
         }
       }
+      userCharacteristic{
+        id
+        userId
+      }
     }
   }
 `;

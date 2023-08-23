@@ -73,6 +73,7 @@ import YardCongratsScreen from "screens/ActionScreen/YardTreeFlow/YardCongratsSc
 import AnonymousLogin from "screens/Auth/AnonymousLogin";
 import { AppsFlyer } from "constants/AppsFlyer";
 import UserInterests from "screens/Auth/UserInterests";
+import NeighborhoodScreen from "screens/userSettingScreen/Neighboorhood";
 
 const Stack = createStackNavigator();
 const androidWriteKey = "EakT1zQn6Oz2PfaWa04q6ag2qhIy0sAx";
@@ -169,6 +170,13 @@ const RootNavigator = () => {
         component={YardCongratsScreen}
         options={{
           gestureEnabled: false,
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="NeighborhoodScreen"
+        component={NeighborhoodScreen}
+        options={{
           headerShown: false,
         }}
       />

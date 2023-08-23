@@ -22,7 +22,7 @@ const CustomLanguageButton: React.FC<Props> = ({ language, onPressSpanish, onPre
             <Text style={styles.languageBtnTitle}>
                 {LanguageTranslation('LANGUAGE_PREFERENCES', languages)}
             </Text>
-            <View style={{ alignSelf: 'flex-end' }}>
+            <View>
                 <TouchableOpacity
                     style={[
                         styles.flexDirection,

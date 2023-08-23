@@ -157,6 +157,62 @@ export const styles = StyleSheet.create({
     marginTop: 5,
     marginHorizontal: 26,
   },
+  deleteOpacity:{
+    alignSelf:'center',
+  },
+  deleteText:{
+    ...Typography.ButtonCopy,
+    marginBottom:30,
+    textDecorationLine:'underline',
+    color:Colors.primaryGround900
+  },
+  userNeightborhood: {
+    ...Typography.HeadingMedium,
+    color: Colors.mainlyGreen,
+    marginHorizontal: "5%",
+    alignSelf:'center',
+    textTransform: 'capitalize',
+  },
+  container: {
+    flex: 1,
+    marginTop:20
+  },
+  searchInput: {
+    height: 40,
+    width:'80%',
+    ...Typography.NotLA,
+    paddingHorizontal: 8,
+  },
+  neighborhood_scroll: {
+    backgroundColor: Colors.warmNaturalType,
+  },
+  emptyComponent:{
+    flex:1,
+    justifyContent:'center',
+    backgroundColor:'red'
+  },
+  listItem: {
+    ...Typography.NotLA,
+    alignSelf:'center',
+  },
+  Selector_button: {
+    color:Colors.black,
+    width:"85%",
+    marginHorizontal: 26,
+    backgroundColor: Colors.lightGreen,
+    marginVertical: 26,
+  },
+  buttonView:{
+    width:"100%",
+    backgroundColor:'#FAF6EA',
+    position:'absolute',
+    bottom:'0%'
+  },
+  emptyText:{
+    ...Typography.OnboardingBranding,
+    width:"60%",
+    color:'#00000099'
+  }
 });
 
 export const locationStyle = {

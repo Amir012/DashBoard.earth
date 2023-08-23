@@ -1,0 +1,171 @@
+import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import React, { useEffect, useState } from "react";
+import Typography from "constants/Typography";
+import Colors from "constants/Colors";
+import Modal from "react-native-modal";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { LanguageTranslation } from "utils/LanguageData";
+import { useRecoilState, useRecoilValue, useResetRecoilState, useSetRecoilState } from "recoil";
+import { LanguageData, afterAuthDataState, LoggedInUserId, LoggedInUserEmail, BranchParamsList } from "services/state";
+import { ACCESS_TOKEN } from "services/storage";
+import { analytics } from "services/analytics";
+import { useSegment } from "hooks/useSegment";
+import global from "../services/global";
+import { Center } from "native-base";
+import { useApolloClient } from "@apollo/client";
+import { CustomerIO } from "customerio-reactnative";
+import * as Notifications from "expo-notifications";
+import { IS_LOGGED_IN } from "modules/Auth";
+interface Props {
+  isVisible: any;
+  hide: any;
+  navigation: any;
+}
+const LogoutModal: React.FC<Props> = ({
+  isVisible,
+  hide,
+  navigation,
+}) => {
+  const [anonymousUser, setanonymousUser] = useState<any>();
+  const client = useApolloClient();
+  const resetList = useResetRecoilState(LoggedInUserId);
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
+  const setAuthData = useSetRecoilState(afterAuthDataState);
+  const BranchParams = useResetRecoilState(BranchParamsList);
+  const { Segment } = useSegment();
+  useEffect(() => {
+    (async () => {
+      const userInfo = await AsyncStorage.getItem("USER_INFO");
+      setanonymousUser(userInfo);
+    })();
+  }, [anonymousUser]);
+  const handleLogout = async () => {
+    analytics.track("logout", { "logged in": false });
+    if (loggedInUserId) {
+      Segment?.cio?.track(loggedInUserId, {
+        name: "logout",
+        data: { "logged in": false },
+      });
+    }
+    setAuthData(null);
+    CustomerIO?.clearIdentify();
+    try{
+      if(!__DEV__){
+        let token = (await Notifications?.getDevicePushTokenAsync()).data;
+        if (token !== "") {
+          Segment?.cio?.deleteDevice(loggedInUserId, token);
+        }
+      }
+    }
+    catch(error){}
+    AsyncStorage.removeItem("pagination");
+    AsyncStorage.removeItem("ADDRESS");
+    AsyncStorage.removeItem("USER_ID");
+    AsyncStorage.removeItem(ACCESS_TOKEN).then(() => {
+      client.writeQuery({
+        query: IS_LOGGED_IN,
+        data: {
+          isLoggedIn: false,
+        },
+      });
+      client.resetStore();
+      resetList();
+      BranchParams();
+      // Bounds();
+      analytics.reset();
+
+      navigation.reset({
+        index: 0,
+        routes: [{ name: "Loading" }],
+      });
+    });
+  };
+  return (
+    <Modal isVisible={isVisible}>
+      <View style={styles.container}>
+        <Text style={styles.title}>Are you sure you want to logout?</Text>
+
+        <Text style={styles.buttonTitle}>
+          You’ll have to log back in to access your actions, paths, and track
+          your climate action.
+        </Text>
+        <View
+          style={[
+            {
+              // justifyContent: "center",
+              alignItems: "center",
+              flexDirection: "row",
+              justifyContent: "space-around",
+              flex: 1,
+              height: 50,
+              borderTopWidth: 1.07,
+              borderTopColor: Colors.lightGround400,
+            },
+          ]}
+        >
+          <TouchableOpacity style={styles.cancelButton} onPress={hide}>
+            <Text style={styles.loginbutton}>
+              {/* {`${LanguageTranslation("LOGIN_POP_UP_SUB_TEXT", language)}  `} */}
+              Cancel
+            </Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.login_link_AnonymousUser_modal} onPress={()=>handleLogout()}>
+            <Text style={styles.logoutbutton}>
+              Logout
+              {/* {LanguageTranslation("LOGIN_POP_UP_LOG_IN", language)} */}
+            </Text>
+          </TouchableOpacity>
+        </View>
+      </View>
+    </Modal>
+  );
+};
+
+export default LogoutModal;
+
+const styles = StyleSheet.create({
+  container: {
+    backgroundColor: Colors.waterGreen,
+    position: "absolute",
+    top: "35%",
+    width: "80%",
+    alignSelf: "center",
+    borderTopLeftRadius: 25,
+    borderBottomRightRadius: 25,
+  },
+  title: {
+    ...Typography.Notifications,
+    textAlign: "center",
+    paddingHorizontal: 15,
+    paddingTop: 15,
+    marginHorizontal: 20,
+  },
+  buttonTitle: {
+    ...Typography.TagsText,
+    textAlign: "center",
+    paddingHorizontal: 38,
+    paddingVertical: 15,
+  },
+  cancelButton: {
+    flex: 1,
+    height: 50,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  loginbutton: {
+    ...Typography.ActionExplore,
+    color: Colors.primaryGround900,
+  },
+  logoutbutton: {
+    ...Typography.Bodybold,
+    color: Colors.primaryGround900,
+  },
+  login_link_AnonymousUser_modal: {
+    height: 50,
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
+    borderStartWidth: 1.07,
+    borderStartColor: Colors.lightGround400,
+  },
+});
