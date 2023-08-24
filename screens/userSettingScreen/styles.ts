@@ -24,7 +24,7 @@ export const styles = StyleSheet.create({
   },
   userSettingBackImg: {
     width: '100%',
-    height: 1070,
+    height: "100%",
     marginTop: 40,
   },
   userSettingScroll: {
