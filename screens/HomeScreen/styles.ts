@@ -210,6 +210,8 @@ export const styles = StyleSheet.create({
     fontWeight: '600',  
     marginBottom: 13,
   },
+  ImpactCardView:{marginHorizontal:20,height:235,width:"90%",},
+  loaderPosition:{ flex:1,justifyContent:'center',alignSelf:'center' },
   card: {
     borderRadius: 20,
     width: '100%',
