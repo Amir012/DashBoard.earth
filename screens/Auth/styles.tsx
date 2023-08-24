@@ -622,7 +622,7 @@ export const userIntrestStyle = StyleSheet.create({
   },
   backButtonContainer: {},
   backButtonlogo: {
-    fontSize: 25,
+    fontSize: 30,
   },
   skipTextContainer: {
     color: Colors.mainlyGreen,
@@ -643,7 +643,7 @@ export const userIntrestStyle = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    paddingHorizontal: 30,
+    paddingHorizontal: 10,
   },
   headingContainer: {
     alignSelf: "center",
