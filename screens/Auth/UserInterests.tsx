@@ -61,7 +61,6 @@ const UserInterests: React.FC<Props> = ({ navigation,route }) => {
           selectedList.push("Surprise me!")
           climate_interset.push("SURPRISE")
         }
-        console.log(selectedList,climate_interset)
         if (item !== "skip") {
           analytics.track("climate_interest_selected", {
             climate_interest: selectedList,
@@ -265,18 +264,23 @@ const UserInterests: React.FC<Props> = ({ navigation,route }) => {
   const getSelected = (id: any) => {
     return selectedItems.find((value: any) => value?.id === id);
   };
-
   return (
     <View style={userIntrestStyle.container}>
       <FlatList
         data={data}
         ListHeaderComponent={listHeader}
         ListFooterComponent={
+          Dictionary && selectedItems?.length ===0?
           <Button
-            onPress={(item) => handleSaveChnages(item)}
-            style={userIntrestStyle.buttonContainer}
-            label={Dictionary?LanguageTranslation("CLIMATE_SELECTORS_SETTINGS_SAVE", language):LanguageTranslation("CLIMATE_SELECTORS_CTA", language)}
-          />
+          style={userIntrestStyle.buttondisable}
+          label={Dictionary?LanguageTranslation("CLIMATE_SELECTORS_SETTINGS_SAVE", language):LanguageTranslation("CLIMATE_SELECTORS_CTA", language)}
+        />:          
+        <Button
+        onPress={(item) => handleSaveChnages(item)}
+        style={userIntrestStyle.buttonContainer}
+        label={Dictionary?LanguageTranslation("CLIMATE_SELECTORS_SETTINGS_SAVE", language):LanguageTranslation("CLIMATE_SELECTORS_CTA", language)}
+      />
+
         }
         style={{ flexGrow: 1, marginTop: 30, alignSelf: "center" }}
         keyExtractor={(item: { id: string }) => item.id}

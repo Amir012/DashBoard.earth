@@ -634,6 +634,13 @@ export const userIntrestStyle = StyleSheet.create({
     lineHeight: 17,
     textDecorationLine: "underline",
   },
+  buttondisable:{
+    marginVertical: 20,
+    marginTop: 40,
+    backgroundColor: "#ACEBCF",
+    width: "83%",
+    alignSelf: "center",
+  },
   buttonContainer: {
     marginVertical: 20,
     marginTop: 40,
