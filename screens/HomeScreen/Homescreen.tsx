@@ -179,18 +179,18 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     variables: { userId: loggedInUserId },
     fetchPolicy: "no-cache",
   });
-  const [getClimateInterest, { data: climateImpactData }] = useLazyQuery(
-    GET_Climate_Impact_Image,
-    {
-      fetchPolicy: "no-cache",
-    }
-  );
-  const [getImpactImage, { data: impactInspirationData }] = useLazyQuery(
-    GET_Impact_Images,
-    {
-      fetchPolicy: "no-cache",
-    }
-  );
+  const [
+    getClimateInterest,
+    { data: climateImpactData, loading: climateIntersetLoading },
+  ] = useLazyQuery(GET_Climate_Impact_Image, {
+    fetchPolicy: "no-cache",
+  });
+  const [
+    getImpactImage,
+    { data: impactInspirationData, loading: impactInspirationloading },
+  ] = useLazyQuery(GET_Impact_Images, {
+    fetchPolicy: "no-cache",
+  });
 
   const { data: locationData, loading: locationLoading } = useQuery(
     GET_USER_LOCATION,
@@ -977,39 +977,48 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
           <Text style={styles.Impact} numberOfLines={1}>
             {LanguageTranslation("HOME_IMPACT", language)}
           </Text>
-          <Swiper
-            ref={swiperRef}
-            autoplay={true}
-            autoplayTimeout={5}
-            key={impactImageData?.length}
-            paginationStyle={{ marginTop: 60 }}
-            activeDotColor={Colors.accentCoral}
-            dotColor={"#999999"}
-            dotStyle={{ marginTop: -50 }}
-            activeDotStyle={styles.activeDotStyle}
-            height={305}
-          >
-            {impactImageData?.map((item) => {
-              return (
-                <TouchableOpacity
-                  onPress={() => next()}
-                  style={[styles.elevation]}
-                >
-                  <View style={styles.card}>
-                    <ProgressImage
-                      renderIndicator={() => (
-                        <ActivityIndicator color={Colors.boldGreenGround} />
-                      )}
-                      resizeMode={"stretch"}
-                      style={styles.socialImg}
-                      source={{ uri: item?.image?.url }}
-                      borderRadius={20}
-                    />
-                  </View>
-                </TouchableOpacity>
-              );
-            })}
-          </Swiper>
+          {climateIntersetLoading || impactInspirationloading ? (
+            <View style={styles.ImpactCardView}>
+              <ActivityIndicator
+                color={Colors.boldGreenGround}
+                style={styles.loaderPosition}
+              />
+            </View>
+          ) : (
+            <Swiper
+              ref={swiperRef}
+              autoplay={true}
+              autoplayTimeout={5}
+              key={impactImageData?.length}
+              paginationStyle={{ marginTop: 60 }}
+              activeDotColor={Colors.accentCoral}
+              dotColor={"#999999"}
+              dotStyle={{ marginTop: -50 }}
+              activeDotStyle={styles.activeDotStyle}
+              height={305}
+            >
+              {impactImageData?.map((item) => {
+                return (
+                  <TouchableOpacity
+                    onPress={() => next()}
+                    style={[styles.elevation]}
+                  >
+                    <View style={styles.card}>
+                      <ProgressImage
+                        renderIndicator={() => (
+                          <ActivityIndicator color={Colors.boldGreenGround} />
+                        )}
+                        resizeMode={"stretch"}
+                        style={styles.socialImg}
+                        source={{ uri: item?.image?.url }}
+                        borderRadius={20}
+                      />
+                    </View>
+                  </TouchableOpacity>
+                );
+              })}
+            </Swiper>
+          )}
         </ScrollView>
       </View>
       <DefaultUserModal
