@@ -57,6 +57,11 @@ const UserInterests: React.FC<Props> = ({ navigation,route }) => {
         const accessToken = result?.data?.login?.apiToken?.accessToken;
         const userId = result?.data?.login?.apiToken?.userId;
         let selectedList = selectedItems.map((item) => item?.name);
+        if(selectedList?.length===0){
+          selectedList.push("Surprise me!")
+          climate_interset.push("SURPRISE")
+        }
+        console.log(selectedList,climate_interset)
         if (item !== "skip") {
           analytics.track("climate_interest_selected", {
             climate_interest: selectedList,
@@ -102,50 +107,50 @@ const UserInterests: React.FC<Props> = ({ navigation,route }) => {
   const data = [
     {
       id: "1",
-      Climate_interest: "Garden",
+      Climate_interest: "trees",
       name: LanguageTranslation("CLIMATE_SELECTORS_TREES", language),
       image: require("../../assets/images/trees.png"),
     },
     {
       id: "2",
-      Climate_interest: "Compost",
+      Climate_interest: "compost",
       name: LanguageTranslation("CLIMATE_SELECTORS_COMPOST", language),
       image: require("../../assets/images/Compost.png"),
     },
     {
       id: "3",
-      Climate_interest: "Energy",
+      Climate_interest: "energy",
       name: LanguageTranslation("CLIMATE_SELECTORS_ENERGY", language),
       image: require("../../assets/images/energy.png"),
     },
     {
       id: "4",
-      Climate_interest: "Water",
+      Climate_interest: "water",
       name: LanguageTranslation("CLIMATE_SELECTORS_WATER", language),
       image: require("../../assets/images/Frame48097556.png"),
     },
     {
       id: "5",
-      Climate_interest: "Biodiversity",
+      Climate_interest: "biodiversity",
       name: LanguageTranslation("CLIMATE_SELECTORS_BIODIVERSITY", language),
       image: require("../../assets/images/Biodiversity.png"),
     },
     {
       id: "6",
-      Climate_interest: "Climate",
+      Climate_interest: "climate_101",
       name: LanguageTranslation("CLIMATE_SELECTORS_CLIMATE_101", language),
       image: require("../../assets/images/Frame48097557.png"),
     },
     {
       id: "7",
-      Climate_interest: "Rebates",
+      Climate_interest: "rebates",
       name: LanguageTranslation("CLIMATE_SELECTORS_REBATES", language),
       image: require("../../assets/images/Rebatests.png"),
     },
 
     {
       id: "8",
-      Climate_interest: "SURPRISE",
+      Climate_interest: "suprise",
       name: LanguageTranslation("CLIMATE_SELECTORS_SUPRISE", language),
       image: require("../../assets/images/surprise.png"),
     },
@@ -243,12 +248,12 @@ const UserInterests: React.FC<Props> = ({ navigation,route }) => {
                 )
               : LanguageTranslation("CLIMATE_SELECTORS_HEADER", language)}
           </Text>
-          <Text style={userIntrestStyle.subHeading}>
+          <Text style={[userIntrestStyle.subHeading,{paddingHorizontal:Dictionary?40:30}]}>
             {Dictionary?LanguageTranslation(
               "CLIMATE_SELECTORS_SETTINGS_SUBHEADER",
               language
             ):LanguageTranslation(
-              "CLIMATE_SELECTORS_SETTINGS_SUBHEADER",
+              "CLIMATE_SELECTORS_SUBHEADER",
               language
             )}
           </Text>

@@ -622,13 +622,15 @@ export const userIntrestStyle = StyleSheet.create({
   },
   backButtonContainer: {},
   backButtonlogo: {
-    fontSize: 30,
+    fontSize: 34,
   },
   skipTextContainer: {
     color: Colors.mainlyGreen,
     fontSize: 16,
     // fontFamily: "Glory-Regular",
-    width:'80%',
+    // width:'80%',
+    alignSelf:'center',
+    justifyContent:'center',
     lineHeight: 17,
     textDecorationLine: "underline",
   },
@@ -661,7 +663,7 @@ export const userIntrestStyle = StyleSheet.create({
     lineHeight: 17,
     textAlign: "center",
     marginVertical: 15,
-    paddingHorizontal: 50,
+
     color: Colors.mainlyGreen,
   },
   listContainer: {
