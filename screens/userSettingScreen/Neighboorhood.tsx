@@ -160,7 +160,7 @@ const NeighborhoodScreen: React.FC<Props> = ({ navigation }) => {
                         style={{ flexDirection: "row", paddingVertical: 15 }}
                         onPress={() => handleNeighborhoodPress(item)}
                       >
-                        <View style={{ paddingHorizontal: 10 }}>
+                        <View style={{ paddingLeft:20,paddingRight:15 }}>
                           <Location />
                         </View>
                         <Text style={styles.listItem}>

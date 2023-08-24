@@ -235,24 +235,13 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
             title={LanguageTranslation("FORMS_DOWNLOAD_CAP", languages)}
             description={LanguageTranslation("FORM_DOWNLOAD_TEXT", languages)}
           />
-          {/* <TouchableOpacity
-            onPress={handleTermsLinkPress}
-            style={styles.settingTermsContainer}
-          >
-            <RegularText style={styles.settingTermsLinkText}>
-              {LanguageTranslation(
-                "TERMS_CONDITIONS_PRIVACY_POLICY",
-                languages
-              )}
-            </RegularText>
-          </TouchableOpacity> */}
           <Button
             style={styles.settingLogoutBtn}
             label={LanguageTranslation("LOGOUT", languages)}
             // onPress={handleLogout}
             onPress={()=>setmeTabModal(true)}
           />
-          <TouchableOpacity style={styles.deleteOpacity} onPress={()=>{handleDeleteAccountNavigation()}}>
+          <TouchableOpacity style={[styles.deleteOpacity]} onPress={()=>{handleDeleteAccountNavigation()}}>
             <Text style={styles.deleteText}>
               {LanguageTranslation("DELETE_ACCOUNT", languages)}
             </Text>

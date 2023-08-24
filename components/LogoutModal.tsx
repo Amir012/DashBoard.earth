@@ -28,6 +28,7 @@ const LogoutModal: React.FC<Props> = ({
 }) => {
   const [anonymousUser, setanonymousUser] = useState<any>();
   const client = useApolloClient();
+  const language = useRecoilValue(LanguageData);
   const resetList = useResetRecoilState(LoggedInUserId);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const setAuthData = useSetRecoilState(afterAuthDataState);
@@ -83,11 +84,12 @@ const LogoutModal: React.FC<Props> = ({
   return (
     <Modal isVisible={isVisible}>
       <View style={styles.container}>
-        <Text style={styles.title}>Are you sure you want to logout?</Text>
+        <Text style={styles.title}>
+        {LanguageTranslation("LOGOUT_HEADER", language)||"Are you sure you want to logout?"}
+        </Text>
 
         <Text style={styles.buttonTitle}>
-          You’ll have to log back in to access your actions, paths, and track
-          your climate action.
+        {LanguageTranslation("LOGOUT_SUBHEADER", language)||"You’ll have to log back in to access your actions, paths, and track your climate action."}
         </Text>
         <View
           style={[
@@ -105,14 +107,12 @@ const LogoutModal: React.FC<Props> = ({
         >
           <TouchableOpacity style={styles.cancelButton} onPress={hide}>
             <Text style={styles.loginbutton}>
-              {/* {`${LanguageTranslation("LOGIN_POP_UP_SUB_TEXT", language)}  `} */}
-              Cancel
+              {`${LanguageTranslation("CANCEL_LOGOUT", language)||"Cancel"}`}
             </Text>
           </TouchableOpacity>
           <TouchableOpacity style={styles.login_link_AnonymousUser_modal} onPress={()=>handleLogout()}>
             <Text style={styles.logoutbutton}>
-              Logout
-              {/* {LanguageTranslation("LOGIN_POP_UP_LOG_IN", language)} */}
+              {LanguageTranslation("LOGOUT", language)||"Logout"}
             </Text>
           </TouchableOpacity>
         </View>
