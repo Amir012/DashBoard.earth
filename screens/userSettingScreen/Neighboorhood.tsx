@@ -116,7 +116,10 @@ const NeighborhoodScreen: React.FC<Props> = ({ navigation }) => {
           disable
           onPress={handleBackNavigation}
         />
-        <Text style={styles.userNeightborhood}>Edit Neighborhood</Text>
+        <Text style={styles.userNeightborhood}>{LanguageTranslation(
+              "SETTINGS_EDIT_NEIGHBORHOOD",
+              languages
+            )}</Text>
       </View>
       <View style={styles.container}>
         <View
