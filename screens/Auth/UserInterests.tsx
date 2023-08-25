@@ -59,7 +59,7 @@ const UserInterests: React.FC<Props> = ({ navigation,route }) => {
         let selectedList = selectedItems.map((item) => item?.name);
         if(selectedList?.length===0){
           selectedList.push("Surprise me!")
-          climate_interset.push("SURPRISE")
+          climate_interset.push("surprise")
         }
         if (item !== "skip") {
           analytics.track("climate_interest_selected", {
@@ -149,7 +149,7 @@ const UserInterests: React.FC<Props> = ({ navigation,route }) => {
 
     {
       id: "8",
-      Climate_interest: "suprise",
+      Climate_interest: "surprise",
       name: LanguageTranslation("CLIMATE_SELECTORS_SUPRISE", language),
       image: require("../../assets/images/surprise.png"),
     },
