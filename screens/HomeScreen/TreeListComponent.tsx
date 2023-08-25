@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { View, Text, FlatList, TouchableOpacity } from "react-native";
+import { View, Text, FlatList, TouchableOpacity, Platform, Pressable } from "react-native";
 import { styles } from "./styles";
 import { default as ProgressImage } from "react-native-image-progress";
 import { ActivityIndicator } from "react-native-paper";
@@ -245,6 +245,7 @@ const TreeListComponent: React.FC<Props> = ({
       }
     }
   };
+
   const isempty = () => {
     if (home === false) {
       return (
@@ -288,6 +289,8 @@ const TreeListComponent: React.FC<Props> = ({
     const mnth = moment(item?.action?.endDate).format("MMM");
     return mnth + "\n" + date;
   };
+  const PressableComponent = Platform.OS === 'android' ? Pressable : TouchableOpacity;
+
   return (
     <View>
       {allActionLoading ? (
@@ -309,10 +312,11 @@ const TreeListComponent: React.FC<Props> = ({
           renderItem={({ item }: any) => (
             <>
               {item?.action ? (
-                <TouchableOpacity
+                <PressableComponent
                   style={styles.Card_container}
                   onPress={() => handleNavigation(item)}
                 >
+                  
                   <View
                     style={styles.morePathMainContainer}
                   >
@@ -389,7 +393,7 @@ const TreeListComponent: React.FC<Props> = ({
                       {item?.action?.localeStrings?.discoveryDescription}
                     </RegularText>
                   </View>
-                </TouchableOpacity>
+                </PressableComponent>
               ) : null}
             </>
           )}
