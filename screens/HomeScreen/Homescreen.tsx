@@ -649,41 +649,16 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const notificationPrompt = async () => {
     let permission: any;
     global.onBoardingNotification = false;
-    try {
+    try {    
       permission = await Notifications?.requestPermissionsAsync();
-      let extra = [
-        {
-          key: "android.provider.extra.APP_PACKAGE",
-          value: "com.dbe.dashboardearth.v2",
-        },
-      ];
       if (permission?.status !== "granted") {
         await AsyncStorage.setItem(
           "notification_permission",
           permission?.status
         );
       }
-      if (permission?.status !== "granted" && Platform.OS === "android") {
-        Alert.alert(
-          "Notification Alert!",
-          "Please allow notification for better app performance",
-          [
-            { text: "Cancel", onPress: () => console.log("Cancel Pressed!") },
-            {
-              text: "OK",
-              onPress: async () =>
-                await Linking.sendIntent(
-                  "android.settings.APP_NOTIFICATION_SETTINGS",
-                  extra
-                ),
-            },
-          ],
-          { cancelable: false }
-        );
-        permission = await Notifications?.getPermissionsAsync();
-      }
+      pushDeviceToken(permission);
     } catch (error) {}
-    pushDeviceToken(permission);
   };
 
   const pushDeviceToken = async (permission: any) => {
@@ -1057,6 +1032,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
       <LogoutModal
         navigation={navigation}
         hide={() => Close()}
+        allow={() => notificationPrompt()}
         isVisible={notificationModal}
         homeScreen={true}
         setNotificationModal={setNotificationModal}
