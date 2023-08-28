@@ -494,7 +494,7 @@ export const actionItemAnalyticsOpened = (
     track_owner: track?.owner?.displayName,
     action_object_type: action?.objectType?.name || "",
     action_tags:action?.tags,
-    action_item_url:action?.actionItems?.nodes[0]?.url||"",
+    action_item_url:step?.url||"",
   });
   Segment?.cio?.track(loggedInUserId, {
     name: eventName,
@@ -507,7 +507,7 @@ export const actionItemAnalyticsOpened = (
       track_owner: track?.owner?.displayName,
       action_object_type: action?.objectType?.name || "",
       action_tags:action?.tags,
-      action_item_url:action?.actionItems?.nodes[0]?.url||"",
+      action_item_url:step?.url||"",
     },
   });
 };

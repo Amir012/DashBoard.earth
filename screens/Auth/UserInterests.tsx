@@ -59,7 +59,9 @@ const UserInterests: React.FC<Props> = ({ navigation,route }) => {
         let selectedList = selectedItems.map((item) => item?.name);
         if(selectedList?.length===0){
           selectedList.push("Surprise me!")
-          climate_interset.push("surprise")
+          let climate="surprise";
+          const uppercaseValue = climate?.toUpperCase();
+          climate_interset.push(uppercaseValue)
         }
         if (item !== "skip") {
           analytics.track("climate_interest_selected", {
@@ -101,6 +103,7 @@ const UserInterests: React.FC<Props> = ({ navigation,route }) => {
     } else {
       setSelectedItems([...selectedItems, item]);
     }
+
   };
 
   const data = [
