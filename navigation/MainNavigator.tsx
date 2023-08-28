@@ -463,13 +463,15 @@ export const MainNavigation = ({ navigation }) => {
         if (userId && !global?.pathLinkFollowed) {
           let ParamsList: any = await Branch.getLatestReferringParams();
           global.pathLinkFollowed = true;
-          branchLinkFollowed(
-            ParamsList,
-            userId,
-            userEmail?.getCurrentUser?.userSetting?.user?.emailsByOwnerId
-              ?.nodes[0]?.email,
-            Segment
-          );
+          if (ParamsList?.link) {
+            branchLinkFollowed(
+              ParamsList,
+              userId,
+              userEmail?.getCurrentUser?.userSetting?.user?.emailsByOwnerId
+                ?.nodes[0]?.email,
+              Segment
+            );
+          }
         }
       })();
     }

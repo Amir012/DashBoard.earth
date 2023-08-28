@@ -472,12 +472,14 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
         if (loggedInUserId && !global?.pathLinkFollowed) {
           global.pathLinkFollowed = true;
           if (ParamsList?.trackId || ParamsList?.orgHomePage) {
+            if(ParamsList?.link){
             branchLinkFollowed(
               ParamsList,
               loggedInUserId,
               loggedInUserEmail,
               Segment
             );
+            }
           }
         }
         let trackIdIS = ParamsList?.trackId;
