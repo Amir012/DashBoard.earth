@@ -1,4 +1,4 @@
-import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { Linking, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import React, { useEffect, useState } from "react";
 import Typography from "constants/Typography";
 import Colors from "constants/Colors";
@@ -20,11 +20,15 @@ interface Props {
   isVisible: any;
   hide: any;
   navigation: any;
+  homeScreen?: any;
+  setNotificationModal?: any;
 }
 const LogoutModal: React.FC<Props> = ({
   isVisible,
   hide,
   navigation,
+  homeScreen,
+  setNotificationModal
 }) => {
   const [anonymousUser, setanonymousUser] = useState<any>();
   const client = useApolloClient();
@@ -41,6 +45,20 @@ const LogoutModal: React.FC<Props> = ({
     })();
   }, [anonymousUser]);
   const handleLogout = async () => {
+    if(homeScreen){
+      let extra = [
+        {
+          key: "android.provider.extra.APP_PACKAGE",
+          value: "com.dbe.dashboardearth.v2",
+        },
+      ];
+      setNotificationModal(false);
+      await Linking.sendIntent(
+        "android.settings.APP_NOTIFICATION_SETTINGS",
+        extra
+      )
+      return;
+    }
     analytics.track("logout", { "logged in": false });
     if (loggedInUserId) {
       Segment?.cio?.track(loggedInUserId, {
@@ -82,15 +100,26 @@ const LogoutModal: React.FC<Props> = ({
     });
   };
   return (
-    <Modal isVisible={isVisible}>
+    <Modal animationIn={homeScreen ? 'fadeIn': 'bounceInUp'} animationOut={homeScreen ? 'fadeOut': 'bounceOutDown'} isVisible={isVisible}>
       <View style={styles.container}>
+        
+        {homeScreen ? 
+        <Text style={styles.title}>
+        {LanguageTranslation("ANDROID_FIRST_NOTIFICATION_PROMPT_TITLE", language)||"Notification Alert!"}
+        </Text>
+        :
         <Text style={styles.title}>
         {LanguageTranslation("LOGOUT_HEADER", language)||"Are you sure you want to logout?"}
-        </Text>
+        </Text>}
 
-        <Text style={styles.buttonTitle}>
+        
+        {homeScreen ? 
+             <Text style={styles.buttonTitle}>
+             {LanguageTranslation("ANDROID_FIRST_NOTIFICATION_PROMPT_SUB_TITLE", language)||"Allow Dashboard.Earth to send you notifications?"}
+             </Text>:
+           <Text style={styles.buttonTitle}>
         {LanguageTranslation("LOGOUT_SUBHEADER", language)||"You’ll have to log back in to access your actions, paths, and track your climate action."}
-        </Text>
+        </Text>}
         <View
           style={[
             {
@@ -106,14 +135,22 @@ const LogoutModal: React.FC<Props> = ({
           ]}
         >
           <TouchableOpacity style={styles.cancelButton} onPress={hide}>
+            {homeScreen ? 
+             <Text style={styles.loginbutton}>
+             {`${LanguageTranslation("ANDROID_FIRST_NOTIFICATION_PROMPT_DISAGREE", language)||"Don't allow"}`}
+           </Text>:
             <Text style={styles.loginbutton}>
-              {`${LanguageTranslation("CANCEL_LOGOUT", language)||"Cancel"}`}
-            </Text>
+            {`${LanguageTranslation("CANCEL_LOGOUT", language)||"Cancel"}`}
+          </Text>}
           </TouchableOpacity>
           <TouchableOpacity style={styles.login_link_AnonymousUser_modal} onPress={()=>handleLogout()}>
+            {homeScreen ? 
+             <Text style={styles.logoutbutton}>
+             {LanguageTranslation("ANDROID_FIRST_NOTIFICATION_PROMPT_AGREE", language)||"Allow"}
+           </Text>:
             <Text style={styles.logoutbutton}>
               {LanguageTranslation("LOGOUT", language)||"Logout"}
-            </Text>
+            </Text>}
           </TouchableOpacity>
         </View>
       </View>

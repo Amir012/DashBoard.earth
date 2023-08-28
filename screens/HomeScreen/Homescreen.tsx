@@ -73,6 +73,7 @@ import Constants from "expo-constants";
 import LogRocket from "@logrocket/react-native";
 import DefaultUserModal from "components/DefaultUserModal";
 import { ActivityIndicator } from "react-native-paper";
+import LogoutModal from "components/LogoutModal";
 interface Props {
   navigation: any;
   route: any;
@@ -84,6 +85,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const setObjectTypeData = useSetRecoilState(ObjectTypeData);
   const setLocation = useSetRecoilState(UserSavedLocation);
   const setLocationForBounds = useSetRecoilState(UserSavedBounds);
+  const [notificationModal, setNotificationModal] = useState(false);
   const IsPartnerTrackAvaiable = useRecoilValue<any>(partnerTrackAvaiable);
   const IsOrganizationJoin = useRecoilValue(organizationJoin);
   const hasBranchDeepLinkValue = useRecoilValue(hasBranchDeepLink);
@@ -158,7 +160,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const next = () => {
     if (!!swiperRef) {
-      swiperRef.current.scrollBy(1);
+      swiperRef?.current?.scrollBy(1);
     }
   };
 
@@ -608,7 +610,14 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
         if (userInfo === "defaultUser" && userInfo) {
           return;
         } else {
-          notificationPrompt();
+          if(Platform.OS === 'android'){
+            let permission: any = await Notifications?.getPermissionsAsync();
+            if(permission !== "granted"){
+              setNotificationModal(true);
+            }
+          }else{
+            notificationPrompt();
+          }
         }
       } else {
         if (userData && !userDataLLoading) {
@@ -941,6 +950,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   }, [authData]);
 
   const Close = () => {
+    setNotificationModal(false);
     setAnonymousDeepLink(false);
     SetBranchDeepLink(true);
   };
@@ -1044,6 +1054,13 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
           />
         </View>
       </Modal>
+      <LogoutModal
+        navigation={navigation}
+        hide={() => Close()}
+        isVisible={notificationModal}
+        homeScreen={true}
+        setNotificationModal={setNotificationModal}
+      />
     </View>
   );
 };
