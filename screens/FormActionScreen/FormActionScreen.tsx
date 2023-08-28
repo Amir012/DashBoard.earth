@@ -31,6 +31,7 @@ import {
   updateUserFormMutation,
 } from "modules/Forms";
 import {
+  ACTION_DETAILS,
   ACTION_QUESTIONS,
   COMPLETE_USER_ACTION,
   COMPLETE_USER_ACTION_FOR_FORM,
@@ -281,6 +282,7 @@ const FormActionScreen: React.FC<Props> = ({ route, navigation }) => {
         GET_All_Track_and_Action,
         FILTERD_TRACKS_ACTION_LIST,
         GET_ALL_ACTIONS,
+        ACTION_DETAILS
       ],
     })
       .then((res) => {
