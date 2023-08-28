@@ -22,13 +22,15 @@ interface Props {
   navigation: any;
   homeScreen?: any;
   setNotificationModal?: any;
+  allow?: any
 }
 const LogoutModal: React.FC<Props> = ({
   isVisible,
   hide,
   navigation,
   homeScreen,
-  setNotificationModal
+  setNotificationModal,
+  allow
 }) => {
   const [anonymousUser, setanonymousUser] = useState<any>();
   const client = useApolloClient();
@@ -52,6 +54,7 @@ const LogoutModal: React.FC<Props> = ({
           value: "com.dbe.dashboardearth.v2",
         },
       ];
+      allow();
       setNotificationModal(false);
       await Linking.sendIntent(
         "android.settings.APP_NOTIFICATION_SETTINGS",
