@@ -30,6 +30,10 @@ export const styles = StyleSheet.create({
     marginHorizontal: 15,
     backgroundColor: Colors.lightGreen,
   },
+  button_getStaeted:{
+    backgroundColor: Colors.lightGreen,
+    width:"100%"
+  },
   buttonSocialLoginStyle: {
     marginTop: 20,
     borderWidth: 0.5,
@@ -278,7 +282,7 @@ export const styles = StyleSheet.create({
     alignItems: "center",
     marginHorizontal: 26,
     marginBottom: 20,
-    // marginTop: 40,
+    marginTop: "4%",
   },
   LaAddressSubTitlesocial: {
     ...Typography.Bodyregular,
@@ -395,9 +399,9 @@ export const styles = StyleSheet.create({
     marginTop: 50,
   },
   LogoDefault: {
-    marginTop: 65,
-    height: 100,
-    width: 100,
+    marginTop: "16%",
+    height: 80,
+    width: 80,
     justifyContent: "center",
     alignSelf: "center",
   },
@@ -410,7 +414,7 @@ export const styles = StyleSheet.create({
     ...Typography.Headinglarge,
     textAlign: "center",
     paddingTop: 10,
-    color: Colors.warmNeutralGround,
+    color: Colors.primaryGround900,
   },
   GuideForClimateText: {
     ...Typography.Headingsimple,
@@ -426,10 +430,10 @@ export const styles = StyleSheet.create({
     marginTop: 20,
   },
   findInertext: {
-    color: Colors.warmNeutralGround,
-    ...Typography.markDownH2,
-    paddingHorizontal: 16,
-    paddingVertical: 20,
+    color: Colors.primaryGround900,
+    ...Typography.Actiontitles,
+    paddingHorizontal: 30,
+    marginBottom:'15%'
   },
   StartedButton: {
     backgroundColor: Colors.lightGreen,
@@ -489,31 +493,32 @@ export const styles = StyleSheet.create({
   },
 
   bottomBackgroundLayera: {
-    height: 260,
-    position: "relative",
-    zIndex: -1,
-    bottom:
-      screenHeight > 500 && screenHeight <= 600
-        ? 65
-        : screenHeight > 600 && screenHeight <= 650
-        ? 45
-        : screenHeight > 650 && screenHeight <= 700
-        ? 25
-        : screenHeight > 700 && screenHeight <= 750
-        ? 20
-        : screenHeight > 750 && screenHeight <= 800
-        ? -40
-        : screenHeight > 800 && screenHeight <= 830
-        ? -100
-        : screenHeight > 830 && screenHeight <= 860
-        ? -130
-        : screenHeight > 860 && screenHeight <= 900
-        ? -150
-        : screenHeight > 900 && screenHeight <= 1000 // Galaxy S23 condition
-        ? -175
-        : screenHeight > 1000 && screenHeight <= 1110 // Galaxy A8 condition
-        ? -230
-        : -225,
+    position:"absolute",
+    bottom:"1%",
+    alignSelf:'center',
+    // zIndex: -1,
+    // bottom:
+    //   screenHeight > 500 && screenHeight <= 600
+    //     ? 65
+    //     : screenHeight > 600 && screenHeight <= 650
+    //     ? 45
+    //     : screenHeight > 650 && screenHeight <= 700
+    //     ? 25
+    //     : screenHeight > 700 && screenHeight <= 750
+    //     ? 20
+    //     : screenHeight > 750 && screenHeight <= 800
+    //     ? -40
+    //     : screenHeight > 800 && screenHeight <= 830
+    //     ? -100
+    //     : screenHeight > 830 && screenHeight <= 860
+    //     ? -130
+    //     : screenHeight > 860 && screenHeight <= 900
+    //     ? -150
+    //     : screenHeight > 900 && screenHeight <= 1000 // Galaxy S23 condition
+    //     ? -175
+    //     : screenHeight > 1000 && screenHeight <= 1110 // Galaxy A8 condition
+    //     ? -230
+    //     : -225,
   },
   notLaText: {
     color: Colors.warmNaturalType,
