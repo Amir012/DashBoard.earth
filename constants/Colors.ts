@@ -15,7 +15,8 @@ export default {
   tagText: "#25302F",
   progressBar: "#3C5756",
   singUpBackgroud1: "#5F7C7B",
-
+  gradient_color_2:"#D0E9FF",
+  gradient_color_1:"#399E7F",
   // Defined by figma
   lowContrastGround800: "#354C4B",
   midGreen: "#5F8785",
