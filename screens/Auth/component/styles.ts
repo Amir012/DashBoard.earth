@@ -11,6 +11,6 @@ export const styles = StyleSheet.create({
   underline: {
     ...Typography.hyperLink,
     textDecorationLine: 'underline',
-    color: Colors.lowContrastGround800,
+    color: Colors.primaryGround900,
   },
 });
