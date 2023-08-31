@@ -79,6 +79,7 @@ const UserInterests: React.FC<Props> = ({ navigation,route }) => {
       );
   
       navigation.navigate("NeighborhoodScreen")
+      setSelectedItems([])
     } catch (error) {
       console.error(error);
       // Handle the error as needed

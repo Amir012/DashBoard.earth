@@ -17,6 +17,9 @@ export default {
   singUpBackgroud1: "#5F7C7B",
   gradient_color_2:"#D0E9FF",
   gradient_color_1:"#399E7F",
+  gradient_search_field:"#1977F37D",
+  login_gradient:'#6FA995D1',
+  login_gradient_2:'#6FB1EF',
   // Defined by figma
   lowContrastGround800: "#354C4B",
   midGreen: "#5F8785",

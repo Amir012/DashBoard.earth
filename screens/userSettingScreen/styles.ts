@@ -167,10 +167,21 @@ export const styles = StyleSheet.create({
     color:Colors.primaryGround900
   },
   userNeightborhood: {
+    width:"100%",
     ...Typography.HeadingMedium,
     color: Colors.mainlyGreen,
-    marginHorizontal: "5%",
+    paddingHorizontal: "10%",
+
     alignSelf:'center',
+    textTransform: 'capitalize',
+  },
+  userNeightborhood_text: {
+    width:'100%',
+    ...Typography.TagsText,
+    color: Colors.mainlyGreen,
+    paddingHorizontal: "10%",
+    alignSelf:'center',
+
     textTransform: 'capitalize',
   },
   container: {
