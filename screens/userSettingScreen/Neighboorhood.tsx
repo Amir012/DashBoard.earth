@@ -5,6 +5,7 @@ import {
   TouchableOpacity,
   TextInput,
   FlatList,
+  Image,
 } from "react-native";
 import { ScrollView } from "react-native-gesture-handler";
 import { styles } from "./styles";
@@ -19,6 +20,10 @@ import Button from "components/Button";
 import Colors from "constants/Colors";
 import Location from "../../assets/svg/location.svg";
 import { LA } from "../../components/Neighborhood";
+import { LinearGradient } from "expo-linear-gradient";
+import { ACCESS_TOKEN } from "services/storage";
+import { AccessToken } from "react-native-fbsdk-next";
+import { transparent } from "react-native-paper/lib/typescript/styles/colors";
 interface Props {
   navigation: any;
 }
@@ -31,6 +36,7 @@ const NeighborhoodScreen: React.FC<Props> = ({ navigation }) => {
   const [selectedNeighborhood, setSelectedNeighborhood] = useState(null);
   const [dataRrender, setDataRender] = useState(null);
   const [emptyText, setEmptyText] = useState(false);
+  const [accessToken,setAccessToken]=useState("")
   useEffect(() => {
     (async () => {
       const localStoreLanguage = await AsyncStorage.getItem("Language");
@@ -70,7 +76,12 @@ const NeighborhoodScreen: React.FC<Props> = ({ navigation }) => {
       setEmptyText(false);
     }
   };
-
+  useEffect(()=>{
+    (async()=>{
+      const token: any = await AsyncStorage.getItem(ACCESS_TOKEN);
+      setAccessToken(token);
+    })();
+  },[ACCESS_TOKEN])
   useEffect(() => {
     if (
       searchText?.toLocaleLowerCase() ===
@@ -91,6 +102,9 @@ const NeighborhoodScreen: React.FC<Props> = ({ navigation }) => {
     setSaveCahnges(false);
     handleSearch(neighborhood?.neighborhood);
     // You can perform additional actions here if needed
+      if(accessToken===null){
+        navigation.navigate("SignUpSocialScreen")
+      }
   };
   const handleNeighborhood = (item: any) => {
     (async () => {
@@ -99,55 +113,99 @@ const NeighborhoodScreen: React.FC<Props> = ({ navigation }) => {
         lat: item?.coords?.lat,
         lng: item?.coords?.lng,
       };
-      console.log(item);
       await AsyncStorage.setItem("neighbourhood_name", neighbourhood_name);
       await AsyncStorage.setItem("LOCATION", JSON.stringify(location));
-      navigation.reset({
-        index: 0,
-        routes: [{ name: "Loading" }],
-      });
+      const token: any = await AsyncStorage.getItem(ACCESS_TOKEN);
+        setAccessToken(token)
+        navigation.reset({
+          index: 0,
+          routes: [{ name: "Loading" }],
+        });
+      
+      
     })();
   };
   return (
     <View style={styles.settingMain}>
-      <View style={{ marginTop: 70, flexDirection: "row" }}>
+      <View style={{ marginTop: "15%", flexDirection: "row" }}>
         <CustomBackButton
           containerStyle={styles.backButton}
           disable
           onPress={handleBackNavigation}
         />
-        <Text style={styles.userNeightborhood}>{LanguageTranslation(
-              "SETTINGS_EDIT_NEIGHBORHOOD",
-              languages
-            )}</Text>
+        <View style={{justifyContent:'center',flex:1,paddingHorizontal:'5%'}}>
+        <Image style={{width:"75%",height:8}} resizeMode="contain" source={require('../../assets/images/Progress_bar_2.png')}/>
+        </View>
       </View>
+      <View>
+        <Text style={styles.userNeightborhood}>
+          {LanguageTranslation("ONBOARDING_NEIGBORHOOD_HEADER", languages) ||
+            "Join your neighborhood!"}
+        </Text>
+        <Text style={styles.userNeightborhood_text}>
+          {LanguageTranslation("ONBOARDING_NEIGHBORHOOD_SUBHEADER", languages) ||
+            "Climate adaptation starts locally. We’ll guide you toward actions happening in your community."}
+        </Text>
+      </View>
+
       <View style={styles.container}>
         <View
           style={{
-            borderWidth: 0.5,
-            borderRadius: 5,
-            flexDirection: "row",
-            height: 40,
-            marginHorizontal: 20,
-            alignItems: "center",
-            backgroundColor: "#FFFFFF",
+            paddingHorizontal: 30,
+            width: "100%",
+            height: 55,
+            borderRadius: 13,
           }}
         >
-          <View style={{ paddingHorizontal: 10 }}>
-            <Icon name="search" size={24} color={Colors.black} />
-          </View>
-          <TextInput
-            style={styles.searchInput}
-            placeholder={LanguageTranslation(
-              "SETTINGS_CHANGE_YOUR_NEIGHBORHOOD",
-              languages
-            )}
-            placeholderTextColor={"#253837"}
-            value={searchText}
-            onChangeText={handleSearch}
-          />
+          <LinearGradient
+            style={[
+              {
+                borderRadius: 13,
+                flexDirection: "row",
+                height: 55,
+                alignItems: "center",
+                width: "100%",
+              },
+            ]}
+            locations={[0, 0.7, 1]}
+            colors={
+             [ Colors.boldGreenGround,Colors.gradient_search_field]
+
+            }
+            start={{ x: 0, y: 0.5 }}
+            end={{ x: 0, y: 0 }}
+          >
+            <View
+              style={{
+                flexDirection: "row",
+                alignSelf: "center",
+                alignContent: "center",
+                justifyContent: "center",
+                marginLeft: "0.3%",
+                width: "99.3%",
+                height: 53,
+                alignItems: "center",
+                borderRadius: 13,
+                backgroundColor: "#FFFFFF",
+              }}
+            >
+              <View style={{ paddingHorizontal: 10 }}>
+                <Icon name="search" size={24} color={Colors.black} />
+              </View>
+              <TextInput
+                style={styles.searchInput}
+                placeholder={LanguageTranslation(
+                  "ONBOARDING_SEARCH_NEIGHBORHOOD",
+                  languages
+                )||"Search"}
+                placeholderTextColor={"#253837"}
+                value={searchText}
+                onChangeText={handleSearch}
+              />
+            </View>
+          </LinearGradient>
         </View>
-        <View style={{ borderTopWidth: 0.5, marginTop: 25 }}>
+        <View style={{ marginTop: 25 }}>
           {emptyText === false ? (
             <>
               <FlatList
@@ -158,12 +216,12 @@ const NeighborhoodScreen: React.FC<Props> = ({ navigation }) => {
                     bounces={false}
                     showsVerticalScrollIndicator={false}
                   >
-                    <View style={{ borderBottomWidth: 0.5 }}>
+                    <View style={{ borderBottomWidth: 0.5,width:"90%",alignSelf:'center' }}>
                       <TouchableOpacity
                         style={{ flexDirection: "row", paddingVertical: 15 }}
                         onPress={() => handleNeighborhoodPress(item)}
                       >
-                        <View style={{ paddingLeft:20,paddingRight:15 }}>
+                        <View style={{ paddingLeft: 20, paddingRight: 15 }}>
                           <Location />
                         </View>
                         <Text style={styles.listItem}>
@@ -190,17 +248,17 @@ const NeighborhoodScreen: React.FC<Props> = ({ navigation }) => {
           )}
         </View>
       </View>
-     {emptyText ===false?
-      <View style={styles.buttonView}>
-      <Button
-        disabled={saveCahnges}
-        style={styles.Selector_button}
-        label={"save changes"}
-        labelStyle={{ color: "#000000" }}
-        onPress={() => handleNeighborhood(selectedNeighborhood)}
-      />
-    </View>:null
-     }
+      {emptyText === false && accessToken ? (
+        <View style={styles.buttonView}>
+          <Button
+            disabled={saveCahnges}
+            style={styles.Selector_button}
+            label={"save changes"}
+            labelStyle={{ color: "#000000" }}
+            onPress={() => handleNeighborhood(selectedNeighborhood)}
+          />
+        </View>
+      ) : null}
     </View>
   );
 };
