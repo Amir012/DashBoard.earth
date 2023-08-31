@@ -599,7 +599,8 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
                 location: {
                   type: "Point",
                   coordinates: [location?.lat, location?.lng],
-                },
+                }||"",
+                neighborhood:"",
               },
             }).then(async (res: any) => {
               analytics.identify(userId);

@@ -168,6 +168,7 @@ export const CREATE_USER_SETTINGS_AND_PROFILE = gql`
     $firstName: String!
     $lastName: String!
     $location: GeoJSON
+    $neighborhood:String!
   ) {
     createUserSetting(
       input: {
@@ -176,12 +177,14 @@ export const CREATE_USER_SETTINGS_AND_PROFILE = gql`
           lastName: $lastName
           userId: $userId
           location: $location
+          neighbourhood: $neighborhood
         }
       }
     ) {
       clientMutationId
       userSetting {
         id
+        neighbourhood
       }
     }
     createUserProfile(input: { userProfile: { userId: $userId } }) {
@@ -230,3 +233,13 @@ export const DELETE_USER = gql`
     }
   }
 `;
+export const UPDATE_USER_LOCATION=gql`
+mutation updateAdress($location: GeoJSON, $id: UUID!) {
+  updateUserLocation(input: {patch: {coords: $location}, id: $id}) {
+    userLocation {
+      coords {
+        geojson
+      }
+    }
+  }
+}`

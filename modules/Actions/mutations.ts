@@ -350,25 +350,19 @@ export const UPDATE_USER_SETTINGS = gql`
   }
 `;
 export const UPDATE_USER_SETTINGS_NEIGHBORHOOD = gql`
-  mutation createUserSettingMutation(
-    $location: GeoJSON
-    $userId: UUID!
-    $id: UUID!
+mutation createUserSettingMutation($location: GeoJSON, $userId: UUID!, $id: UUID!, $neighborhood: String) {
+  updateUserSetting(
+    input: {id: $id, patch: {location: $location, userId: $userId, neighbourhood: $neighborhood}}
   ) {
-    updateUserSetting(
-      input: {
-        id: $id
-        patch: { location: $location, userId: $userId }
-      }
-    ) {
-      userSetting {
-        id
-        location {
-          geojson
-        }
+    userSetting {
+      id
+      neighbourhood
+      location {
+        geojson
       }
     }
   }
+}
 `;
 export const CREATE_USER_LOCATION = gql`
   mutation createUserLocation(

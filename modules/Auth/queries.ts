@@ -72,6 +72,7 @@ export const CURRENT_USER_DISPLAY_NAME = gql`
         id
         firstName
         lastName
+        neighbourhood
       }
     }
   }
@@ -228,3 +229,18 @@ query getUserAddress($userId:UUID!){
     }
   }
 }`;
+export const GET_USER_LOCATION=gql`
+query getGetCurrentUserDisplayName{
+  getCurrentUser {
+    userSetting {
+      id
+      user{
+        userLocations{
+          nodes{
+            id
+          }
+        }
+      }
+    }
+  }
+}`

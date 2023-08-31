@@ -96,6 +96,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [loading, setLoading] = useState(false);
+  const {data}=route?.params?.data;
   const [firstNameError, setFirstNameError] = useState<string | undefined>(
     undefined
   );
@@ -259,11 +260,12 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
           const displayName = `${firstName} ${lastName
             .charAt(0)
             .toUpperCase()}`;
-          let location = await AsyncStorage.getItem("LOCATION");
-          location = JSON.parse(location);
+          let location = data?.location;
+
           let typeId = locationTypeData?.find(
             (locationType: any) => locationType?.name === "home"
           );
+          let neighborhood= data?.neighbourhood_name;
           await createUserSettings({
             variables: {
               userId,
@@ -274,6 +276,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
                 type: "Point",
                 coordinates: [location?.lat, location?.lng],
               },
+              neighborhood,
             },
           }).then(async (res: any) => {
             const localStoreLanguage = await AsyncStorage.getItem("Language");
@@ -430,35 +433,35 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
           showsVerticalScrollIndicator={false}
         >
           <View
-        style={{
-          marginHorizontal: 16,
-          marginBottom:20,
-          display: "flex",
-          flexDirection: "row",
-        }}
-       >
-        <TouchableOpacity
-          style={styles.back_logo}
-          onPress={handleGoBack}
-        >
-          <Ionicons name="chevron-back-sharp" size={30} color={Colors.black} />
-        </TouchableOpacity>
-        <View
-          style={{
-            justifyContent: "center",
-            flex: 1,
-            paddingHorizontal: "7%",
-          }}
-        >
-          <Image
-            style={{ width: "85%", height: 8 }}
-            resizeMode="contain"
-            source={require("../../assets/images/Progress_bar_3.png")}
-          />
-        </View>
-      </View>
-          <View style={{ marginHorizontal: 26 }}>
+            style={{
+              marginHorizontal: 16,
+              marginBottom: 20,
+              display: "flex",
+              flexDirection: "row",
+            }}
+          >
+            <TouchableOpacity style={styles.back_logo} onPress={handleGoBack}>
+              <Ionicons
+                name="chevron-back-sharp"
+                size={30}
+                color={Colors.black}
+              />
+            </TouchableOpacity>
+            <View
+              style={{
+                justifyContent: "center",
+                flex: 1,
+                paddingHorizontal: "7%",
+              }}
+            >
+              <Image
+                style={{ width: "85%", height: 8 }}
+                resizeMode="contain"
+                source={require("../../assets/images/Progress_bar_3.png")}
+              />
+            </View>
           </View>
+          <View style={{ marginHorizontal: 26 }}></View>
           <Text style={styles.LaSignupTitle}>
             {LanguageTranslation("SIGN_UP", language)}
           </Text>
@@ -553,8 +556,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             secureTextEntry={CPVisible}
             textContentType="password"
           />
-          <View style={{ marginTop: 40, width: "100%",height:170 }}>
-          </View>
+          <View style={{ marginTop: 40, width: "100%", height: 170 }}></View>
           {loading ? (
             <LoadingButton
               containerStyle={[
