@@ -31,6 +31,7 @@ import TitleText from "components/TitleText";
 import AppleSvg from "assets/svg/apple.svg";
 import GoogleSvg from "assets/svg/google.svg";
 import FacebookSvg from "assets/svg/facebook.svg";
+import SignUp from "assets/svg/SignUp.svg";
 import * as AppleAuthentication from "expo-apple-authentication";
 import RegularText from "components/RegularText";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -801,156 +802,149 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   return (
-    <ScrollView
-      style={{ flexGrow: 1, backgroundColor: Colors.warmNeutralGround }}
-    >
-      <View style={styles.LaSignupMainSocial}>
+    <View style={styles.LaSignupMainSocial}>
+      <View
+        style={{
+          marginHorizontal: 16,
+          margin:35,
+          display: "flex",
+          flexDirection: "row",
+        }}
+      >
+        <TouchableOpacity
+          style={styles.back_logo}
+          onPress={() => navigation.goBack()}
+        >
+          <Ionicons name="chevron-back-sharp" size={30} color={Colors.black} />
+        </TouchableOpacity>
         <View
           style={{
-            marginHorizontal: 26,
-            display: "flex",
-            flexDirection: "row",
-            justifyContent: "space-between",
+            justifyContent: "center",
+            flex: 1,
+            paddingHorizontal: "7%",
           }}
         >
-          <TouchableOpacity
-            style={styles.back_logo}
-            onPress={() => navigation.replace("AnonymousLogin")}
-          >
-            <Ionicons
-              name="chevron-back-sharp"
-              size={30}
-              color={Colors.black}
-            />
-          </TouchableOpacity>
-        </View>
-        <View style={styles.logoContainer}>
           <Image
-            source={require("../../assets/images/DBE_Logo.png")}
-            style={styles.Main_Logo}
+            style={{ width: "85%", height: 8 }}
+            resizeMode="contain"
+            source={require("../../assets/images/Progress_bar_3.png")}
           />
         </View>
-
-        <TitleText
-          style={{
-            textTransform: "none",
-            alignSelf: "center",
-            color: Colors.mainlyGreen,
-          }}
-        >
-          {LanguageTranslation("SIGN_UP", language)}
-        </TitleText>
-        <TitleText style={[styles.headerTextSignUp, { textTransform: "none" }]}>
-          {LanguageTranslation("SIGN_UP_CREATE_ACCOUNT", language)}
-        </TitleText>
-        {googleLoading ? (
-          <CustomeLoadingButton
-            indicatorColor={Colors.primaryGround900}
-            containerStyle={styles.buttonSocialLoginStyleSignUp}
-          />
-        ) : (
-          <ButtonSocialLogin
-            style={styles.buttonSocialLoginStyleSignUp}
-            type="primary"
-            SocialSvg={GoogleSvg}
-            labelStyle={styles.buttonTextSocial}
-            label={LanguageTranslation("SIGN_UP_CONTINUE_GOOGLE", language)}
-            onPress={googleLogin}
-            disabled={false}
-          />
-        )}
-        {faceBookLoading ? (
-          <CustomeLoadingButton
-            indicatorColor={Colors.primaryGround900}
-            containerStyle={styles.buttonSocialLoginStyleSignUp}
-          />
-        ) : (
-          <ButtonSocialLogin
-            style={styles.buttonSocialLoginStyleSignUp}
-            type="primary"
-            SocialSvg={FacebookSvg}
-            labelStyle={styles.buttonTextSocial}
-            label={LanguageTranslation("SIGN_UP_CONTINUE_FACEBOOK", language)}
-            onPress={facebookLogin}
-            disabled={false}
-          />
-        )}
-        {Platform.OS === "ios" ? (
-          <>
-            {loading ? (
-              <CustomeLoadingButton
-                indicatorColor={Colors.primaryGround900}
-                containerStyle={styles.buttonSocialLoginStyleSignUp}
-              />
-            ) : (
-              <ButtonSocialLogin
-                style={styles.buttonSocialLoginStyleSignUp}
-                type="primary"
-                SocialSvg={AppleSvg}
-                labelStyle={styles.buttonTextSocialApple}
-                label={LanguageTranslation("SIGN_UP_CONTINUE_APPLE", language)}
-                onPress={appleLogin}
-                disabled={false}
-              />
-            )}
-          </>
-        ) : null}
-        <Button
-          style={[styles.button, { marginHorizontal: 25 }]}
-          type="primary"
-          labelStyle={styles.buttonText}
-          label={LanguageTranslation("SIGN_UP_WITH_EMAIL", language)}
-          onPress={handleNext}
+      </View>
+      <TitleText
+        style={{
+          textTransform: "none",
+          alignSelf: "center",
+          color: Colors.mainlyGreen,
+          marginTop: "5%",
+        }}
+      >
+        {LanguageTranslation("CREATE_ACCOUNT_HEADER", language) ||
+          "Almost there!"}
+      </TitleText>
+      <TitleText style={[styles.headerTextSignUp, { textTransform: "none" }]}>
+        {LanguageTranslation("CREATE_ACCOUNT_SUBHEADER", language) ||
+          "Create an account to take action, see your impact, and earn rewards."}
+      </TitleText>
+      <View style={styles.logoContainer}>
+        <Image
+          source={require("../../assets/images/Biodiversity.png")}
+          style={{ height: 50, width: 70 }}
         />
-        <View>
-          {Constants?.manifest2?.extra?.expoClient?.extra?.API_URL ===
-            "https://api.stage.dbe.la/graphql" ||
-          Constants?.manifest?.extra?.API_URL ===
-            "https://api.stage.dbe.la/graphql" ? (
-            <Text style={styles.titleText}>
-              Stage-DB Sprint39 {new Date().toDateString()}
-            </Text>
-          ) : null}
-        </View>
-        <Text
-          style={[
-            styles.LaSignupTermText1,
-            { marginHorizontal: 60, marginTop: 20 },
-          ]}
-          numberOfLines={2}
-        >
-          {LanguageTranslation("email_password_terms", language)}
-        </Text>
+      </View>
+      {googleLoading ? (
+        <CustomeLoadingButton
+          indicatorColor={Colors.primaryGround900}
+          containerStyle={styles.buttonSocialLoginStyleSignUp}
+        />
+      ) : (
+        <ButtonSocialLogin
+          style={styles.buttonSocialLoginStyleSignUp}
+          type="primary"
+          SocialSvg={GoogleSvg}
+          labelStyle={styles.buttonTextSocial}
+          label={LanguageTranslation("SIGN_UP_CONTINUE_GOOGLE", language)}
+          onPress={googleLogin}
+          disabled={false}
+        />
+      )}
+      {faceBookLoading ? (
+        <CustomeLoadingButton
+          indicatorColor={Colors.primaryGround900}
+          containerStyle={styles.buttonSocialLoginStyleSignUp}
+        />
+      ) : (
+        <ButtonSocialLogin
+          style={styles.buttonSocialLoginStyleSignUp}
+          type="primary"
+          SocialSvg={FacebookSvg}
+          labelStyle={styles.buttonTextSocial}
+          label={LanguageTranslation("SIGN_UP_CONTINUE_FACEBOOK", language)}
+          onPress={facebookLogin}
+          disabled={false}
+        />
+      )}
+      {Platform.OS === "ios" ? (
+        <>
+          {loading ? (
+            <CustomeLoadingButton
+              indicatorColor={Colors.primaryGround900}
+              containerStyle={styles.buttonSocialLoginStyleSignUp}
+            />
+          ) : (
+            <ButtonSocialLogin
+              style={styles.buttonSocialLoginStyleSignUp}
+              type="primary"
+              SocialSvg={AppleSvg}
+              labelStyle={styles.buttonTextSocialApple}
+              label={LanguageTranslation("SIGN_UP_CONTINUE_APPLE", language)}
+              onPress={appleLogin}
+              disabled={false}
+            />
+          )}
+        </>
+      ) : null}
+      <View style={styles.container}>
+        <View style={styles.line} />
+        <Text style={styles.orText}>or</Text>
+        <View style={styles.line} />
+      </View>
 
-        <Text onPress={handleTermsPress} style={styles.LaSignupLinkText1}>
-          {LanguageTranslation("T&C", language)}
-        </Text>
+      <ButtonSocialLogin
+        style={styles.buttonSocialLoginStyleSignUp}
+        type="primary"
+        SocialSvg={SignUp}
+        labelStyle={[styles.buttonTextSocialApple, { paddingLeft: 15 }]}
+        label={LanguageTranslation("SIGN_UP_WITH_EMAIL", language)}
+        onPress={handleNext}
+      />
+      <View style={{marginTop:10}}>
+        {Constants?.manifest2?.extra?.expoClient?.extra?.API_URL ===
+          "https://api.stage.dbe.la/graphql" ||
+        Constants?.manifest?.extra?.API_URL ===
+          "https://api.stage.dbe.la/graphql" ? (
+          <Text style={styles.titleText}>
+            Stage-DB Sprint39 {new Date().toDateString()}
+          </Text>
+        ) : null}
       </View>
       <View
         style={{
-          marginTop:
-            Platform.OS === "android"
-              ? 155
-              : Dimensions.get("window").height > 810
-              ? Dimensions.get("window").height - 810
-              : 120,
-          height: 250,
-          width: "100%",
+          height: "100%",
+          position: "absolute",
+          width:'100%',
+          top: "95%",
         }}
       >
-        <ImageBackground
-          resizeMode="cover"
-          style={{ height: 300 }}
-          source={require("../../assets/images/signUpBG.png")}
-        />
-        <RegularText
-          onPress={() => navigation.navigate("SignIn")}
-          style={styles.alreadyAccount}
+        <Text
+          style={[styles.LaSignupTermText1, { marginHorizontal: 40 }]}
+          numberOfLines={2}
+          onPress={handleTermsPress}
         >
-          {LanguageTranslation("SIGN_UP_ALREADY_LOG_IN", language)}
-        </RegularText>
+          {LanguageTranslation("email_password_terms", language)}
+        </Text>
       </View>
-    </ScrollView>
+    </View>
   );
 };
 
