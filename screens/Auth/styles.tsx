@@ -13,6 +13,30 @@ export const styles = StyleSheet.create({
     paddingVertical: 40,
     width: "10%",
   },
+  container: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 20,
+    paddingHorizontal:"13%"
+  },
+  line: {
+    flex: 1,
+    height: 1,
+    backgroundColor: '#000000B2',
+    marginHorizontal: 10,
+  },
+  orText: {
+    fontSize: 16,
+    color: '#000000B2',
+  },
+  gradient_view:{
+    borderRadius: 14,
+    width: "90%",
+    marginHorizontal:25,
+    alignSelf:'center',
+    justifyContent:'center'
+  },
   screen: {
     paddingTop: 30,
     flex: 1,
@@ -35,24 +59,24 @@ export const styles = StyleSheet.create({
     width:"100%"
   },
   buttonSocialLoginStyle: {
-    marginTop: 20,
-    borderWidth: 0.5,
     borderColor: Colors.iconGray,
-    marginHorizontal: 15,
+    height:"98.2%",
+    width:'99.4%',
+    alignSelf:'center',
     backgroundColor: Colors.white,
   },
   buttonSocialLoginStyleSignUp: {
-    marginTop: 10,
-    borderWidth: 0.5,
-    borderColor: Colors.iconGray,
-    marginHorizontal: 25,
+    alignSelf:'center',
+    height:"97%",
+    width:'99.4%',
     backgroundColor: Colors.white,
   },
   logoContainer: {
     justifyContent: "center",
     alignSelf: "center",
     marginBottom: 12,
-    marginTop: -15,
+    
+    marginTop: 10,
   },
   Main_Logo: {
     height: 65,
@@ -84,11 +108,12 @@ export const styles = StyleSheet.create({
     color: Colors.primaryGround900,
   },
   headerTextSignUp: {
-    ...Typography.Lato_700Bold,
+    ...Typography.markDownText,
     alignSelf: "center",
     marginVertical: 20,
-    paddingHorizontal: 20,
+    paddingHorizontal: 40,
     color: Colors.primaryGround900,
+    textAlign:'center'
   },
   buttonTextSocial: {
     fontSize: 15,
@@ -139,8 +164,8 @@ export const styles = StyleSheet.create({
     backgroundColor: Colors.warmNeutralGround,
   },
   LaSignupMainSocial: {
-    marginTop: 40,
-    backgroundColor: Colors.warmNeutralGround,
+    height:'100%',
+    backgroundColor:Colors.warmNeutralGround
   },
   LaSignupBackButton: {
     marginHorizontal: 20,
@@ -150,8 +175,9 @@ export const styles = StyleSheet.create({
     justifyContent: "center",
   },
   LaSignupTitle: {
-    ...Typography.Headinglarge,
+    ...Typography.HomeScreen_location_heading,
     marginHorizontal: 26,
+    paddingVertical:8,
     textAlign: "center",
     color: Colors.primaryGround900,
   },
@@ -171,10 +197,11 @@ export const styles = StyleSheet.create({
     color: Colors.primaryGround900,
   },
   LaSignupTermText1: {
-    fontSize: 14,
-    lineHeight: 20,
+    fontSize: 10,
+    lineHeight: 12,
     marginTop: 4,
-    marginHorizontal: 26,
+    marginHorizontal: 10,
+    justifyContent:'center',
     textAlign: "center",
     color: Colors.primaryGround900,
     fontWeight: "bold",
@@ -623,7 +650,52 @@ export const userIntrestStyle = StyleSheet.create({
   container: {
     backgroundColor: Colors.warmNeutralGround,
     flex: 1,
-    paddingVertical: 20,
+    paddingTop: 20,
+  },
+  climate_selected: {
+    flexDirection: "column",
+    alignSelf: "center",
+    justifyContent: "center",
+    width: "98%",
+    height: "97%",
+    alignItems: "center",
+    borderRadius: 14,
+    backgroundColor: Colors.white,
+  },
+  climate_container: {
+    flexDirection: "column",
+    alignSelf: "center",
+    justifyContent: "center",
+    width: "100%",
+    height: "100%",
+    alignItems: "center",
+    borderRadius: 14,
+    backgroundColor: "#f9f6ea",
+  },
+  gradient_view:{
+    borderRadius: 14,
+    height:"100%",
+    width: "100%",
+    alignSelf:'center',
+    justifyContent:'center'
+  },
+  progress_view: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    paddingRight: "9%",
+  },
+  IntesetClick: {
+    backgroundColor: "#f9f6ea",
+    borderWidth: 2,
+    borderColor: "transparent",
+    borderRadius: 14,
+  },
+  IntersetView: {
+    backgroundColor: Colors.white,
+    borderWidth: 1,
+    borderColor: "#D6D3C8",
+    borderRadius: 14,
   },
   backButtonContainer: {},
   backButtonlogo: {
@@ -634,13 +706,13 @@ export const userIntrestStyle = StyleSheet.create({
     fontSize: 16,
     // fontFamily: "Glory-Regular",
     // width:'80%',
-    alignSelf:'center',
-    justifyContent:'center',
+    alignSelf: "center",
+    justifyContent: "center",
     lineHeight: 17,
     textDecorationLine: "underline",
   },
-  buttondisable:{
-    marginVertical: 20,
+  buttondisable: {
+    // marginVertical: 20,
     marginTop: 40,
     backgroundColor: "#ACEBCF",
     width: "83%",
@@ -658,6 +730,10 @@ export const userIntrestStyle = StyleSheet.create({
     justifyContent: "space-between",
     alignItems: "center",
     paddingHorizontal: 10,
+  },
+  header_climate: {
+    height: 10,
+    width: 186,
   },
   headingContainer: {
     alignSelf: "center",
@@ -680,20 +756,11 @@ export const userIntrestStyle = StyleSheet.create({
   },
   listContainer: {
     width: "44%",
-    height: 110,
-    marginLeft: 16,
-    marginTop: 20,
+    height: 120,
+    marginHorizontal: 9,
+    marginTop: 15,
     alignItems: "center",
     justifyContent: "center",
-    borderRadius: 5,
-    elevation: 3,
-    shadowColor: Colors.black,
-    shadowOffset: {
-      width: 0.3,
-      height: 2,
-    },
-    shadowOpacity: 0.4,
-    shadowRadius: 1,
   },
   userIntrestImage: {
     height: 45,
@@ -704,7 +771,7 @@ export const userIntrestStyle = StyleSheet.create({
   },
   userIntrestText: {
     textAlign: "center",
-    paddingHorizontal: 22,
+    paddingHorizontal: 10,
     fontSize: 16,
     fontFamily: "gilroy-bold",
     lineHeight: 17,

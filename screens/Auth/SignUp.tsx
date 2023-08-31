@@ -61,6 +61,7 @@ import HeaderLanguage from "components/HeaderLanguage";
 import SelectLanguageModal from "components/SelectLanguageModal";
 import LogRocket from "@logrocket/react-native";
 import { AppsFlyer } from "constants/AppsFlyer";
+import { Ionicons } from "@expo/vector-icons";
 interface Props {
   navigation: any;
   route: any;
@@ -428,40 +429,45 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
           bounces={false}
           showsVerticalScrollIndicator={false}
         >
-          <TouchableOpacity
-            style={styles.LaSignupBackButton}
-            onPress={handleGoBack}
-          >
-            <FontAwesome
-              name="angle-left"
-              size={32}
-              color={Colors.primaryGround900}
-            />
-          </TouchableOpacity>
-          <View style={{ marginHorizontal: 26, marginTop: -20 }}>
-            <HeaderLanguage
-              right
-              title={"DASHBOARD.EARTH"}
-              onPressLangugae={handleLanguage}
-            />
-            <SelectLanguageModal
-              Visibility={languageSelection}
-              Navigation={navigation}
-              onPressBack={() => {
-                setLanguageSelection(false);
-              }}
-            />
-          </View>
-          <View style={styles.logoContainer}>
-            <Image
-              source={require("../../assets/images/DBE_Logo.png")}
-              style={styles.Main_Logo}
-            />
+          <View
+        style={{
+          marginHorizontal: 16,
+          marginBottom:20,
+          display: "flex",
+          flexDirection: "row",
+        }}
+       >
+        <TouchableOpacity
+          style={styles.back_logo}
+          onPress={handleGoBack}
+        >
+          <Ionicons name="chevron-back-sharp" size={30} color={Colors.black} />
+        </TouchableOpacity>
+        <View
+          style={{
+            justifyContent: "center",
+            flex: 1,
+            paddingHorizontal: "7%",
+          }}
+        >
+          <Image
+            style={{ width: "85%", height: 8 }}
+            resizeMode="contain"
+            source={require("../../assets/images/Progress_bar_3.png")}
+          />
+        </View>
+      </View>
+          <View style={{ marginHorizontal: 26 }}>
           </View>
           <Text style={styles.LaSignupTitle}>
             {LanguageTranslation("SIGN_UP", language)}
           </Text>
-
+          <View style={styles.logoContainer}>
+            <Image
+              source={require("../../assets/images/Biodiversity.png")}
+              style={styles.Main_Logo}
+            />
+          </View>
           <Input
             errorContainer={{ marginLeft: 11 }}
             label={LanguageTranslation("EMAIL_ADDRESS", language)}
@@ -547,29 +553,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             secureTextEntry={CPVisible}
             textContentType="password"
           />
-          <View style={{ marginTop: 40, width: "100%" }}>
-            <Image
-              style={{ width: "100%", height: 270 }}
-              resizeMode={"cover"}
-              source={require("../../assets/images/signUpBG.png")}
-            />
-            <View
-              style={{
-                position: "absolute",
-                alignSelf: "center",
-                marginHorizontal: 15,
-              }}
-            >
-              <RegularText style={styles.LaSignupTermText}>
-                {`${LanguageTranslation("email_password_terms", language)} `}
-              </RegularText>
-              <RegularText
-                onPress={handleTermsPress}
-                style={styles.LaSignupLinkText}
-              >
-                {LanguageTranslation("T&C", language)}
-              </RegularText>
-            </View>
+          <View style={{ marginTop: 40, width: "100%",height:170 }}>
           </View>
           {loading ? (
             <LoadingButton
