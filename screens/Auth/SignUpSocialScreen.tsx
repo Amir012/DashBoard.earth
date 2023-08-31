@@ -105,6 +105,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
   const setUserSavedLocationWithBound = useSetRecoilState(
     UserSavedLocationWithBound
   );
+  const {data}=route?.params;
   const [getUserEmail, { data: userEmailResponse, error: userEmailError }] =
     useLazyQuery(GET_USER_EMAIL, {
       fetchPolicy: "no-cache",
@@ -354,7 +355,10 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const handleNext = () => {
     signUpEvent("sign_up_with_clicked", "Email");
-    navigation.navigate("SignUp");
+    navigation.navigate("SignUp"
+    ,{data:{
+      data
+    }});
   };
 
   GoogleSignin.configure({
@@ -496,8 +500,8 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
             const displayName = `${firstName} ${lastName
               ?.charAt(0)
               ?.toUpperCase()}`;
-            let location = await AsyncStorage.getItem("LOCATION");
-            location = JSON.parse(location);
+            let location = data?.location;
+            let neighborhood=data?.neighbourhood_name
             let typeId = locationTypeData?.find(
               (locationType: any) => locationType?.name === "home"
             );
@@ -511,6 +515,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
                   type: "Point",
                   coordinates: [location?.lat, location?.lng],
                 },
+                neighborhood:neighborhood||""
               },
             }).then(async (res: any) => {
               analytics.identify(userId);
