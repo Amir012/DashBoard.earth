@@ -828,7 +828,8 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
             label={LanguageTranslation("EMAIL", language)}
             error={emailError}
             value={email}
-            colorProp={Colors.iconGray}
+            colorProp={Colors.boldGreenGround}
+            outlineProp={Colors.boldGreenGround}
             onChangeText={setEmail}
             returnKeyType="next"
             onSubmitEditing={() => passwordRef.current?.focus()}
@@ -845,7 +846,8 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
                 color={Colors.iconGray}
               />
             }
-            colorProp={Colors.iconGray}
+            colorProp={Colors.boldGreenGround}
+            outlineProp={Colors.boldGreenGround}
             ref={passwordRef}
             value={password}
             onChangeText={setPassword}

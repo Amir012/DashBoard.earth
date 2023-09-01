@@ -118,6 +118,7 @@ const NeighborhoodScreen: React.FC<Props> = ({ navigation }) => {
           lat: neighborhood?.coords?.lat,
           lng: neighborhood?.coords?.lng,
         };
+        handleSearch("")
         navigation.navigate("SignUpSocialScreen", {
           data: {
             neighbourhood_name,
