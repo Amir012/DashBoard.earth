@@ -3,6 +3,7 @@ import Typography from "constants/Typography";
 import { StyleSheet, Dimensions, Platform } from "react-native";
 const screenHeight = Dimensions.get("screen").height;
 export const styles = StyleSheet.create({
+  main_container:{ flex: 1 },
   SignIncontainer: {
     //paddingTop: 15,
     flex: 1,
@@ -129,6 +130,13 @@ export const styles = StyleSheet.create({
     marginHorizontal: 15,
     color: Colors.iconGray,
   },
+  notLA:{
+    paddingHorizontal: 20,
+    flex: 1,
+    justifyContent: "center",
+    alignSelf: "center",
+  },
+  getstarted_container:{ paddingHorizontal: 20, paddingVertical: "7%" },
   // Forgot screen
   forgotScrollViewContainer: {
     justifyContent: "space-between",
@@ -433,7 +441,7 @@ export const styles = StyleSheet.create({
     alignSelf: "center",
   },
   textView: {
-    marginTop: 60,
+    marginTop:'9%',
     alignSelf: "center",
     paddingHorizontal: 16,
   },
@@ -451,16 +459,12 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 50,
   },
   findText: {
-    ...Typography.Headingsimple,
     textAlign: "center",
     color: Colors.primaryGround900,
-    marginTop: 20,
-  },
-  findInertext: {
-    color: Colors.primaryGround900,
     ...Typography.Actiontitles,
+    marginTop: 35,
     paddingHorizontal: 30,
-    marginBottom:'15%'
+    marginBottom:'10%'
   },
   StartedButton: {
     backgroundColor: Colors.lightGreen,
