@@ -136,7 +136,7 @@ export const styles = StyleSheet.create({
     justifyContent: "center",
     alignSelf: "center",
   },
-  getstarted_container:{ paddingHorizontal: 20, paddingVertical: "7%" },
+  getstarted_container:{ paddingHorizontal: 20, paddingVertical: "10%" },
   // Forgot screen
   forgotScrollViewContainer: {
     justifyContent: "space-between",
@@ -740,22 +740,19 @@ export const userIntrestStyle = StyleSheet.create({
     width: 186,
   },
   headingContainer: {
-    alignSelf: "center",
-    marginTop: 40,
+    width:'99%',
+    marginTop: 30,
   },
   titleText: {
-    textAlign: "center",
     paddingHorizontal: 16,
     ...Typography.markDownH1,
+    flex:1,
     color: Colors.mainlyGreen,
   },
   subHeading: {
     fontSize: 16,
-    // fontFamily: "Glory-Medium",
     lineHeight: 17,
-    textAlign: "center",
     marginVertical: 15,
-
     color: Colors.mainlyGreen,
   },
   listContainer: {
