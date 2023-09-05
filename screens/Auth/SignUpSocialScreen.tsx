@@ -521,7 +521,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
                 date: new Date().toDateString(),
               });
               let climate_interset: any = await AsyncStorage.getItem(
-                "climiate_interset"
+                "climiate_interest"
               );
               climate_interset = JSON.parse(climate_interset);
 

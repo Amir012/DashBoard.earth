@@ -162,7 +162,7 @@ const UserInterests: React.FC<Props> = ({ navigation,route }) => {
     const user_Id: any = await AsyncStorage.getItem("USER_ID");
 
     await AsyncStorage.setItem(
-      "climiate_interset",
+      "climiate_interest",
       JSON.stringify(climate_interset)
     );
     analytics.track("climate_interest_selected", {
@@ -292,7 +292,7 @@ const UserInterests: React.FC<Props> = ({ navigation,route }) => {
             style={userIntrestStyle.gradient_view}
             locations={[0, 0.7, 1]}
             colors={
-              getSelected(item?.id) ? [Colors.gradient_color_1, Colors.gradient_color_2] : [""]
+              getSelected(item?.id) ? [Colors.gradient_color_1, Colors.gradient_color_2] : ["",""]
             }
             
             start={{ x: 0.4, y:0.3 }}

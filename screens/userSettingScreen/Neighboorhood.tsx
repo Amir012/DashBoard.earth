@@ -24,11 +24,14 @@ import { LinearGradient } from "expo-linear-gradient";
 import { ACCESS_TOKEN } from "services/storage";
 import { AccessToken } from "react-native-fbsdk-next";
 import { transparent } from "react-native-paper/lib/typescript/styles/colors";
+import { useSegment } from "hooks/useSegment";
+import { analytics } from "services/analytics";
 interface Props {
   navigation: any;
 }
 
 const NeighborhoodScreen: React.FC<Props> = ({ navigation }) => {
+  const { Segment } = useSegment();
   const [searchText, setSearchText] = useState("");
   const languages = useRecoilValue(LanguageData);
   const [language, setLanguage] = useState("");
@@ -102,9 +105,32 @@ const NeighborhoodScreen: React.FC<Props> = ({ navigation }) => {
     setSaveCahnges(false);
     handleSearch(neighborhood?.neighborhood);
     // You can perform additional actions here if needed
-      if(accessToken===null){
-        navigation.navigate("SignUpSocialScreen")
-      }
+    if (accessToken === null) {
+        let neighbourhood_name = neighborhood?.neighborhood;
+        let location = {
+          lat: neighborhood?.coords?.lat,
+          lng: neighborhood?.coords?.lng,
+        };
+        handleSearch("")
+        Segment?.cio?.trackAnonymous({
+          name: "user_neighborhood",
+          data: {
+            neighborhood: neighborhood?.neighborhood,
+          },
+        });
+        analytics.track("user_neighborhood", {
+          neighborhood: neighborhood?.neighborhood,
+        });
+        analytics.getPeople().set({
+          neighborhood: neighborhood?.neighborhood,
+        });
+        navigation.navigate("SignUpSocialScreen", {
+          data: {
+            neighbourhood_name,
+            location,
+          },
+        });
+    }
   };
   const handleNeighborhood = (item: any) => {
     (async () => {

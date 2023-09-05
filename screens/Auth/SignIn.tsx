@@ -580,7 +580,7 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
           if (response?.socialSignon?.result?.isNewUser || !socialLoginError) {
             let location = await AsyncStorage.getItem("LOCATION");
             let climate_interset: any = await AsyncStorage.getItem(
-              "climiate_interset"
+              "climiate_interest"
             );
             climate_interset = JSON.parse(climate_interset);
             location = JSON.parse(location);

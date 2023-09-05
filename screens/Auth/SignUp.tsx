@@ -232,7 +232,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
       (async () => {
         let selectedLanguage: any = await AsyncStorage.getItem("Language");
         let climate_interset: any = await AsyncStorage.getItem(
-          "climiate_interset"
+          "climiate_interest"
         );
         climate_interset = JSON.parse(climate_interset);
         setDefaultLanguage(selectedLanguage);
