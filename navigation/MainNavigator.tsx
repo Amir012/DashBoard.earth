@@ -515,7 +515,8 @@ export const MainNavigation = ({ navigation }) => {
   };
 
   const navigteToSignUp = () => {
-    navigation.navigate("SignUp", { alreadyAccount: true });
+    let  data = {};
+    navigation.navigate("SignUp", { alreadyAccount: true, data: data });
   };
 
   if (
