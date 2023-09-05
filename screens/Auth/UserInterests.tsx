@@ -232,7 +232,7 @@ const UserInterests: React.FC<Props> = ({ navigation,route }) => {
           }
         </View>
         <View style={userIntrestStyle.headingContainer}>
-          <Text style={[userIntrestStyle.titleText, { paddingHorizontal: 20 }]}>
+          <Text style={[userIntrestStyle.titleText, { paddingHorizontal: 15 }]}>
             {Dictionary
               ? LanguageTranslation(
                   "CLIMATE_SELECTORS_SETTINGS_HEADER",
@@ -240,7 +240,7 @@ const UserInterests: React.FC<Props> = ({ navigation,route }) => {
                 )
               : LanguageTranslation("CLIMATE_SELECTORS_HEADER", language)}
           </Text>
-          <Text style={[userIntrestStyle.subHeading,{paddingHorizontal:Dictionary?40:30}]}>
+          <Text style={[userIntrestStyle.subHeading,{paddingHorizontal:Dictionary?30:15}]}>
             {Dictionary?LanguageTranslation(
               "CLIMATE_SELECTORS_SETTINGS_SUBHEADER",
               language
