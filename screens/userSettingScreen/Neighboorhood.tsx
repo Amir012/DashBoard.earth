@@ -121,6 +121,7 @@ const NeighborhoodScreen: React.FC<Props> = ({ navigation }) => {
           lat: neighborhood?.coords?.lat,
           lng: neighborhood?.coords?.lng,
         };
+        setSearchText("")
         Segment?.cio?.trackAnonymous({
           name: "user_neighborhood",
           data: {

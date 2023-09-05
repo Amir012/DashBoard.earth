@@ -98,7 +98,7 @@ const Input: React.FC<Props> = React.forwardRef<TextInput, Props>(
               primary: Colors.lightGreen,
               text: textColorProp ? textColorProp : Colors.primaryGround900,
               background: Colors.warmNeutralGround,
-              placeholder: colorProp ? colorProp : Colors.boldBlue,
+              placeholder: colorProp ? Colors.primaryGround900 : Colors.boldBlue,
             },
           }}
           {...rest}

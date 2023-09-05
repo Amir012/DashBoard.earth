@@ -477,7 +477,8 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             right={<TextInput.Icon name={"email"} color={Colors.iconGray} />}
             error={emailError}
             inputStyle={styles.LaSignupInput}
-            colorProp={Colors.primaryGround900}
+            outlineProp={Colors.boldGreenGround}
+            colorProp={Colors.boldGreenGround}
             value={email}
             ref={emailNameRef}
             onChangeText={setEmail}
@@ -492,7 +493,8 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             errorContainer={{ marginLeft: 11 }}
             label={LanguageTranslation("FIRST_NAME", language)}
             error={firstNameError}
-            colorProp={Colors.primaryGround900}
+            outlineProp={Colors.boldGreenGround}
+            colorProp={Colors.boldGreenGround}
             value={firstName}
             ref={firstNameRef}
             inputStyle={styles.LaSignupInputOne}
@@ -505,7 +507,8 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             errorContainer={{ marginLeft: 11 }}
             label={LanguageTranslation("LAST_NAME", language)}
             error={lastNameError}
-            colorProp={Colors.primaryGround900}
+            outlineProp={Colors.boldGreenGround}
+            colorProp={Colors.boldGreenGround}
             ref={lastNameRef}
             inputStyle={styles.LaSignupInputOne}
             value={lastName}
@@ -519,7 +522,8 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             label={LanguageTranslation("PASSWORD", language)}
             inputStyle={styles.LaSignupInputOne}
             ref={passwordRef}
-            colorProp={Colors.primaryGround900}
+            outlineProp={Colors.boldGreenGround}
+            colorProp={Colors.boldGreenGround}
             right={
               <TextInput.Icon
                 name={PVisible ? "eye" : "eye-off"}
@@ -539,7 +543,8 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             errorContainer={{ marginLeft: 11 }}
             ref={passwordConfirmRef}
             inputStyle={styles.LaSignupInputOne}
-            colorProp={Colors.primaryGround900}
+            colorProp={Colors.boldGreenGround}
+            outlineProp={Colors.boldGreenGround}
             right={
               <TextInput.Icon
                 name={CPVisible ? "eye" : "eye-off"}
