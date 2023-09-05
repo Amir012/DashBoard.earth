@@ -1,52 +1,79 @@
-import React from 'react';
+import React from "react";
 import {
   TouchableOpacity,
   StyleSheet,
   TouchableOpacityProps,
   StyleProp,
-  TextStyle
-} from 'react-native';
-import Arrow from 'assets/svg/arrow-right.svg';
-import Colors from 'constants/Colors';
-import TitleText from './TitleText';
+  TextStyle,
+} from "react-native";
+import Arrow from "assets/svg/arrow-right.svg";
+import Colors from "constants/Colors";
+import TitleText from "./TitleText";
+import { LinearGradient } from "expo-linear-gradient";
 
 interface Props extends TouchableOpacityProps {
   label?: string;
-  type?: 'primary' | 'secondary' | 'side' | 'inactive';
+  type?: "primary" | "secondary" | "side" | "inactive";
   labelStyle?: StyleProp<TextStyle>;
   SocialSvg?: any;
 }
 
 const ButtonSocialLogin: React.FC<Props> = ({
   label,
-  type = 'primary',
+  type = "primary",
   style,
   labelStyle,
   disabled,
   SocialSvg,
   ...props
 }) => (
-  <TouchableOpacity
-    style={[styles.container, style, styles[type], disabled && styles.disabled]}
-    disabled={disabled}
-    {...props}
+  <LinearGradient
+    style={styles.gradient}
+    locations={[0, 0.7, 1]}
+    colors={[Colors.login_gradient, Colors.login_gradient_2]}
+    start={{ x: 0, y: 1 }}
+    end={{ x: 1, y: 0.5 }}
   >
-    <SocialSvg />
-    {!!label && <TitleText style={[styles.label, labelStyle]}>{label ?? 'undefined'}</TitleText>}
-    {type === 'side' && <Arrow width={6} />}
-  </TouchableOpacity>
+    <TouchableOpacity
+      style={[
+        styles.container,
+        style,
+        styles[type],
+        disabled && styles.disabled,
+      ]}
+      disabled={disabled}
+      {...props}
+    >
+      <SocialSvg />
+      {!!label && (
+        <TitleText style={[styles.label, labelStyle]}>
+          {label ?? "undefined"}
+        </TitleText>
+      )}
+      {type === "side" && <Arrow width={6} />}
+    </TouchableOpacity>
+  </LinearGradient>
 );
 
 const styles = StyleSheet.create({
+  gradient: {
+    width: "88%",
+    height: 45,
+    alignSelf: "center",
+    alignItems: "center",
+    borderRadius: 50,
+    marginTop: 10,
+    paddingTop: "0.1%",
+  },
   container: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     backgroundColor: Colors.touchResponsiveItems,
     height: 45,
     paddingHorizontal: 15,
   },
-  ImageStyle:{
-    height:40,
+  ImageStyle: {
+    height: 40,
     width: 40,
     borderRadius: 50,
   },

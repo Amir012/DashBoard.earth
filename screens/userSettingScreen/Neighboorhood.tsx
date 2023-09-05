@@ -11,7 +11,7 @@ import { ScrollView } from "react-native-gesture-handler";
 import { styles } from "./styles";
 import Icon from "react-native-vector-icons/EvilIcons";
 import { useRecoilValue } from "recoil";
-import { LanguageData } from "services/state";
+import { LanguageData, LocationTypeData } from "services/state";
 import { LanguageTranslation } from "utils/LanguageData";
 import CustomBackButton from "screens/youScreen/components/CustomBackButton";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -22,10 +22,12 @@ import Location from "../../assets/svg/location.svg";
 import { LA } from "../../components/Neighborhood";
 import { LinearGradient } from "expo-linear-gradient";
 import { ACCESS_TOKEN } from "services/storage";
-import { AccessToken } from "react-native-fbsdk-next";
-import { transparent } from "react-native-paper/lib/typescript/styles/colors";
-import { useSegment } from "hooks/useSegment";
+
+import { useMutation, useQuery } from "@apollo/client";
+import { GET_USER_LOCATION, UPDATE_USER_LOCATION, UPDATE_USER_SETTING } from "modules/Auth";
+import { CREATE_USER_LOCATION, UPDATE_USER_SETTINGS_NEIGHBORHOOD } from "modules/Actions";
 import { analytics } from "services/analytics";
+import { useSegment } from "hooks/useSegment";
 interface Props {
   navigation: any;
 }
@@ -39,7 +41,16 @@ const NeighborhoodScreen: React.FC<Props> = ({ navigation }) => {
   const [selectedNeighborhood, setSelectedNeighborhood] = useState(null);
   const [dataRrender, setDataRender] = useState(null);
   const [emptyText, setEmptyText] = useState(false);
-  const [accessToken,setAccessToken]=useState("")
+  const [accessToken, setAccessToken] = useState("");
+  const [createUserLocation] = useMutation(CREATE_USER_LOCATION);
+  const locationTypeData = useRecoilValue(LocationTypeData);
+  const [UpdateUserLocation] = useMutation<unknown>(UPDATE_USER_LOCATION);
+  const [UpdateUserSetting] = useMutation<unknown>(UPDATE_USER_SETTINGS_NEIGHBORHOOD);
+  const { Segment } = useSegment();
+  const { data, loading } = useQuery(GET_USER_LOCATION, {
+    fetchPolicy: "no-cache",
+  });
+  useEffect(() => {}, [data, !loading]);
   useEffect(() => {
     (async () => {
       const localStoreLanguage = await AsyncStorage.getItem("Language");
@@ -139,16 +150,72 @@ const NeighborhoodScreen: React.FC<Props> = ({ navigation }) => {
         lat: item?.coords?.lat,
         lng: item?.coords?.lng,
       };
-      await AsyncStorage.setItem("neighbourhood_name", neighbourhood_name);
-      await AsyncStorage.setItem("LOCATION", JSON.stringify(location));
       const token: any = await AsyncStorage.getItem(ACCESS_TOKEN);
-        setAccessToken(token)
-        navigation.reset({
-          index: 0,
-          routes: [{ name: "Loading" }],
+      const userId = await AsyncStorage.getItem("USER_ID");
+      const id=data?.getCurrentUser?.userSetting?.id;
+      if (
+        data?.getCurrentUser?.userSetting?.user?.userLocations?.nodes[0]?.id
+      ) {
+        let location_id =
+          data?.getCurrentUser?.userSetting?.user?.userLocations?.nodes[0]?.id;
+        await UpdateUserLocation({
+          variables: {
+            id: location_id,
+            location: {
+              type: "Point",
+              coordinates: [location?.lat, location?.lng],
+            },
+            SettingId:id,
+            neighborhood:neighbourhood_name,
+          },
         });
-      
-      
+        await UpdateUserSetting({
+          variables: {
+            location: {
+              type: "Point",
+              coordinates: [location?.lat, location?.lng],
+            },
+            userId: userId,
+            id: id,
+            neighborhood:neighbourhood_name,
+          },
+        });
+      } else {
+        let typeId = locationTypeData?.find(
+          (locationType: any) => locationType?.name === "home"
+        );
+        if (typeId) {
+          await createUserLocation({
+            variables: {
+              location: {
+                type: "Point",
+                coordinates: [location?.lat, location?.lng],
+              },
+              userId: userId,
+              name: typeId?.name,
+              typeId: typeId?.id,
+              id:id,
+              neighbourhood:neighbourhood_name
+            },
+          });
+          await UpdateUserSetting({
+            variables: {
+              location: {
+                type: "Point",
+                coordinates: [location?.lat, location?.lng],
+              },
+              userId: userId,
+              id: id,
+              neighborhood:neighbourhood_name,
+            },
+          });
+        }
+      }
+      setAccessToken(token);
+      navigation.reset({
+        index: 0,
+        routes: [{ name: "Loading" }],
+      });
     })();
   };
   return (

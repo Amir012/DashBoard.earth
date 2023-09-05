@@ -61,6 +61,7 @@ import HeaderLanguage from "components/HeaderLanguage";
 import SelectLanguageModal from "components/SelectLanguageModal";
 import LogRocket from "@logrocket/react-native";
 import { AppsFlyer } from "constants/AppsFlyer";
+import { Ionicons } from "@expo/vector-icons";
 interface Props {
   navigation: any;
   route: any;
@@ -95,6 +96,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [loading, setLoading] = useState(false);
+  const {data}=route?.params?.data;
   const [firstNameError, setFirstNameError] = useState<string | undefined>(
     undefined
   );
@@ -258,11 +260,12 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
           const displayName = `${firstName} ${lastName
             .charAt(0)
             .toUpperCase()}`;
-          let location = await AsyncStorage.getItem("LOCATION");
-          location = JSON.parse(location);
+          let location = data?.location;
+
           let typeId = locationTypeData?.find(
             (locationType: any) => locationType?.name === "home"
           );
+          let neighborhood= data?.neighbourhood_name;
           await createUserSettings({
             variables: {
               userId,
@@ -273,6 +276,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
                 type: "Point",
                 coordinates: [location?.lat, location?.lng],
               },
+              neighborhood,
             },
           }).then(async (res: any) => {
             const localStoreLanguage = await AsyncStorage.getItem("Language");
@@ -428,47 +432,53 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
           bounces={false}
           showsVerticalScrollIndicator={false}
         >
-          <TouchableOpacity
-            style={styles.LaSignupBackButton}
-            onPress={handleGoBack}
+          <View
+            style={{
+              marginHorizontal: 16,
+              marginBottom: 20,
+              display: "flex",
+              flexDirection: "row",
+            }}
           >
-            <FontAwesome
-              name="angle-left"
-              size={32}
-              color={Colors.primaryGround900}
-            />
-          </TouchableOpacity>
-          <View style={{ marginHorizontal: 26, marginTop: -20 }}>
-            <HeaderLanguage
-              right
-              title={"DASHBOARD.EARTH"}
-              onPressLangugae={handleLanguage}
-            />
-            <SelectLanguageModal
-              Visibility={languageSelection}
-              Navigation={navigation}
-              onPressBack={() => {
-                setLanguageSelection(false);
+            <TouchableOpacity style={styles.back_logo} onPress={handleGoBack}>
+              <Ionicons
+                name="chevron-back-sharp"
+                size={30}
+                color={Colors.black}
+              />
+            </TouchableOpacity>
+            <View
+              style={{
+                justifyContent: "center",
+                flex: 1,
+                paddingHorizontal: "7%",
               }}
-            />
+            >
+              <Image
+                style={{ width: "85%", height: 8 }}
+                resizeMode="contain"
+                source={require("../../assets/images/Progress_bar_3.png")}
+              />
+            </View>
           </View>
-          <View style={styles.logoContainer}>
-            <Image
-              source={require("../../assets/images/DBE_Logo.png")}
-              style={styles.Main_Logo}
-            />
-          </View>
+          <View style={{ marginHorizontal: 26 }}></View>
           <Text style={styles.LaSignupTitle}>
             {LanguageTranslation("SIGN_UP", language)}
           </Text>
-
+          <View style={styles.logoContainer}>
+            <Image
+              source={require("../../assets/images/Biodiversity.png")}
+              style={styles.Main_Logo}
+            />
+          </View>
           <Input
             errorContainer={{ marginLeft: 11 }}
             label={LanguageTranslation("EMAIL_ADDRESS", language)}
             right={<TextInput.Icon name={"email"} color={Colors.iconGray} />}
             error={emailError}
             inputStyle={styles.LaSignupInput}
-            colorProp={Colors.primaryGround900}
+            outlineProp={Colors.boldGreenGround}
+            colorProp={Colors.boldGreenGround}
             value={email}
             ref={emailNameRef}
             onChangeText={setEmail}
@@ -483,7 +493,8 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             errorContainer={{ marginLeft: 11 }}
             label={LanguageTranslation("FIRST_NAME", language)}
             error={firstNameError}
-            colorProp={Colors.primaryGround900}
+            outlineProp={Colors.boldGreenGround}
+            colorProp={Colors.boldGreenGround}
             value={firstName}
             ref={firstNameRef}
             inputStyle={styles.LaSignupInputOne}
@@ -496,7 +507,8 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             errorContainer={{ marginLeft: 11 }}
             label={LanguageTranslation("LAST_NAME", language)}
             error={lastNameError}
-            colorProp={Colors.primaryGround900}
+            outlineProp={Colors.boldGreenGround}
+            colorProp={Colors.boldGreenGround}
             ref={lastNameRef}
             inputStyle={styles.LaSignupInputOne}
             value={lastName}
@@ -510,7 +522,8 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             label={LanguageTranslation("PASSWORD", language)}
             inputStyle={styles.LaSignupInputOne}
             ref={passwordRef}
-            colorProp={Colors.primaryGround900}
+            outlineProp={Colors.boldGreenGround}
+            colorProp={Colors.boldGreenGround}
             right={
               <TextInput.Icon
                 name={PVisible ? "eye" : "eye-off"}
@@ -530,7 +543,8 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             errorContainer={{ marginLeft: 11 }}
             ref={passwordConfirmRef}
             inputStyle={styles.LaSignupInputOne}
-            colorProp={Colors.primaryGround900}
+            colorProp={Colors.boldGreenGround}
+            outlineProp={Colors.boldGreenGround}
             right={
               <TextInput.Icon
                 name={CPVisible ? "eye" : "eye-off"}
@@ -547,30 +561,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             secureTextEntry={CPVisible}
             textContentType="password"
           />
-          <View style={{ marginTop: 40, width: "100%" }}>
-            <Image
-              style={{ width: "100%", height: 270 }}
-              resizeMode={"cover"}
-              source={require("../../assets/images/signUpBG.png")}
-            />
-            <View
-              style={{
-                position: "absolute",
-                alignSelf: "center",
-                marginHorizontal: 15,
-              }}
-            >
-              <RegularText style={styles.LaSignupTermText}>
-                {`${LanguageTranslation("email_password_terms", language)} `}
-              </RegularText>
-              <RegularText
-                onPress={handleTermsPress}
-                style={styles.LaSignupLinkText}
-              >
-                {LanguageTranslation("T&C", language)}
-              </RegularText>
-            </View>
-          </View>
+          <View style={{ marginTop: 40, width: "100%", height: 170 }}></View>
           {loading ? (
             <LoadingButton
               containerStyle={[

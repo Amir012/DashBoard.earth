@@ -415,7 +415,12 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
       const neighboorhood_name = await AsyncStorage.getItem(
         "neighbourhood_name"
       );
-      setNeighboorhoodName(neighboorhood_name);
+      if(userData?.getCurrentUser?.userSetting?.neighbourhood){
+        setNeighboorhoodName(userData?.getCurrentUser?.userSetting?.neighbourhood);
+      }
+      else{
+        setNeighboorhoodName(neighboorhood_name)
+      }
       const selectedLanguage = await AsyncStorage.getItem("Language");
       if (selectedLanguage) {
         setSelectedLanguage(selectedLanguage);

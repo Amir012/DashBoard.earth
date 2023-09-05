@@ -599,7 +599,8 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
                 location: {
                   type: "Point",
                   coordinates: [location?.lat, location?.lng],
-                },
+                }||"",
+                neighborhood:"",
               },
             }).then(async (res: any) => {
               analytics.identify(userId);
@@ -768,10 +769,10 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
             />
           </TouchableOpacity>
           <TitleText style={styles.WelcomText}>
-            {LanguageTranslation("WELCOME", language)}
+            {LanguageTranslation("LOG_IN_title", language)||"WELCOME"}
           </TitleText>
           <Text style={styles.headerText}>
-            {LanguageTranslation("LOG_IN_PLEASE", language)}
+            {LanguageTranslation("LOG_IN_PLEASE", language)||"Please log in to your account"}
           </Text>
           {googleLoading ? (
             <CustomeLoadingButton
@@ -784,7 +785,7 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
               type="primary"
               SocialSvg={GoogleSvg}
               labelStyle={styles.buttonTextSocial}
-              label={LanguageTranslation("SIGN_UP_CONTINUE_GOOGLE", language)}
+              label={LanguageTranslation("LOG_IN_CONTINUE_GOOGLE", language)||"LOG IN WITH GOOGLE"}
               onPress={googleLogin}
               disabled={false}
             />
@@ -800,7 +801,7 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
               type="primary"
               SocialSvg={FacebookSvg}
               labelStyle={styles.buttonTextSocial}
-              label={LanguageTranslation("SIGN_UP_CONTINUE_FACEBOOK", language)}
+              label={LanguageTranslation("LOG_IN_CONTINUE_FACEBOOK", language)||"LOG IN WITH FACEBOOK"}
               onPress={facebookLogin}
               disabled={false}
             />
@@ -811,18 +812,24 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
               type="primary"
               SocialSvg={AppleSvg}
               labelStyle={styles.buttonTextSocialApple}
-              label={LanguageTranslation("SIGN_UP_CONTINUE_APPLE", language)}
+              label={LanguageTranslation("LOG_IN_CONTINUE_APPLE", language)||"LOG IN WITH APPLE"}
               onPress={appleLogin}
               disabled={false}
             />
           ) : null}
-          <Text style={styles.orCenterText}></Text>
+          {/* <Text style={styles.orCenterText}></Text> */}
+          <View style={styles.container}>
+        <View style={styles.line} />
+        <Text style={styles.orText}>{LanguageTranslation("LOG_IN_OR", language)||"Or"}</Text>
+        <View style={styles.line} />
+      </View>
           <Input
             right={<TextInput.Icon name={"email"} color={Colors.iconGray} />}
             label={LanguageTranslation("EMAIL", language)}
             error={emailError}
             value={email}
-            colorProp={Colors.iconGray}
+            colorProp={Colors.boldGreenGround}
+            outlineProp={Colors.boldGreenGround}
             onChangeText={setEmail}
             returnKeyType="next"
             onSubmitEditing={() => passwordRef.current?.focus()}
@@ -839,7 +846,8 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
                 color={Colors.iconGray}
               />
             }
-            colorProp={Colors.iconGray}
+            colorProp={Colors.boldGreenGround}
+            outlineProp={Colors.boldGreenGround}
             ref={passwordRef}
             value={password}
             onChangeText={setPassword}
@@ -861,12 +869,6 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
               disabled={notFilled}
             />
           )}
-          <RegularText
-            onPress={() => navigation.replace("SignUpSocialScreen")}
-            style={styles.notHaveAccount}
-          >
-            {`Don’t have an account?  Sign up`}
-          </RegularText>
         </ScrollView>
       </KeyboardAvoidingView>
     </View>

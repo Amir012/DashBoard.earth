@@ -3,6 +3,7 @@ import Typography from "constants/Typography";
 import { StyleSheet, Dimensions, Platform } from "react-native";
 const screenHeight = Dimensions.get("screen").height;
 export const styles = StyleSheet.create({
+  main_container:{ flex: 1 },
   SignIncontainer: {
     //paddingTop: 15,
     flex: 1,
@@ -12,6 +13,30 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 30,
     paddingVertical: 40,
     width: "10%",
+  },
+  container: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 20,
+    paddingHorizontal:"13%"
+  },
+  line: {
+    flex: 1,
+    height: 1,
+    backgroundColor: '#000000B2',
+    marginHorizontal: 10,
+  },
+  orText: {
+    fontSize: 16,
+    color: '#000000B2',
+  },
+  gradient_view:{
+    borderRadius: 14,
+    width: "90%",
+    marginHorizontal:25,
+    alignSelf:'center',
+    justifyContent:'center'
   },
   screen: {
     paddingTop: 30,
@@ -35,24 +60,24 @@ export const styles = StyleSheet.create({
     width:"100%"
   },
   buttonSocialLoginStyle: {
-    marginTop: 20,
-    borderWidth: 0.5,
     borderColor: Colors.iconGray,
-    marginHorizontal: 15,
+    height:"98.2%",
+    width:'99.4%',
+    alignSelf:'center',
     backgroundColor: Colors.white,
   },
   buttonSocialLoginStyleSignUp: {
-    marginTop: 10,
-    borderWidth: 0.5,
-    borderColor: Colors.iconGray,
-    marginHorizontal: 25,
+    alignSelf:'center',
+    height:"97%",
+    width:'99.4%',
     backgroundColor: Colors.white,
   },
   logoContainer: {
     justifyContent: "center",
     alignSelf: "center",
     marginBottom: 12,
-    marginTop: -15,
+    
+    marginTop: 10,
   },
   Main_Logo: {
     height: 65,
@@ -84,11 +109,12 @@ export const styles = StyleSheet.create({
     color: Colors.primaryGround900,
   },
   headerTextSignUp: {
-    ...Typography.Lato_700Bold,
+    ...Typography.markDownText,
     alignSelf: "center",
     marginVertical: 20,
-    paddingHorizontal: 20,
+    paddingHorizontal: 40,
     color: Colors.primaryGround900,
+    textAlign:'center'
   },
   buttonTextSocial: {
     fontSize: 15,
@@ -104,6 +130,13 @@ export const styles = StyleSheet.create({
     marginHorizontal: 15,
     color: Colors.iconGray,
   },
+  notLA:{
+    paddingHorizontal: 20,
+    flex: 1,
+    justifyContent: "center",
+    alignSelf: "center",
+  },
+  getstarted_container:{ paddingHorizontal: 20, paddingVertical: "10%" },
   // Forgot screen
   forgotScrollViewContainer: {
     justifyContent: "space-between",
@@ -139,8 +172,8 @@ export const styles = StyleSheet.create({
     backgroundColor: Colors.warmNeutralGround,
   },
   LaSignupMainSocial: {
-    marginTop: 40,
-    backgroundColor: Colors.warmNeutralGround,
+    height:'100%',
+    backgroundColor:Colors.warmNeutralGround
   },
   LaSignupBackButton: {
     marginHorizontal: 20,
@@ -150,8 +183,9 @@ export const styles = StyleSheet.create({
     justifyContent: "center",
   },
   LaSignupTitle: {
-    ...Typography.Headinglarge,
+    ...Typography.HomeScreen_location_heading,
     marginHorizontal: 26,
+    paddingVertical:8,
     textAlign: "center",
     color: Colors.primaryGround900,
   },
@@ -171,10 +205,11 @@ export const styles = StyleSheet.create({
     color: Colors.primaryGround900,
   },
   LaSignupTermText1: {
-    fontSize: 14,
-    lineHeight: 20,
+    fontSize: 10,
+    lineHeight: 12,
     marginTop: 4,
-    marginHorizontal: 26,
+    marginHorizontal: 10,
+    justifyContent:'center',
     textAlign: "center",
     color: Colors.primaryGround900,
     fontWeight: "bold",
@@ -406,7 +441,7 @@ export const styles = StyleSheet.create({
     alignSelf: "center",
   },
   textView: {
-    marginTop: 60,
+    marginTop:'9%',
     alignSelf: "center",
     paddingHorizontal: 16,
   },
@@ -424,16 +459,12 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 50,
   },
   findText: {
-    ...Typography.Headingsimple,
     textAlign: "center",
     color: Colors.primaryGround900,
-    marginTop: 20,
-  },
-  findInertext: {
-    color: Colors.primaryGround900,
     ...Typography.Actiontitles,
+    marginTop: 35,
     paddingHorizontal: 30,
-    marginBottom:'15%'
+    marginBottom:'10%'
   },
   StartedButton: {
     backgroundColor: Colors.lightGreen,
@@ -709,22 +740,19 @@ export const userIntrestStyle = StyleSheet.create({
     width: 186,
   },
   headingContainer: {
-    alignSelf: "center",
-    marginTop: 40,
+    width:'99%',
+    marginTop: 30,
   },
   titleText: {
-    textAlign: "center",
     paddingHorizontal: 16,
     ...Typography.markDownH1,
+    flex:1,
     color: Colors.mainlyGreen,
   },
   subHeading: {
     fontSize: 16,
-    // fontFamily: "Glory-Medium",
     lineHeight: 17,
-    textAlign: "center",
     marginVertical: 15,
-
     color: Colors.mainlyGreen,
   },
   listContainer: {

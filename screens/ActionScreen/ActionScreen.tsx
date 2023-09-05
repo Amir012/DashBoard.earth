@@ -289,7 +289,13 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
             step?.itemType?.name === "Video" ||
             step?.itemType?.name === "audio"
           ) {
-            completeMutation(step);
+            data?.userAction?.userActionItems?.nodes.find((item: any) => {
+              if (item.actionItemId === step.id) {
+                if (!item?.complete) {
+                  completeMutation(step);
+                }
+              }
+            });
           }
           setStepsCount(count);
         });
@@ -815,6 +821,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   }, [data]);
 
   const completeMutation = async (step: any) => {
+    console.log("completed");
     const SelectedUserActionItem =
       data?.userAction?.userActionItems?.nodes.find(
         (item: any) => item?.actionItem?.id === step.id
