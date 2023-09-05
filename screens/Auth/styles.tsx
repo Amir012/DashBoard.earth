@@ -173,7 +173,8 @@ export const styles = StyleSheet.create({
   },
   LaSignupMainSocial: {
     height:'100%',
-    backgroundColor:Colors.warmNeutralGround
+    backgroundColor:Colors.warmNeutralGround,
+    paddingTop: Platform.OS === 'ios' ? "14%" : "5%",
   },
   LaSignupBackButton: {
     marginHorizontal: 20,
@@ -654,7 +655,7 @@ export const userIntrestStyle = StyleSheet.create({
   container: {
     backgroundColor: Colors.warmNeutralGround,
     flex: 1,
-    paddingTop: 20,
+    paddingTop: Platform.OS === 'ios' ? "14%" : "5%",
   },
   climate_selected: {
     flexDirection: "column",

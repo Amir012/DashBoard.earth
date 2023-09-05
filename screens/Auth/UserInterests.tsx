@@ -15,44 +15,47 @@ import Button from "components/Button";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { ACCESS_TOKEN } from "services/storage";
 import { useMutation } from "@apollo/client";
-import { Create_User_Characteristic, LOGIN, Update_User_characteristic } from "modules/Auth";
+import {
+  Create_User_Characteristic,
+  LOGIN,
+  Update_User_characteristic,
+} from "modules/Auth";
 import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
 import global from "services/global";
-import { Climate_Action, GET_Climate_Impact_Image, GET_Impact_Images } from "modules/Program";
+import {
+  Climate_Action,
+  GET_Climate_Impact_Image,
+  GET_Impact_Images,
+} from "modules/Program";
 import { LinearGradient } from "expo-linear-gradient";
-import Progress from '../../assets/svg/Progress_bar_1.svg'
+import Progress from "../../assets/svg/Progress_bar_1.svg";
 interface Props {
   navigation: any;
   route: any;
 }
-const UserInterests: React.FC<Props> = ({ navigation,route }) => {
+const UserInterests: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
-  const setUserId = useSetRecoilState(LoggedInUserId);
   const [charactertistic] = useMutation(Create_User_Characteristic);
   const [Updatecharactertistic] = useMutation(Update_User_characteristic);
-  // const [login, { data: loginResponseSimple }] = useMutation(LOGIN);
   let Dictionary = route?.params?.data === "meTab" ? true : false;
-  const setAuthData = useSetRecoilState(afterAuthDataState);
-
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
   const { Segment } = useSegment();
-
   const [selectedItems, setSelectedItems] = useState([]);
-
 
   const handleSignin = async (item: any) => {
     try {
       let climate_interest: any = [];
-  
+
       if (item !== "skip") {
         selectedItems?.forEach((value: any) => {
           const uppercaseValue = value?.Climate_interest.toUpperCase();
           climate_interest.push(uppercaseValue);
         });
       }
-  
+
       global.afterAuth = false;
-  
+
       let selectedList = selectedItems.map((item) => item?.name);
       if (selectedList?.length === 0) {
         selectedList.push("Surprise me!");
@@ -60,32 +63,44 @@ const UserInterests: React.FC<Props> = ({ navigation,route }) => {
         const uppercaseValue = climate?.toUpperCase();
         climate_interest.push(uppercaseValue);
       }
-  
+
       if (item !== "skip") {
-        analytics.track("climate_interest_selected", {
-          climate_interest: selectedList,
-        });
-        Segment?.cio?.trackAnonymous({
-          name: "climate_interest_selected",
-          data: {
+        if (loggedInUserId) {
+          analytics.track("climate_interest_selected", {
             climate_interest: selectedList,
-          },
-        });
+          });
+          Segment?.cio?.track(loggedInUserId, {
+            name: "climate_interest_selected",
+            data: {
+              climate_interest: selectedList,
+            },
+          });
+        } else {
+          analytics.track("climate_interest_selected", {
+            climate_interest: selectedList,
+          });
+          Segment?.cio?.trackAnonymous({
+            name: "climate_interest_selected",
+            data: {
+              climate_interest: selectedList,
+            },
+          });
+        }
       }
-  
+
       await AsyncStorage.setItem(
         "climiate_interest",
         JSON.stringify(climate_interest)
       );
-  
-      navigation.navigate("NeighborhoodScreen")
-      setSelectedItems([])
+
+      navigation.navigate("NeighborhoodScreen");
+      setSelectedItems([]);
     } catch (error) {
       console.error(error);
       // Handle the error as needed
     }
   };
-  
+
   const handlePress = (item: any) => {
     let exist = selectedItems.find((value: any) => value?.id === item?.id);
     if (exist) {
@@ -95,7 +110,6 @@ const UserInterests: React.FC<Props> = ({ navigation,route }) => {
     } else {
       setSelectedItems([...selectedItems, item]);
     }
-
   };
 
   const data = [
@@ -225,11 +239,11 @@ const UserInterests: React.FC<Props> = ({ navigation,route }) => {
               style={userIntrestStyle.backButtonlogo}
             />
           </TouchableOpacity>
-          {route?.params?.data === "meTab" ? null : 
-            <View style={userIntrestStyle.progress_view} >
-               <Progress/>
-             </View>
-          }
+          {route?.params?.data === "meTab" ? null : (
+            <View style={userIntrestStyle.progress_view}>
+              <Progress />
+            </View>
+          )}
         </View>
         <View style={userIntrestStyle.headingContainer}>
           <Text style={[userIntrestStyle.titleText, { paddingHorizontal: 15 }]}>
@@ -240,14 +254,18 @@ const UserInterests: React.FC<Props> = ({ navigation,route }) => {
                 )
               : LanguageTranslation("CLIMATE_SELECTORS_HEADER", language)}
           </Text>
-          <Text style={[userIntrestStyle.subHeading,{paddingHorizontal:Dictionary?30:15}]}>
-            {Dictionary?LanguageTranslation(
-              "CLIMATE_SELECTORS_SETTINGS_SUBHEADER",
-              language
-            ):LanguageTranslation(
-              "CLIMATE_SELECTORS_SUBHEADER",
-              language
-            )}
+          <Text
+            style={[
+              userIntrestStyle.subHeading,
+              { paddingHorizontal: Dictionary ? 30 : 15 },
+            ]}
+          >
+            {Dictionary
+              ? LanguageTranslation(
+                  "CLIMATE_SELECTORS_SETTINGS_SUBHEADER",
+                  language
+                )
+              : LanguageTranslation("CLIMATE_SELECTORS_SUBHEADER", language)}
           </Text>
         </View>
       </>
@@ -263,56 +281,82 @@ const UserInterests: React.FC<Props> = ({ navigation,route }) => {
         data={data}
         ListHeaderComponent={listHeader}
         ListFooterComponent={
-          Dictionary && selectedItems?.length ===0?
-          <Button
-          style={userIntrestStyle.buttondisable}
-          label={Dictionary?LanguageTranslation("CLIMATE_SELECTORS_SETTINGS_SAVE", language):LanguageTranslation("CLIMATE_SELECTORS_NEXT", language)}
-        />:          
-        <Button
-        onPress={(item) => handleSaveChnages(item)}
-        style={userIntrestStyle.buttonContainer}
-        label={Dictionary?LanguageTranslation("CLIMATE_SELECTORS_SETTINGS_SAVE", language):LanguageTranslation("CLIMATE_SELECTORS_NEXT", language)}
-      />
-
+          Dictionary && selectedItems?.length === 0 ? (
+            <Button
+              style={userIntrestStyle.buttondisable}
+              label={
+                Dictionary
+                  ? LanguageTranslation(
+                      "CLIMATE_SELECTORS_SETTINGS_SAVE",
+                      language
+                    )
+                  : LanguageTranslation("CLIMATE_SELECTORS_NEXT", language)
+              }
+            />
+          ) : (
+            <Button
+              onPress={(item) => handleSaveChnages(item)}
+              style={userIntrestStyle.buttonContainer}
+              label={
+                Dictionary
+                  ? LanguageTranslation(
+                      "CLIMATE_SELECTORS_SETTINGS_SAVE",
+                      language
+                    )
+                  : LanguageTranslation("CLIMATE_SELECTORS_NEXT", language)
+              }
+            />
+          )
         }
-        style={{ flexGrow: 1, marginTop: 30, alignSelf: "center",marginLeft:10}}
+        style={{ flexGrow: 1, alignSelf: "center", marginLeft: 10 }}
         keyExtractor={(item: { id: string }) => item.id}
         showsVerticalScrollIndicator={false}
         numColumns={2}
         renderItem={({ item }: any) => (
           <>
-          <TouchableOpacity onPress={() => {
-            handlePress(item);
-          }}
-          style={[
-            getSelected(item?.id)?userIntrestStyle.IntesetClick:userIntrestStyle.IntersetView,
-            userIntrestStyle.listContainer,
-          ]}>
-                    <LinearGradient
-            style={userIntrestStyle.gradient_view}
-            locations={[0, 0.7, 1]}
-            colors={
-              getSelected(item?.id) ? [Colors.gradient_color_1, Colors.gradient_color_2] : [""]
-            }
-            
-            start={{ x: 0.4, y:0.3 }}
-            end={{ x: 0.8, y: 1 }}
-          >
-            <View
-            
-            style={
-              getSelected(item?.id)
-                ? userIntrestStyle?.climate_selected 
-                : userIntrestStyle?.climate_container 
-            }            >
-              <Image
-                source={item?.image}
-                style={userIntrestStyle.userIntrestImage}
-              />
-              <Text style={userIntrestStyle.userIntrestText}>{item?.name}</Text>
-              </View>
-          </LinearGradient>
-          </TouchableOpacity>
+            <TouchableOpacity
+              onPress={() => {
+                handlePress(item);
+              }}
+              style={[
+                getSelected(item?.id)
+                  ? userIntrestStyle.IntesetClick
+                  : userIntrestStyle.IntersetView,
+                userIntrestStyle.listContainer,
+              ]}
+            >
+              <LinearGradient
+                style={userIntrestStyle.gradient_view}
+                locations={[0, 0.7, 1]}
+                colors={
+                  getSelected(item?.id)
+                    ? [
+                        Colors.gradient_color_1,
+                        Colors.gradient_color_2,
+                        Colors.gradient_color_2,
+                      ]
+                    : ["", "", ""]
+                }
+                start={{ x: 0.4, y: 0.3 }}
+                end={{ x: 0.8, y: 1 }}
+              >
+                <View
+                  style={
+                    getSelected(item?.id)
+                      ? userIntrestStyle?.climate_selected
+                      : userIntrestStyle?.climate_container
+                  }
+                >
+                  <Image
+                    source={item?.image}
+                    style={userIntrestStyle.userIntrestImage}
+                  />
+                  <Text style={userIntrestStyle.userIntrestText}>
+                    {item?.name}
+                  </Text>
+                </View>
+              </LinearGradient>
+            </TouchableOpacity>
           </>
         )}
       />

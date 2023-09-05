@@ -420,7 +420,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
       style={{
         flex: 1,
         backgroundColor: Colors.warmNeutralGround,
-        paddingTop: 35,
+        paddingTop: Platform.OS === 'ios' ? "14%" : "5%",
       }}
     >
       <KeyboardAvoidingView

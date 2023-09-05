@@ -145,6 +145,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
     });
   useEffect(() => {
     global.onBoardingNotification = true;
+    global.onBoardingFlow = true;
   }, []);
   useEffect(() => {
     if (
@@ -811,7 +812,6 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
       <View
         style={{
           marginHorizontal: 16,
-          margin:35,
           display: "flex",
           flexDirection: "row",
         }}
