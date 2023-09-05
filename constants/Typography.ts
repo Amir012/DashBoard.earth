@@ -80,6 +80,11 @@ export default {
     fontFamily: "Lato_400Regular",
     lineHeight: 20,
   },
+  BodyregularEmptyState_input: {
+    fontSize: 17,
+    fontFamily: "Lato_700Regular",
+    lineHeight: 20,
+  },
   ActionExplore: {
     fontSize: 16,
     fontFamily: "Lato_400Regular",

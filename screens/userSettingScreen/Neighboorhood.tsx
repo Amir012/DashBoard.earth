@@ -23,8 +23,10 @@ import { LA } from "../../components/Neighborhood";
 import { LinearGradient } from "expo-linear-gradient";
 import { ACCESS_TOKEN } from "services/storage";
 import { useMutation, useQuery } from "@apollo/client";
-import { GET_USER_LOCATION, UPDATE_USER_LOCATION, UPDATE_USER_SETTING } from "modules/Auth";
+import { GET_USER_LOCATION, UPDATE_USER_LOCATION } from "modules/Auth";
 import { CREATE_USER_LOCATION, UPDATE_USER_SETTINGS, UPDATE_USER_SETTINGS_NEIGHBORHOOD } from "modules/Actions";
+import { useSegment } from "hooks/useSegment";
+import { analytics } from 'services/analytics';
 
 interface Props {
   navigation: any;
@@ -43,6 +45,7 @@ const NeighborhoodScreen: React.FC<Props> = ({ navigation }) => {
   const locationTypeData = useRecoilValue(LocationTypeData);
   const [UpdateUserLocation] = useMutation<unknown>(UPDATE_USER_LOCATION);
   const [UpdateUserSetting] = useMutation<unknown>(UPDATE_USER_SETTINGS_NEIGHBORHOOD);
+  const { Segment } = useSegment();
   const { data, loading } = useQuery(GET_USER_LOCATION, {
     fetchPolicy: "no-cache",
   });
@@ -119,6 +122,18 @@ const NeighborhoodScreen: React.FC<Props> = ({ navigation }) => {
           lng: neighborhood?.coords?.lng,
         };
         handleSearch("")
+        Segment?.cio?.trackAnonymous({
+          name: "user_neighborhood",
+          data: {
+            neighborhood: neighborhood?.neighborhood,
+          },
+        });
+        analytics.track("user_neighborhood", {
+          neighborhood: neighborhood?.neighborhood,
+        });
+        analytics.getPeople().set({
+          neighborhood: neighborhood?.neighborhood,
+        });
         navigation.navigate("SignUpSocialScreen", {
           data: {
             neighbourhood_name,

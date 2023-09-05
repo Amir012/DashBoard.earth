@@ -89,7 +89,7 @@ const Input: React.FC<Props> = React.forwardRef<TextInput, Props>(
           placeholderTextColor={Colors.primaryGround900}
           style={[
             styles.input,
-            Typography.Bodyregular,
+            Typography.BodyregularEmptyState_input,
             inputStyle,
             error ? styles.inputNotValid : styles.inputValid,
           ]}
