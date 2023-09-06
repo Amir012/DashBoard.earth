@@ -1,18 +1,13 @@
 import React, { useEffect, useState } from "react";
 import {
-  ScrollView,
   Text,
   View,
   Platform,
   Image,
   TouchableOpacity,
-  ImageBackground,
-  Dimensions,
-  Alert,
 } from "react-native";
 import LogRocket from "@logrocket/react-native";
 import Colors from "constants/Colors";
-import Button from "components/Button";
 import Constants from "expo-constants";
 import { LanguageTranslation } from "utils/LanguageData";
 import {
@@ -33,7 +28,6 @@ import GoogleSvg from "assets/svg/google.svg";
 import FacebookSvg from "assets/svg/facebook.svg";
 import SignUp from "assets/svg/SignUp.svg";
 import * as AppleAuthentication from "expo-apple-authentication";
-import RegularText from "components/RegularText";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import global from "../../services/global";
 import {
@@ -43,7 +37,6 @@ import {
   GET_USER_ADDRESS,
   IS_LOGGED_IN,
   LoginResponse,
-  RegisterResponse,
   SOCIAL_LOGIN,
   SOCIAL_LOGIN_NEW,
   USER_ID,
@@ -84,12 +77,16 @@ interface Props {
   route: any;
 }
 const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
-  const windowHeight = Dimensions.get("window").height;
 
+  GoogleSignin.configure({
+    webClientId:
+      "57421375169-gjocqlmc8gtmu70ra5ls3c2fmkehlnb5.apps.googleusercontent.com",
+  });
+
+  const { data } = route?.params;
   const language = useRecoilValue(LanguageData);
   const [loading, setLoading] = useState(false);
   const [socialLoginPlatform, setSocialLoginPlatform] = useState("");
-  const setUserId = useSetRecoilState(LoggedInUserId);
   const [socialPlatformData, setSocialPlatformData] = useState<any>(null);
   const [googleLoading, setGoogleLoading] = useState(false);
   const [faceBookLoading, setFaceBookLoading] = useState(false);
@@ -99,17 +96,19 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
   const [email, setEmail] = useState("");
   const [defaultLanguage, setDefaultLanguage] = useState();
   const locationTypeData = useRecoilValue(LocationTypeData);
+  const [signUpSuccessCalled, setSignUpSuccessCalled] = useState(false);
+  const setUserId = useSetRecoilState(LoggedInUserId);
   const [createUserLocation] = useMutation(CREATE_USER_LOCATION);
   const setPartnerTrackAvaiable = useSetRecoilState(partnerTrackAvaiable);
-  const [signUpSuccessCalled, setSignUpSuccessCalled] = useState(false);
   const setUserSavedLocationWithBound = useSetRecoilState(
     UserSavedLocationWithBound
   );
-  const {data}=route?.params;
-  const [getUserEmail, { data: userEmailResponse, error: userEmailError }] =
-    useLazyQuery(GET_USER_EMAIL, {
+  const [getUserEmail, { data: userEmailResponse }] = useLazyQuery(
+    GET_USER_EMAIL,
+    {
       fetchPolicy: "no-cache",
-    });
+    }
+  );
 
   const [
     getUserLocation,
@@ -118,13 +117,23 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
     fetchPolicy: "no-cache",
   });
 
-  const [getUserDisplayName, { data: userData, loading: userDataLoading }] =
-    useLazyQuery(CURRENT_USER_DISPLAY_NAME, {
+  const [getUserDisplayName, { data: userData }] = useLazyQuery(
+    CURRENT_USER_DISPLAY_NAME,
+    {
       fetchPolicy: "no-cache",
-    });
+    }
+  );
 
   const [SocialLogin, { data: socialLoginResponse }] =
     useMutation<LoginResponse>(SOCIAL_LOGIN);
+
+  const [availablePath, { data: availAblePartnerTrack }] = useLazyQuery(
+    AVAILABLE_PATH,
+    {
+      fetchPolicy: "network-only",
+    }
+  );
+  const [createMembership] = useMutation(CREATE_MEMBERSHIP_MUTATION);
 
   const { Segment } = useSegment();
   const client = useApolloClient();
@@ -139,14 +148,18 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
     { data: SocialResponse, error: socialLoginError },
   ]: any = useMutation<LoginResponse>(SOCIAL_LOGIN_NEW);
   const [charactertistic] = useMutation(Create_User_Characteristic);
-  const [userAddress, { data: userAddressData, error: userAddressError }] =
-    useLazyQuery(GET_USER_ADDRESS, {
+  const [userAddress, { data: userAddressData }] = useLazyQuery(
+    GET_USER_ADDRESS,
+    {
       fetchPolicy: "network-only",
-    });
+    }
+  );
+
   useEffect(() => {
     global.onBoardingNotification = true;
     global.onBoardingFlow = true;
   }, []);
+
   useEffect(() => {
     if (
       socialLoginError?.toString() ===
@@ -193,13 +206,6 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
       setDefaultLanguage(selectedLanguage);
     })();
   }, []);
-
-  const [availablePath, { data: availAblePartnerTrack }] = useLazyQuery(
-    AVAILABLE_PATH,
-    {
-      fetchPolicy: "network-only",
-    }
-  );
 
   useEffect(() => {
     if (availAblePartnerTrack) {
@@ -352,20 +358,14 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
     setLoading(false);
   };
 
-  const [createMembership] = useMutation(CREATE_MEMBERSHIP_MUTATION);
-
   const handleNext = () => {
     signUpEvent("sign_up_with_clicked", "Email");
-    navigation.navigate("SignUp"
-    ,{data:{
-      data
-    }});
+    navigation.navigate("SignUp", {
+      data: {
+        data,
+      },
+    });
   };
-
-  GoogleSignin.configure({
-    webClientId:
-      "57421375169-gjocqlmc8gtmu70ra5ls3c2fmkehlnb5.apps.googleusercontent.com",
-  });
 
   const signIn = async () => {
     try {
@@ -397,16 +397,6 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           reloadingFalse();
         });
     } catch (error: any) {
-      if (error?.code === statusCodes.SIGN_IN_CANCELLED) {
-        // user cancelled the login flow
-      } else if (error?.code === statusCodes.IN_PROGRESS) {
-        // operation (e.g. sign in) is in progress already
-      } else if (error?.code === statusCodes.PLAY_SERVICES_NOT_AVAILABLE) {
-        // play services not available or outdated
-      } else {
-        // some other error happened
-      }
-      console.log(error, " error ");
       reloadingFalse();
     }
   };
@@ -502,7 +492,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
               ?.charAt(0)
               ?.toUpperCase()}`;
             let location = data?.location;
-            let neighborhood=data?.neighbourhood_name
+            let neighborhood = data?.neighbourhood_name;
             let typeId = locationTypeData?.find(
               (locationType: any) => locationType?.name === "home"
             );
@@ -516,7 +506,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
                   type: "Point",
                   coordinates: [location?.lat, location?.lng],
                 },
-                neighborhood:neighborhood||""
+                neighborhood: neighborhood || "",
               },
             }).then(async (res: any) => {
               analytics.identify(userId);
@@ -794,43 +784,31 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
       uri: defaultLanguage == "es-mx" ? EsTermsURI : termsURI,
     });
   };
-  const [languageSelection, setLanguageSelection] = useState(false);
-  const handleLanguage = () => {
-    setLanguageSelection(true);
-  };
-
-  const handleNonResident = () => {
-    analytics.track("onboarding_not_an_LA_resident_clicked");
-    Segment?.cio?.trackAnonymous({
-      name: "onboarding_not_an_LA_resident_clicked",
-    });
-    navigation.navigate("OnboardingCityScreen", { key: "NonLA" });
-  };
 
   return (
-    <ScrollView style={styles.LaSignupMainSocial}>
-        <View
-          style={styles.header_social_signup}
-        >
-          <View style={userIntrestStyle.back_button_view}>
+    <View style={styles.LaSignupMainSocial}>
+      <View style={styles.header_social_signup}>
+        <View style={userIntrestStyle.back_button_view}>
           <TouchableOpacity
-          style={styles.back_icon}
-          onPress={() => navigation.goBack()}
-        >
-          <Ionicons name="chevron-back-sharp" size={20} color={Colors.black} />
-        </TouchableOpacity>
-          </View>
-          <View>
-            <Image
-              style={styles.progressbar}
-              resizeMode="contain"
-              source={require("../../assets/images/Progress_bar_3.png")}
+            style={styles.back_icon}
+            onPress={() => navigation.goBack()}
+          >
+            <Ionicons
+              name="chevron-back-sharp"
+              size={20}
+              color={Colors.black}
             />
-          </View>
+          </TouchableOpacity>
         </View>
-      <TitleText
-        style={styles.main_view}
-      >
+        <View>
+          <Image
+            style={styles.progressbar}
+            resizeMode="contain"
+            source={require("../../assets/images/Progress_bar_3.png")}
+          />
+        </View>
+      </View>
+      <TitleText style={styles.main_view}>
         {LanguageTranslation("CREATE_ACCOUNT_HEADER", language) ||
           "Almost there!"}
       </TitleText>
@@ -901,7 +879,6 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         <Text style={styles.orText}>or</Text>
         <View style={styles.line} />
       </View>
-
       <ButtonSocialLogin
         style={styles.buttonSocialLoginStyleSignUp}
         type="primary"
@@ -910,7 +887,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         label={LanguageTranslation("SIGN_UP_WITH_EMAIL", language)}
         onPress={handleNext}
       />
-      <View style={{marginTop:10}}>
+      <View style={{ marginTop: 10 }}>
         {Constants?.manifest2?.extra?.expoClient?.extra?.API_URL ===
           "https://api.stage.dbe.la/graphql" ||
         Constants?.manifest?.extra?.API_URL ===
@@ -920,16 +897,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           </Text>
         ) : null}
       </View>
-      <View
-        style={{
-          height: 100,
-          width: "100%",
-        }}
-      >
-      </View>
-      <View
-        style={styles.termsCondition_view}
-      >
+      <View style={styles.termsCondition_view}>
         <Text
           style={[styles.LaSignupTermText1, { marginHorizontal: 40 }]}
           numberOfLines={2}
@@ -938,7 +906,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           {LanguageTranslation("email_password_terms", language)}
         </Text>
       </View>
-    </ScrollView>
+    </View>
   );
 };
 
