@@ -10,8 +10,8 @@ export const styles = StyleSheet.create({
   },
   header_view:{
     marginHorizontal: 20,
-    marginTop: "15%",
-    marginBottom:"5%",
+    marginTop: "13%",
+    marginBottom:"7%",
     flexDirection: "row",
     justifyContent: "center",
     alignItems: "center",

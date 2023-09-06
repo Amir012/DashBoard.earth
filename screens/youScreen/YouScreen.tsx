@@ -83,7 +83,7 @@ const YouScreen: React.FC<Props> = ({ navigation }) => {
       try {
         await AsyncStorage.setItem(
           'climateId',
-          JSON.stringify(TotalCountData.user.userCharacteristic.id)
+          JSON.stringify(TotalCountData?.user?.userCharacteristic?.id)
         );
       } catch (error) {
         console.error('Error saving data to AsyncStorage:', error);

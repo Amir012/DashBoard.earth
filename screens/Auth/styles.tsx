@@ -20,11 +20,11 @@ export const styles = StyleSheet.create({
     height: "100%",
     position: "absolute",
     width:'100%',
-    top: "95%",
+    top: "90%",
   },
   header_social_signup:{
     marginHorizontal: 20,
-    marginTop: "15%",
+    marginTop: "13%",
     marginBottom:"5%",
     flexDirection: "row",
     justifyContent: "center",
@@ -692,7 +692,7 @@ export const userIntrestStyle = StyleSheet.create({
   container: {
     backgroundColor: Colors.warmNeutralGround,
     flex: 1,
-    paddingTop: Platform.OS === 'ios' ? "14%" : "5%",
+    paddingTop: Platform.OS === 'ios' ? "8%" : "5%",
     // paddingTop: 20,
   },
   back_button_view:{position:'absolute',start:0},
@@ -709,7 +709,7 @@ export const userIntrestStyle = StyleSheet.create({
     },
   header_view:{
     marginHorizontal: 20,
-    marginTop: "8%",
+    marginTop: "6%",
     marginBottom:"5%",
     flexDirection: "row",
     justifyContent: "center",

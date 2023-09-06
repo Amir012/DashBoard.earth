@@ -28,13 +28,13 @@ import { GET_USER_LOCATION, UPDATE_USER_LOCATION } from "modules/Auth";
 import { CREATE_USER_LOCATION, UPDATE_USER_SETTINGS, UPDATE_USER_SETTINGS_NEIGHBORHOOD } from "modules/Actions";
 import { useSegment } from "hooks/useSegment";
 import { analytics } from 'services/analytics';
+import { Ionicons } from "@expo/vector-icons";
 interface Props {
   navigation: any;
   route:any;
 }
 
-const NeighborhoodScreen: React.FC<Props> = ({ navigation }) => {
-  const { Segment } = useSegment();
+const NeighborhoodScreen: React.FC<Props> = ({ navigation,route }) => {
   const [searchText, setSearchText] = useState("");
   const languages = useRecoilValue(LanguageData);
   const [language, setLanguage] = useState("");
