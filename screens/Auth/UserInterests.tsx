@@ -155,7 +155,7 @@ const UserInterests: React.FC<Props> = ({ navigation,route }) => {
     const user_Id: any = await AsyncStorage.getItem("USER_ID");
 
     await AsyncStorage.setItem(
-      "climiate_interset",
+      "climiate_interest",
       JSON.stringify(climate_interset)
     );
     analytics.track("climate_interest_selected", {
@@ -294,46 +294,39 @@ const UserInterests: React.FC<Props> = ({ navigation,route }) => {
         numColumns={2}
         renderItem={({ item }: any) => (
           <>
-            <TouchableOpacity
-              onPress={() => {
-                handlePress(item);
-              }}
-              style={[
-                getSelected(item?.id)
-                  ? userIntrestStyle.IntesetClick
-                  : userIntrestStyle.IntersetView,
-                userIntrestStyle.listContainer,
-                
-              ]}
-            >
-              <LinearGradient
-                style={userIntrestStyle.gradient_view}
-                locations={[0, 0.7, 1]}
-                colors={
-                  getSelected(item?.id)
-                    ? [Colors.gradient_color_1, Colors.gradient_color_2]
-                    : [""]
-                }
-                start={{ x: 0.4, y: 0.3 }}
-                end={{ x: 0.8, y: 1 }}
-              >
-                <View
-                  style={
-                    getSelected(item?.id)
-                      ? userIntrestStyle?.climate_selected
-                      : userIntrestStyle?.climate_container
-                  }
-                >
-                  <Image
-                    source={item?.image}
-                    style={userIntrestStyle.userIntrestImage}
-                  />
-                  <Text style={userIntrestStyle.userIntrestText}>
-                    {item?.name}
-                  </Text>
-                </View>
-              </LinearGradient>
-            </TouchableOpacity>
+          <TouchableOpacity onPress={() => {
+            handlePress(item);
+          }}
+          style={[
+            getSelected(item?.id)?userIntrestStyle.IntesetClick:userIntrestStyle.IntersetView,
+            userIntrestStyle.listContainer,
+          ]}>
+                    <LinearGradient
+            style={userIntrestStyle.gradient_view}
+            locations={[0, 0.7, 1]}
+            colors={
+              getSelected(item?.id) ? [Colors.gradient_color_1, Colors.gradient_color_2] : ["",""]
+            }
+            
+            start={{ x: 0.4, y:0.3 }}
+            end={{ x: 0.8, y: 1 }}
+          >
+            <View
+            
+            style={
+              getSelected(item?.id)
+                ? userIntrestStyle?.climate_selected 
+                : userIntrestStyle?.climate_container 
+            }            >
+              <Image
+                source={item?.image}
+                style={userIntrestStyle.userIntrestImage}
+              />
+              <Text style={userIntrestStyle.userIntrestText}>{item?.name}</Text>
+              </View>
+          </LinearGradient>
+          </TouchableOpacity>
+
           </>
         )}
       />

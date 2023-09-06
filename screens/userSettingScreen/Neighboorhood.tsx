@@ -22,6 +22,7 @@ import Location from "../../assets/svg/location.svg";
 import { LA } from "../../components/Neighborhood";
 import { LinearGradient } from "expo-linear-gradient";
 import { ACCESS_TOKEN } from "services/storage";
+
 import { useMutation, useQuery } from "@apollo/client";
 import { GET_USER_LOCATION, UPDATE_USER_LOCATION } from "modules/Auth";
 import { CREATE_USER_LOCATION, UPDATE_USER_SETTINGS, UPDATE_USER_SETTINGS_NEIGHBORHOOD } from "modules/Actions";
@@ -32,7 +33,8 @@ interface Props {
   route:any;
 }
 
-const NeighborhoodScreen: React.FC<Props> = ({ navigation,route }) => {
+const NeighborhoodScreen: React.FC<Props> = ({ navigation }) => {
+  const { Segment } = useSegment();
   const [searchText, setSearchText] = useState("");
   const languages = useRecoilValue(LanguageData);
   const [language, setLanguage] = useState("");
