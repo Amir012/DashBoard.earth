@@ -125,11 +125,11 @@ export const branchLinkFollowedAnonymous = (parmalist: any, Segment: any) => {
   Segment?.cio?.trackAnonymous({
     name: "branch_link_followed",
     data: {
-      branch_link_title: parmalist["$marketing_title"],
-      branch_feature: parmalist["~feature"],
-      branch_channel: parmalist["~channel"],
-      branch_campaign: parmalist["~campaign"],
-      branch_tags: parmalist["~tags"],
+      branch_link_title: parmalist["$marketing_title"] || "",
+      branch_feature: parmalist["~feature"] || "",
+      branch_channel: parmalist["~channel"] || "",
+      branch_campaign: parmalist["~campaign"] || "",
+      branch_tags: parmalist["~tags"] || "",
       branch_first_session: parmalist["+is_first_session"] ? true : false,
       referringUserID: parmalist["referringUserID"] || "",
     },

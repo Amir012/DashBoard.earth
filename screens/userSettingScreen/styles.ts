@@ -54,6 +54,7 @@ export const styles = StyleSheet.create({
     },
   backButton: {
     height:10,
+    paddingStart: 25,
     width:16,
     justifyContent:'center',
     marginLeft:2,

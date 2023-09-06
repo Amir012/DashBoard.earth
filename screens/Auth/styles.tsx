@@ -5,7 +5,7 @@ const screenHeight = Dimensions.get("screen").height;
 export const styles = StyleSheet.create({
   main_container:{ flex: 1 },
   SignIncontainer: {
-    //paddingTop: 15,
+    paddingTop: 25,
     flex: 1,
     backgroundColor: Colors.warmNeutralGround,
   },
@@ -82,7 +82,6 @@ export const styles = StyleSheet.create({
     flex: 1,
   },
   scrollViewContainer: {
-    justifyContent: "center",
     flexGrow: 1,
   },
   button: {
@@ -134,6 +133,7 @@ export const styles = StyleSheet.create({
   WelcomText: {
     ...Typography.OnboardingType,
     alignSelf: "center",
+    paddingTop: 65,
     textTransform: "none",
     marginTop: 10,
     color: Colors.primaryGround900,
