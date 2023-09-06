@@ -23,11 +23,10 @@ import { LA } from "../../components/Neighborhood";
 import { LinearGradient } from "expo-linear-gradient";
 import { ACCESS_TOKEN } from "services/storage";
 import { useMutation, useQuery } from "@apollo/client";
-import { GET_USER_LOCATION, UPDATE_USER_LOCATION, UPDATE_USER_SETTING } from "modules/Auth";
-import { CREATE_USER_LOCATION, UPDATE_USER_SETTINGS_NEIGHBORHOOD } from "modules/Actions";
-import { analytics } from "services/analytics";
+import { GET_USER_LOCATION, UPDATE_USER_LOCATION } from "modules/Auth";
+import { CREATE_USER_LOCATION, UPDATE_USER_SETTINGS, UPDATE_USER_SETTINGS_NEIGHBORHOOD } from "modules/Actions";
 import { useSegment } from "hooks/useSegment";
-import { Ionicons } from "@expo/vector-icons";
+import { analytics } from 'services/analytics';
 interface Props {
   navigation: any;
   route:any;
@@ -123,7 +122,7 @@ const NeighborhoodScreen: React.FC<Props> = ({ navigation,route }) => {
           lat: neighborhood?.coords?.lat,
           lng: neighborhood?.coords?.lng,
         };
-        setSearchText("")
+        handleSearch("")
         Segment?.cio?.trackAnonymous({
           name: "user_neighborhood",
           data: {
