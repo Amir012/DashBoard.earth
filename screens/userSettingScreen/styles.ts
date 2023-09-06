@@ -229,7 +229,6 @@ export const styles = StyleSheet.create({
     paddingHorizontal: "8%",
     marginBottom:10,
     alignSelf:'center',
-    textTransform: 'capitalize',
   },
   userNeightborhood_text: {
     width:'100%',
@@ -237,8 +236,6 @@ export const styles = StyleSheet.create({
     color: Colors.mainlyGreen,
     paddingHorizontal: "8%",
     alignSelf:'center',
-
-    textTransform: 'capitalize',
   },
   container: {
     flex: 1,
