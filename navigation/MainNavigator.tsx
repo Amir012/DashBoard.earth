@@ -463,7 +463,6 @@ export const MainNavigation = ({ navigation }) => {
         if (userId && !global?.pathLinkFollowed) {
           let ParamsList: any = await Branch.getLatestReferringParams();
           global.pathLinkFollowed = true;
-          if (ParamsList?.link) {
             branchLinkFollowed(
               ParamsList,
               userId,
@@ -471,7 +470,6 @@ export const MainNavigation = ({ navigation }) => {
                 ?.nodes[0]?.email,
               Segment
             );
-          }
         }
       })();
     }

@@ -808,7 +808,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   return (
-    <View style={styles.LaSignupMainSocial}>
+    <ScrollView style={styles.LaSignupMainSocial}>
         <View
           style={styles.header_social_signup}
         >
@@ -921,6 +921,13 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         ) : null}
       </View>
       <View
+        style={{
+          height: 100,
+          width: "100%",
+        }}
+      >
+      </View>
+      <View
         style={styles.termsCondition_view}
       >
         <Text
@@ -931,7 +938,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           {LanguageTranslation("email_password_terms", language)}
         </Text>
       </View>
-    </View>
+    </ScrollView>
   );
 };
 

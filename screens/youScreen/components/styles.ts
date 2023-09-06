@@ -7,6 +7,7 @@ export const styles = StyleSheet.create({
   backButtonRowView: {
     flexDirection: 'row',
     marginHorizontal: 26,
+    paddingVertical:10,
     alignItems: 'center',
     justifyContent: 'space-between',
     

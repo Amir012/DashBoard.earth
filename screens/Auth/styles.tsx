@@ -20,11 +20,11 @@ export const styles = StyleSheet.create({
     height: "100%",
     position: "absolute",
     width:'100%',
-    top: "95%",
+    top: "90%",
   },
   header_social_signup:{
     marginHorizontal: 20,
-    marginTop: "15%",
+    marginTop: "13%",
     marginBottom:"5%",
     flexDirection: "row",
     justifyContent: "center",
@@ -32,7 +32,7 @@ export const styles = StyleSheet.create({
   },
   header:{
     marginHorizontal: 20,
-    marginTop: "8%",
+    marginTop: "13%",
     marginBottom:"10%",
     flexDirection: "row",
     justifyContent: "center",
@@ -211,7 +211,7 @@ export const styles = StyleSheet.create({
   LaSignupMainSocial: {
     height:'100%',
     backgroundColor:Colors.warmNeutralGround,
-    paddingTop: Platform.OS === 'ios' ? "14%" : "5%",
+    paddingTop: Platform.OS === 'ios' ? "5%" : "3%",
   },
   LaSignupBackButton: {
     marginHorizontal: 20,
@@ -692,7 +692,7 @@ export const userIntrestStyle = StyleSheet.create({
   container: {
     backgroundColor: Colors.warmNeutralGround,
     flex: 1,
-    paddingTop: Platform.OS === 'ios' ? "14%" : "5%",
+    paddingTop: Platform.OS === 'ios' ? "5%" : "3%",
     // paddingTop: 20,
   },
   back_button_view:{position:'absolute',start:0},
@@ -708,9 +708,8 @@ export const userIntrestStyle = StyleSheet.create({
       marginLeft: 10,
     },
   header_view:{
-    marginHorizontal: 20,
-    marginTop: "8%",
-    marginBottom:"5%",
+    marginHorizontal: "3%",
+    marginTop: "6%",
     flexDirection: "row",
     justifyContent: "center",
     alignItems: "center",
@@ -810,7 +809,7 @@ export const userIntrestStyle = StyleSheet.create({
   subHeading: {
     fontSize: 16,
     lineHeight: 17,
-    marginVertical: 15,
+    marginVertical: 10,
     color: Colors.mainlyGreen,
   },
   listContainer: {

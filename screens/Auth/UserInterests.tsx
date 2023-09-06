@@ -6,7 +6,7 @@ import Colors from "constants/Colors";
 import { Ionicons } from "@expo/vector-icons";
 import { useRecoilValue } from "recoil";
 import {
-  LanguageData,
+  LanguageData, LoggedInUserId,
 } from "services/state";
 import { LanguageTranslation } from "utils/LanguageData";
 import Button from "components/Button";
@@ -169,7 +169,7 @@ const UserInterests: React.FC<Props> = ({ navigation, route }) => {
     });
     let selectedList = selectedItems.map((item) => item?.name);
 
-    const climate_id = await AsyncStorage.getItem("climateId");
+    const climate_id:any = await AsyncStorage.getItem("climateId");
     const user_Id: any = await AsyncStorage.getItem("USER_ID");
 
     await AsyncStorage.setItem(
@@ -241,12 +241,12 @@ const UserInterests: React.FC<Props> = ({ navigation, route }) => {
               resizeMode="contain"
               source={require("../../assets/images/Progress_bar_1.png")}
             />
-          </TouchableOpacity>
-          {route?.params?.data === "meTab" ? null : (
+          </View>:null}
+          {/* {route?.params?.data === "meTab" ? null : (
             <View style={userIntrestStyle.progress_view}>
               <Progress />
             </View>
-          )}
+          )} */}
         </View>
         <View style={userIntrestStyle.headingContainer}>
           <Text style={[userIntrestStyle.titleText, { paddingHorizontal: 20 }]}>
@@ -260,7 +260,7 @@ const UserInterests: React.FC<Props> = ({ navigation, route }) => {
           <Text
             style={[
               userIntrestStyle.subHeading,
-              { paddingHorizontal: Dictionary ? 30 : 15 },
+              { paddingHorizontal:  20 },
             ]}
           >
             {Dictionary
