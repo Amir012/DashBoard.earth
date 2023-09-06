@@ -17,10 +17,9 @@ export const styles = StyleSheet.create({
     marginTop: "5%",
   },
   termsCondition_view:{
-    height: "100%",
     position: "absolute",
-    width:'100%',
-    top: "90%",
+    width: "100%",
+    bottom: 30
   },
   header_social_signup:{
     marginHorizontal: 20,
@@ -209,7 +208,7 @@ export const styles = StyleSheet.create({
     backgroundColor: Colors.warmNeutralGround,
   },
   LaSignupMainSocial: {
-    height:'100%',
+    flex:1,
     backgroundColor:Colors.warmNeutralGround,
     paddingTop: Platform.OS === 'ios' ? "5%" : "3%",
   },
