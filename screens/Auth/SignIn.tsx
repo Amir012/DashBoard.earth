@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   ScrollView,
   Text,
@@ -6,11 +6,9 @@ import {
   Platform,
   View,
   TouchableOpacity,
-  Alert,
 } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useApolloClient, useLazyQuery, useMutation } from "@apollo/client";
-import Header from "components/Header";
 import Colors from "constants/Colors";
 import Button from "components/Button";
 import Input from "components/Input";
@@ -55,7 +53,6 @@ import ButtonSocialLogin from "components/ButtonSocialLogin";
 import AppleSvg from "assets/svg/apple.svg";
 import GoogleSvg from "assets/svg/google.svg";
 import FacebookSvg from "assets/svg/facebook.svg";
-import RegularText from "components/RegularText";
 import {
   GoogleSignin,
   statusCodes,
@@ -67,11 +64,7 @@ import {
   AppEventsLogger,
 } from "react-native-fbsdk-next";
 import LoadingButton from "components/LoadinButton";
-import {
-  CREATE_MEMBERSHIP_MUTATION,
-  CREATE_USER_LOCATION,
-  GET_ORGANIZATION,
-} from "modules/Actions";
+import { CREATE_MEMBERSHIP_MUTATION, GET_ORGANIZATION } from "modules/Actions";
 import { actionItemAnalytics } from "./component/AnalyticsFunction";
 import global from "../../services/global";
 import { Ionicons } from "@expo/vector-icons";
@@ -84,7 +77,7 @@ interface Props {
 }
 
 const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
-  const [PVisible, setPVisible] = useState(true);
+  const [visible, setvisible] = useState(true);
   const language = useRecoilValue(LanguageData);
   const passwordRef = useRef<HTMLButtonElement>(null);
   const [email, setEmail] = useState("");
@@ -95,21 +88,32 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
   const [googleLoading, setGoogleLoading] = useState(false);
   const [faceBookLoading, setFaceBookLoading] = useState(false);
   const [sourceLogin, setSourceLogin] = useState<any>(null);
+  const [disable, setDisable] = useState(false);
   const [faceBookLoginSuccess, setFaceBookLoginSuccess] = useState(false);
+  const [emailError, setEmailError] = useState<string | undefined>(undefined);
+
+  const client = useApolloClient();
+  const { Segment } = useSegment();
+  const ParamsList: any = useRecoilValue(BranchParamsList);
+  const locationTypeData = useRecoilValue(LocationTypeData);
   const setUserId = useSetRecoilState(LoggedInUserId);
   const setUserEmail = useSetRecoilState(LoggedInUserEmail);
   const setPartnerTrackAvaiable = useSetRecoilState(partnerTrackAvaiable);
-  const ParamsList: any = useRecoilValue(BranchParamsList);
-  const locationTypeData = useRecoilValue(LocationTypeData);
-  const [createUserLocation] = useMutation(CREATE_USER_LOCATION);
   const setUserSavedLocationWithBound = useSetRecoilState(
     UserSavedLocationWithBound
   );
+
+  GoogleSignin.configure({
+    webClientId:
+      "57421375169-gjocqlmc8gtmu70ra5ls3c2fmkehlnb5.apps.googleusercontent.com",
+  });
+
+  useEffect(() => {
+    const notFilled = password?.length === 0 || email?.length === 0;
+    setDisable(notFilled);
+  }, [password, email]);
+
   const [charactertistic] = useMutation(Create_User_Characteristic);
-  const [emailError, setEmailError] = useState<string | undefined>(undefined);
-  const { Segment } = useSegment();
-  const notFilled = password.length === 0 || email.length === 0;
-  const client = useApolloClient();
 
   const [availablePath, { data: availAblePartnerTrack }] = useLazyQuery(
     AVAILABLE_PATH,
@@ -117,6 +121,32 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
       fetchPolicy: "network-only",
     }
   );
+
+  const [login, { data: loginResponseSimple }] =
+    useMutation<LoginResponse>(LOGIN);
+
+  const [SocialLogin, { data: socialLoginResponse, error: socialLoginError }] =
+    useMutation<LoginResponse>(SOCIAL_LOGIN_NEW);
+
+  const [getUserLocation, { data: locationData, loading: locationLoading }] =
+    useLazyQuery(GET_USER_LOCATION, {
+      fetchPolicy: "no-cache",
+    });
+
+  const [getUserDisplayName, { data: userData }] =
+    useLazyQuery(CURRENT_USER_DISPLAY_NAME, {
+      fetchPolicy: "no-cache",
+    });
+
+  const [getUserEmail, { data: userEmailResponse, error: userEmailError }] =
+    useLazyQuery(GET_USER_EMAIL, {
+      fetchPolicy: "no-cache",
+    });
+
+  const [userAddress, { data: userAddressData, error: userAddressError }] =
+    useLazyQuery(GET_USER_ADDRESS, {
+      fetchPolicy: "network-only",
+    });
 
   useEffect(() => {
     global.onBoardingNotification = true;
@@ -204,22 +234,16 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   };
 
-  const [login, { data: loginResponseSimple }] =
-    useMutation<LoginResponse>(LOGIN);
-
-  const [SocialLogin, { data: socialLoginResponse, error: socialLoginError }] =
-    useMutation<LoginResponse>(SOCIAL_LOGIN_NEW);
-
-  const handleNext = useCallback(async () => {
-    setLoading(true);
+  const handleNext = () => {
     if (!isEmailValid(email)) {
       setEmailError(LanguageTranslation("email_incorrect_format", language));
       return;
     }
+    setLoading(true);
     signUpEvent("sign_in_with_clicked", "Email");
     setSourceLogin("Email");
     login({ variables: { email, password } });
-  }, [email, password]);
+  };
 
   useEffect(() => {
     if (
@@ -289,8 +313,8 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
             response?.data?.socialSignon?.result?.apitoken?.userId
           );
         })
-        .catch((error: any) => {
-          if (!credential?.email && credential) {
+        .catch((e: any) => {
+          if (!credential?.email) {
             navigation.navigate("GetEmailScreen", {
               locationData,
               Social_SignUp_Data: credential,
@@ -298,29 +322,16 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
           }
         });
       setSourceLogin("Apple");
-      console.log(JSON.stringify(credential), " success ");
-      // signed in
     } catch (e: any) {
-      if (!credential?.email && credential) {
+      if (!credential?.email) {
         navigation.navigate("GetEmailScreen", {
           locationData,
           Social_SignUp_Data: credential,
         });
       }
-      if (e?.code === "ERR_CANCELED") {
-        console.log(JSON.stringify(e), " error if");
-        // handle that the user canceled the sign-in flow
-      } else {
-        console.log(JSON.stringify(e), " error else");
-        // handle other errors
-      }
     }
   };
 
-  GoogleSignin.configure({
-    webClientId:
-      "57421375169-gjocqlmc8gtmu70ra5ls3c2fmkehlnb5.apps.googleusercontent.com",
-  });
   const signIn = async () => {
     try {
       await GoogleSignin.hasPlayServices();
@@ -347,16 +358,6 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
       setSourceLogin("Google");
     } catch (error: any) {
       setGoogleLoading(false);
-      console.log("-----error-----", error);
-      if (error?.code === statusCodes.SIGN_IN_CANCELLED) {
-        // user cancelled the login flow
-      } else if (error?.code === statusCodes.IN_PROGRESS) {
-        // operation (e.g. sign in) is in progress already
-      } else if (error?.code === statusCodes.PLAY_SERVICES_NOT_AVAILABLE) {
-        // play services not available or outdated
-      } else {
-        // some other error happened
-      }
     }
   };
 
@@ -370,16 +371,6 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
     if (emailError) setEmailError(undefined);
   }, [email]);
 
-  const [getUserLocation, { data: locationData, loading: locationLoading }] =
-    useLazyQuery(GET_USER_LOCATION, {
-      fetchPolicy: "no-cache",
-    });
-
-  const [getUserDisplayName, { data: userData, loading: userDataLoading }] =
-    useLazyQuery(CURRENT_USER_DISPLAY_NAME, {
-      fetchPolicy: "no-cache",
-    });
-
   useEffect(() => {
     (async () => {
       let userID = await AsyncStorage.getItem("USER_ID");
@@ -388,6 +379,7 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
       }
     })();
   }, [loginResponseSimple, socialLoginResponse]);
+
   useEffect(() => {
     if (availAblePartnerTrack) {
       LogRocket.identify(userData?.getCurrentUser?.id, {
@@ -434,16 +426,6 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
       });
     }
   }, [locationData, locationLoading, userData]);
-
-  const [getUserEmail, { data: userEmailResponse, error: userEmailError }] =
-    useLazyQuery(GET_USER_EMAIL, {
-      fetchPolicy: "no-cache",
-    });
-
-  const [userAddress, { data: userAddressData, error: userAddressError }] =
-    useLazyQuery(GET_USER_ADDRESS, {
-      fetchPolicy: "network-only",
-    });
 
   useEffect(() => {
     (async () => {
@@ -579,15 +561,12 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
         });
         if (!userEmailResponse?.getCurrentUser?.userSetting) {
           if (response?.socialSignon?.result?.isNewUser || !socialLoginError) {
-            let location = await AsyncStorage.getItem("LOCATION");
+            let location:any = await AsyncStorage.getItem("LOCATION");
             let climate_interset: any = await AsyncStorage.getItem(
               "climiate_interest"
             );
             climate_interset = JSON.parse(climate_interset);
             location = JSON.parse(location);
-            let typeId = locationTypeData?.find(
-              (locationType: any) => locationType?.name === "home"
-            );
             const displayName = `${firstName} ${lastName
               ?.charAt(0)
               ?.toUpperCase()}`;
@@ -597,11 +576,12 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
                 displayName: displayName || "",
                 firstName: firstName || "",
                 lastName: lastName || "",
-                location: {
-                  type: "Point",
-                  coordinates: [location?.lat, location?.lng],
-                }||"",
-                neighborhood:"",
+                location:
+                  {
+                    type: "Point",
+                    coordinates: [location?.lat, location?.lng],
+                  } || "",
+                neighborhood: "",
               },
             }).then(async (res: any) => {
               analytics.identify(userId);
@@ -770,10 +750,11 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
             />
           </TouchableOpacity>
           <TitleText style={styles.WelcomText}>
-            {LanguageTranslation("LOG_IN_title", language)||"WELCOME"}
+            {LanguageTranslation("LOG_IN_title", language) || "WELCOME"}
           </TitleText>
           <Text style={styles.headerText}>
-            {LanguageTranslation("LOG_IN_PLEASE", language)||"Please log in to your account"}
+            {LanguageTranslation("LOG_IN_PLEASE", language) ||
+              "Please log in to your account"}
           </Text>
           {googleLoading ? (
             <CustomeLoadingButton
@@ -786,7 +767,10 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
               type="primary"
               SocialSvg={GoogleSvg}
               labelStyle={styles.buttonTextSocial}
-              label={LanguageTranslation("LOG_IN_CONTINUE_GOOGLE", language)||"LOG IN WITH GOOGLE"}
+              label={
+                LanguageTranslation("LOG_IN_CONTINUE_GOOGLE", language) ||
+                "LOG IN WITH GOOGLE"
+              }
               onPress={googleLogin}
               disabled={false}
             />
@@ -802,7 +786,10 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
               type="primary"
               SocialSvg={FacebookSvg}
               labelStyle={styles.buttonTextSocial}
-              label={LanguageTranslation("LOG_IN_CONTINUE_FACEBOOK", language)||"LOG IN WITH FACEBOOK"}
+              label={
+                LanguageTranslation("LOG_IN_CONTINUE_FACEBOOK", language) ||
+                "LOG IN WITH FACEBOOK"
+              }
               onPress={facebookLogin}
               disabled={false}
             />
@@ -813,17 +800,21 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
               type="primary"
               SocialSvg={AppleSvg}
               labelStyle={styles.buttonTextSocialApple}
-              label={LanguageTranslation("LOG_IN_CONTINUE_APPLE", language)||"LOG IN WITH APPLE"}
+              label={
+                LanguageTranslation("LOG_IN_CONTINUE_APPLE", language) ||
+                "LOG IN WITH APPLE"
+              }
               onPress={appleLogin}
               disabled={false}
             />
           ) : null}
-          {/* <Text style={styles.orCenterText}></Text> */}
           <View style={styles.container}>
-        <View style={styles.line} />
-        <Text style={styles.orText}>{LanguageTranslation("LOG_IN_OR", language)||"Or"}</Text>
-        <View style={styles.line} />
-      </View>
+            <View style={styles.line} />
+            <Text style={styles.orText}>
+              {LanguageTranslation("LOG_IN_OR", language) || "Or"}
+            </Text>
+            <View style={styles.line} />
+          </View>
           <Input
             right={<TextInput.Icon name={"email"} color={Colors.iconGray} />}
             label={LanguageTranslation("EMAIL", language)}
@@ -842,8 +833,8 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
             label={LanguageTranslation("PASSWORD", language)}
             right={
               <TextInput.Icon
-                name={PVisible ? "eye" : "eye-off"}
-                onPress={() => setPVisible(!PVisible)}
+                name={visible ? "eye" : "eye-off"}
+                onPress={() => setvisible(!visible)}
                 color={Colors.iconGray}
               />
             }
@@ -853,8 +844,8 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
             value={password}
             onChangeText={setPassword}
             returnKeyType="next"
-            onSubmitEditing={notFilled ? undefined : handleNext}
-            secureTextEntry={PVisible}
+            onSubmitEditing={disable ? undefined : handleNext}
+            secureTextEntry={visible}
             textContentType="password"
           />
           <CustomForgotButton navigation={navigation} />
@@ -867,7 +858,7 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
               labelStyle={styles.buttonText}
               label={LanguageTranslation("LOG_IN", language)}
               onPress={handleNext}
-              disabled={notFilled}
+              disabled={disable}
             />
           )}
         </ScrollView>
