@@ -417,7 +417,11 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
 
   return (
     <View
-      style={[styles.SignIncontainer,{paddingTop:35}]}
+      style={{
+        flex: 1,
+        backgroundColor: Colors.warmNeutralGround,
+        paddingTop: Platform.OS === 'ios' ? "14%" : "5%",
+      }}
     >
       <KeyboardAvoidingView
         style={{ flex: 1 }}

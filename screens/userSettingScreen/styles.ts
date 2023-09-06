@@ -1,4 +1,4 @@
-import { StyleSheet } from 'react-native';
+import { Platform, StyleSheet } from 'react-native';
 import Typography from 'constants/Typography';
 import Colors from 'constants/Colors';
 
@@ -6,6 +6,7 @@ export const styles = StyleSheet.create({
   settingMain: {
     flex: 1,
     backgroundColor: Colors.warmNaturalType,
+    paddingTop: Platform.OS === 'ios' ? "14%" : "5%",
   },
   header_view:{
     marginHorizontal: 20,

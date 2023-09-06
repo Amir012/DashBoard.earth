@@ -145,6 +145,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
     });
   useEffect(() => {
     global.onBoardingNotification = true;
+    global.onBoardingFlow = true;
   }, []);
   useEffect(() => {
     if (

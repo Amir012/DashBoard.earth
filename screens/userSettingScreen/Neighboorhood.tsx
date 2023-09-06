@@ -11,7 +11,7 @@ import { ScrollView } from "react-native-gesture-handler";
 import { styles } from "./styles";
 import Icon from "react-native-vector-icons/EvilIcons";
 import { useRecoilValue } from "recoil";
-import { LanguageData, LocationTypeData } from "services/state";
+import { LanguageData, LocationTypeData, LoggedInUserEmail, LoggedInUserId } from "services/state";
 import { LanguageTranslation } from "utils/LanguageData";
 import CustomBackButton from "screens/youScreen/components/CustomBackButton";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -43,6 +43,8 @@ const NeighborhoodScreen: React.FC<Props> = ({ navigation }) => {
   const [dataRrender, setDataRender] = useState(null);
   const [emptyText, setEmptyText] = useState(false);
   const [accessToken, setAccessToken] = useState("");
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
+  const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
   const [createUserLocation] = useMutation(CREATE_USER_LOCATION);
   const locationTypeData = useRecoilValue(LocationTypeData);
   const [UpdateUserLocation] = useMutation<unknown>(UPDATE_USER_LOCATION);
@@ -125,18 +127,38 @@ const NeighborhoodScreen: React.FC<Props> = ({ navigation }) => {
           lng: neighborhood?.coords?.lng,
         };
         handleSearch("")
-        Segment?.cio?.trackAnonymous({
-          name: "user_neighborhood",
-          data: {
+        if(loggedInUserId){
+          Segment?.cio?.track(loggedInUserId,{
+            name: "user_neighborhood",
+            data: {
+              neighborhood: neighborhood?.neighborhood,
+            },
+          });
+          analytics.track("user_neighborhood", {
             neighborhood: neighborhood?.neighborhood,
-          },
-        });
-        analytics.track("user_neighborhood", {
-          neighborhood: neighborhood?.neighborhood,
-        });
-        analytics.getPeople().set({
-          neighborhood: neighborhood?.neighborhood,
-        });
+          });
+          analytics.getPeople().set({
+            neighborhood: neighborhood?.neighborhood,
+          });
+          Segment?.cio?.identify(loggedInUserId, {
+            neighborhood: neighborhood?.neighborhood,
+            email: loggedInUserEmail,
+          });
+        }else{
+          Segment?.cio?.trackAnonymous({
+            name: "user_neighborhood",
+            data: {
+              neighborhood: neighborhood?.neighborhood,
+            },
+          });
+          analytics.track("user_neighborhood", {
+            neighborhood: neighborhood?.neighborhood,
+          });
+          analytics.getPeople().set({
+            neighborhood: neighborhood?.neighborhood,
+          });
+        }
+       
         navigation.navigate("SignUpSocialScreen", {
           data: {
             neighbourhood_name,

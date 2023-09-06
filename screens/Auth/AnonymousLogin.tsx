@@ -14,6 +14,7 @@ import { useRecoilValue } from "recoil";
 import { LanguageData } from "services/state";
 import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
+import global from "services/global";
 import Button from "components/Button";
 interface Props {
   navigation: any;
@@ -57,6 +58,22 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
     navigation.navigate("OnboardingCityScreen", { key: "NonLA" });
   };
 
+  const getStartedFun = () => {
+    analytics.track("get_started_clicked");
+    Segment?.cio?.trackAnonymous({
+      name: "get_started_clicked",
+    });
+    navigation.navigate("UserInterests")
+  }
+
+  const handleSignIn = () => {
+    analytics.track("onboarding_sign_in_clicked");
+    Segment?.cio?.trackAnonymous({
+      name: "onboarding_sign_in_clicked"
+    });
+    navigation.navigate("SignIn")
+  }
+
   return (
     <ImageBackground
       source={require("../../assets/images/Neighborhood_background.png")}
@@ -85,11 +102,11 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
         </View>
         <View style={styles.getstarted_container}>
           <Button
-            onPress={() => navigation.navigate("UserInterests")}
+            onPress={() => getStartedFun()}
             style={styles.button_getStaeted}
             label={LanguageTranslation("ONBOARDING_GET_STARTED", language)|| "Get Started"}
           />
-          <TouchableOpacity style={styles.notLaFlow} onPress={()=>navigation.navigate("SignIn")}>
+          <TouchableOpacity style={styles.notLaFlow} onPress={()=>handleSignIn()}>
             <Text style={styles.notLaText}>
               {LanguageTranslation("ONBOARDING_LOG_IN", language) ||
                 "Already have an account? Login"}

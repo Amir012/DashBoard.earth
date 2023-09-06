@@ -120,6 +120,7 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     global.onBoardingNotification = true;
+    global.onBoardingFlow = true;
   }, []);
 
   const signUpEvent = (eventName: any, source: any) => {
