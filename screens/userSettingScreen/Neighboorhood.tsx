@@ -30,6 +30,7 @@ import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
 interface Props {
   navigation: any;
+  route:any;
 }
 
 const NeighborhoodScreen: React.FC<Props> = ({ navigation }) => {
@@ -47,6 +48,7 @@ const NeighborhoodScreen: React.FC<Props> = ({ navigation }) => {
   const [UpdateUserLocation] = useMutation<unknown>(UPDATE_USER_LOCATION);
   const [UpdateUserSetting] = useMutation<unknown>(UPDATE_USER_SETTINGS_NEIGHBORHOOD);
   const { Segment } = useSegment();
+  let Dictionary = route?.params?.data === "meTab" ? true : false;
   const { data, loading } = useQuery(GET_USER_LOCATION, {
     fetchPolicy: "no-cache",
   });
@@ -220,16 +222,25 @@ const NeighborhoodScreen: React.FC<Props> = ({ navigation }) => {
   };
   return (
     <View style={styles.settingMain}>
-      <View style={{ marginTop: "15%", flexDirection: "row" }}>
-        <CustomBackButton
-          containerStyle={styles.backButton}
-          disable
+        <View
+          style={styles.header_view}
+        >
+          <View style={styles.back_button_container}>
+          <TouchableOpacity
+          style={styles.back_button_view}
           onPress={handleBackNavigation}
-        />
-        <View style={{justifyContent:'center',flex:1,paddingHorizontal:'5%'}}>
-        <Image style={{width:"75%",height:8}} resizeMode="contain" source={require('../../assets/images/Progress_bar_2.png')}/>
+        >
+          <Ionicons name="chevron-back-sharp" size={20} color={Colors.black} />
+        </TouchableOpacity>
+          </View>
+         {Dictionary===false? <View>
+            <Image
+              style={{ width: 186, height: 8 }}
+              resizeMode="contain"
+              source={require("../../assets/images/Progress_bar_2.png")}
+            />
+          </View>:null}
         </View>
-      </View>
       <View>
         <Text style={styles.userNeightborhood}>
           {LanguageTranslation("ONBOARDING_NEIGBORHOOD_HEADER", languages) ||
@@ -243,23 +254,12 @@ const NeighborhoodScreen: React.FC<Props> = ({ navigation }) => {
 
       <View style={styles.container}>
         <View
-          style={{
-            paddingHorizontal: 30,
-            width: "100%",
-            height: 55,
-            borderRadius: 13,
-          }}
+          style={styles.input_field}
         >
           <LinearGradient
-            style={[
-              {
-                borderRadius: 13,
-                flexDirection: "row",
-                height: 55,
-                alignItems: "center",
-                width: "100%",
-              },
-            ]}
+            style={
+              styles.gradient
+            }
             locations={[0, 0.7, 1]}
             colors={
              [ Colors.boldGreenGround,Colors.gradient_search_field]
@@ -269,18 +269,7 @@ const NeighborhoodScreen: React.FC<Props> = ({ navigation }) => {
             end={{ x: 0, y: 0 }}
           >
             <View
-              style={{
-                flexDirection: "row",
-                alignSelf: "center",
-                alignContent: "center",
-                justifyContent: "center",
-                marginLeft: "0.3%",
-                width: "99.3%",
-                height: 53,
-                alignItems: "center",
-                borderRadius: 13,
-                backgroundColor: "#FFFFFF",
-              }}
+              style={styles.gradient_view}
             >
               <View style={{ paddingHorizontal: 10 }}>
                 <Icon name="search" size={24} color={Colors.black} />
@@ -309,7 +298,7 @@ const NeighborhoodScreen: React.FC<Props> = ({ navigation }) => {
                     bounces={false}
                     showsVerticalScrollIndicator={false}
                   >
-                    <View style={{ borderBottomWidth: 0.5,width:"90%",alignSelf:'center' }}>
+                    <View style={styles.scroll_view}>
                       <TouchableOpacity
                         style={{ flexDirection: "row", paddingVertical: 15 }}
                         onPress={() => handleNeighborhoodPress(item)}
@@ -328,11 +317,7 @@ const NeighborhoodScreen: React.FC<Props> = ({ navigation }) => {
             </>
           ) : (
             <View
-              style={{
-                height: "90%",
-                justifyContent: "center",
-                alignItems: "center",
-              }}
+              style={styles.empty_view}
             >
               <Text style={styles.emptyText}>
                 {LanguageTranslation("SETTINGS_NO_NEIGHBORHOOD", languages)}
