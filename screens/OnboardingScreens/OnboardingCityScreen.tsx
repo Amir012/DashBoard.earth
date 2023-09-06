@@ -1,5 +1,5 @@
-import Colors from 'constants/Colors';
-import React, { useCallback, useState, useEffect } from 'react';
+import Colors from "constants/Colors";
+import React, { useCallback, useState, useEffect } from "react";
 import {
   View,
   ScrollView,
@@ -7,25 +7,25 @@ import {
   Platform,
   TouchableOpacity,
   Text,
-  Image
-} from 'react-native';
-import { analytics } from 'services/analytics';
-import { FontAwesome } from '@expo/vector-icons';
-import { LanguageTranslation } from 'utils/LanguageData';
-import { LanguageData } from 'services/state';
-import { styles } from './styles';
-import { useRecoilValue } from 'recoil';
-import { TextInput } from 'react-native-paper';
-import Input from 'components/Input';
-import { isEmailValid, isNameValid } from '../Auth/helpers';
-import Button from 'components/Button';
-import Typography from 'constants/Typography';
-import { useSegment } from 'hooks/useSegment';
-import CustomOnboardingLocation from './components/CustomOnboardingLocation';
+  Image,
+} from "react-native";
+import { analytics } from "services/analytics";
+import { FontAwesome } from "@expo/vector-icons";
+import { LanguageTranslation } from "utils/LanguageData";
+import { LanguageData } from "services/state";
+import { styles } from "./styles";
+import { useRecoilValue } from "recoil";
+import { TextInput } from "react-native-paper";
+import Input from "components/Input";
+import { isEmailValid, isNameValid } from "../Auth/helpers";
+import Button from "components/Button";
+import Typography from "constants/Typography";
+import { useSegment } from "hooks/useSegment";
+import CustomOnboardingLocation from "./components/CustomOnboardingLocation";
 
 interface Props {
   navigation: any;
-  route: any
+  route: any;
 }
 
 const OnboardingCityScreen: React.FC<Props> = ({ navigation, route }) => {
@@ -33,10 +33,11 @@ const OnboardingCityScreen: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
   const key = route?.params?.key;
   const description = route?.params?.description;
+  const [disable, setDisable] = useState(true);
   const [city, setCity] = useState(description);
-  const [email, setEmail] = useState('');
-  const [firstName, setFirstName] = useState('');
-  const [lastName, setLastName] = useState('');
+  const [email, setEmail] = useState("");
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
   const [emailError, setEmailError] = useState<string | undefined>(undefined);
   const [firstNameError, setFirstNameError] = useState<string | undefined>(
     undefined
@@ -45,11 +46,7 @@ const OnboardingCityScreen: React.FC<Props> = ({ navigation, route }) => {
     undefined
   );
   const waitListTitle = LanguageTranslation(
-    'ONBOARDING_WAITLIST_TITLE',
-    language
-  );
-  const waitListAlternative = LanguageTranslation(
-    'ONBOARDING_WAITLIST_ALTERNATIVE TITLE',
+    "ONBOARDING_WAITLIST_TITLE",
     language
   );
 
@@ -63,74 +60,66 @@ const OnboardingCityScreen: React.FC<Props> = ({ navigation, route }) => {
   }, [email, firstName, lastName]);
 
   useEffect(() => {
-    analytics.track('onboarding_waitlist_page_viewed');
+    analytics.track("onboarding_waitlist_page_viewed");
     Segment?.cio?.trackAnonymous({
-      name: 'onboarding_waitlist_page_viewed'
+      name: "onboarding_waitlist_page_viewed",
     });
-  }, [])
+  }, []);
 
   const handleNext = useCallback(() => {
     if (key) {
       if (!isNameValid(firstName)) {
-        setFirstNameError('Name is too long');
+        setFirstNameError("Name is too long");
         return;
       }
 
       if (!isNameValid(lastName)) {
-        setLastNameError('Name is too long');
+        setLastNameError("Name is too long");
         return;
       }
       if (!isEmailValid(email)) {
         setEmailError(
-          `${LanguageTranslation('email_incorrect_format', language)}`
+          `${LanguageTranslation("email_incorrect_format", language)}`
         );
         return;
       }
     }
     if (key) {
-      analytics.track('onboarding_waitlist_joined', {
+      analytics.track("onboarding_waitlist_joined", {
         waitlist_city: city,
       });
       Segment?.cio?.trackAnonymous({
-        name: 'onboarding_waitlist_joined', data: {
+        name: "onboarding_waitlist_joined",
+        data: {
           waitlist_city: city,
-        }
-      });
-    } else {
-      analytics.getPeople().set({ $isLAResident: 'true' });
-      analytics.track('onboarding_waitlist_joined', {
-        waitlist_city: city,
-      });
-      Segment?.cio?.trackAnonymous({
-        name: 'onboarding_waitlist_joined', data: {
-          waitlist_city: city,
-        }
+        },
       });
     }
-    navigation.navigate('LAThankYouScreen', { key: 'LAFlow' });
+    navigation.navigate("LAThankYouScreen", { key: "LAFlow" });
   }, [email]);
 
-  const notFilled =
-    email?.length === 0 ||
-    firstName?.length === 0 ||
-    lastName?.length === 0 ||
-    city?.length === 0;
-  const notFilledLA = city?.length === 0;
-
+  useEffect(() => {
+    const notFilled =
+      email?.length === 0 ||
+      firstName?.length === 0 ||
+      lastName?.length === 0 ||
+      city?.length === 0;
+    setDisable(notFilled);
+  }, [email, firstName, lastName, city]);
 
   return (
     <View style={styles.LaCityMain}>
       <Image
         style={styles.LaCityBackImg}
-        source={require('../../assets/images/OnboardingCityBackground.png')}
+        source={require("../../assets/images/OnboardingCityBackground.png")}
       />
       <KeyboardAvoidingView
         style={{ flex: 1, marginTop: 52 }}
-        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
       >
         <ScrollView
           style={{ flexGrow: 1 }}
-          keyboardShouldPersistTaps='handled'
+          keyboardShouldPersistTaps="handled"
           bounces={false}
         >
           <TouchableOpacity
@@ -138,31 +127,22 @@ const OnboardingCityScreen: React.FC<Props> = ({ navigation, route }) => {
             onPress={handleGoBack}
           >
             <FontAwesome
-              name='angle-left'
+              name="angle-left"
               size={32}
               color={Colors.primaryGround900}
             />
           </TouchableOpacity>
           <Text style={styles.LaCityHeader}>
-            {key
-              ? waitListTitle
-                ? waitListTitle
-                : 'Bring us to your city'
-              : waitListAlternative
-                ? waitListAlternative
-                : `We’re almost there. Bring us to your city`}
+            {waitListTitle || "Bring us to your city"}
           </Text>
           <Text style={styles.LaCityDes}>
-            {LanguageTranslation(
-              'NON_RESIDENT_CITY_SEARCH_SUBTITLE',
-              language
-            )}
+            {LanguageTranslation("NON_RESIDENT_CITY_SEARCH_SUBTITLE", language)}
           </Text>
           <CustomOnboardingLocation
             placeholder={
               description
                 ? description
-                : LanguageTranslation('Search', language)
+                : LanguageTranslation("Search", language)
             }
             onPress={(details: any, data: any) => {
               setCity(data?.name || details?.description);
@@ -170,53 +150,46 @@ const OnboardingCityScreen: React.FC<Props> = ({ navigation, route }) => {
             textInputProps={{
               clearButtonMode: false,
               onChangeText: (text: any) => {
-                setEmail('');
-                setFirstName('');
-                setLastName('');
+                setEmail("");
+                setFirstName("");
+                setLastName("");
               },
             }}
           />
-          {key ? (
+          {city ? (
             <>
-              {city ? (
-                <>
-                  <Input
-                    label={LanguageTranslation('EMAIL_ADDRESS', language)}
-                    right={
-                      <TextInput.Icon
-                        name={'email'}
-                        color={Colors.iconGray}
-                      />
-                    }
-                    error={emailError}
-                    inputStyle={styles.LaCityInput}
-                    value={email}
-                    onChangeText={setEmail}
-                    autoFocus
-                    textContentType='emailAddress'
-                    keyboardType='email-address'
-                    errorContainer={{ marginLeft: 11 }}
-                  />
-                  <Input
-                    label={LanguageTranslation('FIRST_NAME', language)}
-                    error={firstNameError}
-                    inputStyle={styles.LaCityInput}
-                    value={firstName}
-                    onChangeText={setFirstName}
-                    textContentType='givenName'
-                    errorContainer={{ marginLeft: 11 }}
-                  />
-                  <Input
-                    label={LanguageTranslation('LAST_NAME', language)}
-                    error={lastNameError}
-                    inputStyle={styles.LaCityInput}
-                    value={lastName}
-                    onChangeText={setLastName}
-                    textContentType='givenName'
-                    errorContainer={{ marginLeft: 11 }}
-                  />
-                </>
-              ) : null}
+              <Input
+                label={LanguageTranslation("EMAIL_ADDRESS", language)}
+                right={
+                  <TextInput.Icon name={"email"} color={Colors.iconGray} />
+                }
+                error={emailError}
+                inputStyle={styles.LaCityInput}
+                value={email}
+                onChangeText={setEmail}
+                autoFocus
+                textContentType="emailAddress"
+                keyboardType="email-address"
+                errorContainer={{ marginLeft: 11 }}
+              />
+              <Input
+                label={LanguageTranslation("FIRST_NAME", language)}
+                error={firstNameError}
+                inputStyle={styles.LaCityInput}
+                value={firstName}
+                onChangeText={setFirstName}
+                textContentType="givenName"
+                errorContainer={{ marginLeft: 11 }}
+              />
+              <Input
+                label={LanguageTranslation("LAST_NAME", language)}
+                error={lastNameError}
+                inputStyle={styles.LaCityInput}
+                value={lastName}
+                onChangeText={setLastName}
+                textContentType="givenName"
+                errorContainer={{ marginLeft: 11 }}
+              />
             </>
           ) : null}
         </ScrollView>
@@ -224,10 +197,10 @@ const OnboardingCityScreen: React.FC<Props> = ({ navigation, route }) => {
       <Button
         style={styles.LaCityBtn}
         labelStyle={[styles.LaCityBtnText, Typography.ButtonCopy]}
-        type='primary'
-        label={LanguageTranslation('JOIN_THE_WAITLIST', language)}
+        type="primary"
+        label={LanguageTranslation("JOIN_THE_WAITLIST", language)}
         onPress={handleNext}
-        disabled={key ? notFilled : notFilledLA}
+        disabled={disable}
       />
     </View>
   );

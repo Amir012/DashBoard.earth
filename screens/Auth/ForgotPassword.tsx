@@ -73,6 +73,7 @@ const ForgotPasswordScreen: React.FC<Props> = ({ navigation }) => {
               Please enter your email address and we will send you an email to
               reset your password
             </RegularText>
+
             <Input
               error={emailError}
               style={styles.forgotInput}
@@ -82,6 +83,8 @@ const ForgotPasswordScreen: React.FC<Props> = ({ navigation }) => {
               onChangeText={setEmail}
               autoFocus
               returnKeyType='next'
+              colorProp={Colors.boldGreenGround}
+              outlineProp={Colors.boldGreenGround}
               onSubmitEditing={() => passwordRef.current?.focus()}
               textContentType='emailAddress'
               keyboardType='email-address'

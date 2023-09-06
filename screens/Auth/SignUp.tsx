@@ -112,11 +112,11 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
   const [defaultLanguage, setDefaultLanguage] = useState();
 
   const notFilled =
-    password.length === 0 ||
-    email.length === 0 ||
-    passwordConfirm.length === 0 ||
-    firstName.length === 0 ||
-    lastName.length === 0;
+    password?.length === 0 ||
+    email?.length === 0 ||
+    passwordConfirm?.length === 0 ||
+    firstName?.length === 0 ||
+    lastName?.length === 0;
 
   const [register, { data: registerResponse, error: registerError }] =
     useMutation<RegisterResponse>(REGISTER);
@@ -417,11 +417,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
 
   return (
     <View
-      style={{
-        flex: 1,
-        backgroundColor: Colors.warmNeutralGround,
-        paddingTop: 35,
-      }}
+      style={[styles.SignIncontainer,{paddingTop:35}]}
     >
       <KeyboardAvoidingView
         style={{ flex: 1 }}
@@ -432,35 +428,25 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
           bounces={false}
           showsVerticalScrollIndicator={false}
         >
-          <View
-            style={{
-              marginHorizontal: 16,
-              marginBottom: 20,
-              display: "flex",
-              flexDirection: "row",
-            }}
-          >
-            <TouchableOpacity style={styles.back_logo} onPress={handleGoBack}>
-              <Ionicons
-                name="chevron-back-sharp"
-                size={30}
-                color={Colors.black}
-              />
-            </TouchableOpacity>
-            <View
-              style={{
-                justifyContent: "center",
-                flex: 1,
-                paddingHorizontal: "7%",
-              }}
-            >
-              <Image
-                style={{ width: "85%", height: 8 }}
-                resizeMode="contain"
-                source={require("../../assets/images/Progress_bar_3.png")}
-              />
-            </View>
+        <View
+          style={styles.header}
+        >
+          <View style={styles.back_button}>
+          <TouchableOpacity
+          style={styles.back_icon}
+          onPress={handleGoBack}
+        >
+          <Ionicons name="chevron-back-sharp" size={20} color={Colors.black} />
+        </TouchableOpacity>
           </View>
+          <View>
+            <Image
+              style={styles.progressbar}
+              resizeMode="contain"
+              source={require("../../assets/images/Progress_bar_3.png")}
+            />
+          </View>
+        </View>
           <View style={{ marginHorizontal: 26 }}></View>
           <Text style={styles.LaSignupTitle}>
             {LanguageTranslation("SIGN_UP", language)}
