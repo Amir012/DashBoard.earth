@@ -4,16 +4,13 @@ import { userIntrestStyle } from "./styles";
 import { TouchableOpacity } from "react-native";
 import Colors from "constants/Colors";
 import { Ionicons } from "@expo/vector-icons";
-import { useRecoilValue, useSetRecoilState } from "recoil";
+import { useRecoilValue } from "recoil";
 import {
   LanguageData,
-  LoggedInUserId,
-  afterAuthDataState,
 } from "services/state";
 import { LanguageTranslation } from "utils/LanguageData";
 import Button from "components/Button";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { ACCESS_TOKEN } from "services/storage";
 import { useMutation } from "@apollo/client";
 import {
   Create_User_Characteristic,
@@ -176,7 +173,7 @@ const UserInterests: React.FC<Props> = ({ navigation, route }) => {
     const user_Id: any = await AsyncStorage.getItem("USER_ID");
 
     await AsyncStorage.setItem(
-      "climiate_interset",
+      "climiate_interest",
       JSON.stringify(climate_interset)
     );
     analytics.track("climate_interest_selected", {
@@ -227,16 +224,22 @@ const UserInterests: React.FC<Props> = ({ navigation, route }) => {
   const listHeader = () => {
     return (
       <>
-        <View style={userIntrestStyle.headerContainer}>
+        <View
+          style={userIntrestStyle.header_view}
+        >
+          <View style={userIntrestStyle.back_button_view}>
           <TouchableOpacity
-            style={userIntrestStyle.backButtonContainer}
-            onPress={() => navigation.goBack()}
-          >
-            <Ionicons
-              name="chevron-back-sharp"
-              size={30}
-              color={Colors.black}
-              style={userIntrestStyle.backButtonlogo}
+          style={userIntrestStyle.back_button_touch}
+          onPress={() => navigation.goBack()}
+        >
+          <Ionicons name="chevron-back-sharp" size={20} color={Colors.black} />
+        </TouchableOpacity>
+          </View>
+          {Dictionary===false?<View>
+            <Image
+              style={userIntrestStyle.progressbar}
+              resizeMode="contain"
+              source={require("../../assets/images/Progress_bar_1.png")}
             />
           </TouchableOpacity>
           {route?.params?.data === "meTab" ? null : (
@@ -246,7 +249,7 @@ const UserInterests: React.FC<Props> = ({ navigation, route }) => {
           )}
         </View>
         <View style={userIntrestStyle.headingContainer}>
-          <Text style={[userIntrestStyle.titleText, { paddingHorizontal: 15 }]}>
+          <Text style={[userIntrestStyle.titleText, { paddingHorizontal: 20 }]}>
             {Dictionary
               ? LanguageTranslation(
                   "CLIMATE_SELECTORS_SETTINGS_HEADER",
@@ -308,7 +311,7 @@ const UserInterests: React.FC<Props> = ({ navigation, route }) => {
             />
           )
         }
-        style={{ flexGrow: 1, alignSelf: "center", marginLeft: 10 }}
+        style={userIntrestStyle.main_view}
         keyExtractor={(item: { id: string }) => item.id}
         showsVerticalScrollIndicator={false}
         numColumns={2}

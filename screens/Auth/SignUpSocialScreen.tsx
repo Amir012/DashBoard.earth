@@ -25,7 +25,7 @@ import {
   UserSavedLocationWithBound,
 } from "services/state";
 import { useRecoilValue, useSetRecoilState } from "recoil";
-import { styles } from "./styles";
+import { styles, userIntrestStyle } from "./styles";
 import ButtonSocialLogin from "components/ButtonSocialLogin";
 import TitleText from "components/TitleText";
 import AppleSvg from "assets/svg/apple.svg";
@@ -528,7 +528,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
                 date: new Date().toDateString(),
               });
               let climate_interset: any = await AsyncStorage.getItem(
-                "climiate_interset"
+                "climiate_interest"
               );
               climate_interset = JSON.parse(climate_interset);
 
@@ -809,40 +809,27 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
 
   return (
     <View style={styles.LaSignupMainSocial}>
-      <View
-        style={{
-          marginHorizontal: 16,
-          display: "flex",
-          flexDirection: "row",
-        }}
-      >
-        <TouchableOpacity
-          style={styles.back_logo}
+        <View
+          style={styles.header_social_signup}
+        >
+          <View style={userIntrestStyle.back_button_view}>
+          <TouchableOpacity
+          style={styles.back_icon}
           onPress={() => navigation.goBack()}
         >
-          <Ionicons name="chevron-back-sharp" size={30} color={Colors.black} />
+          <Ionicons name="chevron-back-sharp" size={20} color={Colors.black} />
         </TouchableOpacity>
-        <View
-          style={{
-            justifyContent: "center",
-            flex: 1,
-            paddingHorizontal: "7%",
-          }}
-        >
-          <Image
-            style={{ width: "85%", height: 8 }}
-            resizeMode="contain"
-            source={require("../../assets/images/Progress_bar_3.png")}
-          />
+          </View>
+          <View>
+            <Image
+              style={styles.progressbar}
+              resizeMode="contain"
+              source={require("../../assets/images/Progress_bar_3.png")}
+            />
+          </View>
         </View>
-      </View>
       <TitleText
-        style={{
-          textTransform: "none",
-          alignSelf: "center",
-          color: Colors.mainlyGreen,
-          marginTop: "5%",
-        }}
+        style={styles.main_view}
       >
         {LanguageTranslation("CREATE_ACCOUNT_HEADER", language) ||
           "Almost there!"}
@@ -854,7 +841,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
       <View style={styles.logoContainer}>
         <Image
           source={require("../../assets/images/Biodiversity.png")}
-          style={{ height: 50, width: 70 }}
+          style={{ height: 70, width: 70 }}
         />
       </View>
       {googleLoading ? (
@@ -934,12 +921,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         ) : null}
       </View>
       <View
-        style={{
-          height: "100%",
-          position: "absolute",
-          width:'100%',
-          top: "95%",
-        }}
+        style={styles.termsCondition_view}
       >
         <Text
           style={[styles.LaSignupTermText1, { marginHorizontal: 40 }]}

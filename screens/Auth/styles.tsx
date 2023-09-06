@@ -9,11 +9,46 @@ export const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: Colors.warmNeutralGround,
   },
+
+  main_view:{
+    textTransform: "none",
+    alignSelf: "center",
+    color: Colors.mainlyGreen,
+    marginTop: "5%",
+  },
+  termsCondition_view:{
+    height: "100%",
+    position: "absolute",
+    width:'100%',
+    top: "95%",
+  },
+  header_social_signup:{
+    marginHorizontal: 20,
+    marginTop: "15%",
+    marginBottom:"5%",
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  header:{
+    marginHorizontal: 20,
+    marginTop: "8%",
+    marginBottom:"10%",
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  back_button:{position:'absolute',start:0},
   backarrow: {
     paddingHorizontal: 30,
     paddingVertical: 40,
     width: "10%",
   },
+  back_icon:{height: 20,
+    width: 20,
+    alignItems: "center",
+    justifyContent: "center",},
+  progressbar:{ width: 186, height: 8 },
   container: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -64,20 +99,22 @@ export const styles = StyleSheet.create({
     height:"98.2%",
     width:'99.4%',
     alignSelf:'center',
+    borderRadius:30,
+    justifyContent:"center",
     backgroundColor: Colors.white,
   },
   buttonSocialLoginStyleSignUp: {
     alignSelf:'center',
     height:"97%",
     width:'99.4%',
+    borderRadius:30,
+    justifyContent:'center',
     backgroundColor: Colors.white,
   },
   logoContainer: {
     justifyContent: "center",
     alignSelf: "center",
     marginBottom: 12,
-    
-    marginTop: 10,
   },
   Main_Logo: {
     height: 65,
@@ -587,8 +624,8 @@ export const styles = StyleSheet.create({
     bottom: 55,
   },
   back_logo: {
-    height: 44,
-    width: 44,
+    height: 34,
+    width: 34,
     alignItems: "center",
     justifyContent: "center",
   },
@@ -656,6 +693,27 @@ export const userIntrestStyle = StyleSheet.create({
     backgroundColor: Colors.warmNeutralGround,
     flex: 1,
     paddingTop: Platform.OS === 'ios' ? "14%" : "5%",
+    // paddingTop: 20,
+  },
+  back_button_view:{position:'absolute',start:0},
+  back_button_touch:{height: 30,
+    width: 30,
+    alignItems: "center",
+    justifyContent: "center",},
+    progressbar:{ width: 186, height: 8, marginLeft: -10 },
+    main_view:{
+      flexGrow: 1,
+      marginTop: 30,
+      alignSelf: "center",
+      marginLeft: 10,
+    },
+  header_view:{
+    marginHorizontal: 20,
+    marginTop: "8%",
+    marginBottom:"5%",
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center",
   },
   climate_selected: {
     flexDirection: "column",
@@ -687,8 +745,7 @@ export const userIntrestStyle = StyleSheet.create({
   progress_view: {
     flex: 1,
     justifyContent: "center",
-    alignItems: "center",
-    paddingRight: "9%",
+    alignItems:'center',
   },
   IntesetClick: {
     backgroundColor: "#f9f6ea",
@@ -702,22 +759,23 @@ export const userIntrestStyle = StyleSheet.create({
     borderColor: "#D6D3C8",
     borderRadius: 14,
   },
-  backButtonContainer: {},
+  backButtonContainer: {
+    position:'absolute',
+    top:'-88%'
+
+  },
   backButtonlogo: {
-    fontSize: 34,
+    fontSize: 25,
   },
   skipTextContainer: {
     color: Colors.mainlyGreen,
     fontSize: 16,
-    // fontFamily: "Glory-Regular",
-    // width:'80%',
     alignSelf: "center",
     justifyContent: "center",
     lineHeight: 17,
     textDecorationLine: "underline",
   },
   buttondisable: {
-    // marginVertical: 20,
     marginTop: 40,
     backgroundColor: "#ACEBCF",
     width: "83%",
@@ -731,10 +789,9 @@ export const userIntrestStyle = StyleSheet.create({
     alignSelf: "center",
   },
   headerContainer: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    paddingHorizontal: 10,
+    flex:1,
+    marginTop:10,
+    flexDirection:'row',
   },
   header_climate: {
     height: 10,

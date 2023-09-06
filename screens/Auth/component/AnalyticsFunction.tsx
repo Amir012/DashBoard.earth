@@ -101,10 +101,10 @@ export const branchLinkFollowed = (
     });
     Segment?.cio?.identify(userId, {
       email: email,
-      branch_last_touch_feature: parmalist["~feature"],
-      branch_last_touch_channel: parmalist["~channel"],
-      branch_last_touch_campaign: parmalist["~campaign"],
-      branch_last_touch_tags: parmalist["~tags"],
+      branch_last_touch_feature: parmalist["~feature"] || "",
+      branch_last_touch_channel: parmalist["~channel"] || "",
+      branch_last_touch_campaign: parmalist["~campaign"] || "",
+      branch_last_touch_tags: parmalist["~tags"] || "",
       branch_first_session: parmalist["+is_first_session"] ? true : false,
       referringUserID: parmalist["referringUserID"] || "",
     });

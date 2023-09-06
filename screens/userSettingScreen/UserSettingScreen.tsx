@@ -138,7 +138,7 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
     navigation.navigate('UserInterests', { data: 'meTab' });
   }
   const handleNeigbhorhoodNavigation=()=>{
-    navigation.navigate("NeighborhoodScreen")
+    navigation.navigate("NeighborhoodScreen",{data:'meTab'})
   }
   const handleResetPasswordNavigation = () => {
     navigation.navigate("ResetPasswordScreen");
@@ -217,11 +217,6 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
             title={LanguageTranslation("EDIT_NEIGHBORHOOD", languages)||"Edit"}
             description={LanguageTranslation("EDIT_NEIGHBORHOOD_SUBTITLE", languages)}
           />
-          {/* <SettingButton
-            onPress={handleDeleteAccountNavigation}
-            title={LanguageTranslation("DELETE_ACCOUNT", languages)}
-            description={LanguageTranslation("DELETE_ACCOUNT_TEXT", languages)}
-          /> */}
           <SettingButton
             onPress={handleResetPasswordNavigation}
             title={LanguageTranslation("RESET_PASSWORD", languages)}

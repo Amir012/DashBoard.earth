@@ -247,7 +247,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   useEffect(() => {
     (async () => {
       let climate_interset: any = await AsyncStorage.getItem(
-        "climiate_interset"
+        "climiate_interest"
       );
       climate_interset = JSON.parse(climate_interset);
       if (climate_interset?.length > 0) {
@@ -429,7 +429,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
         });
       }
     })();
-  }, []);
+  }, [userData]);
 
   useEffect(() => {
     if (trackTypeData && !trackTypeLoading) {
@@ -949,7 +949,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
         >
           <View style={styles.HomeContainer}>
             <Text style={styles.featured} numberOfLines={1}>
-              {neighboorhoodName
+              {neighboorhoodName && !userDataLLoading
                 ? LanguageTranslation("HOME_ACTIONS_FOR_YOU", language) ||
                   "Action for you in"
                 : "Recommended Actions"}
