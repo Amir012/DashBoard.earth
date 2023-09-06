@@ -90,7 +90,7 @@ export const styles = StyleSheet.create({
   },
   button_getStaeted:{
     backgroundColor: Colors.lightGreen,
-    width:"100%"
+    width:"90%"
   },
   buttonSocialLoginStyle: {
     borderColor: Colors.iconGray,
@@ -172,7 +172,7 @@ export const styles = StyleSheet.create({
     justifyContent: "center",
     alignSelf: "center",
   },
-  getstarted_container:{ paddingHorizontal: 20, paddingVertical: "10%" },
+  getstarted_container:{ position:"absolute",width:'100%',alignItems:'center',top:"58%"},
   // Forgot screen
   forgotScrollViewContainer: {
     justifyContent: "space-between",

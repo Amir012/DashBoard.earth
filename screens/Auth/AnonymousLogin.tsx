@@ -101,6 +101,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
           </View>
         </View>
         <View style={styles.getstarted_container}>
+
           <Button
             onPress={() => getStartedFun()}
             style={styles.button_getStaeted}
@@ -111,7 +112,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
               {LanguageTranslation("ONBOARDING_LOG_IN", language) ||
                 "Already have an account? Login"}
             </Text>
-          </TouchableOpacity>
+            </TouchableOpacity>
         </View>
         <View style={styles.bottomBackgroundLayera}>
           <View
