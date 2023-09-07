@@ -1,15 +1,23 @@
 import Colors from "constants/Colors";
 import Typography from "constants/Typography";
 import { StyleSheet, Dimensions, Platform } from "react-native";
-const screenHeight = Dimensions.get("screen").height;
 export const styles = StyleSheet.create({
   main_container: { flex: 1 },
+  mainContainer: {
+    flex: 1,
+    backgroundColor: Colors.warmNeutralGround,
+    paddingTop: Platform.OS === "ios" ? "5%" : "3%",
+  },
   SignIncontainer: {
     paddingTop: 25,
     flex: 1,
     backgroundColor: Colors.warmNeutralGround,
   },
-
+  viewStyle: {
+    marginTop: 40,
+    width: "100%",
+    height: 170,
+  },
   main_view: {
     textTransform: "none",
     alignSelf: "center",

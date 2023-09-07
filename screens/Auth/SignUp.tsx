@@ -9,7 +9,6 @@ import {
   Image,
   Platform,
 } from "react-native";
-import { FontAwesome } from "@expo/vector-icons";
 import Colors from "constants/Colors";
 import Button from "components/Button";
 import Input from "components/Input";
@@ -22,8 +21,6 @@ import {
 import { TextInput } from "react-native-paper";
 import { GET_ORGANIZATION } from "../../modules/Actions";
 import { ACCESS_TOKEN } from "services/storage";
-import RegularText from "components/RegularText";
-import { EsTermsURI, termsURI } from "services/links";
 import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
 import { useRecoilValue, useSetRecoilState } from "recoil";
@@ -57,8 +54,6 @@ import { BranchEvent } from "react-native-branch";
 import { actionItemAnalytics } from "./component/AnalyticsFunction";
 import { AVAILABLE_PATH, GET_USER_LOCATION } from "modules/Program";
 import { callBranchWithoutVariable } from "./component/BranchEvent";
-import HeaderLanguage from "components/HeaderLanguage";
-import SelectLanguageModal from "components/SelectLanguageModal";
 import LogRocket from "@logrocket/react-native";
 import { AppsFlyer } from "constants/AppsFlyer";
 import { Ionicons } from "@expo/vector-icons";
@@ -76,13 +71,10 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [passwordConfirm, setPasswordConfirm] = useState("");
-  const { Segment } = useSegment();
-  const client = useApolloClient();
-  const setPartnerTrackAvaiable = useSetRecoilState(partnerTrackAvaiable);
-  const [createMembership] = useMutation(CREATE_MEMBERSHIP_MUTATION);
   const ParamsList: any = useRecoilValue(BranchParamsList);
   const locationTypeData = useRecoilValue(LocationTypeData);
-  const [createUserLocation] = useMutation(CREATE_USER_LOCATION);
+  const { Segment } = useSegment();
+  const client = useApolloClient();
   const [emailError, setEmailError] = useState<string | undefined>(undefined);
   const [passwordError, setPasswordError] = useState<string | undefined>(
     undefined
@@ -96,27 +88,22 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [loading, setLoading] = useState(false);
-  const {data}=route?.params?.data;
+  const [disable, setDisable] = useState(false);
+  const { data } = route?.params?.data;
   const [firstNameError, setFirstNameError] = useState<string | undefined>(
     undefined
   );
   const [lastNameError, setLastNameError] = useState<string | undefined>(
     undefined
   );
+  const setPartnerTrackAvaiable = useSetRecoilState(partnerTrackAvaiable);
+  const [createMembership] = useMutation(CREATE_MEMBERSHIP_MUTATION);
+  const [createUserLocation] = useMutation(CREATE_USER_LOCATION);
   const setUserID = useSetRecoilState(LoggedInUserId);
   const SetUserSavedLocationWithBound = useSetRecoilState(
     UserSavedLocationWithBound
   );
-
   const setUserEmail = useSetRecoilState(LoggedInUserEmail);
-  const [defaultLanguage, setDefaultLanguage] = useState();
-
-  const notFilled =
-    password?.length === 0 ||
-    email?.length === 0 ||
-    passwordConfirm?.length === 0 ||
-    firstName?.length === 0 ||
-    lastName?.length === 0;
 
   const [register, { data: registerResponse, error: registerError }] =
     useMutation<RegisterResponse>(REGISTER);
@@ -143,15 +130,20 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
     await AsyncStorage.setItem("SignUp", "true");
   };
 
-  const [
-    createUserSettings,
-    { data: createUserSettingResponse, error: createUserSettingError },
-  ] = useMutation<unknown>(CREATE_USER_SETTINGS_AND_PROFILE);
+  const [createUserSettings] = useMutation<unknown>(
+    CREATE_USER_SETTINGS_AND_PROFILE
+  );
 
-  const [languageSelection, setLanguageSelection] = useState(false);
-  const handleLanguage = () => {
-    setLanguageSelection(true);
-  };
+  useEffect(() => {
+    const notFilled =
+      password?.length === 0 ||
+      email?.length === 0 ||
+      passwordConfirm?.length === 0 ||
+      firstName?.length === 0 ||
+      lastName?.length === 0;
+    setDisable(notFilled);
+  }, [password, email, passwordConfirm, firstName, lastName]);
+
   const handleNext = useCallback(() => {
     if (!isNameValid(firstName)) {
       setFirstNameError("Name is too long");
@@ -215,12 +207,6 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
       });
   }, [email, password, passwordConfirm]);
 
-  const handleTermsPress = () => {
-    navigation.navigate("WebView", {
-      uri: defaultLanguage == "es-mx" ? EsTermsURI : termsURI,
-    });
-  };
-
   useEffect(() => {
     if (emailError) setEmailError(undefined);
     if (firstNameError) setFirstNameError(undefined);
@@ -232,12 +218,10 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
   useEffect(() => {
     if (registerResponse) {
       (async () => {
-        let selectedLanguage: any = await AsyncStorage.getItem("Language");
         let climate_interset: any = await AsyncStorage.getItem(
           "climiate_interest"
         );
         climate_interset = JSON.parse(climate_interset);
-        setDefaultLanguage(selectedLanguage);
         if (registerResponse) {
           const { userId, accessToken } = registerResponse?.register?.apiToken;
           setLoading(true);
@@ -265,7 +249,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
           let typeId = locationTypeData?.find(
             (locationType: any) => locationType?.name === "home"
           );
-          let neighborhood= data?.neighbourhood_name;
+          let neighborhood = data?.neighbourhood_name;
           await createUserSettings({
             variables: {
               userId,
@@ -357,7 +341,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
         }
       })();
     }
-  }, [registerResponse, createUserSettingError]);
+  }, [registerResponse]);
 
   useEffect(() => {
     if (locationData && !locationLoading) {
@@ -416,13 +400,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   return (
-    <View
-      style={{
-        flex: 1,
-        backgroundColor: Colors.warmNeutralGround,
-        paddingTop: Platform.OS === 'ios' ? "5%" : "3%",
-      }}
-    >
+    <View style={styles.mainContainer}>
       <KeyboardAvoidingView
         style={{ flex: 1 }}
         behavior={Platform.OS === "ios" ? "padding" : undefined}
@@ -432,25 +410,24 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
           bounces={false}
           showsVerticalScrollIndicator={false}
         >
-        <View
-          style={styles.header}
-        >
-          <View style={styles.back_button}>
-          <TouchableOpacity
-          style={styles.back_icon}
-          onPress={handleGoBack}
-        >
-          <Ionicons name="chevron-back-sharp" size={20} color={Colors.black} />
-        </TouchableOpacity>
+          <View style={styles.header}>
+            <View style={styles.back_button}>
+              <TouchableOpacity style={styles.back_icon} onPress={handleGoBack}>
+                <Ionicons
+                  name="chevron-back-sharp"
+                  size={20}
+                  color={Colors.black}
+                />
+              </TouchableOpacity>
+            </View>
+            <View>
+              <Image
+                style={styles.progressbar}
+                resizeMode="contain"
+                source={require("../../assets/images/Progress_bar_3.png")}
+              />
+            </View>
           </View>
-          <View>
-            <Image
-              style={styles.progressbar}
-              resizeMode="contain"
-              source={require("../../assets/images/Progress_bar_3.png")}
-            />
-          </View>
-        </View>
           <View style={{ marginHorizontal: 26 }}></View>
           <Text style={styles.LaSignupTitle}>
             {LanguageTranslation("SIGN_UP", language)}
@@ -547,29 +524,21 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             value={passwordConfirm}
             onChangeText={setPasswordConfirm}
             returnKeyType="next"
-            onSubmitEditing={notFilled ? undefined : handleNext}
+            onSubmitEditing={disable ? undefined : handleNext}
             secureTextEntry={CPVisible}
             textContentType="password"
           />
-          <View style={{ marginTop: 40, width: "100%", height: 170 }}></View>
+          <View style={styles.viewStyle}></View>
           {loading ? (
-            <LoadingButton
-              containerStyle={[
-                styles.LaSignupButton,
-                { width: "88%", bottom: 60, position: "absolute" },
-              ]}
-            />
+            <LoadingButton containerStyle={styles.LaSignupButton} />
           ) : (
             <Button
-              style={[
-                styles.LaSignupButton,
-                { width: "88%", bottom: 60, position: "absolute" },
-              ]}
+              style={styles.LaSignupButton}
               labelStyle={[styles.LaSignupButtonText, Typography.ButtonCopy]}
               type="primary"
               label={LanguageTranslation("SIGN_UP", language)}
               onPress={handleNext}
-              disabled={notFilled}
+              disabled={disable}
             />
           )}
         </ScrollView>
