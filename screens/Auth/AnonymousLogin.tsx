@@ -1,9 +1,4 @@
-import {
-  Image,
-  ImageBackground,
-  Text,
-  View,
-} from "react-native";
+import { Image, ImageBackground, Text, View } from "react-native";
 import React, { useEffect, useState, useRef } from "react";
 import * as Localization from "expo-localization";
 import { TouchableOpacity } from "react-native-gesture-handler";
@@ -63,16 +58,16 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
     Segment?.cio?.trackAnonymous({
       name: "get_started_clicked",
     });
-    navigation.navigate("UserInterests")
-  }
+    navigation.navigate("UserInterests");
+  };
 
   const handleSignIn = () => {
     analytics.track("onboarding_sign_in_clicked");
     Segment?.cio?.trackAnonymous({
-      name: "onboarding_sign_in_clicked"
+      name: "onboarding_sign_in_clicked",
     });
-    navigation.navigate("SignIn")
-  }
+    navigation.navigate("SignIn");
+  };
 
   return (
     <ImageBackground
@@ -91,36 +86,41 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
               {LanguageTranslation("ONBOARDING_WELCOME_TITLE", language) ||
                 "Climate Solutions\n for Angelenos"}
             </Text>
-            <Text
-              style={styles.findText}
-              numberOfLines={3}
-            >
+            <Text style={styles.findText} numberOfLines={3}>
               {LanguageTranslation("ONBOARDING_WELCOME_SUBTITLE", language) ||
                 "Find local climate actions you can take to make LA cooler, greener, and more abundant."}
             </Text>
           </View>
         </View>
         <View style={styles.getstarted_container}>
-        <TouchableOpacity style={styles.button_getStaeted}
+          <TouchableOpacity
+            style={styles.button_getStaeted}
             onPress={() => getStartedFun()}
-            
-          ><Text style={styles.getStarted_text}>
-            {LanguageTranslation("ONBOARDING_GET_STARTED", language)|| "Get Started"}
-          </Text>
-            </TouchableOpacity>
-          <TouchableOpacity style={styles.notLaFlow} onPress={()=>handleSignIn()}>
+          >
+            <Text style={styles.getStarted_text}>
+              {LanguageTranslation("ONBOARDING_GET_STARTED", language) ||
+                "Get Started"}
+            </Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={styles.notLaFlow}
+            onPress={() => handleSignIn()}
+          >
             <Text style={styles.notLaText}>
               {LanguageTranslation("ONBOARDING_LOG_IN", language) ||
                 "Already have an account? Login"}
             </Text>
-            </TouchableOpacity>
+          </TouchableOpacity>
         </View>
         <View style={styles.bottomBackgroundLayera}>
-          <View
-            style={styles?.notLA}
-          >
-            <TouchableOpacity style={styles.notLaFlow} onPress={handleNonResident}>
-              <Text style={[styles.notLaText ,{textDecorationLine:'underline'}]}>
+          <View style={styles?.notLA}>
+            <TouchableOpacity
+              style={styles.notLaFlow}
+              onPress={handleNonResident}
+            >
+              <Text
+                style={[styles.notLaText, { textDecorationLine: "underline" }]}
+              >
                 {LanguageTranslation(
                   "ONBOARDING_NOT_AN_LA_RESIDENT",
                   language
