@@ -62,6 +62,7 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
   const ParamsList: any = useRecoilValue(BranchParamsList);
   const [socialRegister, { data: SocialResponse, error: SocialError }]: any =
     useMutation<LoginResponse>(SOCIAL_LOGIN_NEW);
+    const {data}=route?.params?.data;
   const [userAddress] =
     useLazyQuery(GET_USER_ADDRESS, {
       fetchPolicy: "network-only",
@@ -246,6 +247,7 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
   ) => {
     (async () => {
       if (response) {
+        let neighborhood= data?.neighbourhood_name ||route?.params?.data?.neighborhood_name;
         const { userId, accessToken } =
           response?.socialSignon?.result?.apitoken;
         Segment?.cio?.identify(userId, {
@@ -283,6 +285,7 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
                 type: 'Point',
                 coordinates: [location?.lat, location?.lng],
               },
+              neighborhood:neighborhood||""
             },
           }).then(async (res: any) => {
             analytics.identify(userId);

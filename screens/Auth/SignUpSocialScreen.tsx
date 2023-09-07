@@ -588,6 +588,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const appleLogin = async () => {
+    let neighborhood=data?.neighbourhood_name
     let credential: any;
     try {
       signUpEvent("sign_up_with_clicked", "Apple");
@@ -625,6 +626,9 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
             navigation.navigate("GetEmailScreen", {
               locationData,
               Social_SignUp_Data: credential,
+              data:{
+                neighborhood_name:neighborhood,
+              }
             });
             setLoading(false);
           }
@@ -634,6 +638,9 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         navigation.navigate("GetEmailScreen", {
           locationData,
           Social_SignUp_Data: credential,
+          data:{
+            neighborhood_name:neighborhood,
+          }
         });
       }
       setLoading(false);
