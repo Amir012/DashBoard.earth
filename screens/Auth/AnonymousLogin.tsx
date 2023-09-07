@@ -101,12 +101,13 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
           </View>
         </View>
         <View style={styles.getstarted_container}>
-
-          <Button
+        <TouchableOpacity style={styles.button_getStaeted}
             onPress={() => getStartedFun()}
-            style={styles.button_getStaeted}
-            label={LanguageTranslation("ONBOARDING_GET_STARTED", language)|| "Get Started"}
-          />
+            
+          ><Text style={styles.getStarted_text}>
+            {LanguageTranslation("ONBOARDING_GET_STARTED", language)|| "Get Started"}
+          </Text>
+            </TouchableOpacity>
           <TouchableOpacity style={styles.notLaFlow} onPress={()=>handleSignIn()}>
             <Text style={styles.notLaText}>
               {LanguageTranslation("ONBOARDING_LOG_IN", language) ||
