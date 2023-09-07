@@ -26,6 +26,7 @@ import Colors from "constants/Colors";
 import Button from "components/Button";
 import { useMutation, useQuery } from "@apollo/client";
 import {
+  Create_New_Backend_user,
   CURRENT_USER_DATA,
   GET_USER_ADDRESS,
   UPDATE_USER,
@@ -39,6 +40,7 @@ import {
   UPDATE_USER_ADDRESS_CITY_STATE,
 } from "modules/Actions";
 import { GET_PROGRAM_TRACKS } from "modules/Program";
+import { apiClient2 } from "services/api";
 
 interface Props {
   navigation: any;
@@ -48,6 +50,11 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
   const data = useRecoilValue<any>(UserInfo);
   const language = useRecoilState(LanguageData);
   const [screenLoading, setScreenLoading] = useState(true);
+  const [charactertistic_new] = useMutation(
+    Create_New_Backend_user,{
+      client:apiClient2
+    }
+  );
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [selectedAddress, setSelectedAddress] = useState<any>(undefined);
@@ -71,7 +78,7 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
   const [createUserAddress] = useMutation(CREATE_USER_ADDRESS);
   const [userAddressUpdateId, setUserAddressUpdateId] = useState();
   const loggedInUserId = useRecoilValue(LoggedInUserId);
-
+    console.log(loggedInUserId)
   const userSavedLocationWithBound = useRecoilValue<any>(
     UserSavedLocationWithBound
   );
@@ -294,6 +301,20 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
         refetchQueries: [GET_USER_ADDRESS],
       });
     }
+    alert(userData?.getCurrentAccessToken?.userSetting?.id)
+    const settingId=userData?.getCurrentUser?.userSetting?.id;
+    alert(settingId)
+    await charactertistic_new({
+      variables: {
+        userSettingId: settingId,
+        userId:userData?.getCurrentUser?.id,
+        firstName:firstName,
+        lastName:lastName,
+        displayName:lastName
+       },
+    }).then((res)=>{
+        alert(JSON.stringify(res)+'Hello')
+    }).catch((error)=>{alert(JSON?.stringify(error))});
     await updateProfileData({
       variables: {
         userSettingId: userData?.getCurrentUser?.userSetting?.id,

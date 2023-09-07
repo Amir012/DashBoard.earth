@@ -5,7 +5,7 @@ import { ActionSheetProvider } from "@expo/react-native-action-sheet";
 import { Host } from "react-native-portalize";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { ApolloProvider } from "@apollo/client";
-import { apiClient } from "./services/api";
+import { apiClient, apiClient2 } from "./services/api";
 import { RecoilRoot } from "recoil";
 import useCachedResources from "./hooks/useCachedResources";
 import useColorScheme from "./hooks/useColorScheme";
@@ -92,14 +92,17 @@ export default function App() {
     <SafeAreaProvider>
       <NativeBaseProvider>
         <ActionSheetProvider>
+          <Host>
           <ApolloProvider client={apiClient}>
             <RecoilRoot>
               <StatusBar style={"dark"} />
-              <Host>
                 <Navigation colorScheme={colorScheme} />
-              </Host>
             </RecoilRoot>
           </ApolloProvider>
+          <ApolloProvider client={apiClient2}>
+              {/* Any components that need to use apiClient2 */}
+            </ApolloProvider>
+          </Host>
         </ActionSheetProvider>
       </NativeBaseProvider>
     </SafeAreaProvider>

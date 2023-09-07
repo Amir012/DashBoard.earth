@@ -31,6 +31,40 @@ export const Create_User_Characteristic = gql`
     }
   }
 `;
+export const Create_New_Backend_user=gql`
+mutation (
+  $displayName: String!
+  $userId: String!
+  $userSettingId: String!
+  $lastName: String!
+  $firstName: String!
+) {
+  createUpdateUserDetails(
+    userInput: { 
+	  id: $userId, 
+	  displayName: $displayName 
+	}
+    userSettingInput: {
+      id: $userSettingId
+      userId: $userId
+      firstName: $firstName
+      lastName: $lastName
+    }
+  ) {
+    id
+    username
+    displayName
+    profilePicture
+    searchTsv
+    type
+    createdAt
+    updatedAt
+    dataTags
+    isAnonymousUser
+    createdAt
+    updatedAt
+  }
+}`;
 export const Update_User_characteristic=gql`
 mutation updateUserCharacteristic($id: UUID!, $climateInterest: [ClimateInterest]) {
 
