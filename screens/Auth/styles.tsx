@@ -90,7 +90,15 @@ export const styles = StyleSheet.create({
   },
   button_getStaeted:{
     backgroundColor: Colors.lightGreen,
-    width:"100%"
+    width:"100%",
+    height:45,
+    justifyContent:'center',
+    alignItems:'center',
+    borderRadius:30,
+  },
+  getStarted_text:{
+    color: Colors.secondary,
+    ...Typography.ButtonCopy
   },
   buttonSocialLoginStyle: {
     borderColor: Colors.iconGray,
