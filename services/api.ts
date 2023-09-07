@@ -17,6 +17,11 @@ const httpLink = createUploadLink({
 
   // uri: "https://api.stage.dbe.la/graphql", // Stage Build
   // uri: "https://api.dbe.la/graphql", // Prod Build
+  // uri:"https://be-stage.dbe.la/graphql"
+});
+const httpLink_1 = createUploadLink({
+
+  uri:"https://be-stage.dbe.la/graphql"
 });
 
 const errorLink = onError(({ response, graphQLErrors, networkError }) => {
@@ -53,6 +58,10 @@ const authLink = setContext(async (_, { headers, isPublic }) => {
   };
 });
 
+export const apiClient2 = new ApolloClient({
+  link: from([authLink, errorLink, httpLink_1]),
+  cache: new InMemoryCache(),
+});
 export const apiClient = new ApolloClient({
   link: from([authLink, errorLink, httpLink]),
   cache: new InMemoryCache({

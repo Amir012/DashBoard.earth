@@ -26,6 +26,7 @@ import Colors from "constants/Colors";
 import Button from "components/Button";
 import { useMutation, useQuery } from "@apollo/client";
 import {
+  CREATE_NEW_BACKEND_USER,
   CURRENT_USER_DATA,
   GET_USER_ADDRESS,
   UPDATE_USER,
@@ -39,6 +40,7 @@ import {
   UPDATE_USER_ADDRESS_CITY_STATE,
 } from "modules/Actions";
 import { GET_PROGRAM_TRACKS } from "modules/Program";
+import { apiClient2 } from "services/api";
 
 interface Props {
   navigation: any;
@@ -48,6 +50,11 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
   const data = useRecoilValue<any>(UserInfo);
   const language = useRecoilState(LanguageData);
   const [screenLoading, setScreenLoading] = useState(true);
+  const [charactertistic_new] = useMutation(
+    CREATE_NEW_BACKEND_USER,{
+      client:apiClient2
+    }
+  );
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [selectedAddress, setSelectedAddress] = useState<any>(undefined);
@@ -71,7 +78,6 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
   const [createUserAddress] = useMutation(CREATE_USER_ADDRESS);
   const [userAddressUpdateId, setUserAddressUpdateId] = useState();
   const loggedInUserId = useRecoilValue(LoggedInUserId);
-
   const userSavedLocationWithBound = useRecoilValue<any>(
     UserSavedLocationWithBound
   );
@@ -294,6 +300,16 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
         refetchQueries: [GET_USER_ADDRESS],
       });
     }
+    const settingId=userData?.getCurrentUser?.userSetting?.id;
+    await charactertistic_new({
+      variables: {
+        userSettingId: settingId,
+        userId:userData?.getCurrentUser?.id,
+        firstName:firstName,
+        lastName:lastName,
+        displayName:lastName
+       },
+    });
     await updateProfileData({
       variables: {
         userSettingId: userData?.getCurrentUser?.userSetting?.id,
