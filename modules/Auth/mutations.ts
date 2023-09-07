@@ -31,7 +31,7 @@ export const Create_User_Characteristic = gql`
     }
   }
 `;
-export const Create_New_Backend_user=gql`
+export const CREATE_NEW_BACKEND_USER=gql`
 mutation (
   $displayName: String!
   $userId: String!
