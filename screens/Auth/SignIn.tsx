@@ -318,6 +318,7 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
             navigation.navigate("GetEmailScreen", {
               locationData,
               Social_SignUp_Data: credential,
+              data:{}
             });
           }
         });
@@ -327,6 +328,7 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
         navigation.navigate("GetEmailScreen", {
           locationData,
           Social_SignUp_Data: credential,
+          data:{}
         });
       }
     }
