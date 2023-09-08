@@ -832,8 +832,8 @@ export const userIntrestStyle = StyleSheet.create({
     justifyContent: "center",
   },
   userIntrestImage: {
-    height: 53,
-    width: 53,
+    height: 60,
+    width: 70,
     resizeMode: "contain",
     marginBottom: 10,
   },
