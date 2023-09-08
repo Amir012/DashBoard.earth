@@ -30,7 +30,8 @@ const AppAutoUpdateScreen = ({navigation}) => {
         } else {
           navigation.replace("Loading");
         }
-      } catch (error) {}
+      } catch (error) {
+      }
     }
     else{
       navigation.replace("Loading");
@@ -44,9 +45,9 @@ const AppAutoUpdateScreen = ({navigation}) => {
   const getUpdates = async () => {
     try {
       await fetchUpdateAsync();
-      navigation.replace("Loading");
+      await reloadAsync();
     } catch (e) {
-      navigation.replace("Loading");
+      await reloadAsync();
     }
   };
   return (
