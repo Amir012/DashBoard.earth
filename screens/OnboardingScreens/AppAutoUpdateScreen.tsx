@@ -1,79 +1,51 @@
-import React, { useEffect } from "react";
-import { ScrollView, View } from "react-native";
-import Header from "components/Header";
-import TitleText from "components/TitleText";
-import { styles } from "./styles";
+import React, { useEffect, useState } from "react";
+import { View } from "react-native";
 import Colors from "constants/Colors";
-import { reloadAsync, fetchUpdateAsync } from "expo-updates";
-import Button from "components/Button";
-import LoadingButton from "components/LoadinButton";
-import { useRecoilValue } from "recoil";
-import { LanguageTranslation } from "utils/LanguageData";
-import { LanguageData } from "services/state";
+import { fetchUpdateAsync, reloadAsync } from "expo-updates";
+import { ProgressBar } from "react-native-paper";
+import { Image } from "react-native";
 
 const AppAutoUpdateScreen = () => {
-  const [loading, setLoading] = React.useState(true);
-  const language = useRecoilValue(LanguageData);
-
+  const [progress, setProgress] = useState(0);
   useEffect(() => {
-    Updates();
+    const timer = setInterval(() => {
+      if (progress < 1) {
+        setProgress((prevProgress) => prevProgress + 0.1);
+      } else {
+        clearInterval(timer);
+      }
+    }, 1000);
+    return () => {
+      clearInterval(timer);
+    };
   }, []);
+
+  useEffect(()=> {
+    Updates();
+  },[])
 
   const Updates = async () => {
     try {
       await fetchUpdateAsync();
       await reloadAsync();
-      setLoading(false);
     } catch (e) {
       await reloadAsync();
     }
   };
 
-  const onPress = async () => {
-    setLoading(true);
-    await reloadAsync();
-  };
-
   return (
-    <View style={styles.updateContainer}>
-      <ScrollView
-        contentContainerStyle={{
-          flexGrow: 1,
-          backgroundColor: Colors.warmNeutralGround,
-        }}
-        bounces={false}
-      >
-        <Header
-          title="DASHBOARD.EARTH"
-          containerStyle={styles.updateHeader}
-          titleStyle={styles.updateHeaderTitle}
-        />
-        <View style={{ marginTop: 71 }}>
-          {LanguageTranslation("OTA_UPDATE_MESSAGE", language) ? (
-            <TitleText style={styles.updateOnboardingText}>
-              {LanguageTranslation("OTA_UPDATE_MESSAGE", language)}
-            </TitleText>
-          ) : (
-            <TitleText style={styles.updateOnboardingText}>
-              Please wait...{"\n"}The app is about to {"\n"} update to the
-              latest {"\n"}Version.
-            </TitleText>
-          )}
-        </View>
-
-        {loading ? (
-          <LoadingButton containerStyle={styles.reloadButton} />
-        ) : (
-          <Button
-            label={
-              LanguageTranslation("OTA_UPDATE_BUTTON", language) ||
-              "Please Reload"
-            }
-            style={styles.reloadButton}
-            onPress={onPress}
-          />
-        )}
-      </ScrollView>
+    <View style={{flex:1,backgroundColor:Colors.warmNeutralGround}}>
+      <View style={{flex:1,alignSelf:'center',justifyContent:'center'}}>
+        <Image source={require('../../assets/images/icons.png')} style={{height:150,width:150,borderRadius:30}}/>
+        
+      </View>
+      <View style={{position:'absolute',bottom:'10%',start:'25%' }}>
+      <ProgressBar
+        progress={progress}
+        color={Colors.BottomGreen} // You can change the color as needed
+        style={{ width: 200,height:10,borderRadius:10,borderColor:'black' }}
+      />
+    </View>
     </View>
   );
 };
