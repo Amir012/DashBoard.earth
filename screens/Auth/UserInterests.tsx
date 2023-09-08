@@ -199,7 +199,7 @@ const UserInterests: React.FC<Props> = ({ navigation, route }) => {
               : LanguageTranslation("CLIMATE_SELECTORS_HEADER", language)}
           </Text>
           <Text
-            style={[userIntrestStyle.subHeading, { paddingHorizontal: 20 }]}
+            style={[userIntrestStyle.subHeading, { paddingHorizontal: 20, }]}
           >
             {Dictionary
               ? LanguageTranslation(

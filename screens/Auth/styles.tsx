@@ -504,6 +504,7 @@ export const styles = StyleSheet.create({
   WelcomeText: {
     ...Typography.Headinglarge,
     textAlign: "center",
+    letterSpacing:0.42,
     paddingTop: 10,
     color: Colors.primaryGround900,
   },
@@ -517,7 +518,7 @@ export const styles = StyleSheet.create({
   findText: {
     textAlign: "center",
     color: Colors.primaryGround900,
-    ...Typography.Actiontitles,
+    ...Typography.markDownH2,
     marginTop: 35,
     paddingHorizontal: 30,
     marginBottom: "10%",
@@ -610,6 +611,10 @@ export const styles = StyleSheet.create({
   notLaText: {
     color: Colors.warmNaturalType,
     ...Typography.NotLA,
+  },
+  Login: {
+    color: Colors.warmNaturalType,
+    ...Typography.markDownH3,
   },
   termCondition: {
     color: Colors.warmNeutralGround,
@@ -802,6 +807,7 @@ export const userIntrestStyle = StyleSheet.create({
   buttonContainer: {
     marginVertical: 20,
     marginTop: 40,
+    ...Typography.ButtonCopy,
     backgroundColor: Colors.lightGreen,
     width: "83%",
     alignSelf: "center",
@@ -821,13 +827,12 @@ export const userIntrestStyle = StyleSheet.create({
   },
   titleText: {
     paddingHorizontal: 16,
-    ...Typography.markDownH1,
+    ...Typography.OnboardingType,
     flex: 1,
     color: Colors.mainlyGreen,
   },
   subHeading: {
-    fontSize: 16,
-    lineHeight: 17,
+    ...Typography.markDownText,
     marginVertical: 10,
     color: Colors.mainlyGreen,
   },

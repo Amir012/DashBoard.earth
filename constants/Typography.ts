@@ -115,6 +115,11 @@ export default {
     fontFamily: "gilroy-bold",
     lineHeight: 21,
   },
+  Neighborhood_heading: {
+    fontSize: 28,
+    fontFamily: "gilroy-bold",
+    lineHeight: 30,
+  },
   Actiontitles: {
     fontSize: 18,
     fontFamily: "gilroy-bold",
