@@ -1,11 +1,5 @@
 import React, { useEffect, useState } from "react";
-import {
-  Text,
-  View,
-  Platform,
-  Image,
-  TouchableOpacity,
-} from "react-native";
+import { Text, View, Platform, Image, TouchableOpacity } from "react-native";
 import LogRocket from "@logrocket/react-native";
 import Colors from "constants/Colors";
 import Constants from "expo-constants";
@@ -77,7 +71,6 @@ interface Props {
   route: any;
 }
 const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
-
   GoogleSignin.configure({
     webClientId:
       "57421375169-gjocqlmc8gtmu70ra5ls3c2fmkehlnb5.apps.googleusercontent.com",
@@ -905,13 +898,20 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         ) : null}
       </View>
       <View style={styles.termsCondition_view}>
-        <Text
-          style={[styles.LaSignupTermText1, { marginHorizontal: 40 }]}
-          numberOfLines={2}
-          onPress={handleTermsPress}
-        >
-          {LanguageTranslation("email_password_terms", language)}
+        <View style={styles.termsCondition_sub_view}>
+        <Text style={styles.LaSignupTermText1}>
+          {LanguageTranslation("SIGN_UP_TERMS_PREFIX", language)}
         </Text>
+        <TouchableOpacity onPress={handleTermsPress}>
+          <Text style={[styles.LaSignupTermText1, { textDecorationLine: "underline" }]}>
+            {" "}
+            {LanguageTranslation(
+              "email_password_terms",
+              language
+            )}
+          </Text>
+        </TouchableOpacity>
+        </View>
       </View>
     </View>
   );
