@@ -123,6 +123,14 @@ const RootNavigator = () => {
       }}
     >
       <Stack.Screen
+        name="AppAutoUpdateScreen"
+        component={AppAutoUpdateScreen}
+        options={{
+          headerShown: false,
+        }}
+      />
+
+      <Stack.Screen
         name="Loading"
         component={MainNavigation}
         options={{
@@ -528,14 +536,6 @@ const RootNavigator = () => {
           headerShown: false,
         }}
       />
-      <Stack.Screen
-        name="AppAutoUpdateScreen"
-        component={AppAutoUpdateScreen}
-        options={{
-          headerShown: false,
-        }}
-      />
-
       <Stack.Screen
         name="WebView"
         component={WebViewScreen}
