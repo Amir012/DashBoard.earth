@@ -83,7 +83,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
       "57421375169-gjocqlmc8gtmu70ra5ls3c2fmkehlnb5.apps.googleusercontent.com",
   });
 
-  const { data } = route?.params;
+  const data = route?.params?.data;
   const language = useRecoilValue(LanguageData);
   const [loading, setLoading] = useState(false);
   const [socialLoginPlatform, setSocialLoginPlatform] = useState("");

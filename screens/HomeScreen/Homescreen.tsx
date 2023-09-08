@@ -14,6 +14,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { default as ProgressImage } from "react-native-image-progress";
 import Button from "components/Button";
 import {
+  CREATE_USER_LOCATION,
   GET_LANGUAGE_VARIABLES,
   GET_OBJECT_TYPES,
   GET_TRACK_NAME,
@@ -21,7 +22,7 @@ import {
   GET_USER_TRACKS,
   USER_LOCATION_TYPE,
 } from "modules/Actions";
-import { useApolloClient, useLazyQuery, useQuery } from "@apollo/client";
+import { useApolloClient, useLazyQuery, useMutation, useQuery } from "@apollo/client";
 import Swiper from "react-native-swiper";
 import global from "../../services/global";
 import {
@@ -82,6 +83,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
   const setTrackTypeData = useSetRecoilState(TrackTypeData);
   const setLocationTypeData = useSetRecoilState(LocationTypeData);
+
   const setObjectTypeData = useSetRecoilState(ObjectTypeData);
   const setLocation = useSetRecoilState(UserSavedLocation);
   const setLocationForBounds = useSetRecoilState(UserSavedBounds);
@@ -112,6 +114,9 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const [anonymousDeepLink, setAnonymousDeepLink] = useState(false);
   const [anonymousUser, setanonymousUser] = useState<any>();
   const [neighboorhoodName, setNeighboorhoodName] = useState<any>();
+
+  const [createUserLocation] = useMutation(CREATE_USER_LOCATION);
+  
   useEffect(() => {
     (async () => {
       const userInfo = await AsyncStorage.getItem("USER_INFO");
@@ -452,6 +457,33 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
       setLocationTypeData(locationTypeData?.userLocationTypes?.nodes);
     }
   }, [locationTypeData, locationTypeLoading]);
+
+  React.useEffect(() => {
+    if (locationTypeData && userData) {
+      if(userData?.getCurrentUser?.userSetting?.user?.userLocations?.nodes?.length <= 0){
+        let typeId = locationTypeData?.userLocationTypes?.nodes?.find(
+          (locationType: any) => locationType?.name === "home"
+        );
+        (async()=>{
+          if (typeId) {
+            let neighborhoodLocation: any = await AsyncStorage.getItem("neighborhoodLocation");
+            neighborhoodLocation = JSON.parse(neighborhoodLocation);
+            await createUserLocation({
+              variables: {
+                location: {
+                  type: "Point",
+                  coordinates: [neighborhoodLocation?.lat, neighborhoodLocation?.lng],
+                },
+                userId: loggedInUserId,
+                name: typeId?.name,
+                typeId: typeId?.id,
+              },
+            });
+          }
+        })();
+      }
+    }
+  }, [locationTypeData, userData]);
 
   useEffect(() => {
     if (!locationLoading && locationData) {

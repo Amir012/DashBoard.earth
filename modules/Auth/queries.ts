@@ -73,6 +73,13 @@ export const CURRENT_USER_DISPLAY_NAME = gql`
         firstName
         lastName
         neighbourhood
+        user{
+          userLocations{
+            nodes{
+              id
+            }
+          }
+        }
       }
     }
   }
