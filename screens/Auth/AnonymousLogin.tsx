@@ -102,15 +102,17 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
                 "Get Started"}
             </Text>
           </TouchableOpacity>
-          <TouchableOpacity
-            style={styles.notLaFlow}
+         <View style={styles.notLaFlow}>
+          <Text style={styles.Login}>{LanguageTranslation("SPLASH_SCREEN_ALREADY_HAVE_ACCOUNT", language)}</Text>
+         <TouchableOpacity
             onPress={() => handleSignIn()}
           >
-            <Text style={styles.Login}>
+            <Text style={[styles.Login,{textDecorationLine:"underline"}]}>
               {LanguageTranslation("ONBOARDING_LOG_IN", language) ||
-                "Already have an account? Login"}
+                "Login"}
             </Text>
           </TouchableOpacity>
+         </View>
         </View>
         <View style={styles.bottomBackgroundLayera}>
           <View style={styles?.notLA}>
