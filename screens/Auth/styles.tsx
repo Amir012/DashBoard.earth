@@ -840,10 +840,9 @@ export const userIntrestStyle = StyleSheet.create({
     justifyContent: "center",
   },
   userIntrestImage: {
-    height: 45,
-    width: 45,
+    height: 53,
+    width: 53,
     resizeMode: "contain",
-    // alignSelf: "center",
     marginBottom: 10,
   },
   userIntrestText: {
