@@ -115,17 +115,18 @@ const NeighborhoodScreen: React.FC<Props> = ({ navigation,route }) => {
     handleSearch("");
   }, []);
 
-  const handleNeighborhoodPress = (neighborhood: any) => {
+  const handleNeighborhoodPress = async(neighborhood: any) => {
     setSelectedNeighborhood(neighborhood);
     setSaveCahnges(false);
     handleSearch(neighborhood?.neighborhood);
     // You can perform additional actions here if needed
     if (accessToken === null) {
         let neighbourhood_name = neighborhood?.neighborhood;
-        let location = {
+        let location: any = {
           lat: neighborhood?.coords?.lat,
           lng: neighborhood?.coords?.lng,
         };
+        await AsyncStorage.setItem("neighborhoodLocation",JSON.stringify(location));
         handleSearch("")
         if(loggedInUserId){
           Segment?.cio?.track(loggedInUserId,{

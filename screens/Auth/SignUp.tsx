@@ -392,7 +392,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
     if (route?.params?.alreadyAccount) {
       navigation.reset({
         index: 0,
-        routes: [{ name: "SignUpSocialScreen" }],
+        routes: [{ name: "Loading" }],
       });
     } else {
       navigation.goBack();
