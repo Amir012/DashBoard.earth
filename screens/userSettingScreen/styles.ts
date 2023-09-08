@@ -224,9 +224,9 @@ export const styles = StyleSheet.create({
   },
   userNeightborhood: {
     width:"100%",
-    ...Typography.HeadingMedium,
+    ...Typography.Neighborhood_heading,
     color: Colors.mainlyGreen,
-    paddingHorizontal: "8%",
+    paddingHorizontal: "7%",
     marginBottom:10,
     alignSelf:'center',
   },
@@ -256,7 +256,7 @@ export const styles = StyleSheet.create({
     backgroundColor:'red'
   },
   listItem: {
-    ...Typography.NotLA,
+    ...Typography.markDownText,
     alignSelf:'center',
   },
   Selector_button: {

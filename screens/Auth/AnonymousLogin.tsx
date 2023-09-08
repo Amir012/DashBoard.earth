@@ -106,7 +106,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
             style={styles.notLaFlow}
             onPress={() => handleSignIn()}
           >
-            <Text style={styles.notLaText}>
+            <Text style={styles.Login}>
               {LanguageTranslation("ONBOARDING_LOG_IN", language) ||
                 "Already have an account? Login"}
             </Text>

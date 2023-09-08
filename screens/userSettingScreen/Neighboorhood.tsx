@@ -326,7 +326,7 @@ const NeighborhoodScreen: React.FC<Props> = ({ navigation,route }) => {
                         onPress={() => handleNeighborhoodPress(item)}
                       >
                         <View style={{ paddingLeft: 20, paddingRight: 15 }}>
-                          <Location />
+                          <Location height={28} width={22} />
                         </View>
                         <Text style={styles.listItem}>
                           {item?.neighborhood}
