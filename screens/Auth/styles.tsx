@@ -26,8 +26,11 @@ export const styles = StyleSheet.create({
   },
   termsCondition_view: {
     position: "absolute",
-    width: "100%",
+    width: "90%",
     bottom: 30,
+    alignSelf:'center',
+    justifyContent:'center',
+    flexDirection:'row',
   },
   header_social_signup: {
     marginHorizontal: 20,
@@ -264,12 +267,11 @@ export const styles = StyleSheet.create({
     fontSize: 10,
     lineHeight: 12,
     marginTop: 4,
-    marginHorizontal: 10,
-    justifyContent: "center",
     textAlign: "center",
     color: Colors.primaryGround900,
     fontWeight: "bold",
   },
+  termsCondition_sub_view:{height:30,width:'95%'},
   LaSignupLinkText: {
     ...Typography.formLinks,
     textDecorationLine: "underline",
