@@ -310,7 +310,7 @@ const NeighborhoodScreen: React.FC<Props> = ({ navigation,route }) => {
             </View>
           </LinearGradient>
         </View>
-        <View style={{ marginTop: 25 }}>
+        <View style={{ marginTop: 10,flex:1 }}>
           {emptyText === false ? (
             <>
               <FlatList
