@@ -855,9 +855,7 @@ export const userIntrestStyle = StyleSheet.create({
   userIntrestText: {
     textAlign: "center",
     paddingHorizontal: 10,
-    fontSize: 16,
-    fontFamily: "gilroy-semibold",
-    lineHeight: 17,
+    ...Typography.gilroy_semibold,
     color: Colors.mainlyGreen,
   },
 });

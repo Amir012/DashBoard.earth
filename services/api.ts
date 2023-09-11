@@ -20,8 +20,12 @@ const httpLink = createUploadLink({
   // uri:"https://be-stage.dbe.la/graphql"
 });
 const httpLink_1 = createUploadLink({
-
-  uri:"https://be-stage.dbe.la/graphql"
+  uri: 
+  Constants?.manifest2?.extra?.expoClient?.extra?.API_URL ===
+      "https://api.stage.dbe.la/graphql" ||
+    Constants?.manifest?.extra?.API_URL === "https://api.stage.dbe.la/graphql"
+      ? "https://be-stage.dbe.la/graphql"
+      : "https://be-prod.dbe.la/graphql",
 });
 
 const errorLink = onError(({ response, graphQLErrors, networkError }) => {

@@ -22,6 +22,7 @@ export default function useCachedResources() {
           'gilroy-bold': require('../assets/fonts/Gilroy-Bold.otf'),
           'gilroy-light': require('../assets/fonts/Gilroy-Light.otf'),
           'gilroy-semibold': require('../assets/fonts/Gilroy-Semibold.ttf'),
+          'gilroy-medium': require('../assets/fonts/Gilroy-Medium.ttf'),
           'karla-bold': require('../assets/fonts/Karla-Bold.ttf'),
           'karla-regular': require('../assets/fonts/Karla-Regular.ttf'),
           'DelaGothicOne-Regular': require('../assets/fonts/DelaGothicOne-Regular.ttf'),
