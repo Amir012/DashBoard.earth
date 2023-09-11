@@ -520,9 +520,9 @@ export const styles = StyleSheet.create({
   findText: {
     textAlign: "center",
     color: Colors.primaryGround900,
-    ...Typography.markDownH2,
+    ...Typography.gilroy_medium,
     marginTop: 35,
-    paddingHorizontal: 30,
+    paddingHorizontal: 40,
     marginBottom: "10%",
   },
   StartedButton: {
@@ -834,7 +834,7 @@ export const userIntrestStyle = StyleSheet.create({
     color: Colors.mainlyGreen,
   },
   subHeading: {
-    ...Typography.markDownText,
+    ...Typography.gilroy_medium2,
     marginVertical: 10,
     color: Colors.mainlyGreen,
   },
@@ -856,7 +856,7 @@ export const userIntrestStyle = StyleSheet.create({
     textAlign: "center",
     paddingHorizontal: 10,
     fontSize: 16,
-    fontFamily: "gilroy-bold",
+    fontFamily: "gilroy-semibold",
     lineHeight: 17,
     color: Colors.mainlyGreen,
   },

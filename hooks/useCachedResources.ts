@@ -20,6 +20,8 @@ export default function useCachedResources() {
         await Font.loadAsync({
           ...Ionicons.font,
           'gilroy-bold': require('../assets/fonts/Gilroy-Bold.otf'),
+          'gilroy-light': require('../assets/fonts/Gilroy-Light.otf'),
+          'gilroy-semibold': require('../assets/fonts/Gilroy-Semibold.ttf'),
           'karla-bold': require('../assets/fonts/Karla-Bold.ttf'),
           'karla-regular': require('../assets/fonts/Karla-Regular.ttf'),
           'DelaGothicOne-Regular': require('../assets/fonts/DelaGothicOne-Regular.ttf'),
