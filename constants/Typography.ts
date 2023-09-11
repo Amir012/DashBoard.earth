@@ -14,9 +14,24 @@ export default {
     fontFamily: "gilroy-bold",
     lineHeight: 17,
   },
+  gilroy_semibold:{
+    fontSize: 16,
+    fontFamily: "gilroy-semibold",
+    lineHeight: 20,
+  },
+  gilroy_medium:{
+    fontSize: 16,
+    fontFamily: "gilroy-medium",
+    lineHeight: 22,
+  },
+  gilroy_medium2:{
+    fontSize: 16,
+    fontFamily: "gilroy-medium",
+    lineHeight: 16,
+  },
   NotLA: {
     fontSize: 16,
-    fontFamily: "gilroy-bold",
+    fontFamily: "gilroy",
     lineHeight: 20,
   },
   markDownText: {

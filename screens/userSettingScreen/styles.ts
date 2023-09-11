@@ -232,7 +232,7 @@ export const styles = StyleSheet.create({
   },
   userNeightborhood_text: {
     width:'100%',
-    ...Typography.TagsText,
+    ...Typography.gilroy_medium2,
     color: Colors.mainlyGreen,
     paddingHorizontal: "8%",
     alignSelf:'center',
@@ -244,7 +244,7 @@ export const styles = StyleSheet.create({
   searchInput: {
     height: 40,
     width:'80%',
-    ...Typography.NotLA,
+    ...Typography.gilroy_semibold,
     paddingHorizontal: 8,
   },
   neighborhood_scroll: {
@@ -256,7 +256,7 @@ export const styles = StyleSheet.create({
     backgroundColor:'red'
   },
   listItem: {
-    ...Typography.markDownText,
+    ...Typography.gilroy_medium,
     alignSelf:'center',
   },
   Selector_button: {

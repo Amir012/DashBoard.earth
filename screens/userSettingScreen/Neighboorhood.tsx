@@ -285,7 +285,7 @@ const NeighborhoodScreen: React.FC<Props> = ({ navigation,route }) => {
             }
             locations={[0, 0.7, 1]}
             colors={
-             [ Colors.boldGreenGround,Colors.gradient_search_field]
+             [ Colors.boldGreenGround,Colors.gradient_search_field,Colors.gradient_search_field]
 
             }
             start={{ x: 0, y: 0.5 }}
