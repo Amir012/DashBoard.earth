@@ -74,6 +74,7 @@ import AnonymousLogin from "screens/Auth/AnonymousLogin";
 import { AppsFlyer } from "constants/AppsFlyer";
 import UserInterests from "screens/Auth/UserInterests";
 import NeighborhoodScreen from "screens/userSettingScreen/Neighboorhood";
+import BetaWelcomeScreen from "screens/Beta/welcome";
 
 const Stack = createStackNavigator();
 const androidWriteKey = "EakT1zQn6Oz2PfaWa04q6ag2qhIy0sAx";
@@ -294,6 +295,13 @@ const RootNavigator = () => {
       <Stack.Screen
         name="AnonymousLogin"
         component={AnonymousLogin}
+        options={{
+          headerShown: false,
+        }}
+      />
+            <Stack.Screen
+        name="BetaWelcomeScreen"
+        component={BetaWelcomeScreen}
         options={{
           headerShown: false,
         }}
