@@ -75,7 +75,7 @@ export default () => ({
     splash: {
       image: "./assets/images/splash.png",
       resizeMode: "contain",
-      backgroundColor: "#D3E2E2",
+      backgroundColor: "#fffdf5",
     },
     extra: {
       API_URL: process.env.API_URL ?? "https://api.dbe.la/graphql",

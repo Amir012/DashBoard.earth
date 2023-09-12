@@ -167,7 +167,7 @@ export const styles = StyleSheet.create({
     color: Colors.primaryGround900,
   },
   headerTextSignUp: {
-    ...Typography.markDownText,
+    ...Typography.gilroy_medium2,
     alignSelf: "center",
     marginVertical: 20,
     paddingHorizontal: 40,
