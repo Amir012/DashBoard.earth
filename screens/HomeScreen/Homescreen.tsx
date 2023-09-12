@@ -22,7 +22,12 @@ import {
   GET_USER_TRACKS,
   USER_LOCATION_TYPE,
 } from "modules/Actions";
-import { useApolloClient, useLazyQuery, useMutation, useQuery } from "@apollo/client";
+import {
+  useApolloClient,
+  useLazyQuery,
+  useMutation,
+  useQuery,
+} from "@apollo/client";
 import Swiper from "react-native-swiper";
 import global from "../../services/global";
 import {
@@ -58,7 +63,10 @@ import { LanguageTranslation } from "utils/LanguageData";
 import { Image, ScrollView } from "native-base";
 import TreeListComponent from "./TreeListComponent";
 import Colors from "constants/Colors";
-import { branchLinkFollowed } from "screens/Auth/component/AnalyticsFunction";
+import {
+  branchLinkFollowed,
+  branchLinkFollowedForCustomerIO,
+} from "screens/Auth/component/AnalyticsFunction";
 import { ACCESS_TOKEN } from "services/storage";
 import { CURRENT_USER_DISPLAY_NAME, IS_LOGGED_IN } from "modules/Auth";
 import { useFocusEffect, useScrollToTop } from "@react-navigation/native";
@@ -116,7 +124,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const [neighboorhoodName, setNeighboorhoodName] = useState<any>();
 
   const [createUserLocation] = useMutation(CREATE_USER_LOCATION);
-  
+
   useEffect(() => {
     (async () => {
       const userInfo = await AsyncStorage.getItem("USER_INFO");
@@ -126,6 +134,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const handleLogout = useCallback(async () => {
     AsyncStorage.removeItem("pagination");
     AsyncStorage.removeItem("ADDRESS");
+    AsyncStorage.removeItem("USER_ID");
     AsyncStorage.removeItem(ACCESS_TOKEN).then(() => {
       client.writeQuery({
         query: IS_LOGGED_IN,
@@ -420,11 +429,12 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
       const neighboorhood_name = await AsyncStorage.getItem(
         "neighbourhood_name"
       );
-      if(userData?.getCurrentUser?.userSetting?.neighbourhood){
-        setNeighboorhoodName(userData?.getCurrentUser?.userSetting?.neighbourhood);
-      }
-      else{
-        setNeighboorhoodName(neighboorhood_name)
+      if (userData?.getCurrentUser?.userSetting?.neighbourhood) {
+        setNeighboorhoodName(
+          userData?.getCurrentUser?.userSetting?.neighbourhood
+        );
+      } else {
+        setNeighboorhoodName(neighboorhood_name);
       }
       const selectedLanguage = await AsyncStorage.getItem("Language");
       if (selectedLanguage) {
@@ -460,19 +470,27 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
 
   React.useEffect(() => {
     if (locationTypeData && userData) {
-      if(userData?.getCurrentUser?.userSetting?.user?.userLocations?.nodes?.length <= 0){
+      if (
+        userData?.getCurrentUser?.userSetting?.user?.userLocations?.nodes
+          ?.length <= 0
+      ) {
         let typeId = locationTypeData?.userLocationTypes?.nodes?.find(
           (locationType: any) => locationType?.name === "home"
         );
-        (async()=>{
+        (async () => {
           if (typeId) {
-            let neighborhoodLocation: any = await AsyncStorage.getItem("neighborhoodLocation");
+            let neighborhoodLocation: any = await AsyncStorage.getItem(
+              "neighborhoodLocation"
+            );
             neighborhoodLocation = JSON.parse(neighborhoodLocation);
             await createUserLocation({
               variables: {
                 location: {
                   type: "Point",
-                  coordinates: [neighborhoodLocation?.lat, neighborhoodLocation?.lng],
+                  coordinates: [
+                    neighborhoodLocation?.lat,
+                    neighborhoodLocation?.lng,
+                  ],
                 },
                 userId: loggedInUserId,
                 name: typeId?.name,
@@ -503,13 +521,71 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   }, [locationData, locationLoading]);
 
+  const getBranchLink = (link: string) => {
+    if (link?.indexOf("dashboard-earth://") > -1) {
+      setPreviousScreen(link);
+      Linking.openURL(link);
+      return;
+    }
+    parseDeepLink(link);
+  };
+
+  const parseDeepLink = async (link: string) => {
+    const branch_key =
+      Constants?.manifest2?.extra?.expoClient?.extra?.branchApiKey ??
+      Constants?.manifest?.extra?.branchApiKey;
+    const options = { method: "GET", headers: { accept: "application/json" } };
+    fetch(
+      `https://api2.branch.io/v1/url?url=${link}&branch_key=${branch_key}`,
+      options
+    )
+      .then((response) => response.json())
+      .then((response) => {
+        if (response?.data?.link) {
+          setPreviousScreen(response?.data?.link);
+          Linking.openURL(response?.data?.link);
+        }
+      })
+      .catch((err) => console.error(err));
+  };
+
+  const setPreviousScreen = (link: string) => {
+    if (link?.indexOf("dashboard-earth://home") > -1) {
+      global.navigation_tap = "HomeScreen";
+      global.previous_screen = "home_tab";
+    } else if (link?.indexOf("dashboard-earth://actions") > -1) {
+      global.navigation_tap = "ActionFirstScreen";
+      global.previous_screen = "action_tab";
+    }
+  };
+
+  useEffect(()=> {
+    if(ParamsList){
+      if(global.pathLinkFollowedForCustomerIO === true &&  ParamsList["+clicked_branch_link"] === true && global?.pathLinkFollowed === true){
+        global.pathLinkFollowedForCustomerIO = false;
+        if(ParamsList?.link){
+          getBranchLink(ParamsList?.link);
+        }
+        branchLinkFollowedForCustomerIO(
+          ParamsList,
+          loggedInUserId,
+          loggedInUserEmail,
+          Segment
+        );
+      }
+    }
+  },[])
+
   useEffect(() => {
     if (hasBranchDeepLinkValue === false) {
       (async () => {
         if (loggedInUserId && !global?.pathLinkFollowed) {
           global.pathLinkFollowed = true;
-          if (ParamsList?.trackId || ParamsList?.orgHomePage) {
+          if (ParamsList?.trackId || ParamsList?.actionId || ParamsList?.link || ParamsList?.orgHomePage) {
             branchLinkFollowed(
+              ParamsList
+            );
+            branchLinkFollowedForCustomerIO(
               ParamsList,
               loggedInUserId,
               loggedInUserEmail,
@@ -647,12 +723,12 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
         if (userInfo === "defaultUser" && userInfo) {
           return;
         } else {
-          if(Platform.OS === 'android'){
+          if (Platform.OS === "android") {
             let permission: any = await Notifications?.getPermissionsAsync();
-            if(permission !== "granted"){
+            if (permission !== "granted") {
               setNotificationModal(true);
             }
-          }else{
+          } else {
             notificationPrompt();
           }
         }
@@ -686,7 +762,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const notificationPrompt = async () => {
     let permission: any;
     global.onBoardingNotification = false;
-    try {    
+    try {
       permission = await Notifications?.requestPermissionsAsync();
       if (permission?.status !== "granted") {
         await AsyncStorage.setItem(

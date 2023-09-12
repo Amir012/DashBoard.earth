@@ -45,10 +45,7 @@ export const actionItemAnalytics = (
 };
 
 export const branchLinkFollowed = (
-  parmalist: any,
-  userId: any,
-  email: any,
-  Segment: any
+  parmalist: any
 ) => {
   analytics.track("branch_link_followed", {
     branch_link_title: parmalist["$marketing_title"] || "",
@@ -59,33 +56,12 @@ export const branchLinkFollowed = (
     branch_first_session: parmalist["+is_first_session"] ? true : false,
     referringUserID: parmalist["referringUserID"] || "",
   });
-  Segment?.cio?.track(userId, {
-    name: "branch_link_followed",
-    data: {
-      branch_link_title: parmalist["$marketing_title"] || "",
-      branch_feature: parmalist["~feature"] || "",
-      branch_channel: parmalist["~channel"] || "",
-      branch_campaign: parmalist["~campaign"] || "",
-      branch_tags: parmalist["~tags"] || "",
-      branch_first_session: parmalist["+is_first_session"] ? true : false,
-      referringUserID: parmalist["referringUserID"] || "",
-    },
-  });
   if(parmalist["+is_first_session"]===true){
     analytics?.getPeople()?.set({
       branch_first_touch_channel:parmalist["~channel"] || "",
       branch_first_touch_feature:parmalist["~feature"] || "",
       branch_first_touch_campaign:parmalist["~channel"] || "",
       branch_last_touch_tags: parmalist["~tags"] || "",
-      branch_first_session: parmalist["+is_first_session"] ? true : false,
-      referringUserID: parmalist["referringUserID"] || "",
-    });
-    Segment?.cio?.identify(userId, {
-      email: email,
-      branch_first_touch_channel:parmalist["~channel"] || "",
-      branch_first_touch_feature:parmalist["~feature"] || "",
-      branch_first_touch_campaign:parmalist["~channel"] || "",
-      branch_last_touch_tags: parmalist["~tags"],
       branch_first_session: parmalist["+is_first_session"] ? true : false,
       referringUserID: parmalist["referringUserID"] || "",
     });
@@ -99,6 +75,39 @@ export const branchLinkFollowed = (
       branch_first_session: parmalist["+is_first_session"] ? true : false,
       referringUserID: parmalist["referringUserID"] || "",
     });
+  }
+};
+
+export const branchLinkFollowedForCustomerIO = (
+  parmalist: any,
+  userId: any,
+  email: any,
+  Segment: any
+) => {
+  Segment?.cio?.track(userId, {
+    name: "branch_link_followed",
+    data: {
+      branch_link_title: parmalist["$marketing_title"] || "",
+      branch_feature: parmalist["~feature"] || "",
+      branch_channel: parmalist["~channel"] || "",
+      branch_campaign: parmalist["~campaign"] || "",
+      branch_tags: parmalist["~tags"] || "",
+      branch_first_session: parmalist["+is_first_session"] ? true : false,
+      referringUserID: parmalist["referringUserID"] || "",
+    },
+  });
+  if(parmalist["+is_first_session"]===true){
+    Segment?.cio?.identify(userId, {
+      email: email,
+      branch_first_touch_channel:parmalist["~channel"] || "",
+      branch_first_touch_feature:parmalist["~feature"] || "",
+      branch_first_touch_campaign:parmalist["~channel"] || "",
+      branch_last_touch_tags: parmalist["~tags"],
+      branch_first_session: parmalist["+is_first_session"] ? true : false,
+      referringUserID: parmalist["referringUserID"] || "",
+    });
+  }
+  else{
     Segment?.cio?.identify(userId, {
       email: email,
       branch_last_touch_feature: parmalist["~feature"] || "",
@@ -112,29 +121,6 @@ export const branchLinkFollowed = (
   
 };
 
-export const branchLinkFollowedAnonymous = (parmalist: any, Segment: any) => {
-  analytics.track("branch_link_followed", {
-    branch_link_title: parmalist["$marketing_title"] || "",
-    branch_feature: parmalist["~feature"] || "",
-    branch_channel: parmalist["~channel"] || "",
-    branch_campaign: parmalist["~campaign"] || "",
-    branch_tags: parmalist["~tags"] || "",
-    branch_first_session: parmalist["+is_first_session"] ? true : false,
-    referringUserID: parmalist["referringUserID"] || "",
-  });
-  Segment?.cio?.trackAnonymous({
-    name: "branch_link_followed",
-    data: {
-      branch_link_title: parmalist["$marketing_title"] || "",
-      branch_feature: parmalist["~feature"] || "",
-      branch_channel: parmalist["~channel"] || "",
-      branch_campaign: parmalist["~campaign"] || "",
-      branch_tags: parmalist["~tags"] || "",
-      branch_first_session: parmalist["+is_first_session"] ? true : false,
-      referringUserID: parmalist["referringUserID"] || "",
-    },
-  });
-};
 
 // alert(
 //   "~channel : " +
