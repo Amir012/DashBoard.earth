@@ -13,7 +13,7 @@ export const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: Colors.warmNeutralGround,
   },
-  beta_button:{width:'98.7%',borderRadius:30,backgroundColor:'#FFFFFFE5',height:42,alignSelf:'center',justifyContent:'center',alignItems:'center',flexDirection:"row"},
+  beta_button:{width:'98.7%',borderRadius:30,backgroundColor:'#FFFFFFE5',height:45,alignSelf:'center',justifyContent:'center',alignItems:'center',flexDirection:"row"},
   Climate_button: {
     width: "98.7%",
     borderRadius: 30,
@@ -115,7 +115,7 @@ export const styles = StyleSheet.create({
     backgroundColor: Colors.lightGreen,
     width: "100%",
     justifyContent: "center",
-    height: 45,
+    height: 48,
     borderRadius: 30,
   },
   getStarted_text: {
@@ -597,7 +597,7 @@ export const styles = StyleSheet.create({
 
   bottomBackgroundLayera: {
     position: "absolute",
-    bottom: "3%",
+    bottom: "6%",
     alignSelf: "center",
     width: "100%",
     // zIndex: -1,

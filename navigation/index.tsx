@@ -75,6 +75,8 @@ import { AppsFlyer } from "constants/AppsFlyer";
 import UserInterests from "screens/Auth/UserInterests";
 import NeighborhoodScreen from "screens/userSettingScreen/Neighboorhood";
 import BetaWelcomeScreen from "screens/Beta/welcome";
+import Fork from "screens/Beta/Fork";
+import YesForkScreen_1 from "screens/Beta/YesButtonFork/Fork1";
 
 const Stack = createStackNavigator();
 const androidWriteKey = "EakT1zQn6Oz2PfaWa04q6ag2qhIy0sAx";
@@ -302,6 +304,13 @@ const RootNavigator = () => {
             <Stack.Screen
         name="BetaWelcomeScreen"
         component={BetaWelcomeScreen}
+        options={{
+          headerShown: false,
+        }}
+      />
+                  <Stack.Screen
+        name="Fork"
+        component={Fork}
         options={{
           headerShown: false,
         }}

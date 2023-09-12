@@ -141,9 +141,14 @@ export default {
     lineHeight: 17,
   },
   gilroy_semibold:{
-    fontSize: 16,
+    fontSize: 28,
     fontFamily: "gilroy-semibold",
-    lineHeight: 20,
+    lineHeight: 33,
+  },
+  gilroy_semibold_1:{
+    fontSize: 18,
+    fontFamily: "gilroy-semibold",
+    lineHeight: 18,
   },
   gilroy_medium:{
     fontSize: 15,
