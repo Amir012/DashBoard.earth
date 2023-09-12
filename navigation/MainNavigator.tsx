@@ -431,7 +431,7 @@ export const MainNavigation = ({ navigation }) => {
         let ParamsList: any = await Branch.getLatestReferringParams();
         if (
           userId &&
-          !global?.pathLinkFollowed &&
+          global?.pathLinkFollowed === false &&
           ParamsList["+clicked_branch_link"] === true
         ) {
           global.pathLinkFollowedForCustomerIO = false;

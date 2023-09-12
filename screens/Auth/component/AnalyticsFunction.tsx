@@ -101,7 +101,7 @@ export const branchLinkFollowedForCustomerIO = (
       email: email,
       branch_first_touch_channel:parmalist["~channel"] || "",
       branch_first_touch_feature:parmalist["~feature"] || "",
-      branch_first_touch_campaign:parmalist["~channel"] || "",
+      branch_first_touch_campaign:parmalist["~campaign"] || "",
       branch_last_touch_tags: parmalist["~tags"],
       branch_first_session: parmalist["+is_first_session"] ? true : false,
       referringUserID: parmalist["referringUserID"] || "",
@@ -118,7 +118,6 @@ export const branchLinkFollowedForCustomerIO = (
       referringUserID: parmalist["referringUserID"] || "",
     });
   }
-  
 };
 
 
