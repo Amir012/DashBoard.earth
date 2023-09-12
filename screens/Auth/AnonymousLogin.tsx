@@ -11,6 +11,8 @@ import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
 import global from "services/global";
 import Button from "components/Button";
+import { LinearGradient } from "expo-linear-gradient";
+import Colors from "constants/Colors";
 interface Props {
   navigation: any;
 }
@@ -83,38 +85,64 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
         <View>
           <View style={styles.textView}>
             <Text style={styles.WelcomeText}>
-              {LanguageTranslation("ONBOARDING_WELCOME_TITLE", language) ||
+              {LanguageTranslation("ENTRY_HEADER", language) ||
                 "Climate Solutions\n for Angelenos"}
             </Text>
             <Text style={styles.findText} numberOfLines={3}>
-              {LanguageTranslation("ONBOARDING_WELCOME_SUBTITLE", language) ||
+              {LanguageTranslation("ENTRY_SUBHEADER", language) ||
                 "Find local climate actions you can take to make LA cooler, greener, and more abundant."}
             </Text>
           </View>
         </View>
-        <View style={styles.getstarted_container}>
-          <TouchableOpacity
-            style={styles.button_getStaeted}
-            onPress={() => getStartedFun()}
-          >
-            <Text style={styles.getStarted_text}>
-              {LanguageTranslation("ONBOARDING_GET_STARTED", language) ||
-                "Get Started"}
-            </Text>
-          </TouchableOpacity>
-         <View style={styles.notLaFlow}>
-          <Text style={styles.Login}>{LanguageTranslation("SPLASH_SCREEN_ALREADY_HAVE_ACCOUNT", language)}</Text>
-         <TouchableOpacity
-            onPress={() => handleSignIn()}
-          >
-            <Text style={[styles.Login,{textDecorationLine:"underline"}]}>
-              {LanguageTranslation("ONBOARDING_LOG_IN", language) ||
-                "Login"}
-            </Text>
-          </TouchableOpacity>
-         </View>
-        </View>
         <View style={styles.bottomBackgroundLayera}>
+          <View style={styles.getstarted_container}>
+            <LinearGradient
+              style={styles.button_getStaeted}
+              locations={[0, 0.7, 1]}
+              colors={[Colors.get_started_gradient_1, Colors.get_started_gradient_2,Colors.get_started_gradient_3]}
+              start={{ x: 0, y: 1 }}
+              end={{ x: 1, y: 0.5 }}
+            >
+              <TouchableOpacity
+                style={[styles.beta_button,{backgroundColor:"#FFFFFF"}]}
+                onPress={() => alert("hello")}
+              >
+                <Image style={{height:20,width:20}} source={require('../../assets/images/DBE_Logo.png')}/>
+                <Text style={styles.getStarted_text}>
+                  {LanguageTranslation("ENTRY_JOIN_COMPOST", language) ||
+                    "Get Started"}
+                </Text>
+              </TouchableOpacity>
+            </LinearGradient>
+            <View style={{marginTop:10}}>
+            <TouchableOpacity
+                style={[styles.beta_button,{backgroundColor:'#FFFFFF66'}]}
+                onPress={() => getStartedFun()}
+              >
+                <Text style={styles.explore_text}>
+                  {LanguageTranslation("ENTRY_CORE_APP", language) ||
+                    "Get Started"}
+                </Text>
+              </TouchableOpacity>
+            </View>
+            <View style={styles.notLaFlow}>
+              <Text style={styles.Login}>
+                {LanguageTranslation(
+                  "ENTRY_ALREADY_HAVE_AN_ACCOUNT",
+                  language
+                )}
+              </Text>
+              <TouchableOpacity onPress={() => handleSignIn()}>
+                <Text
+                  style={[styles.Login, { textDecorationLine: "underline" }]}
+                >
+                  {LanguageTranslation("ENTRY_LOG_IN", language) ||
+                    "Login"}
+                </Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+
           <View style={styles?.notLA}>
             <TouchableOpacity
               style={styles.notLaFlow}
@@ -124,7 +152,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
                 style={[styles.notLaText, { textDecorationLine: "underline" }]}
               >
                 {LanguageTranslation(
-                  "ONBOARDING_NOT_AN_LA_RESIDENT",
+                  "ENTRY_NOT_AN_LA_RESIDENT",
                   language
                 ) || "Don't live in LA ?"}
               </Text>

@@ -20,6 +20,9 @@ export default {
   gradient_search_field:"#1977F37D",
   login_gradient:'#6FA995D1',
   login_gradient_2:'#6FB1EF',
+  get_started_gradient_1:"#078F66",
+  get_started_gradient_2:"#43B8EA",
+  get_started_gradient_3:"#EB7F65",
   // Defined by figma
   lowContrastGround800: "#354C4B",
   midGreen: "#5F8785",
