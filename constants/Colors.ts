@@ -23,6 +23,8 @@ export default {
   get_started_gradient_1:"#078F66",
   get_started_gradient_2:"#43B8EA",
   get_started_gradient_3:"#EB7F65",
+  welcome_gradient:"#B5E3F7",
+  welcome_gradient_2:"#E5F1D6",
   // Defined by figma
   lowContrastGround800: "#354C4B",
   midGreen: "#5F8785",

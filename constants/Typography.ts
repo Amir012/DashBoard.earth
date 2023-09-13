@@ -140,6 +140,21 @@ export default {
     fontFamily: "Lato_400Regular",
     lineHeight: 17,
   },
+  gilroy_semibold:{
+    fontSize: 16,
+    fontFamily: "gilroy-semibold",
+    lineHeight: 20,
+  },
+  gilroy_medium:{
+    fontSize: 15,
+    fontFamily: "gilroy-medium",
+    lineHeight: 21,
+  },
+  gilroy_medium2:{
+    fontSize: 16,
+    fontFamily: "gilroy-medium",
+    lineHeight: 16,
+  },
   memberNumbers: {
     fontSize: 21,
     fontFamily: "karla-bold",

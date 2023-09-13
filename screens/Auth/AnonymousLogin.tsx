@@ -105,7 +105,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
             >
               <TouchableOpacity
                 style={[styles.beta_button,{backgroundColor:"#FFFFFF"}]}
-                onPress={() => alert("hello")}
+                onPress={() => navigation.navigate("BetaWelcomeScreen")}
               >
                 <Image style={{height:20,width:20}} source={require('../../assets/images/DBE_Logo.png')}/>
                 <Text style={styles.getStarted_text}>
