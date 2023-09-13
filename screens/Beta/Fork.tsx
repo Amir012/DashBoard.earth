@@ -46,13 +46,14 @@ const Fork: React.FC<Props> = ({ navigation }) => {
         style={styles.fork_button_container}
       >
         <TouchableOpacity
+         onPress={()=>{navigation.navigate("YesForkScreen_1",{data:"no"})}}
           style={styles.fork_button}
 
         >
           <Text  style={styles.beta_button_text}>{LanguageTranslation("FORK_ANSWER_1", language)}</Text>
         </TouchableOpacity>
         <TouchableOpacity
-        onPress={()=>{navigation.navigate("YesForkScreen_1")}}
+        onPress={()=>{navigation.navigate("YesForkScreen_1",{data:"yes"})}}
           style={[styles.fork_button,{marginLeft:10}]}
         >
           <Text style={styles.beta_button_text}>{LanguageTranslation("FORK_ANSWER_2", language)}</Text>

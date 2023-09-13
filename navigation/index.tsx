@@ -77,6 +77,8 @@ import NeighborhoodScreen from "screens/userSettingScreen/Neighboorhood";
 import BetaWelcomeScreen from "screens/Beta/welcome";
 import Fork from "screens/Beta/Fork";
 import YesForkScreen_1 from "screens/Beta/YesButtonFork/Fork1";
+import YesForkScreen_2 from "screens/Beta/YesButtonFork/Fork2";
+import YesForkScreen_3 from "screens/Beta/YesButtonFork/Fork3";
 
 const Stack = createStackNavigator();
 const androidWriteKey = "EakT1zQn6Oz2PfaWa04q6ag2qhIy0sAx";
@@ -301,23 +303,37 @@ const RootNavigator = () => {
           headerShown: false,
         }}
       />
-            <Stack.Screen
+      <Stack.Screen
         name="BetaWelcomeScreen"
         component={BetaWelcomeScreen}
         options={{
           headerShown: false,
         }}
       />
-                  <Stack.Screen
+      <Stack.Screen
         name="Fork"
         component={Fork}
         options={{
           headerShown: false,
         }}
       />
-                        <Stack.Screen
+      <Stack.Screen
         name="YesForkScreen_1"
         component={YesForkScreen_1}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="YesForkScreen_2"
+        component={YesForkScreen_2}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="YesForkScreen_3"
+        component={YesForkScreen_3}
         options={{
           headerShown: false,
         }}
