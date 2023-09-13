@@ -56,7 +56,14 @@ export default () => ({
             "This identifier will be used to deliver personalized ads to you.",
         },
       ],      
-      "expo-build-properties",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "targetSdkVersion": 33,
+          }
+        }
+      ],
       "expo-apple-authentication",
       "@logrocket/react-native",
       [
