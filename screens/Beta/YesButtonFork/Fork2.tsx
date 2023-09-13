@@ -21,7 +21,7 @@ const YesForkScreen_2: React.FC<Props> = ({ navigation,route }) => {
       alert("hello")
     }
     else{
-      navigation.navigate("ForkScreen_3")
+      navigation.navigate("YesForkScreen_3")
     }
   }
   return (
