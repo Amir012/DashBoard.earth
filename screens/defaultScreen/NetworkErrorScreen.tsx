@@ -12,21 +12,19 @@ interface Props {
   navigation: any;
 }
 
-
 const NetworkErrorScreen: React.FC<Props> = ({ navigation }) => {
   const [loading, setLoading] = useState(false);
   NetInfo.addEventListener((state) => {
-    if (state.isConnected) {
-      reloadContanier();
+    if (state?.isConnected) {
+      reloadAsync();
     }
   });
 
   const HandlePress = () => {
     setLoading(true);
     NetInfo.fetch().then((state) => {
-      console.log(state);
       if (state.isConnected) {
-        reloadContanier();
+        reloadAsync();
         setLoading(false);
       } else {
         setLoading(false);
@@ -34,12 +32,6 @@ const NetworkErrorScreen: React.FC<Props> = ({ navigation }) => {
     });
   };
 
-  const reloadContanier = () => {
-    navigation.reset({
-      index: 0,
-      routes: [{ name: "AppAutoUpdateScreen" }],
-    });
-  }
   return (
     <Screen
       style={{

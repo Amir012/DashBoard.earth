@@ -46,7 +46,7 @@ export const styles = StyleSheet.create({
       borderRadius: 13,
       backgroundColor: "#FFFFFF",
     },
-    scroll_view:{ borderBottomWidth: 0.5,width:"90%",alignSelf:'center' },
+    scroll_view:{backgroundColor:"#253837", height: 0.8,width:"90%",alignSelf:'center' },
     empty_view:{
       height: "90%",
       justifyContent: "center",
