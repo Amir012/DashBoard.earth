@@ -416,7 +416,7 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
                   label={"Enter Last Name"}
                   inputStyle={styles.input}
                   value={
-                    lastName || userData?.getCurrentUser?.userSetting?.lastName
+                    lastName
                   }
                   onChangeText={(text) => setLastName(text)}
                 />
