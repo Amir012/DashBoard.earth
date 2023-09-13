@@ -1,0 +1,174 @@
+import { Animated, Image, Text, View } from "react-native";
+import React, { useEffect, useRef, useState } from "react";
+import { ScrollView, TouchableOpacity } from "react-native-gesture-handler";
+import { styles } from "../styles";
+import { LanguageTranslation } from "utils/LanguageData";
+import { useRecoilValue } from "recoil";
+import { LanguageData } from "services/state";
+import BackIcon from "../../../assets/svg/BackIconBeta.svg";
+import ProgressBar from "../../../assets/svg/ProgressBarBeta_4.svg";
+import NextIcon from "../../../assets/svg/NextIcon.svg";
+import Plus from "../../../assets/svg/Plus.svg";
+import Minus from "../../../assets/svg/Minus.svg";
+interface Props {
+  navigation: any;
+  route: any;
+}
+const YesForkScreen_3: React.FC<Props> = ({ navigation, route }) => {
+  const language = useRecoilValue(LanguageData);
+  const data = route?.params?.data;
+  const [text1, setText1] = useState(true);
+  const [text2, setText2] = useState(true);
+  const [text3, setText3] = useState(true);
+  const opacity1 = useRef(new Animated.Value(0)).current;
+  const opacity2 = useRef(new Animated.Value(0)).current;
+  const opacity3 = useRef(new Animated.Value(0)).current;
+  useEffect(() => {
+    // Define the animation sequence for each text block
+    const animation1 = Animated.timing(opacity1, {
+      toValue: text1 ? 0 : 1, // Toggle opacity based on text1 state
+      duration: 700, // Duration in milliseconds
+      useNativeDriver: false, // Set to true for better performance on real devices
+      
+    });
+    const animation2 = Animated.timing(opacity2, {
+        toValue: text2 ? 0 : 1,
+        duration: 700,
+        useNativeDriver: false,
+      });
+  
+      const animation3 = Animated.timing(opacity3, {
+        toValue: text3 ? 0 : 1,
+        duration: 700,
+        useNativeDriver: false,
+      });
+    Animated.parallel([animation1, animation2, animation3]).start();},[text1,text2,text3]);
+  const handleText1 = () => {
+    setText1(!text1);
+  };
+  const handleText2 = () => {
+    setText2(!text2);
+  };
+  const handleText3 = () => {
+    setText3(!text3);
+  };
+  return (
+    <ScrollView style={styles.main_container_fork3}>
+      <View style={{ marginTop: "10%", flexDirection: "row" }}>
+        <View>
+          <TouchableOpacity
+            style={styles.back_button_touch}
+            onPress={() => navigation.goBack()}
+          >
+            <BackIcon />
+          </TouchableOpacity>
+        </View>
+        <View style={styles.progrssBar}>
+          <ProgressBar width={"94%"} />
+        </View>
+      </View>
+      <View style={{ paddingVertical: 20 }}>
+        <Image
+          style={styles.ForkImage}
+          source={require("../../../assets/images/Fork_Image4.png")}
+        />
+      </View>
+      <View style={{ flex: 1 }}>
+        <Text style={[styles.fork_body, styles.main_text]}>
+          {LanguageTranslation("ONBOARDING_NO_3_HEADER", language)}
+        </Text>
+        <View style={styles.margin}>
+          <TouchableOpacity
+            style={styles.main_view}
+            onPress={() => handleText1()}
+          >
+            <Text style={styles.fork3_text1}>
+              {LanguageTranslation("ONBOARDING_NO_3_LIST_1", language)}
+            </Text>
+            {text1 === true ? (
+              <Plus style={styles.IconMargin} />
+            ) : (
+              <Minus style={styles.IconMargin} />
+            )}
+          </TouchableOpacity>
+          {text1 === false ? (
+            <Animated.View style={{ opacity: opacity1 }}><View style={styles.margin}>
+              <Text style={styles.textDisplay_1}>
+                {LanguageTranslation("ONBOARDING_NO_3_QUESTION_1", language)}
+              </Text>
+              <Text style={styles.textDisplay_2}>
+                {LanguageTranslation("ONBOARDING_NO_3_ANSWER_1", language)}
+              </Text>
+            </View>
+            </Animated.View>
+          ) : null}
+          <View style={styles.bottomLine}></View>
+        </View>
+      </View>
+      <View style={styles.margin}>
+        <TouchableOpacity
+          style={styles.main_view}
+          onPress={() => handleText2()}
+        >
+          <Text style={styles.fork3_text1}>
+            {LanguageTranslation("ONBOARDING_NO_3_LIST_2", language)}
+          </Text>
+          {text2 === true ? (
+            <Plus style={styles.IconMargin} />
+          ) : (
+            <Minus style={styles.IconMargin} />
+          )}
+        </TouchableOpacity>
+        {text2 === false ? (
+            <Animated.View style={{ opacity: opacity2 }}>
+          <View style={styles.margin}>
+            <Text style={styles.textDisplay_1}>
+              {LanguageTranslation("ONBOARDING_NO_3_QUESTION_2", language)}
+            </Text>
+            <Text style={styles.textDisplay_2}>
+              {LanguageTranslation("ONBOARDING_NO_3_ANSWER_2", language)}
+            </Text>
+          </View>
+          </Animated.View>
+        ) : null}
+        <View style={styles.bottomLine}></View>
+      </View>
+      <View style={styles.margin}>
+        <TouchableOpacity
+          style={styles.main_view}
+          onPress={() => handleText3()}
+        >
+          <Text style={styles.fork3_text1}>
+            {LanguageTranslation("ONBOARDING_NO_3_LIST_3", language)}
+          </Text>
+          {text3 === true ? (
+            <Plus style={styles.IconMargin} />
+          ) : (
+            <Minus style={styles.IconMargin} />
+          )}
+        </TouchableOpacity>
+        {text3 === false ? (
+            <Animated.View style={{ opacity: opacity3 }}>
+          <View style={styles.margin}>
+            <Text style={styles.textDisplay_2}>
+              {LanguageTranslation("ONBOARDING_NO_3_ANSWER_3", language) ||
+                "You'll often hear the terms biodegradable and compostable used interchangeably. But the differences between the two terms are key."}
+            </Text>
+          </View>
+          </Animated.View>
+        ) : null}
+        <View style={styles.bottomLine}></View>
+      </View>
+
+      <View style={{ height: 100, marginBottom: 20 }}>
+        <View style={styles.Next_button}>
+          <TouchableOpacity style={styles.next_Icon} onPress={() => {}}>
+            <NextIcon />
+          </TouchableOpacity>
+        </View>
+      </View>
+    </ScrollView>
+  );
+};
+
+export default YesForkScreen_3;

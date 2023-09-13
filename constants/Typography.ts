@@ -155,8 +155,18 @@ export default {
     fontFamily: "gilroy-semibold",
     lineHeight: 18,
   },
+  gilroy_semibold_displayText:{
+    fontSize: 14,
+    fontFamily: "gilroy-semibold",
+    lineHeight: 20,
+  },
   gilroy_medium:{
     fontSize: 15,
+    fontFamily: "gilroy-medium",
+    lineHeight: 21,
+  },
+  gilroy_medium_3:{
+    fontSize: 18,
     fontFamily: "gilroy-medium",
     lineHeight: 21,
   },
