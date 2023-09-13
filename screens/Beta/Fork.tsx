@@ -1,0 +1,66 @@
+import { Image, Text, View } from "react-native";
+import React from "react";
+import { TouchableOpacity } from "react-native-gesture-handler";
+import { styles } from "./styles";
+import { LanguageTranslation } from "utils/LanguageData";
+import { useRecoilValue } from "recoil";
+import { LanguageData } from "services/state";
+import BackIcon from "../../assets/svg/BackIconBeta.svg";
+import ProgressBar from "../../assets/svg/ProgressBarBeta_1.svg";
+interface Props {
+  navigation: any;
+}
+const Fork: React.FC<Props> = ({ navigation }) => {
+  const language = useRecoilValue(LanguageData);
+
+  return (
+    <View style={styles.main_container_fork}>
+      <View style={styles.header_container}>
+        <View>
+          <TouchableOpacity
+            style={styles.back_button_touch}
+            onPress={() => navigation.goBack()}
+          >
+            <BackIcon />
+          </TouchableOpacity>
+        </View>
+        <View style={{ justifyContent: "center", paddingLeft: "7%", flex: 1 }}>
+          <ProgressBar width={"94%"} />
+        </View>
+      </View>
+      <View style={{ paddingVertical: 20 }}>
+        <Image
+          style={{ height: 183, width: "100%", borderRadius: 12 }}
+          source={require("../../assets/images/Fork_Image.png")}
+        />
+      </View>
+      <View style={{ flex: 1 }}>
+        <Text style={[styles.list_text, styles.main_text]}>
+          {LanguageTranslation("FORK_HEADER", language)}
+        </Text>
+        <Text numberOfLines={4} style={[styles.fork_body, styles.main_text]}>
+          {LanguageTranslation("FORK_BODY", language)}
+        </Text>
+      </View>
+      <View
+        style={styles.fork_button_container}
+      >
+        <TouchableOpacity
+         onPress={()=>{navigation.navigate("YesForkScreen_1",{data:"no"})}}
+          style={styles.fork_button}
+
+        >
+          <Text  style={styles.beta_button_text}>{LanguageTranslation("FORK_ANSWER_1", language)}</Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+        onPress={()=>{navigation.navigate("YesForkScreen_1",{data:"yes"})}}
+          style={[styles.fork_button,{marginLeft:10}]}
+        >
+          <Text style={styles.beta_button_text}>{LanguageTranslation("FORK_ANSWER_2", language)}</Text>
+        </TouchableOpacity>
+      </View>
+    </View>
+  );
+};
+
+export default Fork;

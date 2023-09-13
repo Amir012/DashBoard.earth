@@ -1,7 +1,5 @@
 import {
   Image,
-  ImageBackground,
-  ListView,
   ScrollView,
   Text,
   View,
@@ -113,7 +111,7 @@ const BetaWelcomeScreen: React.FC<Props> = ({ navigation }) => {
       ))}
       <TouchableOpacity
         style={[styles.Climate_button]}
-        onPress={() => navigation.navigate("BetaWelcomeScreen")}
+        onPress={() => navigation.navigate("Fork")}
       >
         <Text style={styles.getStarted_text_beta}>
           {LanguageTranslation("WELCOME_CTA", language)}
