@@ -23,9 +23,16 @@ export const styles = StyleSheet.create({
     ...Typography.gilroy_medium,
     // ...Typography.ActionExplore
   },
+  progrssBar:{ justifyContent: "center", paddingLeft: "7%", flex: 1 },
+  ForkImage:{ height: 183, width: "100%", borderRadius: 12 },
+  next_Icon:{flex:1,justifyContent:'center'},
   fork_body: {
     ...Typography.gilroy_semibold,
     // ...Typography.ActionExplore
+  },
+  fork_body_2: {
+    ...Typography.gilroy_semibold_2,
+    paddingRight:10,
   },
   Next_button: {
     position: "absolute",

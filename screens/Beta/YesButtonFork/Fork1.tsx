@@ -1,4 +1,4 @@
-import { Image, ScrollView, Text, View } from "react-native";
+import { Image, Text, View } from "react-native";
 import React from "react";
 import { TouchableOpacity } from "react-native-gesture-handler";
 import { styles } from "../styles";
@@ -25,13 +25,13 @@ const YesForkScreen_1: React.FC<Props> = ({ navigation }) => {
             <BackIcon />
           </TouchableOpacity>
         </View>
-        <View style={{ justifyContent: "center", paddingLeft: "7%", flex: 1 }}>
+        <View style={styles.progrssBar}>
           <ProgressBar width={"94%"} />
         </View>
       </View>
       <View style={{ paddingVertical: 20 }}>
         <Image
-          style={{ height: 183, width: "100%", borderRadius: 12 }}
+          style={styles.ForkImage}
           source={require("../../../assets/images/Fork_Image2.png")}
         />
       </View>
@@ -44,12 +44,11 @@ const YesForkScreen_1: React.FC<Props> = ({ navigation }) => {
         </Text>
       </View>
       <View style={{flex:1}}>
-        
-        
         <View style={styles.Next_button}>
+            <TouchableOpacity style={styles.next_Icon}   onPress={()=>{navigation.navigate("YesForkScreen_2")}}>
             <NextIcon/>
+            </TouchableOpacity>
         </View>
-
       </View>
     </View>
   );
