@@ -248,6 +248,8 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 8,
   },
   neighborhood_scroll: {
+    width: "93%",
+    alignSelf:'center',
     backgroundColor: Colors.warmNaturalType,
   },
   emptyComponent:{
