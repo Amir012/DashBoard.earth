@@ -9,6 +9,12 @@ export const styles = StyleSheet.create({
     backgroundColor: Colors.faloralWhite,
     paddingTop: Platform.OS === "ios" ? "5%" : "3%",
   },
+  main_container_fork3: {
+    flexGrow: 1,
+    paddingHorizontal: 20,
+    backgroundColor: Colors.faloralWhite,
+    paddingTop: Platform.OS === "ios" ? "5%" : "3%",
+  },
   mainContainer: {
     flex: 1,
     backgroundColor: Colors.warmNeutralGround,
@@ -23,16 +29,40 @@ export const styles = StyleSheet.create({
     ...Typography.gilroy_medium,
     // ...Typography.ActionExplore
   },
-  progrssBar:{ justifyContent: "center", paddingLeft: "7%", flex: 1 },
-  ForkImage:{ height: 183, width: "100%", borderRadius: 12 },
-  next_Icon:{flex:1,justifyContent:'center'},
+  progrssBar: { justifyContent: "center", paddingLeft: "7%", flex: 1 },
+  ForkImage: { height: 183, width: "100%", borderRadius: 12 },
+  next_Icon: { flex: 1, justifyContent: "center" },
   fork_body: {
     ...Typography.gilroy_semibold,
     // ...Typography.ActionExplore
   },
   fork_body_2: {
     ...Typography.gilroy_semibold_2,
-    paddingRight:10,
+    paddingRight: 10,
+  },
+  fork3_text1: {
+    width: "80%",
+    ...Typography.gilroy_medium_3,
+    color: Colors.primaryGround900,
+  },
+  textDisplay_1: {
+    ...Typography.markDownH3,
+  },
+  textDisplay_2: {
+    paddingVertical: 5,
+    ...Typography.gilroy_semibold_displayText,
+  },
+  IconMargin: { marginRight: 10 },
+  bottomLine: {
+    paddingVertical: 10,
+    borderBottomWidth: 1,
+    borderBottomColor: "#E8E4D9",
+  },
+  margin: { marginTop: 10, },
+  main_view: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
   },
   Next_button: {
     position: "absolute",
@@ -43,7 +73,7 @@ export const styles = StyleSheet.create({
     justifyContent: "center",
     borderRadius: 50,
     backgroundColor: Colors.primaryGround900,
-    end: "5%",
+    end: "1%",
   },
   fork_button: {
     height: 56,
@@ -70,7 +100,8 @@ export const styles = StyleSheet.create({
   },
   beta_button_text: { ...Typography.gilroy_semibold_1 },
   main_text: {
-    marginBottom: 20,
+    marginBottom: 10,
+    paddingRight: 15,
   },
   beta_button: {
     width: "98%",

@@ -15,7 +15,6 @@ interface Props {
 const YesForkScreen_1: React.FC<Props> = ({ navigation ,route}) => {
   const language = useRecoilValue(LanguageData);
   const data=route?.params?.data
-  console.log(data)
   return (
     <View style={styles.main_container_fork}>
       <View style={{ marginTop: "10%", flexDirection: "row" }}>
