@@ -24,10 +24,15 @@ export default {
     fontFamily: "gilroy-medium",
     lineHeight: 22,
   },
+  gilroy_medium20:{
+    fontSize: 20,
+    fontFamily: "gilroy-medium",
+    lineHeight: 24,
+  },
   gilroy_medium2:{
     fontSize: 16,
     fontFamily: "gilroy-medium",
-    lineHeight: 16,
+    lineHeight: 20,
   },
   NotLA: {
     fontSize: 16,

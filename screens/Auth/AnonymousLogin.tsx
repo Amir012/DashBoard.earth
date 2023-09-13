@@ -86,8 +86,8 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
               {LanguageTranslation("ONBOARDING_WELCOME_TITLE", language) ||
                 "Climate Solutions\n for Angelenos"}
             </Text>
-            <Text style={styles.findText} numberOfLines={3}>
-              {LanguageTranslation("ONBOARDING_WELCOME_SUBTITLE", language) ||
+            <Text style={styles.findText}>
+              {LanguageTranslation("ONBOARDING_WELCOME_SUBTITLE", language)  ||
                 "Find local climate actions you can take to make LA cooler, greener, and more abundant."}
             </Text>
           </View>
