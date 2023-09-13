@@ -259,11 +259,8 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   });
 
   useEffect(() => {
-    (async () => {
-      let climate_interset: any = await AsyncStorage.getItem(
-        "climiate_interest"
-      );
-      climate_interset = JSON.parse(climate_interset);
+    if(userData){
+      let climate_interset = userData?.getCurrentUser?.userSetting?.user?.userCharacteristic?.climateInterest
       if (climate_interset?.length > 0) {
         getClimateInterest({
           variables: {
@@ -283,8 +280,8 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
           },
         });
       }
-    })();
-  }, []);
+    }
+  }, [userData]);
 
   useEffect(() => {
     (async () => {

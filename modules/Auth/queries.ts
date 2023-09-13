@@ -74,6 +74,9 @@ export const CURRENT_USER_DISPLAY_NAME = gql`
         lastName
         neighbourhood
         user{
+          userCharacteristic{
+            climateInterest
+          }
           userLocations{
             nodes{
               id
