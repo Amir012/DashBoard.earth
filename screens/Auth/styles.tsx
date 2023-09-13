@@ -505,6 +505,7 @@ export const styles = StyleSheet.create({
   },
   WelcomeText: {
     ...Typography.Headinglarge,
+    width: 343,
     textAlign: "center",
     letterSpacing:0.42,
     paddingTop: 10,
@@ -519,10 +520,11 @@ export const styles = StyleSheet.create({
   },
   findText: {
     textAlign: "center",
+    alignSelf:'center',
+    width: 298,
     color: Colors.primaryGround900,
-    ...Typography.gilroy_medium,
+    ...Typography.gilroy_medium20,
     marginTop: 35,
-    paddingHorizontal: 40,
     marginBottom: "10%",
   },
   StartedButton: {
