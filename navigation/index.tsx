@@ -315,6 +315,13 @@ const RootNavigator = () => {
           headerShown: false,
         }}
       />
+                        <Stack.Screen
+        name="YesForkScreen_1"
+        component={YesForkScreen_1}
+        options={{
+          headerShown: false,
+        }}
+      />
       <Stack.Screen
         name="DeleteConfirmationScreen"
         component={DeleteConfirmationScreen}

@@ -2,8 +2,13 @@ import Colors from "constants/Colors";
 import Typography from "constants/Typography";
 import { StyleSheet, Dimensions, Platform } from "react-native";
 export const styles = StyleSheet.create({
-  main_container: { flex: 1,backgroundColor:Colors.faloralWhite },
-  main_container_fork: { flex: 1,paddingHorizontal:20,backgroundColor:Colors.faloralWhite,paddingTop: Platform.OS === "ios" ? "5%" : "3%",},
+  main_container: { flex: 1, backgroundColor: Colors.faloralWhite },
+  main_container_fork: {
+    flex: 1,
+    paddingHorizontal: 20,
+    backgroundColor: Colors.faloralWhite,
+    paddingTop: Platform.OS === "ios" ? "5%" : "3%",
+  },
   mainContainer: {
     flex: 1,
     backgroundColor: Colors.warmNeutralGround,
@@ -22,7 +27,18 @@ export const styles = StyleSheet.create({
     ...Typography.gilroy_semibold,
     // ...Typography.ActionExplore
   },
-  fork_button:{
+  Next_button: {
+    position: "absolute",
+    bottom: "15%",
+    height: 64,
+    width: 64,
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: 50,
+    backgroundColor: Colors.primaryGround900,
+    end: "5%",
+  },
+  fork_button: {
     height: 56,
     width: 168,
     backgroundColor: "#2538371A",
@@ -30,7 +46,7 @@ export const styles = StyleSheet.create({
     alignItems: "center",
     borderRadius: 100,
   },
-  fork_button_container:{
+  fork_button_container: {
     flex: 1,
     flexDirection: "row",
     justifyContent: "space-evenly",
@@ -45,9 +61,9 @@ export const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
   },
-  beta_button_text:{...Typography.gilroy_semibold_1},
-  main_text:{
-    marginBottom:20,
+  beta_button_text: { ...Typography.gilroy_semibold_1 },
+  main_text: {
+    marginBottom: 20,
   },
   beta_button: {
     width: "98%",
@@ -167,7 +183,7 @@ export const styles = StyleSheet.create({
     alignSelf: "center",
     color: Colors.error,
   },
-  
+
   containerStyle: {
     alignItems: "center",
     backgroundColor: "transparent",
@@ -228,10 +244,11 @@ export const styles = StyleSheet.create({
     marginHorizontal: 26,
     marginTop: 50,
   },
-  sub_container:{marginTop: Platform.OS === "ios" ? "5%" : "3%",},
-  header_container: 
-    { marginTop: Platform.OS==="ios"?"10%":'12%', flexDirection: "row" }
-  ,
+  sub_container: { marginTop: Platform.OS === "ios" ? "5%" : "3%" },
+  header_container: {
+    marginTop: Platform.OS === "ios" ? "10%" : "12%",
+    flexDirection: "row",
+  },
   BinLogo: {
     marginTop: Platform.OS === "ios" ? "5%" : "3%",
     height: 176,
@@ -252,6 +269,5 @@ export const styles = StyleSheet.create({
     color: Colors.primaryGround900,
   },
 });
-
 
 export const verticalOffset = Platform.OS === "android" ? -150 : -225;
