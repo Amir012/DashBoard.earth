@@ -43,7 +43,6 @@ import {
 } from "modules/Program";
 import Colors from "constants/Colors";
 import * as Notifications from "expo-notifications";
-import NetInfo from "@react-native-community/netinfo";
 import {
   branchLinkFollowed,
   branchLinkFollowedForCustomerIO,
@@ -84,12 +83,6 @@ export const MainNavigation = ({ navigation }) => {
   );
   const setPartnerTrackAvaiable = useSetRecoilState(partnerTrackAvaiable);
   const [createMembership] = useMutation(CREATE_MEMBERSHIP_MUTATION);
-
-  NetInfo.addEventListener((state) => {
-    if (!state.isConnected) {
-      navigation.navigate("NetworkErrorScreen");
-    }
-  });
 
   const { data, error, loading } = useQuery(VERSION_CHECK, {
     fetchPolicy: "network-only",
