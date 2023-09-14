@@ -2,7 +2,8 @@ import Colors from "constants/Colors";
 import Typography from "constants/Typography";
 import { StyleSheet, Dimensions, Platform } from "react-native";
 export const styles = StyleSheet.create({
-  main_container: { flex: 1, backgroundColor: Colors.faloralWhite },
+  main_container: { flexGrow: 1, backgroundColor: Colors.faloralWhite,
+    paddingTop: Platform.OS === "ios" ? "5%" : "3%",},
   main_container_fork: {
     flex: 1,
     paddingHorizontal: 20,
@@ -29,10 +30,16 @@ export const styles = StyleSheet.create({
     ...Typography.gilroy_medium,
     // ...Typography.ActionExplore
   },
+  list_text_fork_heading: {
+    ...Typography.gilroy_medium_fork_heading,
+
+  },
   progrssBar: { justifyContent: "center", paddingLeft: "7%", flex: 1 },
   ForkImage: { height: 183, width: "100%", borderRadius: 12 },
   next_Icon: { flex: 1, justifyContent: "center" },
   fork_body: {
+    height:200,
+    width:"100%",
     ...Typography.gilroy_semibold28,
     // ...Typography.ActionExplore
   },
@@ -75,6 +82,18 @@ export const styles = StyleSheet.create({
     backgroundColor: Colors.primaryGround900,
     end: "1%",
   },
+  Next_button_fork3: {
+    position: "absolute",
+    bottom: "1%",
+    marginBottom:2,
+    height: 64,
+    width: 64,
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: 50,
+    backgroundColor: Colors.primaryGround900,
+    end: "3%",
+  },
   fork_button: {
     height: 56,
     width: 168,
@@ -84,12 +103,14 @@ export const styles = StyleSheet.create({
     borderRadius: 100,
   },
   fork_button_container: {
+    marginTop:50,
     flex: 1,
     flexDirection: "row",
     justifyContent: "space-evenly",
   },
   Climate_button: {
-    marginVertical: 15,
+    marginTop:10,
+    marginBottom:30,
     width: "85%",
     borderRadius: 30,
     height: 56,
@@ -103,8 +124,9 @@ export const styles = StyleSheet.create({
     marginBottom: 10,
     paddingRight: 15,
   },
+  text_main_container:{ paddingVertical: 30 },
   beta_button: {
-    width: "98%",
+    width: "94%",
     borderRadius: 30,
     backgroundColor: "#FFFFFFE5",
     height: 45,
@@ -295,9 +317,9 @@ export const styles = StyleSheet.create({
     alignSelf: "center",
   },
   textView: {
-    marginTop: "5%",
+    marginTop: 41,
     paddingHorizontal: 20,
-    marginBottom: 15,
+    marginBottom: 32,
   },
   beta_welcome_header: {
     ...Typography.markDownH1,

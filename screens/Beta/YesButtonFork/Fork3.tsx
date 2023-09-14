@@ -10,6 +10,8 @@ import ProgressBar from "../../../assets/svg/ProgressBarBeta_4.svg";
 import NextIcon from "../../../assets/svg/NextIcon.svg";
 import Plus from "../../../assets/svg/Plus.svg";
 import Minus from "../../../assets/svg/Minus.svg";
+import Colors from "constants/Colors";
+import { transparent } from "react-native-paper/lib/typescript/styles/colors";
 interface Props {
   navigation: any;
   route: any;
@@ -53,7 +55,9 @@ const YesForkScreen_3: React.FC<Props> = ({ navigation, route }) => {
     setText3(!text3);
   };
   return (
-    <ScrollView style={styles.main_container_fork3}>
+<View style={{flexGrow: 1,
+    backgroundColor: Colors.faloralWhite,}}>
+<ScrollView style={styles.main_container_fork3}>
       <View style={{ marginTop: "10%", flexDirection: "row" }}>
         <View>
           <TouchableOpacity
@@ -67,13 +71,13 @@ const YesForkScreen_3: React.FC<Props> = ({ navigation, route }) => {
           <ProgressBar width={"94%"} />
         </View>
       </View>
-      <View style={{ paddingVertical: 20 }}>
+      <View style={styles.text_main_container}>
         <Image
           style={styles.ForkImage}
           source={require("../../../assets/images/Fork_Image4.png")}
         />
       </View>
-      <View style={{ flex: 1 }}>
+      <View style={{ flex: 1,marginTop:10 }}>
         <Text style={[styles.fork_body, styles.main_text]}>
           {LanguageTranslation("ONBOARDING_NO_3_HEADER", language)}
         </Text>
@@ -159,15 +163,15 @@ const YesForkScreen_3: React.FC<Props> = ({ navigation, route }) => {
         ) : null}
         <View style={styles.bottomLine}></View>
       </View>
-
-      <View style={{ height: 100, marginBottom: 20 }}>
-        <View style={styles.Next_button}>
+    </ScrollView>
+    <View style={{ marginBottom: 10,flex:1 }}>
+        <View style={styles.Next_button_fork3}>
           <TouchableOpacity style={styles.next_Icon} onPress={() => {}}>
             <NextIcon />
           </TouchableOpacity>
         </View>
       </View>
-    </ScrollView>
+</View>
   );
 };
 

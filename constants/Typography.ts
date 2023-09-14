@@ -24,6 +24,11 @@ export default {
     fontFamily: "gilroy-medium",
     lineHeight: 22,
   },
+  gilroy_medium_fork_heading:{
+    fontSize: 18,
+    fontFamily: "gilroy-medium",
+    lineHeight: 25,
+  },
   gilroy_medium20:{
     fontSize: 20,
     fontFamily: "gilroy-medium",
