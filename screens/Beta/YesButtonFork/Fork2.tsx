@@ -18,7 +18,7 @@ const YesForkScreen_2: React.FC<Props> = ({ navigation,route }) => {
   const handleNavigation=()=>{
     if(data==="yes"){
       // navigation.navigate("")
-      alert("hello")
+      // alert("hello")
     }
     else{
       navigation.navigate("YesForkScreen_3")

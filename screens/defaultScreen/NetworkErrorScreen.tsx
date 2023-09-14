@@ -15,7 +15,7 @@ interface Props {
 const NetworkErrorScreen: React.FC<Props> = ({ navigation }) => {
   const [loading, setLoading] = useState(false);
   NetInfo.addEventListener((state) => {
-    if (state.isConnected) {
+    if (state?.isConnected) {
       reloadAsync();
     }
   });
@@ -31,6 +31,7 @@ const NetworkErrorScreen: React.FC<Props> = ({ navigation }) => {
       }
     });
   };
+
   return (
     <Screen
       style={{

@@ -43,10 +43,9 @@ import {
 } from "modules/Program";
 import Colors from "constants/Colors";
 import * as Notifications from "expo-notifications";
-import NetInfo from "@react-native-community/netinfo";
 import {
   branchLinkFollowed,
-  branchLinkFollowedAnonymous,
+  branchLinkFollowedForCustomerIO,
 } from "screens/Auth/component/AnalyticsFunction";
 import { useSegment } from "hooks/useSegment";
 import SignUpSocialScreen from "screens/Auth/SignUpSocialScreen";
@@ -84,12 +83,6 @@ export const MainNavigation = ({ navigation }) => {
   );
   const setPartnerTrackAvaiable = useSetRecoilState(partnerTrackAvaiable);
   const [createMembership] = useMutation(CREATE_MEMBERSHIP_MUTATION);
-
-  NetInfo.addEventListener((state) => {
-    if (!state.isConnected) {
-      navigation.navigate("NetworkErrorScreen");
-    }
-  });
 
   const { data, error, loading } = useQuery(VERSION_CHECK, {
     fetchPolicy: "network-only",
@@ -148,13 +141,17 @@ export const MainNavigation = ({ navigation }) => {
       ({ notification }) => {
         if (Platform.OS === "android") {
           setActionDetailOpen(false);
-          setPreviousScreen(notification?.request?.trigger?.remoteMessage?.data?.link);
+          setPreviousScreen(
+            notification?.request?.trigger?.remoteMessage?.data?.link
+          );
           Linking.openURL(
             notification?.request?.trigger?.remoteMessage?.data?.link
           );
         } else {
           setActionDetailOpen(false);
-          setPreviousScreen(notification?.request?.trigger?.payload?.CIO?.push?.link);
+          setPreviousScreen(
+            notification?.request?.trigger?.payload?.CIO?.push?.link
+          );
           Linking.openURL(
             notification?.request?.trigger?.payload?.CIO?.push?.link
           );
@@ -268,7 +265,6 @@ export const MainNavigation = ({ navigation }) => {
               lastNotificationResponse?.notification?.request?.trigger
                 ?.remoteMessage?.data?.link
             ) {
-
               setActionDetailOpen(false);
               getBranchLink(
                 lastNotificationResponse?.notification?.request?.trigger
@@ -326,62 +322,27 @@ export const MainNavigation = ({ navigation }) => {
         })();
       }
       if (ParamsList?.link) {
-        if (token) {
+        if (token && userId) {
           getBranchLink(ParamsList?.link);
         }
-        setBranchParams(null);
+        if(!userId){
+          setBranchParams(ParamsList);
+        }
       } else {
         setBranchParams(ParamsList);
       }
-      // if(ParamsList.orgHomePage || ParamsList.trackId){
-      //         alert(
-      //   "~channel : " +
-      //     ParamsList["~channel"] +
-      //     "\n" +
-      //     "~feature : " +
-      //     ParamsList["~feature"] +
-      //     "\n" +
-      //     "~tags : " +
-      //     ParamsList["~tags"] +
-      //     "\n" +
-      //     "~campaign : " +
-      //     ParamsList["~campaign"] +
-      //     "\n" +
-      //     "~creation_source : " +
-      //     ParamsList["~creation_source"] +
-      //     "\n" +
-      //     "~referring_link : " +
-      //     ParamsList["~referring_link"] +
-      //     "\n" +
-      //     "+is_first_session : " +
-      //     ParamsList["+is_first_session"] +
-      //     "\n" +
-      //     "+clicked_branch_link : " +
-      //     ParamsList["+clicked_branch_link"] +
-      //     "\n" +
-      //     "~id : " +
-      //     ParamsList["~id"] +
-      //     "\n" +
-      //     "+referrer : " +
-      //     ParamsList["+referrer"] +
-      //     "\n\n" +
-      //     JSON.stringify(ParamsList)
-      // );
-      // }
       if (ParamsList?.userObject && global.friend_referer === false) {
         global.friend_referer = true;
         callBranchWithoutVariable("branch_referer", ParamsList?.userObject);
       }
-
-      if (!userId && global?.pathLinkFollowed === false) {
-        if (
-          ParamsList?.link ||
-          ParamsList?.orgHomePage ||
-          ParamsList?.trackId
-        ) {
-          global.pathLinkFollowed = true;
-          branchLinkFollowedAnonymous(ParamsList, Segment);
-        }
+      if (
+        !userId &&
+        global?.pathLinkFollowed === false &&
+        ParamsList["+clicked_branch_link"] === true
+      ) {
+        global.pathLinkFollowed = true;
+        global.pathLinkFollowedForCustomerIO = true;
+        branchLinkFollowed(ParamsList);
       }
 
       if (ParamsList?.data?.orgId || ParamsList?.orgId) {
@@ -460,16 +421,22 @@ export const MainNavigation = ({ navigation }) => {
       );
       (async () => {
         const userId: any = await AsyncStorage.getItem("USER_ID");
-        if (userId && !global?.pathLinkFollowed) {
-          let ParamsList: any = await Branch.getLatestReferringParams();
+        let ParamsList: any = await Branch.getLatestReferringParams();
+        if (
+          userId &&
+          global?.pathLinkFollowed === false &&
+          ParamsList["+clicked_branch_link"] === true
+        ) {
+          global.pathLinkFollowedForCustomerIO = false;
           global.pathLinkFollowed = true;
-            branchLinkFollowed(
-              ParamsList,
-              userId,
-              userEmail?.getCurrentUser?.userSetting?.user?.emailsByOwnerId
-                ?.nodes[0]?.email,
-              Segment
-            );
+          branchLinkFollowed(ParamsList);
+          branchLinkFollowedForCustomerIO(
+            ParamsList,
+            userId,
+            userEmail?.getCurrentUser?.userSetting?.user?.emailsByOwnerId
+              ?.nodes[0]?.email,
+            Segment
+          );
         }
       })();
     }
@@ -513,7 +480,7 @@ export const MainNavigation = ({ navigation }) => {
   };
 
   const navigteToSignUp = () => {
-    let  data = {};
+    let data = {};
     navigation.navigate("SignUp", { alreadyAccount: true, data: data });
   };
 

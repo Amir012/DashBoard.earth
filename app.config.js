@@ -56,7 +56,14 @@ export default () => ({
             "This identifier will be used to deliver personalized ads to you.",
         },
       ],      
-      "expo-build-properties",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "targetSdkVersion": 33,
+          }
+        }
+      ],
       "expo-apple-authentication",
       "@logrocket/react-native",
       [
@@ -75,7 +82,7 @@ export default () => ({
     splash: {
       image: "./assets/images/splash.png",
       resizeMode: "contain",
-      backgroundColor: "#D3E2E2",
+      backgroundColor: "#fffdf5",
     },
     extra: {
       API_URL: process.env.API_URL ?? "https://api.dbe.la/graphql",
