@@ -30,13 +30,13 @@ const YesForkScreen_1: React.FC<Props> = ({ navigation ,route}) => {
           <ProgressBar width={"94%"} />
         </View>
       </View>
-      <View style={{ paddingVertical: 20 }}>
+      <View style={styles.text_main_container}>
         <Image
           style={styles.ForkImage}
           source={require("../../../assets/images/Fork_Image2.png")}
         />
       </View>
-      <View style={{ flex: 1}}>
+      <View style={{ flex: 1,marginTop:10}}>
         <Text style={[styles.list_text, styles.main_text]}>
           {data==="yes"? LanguageTranslation("ONBOARDING_YES_1_HEADER", language):LanguageTranslation("ONBOARDING_NO_1_HEADER",language)}
         </Text>

@@ -109,6 +109,7 @@ const BetaWelcomeScreen: React.FC<Props> = ({ navigation }) => {
           </View>
         </View>
       ))}
+      <View style={{flex:1,paddingVertical:20}}>
       <TouchableOpacity
         style={[styles.Climate_button]}
         onPress={() => navigation.navigate("Fork")}
@@ -117,6 +118,7 @@ const BetaWelcomeScreen: React.FC<Props> = ({ navigation }) => {
           {LanguageTranslation("WELCOME_CTA", language)}
         </Text>
       </TouchableOpacity>
+      </View>
     </ScrollView>
   );
 };

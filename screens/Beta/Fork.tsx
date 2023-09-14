@@ -28,17 +28,17 @@ const Fork: React.FC<Props> = ({ navigation }) => {
           <ProgressBar width={"94%"} />
         </View>
       </View>
-      <View style={{ paddingVertical: 20 }}>
+      <View style={styles.text_main_container}>
         <Image
           style={{ height: 183, width: "100%", borderRadius: 12 }}
           source={require("../../assets/images/Fork_Image.png")}
         />
       </View>
-      <View style={{ flex: 1 }}>
-        <Text style={[styles.list_text, styles.main_text]}>
+      <View style={{ flex: 1,marginTop:10 }}>
+        <Text style={[styles.list_text_fork_heading, styles.main_text]}>
           {LanguageTranslation("FORK_HEADER", language)}
         </Text>
-        <Text numberOfLines={4} style={[styles.fork_body, styles.main_text]}>
+        <Text style={[styles.fork_body, styles.main_text]}>
           {LanguageTranslation("FORK_BODY", language)}
         </Text>
       </View>
@@ -48,9 +48,8 @@ const Fork: React.FC<Props> = ({ navigation }) => {
         <TouchableOpacity
          onPress={()=>{navigation.navigate("YesForkScreen_1",{data:"no"})}}
           style={styles.fork_button}
-
         >
-          <Text  style={styles.beta_button_text}>{LanguageTranslation("FORK_ANSWER_1", language)}</Text>
+          <Text style={styles.beta_button_text}>{LanguageTranslation("FORK_ANSWER_1", language)}</Text>
         </TouchableOpacity>
         <TouchableOpacity
         onPress={()=>{navigation.navigate("YesForkScreen_1",{data:"yes"})}}
