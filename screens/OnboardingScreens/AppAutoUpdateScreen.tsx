@@ -5,8 +5,15 @@ import { fetchUpdateAsync, reloadAsync } from "expo-updates";
 import { ProgressBar } from "react-native-paper";
 import SplashImage from "assets/svg/splash_image.svg";
 import * as Updates from "expo-updates";
+import NetInfo from "@react-native-community/netinfo";
 
 const AppAutoUpdateScreen = ({navigation}) => {
+  NetInfo.addEventListener((state) => {
+    if (!state.isConnected) {
+      navigation.navigate("NetworkErrorScreen");
+    }
+  });
+
   const [progress, setProgress] = useState(0);
   useEffect(() => {
     const timer = setInterval(() => {
@@ -64,12 +71,12 @@ const AppAutoUpdateScreen = ({navigation}) => {
       >
         <SplashImage />
       </View>
-      <View style={{ position: "absolute", bottom: "10%", start: "25%" }}>
+      <View style={{ position: "absolute", bottom: "10%", alignSelf: 'center'}}>
         <ProgressBar
           progress={progress}
           color={Colors.BottomGreen} // You can change the color as needed
           style={{
-            width: 200,
+            width: 317,
             height: 10,
             borderRadius: 10,
             borderColor: "black",

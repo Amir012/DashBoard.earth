@@ -180,7 +180,7 @@ export const styles = StyleSheet.create({
     color: Colors.primaryGround900,
   },
   headerTextSignUp: {
-    ...Typography.markDownText,
+    ...Typography.gilroy_medium2,
     alignSelf: "center",
     marginVertical: 20,
     paddingHorizontal: 40,
@@ -518,6 +518,7 @@ export const styles = StyleSheet.create({
   },
   WelcomeText: {
     ...Typography.Headinglarge,
+    width: 343,
     textAlign: "center",
     letterSpacing: 0.42,
     paddingTop: 10,
@@ -532,10 +533,11 @@ export const styles = StyleSheet.create({
   },
   findText: {
     textAlign: "center",
+    alignSelf:'center',
+    width: 298,
     color: Colors.primaryGround900,
-    ...Typography.markDownH2,
-    marginTop: 20,
-    paddingHorizontal: 30,
+    ...Typography.gilroy_medium20,
+    marginTop: 25,
     marginBottom: "10%",
   },
   StartedButton: {
@@ -848,7 +850,7 @@ export const userIntrestStyle = StyleSheet.create({
     color: Colors.mainlyGreen,
   },
   subHeading: {
-    ...Typography.markDownText,
+    ...Typography.gilroy_medium2,
     marginVertical: 10,
     color: Colors.mainlyGreen,
   },
@@ -869,9 +871,7 @@ export const userIntrestStyle = StyleSheet.create({
   userIntrestText: {
     textAlign: "center",
     paddingHorizontal: 10,
-    fontSize: 16,
-    fontFamily: "gilroy-bold",
-    lineHeight: 17,
+    ...Typography.gilroy_semibold,
     color: Colors.mainlyGreen,
   },
 });

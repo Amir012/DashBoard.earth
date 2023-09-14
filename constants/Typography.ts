@@ -14,9 +14,29 @@ export default {
     fontFamily: "gilroy-bold",
     lineHeight: 17,
   },
+  gilroy_semibold:{
+    fontSize: 16,
+    fontFamily: "gilroy-semibold",
+    lineHeight: 20,
+  },
+  gilroy_medium:{
+    fontSize: 16,
+    fontFamily: "gilroy-medium",
+    lineHeight: 22,
+  },
+  gilroy_medium20:{
+    fontSize: 20,
+    fontFamily: "gilroy-medium",
+    lineHeight: 24,
+  },
+  gilroy_medium2:{
+    fontSize: 16,
+    fontFamily: "gilroy-medium",
+    lineHeight: 20,
+  },
   NotLA: {
     fontSize: 16,
-    fontFamily: "gilroy-bold",
+    fontFamily: "gilroy",
     lineHeight: 20,
   },
   markDownText: {
@@ -140,7 +160,7 @@ export default {
     fontFamily: "Lato_400Regular",
     lineHeight: 17,
   },
-  gilroy_semibold:{
+  gilroy_semibold28:{
     fontSize: 28,
     fontFamily: "gilroy-semibold",
     lineHeight: 33,

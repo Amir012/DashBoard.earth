@@ -33,7 +33,7 @@ export const styles = StyleSheet.create({
   ForkImage: { height: 183, width: "100%", borderRadius: 12 },
   next_Icon: { flex: 1, justifyContent: "center" },
   fork_body: {
-    ...Typography.gilroy_semibold,
+    ...Typography.gilroy_semibold28,
     // ...Typography.ActionExplore
   },
   fork_body_2: {
