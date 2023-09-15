@@ -19,6 +19,11 @@ export default {
     fontFamily: "gilroy-semibold",
     lineHeight: 20,
   },
+  dropdownText_deading:{
+    fontSize: 18,
+    fontFamily: "gilroy-semibold",
+    lineHeight: 21,
+  },
   gilroy_medium:{
     fontSize: 16,
     fontFamily: "gilroy-medium",
@@ -372,9 +377,9 @@ export default {
     lineHeight: 36,
   },
   Description: {
-    fontSize: 17,
+    fontSize: 18,
     fontFamily: "gilroy-bold",
-    lineHeight: 17,
+    lineHeight: 18,
   },
   HeadinglargeIndividual: {
     fontSize: 35,

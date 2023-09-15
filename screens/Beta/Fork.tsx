@@ -34,7 +34,7 @@ const Fork: React.FC<Props> = ({ navigation }) => {
           source={require("../../assets/images/Fork_Image.png")}
         />
       </View>
-      <View style={{ flex: 1,marginTop:10 }}>
+      <View style={{marginTop:10 }}>
         <Text style={[styles.list_text_fork_heading, styles.main_text]}>
           {LanguageTranslation("FORK_HEADER", language)}
         </Text>

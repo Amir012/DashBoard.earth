@@ -109,7 +109,7 @@ const BetaWelcomeScreen: React.FC<Props> = ({ navigation }) => {
           </View>
         </View>
       ))}
-      <View style={{flex:1,paddingVertical:20}}>
+      <View style={{flex:1,paddingVertical:30}}>
       <TouchableOpacity
         style={[styles.Climate_button]}
         onPress={() => navigation.navigate("Fork")}
