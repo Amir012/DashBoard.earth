@@ -26,6 +26,7 @@ export default {
   welcome_gradient:"#B5E3F7",
   welcome_gradient_2:"#E5F1D6",
   // Defined by figma
+  border_color:'#D6D3C8',
   lowContrastGround800: "#354C4B",
   midGreen: "#5F8785",
   lightGround400: "#A6BEBD",
