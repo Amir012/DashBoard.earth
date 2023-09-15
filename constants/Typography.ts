@@ -190,6 +190,11 @@ export default {
     fontFamily: "gilroy-medium",
     lineHeight: 21,
   },
+  Beta_terms_condidtion:{
+    fontSize: 12,
+    fontFamily: "gilroy-medium",
+    lineHeight: 16,
+  },
   gilroy_medium_3:{
     fontSize: 18,
     fontFamily: "gilroy-medium",

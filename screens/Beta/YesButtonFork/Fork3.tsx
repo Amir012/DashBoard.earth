@@ -56,7 +56,7 @@ const YesForkScreen_3: React.FC<Props> = ({ navigation, route }) => {
   };
   return (
 <View style={{flexGrow: 1,
-    backgroundColor: Colors.faloralWhite,}}>
+    backgroundColor: Colors.white,}}>
 <ScrollView style={styles.main_container_fork3}>
       <View style={{ marginTop: "10%", flexDirection: "row" }}>
         <View>
@@ -166,7 +166,7 @@ const YesForkScreen_3: React.FC<Props> = ({ navigation, route }) => {
     </ScrollView>
     <View style={{ marginBottom: 10,flex:1 }}>
         <View style={styles.Next_button_fork3}>
-          <TouchableOpacity style={styles.next_Icon} onPress={() => {}}>
+          <TouchableOpacity style={styles.next_Icon} onPress={() => {navigation.navigate("BetaSocialSignUp")}}>
             <NextIcon />
           </TouchableOpacity>
         </View>

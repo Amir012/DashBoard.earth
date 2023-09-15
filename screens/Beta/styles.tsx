@@ -2,12 +2,12 @@ import Colors from "constants/Colors";
 import Typography from "constants/Typography";
 import { StyleSheet, Dimensions, Platform } from "react-native";
 export const styles = StyleSheet.create({
-  main_container: { flexGrow: 1, backgroundColor: Colors.faloralWhite,
+  main_container: { flexGrow: 1, backgroundColor: Colors.white,
     paddingTop: Platform.OS === "ios" ? "5%" : "3%",},
   main_container_fork: {
     flex: 1,
     paddingHorizontal: 20,
-    backgroundColor: Colors.faloralWhite,
+    backgroundColor: Colors.white,
     paddingTop: Platform.OS === "ios" ? "5%" : "3%",
   },
   main_container_fork3: {
@@ -18,7 +18,7 @@ export const styles = StyleSheet.create({
   },
   mainContainer: {
     flex: 1,
-    backgroundColor: Colors.warmNeutralGround,
+    backgroundColor: Colors.white,
     paddingTop: Platform.OS === "ios" ? "5%" : "3%",
   },
   SignIncontainer: {
@@ -28,7 +28,14 @@ export const styles = StyleSheet.create({
   },
   list_text: {
     ...Typography.gilroy_medium,
-    // ...Typography.ActionExplore
+  },
+  termsCondition_view:{
+    flex:1,
+  },
+  termsCondition_sub_view:{
+    position:'absolute',
+    bottom:"20%",
+    alignSelf:'center',
   },
   list_text_fork_heading: {
     ...Typography.gilroy_medium_fork_heading,
@@ -203,6 +210,39 @@ export const styles = StyleSheet.create({
     justifyContent: "center",
     alignSelf: "center",
     marginBottom: 12,
+  },
+  buttonSocialLoginStyleSignUp: {
+    alignSelf: "center",
+    height: "100%",
+    width: "100%",
+    borderRadius: 30,
+    borderWidth:1,
+    justifyContent: "center",
+    borderColor:Colors.border_color,
+    backgroundColor: Colors.white,
+  },
+  buttonTextSocial: {
+    fontSize: 18,
+    fontFamily: "gilroy-bold",
+    lineHeight: 18,
+    marginHorizontal: 20,
+    color: Colors.primaryGround900,
+  },
+  SignUp_Heading:{
+    alignSelf:'center',
+    ...Typography.gilroy_semibold_2,
+    textAlign:"center",
+    marginBottom:"7%",
+  },
+  buttonTextSocialApple: {
+    fontSize: 18,
+    fontFamily: "gilroy-bold",
+    lineHeight: 18,
+    marginHorizontal: 10,
+    color: Colors.primaryGround900,
+  },
+  LaSignupTermText1:{
+    ...Typography.Beta_terms_condidtion,
   },
   Main_Logo: {
     height: 65,
