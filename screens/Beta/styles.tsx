@@ -28,7 +28,6 @@ export const styles = StyleSheet.create({
   },
   list_text: {
     ...Typography.gilroy_medium,
-    // ...Typography.ActionExplore
   },
   list_text_fork_heading: {
     ...Typography.gilroy_medium_fork_heading,
@@ -38,10 +37,13 @@ export const styles = StyleSheet.create({
   ForkImage: { height: 183, width: "100%", borderRadius: 12 },
   next_Icon: { flex: 1, justifyContent: "center" },
   fork_body: {
-    height:200,
+    height:170,
     width:"100%",
     ...Typography.gilroy_semibold28,
-    // ...Typography.ActionExplore
+  },
+  fork_body_3: {
+    width:"100%",
+    ...Typography.gilroy_semibold28,
   },
   fork_body_2: {
     ...Typography.gilroy_semibold_2,
@@ -49,7 +51,7 @@ export const styles = StyleSheet.create({
   },
   fork3_text1: {
     width: "80%",
-    ...Typography.gilroy_medium_3,
+    ...Typography.dropdownText_deading,
     color: Colors.primaryGround900,
   },
   textDisplay_1: {
@@ -84,15 +86,14 @@ export const styles = StyleSheet.create({
   },
   Next_button_fork3: {
     position: "absolute",
-    bottom: "1%",
-    marginBottom:2,
+    bottom: "4%",
     height: 64,
     width: 64,
     alignItems: "center",
     justifyContent: "center",
     borderRadius: 50,
     backgroundColor: Colors.primaryGround900,
-    end: "3%",
+    end: "6%",
   },
   fork_button: {
     height: 56,
@@ -103,8 +104,7 @@ export const styles = StyleSheet.create({
     borderRadius: 100,
   },
   fork_button_container: {
-    marginTop:50,
-    flex: 1,
+    marginTop:30,
     flexDirection: "row",
     justifyContent: "space-evenly",
   },
@@ -119,7 +119,7 @@ export const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
   },
-  beta_button_text: { ...Typography.gilroy_semibold_1 },
+  beta_button_text: { ...Typography.Actiontitles },
   main_text: {
     marginBottom: 10,
     paddingRight: 15,
@@ -310,7 +310,7 @@ export const styles = StyleSheet.create({
     flexDirection: "row",
   },
   BinLogo: {
-    marginTop: Platform.OS === "ios" ? "5%" : "3%",
+    marginTop: Platform.OS === "ios" ? "8%" : "5%",
     height: 176,
     width: 176,
     justifyContent: "center",

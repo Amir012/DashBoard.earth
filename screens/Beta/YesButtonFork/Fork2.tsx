@@ -49,7 +49,7 @@ const YesForkScreen_2: React.FC<Props> = ({ navigation,route }) => {
         <Text style={[styles.fork_body_2, styles.main_text]}>
           {data=== "yes" ?LanguageTranslation("ONBOARDING_YES_2_BODY_P1", language):LanguageTranslation("ONBOARDING_NO_BODY_1",language)}
         </Text>
-        <Text numberOfLines={4} style={[styles.fork_body_2, styles.main_text]}>
+        <Text  style={[styles.fork_body_2, styles.main_text]}>
           {data==="yes"?LanguageTranslation("ONBOARDING_YES_2_BODY_P2", language):LanguageTranslation("ONBOARDING_NO_BODY_2",language)}
         </Text>
       </View>
