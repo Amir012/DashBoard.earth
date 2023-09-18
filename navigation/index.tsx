@@ -80,6 +80,7 @@ import YesForkScreen_1 from "screens/Beta/YesButtonFork/Fork1";
 import YesForkScreen_2 from "screens/Beta/YesButtonFork/Fork2";
 import YesForkScreen_3 from "screens/Beta/YesButtonFork/Fork3";
 import BetaSocialSignUp from "screens/Beta/BetaSocialSIgnUpScreen";
+import SignUpBeta from "screens/Beta/SignUpBeta";
 
 const Stack = createStackNavigator();
 const androidWriteKey = "EakT1zQn6Oz2PfaWa04q6ag2qhIy0sAx";
@@ -321,6 +322,13 @@ const RootNavigator = () => {
       <Stack.Screen
         name="YesForkScreen_1"
         component={YesForkScreen_1}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="SignUpBeta"
+        component={SignUpBeta}
         options={{
           headerShown: false,
         }}

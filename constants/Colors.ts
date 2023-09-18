@@ -59,6 +59,7 @@ export default {
   primaryGround900: "#253837",
   warmNeutralGround: "#FFFDF5",
   warmNaturalType: "#FAF6EA",
+  betaInput:"#2538374D",
   waterGreen: "#C9EBD4",
   boldBlue: "#3A3AA5",
   techNotes: "#3733EB",

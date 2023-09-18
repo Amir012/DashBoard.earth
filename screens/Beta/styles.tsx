@@ -2,8 +2,11 @@ import Colors from "constants/Colors";
 import Typography from "constants/Typography";
 import { StyleSheet, Dimensions, Platform } from "react-native";
 export const styles = StyleSheet.create({
-  main_container: { flexGrow: 1, backgroundColor: Colors.white,
-    paddingTop: Platform.OS === "ios" ? "5%" : "3%",},
+  main_container: {
+    flexGrow: 1,
+    backgroundColor: Colors.white,
+    paddingTop: Platform.OS === "ios" ? "5%" : "3%",
+  },
   main_container_fork: {
     flex: 1,
     paddingHorizontal: 20,
@@ -15,6 +18,33 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 20,
     backgroundColor: Colors.faloralWhite,
     paddingTop: Platform.OS === "ios" ? "5%" : "3%",
+  },
+  LaSignupTitle: {
+    paddingHorizontal: 25,
+    paddingTop: 50,
+    paddingBottom: 20,
+    ...Typography.HomeScreen_heading,
+  },
+  InputField: {
+    borderWidth: 1,
+    height: 48,
+    borderRadius: 8,
+    paddingLeft: 12,
+    paddingBottom: 8,
+    marginBottom: 10,
+    color: Colors.primaryGround900,
+  },
+  LaSignupButton: {
+    marginHorizontal: 26,
+    height:56,
+    backgroundColor: Colors.primaryGround900,
+    width: "88%",
+    position: "absolute",
+    bottom:"15%"
+  },
+  LaSignupButtonText: {
+    ...Typography.Timestamp,
+    color: Colors.white,
   },
   mainContainer: {
     flex: 1,
@@ -29,29 +59,27 @@ export const styles = StyleSheet.create({
   list_text: {
     ...Typography.gilroy_medium,
   },
-  termsCondition_view:{
-    flex:1,
+  termsCondition_view: {
+    flex: 1,
   },
-  termsCondition_sub_view:{
-    position:'absolute',
-    bottom:"20%",
-    alignSelf:'center',
-
+  termsCondition_sub_view: {
+    position: "absolute",
+    bottom: "20%",
+    alignSelf: "center",
   },
   list_text_fork_heading: {
     ...Typography.gilroy_medium_fork_heading,
-
   },
   progrssBar: { justifyContent: "center", paddingLeft: "7%", flex: 1 },
   ForkImage: { height: 183, width: "100%", borderRadius: 12 },
   next_Icon: { flex: 1, justifyContent: "center" },
   fork_body: {
-    height:170,
-    width:"100%",
+    height: 170,
+    width: "100%",
     ...Typography.gilroy_semibold28,
   },
   fork_body_3: {
-    width:"100%",
+    width: "100%",
     ...Typography.gilroy_semibold28,
   },
   fork_body_2: {
@@ -76,7 +104,7 @@ export const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: "#E8E4D9",
   },
-  margin: { marginTop: 10, },
+  margin: { marginTop: 10 },
   main_view: {
     flexDirection: "row",
     alignItems: "center",
@@ -113,13 +141,13 @@ export const styles = StyleSheet.create({
     borderRadius: 100,
   },
   fork_button_container: {
-    marginTop:30,
+    marginTop: 30,
     flexDirection: "row",
     justifyContent: "space-evenly",
   },
   Climate_button: {
-    marginTop:10,
-    marginBottom:30,
+    marginTop: 10,
+    marginBottom: 30,
     width: "85%",
     borderRadius: 30,
     height: 56,
@@ -133,7 +161,7 @@ export const styles = StyleSheet.create({
     marginBottom: 10,
     paddingRight: 15,
   },
-  text_main_container:{ paddingVertical: 30 },
+  text_main_container: { paddingVertical: 30 },
   beta_button: {
     width: "94%",
     borderRadius: 30,
@@ -218,9 +246,9 @@ export const styles = StyleSheet.create({
     height: "100%",
     width: "100%",
     borderRadius: 30,
-    borderWidth:1,
+    borderWidth: 1,
     justifyContent: "center",
-    borderColor:Colors.border_color,
+    borderColor: Colors.border_color,
     backgroundColor: Colors.white,
   },
   buttonTextSocial: {
@@ -230,11 +258,11 @@ export const styles = StyleSheet.create({
     marginHorizontal: 20,
     color: Colors.primaryGround900,
   },
-  SignUp_Heading:{
-    alignSelf:'center',
+  SignUp_Heading: {
+    alignSelf: "center",
     ...Typography.gilroy_semibold_2,
-    textAlign:"center",
-    marginBottom:"7%",
+    textAlign: "center",
+    marginBottom: "7%",
   },
   buttonTextSocialApple: {
     fontSize: 18,
@@ -243,7 +271,7 @@ export const styles = StyleSheet.create({
     marginHorizontal: 10,
     color: Colors.primaryGround900,
   },
-  LaSignupTermText1:{
+  LaSignupTermText1: {
     ...Typography.Beta_terms_condidtion,
   },
   Main_Logo: {
