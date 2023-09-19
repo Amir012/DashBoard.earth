@@ -27,12 +27,12 @@ const BetaWelcomeScreen: React.FC<Props> = ({ navigation }) => {
     },
     {
       index: 2,
-      image: require("../../assets/images/Leaf.png"),
+      image: require("../../assets/images/SketchLogo.png"),
       description: "WELCOME_LIST_2",
     },
     {
       index: 3,
-      image: require("../../assets/images/SketchLogo.png"),
+      image: require("../../assets/images/Leaf.png"),
       description: "WELCOME_LIST_3",
     },
     {

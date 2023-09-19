@@ -72,7 +72,7 @@ export const styles = StyleSheet.create({
   },
   progrssBar: { justifyContent: "center", paddingLeft: "7%", flex: 1 },
   ForkImage: { height: 183, width: "100%", borderRadius: 12 },
-  next_Icon: { flex: 1, justifyContent: "center" },
+  next_Icon: { flex: 1,height:64,width:64, justifyContent: "center",alignItems:'center' },
   fork_body: {
     height: 170,
     width: "100%",
@@ -143,7 +143,7 @@ export const styles = StyleSheet.create({
   fork_button_container: {
     marginTop: 30,
     flexDirection: "row",
-    justifyContent: "space-evenly",
+    justifyContent: "center",
   },
   Climate_button: {
     marginTop: 10,

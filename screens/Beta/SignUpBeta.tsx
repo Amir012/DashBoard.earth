@@ -33,15 +33,15 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
   const passwordRef = useRef<HTMLButtonElement>(null);
   const passwordConfirmRef = useRef<HTMLButtonElement>(null);
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [email, setEmail] = useState("sa4441028@gmail.com");
+  const [password, setPassword] = useState("aassddff");
   const [emailError, setEmailError] = useState<string | undefined>(undefined);
   const [passwordError, setPasswordError] = useState<string | undefined>(
     undefined
   );
   const firstNameRef = useRef<HTMLButtonElement>(null);
   const emailNameRef = useRef<HTMLButtonElement>(null);
-  const [firstName, setFirstName] = useState("");
+  const [firstName, setFirstName] = useState("Amir");
   const [loading, setLoading] = useState(false);
   const [disable, setDisable] = useState(false);
   const [firstNameError, setFirstNameError] = useState<string | undefined>(
@@ -81,7 +81,7 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
       return;
     }
     setLoading(true);
-    navigation.navigate("BetaHomeScreen")
+    navigation.navigate("CompostRoot");
   }, [email, password]);
 
   useEffect(() => {
@@ -161,7 +161,8 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
           <Text style={{ marginHorizontal: 15 }} />
          <View style={{flex:1}}>
          {loading ? (
-            <LoadingButton containerStyle={styles.LaSignupButton} />
+            // <LoadingButton containerStyle={styles.LaSignupButton} />
+            <></>
           ) : (
             <Button
               style={styles.LaSignupButton}
