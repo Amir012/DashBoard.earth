@@ -16,7 +16,6 @@ import {
 import { useRecoilValue, useSetRecoilState } from "recoil";
 import { styles } from "./styles";
 import ButtonSocialLogin from "components/ButtonSocialLogin";
-import TitleText from "components/TitleText";
 import AppleSvg from "assets/svg/apple.svg";
 import GoogleSvg from "assets/svg/google.svg";
 import FacebookSvg from "assets/svg/facebook.svg";
