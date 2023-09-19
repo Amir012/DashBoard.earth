@@ -80,6 +80,8 @@ import YesForkScreen_1 from "screens/Beta/YesButtonFork/Fork1";
 import YesForkScreen_2 from "screens/Beta/YesButtonFork/Fork2";
 import YesForkScreen_3 from "screens/Beta/YesButtonFork/Fork3";
 import BetaSocialSignUp from "screens/Beta/BetaSocialSIgnUpScreen";
+import SignUpBeta from "screens/Beta/SignUpBeta";
+import CompostBottomTabNavigator from "./Compost/CompostIndex";
 
 const Stack = createStackNavigator();
 const androidWriteKey = "EakT1zQn6Oz2PfaWa04q6ag2qhIy0sAx";
@@ -326,6 +328,13 @@ const RootNavigator = () => {
         }}
       />
       <Stack.Screen
+        name="SignUpBeta"
+        component={SignUpBeta}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
         name="YesForkScreen_2"
         component={YesForkScreen_2}
         options={{
@@ -375,7 +384,14 @@ const RootNavigator = () => {
           headerShown: false,
         }}
       />
-
+      <Stack.Screen
+        name="CompostRoot"
+        component={CompostBottomTabNavigator}
+        options={{
+          gestureEnabled: false,
+          headerShown: false,
+        }}
+      />
       <Stack.Screen
         name="PledgeShareScreen"
         component={PledgeShareScreen}

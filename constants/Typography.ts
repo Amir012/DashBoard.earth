@@ -19,6 +19,11 @@ export default {
     fontFamily: "gilroy-semibold",
     lineHeight: 20,
   },
+  gilroy_bold_button:{
+    fontSize: 16,
+    fontFamily: "gilroy-bold",
+    lineHeight: 20,
+  },
   dropdownText_deading:{
     fontSize: 18,
     fontFamily: "gilroy-semibold",
@@ -165,6 +170,11 @@ export default {
     fontFamily: "gilroy-bold",
     lineHeight: 16,
   },
+  Coompost_welcome_button: {
+    fontSize: 15,
+    fontFamily: "gilroy-bold",
+    lineHeight: 18,
+  },
   TagsText: {
     fontSize: 16,
     fontFamily: "Lato_400Regular",
@@ -174,6 +184,16 @@ export default {
     fontSize: 28,
     fontFamily: "gilroy-semibold",
     lineHeight: 33,
+  },
+  Nice_work:{
+    fontSize: 32,
+    fontFamily: "gilroy-semibold",
+    lineHeight: 41,
+  },
+  Horizontal_text:{
+    fontSize: 20,
+    fontFamily: "gilroy-semibold",
+    lineHeight: 25,
   },
   gilroy_semibold_2:{
     fontSize: 24,
