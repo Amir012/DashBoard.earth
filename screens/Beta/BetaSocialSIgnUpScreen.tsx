@@ -351,7 +351,7 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
 
   const handleNext = () => {
     signUpEvent("sign_up_with_clicked", "Email");
-    navigation.navigate("SignUp", {
+    navigation.navigate("SignUpBeta", {
       data: {
         data,
       },
