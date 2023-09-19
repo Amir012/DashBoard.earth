@@ -1,4 +1,4 @@
-import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { StyleSheet, Text, TouchableOpacity, View, Image } from "react-native";
 import React, { useEffect, useState } from "react";
 import Typography from "constants/Typography";
 import Colors from "constants/Colors";
@@ -11,6 +11,7 @@ import { ACCESS_TOKEN } from "services/storage";
 import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
 import global from "../services/global";
+import Plant from "../assets/svg/PottedPlant.svg";
 interface Props {
   isVisible: any;
   hide: any;
@@ -18,10 +19,10 @@ interface Props {
   customstyle: any;
   actionSelected: any;
   route: any;
-  meTabClick:any;
-  viewall:any;
+  meTabClick: any;
+  viewall: any;
 }
-const DefaultUserModal: React.FC<Props> = ({
+const CompostImpactModal: React.FC<Props> = ({
   isVisible,
   hide,
   navigation,
@@ -31,156 +32,55 @@ const DefaultUserModal: React.FC<Props> = ({
   meTabClick,
   viewall,
 }) => {
-  const [anonymousUser, setanonymousUser] = useState<any>();
   const language = useRecoilValue(LanguageData);
-  const { Segment } = useSegment();
-  const [AfterAuthData, setAfterAuthData] = useRecoilState(afterAuthDataState);
-  useEffect(() => {
-    (async () => {
-      const userInfo = await AsyncStorage.getItem("USER_INFO");
-      setanonymousUser(userInfo);
-    })();
-  }, [anonymousUser]);
-  const handleNavigate = async () => {
-    global.onBoardingNotification = true;
-    analytics.track("sign_up_modal_create_account_tapped", {
-      previous_screen: global.modal_previous_screen,
-    });
-    // Segment?.cio?.track(UserInfo, {
-    //   name: 'sign_up_modal_create_account_tapped', data: {
-    //     previous_screen:previoustab
-    //   }
-    // });
-    await AsyncStorage.removeItem("USER_INFO");
-    await AsyncStorage.removeItem(ACCESS_TOKEN);
-    handleAfterAuthData();
-    navigation.replace("SignUpSocialScreen");
-  };
-  const handleAfterAuthData = () => {
-    if(meTabClick===true){
-      setAfterAuthData({
-        orgId:"",
-        actionId:"",
-        trackId:"",
-        screenName:"MyDashboard"
-      })
-    }
-    else{
-      if(viewall===true){
-        setAfterAuthData({
-          orgId:"",
-          actionId:"",
-          trackId:"",
-          screenName:"PathDiscoverScreen",
-        })
-      }
-      else{
-        if (global.navigation_tap === "LocalPartners") {
-          setAfterAuthData({
-            orgId: route?.params?.param?.ownerId|| route?.params?.org_Id,
-            actionId: "",
-            trackId: route?.params?.trackId || route?.params?.param?.id,
-            screenName: "LocalPartners",
-          });
-        } else if (global.navigation_tap === "ActionFirstScreen") {
-          setAfterAuthData({
-            orgId: route?.params?.param?.ownerId,
-            actionId: route?.params?.id,
-            trackId: route?.params?.trackId || route?.params?.param?.id,
-            screenName: "ActionFirstScreen",
-          });
-        } else if (global.navigation_tap === "HomeScreen") {
-          setAfterAuthData({
-            orgId: route?.params?.orgId || "",
-            actionId: route?.params?.id,
-            trackId: route?.params?.trackId || route?.params?.param?.id,
-            screenName: "HomeScreen",
-          });
-        }
-      }
-      
-    }
-  };
-
-  const handlesubmit = async () => {
-    global.onBoardingNotification = true;
-    await AsyncStorage.removeItem("USER_INFO");
-    await AsyncStorage.removeItem(ACCESS_TOKEN);
-    handleAfterAuthData();
-    navigation.replace("SignIn");
-  };
 
   return (
-    <Modal isVisible={isVisible}>
+    <Modal
+      isVisible={isVisible}
+      onBackdropPress={hide}
+      style={{ justifyContent: "flex-end", margin: 0 }}
+    >
       <View
-        style={
-          customstyle
-            ? customstyle
-            : actionSelected
-            ? styles.action_container
-            : styles.container
-        }
+        style={{
+          backgroundColor: "white",
+          borderTopLeftRadius: 20,
+          borderTopRightRadius: 20,
+          minHeight: "65%",
+          alignItems: "center",
+          paddingTop:"3%",
+          padding: 16,
+        }}
       >
-        <TouchableOpacity onPress={hide} style={styles.ActionClose}>
-          <Text style={styles.Cross}>X</Text>
-        </TouchableOpacity>
-        <Text style={styles.title}>
-          {LanguageTranslation("LOGIN_POP_UP_TITLE", language)}
+        <Image
+          style={{ height: 216, width: 216 }}
+          source={require("../assets/images/CompostImpact.png")}
+        />
+        <Text style={{ ...Typography.Nice_work }}>
+          {LanguageTranslation("REWARDS_SHEET_HEADER", language)}
         </Text>
-        <TouchableOpacity
-          onPress={handleNavigate}
-          activeOpacity={0.6}
-          style={styles.getstartedButton}
-        >
-          <Text style={styles.buttonTitle}>
-            {LanguageTranslation("LOGIN_POP_UP_CTA", language)}
+        <View style={styles.spout_view}>
+          <Plant />
+          <Text>
+            {LanguageTranslation("REWARDS_SHEET_POINT_EARNED", language)}
           </Text>
-        </TouchableOpacity>
-        <TouchableOpacity
-          onPress={handlesubmit}
-          activeOpacity={0.6}
-          style={{
-            paddingVertical: 15,
-          }}
-        >
-          <View
-            style={[
-              {
-                justifyContent: "center",
-                alignItems: "center",
-              },
-              {
-                flexDirection:
-                  language?.languageDictionaries?.nodes[0]?.langCode === "en-us"
-                    ? "row"
-                    : "column",
-              },
-            ]}
-          >
-            <View>
-              <Text style={styles.loginbutton}>
-                {`${LanguageTranslation("LOGIN_POP_UP_SUB_TEXT", language)}  `}
-              </Text>
-            </View>
-            <View style={styles.login_link_AnonymousUser_modal}>
-              <Text style={styles.loginbutton}>
-                {LanguageTranslation("LOGIN_POP_UP_LOG_IN", language)}
-              </Text>
-            </View>
-          </View>
+        </View>
+        <Text style={styles.text}>{LanguageTranslation("REWARDS_SHEET_BODY",language)}</Text>
+        <TouchableOpacity style={styles.button_view}>
+          <Text style={styles.modal_button}>{LanguageTranslation("REWARDS_SHEET_CTA",language)}</Text>
         </TouchableOpacity>
       </View>
     </Modal>
   );
 };
 
-export default DefaultUserModal;
+export default CompostImpactModal;
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: Colors.mainlyBlue,
+    backgroundColor: "white",
     position: "absolute",
-    bottom: 5,
+    // bottom: 1,
+    // height: "85%",
     width: "100%",
     borderTopLeftRadius: 25,
     borderBottomRightRadius: 25,
@@ -188,8 +88,8 @@ const styles = StyleSheet.create({
   action_container: {
     backgroundColor: Colors.mainlyBlue,
     position: "absolute",
-    bottom: 130,
-    width: "100%",
+    // bottom: "1%",
+    // width: "100%",
     display: "flex",
     alignSelf: "center",
     borderTopLeftRadius: 25,
@@ -233,4 +133,18 @@ const styles = StyleSheet.create({
     paddingBottom: 1,
     borderBottomColor: Colors.warmNaturalType,
   },
+  text:{textAlign:'center',width:"90%",marginTop:15,...Typography.gilroy_medium,paddingVertical:"5%"},
+  spout_view: {
+    marginTop:"5%",
+    flexDirection: "row",
+    width: 114,
+    height: 34,
+    borderWidth: 1.24,
+    borderRadius: 100,
+    justifyContent: "center",
+    borderColor: "#EEEFEF",
+    alignItems: "center",
+  },
+  button_view:{justifyContent:'center',width:"90%",marginTop:"5%",...Typography.gilroy_medium,backgroundColor:Colors.primaryGround900,height:56,borderRadius:100,alignItems:'center'},
+  modal_button:{color:Colors.white,...Typography.Actiontitles}
 });

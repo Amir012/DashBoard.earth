@@ -104,14 +104,15 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
               end={{ x: 1, y: 0.5 }}
             >
               <TouchableOpacity
-                style={[styles.beta_button,{backgroundColor:"#FFFFFF"}]}
+                style={[styles.beta_button_1,{backgroundColor:"#FFFFFF"}]}
                 onPress={() => navigation.navigate("BetaWelcomeScreen")}
               >
-                <Image style={{height:20,width:20}} source={require('../../assets/images/DBE_Logo.png')}/>
+                <View style={{flex:1,justifyContent:'center'}}>
                 <Text style={styles.getStarted_text}>
                   {LanguageTranslation("ENTRY_JOIN_COMPOST", language) ||
                     "Get Started"}
                 </Text>
+                </View>
               </TouchableOpacity>
             </LinearGradient>
             <View style={{marginTop:10}}>

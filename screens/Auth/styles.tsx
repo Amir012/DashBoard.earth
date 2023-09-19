@@ -13,6 +13,7 @@ export const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: Colors.warmNeutralGround,
   },
+  beta_button_1:{width:'98.7%',borderRadius:30,backgroundColor:'#FFFFFFE5',height:45,alignSelf:'center',alignItems:'center',justifyContent:'center'},
   beta_button:{width:'98.7%',borderRadius:30,backgroundColor:'#FFFFFFE5',height:45,alignSelf:'center',justifyContent:'center',alignItems:'center',flexDirection:"row"},
   // Climate_button: {
   //   width: "98.7%",
@@ -120,7 +121,7 @@ export const styles = StyleSheet.create({
   },
   getStarted_text: {
     color: Colors.secondary,
-    ...Typography.ButtonCopy,
+    ...Typography.Coompost_welcome_button,
     paddingLeft: 5,
   },
   explore_text: {

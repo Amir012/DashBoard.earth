@@ -11,6 +11,7 @@ import colors from "native-base/lib/typescript/theme/base/colors";
 import CompostWhoComplete from "components/CompostWhoComplete";
 import Typography from "constants/Typography";
 import ImpactCard from "./Component/ImpactCard";
+import CompostImpactModal from "components/CompostImpactModal";
 interface Props {
   navigation: any;
   route: any;
@@ -18,7 +19,8 @@ interface Props {
 const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
   const [selectedItem, setSelectedItem] = useState(null);
-
+  const [meTabModal, setmeTabModal] = useState(false);
+  const [ViewAll, setViewAll] = useState(false);
   const items = [
     { id: 1, text: "HOME_INDIVIDUAL_IMPACT" },
     { id: 2, text: "HOME_NEIGHBORHOOD_IMPACT" },
@@ -55,6 +57,10 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const handleItemClick = (itemId: any) => {
     setSelectedItem(itemId);
   };
+  const Close = () => {
+    setViewAll(false);
+    setmeTabModal(false);
+  };
   return (
     <View style={styles.main_container_fork3}>
       <ScrollView
@@ -75,8 +81,8 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
           start={{ x: 0.5, y: 0.9 }}
           end={{ x: 0.5, y: 0.1 }}
         >
-          <View style={{ flex: 1, justifyContent: "center" }}>
-            <TouchableOpacity
+          <TouchableOpacity style={{ flex: 1, justifyContent: "center",width:'100%' }} onPress={()=>{setmeTabModal(true)}}>
+            <View
               style={{ justifyContent: "center", alignSelf: "center" }}
             >
               <Image
@@ -86,8 +92,8 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
               <Text style={styles.graident_text}>
                 {LanguageTranslation("HOME_BUTTON", language)}
               </Text>
-            </TouchableOpacity>
-          </View>
+            </View>
+          </TouchableOpacity>
         </LinearGradient>
         <View style={styles.weeklyLoggedText}>
           <CompostWhoComplete
@@ -127,6 +133,12 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
         </ScrollView>
         <ImpactCard/>
       </ScrollView>
+      <CompostImpactModal
+        navigation={navigation}
+        hide={() => Close()}
+        isVisible={meTabModal}
+        viewall={ViewAll}
+      />
     </View>
   );
 };
