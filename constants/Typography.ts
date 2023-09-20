@@ -21,7 +21,7 @@ export default {
   },
   gilroy_bold_button:{
     fontSize: 16,
-    fontFamily: "gilroy-bold",
+    fontFamily: "gilroy",
     lineHeight: 20,
   },
   dropdownText_deading:{
