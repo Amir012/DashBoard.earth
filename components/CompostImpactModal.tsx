@@ -1,16 +1,12 @@
 import { StyleSheet, Text, TouchableOpacity, View, Image } from "react-native";
-import React, { useEffect, useState } from "react";
+import React from "react";
 import Typography from "constants/Typography";
 import Colors from "constants/Colors";
 import Modal from "react-native-modal";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import { LanguageTranslation } from "utils/LanguageData";
-import { useRecoilState, useRecoilValue } from "recoil";
-import { LanguageData, afterAuthDataState } from "services/state";
-import { ACCESS_TOKEN } from "services/storage";
-import { analytics } from "services/analytics";
-import { useSegment } from "hooks/useSegment";
-import global from "../services/global";
+import {  useRecoilValue } from "recoil";
+import { LanguageData } from "services/state";
+
 import Plant from "../assets/svg/PottedPlant.svg";
 interface Props {
   isVisible: any;
@@ -21,6 +17,7 @@ interface Props {
   route: any;
   meTabClick: any;
   viewall: any;
+  onButtonPress:any;
 }
 const CompostImpactModal: React.FC<Props> = ({
   isVisible,
@@ -31,6 +28,7 @@ const CompostImpactModal: React.FC<Props> = ({
   route,
   meTabClick,
   viewall,
+  onButtonPress
 }) => {
   const language = useRecoilValue(LanguageData);
 
@@ -65,7 +63,7 @@ const CompostImpactModal: React.FC<Props> = ({
           </Text>
         </View>
         <Text style={styles.text}>{LanguageTranslation("REWARDS_SHEET_BODY",language)}</Text>
-        <TouchableOpacity style={styles.button_view}>
+        <TouchableOpacity style={styles.button_view} onPress={()=>{onButtonPress(true);}}>
           <Text style={styles.modal_button}>{LanguageTranslation("REWARDS_SHEET_CTA",language)}</Text>
         </TouchableOpacity>
       </View>
