@@ -170,6 +170,11 @@ export default {
     fontFamily: "gilroy-bold",
     lineHeight: 16,
   },
+  Coompost_welcome_button: {
+    fontSize: 15,
+    fontFamily: "gilroy-bold",
+    lineHeight: 18,
+  },
   TagsText: {
     fontSize: 16,
     fontFamily: "Lato_400Regular",

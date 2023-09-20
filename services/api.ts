@@ -8,14 +8,16 @@ import { createUploadLink } from "apollo-upload-client";
 import Constants from "expo-constants";
 
 const httpLink = createUploadLink({
-  uri:
-    Constants?.manifest2?.extra?.expoClient?.extra?.API_URL ===
-      "https://api.stage.dbe.la/graphql" ||
-    Constants?.manifest?.extra?.API_URL === "https://api.stage.dbe.la/graphql"
-      ? "https://api.stage.dbe.la/graphql"
-      : "https://api.dbe.la/graphql",
 
-  // uri: "https://api.stage.dbe.la/graphql", // Stage Build
+  uri:
+  Constants?.manifest2?.extra?.expoClient?.extra?.API_URL ===
+  "https://api.stage.dbe.la/graphql" ||
+  Constants?.manifest?.extra?.API_URL === "https://api.stage.dbe.la/graphql"
+  ? "https://api.stage.dbe.la/graphql"
+  : "https://api.dbe.la/graphql",
+
+
+  uri: "https://api.stage.dbe.la/graphql", // Stage Build
   // uri: "https://api.dbe.la/graphql", // Prod Build
   // uri:"https://be-stage.dbe.la/graphql"
 });
@@ -26,6 +28,11 @@ const httpLink_1 = createUploadLink({
     Constants?.manifest?.extra?.API_URL === "https://api.stage.dbe.la/graphql"
       ? "https://be-stage.dbe.la/graphql"
       : "https://be-prod.dbe.la/graphql",
+
+      // uri: "https://be-stage.dbe.la/graphql", // Stage Build
+      // uri: "https://be-prod.dbe.la/graphql", // Prod Build
+
+
 });
 
 const errorLink = onError(({ response, graphQLErrors, networkError }) => {
