@@ -22,27 +22,13 @@ const Learn: React.FC<Props> = ({ navigation, route }) => {
 
 
   return (
-    <View style={styles.morePathMain}>
-      <View style={{ marginTop: "8%" }}>
-        <ScrollView
-          style={{
-            paddingTop: "8%",
-          }}
-          showsVerticalScrollIndicator={false}
-        >
-          <View style={styles.HomeContainer}>
-            <Text style={styles.featured} numberOfLines={1}>
-             
-                { LanguageTranslation("HOME_ACTIONS_FOR_YOU", language) ||
-                  "Action for you in"}
-            </Text>
-          </View>
-          <Text style={styles.Impact} numberOfLines={1}>
-            {LanguageTranslation("HOME_IMPACT", language)}
-          </Text>
-        </ScrollView>
-      </View>
-    </View>
+    <View style={styles.main_container_fork3}>
+    <ScrollView
+      style={styles.mainScrollView}
+      showsVerticalScrollIndicator={false}
+    >
+    </ScrollView>
+  </View>
   );
 };
 export default Learn;

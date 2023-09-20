@@ -50,7 +50,7 @@ export const styles = StyleSheet.create({
     height: 40,
     borderRadius: 200,
     backgroundColor: "#EEEFEF",
-    width: "80%",
+    width: "75%",
     alignSelf: "center",
     justifyContent: "center",
     alignItems: "center",
@@ -74,7 +74,6 @@ export const styles = StyleSheet.create({
   },
   itemText: {
     ...Typography.Horizontal_text,
-    color: Colors.primaryGround900,
   },
   YourImpact_card_Text: { textAlign: "center", paddingHorizontal: 25,...Typography.Actiontitles },
   YourImpact_card_text_2:{textAlign:'center',paddingHorizontal:20,...Typography.gilroy_medium,paddingTop:10}
