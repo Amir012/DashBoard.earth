@@ -543,7 +543,7 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
               });
               navigation.reset({
                 index: 0,
-                routes: [{ name: "Root" }],
+                routes: [{ name: "CompostRoot" }],
               });
             });
           }
@@ -555,7 +555,7 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
           await AsyncStorage.setItem("ADDRESS", "false");
           navigation.reset({
             index: 0,
-            routes: [{ name: "Root" }],
+            routes: [{ name: "CompostRoot" }],
           });
         }
       }

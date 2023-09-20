@@ -50,7 +50,7 @@ export const styles = StyleSheet.create({
     height: 40,
     borderRadius: 200,
     backgroundColor: "#EEEFEF",
-    width: "80%",
+    width: "75%",
     alignSelf: "center",
     justifyContent: "center",
     alignItems: "center",
@@ -75,7 +75,6 @@ export const styles = StyleSheet.create({
   },
   itemText: {
     ...Typography.Horizontal_text,
-    color: Colors.primaryGround900,
   },
   mainScrollView:{ marginTop: "7%", flexGrow: 1, backgroundColor: "white" },
   IconPress:{ flex: 1, justifyContent: "center",width:'100%' },

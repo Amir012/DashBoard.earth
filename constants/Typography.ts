@@ -185,6 +185,11 @@ export default {
     fontFamily: "gilroy-semibold",
     lineHeight: 33,
   },
+  sprout_Text:{
+    fontSize: 14,
+    fontFamily: "gilroy-semibold",
+    lineHeight: 14,
+  },
   Nice_work:{
     fontSize: 32,
     fontFamily: "gilroy-semibold",
