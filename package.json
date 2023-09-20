@@ -98,6 +98,7 @@
     "react-native-gesture-handler": "~2.5.0",
     "react-native-google-places-autocomplete": "^2.4.1",
     "react-native-image-progress": "^1.2.0",
+    "react-native-inappbrowser-reborn": "^3.7.0",
     "react-native-keyboard-aware-scroll-view": "^0.9.5",
     "react-native-maps": "0.31.1",
     "react-native-markdown-display": "^7.0.0-alpha.2",
