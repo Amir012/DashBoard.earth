@@ -48,15 +48,6 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
     undefined
   );
 
-
-  useEffect(() => {
-    setItemForSignUp();
-  }, []);
-
-  const setItemForSignUp = async () => {
-    await AsyncStorage.setItem("SignUp", "true");
-  };
-
   useEffect(() => {
     const notFilled=
       password?.length === 0 ||

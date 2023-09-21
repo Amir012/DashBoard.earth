@@ -7,11 +7,11 @@ import { LanguageData } from "services/state";
 import CompostHeader from "components/CompostHeader";
 import Colors from "constants/Colors";
 import { LinearGradient } from "expo-linear-gradient";
-import colors from "native-base/lib/typescript/theme/base/colors";
 import CompostWhoComplete from "components/CompostWhoComplete";
 import Typography from "constants/Typography";
 import ImpactCard from "./Component/ImpactCard";
 import CompostImpactModal from "components/CompostImpactModal";
+import NeighboorhoodCard from "./Component/Neighborhood";
 interface Props {
   navigation: any;
   route: any;
@@ -21,6 +21,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const [selectedItem, setSelectedItem] = useState(null);
   const [meTabModal, setmeTabModal] = useState(false);
   const [ViewAll, setViewAll] = useState(false);
+  const [compostComplete, setCompostComplete] = useState(false);
   const items = [
     { id: 1, text: "HOME_INDIVIDUAL_IMPACT" },
     { id: 2, text: "HOME_NEIGHBORHOOD_IMPACT" },
@@ -64,80 +65,128 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   return (
     <View style={styles.main_container_fork3}>
       <ScrollView
-        style={{ marginTop: "7%", flexGrow: 1, backgroundColor: "white" }}
+        style={styles.mainScrollView}
         showsVerticalScrollIndicator={false}
       >
         <CompostHeader image={require("../../../assets/images/Profile.png")} />
-        <View style={styles.HomeContainer}>
-          <Text style={styles.featured}>
-            {LanguageTranslation("HOME_HEADER", language) ||
-              "Action for you in"}
-          </Text>
-        </View>
-        <LinearGradient
-          style={styles.gradient}
-          locations={[0, 0.7]}
-          colors={[Colors.login_gradient, Colors.gradeintColor]}
-          start={{ x: 0.5, y: 0.9 }}
-          end={{ x: 0.5, y: 0.1 }}
-        >
-          <TouchableOpacity style={{ flex: 1, justifyContent: "center",width:'100%' }} onPress={()=>{setmeTabModal(true)}}>
-            <View
-              style={{ justifyContent: "center", alignSelf: "center" }}
-            >
-              <Image
-                style={{ height: 56, width: 56, alignSelf: "center" }}
-                source={require("../../../assets/images/PlusCircle.png")}
-              />
-              <Text style={styles.graident_text}>
-                {LanguageTranslation("HOME_BUTTON", language)}
-              </Text>
-            </View>
-          </TouchableOpacity>
-        </LinearGradient>
-        <View style={styles.weeklyLoggedText}>
-          <CompostWhoComplete
-            completors={value}
-            totalCount={"28"}
-            labelStyle={[
-              {
-                color: Colors.mainlyBlue,
-                textTransform: "capitalize",
-              },
-              Typography.memberText,
-            ]}
-          />
-          <Text style={styles.Text}>
-            {LanguageTranslation("HOME_SOCIAL_COUNTER", language)}
-          </Text>
-        </View>
-        <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          style={styles.scrollView}
-        >
-          {items.map((item) => (
+        {compostComplete === false ? (
+          <View style={styles.HomeContainer}>
+            <Text style={styles.featured}>
+              {LanguageTranslation("HOME_HEADER", language) ||
+                "Action for you in"}
+            </Text>
+          </View>
+        ) : (
+          <></>
+        )}
+        {compostComplete === false ? (
+          <LinearGradient
+            style={styles.gradient}
+            locations={[0, 0.7]}
+            colors={[Colors.login_gradient, Colors.gradeintColor]}
+            start={{ x: 0.5, y: 0.9 }}
+            end={{ x: 0.5, y: 0.1 }}
+          >
             <TouchableOpacity
-              key={item.id}
-              onPress={() => handleItemClick(item.id)}
-              style={[
-                styles.item,
-                selectedItem === item.id && styles.selectedItem,
-              ]}
+              style={styles.IconPress}
+              onPress={() => {
+                setmeTabModal(true);
+              }}
             >
-              <Text style={styles.itemText}>
-                {LanguageTranslation(item.text, language)}
-              </Text>
+              <View style={styles.IconView}>
+                <Image
+                  style={styles.addIcon}
+                  source={require("../../../assets/images/PlusCircle.png")}
+                />
+                <Text style={styles.graident_text}>
+                  {LanguageTranslation("HOME_BUTTON", language)}
+                </Text>
+              </View>
             </TouchableOpacity>
-          ))}
-        </ScrollView>
-        <ImpactCard/>
+          </LinearGradient>
+        ) : (
+          <></>
+        )}
+        {compostComplete === false ? (
+          <View style={styles.weeklyLoggedText}>
+            <CompostWhoComplete
+              completors={value}
+              totalCount={"28"}
+              labelStyle={[
+                {
+                  color: Colors.mainlyBlue,
+                  textTransform: "capitalize",
+                },
+                Typography.memberText,
+              ]}
+            />
+            <Text style={styles.Text}>
+              {LanguageTranslation("HOME_SOCIAL_COUNTER", language)}
+            </Text>
+          </View>
+        ) : (
+          <></>
+        )}
+        <View>
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            style={[styles.scrollView]}
+          >
+            <View
+              style={{ paddingEnd: 22, paddingStart: 10, flexDirection: "row" }}
+            >
+              {items.map((item) => (
+                <TouchableOpacity
+                  key={item.id}
+                  onPress={() => handleItemClick(item.id)}
+                  style={[
+                    styles.item,
+                    selectedItem === item.id && styles.selectedItem,
+                    { paddingRight: item?.id === 3 ? 30 : 16 },
+                  ]}
+                >
+                  <Text style={styles.itemText}>
+                    {LanguageTranslation(item.text, language)}
+                  </Text>
+                </TouchableOpacity>
+              ))}
+            </View>
+          </ScrollView>
+          <View style={styles.underline}></View>
+        </View>
+        {compostComplete === false && selectedItem===1 ? (
+          <ImpactCard
+            title={"HOME_YOUR_IMPACT_EMPTY_STATE_HEADER"}
+            text={"HOME_YOUR_IMPACT_EMPTY_STATE_BODY"}
+            image={require("../../../assets/images/PottedPlant.png")}
+          />
+        ) :
+         (selectedItem===1 ? <View>
+            <ImpactCard
+              title={"HOME_YOUR_IMPACT_TAB"}
+              text={"HOME_YOUR_IMPACT_EMPTY_STATE_BODY"}
+              image={require("../../../assets/images/Parrot.png")}
+              ImageStyle={styles.main_image}
+            />
+            <ImpactCard
+              title={"HOME_YOUR_IMPACT_EMPTY_STATE_HEADER"}
+              text={"HOME_YOUR_IMPACT_EMPTY_STATE_BODY"}
+              image={require("../../../assets/images/CarIcon.png")}
+              ImageStyle={styles.main_image_2}
+            />
+          </View>:(selectedItem===2?<NeighboorhoodCard/>:<></>)
+        )}
       </ScrollView>
       <CompostImpactModal
         navigation={navigation}
         hide={() => Close()}
         isVisible={meTabModal}
         viewall={ViewAll}
+        onButtonPress={(value) => {
+          setCompostComplete(value);
+          setmeTabModal(false);
+        }}
       />
     </View>
   );

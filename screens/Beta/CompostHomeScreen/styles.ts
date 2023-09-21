@@ -50,7 +50,7 @@ export const styles = StyleSheet.create({
     height: 40,
     borderRadius: 200,
     backgroundColor: "#EEEFEF",
-    width: "80%",
+    width: "75%",
     alignSelf: "center",
     justifyContent: "center",
     alignItems: "center",
@@ -60,11 +60,12 @@ export const styles = StyleSheet.create({
     ...Typography.Beta_terms_condidtion,
   },
   scrollView: {
-    paddingHorizontal: 17,
+    paddingHorizontal: 5,
     flexDirection: "row",
   },
   item: {
-    paddingHorizontal: 16,
+    paddingHorizontal: 10,
+    marginLeft: 5,
     paddingVertical: 12,
     borderBottomWidth: 3,
     borderBottomColor: "transparent",
@@ -74,8 +75,49 @@ export const styles = StyleSheet.create({
   },
   itemText: {
     ...Typography.Horizontal_text,
-    color: Colors.primaryGround900,
   },
-  YourImpact_card_Text: { textAlign: "center", paddingHorizontal: 25,...Typography.Actiontitles },
-  YourImpact_card_text_2:{textAlign:'center',paddingHorizontal:20,...Typography.gilroy_medium,paddingTop:10}
+  mainScrollView:{ marginTop: "7%", flexGrow: 1, backgroundColor: "white" },
+  IconPress:{ flex: 1, justifyContent: "center",width:'100%' },
+  IconView:{ justifyContent: "center", alignSelf: "center" },
+  addIcon:{ height: 56, width: 56, alignSelf: "center" },
+  YourImpact_card_Text: {
+    textAlign: "center",
+    paddingHorizontal: 25,
+    ...Typography.Actiontitles,
+  },
+  YourImpact_card_text_2: {
+    textAlign: "center",
+    paddingHorizontal: 20,
+    ...Typography.gilroy_medium,
+    paddingTop: 10,
+  },
+  NeighborHood_text: {
+    textAlign: "center",
+    paddingHorizontal:20,
+    alignSelf:'center',
+    ...Typography.gilroy_medium,
+    paddingTop: 10,
+  },
+  underline: {
+    height: 0.4,
+    opacity: 1,
+    width: "90%",
+    backgroundColor: Colors.primaryGround900,
+    position: "absolute",
+    bottom: 0,
+    zIndex: -1,
+    marginHorizontal: 20,
+  },
+  main_image:{
+    height:156,
+    width:256,
+  },
+  main_image_2:{
+    height:154,
+    width:184,
+  },
+  button_text:{
+    ...Typography.gilroy_semibold,
+    color:Colors.white
+  }
 });

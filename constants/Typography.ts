@@ -21,7 +21,7 @@ export default {
   },
   gilroy_bold_button:{
     fontSize: 16,
-    fontFamily: "gilroy-bold",
+    fontFamily: "gilroy",
     lineHeight: 20,
   },
   dropdownText_deading:{
@@ -184,6 +184,11 @@ export default {
     fontSize: 28,
     fontFamily: "gilroy-semibold",
     lineHeight: 33,
+  },
+  sprout_Text:{
+    fontSize: 14,
+    fontFamily: "gilroy-semibold",
+    lineHeight: 14,
   },
   Nice_work:{
     fontSize: 32,

@@ -73,7 +73,7 @@ const BetaWelcomeScreen: React.FC<Props> = ({ navigation }) => {
   return (
     <ScrollView style={styles.main_container}>
       <Image
-        source={require("../../assets/images/Recycle_bin.png")}
+        source={require("../../assets/images/DustBin.gif")}
         style={styles.BinLogo}
       />
       <View style={styles.textView}>

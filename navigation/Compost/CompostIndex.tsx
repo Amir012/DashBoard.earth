@@ -15,6 +15,7 @@ import { StyleSheet, Text } from "react-native";
 import CompostHomeScreen from "screens/Beta/CompostHomeScreen/CompostHome";
 import Reward from "screens/Beta/Reward/Reward";
 import Learn from "screens/Beta/Learn/Learn";
+import SelectedLeaf from '../../assets/svg/SelectedLeaf.svg'
 const BottomTab = createBottomTabNavigator<BottomTabParamList>();
 
 export default function CompostBottomTabNavigator({ navigation }) {
@@ -92,7 +93,7 @@ export default function CompostBottomTabNavigator({ navigation }) {
             tabBarHideOnKeyboard: true,
             headerShown: false,
             tabBarIcon: ({ focused }) =>
-              focused ? < Leaf/> : <Leaf />,
+              focused ? < SelectedLeaf/> : <Leaf />,
           }}
         />
         <BottomTab.Screen
@@ -111,7 +112,7 @@ export default function CompostBottomTabNavigator({ navigation }) {
                   styles.bottomSheetLabel,
                 ]}
               >{`${
-                LanguageTranslation("", language) || "Reward"
+                LanguageTranslation("", language) || "Rewards"
               }`}</Text>
             ),
             tabBarHideOnKeyboard: true,
