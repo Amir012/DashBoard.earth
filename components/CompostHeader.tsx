@@ -9,11 +9,9 @@ import {
   Image,
 } from "react-native";
 import { useNavigation } from "@react-navigation/native";
-import Back from "assets/svg/back.svg";
-import Colors from "constants/Colors";
-import TitleText from "./TitleText";
 import Fire from "../assets/svg/Fire.svg";
 import Plant from "../assets/svg/PottedPlant.svg";
+import Typography from "constants/Typography";
 
 interface Props {
   image: any;
@@ -26,8 +24,7 @@ interface Props {
 
 const CompostHeader: React.FC<Props> = ({
   image,
-  customBack,
-  title,
+
   showBackButton = false,
   containerStyle,
   titleStyle,
@@ -49,7 +46,7 @@ const CompostHeader: React.FC<Props> = ({
           justifyContent: "flex-end",
         }}
       >
-        <View
+        {/* <View
           style={{
             flexDirection: "row",
             justifyContent: "center",
@@ -59,7 +56,7 @@ const CompostHeader: React.FC<Props> = ({
         >
           <Fire />
           <Text>1</Text>
-        </View>
+        </View> */}
         <View
           style={{
             flexDirection: "row",
@@ -69,7 +66,7 @@ const CompostHeader: React.FC<Props> = ({
           }}
         >
           <Plant />
-          <Text>0</Text>
+          <Text style={{justifyContent:'center',...Typography.sprout_Text,marginHorizontal:5}}>0</Text>
         </View>
       </View>
     </View>
