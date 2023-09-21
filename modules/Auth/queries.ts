@@ -226,6 +226,9 @@ export const GET_ZIP_CODES = gql`
 export const GET_USER_ADDRESS = gql`
 query getUserAddress($userId:UUID!){
   user(id:$userId){
+    userSetting{
+      zip
+    }
     addressesByOwnerId{
       nodes{
         addressLine3

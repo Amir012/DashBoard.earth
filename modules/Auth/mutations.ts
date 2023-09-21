@@ -38,6 +38,7 @@ mutation (
   $userSettingId: String!
   $lastName: String!
   $firstName: String!
+  $zip: Int!
 ) {
   createUpdateUserDetails(
     userInput: { 
@@ -49,6 +50,7 @@ mutation (
       userId: $userId
       firstName: $firstName
       lastName: $lastName
+      zip: $zip
     }
   ) {
     id
@@ -63,6 +65,9 @@ mutation (
     isAnonymousUser
     createdAt
     updatedAt
+    userSetting{
+      zip
+    }
   }
 }`;
 export const Update_User_characteristic=gql`
