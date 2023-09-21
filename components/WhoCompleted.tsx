@@ -35,7 +35,6 @@ function stringToColor(string: string) {
 }
 
 const WhoCompleted: React.FC<Props> = ({ completors, totalCount, labelStyle, members }) => {
-  console.log(JSON.stringify(completors,null,2))
   const moreCompletorsCount = totalCount - 3;
   return (
     <View style={{marginTop:10}}>
