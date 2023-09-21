@@ -16,14 +16,17 @@ export const styles = StyleSheet.create({
     alignItems: "center",
     paddingHorizontal: 16,
   },
-  imagePlaceholder: {
+  containerHeaderImage: {
     width: 181,
     height: 181,
-    backgroundColor: "#c4c7cc",
     justifyContent: "center",
     alignItems: "center",
   },
-  title: { paddingTop: 7.78 },
+  imageHeader: {
+    width: "100%",
+    height: "100%",
+  },
+  title: { paddingTop: 16 },
   textTitle: {
     fontSize: 32.04,
     fontFamily: "gilroy-semibold",

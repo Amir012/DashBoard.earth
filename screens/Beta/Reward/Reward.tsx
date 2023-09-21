@@ -1,10 +1,11 @@
-import React, {  } from "react";
+import React from "react";
 import {
   View,
   Text,
   TouchableOpacity,
   Linking,
   ScrollView,
+  Image,
 } from "react-native";
 import { styles } from "./styles";
 import { useRecoilValue } from "recoil";
@@ -41,93 +42,63 @@ const Reward: React.FC<Props> = ({ navigation, route }) => {
       >
         <CompostHeader image={require("../../../assets/images/Profile.png")} />
         <View style={styles.containerContent}>
-          <View style={styles.imagePlaceholder}>
-            <Text>placeholder for image</Text>
+          <View style={styles.containerHeaderImage}>
+            <Image
+              source={require("../../../assets/images/recycled-bag.gif")}
+              style={styles.imageHeader}
+            />
           </View>
           <View style={styles.title}>
             <Text style={styles.textTitle}>
               {LanguageTranslation("REWARDS_HEADER", language)}
             </Text>
           </View>
-          <View
-            style={styles.prize}
-          >
-            <Text
-              style={styles.textPrizeDescription}
-            >
+          <View style={styles.prize}>
+            <Text style={styles.textPrizeDescription}>
               {LanguageTranslation("REWARDS_PRIZE_DESCRIPTION", language)}
             </Text>
           </View>
           <View style={styles.containerBody}>
-            <View
-              style={styles.rowHeaderDescription}
-            >
-              <Text
-                style={styles.textSubheader}
-              >
+            <View style={styles.rowHeaderDescription}>
+              <Text style={styles.textSubheader}>
                 {LanguageTranslation("REWARDS_SUBHEADER", language)}
               </Text>
               <TouchableOpacity onPress={handleLearnMorePress}>
-                <Text
-                  style={styles.link}
-                >
+                <Text style={styles.link}>
                   {LanguageTranslation("REWARDS_LEARN_MORE", language)}
                 </Text>
               </TouchableOpacity>
             </View>
-            <View
-              style={styles.rowDescription}
-            >
-              <View
-                style={styles.iconDescription}
-              >
+            <View style={styles.rowDescription}>
+              <View style={styles.iconDescription}>
                 <Checkbox />
               </View>
-              <Text
-                numberOfLines={2}
-                style={styles.textDescription}
-              >
-                 {LanguageTranslation("REWARDS_BODY_1", language)}
+              <Text numberOfLines={2} style={styles.textDescription}>
+                {LanguageTranslation("REWARDS_BODY_1", language)}
               </Text>
             </View>
-            <View
-              style={styles.rowDescription}
-            >
-              <View
-                style={styles.iconDescription}
-              >
+            <View style={styles.rowDescription}>
+              <View style={styles.iconDescription}>
                 <PottedPlant />
               </View>
               <View style={styles.description}>
-                <Text
-                  numberOfLines={2}
-                  style={styles.textDescription}
-                >
+                <Text numberOfLines={2} style={styles.textDescription}>
                   {LanguageTranslation("REWARDS_BODY_2", language)}
                 </Text>
               </View>
             </View>
-            <View
-              style={styles.rowDescription}
-            >
-              <View
-                style={styles.iconDescription}
-              >
+            <View style={styles.rowDescription}>
+              <View style={styles.iconDescription}>
                 <Confetti />
               </View>
               <View style={styles.description}>
-                <Text
-                  numberOfLines={2}
-                  style={styles.textDescription}
-                >
+                <Text numberOfLines={2} style={styles.textDescription}>
                   {LanguageTranslation("REWARDS_BODY_3", language)}
                 </Text>
               </View>
             </View>
           </View>
-          <View
-            style={styles.invitePlaceholder}
-          >
+          <View style={styles.invitePlaceholder}>
             <Text>Invite a friend placeholder </Text>
           </View>
         </View>
