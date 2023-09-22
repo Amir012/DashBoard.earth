@@ -50,7 +50,7 @@ export const styles = StyleSheet.create({
     height: 40,
     borderRadius: 200,
     backgroundColor: "#EEEFEF",
-    width: "75%",
+    paddingHorizontal:12,
     alignSelf: "center",
     justifyContent: "center",
     alignItems: "center",
@@ -58,6 +58,10 @@ export const styles = StyleSheet.create({
   },
   Text: {
     ...Typography.Beta_terms_condidtion,
+  },
+  component_text:{
+    ...Typography.Beta_terms_condidtion,
+    opacity:0.6,
   },
   scrollView: {
     paddingHorizontal: 5,
@@ -100,7 +104,7 @@ export const styles = StyleSheet.create({
   },
   underline: {
     height: 0.4,
-    opacity: 1,
+    opacity: 0.1,
     width: "90%",
     backgroundColor: Colors.primaryGround900,
     position: "absolute",

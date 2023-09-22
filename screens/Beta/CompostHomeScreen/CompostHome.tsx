@@ -114,13 +114,13 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
               totalCount={"28"}
               labelStyle={[
                 {
-                  color: Colors.mainlyBlue,
+                  color: Colors.primaryGround900,
                   textTransform: "capitalize",
                 },
                 Typography.memberText,
               ]}
             />
-            <Text style={styles.Text}>
+            <Text style={styles.component_text}>
               {LanguageTranslation("HOME_SOCIAL_COUNTER", language)}
             </Text>
           </View>
@@ -146,7 +146,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
                     { paddingRight: item?.id === 3 ? 30 : 16 },
                   ]}
                 >
-                  <Text style={styles.itemText}>
+                  <Text style={[styles.itemText,{opacity:selectedItem===item?.id?1:0.5}]}>
                     {LanguageTranslation(item.text, language)}
                   </Text>
                 </TouchableOpacity>
@@ -155,6 +155,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
           </ScrollView>
           <View style={styles.underline}></View>
         </View>
+        <View style={{marginVertical:10}}>
         {compostComplete === false && selectedItem===1 ? (
           <ImpactCard
             title={"HOME_YOUR_IMPACT_EMPTY_STATE_HEADER"}
@@ -177,6 +178,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
             />
           </View>:(selectedItem===2?<NeighboorhoodCard/>:<></>)
         )}
+        </View>
       </ScrollView>
       <CompostImpactModal
         navigation={navigation}

@@ -16,6 +16,7 @@ import CompostHomeScreen from "screens/Beta/CompostHomeScreen/CompostHome";
 import Reward from "screens/Beta/Reward/Reward";
 import Learn from "screens/Beta/Learn/Learn";
 import SelectedLeaf from '../../assets/svg/SelectedLeaf.svg'
+import Typography from "constants/Typography";
 const BottomTab = createBottomTabNavigator<BottomTabParamList>();
 
 export default function CompostBottomTabNavigator({ navigation }) {
@@ -27,11 +28,8 @@ export default function CompostBottomTabNavigator({ navigation }) {
       <BottomTab.Navigator
         screenOptions={{
           lazy: false,
-          tabBarInactiveBackgroundColor: Colors.CompostBottomBar,
-          tabBarActiveTintColor: Colors.activeButtonColor,
-          tabBarInactiveTintColor: Colors.white,
           tabBarStyle: {
-            backgroundColor: Colors.CompostBottomBar,
+            backgroundColor: Colors.white,
             height: 62 + insets.bottom,
             borderTopWidth: 0.5,
             borderTopColor: "#3C3C432B",
@@ -45,7 +43,7 @@ export default function CompostBottomTabNavigator({ navigation }) {
             textTransform: "uppercase",
           },
         }}
-        barStyle={{ backgroundColor: "green" }}
+        barStyle={{ backgroundColor: Colors.white }}
         initialRouteName="CompostHome"
       >
         <BottomTab.Screen
@@ -59,7 +57,7 @@ export default function CompostBottomTabNavigator({ navigation }) {
             tabBarLabel: ({ focused }) => (
               <Text
                 style={[
-                  { fontWeight: focused ? "700" : "400" },
+                  { fontWeight: "700"  },
                   styles.bottomSheetLabel,
                 ]}
               >{`${
@@ -83,7 +81,7 @@ export default function CompostBottomTabNavigator({ navigation }) {
             tabBarLabel: ({ focused }) => (
               <Text
                 style={[
-                  { fontWeight: focused ? "700" : "400" },
+                  { fontWeight: "700"  },
                   styles.bottomSheetLabel,
                 ]}
               >{`${
@@ -108,7 +106,7 @@ export default function CompostBottomTabNavigator({ navigation }) {
             tabBarLabel: ({ focused }) => (
               <Text
                 style={[
-                  { fontWeight: focused ? "700" : "400" },
+                  { fontWeight:  "700" },
                   styles.bottomSheetLabel,
                 ]}
               >{`${
@@ -128,7 +126,8 @@ export default function CompostBottomTabNavigator({ navigation }) {
 const styles = StyleSheet.create({
   bottomSheetLabel: {
     textTransform: "none",
-    fontSize: 15,
+    // fontSize: 15,
+    ...Typography.bottomText,
     color: Colors.primaryGround900,
   },
 });

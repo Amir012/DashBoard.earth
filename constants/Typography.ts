@@ -14,6 +14,11 @@ export default {
     fontFamily: "gilroy-bold",
     lineHeight: 17,
   },
+  bottomText: {
+    fontSize: 11,
+    fontFamily: "gilroy-bold",
+    lineHeight: 13,
+  },
   gilroy_semibold:{
     fontSize: 16,
     fontFamily: "gilroy-semibold",

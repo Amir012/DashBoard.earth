@@ -68,7 +68,7 @@ const CompostWhoComplete: React.FC<Props> = ({ completors, totalCount, labelStyl
           })}
           {moreCompletorsCount ? (
             <TitleText style={[styles.text,{marginLeft: completors.length <= 1 ? 5 : completors.length === 2 ? -10 : -25}, Typography.Timestamp, labelStyle]}>
-              {moreCompletorsCount > 0 && `+${moreCompletorsCount} `}
+              {moreCompletorsCount > 0 && `${moreCompletorsCount} `}
               {members}
             </TitleText>
           ) : (
@@ -89,7 +89,7 @@ const styles = StyleSheet.create({
   },
   image: {
     borderWidth: 2,
-    borderColor: Colors.lowContrastGround800,
+    borderColor: Colors.white,
     borderRadius: 15,
     width: 30,
     height: 30,
@@ -97,6 +97,8 @@ const styles = StyleSheet.create({
   },
   text: {
     color: Colors.lightGround400,
+    justifyContent:'center',
+    opacity:0.7,
   },
   noAvatarText: {
     textAlign: 'center',
