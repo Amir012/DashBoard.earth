@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import { Text, View, Platform, Image, TouchableOpacity } from "react-native";
 import LogRocket from "@logrocket/react-native";
 import Colors from "constants/Colors";
-import Constants from "expo-constants";
 import { LanguageTranslation } from "utils/LanguageData";
 import {
   BranchParamsList,
@@ -19,7 +18,7 @@ import ButtonSocialLogin from "components/ButtonSocialLogin";
 import AppleSvg from "assets/svg/apple.svg";
 import GoogleSvg from "assets/svg/google.svg";
 import FacebookSvg from "assets/svg/facebook.svg";
-import SignUp from "assets/svg/SignUp_2.svg"
+import SignUp from "assets/svg/SignUp_2.svg";
 import * as AppleAuthentication from "expo-apple-authentication";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import global from "../../services/global";
@@ -35,8 +34,6 @@ import {
   USER_ID,
 } from "modules/Auth";
 import { useApolloClient, useLazyQuery, useMutation } from "@apollo/client";
-import { analytics } from "services/analytics";
-import { useSegment } from "hooks/useSegment";
 import {
   CREATE_MEMBERSHIP_MUTATION,
   CREATE_USER_LOCATION,
@@ -45,8 +42,13 @@ import {
 import { ACCESS_TOKEN } from "services/storage";
 import CustomeLoadingButton from "components/CustomeLoadingButton";
 import {
+  ADD_USER_TO_PROGRAM,
   AVAILABLE_PATH,
+  GET_COMPST_MVP_TRACK,
   GET_USER_EMAIL,
+  GET_USER_JOINED_AND_COMPOST_TRACK,
+  GET_USER_JOINED_TRACK,
+  GET_USER_JOINED_TRACKS,
   GET_USER_LOCATION,
 } from "modules/Program";
 
@@ -60,7 +62,6 @@ import {
   AppEventsLogger,
 } from "react-native-fbsdk-next";
 import { EsTermsURI, termsURI } from "services/links";
-import { actionItemAnalytics } from "../Auth/component/AnalyticsFunction";
 import { callBranchWithoutVariable } from "../Auth/component/BranchEvent";
 import { AppsFlyer } from "constants/AppsFlyer";
 interface Props {
@@ -76,6 +77,7 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
   const data = route?.params?.data;
   const language = useRecoilValue(LanguageData);
   const [loading, setLoading] = useState(false);
+  const [userId, setUserId] = useState("");
   const [socialLoginPlatform, setSocialLoginPlatform] = useState("");
   const [socialPlatformData, setSocialPlatformData] = useState<any>(null);
   const [googleLoading, setGoogleLoading] = useState(false);
@@ -87,9 +89,10 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
   const [defaultLanguage, setDefaultLanguage] = useState();
   const locationTypeData = useRecoilValue(LocationTypeData);
   const [signUpSuccessCalled, setSignUpSuccessCalled] = useState(false);
-  const setUserId = useSetRecoilState(LoggedInUserId);
+  const setUserIdRecoil = useSetRecoilState(LoggedInUserId);
   const [createUserLocation] = useMutation(CREATE_USER_LOCATION);
   const setPartnerTrackAvaiable = useSetRecoilState(partnerTrackAvaiable);
+  const [createUserMembershipForComposttrack] = useMutation(ADD_USER_TO_PROGRAM);
   const setUserSavedLocationWithBound = useSetRecoilState(
     UserSavedLocationWithBound
   );
@@ -124,15 +127,13 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
     }
   );
   const [createMembership] = useMutation(CREATE_MEMBERSHIP_MUTATION);
-
-  const { Segment } = useSegment();
   const client = useApolloClient();
-  const setUserID = useSetRecoilState(LoggedInUserId);
   const setUserEmail = useSetRecoilState(LoggedInUserEmail);
   const ParamsList: any = useRecoilValue(BranchParamsList);
   const [createUserSettings] = useMutation<unknown>(
     CREATE_USER_SETTINGS_AND_PROFILE
   );
+
   const [
     socialRegister,
     { data: SocialResponse, error: socialLoginError },
@@ -142,6 +143,13 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
     GET_USER_ADDRESS,
     {
       fetchPolicy: "network-only",
+    }
+  );
+
+  const [getCompostAndJoinedTrack, { data: compostTrack }] = useLazyQuery(
+    GET_USER_JOINED_AND_COMPOST_TRACK,
+    {
+      fetchPolicy: "no-cache",
     }
   );
 
@@ -185,6 +193,7 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
     (async () => {
       let userID = await AsyncStorage.getItem("USER_ID");
       if (userID) {
+        setUserIdRecoil(userID);
         setUserId(userID);
       }
     })();
@@ -229,17 +238,6 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
         await AsyncStorage.setItem("ADDRESS", "true");
       })();
       setUserSavedLocationWithBound(locationData);
-      analytics?.getPeople()?.set({
-        first_name: userData?.getCurrentUser?.userSetting?.firstName,
-        last_name: userData?.getCurrentUser?.userSetting?.lastName,
-        $email: email,
-        date: new Date().toDateString(),
-      });
-      Segment?.cio?.identify(userData?.getCurrentUser?.id, {
-        first_name: userData?.getCurrentUser?.userSetting?.firstName,
-        last_name: userData?.getCurrentUser?.userSetting?.lastName,
-        email: email,
-      });
       availablePath({
         variables: {
           location: {
@@ -270,21 +268,12 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
           loginResponse?.login?.apiToken ||
           loginResponse?.loginSocial?.apiToken ||
           loginResponse?.socialSignon?.result?.apitoken;
-        analytics.identify(userId);
-        analytics.alias("create_alias", userId);
+          if(socialLoginResponse){
+            getCompostTrackFun(userId);
+          }
         await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
         await AsyncStorage.setItem("USER_ID", userId);
         await AsyncStorage.setItem("USER_EMAIL", email);
-        const localStoreLanguage = await AsyncStorage.getItem("Language");
-        if (localStoreLanguage) {
-          Segment?.cio?.identify(userId, {
-            language_code: localStoreLanguage,
-            email: email,
-          });
-          analytics.getPeople().set({
-            language_code: localStoreLanguage,
-          });
-        }
         client.writeQuery({
           query: USER_ID,
           data: { getCurrentUserId: userId },
@@ -296,25 +285,8 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
           },
         });
         setUserId(userId);
+        setUserIdRecoil(userId);
         setUserEmail(email);
-        analytics.track("login", { "logged in": true });
-        Segment?.cio?.track(userId, {
-          name: "login",
-          data: {
-            "logged in": true,
-          },
-        });
-        if (socialLoginPlatform) {
-          analytics.track("signed_in_successfully", {
-            authentication_source: socialLoginPlatform,
-          });
-          Segment?.cio?.track(userId, {
-            name: "signed_in_successfully",
-            data: {
-              authentication_source: socialLoginPlatform,
-            },
-          });
-        }
         await getUserDisplayName();
       }
       setGoogleLoading(false);
@@ -342,6 +314,22 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
     }
   };
 
+  const createTrackMembership = (trackId: any) => {
+    createUserMembershipForComposttrack({
+      variables: {
+        trackId,
+        userId: userId,
+        joinedAt: new Date(),
+      },
+      refetchQueries: [GET_USER_JOINED_TRACKS],
+    }).then((response: any) => {
+      navigation.reset({
+        index: 0,
+        routes: [{ name: "CompostRoot" }],
+      });
+    });
+  };
+
   const reloadingFalse = () => {
     setGoogleLoading(false);
     setFaceBookLoading(false);
@@ -349,7 +337,6 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const handleNext = () => {
-    signUpEvent("sign_up_with_clicked", "Email");
     navigation.navigate("SignUpBeta", {
       data: {
         data,
@@ -374,14 +361,8 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
         },
       })
         .then(async (response: any) => {
-          await AsyncStorage.setItem(
-            ACCESS_TOKEN,
-            response?.data?.socialSignon?.result?.apitoken?.accessToken
-          );
-          await AsyncStorage.setItem(
-            "USER_ID",
-            response?.data?.socialSignon?.result?.apitoken?.userId
-          );
+          setAsyncIds(response);
+          getCompostTrackFun(response?.data?.socialSignon?.result?.apitoken?.userId);
         })
         .catch((error: any) => {
           reloadingFalse();
@@ -391,6 +372,26 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
     }
   };
 
+  const setAsyncIds = async (response: any) => {
+    await AsyncStorage.setItem(
+      ACCESS_TOKEN,
+      response?.data?.socialSignon?.result?.apitoken?.accessToken
+    );
+    await AsyncStorage.setItem(
+      "USER_ID",
+      response?.data?.socialSignon?.result?.apitoken?.userId
+    );
+  };
+
+  const getCompostTrackFun = (userId: any) => {
+    getCompostAndJoinedTrack({
+      variables: {
+        userId: userId,
+        datatag: ["compost-mvp"],
+      },
+    });
+  };
+
   useEffect(() => {
     (async () => {
       if (SocialResponse) {
@@ -398,6 +399,9 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
         let userID =
           response?.socialSignon?.result?.apitoken?.userId ||
           response?.registerSocial?.apiToken?.userId;
+          if(socialLoginResponse){
+            getCompostTrackFun(userID);
+          }
         await userAddress({
           variables: {
             userId: userID,
@@ -411,6 +415,23 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
       }
     })();
   }, [SocialResponse]);
+
+  useEffect(()=>{
+    if(compostTrack?.tracks?.nodes?.length > 0){
+      const idExist = compostTrack?.userTracks?.nodes.find(
+        (item: any) => compostTrack?.tracks?.nodes[0]?.id === item?.trackId
+      );
+      AsyncStorage.setItem("COMPOST_MVP_LOGIN", "true");
+      if(!idExist){
+        createTrackMembership(compostTrack?.tracks?.nodes[0]?.id);
+      }else{
+        navigation.reset({
+          index: 0,
+          routes: [{ name: "CompostRoot" }],
+        });
+      }
+    }
+  },[compostTrack])
 
   useEffect(() => {
     if (userEmailResponse && userAddressData) {
@@ -443,12 +464,8 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
         const { userId, accessToken } =
           response?.socialSignon?.result?.apitoken ||
           response?.registerSocial?.apiToken;
-        Segment?.cio?.identify(userId, {
-          first_name: firstName,
-          last_name: lastName,
-          email: userEmail,
-        });
-        setUserID(userId);
+          setUserId(userId);
+          setUserIdRecoil(userId);
         setUserEmail(userEmail);
         await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
         await AsyncStorage.setItem("USER_ID", userId);
@@ -459,21 +476,6 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
         });
         if (!userEmailResponse?.getCurrentUser?.userSetting) {
           if (response?.socialSignon?.result?.isNewUser || !socialLoginError) {
-            const localStoreLanguage = await AsyncStorage.getItem("Language");
-            analytics.track("onboarding_account_created", {
-              distinct_id: userId,
-              email: userEmail,
-              language_code: localStoreLanguage ? localStoreLanguage : "",
-              authentication_source: socialLoginPlatform,
-            });
-            Segment?.cio?.track(userId, {
-              name: "onboarding_account_created",
-              data: {
-                email: userEmail,
-                language_code: localStoreLanguage ? localStoreLanguage : "",
-                authentication_source: socialLoginPlatform,
-              },
-            });
             callBranchWithoutVariable("onboarding_account_created");
             const eventName = "af_complete_registration";
             const eventValues = { af_registration_method: socialLoginPlatform };
@@ -499,14 +501,6 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
                 neighborhood: neighborhood || "",
               },
             }).then(async (res: any) => {
-              analytics.identify(userId);
-              analytics.alias("create_alias", userId);
-              analytics.getPeople().set({
-                first_name: firstName,
-                last_name: lastName,
-                $email: userEmail,
-                date: new Date().toDateString(),
-              });
               let climate_interset: any = await AsyncStorage.getItem(
                 "climiate_interest"
               );
@@ -536,27 +530,17 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
                 "ID",
                 res?.data?.createUserSetting?.userSetting?.id
               );
-              await AsyncStorage.setItem("ADDRESS", "false");
-              LogRocket.identify(userData?.getCurrentUser?.id, {
-                name: userData?.getCurrentUser?.userSetting?.firstName,
-                email: email,
-              });
-              navigation.reset({
-                index: 0,
-                routes: [{ name: "CompostRoot" }],
-              });
+              // navigation.reset({
+              //   index: 0,
+              //   routes: [{ name: "CompostRoot" }],
+              // });
             });
           }
         } else {
-          LogRocket.identify(userData?.getCurrentUser?.id, {
-            name: userData?.getCurrentUser?.userSetting?.firstName,
-            email: email,
-          });
-          await AsyncStorage.setItem("ADDRESS", "false");
-          navigation.reset({
-            index: 0,
-            routes: [{ name: "CompostRoot" }],
-          });
+          // navigation.reset({
+          //   index: 0,
+          //   routes: [{ name: "CompostRoot" }],
+          // });
         }
       }
     })();
@@ -565,23 +549,10 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
     setFaceBookLoading(false);
   };
 
-  const signUpEvent = (eventName: any, source: any) => {
-    analytics.track(eventName, {
-      authentication_source: source,
-    });
-    Segment?.cio?.trackAnonymous({
-      name: eventName,
-      data: {
-        authentication_source: source,
-      },
-    });
-  };
-
   const appleLogin = async () => {
     let neighborhood = data?.neighbourhood_name;
     let credential: any;
     try {
-      signUpEvent("sign_up_with_clicked", "Apple");
       setSocialLoginPlatform("Apple");
       setLoading(true);
       credential = await AppleAuthentication.signInAsync({
@@ -602,14 +573,8 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
         },
       })
         .then(async (response: any) => {
-          await AsyncStorage.setItem(
-            ACCESS_TOKEN,
-            response?.data?.socialSignon?.result?.apitoken?.accessToken
-          );
-          await AsyncStorage.setItem(
-            "USER_ID",
-            response?.data?.socialSignon?.result?.apitoken?.userId
-          );
+          setAsyncIds(response);
+          getCompostTrackFun(response?.data?.socialSignon?.result?.apitoken?.userId);
         })
         .catch((error: any) => {
           if (!credential?.email && credential) {
@@ -647,27 +612,6 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
       let userId =
         response?.socialSignon?.result?.apitoken?.userId ||
         response?.registerSocial?.apiToken?.userId;
-      if (response) {
-        const localStoreLanguage = await AsyncStorage.getItem("Language");
-        if (
-          ParamsList?.orgHomePage ||
-          ParamsList?.trackId ||
-          ParamsList?.actionId
-        ) {
-          if (SocialResponse?.socialSignon?.result?.isNewUser) {
-            actionItemAnalytics(ParamsList, userId, userEmail, Segment);
-          }
-        }
-        if (localStoreLanguage) {
-          Segment?.cio?.identify(userId, {
-            language_code: localStoreLanguage,
-            email: userEmail || "",
-          });
-          analytics.getPeople().set({
-            language_code: localStoreLanguage,
-          });
-        }
-      }
       if (ParamsList?.orgId) {
         createMembership({
           variables: {
@@ -675,14 +619,6 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
             entityId: ParamsList?.data?.orgId || ParamsList?.orgId,
           },
           refetchQueries: [GET_ORGANIZATION],
-        }).then((res) => {
-          if (res?.data?.createMembership?.membership?.entity?.displayName) {
-            analytics
-              .getPeople()
-              .union("org_memberships", [
-                res?.data?.createMembership?.membership?.entity?.displayName,
-              ]);
-          }
         });
       }
       signUpSuccess(response, userEmail, firstName, lastName);
@@ -717,14 +653,8 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
                 },
               })
                 .then(async (response: any) => {
-                  await AsyncStorage.setItem(
-                    ACCESS_TOKEN,
-                    response?.data?.socialSignon?.result?.apitoken?.accessToken
-                  );
-                  await AsyncStorage.setItem(
-                    "USER_ID",
-                    response?.data?.socialSignon?.result?.apitoken?.userId
-                  );
+                  setAsyncIds(response);
+                  getCompostTrackFun(response?.data?.socialSignon?.result?.apitoken?.userId);
                 })
                 .catch((error: any) => {
                   reloadingFalse();
@@ -743,7 +673,6 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
 
   const facebookLogin = async () => {
     try {
-      signUpEvent("sign_up_with_clicked", "Facebook");
       setSocialLoginPlatform("Facebook");
       setFaceBookLoading(true);
       AppEventsLogger.logPurchase(15, "USD");
@@ -771,7 +700,6 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
 
   const googleLogin = async () => {
     setGoogleLoading(true);
-    signUpEvent("sign_up_with_clicked", "Google");
     setSocialLoginPlatform("Google");
     signIn();
   };
@@ -809,7 +737,9 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
           style={{ height: 184, width: 184 }}
         />
       </View>
-      <Text style={styles.SignUp_Heading}>{LanguageTranslation("CREATE_AN_ACCOUNT_HEADER",language)}</Text>
+      <Text style={styles.SignUp_Heading}>
+        {LanguageTranslation("CREATE_AN_ACCOUNT_HEADER", language)}
+      </Text>
       {googleLoading ? (
         <CustomeLoadingButton
           indicatorColor={Colors.primaryGround900}
@@ -839,7 +769,10 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
           SocialSvg={FacebookSvg}
           gradient={true}
           labelStyle={styles.buttonTextSocial}
-          label={LanguageTranslation("CREATE_AN_ACCOUNT_FACEBOOK", language)||"Login With Facebook"}
+          label={
+            LanguageTranslation("CREATE_AN_ACCOUNT_FACEBOOK", language) ||
+            "Login With Facebook"
+          }
           onPress={facebookLogin}
           disabled={false}
         />
@@ -877,21 +810,27 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
       />
       <View style={styles.termsCondition_view}>
         <View style={styles.termsCondition_sub_view}>
-          <View  style={{flexDirection:'row',}}>
-          <Text style={styles.LaSignupTermText1}>
-            {LanguageTranslation("CREATE_AN_ACCOUNT_AGREE_TO_TERMS", language)}
-          </Text>
-          <TouchableOpacity onPress={handleTermsPress}>
-            <Text
-              style={[
-                styles.LaSignupTermText1,
-                { textDecorationLine: "underline" },
-              ]}
-            >
-              {" "}
-              {LanguageTranslation("Create_an_account_Terms_of_Use", language)}
+          <View style={{ flexDirection: "row" }}>
+            <Text style={styles.LaSignupTermText1}>
+              {LanguageTranslation(
+                "CREATE_AN_ACCOUNT_AGREE_TO_TERMS",
+                language
+              )}
             </Text>
-          </TouchableOpacity>
+            <TouchableOpacity onPress={handleTermsPress}>
+              <Text
+                style={[
+                  styles.LaSignupTermText1,
+                  { textDecorationLine: "underline" },
+                ]}
+              >
+                {" "}
+                {LanguageTranslation(
+                  "Create_an_account_Terms_of_Use",
+                  language
+                )}
+              </Text>
+            </TouchableOpacity>
           </View>
         </View>
       </View>

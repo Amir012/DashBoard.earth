@@ -44,11 +44,6 @@ export default {
     fontFamily: "gilroy-medium",
     lineHeight: 24,
   },
-  gilroy_medium2:{
-    fontSize: 16,
-    fontFamily: "gilroy-medium",
-    lineHeight: 20,
-  },
   NotLA: {
     fontSize: 16,
     fontFamily: "gilroy",
@@ -214,11 +209,6 @@ export default {
     fontSize: 14,
     fontFamily: "gilroy-semibold",
     lineHeight: 20,
-  },
-  gilroy_medium:{
-    fontSize: 15,
-    fontFamily: "gilroy-medium",
-    lineHeight: 21,
   },
   Beta_terms_condidtion:{
     fontSize: 12,

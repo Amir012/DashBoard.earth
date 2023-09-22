@@ -22,7 +22,7 @@ export const styles = StyleSheet.create({
   LaSignupTitle: {
     paddingHorizontal: 25,
     paddingTop: 50,
-    paddingBottom: 20,
+    paddingBottom: 15,
     ...Typography.HomeScreen_heading,
   },
   InputField: {
@@ -30,8 +30,6 @@ export const styles = StyleSheet.create({
     height: 48,
     borderRadius: 8,
     paddingLeft: 12,
-    paddingBottom: 8,
-    marginBottom: 10,
     color: Colors.primaryGround900,
   },
   LaSignupButton: {
@@ -40,7 +38,7 @@ export const styles = StyleSheet.create({
     backgroundColor: Colors.primaryGround900,
     width: "88%",
     position: "absolute",
-    bottom:"15%"
+    bottom:"7%"
   },
   LaSignupButtonText: {
     ...Typography.Timestamp,
