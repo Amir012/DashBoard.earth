@@ -13,16 +13,17 @@ export const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: Colors.warmNeutralGround,
   },
-  beta_button:{width:'98.7%',borderRadius:30,backgroundColor:'#FFFFFFE5',height:42,alignSelf:'center',justifyContent:'center',alignItems:'center',flexDirection:"row"},
-  Climate_button: {
-    width: "98.7%",
-    borderRadius: 30,
-    height: 42,
-    alignSelf: "center",
-    justifyContent: "center",
-    alignItems: "center",
-    flexDirection: "row",
-  },
+  beta_button_1:{width:'98.7%',borderRadius:30,backgroundColor:'#FFFFFFE5',height:45,alignSelf:'center',alignItems:'center',justifyContent:'center'},
+  beta_button:{width:'98.7%',borderRadius:30,backgroundColor:'#FFFFFFE5',height:45,alignSelf:'center',justifyContent:'center',alignItems:'center',flexDirection:"row"},
+  // Climate_button: {
+  //   width: "98.7%",
+  //   borderRadius: 30,
+  //   height: 42,
+  //   alignSelf: "center",
+  //   justifyContent: "center",
+  //   alignItems: "center",
+  //   flexDirection: "row",
+  // },
   viewStyle: {
     marginTop: 40,
     width: "100%",
@@ -115,12 +116,12 @@ export const styles = StyleSheet.create({
     backgroundColor: Colors.lightGreen,
     width: "100%",
     justifyContent: "center",
-    height: 45,
+    height: 48,
     borderRadius: 30,
   },
   getStarted_text: {
     color: Colors.secondary,
-    ...Typography.ButtonCopy,
+    ...Typography.Coompost_welcome_button,
     paddingLeft: 5,
   },
   explore_text: {
@@ -180,7 +181,7 @@ export const styles = StyleSheet.create({
     color: Colors.primaryGround900,
   },
   headerTextSignUp: {
-    ...Typography.markDownText,
+    ...Typography.gilroy_medium2,
     alignSelf: "center",
     marginVertical: 20,
     paddingHorizontal: 40,
@@ -518,6 +519,7 @@ export const styles = StyleSheet.create({
   },
   WelcomeText: {
     ...Typography.Headinglarge,
+    width: 343,
     textAlign: "center",
     letterSpacing: 0.42,
     paddingTop: 10,
@@ -532,10 +534,11 @@ export const styles = StyleSheet.create({
   },
   findText: {
     textAlign: "center",
+    alignSelf:'center',
+    width: 298,
     color: Colors.primaryGround900,
-    ...Typography.markDownH2,
-    marginTop: 20,
-    paddingHorizontal: 30,
+    ...Typography.gilroy_medium20,
+    marginTop: 25,
     marginBottom: "10%",
   },
   StartedButton: {
@@ -597,7 +600,7 @@ export const styles = StyleSheet.create({
 
   bottomBackgroundLayera: {
     position: "absolute",
-    bottom: "3%",
+    bottom: "6%",
     alignSelf: "center",
     width: "100%",
     // zIndex: -1,
@@ -848,7 +851,7 @@ export const userIntrestStyle = StyleSheet.create({
     color: Colors.mainlyGreen,
   },
   subHeading: {
-    ...Typography.markDownText,
+    ...Typography.gilroy_medium2,
     marginVertical: 10,
     color: Colors.mainlyGreen,
   },
@@ -869,9 +872,7 @@ export const userIntrestStyle = StyleSheet.create({
   userIntrestText: {
     textAlign: "center",
     paddingHorizontal: 10,
-    fontSize: 16,
-    fontFamily: "gilroy-bold",
-    lineHeight: 17,
+    ...Typography.gilroy_semibold,
     color: Colors.mainlyGreen,
   },
 });

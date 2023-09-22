@@ -245,7 +245,7 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
         setUserAddressUpdateId(
           userAddressData?.user?.addressesByOwnerId?.nodes[0]?.id
         );
-        setZip(userAddressData?.user?.addressesByOwnerId?.nodes[0]?.postcode);
+        setZip(userAddressData?.user?.userSetting?.zip?.toString() || userAddressData?.user?.addressesByOwnerId?.nodes[0]?.postcode?.toString());
         setApt(userAddressData?.user?.addressesByOwnerId?.nodes[0]?.other);
         getCityName(
           userData?.getCurrentUser?.userSetting?.location?.x,
@@ -293,7 +293,7 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
           city: cityNameIs,
           state: stateName,
           ownerId: loggedInUserId,
-          postCode: userData?.getCurrentUser?.userSetting?.zip?.toString(),
+          postCode: zipCode?.toString() || "0",
           addressLine1: addressLine1 === "" ? selectedAddress : addressLine1,
           other: apt,
         },
@@ -307,7 +307,8 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
         userId:userData?.getCurrentUser?.id,
         firstName:firstName,
         lastName:lastName,
-        displayName:lastName
+        displayName:lastName,
+        zip: parseInt(zipCode) || 0
        },
     });
     await updateProfileData({
@@ -416,7 +417,7 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
                   label={"Enter Last Name"}
                   inputStyle={styles.input}
                   value={
-                    lastName || userData?.getCurrentUser?.userSetting?.lastName
+                    lastName
                   }
                   onChangeText={(text) => setLastName(text)}
                 />

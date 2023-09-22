@@ -1,0 +1,10 @@
+<svg width="289" height="4" viewBox="0 0 289 4" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="289" height="4" rx="2" fill="#E9E7E7"/>
+<rect width="50" height="4" rx="2" fill="url(#paint0_radial_1_7875)"/>
+<defs>
+<radialGradient id="paint0_radial_1_7875" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(0.968993 1.99979) scale(49.031 16318.5)">
+<stop stop-color="#007569"/>
+<stop offset="1" stop-color="#00BFAC"/>
+</radialGradient>
+</defs>
+</svg>

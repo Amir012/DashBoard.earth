@@ -14,9 +14,44 @@ export default {
     fontFamily: "gilroy-bold",
     lineHeight: 17,
   },
+  gilroy_semibold:{
+    fontSize: 16,
+    fontFamily: "gilroy-semibold",
+    lineHeight: 20,
+  },
+  gilroy_bold_button:{
+    fontSize: 16,
+    fontFamily: "gilroy",
+    lineHeight: 20,
+  },
+  dropdownText_deading:{
+    fontSize: 18,
+    fontFamily: "gilroy-semibold",
+    lineHeight: 21,
+  },
+  gilroy_medium:{
+    fontSize: 16,
+    fontFamily: "gilroy-medium",
+    lineHeight: 22,
+  },
+  gilroy_medium_fork_heading:{
+    fontSize: 18,
+    fontFamily: "gilroy-medium",
+    lineHeight: 25,
+  },
+  gilroy_medium20:{
+    fontSize: 20,
+    fontFamily: "gilroy-medium",
+    lineHeight: 24,
+  },
+  gilroy_medium2:{
+    fontSize: 16,
+    fontFamily: "gilroy-medium",
+    lineHeight: 20,
+  },
   NotLA: {
     fontSize: 16,
-    fontFamily: "gilroy-bold",
+    fontFamily: "gilroy",
     lineHeight: 20,
   },
   markDownText: {
@@ -135,18 +170,63 @@ export default {
     fontFamily: "gilroy-bold",
     lineHeight: 16,
   },
+  Coompost_welcome_button: {
+    fontSize: 15,
+    fontFamily: "gilroy-bold",
+    lineHeight: 18,
+  },
   TagsText: {
     fontSize: 16,
     fontFamily: "Lato_400Regular",
     lineHeight: 17,
   },
-  gilroy_semibold:{
-    fontSize: 16,
+  gilroy_semibold28:{
+    fontSize: 28,
+    fontFamily: "gilroy-semibold",
+    lineHeight: 33,
+  },
+  sprout_Text:{
+    fontSize: 14,
+    fontFamily: "gilroy-semibold",
+    lineHeight: 14,
+  },
+  Nice_work:{
+    fontSize: 32,
+    fontFamily: "gilroy-semibold",
+    lineHeight: 41,
+  },
+  Horizontal_text:{
+    fontSize: 20,
+    fontFamily: "gilroy-semibold",
+    lineHeight: 25,
+  },
+  gilroy_semibold_2:{
+    fontSize: 24,
+    fontFamily: "gilroy-semibold",
+    lineHeight: 28.6,
+  },
+  gilroy_semibold_1:{
+    fontSize: 18,
+    fontFamily: "gilroy-semibold",
+    lineHeight: 18,
+  },
+  gilroy_semibold_displayText:{
+    fontSize: 14,
     fontFamily: "gilroy-semibold",
     lineHeight: 20,
   },
   gilroy_medium:{
     fontSize: 15,
+    fontFamily: "gilroy-medium",
+    lineHeight: 21,
+  },
+  Beta_terms_condidtion:{
+    fontSize: 12,
+    fontFamily: "gilroy-medium",
+    lineHeight: 16,
+  },
+  gilroy_medium_3:{
+    fontSize: 18,
     fontFamily: "gilroy-medium",
     lineHeight: 21,
   },
@@ -322,9 +402,9 @@ export default {
     lineHeight: 36,
   },
   Description: {
-    fontSize: 17,
+    fontSize: 18,
     fontFamily: "gilroy-bold",
-    lineHeight: 17,
+    lineHeight: 18,
   },
   HeadinglargeIndividual: {
     fontSize: 35,

@@ -19,7 +19,7 @@ export default () => ({
     // owner: 'saim30',
     owner: "dashboard",
     sdkVersion: "46.0.0",
-    version: "5.1.7",
+    version: "5.2.0",
     orientation: "portrait",
     icon: "./assets/images/icons.png",
     scheme: "dashboard-earth",
@@ -56,7 +56,14 @@ export default () => ({
             "This identifier will be used to deliver personalized ads to you.",
         },
       ],      
-      "expo-build-properties",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "targetSdkVersion": 33,
+          }
+        }
+      ],
       "expo-apple-authentication",
       "@logrocket/react-native",
       [
@@ -75,13 +82,13 @@ export default () => ({
     splash: {
       image: "./assets/images/splash.png",
       resizeMode: "contain",
-      backgroundColor: "#D3E2E2",
+      backgroundColor: "#fffdf5",
     },
     extra: {
       API_URL: process.env.API_URL ?? "https://api.dbe.la/graphql",
       production: false,
       expoClient:{
-        version: "5.1.7",
+        version: "5.2.0",
       },
       zipCodeApiKey:
         "HLtYzSLRcvz7Q3XoZpPwFQvUxzysFiGXJ7Bo3Gmr4jRybNomzZ8UohC81ngIG84Z",
@@ -151,7 +158,7 @@ export default () => ({
     android: {
       package: "com.dbe.dashboardearth.v2",
       googleServicesFile: "./google-services.json",
-      versionCode: 517,
+      versionCode: 520,
       useNextNotificationsApi: true,
       permissions: [
         "ACCESS_FINE_LOCATION",
