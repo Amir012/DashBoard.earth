@@ -1,7 +1,5 @@
 import {
   Image,
-  ImageBackground,
-  ListView,
   ScrollView,
   Text,
   View,
@@ -29,12 +27,12 @@ const BetaWelcomeScreen: React.FC<Props> = ({ navigation }) => {
     },
     {
       index: 2,
-      image: require("../../assets/images/Leaf.png"),
+      image: require("../../assets/images/SketchLogo.png"),
       description: "WELCOME_LIST_2",
     },
     {
       index: 3,
-      image: require("../../assets/images/SketchLogo.png"),
+      image: require("../../assets/images/Leaf.png"),
       description: "WELCOME_LIST_3",
     },
     {
@@ -75,8 +73,9 @@ const BetaWelcomeScreen: React.FC<Props> = ({ navigation }) => {
   return (
     <ScrollView style={styles.main_container}>
       <Image
-        source={require("../../assets/images/Recycle_bin.png")}
+        source={require("../../assets/images/DustBin.gif")}
         style={styles.BinLogo}
+        resizeMode="contain"
       />
       <View style={styles.textView}>
         <Text style={styles.beta_welcome_header}>
@@ -111,14 +110,16 @@ const BetaWelcomeScreen: React.FC<Props> = ({ navigation }) => {
           </View>
         </View>
       ))}
+      <View style={{flex:1,paddingVertical:30}}>
       <TouchableOpacity
         style={[styles.Climate_button]}
-        onPress={() => navigation.navigate("BetaWelcomeScreen")}
+        onPress={() => navigation.navigate("Fork")}
       >
         <Text style={styles.getStarted_text_beta}>
           {LanguageTranslation("WELCOME_CTA", language)}
         </Text>
       </TouchableOpacity>
+      </View>
     </ScrollView>
   );
 };
