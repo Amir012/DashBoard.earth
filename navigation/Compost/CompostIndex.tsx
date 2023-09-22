@@ -11,12 +11,13 @@ import Trophy from "../../assets/svg/Reward.svg";
 import RewardSelected from "../../assets/svg/RewardSelected.svg";
 import { LanguageTranslation } from "utils/LanguageData";
 import { LanguageData } from "services/state";
-import { Linking, StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 import CompostHomeScreen from "screens/Beta/CompostHomeScreen/CompostHome";
 import Reward from "screens/Beta/Reward/Reward";
 import SelectedLeaf from '../../assets/svg/SelectedLeaf.svg'
 import Typography from "constants/Typography";
-import InAppBrowser from "react-native-inappbrowser-reborn";
+import { openUrlWithBrowser } from "utils/url";
+import { learnURI } from "services/links";
 const BottomTab = createBottomTabNavigator<BottomTabParamList>();
 
 export default function CompostBottomTabNavigator({ navigation }) {
@@ -24,13 +25,7 @@ export default function CompostBottomTabNavigator({ navigation }) {
   const insets = useSafeAreaInsets();
   const handleLearnPress = async (e: any) => {
     e.preventDefault();
-    const url = "https://www.dashboard.earth/mvp/learn";
-
-    if (await InAppBrowser.isAvailable()) {
-      await InAppBrowser.open(url);
-    } else {
-      Linking.openURL(url);
-    }
+    openUrlWithBrowser(learnURI);
   };
 
   return (

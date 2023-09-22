@@ -3,7 +3,6 @@ import {
   View,
   Text,
   TouchableOpacity,
-  Linking,
   ScrollView,
   Image,
 } from "react-native";
@@ -15,7 +14,8 @@ import Checkbox from "../../../assets/svg/Checkbox.svg";
 import PottedPlant from "../../../assets/svg/PottedPlant_outline.svg";
 import Confetti from "../../../assets/svg/Confetti.svg";
 import CompostHeader from "components/CompostHeader";
-import { InAppBrowser } from "react-native-inappbrowser-reborn";
+import { openUrlWithBrowser } from "utils/url";
+import { prizeURI } from "services/links";
 
 interface Props {
   navigation: any;
@@ -25,13 +25,7 @@ const Reward: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
 
   const handleLearnMorePress = async () => {
-    const url = "https://www.dashboard.earth/prize-guidelines";
-
-    if (await InAppBrowser.isAvailable()) {
-      await InAppBrowser.open(url);
-    } else {
-      Linking.openURL(url);
-    }
+    openUrlWithBrowser(prizeURI);
   };
 
   return (
