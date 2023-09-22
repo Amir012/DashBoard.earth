@@ -235,6 +235,36 @@ export const CREATE_USER_SETTINGS_AND_PROFILE = gql`
   }
 `;
 
+export const CREATE_USER_SETTINGS_AND_PROFILE_FOR_COMPOST = gql`
+  mutation CreateUserSettings(
+    $userId: UUID!
+    $displayName: String!
+    $firstName: String!
+  ) {
+    createUserSetting(
+      input: {
+        userSetting: {
+          firstName: $firstName
+          userId: $userId
+        }
+      }
+    ) {
+      clientMutationId
+      userSetting {
+        id
+        neighbourhood
+      }
+    }
+    createUserProfile(input: { userProfile: { userId: $userId } }) {
+      clientMutationId
+    }
+    updateUser(input: { patch: { displayName: $displayName }, id: $userId }) {
+      clientMutationId
+    }
+  }
+`;
+
+
 export const FORGOT_PASWORD = gql`
   mutation forgotPasswordMutation($email: String!) {
     forgotPassword(input: { email: $email }) {

@@ -34,8 +34,6 @@ import Constants from "expo-constants";
 import CompareVersion from "utils/VersionCheck";
 import { useMutation } from "@apollo/client";
 import { ActivityIndicator } from "react-native-paper";
-import OnboardingWelcome from "screens/OnboardingScreens/OnboardingGetStarted";
-import WelcomeScreen from "screens/Auth/WelcomeScreen";
 import {
   AVAILABLE_PATH,
   GET_PROGRAM_TRACK_ACTIONS,
@@ -48,7 +46,6 @@ import {
   branchLinkFollowedForCustomerIO,
 } from "screens/Auth/component/AnalyticsFunction";
 import { useSegment } from "hooks/useSegment";
-import SignUpSocialScreen from "screens/Auth/SignUpSocialScreen";
 import AnonymousLogin from "screens/Auth/AnonymousLogin";
 import { callBranchWithoutVariable } from "screens/ActionScreen/components/ActionsRefactorFunctions";
 
@@ -63,9 +60,9 @@ Notifications.setNotificationHandler({
 export const MainNavigation = ({ navigation }) => {
   const client = useApolloClient();
   const [isLoggedIn, setLoggedIn] = useState(null);
-  const [isAddress, setAddress] = useState(null);
   const [isUpdate, setUpdate] = useState(false);
   const [loadings, setLoading] = useState(true);
+  const [compostLogin, setCompostLogin] = useState("false");
   const [availAbleTrackLoading, setAvailAbleTrackLoading] = useState(false);
   const [signUpUser, setSignUpUser] = useState("");
   const setActionDetailOpen = useSetRecoilState(actionDetailOpen);
@@ -134,9 +131,6 @@ export const MainNavigation = ({ navigation }) => {
   });
 
   useEffect(() => {
-    // Notifications.addNotificationReceivedListener((notification) => {
-    //   Linking.openURL(notification?.request?.trigger?.payload?.CIO?.push?.link);
-    // });
     Notifications.addNotificationResponseReceivedListener(
       ({ notification }) => {
         if (Platform.OS === "android") {
@@ -234,7 +228,10 @@ export const MainNavigation = ({ navigation }) => {
       setLoggedIn(token);
 
       const userId: any = await AsyncStorage.getItem("USER_ID");
-      const address: any = await AsyncStorage.getItem("ADDRESS");
+      const compostMVPLogin: any = await AsyncStorage.getItem(
+        "COMPOST_MVP_LOGIN"
+      );
+      setCompostLogin(compostMVPLogin);
       const selectedLanguage = await AsyncStorage.getItem("Language");
       const signUp: any = await AsyncStorage.getItem("SignUp");
 
@@ -256,7 +253,6 @@ export const MainNavigation = ({ navigation }) => {
         });
       }
       setUserId(userId);
-      setAddress(address);
       let ParamsList: any = await Branch.getLatestReferringParams();
       if (lastNotificationResponse && lastNotificationResponse?.notification) {
         (async () => {
@@ -325,7 +321,7 @@ export const MainNavigation = ({ navigation }) => {
         if (token && userId) {
           getBranchLink(ParamsList?.link);
         }
-        if(!userId){
+        if (!userId) {
           setBranchParams(ParamsList);
         }
       } else {
@@ -479,6 +475,10 @@ export const MainNavigation = ({ navigation }) => {
     }
   };
 
+  const compostNavigation = () => {
+    navigation.replace("Fork");
+  };
+
   const navigteToSignUp = () => {
     let data = {};
     navigation.navigate("SignUp", { alreadyAccount: true, data: data });
@@ -510,19 +510,12 @@ export const MainNavigation = ({ navigation }) => {
             navigteFunction()
           ) : (
             <>
-              {isAddress === "true" || isAddress === null ? (
-                <>
-                  {userTracksData?.userTracks?.nodes?.length <= 0 &&
-                  !getBranchParams ? (
-                    <BottomTabNavigator {...{ navigation }} />
-                  ) : (
-                    <BottomTabNavigator {...{ navigation }} />
-                  )}
-                </>
+              {compostLogin === "true" ? (
+                compostNavigation()
               ) : (
                 <BottomTabNavigator {...{ navigation }} />
-                // <WelcomeScreen {...{ navigation }} />
               )}
+              {/*<WelcomeScreen {...{ navigation }} />*/}
             </>
           )}
         </>

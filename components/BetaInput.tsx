@@ -75,12 +75,13 @@ const BetaInput: React.FC<Props> = React.forwardRef<TextInput, Props>(
       error: {
         color: "red",
         marginLeft: 15,
-        marginTop: 2,
       },
       input: {
         marginVertical: 8,
         marginHorizontal: 20,
         justifyContent:'center',
+        fontSize: 16,
+        fontFamily: "gilroy-medium",
         height: 48,
       },
       inputValid: {},
@@ -104,7 +105,6 @@ const BetaInput: React.FC<Props> = React.forwardRef<TextInput, Props>(
           placeholderTextColor={Colors.primaryGround900}
           style={[
             styles.input,
-            {fontSize:16,lineHeight:secureTextEntry?0:23},
             inputStyle,
             error ? styles.inputNotValid : styles.inputValid,
             {
