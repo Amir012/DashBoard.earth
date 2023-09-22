@@ -75,6 +75,7 @@ const BetaWelcomeScreen: React.FC<Props> = ({ navigation }) => {
       <Image
         source={require("../../assets/images/DustBin.gif")}
         style={styles.BinLogo}
+        resizeMode="contain"
       />
       <View style={styles.textView}>
         <Text style={styles.beta_welcome_header}>
