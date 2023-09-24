@@ -11,17 +11,22 @@ import Trophy from "../../assets/svg/Reward.svg";
 import RewardSelected from "../../assets/svg/RewardSelected.svg";
 import { LanguageTranslation } from "utils/LanguageData";
 import { LanguageData } from "services/state";
-import { StyleSheet, Text } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 import CompostHomeScreen from "screens/Beta/CompostHomeScreen/CompostHome";
 import Reward from "screens/Beta/Reward/Reward";
-import Learn from "screens/Beta/Learn/Learn";
 import SelectedLeaf from '../../assets/svg/SelectedLeaf.svg'
 import Typography from "constants/Typography";
+import { openUrlWithBrowser } from "utils/url";
+import { learnURI } from "services/links";
 const BottomTab = createBottomTabNavigator<BottomTabParamList>();
 
 export default function CompostBottomTabNavigator({ navigation }) {
   const language = useRecoilValue(LanguageData);
   const insets = useSafeAreaInsets();
+  const handleLearnPress = async (e: any) => {
+    e.preventDefault();
+    openUrlWithBrowser(learnURI);
+  };
 
   return (
     <>
@@ -72,10 +77,9 @@ export default function CompostBottomTabNavigator({ navigation }) {
         />
         <BottomTab.Screen
           name={"Learn"}
-          component={Learn}
+          component={View}
           listeners={() => ({
-            tabPress: () => {
-            },
+            tabPress: handleLearnPress,
           })}
           options={{
             tabBarLabel: ({ focused }) => (
