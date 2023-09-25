@@ -1,5 +1,12 @@
 import React, { useEffect, useState } from "react";
-import { Text, View, Platform, Image, TouchableOpacity } from "react-native";
+import {
+  Text,
+  View,
+  Platform,
+  Image,
+  TouchableOpacity,
+  ScrollView,
+} from "react-native";
 import LogRocket from "@logrocket/react-native";
 import Colors from "constants/Colors";
 import { LanguageTranslation } from "utils/LanguageData";
@@ -44,10 +51,8 @@ import CustomeLoadingButton from "components/CustomeLoadingButton";
 import {
   ADD_USER_TO_PROGRAM,
   AVAILABLE_PATH,
-  GET_COMPST_MVP_TRACK,
   GET_USER_EMAIL,
   GET_USER_JOINED_AND_COMPOST_TRACK,
-  GET_USER_JOINED_TRACK,
   GET_USER_JOINED_TRACKS,
   GET_USER_LOCATION,
 } from "modules/Program";
@@ -92,7 +97,8 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
   const setUserIdRecoil = useSetRecoilState(LoggedInUserId);
   const [createUserLocation] = useMutation(CREATE_USER_LOCATION);
   const setPartnerTrackAvaiable = useSetRecoilState(partnerTrackAvaiable);
-  const [createUserMembershipForComposttrack] = useMutation(ADD_USER_TO_PROGRAM);
+  const [createUserMembershipForComposttrack] =
+    useMutation(ADD_USER_TO_PROGRAM);
   const setUserSavedLocationWithBound = useSetRecoilState(
     UserSavedLocationWithBound
   );
@@ -268,9 +274,9 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
           loginResponse?.login?.apiToken ||
           loginResponse?.loginSocial?.apiToken ||
           loginResponse?.socialSignon?.result?.apitoken;
-          if(socialLoginResponse){
-            getCompostTrackFun(userId);
-          }
+        if (socialLoginResponse) {
+          getCompostTrackFun(userId);
+        }
         await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
         await AsyncStorage.setItem("USER_ID", userId);
         await AsyncStorage.setItem("USER_EMAIL", email);
@@ -362,7 +368,9 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
       })
         .then(async (response: any) => {
           setAsyncIds(response);
-          getCompostTrackFun(response?.data?.socialSignon?.result?.apitoken?.userId);
+          getCompostTrackFun(
+            response?.data?.socialSignon?.result?.apitoken?.userId
+          );
         })
         .catch((error: any) => {
           reloadingFalse();
@@ -399,9 +407,9 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
         let userID =
           response?.socialSignon?.result?.apitoken?.userId ||
           response?.registerSocial?.apiToken?.userId;
-          if(socialLoginResponse){
-            getCompostTrackFun(userID);
-          }
+        if (socialLoginResponse) {
+          getCompostTrackFun(userID);
+        }
         await userAddress({
           variables: {
             userId: userID,
@@ -416,22 +424,22 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
     })();
   }, [SocialResponse]);
 
-  useEffect(()=>{
-    if(compostTrack?.tracks?.nodes?.length > 0){
+  useEffect(() => {
+    if (compostTrack?.tracks?.nodes?.length > 0) {
       const idExist = compostTrack?.userTracks?.nodes.find(
         (item: any) => compostTrack?.tracks?.nodes[0]?.id === item?.trackId
       );
       AsyncStorage.setItem("COMPOST_MVP_LOGIN", "true");
-      if(!idExist){
+      if (!idExist) {
         createTrackMembership(compostTrack?.tracks?.nodes[0]?.id);
-      }else{
+      } else {
         navigation.reset({
           index: 0,
           routes: [{ name: "CompostRoot" }],
         });
       }
     }
-  },[compostTrack])
+  }, [compostTrack]);
 
   useEffect(() => {
     if (userEmailResponse && userAddressData) {
@@ -464,8 +472,8 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
         const { userId, accessToken } =
           response?.socialSignon?.result?.apitoken ||
           response?.registerSocial?.apiToken;
-          setUserId(userId);
-          setUserIdRecoil(userId);
+        setUserId(userId);
+        setUserIdRecoil(userId);
         setUserEmail(userEmail);
         await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
         await AsyncStorage.setItem("USER_ID", userId);
@@ -574,7 +582,9 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
       })
         .then(async (response: any) => {
           setAsyncIds(response);
-          getCompostTrackFun(response?.data?.socialSignon?.result?.apitoken?.userId);
+          getCompostTrackFun(
+            response?.data?.socialSignon?.result?.apitoken?.userId
+          );
         })
         .catch((error: any) => {
           if (!credential?.email && credential) {
@@ -654,7 +664,9 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
               })
                 .then(async (response: any) => {
                   setAsyncIds(response);
-                  getCompostTrackFun(response?.data?.socialSignon?.result?.apitoken?.userId);
+                  getCompostTrackFun(
+                    response?.data?.socialSignon?.result?.apitoken?.userId
+                  );
                 })
                 .catch((error: any) => {
                   reloadingFalse();
@@ -712,128 +724,142 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
 
   return (
     <View style={styles.mainContainer}>
-      <View
-        style={{
-          marginTop: "10%",
-          flexDirection: "row",
-          paddingHorizontal: 20,
-        }}
-      >
-        <View>
-          <TouchableOpacity
-            style={styles.back_button_touch}
-            onPress={() => navigation.goBack()}
-          >
-            <BackIcon />
+      <ScrollView>
+        <View
+          style={{
+            marginTop: "10%",
+            flexDirection: "row",
+            paddingHorizontal: 20,
+          }}
+        >
+          <View>
+            <TouchableOpacity
+              style={styles.back_button_touch}
+              onPress={() => navigation.goBack()}
+            >
+              <BackIcon />
+            </TouchableOpacity>
+          </View>
+          <View style={styles.progrssBar}>
+            <ProgressBar width={"94%"} />
+          </View>
+        </View>
+        <View style={styles.logoContainer}>
+          <Image
+            source={require("../../assets/images/SignUp.gif")}
+            resizeMode={"contain"}
+            style={{ height: 184, width: 184 }}
+          />
+        </View>
+        <Text style={styles.SignUp_Heading}>
+          {LanguageTranslation("CREATE_AN_ACCOUNT_HEADER", language) ||
+            "Create an account to see your impact an earn rewards"}
+        </Text>
+        {googleLoading ? (
+          <CustomeLoadingButton
+            indicatorColor={Colors.primaryGround900}
+            containerStyle={styles.buttonSocialLoginStyleSignUp}
+          />
+        ) : (
+          <ButtonSocialLogin
+            style={styles.buttonSocialLoginStyleSignUp}
+            type="primary"
+            SocialSvg={GoogleSvg}
+            gradient={true}
+            labelStyle={styles.buttonTextSocial}
+            label={LanguageTranslation("CREATE_AN_ACCOUNT_GOOGLE", language)}
+            onPress={googleLogin}
+            disabled={false}
+          />
+        )}
+        {faceBookLoading ? (
+          <CustomeLoadingButton
+            indicatorColor={Colors.primaryGround900}
+            containerStyle={styles.buttonSocialLoginStyleSignUp}
+          />
+        ) : (
+          <ButtonSocialLogin
+            style={styles.buttonSocialLoginStyleSignUp}
+            type="primary"
+            SocialSvg={FacebookSvg}
+            gradient={true}
+            labelStyle={styles.buttonTextSocial}
+            label={
+              LanguageTranslation("CREATE_AN_ACCOUNT_FACEBOOK", language) ||
+              "Login With Facebook"
+            }
+            onPress={facebookLogin}
+            disabled={false}
+          />
+        )}
+        {Platform.OS === "ios" ? (
+          <>
+            {loading ? (
+              <CustomeLoadingButton
+                indicatorColor={Colors.primaryGround900}
+                containerStyle={styles.buttonSocialLoginStyleSignUp}
+              />
+            ) : (
+              <ButtonSocialLogin
+                style={styles.buttonSocialLoginStyleSignUp}
+                type="primary"
+                gradient={true}
+                SocialSvg={AppleSvg}
+                labelStyle={styles.buttonTextSocialApple}
+                label={LanguageTranslation("CREATE_AN_ACCOUNT_APPLE", language)}
+                onPress={appleLogin}
+                disabled={false}
+              />
+            )}
+          </>
+        ) : null}
+
+        <ButtonSocialLogin
+          style={styles.buttonSocialLoginStyleSignUp}
+          type="primary"
+          SocialSvg={SignUp}
+          gradient={true}
+          labelStyle={[styles.buttonTextSocial]}
+          label={LanguageTranslation("CREATE_AN_ACCOUNT_EMAIL", language)}
+          onPress={handleNext}
+        />
+        <View style={styles.notLaflow}>
+          <Text style={styles.Login}>
+            {LanguageTranslation("ENTRY_ALREADY_HAVE_AN_ACCOUNT", language)}
+          </Text>
+          <TouchableOpacity onPress={() => alert("yes")}>
+            <Text style={[styles.Login, { textDecorationLine: "underline" }]}>
+              {LanguageTranslation("ENTRY_LOG_IN", language) || "Login"}
+            </Text>
           </TouchableOpacity>
         </View>
-        <View style={styles.progrssBar}>
-          <ProgressBar width={"94%"} />
-        </View>
-      </View>
-      <View style={styles.logoContainer}>
-        <Image
-          source={require("../../assets/images/SignUpBetaIcon.png")}
-          style={{ height: 184, width: 184 }}
-        />
-      </View>
-      <Text style={styles.SignUp_Heading}>
-        {LanguageTranslation("CREATE_AN_ACCOUNT_HEADER", language)}
-      </Text>
-      {googleLoading ? (
-        <CustomeLoadingButton
-          indicatorColor={Colors.primaryGround900}
-          containerStyle={styles.buttonSocialLoginStyleSignUp}
-        />
-      ) : (
-        <ButtonSocialLogin
-          style={styles.buttonSocialLoginStyleSignUp}
-          type="primary"
-          SocialSvg={GoogleSvg}
-          gradient={true}
-          labelStyle={styles.buttonTextSocial}
-          label={LanguageTranslation("CREATE_AN_ACCOUNT_GOOGLE", language)}
-          onPress={googleLogin}
-          disabled={false}
-        />
-      )}
-      {faceBookLoading ? (
-        <CustomeLoadingButton
-          indicatorColor={Colors.primaryGround900}
-          containerStyle={styles.buttonSocialLoginStyleSignUp}
-        />
-      ) : (
-        <ButtonSocialLogin
-          style={styles.buttonSocialLoginStyleSignUp}
-          type="primary"
-          SocialSvg={FacebookSvg}
-          gradient={true}
-          labelStyle={styles.buttonTextSocial}
-          label={
-            LanguageTranslation("CREATE_AN_ACCOUNT_FACEBOOK", language) ||
-            "Login With Facebook"
-          }
-          onPress={facebookLogin}
-          disabled={false}
-        />
-      )}
-      {Platform.OS === "ios" ? (
-        <>
-          {loading ? (
-            <CustomeLoadingButton
-              indicatorColor={Colors.primaryGround900}
-              containerStyle={styles.buttonSocialLoginStyleSignUp}
-            />
-          ) : (
-            <ButtonSocialLogin
-              style={styles.buttonSocialLoginStyleSignUp}
-              type="primary"
-              gradient={true}
-              SocialSvg={AppleSvg}
-              labelStyle={styles.buttonTextSocialApple}
-              label={LanguageTranslation("CREATE_AN_ACCOUNT_APPLE", language)}
-              onPress={appleLogin}
-              disabled={false}
-            />
-          )}
-        </>
-      ) : null}
-
-      <ButtonSocialLogin
-        style={styles.buttonSocialLoginStyleSignUp}
-        type="primary"
-        SocialSvg={SignUp}
-        gradient={true}
-        labelStyle={[styles.buttonTextSocialApple, { paddingLeft: 15 }]}
-        label={LanguageTranslation("CREATE_AN_ACCOUNT_EMAIL", language)}
-        onPress={handleNext}
-      />
-      <View style={styles.termsCondition_view}>
-        <View style={styles.termsCondition_sub_view}>
-          <View style={{ flexDirection: "row" }}>
-            <Text style={styles.LaSignupTermText1}>
-              {LanguageTranslation(
-                "CREATE_AN_ACCOUNT_AGREE_TO_TERMS",
-                language
-              )}
-            </Text>
-            <TouchableOpacity onPress={handleTermsPress}>
-              <Text
-                style={[
-                  styles.LaSignupTermText1,
-                  { textDecorationLine: "underline" },
-                ]}
-              >
-                {" "}
+        <View style={styles.termsCondition_view}>
+          <View style={styles.termsCondition_sub_view}>
+            <View style={{ flexDirection: "row" }}>
+              <Text style={styles.LaSignupTermText1}>
                 {LanguageTranslation(
-                  "Create_an_account_Terms_of_Use",
+                  "CREATE_AN_ACCOUNT_AGREE_TO_TERMS",
                   language
                 )}
               </Text>
-            </TouchableOpacity>
+              <TouchableOpacity onPress={handleTermsPress}>
+                <Text
+                  style={[
+                    styles.LaSignupTermText1,
+                    { textDecorationLine: "underline" },
+                  ]}
+                >
+                  {" "}
+                  {LanguageTranslation(
+                    "Create_an_account_Terms_of_Use",
+                    language
+                  )}
+                </Text>
+              </TouchableOpacity>
+            </View>
           </View>
         </View>
-      </View>
+      </ScrollView>
     </View>
   );
 };
