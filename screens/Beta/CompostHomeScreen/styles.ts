@@ -11,6 +11,14 @@ export const styles = StyleSheet.create({
     alignItems: "center",
     paddingRight: 40,
   },
+  actionView:{
+    width: 253, 
+    height: 253, 
+    justifyContent:'center',
+    alignSelf:'center',
+    marginVertical: 10,
+    borderRadius: 150,
+  },
   main_container_fork3: {
     flex: 1,
     backgroundColor: Colors.white,
@@ -35,16 +43,13 @@ export const styles = StyleSheet.create({
     ...Typography.gilroy_semibold28,
   },
   gradient: {
-    width: 233,
-    height: 233,
-    alignSelf: "center",
-    alignItems: "center",
+    width: '100%',
+    height: '100%',
     borderRadius: 150,
-    marginTop: 10,
-    paddingTop: "0.1%",
   },
   graident_text: {
     ...Typography.gilroy_bold_button,
+    color:Colors.primaryGround900
   },
   weeklyLoggedText: {
     marginVertical: 40,
@@ -63,6 +68,7 @@ export const styles = StyleSheet.create({
   component_text:{
     ...Typography.Beta_terms_condidtion,
     opacity:0.6,
+    color:Colors.primaryGround900
   },
   scrollView: {
     paddingHorizontal: 5,
@@ -74,6 +80,7 @@ export const styles = StyleSheet.create({
     paddingVertical: 12,
     borderBottomWidth: 3,
     borderBottomColor: "transparent",
+    color:Colors.primaryGround900,
   },
   selectedItem: {
     borderBottomColor: Colors.lightGreen, // Change this to your desired color
@@ -83,19 +90,24 @@ export const styles = StyleSheet.create({
     color:Colors.primaryGround900,
   },
   mainScrollView:{ marginTop: "7%", flexGrow: 1, backgroundColor: "white" },
-  IconPress:{ flex: 1, justifyContent: "center",width:'100%' },
+  IconPress:{ 
+    alignSelf:'center',
+    position:"absolute" 
+  },
   IconView:{ justifyContent: "center", alignSelf: "center" },
   addIcon:{ height: 56, width: 56, alignSelf: "center" },
   YourImpact_card_Text: {
     textAlign: "center",
     paddingHorizontal: 25,
     ...Typography.Actiontitles,
+    color:Colors.primaryGround900
   },
   YourImpact_card_text_2: {
     textAlign: "center",
     paddingHorizontal: 20,
     ...Typography.gilroy_medium,
     paddingTop: 10,
+    color:Colors.primaryGround900
   },
   NeighborHood_text: {
     textAlign: "center",

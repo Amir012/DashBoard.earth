@@ -11,7 +11,6 @@ import NextIcon from "../../../assets/svg/NextIcon.svg";
 import Plus from "../../../assets/svg/Plus.svg";
 import Minus from "../../../assets/svg/Minus.svg";
 import Colors from "constants/Colors";
-import { transparent } from "react-native-paper/lib/typescript/styles/colors";
 interface Props {
   navigation: any;
   route: any;
@@ -26,7 +25,6 @@ const YesForkScreen_3: React.FC<Props> = ({ navigation, route }) => {
   const opacity2 = useRef(new Animated.Value(0)).current;
   const opacity3 = useRef(new Animated.Value(0)).current;
   useEffect(() => {
-    // Define the animation sequence for each text block
     const animation1 = Animated.timing(opacity1, {
       toValue: text1 ? 0 : 1, // Toggle opacity based on text1 state
       duration: 700, // Duration in milliseconds
@@ -155,13 +153,12 @@ const YesForkScreen_3: React.FC<Props> = ({ navigation, route }) => {
             <Animated.View style={{ opacity: opacity3 }}>
           <View style={styles.margin}>
             <Text style={styles.textDisplay_2}>
-              {LanguageTranslation("ONBOARDING_NO_3_ANSWER_3", language) ||
-                "You'll often hear the terms biodegradable and compostable used interchangeably. But the differences between the two terms are key."}
+              {LanguageTranslation("ONBOARDING_NO_3_ANSWER_3", language)}
             </Text>
           </View>
           </Animated.View>
         ) : null}
-        <View style={[styles.bottomLine,{marginBottom:30}]}></View>
+        <View style={[{marginBottom:30}]}></View>
       </View>
     </ScrollView>
     {/* <View style={{flex:1 }}> */}

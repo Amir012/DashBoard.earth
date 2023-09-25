@@ -56,6 +56,7 @@ export const styles = StyleSheet.create({
   },
   list_text: {
     ...Typography.gilroy_medium,
+    color:Colors.primaryGround900
   },
   termsCondition_view: {
     flex: 1,
@@ -70,6 +71,7 @@ export const styles = StyleSheet.create({
   },
   list_text_fork_heading: {
     ...Typography.gilroy_medium_fork_heading,
+    color:Colors.primaryGround900
   },
   progrssBar: { justifyContent: "center", paddingLeft: "7%", flex: 1 },
   ForkImage: { height: 183, width: "100%", borderRadius: 12 },
@@ -78,14 +80,17 @@ export const styles = StyleSheet.create({
     height: 170,
     width: "100%",
     ...Typography.gilroy_semibold28,
+    color:Colors.primaryGround900
   },
   fork_body_3: {
     width: "100%",
     ...Typography.gilroy_semibold28,
+    color:Colors.primaryGround900
   },
   fork_body_2: {
     ...Typography.gilroy_semibold_2,
     paddingRight: 10,
+    color:Colors.primaryGround900
   },
   fork3_text1: {
     width: "80%",
@@ -94,10 +99,12 @@ export const styles = StyleSheet.create({
   },
   textDisplay_1: {
     ...Typography.markDownH3,
+    color:Colors.primaryGround900
   },
   textDisplay_2: {
     paddingVertical: 5,
     ...Typography.gilroy_semibold_displayText,
+    color:Colors.primaryGround900
   },
   IconMargin: { marginRight: 10 },
   bottomLine: {
@@ -135,16 +142,18 @@ export const styles = StyleSheet.create({
   },
   fork_button: {
     height: 56,
-    width: 168,
+    width:'48%',
     backgroundColor: "#2538371A",
     justifyContent: "center",
-    alignItems: "center",
+    alignItems: 'center',
     borderRadius: 100,
   },
   fork_button_container: {
     marginTop: 30,
+    height: 56,
+    width: "100%",
     flexDirection: "row",
-    justifyContent: "center",
+    justifyContent: 'space-between'
   },
   Climate_button: {
     marginTop: 10,
@@ -157,7 +166,7 @@ export const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
   },
-  beta_button_text: { ...Typography.Actiontitles },
+  beta_button_text: { ...Typography.Actiontitles,color:Colors.primaryGround900 },
   main_text: {
     marginBottom: 10,
     paddingRight: 15,
