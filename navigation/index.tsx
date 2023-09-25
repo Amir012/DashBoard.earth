@@ -82,6 +82,7 @@ import YesForkScreen_3 from "screens/Beta/YesButtonFork/Fork3";
 import BetaSocialSignUp from "screens/Beta/BetaSocialSIgnUpScreen";
 import SignUpBeta from "screens/Beta/SignUpBeta";
 import CompostBottomTabNavigator from "./Compost/CompostIndex";
+import CompostSignInScreen from "screens/Beta/BetaSignIn";
 
 const Stack = createStackNavigator();
 const androidWriteKey = "EakT1zQn6Oz2PfaWa04q6ag2qhIy0sAx";
@@ -351,6 +352,13 @@ const RootNavigator = () => {
       <Stack.Screen
         name="BetaSocialSignUp"
         component={BetaSocialSignUp}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="CompostSignInScreen"
+        component={CompostSignInScreen}
         options={{
           headerShown: false,
         }}

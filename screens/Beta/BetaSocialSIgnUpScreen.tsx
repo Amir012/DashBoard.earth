@@ -827,7 +827,7 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
           <Text style={styles.Login}>
             {LanguageTranslation("ENTRY_ALREADY_HAVE_AN_ACCOUNT", language)}
           </Text>
-          <TouchableOpacity onPress={() => alert("yes")}>
+          <TouchableOpacity onPress={() => navigation.navigate("CompostSignInScreen")}>
             <Text style={[styles.Login, { textDecorationLine: "underline" }]}>
               {LanguageTranslation("ENTRY_LOG_IN", language) || "Login"}
             </Text>

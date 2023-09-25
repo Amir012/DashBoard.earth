@@ -5,6 +5,7 @@ import {
   TouchableOpacityProps,
   StyleProp,
   TextStyle,
+  Text,
 } from 'react-native';
 import Arrow from 'assets/svg/arrow-right.svg';
 import Colors from 'constants/Colors';
@@ -14,6 +15,7 @@ interface Props extends TouchableOpacityProps {
   label?: string;
   type?: 'primary' | 'secondary' | 'side' | 'inactive';
   labelStyle?: StyleProp<TextStyle>;
+  button_compost?:any;
 }
 
 const Button: React.FC<Props> = ({
@@ -22,6 +24,7 @@ const Button: React.FC<Props> = ({
   style,
   labelStyle,
   disabled,
+  button_compost,
   ...props
 }) => (
   <TouchableOpacity
@@ -29,7 +32,9 @@ const Button: React.FC<Props> = ({
     disabled={disabled}
     {...props}
   >
-    {!!label && <TitleText style={[styles.label, labelStyle]}>{label ?? 'undefined'}</TitleText>}
+    {!button_compost? (!!label && <TitleText style={[styles.label, labelStyle]}>{label ?? 'undefined'}</TitleText>):
+    <Text style={[styles.label, labelStyle]}>{label ?? 'undefined'}</Text>}
+    
     {type === 'side' && <Arrow width={6} />}
   </TouchableOpacity>
 );
