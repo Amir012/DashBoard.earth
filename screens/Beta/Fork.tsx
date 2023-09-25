@@ -1,6 +1,5 @@
-import { Image, Text, View } from "react-native";
+import { Image, Text, View,TouchableOpacity } from "react-native";
 import React from "react";
-import { TouchableOpacity } from "react-native-gesture-handler";
 import { styles } from "./styles";
 import { LanguageTranslation } from "utils/LanguageData";
 import { useRecoilValue } from "recoil";
