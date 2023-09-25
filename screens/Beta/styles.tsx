@@ -85,10 +85,12 @@ export const styles = StyleSheet.create({
   fork_body_3: {
     width: "100%",
     ...Typography.gilroy_semibold28,
+    color:Colors.primaryGround900
   },
   fork_body_2: {
     ...Typography.gilroy_semibold_2,
     paddingRight: 10,
+    color:Colors.primaryGround900
   },
   fork3_text1: {
     width: "80%",
@@ -97,10 +99,12 @@ export const styles = StyleSheet.create({
   },
   textDisplay_1: {
     ...Typography.markDownH3,
+    color:Colors.primaryGround900
   },
   textDisplay_2: {
     paddingVertical: 5,
     ...Typography.gilroy_semibold_displayText,
+    color:Colors.primaryGround900
   },
   IconMargin: { marginRight: 10 },
   bottomLine: {
