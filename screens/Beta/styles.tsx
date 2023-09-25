@@ -86,6 +86,7 @@ export const styles = StyleSheet.create({
   fork_body_2: {
     ...Typography.gilroy_semibold_2,
     paddingRight: 10,
+    color:Colors.primaryGround900
   },
   fork3_text1: {
     width: "80%",
