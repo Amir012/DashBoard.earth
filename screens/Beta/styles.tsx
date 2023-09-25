@@ -59,6 +59,9 @@ export const styles = StyleSheet.create({
   },
   termsCondition_view: {
     flex: 1,
+    marginTop:50,
+    marginBottom:10,
+    backgroundColor:'red'
   },
   termsCondition_sub_view: {
     position: "absolute",
@@ -266,7 +269,7 @@ export const styles = StyleSheet.create({
     fontSize: 18,
     fontFamily: "gilroy-bold",
     lineHeight: 18,
-    marginHorizontal: 10,
+    marginHorizontal: 20,
     color: Colors.primaryGround900,
   },
   LaSignupTermText1: {
@@ -396,6 +399,19 @@ export const styles = StyleSheet.create({
     paddingTop: 10,
     color: Colors.primaryGround900,
   },
+  notLaflow:{
+    flexDirection: "row",
+    alignSelf: "center",
+    alignItems: "center",
+    marginHorizontal: 26,
+    marginBottom: 20,
+    marginTop: "8%",
+  },
+  Login:{
+    ...Typography.NotAnLA,
+    color:Colors.primaryGround900,
+    justifyContent:'center',
+  }
 });
 
 export const verticalOffset = Platform.OS === "android" ? -150 : -225;
