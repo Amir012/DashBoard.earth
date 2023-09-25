@@ -56,6 +56,7 @@ export const styles = StyleSheet.create({
   },
   list_text: {
     ...Typography.gilroy_medium,
+    color:Colors.primaryGround900
   },
   termsCondition_view: {
     flex: 1,
