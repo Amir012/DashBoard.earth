@@ -10,6 +10,14 @@ export const styles = StyleSheet.create({
     alignItems: "center",
     paddingRight: 40,
   },
+  actionView:{
+    width: 253, 
+    height: 253, 
+    justifyContent:'center',
+    alignSelf:'center',
+    marginVertical: 10,
+    borderRadius: 150,
+  },
   main_container_fork3: {
     flex: 1,
     backgroundColor: Colors.white,
@@ -34,13 +42,9 @@ export const styles = StyleSheet.create({
     ...Typography.gilroy_semibold28,
   },
   gradient: {
-    width: 233,
-    height: 233,
-    alignSelf: "center",
-    alignItems: "center",
+    width: '100%',
+    height: '100%',
     borderRadius: 150,
-    marginTop: 10,
-    paddingTop: "0.1%",
   },
   graident_text: {
     ...Typography.gilroy_bold_button,
@@ -85,7 +89,10 @@ export const styles = StyleSheet.create({
     color:Colors.primaryGround900
   },
   mainScrollView:{ marginTop: "7%", flexGrow: 1, backgroundColor: "white" },
-  IconPress:{ flex: 1, justifyContent: "center",width:'100%' },
+  IconPress:{ 
+    alignSelf:'center',
+    position:"absolute" 
+  },
   IconView:{ justifyContent: "center", alignSelf: "center" },
   addIcon:{ height: 56, width: 56, alignSelf: "center" },
   YourImpact_card_Text: {
