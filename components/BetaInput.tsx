@@ -6,11 +6,15 @@ import {
   ViewStyle,
   TextInputProps,
   TextStyle,
-  TextInput
+  TextInput,
 } from "react-native";
 import Colors from "constants/Colors";
 import RegularText from "./RegularText";
 import Typography from "constants/Typography";
+import { Icon } from "native-base";
+import { TouchableOpacity } from "react-native-gesture-handler";
+import BackIcon from "../assets/svg/BackIconBeta.svg";
+import { Ionicons } from "@expo/vector-icons";
 
 interface Props extends TextInputProps {
   style?: StyleProp<ViewStyle>;
@@ -26,7 +30,9 @@ interface Props extends TextInputProps {
   errorStyle?: any;
   underline?: any;
   errorContainer?: any;
-  secureTextEntry?:any;
+  secureTextEntry?: any;
+  passwordIcon?: any;
+  passwordIconfunction?: any;
 }
 
 const BetaInput: React.FC<Props> = React.forwardRef<TextInput, Props>(
@@ -45,12 +51,14 @@ const BetaInput: React.FC<Props> = React.forwardRef<TextInput, Props>(
       outlineProp,
       textColorProp,
       secureTextEntry,
+      passwordIcon,
+      passwordIconfunction,
       ...rest
     },
     ref
   ) => {
     const [isFocused, setIsFocused] = useState(false);
-
+    const [visible, setvisible] = useState(true);
     // Handle focus event
     const handleFocus = () => {
       setIsFocused(true);
@@ -79,7 +87,7 @@ const BetaInput: React.FC<Props> = React.forwardRef<TextInput, Props>(
       input: {
         marginVertical: 8,
         marginHorizontal: 20,
-        justifyContent:'center',
+        justifyContent: "center",
         fontSize: 16,
         fontFamily: "gilroy-medium",
         height: 48,
@@ -108,13 +116,33 @@ const BetaInput: React.FC<Props> = React.forwardRef<TextInput, Props>(
             inputStyle,
             error ? styles.inputNotValid : styles.inputValid,
             {
-              borderColor: isFocused ? Colors.primaryGround900 : Colors.betaInput,
-            },{paddingVertical:secureTextEntry?8:8},
-            
+              borderColor: isFocused
+                ? Colors.primaryGround900
+                : Colors.betaInput,
+            },
+            { paddingVertical: secureTextEntry ? 8 : 8 },
           ]}
           {...rest}
           secureTextEntry={secureTextEntry}
         />
+        {console.log(JSON.stringify(passwordIconfunction),visible)}
+        {passwordIcon ? (
+          <View style={{ position: "absolute", end: "10%", bottom: "28%" }}>
+            <TouchableOpacity  onPress={passwordIconfunction} >
+            <Ionicons
+              name={
+                !secureTextEntry
+                  ? "eye-outline"
+                  : "eye-off-outline"
+              }
+              size={26}
+              color={Colors.primaryGround900}
+            />
+            </TouchableOpacity>
+          </View>
+        ) : (
+          <></>
+        )}
         {error && (
           <View style={errorContainer}>
             <RegularText

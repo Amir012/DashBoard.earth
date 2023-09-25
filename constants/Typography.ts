@@ -39,6 +39,11 @@ export default {
     fontFamily: "gilroy-medium",
     lineHeight: 22,
   },
+  forget_passoword:{
+    fontSize: 12,
+    fontFamily: "gilroy-medium",
+    lineHeight: 16,
+  },
   gilroy_medium_fork_heading:{
     fontSize: 18,
     fontFamily: "gilroy-medium",

@@ -1,5 +1,6 @@
 import Colors from "constants/Colors";
 import Typography from "constants/Typography";
+import colors from "native-base/lib/typescript/theme/base/colors";
 import { Dimensions, Platform, StyleSheet } from "react-native";
 let deviceWidth = Dimensions.get("window").width;
 
@@ -79,6 +80,7 @@ export const styles = StyleSheet.create({
   },
   itemText: {
     ...Typography.Horizontal_text,
+    color:Colors.primaryGround900,
   },
   mainScrollView:{ marginTop: "7%", flexGrow: 1, backgroundColor: "white" },
   IconPress:{ flex: 1, justifyContent: "center",width:'100%' },

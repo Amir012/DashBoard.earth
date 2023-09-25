@@ -192,6 +192,16 @@ export const styles = StyleSheet.create({
     backgroundColor: "#000000B2",
     marginHorizontal: 10,
   },
+  Compost_login_line: {
+    flex: 1,
+    height: 1,
+    backgroundColor: "#D9D9D9",
+    marginHorizontal: 10,
+  },
+  compost_login_text:{
+    color: Colors.primaryGround900,
+    ...Typography.gilroy_medium_fork_heading,
+  },
   orText: {
     fontSize: 16,
     color: "#000000B2",
@@ -211,8 +221,17 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 15,
     flex: 1,
   },
+  LoginIn_scrollview: {
+    flexGrow: 1,
+  },
   scrollViewContainer: {
     flexGrow: 1,
+  },
+  Compost_button: {
+    marginTop: 36,
+    marginHorizontal: 25,
+    backgroundColor: Colors.primaryGround900,
+    height:56
   },
   button: {
     marginTop: 36,
@@ -252,6 +271,16 @@ export const styles = StyleSheet.create({
     borderColor: Colors.border_color,
     backgroundColor: Colors.white,
   },
+  buttonSocialLoginStyleSignIn: {
+    alignSelf: "center",
+    height: "100%",
+    width: "100%",
+    borderRadius: 30,
+    borderWidth: 1,
+    justifyContent: "center",
+    borderColor: Colors.login_button_Color,
+    backgroundColor: Colors.white,
+  },
   buttonTextSocial: {
     fontSize: 18,
     fontFamily: "gilroy-bold",
@@ -283,6 +312,10 @@ export const styles = StyleSheet.create({
     ...Typography.ButtonCopy,
     color: Colors.primaryGround900,
   },
+  buttonTextCompost: {
+    ...Typography.Actiontitles,
+    color: Colors.white,
+  },
   orCenterText: {
     ...Typography.memberNumbers,
     alignSelf: "center",
@@ -296,6 +329,21 @@ export const styles = StyleSheet.create({
     paddingTop: 65,
     textTransform: "none",
     marginTop: 10,
+    color: Colors.primaryGround900,
+  },
+  Welcome: {
+    ...Typography.gilroy_semibold_2,
+    alignSelf: "center",
+    paddingTop: 65,
+    textTransform: "none",
+    marginTop: 10,
+    color: Colors.primaryGround900,
+  },
+  sub_header: {
+    ...Typography.gilroy_medium_fork_heading,
+    alignSelf: "center",
+    marginTop: 25,
+    marginBottom: 20,
     color: Colors.primaryGround900,
   },
   headerText: {

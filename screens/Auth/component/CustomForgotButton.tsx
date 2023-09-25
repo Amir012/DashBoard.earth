@@ -6,18 +6,20 @@ import { LanguageTranslation } from 'utils/LanguageData';
 import { styles } from './styles';
 
 interface Props {
-  navigation: any
+  navigation: any;
+  stylesCustom:any;
+  text:any;
 }
 
-const CustomForgotButton: React.FC<Props> = ({ navigation }) => {
+const CustomForgotButton: React.FC<Props> = ({ navigation,stylesCustom,text }) => {
   const language = useRecoilValue(LanguageData);
   return (
     <TouchableOpacity
       onPress={() => navigation.navigate('ForgotPassword')}
-      style={styles.ForgotLink}
+      style={stylesCustom===true?styles.ForgotLink_Compost:styles.ForgotLink}
     >
-      <Text style={styles.underline}>
-        {LanguageTranslation('Forgot_password', language)}
+      <Text style={stylesCustom===true?styles.compost_underline:styles.underline}>
+        {text?LanguageTranslation(text, language):LanguageTranslation("Forgot_password",LanguageData)}
       </Text>
     </TouchableOpacity>
   );
