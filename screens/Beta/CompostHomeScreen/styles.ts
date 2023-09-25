@@ -44,6 +44,7 @@ export const styles = StyleSheet.create({
   },
   graident_text: {
     ...Typography.gilroy_bold_button,
+    color:Colors.primaryGround900
   },
   weeklyLoggedText: {
     marginVertical: 40,
@@ -62,6 +63,7 @@ export const styles = StyleSheet.create({
   component_text:{
     ...Typography.Beta_terms_condidtion,
     opacity:0.6,
+    color:Colors.primaryGround900
   },
   scrollView: {
     paddingHorizontal: 5,
@@ -73,12 +75,14 @@ export const styles = StyleSheet.create({
     paddingVertical: 12,
     borderBottomWidth: 3,
     borderBottomColor: "transparent",
+    color:Colors.primaryGround900,
   },
   selectedItem: {
     borderBottomColor: Colors.lightGreen, // Change this to your desired color
   },
   itemText: {
     ...Typography.Horizontal_text,
+    color:Colors.primaryGround900
   },
   mainScrollView:{ marginTop: "7%", flexGrow: 1, backgroundColor: "white" },
   IconPress:{ flex: 1, justifyContent: "center",width:'100%' },
@@ -88,12 +92,14 @@ export const styles = StyleSheet.create({
     textAlign: "center",
     paddingHorizontal: 25,
     ...Typography.Actiontitles,
+    color:Colors.primaryGround900
   },
   YourImpact_card_text_2: {
     textAlign: "center",
     paddingHorizontal: 20,
     ...Typography.gilroy_medium,
     paddingTop: 10,
+    color:Colors.primaryGround900
   },
   NeighborHood_text: {
     textAlign: "center",
