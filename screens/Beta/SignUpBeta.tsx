@@ -186,7 +186,12 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
       },
       refetchQueries: [GET_USER_JOINED_TRACKS],
     }).then((response: any) => {
-      
+      analyticsService.track({
+        event: "enrolled_in_MVP",
+        properties: {
+          enrolled_in_MVP: true,
+        },
+      });
       navigation.reset({
         index: 0,
         routes: [{ name: "CompostRoot" }],
@@ -201,12 +206,6 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
       );
       AsyncStorage.setItem("COMPOST_MVP_LOGIN", "true");
       if (!idExist) {
-        analyticsService.track({
-          event: "enrolled_in_MVP",
-          properties: {
-            enrolled_in_MVP: true,
-          },
-        });
         createTrackMembership(compostTrack?.tracks?.nodes[0]?.id);
       } else {
         navigation.reset({
