@@ -11,14 +11,18 @@ import { styles } from "./styles";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { LanguageTranslation } from "utils/LanguageData";
 import { useRecoilValue } from "recoil";
-import { LanguageData } from "services/state";
+import { LanguageData, LoggedInUserId } from "services/state";
 import { LinearGradient } from "expo-linear-gradient";
 import Colors from "constants/Colors";
+import { analytics, analyticsService } from "services/analytics";
+
 interface Props {
   navigation: any;
 }
 const BetaWelcomeScreen: React.FC<Props> = ({ navigation }) => {
   const language = useRecoilValue(LanguageData);
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
+
   const dictionary = [
     {
       index: 1,
@@ -69,6 +73,10 @@ const BetaWelcomeScreen: React.FC<Props> = ({ navigation }) => {
     };
   }, []);
 
+  const handleGetStarted = () => {
+    analyticsService.track({event: "MVP_welcome_screen_CTA_clicked", userId: loggedInUserId});
+    navigation.navigate("Fork");
+  }
 
   return (
     <ScrollView style={styles.main_container}>
@@ -113,7 +121,7 @@ const BetaWelcomeScreen: React.FC<Props> = ({ navigation }) => {
       <View style={{flex:1,paddingVertical:30}}>
       <TouchableOpacity
         style={[styles.Climate_button]}
-        onPress={() => navigation.navigate("Fork")}
+        onPress={handleGetStarted}
       >
         <Text style={styles.getStarted_text_beta}>
           {LanguageTranslation("WELCOME_CTA", language)}

@@ -21,7 +21,7 @@ import {
 import { TextInput } from "react-native-paper";
 import { GET_ORGANIZATION } from "../../modules/Actions";
 import { ACCESS_TOKEN } from "services/storage";
-import { analytics } from "services/analytics";
+import { analytics, analyticsService } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
 import { useRecoilValue, useSetRecoilState } from "recoil";
 import Typography from "constants/Typography";
@@ -295,20 +295,20 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
               $email: email,
               date: new Date().toDateString(),
             });
-            analytics.track("onboarding_account_created", {
-              distinct_id: userId,
-              email: email,
-              language_code: localStoreLanguage ? localStoreLanguage : "",
-              authentication_source: "Email",
-            });
-            Segment?.cio?.track(userId, {
-              name: "onboarding_account_created",
-              data: {
+
+            analyticsService.track({
+              event: "onboarding_account_created",
+              properties: {
+                distinct_id: userId,
+                language_code: localStoreLanguage ?? "",
                 email: email,
-                language_code: localStoreLanguage ? localStoreLanguage : "",
                 authentication_source: "Email",
+                firstName: firstName,
+                lastName: lastName,
               },
+              userId,
             });
+
             const eventName = "af_complete_registration";
             const eventValues = { af_registration_method: "Email" };
             if (typeId) {

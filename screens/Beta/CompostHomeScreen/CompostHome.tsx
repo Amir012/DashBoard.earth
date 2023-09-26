@@ -12,6 +12,7 @@ import Typography from "constants/Typography";
 import ImpactCard from "./Component/ImpactCard";
 import CompostImpactModal from "components/CompostImpactModal";
 import NeighboorhoodCard from "./Component/Neighborhood";
+import { analyticsService } from "services/analytics";
 interface Props {
   navigation: any;
   route: any;
@@ -19,7 +20,7 @@ interface Props {
 const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
   const [selectedItem, setSelectedItem] = useState(null);
-  const [meTabModal, setmeTabModal] = useState(false);
+  const [meTabModal, setMeTabModal] = useState(false);
   const [ViewAll, setViewAll] = useState(false);
   const [compostComplete, setCompostComplete] = useState(false);
   const items = [
@@ -50,18 +51,42 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       id: "dc878de7-281a-4df1-e682-f30fb90baa9f",
     },
   ];
+
   useEffect(() => {
     if (selectedItem === null) {
       setSelectedItem(1);
     }
   }, []);
+
   const handleItemClick = (itemId: any) => {
+    if (itemId === 1) {
+      analyticsService.track({
+        event: "MVP_homescreen_your_tab_clicked",
+      });
+    } else if (itemId === 2) {
+      analyticsService.track({
+        event: "MVP_homescreen_neighborhood_tab_clicked",
+      });
+    } else if (itemId === 3) {
+      analyticsService.track({
+        event: "MVP_homescreen_city_tab_clicked",
+      });
+    }
     setSelectedItem(itemId);
   };
+
   const Close = () => {
     setViewAll(false);
-    setmeTabModal(false);
+    setMeTabModal(false);
   };
+
+  const handleCompostedAction = () => {
+    analyticsService.track({
+      event: "MVP_homescreen_log_action_clicked",
+    });
+    setMeTabModal(true);
+  };
+
   return (
     <View style={styles.main_container_fork3}>
       <ScrollView
@@ -89,9 +114,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
           >
             <TouchableOpacity
               style={styles.IconPress}
-              onPress={() => {
-                setmeTabModal(true);
-              }}
+              onPress={handleCompostedAction}
             >
               <View style={styles.IconView}>
                 <Image
@@ -146,7 +169,12 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
                     { paddingRight: item?.id === 3 ? 30 : 16 },
                   ]}
                 >
-                  <Text style={[styles.itemText,{opacity:selectedItem===item?.id?1:0.5}]}>
+                  <Text
+                    style={[
+                      styles.itemText,
+                      { opacity: selectedItem === item?.id ? 1 : 0.5 },
+                    ]}
+                  >
                     {LanguageTranslation(item.text, language)}
                   </Text>
                 </TouchableOpacity>
@@ -155,29 +183,33 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
           </ScrollView>
           <View style={styles.underline}></View>
         </View>
-        <View style={{marginVertical:10}}>
-        {compostComplete === false && selectedItem===1 ? (
-          <ImpactCard
-            title={"HOME_YOUR_IMPACT_EMPTY_STATE_HEADER"}
-            text={"HOME_YOUR_IMPACT_EMPTY_STATE_BODY"}
-            image={require("../../../assets/images/PottedPlant.png")}
-          />
-        ) :
-         (selectedItem===1 ? <View>
-            <ImpactCard
-              title={"HOME_YOUR_IMPACT_TAB"}
-              text={"HOME_YOUR_IMPACT_EMPTY_STATE_BODY"}
-              image={require("../../../assets/images/Parrot.png")}
-              ImageStyle={styles.main_image}
-            />
+        <View style={{ marginVertical: 10 }}>
+          {compostComplete === false && selectedItem === 1 ? (
             <ImpactCard
               title={"HOME_YOUR_IMPACT_EMPTY_STATE_HEADER"}
               text={"HOME_YOUR_IMPACT_EMPTY_STATE_BODY"}
-              image={require("../../../assets/images/CarIcon.png")}
-              ImageStyle={styles.main_image_2}
+              image={require("../../../assets/images/PottedPlant.png")}
             />
-          </View>:(selectedItem===2?<NeighboorhoodCard/>:<></>)
-        )}
+          ) : selectedItem === 1 ? (
+            <View>
+              <ImpactCard
+                title={"HOME_YOUR_IMPACT_TAB"}
+                text={"HOME_YOUR_IMPACT_EMPTY_STATE_BODY"}
+                image={require("../../../assets/images/Parrot.png")}
+                ImageStyle={styles.main_image}
+              />
+              <ImpactCard
+                title={"HOME_YOUR_IMPACT_EMPTY_STATE_HEADER"}
+                text={"HOME_YOUR_IMPACT_EMPTY_STATE_BODY"}
+                image={require("../../../assets/images/CarIcon.png")}
+                ImageStyle={styles.main_image_2}
+              />
+            </View>
+          ) : selectedItem === 2 ? (
+            <NeighboorhoodCard />
+          ) : (
+            <></>
+          )}
         </View>
       </ScrollView>
       <CompostImpactModal
@@ -187,7 +219,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
         viewall={ViewAll}
         onButtonPress={(value) => {
           setCompostComplete(value);
-          setmeTabModal(false);
+          setMeTabModal(false);
         }}
       />
     </View>

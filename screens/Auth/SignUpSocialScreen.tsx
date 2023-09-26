@@ -36,7 +36,7 @@ import {
   USER_ID,
 } from "modules/Auth";
 import { useApolloClient, useLazyQuery, useMutation } from "@apollo/client";
-import { analytics } from "services/analytics";
+import { analytics, analyticsService } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
 import {
   CREATE_MEMBERSHIP_MUTATION,
@@ -308,14 +308,12 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           },
         });
         if (socialLoginPlatform) {
-          analytics.track("signed_in_successfully", {
-            authentication_source: socialLoginPlatform,
-          });
-          Segment?.cio?.track(userId, {
-            name: "signed_in_successfully",
-            data: {
+          analyticsService.track({
+            event: "signed_in_successfully",
+            properties: {
               authentication_source: socialLoginPlatform,
             },
+            userId,
           });
         }
         await getUserDisplayName();
@@ -463,20 +461,20 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         if (!userEmailResponse?.getCurrentUser?.userSetting) {
           if (response?.socialSignon?.result?.isNewUser || !socialLoginError) {
             const localStoreLanguage = await AsyncStorage.getItem("Language");
-            analytics.track("onboarding_account_created", {
-              distinct_id: userId,
-              email: userEmail,
-              language_code: localStoreLanguage ? localStoreLanguage : "",
-              authentication_source: socialLoginPlatform,
-            });
-            Segment?.cio?.track(userId, {
-              name: "onboarding_account_created",
-              data: {
+
+            analyticsService.track({
+              event: "onboarding_account_created",
+              properties: {
+                distinct_id: userId,
+                language_code: localStoreLanguage ?? "",
                 email: userEmail,
-                language_code: localStoreLanguage ? localStoreLanguage : "",
                 authentication_source: socialLoginPlatform,
+                firstName: firstName,
+                lastName: lastName,
               },
+              userId,
             });
+
             callBranchWithoutVariable("onboarding_account_created");
             const eventName = "af_complete_registration";
             const eventValues = { af_registration_method: socialLoginPlatform };
@@ -581,7 +579,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const appleLogin = async () => {
-    let neighborhood=data?.neighbourhood_name
+    let neighborhood = data?.neighbourhood_name;
     let credential: any;
     try {
       signUpEvent("sign_up_with_clicked", "Apple");
@@ -619,9 +617,9 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
             navigation.navigate("GetEmailScreen", {
               locationData,
               Social_SignUp_Data: credential,
-              data:{
-                neighborhood_name:neighborhood,
-              }
+              data: {
+                neighborhood_name: neighborhood,
+              },
             });
             setLoading(false);
           }
@@ -631,9 +629,9 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         navigation.navigate("GetEmailScreen", {
           locationData,
           Social_SignUp_Data: credential,
-          data:{
-            neighborhood_name:neighborhood,
-          }
+          data: {
+            neighborhood_name: neighborhood,
+          },
         });
       }
       setLoading(false);
@@ -899,18 +897,20 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
       </View>
       <View style={styles.termsCondition_view}>
         <View style={styles.termsCondition_sub_view}>
-        <Text style={styles.LaSignupTermText1}>
-          {LanguageTranslation("SIGN_UP_TERMS_PREFIX", language)}
-        </Text>
-        <TouchableOpacity onPress={handleTermsPress}>
-          <Text style={[styles.LaSignupTermText1, { textDecorationLine: "underline" }]}>
-            {" "}
-            {LanguageTranslation(
-              "email_password_terms",
-              language
-            )}
+          <Text style={styles.LaSignupTermText1}>
+            {LanguageTranslation("SIGN_UP_TERMS_PREFIX", language)}
           </Text>
-        </TouchableOpacity>
+          <TouchableOpacity onPress={handleTermsPress}>
+            <Text
+              style={[
+                styles.LaSignupTermText1,
+                { textDecorationLine: "underline" },
+              ]}
+            >
+              {" "}
+              {LanguageTranslation("email_password_terms", language)}
+            </Text>
+          </TouchableOpacity>
         </View>
       </View>
     </View>

@@ -34,6 +34,7 @@ import {
 } from "modules/Auth";
 import { ACCESS_TOKEN } from "services/storage";
 import LoadingButton from "components/LoadinButton";
+import { analyticsService } from "services/analytics";
 interface Props {
   navigation: any;
   route: any;
@@ -43,8 +44,8 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
   const passwordRef = useRef<HTMLButtonElement>(null);
   const passwordConfirmRef = useRef<HTMLButtonElement>(null);
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [email, setEmail] = useState("sa4441028@gmail.com");
+  const [password, setPassword] = useState("aassddff");
   const [emailError, setEmailError] = useState<string | undefined>(undefined);
   const [passwordError, setPasswordError] = useState<string | undefined>(
     undefined
@@ -54,7 +55,7 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
   const setUserEmail = useSetRecoilState(LoggedInUserEmail);
   const firstNameRef = useRef<HTMLButtonElement>(null);
   const emailNameRef = useRef<HTMLButtonElement>(null);
-  const [firstName, setFirstName] = useState("");
+  const [firstName, setFirstName] = useState("Amir");
   const [loading, setLoading] = useState(false);
   const [disable, setDisable] = useState(false);
   const [firstNameError, setFirstNameError] = useState<string | undefined>(
@@ -109,6 +110,21 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
       .then((response: any) => {
         (async () => {
           if (response) {
+            const localStoreLanguage = await AsyncStorage.getItem(
+              "Language"
+            );
+
+            analyticsService.track({
+              event: "onboarding_account_created",
+              properties: {
+                distinct_id: userId,
+                language_code: localStoreLanguage ?? "",
+                email: email,
+                authentication_source: 'email',
+                firstName: firstName,
+              },
+              userId,
+            });
             setUserEmail(email);
           }
         })();
@@ -170,6 +186,7 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
       },
       refetchQueries: [GET_USER_JOINED_TRACKS],
     }).then((response: any) => {
+      
       navigation.reset({
         index: 0,
         routes: [{ name: "CompostRoot" }],
@@ -184,6 +201,12 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
       );
       AsyncStorage.setItem("COMPOST_MVP_LOGIN", "true");
       if (!idExist) {
+        analyticsService.track({
+          event: "enrolled_in_MVP",
+          properties: {
+            enrolled_in_MVP: true,
+          },
+        });
         createTrackMembership(compostTrack?.tracks?.nodes[0]?.id);
       } else {
         navigation.reset({

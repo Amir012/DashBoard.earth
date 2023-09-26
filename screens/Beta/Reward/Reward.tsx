@@ -16,6 +16,7 @@ import Confetti from "../../../assets/svg/Confetti.svg";
 import CompostHeader from "components/CompostHeader";
 import { openUrlWithBrowser } from "utils/url";
 import { prizeURI } from "services/links";
+import { analyticsService } from "services/analytics";
 
 interface Props {
   navigation: any;
@@ -25,6 +26,9 @@ const Reward: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
 
   const handleLearnMorePress = async () => {
+    analyticsService.track({
+      event: "MVP_rewards_contest_details_clicked",
+    });
     openUrlWithBrowser(prizeURI);
   };
 

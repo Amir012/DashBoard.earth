@@ -18,6 +18,7 @@ import SelectedLeaf from '../../assets/svg/SelectedLeaf.svg'
 import Typography from "constants/Typography";
 import { openUrlWithBrowser } from "utils/url";
 import { learnURI } from "services/links";
+import { analyticsService } from "services/analytics";
 const BottomTab = createBottomTabNavigator<BottomTabParamList>();
 
 export default function CompostBottomTabNavigator({ navigation }) {
@@ -25,7 +26,16 @@ export default function CompostBottomTabNavigator({ navigation }) {
   const insets = useSafeAreaInsets();
   const handleLearnPress = async (e: any) => {
     e.preventDefault();
+    analyticsService.track({
+      event: "MVP_learn_tab_clicked",
+    });
     openUrlWithBrowser(learnURI);
+  };
+
+  const handleRewards = () => {
+    analyticsService.track({
+      event: "MVP_rewards_tab_clicked",
+    });
   };
 
   return (
@@ -102,9 +112,7 @@ export default function CompostBottomTabNavigator({ navigation }) {
           name={"Reward"}
           component={Reward}
           listeners={() => ({
-            tabPress: () => {
-
-            },
+            tabPress: handleRewards,
           })}
           options={{
             tabBarLabel: ({ focused }) => (

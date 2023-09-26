@@ -64,6 +64,7 @@ import {
 import { EsTermsURI, termsURI } from "services/links";
 import { callBranchWithoutVariable } from "../Auth/component/BranchEvent";
 import { AppsFlyer } from "constants/AppsFlyer";
+import { analyticsService } from "services/analytics";
 interface Props {
   navigation: any;
   route: any;
@@ -92,7 +93,8 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
   const setUserIdRecoil = useSetRecoilState(LoggedInUserId);
   const [createUserLocation] = useMutation(CREATE_USER_LOCATION);
   const setPartnerTrackAvaiable = useSetRecoilState(partnerTrackAvaiable);
-  const [createUserMembershipForComposttrack] = useMutation(ADD_USER_TO_PROGRAM);
+  const [createUserMembershipForComposttrack] =
+    useMutation(ADD_USER_TO_PROGRAM);
   const setUserSavedLocationWithBound = useSetRecoilState(
     UserSavedLocationWithBound
   );
@@ -268,9 +270,9 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
           loginResponse?.login?.apiToken ||
           loginResponse?.loginSocial?.apiToken ||
           loginResponse?.socialSignon?.result?.apitoken;
-          if(socialLoginResponse){
-            getCompostTrackFun(userId);
-          }
+        if (socialLoginResponse) {
+          getCompostTrackFun(userId);
+        }
         await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
         await AsyncStorage.setItem("USER_ID", userId);
         await AsyncStorage.setItem("USER_EMAIL", email);
@@ -323,6 +325,9 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
       },
       refetchQueries: [GET_USER_JOINED_TRACKS],
     }).then((response: any) => {
+      analyticsService.track({
+        event: "enrolled_in_MVP"
+      });
       navigation.reset({
         index: 0,
         routes: [{ name: "CompostRoot" }],
@@ -362,7 +367,26 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
       })
         .then(async (response: any) => {
           setAsyncIds(response);
-          getCompostTrackFun(response?.data?.socialSignon?.result?.apitoken?.userId);
+          getCompostTrackFun(
+            response?.data?.socialSignon?.result?.apitoken?.userId
+          );
+
+          const localStoreLanguage = await AsyncStorage.getItem(
+            "Language"
+          );
+
+          analyticsService.track({
+            event: "onboarding_account_created",
+            properties: {
+              distinct_id: userId,
+              language_code: localStoreLanguage ?? "",
+              email: userInfo?.user?.email,
+              authentication_source: socialLoginPlatform,
+              firstName: firstName,
+              lastName: lastName,
+            },
+            userId,
+          });
         })
         .catch((error: any) => {
           reloadingFalse();
@@ -399,9 +423,9 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
         let userID =
           response?.socialSignon?.result?.apitoken?.userId ||
           response?.registerSocial?.apiToken?.userId;
-          if(socialLoginResponse){
-            getCompostTrackFun(userID);
-          }
+        if (socialLoginResponse) {
+          getCompostTrackFun(userID);
+        }
         await userAddress({
           variables: {
             userId: userID,
@@ -416,22 +440,22 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
     })();
   }, [SocialResponse]);
 
-  useEffect(()=>{
-    if(compostTrack?.tracks?.nodes?.length > 0){
+  useEffect(() => {
+    if (compostTrack?.tracks?.nodes?.length > 0) {
       const idExist = compostTrack?.userTracks?.nodes.find(
         (item: any) => compostTrack?.tracks?.nodes[0]?.id === item?.trackId
       );
       AsyncStorage.setItem("COMPOST_MVP_LOGIN", "true");
-      if(!idExist){
+      if (!idExist) {
         createTrackMembership(compostTrack?.tracks?.nodes[0]?.id);
-      }else{
+      } else {
         navigation.reset({
           index: 0,
           routes: [{ name: "CompostRoot" }],
         });
       }
     }
-  },[compostTrack])
+  }, [compostTrack]);
 
   useEffect(() => {
     if (userEmailResponse && userAddressData) {
@@ -464,8 +488,8 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
         const { userId, accessToken } =
           response?.socialSignon?.result?.apitoken ||
           response?.registerSocial?.apiToken;
-          setUserId(userId);
-          setUserIdRecoil(userId);
+        setUserId(userId);
+        setUserIdRecoil(userId);
         setUserEmail(userEmail);
         await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
         await AsyncStorage.setItem("USER_ID", userId);
@@ -574,7 +598,26 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
       })
         .then(async (response: any) => {
           setAsyncIds(response);
-          getCompostTrackFun(response?.data?.socialSignon?.result?.apitoken?.userId);
+          getCompostTrackFun(
+            response?.data?.socialSignon?.result?.apitoken?.userId
+          );
+          
+          const localStoreLanguage = await AsyncStorage.getItem(
+            "Language"
+          );
+
+          analyticsService.track({
+            event: "onboarding_account_created",
+            properties: {
+              distinct_id: userId,
+              language_code: localStoreLanguage ?? "",
+              email: credential?.email,
+              authentication_source: socialLoginPlatform,
+              firstName: firstName,
+              lastName: lastName,
+            },
+            userId,
+          });
         })
         .catch((error: any) => {
           if (!credential?.email && credential) {
@@ -654,7 +697,25 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
               })
                 .then(async (response: any) => {
                   setAsyncIds(response);
-                  getCompostTrackFun(response?.data?.socialSignon?.result?.apitoken?.userId);
+                  getCompostTrackFun(
+                    response?.data?.socialSignon?.result?.apitoken?.userId
+                  );
+                  const localStoreLanguage = await AsyncStorage.getItem(
+                    "Language"
+                  );
+
+                  analyticsService.track({
+                    event: "onboarding_account_created",
+                    properties: {
+                      distinct_id: userId,
+                      language_code: localStoreLanguage ?? "",
+                      email: currentProfile?.email,
+                      authentication_source: socialLoginPlatform,
+                      firstName: firstName,
+                      lastName: lastName,
+                    },
+                    userId,
+                  });
                 })
                 .catch((error: any) => {
                   reloadingFalse();
