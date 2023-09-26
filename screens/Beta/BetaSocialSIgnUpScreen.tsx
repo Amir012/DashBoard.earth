@@ -580,6 +580,7 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
         .catch((error: any) => {
           if (!credential?.email && credential) {
             navigation.navigate("GetEmailScreen", {
+              compsotMVP: true,
               locationData,
               Social_SignUp_Data: credential,
               data: {
@@ -592,6 +593,7 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
     } catch (e: any) {
       if (!credential?.email && credential) {
         navigation.navigate("GetEmailScreen", {
+          compsotMVP: true,
           locationData,
           Social_SignUp_Data: credential,
           data: {
