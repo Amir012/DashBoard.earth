@@ -176,13 +176,12 @@ const YesForkScreen_3: React.FC<Props> = ({ navigation, route }) => {
             <Animated.View style={{ opacity: opacity3 }}>
               <View style={styles.margin}>
                 <Text style={styles.textDisplay_2}>
-                  {LanguageTranslation("ONBOARDING_NO_3_ANSWER_3", language) ||
-                    "You'll often hear the terms biodegradable and compostable used interchangeably. But the differences between the two terms are key."}
+                  {LanguageTranslation("ONBOARDING_NO_3_ANSWER_3", language)}
                 </Text>
               </View>
             </Animated.View>
           ) : null}
-          <View style={[styles.bottomLine, { marginBottom: 30 }]}></View>
+          <View style={[{ marginBottom: 30 }]}></View>
         </View>
       </ScrollView>
       {/* <View style={{flex:1 }}> */}
@@ -194,38 +193,6 @@ const YesForkScreen_3: React.FC<Props> = ({ navigation, route }) => {
           <NextIcon />
         </TouchableOpacity>
       </View>
-      <View style={styles.margin}>
-        <TouchableOpacity
-          style={styles.main_view}
-          onPress={() => handleText3()}
-        >
-          <Text style={styles.fork3_text1}>
-            {LanguageTranslation("ONBOARDING_NO_3_LIST_3", language)}
-          </Text>
-          {text3 === true ? (
-            <Plus style={styles.IconMargin} />
-          ) : (
-            <Minus style={styles.IconMargin} />
-          )}
-        </TouchableOpacity>
-        {text3 === false ? (
-            <Animated.View style={{ opacity: opacity3 }}>
-          <View style={styles.margin}>
-            <Text style={styles.textDisplay_2}>
-              {LanguageTranslation("ONBOARDING_NO_3_ANSWER_3", language)}
-            </Text>
-          </View>
-          </Animated.View>
-        ) : null}
-        <View style={[{marginBottom:30}]}></View>
-      </View>
-    </ScrollView>
-    {/* <View style={{flex:1 }}> */}
-        <View style={styles.Next_button_fork3}>
-          <TouchableOpacity style={styles.next_Icon} onPress={() => {navigation.navigate("BetaSocialSignUp")}}>
-            <NextIcon />
-          </TouchableOpacity>
-        </View>
       {/* </View> */}
     </View>
   );
