@@ -53,12 +53,12 @@ const CompostImpactModal: React.FC<Props> = ({
           style={{ height: 216, width: 216 }}
           source={require("../assets/images/CompostImpact.png")}
         />
-        <Text style={{ ...Typography.Nice_work }}>
+        <Text style={{ ...Typography.Nice_work,color:Colors.primaryGround900 }}>
           {LanguageTranslation("REWARDS_SHEET_HEADER", language)}
         </Text>
         <View style={styles.spout_view}>
           <Plant />
-          <Text>
+          <Text style={styles.sprout_text}>
             {LanguageTranslation("REWARDS_SHEET_POINT_EARNED", language)}
           </Text>
         </View>
@@ -77,8 +77,6 @@ const styles = StyleSheet.create({
   container: {
     backgroundColor: "white",
     position: "absolute",
-    // bottom: 1,
-    // height: "85%",
     width: "100%",
     borderTopLeftRadius: 25,
     borderBottomRightRadius: 25,
@@ -86,8 +84,6 @@ const styles = StyleSheet.create({
   action_container: {
     backgroundColor: Colors.mainlyBlue,
     position: "absolute",
-    // bottom: "1%",
-    // width: "100%",
     display: "flex",
     alignSelf: "center",
     borderTopLeftRadius: 25,
@@ -131,7 +127,7 @@ const styles = StyleSheet.create({
     paddingBottom: 1,
     borderBottomColor: Colors.warmNaturalType,
   },
-  text:{textAlign:'center',width:"90%",marginTop:15,...Typography.gilroy_medium,paddingVertical:"5%"},
+  text:{textAlign:'center',width:"90%",marginTop:15,...Typography.gilroy_medium,paddingVertical:"5%",color:Colors.primaryGround900},
   spout_view: {
     marginTop:"5%",
     flexDirection: "row",
@@ -144,5 +140,9 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   button_view:{justifyContent:'center',width:"90%",marginTop:"5%",...Typography.gilroy_medium,backgroundColor:Colors.primaryGround900,height:56,borderRadius:100,alignItems:'center'},
-  modal_button:{color:Colors.white,...Typography.Actiontitles}
+  modal_button:{color:Colors.white,...Typography.Actiontitles},
+  sprout_text:{
+    ...Typography.sprout_Text,
+    color:Colors.primaryGround900,  
+  }
 });

@@ -11,7 +11,6 @@ import NextIcon from "../../../assets/svg/NextIcon.svg";
 import Plus from "../../../assets/svg/Plus.svg";
 import Minus from "../../../assets/svg/Minus.svg";
 import Colors from "constants/Colors";
-import { transparent } from "react-native-paper/lib/typescript/styles/colors";
 import { analyticsService } from "services/analytics";
 interface Props {
   navigation: any;
@@ -27,7 +26,6 @@ const YesForkScreen_3: React.FC<Props> = ({ navigation, route }) => {
   const opacity2 = useRef(new Animated.Value(0)).current;
   const opacity3 = useRef(new Animated.Value(0)).current;
   useEffect(() => {
-    // Define the animation sequence for each text block
     const animation1 = Animated.timing(opacity1, {
       toValue: text1 ? 0 : 1, // Toggle opacity based on text1 state
       duration: 700, // Duration in milliseconds
@@ -196,6 +194,38 @@ const YesForkScreen_3: React.FC<Props> = ({ navigation, route }) => {
           <NextIcon />
         </TouchableOpacity>
       </View>
+      <View style={styles.margin}>
+        <TouchableOpacity
+          style={styles.main_view}
+          onPress={() => handleText3()}
+        >
+          <Text style={styles.fork3_text1}>
+            {LanguageTranslation("ONBOARDING_NO_3_LIST_3", language)}
+          </Text>
+          {text3 === true ? (
+            <Plus style={styles.IconMargin} />
+          ) : (
+            <Minus style={styles.IconMargin} />
+          )}
+        </TouchableOpacity>
+        {text3 === false ? (
+            <Animated.View style={{ opacity: opacity3 }}>
+          <View style={styles.margin}>
+            <Text style={styles.textDisplay_2}>
+              {LanguageTranslation("ONBOARDING_NO_3_ANSWER_3", language)}
+            </Text>
+          </View>
+          </Animated.View>
+        ) : null}
+        <View style={[{marginBottom:30}]}></View>
+      </View>
+    </ScrollView>
+    {/* <View style={{flex:1 }}> */}
+        <View style={styles.Next_button_fork3}>
+          <TouchableOpacity style={styles.next_Icon} onPress={() => {navigation.navigate("BetaSocialSignUp")}}>
+            <NextIcon />
+          </TouchableOpacity>
+        </View>
       {/* </View> */}
     </View>
   );

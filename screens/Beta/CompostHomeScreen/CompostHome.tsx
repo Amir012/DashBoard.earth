@@ -1,5 +1,12 @@
 import React, { useEffect, useState } from "react";
-import { View, Text, ScrollView, Image, TouchableOpacity } from "react-native";
+import {
+  View,
+  Text,
+  ScrollView,
+  Image,
+  TouchableOpacity,
+  Animated,
+} from "react-native";
 import { styles } from "./styles";
 import { useRecoilValue } from "recoil";
 import { LanguageTranslation } from "utils/LanguageData";
@@ -13,6 +20,7 @@ import ImpactCard from "./Component/ImpactCard";
 import CompostImpactModal from "components/CompostImpactModal";
 import NeighboorhoodCard from "./Component/Neighborhood";
 import { analyticsService } from "services/analytics";
+import global from '../../../services/global';
 interface Props {
   navigation: any;
   route: any;
@@ -30,6 +38,61 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     { id: 2, text: "HOME_NEIGHBORHOOD_IMPACT" },
     { id: 3, text: "HOME_LA_IMPACT" },
   ];
+
+  const [actionHeight] = useState(new Animated.Value(233));
+  const [actionWidth] = useState(new Animated.Value(233));
+
+  function actionAnimateZoomIn(terminator: any) {
+    if (terminator) {
+      clearTimeout(global.actionZoomInTimeout)
+    } else {
+      Animated.timing(actionHeight, {
+        toValue: 253,
+        duration: 1500,
+        useNativeDriver: false,
+      }).start();
+      Animated.timing(actionWidth, {
+        toValue: 253,
+        duration: 1500,
+        useNativeDriver: false,
+      }).start();
+      global.actionZoomInTimeout = setTimeout(function () {
+        actionAnimateZoomOut(false);
+      }, 3000);
+    }
+  }
+
+  function actionAnimateZoomOut(terminator: any) {
+    if (terminator) {
+      clearTimeout(global.actionZoomOutTimeout)
+    } else {
+      let dateTime= new Date();
+    let time = dateTime.toLocaleTimeString();
+    console.log(time, global.actionZoomOutTimeout);
+      Animated.timing(actionHeight, {
+        toValue: 233,
+        duration: 1500,
+        useNativeDriver: false,
+      }).start();
+      Animated.timing(actionWidth, {
+        toValue: 233,
+        duration: 1500,
+        useNativeDriver: false,
+      }).start();
+      global.actionZoomOutTimeout = setTimeout(function () {
+        actionAnimateZoomIn(false);
+      }, 3000);
+    }
+  }
+
+  useEffect(() => {
+    if (!compostComplete) {
+      actionAnimateZoomIn(false);
+    } else {
+      actionAnimateZoomOut(true);
+      actionAnimateZoomIn(true);
+    }
+  }, [compostComplete]);
 
   const value = [
     {
@@ -107,17 +170,30 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
                 "Action for you in"}
             </Text>
           </View>
-        ) : (
-          <></>
-        )}
+        ) : null}
+
         {compostComplete === false ? (
-          <LinearGradient
-            style={styles.gradient}
-            locations={[0, 0.7]}
-            colors={[Colors.login_gradient, Colors.gradeintColor]}
-            start={{ x: 0.5, y: 0.9 }}
-            end={{ x: 0.5, y: 0.1 }}
+          <TouchableOpacity
+            style={styles.actionView}
+            onPress={() => {
+              setmeTabModal(true);
+            }}
           >
+            <Animated.View
+              style={{
+                alignSelf: "center",
+                width: actionWidth,
+                height: actionHeight,
+              }}
+            >
+              <LinearGradient
+                style={styles.gradient}
+                locations={[0, 0.7]}
+                colors={[Colors.login_gradient, Colors.gradeintColor]}
+                start={{ x: 0.5, y: 0.9 }}
+                end={{ x: 0.5, y: 0.1 }}
+              ></LinearGradient>
+            </Animated.View>
             <TouchableOpacity
               style={styles.IconPress}
               onPress={handleCompostedAction}
@@ -132,10 +208,8 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
                 </Text>
               </View>
             </TouchableOpacity>
-          </LinearGradient>
-        ) : (
-          <></>
-        )}
+          </TouchableOpacity>
+        ) : null}
         {compostComplete === false ? (
           <View style={styles.weeklyLoggedText}>
             <CompostWhoComplete
@@ -153,9 +227,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
               {LanguageTranslation("HOME_SOCIAL_COUNTER", language)}
             </Text>
           </View>
-        ) : (
-          <></>
-        )}
+        ) : null}
         <View>
           <ScrollView
             horizontal
@@ -213,9 +285,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
             </View>
           ) : selectedItem === 2 ? (
             <NeighboorhoodCard />
-          ) : (
-            <></>
-          )}
+          ) : null}
         </View>
       </ScrollView>
       <CompostImpactModal

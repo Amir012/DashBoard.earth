@@ -476,7 +476,10 @@ export const MainNavigation = ({ navigation }) => {
   };
 
   const compostNavigation = () => {
-    navigation.replace("Fork");
+    navigation.reset({
+      index: 0,
+      routes: [{ name: "CompostRoot" }],
+    });
   };
 
   const navigteToSignUp = () => {

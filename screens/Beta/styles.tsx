@@ -56,9 +56,13 @@ export const styles = StyleSheet.create({
   },
   list_text: {
     ...Typography.gilroy_medium,
+    color:Colors.primaryGround900
   },
   termsCondition_view: {
     flex: 1,
+    marginTop:50,
+    marginBottom:10,
+    backgroundColor:'red'
   },
   termsCondition_sub_view: {
     position: "absolute",
@@ -67,6 +71,7 @@ export const styles = StyleSheet.create({
   },
   list_text_fork_heading: {
     ...Typography.gilroy_medium_fork_heading,
+    color:Colors.primaryGround900
   },
   progrssBar: { justifyContent: "center", paddingLeft: "7%", flex: 1 },
   ForkImage: { height: 183, width: "100%", borderRadius: 12 },
@@ -75,14 +80,17 @@ export const styles = StyleSheet.create({
     height: 170,
     width: "100%",
     ...Typography.gilroy_semibold28,
+    color:Colors.primaryGround900
   },
   fork_body_3: {
     width: "100%",
     ...Typography.gilroy_semibold28,
+    color:Colors.primaryGround900
   },
   fork_body_2: {
     ...Typography.gilroy_semibold_2,
     paddingRight: 10,
+    color:Colors.primaryGround900
   },
   fork3_text1: {
     width: "80%",
@@ -91,10 +99,12 @@ export const styles = StyleSheet.create({
   },
   textDisplay_1: {
     ...Typography.markDownH3,
+    color:Colors.primaryGround900
   },
   textDisplay_2: {
     paddingVertical: 5,
     ...Typography.gilroy_semibold_displayText,
+    color:Colors.primaryGround900
   },
   IconMargin: { marginRight: 10 },
   bottomLine: {
@@ -132,16 +142,18 @@ export const styles = StyleSheet.create({
   },
   fork_button: {
     height: 56,
-    width: 168,
+    width:'48%',
     backgroundColor: "#2538371A",
     justifyContent: "center",
-    alignItems: "center",
+    alignItems: 'center',
     borderRadius: 100,
   },
   fork_button_container: {
     marginTop: 30,
+    height: 56,
+    width: "100%",
     flexDirection: "row",
-    justifyContent: "center",
+    justifyContent: 'space-between'
   },
   Climate_button: {
     marginTop: 10,
@@ -154,7 +166,7 @@ export const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
   },
-  beta_button_text: { ...Typography.Actiontitles },
+  beta_button_text: { ...Typography.Actiontitles,color:Colors.primaryGround900 },
   main_text: {
     marginBottom: 10,
     paddingRight: 15,
@@ -189,6 +201,16 @@ export const styles = StyleSheet.create({
     backgroundColor: "#000000B2",
     marginHorizontal: 10,
   },
+  Compost_login_line: {
+    flex: 1,
+    height: 1,
+    backgroundColor: "#D9D9D9",
+    marginHorizontal: 10,
+  },
+  compost_login_text:{
+    color: Colors.primaryGround900,
+    ...Typography.gilroy_medium_fork_heading,
+  },
   orText: {
     fontSize: 16,
     color: "#000000B2",
@@ -208,8 +230,17 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 15,
     flex: 1,
   },
+  LoginIn_scrollview: {
+    flexGrow: 1,
+  },
   scrollViewContainer: {
     flexGrow: 1,
+  },
+  Compost_button: {
+    marginTop: 36,
+    marginHorizontal: 25,
+    backgroundColor: Colors.primaryGround900,
+    height:56
   },
   button: {
     marginTop: 36,
@@ -249,6 +280,16 @@ export const styles = StyleSheet.create({
     borderColor: Colors.border_color,
     backgroundColor: Colors.white,
   },
+  buttonSocialLoginStyleSignIn: {
+    alignSelf: "center",
+    height: "100%",
+    width: "100%",
+    borderRadius: 30,
+    borderWidth: 1,
+    justifyContent: "center",
+    borderColor: Colors.login_button_Color,
+    backgroundColor: Colors.white,
+  },
   buttonTextSocial: {
     fontSize: 18,
     fontFamily: "gilroy-bold",
@@ -266,7 +307,7 @@ export const styles = StyleSheet.create({
     fontSize: 18,
     fontFamily: "gilroy-bold",
     lineHeight: 18,
-    marginHorizontal: 10,
+    marginHorizontal: 20,
     color: Colors.primaryGround900,
   },
   LaSignupTermText1: {
@@ -279,6 +320,10 @@ export const styles = StyleSheet.create({
   buttonText: {
     ...Typography.ButtonCopy,
     color: Colors.primaryGround900,
+  },
+  buttonTextCompost: {
+    ...Typography.Actiontitles,
+    color: Colors.white,
   },
   orCenterText: {
     ...Typography.memberNumbers,
@@ -293,6 +338,21 @@ export const styles = StyleSheet.create({
     paddingTop: 65,
     textTransform: "none",
     marginTop: 10,
+    color: Colors.primaryGround900,
+  },
+  Welcome: {
+    ...Typography.gilroy_semibold_2,
+    alignSelf: "center",
+    paddingTop: 65,
+    textTransform: "none",
+    marginTop: 10,
+    color: Colors.primaryGround900,
+  },
+  sub_header: {
+    ...Typography.gilroy_medium_fork_heading,
+    alignSelf: "center",
+    marginTop: 25,
+    marginBottom: 20,
     color: Colors.primaryGround900,
   },
   headerText: {
@@ -396,6 +456,19 @@ export const styles = StyleSheet.create({
     paddingTop: 10,
     color: Colors.primaryGround900,
   },
+  notLaflow:{
+    flexDirection: "row",
+    alignSelf: "center",
+    alignItems: "center",
+    marginHorizontal: 26,
+    marginBottom: 20,
+    marginTop: "8%",
+  },
+  Login:{
+    ...Typography.NotAnLA,
+    color:Colors.primaryGround900,
+    justifyContent:'center',
+  }
 });
 
 export const verticalOffset = Platform.OS === "android" ? -150 : -225;
