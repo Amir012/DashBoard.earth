@@ -268,7 +268,8 @@ export const styles = StyleSheet.create({
   logoContainer: {
     justifyContent: "center",
     alignSelf: "center",
-    marginBottom: 12,
+    marginTop:40,
+    marginBottom: 30,
   },
   buttonSocialLoginStyleSignUp: {
     alignSelf: "center",

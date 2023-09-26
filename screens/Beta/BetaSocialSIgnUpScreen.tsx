@@ -538,17 +538,8 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
                 "ID",
                 res?.data?.createUserSetting?.userSetting?.id
               );
-              // navigation.reset({
-              //   index: 0,
-              //   routes: [{ name: "CompostRoot" }],
-              // });
             });
           }
-        } else {
-          // navigation.reset({
-          //   index: 0,
-          //   routes: [{ name: "CompostRoot" }],
-          // });
         }
       }
     })();
