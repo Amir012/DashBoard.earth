@@ -14,6 +14,11 @@ export default {
     fontFamily: "gilroy-bold",
     lineHeight: 17,
   },
+  Card_HeadingText: {
+    fontSize: 16,
+    fontFamily: "gilroy-bold",
+    lineHeight: 21,
+  },
   bottomText: {
     fontSize: 11,
     fontFamily: "gilroy-bold",
@@ -38,6 +43,11 @@ export default {
     fontSize: 16,
     fontFamily: "gilroy-medium",
     lineHeight: 22,
+  },
+  gilroy_medium_selected:{
+    fontSize: 14,
+    fontFamily: "gilroy-medium",
+    lineHeight: 21,
   },
   forget_passoword:{
     fontSize: 12,
