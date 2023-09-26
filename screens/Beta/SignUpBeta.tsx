@@ -152,6 +152,16 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
     }
   }, [registerResponse]);
 
+  useEffect(() => {
+    if (
+      registerError?.message === "ACCOUNT_EXISTS" &&
+      registerResponse === undefined
+    ) {
+      Alert.alert("Account with given email already exists");
+      setLoading(false);
+    }
+  }, [registerError]);
+
   const getCompostTrackFun = (userId: any) => {
     getCompostAndJoinedTrack({
       variables: {

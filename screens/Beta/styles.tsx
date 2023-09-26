@@ -237,7 +237,7 @@ export const styles = StyleSheet.create({
     flexGrow: 1,
   },
   Compost_button: {
-    marginTop: 36,
+    marginTop: 56,
     marginHorizontal: 25,
     backgroundColor: Colors.primaryGround900,
     height:56
@@ -245,7 +245,7 @@ export const styles = StyleSheet.create({
   button: {
     marginTop: 36,
     marginHorizontal: 15,
-    backgroundColor: Colors.lightGreen,
+    backgroundColor: Colors.primaryGround900,
   },
   button_getStaeted: {
     backgroundColor: Colors.lightGreen,
