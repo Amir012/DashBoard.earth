@@ -145,5 +145,6 @@ const styles = StyleSheet.create({
   sprout_text:{
     ...Typography.sprout_Text,
     color:Colors.primaryGround900,  
+    marginLeft:6
   }
 });
