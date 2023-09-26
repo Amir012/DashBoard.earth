@@ -10,7 +10,7 @@ import Leaf from "../../assets/svg/Leaf.svg";
 import Trophy from "../../assets/svg/Reward.svg";
 import RewardSelected from "../../assets/svg/RewardSelected.svg";
 import { LanguageTranslation } from "utils/LanguageData";
-import { LanguageData } from "services/state";
+import { LanguageData, LoggedInUserId } from "services/state";
 import { StyleSheet, Text, View } from "react-native";
 import CompostHomeScreen from "screens/Beta/CompostHomeScreen/CompostHome";
 import Reward from "screens/Beta/Reward/Reward";
@@ -23,11 +23,14 @@ const BottomTab = createBottomTabNavigator<BottomTabParamList>();
 
 export default function CompostBottomTabNavigator({ navigation }) {
   const language = useRecoilValue(LanguageData);
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
+
   const insets = useSafeAreaInsets();
   const handleLearnPress = async (e: any) => {
     e.preventDefault();
     analyticsService.track({
       event: "MVP_learn_tab_clicked",
+      userId: loggedInUserId,
     });
     openUrlWithBrowser(learnURI);
   };
@@ -35,6 +38,7 @@ export default function CompostBottomTabNavigator({ navigation }) {
   const handleRewards = () => {
     analyticsService.track({
       event: "MVP_rewards_tab_clicked",
+      userId: loggedInUserId,
     });
   };
 

@@ -3,7 +3,7 @@ import { View, Text, ScrollView, Image, TouchableOpacity } from "react-native";
 import { styles } from "./styles";
 import { useRecoilValue } from "recoil";
 import { LanguageTranslation } from "utils/LanguageData";
-import { LanguageData } from "services/state";
+import { LanguageData, LoggedInUserId } from "services/state";
 import CompostHeader from "components/CompostHeader";
 import Colors from "constants/Colors";
 import { LinearGradient } from "expo-linear-gradient";
@@ -23,6 +23,8 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const [meTabModal, setMeTabModal] = useState(false);
   const [ViewAll, setViewAll] = useState(false);
   const [compostComplete, setCompostComplete] = useState(false);
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
+  
   const items = [
     { id: 1, text: "HOME_INDIVIDUAL_IMPACT" },
     { id: 2, text: "HOME_NEIGHBORHOOD_IMPACT" },
@@ -62,14 +64,17 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     if (itemId === 1) {
       analyticsService.track({
         event: "MVP_homescreen_your_tab_clicked",
+        userId: loggedInUserId,
       });
     } else if (itemId === 2) {
       analyticsService.track({
         event: "MVP_homescreen_neighborhood_tab_clicked",
+        userId: loggedInUserId,
       });
     } else if (itemId === 3) {
       analyticsService.track({
         event: "MVP_homescreen_city_tab_clicked",
+        userId: loggedInUserId,
       });
     }
     setSelectedItem(itemId);
@@ -83,6 +88,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const handleCompostedAction = () => {
     analyticsService.track({
       event: "MVP_homescreen_log_action_clicked",
+      userId: loggedInUserId,
     });
     setMeTabModal(true);
   };

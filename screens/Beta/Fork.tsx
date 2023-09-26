@@ -4,7 +4,7 @@ import { TouchableOpacity } from "react-native-gesture-handler";
 import { styles } from "./styles";
 import { LanguageTranslation } from "utils/LanguageData";
 import { useRecoilValue } from "recoil";
-import { LanguageData } from "services/state";
+import { LanguageData, LoggedInUserId } from "services/state";
 import BackIcon from "../../assets/svg/BackIconBeta.svg";
 import ProgressBar from "../../assets/svg/ProgressBarBeta_1.svg";
 import { analyticsService } from "services/analytics";
@@ -13,6 +13,7 @@ interface Props {
 }
 const Fork: React.FC<Props> = ({ navigation }) => {
   const language = useRecoilValue(LanguageData);
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
 
   const handleNo = () => {
     analyticsService.track({
