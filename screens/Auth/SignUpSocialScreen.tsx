@@ -310,7 +310,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         if (socialLoginPlatform) {
           analyticsService.track({
             event: "signed_in_successfully",
-            properties: {
+            eventProperties: {
               authentication_source: socialLoginPlatform,
             },
             userId,
@@ -464,11 +464,12 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
 
             analyticsService.track({
               event: "onboarding_account_created",
-              properties: {
-                distinct_id: userId,
+              eventProperties: {
+                authentication_source: socialLoginPlatform,
+              },
+              userProperties: {
                 language_code: localStoreLanguage ?? "",
                 email: userEmail,
-                authentication_source: socialLoginPlatform,
                 firstName: firstName,
                 lastName: lastName,
               },

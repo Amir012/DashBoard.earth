@@ -26,23 +26,32 @@ class AnalyticsService {
 
   track = ({
     event,
-    properties,
+    eventProperties,
+    userProperties,
     userId,
   }: {
     event: string;
-    properties?: any;
+    eventProperties?: any;
+    userProperties?: any;
     userId?: string;
   }) => {
-    analytics.track(event, properties);
-
-    const payload = {
+    analytics.track(event, eventProperties);
+    const segmentPayload = {
       name: event,
-      data: properties,
+      data: eventProperties,
     };
+    
     if (userId) {
-      this.segment?.cio?.track(userId, payload);
+      this.segment?.cio?.track(userId, segmentPayload);
     } else {
-      this.segment?.cio?.trackAnonymous(payload);
+      this.segment?.cio?.trackAnonymous(segmentPayload);
+    }
+
+    if (userProperties) {
+      analytics?.getPeople()?.set(userProperties);
+      if (userId) {
+        this.segment?.cio?.identify(userId, userProperties);
+      }
     }
   };
   identify = (userId: string, properties?: any) => {

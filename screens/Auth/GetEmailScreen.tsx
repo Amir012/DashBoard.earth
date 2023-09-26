@@ -222,11 +222,12 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
 
         analyticsService.track({
           event: "onboarding_account_created",
-          properties: {
-            distinct_id: response?.socialSignon?.result?.apitoken?.userId,
+          eventProperties: {
+            authentication_source: "Apple",
+          },
+          userProperties: {
             language_code: localStoreLanguage ?? "",
             email: userEmail,
-            authentication_source: "Apple",
             firstName: firstName,
             lastName: lastName,
           },

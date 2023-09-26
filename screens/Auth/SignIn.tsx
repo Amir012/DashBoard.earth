@@ -498,11 +498,12 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
 
         analyticsService.track({
           event: "onboarding_account_created",
-          properties: {
-            distinct_id: response?.socialSignon?.result?.apitoken?.userId,
+          eventProperties: {
+            authentication_source: sourceLogin,
+          },
+          userProperties: {
             language_code: localStoreLanguage ?? "",
             email: userEmail,
-            authentication_source: sourceLogin,
             firstName: firstName,
             lastName: lastName,
           },
@@ -708,7 +709,7 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
         if (sourceLogin) {
           analyticsService.track({
             event: "signed_in_successfully",
-            properties: {
+            eventProperties: {
               authentication_source: sourceLogin,
             },
             userId,

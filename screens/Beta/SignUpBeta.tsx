@@ -116,11 +116,14 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
 
             analyticsService.track({
               event: "onboarding_account_created",
-              properties: {
-                distinct_id: userId,
-                language_code: localStoreLanguage ?? "",
+              eventProperties: {
                 email: email,
                 authentication_source: 'email',
+                firstName: firstName,
+              },
+              userProperties: {
+                language_code: localStoreLanguage ?? "",
+                email: email,
                 firstName: firstName,
               },
               userId,
@@ -188,9 +191,10 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
     }).then((response: any) => {
       analyticsService.track({
         event: "enrolled_in_MVP",
-        properties: {
+        userProperties: {
           enrolled_in_MVP: true,
         },
+        userId,
       });
       navigation.reset({
         index: 0,

@@ -298,11 +298,12 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
 
             analyticsService.track({
               event: "onboarding_account_created",
-              properties: {
-                distinct_id: userId,
+              eventProperties: {
+                authentication_source: "Email",
+              },
+              userProperties: {
                 language_code: localStoreLanguage ?? "",
                 email: email,
-                authentication_source: "Email",
                 firstName: firstName,
                 lastName: lastName,
               },

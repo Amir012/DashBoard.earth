@@ -17,7 +17,8 @@ const Fork: React.FC<Props> = ({ navigation }) => {
   const handleNo = () => {
     analyticsService.track({
       event: "MVP_question_screen_no_clicked",
-      properties: { new_composter: true },
+      userProperties: { new_composter: true },
+      userId: loggedInUserId,
     });
     navigation.navigate("YesForkScreen_1", { data: "no" });
   };
@@ -25,7 +26,8 @@ const Fork: React.FC<Props> = ({ navigation }) => {
   const handleYes = () => {
     analyticsService.track({
       event: "MVP_question_screen_yes_clicked",
-      properties: { already_composting: true },
+      userProperties: { already_composting: true },
+      userId: loggedInUserId,
     });
     navigation.navigate("YesForkScreen_1", { data: "yes" });
   };

@@ -331,7 +331,11 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
       refetchQueries: [GET_USER_JOINED_TRACKS],
     }).then((response: any) => {
       analyticsService.track({
-        event: "enrolled_in_MVP"
+        event: "enrolled_in_MVP",
+        userProperties: {
+          enrolled_in_MVP: true,
+        },
+        userId,
       });
       navigation.reset({
         index: 0,
@@ -382,16 +386,15 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
 
           analyticsService.track({
             event: "onboarding_account_created",
-            properties: {
-              distinct_id: userId,
+            eventProperties: {
+              authentication_source: socialLoginPlatform,
+            },
+            userProperties: {
               language_code: localStoreLanguage ?? "",
               email: userInfo?.user?.email,
-              authentication_source: socialLoginPlatform,
               firstName: firstName,
               lastName: lastName,
-            },
-            userId,
-          });
+          }});
         })
         .catch((error: any) => {
           reloadingFalse();
