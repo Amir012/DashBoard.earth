@@ -48,6 +48,7 @@ import {
 import { useSegment } from "hooks/useSegment";
 import AnonymousLogin from "screens/Auth/AnonymousLogin";
 import { callBranchWithoutVariable } from "screens/ActionScreen/components/ActionsRefactorFunctions";
+import CompostHomeScreen from "screens/Beta/CompostHomeScreen/CompostHome";
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -531,7 +532,7 @@ export const MainNavigation = ({ navigation }) => {
               {signUpUser === "true" ? (
                 navigteToSignUp()
               ) : (
-                <AnonymousLogin {...{ navigation }} />
+                <CompostHomeScreen {...{ navigation }} />
               )}
             </>
           )}

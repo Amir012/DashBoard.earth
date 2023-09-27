@@ -63,9 +63,6 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     if (terminator) {
       clearTimeout(global.actionZoomOutTimeout)
     } else {
-      let dateTime= new Date();
-    let time = dateTime.toLocaleTimeString();
-    console.log(time, global.actionZoomOutTimeout);
       Animated.timing(actionHeight, {
         toValue: 233,
         duration: 1500,
@@ -150,14 +147,10 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
             }}
           >
             <Animated.View
-              style={{
-                alignSelf: "center",
+              style={[styles.animatedView,{    
                 width: actionWidth,
-                height: actionHeight,
-                elevation:5,
-                shadowColor:"#2F586A14",
-                shadowOpacity:1,
-              }}
+                height: actionHeight
+              }]}
             >
               <LinearGradient
                 style={styles.gradient}
@@ -189,6 +182,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
           <View style={styles.weeklyLoggedText}>
             <CompostWhoComplete
               completors={value}
+              imageStyle={{width: 24, height: 24}}
               totalCount={"28"}
               labelStyle={[
                 {
