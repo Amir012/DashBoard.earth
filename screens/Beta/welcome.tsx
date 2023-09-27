@@ -80,6 +80,7 @@ const BetaWelcomeScreen: React.FC<Props> = ({ navigation }) => {
           <View
             style={{
               flexDirection: "row",
+              alignItems:'center',
               paddingHorizontal: 18,
               paddingVertical: 10,
             }}
@@ -92,7 +93,7 @@ const BetaWelcomeScreen: React.FC<Props> = ({ navigation }) => {
               end={{ x: 1, y: 1 }}
             >
               <View
-                style={[styles.beta_button, { backgroundColor: "#FFFFFF" }]}
+                style={[styles.beta_button]}
               >
                 <Image style={{ height: 24, width: 24 }} source={item?.image} />
               </View>

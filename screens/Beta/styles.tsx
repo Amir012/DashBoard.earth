@@ -24,6 +24,7 @@ export const styles = StyleSheet.create({
     paddingTop: 50,
     paddingBottom: 15,
     ...Typography.HomeScreen_heading,
+    color:Colors.primaryGround900
   },
   InputField: {
     borderWidth: 1,
@@ -254,11 +255,12 @@ export const styles = StyleSheet.create({
     backgroundColor: Colors.primaryGround900,
   },
   button_getStaeted: {
-    backgroundColor: Colors.lightGreen,
+    backgroundColor: 'green',
     width: 48,
     justifyContent: "center",
     height: 48,
     borderRadius: 30,
+    
   },
   getStarted_text: {
     color: Colors.secondary,
@@ -305,10 +307,11 @@ export const styles = StyleSheet.create({
     color: Colors.primaryGround900,
   },
   SignUp_Heading: {
-    alignSelf: "center",
+    paddingHorizontal:20,
     ...Typography.gilroy_semibold_2,
     textAlign: "center",
     marginBottom: "7%",
+    color:Colors.primaryGround900
   },
   buttonTextSocialApple: {
     fontSize: 18,
@@ -319,6 +322,7 @@ export const styles = StyleSheet.create({
   },
   LaSignupTermText1: {
     ...Typography.Beta_terms_condidtion,
+    color:Colors.primaryGround900
   },
   Main_Logo: {
     height: 65,
