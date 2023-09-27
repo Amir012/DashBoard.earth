@@ -31,7 +31,7 @@ const Fork: React.FC<Props> = ({ navigation }) => {
         <Image
           style={{ height: 183, width: "100%", borderRadius: 12 }}
           source={require("../../assets/images/Fork_Image.png")}
-          resizeMode={"center"}
+          resizeMode={"stretch"}
         />
       </View>
       <View style={{marginTop:10 }}>

@@ -71,7 +71,7 @@ const YesForkScreen_3: React.FC<Props> = ({ navigation, route }) => {
       <View style={styles.text_main_container}>
         <Image
           style={styles.ForkImage}
-          resizeMode={"center"}
+          resizeMode={"stretch"}
           source={require("../../../assets/images/Fork_Image4.png")}
         />
       </View>
