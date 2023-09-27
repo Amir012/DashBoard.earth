@@ -71,6 +71,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { callBranchWithoutVariable } from "./component/BranchEvent";
 import LogRocket from "@logrocket/react-native";
 import { AppsFlyer } from "constants/AppsFlyer";
+import { analyticsService } from "services/analytics";
 interface Props {
   navigation: any;
   route: any;
@@ -133,10 +134,12 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
       fetchPolicy: "no-cache",
     });
 
-  const [getUserDisplayName, { data: userData }] =
-    useLazyQuery(CURRENT_USER_DISPLAY_NAME, {
+  const [getUserDisplayName, { data: userData }] = useLazyQuery(
+    CURRENT_USER_DISPLAY_NAME,
+    {
       fetchPolicy: "no-cache",
-    });
+    }
+  );
 
   const [getUserEmail, { data: userEmailResponse, error: userEmailError }] =
     useLazyQuery(GET_USER_EMAIL, {
@@ -318,7 +321,7 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
             navigation.navigate("GetEmailScreen", {
               locationData,
               Social_SignUp_Data: credential,
-              data:{}
+              data: {},
             });
           }
         });
@@ -328,7 +331,7 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
         navigation.navigate("GetEmailScreen", {
           locationData,
           Social_SignUp_Data: credential,
-          data:{}
+          data: {},
         });
       }
     }
@@ -492,20 +495,28 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
         ) {
           actionItemAnalytics(ParamsList, userId, userEmail, Segment);
         }
-        analytics.track("onboarding_account_created", {
-          distinct_id: userId,
-          email: userEmail,
-          language_code: localStoreLanguage ? localStoreLanguage : "",
-          authentication_source: sourceLogin,
-        });
-        Segment?.cio?.track(userId, {
-          name: "onboarding_account_created",
-          data: {
-            email: userEmail,
-            language_code: localStoreLanguage ? localStoreLanguage : "",
+
+        analyticsService.track({
+          event: "onboarding_account_created",
+          eventProperties: {
             authentication_source: sourceLogin,
           },
+          userProperties: {
+            language_code: localStoreLanguage ?? "",
+            email: userEmail,
+            firstName: firstName,
+            lastName: lastName,
+          },
+          userId: response?.socialSignon?.result?.apitoken?.userId,
         });
+        
+        analyticsService.setUser({
+          userId: response?.socialSignon?.result?.apitoken?.userId,
+          email: userEmail,
+          firstName,
+          lastName,
+        });
+
         callBranchWithoutVariable("onboarding_account_created");
         const eventName = "af_complete_registration";
         const eventValues = { af_registration_method: sourceLogin };
@@ -563,7 +574,7 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
         });
         if (!userEmailResponse?.getCurrentUser?.userSetting) {
           if (response?.socialSignon?.result?.isNewUser || !socialLoginError) {
-            let location:any = await AsyncStorage.getItem("LOCATION");
+            let location: any = await AsyncStorage.getItem("LOCATION");
             let climate_interset: any = await AsyncStorage.getItem(
               "climiate_interest"
             );
@@ -703,14 +714,12 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
           },
         });
         if (sourceLogin) {
-          analytics.track("signed_in_successfully", {
-            authentication_source: sourceLogin,
-          });
-          Segment?.cio?.track(userId, {
-            name: "signed_in_successfully",
-            data: {
+          analyticsService.track({
+            event: "signed_in_successfully",
+            eventProperties: {
               authentication_source: sourceLogin,
             },
+            userId,
           });
         }
         await getUserDisplayName();

@@ -69,6 +69,7 @@ import {
 import { EsTermsURI, termsURI } from "services/links";
 import { callBranchWithoutVariable } from "../Auth/component/BranchEvent";
 import { AppsFlyer } from "constants/AppsFlyer";
+import { analyticsService } from "services/analytics";
 interface Props {
   navigation: any;
   route: any;
@@ -329,6 +330,13 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
       },
       refetchQueries: [GET_USER_JOINED_TRACKS],
     }).then((response: any) => {
+      analyticsService.track({
+        event: "enrolled_in_MVP",
+        userProperties: {
+          enrolled_in_MVP: true,
+        },
+        userId,
+      });
       navigation.reset({
         index: 0,
         routes: [{ name: "CompostRoot" }],
@@ -371,6 +379,29 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
           getCompostTrackFun(
             response?.data?.socialSignon?.result?.apitoken?.userId
           );
+
+          const localStoreLanguage = await AsyncStorage.getItem(
+            "Language"
+          );
+
+          analyticsService.track({
+            event: "onboarding_account_created",
+            eventProperties: {
+              authentication_source: socialLoginPlatform,
+            },
+            userProperties: {
+              language_code: localStoreLanguage ?? "",
+              email: userInfo?.user?.email,
+              firstName: firstName,
+              lastName: lastName,
+          }});
+
+          analyticsService.setUser({
+            userId: userId,
+            email: email,
+            firstName,
+            lastName,
+          });
         })
         .catch((error: any) => {
           reloadingFalse();
@@ -576,6 +607,31 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
           getCompostTrackFun(
             response?.data?.socialSignon?.result?.apitoken?.userId
           );
+          
+          const localStoreLanguage = await AsyncStorage.getItem(
+            "Language"
+          );
+
+          analyticsService.track({
+            event: "onboarding_account_created",
+            eventProperties: {
+              authentication_source: socialLoginPlatform,
+            },
+            userProperties: {
+              language_code: localStoreLanguage ?? "",
+              email: credential?.email,
+              firstName: firstName,
+              lastName: lastName,
+            },
+            userId,
+          });
+
+          analyticsService.setUser({
+            userId: userId,
+            email: email,
+            firstName,
+            lastName,
+          });
         })
         .catch((error: any) => {
           if (!credential?.email && credential) {
@@ -660,6 +716,22 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
                   getCompostTrackFun(
                     response?.data?.socialSignon?.result?.apitoken?.userId
                   );
+                  const localStoreLanguage = await AsyncStorage.getItem(
+                    "Language"
+                  );
+
+                  analyticsService.track({
+                    event: "onboarding_account_created",
+                    properties: {
+                      distinct_id: userId,
+                      language_code: localStoreLanguage ?? "",
+                      email: currentProfile?.email,
+                      authentication_source: socialLoginPlatform,
+                      firstName: firstName,
+                      lastName: lastName,
+                    },
+                    userId,
+                  });
                 })
                 .catch((error: any) => {
                   reloadingFalse();

@@ -48,6 +48,8 @@ import {
 import LoadingButton from "components/LoadinButton";
 import { isNameValid } from "./helpers";
 import { callBranchWithoutVariable } from "./component/BranchEvent";
+import { analyticsService } from "./../../services/analytics";
+
 interface Props {
   navigation: any;
   route: any;
@@ -248,29 +250,22 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
     (async () => {
       if (response) {
         const localStoreLanguage = await AsyncStorage.getItem("Language");
-        analytics.track("onboarding_account_created", {
-          distinct_id: response?.socialSignon?.result?.apitoken?.userId,
-          language_code: localStoreLanguage ? localStoreLanguage : "",
-          email: userEmail,
-          authentication_source: "Apple",
-        });
-        Segment?.cio?.track(response?.socialSignon?.result?.apitoken?.userId, {
-          name: "onboarding_account_created",
-          data: {
+        analyticsService.track({
+          event: "onboarding_account_created",
+          eventProperties: {
             email: userEmail,
-            language_code: localStoreLanguage ? localStoreLanguage : "",
             authentication_source: "Apple",
           },
+          userProperties: {
+            language_code: localStoreLanguage ?? "",
+          },
+          userId: response?.socialSignon?.result?.apitoken?.userId,
         });
-        Segment?.cio?.identify(
-          response?.socialSignon?.result?.apitoken?.userId,
-          {
-            language_code: localStoreLanguage,
-            email: userEmail || "",
-          }
-        );
-        analytics.getPeople().set({
-          language_code: localStoreLanguage,
+        analyticsService.setUser({
+          userId: response?.socialSignon?.result?.apitoken?.userId,
+          email: userEmail,
+          firstName,
+          lastName,
         });
         callBranchWithoutVariable("onboarding_account_created");
       }
@@ -335,26 +330,26 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
           const displayName = `${firstName} ${lastName
             ?.charAt(0)
             .toUpperCase()}`;
-            let userSettingMutation: any = createUserSettings;
-            let dataObj: any = {
+          let userSettingMutation: any = createUserSettings;
+          let dataObj: any = {
+            userId,
+            displayName: displayName || "",
+            firstName: firstName || "",
+            lastName: lastName || "",
+            location: {
+              type: "Point",
+              coordinates: [location?.lat, location?.lng],
+            },
+            neighborhood: neighborhood || "",
+          };
+          if (compostMVP) {
+            userSettingMutation = createUserSettingsForCompost;
+            dataObj = {
               userId,
               displayName: displayName || "",
               firstName: firstName || "",
-              lastName: lastName || "",
-              location: {
-                type: "Point",
-                coordinates: [location?.lat, location?.lng],
-              },
-              neighborhood: neighborhood || "",
             };
-            if(compostMVP){
-              userSettingMutation = createUserSettingsForCompost;
-              dataObj = {
-                userId,
-                displayName: displayName || "",
-                firstName: firstName || "",
-              }
-            }
+          }
           await userSettingMutation({
             variables: dataObj,
           }).then(async (res: any) => {

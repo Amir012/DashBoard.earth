@@ -7,7 +7,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { LanguageTranslation } from "utils/LanguageData";
 import { useRecoilValue } from "recoil";
 import { LanguageData } from "services/state";
-import { analytics } from "services/analytics";
+import { analytics, analyticsService } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
 import global from "services/global";
 import Button from "components/Button";
@@ -71,6 +71,11 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
     navigation.navigate("SignIn");
   };
 
+  const handleJoinCompost = () => {
+    analyticsService.track({event: "splash_screen_MVP_CTA_clicked"});
+    navigation.navigate("BetaWelcomeScreen");
+  }
+
   return (
     <ImageBackground
       source={require("../../assets/images/Neighborhood_background.png")}
@@ -105,7 +110,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
             >
               <TouchableOpacity
                 style={[styles.beta_button_1,{backgroundColor:"#FFFFFF"}]}
-                onPress={() => navigation.navigate("BetaWelcomeScreen")}
+                onPress={handleJoinCompost}
               >
                 <View style={{flex:1,justifyContent:'center'}}>
                 <Text style={styles.getStarted_text_button}>
@@ -118,7 +123,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
             <View style={{marginTop:10}}>
             <TouchableOpacity
                 style={[styles.beta_button,{backgroundColor:'#FFFFBF76'}]}
-                onPress={() => getStartedFun()}
+                onPress={getStartedFun}
               >
                 <Text style={styles.explore_text}>
                   {LanguageTranslation("ENTRY_CORE_APP", language) ||

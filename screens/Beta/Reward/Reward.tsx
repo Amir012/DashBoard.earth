@@ -9,13 +9,14 @@ import {
 import { styles } from "./styles";
 import { useRecoilValue } from "recoil";
 import { LanguageTranslation } from "utils/LanguageData";
-import { LanguageData } from "services/state";
+import { LanguageData, LoggedInUserId } from "services/state";
 import Checkbox from "../../../assets/svg/Checkbox.svg";
 import PottedPlant from "../../../assets/svg/PottedPlant_outline.svg";
 import Confetti from "../../../assets/svg/Confetti.svg";
 import CompostHeader from "components/CompostHeader";
 import { openUrlWithBrowser } from "utils/url";
 import { prizeURI } from "services/links";
+import { analyticsService } from "services/analytics";
 
 interface Props {
   navigation: any;
@@ -23,8 +24,13 @@ interface Props {
 }
 const Reward: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
 
   const handleLearnMorePress = async () => {
+    analyticsService.track({
+      event: "MVP_rewards_contest_details_clicked",
+      userId: loggedInUserId,
+    });
     openUrlWithBrowser(prizeURI);
   };
 

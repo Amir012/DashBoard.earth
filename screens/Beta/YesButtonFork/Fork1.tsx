@@ -7,14 +7,29 @@ import { useRecoilValue } from "recoil";
 import { LanguageData } from "services/state";
 import BackIcon from "../../../assets/svg/BackIconBeta.svg";
 import ProgressBar from "../../../assets/svg/ProgressBarBeta_2.svg";
-import NextIcon from '../../../assets/svg/NextIcon.svg'
+import NextIcon from "../../../assets/svg/NextIcon.svg";
+import { analyticsService } from "services/analytics";
 interface Props {
   navigation: any;
-  route:any
+  route: any;
 }
-const YesForkScreen_1: React.FC<Props> = ({ navigation ,route}) => {
+const YesForkScreen_1: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
-  const data=route?.params?.data
+  const data = route?.params?.data;
+
+  const handleNext = () => {
+    if (data === "yes") {
+      analyticsService.track({
+        event: "MVP_yes_flow_arrow_1_clicked",
+      });
+    } else {
+      analyticsService.track({
+        event: "MVP_no_flow_arrow_1_clicked",
+      });
+    }
+    navigation.navigate("YesForkScreen_2", { data: data });
+  };
+
   return (
     <View style={styles.main_container_fork}>
       <View style={{ marginTop: "10%", flexDirection: "row" }}>
@@ -37,19 +52,23 @@ const YesForkScreen_1: React.FC<Props> = ({ navigation ,route}) => {
           source={require("../../../assets/images/Fork_Image2.png")}
         />
       </View>
-      <View style={{ flex: 1,marginTop:10}}>
+      <View style={{ flex: 1, marginTop: 10 }}>
         <Text style={[styles.list_text, styles.main_text]}>
-          {data==="yes"? LanguageTranslation("ONBOARDING_YES_1_HEADER", language):LanguageTranslation("ONBOARDING_NO_1_HEADER",language)}
+          {data === "yes"
+            ? LanguageTranslation("ONBOARDING_YES_1_HEADER", language)
+            : LanguageTranslation("ONBOARDING_NO_1_HEADER", language)}
         </Text>
-        <Text  style={[styles.fork_body, styles.main_text]}>
-          {data==="yes" ?LanguageTranslation("ONBOARDING_YES_1_BODY", language):LanguageTranslation("ONBOARDING_NO_1_BODY",language)}
+        <Text style={[styles.fork_body, styles.main_text]}>
+          {data === "yes"
+            ? LanguageTranslation("ONBOARDING_YES_1_BODY", language)
+            : LanguageTranslation("ONBOARDING_NO_1_BODY", language)}
         </Text>
       </View>
-      <View style={{flex:1}}>
+      <View style={{ flex: 1 }}>
         <View style={styles.Next_button}>
-            <TouchableOpacity style={styles.next_Icon}   onPress={()=>{navigation.navigate("YesForkScreen_2",{data:data})}}>
-            <NextIcon/>
-            </TouchableOpacity>
+          <TouchableOpacity style={styles.next_Icon} onPress={handleNext}>
+            <NextIcon />
+          </TouchableOpacity>
         </View>
       </View>
     </View>

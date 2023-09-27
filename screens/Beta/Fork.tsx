@@ -3,14 +3,34 @@ import React from "react";
 import { styles } from "./styles";
 import { LanguageTranslation } from "utils/LanguageData";
 import { useRecoilValue } from "recoil";
-import { LanguageData } from "services/state";
+import { LanguageData, LoggedInUserId } from "services/state";
 import BackIcon from "../../assets/svg/BackIconBeta.svg";
 import ProgressBar from "../../assets/svg/ProgressBarBeta_1.svg";
+import { analyticsService } from "services/analytics";
 interface Props {
   navigation: any;
 }
 const Fork: React.FC<Props> = ({ navigation }) => {
   const language = useRecoilValue(LanguageData);
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
+
+  const handleNo = () => {
+    analyticsService.track({
+      event: "MVP_question_screen_no_clicked",
+      userProperties: { new_composter: true },
+      userId: loggedInUserId,
+    });
+    navigation.navigate("YesForkScreen_1", { data: "no" });
+  };
+
+  const handleYes = () => {
+    analyticsService.track({
+      event: "MVP_question_screen_yes_clicked",
+      userProperties: { already_composting: true },
+      userId: loggedInUserId,
+    });
+    navigation.navigate("YesForkScreen_1", { data: "yes" });
+  };
 
   return (
     <View style={styles.main_container_fork}>
@@ -34,7 +54,7 @@ const Fork: React.FC<Props> = ({ navigation }) => {
           resizeMode={"stretch"}
         />
       </View>
-      <View style={{marginTop:10 }}>
+      <View style={{ marginTop: 10 }}>
         <Text style={[styles.list_text_fork_heading, styles.main_text]}>
           {LanguageTranslation("FORK_HEADER", language)}
         </Text>
@@ -42,20 +62,19 @@ const Fork: React.FC<Props> = ({ navigation }) => {
           {LanguageTranslation("FORK_BODY", language)}
         </Text>
       </View>
-      <View
-        style={styles.fork_button_container}
-      >
-        <TouchableOpacity
-         onPress={()=>{navigation.navigate("YesForkScreen_1",{data:"no"})}}
-          style={styles.fork_button}
-        >
-          <Text style={styles.beta_button_text}>{LanguageTranslation("FORK_ANSWER_1", language)}</Text>
+      <View style={styles.fork_button_container}>
+        <TouchableOpacity onPress={handleNo} style={styles.fork_button}>
+          <Text style={styles.beta_button_text}>
+            {LanguageTranslation("FORK_ANSWER_1", language)}
+          </Text>
         </TouchableOpacity>
         <TouchableOpacity
-        onPress={()=>{navigation.navigate("YesForkScreen_1",{data:"yes"})}}
-          style={[styles.fork_button,{marginLeft:10}]}
+          onPress={handleYes}
+          style={[styles.fork_button, { marginLeft: 10 }]}
         >
-          <Text style={styles.beta_button_text}>{LanguageTranslation("FORK_ANSWER_2", language)}</Text>
+          <Text style={styles.beta_button_text}>
+            {LanguageTranslation("FORK_ANSWER_2", language)}
+          </Text>
         </TouchableOpacity>
       </View>
     </View>

@@ -24,7 +24,7 @@ import {
 } from "modules/Auth";
 import BackIcon from "../../assets/svg/BackIconBeta.svg";
 import { ACCESS_TOKEN } from "services/storage";
-import { analytics } from "services/analytics";
+import { analytics, analyticsService } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
 import { isEmailValid } from "../Auth/helpers";
 import { LanguageTranslation } from "utils/LanguageData";
@@ -506,20 +506,27 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
         ) {
           actionItemAnalytics(ParamsList, userId, userEmail, Segment);
         }
-        analytics.track("onboarding_account_created", {
-          distinct_id: userId,
-          email: userEmail,
-          language_code: localStoreLanguage ? localStoreLanguage : "",
-          authentication_source: sourceLogin,
-        });
-        Segment?.cio?.track(userId, {
-          name: "onboarding_account_created",
-          data: {
+
+        analyticsService.track({
+          event: "onboarding_account_created",
+          eventProperties: {
+            authentication_source: 'email',
+          },
+          userProperties: {
+            distinct_id: userId,
             email: userEmail,
             language_code: localStoreLanguage ? localStoreLanguage : "",
             authentication_source: sourceLogin,
-          },
+          }
         });
+
+        analyticsService.setUser({
+          userId: userId,
+          email: email,
+          firstName,
+          lastName,
+        });
+
         callBranchWithoutVariable("onboarding_account_created");
         const eventName = "af_complete_registration";
         const eventValues = { af_registration_method: sourceLogin };
@@ -713,14 +720,12 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
           },
         });
         if (sourceLogin) {
-          analytics.track("signed_in_successfully", {
-            authentication_source: sourceLogin,
-          });
-          Segment?.cio?.track(userId, {
-            name: "signed_in_successfully",
-            data: {
+          analyticsService.track({
+            event: "signed_in_successfully",
+            eventProperties: {
               authentication_source: sourceLogin,
             },
+            userId,
           });
         }
         await getUserDisplayName();
