@@ -73,6 +73,13 @@ export default () => ({
           iosAppDomain: "applinks:dashboardearth.app.link",
         },
       ],
+      [
+        'expo-gradle-ext-vars',
+        {
+          androidXAnnotation: '1.2.0',
+          androidXBrowser: '1.3.0',
+        },
+      ],
     ],
     androidStatusBar: {
       backgroundColor: "#666666",
