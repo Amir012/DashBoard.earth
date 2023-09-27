@@ -53,8 +53,7 @@ const YesForkScreen_3: React.FC<Props> = ({ navigation, route }) => {
     setText3(!text3);
   };
   return (
-<View style={{flexGrow: 1,
-    backgroundColor: Colors.white,}}>
+<View style={{flexGrow: 1,backgroundColor: Colors.white,}}>
 <ScrollView style={styles.main_container_fork3}>
       <View style={{ marginTop: "10%", flexDirection: "row" }}>
         <View>
@@ -72,6 +71,7 @@ const YesForkScreen_3: React.FC<Props> = ({ navigation, route }) => {
       <View style={styles.text_main_container}>
         <Image
           style={styles.ForkImage}
+          resizeMode={"stretch"}
           source={require("../../../assets/images/Fork_Image4.png")}
         />
       </View>

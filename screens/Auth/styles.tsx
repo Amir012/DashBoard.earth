@@ -125,9 +125,7 @@ export const styles = StyleSheet.create({
     paddingLeft: 5,
   },
   getStarted_text_button: {
-    marginTop:2,
     color: Colors.primaryGround900,
-    justifyContent:'center',
     paddingVertical:10,
     ...Typography.Coompost_welcome_button,
     paddingLeft: 5,
