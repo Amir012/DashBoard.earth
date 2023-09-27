@@ -102,10 +102,23 @@ export const styles = StyleSheet.create({
     ...Typography.Actiontitles,
     color:Colors.primaryGround900
   },
+  YourImpact_card_Text_selcted: {
+    textAlign: "center",
+    paddingHorizontal: 20,
+    ...Typography.Card_HeadingText,
+    color:Colors.primaryGround900
+  },
   YourImpact_card_text_2: {
     textAlign: "center",
     paddingHorizontal: 20,
     ...Typography.gilroy_medium,
+    paddingTop: 10,
+    color:Colors.primaryGround900
+  },
+  YourImpact_card_text_selected: {
+    textAlign: "center",
+    paddingHorizontal: 30,
+    ...Typography.gilroy_medium_selected,
     paddingTop: 10,
     color:Colors.primaryGround900
   },

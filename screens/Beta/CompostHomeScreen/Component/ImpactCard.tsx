@@ -12,8 +12,9 @@ interface Props {
   route: any;
   title:any;
   text:any;
+  selectedItem?:any;
 }
-const ImpactCard: React.FC<Props> = ({ navigation, image,ImageStyle,title,text }) => {
+const ImpactCard: React.FC<Props> = ({ navigation, image,ImageStyle,title,text,selectedItem }) => {
   const language = useRecoilValue(LanguageData);
   return (
    <View style={{flex:1}}>
@@ -48,8 +49,8 @@ const ImpactCard: React.FC<Props> = ({ navigation, image,ImageStyle,title,text }
                   source={image}
                 />}
               <View style={{marginTop:30}}>
-                <Text style={styles.YourImpact_card_Text}>{LanguageTranslation(title,language)}</Text>
-                <Text style={styles.YourImpact_card_text_2}>{LanguageTranslation(text,language)}</Text>
+                <Text style={[selectedItem===1?styles.YourImpact_card_Text_selcted:styles.YourImpact_card_Text]}>{LanguageTranslation(title,language)|| title}</Text>
+                <Text style={[selectedItem===1?styles.YourImpact_card_text_selected:styles.YourImpact_card_text_2]}>{LanguageTranslation(text,language)||text}</Text>
               </View>
             </View>
           </View>
