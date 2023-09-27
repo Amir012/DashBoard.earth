@@ -14,6 +14,7 @@ interface Props {
   completors: Completor[];
   totalCount: number;
   labelStyle: any;
+  imageStyle: any;
   members: any;
 }
 
@@ -34,7 +35,7 @@ function stringToColor(string: string) {
   return color;
 }
 
-const CompostWhoComplete: React.FC<Props> = ({ completors, totalCount, labelStyle, members }) => {
+const CompostWhoComplete: React.FC<Props> = ({ completors, imageStyle, totalCount, labelStyle, members }) => {
   const moreCompletorsCount = totalCount - 3;
   return (
     <View>
@@ -44,7 +45,7 @@ const CompostWhoComplete: React.FC<Props> = ({ completors, totalCount, labelStyl
             if (!c) return null;
             return c.profilePicture?.url ? (
               <Image
-                style={[styles.image, { right: i * 15 }]}
+                style={[styles.image,imageStyle, { right: i * 15 }]}
                 key={c?.id}
                 source={{ uri: c.profilePicture?.url }}
               />
@@ -53,6 +54,7 @@ const CompostWhoComplete: React.FC<Props> = ({ completors, totalCount, labelStyl
                 key={c.id}
                 style={[
                   styles.image,
+                  imageStyle,
                   styles.noAvatar,
                   {
                     right: i * 15,

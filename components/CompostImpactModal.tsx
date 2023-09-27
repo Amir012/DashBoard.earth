@@ -38,22 +38,13 @@ const CompostImpactModal: React.FC<Props> = ({
       onBackdropPress={hide}
       style={{ justifyContent: "flex-end", margin: 0 }}
     >
-      <View
-        style={{
-          backgroundColor: "white",
-          borderTopLeftRadius: 20,
-          borderTopRightRadius: 20,
-          minHeight: "65%",
-          alignItems: "center",
-          paddingTop:"3%",
-          padding: 16,
-        }}
-      >
+      <View style={styles.container}>
         <Image
-          style={{ height: 216, width: 216 }}
-          source={require("../assets/images/CompostImpact.png")}
+          style={styles.image}
+          source={require("../assets/images/eco-recycle_360.gif")}
+          resizeMode={"contain"}
         />
-        <Text style={{ ...Typography.Nice_work,color:Colors.primaryGround900 }}>
+        <Text style={styles.textHeading}>
           {LanguageTranslation("REWARDS_SHEET_HEADER", language)}
         </Text>
         <View style={styles.spout_view}>
@@ -63,7 +54,7 @@ const CompostImpactModal: React.FC<Props> = ({
           </Text>
         </View>
         <Text style={styles.text}>{LanguageTranslation("REWARDS_SHEET_BODY",language)}</Text>
-        <TouchableOpacity style={styles.button_view} onPress={()=>{onButtonPress(true);}}>
+        <TouchableOpacity style={styles.button_view} onPress={()=> onButtonPress(true)}>
           <Text style={styles.modal_button}>{LanguageTranslation("REWARDS_SHEET_CTA",language)}</Text>
         </TouchableOpacity>
       </View>
@@ -74,27 +65,22 @@ const CompostImpactModal: React.FC<Props> = ({
 export default CompostImpactModal;
 
 const styles = StyleSheet.create({
-  container: {
+  container:{
     backgroundColor: "white",
-    position: "absolute",
-    width: "100%",
-    borderTopLeftRadius: 25,
-    borderBottomRightRadius: 25,
+    borderTopLeftRadius: 20,
+    borderTopRightRadius: 20,
+    alignItems: "center",
+    paddingTop:"5%",
+    padding: 16,
   },
-  action_container: {
-    backgroundColor: Colors.mainlyBlue,
-    position: "absolute",
-    display: "flex",
-    alignSelf: "center",
-    borderTopLeftRadius: 25,
-    borderBottomRightRadius: 25,
+  image:{
+    height: 170,
+    width: 160,
+    marginBottom:20 
   },
-  ActionClose: { alignSelf: "flex-end", marginTop: 8 },
-  Cross: {
-    paddingHorizontal: 20,
-    fontSize: 20,
-    fontWeight: "bold",
-    color: Colors.text,
+  textHeading:{ 
+    ...Typography.Nice_work,
+    color:Colors.primaryGround900 
   },
   title: {
     color: Colors.warmNeutralGround,
@@ -103,33 +89,16 @@ const styles = StyleSheet.create({
     paddingHorizontal: 15,
     marginHorizontal: 20,
   },
-  getstartedButton: {
-    backgroundColor: Colors.lightGreen,
-    width: "80%",
-    justifyContent: "center",
-    alignItems: "center",
-    alignSelf: "center",
-    height: 44,
-    borderRadius: 30,
-    marginTop: 20,
+  text:{
+    textAlign:'center',
+    marginBottom: '32%',
+    marginTop: '9%',
+    width:"90%",
+    ...Typography.gilroy_medium,
+    color:Colors.primaryGround900
   },
-  buttonTitle: {
-    ...Typography.ButtonCopy,
-    color: Colors.primaryGround900,
-  },
-  loginbutton: {
-    textAlign: "center",
-    ...Typography.MeTabModal,
-    color: Colors.warmNeutralGround,
-  },
-  login_link_AnonymousUser_modal: {
-    borderBottomWidth: 1,
-    paddingBottom: 1,
-    borderBottomColor: Colors.warmNaturalType,
-  },
-  text:{textAlign:'center',width:"90%",marginTop:15,...Typography.gilroy_medium,paddingVertical:"5%",color:Colors.primaryGround900},
   spout_view: {
-    marginTop:"5%",
+    marginTop:"3%",
     flexDirection: "row",
     width: 114,
     height: 34,
@@ -139,10 +108,24 @@ const styles = StyleSheet.create({
     borderColor: "#EEEFEF",
     alignItems: "center",
   },
-  button_view:{justifyContent:'center',width:"90%",marginTop:"5%",...Typography.gilroy_medium,backgroundColor:Colors.primaryGround900,height:56,borderRadius:100,alignItems:'center'},
-  modal_button:{color:Colors.white,...Typography.Actiontitles},
+  button_view:{
+    justifyContent:'center',
+    position:'absolute',
+    bottom: "8%",
+    width:"90%",
+    ...Typography.gilroy_medium,
+    backgroundColor:Colors.primaryGround900,
+    height:56,
+    borderRadius:100,
+    alignItems:'center'
+  },
+  modal_button:{
+    color:Colors.white,
+    ...Typography.Actiontitles
+  },
   sprout_text:{
     ...Typography.sprout_Text,
     color:Colors.primaryGround900,  
+    marginLeft:6
   }
 });

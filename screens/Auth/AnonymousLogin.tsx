@@ -113,7 +113,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
                 onPress={handleJoinCompost}
               >
                 <View style={{flex:1,justifyContent:'center'}}>
-                <Text style={styles.getStarted_text}>
+                <Text style={styles.getStarted_text_button}>
                   {LanguageTranslation("ENTRY_JOIN_COMPOST", language) ||
                     "Get Started"}
                 </Text>
@@ -122,7 +122,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
             </LinearGradient>
             <View style={{marginTop:10}}>
             <TouchableOpacity
-                style={[styles.beta_button,{backgroundColor:'#FFFFFF66'}]}
+                style={[styles.beta_button,{backgroundColor:'#FFFFBF76'}]}
                 onPress={getStartedFun}
               >
                 <Text style={styles.explore_text}>

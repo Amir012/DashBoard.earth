@@ -73,20 +73,7 @@ const YesForkScreen_3: React.FC<Props> = ({ navigation, route }) => {
   };
 
   return (
-    <View style={{ flexGrow: 1, backgroundColor: Colors.white }}>
-      <ScrollView style={styles.main_container_fork3}>
-        <View style={{ marginTop: "10%", flexDirection: "row" }}>
-          <View>
-            <TouchableOpacity
-              style={styles.back_button_touch}
-              onPress={() => navigation.goBack()}
-            >
-              <BackIcon />
-            </TouchableOpacity>
-          </View>
-          <View style={styles.progrssBar}>
-            <ProgressBar width={"94%"} />
-          </View>
+<View style={{flexGrow: 1,backgroundColor: Colors.white,}}>
         </View>
         <View style={styles.text_main_container}>
           <Image
@@ -158,6 +145,14 @@ const YesForkScreen_3: React.FC<Props> = ({ navigation, route }) => {
           ) : null}
           <View style={styles.bottomLine}></View>
         </View>
+          resizeMode={"stretch"}
+          source={require("../../../assets/images/Fork_Image4.png")}
+        />
+      </View>
+      <View style={{ flex: 1,marginTop:10 }}>
+        <Text style={[styles.fork_body_3, styles.main_text]}>
+          {LanguageTranslation("ONBOARDING_NO_3_HEADER", language)}
+        </Text>
         <View style={styles.margin}>
           <TouchableOpacity
             style={styles.main_view}

@@ -66,9 +66,6 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     if (terminator) {
       clearTimeout(global.actionZoomOutTimeout)
     } else {
-      let dateTime= new Date();
-    let time = dateTime.toLocaleTimeString();
-    console.log(time, global.actionZoomOutTimeout);
       Animated.timing(actionHeight, {
         toValue: 233,
         duration: 1500,
@@ -180,11 +177,10 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
             }}
           >
             <Animated.View
-              style={{
-                alignSelf: "center",
+              style={[styles.animatedView,{    
                 width: actionWidth,
-                height: actionHeight,
-              }}
+                height: actionHeight
+              }]}
             >
               <LinearGradient
                 style={styles.gradient}
@@ -214,11 +210,12 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
           <View style={styles.weeklyLoggedText}>
             <CompostWhoComplete
               completors={value}
+              imageStyle={{width: 24, height: 24}}
               totalCount={"28"}
               labelStyle={[
                 {
                   color: Colors.primaryGround900,
-                  textTransform: "capitalize",
+                  opacity:0.6,
                 },
                 Typography.memberText,
               ]}
@@ -267,19 +264,22 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
               title={"HOME_YOUR_IMPACT_EMPTY_STATE_HEADER"}
               text={"HOME_YOUR_IMPACT_EMPTY_STATE_BODY"}
               image={require("../../../assets/images/PottedPlant.png")}
+             
             />
           ) : selectedItem === 1 ? (
             <View>
               <ImpactCard
-                title={"HOME_YOUR_IMPACT_TAB"}
-                text={"HOME_YOUR_IMPACT_EMPTY_STATE_BODY"}
+                title={"You’re on track to divert 6lbs of waste from the LA landfill this week."}
+                text={"That’s the size of a Sri Lankan parakeet!"}
                 image={require("../../../assets/images/Parrot.png")}
                 ImageStyle={styles.main_image}
+                selectedItem={selectedItem}
               />
               <ImpactCard
-                title={"HOME_YOUR_IMPACT_EMPTY_STATE_HEADER"}
-                text={"HOME_YOUR_IMPACT_EMPTY_STATE_BODY"}
+                title={"You’re on track to preventing 3.5 lbs of C02e emissions from entering the "}
+                text={"That’s like keeping a gas car off the road for 4.1 miles."}
                 image={require("../../../assets/images/CarIcon.png")}
+                selectedItem={selectedItem}
                 ImageStyle={styles.main_image_2}
               />
             </View>

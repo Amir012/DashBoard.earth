@@ -171,6 +171,16 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
     }
   }, [registerResponse]);
 
+  useEffect(() => {
+    if (
+      registerError?.message === "ACCOUNT_EXISTS" &&
+      registerResponse === undefined
+    ) {
+      Alert.alert("Account with given email already exists");
+      setLoading(false);
+    }
+  }, [registerError]);
+
   const getCompostTrackFun = (userId: any) => {
     getCompostAndJoinedTrack({
       variables: {
@@ -241,8 +251,8 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
           placeholder={LanguageTranslation("SIGN_UP_ENTER_EMAIL", language)}
           error={emailError}
           inputStyle={styles.InputField}
-          outlineProp={Colors.boldGreenGround}
-          colorProp={Colors.boldGreenGround}
+          outlineProp={Colors.primaryGround900}
+          colorProp={Colors.primaryGround900}
           value={email}
           ref={emailNameRef}
           onChangeText={setEmail}
@@ -258,8 +268,8 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
           placeholder={LanguageTranslation("SIGN_UP_NAME", language)}
           error={firstNameError}
           ref={firstNameRef}
-          outlineProp={Colors.boldGreenGround}
-          colorProp={Colors.boldGreenGround}
+          outlineProp={Colors.primaryGround900}
+          colorProp={Colors.primaryGround900}
           value={firstName}
           inputStyle={styles.InputField}
           onChangeText={setFirstName}
@@ -273,8 +283,8 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
           ref={passwordRef}
           placeholder={LanguageTranslation("SIGN_UP_PASSWORD", language)}
           error={passwordError}
-          outlineProp={Colors.boldGreenGround}
-          colorProp={Colors.boldGreenGround}
+          outlineProp={Colors.primaryGround900}
+          colorProp={Colors.primaryGround900}
           value={password}
           onChangeText={setPassword}
           returnKeyType="next"

@@ -5,6 +5,32 @@ import { Dimensions, Platform, StyleSheet } from "react-native";
 let deviceWidth = Dimensions.get("window").width;
 
 export const styles = StyleSheet.create({
+  animatedView:{
+    alignSelf: "center",
+    elevation:5,
+    shadowColor: Colors.shadowColor,
+    shadowOpacity:1,
+  },
+  compostMVPButton:{
+    marginTop: 20,
+    width: "50%",
+    height: 40,
+    backgroundColor: Colors.primaryGround900,
+    borderRadius: 100,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  mainContainer:{
+    flex:1,
+    justifyContent: "center", 
+    alignItems: "center",
+    marginTop: 10,
+    paddingVertical: 10, 
+    marginHorizontal: 16,
+    height: 230,
+    backgroundColor: Colors.greyBorderColor,
+    borderRadius: 16,
+  },
   inerContainer: {
     flexDirection: "row",
     justifyContent: "space-between",
@@ -102,6 +128,12 @@ export const styles = StyleSheet.create({
     ...Typography.Actiontitles,
     color:Colors.primaryGround900
   },
+  YourImpact_card_Text_selcted: {
+    textAlign: "center",
+    paddingHorizontal: 30,
+    ...Typography.Card_HeadingText,
+    color:Colors.primaryGround900
+  },
   YourImpact_card_text_2: {
     textAlign: "center",
     paddingHorizontal: 20,
@@ -109,12 +141,20 @@ export const styles = StyleSheet.create({
     paddingTop: 10,
     color:Colors.primaryGround900
   },
+  YourImpact_card_text_selected: {
+    textAlign: "center",
+    paddingHorizontal: 30,
+    ...Typography.gilroy_medium_selected,
+    paddingTop: 10,
+    color:Colors.primaryGround900
+  },
   NeighborHood_text: {
     textAlign: "center",
-    paddingHorizontal:20,
+    paddingHorizontal:24,
     alignSelf:'center',
-    ...Typography.gilroy_medium,
-    paddingTop: 10,
+    ...Typography.gilroy_medium_line_height,
+    color:Colors.primaryGround900,
+    paddingTop: 7,
   },
   underline: {
     height: 0.4,

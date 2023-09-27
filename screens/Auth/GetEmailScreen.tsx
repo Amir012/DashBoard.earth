@@ -22,6 +22,7 @@ import { ACCESS_TOKEN } from "services/storage";
 import LogRocket from "@logrocket/react-native";
 import {
   CREATE_USER_SETTINGS_AND_PROFILE,
+  CREATE_USER_SETTINGS_AND_PROFILE_FOR_COMPOST,
   Create_User_Characteristic,
   GET_USER_ADDRESS,
   LoginResponse,
@@ -29,7 +30,14 @@ import {
   USER_ID,
 } from "modules/Auth";
 import { useApolloClient, useLazyQuery, useMutation } from "@apollo/client";
-import { AVAILABLE_PATH, GET_USER_LOCATION } from "modules/Program";
+import {
+  ADD_USER_TO_PROGRAM,
+  AVAILABLE_PATH,
+  GET_USER_JOINED_AND_COMPOST_TRACK,
+  GET_USER_JOINED_TRACKS,
+  GET_USER_LOCATION,
+} from "modules/Program";
+import { analytics } from "services/analytics";
 import { BranchParamsList } from "services/state";
 import { useSetRecoilState } from "recoil";
 import {
@@ -64,9 +72,11 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
   const lastNameRef = useRef<HTMLButtonElement>(null);
   const firstNameRef = useRef<HTMLButtonElement>(null);
   const [loading, setLoading] = useState(false);
+  const [userId, setUserId] = useState(false);
   const [errorMessage, setErrorMessage] = useState<any>("");
   const client = useApolloClient();
   const credential = route?.params?.Social_SignUp_Data;
+  const compostMVP = route?.params?.compsotMVP;
   const { Segment } = useSegment();
   const setPartnerTrackAvaiable = useSetRecoilState(partnerTrackAvaiable);
   const ParamsList: any = useRecoilValue(BranchParamsList);
@@ -83,9 +93,23 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
       fetchPolicy: "network-only",
     }
   );
+  const [getCompostAndJoinedTrack, { data: compostTrack }] = useLazyQuery(
+    GET_USER_JOINED_AND_COMPOST_TRACK,
+    {
+      fetchPolicy: "no-cache",
+    }
+  );
+
+  const [createUserMembershipForComposttrack] =
+    useMutation(ADD_USER_TO_PROGRAM);
+
   const [createMembership] = useMutation(CREATE_MEMBERSHIP_MUTATION);
   const [createUserSettings] = useMutation<unknown>(
     CREATE_USER_SETTINGS_AND_PROFILE
+  );
+
+  const [createUserSettingsForCompost] = useMutation<unknown>(
+    CREATE_USER_SETTINGS_AND_PROFILE_FOR_COMPOST
   );
   const setUserEmail = useSetRecoilState(LoggedInUserEmail);
   const setUserID = useSetRecoilState(LoggedInUserId);
@@ -132,6 +156,13 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
         setLoading(false);
       } else if (
         SocialError?.toString() === "EMAIL_EXISTS_DIFF_SOCIALTYPE_APPLE"
+      ) {
+        setErrorMessage(
+          "This Social Id is already associated with another email"
+        );
+        setLoading(false);
+      } else if (
+        SocialError?.toString() === "Error: EMAIL_EXISTS_DIFF_SOCIALTYPE_APPLE"
       ) {
         setErrorMessage(
           "This Social Id is already associated with another email"
@@ -219,17 +250,16 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
     (async () => {
       if (response) {
         const localStoreLanguage = await AsyncStorage.getItem("Language");
-
-        analyticsService.track({
-          event: "onboarding_account_created",
-          eventProperties: {
+        analytics.track("onboarding_account_created", {
+          language_code: localStoreLanguage ? localStoreLanguage : "",
+          authentication_source: "Apple",
+          name: "onboarding_account_created",
+            email: userEmail,
+            language_code: localStoreLanguage ? localStoreLanguage : "",
             authentication_source: "Apple",
           },
           userProperties: {
             language_code: localStoreLanguage ?? "",
-            email: userEmail,
-            firstName: firstName,
-            lastName: lastName,
           },
           userId: response?.socialSignon?.result?.apitoken?.userId,
         });
@@ -280,6 +310,7 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
           last_name: lastName,
           email: userEmail,
         });
+        setUserId(userId);
         setUserID(userId);
         setUserEmail(userEmail);
         await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
@@ -302,8 +333,8 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
           const displayName = `${firstName} ${lastName
             ?.charAt(0)
             .toUpperCase()}`;
-          await createUserSettings({
-            variables: {
+            let userSettingMutation: any = createUserSettings;
+            let dataObj: any = {
               userId,
               displayName: displayName || "",
               firstName: firstName || "",
@@ -313,7 +344,17 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
                 coordinates: [location?.lat, location?.lng],
               },
               neighborhood: neighborhood || "",
-            },
+            };
+            if(compostMVP){
+              userSettingMutation = createUserSettingsForCompost;
+              dataObj = {
+                userId,
+                displayName: displayName || "",
+                firstName: firstName || "",
+              }
+            }
+          await userSettingMutation({
+            variables: dataObj,
           }).then(async (res: any) => {
             analytics.identify(userId);
             analytics.alias("create_alias", userId);
@@ -350,10 +391,14 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
               name: firstName,
               email: userEmail,
             });
-            navigation.reset({
-              index: 0,
-              routes: [{ name: "Root" }],
-            });
+            if (compostMVP) {
+              getCompostTrackFun(userId);
+            } else {
+              navigation.reset({
+                index: 0,
+                routes: [{ name: "Root" }],
+              });
+            }
           });
         } else {
           if (availAblePartnerTrack?.tracks?.totalCount > 0) {
@@ -365,12 +410,61 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
           } else {
             setPartnerTrackAvaiable(false);
           }
-          navigation.replace("Root");
+          if (compostMVP) {
+            getCompostTrackFun(userId);
+          } else {
+            navigation.reset({
+              index: 0,
+              routes: [{ name: "Root" }],
+            });
+          }
         }
       }
     })();
     setLoading(false);
   };
+
+  const getCompostTrackFun = (userId: any) => {
+    getCompostAndJoinedTrack({
+      variables: {
+        userId: userId,
+        datatag: ["compost-mvp"],
+      },
+    });
+  };
+
+  const createTrackMembership = (trackId: any) => {
+    createUserMembershipForComposttrack({
+      variables: {
+        trackId,
+        userId: userId,
+        joinedAt: new Date(),
+      },
+      refetchQueries: [GET_USER_JOINED_TRACKS],
+    }).then((response: any) => {
+      navigation.reset({
+        index: 0,
+        routes: [{ name: "CompostRoot" }],
+      });
+    });
+  };
+
+  useEffect(() => {
+    if (compostTrack?.tracks?.nodes?.length > 0) {
+      const idExist = compostTrack?.userTracks?.nodes.find(
+        (item: any) => compostTrack?.tracks?.nodes[0]?.id === item?.trackId
+      );
+      AsyncStorage.setItem("COMPOST_MVP_LOGIN", "true");
+      if (!idExist) {
+        createTrackMembership(compostTrack?.tracks?.nodes[0]?.id);
+      } else {
+        navigation.reset({
+          index: 0,
+          routes: [{ name: "CompostRoot" }],
+        });
+      }
+    }
+  }, [compostTrack]);
 
   return (
     <SafeAreaView style={styles.Container}>

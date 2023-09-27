@@ -124,6 +124,12 @@ export const styles = StyleSheet.create({
     ...Typography.Coompost_welcome_button,
     paddingLeft: 5,
   },
+  getStarted_text_button: {
+    color: Colors.primaryGround900,
+    paddingVertical:10,
+    ...Typography.Coompost_welcome_button,
+    paddingLeft: 5,
+  },
   explore_text: {
     color: Colors.white,
     ...Typography.ButtonCopy,
