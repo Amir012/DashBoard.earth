@@ -255,12 +255,17 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
           eventProperties: {
             email: userEmail,
             authentication_source: "Apple",
-            name: "onboarding_account_created",
           },
           userProperties: {
             language_code: localStoreLanguage ?? "",
           },
           userId: response?.socialSignon?.result?.apitoken?.userId,
+        });
+        analyticsService.setUser({
+          userId: response?.socialSignon?.result?.apitoken?.userId,
+          email: userEmail,
+          firstName,
+          lastName,
         });
         callBranchWithoutVariable("onboarding_account_created");
       }
@@ -325,26 +330,26 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
           const displayName = `${firstName} ${lastName
             ?.charAt(0)
             .toUpperCase()}`;
-            let userSettingMutation: any = createUserSettings;
-            let dataObj: any = {
+          let userSettingMutation: any = createUserSettings;
+          let dataObj: any = {
+            userId,
+            displayName: displayName || "",
+            firstName: firstName || "",
+            lastName: lastName || "",
+            location: {
+              type: "Point",
+              coordinates: [location?.lat, location?.lng],
+            },
+            neighborhood: neighborhood || "",
+          };
+          if (compostMVP) {
+            userSettingMutation = createUserSettingsForCompost;
+            dataObj = {
               userId,
               displayName: displayName || "",
               firstName: firstName || "",
-              lastName: lastName || "",
-              location: {
-                type: "Point",
-                coordinates: [location?.lat, location?.lng],
-              },
-              neighborhood: neighborhood || "",
             };
-            if(compostMVP){
-              userSettingMutation = createUserSettingsForCompost;
-              dataObj = {
-                userId,
-                displayName: displayName || "",
-                firstName: firstName || "",
-              }
-            }
+          }
           await userSettingMutation({
             variables: dataObj,
           }).then(async (res: any) => {

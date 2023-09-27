@@ -310,6 +310,13 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
               userId,
             });
 
+            analyticsService.setUser({
+              userId: userId,
+              email: email,
+              firstName,
+              lastName,
+            });
+
             const eventName = "af_complete_registration";
             const eventValues = { af_registration_method: "Email" };
             if (typeId) {

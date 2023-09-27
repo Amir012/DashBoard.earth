@@ -40,7 +40,7 @@ class AnalyticsService {
       name: event,
       data: eventProperties,
     };
-    
+
     if (userId) {
       this.segment?.cio?.track(userId, segmentPayload);
     } else {
@@ -53,6 +53,30 @@ class AnalyticsService {
         this.segment?.cio?.identify(userId, userProperties);
       }
     }
+  };
+  setUser = ({
+    userId,
+    firstName,
+    lastName,
+    email,
+  }: {
+    userId: string;
+    firstName: string;
+    lastName?: string;
+    email: string;
+  }) => {
+    this.segment?.cio?.identify(userId, {
+      first_name: firstName,
+      last_name: lastName,
+      email: email,
+    });
+    analytics.getPeople().set({
+      first_name: firstName,
+      last_name: lastName,
+      $email: email,
+      date: new Date().toDateString(),
+    });
+    analytics.alias("create_alias", userId);
   };
 }
 

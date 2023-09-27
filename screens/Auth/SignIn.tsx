@@ -509,6 +509,13 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
           },
           userId: response?.socialSignon?.result?.apitoken?.userId,
         });
+        
+        analyticsService.setUser({
+          userId: response?.socialSignon?.result?.apitoken?.userId,
+          email: userEmail,
+          firstName,
+          lastName,
+        });
 
         callBranchWithoutVariable("onboarding_account_created");
         const eventName = "af_complete_registration";

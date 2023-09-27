@@ -520,6 +520,13 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
           }
         });
 
+        analyticsService.setUser({
+          userId: userId,
+          email: email,
+          firstName,
+          lastName,
+        });
+
         callBranchWithoutVariable("onboarding_account_created");
         const eventName = "af_complete_registration";
         const eventValues = { af_registration_method: sourceLogin };

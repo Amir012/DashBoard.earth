@@ -44,6 +44,7 @@ const YesForkScreen_3: React.FC<Props> = ({ navigation, route }) => {
     });
     Animated.parallel([animation1, animation2, animation3]).start();
   }, [text1, text2, text3]);
+  
   const handleText1 = () => {
     analyticsService.track({
       event: "MVP_no_flow_get_started_1_expanded",
@@ -87,82 +88,13 @@ const YesForkScreen_3: React.FC<Props> = ({ navigation, route }) => {
           <View style={styles.progrssBar}>
             <ProgressBar width={"94%"} />
           </View>
-          <View style={styles.text_main_container}>
-            <Image
-              style={styles.ForkImage}
-              source={require("../../../assets/images/Fork_Image4.png")}
-            />
-          </View>
-          <View style={{ flex: 1, marginTop: 10 }}>
-            <Text style={[styles.fork_body_3, styles.main_text]}>
-              {LanguageTranslation("ONBOARDING_NO_3_HEADER", language)}
-            </Text>
-            <View style={styles.margin}>
-              <TouchableOpacity
-                style={styles.main_view}
-                onPress={() => handleText1()}
-              >
-                <Text style={styles.fork3_text1}>
-                  {LanguageTranslation("ONBOARDING_NO_3_LIST_1", language)}
-                </Text>
-                {text1 === true ? (
-                  <Plus style={styles.IconMargin} />
-                ) : (
-                  <Minus style={styles.IconMargin} />
-                )}
-              </TouchableOpacity>
-              {text1 === false ? (
-                <Animated.View style={{ opacity: opacity1 }}>
-                  <View style={styles.margin}>
-                    <Text style={styles.textDisplay_1}>
-                      {LanguageTranslation(
-                        "ONBOARDING_NO_3_QUESTION_1",
-                        language
-                      )}
-                    </Text>
-                    <Text style={styles.textDisplay_2}>
-                      {LanguageTranslation(
-                        "ONBOARDING_NO_3_ANSWER_1",
-                        language
-                      )}
-                    </Text>
-                  </View>
-                </Animated.View>
-              ) : null}
-              <View style={styles.bottomLine}></View>
-            </View>
-          </View>
-          <View style={styles.margin}>
-            <TouchableOpacity
-              style={styles.main_view}
-              onPress={() => handleText2()}
-            >
-              <Text style={styles.fork3_text1}>
-                {LanguageTranslation("ONBOARDING_NO_3_LIST_2", language)}
-              </Text>
-              {text2 === true ? (
-                <Plus style={styles.IconMargin} />
-              ) : (
-                <Minus style={styles.IconMargin} />
-              )}
-            </TouchableOpacity>
-            {text2 === false ? (
-              <Animated.View style={{ opacity: opacity2 }}>
-                <View style={styles.margin}>
-                  <Text style={styles.textDisplay_1}>
-                    {LanguageTranslation(
-                      "ONBOARDING_NO_3_QUESTION_2",
-                      language
-                    )}
-                  </Text>
-                  <Text style={styles.textDisplay_2}>
-                    {LanguageTranslation("ONBOARDING_NO_3_ANSWER_2", language)}
-                  </Text>
-                </View>
-              </Animated.View>
-            ) : null}
-            <View style={styles.bottomLine}></View>
-          </View>
+        </View>
+        <View style={styles.text_main_container}>
+          <Image
+            style={styles.ForkImage}
+            resizeMode={"stretch"}
+            source={require("../../../assets/images/Fork_Image4.png")}
+          />
         </View>
         <View style={{ flex: 1, marginTop: 10 }}>
           <Text style={[styles.fork_body_3, styles.main_text]}>
@@ -171,33 +103,95 @@ const YesForkScreen_3: React.FC<Props> = ({ navigation, route }) => {
           <View style={styles.margin}>
             <TouchableOpacity
               style={styles.main_view}
-              onPress={() => handleText3()}
+              onPress={() => handleText1()}
             >
               <Text style={styles.fork3_text1}>
-                {LanguageTranslation("ONBOARDING_NO_3_LIST_3", language)}
+                {LanguageTranslation("ONBOARDING_NO_3_LIST_1", language)}
               </Text>
-              {text3 === true ? (
+              {text1 === true ? (
                 <Plus style={styles.IconMargin} />
               ) : (
                 <Minus style={styles.IconMargin} />
               )}
             </TouchableOpacity>
-            {text3 === false ? (
-              <Animated.View style={{ opacity: opacity3 }}>
+            {text1 === false ? (
+              <Animated.View style={{ opacity: opacity1 }}>
                 <View style={styles.margin}>
+                  <Text style={styles.textDisplay_1}>
+                    {LanguageTranslation(
+                      "ONBOARDING_NO_3_QUESTION_1",
+                      language
+                    )}
+                  </Text>
                   <Text style={styles.textDisplay_2}>
-                    {LanguageTranslation("ONBOARDING_NO_3_ANSWER_3", language)}
+                    {LanguageTranslation("ONBOARDING_NO_3_ANSWER_1", language)}
                   </Text>
                 </View>
               </Animated.View>
             ) : null}
-            <View style={[{ marginBottom: 30 }]}></View>
+            <View style={styles.bottomLine}></View>
           </View>
+        </View>
+        <View style={styles.margin}>
+          <TouchableOpacity
+            style={styles.main_view}
+            onPress={() => handleText2()}
+          >
+            <Text style={styles.fork3_text1}>
+              {LanguageTranslation("ONBOARDING_NO_3_LIST_2", language)}
+            </Text>
+            {text2 === true ? (
+              <Plus style={styles.IconMargin} />
+            ) : (
+              <Minus style={styles.IconMargin} />
+            )}
+          </TouchableOpacity>
+          {text2 === false ? (
+            <Animated.View style={{ opacity: opacity2 }}>
+              <View style={styles.margin}>
+                <Text style={styles.textDisplay_1}>
+                  {LanguageTranslation("ONBOARDING_NO_3_QUESTION_2", language)}
+                </Text>
+                <Text style={styles.textDisplay_2}>
+                  {LanguageTranslation("ONBOARDING_NO_3_ANSWER_2", language)}
+                </Text>
+              </View>
+            </Animated.View>
+          ) : null}
+          <View style={styles.bottomLine}></View>
+        </View>
+        <View style={styles.margin}>
+          <TouchableOpacity
+            style={styles.main_view}
+            onPress={() => handleText3()}
+          >
+            <Text style={styles.fork3_text1}>
+              {LanguageTranslation("ONBOARDING_NO_3_LIST_3", language)}
+            </Text>
+            {text3 === true ? (
+              <Plus style={styles.IconMargin} />
+            ) : (
+              <Minus style={styles.IconMargin} />
+            )}
+          </TouchableOpacity>
+          {text3 === false ? (
+            <Animated.View style={{ opacity: opacity3 }}>
+              <View style={styles.margin}>
+                <Text style={styles.textDisplay_2}>
+                  {LanguageTranslation("ONBOARDING_NO_3_ANSWER_3", language)}
+                </Text>
+              </View>
+            </Animated.View>
+          ) : null}
+          <View style={[{ marginBottom: 30 }]}></View>
         </View>
       </ScrollView>
       {/* <View style={{flex:1 }}> */}
       <View style={styles.Next_button_fork3}>
-        <TouchableOpacity style={styles.next_Icon} onPress={handleNext}>
+        <TouchableOpacity
+          style={styles.next_Icon}
+          onPress={handleNext}
+        >
           <NextIcon />
         </TouchableOpacity>
       </View>

@@ -395,6 +395,13 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
               firstName: firstName,
               lastName: lastName,
           }});
+
+          analyticsService.setUser({
+            userId: userId,
+            email: email,
+            firstName,
+            lastName,
+          });
         })
         .catch((error: any) => {
           reloadingFalse();
@@ -607,15 +614,23 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
 
           analyticsService.track({
             event: "onboarding_account_created",
-            properties: {
-              distinct_id: userId,
+            eventProperties: {
+              authentication_source: socialLoginPlatform,
+            },
+            userProperties: {
               language_code: localStoreLanguage ?? "",
               email: credential?.email,
-              authentication_source: socialLoginPlatform,
               firstName: firstName,
               lastName: lastName,
             },
             userId,
+          });
+
+          analyticsService.setUser({
+            userId: userId,
+            email: email,
+            firstName,
+            lastName,
           });
         })
         .catch((error: any) => {

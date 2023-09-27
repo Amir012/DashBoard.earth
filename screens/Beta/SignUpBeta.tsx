@@ -128,6 +128,11 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
               },
               userId,
             });
+            analyticsService.setUser({
+              userId: userId,
+              email: email,
+              firstName,
+            });
             setUserEmail(email);
           }
         })();
