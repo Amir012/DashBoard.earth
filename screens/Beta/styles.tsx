@@ -103,6 +103,7 @@ export const styles = StyleSheet.create({
     color: Colors.primaryGround900,
   },
   textDisplay_1: {
+    marginTop:5,
     ...Typography.markDownH3,
     color:Colors.primaryGround900
   },

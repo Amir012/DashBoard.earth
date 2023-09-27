@@ -127,6 +127,7 @@ export const styles = StyleSheet.create({
     paddingHorizontal:20,
     alignSelf:'center',
     ...Typography.gilroy_medium,
+    color:Colors.primaryGround900,
     paddingTop: 10,
   },
   underline: {
