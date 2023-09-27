@@ -41,8 +41,11 @@ import { useRecoilValue, useSetRecoilState } from "recoil";
 import CustomeLoadingButton from "components/CustomeLoadingButton";
 import { styles } from "./styles";
 import {
+  ADD_USER_TO_PROGRAM,
   AVAILABLE_PATH,
   GET_USER_EMAIL,
+  GET_USER_JOINED_AND_COMPOST_TRACK,
+  GET_USER_JOINED_TRACKS,
   GET_USER_LOCATION,
 } from "modules/Program";
 import CustomForgotButton from "../Auth/component/CustomForgotButton";
@@ -96,7 +99,8 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
   const { Segment } = useSegment();
   const ParamsList: any = useRecoilValue(BranchParamsList);
   const locationTypeData = useRecoilValue(LocationTypeData);
-  const setUserId = useSetRecoilState(LoggedInUserId);
+  const [userIdIs, setUserId] = useState("");
+  const setUserIdRecoil = useSetRecoilState(LoggedInUserId);
   const setUserEmail = useSetRecoilState(LoggedInUserEmail);
   const setPartnerTrackAvaiable = useSetRecoilState(partnerTrackAvaiable);
   const setUserSavedLocationWithBound = useSetRecoilState(
@@ -107,6 +111,16 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
     webClientId:
       "57421375169-gjocqlmc8gtmu70ra5ls3c2fmkehlnb5.apps.googleusercontent.com",
   });
+
+  const [getCompostAndJoinedTrack, { data: compostTrack }] = useLazyQuery(
+    GET_USER_JOINED_AND_COMPOST_TRACK,
+    {
+      fetchPolicy: "no-cache",
+    }
+  );
+
+  const [createUserMembershipForComposttrack] =
+  useMutation(ADD_USER_TO_PROGRAM);
 
   useEffect(() => {
     const notFilled = password?.length === 0 || email?.length === 0;
@@ -380,6 +394,7 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
       let userID = await AsyncStorage.getItem("USER_ID");
       if (userID) {
         setUserId(userID);
+        setUserIdRecoil(userID);
       }
     })();
   }, [loginResponseSimple, socialLoginResponse]);
@@ -397,10 +412,7 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
       }
       setLoading(false);
       global.onBoardingNotification === true;
-      navigation.reset({
-        index: 0,
-        routes: [{ name: "Root" }],
-      });
+      getCompostTrackFun(userIdIs);
     }
   }, [availAblePartnerTrack]);
 
@@ -555,6 +567,7 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
           response?.socialSignon?.result?.apitoken ||
           response?.registerSocial?.apiToken;
         setUserId(userId);
+        setUserIdRecoil(userId)
         setUserEmail(userEmail);
         await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
         await AsyncStorage.setItem("USER_ID", userId);
@@ -605,7 +618,6 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
                 "ID",
                 res?.data?.createUserSetting?.userSetting?.id
               );
-              await AsyncStorage.setItem("ADDRESS", "false");
               LogRocket.identify(userData?.getCurrentUser?.id, {
                 name: userData?.getCurrentUser?.userSetting?.firstName,
                 email: email,
@@ -616,10 +628,7 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
                   climateInterest: climate_interset,
                 },
               });
-              navigation.reset({
-                index: 0,
-                routes: [{ name: "Root" }],
-              });
+              getCompostTrackFun(userId)
             });
           }
         } else {
@@ -628,8 +637,7 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
               name: userData?.getCurrentUser?.userSetting?.firstName,
               email: email,
             });
-            await AsyncStorage.setItem("ADDRESS", "false");
-            navigation.replace("Root");
+            getCompostTrackFun(userId)
           }
         }
       }
@@ -668,7 +676,6 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
           loginResponse?.socialSignon?.result?.apitoken;
         await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
         await AsyncStorage.setItem("USER_ID", userId);
-        await AsyncStorage.setItem("ADDRESS", "true");
         await AsyncStorage.setItem("USER_EMAIL", email);
         if (email?.toLowerCase() === "joris+1001@dashboard.earth") {
           await AsyncStorage.setItem("USER_INFO", "defaultUser");
@@ -695,6 +702,7 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
             isLoggedIn: await AsyncStorage.getItem(ACCESS_TOKEN),
           },
         });
+        setUserIdRecoil(userId)
         setUserId(userId);
         setUserEmail(email);
         analytics.track("login", { "logged in": true });
@@ -723,13 +731,47 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
     })();
   }, [loginResponseSimple, socialLoginResponse]);
 
-  const handleBakc = () => {
-    if (route?.params?.backIcon) {
-      navigation.pop();
-    } else {
-      navigation.replace("AnonymousLogin");
-    }
+  const getCompostTrackFun = (userId: any) => {
+    getCompostAndJoinedTrack({
+      variables: {
+        userId: userId,
+        datatag: ["compost-mvp"],
+      },
+    });
   };
+
+  const createTrackMembership = (trackId: any) => {
+    createUserMembershipForComposttrack({
+      variables: {
+        trackId,
+        userId: userIdIs,
+        joinedAt: new Date(),
+      },
+      refetchQueries: [GET_USER_JOINED_TRACKS],
+    }).then((response: any) => {
+      navigation.reset({
+        index: 0,
+        routes: [{ name: "CompostRoot" }],
+      });
+    });
+  };
+
+  useEffect(() => {
+    if (compostTrack?.tracks?.nodes?.length > 0) {
+      const idExist = compostTrack?.userTracks?.nodes.find(
+        (item: any) => compostTrack?.tracks?.nodes[0]?.id === item?.trackId
+      );
+      AsyncStorage.setItem("COMPOST_MVP_LOGIN", "true");
+      if (!idExist) {
+        createTrackMembership(compostTrack?.tracks?.nodes[0]?.id);
+      } else {
+        navigation.reset({
+          index: 0,
+          routes: [{ name: "CompostRoot" }],
+        });
+      }
+    }
+  }, [compostTrack]);
 
   return (
     <View style={[styles.mainContainer]}>
@@ -744,7 +786,7 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
           showsVerticalScrollIndicator={false}
           bounces={false}
         >
-          <View style={{    paddingHorizontal: 16,}}>
+          <View style={{ paddingHorizontal: 16 }}>
             <TouchableOpacity
               style={styles.back_button_touch}
               onPress={() => navigation.goBack()}
@@ -783,27 +825,27 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
             />
           ) : (
             <ButtonSocialLogin
-            style={styles.buttonSocialLoginStyleSignIn}
-            type="primary"
-            SocialSvg={FacebookSvg}
-            gradient={true}
-            labelStyle={styles.buttonTextSocial}
-            label={LanguageTranslation("LOGIN_FACEBOOK", language)}
-            onPress={facebookLogin}
-            disabled={false}
-          />
+              style={styles.buttonSocialLoginStyleSignIn}
+              type="primary"
+              SocialSvg={FacebookSvg}
+              gradient={true}
+              labelStyle={styles.buttonTextSocial}
+              label={LanguageTranslation("LOGIN_FACEBOOK", language)}
+              onPress={facebookLogin}
+              disabled={false}
+            />
           )}
           {Platform.OS === "ios" ? (
             <ButtonSocialLogin
-            style={styles.buttonSocialLoginStyleSignIn}
-            type="primary"
-            gradient={true}
-            SocialSvg={AppleSvg}
-            labelStyle={[styles.buttonTextSocialApple,{marginTop:6}]}
-            label={LanguageTranslation("LOGIN_APPLE", language)}
-            onPress={appleLogin}
-            disabled={false}
-          />
+              style={styles.buttonSocialLoginStyleSignIn}
+              type="primary"
+              gradient={true}
+              SocialSvg={AppleSvg}
+              labelStyle={[styles.buttonTextSocialApple, { marginTop: 6 }]}
+              label={LanguageTranslation("LOGIN_APPLE", language)}
+              onPress={appleLogin}
+              disabled={false}
+            />
           ) : null}
           <View style={styles.container}>
             <View style={styles.Compost_login_line} />
@@ -813,53 +855,71 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
             <View style={styles.Compost_login_line} />
           </View>
           <BetaInput
-          errorContainer={{ marginLeft: 11 }}
-          placeholder={LanguageTranslation("LOGIN_ENTER_EMAIL", language)}
-          error={emailError}
-          inputStyle={styles.InputField}
-          outlineProp={Colors.boldGreenGround}
-          colorProp={Colors.boldGreenGround}
-          value={email}
-          onChangeText={setEmail}
-          autoFocus
-          returnKeyType="next"
-          onSubmitEditing={() => passwordRef.current?.focus()}
-          textContentType="emailAddress"
-          keyboardType="email-address"
-          autoCapitalize="none"
-        />
+            errorContainer={{ marginLeft: 11 }}
+            placeholder={LanguageTranslation("LOGIN_ENTER_EMAIL", language)}
+            error={emailError}
+            inputStyle={styles.InputField}
+            outlineProp={Colors.boldGreenGround}
+            colorProp={Colors.boldGreenGround}
+            value={email}
+            onChangeText={setEmail}
+            autoFocus
+            returnKeyType="next"
+            onSubmitEditing={() => passwordRef.current?.focus()}
+            textContentType="emailAddress"
+            keyboardType="email-address"
+            autoCapitalize="none"
+          />
           <BetaInput
-          errorContainer={{ marginLeft: 11 }}
-          inputStyle={styles.InputField}
-          ref={passwordRef}
-          placeholder={LanguageTranslation("LOGIN_ENTER_PASSWORD", language)}
-          outlineProp={Colors.boldGreenGround}
-          colorProp={Colors.boldGreenGround}
-          value={password}
-          onChangeText={setPassword}
-          returnKeyType="next"
-          onSubmitEditing={disable ? undefined : handleNext}
-          secureTextEntry={visible}
-          textContentType="password"
-          passwordIcon={true}
-          passwordIconfunction={() => setvisible(!visible)}
-        />
-          <CustomForgotButton navigation={navigation} stylesCustom={true} text={"Forgot_password"} />
+            errorContainer={{ marginLeft: 11 }}
+            inputStyle={styles.InputField}
+            ref={passwordRef}
+            placeholder={LanguageTranslation("LOGIN_ENTER_PASSWORD", language)}
+            outlineProp={Colors.boldGreenGround}
+            colorProp={Colors.boldGreenGround}
+            value={password}
+            onChangeText={setPassword}
+            returnKeyType="next"
+            onSubmitEditing={disable ? undefined : handleNext}
+            secureTextEntry={visible}
+            textContentType="password"
+            passwordIcon={true}
+            passwordIconfunction={() => setvisible(!visible)}
+          />
+          <CustomForgotButton
+            navigation={navigation}
+            stylesCustom={true}
+            text={"Forgot_password"}
+          />
           {loading ? (
             <LoadingButton containerStyle={styles.button} />
+          ) : disable ? (
+            <View
+              style={[
+                styles.Compost_button,
+                {
+                  marginBottom: 25,
+                  paddingHorizontal: 22,
+                  borderRadius: 44,
+                  backgroundColor: "#25383780",
+                  justifyContent: "center",
+                  alignItems: "center",
+                },
+              ]}
+            >
+              <Text style={styles.buttonTextCompost}>
+                {LanguageTranslation("LOG_IN", language)}
+              </Text>
+            </View>
           ) : (
-              (disable ?
-               <View style={[styles.Compost_button, { marginBottom: 25,paddingHorizontal:22,borderRadius:44,backgroundColor:"#25383780",justifyContent:'center',alignItems:'center' }]}>
-                <Text style={styles.buttonTextCompost}>{LanguageTranslation("LOG_IN", language)}</Text>
-               </View>
-              : <Button
+            <Button
               style={[styles.Compost_button, { marginBottom: 25 }]}
               type="primary"
               labelStyle={styles.buttonTextCompost}
               label={LanguageTranslation("LOG_IN", language)}
               onPress={handleNext}
               button_compost={true}
-            />)
+            />
           )}
         </ScrollView>
       </KeyboardAvoidingView>

@@ -110,7 +110,7 @@ const BetaInput: React.FC<Props> = React.forwardRef<TextInput, Props>(
           underlineColor="transparent"
           activeUnderlineColor="transparent"
           underlineColorAndroid="transparent"
-          placeholderTextColor={Colors.primaryGround900}
+          placeholderTextColor={isFocused===true?Colors.primaryGround900:Colors.betaInput}
           style={[
             styles.input,
             inputStyle,
@@ -125,7 +125,6 @@ const BetaInput: React.FC<Props> = React.forwardRef<TextInput, Props>(
           {...rest}
           secureTextEntry={secureTextEntry}
         />
-        {console.log(JSON.stringify(passwordIconfunction),visible)}
         {passwordIcon ? (
           <View style={{ position: "absolute", end: "10%", bottom: "28%" }}>
             <TouchableOpacity  onPress={passwordIconfunction} >
