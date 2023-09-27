@@ -50,8 +50,9 @@ const CompostImpactModal: React.FC<Props> = ({
         }}
       >
         <Image
-          style={{ height: 216, width: 216 }}
-          source={require("../assets/images/CompostImpact.png")}
+          style={{ height: 170, width: 160,marginBottom:20 }}
+          source={require("../assets/images/eco-recycle_360.gif")}
+          resizeMode={"contain"}
         />
         <Text style={{ ...Typography.Nice_work,color:Colors.primaryGround900 }}>
           {LanguageTranslation("REWARDS_SHEET_HEADER", language)}
@@ -144,5 +145,6 @@ const styles = StyleSheet.create({
   sprout_text:{
     ...Typography.sprout_Text,
     color:Colors.primaryGround900,  
+    marginLeft:6
   }
 });
