@@ -62,12 +62,17 @@ export const styles = StyleSheet.create({
     flex: 1,
     marginTop:50,
     marginBottom:10,
-    backgroundColor:'red'
   },
   termsCondition_sub_view: {
     position: "absolute",
     bottom: "20%",
     alignSelf: "center",
+  },
+  get_started: {
+    position: "absolute",
+    bottom: "5%",
+    width:"100%",
+    justifyContent:'center'
   },
   list_text_fork_heading: {
     ...Typography.gilroy_medium_fork_heading,
@@ -157,7 +162,7 @@ export const styles = StyleSheet.create({
   },
   Climate_button: {
     marginTop: 10,
-    marginBottom: 30,
+    // marginBottom: 30,
     width: "85%",
     borderRadius: 30,
     height: 56,
@@ -259,7 +264,7 @@ export const styles = StyleSheet.create({
     ...Typography.ButtonCopy,
     paddingLeft: 5,
   },
-  text_container: { flex: 1, paddingLeft: 10, justifyContent: "center" },
+  text_container: { flex: 1, justifyContent: "center",marginLeft:15, },
   getStarted_text_beta: {
     color: Colors.white,
     ...Typography.Description,

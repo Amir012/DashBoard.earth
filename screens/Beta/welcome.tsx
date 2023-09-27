@@ -1,12 +1,6 @@
-import {
-  Image,
-  ScrollView,
-  Text,
-  View,
-} from "react-native";
+import { Image, ScrollView, Text, View, TouchableOpacity } from "react-native";
 import React, { useEffect } from "react";
 import * as Localization from "expo-localization";
-import { TouchableOpacity } from "react-native-gesture-handler";
 import { styles } from "./styles";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { LanguageTranslation } from "utils/LanguageData";
@@ -69,58 +63,63 @@ const BetaWelcomeScreen: React.FC<Props> = ({ navigation }) => {
     };
   }, []);
 
-
   return (
-    <ScrollView style={styles.main_container}>
-      <Image
-        source={require("../../assets/images/DustBin.gif")}
-        style={styles.BinLogo}
-        resizeMode="contain"
-      />
-      <View style={styles.textView}>
-        <Text style={styles.beta_welcome_header}>
-          {LanguageTranslation("WELCOME_HEADER", language)}
-        </Text>
-      </View>
-      {dictionary?.map((item) => (
-        <View
-          style={{
-            flexDirection: "row",
-            paddingHorizontal: 22,
-            paddingVertical: 10,
-          }}
-        >
-          <LinearGradient
-            style={styles.button_getStaeted}
-            locations={[0, 1]}
-            colors={[Colors.welcome_gradient, Colors.welcome_gradient_2]}
-            start={{ x: 0, y: 0 }}
-            end={{ x: 1, y: 1 }}
-          >
-            <View style={[styles.beta_button, { backgroundColor: "#FFFFFF" }]}>
-              <Image style={{ height: 24, width: 24 }} source={item?.image} />
-            </View>
-          </LinearGradient>
+    <View style={styles.mainContainer}>
+      <ScrollView>
+        <Image
+          source={require("../../assets/images/DustBin.gif")}
+          style={styles.BinLogo}
+          resizeMode="contain"
+        />
+        <View style={styles.textView}>
+          <Text style={styles.beta_welcome_header}>
+            {LanguageTranslation("WELCOME_HEADER", language)}
+          </Text>
+        </View>
+        {dictionary?.map((item) => (
           <View
-            style={styles.text_container}
+            style={{
+              flexDirection: "row",
+              paddingHorizontal: 18,
+              paddingVertical: 10,
+            }}
           >
-            <Text style={styles.list_text}>
-              {LanguageTranslation(item?.description, language)}
-            </Text>
+            <LinearGradient
+              style={styles.button_getStaeted}
+              locations={[0, 1]}
+              colors={[Colors.welcome_gradient, Colors.welcome_gradient_2]}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 1 }}
+            >
+              <View
+                style={[styles.beta_button, { backgroundColor: "#FFFFFF" }]}
+              >
+                <Image style={{ height: 24, width: 24 }} source={item?.image} />
+              </View>
+            </LinearGradient>
+            <View style={styles.text_container}>
+              <Text style={styles.list_text}>
+                {LanguageTranslation(item?.description, language)}
+              </Text>
+            </View>
+          </View>
+        ))}
+        <View style={{ marginBottom: 40 }}></View>
+        <View style={[styles.termsCondition_view,{justifyContent:'center'}]}>
+          <View style={styles.get_started}>
+          
+              <TouchableOpacity
+                style={[styles.Climate_button]}
+                onPress={() => navigation.navigate("Fork")}
+              >
+                <Text style={styles.getStarted_text_beta}>
+                  {LanguageTranslation("WELCOME_CTA", language)}
+                </Text>
+              </TouchableOpacity>
           </View>
         </View>
-      ))}
-      <View style={{flex:1,paddingVertical:30}}>
-      <TouchableOpacity
-        style={[styles.Climate_button]}
-        onPress={() => navigation.navigate("Fork")}
-      >
-        <Text style={styles.getStarted_text_beta}>
-          {LanguageTranslation("WELCOME_CTA", language)}
-        </Text>
-      </TouchableOpacity>
-      </View>
-    </ScrollView>
+      </ScrollView>
+    </View>
   );
 };
 
