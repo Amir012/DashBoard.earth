@@ -250,26 +250,18 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
     (async () => {
       if (response) {
         const localStoreLanguage = await AsyncStorage.getItem("Language");
-        analytics.track("onboarding_account_created", {
-          language_code: localStoreLanguage ? localStoreLanguage : "",
-          authentication_source: "Apple",
-          name: "onboarding_account_created",
+        analyticsService.track({
+          event: "onboarding_account_created",
+          eventProperties: {
             email: userEmail,
-            language_code: localStoreLanguage ? localStoreLanguage : "",
             authentication_source: "Apple",
+            name: "onboarding_account_created",
           },
           userProperties: {
             language_code: localStoreLanguage ?? "",
           },
           userId: response?.socialSignon?.result?.apitoken?.userId,
         });
-        analyticsService.identify(
-          response?.socialSignon?.result?.apitoken?.userId,
-          {
-            language_code: localStoreLanguage,
-            email: userEmail || "",
-          }
-        );
         callBranchWithoutVariable("onboarding_account_created");
       }
       if (ParamsList?.orgId) {

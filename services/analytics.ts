@@ -54,10 +54,6 @@ class AnalyticsService {
       }
     }
   };
-  identify = (userId: string, properties?: any) => {
-    this.segment?.cio?.identify(userId, properties);
-    analytics.getPeople().set(properties);
-  };
 }
 
 export const analyticsService = new AnalyticsService();
