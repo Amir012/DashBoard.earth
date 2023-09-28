@@ -120,7 +120,7 @@ const BetaWelcomeScreen: React.FC<Props> = ({ navigation }) => {
           
               <TouchableOpacity
                 style={[styles.Climate_button]}
-                onPress={() => navigation.navigate("Fork")}
+                onPress={handleGetStarted}
               >
                 <Text style={styles.getStarted_text_beta}>
                   {LanguageTranslation("WELCOME_CTA", language)}
