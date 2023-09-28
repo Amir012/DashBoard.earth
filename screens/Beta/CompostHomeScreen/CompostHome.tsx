@@ -20,7 +20,9 @@ import ImpactCard from "./Component/ImpactCard";
 import CompostImpactModal from "components/CompostImpactModal";
 import NeighboorhoodCard from "./Component/Neighborhood";
 import { analyticsService } from "services/analytics";
-import global from '../../../services/global';
+import global from "../../../services/global";
+import SproutsCounterHeader from "components/SproutsCounterHeader";
+import AvatarHeader from "components/AvatarHeader";
 interface Props {
   navigation: any;
   route: any;
@@ -32,7 +34,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const [ViewAll, setViewAll] = useState(false);
   const [compostComplete, setCompostComplete] = useState(false);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
-  
+
   const items = [
     { id: 1, text: "HOME_INDIVIDUAL_IMPACT" },
     { id: 2, text: "HOME_NEIGHBORHOOD_IMPACT" },
@@ -44,7 +46,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
 
   function actionAnimateZoomIn(terminator: any) {
     if (terminator) {
-      clearTimeout(global.actionZoomInTimeout)
+      clearTimeout(global.actionZoomInTimeout);
     } else {
       Animated.timing(actionHeight, {
         toValue: 253,
@@ -64,7 +66,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
 
   function actionAnimateZoomOut(terminator: any) {
     if (terminator) {
-      clearTimeout(global.actionZoomOutTimeout)
+      clearTimeout(global.actionZoomOutTimeout);
     } else {
       Animated.timing(actionHeight, {
         toValue: 233,
@@ -159,7 +161,10 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
         style={styles.mainScrollView}
         showsVerticalScrollIndicator={false}
       >
-        <CompostHeader image={require("../../../assets/images/Profile.png")} />
+        <CompostHeader
+          leftAction={<AvatarHeader image={require("../../../assets/images/Profile.png")}/>}
+          rightAction={<SproutsCounterHeader />}
+        />
         {compostComplete === false ? (
           <View style={styles.HomeContainer}>
             <Text style={styles.featured}>
@@ -177,10 +182,13 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
             }}
           >
             <Animated.View
-              style={[styles.animatedView,{    
-                width: actionWidth,
-                height: actionHeight
-              }]}
+              style={[
+                styles.animatedView,
+                {
+                  width: actionWidth,
+                  height: actionHeight,
+                },
+              ]}
             >
               <LinearGradient
                 style={styles.gradient}
@@ -210,12 +218,12 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
           <View style={styles.weeklyLoggedText}>
             <CompostWhoComplete
               completors={value}
-              imageStyle={{width: 24, height: 24}}
+              imageStyle={{ width: 24, height: 24 }}
               totalCount={"28"}
               labelStyle={[
                 {
                   color: Colors.primaryGround900,
-                  opacity:0.6,
+                  opacity: 0.6,
                 },
                 Typography.memberText,
               ]}
@@ -264,20 +272,25 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
               title={"HOME_YOUR_IMPACT_EMPTY_STATE_HEADER"}
               text={"HOME_YOUR_IMPACT_EMPTY_STATE_BODY"}
               image={require("../../../assets/images/PottedPlant.png")}
-             
             />
           ) : selectedItem === 1 ? (
             <View>
               <ImpactCard
-                title={"You’re on track to divert 6lbs of waste from the LA landfill this week."}
+                title={
+                  "You’re on track to divert 6lbs of waste from the LA landfill this week."
+                }
                 text={"That’s the size of a Sri Lankan parakeet!"}
                 image={require("../../../assets/images/Parrot.png")}
                 ImageStyle={styles.main_image}
                 selectedItem={selectedItem}
               />
               <ImpactCard
-                title={"You’re on track to preventing 3.5 lbs of C02e emissions from entering the "}
-                text={"That’s like keeping a gas car off the road for 4.1 miles."}
+                title={
+                  "You’re on track to preventing 3.5 lbs of C02e emissions from entering the "
+                }
+                text={
+                  "That’s like keeping a gas car off the road for 4.1 miles."
+                }
                 image={require("../../../assets/images/CarIcon.png")}
                 selectedItem={selectedItem}
                 ImageStyle={styles.main_image_2}

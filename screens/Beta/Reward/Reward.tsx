@@ -11,6 +11,8 @@ import CompostHeader from "components/CompostHeader";
 import { openUrlWithBrowser } from "utils/url";
 import { prizeURI } from "services/links";
 import { analyticsService } from "services/analytics";
+import MenuIconHeader from "components/MenuIconHeader";
+import SproutsCounterHeader from "components/SproutsCounterHeader";
 
 interface Props {
   navigation: any;
@@ -51,7 +53,10 @@ const Reward: React.FC<Props> = ({ navigation, route }) => {
   return (
     <SafeAreaView style={styles.containerScreen}>
       <ScrollView showsVerticalScrollIndicator={false}>
-        <CompostHeader showMenu={true} />
+        <CompostHeader
+          leftAction={<MenuIconHeader onPress={() => {}}/>}
+          rightAction={<SproutsCounterHeader />}
+        />
         <View style={styles.containerContent}>
           <View style={styles.containerHeaderImage}>
             <Image
@@ -84,15 +89,15 @@ const Reward: React.FC<Props> = ({ navigation, route }) => {
               icon={<Checkbox />}
               text={LanguageTranslation("REWARDS_BODY_1", language)}
             />
-             <RewardItem
+            <RewardItem
               icon={<Checkbox />}
               text={LanguageTranslation("REWARDS_BODY_2", language)}
             />
-             <RewardItem
+            <RewardItem
               icon={<Checkbox />}
               text={LanguageTranslation("REWARDS_BODY_3", language)}
             />
-             <RewardItem
+            <RewardItem
               icon={<Checkbox />}
               text={LanguageTranslation("REWARDS_BODY_4", language)}
             />
