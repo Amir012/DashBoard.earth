@@ -7,16 +7,19 @@ import {
   TextStyle,
   Text,
   Image,
+  TouchableOpacity,
 } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import Fire from "../assets/svg/Fire.svg";
+import List from "../assets/svg/List.svg";
 import Plant from "../assets/svg/PottedPlant.svg";
 import Typography from "constants/Typography";
 
 interface Props {
-  image: any;
+  image?: React.ReactNode;
   title?: string;
   showBackButton?: boolean;
+  showMenu?: boolean;
   containerStyle?: StyleProp<ViewStyle>;
   titleStyle?: StyleProp<TextStyle>;
   customBack?: any;
@@ -24,8 +27,8 @@ interface Props {
 
 const CompostHeader: React.FC<Props> = ({
   image,
-
   showBackButton = false,
+  showMenu = false,
   containerStyle,
   titleStyle,
 }) => {
@@ -34,10 +37,16 @@ const CompostHeader: React.FC<Props> = ({
   return (
     <View style={[styles.container, containerStyle]}>
       <View style={{ paddingLeft: 20 }}>
-        <Image
-          style={{ height: 32, width: 32, borderRadius: 27 }}
-          source={image}
-        />
+        {showMenu ? (
+          <TouchableOpacity onPress={() => {}}>
+            <List />
+          </TouchableOpacity>
+        ) : (
+          <Image
+            style={{ height: 32, width: 32, borderRadius: 27 }}
+            source={image}
+          />
+        )}
       </View>
       <View
         style={{
@@ -66,7 +75,15 @@ const CompostHeader: React.FC<Props> = ({
           }}
         >
           <Plant />
-          <Text style={{justifyContent:'center',...Typography.sprout_Text,marginHorizontal:5}}>0</Text>
+          <Text
+            style={{
+              justifyContent: "center",
+              ...Typography.sprout_Text,
+              marginHorizontal: 5,
+            }}
+          >
+            0 sprouts
+          </Text>
         </View>
       </View>
     </View>
