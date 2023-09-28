@@ -44,8 +44,8 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
   const passwordRef = useRef<HTMLButtonElement>(null);
   const passwordConfirmRef = useRef<HTMLButtonElement>(null);
-  const [email, setEmail] = useState("sa4441028@gmail.com");
-  const [password, setPassword] = useState("aassddff");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [emailError, setEmailError] = useState<string | undefined>(undefined);
   const [passwordError, setPasswordError] = useState<string | undefined>(
     undefined
@@ -55,7 +55,7 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
   const setUserEmail = useSetRecoilState(LoggedInUserEmail);
   const firstNameRef = useRef<HTMLButtonElement>(null);
   const emailNameRef = useRef<HTMLButtonElement>(null);
-  const [firstName, setFirstName] = useState("Amir");
+  const [firstName, setFirstName] = useState("");
   const [loading, setLoading] = useState(false);
   const [disable, setDisable] = useState(false);
   const [firstNameError, setFirstNameError] = useState<string | undefined>(
@@ -220,6 +220,7 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     if (compostTrack?.tracks?.nodes?.length > 0) {
+      console.log(compostTrack?.tracks?.nodes[0]?.id)
       const idExist = compostTrack?.userTracks?.nodes.find(
         (item: any) => compostTrack?.tracks?.nodes[0]?.id === item?.trackId
       );
