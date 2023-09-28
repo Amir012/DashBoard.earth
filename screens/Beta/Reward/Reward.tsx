@@ -1,18 +1,12 @@
 import React from "react";
-import {
-  View,
-  Text,
-  TouchableOpacity,
-  ScrollView,
-  Image,
-} from "react-native";
+import { View, Text, TouchableOpacity, ScrollView, Image } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { styles } from "./styles";
 import { useRecoilValue } from "recoil";
 import { LanguageTranslation } from "utils/LanguageData";
 import { LanguageData, LoggedInUserId } from "services/state";
 import Checkbox from "../../../assets/svg/Checkbox.svg";
-import PottedPlant from "../../../assets/svg/PottedPlant_outline.svg";
-import Confetti from "../../../assets/svg/Confetti.svg";
+import List from "../../../assets/svg/List.svg";
 import CompostHeader from "components/CompostHeader";
 import { openUrlWithBrowser } from "utils/url";
 import { prizeURI } from "services/links";
@@ -22,6 +16,26 @@ interface Props {
   navigation: any;
   route: any;
 }
+
+const RewardItem = ({
+  icon,
+  text,
+}: {
+  icon: React.ReactNode;
+  text: string;
+}) => {
+  return (
+    <View style={styles.rowDescription}>
+      <View style={styles.iconDescription}>{icon}</View>
+      <View style={styles.description}>
+        <Text numberOfLines={2} style={styles.textDescription}>
+          {text}
+        </Text>
+      </View>
+    </View>
+  );
+};
+
 const Reward: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
@@ -35,12 +49,9 @@ const Reward: React.FC<Props> = ({ navigation, route }) => {
   };
 
   return (
-    <View style={styles.containerScreen}>
-      <ScrollView
-        style={styles.scrollView}
-        showsVerticalScrollIndicator={false}
-      >
-        <CompostHeader image={require("../../../assets/images/Profile.png")} />
+    <SafeAreaView style={styles.containerScreen}>
+      <ScrollView showsVerticalScrollIndicator={false}>
+        <CompostHeader showMenu={true} />
         <View style={styles.containerContent}>
           <View style={styles.containerHeaderImage}>
             <Image
@@ -69,41 +80,29 @@ const Reward: React.FC<Props> = ({ navigation, route }) => {
                 </Text>
               </TouchableOpacity>
             </View>
-            <View style={styles.rowDescription}>
-              <View style={styles.iconDescription}>
-                <Checkbox />
-              </View>
-              <Text numberOfLines={2} style={styles.textDescription}>
-                {LanguageTranslation("REWARDS_BODY_1", language)}
-              </Text>
-            </View>
-            <View style={styles.rowDescription}>
-              <View style={styles.iconDescription}>
-                <PottedPlant />
-              </View>
-              <View style={styles.description}>
-                <Text numberOfLines={2} style={styles.textDescription}>
-                  {LanguageTranslation("REWARDS_BODY_2", language)}
-                </Text>
-              </View>
-            </View>
-            <View style={styles.rowDescription}>
-              <View style={styles.iconDescription}>
-                <Confetti />
-              </View>
-              <View style={styles.description}>
-                <Text numberOfLines={2} style={styles.textDescription}>
-                  {LanguageTranslation("REWARDS_BODY_3", language)}
-                </Text>
-              </View>
-            </View>
+            <RewardItem
+              icon={<Checkbox />}
+              text={LanguageTranslation("REWARDS_BODY_1", language)}
+            />
+             <RewardItem
+              icon={<Checkbox />}
+              text={LanguageTranslation("REWARDS_BODY_2", language)}
+            />
+             <RewardItem
+              icon={<Checkbox />}
+              text={LanguageTranslation("REWARDS_BODY_3", language)}
+            />
+             <RewardItem
+              icon={<Checkbox />}
+              text={LanguageTranslation("REWARDS_BODY_4", language)}
+            />
           </View>
           <View style={styles.invitePlaceholder}>
             <Text>Invite a friend placeholder </Text>
           </View>
         </View>
       </ScrollView>
-    </View>
+    </SafeAreaView>
   );
 };
 export default Reward;

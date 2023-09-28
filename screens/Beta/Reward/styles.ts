@@ -15,10 +15,11 @@ export const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     paddingHorizontal: 16,
+    paddingTop: 32,
   },
   containerHeaderImage: {
-    width: 181,
-    height: 181,
+    width: 135,
+    height: 135,
     justifyContent: "center",
     alignItems: "center",
   },
@@ -26,7 +27,7 @@ export const styles = StyleSheet.create({
     width: "100%",
     height: "100%",
   },
-  title: { paddingTop: 16 },
+  title: { paddingTop: 24 },
   textTitle: {
     fontSize: 32.04,
     fontFamily: "gilroy-semibold",
