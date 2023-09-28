@@ -516,7 +516,8 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
             distinct_id: userId,
             email: userEmail,
             language_code: localStoreLanguage ? localStoreLanguage : "",
-            authentication_source: sourceLogin,
+            firstName: firstName,
+            lastName: lastName,
           }
         });
 

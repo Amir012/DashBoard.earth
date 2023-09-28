@@ -117,9 +117,7 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
             analyticsService.track({
               event: "onboarding_account_created",
               eventProperties: {
-                email: email,
                 authentication_source: 'email',
-                firstName: firstName,
               },
               userProperties: {
                 language_code: localStoreLanguage ?? "",

@@ -496,6 +496,13 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
           actionItemAnalytics(ParamsList, userId, userEmail, Segment);
         }
 
+        analyticsService.setUser({
+          userId: response?.socialSignon?.result?.apitoken?.userId,
+          email: userEmail,
+          firstName,
+          lastName,
+        });
+
         analyticsService.track({
           event: "onboarding_account_created",
           eventProperties: {
@@ -508,13 +515,6 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
             lastName: lastName,
           },
           userId: response?.socialSignon?.result?.apitoken?.userId,
-        });
-        
-        analyticsService.setUser({
-          userId: response?.socialSignon?.result?.apitoken?.userId,
-          email: userEmail,
-          firstName,
-          lastName,
         });
 
         callBranchWithoutVariable("onboarding_account_created");

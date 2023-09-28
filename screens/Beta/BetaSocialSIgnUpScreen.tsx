@@ -384,6 +384,13 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
             "Language"
           );
 
+          analyticsService.setUser({
+            userId: userId,
+            email: email,
+            firstName,
+            lastName,
+          });
+
           analyticsService.track({
             event: "onboarding_account_created",
             eventProperties: {
@@ -395,13 +402,6 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
               firstName: firstName,
               lastName: lastName,
           }});
-
-          analyticsService.setUser({
-            userId: userId,
-            email: email,
-            firstName,
-            lastName,
-          });
         })
         .catch((error: any) => {
           reloadingFalse();
@@ -611,6 +611,13 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
           const localStoreLanguage = await AsyncStorage.getItem(
             "Language"
           );
+          
+          analyticsService.setUser({
+            userId: userId,
+            email: email,
+            firstName,
+            lastName,
+          });
 
           analyticsService.track({
             event: "onboarding_account_created",
@@ -624,13 +631,6 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
               lastName: lastName,
             },
             userId,
-          });
-
-          analyticsService.setUser({
-            userId: userId,
-            email: email,
-            firstName,
-            lastName,
           });
         })
         .catch((error: any) => {
