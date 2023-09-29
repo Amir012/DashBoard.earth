@@ -296,25 +296,19 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
               date: new Date().toDateString(),
             });
 
-            analyticsService.track({
-              event: "onboarding_account_created",
-              eventProperties: {
-                authentication_source: "Email",
-              },
-              userProperties: {
-                language_code: localStoreLanguage ?? "",
-                email: email,
-                firstName: firstName,
-                lastName: lastName,
-              },
-              userId,
-            });
-
             analyticsService.setUser({
               userId: userId,
               email: email,
               firstName,
               lastName,
+            });
+
+            analyticsService.track({
+              event: "onboarding_account_created",
+              eventProperties: {
+                authentication_source: "Email",
+              },
+              userId,
             });
 
             const eventName = "af_complete_registration";

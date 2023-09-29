@@ -488,6 +488,7 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
         response?.registerSocial?.apiToken?.userId;
       if (response) {
         const localStoreLanguage = await AsyncStorage.getItem("Language");
+
         if (
           ParamsList?.orgHomePage ||
           ParamsList?.trackId ||
@@ -496,25 +497,19 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
           actionItemAnalytics(ParamsList, userId, userEmail, Segment);
         }
 
+         analyticsService.setUser(response?.socialSignon?.result?.apitoken?.userId, {
+          languageCode: localStoreLanguage ?? "",
+          email: userEmail,
+          firstName,
+          lastName,
+        });
+
         analyticsService.track({
           event: "onboarding_account_created",
           eventProperties: {
             authentication_source: sourceLogin,
           },
-          userProperties: {
-            language_code: localStoreLanguage ?? "",
-            email: userEmail,
-            firstName: firstName,
-            lastName: lastName,
-          },
           userId: response?.socialSignon?.result?.apitoken?.userId,
-        });
-        
-        analyticsService.setUser({
-          userId: response?.socialSignon?.result?.apitoken?.userId,
-          email: userEmail,
-          firstName,
-          lastName,
         });
 
         callBranchWithoutVariable("onboarding_account_created");
@@ -714,6 +709,13 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
           },
         });
         if (sourceLogin) {
+          analyticsService.setUser(userId, {
+            languageCode: localStoreLanguage ?? "",
+            email,
+            firstName,
+            lastName,
+          });
+
           analyticsService.track({
             event: "signed_in_successfully",
             eventProperties: {

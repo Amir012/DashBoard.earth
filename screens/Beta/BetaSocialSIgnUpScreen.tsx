@@ -330,13 +330,15 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
       },
       refetchQueries: [GET_USER_JOINED_TRACKS],
     }).then((response: any) => {
+      analyticsService.setUser(userId, {
+        enrolled_in_MVP: true,
+      });
+
       analyticsService.track({
         event: "enrolled_in_MVP",
-        userProperties: {
-          enrolled_in_MVP: true,
-        },
         userId,
       });
+
       navigation.reset({
         index: 0,
         routes: [{ name: "CompostRoot" }],
@@ -380,27 +382,20 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
             response?.data?.socialSignon?.result?.apitoken?.userId
           );
 
-          const localStoreLanguage = await AsyncStorage.getItem(
-            "Language"
-          );
+          const localStoreLanguage = await AsyncStorage.getItem("Language");
+
+          analyticsService.setUser(userId, {
+            languageCode: localStoreLanguage ?? "",
+            email,
+            firstName,
+            lastName,
+          });
 
           analyticsService.track({
             event: "onboarding_account_created",
             eventProperties: {
               authentication_source: socialLoginPlatform,
             },
-            userProperties: {
-              language_code: localStoreLanguage ?? "",
-              email: userInfo?.user?.email,
-              firstName: firstName,
-              lastName: lastName,
-          }});
-
-          analyticsService.setUser({
-            userId: userId,
-            email: email,
-            firstName,
-            lastName,
           });
         })
         .catch((error: any) => {
@@ -607,30 +602,22 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
           getCompostTrackFun(
             response?.data?.socialSignon?.result?.apitoken?.userId
           );
-          
-          const localStoreLanguage = await AsyncStorage.getItem(
-            "Language"
-          );
+
+          const localStoreLanguage = await AsyncStorage.getItem("Language");
+
+          analyticsService.setUser(userId, {
+            languageCode: localStoreLanguage ?? "",
+            email,
+            firstName,
+            lastName,
+          });
 
           analyticsService.track({
             event: "onboarding_account_created",
             eventProperties: {
               authentication_source: socialLoginPlatform,
             },
-            userProperties: {
-              language_code: localStoreLanguage ?? "",
-              email: credential?.email,
-              firstName: firstName,
-              lastName: lastName,
-            },
             userId,
-          });
-
-          analyticsService.setUser({
-            userId: userId,
-            email: email,
-            firstName,
-            lastName,
           });
         })
         .catch((error: any) => {
@@ -716,19 +703,22 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
                   getCompostTrackFun(
                     response?.data?.socialSignon?.result?.apitoken?.userId
                   );
+
                   const localStoreLanguage = await AsyncStorage.getItem(
                     "Language"
                   );
 
+                  analyticsService.setUser(userId, {
+                    languageCode: localStoreLanguage ?? "",
+                    email,
+                    firstName,
+                    lastName,
+                  });
+
                   analyticsService.track({
                     event: "onboarding_account_created",
-                    properties: {
-                      distinct_id: userId,
-                      language_code: localStoreLanguage ?? "",
-                      email: currentProfile?.email,
+                    eventProperties: {
                       authentication_source: socialLoginPlatform,
-                      firstName: firstName,
-                      lastName: lastName,
                     },
                     userId,
                   });
@@ -892,7 +882,9 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
           <Text style={styles.Login}>
             {LanguageTranslation("ENTRY_ALREADY_HAVE_AN_ACCOUNT", language)}
           </Text>
-          <TouchableOpacity onPress={() => navigation.navigate("CompostSignInScreen")}>
+          <TouchableOpacity
+            onPress={() => navigation.navigate("CompostSignInScreen")}
+          >
             <Text style={[styles.Login, { textDecorationLine: "underline" }]}>
               {LanguageTranslation("ENTRY_LOG_IN", language) || "Login"}
             </Text>

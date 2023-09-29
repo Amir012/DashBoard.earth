@@ -2,7 +2,7 @@ import { ExpoMixpanelAnalytics } from "./ExpoMixpanelAnalytics";
 import Constants from "expo-constants";
 import { Mixpanel } from "mixpanel-react-native";
 import { useSegment } from "hooks/useSegment";
-import config from "./config";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 const trackAutomaticEvents = true;
 const mixpanleId =
@@ -27,12 +27,10 @@ class AnalyticsService {
   track = ({
     event,
     eventProperties,
-    userProperties,
     userId,
   }: {
     event: string;
     eventProperties?: any;
-    userProperties?: any;
     userId?: string;
   }) => {
     analytics.track(event, eventProperties);
@@ -46,34 +44,11 @@ class AnalyticsService {
     } else {
       this.segment?.cio?.trackAnonymous(segmentPayload);
     }
-
-    if (userProperties) {
-      analytics?.getPeople()?.set(userProperties);
-      if (userId) {
-        this.segment?.cio?.identify(userId, userProperties);
-      }
-    }
   };
-  setUser = ({
-    userId,
-    firstName,
-    lastName,
-    email,
-  }: {
-    userId: string;
-    firstName: string;
-    lastName?: string;
-    email: string;
-  }) => {
-    this.segment?.cio?.identify(userId, {
-      first_name: firstName,
-      last_name: lastName,
-      email: email,
-    });
+  setUser = async (userId: string, userProperties: any) => {    
+    this.segment?.cio?.identify(userId, userProperties);
     analytics.getPeople().set({
-      first_name: firstName,
-      last_name: lastName,
-      $email: email,
+      ...userProperties,
       date: new Date().toDateString(),
     });
     analytics.alias("create_alias", userId);
