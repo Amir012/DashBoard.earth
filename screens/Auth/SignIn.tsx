@@ -488,7 +488,7 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
         response?.registerSocial?.apiToken?.userId;
       if (response) {
         const localStoreLanguage = await AsyncStorage.getItem("Language");
-        
+
         if (
           ParamsList?.orgHomePage ||
           ParamsList?.trackId ||
@@ -497,8 +497,8 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
           actionItemAnalytics(ParamsList, userId, userEmail, Segment);
         }
 
-        analyticsService.setUser({
-          userId: response?.socialSignon?.result?.apitoken?.userId,
+         analyticsService.setUser(response?.socialSignon?.result?.apitoken?.userId, {
+          languageCode: localStoreLanguage ?? "",
           email: userEmail,
           firstName,
           lastName,
@@ -709,6 +709,13 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
           },
         });
         if (sourceLogin) {
+          analyticsService.setUser(userId, {
+            languageCode: localStoreLanguage ?? "",
+            email,
+            firstName,
+            lastName,
+          });
+
           analyticsService.track({
             event: "signed_in_successfully",
             eventProperties: {

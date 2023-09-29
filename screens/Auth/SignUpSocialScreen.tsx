@@ -308,13 +308,13 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           },
         });
         if (socialLoginPlatform) {
-          analyticsService.setUser({
-            userId: userId,
-            email: email,
+          analyticsService.setUser(userId, {
+            languageCode: localStoreLanguage ?? "",
+            email,
             firstName,
             lastName,
           });
-          
+
           analyticsService.track({
             event: "signed_in_successfully",
             eventProperties: {
@@ -467,10 +467,11 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         });
         if (!userEmailResponse?.getCurrentUser?.userSetting) {
           if (response?.socialSignon?.result?.isNewUser || !socialLoginError) {
-
-            analyticsService.setUser({
-              userId: userId,
-              email: email,
+            const localStoreLanguage = await AsyncStorage.getItem("Language");
+            
+            analyticsService.setUser(userId, {
+              languageCode: localStoreLanguage ?? "",
+              email,
               firstName,
               lastName,
             });

@@ -251,8 +251,8 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
       if (response) {
         const localStoreLanguage = await AsyncStorage.getItem("Language");
         
-        analyticsService.setUser({
-          userId: response?.socialSignon?.result?.apitoken?.userId,
+        analyticsService.setUser(response?.socialSignon?.result?.apitoken?.userId, {
+          languageCode: localStoreLanguage ?? "",
           email: userEmail,
           firstName,
           lastName,

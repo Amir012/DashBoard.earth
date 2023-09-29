@@ -34,6 +34,7 @@ import {
 import { ACCESS_TOKEN } from "services/storage";
 import LoadingButton from "components/LoadinButton";
 import { analyticsService } from "services/analytics";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 interface Props {
   navigation: any;
   route: any;
@@ -109,12 +110,14 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
       .then((response: any) => {
         (async () => {
           if (response) {
-            analyticsService.setUser({
-              userId: userId,
-              email: email,
+            const localStoreLanguage = await AsyncStorage.getItem("Language");
+
+            analyticsService.setUser(userId, {
+              languageCode: localStoreLanguage ?? "",
+              email,
               firstName,
             });
-
+  
             analyticsService.track({
               event: "onboarding_account_created",
               eventProperties: {
@@ -194,11 +197,12 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
       },
       refetchQueries: [GET_USER_JOINED_TRACKS],
     }).then((response: any) => {
+      analyticsService.setUser(userId, {
+        enrolled_in_MVP: true,
+      });
+
       analyticsService.track({
         event: "enrolled_in_MVP",
-        userProperties: {
-          enrolled_in_MVP: true,
-        },
         userId,
       });
       navigation.reset({

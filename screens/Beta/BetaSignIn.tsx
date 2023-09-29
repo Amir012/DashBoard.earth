@@ -507,9 +507,9 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
           actionItemAnalytics(ParamsList, userId, userEmail, Segment);
         }
 
-        analyticsService.setUser({
-          userId: userId,
-          email: email,
+        analyticsService.setUser(userId, {
+          languageCode: localStoreLanguage ?? "",
+          email,
           firstName,
           lastName,
         });
@@ -714,13 +714,13 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
           },
         });
         if (sourceLogin) {
-          analyticsService.setUser({
-            userId: userId,
-            email: email,
+          analyticsService.setUser(userId, {
+            languageCode: localStoreLanguage ?? "",
+            email,
             firstName,
             lastName,
           });
-          
+
           analyticsService.track({
             event: "signed_in_successfully",
             eventProperties: {

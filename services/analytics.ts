@@ -27,12 +27,10 @@ class AnalyticsService {
   track = ({
     event,
     eventProperties,
-    userProperties,
     userId,
   }: {
     event: string;
     eventProperties?: any;
-    userProperties?: any;
     userId?: string;
   }) => {
     analytics.track(event, eventProperties);
@@ -46,40 +44,11 @@ class AnalyticsService {
     } else {
       this.segment?.cio?.trackAnonymous(segmentPayload);
     }
-
-    if (userProperties) {
-      analytics?.getPeople()?.set(userProperties);
-      if (userId) {
-        this.segment?.cio?.identify(userId, userProperties);
-      }
-    }
   };
-  setUser = async ({
-    userId,
-    firstName,
-    lastName,
-    email,
-  }: {
-    userId: string;
-    firstName: string;
-    lastName?: string;
-    email: string;
-  }) => {
-    const localStoreLanguage = await AsyncStorage.getItem(
-      "Language"
-    );
-    
-    this.segment?.cio?.identify(userId, {
-      first_name: firstName,
-      last_name: lastName,
-      email: email,
-      language_code: localStoreLanguage ? localStoreLanguage : "",
-    });
+  setUser = async (userId: string, userProperties: any) => {    
+    this.segment?.cio?.identify(userId, userProperties);
     analytics.getPeople().set({
-      first_name: firstName,
-      last_name: lastName,
-      $email: email,
-      language_code: localStoreLanguage ? localStoreLanguage : "",
+      ...userProperties,
       date: new Date().toDateString(),
     });
     analytics.alias("create_alias", userId);
