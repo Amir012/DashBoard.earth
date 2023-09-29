@@ -308,6 +308,13 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           },
         });
         if (socialLoginPlatform) {
+          analyticsService.setUser({
+            userId: userId,
+            email: email,
+            firstName,
+            lastName,
+          });
+          
           analyticsService.track({
             event: "signed_in_successfully",
             eventProperties: {
@@ -460,27 +467,20 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         });
         if (!userEmailResponse?.getCurrentUser?.userSetting) {
           if (response?.socialSignon?.result?.isNewUser || !socialLoginError) {
-            const localStoreLanguage = await AsyncStorage.getItem("Language");
-
-            analyticsService.track({
-              event: "onboarding_account_created",
-              eventProperties: {
-                authentication_source: socialLoginPlatform,
-              },
-              userProperties: {
-                language_code: localStoreLanguage ?? "",
-                email: userEmail,
-                firstName: firstName,
-                lastName: lastName,
-              },
-              userId,
-            });
 
             analyticsService.setUser({
               userId: userId,
               email: email,
               firstName,
               lastName,
+            });
+
+            analyticsService.track({
+              event: "onboarding_account_created",
+              eventProperties: {
+                authentication_source: socialLoginPlatform,
+              },
+              userId,
             });
 
             callBranchWithoutVariable("onboarding_account_created");

@@ -2,7 +2,7 @@ import { ExpoMixpanelAnalytics } from "./ExpoMixpanelAnalytics";
 import Constants from "expo-constants";
 import { Mixpanel } from "mixpanel-react-native";
 import { useSegment } from "hooks/useSegment";
-import config from "./config";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 const trackAutomaticEvents = true;
 const mixpanleId =
@@ -54,7 +54,7 @@ class AnalyticsService {
       }
     }
   };
-  setUser = ({
+  setUser = async ({
     userId,
     firstName,
     lastName,
@@ -65,15 +65,21 @@ class AnalyticsService {
     lastName?: string;
     email: string;
   }) => {
+    const localStoreLanguage = await AsyncStorage.getItem(
+      "Language"
+    );
+    
     this.segment?.cio?.identify(userId, {
       first_name: firstName,
       last_name: lastName,
       email: email,
+      language_code: localStoreLanguage ? localStoreLanguage : "",
     });
     analytics.getPeople().set({
       first_name: firstName,
       last_name: lastName,
       $email: email,
+      language_code: localStoreLanguage ? localStoreLanguage : "",
       date: new Date().toDateString(),
     });
     analytics.alias("create_alias", userId);

@@ -488,6 +488,7 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
         response?.registerSocial?.apiToken?.userId;
       if (response) {
         const localStoreLanguage = await AsyncStorage.getItem("Language");
+        
         if (
           ParamsList?.orgHomePage ||
           ParamsList?.trackId ||
@@ -507,12 +508,6 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
           event: "onboarding_account_created",
           eventProperties: {
             authentication_source: sourceLogin,
-          },
-          userProperties: {
-            language_code: localStoreLanguage ?? "",
-            email: userEmail,
-            firstName: firstName,
-            lastName: lastName,
           },
           userId: response?.socialSignon?.result?.apitoken?.userId,
         });

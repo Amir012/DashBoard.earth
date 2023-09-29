@@ -7,7 +7,6 @@ import {
 } from "react-native";
 import Colors from "constants/Colors";
 import Button from "components/Button";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useRecoilValue, useSetRecoilState } from "recoil";
 import Typography from "constants/Typography";
 import { LanguageTranslation } from "utils/LanguageData";
@@ -110,27 +109,20 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
       .then((response: any) => {
         (async () => {
           if (response) {
-            const localStoreLanguage = await AsyncStorage.getItem(
-              "Language"
-            );
+            analyticsService.setUser({
+              userId: userId,
+              email: email,
+              firstName,
+            });
 
             analyticsService.track({
               event: "onboarding_account_created",
               eventProperties: {
                 authentication_source: 'email',
               },
-              userProperties: {
-                language_code: localStoreLanguage ?? "",
-                email: email,
-                firstName: firstName,
-              },
               userId,
             });
-            analyticsService.setUser({
-              userId: userId,
-              email: email,
-              firstName,
-            });
+      
             setUserEmail(email);
           }
         })();

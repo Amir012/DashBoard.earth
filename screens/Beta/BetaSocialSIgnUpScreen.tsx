@@ -396,12 +396,7 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
             eventProperties: {
               authentication_source: socialLoginPlatform,
             },
-            userProperties: {
-              language_code: localStoreLanguage ?? "",
-              email: userInfo?.user?.email,
-              firstName: firstName,
-              lastName: lastName,
-          }});
+           });
         })
         .catch((error: any) => {
           reloadingFalse();
@@ -608,10 +603,6 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
             response?.data?.socialSignon?.result?.apitoken?.userId
           );
           
-          const localStoreLanguage = await AsyncStorage.getItem(
-            "Language"
-          );
-          
           analyticsService.setUser({
             userId: userId,
             email: email,
@@ -623,12 +614,6 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
             event: "onboarding_account_created",
             eventProperties: {
               authentication_source: socialLoginPlatform,
-            },
-            userProperties: {
-              language_code: localStoreLanguage ?? "",
-              email: credential?.email,
-              firstName: firstName,
-              lastName: lastName,
             },
             userId,
           });
@@ -716,19 +701,18 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
                   getCompostTrackFun(
                     response?.data?.socialSignon?.result?.apitoken?.userId
                   );
-                  const localStoreLanguage = await AsyncStorage.getItem(
-                    "Language"
-                  );
-
+  
+                  analyticsService.setUser({
+                    userId: userId,
+                    email: email,
+                    firstName,
+                    lastName,
+                  });
+                  
                   analyticsService.track({
                     event: "onboarding_account_created",
-                    properties: {
-                      distinct_id: userId,
-                      language_code: localStoreLanguage ?? "",
-                      email: currentProfile?.email,
+                    eventProperties: {
                       authentication_source: socialLoginPlatform,
-                      firstName: firstName,
-                      lastName: lastName,
                     },
                     userId,
                   });

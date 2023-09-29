@@ -263,12 +263,6 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
           eventProperties: {
             authentication_source: "Apple",
           },
-          userProperties: {
-            email: userEmail,
-            language_code: localStoreLanguage ?? "",
-            first_name: firstName,
-            last_name: lastName,
-          },
           userId: response?.socialSignon?.result?.apitoken?.userId,
         });
         callBranchWithoutVariable("onboarding_account_created");

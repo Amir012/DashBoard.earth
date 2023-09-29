@@ -507,25 +507,18 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
           actionItemAnalytics(ParamsList, userId, userEmail, Segment);
         }
 
-        analyticsService.track({
-          event: "onboarding_account_created",
-          eventProperties: {
-            authentication_source: 'email',
-          },
-          userProperties: {
-            distinct_id: userId,
-            email: userEmail,
-            language_code: localStoreLanguage ? localStoreLanguage : "",
-            firstName: firstName,
-            lastName: lastName,
-          }
-        });
-
         analyticsService.setUser({
           userId: userId,
           email: email,
           firstName,
           lastName,
+        });
+
+        analyticsService.track({
+          event: "onboarding_account_created",
+          eventProperties: {
+            authentication_source: 'email',
+          }
         });
 
         callBranchWithoutVariable("onboarding_account_created");
@@ -721,6 +714,13 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
           },
         });
         if (sourceLogin) {
+          analyticsService.setUser({
+            userId: userId,
+            email: email,
+            firstName,
+            lastName,
+          });
+          
           analyticsService.track({
             event: "signed_in_successfully",
             eventProperties: {
