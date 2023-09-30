@@ -180,7 +180,7 @@ const WelcomeScreen: React.FC<Props> = ({ navigation, route }) => {
 
   React.useEffect(() => {
     (async () => {
-      const user_id: any = await AsyncStorage.getItem("USER_ID");
+      const user_id: any = await storageService.getUserId();
       setUserId(user_id);
     })();
   });

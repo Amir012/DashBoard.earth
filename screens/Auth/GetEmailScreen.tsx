@@ -18,7 +18,7 @@ import { TextInput } from "react-native-paper";
 import Button from "components/Button";
 import { useSegment } from "hooks/useSegment";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { ACCESS_TOKEN } from "services/storage";
+import { ACCESS_TOKEN, storageService } from "services/storage";
 import LogRocket from "@logrocket/react-native";
 import {
   CREATE_USER_SETTINGS_AND_PROFILE,
@@ -49,6 +49,7 @@ import LoadingButton from "components/LoadinButton";
 import { isNameValid } from "./helpers";
 import { callBranchWithoutVariable } from "./component/BranchEvent";
 import { analyticsService } from "./../../services/analytics";
+import { useUserSettings } from "context/UserSettingsProvider";
 
 interface Props {
   navigation: any;
@@ -99,6 +100,7 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
       fetchPolicy: "no-cache",
     }
   );
+  const { syncTimezone } = useUserSettings();
 
   const [createUserMembershipForComposttrack] =
     useMutation(ADD_USER_TO_PROGRAM);
@@ -207,14 +209,13 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
           socialid: credential?.user,
         },
       }).then(async (response: any) => {
-        await AsyncStorage.setItem(
-          ACCESS_TOKEN,
+        await storageService.setAccessToken(
           response?.data?.socialSignon?.result?.apitoken?.accessToken
         );
-        await AsyncStorage.setItem(
-          "USER_ID",
+        await storageService.setUserId(
           response?.data?.socialSignon?.result?.apitoken?.userId
         );
+        syncTimezone();
       });
     } else {
       setErrorMessage("Please enter valid email");
@@ -250,13 +251,16 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
     (async () => {
       if (response) {
         const localStoreLanguage = await AsyncStorage.getItem("Language");
-        
-        analyticsService.setUser(response?.socialSignon?.result?.apitoken?.userId, {
-          languageCode: localStoreLanguage ?? "",
-          email: userEmail,
-          firstName,
-          lastName,
-        });
+
+        analyticsService.setUser(
+          response?.socialSignon?.result?.apitoken?.userId,
+          {
+            languageCode: localStoreLanguage ?? "",
+            email: userEmail,
+            firstName,
+            lastName,
+          }
+        );
 
         analyticsService.track({
           event: "onboarding_account_created",
@@ -308,8 +312,9 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
         setUserId(userId);
         setUserID(userId);
         setUserEmail(userEmail);
-        await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
-        await AsyncStorage.setItem("USER_ID", userId);
+        await storageService.setAccessToken(accessToken);
+        await storageService.setUserId(userId);
+
         await AsyncStorage.setItem("USER_EMAIL", userEmail);
         let climate_interset: any = await AsyncStorage.getItem(
           "climiate_interest"

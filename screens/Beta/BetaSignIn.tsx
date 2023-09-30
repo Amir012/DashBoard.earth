@@ -23,7 +23,7 @@ import {
   Create_User_Characteristic,
 } from "modules/Auth";
 import BackIcon from "../../assets/svg/BackIconBeta.svg";
-import { ACCESS_TOKEN } from "services/storage";
+import { ACCESS_TOKEN, storageService } from "services/storage";
 import { analytics, analyticsService } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
 import { isEmailValid } from "../Auth/helpers";
@@ -74,6 +74,7 @@ import { callBranchWithoutVariable } from "../Auth/component/BranchEvent";
 import LogRocket from "@logrocket/react-native";
 import { AppsFlyer } from "constants/AppsFlyer";
 import BetaInput from "components/BetaInput";
+import { useUserSettings } from "context/UserSettingsProvider";
 interface Props {
   navigation: any;
   route: any;
@@ -94,6 +95,7 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
   const [disable, setDisable] = useState(false);
   const [faceBookLoginSuccess, setFaceBookLoginSuccess] = useState(false);
   const [emailError, setEmailError] = useState<string | undefined>(undefined);
+  const {syncTimezone} = useUserSettings();
 
   const client = useApolloClient();
   const { Segment } = useSegment();
@@ -120,7 +122,7 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
   );
 
   const [createUserMembershipForComposttrack] =
-  useMutation(ADD_USER_TO_PROGRAM);
+    useMutation(ADD_USER_TO_PROGRAM);
 
   useEffect(() => {
     const notFilled = password?.length === 0 || email?.length === 0;
@@ -206,14 +208,13 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
                 socialid: currentProfile?.userID,
               },
             }).then(async (response: any) => {
-              await AsyncStorage.setItem(
-                ACCESS_TOKEN,
+              await storageService.setAccessToken(
                 response?.data?.socialSignon?.result?.apitoken?.accessToken
               );
-              await AsyncStorage.setItem(
-                "USER_ID",
+              await storageService.setUserId(
                 response?.data?.socialSignon?.result?.apitoken?.userId
               );
+              syncTimezone();
             });
             setSourceLogin("Facebook");
             setFaceBookLoginSuccess(false);
@@ -320,14 +321,13 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
         },
       })
         .then(async (response: any) => {
-          await AsyncStorage.setItem(
-            ACCESS_TOKEN,
+          await storageService.setAccessToken(
             response?.data?.socialSignon?.result?.apitoken?.accessToken
           );
-          await AsyncStorage.setItem(
-            "USER_ID",
+          await storageService.setUserId(
             response?.data?.socialSignon?.result?.apitoken?.userId
           );
+          syncTimezone();
         })
         .catch((e: any) => {
           if (!credential?.email) {
@@ -364,14 +364,13 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
           socialType: "GOOGLE",
         },
       }).then(async (response: any) => {
-        await AsyncStorage.setItem(
-          ACCESS_TOKEN,
+        await storageService.setAccessToken(
           response?.data?.socialSignon?.result?.apitoken?.accessToken
         );
-        await AsyncStorage.setItem(
-          "USER_ID",
+        await storageService.setUserId(
           response?.data?.socialSignon?.result?.apitoken?.userId
         );
+        syncTimezone();
       });
       setSourceLogin("Google");
     } catch (error: any) {
@@ -391,7 +390,7 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     (async () => {
-      let userID = await AsyncStorage.getItem("USER_ID");
+      let userID = await storageService.getUserId();
       if (userID) {
         setUserId(userID);
         setUserIdRecoil(userID);
@@ -517,8 +516,8 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
         analyticsService.track({
           event: "onboarding_account_created",
           eventProperties: {
-            authentication_source: 'email',
-          }
+            authentication_source: "email",
+          },
         });
 
         callBranchWithoutVariable("onboarding_account_created");
@@ -568,11 +567,14 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
           response?.socialSignon?.result?.apitoken ||
           response?.registerSocial?.apiToken;
         setUserId(userId);
-        setUserIdRecoil(userId)
+        setUserIdRecoil(userId);
         setUserEmail(userEmail);
-        await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
-        await AsyncStorage.setItem("USER_ID", userId);
+        await storageService.setAccessToken(accessToken);
+        await storageService.setUserId(userId);
         await AsyncStorage.setItem("USER_EMAIL", userEmail);
+
+        syncTimezone();
+
         client.writeQuery({
           query: USER_ID,
           data: { getCurrentUserId: userId },
@@ -629,7 +631,7 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
                   climateInterest: climate_interset,
                 },
               });
-              getCompostTrackFun(userId)
+              getCompostTrackFun(userId);
             });
           }
         } else {
@@ -638,7 +640,7 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
               name: userData?.getCurrentUser?.userSetting?.firstName,
               email: email,
             });
-            getCompostTrackFun(userId)
+            getCompostTrackFun(userId);
           }
         }
       }
@@ -675,9 +677,12 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
         const { userId, accessToken } =
           loginResponse?.login?.apiToken ||
           loginResponse?.socialSignon?.result?.apitoken;
-        await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
-        await AsyncStorage.setItem("USER_ID", userId);
+        await storageService.setAccessToken(accessToken);
+        await storageService.setUserId(userId);
         await AsyncStorage.setItem("USER_EMAIL", email);
+
+        syncTimezone();
+
         if (email?.toLowerCase() === "joris+1001@dashboard.earth") {
           await AsyncStorage.setItem("USER_INFO", "defaultUser");
         }
@@ -703,7 +708,7 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
             isLoggedIn: await AsyncStorage.getItem(ACCESS_TOKEN),
           },
         });
-        setUserIdRecoil(userId)
+        setUserIdRecoil(userId);
         setUserId(userId);
         setUserEmail(email);
         analytics.track("login", { "logged in": true });

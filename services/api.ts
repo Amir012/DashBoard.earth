@@ -3,7 +3,7 @@ import { setContext } from "@apollo/client/link/context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { onError } from "@apollo/client/link/error";
 import { GraphQLError } from "graphql";
-import { ACCESS_TOKEN } from "./storage";
+import { ACCESS_TOKEN, storageService } from "./storage";
 import { createUploadLink } from "apollo-upload-client";
 import Constants from "expo-constants";
 
@@ -58,7 +58,7 @@ const authLink = setContext(async (_, { headers, isPublic }) => {
   }
   const localStoreLanguage = await AsyncStorage.getItem("Language");
   const accessToken = await AsyncStorage.getItem(ACCESS_TOKEN);
-  const USER_ID = await AsyncStorage.getItem("USER_ID");
+  const USER_ID = await storageService.getUserId();
   // console.log(USER_ID, accessToken);
   return {
     headers: {

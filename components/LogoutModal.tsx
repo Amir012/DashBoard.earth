@@ -7,7 +7,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { LanguageTranslation } from "utils/LanguageData";
 import { useRecoilState, useRecoilValue, useResetRecoilState, useSetRecoilState } from "recoil";
 import { LanguageData, afterAuthDataState, LoggedInUserId, LoggedInUserEmail, BranchParamsList } from "services/state";
-import { ACCESS_TOKEN } from "services/storage";
+import { ACCESS_TOKEN, storageService } from "services/storage";
 import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
 import global from "../services/global";
@@ -82,8 +82,8 @@ const LogoutModal: React.FC<Props> = ({
     catch(error){}
     AsyncStorage.removeItem("pagination");
     AsyncStorage.removeItem("ADDRESS");
-    AsyncStorage.removeItem("USER_ID");
-    AsyncStorage.removeItem(ACCESS_TOKEN).then(() => {
+    storageService.removeUserId();
+    storageService.removeAccessToken().then(() => {
       client.writeQuery({
         query: IS_LOGGED_IN,
         data: {

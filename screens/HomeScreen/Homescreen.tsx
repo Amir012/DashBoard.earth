@@ -67,7 +67,7 @@ import {
   branchLinkFollowed,
   branchLinkFollowedForCustomerIO,
 } from "screens/Auth/component/AnalyticsFunction";
-import { ACCESS_TOKEN } from "services/storage";
+import { ACCESS_TOKEN, storageService } from "services/storage";
 import { CURRENT_USER_DISPLAY_NAME, IS_LOGGED_IN } from "modules/Auth";
 import { useFocusEffect, useScrollToTop } from "@react-navigation/native";
 import moment from "moment";
@@ -134,7 +134,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const handleLogout = useCallback(async () => {
     AsyncStorage.removeItem("pagination");
     AsyncStorage.removeItem("ADDRESS");
-    AsyncStorage.removeItem("USER_ID");
+    storageService.removeUserId();
     AsyncStorage.removeItem(ACCESS_TOKEN).then(() => {
       client.writeQuery({
         query: IS_LOGGED_IN,

@@ -2,7 +2,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import React, { useEffect, useState } from "react";
 import { useApolloClient, useLazyQuery, useQuery } from "@apollo/client";
 import { Platform, AppState, Linking } from "react-native";
-import { ACCESS_TOKEN } from "services/storage";
+import { ACCESS_TOKEN, storageService } from "services/storage";
 import { useRecoilValue, useSetRecoilState } from "recoil";
 import BottomTabNavigator from "./tabs";
 import { CustomerIO, InAppMessageEventType } from "customerio-reactnative";
@@ -48,6 +48,7 @@ import {
 import { useSegment } from "hooks/useSegment";
 import AnonymousLogin from "screens/Auth/AnonymousLogin";
 import { callBranchWithoutVariable } from "screens/ActionScreen/components/ActionsRefactorFunctions";
+import storage from "utils/keyValueStorage";
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -227,7 +228,7 @@ export const MainNavigation = ({ navigation }) => {
       const token: any = await AsyncStorage.getItem(ACCESS_TOKEN);
       setLoggedIn(token);
 
-      const userId: any = await AsyncStorage.getItem("USER_ID");
+      const userId: any = await storageService.getUserId();
       const compostMVPLogin: any = await AsyncStorage.getItem(
         "COMPOST_MVP_LOGIN"
       );
@@ -416,7 +417,7 @@ export const MainNavigation = ({ navigation }) => {
           ?.email
       );
       (async () => {
-        const userId: any = await AsyncStorage.getItem("USER_ID");
+        const userId: any = await storageService.getUserId();
         let ParamsList: any = await Branch.getLatestReferringParams();
         if (
           userId &&

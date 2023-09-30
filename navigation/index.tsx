@@ -83,6 +83,8 @@ import BetaSocialSignUp from "screens/Beta/BetaSocialSIgnUpScreen";
 import SignUpBeta from "screens/Beta/SignUpBeta";
 import CompostBottomTabNavigator from "./Compost/CompostIndex";
 import CompostSignInScreen from "screens/Beta/BetaSignIn";
+import storage from "utils/keyValueStorage";
+import { storageService } from "services/storage";
 
 const Stack = createStackNavigator();
 const androidWriteKey = "EakT1zQn6Oz2PfaWa04q6ag2qhIy0sAx";
@@ -108,7 +110,7 @@ const RootNavigator = () => {
 
   const handleChange = (newState: any) => {
     (async () => {
-      const userId: any = await AsyncStorage.getItem("USER_ID");
+      const userId: any = await storageService.getUserId();
       if (newState === "active") {
         Segment?.cio?.track(userId, { name: "session_started" });
         analytics.track("session_started");
