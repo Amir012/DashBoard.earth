@@ -18,27 +18,29 @@ import CompostWhoComplete from "components/CompostWhoComplete";
 import Typography from "constants/Typography";
 import ImpactCard from "./Component/ImpactCard";
 import CompostImpactModal from "components/CompostImpactModal";
-import NeighboorhoodCard from "./Component/Neighborhood";
+import NeighborhoodCard from "./Component/Neighborhood";
 import { analyticsService } from "services/analytics";
 import global from "../../../services/global";
 import SproutsCounterHeader from "components/SproutsCounterHeader";
 import AvatarHeader from "components/AvatarHeader";
+
 interface Props {
   navigation: any;
   route: any;
 }
+
 const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
-  const [selectedItem, setSelectedItem] = useState(null);
+  const [selectedItem, setSelectedItem] = useState<number>(0);
   const [meTabModal, setMeTabModal] = useState(false);
   const [ViewAll, setViewAll] = useState(false);
   const [compostComplete, setCompostComplete] = useState(false);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
 
   const items = [
-    { id: 1, text: "HOME_INDIVIDUAL_IMPACT" },
-    { id: 2, text: "HOME_NEIGHBORHOOD_IMPACT" },
-    { id: 3, text: "HOME_LA_IMPACT" },
+    { id: 0, text: "HOME_INDIVIDUAL_IMPACT" },
+    { id: 1, text: "HOME_NEIGHBORHOOD_IMPACT" },
+    { id: 2, text: "HOME_LA_IMPACT" },
   ];
 
   const [actionHeight] = useState(new Animated.Value(233));
@@ -116,24 +118,18 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     },
   ];
 
-  useEffect(() => {
-    if (selectedItem === null) {
-      setSelectedItem(1);
-    }
-  }, []);
-
   const handleItemClick = (itemId: any) => {
-    if (itemId === 1) {
+    if (itemId === 0) {
       analyticsService.track({
         event: "MVP_homescreen_your_tab_clicked",
         userId: loggedInUserId,
       });
-    } else if (itemId === 2) {
+    } else if (itemId === 1) {
       analyticsService.track({
         event: "MVP_homescreen_neighborhood_tab_clicked",
         userId: loggedInUserId,
       });
-    } else if (itemId === 3) {
+    } else if (itemId === 2) {
       analyticsService.track({
         event: "MVP_homescreen_city_tab_clicked",
         userId: loggedInUserId,
@@ -155,6 +151,68 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     setMeTabModal(true);
   };
 
+  const renderSelectedTab = (
+    compostComplete: boolean,
+    selectedIndex?: number
+  ) => {
+    switch (selectedIndex) {
+      case 0:
+        if (compostComplete) {
+          return (
+            <ImpactCard
+              title={
+                "You’re on track to divert 6lbs of waste from the LA landfill this week."
+              }
+              text={"That’s the size of a Sri Lankan parakeet!"}
+              image={require("../../../assets/images/Parrot.png")}
+              ImageStyle={styles.main_image}
+              selectedItem={selectedItem}
+            />
+          );
+        } else {
+          return (
+            <View>
+              <ImpactCard
+                title={
+                  "You’re on track to divert 6lbs of waste from the LA landfill this week."
+                }
+                text={"That’s the size of a Sri Lankan parakeet!"}
+                image={require("../../../assets/images/Parrot.png")}
+                ImageStyle={styles.main_image}
+                selectedItem={selectedItem}
+              />
+              <ImpactCard
+                title={
+                  "You’re on track to preventing 3.5 lbs of C02e emissions from entering the "
+                }
+                text={
+                  "That’s like keeping a gas car off the road for 4.1 miles."
+                }
+                image={require("../../../assets/images/CarIcon.png")}
+                selectedItem={selectedItem}
+                ImageStyle={styles.main_image_2}
+              />
+            </View>
+          );
+        }
+      case 1:
+        return <NeighborhoodCard />;
+      case 2:
+        return (
+          <View>
+            <View style={{paddingHorizontal: 16}}>
+              <Image
+                style={{ width: "100%", aspectRatio: 361 / 460, height: null }}
+                source={require("../../../assets/images/LosAngelesGraph.png")}
+              />
+            </View>
+          </View>
+        );
+      default:
+        return null;
+    }
+  };
+
   return (
     <View style={styles.main_container_fork3}>
       <ScrollView
@@ -162,7 +220,11 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
         showsVerticalScrollIndicator={false}
       >
         <CompostHeader
-          leftAction={<AvatarHeader image={require("../../../assets/images/Profile.png")}/>}
+          leftAction={
+            <AvatarHeader
+              image={require("../../../assets/images/Profile.png")}
+            />
+          }
           rightAction={<SproutsCounterHeader />}
         />
         {compostComplete === false ? (
@@ -267,38 +329,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
           <View style={styles.underline}></View>
         </View>
         <View style={{ marginVertical: 10 }}>
-          {compostComplete === false && selectedItem === 1 ? (
-            <ImpactCard
-              title={"HOME_YOUR_IMPACT_EMPTY_STATE_HEADER"}
-              text={"HOME_YOUR_IMPACT_EMPTY_STATE_BODY"}
-              image={require("../../../assets/images/PottedPlant.png")}
-            />
-          ) : selectedItem === 1 ? (
-            <View>
-              <ImpactCard
-                title={
-                  "You’re on track to divert 6lbs of waste from the LA landfill this week."
-                }
-                text={"That’s the size of a Sri Lankan parakeet!"}
-                image={require("../../../assets/images/Parrot.png")}
-                ImageStyle={styles.main_image}
-                selectedItem={selectedItem}
-              />
-              <ImpactCard
-                title={
-                  "You’re on track to preventing 3.5 lbs of C02e emissions from entering the "
-                }
-                text={
-                  "That’s like keeping a gas car off the road for 4.1 miles."
-                }
-                image={require("../../../assets/images/CarIcon.png")}
-                selectedItem={selectedItem}
-                ImageStyle={styles.main_image_2}
-              />
-            </View>
-          ) : selectedItem === 2 ? (
-            <NeighboorhoodCard />
-          ) : null}
+          {renderSelectedTab(compostComplete, selectedItem)}
         </View>
       </ScrollView>
       <CompostImpactModal

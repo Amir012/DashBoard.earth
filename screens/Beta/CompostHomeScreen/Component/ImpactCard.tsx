@@ -6,16 +6,13 @@ import { LanguageTranslation } from "utils/LanguageData";
 import { LanguageData } from "services/state";
 
 interface Props {
-  navigation: any;
   image: any;
   ImageStyle: any;
-  route: any;
   title: any;
   text: any;
   selectedItem?: any;
 }
 const ImpactCard: React.FC<Props> = ({
-  navigation,
   image,
   ImageStyle,
   title,

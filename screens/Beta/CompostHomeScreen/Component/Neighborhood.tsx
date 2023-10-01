@@ -8,7 +8,7 @@ import Typography from "constants/Typography";
 import CompostWhoComplete from "components/CompostWhoComplete";
 import Colors from "constants/Colors";
 
-const NeighboorhoodCard: React.FC = ({}) => {
+const NeighborhoodCard: React.FC = ({}) => {
   const language = useRecoilValue(LanguageData);
   const value = [
     {
@@ -99,4 +99,4 @@ const NeighboorhoodCard: React.FC = ({}) => {
     </View>
   );
 };
-export default NeighboorhoodCard;
+export default NeighborhoodCard;
