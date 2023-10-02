@@ -9,6 +9,8 @@ import BackIcon from "../../../assets/svg/BackIconBeta.svg";
 import ProgressBar from "../../../assets/svg/ProgressBarBeta_3.svg";
 import NextIcon from "../../../assets/svg/NextIcon.svg";
 import { analyticsService } from "services/analytics";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { ACCESS_TOKEN } from "services/storage";
 interface Props {
   navigation: any;
   route: any;
@@ -18,6 +20,18 @@ const YesForkScreen_2: React.FC<Props> = ({ navigation, route }) => {
   const data = route?.params?.data;
   const handleNavigation = () => {
     if (data === "yes") {
+      (async()=>{
+        const token: any = await AsyncStorage.getItem(ACCESS_TOKEN);
+        if(token){
+          navigation.reset({
+            index: 0,
+            routes: [{ name: "CompostRoot" }],
+          });
+        }
+        else{
+          navigation.navigate("BetaSocialSignUp");
+        }
+      })();
       analyticsService.track({
         event: "MVP_yes_flow_arrow_2_clicked",
       });
