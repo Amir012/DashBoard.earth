@@ -6,7 +6,7 @@ let deviceWidth = Dimensions.get("window").width;
 export const styles = StyleSheet.create({
   containerScreen: {
     flex: 1,
-    backgroundColor: Colors.warmNeutralGround,
+    backgroundColor: Colors.white,
   },
   scrollView: {
     paddingTop: "8%",
@@ -15,7 +15,7 @@ export const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     paddingHorizontal: 16,
-    paddingTop: 32,
+    paddingTop: 42,
   },
   containerHeaderImage: {
     width: 135,
@@ -45,6 +45,9 @@ export const styles = StyleSheet.create({
     height: 219,
   },
   prize: {
+    paddingHorizontal: 16,
+  },
+  containerPrize: {
     borderWidth: 1.26,
     borderColor: "#253837 ",
     borderRadius: 8,
@@ -56,6 +59,7 @@ export const styles = StyleSheet.create({
     fontWeight: "800",
     lineHeight: 22.4,
     color: "#253837",
+    textAlign: "center",
   },
   containerBody: { paddingTop: 32, width: "100%", paddingBottom: 27 },
   rowHeaderDescription: {
