@@ -35,7 +35,7 @@ const UserSettingsProvider: React.FC<PropsWithChildren> = ({ children }) => {
           variables: {
             userId: userId,
             id: userData?.getCurrentUser?.userSetting?.id,
-            timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+            timezone: currentTimezone,
           },
         });
       }
