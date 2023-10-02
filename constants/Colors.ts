@@ -28,6 +28,7 @@ export default {
   welcome_gradient_2:"#E5F1D6",
   CompostBottomBar:"#FFFFFFB2",
   gradeintColor:'#A1D7F1',
+  compost_green:'#158377',
   // Defined by figma
   border_color:'#D6D3C8',
   login_button_Color:'#25383752',
@@ -71,6 +72,7 @@ export default {
   mainlyGreen: "#22302F",
   activeButtonColor: "#56DAA8",
   brown: "#5B3B1B",
+  compostModal:"#D5E8D6",
   bottomeBoldBlue: "#29297F",
   iconGray: "#938F87",
   accentCoral: "#EB7F65",
@@ -81,7 +83,7 @@ export default {
   BorderColor: "#5F6368",
   greyBorderColor: "#EEEFEF",
   shadowColor: "#2F586A14",
-
+  CompostModalButton:"#3E3E3E",
   // Sprint 17
   darkGray: "#1E1E1E",
   BottomGreen: "#007569",

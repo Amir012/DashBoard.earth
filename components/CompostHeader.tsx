@@ -4,7 +4,10 @@ import {
   StyleSheet,
   StyleProp,
   ViewStyle,
+  TouchableOpacity,
 } from "react-native";
+import { useNavigation } from "@react-navigation/native";
+
 interface Props {
   rightAction?: React.ReactNode;
   leftAction?: React.ReactNode;
@@ -16,12 +19,18 @@ const CompostHeader: React.FC<Props> = ({
   rightAction,
   containerStyle,
 }) => {
+  const navigation = useNavigation();
   return (
     <View style={[styles.container, containerStyle]}>
       <View
         style={styles.actionRow}
       >
-        <View style={styles.leftAction}>{leftAction}</View>
+        <TouchableOpacity style={styles.leftAction} onPress={()=>{navigation.replace("Root", {
+        screen: "Home",
+        params: {
+          screen: "HomeScreen",
+        },
+      });}}>{leftAction}</TouchableOpacity>
         <View
           style={styles.rightAction}
         >

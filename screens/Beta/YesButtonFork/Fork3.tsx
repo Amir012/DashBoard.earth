@@ -4,7 +4,7 @@ import { ScrollView, TouchableOpacity } from "react-native-gesture-handler";
 import { styles } from "../styles";
 import { LanguageTranslation } from "utils/LanguageData";
 import { useRecoilValue } from "recoil";
-import { LanguageData } from "services/state";
+import { composttrack, LanguageData, LoggedInUserId } from "services/state";
 import BackIcon from "../../../assets/svg/BackIconBeta.svg";
 import ProgressBar from "../../../assets/svg/ProgressBarBeta_4.svg";
 import NextIcon from "../../../assets/svg/NextIcon.svg";
@@ -12,6 +12,9 @@ import Plus from "../../../assets/svg/Plus.svg";
 import Minus from "../../../assets/svg/Minus.svg";
 import Colors from "constants/Colors";
 import { analyticsService } from "services/analytics";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useMutation } from "@apollo/client";
+import { ADD_USER_TO_PROGRAM, GET_USER_JOINED_TRACKS } from "modules/Program";
 interface Props {
   navigation: any;
   route: any;
@@ -25,6 +28,7 @@ const YesForkScreen_3: React.FC<Props> = ({ navigation, route }) => {
   const opacity1 = useRef(new Animated.Value(0)).current;
   const opacity2 = useRef(new Animated.Value(0)).current;
   const opacity3 = useRef(new Animated.Value(0)).current;
+  const compostTrack=useRecoilValue(composttrack);
   useEffect(() => {
     const animation1 = Animated.timing(opacity1, {
       toValue: text1 ? 0 : 1, // Toggle opacity based on text1 state
@@ -65,12 +69,36 @@ const YesForkScreen_3: React.FC<Props> = ({ navigation, route }) => {
     });
     setText3(!text3);
   };
-
   const handleNext = () => {
     analyticsService.track({
       event: "MVP_no_flow_arrow_3_clicked",
     });
-    navigation.navigate("BetaSocialSignUp");
+    if (compostTrack?.tracks?.nodes?.length > 0) {
+      createTrackMembership(compostTrack?.tracks?.nodes[0]?.id);
+    }else{
+      navigation.navigate("BetaSocialSignUp")
+    }
+  };
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
+
+  const [createUserMembershipForComposttrack] =
+  useMutation(ADD_USER_TO_PROGRAM);
+
+  const createTrackMembership = (trackId: any) => {
+    createUserMembershipForComposttrack({
+      variables: {
+        trackId,
+        userId: loggedInUserId,
+        joinedAt: new Date(),
+      },
+      refetchQueries: [GET_USER_JOINED_TRACKS],
+    }).then((response: any) => {
+      AsyncStorage.setItem("COMPOST_MVP_LOGIN", "true");
+      navigation.reset({
+        index: 0,
+        routes: [{ name: "CompostRoot" }],
+      });
+    });
   };
 
   return (
