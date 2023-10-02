@@ -20,7 +20,7 @@ import {
 } from "../../modules/Actions";
 import { TextInput } from "react-native-paper";
 import { GET_ORGANIZATION } from "../../modules/Actions";
-import { ACCESS_TOKEN } from "services/storage";
+import { ACCESS_TOKEN, storageService } from "services/storage";
 import { analytics, analyticsService } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
 import { useRecoilValue, useSetRecoilState } from "recoil";
@@ -57,6 +57,7 @@ import { callBranchWithoutVariable } from "./component/BranchEvent";
 import LogRocket from "@logrocket/react-native";
 import { AppsFlyer } from "constants/AppsFlyer";
 import { Ionicons } from "@expo/vector-icons";
+import { useUserSettings } from "context/UserSettingsProvider";
 interface Props {
   navigation: any;
   route: any;
@@ -116,6 +117,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
       fetchPolicy: "network-only",
     }
   );
+  const { syncTimezone } = useUserSettings();
 
   const [getUserLocation, { data: locationData, loading: locationLoading }] =
     useLazyQuery(GET_USER_LOCATION, {
@@ -234,8 +236,9 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             email: email,
           });
           setUserID(userId);
-          await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
-          await AsyncStorage.setItem("USER_ID", userId);
+          await storageService.setAccessToken(accessToken);
+          await storageService.setUserId(userId);
+          syncTimezone();
           await AsyncStorage.setItem("USER_EMAIL", email);
           client.writeQuery({
             query: USER_ID,

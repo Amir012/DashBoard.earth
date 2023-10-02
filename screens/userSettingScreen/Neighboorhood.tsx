@@ -26,7 +26,7 @@ import Colors from "constants/Colors";
 import Location from "../../assets/svg/location.svg";
 import { LA } from "../../components/Neighborhood";
 import { LinearGradient } from "expo-linear-gradient";
-import { ACCESS_TOKEN } from "services/storage";
+import { ACCESS_TOKEN, storageService } from "services/storage";
 
 import { useMutation, useQuery } from "@apollo/client";
 import { GET_USER_LOCATION, UPDATE_USER_LOCATION } from "modules/Auth";
@@ -38,6 +38,7 @@ import {
 import { useSegment } from "hooks/useSegment";
 import { analytics } from "services/analytics";
 import { Ionicons } from "@expo/vector-icons";
+import storage from "utils/keyValueStorage";
 interface Props {
   navigation: any;
   route: any;
@@ -189,8 +190,8 @@ const NeighborhoodScreen: React.FC<Props> = ({ navigation, route }) => {
         lat: item?.coords?.lat,
         lng: item?.coords?.lng,
       };
-      const token: any = await AsyncStorage.getItem(ACCESS_TOKEN);
-      const userId = await AsyncStorage.getItem("USER_ID");
+      const token: any = await storageService.getAccessToken();
+      const userId = await storageService.getUserId();
       const id = data?.getCurrentUser?.userSetting?.id;
       if (
         data?.getCurrentUser?.userSetting?.user?.userLocations?.nodes[0]?.id

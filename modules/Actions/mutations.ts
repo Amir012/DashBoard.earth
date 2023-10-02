@@ -643,3 +643,15 @@ export const updateUserAnswerMutation = gql`
     }
   }
 `;
+export const UPDATE_USER_SETTINGS_TIMEZONE = gql`
+mutation createUserSettingMutation($timezone: String, $userId: UUID!, $id: UUID!) {
+  updateUserSetting(
+    input: {id: $id, patch: {timezone: $timezone, userId: $userId}}
+  ) {
+    userSetting {
+      id
+      timezone
+    }
+  }
+}
+`;

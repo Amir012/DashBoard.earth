@@ -43,7 +43,7 @@ import {
   CREATE_USER_LOCATION,
   GET_ORGANIZATION,
 } from "modules/Actions";
-import { ACCESS_TOKEN } from "services/storage";
+import { ACCESS_TOKEN, storageService } from "services/storage";
 import CustomeLoadingButton from "components/CustomeLoadingButton";
 import {
   AVAILABLE_PATH,
@@ -66,6 +66,7 @@ import { actionItemAnalytics } from "./component/AnalyticsFunction";
 import { callBranchWithoutVariable } from "./component/BranchEvent";
 import { Ionicons } from "@expo/vector-icons";
 import { AppsFlyer } from "constants/AppsFlyer";
+import { useUserSettings } from "context/UserSettingsProvider";
 interface Props {
   navigation: any;
   route: any;
@@ -127,7 +128,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   );
   const [createMembership] = useMutation(CREATE_MEMBERSHIP_MUTATION);
-
+  const {syncTimezone} = useUserSettings();
   const { Segment } = useSegment();
   const client = useApolloClient();
   const setUserID = useSetRecoilState(LoggedInUserId);
@@ -186,7 +187,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     (async () => {
-      let userID = await AsyncStorage.getItem("USER_ID");
+      let userID = await storageService.getUserId();
       if (userID) {
         setUserId(userID);
       }
@@ -275,9 +276,12 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           loginResponse?.socialSignon?.result?.apitoken;
         analytics.identify(userId);
         analytics.alias("create_alias", userId);
-        await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
-        await AsyncStorage.setItem("USER_ID", userId);
+        await storageService.setAccessToken(accessToken);
+        await storageService.setUserId(userId);
         await AsyncStorage.setItem("USER_EMAIL", email);
+
+        syncTimezone();
+
         const localStoreLanguage = await AsyncStorage.getItem("Language");
         if (localStoreLanguage) {
           Segment?.cio?.identify(userId, {
@@ -382,14 +386,14 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         },
       })
         .then(async (response: any) => {
-          await AsyncStorage.setItem(
-            ACCESS_TOKEN,
+          await storageService.setAccessToken(
             response?.data?.socialSignon?.result?.apitoken?.accessToken
           );
-          await AsyncStorage.setItem(
-            "USER_ID",
+          await storageService.setUserId(
             response?.data?.socialSignon?.result?.apitoken?.userId
           );
+
+          syncTimezone();
         })
         .catch((error: any) => {
           reloadingFalse();
@@ -458,9 +462,12 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         });
         setUserID(userId);
         setUserEmail(userEmail);
-        await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
-        await AsyncStorage.setItem("USER_ID", userId);
+        await storageService.setAccessToken(accessToken);
+        await storageService.setUserId(userId);
         await AsyncStorage.setItem("USER_EMAIL", userEmail);
+
+        syncTimezone();
+
         client.writeQuery({
           query: USER_ID,
           data: { getCurrentUserId: userId },
@@ -612,14 +619,13 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         },
       })
         .then(async (response: any) => {
-          await AsyncStorage.setItem(
-            ACCESS_TOKEN,
+          await storageService.setAccessToken(
             response?.data?.socialSignon?.result?.apitoken?.accessToken
           );
-          await AsyncStorage.setItem(
-            "USER_ID",
+          await storageService.setUserId(
             response?.data?.socialSignon?.result?.apitoken?.userId
           );
+          syncTimezone();
         })
         .catch((error: any) => {
           if (!credential?.email && credential) {
@@ -727,14 +733,14 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
                 },
               })
                 .then(async (response: any) => {
-                  await AsyncStorage.setItem(
-                    ACCESS_TOKEN,
+                  await storageService.setAccessToken(
                     response?.data?.socialSignon?.result?.apitoken?.accessToken
                   );
-                  await AsyncStorage.setItem(
-                    "USER_ID",
+                  await storageService.setUserId(
                     response?.data?.socialSignon?.result?.apitoken?.userId
                   );
+
+                  syncTimezone();
                 })
                 .catch((error: any) => {
                   reloadingFalse();
