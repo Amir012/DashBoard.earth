@@ -1168,15 +1168,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
         navigation={navigation}
         hide={() => setCompostSwapModal2(false)}
         isVisible={CompostSwapModal2}
-        allow={()=>{
-          // navigation.reset({
-          //   index: 0,
-          //   routes: [{ name: "CompostRoot" }],
-          // });
-          HomeCompost()
-          // setCompostSwapModal2(false)
-          // navigation.navigate("BetaWelcomeScreen")
-        }}
+        allow={()=>{HomeCompost()}}
         FirstModal={false}
         setCompostSwapModal={setCompostSwapModal2}
       />

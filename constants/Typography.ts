@@ -19,12 +19,12 @@ export default {
     fontFamily: "gilroy-bold",
     lineHeight: 21,
   },
-  Compost_text: {
+  giloryBold_16_line23: {
     fontSize: 16,
     fontFamily: "gilroy-bold",
     lineHeight: 23,
   },
-  Compost_button: {
+  giloryBold_16_line18: {
     fontSize: 16,
     fontFamily: "gilroy-bold",
     lineHeight: 18,
@@ -89,7 +89,7 @@ export default {
     fontFamily: "Lato_400Regular",
     lineHeight: 22,
   },
-  compost_heading_2: {
+  LatoReg_18_line22: {
     fontSize: 18,
     fontFamily: "Lato_400Regular",
     lineHeight: 22,
@@ -185,7 +185,7 @@ export default {
     fontFamily: "gilroy-bold",
     lineHeight: 21,
   },
-  Compost_Heading: {
+  gilory28line23: {
     fontSize: 28,
     fontFamily: "gilroy-bold",
     lineHeight: 23,
@@ -309,7 +309,7 @@ export default {
     fontFamily: "Lato_700Bold",
     lineHeight: 16,
   },
-  compost_Text: {
+  LatoReg_14_line18: {
     fontSize: 14,
     fontFamily: "Lato_400Regular",
     lineHeight: 18,
@@ -461,7 +461,7 @@ export default {
     fontFamily: "Lato_700Bold",
     lineHeight: 25,
   },
-  compost_modal_title: {
+  LatoBold_18_line22: {
     fontSize: 18,
     fontFamily: "Lato_700Bold",
     lineHeight: 22,

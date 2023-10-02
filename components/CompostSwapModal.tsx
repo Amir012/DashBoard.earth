@@ -1,13 +1,11 @@
-import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { Text, TouchableOpacity, View } from "react-native";
 import React, { useEffect, useState } from "react";
-import Typography from "constants/Typography";
-import Colors from "constants/Colors";
 import Modal from "react-native-modal";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { LanguageTranslation } from "utils/LanguageData";
 import { useRecoilValue } from "recoil";
 import { LanguageData } from "services/state";
-
+import { styles } from "./styles";
 interface Props {
   isVisible: any;
   hide: any;
@@ -109,78 +107,3 @@ const LogoutCompostModal: React.FC<Props> = ({
 };
 
 export default LogoutCompostModal;
-
-const styles = StyleSheet.create({
-  container: {
-    backgroundColor: Colors.compostModal,
-    position: "absolute",
-    top: "35%",
-    width: "87%",
-    alignSelf: "center",
-    borderTopLeftRadius: 25,
-    borderBottomRightRadius: 25,
-  },
-  title: {
-    color:Colors.black,
-    ...Typography.compost_modal_title,
-    textAlign: "center",
-    paddingHorizontal: 15,
-    paddingTop: 15,
-    marginHorizontal: 20,
-  },
-  Modal_title: {
-    ...Typography.compost_modal_title,
-    textAlign: "center",
-    paddingTop: 15,
-    paddingHorizontal:20,
-    color:Colors.black,
-  },
-  buttonTitle: {
-    ...Typography.compost_Text,
-    textAlign: "center",
-    alignSelf:'center',
-    width:"75%",
-    paddingVertical: 16,
-    color:Colors.black,
-  },
-  Modal_buttonTitle:{
-    ...Typography.compost_Text,
-    textAlign: "center",
-    alignSelf:'center',
-    // paddingHorizontal: 26,
-    width:"80%",
-    paddingVertical: 14,
-    color:Colors.black,
-  },
-  sub_container:{
-    alignItems: "center",
-    flexDirection: "row",
-    justifyContent: "space-around",
-    flex: 1,
-    height: 50,
-    borderTopWidth: 1.07,
-    borderTopColor: Colors.lightGround400,
-  },
-  cancelButton: {
-    flex: 1,
-    height: 50,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  loginbutton: {
-    ...Typography.compost_heading_2,
-    color: Colors.CompostModalButton,
-  },
-  logoutbutton: {
-    ...Typography.compost_modal_title,
-    color: Colors.CompostModalButton,
-  },
-  login_link_AnonymousUser_modal: {
-    height: 50,
-    flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
-    borderStartWidth: 1.07,
-    borderStartColor: Colors.lightGround400,
-  },
-});

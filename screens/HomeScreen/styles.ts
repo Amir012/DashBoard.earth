@@ -335,20 +335,20 @@ export const styles = StyleSheet.create({
     width:"73%",
     paddingTop:20,
     paddingBottom:5,
-    ...Typography.Compost_Heading,
+    ...Typography.gilory28line23,
     textAlign:"center",
     color:Colors.compost_green,
   },
   compost_heading_2:{
     width:"82%",
-    ...Typography.compost_heading_2,
+    ...Typography.LatoReg_18_line22,
     textAlign:"center",
     color:Colors.black,
   },
   compost_heading_3:{
     width:"80%",
     paddingVertical:10,
-    ...Typography.Compost_text,
+    ...Typography.giloryBold_16_line23,
     textAlign:"center",
     color:Colors.primaryGround900
   },
@@ -363,7 +363,7 @@ export const styles = StyleSheet.create({
     justifyContent:'center'
   },
   compost_text:{
-    ...Typography.Compost_button,
+    ...Typography.giloryBold_16_line18,
     color:Colors.primaryGround900,
   }
 });

@@ -13,7 +13,6 @@ import Minus from "../../../assets/svg/Minus.svg";
 import Colors from "constants/Colors";
 import { analyticsService } from "services/analytics";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { ACCESS_TOKEN } from "services/storage";
 import { useMutation } from "@apollo/client";
 import { ADD_USER_TO_PROGRAM, GET_USER_JOINED_TRACKS } from "modules/Program";
 interface Props {
@@ -100,10 +99,6 @@ const YesForkScreen_3: React.FC<Props> = ({ navigation, route }) => {
         routes: [{ name: "CompostRoot" }],
       });
     });
-  };
-
-  const checkCompostTrack = () => {
-   
   };
 
   return (
