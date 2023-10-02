@@ -54,7 +54,7 @@ const Reward: React.FC<Props> = ({ navigation, route }) => {
     <SafeAreaView style={styles.containerScreen}>
       <ScrollView showsVerticalScrollIndicator={false}>
         <CompostHeader
-          leftAction={<MenuIconHeader onPress={() => {}}/>}
+          leftAction={<MenuIconHeader onPress={() => {}} />}
           rightAction={<SproutsCounterHeader />}
         />
         <View style={styles.containerContent}>
@@ -70,9 +70,11 @@ const Reward: React.FC<Props> = ({ navigation, route }) => {
             </Text>
           </View>
           <View style={styles.prize}>
-            <Text style={styles.textPrizeDescription}>
-              {LanguageTranslation("REWARDS_PRIZE_DESCRIPTION", language)}
-            </Text>
+            <View style={styles.containerPrize}>
+              <Text style={styles.textPrizeDescription}>
+                {LanguageTranslation("REWARDS_PRIZE_DESCRIPTION", language)}
+              </Text>
+            </View>
           </View>
           <View style={styles.containerBody}>
             <View style={styles.rowHeaderDescription}>

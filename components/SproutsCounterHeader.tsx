@@ -4,18 +4,12 @@ import { GET_USER_ACTION_COUNT } from "modules/Objects";
 import React from "react";
 import { Text, StyleSheet } from "react-native";
 import { useRecoilValue } from "recoil";
-import { LoggedInUserId } from "services/state";
+import { LanguageData, LoggedInUserId } from "services/state";
 import Plant from "../assets/svg/PottedPlant.svg";
-
-const generateSproutString = (count: number) => {
-  if (count === 1) {
-    return "1 sprout";
-  } else {
-    return `${count} sprouts`;
-  }
-};
+import { LanguageTranslation } from "utils/LanguageData";
 
 const SproutsCounterHeader = () => {
+  const language = useRecoilValue(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const { data: getUserActionCount } = useQuery(GET_USER_ACTION_COUNT, {
     variables: { userId: loggedInUserId },
@@ -25,10 +19,11 @@ const SproutsCounterHeader = () => {
   return (
     <>
       <Plant />
-      <Text
-        style={styles.counter}
-      >
-        {generateSproutString(getUserActionCount?.getUserActionCount || 0)}
+      <Text style={styles.counter}>
+        {`${getUserActionCount?.getUserActionCount || 0} ${LanguageTranslation(
+          "REWARDS_POINT_COUNTER_1",
+          language
+        )}`}
       </Text>
     </>
   );
