@@ -202,7 +202,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
           <View>
             <View style={{paddingHorizontal: 16}}>
               <Image
-                style={{ width: "100%", aspectRatio: 361 / 460, height: null }}
+                style={{ width: "100%", aspectRatio: 361 / 460, height: undefined }}
                 source={require("../../../assets/images/LosAngelesGraph.png")}
               />
             </View>
