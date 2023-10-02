@@ -178,7 +178,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
           <TouchableOpacity
             style={styles.actionView}
             onPress={() => {
-              setmeTabModal(true);
+              setMeTabModal(true);
             }}
           >
             <Animated.View

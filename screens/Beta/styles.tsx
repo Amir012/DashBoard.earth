@@ -458,13 +458,16 @@ export const styles = StyleSheet.create({
   textView: {
     marginTop: 41,
     paddingHorizontal: 20,
-    marginBottom: 32,
+    marginBottom: 22,
   },
   beta_welcome_header: {
+    marginTop: 10,
     ...Typography.markDownH1,
-
-    letterSpacing: 0.42,
-    paddingTop: 10,
+    color: Colors.primaryGround900,
+  },
+  beta_welcome_header_2:{
+    marginTop:5,
+    ...Typography.markDownH1,
     color: Colors.primaryGround900,
   },
   notLaflow:{

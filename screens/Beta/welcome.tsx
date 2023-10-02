@@ -84,6 +84,9 @@ const BetaWelcomeScreen: React.FC<Props> = ({ navigation }) => {
           <Text style={styles.beta_welcome_header}>
             {LanguageTranslation("WELCOME_HEADER", language)}
           </Text>
+          <Text style={styles.beta_welcome_header_2}>
+            {LanguageTranslation("WELCOME_HEADER_DESCRIPTION", language)}
+          </Text>
         </View>
         {dictionary?.map((item) => (
           <View
