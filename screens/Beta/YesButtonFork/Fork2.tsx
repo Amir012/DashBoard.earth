@@ -4,32 +4,30 @@ import { TouchableOpacity } from "react-native-gesture-handler";
 import { styles } from "../styles";
 import { LanguageTranslation } from "utils/LanguageData";
 import { useRecoilValue } from "recoil";
-import { LanguageData } from "services/state";
+import { composttrack, LanguageData, LoggedInUserId } from "services/state";
 import BackIcon from "../../../assets/svg/BackIconBeta.svg";
 import ProgressBar from "../../../assets/svg/ProgressBarBeta_3.svg";
 import NextIcon from "../../../assets/svg/NextIcon.svg";
 import { analyticsService } from "services/analytics";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { ACCESS_TOKEN } from "services/storage";
+import { useMutation } from "@apollo/client";
+import { ADD_USER_TO_PROGRAM, GET_USER_JOINED_TRACKS } from "modules/Program";
 interface Props {
   navigation: any;
   route: any;
 }
 const YesForkScreen_2: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
+  const compostTrack=useRecoilValue(composttrack);
   const data = route?.params?.data;
   const handleNavigation = () => {
     if (data === "yes") {
       (async()=>{
-        const token: any = await AsyncStorage.getItem(ACCESS_TOKEN);
-        if(token){
-          navigation.reset({
-            index: 0,
-            routes: [{ name: "CompostRoot" }],
-          });
-        }
-        else{
-          navigation.navigate("BetaSocialSignUp");
+        if (compostTrack?.tracks?.nodes?.length > 0) {
+          createTrackMembership(compostTrack?.tracks?.nodes[0]?.id);
+        }else{
+          navigation.navigate("BetaSocialSignUp")
         }
       })();
       analyticsService.track({
@@ -41,6 +39,25 @@ const YesForkScreen_2: React.FC<Props> = ({ navigation, route }) => {
       });
       navigation.navigate("YesForkScreen_3");
     }
+  };
+  const [createUserMembershipForComposttrack] =
+  useMutation(ADD_USER_TO_PROGRAM);
+
+  const createTrackMembership = (trackId: any) => {
+    createUserMembershipForComposttrack({
+      variables: {
+        trackId,
+        userId: loggedInUserId,
+        joinedAt: new Date(),
+      },
+      refetchQueries: [GET_USER_JOINED_TRACKS],
+    }).then((response: any) => {
+      AsyncStorage.setItem("COMPOST_MVP_LOGIN", "true");
+      navigation.reset({
+        index: 0,
+        routes: [{ name: "CompostRoot" }],
+      });
+    });
   };
   return (
     <View style={styles.main_container_fork}>
