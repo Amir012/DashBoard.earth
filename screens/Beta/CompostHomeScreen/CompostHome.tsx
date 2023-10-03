@@ -26,7 +26,6 @@ import AvatarHeader from "components/AvatarHeader";
 import { useMutation, useQuery } from "@apollo/client";
 import {
   CREATE_COMPOST_USER_ACTION,
-  GET_COMPOST_TRACK_AND_USER_TRACKS,
   GET_COMPOST_TRACK_LIST,
   UPDATE_COMPOST_USER_ACTION,
 } from "modules/Actions";
@@ -40,7 +39,6 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
   const [selectedItem, setSelectedItem] = useState(null);
   const [meTabModal, setMeTabModal] = useState(false);
-  const [ViewAll, setViewAll] = useState(false);
   const [loading, setLoading] = useState(true);
   const [compostComplete, setCompostComplete] = useState(false);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
@@ -50,6 +48,13 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     { id: 2, text: "HOME_NEIGHBORHOOD_IMPACT" },
     { id: 3, text: "HOME_LA_IMPACT" },
   ];
+
+  const { data: compostTrack } = useQuery(GET_COMPOST_TRACK_LIST, {
+    variables: {
+      datatag: "compost-mvp",
+    },
+    fetchPolicy: "network-only",
+  });
 
   const [createCompostUserAction] = useMutation(CREATE_COMPOST_USER_ACTION);
   const [updateCompostUserAction] = useMutation(UPDATE_COMPOST_USER_ACTION);
@@ -156,7 +161,6 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const Close = () => {
-    setViewAll(false);
     setMeTabModal(false);
   };
 
@@ -169,13 +173,28 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     setMeTabModal(true);
   };
 
+  useEffect(() => {
+    if (compostTrack?.tracks?.nodes?.length > 0) {
+      let currentDate = moment(new Date()).format("MM/DD/YYYY");
+      const actionCompletionDate = moment(
+        compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.action
+          ?.userActions?.nodes[0]?.actionCompleteDate
+      ).format("MM/DD/YYYY");
+      setCompostComplete(true);
+      if (actionCompletionDate == currentDate && !compostComplete) {
+        setCompostComplete(false);
+      }
+      setLoading(false);
+    }
+  }, [compostTrack]);
+
   const createAndUpdateCompostAction = () => {
     createCompostUserAction({
       variables: {
-        trackId: "trackId",
+        trackId: compostTrack?.tracks?.nodes[0]?.id,
         userId: loggedInUserId,
         actionId:
-          "actionId",
+          compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.actionId,
       },
     }).then((res) => {
       if (res?.data?.createUserAction?.userAction?.id) {
@@ -185,10 +204,6 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
             userActionId: res?.data?.createUserAction?.userAction?.id,
             actionCompleteDate: dateIs,
           },
-        }).then((res) => {
-          alert('test')
-          console.log(JSON.stringify(res, null, 2));
-          // setCompostComplete(true);
         });
       }
     });
