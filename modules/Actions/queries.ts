@@ -24,7 +24,7 @@ export const CALENDAR_TASK = gql`
 `;
 
 export const GET_COMPOST_TRACK_LIST = gql`
-query getCompostTrackAndUserTracks($datatag: [String]) {
+query getCompostTrackAndUserTracks($userId: UUID!,$datatag: [String]) {
   tracks(first: 1, filter: { dataTags: { contains: $datatag } }) {
     totalCount
     nodes {
@@ -45,7 +45,7 @@ query getCompostTrackAndUserTracks($datatag: [String]) {
                 }
               }
             }
-            userActions(orderBy: UPDATED_AT_DESC, first: 1){
+            userActions(condition: {userId: $userId}, orderBy: UPDATED_AT_DESC, first: 1){
               nodes{
                 complete
                 updatedBy

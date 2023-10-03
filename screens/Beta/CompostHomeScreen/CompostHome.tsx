@@ -42,6 +42,11 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const [loading, setLoading] = useState(true);
   const [compostComplete, setCompostComplete] = useState(false);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
+  const [createCompostUserAction] = useMutation(CREATE_COMPOST_USER_ACTION);
+  const [updateCompostUserAction] = useMutation(UPDATE_COMPOST_USER_ACTION);
+
+  const [actionHeight] = useState(new Animated.Value(233));
+  const [actionWidth] = useState(new Animated.Value(233));
 
   const items = [
     { id: 1, text: "HOME_INDIVIDUAL_IMPACT" },
@@ -51,16 +56,11 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const { data: compostTrack } = useQuery(GET_COMPOST_TRACK_LIST, {
     variables: {
+      userId: loggedInUserId,
       datatag: "compost-mvp",
     },
     fetchPolicy: "network-only",
   });
-
-  const [createCompostUserAction] = useMutation(CREATE_COMPOST_USER_ACTION);
-  const [updateCompostUserAction] = useMutation(UPDATE_COMPOST_USER_ACTION);
-
-  const [actionHeight] = useState(new Animated.Value(233));
-  const [actionWidth] = useState(new Animated.Value(233));
 
   function actionAnimateZoomIn(terminator: any) {
     if (terminator) {
@@ -181,7 +181,8 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
           ?.userActions?.nodes[0]?.actionCompleteDate
       ).format("MM/DD/YYYY");
       setCompostComplete(true);
-      if (actionCompletionDate == currentDate && !compostComplete) {
+      if ((actionCompletionDate < currentDate && !compostComplete) || (compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.action
+      ?.userActions?.nodes[0]?.actionCompleteDate === undefined && !compostComplete)) {
         setCompostComplete(false);
       }
       setLoading(false);

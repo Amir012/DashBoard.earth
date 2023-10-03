@@ -903,35 +903,18 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
             text={"Forgot_password"}
           />
           {loading ? (
-            <LoadingButton containerStyle={styles.button} />
-          ) : disable ? (
-            <View
-              style={[
-                styles.Compost_button,
-                {
-                  marginBottom: 25,
-                  paddingHorizontal: 22,
-                  borderRadius: 44,
-                  backgroundColor: "#25383780",
-                  justifyContent: "center",
-                  alignItems: "center",
-                },
-              ]}
-            >
-              <Text style={styles.buttonTextCompost}>
-                {LanguageTranslation("LOG_IN", language)}
-              </Text>
-            </View>
-          ) : (
+            <LoadingButton containerStyle={[styles.Compost_button, { marginBottom: 25 }]} />
+          ) : 
             <Button
               style={[styles.Compost_button, { marginBottom: 25 }]}
               type="primary"
+              disabled={disable}
               labelStyle={styles.buttonTextCompost}
               label={LanguageTranslation("LOG_IN", language)}
               onPress={handleNext}
               button_compost={true}
             />
-          )}
+          }
         </ScrollView>
       </KeyboardAvoidingView>
     </View>
