@@ -59,6 +59,36 @@ export const COMPLETE_ACTION = gql`
   }
 `;
 
+export const CREATE_COMPOST_USER_ACTION = gql`
+  mutation createUserAction(
+    $trackId: UUID
+    $userId: UUID!
+    $actionId: UUID!
+  ) {
+    createUserAction(
+      input: {
+        userAction: {
+          trackId: $trackId
+          userId: $userId
+          actionId: $actionId
+          complete: false
+        }
+      }
+    ) {
+      userAction {
+        id
+      }
+    }
+  }
+`;
+export const UPDATE_COMPOST_USER_ACTION = gql`
+  mutation completeUserActions($userActionId: UUID!, $actionCompleteDate: String) {
+    updateUserAction(input: { id: $userActionId, patch: { complete: true, actionCompleteDate: $actionCompleteDate} }) {
+      clientMutationId
+    }
+  }
+`;
+
 export const DELETE_SAVE_ACTION = gql`
   mutation DeleteUserSavedAction($id: UUID!) {
     deleteUserSavedAction(input: { id: $id }) {
