@@ -23,6 +23,48 @@ export const CALENDAR_TASK = gql`
   }
 `;
 
+export const GET_COMPOST_TRACK_LIST = gql`
+query getCompostTrackAndUserTracks($datatag: [String]) {
+  tracks(first: 1, filter: { dataTags: { contains: $datatag } }) {
+    totalCount
+    nodes {
+      id
+      trackActions(first: 1){
+        nodes{
+          actionId
+          action{
+            selfVerifiable
+            name
+            id
+            userActionWeeks{
+              nodes{
+                lastActionCompletionWeek
+                action{
+                  name
+                  id
+                }
+              }
+            }
+            userActions(orderBy: UPDATED_AT_DESC, first: 1){
+              nodes{
+                complete
+                updatedBy
+                updatedAt
+                actionCompleteDate
+                action{
+                  name
+                  id
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+`;
+
 export const IMPACT_DETAILS = gql`
   query getImpactDetail($actionId: UUID!) {
     action(id: $actionId) {
