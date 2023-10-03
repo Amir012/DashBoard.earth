@@ -78,6 +78,7 @@ export default {
   accentCoral: "#EB7F65",
   mainlyBlue: "#361F76",
   disableButton: "#F6EEE7",
+  disableGreyButton: "#25383780",
   secondrySkyGround: "#D3EEEE",
   faloralWhite: "#F8F7F4",
   BorderColor: "#5F6368",
