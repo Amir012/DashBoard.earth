@@ -11,32 +11,21 @@ import Plant from "../assets/svg/PottedPlant.svg";
 interface Props {
   isVisible: any;
   hide: any;
-  navigation: any;
-  customstyle: any;
-  actionSelected: any;
-  route: any;
-  meTabClick: any;
-  viewall: any;
   onButtonPress:any;
 }
 const CompostImpactModal: React.FC<Props> = ({
   isVisible,
   hide,
-  navigation,
-  customstyle,
-  actionSelected,
-  route,
-  meTabClick,
-  viewall,
   onButtonPress
 }) => {
   const language = useRecoilValue(LanguageData);
 
   return (
     <Modal
+      hasBackdrop={false}
       isVisible={isVisible}
       onBackdropPress={hide}
-      style={{ justifyContent: "flex-end", margin: 0 }}
+      style={{ justifyContent: "flex-end", margin: 0, backgroundColor:'#25383788' }}
     >
       <View style={styles.container}>
         <Image
