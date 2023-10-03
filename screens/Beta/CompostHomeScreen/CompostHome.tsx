@@ -14,7 +14,6 @@ import { LanguageData, LoggedInUserId } from "services/state";
 import CompostHeader from "components/CompostHeader";
 import Colors from "constants/Colors";
 import { LinearGradient } from "expo-linear-gradient";
-import CompostWhoComplete from "components/CompostWhoComplete";
 import Typography from "constants/Typography";
 import ImpactCard from "./Component/ImpactCard";
 import CompostImpactModal from "components/CompostImpactModal";
@@ -23,6 +22,7 @@ import { analyticsService } from "services/analytics";
 import global from "../../../services/global";
 import SproutsCounterHeader from "components/SproutsCounterHeader";
 import AvatarHeader from "components/AvatarHeader";
+import CompostMemberAvatars from "components/CompostMemberAvatars";
 interface Props {
   navigation: any;
   route: any;
@@ -162,7 +162,11 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
         showsVerticalScrollIndicator={false}
       >
         <CompostHeader
-          leftAction={<AvatarHeader image={require("../../../assets/images/Profile.png")}/>}
+          leftAction={
+            <AvatarHeader
+              image={require("../../../assets/images/Profile.png")}
+            />
+          }
           rightAction={<SproutsCounterHeader />}
         />
         {compostComplete === false ? (
@@ -216,16 +220,17 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
         ) : null}
         {compostComplete === false ? (
           <View style={styles.weeklyLoggedText}>
-            <CompostWhoComplete
-              completors={value}
-              imageStyle={{ width: 24, height: 24 }}
-              totalCount={"28"}
-              labelStyle={[
+            <CompostMemberAvatars
+              members={value}
+              totalMembers={28}
+              imageSize={24}
+              imageRadius={30}
+              descriptionStyle={[
+                Typography.Beta_terms_condidtion,,
                 {
                   color: Colors.primaryGround900,
                   opacity: 0.6,
                 },
-                Typography.memberText,
               ]}
             />
             <Text style={styles.component_text}>

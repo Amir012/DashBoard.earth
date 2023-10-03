@@ -13,6 +13,7 @@ import { prizeURI } from "services/links";
 import { analyticsService } from "services/analytics";
 import MenuIconHeader from "components/MenuIconHeader";
 import SproutsCounterHeader from "components/SproutsCounterHeader";
+import InviteUsers from "../../../components/InviteUsers";
 
 interface Props {
   navigation: any;
@@ -105,7 +106,20 @@ const Reward: React.FC<Props> = ({ navigation, route }) => {
             />
           </View>
           <View style={styles.invitePlaceholder}>
-            <Text>Invite a friend placeholder </Text>
+            <InviteUsers
+              buttonText={LanguageTranslation(
+                "COMPOST_MVP_INVITE_CTA",
+                language
+              )}
+              headerText={LanguageTranslation(
+                "COMPOST_MVP_INVITE_HEADER",
+                language
+              )}
+              subHeaderText={LanguageTranslation(
+                "COMPOST_MVP_INVITE_BODY",
+                language
+              )}
+            />
           </View>
         </View>
       </ScrollView>
