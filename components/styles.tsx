@@ -31,7 +31,7 @@ export const styles = StyleSheet.create({
     textAlign: "center",
     alignSelf:'center',
     width:"75%",
-    paddingVertical: 16,
+    paddingVertical: 25,
     color:Colors.black,
   },
   Modal_buttonTitle:{
