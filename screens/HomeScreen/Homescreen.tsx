@@ -721,6 +721,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   }, []);
   useEffect(() => {
     (async () => {
+     await AsyncStorage.setItem("COMPOST_MVP_LOGIN","false");
       const userInfo = await AsyncStorage.getItem("USER_INFO");
       if (global.onBoardingNotification === true) {
         if (userInfo === "defaultUser" && userInfo) {
@@ -1073,7 +1074,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
       }
     })();
   }, [authData]);
-
+   
   const Close = () => {
     setNotificationModal(false);
     setAnonymousDeepLink(false);

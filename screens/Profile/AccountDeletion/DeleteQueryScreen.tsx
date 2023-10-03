@@ -3,8 +3,8 @@ import { View, Text, TouchableOpacity } from "react-native";
 import BackBold from "assets/svg/BackBold.svg";
 import { styles } from "./styles";
 import { LanguageTranslation } from "utils/LanguageData";
-import { useRecoilValue, useResetRecoilState } from "recoil";
-import { LanguageData, LoggedInUserId } from "services/state";
+import { useRecoilValue, useResetRecoilState, useSetRecoilState } from "recoil";
+import { composttrack, LanguageData, LoggedInUserId } from "services/state";
 import Button from "components/Button";
 import { useApolloClient, useMutation } from "@apollo/client";
 import { DELETE_USER } from "modules/Auth";
@@ -26,9 +26,11 @@ const DeleteQueryScreen: React.FC<Props> = ({ navigation }) => {
   const client = useApolloClient();
   const [deleteUser] = useMutation(DELETE_USER);
   const { Segment } = useSegment();
+  const setCompostTrackData = useSetRecoilState(composttrack);
   const [loading, setLoading] = useState(false);
 
   const handleLogout = useCallback(async () => {
+    setCompostTrackData(null);
     await AsyncStorage.removeItem("pagination");
     await AsyncStorage.removeItem("ADDRESS");
     await AsyncStorage.removeItem(ACCESS_TOKEN).then(() => {

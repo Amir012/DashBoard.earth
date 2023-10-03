@@ -55,6 +55,10 @@ export const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: Colors.warmNeutralGround,
   },
+  list_text_fork_1:{
+    color:Colors.primaryGround900,
+    ...Typography.giloryMed_18_line_25,
+  },
   list_text: {
     ...Typography.gilroy_medium,
     color:Colors.primaryGround900
