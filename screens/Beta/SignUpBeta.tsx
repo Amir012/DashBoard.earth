@@ -14,19 +14,18 @@ import {
   LoggedInUserId,
 } from "../../services/state";
 import BetaInput from "components/BetaInput";
-import { useApolloClient, useLazyQuery, useMutation } from "@apollo/client";
+import { useLazyQuery, useMutation } from "@apollo/client";
 import {
   ADD_USER_TO_PROGRAM,
   GET_USER_JOINED_AND_COMPOST_TRACK,
   GET_USER_JOINED_TRACKS,
 } from "modules/Program";
 import {
-  CREATE_USER_SETTINGS_AND_PROFILE,
   CREATE_USER_SETTINGS_AND_PROFILE_FOR_COMPOST,
   REGISTER,
   RegisterResponse,
 } from "modules/Auth";
-import { ACCESS_TOKEN, storageService } from "services/storage";
+import { storageService } from "services/storage";
 import LoadingButton from "components/LoadinButton";
 import { analyticsService } from "services/analytics";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -257,7 +256,6 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
           value={email}
           ref={emailNameRef}
           onChangeText={setEmail}
-          autoFocus
           returnKeyType="next"
           onSubmitEditing={() => firstNameRef?.current?.focus()}
           textContentType="emailAddress"

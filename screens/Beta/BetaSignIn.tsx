@@ -858,7 +858,7 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
               disabled={false}
             />
           ) : null}
-          <View style={styles.container}>
+          <View style={styles.Or_container}>
             <View style={styles.Compost_login_line} />
             <Text style={styles.compost_login_text}>
               {LanguageTranslation("LOGIN_OR", language) || "Or"}
@@ -874,7 +874,6 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
             colorProp={Colors.boldGreenGround}
             value={email}
             onChangeText={setEmail}
-            autoFocus
             returnKeyType="next"
             onSubmitEditing={() => passwordRef.current?.focus()}
             textContentType="emailAddress"

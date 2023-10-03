@@ -63,6 +63,10 @@ export const styles = StyleSheet.create({
     ...Typography.gilroy_medium,
     color:Colors.primaryGround900
   },
+  welcome_detail_text:{
+    ...Typography.gilorymed_15_line21,
+    color:Colors.primaryGround900,
+  },
   termsCondition_view: {
     flex: 1,
     marginTop:50,
@@ -206,6 +210,14 @@ export const styles = StyleSheet.create({
     marginTop: 20,
     paddingHorizontal: "13%",
   },
+  Or_container: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    marginTop: 30,
+    marginBottom:10,
+    paddingHorizontal: 20,
+  },
   line: {
     flex: 1,
     height: 1,
@@ -271,7 +283,7 @@ export const styles = StyleSheet.create({
     ...Typography.ButtonCopy,
     paddingLeft: 5,
   },
-  text_container: { flex: 1, justifyContent: "center",marginLeft:15, },
+  text_container: { flex: 1, justifyContent: "center",paddingHorizontal:15, },
   getStarted_text_beta: {
     color: Colors.white,
     ...Typography.Description,

@@ -111,7 +111,7 @@ const BetaWelcomeScreen: React.FC<Props> = ({ navigation }) => {
               </View>
             </LinearGradient>
             <View style={styles.text_container}>
-              <Text style={styles.list_text}>
+              <Text style={styles.welcome_detail_text}>
                 {LanguageTranslation(item?.description, language)}
               </Text>
             </View>
@@ -120,7 +120,6 @@ const BetaWelcomeScreen: React.FC<Props> = ({ navigation }) => {
         <View style={{ marginBottom: 40 }}></View>
         <View style={[styles.termsCondition_view,{justifyContent:'center'}]}>
           <View style={styles.get_started}>
-          
               <TouchableOpacity
                 style={[styles.Climate_button]}
                 onPress={handleGetStarted}
