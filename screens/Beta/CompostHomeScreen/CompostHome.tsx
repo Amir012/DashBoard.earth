@@ -22,7 +22,6 @@ import NeighboorhoodCard from "./Component/Neighborhood";
 import { analyticsService } from "services/analytics";
 import global from "../../../services/global";
 import SproutsCounterHeader from "components/SproutsCounterHeader";
-import AvatarHeader from "components/AvatarHeader";
 import { useMutation, useQuery } from "@apollo/client";
 import {
   CREATE_COMPOST_UPDATE_USER_ACTION_WEEK,
@@ -33,6 +32,7 @@ import {
 } from "modules/Actions";
 import moment from "moment";
 import { ActivityIndicator } from "react-native-paper";
+import MenuIconHeader from "components/MenuIconHeader";
 interface Props {
   navigation: any;
   route: any;
@@ -298,7 +298,9 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       }
     });
   };
-
+  const handleNavigation = () => {
+    navigation.navigate("CompostHomeDrawer");
+  };
   return (
     <View style={styles.main_container_fork3}>
       {loading ? (
@@ -313,11 +315,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
           showsVerticalScrollIndicator={false}
         >
           <CompostHeader
-            leftAction={
-              <AvatarHeader
-                image={require("../../../assets/images/Profile.png")}
-              />
-            }
+            leftAction={<MenuIconHeader onPress={() => handleNavigation()} />}
             rightAction={<SproutsCounterHeader />}
           />
           {compostComplete === false ? (

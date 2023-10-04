@@ -12,13 +12,13 @@ import RewardSelected from "../../assets/svg/RewardSelected.svg";
 import { LanguageTranslation } from "utils/LanguageData";
 import { LanguageData, LoggedInUserId } from "services/state";
 import { StyleSheet, Text, View } from "react-native";
-import CompostHomeScreen from "screens/Beta/CompostHomeScreen/CompostHome";
 import Reward from "screens/Beta/Reward/Reward";
 import SelectedLeaf from '../../assets/svg/SelectedLeaf.svg'
 import Typography from "constants/Typography";
 import { openUrlWithBrowser } from "utils/url";
 import { learnURI } from "services/links";
 import { analyticsService } from "services/analytics";
+import DashboardNavigator from "./tab/dashboard";
 const BottomTab = createBottomTabNavigator<BottomTabParamList>();
 
 export default function CompostBottomTabNavigator({ navigation }) {
@@ -67,9 +67,10 @@ export default function CompostBottomTabNavigator({ navigation }) {
       >
         <BottomTab.Screen
           name={"CompostHome"}
-          component={CompostHomeScreen}
-          listeners={() => ({
+          component={DashboardNavigator}
+          listeners={({navigation}) => ({
             tabPress: () => {
+              navigation.navigate("CompostHome")
             },
           })}
           options={{

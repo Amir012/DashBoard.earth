@@ -14,6 +14,11 @@ export default {
     fontFamily: "gilroy-bold",
     lineHeight: 17,
   },
+  gilorybold_32_line35: {
+    fontSize: 32,
+    fontFamily: "gilroy-bold",
+    lineHeight: 35.2,
+  },
   Card_HeadingText: {
     fontSize: 16,
     fontFamily: "gilroy-bold",
@@ -275,6 +280,11 @@ export default {
     fontFamily: "gilroy-medium",
     lineHeight: 21,
   },
+  girlorymed_18_line22:{
+    fontSize: 18,
+    fontFamily: "gilroy-medium",
+    lineHeight: 22,
+  },
   gilroy_medium2:{
     fontSize: 16,
     fontFamily: "gilroy-medium",
@@ -319,10 +329,10 @@ export default {
     fontFamily: "Lato_700Bold",
     lineHeight: 16,
   },
-  LatoReg_14_line18: {
+  LatoReg_14_line17: {
     fontSize: 14,
     fontFamily: "Lato_400Regular",
-    lineHeight: 18,
+    lineHeight: 17,
   },
   Display: {
     fontSize: 64,

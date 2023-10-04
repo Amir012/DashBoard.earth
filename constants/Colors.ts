@@ -29,6 +29,7 @@ export default {
   CompostBottomBar:"#FFFFFFB2",
   gradeintColor:'#A1D7F1',
   compost_green:'#158377',
+  swapscreen:"#F2F2F2",
   // Defined by figma
   border_color:'#D6D3C8',
   login_button_Color:'#25383752',

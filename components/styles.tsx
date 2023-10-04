@@ -27,7 +27,7 @@ export const styles = StyleSheet.create({
     color:Colors.black,
   },
   buttonTitle: {
-    ...Typography.LatoReg_14_line18,
+    ...Typography.LatoReg_14_line17,
     textAlign: "center",
     alignSelf:'center',
     width:"75%",
@@ -35,7 +35,7 @@ export const styles = StyleSheet.create({
     color:Colors.black,
   },
   Modal_buttonTitle:{
-    ...Typography.LatoReg_14_line18,
+    ...Typography.LatoReg_14_line17,
     textAlign: "center",
     alignSelf:'center',
     width:"80%",

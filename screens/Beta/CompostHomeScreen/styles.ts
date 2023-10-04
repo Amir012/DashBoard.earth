@@ -1,8 +1,6 @@
 import Colors from "constants/Colors";
 import Typography from "constants/Typography";
-import colors from "native-base/lib/typescript/theme/base/colors";
-import { Dimensions, Platform, StyleSheet } from "react-native";
-let deviceWidth = Dimensions.get("window").width;
+import { Platform, StyleSheet } from "react-native";
 
 export const styles = StyleSheet.create({
   animatedView:{
@@ -10,6 +8,26 @@ export const styles = StyleSheet.create({
     elevation:5,
     shadowColor: Colors.shadowColor,
     shadowOpacity:1,
+  },
+  back_button_touch: {
+    height: 32,
+    width: 32,
+  },
+  title_text:{
+    ...Typography.gilorybold_32_line35,
+    color:Colors.primaryGround900,
+    textAlign:'center',
+    letterSpacing:0.25,
+    marginTop:20,
+    width:"70%",
+  },
+  swap_description:{
+    marginTop:12,
+    color:Colors.primaryGround900,
+    ...Typography.girlorymed_18_line22,
+    letterSpacing:0.25,
+    textAlign:'center',
+    width:'85%',
   },
   compostMVPButton:{
     marginTop: 20,
@@ -19,6 +37,19 @@ export const styles = StyleSheet.create({
     borderRadius: 100,
     justifyContent: "center",
     alignItems: "center",
+  },
+  getstarted_container: { width: "85%",marginTop:24 },
+  button_getStaeted: {
+    backgroundColor: Colors.lightGreen,
+    width: "100%",
+    justifyContent: "center",
+    height: 48,
+    borderRadius: 30,
+  },
+  beta_button_1:{width:'98.7%',borderRadius:30,backgroundColor:'#FFFFFFE5',height:45,alignSelf:'center',alignItems:'center',justifyContent:'center'},
+  getStarted_text_button: {
+    color: Colors.primaryGround900,
+    ...Typography.ButtonCopy,
   },
   mainContainer:{
     flex:1,
@@ -31,6 +62,8 @@ export const styles = StyleSheet.create({
     backgroundColor: Colors.greyBorderColor,
     borderRadius: 16,
   },
+  subcontainer:{ marginTop: "10%", flexDirection: "row", paddingLeft: 15 },
+  sub_container_2:{ flex: 1, justifyContent: "center", alignItems: "center" },
   inerContainer: {
     flexDirection: "row",
     justifyContent: "space-between",
@@ -49,6 +82,28 @@ export const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: Colors.white,
     paddingTop: Platform.OS === "ios" ? "5%" : "3%",
+  },
+  main_Container: {
+    flex: 1,
+    backgroundColor: Colors.swapscreen,
+    paddingTop: Platform.OS === "ios" ? "5%" : "3%",
+  },
+  buttonSocialLoginStyleSignIn: {
+    alignSelf: "center",
+    height: "100%",
+    width: "100%",
+    borderRadius: 30,
+    borderWidth: 1,
+    justifyContent: "center",
+    borderColor: Colors.login_button_Color,
+    backgroundColor: Colors.white,
+  },
+  buttonTextSocialApple: {
+    fontSize: 18,
+    fontFamily: "gilroy-bold",
+    lineHeight: 18,
+    marginHorizontal: 20,
+    color: Colors.primaryGround900,
   },
   morePathMain: {
     flex: 1,
