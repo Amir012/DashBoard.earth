@@ -23,6 +23,14 @@ import global from "../../../services/global";
 import SproutsCounterHeader from "components/SproutsCounterHeader";
 import AvatarHeader from "components/AvatarHeader";
 import CompostMemberAvatars from "components/CompostMemberAvatars";
+import { useMutation, useQuery } from "@apollo/client";
+import {
+  CREATE_COMPOST_USER_ACTION,
+  GET_COMPOST_TRACK_LIST,
+  UPDATE_COMPOST_USER_ACTION,
+} from "modules/Actions";
+import moment from "moment";
+import { ActivityIndicator } from "react-native-paper";
 interface Props {
   navigation: any;
   route: any;
@@ -31,9 +39,14 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
   const [selectedItem, setSelectedItem] = useState(null);
   const [meTabModal, setMeTabModal] = useState(false);
-  const [ViewAll, setViewAll] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [compostComplete, setCompostComplete] = useState(false);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
+  const [createCompostUserAction] = useMutation(CREATE_COMPOST_USER_ACTION);
+  const [updateCompostUserAction] = useMutation(UPDATE_COMPOST_USER_ACTION);
+
+  const [actionHeight] = useState(new Animated.Value(233));
+  const [actionWidth] = useState(new Animated.Value(233));
 
   const items = [
     { id: 1, text: "HOME_INDIVIDUAL_IMPACT" },
@@ -41,8 +54,13 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     { id: 3, text: "HOME_LA_IMPACT" },
   ];
 
-  const [actionHeight] = useState(new Animated.Value(233));
-  const [actionWidth] = useState(new Animated.Value(233));
+  const { data: compostTrack } = useQuery(GET_COMPOST_TRACK_LIST, {
+    variables: {
+      userId: loggedInUserId,
+      datatag: "compost-mvp",
+    },
+    fetchPolicy: "network-only",
+  });
 
   function actionAnimateZoomIn(terminator: any) {
     if (terminator) {
@@ -143,11 +161,11 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const Close = () => {
-    setViewAll(false);
     setMeTabModal(false);
   };
 
   const handleCompostedAction = () => {
+    createAndUpdateCompostAction();
     analyticsService.track({
       event: "MVP_homescreen_log_action_clicked",
       userId: loggedInUserId,
@@ -155,163 +173,204 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     setMeTabModal(true);
   };
 
+  useEffect(() => {
+    if (compostTrack?.tracks?.nodes?.length > 0) {
+      let currentDate = moment(new Date()).format("MM/DD/YYYY");
+      const actionCompletionDate = moment(
+        compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.action
+          ?.userActions?.nodes[0]?.actionCompleteDate
+      ).format("MM/DD/YYYY");
+      setCompostComplete(true);
+      if ((actionCompletionDate < currentDate && !compostComplete) || (compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.action
+      ?.userActions?.nodes[0]?.actionCompleteDate === undefined && !compostComplete)) {
+        setCompostComplete(false);
+      }
+      setLoading(false);
+    }
+  }, [compostTrack]);
+
+  const createAndUpdateCompostAction = () => {
+    createCompostUserAction({
+      variables: {
+        trackId: compostTrack?.tracks?.nodes[0]?.id,
+        userId: loggedInUserId,
+        actionId:
+          compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.actionId,
+      },
+    }).then((res) => {
+      if (res?.data?.createUserAction?.userAction?.id) {
+        let dateIs = moment(new Date()).format("MM/DD/YYYY");
+        updateCompostUserAction({
+          variables: {
+            userActionId: res?.data?.createUserAction?.userAction?.id,
+            actionCompleteDate: dateIs,
+          },
+        });
+      }
+    });
+  };
+
   return (
     <View style={styles.main_container_fork3}>
-      <ScrollView
-        style={styles.mainScrollView}
-        showsVerticalScrollIndicator={false}
-      >
-        <CompostHeader
-          leftAction={
-            <AvatarHeader
-              image={require("../../../assets/images/Profile.png")}
-            />
-          }
-          rightAction={<SproutsCounterHeader />}
+      {loading ? (
+        <ActivityIndicator
+          color={Colors.boldGreenGround}
+          size="small"
+          style={{ flex: 1 }}
         />
-        {compostComplete === false ? (
-          <View style={styles.HomeContainer}>
-            <Text style={styles.featured}>
-              {LanguageTranslation("HOME_HEADER", language) ||
-                "Action for you in"}
-            </Text>
-          </View>
-        ) : null}
-
-        {compostComplete === false ? (
-          <TouchableOpacity
-            style={styles.actionView}
-            onPress={() => {
-              setMeTabModal(true);
-            }}
-          >
-            <Animated.View
-              style={[
-                styles.animatedView,
-                {
-                  width: actionWidth,
-                  height: actionHeight,
-                },
-              ]}
-            >
-              <LinearGradient
-                style={styles.gradient}
-                locations={[0, 0.7]}
-                colors={[Colors.login_gradient, Colors.gradeintColor]}
-                start={{ x: 0.5, y: 0.9 }}
-                end={{ x: 0.5, y: 0.1 }}
-              ></LinearGradient>
-            </Animated.View>
+      ) : (
+        <ScrollView
+          style={styles.mainScrollView}
+          showsVerticalScrollIndicator={false}
+        >
+          <CompostHeader
+            leftAction={
+              <AvatarHeader
+                image={require("../../../assets/images/Profile.png")}
+              />
+            }
+            rightAction={<SproutsCounterHeader />}
+          />
+          {compostComplete === false ? (
+            <>
+            <View style={styles.HomeContainer}>
+              <Text style={styles.featured}>
+                {LanguageTranslation("HOME_HEADER", language) ||
+                  "Action for you in"}
+              </Text>
+            </View>
             <TouchableOpacity
-              style={styles.IconPress}
+              style={styles.actionView}
               onPress={handleCompostedAction}
             >
-              <View style={styles.IconView}>
-                <Image
-                  style={styles.addIcon}
-                  source={require("../../../assets/images/PlusCircle.png")}
-                />
-                <Text style={styles.graident_text}>
-                  {LanguageTranslation("HOME_BUTTON", language)}
-                </Text>
-              </View>
+              <Animated.View
+                style={[
+                  styles.animatedView,
+                  {
+                    width: actionWidth,
+                    height: actionHeight,
+                  },
+                ]}
+              >
+                <LinearGradient
+                  style={styles.gradient}
+                  locations={[0, 0.7]}
+                  colors={[Colors.login_gradient, Colors.gradeintColor]}
+                  start={{ x: 0.5, y: 0.9 }}
+                  end={{ x: 0.5, y: 0.1 }}
+                ></LinearGradient>
+              </Animated.View>
+              <TouchableOpacity
+                style={styles.IconPress}
+                onPress={handleCompostedAction}
+              >
+                <View style={styles.IconView}>
+                  <Image
+                    style={styles.addIcon}
+                    source={require("../../../assets/images/PlusCircle.png")}
+                  />
+                  <Text style={styles.graident_text}>
+                    {LanguageTranslation("HOME_BUTTON", language)}
+                  </Text>
+                </View>
+              </TouchableOpacity>
             </TouchableOpacity>
-          </TouchableOpacity>
-        ) : null}
-        {compostComplete === false ? (
-          <View style={styles.weeklyLoggedText}>
-            <CompostMemberAvatars
-              members={value}
-              totalMembers={28}
-              imageSize={24}
-              imageRadius={30}
-              descriptionStyle={[
-                Typography.Beta_terms_condidtion,,
-                {
-                  color: Colors.primaryGround900,
-                  opacity: 0.6,
-                },
-              ]}
-            />
-            <Text style={styles.component_text}>
-              {LanguageTranslation("HOME_SOCIAL_COUNTER", language)}
-            </Text>
-          </View>
-        ) : null}
-        <View>
-          <ScrollView
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            style={[styles.scrollView]}
-          >
-            <View
-              style={{ paddingEnd: 22, paddingStart: 10, flexDirection: "row" }}
+            <View style={styles.weeklyLoggedText}>
+              <CompostWhoComplete
+                completors={value}
+                imageStyle={{ width: 24, height: 24 }}
+                totalCount={"28"}
+                labelStyle={[
+                  {
+                    color: Colors.primaryGround900,
+                    opacity: 0.6,
+                  },
+                  Typography.memberText,
+                ]}
+              />
+              <Text style={styles.component_text}>
+                {LanguageTranslation("HOME_SOCIAL_COUNTER", language)}
+              </Text>
+            </View>
+            </>
+          ) : null}
+          <View>
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              style={[styles.scrollView]}
             >
-              {items.map((item) => (
-                <TouchableOpacity
-                  key={item.id}
-                  onPress={() => handleItemClick(item.id)}
-                  style={[
-                    styles.item,
-                    selectedItem === item.id && styles.selectedItem,
-                    { paddingRight: item?.id === 3 ? 30 : 16 },
-                  ]}
-                >
-                  <Text
+              <View
+                style={{
+                  paddingEnd: 22,
+                  paddingStart: 10,
+                  flexDirection: "row",
+                }}
+              >
+                {items.map((item) => (
+                  <TouchableOpacity
+                    key={item.id}
+                    onPress={() => handleItemClick(item.id)}
                     style={[
-                      styles.itemText,
-                      { opacity: selectedItem === item?.id ? 1 : 0.5 },
+                      styles.item,
+                      selectedItem === item.id && styles.selectedItem,
+                      { paddingRight: item?.id === 3 ? 30 : 16 },
                     ]}
                   >
-                    {LanguageTranslation(item.text, language)}
-                  </Text>
-                </TouchableOpacity>
-              ))}
-            </View>
-          </ScrollView>
-          <View style={styles.underline}></View>
-        </View>
-        <View style={{ marginVertical: 10 }}>
-          {compostComplete === false && selectedItem === 1 ? (
-            <ImpactCard
-              title={"HOME_YOUR_IMPACT_EMPTY_STATE_HEADER"}
-              text={"HOME_YOUR_IMPACT_EMPTY_STATE_BODY"}
-              image={require("../../../assets/images/PottedPlant.png")}
-            />
-          ) : selectedItem === 1 ? (
-            <View>
+                    <Text
+                      style={[
+                        styles.itemText,
+                        { opacity: selectedItem === item?.id ? 1 : 0.5 },
+                      ]}
+                    >
+                      {LanguageTranslation(item.text, language)}
+                    </Text>
+                  </TouchableOpacity>
+                ))}
+              </View>
+            </ScrollView>
+            <View style={styles.underline}></View>
+          </View>
+          <View style={{ marginVertical: 10 }}>
+            {compostComplete === false && selectedItem === 1 ? (
               <ImpactCard
-                title={
-                  "You’re on track to divert 6lbs of waste from the LA landfill this week."
-                }
-                text={"That’s the size of a Sri Lankan parakeet!"}
-                image={require("../../../assets/images/Parrot.png")}
-                ImageStyle={styles.main_image}
-                selectedItem={selectedItem}
+                title={"HOME_YOUR_IMPACT_EMPTY_STATE_HEADER"}
+                text={"HOME_YOUR_IMPACT_EMPTY_STATE_BODY"}
+                image={require("../../../assets/images/PottedPlant.png")}
               />
-              <ImpactCard
-                title={
-                  "You’re on track to preventing 3.5 lbs of C02e emissions from entering the "
-                }
-                text={
-                  "That’s like keeping a gas car off the road for 4.1 miles."
-                }
-                image={require("../../../assets/images/CarIcon.png")}
-                selectedItem={selectedItem}
-                ImageStyle={styles.main_image_2}
-              />
-            </View>
-          ) : selectedItem === 2 ? (
-            <NeighboorhoodCard />
-          ) : null}
-        </View>
-      </ScrollView>
+            ) : selectedItem === 1 ? (
+              <View>
+                <ImpactCard
+                  title={
+                    "You’re on track to divert 6lbs of waste from the LA landfill this week."
+                  }
+                  text={"That’s the size of a Sri Lankan parakeet!"}
+                  image={require("../../../assets/images/Parrot.png")}
+                  ImageStyle={styles.main_image}
+                  selectedItem={selectedItem}
+                />
+                <ImpactCard
+                  title={
+                    "You’re on track to preventing 3.5 lbs of C02e emissions from entering the "
+                  }
+                  text={
+                    "That’s like keeping a gas car off the road for 4.1 miles."
+                  }
+                  image={require("../../../assets/images/CarIcon.png")}
+                  selectedItem={selectedItem}
+                  ImageStyle={styles.main_image_2}
+                />
+              </View>
+            ) : selectedItem === 2 ? (
+              <NeighboorhoodCard />
+            ) : null}
+          </View>
+        </ScrollView>
+      )}
       <CompostImpactModal
-        navigation={navigation}
         hide={() => Close()}
         isVisible={meTabModal}
-        viewall={ViewAll}
-        onButtonPress={(value) => {
+        onButtonPress={(value: any) => {
           setCompostComplete(value);
           setMeTabModal(false);
         }}

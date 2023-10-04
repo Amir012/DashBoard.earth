@@ -23,13 +23,11 @@ const YesForkScreen_2: React.FC<Props> = ({ navigation, route }) => {
   const data = route?.params?.data;
   const handleNavigation = () => {
     if (data === "yes") {
-      (async()=>{
         if (compostTrack?.tracks?.nodes?.length > 0) {
           createTrackMembership(compostTrack?.tracks?.nodes[0]?.id);
         }else{
           navigation.navigate("BetaSocialSignUp")
         }
-      })();
       analyticsService.track({
         event: "MVP_yes_flow_arrow_2_clicked",
       });

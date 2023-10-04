@@ -858,7 +858,7 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
               disabled={false}
             />
           ) : null}
-          <View style={styles.container}>
+          <View style={styles.Or_container}>
             <View style={styles.Compost_login_line} />
             <Text style={styles.compost_login_text}>
               {LanguageTranslation("LOGIN_OR", language) || "Or"}
@@ -874,7 +874,6 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
             colorProp={Colors.boldGreenGround}
             value={email}
             onChangeText={setEmail}
-            autoFocus
             returnKeyType="next"
             onSubmitEditing={() => passwordRef.current?.focus()}
             textContentType="emailAddress"
@@ -903,35 +902,18 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
             text={"Forgot_password"}
           />
           {loading ? (
-            <LoadingButton containerStyle={styles.button} />
-          ) : disable ? (
-            <View
-              style={[
-                styles.Compost_button,
-                {
-                  marginBottom: 25,
-                  paddingHorizontal: 22,
-                  borderRadius: 44,
-                  backgroundColor: "#25383780",
-                  justifyContent: "center",
-                  alignItems: "center",
-                },
-              ]}
-            >
-              <Text style={styles.buttonTextCompost}>
-                {LanguageTranslation("LOG_IN", language)}
-              </Text>
-            </View>
-          ) : (
+            <LoadingButton containerStyle={[styles.Compost_button, { marginBottom: 25 }]} />
+          ) : 
             <Button
               style={[styles.Compost_button, { marginBottom: 25 }]}
               type="primary"
+              disabled={disable}
               labelStyle={styles.buttonTextCompost}
               label={LanguageTranslation("LOG_IN", language)}
               onPress={handleNext}
               button_compost={true}
             />
-          )}
+          }
         </ScrollView>
       </KeyboardAvoidingView>
     </View>
