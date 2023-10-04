@@ -1161,6 +1161,10 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
             setCompostSwapModal2(true)
           }, 500);
         }}
+        title={"SWITCH_TO_MVP_POPUP_HEADER"}
+        text={"SWITCH_TO_MVP_POPUP_BODY"}
+        Cancel={"SWITCH_TO_MVP_POPUP_CANCEL"}
+        Continue={"SWITCH_TO_MVP_POPUP_CONTINUE"}
         isVisible={CompostSwapModal}
         FirstModal={true}
         setCompostSwapModal={setCompostSwapModal}

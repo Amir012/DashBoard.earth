@@ -3,7 +3,7 @@ import List from "../assets/svg/List.svg";
 
 const MenuIconHeader = ({ onPress }: { onPress: () => void }) => {
   return (
-    <TouchableOpacity onPress={() => {}}>
+    <TouchableOpacity onPress={onPress}>
       <List />
     </TouchableOpacity>
   );
