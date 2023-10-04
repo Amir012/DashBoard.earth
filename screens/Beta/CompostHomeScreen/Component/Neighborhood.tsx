@@ -4,9 +4,7 @@ import { styles } from "../styles";
 import { useRecoilValue } from "recoil";
 import { LanguageTranslation } from "utils/LanguageData";
 import { LanguageData } from "services/state";
-import Typography from "constants/Typography";
-import CompostWhoComplete from "components/CompostWhoComplete";
-import Colors from "constants/Colors";
+import InviteUsers from "components/InviteUsers";
 
 const NeighboorhoodCard: React.FC = ({}) => {
   const language = useRecoilValue(LanguageData);
@@ -71,30 +69,17 @@ const NeighboorhoodCard: React.FC = ({}) => {
         </View>
       </View>
       <View style={styles.mainContainer}>
-        <CompostWhoComplete
-          completors={value}
-          imageStyle={{ width: 38, height: 38, borderRadius: 30 }}
-          labelStyle={[
-            {
-              color: Colors.mainlyBlue,
-              textTransform: "capitalize",
-            },
-            Typography.memberText,
-          ]}
+        <InviteUsers
+          buttonText={LanguageTranslation("COMPOST_MVP_INVITE_CTA", language)}
+          headerText={LanguageTranslation(
+            "COMPOST_MVP_INVITE_HEADER",
+            language
+          )}
+          subHeaderText={LanguageTranslation(
+            "COMPOST_MVP_INVITE_BODY",
+            language
+          )}
         />
-        <View style={{ marginTop: 20 }}>
-          <Text style={styles.YourImpact_card_Text}>
-            {LanguageTranslation("COMPOST_MVP_INVITE_HEADER", language)}
-          </Text>
-          <Text style={styles.NeighborHood_text}>
-            {LanguageTranslation("COMPOST_MVP_INVITE_BODY", language)}
-          </Text>
-        </View>
-        <TouchableOpacity style={styles.compostMVPButton}>
-          <Text style={styles.button_text}>
-            {LanguageTranslation("COMPOST_MVP_INVITE_CTA", language)}
-          </Text>
-        </TouchableOpacity>
       </View>
     </View>
   );

@@ -16,7 +16,6 @@ import { LanguageData, LoggedInUserId } from "services/state";
 import CompostHeader from "components/CompostHeader";
 import Colors from "constants/Colors";
 import { LinearGradient } from "expo-linear-gradient";
-import CompostWhoComplete from "components/CompostWhoComplete";
 import Typography from "constants/Typography";
 import ImpactCard from "./Component/ImpactCard";
 import CompostImpactModal from "components/CompostImpactModal";
@@ -24,6 +23,7 @@ import NeighboorhoodCard from "./Component/Neighborhood";
 import { analyticsService } from "services/analytics";
 import global from "../../../services/global";
 import SproutsCounterHeader from "components/SproutsCounterHeader";
+import CompostMemberAvatars from "components/CompostMemberAvatars";
 import { useMutation, useQuery } from "@apollo/client";
 import {
   CREATE_COMPOST_UPDATE_USER_ACTION_WEEK,
@@ -34,6 +34,7 @@ import {
 } from "modules/Actions";
 import moment from "moment";
 import { ActivityIndicator } from "react-native-paper";
+
 import MenuIconHeader from "components/MenuIconHeader";
 interface Props {
   navigation: any;
@@ -228,8 +229,8 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       if (res?.data?.createUserAction?.userAction?.id) {
         let dateIs = moment(new Date()).format("MM/DD/YYYY");
         if (
-          compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]
-            ?.action?.userActionWeeks?.nodes?.length <= 0
+          compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.action
+            ?.userActionWeeks?.nodes?.length <= 0
         ) {
           let dayIs = new Date().getDay();
           dateIs = moment(getPreviousMonday()).format("MM/DD/YYYY");
@@ -365,21 +366,25 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
                 </TouchableOpacity>
               </TouchableOpacity>
               <View style={styles.weeklyLoggedText}>
-                <CompostWhoComplete
-                  completors={value}
-                  imageStyle={{ width: 24, height: 24 }}
-                  totalCount={"28"}
-                  labelStyle={[
-                    {
-                      color: Colors.primaryGround900,
-                      opacity: 0.6,
-                    },
-                    Typography.memberText,
-                  ]}
-                />
-                <Text style={styles.component_text}>
-                  {LanguageTranslation("HOME_SOCIAL_COUNTER", language)}
-                </Text>
+                <View style={styles.weeklyLoggedText}>
+                  <CompostMemberAvatars
+                    members={value}
+                    totalMembers={28}
+                    imageSize={24}
+                    imageRadius={30}
+                    descriptionStyle={[
+                      Typography.Beta_terms_condidtion,
+                      ,
+                      {
+                        color: Colors.primaryGround900,
+                        opacity: 0.6,
+                      },
+                    ]}
+                  />
+                  <Text style={styles.component_text}>
+                    {LanguageTranslation("HOME_SOCIAL_COUNTER", language)}
+                  </Text>
+                </View>
               </View>
             </>
           ) : null}
