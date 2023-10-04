@@ -48,7 +48,6 @@ export const styles = StyleSheet.create({
   main_container_fork3: {
     flex: 1,
     backgroundColor: Colors.white,
-    paddingTop: Platform.OS === "ios" ? "5%" : "3%",
   },
   morePathMain: {
     flex: 1,
@@ -115,7 +114,7 @@ export const styles = StyleSheet.create({
     ...Typography.Horizontal_text,
     color:Colors.primaryGround900,
   },
-  mainScrollView:{ marginTop: "7%", flexGrow: 1, backgroundColor: "white" },
+  mainScrollView:{ flexGrow: 1, backgroundColor: "white" },
   IconPress:{ 
     alignSelf:'center',
     position:"absolute" 

@@ -7,6 +7,8 @@ import {
   TouchableOpacity,
   Animated,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+
 import { styles } from "./styles";
 import { useRecoilValue } from "recoil";
 import { LanguageTranslation } from "utils/LanguageData";
@@ -211,7 +213,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   return (
-    <View style={styles.main_container_fork3}>
+    <SafeAreaView style={styles.main_container_fork3}>
       {loading ? (
         <ActivityIndicator
           color={Colors.boldGreenGround}
@@ -375,7 +377,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
           setMeTabModal(false);
         }}
       />
-    </View>
+    </SafeAreaView>
   );
 };
 export default CompostHomeScreen;
