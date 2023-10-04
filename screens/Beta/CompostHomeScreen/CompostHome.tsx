@@ -7,6 +7,8 @@ import {
   TouchableOpacity,
   Animated,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+
 import { styles } from "./styles";
 import { useRecoilValue } from "recoil";
 import { LanguageTranslation } from "utils/LanguageData";
@@ -21,17 +23,19 @@ import NeighboorhoodCard from "./Component/Neighborhood";
 import { analyticsService } from "services/analytics";
 import global from "../../../services/global";
 import SproutsCounterHeader from "components/SproutsCounterHeader";
-import AvatarHeader from "components/AvatarHeader";
 import CompostMemberAvatars from "components/CompostMemberAvatars";
 import { useMutation, useQuery } from "@apollo/client";
 import {
+  CREATE_COMPOST_UPDATE_USER_ACTION_WEEK,
   CREATE_COMPOST_USER_ACTION,
+  CREATE_COMPOST_USER_ACTION_WEEK,
   GET_COMPOST_TRACK_LIST,
   UPDATE_COMPOST_USER_ACTION,
 } from "modules/Actions";
 import moment from "moment";
 import { ActivityIndicator } from "react-native-paper";
 
+import MenuIconHeader from "components/MenuIconHeader";
 interface Props {
   navigation: any;
   route: any;
@@ -43,6 +47,13 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const [loading, setLoading] = useState(true);
   const [compostComplete, setCompostComplete] = useState(false);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
+
+  const [createCompostUserActionWeek] = useMutation(
+    CREATE_COMPOST_USER_ACTION_WEEK
+  );
+  const [updateCompostUserActionWeek] = useMutation(
+    CREATE_COMPOST_UPDATE_USER_ACTION_WEEK
+  );
   const [createCompostUserAction] = useMutation(CREATE_COMPOST_USER_ACTION);
   const [updateCompostUserAction] = useMutation(UPDATE_COMPOST_USER_ACTION);
 
@@ -183,16 +194,28 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       ).format("MM/DD/YYYY");
       setCompostComplete(true);
       if (
-        (actionCompletionDate < currentDate && !compostComplete) ||
-        (compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.action
-          ?.userActions?.nodes[0]?.actionCompleteDate === undefined &&
-          !compostComplete)
+        actionCompletionDate < currentDate ||
+        compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.action
+          ?.userActions?.nodes[0]?.actionCompleteDate === undefined
       ) {
         setCompostComplete(false);
       }
       setLoading(false);
     }
   }, [compostTrack]);
+
+  function getPreviousMonday() {
+    var date = new Date();
+    var day = date.getDay();
+    var prevMonday = new Date();
+    if (date.getDay() == 0) {
+      prevMonday.setDate(date.getDate() - 7);
+    } else {
+      prevMonday.setDate(date.getDate() - (day - 1));
+    }
+
+    return prevMonday;
+  }
 
   const createAndUpdateCompostAction = () => {
     createCompostUserAction({
@@ -205,18 +228,84 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     }).then((res) => {
       if (res?.data?.createUserAction?.userAction?.id) {
         let dateIs = moment(new Date()).format("MM/DD/YYYY");
+        if (
+          compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.action
+            ?.userActionWeeks?.nodes?.length <= 0
+        ) {
+          let dayIs = new Date().getDay();
+          dateIs = moment(getPreviousMonday()).format("MM/DD/YYYY");
+          if (dayIs == 1) {
+            dateIs = moment(new Date()).format("MM/DD/YYYY");
+          }
+          createCompostUserActionWeek({
+            variables: {
+              trackId: compostTrack?.tracks?.nodes[0]?.id,
+              userId: loggedInUserId,
+              actionWeeks: 1,
+              lastActionCompletionWeek: dateIs,
+              actionId:
+                compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]
+                  ?.actionId,
+            },
+          });
+        }
+        dateIs = moment(new Date()).format("MM/DD/YYYY");
         updateCompostUserAction({
           variables: {
             userActionId: res?.data?.createUserAction?.userAction?.id,
             actionCompleteDate: dateIs,
           },
+          refetchQueries: [GET_COMPOST_TRACK_LIST],
+        }).then((res) => {
+          let lastActionWeekDate = new Date(
+            compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.action?.userActionWeeks?.nodes[0]?.lastActionCompletionWeek
+          );
+          let currentDate = new Date();
+          let diffDays = parseInt(
+            (currentDate - lastActionWeekDate) / (1000 * 60 * 60 * 24),
+            10
+          );
+          if (diffDays > 7) {
+            let dayIs = new Date().getDay();
+            let dateForMonday = moment(getPreviousMonday()).format(
+              "MM/DD/YYYY"
+            );
+            if (dayIs == 1) {
+              dateForMonday = moment(new Date()).format("MM/DD/YYYY");
+            }
+            let actionWeekIs = 0;
+            if (
+              compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.action
+                ?.userActionWeeks?.nodes[0]?.actionWeeks === null
+            ) {
+              actionWeekIs = 1;
+            } else {
+              actionWeekIs =
+                parseInt(
+                  compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.action
+                    ?.userActionWeeks?.nodes[0]?.actionWeeks
+                ) + 1;
+            }
+            updateCompostUserActionWeek({
+              variables: {
+                userActionWeekId:
+                  compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.action
+                    ?.userActionWeeks?.nodes[0]?.id,
+                actionWeek: actionWeekIs,
+                lastActionCompletionWeek: dateForMonday,
+              },
+              refetchQueries: [GET_COMPOST_TRACK_LIST],
+            });
+          }
         });
       }
     });
   };
-
+  const handleNavigation = () => {
+    navigation.navigate("CompostHomeDrawer");
+  };
   return (
-    <View style={styles.main_container_fork3}>
+    <SafeAreaView style={styles.main_container_fork3}>
       {loading ? (
         <ActivityIndicator
           color={Colors.boldGreenGround}
@@ -229,11 +318,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
           showsVerticalScrollIndicator={false}
         >
           <CompostHeader
-            leftAction={
-              <AvatarHeader
-                image={require("../../../assets/images/Profile.png")}
-              />
-            }
+            leftAction={<MenuIconHeader onPress={() => handleNavigation()} />}
             rightAction={<SproutsCounterHeader />}
           />
           {compostComplete === false ? (
@@ -384,7 +469,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
           setMeTabModal(false);
         }}
       />
-    </View>
+    </SafeAreaView>
   );
 };
 export default CompostHomeScreen;

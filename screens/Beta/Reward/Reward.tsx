@@ -1,12 +1,12 @@
 import React from "react";
 import { View, Text, TouchableOpacity, ScrollView, Image } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { styles } from "./styles";
-import { useRecoilValue } from "recoil";
-import { LanguageTranslation } from "utils/LanguageData";
 import { LanguageData, LoggedInUserId } from "services/state";
+import { useRecoilValue } from "recoil";
+
+import { styles } from "./styles";
+import { LanguageTranslation } from "utils/LanguageData";
 import Checkbox from "../../../assets/svg/Checkbox.svg";
-import List from "../../../assets/svg/List.svg";
 import CompostHeader from "components/CompostHeader";
 import { openUrlWithBrowser } from "utils/url";
 import { prizeURI } from "services/links";
