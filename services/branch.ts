@@ -1,8 +1,9 @@
 import Constants from "expo-constants";
+import { branchAPIUrl } from "utils/url";
 
 class BranchService {
     async getInviteUrl(loggedInUserId: string): Promise<string> {
-        const Response = await fetch(`https://api2.branch.io/v1/url`, {
+        const Response = await fetch(branchAPIUrl, {
             headers: {
               Accept: "application/json",
               "Content-Type": "application/json",

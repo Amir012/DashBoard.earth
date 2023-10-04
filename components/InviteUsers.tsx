@@ -49,6 +49,8 @@ interface Props {
   buttonText: string;
 }
 
+const inviteText = "I'm using Dashboard. Earth to earn rewards for composting. Together, our impact adds up! Will you join me?";
+
 const InviteUsers: React.FC<Props> = ({
   headerText,
   subHeaderText,
@@ -65,7 +67,7 @@ const InviteUsers: React.FC<Props> = ({
     sharingService.share(
       url,
       `Join ${userData?.getCurrentUser?.displayName} on Dashboard. Earth!}`,
-      "I'm using Dashboard. Earth to earn rewards for composting. Together, our impact adds up! Will you join me?"
+      inviteText
     );
   };
 
