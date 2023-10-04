@@ -31,6 +31,7 @@ import {
 } from "modules/Actions";
 import moment from "moment";
 import { ActivityIndicator } from "react-native-paper";
+
 interface Props {
   navigation: any;
   route: any;
@@ -181,8 +182,12 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
           ?.userActions?.nodes[0]?.actionCompleteDate
       ).format("MM/DD/YYYY");
       setCompostComplete(true);
-      if ((actionCompletionDate < currentDate && !compostComplete) || (compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.action
-      ?.userActions?.nodes[0]?.actionCompleteDate === undefined && !compostComplete)) {
+      if (
+        (actionCompletionDate < currentDate && !compostComplete) ||
+        (compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.action
+          ?.userActions?.nodes[0]?.actionCompleteDate === undefined &&
+          !compostComplete)
+      ) {
         setCompostComplete(false);
       }
       setLoading(false);
@@ -233,65 +238,69 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
           />
           {compostComplete === false ? (
             <>
-            <View style={styles.HomeContainer}>
-              <Text style={styles.featured}>
-                {LanguageTranslation("HOME_HEADER", language) ||
-                  "Action for you in"}
-              </Text>
-            </View>
-            <TouchableOpacity
-              style={styles.actionView}
-              onPress={handleCompostedAction}
-            >
-              <Animated.View
-                style={[
-                  styles.animatedView,
-                  {
-                    width: actionWidth,
-                    height: actionHeight,
-                  },
-                ]}
-              >
-                <LinearGradient
-                  style={styles.gradient}
-                  locations={[0, 0.7]}
-                  colors={[Colors.login_gradient, Colors.gradeintColor]}
-                  start={{ x: 0.5, y: 0.9 }}
-                  end={{ x: 0.5, y: 0.1 }}
-                ></LinearGradient>
-              </Animated.View>
+              <View style={styles.HomeContainer}>
+                <Text style={styles.featured}>
+                  {LanguageTranslation("HOME_HEADER", language) ||
+                    "Action for you in"}
+                </Text>
+              </View>
               <TouchableOpacity
-                style={styles.IconPress}
+                style={styles.actionView}
                 onPress={handleCompostedAction}
               >
-                <View style={styles.IconView}>
-                  <Image
-                    style={styles.addIcon}
-                    source={require("../../../assets/images/PlusCircle.png")}
+                <Animated.View
+                  style={[
+                    styles.animatedView,
+                    {
+                      width: actionWidth,
+                      height: actionHeight,
+                    },
+                  ]}
+                >
+                  <LinearGradient
+                    style={styles.gradient}
+                    locations={[0, 0.7]}
+                    colors={[Colors.login_gradient, Colors.gradeintColor]}
+                    start={{ x: 0.5, y: 0.9 }}
+                    end={{ x: 0.5, y: 0.1 }}
+                  ></LinearGradient>
+                </Animated.View>
+                <TouchableOpacity
+                  style={styles.IconPress}
+                  onPress={handleCompostedAction}
+                >
+                  <View style={styles.IconView}>
+                    <Image
+                      style={styles.addIcon}
+                      source={require("../../../assets/images/PlusCircle.png")}
+                    />
+                    <Text style={styles.graident_text}>
+                      {LanguageTranslation("HOME_BUTTON", language)}
+                    </Text>
+                  </View>
+                </TouchableOpacity>
+              </TouchableOpacity>
+              <View style={styles.weeklyLoggedText}>
+                <View style={styles.weeklyLoggedText}>
+                  <CompostMemberAvatars
+                    members={value}
+                    totalMembers={28}
+                    imageSize={24}
+                    imageRadius={30}
+                    descriptionStyle={[
+                      Typography.Beta_terms_condidtion,
+                      ,
+                      {
+                        color: Colors.primaryGround900,
+                        opacity: 0.6,
+                      },
+                    ]}
                   />
-                  <Text style={styles.graident_text}>
-                    {LanguageTranslation("HOME_BUTTON", language)}
+                  <Text style={styles.component_text}>
+                    {LanguageTranslation("HOME_SOCIAL_COUNTER", language)}
                   </Text>
                 </View>
-              </TouchableOpacity>
-            </TouchableOpacity>
-            <View style={styles.weeklyLoggedText}>
-              <CompostWhoComplete
-                completors={value}
-                imageStyle={{ width: 24, height: 24 }}
-                totalCount={"28"}
-                labelStyle={[
-                  {
-                    color: Colors.primaryGround900,
-                    opacity: 0.6,
-                  },
-                  Typography.memberText,
-                ]}
-              />
-              <Text style={styles.component_text}>
-                {LanguageTranslation("HOME_SOCIAL_COUNTER", language)}
-              </Text>
-            </View>
+              </View>
             </>
           ) : null}
           <View>
