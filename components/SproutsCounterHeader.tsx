@@ -20,7 +20,7 @@ const SproutsCounterHeader = () => {
     <>
       <Plant />
       <Text style={styles.counter}>
-        {`${getUserActionCount?.getUserActionCount || 0} ${LanguageTranslation(
+        {`${getUserActionCount?.userActions?.totalCount || 0} ${LanguageTranslation(
           "REWARDS_POINT_COUNTER_1",
           language
         )}`}
