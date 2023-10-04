@@ -191,10 +191,9 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       ).format("MM/DD/YYYY");
       setCompostComplete(true);
       if (
-        (actionCompletionDate < currentDate && !compostComplete) ||
-        (compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.action
-          ?.userActions?.nodes[0]?.actionCompleteDate === undefined &&
-          !compostComplete)
+        actionCompletionDate < currentDate ||
+        compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.action
+          ?.userActions?.nodes[0]?.actionCompleteDate === undefined
       ) {
         setCompostComplete(false);
       }
@@ -247,6 +246,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
             },
           });
         }
+        dateIs = moment(new Date()).format("MM/DD/YYYY");
         updateCompostUserAction({
           variables: {
             userActionId: res?.data?.createUserAction?.userAction?.id,
