@@ -25,7 +25,9 @@ import SproutsCounterHeader from "components/SproutsCounterHeader";
 import AvatarHeader from "components/AvatarHeader";
 import { useMutation, useQuery } from "@apollo/client";
 import {
+  CREATE_COMPOST_UPDATE_USER_ACTION_WEEK,
   CREATE_COMPOST_USER_ACTION,
+  CREATE_COMPOST_USER_ACTION_WEEK,
   GET_COMPOST_TRACK_LIST,
   UPDATE_COMPOST_USER_ACTION,
 } from "modules/Actions";
@@ -42,6 +44,13 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const [loading, setLoading] = useState(true);
   const [compostComplete, setCompostComplete] = useState(false);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
+
+  const [createCompostUserActionWeek] = useMutation(
+    CREATE_COMPOST_USER_ACTION_WEEK
+  );
+  const [updateCompostUserActionWeek] = useMutation(
+    CREATE_COMPOST_UPDATE_USER_ACTION_WEEK
+  );
   const [createCompostUserAction] = useMutation(CREATE_COMPOST_USER_ACTION);
   const [updateCompostUserAction] = useMutation(UPDATE_COMPOST_USER_ACTION);
 
@@ -181,13 +190,30 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
           ?.userActions?.nodes[0]?.actionCompleteDate
       ).format("MM/DD/YYYY");
       setCompostComplete(true);
-      if ((actionCompletionDate < currentDate && !compostComplete) || (compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.action
-      ?.userActions?.nodes[0]?.actionCompleteDate === undefined && !compostComplete)) {
+      if (
+        (actionCompletionDate < currentDate && !compostComplete) ||
+        (compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.action
+          ?.userActions?.nodes[0]?.actionCompleteDate === undefined &&
+          !compostComplete)
+      ) {
         setCompostComplete(false);
       }
       setLoading(false);
     }
   }, [compostTrack]);
+
+  function getPreviousMonday() {
+    var date = new Date();
+    var day = date.getDay();
+    var prevMonday = new Date();
+    if (date.getDay() == 0) {
+      prevMonday.setDate(date.getDate() - 7);
+    } else {
+      prevMonday.setDate(date.getDate() - (day - 1));
+    }
+
+    return prevMonday;
+  }
 
   const createAndUpdateCompostAction = () => {
     createCompostUserAction({
@@ -200,11 +226,74 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     }).then((res) => {
       if (res?.data?.createUserAction?.userAction?.id) {
         let dateIs = moment(new Date()).format("MM/DD/YYYY");
+        if (
+          compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]
+            ?.action?.userActionWeeks?.nodes?.length <= 0
+        ) {
+          let dayIs = new Date().getDay();
+          dateIs = moment(getPreviousMonday()).format("MM/DD/YYYY");
+          if (dayIs == 1) {
+            dateIs = moment(new Date()).format("MM/DD/YYYY");
+          }
+          createCompostUserActionWeek({
+            variables: {
+              trackId: compostTrack?.tracks?.nodes[0]?.id,
+              userId: loggedInUserId,
+              actionWeeks: 1,
+              lastActionCompletionWeek: dateIs,
+              actionId:
+                compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]
+                  ?.actionId,
+            },
+          });
+        }
         updateCompostUserAction({
           variables: {
             userActionId: res?.data?.createUserAction?.userAction?.id,
             actionCompleteDate: dateIs,
           },
+          refetchQueries: [GET_COMPOST_TRACK_LIST],
+        }).then((res) => {
+          let lastActionWeekDate = new Date(
+            compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.action?.userActionWeeks?.nodes[0]?.lastActionCompletionWeek
+          );
+          let currentDate = new Date();
+          let diffDays = parseInt(
+            (currentDate - lastActionWeekDate) / (1000 * 60 * 60 * 24),
+            10
+          );
+          if (diffDays > 7) {
+            let dayIs = new Date().getDay();
+            let dateForMonday = moment(getPreviousMonday()).format(
+              "MM/DD/YYYY"
+            );
+            if (dayIs == 1) {
+              dateForMonday = moment(new Date()).format("MM/DD/YYYY");
+            }
+            let actionWeekIs = 0;
+            if (
+              compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.action
+                ?.userActionWeeks?.nodes[0]?.actionWeeks === null
+            ) {
+              actionWeekIs = 1;
+            } else {
+              actionWeekIs =
+                parseInt(
+                  compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.action
+                    ?.userActionWeeks?.nodes[0]?.actionWeeks
+                ) + 1;
+            }
+            updateCompostUserActionWeek({
+              variables: {
+                userActionWeekId:
+                  compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.action
+                    ?.userActionWeeks?.nodes[0]?.id,
+                actionWeek: actionWeekIs,
+                lastActionCompletionWeek: dateForMonday,
+              },
+              refetchQueries: [GET_COMPOST_TRACK_LIST],
+            });
+          }
         });
       }
     });
@@ -233,65 +322,65 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
           />
           {compostComplete === false ? (
             <>
-            <View style={styles.HomeContainer}>
-              <Text style={styles.featured}>
-                {LanguageTranslation("HOME_HEADER", language) ||
-                  "Action for you in"}
-              </Text>
-            </View>
-            <TouchableOpacity
-              style={styles.actionView}
-              onPress={handleCompostedAction}
-            >
-              <Animated.View
-                style={[
-                  styles.animatedView,
-                  {
-                    width: actionWidth,
-                    height: actionHeight,
-                  },
-                ]}
-              >
-                <LinearGradient
-                  style={styles.gradient}
-                  locations={[0, 0.7]}
-                  colors={[Colors.login_gradient, Colors.gradeintColor]}
-                  start={{ x: 0.5, y: 0.9 }}
-                  end={{ x: 0.5, y: 0.1 }}
-                ></LinearGradient>
-              </Animated.View>
+              <View style={styles.HomeContainer}>
+                <Text style={styles.featured}>
+                  {LanguageTranslation("HOME_HEADER", language) ||
+                    "Action for you in"}
+                </Text>
+              </View>
               <TouchableOpacity
-                style={styles.IconPress}
+                style={styles.actionView}
                 onPress={handleCompostedAction}
               >
-                <View style={styles.IconView}>
-                  <Image
-                    style={styles.addIcon}
-                    source={require("../../../assets/images/PlusCircle.png")}
-                  />
-                  <Text style={styles.graident_text}>
-                    {LanguageTranslation("HOME_BUTTON", language)}
-                  </Text>
-                </View>
+                <Animated.View
+                  style={[
+                    styles.animatedView,
+                    {
+                      width: actionWidth,
+                      height: actionHeight,
+                    },
+                  ]}
+                >
+                  <LinearGradient
+                    style={styles.gradient}
+                    locations={[0, 0.7]}
+                    colors={[Colors.login_gradient, Colors.gradeintColor]}
+                    start={{ x: 0.5, y: 0.9 }}
+                    end={{ x: 0.5, y: 0.1 }}
+                  ></LinearGradient>
+                </Animated.View>
+                <TouchableOpacity
+                  style={styles.IconPress}
+                  onPress={handleCompostedAction}
+                >
+                  <View style={styles.IconView}>
+                    <Image
+                      style={styles.addIcon}
+                      source={require("../../../assets/images/PlusCircle.png")}
+                    />
+                    <Text style={styles.graident_text}>
+                      {LanguageTranslation("HOME_BUTTON", language)}
+                    </Text>
+                  </View>
+                </TouchableOpacity>
               </TouchableOpacity>
-            </TouchableOpacity>
-            <View style={styles.weeklyLoggedText}>
-              <CompostWhoComplete
-                completors={value}
-                imageStyle={{ width: 24, height: 24 }}
-                totalCount={"28"}
-                labelStyle={[
-                  {
-                    color: Colors.primaryGround900,
-                    opacity: 0.6,
-                  },
-                  Typography.memberText,
-                ]}
-              />
-              <Text style={styles.component_text}>
-                {LanguageTranslation("HOME_SOCIAL_COUNTER", language)}
-              </Text>
-            </View>
+              <View style={styles.weeklyLoggedText}>
+                <CompostWhoComplete
+                  completors={value}
+                  imageStyle={{ width: 24, height: 24 }}
+                  totalCount={"28"}
+                  labelStyle={[
+                    {
+                      color: Colors.primaryGround900,
+                      opacity: 0.6,
+                    },
+                    Typography.memberText,
+                  ]}
+                />
+                <Text style={styles.component_text}>
+                  {LanguageTranslation("HOME_SOCIAL_COUNTER", language)}
+                </Text>
+              </View>
             </>
           ) : null}
           <View>

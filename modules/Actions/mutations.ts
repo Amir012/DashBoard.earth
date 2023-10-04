@@ -59,6 +59,49 @@ export const COMPLETE_ACTION = gql`
   }
 `;
 
+export const CREATE_COMPOST_UPDATE_USER_ACTION_WEEK = gql`
+  mutation updateUserActionsWeek(
+    $userActionWeekId: UUID!
+    $actionWeek: Int
+    $lastActionCompletionWeek: String
+  ) {
+    updateUserActionWeek(
+      input: {
+        id: $userActionWeekId
+        patch: {actionWeeks: $actionWeek, lastActionCompletionWeek: $lastActionCompletionWeek }
+      }
+    ) {
+      clientMutationId
+    }
+  }
+`;
+
+export const CREATE_COMPOST_USER_ACTION_WEEK = gql`
+  mutation createUserActionWeek(
+    $trackId: UUID!
+    $actionWeeks: Int
+    $userId: UUID!
+    $actionId: UUID!
+    $lastActionCompletionWeek: String
+  ) {
+    createUserActionWeek(
+      input: {
+        userActionWeek: {
+          trackId: $trackId
+          actionWeeks: $actionWeeks
+          userId: $userId
+          actionId: $actionId
+          lastActionCompletionWeek: $lastActionCompletionWeek
+        }
+      }
+    ) {
+      userActionWeek {
+        id
+      }
+    }
+  }
+`;
+
 export const CREATE_COMPOST_USER_ACTION = gql`
   mutation createUserAction(
     $trackId: UUID

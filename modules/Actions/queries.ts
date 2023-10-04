@@ -36,8 +36,10 @@ query getCompostTrackAndUserTracks($userId: UUID!,$datatag: [String]) {
             selfVerifiable
             name
             id
-            userActionWeeks{
+            userActionWeeks(condition: {userId: $userId}){
               nodes{
+                id
+                actionWeeks
                 lastActionCompletionWeek
                 action{
                   name
