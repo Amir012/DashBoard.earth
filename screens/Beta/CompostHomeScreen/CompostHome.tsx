@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   View,
   Text,
@@ -8,6 +8,7 @@ import {
   Animated,
   Platform,
   Pressable,
+  Dimensions,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -21,7 +22,7 @@ import { LinearGradient } from "expo-linear-gradient";
 import Typography from "constants/Typography";
 import ImpactCard from "./Component/ImpactCard";
 import CompostImpactModal from "components/CompostImpactModal";
-import NeighboorhoodCard from "./Component/Neighborhood";
+import NeighborhoodCard from "./Component/Neighborhood";
 import { analyticsService } from "services/analytics";
 import global from "../../../services/global";
 import SproutsCounterHeader from "components/SproutsCounterHeader";
@@ -41,17 +42,21 @@ import { ActivityIndicator } from "react-native-paper";
 import MenuIconHeader from "components/MenuIconHeader";
 import ImpactTab from "./Component/ImpactTab";
 import { apiClient2 } from "services/api";
+import NeighborhoodLATab from "./Component/NeighborhoodLATab";
+
 interface Props {
   navigation: any;
   route: any;
 }
+
 const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
-  const [selectedItem, setSelectedItem] = useState(null);
+  const [selectedItem, setSelectedItem] = useState<number>(0);
   const [meTabModal, setMeTabModal] = useState(false);
   const [loading, setLoading] = useState(true);
   const [compostComplete, setCompostComplete] = useState(false);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
+  const scrollTabsRef = useRef<ScrollView>(null);
 
   const [createCompostUserActionWeek] = useMutation(
     CREATE_COMPOST_USER_ACTION_WEEK
@@ -67,9 +72,9 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const [filteredData, setFilteredData] = useState([]);
 
   const items = [
-    { id: 1, text: "HOME_INDIVIDUAL_IMPACT" },
-    { id: 2, text: "HOME_NEIGHBORHOOD_IMPACT" },
-    { id: 3, text: "HOME_LA_IMPACT" },
+    { id: 0, text: "HOME_INDIVIDUAL_IMPACT" },
+    { id: 1, text: "HOME_NEIGHBORHOOD_IMPACT" },
+    { id: 2, text: "HOME_LA_IMPACT" },
   ];
 
   const { data: compostTrack } = useQuery(GET_COMPOST_TRACK_LIST, {
@@ -79,14 +84,17 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     },
     fetchPolicy: "network-only",
   });
-  const { data: compostCount,loading:compostLoading } = useQuery(GET_COMPOST_ACTION_COMPLETEION_COUNT, {
-    client:apiClient2,
-  });
+  const { data: compostCount, loading: compostLoading } = useQuery(
+    GET_COMPOST_ACTION_COMPLETEION_COUNT,
+    {
+      client: apiClient2,
+    }
+  );
   useEffect(() => {
     if (!compostLoading) {
-      let filteredDataCount:any = []; 
+      let filteredDataCount: any = [];
       let indexCount = 0;
-      compostCount?.getCurrentActionWeek?.forEach((item:any) => {
+      compostCount?.getCurrentActionWeek?.forEach((item: any) => {
         if (indexCount <= 3 && item?.user?.profilePicture !== null) {
           filteredDataCount.push({ ...item.user });
           indexCount++;
@@ -145,30 +153,33 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   }, [compostComplete]);
 
-  useEffect(() => {
-    if (selectedItem === null) {
-      setSelectedItem(1);
-    }
-  }, []);
-
   const handleItemClick = (itemId: any) => {
-    if (itemId === 1) {
+    if (itemId === 0) {
       analyticsService.track({
         event: "MVP_homescreen_your_tab_clicked",
         userId: loggedInUserId,
       });
-    } else if (itemId === 2) {
+    } else if (itemId === 1) {
       analyticsService.track({
         event: "MVP_homescreen_neighborhood_tab_clicked",
         userId: loggedInUserId,
       });
-    } else if (itemId === 3) {
+    } else if (itemId === 2) {
       analyticsService.track({
         event: "MVP_homescreen_city_tab_clicked",
         userId: loggedInUserId,
       });
     }
     setSelectedItem(itemId);
+    scrollToItem(itemId);
+  };
+
+  const scrollToItem = (itemIndex: number) => {
+    const ITEM_WIDTH = Dimensions.get("window").width / items.length;
+    if (scrollTabsRef.current) {
+      const xOffset = itemIndex * ITEM_WIDTH; // Calculate the offset based on your item width
+      scrollTabsRef.current.scrollTo({ x: xOffset, animated: true });
+    }
   };
 
   const Close = () => {
@@ -182,6 +193,46 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       userId: loggedInUserId,
     });
     setMeTabModal(true);
+  };
+
+  const renderSelectedTab = (
+    compostComplete: boolean,
+    selectedIndex?: number
+  ) => {
+    switch (selectedIndex) {
+      case 0:
+        if (compostComplete) {
+          return (
+            <ImpactCard
+              title={
+                "You’re on track to divert 6lbs of waste from the LA landfill this week."
+              }
+              text={"That’s the size of a Sri Lankan parakeet!"}
+              image={require("../../../assets/images/Parrot.png")}
+              ImageStyle={styles.main_image}
+              selectedItem={selectedItem}
+            />
+          );
+        } else {
+          return (
+            <View>
+              {userActionWeeks ? (
+                <ImpactTab userActionWeek={userActionWeeks} />
+              ) : null}
+            </View>
+          );
+        }
+      case 1:
+        return <NeighborhoodCard />;
+      case 2:
+        return (
+          <View>
+            <NeighborhoodLATab />
+          </View>
+        );
+      default:
+        return null;
+    }
   };
 
   useEffect(() => {
@@ -307,7 +358,8 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const handleNavigation = () => {
     navigation.navigate("CompostHomeDrawer");
   };
-  const PressableComponent = Platform.OS === 'android' ? Pressable : TouchableOpacity;
+  const PressableComponent =
+    Platform.OS === "android" ? Pressable : TouchableOpacity;
   return (
     <SafeAreaView style={styles.main_container_fork3}>
       {loading ? (
@@ -397,6 +449,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
               horizontal
               showsHorizontalScrollIndicator={false}
               style={[styles.scrollView]}
+              ref={scrollTabsRef}
             >
               <View
                 style={{
@@ -430,23 +483,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
             <View style={styles.underline}></View>
           </View>
           <View style={{ marginVertical: 10 }}>
-            {compostComplete === false && selectedItem === 1 ? (
-              <>
-                <ImpactCard
-                  title={"HOME_YOUR_IMPACT_EMPTY_STATE_HEADER"}
-                  text={"HOME_YOUR_IMPACT_EMPTY_STATE_BODY"}
-                  image={require("../../../assets/images/PottedPlant.png")}
-                />
-              </>
-            ) : selectedItem === 1 ? (
-              <View>
-                {userActionWeeks ? (
-                  <ImpactTab userActionWeek={userActionWeeks} />
-                ) : null}
-              </View>
-            ) : selectedItem === 2 ? (
-              <NeighboorhoodCard />
-            ) : null}
+            {renderSelectedTab(compostComplete, selectedItem)}
           </View>
         </ScrollView>
       )}

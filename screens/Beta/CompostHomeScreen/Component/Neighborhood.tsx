@@ -6,7 +6,7 @@ import { LanguageTranslation } from "utils/LanguageData";
 import { LanguageData } from "services/state";
 import InviteUsers from "components/InviteUsers";
 
-const NeighboorhoodCard: React.FC = ({}) => {
+const NeighborhoodCard: React.FC = ({}) => {
   const language = useRecoilValue(LanguageData);
   const value = [
     {
@@ -84,4 +84,4 @@ const NeighboorhoodCard: React.FC = ({}) => {
     </View>
   );
 };
-export default NeighboorhoodCard;
+export default NeighborhoodCard;
