@@ -6,6 +6,8 @@ import {
   Image,
   TouchableOpacity,
   Animated,
+  Platform,
+  Pressable,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -309,6 +311,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const handleNavigation = () => {
     navigation.navigate("CompostHomeDrawer");
   };
+  const PressableComponent = Platform.OS === 'android' ? Pressable : TouchableOpacity;
   return (
     <SafeAreaView style={styles.main_container_fork3}>
       {loading ? (
@@ -334,7 +337,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
                     "Action for you in"}
                 </Text>
               </View>
-              <TouchableOpacity
+              <PressableComponent
                 style={styles.actionView}
                 onPress={handleCompostedAction}
               >
@@ -369,7 +372,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
                     </Text>
                   </View>
                 </TouchableOpacity>
-              </TouchableOpacity>
+              </PressableComponent>
               <View style={styles.weeklyLoggedText}>
                 <View style={styles.weeklyLoggedText}>
                   <CompostMemberAvatars
