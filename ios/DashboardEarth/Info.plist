@@ -19,7 +19,7 @@
 	<key>CFBundlePackageType</key>
 	<string>$(PRODUCT_BUNDLE_PACKAGE_TYPE)</string>
 	<key>CFBundleShortVersionString</key>
-	<string>5.1.7</string>
+	<string>5.2.0</string>
 	<key>CFBundleSignature</key>
 	<string>????</string>
 	<key>CFBundleURLSchemes</key>
@@ -155,6 +155,9 @@
 	<key>UIAppFonts</key>
 	<array>
 		<string>Gilroy-Bold.otf</string>
+		<string>Gilroy-Light.otf</string>
+		<string>Gilroy-Medium.otf</string>
+		<string>Gilroy-Semibold.otf</string>
 		<string>DelaGothicOne-Regular.ttf</string>
 		<string>Glory-Medium.ttf</string>
 		<string>Glory-SemiBold.ttf</string>

@@ -1,0 +1,87 @@
+import React from "react";
+import { View, Text, Image, TouchableOpacity } from "react-native";
+import { styles } from "../styles";
+import { useRecoilValue } from "recoil";
+import { LanguageTranslation } from "utils/LanguageData";
+import { LanguageData } from "services/state";
+import InviteUsers from "components/InviteUsers";
+
+const NeighboorhoodCard: React.FC = ({}) => {
+  const language = useRecoilValue(LanguageData);
+  const value = [
+    {
+      __typename: "User",
+      displayName: "Roxanne C",
+      profilePicture: {
+        url: "https://dbe-launchql.s3.us-west-2.amazonaws.com/m5i1t2hnip-picture-1689820854759",
+        mime: "image/jpeg",
+        filename: "picture-1689820854759",
+      },
+      id: "dc4aceb1-1144-4e63-7252-c5d1ec272090",
+    },
+    {
+      __typename: "User",
+      displayName: "Joris G",
+      profilePicture: {
+        url: "https://dbe-launchql.s3.us-west-2.amazonaws.com/aqe1xsio5i-screenshot-2023-06-26-at-13.43.01.png",
+        mime: "image/png",
+        filename: "Screenshot 2023-06-26 at 13.43.01.png",
+      },
+      id: "dc878de7-281a-4df1-e682-f30fb90baa9f",
+    },
+    {
+      __typename: "User",
+      displayName: "Roxanne C",
+      profilePicture: {
+        url: "https://dbe-launchql.s3.us-west-2.amazonaws.com/m5i1t2hnip-picture-1689820854759",
+        mime: "image/jpeg",
+        filename: "picture-1689820854759",
+      },
+      id: "dc4aceb1-1144-4e63-7252-c5d1ec272090",
+    },
+  ];
+  return (
+    <View style={{ flex: 1 }}>
+      <View style={styles.mainContainer}>
+        <Image
+          style={{
+            height: 47,
+            width: 47,
+            alignSelf: "center",
+            justifyContent: "center",
+          }}
+          source={require("../../../../assets/images/Wrench.png")}
+        />
+        <View style={{ marginTop: 20 }}>
+          <Text style={styles.YourImpact_card_Text}>
+            {LanguageTranslation(
+              "NEIGHBORHOOD_UNDER_CONSTRUCTION_HEADER",
+              language
+            ) || "This area is under construction"}
+          </Text>
+          <Text style={styles.NeighborHood_text}>
+            {LanguageTranslation(
+              "NEIGHBORHOOD_UNDER_CONSTRUCTION_BODY",
+              language
+            ) ||
+              "Dashboard.Earth is still experimenting on our Composting Experience. In the future, you’ll be able to see the impact that your neighborhood is having by composting. "}
+          </Text>
+        </View>
+      </View>
+      <View style={styles.mainContainer}>
+        <InviteUsers
+          buttonText={LanguageTranslation("COMPOST_MVP_INVITE_CTA", language)}
+          headerText={LanguageTranslation(
+            "COMPOST_MVP_INVITE_HEADER",
+            language
+          )}
+          subHeaderText={LanguageTranslation(
+            "COMPOST_MVP_INVITE_BODY",
+            language
+          )}
+        />
+      </View>
+    </View>
+  );
+};
+export default NeighboorhoodCard;

@@ -25,6 +25,17 @@ export const GET_GROUPS = gql`
   }
 `;
 
+export const GET_COMPST_MVP_TRACK = gql`
+  query getCompostMVPTrack($datatag: [String]) {
+    tracks(first : 1, filter: {dataTags: {contains: $datatag}}) {
+      totalCount
+      nodes {
+        id
+      }
+    }
+  }
+`;
+
 export const GET_PROGRAM_TRACK_MEMBERS = gql`
   query GetProgramTrackMembers($trackId: UUID!) {
     track(id: $trackId) {
@@ -1308,6 +1319,31 @@ export const GET_SINGLE_TRACK_NAME = gql`
   query getTrackName($trackId: UUID!) {
     track(id: $trackId) {
       name
+    }
+  }
+`;
+
+export const GET_USER_JOINED_AND_COMPOST_TRACK = gql`
+  query getUserJoinedTrack($userId: UUID!, $datatag: [String]) {
+    userTracks(
+      condition: { userId: $userId }
+      filter: { joinedAt: { isNull: false } }
+      orderBy: UPDATED_BY_ASC
+    ) {
+      totalCount
+      nodes {
+        trackId
+        user {
+          displayName
+          profilePicture
+        }
+      }
+    }
+    tracks(first: 1, filter: { dataTags: { contains: $datatag } }) {
+      totalCount
+      nodes {
+        id
+      }
     }
   }
 `;

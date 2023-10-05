@@ -46,7 +46,7 @@ export const styles = StyleSheet.create({
       borderRadius: 13,
       backgroundColor: "#FFFFFF",
     },
-    scroll_view:{ borderBottomWidth: 0.5,width:"90%",alignSelf:'center' },
+    scroll_view:{backgroundColor:"#253837", height: 0.8,width:"90%",alignSelf:'center' },
     empty_view:{
       height: "90%",
       justifyContent: "center",
@@ -224,21 +224,18 @@ export const styles = StyleSheet.create({
   },
   userNeightborhood: {
     width:"100%",
-    ...Typography.HeadingMedium,
+    ...Typography.Neighborhood_heading,
     color: Colors.mainlyGreen,
-    paddingHorizontal: "8%",
+    paddingHorizontal: "7%",
     marginBottom:10,
     alignSelf:'center',
-    textTransform: 'capitalize',
   },
   userNeightborhood_text: {
     width:'100%',
-    ...Typography.TagsText,
+    ...Typography.gilroy_medium2,
     color: Colors.mainlyGreen,
     paddingHorizontal: "8%",
     alignSelf:'center',
-
-    textTransform: 'capitalize',
   },
   container: {
     flex: 1,
@@ -247,10 +244,12 @@ export const styles = StyleSheet.create({
   searchInput: {
     height: 40,
     width:'80%',
-    ...Typography.NotLA,
+    ...Typography.gilroy_semibold,
     paddingHorizontal: 8,
   },
   neighborhood_scroll: {
+    width: "93%",
+    alignSelf:'center',
     backgroundColor: Colors.warmNaturalType,
   },
   emptyComponent:{
@@ -259,7 +258,7 @@ export const styles = StyleSheet.create({
     backgroundColor:'red'
   },
   listItem: {
-    ...Typography.NotLA,
+    ...Typography.gilroy_medium,
     alignSelf:'center',
   },
   Selector_button: {

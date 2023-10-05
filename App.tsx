@@ -5,7 +5,7 @@ import { ActionSheetProvider } from "@expo/react-native-action-sheet";
 import { Host } from "react-native-portalize";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { ApolloProvider } from "@apollo/client";
-import { apiClient } from "./services/api";
+import { apiClient, apiClient2 } from "./services/api";
 import { RecoilRoot } from "recoil";
 import useCachedResources from "./hooks/useCachedResources";
 import useColorScheme from "./hooks/useColorScheme";
@@ -21,6 +21,7 @@ import {
   Lato_400Regular,
   DelaGothicOne,
 } from "@expo-google-fonts/lato";
+import { UserSettingsProvider } from "context/UserSettingsProvider";
 
 export default function App() {
   const isLoadingComplete = useCachedResources();
@@ -92,14 +93,19 @@ export default function App() {
     <SafeAreaProvider>
       <NativeBaseProvider>
         <ActionSheetProvider>
-          <ApolloProvider client={apiClient}>
-            <RecoilRoot>
-              <StatusBar style={"dark"} />
-              <Host>
-                <Navigation colorScheme={colorScheme} />
-              </Host>
-            </RecoilRoot>
-          </ApolloProvider>
+          <Host>
+            <ApolloProvider client={apiClient}>
+              <RecoilRoot>
+                <UserSettingsProvider>
+                  <StatusBar style={"dark"} />
+                  <Navigation colorScheme={colorScheme} />
+                </UserSettingsProvider>
+              </RecoilRoot>
+            </ApolloProvider>
+            <ApolloProvider client={apiClient2}>
+              {/* Any components that need to use apiClient2 */}
+            </ApolloProvider>
+          </Host>
         </ActionSheetProvider>
       </NativeBaseProvider>
     </SafeAreaProvider>

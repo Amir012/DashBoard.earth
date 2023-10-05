@@ -1,11 +1,5 @@
 import React, { useEffect, useState } from "react";
-import {
-  Text,
-  View,
-  Platform,
-  Image,
-  TouchableOpacity,
-} from "react-native";
+import { Text, View, Platform, Image, TouchableOpacity } from "react-native";
 import LogRocket from "@logrocket/react-native";
 import Colors from "constants/Colors";
 import Constants from "expo-constants";
@@ -42,14 +36,14 @@ import {
   USER_ID,
 } from "modules/Auth";
 import { useApolloClient, useLazyQuery, useMutation } from "@apollo/client";
-import { analytics } from "services/analytics";
+import { analytics, analyticsService } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
 import {
   CREATE_MEMBERSHIP_MUTATION,
   CREATE_USER_LOCATION,
   GET_ORGANIZATION,
 } from "modules/Actions";
-import { ACCESS_TOKEN } from "services/storage";
+import { ACCESS_TOKEN, storageService } from "services/storage";
 import CustomeLoadingButton from "components/CustomeLoadingButton";
 import {
   AVAILABLE_PATH,
@@ -72,18 +66,18 @@ import { actionItemAnalytics } from "./component/AnalyticsFunction";
 import { callBranchWithoutVariable } from "./component/BranchEvent";
 import { Ionicons } from "@expo/vector-icons";
 import { AppsFlyer } from "constants/AppsFlyer";
+import { useUserSettings } from "context/UserSettingsProvider";
 interface Props {
   navigation: any;
   route: any;
 }
 const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
-
   GoogleSignin.configure({
     webClientId:
       "57421375169-gjocqlmc8gtmu70ra5ls3c2fmkehlnb5.apps.googleusercontent.com",
   });
 
-  const { data } = route?.params;
+  const data = route?.params?.data;
   const language = useRecoilValue(LanguageData);
   const [loading, setLoading] = useState(false);
   const [socialLoginPlatform, setSocialLoginPlatform] = useState("");
@@ -134,7 +128,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   );
   const [createMembership] = useMutation(CREATE_MEMBERSHIP_MUTATION);
-
+  const {syncTimezone} = useUserSettings();
   const { Segment } = useSegment();
   const client = useApolloClient();
   const setUserID = useSetRecoilState(LoggedInUserId);
@@ -193,7 +187,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     (async () => {
-      let userID = await AsyncStorage.getItem("USER_ID");
+      let userID = await storageService.getUserId();
       if (userID) {
         setUserId(userID);
       }
@@ -282,9 +276,12 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           loginResponse?.socialSignon?.result?.apitoken;
         analytics.identify(userId);
         analytics.alias("create_alias", userId);
-        await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
-        await AsyncStorage.setItem("USER_ID", userId);
+        await storageService.setAccessToken(accessToken);
+        await storageService.setUserId(userId);
         await AsyncStorage.setItem("USER_EMAIL", email);
+
+        syncTimezone();
+
         const localStoreLanguage = await AsyncStorage.getItem("Language");
         if (localStoreLanguage) {
           Segment?.cio?.identify(userId, {
@@ -315,14 +312,19 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           },
         });
         if (socialLoginPlatform) {
-          analytics.track("signed_in_successfully", {
-            authentication_source: socialLoginPlatform,
+          analyticsService.setUser(userId, {
+            languageCode: localStoreLanguage ?? "",
+            email,
+            firstName,
+            lastName,
           });
-          Segment?.cio?.track(userId, {
-            name: "signed_in_successfully",
-            data: {
+
+          analyticsService.track({
+            event: "signed_in_successfully",
+            eventProperties: {
               authentication_source: socialLoginPlatform,
             },
+            userId,
           });
         }
         await getUserDisplayName();
@@ -384,14 +386,14 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         },
       })
         .then(async (response: any) => {
-          await AsyncStorage.setItem(
-            ACCESS_TOKEN,
+          await storageService.setAccessToken(
             response?.data?.socialSignon?.result?.apitoken?.accessToken
           );
-          await AsyncStorage.setItem(
-            "USER_ID",
+          await storageService.setUserId(
             response?.data?.socialSignon?.result?.apitoken?.userId
           );
+
+          syncTimezone();
         })
         .catch((error: any) => {
           reloadingFalse();
@@ -460,9 +462,12 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         });
         setUserID(userId);
         setUserEmail(userEmail);
-        await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
-        await AsyncStorage.setItem("USER_ID", userId);
+        await storageService.setAccessToken(accessToken);
+        await storageService.setUserId(userId);
         await AsyncStorage.setItem("USER_EMAIL", userEmail);
+
+        syncTimezone();
+
         client.writeQuery({
           query: USER_ID,
           data: { getCurrentUserId: userId },
@@ -470,20 +475,22 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         if (!userEmailResponse?.getCurrentUser?.userSetting) {
           if (response?.socialSignon?.result?.isNewUser || !socialLoginError) {
             const localStoreLanguage = await AsyncStorage.getItem("Language");
-            analytics.track("onboarding_account_created", {
-              distinct_id: userId,
-              email: userEmail,
-              language_code: localStoreLanguage ? localStoreLanguage : "",
-              authentication_source: socialLoginPlatform,
+            
+            analyticsService.setUser(userId, {
+              languageCode: localStoreLanguage ?? "",
+              email,
+              firstName,
+              lastName,
             });
-            Segment?.cio?.track(userId, {
-              name: "onboarding_account_created",
-              data: {
-                email: userEmail,
-                language_code: localStoreLanguage ? localStoreLanguage : "",
+
+            analyticsService.track({
+              event: "onboarding_account_created",
+              eventProperties: {
                 authentication_source: socialLoginPlatform,
               },
+              userId,
             });
+
             callBranchWithoutVariable("onboarding_account_created");
             const eventName = "af_complete_registration";
             const eventValues = { af_registration_method: socialLoginPlatform };
@@ -588,6 +595,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const appleLogin = async () => {
+    let neighborhood = data?.neighbourhood_name;
     let credential: any;
     try {
       signUpEvent("sign_up_with_clicked", "Apple");
@@ -611,20 +619,22 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         },
       })
         .then(async (response: any) => {
-          await AsyncStorage.setItem(
-            ACCESS_TOKEN,
+          await storageService.setAccessToken(
             response?.data?.socialSignon?.result?.apitoken?.accessToken
           );
-          await AsyncStorage.setItem(
-            "USER_ID",
+          await storageService.setUserId(
             response?.data?.socialSignon?.result?.apitoken?.userId
           );
+          syncTimezone();
         })
         .catch((error: any) => {
           if (!credential?.email && credential) {
             navigation.navigate("GetEmailScreen", {
               locationData,
               Social_SignUp_Data: credential,
+              data: {
+                neighborhood_name: neighborhood,
+              },
             });
             setLoading(false);
           }
@@ -634,6 +644,9 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         navigation.navigate("GetEmailScreen", {
           locationData,
           Social_SignUp_Data: credential,
+          data: {
+            neighborhood_name: neighborhood,
+          },
         });
       }
       setLoading(false);
@@ -720,14 +733,14 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
                 },
               })
                 .then(async (response: any) => {
-                  await AsyncStorage.setItem(
-                    ACCESS_TOKEN,
+                  await storageService.setAccessToken(
                     response?.data?.socialSignon?.result?.apitoken?.accessToken
                   );
-                  await AsyncStorage.setItem(
-                    "USER_ID",
+                  await storageService.setUserId(
                     response?.data?.socialSignon?.result?.apitoken?.userId
                   );
+
+                  syncTimezone();
                 })
                 .catch((error: any) => {
                   reloadingFalse();
@@ -898,13 +911,22 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         ) : null}
       </View>
       <View style={styles.termsCondition_view}>
-        <Text
-          style={[styles.LaSignupTermText1, { marginHorizontal: 40 }]}
-          numberOfLines={2}
-          onPress={handleTermsPress}
-        >
-          {LanguageTranslation("email_password_terms", language)}
-        </Text>
+        <View style={styles.termsCondition_sub_view}>
+          <Text style={styles.LaSignupTermText1}>
+            {LanguageTranslation("SIGN_UP_TERMS_PREFIX", language)}
+          </Text>
+          <TouchableOpacity onPress={handleTermsPress}>
+            <Text
+              style={[
+                styles.LaSignupTermText1,
+                { textDecorationLine: "underline" },
+              ]}
+            >
+              {" "}
+              {LanguageTranslation("email_password_terms", language)}
+            </Text>
+          </TouchableOpacity>
+        </View>
       </View>
     </View>
   );

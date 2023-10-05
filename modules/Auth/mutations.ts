@@ -31,6 +31,45 @@ export const Create_User_Characteristic = gql`
     }
   }
 `;
+export const CREATE_NEW_BACKEND_USER=gql`
+mutation (
+  $displayName: String!
+  $userId: String!
+  $userSettingId: String!
+  $lastName: String!
+  $firstName: String!
+  $zip: Int!
+) {
+  createUpdateUserDetails(
+    userInput: { 
+	  id: $userId, 
+	  displayName: $displayName 
+	}
+    userSettingInput: {
+      id: $userSettingId
+      userId: $userId
+      firstName: $firstName
+      lastName: $lastName
+      zip: $zip
+    }
+  ) {
+    id
+    username
+    displayName
+    profilePicture
+    searchTsv
+    type
+    createdAt
+    updatedAt
+    dataTags
+    isAnonymousUser
+    createdAt
+    updatedAt
+    userSetting{
+      zip
+    }
+  }
+}`;
 export const Update_User_characteristic=gql`
 mutation updateUserCharacteristic($id: UUID!, $climateInterest: [ClimateInterest]) {
 
@@ -195,6 +234,36 @@ export const CREATE_USER_SETTINGS_AND_PROFILE = gql`
     }
   }
 `;
+
+export const CREATE_USER_SETTINGS_AND_PROFILE_FOR_COMPOST = gql`
+  mutation CreateUserSettings(
+    $userId: UUID!
+    $displayName: String!
+    $firstName: String!
+  ) {
+    createUserSetting(
+      input: {
+        userSetting: {
+          firstName: $firstName
+          userId: $userId
+        }
+      }
+    ) {
+      clientMutationId
+      userSetting {
+        id
+        neighbourhood
+      }
+    }
+    createUserProfile(input: { userProfile: { userId: $userId } }) {
+      clientMutationId
+    }
+    updateUser(input: { patch: { displayName: $displayName }, id: $userId }) {
+      clientMutationId
+    }
+  }
+`;
+
 
 export const FORGOT_PASWORD = gql`
   mutation forgotPasswordMutation($email: String!) {

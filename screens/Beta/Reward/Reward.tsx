@@ -1,0 +1,129 @@
+import React from "react";
+import { View, Text, TouchableOpacity, ScrollView, Image } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { LanguageData, LoggedInUserId } from "services/state";
+import { useRecoilValue } from "recoil";
+
+import { styles } from "./styles";
+import { LanguageTranslation } from "utils/LanguageData";
+import Checkbox from "../../../assets/svg/Checkbox.svg";
+import CompostHeader from "components/CompostHeader";
+import { openUrlWithBrowser } from "utils/url";
+import { prizeURI } from "services/links";
+import { analyticsService } from "services/analytics";
+import MenuIconHeader from "components/MenuIconHeader";
+import SproutsCounterHeader from "components/SproutsCounterHeader";
+import InviteUsers from "../../../components/InviteUsers";
+
+interface Props {
+  navigation: any;
+  route: any;
+}
+
+const RewardItem = ({
+  icon,
+  text,
+}: {
+  icon: React.ReactNode;
+  text: string;
+}) => {
+  return (
+    <View style={styles.rowDescription}>
+      <View style={styles.iconDescription}>{icon}</View>
+      <View style={styles.description}>
+        <Text numberOfLines={2} style={styles.textDescription}>
+          {text}
+        </Text>
+      </View>
+    </View>
+  );
+};
+
+const Reward: React.FC<Props> = ({ navigation, route }) => {
+  const language = useRecoilValue(LanguageData);
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
+
+  const handleLearnMorePress = async () => {
+    analyticsService.track({
+      event: "MVP_rewards_contest_details_clicked",
+      userId: loggedInUserId,
+    });
+    openUrlWithBrowser(prizeURI);
+  };
+
+  return (
+    <SafeAreaView style={styles.containerScreen}>
+      <ScrollView showsVerticalScrollIndicator={false}>
+        <CompostHeader
+          leftAction={<MenuIconHeader onPress={() => {}} />}
+          rightAction={<SproutsCounterHeader />}
+        />
+        <View style={styles.containerContent}>
+          <View style={styles.containerHeaderImage}>
+            <Image
+              source={require("../../../assets/images/recycled-bag.gif")}
+              style={styles.imageHeader}
+            />
+          </View>
+          <View style={styles.title}>
+            <Text style={styles.textTitle}>
+              {LanguageTranslation("REWARDS_HEADER", language)}
+            </Text>
+          </View>
+          <View style={styles.prize}>
+            <View style={styles.containerPrize}>
+              <Text style={styles.textPrizeDescription}>
+                {LanguageTranslation("REWARDS_PRIZE_DESCRIPTION", language)}
+              </Text>
+            </View>
+          </View>
+          <View style={styles.containerBody}>
+            <View style={styles.rowHeaderDescription}>
+              <Text style={styles.textSubheader}>
+                {LanguageTranslation("REWARDS_SUBHEADER", language)}
+              </Text>
+              <TouchableOpacity onPress={handleLearnMorePress}>
+                <Text style={styles.link}>
+                  {LanguageTranslation("REWARDS_LEARN_MORE", language)}
+                </Text>
+              </TouchableOpacity>
+            </View>
+            <RewardItem
+              icon={<Checkbox />}
+              text={LanguageTranslation("REWARDS_BODY_1", language)}
+            />
+            <RewardItem
+              icon={<Checkbox />}
+              text={LanguageTranslation("REWARDS_BODY_2", language)}
+            />
+            <RewardItem
+              icon={<Checkbox />}
+              text={LanguageTranslation("REWARDS_BODY_3", language)}
+            />
+            <RewardItem
+              icon={<Checkbox />}
+              text={LanguageTranslation("REWARDS_BODY_4", language)}
+            />
+          </View>
+          <View style={styles.invitePlaceholder}>
+            <InviteUsers
+              buttonText={LanguageTranslation(
+                "COMPOST_MVP_INVITE_CTA",
+                language
+              )}
+              headerText={LanguageTranslation(
+                "COMPOST_MVP_INVITE_HEADER",
+                language
+              )}
+              subHeaderText={LanguageTranslation(
+                "COMPOST_MVP_INVITE_BODY",
+                language
+              )}
+            />
+          </View>
+        </View>
+      </ScrollView>
+    </SafeAreaView>
+  );
+};
+export default Reward;

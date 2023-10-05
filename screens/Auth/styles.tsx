@@ -1,76 +1,100 @@
 import Colors from "constants/Colors";
 import Typography from "constants/Typography";
 import { StyleSheet, Dimensions, Platform } from "react-native";
-const screenHeight = Dimensions.get("screen").height;
 export const styles = StyleSheet.create({
-  main_container:{ flex: 1 },
+  main_container: { flex: 1 },
+  mainContainer: {
+    flex: 1,
+    backgroundColor: Colors.warmNeutralGround,
+    paddingTop: Platform.OS === "ios" ? "5%" : "3%",
+  },
   SignIncontainer: {
     paddingTop: 25,
     flex: 1,
     backgroundColor: Colors.warmNeutralGround,
   },
-
-  main_view:{
+  beta_button_1:{width:'98.7%',borderRadius:30,backgroundColor:'#FFFFFFE5',height:45,alignSelf:'center',alignItems:'center',justifyContent:'center'},
+  beta_button:{width:'98.7%',borderRadius:30,backgroundColor:'#FFFFFFE5',height:45,alignSelf:'center',justifyContent:'center',alignItems:'center',flexDirection:"row"},
+  // Climate_button: {
+  //   width: "98.7%",
+  //   borderRadius: 30,
+  //   height: 42,
+  //   alignSelf: "center",
+  //   justifyContent: "center",
+  //   alignItems: "center",
+  //   flexDirection: "row",
+  // },
+  viewStyle: {
+    marginTop: 40,
+    width: "100%",
+    height: 170,
+  },
+  main_view: {
     textTransform: "none",
     alignSelf: "center",
     color: Colors.mainlyGreen,
     marginTop: "5%",
   },
-  termsCondition_view:{
+  termsCondition_view: {
     position: "absolute",
-    width: "100%",
-    bottom: 30
+    width: "90%",
+    bottom: 30,
+    alignSelf: "center",
+    justifyContent: "center",
+    flexDirection: "row",
   },
-  header_social_signup:{
+  header_social_signup: {
     marginHorizontal: 20,
     marginTop: "13%",
-    marginBottom:"5%",
+    marginBottom: "5%",
     flexDirection: "row",
     justifyContent: "center",
     alignItems: "center",
   },
-  header:{
+  header: {
     marginHorizontal: 20,
     marginTop: "13%",
-    marginBottom:"10%",
+    marginBottom: "10%",
     flexDirection: "row",
     justifyContent: "center",
     alignItems: "center",
   },
-  back_button:{position:'absolute',start:0},
+  back_button: { position: "absolute", start: 0 },
   backarrow: {
     paddingHorizontal: 30,
     paddingVertical: 40,
     width: "10%",
   },
-  back_icon:{height: 20,
+  back_icon: {
+    height: 20,
     width: 20,
     alignItems: "center",
-    justifyContent: "center",},
-  progressbar:{ width: 186, height: 8 },
+    justifyContent: "center",
+  },
+  progressbar: { width: 186, height: 8 },
   container: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
     marginTop: 20,
-    paddingHorizontal:"13%"
+    paddingHorizontal: "13%",
   },
   line: {
     flex: 1,
     height: 1,
-    backgroundColor: '#000000B2',
+    backgroundColor: "#000000B2",
     marginHorizontal: 10,
   },
   orText: {
     fontSize: 16,
-    color: '#000000B2',
+    color: "#000000B2",
   },
-  gradient_view:{
+  gradient_view: {
     borderRadius: 14,
     width: "90%",
-    marginHorizontal:25,
-    alignSelf:'center',
-    justifyContent:'center'
+    marginHorizontal: 25,
+    alignSelf: "center",
+    justifyContent: "center",
   },
   screen: {
     paddingTop: 30,
@@ -88,25 +112,43 @@ export const styles = StyleSheet.create({
     marginHorizontal: 15,
     backgroundColor: Colors.lightGreen,
   },
-  button_getStaeted:{
+  button_getStaeted: {
     backgroundColor: Colors.lightGreen,
-    width:"100%"
+    width: "100%",
+    justifyContent: "center",
+    height: 48,
+    borderRadius: 30,
+  },
+  getStarted_text: {
+    color: Colors.secondary,
+    ...Typography.Coompost_welcome_button,
+    paddingLeft: 5,
+  },
+  getStarted_text_button: {
+    color: Colors.primaryGround900,
+    paddingVertical:10,
+    ...Typography.Coompost_welcome_button,
+    paddingLeft: 5,
+  },
+  explore_text: {
+    color: Colors.white,
+    ...Typography.ButtonCopy,
   },
   buttonSocialLoginStyle: {
     borderColor: Colors.iconGray,
-    height:"98.2%",
-    width:'99.4%',
-    alignSelf:'center',
-    borderRadius:30,
-    justifyContent:"center",
+    height: "98.2%",
+    width: "99.4%",
+    alignSelf: "center",
+    borderRadius: 30,
+    justifyContent: "center",
     backgroundColor: Colors.white,
   },
   buttonSocialLoginStyleSignUp: {
-    alignSelf:'center',
-    height:"97%",
-    width:'99.4%',
-    borderRadius:30,
-    justifyContent:'center',
+    alignSelf: "center",
+    height: "97%",
+    width: "99.4%",
+    borderRadius: 30,
+    justifyContent: "center",
     backgroundColor: Colors.white,
   },
   logoContainer: {
@@ -145,12 +187,12 @@ export const styles = StyleSheet.create({
     color: Colors.primaryGround900,
   },
   headerTextSignUp: {
-    ...Typography.markDownText,
+    ...Typography.gilroy_medium2,
     alignSelf: "center",
     marginVertical: 20,
     paddingHorizontal: 40,
     color: Colors.primaryGround900,
-    textAlign:'center'
+    textAlign: "center",
   },
   buttonTextSocial: {
     fontSize: 15,
@@ -166,13 +208,13 @@ export const styles = StyleSheet.create({
     marginHorizontal: 15,
     color: Colors.iconGray,
   },
-  notLA:{
+  notLA: {
     paddingHorizontal: 20,
     flex: 1,
     justifyContent: "center",
     alignSelf: "center",
   },
-  getstarted_container:{ paddingHorizontal: 20, paddingVertical: "10%" },
+  getstarted_container: { width: "85%", alignSelf: "center" },
   // Forgot screen
   forgotScrollViewContainer: {
     justifyContent: "space-between",
@@ -208,9 +250,9 @@ export const styles = StyleSheet.create({
     backgroundColor: Colors.warmNeutralGround,
   },
   LaSignupMainSocial: {
-    flex:1,
-    backgroundColor:Colors.warmNeutralGround,
-    paddingTop: Platform.OS === 'ios' ? "5%" : "3%",
+    flex: 1,
+    backgroundColor: Colors.warmNeutralGround,
+    paddingTop: Platform.OS === "ios" ? "5%" : "3%",
   },
   LaSignupBackButton: {
     marginHorizontal: 20,
@@ -222,7 +264,7 @@ export const styles = StyleSheet.create({
   LaSignupTitle: {
     ...Typography.HomeScreen_location_heading,
     marginHorizontal: 26,
-    paddingVertical:8,
+    paddingVertical: 8,
     textAlign: "center",
     color: Colors.primaryGround900,
   },
@@ -245,12 +287,11 @@ export const styles = StyleSheet.create({
     fontSize: 10,
     lineHeight: 12,
     marginTop: 4,
-    marginHorizontal: 10,
-    justifyContent:'center',
     textAlign: "center",
     color: Colors.primaryGround900,
     fontWeight: "bold",
   },
+  termsCondition_sub_view: { height: 30, width: "95%" },
   LaSignupLinkText: {
     ...Typography.formLinks,
     textDecorationLine: "underline",
@@ -471,20 +512,22 @@ export const styles = StyleSheet.create({
     marginTop: 50,
   },
   LogoDefault: {
-    marginTop: "16%",
+    marginTop: Platform.OS === "ios" ? "20%" : "16%",
     height: 80,
     width: 80,
     justifyContent: "center",
     alignSelf: "center",
   },
   textView: {
-    marginTop:'9%',
+    marginTop: "7%",
     alignSelf: "center",
     paddingHorizontal: 16,
   },
   WelcomeText: {
     ...Typography.Headinglarge,
+    width: 343,
     textAlign: "center",
+    letterSpacing: 0.42,
     paddingTop: 10,
     color: Colors.primaryGround900,
   },
@@ -497,11 +540,12 @@ export const styles = StyleSheet.create({
   },
   findText: {
     textAlign: "center",
+    alignSelf:'center',
+    width: 298,
     color: Colors.primaryGround900,
-    ...Typography.Actiontitles,
-    marginTop: 35,
-    paddingHorizontal: 30,
-    marginBottom:'10%'
+    ...Typography.gilroy_medium20,
+    marginTop: 25,
+    marginBottom: "10%",
   },
   StartedButton: {
     backgroundColor: Colors.lightGreen,
@@ -561,9 +605,10 @@ export const styles = StyleSheet.create({
   },
 
   bottomBackgroundLayera: {
-    position:"absolute",
-    bottom:"1%",
-    alignSelf:'center',
+    position: "absolute",
+    bottom: "6%",
+    alignSelf: "center",
+    width: "100%",
     // zIndex: -1,
     // bottom:
     //   screenHeight > 500 && screenHeight <= 600
@@ -591,6 +636,10 @@ export const styles = StyleSheet.create({
   notLaText: {
     color: Colors.warmNaturalType,
     ...Typography.NotLA,
+  },
+  Login: {
+    color: Colors.warmNaturalType,
+    ...Typography.markDownH3,
   },
   termCondition: {
     color: Colors.warmNeutralGround,
@@ -691,22 +740,24 @@ export const userIntrestStyle = StyleSheet.create({
   container: {
     backgroundColor: Colors.warmNeutralGround,
     flex: 1,
-    paddingTop: Platform.OS === 'ios' ? "5%" : "3%",
+    paddingTop: Platform.OS === "ios" ? "5%" : "3%",
     // paddingTop: 20,
   },
-  back_button_view:{position:'absolute',start:0},
-  back_button_touch:{height: 30,
+  back_button_view: { position: "absolute", start: 0 },
+  back_button_touch: {
+    height: 30,
     width: 30,
     alignItems: "center",
-    justifyContent: "center",},
-    progressbar:{ width: 186, height: 8, marginLeft: -10 },
-    main_view:{
-      flexGrow: 1,
-      marginTop: 30,
-      alignSelf: "center",
-      marginLeft: 10,
-    },
-  header_view:{
+    justifyContent: "center",
+  },
+  progressbar: { width: 186, height: 8, marginLeft: -10 },
+  main_view: {
+    flexGrow: 1,
+    marginTop: 30,
+    alignSelf: "center",
+    marginLeft: 10,
+  },
+  header_view: {
     marginHorizontal: "3%",
     marginTop: "6%",
     flexDirection: "row",
@@ -733,17 +784,17 @@ export const userIntrestStyle = StyleSheet.create({
     borderRadius: 14,
     backgroundColor: "#f9f6ea",
   },
-  gradient_view:{
+  gradient_view: {
     borderRadius: 14,
-    height:"100%",
+    height: "100%",
     width: "100%",
-    alignSelf:'center',
-    justifyContent:'center'
+    alignSelf: "center",
+    justifyContent: "center",
   },
   progress_view: {
     flex: 1,
     justifyContent: "center",
-    alignItems:'center',
+    alignItems: "center",
   },
   IntesetClick: {
     backgroundColor: "#f9f6ea",
@@ -758,9 +809,8 @@ export const userIntrestStyle = StyleSheet.create({
     borderRadius: 14,
   },
   backButtonContainer: {
-    position:'absolute',
-    top:'-88%'
-
+    position: "absolute",
+    top: "-88%",
   },
   backButtonlogo: {
     fontSize: 25,
@@ -782,32 +832,32 @@ export const userIntrestStyle = StyleSheet.create({
   buttonContainer: {
     marginVertical: 20,
     marginTop: 40,
+    ...Typography.ButtonCopy,
     backgroundColor: Colors.lightGreen,
     width: "83%",
     alignSelf: "center",
   },
   headerContainer: {
-    flex:1,
-    marginTop:10,
-    flexDirection:'row',
+    flex: 1,
+    marginTop: 10,
+    flexDirection: "row",
   },
   header_climate: {
     height: 10,
     width: 186,
   },
   headingContainer: {
-    width:'99%',
+    width: "99%",
     marginTop: 30,
   },
   titleText: {
     paddingHorizontal: 16,
-    ...Typography.markDownH1,
-    flex:1,
+    ...Typography.OnboardingType,
+    flex: 1,
     color: Colors.mainlyGreen,
   },
   subHeading: {
-    fontSize: 16,
-    lineHeight: 17,
+    ...Typography.gilroy_medium2,
     marginVertical: 10,
     color: Colors.mainlyGreen,
   },
@@ -820,18 +870,15 @@ export const userIntrestStyle = StyleSheet.create({
     justifyContent: "center",
   },
   userIntrestImage: {
-    height: 45,
-    width: 45,
+    height: 60,
+    width: 70,
     resizeMode: "contain",
-    // alignSelf: "center",
     marginBottom: 10,
   },
   userIntrestText: {
     textAlign: "center",
     paddingHorizontal: 10,
-    fontSize: 16,
-    fontFamily: "gilroy-bold",
-    lineHeight: 17,
+    ...Typography.gilroy_semibold,
     color: Colors.mainlyGreen,
   },
 });

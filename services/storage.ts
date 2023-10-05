@@ -1,2 +1,45 @@
+import AsyncStorage from "@react-native-async-storage/async-storage";
+
 export const ACCESS_TOKEN = 'access-token';
-export const USER_ID = 'access-token';
+export const USER_ID = 'USER_ID';
+export const USER_SETTING_TIMEZONE = 'user-setting-timezone';
+
+class StorageService {
+    async setAccessToken(token: string) {
+        await AsyncStorage.setItem(ACCESS_TOKEN, token);
+    }
+    
+    async getAccessToken() {
+        return await AsyncStorage.getItem(ACCESS_TOKEN);
+    }
+    
+    async setUserId(userId: string) {
+        await AsyncStorage.setItem(USER_ID, userId);
+    }
+    
+    async getUserId() {
+        return await AsyncStorage.getItem(USER_ID);
+    }
+    
+    async removeAccessToken() {
+        await AsyncStorage.removeItem(ACCESS_TOKEN);
+    }
+    
+    async removeUserId() {
+        await AsyncStorage.removeItem(USER_ID);
+    }
+
+    async setUserSettingTimezone(timezone: string) {
+        await AsyncStorage.setItem(USER_SETTING_TIMEZONE, timezone);
+    }
+
+    async getUserSettingTimezone() {
+        return await AsyncStorage.getItem(USER_SETTING_TIMEZONE);
+    }
+    
+    async clear() {
+        await AsyncStorage.clear();
+    }
+}
+
+export const storageService = new StorageService();

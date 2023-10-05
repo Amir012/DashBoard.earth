@@ -24,6 +24,7 @@ import {
 } from "modules/Program";
 import { LinearGradient } from "expo-linear-gradient";
 import { getClimateInterest } from "./constants/ClimateIntrestConstant";
+import { storageService } from "services/storage";
 interface Props {
   navigation: any;
   route: any;
@@ -101,7 +102,7 @@ const UserInterests: React.FC<Props> = ({ navigation, route }) => {
     });
     let selectedList = selectedItems.map((item: any) => item?.name);
     const climate_id: any = await AsyncStorage.getItem("climateId");
-    const user_Id: any = await AsyncStorage.getItem("USER_ID");
+    const user_Id: any = await storageService.getUserId();
 
     await AsyncStorage.setItem(
       "climiate_interest",
@@ -199,7 +200,7 @@ const UserInterests: React.FC<Props> = ({ navigation, route }) => {
               : LanguageTranslation("CLIMATE_SELECTORS_HEADER", language)}
           </Text>
           <Text
-            style={[userIntrestStyle.subHeading, { paddingHorizontal: 20 }]}
+            style={[userIntrestStyle.subHeading, { paddingHorizontal: 20, }]}
           >
             {Dictionary
               ? LanguageTranslation(

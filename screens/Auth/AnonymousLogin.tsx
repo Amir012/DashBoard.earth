@@ -1,9 +1,4 @@
-import {
-  Image,
-  ImageBackground,
-  Text,
-  View,
-} from "react-native";
+import { Image, ImageBackground, Text, View } from "react-native";
 import React, { useEffect, useState, useRef } from "react";
 import * as Localization from "expo-localization";
 import { TouchableOpacity } from "react-native-gesture-handler";
@@ -12,10 +7,12 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { LanguageTranslation } from "utils/LanguageData";
 import { useRecoilValue } from "recoil";
 import { LanguageData } from "services/state";
-import { analytics } from "services/analytics";
+import { analytics, analyticsService } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
 import global from "services/global";
 import Button from "components/Button";
+import { LinearGradient } from "expo-linear-gradient";
+import Colors from "constants/Colors";
 interface Props {
   navigation: any;
 }
@@ -63,15 +60,20 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
     Segment?.cio?.trackAnonymous({
       name: "get_started_clicked",
     });
-    navigation.navigate("UserInterests")
-  }
+    navigation.navigate("UserInterests");
+  };
 
   const handleSignIn = () => {
     analytics.track("onboarding_sign_in_clicked");
     Segment?.cio?.trackAnonymous({
-      name: "onboarding_sign_in_clicked"
+      name: "onboarding_sign_in_clicked",
     });
-    navigation.navigate("SignIn")
+    navigation.navigate("SignIn");
+  };
+
+  const handleJoinCompost = () => {
+    analyticsService.track({event: "splash_screen_MVP_CTA_clicked"});
+    navigation.navigate("BetaWelcomeScreen");
   }
 
   return (
@@ -88,39 +90,75 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
         <View>
           <View style={styles.textView}>
             <Text style={styles.WelcomeText}>
-              {LanguageTranslation("ONBOARDING_WELCOME_TITLE", language) ||
+              {LanguageTranslation("ENTRY_HEADER", language) ||
                 "Climate Solutions\n for Angelenos"}
             </Text>
-            <Text
-              style={styles.findText}
-              numberOfLines={3}
-            >
-              {LanguageTranslation("ONBOARDING_WELCOME_SUBTITLE", language) ||
+            <Text style={styles.findText} numberOfLines={3}>
+              {LanguageTranslation("ENTRY_SUBHEADER", language) ||
                 "Find local climate actions you can take to make LA cooler, greener, and more abundant."}
             </Text>
           </View>
         </View>
-        <View style={styles.getstarted_container}>
-          <Button
-            onPress={() => getStartedFun()}
-            style={styles.button_getStaeted}
-            label={LanguageTranslation("ONBOARDING_GET_STARTED", language)|| "Get Started"}
-          />
-          <TouchableOpacity style={styles.notLaFlow} onPress={()=>handleSignIn()}>
-            <Text style={styles.notLaText}>
-              {LanguageTranslation("ONBOARDING_LOG_IN", language) ||
-                "Already have an account? Login"}
-            </Text>
-          </TouchableOpacity>
-        </View>
         <View style={styles.bottomBackgroundLayera}>
-          <View
-            style={styles?.notLA}
-          >
-            <TouchableOpacity style={styles.notLaFlow} onPress={handleNonResident}>
-              <Text style={[styles.notLaText ,{textDecorationLine:'underline'}]}>
+          <View style={styles.getstarted_container}>
+            <LinearGradient
+              style={styles.button_getStaeted}
+              locations={[0, 0.7, 1]}
+              colors={[Colors.get_started_gradient_1, Colors.get_started_gradient_2,Colors.get_started_gradient_3]}
+              start={{ x: 0, y: 1 }}
+              end={{ x: 1, y: 0.5 }}
+            >
+              <TouchableOpacity
+                style={[styles.beta_button_1,{backgroundColor:"#FFFFFF"}]}
+                onPress={handleJoinCompost}
+              >
+                <View style={{flex:1,justifyContent:'center'}}>
+                <Text style={styles.getStarted_text_button}>
+                  {LanguageTranslation("ENTRY_JOIN_COMPOST", language) ||
+                    "Get Started"}
+                </Text>
+                </View>
+              </TouchableOpacity>
+            </LinearGradient>
+            <View style={{marginTop:10}}>
+            <TouchableOpacity
+                style={[styles.beta_button,{backgroundColor:'#FFFFBF76'}]}
+                onPress={getStartedFun}
+              >
+                <Text style={styles.explore_text}>
+                  {LanguageTranslation("ENTRY_CORE_APP", language) ||
+                    "Get Started"}
+                </Text>
+              </TouchableOpacity>
+            </View>
+            <View style={styles.notLaFlow}>
+              <Text style={styles.Login}>
                 {LanguageTranslation(
-                  "ONBOARDING_NOT_AN_LA_RESIDENT",
+                  "ENTRY_ALREADY_HAVE_AN_ACCOUNT",
+                  language
+                )}
+              </Text>
+              <TouchableOpacity onPress={() => handleSignIn()}>
+                <Text
+                  style={[styles.Login, { textDecorationLine: "underline" }]}
+                >
+                  {LanguageTranslation("ENTRY_LOG_IN", language) ||
+                    "Login"}
+                </Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+
+          <View style={styles?.notLA}>
+            <TouchableOpacity
+              style={styles.notLaFlow}
+              onPress={handleNonResident}
+            >
+              <Text
+                style={[styles.notLaText, { textDecorationLine: "underline" }]}
+              >
+                {LanguageTranslation(
+                  "ENTRY_NOT_AN_LA_RESIDENT",
                   language
                 ) || "Don't live in LA ?"}
               </Text>

@@ -3,6 +3,7 @@ let meTabClicked = false;
 let moreTabClicked = false;
 let allPathJoinedClicked = false;
 let pathLinkFollowed = false;
+let pathLinkFollowedForCustomerIO = false;
 let navigation_tap = "";
 let previous_screen = "home_tab";
 let onBoardingFlow = false;
@@ -14,8 +15,13 @@ let seeAll = false;
 let modal_previous_screen = "home_tab"
 let friend_referer = false;
 let afterAuth = false;
+let actionZoomInTimeout;
+let actionZoomOutTimeout;
 
+exports.actionZoomInTimeout = actionZoomInTimeout;
+exports.actionZoomOutTimeout = actionZoomOutTimeout;
 exports.friend_referer = friend_referer;
+exports.pathLinkFollowedForCustomerIO = pathLinkFollowedForCustomerIO;
 exports.deepLinkBackClick = deepLinkBackClick;
 exports.modal_previous_screen = modal_previous_screen;
 exports.seeAll = seeAll;

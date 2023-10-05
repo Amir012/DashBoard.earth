@@ -4,6 +4,11 @@ export default {
     fontFamily: "gilroy-bold",
     lineHeight: 26,
   },
+  gilory_24_line28: {
+    fontSize: 24,
+    fontFamily: "gilroy-bold",
+    lineHeight: 28.8,
+  },
   markDownH2: {
     fontSize: 20,
     fontFamily: "gilroy-bold",
@@ -14,13 +19,108 @@ export default {
     fontFamily: "gilroy-bold",
     lineHeight: 17,
   },
-  NotLA: {
+  gilorybold_14_line20: {
+    fontSize: 14,
+    fontFamily: "gilroy-bold",
+    lineHeight: 20,
+  },
+  gilorybold_32_line35: {
+    fontSize: 32,
+    fontFamily: "gilroy-bold",
+    lineHeight: 35.2,
+  },
+  Card_HeadingText: {
     fontSize: 16,
     fontFamily: "gilroy-bold",
+    lineHeight: 21,
+  },
+  giloryBold_16_line23: {
+    fontSize: 16,
+    fontFamily: "gilroy-bold",
+    lineHeight: 23,
+  },
+  giloryBold_16_line18: {
+    fontSize: 16,
+    fontFamily: "gilroy-bold",
+    lineHeight: 18,
+  },
+  bottomText: {
+    fontSize: 11,
+    fontFamily: "gilroy-bold",
+    lineHeight: 13,
+  },
+  gilroy_semibold:{
+    fontSize: 16,
+    fontFamily: "gilroy-semibold",
+    lineHeight: 20,
+  },
+  gilroy_bold_button:{
+    fontSize: 16,
+    fontFamily: "gilroy",
+    lineHeight: 20,
+  },
+  dropdownText_deading:{
+    fontSize: 18,
+    fontFamily: "gilroy-semibold",
+    lineHeight: 21.6,
+  },
+  gilroy_medium:{
+    fontSize: 16,
+    fontFamily: "gilroy-medium",
+    lineHeight: 22,
+  },
+  gilorymed_15_line21:{
+    fontSize: 15,
+    fontFamily: "gilroy-medium",
+    lineHeight: 21,
+  },
+  giloryMed_18_line_25:{
+    fontSize: 18,
+    fontFamily: "gilroy-medium",
+    lineHeight: 25.2,
+  },
+  gilroy_medium_line_height:{
+    fontSize: 14,
+    fontFamily: "gilroy-medium",
+    lineHeight: 17,
+  },
+  gilroy_medium_selected:{
+    fontSize: 14,
+    fontFamily: "gilroy-medium",
+    lineHeight: 21,
+  },
+  forget_passoword:{
+    fontSize: 12,
+    fontFamily: "gilroy-medium",
+    lineHeight: 16,
+  },
+  gilroy_medium_fork_heading:{
+    fontSize: 18,
+    fontFamily: "gilroy-medium",
+    lineHeight: 25,
+  },
+  gilorymed_18_line25:{
+    fontSize: 18,
+    fontFamily: "gilroy-medium",
+    lineHeight: 25.2,
+  },
+  gilroy_medium20:{
+    fontSize: 20,
+    fontFamily: "gilroy-medium",
+    lineHeight: 24,
+  },
+  NotLA: {
+    fontSize: 16,
+    fontFamily: "gilroy",
     lineHeight: 20,
   },
   markDownText: {
     fontSize: 16,
+    fontFamily: "Lato_400Regular",
+    lineHeight: 22,
+  },
+  LatoReg_18_line22: {
+    fontSize: 18,
     fontFamily: "Lato_400Regular",
     lineHeight: 22,
   },
@@ -115,6 +215,16 @@ export default {
     fontFamily: "gilroy-bold",
     lineHeight: 21,
   },
+  gilory28line23: {
+    fontSize: 28,
+    fontFamily: "gilroy-bold",
+    lineHeight: 23,
+  },
+  Neighborhood_heading: {
+    fontSize: 28,
+    fontFamily: "gilroy-bold",
+    lineHeight: 30,
+  },
   Actiontitles: {
     fontSize: 18,
     fontFamily: "gilroy-bold",
@@ -130,10 +240,80 @@ export default {
     fontFamily: "gilroy-bold",
     lineHeight: 16,
   },
+  Coompost_welcome_button: {
+    fontSize: 15,
+    fontFamily: "gilroy-bold",
+    lineHeight: 18,
+  },
   TagsText: {
     fontSize: 16,
     fontFamily: "Lato_400Regular",
     lineHeight: 17,
+  },
+  gilroy_semibold28:{
+    fontSize: 28,
+    fontFamily: "gilroy-semibold",
+    lineHeight: 33,
+  },
+  gilroysemi_28_line33:{
+    fontSize: 28,
+    fontFamily: "gilroy-semibold",
+    lineHeight: 33.6,
+  },
+  sprout_Text:{
+    fontSize: 14,
+    fontFamily: "gilroy-semibold",
+    lineHeight: 14,
+  },
+  Nice_work:{
+    fontSize: 32,
+    fontFamily: "gilroy-semibold",
+    lineHeight: 41,
+  },
+  Horizontal_text:{
+    fontSize: 20,
+    fontFamily: "gilroy-semibold",
+    lineHeight: 25,
+  },
+  gilroy_semibold_2:{
+    fontSize: 24,
+    fontFamily: "gilroy-semibold",
+    lineHeight: 28.6,
+  },
+  gilroysemi_24_line28:{
+    fontSize: 24,
+    fontFamily: "gilroy-semibold",
+    lineHeight: 28.8,
+  },
+  gilroy_semibold_1:{
+    fontSize: 18,
+    fontFamily: "gilroy-semibold",
+    lineHeight: 18,
+  },
+  gilroy_semibold_displayText:{
+    fontSize: 14,
+    fontFamily: "gilroy-semibold",
+    lineHeight: 20,
+  },
+  Beta_terms_condidtion:{
+    fontSize: 12,
+    fontFamily: "gilroy-medium",
+    lineHeight: 16,
+  },
+  gilroy_medium_3:{
+    fontSize: 18,
+    fontFamily: "gilroy-medium",
+    lineHeight: 21,
+  },
+  girlorymed_18_line22:{
+    fontSize: 18,
+    fontFamily: "gilroy-medium",
+    lineHeight: 22,
+  },
+  gilroy_medium2:{
+    fontSize: 16,
+    fontFamily: "gilroy-medium",
+    lineHeight: 16,
   },
   memberNumbers: {
     fontSize: 21,
@@ -173,6 +353,11 @@ export default {
     fontSize: 14,
     fontFamily: "Lato_700Bold",
     lineHeight: 16,
+  },
+  LatoReg_14_line17: {
+    fontSize: 14,
+    fontFamily: "Lato_400Regular",
+    lineHeight: 17,
   },
   Display: {
     fontSize: 64,
@@ -302,9 +487,9 @@ export default {
     lineHeight: 36,
   },
   Description: {
-    fontSize: 17,
+    fontSize: 18,
     fontFamily: "gilroy-bold",
-    lineHeight: 17,
+    lineHeight: 18,
   },
   HeadinglargeIndividual: {
     fontSize: 35,
@@ -320,6 +505,11 @@ export default {
     fontSize: 18,
     fontFamily: "Lato_700Bold",
     lineHeight: 25,
+  },
+  LatoBold_18_line22: {
+    fontSize: 18,
+    fontFamily: "Lato_700Bold",
+    lineHeight: 22,
   },
   continueButton: {
     fontSize: 20,

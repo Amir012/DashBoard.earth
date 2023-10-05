@@ -1,0 +1,464 @@
+import React, { useEffect, useState } from "react";
+import {
+  View,
+  Text,
+  ScrollView,
+  Image,
+  TouchableOpacity,
+  Animated,
+  Platform,
+  Pressable,
+} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+
+import { styles } from "./styles";
+import { useRecoilValue } from "recoil";
+import { LanguageTranslation } from "utils/LanguageData";
+import { LanguageData, LoggedInUserId } from "services/state";
+import CompostHeader from "components/CompostHeader";
+import Colors from "constants/Colors";
+import { LinearGradient } from "expo-linear-gradient";
+import Typography from "constants/Typography";
+import ImpactCard from "./Component/ImpactCard";
+import CompostImpactModal from "components/CompostImpactModal";
+import NeighboorhoodCard from "./Component/Neighborhood";
+import { analyticsService } from "services/analytics";
+import global from "../../../services/global";
+import SproutsCounterHeader from "components/SproutsCounterHeader";
+import CompostMemberAvatars from "components/CompostMemberAvatars";
+import { useMutation, useQuery } from "@apollo/client";
+import {
+  CREATE_COMPOST_UPDATE_USER_ACTION_WEEK,
+  CREATE_COMPOST_USER_ACTION,
+  CREATE_COMPOST_USER_ACTION_WEEK,
+  GET_COMPOST_ACTION_COMPLETEION_COUNT,
+  GET_COMPOST_TRACK_LIST,
+  UPDATE_COMPOST_USER_ACTION,
+} from "modules/Actions";
+import moment from "moment";
+import { ActivityIndicator } from "react-native-paper";
+
+import MenuIconHeader from "components/MenuIconHeader";
+import ImpactTab from "./Component/ImpactTab";
+import { apiClient2 } from "services/api";
+interface Props {
+  navigation: any;
+  route: any;
+}
+const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
+  const language = useRecoilValue(LanguageData);
+  const [selectedItem, setSelectedItem] = useState(null);
+  const [meTabModal, setMeTabModal] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [compostComplete, setCompostComplete] = useState(false);
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
+
+  const [createCompostUserActionWeek] = useMutation(
+    CREATE_COMPOST_USER_ACTION_WEEK
+  );
+  const [updateCompostUserActionWeek] = useMutation(
+    CREATE_COMPOST_UPDATE_USER_ACTION_WEEK
+  );
+  const [createCompostUserAction] = useMutation(CREATE_COMPOST_USER_ACTION);
+  const [updateCompostUserAction] = useMutation(UPDATE_COMPOST_USER_ACTION);
+
+  const [actionHeight] = useState(new Animated.Value(233));
+  const [actionWidth] = useState(new Animated.Value(233));
+  const [filteredData, setFilteredData] = useState([]);
+
+  const items = [
+    { id: 1, text: "HOME_INDIVIDUAL_IMPACT" },
+    { id: 2, text: "HOME_NEIGHBORHOOD_IMPACT" },
+    { id: 3, text: "HOME_LA_IMPACT" },
+  ];
+
+  const { data: compostTrack } = useQuery(GET_COMPOST_TRACK_LIST, {
+    variables: {
+      userId: loggedInUserId,
+      datatag: "compost-mvp",
+    },
+    fetchPolicy: "network-only",
+  });
+  const { data: compostCount,loading:compostLoading } = useQuery(GET_COMPOST_ACTION_COMPLETEION_COUNT, {
+    client:apiClient2,
+  });
+  useEffect(() => {
+    if (!compostLoading) {
+      let filteredDataCount:any = []; 
+      let indexCount = 0;
+      compostCount?.getCurrentActionWeek?.forEach((item:any) => {
+        if (indexCount <= 3 && item?.user?.profilePicture !== null) {
+          filteredDataCount.push({ ...item.user });
+          indexCount++;
+        }
+      });
+      setFilteredData(filteredDataCount);
+    }
+  }, [compostLoading, compostCount]);
+
+  function actionAnimateZoomIn(terminator: any) {
+    if (terminator) {
+      clearTimeout(global.actionZoomInTimeout);
+    } else {
+      Animated.timing(actionHeight, {
+        toValue: 253,
+        duration: 1500,
+        useNativeDriver: false,
+      }).start();
+      Animated.timing(actionWidth, {
+        toValue: 253,
+        duration: 1500,
+        useNativeDriver: false,
+      }).start();
+      global.actionZoomInTimeout = setTimeout(function () {
+        actionAnimateZoomOut(false);
+      }, 3000);
+    }
+  }
+
+  function actionAnimateZoomOut(terminator: any) {
+    if (terminator) {
+      clearTimeout(global.actionZoomOutTimeout);
+    } else {
+      Animated.timing(actionHeight, {
+        toValue: 233,
+        duration: 1500,
+        useNativeDriver: false,
+      }).start();
+      Animated.timing(actionWidth, {
+        toValue: 233,
+        duration: 1500,
+        useNativeDriver: false,
+      }).start();
+      global.actionZoomOutTimeout = setTimeout(function () {
+        actionAnimateZoomIn(false);
+      }, 3000);
+    }
+  }
+
+  useEffect(() => {
+    if (!compostComplete) {
+      actionAnimateZoomIn(false);
+    } else {
+      actionAnimateZoomOut(true);
+      actionAnimateZoomIn(true);
+    }
+  }, [compostComplete]);
+
+  useEffect(() => {
+    if (selectedItem === null) {
+      setSelectedItem(1);
+    }
+  }, []);
+
+  const handleItemClick = (itemId: any) => {
+    if (itemId === 1) {
+      analyticsService.track({
+        event: "MVP_homescreen_your_tab_clicked",
+        userId: loggedInUserId,
+      });
+    } else if (itemId === 2) {
+      analyticsService.track({
+        event: "MVP_homescreen_neighborhood_tab_clicked",
+        userId: loggedInUserId,
+      });
+    } else if (itemId === 3) {
+      analyticsService.track({
+        event: "MVP_homescreen_city_tab_clicked",
+        userId: loggedInUserId,
+      });
+    }
+    setSelectedItem(itemId);
+  };
+
+  const Close = () => {
+    setMeTabModal(false);
+  };
+
+  const handleCompostedAction = () => {
+    createAndUpdateCompostAction();
+    analyticsService.track({
+      event: "MVP_homescreen_log_action_clicked",
+      userId: loggedInUserId,
+    });
+    setMeTabModal(true);
+  };
+
+  useEffect(() => {
+    if (compostTrack?.tracks?.nodes?.length > 0) {
+      let currentDate = moment(new Date()).format("MM/DD/YYYY");
+      const actionCompletionDate = moment(
+        compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.action
+          ?.userActions?.nodes[0]?.actionCompleteDate
+      ).format("MM/DD/YYYY");
+      setCompostComplete(true);
+      if (
+        actionCompletionDate < currentDate ||
+        compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.action
+          ?.userActions?.nodes[0]?.actionCompleteDate === undefined
+      ) {
+        setCompostComplete(false);
+      }
+      setLoading(false);
+    }
+  }, [compostTrack]);
+
+  function getPreviousMonday() {
+    var date = new Date();
+    var day = date.getDay();
+    var prevMonday = new Date();
+    if (date.getDay() == 0) {
+      prevMonday.setDate(date.getDate() - 7);
+    } else {
+      prevMonday.setDate(date.getDate() - (day - 1));
+    }
+
+    return prevMonday;
+  }
+
+  const createAndUpdateCompostAction = () => {
+    createCompostUserAction({
+      variables: {
+        trackId: compostTrack?.tracks?.nodes[0]?.id,
+        userId: loggedInUserId,
+        actionId:
+          compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.actionId,
+      },
+    }).then((res) => {
+      if (res?.data?.createUserAction?.userAction?.id) {
+        let dateIs = moment(new Date()).format("MM/DD/YYYY");
+        if (
+          compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.action
+            ?.userActionWeeks?.nodes?.length <= 0
+        ) {
+          let dayIs = new Date().getDay();
+          dateIs = moment(getPreviousMonday()).format("MM/DD/YYYY");
+          if (dayIs == 1) {
+            dateIs = moment(new Date()).format("MM/DD/YYYY");
+          }
+          createCompostUserActionWeek({
+            variables: {
+              trackId: compostTrack?.tracks?.nodes[0]?.id,
+              userId: loggedInUserId,
+              actionWeeks: 1,
+              lastActionCompletionWeek: dateIs,
+              actionId:
+                compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]
+                  ?.actionId,
+            },
+          });
+        }
+        dateIs = moment(new Date()).format("MM/DD/YYYY");
+        updateCompostUserAction({
+          variables: {
+            userActionId: res?.data?.createUserAction?.userAction?.id,
+            actionCompleteDate: dateIs,
+          },
+          refetchQueries: [GET_COMPOST_TRACK_LIST],
+        }).then((res) => {
+          let lastActionWeekDate = new Date(
+            compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.action?.userActionWeeks?.nodes[0]?.lastActionCompletionWeek
+          );
+          let currentDate = new Date();
+          let diffDays = parseInt(
+            (currentDate - lastActionWeekDate) / (1000 * 60 * 60 * 24),
+            10
+          );
+          if (diffDays > 7) {
+            let dayIs = new Date().getDay();
+            let dateForMonday = moment(getPreviousMonday()).format(
+              "MM/DD/YYYY"
+            );
+            if (dayIs == 1) {
+              dateForMonday = moment(new Date()).format("MM/DD/YYYY");
+            }
+            let actionWeekIs = 0;
+            if (
+              compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.action
+                ?.userActionWeeks?.nodes[0]?.actionWeeks === null
+            ) {
+              actionWeekIs = 1;
+            } else {
+              actionWeekIs =
+                parseInt(
+                  compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.action
+                    ?.userActionWeeks?.nodes[0]?.actionWeeks
+                ) + 1;
+            }
+            updateCompostUserActionWeek({
+              variables: {
+                userActionWeekId:
+                  compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.action
+                    ?.userActionWeeks?.nodes[0]?.id,
+                actionWeek: actionWeekIs,
+                lastActionCompletionWeek: dateForMonday,
+              },
+              refetchQueries: [GET_COMPOST_TRACK_LIST],
+            });
+          }
+        });
+      }
+    });
+  };
+
+  const userActionWeeks: number | null =
+    compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.action
+      ?.userActionWeeks?.nodes[0]?.actionWeeks;
+  const handleNavigation = () => {
+    navigation.navigate("CompostHomeDrawer");
+  };
+  const PressableComponent = Platform.OS === 'android' ? Pressable : TouchableOpacity;
+  return (
+    <SafeAreaView style={styles.main_container_fork3}>
+      {loading ? (
+        <ActivityIndicator
+          color={Colors.boldGreenGround}
+          size="small"
+          style={{ flex: 1 }}
+        />
+      ) : (
+        <ScrollView
+          style={styles.mainScrollView}
+          showsVerticalScrollIndicator={false}
+        >
+          <CompostHeader
+            leftAction={<MenuIconHeader onPress={() => handleNavigation()} />}
+            rightAction={<SproutsCounterHeader />}
+          />
+          {compostComplete === false ? (
+            <>
+              <View style={styles.HomeContainer}>
+                <Text style={styles.featured}>
+                  {LanguageTranslation("HOME_HEADER", language) ||
+                    "Action for you in"}
+                </Text>
+              </View>
+              <PressableComponent
+                style={styles.actionView}
+                onPress={handleCompostedAction}
+              >
+                <Animated.View
+                  style={[
+                    styles.animatedView,
+                    {
+                      width: actionWidth,
+                      height: actionHeight,
+                    },
+                  ]}
+                >
+                  <LinearGradient
+                    style={styles.gradient}
+                    locations={[0, 0.7]}
+                    colors={[Colors.login_gradient, Colors.gradeintColor]}
+                    start={{ x: 0.5, y: 0.9 }}
+                    end={{ x: 0.5, y: 0.1 }}
+                  ></LinearGradient>
+                </Animated.View>
+                <TouchableOpacity
+                  style={styles.IconPress}
+                  onPress={handleCompostedAction}
+                >
+                  <View style={styles.IconView}>
+                    <Image
+                      style={styles.addIcon}
+                      source={require("../../../assets/images/PlusCircle.png")}
+                    />
+                    <Text style={styles.graident_text}>
+                      {LanguageTranslation("HOME_BUTTON", language)}
+                    </Text>
+                  </View>
+                </TouchableOpacity>
+              </PressableComponent>
+              <View style={styles.weeklyLoggedText}>
+                <View style={styles.weeklyLoggedText}>
+                  <CompostMemberAvatars
+                    members={filteredData}
+                    totalMembers={compostCount?.getCurrentActionWeek?.length}
+                    imageSize={24}
+                    imageRadius={30}
+                    descriptionStyle={[
+                      Typography.Beta_terms_condidtion,
+                      ,
+                      {
+                        color: Colors.primaryGround900,
+                        opacity: 0.6,
+                      },
+                    ]}
+                  />
+                  <Text style={styles.component_text}>
+                    {LanguageTranslation("HOME_SOCIAL_COUNTER", language)}
+                  </Text>
+                </View>
+              </View>
+            </>
+          ) : null}
+          <View>
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              style={[styles.scrollView]}
+            >
+              <View
+                style={{
+                  paddingEnd: 22,
+                  paddingStart: 10,
+                  flexDirection: "row",
+                }}
+              >
+                {items.map((item) => (
+                  <TouchableOpacity
+                    key={item.id}
+                    onPress={() => handleItemClick(item.id)}
+                    style={[
+                      styles.item,
+                      selectedItem === item.id && styles.selectedItem,
+                      { paddingRight: item?.id === 3 ? 30 : 16 },
+                    ]}
+                  >
+                    <Text
+                      style={[
+                        styles.itemText,
+                        { opacity: selectedItem === item?.id ? 1 : 0.5 },
+                      ]}
+                    >
+                      {LanguageTranslation(item.text, language)}
+                    </Text>
+                  </TouchableOpacity>
+                ))}
+              </View>
+            </ScrollView>
+            <View style={styles.underline}></View>
+          </View>
+          <View style={{ marginVertical: 10 }}>
+            {compostComplete === false && selectedItem === 1 ? (
+              <>
+                <ImpactCard
+                  title={"HOME_YOUR_IMPACT_EMPTY_STATE_HEADER"}
+                  text={"HOME_YOUR_IMPACT_EMPTY_STATE_BODY"}
+                  image={require("../../../assets/images/PottedPlant.png")}
+                />
+              </>
+            ) : selectedItem === 1 ? (
+              <View>
+                {userActionWeeks ? (
+                  <ImpactTab userActionWeek={userActionWeeks} />
+                ) : null}
+              </View>
+            ) : selectedItem === 2 ? (
+              <NeighboorhoodCard />
+            ) : null}
+          </View>
+        </ScrollView>
+      )}
+      <CompostImpactModal
+        hide={() => Close()}
+        isVisible={meTabModal}
+        onButtonPress={(value: any) => {
+          setCompostComplete(value);
+          setMeTabModal(false);
+        }}
+      />
+    </SafeAreaView>
+  );
+};
+export default CompostHomeScreen;
