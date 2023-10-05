@@ -125,7 +125,7 @@ const YesForkScreen_3: React.FC<Props> = ({ navigation, route }) => {
           />
         </View>
         <View style={{ flex: 1, marginTop: 10 }}>
-          <Text style={[styles.fork_body_3, styles.main_text]}>
+          <Text style={[styles.fork_body_3, styles.main_text_fork2]}>
             {LanguageTranslation("ONBOARDING_NO_3_HEADER", language)}
           </Text>
           <View style={styles.margin}>

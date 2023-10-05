@@ -117,7 +117,7 @@ const BetaWelcomeScreen: React.FC<Props> = ({ navigation }) => {
             </View>
           </View>
         ))}
-        <View style={{ marginBottom: 40 }}></View>
+        <View style={{ marginBottom: 46 }}></View>
         <View style={[styles.termsCondition_view,{justifyContent:'center'}]}>
           <View style={styles.get_started}>
               <TouchableOpacity

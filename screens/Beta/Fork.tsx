@@ -64,7 +64,7 @@ const Fork: React.FC<Props> = ({ navigation }) => {
         <Text style={[styles.list_text_fork_heading, styles.main_text]}>
           {LanguageTranslation("FORK_HEADER", language)}
         </Text>
-        <Text style={[styles.fork_body, styles.main_text]}>
+        <Text style={[styles.fork_body_main, styles.main_text]}>
           {LanguageTranslation("FORK_BODY", language)}
         </Text>
       </View>

@@ -4,6 +4,11 @@ export default {
     fontFamily: "gilroy-bold",
     lineHeight: 26,
   },
+  gilory_24_line28: {
+    fontSize: 24,
+    fontFamily: "gilroy-bold",
+    lineHeight: 28.8,
+  },
   markDownH2: {
     fontSize: 20,
     fontFamily: "gilroy-bold",
@@ -13,6 +18,11 @@ export default {
     fontSize: 14,
     fontFamily: "gilroy-bold",
     lineHeight: 17,
+  },
+  gilorybold_14_line20: {
+    fontSize: 14,
+    fontFamily: "gilroy-bold",
+    lineHeight: 20,
   },
   gilorybold_32_line35: {
     fontSize: 32,
@@ -52,7 +62,7 @@ export default {
   dropdownText_deading:{
     fontSize: 18,
     fontFamily: "gilroy-semibold",
-    lineHeight: 21,
+    lineHeight: 21.6,
   },
   gilroy_medium:{
     fontSize: 16,
@@ -67,7 +77,7 @@ export default {
   giloryMed_18_line_25:{
     fontSize: 18,
     fontFamily: "gilroy-medium",
-    lineHeight: 25,
+    lineHeight: 25.2,
   },
   gilroy_medium_line_height:{
     fontSize: 14,
@@ -88,6 +98,11 @@ export default {
     fontSize: 18,
     fontFamily: "gilroy-medium",
     lineHeight: 25,
+  },
+  gilorymed_18_line25:{
+    fontSize: 18,
+    fontFamily: "gilroy-medium",
+    lineHeight: 25.2,
   },
   gilroy_medium20:{
     fontSize: 20,
@@ -240,6 +255,11 @@ export default {
     fontFamily: "gilroy-semibold",
     lineHeight: 33,
   },
+  gilroysemi_28_line33:{
+    fontSize: 28,
+    fontFamily: "gilroy-semibold",
+    lineHeight: 33.6,
+  },
   sprout_Text:{
     fontSize: 14,
     fontFamily: "gilroy-semibold",
@@ -259,6 +279,11 @@ export default {
     fontSize: 24,
     fontFamily: "gilroy-semibold",
     lineHeight: 28.6,
+  },
+  gilroysemi_24_line28:{
+    fontSize: 24,
+    fontFamily: "gilroy-semibold",
+    lineHeight: 28.8,
   },
   gilroy_semibold_1:{
     fontSize: 18,
