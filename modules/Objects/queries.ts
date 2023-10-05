@@ -349,3 +349,16 @@ export const GET_USER_ACTION_COUNT = gql`
     }
   }
 `;
+
+export const GET_IMPACT_BY_TAG = gql`
+query getImpactsByTag($tags: [String!]) {
+  impacts(filter: { dataTags: { overlaps: $tags } }) {
+    nodes {
+      id
+      name
+      image
+      icon
+      dataTags
+    }
+  }
+}`;

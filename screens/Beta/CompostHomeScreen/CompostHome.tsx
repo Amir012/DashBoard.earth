@@ -36,6 +36,7 @@ import moment from "moment";
 import { ActivityIndicator } from "react-native-paper";
 
 import MenuIconHeader from "components/MenuIconHeader";
+import ImpactTab from "./Component/ImpactTab";
 interface Props {
   navigation: any;
   route: any;
@@ -301,6 +302,10 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       }
     });
   };
+
+  const userActionWeeks: number | null =
+    compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.action
+      ?.userActionWeeks?.nodes[0]?.actionWeeks;
   const handleNavigation = () => {
     navigation.navigate("CompostHomeDrawer");
   };
@@ -427,33 +432,18 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
           </View>
           <View style={{ marginVertical: 10 }}>
             {compostComplete === false && selectedItem === 1 ? (
-              <ImpactCard
-                title={"HOME_YOUR_IMPACT_EMPTY_STATE_HEADER"}
-                text={"HOME_YOUR_IMPACT_EMPTY_STATE_BODY"}
-                image={require("../../../assets/images/PottedPlant.png")}
-              />
+              <>
+                <ImpactCard
+                  title={"HOME_YOUR_IMPACT_EMPTY_STATE_HEADER"}
+                  text={"HOME_YOUR_IMPACT_EMPTY_STATE_BODY"}
+                  image={require("../../../assets/images/PottedPlant.png")}
+                />
+              </>
             ) : selectedItem === 1 ? (
               <View>
-                <ImpactCard
-                  title={
-                    "You’re on track to divert 6lbs of waste from the LA landfill this week."
-                  }
-                  text={"That’s the size of a Sri Lankan parakeet!"}
-                  image={require("../../../assets/images/Parrot.png")}
-                  ImageStyle={styles.main_image}
-                  selectedItem={selectedItem}
-                />
-                <ImpactCard
-                  title={
-                    "You’re on track to preventing 3.5 lbs of C02e emissions from entering the "
-                  }
-                  text={
-                    "That’s like keeping a gas car off the road for 4.1 miles."
-                  }
-                  image={require("../../../assets/images/CarIcon.png")}
-                  selectedItem={selectedItem}
-                  ImageStyle={styles.main_image_2}
-                />
+                {userActionWeeks ? (
+                  <ImpactTab userActionWeek={userActionWeeks} />
+                ) : null}
               </View>
             ) : selectedItem === 2 ? (
               <NeighboorhoodCard />
