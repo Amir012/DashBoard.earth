@@ -31,6 +31,7 @@ import {
   CREATE_COMPOST_UPDATE_USER_ACTION_WEEK,
   CREATE_COMPOST_USER_ACTION,
   CREATE_COMPOST_USER_ACTION_WEEK,
+  GET_COMPOST_ACTION_COMPLETEION_COUNT,
   GET_COMPOST_TRACK_LIST,
   UPDATE_COMPOST_USER_ACTION,
 } from "modules/Actions";
@@ -39,6 +40,7 @@ import { ActivityIndicator } from "react-native-paper";
 
 import MenuIconHeader from "components/MenuIconHeader";
 import ImpactTab from "./Component/ImpactTab";
+import { apiClient2 } from "services/api";
 interface Props {
   navigation: any;
   route: any;
@@ -62,6 +64,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const [actionHeight] = useState(new Animated.Value(233));
   const [actionWidth] = useState(new Animated.Value(233));
+  const [filteredData, setFilteredData] = useState([]);
 
   const items = [
     { id: 1, text: "HOME_INDIVIDUAL_IMPACT" },
@@ -76,6 +79,22 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     },
     fetchPolicy: "network-only",
   });
+  const { data: compostCount,loading:compostLoading } = useQuery(GET_COMPOST_ACTION_COMPLETEION_COUNT, {
+    client:apiClient2,
+  });
+  useEffect(() => {
+    if (!compostLoading) {
+      let filteredDataCount:any = []; 
+      let indexCount = 0;
+      compostCount?.getCurrentActionWeek?.forEach((item:any) => {
+        if (indexCount <= 3 && item?.user?.profilePicture !== null) {
+          filteredDataCount.push({ ...item.user });
+          indexCount++;
+        }
+      });
+      setFilteredData(filteredDataCount);
+    }
+  }, [compostLoading, compostCount]);
 
   function actionAnimateZoomIn(terminator: any) {
     if (terminator) {
@@ -125,29 +144,6 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       actionAnimateZoomIn(true);
     }
   }, [compostComplete]);
-
-  const value = [
-    {
-      __typename: "User",
-      displayName: "Roxanne C",
-      profilePicture: {
-        url: "https://dbe-launchql.s3.us-west-2.amazonaws.com/m5i1t2hnip-picture-1689820854759",
-        mime: "image/jpeg",
-        filename: "picture-1689820854759",
-      },
-      id: "dc4aceb1-1144-4e63-7252-c5d1ec272090",
-    },
-    {
-      __typename: "User",
-      displayName: "Joris G",
-      profilePicture: {
-        url: "https://dbe-launchql.s3.us-west-2.amazonaws.com/aqe1xsio5i-screenshot-2023-06-26-at-13.43.01.png",
-        mime: "image/png",
-        filename: "Screenshot 2023-06-26 at 13.43.01.png",
-      },
-      id: "dc878de7-281a-4df1-e682-f30fb90baa9f",
-    },
-  ];
 
   useEffect(() => {
     if (selectedItem === null) {
@@ -376,8 +372,8 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
               <View style={styles.weeklyLoggedText}>
                 <View style={styles.weeklyLoggedText}>
                   <CompostMemberAvatars
-                    members={value}
-                    totalMembers={28}
+                    members={filteredData}
+                    totalMembers={compostCount?.getCurrentActionWeek?.length}
                     imageSize={24}
                     imageRadius={30}
                     descriptionStyle={[
