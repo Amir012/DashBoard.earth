@@ -22,7 +22,28 @@ export const CALENDAR_TASK = gql`
     }
   }
 `;
-
+export const GET_COMPOST_ACTION_COMPLETEION_COUNT=gql`
+query getCurrentActionWeek{
+  getCurrentActionWeek{
+    id
+    userId
+    actionId
+    trackId 
+    actionWeeks
+    lastActionCompletionWeek 
+    neighbourhood 
+    state
+    createdAt 
+    updatedAt 
+    createdBy 
+    updatedBy 
+    ownerId 
+    user{
+      displayName
+      profilePicture
+    }
+  }
+}`;
 export const GET_COMPOST_TRACK_LIST = gql`
 query getCompostTrackAndUserTracks($userId: UUID!,$datatag: [String]) {
   tracks(first: 1, filter: { dataTags: { contains: $datatag } }) {
