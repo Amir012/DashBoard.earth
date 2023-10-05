@@ -96,7 +96,7 @@ const CompostMemberAvatars: React.FC<Props> = ({
               descriptionStyle,
             ]}
           >
-            {hasMoreMembers && `${moreMembersCount} `}
+            {hasMoreMembers && `${totalMembers} `}
             {membersDescription}
           </TitleText>
         ) : (

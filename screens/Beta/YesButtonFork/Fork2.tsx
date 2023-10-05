@@ -80,12 +80,12 @@ const YesForkScreen_2: React.FC<Props> = ({ navigation, route }) => {
         />
       </View>
       <View style={{ flex: 1, marginTop: 10 }}>
-        <Text style={[styles.fork_body_2, styles.main_text]}>
+        <Text style={[styles.fork_body_2, styles.main_text_fork2]}>
           {data === "yes"
             ? LanguageTranslation("ONBOARDING_YES_2_BODY_P1", language)
             : LanguageTranslation("ONBOARDING_NO_BODY_1", language)}
         </Text>
-        <Text style={[styles.fork_body_2, styles.main_text]}>
+        <Text style={[styles.fork_body_2, styles.main_text_fork2]}>
           {data === "yes"
             ? LanguageTranslation("ONBOARDING_YES_2_BODY_P2", language)
             : LanguageTranslation("ONBOARDING_NO_BODY_2", language)}
