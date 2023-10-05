@@ -727,10 +727,18 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
         if (userInfo === "defaultUser" && userInfo) {
           return;
         } else {
-          if (Platform.OS === "android") {
-            let permission: any = await Notifications?.getPermissionsAsync();
-            if (permission !== "granted") {
+          if(Platform.OS === 'android'){
+            let permission = await Notifications.getPermissionsAsync();
+            if (permission.status !== 'granted') {
+              // This will be meaningless until this issue is fixed by Expo team
+              // But we can leave it as it is because it will be fixed eventually/hopefully.
+              // https://github.com/expo/expo/issues/19735
+              permission = await Notifications.requestPermissionsAsync();
+            }
+            if (permission.status !== 'granted') {
               setNotificationModal(true);
+            } else {
+              pushDeviceToken(permission)
             }
           } else {
             notificationPrompt();
