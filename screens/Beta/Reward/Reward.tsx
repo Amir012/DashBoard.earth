@@ -1,18 +1,19 @@
 import React from "react";
 import { View, Text, TouchableOpacity, ScrollView, Image } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { styles } from "./styles";
-import { useRecoilValue } from "recoil";
-import { LanguageTranslation } from "utils/LanguageData";
 import { LanguageData, LoggedInUserId } from "services/state";
+import { useRecoilValue } from "recoil";
+
+import { styles } from "./styles";
+import { LanguageTranslation } from "utils/LanguageData";
 import Checkbox from "../../../assets/svg/Checkbox.svg";
-import List from "../../../assets/svg/List.svg";
 import CompostHeader from "components/CompostHeader";
 import { openUrlWithBrowser } from "utils/url";
 import { prizeURI } from "services/links";
 import { analyticsService } from "services/analytics";
 import MenuIconHeader from "components/MenuIconHeader";
 import SproutsCounterHeader from "components/SproutsCounterHeader";
+import InviteUsers from "../../../components/InviteUsers";
 
 interface Props {
   navigation: any;
@@ -54,7 +55,7 @@ const Reward: React.FC<Props> = ({ navigation, route }) => {
     <SafeAreaView style={styles.containerScreen}>
       <ScrollView showsVerticalScrollIndicator={false}>
         <CompostHeader
-          leftAction={<MenuIconHeader onPress={() => {}}/>}
+          leftAction={<MenuIconHeader onPress={() => {}} />}
           rightAction={<SproutsCounterHeader />}
         />
         <View style={styles.containerContent}>
@@ -70,9 +71,11 @@ const Reward: React.FC<Props> = ({ navigation, route }) => {
             </Text>
           </View>
           <View style={styles.prize}>
-            <Text style={styles.textPrizeDescription}>
-              {LanguageTranslation("REWARDS_PRIZE_DESCRIPTION", language)}
-            </Text>
+            <View style={styles.containerPrize}>
+              <Text style={styles.textPrizeDescription}>
+                {LanguageTranslation("REWARDS_PRIZE_DESCRIPTION", language)}
+              </Text>
+            </View>
           </View>
           <View style={styles.containerBody}>
             <View style={styles.rowHeaderDescription}>
@@ -103,7 +106,20 @@ const Reward: React.FC<Props> = ({ navigation, route }) => {
             />
           </View>
           <View style={styles.invitePlaceholder}>
-            <Text>Invite a friend placeholder </Text>
+            <InviteUsers
+              buttonText={LanguageTranslation(
+                "COMPOST_MVP_INVITE_CTA",
+                language
+              )}
+              headerText={LanguageTranslation(
+                "COMPOST_MVP_INVITE_HEADER",
+                language
+              )}
+              subHeaderText={LanguageTranslation(
+                "COMPOST_MVP_INVITE_BODY",
+                language
+              )}
+            />
           </View>
         </View>
       </ScrollView>

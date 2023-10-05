@@ -55,9 +55,17 @@ export const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: Colors.warmNeutralGround,
   },
+  list_text_fork_1:{
+    color:Colors.primaryGround900,
+    ...Typography.giloryMed_18_line_25,
+  },
   list_text: {
     ...Typography.gilroy_medium,
     color:Colors.primaryGround900
+  },
+  welcome_detail_text:{
+    ...Typography.gilorymed_15_line21,
+    color:Colors.primaryGround900,
   },
   termsCondition_view: {
     flex: 1,
@@ -76,25 +84,25 @@ export const styles = StyleSheet.create({
     justifyContent:'center'
   },
   list_text_fork_heading: {
-    ...Typography.gilroy_medium_fork_heading,
+    ...Typography.gilorymed_18_line25,
     color:Colors.primaryGround900
   },
   progrssBar: { justifyContent: "center", paddingLeft: "7%", flex: 1 },
   ForkImage: { height: 183, width: "100%", borderRadius: 12 },
   next_Icon: { flex: 1,height:64,width:64, justifyContent: "center",alignItems:'center' },
-  fork_body: {
+  fork_body_main: {
     height: 170,
     width: "100%",
-    ...Typography.gilroy_semibold28,
-    color:Colors.primaryGround900
+    ...Typography.gilroysemi_28_line33,
+    color:Colors.primaryGround900,
   },
   fork_body_3: {
     width: "100%",
-    ...Typography.gilroy_semibold28,
+    ...Typography.gilroysemi_28_line33,
     color:Colors.primaryGround900
   },
   fork_body_2: {
-    ...Typography.gilroy_semibold_2,
+    ...Typography.gilroysemi_24_line28,
     paddingRight: 10,
     color:Colors.primaryGround900
   },
@@ -105,7 +113,7 @@ export const styles = StyleSheet.create({
   },
   textDisplay_1: {
     marginTop:5,
-    ...Typography.markDownH3,
+    ...Typography.gilorybold_14_line20,
     color:Colors.primaryGround900
   },
   textDisplay_2: {
@@ -175,6 +183,10 @@ export const styles = StyleSheet.create({
   },
   beta_button_text: { ...Typography.Actiontitles,color:Colors.primaryGround900 },
   main_text: {
+    marginBottom: 8,
+    paddingRight: 15,
+  },
+  main_text_fork2: {
     marginBottom: 10,
     paddingRight: 15,
   },
@@ -201,6 +213,14 @@ export const styles = StyleSheet.create({
     justifyContent: "center",
     marginTop: 20,
     paddingHorizontal: "13%",
+  },
+  Or_container: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    marginTop: 30,
+    marginBottom:10,
+    paddingHorizontal: 20,
   },
   line: {
     flex: 1,
@@ -267,7 +287,7 @@ export const styles = StyleSheet.create({
     ...Typography.ButtonCopy,
     paddingLeft: 5,
   },
-  text_container: { flex: 1, justifyContent: "center",marginLeft:15, },
+  text_container: { flex: 1, justifyContent: "center",paddingHorizontal:15 },
   getStarted_text_beta: {
     color: Colors.white,
     ...Typography.Description,
@@ -458,13 +478,16 @@ export const styles = StyleSheet.create({
   textView: {
     marginTop: 41,
     paddingHorizontal: 20,
-    marginBottom: 32,
+    marginBottom: 22,
   },
   beta_welcome_header: {
-    ...Typography.markDownH1,
-
-    letterSpacing: 0.42,
-    paddingTop: 10,
+    marginTop: 10,
+    ...Typography.gilory_24_line28,
+    color: Colors.primaryGround900,
+  },
+  beta_welcome_header_2:{
+    marginTop:5,
+    ...Typography.gilory_24_line28,
     color: Colors.primaryGround900,
   },
   notLaflow:{

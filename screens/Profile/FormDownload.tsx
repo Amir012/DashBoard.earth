@@ -25,6 +25,7 @@ import CustomBackButton from "screens/youScreen/components/CustomBackButton";
 import moment from "moment";
 import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
+import { storageService } from "services/storage";
 
 const FormDownload: React.FC = () => {
   const userdata = useRecoilValue<any>(UserInfo);
@@ -43,7 +44,7 @@ const FormDownload: React.FC = () => {
 
   useEffect(() => {
     (async () => {
-      const userId: any = await AsyncStorage.getItem("USER_ID");
+      const userId: any = await storageService.getUserId();
       if (userId) {
         getFormUserAnswers({ variables: { userId } });
       }

@@ -46,7 +46,7 @@ import {
   CREATE_USER_LOCATION,
   GET_ORGANIZATION,
 } from "modules/Actions";
-import { ACCESS_TOKEN } from "services/storage";
+import { ACCESS_TOKEN, storageService } from "services/storage";
 import CustomeLoadingButton from "components/CustomeLoadingButton";
 import {
   ADD_USER_TO_PROGRAM,
@@ -70,6 +70,7 @@ import { EsTermsURI, termsURI } from "services/links";
 import { callBranchWithoutVariable } from "../Auth/component/BranchEvent";
 import { AppsFlyer } from "constants/AppsFlyer";
 import { analyticsService } from "services/analytics";
+import { useUserSettings } from "context/UserSettingsProvider";
 interface Props {
   navigation: any;
   route: any;
@@ -159,6 +160,7 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
       fetchPolicy: "no-cache",
     }
   );
+  const { syncTimezone } = useUserSettings();
 
   useEffect(() => {
     global.onBoardingNotification = true;
@@ -198,7 +200,7 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     (async () => {
-      let userID = await AsyncStorage.getItem("USER_ID");
+      let userID = await storageService.getUserId();
       if (userID) {
         setUserIdRecoil(userID);
         setUserId(userID);
@@ -278,9 +280,12 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
         if (socialLoginResponse) {
           getCompostTrackFun(userId);
         }
-        await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
-        await AsyncStorage.setItem("USER_ID", userId);
+        await storageService.setAccessToken(accessToken);
+        await storageService.setUserId(userId);
         await AsyncStorage.setItem("USER_EMAIL", email);
+
+        syncTimezone();
+
         client.writeQuery({
           query: USER_ID,
           data: { getCurrentUserId: userId },
@@ -407,14 +412,14 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const setAsyncIds = async (response: any) => {
-    await AsyncStorage.setItem(
-      ACCESS_TOKEN,
+    await storageService.setAccessToken(
       response?.data?.socialSignon?.result?.apitoken?.accessToken
     );
-    await AsyncStorage.setItem(
-      "USER_ID",
+    await storageService.setUserId(
       response?.data?.socialSignon?.result?.apitoken?.userId
     );
+
+    syncTimezone();
   };
 
   const getCompostTrackFun = (userId: any) => {
@@ -501,9 +506,12 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
         setUserId(userId);
         setUserIdRecoil(userId);
         setUserEmail(userEmail);
-        await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
-        await AsyncStorage.setItem("USER_ID", userId);
+        await storageService.setAccessToken(accessToken);
+        await storageService.setUserId(userId);
         await AsyncStorage.setItem("USER_EMAIL", userEmail);
+
+        syncTimezone();
+
         client.writeQuery({
           query: USER_ID,
           data: { getCurrentUserId: userId },

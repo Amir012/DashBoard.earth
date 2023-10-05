@@ -1,10 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import {
-  View,
-  Text,
-  TouchableOpacity,
-  Alert,
-} from "react-native";
+import { View, Text, TouchableOpacity, Alert } from "react-native";
 import Colors from "constants/Colors";
 import Button from "components/Button";
 import { useRecoilValue, useSetRecoilState } from "recoil";
@@ -19,22 +14,22 @@ import {
   LoggedInUserId,
 } from "../../services/state";
 import BetaInput from "components/BetaInput";
-import { useApolloClient, useLazyQuery, useMutation } from "@apollo/client";
+import { useLazyQuery, useMutation } from "@apollo/client";
 import {
   ADD_USER_TO_PROGRAM,
   GET_USER_JOINED_AND_COMPOST_TRACK,
   GET_USER_JOINED_TRACKS,
 } from "modules/Program";
 import {
-  CREATE_USER_SETTINGS_AND_PROFILE,
   CREATE_USER_SETTINGS_AND_PROFILE_FOR_COMPOST,
   REGISTER,
   RegisterResponse,
 } from "modules/Auth";
-import { ACCESS_TOKEN } from "services/storage";
+import { storageService } from "services/storage";
 import LoadingButton from "components/LoadinButton";
 import { analyticsService } from "services/analytics";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useUserSettings } from "context/UserSettingsProvider";
 interface Props {
   navigation: any;
   route: any;
@@ -44,8 +39,8 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
   const passwordRef = useRef<HTMLButtonElement>(null);
   const passwordConfirmRef = useRef<HTMLButtonElement>(null);
-  const [email, setEmail] = useState("sa4441028@gmail.com");
-  const [password, setPassword] = useState("aassddff");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [emailError, setEmailError] = useState<string | undefined>(undefined);
   const [passwordError, setPasswordError] = useState<string | undefined>(
     undefined
@@ -55,7 +50,7 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
   const setUserEmail = useSetRecoilState(LoggedInUserEmail);
   const firstNameRef = useRef<HTMLButtonElement>(null);
   const emailNameRef = useRef<HTMLButtonElement>(null);
-  const [firstName, setFirstName] = useState("Amir");
+  const [firstName, setFirstName] = useState("");
   const [loading, setLoading] = useState(false);
   const [disable, setDisable] = useState(false);
   const [firstNameError, setFirstNameError] = useState<string | undefined>(
@@ -77,6 +72,8 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
   const [createUserSettings] = useMutation<unknown>(
     CREATE_USER_SETTINGS_AND_PROFILE_FOR_COMPOST
   );
+
+  const { syncTimezone } = useUserSettings();
 
   useEffect(() => {
     const notFilled =
@@ -117,15 +114,15 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
               email,
               firstName,
             });
-  
+
             analyticsService.track({
               event: "onboarding_account_created",
               eventProperties: {
-                authentication_source: 'email',
+                authentication_source: "email",
               },
               userId,
             });
-      
+
             setUserEmail(email);
           }
         })();
@@ -150,9 +147,12 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
           setLoading(true);
           setUserID(userId);
           setUserId(userId);
-          await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
-          await AsyncStorage.setItem("USER_ID", userId);
+          await storageService.setAccessToken(accessToken);
+          await storageService.setUserId(userId);
           await AsyncStorage.setItem("USER_EMAIL", email);
+
+          syncTimezone();
+
           const displayName = `${firstName}`;
           await createUserSettings({
             variables: {
@@ -214,6 +214,7 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     if (compostTrack?.tracks?.nodes?.length > 0) {
+      console.log(compostTrack?.tracks?.nodes[0]?.id)
       const idExist = compostTrack?.userTracks?.nodes.find(
         (item: any) => compostTrack?.tracks?.nodes[0]?.id === item?.trackId
       );
@@ -255,7 +256,6 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
           value={email}
           ref={emailNameRef}
           onChangeText={setEmail}
-          autoFocus
           returnKeyType="next"
           onSubmitEditing={() => firstNameRef?.current?.focus()}
           textContentType="emailAddress"
@@ -292,21 +292,21 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
           textContentType="password"
         />
       </View>
-        {loading ? (
-          <LoadingButton containerStyle={styles.LaSignupButton} />
-        ) : (
-          <Button
-            style={styles.LaSignupButton}
-            labelStyle={[styles.LaSignupButtonText, Typography.ButtonCopy]}
-            type="primary"
-            label={LanguageTranslation(
-              "CREATE_AN_ACCOUNT_AGREE_TO_TERMS",
-              language
-            )}
-            onPress={handleNext}
-            disabled={disable}
-          />
-        )}
+      {loading ? (
+        <LoadingButton containerStyle={styles.LaSignupButton} />
+      ) : (
+        <Button
+          style={styles.LaSignupButton}
+          labelStyle={[styles.LaSignupButtonText, Typography.ButtonCopy]}
+          type="primary"
+          label={LanguageTranslation(
+            "CREATE_AN_ACCOUNT_AGREE_TO_TERMS",
+            language
+          )}
+          onPress={handleNext}
+          disabled={disable}
+        />
+      )}
     </View>
   );
 };
