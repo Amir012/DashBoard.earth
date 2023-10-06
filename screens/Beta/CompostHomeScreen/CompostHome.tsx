@@ -196,12 +196,19 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const renderSelectedTab = (
-    compostComplete: boolean,
     selectedIndex?: number
   ) => {
     switch (selectedIndex) {
       case 0:
-        if (compostComplete) {
+        if (userActionWeeks) {
+          return (
+            <View>
+              {userActionWeeks ? (
+                <ImpactTab userActionWeek={userActionWeeks} />
+              ) : null}
+            </View>
+          );
+        } else {
           return (
             <ImpactCard
               title={
@@ -212,14 +219,6 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
               ImageStyle={styles.main_image}
               selectedItem={selectedItem}
             />
-          );
-        } else {
-          return (
-            <View>
-              {userActionWeeks ? (
-                <ImpactTab userActionWeek={userActionWeeks} />
-              ) : null}
-            </View>
           );
         }
       case 1:
@@ -483,7 +482,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
             <View style={styles.underline}></View>
           </View>
           <View style={{ marginVertical: 10 }}>
-            {renderSelectedTab(compostComplete, selectedItem)}
+            {renderSelectedTab(selectedItem)}
           </View>
         </ScrollView>
       )}
