@@ -315,7 +315,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
             (currentDate - lastActionWeekDate) / (1000 * 60 * 60 * 24),
             10
           );
-          if (diffDays > 7) {
+          if (diffDays >= 7) {
             let dayIs = new Date().getDay();
             let dateForMonday = moment(getPreviousMonday()).format(
               "MM/DD/YYYY"
