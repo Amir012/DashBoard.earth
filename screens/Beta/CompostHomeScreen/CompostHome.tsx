@@ -72,9 +72,9 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const [filteredData, setFilteredData] = useState([]);
 
   const items = [
-    { id: 0, text: "HOME_INDIVIDUAL_IMPACT" },
-    { id: 1, text: "HOME_NEIGHBORHOOD_IMPACT" },
-    { id: 2, text: "HOME_LA_IMPACT" },
+    { id: 0, text: "HOME_YOUR_IMPACT_TAB" },
+    { id: 1, text: "HOME_NEIGHBORHOOD_TAB" },
+    { id: 2, text: "HOME_LA_TAB" },
   ];
 
   const { data: compostTrack } = useQuery(GET_COMPOST_TRACK_LIST, {
