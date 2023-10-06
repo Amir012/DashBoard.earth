@@ -9,16 +9,12 @@ import { styles } from "./styles";
 interface Props {
   isVisible: any;
   hide: any;
-  navigation: any;
   FirstModal?: any;
-  setCompostSwapModal?: any;
   allow?: any;
-  CompostSwap?: any;
   title?:any;
   text?:any;
   Cancel?:any;
   Continue?:any;
-  setCompostModal2?: any;
 }
 const LogoutCompostModal: React.FC<Props> = ({
   isVisible,
@@ -27,11 +23,7 @@ const LogoutCompostModal: React.FC<Props> = ({
   text,
   Cancel,
   Continue,
-  navigation,
   FirstModal,
-  CompostSwap,
-  setCompostSwapModal,
-  setCompostModal2,
   allow,
 }) => {
   const [anonymousUser, setanonymousUser] = useState<any>();
