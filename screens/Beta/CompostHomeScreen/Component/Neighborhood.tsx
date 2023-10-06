@@ -1,5 +1,5 @@
 import React from "react";
-import { View, Text, Image, TouchableOpacity } from "react-native";
+import { View, Text, Image } from "react-native";
 import { styles } from "../styles";
 import { useRecoilValue } from "recoil";
 import { LanguageTranslation } from "utils/LanguageData";
@@ -8,38 +8,6 @@ import InviteUsers from "components/InviteUsers";
 
 const NeighborhoodCard: React.FC = ({}) => {
   const language = useRecoilValue(LanguageData);
-  const value = [
-    {
-      __typename: "User",
-      displayName: "Roxanne C",
-      profilePicture: {
-        url: "https://dbe-launchql.s3.us-west-2.amazonaws.com/m5i1t2hnip-picture-1689820854759",
-        mime: "image/jpeg",
-        filename: "picture-1689820854759",
-      },
-      id: "dc4aceb1-1144-4e63-7252-c5d1ec272090",
-    },
-    {
-      __typename: "User",
-      displayName: "Joris G",
-      profilePicture: {
-        url: "https://dbe-launchql.s3.us-west-2.amazonaws.com/aqe1xsio5i-screenshot-2023-06-26-at-13.43.01.png",
-        mime: "image/png",
-        filename: "Screenshot 2023-06-26 at 13.43.01.png",
-      },
-      id: "dc878de7-281a-4df1-e682-f30fb90baa9f",
-    },
-    {
-      __typename: "User",
-      displayName: "Roxanne C",
-      profilePicture: {
-        url: "https://dbe-launchql.s3.us-west-2.amazonaws.com/m5i1t2hnip-picture-1689820854759",
-        mime: "image/jpeg",
-        filename: "picture-1689820854759",
-      },
-      id: "dc4aceb1-1144-4e63-7252-c5d1ec272090",
-    },
-  ];
   return (
     <View style={{ flex: 1 }}>
       <View style={styles.mainContainer}>
@@ -57,14 +25,13 @@ const NeighborhoodCard: React.FC = ({}) => {
             {LanguageTranslation(
               "NEIGHBORHOOD_UNDER_CONSTRUCTION_HEADER",
               language
-            ) || "This area is under construction"}
+            )}
           </Text>
           <Text style={styles.NeighborHood_text}>
             {LanguageTranslation(
               "NEIGHBORHOOD_UNDER_CONSTRUCTION_BODY",
               language
-            ) ||
-              "Dashboard.Earth is still experimenting on our Composting Experience. In the future, you’ll be able to see the impact that your neighborhood is having by composting. "}
+            )}
           </Text>
         </View>
       </View>
