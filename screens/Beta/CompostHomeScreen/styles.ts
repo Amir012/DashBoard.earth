@@ -17,7 +17,7 @@ export const styles = StyleSheet.create({
     width: 32,
   },
   title_text:{
-    ...Typography.gilorybold_32_line35,
+    ...Typography.giloryExtraBold_32_line35,
     color:Colors.primaryGround900,
     textAlign:'center',
     letterSpacing:0.25,

@@ -42,9 +42,7 @@ const LogoutCompostModal: React.FC<Props> = ({
       setanonymousUser(userInfo);
     })();
   }, [anonymousUser]);
-  const handleLogout = async () => {
-    allow();
-  };
+
   return (
     <Modal
       animationIn={FirstModal ? "fadeIn" : "bounceInUp"}
@@ -97,7 +95,7 @@ const LogoutCompostModal: React.FC<Props> = ({
           </TouchableOpacity>
           <TouchableOpacity
             style={styles.login_link_AnonymousUser_modal}
-            onPress={() => handleLogout()}
+            onPress={() => allow()}
           >
             {FirstModal ? (
                 <Text style={styles.logoutbutton}>
