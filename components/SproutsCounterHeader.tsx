@@ -12,6 +12,7 @@ const SproutsCounterHeader = () => {
   const language = useRecoilValue(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const { data: getUserActionCount } = useQuery(GET_USER_ACTION_COUNT, {
+    context: { clientName: 'customBE' },
     variables: { userId: loggedInUserId },
     fetchPolicy: "no-cache",
   });
