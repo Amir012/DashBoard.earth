@@ -1,5 +1,5 @@
 import React from "react";
-import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
+import { View, Text, TouchableOpacity, StyleSheet, Image } from "react-native";
 
 import Colors from "constants/Colors";
 import CompostMemberAvatars from "./CompostMemberAvatars";
@@ -10,46 +10,14 @@ import { sharingService } from "services/sharing";
 import { useQuery } from "@apollo/client";
 import { CURRENT_USER_DATA } from "modules/Auth";
 
-const value = [
-  {
-    __typename: "User",
-    displayName: "Roxanne C",
-    profilePicture: {
-      url: "https://dbe-launchql.s3.us-west-2.amazonaws.com/m5i1t2hnip-picture-1689820854759",
-      mime: "image/jpeg",
-      filename: "picture-1689820854759",
-    },
-    id: "dc4aceb1-1144-4e63-7252-c5d1ec272090",
-  },
-  {
-    __typename: "User",
-    displayName: "Joris G",
-    profilePicture: {
-      url: "https://dbe-launchql.s3.us-west-2.amazonaws.com/aqe1xsio5i-screenshot-2023-06-26-at-13.43.01.png",
-      mime: "image/png",
-      filename: "Screenshot 2023-06-26 at 13.43.01.png",
-    },
-    id: "dc878de7-281a-4df1-e682-f30fb90baa9f",
-  },
-  {
-    __typename: "User",
-    displayName: "Roxanne C",
-    profilePicture: {
-      url: "https://dbe-launchql.s3.us-west-2.amazonaws.com/m5i1t2hnip-picture-1689820854759",
-      mime: "image/jpeg",
-      filename: "picture-1689820854759",
-    },
-    id: "dc4aceb1-1144-4e63-7252-c5d1ec272090",
-  },
-];
-
 interface Props {
   headerText: string;
   subHeaderText: string;
   buttonText: string;
 }
 
-const inviteText = "I'm using Dashboard. Earth to earn rewards for composting. Together, our impact adds up! Will you join me?";
+const inviteText =
+  "I'm using Dashboard. Earth to earn rewards for composting. Together, our impact adds up! Will you join me?";
 
 const InviteUsers: React.FC<Props> = ({
   headerText,
@@ -74,12 +42,22 @@ const InviteUsers: React.FC<Props> = ({
   return (
     <View style={styles.container}>
       <View style={styles.content}>
-        <CompostMemberAvatars
-          members={value}
-          totalMembers={3}
-          imageSize={38}
-          imageRadius={30}
-        />
+        <View
+          style={styles.avatars}
+        >
+          <Image
+            source={require("../assets/images/TestAvatar3.png")}
+            style={[styles.avatar, {left: 0}]}
+          />
+          <Image
+            source={require("../assets/images/TestAvatar2.png")}
+            style={[styles.avatar, {left: 22}]}
+          />
+          <Image
+            source={require("../assets/images/TestAvatar1.png")}
+            style={[styles.avatar, {left: 44}]}
+          />
+        </View>
         <View style={styles.header}>
           <Text style={styles.headerText}>{headerText}</Text>
           <View style={styles.subHeader}>
@@ -100,9 +78,23 @@ export default InviteUsers;
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: "#F6F7F7",
     flexDirection: "row",
     borderRadius: 16,
+  },
+  avatars: {
+    flexDirection: "row",
+    width: 85,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  avatar: {
+    borderWidth: 3,
+    borderColor: Colors.white,
+    width: 38,
+    height: 38,
+    borderRadius: 30,
+    resizeMode: "cover",
+    position: "absolute",
   },
   content: { flex: 1, justifyContent: "center", alignItems: "center" },
   header: { marginTop: 27 },
