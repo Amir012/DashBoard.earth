@@ -74,6 +74,7 @@ const CompostSwap: React.FC<Props> = ({ navigation, route }) => {
         navigation={navigation}
         hide={() => setCompostSwapModal(false)}
         allow={() => { 
+          setCompostSwapModal(false)
           navigation.replace("Root", {
             screen: "Home",
             params: {

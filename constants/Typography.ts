@@ -29,6 +29,11 @@ export default {
     fontFamily: "gilroy-bold",
     lineHeight: 35.2,
   },
+  giloryExtraBold_32_line35: {
+    fontSize: 32,
+    fontFamily: "gilroy-extrabold",
+    lineHeight: 35.2,
+  },
   Card_HeadingText: {
     fontSize: 16,
     fontFamily: "gilroy-bold",
