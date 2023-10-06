@@ -340,13 +340,8 @@ export const GET_ALL_USER_IMPACTS = gql`
 `;
 
 export const GET_USER_ACTION_COUNT = gql`
-  query getUserActionCount($userId: UUID!) {
-    userActions(condition: { userId: $userId }) {
-      totalCount
-      nodes {
-        id
-      }
-    }
+  query {
+    getUserActionCount
   }
 `;
 

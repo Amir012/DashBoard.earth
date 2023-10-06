@@ -11,8 +11,8 @@ import { LanguageTranslation } from "utils/LanguageData";
 const SproutsCounterHeader = () => {
   const language = useRecoilValue(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
-  const { data: getUserActionCount } = useQuery(GET_USER_ACTION_COUNT, {
-    variables: { userId: loggedInUserId },
+  const { data: result } = useQuery(GET_USER_ACTION_COUNT, {
+    context: { clientName: 'customBE' },
     fetchPolicy: "no-cache",
   });
 
@@ -20,7 +20,7 @@ const SproutsCounterHeader = () => {
     <>
       <Plant />
       <Text style={styles.counter}>
-        {`${getUserActionCount?.userActions?.totalCount || 0} ${LanguageTranslation(
+        {`${result?.getUserActionCount || 0} ${LanguageTranslation(
           "REWARDS_POINT_COUNTER_1",
           language
         )}`}

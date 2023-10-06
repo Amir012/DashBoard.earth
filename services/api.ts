@@ -1,4 +1,4 @@
-import { ApolloClient, InMemoryCache, from } from "@apollo/client";
+import { ApolloClient, ApolloLink, InMemoryCache, from } from "@apollo/client";
 import { setContext } from "@apollo/client/link/context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { onError } from "@apollo/client/link/error";
@@ -69,12 +69,21 @@ const authLink = setContext(async (_, { headers, isPublic }) => {
   };
 });
 
+const directionalLink = ApolloLink.split(
+  (operation) => {
+    return operation.getContext().clientName === "customBE"
+  },
+  from([authLink, errorLink, httpLink_1]),
+  from([authLink, errorLink, httpLink]),
+);
+
 export const apiClient2 = new ApolloClient({
   link: from([authLink, errorLink, httpLink_1]),
   cache: new InMemoryCache(),
 });
+
 export const apiClient = new ApolloClient({
-  link: from([authLink, errorLink, httpLink]),
+  link: directionalLink,
   cache: new InMemoryCache({
     typePolicies: {
       ActionLocaleStrings: {
