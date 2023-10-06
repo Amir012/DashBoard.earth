@@ -332,7 +332,7 @@ export const styles = StyleSheet.create({
     width:122
   },
   compost_heading:{
-    width:"73%",
+    marginHorizontal: 65,
     paddingTop:20,
     paddingBottom:5,
     ...Typography.gilory28line23,
@@ -348,7 +348,7 @@ export const styles = StyleSheet.create({
   compost_heading_3:{
     width:"80%",
     paddingVertical:10,
-    ...Typography.giloryBold_16_line23,
+    ...Typography.giloryExtraBold_16_line23,
     textAlign:"center",
     color:Colors.primaryGround900
   },
@@ -363,7 +363,7 @@ export const styles = StyleSheet.create({
     justifyContent:'center'
   },
   compost_text:{
-    ...Typography.giloryBold_16_line18,
+    ...Typography.giloryExtraBold_16_line18,
     color:Colors.primaryGround900,
   }
 });
