@@ -95,7 +95,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       let filteredDataCount: any = [];
       let indexCount = 0;
       compostCount?.getCurrentActionWeek?.forEach((item: any) => {
-        if (indexCount <= 3 && item?.user?.profilePicture !== null) {
+        if (indexCount <= 2 && item?.user?.profilePicture !== null) {
           filteredDataCount.push({ ...item.user });
           indexCount++;
         }
@@ -379,12 +379,10 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
           />
           {compostComplete === false ? (
             <>
-              <View style={styles.HomeContainer}>
                 <Text style={styles.featured}>
                   {LanguageTranslation("HOME_HEADER", language) ||
                     "Action for you in"}
                 </Text>
-              </View>
               <PressableComponent
                 style={styles.actionView}
                 onPress={handleCompostedAction}
