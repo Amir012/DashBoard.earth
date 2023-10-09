@@ -22,6 +22,7 @@ import {
   DelaGothicOne,
 } from "@expo-google-fonts/lato";
 import { UserSettingsProvider } from "context/UserSettingsProvider";
+import { SproutsProvider } from "context/SproutsProvider";
 
 export default function App() {
   const isLoadingComplete = useCachedResources();
@@ -97,8 +98,10 @@ export default function App() {
             <ApolloProvider client={apiClient}>
               <RecoilRoot>
                 <UserSettingsProvider>
-                  <StatusBar style={"dark"} />
-                  <Navigation colorScheme={colorScheme} />
+                  <SproutsProvider>
+                    <StatusBar style={"dark"} />
+                    <Navigation colorScheme={colorScheme} />
+                  </SproutsProvider>
                 </UserSettingsProvider>
               </RecoilRoot>
             </ApolloProvider>
