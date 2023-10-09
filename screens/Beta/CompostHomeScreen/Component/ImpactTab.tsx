@@ -59,9 +59,15 @@ const ImpactTab: React.FC<Props> = ({ userActionWeek }) => {
     fetchPolicy: "no-cache",
   });
 
+  const impacts = dataTags?.map((tag) => {
+    return impactData?.impacts?.nodes.filter((impact: any) => {
+      return impact?.dataTags?.includes(tag);
+    });
+  }).flat();
+
   return (
     <View>
-      {impactData?.impacts?.nodes?.map((impact: any) => {
+      {impacts?.map((impact: any) => {
         if (impact?.image?.url) {
           return (
             <View
