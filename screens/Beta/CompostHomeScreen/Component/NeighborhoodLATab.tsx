@@ -2,6 +2,7 @@ import InviteUsers from "components/InviteUsers";
 import React from "react";
 import { View, Image, StyleSheet } from "react-native";
 import { useRecoilValue } from "recoil";
+import { analyticsService } from "services/analytics";
 import { LanguageData } from "services/state";
 import { LanguageTranslation } from "utils/LanguageData";
 
@@ -27,6 +28,9 @@ const NeighborhoodLATab: React.FC = ({}) => {
             "COMPOST_MVP_INVITE_BODY",
             language
           )}
+          onInvitePress={() => {
+            analyticsService.track({event: "MVP_city_tab_invite_clicked"});
+          }}
         />
       </View>
     </View>

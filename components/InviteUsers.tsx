@@ -14,6 +14,7 @@ interface Props {
   headerText: string;
   subHeaderText: string;
   buttonText: string;
+  onInvitePress?: () => void;
 }
 
 const inviteText =
@@ -23,6 +24,7 @@ const InviteUsers: React.FC<Props> = ({
   headerText,
   subHeaderText,
   buttonText,
+  onInvitePress,
 }) => {
   const { data: userData } = useQuery(CURRENT_USER_DATA, {
     fetchPolicy: "network-only",
@@ -30,6 +32,7 @@ const InviteUsers: React.FC<Props> = ({
   const loggedInUserId = useRecoilValue(LoggedInUserId);
 
   const onPress = async () => {
+    onInvitePress?.();
     const url = await branchService.getInviteUrl(loggedInUserId);
 
     sharingService.share(

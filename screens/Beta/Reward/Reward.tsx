@@ -121,6 +121,9 @@ const Reward: React.FC<Props> = ({ navigation, route }) => {
                 "COMPOST_MVP_INVITE_BODY",
                 language
               )}
+              onInvitePress={() => {
+                analyticsService.track({event: "MVP_rewards_tab_invite_clicked link"});
+              }}
             />
           </View>
         </View>
