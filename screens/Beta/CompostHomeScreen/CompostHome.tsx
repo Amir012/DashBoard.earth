@@ -11,11 +11,11 @@ import {
   Dimensions,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-
+import * as Notifications from "expo-notifications";
 import { styles } from "./styles";
 import { useRecoilValue } from "recoil";
 import { LanguageTranslation } from "utils/LanguageData";
-import { LanguageData, LoggedInUserId } from "services/state";
+import { LanguageData, LoggedInUserEmail, LoggedInUserId } from "services/state";
 import CompostHeader from "components/CompostHeader";
 import Colors from "constants/Colors";
 import { LinearGradient } from "expo-linear-gradient";
@@ -23,7 +23,7 @@ import Typography from "constants/Typography";
 import ImpactCard from "./Component/ImpactCard";
 import CompostImpactModal from "components/CompostImpactModal";
 import NeighborhoodCard from "./Component/Neighborhood";
-import { analyticsService } from "services/analytics";
+import { analytics, analyticsService } from "services/analytics";
 import global from "../../../services/global";
 import SproutsCounterHeader from "components/SproutsCounterHeader";
 import CompostMemberAvatars from "components/CompostMemberAvatars";
@@ -43,6 +43,12 @@ import MenuIconHeader from "components/MenuIconHeader";
 import ImpactTab from "./Component/ImpactTab";
 import { apiClient2 } from "services/api";
 import NeighborhoodLATab from "./Component/NeighborhoodLATab";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import LogoutModal from "components/LogoutModal";
+import { useSegment } from "hooks/useSegment";
+import { CustomerIO } from "customerio-reactnative";
+import LogRocket from "@logrocket/react-native";
+import { CURRENT_USER_DISPLAY_NAME } from "modules/Auth";
 
 interface Props {
   navigation: any;
@@ -57,13 +63,15 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const [compostComplete, setCompostComplete] = useState(false);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const scrollTabsRef = useRef<ScrollView>(null);
-
+  const [notificationModal, setNotificationModal] = useState(false);
+  const Segment = useSegment();
   const [createCompostUserActionWeek] = useMutation(
     CREATE_COMPOST_USER_ACTION_WEEK
   );
   const [updateCompostUserActionWeek] = useMutation(
     CREATE_COMPOST_UPDATE_USER_ACTION_WEEK
   );
+  const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
   const [createCompostUserAction] = useMutation(CREATE_COMPOST_USER_ACTION);
   const [updateCompostUserAction] = useMutation(UPDATE_COMPOST_USER_ACTION);
 
@@ -90,6 +98,138 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       client: apiClient2,
     }
   );
+  const { data: userData, loading: userDataLLoading } = useQuery(
+    CURRENT_USER_DISPLAY_NAME,
+    {
+      fetchPolicy: "no-cache",
+    }
+  );
+
+  useEffect(() => {
+    (async () => {
+      const userInfo = await AsyncStorage.getItem("USER_INFO");
+      if (global.onBoardingNotification === true) {
+        if (userInfo === "defaultUser" && userInfo) {
+          return;
+        } else {
+          if (Platform.OS === "android") {
+            let permission = await Notifications.getPermissionsAsync();
+            if (permission.status !== "granted") {
+              permission = await Notifications.requestPermissionsAsync();
+            }
+            if (permission.status !== "granted") {
+              setNotificationModal(true);
+            } else {
+              pushDeviceToken(permission);
+            }
+          } else {
+            notificationPrompt();
+          }
+        }
+      } else {
+        if (userData && !userDataLLoading) {
+          LogRocket.identify(loggedInUserId, {
+            name: userData?.getCurrentUser?.userSetting?.firstName,
+            email: loggedInUserEmail,
+          });
+        }
+      }
+    })();
+  }, [userData]);
+
+  useEffect(() => {
+    (async () => {
+      let permission = await Notifications?.getPermissionsAsync();
+      let asyncPermission = await AsyncStorage.getItem(
+        "notification_permission"
+      );
+      if (permission?.status === "granted" && asyncPermission !== "granted") {
+        await AsyncStorage.setItem(
+          "notification_permission",
+          permission?.status
+        );
+        pushDeviceToken(permission);
+      }
+    })();
+  }, []);
+
+  const notificationPrompt = async () => {
+    let permission: any;
+    global.onBoardingNotification = false;
+    try {
+      permission = await Notifications?.requestPermissionsAsync();
+      if (permission?.status !== "granted") {
+        await AsyncStorage.setItem(
+          "notification_permission",
+          permission?.status
+        );
+      }
+      pushDeviceToken(permission);
+    } catch (error) {}
+  };
+
+  const pushDeviceToken = async (permission: any) => {
+    let token: any = "";
+    let platform: any = Platform.OS;
+    if (permission?.status === "granted") {
+      analyticsService.track({
+        event: "notification_settings",
+        eventProperties: {
+          notifications_settings: "yes",
+        },
+        userId: loggedInUserId,
+      });
+      analytics.getPeople().set({ notifications_settings: "yes" });
+      Segment?.cio?.identify(loggedInUserId, {
+        notifications_settings: "yes",
+        email: loggedInUserEmail,
+      });
+    } else if (permission?.status === "denied") {
+      analyticsService.track({
+        event: "notification_settings",
+        eventProperties: {
+          notifications_settings: "no",
+        },
+        userId: loggedInUserId,
+      });
+
+      analytics.getPeople().set({ notifications_settings: "no" });
+      Segment?.cio?.identify(loggedInUserId, {
+        notifications_setting: "no",
+        email: loggedInUserEmail,
+      });
+    }
+
+    if (!__DEV__) {
+      try {
+        token = (await Notifications?.getDevicePushTokenAsync()).data;
+        if (token) {
+          if (permission?.status === "granted") {
+            CustomerIO.identify(loggedInUserEmail, {});
+            CustomerIO.registerDeviceToken(token);
+            Segment?.cio?.identify(loggedInUserId, {
+              push_token: token || "",
+              email: loggedInUserEmail,
+            });
+            analytics.getPeople().set({ push_token: token || "" });
+            if (token !== "") {
+              Segment?.cio?.addDevice(loggedInUserId, token, platform, {
+                primary: true,
+              });
+            }
+          } else if (permission?.status === "denied") {
+            Segment?.cio?.identify(loggedInUserId, {
+              push_token: token || "",
+              email: loggedInUserEmail,
+            });
+            analytics.getPeople().set({ push_token: token || "" });
+          }
+        }
+      } catch (error) {}
+    }
+  };
+
+
   useEffect(() => {
     if (!compostLoading) {
       let filteredDataCount: any = [];
@@ -492,6 +632,14 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
           setCompostComplete(value);
           setMeTabModal(false);
         }}
+      />
+      <LogoutModal
+        navigation={navigation}
+        hide={() => Close()}
+        allow={() => notificationPrompt()}
+        isVisible={notificationModal}
+        homeScreen={true}
+        setNotificationModal={setNotificationModal}
       />
     </SafeAreaView>
   );
