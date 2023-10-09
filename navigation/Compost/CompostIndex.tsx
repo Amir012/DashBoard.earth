@@ -5,7 +5,7 @@ import Colors from "constants/Colors";
 import { useRecoilValue } from "recoil";
 import { BottomTabParamList } from "../tabs/types";
 import HomeIcon from "../../assets/svg/HomeBeta.svg";
-import  HomeInProgress from "../../assets/svg/HomeIcon.svg";
+import HomeInProgress from "../../assets/svg/HomeIcon.svg";
 import Leaf from "../../assets/svg/Leaf.svg";
 import Trophy from "../../assets/svg/Reward.svg";
 import RewardSelected from "../../assets/svg/RewardSelected.svg";
@@ -13,7 +13,7 @@ import { LanguageTranslation } from "utils/LanguageData";
 import { LanguageData, LoggedInUserId } from "services/state";
 import { StyleSheet, Text, View } from "react-native";
 import Reward from "screens/Beta/Reward/Reward";
-import SelectedLeaf from '../../assets/svg/SelectedLeaf.svg'
+import SelectedLeaf from "../../assets/svg/SelectedLeaf.svg";
 import Typography from "constants/Typography";
 import { openUrlWithBrowser } from "utils/url";
 import { learnURI } from "services/links";
@@ -69,18 +69,15 @@ export default function CompostBottomTabNavigator({ navigation }) {
         <BottomTab.Screen
           name={"CompostHome"}
           component={DashboardNavigator}
-          listeners={({navigation}) => ({
+          listeners={({ navigation }) => ({
             tabPress: () => {
-              navigation.navigate("CompostHome")
+              navigation.navigate("CompostHome");
             },
           })}
           options={{
             tabBarLabel: ({ focused }) => (
               <Text
-                style={[
-                  { fontWeight: "700"  },
-                  styles.bottomSheetLabel,
-                ]}
+                style={[{ fontWeight: "700" }, styles.bottomSheetLabel]}
               >{`${
                 LanguageTranslation("NAVBAR_HOME_BUTTON", language) || "Home"
               }`}</Text>
@@ -100,38 +97,31 @@ export default function CompostBottomTabNavigator({ navigation }) {
           options={{
             tabBarLabel: ({ focused }) => (
               <Text
-                style={[
-                  { fontWeight: "700"  },
-                  styles.bottomSheetLabel,
-                ]}
-              >{`${
-                LanguageTranslation("", language) || "Learn"
-              }`}</Text>
+                style={[{ fontWeight: "700" }, styles.bottomSheetLabel]}
+              >{`${LanguageTranslation("", language) || "Learn"}`}</Text>
             ),
             tabBarHideOnKeyboard: true,
             headerShown: false,
             tabBarIcon: ({ focused }) =>
-              focused ? < SelectedLeaf/> : <Leaf />,
+              focused ? <SelectedLeaf /> : <Leaf />,
           }}
         />
         <BottomTab.Screen
-         name={"Reward"}
-         component={RewardNavigator}
-         listeners={({navigation}) => ({
-           tabPress: () => {
-             navigation.navigate("Reward")
-           },
-         })}
+          name={"Reward"}
+          component={RewardNavigator}
+          listeners={({ navigation }) => ({
+            tabPress: () => {
+              analyticsService.track({
+                event: "MVP_rewards_tab_clicked",
+              });
+              navigation.navigate("Reward");
+            },
+          })}
           options={{
             tabBarLabel: ({ focused }) => (
               <Text
-                style={[
-                  { fontWeight:  "700" },
-                  styles.bottomSheetLabel,
-                ]}
-              >{`${
-                LanguageTranslation("", language) || "Rewards"
-              }`}</Text>
+                style={[{ fontWeight: "700" }, styles.bottomSheetLabel]}
+              >{`${LanguageTranslation("", language) || "Rewards"}`}</Text>
             ),
             tabBarHideOnKeyboard: true,
             headerShown: false,
