@@ -22,7 +22,7 @@ interface Props {
   descriptionStyle?: any;
 }
 
-const AVATARS_DISPLAYED = 3;
+const AVATARS_DISPLAYED = 2;
 
 const CompostMemberAvatars: React.FC<Props> = ({
   members,
