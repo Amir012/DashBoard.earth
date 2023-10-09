@@ -517,7 +517,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
             leftAction={<MenuIconHeader onPress={() => handleNavigation()} />}
             rightAction={<SproutsCounterHeader />}
           />
-          {compostComplete === false ? (
+          {!compostComplete === false ? (
             <>
                 <Text style={styles.featured}>
                   {LanguageTranslation("HOME_HEADER", language) ||

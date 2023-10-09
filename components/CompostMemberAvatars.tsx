@@ -126,7 +126,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   image: {
-    borderWidth: 3,
+    borderWidth: 2,
     borderColor: Colors.white,
     borderRadius: 15,
     width: 30,
