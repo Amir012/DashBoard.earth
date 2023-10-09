@@ -19,6 +19,7 @@ import { openUrlWithBrowser } from "utils/url";
 import { learnURI } from "services/links";
 import { analyticsService } from "services/analytics";
 import DashboardNavigator from "./tab/dashboard";
+import RewardNavigator from "./tab/Reward";
 const BottomTab = createBottomTabNavigator<BottomTabParamList>();
 
 export default function CompostBottomTabNavigator({ navigation }) {
@@ -114,11 +115,13 @@ export default function CompostBottomTabNavigator({ navigation }) {
           }}
         />
         <BottomTab.Screen
-          name={"Reward"}
-          component={Reward}
-          listeners={() => ({
-            tabPress: handleRewards,
-          })}
+         name={"Reward"}
+         component={RewardNavigator}
+         listeners={({navigation}) => ({
+           tabPress: () => {
+             navigation.navigate("Reward")
+           },
+         })}
           options={{
             tabBarLabel: ({ focused }) => (
               <Text

@@ -50,12 +50,14 @@ const Reward: React.FC<Props> = ({ navigation, route }) => {
     });
     openUrlWithBrowser(prizeURI);
   };
-
+  const handleNavigation = () => {
+    navigation.navigate("CompostHomeDrawer");
+  };
   return (
     <SafeAreaView style={styles.containerScreen}>
       <ScrollView showsVerticalScrollIndicator={false}>
         <CompostHeader
-          leftAction={<MenuIconHeader onPress={() => {}} />}
+          leftAction={<MenuIconHeader onPress={() => handleNavigation()} />}
           rightAction={<SproutsCounterHeader />}
         />
         <View style={styles.containerContent}>
