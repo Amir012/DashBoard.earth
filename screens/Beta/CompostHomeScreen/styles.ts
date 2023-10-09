@@ -127,7 +127,7 @@ export const styles = StyleSheet.create({
     borderRadius: 150,
   },
   graident_text: {
-    ...Typography.gilroy_bold_button,
+    ...Typography.gilroyBold_16_line21,
     color:Colors.primaryGround900
   },
   weeklyLoggedText: {

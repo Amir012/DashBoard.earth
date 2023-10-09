@@ -69,10 +69,10 @@ export default {
     fontFamily: "gilroy-semibold",
     lineHeight: 20,
   },
-  gilroy_bold_button:{
+  gilroyBold_16_line21:{
     fontSize: 16,
-    fontFamily: "gilroy",
-    lineHeight: 20,
+    fontFamily: "gilroy-bold",
+    lineHeight: 21,
   },
   dropdownText_deading:{
     fontSize: 18,
