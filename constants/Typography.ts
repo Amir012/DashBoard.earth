@@ -371,7 +371,7 @@ export default {
   },
   LatoReg_14_line17: {
     fontSize: 14,
-    fontFamily: "Lato_400Regular",
+    fontFamily: "Lato-Medium",
     lineHeight: 17,
   },
   Display: {
