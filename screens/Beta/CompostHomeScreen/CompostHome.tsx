@@ -505,7 +505,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const PressableComponent =
     Platform.OS === "android" ? Pressable : TouchableOpacity;
   return (
-    <SafeAreaView style={styles.main_container_fork3}>
+    <SafeAreaView style={styles.main_container_fork3} edges={['top', 'left', 'right']}>
       {loading ? (
         <ActivityIndicator
           color={Colors.boldGreenGround}
