@@ -26,6 +26,7 @@ export default function useCachedResources() {
           'gilroy-extrabold': require('../assets/fonts/Gilroy-Extrabold.ttf'),
           'karla-bold': require('../assets/fonts/Karla-Bold.ttf'),
           'karla-regular': require('../assets/fonts/Karla-Regular.ttf'),
+          'Lato-Medium': require('../assets/fonts/Lato-Medium.ttf'),
           'DelaGothicOne-Regular': require('../assets/fonts/DelaGothicOne-Regular.ttf'),
         });
       } catch (e) {
