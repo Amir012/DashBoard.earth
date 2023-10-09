@@ -49,6 +49,7 @@ import { useSegment } from "hooks/useSegment";
 import { CustomerIO } from "customerio-reactnative";
 import LogRocket from "@logrocket/react-native";
 import { CURRENT_USER_DISPLAY_NAME } from "modules/Auth";
+import { useSprouts } from "context/SproutsProvider";
 
 interface Props {
   navigation: any;
@@ -78,7 +79,8 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const [actionHeight] = useState(new Animated.Value(233));
   const [actionWidth] = useState(new Animated.Value(233));
   const [filteredData, setFilteredData] = useState([]);
-
+  const { updateSprouts } = useSprouts();
+  
   const items = [
     { id: 0, text: "HOME_YOUR_IMPACT_TAB" },
     { id: 1, text: "HOME_NEIGHBORHOOD_TAB" },
@@ -326,12 +328,15 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     setMeTabModal(false);
   };
 
-  const handleCompostedAction = () => {
-    createAndUpdateCompostAction();
+  const handleCompostedAction = async () => {
+    await createAndUpdateCompostAction();
     analyticsService.track({
       event: "MVP_homescreen_log_action_clicked",
       userId: loggedInUserId,
     });
+
+    updateSprouts();
+
     setMeTabModal(true);
   };
 
@@ -406,8 +411,8 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     return prevMonday;
   }
 
-  const createAndUpdateCompostAction = () => {
-    createCompostUserAction({
+  const createAndUpdateCompostAction = async () => {
+    await createCompostUserAction({
       variables: {
         trackId: compostTrack?.tracks?.nodes[0]?.id,
         userId: loggedInUserId,
