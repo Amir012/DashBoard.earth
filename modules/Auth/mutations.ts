@@ -240,11 +240,13 @@ export const CREATE_USER_SETTINGS_AND_PROFILE_FOR_COMPOST = gql`
     $userId: UUID!
     $displayName: String!
     $firstName: String!
+    $lastName: String!
   ) {
     createUserSetting(
       input: {
         userSetting: {
           firstName: $firstName
+          lastName: $lastName
           userId: $userId
         }
       }

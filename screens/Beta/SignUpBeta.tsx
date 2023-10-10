@@ -1,5 +1,10 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { View, Text, TouchableOpacity, Alert } from "react-native";
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  Alert
+} from "react-native";
 import Colors from "constants/Colors";
 import Button from "components/Button";
 import { useRecoilValue, useSetRecoilState } from "recoil";
@@ -30,6 +35,7 @@ import LoadingButton from "components/LoadinButton";
 import { analyticsService } from "services/analytics";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useUserSettings } from "context/UserSettingsProvider";
+import { ScrollView } from "react-native-gesture-handler";
 interface Props {
   navigation: any;
   route: any;
@@ -49,11 +55,16 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
   const setUserID = useSetRecoilState(LoggedInUserId);
   const setUserEmail = useSetRecoilState(LoggedInUserEmail);
   const firstNameRef = useRef<HTMLButtonElement>(null);
+  const lastNameRef = useRef<HTMLButtonElement>(null);
   const emailNameRef = useRef<HTMLButtonElement>(null);
   const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
   const [loading, setLoading] = useState(false);
   const [disable, setDisable] = useState(false);
   const [firstNameError, setFirstNameError] = useState<string | undefined>(
+    undefined
+  );
+  const [lastNameError, setLastNameError] = useState<string | undefined>(
     undefined
   );
   const [createUserMembershipForComposttrack] =
@@ -84,6 +95,10 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
   const handleNext = useCallback(() => {
     if (!isNameValid(firstName)) {
       setFirstNameError("Name is too long");
+      return;
+    }
+    if (!isNameValid(lastName)) {
+      setLastNameError("Name is too long");
       return;
     }
     if (!isEmailValid(email)) {
@@ -152,13 +167,15 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
           await AsyncStorage.setItem("USER_EMAIL", email);
 
           syncTimezone();
-
-          const displayName = `${firstName}`;
+          const displayName = `${firstName} ${lastName
+            .charAt(0)
+            .toUpperCase()}`;
           await createUserSettings({
             variables: {
               userId,
               displayName,
               firstName,
+              lastName,
             },
           }).then(async (res: any) => {
             await AsyncStorage.setItem("COMPOST_MVP_LOGIN", "true");
@@ -214,7 +231,6 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     if (compostTrack?.tracks?.nodes?.length > 0) {
-      console.log(compostTrack?.tracks?.nodes[0]?.id)
       const idExist = compostTrack?.userTracks?.nodes.find(
         (item: any) => compostTrack?.tracks?.nodes[0]?.id === item?.trackId
       );
@@ -232,81 +248,106 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
 
   return (
     <View style={styles.main_container}>
-      <View style={{ marginVertical: "10%", flexDirection: "row" }}>
-        <View style={{ paddingHorizontal: 10 }}>
-          <TouchableOpacity
-            style={styles.back_button_touch}
-            onPress={() => navigation.goBack()}
-          >
-            <BackIcon />
-          </TouchableOpacity>
-        </View>
-      </View>
-      <Text style={styles.LaSignupTitle}>
-        {LanguageTranslation("SIGN_UP_EMAIL", language)}
-      </Text>
-      <View style={{ paddingVertical: 10 }}>
-        <BetaInput
-          errorContainer={{ marginLeft: 11 }}
-          placeholder={LanguageTranslation("SIGN_UP_ENTER_EMAIL", language)}
-          error={emailError}
-          inputStyle={styles.InputField}
-          outlineProp={Colors.primaryGround900}
-          colorProp={Colors.primaryGround900}
-          value={email}
-          ref={emailNameRef}
-          onChangeText={setEmail}
-          returnKeyType="next"
-          onSubmitEditing={() => firstNameRef?.current?.focus()}
-          textContentType="emailAddress"
-          keyboardType="email-address"
-          autoCapitalize="none"
-        />
-        <BetaInput
-          errorContainer={{ marginLeft: 11 }}
-          placeholder={LanguageTranslation("SIGN_UP_NAME", language)}
-          error={firstNameError}
-          ref={firstNameRef}
-          outlineProp={Colors.primaryGround900}
-          colorProp={Colors.primaryGround900}
-          value={firstName}
-          inputStyle={styles.InputField}
-          onChangeText={setFirstName}
-          returnKeyType="next"
-          onSubmitEditing={() => passwordRef?.current?.focus()}
-          textContentType="givenName"
-        />
-        <BetaInput
-          errorContainer={{ marginLeft: 11 }}
-          inputStyle={styles.InputField}
-          ref={passwordRef}
-          placeholder={LanguageTranslation("SIGN_UP_PASSWORD", language)}
-          error={passwordError}
-          outlineProp={Colors.primaryGround900}
-          colorProp={Colors.primaryGround900}
-          value={password}
-          onChangeText={setPassword}
-          returnKeyType="next"
-          onSubmitEditing={disable ? undefined : handleNext}
-          secureTextEntry={true}
-          textContentType="password"
-        />
-      </View>
-      {loading ? (
-        <LoadingButton containerStyle={styles.LaSignupButton} />
-      ) : (
-        <Button
-          style={styles.LaSignupButton}
-          labelStyle={[styles.LaSignupButtonText, Typography.ButtonCopy]}
-          type="primary"
-          label={LanguageTranslation(
-            "CREATE_AN_ACCOUNT_AGREE_TO_TERMS",
-            language
+      
+        <ScrollView
+          bounces={false}
+          showsVerticalScrollIndicator={false}
+          automaticallyAdjustKeyboardInsets={true}
+          alwaysBounceVertical={false}
+
+        >
+          <View style={{ marginVertical: "10%", flexDirection: "row" }}>
+            <View style={{ paddingHorizontal: 10 }}>
+              <TouchableOpacity
+                style={styles.back_button_touch}
+                onPress={() => navigation.goBack()}
+              >
+                <BackIcon />
+              </TouchableOpacity>
+            </View>
+          </View>
+          <Text style={styles.LaSignupTitle}>
+            {LanguageTranslation("SIGN_UP_EMAIL", language)}
+          </Text>
+          <View style={{ paddingVertical: 10 }}>
+          </View>
+
+            <BetaInput
+              errorContainer={{ marginLeft: 11 }}
+              placeholder={LanguageTranslation("SIGN_UP_ENTER_EMAIL", language)}
+              error={emailError}
+              inputStyle={styles.InputField}
+              outlineProp={Colors.primaryGround900}
+              colorProp={Colors.primaryGround900}
+              value={email}
+              ref={emailNameRef}
+              onChangeText={setEmail}
+              returnKeyType="next"
+              onSubmitEditing={() => firstNameRef?.current?.focus()}
+              textContentType="emailAddress"
+              keyboardType="email-address"
+              autoCapitalize="none"
+            />
+            <BetaInput
+              errorContainer={{ marginLeft: 11 }}
+              placeholder={LanguageTranslation("SIGN_UP_NAME", language)}
+              error={firstNameError}
+              ref={firstNameRef}
+              outlineProp={Colors.primaryGround900}
+              colorProp={Colors.primaryGround900}
+              value={firstName}
+              inputStyle={styles.InputField}
+              onChangeText={setFirstName}
+              returnKeyType="next"
+              onSubmitEditing={() => lastNameRef?.current?.focus()}
+              textContentType="givenName"
+            />
+            <BetaInput
+              errorContainer={{ marginLeft: 11 }}
+              placeholder={LanguageTranslation("SIGN_UP_NAME_LAST", language)}
+              error={lastNameError}
+              ref={lastNameRef}
+              outlineProp={Colors.primaryGround900}
+              colorProp={Colors.primaryGround900}
+              value={lastName}
+              inputStyle={styles.InputField}
+              onChangeText={setLastName}
+              returnKeyType="next"
+              onSubmitEditing={() => passwordRef?.current?.focus()}
+              textContentType="givenName"
+            />
+            <BetaInput
+              errorContainer={{ marginLeft: 11 }}
+              inputStyle={styles.InputField}
+              ref={passwordRef}
+              placeholder={LanguageTranslation("SIGN_UP_PASSWORD", language)}
+              error={passwordError}
+              outlineProp={Colors.primaryGround900}
+              colorProp={Colors.primaryGround900}
+              value={password}
+              onChangeText={setPassword}
+              returnKeyType="next"
+              onSubmitEditing={disable ? undefined : handleNext}
+              secureTextEntry={true}
+              textContentType="password"
+            />
+          {loading ? (
+            <LoadingButton containerStyle={styles.LaSignupButton} />
+          ) : (
+            <Button
+              style={styles.LaSignupButton}
+              labelStyle={[styles.LaSignupButtonText, Typography.ButtonCopy]}
+              type="primary"
+              label={LanguageTranslation(
+                "CREATE_AN_ACCOUNT_AGREE_TO_TERMS",
+                language
+              )}
+              onPress={handleNext}
+              disabled={disable}
+            />
           )}
-          onPress={handleNext}
-          disabled={disable}
-        />
-      )}
+        </ScrollView>
+
     </View>
   );
 };
