@@ -3,7 +3,9 @@ import {
   View,
   Text,
   TouchableOpacity,
-  Alert
+  Alert,
+  KeyboardAvoidingView,
+  Platform
 } from "react-native";
 import Colors from "constants/Colors";
 import Button from "components/Button";
@@ -247,14 +249,15 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
   }, [compostTrack]);
 
   return (
-    <View style={styles.main_container}>
-      
+    <View style={styles.mainContainer}>
+      <KeyboardAvoidingView
+        style={{ flex: 1 }}
+        behavior={Platform.OS === "ios" ? "padding" : undefined}
+      >
         <ScrollView
+          style={styles.LaSignupMain}
           bounces={false}
           showsVerticalScrollIndicator={false}
-          automaticallyAdjustKeyboardInsets={true}
-          alwaysBounceVertical={false}
-
         >
           <View style={{ marginVertical: "10%", flexDirection: "row" }}>
             <View style={{ paddingHorizontal: 10 }}>
@@ -331,6 +334,7 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
               secureTextEntry={true}
               textContentType="password"
             />
+             <View style={styles.viewStyle}></View>
           {loading ? (
             <LoadingButton containerStyle={styles.LaSignupButton} />
           ) : (
@@ -347,7 +351,7 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
             />
           )}
         </ScrollView>
-
+      </KeyboardAvoidingView>
     </View>
   );
 };
