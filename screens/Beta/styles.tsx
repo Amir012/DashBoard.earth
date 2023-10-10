@@ -26,6 +26,11 @@ export const styles = StyleSheet.create({
     ...Typography.HomeScreen_heading,
     color:Colors.primaryGround900
   },
+  viewStyle: {
+    marginTop: 40,
+    width: "100%",
+    height: 270,
+  },
   InputField: {
     borderWidth: 1,
     height: 48,
@@ -38,7 +43,11 @@ export const styles = StyleSheet.create({
     height:56,
     backgroundColor: Colors.primaryGround900,
     width: "88%",
-    top: '50%'
+    position: "absolute",
+    bottom: "5%",
+  },
+  LaSignupMain: {
+    backgroundColor: Colors.white,
   },
   LaSignupButtonText: {
     ...Typography.Timestamp,
