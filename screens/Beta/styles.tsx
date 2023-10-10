@@ -38,8 +38,7 @@ export const styles = StyleSheet.create({
     height:56,
     backgroundColor: Colors.primaryGround900,
     width: "88%",
-    position: "absolute",
-    bottom:"7%"
+    top: '50%'
   },
   LaSignupButtonText: {
     ...Typography.Timestamp,
