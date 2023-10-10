@@ -99,6 +99,11 @@ export default {
     fontFamily: "gilroy-medium",
     lineHeight: 17,
   },
+  giloryMed_16_line22:{
+    fontSize: 16,
+    fontFamily: "gilroy-medium",
+    lineHeight: 22.4,
+  },
   gilroy_medium_selected:{
     fontSize: 14,
     fontFamily: "gilroy-medium",
@@ -244,6 +249,11 @@ export default {
     fontSize: 18,
     fontFamily: "gilroy-bold",
     lineHeight: 20,
+  },
+  giloryBold_18_line21: {
+    fontSize: 18,
+    fontFamily: "gilroy-bold",
+    lineHeight: 21,
   },
   Smallbold: {
     fontSize: 14,

@@ -20,7 +20,6 @@ import CompostHeader from "components/CompostHeader";
 import Colors from "constants/Colors";
 import { LinearGradient } from "expo-linear-gradient";
 import Typography from "constants/Typography";
-import ImpactCard from "./Component/ImpactCard";
 import CompostImpactModal from "components/CompostImpactModal";
 import NeighborhoodCard from "./Component/Neighborhood";
 import { analytics, analyticsService } from "services/analytics";
@@ -355,15 +354,30 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
           );
         } else {
           return (
-            <ImpactCard
-              title={
-                "You’re on track to divert 6lbs of waste from the LA landfill this week."
-              }
-              text={"That’s the size of a Sri Lankan parakeet!"}
-              image={require("../../../assets/images/Parrot.png")}
-              ImageStyle={styles.main_image}
-              selectedItem={selectedItem}
-            />
+            <View style={{ flex: 1 }}>
+      <View style={[styles.mainContainer,{height:324}]}>
+       <View style={styles.ImageContainer}>
+       <Image
+          style={styles.Image}
+          source={require("../../../assets/images/PottedPlant.png")}
+        />
+       </View>
+        <View style={{ marginTop: 30 }}>
+          <Text style={styles.first_card}>
+            {LanguageTranslation(
+              "HOME_YOUR_IMPACT_EMPTY_STATE_HEADER",
+              language
+            )}
+          </Text>
+          <Text style={styles.first_card_text_1}>
+            {LanguageTranslation(
+              "HOME_YOUR_IMPACT_EMPTY_STATE_BODY",
+              language
+            )}
+          </Text>
+        </View>
+      </View>
+    </View>
           );
         }
       case 1:

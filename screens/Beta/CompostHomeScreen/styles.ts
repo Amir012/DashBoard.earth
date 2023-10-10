@@ -16,6 +16,20 @@ export const styles = StyleSheet.create({
     height: 32,
     width: 32,
   },
+  ImageContainer:{
+    backgroundColor:Colors.white,
+    height:78,
+    width:78,
+    justifyContent:'center',
+    borderRadius:200,
+    marginTop:"14%",
+  },
+  Image:{
+    height: 44,
+    width: 44,
+    alignSelf: "center",
+    justifyContent: "center",
+  },
   title_text:{
     ...Typography.giloryExtraBold_32_line35,
     color:Colors.primaryGround900,
@@ -182,6 +196,12 @@ export const styles = StyleSheet.create({
     ...Typography.Actiontitles,
     color:Colors.primaryGround900
   },
+  first_card: {
+    textAlign: "center",
+    paddingHorizontal: 25,
+    ...Typography.giloryBold_18_line21,
+    color:Colors.primaryGround900
+  },
   YourImpact_card_Text_selcted: {
     textAlign: "center",
     paddingHorizontal: 30,
@@ -207,6 +227,14 @@ export const styles = StyleSheet.create({
     paddingHorizontal:24,
     alignSelf:'center',
     ...Typography.gilroy_medium_line_height,
+    color:Colors.primaryGround900,
+    paddingTop: 7,
+  },
+  first_card_text_1: {
+    textAlign: "center",
+    paddingHorizontal:24,
+    alignSelf:'center',
+    ...Typography.giloryMed_16_line22,
     color:Colors.primaryGround900,
     paddingTop: 7,
   },
