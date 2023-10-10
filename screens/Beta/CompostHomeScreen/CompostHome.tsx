@@ -15,7 +15,11 @@ import * as Notifications from "expo-notifications";
 import { styles } from "./styles";
 import { useRecoilValue } from "recoil";
 import { LanguageTranslation } from "utils/LanguageData";
-import { LanguageData, LoggedInUserEmail, LoggedInUserId } from "services/state";
+import {
+  LanguageData,
+  LoggedInUserEmail,
+  LoggedInUserId,
+} from "services/state";
 import CompostHeader from "components/CompostHeader";
 import Colors from "constants/Colors";
 import { LinearGradient } from "expo-linear-gradient";
@@ -79,7 +83,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const [actionWidth] = useState(new Animated.Value(233));
   const [filteredData, setFilteredData] = useState([]);
   const { updateSprouts } = useSprouts();
-  
+
   const items = [
     { id: 0, text: "HOME_YOUR_IMPACT_TAB" },
     { id: 1, text: "HOME_NEIGHBORHOOD_TAB" },
@@ -230,7 +234,6 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   };
 
-
   useEffect(() => {
     if (!compostLoading) {
       let filteredDataCount: any = [];
@@ -339,9 +342,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     setMeTabModal(true);
   };
 
-  const renderSelectedTab = (
-    selectedIndex?: number
-  ) => {
+  const renderSelectedTab = (selectedIndex?: number) => {
     switch (selectedIndex) {
       case 0:
         if (userActionWeeks) {
@@ -355,29 +356,29 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
         } else {
           return (
             <View style={{ flex: 1 }}>
-      <View style={[styles.mainContainer,{height:324}]}>
-       <View style={styles.ImageContainer}>
-       <Image
-          style={styles.Image}
-          source={require("../../../assets/images/PottedPlant.png")}
-        />
-       </View>
-        <View style={{ marginTop: 30 }}>
-          <Text style={styles.first_card}>
-            {LanguageTranslation(
-              "HOME_YOUR_IMPACT_EMPTY_STATE_HEADER",
-              language
-            )}
-          </Text>
-          <Text style={styles.first_card_text_1}>
-            {LanguageTranslation(
-              "HOME_YOUR_IMPACT_EMPTY_STATE_BODY",
-              language
-            )}
-          </Text>
-        </View>
-      </View>
-    </View>
+              <View style={[styles.mainContainer, { height: 324 }]}>
+                <View style={styles.ImageContainer}>
+                  <Image
+                    style={styles.Image}
+                    source={require("../../../assets/images/PottedPlant.png")}
+                  />
+                </View>
+                <View style={{ marginTop: 30 }}>
+                  <Text style={styles.first_card}>
+                    {LanguageTranslation(
+                      "HOME_YOUR_IMPACT_EMPTY_STATE_HEADER",
+                      language
+                    )}
+                  </Text>
+                  <Text style={styles.first_card_text_1}>
+                    {LanguageTranslation(
+                      "HOME_YOUR_IMPACT_EMPTY_STATE_BODY",
+                      language
+                    )}
+                  </Text>
+                </View>
+              </View>
+            </View>
           );
         }
       case 1:
@@ -426,88 +427,86 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   }
 
   const createAndUpdateCompostAction = async () => {
-    await createCompostUserAction({
+    const createActionResult = await createCompostUserAction({
       variables: {
         trackId: compostTrack?.tracks?.nodes[0]?.id,
         userId: loggedInUserId,
         actionId:
           compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.actionId,
       },
-    }).then((res) => {
-      if (res?.data?.createUserAction?.userAction?.id) {
-        let dateIs = moment(new Date()).format("MM/DD/YYYY");
-        if (
-          compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.action
-            ?.userActionWeeks?.nodes?.length <= 0
-        ) {
-          let dayIs = new Date().getDay();
-          dateIs = moment(getPreviousMonday()).format("MM/DD/YYYY");
-          if (dayIs == 1) {
-            dateIs = moment(new Date()).format("MM/DD/YYYY");
-          }
-          createCompostUserActionWeek({
-            variables: {
-              trackId: compostTrack?.tracks?.nodes[0]?.id,
-              userId: loggedInUserId,
-              actionWeeks: 1,
-              lastActionCompletionWeek: dateIs,
-              actionId:
-                compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]
-                  ?.actionId,
-            },
-          });
+    });
+
+    if (createActionResult?.data?.createUserAction?.userAction?.id) {
+      let dateIs = moment(new Date()).format("MM/DD/YYYY");
+      if (
+        compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.action
+          ?.userActionWeeks?.nodes?.length <= 0
+      ) {
+        let dayIs = new Date().getDay();
+        dateIs = moment(getPreviousMonday()).format("MM/DD/YYYY");
+        if (dayIs == 1) {
+          dateIs = moment(new Date()).format("MM/DD/YYYY");
         }
-        dateIs = moment(new Date()).format("MM/DD/YYYY");
-        updateCompostUserAction({
+        await createCompostUserActionWeek({
           variables: {
-            userActionId: res?.data?.createUserAction?.userAction?.id,
-            actionCompleteDate: dateIs,
+            trackId: compostTrack?.tracks?.nodes[0]?.id,
+            userId: loggedInUserId,
+            actionWeeks: 1,
+            lastActionCompletionWeek: dateIs,
+            actionId:
+              compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.actionId,
           },
-          refetchQueries: [GET_COMPOST_TRACK_LIST],
-        }).then((res) => {
-          let lastActionWeekDate = new Date(
-            compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.action?.userActionWeeks?.nodes[0]?.lastActionCompletionWeek
-          );
-          let currentDate = new Date();
-          let diffDays = parseInt(
-            (currentDate - lastActionWeekDate) / (1000 * 60 * 60 * 24),
-            10
-          );
-          if (diffDays >= 7) {
-            let dayIs = new Date().getDay();
-            let dateForMonday = moment(getPreviousMonday()).format(
-              "MM/DD/YYYY"
-            );
-            if (dayIs == 1) {
-              dateForMonday = moment(new Date()).format("MM/DD/YYYY");
-            }
-            let actionWeekIs = 0;
-            if (
-              compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.action
-                ?.userActionWeeks?.nodes[0]?.actionWeeks === null
-            ) {
-              actionWeekIs = 1;
-            } else {
-              actionWeekIs =
-                parseInt(
-                  compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.action
-                    ?.userActionWeeks?.nodes[0]?.actionWeeks
-                ) + 1;
-            }
-            updateCompostUserActionWeek({
-              variables: {
-                userActionWeekId:
-                  compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.action
-                    ?.userActionWeeks?.nodes[0]?.id,
-                actionWeek: actionWeekIs,
-                lastActionCompletionWeek: dateForMonday,
-              },
-              refetchQueries: [GET_COMPOST_TRACK_LIST],
-            });
-          }
         });
       }
-    });
+      dateIs = moment(new Date()).format("MM/DD/YYYY");
+      await updateCompostUserAction({
+        variables: {
+          userActionId:
+            createActionResult?.data?.createUserAction?.userAction?.id,
+          actionCompleteDate: dateIs,
+        },
+        refetchQueries: [GET_COMPOST_TRACK_LIST],
+      });
+
+      let lastActionWeekDate = new Date(
+        compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.action?.userActionWeeks?.nodes[0]?.lastActionCompletionWeek
+      );
+      let currentDate = new Date();
+      const timeDifferenceMs = currentDate.getTime() - lastActionWeekDate.getTime() ;
+      const daysDifference = Math.floor(
+        timeDifferenceMs / (1000 * 60 * 60 * 24)
+      );
+      if (daysDifference >= 7) {
+        let dayIs = new Date().getDay();
+        let dateForMonday = moment(getPreviousMonday()).format("MM/DD/YYYY");
+        if (dayIs == 1) {
+          dateForMonday = moment(new Date()).format("MM/DD/YYYY");
+        }
+        let actionWeekIs = 0;
+        if (
+          compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.action
+            ?.userActionWeeks?.nodes[0]?.actionWeeks === null
+        ) {
+          actionWeekIs = 1;
+        } else {
+          actionWeekIs =
+            parseInt(
+              compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.action
+                ?.userActionWeeks?.nodes[0]?.actionWeeks
+            ) + 1;
+        }
+        await updateCompostUserActionWeek({
+          variables: {
+            userActionWeekId:
+              compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.action
+                ?.userActionWeeks?.nodes[0]?.id,
+            actionWeek: actionWeekIs,
+            lastActionCompletionWeek: dateForMonday,
+          },
+          refetchQueries: [GET_COMPOST_TRACK_LIST],
+        });
+      }
+    }
   };
 
   const userActionWeeks: number | null =
@@ -519,7 +518,10 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const PressableComponent =
     Platform.OS === "android" ? Pressable : TouchableOpacity;
   return (
-    <SafeAreaView style={styles.main_container_fork3} edges={['top', 'left', 'right']}>
+    <SafeAreaView
+      style={styles.main_container_fork3}
+      edges={["top", "left", "right"]}
+    >
       {loading ? (
         <ActivityIndicator
           color={Colors.boldGreenGround}
@@ -537,10 +539,10 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
           />
           {compostComplete === false ? (
             <>
-                <Text style={styles.featured}>
-                  {LanguageTranslation("HOME_HEADER", language) ||
-                    "Action for you in"}
-                </Text>
+              <Text style={styles.featured}>
+                {LanguageTranslation("HOME_HEADER", language) ||
+                  "Action for you in"}
+              </Text>
               <PressableComponent
                 style={styles.actionView}
                 onPress={handleCompostedAction}
