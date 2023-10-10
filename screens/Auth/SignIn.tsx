@@ -500,9 +500,9 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
           response?.socialSignon?.result?.apitoken?.userId,
           {
             languageCode: localStoreLanguage ?? "",
+            first_name: firstName,
+            last_name: lastName,
             email: userEmail,
-            firstName,
-            lastName,
           }
         );
 
