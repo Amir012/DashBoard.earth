@@ -54,7 +54,10 @@ const Reward: React.FC<Props> = ({ navigation, route }) => {
     navigation.navigate("CompostHomeDrawer");
   };
   return (
-    <SafeAreaView style={styles.containerScreen}>
+    <SafeAreaView
+      style={styles.containerScreen}
+      edges={["top", "left", "right"]}
+    >
       <ScrollView showsVerticalScrollIndicator={false}>
         <CompostHeader
           leftAction={<MenuIconHeader onPress={() => handleNavigation()} />}
@@ -122,7 +125,9 @@ const Reward: React.FC<Props> = ({ navigation, route }) => {
                 language
               )}
               onInvitePress={() => {
-                analyticsService.track({event: "MVP_rewards_tab_invite_clicked link"});
+                analyticsService.track({
+                  event: "MVP_rewards_tab_invite_clicked link",
+                });
               }}
             />
           </View>
