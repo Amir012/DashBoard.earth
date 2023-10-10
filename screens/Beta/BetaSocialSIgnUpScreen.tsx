@@ -301,6 +301,25 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
         setUserEmail(email);
         await getUserDisplayName();
       }
+      if(loginResponse && SocialResponse?.socialSignon?.result?.isNewUser === true){
+        const { userId } =
+        loginResponse?.login?.apiToken ||
+        loginResponse?.loginSocial?.apiToken ||
+        loginResponse?.socialSignon?.result?.apitoken;
+        const localStoreLanguage = await AsyncStorage.getItem("Language");
+        analyticsService.setUser(userId, {
+          languageCode: localStoreLanguage ?? "",
+          first_name: firstName,
+          last_name: lastName,
+          email: email,
+        });
+        analyticsService.track({
+          event: "onboarding_account_created",
+          eventProperties: {
+            authentication_source: socialLoginPlatform,
+          },
+        });
+      }
       setGoogleLoading(false);
       setFaceBookLoading(false);
     })();
@@ -383,25 +402,8 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
       })
         .then(async (response: any) => {
           setAsyncIds(response);
-          getCompostTrackFun(
-            response?.data?.socialSignon?.result?.apitoken?.userId
-          );
-
-          const localStoreLanguage = await AsyncStorage.getItem("Language");
-
-          analyticsService.setUser(userId, {
-            languageCode: localStoreLanguage ?? "",
-            email,
-            firstName,
-            lastName,
-          });
-
-          analyticsService.track({
-            event: "onboarding_account_created",
-            eventProperties: {
-              authentication_source: socialLoginPlatform,
-            },
-          });
+          let userId = response?.data?.socialSignon?.result?.apitoken?.userId;
+          getCompostTrackFun(userId);
         })
         .catch((error: any) => {
           reloadingFalse();
@@ -610,23 +612,6 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
           getCompostTrackFun(
             response?.data?.socialSignon?.result?.apitoken?.userId
           );
-
-          const localStoreLanguage = await AsyncStorage.getItem("Language");
-
-          analyticsService.setUser(userId, {
-            languageCode: localStoreLanguage ?? "",
-            email,
-            firstName,
-            lastName,
-          });
-
-          analyticsService.track({
-            event: "onboarding_account_created",
-            eventProperties: {
-              authentication_source: socialLoginPlatform,
-            },
-            userId,
-          });
         })
         .catch((error: any) => {
           if (!credential?.email && credential) {
@@ -711,25 +696,6 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
                   getCompostTrackFun(
                     response?.data?.socialSignon?.result?.apitoken?.userId
                   );
-
-                  const localStoreLanguage = await AsyncStorage.getItem(
-                    "Language"
-                  );
-
-                  analyticsService.setUser(userId, {
-                    languageCode: localStoreLanguage ?? "",
-                    email,
-                    firstName,
-                    lastName,
-                  });
-
-                  analyticsService.track({
-                    event: "onboarding_account_created",
-                    eventProperties: {
-                      authentication_source: socialLoginPlatform,
-                    },
-                    userId,
-                  });
                 })
                 .catch((error: any) => {
                   reloadingFalse();

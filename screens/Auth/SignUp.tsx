@@ -301,9 +301,9 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
 
             analyticsService.setUser(userId, {
               languageCode: localStoreLanguage ?? "",
-              email,
-              firstName,
-              lastName,
+              first_name: firstName,
+              last_name: lastName,
+              email: email,
             });
 
             analyticsService.track({

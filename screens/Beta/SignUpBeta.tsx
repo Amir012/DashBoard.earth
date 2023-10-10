@@ -38,6 +38,7 @@ import { analyticsService } from "services/analytics";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useUserSettings } from "context/UserSettingsProvider";
 import { ScrollView } from "react-native-gesture-handler";
+import { useSegment } from "hooks/useSegment";
 interface Props {
   navigation: any;
   route: any;
@@ -94,6 +95,7 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
     setDisable(notFilled);
   }, [password, email, firstName]);
 
+  const Segment = useSegment();
   const handleNext = useCallback(() => {
     if (!isNameValid(firstName)) {
       setFirstNameError("Name is too long");
@@ -124,12 +126,13 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
       .then((response: any) => {
         (async () => {
           if (response) {
+            let userId = response?.data?.register?.apiToken?.userId;
             const localStoreLanguage = await AsyncStorage.getItem("Language");
-
             analyticsService.setUser(userId, {
               languageCode: localStoreLanguage ?? "",
-              email,
-              firstName,
+              first_name: firstName,
+              last_name: lastName,
+              email: email,
             });
 
             analyticsService.track({
@@ -216,9 +219,14 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
       },
       refetchQueries: [GET_USER_JOINED_TRACKS],
     }).then((response: any) => {
-      analyticsService.setUser(userId, {
-        enrolled_in_MVP: true,
+      Segment?.cio?.identify(userId, {
+        first_name: firstName,
+        last_name: lastName,
+        email: email,
       });
+      // analyticsService.setUser(userId, {
+      //   enrolled_in_MVP: true,
+      // });
 
       analyticsService.track({
         event: "enrolled_in_MVP",

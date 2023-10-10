@@ -256,9 +256,9 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
           response?.socialSignon?.result?.apitoken?.userId,
           {
             languageCode: localStoreLanguage ?? "",
+            first_name: firstName,
+            last_name: lastName,
             email: userEmail,
-            firstName,
-            lastName,
           }
         );
 
@@ -304,11 +304,6 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
           data?.neighbourhood_name || route?.params?.data?.neighborhood_name;
         const { userId, accessToken } =
           response?.socialSignon?.result?.apitoken;
-        Segment?.cio?.identify(userId, {
-          first_name: firstName,
-          last_name: lastName,
-          email: userEmail,
-        });
         setUserId(userId);
         setUserID(userId);
         setUserEmail(userEmail);

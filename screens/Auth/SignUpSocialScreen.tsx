@@ -455,11 +455,6 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         const { userId, accessToken } =
           response?.socialSignon?.result?.apitoken ||
           response?.registerSocial?.apiToken;
-        Segment?.cio?.identify(userId, {
-          first_name: firstName,
-          last_name: lastName,
-          email: userEmail,
-        });
         setUserID(userId);
         setUserEmail(userEmail);
         await storageService.setAccessToken(accessToken);
@@ -478,9 +473,9 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
             
             analyticsService.setUser(userId, {
               languageCode: localStoreLanguage ?? "",
-              email,
-              firstName,
-              lastName,
+              first_name: firstName,
+              last_name: lastName,
+              email: email,
             });
 
             analyticsService.track({
