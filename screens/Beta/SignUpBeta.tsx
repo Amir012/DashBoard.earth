@@ -128,13 +128,19 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
           if (response) {
             let userId = response?.data?.register?.apiToken?.userId;
             const localStoreLanguage = await AsyncStorage.getItem("Language");
-            analyticsService.setUser(userId, {
+
+            analyticsService.setCioProfile(userId, {
               languageCode: localStoreLanguage ?? "",
               first_name: firstName,
               last_name: lastName,
               email: email,
             });
-
+            analyticsService.setAnalyticsProfile(userId, {
+              languageCode: localStoreLanguage ?? "",
+              first_name: firstName,
+              last_name: lastName,
+              $email: email,
+            });
             analyticsService.track({
               event: "onboarding_account_created",
               eventProperties: {

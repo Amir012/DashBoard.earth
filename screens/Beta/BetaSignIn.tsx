@@ -506,11 +506,17 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
           actionItemAnalytics(ParamsList, userId, userEmail, Segment);
         }
 
-        analyticsService.setUser(userId, {
+        analyticsService.setCioProfile(userId, {
           languageCode: localStoreLanguage ?? "",
           first_name: firstName,
           last_name: lastName,
           email: email,
+        });
+        analyticsService.setAnalyticsProfile(userId, {
+          languageCode: localStoreLanguage ?? "",
+          first_name: firstName,
+          last_name: lastName,
+          $email: email,
         });
 
         analyticsService.track({

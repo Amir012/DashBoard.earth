@@ -251,17 +251,18 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
     (async () => {
       if (response) {
         const localStoreLanguage = await AsyncStorage.getItem("Language");
-
-        analyticsService.setUser(
-          response?.socialSignon?.result?.apitoken?.userId,
-          {
-            languageCode: localStoreLanguage ?? "",
-            first_name: firstName,
-            last_name: lastName,
-            email: userEmail,
-          }
-        );
-
+        analyticsService.setCioProfile(response?.socialSignon?.result?.apitoken?.userId, {
+          languageCode: localStoreLanguage ?? "",
+          first_name: firstName,
+          last_name: lastName,
+          email: userEmail,
+        });
+        analyticsService.setAnalyticsProfile(response?.socialSignon?.result?.apitoken?.userId, {
+          languageCode: localStoreLanguage ?? "",
+          first_name: firstName,
+          last_name: lastName,
+          $email: userEmail,
+        });
         analyticsService.track({
           event: "onboarding_account_created",
           eventProperties: {

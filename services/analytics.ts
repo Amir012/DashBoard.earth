@@ -46,12 +46,22 @@ class AnalyticsService {
     }
   };
   setUser = async (userId: string, userProperties: any) => {    
-    this.segment?.cio?.identify(userId, userProperties);
     analytics.getPeople().set({
       ...userProperties,
       date: new Date().toDateString(),
     });
     analytics.alias("create_alias", userId);
+  };
+  setAnalyticsProfile = async (userId: string, userProperties: any) => {   
+    analytics.identify(userId);
+    analytics.alias("create_alias", userId); 
+    analytics.getPeople().set({
+      ...userProperties,
+      date: new Date().toDateString()
+    });
+  };
+  setCioProfile = async (userId: string, userProperties: any) => {    
+    this.segment?.cio?.identify(userId, userProperties);
   };
 }
 
