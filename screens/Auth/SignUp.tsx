@@ -299,9 +299,9 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
               date: new Date().toDateString(),
             });
 
-            analyticsService.setUser({
-              userId: userId,
-              email: email,
+            analyticsService.setUser(userId, {
+              languageCode: localStoreLanguage ?? "",
+              email,
               firstName,
               lastName,
             });
