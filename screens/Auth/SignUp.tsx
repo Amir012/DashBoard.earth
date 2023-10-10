@@ -298,14 +298,18 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
               $email: email,
               date: new Date().toDateString(),
             });
-
-            analyticsService.setUser(userId, {
+            analyticsService.setCioProfile(userId, {
               languageCode: localStoreLanguage ?? "",
               first_name: firstName,
               last_name: lastName,
               email: email,
             });
-
+            analyticsService.setAnalyticsProfile(userId, {
+              languageCode: localStoreLanguage ?? "",
+              first_name: firstName,
+              last_name: lastName,
+              $email: email,
+            });
             analyticsService.track({
               event: "onboarding_account_created",
               eventProperties: {
