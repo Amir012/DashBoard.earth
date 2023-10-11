@@ -88,11 +88,12 @@ import DefaultUserModal from "components/DefaultUserModal";
 import LogoutModal from "components/LogoutModal";
 import LogoutCompostModal from "components/CompostSwapModal";
 import { ActivityIndicator } from "react-native-paper";
+import { useDelayedMountHook } from "utils/hooks";
 interface Props {
   navigation: any;
   route: any;
 }
-const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
+const HomeScreen: React.FC<Props> = ({ navigation }) => {
   const language = useRecoilValue(LanguageData);
   const setTrackTypeData = useSetRecoilState(TrackTypeData);
   const setCompostTrackData = useSetRecoilState(composttrack);
@@ -204,13 +205,13 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   });
   const [
     getClimateInterest,
-    { data: climateImpactData, loading: climateIntersetLoading },
+    { data: climateImpactData },
   ] = useLazyQuery(GET_Climate_Impact_Image, {
     fetchPolicy: "no-cache",
   });
   const [
     getImpactImage,
-    { data: impactInspirationData, loading: impactInspirationloading },
+    { data: impactInspirationData },
   ] = useLazyQuery(GET_Impact_Images, {
     fetchPolicy: "no-cache",
   });
@@ -223,7 +224,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   );
 
-  const [userLanguage, { data: languageData, loading: languageLoading }] =
+  const [userLanguage] =
     useLazyQuery(GET_LANGUAGE_VARIABLES, {
       fetchPolicy: "network-only",
     });
@@ -260,7 +261,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const [
     getProgramsList,
-    { data: programTrackData, loading: programTrackLoading },
+    { data: programTrackData },
   ] = useLazyQuery(GET_PROGRAM_TRACKS, {
     fetchPolicy: "network-only",
   });
@@ -729,11 +730,13 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
 
     CustomerIO.initialize(env, customerData);
   }, []);
-  useEffect(() => {
+
+  // we need to delay requesting push permission a bit
+  // otherwise it will freeze the screen transition
+  useDelayedMountHook(() => {
     (async () => {
-      await AsyncStorage.setItem("COMPOST_MVP_LOGIN", "false");
       const userInfo = await AsyncStorage.getItem("USER_INFO");
-      if (global.onBoardingNotification === true) {
+      if (global.onBoardingNotification) {
         if (userInfo === "defaultUser" && userInfo) {
           return;
         } else {
@@ -754,7 +757,17 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
             notificationPrompt();
           }
         }
-      } else {
+      }
+    })();
+  });
+
+  useEffect(() => {
+    AsyncStorage.setItem("COMPOST_MVP_LOGIN", "false");
+  }, [])
+
+  useEffect(() => {
+    (async () => {
+      if (!global.onBoardingNotification) {
         if (userData && !userDataLLoading) {
           LogRocket.identify(loggedInUserId, {
             name: userData?.getCurrentUser?.userSetting?.firstName,
