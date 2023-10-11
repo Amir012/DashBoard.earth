@@ -62,7 +62,7 @@ import {
 } from "services/state";
 import * as Notifications from "expo-notifications";
 import { useSegment } from "hooks/useSegment";
-import { analytics } from "services/analytics";
+import { analytics, analyticsService } from "services/analytics";
 import { LanguageTranslation } from "utils/LanguageData";
 import { Image, ScrollView } from "native-base";
 import TreeListComponent from "./TreeListComponent";
@@ -813,35 +813,29 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
     let token: any = "";
     let platform: any = Platform.OS;
     if (permission?.status === "granted") {
-      analytics.track("notification_settings", {
-        notifications_settings: "yes",
-      });
-      Segment?.cio?.track(loggedInUserId, {
-        name: "notification_settings",
-        data: {
+      analyticsService.track({
+        event: "notifications_settings",
+        eventProperties: {
           notifications_settings: "yes",
         },
+        userId: loggedInUserId,
       });
 
-      analytics.getPeople().set({ notifications_settings: "yes" });
-      Segment?.cio?.identify(loggedInUserId, {
+      analyticsService.setUser(loggedInUserId, {
         notifications_settings: "yes",
         email: loggedInUserEmail,
       });
     } else if (permission?.status === "denied") {
-      analytics.track("notification_settings", {
-        notifications_settings: "no",
-      });
-      Segment?.cio?.track(loggedInUserId, {
-        name: "notification_settings",
-        data: {
+      analyticsService.track({
+        event: "notifications_settings",
+        eventProperties: {
           notifications_settings: "no",
         },
+        userId: loggedInUserId,
       });
 
-      analytics.getPeople().set({ notifications_settings: "no" });
-      Segment?.cio?.identify(loggedInUserId, {
-        notifications_setting: "no",
+      analyticsService.setUser(loggedInUserId, {
+        notifications_settings: "no",
         email: loggedInUserEmail,
       });
     }

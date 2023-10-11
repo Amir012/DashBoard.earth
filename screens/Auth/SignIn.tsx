@@ -496,13 +496,13 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
           actionItemAnalytics(ParamsList, userId, userEmail, Segment);
         }
         analyticsService.setCioProfile(response?.socialSignon?.result?.apitoken?.userId, {
-          languageCode: localStoreLanguage ?? "",
+          language_code: localStoreLanguage ?? "",
           first_name: firstName,
           last_name: lastName,
           email: userEmail,
         });
         analyticsService.setAnalyticsProfile(response?.socialSignon?.result?.apitoken?.userId, {
-          languageCode: localStoreLanguage ?? "",
+          language_code: localStoreLanguage ?? "",
           first_name: firstName,
           last_name: lastName,
           $email: userEmail,
@@ -718,7 +718,7 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
         syncTimezone();
         if (sourceLogin) {
           analyticsService.setUser(userId, {
-            languageCode: localStoreLanguage ?? "",
+            language_code: localStoreLanguage ?? "",
             email,
             firstName,
             lastName,

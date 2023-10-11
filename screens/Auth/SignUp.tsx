@@ -299,13 +299,13 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
               date: new Date().toDateString(),
             });
             analyticsService.setCioProfile(userId, {
-              languageCode: localStoreLanguage ?? "",
+              language_code: localStoreLanguage ?? "",
               first_name: firstName,
               last_name: lastName,
               email: email,
             });
             analyticsService.setAnalyticsProfile(userId, {
-              languageCode: localStoreLanguage ?? "",
+              language_code: localStoreLanguage ?? "",
               first_name: firstName,
               last_name: lastName,
               $email: email,
