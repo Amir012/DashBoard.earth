@@ -53,13 +53,14 @@ import { CustomerIO } from "customerio-reactnative";
 import LogRocket from "@logrocket/react-native";
 import { CURRENT_USER_DISPLAY_NAME } from "modules/Auth";
 import { useSprouts } from "context/SproutsProvider";
+import { useDelayedMountHook } from "utils/hooks";
 
 interface Props {
   navigation: any;
   route: any;
 }
 
-const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
+const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
   const language = useRecoilValue(LanguageData);
   const [selectedItem, setSelectedItem] = useState<number>(0);
   const [meTabModal, setMeTabModal] = useState(false);
@@ -110,10 +111,12 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   );
 
-  useEffect(() => {
+  // we need to delay requesting push permission a bit
+  // otherwise it will freeze the screen transition
+  useDelayedMountHook(() => {
     (async () => {
       const userInfo = await AsyncStorage.getItem("USER_INFO");
-      if (global.onBoardingNotification === true) {
+      if (global.onBoardingNotification) {
         if (userInfo === "defaultUser" && userInfo) {
           return;
         } else {
@@ -131,7 +134,13 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
             notificationPrompt();
           }
         }
-      } else {
+      }
+    })();
+  })
+
+  useEffect(() => {
+    (async () => {
+      if (!global.onBoardingNotification) {
         if (userData && !userDataLLoading) {
           LogRocket.identify(loggedInUserId, {
             name: userData?.getCurrentUser?.userSetting?.firstName,
