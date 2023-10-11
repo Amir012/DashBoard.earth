@@ -507,13 +507,13 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
         }
 
         analyticsService.setCioProfile(userId, {
-          languageCode: localStoreLanguage ?? "",
+          language_code: localStoreLanguage ?? "",
           first_name: firstName,
           last_name: lastName,
           email: email,
         });
         analyticsService.setAnalyticsProfile(userId, {
-          languageCode: localStoreLanguage ?? "",
+          language_code: localStoreLanguage ?? "",
           first_name: firstName,
           last_name: lastName,
           $email: email,
@@ -726,7 +726,7 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
         });
         if (sourceLogin) {
           analyticsService.setUser(userId, {
-            languageCode: localStoreLanguage ?? "",
+            language_code: localStoreLanguage ?? "",
             email,
             firstName,
             lastName,

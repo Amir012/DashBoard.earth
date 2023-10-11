@@ -252,13 +252,13 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
       if (response) {
         const localStoreLanguage = await AsyncStorage.getItem("Language");
         analyticsService.setCioProfile(response?.socialSignon?.result?.apitoken?.userId, {
-          languageCode: localStoreLanguage ?? "",
+          language_code: localStoreLanguage ?? "",
           first_name: firstName,
           last_name: lastName,
           email: userEmail,
         });
         analyticsService.setAnalyticsProfile(response?.socialSignon?.result?.apitoken?.userId, {
-          languageCode: localStoreLanguage ?? "",
+          language_code: localStoreLanguage ?? "",
           first_name: firstName,
           last_name: lastName,
           $email: userEmail,
