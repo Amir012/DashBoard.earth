@@ -12,7 +12,6 @@ import RewardSelected from "../../assets/svg/RewardSelected.svg";
 import { LanguageTranslation } from "utils/LanguageData";
 import { LanguageData, LoggedInUserId } from "services/state";
 import { StyleSheet, Text, View } from "react-native";
-import Reward from "screens/Beta/Reward/Reward";
 import SelectedLeaf from "../../assets/svg/SelectedLeaf.svg";
 import Typography from "constants/Typography";
 import { openUrlWithBrowser } from "utils/url";
@@ -22,7 +21,7 @@ import DashboardNavigator from "./tab/dashboard";
 import RewardNavigator from "./tab/Reward";
 const BottomTab = createBottomTabNavigator<BottomTabParamList>();
 
-export default function CompostBottomTabNavigator({ navigation }) {
+export default function CompostBottomTabNavigator() {
   const language = useRecoilValue(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
 
@@ -34,13 +33,6 @@ export default function CompostBottomTabNavigator({ navigation }) {
       userId: loggedInUserId,
     });
     openUrlWithBrowser(learnURI);
-  };
-
-  const handleRewards = () => {
-    analyticsService.track({
-      event: "MVP_rewards_tab_clicked",
-      userId: loggedInUserId,
-    });
   };
 
   return (
@@ -113,6 +105,7 @@ export default function CompostBottomTabNavigator({ navigation }) {
             tabPress: () => {
               analyticsService.track({
                 event: "MVP_rewards_tab_clicked",
+                userId: loggedInUserId,
               });
               navigation.navigate("Reward");
             },
