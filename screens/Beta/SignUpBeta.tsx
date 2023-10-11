@@ -225,19 +225,18 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
       },
       refetchQueries: [GET_USER_JOINED_TRACKS],
     }).then((response: any) => {
-      Segment?.cio?.identify(userId, {
-        first_name: firstName,
-        last_name: lastName,
-        email: email,
+      analyticsService.setUser(userId, {
+        email,
+        firstName,
+        lastName,
+        enrolled_in_MVP: true,
       });
-      // analyticsService.setUser(userId, {
-      //   enrolled_in_MVP: true,
-      // });
 
       analyticsService.track({
         event: "enrolled_in_MVP",
         userId,
       });
+      
       navigation.reset({
         index: 0,
         routes: [{ name: "CompostRoot" }],

@@ -361,6 +361,9 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
       refetchQueries: [GET_USER_JOINED_TRACKS],
     }).then((response: any) => {
       analyticsService.setUser(userId, {
+        email,
+        firstName,
+        lastName,
         enrolled_in_MVP: true,
       });
 
