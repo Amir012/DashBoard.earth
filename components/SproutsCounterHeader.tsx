@@ -12,7 +12,9 @@ const SproutsCounterHeader = () => {
   const language = useRecoilValue(LanguageData);
 
   const generateSproutString = (count: number) => {
-    if (count === 1) {
+    if (count === 0) {
+      return `${count}`;
+    } else if (count === 1) {
       return `1 ${LanguageTranslation("HOME_POINT_COUNTER_SINGLE", language)}`;
     } else {
       return `${count} ${LanguageTranslation("HOME_POINT_COUNTER_MULTIPLE", language)}`;
