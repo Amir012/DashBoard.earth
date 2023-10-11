@@ -55,7 +55,10 @@ export const LoggedInUserId = atom({
   key: "userId",
   default: "",
 });
-
+export const composttrack = atom({
+  key: "compostTrack",
+  default: {},
+});
 export const LoggedInUserEmail = atom({
   key: "userEmail",
   default: "",

@@ -21,6 +21,8 @@ import {
   Lato_400Regular,
   DelaGothicOne,
 } from "@expo-google-fonts/lato";
+import { UserSettingsProvider } from "context/UserSettingsProvider";
+import { SproutsProvider } from "context/SproutsProvider";
 
 export default function App() {
   const isLoadingComplete = useCachedResources();
@@ -93,13 +95,17 @@ export default function App() {
       <NativeBaseProvider>
         <ActionSheetProvider>
           <Host>
-          <ApolloProvider client={apiClient}>
-            <RecoilRoot>
-              <StatusBar style={"dark"} />
-                <Navigation colorScheme={colorScheme} />
-            </RecoilRoot>
-          </ApolloProvider>
-          <ApolloProvider client={apiClient2}>
+            <ApolloProvider client={apiClient}>
+              <RecoilRoot>
+                <UserSettingsProvider>
+                  <SproutsProvider>
+                    <StatusBar style={"dark"} />
+                    <Navigation colorScheme={colorScheme} />
+                  </SproutsProvider>
+                </UserSettingsProvider>
+              </RecoilRoot>
+            </ApolloProvider>
+            <ApolloProvider client={apiClient2}>
               {/* Any components that need to use apiClient2 */}
             </ApolloProvider>
           </Host>

@@ -74,6 +74,17 @@ import AnonymousLogin from "screens/Auth/AnonymousLogin";
 import { AppsFlyer } from "constants/AppsFlyer";
 import UserInterests from "screens/Auth/UserInterests";
 import NeighborhoodScreen from "screens/userSettingScreen/Neighboorhood";
+import BetaWelcomeScreen from "screens/Beta/welcome";
+import Fork from "screens/Beta/Fork";
+import YesForkScreen_1 from "screens/Beta/YesButtonFork/Fork1";
+import YesForkScreen_2 from "screens/Beta/YesButtonFork/Fork2";
+import YesForkScreen_3 from "screens/Beta/YesButtonFork/Fork3";
+import BetaSocialSignUp from "screens/Beta/BetaSocialSIgnUpScreen";
+import SignUpBeta from "screens/Beta/SignUpBeta";
+import CompostBottomTabNavigator from "./Compost/CompostIndex";
+import CompostSignInScreen from "screens/Beta/BetaSignIn";
+import storage from "utils/keyValueStorage";
+import { storageService } from "services/storage";
 
 const Stack = createStackNavigator();
 const androidWriteKey = "EakT1zQn6Oz2PfaWa04q6ag2qhIy0sAx";
@@ -99,7 +110,7 @@ const RootNavigator = () => {
 
   const handleChange = (newState: any) => {
     (async () => {
-      const userId: any = await AsyncStorage.getItem("USER_ID");
+      const userId: any = await storageService.getUserId();
       if (newState === "active") {
         Segment?.cio?.track(userId, { name: "session_started" });
         analytics.track("session_started");
@@ -299,6 +310,62 @@ const RootNavigator = () => {
         }}
       />
       <Stack.Screen
+        name="BetaWelcomeScreen"
+        component={BetaWelcomeScreen}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="Fork"
+        component={Fork}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="YesForkScreen_1"
+        component={YesForkScreen_1}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="SignUpBeta"
+        component={SignUpBeta}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="YesForkScreen_2"
+        component={YesForkScreen_2}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="YesForkScreen_3"
+        component={YesForkScreen_3}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="BetaSocialSignUp"
+        component={BetaSocialSignUp}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="CompostSignInScreen"
+        component={CompostSignInScreen}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
         name="DeleteConfirmationScreen"
         component={DeleteConfirmationScreen}
         options={{
@@ -327,7 +394,14 @@ const RootNavigator = () => {
           headerShown: false,
         }}
       />
-
+      <Stack.Screen
+        name="CompostRoot"
+        component={CompostBottomTabNavigator}
+        options={{
+          gestureEnabled: false,
+          headerShown: false,
+        }}
+      />
       <Stack.Screen
         name="PledgeShareScreen"
         component={PledgeShareScreen}

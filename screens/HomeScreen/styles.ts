@@ -318,6 +318,54 @@ export const styles = StyleSheet.create({
     width: "100%",
     height: 358,
   },
+  Compost_card_container:{
+    marginHorizontal:16,
+    paddingVertical:15,
+    borderWidth:1,
+    borderRadius:16,
+    marginBottom:40,
+    borderColor:Colors.primaryGround900,
+    alignItems:"center"
+  },
+  compost_gif:{
+    height:126,
+    width:122
+  },
+  compost_heading:{
+    marginHorizontal: 65,
+    paddingTop:20,
+    paddingBottom:5,
+    ...Typography.gilory28line23,
+    textAlign:"center",
+    color:Colors.compost_green,
+  },
+  compost_heading_2:{
+    width:"82%",
+    ...Typography.LatoReg_18_line22,
+    textAlign:"center",
+    color:Colors.black,
+  },
+  compost_heading_3:{
+    width:"80%",
+    paddingVertical:10,
+    ...Typography.giloryExtraBold_16_line23,
+    textAlign:"center",
+    color:Colors.primaryGround900
+  },
+  compost_button:{
+    width:249,
+    height:40,
+    borderWidth:1,
+    marginTop:2,
+    borderColor:Colors.primaryGround900,
+    borderRadius:100,
+    alignItems:'center',
+    justifyContent:'center'
+  },
+  compost_text:{
+    ...Typography.giloryExtraBold_16_line18,
+    color:Colors.primaryGround900,
+  }
 });
 export const mdStyles = StyleSheet.create({
   heading2: {

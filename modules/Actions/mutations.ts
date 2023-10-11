@@ -59,6 +59,79 @@ export const COMPLETE_ACTION = gql`
   }
 `;
 
+export const CREATE_COMPOST_UPDATE_USER_ACTION_WEEK = gql`
+  mutation updateUserActionsWeek(
+    $userActionWeekId: UUID!
+    $actionWeek: Int
+    $lastActionCompletionWeek: String
+  ) {
+    updateUserActionWeek(
+      input: {
+        id: $userActionWeekId
+        patch: {actionWeeks: $actionWeek, lastActionCompletionWeek: $lastActionCompletionWeek }
+      }
+    ) {
+      clientMutationId
+    }
+  }
+`;
+
+export const CREATE_COMPOST_USER_ACTION_WEEK = gql`
+  mutation createUserActionWeek(
+    $trackId: UUID!
+    $actionWeeks: Int
+    $userId: UUID!
+    $actionId: UUID!
+    $lastActionCompletionWeek: String
+  ) {
+    createUserActionWeek(
+      input: {
+        userActionWeek: {
+          trackId: $trackId
+          actionWeeks: $actionWeeks
+          userId: $userId
+          actionId: $actionId
+          lastActionCompletionWeek: $lastActionCompletionWeek
+        }
+      }
+    ) {
+      userActionWeek {
+        id
+      }
+    }
+  }
+`;
+
+export const CREATE_COMPOST_USER_ACTION = gql`
+  mutation createUserAction(
+    $trackId: UUID
+    $userId: UUID!
+    $actionId: UUID!
+  ) {
+    createUserAction(
+      input: {
+        userAction: {
+          trackId: $trackId
+          userId: $userId
+          actionId: $actionId
+          complete: false
+        }
+      }
+    ) {
+      userAction {
+        id
+      }
+    }
+  }
+`;
+export const UPDATE_COMPOST_USER_ACTION = gql`
+  mutation completeUserActions($userActionId: UUID!, $actionCompleteDate: String) {
+    updateUserAction(input: { id: $userActionId, patch: { complete: true, actionCompleteDate: $actionCompleteDate} }) {
+      clientMutationId
+    }
+  }
+`;
+
 export const DELETE_SAVE_ACTION = gql`
   mutation DeleteUserSavedAction($id: UUID!) {
     deleteUserSavedAction(input: { id: $id }) {
@@ -642,4 +715,16 @@ export const updateUserAnswerMutation = gql`
       }
     }
   }
+`;
+export const UPDATE_USER_SETTINGS_TIMEZONE = gql`
+mutation createUserSettingMutation($timezone: String, $userId: UUID!, $id: UUID!) {
+  updateUserSetting(
+    input: {id: $id, patch: {timezone: $timezone, userId: $userId}}
+  ) {
+    userSetting {
+      id
+      timezone
+    }
+  }
+}
 `;

@@ -1,8 +1,4 @@
-import {
-  SafeAreaView,
-  ScrollView,
-  Text,
-} from "react-native";
+import { SafeAreaView, ScrollView, Text } from "react-native";
 import React, { useEffect, useRef, useState } from "react";
 import Header from "components/Header";
 import Colors from "constants/Colors";
@@ -10,17 +6,37 @@ import TitleText from "components/TitleText";
 import { LanguageTranslation } from "utils/LanguageData";
 import { styles } from "./styles";
 import { useRecoilValue } from "recoil";
-import {LanguageData,LocationTypeData,LoggedInUserEmail,LoggedInUserId,partnerTrackAvaiable} from "services/state";
+import {
+  LanguageData,
+  LocationTypeData,
+  LoggedInUserEmail,
+  LoggedInUserId,
+  partnerTrackAvaiable,
+} from "services/state";
 import Input from "components/Input";
 import { TextInput } from "react-native-paper";
 import Button from "components/Button";
 import { useSegment } from "hooks/useSegment";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { ACCESS_TOKEN } from "services/storage";
+import { ACCESS_TOKEN, storageService } from "services/storage";
 import LogRocket from "@logrocket/react-native";
-import {CREATE_USER_SETTINGS_AND_PROFILE,Create_User_Characteristic,GET_USER_ADDRESS,LoginResponse,SOCIAL_LOGIN_NEW,USER_ID} from "modules/Auth";
+import {
+  CREATE_USER_SETTINGS_AND_PROFILE,
+  CREATE_USER_SETTINGS_AND_PROFILE_FOR_COMPOST,
+  Create_User_Characteristic,
+  GET_USER_ADDRESS,
+  LoginResponse,
+  SOCIAL_LOGIN_NEW,
+  USER_ID,
+} from "modules/Auth";
 import { useApolloClient, useLazyQuery, useMutation } from "@apollo/client";
-import {AVAILABLE_PATH,GET_USER_LOCATION,} from "modules/Program";
+import {
+  ADD_USER_TO_PROGRAM,
+  AVAILABLE_PATH,
+  GET_USER_JOINED_AND_COMPOST_TRACK,
+  GET_USER_JOINED_TRACKS,
+  GET_USER_LOCATION,
+} from "modules/Program";
 import { analytics } from "services/analytics";
 import { BranchParamsList } from "services/state";
 import { useSetRecoilState } from "recoil";
@@ -32,6 +48,9 @@ import {
 import LoadingButton from "components/LoadinButton";
 import { isNameValid } from "./helpers";
 import { callBranchWithoutVariable } from "./component/BranchEvent";
+import { analyticsService } from "./../../services/analytics";
+import { useUserSettings } from "context/UserSettingsProvider";
+
 interface Props {
   navigation: any;
   route: any;
@@ -54,31 +73,49 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
   const lastNameRef = useRef<HTMLButtonElement>(null);
   const firstNameRef = useRef<HTMLButtonElement>(null);
   const [loading, setLoading] = useState(false);
+  const [userId, setUserId] = useState(false);
   const [errorMessage, setErrorMessage] = useState<any>("");
   const client = useApolloClient();
   const credential = route?.params?.Social_SignUp_Data;
+  const compostMVP = route?.params?.compsotMVP;
   const { Segment } = useSegment();
   const setPartnerTrackAvaiable = useSetRecoilState(partnerTrackAvaiable);
   const ParamsList: any = useRecoilValue(BranchParamsList);
   const [socialRegister, { data: SocialResponse, error: SocialError }]: any =
     useMutation<LoginResponse>(SOCIAL_LOGIN_NEW);
-    const {data}=route?.params?.data;
-  const [userAddress] =
-    useLazyQuery(GET_USER_ADDRESS, {
-      fetchPolicy: "network-only",
-    });
+  const { data } = route?.params?.data;
+  const [userAddress] = useLazyQuery(GET_USER_ADDRESS, {
+    fetchPolicy: "network-only",
+  });
   const [charactertistic] = useMutation(Create_User_Characteristic);
   const [availablePath, { data: availAblePartnerTrack }] = useLazyQuery(
     AVAILABLE_PATH,
     {
-      fetchPolicy: 'network-only',
+      fetchPolicy: "network-only",
     }
   );
+  const [getCompostAndJoinedTrack, { data: compostTrack }] = useLazyQuery(
+    GET_USER_JOINED_AND_COMPOST_TRACK,
+    {
+      fetchPolicy: "no-cache",
+    }
+  );
+  const { syncTimezone } = useUserSettings();
+
+  const [createUserMembershipForComposttrack] =
+    useMutation(ADD_USER_TO_PROGRAM);
+
   const [createMembership] = useMutation(CREATE_MEMBERSHIP_MUTATION);
-  const [createUserSettings] = useMutation<unknown>(CREATE_USER_SETTINGS_AND_PROFILE);
+  const [createUserSettings] = useMutation<unknown>(
+    CREATE_USER_SETTINGS_AND_PROFILE
+  );
+
+  const [createUserSettingsForCompost] = useMutation<unknown>(
+    CREATE_USER_SETTINGS_AND_PROFILE_FOR_COMPOST
+  );
   const setUserEmail = useSetRecoilState(LoggedInUserEmail);
   const setUserID = useSetRecoilState(LoggedInUserId);
-  const [disable,setDisable]=useState(true)
+  const [disable, setDisable] = useState(true);
 
   const validateEmail = () => {
     return String(email)
@@ -88,9 +125,12 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
       );
   };
 
-  const [getUserLocation, { data: locationData }] =useLazyQuery(GET_USER_LOCATION, {
+  const [getUserLocation, { data: locationData }] = useLazyQuery(
+    GET_USER_LOCATION,
+    {
       fetchPolicy: "no-cache",
-    });
+    }
+  );
 
   useEffect(() => {
     if (SocialResponse) {
@@ -111,34 +151,53 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     if (SocialError) {
-      if (SocialError?.toString() === 'Error: SOCIALID_EXISTS_DIFF_EMAIL') {
-        setErrorMessage('This Social Id is already associated with another email');
+      if (SocialError?.toString() === "Error: SOCIALID_EXISTS_DIFF_EMAIL") {
+        setErrorMessage(
+          "This Social Id is already associated with another email"
+        );
         setLoading(false);
-      } else if (SocialError?.toString() === 'EMAIL_EXISTS_DIFF_SOCIALTYPE_APPLE') {
-        setErrorMessage('This Social Id is already associated with another email');
+      } else if (
+        SocialError?.toString() === "EMAIL_EXISTS_DIFF_SOCIALTYPE_APPLE"
+      ) {
+        setErrorMessage(
+          "This Social Id is already associated with another email"
+        );
         setLoading(false);
-      } else if (SocialError?.toString() === 'Error: EMAIL_EXISTS_DIFF_SOCIALTYPE_GOOGLE') {
-        setErrorMessage('This Social Id is already associated with Google');
+      } else if (
+        SocialError?.toString() === "Error: EMAIL_EXISTS_DIFF_SOCIALTYPE_APPLE"
+      ) {
+        setErrorMessage(
+          "This Social Id is already associated with another email"
+        );
         setLoading(false);
-      } else if (SocialError?.toString() === 'Error: EMAIL_EXISTS_DIFF_SOCIALTYPE_FACEBOOK') {
-        setErrorMessage('This Social Id is already associated with Facebook');
+      } else if (
+        SocialError?.toString() === "Error: EMAIL_EXISTS_DIFF_SOCIALTYPE_GOOGLE"
+      ) {
+        setErrorMessage("This Social Id is already associated with Google");
+        setLoading(false);
+      } else if (
+        SocialError?.toString() ===
+        "Error: EMAIL_EXISTS_DIFF_SOCIALTYPE_FACEBOOK"
+      ) {
+        setErrorMessage("This Social Id is already associated with Facebook");
         setLoading(false);
       }
     }
   }, [SocialError]);
 
   useEffect(() => {
-    const notFilled = email?.length === 0 || firstName?.length === 0 || lastName?.length === 0;
+    const notFilled =
+      email?.length === 0 || firstName?.length === 0 || lastName?.length === 0;
     setDisable(notFilled);
   }, [email, firstName, lastName]);
 
   const handleNext = () => {
     if (!isNameValid(firstName)) {
-      setFirstNameError('Name is too long');
+      setFirstNameError("Name is too long");
       return;
     }
     if (!isNameValid(lastName)) {
-      setLastNameError('Name is too long');
+      setLastNameError("Name is too long");
       return;
     }
     if (validateEmail()) {
@@ -146,21 +205,20 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
       socialRegister({
         variables: {
           email: email,
-          socialType: 'APPLE',
+          socialType: "APPLE",
           socialid: credential?.user,
         },
-      }).then(async (response:any) => {
-        await AsyncStorage.setItem(
-          ACCESS_TOKEN,
+      }).then(async (response: any) => {
+        await storageService.setAccessToken(
           response?.data?.socialSignon?.result?.apitoken?.accessToken
         );
-        await AsyncStorage.setItem(
-          'USER_ID',
+        await storageService.setUserId(
           response?.data?.socialSignon?.result?.apitoken?.userId
         );
+        syncTimezone();
       });
     } else {
-      setErrorMessage('Please enter valid email');
+      setErrorMessage("Please enter valid email");
     }
   };
 
@@ -169,8 +227,9 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
       availablePath({
         variables: {
           location: {
-            type: 'Point',
-            coordinates: locationData?.userSettings?.nodes[0]?.location?.geojson?.coordinates || [0, 0],
+            type: "Point",
+            coordinates: locationData?.userSettings?.nodes[0]?.location?.geojson
+              ?.coordinates || [0, 0],
           },
         },
       });
@@ -191,32 +250,27 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
   ) => {
     (async () => {
       if (response) {
-        const localStoreLanguage = await AsyncStorage.getItem('Language');
-        analytics.track('onboarding_account_created', {
-          distinct_id: response?.socialSignon?.result?.apitoken?.userId,
-          language_code: localStoreLanguage ? localStoreLanguage : '',
+        const localStoreLanguage = await AsyncStorage.getItem("Language");
+        analyticsService.setCioProfile(response?.socialSignon?.result?.apitoken?.userId, {
+          language_code: localStoreLanguage ?? "",
+          first_name: firstName,
+          last_name: lastName,
           email: userEmail,
-          authentication_source: 'Apple',
         });
-        Segment?.cio?.track(response?.socialSignon?.result?.apitoken?.userId, {
-          name: 'onboarding_account_created',
-          data: {
-            email: userEmail,
-            language_code: localStoreLanguage ? localStoreLanguage : '',
-            authentication_source: 'Apple',
+        analyticsService.setAnalyticsProfile(response?.socialSignon?.result?.apitoken?.userId, {
+          language_code: localStoreLanguage ?? "",
+          first_name: firstName,
+          last_name: lastName,
+          $email: userEmail,
+        });
+        analyticsService.track({
+          event: "onboarding_account_created",
+          eventProperties: {
+            authentication_source: "Apple",
           },
+          userId: response?.socialSignon?.result?.apitoken?.userId,
         });
-        Segment?.cio?.identify(
-          response?.socialSignon?.result?.apitoken?.userId,
-          {
-            language_code: localStoreLanguage,
-            email: userEmail || '',
-          }
-        );
-        analytics.getPeople().set({
-          language_code: localStoreLanguage,
-        });
-        callBranchWithoutVariable('onboarding_account_created');
+        callBranchWithoutVariable("onboarding_account_created");
       }
       if (ParamsList?.orgId) {
         createMembership({
@@ -229,7 +283,7 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
           if (res?.data?.createMembership?.membership?.entity?.displayName) {
             analytics
               .getPeople()
-              .union('org_memberships', [
+              .union("org_memberships", [
                 res?.data?.createMembership?.membership?.entity?.displayName,
               ]);
           }
@@ -247,18 +301,16 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
   ) => {
     (async () => {
       if (response) {
-        let neighborhood= data?.neighbourhood_name ||route?.params?.data?.neighborhood_name;
+        let neighborhood =
+          data?.neighbourhood_name || route?.params?.data?.neighborhood_name;
         const { userId, accessToken } =
           response?.socialSignon?.result?.apitoken;
-        Segment?.cio?.identify(userId, {
-          first_name: firstName,
-          last_name: lastName,
-          email: userEmail,
-        });
+        setUserId(userId);
         setUserID(userId);
         setUserEmail(userEmail);
-        await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
-        await AsyncStorage.setItem("USER_ID", userId);
+        await storageService.setAccessToken(accessToken);
+        await storageService.setUserId(userId);
+
         await AsyncStorage.setItem("USER_EMAIL", userEmail);
         let climate_interset: any = await AsyncStorage.getItem(
           "climiate_interest"
@@ -268,28 +320,40 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
           query: USER_ID,
           data: { getCurrentUserId: userId },
         });
-        let location:any = await AsyncStorage.getItem('LOCATION');
+        let location: any = await AsyncStorage.getItem("LOCATION");
         location = JSON.parse(location);
         let typeId = locationTypeData?.find(
-          (locationType: any) => locationType?.name === 'home'
+          (locationType: any) => locationType?.name === "home"
         );
         if (response?.socialSignon?.result?.isNewUser) {
-          const displayName = `${firstName} ${lastName?.charAt(0).toUpperCase()}`;
-          await createUserSettings({
-            variables: {
-              userId,
-              displayName: displayName || '',
-              firstName: firstName || '',
-              lastName: lastName || '',
-              location: {
-                type: 'Point',
-                coordinates: [location?.lat, location?.lng],
-              },
-              neighborhood:neighborhood||""
+          const displayName = `${firstName} ${lastName
+            ?.charAt(0)
+            .toUpperCase()}`;
+          let userSettingMutation: any = createUserSettings;
+          let dataObj: any = {
+            userId,
+            displayName: displayName || "",
+            firstName: firstName || "",
+            lastName: lastName || "",
+            location: {
+              type: "Point",
+              coordinates: [location?.lat, location?.lng],
             },
+            neighborhood: neighborhood || "",
+          };
+          if (compostMVP) {
+            userSettingMutation = createUserSettingsForCompost;
+            dataObj = {
+              userId,
+              displayName: displayName || "",
+              firstName: firstName || "",
+            };
+          }
+          await userSettingMutation({
+            variables: dataObj,
           }).then(async (res: any) => {
             analytics.identify(userId);
-            analytics.alias('create_alias', userId);
+            analytics.alias("create_alias", userId);
             analytics.getPeople().set({
               first_name: firstName,
               last_name: lastName,
@@ -297,14 +361,14 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
               date: new Date().toDateString(),
             });
             await AsyncStorage.setItem(
-              'ID',
+              "ID",
               res?.data?.createUserSetting?.userSetting?.id
             );
             if (typeId) {
               await createUserLocation({
                 variables: {
                   location: {
-                    type: 'Point',
+                    type: "Point",
                     coordinates: [location?.lat, location?.lng],
                   },
                   userId: userId,
@@ -323,10 +387,14 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
               name: firstName,
               email: userEmail,
             });
-            navigation.reset({
-              index: 0,
-              routes: [{ name: 'Root' }],
-            });
+            if (compostMVP) {
+              getCompostTrackFun(userId);
+            } else {
+              navigation.reset({
+                index: 0,
+                routes: [{ name: "Root" }],
+              });
+            }
           });
         } else {
           if (availAblePartnerTrack?.tracks?.totalCount > 0) {
@@ -338,12 +406,61 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
           } else {
             setPartnerTrackAvaiable(false);
           }
-          navigation.replace('Root');
+          if (compostMVP) {
+            getCompostTrackFun(userId);
+          } else {
+            navigation.reset({
+              index: 0,
+              routes: [{ name: "Root" }],
+            });
+          }
         }
       }
     })();
     setLoading(false);
   };
+
+  const getCompostTrackFun = (userId: any) => {
+    getCompostAndJoinedTrack({
+      variables: {
+        userId: userId,
+        datatag: ["compost-mvp"],
+      },
+    });
+  };
+
+  const createTrackMembership = (trackId: any) => {
+    createUserMembershipForComposttrack({
+      variables: {
+        trackId,
+        userId: userId,
+        joinedAt: new Date(),
+      },
+      refetchQueries: [GET_USER_JOINED_TRACKS],
+    }).then((response: any) => {
+      navigation.reset({
+        index: 0,
+        routes: [{ name: "CompostRoot" }],
+      });
+    });
+  };
+
+  useEffect(() => {
+    if (compostTrack?.tracks?.nodes?.length > 0) {
+      const idExist = compostTrack?.userTracks?.nodes.find(
+        (item: any) => compostTrack?.tracks?.nodes[0]?.id === item?.trackId
+      );
+      AsyncStorage.setItem("COMPOST_MVP_LOGIN", "true");
+      if (!idExist) {
+        createTrackMembership(compostTrack?.tracks?.nodes[0]?.id);
+      } else {
+        navigation.reset({
+          index: 0,
+          routes: [{ name: "CompostRoot" }],
+        });
+      }
+    }
+  }, [compostTrack]);
 
   return (
     <SafeAreaView style={styles.Container}>
@@ -354,7 +471,7 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
           titleStyle={{ color: Colors.mainlyGreen }}
         />
         <TitleText style={styles.WelcomText}>
-          {LanguageTranslation('WELCOME', language)}
+          {LanguageTranslation("WELCOME", language)}
         </TitleText>
 
         <Text style={styles.messageText}>
@@ -363,7 +480,7 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
         </Text>
         <Input
           errorContainer={{ marginLeft: 11 }}
-          label={LanguageTranslation('FIRST_NAME', language)}
+          label={LanguageTranslation("FIRST_NAME", language)}
           error={firstNameError}
           colorProp={Colors.primaryGround900}
           value={firstName}
@@ -377,7 +494,7 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
         />
         <Input
           errorContainer={{ marginLeft: 11 }}
-          label={LanguageTranslation('LAST_NAME', language)}
+          label={LanguageTranslation("LAST_NAME", language)}
           error={lastNameError}
           colorProp={Colors.primaryGround900}
           ref={lastNameRef}
@@ -391,25 +508,25 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
         <Input
           right={
             <TextInput.Icon
-              name={'email'}
-              color={errorMessage !== '' ? Colors.error : Colors.iconGray}
+              name={"email"}
+              color={errorMessage !== "" ? Colors.error : Colors.iconGray}
             />
           }
-          label={LanguageTranslation('EMAIL', language)}
+          label={LanguageTranslation("EMAIL", language)}
           value={email}
           onChangeText={(e) => {
             setEmail(e);
-            if (errorMessage !== '') {
-              setErrorMessage('');
+            if (errorMessage !== "") {
+              setErrorMessage("");
             }
           }}
           textContentType="emailAddress"
           keyboardType="email-address"
           autoCapitalize="none"
           inputStyle={styles.textInput}
-          colorProp={errorMessage !== '' ? Colors.error : Colors.iconGray}
-          outlineProp={errorMessage !== '' ? Colors.error : Colors.iconGray}
-          error={errorMessage !== '' ? errorMessage : null}
+          colorProp={errorMessage !== "" ? Colors.error : Colors.iconGray}
+          outlineProp={errorMessage !== "" ? Colors.error : Colors.iconGray}
+          error={errorMessage !== "" ? errorMessage : null}
           errorContainer={{ marginLeft: 11 }}
         />
       </ScrollView>
@@ -420,7 +537,7 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
           style={[styles.button, { marginBottom: 25 }]}
           type="primary"
           labelStyle={styles.buttonText}
-          label={'Create Account'}
+          label={"Create Account"}
           onPress={handleNext}
           disabled={disable}
         />

@@ -38,6 +38,7 @@ mutation (
   $userSettingId: String!
   $lastName: String!
   $firstName: String!
+  $zip: Int!
 ) {
   createUpdateUserDetails(
     userInput: { 
@@ -49,6 +50,7 @@ mutation (
       userId: $userId
       firstName: $firstName
       lastName: $lastName
+      zip: $zip
     }
   ) {
     id
@@ -63,6 +65,9 @@ mutation (
     isAnonymousUser
     createdAt
     updatedAt
+    userSetting{
+      zip
+    }
   }
 }`;
 export const Update_User_characteristic=gql`
@@ -229,6 +234,38 @@ export const CREATE_USER_SETTINGS_AND_PROFILE = gql`
     }
   }
 `;
+
+export const CREATE_USER_SETTINGS_AND_PROFILE_FOR_COMPOST = gql`
+  mutation CreateUserSettings(
+    $userId: UUID!
+    $displayName: String!
+    $firstName: String!
+    $lastName: String!
+  ) {
+    createUserSetting(
+      input: {
+        userSetting: {
+          firstName: $firstName
+          lastName: $lastName
+          userId: $userId
+        }
+      }
+    ) {
+      clientMutationId
+      userSetting {
+        id
+        neighbourhood
+      }
+    }
+    createUserProfile(input: { userProfile: { userId: $userId } }) {
+      clientMutationId
+    }
+    updateUser(input: { patch: { displayName: $displayName }, id: $userId }) {
+      clientMutationId
+    }
+  }
+`;
+
 
 export const FORGOT_PASWORD = gql`
   mutation forgotPasswordMutation($email: String!) {

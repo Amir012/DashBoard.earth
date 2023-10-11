@@ -1,4 +1,4 @@
-import { gql } from '@apollo/client';
+import { gql } from "@apollo/client";
 
 export const SPECIES_LIST = gql`
   query SpeciesList {
@@ -22,13 +22,13 @@ export const SPECIES_LIST = gql`
 `;
 
 export const TRACK_OBJECT_DATA = gql`
-query getObjectTrackData($objectId: UUID!) {
-  object(id:$objectId){
-    track{
-      name
+  query getObjectTrackData($objectId: UUID!) {
+    object(id: $objectId) {
+      track {
+        name
+      }
     }
   }
-}
 `;
 
 export const OBJECT_CREATION_ACTION_ITEMS = gql`
@@ -37,13 +37,13 @@ export const OBJECT_CREATION_ACTION_ITEMS = gql`
       id
       title
       name
-      localeStrings{
+      localeStrings {
         title
-      }      
+      }
       objectType {
         id
         name
-        localeStrings{
+        localeStrings {
           name
         }
         attrs: objectTypeAttributes(
@@ -51,7 +51,7 @@ export const OBJECT_CREATION_ACTION_ITEMS = gql`
           filter: { attrOrder: { greaterThan: 0 } }
         ) {
           nodes {
-            localeStrings{
+            localeStrings {
               label
             }
             label
@@ -60,7 +60,7 @@ export const OBJECT_CREATION_ACTION_ITEMS = gql`
             attrOrder
             values: objectTypeValuesByAttrId(orderBy: NAME_ASC) {
               nodes {
-                localeStrings{
+                localeStrings {
                   name
                 }
                 valueOrder
@@ -159,14 +159,23 @@ export const OBJECT_LIST = gql`
         description
       }
     }
-    objects(condition: { ownerId: $userId, typeId: "3b71372f-777a-5d81-ac75-7ab1616c30d5" }) {
+    objects(
+      condition: {
+        ownerId: $userId
+        typeId: "3b71372f-777a-5d81-ac75-7ab1616c30d5"
+      }
+    ) {
       totalCount
       nodes {
         name
         id
         description
         photo
-        userActions(condition: { complete: true }, orderBy: UPDATED_AT_DESC, first: 1) {
+        userActions(
+          condition: { complete: true }
+          orderBy: UPDATED_AT_DESC
+          first: 1
+        ) {
           nodes {
             updatedAt
             complete
@@ -231,7 +240,7 @@ export const USER_INPUT_OBJECT_IMPACTS = gql`
       nodes {
         name
         id
-        userActions(condition: {verified: true}) {
+        userActions(condition: { verified: true }) {
           totalCount
           nodes {
             userActionItems {
@@ -246,29 +255,37 @@ export const USER_INPUT_OBJECT_IMPACTS = gql`
   }
 `;
 
-export const GET_USER_ACTIONS_TOTAL_COUNT = gql`  
+export const GET_USER_ACTIONS_TOTAL_COUNT = gql`
   query getUserActionsTotalCount($userId: UUID!, $first: Int!, $offset: Int!) {
-    userTracks(condition: { userId: $userId,isPartner: false },) {
+    userTracks(condition: { userId: $userId, isPartner: false }) {
       totalCount
-      nodes{
+      nodes {
         id
         trackId
       }
     }
     user(id: $userId) {
-      userActions(orderBy: CREATED_AT_DESC, first: $first, condition: { complete: true }) {
+      userActions(
+        orderBy: CREATED_AT_DESC
+        first: $first
+        condition: { complete: true }
+      ) {
         totalCount
-        nodes{
+        nodes {
           id
         }
       }
-      userSavedActions(first: $first, offset: $offset, orderBy: UPDATED_AT_DESC) {
+      userSavedActions(
+        first: $first
+        offset: $offset
+        orderBy: UPDATED_AT_DESC
+      ) {
         totalCount
-        nodes{
+        nodes {
           id
         }
       }
-      userCharacteristic{
+      userCharacteristic {
         id
         userId
       }
@@ -278,7 +295,10 @@ export const GET_USER_ACTIONS_TOTAL_COUNT = gql`
 
 export const GET_ALL_USER_IMPACTS = gql`
   query GetAllUserImpacts($userId: UUID!) {
-    userTracks(condition: { userId: $userId },filter: { joinedAt: { isNull: false } }) {
+    userTracks(
+      condition: { userId: $userId }
+      filter: { joinedAt: { isNull: false } }
+    ) {
       totalCount
       nodes {
         trackId
@@ -292,7 +312,9 @@ export const GET_ALL_USER_IMPACTS = gql`
                 localeStrings {
                   title
                 }
-                userActions(condition: {verified: true, complete: true, userId: $userId }) {
+                userActions(
+                  condition: { verified: true, complete: true, userId: $userId }
+                ) {
                   totalCount
                 }
                 actionImpacts {
@@ -316,3 +338,22 @@ export const GET_ALL_USER_IMPACTS = gql`
     }
   }
 `;
+
+export const GET_USER_ACTION_COUNT = gql`
+  query {
+    getUserActionCount
+  }
+`;
+
+export const GET_IMPACT_BY_TAG = gql`
+query getImpactsByTag($tags: [String!]) {
+  impacts(filter: { dataTags: { overlaps: $tags } }) {
+    nodes {
+      id
+      name
+      image
+      icon
+      dataTags
+    }
+  }
+}`;

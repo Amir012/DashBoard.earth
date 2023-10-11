@@ -13,6 +13,17 @@ export const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: Colors.warmNeutralGround,
   },
+  beta_button_1:{width:'98.7%',borderRadius:30,backgroundColor:'#FFFFFFE5',height:45,alignSelf:'center',alignItems:'center',justifyContent:'center'},
+  beta_button:{width:'98.7%',borderRadius:30,backgroundColor:'#FFFFFFE5',height:45,alignSelf:'center',justifyContent:'center',alignItems:'center',flexDirection:"row"},
+  // Climate_button: {
+  //   width: "98.7%",
+  //   borderRadius: 30,
+  //   height: 42,
+  //   alignSelf: "center",
+  //   justifyContent: "center",
+  //   alignItems: "center",
+  //   flexDirection: "row",
+  // },
   viewStyle: {
     marginTop: 40,
     width: "100%",
@@ -28,9 +39,9 @@ export const styles = StyleSheet.create({
     position: "absolute",
     width: "90%",
     bottom: 30,
-    alignSelf:'center',
-    justifyContent:'center',
-    flexDirection:'row',
+    alignSelf: "center",
+    justifyContent: "center",
+    flexDirection: "row",
   },
   header_social_signup: {
     marginHorizontal: 20,
@@ -103,15 +114,24 @@ export const styles = StyleSheet.create({
   },
   button_getStaeted: {
     backgroundColor: Colors.lightGreen,
-    width: "85%",
-    height: 45,
-    alignSelf: "center",
+    width: "100%",
     justifyContent: "center",
-    alignItems: "center",
+    height: 48,
     borderRadius: 30,
   },
   getStarted_text: {
     color: Colors.secondary,
+    ...Typography.Coompost_welcome_button,
+    paddingLeft: 5,
+  },
+  getStarted_text_button: {
+    color: Colors.primaryGround900,
+    paddingVertical:10,
+    ...Typography.Coompost_welcome_button,
+    paddingLeft: 5,
+  },
+  explore_text: {
+    color: Colors.white,
     ...Typography.ButtonCopy,
   },
   buttonSocialLoginStyle: {
@@ -194,7 +214,7 @@ export const styles = StyleSheet.create({
     justifyContent: "center",
     alignSelf: "center",
   },
-  getstarted_container: { position: "absolute", width: "100%", top: "58%" },
+  getstarted_container: { width: "85%", alignSelf: "center" },
   // Forgot screen
   forgotScrollViewContainer: {
     justifyContent: "space-between",
@@ -271,7 +291,7 @@ export const styles = StyleSheet.create({
     color: Colors.primaryGround900,
     fontWeight: "bold",
   },
-  termsCondition_sub_view:{height:30,width:'95%'},
+  termsCondition_sub_view: { height: 30, width: "95%" },
   LaSignupLinkText: {
     ...Typography.formLinks,
     textDecorationLine: "underline",
@@ -499,7 +519,7 @@ export const styles = StyleSheet.create({
     alignSelf: "center",
   },
   textView: {
-    marginTop: "9%",
+    marginTop: "7%",
     alignSelf: "center",
     paddingHorizontal: 16,
   },
@@ -507,7 +527,7 @@ export const styles = StyleSheet.create({
     ...Typography.Headinglarge,
     width: 343,
     textAlign: "center",
-    letterSpacing:0.42,
+    letterSpacing: 0.42,
     paddingTop: 10,
     color: Colors.primaryGround900,
   },
@@ -524,7 +544,7 @@ export const styles = StyleSheet.create({
     width: 298,
     color: Colors.primaryGround900,
     ...Typography.gilroy_medium20,
-    marginTop: 35,
+    marginTop: 25,
     marginBottom: "10%",
   },
   StartedButton: {
@@ -586,8 +606,9 @@ export const styles = StyleSheet.create({
 
   bottomBackgroundLayera: {
     position: "absolute",
-    bottom: "1%",
+    bottom: "6%",
     alignSelf: "center",
+    width: "100%",
     // zIndex: -1,
     // bottom:
     //   screenHeight > 500 && screenHeight <= 600

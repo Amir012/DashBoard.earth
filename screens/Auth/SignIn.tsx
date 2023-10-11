@@ -24,7 +24,7 @@ import {
   CREATE_USER_SETTINGS_AND_PROFILE,
   Create_User_Characteristic,
 } from "modules/Auth";
-import { ACCESS_TOKEN } from "services/storage";
+import { ACCESS_TOKEN, storageService } from "services/storage";
 import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
 import { isEmailValid } from "./helpers";
@@ -71,6 +71,8 @@ import { Ionicons } from "@expo/vector-icons";
 import { callBranchWithoutVariable } from "./component/BranchEvent";
 import LogRocket from "@logrocket/react-native";
 import { AppsFlyer } from "constants/AppsFlyer";
+import { analyticsService } from "services/analytics";
+import { useUserSettings } from "context/UserSettingsProvider";
 interface Props {
   navigation: any;
   route: any;
@@ -102,6 +104,7 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
   const setUserSavedLocationWithBound = useSetRecoilState(
     UserSavedLocationWithBound
   );
+  const { syncTimezone } = useUserSettings();
 
   GoogleSignin.configure({
     webClientId:
@@ -133,10 +136,12 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
       fetchPolicy: "no-cache",
     });
 
-  const [getUserDisplayName, { data: userData }] =
-    useLazyQuery(CURRENT_USER_DISPLAY_NAME, {
+  const [getUserDisplayName, { data: userData }] = useLazyQuery(
+    CURRENT_USER_DISPLAY_NAME,
+    {
       fetchPolicy: "no-cache",
-    });
+    }
+  );
 
   const [getUserEmail, { data: userEmailResponse, error: userEmailError }] =
     useLazyQuery(GET_USER_EMAIL, {
@@ -190,14 +195,13 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
                 socialid: currentProfile?.userID,
               },
             }).then(async (response: any) => {
-              await AsyncStorage.setItem(
-                ACCESS_TOKEN,
+              await storageService.setAccessToken(
                 response?.data?.socialSignon?.result?.apitoken?.accessToken
               );
-              await AsyncStorage.setItem(
-                "USER_ID",
+              await storageService.setUserId(
                 response?.data?.socialSignon?.result?.apitoken?.userId
               );
+              syncTimezone();
             });
             setSourceLogin("Facebook");
             setFaceBookLoginSuccess(false);
@@ -304,21 +308,20 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
         },
       })
         .then(async (response: any) => {
-          await AsyncStorage.setItem(
-            ACCESS_TOKEN,
+          await storageService.setAccessToken(
             response?.data?.socialSignon?.result?.apitoken?.accessToken
           );
-          await AsyncStorage.setItem(
-            "USER_ID",
+          await storageService.setUserId(
             response?.data?.socialSignon?.result?.apitoken?.userId
           );
+          syncTimezone();
         })
         .catch((e: any) => {
           if (!credential?.email) {
             navigation.navigate("GetEmailScreen", {
               locationData,
               Social_SignUp_Data: credential,
-              data:{}
+              data: {},
             });
           }
         });
@@ -328,7 +331,7 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
         navigation.navigate("GetEmailScreen", {
           locationData,
           Social_SignUp_Data: credential,
-          data:{}
+          data: {},
         });
       }
     }
@@ -348,14 +351,13 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
           socialType: "GOOGLE",
         },
       }).then(async (response: any) => {
-        await AsyncStorage.setItem(
-          ACCESS_TOKEN,
+        await storageService.setAccessToken(
           response?.data?.socialSignon?.result?.apitoken?.accessToken
         );
-        await AsyncStorage.setItem(
-          "USER_ID",
+        await storageService.setUserId(
           response?.data?.socialSignon?.result?.apitoken?.userId
         );
+        syncTimezone();
       });
       setSourceLogin("Google");
     } catch (error: any) {
@@ -375,7 +377,7 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     (async () => {
-      let userID = await AsyncStorage.getItem("USER_ID");
+      let userID = await storageService.getUserId();
       if (userID) {
         setUserId(userID);
       }
@@ -485,6 +487,7 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
         response?.registerSocial?.apiToken?.userId;
       if (response) {
         const localStoreLanguage = await AsyncStorage.getItem("Language");
+
         if (
           ParamsList?.orgHomePage ||
           ParamsList?.trackId ||
@@ -492,20 +495,27 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
         ) {
           actionItemAnalytics(ParamsList, userId, userEmail, Segment);
         }
-        analytics.track("onboarding_account_created", {
-          distinct_id: userId,
+        analyticsService.setCioProfile(response?.socialSignon?.result?.apitoken?.userId, {
+          language_code: localStoreLanguage ?? "",
+          first_name: firstName,
+          last_name: lastName,
           email: userEmail,
-          language_code: localStoreLanguage ? localStoreLanguage : "",
-          authentication_source: sourceLogin,
         });
-        Segment?.cio?.track(userId, {
-          name: "onboarding_account_created",
-          data: {
-            email: userEmail,
-            language_code: localStoreLanguage ? localStoreLanguage : "",
+        analyticsService.setAnalyticsProfile(response?.socialSignon?.result?.apitoken?.userId, {
+          language_code: localStoreLanguage ?? "",
+          first_name: firstName,
+          last_name: lastName,
+          $email: userEmail,
+        });
+
+        analyticsService.track({
+          event: "onboarding_account_created",
+          eventProperties: {
             authentication_source: sourceLogin,
           },
+          userId: response?.socialSignon?.result?.apitoken?.userId,
         });
+
         callBranchWithoutVariable("onboarding_account_created");
         const eventName = "af_complete_registration";
         const eventValues = { af_registration_method: sourceLogin };
@@ -554,16 +564,17 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
           response?.registerSocial?.apiToken;
         setUserId(userId);
         setUserEmail(userEmail);
-        await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
-        await AsyncStorage.setItem("USER_ID", userId);
+        await storageService.setAccessToken(accessToken);
+        await storageService.setUserId(userId);
         await AsyncStorage.setItem("USER_EMAIL", userEmail);
+        syncTimezone();
         client.writeQuery({
           query: USER_ID,
           data: { getCurrentUserId: userId },
         });
         if (!userEmailResponse?.getCurrentUser?.userSetting) {
           if (response?.socialSignon?.result?.isNewUser || !socialLoginError) {
-            let location:any = await AsyncStorage.getItem("LOCATION");
+            let location: any = await AsyncStorage.getItem("LOCATION");
             let climate_interset: any = await AsyncStorage.getItem(
               "climiate_interest"
             );
@@ -664,13 +675,14 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
         const { userId, accessToken } =
           loginResponse?.login?.apiToken ||
           loginResponse?.socialSignon?.result?.apitoken;
-        await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
-        await AsyncStorage.setItem("USER_ID", userId);
+        await storageService.setAccessToken(accessToken);
+        await storageService.setUserId(userId);
         await AsyncStorage.setItem("ADDRESS", "true");
         await AsyncStorage.setItem("USER_EMAIL", email);
         if (email?.toLowerCase() === "joris+1001@dashboard.earth") {
           await AsyncStorage.setItem("USER_INFO", "defaultUser");
         }
+        syncTimezone();
         const localStoreLanguage = await AsyncStorage.getItem("Language");
         analytics.identify(userId);
         analytics.alias("create_alias", userId);
@@ -702,15 +714,22 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
             "logged in": true,
           },
         });
+
+        syncTimezone();
         if (sourceLogin) {
-          analytics.track("signed_in_successfully", {
-            authentication_source: sourceLogin,
+          analyticsService.setUser(userId, {
+            language_code: localStoreLanguage ?? "",
+            email,
+            firstName,
+            lastName,
           });
-          Segment?.cio?.track(userId, {
-            name: "signed_in_successfully",
-            data: {
+
+          analyticsService.track({
+            event: "signed_in_successfully",
+            eventProperties: {
               authentication_source: sourceLogin,
             },
+            userId,
           });
         }
         await getUserDisplayName();

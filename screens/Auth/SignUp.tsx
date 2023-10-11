@@ -20,8 +20,8 @@ import {
 } from "../../modules/Actions";
 import { TextInput } from "react-native-paper";
 import { GET_ORGANIZATION } from "../../modules/Actions";
-import { ACCESS_TOKEN } from "services/storage";
-import { analytics } from "services/analytics";
+import { ACCESS_TOKEN, storageService } from "services/storage";
+import { analytics, analyticsService } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
 import { useRecoilValue, useSetRecoilState } from "recoil";
 import Typography from "constants/Typography";
@@ -57,6 +57,7 @@ import { callBranchWithoutVariable } from "./component/BranchEvent";
 import LogRocket from "@logrocket/react-native";
 import { AppsFlyer } from "constants/AppsFlyer";
 import { Ionicons } from "@expo/vector-icons";
+import { useUserSettings } from "context/UserSettingsProvider";
 interface Props {
   navigation: any;
   route: any;
@@ -116,6 +117,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
       fetchPolicy: "network-only",
     }
   );
+  const { syncTimezone } = useUserSettings();
 
   const [getUserLocation, { data: locationData, loading: locationLoading }] =
     useLazyQuery(GET_USER_LOCATION, {
@@ -234,8 +236,9 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
             email: email,
           });
           setUserID(userId);
-          await AsyncStorage.setItem(ACCESS_TOKEN, accessToken);
-          await AsyncStorage.setItem("USER_ID", userId);
+          await storageService.setAccessToken(accessToken);
+          await storageService.setUserId(userId);
+          syncTimezone();
           await AsyncStorage.setItem("USER_EMAIL", email);
           client.writeQuery({
             query: USER_ID,
@@ -295,20 +298,26 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
               $email: email,
               date: new Date().toDateString(),
             });
-            analytics.track("onboarding_account_created", {
-              distinct_id: userId,
+            analyticsService.setCioProfile(userId, {
+              language_code: localStoreLanguage ?? "",
+              first_name: firstName,
+              last_name: lastName,
               email: email,
-              language_code: localStoreLanguage ? localStoreLanguage : "",
-              authentication_source: "Email",
             });
-            Segment?.cio?.track(userId, {
-              name: "onboarding_account_created",
-              data: {
-                email: email,
-                language_code: localStoreLanguage ? localStoreLanguage : "",
+            analyticsService.setAnalyticsProfile(userId, {
+              language_code: localStoreLanguage ?? "",
+              first_name: firstName,
+              last_name: lastName,
+              $email: email,
+            });
+            analyticsService.track({
+              event: "onboarding_account_created",
+              eventProperties: {
                 authentication_source: "Email",
               },
+              userId,
             });
+
             const eventName = "af_complete_registration";
             const eventValues = { af_registration_method: "Email" };
             if (typeId) {

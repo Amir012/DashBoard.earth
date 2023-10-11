@@ -31,12 +31,15 @@ import {
 import Swiper from "react-native-swiper";
 import global from "../../services/global";
 import {
+  ADD_USER_TO_PROGRAM,
   Climate_Action,
   GET_ALL_ACTIONS,
   GET_ALL_DEFAULT_ACTIONS,
   GET_Climate_Impact_Image,
   GET_Impact_Images,
   GET_PROGRAM_TRACKS,
+  GET_USER_JOINED_AND_COMPOST_TRACK,
+  GET_USER_JOINED_TRACKS,
   GET_USER_LOCATION,
 } from "modules/Program";
 import { useRecoilValue, useResetRecoilState, useSetRecoilState } from "recoil";
@@ -55,10 +58,11 @@ import {
   partnerTrackAvaiable,
   UserSavedLocationWithBound,
   afterAuthDataState,
+  composttrack,
 } from "services/state";
 import * as Notifications from "expo-notifications";
 import { useSegment } from "hooks/useSegment";
-import { analytics } from "services/analytics";
+import { analytics, analyticsService } from "services/analytics";
 import { LanguageTranslation } from "utils/LanguageData";
 import { Image, ScrollView } from "native-base";
 import TreeListComponent from "./TreeListComponent";
@@ -67,7 +71,7 @@ import {
   branchLinkFollowed,
   branchLinkFollowedForCustomerIO,
 } from "screens/Auth/component/AnalyticsFunction";
-import { ACCESS_TOKEN } from "services/storage";
+import { ACCESS_TOKEN, storageService } from "services/storage";
 import { CURRENT_USER_DISPLAY_NAME, IS_LOGGED_IN } from "modules/Auth";
 import { useFocusEffect, useScrollToTop } from "@react-navigation/native";
 import moment from "moment";
@@ -81,21 +85,25 @@ import {
 import Constants from "expo-constants";
 import LogRocket from "@logrocket/react-native";
 import DefaultUserModal from "components/DefaultUserModal";
-import { ActivityIndicator } from "react-native-paper";
 import LogoutModal from "components/LogoutModal";
+import LogoutCompostModal from "components/CompostSwapModal";
+import { ActivityIndicator } from "react-native-paper";
+import { useDelayedMountHook } from "utils/hooks";
 interface Props {
   navigation: any;
   route: any;
 }
-const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
+const HomeScreen: React.FC<Props> = ({ navigation }) => {
   const language = useRecoilValue(LanguageData);
   const setTrackTypeData = useSetRecoilState(TrackTypeData);
+  const setCompostTrackData = useSetRecoilState(composttrack);
   const setLocationTypeData = useSetRecoilState(LocationTypeData);
-
   const setObjectTypeData = useSetRecoilState(ObjectTypeData);
   const setLocation = useSetRecoilState(UserSavedLocation);
   const setLocationForBounds = useSetRecoilState(UserSavedBounds);
   const [notificationModal, setNotificationModal] = useState(false);
+  const [CompostSwapModal, setCompostSwapModal] = useState(false);
+  const [CompostSwapModal2, setCompostSwapModal2] = useState(false);
   const IsPartnerTrackAvaiable = useRecoilValue<any>(partnerTrackAvaiable);
   const IsOrganizationJoin = useRecoilValue(organizationJoin);
   const hasBranchDeepLinkValue = useRecoilValue(hasBranchDeepLink);
@@ -134,7 +142,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const handleLogout = useCallback(async () => {
     AsyncStorage.removeItem("pagination");
     AsyncStorage.removeItem("ADDRESS");
-    AsyncStorage.removeItem("USER_ID");
+    storageService.removeUserId();
     AsyncStorage.removeItem(ACCESS_TOKEN).then(() => {
       client.writeQuery({
         query: IS_LOGGED_IN,
@@ -197,13 +205,13 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   });
   const [
     getClimateInterest,
-    { data: climateImpactData, loading: climateIntersetLoading },
+    { data: climateImpactData },
   ] = useLazyQuery(GET_Climate_Impact_Image, {
     fetchPolicy: "no-cache",
   });
   const [
     getImpactImage,
-    { data: impactInspirationData, loading: impactInspirationloading },
+    { data: impactInspirationData },
   ] = useLazyQuery(GET_Impact_Images, {
     fetchPolicy: "no-cache",
   });
@@ -216,7 +224,7 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   );
 
-  const [userLanguage, { data: languageData, loading: languageLoading }] =
+  const [userLanguage] =
     useLazyQuery(GET_LANGUAGE_VARIABLES, {
       fetchPolicy: "network-only",
     });
@@ -253,14 +261,16 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const [
     getProgramsList,
-    { data: programTrackData, loading: programTrackLoading },
+    { data: programTrackData },
   ] = useLazyQuery(GET_PROGRAM_TRACKS, {
     fetchPolicy: "network-only",
   });
 
   useEffect(() => {
-    if(userData){
-      let climate_interset = userData?.getCurrentUser?.userSetting?.user?.userCharacteristic?.climateInterest
+    if (userData) {
+      let climate_interset =
+        userData?.getCurrentUser?.userSetting?.user?.userCharacteristic
+          ?.climateInterest;
       if (climate_interset?.length > 0) {
         getClimateInterest({
           variables: {
@@ -556,11 +566,15 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   };
 
-  useEffect(()=> {
-    if(ParamsList){
-      if(global.pathLinkFollowedForCustomerIO === true &&  ParamsList["+clicked_branch_link"] === true && global?.pathLinkFollowed === true){
+  useEffect(() => {
+    if (ParamsList) {
+      if (
+        global.pathLinkFollowedForCustomerIO === true &&
+        ParamsList["+clicked_branch_link"] === true &&
+        global?.pathLinkFollowed === true
+      ) {
         global.pathLinkFollowedForCustomerIO = false;
-        if(ParamsList?.link){
+        if (ParamsList?.link) {
           getBranchLink(ParamsList?.link);
         }
         branchLinkFollowedForCustomerIO(
@@ -571,17 +585,20 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
         );
       }
     }
-  },[])
+  }, []);
 
   useEffect(() => {
     if (hasBranchDeepLinkValue === false) {
       (async () => {
         if (loggedInUserId && !global?.pathLinkFollowed) {
           global.pathLinkFollowed = true;
-          if (ParamsList?.trackId || ParamsList?.actionId || ParamsList?.link || ParamsList?.orgHomePage) {
-            branchLinkFollowed(
-              ParamsList
-            );
+          if (
+            ParamsList?.trackId ||
+            ParamsList?.actionId ||
+            ParamsList?.link ||
+            ParamsList?.orgHomePage
+          ) {
+            branchLinkFollowed(ParamsList);
             branchLinkFollowedForCustomerIO(
               ParamsList,
               loggedInUserId,
@@ -713,23 +730,44 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
 
     CustomerIO.initialize(env, customerData);
   }, []);
-  useEffect(() => {
+
+  // we need to delay requesting push permission a bit
+  // otherwise it will freeze the screen transition
+  useDelayedMountHook(() => {
     (async () => {
       const userInfo = await AsyncStorage.getItem("USER_INFO");
-      if (global.onBoardingNotification === true) {
+      if (global.onBoardingNotification) {
         if (userInfo === "defaultUser" && userInfo) {
           return;
         } else {
           if (Platform.OS === "android") {
-            let permission: any = await Notifications?.getPermissionsAsync();
-            if (permission !== "granted") {
+            let permission = await Notifications.getPermissionsAsync();
+            if (permission.status !== "granted") {
+              // This will be meaningless until this issue is fixed by Expo team
+              // But we can leave it as it is because it will be fixed eventually/hopefully.
+              // https://github.com/expo/expo/issues/19735
+              permission = await Notifications.requestPermissionsAsync();
+            }
+            if (permission.status !== "granted") {
               setNotificationModal(true);
+            } else {
+              pushDeviceToken(permission);
             }
           } else {
             notificationPrompt();
           }
         }
-      } else {
+      }
+    })();
+  });
+
+  useEffect(() => {
+    AsyncStorage.setItem("COMPOST_MVP_LOGIN", "false");
+  }, [])
+
+  useEffect(() => {
+    (async () => {
+      if (!global.onBoardingNotification) {
         if (userData && !userDataLLoading) {
           LogRocket.identify(loggedInUserId, {
             name: userData?.getCurrentUser?.userSetting?.firstName,
@@ -775,35 +813,29 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
     let token: any = "";
     let platform: any = Platform.OS;
     if (permission?.status === "granted") {
-      analytics.track("notification_settings", {
-        notifications_settings: "yes",
-      });
-      Segment?.cio?.track(loggedInUserId, {
-        name: "notification_settings",
-        data: {
+      analyticsService.track({
+        event: "notifications_settings",
+        eventProperties: {
           notifications_settings: "yes",
         },
+        userId: loggedInUserId,
       });
 
-      analytics.getPeople().set({ notifications_settings: "yes" });
-      Segment?.cio?.identify(loggedInUserId, {
+      analyticsService.setUser(loggedInUserId, {
         notifications_settings: "yes",
         email: loggedInUserEmail,
       });
     } else if (permission?.status === "denied") {
-      analytics.track("notification_settings", {
-        notifications_settings: "no",
-      });
-      Segment?.cio?.track(loggedInUserId, {
-        name: "notification_settings",
-        data: {
+      analyticsService.track({
+        event: "notifications_settings",
+        eventProperties: {
           notifications_settings: "no",
         },
+        userId: loggedInUserId,
       });
 
-      analytics.getPeople().set({ notifications_settings: "no" });
-      Segment?.cio?.identify(loggedInUserId, {
-        notifications_setting: "no",
+      analyticsService.setUser(loggedInUserId, {
+        notifications_settings: "no",
         email: loggedInUserEmail,
       });
     }
@@ -1016,6 +1048,38 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
   useEffect(() => {
     handleNavigation();
   }, []);
+  const { data: compostTrack, loading: compostTrachLoading } = useQuery(
+    GET_USER_JOINED_AND_COMPOST_TRACK,
+    {
+      variables: {
+        userId: loggedInUserId,
+        datatag: ["compost-mvp"],
+      },
+      fetchPolicy: "no-cache",
+    }
+  );
+  useEffect(() => {
+    if (compostTrack) {
+      setCompostTrackData(compostTrack);
+    }
+  }, [!compostTrachLoading]);
+  const HomeCompost = () => {
+    setCompostSwapModal2(false);
+    if (compostTrack?.tracks?.nodes?.length > 0) {
+      const idExist = compostTrack?.userTracks?.nodes.find(
+        (item: any) => compostTrack?.tracks?.nodes[0]?.id === item?.trackId
+      );
+      if (idExist) {
+        AsyncStorage.setItem("COMPOST_MVP_LOGIN", "true");
+        navigation.reset({
+          index: 0,
+          routes: [{ name: "CompostRoot" }],
+        });
+      } else {
+        navigation.navigate("BetaWelcomeScreen");
+      }
+    }
+  };
   const handleNavigation = useCallback(() => {
     (async () => {
       const userInfo = await AsyncStorage.getItem("USER_INFO");
@@ -1069,50 +1133,43 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
             screen={"HomeScreen"}
             afterAuthActionNavigation={AfterAuthActionNavigation}
           />
-          <Text style={styles.Impact} numberOfLines={1}>
-            {LanguageTranslation("HOME_IMPACT", language)}
-          </Text>
-          {climateIntersetLoading || impactInspirationloading ? (
-            <View style={styles.ImpactCardView}>
+          {compostTrachLoading ? (
+            <View style={styles.loaderContainer}>
               <ActivityIndicator
                 color={Colors.boldGreenGround}
-                style={styles.loaderPosition}
+                style={{ paddingTop: 15 }}
               />
             </View>
           ) : (
-            <Swiper
-              ref={swiperRef}
-              autoplay={true}
-              autoplayTimeout={5}
-              key={impactImageData?.length}
-              paginationStyle={{ marginTop: 60 }}
-              activeDotColor={Colors.accentCoral}
-              dotColor={"#999999"}
-              dotStyle={{ marginTop: -50 }}
-              activeDotStyle={styles.activeDotStyle}
-              height={305}
-            >
-              {impactImageData?.map((item) => {
-                return (
-                  <TouchableOpacity
-                    onPress={() => next()}
-                    style={[styles.elevation]}
-                  >
-                    <View style={styles.card}>
-                      <ProgressImage
-                        renderIndicator={() => (
-                          <ActivityIndicator color={Colors.boldGreenGround} />
-                        )}
-                        resizeMode={"stretch"}
-                        style={styles.socialImg}
-                        source={{ uri: item?.image?.url }}
-                        borderRadius={20}
-                      />
-                    </View>
-                  </TouchableOpacity>
-                );
-              })}
-            </Swiper>
+            <View style={styles.Compost_card_container}>
+              <Image
+                source={require("../../assets/images/SignUp.gif")}
+                resizeMode={"contain"}
+                style={styles.compost_gif}
+              />
+              <Text style={styles.compost_heading}>
+                {LanguageTranslation("HOME_CORE_APP_JOIN_MVP_HEADER", language)}
+              </Text>
+              <Text style={styles.compost_heading_2}>
+                {LanguageTranslation(
+                  "HOME_CORE_APP_JOIN_MVP_SUBHEADER",
+                  language
+                )}
+              </Text>
+              <Text style={styles.compost_heading_3}>
+                {LanguageTranslation("HOME_CORE_APP_JOIN_MVP_PRIZE", language)}
+              </Text>
+              <TouchableOpacity
+                style={styles.compost_button}
+                onPress={() => {
+                  setCompostSwapModal(true);
+                }}
+              >
+                <Text style={styles.compost_text}>
+                  {LanguageTranslation("HOME_CORE_APP_JOIN_MVP_CTA", language)}
+                </Text>
+              </TouchableOpacity>
+            </View>
           )}
         </ScrollView>
       </View>
@@ -1146,6 +1203,33 @@ const HomeScreen: React.FC<Props> = ({ navigation, route }) => {
         isVisible={notificationModal}
         homeScreen={true}
         setNotificationModal={setNotificationModal}
+      />
+      <LogoutCompostModal
+        navigation={navigation}
+        hide={() => setCompostSwapModal(false)}
+        allow={() => {
+          setCompostSwapModal(false);
+          setTimeout(() => {
+            setCompostSwapModal2(true);
+          }, 500);
+        }}
+        title={"SWITCH_TO_MVP_POPUP_HEADER"}
+        text={"SWITCH_TO_MVP_POPUP_BODY"}
+        Cancel={"SWITCH_TO_MVP_POPUP_CANCEL"}
+        Continue={"SWITCH_TO_MVP_POPUP_CONTINUE"}
+        isVisible={CompostSwapModal}
+        FirstModal={true}
+        setCompostSwapModal={setCompostSwapModal}
+      />
+      <LogoutCompostModal
+        navigation={navigation}
+        hide={() => setCompostSwapModal2(false)}
+        isVisible={CompostSwapModal2}
+        allow={() => {
+          HomeCompost();
+        }}
+        FirstModal={false}
+        setCompostSwapModal={setCompostSwapModal2}
       />
     </View>
   );
