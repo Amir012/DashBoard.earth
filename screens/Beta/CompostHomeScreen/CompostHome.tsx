@@ -187,29 +187,28 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
     let platform: any = Platform.OS;
     if (permission?.status === "granted") {
       analyticsService.track({
-        event: "notification_settings",
+        event: "notifications_settings",
         eventProperties: {
           notifications_settings: "yes",
         },
         userId: loggedInUserId,
       });
-      analytics.getPeople().set({ notifications_settings: "yes" });
-      Segment?.cio?.identify(loggedInUserId, {
+
+      analyticsService.setUser(loggedInUserId, {
         notifications_settings: "yes",
         email: loggedInUserEmail,
       });
     } else if (permission?.status === "denied") {
       analyticsService.track({
-        event: "notification_settings",
+        event: "notifications_settings",
         eventProperties: {
           notifications_settings: "no",
         },
         userId: loggedInUserId,
       });
 
-      analytics.getPeople().set({ notifications_settings: "no" });
-      Segment?.cio?.identify(loggedInUserId, {
-        notifications_setting: "no",
+      analyticsService.setUser(loggedInUserId, {
+        notifications_settings: "no",
         email: loggedInUserEmail,
       });
     }
