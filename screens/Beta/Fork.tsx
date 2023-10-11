@@ -15,26 +15,24 @@ const Fork: React.FC<Props> = ({ navigation }) => {
   const loggedInUserId = useRecoilValue(LoggedInUserId);
 
   const handleNo = () => {
-    analyticsService.setUser(loggedInUserId, {
-      new_composter: true
-    });
-
     analyticsService.track({
       event: "MVP_question_screen_no_clicked",
-      userId: loggedInUserId,
+      eventProperties: {
+        new_composter: true
+      },
     });
+
     navigation.navigate("YesForkScreen_1", { data: "no" });
   };
 
   const handleYes = () => {
-    analyticsService.setUser(loggedInUserId, {
-      already_composting: true
-    });
-
     analyticsService.track({
       event: "MVP_question_screen_yes_clicked",
-      userId: loggedInUserId,
+      eventProperties: {
+        already_composting: true
+      },
     });
+
     navigation.navigate("YesForkScreen_1", { data: "yes" });
   };
 
