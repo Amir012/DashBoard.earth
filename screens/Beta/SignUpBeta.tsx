@@ -356,7 +356,7 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
               labelStyle={[styles.LaSignupButtonText, Typography.ButtonCopy]}
               type="primary"
               label={LanguageTranslation(
-                "CREATE_AN_ACCOUNT_AGREE_TO_TERMS",
+                "SIGN_UP_WITH_EMAIL_CTA",
                 language
               )}
               onPress={handleNext}
