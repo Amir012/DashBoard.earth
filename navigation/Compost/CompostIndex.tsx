@@ -81,24 +81,6 @@ export default function CompostBottomTabNavigator() {
           }}
         />
         <BottomTab.Screen
-          name={"Learn"}
-          component={View}
-          listeners={() => ({
-            tabPress: handleLearnPress,
-          })}
-          options={{
-            tabBarLabel: ({ focused }) => (
-              <Text
-                style={[{ fontWeight: "700" }, styles.bottomSheetLabel]}
-              >{`${LanguageTranslation("", language) || "Learn"}`}</Text>
-            ),
-            tabBarHideOnKeyboard: true,
-            headerShown: false,
-            tabBarIcon: ({ focused }) =>
-              focused ? <SelectedLeaf /> : <Leaf />,
-          }}
-        />
-        <BottomTab.Screen
           name={"Reward"}
           component={RewardNavigator}
           listeners={({ navigation }) => ({
@@ -120,6 +102,24 @@ export default function CompostBottomTabNavigator() {
             headerShown: false,
             tabBarIcon: ({ focused }) =>
               focused ? <RewardSelected /> : <Trophy />,
+          }}
+        />
+        <BottomTab.Screen
+          name={"Learn"}
+          component={ View}
+          listeners={() => ({
+            tabPress: handleLearnPress,
+          })}
+          options={{
+            tabBarLabel: ({ focused }) => (
+              <Text
+                style={[{ fontWeight: "700" }, styles.bottomSheetLabel]}
+              >{`${LanguageTranslation("", language) || "Learn"}`}</Text>
+            ),
+            tabBarHideOnKeyboard: true,
+            headerShown: false,
+            tabBarIcon: ({ focused }) =>
+              focused ? <SelectedLeaf /> : <Leaf />,
           }}
         />
       </BottomTab.Navigator>
