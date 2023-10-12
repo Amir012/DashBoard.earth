@@ -7,7 +7,7 @@ import TitleText from "components/TitleText";
 import { stringToColor } from "utils/color";
 import Typography from "constants/Typography";
 
-interface Member {
+export interface Member {
   id: string;
   displayName: string;
   profilePicture: File;
