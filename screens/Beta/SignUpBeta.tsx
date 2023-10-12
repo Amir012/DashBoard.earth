@@ -130,13 +130,13 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
             const localStoreLanguage = await AsyncStorage.getItem("Language");
 
             analyticsService.setCioProfile(userId, {
-              languageCode: localStoreLanguage ?? "",
+              language_code: localStoreLanguage ?? "",
               first_name: firstName,
               last_name: lastName,
               email: email,
             });
             analyticsService.setAnalyticsProfile(userId, {
-              languageCode: localStoreLanguage ?? "",
+              language_code: localStoreLanguage ?? "",
               first_name: firstName,
               last_name: lastName,
               $email: email,
