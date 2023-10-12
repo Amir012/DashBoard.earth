@@ -12,7 +12,7 @@ import { LanguageData } from "services/state";
 import Colors from "constants/Colors";
 import { LinearGradient } from "expo-linear-gradient";
 import BackIcon from "../../../assets/svg/Close.svg";
-import LogoutCompostModal from "components/CompostSwapModal";
+import { storageService } from "services/storage";
 
 interface Props {
   navigation: any;
@@ -20,10 +20,15 @@ interface Props {
 }
 const CompostSwap: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
-  const [CompostSwapModal, setCompostSwapModal] = useState(false);
 
-  const handleNavigation = () => {
-    setCompostSwapModal(true)
+  const handleNavigation = async()=>  {
+    await storageService.setCompostMVP("false")
+    navigation.replace("Root", {
+      screen: "Home",
+      params: {
+        screen: "HomeScreen",
+      },
+    });
   };
   return (
     <View style={styles.main_Container}>
@@ -70,27 +75,6 @@ const CompostSwap: React.FC<Props> = ({ navigation, route }) => {
             </LinearGradient>
       </View>
     </View>
-    <LogoutCompostModal
-        navigation={navigation}
-        hide={() => setCompostSwapModal(false)}
-        allow={() => { 
-          setCompostSwapModal(false)
-          navigation.replace("Root", {
-            screen: "Home",
-            params: {
-              screen: "HomeScreen",
-            },
-          });
-        }}
-        isVisible={CompostSwapModal}
-        FirstModal={true}
-        CompostSwap={true}
-        title={"SWITCH_TO_CORE_APP_POPUP_HEADER"}
-        text={"SWITCH_TO_CORE_APP_POPUP_BODY"}
-        Cancel={"SWITCH_TO_CORE_APP_POPUP_CANCEL"}
-        Continue={"SWITCH_TO_CORE_APP_POPUP_CONTINUE"}
-        setCompostSwapModal={setCompostSwapModal}
-      />
     </View>
   );
 };

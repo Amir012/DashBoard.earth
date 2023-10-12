@@ -86,7 +86,6 @@ import Constants from "expo-constants";
 import LogRocket from "@logrocket/react-native";
 import DefaultUserModal from "components/DefaultUserModal";
 import LogoutModal from "components/LogoutModal";
-import LogoutCompostModal from "components/CompostSwapModal";
 import { ActivityIndicator } from "react-native-paper";
 import { useDelayedMountHook } from "utils/hooks";
 interface Props {
@@ -102,8 +101,6 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
   const setLocation = useSetRecoilState(UserSavedLocation);
   const setLocationForBounds = useSetRecoilState(UserSavedBounds);
   const [notificationModal, setNotificationModal] = useState(false);
-  const [CompostSwapModal, setCompostSwapModal] = useState(false);
-  const [CompostSwapModal2, setCompostSwapModal2] = useState(false);
   const IsPartnerTrackAvaiable = useRecoilValue<any>(partnerTrackAvaiable);
   const IsOrganizationJoin = useRecoilValue(organizationJoin);
   const hasBranchDeepLinkValue = useRecoilValue(hasBranchDeepLink);
@@ -762,8 +759,10 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
   });
 
   useEffect(() => {
-    AsyncStorage.setItem("COMPOST_MVP_LOGIN", "false");
-  }, [])
+    (async()=>{
+      await storageService.setCompostMVP("false");
+    })
+  })
 
   useEffect(() => {
     (async () => {
@@ -1064,13 +1063,12 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
     }
   }, [!compostTrachLoading]);
   const HomeCompost = () => {
-    setCompostSwapModal2(false);
     if (compostTrack?.tracks?.nodes?.length > 0) {
       const idExist = compostTrack?.userTracks?.nodes.find(
         (item: any) => compostTrack?.tracks?.nodes[0]?.id === item?.trackId
       );
       if (idExist) {
-        AsyncStorage.setItem("COMPOST_MVP_LOGIN", "true");
+        storageService.setCompostMVP("true");
         navigation.reset({
           index: 0,
           routes: [{ name: "CompostRoot" }],
@@ -1162,7 +1160,7 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
               <TouchableOpacity
                 style={styles.compost_button}
                 onPress={() => {
-                  setCompostSwapModal(true);
+                  HomeCompost()
                 }}
               >
                 <Text style={styles.compost_text}>
@@ -1203,33 +1201,6 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
         isVisible={notificationModal}
         homeScreen={true}
         setNotificationModal={setNotificationModal}
-      />
-      <LogoutCompostModal
-        navigation={navigation}
-        hide={() => setCompostSwapModal(false)}
-        allow={() => {
-          setCompostSwapModal(false);
-          setTimeout(() => {
-            setCompostSwapModal2(true);
-          }, 500);
-        }}
-        title={"SWITCH_TO_MVP_POPUP_HEADER"}
-        text={"SWITCH_TO_MVP_POPUP_BODY"}
-        Cancel={"SWITCH_TO_MVP_POPUP_CANCEL"}
-        Continue={"SWITCH_TO_MVP_POPUP_CONTINUE"}
-        isVisible={CompostSwapModal}
-        FirstModal={true}
-        setCompostSwapModal={setCompostSwapModal}
-      />
-      <LogoutCompostModal
-        navigation={navigation}
-        hide={() => setCompostSwapModal2(false)}
-        isVisible={CompostSwapModal2}
-        allow={() => {
-          HomeCompost();
-        }}
-        FirstModal={false}
-        setCompostSwapModal={setCompostSwapModal2}
       />
     </View>
   );

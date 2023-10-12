@@ -229,9 +229,7 @@ export const MainNavigation = ({ navigation }) => {
       setLoggedIn(token);
 
       const userId: any = await storageService.getUserId();
-      const compostMVPLogin: any = await AsyncStorage.getItem(
-        "COMPOST_MVP_LOGIN"
-      );
+      const compostMVPLogin:any=await storageService.getCompostMVP();
       setCompostLogin(compostMVPLogin);
       const selectedLanguage = await AsyncStorage.getItem("Language");
       const signUp: any = await AsyncStorage.getItem("SignUp");
