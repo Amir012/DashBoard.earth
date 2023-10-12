@@ -3,6 +3,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 export const ACCESS_TOKEN = 'access-token';
 export const USER_ID = 'USER_ID';
 export const USER_SETTING_TIMEZONE = 'user-setting-timezone';
+export const Comptost_MVP="COMPOST_MVP_LOGIN";
 
 class StorageService {
     async setAccessToken(token: string) {
@@ -36,6 +37,12 @@ class StorageService {
     async getUserSettingTimezone() {
         return await AsyncStorage.getItem(USER_SETTING_TIMEZONE);
     }
+    async setCompostMVP(CompostMVP:string) {
+        return await AsyncStorage.setItem(Comptost_MVP, CompostMVP);
+      }
+      async getCompostMVP() {
+        return await AsyncStorage.getItem(Comptost_MVP);
+      }
     
     async clear() {
         await AsyncStorage.clear();

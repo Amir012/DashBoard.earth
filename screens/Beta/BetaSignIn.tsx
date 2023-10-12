@@ -774,20 +774,22 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   useEffect(() => {
-    if (compostTrack?.tracks?.nodes?.length > 0) {
-      const idExist = compostTrack?.userTracks?.nodes.find(
-        (item: any) => compostTrack?.tracks?.nodes[0]?.id === item?.trackId
-      );
-      AsyncStorage.setItem("COMPOST_MVP_LOGIN", "true");
-      if (!idExist) {
-        createTrackMembership(compostTrack?.tracks?.nodes[0]?.id);
-      } else {
-        navigation.reset({
-          index: 0,
-          routes: [{ name: "CompostRoot" }],
-        });
+    (async()=>{
+      if (compostTrack?.tracks?.nodes?.length > 0) {
+        const idExist = compostTrack?.userTracks?.nodes.find(
+          (item: any) => compostTrack?.tracks?.nodes[0]?.id === item?.trackId
+        );
+        await storageService.setCompostMVP("true");
+        if (!idExist) {
+          createTrackMembership(compostTrack?.tracks?.nodes[0]?.id);
+        } else {
+          navigation.reset({
+            index: 0,
+            routes: [{ name: "CompostRoot" }],
+          });
+        }
       }
-    }
+      })();
   }, [compostTrack]);
 
   return (

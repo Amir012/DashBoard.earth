@@ -12,6 +12,7 @@ import { analyticsService } from "services/analytics";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useMutation } from "@apollo/client";
 import { ADD_USER_TO_PROGRAM, GET_USER_JOINED_TRACKS } from "modules/Program";
+import { storageService } from "services/storage";
 interface Props {
   navigation: any;
   route: any;
@@ -41,7 +42,8 @@ const YesForkScreen_2: React.FC<Props> = ({ navigation, route }) => {
   const [createUserMembershipForComposttrack] =
   useMutation(ADD_USER_TO_PROGRAM);
 
-  const createTrackMembership = (trackId: any) => {
+  const createTrackMembership = async(trackId: any) => {
+    await storageService.setCompostMVP("true")
     createUserMembershipForComposttrack({
       variables: {
         trackId,
@@ -50,7 +52,6 @@ const YesForkScreen_2: React.FC<Props> = ({ navigation, route }) => {
       },
       refetchQueries: [GET_USER_JOINED_TRACKS],
     }).then((response: any) => {
-      AsyncStorage.setItem("COMPOST_MVP_LOGIN", "true");
       navigation.reset({
         index: 0,
         routes: [{ name: "CompostRoot" }],

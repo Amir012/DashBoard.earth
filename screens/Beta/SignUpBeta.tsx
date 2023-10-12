@@ -189,7 +189,7 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
               lastName,
             },
           }).then(async (res: any) => {
-            await AsyncStorage.setItem("COMPOST_MVP_LOGIN", "true");
+            await storageService.setCompostMVP("true")
             getCompostTrackFun(userId);
           });
         }
@@ -249,7 +249,7 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
       const idExist = compostTrack?.userTracks?.nodes.find(
         (item: any) => compostTrack?.tracks?.nodes[0]?.id === item?.trackId
       );
-      AsyncStorage.setItem("COMPOST_MVP_LOGIN", "true");
+      storageService.setCompostMVP("true")
       if (!idExist) {
         createTrackMembership(compostTrack?.tracks?.nodes[0]?.id);
       } else {
@@ -356,7 +356,7 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
               labelStyle={[styles.LaSignupButtonText, Typography.ButtonCopy]}
               type="primary"
               label={LanguageTranslation(
-                "CREATE_AN_ACCOUNT_AGREE_TO_TERMS",
+                "SIGN_UP_WITH_EMAIL_CTA",
                 language
               )}
               onPress={handleNext}

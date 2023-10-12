@@ -446,11 +446,13 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   useEffect(() => {
+    (async()=>{
     if (compostTrack?.tracks?.nodes?.length > 0) {
       const idExist = compostTrack?.userTracks?.nodes.find(
         (item: any) => compostTrack?.tracks?.nodes[0]?.id === item?.trackId
       );
-      AsyncStorage.setItem("COMPOST_MVP_LOGIN", "true");
+        await storageService.setCompostMVP("true");
+     
       if (!idExist) {
         createTrackMembership(compostTrack?.tracks?.nodes[0]?.id);
       } else {
@@ -460,6 +462,7 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
         });
       }
     }
+  })();
   }, [compostTrack]);
 
   return (
