@@ -354,6 +354,8 @@ query getImpactsByTag($tags: [String!]) {
       image
       icon
       dataTags
+      richDescription
+      description
     }
   }
 }`;
