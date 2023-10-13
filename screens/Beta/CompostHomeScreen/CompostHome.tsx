@@ -54,6 +54,8 @@ import LogRocket from "@logrocket/react-native";
 import { CURRENT_USER_DISPLAY_NAME } from "modules/Auth";
 import { useSprouts } from "context/SproutsProvider";
 import { useDelayedMountHook } from "utils/hooks";
+import CompostAction from "./Component/CompostAction";
+import PostCompostMessage from "./Component/PostCompostMessage";
 
 interface Props {
   navigation: any;
@@ -136,7 +138,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
         }
       }
     })();
-  })
+  });
 
   useEffect(() => {
     (async () => {
@@ -480,7 +482,8 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
         compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.action?.userActionWeeks?.nodes[0]?.lastActionCompletionWeek
       );
       let currentDate = new Date();
-      const timeDifferenceMs = currentDate.getTime() - lastActionWeekDate.getTime() ;
+      const timeDifferenceMs =
+        currentDate.getTime() - lastActionWeekDate.getTime();
       const daysDifference = Math.floor(
         timeDifferenceMs / (1000 * 60 * 60 * 24)
       );
@@ -546,70 +549,12 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
             rightAction={<SproutsCounterHeader />}
           />
           {compostComplete === false ? (
-            <>
-              <Text style={styles.featured}>
-                {LanguageTranslation("HOME_HEADER", language) ||
-                  "Action for you in"}
-              </Text>
-              <PressableComponent
-                style={styles.actionView}
-                onPress={handleCompostedAction}
-              >
-                <Animated.View
-                  style={[
-                    styles.animatedView,
-                    {
-                      width: actionWidth,
-                      height: actionHeight,
-                    },
-                  ]}
-                >
-                  <LinearGradient
-                    style={styles.gradient}
-                    locations={[0, 0.7]}
-                    colors={[Colors.login_gradient, Colors.gradeintColor]}
-                    start={{ x: 0.5, y: 0.9 }}
-                    end={{ x: 0.5, y: 0.1 }}
-                  ></LinearGradient>
-                </Animated.View>
-                <TouchableOpacity
-                  style={styles.IconPress}
-                  onPress={handleCompostedAction}
-                >
-                  <View style={styles.IconView}>
-                    <Image
-                      style={styles.addIcon}
-                      source={require("../../../assets/images/PlusCircle.png")}
-                    />
-                    <Text style={styles.graident_text}>
-                      {LanguageTranslation("HOME_BUTTON", language)}
-                    </Text>
-                  </View>
-                </TouchableOpacity>
-              </PressableComponent>
-              <View style={styles.weeklyLoggedText}>
-                <View style={styles.weeklyLoggedText}>
-                  <CompostMemberAvatars
-                    members={filteredData}
-                    totalMembers={compostCount?.getCurrentActionWeek?.length}
-                    imageSize={24}
-                    imageRadius={30}
-                    descriptionStyle={[
-                      Typography.Beta_terms_condidtion,
-                      ,
-                      {
-                        color: Colors.primaryGround900,
-                        opacity: 0.6,
-                      },
-                    ]}
-                  />
-                  <Text style={styles.component_text}>
-                    {LanguageTranslation("HOME_SOCIAL_COUNTER", language)}
-                  </Text>
-                </View>
-              </View>
-            </>
-          ) : null}
+            <CompostAction
+              onPressAction={handleCompostedAction}
+              members={filteredData}
+              totalMembers={compostCount?.getCurrentActionWeek?.length}
+            />
+          ) : <PostCompostMessage />}
           <View>
             <ScrollView
               horizontal
