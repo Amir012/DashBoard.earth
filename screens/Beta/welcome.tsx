@@ -121,7 +121,7 @@ const BetaWelcomeScreen: React.FC<Props> = ({ navigation }) => {
         <View style={[styles.termsCondition_view,{justifyContent:'center'}]}>
           <View style={styles.get_started}>
               <TouchableOpacity
-                style={[styles.Climate_button]}
+                style={styles.Climate_button}
                 onPress={handleGetStarted}
               >
                 <Text style={styles.getStarted_text_beta}>

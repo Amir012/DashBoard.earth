@@ -1,52 +1,67 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
-export const ACCESS_TOKEN = 'access-token';
-export const USER_ID = 'USER_ID';
-export const USER_SETTING_TIMEZONE = 'user-setting-timezone';
-export const Comptost_MVP="COMPOST_MVP_LOGIN";
+export const ACCESS_TOKEN = "access-token";
+export const USER_ID = "USER_ID";
+export const USER_SETTING_TIMEZONE = "user-setting-timezone";
+export const Comptost_MVP = "COMPOST_MVP_LOGIN";
+export const COMPOST_FIRST_LAUNCH = "COMPOST_FIRST_LAUNCH";
 
 class StorageService {
-    async setAccessToken(token: string) {
-        await AsyncStorage.setItem(ACCESS_TOKEN, token);
-    }
-    
-    async getAccessToken() {
-        return await AsyncStorage.getItem(ACCESS_TOKEN);
-    }
-    
-    async setUserId(userId: string) {
-        await AsyncStorage.setItem(USER_ID, userId);
-    }
-    
-    async getUserId() {
-        return await AsyncStorage.getItem(USER_ID);
-    }
-    
-    async removeAccessToken() {
-        await AsyncStorage.removeItem(ACCESS_TOKEN);
-    }
-    
-    async removeUserId() {
-        await AsyncStorage.removeItem(USER_ID);
-    }
+  async setAccessToken(token: string) {
+    await AsyncStorage.setItem(ACCESS_TOKEN, token);
+  }
 
-    async setUserSettingTimezone(timezone: string) {
-        await AsyncStorage.setItem(USER_SETTING_TIMEZONE, timezone);
-    }
+  async getAccessToken() {
+    return await AsyncStorage.getItem(ACCESS_TOKEN);
+  }
 
-    async getUserSettingTimezone() {
-        return await AsyncStorage.getItem(USER_SETTING_TIMEZONE);
-    }
-    async setCompostMVP(CompostMVP:string) {
-        return await AsyncStorage.setItem(Comptost_MVP, CompostMVP);
-      }
-      async getCompostMVP() {
-        return await AsyncStorage.getItem(Comptost_MVP);
-      }
-    
-    async clear() {
-        await AsyncStorage.clear();
-    }
+  async setUserId(userId: string) {
+    await AsyncStorage.setItem(USER_ID, userId);
+  }
+
+  async getUserId() {
+    return await AsyncStorage.getItem(USER_ID);
+  }
+
+  async removeAccessToken() {
+    await AsyncStorage.removeItem(ACCESS_TOKEN);
+  }
+
+  async removeUserId() {
+    await AsyncStorage.removeItem(USER_ID);
+  }
+
+  async setUserSettingTimezone(timezone: string) {
+    await AsyncStorage.setItem(USER_SETTING_TIMEZONE, timezone);
+  }
+
+  async getUserSettingTimezone() {
+    return await AsyncStorage.getItem(USER_SETTING_TIMEZONE);
+  }
+
+  async setCompostMVP(CompostMVP: string) {
+    return await AsyncStorage.setItem(Comptost_MVP, CompostMVP);
+  }
+
+  async getCompostMVP() {
+    return await AsyncStorage.getItem(Comptost_MVP);
+  }
+
+  async setCompostFirstLaunch(isFirstLaunch: boolean) {
+    await AsyncStorage.setItem(
+      COMPOST_FIRST_LAUNCH,
+      JSON.stringify(isFirstLaunch)
+    );
+  }
+
+  async getCompostFirstLaunch() {
+    const result = await AsyncStorage.getItem(COMPOST_FIRST_LAUNCH);
+    return JSON.parse(result ?? "true");
+  }
+
+  async clear() {
+    await AsyncStorage.clear();
+  }
 }
 
 export const storageService = new StorageService();
