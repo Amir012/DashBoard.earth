@@ -56,6 +56,7 @@ import { useSprouts } from "context/SproutsProvider";
 import { useDelayedMountHook } from "utils/hooks";
 import CompostAction from "./Component/CompostAction";
 import PostCompostMessage from "./Component/PostCompostMessage";
+import { useUserSettings } from "context/UserSettingsProvider";
 
 interface Props {
   navigation: any;
@@ -86,6 +87,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
   const [actionWidth] = useState(new Animated.Value(233));
   const [filteredData, setFilteredData] = useState([]);
   const { updateSprouts } = useSprouts();
+  const { isFirstLaunch, setFirstLaunchCompleted } = useUserSettings();
 
   const items = [
     { id: 0, text: "HOME_YOUR_IMPACT_TAB" },
@@ -526,8 +528,10 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
   const handleNavigation = () => {
     navigation.navigate("CompostHomeDrawer");
   };
-  const PressableComponent =
-    Platform.OS === "android" ? Pressable : TouchableOpacity;
+
+  const handleCloseToolTip = () => {
+    setFirstLaunchCompleted();
+  }
   return (
     <SafeAreaView
       style={styles.main_container_fork3}
@@ -553,6 +557,8 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
               onPressAction={handleCompostedAction}
               members={filteredData}
               totalMembers={compostCount?.getCurrentActionWeek?.length}
+              showTooltip={isFirstLaunch}
+              onCloseTooltip={handleCloseToolTip}
             />
           ) : <PostCompostMessage />}
           <View>

@@ -147,7 +147,7 @@ const OnboardingGetStarted: React.FC<Props> = ({ navigation }) => {
             });
             navigation.navigate("SignUpSocialScreen");
           }}
-          lable={
+          label={
             LanguageTranslation(
               "ONBOARDING_SCREEN_CONTINUE_BUTTON",
               language
