@@ -17,8 +17,7 @@ export default MarkDown;
 const styles = StyleSheet.create({
   container: {
     body: {
-      fontSize: 16,
-      lineHeight: 22,
+      ...Typography.giloryMed_16_line22,
       color: Colors.primaryGround900,
       marginTop: 0,
     },
@@ -43,6 +42,11 @@ const styles = StyleSheet.create({
     },
     paragraph: {
       marginTop: 15,
+    },
+    strong:{
+      color: Colors.primaryGround900,
+      ...Typography.giloryBold_20_line26,
+      marginBottom: 10,
     },
     hr: {
       borderBottomColor: Colors.primaryGround900,
