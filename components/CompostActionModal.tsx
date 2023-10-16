@@ -29,10 +29,9 @@ const CompostActionModal: React.FC<Props> = ({
   data
 }) => {
   const language = useRecoilValue(LanguageData);
-  console.log(data?.richDescription,"aaa")
   return (
     <Modal
-      hasBackdrop={false}
+      hasBackdrop={true}
       isVisible={isVisible}
       onBackdropPress={hide}
       style={styles.modal_container}
@@ -41,22 +40,7 @@ const CompostActionModal: React.FC<Props> = ({
         <ScrollView showsVerticalScrollIndicator={false}>
           <Pressable style={styles.sub_container} onPress={onButtonPress}></Pressable>
           {data?.richDescription  ?
-          <MarkDown description={data?.richDescription}/>:
-          <>
-          <Text style={styles.title}>How did we get this number?</Text>
-          <Text style={styles.textHeading}>
-            {
-              "The average American throws out 6lbs of food scraps per week.\n\nIf you’ve generally separated your food scraps every day this week, you’ve helped divert those 6 lbs of food scraps from going to the LA County landfill."
-            }
-          </Text>
-          <Text style={[styles.title, { marginTop: 32 }]}>
-            Why do we use averages?
-          </Text>
-          <Text style={[styles.textHeading, { paddingBottom: 20 }]}>
-            {
-              "We’re starting with averages to help make it easier to build a habit around tracking. In the future we may explore adding ways to track your impact more precisely."
-            }
-          </Text></>}
+          <MarkDown description={data?.richDescription}/>:null}
         </ScrollView>
       </View>
     </Modal>
