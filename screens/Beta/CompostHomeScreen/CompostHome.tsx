@@ -7,9 +7,9 @@ import {
   TouchableOpacity,
   Animated,
   Platform,
-  Pressable,
   Dimensions,
 } from "react-native";
+import Constants from "expo-constants";
 import { SafeAreaView } from "react-native-safe-area-context";
 import * as Notifications from "expo-notifications";
 import { styles } from "./styles";
@@ -22,14 +22,11 @@ import {
 } from "services/state";
 import CompostHeader from "components/CompostHeader";
 import Colors from "constants/Colors";
-import { LinearGradient } from "expo-linear-gradient";
-import Typography from "constants/Typography";
 import CompostImpactModal from "components/CompostImpactModal";
 import NeighborhoodCard from "./Component/Neighborhood";
-import { analytics, analyticsService } from "services/analytics";
+import { analyticsService } from "services/analytics";
 import global from "../../../services/global";
 import SproutsCounterHeader from "components/SproutsCounterHeader";
-import CompostMemberAvatars from "components/CompostMemberAvatars";
 import { useMutation, useQuery } from "@apollo/client";
 import {
   CREATE_COMPOST_UPDATE_USER_ACTION_WEEK,
@@ -49,7 +46,7 @@ import NeighborhoodLATab from "./Component/NeighborhoodLATab";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import LogoutModal from "components/LogoutModal";
 import { useSegment } from "hooks/useSegment";
-import { CustomerIO } from "customerio-reactnative";
+import { CioLogLevel, CustomerIO, CustomerIOEnv, CustomerioConfig, Region } from "customerio-reactnative";
 import LogRocket from "@logrocket/react-native";
 import { CURRENT_USER_DISPLAY_NAME } from "modules/Auth";
 import { useSprouts } from "context/SproutsProvider";
@@ -72,7 +69,6 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const scrollTabsRef = useRef<ScrollView>(null);
   const [notificationModal, setNotificationModal] = useState(false);
-  const Segment = useSegment();
   const [createCompostUserActionWeek] = useMutation(
     CREATE_COMPOST_USER_ACTION_WEEK
   );
@@ -114,6 +110,27 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
       fetchPolicy: "no-cache",
     }
   );
+
+  useEffect(() => {
+    const customerData = new CustomerioConfig();
+    customerData.logLevel = CioLogLevel.debug;
+    customerData.enableInApp = true;
+    customerData.autoTrackPushEvents = true;
+    // In-app messages are optional and disabled by default
+    // To enable in-app messages, set enableInApp to true
+    const prod =
+      Constants?.manifest2?.extra?.expoClient?.extra?.API_URL ===
+        "https://api.dbe.la/graphql" ||
+      Constants?.manifest?.extra?.API_URL === "https://api.dbe.la/graphql"
+        ? true
+        : false;
+    const env = new CustomerIOEnv();
+    env.siteId = prod ? "01e91161697458b438a4" : "e8cfabc7aa17cee5d32e";
+    env.apiKey = prod ? "c1848adad406f59e911b" : "5d40d47bcddf573c336d";
+    env.region = Region.US;
+
+    CustomerIO.initialize(env, customerData);
+  }, []);
 
   // we need to delay requesting push permission a bit
   // otherwise it will freeze the screen transition
@@ -173,7 +190,6 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
 
   const notificationPrompt = async () => {
     let permission: any;
-    global.onBoardingNotification = false;
     try {
       permission = await Notifications?.requestPermissionsAsync();
       if (permission?.status !== "granted") {
@@ -186,9 +202,12 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
     } catch (error) {}
   };
 
+  const {Segment} = useSegment();
+
   const pushDeviceToken = async (permission: any) => {
     let token: any = "";
     let platform: any = Platform.OS;
+    global.onBoardingNotification = false;
     if (permission?.status === "granted") {
       analyticsService.track({
         event: "notifications_settings",
@@ -198,10 +217,13 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
         userId: loggedInUserId,
       });
 
-      analyticsService.setUser(loggedInUserId, {
+      analyticsService.setAnalyticsUserProfile({
+        notifications_settings: "yes",
+      });
+      analyticsService.setCioProfile(loggedInUserId,{
         notifications_settings: "yes",
         email: loggedInUserEmail,
-      });
+      })
     } else if (permission?.status === "denied") {
       analyticsService.track({
         event: "notifications_settings",
@@ -211,12 +233,14 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
         userId: loggedInUserId,
       });
 
-      analyticsService.setUser(loggedInUserId, {
+      analyticsService.setAnalyticsUserProfile({
+        notifications_settings: "no",
+      });
+      analyticsService.setCioProfile(loggedInUserId,{
         notifications_settings: "no",
         email: loggedInUserEmail,
-      });
+      })
     }
-
     if (!__DEV__) {
       try {
         token = (await Notifications?.getDevicePushTokenAsync()).data;
@@ -224,22 +248,28 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
           if (permission?.status === "granted") {
             CustomerIO.identify(loggedInUserEmail, {});
             CustomerIO.registerDeviceToken(token);
-            Segment?.cio?.identify(loggedInUserId, {
+            analyticsService.setCioProfile(loggedInUserId,{
               push_token: token || "",
               email: loggedInUserEmail,
+            })
+            analyticsService.setAnalyticsUserProfile({
+              push_token:  token || "",
             });
-            analytics.getPeople().set({ push_token: token || "" });
             if (token !== "") {
-              Segment?.cio?.addDevice(loggedInUserId, token, platform, {
-                primary: true,
-              });
+              if (token !== "") {
+                Segment?.cio?.addDevice(loggedInUserId, token, platform, {
+                  primary: true,
+                });
+              }
             }
           } else if (permission?.status === "denied") {
-            Segment?.cio?.identify(loggedInUserId, {
+            analyticsService.setCioProfile(loggedInUserId,{
               push_token: token || "",
               email: loggedInUserEmail,
+            })
+            analyticsService.setAnalyticsUserProfile({
+              push_token:  token || "",
             });
-            analytics.getPeople().set({ push_token: token || "" });
           }
         }
       } catch (error) {}
