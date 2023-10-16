@@ -100,7 +100,6 @@ export const styles = StyleSheet.create({
     height: 253,
     justifyContent: "center",
     alignSelf: "center",
-    marginVertical: 10,
     borderRadius: 150,
   },
   main_container_fork3: {
@@ -273,6 +272,10 @@ export const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     paddingHorizontal: 17,
+    paddingVertical: 20,
+  },
+  compostActionToolTipContent: {
+    borderRadius: 10,
   },
   compostActionToolTipHeader: {
     fontFamily: "gilroy-bold",
@@ -283,7 +286,7 @@ export const styles = StyleSheet.create({
     color: Colors.primaryGround900,
   },
   compostActionToolTipBody: {
-    paddingTop: 5,
+    paddingTop: 8,
   },
   compostActionToolTipBodyText: { textAlign: "center" },
   compostActionToolTipAction: { paddingTop: 12 },
