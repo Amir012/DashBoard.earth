@@ -87,7 +87,6 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     paddingHorizontal: 40,
-    paddingBottom: 23,
   },
   headerText: {
     textAlign: "center",
@@ -96,7 +95,7 @@ const styles = StyleSheet.create({
     color: Colors.primaryGround900,
     ...Typography.gilroy_semibold28,
   },
-  animationContainer: { paddingTop: 23, paddingBottom: 40 },
+  animationContainer: { paddingTop: 10, paddingBottom: 50 },
   animation: { justifyContent: "center", alignItems: "center" },
   circle: { height: 233, width: 233 },
   circleImage: { opacity: 0.5, height: 233, width: 233 },
@@ -107,8 +106,8 @@ const styles = StyleSheet.create({
   },
   circleMessageText: {
     fontSize: 16,
-    fontFamily: "gilroy-medium",
-    fontWeight: "700",
+    fontFamily: "gilroy-bold",
+    fontWeight: "bold",
     lineHeight: 20,
     color: "#929C9B",
     textAlign: "center",
