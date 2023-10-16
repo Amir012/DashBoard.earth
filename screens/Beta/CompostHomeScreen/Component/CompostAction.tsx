@@ -44,6 +44,9 @@ const CompostAction: React.FC<Props> = ({
       <Tooltip
         isVisible={showTooltip}
         useInteractionManager={true}
+        arrowSize={{ width: 60, height: 29 }}
+        displayInsets={{ top: 0, bottom: 0, left: 50, right: 50 }}
+        contentStyle={styles.compostActionToolTipContent}
         content={
           <View
             style={styles.compostActionToolTip}

@@ -69,6 +69,8 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const scrollTabsRef = useRef<ScrollView>(null);
   const [notificationModal, setNotificationModal] = useState(false);
+  const [notificationPermissionRequested, setNotificationPermissionRequested] = useState(false);
+
   const [createCompostUserActionWeek] = useMutation(
     CREATE_COMPOST_USER_ACTION_WEEK
   );
@@ -151,10 +153,14 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
             } else {
               pushDeviceToken(permission);
             }
+
+            setNotificationPermissionRequested(true);
           } else {
             notificationPrompt();
           }
         }
+      } else {
+        setNotificationPermissionRequested(true);
       }
     })();
   });
@@ -200,6 +206,8 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
       }
       pushDeviceToken(permission);
     } catch (error) {}
+
+    setNotificationPermissionRequested(true);
   };
 
   const {Segment} = useSegment();
@@ -587,7 +595,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
               onPressAction={handleCompostedAction}
               members={filteredData}
               totalMembers={compostCount?.getCurrentActionWeek?.length}
-              showTooltip={isFirstLaunch}
+              showTooltip={isFirstLaunch && notificationPermissionRequested}
               onCloseTooltip={handleCloseToolTip}
             />
           ) : <PostCompostMessage />}
