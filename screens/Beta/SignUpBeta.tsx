@@ -9,6 +9,7 @@ import {
 } from "react-native";
 import Colors from "constants/Colors";
 import Button from "components/Button";
+import global from "../../services/global";
 import { useRecoilValue, useSetRecoilState } from "recoil";
 import Typography from "constants/Typography";
 import { LanguageTranslation } from "utils/LanguageData";
@@ -196,6 +197,11 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
       })();
     }
   }, [registerResponse]);
+
+  useEffect(() => {
+    global.onBoardingNotification = true;
+    global.onBoardingFlow = true;
+  }, []);
 
   useEffect(() => {
     if (

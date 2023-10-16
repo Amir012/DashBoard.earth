@@ -11,7 +11,6 @@ import {
 import { styles } from "./styles";
 import Modal from "react-native-modal";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { default as ProgressImage } from "react-native-image-progress";
 import Button from "components/Button";
 import {
   CREATE_USER_LOCATION,
@@ -28,10 +27,8 @@ import {
   useMutation,
   useQuery,
 } from "@apollo/client";
-import Swiper from "react-native-swiper";
 import global from "../../services/global";
 import {
-  ADD_USER_TO_PROGRAM,
   Climate_Action,
   GET_ALL_ACTIONS,
   GET_ALL_DEFAULT_ACTIONS,
@@ -39,7 +36,6 @@ import {
   GET_Impact_Images,
   GET_PROGRAM_TRACKS,
   GET_USER_JOINED_AND_COMPOST_TRACK,
-  GET_USER_JOINED_TRACKS,
   GET_USER_LOCATION,
 } from "modules/Program";
 import { useRecoilValue, useResetRecoilState, useSetRecoilState } from "recoil";
@@ -118,7 +114,6 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const { Segment } = useSegment();
   const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
-  const [impactImageData, setImpactImageData] = useState([]);
   const swiperRef = useRef(null);
   const resetList = useResetRecoilState(LoggedInUserId);
   const client = useApolloClient();
@@ -324,7 +319,6 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
           },
         });
       }
-      setImpactImageData([...impact]);
     }
   }, [climateImpactData, impactInspirationData]);
 
@@ -820,10 +814,13 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
         userId: loggedInUserId,
       });
 
-      analyticsService.setUser(loggedInUserId, {
+      analyticsService.setAnalyticsUserProfile({
+        notifications_settings: "yes",
+      });
+      analyticsService.setCioProfile(loggedInUserId,{
         notifications_settings: "yes",
         email: loggedInUserEmail,
-      });
+      })
     } else if (permission?.status === "denied") {
       analyticsService.track({
         event: "notifications_settings",
@@ -833,10 +830,13 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
         userId: loggedInUserId,
       });
 
-      analyticsService.setUser(loggedInUserId, {
+      analyticsService.setAnalyticsUserProfile({
+        notifications_settings: "no",
+      });
+      analyticsService.setCioProfile(loggedInUserId,{
         notifications_settings: "no",
         email: loggedInUserEmail,
-      });
+      })
     }
 
     if (!__DEV__) {
@@ -846,22 +846,28 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
           if (permission?.status === "granted") {
             CustomerIO.identify(loggedInUserEmail, {});
             CustomerIO.registerDeviceToken(token);
-            Segment?.cio?.identify(loggedInUserId, {
+            analyticsService.setCioProfile(loggedInUserId,{
               push_token: token || "",
               email: loggedInUserEmail,
+            })
+            analyticsService.setAnalyticsUserProfile({
+              push_token:  token || "",
             });
-            analytics.getPeople().set({ push_token: token || "" });
             if (token !== "") {
-              Segment?.cio?.addDevice(loggedInUserId, token, platform, {
-                primary: true,
-              });
+              if (token !== "") {
+                Segment?.cio?.addDevice(loggedInUserId, token, platform, {
+                  primary: true,
+                });
+              }
             }
           } else if (permission?.status === "denied") {
-            Segment?.cio?.identify(loggedInUserId, {
+            analyticsService.setCioProfile(loggedInUserId,{
               push_token: token || "",
               email: loggedInUserEmail,
+            })
+            analyticsService.setAnalyticsUserProfile({
+              push_token:  token || "",
             });
-            analytics.getPeople().set({ push_token: token || "" });
           }
         }
       } catch (error) {}
