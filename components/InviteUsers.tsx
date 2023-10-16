@@ -92,7 +92,7 @@ const styles = StyleSheet.create({
   },
   avatar: {
     borderWidth: 3,
-    borderColor: Colors.white,
+    borderColor: Colors.greyBorderColor,
     width: 38,
     height: 38,
     borderRadius: 30,
