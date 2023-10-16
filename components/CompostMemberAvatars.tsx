@@ -50,19 +50,31 @@ const CompostMemberAvatars: React.FC<Props> = ({
             }
 
             return member.profilePicture?.url ? (
-              <Image
+              <View
                 style={[
-                  styles.image,
+                  styles.imageBackground,
                   {
-                    height: imageSize,
-                    width: imageSize,
-                    borderRadius: imageRadius,
+                    height: imageSize + 4,
+                    width: imageSize + 4,
+                    borderRadius: (imageSize + 4) / 2,
                     left: i * (imageSize * 0.6),
                   },
                 ]}
-                key={member.id}
-                source={{ uri: member.profilePicture?.url }}
-              />
+              >
+                <Image
+                  resizeMode="cover"
+                  style={[
+                    styles.image,
+                    {
+                      height: imageSize,
+                      width: imageSize,
+                      borderRadius: imageSize / 2,
+                    },
+                  ]}
+                  key={member.id}
+                  source={{ uri: member.profilePicture?.url }}
+                />
+              </View>
             ) : (
               <View
                 key={member.id}
@@ -71,7 +83,7 @@ const CompostMemberAvatars: React.FC<Props> = ({
                   {
                     height: imageSize,
                     width: imageSize,
-                    borderRadius: imageRadius,
+                    borderRadius: imageSize / 2,
                   },
                   styles.noAvatar,
                   {
@@ -90,12 +102,7 @@ const CompostMemberAvatars: React.FC<Props> = ({
       ) : null}
       <View>
         {hasMoreMembers ? (
-          <TitleText
-            style={[
-              styles.descriptionText,
-              descriptionStyle,
-            ]}
-          >
+          <TitleText style={[styles.descriptionText, descriptionStyle]}>
             {hasMoreMembers && `${totalMembers} `}
             {membersDescription}
           </TitleText>
@@ -125,14 +132,17 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     borderWidth: 1,
   },
-  image: {
-    borderWidth: 2,
+  imageBackground: {
+    justifyContent: "center",
+    alignItems: "center",
     borderColor: Colors.greyBorderColor,
-    borderRadius: 15,
+    position: "absolute",
+    borderWidth: 4,
+  },
+  image: {
     width: 30,
     height: 30,
     resizeMode: "cover",
-    position: "absolute",
   },
   noAvatarText: {
     textAlign: "center",
