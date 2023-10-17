@@ -228,11 +228,7 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
         setPartnerTrackAvaiable(false);
         setLoading(false);
       }
-      navigation.reset({
-        index: 0,
-        routes: [{ name: "Root" }],
-      });
-      reloadingFalse();
+      getCompostTrackFun(userData?.getCurrentUser?.id);
     }
   }, [availAblePartnerTrack]);
 
@@ -256,7 +252,6 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
           },
         },
       });
-      reloadingFalse();
     }
   }, [locationError, locationData, locationLoading, userData]);
 
@@ -326,8 +321,6 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
           },
         });
       }
-      setGoogleLoading(false);
-      setFaceBookLoading(false);
     })();
   }, [socialLoginResponse, SocialResponse]);
 
@@ -411,8 +404,6 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
       })
         .then(async (response: any) => {
           setAsyncIds(response);
-          let userId = response?.data?.socialSignon?.result?.apitoken?.userId;
-          getCompostTrackFun(userId);
         })
         .catch((error: any) => {
           reloadingFalse();
@@ -482,6 +473,7 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
         });
       }
       }
+      reloadingFalse();
     })();
   }, [compostTrack]);
 
@@ -491,11 +483,13 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
       if (firstName !== "" && lastName !== "" && email) {
         successCallFun(response, email, firstName, lastName);
       } else {
+        let first_name = userEmailResponse?.getCurrentUser?.userSetting?.firstName || firstName;
+        let last_name = userEmailResponse?.getCurrentUser?.userSetting?.lastName || lastName;
         successCallFun(
           response,
           userEmailResponse?.user?.emailsByOwnerId?.nodes[0]?.email,
-          userEmailResponse?.getCurrentUser?.userSetting?.firstName,
-          userEmailResponse?.getCurrentUser?.userSetting?.lastName
+          first_name,
+          last_name
         );
       }
     }
@@ -579,18 +573,21 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
                 });
               }
               await getUserLocation({ variables: { userId } }).then(() => {});
+              await getUserDisplayName();
               await AsyncStorage.setItem(
                 "ID",
                 res?.data?.createUserSetting?.userSetting?.id
               );
             });
+          }else{
+            getCompostTrackFun(userId);
           }
+        }else{
+          getCompostTrackFun(userId);
         }
       }
     })();
     setLoading(false);
-    setGoogleLoading(false);
-    setFaceBookLoading(false);
   };
 
   const appleLogin = async () => {
@@ -618,9 +615,6 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
       })
         .then(async (response: any) => {
           setAsyncIds(response);
-          getCompostTrackFun(
-            response?.data?.socialSignon?.result?.apitoken?.userId
-          );
         })
         .catch((error: any) => {
           if (!credential?.email && credential) {
@@ -702,9 +696,6 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
               })
                 .then(async (response: any) => {
                   setAsyncIds(response);
-                  getCompostTrackFun(
-                    response?.data?.socialSignon?.result?.apitoken?.userId
-                  );
                 })
                 .catch((error: any) => {
                   reloadingFalse();
