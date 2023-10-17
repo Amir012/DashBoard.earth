@@ -588,7 +588,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
         >
           <CompostHeader
             leftAction={<MenuIconHeader onPress={() => handleNavigation()} />}
-            rightAction={<SproutsCounterHeader />}
+            rightAction={<SproutsCounterHeader onPress={()=>{navigation.navigate("Reward")}} />}
           />
           {compostComplete === false ? (
             <CompostAction

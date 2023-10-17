@@ -50,6 +50,7 @@ export const styles = StyleSheet.create({
     backgroundColor: Colors.white,
   },
   LaSignupButtonText: {
+    textTransform:'none',
     ...Typography.Timestamp,
     color: Colors.white,
   },
