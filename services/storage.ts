@@ -5,6 +5,7 @@ export const USER_ID = "USER_ID";
 export const USER_SETTING_TIMEZONE = "user-setting-timezone";
 export const Comptost_MVP = "COMPOST_MVP_LOGIN";
 export const COMPOST_FIRST_LAUNCH = "COMPOST_FIRST_LAUNCH";
+export const CLIMATE_INTEREST = "climiate-interest";
 
 class StorageService {
   async setAccessToken(token: string) {
@@ -13,6 +14,14 @@ class StorageService {
 
   async getAccessToken() {
     return await AsyncStorage.getItem(ACCESS_TOKEN);
+  }
+
+  async setClimateInterest(interest: string) {
+    await AsyncStorage.setItem(CLIMATE_INTEREST, interest);
+  }
+
+  async getClimateInterest() {
+    return await AsyncStorage.getItem(CLIMATE_INTEREST);
   }
 
   async setUserId(userId: string) {
