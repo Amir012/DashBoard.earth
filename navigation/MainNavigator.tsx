@@ -37,6 +37,7 @@ import { ActivityIndicator } from "react-native-paper";
 import {
   AVAILABLE_PATH,
   GET_PROGRAM_TRACK_ACTIONS,
+  GET_USER_JOINED_AND_COMPOST_TRACK,
   GET_USER_LOCATION,
 } from "modules/Program";
 import Colors from "constants/Colors";
@@ -49,6 +50,7 @@ import { useSegment } from "hooks/useSegment";
 import AnonymousLogin from "screens/Auth/AnonymousLogin";
 import { callBranchWithoutVariable } from "screens/ActionScreen/components/ActionsRefactorFunctions";
 import storage from "utils/keyValueStorage";
+import { async } from "@firebase/util";
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -94,7 +96,9 @@ export const MainNavigation = ({ navigation }) => {
     useLazyQuery(GET_USER_TRACKS, {
       fetchPolicy: "network-only",
     });
-
+const [getCompostTrack, { data: compostTrack, loading: compostTrachLoading }] = useLazyQuery(GET_USER_JOINED_AND_COMPOST_TRACK, {
+  fetchPolicy: "no-cache",
+});
   const [userLanguage, { data: languageData, loading: languageLoading }] =
     useLazyQuery(GET_LANGUAGE_VARIABLES, {
       fetchPolicy: "network-only",
@@ -182,11 +186,25 @@ export const MainNavigation = ({ navigation }) => {
   }, []);
 
   const getBranchLink = (link: string) => {
-    if (link?.indexOf("dashboard-earth://") > -1) {
-      setPreviousScreen(link);
-      Linking.openURL(link);
-      return;
-    }
+      if(link?.indexOf("dashboard-earth://compost_mvp")>-1) {
+        if (compostTrack?.tracks?.nodes?.length > 0) {
+          const idExist = compostTrack?.userTracks?.nodes.find(
+            (item: any) => compostTrack?.tracks?.nodes[0]?.id === item?.trackId
+          );
+          if (idExist) {
+            storageService.setCompostMVP("true");
+            Linking.openURL(link);
+          }else {
+            navigation.navigate("BetaWelcomeScreen");
+          }
+        }
+        return
+      }
+      else if (link?.indexOf("dashboard-earth://") > -1) {
+        setPreviousScreen(link);
+        Linking.openURL(link);
+        return;
+      }
     parseDeepLink(link);
   };
 
@@ -199,7 +217,14 @@ export const MainNavigation = ({ navigation }) => {
       global.previous_screen = "action_tab";
     }
   };
-
+  const getCompostTrackFunction=(userId:any)=>{
+    getCompostTrack({
+      variables: {
+        userId: userId,
+        datatag: ["compost-mvp"],
+      },
+    });
+  }
   const parseDeepLink = async (link: string) => {
     const branch_key =
       Constants?.manifest2?.extra?.expoClient?.extra?.branchApiKey ??
@@ -221,6 +246,20 @@ export const MainNavigation = ({ navigation }) => {
       .catch((err) => console.error(err));
   };
 
+  useEffect(()=>{
+    (async()=>{
+      if(compostTrack?.tracks?.nodes?.length > 0){
+        let ParamsList: any = await Branch.getLatestReferringParams();
+        if (ParamsList?.link) {
+          const token: any = await AsyncStorage.getItem(ACCESS_TOKEN);
+          if (token) {
+            getBranchLink(ParamsList?.link);
+          }
+        }
+      }
+    })();
+  },[compostTrack])
+
   const lastNotificationResponse: any =
     Notifications.useLastNotificationResponse();
   useEffect(() => {
@@ -233,7 +272,7 @@ export const MainNavigation = ({ navigation }) => {
       setCompostLogin(compostMVPLogin);
       const selectedLanguage = await AsyncStorage.getItem("Language");
       const signUp: any = await AsyncStorage.getItem("SignUp");
-
+       getCompostTrackFunction(userId);
       await getUserLocation({ variables: { userId } });
       userTracks({ variables: { userId } });
       setSignUpUser(signUp);
@@ -322,6 +361,9 @@ export const MainNavigation = ({ navigation }) => {
         }
         if (!userId) {
           setBranchParams(ParamsList);
+          if(ParamsList?.link?.indexOf("dashboard-earth://compost_mvp")>-1) {
+            navigation.navigate("BetaWelcomeScreen")
+          }
         }
       } else {
         setBranchParams(ParamsList);
@@ -491,7 +533,8 @@ export const MainNavigation = ({ navigation }) => {
     loadingsLangugaeData ||
     availAbleTrackLoading ||
     TrackDataLoading ||
-    locationLoading
+    locationLoading||
+    compostTrachLoading
   ) {
     return (
       <Screen style={{ backgroundColor: Colors.waterGreen }}>
