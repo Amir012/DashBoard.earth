@@ -329,8 +329,6 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         }
         await getUserDisplayName();
       }
-      setGoogleLoading(false);
-      setFaceBookLoading(false);
     })();
   }, [socialLoginResponse, SocialResponse]);
 
@@ -430,11 +428,13 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
       if (firstName !== "" && lastName !== "" && email) {
         successCallFun(response, email, firstName, lastName);
       } else {
+        let first_name = userEmailResponse?.getCurrentUser?.userSetting?.firstName || firstName;
+        let last_name = userEmailResponse?.getCurrentUser?.userSetting?.lastName || lastName;
         successCallFun(
           response,
           userEmailResponse?.user?.emailsByOwnerId?.nodes[0]?.email,
-          userEmailResponse?.getCurrentUser?.userSetting?.firstName,
-          userEmailResponse?.getCurrentUser?.userSetting?.lastName
+          first_name,
+          last_name
         );
       }
     }
@@ -547,6 +547,8 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
                 });
               }
               await getUserLocation({ variables: { userId } }).then(() => {});
+              await getUserDisplayName();
+
               await AsyncStorage.setItem(
                 "ID",
                 res?.data?.createUserSetting?.userSetting?.id
@@ -576,8 +578,6 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
       }
     })();
     setLoading(false);
-    setGoogleLoading(false);
-    setFaceBookLoading(false);
   };
 
   const signUpEvent = (eventName: any, source: any) => {
