@@ -9,6 +9,7 @@ import { LanguageData, LoggedInUserId } from "services/state";
 import { LinearGradient } from "expo-linear-gradient";
 import Colors from "constants/Colors";
 import { analytics, analyticsService } from "services/analytics";
+import { storageService } from "services/storage";
 
 interface Props {
   navigation: any;
@@ -67,7 +68,8 @@ const BetaWelcomeScreen: React.FC<Props> = ({ navigation }) => {
     };
   }, []);
 
-  const handleGetStarted = () => {
+  const handleGetStarted = async() => {
+    await storageService.setClimateInterest(JSON.stringify(["SURPRISE"]));
     analyticsService.track({event: "MVP_welcome_screen_CTA_clicked", userId: loggedInUserId});
     navigation.navigate("Fork");
   }

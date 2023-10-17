@@ -572,12 +572,11 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
           query: USER_ID,
           data: { getCurrentUserId: userId },
         });
+        
         if (!userEmailResponse?.getCurrentUser?.userSetting) {
           if (response?.socialSignon?.result?.isNewUser || !socialLoginError) {
             let location: any = await AsyncStorage.getItem("LOCATION");
-            let climate_interset: any = await AsyncStorage.getItem(
-              "climiate_interest"
-            );
+            let climate_interset: any = await storageService.getClimateInterest();
             climate_interset = JSON.parse(climate_interset);
             location = JSON.parse(location);
             const displayName = `${firstName} ${lastName

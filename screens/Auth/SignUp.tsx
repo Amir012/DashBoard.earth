@@ -220,9 +220,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
   useEffect(() => {
     if (registerResponse) {
       (async () => {
-        let climate_interset: any = await AsyncStorage.getItem(
-          "climiate_interest"
-        );
+        let climate_interset: any = await storageService.getClimateInterest();
         climate_interset = JSON.parse(climate_interset);
         if (registerResponse) {
           const { userId, accessToken } = registerResponse?.register?.apiToken;

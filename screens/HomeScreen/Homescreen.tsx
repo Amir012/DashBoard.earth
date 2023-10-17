@@ -259,30 +259,37 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
   });
 
   useEffect(() => {
-    if (userData) {
-      let climate_interset =
-        userData?.getCurrentUser?.userSetting?.user?.userCharacteristic
-          ?.climateInterest;
-      if (climate_interset?.length > 0) {
-        getClimateInterest({
-          variables: {
-            climateInterest: [climate_interset[0]],
-          },
-        });
-        getClimateAction({
-          variables: {
-            userId: loggedInUserId,
-            climateInterest: [climate_interset[0]],
-          },
-        });
-      } else {
-        getImpactImage({
-          variables: {
-            dataTags: "homepage-impact",
-          },
-        });
+    (async()=>{
+      if (userData) {
+        let climate_interest =
+          userData?.getCurrentUser?.userSetting?.user?.userCharacteristic
+            ?.climateInterest;
+            if(userData?.getCurrentUser?.userSetting?.user?.userCharacteristic
+              ?.climateInterest?.length <= 0 || userData?.getCurrentUser?.userSetting?.user?.userCharacteristic === null){
+                climate_interest = await storageService.getClimateInterest();
+                climate_interest = JSON.parse(climate_interest);
+            }
+        if (climate_interest?.length > 0) {
+          getClimateInterest({
+            variables: {
+              climateInterest: [climate_interest[0]?.toUpperCase()],
+            },
+          });
+          getClimateAction({
+            variables: {
+              userId: loggedInUserId,
+              climateInterest: [climate_interest[0]?.toUpperCase()],
+            },
+          });
+        } else {
+          getImpactImage({
+            variables: {
+              dataTags: "homepage-impact",
+            },
+          });
+        }
       }
-    }
+    })();
   }, [userData]);
 
   useEffect(() => {

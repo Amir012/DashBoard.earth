@@ -312,9 +312,7 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
         await storageService.setUserId(userId);
 
         await AsyncStorage.setItem("USER_EMAIL", userEmail);
-        let climate_interset: any = await AsyncStorage.getItem(
-          "climiate_interest"
-        );
+        let climate_interset: any = await storageService.getClimateInterest();
         climate_interset = JSON.parse(climate_interset);
         client.writeQuery({
           query: USER_ID,
