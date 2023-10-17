@@ -390,6 +390,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
     updateSprouts();
 
     setMeTabModal(true);
+    handleItemClick(0);
   };
 
   const renderSelectedTab = (selectedIndex?: number) => {
