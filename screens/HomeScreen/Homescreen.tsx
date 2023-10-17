@@ -814,7 +814,7 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
     let platform: any = Platform.OS;
     if (permission?.status === "granted") {
       analyticsService.track({
-        event: "notifications_settings",
+        event: "notification_settings",
         eventProperties: {
           notifications_settings: "yes",
         },
@@ -830,7 +830,7 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
       })
     } else if (permission?.status === "denied") {
       analyticsService.track({
-        event: "notifications_settings",
+        event: "notification_settings",
         eventProperties: {
           notifications_settings: "no",
         },
