@@ -13,6 +13,7 @@ import global from "services/global";
 import Button from "components/Button";
 import { LinearGradient } from "expo-linear-gradient";
 import Colors from "constants/Colors";
+import { storageService } from "services/storage";
 interface Props {
   navigation: any;
 }
@@ -63,11 +64,12 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
     navigation.navigate("UserInterests");
   };
 
-  const handleSignIn = () => {
+  const handleSignIn = async() => {
     analytics.track("onboarding_sign_in_clicked");
     Segment?.cio?.trackAnonymous({
       name: "onboarding_sign_in_clicked",
     });
+    await storageService.setClimateInterest(JSON.stringify(["SURPRISE"]));
     navigation.navigate("SignIn");
   };
 

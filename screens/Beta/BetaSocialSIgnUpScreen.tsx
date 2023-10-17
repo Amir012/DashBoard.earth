@@ -556,9 +556,7 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
                 neighborhood: neighborhood || "",
               },
             }).then(async (res: any) => {
-              let climate_interset: any = await AsyncStorage.getItem(
-                "climiate_interest"
-              );
+              let climate_interset: any = await storageService.getClimateInterest();
               climate_interset = JSON.parse(climate_interset);
 
               await charactertistic({

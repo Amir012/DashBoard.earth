@@ -272,13 +272,13 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
         if (climate_interest?.length > 0) {
           getClimateInterest({
             variables: {
-              climateInterest: [climate_interest[0]],
+              climateInterest: [climate_interest[0]?.toUpperCase()],
             },
           });
           getClimateAction({
             variables: {
               userId: loggedInUserId,
-              climateInterest: [climate_interest[0]],
+              climateInterest: [climate_interest[0]?.toUpperCase()],
             },
           });
         } else {
