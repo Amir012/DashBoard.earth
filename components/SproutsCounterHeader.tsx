@@ -1,6 +1,6 @@
 import Typography from "constants/Typography";
 import React, { useEffect } from "react";
-import { Text, StyleSheet, Pressable, TouchableOpacity } from "react-native";
+import { Text, StyleSheet,  TouchableOpacity } from "react-native";
 import { useRecoilValue } from "recoil";
 import { LanguageData } from "services/state";
 import Plant from "../assets/svg/PottedPlant.svg";
