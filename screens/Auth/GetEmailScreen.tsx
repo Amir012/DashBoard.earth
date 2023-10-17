@@ -345,6 +345,7 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
               userId,
               displayName: displayName || "",
               firstName: firstName || "",
+              lastName: lastName || ""
             };
           }
           await userSettingMutation({
