@@ -46,7 +46,13 @@ import NeighborhoodLATab from "./Component/NeighborhoodLATab";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import LogoutModal from "components/LogoutModal";
 import { useSegment } from "hooks/useSegment";
-import { CioLogLevel, CustomerIO, CustomerIOEnv, CustomerioConfig, Region } from "customerio-reactnative";
+import {
+  CioLogLevel,
+  CustomerIO,
+  CustomerIOEnv,
+  CustomerioConfig,
+  Region,
+} from "customerio-reactnative";
 import LogRocket from "@logrocket/react-native";
 import { CURRENT_USER_DISPLAY_NAME } from "modules/Auth";
 import { useSprouts } from "context/SproutsProvider";
@@ -54,6 +60,8 @@ import { useDelayedMountHook } from "utils/hooks";
 import CompostAction from "./Component/CompostAction";
 import PostCompostMessage from "./Component/PostCompostMessage";
 import { useUserSettings } from "context/UserSettingsProvider";
+import CompostMemberAvatars from "components/CompostMemberAvatars";
+import Typography from "constants/Typography";
 
 interface Props {
   navigation: any;
@@ -69,7 +77,6 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const scrollTabsRef = useRef<ScrollView>(null);
   const [notificationModal, setNotificationModal] = useState(false);
-  const [notificationPermissionRequested, setNotificationPermissionRequested] = useState(false);
 
   const [createCompostUserActionWeek] = useMutation(
     CREATE_COMPOST_USER_ACTION_WEEK
@@ -85,7 +92,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
   const [actionWidth] = useState(new Animated.Value(233));
   const [filteredData, setFilteredData] = useState([]);
   const { updateSprouts } = useSprouts();
-  const { isFirstLaunch, setFirstLaunchCompleted } = useUserSettings();
+  const { checkCompostTooltip } = useUserSettings();
 
   const items = [
     { id: 0, text: "HOME_YOUR_IMPACT_TAB" },
@@ -154,13 +161,13 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
               pushDeviceToken(permission);
             }
 
-            setNotificationPermissionRequested(true);
+            checkCompostTooltip();
           } else {
             notificationPrompt();
           }
         }
       } else {
-        setNotificationPermissionRequested(true);
+        checkCompostTooltip();
       }
     })();
   });
@@ -207,10 +214,10 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
       pushDeviceToken(permission);
     } catch (error) {}
 
-    setNotificationPermissionRequested(true);
+    checkCompostTooltip();
   };
 
-  const {Segment} = useSegment();
+  const { Segment } = useSegment();
 
   const pushDeviceToken = async (permission: any) => {
     let token: any = "";
@@ -228,10 +235,10 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
       analyticsService.setAnalyticsUserProfile({
         notifications_settings: "yes",
       });
-      analyticsService.setCioProfile(loggedInUserId,{
+      analyticsService.setCioProfile(loggedInUserId, {
         notifications_settings: "yes",
         email: loggedInUserEmail,
-      })
+      });
     } else if (permission?.status === "denied") {
       analyticsService.track({
         event: "notification_settings",
@@ -244,10 +251,10 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
       analyticsService.setAnalyticsUserProfile({
         notifications_settings: "no",
       });
-      analyticsService.setCioProfile(loggedInUserId,{
+      analyticsService.setCioProfile(loggedInUserId, {
         notifications_settings: "no",
         email: loggedInUserEmail,
-      })
+      });
     }
     if (!__DEV__) {
       try {
@@ -256,12 +263,12 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
           if (permission?.status === "granted") {
             CustomerIO.identify(loggedInUserEmail, {});
             CustomerIO.registerDeviceToken(token);
-            analyticsService.setCioProfile(loggedInUserId,{
+            analyticsService.setCioProfile(loggedInUserId, {
               push_token: token || "",
               email: loggedInUserEmail,
-            })
+            });
             analyticsService.setAnalyticsUserProfile({
-              push_token:  token || "",
+              push_token: token || "",
             });
             if (token !== "") {
               if (token !== "") {
@@ -271,12 +278,12 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
               }
             }
           } else if (permission?.status === "denied") {
-            analyticsService.setCioProfile(loggedInUserId,{
+            analyticsService.setCioProfile(loggedInUserId, {
               push_token: token || "",
               email: loggedInUserEmail,
-            })
+            });
             analyticsService.setAnalyticsUserProfile({
-              push_token:  token || "",
+              push_token: token || "",
             });
           }
         }
@@ -568,9 +575,6 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
     navigation.navigate("CompostHomeDrawer");
   };
 
-  const handleCloseToolTip = () => {
-    setFirstLaunchCompleted();
-  }
   return (
     <SafeAreaView
       style={styles.main_container_fork3}
@@ -589,17 +593,48 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
         >
           <CompostHeader
             leftAction={<MenuIconHeader onPress={() => handleNavigation()} />}
-            rightAction={<SproutsCounterHeader onPress={()=>{navigation.navigate("Reward")}} />}
+            rightAction={
+              <SproutsCounterHeader
+                onPress={() => {
+                  navigation.navigate("Reward");
+                }}
+              />
+            }
           />
-          {compostComplete === false ? (
-            <CompostAction
-              onPressAction={handleCompostedAction}
-              members={filteredData}
-              totalMembers={compostCount?.getCurrentActionWeek?.length}
-              showTooltip={isFirstLaunch && notificationPermissionRequested}
-              onCloseTooltip={handleCloseToolTip}
-            />
-          ) : <PostCompostMessage />}
+          <View style={{ height: 490 }}>
+            {compostComplete === false ? (
+              <View style={{ height: "100%", justifyContent: "space-between" }}>
+                <Text style={styles.featured}>
+                  {LanguageTranslation("HOME_HEADER", language) ||
+                    "Action for you in"}
+                </Text>
+                <CompostAction
+                  onPressAction={handleCompostedAction}
+                  isActive={true}
+                />
+                <View style={styles.weeklyLoggedText}>
+                  <CompostMemberAvatars
+                    members={filteredData}
+                    totalMembers={compostCount?.getCurrentActionWeek?.length}
+                    imageSize={24}
+                    imageRadius={30}
+                    descriptionStyle={[
+                      Typography.Beta_terms_condition,
+                      {
+                        color: Colors.primaryGround900,
+                        opacity: 0.6,
+                      },
+                    ]}
+                  />
+                  <Text style={styles.component_text}>
+                    {LanguageTranslation("HOME_SOCIAL_COUNTER", language)}
+                  </Text>
+                </View>
+              </View>
+            ) : (
+              <PostCompostMessage />
+            )}
+          </View>
           <View>
             <ScrollView
               horizontal
