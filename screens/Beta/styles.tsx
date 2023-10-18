@@ -350,7 +350,7 @@ export const styles = StyleSheet.create({
     color: Colors.primaryGround900,
   },
   LaSignupTermText1: {
-    ...Typography.Beta_terms_condidtion,
+    ...Typography.Beta_terms_condition,
     color:Colors.primaryGround900
   },
   Main_Logo: {
