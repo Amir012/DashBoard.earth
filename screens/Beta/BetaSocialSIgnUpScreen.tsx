@@ -296,11 +296,14 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
         setUserEmail(email);
         await getUserDisplayName();
       }
-      if(loginResponse && SocialResponse?.socialSignon?.result?.isNewUser === true){
+      if (
+        loginResponse &&
+        SocialResponse?.socialSignon?.result?.isNewUser === true
+      ) {
         const { userId } =
-        loginResponse?.login?.apiToken ||
-        loginResponse?.loginSocial?.apiToken ||
-        loginResponse?.socialSignon?.result?.apitoken;
+          loginResponse?.login?.apiToken ||
+          loginResponse?.loginSocial?.apiToken ||
+          loginResponse?.socialSignon?.result?.apitoken;
         const localStoreLanguage = await AsyncStorage.getItem("Language");
         analyticsService.setCioProfile(userId, {
           language_code: localStoreLanguage ?? "",
@@ -353,11 +356,14 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
       },
       refetchQueries: [GET_USER_JOINED_TRACKS],
     }).then((response: any) => {
-      analyticsService.setUser(userId, {
-        email,
-        firstName,
-        lastName,
-        enrolled_in_MVP: true,
+      analyticsService.setUserProfile({
+        userId,
+        userProperties: {
+          email,
+          firstName,
+          lastName,
+          enrolled_in_MVP: true,
+        },
       });
 
       analyticsService.track({
@@ -458,20 +464,20 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
   }, [SocialResponse]);
 
   useEffect(() => {
-    (async()=>{
-    if (compostTrack?.tracks?.nodes?.length > 0) {
-      const idExist = compostTrack?.userTracks?.nodes.find(
-        (item: any) => compostTrack?.tracks?.nodes[0]?.id === item?.trackId
-      );
-      await storageService.setCompostMVP("true")
-      if (!idExist) {
-        createTrackMembership(compostTrack?.tracks?.nodes[0]?.id);
-      } else {
-        navigation.reset({
-          index: 0,
-          routes: [{ name: "CompostRoot" }],
-        });
-      }
+    (async () => {
+      if (compostTrack?.tracks?.nodes?.length > 0) {
+        const idExist = compostTrack?.userTracks?.nodes.find(
+          (item: any) => compostTrack?.tracks?.nodes[0]?.id === item?.trackId
+        );
+        await storageService.setCompostMVP("true");
+        if (!idExist) {
+          createTrackMembership(compostTrack?.tracks?.nodes[0]?.id);
+        } else {
+          navigation.reset({
+            index: 0,
+            routes: [{ name: "CompostRoot" }],
+          });
+        }
       }
       reloadingFalse();
     })();
@@ -483,8 +489,11 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
       if (firstName !== "" && lastName !== "" && email) {
         successCallFun(response, email, firstName, lastName);
       } else {
-        let first_name = userEmailResponse?.getCurrentUser?.userSetting?.firstName || firstName;
-        let last_name = userEmailResponse?.getCurrentUser?.userSetting?.lastName || lastName;
+        let first_name =
+          userEmailResponse?.getCurrentUser?.userSetting?.firstName ||
+          firstName;
+        let last_name =
+          userEmailResponse?.getCurrentUser?.userSetting?.lastName || lastName;
         successCallFun(
           response,
           userEmailResponse?.user?.emailsByOwnerId?.nodes[0]?.email,
@@ -550,7 +559,8 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
                 neighborhood: neighborhood || "",
               },
             }).then(async (res: any) => {
-              let climate_interset: any = await storageService.getClimateInterest();
+              let climate_interset: any =
+                await storageService.getClimateInterest();
               climate_interset = JSON.parse(climate_interset);
 
               await charactertistic({
@@ -579,10 +589,10 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
                 res?.data?.createUserSetting?.userSetting?.id
               );
             });
-          }else{
+          } else {
             getCompostTrackFun(userId);
           }
-        }else{
+        } else {
           getCompostTrackFun(userId);
         }
       }
