@@ -248,7 +248,7 @@ const [getCompostTrack, { data: compostTrack, loading: compostTrachLoading }] = 
 
   useEffect(()=>{
     (async()=>{
-      if(compostTrack?.tracks?.nodes?.length > 0){
+      if(compostTrack?.tracks?.nodes?.length > 0 && languageData){
         let ParamsList: any = await Branch.getLatestReferringParams();
         if (ParamsList?.link) {
           const token: any = await AsyncStorage.getItem(ACCESS_TOKEN);
@@ -258,7 +258,7 @@ const [getCompostTrack, { data: compostTrack, loading: compostTrachLoading }] = 
         }
       }
     })();
-  },[compostTrack])
+  },[compostTrack, languageData])
 
   const lastNotificationResponse: any =
     Notifications.useLastNotificationResponse();
