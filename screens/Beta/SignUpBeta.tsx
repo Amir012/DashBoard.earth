@@ -5,7 +5,7 @@ import {
   TouchableOpacity,
   Alert,
   KeyboardAvoidingView,
-  Platform
+  Platform,
 } from "react-native";
 import Colors from "constants/Colors";
 import Button from "components/Button";
@@ -188,7 +188,7 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
               lastName,
             },
           }).then(async (res: any) => {
-            await storageService.setCompostMVP("true")
+            await storageService.setCompostMVP("true");
             getCompostTrackFun(userId);
           });
         }
@@ -229,18 +229,21 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
       },
       refetchQueries: [GET_USER_JOINED_TRACKS],
     }).then((response: any) => {
-      analyticsService.setUser(userId, {
-        email,
-        firstName,
-        lastName,
-        enrolled_in_MVP: true,
+      analyticsService.setUserProfile({
+        userId,
+        userProperties: {
+          email,
+          firstName,
+          lastName,
+          enrolled_in_MVP: true,
+        },
       });
 
       analyticsService.track({
         event: "enrolled_in_MVP",
         userId,
       });
-      
+
       navigation.reset({
         index: 0,
         routes: [{ name: "CompostRoot" }],
@@ -253,7 +256,7 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
       const idExist = compostTrack?.userTracks?.nodes.find(
         (item: any) => compostTrack?.tracks?.nodes[0]?.id === item?.trackId
       );
-      storageService.setCompostMVP("true")
+      storageService.setCompostMVP("true");
       if (!idExist) {
         createTrackMembership(compostTrack?.tracks?.nodes[0]?.id);
       } else {
@@ -289,69 +292,68 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
           <Text style={styles.LaSignupTitle}>
             {LanguageTranslation("SIGN_UP_EMAIL", language)}
           </Text>
-          <View style={{ paddingVertical: 10 }}>
-          </View>
+          <View style={{ paddingVertical: 10 }}></View>
 
-            <BetaInput
-              errorContainer={{ marginLeft: 11 }}
-              placeholder={LanguageTranslation("SIGN_UP_ENTER_EMAIL", language)}
-              error={emailError}
-              inputStyle={styles.InputField}
-              outlineProp={Colors.primaryGround900}
-              colorProp={Colors.primaryGround900}
-              value={email}
-              ref={emailNameRef}
-              onChangeText={setEmail}
-              returnKeyType="next"
-              onSubmitEditing={() => firstNameRef?.current?.focus()}
-              textContentType="emailAddress"
-              keyboardType="email-address"
-              autoCapitalize="none"
-            />
-            <BetaInput
-              errorContainer={{ marginLeft: 11 }}
-              placeholder={LanguageTranslation("SIGN_UP_NAME", language)}
-              error={firstNameError}
-              ref={firstNameRef}
-              outlineProp={Colors.primaryGround900}
-              colorProp={Colors.primaryGround900}
-              value={firstName}
-              inputStyle={styles.InputField}
-              onChangeText={setFirstName}
-              returnKeyType="next"
-              onSubmitEditing={() => lastNameRef?.current?.focus()}
-              textContentType="givenName"
-            />
-            <BetaInput
-              errorContainer={{ marginLeft: 11 }}
-              placeholder={LanguageTranslation("SIGN_UP_NAME_LAST", language)}
-              error={lastNameError}
-              ref={lastNameRef}
-              outlineProp={Colors.primaryGround900}
-              colorProp={Colors.primaryGround900}
-              value={lastName}
-              inputStyle={styles.InputField}
-              onChangeText={setLastName}
-              returnKeyType="next"
-              onSubmitEditing={() => passwordRef?.current?.focus()}
-              textContentType="givenName"
-            />
-            <BetaInput
-              errorContainer={{ marginLeft: 11 }}
-              inputStyle={styles.InputField}
-              ref={passwordRef}
-              placeholder={LanguageTranslation("SIGN_UP_PASSWORD", language)}
-              error={passwordError}
-              outlineProp={Colors.primaryGround900}
-              colorProp={Colors.primaryGround900}
-              value={password}
-              onChangeText={setPassword}
-              returnKeyType="next"
-              onSubmitEditing={disable ? undefined : handleNext}
-              secureTextEntry={true}
-              textContentType="password"
-            />
-             <View style={styles.viewStyle}></View>
+          <BetaInput
+            errorContainer={{ marginLeft: 11 }}
+            placeholder={LanguageTranslation("SIGN_UP_ENTER_EMAIL", language)}
+            error={emailError}
+            inputStyle={styles.InputField}
+            outlineProp={Colors.primaryGround900}
+            colorProp={Colors.primaryGround900}
+            value={email}
+            ref={emailNameRef}
+            onChangeText={setEmail}
+            returnKeyType="next"
+            onSubmitEditing={() => firstNameRef?.current?.focus()}
+            textContentType="emailAddress"
+            keyboardType="email-address"
+            autoCapitalize="none"
+          />
+          <BetaInput
+            errorContainer={{ marginLeft: 11 }}
+            placeholder={LanguageTranslation("SIGN_UP_NAME", language)}
+            error={firstNameError}
+            ref={firstNameRef}
+            outlineProp={Colors.primaryGround900}
+            colorProp={Colors.primaryGround900}
+            value={firstName}
+            inputStyle={styles.InputField}
+            onChangeText={setFirstName}
+            returnKeyType="next"
+            onSubmitEditing={() => lastNameRef?.current?.focus()}
+            textContentType="givenName"
+          />
+          <BetaInput
+            errorContainer={{ marginLeft: 11 }}
+            placeholder={LanguageTranslation("SIGN_UP_NAME_LAST", language)}
+            error={lastNameError}
+            ref={lastNameRef}
+            outlineProp={Colors.primaryGround900}
+            colorProp={Colors.primaryGround900}
+            value={lastName}
+            inputStyle={styles.InputField}
+            onChangeText={setLastName}
+            returnKeyType="next"
+            onSubmitEditing={() => passwordRef?.current?.focus()}
+            textContentType="givenName"
+          />
+          <BetaInput
+            errorContainer={{ marginLeft: 11 }}
+            inputStyle={styles.InputField}
+            ref={passwordRef}
+            placeholder={LanguageTranslation("SIGN_UP_PASSWORD", language)}
+            error={passwordError}
+            outlineProp={Colors.primaryGround900}
+            colorProp={Colors.primaryGround900}
+            value={password}
+            onChangeText={setPassword}
+            returnKeyType="next"
+            onSubmitEditing={disable ? undefined : handleNext}
+            secureTextEntry={true}
+            textContentType="password"
+          />
+          <View style={styles.viewStyle}></View>
           {loading ? (
             <LoadingButton containerStyle={styles.LaSignupButton} />
           ) : (
@@ -359,10 +361,7 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
               style={styles.LaSignupButton}
               labelStyle={[styles.LaSignupButtonText, Typography.ButtonCopy]}
               type="primary"
-              label={LanguageTranslation(
-                "SIGN_UP_WITH_EMAIL_CTA",
-                language
-              )}
+              label={LanguageTranslation("SIGN_UP_WITH_EMAIL_CTA", language)}
               onPress={handleNext}
               disabled={disable}
             />
