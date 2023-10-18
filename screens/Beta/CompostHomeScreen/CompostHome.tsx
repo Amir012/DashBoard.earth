@@ -383,8 +383,12 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
     }
   };
 
-  const Close = () => {
+  const closeCompostImpactModal = () => {
     setMeTabModal(false);
+  }
+
+  const closeNotificationModal = () => {
+    setNotificationModal(false);
   };
 
   const handleCompostedAction = async () => {
@@ -679,7 +683,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
         </ScrollView>
       )}
       <CompostImpactModal
-        hide={() => Close()}
+        hide={closeCompostImpactModal}
         isVisible={meTabModal}
         onButtonPress={(value: any) => {
           setCompostComplete(value);
@@ -688,7 +692,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
       />
       <LogoutModal
         navigation={navigation}
-        hide={() => Close()}
+        hide={closeNotificationModal}
         allow={() => notificationPrompt()}
         isVisible={notificationModal}
         homeScreen={true}
