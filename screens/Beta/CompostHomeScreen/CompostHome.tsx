@@ -2,13 +2,14 @@ import React, { useEffect, useRef, useState } from "react";
 import {
   View,
   Text,
-  ScrollView,
   Image,
   TouchableOpacity,
   Animated,
   Platform,
   Dimensions,
+  BackHandler,
 } from "react-native";
+import { ScrollView} from 'native-base';
 import Constants from "expo-constants";
 import { SafeAreaView } from "react-native-safe-area-context";
 import * as Notifications from "expo-notifications";
@@ -54,6 +55,7 @@ import { useDelayedMountHook } from "utils/hooks";
 import CompostAction from "./Component/CompostAction";
 import PostCompostMessage from "./Component/PostCompostMessage";
 import { useUserSettings } from "context/UserSettingsProvider";
+import { useFocusEffect, useScrollToTop } from "@react-navigation/native";
 
 interface Props {
   navigation: any;
@@ -571,6 +573,26 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
   const handleCloseToolTip = () => {
     setFirstLaunchCompleted();
   }
+  const scrollRef = useRef();
+  useScrollToTop(scrollRef);
+  useFocusEffect(
+    React.useCallback(() => {
+      handleItemClick(0)
+      scrollRef.current?.scrollTo({
+        y: 0,
+        animated: true,
+      });
+      const onBackPress = () => {
+
+        return true;
+      };
+      BackHandler.addEventListener("hardwareBackPress", onBackPress);
+      return () => {
+        BackHandler.removeEventListener("hardwareBackPress", onBackPress);
+      };
+    }, [])
+  );
+
   return (
     <SafeAreaView
       style={styles.main_container_fork3}
@@ -586,6 +608,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
         <ScrollView
           style={styles.mainScrollView}
           showsVerticalScrollIndicator={false}
+          ref={scrollRef}
         >
           <CompostHeader
             leftAction={<MenuIconHeader onPress={() => handleNavigation()} />}
