@@ -35,6 +35,7 @@ class AnalyticsService {
     userId?: string;
   }) => {
     analytics.track(event, eventProperties);
+    
     const segmentPayload = {
       name: event,
       data: eventProperties,
@@ -46,36 +47,17 @@ class AnalyticsService {
       this.segment?.cio?.trackAnonymous(segmentPayload);
     }
   };
-  setUserProfile = async ({
-    userId, userProperties
-  }: {
-    userId?: string;
-    userProperties: any;
-  }) => {    
-    if (userId) {
-      analytics.identify(userId);
-      analytics.alias("create_alias", userId); 
-    }
-    analytics.getPeople().set({
-      ...userProperties,
-      date: new Date().toDateString(),
-    });
-  };
-  setAnalyticsProfile = async (userId: string, userProperties: any) => {   
+  setMxpanelUserId = async (userId: string, userProperties: any) => {   
     analytics.identify(userId);
     analytics.alias("create_alias", userId); 
+  };
+  setMxpanelUserProfile = async (userProperties: any) => {   
     analytics.getPeople().set({
       ...userProperties,
       date: new Date().toDateString()
     });
   };
-  setAnalyticsUserProfile = async (userProperties: any) => {   
-    analytics.getPeople().set({
-      ...userProperties,
-      date: new Date().toDateString()
-    });
-  };
-  setCioProfile = async (userId: string, userProperties: any) => {    
+  setCioUserProfile = async (userId: string, userProperties: any) => {    
     this.segment?.cio?.identify(userId, userProperties);
   };
 }

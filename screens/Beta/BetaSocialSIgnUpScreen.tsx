@@ -304,24 +304,29 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
           loginResponse?.login?.apiToken ||
           loginResponse?.loginSocial?.apiToken ||
           loginResponse?.socialSignon?.result?.apitoken;
+        
         const localStoreLanguage = await AsyncStorage.getItem("Language");
-        analyticsService.setCioProfile(userId, {
+
+        analyticsService.setCioUserProfile(userId, {
           language_code: localStoreLanguage ?? "",
           first_name: firstName,
           last_name: lastName,
           email: email,
         });
-        analyticsService.setAnalyticsProfile(userId, {
+
+        analyticsService.setMxpanelUserId(userId, {
           language_code: localStoreLanguage ?? "",
           first_name: firstName,
           last_name: lastName,
           $email: email,
         });
+
         analyticsService.track({
           event: "onboarding_account_created",
           eventProperties: {
             authentication_source: socialLoginPlatform,
           },
+          userId,
         });
       }
     })();
@@ -356,14 +361,8 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
       },
       refetchQueries: [GET_USER_JOINED_TRACKS],
     }).then((response: any) => {
-      analyticsService.setUserProfile({
-        userId,
-        userProperties: {
-          email,
-          firstName,
-          lastName,
-          enrolled_in_MVP: true,
-        },
+      analyticsService.setMxpanelUserProfile({
+        enrolled_in_MVP: true,
       });
 
       analyticsService.track({

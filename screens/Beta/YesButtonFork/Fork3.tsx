@@ -53,6 +53,7 @@ const YesForkScreen_3: React.FC<Props> = ({ navigation, route }) => {
   const handleText1 = () => {
     analyticsService.track({
       event: "MVP_no_flow_get_started_1_expanded",
+      userId: loggedInUserId,
     });
     setText1(!text1);
   };
@@ -60,6 +61,7 @@ const YesForkScreen_3: React.FC<Props> = ({ navigation, route }) => {
   const handleText2 = () => {
     analyticsService.track({
       event: "MVP_no_flow_get_started_2_expanded",
+      userId: loggedInUserId,
     });
     setText2(!text2);
   };
@@ -67,12 +69,14 @@ const YesForkScreen_3: React.FC<Props> = ({ navigation, route }) => {
   const handleText3 = () => {
     analyticsService.track({
       event: "MVP_no_flow_get_started_3_expanded",
+      userId: loggedInUserId,
     });
     setText3(!text3);
   };
   const handleNext = () => {
     analyticsService.track({
       event: "MVP_no_flow_arrow_3_clicked",
+      userId: loggedInUserId,
     });
     if (compostTrack?.tracks?.nodes?.length > 0) {
       createTrackMembership(compostTrack?.tracks?.nodes[0]?.id);

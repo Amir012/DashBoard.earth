@@ -296,13 +296,13 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
               $email: email,
               date: new Date().toDateString(),
             });
-            analyticsService.setCioProfile(userId, {
+            analyticsService.setCioUserProfile(userId, {
               language_code: localStoreLanguage ?? "",
               first_name: firstName,
               last_name: lastName,
               email: email,
             });
-            analyticsService.setAnalyticsProfile(userId, {
+            analyticsService.setMxpanelUserId(userId, {
               language_code: localStoreLanguage ?? "",
               first_name: firstName,
               last_name: lastName,

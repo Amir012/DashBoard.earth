@@ -130,13 +130,13 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
             let userId = response?.data?.register?.apiToken?.userId;
             const localStoreLanguage = await AsyncStorage.getItem("Language");
 
-            analyticsService.setCioProfile(userId, {
+            analyticsService.setCioUserProfile(userId, {
               language_code: localStoreLanguage ?? "",
               first_name: firstName,
               last_name: lastName,
               email: email,
             });
-            analyticsService.setAnalyticsProfile(userId, {
+            analyticsService.setMxpanelUserId(userId, {
               language_code: localStoreLanguage ?? "",
               first_name: firstName,
               last_name: lastName,
@@ -229,14 +229,11 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
       },
       refetchQueries: [GET_USER_JOINED_TRACKS],
     }).then((response: any) => {
-      analyticsService.setUserProfile({
-        userId,
-        userProperties: {
-          email,
-          firstName,
-          lastName,
-          enrolled_in_MVP: true,
-        },
+      analyticsService.setMxpanelUserProfile({
+        email,
+        firstName,
+        lastName,
+        enrolled_in_MVP: true,
       });
 
       analyticsService.track({

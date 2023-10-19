@@ -31,10 +31,12 @@ const YesForkScreen_2: React.FC<Props> = ({ navigation, route }) => {
         }
       analyticsService.track({
         event: "MVP_yes_flow_arrow_2_clicked",
+        userId: loggedInUserId,
       });
     } else {
       analyticsService.track({
         event: "MVP_no_flow_arrow_2_clicked",
+        userId: loggedInUserId,
       });
       navigation.navigate("YesForkScreen_3");
     }

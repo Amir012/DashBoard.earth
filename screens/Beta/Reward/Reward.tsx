@@ -127,6 +127,7 @@ const Reward: React.FC<Props> = ({ navigation, route }) => {
               onInvitePress={() => {
                 analyticsService.track({
                   event: "MVP_rewards_tab_invite_clicked link",
+                  userId: loggedInUserId,
                 });
               }}
             />

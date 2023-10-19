@@ -506,13 +506,13 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
           actionItemAnalytics(ParamsList, userId, userEmail, Segment);
         }
 
-        analyticsService.setCioProfile(userId, {
+        analyticsService.setCioUserProfile(userId, {
           language_code: localStoreLanguage ?? "",
           first_name: firstName,
           last_name: lastName,
           email: email,
         });
-        analyticsService.setAnalyticsProfile(userId, {
+        analyticsService.setMxpanelUserId(userId, {
           language_code: localStoreLanguage ?? "",
           first_name: firstName,
           last_name: lastName,
@@ -524,6 +524,7 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
           eventProperties: {
             authentication_source: "email",
           },
+          userId,
         });
 
         callBranchWithoutVariable("onboarding_account_created");
@@ -716,22 +717,26 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
         setUserIdRecoil(userId);
         setUserId(userId);
         setUserEmail(email);
-        analytics.track("login", { "logged in": true });
-        Segment?.cio?.track(userId, {
-          name: "login",
-          data: {
+        analyticsService.track({
+          event: "login",
+          eventProperties: {
             "logged in": true,
           },
+          userId,
         });
+
         if (sourceLogin) {
-          analyticsService.setUserProfile({
-            userId,
-            userProperties: {
-              language_code: localStoreLanguage ?? "",
-              email,
-              firstName,
-              lastName,
-            },
+          analyticsService.setCioUserProfile(userId, {
+            language_code: localStoreLanguage ?? "",
+            first_name: firstName,
+            last_name: lastName,
+            email: email,
+          });
+          analyticsService.setMxpanelUserId(userId, {
+            language_code: localStoreLanguage ?? "",
+            email,
+            firstName,
+            lastName,
           });
 
           analyticsService.track({

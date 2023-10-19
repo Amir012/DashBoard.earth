@@ -819,10 +819,10 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
         userId: loggedInUserId,
       });
 
-      analyticsService.setAnalyticsUserProfile({
+      analyticsService.setMxpanelUserProfile({
         notifications_settings: "yes",
       });
-      analyticsService.setCioProfile(loggedInUserId,{
+      analyticsService.setCioUserProfile(loggedInUserId,{
         notifications_settings: "yes",
         email: loggedInUserEmail,
       })
@@ -835,10 +835,10 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
         userId: loggedInUserId,
       });
 
-      analyticsService.setAnalyticsUserProfile({
+      analyticsService.setMxpanelUserProfile({
         notifications_settings: "no",
       });
-      analyticsService.setCioProfile(loggedInUserId,{
+      analyticsService.setCioUserProfile(loggedInUserId,{
         notifications_settings: "no",
         email: loggedInUserEmail,
       })
@@ -851,11 +851,11 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
           if (permission?.status === "granted") {
             CustomerIO.identify(loggedInUserEmail, {});
             CustomerIO.registerDeviceToken(token);
-            analyticsService.setCioProfile(loggedInUserId,{
+            analyticsService.setCioUserProfile(loggedInUserId,{
               push_token: token || "",
               email: loggedInUserEmail,
             })
-            analyticsService.setAnalyticsUserProfile({
+            analyticsService.setMxpanelUserProfile({
               push_token:  token || "",
             });
             if (token !== "") {
@@ -866,11 +866,11 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
               }
             }
           } else if (permission?.status === "denied") {
-            analyticsService.setCioProfile(loggedInUserId,{
+            analyticsService.setCioUserProfile(loggedInUserId,{
               push_token: token || "",
               email: loggedInUserEmail,
             })
-            analyticsService.setAnalyticsUserProfile({
+            analyticsService.setMxpanelUserProfile({
               push_token:  token || "",
             });
           }

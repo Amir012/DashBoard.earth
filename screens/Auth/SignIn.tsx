@@ -495,8 +495,9 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
         ) {
           actionItemAnalytics(ParamsList, userId, userEmail, Segment);
         }
-        analyticsService.setCioProfile(
-          response?.socialSignon?.result?.apitoken?.userId,
+        const userId = response?.socialSignon?.result?.apitoken?.userId;
+        analyticsService.setCioUserProfile(
+          userId,
           {
             language_code: localStoreLanguage ?? "",
             first_name: firstName,
@@ -504,8 +505,7 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
             email: userEmail,
           }
         );
-        analyticsService.setAnalyticsProfile(
-          response?.socialSignon?.result?.apitoken?.userId,
+        analyticsService.setMxpanelUserProfile(
           {
             language_code: localStoreLanguage ?? "",
             first_name: firstName,
@@ -519,7 +519,7 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
           eventProperties: {
             authentication_source: sourceLogin,
           },
-          userId: response?.socialSignon?.result?.apitoken?.userId,
+          userId: userId,
         });
 
         callBranchWithoutVariable("onboarding_account_created");
@@ -713,24 +713,23 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
         });
         setUserId(userId);
         setUserEmail(email);
-        analytics.track("login", { "logged in": true });
-        Segment?.cio?.track(userId, {
-          name: "login",
-          data: {
+        analyticsService.track({
+          event: "login",
+          eventProperties: {
             "logged in": true,
           },
+          userId,
         });
 
         syncTimezone();
         if (sourceLogin) {
-          analyticsService.setUserProfile({
-            userId,
+          analyticsService.setMxpanelUserId(userId, {
             userProperties: {
               language_code: localStoreLanguage ?? "",
               email,
               firstName,
               lastName,
-            },
+            }
           });
 
           analyticsService.track({

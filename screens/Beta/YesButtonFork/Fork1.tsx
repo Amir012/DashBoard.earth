@@ -3,8 +3,8 @@ import React from "react";
 import { TouchableOpacity } from "react-native-gesture-handler";
 import { styles } from "../styles";
 import { LanguageTranslation } from "utils/LanguageData";
-import { useRecoilValue } from "recoil";
-import { LanguageData } from "services/state";
+import { useRecoilValue, useSetRecoilState } from "recoil";
+import { LanguageData, LoggedInUserId } from "services/state";
 import BackIcon from "../../../assets/svg/BackIconBeta.svg";
 import ProgressBar from "../../../assets/svg/ProgressBarBeta_2.svg";
 import NextIcon from "../../../assets/svg/NextIcon.svg";
@@ -15,16 +15,20 @@ interface Props {
 }
 const YesForkScreen_1: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
+
   const data = route?.params?.data;
 
   const handleNext = () => {
     if (data === "yes") {
       analyticsService.track({
         event: "MVP_yes_flow_arrow_1_clicked",
+        userId: loggedInUserId,
       });
     } else {
       analyticsService.track({
         event: "MVP_no_flow_arrow_1_clicked",
+        userId: loggedInUserId,
       });
     }
     navigation.navigate("YesForkScreen_2", { data: data });
