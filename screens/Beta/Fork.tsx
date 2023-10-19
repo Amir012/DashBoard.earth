@@ -1,4 +1,4 @@
-import { Image, Text, View, TouchableOpacity } from "react-native";
+import { Image, Text, View, TouchableOpacity, ScrollView } from "react-native";
 import React from "react";
 import { styles } from "./styles";
 import { LanguageTranslation } from "utils/LanguageData";
@@ -41,7 +41,7 @@ const Fork: React.FC<Props> = ({ navigation }) => {
   };
 
   return (
-    <View style={styles.main_container_fork}>
+    <ScrollView style={styles.main_container_fork} bounces={false}>
       <View style={styles.header_container}>
         <View>
           <TouchableOpacity
@@ -85,7 +85,7 @@ const Fork: React.FC<Props> = ({ navigation }) => {
           </Text>
         </TouchableOpacity>
       </View>
-    </View>
+    </ScrollView>
   );
 };
 

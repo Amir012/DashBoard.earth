@@ -1,4 +1,4 @@
-import { Image, Text, View } from "react-native";
+import { Image, ScrollView, Text, View } from "react-native";
 import React from "react";
 import { TouchableOpacity } from "react-native-gesture-handler";
 import { styles } from "../styles";
@@ -32,6 +32,7 @@ const YesForkScreen_1: React.FC<Props> = ({ navigation, route }) => {
 
   return (
     <View style={styles.main_container_fork}>
+      <ScrollView showsVerticalScrollIndicator={false} bounces={false}>
       <View style={{ marginTop: "10%", flexDirection: "row" }}>
         <View>
           <TouchableOpacity
@@ -64,12 +65,14 @@ const YesForkScreen_1: React.FC<Props> = ({ navigation, route }) => {
             : LanguageTranslation("ONBOARDING_NO_1_BODY", language)}
         </Text>
       </View>
-      <View style={{ flex: 1 }}>
-        <View style={styles.Next_button}>
-          <TouchableOpacity style={styles.next_Icon} onPress={handleNext}>
-            <NextIcon />
-          </TouchableOpacity>
-        </View>
+      </ScrollView>
+      <View style={styles.Next_button_fork3}>
+        <TouchableOpacity
+          style={styles.next_Icon}
+          onPress={handleNext}
+        >
+          <NextIcon />
+        </TouchableOpacity>
       </View>
     </View>
   );
