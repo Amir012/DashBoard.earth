@@ -251,13 +251,15 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
     (async () => {
       if (response) {
         const localStoreLanguage = await AsyncStorage.getItem("Language");
-        analyticsService.setCioProfile(response?.socialSignon?.result?.apitoken?.userId, {
+        const userId = response?.socialSignon?.result?.apitoken?.userId;
+
+        analyticsService.setCioUserProfile(userId, {
           language_code: localStoreLanguage ?? "",
           first_name: firstName,
           last_name: lastName,
           email: userEmail,
         });
-        analyticsService.setAnalyticsProfile(response?.socialSignon?.result?.apitoken?.userId, {
+        analyticsService.setMxpanelUserProfile({
           language_code: localStoreLanguage ?? "",
           first_name: firstName,
           last_name: lastName,
@@ -268,7 +270,7 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
           eventProperties: {
             authentication_source: "Apple",
           },
-          userId: response?.socialSignon?.result?.apitoken?.userId,
+          userId: userId,
         });
         callBranchWithoutVariable("onboarding_account_created");
       }

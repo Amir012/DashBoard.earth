@@ -15,26 +15,34 @@ const Fork: React.FC<Props> = ({ navigation }) => {
   const loggedInUserId = useRecoilValue(LoggedInUserId);
 
   const handleNo = () => {
-    analyticsService.setUserProfile({
-      userProperties: {
-        new_composter: true,
-      },
+    analyticsService.setMxpanelUserProfile({
+      new_composter: true,
     });
+    if (loggedInUserId) {
+      analyticsService.setCioUserProfile(loggedInUserId, {
+        new_composter: true,
+      });
+    }
     analyticsService.track({
       event: "MVP_question_screen_no_clicked",
+      userId: loggedInUserId,
     });
 
     navigation.navigate("YesForkScreen_1", { data: "no" });
   };
 
   const handleYes = () => {
-    analyticsService.setUserProfile({
-      userProperties: {
-        already_composting: true,
-      },
+    analyticsService.setMxpanelUserProfile({
+      already_composting: true,
     });
+    if (loggedInUserId) {
+      analyticsService.setCioUserProfile(loggedInUserId, {
+        already_composting: true,
+      });
+    }
     analyticsService.track({
       event: "MVP_question_screen_yes_clicked",
+      userId: loggedInUserId,
     });
 
     navigation.navigate("YesForkScreen_1", { data: "yes" });

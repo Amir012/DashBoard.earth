@@ -304,16 +304,22 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         });
         setUserId(userId);
         setUserEmail(email);
-        analytics.track("login", { "logged in": true });
-        Segment?.cio?.track(userId, {
-          name: "login",
-          data: {
+        analyticsService.track({
+          event: "login",
+          eventProperties: {
             "logged in": true,
           },
+          userId,
         });
+
         if (socialLoginPlatform) {
-          analyticsService.setUserProfile({
-            userId,
+          analyticsService.setCioUserProfile(userId, {
+            language_code: localStoreLanguage ?? "",
+            first_name: firstName,
+            last_name: lastName,
+            email: email,
+          });
+          analyticsService.setMxpanelUserId(userId, {
             userProperties: {
               language_code: localStoreLanguage ?? "",
               email,
@@ -477,13 +483,13 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           if (response?.socialSignon?.result?.isNewUser || !socialLoginError) {
             const localStoreLanguage = await AsyncStorage.getItem("Language");
 
-            analyticsService.setCioProfile(userId, {
+            analyticsService.setCioUserProfile(userId, {
               language_code: localStoreLanguage ?? "",
               first_name: firstName,
               last_name: lastName,
               email: email,
             });
-            analyticsService.setAnalyticsProfile(userId, {
+            analyticsService.setMxpanelUserId(userId, {
               language_code: localStoreLanguage ?? "",
               first_name: firstName,
               last_name: lastName,

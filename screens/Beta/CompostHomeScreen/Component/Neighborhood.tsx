@@ -3,12 +3,21 @@ import { View, Text, Image } from "react-native";
 import { styles } from "../styles";
 import { useRecoilValue } from "recoil";
 import { LanguageTranslation } from "utils/LanguageData";
-import { LanguageData } from "services/state";
+import { LanguageData, LoggedInUserId } from "services/state";
 import InviteUsers from "components/InviteUsers";
 import { analyticsService } from "services/analytics";
 
 const NeighborhoodCard: React.FC = ({}) => {
   const language = useRecoilValue(LanguageData);
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
+
+  const onInvitePress = () => {
+    analyticsService.track({
+      event: "MVP_neighborhood_tab_invite_clicked",
+      userId: loggedInUserId,
+    });
+  };
+
   return (
     <View style={{ flex: 1 }}>
       <View style={styles.mainContainer}>
@@ -47,9 +56,7 @@ const NeighborhoodCard: React.FC = ({}) => {
             "COMPOST_MVP_INVITE_BODY",
             language
           )}
-          onInvitePress={() => {
-            analyticsService.track({event: "MVP_neighborhood_tab_invite_clicked"});
-          }}
+          onInvitePress={onInvitePress}
         />
       </View>
     </View>
