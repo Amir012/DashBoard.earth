@@ -1,4 +1,4 @@
-import { StyleSheet, View } from "react-native";
+import { StyleSheet, Text } from "react-native";
 import React from "react";
 import Colors from "constants/Colors";
 import Markdown from "react-native-markdown-display";
@@ -6,7 +6,20 @@ import Typography from "constants/Typography";
 
 const MarkDown = ({ description, onLinkPress }) => {
   return (
-    <Markdown onLinkPress={onLinkPress} style={styles.container}>
+    <Markdown onLinkPress={onLinkPress} style={styles.container}
+    rules={{ 
+      strong: (node, children) => {
+            return (
+              <Text key={node.key} style={styles.container.strong}>
+                {
+                  children.map(child =>
+                    React.cloneElement(child, { style: styles.container.strong })
+                  )
+                }
+              </Text>
+            );
+          },
+      }}>
       {description}
     </Markdown>
   );
@@ -17,8 +30,7 @@ export default MarkDown;
 const styles = StyleSheet.create({
   container: {
     body: {
-      fontSize: 16,
-      lineHeight: 22,
+      ...Typography.giloryMed_16_line22,
       color: Colors.primaryGround900,
       marginTop: 0,
     },
@@ -43,6 +55,11 @@ const styles = StyleSheet.create({
     },
     paragraph: {
       marginTop: 15,
+    },
+    strong:{
+      ...Typography.giloryBold_20_line26,
+      color: Colors.primaryGround900,
+      marginBottom: 10,
     },
     hr: {
       borderBottomColor: Colors.primaryGround900,

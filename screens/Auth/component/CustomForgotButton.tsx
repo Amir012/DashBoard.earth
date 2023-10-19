@@ -19,7 +19,7 @@ const CustomForgotButton: React.FC<Props> = ({ navigation,stylesCustom,text }) =
       style={stylesCustom===true?styles.ForgotLink_Compost:styles.ForgotLink}
     >
       <Text style={stylesCustom===true?styles.compost_underline:styles.underline}>
-        {text?LanguageTranslation(text, language):LanguageTranslation("Forgot_password",LanguageData)}
+        {text?LanguageTranslation(text, language):LanguageTranslation("Forgot_password",language)}
       </Text>
     </TouchableOpacity>
   );

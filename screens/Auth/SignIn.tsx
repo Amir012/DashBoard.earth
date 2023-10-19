@@ -495,18 +495,24 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
         ) {
           actionItemAnalytics(ParamsList, userId, userEmail, Segment);
         }
-        analyticsService.setCioProfile(response?.socialSignon?.result?.apitoken?.userId, {
-          language_code: localStoreLanguage ?? "",
-          first_name: firstName,
-          last_name: lastName,
-          email: userEmail,
-        });
-        analyticsService.setAnalyticsProfile(response?.socialSignon?.result?.apitoken?.userId, {
-          language_code: localStoreLanguage ?? "",
-          first_name: firstName,
-          last_name: lastName,
-          $email: userEmail,
-        });
+        analyticsService.setCioProfile(
+          response?.socialSignon?.result?.apitoken?.userId,
+          {
+            language_code: localStoreLanguage ?? "",
+            first_name: firstName,
+            last_name: lastName,
+            email: userEmail,
+          }
+        );
+        analyticsService.setAnalyticsProfile(
+          response?.socialSignon?.result?.apitoken?.userId,
+          {
+            language_code: localStoreLanguage ?? "",
+            first_name: firstName,
+            last_name: lastName,
+            $email: userEmail,
+          }
+        );
 
         analyticsService.track({
           event: "onboarding_account_created",
@@ -572,12 +578,12 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
           query: USER_ID,
           data: { getCurrentUserId: userId },
         });
+
         if (!userEmailResponse?.getCurrentUser?.userSetting) {
           if (response?.socialSignon?.result?.isNewUser || !socialLoginError) {
             let location: any = await AsyncStorage.getItem("LOCATION");
-            let climate_interset: any = await AsyncStorage.getItem(
-              "climiate_interest"
-            );
+            let climate_interset: any =
+              await storageService.getClimateInterest();
             climate_interset = JSON.parse(climate_interset);
             location = JSON.parse(location);
             const displayName = `${firstName} ${lastName
@@ -717,11 +723,14 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
 
         syncTimezone();
         if (sourceLogin) {
-          analyticsService.setUser(userId, {
-            language_code: localStoreLanguage ?? "",
-            email,
-            firstName,
-            lastName,
+          analyticsService.setUserProfile({
+            userId,
+            userProperties: {
+              language_code: localStoreLanguage ?? "",
+              email,
+              firstName,
+              lastName,
+            },
           });
 
           analyticsService.track({

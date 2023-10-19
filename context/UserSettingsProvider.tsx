@@ -9,17 +9,56 @@ import React from "react";
 
 interface UserSettingsValue {
   syncTimezone: () => void;
+  isFirstLaunch: boolean;
+  setFirstLaunchCompleted: () => void;
+  showCompostTooltip: boolean;
+  checkCompostTooltip: () => void;
+  compostTooltipPosition: number | undefined;
+  setCompostTooltipPosition: (value: number | undefined) => void;
 }
 
 const UserSettingsContext = React.createContext<UserSettingsValue>({
   syncTimezone: () => {},
+  isFirstLaunch: true,
+  setFirstLaunchCompleted: () => {},
+  checkCompostTooltip: () => {},
+  showCompostTooltip: false,
+  compostTooltipPosition: undefined,
+  setCompostTooltipPosition: () => {},
 });
 
 const UserSettingsProvider: React.FC<PropsWithChildren> = ({ children }) => {
+  const [isFirstLaunch, setIsFirstLaunch] = React.useState<boolean>(true);
+  const [showCompostTooltip, setShowCompostTooltip] = React.useState<boolean>(false);
+  const [compostTooltipPosition, setCompostTooltipPosition] = React.useState<number | undefined>();
+
   const [UpdateUserSetting] = useMutation(UPDATE_USER_SETTINGS_TIMEZONE);
   const { data: userData } = useQuery(CURRENT_USER_DATA, {
     fetchPolicy: "network-only",
   });
+
+  useEffect(() => {
+    setFirstLaunchSetting();
+  }, []);
+
+  const setFirstLaunchSetting = useCallback(async () => {
+    const storedValue = await storageService.getCompostFirstLaunch();
+    if (storedValue !== null && storedValue !== undefined) {
+      setIsFirstLaunch(storedValue);
+    }
+  }, []);
+
+  const setFirstLaunchCompleted = useCallback(async () => {
+    await storageService.setCompostFirstLaunch(false);
+    setIsFirstLaunch(false);
+    setShowCompostTooltip(false);
+  }, []);
+
+  const checkCompostTooltip = useCallback(async () => {
+    if (isFirstLaunch) {
+      setShowCompostTooltip(true);
+    }
+  }, [isFirstLaunch]);
 
   const syncTimezone = useCallback(async () => {
     const userId = await storageService.getUserId();
@@ -62,6 +101,12 @@ const UserSettingsProvider: React.FC<PropsWithChildren> = ({ children }) => {
     <UserSettingsContext.Provider
       value={{
         syncTimezone,
+        isFirstLaunch,
+        setFirstLaunchCompleted,
+        checkCompostTooltip,
+        showCompostTooltip,
+        compostTooltipPosition,
+        setCompostTooltipPosition,
       }}
     >
       {children}

@@ -7,6 +7,14 @@ export default {
   prefixes: [Linking.createURL("/")],
   config: {
     screens: {
+      CompostRoot:{
+        path: "compost_mvp",
+        screens: {
+          CompostHome: {
+            path: "CompostHome",
+          }
+        },
+      },
       Root: {
         path: "",
         screens: {

@@ -19,18 +19,18 @@ const httpLink = createUploadLink({
 
   // uri: "https://api.stage.dbe.la/graphql", // Stage Build
   // uri: "https://api.dbe.la/graphql", // Prod Build
-  // uri:"https://be-stage.dbe.la/graphql"
+  // uri:"https://stage-dbe.dbe.la/graphql"
 });
 const httpLink_1 = createUploadLink({
   uri: 
   Constants?.manifest2?.extra?.expoClient?.extra?.API_URL ===
       "https://api.stage.dbe.la/graphql" ||
     Constants?.manifest?.extra?.API_URL === "https://api.stage.dbe.la/graphql"
-      ? "https://be-stage.dbe.la/graphql"
-      : "https://be-prod.dbe.la/graphql",
+      ? "https://stage-dbe.dbe.la/graphql"
+      : "https://prod-dbe.dbe.la/graphql",
 
-      // uri: "https://be-stage.dbe.la/graphql", // Stage Build
-      // uri: "https://be-prod.dbe.la/graphql", // Prod Build
+      // uri: "https://stage-dbe.dbe.la/graphql", // Stage Build
+      // uri: "https://prod-dbe.dbe.la/graphql", // Prod Build
 
 
 });

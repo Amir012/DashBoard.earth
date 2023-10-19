@@ -4,10 +4,10 @@ import { styles } from "../styles";
 import Arrow from "../../../assets/svg/Arrow.svg";
 
 interface Props {
-  lable: any;
+  label: any;
   onPress: any;
 }
-const ContinueButton: React.FC<Props> = ({ lable, onPress }) => {
+const ContinueButton: React.FC<Props> = ({ label, onPress }) => {
   return (
     <View>
       <TouchableOpacity
@@ -15,7 +15,7 @@ const ContinueButton: React.FC<Props> = ({ lable, onPress }) => {
         activeOpacity={0.4}
         style={styles.continueButton}
       >
-        <Text style={styles.Continuetext}>{lable}</Text>
+        <Text style={styles.Continuetext}>{label}</Text>
         <View style={styles.arrowButton}>
           <Arrow />
         </View>

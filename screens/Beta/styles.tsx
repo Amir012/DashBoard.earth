@@ -50,6 +50,7 @@ export const styles = StyleSheet.create({
     backgroundColor: Colors.white,
   },
   LaSignupButtonText: {
+    textTransform:'none',
     ...Typography.Timestamp,
     color: Colors.white,
   },
@@ -99,7 +100,7 @@ export const styles = StyleSheet.create({
   ForkImage: { height: 183, width: "100%", borderRadius: 12 },
   next_Icon: { flex: 1,height:64,width:64, justifyContent: "center",alignItems:'center' },
   fork_body_main: {
-    height: 170,
+    paddingBottom:10,
     width: "100%",
     ...Typography.gilroysemi_28_line33,
     color:Colors.primaryGround900,
@@ -173,6 +174,7 @@ export const styles = StyleSheet.create({
   },
   fork_button_container: {
     marginTop: 30,
+    marginBottom: 40,
     height: 56,
     width: "100%",
     flexDirection: "row",
@@ -349,7 +351,7 @@ export const styles = StyleSheet.create({
     color: Colors.primaryGround900,
   },
   LaSignupTermText1: {
-    ...Typography.Beta_terms_condidtion,
+    ...Typography.Beta_terms_condition,
     color:Colors.primaryGround900
   },
   Main_Logo: {

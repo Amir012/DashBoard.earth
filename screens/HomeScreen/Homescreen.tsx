@@ -11,7 +11,6 @@ import {
 import { styles } from "./styles";
 import Modal from "react-native-modal";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { default as ProgressImage } from "react-native-image-progress";
 import Button from "components/Button";
 import {
   CREATE_USER_LOCATION,
@@ -28,10 +27,8 @@ import {
   useMutation,
   useQuery,
 } from "@apollo/client";
-import Swiper from "react-native-swiper";
 import global from "../../services/global";
 import {
-  ADD_USER_TO_PROGRAM,
   Climate_Action,
   GET_ALL_ACTIONS,
   GET_ALL_DEFAULT_ACTIONS,
@@ -39,7 +36,6 @@ import {
   GET_Impact_Images,
   GET_PROGRAM_TRACKS,
   GET_USER_JOINED_AND_COMPOST_TRACK,
-  GET_USER_JOINED_TRACKS,
   GET_USER_LOCATION,
 } from "modules/Program";
 import { useRecoilValue, useResetRecoilState, useSetRecoilState } from "recoil";
@@ -86,7 +82,6 @@ import Constants from "expo-constants";
 import LogRocket from "@logrocket/react-native";
 import DefaultUserModal from "components/DefaultUserModal";
 import LogoutModal from "components/LogoutModal";
-import LogoutCompostModal from "components/CompostSwapModal";
 import { ActivityIndicator } from "react-native-paper";
 import { useDelayedMountHook } from "utils/hooks";
 interface Props {
@@ -102,8 +97,6 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
   const setLocation = useSetRecoilState(UserSavedLocation);
   const setLocationForBounds = useSetRecoilState(UserSavedBounds);
   const [notificationModal, setNotificationModal] = useState(false);
-  const [CompostSwapModal, setCompostSwapModal] = useState(false);
-  const [CompostSwapModal2, setCompostSwapModal2] = useState(false);
   const IsPartnerTrackAvaiable = useRecoilValue<any>(partnerTrackAvaiable);
   const IsOrganizationJoin = useRecoilValue(organizationJoin);
   const hasBranchDeepLinkValue = useRecoilValue(hasBranchDeepLink);
@@ -121,7 +114,6 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const { Segment } = useSegment();
   const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
-  const [impactImageData, setImpactImageData] = useState([]);
   const swiperRef = useRef(null);
   const resetList = useResetRecoilState(LoggedInUserId);
   const client = useApolloClient();
@@ -199,7 +191,7 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
   ] = useLazyQuery(Climate_Action, {
     fetchPolicy: "no-cache",
   });
-  const { data: allDefaultActionList } = useQuery(GET_ALL_DEFAULT_ACTIONS, {
+    const { data: allDefaultActionList } = useQuery(GET_ALL_DEFAULT_ACTIONS, {
     variables: { userId: loggedInUserId },
     fetchPolicy: "no-cache",
   });
@@ -267,30 +259,37 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
   });
 
   useEffect(() => {
-    if (userData) {
-      let climate_interset =
-        userData?.getCurrentUser?.userSetting?.user?.userCharacteristic
-          ?.climateInterest;
-      if (climate_interset?.length > 0) {
-        getClimateInterest({
-          variables: {
-            climateInterest: [climate_interset[0]],
-          },
-        });
-        getClimateAction({
-          variables: {
-            userId: loggedInUserId,
-            climateInterest: [climate_interset[0]],
-          },
-        });
-      } else {
-        getImpactImage({
-          variables: {
-            dataTags: "homepage-impact",
-          },
-        });
+    (async()=>{
+      if (userData) {
+        let climate_interest =
+          userData?.getCurrentUser?.userSetting?.user?.userCharacteristic
+            ?.climateInterest;
+            if(userData?.getCurrentUser?.userSetting?.user?.userCharacteristic
+              ?.climateInterest?.length <= 0 || userData?.getCurrentUser?.userSetting?.user?.userCharacteristic === null){
+                climate_interest = await storageService.getClimateInterest();
+                climate_interest = JSON.parse(climate_interest);
+            }
+        if (climate_interest?.length > 0) {
+          getClimateInterest({
+            variables: {
+              climateInterest: [climate_interest[0]?.toUpperCase()],
+            },
+          });
+          getClimateAction({
+            variables: {
+              userId: loggedInUserId,
+              climateInterest: [climate_interest[0]?.toUpperCase()],
+            },
+          });
+        } else {
+          getImpactImage({
+            variables: {
+              dataTags: "homepage-impact",
+            },
+          });
+        }
       }
-    }
+    })();
   }, [userData]);
 
   useEffect(() => {
@@ -327,7 +326,6 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
           },
         });
       }
-      setImpactImageData([...impact]);
     }
   }, [climateImpactData, impactInspirationData]);
 
@@ -379,8 +377,6 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
               if (array?.length < 4) {
                 array.push(item);
               }
-            } else if (data?.complete === true) {
-              array.pop(item);
             }
           });
         } else {
@@ -762,8 +758,10 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
   });
 
   useEffect(() => {
-    AsyncStorage.setItem("COMPOST_MVP_LOGIN", "false");
-  }, [])
+    (async()=>{
+      await storageService.setCompostMVP("false");
+    })
+  })
 
   useEffect(() => {
     (async () => {
@@ -814,30 +812,36 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
     let platform: any = Platform.OS;
     if (permission?.status === "granted") {
       analyticsService.track({
-        event: "notifications_settings",
+        event: "notification_settings",
         eventProperties: {
           notifications_settings: "yes",
         },
         userId: loggedInUserId,
       });
 
-      analyticsService.setUser(loggedInUserId, {
+      analyticsService.setAnalyticsUserProfile({
+        notifications_settings: "yes",
+      });
+      analyticsService.setCioProfile(loggedInUserId,{
         notifications_settings: "yes",
         email: loggedInUserEmail,
-      });
+      })
     } else if (permission?.status === "denied") {
       analyticsService.track({
-        event: "notifications_settings",
+        event: "notification_settings",
         eventProperties: {
           notifications_settings: "no",
         },
         userId: loggedInUserId,
       });
 
-      analyticsService.setUser(loggedInUserId, {
+      analyticsService.setAnalyticsUserProfile({
+        notifications_settings: "no",
+      });
+      analyticsService.setCioProfile(loggedInUserId,{
         notifications_settings: "no",
         email: loggedInUserEmail,
-      });
+      })
     }
 
     if (!__DEV__) {
@@ -847,22 +851,28 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
           if (permission?.status === "granted") {
             CustomerIO.identify(loggedInUserEmail, {});
             CustomerIO.registerDeviceToken(token);
-            Segment?.cio?.identify(loggedInUserId, {
+            analyticsService.setCioProfile(loggedInUserId,{
               push_token: token || "",
               email: loggedInUserEmail,
+            })
+            analyticsService.setAnalyticsUserProfile({
+              push_token:  token || "",
             });
-            analytics.getPeople().set({ push_token: token || "" });
             if (token !== "") {
-              Segment?.cio?.addDevice(loggedInUserId, token, platform, {
-                primary: true,
-              });
+              if (token !== "") {
+                Segment?.cio?.addDevice(loggedInUserId, token, platform, {
+                  primary: true,
+                });
+              }
             }
           } else if (permission?.status === "denied") {
-            Segment?.cio?.identify(loggedInUserId, {
+            analyticsService.setCioProfile(loggedInUserId,{
               push_token: token || "",
               email: loggedInUserEmail,
+            })
+            analyticsService.setAnalyticsUserProfile({
+              push_token:  token || "",
             });
-            analytics.getPeople().set({ push_token: token || "" });
           }
         }
       } catch (error) {}
@@ -1064,13 +1074,12 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
     }
   }, [!compostTrachLoading]);
   const HomeCompost = () => {
-    setCompostSwapModal2(false);
     if (compostTrack?.tracks?.nodes?.length > 0) {
       const idExist = compostTrack?.userTracks?.nodes.find(
         (item: any) => compostTrack?.tracks?.nodes[0]?.id === item?.trackId
       );
       if (idExist) {
-        AsyncStorage.setItem("COMPOST_MVP_LOGIN", "true");
+        storageService.setCompostMVP("true");
         navigation.reset({
           index: 0,
           routes: [{ name: "CompostRoot" }],
@@ -1162,7 +1171,7 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
               <TouchableOpacity
                 style={styles.compost_button}
                 onPress={() => {
-                  setCompostSwapModal(true);
+                  HomeCompost()
                 }}
               >
                 <Text style={styles.compost_text}>
@@ -1203,33 +1212,6 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
         isVisible={notificationModal}
         homeScreen={true}
         setNotificationModal={setNotificationModal}
-      />
-      <LogoutCompostModal
-        navigation={navigation}
-        hide={() => setCompostSwapModal(false)}
-        allow={() => {
-          setCompostSwapModal(false);
-          setTimeout(() => {
-            setCompostSwapModal2(true);
-          }, 500);
-        }}
-        title={"SWITCH_TO_MVP_POPUP_HEADER"}
-        text={"SWITCH_TO_MVP_POPUP_BODY"}
-        Cancel={"SWITCH_TO_MVP_POPUP_CANCEL"}
-        Continue={"SWITCH_TO_MVP_POPUP_CONTINUE"}
-        isVisible={CompostSwapModal}
-        FirstModal={true}
-        setCompostSwapModal={setCompostSwapModal}
-      />
-      <LogoutCompostModal
-        navigation={navigation}
-        hide={() => setCompostSwapModal2(false)}
-        isVisible={CompostSwapModal2}
-        allow={() => {
-          HomeCompost();
-        }}
-        FirstModal={false}
-        setCompostSwapModal={setCompostSwapModal2}
       />
     </View>
   );

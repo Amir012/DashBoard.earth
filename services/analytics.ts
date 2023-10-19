@@ -3,6 +3,7 @@ import Constants from "expo-constants";
 import { Mixpanel } from "mixpanel-react-native";
 import { useSegment } from "hooks/useSegment";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { Platform } from "react-native";
 
 const trackAutomaticEvents = true;
 const mixpanleId =
@@ -45,16 +46,30 @@ class AnalyticsService {
       this.segment?.cio?.trackAnonymous(segmentPayload);
     }
   };
-  setUser = async (userId: string, userProperties: any) => {    
+  setUserProfile = async ({
+    userId, userProperties
+  }: {
+    userId?: string;
+    userProperties: any;
+  }) => {    
+    if (userId) {
+      analytics.identify(userId);
+      analytics.alias("create_alias", userId); 
+    }
     analytics.getPeople().set({
       ...userProperties,
       date: new Date().toDateString(),
     });
-    analytics.alias("create_alias", userId);
   };
   setAnalyticsProfile = async (userId: string, userProperties: any) => {   
     analytics.identify(userId);
     analytics.alias("create_alias", userId); 
+    analytics.getPeople().set({
+      ...userProperties,
+      date: new Date().toDateString()
+    });
+  };
+  setAnalyticsUserProfile = async (userProperties: any) => {   
     analytics.getPeople().set({
       ...userProperties,
       date: new Date().toDateString()

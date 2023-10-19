@@ -4,6 +4,11 @@ export default {
     fontFamily: "gilroy-bold",
     lineHeight: 26,
   },
+  giloryBold_20_line26: {
+    fontSize: 20,
+    fontFamily: "gilroy-bold",
+    lineHeight: 26,
+  },
   gilory_24_line28: {
     fontSize: 24,
     fontFamily: "gilroy-bold",
@@ -320,7 +325,7 @@ export default {
     fontFamily: "gilroy-semibold",
     lineHeight: 20,
   },
-  Beta_terms_condidtion:{
+  Beta_terms_condition:{
     fontSize: 12,
     fontFamily: "gilroy-medium",
     lineHeight: 16,

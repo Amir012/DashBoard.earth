@@ -228,11 +228,7 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
         setPartnerTrackAvaiable(false);
         setLoading(false);
       }
-      navigation.reset({
-        index: 0,
-        routes: [{ name: "Root" }],
-      });
-      reloadingFalse();
+      getCompostTrackFun(userData?.getCurrentUser?.id);
     }
   }, [availAblePartnerTrack]);
 
@@ -256,7 +252,6 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
           },
         },
       });
-      reloadingFalse();
     }
   }, [locationError, locationData, locationLoading, userData]);
 
@@ -301,11 +296,14 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
         setUserEmail(email);
         await getUserDisplayName();
       }
-      if(loginResponse && SocialResponse?.socialSignon?.result?.isNewUser === true){
+      if (
+        loginResponse &&
+        SocialResponse?.socialSignon?.result?.isNewUser === true
+      ) {
         const { userId } =
-        loginResponse?.login?.apiToken ||
-        loginResponse?.loginSocial?.apiToken ||
-        loginResponse?.socialSignon?.result?.apitoken;
+          loginResponse?.login?.apiToken ||
+          loginResponse?.loginSocial?.apiToken ||
+          loginResponse?.socialSignon?.result?.apitoken;
         const localStoreLanguage = await AsyncStorage.getItem("Language");
         analyticsService.setCioProfile(userId, {
           language_code: localStoreLanguage ?? "",
@@ -326,8 +324,6 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
           },
         });
       }
-      setGoogleLoading(false);
-      setFaceBookLoading(false);
     })();
   }, [socialLoginResponse, SocialResponse]);
 
@@ -360,11 +356,14 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
       },
       refetchQueries: [GET_USER_JOINED_TRACKS],
     }).then((response: any) => {
-      analyticsService.setUser(userId, {
-        email,
-        firstName,
-        lastName,
-        enrolled_in_MVP: true,
+      analyticsService.setUserProfile({
+        userId,
+        userProperties: {
+          email,
+          firstName,
+          lastName,
+          enrolled_in_MVP: true,
+        },
       });
 
       analyticsService.track({
@@ -411,8 +410,6 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
       })
         .then(async (response: any) => {
           setAsyncIds(response);
-          let userId = response?.data?.socialSignon?.result?.apitoken?.userId;
-          getCompostTrackFun(userId);
         })
         .catch((error: any) => {
           reloadingFalse();
@@ -467,20 +464,23 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
   }, [SocialResponse]);
 
   useEffect(() => {
-    if (compostTrack?.tracks?.nodes?.length > 0) {
-      const idExist = compostTrack?.userTracks?.nodes.find(
-        (item: any) => compostTrack?.tracks?.nodes[0]?.id === item?.trackId
-      );
-      AsyncStorage.setItem("COMPOST_MVP_LOGIN", "true");
-      if (!idExist) {
-        createTrackMembership(compostTrack?.tracks?.nodes[0]?.id);
-      } else {
-        navigation.reset({
-          index: 0,
-          routes: [{ name: "CompostRoot" }],
-        });
+    (async () => {
+      if (compostTrack?.tracks?.nodes?.length > 0) {
+        const idExist = compostTrack?.userTracks?.nodes.find(
+          (item: any) => compostTrack?.tracks?.nodes[0]?.id === item?.trackId
+        );
+        await storageService.setCompostMVP("true");
+        if (!idExist) {
+          createTrackMembership(compostTrack?.tracks?.nodes[0]?.id);
+        } else {
+          navigation.reset({
+            index: 0,
+            routes: [{ name: "CompostRoot" }],
+          });
+        }
       }
-    }
+      reloadingFalse();
+    })();
   }, [compostTrack]);
 
   useEffect(() => {
@@ -489,11 +489,16 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
       if (firstName !== "" && lastName !== "" && email) {
         successCallFun(response, email, firstName, lastName);
       } else {
+        let first_name =
+          userEmailResponse?.getCurrentUser?.userSetting?.firstName ||
+          firstName;
+        let last_name =
+          userEmailResponse?.getCurrentUser?.userSetting?.lastName || lastName;
         successCallFun(
           response,
           userEmailResponse?.user?.emailsByOwnerId?.nodes[0]?.email,
-          userEmailResponse?.getCurrentUser?.userSetting?.firstName,
-          userEmailResponse?.getCurrentUser?.userSetting?.lastName
+          first_name,
+          last_name
         );
       }
     }
@@ -554,9 +559,8 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
                 neighborhood: neighborhood || "",
               },
             }).then(async (res: any) => {
-              let climate_interset: any = await AsyncStorage.getItem(
-                "climiate_interest"
-              );
+              let climate_interset: any =
+                await storageService.getClimateInterest();
               climate_interset = JSON.parse(climate_interset);
 
               await charactertistic({
@@ -579,18 +583,21 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
                 });
               }
               await getUserLocation({ variables: { userId } }).then(() => {});
+              await getUserDisplayName();
               await AsyncStorage.setItem(
                 "ID",
                 res?.data?.createUserSetting?.userSetting?.id
               );
             });
+          } else {
+            getCompostTrackFun(userId);
           }
+        } else {
+          getCompostTrackFun(userId);
         }
       }
     })();
     setLoading(false);
-    setGoogleLoading(false);
-    setFaceBookLoading(false);
   };
 
   const appleLogin = async () => {
@@ -618,9 +625,6 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
       })
         .then(async (response: any) => {
           setAsyncIds(response);
-          getCompostTrackFun(
-            response?.data?.socialSignon?.result?.apitoken?.userId
-          );
         })
         .catch((error: any) => {
           if (!credential?.email && credential) {
@@ -702,9 +706,6 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
               })
                 .then(async (response: any) => {
                   setAsyncIds(response);
-                  getCompostTrackFun(
-                    response?.data?.socialSignon?.result?.apitoken?.userId
-                  );
                 })
                 .catch((error: any) => {
                   reloadingFalse();

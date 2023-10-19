@@ -1,7 +1,8 @@
 import { useQuery } from "@apollo/client";
+import CompostActionModal from "components/CompostActionModal";
 import { GET_IMPACT_BY_TAG } from "modules/Objects/queries";
-import React from "react";
-import { View, StyleSheet, Image } from "react-native";
+import React, { useState } from "react";
+import { View, StyleSheet, Image, TouchableOpacity } from "react-native";
 
 const MVP_FIRST_WEEK_1_TAG = "cmvp-1-week-1";
 const MVP_FIRST_WEEK_2_TAG = "cmvp-1-week-2";
@@ -53,7 +54,8 @@ interface Props {
 
 const ImpactTab: React.FC<Props> = ({ userActionWeek }) => {
   const dataTags = MVP_TAGS_MAPPING[userActionWeek];
-
+  const [ActionModal,setActionModal]=useState(false);
+  const [selectedImpact,setSelectedImpact]=useState("");
   const { data: impactData } = useQuery(GET_IMPACT_BY_TAG, {
     variables: { tags: dataTags ?? [] },
     fetchPolicy: "no-cache",
@@ -64,13 +66,17 @@ const ImpactTab: React.FC<Props> = ({ userActionWeek }) => {
       return impact?.dataTags?.includes(tag);
     });
   }).flat();
-
+  const handleModalNavigation=(item:any)=>{
+    setActionModal(true);
+    setSelectedImpact(item);
+  }
   return (
     <View>
       {impacts?.map((impact: any) => {
         if (impact?.image?.url) {
           return (
-            <View
+            <TouchableOpacity
+            onPress={()=>{handleModalNavigation(impact)}}
               style={styles.container}
             >
               <Image
@@ -79,11 +85,19 @@ const ImpactTab: React.FC<Props> = ({ userActionWeek }) => {
                 }}
                 style={styles.image}
               />
-            </View>
+            </TouchableOpacity>
           );
         }
         return null;
       })}
+       <CompostActionModal
+        hide={() => setActionModal(false)}
+        isVisible={ActionModal}
+        data={selectedImpact}
+        onButtonPress={(value: any) => {
+          setActionModal(false);
+        }}
+      />
     </View>
   );
 };

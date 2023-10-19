@@ -312,9 +312,7 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
         await storageService.setUserId(userId);
 
         await AsyncStorage.setItem("USER_EMAIL", userEmail);
-        let climate_interset: any = await AsyncStorage.getItem(
-          "climiate_interest"
-        );
+        let climate_interset: any = await storageService.getClimateInterest();
         climate_interset = JSON.parse(climate_interset);
         client.writeQuery({
           query: USER_ID,
@@ -347,6 +345,7 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
               userId,
               displayName: displayName || "",
               firstName: firstName || "",
+              lastName: lastName || ""
             };
           }
           await userSettingMutation({
@@ -446,11 +445,13 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   useEffect(() => {
+    (async()=>{
     if (compostTrack?.tracks?.nodes?.length > 0) {
       const idExist = compostTrack?.userTracks?.nodes.find(
         (item: any) => compostTrack?.tracks?.nodes[0]?.id === item?.trackId
       );
-      AsyncStorage.setItem("COMPOST_MVP_LOGIN", "true");
+        await storageService.setCompostMVP("true");
+     
       if (!idExist) {
         createTrackMembership(compostTrack?.tracks?.nodes[0]?.id);
       } else {
@@ -460,6 +461,7 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
         });
       }
     }
+  })();
   }, [compostTrack]);
 
   return (

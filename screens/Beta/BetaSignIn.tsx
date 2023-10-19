@@ -95,7 +95,7 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
   const [disable, setDisable] = useState(false);
   const [faceBookLoginSuccess, setFaceBookLoginSuccess] = useState(false);
   const [emailError, setEmailError] = useState<string | undefined>(undefined);
-  const {syncTimezone} = useUserSettings();
+  const { syncTimezone } = useUserSettings();
 
   const client = useApolloClient();
   const { Segment } = useSegment();
@@ -588,9 +588,8 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
         if (!userEmailResponse?.getCurrentUser?.userSetting) {
           if (response?.socialSignon?.result?.isNewUser || !socialLoginError) {
             let location: any = await AsyncStorage.getItem("LOCATION");
-            let climate_interset: any = await AsyncStorage.getItem(
-              "climiate_interest"
-            );
+            let climate_interset: any =
+              await storageService.getClimateInterest();
             climate_interset = JSON.parse(climate_interset);
             location = JSON.parse(location);
             const displayName = `${firstName} ${lastName
@@ -725,11 +724,14 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
           },
         });
         if (sourceLogin) {
-          analyticsService.setUser(userId, {
-            language_code: localStoreLanguage ?? "",
-            email,
-            firstName,
-            lastName,
+          analyticsService.setUserProfile({
+            userId,
+            userProperties: {
+              language_code: localStoreLanguage ?? "",
+              email,
+              firstName,
+              lastName,
+            },
           });
 
           analyticsService.track({
@@ -774,20 +776,22 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   useEffect(() => {
-    if (compostTrack?.tracks?.nodes?.length > 0) {
-      const idExist = compostTrack?.userTracks?.nodes.find(
-        (item: any) => compostTrack?.tracks?.nodes[0]?.id === item?.trackId
-      );
-      AsyncStorage.setItem("COMPOST_MVP_LOGIN", "true");
-      if (!idExist) {
-        createTrackMembership(compostTrack?.tracks?.nodes[0]?.id);
-      } else {
-        navigation.reset({
-          index: 0,
-          routes: [{ name: "CompostRoot" }],
-        });
+    (async () => {
+      if (compostTrack?.tracks?.nodes?.length > 0) {
+        const idExist = compostTrack?.userTracks?.nodes.find(
+          (item: any) => compostTrack?.tracks?.nodes[0]?.id === item?.trackId
+        );
+        await storageService.setCompostMVP("true");
+        if (!idExist) {
+          createTrackMembership(compostTrack?.tracks?.nodes[0]?.id);
+        } else {
+          navigation.reset({
+            index: 0,
+            routes: [{ name: "CompostRoot" }],
+          });
+        }
       }
-    }
+    })();
   }, [compostTrack]);
 
   return (
@@ -908,8 +912,10 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
             text={"Forgot_password"}
           />
           {loading ? (
-            <LoadingButton containerStyle={[styles.Compost_button, { marginBottom: 25 }]} />
-          ) : 
+            <LoadingButton
+              containerStyle={[styles.Compost_button, { marginBottom: 25 }]}
+            />
+          ) : (
             <Button
               style={[styles.Compost_button, { marginBottom: 25 }]}
               type="primary"
@@ -919,7 +925,7 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
               onPress={handleNext}
               button_compost={true}
             />
-          }
+          )}
         </ScrollView>
       </KeyboardAvoidingView>
     </View>

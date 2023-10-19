@@ -74,10 +74,7 @@ const UserInterests: React.FC<Props> = ({ navigation, route }) => {
           },
         });
       }
-      await AsyncStorage.setItem(
-        "climiate_interest",
-        JSON.stringify(climate_interest)
-      );
+      await storageService.setClimateInterest(JSON.stringify(climate_interest));
       navigation.navigate("NeighborhoodScreen");
       setSelectedItems([]);
     } catch {}
@@ -95,19 +92,17 @@ const UserInterests: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const handleClimateChnage = async () => {
-    let climate_interset: any = [];
+    let climate_interest: any = [];
     selectedItems?.map((value: any) => {
       const uppercaseValue = value?.Climate_interest.toUpperCase();
-      climate_interset.push(uppercaseValue);
+      climate_interest.push(uppercaseValue);
     });
     let selectedList = selectedItems.map((item: any) => item?.name);
     const climate_id: any = await AsyncStorage.getItem("climateId");
     const user_Id: any = await storageService.getUserId();
 
-    await AsyncStorage.setItem(
-      "climiate_interest",
-      JSON.stringify(climate_interset)
-    );
+    await storageService.setClimateInterest(JSON.stringify(climate_interest));
+
     analytics.track("climate_interest_selected", {
       climate_interest: selectedList,
     });
@@ -122,7 +117,7 @@ const UserInterests: React.FC<Props> = ({ navigation, route }) => {
         await Updatecharactertistic({
           variables: {
             id: JSON.parse(climate_id),
-            climateInterest: climate_interset,
+            climateInterest: climate_interest,
           },
           refetchQueries: [
             GET_Climate_Impact_Image,
@@ -137,7 +132,7 @@ const UserInterests: React.FC<Props> = ({ navigation, route }) => {
       await charactertistic({
         variables: {
           userId: user_Id,
-          climateInterest: climate_interset,
+          climateInterest: climate_interest,
         },
       });
     }

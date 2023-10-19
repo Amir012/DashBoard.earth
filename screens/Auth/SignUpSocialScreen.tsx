@@ -128,7 +128,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   );
   const [createMembership] = useMutation(CREATE_MEMBERSHIP_MUTATION);
-  const {syncTimezone} = useUserSettings();
+  const { syncTimezone } = useUserSettings();
   const { Segment } = useSegment();
   const client = useApolloClient();
   const setUserID = useSetRecoilState(LoggedInUserId);
@@ -312,11 +312,14 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           },
         });
         if (socialLoginPlatform) {
-          analyticsService.setUser(userId, {
-            language_code: localStoreLanguage ?? "",
-            email,
-            firstName,
-            lastName,
+          analyticsService.setUserProfile({
+            userId,
+            userProperties: {
+              language_code: localStoreLanguage ?? "",
+              email,
+              firstName,
+              lastName,
+            },
           });
 
           analyticsService.track({
@@ -329,8 +332,6 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         }
         await getUserDisplayName();
       }
-      setGoogleLoading(false);
-      setFaceBookLoading(false);
     })();
   }, [socialLoginResponse, SocialResponse]);
 
@@ -430,11 +431,16 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
       if (firstName !== "" && lastName !== "" && email) {
         successCallFun(response, email, firstName, lastName);
       } else {
+        let first_name =
+          userEmailResponse?.getCurrentUser?.userSetting?.firstName ||
+          firstName;
+        let last_name =
+          userEmailResponse?.getCurrentUser?.userSetting?.lastName || lastName;
         successCallFun(
           response,
           userEmailResponse?.user?.emailsByOwnerId?.nodes[0]?.email,
-          userEmailResponse?.getCurrentUser?.userSetting?.firstName,
-          userEmailResponse?.getCurrentUser?.userSetting?.lastName
+          first_name,
+          last_name
         );
       }
     }
@@ -524,9 +530,8 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
                 $email: userEmail,
                 date: new Date().toDateString(),
               });
-              let climate_interset: any = await AsyncStorage.getItem(
-                "climiate_interest"
-              );
+              let climate_interset: any =
+                await storageService.getClimateInterest();
               climate_interset = JSON.parse(climate_interset);
 
               await charactertistic({
@@ -549,6 +554,8 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
                 });
               }
               await getUserLocation({ variables: { userId } }).then(() => {});
+              await getUserDisplayName();
+
               await AsyncStorage.setItem(
                 "ID",
                 res?.data?.createUserSetting?.userSetting?.id
@@ -578,8 +585,6 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
       }
     })();
     setLoading(false);
-    setGoogleLoading(false);
-    setFaceBookLoading(false);
   };
 
   const signUpEvent = (eventName: any, source: any) => {
