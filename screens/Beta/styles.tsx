@@ -174,6 +174,7 @@ export const styles = StyleSheet.create({
   },
   fork_button_container: {
     marginTop: 30,
+    marginBottom: 40,
     height: 56,
     width: "100%",
     flexDirection: "row",
