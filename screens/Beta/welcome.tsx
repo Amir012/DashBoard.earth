@@ -10,7 +10,8 @@ import { LinearGradient } from "expo-linear-gradient";
 import Colors from "constants/Colors";
 import { analytics, analyticsService } from "services/analytics";
 import { storageService } from "services/storage";
-
+import BackIcon from "../../assets/svg/BackIconBeta.svg";
+import ProgressBar from "../../assets/svg/CompostProgressBar.svg";
 interface Props {
   navigation: any;
 }
@@ -76,7 +77,20 @@ const BetaWelcomeScreen: React.FC<Props> = ({ navigation }) => {
 
   return (
     <View style={styles.mainContainer}>
-      <ScrollView>
+      <ScrollView style={{marginBottom:50}}>
+      <View style={styles.welcome_compost_header}>
+        <View>
+          <TouchableOpacity
+            style={styles.back_button_touch}
+            onPress={() => navigation.goBack()}
+          >
+            <BackIcon />
+          </TouchableOpacity>
+        </View>
+        <View style={{ justifyContent: "center", paddingLeft: "7%", flex: 1 }}>
+          <ProgressBar width={"94%"} />
+        </View>
+      </View>
         <Image
           source={require("../../assets/images/DustBin.gif")}
           style={styles.BinLogo}
@@ -119,8 +133,8 @@ const BetaWelcomeScreen: React.FC<Props> = ({ navigation }) => {
             </View>
           </View>
         ))}
-        <View style={{ marginBottom: 46 }}></View>
-        <View style={[styles.termsCondition_view,{justifyContent:'center'}]}>
+      </ScrollView>
+      <View style={[styles.termsCondition_view_compost,{justifyContent:'center'}]}>
           <View style={styles.get_started}>
               <TouchableOpacity
                 style={styles.Climate_button}
@@ -132,7 +146,6 @@ const BetaWelcomeScreen: React.FC<Props> = ({ navigation }) => {
               </TouchableOpacity>
           </View>
         </View>
-      </ScrollView>
     </View>
   );
 };

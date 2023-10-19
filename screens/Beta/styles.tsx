@@ -76,6 +76,10 @@ export const styles = StyleSheet.create({
     ...Typography.gilorymed_15_line21,
     color:Colors.primaryGround900,
   },
+  termsCondition_view_compost:{
+    flex: 1,
+    marginBottom:20,
+  },
   termsCondition_view: {
     flex: 1,
     marginTop:50,
@@ -88,7 +92,7 @@ export const styles = StyleSheet.create({
   },
   get_started: {
     position: "absolute",
-    bottom: "5%",
+    bottom: "25%",
     width:"100%",
     justifyContent:'center'
   },
@@ -477,8 +481,12 @@ export const styles = StyleSheet.create({
     marginTop: Platform.OS === "ios" ? "10%" : "12%",
     flexDirection: "row",
   },
+  welcome_compost_header: {
+    paddingHorizontal:18,
+    marginTop: Platform.OS === "ios" ? "10%" : "12%",
+    flexDirection: "row",
+  },
   BinLogo: {
-    marginTop: Platform.OS === "ios" ? "8%" : "5%",
     height: 176,
     width: 176,
     justifyContent: "center",
