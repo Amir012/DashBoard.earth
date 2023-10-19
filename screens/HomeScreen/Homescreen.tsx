@@ -191,7 +191,7 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
   ] = useLazyQuery(Climate_Action, {
     fetchPolicy: "no-cache",
   });
-  const { data: allDefaultActionList } = useQuery(GET_ALL_DEFAULT_ACTIONS, {
+    const { data: allDefaultActionList } = useQuery(GET_ALL_DEFAULT_ACTIONS, {
     variables: { userId: loggedInUserId },
     fetchPolicy: "no-cache",
   });
@@ -377,8 +377,6 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
               if (array?.length < 4) {
                 array.push(item);
               }
-            } else if (data?.complete === true) {
-              array.pop(item);
             }
           });
         } else {

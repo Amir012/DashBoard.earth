@@ -11,7 +11,7 @@ import Trophy from "../../assets/svg/Reward.svg";
 import RewardSelected from "../../assets/svg/RewardSelected.svg";
 import { LanguageTranslation } from "utils/LanguageData";
 import { LanguageData, LoggedInUserId } from "services/state";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, View, Dimensions } from "react-native";
 import SelectedLeaf from "../../assets/svg/SelectedLeaf.svg";
 import Typography from "constants/Typography";
 import { openUrlWithBrowser } from "utils/url";
@@ -19,11 +19,16 @@ import { learnURI } from "services/links";
 import { analyticsService } from "services/analytics";
 import DashboardNavigator from "./tab/dashboard";
 import RewardNavigator from "./tab/Reward";
+import CompostAction from "screens/Beta/CompostHomeScreen/Component/CompostAction";
+import CompostTooltip from "components/CompostTooltip";
+import CompostActionTooltip from "components/CompostActionTooltip";
+import { useUserSettings } from "context/UserSettingsProvider";
 const BottomTab = createBottomTabNavigator<BottomTabParamList>();
 
 export default function CompostBottomTabNavigator() {
   const language = useRecoilValue(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
+  const { showCompostTooltip, setFirstLaunchCompleted } = useUserSettings();
 
   const insets = useSafeAreaInsets();
   const handleLearnPress = async (e: any) => {
@@ -34,6 +39,12 @@ export default function CompostBottomTabNavigator() {
     });
     openUrlWithBrowser(learnURI);
   };
+
+  const closeTooltip = () => {
+    setFirstLaunchCompleted();
+  }
+
+  console.log(`height ${Dimensions.get("window").height}`);
 
   return (
     <>
@@ -106,7 +117,7 @@ export default function CompostBottomTabNavigator() {
         />
         <BottomTab.Screen
           name={"Learn"}
-          component={ View}
+          component={View}
           listeners={() => ({
             tabPress: handleLearnPress,
           })}
@@ -123,6 +134,7 @@ export default function CompostBottomTabNavigator() {
           }}
         />
       </BottomTab.Navigator>
+      {showCompostTooltip ? <CompostActionTooltip onTooltipClose={closeTooltip} /> : null}
     </>
   );
 }

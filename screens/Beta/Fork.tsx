@@ -1,4 +1,4 @@
-import { Image, Text, View,TouchableOpacity } from "react-native";
+import { Image, Text, View, TouchableOpacity, ScrollView } from "react-native";
 import React from "react";
 import { styles } from "./styles";
 import { LanguageTranslation } from "utils/LanguageData";
@@ -15,29 +15,33 @@ const Fork: React.FC<Props> = ({ navigation }) => {
   const loggedInUserId = useRecoilValue(LoggedInUserId);
 
   const handleNo = () => {
+    analyticsService.setUserProfile({
+      userProperties: {
+        new_composter: true,
+      },
+    });
     analyticsService.track({
       event: "MVP_question_screen_no_clicked",
-      eventProperties: {
-        new_composter: true
-      },
     });
 
     navigation.navigate("YesForkScreen_1", { data: "no" });
   };
 
   const handleYes = () => {
+    analyticsService.setUserProfile({
+      userProperties: {
+        already_composting: true,
+      },
+    });
     analyticsService.track({
       event: "MVP_question_screen_yes_clicked",
-      eventProperties: {
-        already_composting: true
-      },
     });
 
     navigation.navigate("YesForkScreen_1", { data: "yes" });
   };
 
   return (
-    <View style={styles.main_container_fork}>
+    <ScrollView style={styles.main_container_fork} bounces={false}>
       <View style={styles.header_container}>
         <View>
           <TouchableOpacity
@@ -81,7 +85,7 @@ const Fork: React.FC<Props> = ({ navigation }) => {
           </Text>
         </TouchableOpacity>
       </View>
-    </View>
+    </ScrollView>
   );
 };
 

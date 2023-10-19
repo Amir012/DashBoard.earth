@@ -51,6 +51,7 @@ const CompostMemberAvatars: React.FC<Props> = ({
 
             return member.profilePicture?.url ? (
               <View
+                key={member.id}
                 style={[
                   styles.imageBackground,
                   {

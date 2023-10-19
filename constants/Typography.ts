@@ -325,7 +325,7 @@ export default {
     fontFamily: "gilroy-semibold",
     lineHeight: 20,
   },
-  Beta_terms_condidtion:{
+  Beta_terms_condition:{
     fontSize: 12,
     fontFamily: "gilroy-medium",
     lineHeight: 16,

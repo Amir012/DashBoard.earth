@@ -46,12 +46,20 @@ class AnalyticsService {
       this.segment?.cio?.trackAnonymous(segmentPayload);
     }
   };
-  setUser = async (userId: string, userProperties: any) => {    
+  setUserProfile = async ({
+    userId, userProperties
+  }: {
+    userId?: string;
+    userProperties: any;
+  }) => {    
+    if (userId) {
+      analytics.identify(userId);
+      analytics.alias("create_alias", userId); 
+    }
     analytics.getPeople().set({
       ...userProperties,
       date: new Date().toDateString(),
     });
-    analytics.alias("create_alias", userId);
   };
   setAnalyticsProfile = async (userId: string, userProperties: any) => {   
     analytics.identify(userId);

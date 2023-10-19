@@ -128,7 +128,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   );
   const [createMembership] = useMutation(CREATE_MEMBERSHIP_MUTATION);
-  const {syncTimezone} = useUserSettings();
+  const { syncTimezone } = useUserSettings();
   const { Segment } = useSegment();
   const client = useApolloClient();
   const setUserID = useSetRecoilState(LoggedInUserId);
@@ -312,11 +312,14 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           },
         });
         if (socialLoginPlatform) {
-          analyticsService.setUser(userId, {
-            language_code: localStoreLanguage ?? "",
-            email,
-            firstName,
-            lastName,
+          analyticsService.setUserProfile({
+            userId,
+            userProperties: {
+              language_code: localStoreLanguage ?? "",
+              email,
+              firstName,
+              lastName,
+            },
           });
 
           analyticsService.track({
@@ -428,8 +431,11 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
       if (firstName !== "" && lastName !== "" && email) {
         successCallFun(response, email, firstName, lastName);
       } else {
-        let first_name = userEmailResponse?.getCurrentUser?.userSetting?.firstName || firstName;
-        let last_name = userEmailResponse?.getCurrentUser?.userSetting?.lastName || lastName;
+        let first_name =
+          userEmailResponse?.getCurrentUser?.userSetting?.firstName ||
+          firstName;
+        let last_name =
+          userEmailResponse?.getCurrentUser?.userSetting?.lastName || lastName;
         successCallFun(
           response,
           userEmailResponse?.user?.emailsByOwnerId?.nodes[0]?.email,
@@ -524,7 +530,8 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
                 $email: userEmail,
                 date: new Date().toDateString(),
               });
-              let climate_interset: any = await storageService.getClimateInterest();
+              let climate_interset: any =
+                await storageService.getClimateInterest();
               climate_interset = JSON.parse(climate_interset);
 
               await charactertistic({

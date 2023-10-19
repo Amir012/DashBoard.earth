@@ -99,6 +99,7 @@ export const styles = StyleSheet.create({
     width: 253,
     height: 253,
     justifyContent: "center",
+    alignItems: "center",
     alignSelf: "center",
     borderRadius: 150,
   },
@@ -164,10 +165,10 @@ export const styles = StyleSheet.create({
     flexDirection: "row",
   },
   Text: {
-    ...Typography.Beta_terms_condidtion,
+    ...Typography.Beta_terms_condition,
   },
   component_text: {
-    ...Typography.Beta_terms_condidtion,
+    ...Typography.Beta_terms_condition,
     opacity: 0.6,
     color: Colors.primaryGround900,
   },
