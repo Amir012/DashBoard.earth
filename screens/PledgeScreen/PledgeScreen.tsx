@@ -25,7 +25,7 @@ import Button from "components/Button";
 import { ActivityIndicator } from "react-native-paper";
 import LoadingButton from "components/LoadinButton";
 import { useMutation } from "@apollo/client";
-import { COMPLETE_USER_ACTION } from "modules/Actions";
+import { ACTION_DETAILS, COMPLETE_USER_ACTION } from "modules/Actions";
 import { LanguageTranslation } from "utils/LanguageData";
 import { LanguageData, LoggedInUserId } from "services/state";
 import { useRecoilValue } from "recoil";
@@ -61,6 +61,7 @@ const PledgeScreen: React.FC<Props> = ({ route, navigation }) => {
     await completeUserAction({
       variables: { userActionItemId: SelectedUserActionItem?.id },
       refetchQueries: [
+        ACTION_DETAILS,
         GET_All_Track_and_Action,
         FILTERD_TRACKS_ACTION_LIST,
         GET_ALL_ACTIONS,
