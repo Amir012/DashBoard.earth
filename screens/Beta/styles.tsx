@@ -176,9 +176,18 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     borderRadius: 100,
   },
+  fork_button_something: {
+    height: 56,
+    width:'100%',
+    backgroundColor: "#2538371A",
+    justifyContent: "center",
+    alignItems: 'center',
+    borderRadius: 100,
+    marginBottom:50,
+  },
   fork_button_container: {
     marginTop: 30,
-    marginBottom: 40,
+    marginBottom: 20,
     height: 56,
     width: "100%",
     flexDirection: "row",
@@ -195,7 +204,7 @@ export const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
   },
-  beta_button_text: { ...Typography.Actiontitles,color:Colors.primaryGround900 },
+  beta_button_text: { ...Typography.Description,color:Colors.primaryGround900 },
   main_text: {
     marginBottom: 8,
     paddingRight: 15,

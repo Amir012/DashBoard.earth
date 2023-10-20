@@ -93,6 +93,11 @@ const Fork: React.FC<Props> = ({ navigation }) => {
           </Text>
         </TouchableOpacity>
       </View>
+      <TouchableOpacity onPress={handleNo} style={styles.fork_button_something}>
+          <Text style={styles.beta_button_text}>
+            {LanguageTranslation("FORK_SOME_TIMES", language)||"Sometimes"}
+          </Text>
+        </TouchableOpacity>
     </ScrollView>
   );
 };
