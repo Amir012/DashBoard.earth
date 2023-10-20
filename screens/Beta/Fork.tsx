@@ -14,13 +14,30 @@ const Fork: React.FC<Props> = ({ navigation }) => {
   const language = useRecoilValue(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
 
-  const handleNo = () => {
+  const handleSomtimes = () => {
     analyticsService.setMxpanelUserProfile({
-      new_composter: true,
+      already_composting: "sometimes",
     });
     if (loggedInUserId) {
       analyticsService.setCioUserProfile(loggedInUserId, {
-        new_composter: true,
+        already_composting: "sometimes",
+      });
+    }
+    analyticsService.track({
+      event: "MVP_question_screen_sometimes_clicked",
+      userId: loggedInUserId,
+    });
+
+    navigation.navigate("YesForkScreen_1", { data: "no" });
+  };
+
+  const handleNo = () => {
+    analyticsService.setMxpanelUserProfile({
+      already_composting: "no",
+    });
+    if (loggedInUserId) {
+      analyticsService.setCioUserProfile(loggedInUserId, {
+        already_composting: "no",
       });
     }
     analyticsService.track({
@@ -33,7 +50,7 @@ const Fork: React.FC<Props> = ({ navigation }) => {
 
   const handleYes = () => {
     analyticsService.setMxpanelUserProfile({
-      already_composting: true,
+      already_composting: "yes",
     });
     if (loggedInUserId) {
       analyticsService.setCioUserProfile(loggedInUserId, {
@@ -93,7 +110,7 @@ const Fork: React.FC<Props> = ({ navigation }) => {
           </Text>
         </TouchableOpacity>
       </View>
-      <TouchableOpacity onPress={handleNo} style={styles.fork_button_something}>
+      <TouchableOpacity onPress={handleSomtimes} style={styles.fork_button_something}>
           <Text style={styles.beta_button_text}>
             {LanguageTranslation("FORK_SOME_TIMES", language)||"Sometimes"}
           </Text>
