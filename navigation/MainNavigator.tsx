@@ -77,6 +77,7 @@ export const MainNavigation = ({ navigation }) => {
   const setBranchParams = useSetRecoilState(BranchParamsList);
   const getBranchParams = useRecoilValue(BranchParamsList);
   const setLanguageData = useSetRecoilState(LanguageData);
+  const [compostDeepLink, setCompostDeepLink] = useState(false);
   const { Segment } = useSegment();
   const setUserSavedLocationWithBound = useSetRecoilState(
     UserSavedLocationWithBound
@@ -158,7 +159,12 @@ const [getCompostTrack, { data: compostTrack, loading: compostTrachLoading }] = 
       }
     );
   });
-
+  useEffect(() => {
+    if (compostDeepLink === true && languageData) {
+      setLanguageData(languageData);
+      Linking.openURL("dashboard-earth://compost_mvp/BetaWelcomeScreen");
+    }
+  }, [compostDeepLink, languageData]);
   useEffect(() => {
     CustomerIO.inAppMessaging().registerEventsListener((event) => {
       switch (event.eventType) {
@@ -362,7 +368,7 @@ const [getCompostTrack, { data: compostTrack, loading: compostTrachLoading }] = 
         if (!userId) {
           setBranchParams(ParamsList);
           if(ParamsList?.link?.indexOf("dashboard-earth://compost_mvp")>-1) {
-            navigation.navigate("BetaWelcomeScreen")
+            setCompostDeepLink(true)
           }
         }
       } else {
