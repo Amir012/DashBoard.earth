@@ -15,6 +15,9 @@ export default {
           }
         },
       },
+      BetaWelcomeScreen: {
+        path: "compost_mvp/BetaWelcomeScreen",
+      },
       Root: {
         path: "",
         screens: {
