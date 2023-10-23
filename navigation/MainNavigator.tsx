@@ -498,12 +498,12 @@ const [getCompostTrack, { data: compostTrack, loading: compostTrachLoading }] = 
           (version) => version?.name === "android-version"
         );
         if (Platform.OS === "ios") {
-          // setUpdate(
-          //   CompareVersion(
-          //     appJSONVersion,
-          //     isoVersion?.value?.version?.replace(/[^\d.-]/g, "")
-          //   )
-          // );
+          setUpdate(
+            CompareVersion(
+              appJSONVersion,
+              isoVersion?.value?.version?.replace(/[^\d.-]/g, "")
+            )
+          );
         } else {
           setUpdate(
             CompareVersion(
