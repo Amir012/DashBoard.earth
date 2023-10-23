@@ -364,7 +364,10 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
       analyticsService.setMxpanelUserProfile({
         enrolled_in_MVP: true,
       });
-
+      analyticsService.setCioUserProfile(userId, {
+        enrolled_in_MVP: true,
+        email: email,
+      });
       analyticsService.track({
         event: "enrolled_in_MVP",
         userId,

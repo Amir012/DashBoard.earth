@@ -73,7 +73,7 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
   const lastNameRef = useRef<HTMLButtonElement>(null);
   const firstNameRef = useRef<HTMLButtonElement>(null);
   const [loading, setLoading] = useState(false);
-  const [userId, setUserId] = useState(false);
+  const [userId, setUserId] = useState("");
   const [errorMessage, setErrorMessage] = useState<any>("");
   const client = useApolloClient();
   const credential = route?.params?.Social_SignUp_Data;
@@ -439,6 +439,17 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
       },
       refetchQueries: [GET_USER_JOINED_TRACKS],
     }).then((response: any) => {
+      analyticsService.setMxpanelUserProfile({
+        enrolled_in_MVP: true,
+      });
+      analyticsService.setCioUserProfile(userId, {
+        enrolled_in_MVP: true,
+        email: email,
+      });
+      analyticsService.track({
+        event: "enrolled_in_MVP",
+        userId,
+      });
       navigation.reset({
         index: 0,
         routes: [{ name: "CompostRoot" }],

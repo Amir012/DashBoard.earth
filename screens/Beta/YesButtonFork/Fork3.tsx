@@ -4,7 +4,7 @@ import { ScrollView, TouchableOpacity } from "react-native-gesture-handler";
 import { styles } from "../styles";
 import { LanguageTranslation } from "utils/LanguageData";
 import { useRecoilValue } from "recoil";
-import { composttrack, LanguageData, LoggedInUserId } from "services/state";
+import { composttrack, LanguageData, LoggedInUserEmail, LoggedInUserId } from "services/state";
 import BackIcon from "../../../assets/svg/BackIconBeta.svg";
 import ProgressBar from "../../../assets/svg/ProgressBarBeta_4.svg";
 import NextIcon from "../../../assets/svg/NextIcon.svg";
@@ -26,6 +26,7 @@ const YesForkScreen_3: React.FC<Props> = ({ navigation, route }) => {
   const [text1, setText1] = useState(true);
   const [text2, setText2] = useState(true);
   const [text3, setText3] = useState(true);
+  const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
   const opacity1 = useRef(new Animated.Value(0)).current;
   const opacity2 = useRef(new Animated.Value(0)).current;
   const opacity3 = useRef(new Animated.Value(0)).current;
@@ -99,6 +100,17 @@ const YesForkScreen_3: React.FC<Props> = ({ navigation, route }) => {
       },
       refetchQueries: [GET_USER_JOINED_TRACKS],
     }).then((response: any) => {
+      analyticsService.setMxpanelUserProfile({
+        enrolled_in_MVP: true,
+      });
+      analyticsService.setCioUserProfile(loggedInUserId, {
+        enrolled_in_MVP: true,
+        email: loggedInUserEmail,
+      });
+      analyticsService.track({
+        event: "enrolled_in_MVP",
+        userId: loggedInUserId,
+      });
       navigation.reset({
         index: 0,
         routes: [{ name: "CompostRoot" }],

@@ -773,6 +773,17 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
       },
       refetchQueries: [GET_USER_JOINED_TRACKS],
     }).then((response: any) => {
+      analyticsService.setMxpanelUserProfile({
+        enrolled_in_MVP: true,
+      });
+      analyticsService.setCioUserProfile(userIdIs, {
+        enrolled_in_MVP: true,
+        email: email,
+      });
+      analyticsService.track({
+        event: "enrolled_in_MVP",
+        userId: userIdIs,
+      });
       navigation.reset({
         index: 0,
         routes: [{ name: "CompostRoot" }],
