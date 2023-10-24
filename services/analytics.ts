@@ -4,6 +4,7 @@ import { Mixpanel } from "mixpanel-react-native";
 import { useSegment } from "hooks/useSegment";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Platform } from "react-native";
+import Branch from '../utils/Branch';
 
 const trackAutomaticEvents = true;
 const mixpanleId =
@@ -23,7 +24,13 @@ class AnalyticsService {
   constructor() {
     const { Segment } = useSegment();
     this.segment = Segment;
+    
+    this.init();
   }
+  
+  init = async () => {
+    Branch.setRequestMetadata('$mixpanel_distinct_id', await analyticsDefine.getDistinctId());
+  };
 
   track = ({
     event,
