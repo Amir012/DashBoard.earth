@@ -409,7 +409,7 @@ const YouImpactDetailScreen: React.FC<Props> = ({
           description={LanguageTranslation("SAVED_ACTIONS_SUBTITLE", language)}
           onPress={onPressSavedAction}
         />
-        {/* <CustomYouButton
+        <CustomYouButton
           containerStyle={{
             marginTop: 20,
             backgroundColor: Colors.secondrySkyGround,
@@ -421,7 +421,7 @@ const YouImpactDetailScreen: React.FC<Props> = ({
             language
           )}
           onPress={onPressAction}
-        /> */}
+        />
       </View>
     </View>
   );
