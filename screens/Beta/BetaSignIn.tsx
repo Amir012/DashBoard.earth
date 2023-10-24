@@ -89,6 +89,7 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
   const [loading, setLoading] = useState(false);
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
+  const [appleLoading, setAppleLoading] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
   const [faceBookLoading, setFaceBookLoading] = useState(false);
   const [sourceLogin, setSourceLogin] = useState<any>(null);
@@ -297,12 +298,14 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
   const reloadingFalse = () => {
     setGoogleLoading(false);
     setFaceBookLoading(false);
+    setAppleLoading(false);
     setLoading(false);
   };
 
   const appleLogin = async () => {
     let credential: any;
     try {
+      setAppleLoading(true);
       signUpEvent("sign_in_with_clicked", "Apple");
       credential = await AppleAuthentication.signInAsync({
         requestedScopes: [
@@ -330,23 +333,27 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
           syncTimezone();
         })
         .catch((e: any) => {
-          if (!credential?.email) {
+          if (!credential?.email && credential) {
+            setAppleLoading(false);
             navigation.navigate("GetEmailScreen", {
               locationData,
               Social_SignUp_Data: credential,
-              data: {},
+              compsotMVP:  true,   
+              data: {},           
             });
           }
         });
       setSourceLogin("Apple");
     } catch (e: any) {
-      if (!credential?.email) {
+      if (!credential?.email && credential) {
         navigation.navigate("GetEmailScreen", {
           locationData,
           Social_SignUp_Data: credential,
+          ompsotMVP:  true, 
           data: {},
         });
       }
+      setAppleLoading(false);
     }
   };
 
@@ -654,6 +661,7 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
     setLoading(false);
     setGoogleLoading(false);
     setFaceBookLoading(false);
+    setAppleLoading(false);
   };
 
   useEffect(() => {
@@ -752,6 +760,7 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
       }
       setGoogleLoading(false);
       setFaceBookLoading(false);
+      setAppleLoading(false);
     })();
   }, [loginResponseSimple, socialLoginResponse]);
 
@@ -873,16 +882,25 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
             />
           )}
           {Platform.OS === "ios" ? (
-            <ButtonSocialLogin
-              style={styles.buttonSocialLoginStyleSignIn}
-              type="primary"
-              gradient={true}
-              SocialSvg={AppleSvg}
-              labelStyle={[styles.buttonTextSocialApple, { marginTop: 6 }]}
-              label={LanguageTranslation("LOGIN_APPLE", language)}
-              onPress={appleLogin}
-              disabled={false}
-            />
+            <>
+              {appleLoading ? (
+                <CustomeLoadingButton
+                  indicatorColor={Colors.primaryGround900}
+                  containerStyle={styles.buttonSocialLoginStyleSignIn}
+                />
+              ) : (
+                <ButtonSocialLogin
+                  style={styles.buttonSocialLoginStyleSignIn}
+                  type="primary"
+                  gradient={true}
+                  SocialSvg={AppleSvg}
+                  labelStyle={[styles.buttonTextSocialApple, { marginTop: 6 }]}
+                  label={LanguageTranslation("LOGIN_APPLE", language)}
+                  onPress={appleLogin}
+                  disabled={false}
+                />
+              )}
+            </>
           ) : null}
           <View style={styles.Or_container}>
             <View style={styles.Compost_login_line} />
