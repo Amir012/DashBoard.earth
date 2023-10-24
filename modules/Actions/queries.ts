@@ -44,6 +44,19 @@ query getCurrentActionWeek{
     }
   }
 }`;
+
+export const GET_COMPOST_TRACK_ID = gql`
+query getCompostTrackAndUserTracks($userId: UUID!,$datatag: [String]) {
+  tracks(first: 1, filter: { dataTags: { contains: $datatag } }) {
+    totalCount
+    nodes {
+      id
+    }
+  }
+}
+`;
+
+
 export const GET_COMPOST_TRACK_LIST = gql`
 query getCompostTrackAndUserTracks($userId: UUID!,$datatag: [String]) {
   tracks(first: 1, filter: { dataTags: { contains: $datatag } }) {

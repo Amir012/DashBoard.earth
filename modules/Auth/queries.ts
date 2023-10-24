@@ -122,13 +122,14 @@ export const CURRENT_USER_DATA = gql`
 `;
 
 export const COMPLETED_USER_ACTION = gql`
-  query CompletedActionsForMyDashboard($userId: UUID!, $first: Int!) {
+  query CompletedActionsForMyDashboard($userId: UUID!, $first: Int!,$trackId: UUIDFilter) {
     user(id: $userId) {
       id
       userActions(
         orderBy: UPDATED_AT_DESC
         first: $first
         condition: { complete: true }
+        filter: {not: {trackId: $trackId}}
       ) {
         totalCount
         nodes {
