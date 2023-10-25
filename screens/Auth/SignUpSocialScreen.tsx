@@ -63,10 +63,10 @@ import {
 } from "react-native-fbsdk-next";
 import { EsTermsURI, termsURI } from "services/links";
 import { actionItemAnalytics } from "./component/AnalyticsFunction";
-import { callBranchWithoutVariable } from "./component/BranchEvent";
 import { Ionicons } from "@expo/vector-icons";
 import { AppsFlyer } from "constants/AppsFlyer";
 import { useUserSettings } from "context/UserSettingsProvider";
+import { callBranchWithoutVariable } from "utils/Branch";
 interface Props {
   navigation: any;
   route: any;

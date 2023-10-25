@@ -46,7 +46,6 @@ import {
   AnalyticsForPopUpModal,
   AnalyticsOnCompletionOfAction,
   AnalyticsOnstartedOfAction,
-  callBranchWithoutVariable,
   getMultiStepAction,
   HandlePressSave,
   HandlePressShare,
@@ -91,6 +90,7 @@ import { COMPLETED_USER_ACTION } from "modules/Auth";
 import { TRACK_OBJECT_DATA } from "modules/Objects";
 import DefaultUserModal from "components/DefaultUserModal";
 import { AppsFlyer } from "constants/AppsFlyer";
+import { callBranchWithoutVariable } from "utils/Branch";
 interface Props {
   route: RouteProp<ParamList, "ActionScreen">;
   navigation: StackNavigationProp<ParamList, "ActionScreen">;

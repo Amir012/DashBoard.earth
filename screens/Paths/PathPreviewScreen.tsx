@@ -44,11 +44,11 @@ import { default as ProgressImage } from "react-native-image-progress";
 import { ActivityIndicator } from "react-native-paper";
 import MarkDown from "components/MarkDown";
 import { LanguageTranslation } from "utils/LanguageData";
-import { callBranchWithoutVariable } from "screens/ActionScreen/components/ActionsRefactorFunctions";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import DefaultUserModal from "components/DefaultUserModal";
 import { AppsFlyer } from "constants/AppsFlyer";
 import { GET_USER_ACTIONS_TOTAL_COUNT } from "modules/Objects";
+import { callBranchWithoutVariable } from "utils/Branch";
 
 interface Props {
   navigation: any;

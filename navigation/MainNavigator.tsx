@@ -19,7 +19,7 @@ import {
   UserSavedLocationWithBound,
 } from "../services/state";
 import global from "../services/global";
-import Branch from "../utils/Branch";
+import Branch, { callBranchWithoutVariable } from "../utils/Branch";
 import { GET_EMAIL, VERSION_CHECK } from "modules/Auth";
 import { analytics } from "services/analytics";
 import {
@@ -48,7 +48,6 @@ import {
 } from "screens/Auth/component/AnalyticsFunction";
 import { useSegment } from "hooks/useSegment";
 import AnonymousLogin from "screens/Auth/AnonymousLogin";
-import { callBranchWithoutVariable } from "screens/ActionScreen/components/ActionsRefactorFunctions";
 import storage from "utils/keyValueStorage";
 import { async } from "@firebase/util";
 

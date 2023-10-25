@@ -47,9 +47,9 @@ import {
 } from "modules/Actions";
 import LoadingButton from "components/LoadinButton";
 import { isNameValid } from "./helpers";
-import { callBranchWithoutVariable } from "./component/BranchEvent";
 import { analyticsService } from "./../../services/analytics";
 import { useUserSettings } from "context/UserSettingsProvider";
+import { callBranchWithoutVariable } from "utils/Branch";
 
 interface Props {
   navigation: any;

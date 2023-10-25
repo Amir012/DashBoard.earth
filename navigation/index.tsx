@@ -68,7 +68,6 @@ import AppAutoUpdateScreen from "screens/OnboardingScreens/AppAutoUpdateScreen";
 import SignUpSocialScreen from "screens/Auth/SignUpSocialScreen";
 import IndividualPartner from "screens/Partners/IndividualPartner";
 import { ProgramsDetail } from "screens/ProgramsDetailView";
-import { callBranchWithoutVariable } from "screens/Auth/component/BranchEvent";
 import YardCongratsScreen from "screens/ActionScreen/YardTreeFlow/YardCongratsScreen";
 import AnonymousLogin from "screens/Auth/AnonymousLogin";
 import { AppsFlyer } from "constants/AppsFlyer";
@@ -83,8 +82,8 @@ import BetaSocialSignUp from "screens/Beta/BetaSocialSIgnUpScreen";
 import SignUpBeta from "screens/Beta/SignUpBeta";
 import CompostBottomTabNavigator from "./Compost/CompostIndex";
 import CompostSignInScreen from "screens/Beta/BetaSignIn";
-import storage from "utils/keyValueStorage";
 import { storageService } from "services/storage";
+import { callBranchWithoutVariable } from "utils/Branch";
 
 const Stack = createStackNavigator();
 const androidWriteKey = "EakT1zQn6Oz2PfaWa04q6ag2qhIy0sAx";
