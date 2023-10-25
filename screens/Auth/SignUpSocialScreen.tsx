@@ -34,6 +34,7 @@ import {
   SOCIAL_LOGIN,
   SOCIAL_LOGIN_NEW,
   USER_ID,
+  Update_User_characteristic,
 } from "modules/Auth";
 import { useApolloClient, useLazyQuery, useMutation } from "@apollo/client";
 import { analytics, analyticsService } from "services/analytics";
@@ -103,7 +104,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
       fetchPolicy: "no-cache",
     }
   );
-
+  const [Updatecharactertistic] = useMutation(Update_User_characteristic);
   const [
     getUserLocation,
     { data: locationData, loading: locationLoading, error: locationError },
@@ -472,9 +473,10 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         await storageService.setAccessToken(accessToken);
         await storageService.setUserId(userId);
         await AsyncStorage.setItem("USER_EMAIL", userEmail);
-
+        let climate_interset: any =
+        await storageService.getClimateInterest();
+        climate_interset = JSON.parse(climate_interset);
         syncTimezone();
-
         client.writeQuery({
           query: USER_ID,
           data: { getCurrentUserId: userId },
@@ -536,10 +538,6 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
                 $email: userEmail,
                 date: new Date().toDateString(),
               });
-              let climate_interset: any =
-                await storageService.getClimateInterest();
-              climate_interset = JSON.parse(climate_interset);
-
               await charactertistic({
                 variables: {
                   userId: userId,
@@ -581,6 +579,12 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
           LogRocket.identify(userData?.getCurrentUser?.id, {
             name: userData?.getCurrentUser?.userSetting?.firstName,
             email: email,
+          });
+          await Updatecharactertistic({
+            variables: {
+              id: userData?.getCurrentUser?.userSetting?.user?.userCharacteristic?.id,
+              climateInterest: climate_interset,
+            },
           });
           await AsyncStorage.setItem("ADDRESS", "false");
           navigation.reset({
