@@ -1,5 +1,5 @@
 import { Image, ImageBackground, Text, View } from "react-native";
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect } from "react";
 import * as Localization from "expo-localization";
 import { TouchableOpacity } from "react-native-gesture-handler";
 import { styles } from "./styles";
@@ -9,11 +9,11 @@ import { useRecoilValue } from "recoil";
 import { LanguageData } from "services/state";
 import { analytics, analyticsService } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
-import global from "services/global";
-import Button from "components/Button";
 import { LinearGradient } from "expo-linear-gradient";
 import Colors from "constants/Colors";
 import { storageService } from "services/storage";
+import { BlurView } from "@react-native-community/blur";
+
 interface Props {
   navigation: any;
 }
@@ -64,7 +64,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
     navigation.navigate("UserInterests");
   };
 
-  const handleSignIn = async() => {
+  const handleSignIn = async () => {
     analytics.track("onboarding_sign_in_clicked");
     Segment?.cio?.trackAnonymous({
       name: "onboarding_sign_in_clicked",
@@ -74,9 +74,9 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
   };
 
   const handleJoinCompost = () => {
-    analyticsService.track({event: "splash_screen_MVP_CTA_clicked"});
+    analyticsService.track({ event: "splash_screen_MVP_CTA_clicked" });
     navigation.navigate("BetaWelcomeScreen");
-  }
+  };
 
   return (
     <ImageBackground
@@ -106,51 +106,56 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
             <LinearGradient
               style={styles.button_getStaeted}
               locations={[0, 0.7, 1]}
-              colors={[Colors.get_started_gradient_1, Colors.get_started_gradient_2,Colors.get_started_gradient_3]}
+              colors={[
+                Colors.get_started_gradient_1,
+                Colors.get_started_gradient_2,
+                Colors.get_started_gradient_3,
+              ]}
               start={{ x: 0, y: 1 }}
               end={{ x: 1, y: 0.5 }}
             >
               <TouchableOpacity
-                style={[styles.beta_button_1,{backgroundColor:"#FFFFFF"}]}
+                style={[styles.beta_button_1, { backgroundColor: "#FFFFFF" }]}
                 onPress={handleJoinCompost}
               >
-                <View style={{flex:1,justifyContent:'center'}}>
-                <Text style={styles.getStarted_text_button}>
-                  {LanguageTranslation("ENTRY_JOIN_COMPOST", language) ||
-                    "Get Started"}
-                </Text>
+                <View style={{ flex: 1, justifyContent: "center" }}>
+                  <Text style={styles.getStarted_text_button}>
+                    {LanguageTranslation("ENTRY_JOIN_COMPOST", language) ||
+                      "Get Started"}
+                  </Text>
                 </View>
               </TouchableOpacity>
             </LinearGradient>
-            <View style={{marginTop:10}}>
-            <TouchableOpacity
-                style={[styles.beta_button,{backgroundColor:'#FFFFBF76'}]}
-                onPress={getStartedFun}
+            <View style={{ marginTop: 10 }}>
+              <BlurView
+                style={styles.blur_button}
+                blurType="light"
+                blurAmount={35} 
               >
-                <Text style={styles.explore_text}>
-                  {LanguageTranslation("ENTRY_CORE_APP", language) ||
-                    "Get Started"}
-                </Text>
-              </TouchableOpacity>
+                <TouchableOpacity
+                  style={{ backgroundColor: "transparent" }}
+                  onPress={getStartedFun}
+                >
+                  <Text style={styles.explore_text}>
+                    {LanguageTranslation("ENTRY_CORE_APP", language) ||
+                      "Get Started"}
+                  </Text>
+                </TouchableOpacity>
+              </BlurView>
             </View>
             <View style={styles.notLaFlow}>
               <Text style={styles.Login}>
-                {LanguageTranslation(
-                  "ENTRY_ALREADY_HAVE_AN_ACCOUNT",
-                  language
-                )}
+                {LanguageTranslation("ENTRY_ALREADY_HAVE_AN_ACCOUNT", language)}
               </Text>
               <TouchableOpacity onPress={() => handleSignIn()}>
                 <Text
                   style={[styles.Login, { textDecorationLine: "underline" }]}
                 >
-                  {LanguageTranslation("ENTRY_LOG_IN", language) ||
-                    "Login"}
+                  {LanguageTranslation("ENTRY_LOG_IN", language) || "Login"}
                 </Text>
               </TouchableOpacity>
             </View>
           </View>
-
           <View style={styles?.notLA}>
             <TouchableOpacity
               style={styles.notLaFlow}
@@ -159,10 +164,8 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
               <Text
                 style={[styles.notLaText, { textDecorationLine: "underline" }]}
               >
-                {LanguageTranslation(
-                  "ENTRY_NOT_AN_LA_RESIDENT",
-                  language
-                ) || "Don't live in LA ?"}
+                {LanguageTranslation("ENTRY_NOT_AN_LA_RESIDENT", language) ||
+                  "Don't live in LA ?"}
               </Text>
             </TouchableOpacity>
           </View>
