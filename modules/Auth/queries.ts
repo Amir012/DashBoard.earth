@@ -82,6 +82,10 @@ export const CURRENT_USER_DISPLAY_NAME = gql`
               id
             }
           }
+          userCharacteristic{
+            userId
+            id
+          }
         }
       }
     }
