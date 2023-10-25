@@ -53,11 +53,11 @@ import {
 import { BranchEvent } from "react-native-branch";
 import { actionItemAnalytics } from "./component/AnalyticsFunction";
 import { AVAILABLE_PATH, GET_USER_LOCATION } from "modules/Program";
-import { callBranchWithoutVariable } from "./component/BranchEvent";
 import LogRocket from "@logrocket/react-native";
 import { AppsFlyer } from "constants/AppsFlyer";
 import { Ionicons } from "@expo/vector-icons";
 import { useUserSettings } from "context/UserSettingsProvider";
+import { callBranchWithoutVariable } from "utils/Branch";
 interface Props {
   navigation: any;
   route: any;

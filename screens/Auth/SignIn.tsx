@@ -68,11 +68,11 @@ import { CREATE_MEMBERSHIP_MUTATION, GET_ORGANIZATION } from "modules/Actions";
 import { actionItemAnalytics } from "./component/AnalyticsFunction";
 import global from "../../services/global";
 import { Ionicons } from "@expo/vector-icons";
-import { callBranchWithoutVariable } from "./component/BranchEvent";
 import LogRocket from "@logrocket/react-native";
 import { AppsFlyer } from "constants/AppsFlyer";
 import { analyticsService } from "services/analytics";
 import { useUserSettings } from "context/UserSettingsProvider";
+import { callBranchWithoutVariable } from "utils/Branch";
 interface Props {
   navigation: any;
   route: any;
