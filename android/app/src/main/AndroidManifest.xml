@@ -34,31 +34,30 @@
     <meta-data android:name="expo.modules.updates.EXPO_UPDATES_LAUNCH_WAIT_MS" android:value="0"/>
     <meta-data android:name="expo.modules.updates.EXPO_UPDATE_URL" android:value="https://u.expo.dev/995048cc-ae4b-48ea-b632-13f56cd92cac"/>
     <meta-data android:name="io.branch.sdk.BranchKey" android:value="key_live_ad7AnrH3Y90rNGVaviWH2nnbyqgLNvZH"/>
-    <meta-data android:name="io.branch.sdk.BranchKey.test" android:value="key_test_mhWDgvN3W58yIOJkAcXU4ojmuwjQJDY0" />
-    <meta-data android:name="io.branch.sdk.TestMode" android:value="false" />    
+    <meta-data android:name="io.branch.sdk.BranchKey.test" android:value="key_test_mhWDgvN3W58yIOJkAcXU4ojmuwjQJDY0"/>
+    <meta-data android:name="io.branch.sdk.TestMode" android:value="false"/>
     <activity android:name=".MainActivity" android:label="@string/app_name" android:configChanges="keyboard|keyboardHidden|orientation|screenSize|uiMode" android:launchMode="singleTask" android:windowSoftInputMode="adjustResize" android:theme="@style/Theme.App.SplashScreen" android:exported="true" android:screenOrientation="portrait">
       <intent-filter>
         <action android:name="android.intent.action.MAIN"/>
         <category android:name="android.intent.category.LAUNCHER"/>
       </intent-filter>
-			<!-- Branch App Links -->
-			<intent-filter android:autoVerify="true">
-				<action android:name="android.intent.action.VIEW" />
-				<category android:name="android.intent.category.DEFAULT" />
-				<category android:name="android.intent.category.BROWSABLE" />
-				<data android:scheme="https" />
-				<data android:scheme="dashboard-earth" />
+      <intent-filter android:autoVerify="true">
+        <action android:name="android.intent.action.VIEW"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+        <category android:name="android.intent.category.BROWSABLE"/>
+        <data android:scheme="https"/>
+        <data android:scheme="dashboard-earth"/>
         <data android:host="dashboardearth.app.link"/>
         <data android:host="dashboardearth-alternate.app.link"/>
         <data android:host="dashboardearth.test-app.link"/>
         <data android:host="dashboardearth-alternate.test-app.link"/>
-			</intent-filter>
+      </intent-filter>
       <intent-filter>
-				<action android:name="android.intent.action.VIEW" />
-				<category android:name="android.intent.category.DEFAULT" />
-				<category android:name="android.intent.category.BROWSABLE" />
+        <action android:name="android.intent.action.VIEW"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+        <category android:name="android.intent.category.BROWSABLE"/>
         <data android:scheme="fb502763768214419"/>
-			</intent-filter>
+      </intent-filter>
     </activity>
     <activity android:name="com.facebook.react.devsupport.DevSettingsActivity" android:exported="false"/>
     <activity android:name="com.facebook.CustomTabActivity" android:exported="true">
