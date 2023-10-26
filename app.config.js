@@ -65,14 +65,6 @@ export default () => ({
         }
       ],
       "expo-apple-authentication",
-      "@logrocket/react-native",
-      [
-        "@config-plugins/react-native-branch",
-        {
-          apiKey: "key_live_ad7AnrH3Y90rNGVaviWH2nnbyqgLNvZH",
-          iosAppDomain: "applinks:dashboardearth.app.link",
-        },
-      ],
       [
         'expo-gradle-ext-vars',
         {

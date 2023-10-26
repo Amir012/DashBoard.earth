@@ -9,7 +9,10 @@
 #import <React/RCTAppSetupUtils.h>
 
 #import <FBSDKCoreKit/FBSDKCoreKit-swift.h> //Custom Add For FB
-
+#import <RNBranch/RNBranch.h>
+#import <BranchSDK/Branch.h>
+#import "DashboardEarth-Swift.h"
+#import "RNCConfig.h"
 
 #if RCT_NEW_ARCH_ENABLED
 #import <React/CoreModulesPlugins.h>
@@ -60,6 +63,18 @@
 
   [super application:application didFinishLaunchingWithOptions:launchOptions];
 
+  // Uncomment this line to use the test key instead of the live one.
+  // [RNBranch useTestInstance];
+  
+  NSString *apiKey = [RNCConfig envFor:@"MIXPANEL_API_KEY"];
+  MixpanelUtil* util = [[MixpanelUtil alloc] init];
+  [util initializeMixpanelWithToken:apiKey];
+  
+  NSString* distinctId = [util getDistinctID];
+  [[Branch getInstance] setRequestMetadataKey:@"$mixpanel_distinct_id" value:distinctId];
+  [RNBranch initSessionWithLaunchOptions:launchOptions isReferrable:YES];
+
+  
   return YES;
 }
 
@@ -80,12 +95,17 @@
 
 // Linking API
 - (BOOL)application:(UIApplication *)application openURL:(NSURL *)url options:(NSDictionary<UIApplicationOpenURLOptionsKey,id> *)options {
+  [RNBranch application:application openURL:url options:options];
+  
   return [super application:application openURL:url options:options] || [RCTLinkingManager application:application openURL:url options:options];
 }
 
 // Universal Links
 - (BOOL)application:(UIApplication *)application continueUserActivity:(nonnull NSUserActivity *)userActivity restorationHandler:(nonnull void (^)(NSArray<id<UIUserActivityRestoring>> * _Nullable))restorationHandler {
   BOOL result = [RCTLinkingManager application:application continueUserActivity:userActivity restorationHandler:restorationHandler];
+  
+  [RNBranch continueUserActivity:userActivity];
+  
   return [super application:application continueUserActivity:userActivity restorationHandler:restorationHandler] || result;
 }
 

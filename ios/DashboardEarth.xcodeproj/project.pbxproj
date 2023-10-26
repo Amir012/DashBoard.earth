@@ -7,7 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		13B07FBC1A68108700A75B9A /* AppDelegate.mm in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB01A68108700A75B9A /* AppDelegate.mm */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		13B07FC11A68108700A75B9A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
 		14D78E76AEA644388671DC46 /* DelaGothicOne-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F208C9D53CF94DC5BCCA908B /* DelaGothicOne-Regular.ttf */; };
@@ -24,11 +23,12 @@
 		8448A4CD29878D670081637D /* FBSDKShareKit.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8448A4CC29878D670081637D /* FBSDKShareKit.xcframework */; };
 		AD9938EEE5B44207BEB0F176 /* Glory-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = CD3747A47E374ADB8EB8A05B /* Glory-SemiBold.ttf */; };
 		B18059E884C0ABDD17F3DC3D /* ExpoModulesProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAC715A2D49A985799AEE119 /* ExpoModulesProvider.swift */; };
+		B7A60F072AE8BEDB00DD5953 /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = B7A60F062AE8BEDB00DD5953 /* AppDelegate.m */; };
+		B7A60F0E2AE9C7D300DD5953 /* MixpanelUtil.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7A60F0D2AE9C7D300DD5953 /* MixpanelUtil.swift */; };
 		BB2F792D24A3F905000567C9 /* Expo.plist in Resources */ = {isa = PBXBuildFile; fileRef = BB2F792C24A3F905000567C9 /* Expo.plist */; };
 		C7CF771A0BEE9440A75E212A /* libPods-DashboardEarth.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 40EBBA1363ABD874624EB1C4 /* libPods-DashboardEarth.a */; };
 		D1942E5790E745C095CA9E62 /* Glory-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = C6A5D57B75DD4CFE860092DD /* Glory-Regular.ttf */; };
 		EB4876E88C0D4B4F952C882C /* Karla-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 66C75BA0C5D24F5C83587C82 /* Karla-Regular.ttf */; };
-		FA03C50129718ED700363DB3 /* DashboardEarth.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA03C50029718ED700363DB3 /* DashboardEarth.swift */; };
 		FAB8AA64297550DE0074C1BB /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = FAB8AA63297550DE0074C1BB /* GoogleService-Info.plist */; };
 /* End PBXBuildFile section */
 
@@ -36,7 +36,6 @@
 		008F07F21AC5B25A0029DE68 /* main.jsbundle */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = main.jsbundle; sourceTree = "<group>"; };
 		13B07F961A680F5B00A75B9A /* DashboardEarth.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DashboardEarth.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		13B07FAF1A68108700A75B9A /* AppDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AppDelegate.h; path = DashboardEarth/AppDelegate.h; sourceTree = "<group>"; };
-		13B07FB01A68108700A75B9A /* AppDelegate.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = AppDelegate.mm; path = DashboardEarth/AppDelegate.mm; sourceTree = "<group>"; };
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = DashboardEarth/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = DashboardEarth/Info.plist; sourceTree = "<group>"; };
 		13B07FB71A68108700A75B9A /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = main.m; path = DashboardEarth/main.m; sourceTree = "<group>"; };
@@ -53,6 +52,8 @@
 		8CEF2C8799CF415FADAF96AF /* Glory-Medium.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Glory-Medium.ttf"; path = "../assets/fonts/Glory-Medium.ttf"; sourceTree = "<group>"; };
 		965390AADF0F45CDA25157E9 /* Karla-Bold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Karla-Bold.ttf"; path = "../assets/fonts/Karla-Bold.ttf"; sourceTree = "<group>"; };
 		AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = SplashScreen.storyboard; path = DashboardEarth/SplashScreen.storyboard; sourceTree = "<group>"; };
+		B7A60F062AE8BEDB00DD5953 /* AppDelegate.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = AppDelegate.m; path = DashboardEarth/AppDelegate.m; sourceTree = "<group>"; };
+		B7A60F0D2AE9C7D300DD5953 /* MixpanelUtil.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = MixpanelUtil.swift; path = DashboardEarth/MixpanelUtil.swift; sourceTree = "<group>"; };
 		BB2F792C24A3F905000567C9 /* Expo.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Expo.plist; sourceTree = "<group>"; };
 		BFB06FE2115A4BEB8A57CC09 /* noop-file.swift */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.swift; name = "noop-file.swift"; path = "DashboardEarth/noop-file.swift"; sourceTree = "<group>"; };
 		C0A69C9AEA90DD2DDC986D5C /* Pods-DashboardEarth.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-DashboardEarth.release.xcconfig"; path = "Target Support Files/Pods-DashboardEarth/Pods-DashboardEarth.release.xcconfig"; sourceTree = "<group>"; };
@@ -61,7 +62,6 @@
 		DFBC90CD7CDD446A929FCF90 /* Gilroy-Bold.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Gilroy-Bold.otf"; path = "../assets/fonts/Gilroy-Bold.otf"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
 		F208C9D53CF94DC5BCCA908B /* DelaGothicOne-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "DelaGothicOne-Regular.ttf"; path = "../assets/fonts/DelaGothicOne-Regular.ttf"; sourceTree = "<group>"; };
-		FA03C50029718ED700363DB3 /* DashboardEarth.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardEarth.swift; sourceTree = "<group>"; };
 		FAB8AA63297550DE0074C1BB /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "GoogleService-Info.plist"; path = "../GoogleService-Info.plist"; sourceTree = "<group>"; };
 		FAC715A2D49A985799AEE119 /* ExpoModulesProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-DashboardEarth/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -90,13 +90,14 @@
 				BB2F792B24A3F905000567C9 /* Supporting */,
 				008F07F21AC5B25A0029DE68 /* main.jsbundle */,
 				13B07FAF1A68108700A75B9A /* AppDelegate.h */,
-				13B07FB01A68108700A75B9A /* AppDelegate.mm */,
+				B7A60F062AE8BEDB00DD5953 /* AppDelegate.m */,
 				13B07FB51A68108700A75B9A /* Images.xcassets */,
 				13B07FB61A68108700A75B9A /* Info.plist */,
 				13B07FB71A68108700A75B9A /* main.m */,
 				AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */,
 				BFB06FE2115A4BEB8A57CC09 /* noop-file.swift */,
 				660FCBB02BB64E1F9FF89BE4 /* GoogleService-Info.plist */,
+				B7A60F0D2AE9C7D300DD5953 /* MixpanelUtil.swift */,
 			);
 			name = DashboardEarth;
 			sourceTree = "<group>";
@@ -127,7 +128,6 @@
 			isa = PBXGroup;
 			children = (
 				FAB8AA63297550DE0074C1BB /* GoogleService-Info.plist */,
-				FA03C50029718ED700363DB3 /* DashboardEarth.swift */,
 				13B07FAE1A68108700A75B9A /* DashboardEarth */,
 				832341AE1AAA6A7D00B99B32 /* Libraries */,
 				83CBBA001A601CBA00E9B192 /* Products */,
@@ -391,11 +391,11 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				FA03C50129718ED700363DB3 /* DashboardEarth.swift in Sources */,
-				13B07FBC1A68108700A75B9A /* AppDelegate.mm in Sources */,
+				B7A60F0E2AE9C7D300DD5953 /* MixpanelUtil.swift in Sources */,
 				13B07FC11A68108700A75B9A /* main.m in Sources */,
 				B18059E884C0ABDD17F3DC3D /* ExpoModulesProvider.swift in Sources */,
 				678AB10D39F94848B293DA66 /* noop-file.swift in Sources */,
+				B7A60F072AE8BEDB00DD5953 /* AppDelegate.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -410,6 +410,7 @@
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = DashboardEarth/DashboardEarth.entitlements;
 				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
 				DEVELOPMENT_TEAM = C3R32795K7;
 				ENABLE_BITCODE = NO;
 				GCC_PREPROCESSOR_DEFINITIONS = (
@@ -430,6 +431,7 @@
 				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_DEBUG";
 				PRODUCT_BUNDLE_IDENTIFIER = com.dbe.dashboardearth;
 				PRODUCT_NAME = DashboardEarth;
+				SWIFT_OBJC_BRIDGING_HEADER = "";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
@@ -445,6 +447,7 @@
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = DashboardEarth/DashboardEarth.entitlements;
 				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
 				DEVELOPMENT_TEAM = C3R32795K7;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = DashboardEarth/Info.plist;
@@ -462,6 +465,7 @@
 				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_RELEASE";
 				PRODUCT_BUNDLE_IDENTIFIER = com.dbe.dashboardearth;
 				PRODUCT_NAME = DashboardEarth;
+				SWIFT_OBJC_BRIDGING_HEADER = "";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
 				VERSIONING_SYSTEM = "apple-generic";

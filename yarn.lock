@@ -1111,11 +1111,6 @@
     deepmerge "^3.2.0"
     hoist-non-react-statics "^3.3.0"
 
-"@config-plugins/react-native-branch@^3.0.0":
-  version "3.0.0"
-  resolved "https://registry.yarnpkg.com/@config-plugins/react-native-branch/-/react-native-branch-3.0.0.tgz#d7f8a2cc9c3ef42123b285fe281b04d2e36eeae5"
-  integrity sha512-pBdAdI8ji0VFgQ2TiAc5Np6zdep1yOKOKZ/EH2GJzyNtgCS3eDu2Y/6KntM1y1zTaZzqXquhILOMvXGHYqh86g==
-
 "@egjs/hammerjs@^2.0.17":
   version "2.0.17"
   resolved "https://registry.yarnpkg.com/@egjs/hammerjs/-/hammerjs-2.0.17.tgz#5dc02af75a6a06e4c2db0202cae38c9263895124"
@@ -9646,10 +9641,10 @@ react-native-appsflyer@6.10.2:
   resolved "https://registry.yarnpkg.com/react-native-appsflyer/-/react-native-appsflyer-6.10.2.tgz#4e6b40c926be0219422aac37cbdad6a489512733"
   integrity sha512-2DJlWor/PlPusysj2qGsQvs2TL4JFm5k5meNUKsnskATlATffpbqnAEupLxLpPtLR9Z+Kr08XhNE2BK4X3uvfw==
 
-react-native-branch@^5.4.0:
-  version "5.6.2"
-  resolved "https://registry.yarnpkg.com/react-native-branch/-/react-native-branch-5.6.2.tgz#c3ec137a5427a21fcd6559b83f02e6162ea627f6"
-  integrity sha512-plYpedNI1SSquD7bDOJ4UptkPIrGtz4O1NXfFA5tBshGb0AhuUSYS13dNZuHa+Ug+7YaqBcc0SF02vIB0ktZKw==
+react-native-branch@^5.9.2:
+  version "5.9.2"
+  resolved "https://registry.yarnpkg.com/react-native-branch/-/react-native-branch-5.9.2.tgz#72c7e2fb2f13d48fa52bf4d9d7876eb0e251f5b2"
+  integrity sha512-gOiFtlQNAvnNKBWB0yfZssDSgg6KJ4LyBvTD399+dW4i/iWW6xOiWDwS15huXQ1QLCsjyseiKxy90UBYOKJsPw==
 
 react-native-btr@^2.2.0:
   version "2.2.0"
@@ -9669,6 +9664,11 @@ react-native-codegen@^0.69.2:
     flow-parser "^0.121.0"
     jscodeshift "^0.13.1"
     nullthrows "^1.1.1"
+
+react-native-config@^1.5.1:
+  version "1.5.1"
+  resolved "https://registry.yarnpkg.com/react-native-config/-/react-native-config-1.5.1.tgz#73c94f511493e9b7ff9350cdf351d203a1b05acc"
+  integrity sha512-g1xNgt1tV95FCX+iWz6YJonxXkQX0GdD3fB8xQtR1GUBEqweB9zMROW77gi2TygmYmUkBI7LU4pES+zcTyK4HA==
 
 react-native-customerio@^1.0.2:
   version "1.0.2"
