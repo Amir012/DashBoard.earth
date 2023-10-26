@@ -78,7 +78,7 @@ export const styles = StyleSheet.create({
   },
   termsCondition_view_compost:{
     flex: 1,
-    marginBottom:20,
+    marginBottom:22,
   },
   termsCondition_view: {
     flex: 1,
@@ -87,13 +87,15 @@ export const styles = StyleSheet.create({
   },
   termsCondition_sub_view: {
     position: "absolute",
-    bottom: "20%",
+    bottom: "30%",
     alignSelf: "center",
   },
   get_started: {
     position: "absolute",
-    bottom: "25%",
+    bottom: "3%",
     width:"100%",
+    paddingVertical:10,
+    backgroundColor:'#FFFFFF40',
     justifyContent:'center'
   },
   list_text_fork_heading: {
@@ -503,7 +505,7 @@ export const styles = StyleSheet.create({
     alignSelf: "center",
   },
   textView: {
-    marginTop: 41,
+    marginTop: 19,
     paddingHorizontal: 20,
     marginBottom: 22,
   },
