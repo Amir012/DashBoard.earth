@@ -1,22 +1,17 @@
-import { ExpoMixpanelAnalytics } from "./ExpoMixpanelAnalytics";
 import Constants from "expo-constants";
 import { Mixpanel } from "mixpanel-react-native";
 import { useSegment } from "hooks/useSegment";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { Platform } from "react-native";
 import Branch from '../utils/Branch';
+import Config from 'react-native-config';
 
 const trackAutomaticEvents = true;
-const mixpanleId =
-  Constants?.manifest2?.extra?.expoClient?.extra?.API_URL ===
-    "https://api.dbe.la/graphql" ||
-  Constants?.manifest?.extra?.API_URL === "https://api.dbe.la/graphql"
-    ? "61c4e6acaeb0533c3ce0ae2413e99d6f"
-    : "0e580d73c59e60a34506725ffb87c93c";
-const analyticsDefine = new Mixpanel(mixpanleId, trackAutomaticEvents);
+const mixpanelId = Config.MIXPANEL_API_KEY;
+if (!mixpanelId) {
+  throw new Error("Missing MIXPANEL_API_KEY");
+}
+const analyticsDefine = new Mixpanel(mixpanelId, trackAutomaticEvents);
 analyticsDefine.init();
 export const analytics = analyticsDefine;
-// mixpanel.init();
 
 class AnalyticsService {
   segment: any;
@@ -29,7 +24,10 @@ class AnalyticsService {
   }
   
   init = async () => {
-    Branch.setRequestMetadata('$mixpanel_distinct_id', await analyticsDefine.getDistinctId());
+    const distinctId = await analyticsDefine.getDistinctId();
+    console.log("distinctId", distinctId);
+    console.log("mixpanleId", mixpanelId);
+    Branch.setRequestMetadata('$mixpanel_distinct_id', distinctId);
   };
 
   track = ({

@@ -29,9 +29,18 @@
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>
+            <key>CFBundleTypeRole</key>
+            <string>Editor</string>
+            <key>CFBundleURLSchemes</key>
+            <array>
+                <string>dashboard-earth</string>
+            </array>
+            <key>CFBundleURLName</key>
+            <string>com.dbe.dashboardearth</string>
+        </dict>
+		<dict>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>dashboard-earth</string>
 				<string>com.dbe.dashboardearth</string>
 			</array>
 		</dict>
@@ -115,6 +124,21 @@
 			<string>n38lu8286q.skadnetwork</string>
 		</dict>
 	</array>
+	<key>UIAppFonts</key>
+	<array>
+		<string>Gilroy-Bold.otf</string>
+		<string>Gilroy-Light.otf</string>
+		<string>Gilroy-Medium.otf</string>
+		<string>Gilroy-Extrabold.otf</string>
+		<string>Gilroy-Semibold.otf</string>
+		<string>DelaGothicOne-Regular.ttf</string>
+		<string>Glory-Medium.ttf</string>
+		<string>Glory-SemiBold.ttf</string>
+		<string>Karla-Bold.ttf</string>
+		<string>Karla-Regular.ttf</string>
+		<string>Lato-Medium.ttf</string>
+		<string>Glory-Regular.ttf</string>
+	</array>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>remote-notification</string>
@@ -146,26 +170,20 @@
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<false/>
 	<key>branch_app_domain</key>
-	<string>applinks:dashboardearth.app.link</string>
+	<string>dashboardearth.app.link</string>
 	<key>branch_key</key>
 	<dict>
 		<key>live</key>
 		<string>key_live_ad7AnrH3Y90rNGVaviWH2nnbyqgLNvZH</string>
+		<key>test</key>
+		<string>key_test_mhWDgvN3W58yIOJkAcXU4ojmuwjQJDY0</string>
 	</dict>
-	<key>UIAppFonts</key>
+	<key>branch_universal_link_domains</key>
 	<array>
-		<string>Gilroy-Bold.otf</string>
-		<string>Gilroy-Light.otf</string>
-		<string>Gilroy-Medium.otf</string>
-		<string>Gilroy-Extrabold.otf</string>
-		<string>Gilroy-Semibold.otf</string>
-		<string>DelaGothicOne-Regular.ttf</string>
-		<string>Glory-Medium.ttf</string>
-		<string>Glory-SemiBold.ttf</string>
-		<string>Karla-Bold.ttf</string>
-		<string>Karla-Regular.ttf</string>
-		<string>Lato-Medium.ttf</string>
-		<string>Glory-Regular.ttf</string>
+		<string>dashboardearth.app.link</string>
+		<string>dashboardearth-alternate.app.link</string>
+		<string>dashboardearth.test-app.link</string>
+		<string>dashboardearth-alternate.test-app.link</string>
 	</array>
 </dict>
 </plist>
