@@ -66,9 +66,9 @@
   // Uncomment this line to use the test key instead of the live one.
   // [RNBranch useTestInstance];
   
-  NSString *apiUrl = [RNCConfig envFor:@"MIXPANEL_API_KEY"];
+  NSString *apiKey = [RNCConfig envFor:@"MIXPANEL_API_KEY"];
   MixpanelUtil* util = [[MixpanelUtil alloc] init];
-  [util initializeMixpanelWithToken:apiUrl];
+  [util initializeMixpanelWithToken:apiKey];
   
   NSString* distinctId = [util getDistinctID];
   [[Branch getInstance] setRequestMetadataKey:@"$mixpanel_distinct_id" value:distinctId];
