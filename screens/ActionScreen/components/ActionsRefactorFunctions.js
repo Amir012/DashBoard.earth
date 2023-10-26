@@ -8,6 +8,7 @@ import { Platform, Share } from "react-native";
 import global from "services/global";
 import { LanguageTranslation } from "utils/LanguageData";
 import { AppsFlyer } from "constants/AppsFlyer";
+import { callBranchWithoutVariable } from "utils/Branch";
 
 export const getMultiStepAction = (data) => {
   if (data && data?.action?.actionItems?.totalCount) {
@@ -785,22 +786,4 @@ export const AnalyticsForPopUpModal = (
       object_track_name: trackObject?.object?.track?.name || "",
     },
   });
-};
-
-export const callBranchWithoutVariable = async (stringName, dataIs) => {
-  let platform = Platform.OS === "ios" ? "Android" : "Android";
-  let data = {
-    method: "POST",
-    body: JSON.stringify({
-      branch_key: "key_live_ad7AnrH3Y90rNGVaviWH2nnbyqgLNvZH",
-      name: stringName,
-      user_data: {
-        os: platform,
-        environment: "FULL_APP",
-        android_id: "a12300000000",
-      },
-      custom_data: dataIs,
-    }),
-  };
-  await fetch("https://api2.branch.io/v2/event/custom", data);
 };

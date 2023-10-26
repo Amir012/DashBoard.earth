@@ -8,8 +8,9 @@ import {
   Platform,
   Dimensions,
   BackHandler,
+  AppState,
 } from "react-native";
-import { ScrollView} from 'native-base';
+import { ScrollView } from "native-base";
 import Constants from "expo-constants";
 import { SafeAreaView } from "react-native-safe-area-context";
 import * as Notifications from "expo-notifications";
@@ -28,7 +29,7 @@ import NeighborhoodCard from "./Component/Neighborhood";
 import { analyticsService } from "services/analytics";
 import global from "../../../services/global";
 import SproutsCounterHeader from "components/SproutsCounterHeader";
-import { useMutation, useQuery } from "@apollo/client";
+import { useLazyQuery, useMutation, useQuery } from "@apollo/client";
 import {
   CREATE_COMPOST_UPDATE_USER_ACTION_WEEK,
   CREATE_COMPOST_USER_ACTION,
@@ -61,9 +62,13 @@ import { useDelayedMountHook } from "utils/hooks";
 import CompostAction from "./Component/CompostAction";
 import PostCompostMessage from "./Component/PostCompostMessage";
 import { useUserSettings } from "context/UserSettingsProvider";
-import { useFocusEffect, useScrollToTop } from "@react-navigation/native";
+import {
+  useFocusEffect,
+  useScrollToTop,
+} from "@react-navigation/native";
 import CompostMemberAvatars from "components/CompostMemberAvatars";
 import Typography from "constants/Typography";
+import { storageService } from "services/storage";
 
 interface Props {
   navigation: any;
@@ -95,6 +100,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
   const [filteredData, setFilteredData] = useState([]);
   const { updateSprouts } = useSprouts();
   const { checkCompostTooltip } = useUserSettings();
+  const appState = useRef(AppState.currentState);
 
   const items = [
     { id: 0, text: "HOME_YOUR_IMPACT_TAB" },
@@ -102,13 +108,44 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
     { id: 2, text: "HOME_LA_TAB" },
   ];
 
-  const { data: compostTrack } = useQuery(GET_COMPOST_TRACK_LIST, {
-    variables: {
-      userId: loggedInUserId,
-      datatag: "compost-mvp",
-    },
+  const [
+    getCompostTrackList,
+    { data: compostTrack, loading: compostTrackLoading },
+  ] = useLazyQuery(GET_COMPOST_TRACK_LIST, {
     fetchPolicy: "network-only",
   });
+
+  const callCompostTrack = () => {
+    getCompostTrackList({
+      variables: {
+        userId: loggedInUserId,
+        datatag: "compost-mvp",
+      },
+    });
+  };
+
+  useEffect(()=>{
+    callCompostTrack();
+  },[])
+
+  useEffect(() => {
+    const subscription = AppState.addEventListener("change", async(nextAppState) => {
+      if (
+        appState.current.match(/inactive|background/) &&
+        nextAppState === "active"
+      ) {
+        const compostMVP: any = await storageService.getCompostMVP();
+        if (compostMVP) {
+          callCompostTrack();
+        }
+      }
+      appState.current = nextAppState;
+    });
+    return () => {
+      subscription.remove();
+    };
+  }, []);
+
   const { data: compostCount, loading: compostLoading } = useQuery(
     GET_COMPOST_ACTION_COMPLETEION_COUNT,
     {
@@ -387,7 +424,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
 
   const closeCompostImpactModal = () => {
     setMeTabModal(false);
-  }
+  };
 
   const closeNotificationModal = () => {
     setNotificationModal(false);
@@ -585,13 +622,12 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
   useScrollToTop(scrollRef);
   useFocusEffect(
     React.useCallback(() => {
-      handleItemClick(0)
+      handleItemClick(0);
       scrollRef.current?.scrollTo({
         y: 0,
         animated: true,
       });
       const onBackPress = () => {
-
         return true;
       };
       BackHandler.addEventListener("hardwareBackPress", onBackPress);

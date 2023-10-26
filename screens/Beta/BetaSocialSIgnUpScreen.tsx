@@ -67,10 +67,10 @@ import {
   AppEventsLogger,
 } from "react-native-fbsdk-next";
 import { EsTermsURI, termsURI } from "services/links";
-import { callBranchWithoutVariable } from "../Auth/component/BranchEvent";
 import { AppsFlyer } from "constants/AppsFlyer";
 import { analyticsService } from "services/analytics";
 import { useUserSettings } from "context/UserSettingsProvider";
+import { callBranchWithoutVariable } from "utils/Branch";
 interface Props {
   navigation: any;
   route: any;

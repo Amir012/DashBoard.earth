@@ -68,11 +68,11 @@ import { CREATE_MEMBERSHIP_MUTATION, GET_ORGANIZATION } from "modules/Actions";
 import { actionItemAnalytics } from "./component/AnalyticsFunction";
 import global from "../../services/global";
 import { Ionicons } from "@expo/vector-icons";
-import { callBranchWithoutVariable } from "./component/BranchEvent";
 import LogRocket from "@logrocket/react-native";
 import { AppsFlyer } from "constants/AppsFlyer";
 import { analyticsService } from "services/analytics";
 import { useUserSettings } from "context/UserSettingsProvider";
+import { callBranchWithoutVariable } from "utils/Branch";
 interface Props {
   navigation: any;
   route: any;
@@ -89,6 +89,7 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
   const [lastName, setLastName] = useState("");
   const [googleLoading, setGoogleLoading] = useState(false);
   const [faceBookLoading, setFaceBookLoading] = useState(false);
+  const [appleLoading, setAppleLoading] = useState(false);
   const [sourceLogin, setSourceLogin] = useState<any>(null);
   const [disable, setDisable] = useState(false);
   const [faceBookLoginSuccess, setFaceBookLoginSuccess] = useState(false);
@@ -284,12 +285,14 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
   const reloadingFalse = () => {
     setGoogleLoading(false);
     setFaceBookLoading(false);
+    setAppleLoading(false);
     setLoading(false);
   };
 
   const appleLogin = async () => {
     let credential: any;
     try {
+      setAppleLoading(true);
       signUpEvent("sign_in_with_clicked", "Apple");
       credential = await AppleAuthentication.signInAsync({
         requestedScopes: [
@@ -317,7 +320,8 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
           syncTimezone();
         })
         .catch((e: any) => {
-          if (!credential?.email) {
+          if (!credential?.email && credential) {
+            setAppleLoading(false);
             navigation.navigate("GetEmailScreen", {
               locationData,
               Social_SignUp_Data: credential,
@@ -327,13 +331,14 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
         });
       setSourceLogin("Apple");
     } catch (e: any) {
-      if (!credential?.email) {
+      if (!credential?.email && credential) {
         navigation.navigate("GetEmailScreen", {
           locationData,
           Social_SignUp_Data: credential,
           data: {},
         });
       }
+      setAppleLoading(false);
     }
   };
 
@@ -652,6 +657,7 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
     setLoading(false);
     setGoogleLoading(false);
     setFaceBookLoading(false);
+    setAppleLoading(false);
   };
 
   useEffect(() => {
@@ -745,6 +751,7 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
       }
       setGoogleLoading(false);
       setFaceBookLoading(false);
+      setAppleLoading(false);
     })();
   }, [loginResponseSimple, socialLoginResponse]);
 
@@ -824,18 +831,27 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
             />
           )}
           {Platform.OS === "ios" ? (
-            <ButtonSocialLogin
-              style={styles.buttonSocialLoginStyle}
-              type="primary"
-              SocialSvg={AppleSvg}
-              labelStyle={styles.buttonTextSocialApple}
-              label={
-                LanguageTranslation("LOG_IN_CONTINUE_APPLE", language) ||
-                "LOG IN WITH APPLE"
-              }
-              onPress={appleLogin}
-              disabled={false}
-            />
+            <>
+              {appleLoading ? (
+                <CustomeLoadingButton
+                  indicatorColor={Colors.primaryGround900}
+                  containerStyle={styles.buttonSocialLoginStyle}
+                />
+              ) : (
+                <ButtonSocialLogin
+                  style={styles.buttonSocialLoginStyle}
+                  type="primary"
+                  SocialSvg={AppleSvg}
+                  labelStyle={styles.buttonTextSocialApple}
+                  label={
+                    LanguageTranslation("LOG_IN_CONTINUE_APPLE", language) ||
+                    "LOG IN WITH APPLE"
+                  }
+                  onPress={appleLogin}
+                  disabled={false}
+                />
+              )}
+            </>
           ) : null}
           <View style={styles.container}>
             <View style={styles.line} />
