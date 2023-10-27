@@ -96,7 +96,6 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
     setDisable(notFilled);
   }, [password, email, firstName]);
 
-  const Segment = useSegment();
   const handleNext = useCallback(() => {
     if (!isNameValid(firstName)) {
       setFirstNameError("Name is too long");
@@ -136,12 +135,16 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
               last_name: lastName,
               email: email,
             });
-            analyticsService.setMxpanelUserId(userId, {
-              language_code: localStoreLanguage ?? "",
+
+            analyticsService.setMxpanelUserId(userId, {});
+            analyticsService.setMxpanelUserProfile({
               first_name: firstName,
               last_name: lastName,
+              language_code: localStoreLanguage,
               $email: email,
+              date: new Date().toDateString(),
             });
+
             analyticsService.track({
               event: "onboarding_account_created",
               eventProperties: {
