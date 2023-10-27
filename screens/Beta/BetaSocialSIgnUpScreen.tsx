@@ -314,11 +314,13 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
           email: email,
         });
 
-        analyticsService.setMxpanelUserId(userId, {
-          language_code: localStoreLanguage ?? "",
+        analyticsService.setMxpanelUserId(userId, {});
+        analyticsService.setMxpanelUserProfile({
           first_name: firstName,
           last_name: lastName,
+          language_code: localStoreLanguage,
           $email: email,
+          date: new Date().toDateString(),
         });
 
         analyticsService.track({

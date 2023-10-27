@@ -259,11 +259,13 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
           last_name: lastName,
           email: userEmail,
         });
+        analyticsService.setMxpanelUserId(userId, {});
         analyticsService.setMxpanelUserProfile({
-          language_code: localStoreLanguage ?? "",
           first_name: firstName,
           last_name: lastName,
-          $email: userEmail,
+          language_code: localStoreLanguage,
+          $email: email,
+          date: new Date().toDateString(),
         });
         analyticsService.track({
           event: "onboarding_account_created",
