@@ -1,4 +1,5 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { Neighborhood } from "types/userTypes";
 
 export const ACCESS_TOKEN = "access-token";
 export const USER_ID = "USER_ID";
@@ -6,6 +7,7 @@ export const USER_SETTING_TIMEZONE = "user-setting-timezone";
 export const Comptost_MVP = "COMPOST_MVP_LOGIN";
 export const COMPOST_FIRST_LAUNCH = "COMPOST_FIRST_LAUNCH";
 export const CLIMATE_INTEREST = "climiate-interest";
+const USER_NEIGHBORHOOD = "user-neighborhood";
 
 class StorageService {
   async setAccessToken(token: string) {
@@ -66,6 +68,15 @@ class StorageService {
   async getCompostFirstLaunch() {
     const result = await AsyncStorage.getItem(COMPOST_FIRST_LAUNCH);
     return JSON.parse(result ?? "true");
+  }
+
+  async setUserNeighborhood(neighborhood: Neighborhood) {
+    await AsyncStorage.setItem(USER_NEIGHBORHOOD,  JSON.stringify(neighborhood));
+  }
+
+  async getUserNeighborhood(): Promise<Neighborhood> {
+    const result = await AsyncStorage.getItem(USER_NEIGHBORHOOD);
+    return JSON.parse(result ?? "{}");
   }
 
   async clear() {

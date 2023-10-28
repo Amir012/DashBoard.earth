@@ -25,7 +25,7 @@ import {
 import CompostHeader from "components/CompostHeader";
 import Colors from "constants/Colors";
 import CompostImpactModal from "components/CompostImpactModal";
-import NeighborhoodCard from "./Component/Neighborhood";
+import NeighborhoodCard from "./Tabs/Neighborhood";
 import { analyticsService } from "services/analytics";
 import global from "../../../services/global";
 import SproutsCounterHeader from "components/SproutsCounterHeader";
@@ -42,9 +42,9 @@ import moment from "moment";
 import { ActivityIndicator } from "react-native-paper";
 
 import MenuIconHeader from "components/MenuIconHeader";
-import ImpactTab from "./Component/ImpactTab";
+import ImpactTab from "./Tabs/ImpactTab";
 import { apiClient2 } from "services/api";
-import NeighborhoodLATab from "./Component/NeighborhoodLATab";
+import NeighborhoodLATab from "./Tabs/NeighborhoodLATab";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import LogoutModal from "components/LogoutModal";
 import { useSegment } from "hooks/useSegment";

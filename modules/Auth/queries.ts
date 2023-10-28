@@ -113,6 +113,7 @@ export const CURRENT_USER_DATA = gql`
       }
       userSetting {
         id
+        neighbourhood
         location {
           x
           y

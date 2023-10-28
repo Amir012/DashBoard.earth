@@ -6,6 +6,7 @@ import { useAppState } from "hooks/useAppState";
 import { storageService } from "services/storage";
 import { AppState } from "react-native";
 import React from "react";
+import { CURRENT_USER_NEIGHBORHOOD } from "modules/Program/queries";
 
 interface UserSettingsValue {
   syncTimezone: () => void;
@@ -15,6 +16,8 @@ interface UserSettingsValue {
   checkCompostTooltip: () => void;
   compostTooltipPosition: number | undefined;
   setCompostTooltipPosition: (value: number | undefined) => void;
+  setNeighborhood: (value: string) => void;
+  currentNeighborhood: string;
 }
 
 const UserSettingsContext = React.createContext<UserSettingsValue>({
@@ -25,12 +28,15 @@ const UserSettingsContext = React.createContext<UserSettingsValue>({
   showCompostTooltip: false,
   compostTooltipPosition: undefined,
   setCompostTooltipPosition: () => {},
+  setNeighborhood: () => {},
+  currentNeighborhood: "",
 });
 
 const UserSettingsProvider: React.FC<PropsWithChildren> = ({ children }) => {
   const [isFirstLaunch, setIsFirstLaunch] = React.useState<boolean>(true);
   const [showCompostTooltip, setShowCompostTooltip] = React.useState<boolean>(false);
   const [compostTooltipPosition, setCompostTooltipPosition] = React.useState<number | undefined>();
+  const [currentNeighborhood, setCurrentNeighborhood] = React.useState<string>("");
 
   const [UpdateUserSetting] = useMutation(UPDATE_USER_SETTINGS_TIMEZONE);
   const { data: userData } = useQuery(CURRENT_USER_DATA, {
@@ -39,7 +45,18 @@ const UserSettingsProvider: React.FC<PropsWithChildren> = ({ children }) => {
 
   useEffect(() => {
     setFirstLaunchSetting();
+    checkStoredNeighborhood();
   }, []);
+
+  const checkStoredNeighborhood = useCallback(async () => {
+    const storedNeighborhood = await storageService.getUserNeighborhood();
+    if (!storedNeighborhood) {
+      if (userData?.getCurrentUser?.neighborhood) {
+        await storageService.setUserNeighborhood(userData?.getCurrentUser?.neighborhood);
+        setCurrentNeighborhood(userData?.getCurrentUser?.neighborhood.name);
+      }
+    }
+  }, [userData?.getCurrentUser?.neighborhood]);
 
   const setFirstLaunchSetting = useCallback(async () => {
     const storedValue = await storageService.getCompostFirstLaunch();
