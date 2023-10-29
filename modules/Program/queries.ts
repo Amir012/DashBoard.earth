@@ -2377,7 +2377,7 @@ export const GET_SpacificTrackOrder = gql`
   }
 `;
 
-export const GET_USER_NEIGHBORHOOD = gql`
+export const CURRENT_USER_NEIGHBORHOOD = gql`
   query getUserNeighborhood {
     getCurrentUser {
       userSetting {

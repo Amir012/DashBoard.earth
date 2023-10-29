@@ -85,6 +85,7 @@ const LogoutModal: React.FC<Props> = ({
     AsyncStorage.removeItem("ADDRESS");
     setCompostTrackData(null)
     storageService.removeUserId();
+    storageService.removeUserNeighborhood();
     storageService.removeAccessToken().then(() => {
       client.writeQuery({
         query: IS_LOGGED_IN,

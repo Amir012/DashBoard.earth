@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
   View,
   Text,
@@ -25,7 +25,6 @@ import {
 import CompostHeader from "components/CompostHeader";
 import Colors from "constants/Colors";
 import CompostImpactModal from "components/CompostImpactModal";
-import NeighborhoodCard from "./Tabs/Neighborhood";
 import { analyticsService } from "services/analytics";
 import global from "../../../services/global";
 import SproutsCounterHeader from "components/SproutsCounterHeader";
@@ -42,9 +41,12 @@ import moment from "moment";
 import { ActivityIndicator } from "react-native-paper";
 
 import MenuIconHeader from "components/MenuIconHeader";
-import ImpactTab from "./Tabs/ImpactTab";
-import { apiClient2 } from "services/api";
 import NeighborhoodLATab from "./Tabs/NeighborhoodLATab";
+import ImpactTab from "./Tabs/ImpactTab";
+import NeighborhoodTab from "./Tabs/NeighborhoodTab";
+import SelectNeighborhoodTab from "./Tabs/SelectNeighborhoodTab";
+
+import { apiClient2 } from "services/api";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import LogoutModal from "components/LogoutModal";
 import { useSegment } from "hooks/useSegment";
@@ -62,10 +64,7 @@ import { useDelayedMountHook } from "utils/hooks";
 import CompostAction from "./Component/CompostAction";
 import PostCompostMessage from "./Component/PostCompostMessage";
 import { useUserSettings } from "context/UserSettingsProvider";
-import {
-  useFocusEffect,
-  useScrollToTop,
-} from "@react-navigation/native";
+import { useFocusEffect, useScrollToTop } from "@react-navigation/native";
 import CompostMemberAvatars from "components/CompostMemberAvatars";
 import Typography from "constants/Typography";
 import { storageService } from "services/storage";
@@ -99,14 +98,15 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
   const [actionWidth] = useState(new Animated.Value(233));
   const [filteredData, setFilteredData] = useState([]);
   const { updateSprouts } = useSprouts();
-  const { checkCompostTooltip } = useUserSettings();
+  const { checkCompostTooltip, currentNeighborhood } = useUserSettings();
   const appState = useRef(AppState.currentState);
 
-  const items = [
-    { id: 0, text: "HOME_YOUR_IMPACT_TAB" },
-    { id: 1, text: "HOME_NEIGHBORHOOD_TAB" },
-    { id: 2, text: "HOME_LA_TAB" },
-  ];
+  const userActionWeeks: number | null =
+    compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.action
+      ?.userActionWeeks?.nodes[0]?.actionWeeks;
+  const handleNavigation = () => {
+    navigation.navigate("CompostHomeDrawer");
+  };
 
   const [
     getCompostTrackList,
@@ -124,23 +124,26 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
     });
   };
 
-  useEffect(()=>{
+  useEffect(() => {
     callCompostTrack();
-  },[])
+  }, []);
 
   useEffect(() => {
-    const subscription = AppState.addEventListener("change", async(nextAppState) => {
-      if (
-        appState.current.match(/inactive|background/) &&
-        nextAppState === "active"
-      ) {
-        const compostMVP: any = await storageService.getCompostMVP();
-        if (compostMVP) {
-          callCompostTrack();
+    const subscription = AppState.addEventListener(
+      "change",
+      async (nextAppState) => {
+        if (
+          appState.current.match(/inactive|background/) &&
+          nextAppState === "active"
+        ) {
+          const compostMVP: any = await storageService.getCompostMVP();
+          if (compostMVP) {
+            callCompostTrack();
+          }
         }
+        appState.current = nextAppState;
       }
-      appState.current = nextAppState;
-    });
+    );
     return () => {
       subscription.remove();
     };
@@ -415,6 +418,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
   };
 
   const scrollToItem = (itemIndex: number) => {
+    const items = getTabs();
     const ITEM_WIDTH = Dimensions.get("window").width / items.length;
     if (scrollTabsRef.current) {
       const xOffset = itemIndex * ITEM_WIDTH; // Calculate the offset based on your item width
@@ -443,57 +447,116 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
     handleItemClick(0);
   };
 
-  const renderSelectedTab = (selectedIndex?: number) => {
-    switch (selectedIndex) {
-      case 0:
-        if (userActionWeeks) {
-          return (
-            <View>
-              {userActionWeeks ? (
-                <ImpactTab userActionWeek={userActionWeeks} />
-              ) : null}
-            </View>
-          );
-        } else {
-          return (
-            <View style={{ flex: 1 }}>
-              <View style={[styles.mainContainer, { height: 324 }]}>
-                <View style={styles.ImageContainer}>
-                  <Image
-                    style={styles.Image}
-                    source={require("../../../assets/images/PottedPlant.png")}
-                  />
-                </View>
-                <View style={{ marginTop: 30 }}>
-                  <Text style={styles.first_card}>
-                    {LanguageTranslation(
-                      "HOME_YOUR_IMPACT_EMPTY_STATE_HEADER",
-                      language
-                    )}
-                  </Text>
-                  <Text style={styles.first_card_text_1}>
-                    {LanguageTranslation(
-                      "HOME_YOUR_IMPACT_EMPTY_STATE_BODY",
-                      language
-                    )}
-                  </Text>
+  const getTabs = useCallback((userNeighborhood: string) => {
+    const neighborhoodTab = userNeighborhood
+      ? { id: 1, text: userNeighborhood }
+      : { id: 1, translationText: "HOME_NEIGHBORHOOD_TAB" };
+
+    return [
+      { id: 0, translationText: "HOME_YOUR_IMPACT_TAB" },
+      neighborhoodTab,
+      { id: 2, translationText: "HOME_LA_TAB" },
+    ];
+  }, []);
+
+  const renderTabs = useCallback(
+    (selectedItem: number, userNeighborhood: string) => {
+      const items = getTabs(userNeighborhood);
+
+      return (
+        <View
+          style={{
+            paddingEnd: 22,
+            paddingStart: 10,
+            flexDirection: "row",
+          }}
+        >
+          {items.map((item) => (
+            <TouchableOpacity
+              key={item.id}
+              onPress={() => handleItemClick(item.id)}
+              style={[
+                styles.item,
+                selectedItem === item.id && styles.selectedItem,
+                { paddingRight: item?.id === 3 ? 30 : 16 },
+              ]}
+            >
+              <Text
+                style={[
+                  styles.itemText,
+                  { opacity: selectedItem === item?.id ? 1 : 0.5 },
+                ]}
+              >
+                {item.translationText
+                  ? LanguageTranslation(item.translationText, language)
+                  : item?.text ?? "Tab name missing"}
+              </Text>
+            </TouchableOpacity>
+          ))}
+        </View>
+      );
+    },
+    [selectedItem]
+  );
+
+  const renderSelectedTab = useCallback(
+    (selectedIndex?: number) => {
+      switch (selectedIndex) {
+        case 0:
+          if (userActionWeeks) {
+            return (
+              <View>
+                {userActionWeeks ? (
+                  <ImpactTab userActionWeek={userActionWeeks} />
+                ) : null}
+              </View>
+            );
+          } else {
+            return (
+              <View style={{ flex: 1 }}>
+                <View style={[styles.mainContainer, { height: 324 }]}>
+                  <View style={styles.ImageContainer}>
+                    <Image
+                      style={styles.Image}
+                      source={require("../../../assets/images/PottedPlant.png")}
+                    />
+                  </View>
+                  <View style={{ marginTop: 30 }}>
+                    <Text style={styles.first_card}>
+                      {LanguageTranslation(
+                        "HOME_YOUR_IMPACT_EMPTY_STATE_HEADER",
+                        language
+                      )}
+                    </Text>
+                    <Text style={styles.first_card_text_1}>
+                      {LanguageTranslation(
+                        "HOME_YOUR_IMPACT_EMPTY_STATE_BODY",
+                        language
+                      )}
+                    </Text>
+                  </View>
                 </View>
               </View>
+            );
+          }
+        case 1:
+          if (currentNeighborhood) {
+            return <NeighborhoodTab userActionWeek={userActionWeeks} />;
+          } else {
+            return <SelectNeighborhoodTab />;
+          }
+        case 2:
+          return (
+            <View>
+              <NeighborhoodLATab />
             </View>
           );
-        }
-      case 1:
-        return <NeighborhoodCard />;
-      case 2:
-        return (
-          <View>
-            <NeighborhoodLATab />
-          </View>
-        );
-      default:
-        return null;
-    }
-  };
+        default:
+          return null;
+      }
+    },
+    [userActionWeeks, currentNeighborhood]
+  );
 
   useEffect(() => {
     if (compostTrack?.tracks?.nodes?.length > 0) {
@@ -611,13 +674,6 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
     }
   };
 
-  const userActionWeeks: number | null =
-    compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.action
-      ?.userActionWeeks?.nodes[0]?.actionWeeks;
-  const handleNavigation = () => {
-    navigation.navigate("CompostHomeDrawer");
-  };
-
   const scrollRef = useRef();
   useScrollToTop(scrollRef);
   useFocusEffect(
@@ -705,34 +761,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
               style={[styles.scrollView]}
               ref={scrollTabsRef}
             >
-              <View
-                style={{
-                  paddingEnd: 22,
-                  paddingStart: 10,
-                  flexDirection: "row",
-                }}
-              >
-                {items.map((item) => (
-                  <TouchableOpacity
-                    key={item.id}
-                    onPress={() => handleItemClick(item.id)}
-                    style={[
-                      styles.item,
-                      selectedItem === item.id && styles.selectedItem,
-                      { paddingRight: item?.id === 3 ? 30 : 16 },
-                    ]}
-                  >
-                    <Text
-                      style={[
-                        styles.itemText,
-                        { opacity: selectedItem === item?.id ? 1 : 0.5 },
-                      ]}
-                    >
-                      {LanguageTranslation(item.text, language)}
-                    </Text>
-                  </TouchableOpacity>
-                ))}
-              </View>
+              {renderTabs(selectedItem, currentNeighborhood)}
             </ScrollView>
             <View style={styles.underline}></View>
           </View>

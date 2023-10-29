@@ -356,6 +356,7 @@ query getImpactsByTag($tags: [String!]) {
       dataTags
       richDescription
       description
+      impactUnitValue
     }
   }
 }`;

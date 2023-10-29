@@ -1,24 +1,22 @@
-import React, { useEffect, useState } from "react";
-import { View, Text, Image, TextInput, FlatList } from "react-native";
+import React, { useCallback, useEffect, useState } from "react";
+import { View, Text, TextInput, FlatList } from "react-native";
 import MagnifyingGlass from "../../../../assets/svg/MagnifyingGlass.svg";
 
-import { styles } from "../styles";
 import { useRecoilValue } from "recoil";
 import { LanguageTranslation } from "utils/LanguageData";
 import { LanguageData, LoggedInUserId } from "services/state";
-import InviteUsers from "components/InviteUsers";
-import { analyticsService } from "services/analytics";
-import { Colors } from "react-native/Libraries/NewAppScreen";
 import { LA } from "components/Neighborhood";
 import { TouchableOpacity } from "react-native-gesture-handler";
 import { Neighborhood } from "types/userTypes";
+import { useUserSettings } from "context/UserSettingsProvider";
 
-const NeighborhoodCard: React.FC = ({}) => {
+const SelectNeighborhoodTab: React.FC = ({}) => {
   const language = useRecoilValue(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const languages = useRecoilValue(LanguageData);
   const [searchText, setSearchText] = useState("");
   const [neighborhoods, setNeighborhoods] = useState<Neighborhood[]>([]);
+  const { updateCurrentNeighborhood } = useUserSettings();
 
   const handleSearch = (text: string) => {
     setSearchText(text);
@@ -37,6 +35,10 @@ const NeighborhoodCard: React.FC = ({}) => {
 
   useEffect(() => {
     filterNeighborhoods();
+  }, []);
+
+  const onSelectNeighborhood = useCallback((selectedNeighborhood: Neighborhood) => {
+    updateCurrentNeighborhood(selectedNeighborhood);
   }, []);
 
   return (
@@ -119,6 +121,7 @@ const NeighborhoodCard: React.FC = ({}) => {
             keyExtractor={(item) => item.id}
             renderItem={({ item }) => (
               <TouchableOpacity
+                onPress={() => onSelectNeighborhood(item)}
                 style={{
                   paddingHorizontal: 8,
                   paddingVertical: 16,
@@ -146,4 +149,4 @@ const NeighborhoodCard: React.FC = ({}) => {
   );
 };
 
-export default NeighborhoodCard;
+export default SelectNeighborhoodTab;

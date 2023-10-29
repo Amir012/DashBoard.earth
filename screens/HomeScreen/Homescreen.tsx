@@ -135,6 +135,7 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
     AsyncStorage.removeItem("pagination");
     AsyncStorage.removeItem("ADDRESS");
     storageService.removeUserId();
+    storageService.removeUserNeighborhood();
     AsyncStorage.removeItem(ACCESS_TOKEN).then(() => {
       client.writeQuery({
         query: IS_LOGGED_IN,

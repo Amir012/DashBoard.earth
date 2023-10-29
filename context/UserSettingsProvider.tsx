@@ -7,6 +7,7 @@ import { storageService } from "services/storage";
 import { AppState } from "react-native";
 import React from "react";
 import { CURRENT_USER_NEIGHBORHOOD } from "modules/Program/queries";
+import { Neighborhood } from "types/userTypes";
 
 interface UserSettingsValue {
   syncTimezone: () => void;
@@ -16,7 +17,7 @@ interface UserSettingsValue {
   checkCompostTooltip: () => void;
   compostTooltipPosition: number | undefined;
   setCompostTooltipPosition: (value: number | undefined) => void;
-  setNeighborhood: (value: string) => void;
+  updateCurrentNeighborhood: (value: Neighborhood) => void;
   currentNeighborhood: string;
 }
 
@@ -28,7 +29,7 @@ const UserSettingsContext = React.createContext<UserSettingsValue>({
   showCompostTooltip: false,
   compostTooltipPosition: undefined,
   setCompostTooltipPosition: () => {},
-  setNeighborhood: () => {},
+  updateCurrentNeighborhood: () => {},
   currentNeighborhood: "",
 });
 
@@ -55,9 +56,17 @@ const UserSettingsProvider: React.FC<PropsWithChildren> = ({ children }) => {
         await storageService.setUserNeighborhood(userData?.getCurrentUser?.neighborhood);
         setCurrentNeighborhood(userData?.getCurrentUser?.neighborhood.name);
       }
+    } else {
+      setCurrentNeighborhood(storedNeighborhood?.neighborhood);
     }
   }, [userData?.getCurrentUser?.neighborhood]);
 
+  const updateCurrentNeighborhood = useCallback(async (value: Neighborhood) => {
+    await storageService.setUserNeighborhood(value);
+    setCurrentNeighborhood(value.neighborhood);
+  }, []);
+
+  
   const setFirstLaunchSetting = useCallback(async () => {
     const storedValue = await storageService.getCompostFirstLaunch();
     if (storedValue !== null && storedValue !== undefined) {
@@ -124,6 +133,8 @@ const UserSettingsProvider: React.FC<PropsWithChildren> = ({ children }) => {
         showCompostTooltip,
         compostTooltipPosition,
         setCompostTooltipPosition,
+        updateCurrentNeighborhood,
+        currentNeighborhood,
       }}
     >
       {children}

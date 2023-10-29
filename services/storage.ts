@@ -79,6 +79,10 @@ class StorageService {
     return JSON.parse(result ?? "{}");
   }
 
+  async removeUserNeighborhood() {
+    await AsyncStorage.removeItem(USER_NEIGHBORHOOD);
+  }
+
   async clear() {
     await AsyncStorage.clear();
   }

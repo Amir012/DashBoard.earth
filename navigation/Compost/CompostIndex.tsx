@@ -44,8 +44,6 @@ export default function CompostBottomTabNavigator() {
     setFirstLaunchCompleted();
   }
 
-  console.log(`height ${Dimensions.get("window").height}`);
-
   return (
     <>
       <BottomTab.Navigator
