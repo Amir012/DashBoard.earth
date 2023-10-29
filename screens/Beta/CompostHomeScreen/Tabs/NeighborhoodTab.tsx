@@ -75,7 +75,7 @@ const NeighborhoodTab: React.FC<Props> = ({ userActionWeek }) => {
                         lineHeight: 116,
                       }}
                     >
-                      6,000
+                      {userActionWeek * impact.impactUnitValue}
                     </Text>
                     <Text
                       style={{
@@ -87,7 +87,7 @@ const NeighborhoodTab: React.FC<Props> = ({ userActionWeek }) => {
                         lineHeight: 16,
                       }}
                     >
-                      lbs of waste diverted from the LA landfill
+                      {impact.description}
                     </Text>
                   </View>
                 </View>
