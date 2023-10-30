@@ -95,9 +95,9 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
               {LanguageTranslation("ENTRY_HEADER", language) ||
                 "Climate Solutions\n for Angelenos"}
             </Text>
-            <Text style={styles.findText} numberOfLines={3}>
-              {LanguageTranslation("ENTRY_SUBHEADER", language) ||
-                "Find local climate actions you can take to make LA cooler, greener, and more abundant."}
+            <Text style={styles.findText} numberOfLines={4}>
+              {LanguageTranslation("ENTRY_SUBHEADR", language) ||
+                "Take measurable climate actions in LA (like composting) and earn rewards along the way to making LA cooler, greener, and more resilient."}
             </Text>
           </View>
         </View>
@@ -130,7 +130,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
               <BlurView
                 style={styles.blur_button}
                 blurType="light"
-                blurAmount={35} 
+                blurAmount={35}
               >
                 <TouchableOpacity
                   style={{ backgroundColor: "transparent" }}
