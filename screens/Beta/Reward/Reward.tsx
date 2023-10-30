@@ -109,6 +109,10 @@ const Reward: React.FC<Props> = ({ navigation, route }) => {
               icon={<Checkbox />}
               text={LanguageTranslation("REWARDS_BODY_4", language)}
             />
+            <RewardItem
+              icon={<Checkbox />}
+              text={LanguageTranslation("REWARDS_BODY_5", language)}
+            />
           </View>
           <View style={styles.invitePlaceholder}>
             <InviteUsers
