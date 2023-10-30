@@ -4,7 +4,12 @@ import { ScrollView, TouchableOpacity } from "react-native-gesture-handler";
 import { styles } from "../styles";
 import { LanguageTranslation } from "utils/LanguageData";
 import { useRecoilValue } from "recoil";
-import { composttrack, LanguageData, LoggedInUserEmail, LoggedInUserId } from "services/state";
+import {
+  composttrack,
+  LanguageData,
+  LoggedInUserEmail,
+  LoggedInUserId,
+} from "services/state";
 import BackIcon from "../../../assets/svg/BackIconBeta.svg";
 import ProgressBar from "../../../assets/svg/ProgressBarBeta_4.svg";
 import NextIcon from "../../../assets/svg/NextIcon.svg";
@@ -16,6 +21,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useMutation } from "@apollo/client";
 import { ADD_USER_TO_PROGRAM, GET_USER_JOINED_TRACKS } from "modules/Program";
 import { storageService } from "services/storage";
+import MarkDown from "components/MarkDown";
 interface Props {
   navigation: any;
   route: any;
@@ -30,7 +36,7 @@ const YesForkScreen_3: React.FC<Props> = ({ navigation, route }) => {
   const opacity1 = useRef(new Animated.Value(0)).current;
   const opacity2 = useRef(new Animated.Value(0)).current;
   const opacity3 = useRef(new Animated.Value(0)).current;
-  const compostTrack=useRecoilValue(composttrack);
+  const compostTrack = useRecoilValue(composttrack);
   useEffect(() => {
     const animation1 = Animated.timing(opacity1, {
       toValue: text1 ? 0 : 1, // Toggle opacity based on text1 state
@@ -50,7 +56,7 @@ const YesForkScreen_3: React.FC<Props> = ({ navigation, route }) => {
     });
     Animated.parallel([animation1, animation2, animation3]).start();
   }, [text1, text2, text3]);
-  
+
   const handleText1 = () => {
     analyticsService.track({
       event: "MVP_no_flow_get_started_1_expanded",
@@ -81,17 +87,17 @@ const YesForkScreen_3: React.FC<Props> = ({ navigation, route }) => {
     });
     if (compostTrack?.tracks?.nodes?.length > 0) {
       createTrackMembership(compostTrack?.tracks?.nodes[0]?.id);
-    }else{
-      navigation.navigate("BetaSocialSignUp")
+    } else {
+      navigation.navigate("BetaSocialSignUp");
     }
   };
   const loggedInUserId = useRecoilValue(LoggedInUserId);
 
   const [createUserMembershipForComposttrack] =
-  useMutation(ADD_USER_TO_PROGRAM);
+    useMutation(ADD_USER_TO_PROGRAM);
 
-  const createTrackMembership =async (trackId: any) => {
-    await storageService.setCompostMVP("true")
+  const createTrackMembership = async (trackId: any) => {
+    await storageService.setCompostMVP("true");
     createUserMembershipForComposttrack({
       variables: {
         trackId,
@@ -162,15 +168,18 @@ const YesForkScreen_3: React.FC<Props> = ({ navigation, route }) => {
             {text1 === false ? (
               <Animated.View style={{ opacity: opacity1 }}>
                 <View style={styles.margin}>
-                  <Text style={styles.textDisplay_1}>
-                    {LanguageTranslation(
+                  <MarkDown
+                    description={LanguageTranslation(
                       "ONBOARDING_NO_3_QUESTION_1",
                       language
                     )}
-                  </Text>
-                  <Text style={styles.textDisplay_2}>
-                    {LanguageTranslation("ONBOARDING_NO_3_ANSWER_1", language)}
-                  </Text>
+                  />
+                  <MarkDown
+                    description={LanguageTranslation(
+                      "ONBOARDING_NO_3_ANSWER_1",
+                      language
+                    )}
+                  />
                 </View>
               </Animated.View>
             ) : null}
@@ -194,12 +203,18 @@ const YesForkScreen_3: React.FC<Props> = ({ navigation, route }) => {
           {text2 === false ? (
             <Animated.View style={{ opacity: opacity2 }}>
               <View style={styles.margin}>
-                <Text style={styles.textDisplay_1}>
-                  {LanguageTranslation("ONBOARDING_NO_3_QUESTION_2", language)}
-                </Text>
-                <Text style={styles.textDisplay_2}>
-                  {LanguageTranslation("ONBOARDING_NO_3_ANSWER_2", language)}
-                </Text>
+                <MarkDown
+                  description={LanguageTranslation(
+                    "ONBOARDING_NO_3_QUESTION_2",
+                    language
+                  )}
+                />
+                <MarkDown
+                  description={LanguageTranslation(
+                    "ONBOARDING_NO_3_ANSWER_2",
+                    language
+                  )}
+                />
               </View>
             </Animated.View>
           ) : null}
@@ -222,25 +237,24 @@ const YesForkScreen_3: React.FC<Props> = ({ navigation, route }) => {
           {text3 === false ? (
             <Animated.View style={{ opacity: opacity3 }}>
               <View style={styles.margin}>
-                <Text style={styles.textDisplay_2}>
-                  {LanguageTranslation("ONBOARDING_NO_3_ANSWER_3", language)}
-                </Text>
+                <MarkDown
+                  description={LanguageTranslation(
+                    "ONBOARDING_NO_3_ANSWER_3",
+                    language
+                  )}
+                />
+                <Text style={styles.textDisplay_2}></Text>
               </View>
             </Animated.View>
           ) : null}
           <View style={[{ marginBottom: 30 }]}></View>
         </View>
       </ScrollView>
-      {/* <View style={{flex:1 }}> */}
       <View style={styles.Next_button_fork3}>
-        <TouchableOpacity
-          style={styles.next_Icon}
-          onPress={handleNext}
-        >
+        <TouchableOpacity style={styles.next_Icon} onPress={handleNext}>
           <NextIcon />
         </TouchableOpacity>
       </View>
-      {/* </View> */}
     </View>
   );
 };
