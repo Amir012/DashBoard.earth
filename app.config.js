@@ -1,13 +1,10 @@
 let Config = {
-  API_URL: "https://api-stage.dbe.la/pg/graphql",
   enableHiddenFeatures: true,
 };
 
 if (process.env.APP_ENV === "production") {
-  Config.API_URL = "https://api.dbe.la/graphql";
   Config.enableHiddenFeatures = false;
 } else if (process.env.APP_ENV === "staging") {
-  Config.API_URL = "https://api-stage.dbe.la/pg/graphql";
   Config.enableHiddenFeatures = true;
 }
 
