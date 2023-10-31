@@ -12,6 +12,7 @@ import { analytics, analyticsService } from "services/analytics";
 import { storageService } from "services/storage";
 import BackIcon from "../../assets/svg/BackIconBeta.svg";
 import ProgressBar from "../../assets/svg/CompostProgressBar.svg";
+import { BlurView } from "@react-native-community/blur";
 interface Props {
   navigation: any;
 }
@@ -134,18 +135,18 @@ const BetaWelcomeScreen: React.FC<Props> = ({ navigation }) => {
           </View>
         ))}
       </ScrollView>
-      <View style={[styles.termsCondition_view_compost,{justifyContent:'center'}]}>
-          <View style={styles.get_started}>
-              <TouchableOpacity
-                style={styles.Climate_button}
-                onPress={handleGetStarted}
-              >
-                <Text style={styles.getStarted_text_beta}>
-                  {LanguageTranslation("WELCOME_CTA", language)}
-                </Text>
-              </TouchableOpacity>
-          </View>
-        </View>
+  <View
+    style={styles.get_started}
+  >
+    <TouchableOpacity
+      style={styles.Climate_button}
+      onPress={handleGetStarted}
+    >
+      <Text style={styles.getStarted_text_beta}>
+        {LanguageTranslation("WELCOME_CTA", language)}
+      </Text>
+    </TouchableOpacity>
+  </View>
     </View>
   );
 };
