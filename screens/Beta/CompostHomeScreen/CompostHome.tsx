@@ -62,10 +62,7 @@ import { useDelayedMountHook } from "utils/hooks";
 import CompostAction from "./Component/CompostAction";
 import PostCompostMessage from "./Component/PostCompostMessage";
 import { useUserSettings } from "context/UserSettingsProvider";
-import {
-  useFocusEffect,
-  useScrollToTop,
-} from "@react-navigation/native";
+import { useFocusEffect, useScrollToTop } from "@react-navigation/native";
 import CompostMemberAvatars from "components/CompostMemberAvatars";
 import Typography from "constants/Typography";
 import { storageService } from "services/storage";
@@ -125,23 +122,26 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
     });
   };
 
-  useEffect(()=>{
+  useEffect(() => {
     callCompostTrack();
-  },[])
+  }, []);
 
   useEffect(() => {
-    const subscription = AppState.addEventListener("change", async(nextAppState) => {
-      if (
-        appState.current.match(/inactive|background/) &&
-        nextAppState === "active"
-      ) {
-        const compostMVP: any = await storageService.getCompostMVP();
-        if (compostMVP) {
-          callCompostTrack();
+    const subscription = AppState.addEventListener(
+      "change",
+      async (nextAppState) => {
+        if (
+          appState.current.match(/inactive|background/) &&
+          nextAppState === "active"
+        ) {
+          const compostMVP: any = await storageService.getCompostMVP();
+          if (compostMVP) {
+            callCompostTrack();
+          }
         }
+        appState.current = nextAppState;
       }
-      appState.current = nextAppState;
-    });
+    );
     return () => {
       subscription.remove();
     };
@@ -332,6 +332,16 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
       let indexCount = 0;
       compostCount?.getCurrentActionWeek?.forEach((item: any) => {
         if (indexCount <= 2 && item?.user?.profilePicture !== null) {
+          filteredDataCount.push({ ...item.user });
+          indexCount++;
+        }
+      });
+      compostCount?.getCurrentActionWeek?.forEach((item: any) => {
+        if (
+          indexCount <= 2 &&
+          item?.user?.profilePicture === null &&
+          filteredData === null
+        ) {
           filteredDataCount.push({ ...item.user });
           indexCount++;
         }
@@ -632,7 +642,6 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
       };
     }, [])
   );
-
   return (
     <SafeAreaView
       style={styles.main_container_fork3}
