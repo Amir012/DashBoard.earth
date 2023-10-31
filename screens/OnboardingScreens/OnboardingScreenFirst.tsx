@@ -18,6 +18,7 @@ import * as Localization from "expo-localization";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import HeaderLanguage from "components/HeaderLanguage";
 import SelectLanguageModal from "components/SelectLanguageModal";
+import Config from "react-native-config";
 interface Props {
   navigation: any;
 }
@@ -109,10 +110,7 @@ const OnboardingScreenFirst: React.FC<Props> = ({ navigation }) => {
           />
         </TouchableOpacity>
         <View>
-          {Constants?.manifest2?.extra?.expoClient?.extra?.API_URL ===
-            "https://api.stage.dbe.la/graphql" ||
-          Constants?.manifest?.extra?.API_URL ===
-            "https://api.stage.dbe.la/graphql" ? (
+          {Config.ENVIRONMENT === "staging" ? (
             <Text style={styles.titleText}>Stage-DB Sprint33 (3 Feb)</Text>
           ) : null}
         </View>

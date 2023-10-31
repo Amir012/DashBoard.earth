@@ -68,6 +68,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { AppsFlyer } from "constants/AppsFlyer";
 import { useUserSettings } from "context/UserSettingsProvider";
 import { callBranchWithoutVariable } from "utils/Branch";
+import Config from "react-native-config";
 interface Props {
   navigation: any;
   route: any;
@@ -916,10 +917,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
         onPress={handleNext}
       />
       <View style={{ marginTop: 10 }}>
-        {Constants?.manifest2?.extra?.expoClient?.extra?.API_URL ===
-          "https://api.stage.dbe.la/graphql" ||
-        Constants?.manifest?.extra?.API_URL ===
-          "https://api.stage.dbe.la/graphql" ? (
+        {Config.ENVIRONMENT === "staging" ? (
           <Text style={styles.titleText}>
             Stage-DB Sprint39 {new Date().toDateString()}
           </Text>

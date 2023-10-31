@@ -6,17 +6,14 @@ require 'json'
 podfile_properties = JSON.parse(File.read(File.join(__dir__, 'Podfile.properties.json'))) rescue {}
 
 platform :ios, podfile_properties['ios.deploymentTarget'] || '13.0'
-install! 'cocoapods',
-  :deterministic_uuids => false
+install! 'cocoapods', :deterministic_uuids => false
 
 target 'DashboardEarth' do
   use_expo_modules!
-  config = use_native_modules!
-
-  pod 'react-native-appsflyer',
-:path => '../node_modules/react-native-appsflyer'
 
   use_frameworks! :linkage => podfile_properties['ios.useFrameworks'].to_sym if podfile_properties['ios.useFrameworks']
+
+  config = use_native_modules!
 
   # Flags change depending on the env values.
   flags = get_default_flags()
@@ -28,6 +25,19 @@ target 'DashboardEarth' do
     # An absolute path to your application root.
     :app_path => "#{Dir.pwd}/.."
   )
+
+  pod "FirebaseCore", :modular_headers => true
+  pod "FirebaseMessaging", :modular_headers => true
+  pod "GoogleUtilities", :modular_headers => true
+
+  pod 'react-native-appsflyer', :path => '../node_modules/react-native-appsflyer'
+  pod 'CustomerIO-DashboardEarth', :path => '../node_modules/customerio-reactnative/Pods/'
+  pod 'CustomerIOCommon-DashboardEarth', :path => '../node_modules/customerio-reactnative/Pods/'
+  pod 'CustomerIOMessagingInApp-DashboardEarth', :path => '../node_modules/customerio-reactnative/Pods/'
+  pod 'CustomerIOMessagingPush-DashboardEarth', :path => '../node_modules/customerio-reactnative/Pods/'
+  pod 'CustomerIOMessagingPushAPN-DashboardEarth', :path => '../node_modules/customerio-reactnative/Pods/'
+  pod 'CustomerIOMessagingPushFCM-DashboardEarth', :path => '../node_modules/customerio-reactnative/Pods/'
+  pod 'CustomerIOTracking-DashboardEarth', :path => '../node_modules/customerio-reactnative/Pods/'
 
   # Uncomment to opt-in to using Flipper
   # Note that if you have use_frameworks! enabled, Flipper will not work

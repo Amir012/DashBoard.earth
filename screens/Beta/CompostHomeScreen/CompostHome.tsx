@@ -69,6 +69,7 @@ import {
 import CompostMemberAvatars from "components/CompostMemberAvatars";
 import Typography from "constants/Typography";
 import { storageService } from "services/storage";
+import Config from "react-native-config";
 
 interface Props {
   navigation: any;
@@ -166,12 +167,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
     customerData.autoTrackPushEvents = true;
     // In-app messages are optional and disabled by default
     // To enable in-app messages, set enableInApp to true
-    const prod =
-      Constants?.manifest2?.extra?.expoClient?.extra?.API_URL ===
-        "https://api.dbe.la/graphql" ||
-      Constants?.manifest?.extra?.API_URL === "https://api.dbe.la/graphql"
-        ? true
-        : false;
+    const prod = Config.ENVIRONMENT === "production";
     const env = new CustomerIOEnv();
     env.siteId = prod ? "01e91161697458b438a4" : "e8cfabc7aa17cee5d32e";
     env.apiKey = prod ? "c1848adad406f59e911b" : "5d40d47bcddf573c336d";
