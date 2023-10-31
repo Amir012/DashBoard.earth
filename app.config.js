@@ -81,7 +81,6 @@ export default () => ({
       backgroundColor: "#fffdf5",
     },
     extra: {
-      API_URL: process.env.API_URL ?? "https://api.dbe.la/graphql",
       production: false,
       expoClient:{
         version: "5.2.3",
