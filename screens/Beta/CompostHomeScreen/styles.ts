@@ -164,6 +164,17 @@ export const styles = StyleSheet.create({
     alignItems: "center",
     flexDirection: "row",
   },
+  weeklyLoggedText_2: {
+    height: 40,
+    borderRadius: 200,
+    backgroundColor: "#EEEFEF",
+    paddingLeft: 8,
+    paddingRight: 10,
+    alignSelf: "center",
+    justifyContent: "center",
+    alignItems: "center",
+    flexDirection: "row",
+  },
   Text: {
     ...Typography.Beta_terms_condition,
   },
