@@ -21,7 +21,7 @@ import {
   Lato_400Regular,
   DelaGothicOne,
 } from "@expo-google-fonts/lato";
-import { UserSettingsProvider } from "context/UserSettingsProvider";
+import { UserProvider } from "context/UserProvider";
 import { SproutsProvider } from "context/SproutsProvider";
 
 export default function App() {
@@ -97,12 +97,12 @@ export default function App() {
           <Host>
             <ApolloProvider client={apiClient}>
               <RecoilRoot>
-                <UserSettingsProvider>
+                <UserProvider>
                   <SproutsProvider>
                     <StatusBar style={"dark"} />
                     <Navigation colorScheme={colorScheme} />
                   </SproutsProvider>
-                </UserSettingsProvider>
+                </UserProvider>
               </RecoilRoot>
             </ApolloProvider>
             <ApolloProvider client={apiClient2}>

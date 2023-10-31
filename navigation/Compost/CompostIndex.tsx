@@ -22,7 +22,7 @@ import RewardNavigator from "./tab/Reward";
 import CompostAction from "screens/Beta/CompostHomeScreen/Component/CompostAction";
 import CompostTooltip from "components/CompostTooltip";
 import CompostActionTooltip from "components/CompostActionTooltip";
-import { useUserSettings } from "context/UserSettingsProvider";
+import { useUserSettings } from "context/UserProvider";
 const BottomTab = createBottomTabNavigator<BottomTabParamList>();
 
 export default function CompostBottomTabNavigator() {

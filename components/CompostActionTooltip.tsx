@@ -10,7 +10,7 @@ import { getCurrentDimensions } from "utils/layout";
 import CompostTooltip from "./CompostTooltip";
 import { TouchableOpacity } from "react-native-gesture-handler";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { useUserSettings } from "context/UserSettingsProvider";
+import { useUserSettings } from "context/UserProvider";
 
 interface Props {
   onTooltipClose: () => void;

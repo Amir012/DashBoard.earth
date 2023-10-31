@@ -2380,8 +2380,19 @@ export const GET_SpacificTrackOrder = gql`
 export const CURRENT_USER_NEIGHBORHOOD = gql`
   query getUserNeighborhood {
     getCurrentUser {
+      id
       userSetting {
         id
+        user
+        {
+          userLocations
+          {
+            nodes
+            {
+              id
+            }
+          }
+        }
         neighbourhood
         location {
           x

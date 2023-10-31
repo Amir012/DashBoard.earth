@@ -10,7 +10,7 @@ import Typography from "constants/Typography";
 import Colors from "constants/Colors";
 import { styles } from "../styles";
 import Tooltip from "react-native-walkthrough-tooltip";
-import { useUserSettings } from "context/UserSettingsProvider";
+import { useUserSettings } from "context/UserProvider";
 
 interface Props {
   onPressAction?: () => void;

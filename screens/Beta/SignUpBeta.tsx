@@ -37,7 +37,7 @@ import { storageService } from "services/storage";
 import LoadingButton from "components/LoadinButton";
 import { analyticsService } from "services/analytics";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { useUserSettings } from "context/UserSettingsProvider";
+import { useUserSettings } from "context/UserProvider";
 import { ScrollView } from "react-native-gesture-handler";
 import { useSegment } from "hooks/useSegment";
 interface Props {

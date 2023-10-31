@@ -2,7 +2,7 @@ import { useQuery } from "@apollo/client";
 import InviteUsers from "components/InviteUsers";
 import { GET_IMPACT_BY_TAG } from "modules/Objects";
 import React from "react";
-import { View, ImageBackground, Text } from "react-native";
+import { View, ImageBackground, Text, StyleSheet } from "react-native";
 
 import { useRecoilValue } from "recoil";
 import { analyticsService } from "services/analytics";
@@ -13,7 +13,7 @@ interface Props {
   userActionWeek: number | null;
 }
 
-const NeighborhoodTab: React.FC<Props> = ({ userActionWeek }) => {
+const NeighborhoodTab: React.FC<Props> = ({ userActionWeek = 0 }) => {
   const language = useRecoilValue(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const { data: impactData } = useQuery(GET_IMPACT_BY_TAG, {
@@ -30,62 +30,32 @@ const NeighborhoodTab: React.FC<Props> = ({ userActionWeek }) => {
     });
   };
 
-  console.log(userActionWeek);
-
   return (
-    <View style={{ flex: 1, paddingHorizontal: 16, paddingTop: 8 }}>
-      {!!userActionWeek ? (
+    <View style={styles.container}>
+      {userActionWeek !== undefined ? (
         <View>
           {impacts?.map((impact: any) => {
             if (impact?.image?.url) {
               return (
                 <View
-                  style={{
-                    paddingTop: 12,
-                    width: "100%",
-                    justifyContent: "center",
-                    alignItems: "center",
-                    borderWidth: 1,
-                  }}
+                  style={styles.card}
                 >
                   <ImageBackground
                     source={{
                       uri: impact?.image?.url,
                     }}
-                    style={{
-                      width: "100%",
-                      height: undefined,
-                      aspectRatio: 1,
-                    }}
+                    style={styles.backgroundImage}
                   />
                   <View
-                    style={{
-                      flex: 1,
-                      position: "absolute",
-                      justifyContent: "center",
-                      alignItems: "center",
-                    }}
+                    style={styles.cardContent}
                   >
                     <Text
-                      style={{
-                        color: "#FFFF",
-                        fontSize: 116,
-                        fontWeight: "700",
-                        fontFamily: "gilroy-bold",
-                        lineHeight: 116,
-                      }}
+                      style={styles.cardValueText}
                     >
                       {userActionWeek * impact.impactUnitValue}
                     </Text>
                     <Text
-                      style={{
-                        color: "#FFFF",
-                        paddingTop: 11,
-                        fontSize: 14,
-                        fontFamily: "gilroy-medium",
-                        fontWeight: "500",
-                        lineHeight: 16,
-                      }}
+                      style={styles.cardDescriptionText}
                     >
                       {impact.description}
                     </Text>
@@ -98,16 +68,9 @@ const NeighborhoodTab: React.FC<Props> = ({ userActionWeek }) => {
           })}
         </View>
       ) : null}
-      <View style={{ paddingTop: 12 }}>
+      <View style={styles.invite}>
         <View
-          style={{
-            width: "100%",
-            backgroundColor: "#F6F7F7",
-            borderRadius: 8,
-            justifyContent: "center",
-            alignItems: "center",
-            height: 219,
-          }}
+          style={styles.inviteContainer}
         >
           <InviteUsers
             buttonText={LanguageTranslation("COMPOST_MVP_INVITE_CTA", language)}
@@ -128,3 +91,52 @@ const NeighborhoodTab: React.FC<Props> = ({ userActionWeek }) => {
 };
 
 export default NeighborhoodTab;
+
+const styles = StyleSheet.create({
+  inviteContainer: {
+    width: "100%",
+    backgroundColor: "#F6F7F7",
+    borderRadius: 8,
+    justifyContent: "center",
+    alignItems: "center",
+    height: 219,
+  },
+  invite: { paddingTop: 12, },
+  cardDescriptionText: {
+    color: "#FFFF",
+    paddingTop: 11,
+    fontSize: 14,
+    fontFamily: "gilroy-medium",
+    fontWeight: "500",
+    lineHeight: 16,
+  },
+  cardValueText: {
+    color: "#FFFF",
+    fontSize: 116,
+    fontWeight: "700",
+    fontFamily: "gilroy-bold",
+    lineHeight: 116,
+  },
+  cardContent: {
+    flex: 1,
+    position: "absolute",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  backgroundImage: {
+    width: "100%",
+    height: undefined,
+    aspectRatio: 1,
+  },
+  card: {
+    paddingTop: 12,
+    width: "100%",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  container: {
+    flex: 1,
+    paddingHorizontal: 16,
+    paddingTop: 8,
+  },
+})

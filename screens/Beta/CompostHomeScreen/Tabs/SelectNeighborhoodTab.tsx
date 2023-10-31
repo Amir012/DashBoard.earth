@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from "react";
-import { View, Text, TextInput, FlatList } from "react-native";
+import { View, Text, TextInput, FlatList, StyleSheet } from "react-native";
 import MagnifyingGlass from "../../../../assets/svg/MagnifyingGlass.svg";
 
 import { useRecoilValue } from "recoil";
@@ -8,11 +8,9 @@ import { LanguageData, LoggedInUserId } from "services/state";
 import { LA } from "components/Neighborhood";
 import { TouchableOpacity } from "react-native-gesture-handler";
 import { Neighborhood } from "types/userTypes";
-import { useUserSettings } from "context/UserSettingsProvider";
+import { useUserSettings } from "context/UserProvider";
 
-const SelectNeighborhoodTab: React.FC = ({}) => {
-  const language = useRecoilValue(LanguageData);
-  const loggedInUserId = useRecoilValue(LoggedInUserId);
+const SelectNeighborhoodTab: React.FC = ({ }) => {
   const languages = useRecoilValue(LanguageData);
   const [searchText, setSearchText] = useState("");
   const [neighborhoods, setNeighborhoods] = useState<Neighborhood[]>([]);
@@ -25,9 +23,9 @@ const SelectNeighborhoodTab: React.FC = ({}) => {
 
   const filterNeighborhoods = (text?: string) => {
     const filtered = text
-      ? LA?.filter((item) =>
-          item?.neighborhood?.toLowerCase()?.includes(text?.toLowerCase())
-        )
+      ? LA?.filter((item: any) =>
+        item?.neighborhood?.toLowerCase()?.includes(text?.toLowerCase())
+      )
       : LA;
 
     setNeighborhoods(filtered);
@@ -42,53 +40,26 @@ const SelectNeighborhoodTab: React.FC = ({}) => {
   }, []);
 
   return (
-    <View style={{ flex: 1, paddingHorizontal: 16, paddingTop: 20 }}>
-      <View style={{ flexDirection: "row" }}>
+    <View style={styles.container}>
+      <View style={styles.header}>
         <Text
-          style={{
-            fontFamily: "gilroy-bold",
-            color: "#253837",
-            fontSize: 26,
-            fontWeight: "600",
-            lineHeight: 28,
-          }}
+          style={styles.headerText}
         >
           {LanguageTranslation("NEIGHBORHOOD_TAB_SEARCH_HEADER", languages)}
         </Text>
       </View>
       <View
-        style={{
-          flexDirection: "row",
-          paddingTop: 20,
-        }}
+        style={styles.selectorContainer}
       >
         <View
-          style={{
-            flex: 1,
-            flexDirection: "row",
-            backgroundColor: "#EEEFEF",
-            borderRadius: 16,
-            paddingLeft: 16,
-            paddingVertical: 12,
-            paddingRight: 32,
-          }}
+          style={styles.inputContainer}
         >
-          <View style={{ paddingRight: 8 }}>
+          <View style={styles.inputIcon}>
             <MagnifyingGlass />
           </View>
-          <View style={{ flex: 1, justifyContent: "center" }}>
+          <View style={styles.input}>
             <TextInput
-              style={{
-                color: "#253837",
-                fontFamily: "gilroy-medium",
-                fontSize: 16,
-                fontWeight: "500",
-                lineHeight: 22,
-                textAlignVertical: "top",
-                paddingTop: 0,
-                paddingBottom: 2,
-                height: 26,
-              }}
+              style={styles.inputText}
               placeholder={
                 LanguageTranslation(
                   "ONBOARDING_SEARCH_NEIGHBORHOOD",
@@ -102,16 +73,12 @@ const SelectNeighborhoodTab: React.FC = ({}) => {
           </View>
         </View>
       </View>
-      <View style={{ marginTop: 10, flex: 1, minHeight: 200 }}>
+      <View style={styles.neighborhoodList}>
         {neighborhoods?.length === 0 ? (
           <View
-            style={{
-              flexDirection: "row",
-              justifyContent: "center",
-              paddingTop: 10,
-            }}
+            style={styles.notFound}
           >
-            <Text style={{ fontFamily: "gilroy-medium", color: "#00000099" }}>
+            <Text style={styles.notFoundText}>
               {LanguageTranslation("SETTINGS_NO_NEIGHBORHOOD", languages)}
             </Text>
           </View>
@@ -122,21 +89,10 @@ const SelectNeighborhoodTab: React.FC = ({}) => {
             renderItem={({ item }) => (
               <TouchableOpacity
                 onPress={() => onSelectNeighborhood(item)}
-                style={{
-                  paddingHorizontal: 8,
-                  paddingVertical: 16,
-                  borderBottomColor: "#EEEFEF",
-                  borderBottomWidth: 1,
-                }}
+                style={styles.listItem}
               >
                 <Text
-                  style={{
-                    color: "#000",
-                    fontFamily: "gilroy-medium",
-                    fontSize: 16,
-                    fontWeight: "500",
-                    lineHeight: 22,
-                  }}
+                  style={styles.listItemText}
                 >
                   {item.neighborhood}
                 </Text>
@@ -150,3 +106,75 @@ const SelectNeighborhoodTab: React.FC = ({}) => {
 };
 
 export default SelectNeighborhoodTab;
+
+const styles = StyleSheet.create({
+  listItemText: {
+    color: "#000",
+    fontFamily: "gilroy-medium",
+    fontSize: 16,
+    fontWeight: "500",
+    lineHeight: 22,
+  },
+  listItem: {
+    paddingHorizontal: 8,
+    paddingVertical: 16,
+    borderBottomColor: "#EEEFEF",
+    borderBottomWidth: 1,
+  },
+  notFoundText: {
+    fontFamily: "gilroy-medium",
+    color: "#00000099",
+  },
+  notFound: {
+    flexDirection: "row",
+    justifyContent: "center",
+    paddingTop: 10,
+  },
+  neighborhoodList: {
+    marginTop: 10,
+    flex: 1,
+    minHeight: 200,
+  },
+  inputText: {
+    color: "#253837",
+    fontFamily: "gilroy-medium",
+    fontSize: 16,
+    fontWeight: "500",
+    lineHeight: 22,
+    textAlignVertical: "top",
+    paddingTop: 0,
+    paddingBottom: 2,
+    height: 26,
+  },
+  input: {
+    flex: 1,
+    justifyContent: "center",
+  },
+  inputIcon: { paddingRight: 8, },
+  inputContainer: {
+    flex: 1,
+    flexDirection: "row",
+    backgroundColor: "#EEEFEF",
+    borderRadius: 16,
+    paddingLeft: 16,
+    paddingVertical: 12,
+    paddingRight: 32,
+  },
+  selectorContainer: {
+    flexDirection: "row",
+    paddingTop: 20,
+  },
+  headerText: {
+    fontFamily: "gilroy-bold",
+    color: "#253837",
+    fontSize: 26,
+    fontWeight: "600",
+    lineHeight: 28,
+  },
+  header: { flexDirection: "row", },
+  container: {
+    flex: 1,
+    paddingHorizontal: 16,
+    paddingTop: 20,
+  },
+})

@@ -1,5 +1,5 @@
 import { useMutation, useQuery } from "@apollo/client";
-import { UPDATE_USER_SETTINGS_TIMEZONE } from "modules/Actions";
+import { UPDATE_USER_SETTINGS_NEIGHBORHOOD, UPDATE_USER_SETTINGS_TIMEZONE, USER_LOCATION_TYPE } from "modules/Actions";
 import { CURRENT_USER_DATA } from "modules/Auth";
 import { PropsWithChildren, useCallback, useEffect, useRef } from "react";
 import { useAppState } from "hooks/useAppState";
@@ -8,6 +8,9 @@ import { AppState } from "react-native";
 import React from "react";
 import { CURRENT_USER_NEIGHBORHOOD } from "modules/Program/queries";
 import { Neighborhood } from "types/userTypes";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useRecoilValue, useSetRecoilState } from "recoil";
+import { LocationTypeData } from "services/state";
 
 interface UserSettingsValue {
   syncTimezone: () => void;
@@ -19,54 +22,89 @@ interface UserSettingsValue {
   setCompostTooltipPosition: (value: number | undefined) => void;
   updateCurrentNeighborhood: (value: Neighborhood) => void;
   currentNeighborhood: string;
+  reset: () => void;
 }
 
 const UserSettingsContext = React.createContext<UserSettingsValue>({
-  syncTimezone: () => {},
+  syncTimezone: () => { },
   isFirstLaunch: true,
-  setFirstLaunchCompleted: () => {},
-  checkCompostTooltip: () => {},
+  setFirstLaunchCompleted: () => { },
+  checkCompostTooltip: () => { },
   showCompostTooltip: false,
   compostTooltipPosition: undefined,
-  setCompostTooltipPosition: () => {},
-  updateCurrentNeighborhood: () => {},
+  setCompostTooltipPosition: () => { },
+  updateCurrentNeighborhood: () => { },
   currentNeighborhood: "",
+  reset: () => { },
 });
 
-const UserSettingsProvider: React.FC<PropsWithChildren> = ({ children }) => {
+const UserProvider: React.FC<PropsWithChildren> = ({ children }) => {
   const [isFirstLaunch, setIsFirstLaunch] = React.useState<boolean>(true);
   const [showCompostTooltip, setShowCompostTooltip] = React.useState<boolean>(false);
   const [compostTooltipPosition, setCompostTooltipPosition] = React.useState<number | undefined>();
   const [currentNeighborhood, setCurrentNeighborhood] = React.useState<string>("");
+  const locationTypeData = useRecoilValue(LocationTypeData);
+  const setLocationTypeData = useSetRecoilState(LocationTypeData);
 
-  const [UpdateUserSetting] = useMutation(UPDATE_USER_SETTINGS_TIMEZONE);
+  const { data: locationTypeResponse, loading: locationTypeLoading } = useQuery(
+    USER_LOCATION_TYPE,
+    {
+      fetchPolicy: "network-only",
+    }
+  );
+
+  const [UpdateTimezoneSetting] = useMutation(UPDATE_USER_SETTINGS_TIMEZONE);
+  const [UpdateNeighborhoodSetting] = useMutation<unknown>(
+    UPDATE_USER_SETTINGS_NEIGHBORHOOD
+  );
+
   const { data: userData } = useQuery(CURRENT_USER_DATA, {
+    fetchPolicy: "network-only",
+  });
+  const { data: userNeighborhoodData } = useQuery(CURRENT_USER_NEIGHBORHOOD, {
     fetchPolicy: "network-only",
   });
 
   useEffect(() => {
-    setFirstLaunchSetting();
-    checkStoredNeighborhood();
-  }, []);
-
-  const checkStoredNeighborhood = useCallback(async () => {
-    const storedNeighborhood = await storageService.getUserNeighborhood();
-    if (!storedNeighborhood) {
-      if (userData?.getCurrentUser?.neighborhood) {
-        await storageService.setUserNeighborhood(userData?.getCurrentUser?.neighborhood);
-        setCurrentNeighborhood(userData?.getCurrentUser?.neighborhood.name);
-      }
-    } else {
-      setCurrentNeighborhood(storedNeighborhood?.neighborhood);
+    if (locationTypeData && !locationTypeLoading) {
+      setLocationTypeData(locationTypeResponse?.userLocationTypes?.nodes);
     }
-  }, [userData?.getCurrentUser?.neighborhood]);
+  }, [locationTypeData, locationTypeLoading]);
 
-  const updateCurrentNeighborhood = useCallback(async (value: Neighborhood) => {
-    await storageService.setUserNeighborhood(value);
-    setCurrentNeighborhood(value.neighborhood);
+  useEffect(() => {
+    setFirstLaunchSetting();
   }, []);
 
-  
+  useEffect(() => {
+    AsyncStorage.getItem("access-token").then((res) => console.log(res));
+    if (userNeighborhoodData?.getCurrentUser?.userSetting?.neighbourhood) {
+      setCurrentNeighborhood(userNeighborhoodData?.getCurrentUser?.userSetting?.neighbourhood);
+    } else if (currentNeighborhood) {
+      setCurrentNeighborhood("");
+    }
+  }, [userNeighborhoodData]);
+
+  const updateCurrentNeighborhood = useCallback(async (neighborhood: Neighborhood) => {
+    if (userNeighborhoodData?.getCurrentUser?.id) {
+      const settingId = userNeighborhoodData?.getCurrentUser?.userSetting?.id;
+      const userId = userNeighborhoodData?.getCurrentUser?.id;
+
+      await UpdateNeighborhoodSetting({
+        variables: {
+          location: {
+            type: "Point",
+            coordinates: [neighborhood.coords.lat, neighborhood.coords.lng],
+          },
+          userId: userId,
+          id: settingId,
+          neighborhood: neighborhood.neighborhood,
+        },
+      });
+
+      setCurrentNeighborhood(neighborhood.neighborhood);
+    }
+  }, [userNeighborhoodData]);
+
   const setFirstLaunchSetting = useCallback(async () => {
     const storedValue = await storageService.getCompostFirstLaunch();
     if (storedValue !== null && storedValue !== undefined) {
@@ -78,6 +116,10 @@ const UserSettingsProvider: React.FC<PropsWithChildren> = ({ children }) => {
     await storageService.setCompostFirstLaunch(false);
     setIsFirstLaunch(false);
     setShowCompostTooltip(false);
+  }, []);
+
+  const reset = useCallback(async () => {
+    setCurrentNeighborhood("");
   }, []);
 
   const checkCompostTooltip = useCallback(async () => {
@@ -96,7 +138,7 @@ const UserSettingsProvider: React.FC<PropsWithChildren> = ({ children }) => {
       if (storedTimezone !== currentTimezone) {
         await storageService.setUserSettingTimezone(currentTimezone);
 
-        UpdateUserSetting({
+        UpdateTimezoneSetting({
           variables: {
             userId: userId,
             id: userData?.getCurrentUser?.userSetting?.id,
@@ -135,6 +177,7 @@ const UserSettingsProvider: React.FC<PropsWithChildren> = ({ children }) => {
         setCompostTooltipPosition,
         updateCurrentNeighborhood,
         currentNeighborhood,
+        reset,
       }}
     >
       {children}
@@ -144,5 +187,5 @@ const UserSettingsProvider: React.FC<PropsWithChildren> = ({ children }) => {
 
 const useUserSettings = () => React.useContext(UserSettingsContext);
 
-export { useUserSettings, UserSettingsProvider };
+export { useUserSettings, UserProvider };
 

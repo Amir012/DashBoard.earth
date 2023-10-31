@@ -56,7 +56,7 @@ import { AVAILABLE_PATH, GET_USER_LOCATION } from "modules/Program";
 import LogRocket from "@logrocket/react-native";
 import { AppsFlyer } from "constants/AppsFlyer";
 import { Ionicons } from "@expo/vector-icons";
-import { useUserSettings } from "context/UserSettingsProvider";
+import { useUserSettings } from "context/UserProvider";
 import { callBranchWithoutVariable } from "utils/Branch";
 interface Props {
   navigation: any;

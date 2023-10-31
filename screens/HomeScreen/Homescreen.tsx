@@ -85,6 +85,7 @@ import LogoutModal from "components/LogoutModal";
 import { ActivityIndicator } from "react-native-paper";
 import { useDelayedMountHook } from "utils/hooks";
 import Config from "react-native-config";
+import { useUserSettings } from "context/UserProvider";
 interface Props {
   navigation: any;
   route: any;
@@ -123,6 +124,7 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
   const [anonymousDeepLink, setAnonymousDeepLink] = useState(false);
   const [anonymousUser, setanonymousUser] = useState<any>();
   const [neighboorhoodName, setNeighboorhoodName] = useState<any>();
+  const { reset } = useUserSettings();
 
   const [createUserLocation] = useMutation(CREATE_USER_LOCATION);
 
@@ -135,6 +137,7 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
   const handleLogout = useCallback(async () => {
     AsyncStorage.removeItem("pagination");
     AsyncStorage.removeItem("ADDRESS");
+    reset();
     storageService.removeUserId();
     storageService.removeUserNeighborhood();
     AsyncStorage.removeItem(ACCESS_TOKEN).then(() => {
