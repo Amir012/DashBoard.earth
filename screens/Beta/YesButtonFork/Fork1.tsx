@@ -3,12 +3,11 @@ import React from "react";
 import { TouchableOpacity } from "react-native-gesture-handler";
 import { styles } from "../styles";
 import { LanguageTranslation } from "utils/LanguageData";
-import { useRecoilValue, useSetRecoilState } from "recoil";
+import { useRecoilValue } from "recoil";
 import { LanguageData, LoggedInUserId } from "services/state";
-import BackIcon from "../../../assets/svg/BackIconBeta.svg";
-import ProgressBar from "../../../assets/svg/ProgressBarBeta_2.svg";
 import NextIcon from "../../../assets/svg/NextIcon.svg";
 import { analyticsService } from "services/analytics";
+import CustomHeader from "../Component/HeaderComponent";
 interface Props {
   navigation: any;
   route: any;
@@ -35,49 +34,44 @@ const YesForkScreen_1: React.FC<Props> = ({ navigation, route }) => {
   };
 
   return (
-    <View style={styles.main_container_fork}>
-      <ScrollView showsVerticalScrollIndicator={false} bounces={false}>
-      <View style={{ marginTop: "10%", flexDirection: "row" }}>
-        <View>
-          <TouchableOpacity
-            style={styles.back_button_touch}
-            onPress={() => navigation.goBack()}
-          >
-            <BackIcon />
+    <View style={[styles.main_conatiner_Fork_1]}>
+      <CustomHeader
+        onPressBack={() => {
+          navigation.goBack();
+        }}
+        imageSource={require("../../../assets/images/ProgressBarBeta_1.png")}
+      />
+
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        style={{ paddingHorizontal: 20 }}
+      >
+        <View style={styles.text_main_container}>
+          <Image
+            style={styles.ForkImage}
+            resizeMode={"stretch"}
+            source={require("../../../assets/images/Fork_Image2.png")}
+          />
+        </View>
+        <View style={{ flex: 1, marginTop: 10 }}>
+          <Text style={[styles.list_text_fork_1, styles.main_text]}>
+            {data === "yes"
+              ? LanguageTranslation("ONBOARDING_YES_1_HEADER", language)
+              : LanguageTranslation("ONBOARDING_NO_1_HEADER", language)}
+          </Text>
+          <Text style={[styles.fork_body_main, styles.main_text]}>
+            {data === "yes"
+              ? LanguageTranslation("ONBOARDING_YES_1_BODY", language)
+              : LanguageTranslation("ONBOARDING_NO_1_BODY", language)}
+          </Text>
+        </View>
+        <View style={styles.Button_conatiner}></View>
+        <View style={styles.Next_button_fork3}>
+          <TouchableOpacity style={styles.next_Icon} onPress={handleNext}>
+            <NextIcon />
           </TouchableOpacity>
         </View>
-        <View style={styles.progrssBar}>
-          <ProgressBar width={"94%"} />
-        </View>
-      </View>
-      <View style={styles.text_main_container}>
-        <Image
-          style={styles.ForkImage}
-          resizeMode={"stretch"}
-          source={require("../../../assets/images/Fork_Image2.png")}
-        />
-      </View>
-      <View style={{ flex: 1, marginTop: 10 }}>
-        <Text style={[styles.list_text_fork_1, styles.main_text]}>
-          {data === "yes"
-            ? LanguageTranslation("ONBOARDING_YES_1_HEADER", language)
-            : LanguageTranslation("ONBOARDING_NO_1_HEADER", language)}
-        </Text>
-        <Text style={[styles.fork_body_main, styles.main_text]}>
-          {data === "yes"
-            ? LanguageTranslation("ONBOARDING_YES_1_BODY", language)
-            : LanguageTranslation("ONBOARDING_NO_1_BODY", language)}
-        </Text>
-      </View>
       </ScrollView>
-      <View style={styles.Next_button_fork3}>
-        <TouchableOpacity
-          style={styles.next_Icon}
-          onPress={handleNext}
-        >
-          <NextIcon />
-        </TouchableOpacity>
-      </View>
     </View>
   );
 };

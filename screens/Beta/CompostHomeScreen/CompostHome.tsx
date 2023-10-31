@@ -62,10 +62,7 @@ import { useDelayedMountHook } from "utils/hooks";
 import CompostAction from "./Component/CompostAction";
 import PostCompostMessage from "./Component/PostCompostMessage";
 import { useUserSettings } from "context/UserSettingsProvider";
-import {
-  useFocusEffect,
-  useScrollToTop,
-} from "@react-navigation/native";
+import { useFocusEffect, useScrollToTop } from "@react-navigation/native";
 import CompostMemberAvatars from "components/CompostMemberAvatars";
 import Typography from "constants/Typography";
 import { storageService } from "services/storage";
@@ -125,23 +122,26 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
     });
   };
 
-  useEffect(()=>{
+  useEffect(() => {
     callCompostTrack();
-  },[])
+  }, []);
 
   useEffect(() => {
-    const subscription = AppState.addEventListener("change", async(nextAppState) => {
-      if (
-        appState.current.match(/inactive|background/) &&
-        nextAppState === "active"
-      ) {
-        const compostMVP: any = await storageService.getCompostMVP();
-        if (compostMVP) {
-          callCompostTrack();
+    const subscription = AppState.addEventListener(
+      "change",
+      async (nextAppState) => {
+        if (
+          appState.current.match(/inactive|background/) &&
+          nextAppState === "active"
+        ) {
+          const compostMVP: any = await storageService.getCompostMVP();
+          if (compostMVP) {
+            callCompostTrack();
+          }
         }
+        appState.current = nextAppState;
       }
-      appState.current = nextAppState;
-    });
+    );
     return () => {
       subscription.remove();
     };
@@ -645,11 +645,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
           style={{ flex: 1 }}
         />
       ) : (
-        <ScrollView
-          style={styles.mainScrollView}
-          showsVerticalScrollIndicator={false}
-          ref={scrollRef}
-        >
+        <View style={{ flex: 1 }}>
           <CompostHeader
             leftAction={<MenuIconHeader onPress={() => handleNavigation()} />}
             rightAction={
@@ -660,82 +656,90 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
               />
             }
           />
-          <View style={{ height: 490 }}>
-            {compostComplete === false ? (
-              <View style={{ height: "100%", justifyContent: "space-between" }}>
-                <Text style={styles.featured}>
-                  {LanguageTranslation("HOME_HEADER", language) ||
-                    "Action for you in"}
-                </Text>
-                <CompostAction
-                  onPressAction={handleCompostedAction}
-                  isActive={true}
-                />
-                <View style={styles.weeklyLoggedText}>
-                  <CompostMemberAvatars
-                    members={filteredData}
-                    totalMembers={compostCount?.getCurrentActionWeek?.length}
-                    imageSize={24}
-                    imageRadius={30}
-                    descriptionStyle={[
-                      Typography.Beta_terms_condition,
-                      {
-                        color: Colors.primaryGround900,
-                        opacity: 0.6,
-                      },
-                    ]}
-                  />
-                  <Text style={styles.component_text}>
-                    {LanguageTranslation("HOME_SOCIAL_COUNTER", language)}
+          <ScrollView
+            style={styles.mainScrollView}
+            showsVerticalScrollIndicator={false}
+            ref={scrollRef}
+          >
+            <View style={{ height: 490 }}>
+              {compostComplete === false ? (
+                <View
+                  style={{ height: "100%", justifyContent: "space-between" }}
+                >
+                  <Text style={styles.featured}>
+                    {LanguageTranslation("HOME_HEADER", language) ||
+                      "Action for you in"}
                   </Text>
+                  <CompostAction
+                    onPressAction={handleCompostedAction}
+                    isActive={true}
+                  />
+                  <View style={styles.weeklyLoggedText}>
+                    <CompostMemberAvatars
+                      members={filteredData}
+                      totalMembers={compostCount?.getCurrentActionWeek?.length}
+                      imageSize={24}
+                      imageRadius={30}
+                      descriptionStyle={[
+                        Typography.Beta_terms_condition,
+                        {
+                          color: Colors.primaryGround900,
+                          opacity: 0.6,
+                        },
+                      ]}
+                    />
+                    <Text style={styles.component_text}>
+                      {LanguageTranslation("HOME_SOCIAL_COUNTER", language)}
+                    </Text>
+                  </View>
                 </View>
-              </View>
-            ) : (
-              <PostCompostMessage />
-            )}
-          </View>
-          <View>
-            <ScrollView
-              horizontal
-              showsHorizontalScrollIndicator={false}
-              style={[styles.scrollView]}
-              ref={scrollTabsRef}
-            >
-              <View
-                style={{
-                  paddingEnd: 22,
-                  paddingStart: 10,
-                  flexDirection: "row",
-                }}
+              ) : (
+                <PostCompostMessage />
+              )}
+            </View>
+            <View>
+              <ScrollView
+                horizontal
+                showsHorizontalScrollIndicator={false}
+                style={[styles.scrollView]}
+                ref={scrollTabsRef}
               >
-                {items.map((item) => (
-                  <TouchableOpacity
-                    key={item.id}
-                    onPress={() => handleItemClick(item.id)}
-                    style={[
-                      styles.item,
-                      selectedItem === item.id && styles.selectedItem,
-                      { paddingRight: item?.id === 3 ? 30 : 16 },
-                    ]}
-                  >
-                    <Text
+                <View
+                  style={{
+                    paddingEnd: 22,
+                    paddingStart: 10,
+                    flexDirection: "row",
+                  }}
+                >
+                  {items.map((item) => (
+                    <TouchableOpacity
+                      key={item.id}
+                      onPress={() => handleItemClick(item.id)}
                       style={[
-                        styles.itemText,
-                        { opacity: selectedItem === item?.id ? 1 : 0.5 },
+                        styles.item,
+                        selectedItem === item.id && styles.selectedItem,
+                        { paddingRight: item?.id === 3 ? 30 : 16 },
                       ]}
                     >
-                      {LanguageTranslation(item.text, language)}
-                    </Text>
-                  </TouchableOpacity>
-                ))}
-              </View>
-            </ScrollView>
-            <View style={styles.underline}></View>
-          </View>
-          <View style={{ marginVertical: 10 }}>
-            {renderSelectedTab(selectedItem)}
-          </View>
-        </ScrollView>
+                      <Text
+                        style={[
+                          styles.itemText,
+                          { opacity: selectedItem === item?.id ? 1 : 0.5 },
+                        ]}
+                      >
+                        {LanguageTranslation(item.text, language)}
+                      </Text>
+                    </TouchableOpacity>
+                  ))}
+                </View>
+              </ScrollView>
+              <View style={styles.underline}></View>
+            </View>
+            <View style={{ marginVertical: 10 }}>
+              {renderSelectedTab(selectedItem)}
+            </View>
+          </ScrollView>
+        </View>
       )}
       <CompostImpactModal
         hide={closeCompostImpactModal}

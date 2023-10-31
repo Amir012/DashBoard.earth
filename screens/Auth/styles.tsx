@@ -36,8 +36,8 @@ export const styles = StyleSheet.create({
     width: "98.7%",
     borderRadius: 20,
     paddingHorizontal: 20,
-    backgroundColor: "#FFFFFF40",
     height: 45,
+    textAlign: "center",
     alignSelf: "center",
     justifyContent: "center",
     alignItems: "center",
@@ -543,6 +543,7 @@ export const styles = StyleSheet.create({
   },
   WelcomeText: {
     ...Typography.Headinglarge,
+    alignSelf: "center",
     width: 343,
     textAlign: "center",
     letterSpacing: 0.42,
@@ -559,7 +560,7 @@ export const styles = StyleSheet.create({
   findText: {
     textAlign: "center",
     alignSelf: "center",
-    width: 340,
+    paddingHorizontal: 10,
     color: Colors.primaryGround900,
     ...Typography.gilroy_medium20,
     marginTop: 25,
