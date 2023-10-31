@@ -1,13 +1,10 @@
 let Config = {
-  API_URL: "https://api.stage.dbe.la/graphql",
   enableHiddenFeatures: true,
 };
 
 if (process.env.APP_ENV === "production") {
-  Config.API_URL = "https://api.dbe.la/graphql";
   Config.enableHiddenFeatures = false;
 } else if (process.env.APP_ENV === "staging") {
-  Config.API_URL = "https://api.stage.dbe.la/graphql";
   Config.enableHiddenFeatures = true;
 }
 
@@ -84,7 +81,6 @@ export default () => ({
       backgroundColor: "#fffdf5",
     },
     extra: {
-      API_URL: process.env.API_URL ?? "https://api.dbe.la/graphql",
       production: false,
       expoClient:{
         version: "5.2.3",

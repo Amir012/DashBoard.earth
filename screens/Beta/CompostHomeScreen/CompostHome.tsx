@@ -68,6 +68,7 @@ import { useFocusEffect, useScrollToTop } from "@react-navigation/native";
 import CompostMemberAvatars from "components/CompostMemberAvatars";
 import Typography from "constants/Typography";
 import { storageService } from "services/storage";
+import Config from "react-native-config";
 
 interface Props {
   navigation: any;
@@ -169,12 +170,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
     customerData.autoTrackPushEvents = true;
     // In-app messages are optional and disabled by default
     // To enable in-app messages, set enableInApp to true
-    const prod =
-      Constants?.manifest2?.extra?.expoClient?.extra?.API_URL ===
-        "https://api.dbe.la/graphql" ||
-      Constants?.manifest?.extra?.API_URL === "https://api.dbe.la/graphql"
-        ? true
-        : false;
+    const prod = Config.ENVIRONMENT === "production";
     const env = new CustomerIOEnv();
     env.siteId = prod ? "01e91161697458b438a4" : "e8cfabc7aa17cee5d32e";
     env.apiKey = prod ? "c1848adad406f59e911b" : "5d40d47bcddf573c336d";
@@ -339,6 +335,16 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
       let indexCount = 0;
       compostCount?.getCurrentActionWeek?.forEach((item: any) => {
         if (indexCount <= 2 && item?.user?.profilePicture !== null) {
+          filteredDataCount.push({ ...item.user });
+          indexCount++;
+        }
+      });
+      compostCount?.getCurrentActionWeek?.forEach((item: any) => {
+        if (
+          indexCount <= 2 &&
+          item?.user?.profilePicture === null &&
+          filteredData === null
+        ) {
           filteredDataCount.push({ ...item.user });
           indexCount++;
         }
@@ -598,6 +604,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
         actionId:
           compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.actionId,
       },
+      refetchQueries: [{ query: GET_COMPOST_ACTION_COMPLETEION_COUNT }],
     });
 
     if (createActionResult?.data?.createUserAction?.userAction?.id) {
@@ -620,6 +627,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
             actionId:
               compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.actionId,
           },
+          refetchQueries: [GET_COMPOST_ACTION_COMPLETEION_COUNT],
         });
       }
       dateIs = moment(new Date()).format("MM/DD/YYYY");
@@ -629,7 +637,10 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
             createActionResult?.data?.createUserAction?.userAction?.id,
           actionCompleteDate: dateIs,
         },
-        refetchQueries: [GET_COMPOST_TRACK_LIST],
+        refetchQueries: [
+          GET_COMPOST_TRACK_LIST,
+          GET_COMPOST_ACTION_COMPLETEION_COUNT,
+        ],
       });
 
       let lastActionWeekDate = new Date(
@@ -668,7 +679,10 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
             actionWeek: actionWeekIs,
             lastActionCompletionWeek: dateForMonday,
           },
-          refetchQueries: [GET_COMPOST_TRACK_LIST],
+          refetchQueries: [
+            GET_COMPOST_TRACK_LIST,
+            GET_COMPOST_ACTION_COMPLETEION_COUNT,
+          ],
         });
       }
     }
@@ -692,7 +706,6 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
       };
     }, [])
   );
-
   return (
     <SafeAreaView
       style={styles.main_container_fork3}
@@ -751,7 +764,27 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
                 </View>
               </View>
             ) : (
-              <PostCompostMessage />
+              <View>
+                <PostCompostMessage />
+                <View style={styles.weeklyLoggedText_2}>
+                  <CompostMemberAvatars
+                    members={filteredData}
+                    totalMembers={compostCount?.getCurrentActionWeek?.length}
+                    imageSize={24}
+                    imageRadius={30}
+                    descriptionStyle={[
+                      Typography.Beta_terms_condition,
+                      {
+                        color: Colors.primaryGround900,
+                        opacity: 0.6,
+                      },
+                    ]}
+                  />
+                  <Text style={styles.component_text}>
+                    {LanguageTranslation("HOME_SOCIAL_COUNTER", language)}
+                  </Text>
+                </View>
+              </View>
             )}
           </View>
           <View>
