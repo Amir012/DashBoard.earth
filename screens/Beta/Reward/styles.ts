@@ -51,7 +51,7 @@ export const styles = StyleSheet.create({
     borderWidth: 1.26,
     borderColor: "#253837 ",
     borderRadius: 8,
-    padding: 16,
+    paddingHorizontal: 10,
   },
   textPrizeDescription: {
     fontSize: 16,

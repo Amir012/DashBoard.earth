@@ -16,6 +16,7 @@ import { useMutation } from "@apollo/client";
 import { ADD_USER_TO_PROGRAM, GET_USER_JOINED_TRACKS } from "modules/Program";
 import { storageService } from "services/storage";
 import CustomHeader from "../Component/HeaderComponent";
+import MarkDown from "components/MarkDown";
 interface Props {
   navigation: any;
   route: any;
@@ -96,16 +97,18 @@ const YesForkScreen_2: React.FC<Props> = ({ navigation, route }) => {
           />
         </View>
         <View style={{ flex: 1, marginTop: 10 }}>
-          <Text style={[styles.fork_body_2, styles.main_text_fork2]}>
-            {data === "yes"
+        <MarkDown
+            description={
+              data === "yes"
               ? LanguageTranslation("ONBOARDING_YES_2_BODY_P1", language)
               : LanguageTranslation("ONBOARDING_NO_BODY_1", language)}
-          </Text>
-          <Text style={[styles.fork_body_2, styles.main_text_fork2]}>
-            {data === "yes"
+          />
+          <MarkDown
+            description={
+              data === "yes"
               ? LanguageTranslation("ONBOARDING_YES_2_BODY_P2", language)
               : LanguageTranslation("ONBOARDING_NO_BODY_2", language)}
-          </Text>
+          />
         </View>
         <View style={styles.Button_conatiner}></View>
         <View style={styles.Next_button_fork3}>

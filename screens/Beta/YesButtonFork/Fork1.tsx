@@ -8,6 +8,7 @@ import { LanguageData, LoggedInUserId } from "services/state";
 import NextIcon from "../../../assets/svg/NextIcon.svg";
 import { analyticsService } from "services/analytics";
 import CustomHeader from "../Component/HeaderComponent";
+import MarkDown from "components/MarkDown";
 interface Props {
   navigation: any;
   route: any;
@@ -54,16 +55,20 @@ const YesForkScreen_1: React.FC<Props> = ({ navigation, route }) => {
           />
         </View>
         <View style={{ flex: 1, marginTop: 10 }}>
-          <Text style={[styles.list_text_fork_1, styles.main_text]}>
-            {data === "yes"
-              ? LanguageTranslation("ONBOARDING_YES_1_HEADER", language)
-              : LanguageTranslation("ONBOARDING_NO_1_HEADER", language)}
-          </Text>
-          <Text style={[styles.fork_body_main, styles.main_text]}>
-            {data === "yes"
-              ? LanguageTranslation("ONBOARDING_YES_1_BODY", language)
-              : LanguageTranslation("ONBOARDING_NO_1_BODY", language)}
-          </Text>
+          <MarkDown
+            description={
+              data === "yes"
+                ? LanguageTranslation("ONBOARDING_YES_1_HEADER", language)
+                : LanguageTranslation("ONBOARDING_NO_1_HEADER", language)
+            }
+          />
+          <MarkDown
+            description={
+              data === "yes"
+                ? LanguageTranslation("ONBOARDING_YES_1_BODY", language)
+                : LanguageTranslation("ONBOARDING_NO_1_BODY", language)
+            }
+          />
         </View>
         <View style={styles.Button_conatiner}></View>
         <View style={styles.Next_button_fork3}>
