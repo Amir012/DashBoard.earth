@@ -5,11 +5,8 @@ import { useRecoilValue } from "recoil";
 import { LanguageData } from "services/state";
 import { LanguageTranslation } from "utils/LanguageData";
 import { LinearGradient } from "expo-linear-gradient";
-import CompostMemberAvatars, { Member } from "components/CompostMemberAvatars";
-import Typography from "constants/Typography";
 import Colors from "constants/Colors";
 import { styles } from "../styles";
-import Tooltip from "react-native-walkthrough-tooltip";
 import { useUserSettings } from "context/UserProvider";
 
 interface Props {
@@ -22,12 +19,16 @@ const CompostAction: React.FC<Props> = ({ onPressAction, isActive }) => {
   const { setCompostTooltipPosition } = useUserSettings();
   const [actionHeight] = useState(new Animated.Value(233));
   const [actionWidth] = useState(new Animated.Value(233));
+  const [active, setActive] = useState(false);
 
   return (
     <PressableComponent
-      disabled={!isActive}
+      disabled={active}
       style={styles.actionView}
-      onPress={onPressAction}
+      onPress={() => {
+        setActive(true);
+        onPressAction();
+      }}
       onLayout={(event) => {
         if (isActive) {
           event.target.measure((x, y, width, height, pageX, pageY) => {
@@ -54,9 +55,12 @@ const CompostAction: React.FC<Props> = ({ onPressAction, isActive }) => {
         ></LinearGradient>
       </Animated.View>
       <TouchableOpacity
-        disabled={isActive}
+        disabled={active}
         style={styles.IconPress}
-        onPress={onPressAction}
+        onPress={() => {
+          setActive(true);
+          onPressAction();
+        }}
       >
         <View style={styles.IconView}>
           <Image

@@ -6,6 +6,7 @@
     "start": "expo start --dev-client",
     "stage:env": "cp .env.staging .env",
     "prod:env": "cp .env.production .env",
+    "clear:env": "rm -f node_modules/react-native-config/ios/ReactNativeConfig/GeneratedDotEnv.m",
     "stage": "yarn stage:env && expo start",
     "prod": "yarn prod:env && expo start",
     "create-channel": "eas channel:create production-4",
