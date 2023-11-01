@@ -14,6 +14,7 @@ import { analyticsService } from "services/analytics";
 import MenuIconHeader from "components/MenuIconHeader";
 import SproutsCounterHeader from "components/SproutsCounterHeader";
 import InviteUsers from "../../../components/InviteUsers";
+import MarkDown from "components/MarkDown";
 
 interface Props {
   navigation: any;
@@ -78,9 +79,12 @@ const Reward: React.FC<Props> = ({ navigation, route }) => {
             </View>
             <View style={styles.prize}>
               <View style={styles.containerPrize}>
-                <Text style={styles.textPrizeDescription}>
-                  {LanguageTranslation("REWARDS_PRIZE_DESCRIPTION", language)}
-                </Text>
+                <MarkDown
+                  description={LanguageTranslation(
+                    "REWARDS_PRIZE_DESCRIPTION",
+                    language
+                  )}
+                />
               </View>
             </View>
             <View style={styles.containerBody}>
