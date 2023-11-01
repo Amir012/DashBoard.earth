@@ -691,7 +691,11 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
                     onPressAction={handleCompostedAction}
                     isActive={true}
                   />
-                  <View style={styles.weeklyLoggedText}>
+                </View>
+              ) : (
+                <PostCompostMessage />
+              )}
+                <View style={styles.weeklyLoggedText}>
                     <CompostMemberAvatars
                       members={filteredData}
                       totalMembers={compostCount?.getCurrentActionWeek?.length}
@@ -709,10 +713,6 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
                       {LanguageTranslation("HOME_SOCIAL_COUNTER", language)}
                     </Text>
                   </View>
-                </View>
-              ) : (
-                <PostCompostMessage />
-              )}
             </View>
             <View>
               <ScrollView
