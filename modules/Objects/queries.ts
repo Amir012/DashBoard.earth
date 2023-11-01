@@ -360,3 +360,9 @@ query getImpactsByTag($tags: [String!]) {
     }
   }
 }`;
+
+export const GET_TOTAL_ACTION_WEEKS = gql`
+  query getTotalActionWeeks($neighbourhood: String!) {
+    getTotalActionWeeks(neighbourhood: $neighbourhood)
+  }
+`;

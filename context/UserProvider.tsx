@@ -1,4 +1,4 @@
-import { useMutation, useQuery } from "@apollo/client";
+import { useLazyQuery, useMutation, useQuery } from "@apollo/client";
 import { UPDATE_USER_SETTINGS_NEIGHBORHOOD, UPDATE_USER_SETTINGS_TIMEZONE, USER_LOCATION_TYPE } from "modules/Actions";
 import { CURRENT_USER_DATA } from "modules/Auth";
 import { PropsWithChildren, useCallback, useEffect, useRef } from "react";
@@ -11,6 +11,7 @@ import { Neighborhood } from "types/userTypes";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useRecoilValue, useSetRecoilState } from "recoil";
 import { LocationTypeData } from "services/state";
+import { GET_TOTAL_ACTION_WEEKS } from "modules/Objects";
 
 interface UserSettingsValue {
   syncTimezone: () => void;
@@ -23,6 +24,7 @@ interface UserSettingsValue {
   updateCurrentNeighborhood: (value: Neighborhood) => void;
   currentNeighborhood: string;
   reset: () => void;
+  totalActionWeeks?: number;
 }
 
 const UserSettingsContext = React.createContext<UserSettingsValue>({
@@ -36,11 +38,13 @@ const UserSettingsContext = React.createContext<UserSettingsValue>({
   updateCurrentNeighborhood: () => { },
   currentNeighborhood: "",
   reset: () => { },
+  totalActionWeeks: undefined,
 });
 
 const UserProvider: React.FC<PropsWithChildren> = ({ children }) => {
   const [isFirstLaunch, setIsFirstLaunch] = React.useState<boolean>(true);
   const [showCompostTooltip, setShowCompostTooltip] = React.useState<boolean>(false);
+  const [totalActionWeeks, setTotalActionWeeks] = React.useState<number | undefined>(undefined);
   const [compostTooltipPosition, setCompostTooltipPosition] = React.useState<number | undefined>();
   const [currentNeighborhood, setCurrentNeighborhood] = React.useState<string>("");
   const locationTypeData = useRecoilValue(LocationTypeData);
@@ -52,6 +56,13 @@ const UserProvider: React.FC<PropsWithChildren> = ({ children }) => {
       fetchPolicy: "network-only",
     }
   );
+
+  const [getTotalActionWeeks, { data: actionWeekData, error }] = useLazyQuery(GET_TOTAL_ACTION_WEEKS, {
+    context: { clientName: 'customBE' },
+    fetchPolicy: "no-cache",
+  });
+
+  console.log(`actionWeekData ${actionWeekData} error ${error}`);
 
   const [UpdateTimezoneSetting] = useMutation(UPDATE_USER_SETTINGS_TIMEZONE);
   const [UpdateNeighborhoodSetting] = useMutation<unknown>(
@@ -76,13 +87,24 @@ const UserProvider: React.FC<PropsWithChildren> = ({ children }) => {
   }, []);
 
   useEffect(() => {
-    AsyncStorage.getItem("access-token").then((res) => console.log(res));
     if (userNeighborhoodData?.getCurrentUser?.userSetting?.neighbourhood) {
+      getTotalActionWeeks({
+        variables: {
+          neighbourhood: userNeighborhoodData?.getCurrentUser?.userSetting?.neighbourhood,
+      }});
       setCurrentNeighborhood(userNeighborhoodData?.getCurrentUser?.userSetting?.neighbourhood);
     } else if (currentNeighborhood) {
       setCurrentNeighborhood("");
     }
   }, [userNeighborhoodData]);
+
+  useEffect(() => {
+    if (actionWeekData?.getTotalActionWeeks) {
+      setTotalActionWeeks(actionWeekData?.getTotalActionWeeks);
+    } else if (actionWeekData !== undefined) {
+      setTotalActionWeeks(undefined);
+    }
+  }, [actionWeekData]);
 
   const updateCurrentNeighborhood = useCallback(async (neighborhood: Neighborhood) => {
     if (userNeighborhoodData?.getCurrentUser?.id) {
@@ -178,6 +200,7 @@ const UserProvider: React.FC<PropsWithChildren> = ({ children }) => {
         updateCurrentNeighborhood,
         currentNeighborhood,
         reset,
+        totalActionWeeks,
       }}
     >
       {children}

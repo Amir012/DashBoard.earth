@@ -10,7 +10,7 @@ import { LanguageData, LoggedInUserId } from "services/state";
 import { LanguageTranslation } from "utils/LanguageData";
 
 interface Props {
-  userActionWeek: number | null;
+  userActionWeek: number | undefined;
 }
 
 const NeighborhoodTab: React.FC<Props> = ({ userActionWeek = 0 }) => {

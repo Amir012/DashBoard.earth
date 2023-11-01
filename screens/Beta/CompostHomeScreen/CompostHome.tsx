@@ -99,7 +99,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
   const [actionWidth] = useState(new Animated.Value(233));
   const [filteredData, setFilteredData] = useState([]);
   const { updateSprouts } = useSprouts();
-  const { checkCompostTooltip, currentNeighborhood } = useUserSettings();
+  const { checkCompostTooltip, currentNeighborhood, totalActionWeeks } = useUserSettings();
   const appState = useRef(AppState.currentState);
 
   const userActionWeeks: number | null =
@@ -547,7 +547,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
           }
         case 1:
           if (currentNeighborhood) {
-            return <NeighborhoodTab userActionWeek={userActionWeeks} />;
+            return <NeighborhoodTab userActionWeek={totalActionWeeks} />;
           } else {
             return <SelectNeighborhoodTab />;
           }
