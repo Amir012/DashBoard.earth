@@ -11,6 +11,7 @@ npm-debug.*
 *.mobileprovision
 *.orig.*
 web-build/
+ios/tmp.xcconfig
 
 # macOS
 .DS_Store
