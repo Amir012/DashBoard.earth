@@ -12,7 +12,7 @@ import { analytics, analyticsService } from "services/analytics";
 import { storageService } from "services/storage";
 import BackIcon from "../../assets/svg/BackIconBeta.svg";
 import ProgressBar from "../../assets/svg/CompostProgressBar.svg";
-import { BlurView } from "@react-native-community/blur";
+import CustomHeader from "./Component/HeaderComponent";
 interface Props {
   navigation: any;
 }
@@ -70,28 +70,24 @@ const BetaWelcomeScreen: React.FC<Props> = ({ navigation }) => {
     };
   }, []);
 
-  const handleGetStarted = async() => {
+  const handleGetStarted = async () => {
     await storageService.setClimateInterest(JSON.stringify(["SURPRISE"]));
-    analyticsService.track({event: "MVP_welcome_screen_CTA_clicked", userId: loggedInUserId});
+    analyticsService.track({
+      event: "MVP_welcome_screen_CTA_clicked",
+      userId: loggedInUserId,
+    });
     navigation.navigate("Fork");
-  }
+  };
 
   return (
-    <View style={styles.mainContainer}>
-      <ScrollView style={{marginBottom:50}}>
-      <View style={styles.welcome_compost_header}>
-        <View>
-          <TouchableOpacity
-            style={styles.back_button_touch}
-            onPress={() => navigation.goBack()}
-          >
-            <BackIcon />
-          </TouchableOpacity>
-        </View>
-        <View style={{ justifyContent: "center", paddingLeft: "7%", flex: 1 }}>
-          <ProgressBar width={"94%"} />
-        </View>
-      </View>
+    <View style={styles.main_conatiner_Fork_1}>
+      <CustomHeader
+        onPressBack={() => {
+          navigation.goBack();
+        }}
+        imageSource={require("../../assets/images/CompostProgressBar.png")}
+      />
+      <ScrollView style={{ marginBottom: 50 }}>
         <Image
           source={require("../../assets/images/DustBin.gif")}
           style={styles.BinLogo}
@@ -109,7 +105,7 @@ const BetaWelcomeScreen: React.FC<Props> = ({ navigation }) => {
           <View
             style={{
               flexDirection: "row",
-              alignItems:'center',
+              alignItems: "center",
               paddingHorizontal: 18,
               paddingVertical: 10,
             }}
@@ -121,9 +117,7 @@ const BetaWelcomeScreen: React.FC<Props> = ({ navigation }) => {
               start={{ x: 0, y: 0 }}
               end={{ x: 1, y: 1 }}
             >
-              <View
-                style={[styles.beta_button]}
-              >
+              <View style={[styles.beta_button]}>
                 <Image style={{ height: 24, width: 24 }} source={item?.image} />
               </View>
             </LinearGradient>
@@ -135,18 +129,23 @@ const BetaWelcomeScreen: React.FC<Props> = ({ navigation }) => {
           </View>
         ))}
       </ScrollView>
-  <View
-    style={styles.get_started}
-  >
-    <TouchableOpacity
-      style={styles.Climate_button}
-      onPress={handleGetStarted}
-    >
-      <Text style={styles.getStarted_text_beta}>
-        {LanguageTranslation("WELCOME_CTA", language)}
-      </Text>
-    </TouchableOpacity>
-  </View>
+      <View
+        style={[
+          styles.termsCondition_view_compost,
+          { justifyContent: "center" },
+        ]}
+      >
+        <View style={styles.get_started}>
+          <TouchableOpacity
+            style={styles.Climate_button}
+            onPress={handleGetStarted}
+          >
+            <Text style={styles.getStarted_text_beta}>
+              {LanguageTranslation("WELCOME_CTA", language)}
+            </Text>
+          </TouchableOpacity>
+        </View>
+      </View>
     </View>
   );
 };

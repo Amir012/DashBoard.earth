@@ -71,6 +71,7 @@ import { AppsFlyer } from "constants/AppsFlyer";
 import { analyticsService } from "services/analytics";
 import { useUserSettings } from "context/UserSettingsProvider";
 import { callBranchWithoutVariable } from "utils/Branch";
+import CustomHeader from "./Component/HeaderComponent";
 interface Props {
   navigation: any;
   route: any;
@@ -762,29 +763,10 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
       uri: defaultLanguage == "es-mx" ? EsTermsURI : termsURI,
     });
   };
-
   return (
-    <View style={styles.mainContainer}>
+    <View style={styles.main_conatiner_Fork_1}>
+       <CustomHeader onPressBack={()=>{navigation.goBack()}} imageSource={require('../../assets/images/ProgressBar_4.png')}/>
       <ScrollView>
-        <View
-          style={{
-            marginTop: "10%",
-            flexDirection: "row",
-            paddingHorizontal: 20,
-          }}
-        >
-          <View>
-            <TouchableOpacity
-              style={styles.back_button_touch}
-              onPress={() => navigation.goBack()}
-            >
-              <BackIcon />
-            </TouchableOpacity>
-          </View>
-          <View style={styles.progrssBar}>
-            <ProgressBar width={"94%"} />
-          </View>
-        </View>
         <View style={styles.logoContainer}>
           <Image
             source={require("../../assets/images/SignUp.gif")}

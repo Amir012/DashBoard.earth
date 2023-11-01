@@ -127,21 +127,15 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
               </TouchableOpacity>
             </LinearGradient>
             <View style={{ marginTop: 10 }}>
-              <BlurView
-                style={styles.blur_button}
-                blurType="light"
-                blurAmount={35}
+              <TouchableOpacity
+                style={[styles.beta_button, { backgroundColor: "#FFFFBF76" }]}
+                onPress={getStartedFun}
               >
-                <TouchableOpacity
-                  style={{ backgroundColor: "transparent" }}
-                  onPress={getStartedFun}
-                >
-                  <Text style={styles.explore_text}>
-                    {LanguageTranslation("ENTRY_CORE_APP", language) ||
-                      "Get Started"}
-                  </Text>
-                </TouchableOpacity>
-              </BlurView>
+                <Text style={styles.explore_text}>
+                  {LanguageTranslation("ENTRY_CORE_APP", language) ||
+                    "Get Started"}
+                </Text>
+              </TouchableOpacity>
             </View>
             <View style={styles.notLaFlow}>
               <Text style={styles.Login}>

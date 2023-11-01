@@ -2,6 +2,7 @@ import Colors from "constants/Colors";
 import Typography from "constants/Typography";
 import { StyleSheet, Dimensions, Platform } from "react-native";
 export const styles = StyleSheet.create({
+  main_conatiner_Fork_1: { backgroundColor: Colors.white, flex: 1 },
   main_container: {
     flexGrow: 1,
     backgroundColor: Colors.white,
@@ -16,15 +17,16 @@ export const styles = StyleSheet.create({
   main_container_fork3: {
     flexGrow: 1,
     paddingHorizontal: 20,
-    backgroundColor: Colors.faloralWhite,
-    paddingTop: Platform.OS === "ios" ? "5%" : "3%",
+    backgroundColor: Colors.white,
+    paddingTop: Platform.OS === "ios" ? "3%" : "3%",
   },
+  Button_conatiner: { height: 80, backgroundColor: "transparent" },
   LaSignupTitle: {
     paddingHorizontal: 25,
     paddingTop: 50,
     paddingBottom: 15,
     ...Typography.HomeScreen_heading,
-    color:Colors.primaryGround900
+    color: Colors.primaryGround900,
   },
   viewStyle: {
     marginTop: 40,
@@ -40,7 +42,7 @@ export const styles = StyleSheet.create({
   },
   LaSignupButton: {
     marginHorizontal: 26,
-    height:56,
+    height: 56,
     backgroundColor: Colors.primaryGround900,
     width: "88%",
     position: "absolute",
@@ -50,7 +52,7 @@ export const styles = StyleSheet.create({
     backgroundColor: Colors.white,
   },
   LaSignupButtonText: {
-    textTransform:'none',
+    textTransform: "none",
     ...Typography.Timestamp,
     color: Colors.white,
   },
@@ -64,26 +66,26 @@ export const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: Colors.warmNeutralGround,
   },
-  list_text_fork_1:{
-    color:Colors.primaryGround900,
+  list_text_fork_1: {
+    color: Colors.primaryGround900,
     ...Typography.giloryMed_18_line_25,
   },
   list_text: {
     ...Typography.gilroy_medium,
-    color:Colors.primaryGround900
+    color: Colors.primaryGround900,
   },
-  welcome_detail_text:{
+  welcome_detail_text: {
     ...Typography.gilorymed_15_line21,
-    color:Colors.primaryGround900,
+    color: Colors.primaryGround900,
   },
-  termsCondition_view_compost:{
+  termsCondition_view_compost: {
     flex: 1,
-    marginBottom:22,
+    marginBottom: 20,
   },
   termsCondition_view: {
     flex: 1,
-    marginTop:50,
-    marginBottom:10,
+    marginTop: 50,
+    marginBottom: 10,
   },
   termsCondition_sub_view: {
     position: "absolute",
@@ -92,34 +94,38 @@ export const styles = StyleSheet.create({
   },
   get_started: {
     position: "absolute",
-    bottom: "3%",
-    width:"100%",
-    paddingVertical:10,
-    backgroundColor:'#FFFFFF40',
-    justifyContent:'center'
+    bottom: "25%",
+    width: "100%",
+    justifyContent: "center",
   },
   list_text_fork_heading: {
     ...Typography.gilorymed_18_line25,
-    color:Colors.primaryGround900
+    color: Colors.primaryGround900,
   },
   progrssBar: { justifyContent: "center", paddingLeft: "7%", flex: 1 },
   ForkImage: { height: 183, width: "100%", borderRadius: 12 },
-  next_Icon: { flex: 1,height:64,width:64, justifyContent: "center",alignItems:'center' },
+  next_Icon: {
+    flex: 1,
+    height: 64,
+    width: 64,
+    justifyContent: "center",
+    alignItems: "center",
+  },
   fork_body_main: {
-    paddingBottom:10,
+    paddingBottom: 10,
     width: "100%",
     ...Typography.gilroysemi_28_line33,
-    color:Colors.primaryGround900,
+    color: Colors.primaryGround900,
   },
   fork_body_3: {
     width: "100%",
     ...Typography.gilroysemi_28_line33,
-    color:Colors.primaryGround900
+    color: Colors.primaryGround900,
   },
   fork_body_2: {
     ...Typography.gilroysemi_24_line28,
     paddingRight: 10,
-    color:Colors.primaryGround900
+    color: Colors.primaryGround900,
   },
   fork3_text1: {
     width: "80%",
@@ -127,14 +133,14 @@ export const styles = StyleSheet.create({
     color: Colors.primaryGround900,
   },
   textDisplay_1: {
-    marginTop:5,
+    marginTop: 5,
     ...Typography.gilorybold_14_line20,
-    color:Colors.primaryGround900
+    color: Colors.primaryGround900,
   },
   textDisplay_2: {
     paddingVertical: 5,
     ...Typography.gilroy_semibold_displayText,
-    color:Colors.primaryGround900
+    color: Colors.primaryGround900,
   },
   IconMargin: { marginRight: 10 },
   bottomLine: {
@@ -161,31 +167,31 @@ export const styles = StyleSheet.create({
   },
   Next_button_fork3: {
     position: "absolute",
-    bottom: "4%",
+    bottom: "2%",
     height: 64,
     width: 64,
     alignItems: "center",
     justifyContent: "center",
     borderRadius: 50,
     backgroundColor: Colors.primaryGround900,
-    end: "6%",
+    end: "1%",
   },
   fork_button: {
     height: 56,
-    width:'48%',
+    width: "48%",
     backgroundColor: "#2538371A",
     justifyContent: "center",
-    alignItems: 'center',
+    alignItems: "center",
     borderRadius: 100,
   },
   fork_button_something: {
     height: 56,
-    width:'100%',
+    width: "100%",
     backgroundColor: "#2538371A",
     justifyContent: "center",
-    alignItems: 'center',
+    alignItems: "center",
     borderRadius: 100,
-    marginBottom:50,
+    marginBottom: 50,
   },
   fork_button_container: {
     marginTop: 30,
@@ -193,7 +199,7 @@ export const styles = StyleSheet.create({
     height: 56,
     width: "100%",
     flexDirection: "row",
-    justifyContent: 'space-between'
+    justifyContent: "space-between",
   },
   Climate_button: {
     marginTop: 10,
@@ -206,7 +212,10 @@ export const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
   },
-  beta_button_text: { ...Typography.Description,color:Colors.primaryGround900 },
+  beta_button_text: {
+    ...Typography.Description,
+    color: Colors.primaryGround900,
+  },
   main_text: {
     marginBottom: 8,
     paddingRight: 15,
@@ -244,7 +253,7 @@ export const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     marginTop: 30,
-    marginBottom:10,
+    marginBottom: 10,
     paddingHorizontal: 20,
   },
   line: {
@@ -259,7 +268,7 @@ export const styles = StyleSheet.create({
     backgroundColor: "#D9D9D9",
     marginHorizontal: 10,
   },
-  compost_login_text:{
+  compost_login_text: {
     color: Colors.primaryGround900,
     ...Typography.gilroy_medium_fork_heading,
   },
@@ -292,7 +301,7 @@ export const styles = StyleSheet.create({
     marginTop: 56,
     marginHorizontal: 25,
     backgroundColor: Colors.primaryGround900,
-    height:56
+    height: 56,
   },
   button: {
     marginTop: 36,
@@ -300,19 +309,18 @@ export const styles = StyleSheet.create({
     backgroundColor: Colors.primaryGround900,
   },
   button_getStaeted: {
-    backgroundColor: 'green',
+    backgroundColor: "green",
     width: 48,
     justifyContent: "center",
     height: 48,
     borderRadius: 30,
-    
   },
   getStarted_text: {
     color: Colors.secondary,
     ...Typography.ButtonCopy,
     paddingLeft: 5,
   },
-  text_container: { flex: 1, justifyContent: "center",paddingHorizontal:15 },
+  text_container: { flex: 1, justifyContent: "center", paddingHorizontal: 15 },
   getStarted_text_beta: {
     color: Colors.white,
     ...Typography.Description,
@@ -321,7 +329,7 @@ export const styles = StyleSheet.create({
   logoContainer: {
     justifyContent: "center",
     alignSelf: "center",
-    marginTop:40,
+    marginTop: 40,
     marginBottom: 30,
   },
   buttonSocialLoginStyleSignUp: {
@@ -352,11 +360,11 @@ export const styles = StyleSheet.create({
     color: Colors.primaryGround900,
   },
   SignUp_Heading: {
-    paddingHorizontal:20,
+    paddingHorizontal: 20,
     ...Typography.gilroy_semibold_2,
     textAlign: "center",
     marginBottom: "7%",
-    color:Colors.primaryGround900
+    color: Colors.primaryGround900,
   },
   buttonTextSocialApple: {
     fontSize: 18,
@@ -367,7 +375,7 @@ export const styles = StyleSheet.create({
   },
   LaSignupTermText1: {
     ...Typography.Beta_terms_condition,
-    color:Colors.primaryGround900
+    color: Colors.primaryGround900,
   },
   Main_Logo: {
     height: 65,
@@ -494,9 +502,12 @@ export const styles = StyleSheet.create({
     flexDirection: "row",
   },
   welcome_compost_header: {
-    paddingHorizontal:18,
-    marginTop: Platform.OS === "ios" ? "10%" : "12%",
+    paddingTop: Platform.OS === "ios" ? "15%" : "15%",
+    width: "100%",
+    paddingHorizontal: 18,
+    paddingBottom: "3%",
     flexDirection: "row",
+    backgroundColor: "transparent",
   },
   BinLogo: {
     height: 176,
@@ -514,12 +525,12 @@ export const styles = StyleSheet.create({
     ...Typography.gilory_24_line28,
     color: Colors.primaryGround900,
   },
-  beta_welcome_header_2:{
-    marginTop:5,
+  beta_welcome_header_2: {
+    marginTop: 5,
     ...Typography.gilory_24_line28,
     color: Colors.primaryGround900,
   },
-  notLaflow:{
+  notLaflow: {
     flexDirection: "row",
     alignSelf: "center",
     alignItems: "center",
@@ -527,11 +538,11 @@ export const styles = StyleSheet.create({
     marginBottom: 20,
     marginTop: "8%",
   },
-  Login:{
+  Login: {
     ...Typography.NotAnLA,
-    color:Colors.primaryGround900,
-    justifyContent:'center',
-  }
+    color: Colors.primaryGround900,
+    justifyContent: "center",
+  },
 });
 
 export const verticalOffset = Platform.OS === "android" ? -150 : -225;
