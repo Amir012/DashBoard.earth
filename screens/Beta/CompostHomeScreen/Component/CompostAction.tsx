@@ -7,7 +7,7 @@ import { LanguageTranslation } from "utils/LanguageData";
 import { LinearGradient } from "expo-linear-gradient";
 import Colors from "constants/Colors";
 import { styles } from "../styles";
-import { useUserSettings } from "context/UserSettingsProvider";
+import { useUserSettings } from "context/UserProvider";
 
 interface Props {
   onPressAction?: () => void;

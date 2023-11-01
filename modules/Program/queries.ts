@@ -27,7 +27,7 @@ export const GET_GROUPS = gql`
 
 export const GET_COMPST_MVP_TRACK = gql`
   query getCompostMVPTrack($datatag: [String]) {
-    tracks(first : 1, filter: {dataTags: {contains: $datatag}}) {
+    tracks(first: 1, filter: { dataTags: { contains: $datatag } }) {
       totalCount
       nodes {
         id
@@ -2367,11 +2367,38 @@ export const GET_All_Track_and_Action = gql`
     }
   }
 `;
+
 export const GET_SpacificTrackOrder = gql`
   query getSpacificTrackOrder($trackId: UUID!) {
     track(id: $trackId) {
       dataTags
       feedOrder
+    }
+  }
+`;
+
+export const CURRENT_USER_NEIGHBORHOOD = gql`
+  query getUserNeighborhood {
+    getCurrentUser {
+      id
+      userSetting {
+        id
+        user
+        {
+          userLocations
+          {
+            nodes
+            {
+              id
+            }
+          }
+        }
+        neighbourhood
+        location {
+          x
+          y
+        }
+      }
     }
   }
 `;

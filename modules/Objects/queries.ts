@@ -356,6 +356,13 @@ query getImpactsByTag($tags: [String!]) {
       dataTags
       richDescription
       description
+      impactUnitValue
     }
   }
 }`;
+
+export const GET_TOTAL_ACTION_WEEKS = gql`
+  query getTotalActionWeeks($neighbourhood: String!) {
+    getTotalActionWeeks(neighbourhood: $neighbourhood)
+  }
+`;

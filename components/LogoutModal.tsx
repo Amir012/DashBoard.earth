@@ -16,6 +16,7 @@ import { useApolloClient } from "@apollo/client";
 import { CustomerIO } from "customerio-reactnative";
 import * as Notifications from "expo-notifications";
 import { IS_LOGGED_IN } from "modules/Auth";
+import { useUserSettings } from "context/UserProvider";
 interface Props {
   isVisible: any;
   hide: any;
@@ -40,6 +41,7 @@ const LogoutModal: React.FC<Props> = ({
   const setAuthData = useSetRecoilState(afterAuthDataState);
   const BranchParams = useResetRecoilState(BranchParamsList);
   const setCompostTrackData = useSetRecoilState(composttrack);
+  const { reset } = useUserSettings();
   const { Segment } = useSegment();
   useEffect(() => {
     (async () => {
@@ -84,7 +86,9 @@ const LogoutModal: React.FC<Props> = ({
     AsyncStorage.removeItem("pagination");
     AsyncStorage.removeItem("ADDRESS");
     setCompostTrackData(null)
+    reset();
     storageService.removeUserId();
+    storageService.removeUserNeighborhood();
     storageService.removeAccessToken().then(() => {
       client.writeQuery({
         query: IS_LOGGED_IN,

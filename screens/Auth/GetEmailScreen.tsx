@@ -48,7 +48,7 @@ import {
 import LoadingButton from "components/LoadinButton";
 import { isNameValid } from "./helpers";
 import { analyticsService } from "./../../services/analytics";
-import { useUserSettings } from "context/UserSettingsProvider";
+import { useUserSettings } from "context/UserProvider";
 import { callBranchWithoutVariable } from "utils/Branch";
 
 interface Props {

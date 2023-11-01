@@ -71,7 +71,7 @@ import { Ionicons } from "@expo/vector-icons";
 import LogRocket from "@logrocket/react-native";
 import { AppsFlyer } from "constants/AppsFlyer";
 import { analyticsService } from "services/analytics";
-import { useUserSettings } from "context/UserSettingsProvider";
+import { useUserSettings } from "context/UserProvider";
 import { callBranchWithoutVariable } from "utils/Branch";
 interface Props {
   navigation: any;
