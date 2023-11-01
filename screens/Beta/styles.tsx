@@ -89,7 +89,7 @@ export const styles = StyleSheet.create({
   },
   termsCondition_sub_view: {
     position: "absolute",
-    bottom: "20%",
+    bottom: "30%",
     alignSelf: "center",
   },
   get_started: {
@@ -516,7 +516,7 @@ export const styles = StyleSheet.create({
     alignSelf: "center",
   },
   textView: {
-    marginTop: 41,
+    marginTop: 19,
     paddingHorizontal: 20,
     marginBottom: 22,
   },

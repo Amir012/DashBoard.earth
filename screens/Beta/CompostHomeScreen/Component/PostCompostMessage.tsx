@@ -35,9 +35,7 @@ const PostCompostMessage = ({}) => {
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <Text
-          style={styles.headerText}
-        >
+        <Text style={styles.headerText}>
           {LanguageTranslation("HOME_HEADER_AFTER_LOGGING", language)}
         </Text>
       </View>
@@ -65,12 +63,8 @@ const PostCompostMessage = ({}) => {
               />
             </Animated.View>
           </View>
-          <View
-            style={styles.circleMessage}
-          >
-            <Text
-              style={styles.circleMessageText}
-            >
+          <View style={styles.circleMessage}>
+            <Text style={styles.circleMessageText}>
               {LanguageTranslation("HOME_BUTTON_AFTER_LOGGING", language)}
             </Text>
           </View>
@@ -95,7 +89,7 @@ const styles = StyleSheet.create({
     color: Colors.primaryGround900,
     ...Typography.gilroy_semibold28,
   },
-  animationContainer: { paddingTop: 10, paddingBottom: 50 },
+  animationContainer: { paddingTop: 10, paddingBottom: 30 },
   animation: { justifyContent: "center", alignItems: "center" },
   circle: { height: 233, width: 233 },
   circleImage: { opacity: 0.5, height: 233, width: 233 },

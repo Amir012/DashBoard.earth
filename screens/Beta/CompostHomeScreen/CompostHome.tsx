@@ -336,6 +336,16 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
           indexCount++;
         }
       });
+      compostCount?.getCurrentActionWeek?.forEach((item: any) => {
+        if (
+          indexCount <= 2 &&
+          item?.user?.profilePicture === null &&
+          filteredData === null
+        ) {
+          filteredDataCount.push({ ...item.user });
+          indexCount++;
+        }
+      });
       setFilteredData(filteredDataCount);
     }
   }, [compostLoading, compostCount]);
@@ -531,6 +541,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
         actionId:
           compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.actionId,
       },
+      refetchQueries: [{ query: GET_COMPOST_ACTION_COMPLETEION_COUNT }],
     });
 
     if (createActionResult?.data?.createUserAction?.userAction?.id) {
@@ -553,6 +564,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
             actionId:
               compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.actionId,
           },
+          refetchQueries: [GET_COMPOST_ACTION_COMPLETEION_COUNT],
         });
       }
       dateIs = moment(new Date()).format("MM/DD/YYYY");
@@ -562,7 +574,10 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
             createActionResult?.data?.createUserAction?.userAction?.id,
           actionCompleteDate: dateIs,
         },
-        refetchQueries: [GET_COMPOST_TRACK_LIST],
+        refetchQueries: [
+          GET_COMPOST_TRACK_LIST,
+          GET_COMPOST_ACTION_COMPLETEION_COUNT,
+        ],
       });
 
       let lastActionWeekDate = new Date(
@@ -601,7 +616,10 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
             actionWeek: actionWeekIs,
             lastActionCompletionWeek: dateForMonday,
           },
-          refetchQueries: [GET_COMPOST_TRACK_LIST],
+          refetchQueries: [
+            GET_COMPOST_TRACK_LIST,
+            GET_COMPOST_ACTION_COMPLETEION_COUNT,
+          ],
         });
       }
     }
@@ -632,7 +650,6 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
       };
     }, [])
   );
-
   return (
     <SafeAreaView
       style={styles.main_container_fork3}
