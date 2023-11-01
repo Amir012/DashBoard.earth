@@ -58,86 +58,88 @@ const Reward: React.FC<Props> = ({ navigation, route }) => {
       style={styles.containerScreen}
       edges={["top", "left", "right"]}
     >
-      <ScrollView showsVerticalScrollIndicator={false}>
+      <View style={{ flex: 1 }}>
         <CompostHeader
           leftAction={<MenuIconHeader onPress={() => handleNavigation()} />}
           rightAction={<SproutsCounterHeader />}
         />
-        <View style={styles.containerContent}>
-          <View style={styles.containerHeaderImage}>
-            <Image
-              source={require("../../../assets/images/recycled-bag.gif")}
-              style={styles.imageHeader}
-            />
-          </View>
-          <View style={styles.title}>
-            <Text style={styles.textTitle}>
-              {LanguageTranslation("REWARDS_HEADER", language)}
-            </Text>
-          </View>
-          <View style={styles.prize}>
-            <View style={styles.containerPrize}>
-              <Text style={styles.textPrizeDescription}>
-                {LanguageTranslation("REWARDS_PRIZE_DESCRIPTION", language)}
+        <ScrollView showsVerticalScrollIndicator={false}>
+          <View style={styles.containerContent}>
+            <View style={styles.containerHeaderImage}>
+              <Image
+                source={require("../../../assets/images/recycled-bag.gif")}
+                style={styles.imageHeader}
+              />
+            </View>
+            <View style={styles.title}>
+              <Text style={styles.textTitle}>
+                {LanguageTranslation("REWARDS_HEADER", language)}
               </Text>
             </View>
-          </View>
-          <View style={styles.containerBody}>
-            <View style={styles.rowHeaderDescription}>
-              <Text style={styles.textSubheader}>
-                {LanguageTranslation("REWARDS_SUBHEADER", language)}
-              </Text>
-              <TouchableOpacity onPress={handleLearnMorePress}>
-                <Text style={styles.link}>
-                  {LanguageTranslation("REWARDS_LEARN_MORE", language)}
+            <View style={styles.prize}>
+              <View style={styles.containerPrize}>
+                <Text style={styles.textPrizeDescription}>
+                  {LanguageTranslation("REWARDS_PRIZE_DESCRIPTION", language)}
                 </Text>
-              </TouchableOpacity>
+              </View>
             </View>
-            <RewardItem
-              icon={<Checkbox />}
-              text={LanguageTranslation("REWARDS_BODY_1", language)}
-            />
-            <RewardItem
-              icon={<Checkbox />}
-              text={LanguageTranslation("REWARDS_BODY_2", language)}
-            />
-            <RewardItem
-              icon={<Checkbox />}
-              text={LanguageTranslation("REWARDS_BODY_3", language)}
-            />
-            <RewardItem
-              icon={<Checkbox />}
-              text={LanguageTranslation("REWARDS_BODY_4", language)}
-            />
-            <RewardItem
-              icon={<Checkbox />}
-              text={LanguageTranslation("REWARDS_BODY_5", language)}
-            />
+            <View style={styles.containerBody}>
+              <View style={styles.rowHeaderDescription}>
+                <Text style={styles.textSubheader}>
+                  {LanguageTranslation("REWARDS_SUBHEADER", language)}
+                </Text>
+                <TouchableOpacity onPress={handleLearnMorePress}>
+                  <Text style={styles.link}>
+                    {LanguageTranslation("REWARDS_LEARN_MORE", language)}
+                  </Text>
+                </TouchableOpacity>
+              </View>
+              <RewardItem
+                icon={<Checkbox />}
+                text={LanguageTranslation("REWARDS_BODY_1", language)}
+              />
+              <RewardItem
+                icon={<Checkbox />}
+                text={LanguageTranslation("REWARDS_BODY_2", language)}
+              />
+              <RewardItem
+                icon={<Checkbox />}
+                text={LanguageTranslation("REWARDS_BODY_3", language)}
+              />
+              <RewardItem
+                icon={<Checkbox />}
+                text={LanguageTranslation("REWARDS_BODY_4", language)}
+              />
+              <RewardItem
+                icon={<Checkbox />}
+                text={LanguageTranslation("REWARDS_BODY_5", language)}
+              />
+            </View>
+            <View style={styles.invitePlaceholder}>
+              <InviteUsers
+                buttonText={LanguageTranslation(
+                  "COMPOST_MVP_INVITE_CTA",
+                  language
+                )}
+                headerText={LanguageTranslation(
+                  "COMPOST_MVP_INVITE_HEADER",
+                  language
+                )}
+                subHeaderText={LanguageTranslation(
+                  "COMPOST_MVP_INVITE_BODY",
+                  language
+                )}
+                onInvitePress={() => {
+                  analyticsService.track({
+                    event: "MVP_rewards_tab_invite_clicked link",
+                    userId: loggedInUserId,
+                  });
+                }}
+              />
+            </View>
           </View>
-          <View style={styles.invitePlaceholder}>
-            <InviteUsers
-              buttonText={LanguageTranslation(
-                "COMPOST_MVP_INVITE_CTA",
-                language
-              )}
-              headerText={LanguageTranslation(
-                "COMPOST_MVP_INVITE_HEADER",
-                language
-              )}
-              subHeaderText={LanguageTranslation(
-                "COMPOST_MVP_INVITE_BODY",
-                language
-              )}
-              onInvitePress={() => {
-                analyticsService.track({
-                  event: "MVP_rewards_tab_invite_clicked link",
-                  userId: loggedInUserId,
-                });
-              }}
-            />
-          </View>
-        </View>
-      </ScrollView>
+        </ScrollView>
+      </View>
     </SafeAreaView>
   );
 };

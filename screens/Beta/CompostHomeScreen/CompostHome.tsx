@@ -718,11 +718,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
           style={{ flex: 1 }}
         />
       ) : (
-        <ScrollView
-          style={styles.mainScrollView}
-          showsVerticalScrollIndicator={false}
-          ref={scrollRef}
-        >
+        <View style={{ flex: 1 }}>
           <CompostHeader
             leftAction={<MenuIconHeader onPress={() => handleNavigation()} />}
             rightAction={
@@ -733,75 +729,71 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
               />
             }
           />
-          <View style={{ height: 490 }}>
-            {compostComplete === false ? (
-              <View style={{ height: "100%", justifyContent: "space-between" }}>
-                <Text style={styles.featured}>
-                  {LanguageTranslation("HOME_HEADER", language) ||
-                    "Action for you in"}
-                </Text>
-                <CompostAction
-                  onPressAction={handleCompostedAction}
-                  isActive={true}
-                />
-                <View style={styles.weeklyLoggedText}>
-                  <CompostMemberAvatars
-                    members={filteredData}
-                    totalMembers={compostCount?.getCurrentActionWeek?.length}
-                    imageSize={24}
-                    imageRadius={30}
-                    descriptionStyle={[
-                      Typography.Beta_terms_condition,
-                      {
-                        color: Colors.primaryGround900,
-                        opacity: 0.6,
-                      },
-                    ]}
-                  />
-                  <Text style={styles.component_text}>
-                    {LanguageTranslation("HOME_SOCIAL_COUNTER", language)}
+          <ScrollView
+            style={styles.mainScrollView}
+            showsVerticalScrollIndicator={false}
+            ref={scrollRef}
+          >
+            <View style={{ height: 490 }}>
+              {compostComplete === false ? (
+                <View
+                  style={{ height: "100%", justifyContent: "space-between" }}
+                >
+                  <Text style={styles.featured}>
+                    {LanguageTranslation("HOME_HEADER", language) ||
+                      "Action for you in"}
                   </Text>
+                  <CompostAction
+                    onPressAction={handleCompostedAction}
+                    isActive={true}
+                  />
+                  <View style={styles.weeklyLoggedText}>
+                    <CompostMemberAvatars
+                      members={filteredData}
+                      totalMembers={compostCount?.getCurrentActionWeek?.length}
+                      imageSize={24}
+                      imageRadius={30}
+                      descriptionStyle={[
+                        Typography.Beta_terms_condition,
+                        {
+                          color: Colors.primaryGround900,
+                          opacity: 0.6,
+                        },
+                      ]}
+                    />
+                    <Text style={styles.component_text}>
+                      {LanguageTranslation("HOME_SOCIAL_COUNTER", language)}
+                    </Text>
+                  </View>
                 </View>
-              </View>
-            ) : (
-              <View>
+              ) : (
                 <PostCompostMessage />
-                <View style={styles.weeklyLoggedText_2}>
-                  <CompostMemberAvatars
-                    members={filteredData}
-                    totalMembers={compostCount?.getCurrentActionWeek?.length}
-                    imageSize={24}
-                    imageRadius={30}
-                    descriptionStyle={[
-                      Typography.Beta_terms_condition,
-                      {
-                        color: Colors.primaryGround900,
-                        opacity: 0.6,
-                      },
-                    ]}
-                  />
-                  <Text style={styles.component_text}>
-                    {LanguageTranslation("HOME_SOCIAL_COUNTER", language)}
-                  </Text>
+              )}
+            </View>
+            <View>
+              <ScrollView
+                horizontal
+                showsHorizontalScrollIndicator={false}
+                style={[styles.scrollView]}
+                ref={scrollTabsRef}
+              >
+                <View
+                  style={{
+                    paddingEnd: 22,
+                    paddingStart: 10,
+                    flexDirection: "row",
+                  }}
+                >
+                  {renderTabs(selectedItem, currentNeighborhood)}
                 </View>
-              </View>
-            )}
-          </View>
-          <View>
-            <ScrollView
-              horizontal
-              showsHorizontalScrollIndicator={false}
-              style={[styles.scrollView]}
-              ref={scrollTabsRef}
-            >
-              {renderTabs(selectedItem, currentNeighborhood)}
-            </ScrollView>
-            <View style={styles.underline}></View>
-          </View>
-          <View style={{ marginVertical: 10 }}>
-            {renderSelectedTab(selectedItem)}
-          </View>
-        </ScrollView>
+              </ScrollView>
+              <View style={styles.underline}></View>
+            </View>
+            <View style={{ marginVertical: 10 }}>
+               {renderSelectedTab(selectedItem)}
+            </View>
+          </ScrollView>
+        </View>
       )}
       <CompostImpactModal
         hide={closeCompostImpactModal}

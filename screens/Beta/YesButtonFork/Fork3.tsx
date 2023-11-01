@@ -10,18 +10,15 @@ import {
   LoggedInUserEmail,
   LoggedInUserId,
 } from "services/state";
-import BackIcon from "../../../assets/svg/BackIconBeta.svg";
-import ProgressBar from "../../../assets/svg/ProgressBarBeta_4.svg";
 import NextIcon from "../../../assets/svg/NextIcon.svg";
 import Plus from "../../../assets/svg/Plus.svg";
 import Minus from "../../../assets/svg/Minus.svg";
-import Colors from "constants/Colors";
 import { analyticsService } from "services/analytics";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useMutation } from "@apollo/client";
 import { ADD_USER_TO_PROGRAM, GET_USER_JOINED_TRACKS } from "modules/Program";
 import { storageService } from "services/storage";
 import MarkDown from "components/MarkDown";
+import CustomHeader from "../Component/HeaderComponent";
 interface Props {
   navigation: any;
   route: any;
@@ -125,21 +122,14 @@ const YesForkScreen_3: React.FC<Props> = ({ navigation, route }) => {
   };
 
   return (
-    <View style={{ flexGrow: 1, backgroundColor: Colors.white }}>
+    <View style={styles.main_conatiner_Fork_1}>
+      <CustomHeader
+        onPressBack={() => {
+          navigation.goBack();
+        }}
+        imageSource={require("../../../assets/images/ProgressBar_3.png")}
+      />
       <ScrollView style={styles.main_container_fork3}>
-        <View style={{ marginTop: "10%", flexDirection: "row" }}>
-          <View>
-            <TouchableOpacity
-              style={styles.back_button_touch}
-              onPress={() => navigation.goBack()}
-            >
-              <BackIcon />
-            </TouchableOpacity>
-          </View>
-          <View style={styles.progrssBar}>
-            <ProgressBar width={"94%"} />
-          </View>
-        </View>
         <View style={styles.text_main_container}>
           <Image
             style={styles.ForkImage}
@@ -247,14 +237,14 @@ const YesForkScreen_3: React.FC<Props> = ({ navigation, route }) => {
               </View>
             </Animated.View>
           ) : null}
-          <View style={[{ marginBottom: 30 }]}></View>
+        </View>
+        <View style={[styles.Button_conatiner, { marginTop: 20 }]}></View>
+        <View style={styles.Next_button_fork3}>
+          <TouchableOpacity style={styles.next_Icon} onPress={handleNext}>
+            <NextIcon />
+          </TouchableOpacity>
         </View>
       </ScrollView>
-      <View style={styles.Next_button_fork3}>
-        <TouchableOpacity style={styles.next_Icon} onPress={handleNext}>
-          <NextIcon />
-        </TouchableOpacity>
-      </View>
     </View>
   );
 };
