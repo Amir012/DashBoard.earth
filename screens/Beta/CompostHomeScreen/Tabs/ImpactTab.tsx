@@ -3,6 +3,9 @@ import CompostActionModal from "components/CompostActionModal";
 import { GET_IMPACT_BY_TAG } from "modules/Objects/queries";
 import React, { useState } from "react";
 import { View, StyleSheet, Image, TouchableOpacity } from "react-native";
+import { useRecoilValue } from "recoil";
+import { analyticsService } from "services/analytics";
+import { LoggedInUserId } from "services/state";
 
 const MVP_FIRST_WEEK_1_TAG = "cmvp-1-week-1";
 const MVP_FIRST_WEEK_2_TAG = "cmvp-1-week-2";
@@ -56,6 +59,7 @@ const ImpactTab: React.FC<Props> = ({ userActionWeek }) => {
   const dataTags = MVP_TAGS_MAPPING[userActionWeek];
   const [ActionModal,setActionModal]=useState(false);
   const [selectedImpact,setSelectedImpact]=useState("");
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
   const { data: impactData } = useQuery(GET_IMPACT_BY_TAG, {
     variables: { tags: dataTags ?? [] },
     fetchPolicy: "no-cache",
@@ -66,7 +70,12 @@ const ImpactTab: React.FC<Props> = ({ userActionWeek }) => {
       return impact?.dataTags?.includes(tag);
     });
   }).flat();
+
   const handleModalNavigation=(item:any)=>{
+    analyticsService.track({
+      event: "clicked_impact_explanation",
+      userId: loggedInUserId,
+    });
     setActionModal(true);
     setSelectedImpact(item);
   }

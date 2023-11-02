@@ -710,6 +710,15 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
       };
     }, [])
   );
+
+  const handleSprouts = () => {
+    analyticsService.track({
+      event: "clicked_sprouts",
+      userId: loggedInUserId,
+    });
+    navigation.navigate("Reward");
+  };
+
   return (
     <SafeAreaView
       style={styles.main_container_fork3}
@@ -724,12 +733,10 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
       ) : (
         <View style={{ flex: 1 }}>
           <CompostHeader
-            leftAction={<MenuIconHeader onPress={() => handleNavigation()} />}
+            leftAction={<MenuIconHeader onPress={handleNavigation} />}
             rightAction={
               <SproutsCounterHeader
-                onPress={() => {
-                  navigation.navigate("Reward");
-                }}
+                onPress={handleSprouts}
               />
             }
           />

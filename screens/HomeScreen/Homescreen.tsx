@@ -1074,6 +1074,10 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
     }
   }, [!compostTrachLoading]);
   const HomeCompost = () => {
+    analyticsService.track({
+      event: "clicked_MVP_from_main_app",
+      userId: loggedInUserId,
+    });
     if (compostTrack?.tracks?.nodes?.length > 0) {
       const idExist = compostTrack?.userTracks?.nodes.find(
         (item: any) => compostTrack?.tracks?.nodes[0]?.id === item?.trackId
