@@ -13,6 +13,7 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 15 
   },
   containerScreen: {
+    backgroundColor: Colors.white,
     flex: 1,
   },
   container: {
