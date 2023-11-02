@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import {
   View,
   Text,
@@ -8,20 +8,27 @@ import {
 import { styles } from "./styles";
 import { useRecoilValue } from "recoil";
 import { LanguageTranslation } from "utils/LanguageData";
-import { LanguageData } from "services/state";
+import { LanguageData, LoggedInUserId } from "services/state";
 import Colors from "constants/Colors";
 import { LinearGradient } from "expo-linear-gradient";
 import BackIcon from "../../../assets/svg/Close.svg";
 import { storageService } from "services/storage";
+import { analyticsService } from "services/analytics";
 
 interface Props {
   navigation: any;
   route: any;
 }
+
 const CompostSwap: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
 
   const handleNavigation = async()=>  {
+    analyticsService.track({
+      event: "clicked_main_app_from_MVP",
+      userId: loggedInUserId,
+    });
     await storageService.setCompostMVP("false")
     navigation.replace("Root", {
       screen: "Home",
@@ -63,7 +70,7 @@ const CompostSwap: React.FC<Props> = ({ navigation, route }) => {
             >
               <TouchableOpacity
                 style={[styles.beta_button_1,{backgroundColor:"#FFFFFF"}]}
-                onPress={()=>{handleNavigation()}}
+                onPress={handleNavigation}
               >
                 <View style={{flex:1,justifyContent:'center'}}>
                 <Text style={styles.getStarted_text_button}>
