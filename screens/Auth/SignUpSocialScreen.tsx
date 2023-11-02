@@ -321,14 +321,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
             last_name: lastName,
             email: email,
           });
-          analyticsService.setMxpanelUserId(userId, {
-            userProperties: {
-              language_code: localStoreLanguage ?? "",
-              email,
-              firstName,
-              lastName,
-            },
-          });
+          analyticsService.setMxpanelUserId(userId, {});
 
           analyticsService.track({
             event: "signed_in_successfully",
@@ -492,11 +485,13 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
               last_name: lastName,
               email: email,
             });
-            analyticsService.setMxpanelUserId(userId, {
-              language_code: localStoreLanguage ?? "",
+            analyticsService.setMxpanelUserId(userId, {});
+            analyticsService.setMxpanelUserProfile({
               first_name: firstName,
               last_name: lastName,
+              language_code: localStoreLanguage,
               $email: email,
+              date: new Date().toDateString(),
             });
             analyticsService.track({
               event: "onboarding_account_created",

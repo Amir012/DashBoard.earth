@@ -510,6 +510,7 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
             email: userEmail,
           }
         );
+        analyticsService.setMxpanelUserId(userId, {});
         analyticsService.setMxpanelUserProfile(
           {
             language_code: localStoreLanguage ?? "",
@@ -518,6 +519,8 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
             $email: userEmail,
           }
         );
+
+
 
         analyticsService.track({
           event: "onboarding_account_created",
