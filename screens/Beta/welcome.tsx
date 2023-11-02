@@ -87,7 +87,7 @@ const BetaWelcomeScreen: React.FC<Props> = ({ navigation }) => {
         }}
         imageSource={require("../../assets/images/CompostProgressBar.png")}
       />
-      <ScrollView style={{ marginBottom: 50 }}>
+      <ScrollView style={{ marginBottom: 30 }}>
         <Image
           source={require("../../assets/images/DustBin.gif")}
           style={styles.BinLogo}
