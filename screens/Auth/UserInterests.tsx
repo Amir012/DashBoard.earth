@@ -157,34 +157,6 @@ const UserInterests: React.FC<Props> = ({ navigation, route }) => {
   const listHeader = () => {
     return (
       <>
-        <View style={userIntrestStyle.header_view}>
-          <View style={userIntrestStyle.back_button_view}>
-            <TouchableOpacity
-              style={userIntrestStyle.back_button_touch}
-              onPress={() => navigation.goBack()}
-            >
-              <Ionicons
-                name="chevron-back-sharp"
-                size={20}
-                color={Colors.black}
-              />
-            </TouchableOpacity>
-          </View>
-          {Dictionary === false ? (
-            <View>
-              <Image
-                style={userIntrestStyle.progressbar}
-                resizeMode="contain"
-                source={require("../../assets/images/Progress_bar_1.png")}
-              />
-            </View>
-          ) : null}
-          {/* {route?.params?.data === "meTab" ? null : (
-            <View style={userIntrestStyle.progress_view}>
-              <Progress />
-            </View>
-          )} */}
-        </View>
         <View style={userIntrestStyle.headingContainer}>
           <Text style={[userIntrestStyle.titleText, { paddingHorizontal: 20 }]}>
             {Dictionary
@@ -195,7 +167,7 @@ const UserInterests: React.FC<Props> = ({ navigation, route }) => {
               : LanguageTranslation("CLIMATE_SELECTORS_HEADER", language)}
           </Text>
           <Text
-            style={[userIntrestStyle.subHeading, { paddingHorizontal: 20, }]}
+            style={[userIntrestStyle.subHeading, { paddingHorizontal: 20 }]}
           >
             {Dictionary
               ? LanguageTranslation(
@@ -211,6 +183,29 @@ const UserInterests: React.FC<Props> = ({ navigation, route }) => {
 
   return (
     <View style={userIntrestStyle.container}>
+      <View style={userIntrestStyle.header_view}>
+        <View style={userIntrestStyle.back_button_view}>
+          <TouchableOpacity
+            style={userIntrestStyle.back_button_touch}
+            onPress={() => navigation.goBack()}
+          >
+            <Ionicons
+              name="chevron-back-sharp"
+              size={20}
+              color={Colors.black}
+            />
+          </TouchableOpacity>
+        </View>
+        {Dictionary === false ? (
+          <View>
+            <Image
+              style={userIntrestStyle.progressbar}
+              resizeMode="contain"
+              source={require("../../assets/images/Progress_bar_1.png")}
+            />
+          </View>
+        ) : null}
+      </View>
       <FlatList
         data={getClimateInterest(language) || []}
         ListHeaderComponent={listHeader}
