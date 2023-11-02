@@ -23,6 +23,8 @@ import CompostAction from "screens/Beta/CompostHomeScreen/Component/CompostActio
 import CompostTooltip from "components/CompostTooltip";
 import CompostActionTooltip from "components/CompostActionTooltip";
 import { useUserSettings } from "context/UserProvider";
+import WebView from "react-native-webview";
+import LearnNavigator from "./tab/Learn";
 const BottomTab = createBottomTabNavigator<BottomTabParamList>();
 
 export default function CompostBottomTabNavigator() {
@@ -31,14 +33,6 @@ export default function CompostBottomTabNavigator() {
   const { showCompostTooltip, setFirstLaunchCompleted } = useUserSettings();
 
   const insets = useSafeAreaInsets();
-  const handleLearnPress = async (e: any) => {
-    e.preventDefault();
-    analyticsService.track({
-      event: "MVP_learn_tab_clicked",
-      userId: loggedInUserId,
-    });
-    openUrlWithBrowser(learnURI);
-  };
 
   const closeTooltip = () => {
     setFirstLaunchCompleted();
@@ -115,9 +109,11 @@ export default function CompostBottomTabNavigator() {
         />
         <BottomTab.Screen
           name={"Learn"}
-          component={View}
-          listeners={() => ({
-            tabPress: handleLearnPress,
+          component={LearnNavigator}
+          listeners={({navigation}) => ({
+            tabPress: () => {
+              navigation.navigate("Learn");
+            },
           })}
           options={{
             tabBarLabel: ({ focused }) => (
