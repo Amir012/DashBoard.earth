@@ -77,7 +77,6 @@ const PostCompostMessage = ({}) => {
 const styles = StyleSheet.create({
   container: { justifyContent: "center", alignItems: "center" },
   header: {
-    paddingTop: 42,
     justifyContent: "center",
     alignItems: "center",
     paddingHorizontal: 40,

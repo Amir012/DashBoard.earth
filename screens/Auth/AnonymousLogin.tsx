@@ -12,7 +12,6 @@ import { useSegment } from "hooks/useSegment";
 import { LinearGradient } from "expo-linear-gradient";
 import Colors from "constants/Colors";
 import { storageService } from "services/storage";
-import { BlurView } from "@react-native-community/blur";
 
 interface Props {
   navigation: any;
