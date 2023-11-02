@@ -11,7 +11,6 @@ import {
   AppState,
 } from "react-native";
 import { ScrollView } from "native-base";
-import Constants from "expo-constants";
 import { SafeAreaView } from "react-native-safe-area-context";
 import * as Notifications from "expo-notifications";
 import { styles } from "./styles";
@@ -84,7 +83,9 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const scrollTabsRef = useRef<ScrollView>(null);
   const [notificationModal, setNotificationModal] = useState(false);
-
+  const scrollRef = useRef();
+  useScrollToTop(scrollRef);
+  
   const [createCompostUserActionWeek] = useMutation(
     CREATE_COMPOST_USER_ACTION_WEEK
   );
@@ -98,23 +99,29 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
   const [actionHeight] = useState(new Animated.Value(233));
   const [actionWidth] = useState(new Animated.Value(233));
   const [filteredData, setFilteredData] = useState([]);
+  const [impactList, setImpactList] = useState(0);
   const { updateSprouts } = useSprouts();
-  const { checkCompostTooltip, currentNeighborhood, totalActionWeeks } = useUserSettings();
+  const { checkCompostTooltip, currentNeighborhood, totalActionWeeks } =
+    useUserSettings();
   const appState = useRef(AppState.currentState);
 
-  const userActionWeeks: number | null =
-    compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.action
-      ?.userActionWeeks?.nodes[0]?.actionWeeks;
-  const handleNavigation = () => {
-    navigation.navigate("CompostHomeDrawer");
-  };
+  const [getCompostTrackList, { data: compostTrack }] = useLazyQuery(
+    GET_COMPOST_TRACK_LIST,
+    {
+      fetchPolicy: "network-only",
+    }
+  );
 
-  const [
-    getCompostTrackList,
-    { data: compostTrack, loading: compostTrackLoading },
-  ] = useLazyQuery(GET_COMPOST_TRACK_LIST, {
-    fetchPolicy: "network-only",
-  });
+  useEffect(() => {
+    if (compostTrack?.tracks?.nodes?.length > 0) {
+      setImpactList(
+        parseInt(
+          compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.action
+            ?.userActionWeeks?.nodes[0]?.actionWeeks
+        )
+      );
+    }
+  }, [compostTrack]);
 
   const callCompostTrack = () => {
     getCompostTrackList({
@@ -505,64 +512,59 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
     [selectedItem]
   );
 
-  const renderSelectedTab = useCallback(
-    (selectedIndex?: number) => {
-      switch (selectedIndex) {
-        case 0:
-          if (userActionWeeks) {
-            return (
-              <View>
-                {userActionWeeks ? (
-                  <ImpactTab userActionWeek={userActionWeeks} />
-                ) : null}
-              </View>
-            );
-          } else {
-            return (
-              <View style={{ flex: 1 }}>
-                <View style={[styles.mainContainer, { height: 324 }]}>
-                  <View style={styles.ImageContainer}>
-                    <Image
-                      style={styles.Image}
-                      source={require("../../../assets/images/PottedPlant.png")}
-                    />
-                  </View>
-                  <View style={{ marginTop: 30 }}>
-                    <Text style={styles.first_card}>
-                      {LanguageTranslation(
-                        "HOME_YOUR_IMPACT_EMPTY_STATE_HEADER",
-                        language
-                      )}
-                    </Text>
-                    <Text style={styles.first_card_text_1}>
-                      {LanguageTranslation(
-                        "HOME_YOUR_IMPACT_EMPTY_STATE_BODY",
-                        language
-                      )}
-                    </Text>
-                  </View>
-                </View>
-              </View>
-            );
-          }
-        case 1:
-          if (currentNeighborhood) {
-            return <NeighborhoodTab userActionWeek={totalActionWeeks} />;
-          } else {
-            return <SelectNeighborhoodTab />;
-          }
-        case 2:
+  const renderSelectedTab = (selectedIndex?: number) => {
+    switch (selectedIndex) {
+      case 0:
+        if (impactList >= 0) {
           return (
             <View>
-              <NeighborhoodLATab />
+              <ImpactTab userActionWeek={impactList} />
             </View>
           );
-        default:
-          return null;
-      }
-    },
-    [userActionWeeks, currentNeighborhood]
-  );
+        } else {
+          return (
+            <View style={{ flex: 1 }}>
+              <View style={[styles.mainContainer, { height: 324 }]}>
+                <View style={styles.ImageContainer}>
+                  <Image
+                    style={styles.Image}
+                    source={require("../../../assets/images/PottedPlant.png")}
+                  />
+                </View>
+                <View style={{ marginTop: 30 }}>
+                  <Text style={styles.first_card}>
+                    {LanguageTranslation(
+                      "HOME_YOUR_IMPACT_EMPTY_STATE_HEADER",
+                      language
+                    )}
+                  </Text>
+                  <Text style={styles.first_card_text_1}>
+                    {LanguageTranslation(
+                      "HOME_YOUR_IMPACT_EMPTY_STATE_BODY",
+                      language
+                    )}
+                  </Text>
+                </View>
+              </View>
+            </View>
+          );
+        }
+      case 1:
+        if (currentNeighborhood) {
+          return <NeighborhoodTab userActionWeek={totalActionWeeks} />;
+        } else {
+          return <SelectNeighborhoodTab />;
+        }
+      case 2:
+        return (
+          <View>
+            <NeighborhoodLATab />
+          </View>
+        );
+      default:
+        return null;
+    }
+  };
 
   useEffect(() => {
     if (compostTrack?.tracks?.nodes?.length > 0) {
@@ -688,8 +690,10 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
     }
   };
 
-  const scrollRef = useRef();
-  useScrollToTop(scrollRef);
+  const handleNavigation = () => {
+    navigation.navigate("CompostHomeDrawer");
+  };
+
   useFocusEffect(
     React.useCallback(() => {
       handleItemClick(0);
@@ -734,11 +738,9 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
             showsVerticalScrollIndicator={false}
             ref={scrollRef}
           >
-            <View style={{ height: 490 }}>
+            <View style={{ height: 390 }}>
               {compostComplete === false ? (
-                <View
-                  style={{ height: "100%", justifyContent: "space-between" }}
-                >
+                <View style={{ height: "100%" }}>
                   <Text style={styles.featured}>
                     {LanguageTranslation("HOME_HEADER", language) ||
                       "Action for you in"}
@@ -751,24 +753,24 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
               ) : (
                 <PostCompostMessage />
               )}
-                <View style={styles.weeklyLoggedText}>
-                    <CompostMemberAvatars
-                      members={filteredData}
-                      totalMembers={compostCount?.getCurrentActionWeek?.length}
-                      imageSize={24}
-                      imageRadius={30}
-                      descriptionStyle={[
-                        Typography.Beta_terms_condition,
-                        {
-                          color: Colors.primaryGround900,
-                          opacity: 0.6,
-                        },
-                      ]}
-                    />
-                    <Text style={styles.component_text}>
-                      {LanguageTranslation("HOME_SOCIAL_COUNTER", language)}
-                    </Text>
-                  </View>
+              <View style={styles.weeklyLoggedText}>
+                <CompostMemberAvatars
+                  members={filteredData}
+                  totalMembers={compostCount?.getCurrentActionWeek?.length}
+                  imageSize={24}
+                  imageRadius={30}
+                  descriptionStyle={[
+                    Typography.Beta_terms_condition,
+                    {
+                      color: Colors.primaryGround900,
+                      opacity: 0.6,
+                    },
+                  ]}
+                />
+                <Text style={styles.component_text}>
+                  {LanguageTranslation("HOME_SOCIAL_COUNTER", language)}
+                </Text>
+              </View>
             </View>
             <View>
               <ScrollView
@@ -790,7 +792,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
               <View style={styles.underline}></View>
             </View>
             <View style={{ marginVertical: 10 }}>
-               {renderSelectedTab(selectedItem)}
+              {renderSelectedTab(selectedItem)}
             </View>
           </ScrollView>
         </View>

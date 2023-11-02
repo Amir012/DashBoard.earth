@@ -2,7 +2,6 @@ import React from "react";
 import { View, TouchableOpacity, Image } from "react-native";
 import BackIcon from "../../../assets/svg/BackIconBeta.svg";
 import { styles } from "../styles";
-import { BlurView, VibrancyView } from "@react-native-community/blur";
 interface Props {
   onPressBack: any;
   headerStyle: any;

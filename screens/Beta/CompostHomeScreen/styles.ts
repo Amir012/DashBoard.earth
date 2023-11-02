@@ -153,8 +153,8 @@ export const styles = StyleSheet.create({
     color: Colors.primaryGround900,
   },
   weeklyLoggedText: {
-    marginTop: 20,
     height: 40,
+    marginTop: 10,
     borderRadius: 200,
     backgroundColor: "#EEEFEF",
     paddingLeft: 8,
@@ -184,7 +184,7 @@ export const styles = StyleSheet.create({
     color: Colors.primaryGround900,
   },
   scrollView: {
-    marginTop: 30,
+    marginTop: 90,
     paddingHorizontal: 5,
     flexDirection: "row",
   },
