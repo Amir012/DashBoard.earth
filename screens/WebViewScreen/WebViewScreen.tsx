@@ -18,7 +18,7 @@ const WebViewScreen: React.FC<Props> = ({ route, navigation }) => {
   const handleBack = () => {
     navigation.goBack();
   };
-  const resetNavigation = () => {
+    const resetNavigation = () => {
     navigation.reset({
       index: 0,
       routes: [{ name: "AnonymousLogin" }],

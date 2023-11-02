@@ -93,8 +93,11 @@ export const styles = StyleSheet.create({
     alignSelf: "center",
   },
   get_started: {
+    height: 80,
+    backgroundColor:Colors.white,
     position: "absolute",
-    bottom: "25%",
+    bottom: 0,
+    paddingBottom: 25,
     width: "100%",
     justifyContent: "center",
   },

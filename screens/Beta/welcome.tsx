@@ -87,7 +87,7 @@ const BetaWelcomeScreen: React.FC<Props> = ({ navigation }) => {
         }}
         imageSource={require("../../assets/images/CompostProgressBar.png")}
       />
-      <ScrollView style={{ marginBottom: 30 }}>
+      <ScrollView>
         <Image
           source={require("../../assets/images/DustBin.gif")}
           style={styles.BinLogo}
@@ -129,12 +129,6 @@ const BetaWelcomeScreen: React.FC<Props> = ({ navigation }) => {
           </View>
         ))}
       </ScrollView>
-      <View
-        style={[
-          styles.termsCondition_view_compost,
-          { justifyContent: "center" },
-        ]}
-      >
         <View style={styles.get_started}>
           <TouchableOpacity
             style={styles.Climate_button}
@@ -145,7 +139,6 @@ const BetaWelcomeScreen: React.FC<Props> = ({ navigation }) => {
             </Text>
           </TouchableOpacity>
         </View>
-      </View>
     </View>
   );
 };
