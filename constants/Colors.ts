@@ -12,6 +12,7 @@ export default {
   hint: "#CCE5E4",
   secondary: "#1E2D2C",
   black: "#000000",
+  learnBlack: "#2E2E2E",
   tagText: "#25302F",
   progressBar: "#3C5756",
   singUpBackgroud1: "#5F7C7B",
