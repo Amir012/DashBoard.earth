@@ -778,7 +778,7 @@ export const userIntrestStyle = StyleSheet.create({
   },
   header_view: {
     marginHorizontal: "3%",
-    marginTop: "6%",
+    marginTop: "10%",
     flexDirection: "row",
     justifyContent: "center",
     alignItems: "center",

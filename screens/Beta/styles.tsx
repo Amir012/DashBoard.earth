@@ -202,7 +202,6 @@ export const styles = StyleSheet.create({
     justifyContent: "space-between",
   },
   Climate_button: {
-    marginTop: 10,
     // marginBottom: 30,
     width: "85%",
     borderRadius: 30,
