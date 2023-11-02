@@ -48,6 +48,7 @@ const Learn: React.FC<Props> = ({ navigation, route }) => {
       edges={["top", "left", "right"]}
     >
       <CompostHeader
+        containerStyle={{backgroundColor: Colors.white}}
         leftAction={<MenuIconHeader onPress={() => handleNavigation()} />}
         rightAction={<SproutsCounterHeader onPress={handleSprouts} />}
       />
