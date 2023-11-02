@@ -100,8 +100,8 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
   const [actionWidth] = useState(new Animated.Value(233));
   const [filteredData, setFilteredData] = useState([]);
   const [impactList, setImpactList] = useState(0);
-  const { updateSprouts } = useSprouts();
-  const { checkCompostTooltip, currentNeighborhood, totalActionWeeks } =
+  const { updateSprouts, } = useSprouts();
+  const { checkCompostTooltip, currentNeighborhood, totalActionWeeks, updateImpact } =
     useUserSettings();
   const appState = useRef(AppState.currentState);
 
@@ -431,7 +431,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
   };
 
   const scrollToItem = (itemIndex: number) => {
-    const items = getTabs();
+    const items = getTabs(currentNeighborhood);
     const ITEM_WIDTH = Dimensions.get("window").width / items.length;
     if (scrollTabsRef.current) {
       const xOffset = itemIndex * ITEM_WIDTH; // Calculate the offset based on your item width
@@ -458,6 +458,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
 
     setMeTabModal(true);
     handleItemClick(0);
+    updateImpact();
   };
 
   const getTabs = useCallback((userNeighborhood: string) => {
