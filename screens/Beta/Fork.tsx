@@ -17,11 +17,11 @@ const Fork: React.FC<Props> = ({ navigation }) => {
 
   const handleSomtimes = () => {
     analyticsService.setMxpanelUserProfile({
-      already_composting: "sometimes",
+      composter: "sometimes",
     });
     if (loggedInUserId) {
       analyticsService.setCioUserProfile(loggedInUserId, {
-        already_composting: "sometimes",
+        composter: "sometimes",
       });
     }
     analyticsService.track({
@@ -34,11 +34,11 @@ const Fork: React.FC<Props> = ({ navigation }) => {
 
   const handleNo = () => {
     analyticsService.setMxpanelUserProfile({
-      already_composting: "no",
+      composter: "no",
     });
     if (loggedInUserId) {
       analyticsService.setCioUserProfile(loggedInUserId, {
-        already_composting: "no",
+        composter: "no",
       });
     }
     analyticsService.track({
@@ -51,11 +51,11 @@ const Fork: React.FC<Props> = ({ navigation }) => {
 
   const handleYes = () => {
     analyticsService.setMxpanelUserProfile({
-      already_composting: "yes",
+      composter: "yes",
     });
     if (loggedInUserId) {
       analyticsService.setCioUserProfile(loggedInUserId, {
-        already_composting: true,
+        composter: "yes",
       });
     }
     analyticsService.track({
