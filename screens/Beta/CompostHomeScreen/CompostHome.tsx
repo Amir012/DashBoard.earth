@@ -68,6 +68,7 @@ import CompostMemberAvatars from "components/CompostMemberAvatars";
 import Typography from "constants/Typography";
 import { storageService } from "services/storage";
 import Config from "react-native-config";
+import { sharingService } from "services/sharing";
 
 interface Props {
   navigation: any;
@@ -806,6 +807,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
         </View>
       )}
       <CompostImpactModal
+        userActionWeek={impactList}
         hide={closeCompostImpactModal}
         isVisible={meTabModal}
         onButtonPress={(value: any) => {

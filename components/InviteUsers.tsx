@@ -2,7 +2,6 @@ import React from "react";
 import { View, Text, TouchableOpacity, StyleSheet, Image } from "react-native";
 
 import Colors from "constants/Colors";
-import CompostMemberAvatars from "./CompostMemberAvatars";
 import { branchService } from "services/branch";
 import { useRecoilValue } from "recoil";
 import { LoggedInUserId } from "services/state";
