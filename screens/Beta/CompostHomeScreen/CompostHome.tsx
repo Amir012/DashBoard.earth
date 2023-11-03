@@ -9,17 +9,18 @@ import {
   Dimensions,
   BackHandler,
   AppState,
+  ScrollView,
 } from "react-native";
-import { ScrollView } from "native-base";
 import { SafeAreaView } from "react-native-safe-area-context";
 import * as Notifications from "expo-notifications";
 import { styles } from "./styles";
-import { useRecoilValue } from "recoil";
+import { useRecoilValue, useSetRecoilState } from "recoil";
 import { LanguageTranslation } from "utils/LanguageData";
 import {
   LanguageData,
   LoggedInUserEmail,
   LoggedInUserId,
+  setDefaultTabKey,
 } from "services/state";
 import CompostHeader from "components/CompostHeader";
 import Colors from "constants/Colors";
@@ -68,7 +69,6 @@ import CompostMemberAvatars from "components/CompostMemberAvatars";
 import Typography from "constants/Typography";
 import { storageService } from "services/storage";
 import Config from "react-native-config";
-import { sharingService } from "services/sharing";
 
 interface Props {
   navigation: any;
@@ -84,9 +84,19 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const scrollTabsRef = useRef<ScrollView>(null);
   const [notificationModal, setNotificationModal] = useState(false);
+  const getDefaultTab = useRecoilValue(setDefaultTabKey);
+  const setDefaultTab = useSetRecoilState(setDefaultTabKey);
   const scrollRef = useRef();
   useScrollToTop(scrollRef);
-  
+
+  useEffect(() => {
+    if (getDefaultTab) {
+      setDefaultTab(false);
+      setSelectedItem(0);
+      scrollToItem(0);
+    }
+  }, [getDefaultTab]);
+
   const [createCompostUserActionWeek] = useMutation(
     CREATE_COMPOST_USER_ACTION_WEEK
   );
@@ -101,9 +111,13 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
   const [actionWidth] = useState(new Animated.Value(233));
   const [filteredData, setFilteredData] = useState([]);
   const [impactList, setImpactList] = useState(0);
-  const { updateSprouts, } = useSprouts();
-  const { checkCompostTooltip, currentNeighborhood, totalActionWeeks, updateImpact } =
-    useUserSettings();
+  const { updateSprouts } = useSprouts();
+  const {
+    checkCompostTooltip,
+    currentNeighborhood,
+    totalActionWeeks,
+    updateImpact,
+  } = useUserSettings();
   const appState = useRef(AppState.currentState);
 
   const [getCompostTrackList, { data: compostTrack }] = useLazyQuery(
@@ -736,11 +750,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
         <View style={{ flex: 1 }}>
           <CompostHeader
             leftAction={<MenuIconHeader onPress={handleNavigation} />}
-            rightAction={
-              <SproutsCounterHeader
-                onPress={handleSprouts}
-              />
-            }
+            rightAction={<SproutsCounterHeader onPress={handleSprouts} />}
           />
           <ScrollView
             style={styles.mainScrollView}

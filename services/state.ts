@@ -142,7 +142,7 @@ export const BranchParamsList = atom({
 });
 
 export const userActionState = atom({
-  key: true,
+  key: "actionState",
   default: {},
 });
 
@@ -154,6 +154,11 @@ export const PartnerData = atom({
 export const LanguageData = atom({
   key: "LanguageVariables",
   default: {},
+});
+
+export const setDefaultTabKey = atom({
+  key: "tabKey",
+  default: false,
 });
 
 export const UserInfo = atom({
