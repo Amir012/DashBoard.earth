@@ -19,7 +19,7 @@ const SelectNeighborhoodTab: React.FC = ({ }) => {
   const [keyboardVisible, setKeyboardVisible] = useState<boolean>(false);
 
   let keyboardDidHideListener: any = null;
-	let keyboardDidShowListener: any = null;
+  let keyboardDidShowListener: any = null;
 
   const handleSearch = (text: string) => {
     setSearchText(text);
@@ -36,22 +36,26 @@ const SelectNeighborhoodTab: React.FC = ({ }) => {
     setNeighborhoods(filtered);
   };
 
-
-	function keyboardDidHide(event: any) {
-			setKeyboardVisible(false);
-	}
-
-	function keyboardDidShow(event: any) {
-			setKeyboardHeight(event.endCoordinates.height);
-			setKeyboardVisible(true);
-	}
-
   useEffect(() => {
     filterNeighborhoods();
 
-    // Used to adjust the height of components when the keyboard is shown or hidden.
-		keyboardDidHideListener = Keyboard.addListener("keyboardDidHide", keyboardDidHide);
-		keyboardDidShowListener = Keyboard.addListener("keyboardDidShow", keyboardDidShow);
+    const keyboardDidShowListener = Keyboard.addListener(
+      "keyboardDidShow",
+      (event: any) => {
+        setKeyboardHeight(event.endCoordinates.height);
+        setKeyboardVisible(true);
+      }
+    );
+    const keyboardDidHideListener = Keyboard.addListener(
+      "keyboardDidHide",
+      () => {
+        setKeyboardVisible(false);
+      }
+    );
+    return () => {
+      keyboardDidHideListener.remove();
+      keyboardDidShowListener.remove();
+    };
   }, []);
 
   const onSelectNeighborhood = useCallback((selectedNeighborhood: Neighborhood) => {
@@ -92,7 +96,7 @@ const SelectNeighborhoodTab: React.FC = ({ }) => {
           </View>
         </View>
       </View>
-      <View style={[styles.neighborhoodList, { minHeight:  keyboardVisible ? keyboardHeight : 200 } ]}>
+      <View style={[styles.neighborhoodList, keyboardVisible ? { minHeight: 200 } : null]}>
         {neighborhoods?.length === 0 ? (
           <View
             style={styles.notFound}
@@ -119,6 +123,10 @@ const SelectNeighborhoodTab: React.FC = ({ }) => {
             )}
           />
         )}
+        {
+          keyboardVisible &&
+          <View style={{ height: keyboardHeight + 20 }} />
+        }
       </View>
     </View>
   );
