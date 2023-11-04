@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from "react";
-import { View, Text, TextInput, FlatList, StyleSheet } from "react-native";
+import { View, Text, TextInput, FlatList, StyleSheet, KeyboardAvoidingView, Platform, Keyboard } from "react-native";
 import MagnifyingGlass from "../../../../assets/svg/MagnifyingGlass.svg";
 
 import { useRecoilValue } from "recoil";
@@ -15,6 +15,11 @@ const SelectNeighborhoodTab: React.FC = ({ }) => {
   const [searchText, setSearchText] = useState("");
   const [neighborhoods, setNeighborhoods] = useState<Neighborhood[]>([]);
   const { updateCurrentNeighborhood } = useUserSettings();
+  const [keyboardHeight, setKeyboardHeight] = useState<number>(0);
+  const [keyboardVisible, setKeyboardVisible] = useState<boolean>(false);
+
+  let keyboardDidHideListener: any = null;
+	let keyboardDidShowListener: any = null;
 
   const handleSearch = (text: string) => {
     setSearchText(text);
@@ -31,8 +36,22 @@ const SelectNeighborhoodTab: React.FC = ({ }) => {
     setNeighborhoods(filtered);
   };
 
+
+	function keyboardDidHide(event: any) {
+			setKeyboardVisible(false);
+	}
+
+	function keyboardDidShow(event: any) {
+			setKeyboardHeight(event.endCoordinates.height);
+			setKeyboardVisible(true);
+	}
+
   useEffect(() => {
     filterNeighborhoods();
+
+    // Used to adjust the height of components when the keyboard is shown or hidden.
+		keyboardDidHideListener = Keyboard.addListener("keyboardDidHide", keyboardDidHide);
+		keyboardDidShowListener = Keyboard.addListener("keyboardDidShow", keyboardDidShow);
   }, []);
 
   const onSelectNeighborhood = useCallback((selectedNeighborhood: Neighborhood) => {
@@ -73,7 +92,7 @@ const SelectNeighborhoodTab: React.FC = ({ }) => {
           </View>
         </View>
       </View>
-      <View style={styles.neighborhoodList}>
+      <View style={[styles.neighborhoodList, { minHeight:  keyboardVisible ? keyboardHeight : 200 } ]}>
         {neighborhoods?.length === 0 ? (
           <View
             style={styles.notFound}
@@ -133,7 +152,6 @@ const styles = StyleSheet.create({
   neighborhoodList: {
     marginTop: 10,
     flex: 1,
-    minHeight: 200,
   },
   inputText: {
     color: "#253837",
