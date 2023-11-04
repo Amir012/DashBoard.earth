@@ -1,10 +1,10 @@
 import React, { useCallback, useEffect, useState } from "react";
-import { View, Text, TextInput, FlatList, StyleSheet, KeyboardAvoidingView, Platform, Keyboard } from "react-native";
+import { View, Text, TextInput, FlatList, StyleSheet, Keyboard } from "react-native";
 import MagnifyingGlass from "../../../../assets/svg/MagnifyingGlass.svg";
 
 import { useRecoilValue } from "recoil";
 import { LanguageTranslation } from "utils/LanguageData";
-import { LanguageData, LoggedInUserId } from "services/state";
+import { LanguageData } from "services/state";
 import { LA } from "components/Neighborhood";
 import { TouchableOpacity } from "react-native-gesture-handler";
 import { Neighborhood } from "types/userTypes";
@@ -17,9 +17,6 @@ const SelectNeighborhoodTab: React.FC = ({ }) => {
   const { updateCurrentNeighborhood } = useUserSettings();
   const [keyboardHeight, setKeyboardHeight] = useState<number>(0);
   const [keyboardVisible, setKeyboardVisible] = useState<boolean>(false);
-
-  let keyboardDidHideListener: any = null;
-  let keyboardDidShowListener: any = null;
 
   const handleSearch = (text: string) => {
     setSearchText(text);
