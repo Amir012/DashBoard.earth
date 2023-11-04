@@ -488,6 +488,14 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
     ];
   }, []);
 
+  const parseHeaderText = useCallback((text?: string) => {
+    if (!text) return text;
+
+    return text.length < 23
+      ? text
+      : `${text?.substring(0, 22)}...`;
+  }, []);
+
   const renderTabs = useCallback(
     (selectedItem: number, userNeighborhood: string) => {
       const items = getTabs(userNeighborhood);
@@ -511,6 +519,8 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
               ]}
             >
               <Text
+                numberOfLines={1}
+                ellipsizeMode="tail"
                 style={[
                   styles.itemText,
                   { opacity: selectedItem === item?.id ? 1 : 0.5 },
@@ -518,7 +528,9 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
               >
                 {item.translationText
                   ? LanguageTranslation(item.translationText, language)
-                  : item?.text ?? "Tab name missing"}
+                  : (
+                    parseHeaderText(item?.text)
+                  ) ?? "Tab name missing"}
               </Text>
             </TouchableOpacity>
           ))}
