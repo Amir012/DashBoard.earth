@@ -26,6 +26,7 @@ interface UserSettingsValue {
   reset: () => void;
   totalActionWeeks?: number;
   updateImpact: () => void;
+  removeCurrentNeighborhood: () => void;
 }
 
 const UserSettingsContext = React.createContext<UserSettingsValue>({
@@ -41,6 +42,7 @@ const UserSettingsContext = React.createContext<UserSettingsValue>({
   reset: () => { },
   totalActionWeeks: undefined,
   updateImpact: () => { },
+  removeCurrentNeighborhood: () => { },
 });
 
 const UserProvider: React.FC<PropsWithChildren> = ({ children }) => {
@@ -135,6 +137,24 @@ const UserProvider: React.FC<PropsWithChildren> = ({ children }) => {
     }
   }, [userNeighborhoodData]);
 
+  const removeCurrentNeighborhood = useCallback(async () => {
+    if (userNeighborhoodData?.getCurrentUser?.id) {
+      const settingId = userNeighborhoodData?.getCurrentUser?.userSetting?.id;
+      const userId = userNeighborhoodData?.getCurrentUser?.id;
+
+      await UpdateNeighborhoodSetting({
+        variables: {
+          location: null,
+          userId: userId,
+          id: settingId,
+          neighborhood: null,
+        },
+      });
+
+      setCurrentNeighborhood("");
+    }
+  }, [userNeighborhoodData]);
+
   const setFirstLaunchSetting = useCallback(async () => {
     const storedValue = await storageService.getCompostFirstLaunch();
     if (storedValue !== null && storedValue !== undefined) {
@@ -210,6 +230,7 @@ const UserProvider: React.FC<PropsWithChildren> = ({ children }) => {
         reset,
         totalActionWeeks,
         updateImpact,
+        removeCurrentNeighborhood,
       }}
     >
       {children}
