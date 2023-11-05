@@ -40,20 +40,6 @@ export default () => ({
           }
         ],
       [
-        "react-native-fbsdk-next",
-        {
-          appID: "502763768214419",
-          clientToken: "6a09f0ce6765a7be2361556c64d5b13e",
-          displayName: "Dashboard-Earth",
-          scheme: "fb502763768214419",
-          advertiserIDCollectionEnabled: false,
-          autoLogAppEventsEnabled: false,
-          isAutoInitEnabled: true,
-          iosUserTrackingPermission:
-            "This identifier will be used to deliver personalized ads to you.",
-        },
-      ],      
-      [
         "expo-build-properties",
         {
           "android": {
@@ -109,10 +95,6 @@ export default () => ({
       bundleIdentifier: "com.dbe.dashboardearth",
       buildNumber: "1",
       infoPlist: {
-        FacebookAppID: "502763768214419",
-        FacebookClientToken: "6a09f0ce6765a7be2361556c64d5b13e",
-        FacebookDisplayName: "Dashboard-Earth",
-        CFBundleURLSchemes: ["fb502763768214419"],
         UIBackgroundModes: ["remote-notification"],
         NSCameraUsageDescription:
           "Allow access to your camera so that you can upload a profile picture or submit photos to demonstrate positive actions you have taken in the app.",

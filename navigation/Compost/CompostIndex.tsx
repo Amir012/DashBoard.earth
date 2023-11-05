@@ -2,7 +2,7 @@ import React from "react";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import Colors from "constants/Colors";
-import { useRecoilValue } from "recoil";
+import { useRecoilValue, useSetRecoilState } from "recoil";
 import { BottomTabParamList } from "../tabs/types";
 import HomeIcon from "../../assets/svg/HomeBeta.svg";
 import HomeInProgress from "../../assets/svg/HomeIcon.svg";
@@ -10,25 +10,21 @@ import Leaf from "../../assets/svg/Leaf.svg";
 import Trophy from "../../assets/svg/Reward.svg";
 import RewardSelected from "../../assets/svg/RewardSelected.svg";
 import { LanguageTranslation } from "utils/LanguageData";
-import { LanguageData, LoggedInUserId } from "services/state";
-import { StyleSheet, Text, View, Dimensions } from "react-native";
+import { LanguageData, LoggedInUserId, setDefaultTabKey } from "services/state";
+import { StyleSheet, Text } from "react-native";
 import SelectedLeaf from "../../assets/svg/SelectedLeaf.svg";
 import Typography from "constants/Typography";
-import { openUrlWithBrowser } from "utils/url";
-import { learnURI } from "services/links";
 import { analyticsService } from "services/analytics";
 import DashboardNavigator from "./tab/dashboard";
 import RewardNavigator from "./tab/Reward";
-import CompostAction from "screens/Beta/CompostHomeScreen/Component/CompostAction";
-import CompostTooltip from "components/CompostTooltip";
 import CompostActionTooltip from "components/CompostActionTooltip";
 import { useUserSettings } from "context/UserProvider";
-import WebView from "react-native-webview";
 import LearnNavigator from "./tab/Learn";
 const BottomTab = createBottomTabNavigator<BottomTabParamList>();
 
 export default function CompostBottomTabNavigator() {
   const language = useRecoilValue(LanguageData);
+  const setDefaultTab = useSetRecoilState(setDefaultTabKey);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const { showCompostTooltip, setFirstLaunchCompleted } = useUserSettings();
 
@@ -66,6 +62,7 @@ export default function CompostBottomTabNavigator() {
           component={DashboardNavigator}
           listeners={({ navigation }) => ({
             tabPress: () => {
+              setDefaultTab(true);
               navigation.navigate("CompostHome");
             },
           })}

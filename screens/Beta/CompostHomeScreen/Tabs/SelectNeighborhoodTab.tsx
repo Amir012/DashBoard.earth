@@ -1,10 +1,10 @@
 import React, { useCallback, useEffect, useState } from "react";
-import { View, Text, TextInput, FlatList, StyleSheet } from "react-native";
+import { View, Text, TextInput, FlatList, StyleSheet, Keyboard } from "react-native";
 import MagnifyingGlass from "../../../../assets/svg/MagnifyingGlass.svg";
 
 import { useRecoilValue } from "recoil";
 import { LanguageTranslation } from "utils/LanguageData";
-import { LanguageData, LoggedInUserId } from "services/state";
+import { LanguageData } from "services/state";
 import { LA } from "components/Neighborhood";
 import { TouchableOpacity } from "react-native-gesture-handler";
 import { Neighborhood } from "types/userTypes";
@@ -15,6 +15,8 @@ const SelectNeighborhoodTab: React.FC = ({ }) => {
   const [searchText, setSearchText] = useState("");
   const [neighborhoods, setNeighborhoods] = useState<Neighborhood[]>([]);
   const { updateCurrentNeighborhood } = useUserSettings();
+  const [keyboardHeight, setKeyboardHeight] = useState<number>(0);
+  const [keyboardVisible, setKeyboardVisible] = useState<boolean>(false);
 
   const handleSearch = (text: string) => {
     setSearchText(text);
@@ -33,6 +35,24 @@ const SelectNeighborhoodTab: React.FC = ({ }) => {
 
   useEffect(() => {
     filterNeighborhoods();
+
+    const keyboardDidShowListener = Keyboard.addListener(
+      "keyboardDidShow",
+      (event: any) => {
+        setKeyboardHeight(event.endCoordinates.height);
+        setKeyboardVisible(true);
+      }
+    );
+    const keyboardDidHideListener = Keyboard.addListener(
+      "keyboardDidHide",
+      () => {
+        setKeyboardVisible(false);
+      }
+    );
+    return () => {
+      keyboardDidHideListener.remove();
+      keyboardDidShowListener.remove();
+    };
   }, []);
 
   const onSelectNeighborhood = useCallback((selectedNeighborhood: Neighborhood) => {
@@ -73,7 +93,7 @@ const SelectNeighborhoodTab: React.FC = ({ }) => {
           </View>
         </View>
       </View>
-      <View style={styles.neighborhoodList}>
+      <View style={[styles.neighborhoodList, keyboardVisible ? { minHeight: 200 } : null]}>
         {neighborhoods?.length === 0 ? (
           <View
             style={styles.notFound}
@@ -100,6 +120,10 @@ const SelectNeighborhoodTab: React.FC = ({ }) => {
             )}
           />
         )}
+        {
+          keyboardVisible &&
+          <View style={{ height: keyboardHeight + 20 }} />
+        }
       </View>
     </View>
   );
@@ -133,7 +157,6 @@ const styles = StyleSheet.create({
   neighborhoodList: {
     marginTop: 10,
     flex: 1,
-    minHeight: 200,
   },
   inputText: {
     color: "#253837",

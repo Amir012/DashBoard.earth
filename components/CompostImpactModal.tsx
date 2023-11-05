@@ -1,51 +1,86 @@
 import { StyleSheet, Text, TouchableOpacity, View, Image } from "react-native";
-import React from "react";
+import React, { useCallback } from "react";
 import Typography from "constants/Typography";
 import Colors from "constants/Colors";
 import Modal from "react-native-modal";
 import { LanguageTranslation } from "utils/LanguageData";
-import {  useRecoilValue } from "recoil";
+import { useRecoilValue } from "recoil";
 import { LanguageData } from "services/state";
+import ShareCircle from "assets/svg/ShareCircle.svg";
 
 import Plant from "../assets/svg/PottedPlant.svg";
+import { useQuery } from "@apollo/client";
+import { GET_IMPACT_BY_TAG } from "modules/Objects";
+import { getDataTags } from "utils/impact";
+import { sharingService } from "services/sharing";
+import { imageUrlToBase64 } from "utils/image";
+
 interface Props {
   isVisible: any;
   hide: any;
-  onButtonPress:any;
+  userActionWeek: number;
+  onButtonPress: (value: any) => void;
 }
 const CompostImpactModal: React.FC<Props> = ({
   isVisible,
   hide,
-  onButtonPress
+  userActionWeek,
+  onButtonPress,
 }) => {
+  const dataTags = getDataTags(userActionWeek);
   const language = useRecoilValue(LanguageData);
+  const { data: impactData } = useQuery(GET_IMPACT_BY_TAG, {
+    variables: { tags: dataTags ?? [] },
+    fetchPolicy: "no-cache",
+  });
+
+  const onSharePress = useCallback(async () => {
+    if (impactData && impactData?.impacts?.nodes?.length > 0) {
+      const impact = impactData?.impacts?.nodes[0];
+      const response = await imageUrlToBase64(impact?.image?.url);
+      sharingService.share(response, impact?.name, impact?.description);
+    }
+  }, [impactData]);
 
   return (
     <Modal
       hasBackdrop={false}
       isVisible={isVisible}
       onBackdropPress={hide}
-      style={{ justifyContent: "flex-end", margin: 0, backgroundColor:'#25383788' }}
+      style={{ justifyContent: "flex-end", margin: 0, backgroundColor: '#25383788' }}
     >
       <View style={styles.container}>
-        <Image
-          style={styles.image}
-          source={require("../assets/images/eco-recycle_360.gif")}
-          resizeMode={"contain"}
-        />
-        <Text style={styles.textHeading}>
-          {LanguageTranslation("REWARDS_SHEET_HEADER", language)}
-        </Text>
+        <View>
+          <Image
+            style={styles.image}
+            source={require("../assets/images/eco-recycle_360.gif")}
+            resizeMode={"contain"}
+          />
+        </View>
+        <View>
+          <Text style={styles.textHeading}>
+            {LanguageTranslation("REWARDS_SHEET_HEADER", language)}
+          </Text>
+        </View>
         <View style={styles.spout_view}>
           <Plant />
           <Text style={styles.sprout_text}>
             {LanguageTranslation("REWARDS_SHEET_POINT_EARNED", language)}
           </Text>
         </View>
-        <Text style={styles.text}>{LanguageTranslation("REWARDS_SHEET_BODY",language)}</Text>
-        <TouchableOpacity style={styles.button_view} onPress={()=> onButtonPress(true)}>
-          <Text style={styles.modal_button}>{LanguageTranslation("REWARDS_SHEET_CTA",language)}</Text>
-        </TouchableOpacity>
+        <View>
+          <Text style={styles.text}>{LanguageTranslation("REWARDS_SHEET_BODY", language)}</Text>
+        </View>
+        <View style={styles.actions}>
+          <TouchableOpacity style={styles.button_view} onPress={() => onButtonPress(true)}>
+            <Text style={styles.modal_button}>{LanguageTranslation("REWARDS_SHEET_CTA", language)}</Text>
+          </TouchableOpacity>
+          {
+            impactData ? <TouchableOpacity onPress={onSharePress} style={styles.share}>
+              <ShareCircle />
+            </TouchableOpacity> : null
+          }
+        </View>
       </View>
     </Modal>
   );
@@ -54,40 +89,43 @@ const CompostImpactModal: React.FC<Props> = ({
 export default CompostImpactModal;
 
 const styles = StyleSheet.create({
-  container:{
+  share: {paddingLeft: 11 ,  },
+  actions: {flexDirection: 'row',
+     paddingBottom: 50 ,  },
+  container: {
     backgroundColor: "white",
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
     alignItems: "center",
-    paddingTop:"5%",
+    paddingTop: 13,
     padding: 16,
+    paddingHorizontal: 32,
   },
-  image:{
+  image: {
     height: 170,
     width: 160,
-    marginBottom:20 
+    marginBottom: 20
   },
-  textHeading:{ 
+  textHeading: {
     ...Typography.Nice_work,
-    color:Colors.primaryGround900 
+    color: Colors.primaryGround900
   },
   title: {
     color: Colors.warmNeutralGround,
     ...Typography.Notifications,
     textAlign: "center",
-    paddingHorizontal: 15,
     marginHorizontal: 20,
   },
-  text:{
-    textAlign:'center',
-    marginBottom: '32%',
-    marginTop: '9%',
-    width:"90%",
+  text: {
+    textAlign: 'center',
+    paddingTop: 32,
+    paddingBottom: 40,
+    paddingHorizontal: 4,
     ...Typography.gilroy_medium,
-    color:Colors.primaryGround900
+    color: Colors.primaryGround900
   },
   spout_view: {
-    marginTop:"3%",
+    marginTop: "3%",
     flexDirection: "row",
     width: 114,
     height: 34,
@@ -97,24 +135,22 @@ const styles = StyleSheet.create({
     borderColor: "#EEEFEF",
     alignItems: "center",
   },
-  button_view:{
-    justifyContent:'center',
-    position:'absolute',
-    bottom: "8%",
-    width:"90%",
+  button_view: {
+    flex: 1,
     ...Typography.gilroy_medium,
-    backgroundColor:Colors.primaryGround900,
-    height:56,
-    borderRadius:100,
-    alignItems:'center'
+    backgroundColor: Colors.primaryGround900,
+    height: 56,
+    borderRadius: 100,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
-  modal_button:{
-    color:Colors.white,
+  modal_button: {
+    color: Colors.white,
     ...Typography.Actiontitles
   },
-  sprout_text:{
+  sprout_text: {
     ...Typography.sprout_Text,
-    color:Colors.primaryGround900,  
-    marginLeft:6
+    color: Colors.primaryGround900,
+    marginLeft: 6
   }
 });

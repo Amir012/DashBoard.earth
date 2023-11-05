@@ -25,6 +25,8 @@ interface UserSettingsValue {
   currentNeighborhood: string;
   reset: () => void;
   totalActionWeeks?: number;
+  updateImpact: () => void;
+  removeCurrentNeighborhood: () => void;
 }
 
 const UserSettingsContext = React.createContext<UserSettingsValue>({
@@ -39,6 +41,8 @@ const UserSettingsContext = React.createContext<UserSettingsValue>({
   currentNeighborhood: "",
   reset: () => { },
   totalActionWeeks: undefined,
+  updateImpact: () => { },
+  removeCurrentNeighborhood: () => { },
 });
 
 const UserProvider: React.FC<PropsWithChildren> = ({ children }) => {
@@ -62,8 +66,6 @@ const UserProvider: React.FC<PropsWithChildren> = ({ children }) => {
     fetchPolicy: "no-cache",
   });
 
-  console.log(`actionWeekData ${actionWeekData} error ${error}`);
-
   const [UpdateTimezoneSetting] = useMutation(UPDATE_USER_SETTINGS_TIMEZONE);
   const [UpdateNeighborhoodSetting] = useMutation<unknown>(
     UPDATE_USER_SETTINGS_NEIGHBORHOOD
@@ -86,12 +88,20 @@ const UserProvider: React.FC<PropsWithChildren> = ({ children }) => {
     setFirstLaunchSetting();
   }, []);
 
-  useEffect(() => {
+  const updateImpact = useCallback(async () => {
     if (userNeighborhoodData?.getCurrentUser?.userSetting?.neighbourhood) {
       getTotalActionWeeks({
         variables: {
           neighbourhood: userNeighborhoodData?.getCurrentUser?.userSetting?.neighbourhood,
-      }});
+        }
+      });
+    }
+  }, [userNeighborhoodData]);
+
+  useEffect(() => {
+    updateImpact();
+
+    if (userNeighborhoodData?.getCurrentUser?.userSetting?.neighbourhood) {
       setCurrentNeighborhood(userNeighborhoodData?.getCurrentUser?.userSetting?.neighbourhood);
     } else if (currentNeighborhood) {
       setCurrentNeighborhood("");
@@ -124,6 +134,24 @@ const UserProvider: React.FC<PropsWithChildren> = ({ children }) => {
       });
 
       setCurrentNeighborhood(neighborhood.neighborhood);
+    }
+  }, [userNeighborhoodData]);
+
+  const removeCurrentNeighborhood = useCallback(async () => {
+    if (userNeighborhoodData?.getCurrentUser?.id) {
+      const settingId = userNeighborhoodData?.getCurrentUser?.userSetting?.id;
+      const userId = userNeighborhoodData?.getCurrentUser?.id;
+
+      await UpdateNeighborhoodSetting({
+        variables: {
+          location: null,
+          userId: userId,
+          id: settingId,
+          neighborhood: null,
+        },
+      });
+
+      setCurrentNeighborhood("");
     }
   }, [userNeighborhoodData]);
 
@@ -201,6 +229,8 @@ const UserProvider: React.FC<PropsWithChildren> = ({ children }) => {
         currentNeighborhood,
         reset,
         totalActionWeeks,
+        updateImpact,
+        removeCurrentNeighborhood,
       }}
     >
       {children}

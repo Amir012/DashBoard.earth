@@ -9,17 +9,18 @@ import {
   Dimensions,
   BackHandler,
   AppState,
+  ScrollView,
 } from "react-native";
-import { ScrollView } from "native-base";
 import { SafeAreaView } from "react-native-safe-area-context";
 import * as Notifications from "expo-notifications";
 import { styles } from "./styles";
-import { useRecoilValue } from "recoil";
+import { useRecoilValue, useSetRecoilState } from "recoil";
 import { LanguageTranslation } from "utils/LanguageData";
 import {
   LanguageData,
   LoggedInUserEmail,
   LoggedInUserId,
+  setDefaultTabKey,
 } from "services/state";
 import CompostHeader from "components/CompostHeader";
 import Colors from "constants/Colors";
@@ -83,9 +84,19 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const scrollTabsRef = useRef<ScrollView>(null);
   const [notificationModal, setNotificationModal] = useState(false);
+  const getDefaultTab = useRecoilValue(setDefaultTabKey);
+  const setDefaultTab = useSetRecoilState(setDefaultTabKey);
   const scrollRef = useRef();
   useScrollToTop(scrollRef);
-  
+
+  useEffect(() => {
+    if (getDefaultTab) {
+      setDefaultTab(false);
+      setSelectedItem(0);
+      scrollToItem(0);
+    }
+  }, [getDefaultTab]);
+
   const [createCompostUserActionWeek] = useMutation(
     CREATE_COMPOST_USER_ACTION_WEEK
   );
@@ -101,8 +112,12 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
   const [filteredData, setFilteredData] = useState([]);
   const [impactList, setImpactList] = useState(0);
   const { updateSprouts } = useSprouts();
-  const { checkCompostTooltip, currentNeighborhood, totalActionWeeks } =
-    useUserSettings();
+  const {
+    checkCompostTooltip,
+    currentNeighborhood,
+    totalActionWeeks,
+    updateImpact,
+  } = useUserSettings();
   const appState = useRef(AppState.currentState);
 
   const [getCompostTrackList, { data: compostTrack }] = useLazyQuery(
@@ -431,7 +446,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
   };
 
   const scrollToItem = (itemIndex: number) => {
-    const items = getTabs();
+    const items = getTabs(currentNeighborhood);
     const ITEM_WIDTH = Dimensions.get("window").width / items.length;
     if (scrollTabsRef.current) {
       const xOffset = itemIndex * ITEM_WIDTH; // Calculate the offset based on your item width
@@ -458,6 +473,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
 
     setMeTabModal(true);
     handleItemClick(0);
+    updateImpact();
   };
 
   const getTabs = useCallback((userNeighborhood: string) => {
@@ -470,6 +486,14 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
       neighborhoodTab,
       { id: 2, translationText: "HOME_LA_TAB" },
     ];
+  }, []);
+
+  const parseHeaderText = useCallback((text?: string) => {
+    if (!text) return text;
+
+    return text.length < 23
+      ? text
+      : `${text?.substring(0, 22)}...`;
   }, []);
 
   const renderTabs = useCallback(
@@ -495,6 +519,8 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
               ]}
             >
               <Text
+                numberOfLines={1}
+                ellipsizeMode="tail"
                 style={[
                   styles.itemText,
                   { opacity: selectedItem === item?.id ? 1 : 0.5 },
@@ -502,7 +528,9 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
               >
                 {item.translationText
                   ? LanguageTranslation(item.translationText, language)
-                  : item?.text ?? "Tab name missing"}
+                  : (
+                    parseHeaderText(item?.text)
+                  ) ?? "Tab name missing"}
               </Text>
             </TouchableOpacity>
           ))}
@@ -734,11 +762,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
         <View style={{ flex: 1 }}>
           <CompostHeader
             leftAction={<MenuIconHeader onPress={handleNavigation} />}
-            rightAction={
-              <SproutsCounterHeader
-                onPress={handleSprouts}
-              />
-            }
+            rightAction={<SproutsCounterHeader onPress={handleSprouts} />}
           />
           <ScrollView
             style={styles.mainScrollView}
@@ -805,6 +829,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
         </View>
       )}
       <CompostImpactModal
+        userActionWeek={impactList}
         hide={closeCompostImpactModal}
         isVisible={meTabModal}
         onButtonPress={(value: any) => {

@@ -13,15 +13,25 @@ interface Props {
   userActionWeek: number | undefined;
 }
 
+const MVP_NEIGHBORHOOD_1_TAG = "cmvp-nabiuorhood-1";
+const MVP_NEIGHBORHOOD_2_TAG = "cmvp-nabiuorhood-2";
+const tags = [MVP_NEIGHBORHOOD_2_TAG, MVP_NEIGHBORHOOD_1_TAG];
+
 const NeighborhoodTab: React.FC<Props> = ({ userActionWeek = 0 }) => {
   const language = useRecoilValue(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const { data: impactData } = useQuery(GET_IMPACT_BY_TAG, {
-    variables: { tags: ["cmvp-nabiuorhood-1", "cmvp-nabiuorhood-2"] },
+    variables: { tags: tags },
     fetchPolicy: "no-cache",
   });
 
-  const impacts = impactData?.impacts?.nodes;
+  const impacts = tags.map((tag) => {
+    const impact = impactData?.impacts?.nodes.find(
+      (impact: any) => impact?.dataTags?.includes(tag)
+    );
+
+    return impact;
+  });
 
   const onInvitePress = () => {
     analyticsService.track({
