@@ -15,7 +15,7 @@ interface Props {
 
 const MVP_NEIGHBORHOOD_1_TAG = "cmvp-nabiuorhood-1";
 const MVP_NEIGHBORHOOD_2_TAG = "cmvp-nabiuorhood-2";
-const tags = [MVP_NEIGHBORHOOD_2_TAG, MVP_NEIGHBORHOOD_1_TAG];
+const tags = [MVP_NEIGHBORHOOD_1_TAG, MVP_NEIGHBORHOOD_2_TAG];
 
 const NeighborhoodTab: React.FC<Props> = ({ userActionWeek = 0 }) => {
   const language = useRecoilValue(LanguageData);
