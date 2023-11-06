@@ -48,14 +48,40 @@ const Learn: React.FC<Props> = ({ navigation, route }) => {
       edges={["top", "left", "right"]}
     >
       <CompostHeader
-        containerStyle={{backgroundColor: Colors.white}}
+        containerStyle={{ backgroundColor: Colors.white }}
         leftAction={<MenuIconHeader onPress={() => handleNavigation()} />}
         rightAction={<SproutsCounterHeader onPress={handleSprouts} />}
       />
       <View style={styles.container}>
+        <View style={styles.refreshStyle}>
+          <TouchableOpacity onPress={() => WebViewRef && WebViewRef.goBack()}>
+            <MaterialCommunityIcons
+              style={[styles.padding, { paddingLeft: 25 }]}
+              name="arrow-left"
+              size={24}
+              color={Colors.white}
+            />
+          </TouchableOpacity>
+          <TouchableOpacity onPress={() => WebViewRef && WebViewRef.reload()}>
+            <MaterialCommunityIcons
+              style={styles.padding}
+              name="reload"
+              size={24}
+              color={Colors.white}
+            />
+          </TouchableOpacity>
+          <TouchableOpacity onPress={() => WebViewRef && WebViewRef.goForward()}>
+            <MaterialCommunityIcons
+              style={styles.padding}
+              name="arrow-right"
+              size={24}
+              color={Colors.white}
+            />
+          </TouchableOpacity>
+        </View>
         {loading && (
           <ActivityIndicator
-            style={{ flex: 1, height: "100%", alignSelf:'center', position: 'absolute', zIndex: 1 }}
+            style={{ flex: 1, height: "100%", alignSelf: 'center', position: 'absolute', zIndex: 1 }}
             color={Colors.learnBlack}
           />
         )}
@@ -69,32 +95,6 @@ const Learn: React.FC<Props> = ({ navigation, route }) => {
           domStorageEnabled={true}
           allowFileAccess={false}
         />
-      </View>
-      <View style={styles.refreshStyle}>
-        <TouchableOpacity onPress={() => WebViewRef && WebViewRef.goBack()}>
-          <MaterialCommunityIcons
-            style={[styles.padding, { paddingLeft: 25 }]}
-            name="arrow-left"
-            size={24}
-            color={Colors.white}
-          />
-        </TouchableOpacity>
-        <TouchableOpacity onPress={() => WebViewRef && WebViewRef.goForward()}>
-          <MaterialCommunityIcons
-            style={styles.padding}
-            name="arrow-right"
-            size={24}
-            color={Colors.white}
-          />
-        </TouchableOpacity>
-        <TouchableOpacity onPress={() => WebViewRef && WebViewRef.reload()}>
-          <MaterialCommunityIcons
-            style={styles.padding}
-            name="reload"
-            size={24}
-            color={Colors.white}
-          />
-        </TouchableOpacity>
       </View>
     </SafeAreaView>
   );
