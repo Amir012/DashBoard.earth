@@ -724,11 +724,6 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
 
   useFocusEffect(
     React.useCallback(() => {
-      handleItemClick(0);
-      scrollRef.current?.scrollTo({
-        y: 0,
-        animated: true,
-      });
       const onBackPress = () => {
         return true;
       };
