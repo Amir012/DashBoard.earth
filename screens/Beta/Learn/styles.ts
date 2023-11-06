@@ -4,7 +4,8 @@ import { StyleSheet } from "react-native";
 export const styles = StyleSheet.create({
   refreshStyle:{
     flexDirection: "row",
-    backgroundColor: Colors.learnBlack,
+    justifyContent: "space-between",
+    backgroundColor: "#029485",
     height: 40,
     alignItems: "center",
     width: "100%",
