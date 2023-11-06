@@ -724,11 +724,6 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
 
   useFocusEffect(
     React.useCallback(() => {
-      handleItemClick(0);
-      scrollRef.current?.scrollTo({
-        y: 0,
-        animated: true,
-      });
       const onBackPress = () => {
         return true;
       };
@@ -835,6 +830,12 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
         onButtonPress={(value: any) => {
           setCompostComplete(value);
           setMeTabModal(false);
+          handleItemClick(0);
+          scrollRef.current?.scrollTo({
+            y: 0,
+            animated: true,
+          });
+    
         }}
       />
       <LogoutModal
