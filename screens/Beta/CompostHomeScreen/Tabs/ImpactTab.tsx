@@ -5,11 +5,12 @@ import React, { useCallback, useState } from "react";
 import { View, StyleSheet, Image, TouchableOpacity, ImageBackground } from "react-native";
 import { useRecoilValue } from "recoil";
 import { analyticsService } from "services/analytics";
-import { LoggedInUserId } from "services/state";
+import { LanguageData, LoggedInUserId } from "services/state";
 import { getDataTags } from "utils/impact";
 import Share from "assets/svg/Share.svg";
 import { imageUrlToBase64 } from "utils/image";
 import { sharingService } from "services/sharing";
+import { LanguageTranslation } from "utils/LanguageData";
 
 interface Props {
   userActionWeek: number;
@@ -20,6 +21,7 @@ const ImpactTab: React.FC<Props> = ({ userActionWeek }) => {
   const [ActionModal, setActionModal] = useState(false);
   const [selectedImpact, setSelectedImpact] = useState("");
   const loggedInUserId = useRecoilValue(LoggedInUserId);
+  const language = useRecoilValue(LanguageData);
   const { data: impactData } = useQuery(GET_IMPACT_BY_TAG, {
     variables: { tags: dataTags ?? [] },
     fetchPolicy: "no-cache",
@@ -43,7 +45,8 @@ const ImpactTab: React.FC<Props> = ({ userActionWeek }) => {
   const onShare = useCallback(async (impact: any) => {
     if (impact) {
       const response = await imageUrlToBase64(impact?.image?.url);
-      sharingService.share(response, impact?.name, impact?.description);
+      const description = LanguageTranslation("MVP_IMPACT_SHARE", language);
+      sharingService.share(response, description, description);
     }
   }, [impactData]);
 
@@ -58,7 +61,7 @@ const ImpactTab: React.FC<Props> = ({ userActionWeek }) => {
             >
               <ImageBackground
                 source={{
-                  uri: impact?.image?.url,
+                  uri: impact?.pureImage ? impact?.pureImage?.url : impact?.image?.url,
                 }}
                 style={styles.image}
               />

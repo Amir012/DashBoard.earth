@@ -357,6 +357,7 @@ query getImpactsByTag($tags: [String!]) {
       richDescription
       description
       impactUnitValue
+      pureImage
     }
   }
 }`;
