@@ -117,6 +117,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
     currentNeighborhood,
     totalActionWeeks,
     updateImpact,
+    getUserNeighborhoodData,
   } = useUserSettings();
   const appState = useRef(AppState.currentState);
 
@@ -148,6 +149,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
   };
 
   useEffect(() => {
+    getUserNeighborhoodData();
     callCompostTrack();
   }, []);
 
