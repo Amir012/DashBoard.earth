@@ -68,7 +68,7 @@ import {
 } from "react-native-fbsdk-next";
 import { EsTermsURI, termsURI } from "services/links";
 import { AppsFlyer } from "constants/AppsFlyer";
-import { analyticsService } from "services/analytics";
+import { analytics, analyticsService } from "services/analytics";
 import { useUserSettings } from "context/UserProvider";
 import { callBranchWithoutVariable } from "utils/Branch";
 import CustomHeader from "./Component/HeaderComponent";
@@ -276,6 +276,8 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
         if (socialLoginResponse) {
           getCompostTrackFun(userId);
         }
+        analytics.identify(userId);
+        analytics.alias("create_alias", userId);
         await storageService.setAccessToken(accessToken);
         await storageService.setUserId(userId);
         await AsyncStorage.setItem("USER_EMAIL", email);
@@ -305,7 +307,7 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
           loginResponse?.login?.apiToken ||
           loginResponse?.loginSocial?.apiToken ||
           loginResponse?.socialSignon?.result?.apitoken;
-        
+
         const localStoreLanguage = await AsyncStorage.getItem("Language");
 
         analyticsService.setCioUserProfile(userId, {
@@ -767,7 +769,12 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
   };
   return (
     <View style={styles.main_conatiner_Fork_1}>
-       <CustomHeader onPressBack={()=>{navigation.goBack()}} imageSource={require('../../assets/images/ProgressBar_4.png')}/>
+      <CustomHeader
+        onPressBack={() => {
+          navigation.goBack();
+        }}
+        imageSource={require("../../assets/images/ProgressBar_4.png")}
+      />
       <ScrollView>
         <View style={styles.logoContainer}>
           <Image

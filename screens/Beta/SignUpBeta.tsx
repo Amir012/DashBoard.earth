@@ -35,7 +35,7 @@ import {
 } from "modules/Auth";
 import { storageService } from "services/storage";
 import LoadingButton from "components/LoadinButton";
-import { analyticsService } from "services/analytics";
+import { analytics, analyticsService } from "services/analytics";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useUserSettings } from "context/UserProvider";
 import { ScrollView } from "react-native-gesture-handler";
@@ -128,7 +128,8 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
           if (response) {
             let userId = response?.data?.register?.apiToken?.userId;
             const localStoreLanguage = await AsyncStorage.getItem("Language");
-
+            analytics.identify(userId);
+            analytics.alias("create_alias", userId);
             analyticsService.setCioUserProfile(userId, {
               language_code: localStoreLanguage ?? "",
               first_name: firstName,
