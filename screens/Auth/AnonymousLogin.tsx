@@ -95,7 +95,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
                 "Climate Solutions\n for Angelenos"}
             </Text>
             <Text style={styles.findText} numberOfLines={4}>
-              {LanguageTranslation("ENTRY_SUBHEADR", language) ||
+              {LanguageTranslation("ENTRY_SUBHEADER", language) ||
                 "Take measurable climate actions in LA (like composting) and earn rewards along the way to making LA cooler, greener, and more resilient."}
             </Text>
           </View>
