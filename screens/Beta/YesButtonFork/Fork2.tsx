@@ -97,18 +97,16 @@ const YesForkScreen_2: React.FC<Props> = ({ navigation, route }) => {
           />
         </View>
         <View style={{ flex: 1, marginTop: 10 }}>
-        <MarkDown
-            description={
-              data === "yes"
+          <Text style={[styles.fork_body_2, styles.main_text_fork2]}>
+            {data === "yes"
               ? LanguageTranslation("ONBOARDING_YES_2_BODY_P1", language)
               : LanguageTranslation("ONBOARDING_NO_BODY_1", language)}
-          />
-          <MarkDown
-            description={
-              data === "yes"
+          </Text>
+          <Text style={[styles.fork_body_2, styles.main_text_fork2]}>
+            {data === "yes"
               ? LanguageTranslation("ONBOARDING_YES_2_BODY_P2", language)
               : LanguageTranslation("ONBOARDING_NO_BODY_2", language)}
-          />
+          </Text>
         </View>
         <View style={styles.Button_conatiner}></View>
         <View style={styles.Next_button_fork3}>
