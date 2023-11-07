@@ -26,9 +26,9 @@
     "build-ios-prod": "yarn prod:env && eas build --clear-cache -p ios --profile production --local",
     "build-ios-candidate": "yarn prod:env && eas build -p ios --profile candidate",
     "build-android-candidate": "yarn prod:env && eas build -p android --profile candidate",
-    "update-dev": "eas update --branch dev-523",
-    "update-stage": "eas update --branch staging-523",
-    "update-prod": "eas update --branch production-523",
+    "update-dev": "eas update --branch dev-524",
+    "update-stage": "eas update --branch staging-524",
+    "update-prod": "eas update --branch production-524",
     "update-candidate": "eas update --branch production-409-final",
     "update-dev-stage": "eas update --branch staging-406",
     "update-dev-prod": "eas update --branch production-406-final"
