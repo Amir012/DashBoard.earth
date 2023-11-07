@@ -57,7 +57,7 @@ const SelectNeighborhoodTab: React.FC = ({ }) => {
 
   const onSelectNeighborhood = useCallback((selectedNeighborhood: Neighborhood) => {
     updateCurrentNeighborhood(selectedNeighborhood);
-  }, []);
+  }, [updateCurrentNeighborhood]);
 
   return (
     <View style={styles.container}>

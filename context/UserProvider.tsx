@@ -27,6 +27,7 @@ interface UserSettingsValue {
   totalActionWeeks?: number;
   updateImpact: () => void;
   removeCurrentNeighborhood: () => void;
+  getUserNeighborhoodData: () => void;
 }
 
 const UserSettingsContext = React.createContext<UserSettingsValue>({
@@ -43,6 +44,7 @@ const UserSettingsContext = React.createContext<UserSettingsValue>({
   totalActionWeeks: undefined,
   updateImpact: () => { },
   removeCurrentNeighborhood: () => { },
+  getUserNeighborhoodData: () => { },
 });
 
 const UserProvider: React.FC<PropsWithChildren> = ({ children }) => {
@@ -65,6 +67,9 @@ const UserProvider: React.FC<PropsWithChildren> = ({ children }) => {
     context: { clientName: 'customBE' },
     fetchPolicy: "no-cache",
   });
+  const [getUserNeighborhoodData, { data: userNeighborhoodData }] = useLazyQuery(CURRENT_USER_NEIGHBORHOOD, {
+    fetchPolicy: "network-only",
+  });
 
   const [UpdateTimezoneSetting] = useMutation(UPDATE_USER_SETTINGS_TIMEZONE);
   const [UpdateNeighborhoodSetting] = useMutation<unknown>(
@@ -72,9 +77,6 @@ const UserProvider: React.FC<PropsWithChildren> = ({ children }) => {
   );
 
   const { data: userData } = useQuery(CURRENT_USER_DATA, {
-    fetchPolicy: "network-only",
-  });
-  const { data: userNeighborhoodData } = useQuery(CURRENT_USER_NEIGHBORHOOD, {
     fetchPolicy: "network-only",
   });
 
@@ -86,6 +88,7 @@ const UserProvider: React.FC<PropsWithChildren> = ({ children }) => {
 
   useEffect(() => {
     setFirstLaunchSetting();
+    getUserNeighborhoodData();
   }, []);
 
   const updateImpact = useCallback(async () => {
@@ -231,6 +234,7 @@ const UserProvider: React.FC<PropsWithChildren> = ({ children }) => {
         totalActionWeeks,
         updateImpact,
         removeCurrentNeighborhood,
+        getUserNeighborhoodData,
       }}
     >
       {children}
