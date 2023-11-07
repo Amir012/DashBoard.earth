@@ -2,7 +2,13 @@ import { useQuery } from "@apollo/client";
 import CompostActionModal from "components/CompostActionModal";
 import { GET_IMPACT_BY_TAG } from "modules/Objects/queries";
 import React, { useCallback, useState } from "react";
-import { View, StyleSheet, Image, TouchableOpacity, ImageBackground } from "react-native";
+import {
+  View,
+  StyleSheet,
+  Image,
+  TouchableOpacity,
+  ImageBackground,
+} from "react-native";
 import { useRecoilValue } from "recoil";
 import { analyticsService } from "services/analytics";
 import { LanguageData, LoggedInUserId } from "services/state";
@@ -27,11 +33,13 @@ const ImpactTab: React.FC<Props> = ({ userActionWeek }) => {
     fetchPolicy: "no-cache",
   });
 
-  const impacts = dataTags?.map((tag) => {
-    return impactData?.impacts?.nodes.filter((impact: any) => {
-      return impact?.dataTags?.includes(tag);
-    });
-  }).flat();
+  const impacts = dataTags
+    ?.map((tag) => {
+      return impactData?.impacts?.nodes.filter((impact: any) => {
+        return impact?.dataTags?.includes(tag);
+      });
+    })
+    .flat();
 
   const handleModalNavigation = (item: any) => {
     analyticsService.track({
@@ -40,15 +48,22 @@ const ImpactTab: React.FC<Props> = ({ userActionWeek }) => {
     });
     setActionModal(true);
     setSelectedImpact(item);
-  }
+  };
 
-  const onShare = useCallback(async (impact: any) => {
-    if (impact) {
-      const response = await imageUrlToBase64(impact?.image?.url);
-      const description = LanguageTranslation("MVP_IMPACT_SHARE", language);
-      sharingService.share(response, description, description);
-    }
-  }, [impactData]);
+  const onShare = useCallback(
+    async (impact: any) => {
+      if (impact) {
+        const response = await imageUrlToBase64(impact?.image?.url);
+        const description = LanguageTranslation("MVP_IMPACT_SHARE", language);
+        sharingService.share(response, description, description);
+      }
+      analyticsService.track({
+        event: "clicked_social_media_share",
+        userId: loggedInUserId,
+      });
+    },
+    [impactData]
+  );
 
   return (
     <View>
@@ -56,18 +71,25 @@ const ImpactTab: React.FC<Props> = ({ userActionWeek }) => {
         if (impact?.image?.url) {
           return (
             <TouchableOpacity
-              onPress={() => { handleModalNavigation(impact) }}
+              onPress={() => {
+                handleModalNavigation(impact);
+              }}
               style={styles.container}
             >
               <ImageBackground
                 source={{
-                  uri: impact?.pureImage ? impact?.pureImage?.url : impact?.image?.url,
+                  uri: impact?.pureImage
+                    ? impact?.pureImage?.url
+                    : impact?.image?.url,
                 }}
                 style={styles.image}
               />
-              <TouchableOpacity onPress={() => {
-                onShare(impact);
-              }} style={styles.share}>
+              <TouchableOpacity
+                onPress={() => {
+                  onShare(impact);
+                }}
+                style={styles.share}
+              >
                 <Share />
               </TouchableOpacity>
             </TouchableOpacity>

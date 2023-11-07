@@ -5,7 +5,7 @@ import Colors from "constants/Colors";
 import Modal from "react-native-modal";
 import { LanguageTranslation } from "utils/LanguageData";
 import { useRecoilValue } from "recoil";
-import { LanguageData } from "services/state";
+import { LanguageData, LoggedInUserId } from "services/state";
 import ShareCircle from "assets/svg/ShareCircle.svg";
 
 import Plant from "../assets/svg/PottedPlant.svg";
@@ -14,6 +14,7 @@ import { GET_IMPACT_BY_TAG } from "modules/Objects";
 import { getDataTags } from "utils/impact";
 import { sharingService } from "services/sharing";
 import { imageUrlToBase64 } from "utils/image";
+import { analyticsService } from "services/analytics";
 
 interface Props {
   isVisible: any;
@@ -29,6 +30,7 @@ const CompostImpactModal: React.FC<Props> = ({
 }) => {
   const dataTags = getDataTags(userActionWeek);
   const language = useRecoilValue(LanguageData);
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
   const { data: impactData } = useQuery(GET_IMPACT_BY_TAG, {
     variables: { tags: dataTags ?? [] },
     fetchPolicy: "no-cache",
@@ -40,6 +42,10 @@ const CompostImpactModal: React.FC<Props> = ({
       const response = await imageUrlToBase64(impact?.image?.url);
       sharingService.share(response, impact?.name, impact?.description);
     }
+    analyticsService.track({
+      event: "clicked_social_media_share",
+      userId: loggedInUserId,
+    });
   }, [impactData]);
 
   return (
@@ -47,7 +53,11 @@ const CompostImpactModal: React.FC<Props> = ({
       hasBackdrop={false}
       isVisible={isVisible}
       onBackdropPress={hide}
-      style={{ justifyContent: "flex-end", margin: 0, backgroundColor: '#25383788' }}
+      style={{
+        justifyContent: "flex-end",
+        margin: 0,
+        backgroundColor: "#25383788",
+      }}
     >
       <View style={styles.container}>
         <View>
@@ -69,17 +79,24 @@ const CompostImpactModal: React.FC<Props> = ({
           </Text>
         </View>
         <View>
-          <Text style={styles.text}>{LanguageTranslation("REWARDS_SHEET_BODY", language)}</Text>
+          <Text style={styles.text}>
+            {LanguageTranslation("REWARDS_SHEET_BODY", language)}
+          </Text>
         </View>
         <View style={styles.actions}>
-          <TouchableOpacity style={styles.button_view} onPress={() => onButtonPress(true)}>
-            <Text style={styles.modal_button}>{LanguageTranslation("REWARDS_SHEET_CTA", language)}</Text>
+          <TouchableOpacity
+            style={styles.button_view}
+            onPress={() => onButtonPress(true)}
+          >
+            <Text style={styles.modal_button}>
+              {LanguageTranslation("REWARDS_SHEET_CTA", language)}
+            </Text>
           </TouchableOpacity>
-          {
-            impactData ? <TouchableOpacity onPress={onSharePress} style={styles.share}>
+          {impactData ? (
+            <TouchableOpacity onPress={onSharePress} style={styles.share}>
               <ShareCircle />
-            </TouchableOpacity> : null
-          }
+            </TouchableOpacity>
+          ) : null}
         </View>
       </View>
     </Modal>
@@ -89,9 +106,8 @@ const CompostImpactModal: React.FC<Props> = ({
 export default CompostImpactModal;
 
 const styles = StyleSheet.create({
-  share: {paddingLeft: 11 ,  },
-  actions: {flexDirection: 'row',
-     paddingBottom: 50 ,  },
+  share: { paddingLeft: 11 },
+  actions: { flexDirection: "row", paddingBottom: 50 },
   container: {
     backgroundColor: "white",
     borderTopLeftRadius: 20,
@@ -104,11 +120,11 @@ const styles = StyleSheet.create({
   image: {
     height: 170,
     width: 160,
-    marginBottom: 20
+    marginBottom: 20,
   },
   textHeading: {
     ...Typography.Nice_work,
-    color: Colors.primaryGround900
+    color: Colors.primaryGround900,
   },
   title: {
     color: Colors.warmNeutralGround,
@@ -117,12 +133,12 @@ const styles = StyleSheet.create({
     marginHorizontal: 20,
   },
   text: {
-    textAlign: 'center',
+    textAlign: "center",
     paddingTop: 32,
     paddingBottom: 40,
     paddingHorizontal: 4,
     ...Typography.gilroy_medium,
-    color: Colors.primaryGround900
+    color: Colors.primaryGround900,
   },
   spout_view: {
     marginTop: "3%",
@@ -141,16 +157,16 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.primaryGround900,
     height: 56,
     borderRadius: 100,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
   },
   modal_button: {
     color: Colors.white,
-    ...Typography.Actiontitles
+    ...Typography.Actiontitles,
   },
   sprout_text: {
     ...Typography.sprout_Text,
     color: Colors.primaryGround900,
-    marginLeft: 6
-  }
+    marginLeft: 6,
+  },
 });
