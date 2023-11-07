@@ -82,7 +82,7 @@ const SelectNeighborhoodTab: React.FC = ({ }) => {
               style={styles.inputText}
               placeholder={
                 LanguageTranslation(
-                  "ONBOARDING_SEARCH_NEIGHBORHOOD",
+                  "NEIGHBORHOOD_TAB_SEARCH_BAR",
                   languages
                 ) || "Search"
               }
