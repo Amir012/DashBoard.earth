@@ -117,6 +117,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
     currentNeighborhood,
     totalActionWeeks,
     updateImpact,
+    testData,
   } = useUserSettings();
   const appState = useRef(AppState.currentState);
 
@@ -747,6 +748,9 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
       style={styles.main_container_fork3}
       edges={["top", "left", "right"]}
     >
+      <View style={{justifyContent: 'center', alignItems: 'center'}}>
+        <Text>{testData}</Text>
+      </View>
       {loading ? (
         <ActivityIndicator
           color={Colors.boldGreenGround}
