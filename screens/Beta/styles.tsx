@@ -94,7 +94,7 @@ export const styles = StyleSheet.create({
   },
   get_started: {
     height: 80,
-    backgroundColor:Colors.white,
+    backgroundColor: Colors.white,
     position: "absolute",
     bottom: 0,
     paddingBottom: 25,
@@ -151,10 +151,11 @@ export const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: "#E8E4D9",
   },
-  margin: { marginTop: 10 },
+  margin: {
+    marginTop: 20,
+  },
   main_view: {
     flexDirection: "row",
-    alignItems: "center",
     justifyContent: "space-between",
   },
   Next_button: {

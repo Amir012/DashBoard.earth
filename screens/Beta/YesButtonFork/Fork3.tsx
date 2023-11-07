@@ -1,6 +1,6 @@
-import { Animated, Image, Text, View } from "react-native";
+import { Animated, Image, Text, View, TouchableOpacity } from "react-native";
 import React, { useEffect, useRef, useState } from "react";
-import { ScrollView, TouchableOpacity } from "react-native-gesture-handler";
+import { ScrollView } from "react-native-gesture-handler";
 import { styles } from "../styles";
 import { LanguageTranslation } from "utils/LanguageData";
 import { useRecoilValue } from "recoil";
@@ -160,12 +160,6 @@ const YesForkScreen_3: React.FC<Props> = ({ navigation, route }) => {
                 <View style={styles.margin}>
                   <MarkDown
                     description={LanguageTranslation(
-                      "ONBOARDING_NO_3_QUESTION_1",
-                      language
-                    )}
-                  />
-                  <MarkDown
-                    description={LanguageTranslation(
                       "ONBOARDING_NO_3_ANSWER_1",
                       language
                     )}
@@ -193,12 +187,6 @@ const YesForkScreen_3: React.FC<Props> = ({ navigation, route }) => {
           {text2 === false ? (
             <Animated.View style={{ opacity: opacity2 }}>
               <View style={styles.margin}>
-                <MarkDown
-                  description={LanguageTranslation(
-                    "ONBOARDING_NO_3_QUESTION_2",
-                    language
-                  )}
-                />
                 <MarkDown
                   description={LanguageTranslation(
                     "ONBOARDING_NO_3_ANSWER_2",
