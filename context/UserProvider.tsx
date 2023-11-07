@@ -27,7 +27,6 @@ interface UserSettingsValue {
   totalActionWeeks?: number;
   updateImpact: () => void;
   removeCurrentNeighborhood: () => void;
-  testData?: string;
 }
 
 const UserSettingsContext = React.createContext<UserSettingsValue>({
@@ -44,7 +43,6 @@ const UserSettingsContext = React.createContext<UserSettingsValue>({
   totalActionWeeks: undefined,
   updateImpact: () => { },
   removeCurrentNeighborhood: () => { },
-  testData: undefined,
 });
 
 const UserProvider: React.FC<PropsWithChildren> = ({ children }) => {
@@ -233,7 +231,6 @@ const UserProvider: React.FC<PropsWithChildren> = ({ children }) => {
         totalActionWeeks,
         updateImpact,
         removeCurrentNeighborhood,
-        testData: userNeighborhoodData?.getCurrentUser?.id
       }}
     >
       {children}
