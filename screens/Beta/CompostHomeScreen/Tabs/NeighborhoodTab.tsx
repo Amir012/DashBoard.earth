@@ -26,8 +26,8 @@ const NeighborhoodTab: React.FC<Props> = ({ userActionWeek = 0 }) => {
   });
 
   const impacts = tags.map((tag) => {
-    const impact = impactData?.impacts?.nodes.find(
-      (impact: any) => impact?.dataTags?.includes(tag)
+    const impact = impactData?.impacts?.nodes.find((impact: any) =>
+      impact?.dataTags?.includes(tag)
     );
 
     return impact;
@@ -39,7 +39,7 @@ const NeighborhoodTab: React.FC<Props> = ({ userActionWeek = 0 }) => {
       userId: loggedInUserId,
     });
   };
-
+  console.log(userActionWeek);
   return (
     <View style={styles.container}>
       {userActionWeek !== undefined ? (
@@ -47,26 +47,18 @@ const NeighborhoodTab: React.FC<Props> = ({ userActionWeek = 0 }) => {
           {impacts?.map((impact: any) => {
             if (impact?.image?.url) {
               return (
-                <View
-                  style={styles.card}
-                >
+                <View style={styles.card}>
                   <ImageBackground
                     source={{
                       uri: impact?.image?.url,
                     }}
                     style={styles.backgroundImage}
                   />
-                  <View
-                    style={styles.cardContent}
-                  >
-                    <Text
-                      style={styles.cardValueText}
-                    >
+                  <View style={styles.cardContent}>
+                    <Text style={styles.cardValueText}>
                       {userActionWeek * impact.impactUnitValue}
                     </Text>
-                    <Text
-                      style={styles.cardDescriptionText}
-                    >
+                    <Text style={styles.cardDescriptionText}>
                       {impact.description}
                     </Text>
                   </View>
@@ -79,9 +71,7 @@ const NeighborhoodTab: React.FC<Props> = ({ userActionWeek = 0 }) => {
         </View>
       ) : null}
       <View style={styles.invite}>
-        <View
-          style={styles.inviteContainer}
-        >
+        <View style={styles.inviteContainer}>
           <InviteUsers
             buttonText={LanguageTranslation("COMPOST_MVP_INVITE_CTA", language)}
             headerText={LanguageTranslation(
@@ -111,11 +101,13 @@ const styles = StyleSheet.create({
     alignItems: "center",
     height: 219,
   },
-  invite: { paddingTop: 12, },
+  invite: { paddingTop: 12 },
   cardDescriptionText: {
+    paddingHorizontal: "15%",
     color: "#FFFF",
-    paddingTop: 11,
+    paddingTop: 5,
     fontSize: 14,
+    textAlign: "center",
     fontFamily: "gilroy-medium",
     fontWeight: "500",
     lineHeight: 16,
@@ -149,4 +141,4 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingTop: 8,
   },
-})
+});
