@@ -493,9 +493,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
   const parseHeaderText = useCallback((text?: string) => {
     if (!text) return text;
 
-    return text.length < 23
-      ? text
-      : `${text?.substring(0, 22)}...`;
+    return text.length < 23 ? text : `${text?.substring(0, 22)}...`;
   }, []);
 
   const renderTabs = useCallback(
@@ -530,9 +528,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
               >
                 {item.translationText
                   ? LanguageTranslation(item.translationText, language)
-                  : (
-                    parseHeaderText(item?.text)
-                  ) ?? "Tab name missing"}
+                  : parseHeaderText(item?.text) ?? "Tab name missing"}
               </Text>
             </TouchableOpacity>
           ))}
@@ -796,7 +792,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
                   ]}
                 />
                 <Text style={styles.component_text}>
-                  {LanguageTranslation("HOME_SOCIAL_COUNTER", language)}
+                  {LanguageTranslation("MVP_SOCIAL_PROOF_COUNTER", language)}
                 </Text>
               </View>
             </View>
@@ -837,7 +833,6 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
             y: 0,
             animated: true,
           });
-    
         }}
       />
       <LogoutModal
