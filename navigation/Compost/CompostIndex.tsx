@@ -109,6 +109,10 @@ export default function CompostBottomTabNavigator() {
           component={LearnNavigator}
           listeners={({navigation}) => ({
             tabPress: () => {
+              analyticsService.track({
+                event: "MVP_learn_tab_clicked",
+                userId: loggedInUserId,
+              });
               navigation.navigate("Learn");
             },
           })}
