@@ -49,6 +49,7 @@ allprojects {
     }
 
     repositories {
+        flatDir { dirs "$rootDir/../node_modules/customerio-reactnative/android/libs" }
         maven { url "https://maven.gist.build" }
         mavenLocal()
         maven {
