@@ -28,7 +28,7 @@ const firebaseConfig = {
 
 initializeApp(firebaseConfig);
 
-Settings.setAppID('6a09f0ce6765a7be2361556c64d5b13e');
+Settings.setAppID('502763768214419');
 Settings.initializeSDK();
 
 appsFlyer.initSdk(
