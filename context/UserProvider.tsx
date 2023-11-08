@@ -1,5 +1,9 @@
 import { useLazyQuery, useMutation, useQuery } from "@apollo/client";
-import { UPDATE_USER_SETTINGS_NEIGHBORHOOD, UPDATE_USER_SETTINGS_TIMEZONE, USER_LOCATION_TYPE } from "modules/Actions";
+import {
+  UPDATE_USER_SETTINGS_NEIGHBORHOOD,
+  UPDATE_USER_SETTINGS_TIMEZONE,
+  USER_LOCATION_TYPE,
+} from "modules/Actions";
 import { CURRENT_USER_DATA } from "modules/Auth";
 import { PropsWithChildren, useCallback, useEffect, useRef } from "react";
 import { useAppState } from "hooks/useAppState";
@@ -31,28 +35,34 @@ interface UserSettingsValue {
 }
 
 const UserSettingsContext = React.createContext<UserSettingsValue>({
-  syncTimezone: () => { },
+  syncTimezone: () => {},
   isFirstLaunch: true,
-  setFirstLaunchCompleted: () => { },
-  checkCompostTooltip: () => { },
+  setFirstLaunchCompleted: () => {},
+  checkCompostTooltip: () => {},
   showCompostTooltip: false,
   compostTooltipPosition: undefined,
-  setCompostTooltipPosition: () => { },
-  updateCurrentNeighborhood: () => { },
+  setCompostTooltipPosition: () => {},
+  updateCurrentNeighborhood: () => {},
   currentNeighborhood: "",
-  reset: () => { },
+  reset: () => {},
   totalActionWeeks: undefined,
-  updateImpact: () => { },
-  removeCurrentNeighborhood: () => { },
-  getUserNeighborhoodData: () => { },
+  updateImpact: () => {},
+  removeCurrentNeighborhood: () => {},
+  getUserNeighborhoodData: () => {},
 });
 
 const UserProvider: React.FC<PropsWithChildren> = ({ children }) => {
   const [isFirstLaunch, setIsFirstLaunch] = React.useState<boolean>(true);
-  const [showCompostTooltip, setShowCompostTooltip] = React.useState<boolean>(false);
-  const [totalActionWeeks, setTotalActionWeeks] = React.useState<number | undefined>(undefined);
-  const [compostTooltipPosition, setCompostTooltipPosition] = React.useState<number | undefined>();
-  const [currentNeighborhood, setCurrentNeighborhood] = React.useState<string>("");
+  const [showCompostTooltip, setShowCompostTooltip] =
+    React.useState<boolean>(false);
+  const [totalActionWeeks, setTotalActionWeeks] = React.useState<
+    number | undefined
+  >(undefined);
+  const [compostTooltipPosition, setCompostTooltipPosition] = React.useState<
+    number | undefined
+  >();
+  const [currentNeighborhood, setCurrentNeighborhood] =
+    React.useState<string>("");
   const locationTypeData = useRecoilValue(LocationTypeData);
   const setLocationTypeData = useSetRecoilState(LocationTypeData);
 
@@ -63,13 +73,17 @@ const UserProvider: React.FC<PropsWithChildren> = ({ children }) => {
     }
   );
 
-  const [getTotalActionWeeks, { data: actionWeekData, error }] = useLazyQuery(GET_TOTAL_ACTION_WEEKS, {
-    context: { clientName: 'customBE' },
-    fetchPolicy: "no-cache",
-  });
-  const [getUserNeighborhoodData, { data: userNeighborhoodData }] = useLazyQuery(CURRENT_USER_NEIGHBORHOOD, {
-    fetchPolicy: "network-only",
-  });
+  const [getTotalActionWeeks, { data: actionWeekData, error }] = useLazyQuery(
+    GET_TOTAL_ACTION_WEEKS,
+    {
+      context: { clientName: "customBE" },
+      fetchPolicy: "no-cache",
+    }
+  );
+  const [getUserNeighborhoodData, { data: userNeighborhoodData }] =
+    useLazyQuery(CURRENT_USER_NEIGHBORHOOD, {
+      fetchPolicy: "network-only",
+    });
 
   const [UpdateTimezoneSetting] = useMutation(UPDATE_USER_SETTINGS_TIMEZONE);
   const [UpdateNeighborhoodSetting] = useMutation<unknown>(
@@ -95,8 +109,9 @@ const UserProvider: React.FC<PropsWithChildren> = ({ children }) => {
     if (userNeighborhoodData?.getCurrentUser?.userSetting?.neighbourhood) {
       getTotalActionWeeks({
         variables: {
-          neighbourhood: userNeighborhoodData?.getCurrentUser?.userSetting?.neighbourhood,
-        }
+          neighbourhood:
+            userNeighborhoodData?.getCurrentUser?.userSetting?.neighbourhood,
+        },
       });
     }
   }, [userNeighborhoodData]);
@@ -105,7 +120,9 @@ const UserProvider: React.FC<PropsWithChildren> = ({ children }) => {
     updateImpact();
 
     if (userNeighborhoodData?.getCurrentUser?.userSetting?.neighbourhood) {
-      setCurrentNeighborhood(userNeighborhoodData?.getCurrentUser?.userSetting?.neighbourhood);
+      setCurrentNeighborhood(
+        userNeighborhoodData?.getCurrentUser?.userSetting?.neighbourhood
+      );
     } else if (currentNeighborhood) {
       setCurrentNeighborhood("");
     }
@@ -115,30 +132,37 @@ const UserProvider: React.FC<PropsWithChildren> = ({ children }) => {
     if (actionWeekData?.getTotalActionWeeks) {
       setTotalActionWeeks(actionWeekData?.getTotalActionWeeks);
     } else if (actionWeekData !== undefined) {
-      setTotalActionWeeks(undefined);
+      if (actionWeekData?.getTotalActionWeeks === 0) {
+        setTotalActionWeeks(1);
+      } else {
+        setTotalActionWeeks(undefined);
+      }
     }
   }, [actionWeekData]);
 
-  const updateCurrentNeighborhood = useCallback(async (neighborhood: Neighborhood) => {
-    if (userNeighborhoodData?.getCurrentUser?.id) {
-      const settingId = userNeighborhoodData?.getCurrentUser?.userSetting?.id;
-      const userId = userNeighborhoodData?.getCurrentUser?.id;
+  const updateCurrentNeighborhood = useCallback(
+    async (neighborhood: Neighborhood) => {
+      if (userNeighborhoodData?.getCurrentUser?.id) {
+        const settingId = userNeighborhoodData?.getCurrentUser?.userSetting?.id;
+        const userId = userNeighborhoodData?.getCurrentUser?.id;
 
-      await UpdateNeighborhoodSetting({
-        variables: {
-          location: {
-            type: "Point",
-            coordinates: [neighborhood.coords.lat, neighborhood.coords.lng],
+        await UpdateNeighborhoodSetting({
+          variables: {
+            location: {
+              type: "Point",
+              coordinates: [neighborhood.coords.lat, neighborhood.coords.lng],
+            },
+            userId: userId,
+            id: settingId,
+            neighborhood: neighborhood.neighborhood,
           },
-          userId: userId,
-          id: settingId,
-          neighborhood: neighborhood.neighborhood,
-        },
-      });
+        });
 
-      setCurrentNeighborhood(neighborhood.neighborhood);
-    }
-  }, [userNeighborhoodData]);
+        setCurrentNeighborhood(neighborhood.neighborhood);
+      }
+    },
+    [userNeighborhoodData]
+  );
 
   const removeCurrentNeighborhood = useCallback(async () => {
     if (userNeighborhoodData?.getCurrentUser?.id) {
@@ -245,4 +269,3 @@ const UserProvider: React.FC<PropsWithChildren> = ({ children }) => {
 const useUserSettings = () => React.useContext(UserSettingsContext);
 
 export { useUserSettings, UserProvider };
-

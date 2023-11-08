@@ -39,7 +39,6 @@ const NeighborhoodTab: React.FC<Props> = ({ userActionWeek = 0 }) => {
       userId: loggedInUserId,
     });
   };
-  console.log(userActionWeek);
   return (
     <View style={styles.container}>
       {userActionWeek !== undefined ? (
