@@ -5210,9 +5210,9 @@ customerio-expo-plugin@^1.0.0-beta.7:
   resolved "https://registry.yarnpkg.com/customerio-expo-plugin/-/customerio-expo-plugin-1.0.0-beta.7.tgz#f7ba1c9f8d0527da689a44b1dbdf80b134c4b326"
   integrity sha512-U9Ui29jVR0qIQI8P8CdfTABjKCqHHH/WYK1gRr7YxjkLeooeJnjBbqBLHbV1rmXkTSdfL0dr30sScgaZ10ReGw==
 
-customerio-reactnative@dashboardearth/customerio-reactnative#1e46d570d2597469a6ec38d68eef6cc4c72749eb:
+customerio-reactnative@dashboardearth/customerio-reactnative#66f88829e832bdab7ade355c414b55cf7560b181:
   version "3.2.1-modified"
-  resolved "https://codeload.github.com/dashboardearth/customerio-reactnative/tar.gz/1e46d570d2597469a6ec38d68eef6cc4c72749eb"
+  resolved "https://codeload.github.com/dashboardearth/customerio-reactnative/tar.gz/66f88829e832bdab7ade355c414b55cf7560b181"
 
 dag-map@~1.0.0:
   version "1.0.2"
