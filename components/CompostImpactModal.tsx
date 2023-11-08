@@ -37,10 +37,12 @@ const CompostImpactModal: React.FC<Props> = ({
   });
 
   const onSharePress = useCallback(async () => {
+    console.log(impactData?.impacts?.nodes[0]?.description);
     if (impactData && impactData?.impacts?.nodes?.length > 0) {
       const impact = impactData?.impacts?.nodes[0];
+      const description = LanguageTranslation("MVP_IMPACT_SHARE", language);
       const response = await imageUrlToBase64(impact?.image?.url);
-      sharingService.share(response, impact?.name, impact?.description);
+      sharingService.share(response, description, description);
     }
     analyticsService.track({
       event: "clicked_social_media_share",
