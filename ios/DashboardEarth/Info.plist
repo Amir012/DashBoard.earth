@@ -25,6 +25,7 @@
 	<key>CFBundleURLSchemes</key>
 	<array>
 		<string>fb502763768214419</string>
+		<string>fb6a09f0ce6765a7be2361556c64d5b13e</string>
 	</array>
 	<key>CFBundleURLTypes</key>
 	<array>
@@ -54,6 +55,12 @@
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>fb502763768214419</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>fb6a09f0ce6765a7be2361556c64d5b13e</string>
 			</array>
 		</dict>
 	</array>
