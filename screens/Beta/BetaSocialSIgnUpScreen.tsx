@@ -566,6 +566,12 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
                 neighborhood: neighborhood || "",
               },
             }).then(async (res: any) => {
+              analyticsService.setMxpanelUserId(userId, {});
+              analyticsService.setCioUserProfile(userId, {
+                first_name: firstName,
+                last_name: lastName,
+                email: email,
+              });
               let climate_interset: any =
                 await storageService.getClimateInterest();
               climate_interset = JSON.parse(climate_interset);
