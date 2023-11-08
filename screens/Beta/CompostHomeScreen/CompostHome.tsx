@@ -10,6 +10,8 @@ import {
   BackHandler,
   AppState,
   ScrollView,
+  Keyboard,
+  TextInput,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import * as Notifications from "expo-notifications";
@@ -86,7 +88,9 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
   const [notificationModal, setNotificationModal] = useState(false);
   const getDefaultTab = useRecoilValue(setDefaultTabKey);
   const setDefaultTab = useSetRecoilState(setDefaultTabKey);
-  const scrollRef = useRef();
+  const scrollRef = useRef<ScrollView>(null);
+  const textInput = useRef<TextInput>(null);
+
   useScrollToTop(scrollRef);
 
   useEffect(() => {
@@ -118,6 +122,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
     totalActionWeeks,
     updateImpact,
     getUserNeighborhoodData,
+    removeCurrentNeighborhood,
   } = useUserSettings();
   const appState = useRef(AppState.currentState);
 
@@ -465,6 +470,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
   };
 
   const handleCompostedAction = async () => {
+    removeCurrentNeighborhood();
     await createAndUpdateCompostAction();
     analyticsService.track({
       event: "MVP_homescreen_log_action_clicked",
@@ -579,7 +585,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
         if (currentNeighborhood) {
           return <NeighborhoodTab userActionWeek={totalActionWeeks} />;
         } else {
-          return <SelectNeighborhoodTab />;
+          return <SelectNeighborhoodTab ref={textInput} />;
         }
       case 2:
         return (
@@ -738,6 +744,39 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
       userId: loggedInUserId,
     });
     navigation.navigate("Reward");
+  };
+
+  useEffect(() => {
+    const keyboardDidShowListener = Keyboard.addListener(
+      "keyboardDidShow",
+      (event: any) => {
+        if (textInput.current) {
+          scrollToCurrentInput(textInput, event.endCoordinates.height);
+        }
+      }
+    );
+    return () => {
+      keyboardDidShowListener.remove();
+    };
+  }, []);
+
+  const scrollToCurrentInput = (inputRef: React.RefObject<TextInput>, keyboardHeight: number) => {
+    if (inputRef.current && scrollRef.current) {
+      inputRef.current?.measureLayout(scrollRef.current, (x, y) => {
+        if (y - keyboardHeight < 0) {
+          return;
+        } else {
+          const {height} = Dimensions.get('screen');
+          const keyboardScreenY = keyboardHeight;
+          let scrollOffsetY = y - keyboardScreenY + (height * 11) / 100;
+          scrollRef.current?.scrollTo({
+            x: 0,
+            animated: true,
+            y: scrollOffsetY,
+          });
+        }
+      }, () => { });
+    }
   };
 
   return (

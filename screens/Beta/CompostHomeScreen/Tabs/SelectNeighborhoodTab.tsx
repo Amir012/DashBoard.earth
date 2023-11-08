@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { PropsWithRef, useCallback, useEffect, useState } from "react";
 import { View, Text, TextInput, FlatList, StyleSheet, Keyboard } from "react-native";
 import MagnifyingGlass from "../../../../assets/svg/MagnifyingGlass.svg";
 
@@ -10,7 +10,7 @@ import { TouchableOpacity } from "react-native-gesture-handler";
 import { Neighborhood } from "types/userTypes";
 import { useUserSettings } from "context/UserProvider";
 
-const SelectNeighborhoodTab: React.FC = ({ }) => {
+const SelectNeighborhoodTab = React.forwardRef<TextInput>(({  }, ref) => {
   const languages = useRecoilValue(LanguageData);
   const [searchText, setSearchText] = useState("");
   const [neighborhoods, setNeighborhoods] = useState<Neighborhood[]>([]);
@@ -79,6 +79,7 @@ const SelectNeighborhoodTab: React.FC = ({ }) => {
           </View>
           <View style={styles.input}>
             <TextInput
+              ref={ref}
               style={styles.inputText}
               placeholder={
                 LanguageTranslation(
@@ -127,7 +128,7 @@ const SelectNeighborhoodTab: React.FC = ({ }) => {
       </View>
     </View>
   );
-};
+});
 
 export default SelectNeighborhoodTab;
 
