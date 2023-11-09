@@ -11,6 +11,7 @@ import useCachedResources from "./hooks/useCachedResources";
 import useColorScheme from "./hooks/useColorScheme";
 import Navigation from "./navigation";
 import { NativeBaseProvider } from "native-base";
+import { requestTrackingPermissionsAsync } from 'expo-tracking-transparency';
 
 import {
   useFonts,
@@ -20,6 +21,17 @@ import {
 } from "@expo-google-fonts/lato";
 import { UserProvider } from "context/UserProvider";
 import { SproutsProvider } from "context/SproutsProvider";
+import { Settings } from "react-native-fbsdk-next";
+
+const tracking = () => {
+  requestTrackingPermissionsAsync().then(({ status }: {status: string}) => {
+    if (status === "granted") {
+      Settings.setAdvertiserTrackingEnabled(true);
+    }
+  });
+}
+
+tracking();
 
 export default function App() {
   const isLoadingComplete = useCachedResources();
@@ -53,26 +65,26 @@ export default function App() {
   LogBox.ignoreLogs(["VirtualizedLists should never be nested"]);
 
   return (
-    <SafeAreaProvider>
-      <NativeBaseProvider>
-        <ActionSheetProvider>
-          <Host>
-            <ApolloProvider client={apiClient}>
-              <RecoilRoot>
-                <UserProvider>
-                  <SproutsProvider>
-                    <StatusBar style={"dark"} />
-                    <Navigation colorScheme={colorScheme} />
-                  </SproutsProvider>
-                </UserProvider>
-              </RecoilRoot>
-            </ApolloProvider>
-            <ApolloProvider client={apiClient2}>
-              {/* Any components that need to use apiClient2 */}
-            </ApolloProvider>
-          </Host>
-        </ActionSheetProvider>
-      </NativeBaseProvider>
-    </SafeAreaProvider>
-  );
-}
+      <SafeAreaProvider>
+        <NativeBaseProvider>
+          <ActionSheetProvider>
+            <Host>
+              <ApolloProvider client={apiClient}>
+                <RecoilRoot>
+                  <UserProvider>
+                    <SproutsProvider>
+                      <StatusBar style={"dark"} />
+                      <Navigation colorScheme={colorScheme} />
+                    </SproutsProvider>
+                  </UserProvider>
+                </RecoilRoot>
+              </ApolloProvider>
+              <ApolloProvider client={apiClient2}>
+                {/* Any components that need to use apiClient2 */}
+              </ApolloProvider>
+            </Host>
+          </ActionSheetProvider>
+        </NativeBaseProvider>
+      </SafeAreaProvider>
+    );
+  }
