@@ -728,3 +728,12 @@ mutation createUserSettingMutation($timezone: String, $userId: UUID!, $id: UUID!
   }
 }
 `;
+
+export const INCREMENT_STREAK = gql`
+  mutation incrementStreak {
+    incrementStreak {
+      streak
+      streakUpdatedAt
+    }
+  }
+`;
