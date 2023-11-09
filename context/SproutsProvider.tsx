@@ -4,12 +4,18 @@ import { GET_USER_ACTION_COUNT } from "modules/Objects";
 
 interface SproutsValue {
   updateSprouts: () => void;
+  fetchStreak: () => void;
+  incrementStreak: () => void;
   sproutsCount: number;
+  currentStreak: number;
 }
 
 const SproutsContext = React.createContext<SproutsValue>({
   updateSprouts: () => {},
+  fetchStreak: () => {},
+  incrementStreak: () => {},
   sproutsCount: 0,
+  currentStreak: 0,
 });
 
 const SproutsProvider: React.FC<PropsWithChildren> = ({ children }) => {
@@ -17,7 +23,16 @@ const SproutsProvider: React.FC<PropsWithChildren> = ({ children }) => {
     context: { clientName: 'customBE' },
     fetchPolicy: "no-cache",
   });
+  
+  const [currentStreak, setCurrentStreak] = useState(0);
 
+  const incrementStreak = useCallback(async () => {
+    setCurrentStreak((prev) => prev + 1);
+  }, []);
+
+  const fetchStreak = useCallback(async () => {
+    setCurrentStreak(1);
+  }, []);
 
   const updateSprouts = useCallback(async () => {
     getUserActionCount();
@@ -32,6 +47,9 @@ const SproutsProvider: React.FC<PropsWithChildren> = ({ children }) => {
       value={{
         updateSprouts,
         sproutsCount: sproutsData?.getUserActionCount || 0,
+        fetchStreak,
+        incrementStreak,
+        currentStreak,
       }}
     >
       {children}
