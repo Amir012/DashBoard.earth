@@ -26,10 +26,6 @@ const SproutsHeader = ({ onPress }: { onPress: () => void }) => {
     updateSprouts();
   }, []);
 
-  const getStreak = () => {
-    return 1;
-  }
-
   return (
     <TouchableOpacity style={styles.container} onPress={onPress}>
       {
@@ -37,7 +33,7 @@ const SproutsHeader = ({ onPress }: { onPress: () => void }) => {
           <Streak />
           <View style={{ paddingLeft: 8 }}>
             <Text style={styles.counterText}>
-              {getStreak()}
+              {currentStreak}
             </Text>
           </View>
         </View> : null
