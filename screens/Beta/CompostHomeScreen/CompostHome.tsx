@@ -470,7 +470,6 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
   };
 
   const handleCompostedAction = async () => {
-    removeCurrentNeighborhood();
     await createAndUpdateCompostAction();
     analyticsService.track({
       event: "MVP_homescreen_log_action_clicked",
@@ -760,22 +759,29 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
     };
   }, []);
 
-  const scrollToCurrentInput = (inputRef: React.RefObject<TextInput>, keyboardHeight: number) => {
+  const scrollToCurrentInput = (
+    inputRef: React.RefObject<TextInput>,
+    keyboardHeight: number
+  ) => {
     if (inputRef.current && scrollRef.current) {
-      inputRef.current?.measureLayout(scrollRef.current, (x, y) => {
-        if (y - keyboardHeight < 0) {
-          return;
-        } else {
-          const {height} = Dimensions.get('screen');
-          const keyboardScreenY = keyboardHeight;
-          let scrollOffsetY = y - keyboardScreenY + (height * 11) / 100;
-          scrollRef.current?.scrollTo({
-            x: 0,
-            animated: true,
-            y: scrollOffsetY,
-          });
-        }
-      }, () => { });
+      inputRef.current?.measureLayout(
+        scrollRef.current,
+        (x, y) => {
+          if (y - keyboardHeight < 0) {
+            return;
+          } else {
+            const { height } = Dimensions.get("screen");
+            const keyboardScreenY = keyboardHeight;
+            let scrollOffsetY = y - keyboardScreenY + (height * 11) / 100;
+            scrollRef.current?.scrollTo({
+              x: 0,
+              animated: true,
+              y: scrollOffsetY,
+            });
+          }
+        },
+        () => {}
+      );
     }
   };
 

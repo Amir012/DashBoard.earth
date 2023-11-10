@@ -1,10 +1,5 @@
 import React from "react";
-import {
-  View,
-  Text,
-  Image,
-  TouchableOpacity,
-} from "react-native";
+import { View, Text, Image, TouchableOpacity } from "react-native";
 import { styles } from "./styles";
 import { useRecoilValue } from "recoil";
 import { LanguageTranslation } from "utils/LanguageData";
@@ -24,12 +19,12 @@ const CompostSwap: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
 
-  const handleNavigation = async()=>  {
+  const handleNavigation = async () => {
     analyticsService.track({
       event: "clicked_main_app_from_MVP",
       userId: loggedInUserId,
     });
-    await storageService.setCompostMVP("false")
+    await storageService.setCompostMVP("false");
     navigation.replace("Root", {
       screen: "Home",
       params: {
@@ -61,27 +56,33 @@ const CompostSwap: React.FC<Props> = ({ navigation, route }) => {
             "Thank you for checking out our newest composting experience. You can come back to log your composting or earn rewards at anytime."}
         </Text>
         <View style={styles.getstarted_container}>
-            <LinearGradient
-              style={styles.button_getStaeted}
-              locations={[0, 0.7, 1]}
-              colors={[Colors.get_started_gradient_1, Colors.get_started_gradient_2,Colors.get_started_gradient_3]}
-              start={{ x: 0, y: 1 }}
-              end={{ x: 1, y: 0.5 }}
+          <LinearGradient
+            style={styles.button_getStaeted}
+            locations={[0, 0.7, 1]}
+            colors={[
+              Colors.get_started_gradient_1,
+              Colors.get_started_gradient_2,
+              Colors.get_started_gradient_3,
+            ]}
+            start={{ x: 0, y: 1 }}
+            end={{ x: 1, y: 0.5 }}
+          >
+            <TouchableOpacity
+              style={[styles.beta_button_1, { backgroundColor: "#FFFFFF" }]}
+              onPress={() => handleNavigation()}
             >
-              <TouchableOpacity
-                style={[styles.beta_button_1,{backgroundColor:"#FFFFFF"}]}
-                onPress={handleNavigation}
-              >
-                <View style={{flex:1,justifyContent:'center'}}>
+              <View style={{ flex: 1, justifyContent: "center" }}>
                 <Text style={styles.getStarted_text_button}>
-                  {LanguageTranslation("MVP_SWITCH_TO_CORE_APP_CTA", language) ||
-                    "GO BACK TO MAIN APP"}
+                  {LanguageTranslation(
+                    "MVP_SWITCH_TO_CORE_APP_CTA",
+                    language
+                  ) || "GO BACK TO MAIN APP"}
                 </Text>
-                </View>
-              </TouchableOpacity>
-            </LinearGradient>
+              </View>
+            </TouchableOpacity>
+          </LinearGradient>
+        </View>
       </View>
-    </View>
     </View>
   );
 };
