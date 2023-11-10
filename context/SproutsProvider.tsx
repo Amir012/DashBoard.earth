@@ -1,19 +1,20 @@
 import React, { PropsWithChildren, useCallback, useEffect, useState } from 'react';
-import { useLazyQuery } from "@apollo/client";
+import { useLazyQuery, useMutation } from "@apollo/client";
 import { GET_USER_ACTION_COUNT } from "modules/Objects";
+import { FETCH_STREAK, INCREMENT_STREAK } from 'modules/Actions';
 
 interface SproutsValue {
   updateSprouts: () => void;
   fetchStreak: () => void;
   incrementStreak: () => void;
   sproutsCount: number;
-  currentStreak: number;
+  currentStreak?: number;
 }
 
 const SproutsContext = React.createContext<SproutsValue>({
-  updateSprouts: () => {},
-  fetchStreak: () => {},
-  incrementStreak: () => {},
+  updateSprouts: () => { },
+  fetchStreak: () => { },
+  incrementStreak: () => { },
   sproutsCount: 0,
   currentStreak: 0,
 });
@@ -23,15 +24,34 @@ const SproutsProvider: React.FC<PropsWithChildren> = ({ children }) => {
     context: { clientName: 'customBE' },
     fetchPolicy: "no-cache",
   });
-  
-  const [currentStreak, setCurrentStreak] = useState(0);
+  const [incrementStreakMutation, { data: incrementResult }] = useMutation(INCREMENT_STREAK, {
+      context: { clientName: 'customBE' },
+      fetchPolicy: "no-cache",
+    });
+  const [fetchStreakMutation, { data: fetchResult }] = useMutation(FETCH_STREAK, {
+    context: { clientName: 'customBE' },
+    fetchPolicy: "no-cache",
+  });
+  const [currentStreak, setCurrentStreak] = useState<number | undefined>(undefined);
+
+  useEffect(() => {
+    if (incrementResult?.fetchStreak?.streak) {
+      setCurrentStreak(incrementResult.fetchStreak.streak);
+    }
+  }, [incrementResult?.fetchStreak?.streak]);
+
+  useEffect(() => {
+    if (fetchResult?.incrementStreak?.streak) {
+      setCurrentStreak(fetchResult.incrementStreak.streak);
+    }
+  }, [fetchResult?.fetchStreak?.streak]);
 
   const incrementStreak = useCallback(async () => {
-    setCurrentStreak((prev) => prev + 1);
+    incrementStreakMutation();
   }, []);
 
   const fetchStreak = useCallback(async () => {
-    setCurrentStreak(1);
+    fetchStreakMutation();
   }, []);
 
   const updateSprouts = useCallback(async () => {
