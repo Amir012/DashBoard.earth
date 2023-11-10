@@ -737,3 +737,12 @@ export const INCREMENT_STREAK = gql`
     }
   }
 `;
+
+export const FETCH_STREAK = gql`
+  mutation fetchStreak {
+    fetchStreak {
+      streak
+      streakUpdatedAt
+    }
+  }`;
+
