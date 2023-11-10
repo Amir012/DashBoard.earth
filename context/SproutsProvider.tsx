@@ -24,11 +24,11 @@ const SproutsProvider: React.FC<PropsWithChildren> = ({ children }) => {
     context: { clientName: 'customBE' },
     fetchPolicy: "no-cache",
   });
-  const [incrementStreakMutation, { data: incrementResult }] = useMutation(INCREMENT_STREAK, {
+  const [incrementStreak, { data: incrementResult }] = useMutation(INCREMENT_STREAK, {
       context: { clientName: 'customBE' },
       fetchPolicy: "no-cache",
     });
-  const [fetchStreakMutation, { data: fetchResult }] = useMutation(FETCH_STREAK, {
+  const [fetchStreak, { data: fetchResult }] = useMutation(FETCH_STREAK, {
     context: { clientName: 'customBE' },
     fetchPolicy: "no-cache",
   });
@@ -45,14 +45,6 @@ const SproutsProvider: React.FC<PropsWithChildren> = ({ children }) => {
       setCurrentStreak(fetchResult.incrementStreak.streak);
     }
   }, [fetchResult?.fetchStreak?.streak]);
-
-  const incrementStreak = useCallback(async () => {
-    incrementStreakMutation();
-  }, []);
-
-  const fetchStreak = useCallback(async () => {
-    fetchStreakMutation();
-  }, []);
 
   const updateSprouts = useCallback(async () => {
     getUserActionCount();
