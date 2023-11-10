@@ -4,7 +4,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { styles } from "./styles";
 import CompostHeader from "components/CompostHeader";
 import MenuIconHeader from "components/MenuIconHeader";
-import SproutsCounterHeader from "components/SproutsCounterHeader";
+import SproutsHeader from "components/SproutsHeader";
 import WebView from "react-native-webview";
 import Colors from "constants/Colors";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
@@ -50,7 +50,7 @@ const Learn: React.FC<Props> = ({ navigation, route }) => {
       <CompostHeader
         containerStyle={{ backgroundColor: Colors.white }}
         leftAction={<MenuIconHeader onPress={() => handleNavigation()} />}
-        rightAction={<SproutsCounterHeader onPress={handleSprouts} />}
+        rightAction={<SproutsHeader onPress={handleSprouts} />}
       />
       <View style={styles.container}>
         <View style={styles.refreshStyle}>

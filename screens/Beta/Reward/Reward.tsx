@@ -12,7 +12,7 @@ import { openUrlWithBrowser } from "utils/url";
 import { prizeURI } from "services/links";
 import { analyticsService } from "services/analytics";
 import MenuIconHeader from "components/MenuIconHeader";
-import SproutsCounterHeader from "components/SproutsCounterHeader";
+import SproutsHeader from "components/SproutsHeader";
 import InviteUsers from "../../../components/InviteUsers";
 import MarkDown from "components/MarkDown";
 
@@ -62,7 +62,7 @@ const Reward: React.FC<Props> = ({ navigation, route }) => {
       <View style={{ flex: 1 }}>
         <CompostHeader
           leftAction={<MenuIconHeader onPress={() => handleNavigation()} />}
-          rightAction={<SproutsCounterHeader />}
+          rightAction={<SproutsHeader />}
         />
         <ScrollView showsVerticalScrollIndicator={false}>
           <View style={styles.containerContent}>

@@ -8,8 +8,8 @@ import Streak from "../assets/svg/Streak.svg";
 import { LanguageTranslation } from "utils/LanguageData";
 import { useSprouts } from "context/SproutsProvider";
 
-const SproutsCounterHeader = ({ onPress }: { onPress: () => void }) => {
-  const { sproutsCount, updateSprouts } = useSprouts();
+const SproutsHeader = ({ onPress }: { onPress: () => void }) => {
+  const { sproutsCount, currentStreak, updateSprouts } = useSprouts();
   const language = useRecoilValue(LanguageData);
 
   const generateSproutString = (count: number) => {
@@ -31,19 +31,21 @@ const SproutsCounterHeader = ({ onPress }: { onPress: () => void }) => {
   }
 
   return (
-    <TouchableOpacity style={{ flexDirection: 'row' }} onPress={onPress}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', paddingRight: 23 }}>
-        <Streak />
-        <View style={{paddingLeft: 8}}>
-          <Text style={styles.counter}>
-            {getStreak()}
-          </Text>
-        </View>
-      </View>
-      <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+    <TouchableOpacity style={styles.container} onPress={onPress}>
+      {
+        currentStreak ? <View style={styles.streak}>
+          <Streak />
+          <View style={{ paddingLeft: 8 }}>
+            <Text style={styles.counterText}>
+              {getStreak()}
+            </Text>
+          </View>
+        </View> : null
+      }
+      <View style={styles.counter}>
         <Plant />
-        <View style={{paddingLeft: 8}}>
-          <Text style={styles.counter}>
+        <View style={styles.value}>
+          <Text style={styles.counterText}>
             {generateSproutString(sproutsCount)}
           </Text>
         </View>
@@ -54,7 +56,18 @@ const SproutsCounterHeader = ({ onPress }: { onPress: () => void }) => {
 };
 
 const styles = StyleSheet.create({
+  container: { flexDirection: 'row', },
+  value: { paddingLeft: 8, },
   counter: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  streak: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingRight: 23,
+  },
+  counterText: {
     justifyContent: "center",
     ...Typography.sprout_Text,
     alignSelf: 'center',
@@ -62,4 +75,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default SproutsCounterHeader;
+export default SproutsHeader;
