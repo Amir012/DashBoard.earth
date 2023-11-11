@@ -60,13 +60,15 @@
 		<dict>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>fb6a09f0ce6765a7be2361556c64d5b13e</string>
+				<string>fb6a09f0ce6765a7be2361556c64d5b13e</string> 
 			</array>
 		</dict>
 	</array>
 	<key>CFBundleVersion</key>
 	<string>1</string>
+	<string>9</string>
 	<key>FacebookAdvertiserIDCollectionEnabled</key>
+
 	<false/>
 	<key>FacebookAppID</key>
 	<string>502763768214419</string>
@@ -198,5 +200,7 @@
 		<string>dashboardearth.test-app.link</string>
 		<string>dashboardearth-alternate.test-app.link</string>
 	</array>
+	<key>NSUserTrackingUsageDescription</key>
+	<string>App would like to access IDFA for tracking purpose</string>	
 </dict>
 </plist>
