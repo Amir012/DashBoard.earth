@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
 import { StatusBar } from "expo-status-bar";
-import { LogBox } from "react-native";
+import { LogBox, Platform } from "react-native";
 import { ActionSheetProvider } from "@expo/react-native-action-sheet";
 import { Host } from "react-native-portalize";
 import { SafeAreaProvider } from "react-native-safe-area-context";
@@ -24,11 +24,13 @@ import { SproutsProvider } from "context/SproutsProvider";
 import { Settings } from "react-native-fbsdk-next";
 
 const tracking = () => {
-  requestTrackingPermissionsAsync().then(({ status }: {status: string}) => {
-    if (status === "granted") {
-      Settings.setAdvertiserTrackingEnabled(true);
-    }
-  });
+  if (Platform.OS === "ios") {
+    requestTrackingPermissionsAsync().then(({ status }: { status: string }) => {
+      if (status === "granted") {
+        Settings.setAdvertiserTrackingEnabled(true);
+      }
+    });
+  }
 }
 
 tracking();
@@ -65,26 +67,26 @@ export default function App() {
   LogBox.ignoreLogs(["VirtualizedLists should never be nested"]);
 
   return (
-      <SafeAreaProvider>
-        <NativeBaseProvider>
-          <ActionSheetProvider>
-            <Host>
-              <ApolloProvider client={apiClient}>
-                <RecoilRoot>
-                  <UserProvider>
-                    <SproutsProvider>
-                      <StatusBar style={"dark"} />
-                      <Navigation colorScheme={colorScheme} />
-                    </SproutsProvider>
-                  </UserProvider>
-                </RecoilRoot>
-              </ApolloProvider>
-              <ApolloProvider client={apiClient2}>
-                {/* Any components that need to use apiClient2 */}
-              </ApolloProvider>
-            </Host>
-          </ActionSheetProvider>
-        </NativeBaseProvider>
-      </SafeAreaProvider>
-    );
-  }
+    <SafeAreaProvider>
+      <NativeBaseProvider>
+        <ActionSheetProvider>
+          <Host>
+            <ApolloProvider client={apiClient}>
+              <RecoilRoot>
+                <UserProvider>
+                  <SproutsProvider>
+                    <StatusBar style={"dark"} />
+                    <Navigation colorScheme={colorScheme} />
+                  </SproutsProvider>
+                </UserProvider>
+              </RecoilRoot>
+            </ApolloProvider>
+            <ApolloProvider client={apiClient2}>
+              {/* Any components that need to use apiClient2 */}
+            </ApolloProvider>
+          </Host>
+        </ActionSheetProvider>
+      </NativeBaseProvider>
+    </SafeAreaProvider>
+  );
+}
