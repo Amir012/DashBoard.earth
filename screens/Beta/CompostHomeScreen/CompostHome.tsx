@@ -29,7 +29,7 @@ import Colors from "constants/Colors";
 import CompostImpactModal from "components/CompostImpactModal";
 import { analyticsService } from "services/analytics";
 import global from "../../../services/global";
-import SproutsCounterHeader from "components/SproutsCounterHeader";
+import SproutsHeader from "components/SproutsHeader";
 import { useLazyQuery, useMutation, useQuery } from "@apollo/client";
 import {
   CREATE_COMPOST_UPDATE_USER_ACTION_WEEK,
@@ -71,6 +71,7 @@ import CompostMemberAvatars from "components/CompostMemberAvatars";
 import Typography from "constants/Typography";
 import { storageService } from "services/storage";
 import Config from "react-native-config";
+import { TouchableHighlight } from "react-native-gesture-handler";
 
 interface Props {
   navigation: any;
@@ -115,14 +116,13 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
   const [actionWidth] = useState(new Animated.Value(233));
   const [filteredData, setFilteredData] = useState([]);
   const [impactList, setImpactList] = useState(0);
-  const { updateSprouts } = useSprouts();
+  const { updateSprouts, fetchStreak, incrementStreak } = useSprouts();
   const {
     checkCompostTooltip,
     currentNeighborhood,
     totalActionWeeks,
     updateImpact,
     getUserNeighborhoodData,
-    removeCurrentNeighborhood,
   } = useUserSettings();
   const appState = useRef(AppState.currentState);
 
@@ -132,6 +132,10 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
       fetchPolicy: "network-only",
     }
   );
+
+  useEffect(() => {
+    fetchStreak();
+  }, []);
 
   useEffect(() => {
     if (compostTrack?.tracks?.nodes?.length > 0) {
@@ -481,6 +485,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
     setMeTabModal(true);
     handleItemClick(0);
     updateImpact();
+    incrementStreak();
   };
 
   const getTabs = useCallback((userNeighborhood: string) => {
@@ -800,7 +805,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
         <View style={{ flex: 1 }}>
           <CompostHeader
             leftAction={<MenuIconHeader onPress={handleNavigation} />}
-            rightAction={<SproutsCounterHeader onPress={handleSprouts} />}
+            rightAction={<SproutsHeader onPress={handleSprouts} />}
           />
           <ScrollView
             style={styles.mainScrollView}
@@ -809,7 +814,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
           >
             <View style={{ height: 390 }}>
               {compostComplete === false ? (
-                <View style={{ height: "100%" }}>
+                <TouchableOpacity style={{ height: "100%" }}>
                   <Text style={styles.featured}>
                     {LanguageTranslation("HOME_HEADER", language) ||
                       "Action for you in"}
@@ -818,7 +823,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
                     onPressAction={handleCompostedAction}
                     isActive={true}
                   />
-                </View>
+                </TouchableOpacity>
               ) : (
                 <PostCompostMessage />
               )}

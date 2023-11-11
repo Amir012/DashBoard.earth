@@ -35,16 +35,16 @@ const SproutsProvider: React.FC<PropsWithChildren> = ({ children }) => {
   const [currentStreak, setCurrentStreak] = useState<number | undefined>(undefined);
 
   useEffect(() => {
-    if (incrementResult?.fetchStreak?.streak) {
-      setCurrentStreak(incrementResult.fetchStreak.streak);
-    }
-  }, [incrementResult?.fetchStreak?.streak]);
-
-  useEffect(() => {
-    if (fetchResult?.incrementStreak?.streak) {
-      setCurrentStreak(fetchResult.incrementStreak.streak);
+    if (fetchResult?.fetchStreak?.streak) {
+      setCurrentStreak(fetchResult.fetchStreak.streak);
     }
   }, [fetchResult?.fetchStreak?.streak]);
+
+  useEffect(() => {
+    if (incrementResult?.incrementStreak?.streak) {
+      setCurrentStreak(incrementResult.incrementStreak.streak);
+    }
+  }, [incrementResult?.incrementStreak?.streak]);
 
   const updateSprouts = useCallback(async () => {
     getUserActionCount();
