@@ -37,7 +37,6 @@ const CompostImpactModal: React.FC<Props> = ({
   });
 
   const onSharePress = useCallback(async () => {
-    console.log(impactData?.impacts?.nodes[0]?.description);
     if (impactData && impactData?.impacts?.nodes?.length > 0) {
       const impact = impactData?.impacts?.nodes[0];
       const description = LanguageTranslation("MVP_IMPACT_SHARE", language);
