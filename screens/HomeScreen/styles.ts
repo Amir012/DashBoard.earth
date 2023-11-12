@@ -10,6 +10,11 @@ export const styles = StyleSheet.create({
     alignItems: "center",
     paddingRight: 40,
   },
+  ActionShadowBoxLoading:{
+    marginBottom: 30,
+    paddingHorizontal: 20,
+    flexDirection: "row",
+  },
   impactDate: {
     color: Colors.boldBlue,
     position: "absolute",
