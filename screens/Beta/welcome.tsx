@@ -8,10 +8,9 @@ import { useRecoilValue } from "recoil";
 import { LanguageData, LoggedInUserId } from "services/state";
 import { LinearGradient } from "expo-linear-gradient";
 import Colors from "constants/Colors";
-import { analytics, analyticsService } from "services/analytics";
+import {  analyticsService } from "services/analytics";
 import { storageService } from "services/storage";
-import BackIcon from "../../assets/svg/BackIconBeta.svg";
-import ProgressBar from "../../assets/svg/CompostProgressBar.svg";
+
 import CustomHeader from "./Component/HeaderComponent";
 interface Props {
   navigation: any;
@@ -128,6 +127,7 @@ const BetaWelcomeScreen: React.FC<Props> = ({ navigation }) => {
             </View>
           </View>
         ))}
+        <View style={{marginBottom:80}}></View>
       </ScrollView>
         <View style={styles.get_started}>
           <TouchableOpacity
