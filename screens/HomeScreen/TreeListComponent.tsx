@@ -298,14 +298,6 @@ const TreeListComponent: React.FC<Props> = ({
     Platform.OS === "android" ? Pressable : TouchableOpacity;
   return (
     <View>
-      {allActionLoading ? (
-        <View style={styles.ActionShadowBoxLoading}>
-          <ShadowLoader height={260} width={260} />
-          <View style={{ paddingHorizontal: 15 }}>
-            <ShadowLoader height={260} width={260} />
-          </View>
-        </View>
-      ) : (
         <FlatList
           horizontal
           data={tracksList || []}
@@ -400,7 +392,6 @@ const TreeListComponent: React.FC<Props> = ({
             </>
           )}
         />
-      )}
     </View>
   );
 };

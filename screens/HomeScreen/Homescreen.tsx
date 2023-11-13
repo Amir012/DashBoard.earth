@@ -6,7 +6,6 @@ import {
   BackHandler,
   Platform,
   Linking,
-  Alert,
   Dimensions,
 } from "react-native";
 import { styles } from "./styles";
@@ -63,7 +62,6 @@ import { analytics, analyticsService } from "services/analytics";
 import { LanguageTranslation } from "utils/LanguageData";
 import { Image, ScrollView } from "native-base";
 import TreeListComponent from "./TreeListComponent";
-import Colors from "constants/Colors";
 import {
   branchLinkFollowed,
   branchLinkFollowedForCustomerIO,
@@ -83,12 +81,10 @@ import Constants from "expo-constants";
 import LogRocket from "@logrocket/react-native";
 import DefaultUserModal from "components/DefaultUserModal";
 import LogoutModal from "components/LogoutModal";
-import { ActivityIndicator } from "react-native-paper";
 import { useDelayedMountHook } from "utils/hooks";
 import Config from "react-native-config";
 import { useUserSettings } from "context/UserProvider";
-import ContentLoader, { Rect } from "react-content-loader/native";
-import ShadowLoader from "components/ShadowLoading";
+import HomeScreenShimer from "components/ShimerEffect/HomeScreenShimerShadow";
 interface Props {
   navigation: any;
   route: any;
@@ -1136,41 +1132,44 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
     setAnonymousDeepLink(false);
     SetBranchDeepLink(true);
   };
+  if (
+    compostTrachLoading ||
+    allActionLoading ||
+    climateActionLoading ||
+    !filterdstatus
+  ) {
+    return <HomeScreenShimer />;
+  } 
 
-  return (
-    <View style={styles.morePathMain}>
-      <View style={{ marginTop: "8%" }}>
-        <ScrollView
-          style={{
-            paddingTop: "8%",
-          }}
-          showsVerticalScrollIndicator={false}
-          ref={scrollRef}
-        >
-          <View style={styles.HomeContainer}>
-            <Text style={styles.featured} numberOfLines={1}>
-              {neighboorhoodName && !userDataLLoading
-                ? LanguageTranslation("HOME_ACTIONS_FOR_YOU", language) ||
-                  "Action for you in"
-                : "Recommended Actions"}
-            </Text>
-            {neighboorhoodName ? (
-              <Text style={styles.seeall}>{neighboorhoodName}</Text>
-            ) : null}
-          </View>
-          <TreeListComponent
-            home={true}
-            allActionLoading={allActionLoading || climateActionLoading}
-            tracksList={filterdstatus}
-            navigation={navigation}
-            screen={"HomeScreen"}
-            afterAuthActionNavigation={AfterAuthActionNavigation}
-          />
-          {compostTrachLoading ? (
-            <View style={{ paddingHorizontal: 20 }}>
-              <ShadowLoader height={350} width={screenWidth - 40} />
+    return (
+      <View style={styles.morePathMain}>
+        <View style={{ marginTop: "8%" }}>
+          <ScrollView
+            style={{
+              paddingTop: "8%",
+            }}
+            showsVerticalScrollIndicator={false}
+            ref={scrollRef}
+          >
+            <View style={styles.HomeContainer}>
+              <Text style={styles.featured} numberOfLines={1}>
+                {neighboorhoodName && !userDataLLoading
+                  ? LanguageTranslation("HOME_ACTIONS_FOR_YOU", language) ||
+                    "Action for you in"
+                  : "Recommended Actions"}
+              </Text>
+              {neighboorhoodName ? (
+                <Text style={styles.seeall}>{neighboorhoodName}</Text>
+              ) : null}
             </View>
-          ) : (
+            <TreeListComponent
+              home={true}
+              allActionLoading={allActionLoading || climateActionLoading}
+              tracksList={filterdstatus}
+              navigation={navigation}
+              screen={"HomeScreen"}
+              afterAuthActionNavigation={AfterAuthActionNavigation}
+            />
             <View style={styles.Compost_card_container}>
               <Image
                 source={require("../../assets/images/SignUp.gif")}
@@ -1200,41 +1199,40 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
                 </Text>
               </TouchableOpacity>
             </View>
-          )}
-        </ScrollView>
-      </View>
-      <DefaultUserModal
-        navigation={navigation}
-        hide={() => Close()}
-        isVisible={anonymousDeepLink}
-      />
-      <Modal isVisible={trackExist}>
-        <View style={styles.modalContainer}>
-          <Text style={styles.modalTitle}>
-            {LanguageTranslation(
-              "HOME_ACTION_NOT_AVAILABLE_LOCATION",
-              language
-            )}
-          </Text>
-          <Button
-            label={LanguageTranslation(
-              "HOME_ACTION_NOT_AVAILABLE_LOCATION_BUTTON",
-              language
-            )}
-            style={styles.modalBtn}
-            onPress={() => setTrackExist(false)}
-          />
+          </ScrollView>
         </View>
-      </Modal>
-      <LogoutModal
-        navigation={navigation}
-        hide={() => Close()}
-        allow={() => notificationPrompt()}
-        isVisible={notificationModal}
-        homeScreen={true}
-        setNotificationModal={setNotificationModal}
-      />
-    </View>
-  );
+        <DefaultUserModal
+          navigation={navigation}
+          hide={() => Close()}
+          isVisible={anonymousDeepLink}
+        />
+        <Modal isVisible={trackExist}>
+          <View style={styles.modalContainer}>
+            <Text style={styles.modalTitle}>
+              {LanguageTranslation(
+                "HOME_ACTION_NOT_AVAILABLE_LOCATION",
+                language
+              )}
+            </Text>
+            <Button
+              label={LanguageTranslation(
+                "HOME_ACTION_NOT_AVAILABLE_LOCATION_BUTTON",
+                language
+              )}
+              style={styles.modalBtn}
+              onPress={() => setTrackExist(false)}
+            />
+          </View>
+        </Modal>
+        <LogoutModal
+          navigation={navigation}
+          hide={() => Close()}
+          allow={() => notificationPrompt()}
+          isVisible={notificationModal}
+          homeScreen={true}
+          setNotificationModal={setNotificationModal}
+        />
+      </View>
+    );
 };
 export default HomeScreen;

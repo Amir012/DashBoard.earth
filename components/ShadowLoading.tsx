@@ -1,8 +1,14 @@
 import React from "react";
-import ContentLoader, { Rect, Circle, Path } from "react-content-loader/native";
+import ContentLoader, { Rect } from "react-content-loader/native";
 import { View } from "react-native";
 
-const ShadowLoader = ({ props, height, width }) => (
+interface Props {
+  props?: any;
+  height?: any;
+  width?: any;
+}
+
+const ShadowLoader: React.FC<Props> = ({ props, height, width }) => (
   <View>
     <ContentLoader
       speed={2}
@@ -12,7 +18,7 @@ const ShadowLoader = ({ props, height, width }) => (
       foregroundColor="#FFFDF5"
       {...props}
     >
-      <Rect x="0" y="0" rx="15" ry="10" width="100%" height="100%" />
+      <Rect x="0" y="0" rx="7" ry="10" width="100%" height="100%" />
     </ContentLoader>
   </View>
 );
