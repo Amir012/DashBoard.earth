@@ -183,10 +183,11 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
     };
   }, []);
 
-  const { data: compostCount, loading: compostLoading } = useQuery(
+  const [getCompostCount, { data: compostCount, loading: compostLoading }] = useLazyQuery(
     GET_COMPOST_ACTION_COMPLETEION_COUNT,
     {
       client: apiClient2,
+      fetchPolicy: "no-cache",
     }
   );
   const { data: userData, loading: userDataLLoading } = useQuery(
@@ -196,21 +197,21 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
     }
   );
 
-  useEffect(() => {
-    const customerData = new CustomerioConfig();
-    customerData.logLevel = CioLogLevel.debug;
-    customerData.enableInApp = true;
-    customerData.autoTrackPushEvents = true;
-    // In-app messages are optional and disabled by default
-    // To enable in-app messages, set enableInApp to true
-    const prod = Config.ENVIRONMENT === "production";
-    const env = new CustomerIOEnv();
-    env.siteId = prod ? "01e91161697458b438a4" : "e8cfabc7aa17cee5d32e";
-    env.apiKey = prod ? "c1848adad406f59e911b" : "5d40d47bcddf573c336d";
-    env.region = Region.US;
+  // useEffect(() => {
+  //   const customerData = new CustomerioConfig();
+  //   customerData.logLevel = CioLogLevel.debug;
+  //   customerData.enableInApp = true;
+  //   customerData.autoTrackPushEvents = true;
+  //   // In-app messages are optional and disabled by default
+  //   // To enable in-app messages, set enableInApp to true
+  //   const prod = Config.ENVIRONMENT === "production";
+  //   const env = new CustomerIOEnv();
+  //   env.siteId = prod ? "01e91161697458b438a4" : "e8cfabc7aa17cee5d32e";
+  //   env.apiKey = prod ? "c1848adad406f59e911b" : "5d40d47bcddf573c336d";
+  //   env.region = Region.US;
 
-    CustomerIO.initialize(env, customerData);
-  }, []);
+  //   CustomerIO.initialize(env, customerData);
+  // }, []);
 
   // we need to delay requesting push permission a bit
   // otherwise it will freeze the screen transition
@@ -258,6 +259,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
 
   useEffect(() => {
     (async () => {
+      getCompostCount()
       let permission = await Notifications?.getPermissionsAsync();
       let asyncPermission = await AsyncStorage.getItem(
         "notification_permission"
@@ -376,7 +378,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
         if (
           indexCount <= 2 &&
           item?.user?.profilePicture === null &&
-          filteredData === null
+          filteredData.length === 0
         ) {
           filteredDataCount.push({ ...item.user });
           indexCount++;
@@ -384,7 +386,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
       });
       setFilteredData(filteredDataCount);
     }
-  }, [compostLoading, compostCount]);
+  }, [!compostLoading]);
 
   function actionAnimateZoomIn(terminator: any) {
     if (terminator) {
@@ -642,9 +644,9 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
         actionId:
           compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.actionId,
       },
-      refetchQueries: [{ query: GET_COMPOST_ACTION_COMPLETEION_COUNT }],
+    refetchQueries: [{ query: GET_COMPOST_ACTION_COMPLETEION_COUNT }],
     });
-
+    getCompostCount();
     if (createActionResult?.data?.createUserAction?.userAction?.id) {
       let dateIs = moment(new Date()).format("MM/DD/YYYY");
       if (
@@ -665,8 +667,8 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
             actionId:
               compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.actionId,
           },
-          refetchQueries: [GET_COMPOST_ACTION_COMPLETEION_COUNT],
         });
+        getCompostCount();
       }
       dateIs = moment(new Date()).format("MM/DD/YYYY");
       await updateCompostUserAction({
@@ -680,7 +682,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
           GET_COMPOST_ACTION_COMPLETEION_COUNT,
         ],
       });
-
+      getCompostCount();
       let lastActionWeekDate = new Date(
         compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.action?.userActionWeeks?.nodes[0]?.lastActionCompletionWeek
       );
@@ -722,6 +724,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
             GET_COMPOST_ACTION_COMPLETEION_COUNT,
           ],
         });
+        getCompostCount();
       }
     }
   };
@@ -789,7 +792,6 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
       );
     }
   };
-
   return (
     <SafeAreaView
       style={styles.main_container_fork3}

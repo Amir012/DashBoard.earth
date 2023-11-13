@@ -34,14 +34,14 @@ const CompostMemberAvatars: React.FC<Props> = ({
 }) => {
   const moreMembersCount = totalMembers - AVATARS_DISPLAYED;
   const hasMoreMembers = moreMembersCount > 0;
-
+  
   return (
     <View style={styles.container}>
       {members?.length > 0 ? (
         <View
           style={[
             styles.avatarsContainer,
-            { width: (members.length - 1) * (imageSize * 0.6) + imageSize },
+            { width: (members.length - 2) * (imageSize * 0.6) + imageSize },
           ]}
         >
           {members?.slice(0, AVATARS_DISPLAYED).map((member, i) => {
