@@ -1,7 +1,7 @@
 import { useQuery } from "@apollo/client";
 import CompostActionModal from "components/CompostActionModal";
 import { GET_IMPACT_BY_TAG } from "modules/Objects/queries";
-import React, { useCallback, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import {
   View,
   StyleSheet,
@@ -28,19 +28,22 @@ const ImpactTab: React.FC<Props> = ({ userActionWeek }) => {
   const [selectedImpact, setSelectedImpact] = useState("");
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const language = useRecoilValue(LanguageData);
+  const [impacts, setImpacts] = useState<any[]>([]);
   const { data: impactData } = useQuery(GET_IMPACT_BY_TAG, {
     variables: { tags: dataTags ?? [] },
-    fetchPolicy: "no-cache",
+    fetchPolicy: "cache-and-network",
   });
 
-  const impacts = dataTags
+    useEffect(() => {
+      const impacts = dataTags
     ?.map((tag) => {
       return impactData?.impacts?.nodes.filter((impact: any) => {
         return impact?.dataTags?.includes(tag);
       });
     })
     .flat();
-
+        setImpacts(impacts);
+    }, [impactData]);
   const handleModalNavigation = (item: any) => {
     analyticsService.track({
       event: "clicked_impact_explanation",

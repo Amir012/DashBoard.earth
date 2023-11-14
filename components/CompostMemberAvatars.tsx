@@ -88,7 +88,7 @@ const CompostMemberAvatars: React.FC<Props> = ({
                   },
                   styles.noAvatar,
                   {
-                    right: i * 15,
+                    right: i * 10,
                     backgroundColor: stringToColor(member?.displayName),
                   },
                 ]}
@@ -122,6 +122,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "center",
     alignItems: "center",
+    paddingLeft:8,
   },
   avatarsContainer: {
     flexDirection: "row",

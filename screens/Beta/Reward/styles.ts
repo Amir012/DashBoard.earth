@@ -40,6 +40,7 @@ export const styles = StyleSheet.create({
     width: "100%",
     backgroundColor: "#F6F7F7",
     borderRadius: 8,
+    marginBottom:20,
     justifyContent: "center",
     alignItems: "center",
     height: 219,
