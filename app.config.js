@@ -22,24 +22,6 @@ export default () => ({
     scheme: "dashboard-earth",
     plugins: [
       [
-        "customerio-expo-plugin",
-          {
-            android: {
-              googleServicesFile: "./files/google-services.json"
-            },
-            ios: {
-              pushNotification: {
-                useRichPush: true,
-                env: {
-                    siteId: "e8cfabc7aa17cee5d32e",
-                    apiKey: "5d40d47bcddf573c336d",
-                    region: "US"
-                 }
-              }
-            }
-          }
-        ],
-      [
         "expo-build-properties",
         {
           "android": {
