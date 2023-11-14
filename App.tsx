@@ -22,6 +22,7 @@ import {
 import { UserProvider } from "context/UserProvider";
 import { SproutsProvider } from "context/SproutsProvider";
 import { Settings } from "react-native-fbsdk-next";
+import { NotificationsProvider } from "context/NotificationsProvider";
 
 const tracking = () => {
   if (Platform.OS === "ios") {
@@ -73,12 +74,14 @@ export default function App() {
           <Host>
             <ApolloProvider client={apiClient}>
               <RecoilRoot>
-                <UserProvider>
-                  <SproutsProvider>
-                    <StatusBar style={"dark"} />
-                    <Navigation colorScheme={colorScheme} />
-                  </SproutsProvider>
-                </UserProvider>
+                <NotificationsProvider>
+                  <UserProvider>
+                    <SproutsProvider>
+                      <StatusBar style={"dark"} />
+                      <Navigation colorScheme={colorScheme} />
+                    </SproutsProvider>
+                  </UserProvider>
+                </NotificationsProvider>
               </RecoilRoot>
             </ApolloProvider>
             <ApolloProvider client={apiClient2}>
