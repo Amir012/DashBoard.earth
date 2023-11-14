@@ -23,7 +23,7 @@ const NeighborhoodLATab: React.FC = ({}) => {
         <ImageBackground
           source={require("../../../../assets/images/LOS_ANGELOS.png")}
           style={styles.backgroundImage}
-          borderRadius={30}
+          borderRadius={16}
         />
         <View style={styles.cardContent}>
           <Text style={styles.cardValueText}>74%</Text>
@@ -90,10 +90,13 @@ const styles = StyleSheet.create({
     width: "100%",
     justifyContent: "center",
     alignItems: "center",
+    marginBottom: 10,
   },
   invite: {
     width: "100%",
     backgroundColor: "#F6F7F7",
+    marginTop: 7,
+    marginBottom: 18,
     borderRadius: 8,
     paddingVertical: 40,
     justifyContent: "center",

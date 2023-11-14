@@ -84,8 +84,9 @@ import DefaultUserModal from "components/DefaultUserModal";
 import LogoutModal from "components/LogoutModal";
 import { ActivityIndicator } from "react-native-paper";
 import { useDelayedMountHook } from "utils/hooks";
-import Config from "react-native-config";
 import { useUserSettings } from "context/UserProvider";
+import { useNotifications } from "context/NotificationsProvider";
+
 interface Props {
   navigation: any;
   route: any;
@@ -127,6 +128,7 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
   const { reset } = useUserSettings();
 
   const [createUserLocation] = useMutation(CREATE_USER_LOCATION);
+  const { initCustomerIO } = useNotifications();
 
   useEffect(() => {
     (async () => {
@@ -711,20 +713,7 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
   );
 
   useEffect(() => {
-    const customerData = new CustomerioConfig();
-    customerData.logLevel = CioLogLevel.debug;
-    customerData.enableInApp = true;
-    customerData.autoTrackPushEvents = true;
-
-    // In-app messages are optional and disabled by default
-    // To enable in-app messages, set enableInApp to true
-    const prod = Config.ENVIRONMENT === "production";
-    const env = new CustomerIOEnv();
-    env.siteId = prod ? "01e91161697458b438a4" : "e8cfabc7aa17cee5d32e";
-    env.apiKey = prod ? "c1848adad406f59e911b" : "5d40d47bcddf573c336d";
-    env.region = Region.US;
-
-    CustomerIO.initialize(env, customerData);
+    initCustomerIO();
   }, []);
 
   // we need to delay requesting push permission a bit
