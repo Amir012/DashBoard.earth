@@ -24,6 +24,11 @@ export default {
     fontFamily: "gilroy-bold",
     lineHeight: 17,
   },
+  giloryBold_16_line19: {
+    fontSize: 16,
+    fontFamily: "gilroy-bold",
+    lineHeight: 19.2,
+  },
   gilorybold_14_line20: {
     fontSize: 14,
     fontFamily: "gilroy-bold",
@@ -403,6 +408,16 @@ export default {
     fontSize: 25,
     fontFamily: "gilroy-bold",
     lineHeight: 28,
+  },
+  Invite_heading: {
+    fontSize: 18,
+    fontFamily: "gilroy-semibold",
+    lineHeight: 21,
+  },
+  Invite_text: {
+    fontSize: 14,
+    fontFamily: "gilroy-medium",
+    lineHeight: 16.8,
   },
   SubHeader2: {
     fontSize: 14,

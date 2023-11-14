@@ -29,7 +29,7 @@ import Colors from "constants/Colors";
 import CompostImpactModal from "components/CompostImpactModal";
 import { analyticsService } from "services/analytics";
 import global from "../../../services/global";
-import SproutsCounterHeader from "components/SproutsCounterHeader";
+import SproutsHeader from "components/SproutsHeader";
 import { useLazyQuery, useMutation, useQuery } from "@apollo/client";
 import {
   CREATE_COMPOST_UPDATE_USER_ACTION_WEEK,
@@ -71,6 +71,7 @@ import CompostMemberAvatars from "components/CompostMemberAvatars";
 import Typography from "constants/Typography";
 import { storageService } from "services/storage";
 import Config from "react-native-config";
+import { useNotifications  } from "context/NotificationsProvider";
 
 interface Props {
   navigation: any;
@@ -90,6 +91,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
   const setDefaultTab = useSetRecoilState(setDefaultTabKey);
   const scrollRef = useRef<ScrollView>(null);
   const textInput = useRef<TextInput>(null);
+  const { initCustomerIO } = useNotifications();
 
   useScrollToTop(scrollRef);
 
@@ -115,14 +117,13 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
   const [actionWidth] = useState(new Animated.Value(233));
   const [filteredData, setFilteredData] = useState([]);
   const [impactList, setImpactList] = useState(0);
-  const { updateSprouts } = useSprouts();
+  const { updateSprouts, fetchStreak, incrementStreak } = useSprouts();
   const {
     checkCompostTooltip,
     currentNeighborhood,
     totalActionWeeks,
     updateImpact,
     getUserNeighborhoodData,
-    removeCurrentNeighborhood,
   } = useUserSettings();
   const appState = useRef(AppState.currentState);
 
@@ -132,6 +133,10 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
       fetchPolicy: "network-only",
     }
   );
+
+  useEffect(() => {
+    fetchStreak();
+  }, []);
 
   useEffect(() => {
     if (compostTrack?.tracks?.nodes?.length > 0) {
@@ -179,10 +184,11 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
     };
   }, []);
 
-  const { data: compostCount, loading: compostLoading } = useQuery(
+  const [getCompostCount, { data: compostCount, loading: compostLoading }] = useLazyQuery(
     GET_COMPOST_ACTION_COMPLETEION_COUNT,
     {
       client: apiClient2,
+      fetchPolicy: "no-cache",
     }
   );
   const { data: userData, loading: userDataLLoading } = useQuery(
@@ -192,20 +198,9 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
     }
   );
 
-  useEffect(() => {
-    const customerData = new CustomerioConfig();
-    customerData.logLevel = CioLogLevel.debug;
-    customerData.enableInApp = true;
-    customerData.autoTrackPushEvents = true;
-    // In-app messages are optional and disabled by default
-    // To enable in-app messages, set enableInApp to true
-    const prod = Config.ENVIRONMENT === "production";
-    const env = new CustomerIOEnv();
-    env.siteId = prod ? "01e91161697458b438a4" : "e8cfabc7aa17cee5d32e";
-    env.apiKey = prod ? "c1848adad406f59e911b" : "5d40d47bcddf573c336d";
-    env.region = Region.US;
 
-    CustomerIO.initialize(env, customerData);
+  useEffect(() => {
+    initCustomerIO();
   }, []);
 
   // we need to delay requesting push permission a bit
@@ -254,6 +249,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
 
   useEffect(() => {
     (async () => {
+      getCompostCount()
       let permission = await Notifications?.getPermissionsAsync();
       let asyncPermission = await AsyncStorage.getItem(
         "notification_permission"
@@ -372,7 +368,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
         if (
           indexCount <= 2 &&
           item?.user?.profilePicture === null &&
-          filteredData === null
+          filteredData.length === 0
         ) {
           filteredDataCount.push({ ...item.user });
           indexCount++;
@@ -380,7 +376,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
       });
       setFilteredData(filteredDataCount);
     }
-  }, [compostLoading, compostCount]);
+  }, [!compostLoading]);
 
   function actionAnimateZoomIn(terminator: any) {
     if (terminator) {
@@ -481,6 +477,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
     setMeTabModal(true);
     handleItemClick(0);
     updateImpact();
+    incrementStreak();
   };
 
   const getTabs = useCallback((userNeighborhood: string) => {
@@ -637,9 +634,9 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
         actionId:
           compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.actionId,
       },
-      refetchQueries: [{ query: GET_COMPOST_ACTION_COMPLETEION_COUNT }],
+    refetchQueries: [{ query: GET_COMPOST_ACTION_COMPLETEION_COUNT }],
     });
-
+    getCompostCount();
     if (createActionResult?.data?.createUserAction?.userAction?.id) {
       let dateIs = moment(new Date()).format("MM/DD/YYYY");
       if (
@@ -660,8 +657,8 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
             actionId:
               compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.actionId,
           },
-          refetchQueries: [GET_COMPOST_ACTION_COMPLETEION_COUNT],
         });
+        getCompostCount();
       }
       dateIs = moment(new Date()).format("MM/DD/YYYY");
       await updateCompostUserAction({
@@ -675,7 +672,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
           GET_COMPOST_ACTION_COMPLETEION_COUNT,
         ],
       });
-
+      getCompostCount();
       let lastActionWeekDate = new Date(
         compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.action?.userActionWeeks?.nodes[0]?.lastActionCompletionWeek
       );
@@ -717,6 +714,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
             GET_COMPOST_ACTION_COMPLETEION_COUNT,
           ],
         });
+        getCompostCount();
       }
     }
   };
@@ -784,7 +782,6 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
       );
     }
   };
-
   return (
     <SafeAreaView
       style={styles.main_container_fork3}
@@ -800,7 +797,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
         <View style={{ flex: 1 }}>
           <CompostHeader
             leftAction={<MenuIconHeader onPress={handleNavigation} />}
-            rightAction={<SproutsCounterHeader onPress={handleSprouts} />}
+            rightAction={<SproutsHeader onPress={handleSprouts} />}
           />
           <ScrollView
             style={styles.mainScrollView}
@@ -809,7 +806,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
           >
             <View style={{ height: 390 }}>
               {compostComplete === false ? (
-                <View style={{ height: "100%" }}>
+                <TouchableOpacity style={{ height: "100%" }}>
                   <Text style={styles.featured}>
                     {LanguageTranslation("HOME_HEADER", language) ||
                       "Action for you in"}
@@ -818,7 +815,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
                     onPressAction={handleCompostedAction}
                     isActive={true}
                   />
-                </View>
+                </TouchableOpacity>
               ) : (
                 <PostCompostMessage />
               )}

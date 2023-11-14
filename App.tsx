@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
 import { StatusBar } from "expo-status-bar";
-import { LogBox } from "react-native";
+import { LogBox, Platform } from "react-native";
 import { ActionSheetProvider } from "@expo/react-native-action-sheet";
 import { Host } from "react-native-portalize";
 import { SafeAreaProvider } from "react-native-safe-area-context";
@@ -11,6 +11,7 @@ import useCachedResources from "./hooks/useCachedResources";
 import useColorScheme from "./hooks/useColorScheme";
 import Navigation from "./navigation";
 import { NativeBaseProvider } from "native-base";
+import { requestTrackingPermissionsAsync } from 'expo-tracking-transparency';
 
 import {
   useFonts,
@@ -20,6 +21,20 @@ import {
 } from "@expo-google-fonts/lato";
 import { UserProvider } from "context/UserProvider";
 import { SproutsProvider } from "context/SproutsProvider";
+import { Settings } from "react-native-fbsdk-next";
+import { NotificationsProvider } from "context/NotificationsProvider";
+
+const tracking = () => {
+  if (Platform.OS === "ios") {
+    requestTrackingPermissionsAsync().then(({ status }: { status: string }) => {
+      if (status === "granted") {
+        Settings.setAdvertiserTrackingEnabled(true);
+      }
+    });
+  }
+}
+
+tracking();
 
 export default function App() {
   const isLoadingComplete = useCachedResources();
@@ -59,12 +74,14 @@ export default function App() {
           <Host>
             <ApolloProvider client={apiClient}>
               <RecoilRoot>
-                <UserProvider>
-                  <SproutsProvider>
-                    <StatusBar style={"dark"} />
-                    <Navigation colorScheme={colorScheme} />
-                  </SproutsProvider>
-                </UserProvider>
+                <NotificationsProvider>
+                  <UserProvider>
+                    <SproutsProvider>
+                      <StatusBar style={"dark"} />
+                      <Navigation colorScheme={colorScheme} />
+                    </SproutsProvider>
+                  </UserProvider>
+                </NotificationsProvider>
               </RecoilRoot>
             </ApolloProvider>
             <ApolloProvider client={apiClient2}>

@@ -8,7 +8,7 @@ import { LoggedInUserId } from "services/state";
 import { sharingService } from "services/sharing";
 import { useQuery } from "@apollo/client";
 import { CURRENT_USER_DATA } from "modules/Auth";
-
+import Typography from "constants/Typography";
 interface Props {
   headerText: string;
   subHeaderText: string;
@@ -44,20 +44,18 @@ const InviteUsers: React.FC<Props> = ({
   return (
     <View style={styles.container}>
       <View style={styles.content}>
-        <View
-          style={styles.avatars}
-        >
+        <View style={styles.avatars}>
           <Image
             source={require("../assets/images/TestAvatar3.png")}
-            style={[styles.avatar, {left: 0}]}
+            style={[styles.avatar, { left: 0 }]}
           />
           <Image
             source={require("../assets/images/TestAvatar2.png")}
-            style={[styles.avatar, {left: 22}]}
+            style={[styles.avatar, { left: 22 }]}
           />
           <Image
             source={require("../assets/images/TestAvatar1.png")}
-            style={[styles.avatar, {left: 44}]}
+            style={[styles.avatar, { left: 44 }]}
           />
         </View>
         <View style={styles.header}>
@@ -85,6 +83,7 @@ const styles = StyleSheet.create({
   },
   avatars: {
     flexDirection: "row",
+    marginTop: 20,
     width: 85,
     alignItems: "center",
     justifyContent: "center",
@@ -103,18 +102,14 @@ const styles = StyleSheet.create({
   headerText: {
     textAlign: "center",
     paddingHorizontal: 25,
-    fontSize: 18,
+    ...Typography.Invite_heading,
     color: Colors.primaryGround900,
-    fontWeight: "600",
-    lineHeight: 21,
   },
-  subHeader: { paddingTop: 4 },
+  subHeader: { paddingTop: 4, paddingHorizontal: 25 },
   subHeaderText: {
     textAlign: "center",
     alignSelf: "center",
-    fontSize: 14,
-    fontWeight: "500",
-    lineHeight: 16,
+    ...Typography.Invite_text,
     color: Colors.primaryGround900,
     paddingTop: 7,
   },
