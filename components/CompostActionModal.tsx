@@ -1,46 +1,45 @@
-import {
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-  Image,
-  ScrollView,
-  Pressable,
-} from "react-native";
+import { StyleSheet, View, ScrollView, Pressable } from "react-native";
 import React from "react";
 import Typography from "constants/Typography";
 import Colors from "constants/Colors";
 import Modal from "react-native-modal";
-import { LanguageTranslation } from "utils/LanguageData";
 import { useRecoilValue } from "recoil";
 import { LanguageData } from "services/state";
 import MarkDown from "components/MarkDown";
-import Plant from "../assets/svg/PottedPlant.svg";
 interface Props {
   isVisible: any;
   hide: any;
   onButtonPress: any;
-  data:any;
+  data: any;
 }
 const CompostActionModal: React.FC<Props> = ({
   isVisible,
   hide,
   onButtonPress,
-  data
+  data,
 }) => {
   const language = useRecoilValue(LanguageData);
+  const handleSwipeComplete = () => {
+    hide(); // Call your hide function to close the modal
+  };
   return (
     <Modal
       hasBackdrop={true}
       isVisible={isVisible}
       onBackdropPress={hide}
+      onSwipeComplete={handleSwipeComplete}
+      swipeDirection="down"
       style={styles.modal_container}
     >
       <View style={styles.container}>
         <ScrollView showsVerticalScrollIndicator={false}>
-          <Pressable style={styles.sub_container} onPress={onButtonPress}></Pressable>
-          {data?.richDescription  ?
-          <MarkDown description={data?.richDescription}/>:null}
+          <Pressable
+            style={styles.sub_container}
+            onPress={onButtonPress}
+          ></Pressable>
+          {data?.richDescription ? (
+            <MarkDown description={data?.richDescription} />
+          ) : null}
         </ScrollView>
       </View>
     </Modal>
@@ -71,7 +70,7 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.border_color_1,
     marginBottom: 50,
     alignSelf: "center",
-    marginTop:10,
+    marginTop: 10,
   },
   textHeading: {
     ...Typography.giloryMed_16_line22,
