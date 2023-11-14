@@ -1,7 +1,7 @@
 import { useQuery } from "@apollo/client";
 import InviteUsers from "components/InviteUsers";
 import { GET_IMPACT_BY_TAG } from "modules/Objects";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { View, ImageBackground, Text, StyleSheet } from "react-native";
 
 import { useRecoilValue } from "recoil";
@@ -20,18 +20,23 @@ const tags = [MVP_NEIGHBORHOOD_1_TAG, MVP_NEIGHBORHOOD_2_TAG];
 const NeighborhoodTab: React.FC<Props> = ({ userActionWeek = 0 }) => {
   const language = useRecoilValue(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
+  const [impacts, setImpacts] = useState<any[]>([]);
   const { data: impactData } = useQuery(GET_IMPACT_BY_TAG, {
     variables: { tags: tags },
-    fetchPolicy: "no-cache",
+    fetchPolicy:"cache-and-network",
   });
 
-  const impacts = tags.map((tag) => {
-    const impact = impactData?.impacts?.nodes.find((impact: any) =>
-      impact?.dataTags?.includes(tag)
-    );
-
-    return impact;
-  });
+  useEffect(() => {
+    if (impactData?.impacts?.nodes) {
+      const updatedImpacts = tags.map((tag) => {
+        const impact = impactData.impacts.nodes.find(
+          (impact: any) => impact?.dataTags?.includes(tag)
+        );
+        return impact;
+      });
+      setImpacts(updatedImpacts);
+    }
+  }, [impactData]);
 
   const onInvitePress = () => {
     analyticsService.track({
