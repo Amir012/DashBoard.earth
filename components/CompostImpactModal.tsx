@@ -9,12 +9,14 @@ import { LanguageData, LoggedInUserId } from "services/state";
 import ShareCircle from "assets/svg/ShareCircle.svg";
 
 import Plant from "../assets/svg/PottedPlant.svg";
+import Streak from "../assets/svg/Streak.svg";
 import { useQuery } from "@apollo/client";
 import { GET_IMPACT_BY_TAG } from "modules/Objects";
 import { getDataTags } from "utils/impact";
 import { sharingService } from "services/sharing";
 import { imageUrlToBase64 } from "utils/image";
 import { analyticsService } from "services/analytics";
+import { useSprouts } from "context/SproutsProvider";
 
 interface Props {
   isVisible: any;
@@ -28,6 +30,7 @@ const CompostImpactModal: React.FC<Props> = ({
   userActionWeek,
   onButtonPress,
 }) => {
+  const { currentStreak } = useSprouts();
   const dataTags = getDataTags(userActionWeek);
   const language = useRecoilValue(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
@@ -73,12 +76,23 @@ const CompostImpactModal: React.FC<Props> = ({
             {LanguageTranslation("REWARDS_SHEET_HEADER", language)}
           </Text>
         </View>
-        <View style={styles.spout_view}>
-          <Plant />
-          <Text style={styles.sprout_text}>
-            {LanguageTranslation("REWARDS_SHEET_POINT_EARNED", language)}
-          </Text>
+        <View style={{ flexDirection: 'row' }}>
+          <View style={styles.leftBadge}>
+            <View style={styles.spout_view}>
+              <Streak />
+              <Text style={styles.sprout_text}>
+                {`${currentStreak} ${LanguageTranslation("MVP_STREAK_COUNTER", language)}`}
+              </Text>
+            </View>
+          </View>
+          <View style={styles.spout_view}>
+            <Plant />
+            <Text style={styles.sprout_text}>
+              {LanguageTranslation("REWARDS_SHEET_POINT_EARNED", language)}
+            </Text>
+          </View>
         </View>
+
         <View>
           <Text style={styles.text}>
             {LanguageTranslation("REWARDS_SHEET_BODY", language)}
@@ -141,10 +155,13 @@ const styles = StyleSheet.create({
     ...Typography.gilroy_medium,
     color: Colors.primaryGround900,
   },
+  badges: { flexDirection: 'row' },
+  leftBadge: {
+    paddingRight: 4,
+  },
   spout_view: {
-    marginTop: "3%",
     flexDirection: "row",
-    width: 114,
+    paddingHorizontal: 10,
     height: 34,
     borderWidth: 1.24,
     borderRadius: 100,
@@ -168,6 +185,6 @@ const styles = StyleSheet.create({
   sprout_text: {
     ...Typography.sprout_Text,
     color: Colors.primaryGround900,
-    marginLeft: 6,
+    paddingLeft: 10,
   },
 });
