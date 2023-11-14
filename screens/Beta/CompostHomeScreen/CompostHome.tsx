@@ -184,10 +184,11 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
     };
   }, []);
 
-  const { data: compostCount, loading: compostLoading } = useQuery(
+  const [getCompostCount, { data: compostCount, loading: compostLoading }] = useLazyQuery(
     GET_COMPOST_ACTION_COMPLETEION_COUNT,
     {
       client: apiClient2,
+      fetchPolicy: "no-cache",
     }
   );
   const { data: userData, loading: userDataLLoading } = useQuery(
@@ -196,6 +197,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
       fetchPolicy: "no-cache",
     }
   );
+
 
   useEffect(() => {
     initCustomerIO();
@@ -247,6 +249,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
 
   useEffect(() => {
     (async () => {
+      getCompostCount()
       let permission = await Notifications?.getPermissionsAsync();
       let asyncPermission = await AsyncStorage.getItem(
         "notification_permission"
@@ -365,7 +368,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
         if (
           indexCount <= 2 &&
           item?.user?.profilePicture === null &&
-          filteredData === null
+          filteredData.length === 0
         ) {
           filteredDataCount.push({ ...item.user });
           indexCount++;
@@ -373,7 +376,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
       });
       setFilteredData(filteredDataCount);
     }
-  }, [compostLoading, compostCount]);
+  }, [!compostLoading]);
 
   function actionAnimateZoomIn(terminator: any) {
     if (terminator) {
@@ -631,9 +634,9 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
         actionId:
           compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.actionId,
       },
-      refetchQueries: [{ query: GET_COMPOST_ACTION_COMPLETEION_COUNT }],
+    refetchQueries: [{ query: GET_COMPOST_ACTION_COMPLETEION_COUNT }],
     });
-
+    getCompostCount();
     if (createActionResult?.data?.createUserAction?.userAction?.id) {
       let dateIs = moment(new Date()).format("MM/DD/YYYY");
       if (
@@ -654,8 +657,8 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
             actionId:
               compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.actionId,
           },
-          refetchQueries: [GET_COMPOST_ACTION_COMPLETEION_COUNT],
         });
+        getCompostCount();
       }
       dateIs = moment(new Date()).format("MM/DD/YYYY");
       await updateCompostUserAction({
@@ -669,7 +672,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
           GET_COMPOST_ACTION_COMPLETEION_COUNT,
         ],
       });
-
+      getCompostCount();
       let lastActionWeekDate = new Date(
         compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.action?.userActionWeeks?.nodes[0]?.lastActionCompletionWeek
       );
@@ -711,6 +714,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
             GET_COMPOST_ACTION_COMPLETEION_COUNT,
           ],
         });
+        getCompostCount();
       }
     }
   };
@@ -778,7 +782,6 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
       );
     }
   };
-
   return (
     <SafeAreaView
       style={styles.main_container_fork3}
