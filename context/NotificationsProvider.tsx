@@ -19,7 +19,7 @@ const NotificationsProvider: React.FC<PropsWithChildren> = ({ children }) => {
         const customerData = new CustomerioConfig();
         customerData.logLevel = CioLogLevel.debug;
         customerData.enableInApp = true;
-        customerData.autoTrackPushEvents = true;
+        customerData.autoTrackPushEvents = false;
 
         const env = new CustomerIOEnv();
         env.siteId = Config.СUSTOMER_SITEID;
