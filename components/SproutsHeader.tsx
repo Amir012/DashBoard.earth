@@ -33,7 +33,7 @@ const SproutsHeader = ({ onPress }: { onPress: () => void }) => {
           <Streak />
           <View style={{ paddingLeft: 8 }}>
             <Text style={styles.counterText}>
-              {currentStreak}
+              {`${currentStreak} ${LanguageTranslation("MVP_STREAK_COUNTER", language)}`}
             </Text>
           </View>
         </View> : null
