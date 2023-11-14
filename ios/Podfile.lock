@@ -593,7 +593,7 @@ PODS:
     - React-RCTImage
   - RNShare (9.4.1):
     - React-Core
-  - RNSVG (12.3.0):
+  - RNSVG (13.14.0):
     - React-Core
   - Yoga (1.14.0)
 
@@ -1035,9 +1035,9 @@ SPEC CHECKSUMS:
   RNInAppBrowser: e36d6935517101ccba0e875bac8ad7b0cb655364
   RNScreens: 4a1af06327774490d97342c00aee0c2bafb497b7
   RNShare: 32e97adc8d8c97d4a26bcdd3c45516882184f8b6
-  RNSVG: 302bfc9905bd8122f08966dc2ce2d07b7b52b9f8
+  RNSVG: d00c8f91c3cbf6d476451313a18f04d220d4f396
   Yoga: 7a4d48cfb35dfa542151e615fa73c1a0d88caf21
 
 PODFILE CHECKSUM: 49fe73faa7c07fde1cfed420d5cbaab4e8c652b1
 
-COCOAPODS: 1.14.2
+COCOAPODS: 1.12.1

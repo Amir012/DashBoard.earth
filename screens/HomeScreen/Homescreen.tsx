@@ -6,7 +6,7 @@ import {
   BackHandler,
   Platform,
   Linking,
-  Alert,
+  Dimensions,
 } from "react-native";
 import { styles } from "./styles";
 import Modal from "react-native-modal";
@@ -62,7 +62,6 @@ import { analytics, analyticsService } from "services/analytics";
 import { LanguageTranslation } from "utils/LanguageData";
 import { Image, ScrollView } from "native-base";
 import TreeListComponent from "./TreeListComponent";
-import Colors from "constants/Colors";
 import {
   branchLinkFollowed,
   branchLinkFollowedForCustomerIO,
@@ -82,9 +81,9 @@ import Constants from "expo-constants";
 import LogRocket from "@logrocket/react-native";
 import DefaultUserModal from "components/DefaultUserModal";
 import LogoutModal from "components/LogoutModal";
-import { ActivityIndicator } from "react-native-paper";
 import { useDelayedMountHook } from "utils/hooks";
 import { useUserSettings } from "context/UserProvider";
+import HomeScreenShimer from "components/ShimerEffect/HomeScreenShimerShadow";
 import { useNotifications } from "context/NotificationsProvider";
 
 interface Props {
@@ -128,8 +127,22 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
   const { reset } = useUserSettings();
 
   const [createUserLocation] = useMutation(CREATE_USER_LOCATION);
+  const [screenWidth, setScreenWidth] = useState(
+    Dimensions.get("window").width
+  );
   const { initCustomerIO } = useNotifications();
 
+  useEffect(() => {
+    const updateDimensions = () => {
+      setScreenWidth(Dimensions.get("window").width);
+    };
+
+    Dimensions.addEventListener("change", updateDimensions);
+
+    return () => {
+      Dimensions.removeEventListener("change", updateDimensions);
+    };
+  }, []);
   useEffect(() => {
     (async () => {
       const userInfo = await AsyncStorage.getItem("USER_INFO");
@@ -198,22 +211,22 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
   ] = useLazyQuery(Climate_Action, {
     fetchPolicy: "no-cache",
   });
-    const { data: allDefaultActionList } = useQuery(GET_ALL_DEFAULT_ACTIONS, {
+  const { data: allDefaultActionList } = useQuery(GET_ALL_DEFAULT_ACTIONS, {
     variables: { userId: loggedInUserId },
     fetchPolicy: "no-cache",
   });
-  const [
-    getClimateInterest,
-    { data: climateImpactData },
-  ] = useLazyQuery(GET_Climate_Impact_Image, {
-    fetchPolicy: "no-cache",
-  });
-  const [
-    getImpactImage,
-    { data: impactInspirationData },
-  ] = useLazyQuery(GET_Impact_Images, {
-    fetchPolicy: "no-cache",
-  });
+  const [getClimateInterest, { data: climateImpactData }] = useLazyQuery(
+    GET_Climate_Impact_Image,
+    {
+      fetchPolicy: "no-cache",
+    }
+  );
+  const [getImpactImage, { data: impactInspirationData }] = useLazyQuery(
+    GET_Impact_Images,
+    {
+      fetchPolicy: "no-cache",
+    }
+  );
 
   const { data: locationData, loading: locationLoading } = useQuery(
     GET_USER_LOCATION,
@@ -223,10 +236,9 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
     }
   );
 
-  const [userLanguage] =
-    useLazyQuery(GET_LANGUAGE_VARIABLES, {
-      fetchPolicy: "network-only",
-    });
+  const [userLanguage] = useLazyQuery(GET_LANGUAGE_VARIABLES, {
+    fetchPolicy: "network-only",
+  });
 
   const { data: trackTypeData, loading: trackTypeLoading } = useQuery(
     GET_TRACK_TYPES,
@@ -258,24 +270,28 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
       fetchPolicy: "network-only",
     });
 
-  const [
-    getProgramsList,
-    { data: programTrackData },
-  ] = useLazyQuery(GET_PROGRAM_TRACKS, {
-    fetchPolicy: "network-only",
-  });
+  const [getProgramsList, { data: programTrackData }] = useLazyQuery(
+    GET_PROGRAM_TRACKS,
+    {
+      fetchPolicy: "network-only",
+    }
+  );
 
   useEffect(() => {
-    (async()=>{
+    (async () => {
       if (userData) {
         let climate_interest =
           userData?.getCurrentUser?.userSetting?.user?.userCharacteristic
             ?.climateInterest;
-            if(userData?.getCurrentUser?.userSetting?.user?.userCharacteristic
-              ?.climateInterest?.length <= 0 || userData?.getCurrentUser?.userSetting?.user?.userCharacteristic === null){
-                climate_interest = await storageService.getClimateInterest();
-                climate_interest = JSON.parse(climate_interest);
-            }
+        if (
+          userData?.getCurrentUser?.userSetting?.user?.userCharacteristic
+            ?.climateInterest?.length <= 0 ||
+          userData?.getCurrentUser?.userSetting?.user?.userCharacteristic ===
+            null
+        ) {
+          climate_interest = await storageService.getClimateInterest();
+          climate_interest = JSON.parse(climate_interest);
+        }
         if (climate_interest?.length > 0) {
           getClimateInterest({
             variables: {
@@ -747,10 +763,10 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
   });
 
   useEffect(() => {
-    (async()=>{
+    async () => {
       await storageService.setCompostMVP("false");
-    })
-  })
+    };
+  });
 
   useEffect(() => {
     (async () => {
@@ -811,10 +827,10 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
       analyticsService.setMxpanelUserProfile({
         notifications_settings: "yes",
       });
-      analyticsService.setCioUserProfile(loggedInUserId,{
+      analyticsService.setCioUserProfile(loggedInUserId, {
         notifications_settings: "yes",
         email: loggedInUserEmail,
-      })
+      });
     } else if (permission?.status === "denied") {
       analyticsService.track({
         event: "notification_settings",
@@ -827,10 +843,10 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
       analyticsService.setMxpanelUserProfile({
         notifications_settings: "no",
       });
-      analyticsService.setCioUserProfile(loggedInUserId,{
+      analyticsService.setCioUserProfile(loggedInUserId, {
         notifications_settings: "no",
         email: loggedInUserEmail,
-      })
+      });
     }
 
     if (!__DEV__) {
@@ -840,12 +856,12 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
           if (permission?.status === "granted") {
             CustomerIO.identify(loggedInUserEmail, {});
             CustomerIO.registerDeviceToken(token);
-            analyticsService.setCioUserProfile(loggedInUserId,{
+            analyticsService.setCioUserProfile(loggedInUserId, {
               push_token: token || "",
               email: loggedInUserEmail,
-            })
+            });
             analyticsService.setMxpanelUserProfile({
-              push_token:  token || "",
+              push_token: token || "",
             });
             if (token !== "") {
               if (token !== "") {
@@ -855,12 +871,12 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
               }
             }
           } else if (permission?.status === "denied") {
-            analyticsService.setCioUserProfile(loggedInUserId,{
+            analyticsService.setCioUserProfile(loggedInUserId, {
               push_token: token || "",
               email: loggedInUserEmail,
-            })
+            });
             analyticsService.setMxpanelUserProfile({
-              push_token:  token || "",
+              push_token: token || "",
             });
           }
         }
@@ -1105,44 +1121,44 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
     setAnonymousDeepLink(false);
     SetBranchDeepLink(true);
   };
+  if (
+    compostTrachLoading ||
+    allActionLoading ||
+    climateActionLoading ||
+    !filterdstatus
+  ) {
+    return <HomeScreenShimer />;
+  } 
 
-  return (
-    <View style={styles.morePathMain}>
-      <View style={{ marginTop: "8%" }}>
-        <ScrollView
-          style={{
-            paddingTop: "8%",
-          }}
-          showsVerticalScrollIndicator={false}
-          ref={scrollRef}
-        >
-          <View style={styles.HomeContainer}>
-            <Text style={styles.featured} numberOfLines={1}>
-              {neighboorhoodName && !userDataLLoading
-                ? LanguageTranslation("HOME_ACTIONS_FOR_YOU", language) ||
-                  "Action for you in"
-                : "Recommended Actions"}
-            </Text>
-            {neighboorhoodName ? (
-              <Text style={styles.seeall}>{neighboorhoodName}</Text>
-            ) : null}
-          </View>
-          <TreeListComponent
-            home={true}
-            allActionLoading={allActionLoading || climateActionLoading}
-            tracksList={filterdstatus}
-            navigation={navigation}
-            screen={"HomeScreen"}
-            afterAuthActionNavigation={AfterAuthActionNavigation}
-          />
-          {compostTrachLoading ? (
-            <View style={styles.loaderContainer}>
-              <ActivityIndicator
-                color={Colors.boldGreenGround}
-                style={{ paddingTop: 15 }}
-              />
+    return (
+      <View style={styles.morePathMain}>
+        <View style={{ marginTop: "8%" }}>
+          <ScrollView
+            style={{
+              paddingTop: "8%",
+            }}
+            showsVerticalScrollIndicator={false}
+            ref={scrollRef}
+          >
+            <View style={styles.HomeContainer}>
+              <Text style={styles.featured} numberOfLines={1}>
+                {neighboorhoodName && !userDataLLoading
+                  ? LanguageTranslation("HOME_ACTIONS_FOR_YOU", language) ||
+                    "Action for you in"
+                  : "Recommended Actions"}
+              </Text>
+              {neighboorhoodName ? (
+                <Text style={styles.seeall}>{neighboorhoodName}</Text>
+              ) : null}
             </View>
-          ) : (
+            <TreeListComponent
+              home={true}
+              allActionLoading={allActionLoading || climateActionLoading}
+              tracksList={filterdstatus}
+              navigation={navigation}
+              screen={"HomeScreen"}
+              afterAuthActionNavigation={AfterAuthActionNavigation}
+            />
             <View style={styles.Compost_card_container}>
               <Image
                 source={require("../../assets/images/SignUp.gif")}
@@ -1164,7 +1180,7 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
               <TouchableOpacity
                 style={styles.compost_button}
                 onPress={() => {
-                  HomeCompost()
+                  HomeCompost();
                 }}
               >
                 <Text style={styles.compost_text}>
@@ -1172,41 +1188,40 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
                 </Text>
               </TouchableOpacity>
             </View>
-          )}
-        </ScrollView>
-      </View>
-      <DefaultUserModal
-        navigation={navigation}
-        hide={() => Close()}
-        isVisible={anonymousDeepLink}
-      />
-      <Modal isVisible={trackExist}>
-        <View style={styles.modalContainer}>
-          <Text style={styles.modalTitle}>
-            {LanguageTranslation(
-              "HOME_ACTION_NOT_AVAILABLE_LOCATION",
-              language
-            )}
-          </Text>
-          <Button
-            label={LanguageTranslation(
-              "HOME_ACTION_NOT_AVAILABLE_LOCATION_BUTTON",
-              language
-            )}
-            style={styles.modalBtn}
-            onPress={() => setTrackExist(false)}
-          />
+          </ScrollView>
         </View>
-      </Modal>
-      <LogoutModal
-        navigation={navigation}
-        hide={() => Close()}
-        allow={() => notificationPrompt()}
-        isVisible={notificationModal}
-        homeScreen={true}
-        setNotificationModal={setNotificationModal}
-      />
-    </View>
-  );
+        <DefaultUserModal
+          navigation={navigation}
+          hide={() => Close()}
+          isVisible={anonymousDeepLink}
+        />
+        <Modal isVisible={trackExist}>
+          <View style={styles.modalContainer}>
+            <Text style={styles.modalTitle}>
+              {LanguageTranslation(
+                "HOME_ACTION_NOT_AVAILABLE_LOCATION",
+                language
+              )}
+            </Text>
+            <Button
+              label={LanguageTranslation(
+                "HOME_ACTION_NOT_AVAILABLE_LOCATION_BUTTON",
+                language
+              )}
+              style={styles.modalBtn}
+              onPress={() => setTrackExist(false)}
+            />
+          </View>
+        </Modal>
+        <LogoutModal
+          navigation={navigation}
+          hide={() => Close()}
+          allow={() => notificationPrompt()}
+          isVisible={notificationModal}
+          homeScreen={true}
+          setNotificationModal={setNotificationModal}
+        />
+      </View>
+    );
 };
 export default HomeScreen;

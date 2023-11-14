@@ -1,5 +1,12 @@
-import React, { useEffect, useState } from "react";
-import { View, Text, FlatList, TouchableOpacity, Platform, Pressable } from "react-native";
+import React, { useEffect } from "react";
+import {
+  View,
+  Text,
+  FlatList,
+  TouchableOpacity,
+  Platform,
+  Pressable,
+} from "react-native";
 import { styles } from "./styles";
 import { default as ProgressImage } from "react-native-image-progress";
 import { ActivityIndicator } from "react-native-paper";
@@ -18,14 +25,12 @@ import RegularText from "components/RegularText";
 import Typography from "constants/Typography";
 import { LanguageTranslation } from "utils/LanguageData";
 import global from "services/global";
-import Duration from "components/Duration";
-import Time from "assets/svg/clockTransparent.svg";
-import WhoCompletedProgram from "screens/ProgramsDetailView/components/WhoCompletedProgram";
 import moment from "moment";
 import Good from "../../assets/svg/Good.svg";
 import Returnfinish from "../../assets/svg/Returnfinish.svg";
 import Needfollow from "../../assets/svg/NeedFollowup.svg";
 import Pending from "../../assets/svg/PendingIcon.svg";
+import ShadowLoader from "components/ShadowLoading";
 
 interface Props {
   navigation: any;
@@ -289,18 +294,10 @@ const TreeListComponent: React.FC<Props> = ({
     const mnth = moment(item?.action?.endDate).format("MMM");
     return mnth + "\n" + date;
   };
-  const PressableComponent = Platform.OS === 'android' ? Pressable : TouchableOpacity;
-
+  const PressableComponent =
+    Platform.OS === "android" ? Pressable : TouchableOpacity;
   return (
     <View>
-      {allActionLoading ? (
-       <View style={styles.loaderContainer}>
-         <ActivityIndicator
-          color={Colors.boldGreenGround}
-          style={{ paddingTop: 15 }}
-        />
-       </View>
-      ) : (
         <FlatList
           horizontal
           data={tracksList || []}
@@ -316,10 +313,7 @@ const TreeListComponent: React.FC<Props> = ({
                   style={styles.Card_container}
                   onPress={() => handleNavigation(item)}
                 >
-                  
-                  <View
-                    style={styles.morePathMainContainer}
-                  >
+                  <View style={styles.morePathMainContainer}>
                     <ProgressImage
                       renderIndicator={() => (
                         <ActivityIndicator color={Colors.boldGreenGround} />
@@ -398,7 +392,6 @@ const TreeListComponent: React.FC<Props> = ({
             </>
           )}
         />
-      )}
     </View>
   );
 };
