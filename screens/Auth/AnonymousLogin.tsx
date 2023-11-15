@@ -14,6 +14,7 @@ import { LinearGradient } from "expo-linear-gradient";
 import Colors from "constants/Colors";
 import { storageService } from "services/storage";
 import { useIsFocused } from "@react-navigation/native";
+import Config from "react-native-config";
 
 interface Props {
   navigation: any;
@@ -164,7 +165,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
                 </BlurView>
               ) : (
                 <TouchableOpacity style={styles.betaButton} onPress={getStartedFun}>
-                  {entryCoreAppText}                  
+                  {entryCoreAppText}
                 </TouchableOpacity>
               )}
             </View>
@@ -193,6 +194,13 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
                   "Don't live in LA ?"}
               </Text>
             </TouchableOpacity>
+            {Config.ENVIRONMENT === "staging" ? (
+              <View style={{backgroundColor: '#FFFF'}}>
+                <Text style={{}}>
+                  Staging {new Date().toDateString()}
+                </Text>
+              </View>
+            ) : null}
           </View>
         </View>
       </View>
