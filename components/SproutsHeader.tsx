@@ -7,8 +7,10 @@ import Plant from "../assets/svg/PottedPlant.svg";
 import Streak from "../assets/svg/Streak.svg";
 import { LanguageTranslation } from "utils/LanguageData";
 import { useSprouts } from "context/SproutsProvider";
+import { useRoute } from "@react-navigation/native";
 
 const SproutsHeader = ({ onPress }: { onPress: () => void }) => {
+  const route = useRoute();
   const { sproutsCount, currentStreak, updateSprouts } = useSprouts();
   const language = useRecoilValue(LanguageData);
 
@@ -27,27 +29,27 @@ const SproutsHeader = ({ onPress }: { onPress: () => void }) => {
   }, []);
 
   return (
-    <TouchableOpacity style={styles.container} onPress={onPress}>
+    <View style={styles.container}>
       {
-        currentStreak ? <View style={styles.streak}>
+        currentStreak ? <TouchableOpacity disabled={route.name === "Reward"} style={styles.streak} onPress={onPress}>
           <Streak />
           <View style={{ paddingLeft: 8 }}>
             <Text style={styles.counterText}>
               {`${currentStreak} ${LanguageTranslation("MVP_STREAK_COUNTER", language)}`}
             </Text>
           </View>
-        </View> : null
+        </TouchableOpacity> : null
       }
-      <View style={styles.counter}>
+      <TouchableOpacity disabled={route.name === "Reward"} style={styles.counter} onPress={onPress}>
         <Plant />
         <View style={styles.value}>
           <Text style={styles.counterText}>
             {generateSproutString(sproutsCount)}
           </Text>
         </View>
-      </View>
+      </TouchableOpacity>
 
-    </TouchableOpacity>
+    </View>
   );
 };
 
