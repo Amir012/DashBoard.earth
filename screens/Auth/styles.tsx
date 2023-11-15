@@ -22,23 +22,25 @@ export const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  beta_button: {
-    width: "98.7%",
+  betaButton: {
+    width: '100%',
     borderRadius: 30,
-    backgroundColor: "#FFFFFFE5",
+    backgroundColor: "#FFFFFF30",
     height: 45,
     alignSelf: "center",
     justifyContent: "center",
     alignItems: "center",
     flexDirection: "row",
   },
-  blur_button: {
-    width: "98.7%",
+  blurOuter: {
+    width: '100%',
     borderRadius: 20,
-    paddingHorizontal: 20,
     height: 45,
-    textAlign: "center",
-    alignSelf: "center",
+    overflow: 'hidden',
+    marginTop: 10,
+  },
+  blurInner: {
+    height: 45,
     justifyContent: "center",
     alignItems: "center",
   },
