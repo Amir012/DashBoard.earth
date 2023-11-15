@@ -86,7 +86,7 @@ def reactNativeRoot = new File(["node", "--print", "require.resolve('react-nativ
 
 print new File(projectRoot, ".env").toString()
 
-project.ext.defaultEnvFile = new File(projectRoot, "../.env")
+project.ext.defaultEnvFile = new File(projectRoot, ".env")
 
 project.ext.react = [
     entryFile: ["node", "-e", "require('expo/scripts/resolveAppEntry')", projectRoot, "android"].execute(null, rootDir).text.trim(),
