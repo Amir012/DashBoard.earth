@@ -22,8 +22,8 @@ const NotificationsProvider: React.FC<PropsWithChildren> = ({ children }) => {
         customerData.autoTrackPushEvents = false;
 
         const env = new CustomerIOEnv();
-        env.siteId = Config.СUSTOMER_SITEID;
-        env.apiKey = Config.СUSTOMER_APIKEY;
+        env.siteId = Config.CUSTOMER_SITEID;
+        env.apiKey = Config.CUSTOMER_APIKEY;
         env.region = Region.US;
 
         CustomerIO.initialize(env, customerData);
