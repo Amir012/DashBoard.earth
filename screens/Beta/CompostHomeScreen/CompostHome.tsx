@@ -732,7 +732,13 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
     });
     navigation.navigate("Reward");
   };
-
+  const handleStreak=()=>{
+    analyticsService.track({
+      event: "clicked_streaks",
+      userId: loggedInUserId,
+    });
+    navigation.navigate("Reward");
+  }
   useEffect(() => {
     const keyboardDidShowListener = Keyboard.addListener(
       "keyboardDidShow",
@@ -787,7 +793,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
         <View style={{ flex: 1 }}>
           <CompostHeader
             leftAction={<MenuIconHeader onPress={handleNavigation} />}
-            rightAction={<SproutsHeader onPress={handleSprouts} />}
+            rightAction={<SproutsHeader onPress={handleSprouts} onPressStreak={handleStreak} />}
           />
           <ScrollView
             style={styles.mainScrollView}

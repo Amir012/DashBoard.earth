@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from "react";
-import { View, Text, TouchableOpacity, ScrollView, Image, Dimensions, TextInput, Keyboard } from "react-native";
+import { View, Text, TouchableOpacity, ScrollView, Image, Dimensions, TextInput, Keyboard, BackHandler } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { LanguageData, LoggedInUserId } from "services/state";
 import { useRecoilValue } from "recoil";
@@ -15,7 +15,7 @@ import MenuIconHeader from "components/MenuIconHeader";
 import SproutsHeader from "components/SproutsHeader";
 import InviteUsers from "../../../components/InviteUsers";
 import MarkDown from "components/MarkDown";
-import { useScrollToTop } from "@react-navigation/native";
+import { useFocusEffect, useScrollToTop } from "@react-navigation/native";
 
 interface Props {
   navigation: any;
@@ -46,7 +46,22 @@ const Reward: React.FC<Props> = ({ navigation, route }) => {
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const scrollRef = useRef<ScrollView>(null);
   const textInput = useRef<TextInput>(null);
-
+  
+  useFocusEffect(
+    React.useCallback(() => {
+      scrollRef.current?.scrollTo({
+        y: 0,
+        animated: true,
+      });
+      const onBackPress = () => {
+        return true;
+      };
+      BackHandler.addEventListener("hardwareBackPress", onBackPress);
+      return () => {
+        BackHandler.removeEventListener("hardwareBackPress", onBackPress);
+      };
+    }, [])
+  );
   useScrollToTop(scrollRef);
   const handleLearnMorePress = async () => {
     analyticsService.track({
@@ -96,7 +111,22 @@ const Reward: React.FC<Props> = ({ navigation, route }) => {
         () => {}
       );
     }
+  }; 
+  
+  const handleSprouts = () => {
+    analyticsService.track({
+      event: "clicked_sprouts",
+      userId: loggedInUserId,
+    });
+    scrollRef.current.scrollTo({ y: 0, animated: true });
   };
+  const handleStreak=()=>{
+    analyticsService.track({
+      event: "clicked_streaks",
+      userId: loggedInUserId,
+    });
+    scrollRef.current.scrollTo({ y: 0, animated: true });
+  }
   return (
     <SafeAreaView
       style={styles.containerScreen}
@@ -105,7 +135,7 @@ const Reward: React.FC<Props> = ({ navigation, route }) => {
       <View style={{ flex: 1 }}>
         <CompostHeader
           leftAction={<MenuIconHeader onPress={() => handleNavigation()} />}
-          rightAction={<SproutsHeader onPress={()=>{ scrollRef.current.scrollTo({ y: 0, animated: true });}}/>}
+          rightAction={<SproutsHeader onPress={handleSprouts}  onPressStreak={handleStreak} />}
         />
         <ScrollView showsVerticalScrollIndicator={false} ref={scrollRef}>
           <View style={styles.containerContent}>
