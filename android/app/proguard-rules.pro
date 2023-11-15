@@ -11,5 +11,6 @@
 -keep class com.swmansion.reanimated.** { *; }
 -keep class com.facebook.react.turbomodule.** { *; }
 -keep class com.dbe.dashboardearth.v2.BuildConfig { *; }
+-keep class io.customer.base.extenstions.DateExtensionsKt { *; }
 
 # Add any project specific keep options here:
