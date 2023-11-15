@@ -1,9 +1,10 @@
-import { Image, ImageBackground, Text, View } from "react-native";
-import React, { useEffect } from "react";
+import { Image, ImageBackground, Platform, Text, View } from "react-native";
+import React, { useEffect, useState } from "react";
 import * as Localization from "expo-localization";
 import { TouchableOpacity } from "react-native-gesture-handler";
 import { styles } from "./styles";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { BlurView } from "@react-native-community/blur";
 import { LanguageTranslation } from "utils/LanguageData";
 import { useRecoilValue } from "recoil";
 import { LanguageData } from "services/state";
@@ -12,6 +13,7 @@ import { useSegment } from "hooks/useSegment";
 import { LinearGradient } from "expo-linear-gradient";
 import Colors from "constants/Colors";
 import { storageService } from "services/storage";
+import { useIsFocused } from "@react-navigation/native";
 
 interface Props {
   navigation: any;
@@ -19,6 +21,22 @@ interface Props {
 const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
   const language = useRecoilValue(LanguageData);
   const { Segment } = useSegment();
+  const isFocused = useIsFocused();
+  const [shouldBlur, setShouldBlur] = useState(false);
+
+  useEffect(() => {
+    if (isFocused) {
+      if (Platform.OS === 'ios') {
+        setShouldBlur(true)
+      } else {
+        // We delay rendering blur on Android because known issue when transitioning between screens
+        // https://docs.expo.dev/versions/latest/sdk/blur-view/#known-issues
+        setTimeout(() => setShouldBlur(true), 700);
+      }
+    } else {
+      setShouldBlur(false);
+    }
+  }, [isFocused])
 
   useEffect(() => {
     let isMounted = true;
@@ -77,6 +95,13 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
     navigation.navigate("BetaWelcomeScreen");
   };
 
+  const entryCoreAppText = (
+    <Text style={styles.explore_text}>
+      {LanguageTranslation("ENTRY_CORE_APP", language) ||
+        "Get Started"}
+    </Text>
+  )
+
   return (
     <ImageBackground
       source={require("../../assets/images/Neighborhood_background.png")}
@@ -125,16 +150,23 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
                 </View>
               </TouchableOpacity>
             </LinearGradient>
-            <View style={{ marginTop: 10 }}>
-              <TouchableOpacity
-                style={[styles.beta_button, { backgroundColor: "#FFFFBF76" }]}
-                onPress={getStartedFun}
-              >
-                <Text style={styles.explore_text}>
-                  {LanguageTranslation("ENTRY_CORE_APP", language) ||
-                    "Get Started"}
-                </Text>
-              </TouchableOpacity>
+            {/* This is how we handle borderRadius on Android, i.e, by wrapping blur view in a parent view */}
+            <View style={styles.blurOuter}>
+              {shouldBlur ? (
+                <BlurView
+                  blurType="light"
+                  blurAmount={1}
+                  reducedTransparencyFallbackColor="white"
+                >
+                  <TouchableOpacity style={styles.blurInner} onPress={getStartedFun}>
+                    {entryCoreAppText}
+                  </TouchableOpacity>
+                </BlurView>
+              ) : (
+                <TouchableOpacity style={styles.betaButton} onPress={getStartedFun}>
+                  {entryCoreAppText}                  
+                </TouchableOpacity>
+              )}
             </View>
             <View style={styles.notLaFlow}>
               <Text style={styles.Login}>

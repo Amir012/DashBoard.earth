@@ -52,8 +52,6 @@ PODS:
     - ExpoModulesCore
     - React-runtimeexecutor
     - ReactCommon
-  - EXBlur (11.2.0):
-    - ExpoModulesCore
   - EXCalendar (10.3.0):
     - ExpoModulesCore
   - EXConstants (13.2.4):
@@ -612,7 +610,6 @@ DEPENDENCIES:
   - EXAppleAuthentication (from `../node_modules/expo-apple-authentication/ios`)
   - EXApplication (from `../node_modules/expo-application/ios`)
   - EXAV (from `../node_modules/expo-av/ios`)
-  - EXBlur (from `../node_modules/expo-blur/ios`)
   - EXCalendar (from `../node_modules/expo-calendar/ios`)
   - EXConstants (from `../node_modules/expo-constants/ios`)
   - EXErrorRecovery (from `../node_modules/expo-error-recovery/ios`)
@@ -754,8 +751,6 @@ EXTERNAL SOURCES:
     :path: "../node_modules/expo-application/ios"
   EXAV:
     :path: "../node_modules/expo-av/ios"
-  EXBlur:
-    :path: "../node_modules/expo-blur/ios"
   EXCalendar:
     :path: "../node_modules/expo-calendar/ios"
   EXConstants:
@@ -936,7 +931,6 @@ SPEC CHECKSUMS:
   EXAppleAuthentication: b9e9d8fa9b0cc5277b2121eb809cf0f57c2496a7
   EXApplication: e418d737a036e788510f2c4ad6c10a7d54d18586
   EXAV: 596506c9bee54ad52f2f3b625cdaeb9d9f2dd6b7
-  EXBlur: a3556f992ca1cdf117f0e19d6e4775f3406e77c3
   EXCalendar: 0a9ccd782a7a63034fc92d18cf23ca25414593bc
   EXConstants: 7c44785d41d8e959d527d23d29444277a4d1ee73
   EXErrorRecovery: 74d71ee59f6814315457b09d68e86aa95cc7d05d
@@ -1040,4 +1034,4 @@ SPEC CHECKSUMS:
 
 PODFILE CHECKSUM: 49fe73faa7c07fde1cfed420d5cbaab4e8c652b1
 
-COCOAPODS: 1.12.1
+COCOAPODS: 1.14.2
