@@ -1,6 +1,5 @@
 apply plugin: "com.android.application"
 apply plugin: "com.google.gms.google-services"  // Google Services plugin
-apply from: project(':react-native-config').projectDir.getPath() + "/dotenv.gradle"
 
 import com.android.build.OutputFile
 import org.apache.tools.ant.taskdefs.condition.Os
@@ -82,11 +81,12 @@ import org.apache.tools.ant.taskdefs.condition.Os
 
 def projectRoot = rootDir.getAbsoluteFile().getParentFile().getAbsolutePath()
 
+project.ext.defaultEnvFile = new File(projectRoot, ".env")
+apply from: project(':react-native-config').projectDir.getPath() + "/dotenv.gradle"
+
 def reactNativeRoot = new File(["node", "--print", "require.resolve('react-native/package.json')"].execute(null, rootDir).text.trim()).getParentFile().getAbsolutePath()
 
 print new File(projectRoot, ".env").toString()
-
-project.ext.defaultEnvFile = new File(projectRoot, ".env")
 
 project.ext.react = [
     entryFile: ["node", "-e", "require('expo/scripts/resolveAppEntry')", projectRoot, "android"].execute(null, rootDir).text.trim(),
