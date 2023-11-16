@@ -41,6 +41,7 @@ export const styles = StyleSheet.create({
   },
   blurInner: {
     height: 45,
+    backgroundColor:"#FFFFFF40",
     justifyContent: "center",
     alignItems: "center",
   },

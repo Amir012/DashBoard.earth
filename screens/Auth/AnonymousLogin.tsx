@@ -156,7 +156,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
               {shouldBlur ? (
                 <BlurView
                   blurType="light"
-                  blurAmount={1}
+                  blurAmount={10}
                   reducedTransparencyFallbackColor="white"
                 >
                   <TouchableOpacity style={styles.blurInner} onPress={getStartedFun}>

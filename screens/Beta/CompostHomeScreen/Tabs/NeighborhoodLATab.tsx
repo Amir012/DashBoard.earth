@@ -76,8 +76,7 @@ const styles = StyleSheet.create({
   },
   backgroundImage: {
     width: "100%",
-    height: undefined,
-    aspectRatio: 1,
+    height: 361,
   },
   card: {
     paddingTop: 12,
