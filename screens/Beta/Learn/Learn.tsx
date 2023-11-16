@@ -41,7 +41,13 @@ const Learn: React.FC<Props> = ({ navigation, route }) => {
     });
     navigation.navigate("Reward");
   };
-
+  const handleStreak=()=>{
+    analyticsService.track({
+      event: "clicked_streaks",
+      userId: loggedInUserId,
+    });
+    navigation.navigate("Reward");
+  }
   return (
     <SafeAreaView
       style={styles.containerScreen}
@@ -50,7 +56,7 @@ const Learn: React.FC<Props> = ({ navigation, route }) => {
       <CompostHeader
         containerStyle={{ backgroundColor: Colors.white }}
         leftAction={<MenuIconHeader onPress={() => handleNavigation()} />}
-        rightAction={<SproutsHeader onPress={handleSprouts} />}
+        rightAction={<SproutsHeader onPress={handleSprouts} onPressStreak={handleStreak} />}
       />
       <View style={styles.container}>
         <View style={styles.refreshStyle}>

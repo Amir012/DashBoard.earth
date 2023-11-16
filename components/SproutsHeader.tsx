@@ -8,7 +8,7 @@ import Streak from "../assets/svg/Streak.svg";
 import { LanguageTranslation } from "utils/LanguageData";
 import { useSprouts } from "context/SproutsProvider";
 
-const SproutsHeader = ({ onPress }: { onPress: () => void }) => {
+const SproutsHeader = ({ onPress,onPressStreak }: { onPress: () => void,onPressStreak:()=>void }) => {
   const { sproutsCount, currentStreak, updateSprouts } = useSprouts();
   const language = useRecoilValue(LanguageData);
 
@@ -27,27 +27,27 @@ const SproutsHeader = ({ onPress }: { onPress: () => void }) => {
   }, []);
 
   return (
-    <TouchableOpacity style={styles.container} onPress={onPress}>
+    <View style={styles.container} >
       {
-        currentStreak ? <View style={styles.streak}>
+        currentStreak ? <TouchableOpacity style={styles.streak} onPress={onPressStreak}>
           <Streak />
           <View style={{ paddingLeft: 8 }}>
             <Text style={styles.counterText}>
               {`${currentStreak} ${LanguageTranslation("MVP_STREAK_COUNTER", language)}`}
             </Text>
           </View>
-        </View> : null
+        </TouchableOpacity> : null
       }
-      <View style={styles.counter}>
+      <TouchableOpacity style={styles.counter} onPress={onPress}>
         <Plant />
         <View style={styles.value}>
           <Text style={styles.counterText}>
             {generateSproutString(sproutsCount)}
           </Text>
         </View>
-      </View>
+      </TouchableOpacity>
 
-    </TouchableOpacity>
+    </View>
   );
 };
 
