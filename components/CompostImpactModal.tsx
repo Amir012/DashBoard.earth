@@ -77,14 +77,17 @@ const CompostImpactModal: React.FC<Props> = ({
           </Text>
         </View>
         <View style={{ flexDirection: 'row' }}>
-          <View style={styles.leftBadge}>
-            <View style={styles.spout_view}>
-              <Streak />
-              <Text style={styles.sprout_text}>
-                {`${currentStreak} ${LanguageTranslation("MVP_STREAK_COUNTER", language)}`}
-              </Text>
+          {currentStreak ?
+            <View style={styles.leftBadge}>
+
+              <View style={styles.spout_view}>
+                <Streak />
+                <Text style={styles.sprout_text}>
+                  {`${currentStreak} ${LanguageTranslation("MVP_STREAK_COUNTER", language)}`}
+                </Text>
+              </View>
             </View>
-          </View>
+            : null}
           <View style={styles.spout_view}>
             <Plant />
             <Text style={styles.sprout_text}>
