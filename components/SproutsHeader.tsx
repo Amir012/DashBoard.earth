@@ -32,7 +32,7 @@ const SproutsHeader = ({ onPress,onPressStreak }: { onPress: () => void, onPress
   return (
     <View style={styles.container} >
       {
-        currentStreak ? <TouchableOpacity  disabled={route.name === "Reward"} style={styles.streak} onPress={onPressStreak}>
+        currentStreak ? <TouchableOpacity style={styles.streak} onPress={onPressStreak}>
           <Streak />
           <View style={{ paddingLeft: 8 }}>
             <Text style={styles.counterText}>
@@ -41,7 +41,7 @@ const SproutsHeader = ({ onPress,onPressStreak }: { onPress: () => void, onPress
           </View>
         </TouchableOpacity> : null
       }
-      <TouchableOpacity disabled={route.name === "Reward"} style={styles.counter} onPress={onPress}>
+      <TouchableOpacity style={styles.counter} onPress={onPress}>
         <Plant />
         <View style={styles.value}>
           <Text style={styles.counterText}>
@@ -64,7 +64,7 @@ const styles = StyleSheet.create({
   streak: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingRight: 23,
+    marginRight:10,
   },
   counterText: {
     justifyContent: "center",
