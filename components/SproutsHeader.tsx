@@ -9,7 +9,8 @@ import { LanguageTranslation } from "utils/LanguageData";
 import { useSprouts } from "context/SproutsProvider";
 import { useRoute } from "@react-navigation/native";
 
-const SproutsHeader = ({ onPress }: { onPress: () => void }) => {
+
+const SproutsHeader = ({ onPress,onPressStreak }: { onPress: () => void, onPressStreak:()=>void }) => {
   const route = useRoute();
   const { sproutsCount, currentStreak, updateSprouts } = useSprouts();
   const language = useRecoilValue(LanguageData);
@@ -29,9 +30,9 @@ const SproutsHeader = ({ onPress }: { onPress: () => void }) => {
   }, []);
 
   return (
-    <View style={styles.container}>
+    <View style={styles.container} >
       {
-        currentStreak ? <TouchableOpacity disabled={route.name === "Reward"} style={styles.streak} onPress={onPress}>
+        currentStreak ? <TouchableOpacity  disabled={route.name === "Reward"} style={styles.streak} onPress={onPressStreak}>
           <Streak />
           <View style={{ paddingLeft: 8 }}>
             <Text style={styles.counterText}>
