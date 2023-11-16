@@ -98,7 +98,7 @@ const styles = StyleSheet.create({
     position: "absolute",
   },
   content: { flex: 1, justifyContent: "center", alignItems: "center" },
-  header: { marginTop: 27 },
+  header: { marginTop: 35 },
   headerText: {
     textAlign: "center",
     paddingHorizontal: 25,
@@ -111,9 +111,8 @@ const styles = StyleSheet.create({
     alignSelf: "center",
     ...Typography.Invite_text,
     color: Colors.primaryGround900,
-    paddingTop: 7,
   },
-  buttonContainer: { paddingTop: 20 },
+  buttonContainer: { paddingTop: 18 },
   button: {
     paddingVertical: 12,
     paddingHorizontal: 25,
