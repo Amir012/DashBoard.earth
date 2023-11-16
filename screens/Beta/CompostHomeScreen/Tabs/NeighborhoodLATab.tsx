@@ -25,12 +25,6 @@ const NeighborhoodLATab: React.FC = ({}) => {
           style={styles.backgroundImage}
           borderRadius={16}
         />
-        <View style={styles.cardContent}>
-          <Text style={styles.cardValueText}>74%</Text>
-          <Text style={styles.cardDescriptionText}>
-            of waste diverted from the LA landfill
-          </Text>
-        </View>
       </View>
       <View style={styles.invite}>
         <InviteUsers
