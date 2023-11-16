@@ -70,8 +70,8 @@ import { useFocusEffect, useScrollToTop } from "@react-navigation/native";
 import CompostMemberAvatars from "components/CompostMemberAvatars";
 import Typography from "constants/Typography";
 import { storageService } from "services/storage";
-import Config from "react-native-config";
 import { useNotifications  } from "context/NotificationsProvider";
+import { useAppState } from "hooks/useAppState";
 
 interface Props {
   navigation: any;
@@ -134,9 +134,22 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
     }
   );
 
-  useEffect(() => {
-    fetchStreak();
-  }, []);
+  useFocusEffect(
+    React.useCallback(() => {
+      fetchStreak();
+    }, [])
+  );
+
+  const onAppStateChange = useCallback(
+    async (appState: string) => {
+      if (appState === "active") {
+        fetchStreak();
+      }
+    },
+    []
+  );
+
+  useAppState(onAppStateChange);
 
   useEffect(() => {
     if (compostTrack?.tracks?.nodes?.length > 0) {
