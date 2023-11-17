@@ -88,7 +88,7 @@ const styles = StyleSheet.create({
     color: Colors.primaryGround900,
     ...Typography.gilroy_semibold28,
   },
-  animationContainer: { paddingTop: 10, paddingBottom: 30 },
+  animationContainer: { paddingTop: 10, paddingBottom: 41 },
   animation: { justifyContent: "center", alignItems: "center" },
   circle: { height: 233, width: 233 },
   circleImage: { opacity: 0.5, height: 233, width: 233 },
