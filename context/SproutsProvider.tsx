@@ -35,13 +35,13 @@ const SproutsProvider: React.FC<PropsWithChildren> = ({ children }) => {
   const [currentStreak, setCurrentStreak] = useState<number | undefined>(undefined);
 
   useEffect(() => {
-    if (fetchResult?.fetchStreak?.streak) {
+    if (fetchResult?.fetchStreak?.streak !== undefined && fetchResult?.fetchStreak?.streak !== null) {
       setCurrentStreak(fetchResult.fetchStreak.streak);
     }
   }, [fetchResult?.fetchStreak?.streak]);
 
   useEffect(() => {
-    if (incrementResult?.incrementStreak?.streak) {
+    if (incrementResult?.incrementStreak?.streak !== undefined && incrementResult?.incrementStreak?.streak !== null) {
       setCurrentStreak(incrementResult.incrementStreak.streak);
     }
   }, [incrementResult?.incrementStreak?.streak]);
