@@ -149,7 +149,7 @@ const styles = StyleSheet.create({
   noAvatarText: {
     textAlign: "center",
     fontSize: 14,
-    lineHeight: 28,
+    paddingLeft:2
   },
   noAvatar: {
     alignItems: "center",
