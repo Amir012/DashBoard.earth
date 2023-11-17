@@ -79,7 +79,7 @@ const ImpactTab: React.FC<Props> = ({ userActionWeek }) => {
               }}
               style={styles.container}
             >
-              <ImageBackground
+              <Image
                 source={{
                   uri: impact?.pureImage
                     ? impact?.pureImage?.url
