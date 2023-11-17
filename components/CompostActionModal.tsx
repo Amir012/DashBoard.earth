@@ -36,9 +36,10 @@ const CompostActionModal: React.FC<Props> = ({
     >
       <View style={styles.container}>
         <ScrollView showsVerticalScrollIndicator={false}>
-          <Pressable style={styles.sub_container} onPress={onButtonPress}></Pressable>
+          <View style={{marginTop:15}}>
           {data?.richDescription  ?
           <MarkDown description={data?.richDescription}/>:null}
+          </View>
         </ScrollView>
       </View>
     </Modal>
@@ -59,7 +60,7 @@ const styles = StyleSheet.create({
     borderTopRightRadius: 38,
     paddingHorizontal: 24,
     paddingTop: 10,
-    paddingBottom: 30,
+    paddingBottom: 10,
     height: "50%",
   },
   sub_container: {
