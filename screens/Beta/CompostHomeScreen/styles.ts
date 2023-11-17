@@ -184,7 +184,7 @@ export const styles = StyleSheet.create({
     color: Colors.primaryGround900,
   },
   scrollView: {
-    marginTop: 90,
+    marginTop: 85,
     paddingHorizontal: 5,
     flexDirection: "row",
   },
