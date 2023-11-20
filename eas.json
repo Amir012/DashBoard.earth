@@ -13,7 +13,7 @@
   },
   "build": {
     "development": {
-      "channel": "production-525",
+      "channel": "production-526",
       "developmentClient": true,
       "distribution": "internal",
       "env": {
@@ -32,7 +32,7 @@
       "env": {
         "APP_ENV": "production",
       },
-      "channel": "production-525-final",
+      "channel": "production-526-final",
       "ios": {
         "simulator": false
       },
@@ -46,7 +46,7 @@
       "env": {
         "APP_ENV": "production"
       },
-      "channel": "production-525",
+      "channel": "production-526",
       "ios": {
         "image": "macos-monterey-12.4-xcode-13.4",
         "simulator": false
@@ -57,7 +57,7 @@
       }
     },
     "staging": {
-      "channel": "staging-525",
+      "channel": "staging-526",
       "env": {
         "APP_ENV": "staging"
       },
@@ -71,7 +71,7 @@
       }
     },
     "dev": {
-      "channel": "dev-525",
+      "channel": "dev-526",
       "env": {
         "APP_ENV": "dev"
       },

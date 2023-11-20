@@ -26,12 +26,12 @@
     "build-ios-prod": "yarn prod:env && ENVFILE=.env.app eas build --clear-cache -p ios --profile production --local",
     "build-ios-candidate": "yarn prod:env && ENVFILE=.env.app eas build -p ios --profile candidate",
     "build-android-candidate": "yarn prod:env && eas build -p android --profile candidate",
-    "update-dev": "eas update --branch dev-525",
-    "update-stage": "eas update --branch staging-525",
-    "update-prod": "eas update --branch production-525",
-    "update-candidate": "eas update --branch production-525-final",
-    "update-dev-stage": "eas update --branch staging-525",
-    "update-dev-prod": "eas update --branch production-525-final"
+    "update-dev": "eas update --branch dev-526",
+    "update-stage": "eas update --branch staging-526",
+    "update-prod": "eas update --branch production-526",
+    "update-candidate": "eas update --branch production-526-final",
+    "update-dev-stage": "eas update --branch staging-526",
+    "update-dev-prod": "eas update --branch production-526-final"
   },
   "dependencies": {
     "@expo-google-fonts/lato": "^0.2.2",
