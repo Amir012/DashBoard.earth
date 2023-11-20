@@ -1,6 +1,6 @@
 import Colors from "constants/Colors";
 import Typography from "constants/Typography";
-import { StyleSheet, Dimensions, Platform } from "react-native";
+import { StyleSheet, Dimensions, Platform, PixelRatio } from "react-native";
 export const styles = StyleSheet.create({
   main_conatiner_Fork_1: { backgroundColor: Colors.white, flex: 1 },
   main_container: {
@@ -68,7 +68,9 @@ export const styles = StyleSheet.create({
   },
   list_text_fork_1: {
     color: Colors.primaryGround900,
-    ...Typography.giloryMed_18_line_25,
+    fontSize: PixelRatio?.get()>=2?14:18,
+    fontFamily: "gilroy-medium",
+    lineHeight: 25.2,
   },
   list_text: {
     ...Typography.gilroy_medium,
@@ -102,7 +104,10 @@ export const styles = StyleSheet.create({
     justifyContent: "center",
   },
   list_text_fork_heading: {
-    ...Typography.gilorymed_18_line25,
+    fontSize: PixelRatio?.get()>=2?14:18,
+    fontFamily: "gilroy-medium",
+    lineHeight: PixelRatio?.get()>=2?21.2:25.2,
+    
     color: Colors.primaryGround900,
   },
   progrssBar: { justifyContent: "center", paddingLeft: "7%", flex: 1 },
@@ -117,7 +122,9 @@ export const styles = StyleSheet.create({
   fork_body_main: {
     paddingBottom: 10,
     width: "100%",
-    ...Typography.gilroysemi_28_line33,
+    fontSize: PixelRatio?.get()>=2?24:28,
+    fontFamily: "gilroy-semibold",
+    lineHeight: PixelRatio?.get()>=2?29.6:33.6,
     color: Colors.primaryGround900,
   },
   fork_body_3: {
@@ -126,7 +133,9 @@ export const styles = StyleSheet.create({
     color: Colors.primaryGround900,
   },
   fork_body_2: {
-    ...Typography.gilroysemi_24_line28,
+    fontSize:  PixelRatio?.get()>=2.7?20:24,
+    fontFamily: "gilroy-semibold",
+    lineHeight:  PixelRatio?.get()>=2.7?24.8:28.8,
     paddingRight: 10,
     color: Colors.primaryGround900,
   },
