@@ -1164,6 +1164,7 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
                 source={require("../../assets/images/SignUp.gif")}
                 resizeMode={"contain"}
                 style={styles.compost_gif}
+                alt={"SignUp"}
               />
               <Text style={styles.compost_heading}>
                 {LanguageTranslation("HOME_CORE_APP_JOIN_MVP_HEADER", language)}

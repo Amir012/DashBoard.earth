@@ -48,8 +48,8 @@ import {
 } from "screens/Auth/component/AnalyticsFunction";
 import { useSegment } from "hooks/useSegment";
 import AnonymousLogin from "screens/Auth/AnonymousLogin";
-import storage from "utils/keyValueStorage";
-import { async } from "@firebase/util";
+import type { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { RootStackParamList } from "./types";
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -59,7 +59,9 @@ Notifications.setNotificationHandler({
   }),
 });
 
-export const MainNavigation = ({ navigation }) => {
+type Props = NativeStackScreenProps<RootStackParamList, 'Loading'>;
+
+export const MainNavigation = ({ navigation }: Props) => {
   const client = useApolloClient();
   const [isLoggedIn, setLoggedIn] = useState(null);
   const [isUpdate, setUpdate] = useState(false);
@@ -96,9 +98,9 @@ export const MainNavigation = ({ navigation }) => {
     useLazyQuery(GET_USER_TRACKS, {
       fetchPolicy: "network-only",
     });
-const [getCompostTrack, { data: compostTrack, loading: compostTrachLoading }] = useLazyQuery(GET_USER_JOINED_AND_COMPOST_TRACK, {
-  fetchPolicy: "no-cache",
-});
+  const [getCompostTrack, { data: compostTrack, loading: compostTrackLoading }] = useLazyQuery(GET_USER_JOINED_AND_COMPOST_TRACK, {
+    fetchPolicy: "no-cache",
+  });
   const [userLanguage, { data: languageData, loading: languageLoading }] =
     useLazyQuery(GET_LANGUAGE_VARIABLES, {
       fetchPolicy: "network-only",
@@ -108,6 +110,7 @@ const [getCompostTrack, { data: compostTrack, loading: compostTrachLoading }] = 
     useLazyQuery(GET_USER_LOCATION, {
       fetchPolicy: "no-cache",
     });
+
   const checkAppUpdates = async () => {
     if (!__DEV__) {
       try {
@@ -115,7 +118,7 @@ const [getCompostTrack, { data: compostTrack, loading: compostTrachLoading }] = 
         if (isAvailable) {
           navigation.navigate("AppAutoUpdateScreen");
         }
-      } catch (error) {}
+      } catch (error) { }
     }
   };
 
@@ -191,25 +194,25 @@ const [getCompostTrack, { data: compostTrack, loading: compostTrachLoading }] = 
   }, []);
 
   const getBranchLink = (link: string) => {
-      if(link?.indexOf("dashboard-earth://compost_mvp")>-1) {
-        if (compostTrack?.tracks?.nodes?.length > 0) {
-          const idExist = compostTrack?.userTracks?.nodes.find(
-            (item: any) => compostTrack?.tracks?.nodes[0]?.id === item?.trackId
-          );
-          if (idExist) {
-            storageService.setCompostMVP("true");
-            Linking.openURL(link);
-          }else {
-            navigation.navigate("BetaWelcomeScreen");
-          }
+    if (link?.indexOf("dashboard-earth://compost_mvp") > -1) {
+      if (compostTrack?.tracks?.nodes?.length > 0) {
+        const idExist = compostTrack?.userTracks?.nodes.find(
+          (item: any) => compostTrack?.tracks?.nodes[0]?.id === item?.trackId
+        );
+        if (idExist) {
+          storageService.setCompostMVP("true");
+          Linking.openURL(link);
+        } else {
+          navigation.navigate("BetaWelcomeScreen");
         }
-        return
       }
-      else if (link?.indexOf("dashboard-earth://") > -1) {
-        setPreviousScreen(link);
-        Linking.openURL(link);
-        return;
-      }
+      return
+    }
+    else if (link?.indexOf("dashboard-earth://") > -1) {
+      setPreviousScreen(link);
+      Linking.openURL(link);
+      return;
+    }
     parseDeepLink(link);
   };
 
@@ -222,7 +225,7 @@ const [getCompostTrack, { data: compostTrack, loading: compostTrachLoading }] = 
       global.previous_screen = "action_tab";
     }
   };
-  const getCompostTrackFunction=(userId:any)=>{
+  const getCompostTrackFunction = (userId: any) => {
     getCompostTrack({
       variables: {
         userId: userId,
@@ -251,9 +254,9 @@ const [getCompostTrack, { data: compostTrack, loading: compostTrachLoading }] = 
       .catch((err) => console.error(err));
   };
 
-  useEffect(()=>{
-    (async()=>{
-      if(compostTrack?.tracks?.nodes?.length > 0 && languageData){
+  useEffect(() => {
+    (async () => {
+      if (compostTrack?.tracks?.nodes?.length > 0 && languageData) {
         let ParamsList: any = await Branch.getLatestReferringParams();
         if (ParamsList?.link) {
           const token: any = await AsyncStorage.getItem(ACCESS_TOKEN);
@@ -263,155 +266,158 @@ const [getCompostTrack, { data: compostTrack, loading: compostTrachLoading }] = 
         }
       }
     })();
-  },[compostTrack, languageData])
+  }, [compostTrack, languageData])
 
   const lastNotificationResponse: any =
     Notifications.useLastNotificationResponse();
-  useEffect(() => {
-    (async () => {
-      const token: any = await AsyncStorage.getItem(ACCESS_TOKEN);
-      setLoggedIn(token);
 
-      const userId: any = await storageService.getUserId();
-      const compostMVPLogin:any=await storageService.getCompostMVP();
-      setCompostLogin(compostMVPLogin);
-      const selectedLanguage = await AsyncStorage.getItem("Language");
-      const signUp: any = await AsyncStorage.getItem("SignUp");
-       getCompostTrackFunction(userId);
-      await getUserLocation({ variables: { userId } });
-      userTracks({ variables: { userId } });
-      setSignUpUser(signUp);
+  const loadData = async () => {
+    const token: any = await AsyncStorage.getItem(ACCESS_TOKEN);
+    setLoggedIn(token);
 
-      if (selectedLanguage) {
-        setLoadingsLangugaeData(true);
-        selectedLanguageString(selectedLanguage);
-        userLanguage({
-          variables: { langCode: selectedLanguage },
-        });
-      } else {
-        setLoadingsLangugaeData(true);
-        selectedLanguageString("en-us");
-        userLanguage({
-          variables: { langCode: "en-us" },
-        });
-      }
-      setUserId(userId);
-      let ParamsList: any = await Branch.getLatestReferringParams();
-      if (lastNotificationResponse && lastNotificationResponse?.notification) {
-        (async () => {
-          if (Platform.OS === "android") {
-            if (
+    const userId: any = await storageService.getUserId();
+    const compostMVPLogin: any = await storageService.getCompostMVP();
+    setCompostLogin(compostMVPLogin);
+    const selectedLanguage = await AsyncStorage.getItem("Language");
+    const signUp: any = await AsyncStorage.getItem("SignUp");
+    getCompostTrackFunction(userId);
+    await getUserLocation({ variables: { userId } });
+    userTracks({ variables: { userId } });
+    setSignUpUser(signUp);
+
+    if (selectedLanguage) {
+      setLoadingsLangugaeData(true);
+      selectedLanguageString(selectedLanguage);
+      userLanguage({
+        variables: { langCode: selectedLanguage },
+      });
+    } else {
+      setLoadingsLangugaeData(true);
+      selectedLanguageString("en-us");
+      userLanguage({
+        variables: { langCode: "en-us" },
+      });
+    }
+    setUserId(userId);
+    let ParamsList: any = await Branch.getLatestReferringParams();
+    if (lastNotificationResponse && lastNotificationResponse?.notification) {
+      (async () => {
+        if (Platform.OS === "android") {
+          if (
+            lastNotificationResponse?.notification?.request?.trigger
+              ?.remoteMessage?.data?.link
+          ) {
+            setActionDetailOpen(false);
+            getBranchLink(
               lastNotificationResponse?.notification?.request?.trigger
                 ?.remoteMessage?.data?.link
-            ) {
-              setActionDetailOpen(false);
-              getBranchLink(
+            );
+          } else if (
+            lastNotificationResponse?.notification?.request?.trigger
+              ?.remoteMessage?.data?.actionId
+          ) {
+            ParamsList = {
+              trackId:
                 lastNotificationResponse?.notification?.request?.trigger
-                  ?.remoteMessage?.data?.link
-              );
-            } else if (
-              lastNotificationResponse?.notification?.request?.trigger
-                ?.remoteMessage?.data?.actionId
-            ) {
-              ParamsList = {
-                trackId:
-                  lastNotificationResponse?.notification?.request?.trigger
-                    ?.remoteMessage?.data?.trackId,
-                actionId:
-                  lastNotificationResponse?.notification?.request?.trigger
-                    ?.remoteMessage?.data?.actionId,
-              };
-            } else {
-              ParamsList = {
-                trackId:
-                  lastNotificationResponse?.notification?.request?.trigger
-                    ?.remoteMessage?.data?.trackId,
-              };
-            }
+                  ?.remoteMessage?.data?.trackId,
+              actionId:
+                lastNotificationResponse?.notification?.request?.trigger
+                  ?.remoteMessage?.data?.actionId,
+            };
           } else {
-            if (
-              lastNotificationResponse?.notification?.request?.trigger?.payload
-                ?.CIO?.push?.link
-            ) {
-              getBranchLink(
+            ParamsList = {
+              trackId:
                 lastNotificationResponse?.notification?.request?.trigger
-                  ?.payload?.CIO?.push?.link
-              );
-            } else if (
-              lastNotificationResponse?.notification?.request?.trigger?.payload
-                ?.actionId
-            ) {
-              ParamsList = {
-                trackId:
-                  lastNotificationResponse?.notification?.request?.trigger
-                    ?.payload?.trackId,
-                actionId:
-                  lastNotificationResponse?.notification?.request?.trigger
-                    ?.payload?.actionId,
-              };
-            } else {
-              ParamsList = {
-                trackId:
-                  lastNotificationResponse?.notification?.request?.trigger
-                    ?.payload?.trackId,
-              };
-            }
+                  ?.remoteMessage?.data?.trackId,
+            };
           }
-          SetBranchDeepLink(false);
-        })();
+        } else {
+          if (
+            lastNotificationResponse?.notification?.request?.trigger?.payload
+              ?.CIO?.push?.link
+          ) {
+            getBranchLink(
+              lastNotificationResponse?.notification?.request?.trigger
+                ?.payload?.CIO?.push?.link
+            );
+          } else if (
+            lastNotificationResponse?.notification?.request?.trigger?.payload
+              ?.actionId
+          ) {
+            ParamsList = {
+              trackId:
+                lastNotificationResponse?.notification?.request?.trigger
+                  ?.payload?.trackId,
+              actionId:
+                lastNotificationResponse?.notification?.request?.trigger
+                  ?.payload?.actionId,
+            };
+          } else {
+            ParamsList = {
+              trackId:
+                lastNotificationResponse?.notification?.request?.trigger
+                  ?.payload?.trackId,
+            };
+          }
+        }
+        SetBranchDeepLink(false);
+      })();
+    }
+    if (ParamsList?.link) {
+      if (token && userId) {
+        getBranchLink(ParamsList?.link);
       }
-      if (ParamsList?.link) {
-        if (token && userId) {
-          getBranchLink(ParamsList?.link);
-        }
-        if (!userId) {
-          setBranchParams(ParamsList);
-          if(ParamsList?.link?.indexOf("dashboard-earth://compost_mvp")>-1) {
-            setCompostDeepLink(true)
-          }
-        }
-      } else {
+      if (!userId) {
         setBranchParams(ParamsList);
+        if (ParamsList?.link?.indexOf("dashboard-earth://compost_mvp") > -1) {
+          setCompostDeepLink(true)
+        }
       }
-      if (ParamsList?.userObject && global.friend_referer === false) {
-        global.friend_referer = true;
-        callBranchWithoutVariable("branch_referer", ParamsList?.userObject);
-      }
-      if (
-        !userId &&
-        global?.pathLinkFollowed === false &&
-        ParamsList["+clicked_branch_link"] === true
-      ) {
-        global.pathLinkFollowed = true;
-        global.pathLinkFollowedForCustomerIO = true;
-        branchLinkFollowed(ParamsList);
-      }
+    } else {
+      setBranchParams(ParamsList);
+    }
+    if (ParamsList?.userObject && global.friend_referer === false) {
+      global.friend_referer = true;
+      callBranchWithoutVariable("branch_referer", ParamsList?.userObject);
+    }
+    if (
+      !userId &&
+      global?.pathLinkFollowed === false &&
+      ParamsList["+clicked_branch_link"] === true
+    ) {
+      global.pathLinkFollowed = true;
+      global.pathLinkFollowedForCustomerIO = true;
+      branchLinkFollowed(ParamsList);
+    }
 
-      if (ParamsList?.data?.orgId || ParamsList?.orgId) {
-        setLoading(true);
-        await createMembership({
-          variables: {
-            actorId: userId,
-            entityId: ParamsList?.data?.orgId || ParamsList?.orgId,
-          },
-          refetchQueries: [
-            GET_ORGANIZATION,
-            GET_PROGRAM_TRACK_ACTIONS,
-            GET_ORGANISATION_ACTIONS,
-          ],
-        }).then((res) => {
-          if (res?.data?.createMembership?.membership?.entity?.displayName) {
-            analytics
-              .getPeople()
-              .union("org_memberships", [
-                res?.data?.createMembership?.membership?.entity?.displayName,
-              ]);
-          }
-        });
-      }
-      setLoading(false);
-    })();
-  }, [client, lastNotificationResponse]);
+    if (ParamsList?.data?.orgId || ParamsList?.orgId) {
+      setLoading(true);
+      await createMembership({
+        variables: {
+          actorId: userId,
+          entityId: ParamsList?.data?.orgId || ParamsList?.orgId,
+        },
+        refetchQueries: [
+          GET_ORGANIZATION,
+          GET_PROGRAM_TRACK_ACTIONS,
+          GET_ORGANISATION_ACTIONS,
+        ],
+      }).then((res) => {
+        if (res?.data?.createMembership?.membership?.entity?.displayName) {
+          analytics
+            .getPeople()
+            .union("org_memberships", [
+              res?.data?.createMembership?.membership?.entity?.displayName,
+            ]);
+        }
+      });
+    }
+    setLoading(false);
+  };
+
+  useEffect(() => {
+    loadData();
+  }, []);
 
   useEffect(() => {
     if (languageData && !languageLoading) {
@@ -443,8 +449,10 @@ const [getCompostTrack, { data: compostTrack, loading: compostTrachLoading }] = 
       setPartnerTrackAvaiable(true);
       (async () => {
         const params = await Branch.getLatestReferringParams();
-        if (params["link"]?.indexOf("dashboard-earth://partners") > -1) {
-          getBranchLink(params["link"]);
+        if (params["link"]) {
+          if (params["link"].toString().indexOf("dashboard-earth://partners") > -1) {
+            getBranchLink(params["link"]?.toString());
+          }
         }
       })();
       setAvailAbleTrackLoading(false);
@@ -491,10 +499,10 @@ const [getCompostTrack, { data: compostTrack, loading: compostTrachLoading }] = 
           Constants?.manifest2?.extra?.expoClient?.version ||
           Constants?.manifest?.extra?.expoClient?.version;
         let isoVersion = data?.appConstants?.nodes?.find(
-          (version) => version?.name === "ios-version"
+          (version: any) => version?.name === "ios-version"
         );
         var androidVersion = data?.appConstants?.nodes?.find(
-          (version) => version?.name === "android-version"
+          (version: any) => version?.name === "android-version"
         );
         if (Platform.OS === "ios") {
           setUpdate(
@@ -515,10 +523,8 @@ const [getCompostTrack, { data: compostTrack, loading: compostTrachLoading }] = 
     }
   }, [data, loading]);
 
-  const navigteFunction = () => {
-    if (isUpdate) {
-      navigation.replace("AppUpdateScreen");
-    }
+  const navigateFunction = () => {
+
   };
 
   const compostNavigation = () => {
@@ -528,18 +534,31 @@ const [getCompostTrack, { data: compostTrack, loading: compostTrachLoading }] = 
     });
   };
 
-  const navigteToSignUp = () => {
+  const navigateToSignUp = () => {
     let data = {};
     navigation.navigate("SignUp", { alreadyAccount: true, data: data });
   };
+
+  useEffect(() => {
+    if (isUpdate) {
+      navigation.replace("AppUpdateScreen");
+    } else if (isLoggedIn) {
+      if (compostLogin === "true") {
+        compostNavigation();
+      }
+    } else if (signUpUser === "true") {
+      navigateToSignUp();
+    }
+
+  }, [isUpdate, compostLogin, signUpUser, isLoggedIn]);
 
   if (
     loadings ||
     loadingsLangugaeData ||
     availAbleTrackLoading ||
     TrackDataLoading ||
-    locationLoading||
-    compostTrachLoading
+    locationLoading ||
+    compostTrackLoading
   ) {
     return (
       <Screen style={{ backgroundColor: Colors.waterGreen }}>
@@ -555,34 +574,9 @@ const [getCompostTrack, { data: compostTrack, loading: compostTrachLoading }] = 
   return (
     <Screen>
       {isLoggedIn ? (
-        <>
-          {isUpdate ? (
-            navigteFunction()
-          ) : (
-            <>
-              {compostLogin === "true" ? (
-                compostNavigation()
-              ) : (
-                <BottomTabNavigator {...{ navigation }} />
-              )}
-              {/*<WelcomeScreen {...{ navigation }} />*/}
-            </>
-          )}
-        </>
+        <BottomTabNavigator {...{ navigation }} />
       ) : (
-        <>
-          {isUpdate ? (
-            navigteFunction()
-          ) : (
-            <>
-              {signUpUser === "true" ? (
-                navigteToSignUp()
-              ) : (
-                <AnonymousLogin {...{ navigation }} />
-              )}
-            </>
-          )}
-        </>
+        <AnonymousLogin {...{ navigation }} />
       )}
     </Screen>
   );

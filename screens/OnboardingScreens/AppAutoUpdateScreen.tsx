@@ -7,7 +7,7 @@ import SplashImage from "assets/svg/splash_image.svg";
 import * as Updates from "expo-updates";
 import NetInfo from "@react-native-community/netinfo";
 
-const AppAutoUpdateScreen = ({navigation}) => {
+const AppAutoUpdateScreen = ({ navigation }) => {
   NetInfo.addEventListener((state) => {
     if (!state.isConnected) {
       navigation.navigate("NetworkErrorScreen");
@@ -40,7 +40,7 @@ const AppAutoUpdateScreen = ({navigation}) => {
       } catch (error) {
       }
     }
-    else{
+    else {
       navigation.replace("Loading");
     }
   };
@@ -63,15 +63,15 @@ const AppAutoUpdateScreen = ({navigation}) => {
         style={{
           height: "100%",
           width: "100%",
-          justifyContent:'center',
-          alignItems:'center',
+          justifyContent: 'center',
+          alignItems: 'center',
           position: "absolute",
           borderRadius: 30,
         }}
       >
         <SplashImage />
       </View>
-      <View style={{ position: "absolute", bottom: "10%", alignSelf: 'center'}}>
+      <View style={{ position: "absolute", bottom: "10%", alignSelf: 'center' }}>
         <ProgressBar
           progress={progress}
           color={Colors.BottomGreen} // You can change the color as needed
