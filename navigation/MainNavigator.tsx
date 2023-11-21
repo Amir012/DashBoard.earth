@@ -62,7 +62,6 @@ Notifications.setNotificationHandler({
 type Props = NativeStackScreenProps<RootStackParamList, 'Loading'>;
 
 export const MainNavigation = ({ navigation }: Props) => {
-  const client = useApolloClient();
   const [isLoggedIn, setLoggedIn] = useState(null);
   const [isUpdate, setUpdate] = useState(false);
   const [loadings, setLoading] = useState(true);
@@ -70,20 +69,19 @@ export const MainNavigation = ({ navigation }: Props) => {
   const [availAbleTrackLoading, setAvailAbleTrackLoading] = useState(false);
   const [signUpUser, setSignUpUser] = useState("");
   const setActionDetailOpen = useSetRecoilState(actionDetailOpen);
-  const [loadingsLangugaeData, setLoadingsLangugaeData] = useState(false);
+  const [loadingsLanguageData, setLoadingsLangugaeData] = useState(false);
   const SetBranchDeepLink = useSetRecoilState(hasBranchDeepLink);
   const setUserEmail = useSetRecoilState(LoggedInUserEmail);
   const setUserId = useSetRecoilState(LoggedInUserId);
   const selectedLanguageString = useSetRecoilState(SelectedLanguageString);
   const setBranchParams = useSetRecoilState(BranchParamsList);
-  const getBranchParams = useRecoilValue(BranchParamsList);
   const setLanguageData = useSetRecoilState(LanguageData);
   const [compostDeepLink, setCompostDeepLink] = useState(false);
   const { Segment } = useSegment();
   const setUserSavedLocationWithBound = useSetRecoilState(
     UserSavedLocationWithBound
   );
-  const setPartnerTrackAvaiable = useSetRecoilState(partnerTrackAvaiable);
+  const setPartnerTrackAvailable = useSetRecoilState(partnerTrackAvaiable);
   const [createMembership] = useMutation(CREATE_MEMBERSHIP_MUTATION);
 
   const { data, error, loading } = useQuery(VERSION_CHECK, {
@@ -111,6 +109,15 @@ export const MainNavigation = ({ navigation }: Props) => {
       fetchPolicy: "no-cache",
     });
 
+  const lastNotificationResponse: any =
+    Notifications.useLastNotificationResponse();
+  const isLoading = loadings ||
+    loadingsLanguageData ||
+    availAbleTrackLoading ||
+    TrackDataLoading ||
+    locationLoading ||
+    compostTrackLoading;
+
   const checkAppUpdates = async () => {
     if (!__DEV__) {
       try {
@@ -136,7 +143,7 @@ export const MainNavigation = ({ navigation }: Props) => {
     AppState.addEventListener("change", (nextAppState) => {
       checkAppUpdates();
     });
-  });
+  }, []);
 
   useEffect(() => {
     Notifications.addNotificationResponseReceivedListener(
@@ -160,15 +167,17 @@ export const MainNavigation = ({ navigation }: Props) => {
         }
       }
     );
-  });
+  }, []);
+
   useEffect(() => {
     if (compostDeepLink === true && languageData) {
       setLanguageData(languageData);
       Linking.openURL("dashboard-earth://compost_mvp/BetaWelcomeScreen");
     }
   }, [compostDeepLink, languageData]);
+
   useEffect(() => {
-    CustomerIO.inAppMessaging().registerEventsListener((event) => {
+    CustomerIO.inAppMessaging().registerEventsListener((event: any) => {
       switch (event.eventType) {
         case InAppMessageEventType.messageShown:
           // handle message shown
@@ -225,6 +234,7 @@ export const MainNavigation = ({ navigation }: Props) => {
       global.previous_screen = "action_tab";
     }
   };
+
   const getCompostTrackFunction = (userId: any) => {
     getCompostTrack({
       variables: {
@@ -254,22 +264,17 @@ export const MainNavigation = ({ navigation }: Props) => {
       .catch((err) => console.error(err));
   };
 
-  useEffect(() => {
-    (async () => {
-      if (compostTrack?.tracks?.nodes?.length > 0 && languageData) {
-        let ParamsList: any = await Branch.getLatestReferringParams();
-        if (ParamsList?.link) {
-          const token: any = await AsyncStorage.getItem(ACCESS_TOKEN);
-          if (token) {
-            getBranchLink(ParamsList?.link);
-          }
+  const handleBranch = async () => {
+    if (compostTrack?.tracks?.nodes?.length > 0 && languageData) {
+      let ParamsList: any = await Branch.getLatestReferringParams();
+      if (ParamsList?.link) {
+        const token: any = await AsyncStorage.getItem(ACCESS_TOKEN);
+        if (token) {
+          getBranchLink(ParamsList?.link);
         }
       }
-    })();
-  }, [compostTrack, languageData])
-
-  const lastNotificationResponse: any =
-    Notifications.useLastNotificationResponse();
+    }
+  }
 
   const loadData = async () => {
     const token: any = await AsyncStorage.getItem(ACCESS_TOKEN);
@@ -416,6 +421,10 @@ export const MainNavigation = ({ navigation }: Props) => {
   };
 
   useEffect(() => {
+    handleBranch();
+  }, [compostTrack, languageData])
+
+  useEffect(() => {
     loadData();
   }, []);
 
@@ -426,27 +435,30 @@ export const MainNavigation = ({ navigation }: Props) => {
     }
   }, [languageData, languageLoading]);
 
+  const handleLocation = async () => {
+
+    setUserSavedLocationWithBound(locationData);
+    setAvailAbleTrackLoading(true);
+    await availablePath({
+      variables: {
+        location: {
+          type: "Point",
+          coordinates: locationData?.userSettings?.nodes[0]?.location
+            ?.geojson?.coordinates || [0, 0],
+        },
+      },
+    });
+  };
+
   useEffect(() => {
     if (locationData && !locationLoading) {
-      (async () => {
-        setUserSavedLocationWithBound(locationData);
-        setAvailAbleTrackLoading(true);
-        await availablePath({
-          variables: {
-            location: {
-              type: "Point",
-              coordinates: locationData?.userSettings?.nodes[0]?.location
-                ?.geojson?.coordinates || [0, 0],
-            },
-          },
-        });
-      })();
+      handleLocation();
     }
   }, [locationData, locationLoading]);
 
   useEffect(() => {
     if (availAblePartnerTrack?.tracks?.totalCount > 0) {
-      setPartnerTrackAvaiable(true);
+      setPartnerTrackAvailable(true);
       (async () => {
         const params = await Branch.getLatestReferringParams();
         if (params["link"]) {
@@ -457,9 +469,30 @@ export const MainNavigation = ({ navigation }: Props) => {
       })();
       setAvailAbleTrackLoading(false);
     } else {
-      setPartnerTrackAvaiable(false);
+      setPartnerTrackAvailable(false);
     }
   }, [availAblePartnerTrack]);
+
+  const handleUserBranch = async () => {
+    const userId: any = await storageService.getUserId();
+    let ParamsList: any = await Branch.getLatestReferringParams();
+    if (
+      userId &&
+      global?.pathLinkFollowed === false &&
+      ParamsList["+clicked_branch_link"] === true
+    ) {
+      global.pathLinkFollowedForCustomerIO = false;
+      global.pathLinkFollowed = true;
+      branchLinkFollowed(ParamsList);
+      branchLinkFollowedForCustomerIO(
+        ParamsList,
+        userId,
+        userEmail?.getCurrentUser?.userSetting?.user?.emailsByOwnerId
+          ?.nodes[0]?.email,
+        Segment
+      );
+    }
+  };
 
   useEffect(() => {
     if (
@@ -469,63 +502,42 @@ export const MainNavigation = ({ navigation }: Props) => {
         userEmail?.getCurrentUser?.userSetting?.user?.emailsByOwnerId?.nodes[0]
           ?.email
       );
-      (async () => {
-        const userId: any = await storageService.getUserId();
-        let ParamsList: any = await Branch.getLatestReferringParams();
-        if (
-          userId &&
-          global?.pathLinkFollowed === false &&
-          ParamsList["+clicked_branch_link"] === true
-        ) {
-          global.pathLinkFollowedForCustomerIO = false;
-          global.pathLinkFollowed = true;
-          branchLinkFollowed(ParamsList);
-          branchLinkFollowedForCustomerIO(
-            ParamsList,
-            userId,
-            userEmail?.getCurrentUser?.userSetting?.user?.emailsByOwnerId
-              ?.nodes[0]?.email,
-            Segment
-          );
-        }
-      })();
+      handleUserBranch();
     }
   }, [userEmail]);
 
+  const handleVersionCheck = async () => {
+    let appJSONVersion =
+      Constants?.manifest2?.extra?.expoClient?.version ||
+      Constants?.manifest?.extra?.expoClient?.version;
+    let isoVersion = data?.appConstants?.nodes?.find(
+      (version: any) => version?.name === "ios-version"
+    );
+    var androidVersion = data?.appConstants?.nodes?.find(
+      (version: any) => version?.name === "android-version"
+    );
+    if (Platform.OS === "ios") {
+      setUpdate(
+        CompareVersion(
+          appJSONVersion,
+          isoVersion?.value?.version?.replace(/[^\d.-]/g, "")
+        )
+      );
+    } else {
+      setUpdate(
+        CompareVersion(
+          appJSONVersion,
+          androidVersion?.value?.version?.replace(/[^\d.-]/g, "")
+        )
+      );
+    }
+  };
+
   useEffect(() => {
     if (data) {
-      (async () => {
-        let appJSONVersion =
-          Constants?.manifest2?.extra?.expoClient?.version ||
-          Constants?.manifest?.extra?.expoClient?.version;
-        let isoVersion = data?.appConstants?.nodes?.find(
-          (version: any) => version?.name === "ios-version"
-        );
-        var androidVersion = data?.appConstants?.nodes?.find(
-          (version: any) => version?.name === "android-version"
-        );
-        if (Platform.OS === "ios") {
-          setUpdate(
-            CompareVersion(
-              appJSONVersion,
-              isoVersion?.value?.version?.replace(/[^\d.-]/g, "")
-            )
-          );
-        } else {
-          setUpdate(
-            CompareVersion(
-              appJSONVersion,
-              androidVersion?.value?.version?.replace(/[^\d.-]/g, "")
-            )
-          );
-        }
-      })();
+      handleVersionCheck();
     }
   }, [data, loading]);
-
-  const navigateFunction = () => {
-
-  };
 
   const compostNavigation = () => {
     navigation.reset({
@@ -540,6 +552,8 @@ export const MainNavigation = ({ navigation }: Props) => {
   };
 
   useEffect(() => {
+    if (isLoading) return;
+    
     if (isUpdate) {
       navigation.replace("AppUpdateScreen");
     } else if (isLoggedIn) {
@@ -549,16 +563,19 @@ export const MainNavigation = ({ navigation }: Props) => {
     } else if (signUpUser === "true") {
       navigateToSignUp();
     }
-
-  }, [isUpdate, compostLogin, signUpUser, isLoggedIn]);
+  }, [isUpdate,
+    compostLogin,
+    signUpUser,
+    isLoggedIn,
+    loadings,
+    loadingsLanguageData,
+    availAbleTrackLoading,
+    TrackDataLoading,
+    locationLoading,
+    compostTrackLoading]);
 
   if (
-    loadings ||
-    loadingsLangugaeData ||
-    availAbleTrackLoading ||
-    TrackDataLoading ||
-    locationLoading ||
-    compostTrackLoading
+    isLoading
   ) {
     return (
       <Screen style={{ backgroundColor: Colors.waterGreen }}>
