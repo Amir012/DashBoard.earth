@@ -210,8 +210,6 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
       fetchPolicy: "no-cache",
     }
   );
-
-
   useEffect(() => {
     initCustomerIO();
   }, []);
@@ -372,14 +370,23 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
       let filteredDataCount: any = [];
       let indexCount = 0;
       compostCount?.getCurrentActionWeek?.forEach((item: any) => {
-        if (indexCount <= 2) {
+        if (indexCount <= 2 && item?.user?.profilePicture !== null) {
+          filteredDataCount.push({ ...item.user });
+          indexCount++;
+        }
+      });
+      compostCount?.getCurrentActionWeek?.forEach((item: any) => {
+        if (
+          indexCount <= 2 &&
+          item?.user?.profilePicture === null 
+        ) {
           filteredDataCount.push({ ...item.user });
           indexCount++;
         }
       });
       setFilteredData(filteredDataCount);
     }
-  }, [compostLoading,compostCount]);
+  }, [compostLoading, compostCount]);
 
   function actionAnimateZoomIn(terminator: any) {
     if (terminator) {
