@@ -25,8 +25,8 @@ export const styles = StyleSheet.create({
   betaButton: {
     width: '100%',
     borderRadius: 30,
-    backgroundColor: "#FFFFFF30",
-    height: 45,
+    backgroundColor: "#b0b1ac99",
+    height: 48,
     alignSelf: "center",
     justifyContent: "center",
     alignItems: "center",
@@ -34,13 +34,13 @@ export const styles = StyleSheet.create({
   },
   blurOuter: {
     width: '100%',
-    borderRadius: 20,
-    height: 45,
+    borderRadius: 30,
+    height: 48,
     overflow: 'hidden',
     marginTop: 10,
   },
   blurInner: {
-    height: 45,
+    height: 48,
     backgroundColor:"#FFFFFF40",
     justifyContent: "center",
     alignItems: "center",
