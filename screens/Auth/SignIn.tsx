@@ -79,7 +79,7 @@ interface Props {
 }
 
 const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
-  const [visible, setvisible] = useState(true);
+  const [visible, setVisible] = useState(true);
   const language = useRecoilValue(LanguageData);
   const passwordRef = useRef<HTMLButtonElement>(null);
   const [email, setEmail] = useState("");
@@ -882,7 +882,7 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
             right={
               <TextInput.Icon
                 name={visible ? "eye" : "eye-off"}
-                onPress={() => setvisible(!visible)}
+                onPress={() => setVisible(!visible)}
                 color={Colors.iconGray}
               />
             }

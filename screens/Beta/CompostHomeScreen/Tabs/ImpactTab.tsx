@@ -74,6 +74,7 @@ const ImpactTab: React.FC<Props> = ({ userActionWeek }) => {
         if (impact?.image?.url) {
           return (
             <TouchableOpacity
+              key={impact?.id}
               onPress={() => {
                 handleModalNavigation(impact);
               }}

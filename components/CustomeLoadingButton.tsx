@@ -12,7 +12,7 @@ interface Props extends TouchableOpacityProps {
 const CustomeLoadingButton: React.FC<Props> = ({ containerStyle, indicatorColor }) => (
     <LinearGradient
     style={styles.gradient}
-    locations={[0, 0.7, 1]}
+    locations={[0, 0.7]}
     colors={[Colors.login_gradient, Colors.login_gradient_2]}
     start={{ x: 0, y: 1 }}
     end={{ x: 1, y: 0.5 }}
