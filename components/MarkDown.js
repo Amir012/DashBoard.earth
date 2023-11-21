@@ -48,7 +48,7 @@ const styles = StyleSheet.create({
       ...Typography.markDownH3,
       marginTop: 15,
       letterSpacing: 1,
-      color: Colors.boldBlue,
+      color: Colors.primaryGround900,
     },
     bullet_list: {
       marginTop: 15,
