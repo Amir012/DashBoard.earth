@@ -5,6 +5,7 @@ import React, { useEffect, useState } from "react";
 import { View, ImageBackground, Text, StyleSheet } from "react-native";
 
 import { useRecoilValue } from "recoil";
+import { countValue } from "screens/ProgramsDetailView/ProgramRefectorFunction";
 import { analyticsService } from "services/analytics";
 import { LanguageData, LoggedInUserId } from "services/state";
 import { LanguageTranslation } from "utils/LanguageData";
@@ -60,7 +61,7 @@ const NeighborhoodTab: React.FC<Props> = ({ userActionWeek = 0 }) => {
                   />
                   <View style={styles.cardContent}>
                     <Text style={styles.cardValueText}>
-                      {userActionWeek * impact.impactUnitValue}
+                      {countValue(userActionWeek * impact.impactUnitValue)}
                     </Text>
                     <Text style={styles.cardDescriptionText}>
                       {impact.description}
