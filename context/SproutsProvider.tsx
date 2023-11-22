@@ -24,24 +24,24 @@ const SproutsProvider: React.FC<PropsWithChildren> = ({ children }) => {
     context: { clientName: 'customBE' },
     fetchPolicy: "no-cache",
   });
-  const [incrementStreak, { data: incrementResult }] = useMutation(INCREMENT_STREAK, {
+  const [incrementStreak, { data: incrementResult, loading: incrementLoading }] = useMutation(INCREMENT_STREAK, {
       context: { clientName: 'customBE' },
       fetchPolicy: "no-cache",
     });
-  const [fetchStreak, { data: fetchResult }] = useMutation(FETCH_STREAK, {
+  const [fetchStreak, { data: fetchResult, loading: fetchLoading }] = useMutation(FETCH_STREAK, {
     context: { clientName: 'customBE' },
     fetchPolicy: "no-cache",
   });
   const [currentStreak, setCurrentStreak] = useState<number | undefined>(undefined);
 
   useEffect(() => {
-    if (fetchResult?.fetchStreak?.streak !== undefined && fetchResult?.fetchStreak?.streak !== null) {
+    if (!fetchLoading && fetchResult?.fetchStreak) {
       setCurrentStreak(fetchResult.fetchStreak.streak);
     }
   }, [fetchResult?.fetchStreak?.streak]);
 
   useEffect(() => {
-    if (incrementResult?.incrementStreak?.streak !== undefined && incrementResult?.incrementStreak?.streak !== null) {
+    if (!incrementLoading && incrementResult?.incrementStreak) {
       setCurrentStreak(incrementResult.incrementStreak.streak);
     }
   }, [incrementResult?.incrementStreak?.streak]);
