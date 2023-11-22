@@ -4,12 +4,13 @@ import { useRecoilState } from 'recoil';
 import { LanguageData } from 'services/state';
 import CompostHomeScreen from 'screens/Beta/CompostHomeScreen/CompostHome';
 import CompostSwap from 'screens/Beta/CompostHomeScreen/CompostHomeSwap';
-type Props = {
+
+type DashboardNavigatorProps = {
   CompostHome: undefined;
   CompostHomeDrawer: undefined;
 };
 
-const DashboardStack = createStackNavigator<Props>();
+const DashboardStack = createStackNavigator<DashboardNavigatorProps>();
 
 const DashboardNavigator = ({ }) => {
   const language = useRecoilState(LanguageData);

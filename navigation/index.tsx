@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Alert, AppState, ColorSchemeName, Platform } from "react-native";
+import { Alert, AppState, ColorSchemeName, Platform, View, Text } from "react-native";
 import {
   NavigationContainer,
   DefaultTheme,
@@ -84,6 +84,9 @@ import CompostBottomTabNavigator from "./Compost/CompostIndex";
 import CompostSignInScreen from "screens/Beta/BetaSignIn";
 import { storageService } from "services/storage";
 import { callBranchWithoutVariable } from "utils/Branch";
+import SproutsHeader from "components/SproutsHeader";
+import MenuIconHeader from "components/MenuIconHeader";
+import CompostHeader from "components/CompostHeader";
 
 const Stack = createStackNavigator();
 const androidWriteKey = "EakT1zQn6Oz2PfaWa04q6ag2qhIy0sAx";
@@ -397,8 +400,16 @@ const RootNavigator = () => {
         name="CompostRoot"
         component={CompostBottomTabNavigator}
         options={{
+          headerShadowVisible: false,
+          headerTitleContainerStyle: {
+            width: "100%",
+          },
           gestureEnabled: false,
-          headerShown: false,
+          headerLeft:() => null, headerRight:() => null,
+          headerTitle: () => <CompostHeader
+            leftAction={<MenuIconHeader />}
+            rightAction={<SproutsHeader />}
+          />,
         }}
       />
       <Stack.Screen

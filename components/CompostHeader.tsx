@@ -55,7 +55,7 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "space-between",
   },
-  leftAction: { paddingLeft: 20 },
+  leftAction: { paddingLeft: 5 },
   rightAction: {
     flexDirection: "row",
     justifyContent: "center",

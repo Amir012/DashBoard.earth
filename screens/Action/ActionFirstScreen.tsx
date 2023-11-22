@@ -255,15 +255,6 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
           style={{ flexGrow: 1 }}
           showsVerticalScrollIndicator={false}
         >
-          <TouchableOpacity
-            onPress={() => {
-              navigation.navigate("Home");
-              global.modal_previous_screen = "home_tab";
-            }}
-            style={styles.backButton}
-          >
-            <BackArrow />
-          </TouchableOpacity>
           <View>
             <TagsComponent
               onPress={DataTags}

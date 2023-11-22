@@ -2,19 +2,21 @@ import Typography from "constants/Typography";
 import React, { useEffect } from "react";
 import { Text, StyleSheet, TouchableOpacity, View } from "react-native";
 import { useRecoilValue } from "recoil";
-import { LanguageData } from "services/state";
+import { LanguageData, LoggedInUserId } from "services/state";
 import Plant from "../assets/svg/PottedPlant.svg";
 import Streak from "../assets/svg/Streak.svg";
 import { LanguageTranslation } from "utils/LanguageData";
 import { useSprouts } from "context/SproutsProvider";
-import { useRoute } from "@react-navigation/native";
+import { useNavigation } from "@react-navigation/native";
+import { analyticsService } from "services/analytics";
 
 
-const SproutsHeader = ({ onPress,onPressStreak }: { onPress: () => void, onPressStreak:()=>void }) => {
-  const route = useRoute();
+const SproutsHeader = () => {
+  const navigation = useNavigation();
   const { sproutsCount, currentStreak, updateSprouts } = useSprouts();
   const language = useRecoilValue(LanguageData);
-
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
+  
   const generateSproutString = (count: number) => {
     if (count === 0) {
       return `${count}`;
@@ -25,6 +27,22 @@ const SproutsHeader = ({ onPress,onPressStreak }: { onPress: () => void, onPress
     }
   };
 
+  const handleSprouts = () => {
+    analyticsService.track({
+      event: "clicked_sprouts",
+      userId: loggedInUserId,
+    });
+    navigation.navigate("Reward");
+  };
+  
+  const handleStreak=()=>{
+    analyticsService.track({
+      event: "clicked_streaks",
+      userId: loggedInUserId,
+    });
+    navigation.navigate("Reward");
+  }
+
   useEffect(() => {
     updateSprouts();
   }, []);
@@ -32,7 +50,7 @@ const SproutsHeader = ({ onPress,onPressStreak }: { onPress: () => void, onPress
   return (
     <View style={styles.container} >
       {
-        currentStreak ? <TouchableOpacity style={styles.streak} onPress={onPressStreak}>
+        currentStreak ? <TouchableOpacity style={styles.streak} onPress={handleStreak}>
           <Streak />
           <View style={{ paddingLeft: 8 }}>
             <Text style={styles.counterText}>
@@ -41,7 +59,7 @@ const SproutsHeader = ({ onPress,onPressStreak }: { onPress: () => void, onPress
           </View>
         </TouchableOpacity> : null
       }
-      <TouchableOpacity style={styles.counter} onPress={onPress}>
+      <TouchableOpacity style={styles.counter} onPress={handleSprouts}>
         <Plant />
         <View style={styles.value}>
           <Text style={styles.counterText}>

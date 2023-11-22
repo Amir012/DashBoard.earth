@@ -7,12 +7,9 @@ import { useRecoilValue } from "recoil";
 import { styles } from "./styles";
 import { LanguageTranslation } from "utils/LanguageData";
 import Checkbox from "../../../assets/svg/Checkbox.svg";
-import CompostHeader from "components/CompostHeader";
 import { openUrlWithBrowser } from "utils/url";
 import { prizeURI } from "services/links";
 import { analyticsService } from "services/analytics";
-import MenuIconHeader from "components/MenuIconHeader";
-import SproutsHeader from "components/SproutsHeader";
 import InviteUsers from "../../../components/InviteUsers";
 import MarkDown from "components/MarkDown";
 import { useFocusEffect, useScrollToTop } from "@react-navigation/native";
@@ -70,9 +67,7 @@ const Reward: React.FC<Props> = ({ navigation, route }) => {
     });
     openUrlWithBrowser(prizeURI);
   };
-  const handleNavigation = () => {
-    navigation.navigate("CompostHomeDrawer");
-  };
+
   useEffect(() => {
     const keyboardDidShowListener = Keyboard.addListener(
       "keyboardDidShow",
@@ -112,31 +107,12 @@ const Reward: React.FC<Props> = ({ navigation, route }) => {
       );
     }
   }; 
-  
-  const handleSprouts = () => {
-    analyticsService.track({
-      event: "clicked_sprouts",
-      userId: loggedInUserId,
-    });
-    scrollRef.current.scrollTo({ y: 0, animated: true });
-  };
-  const handleStreak=()=>{
-    analyticsService.track({
-      event: "clicked_streaks",
-      userId: loggedInUserId,
-    });
-    scrollRef.current.scrollTo({ y: 0, animated: true });
-  }
+
   return (
-    <SafeAreaView
+    <View
       style={styles.containerScreen}
-      edges={["top", "left", "right"]}
     >
       <View style={{ flex: 1 }}>
-        <CompostHeader
-          leftAction={<MenuIconHeader onPress={() => handleNavigation()} />}
-          rightAction={<SproutsHeader onPress={handleSprouts}  onPressStreak={handleStreak} />}
-        />
         <ScrollView showsVerticalScrollIndicator={false} ref={scrollRef}>
           <View style={styles.containerContent}>
             <View style={styles.containerHeaderImage}>
@@ -217,7 +193,7 @@ const Reward: React.FC<Props> = ({ navigation, route }) => {
           </View>
         </ScrollView>
       </View>
-    </SafeAreaView>
+    </View>
   );
 };
 export default Reward;

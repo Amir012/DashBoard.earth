@@ -1,10 +1,15 @@
 import { TouchableOpacity } from "react-native";
-import List from "../assets/svg/List.svg";
+import PersonMenu from "../assets/svg/PersonMenu.svg";
+import { useNavigation } from "@react-navigation/native";
 
-const MenuIconHeader = ({ onPress }: { onPress: () => void }) => {
+const MenuIconHeader = () => {
+  const navigation = useNavigation();
+  
   return (
-    <TouchableOpacity onPress={onPress}>
-      <List />
+    <TouchableOpacity onPress={() => {
+      navigation.navigate("CompostHomeDrawer");
+    }}>
+      <PersonMenu />
     </TouchableOpacity>
   );
 };

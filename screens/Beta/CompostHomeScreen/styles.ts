@@ -87,8 +87,8 @@ export const styles = StyleSheet.create({
     backgroundColor: Colors.greyBorderColor,
     borderRadius: 16,
   },
-  subcontainer: { marginTop: "10%", flexDirection: "row", paddingLeft: 15 },
-  sub_container_2: { flex: 1, justifyContent: "center", alignItems: "center" },
+  subcontainer: { flexDirection: "row", paddingLeft: 15 },
+  sub_container_2: { flex: 1, paddingTop: 50, alignItems: "center" },
   inerContainer: {
     flexDirection: "row",
     justifyContent: "space-between",
@@ -106,6 +106,7 @@ export const styles = StyleSheet.create({
   main_container_fork3: {
     flex: 1,
     backgroundColor: Colors.white,
+    paddingTop: 30,
   },
   main_Container: {
     flex: 1,
