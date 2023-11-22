@@ -4,6 +4,7 @@ import {
   View,
   TouchableOpacity,
   ScrollView,
+  SafeAreaView,
 } from "react-native";
 import React, { useEffect, useRef, useState } from "react";
 import { styles } from "./styles";
@@ -34,6 +35,9 @@ interface Props {
 }
 import global from "services/global";
 import { useFocusEffect, useScrollToTop } from "@react-navigation/native";
+import CompostHeader from "components/CompostHeader";
+import MenuIconHeader from "components/MenuIconHeader";
+import SproutsHeader from "components/SproutsHeader";
 
 const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
@@ -167,7 +171,7 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
   );
 
   return (
-    <View style={styles.conntainer}>
+    <SafeAreaView style={styles.conntainer}>
       {partnerListLoading ? (
         <ActivityIndicator
           style={[{ height: "100%", alignSelf: "center" }]}
@@ -175,48 +179,56 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
           size="small"
         />
       ) : (
-        <ScrollView style={styles.flatlistoutercontainer} ref={scrollRef}>
-          <FlatList
-            data={partnerList}
-            ListHeaderComponent={HeaderList}
-            ListFooterComponent={<View style={{ height: 70 }} />}
-            showsVerticalScrollIndicator={false}
-            keyExtractor={(item: any) => item?.id}
-            style={{ paddingVertical: 61 }}
-            renderItem={({ item }: any) => (
-              <TouchableOpacity
-                style={styles.flatInercontainer}
-                onPress={() => HandleNext(item)}
-              >
-                {item?.organization?.profilePicture?.url ? (
-                  <ProgressImage
-                    renderIndicator={() => (
-                      <ActivityIndicator color={Colors.black} size="small" />
-                    )}
-                    borderRadius={100}
-                    style={styles.animatedImage}
-                    source={{ uri: item?.organization?.profilePicture?.url }}
-                  />
-                ) : (
-                  <View style={styles.titleView}>
-                    <TitleText style={styles.nameTitle}>
-                      {getOrgName(item?.name)}
-                    </TitleText>
-                  </View>
-                )}
-
-                <View style={styles.descriptionText}>
-                  <Text style={styles.flatitemTitle}>
-                    {item?.localeStrings?.name}
-                  </Text>
-                  <Text numberOfLines={4} style={styles.flat_detail_text}>
-                    {item?.localeStrings?.description}
-                  </Text>
-                </View>
-              </TouchableOpacity>
-            )}
+        <View style={{ flex: 1 }}>
+          <CompostHeader 
+            leftAction={<MenuIconHeader onPress={() => {}} />}
+            rightAction={
+              <SproutsHeader onPress={() => {}} onPressStreak={() => {}} />
+            }
           />
-        </ScrollView>
+          <ScrollView style={styles.flatlistoutercontainer} ref={scrollRef}>
+            <FlatList
+              data={partnerList}
+              ListHeaderComponent={HeaderList}
+              ListFooterComponent={<View style={{ height: 70 }} />}
+              showsVerticalScrollIndicator={false}
+              keyExtractor={(item: any) => item?.id}
+              style={{ paddingVertical: 41 }}
+              renderItem={({ item }: any) => (
+                <TouchableOpacity
+                  style={styles.flatInercontainer}
+                  onPress={() => HandleNext(item)}
+                >
+                  {item?.organization?.profilePicture?.url ? (
+                    <ProgressImage
+                      renderIndicator={() => (
+                        <ActivityIndicator color={Colors.black} size="small" />
+                      )}
+                      borderRadius={100}
+                      style={styles.animatedImage}
+                      source={{ uri: item?.organization?.profilePicture?.url }}
+                    />
+                  ) : (
+                    <View style={styles.titleView}>
+                      <TitleText style={styles.nameTitle}>
+                        {getOrgName(item?.name)}
+                      </TitleText>
+                    </View>
+                  )}
+
+                  <View style={styles.descriptionText}>
+                    <Text style={styles.flatitemTitle}>
+                      {item?.localeStrings?.name}
+                    </Text>
+                    <Text numberOfLines={4} style={styles.flat_detail_text}>
+                      {item?.localeStrings?.description}
+                    </Text>
+                  </View>
+                </TouchableOpacity>
+              )}
+            />
+          </ScrollView>
+        </View>
       )}
       <Modal isVisible={partnerExist}>
         <View style={styles.modalContainer}>
@@ -230,7 +242,7 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
           />
         </View>
       </Modal>
-    </View>
+    </SafeAreaView>
   );
 };
 

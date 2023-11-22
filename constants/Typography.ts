@@ -531,10 +531,10 @@ export default {
     lineHeight: 31,
   },
   //Sprint 33
-  PartnerHeader: {
-    fontFamily: "gilroy-bold",
-    fontSize: 35,
-    lineHeight: 36,
+  gilorysemi_15_line133: {
+    fontFamily: "gilroy-semibold",
+    fontSize: 15,
+    lineHeight: 20,
   },
   Description: {
     fontSize: 18,
