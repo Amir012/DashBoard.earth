@@ -48,10 +48,9 @@ const CompostMemberAvatars: React.FC<Props> = ({
             if (!member) {
               return null;
             }
-
             return member.profilePicture?.url ? (
               <View
-                key={member.id}
+                key={i.toString()}
                 style={[
                   styles.imageBackground,
                   {
@@ -72,13 +71,12 @@ const CompostMemberAvatars: React.FC<Props> = ({
                       borderRadius: imageSize / 2,
                     },
                   ]}
-                  key={member.id}
                   source={{ uri: member.profilePicture?.url }}
                 />
               </View>
             ) : (
               <View
-                key={member.id}
+                key={i.toString()}
                 style={[
                   styles.image,
                   {
