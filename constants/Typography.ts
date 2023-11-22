@@ -84,6 +84,11 @@ export default {
     fontFamily: "gilroy-bold",
     lineHeight: 21,
   },
+  gilroy_semibold_32_38:{
+    fontSize: 32.039,
+    fontFamily: "gilroy-semibold",
+    lineHeight: 38.446,
+  },
   dropdownText_deading:{
     fontSize: 18,
     fontFamily: "gilroy-semibold",
