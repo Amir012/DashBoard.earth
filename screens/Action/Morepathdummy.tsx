@@ -77,16 +77,10 @@ const Morepathdummy: React.FC<Props> = ({
     let data = trackIds?.find((trackID) => trackID === item?.id);
     global.meTabClicked = true;
     if (data) {
-      navigation.replace("Root", {
-        screen: "Me",
-        params: {
-          screen: "ProgramsDetail",
-          params: {
-            trackId: item?.id,
-            ownerId: item?.ownerId,
-            trackItem: item,
-          },
-        },
+      navigation.navigate("ProgramsDetail", {
+        trackId: item?.id,
+        ownerId: item?.ownerId,
+        trackItem: item,
       });
     } else {
       navigation.navigate("PathPreviewScreen", {previousScreen: true, trackId: item?.id, GroupsData: "" });

@@ -118,16 +118,10 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
     let data = trackIds?.find((trackID) => trackID === item?.id);
     if (data) {
       global.partnerTabclicked = true;
-      navigation.replace("Root", {
-        screen: "Me",
-        params: {
-          screen: "ProgramsDetail",
-          params: {
-            trackId: item?.id,
-            ownerId: item?.ownerId,
-            trackItem: item,
-          },
-        },
+      navigation.navigate("ProgramsDetail", {
+        trackId: item?.id,
+        ownerId: item?.ownerId,
+        trackItem: item,
       });
     } else {
       navigation.navigate("PathPreview", {

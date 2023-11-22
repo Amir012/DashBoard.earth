@@ -19,7 +19,6 @@ import {
   GET_PROGRAM_TRACKS,
   GET_SINGLE_ACTION_NAME,
   GET_SINGLE_TRACK_NAME,
-  GET_USER_LOCATION,
   IS_CURRENT_USER_MEMBER_OF_ANY_GROUP,
 } from "modules/Program";
 import { useRecoilValue, useSetRecoilState } from "recoil";
@@ -32,7 +31,6 @@ import {
   LoggedInUserId,
   ObjectTypeData,
   TrackTypeData,
-  UserSavedBounds,
   UserSavedLocation,
   ProgramJoin,
   MemberShipSource,
@@ -45,6 +43,7 @@ import { LanguageTranslation } from "utils/LanguageData";
 import WhoCompleted from "components/WhoCompleted";
 import TrackPatners from "components/TrackPatners";
 import Typography from "constants/Typography";
+import useSetLocation from "hooks/useSetLocation";
 
 interface Props {
   navigation: any;
@@ -57,8 +56,7 @@ const PathOnboarding: React.FC<Props> = ({ navigation, route }) => {
   const setLocationTypeData = useSetRecoilState(LocationTypeData);
   const setObjectTypeData = useSetRecoilState(ObjectTypeData);
   const setLocaleLeader = useSetRecoilState(LocaleLedaerData);
-  const setLocation = useSetRecoilState(UserSavedLocation);
-  const setLocationForBounds = useSetRecoilState(UserSavedBounds);
+  const location = useRecoilValue(UserSavedLocation);
   const setUserID = useSetRecoilState(LoggedInUserId);
   const ParamsList = useRecoilValue<any>(BranchParamsList);
   const hasBranchDeepLinkValue = useRecoilValue(hasBranchDeepLink);
@@ -80,6 +78,8 @@ const PathOnboarding: React.FC<Props> = ({ navigation, route }) => {
     language
   );
 
+  useSetLocation();
+
   const handleNavigation = (item: any) => {
     navigation.navigate("PathPreviewScreen", { param: item, GroupsData });
   };
@@ -94,14 +94,6 @@ const PathOnboarding: React.FC<Props> = ({ navigation, route }) => {
   const [getGroups, { data: GroupsData }] = useLazyQuery(GET_GROUPS, {
     fetchPolicy: "no-cache",
   });
-
-  const { data: locationData, loading: locationLoading } = useQuery(
-    GET_USER_LOCATION,
-    {
-      variables: { userId: loggedInUserId },
-      fetchPolicy: "no-cache",
-    }
-  );
 
   const {
     data: currentuserlocalLeaderData,
@@ -119,7 +111,7 @@ const PathOnboarding: React.FC<Props> = ({ navigation, route }) => {
     }
   );
 
-  const [getActionName, { data: singleActiondata }] = useLazyQuery(
+  const [getActionName] = useLazyQuery(
     GET_SINGLE_ACTION_NAME,
     {
       fetchPolicy: "no-cache",
@@ -210,41 +202,28 @@ const PathOnboarding: React.FC<Props> = ({ navigation, route }) => {
   }, [locationTypeData, locationTypeLoading]);
 
   useEffect(() => {
-    if (!locationLoading && locationData) {
-      const location = {
-        type: "Point",
-        coordinates: [
-          locationData?.userSettings?.nodes[0]?.location?.geojson
-            ?.coordinates[0],
-          locationData?.userSettings?.nodes[0]?.location?.geojson
-            ?.coordinates[1],
-        ],
-      };
-      setLocation(location);
-      if (locationData?.userSettings?.nodes[0]?.bounds) {
-        setLocationForBounds(locationData?.userSettings?.nodes[0]?.bounds);
-      }
-      getProgramtracks({
-        variables: {
-          userId: loggedInUserId,
-          location: {
-            type: "Point",
-            coordinates: locationData?.userSettings?.nodes[0]?.location?.geojson
-              ?.coordinates || [0, 0],
-          },
-        },
-      });
-      getGroups({
-        variables: {
-          location: {
-            type: "Point",
-            coordinates: locationData?.userSettings?.nodes[0]?.location?.geojson
-              ?.coordinates || [0, 0],
-          },
-        },
-      });
+    if (!location) {
+      return;
     }
-  }, [locationData, locationLoading]);
+
+    getProgramtracks({
+      variables: {
+        userId: loggedInUserId,
+        location: {
+          type: "Point",
+          coordinates: location?.coordinates || [0, 0],
+        },
+      },
+    });
+    getGroups({
+      variables: {
+        location: {
+          type: "Point",
+          coordinates: location?.coordinates || [0, 0],
+        },
+      },
+    });
+  }, [location]);
 
   useEffect(() => {
     let array: any = [];
@@ -377,9 +356,6 @@ const PathOnboarding: React.FC<Props> = ({ navigation, route }) => {
     return array;
   };
 
-  const checkSvg = (item: any) => {
-    return item?.icon?.url.substr(item?.icon?.url.length - 3);
-  };
 
   return (
     <View style={styles.morePathMain}>

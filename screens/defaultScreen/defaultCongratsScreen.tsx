@@ -43,16 +43,10 @@ const DefaultCongratsScreen: React.FC<Props> = ({ route, navigation }) => {
         } else if (global.navigation_tap === "ActionFirstScreen") {
           if(global.Programsdetail_navigation==="ProgramsDetail"){
             global.Programsdetail_navigation = "";
-            navigation.replace("Root", {
-              screen: "Me",
-              params: {
-                screen: "ProgramsDetail",
-                params: {
-                  trackId: trackId,
-                  ownerId: orgId,
-                  trackItem: "",
-                },
-              },
+            navigation.navigate("ProgramsDetail", {
+              trackId: trackId,
+              ownerId: orgId,
+              trackItem: "",
             });
           }
          else{
@@ -64,16 +58,10 @@ const DefaultCongratsScreen: React.FC<Props> = ({ route, navigation }) => {
           global.Programsdetail_navigation === "ProgramsDetail"
         ) {
           global.Programsdetail_navigation = "";
-          navigation.replace("Root", {
-            screen: "Me",
-            params: {
-              screen: "ProgramsDetail",
-              params: {
-                trackId: trackId,
-                ownerId: orgId,
-                trackItem: "",
-              },
-            },
+          navigation.navigate("ProgramsDetail", {
+            trackId: trackId,
+            ownerId: orgId,
+            trackItem: "",
           });
         } else {
           navigation.navigate(global.navigation_tap);
