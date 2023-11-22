@@ -11,6 +11,7 @@ export default {
   stepCheckboxInactiveBorder: "#677B7B",
   hint: "#CCE5E4",
   secondary: "#1E2D2C",
+  partner_tab_color_white:"#F6F7F7",
   black: "#000000",
   learnBlack: "#2E2E2E",
   tagText: "#25302F",
