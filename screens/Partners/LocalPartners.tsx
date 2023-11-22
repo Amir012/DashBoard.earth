@@ -180,12 +180,6 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
         />
       ) : (
         <View style={{ flex: 1 }}>
-          <CompostHeader 
-            leftAction={<MenuIconHeader onPress={() => {}} />}
-            rightAction={
-              <SproutsHeader onPress={() => {}} onPressStreak={() => {}} />
-            }
-          />
           <ScrollView style={styles.flatlistoutercontainer} ref={scrollRef}>
             <FlatList
               data={partnerList}
