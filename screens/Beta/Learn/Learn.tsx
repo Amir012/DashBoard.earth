@@ -21,9 +21,7 @@ interface Props {
 const Learn: React.FC<Props> = ({ navigation, route }) => {
   const [loading, setLoading] = useState(true);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
-  const handleNavigation = () => {
-    navigation.navigate("CompostHomeDrawer");
-  };
+
   let WebViewRef: WebView<{
     ref: unknown;
     source: { uri: string };
@@ -53,11 +51,6 @@ const Learn: React.FC<Props> = ({ navigation, route }) => {
       style={styles.containerScreen}
       edges={["top", "left", "right"]}
     >
-      <CompostHeader
-        containerStyle={{ backgroundColor: Colors.white }}
-        leftAction={<MenuIconHeader onPress={() => handleNavigation()} />}
-        rightAction={<SproutsHeader onPress={handleSprouts} onPressStreak={handleStreak} />}
-      />
       <View style={styles.container}>
         <View style={styles.refreshStyle}>
           <TouchableOpacity onPress={() => WebViewRef && WebViewRef.goBack()}>

@@ -24,12 +24,10 @@ import {
   LoggedInUserId,
   setDefaultTabKey,
 } from "services/state";
-import CompostHeader from "components/CompostHeader";
 import Colors from "constants/Colors";
 import CompostImpactModal from "components/CompostImpactModal";
 import { analyticsService } from "services/analytics";
 import global from "../../../services/global";
-import SproutsHeader from "components/SproutsHeader";
 import { useLazyQuery, useMutation, useQuery } from "@apollo/client";
 import {
   CREATE_COMPOST_UPDATE_USER_ACTION_WEEK,
@@ -42,7 +40,6 @@ import {
 import moment from "moment";
 import { ActivityIndicator } from "react-native-paper";
 
-import MenuIconHeader from "components/MenuIconHeader";
 import NeighborhoodLATab from "./Tabs/NeighborhoodLATab";
 import ImpactTab from "./Tabs/ImpactTab";
 import NeighborhoodTab from "./Tabs/NeighborhoodTab";
@@ -53,11 +50,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import LogoutModal from "components/LogoutModal";
 import { useSegment } from "hooks/useSegment";
 import {
-  CioLogLevel,
   CustomerIO,
-  CustomerIOEnv,
-  CustomerioConfig,
-  Region,
 } from "customerio-reactnative";
 import LogRocket from "@logrocket/react-native";
 import { CURRENT_USER_DISPLAY_NAME } from "modules/Auth";
@@ -729,10 +722,6 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
     }
   };
 
-  const handleNavigation = () => {
-    navigation.navigate("CompostHomeDrawer");
-  };
-
   useFocusEffect(
     React.useCallback(() => {
       const onBackPress = () => {
@@ -745,20 +734,6 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
     }, [])
   );
 
-  const handleSprouts = () => {
-    analyticsService.track({
-      event: "clicked_sprouts",
-      userId: loggedInUserId,
-    });
-    navigation.navigate("Reward");
-  };
-  const handleStreak=()=>{
-    analyticsService.track({
-      event: "clicked_streaks",
-      userId: loggedInUserId,
-    });
-    navigation.navigate("Reward");
-  }
   useEffect(() => {
     const keyboardDidShowListener = Keyboard.addListener(
       "keyboardDidShow",
@@ -799,9 +774,8 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
     }
   };
   return (
-    <SafeAreaView
+    <View
       style={styles.main_container_fork3}
-      edges={["top", "left", "right"]}
     >
       {loading ? (
         <ActivityIndicator
@@ -811,10 +785,6 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
         />
       ) : (
         <View style={{ flex: 1 }}>
-          <CompostHeader
-            leftAction={<MenuIconHeader onPress={handleNavigation} />}
-            rightAction={<SproutsHeader onPress={handleSprouts} onPressStreak={handleStreak} />}
-          />
           <ScrollView
             style={styles.mainScrollView}
             showsVerticalScrollIndicator={false}
@@ -901,7 +871,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
         homeScreen={true}
         setNotificationModal={setNotificationModal}
       />
-    </SafeAreaView>
+    </View>
   );
 };
 export default CompostHomeScreen;

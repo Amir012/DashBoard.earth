@@ -180,16 +180,10 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
         />
       ) : (
         <ScrollView style={styles.flatlistoutercontainer} ref={scrollRef}>
-          <CompostHeader 
-            leftAction={<MenuIconHeader onPress={() => {}} />}
-            rightAction={
-              <SproutsHeader onPress={() => {}} onPressStreak={() => {}} />
-            }
-          />
           {
             partnerList.map((item: any, i) => {
-              return  <TouchableOpacity
-              key={`partnerItem-${i}`}
+              return <TouchableOpacity
+              key={`item-${i}`}
               style={styles.flatInercontainer}
               onPress={() => HandleNext(item)}
             >
