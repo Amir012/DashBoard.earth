@@ -64,14 +64,6 @@ function ActionsNavigator({ navigation, route, ...others }) {
         }}
       /> */}
       <ActionsStack.Screen
-        name='PathPreviewScreenTab'
-        component={PathPreviewScreen}
-        options={{
-          headerShown: false,
-          gestureEnabled: false,
-        }}
-      />
-      <ActionsStack.Screen
         name='NiceJob'
         component={NiceJobCongrats}
         options={() => ({
@@ -139,15 +131,6 @@ function ActionsNavigator({ navigation, route, ...others }) {
           headerShown: false,
         })}
       />
-      <ActionsStack.Screen
-        name='ProgramsDetail'
-        component={ProgramsDetail}
-        options={{
-          gestureEnabled: false,
-          headerShown: false,
-        }}
-      />
-      
     </ActionsStack.Navigator>
   );
 }

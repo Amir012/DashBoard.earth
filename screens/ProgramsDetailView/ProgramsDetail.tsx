@@ -70,6 +70,7 @@ import TrackPatners from "components/TrackPatners";
 import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
 import { GET_TRACK_NAME } from "modules/Actions";
+import useSetLocation from "hooks/useSetLocation";
 interface Props {
   route: any;
   navigation: any;
@@ -111,6 +112,8 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
     "PATH_IMPACT_DESCRIPTION",
     language
   );
+
+  useSetLocation();
 
   React.useEffect(() => {
     if (route?.params?.previousScreen === "ProgramCongrats") {

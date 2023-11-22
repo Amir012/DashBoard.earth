@@ -47,8 +47,6 @@ import {
   LoggedInUserId,
   ObjectTypeData,
   TrackTypeData,
-  UserSavedBounds,
-  UserSavedLocation,
   LoggedInUserEmail,
   organizationJoin,
   partnerTrackAvaiable,
@@ -71,11 +69,7 @@ import { CURRENT_USER_DISPLAY_NAME, IS_LOGGED_IN } from "modules/Auth";
 import { useFocusEffect, useScrollToTop } from "@react-navigation/native";
 import moment from "moment";
 import {
-  CioLogLevel,
   CustomerIO,
-  CustomerioConfig,
-  CustomerIOEnv,
-  Region,
 } from "customerio-reactnative";
 import Constants from "expo-constants";
 import LogRocket from "@logrocket/react-native";
@@ -85,6 +79,7 @@ import { useDelayedMountHook } from "utils/hooks";
 import { useUserSettings } from "context/UserProvider";
 import HomeScreenShimer from "components/ShimerEffect/HomeScreenShimerShadow";
 import { useNotifications } from "context/NotificationsProvider";
+import useSetLocation from "hooks/useSetLocation";
 
 interface Props {
   navigation: any;
@@ -96,8 +91,6 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
   const setCompostTrackData = useSetRecoilState(composttrack);
   const setLocationTypeData = useSetRecoilState(LocationTypeData);
   const setObjectTypeData = useSetRecoilState(ObjectTypeData);
-  const setLocation = useSetRecoilState(UserSavedLocation);
-  const setLocationForBounds = useSetRecoilState(UserSavedBounds);
   const [notificationModal, setNotificationModal] = useState(false);
   const IsPartnerTrackAvaiable = useRecoilValue<any>(partnerTrackAvaiable);
   const IsOrganizationJoin = useRecoilValue(organizationJoin);
@@ -131,6 +124,8 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
     Dimensions.get("window").width
   );
   const { initCustomerIO } = useNotifications();
+
+  useSetLocation();
 
   useEffect(() => {
     const updateDimensions = () => {
@@ -224,14 +219,6 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
   const [getImpactImage, { data: impactInspirationData }] = useLazyQuery(
     GET_Impact_Images,
     {
-      fetchPolicy: "no-cache",
-    }
-  );
-
-  const { data: locationData, loading: locationLoading } = useQuery(
-    GET_USER_LOCATION,
-    {
-      variables: { userId: loggedInUserId },
       fetchPolicy: "no-cache",
     }
   );
@@ -528,24 +515,6 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
       }
     }
   }, [locationTypeData, userData]);
-
-  useEffect(() => {
-    if (!locationLoading && locationData) {
-      const location = {
-        type: "Point",
-        coordinates: [
-          locationData?.userSettings?.nodes[0]?.location?.geojson
-            ?.coordinates[0],
-          locationData?.userSettings?.nodes[0]?.location?.geojson
-            ?.coordinates[1],
-        ],
-      };
-      setLocation(location);
-      if (locationData?.userSettings?.nodes[0]?.bounds) {
-        setLocationForBounds(locationData?.userSettings?.nodes[0]?.bounds);
-      }
-    }
-  }, [locationData, locationLoading]);
 
   const getBranchLink = (link: string) => {
     if (link?.indexOf("dashboard-earth://") > -1) {
