@@ -884,16 +884,10 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
           } else {
             deepLinkToPathDetail(trackIdExist?.track?.name);
             global.navigation_tap = "HomeScreen";
-            navigation.replace("Root", {
-              screen: "Me",
-              params: {
-                screen: "ProgramsDetail",
-                params: {
-                  trackId: trackIdExist?.trackId,
-                  ownerId: trackIdExist?.ownerId,
-                  trackItem: "",
-                },
-              },
+            navigation.navigate("ProgramsDetail", {
+              trackId: trackIdExist?.trackId,
+              ownerId: trackIdExist?.ownerId,
+              trackItem: "",
             });
             SetBranchDeepLink(true);
           }
@@ -937,16 +931,10 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
               } else {
                 deepLinkToPathDetail(trackIdExist?.track?.name);
                 global.navigation_tap = "HomeScreen";
-                navigation.replace("Root", {
-                  screen: "Me",
-                  params: {
-                    screen: "ProgramsDetail",
-                    params: {
-                      trackId: trackIdExist?.trackId,
-                      ownerId: trackIdExist?.ownerId,
-                      trackItem: "",
-                    },
-                  },
+                navigation.navigate("ProgramsDetail", {
+                  trackId: trackIdExist?.trackId,
+                  ownerId: trackIdExist?.ownerId,
+                  trackItem: "",
                 });
                 SetBranchDeepLink(true);
               }

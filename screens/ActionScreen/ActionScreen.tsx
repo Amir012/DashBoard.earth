@@ -726,7 +726,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
       SethasBranchDeepLink(true);
     }
     if (deepLinkData) {
-      navigation.replace("ProgramsDetail", {
+      navigation.navigate("ProgramsDetail", {
         ownerId: deepLinkData?.ownerId,
         trackId: deepLinkData?.id,
         trackItem: deepLinkData,

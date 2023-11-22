@@ -84,16 +84,10 @@ const NiceJobCongrats: React.FC<Props> = ({ navigation, route }) => {
           });
         } else if (global.navigation_tap === "PathDiscoverScreen") {
           global.meTabClicked = true;
-          navigation.replace("Root", {
-            screen: "Me",
-            params: {
-              screen: "ProgramsDetail",
-              params: {
-                trackId: trackId,
-                ownerId,
-                trackItem: "",
-              },
-            },
+          navigation.navigate("ProgramsDetail", {
+            trackId: trackId,
+            ownerId,
+            trackItem: "",
           });
         } else if (
           global.navigation_tap === "LocalPartners" ||
@@ -101,16 +95,10 @@ const NiceJobCongrats: React.FC<Props> = ({ navigation, route }) => {
         ) {
           global.Programsdetail_navigation = "";
           global.meTabClicked = true;
-          navigation.replace("Root", {
-            screen: "Me",
-            params: {
-              screen: "ProgramsDetail",
-              params: {
-                trackId: trackId,
-                ownerId,
-                trackItem: "",
-              },
-            },
+          navigation.navigate("ProgramsDetail", {
+            trackId: trackId,
+            ownerId,
+            trackItem: "",
           });
         } else {
           navigation.navigate(global.navigation_tap, { ownerId, trackId });

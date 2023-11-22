@@ -5,18 +5,12 @@ import {
 } from '@react-navigation/stack';
 import ActionScreen from 'screens/ActionScreen';
 import { ActionsTabParamList } from './types';
-import { ProgramsDetail } from '../../screens/ProgramsDetailView';
-import FormActionScreen from '../../screens/FormActionScreen';
 import NiceJobCongrats from 'screens/defaultScreen/NiceJobQuantitative';
 import NiceJobModal from 'screens/defaultScreen/niceJobModal';
-import ProgramLeaderDashboard from 'screens/ProgramLeader/ProgramLeaderDashboard';
 import CompostLogScreen from 'screens/ImpactScreens/CompostLogScreen';
 import CompostMoreInfo from 'screens/ImpactScreens/CompostMoreInfo';
 import DefaultCongratsScreen from 'screens/defaultScreen/defaultCongratsScreen';
 import GreatJobOverlay from 'screens/defaultScreen/GreatJobOverlay';
-import YardCongratsScreen from 'screens/ActionScreen/YardTreeFlow/YardCongratsScreen';
-import PathDiscoverScreen from 'screens/Paths/PathDiscoverScreen';
-import PathPreviewScreen from 'screens/Paths/PathPreviewScreen';
 import ActionFirstScreen from 'screens/Action/ActionFirstScreen';
 
 const ActionsStack = createStackNavigator<ActionsTabParamList>();
