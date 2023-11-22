@@ -25,7 +25,6 @@ const styles = StyleSheet.create({
     fontSize: 25,
     color: Colors.white,
     letterSpacing: 0.5,
-    textTransform: 'uppercase',
   },
 });
 export default TitleText;

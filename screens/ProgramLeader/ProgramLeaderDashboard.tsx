@@ -14,15 +14,14 @@ import VerifyTab from './Tabs/VerifyTab';
 import ProgramMemberTab from './Tabs/ProgramMemberTab';
 import ProgressTab from './Tabs/ProgressTab';
 import { LanguageTranslation } from 'utils/LanguageData';
-import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
-import { LanguageData, LoggedInUserId, UserSavedLocation } from 'services/state';
+import { useRecoilState } from 'recoil';
+import { LanguageData } from 'services/state';
 import { Ionicons } from '@expo/vector-icons';
 import {
   GET_NEED_TO_VERIFY_ACTIONS,
   GET_PROGRAM_ACTION_IN_PROGRESS,
   GET_PROGRAM_MEMBERS,
   GET_PROGRAM_WHO_COMPLETED,
-  GET_USER_LOCATION,
 } from 'modules/Program';
 import { useLazyQuery, useQuery } from '@apollo/client';
 import { ActivityIndicator } from 'react-native-paper';
@@ -42,21 +41,11 @@ const ProgramLeaderDashboard: React.FC<Props> = ({ navigation, route }) => {
   const trackDetails = route?.params?.params;
   const [disableBackClick, setDisableBackClick] = React.useState(false);
   const [verifyDataIs, setVerifyData] = React.useState([]);
-  const getUserID = useRecoilValue(LoggedInUserId);
   const language = useRecoilState(LanguageData);
-  const getLocation = useRecoilValue<any>(UserSavedLocation);
-  const setLocation = useSetRecoilState(UserSavedLocation);
-
-  const [getUserLocation, { data: locationData }] = useLazyQuery(
-    GET_USER_LOCATION,
-    {
-      fetchPolicy: 'no-cache',
-    }
-  );
 
   const [
     getWhoCompleted,
-    { data: WhoCompletedData, loading: WhoCompletedLoading, error: WhoCompletedError },
+    { data: WhoCompletedData, loading: WhoCompletedLoading },
   ] = useLazyQuery(GET_PROGRAM_WHO_COMPLETED, {
     fetchPolicy: 'no-cache',
   });
@@ -80,38 +69,20 @@ const ProgramLeaderDashboard: React.FC<Props> = ({ navigation, route }) => {
     });
 
   React.useEffect(() => {
-    if (!getLocation) {
-      getUserLocation({
-        variables: { userId: getUserID },
-      });
+    if (!location) {
+      return;
     }
-    else {
-      getWhoCompleted({
-        variables: {
-          location: {
-            type: 'Point',
-            coordinates: getLocation?.coordinates
-          },
-          trackId,
-        },
-      });
-    }
-  }, [getLocation, setLocation, getLocation])
 
-  React.useEffect(() => {
-    if (locationData) {
-      const location = {
-        type: 'Point',
-        coordinates: [
-          locationData?.userSettings?.nodes[0]?.location?.geojson
-            ?.coordinates[0],
-          locationData?.userSettings?.nodes[0]?.location?.geojson
-            ?.coordinates[1],
-        ],
-      };
-      setLocation(location);
-    }
-  }, [locationData])
+    getWhoCompleted({
+      variables: {
+        location: {
+          type: 'Point',
+          coordinates: location?.coordinates
+        },
+        trackId,
+      },
+    });
+  }, [location])
 
   React.useEffect(() => {
     if (!verifyLoading && verifyData) {

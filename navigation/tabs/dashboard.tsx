@@ -106,7 +106,7 @@ const DashboardNavigator = ({ navigation }) => {
           // gestureEnabled: false,
         }}
       />
-            <DashboardStack.Screen
+      <DashboardStack.Screen
         name="DefaultCongratsScreen"
         component={DefaultCongratsScreen}
         options={{
@@ -117,14 +117,6 @@ const DashboardNavigator = ({ navigation }) => {
       <DashboardStack.Screen
         name='GreatJobOverlay'
         component={GreatJobOverlay}
-        options={{
-          gestureEnabled: false,
-          headerShown: false,
-        }}
-      />
-      <DashboardStack.Screen
-        name='ProgramsDetail'
-        component={ProgramsDetail}
         options={{
           gestureEnabled: false,
           headerShown: false,
