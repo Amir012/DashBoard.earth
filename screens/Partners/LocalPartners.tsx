@@ -179,50 +179,44 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
           size="small"
         />
       ) : (
-        <View style={{ flex: 1 }}>
-          <ScrollView style={styles.flatlistoutercontainer} ref={scrollRef}>
-            <FlatList
-              data={partnerList}
-              ListHeaderComponent={HeaderList}
-              ListFooterComponent={<View style={{ height: 70 }} />}
-              showsVerticalScrollIndicator={false}
-              keyExtractor={(item: any) => item?.id}
-              style={{ paddingVertical: 41 }}
-              renderItem={({ item }: any) => (
-                <TouchableOpacity
-                  style={styles.flatInercontainer}
-                  onPress={() => HandleNext(item)}
-                >
-                  {item?.organization?.profilePicture?.url ? (
-                    <ProgressImage
-                      renderIndicator={() => (
-                        <ActivityIndicator color={Colors.black} size="small" />
-                      )}
-                      borderRadius={100}
-                      style={styles.animatedImage}
-                      source={{ uri: item?.organization?.profilePicture?.url }}
-                    />
-                  ) : (
-                    <View style={styles.titleView}>
-                      <TitleText style={styles.nameTitle}>
-                        {getOrgName(item?.name)}
-                      </TitleText>
-                    </View>
+        <ScrollView style={styles.flatlistoutercontainer} ref={scrollRef}>
+          {
+            partnerList.map((item: any, i) => {
+              return <TouchableOpacity
+              key={`item-${i}`}
+              style={styles.flatInercontainer}
+              onPress={() => HandleNext(item)}
+            >
+              {item?.organization?.profilePicture?.url ? (
+                <ProgressImage
+                  renderIndicator={() => (
+                    <ActivityIndicator color={Colors.black} size="small" />
                   )}
-
-                  <View style={styles.descriptionText}>
-                    <Text style={styles.flatitemTitle}>
-                      {item?.localeStrings?.name}
-                    </Text>
-                    <Text numberOfLines={4} style={styles.flat_detail_text}>
-                      {item?.localeStrings?.description}
-                    </Text>
-                  </View>
-                </TouchableOpacity>
+                  borderRadius={100}
+                  style={styles.animatedImage}
+                  source={{ uri: item?.organization?.profilePicture?.url }}
+                />
+              ) : (
+                <View style={styles.titleView}>
+                  <TitleText style={styles.nameTitle}>
+                    {getOrgName(item?.name)}
+                  </TitleText>
+                </View>
               )}
-            />
-          </ScrollView>
-        </View>
+
+              <View style={styles.descriptionText}>
+                <Text style={styles.flatitemTitle}>
+                  {item?.localeStrings?.name}
+                </Text>
+                <Text numberOfLines={4} style={styles.flat_detail_text}>
+                  {item?.localeStrings?.description}
+                </Text>
+              </View>
+            </TouchableOpacity>
+            })
+          }
+          <View style={{ height: 70 }} />
+        </ScrollView>
       )}
       <Modal isVisible={partnerExist}>
         <View style={styles.modalContainer}>
