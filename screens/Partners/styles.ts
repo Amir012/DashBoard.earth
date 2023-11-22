@@ -5,23 +5,25 @@ import Typography from "constants/Typography";
 export const styles = StyleSheet.create({
   //localPartner
   conntainer: {
-    backgroundColor: Colors.warmNeutralGround,
+    backgroundColor: "#FFF",
     flex: 1,
   },
   flatlistoutercontainer: {
     paddingHorizontal: 25,
-    marginTop: 35,
   },
   flatInercontainer: {
-    backgroundColor: Colors.secondrySkyGround,
+    backgroundColor: Colors.partner_tab_color_white,
+    width:'96%',
     marginVertical: 10,
     flexDirection: "row",
     paddingVertical: 12,
-    paddingHorizontal: 10,
+    paddingHorizontal: 12,
     borderRadius: 10,
+    borderColor:'#3C3C3C',
+    borderWidth:0.25,
   },
   descriptionText: {
-    marginHorizontal: 10,
+    marginLeft: 16,
     width: "73%",
   },
   flatitemTitle: {
@@ -30,19 +32,20 @@ export const styles = StyleSheet.create({
     color: Colors.primaryGround900,
   },
   flat_detail_text: {
-    ...Typography.hyperLinkSmall,
+    ...Typography.Invite_text,
     color: Colors.primaryGround900,
   },
   headercontainer: {
     paddingTop: 60,
   },
   header_title: {
-    ...Typography.PartnerHeader,
+    ...Typography.gilroysemi_28_line33,
+    textAlign:'center',
     color: Colors.primaryGround900,
   },
   header_detail: {
-    ...Typography.hyperLinkSmall,
-    marginTop: 18,
+    ...Typography.gilorysemi_15_line133,
+    textAlign:"center",
     color: Colors.primaryGround900,
     marginBottom: 25,
   },
@@ -85,19 +88,17 @@ export const styles = StyleSheet.create({
   animatedImage: {
     height: 60,
     width: 60,
-    borderWidth: 0.5,
     borderRadius: 30,
     justifyContent: "center",
     alignItems: "center",
-    backgroundColor: Colors.warmNaturalType,
+    backgroundColor: Colors.white,
   },
   titleView: {
     height: 60,
     width: 60,
-    borderWidth: 0.5,
     borderRadius: 30,
     justifyContent: "center",
-    backgroundColor: Colors.warmNaturalType,
+    backgroundColor: Colors.white,
     alignItems: "center",
   },
   nameTitle: {

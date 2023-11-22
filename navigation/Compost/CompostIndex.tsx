@@ -3,9 +3,6 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import Colors from "constants/Colors";
 import { useRecoilValue, useSetRecoilState } from "recoil";
-import { BottomTabParamList } from "../tabs/types";
-import HomeIcon from "../../assets/svg/HomeBeta.svg";
-import HomeInProgress from "../../assets/svg/HomeIcon.svg";
 import Leaf from "../../assets/svg/Leaf.svg";
 import Trophy from "../../assets/svg/Reward.svg";
 import RewardSelected from "../../assets/svg/RewardSelected.svg";
@@ -20,6 +17,25 @@ import RewardNavigator from "./tab/Reward";
 import CompostActionTooltip from "components/CompostActionTooltip";
 import { useUserSettings } from "context/UserProvider";
 import LearnNavigator from "./tab/Learn";
+import ActionsNavigator from "navigation/tabs/actions";
+import global from "../../services/global";
+import PartnersNavigator from "navigation/tabs/partners";
+import Track from "../../assets/svg/Track.svg";
+import TrackFocused from "../../assets/svg/TrackFocused.svg";
+import Reward from "../../assets/svg/Reward.svg";
+import RewardFocused from "../../assets/svg/RewardFocused.svg";
+import Partners from "../../assets/svg/PartnersIcon.svg";
+import PartnersFocused from "../../assets/svg/PartnersFocused.svg";
+import Explore from "../../assets/svg/Explore.svg";
+import ExploreFocused from "../../assets/svg/ExploreFocused.svg";
+
+type BottomTabParamList = {
+  Track: undefined;
+  Reward: undefined;
+  Explore: undefined;
+  Partners: undefined;
+};
+
 const BottomTab = createBottomTabNavigator<BottomTabParamList>();
 
 export default function CompostBottomTabNavigator() {
@@ -54,30 +70,28 @@ export default function CompostBottomTabNavigator() {
             textTransform: "uppercase",
           },
         }}
-        barStyle={{ backgroundColor: Colors.white }}
-        initialRouteName="CompostHome"
+        initialRouteName="Track"
       >
         <BottomTab.Screen
-          name={"CompostHome"}
+          name={"Track"}
           component={DashboardNavigator}
           listeners={({ navigation }) => ({
             tabPress: () => {
               setDefaultTab(true);
-              navigation.navigate("CompostHome");
+              navigation.navigate("Track");
             },
           })}
           options={{
             tabBarLabel: ({ focused }) => (
               <Text
                 style={[{ fontWeight: "700" }, styles.bottomSheetLabel]}
-              >{`${
-                LanguageTranslation("NAVBAR_HOME_BUTTON", language) || "Home"
-              }`}</Text>
+              >{`${LanguageTranslation("NAVBAR_HOME_BUTTON", language) || "Home"
+                }`}</Text>
             ),
             tabBarHideOnKeyboard: true,
             headerShown: false,
             tabBarIcon: ({ focused }) =>
-              focused ? <HomeInProgress /> : <HomeIcon />,
+              focused ? <TrackFocused /> : <Track />,
           }}
         />
         <BottomTab.Screen
@@ -101,31 +115,73 @@ export default function CompostBottomTabNavigator() {
             tabBarHideOnKeyboard: true,
             headerShown: false,
             tabBarIcon: ({ focused }) =>
-              focused ? <RewardSelected /> : <Trophy />,
+              focused ? <RewardFocused /> : <Reward />,
           }}
         />
         <BottomTab.Screen
-          name={"Learn"}
-          component={LearnNavigator}
-          listeners={({navigation}) => ({
+          name={"Explore"}
+          component={ActionsNavigator}
+          listeners={({ navigation }) => ({
             tabPress: () => {
-              analyticsService.track({
-                event: "MVP_learn_tab_clicked",
-                userId: loggedInUserId,
-              });
-              navigation.navigate("Learn");
+              global.modal_previous_screen = "Action_tab";
+              if (global.partnerTabclicked) {
+                global.partnerTabclicked = false;
+                navigation.replace("ActionFirstScreen");
+              } else {
+                navigation.navigate("ActionFirstScreen");
+                analyticsService.track({
+                  event: "action_tab_tapped",
+                  userId: loggedInUserId,
+                });
+              }
             },
           })}
           options={{
             tabBarLabel: ({ focused }) => (
               <Text
-                style={[{ fontWeight: "700" }, styles.bottomSheetLabel]}
-              >{`${LanguageTranslation("", language) || "Learn"}`}</Text>
+                style={[
+                  { fontWeight: focused ? "700" : "400" },
+                  styles.bottomSheetLabel,
+                ]}
+              >{`${LanguageTranslation("NAVBAR_EXPLORE_BUTTON", language) ||
+                "Explore"
+                }`}</Text>
             ),
             tabBarHideOnKeyboard: true,
             headerShown: false,
             tabBarIcon: ({ focused }) =>
-              focused ? <SelectedLeaf /> : <Leaf />,
+              focused ? <ExploreFocused /> : <Explore />,
+          }}
+        />
+        <BottomTab.Screen
+          name={"Partners"}
+          component={PartnersNavigator}
+          listeners={{
+            tabPress: () => {
+              global.modal_previous_screen = "localPartner_tab";
+              analyticsService.track({
+                event: "partner_tab_clicked",
+                userId: loggedInUserId,
+              });
+            },
+          }}
+          options={{
+            tabBarLabel: ({ focused }) => (
+              <Text
+                numberOfLines={1}
+                style={[
+                  { fontWeight: focused ? "700" : "400" },
+                  styles.bottomSheetLabel,
+                ]}
+              >{`${LanguageTranslation("NAVBAR_PARTNERS_BUTTON", language) ||
+                "Partners"
+                }`}</Text>
+            ),
+            tabBarHideOnKeyboard: true,
+            headerShown: false,
+            tabBarIcon: ({ focused }) =>
+              focused ? <PartnersFocused /> : <Partners />,
+            title: LanguageTranslation("NAVBAR_PARTNERS_BUTTON", language),
           }}
         />
       </BottomTab.Navigator>

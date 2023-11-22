@@ -4,6 +4,7 @@ import {
   View,
   TouchableOpacity,
   ScrollView,
+  SafeAreaView,
 } from "react-native";
 import React, { useEffect, useRef, useState } from "react";
 import { styles } from "./styles";
@@ -34,6 +35,9 @@ interface Props {
 }
 import global from "services/global";
 import { useFocusEffect, useScrollToTop } from "@react-navigation/native";
+import CompostHeader from "components/CompostHeader";
+import MenuIconHeader from "components/MenuIconHeader";
+import SproutsHeader from "components/SproutsHeader";
 
 const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
@@ -167,7 +171,7 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
   );
 
   return (
-    <View style={styles.conntainer}>
+    <SafeAreaView style={styles.conntainer}>
       {partnerListLoading ? (
         <ActivityIndicator
           style={[{ height: "100%", alignSelf: "center" }]}
@@ -176,40 +180,45 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
         />
       ) : (
         <ScrollView style={styles.flatlistoutercontainer} ref={scrollRef}>
-          <HeaderList />
+          <CompostHeader 
+            leftAction={<MenuIconHeader onPress={() => {}} />}
+            rightAction={
+              <SproutsHeader onPress={() => {}} onPressStreak={() => {}} />
+            }
+          />
           {
             partnerList.map((item: any, i) => {
-              return <TouchableOpacity
-                key={i.toString()}
-                style={styles.flatInercontainer}
-                onPress={() => HandleNext(item)}
-              >
-                {item?.organization?.profilePicture?.url ? (
-                  <ProgressImage
-                    renderIndicator={() => (
-                      <ActivityIndicator color={Colors.black} size="small" />
-                    )}
-                    borderRadius={100}
-                    style={styles.animatedImage}
-                    source={{ uri: item?.organization?.profilePicture?.url }}
-                  />
-                ) : (
-                  <View style={styles.titleView}>
-                    <TitleText style={styles.nameTitle}>
-                      {getOrgName(item?.name)}
-                    </TitleText>
-                  </View>
-                )}
-
-                <View style={styles.descriptionText}>
-                  <Text style={styles.flatitemTitle}>
-                    {item?.localeStrings?.name}
-                  </Text>
-                  <Text numberOfLines={4} style={styles.flat_detail_text}>
-                    {item?.localeStrings?.description}
-                  </Text>
+              return  <TouchableOpacity
+              key={`partnerItem-${i}`}
+              style={styles.flatInercontainer}
+              onPress={() => HandleNext(item)}
+            >
+              {item?.organization?.profilePicture?.url ? (
+                <ProgressImage
+                  renderIndicator={() => (
+                    <ActivityIndicator color={Colors.black} size="small" />
+                  )}
+                  borderRadius={100}
+                  style={styles.animatedImage}
+                  source={{ uri: item?.organization?.profilePicture?.url }}
+                />
+              ) : (
+                <View style={styles.titleView}>
+                  <TitleText style={styles.nameTitle}>
+                    {getOrgName(item?.name)}
+                  </TitleText>
                 </View>
-              </TouchableOpacity>
+              )}
+
+              <View style={styles.descriptionText}>
+                <Text style={styles.flatitemTitle}>
+                  {item?.localeStrings?.name}
+                </Text>
+                <Text numberOfLines={4} style={styles.flat_detail_text}>
+                  {item?.localeStrings?.description}
+                </Text>
+              </View>
+            </TouchableOpacity>
             })
           }
           <View style={{ height: 70 }} />
@@ -227,7 +236,7 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
           />
         </View>
       </Modal>
-    </View>
+    </SafeAreaView>
   );
 };
 

@@ -1,13 +1,17 @@
 import React from 'react';
 import { createStackNavigator } from '@react-navigation/stack';
-import { DashboardTabParamList } from '../../tabs/types';
 import { useRecoilState } from 'recoil';
 import { LanguageData } from 'services/state';
 import CompostHomeScreen from 'screens/Beta/CompostHomeScreen/CompostHome';
 import CompostSwap from 'screens/Beta/CompostHomeScreen/CompostHomeSwap';
-const DashboardStack = createStackNavigator<DashboardTabParamList>();
+type Props = {
+  CompostHome: undefined;
+  CompostHomeDrawer: undefined;
+};
 
-const DashboardNavigator = ({ navigation }) => {
+const DashboardStack = createStackNavigator<Props>();
+
+const DashboardNavigator = ({ }) => {
   const language = useRecoilState(LanguageData);
   return (
     <DashboardStack.Navigator initialRouteName="CompostHome">

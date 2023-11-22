@@ -42,19 +42,12 @@ const ProgramCongrats: React.FC<Props> = ({ route, navigation }) => {
           style={styles.congratsBtn}
           label={LanguageTranslation("GET_STARTED", language)}
           onPress={() => {
-            navigation.replace("Root", {
-              screen: "Me",
-              params:{
-                screen:"ProgramsDetail",
-                params:{
-                  ownerId: route?.params?.data?.ownerId,
-                  trackId: route?.params?.data?.id,
-                  trackItem: route?.params?.data,
-                  previousScreen: "ProgramCongrats",
-                }
-              }
+            navigation.navigate("ProgramsDetail", {
+              ownerId: route?.params?.data?.ownerId,
+              trackId: route?.params?.data?.id,
+              trackItem: route?.params?.data,
+              previousScreen: "ProgramCongrats",
             });
-            
           }}
         />
       </View>

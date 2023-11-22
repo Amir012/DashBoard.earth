@@ -84,6 +84,11 @@ export default {
     fontFamily: "gilroy-bold",
     lineHeight: 21,
   },
+  gilroy_semibold_32_38:{
+    fontSize: 32.039,
+    fontFamily: "gilroy-semibold",
+    lineHeight: 38.446,
+  },
   dropdownText_deading:{
     fontSize: 18,
     fontFamily: "gilroy-semibold",
@@ -526,10 +531,10 @@ export default {
     lineHeight: 31,
   },
   //Sprint 33
-  PartnerHeader: {
-    fontFamily: "gilroy-bold",
-    fontSize: 35,
-    lineHeight: 36,
+  gilorysemi_15_line133: {
+    fontFamily: "gilroy-semibold",
+    fontSize: 15,
+    lineHeight: 20,
   },
   Description: {
     fontSize: 18,

@@ -1,13 +1,11 @@
 import React from "react";
 import {
   createStackNavigator,
-  CardStyleInterpolators,
 } from "@react-navigation/stack";
 import LocalPartners from "screens/Partners/LocalPartners";
 import IndividualPartner from "screens/Partners/IndividualPartner";
 import PathPreviewScreen from "screens/Paths/PathPreviewScreen";
 import ProgramCongrats from "screens/Paths/ProgramCongrats";
-import PathDiscoverScreen from "screens/Paths/PathDiscoverScreen";
 const PartnersStack = createStackNavigator();
 
 function PartnersNavigator() {

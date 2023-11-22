@@ -1,5 +1,6 @@
 import { useQuery } from "@apollo/client";
 import InviteUsers from "components/InviteUsers";
+import ShadowLoader from "components/ShadowLoading";
 import { GET_IMPACT_BY_TAG } from "modules/Objects";
 import React, { useEffect, useState } from "react";
 import { View, ImageBackground, Text, StyleSheet } from "react-native";
@@ -9,6 +10,7 @@ import { countValue } from "screens/ProgramsDetailView/ProgramRefectorFunction";
 import { analyticsService } from "services/analytics";
 import { LanguageData, LoggedInUserId } from "services/state";
 import { LanguageTranslation } from "utils/LanguageData";
+import { getCurrentDimensions } from "utils/layout";
 
 interface Props {
   userActionWeek: number | undefined;
@@ -18,13 +20,57 @@ const MVP_NEIGHBORHOOD_1_TAG = "cmvp-nabiuorhood-1";
 const MVP_NEIGHBORHOOD_2_TAG = "cmvp-nabiuorhood-2";
 const tags = [MVP_NEIGHBORHOOD_1_TAG, MVP_NEIGHBORHOOD_2_TAG];
 
+const NeighborhoodImage = ({ impact, userActionWeek }: {
+  impact: any,
+  userActionWeek: number
+}) => {
+  const [loading, setLoading] = useState(true);
+  const { width } = getCurrentDimensions();
+
+  const imageSize = width - 32;
+
+  return (
+
+    <View style={styles.card}>
+      <ImageBackground
+        onLoadStart={() => {
+          setLoading(true);
+        }}
+        onLoadEnd={() => {
+          setLoading(false);
+        }}
+        onLoad={() => {
+          setLoading(false);
+        }}
+        source={{
+          uri: impact?.image?.url,
+        }}
+        style={styles.backgroundImage}
+      />
+      <View style={styles.cardContent}>
+        <Text style={styles.cardValueText}>
+          {countValue(userActionWeek * impact.impactUnitValue)}
+        </Text>
+        <Text style={styles.cardDescriptionText}>
+          {impact.description}
+        </Text>
+      </View>
+      {
+        loading ? <View style={{ width: imageSize, height: imageSize, top: 0, left: 0, position: 'absolute' }}>
+          <ShadowLoader height={imageSize} width={imageSize} />
+        </View> : null
+      }
+    </View>
+  );
+}
+
 const NeighborhoodTab: React.FC<Props> = ({ userActionWeek = 0 }) => {
   const language = useRecoilValue(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const [impacts, setImpacts] = useState<any[]>([]);
   const { data: impactData } = useQuery(GET_IMPACT_BY_TAG, {
     variables: { tags: tags },
-    fetchPolicy:"cache-and-network",
+    fetchPolicy: "cache-and-network",
   });
 
   useEffect(() => {
@@ -52,22 +98,7 @@ const NeighborhoodTab: React.FC<Props> = ({ userActionWeek = 0 }) => {
           {impacts?.map((impact: any) => {
             if (impact?.image?.url) {
               return (
-                <View style={styles.card}>
-                  <ImageBackground
-                    source={{
-                      uri: impact?.image?.url,
-                    }}
-                    style={styles.backgroundImage}
-                  />
-                  <View style={styles.cardContent}>
-                    <Text style={styles.cardValueText}>
-                      {countValue(userActionWeek * impact.impactUnitValue)}
-                    </Text>
-                    <Text style={styles.cardDescriptionText}>
-                      {impact.description}
-                    </Text>
-                  </View>
-                </View>
+                <NeighborhoodImage impact={impact} userActionWeek={userActionWeek} />
               );
             }
 
