@@ -34,7 +34,7 @@ export const styles = StyleSheet.create({
     color: Colors.primaryGround900,
   },
   headercontainer: {
-    // marginBottom: 20,
+    paddingTop: 60,
   },
   header_title: {
     ...Typography.PartnerHeader,

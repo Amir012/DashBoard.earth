@@ -176,15 +176,11 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
         />
       ) : (
         <ScrollView style={styles.flatlistoutercontainer} ref={scrollRef}>
-          <FlatList
-            data={partnerList}
-            ListHeaderComponent={HeaderList}
-            ListFooterComponent={<View style={{ height: 70 }} />}
-            showsVerticalScrollIndicator={false}
-            keyExtractor={(item: any) => item?.id}
-            style={{ paddingVertical: 61 }}
-            renderItem={({ item }: any) => (
-              <TouchableOpacity
+          <HeaderList />
+          {
+            partnerList.map((item: any, i) => {
+              return <TouchableOpacity
+                key={i.toString()}
                 style={styles.flatInercontainer}
                 onPress={() => HandleNext(item)}
               >
@@ -214,8 +210,9 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
                   </Text>
                 </View>
               </TouchableOpacity>
-            )}
-          />
+            })
+          }
+          <View style={{ height: 70 }} />
         </ScrollView>
       )}
       <Modal isVisible={partnerExist}>
