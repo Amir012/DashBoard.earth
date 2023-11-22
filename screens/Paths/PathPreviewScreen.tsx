@@ -3,13 +3,11 @@ import {
   View,
   Text,
   ScrollView,
-  Image,
   TouchableOpacity,
-  Dimensions,
-  Platform,
+  SafeAreaView,
 } from "react-native";
-import { mdStyles, styles } from "./styles";
-import BackWhite from "assets/svg/BackWhite.svg";
+import { styles } from "./styles";
+import BackWhite from "assets/svg/New_Back_button.svg";
 import global from "services/global";
 import Button from "components/Button";
 import { useRecoilValue, useSetRecoilState } from "recoil";
@@ -18,7 +16,6 @@ import {
   deepLinkModal,
   hasBranchDeepLink,
   LanguageData,
-  LoggedInUserEmail,
   LoggedInUserId,
   MemberShipSource,
   organizationJoin,
@@ -26,17 +23,13 @@ import {
 import {
   ADD_GROUP_MEMBERSHIP,
   ADD_USER_TO_PROGRAM,
-  FILTERD_TRACKS_ACTION_LIST,
-  GET_All_Track_and_Action,
   GET_PATH_PREVIEW_TRACK,
   GET_SpacificTrackOrder,
   GET_USER_JOINED_TRACKS,
-  GET_USER_PROGRAM_TRACKS,
 } from "modules/Program";
 import { useMutation, useQuery } from "@apollo/client";
 import { useSegment } from "hooks/useSegment";
 import { analytics } from "services/analytics";
-import * as Notifications from "expo-notifications";
 import TrackPatners from "components/TrackPatners";
 import Colors from "constants/Colors";
 import Typography from "constants/Typography";
@@ -47,7 +40,6 @@ import { LanguageTranslation } from "utils/LanguageData";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import DefaultUserModal from "components/DefaultUserModal";
 import { AppsFlyer } from "constants/AppsFlyer";
-import { GET_USER_ACTIONS_TOTAL_COUNT } from "modules/Objects";
 import { callBranchWithoutVariable } from "utils/Branch";
 
 interface Props {
@@ -57,8 +49,6 @@ interface Props {
 
 const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
-  const choose = LanguageTranslation("CHOOSE", language);
-  const Data = route?.params?.param;
   const GroupsData = route?.params?.GroupsData;
   const { Segment } = useSegment();
   const setDeepLinkModal = useSetRecoilState(deepLinkModal);
@@ -73,7 +63,6 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
   const ParamsList = useRecoilValue<any>(BranchParamsList);
   const getMemberShipSource = useRecoilValue<any>(MemberShipSource);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
-  const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
   const hasBranchDeepLinkValue = useRecoilValue(hasBranchDeepLink);
   const [createUserMembershipFortrack] = useMutation(ADD_USER_TO_PROGRAM, {});
   const [createGroupMembership] = useMutation(ADD_GROUP_MEMBERSHIP, {});
@@ -156,10 +145,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
       });
     }
   }, [trackData?.track, TracksOrder]);
-  const Close = () => {
-    global.deepLinkFollow = true;
-    setmeTabModal(false);
-  };
+
   const handleGetStarted = async () => {
     if (anonymousUser) {
       setmeTabModal(true);
@@ -288,8 +274,6 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
     }
     return array;
   };
-
-  const windowWidth = Dimensions.get("window").width;
   return (
     <View style={{ flex: 1 }}>
       {trackLoading ? (
@@ -299,114 +283,47 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
           size="small"
         />
       ) : (
-        <View style={styles.previewMain}>
+        <SafeAreaView style={styles.previewMain}>
           <ScrollView
             style={styles.previewScroll}
             showsVerticalScrollIndicator={false}
             bounces={false}
           >
-            {trackData?.track?.localeStrings?.name?.length >= 21 ? (
-              <ProgressImage
-                renderIndicator={() => (
-                  <ActivityIndicator
-                    color={Colors.boldGreenGround}
-                    style={{ marginTop: 180 }}
-                  />
-                )}
-                style={styles.trackImageOne}
-                source={{ uri: trackData?.track?.photo?.url }}
-              />
-            ) : (
-              <ProgressImage
-                renderIndicator={() => (
-                  <ActivityIndicator
-                    color={Colors.boldGreenGround}
-                    style={{ marginTop: 180 }}
-                  />
-                )}
-                style={styles.trackImage}
-                source={{ uri: trackData?.track?.photo?.url }}
-              />
-            )}
-            {windowWidth < 390 ? (
-              <>
-                {trackData?.track?.localeStrings?.name?.length >= 21 ? (
-                  <Image
-                    source={require("../../assets/images/previewBackground.png")}
-                    style={styles.previewHeaderImageOne}
-                  />
-                ) : (
-                  <Image
-                    source={require("../../assets/images/previewBackground.png")}
-                    style={styles.previewHeaderImage}
-                  />
-                )}
-              </>
-            ) : (
-              <>
-                {trackData?.track?.localeStrings?.name?.length >= 21 ? (
-                  <Image
-                    source={require("../../assets/images/previewBackground.png")}
-                    style={styles.previewHeaderImageOne}
-                  />
-                ) : (
-                  <Image
-                    source={require("../../assets/images/previewBackground.png")}
-                    style={styles.previewHeaderImage}
-                  />
-                )}
-              </>
-            )}
-            <Image
-              source={require("../../assets/images/previewBackground.png")}
-              style={styles.previewHeaderImage}
-            />
-            <View style={{ position: "absolute", top: 0 }}>
+            <View style={{ flex: 1 }}>
               <TouchableOpacity
                 style={styles.previewBackButton}
                 onPress={handleBack}
               >
-                <BackWhite width={24} />
+                <BackWhite width={25} />
               </TouchableOpacity>
+              <View>
+                <Text style={[styles.trackTitleText]} numberOfLines={2}>
+                  {trackData?.track?.localeStrings?.name}
+                </Text>
+                <ProgressImage
+                  renderIndicator={() => (
+                    <ActivityIndicator
+                      color={Colors.primaryGround900}
+                      style={{ justifyContent: "center" }}
+                    />
+                  )}
+                  resizeMode="stretch"
+                  borderRadius={18}
+                  style={styles.trackImage}
+                  source={{ uri: trackData?.track?.photo?.url }}
+                />
+              </View>
               {getPartnerUser(trackData?.track, "TrackPatners")?.length > 1 ? (
-                <View style={styles.positionView}>
-                  <Text style={[styles.trackTitleText]} numberOfLines={2}>
-                    {trackData?.track?.localeStrings?.name}
-                  </Text>
-                  {getPartnerUser(trackData?.track, "TrackPatners")?.length >
-                  1 ? (
-                    <Text style={[styles.partnerTitleText]}>
+                <View>
+                   <Text style={[styles.partnerTitleText]}>
                       {`${LanguageTranslation(
                         "PATH_IN_PARTNERSHIP",
                         language
                       )}`}
                     </Text>
-                  ) : (
-                    <Text style={[styles.partnerTitleText]}>
-                      {`${LanguageTranslation("WITH", language)}`}
-                    </Text>
-                  )}
-                </View>
-              ) : (
-                <View style={styles.positionView}>
-                  <Text style={[styles.trackTitleText]} numberOfLines={2}>
-                    {trackData?.track?.localeStrings?.name}
-                  </Text>
-
-                  <Text style={[styles.partnerTitleText]}>
-                    {`${LanguageTranslation("WITH", language)} ${
-                      trackData?.track?.owner?.displayName
-                    }`}
-                  </Text>
-                </View>
-              )}
-              {getPartnerUser(trackData?.track, "TrackPatners")?.length > 0 ? (
                 <View
                   style={{
-                    marginTop:
-                      trackData?.track?.localeStrings?.name?.length >= 21
-                        ? 56
-                        : 46,
+                    marginTop:46,
                   }}
                 >
                   <TrackPatners
@@ -415,7 +332,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
                       Typography.memberText,
                     ]}
                     containerStyle={{ marginRight: 23 }}
-                    imageStyle={{ marginRight: 23 }}
+                    imageStyle={{ marginRight: 21 }}
                     completors={getPartnerUser(
                       trackData?.track,
                       "TrackPatners"
@@ -426,8 +343,14 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
                     }
                   />
                 </View>
+                </View>
               ) : (
-                <>
+                <View>
+                 <Text style={[styles.partnerTitleText]}>
+                      {`${LanguageTranslation("WITH", language)} ${
+                        trackData?.track?.owner?.displayName
+                      }`}
+                    </Text>
                   {trackData?.track?.owner?.profilePicture?.url ? (
                     <View style={styles.indicatorView}>
                       <ProgressImage
@@ -442,10 +365,10 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
                       />
                     </View>
                   ) : null}
-                </>
+                </View>
               )}
             </View>
-            <View style={{ marginTop: 41, paddingHorizontal: 26 }}>
+            <View style={{ marginTop: 32, paddingHorizontal: 22 }}>
               <MarkDown
                 description={
                   trackData?.track?.localeStrings?.richDescription ??
@@ -471,14 +394,8 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
               />
             )}
           </ScrollView>
-        </View>
+        </SafeAreaView>
       )}
-      <DefaultUserModal
-        navigation={navigation}
-        hide={() => Close()}
-        isVisible={meTabModal}
-        route={route}
-      />
     </View>
   );
 };
