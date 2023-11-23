@@ -23,7 +23,9 @@ interface UserSettingsValue {
   setFirstLaunchCompleted: () => void;
   showCompostTooltip: boolean;
   checkCompostTooltip: () => void;
+  compostTooltipOffset: number | undefined;
   compostTooltipPosition: number | undefined;
+  setCompostTooltipOffset: (value: number | undefined) => void;
   setCompostTooltipPosition: (value: number | undefined) => void;
   updateCurrentNeighborhood: (value: Neighborhood) => void;
   currentNeighborhood: string;
@@ -40,7 +42,9 @@ const UserSettingsContext = React.createContext<UserSettingsValue>({
   setFirstLaunchCompleted: () => {},
   checkCompostTooltip: () => {},
   showCompostTooltip: false,
+  compostTooltipOffset: undefined,
   compostTooltipPosition: undefined,
+  setCompostTooltipOffset: () => {},
   setCompostTooltipPosition: () => {},
   updateCurrentNeighborhood: () => {},
   currentNeighborhood: "",
@@ -58,6 +62,9 @@ const UserProvider: React.FC<PropsWithChildren> = ({ children }) => {
   const [totalActionWeeks, setTotalActionWeeks] = React.useState<
     number | undefined
   >(undefined);
+  const [compostTooltipOffset, setCompostTooltipOffset] = React.useState<
+    number | undefined
+  >();
   const [compostTooltipPosition, setCompostTooltipPosition] = React.useState<
     number | undefined
   >();
@@ -250,7 +257,9 @@ const UserProvider: React.FC<PropsWithChildren> = ({ children }) => {
         setFirstLaunchCompleted,
         checkCompostTooltip,
         showCompostTooltip,
+        compostTooltipOffset,
         compostTooltipPosition,
+        setCompostTooltipOffset,
         setCompostTooltipPosition,
         updateCurrentNeighborhood,
         currentNeighborhood,

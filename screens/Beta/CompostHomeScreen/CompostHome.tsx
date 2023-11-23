@@ -797,10 +797,12 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
                     {LanguageTranslation("HOME_HEADER", language) ||
                       "Action for you in"}
                   </Text>
-                  <CompostAction
-                    onPressAction={handleCompostedAction}
-                    isActive={true}
-                  />
+                  <View>
+                    <CompostAction
+                      onPressAction={handleCompostedAction}
+                      isActive={true}
+                    />
+                  </View>
                 </TouchableOpacity>
               ) : (
                 <PostCompostMessage />

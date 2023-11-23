@@ -16,7 +16,7 @@ interface Props {
 
 const CompostAction: React.FC<Props> = ({ onPressAction, isActive }) => {
   const language = useRecoilValue(LanguageData);
-  const { setCompostTooltipPosition } = useUserSettings();
+  const { setCompostTooltipPosition, setCompostTooltipOffset } = useUserSettings();
   const [actionHeight] = useState(new Animated.Value(233));
   const [actionWidth] = useState(new Animated.Value(233));
   const [active, setActive] = useState(false);
@@ -27,12 +27,13 @@ const CompostAction: React.FC<Props> = ({ onPressAction, isActive }) => {
       style={styles.actionView}
       onPress={() => {
         setActive(true);
-        onPressAction();
+        onPressAction?.();
       }}
       onLayout={(event) => {
         if (isActive) {
+          setCompostTooltipOffset(event.nativeEvent.layout.y)
           event.target.measure((x, y, width, height, pageX, pageY) => {
-            setCompostTooltipPosition(pageY);
+            setCompostTooltipPosition(pageY - 106);
           });
         }
       }}
@@ -59,7 +60,7 @@ const CompostAction: React.FC<Props> = ({ onPressAction, isActive }) => {
         style={styles.IconPress}
         onPress={() => {
           setActive(true);
-          onPressAction();
+          onPressAction?.();
         }}
       >
         <View style={styles.IconView}>
