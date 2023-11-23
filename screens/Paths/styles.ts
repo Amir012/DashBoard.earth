@@ -1,4 +1,4 @@
-import { StyleSheet } from 'react-native';
+import { Platform, StyleSheet } from 'react-native';
 import Colors from 'constants/Colors';
 import Typography from 'constants/Typography';
 
@@ -33,6 +33,7 @@ export const styles = StyleSheet.create({
 // },
   // Path Preview Screen 
   previewMain: {
+    paddingTop: Platform.OS === "android" ? "7%" : "1%",
     flex: 1,
     backgroundColor:Colors.new_screen_white,
   },
@@ -76,6 +77,7 @@ export const styles = StyleSheet.create({
     borderRadius: 100,
     alignSelf: 'flex-start',
     resizeMode: 'cover',
+    borderWidth:0.5,
   },
   partnerTitleText: {
     ...Typography.SubHeader2,

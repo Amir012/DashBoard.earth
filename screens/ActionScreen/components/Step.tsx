@@ -48,7 +48,7 @@ const Step: React.FC<Props> = ({
                 ? Colors.milanoRed
                 : isActive
                   ? Colors?.newGroundGreen
-                  : Colors.activeButtonColor,
+                  : Colors.newGreen,
               borderRadius: 15,
               flex: 1,
             })
@@ -104,7 +104,7 @@ const Step: React.FC<Props> = ({
               style={{
                 width: '100%',
                 height: '100%',
-                tintColor: Colors.activeButtonColor,
+                tintColor: Colors.newGreen,
               }}
             />
           )}
@@ -122,7 +122,7 @@ const Step: React.FC<Props> = ({
               ? Colors.milanoRed
               : isActive
                 ? Colors.newGroundGreen
-                : Colors?.activeButtonColor,
+                : Colors?.newGreen,
             borderRadius: 15,
             flex: 1,
           })

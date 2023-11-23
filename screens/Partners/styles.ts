@@ -1,10 +1,11 @@
-import { StyleSheet } from "react-native";
+import { Platform, StyleSheet } from "react-native";
 import Colors from "constants/Colors";
 import Typography from "constants/Typography";
 
 export const styles = StyleSheet.create({
   //localPartner
   conntainer: {
+    paddingTop: Platform.OS === "android" ? "7%" : "1%",
     backgroundColor: "#FFF",
     flex: 1,
   },
@@ -36,7 +37,7 @@ export const styles = StyleSheet.create({
     color: Colors.primaryGround900,
   },
   headercontainer: {
-    paddingTop: 60,
+    marginTop:32,
   },
   header_title: {
     ...Typography.gilroysemi_28_line33,
@@ -54,28 +55,27 @@ export const styles = StyleSheet.create({
     marginHorizontal:5,
     height:44,
     width:44,
-    justifyContent:'center',alignItems:'center'
+    justifyContent:'center',
+    alignItems:'center'
   },
   morePathMainContainer: {
-    borderRadius: 13,
     alignSelf:'center',
-    borderLeftWidth:0.5,
-    width: '88%',
-    borderRightWidth:0.5,
-    borderColor: Colors.accentCoral,
-    backgroundColor: Colors.accentCoral,
+    width: '85%',
+    borderRadius:11,
+    backgroundColor:Colors.partner_tab_color_white,
     marginHorizontal: 26,
-    marginTop: 24,
+    marginTop: 21,
   },
   morePathSubContainer: {
-    backgroundColor: Colors.warmNeutralGround,
-    borderRadius: 13,
-    width: "99%",
+    backgroundColor:Colors.partner_tab_color_white,
+    borderTopLeftRadius:11,
+    borderTopRightRadius:11,
+    width: "100%",
     alignSelf: "center",
     marginTop: 1,
   },
   morePathImage: {
-    width: "101%",
+    width: "100%",
     height: 140,
     alignSelf:'center',
     marginTop: -1,
@@ -92,6 +92,16 @@ export const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     backgroundColor: Colors.white,
+    borderWidth:0.5
+  },
+  animatedImage_IndividualPartner: {
+    height: 64,
+    width: 64,
+    borderWidth:0.5,
+    borderRadius: 64,
+    justifyContent: "center",
+    marginTop:37,
+    alignSelf:'center',
   },
   titleView: {
     height: 60,
@@ -101,28 +111,40 @@ export const styles = StyleSheet.create({
     backgroundColor: Colors.white,
     alignItems: "center",
   },
+  Individual_partner_Icon: {
+    height: 60,
+    width: 60,
+    borderRadius: 30,
+    justifyContent: "center",
+    backgroundColor: Colors.white,
+    alignItems: "center",
+    alignSelf:'center',
+    borderWidth:0.5
+  },
   nameTitle: {
     fontSize: 15,
     color: Colors.black,
   },
   morePathTitle: {
-    marginHorizontal: 26,
+    marginHorizontal: 24,
     marginTop: 15,
     ...Typography.HeadingSmall,
     color: Colors.primaryGround900,
   },
   morePathDescription: {
-    ...Typography.BodyregularFontWeight,
-    marginHorizontal: 26,
+    ...Typography.Gilorymed_16_line17,
+    marginHorizontal: 24,
     color: Colors.primaryGround900,
     marginTop: 10,
-    marginBottom: 24,
+    marginBottom: 19,
   },
   morePathBtn: {
-    backgroundColor: Colors.activeButtonColor,
-    marginVertical: 16,
-    height: 29,
-    width: "60%",
+    backgroundColor: Colors.partner_tab_color_white,
+    marginBottom:16,
+    borderWidth:1,
+    borderColor:Colors.primaryGround900,
+    height: 40,
+    marginHorizontal:24,
     alignSelf: "center",
   },
   morePathNewView: {
@@ -146,6 +168,13 @@ export const styles = StyleSheet.create({
     marginTop: -30,
     width: "100%",
   },
+  headerTitle_Individual: {
+    paddingHorizontal: 26,
+    ...Typography.gilroysemi_28_line33,
+    color: Colors.primaryGround900,
+    alignSelf:'center',
+    marginTop: 12,
+  },
   headerTitle: {
     paddingHorizontal: 26,
     ...Typography.HeadinglargeIndividual,
@@ -159,13 +188,14 @@ export const styles = StyleSheet.create({
     marginTop: 150,
   },
   individualDescription: {
-    marginTop: 40,
-    marginHorizontal: 26,
-    marginBottom: 5,
+    marginTop: 4,
+    paddingHorizontal:35,
+    alignSelf:'center',
   },
   individualTextTitle: {
+    textAlign:'center',
     color: Colors.primaryGround900,
-    ...Typography.Individualdescription,
+    ...Typography.gilroy_semibold15_line20,
   },
   emptylist_Container: {
     backgroundColor: Colors.boldBlue,

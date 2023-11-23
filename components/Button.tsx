@@ -77,7 +77,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   disabled: {
-    backgroundColor: Colors.disableGreyButton,
+    backgroundColor: Colors.primaryGround900,
     opacity: 0.5,
   },
 });

@@ -9,6 +9,26 @@ export default {
     fontFamily: "gilroy-bold",
     lineHeight: 26,
   },
+  gilroy_semibold15_line20:{
+    fontSize: 15,
+    fontFamily: "gilroy-semibold",
+    lineHeight: 20,
+  },
+  giloryBold_18_line18: {
+    fontSize: 18,
+    fontFamily: "gilroy-bold",
+    lineHeight: 18,
+  },
+  gilorymedium_12_line14: {
+    fontSize: 12,
+    fontFamily: "gilroy-medium",
+    lineHeight: 14.4,
+  },
+    gilorysemi_12_line14: {
+    fontSize: 12,
+    fontFamily: "gilroy-semibold",
+    lineHeight: 14.4,
+  },
   gilory_24_line28: {
     fontSize: 24,
     fontFamily: "gilroy-bold",
@@ -424,6 +444,11 @@ export default {
     fontFamily: "gilroy-medium",
     lineHeight: 16.8,
   },
+  Gilorymed_16_line17: {
+    fontSize: 16,
+    fontFamily: "gilroy-medium",
+    lineHeight: 17,
+  },
   SubHeader2: {
     fontSize: 14,
     fontFamily: "gilroy-bold",
@@ -453,6 +478,11 @@ export default {
     fontSize: 24,
     fontFamily: "gilroy-bold",
     lineHeight: 26,
+  },
+  gilorySB_32_line_38: {
+    fontFamily: "gilroy-semibold",
+    fontSize: 32.039,
+    lineHeight: 38.446, /* 38.446px */
   },
   HeadingSmall: {
     fontSize: 20,

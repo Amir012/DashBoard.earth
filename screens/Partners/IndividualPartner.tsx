@@ -5,12 +5,13 @@ import {
   TouchableOpacity,
   FlatList,
   ScrollView,
+  SafeAreaView,
 } from "react-native";
 import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
 import React, { useEffect, useState } from "react";
 import Colors from "constants/Colors";
-import BackWhite from "../../assets/svg/BackWhite.svg";
+import BackWhite from "../../assets/svg/New_Back_button.svg";
 import Typography from "constants/Typography";
 import Modal from "react-native-modal";
 import { styles } from "./styles";
@@ -179,7 +180,7 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     if (trackData) {
-      if(loggedInUserId){
+      if (loggedInUserId) {
         analytics.track("partner_page_viewed", {
           organization: trackData?.organizationProfile?.name,
         });
@@ -206,7 +207,7 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
 
   const getOrgName = (orgName: any) => {
     let combinedText = "";
-    if(orgName){
+    if (orgName) {
       const array = orgName?.split(" ");
       combinedText = array[0]?.charAt(0)?.toUpperCase();
       if (array[1]) {
@@ -231,48 +232,36 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
 
   const HeaderList = () => {
     return (
-      <View style={styles.headercontainer}>
-        <ImageBackground
-          resizeMode={"stretch"}
-          style={styles.BackgroundImage}
-          imageStyle={{ tintColor: Colors.newGroundGreen }}
-          source={require("../../assets/images/Backgroudn_holding_shape.png")}
-        >
-          <View style={{ marginTop: 30 }}>
-            <TouchableOpacity
-              style={styles.backButton}
-              onPress={() => {
-                if (!route?.params?.hasOwnProperty("path")) {
-                  navigation.navigate("Partners", {
-                    screen: "LocalPartners",
-                  });
-                } else {
-                  navigation.goBack();
-                }
-              }}
-            >
-              <BackWhite color={Colors.touchResponsiveItems} />
-            </TouchableOpacity>
-            <Text numberOfLines={2} style={styles.headerTitle}>
-              {trackData?.organizationProfile?.localeStrings?.name}
-            </Text>
-          </View>
-        </ImageBackground>
-        <View style={styles.avtarImage}>
+      <View>
+        <View style={{ marginTop: 8 }}>
+          <TouchableOpacity
+            style={styles.backButton}
+            onPress={() => {
+              if (!route?.params?.hasOwnProperty("path")) {
+                navigation.navigate("Partners", {
+                  screen: "LocalPartners",
+                });
+              } else {
+                navigation.goBack();
+              }
+            }}
+          >
+            <BackWhite />
+          </TouchableOpacity>
           {trackData?.organizationProfile?.organization?.profilePicture?.url ? (
             <ProgressImage
               renderIndicator={() => (
-                <ActivityIndicator color={Colors.black} size="small" />
+                <ActivityIndicator color={Colors.primaryGround900} size="small" />
               )}
-              borderRadius={100}
-              style={styles.animatedImage}
+              borderRadius={64}
+              style={styles.animatedImage_IndividualPartner}
               source={{
                 uri: trackData?.organizationProfile?.organization
                   ?.profilePicture?.url,
               }}
             />
           ) : (
-            <View style={styles.titleView}>
+            <View style={styles.Individual_partner_Icon}>
               <TitleText style={styles.nameTitle}>
                 {getOrgName(
                   trackData?.organizationProfile?.localeStrings?.name
@@ -280,12 +269,18 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
               </TitleText>
             </View>
           )}
-        </View>
-        <View style={styles.individualDescription}>
-          <Text style={styles.individualTextTitle}>
-            {trackData?.organizationProfile?.localeStrings?.description}
+          <Text numberOfLines={2} style={styles.headerTitle_Individual}>
+            {trackData?.organizationProfile?.localeStrings?.name}
           </Text>
         </View>
+        <View style={styles.avtarImage}></View>
+        {trackData?.organizationProfile?.localeStrings?.description ?
+         <View style={styles.individualDescription}>
+         <Text style={styles.individualTextTitle}>
+           {trackData?.organizationProfile?.localeStrings?.description}
+         </Text>
+       </View>:null}
+       
       </View>
     );
   };
@@ -308,11 +303,7 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
   };
 
   return (
-    <View style={styles.conntainer}>
-      <View
-        style={{ paddingTop: 35, backgroundColor: Colors.newGroundGreen }}
-      />
-
+    <SafeAreaView style={styles.conntainer}>
       <ScrollView
         showsVerticalScrollIndicator={false}
         bounces={false}
@@ -321,7 +312,7 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
         {loadingTrack && trackLoading ? (
           <ActivityIndicator
             style={[{ height: "100%" }]}
-            color={Colors.newGroundGreen}
+            color={Colors.primaryGround900}
             size="small"
           />
         ) : (
@@ -342,16 +333,16 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
                   <View>
                     <ProgressImage
                       renderIndicator={() => (
-                        <ActivityIndicator color={Colors.boldGreenGround} />
+                        <ActivityIndicator color={Colors.primaryGround900} />
                       )}
                       style={styles.morePathImage}
                       source={{ uri: item?.photo?.url }}
-                      borderTopLeftRadius={10}
-                      borderTopRightRadius={10}
+                      borderTopLeftRadius={11}
+                      borderTopRightRadius={11}
                     />
                   </View>
-                  <View style={{ flexDirection: "row" }}>
-                    <View style={{ width: "70%" }}>
+                  <View style={{ flexDirection: "column", }}>
+                    <View>
                       <TrackPatners
                         labelStyle={[
                           {
@@ -365,18 +356,20 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
                         totalCount={item?.userTracks?.totalCount ?? 0}
                       />
                     </View>
+                    <View style={{marginTop:10,paddingHorizontal:24}}>
                     <WhoCompleted
                       labelStyle={[
                         {
-                          color: Colors.accentCoral,
+                          color: Colors.primaryGround900,
                           textTransform: "capitalize",
                         },
-                        Typography.memberText,
+                        Typography.forget_passoword,
                       ]}
                       completors={getPartnerUser(item, "WhoCompleted")}
                       members
                       totalCount={item?.userTracks?.totalCount ?? 0}
                     />
+                    </View>
                   </View>
 
                   <Text numberOfLines={2} style={styles.morePathTitle}>
@@ -410,7 +403,7 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
           />
         </View>
       </Modal>
-    </View>
+    </SafeAreaView>
   );
 };
 

@@ -180,7 +180,9 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
         />
       ) : (
         <ScrollView style={styles.flatlistoutercontainer} ref={scrollRef}>
-          {
+
+          {HeaderList()}
+        {
             partnerList.map((item: any, i) => {
               return <TouchableOpacity
               key={`item-${i}`}
@@ -213,10 +215,10 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
                 </Text>
               </View>
             </TouchableOpacity>
-            })
+          })
           }
           <View style={{ height: 70 }} />
-        </ScrollView>
+      </ScrollView>
       )}
       <Modal isVisible={partnerExist}>
         <View style={styles.modalContainer}>
