@@ -400,9 +400,11 @@ const RootNavigator = () => {
         name="CompostRoot"
         component={CompostBottomTabNavigator}
         options={{
+          headerBackground: () => <View style={{flex: 1, backgroundColor: "#fff"}} />, // or 'transparent
           headerShadowVisible: false,
           headerTitleContainerStyle: {
             width: "100%",
+            backgroundColor: "#fff",
           },
           gestureEnabled: false,
           headerLeft:() => null, headerRight:() => null,
