@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Alert, AppState, ColorSchemeName, Platform, View, Text } from "react-native";
+import { AppState, ColorSchemeName, View, StyleSheet } from "react-native";
 import {
   NavigationContainer,
   DefaultTheme,
@@ -58,7 +58,6 @@ import CompostLogScreen from "screens/ImpactScreens/CompostLogScreen";
 import PledgeScreen from "screens/PledgeScreen/PledgeScreen";
 import OnboardingCityScreen from "screens/OnboardingScreens/OnboardingCityScreen";
 import LAThankYouScreen from "screens/OnboardingScreens/LAThankyouScreen";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import PathOnboarding from "screens/Paths/PathOnboarding";
 import HomeScren from "screens/HomeScreen/Homescreen";
 import ProgramLeaderActionScreen from "screens/ProgramLeader/ProgramLeaderActionScreen";
@@ -66,7 +65,6 @@ import PledgeShareScreen from "screens/PledgeScreen/PledgeShareScreen";
 import PathPreviewScreen from "screens/Paths/PathPreviewScreen";
 import AppAutoUpdateScreen from "screens/OnboardingScreens/AppAutoUpdateScreen";
 import SignUpSocialScreen from "screens/Auth/SignUpSocialScreen";
-import IndividualPartner from "screens/Partners/IndividualPartner";
 import { ProgramsDetail } from "screens/ProgramsDetailView";
 import YardCongratsScreen from "screens/ActionScreen/YardTreeFlow/YardCongratsScreen";
 import AnonymousLogin from "screens/Auth/AnonymousLogin";
@@ -400,12 +398,9 @@ const RootNavigator = () => {
         name="CompostRoot"
         component={CompostBottomTabNavigator}
         options={{
-          headerBackground: () => <View style={{flex: 1, backgroundColor: "#fff"}} />, // or 'transparent
+          headerBackground: () => <View style={styles.headerBackground} />,
           headerShadowVisible: false,
-          headerTitleContainerStyle: {
-            width: "100%",
-            backgroundColor: "#fff",
-          },
+          headerTitleContainerStyle: styles.headerTitle,
           gestureEnabled: false,
           headerLeft:() => null, headerRight:() => null,
           headerTitle: () => <CompostHeader
@@ -666,5 +661,14 @@ const Navigation = ({ colorScheme }: { colorScheme: ColorSchemeName }) => {
     </NavigationContainer>
   );
 };
+
+const styles = StyleSheet.create({
+  headerBackground: {flex: 1, backgroundColor: "#fff"},
+  headerTitle: {
+    width: "100%",
+    backgroundColor: "#fff",
+  },
+});
+
 
 export default Navigation;
