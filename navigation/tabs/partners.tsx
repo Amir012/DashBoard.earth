@@ -24,14 +24,6 @@ function PartnersNavigator() {
         }}
       />
       <PartnersStack.Screen
-        name="PathPreview"
-        component={PathPreviewScreen}
-        options={{
-          headerShown: false,
-          gestureEnabled: false,
-        }}
-      />
-      <PartnersStack.Screen
         name="ProgramCongrats"
         component={ProgramCongrats}
         options={{
