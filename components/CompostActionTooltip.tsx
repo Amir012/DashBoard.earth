@@ -18,15 +18,17 @@ interface Props {
 
 const CompostActionTooltip: FC<Props> = ({ onTooltipClose }) => {
   const { isSmallScreen } = getCurrentDimensions();
-  const { compostTooltipPosition } = useUserSettings();
+  const { compostTooltipPosition, compostTooltipOffset } = useUserSettings();
+  console.log('isSmallScreen', isSmallScreen);
+  console.log('compostTooltipPosition', compostTooltipPosition)
 
-  return compostTooltipPosition ? (
-    <SafeAreaView style={[StyleSheet.absoluteFill, styles.tooltipContainer]}>
+  return compostTooltipPosition !== undefined && compostTooltipOffset !== undefined ? (
+    <View style={[StyleSheet.absoluteFill, styles.tooltipContainer]}>
       <View
         style={[
           styles.fakeCompostAction,
           {
-            top: compostTooltipPosition,
+            top: compostTooltipPosition + compostTooltipOffset,
           },
         ]}
       >
@@ -38,15 +40,15 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose }) => {
             styles.tooltip,
             {
               top: isSmallScreen
-                ? compostTooltipPosition + 160
-                : compostTooltipPosition + 210,
+                ? compostTooltipPosition + compostTooltipOffset + 160
+                : compostTooltipPosition + compostTooltipOffset + 210,
             },
           ]}
         >
           <CompostTooltip onClose={onTooltipClose} />
         </View>
       </TouchableOpacity>
-    </SafeAreaView>
+    </View>
   ) : null;
 };
 
@@ -57,7 +59,6 @@ const styles = StyleSheet.create({
   fakeCompostAction: {
     position: "absolute",
     width: "100%",
-    alignItems: "center",
   },
   touchable: {
     width: "100%",
