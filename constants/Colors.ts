@@ -55,6 +55,7 @@ export default {
   buttonColor: "#3B6B63",
   congrats: "#C7A720",
   motivateToStart: "#04E08C",
+  newGreen:"#029081",
   completed: "#42807D",
   submittedInProgress: "#D14BF2",
 
@@ -76,6 +77,7 @@ export default {
   mainlyGreen: "#22302F",
   activeButtonColor: "#56DAA8",
   brown: "#5B3B1B",
+  Tagsblack:"#000",
   compostModal:"#D5E8D6",
   bottomeBoldBlue: "#29297F",
   iconGray: "#938F87",

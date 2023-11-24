@@ -36,7 +36,7 @@ export const mdStyles = StyleSheet.create({
 export const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: Colors.warmNeutralGround,
+    backgroundColor: Colors.white,
   },
   settingModal: {
     flexDirection: "row",
@@ -52,6 +52,11 @@ export const styles = StyleSheet.create({
   },
   text: {
     color: Colors.boldBlue,
+  },
+  Source_View:{
+    flexDirection:'row',
+    justifyContent:'center',
+    paddingHorizontal:30
   },
   buttons: {
     borderColor: Colors.boldBlue,
@@ -79,7 +84,7 @@ export const styles = StyleSheet.create({
     marginBottom: 10,
   },
   titleWrapper: {
-    paddingBottom: 20,
+    paddingBottom: 10,
   },
   title: {
     textTransform: "none",
@@ -96,12 +101,12 @@ export const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    marginBottom: 20,
+    marginBottom: 10,
   },
   image: {
     width: "100%",
     alignSelf: "center",
-    height: 186,
+    height: 180,
     marginBottom: 10,
     resizeMode: "cover",
     borderRadius: 15,
@@ -122,11 +127,9 @@ export const styles = StyleSheet.create({
   },
   source: {
     color: Colors.mainlyGreen,
-    fontSize: 12,
-    textAlign: "right",
+    ...Typography.gilorymedium_12_line14,
+    textAlign: "center",
     flexDirection: "row",
-    lineHeight: 22,
-    marginRight: 10,
   },
   link: {
     color: Colors.primaryGround900,
@@ -134,6 +137,7 @@ export const styles = StyleSheet.create({
     marginLeft: 5,
   },
   button: {
+    height:56,
     paddingHorizontal: 26,
     marginVertical: 26,
     marginBottom: 30,
@@ -144,7 +148,8 @@ export const styles = StyleSheet.create({
     width: "60%",
   },
   buttonLabel: {
-    color: Colors.primaryGround900,
+    color: Colors.white,
+    ...Typography.giloryBold_18_line18,
   },
   removeLink: {
     paddingVertical: 5,

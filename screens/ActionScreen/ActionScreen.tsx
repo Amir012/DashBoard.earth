@@ -1126,7 +1126,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
       {loading || loadingModal ? (
         <ActivityIndicator
           style={{ flex: 1 }}
-          color={Colors.boldGreenGround}
+          color={Colors.Tagsblack}
           size="small"
         />
       ) : (
@@ -1152,7 +1152,6 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
           notificationStep={notificationStep}
         />
       )}
-      <HeaderShadow />
       <Modal visible={programDetailModal}>
         <View style={styles.modalContainer}>
           <Text

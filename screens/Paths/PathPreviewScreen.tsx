@@ -368,7 +368,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
                 </View>
               )}
             </View>
-            <View style={{ marginTop: 32, paddingHorizontal: 22 }}>
+            <View style={{ marginTop: 20, paddingHorizontal: 22 }}>
               <MarkDown
                 description={
                   trackData?.track?.localeStrings?.richDescription ??

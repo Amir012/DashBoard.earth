@@ -7,7 +7,7 @@ import SAVE from "assets/svg/SAVE1.svg";
 import { images } from "assets/images";
 import { LinearGradient } from "expo-linear-gradient";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { FontAwesome, Ionicons } from "@expo/vector-icons";
+import { EvilIcons, FontAwesome, Ionicons,MaterialIcons } from "@expo/vector-icons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import DefaultUserModal from "components/DefaultUserModal";
 
@@ -59,10 +59,10 @@ const Header: React.FC<Props> = ({
             // disabled={backDisable}
             onPress={onPressBack}
           >
-            <Ionicons
-              name="chevron-back-sharp"
-              size={26}
-              color={Colors.boldBlue}
+            <MaterialIcons
+              name="arrow-back-ios"
+              size={25}
+              color={Colors.Tagsblack}
             />
           </TouchableOpacity>
         </View>
@@ -79,17 +79,17 @@ const Header: React.FC<Props> = ({
               disabled={saveDisabled}
               onPress={onPressSaveFunction}
             >
-              {isSaved ? <SAVE /> : <Unsave />}
+              {isSaved ? <Ionicons size={25} color={Colors.Tagsblack} name="bookmark"/> : <Ionicons size={25} color={Colors.Tagsblack} name="bookmark-outline"/>}
             </TouchableOpacity>
 
             <TouchableOpacity
               style={styles.button}
               onPress={() => onPressShareFunction()}
             >
-              <FontAwesome
-                name="share-square-o"
-                size={22}
-                color={Colors.boldBlue}
+              <Ionicons
+                name="share-outline"
+                size={25}
+                color={Colors.Tagsblack}
               />
             </TouchableOpacity>
           </View>

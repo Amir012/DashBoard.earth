@@ -88,8 +88,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   image: {
-    borderWidth: 2,
-    borderColor: Colors.lowContrastGround800,
+    borderWidth: 1,
+    borderColor: Colors.lightGround400,
     borderRadius: 15,
     width: 30,
     height: 30,

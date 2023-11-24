@@ -100,12 +100,12 @@ const ActionScreenUI = ({
       contentContainerStyle={styles.screenWrapper}
     >
       <View style={styles.titleWrapper}>
-        <TitleText style={[styles.title, Typography.HeadingMedium]}>
+        <TitleText style={[styles.title, Typography.gilorySB_32_line_38]}>
           {data?.action?.localeStrings?.title}
         </TitleText>
       </View>
-      <View style={styles.top}>
-        {data?.action?.timeRequired === null ||
+      {/* <View style={styles.top}>
+        {data?.action?.timeRequired !== null ||
         (data?.action?.timeRequired?.hours === 0 &&
           data?.action?.timeRequired?.minutes === 0) ? null : (
           <Duration
@@ -119,10 +119,10 @@ const ActionScreenUI = ({
             duration={data?.action?.timeRequired ?? "undefined"}
           />
         )}
-      </View>
+      </View> */}
       <ProgressImage
         renderIndicator={() => (
-          <ActivityIndicator color={Colors.boldGreenGround} />
+          <ActivityIndicator color={Colors.Tagsblack} />
         )}
         style={styles.image}
         borderRadius={15}
@@ -152,15 +152,18 @@ const ActionScreenUI = ({
           </View>
         );
       })}
-      <RegularText style={styles.source}>
+     <View style={styles.Source_View}>
+     <RegularText style={styles.source}>
         {LanguageTranslation("Source", language[0])}
+        </RegularText>
         <TouchableOpacity onPress={handleOwnerLink}>
-          <RegularText style={[styles.link, Typography.hyperLink]}>
+          <RegularText style={[styles.link, Typography.gilorysemi_12_line14]}>
             {data?.action?.owner?.organizationProfileByOrganizationId
               ?.localeStrings?.name ?? undefined}
           </RegularText>
         </TouchableOpacity>
-      </RegularText>
+     </View>
+      
       {EnableCalender() === true ? (
         <TouchableOpacity onPress={handlePressAddToCalender}>
           <View style={styles.buttons}>
@@ -188,7 +191,7 @@ const ActionScreenUI = ({
             <TitleText
               style={[
                 mdStyles.heading2,
-                { fontSize: 16, color: Colors.boldGreenGround },
+                { fontSize: 16, color: Colors.newGreen },
                 styles.multiStepCountText,
               ]}
             >
@@ -290,6 +293,7 @@ const ActionScreenUI = ({
           type="primary"
           label={data?.action?.localeStrings?.completedActionText || "OK"}
           onPress={handlePressComplete}
+          button_compost={true}
           disabled={buttonEnabled(isCompletedAllRequiredSteps)}
         />
       )}
