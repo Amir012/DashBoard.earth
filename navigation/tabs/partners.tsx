@@ -23,13 +23,6 @@ function PartnersNavigator() {
           headerShown: false,
         }}
       />
-       <PartnersStack.Screen
-        name="IndividualPartner"
-        component={IndividualPartner}
-        options={{
-          headerShown: false,
-        }}
-      />
       <PartnersStack.Screen
         name="PathPreview"
         component={PathPreviewScreen}
