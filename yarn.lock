@@ -5216,9 +5216,9 @@ csstype@^3.0.2:
   resolved "https://registry.yarnpkg.com/csstype/-/csstype-3.1.1.tgz#841b532c45c758ee546a11d5bd7b7b473c8c30b9"
   integrity sha512-DJR/VvkAvSZW9bTouZue2sSxDwdTN92uHjqeKVm+0dAqdfNykRzQ95tay8aXMBAAPpUiq4Qcug2L7neoRh2Egw==
 
-customerio-reactnative@dashboardearth/customerio-reactnative#e5dc8e97bf88bcdf0da62d82e62376c8957253a4:
-  version "3.2.1-modified"
-  resolved "https://codeload.github.com/dashboardearth/customerio-reactnative/tar.gz/e5dc8e97bf88bcdf0da62d82e62376c8957253a4"
+customerio-reactnative@dashboardearth/customerio-reactnative#923ef4ff502f0b2fcda38b89c45b76f545e33494:
+  version "3.2.2-modified"
+  resolved "https://codeload.github.com/dashboardearth/customerio-reactnative/tar.gz/923ef4ff502f0b2fcda38b89c45b76f545e33494"
 
 dag-map@~1.0.0:
   version "1.0.2"

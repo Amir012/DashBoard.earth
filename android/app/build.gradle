@@ -295,9 +295,6 @@ android {
 }
 
 dependencies {
-    implementation project(":base")
-    implementation project(":customerio-sdk")
-
     implementation fileTree(dir: "libs", include: ["*.jar"])
 
     //noinspection GradleDynamicVersion
