@@ -85,6 +85,7 @@ import { callBranchWithoutVariable } from "utils/Branch";
 import SproutsHeader from "components/SproutsHeader";
 import MenuIconHeader from "components/MenuIconHeader";
 import CompostHeader from "components/CompostHeader";
+import Colors from "constants/Colors";
 
 const Stack = createStackNavigator();
 const androidWriteKey = "EakT1zQn6Oz2PfaWa04q6ag2qhIy0sAx";
@@ -402,11 +403,17 @@ const RootNavigator = () => {
           headerShadowVisible: false,
           headerTitleContainerStyle: styles.headerTitle,
           gestureEnabled: false,
-          headerLeft:() => null, headerRight:() => null,
-          headerTitle: () => <CompostHeader
-            leftAction={<MenuIconHeader />}
-            rightAction={<SproutsHeader />}
-          />,
+          headerLeft: () => null,
+          headerRight: () => null,
+          headerStyle: {
+            backgroundColor: Colors.white,
+          },
+          headerTitle: () => (
+            <CompostHeader
+              leftAction={<MenuIconHeader />}
+              rightAction={<SproutsHeader />}
+            />
+          ),
         }}
       />
       <Stack.Screen
@@ -530,6 +537,13 @@ const RootNavigator = () => {
         component={ProgramsDetail}
         options={{
           gestureEnabled: false,
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="ActionScreenNew"
+        component={ActionScreen}
+        options={{
           headerShown: false,
         }}
       />
@@ -663,12 +677,11 @@ const Navigation = ({ colorScheme }: { colorScheme: ColorSchemeName }) => {
 };
 
 const styles = StyleSheet.create({
-  headerBackground: {flex: 1, backgroundColor: "#fff"},
+  headerBackground: { flex: 1, backgroundColor: "#fff" },
   headerTitle: {
     width: "100%",
     backgroundColor: "#fff",
   },
 });
-
 
 export default Navigation;

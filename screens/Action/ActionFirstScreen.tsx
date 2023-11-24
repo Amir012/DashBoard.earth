@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from "react";
 import { View, Text, ScrollView, TouchableOpacity } from "react-native";
 import { styles } from "../Action/styles";
 import Modal from "react-native-modal";
-import BackArrow from "assets/svg/back-dark.svg";
 import { useLazyQuery } from "@apollo/client";
 import {
   FILTERD_TRACKS_ACTION_LIST,
@@ -30,6 +29,7 @@ import global from "../../services/global";
 import Button from "components/Button";
 import DefaultUserModal from "components/DefaultUserModal";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import ProgramDetailActionCard from "screens/ProgramsDetailView/components/ProgramDetailActionCard";
 interface Props {
   navigation: any;
   route: any;
@@ -278,27 +278,19 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
             screen={"ActionFirstScreen"}
             afterAuthActionNavigation={AfterAuthActionNavigation}
           />
+          <ProgramDetailActionCard
+            // reference={ref}
+            trackName={actionList?.localeStrings?.name}
+            navigation={navigation}
+            trackDetail={actionList}
+            data={data}
+            setInRecoil={setObjectList}
+            TreesData={actionList}
+          />
           <View style={styles.Sction}>
             <Text style={styles.actions}>
               {LanguageTranslation("ACTIONS_PATHS", language)}
             </Text>
-            {/* <Text
-              style={styles.seeall}
-              onPress={() => {
-                if (anonymousUser) {
-                  setmeTabModal(true);
-                  setViewAll(true);
-                } else {
-                  navigation.navigate("PathDiscoverScreen", {
-                    switchTab: true,
-                  });
-                  global.modal_previous_screen = "PathDiscoverScreen";
-                  global.seeAll = true;
-                }
-              }}
-            >
-              {LanguageTranslation("HOME_VIEWALL_BUTTON", language)}
-            </Text> */}
           </View>
           <Text style={styles.details}>
             {LanguageTranslation("ACTIONS_PATHS_DESCRIPTION", language)}

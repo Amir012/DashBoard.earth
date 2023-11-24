@@ -117,20 +117,20 @@ const ProgramDetailActionCard: React.FC<Props> = ({
             <>
               {item?.tag === "care-action" ? (
                 <ProgramRecurringCard
-                  BackgroundColor={colorProps}
-                  TreesData={TreesData}
-                  trackTitle={data?.track?.owner?.displayName}
-                  action={item}
-                  trackName={trackDetail?.name}
-                  onPress={() => navigateToAction(item)}
-                  screenName={"ProgramDetail"}
+                BackgroundColor={colorProps}
+                TreesData={TreesData}
+                trackTitle={data?.track?.owner?.displayName}
+                action={item}
+                trackName={trackDetail?.name}
+                onPress={() => navigateToAction(item)}
+                screenName={"ProgramDetail"}
                 />
               ) : (
                 <ProgramActionCard
                   BackgroundColor={colorProps}
                   trackName={trackName}
                   data={data}
-                  containerStyle={{ width: 277, marginHorizontal: 13 }}
+                  containerStyle={{ width: 273, marginHorizontal: 8 }}
                   trackTitle={data?.track?.owner?.displayName}
                   completors={getCompletorUser(item)}
                   action={item?.action}

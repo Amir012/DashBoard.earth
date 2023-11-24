@@ -388,6 +388,11 @@ export default {
     fontSize: 11,
     fontFamily: "karla-bold",
   },
+  GiloryEB_12_line_16:{
+    fontSize:12,
+    fontFamily:"gilroy-extrabold",
+    lineHeight:16,
+  },
   Label: {
     fontSize: 14,
     fontFamily: "karla-bold",

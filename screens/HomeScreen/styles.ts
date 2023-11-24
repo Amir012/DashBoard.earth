@@ -48,16 +48,18 @@ export const styles = StyleSheet.create({
     paddingTop: 2,
   },
   programActionButtonText: {
-    color: Colors.warmNaturalType,
     textAlign: "center",
     textTransform: "uppercase",
+    marginRight:10,
+    letterSpacing:2,
   },
   updateStatusUI: {
     justifyContent: "center",
-    padding: 8,
+    paddingVertical:6,
+    paddingHorizontal:12,
+    borderRadius:10,
     flexDirection: "row",
     alignItems: "center",
-    paddingHorizontal: 15,
   },
   actionList: {
     paddingHorizontal: 15,
@@ -66,10 +68,6 @@ export const styles = StyleSheet.create({
   },
   Card_container: {
     marginHorizontal: 10,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.4,
-    shadowRadius: 4,
   },
   UpdateUIMobileAction: {
     flexDirection: "row",
@@ -114,29 +112,24 @@ export const styles = StyleSheet.create({
     backgroundColor: Colors.warmNeutralGround,
   },
   morePathMainContainer: {
-    width: 260,
-    height: 260,
-    backgroundColor: Colors.boldBlue,
+    width: 273,
+    height: 261,
+    backgroundColor: Colors.partner_tab_color_white,
     borderRadius: 10,
-    shadowColor: "#000",
-    elevation: 8,
     marginBottom: 7,
-    shadowOffset: { width: 0, height: 5 },
-    shadowOpacity: 0.1,
-    shadowRadius: 5,
   },
-
   morePathImage: {
-    width: 260,
+    width: "100%",
     height: 123,
-    marginBottom: 2,
+    marginBottom: 12,
   },
   morePathTitle: {
-    width: 260,
-    paddingLeft: 17,
-    marginTop: 15,
-    color: Colors.warmNaturalType,
-    ...Typography.OnboardingBranding,
+    paddingLeft:18,
+    paddingRight:25,
+    color: Colors.primaryGround900,
+    marginBottom: 5,
+    textTransform: "none",
+    ...Typography.HeadingSmall
   },
   morePathDescription: {
     width: 230,
