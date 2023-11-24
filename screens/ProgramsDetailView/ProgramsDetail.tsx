@@ -7,6 +7,7 @@ import {
   TouchableOpacity,
   Image,
   Dimensions,
+  SafeAreaView,
 } from "react-native";
 import { default as ProgressImage } from "react-native-image-progress";
 import { styles } from "./styles";
@@ -71,6 +72,8 @@ import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
 import { GET_TRACK_NAME } from "modules/Actions";
 import useSetLocation from "hooks/useSetLocation";
+import useStatusBarHeight from "hooks/useStatusBarHeight";
+
 interface Props {
   route: any;
   navigation: any;
@@ -112,6 +115,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
     "PATH_IMPACT_DESCRIPTION",
     language
   );
+  const statusBarHeight = useStatusBarHeight();
 
   useSetLocation();
 
@@ -442,7 +446,6 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
       } else {
         if (global.navigation_tap === "ActionFirstScreen") {
           global.meTabClicked = true;
-          global.afterAuth = true;
           navigation.navigate(global.navigation_tap);
         } else {
           navigation.goBack();
@@ -506,88 +509,52 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
     <View style={styles.containerView}>
       {!loadingData ? (
         <>
-          <View
+          <StatusBar />
+          <TouchableOpacity
             style={[
-              styles.StatusBar,
-              { backgroundColor: colorProps ? colorProps : Colors.boldBlue },
+              styles.backButton,
+              {
+                top: statusBarHeight + 10,
+                backgroundColor: colorProps ? colorProps : Colors.boldBlue,
+              }
             ]}
+            onPress={handleBack}
           >
-            <StatusBar />
-          </View>
+            <BackWhite width={18} color={Colors.touchResponsiveItems} />
+          </TouchableOpacity>
           <ScrollView
             showsVerticalScrollIndicator={false}
             alwaysBounceVertical={false}
             bounces={false}
           >
-            {windowWidth <= 390 ? (
-              <>
-                {trackDetail?.localeStrings?.name?.length >= 21 ? (
-                  <Image
-                    source={require("../../assets/images/previewBackground.png")}
-                    style={[
-                      { tintColor: colorProps ? colorProps : Colors.boldBlue },
-                      styles.imgOne,
-                    ]}
-                  />
+            <Image
+              source={require("../../assets/images/previewBackground.png")}
+              style={[
+                {
+                  tintColor: colorProps || Colors.boldBlue,
+                  height: (trackDetail?.localeStrings?.name?.length >= 21 ? 230 : 204) + statusBarHeight,
+                  width: '100%',
+                },
+              ]}
+            />
+            <View style={[
+              styles.positionView,
+              { marginTop: 74 + statusBarHeight }
+            ]}>
+              <Text
+                style={[styles.titleText, Typography.OnboardingType]}
+                numberOfLines={2}
+              >
+                {trackDetail?.localeStrings?.name}
+              </Text>
+              <Text style={[styles.descriptionText, Typography.Label]}>
+                {getPartnerUser(data?.track, "TrackPatners")?.length > 1 ? (
+                  LanguageTranslation("PATH_IN_PARTNERSHIP", language)
                 ) : (
-                  <Image
-                    source={require("../../assets/images/previewBackground.png")}
-                    style={[
-                      { tintColor: colorProps ? colorProps : Colors.boldBlue },
-                      styles.img,
-                    ]}
-                  />
+                  `${LanguageTranslation("WITH", language)} ${displayOwner}`
                 )}
-              </>
-            ) : (
-              <>
-                {trackDetail?.localeStrings?.name?.length >= 21 ? (
-                  <Image
-                    source={require("../../assets/images/previewBackground.png")}
-                    style={[
-                      { tintColor: colorProps ? colorProps : Colors.boldBlue },
-                      styles.imgOne,
-                    ]}
-                  />
-                ) : (
-                  <Image
-                    source={require("../../assets/images/previewBackground.png")}
-                    style={[
-                      { tintColor: colorProps ? colorProps : Colors.boldBlue },
-                      styles.img,
-                    ]}
-                  />
-                )}
-              </>
-            )}
-            <TouchableOpacity style={styles.backButton} onPress={handleBack}>
-              <BackWhite width={18} color={Colors.touchResponsiveItems} />
-            </TouchableOpacity>
-            {getPartnerUser(data?.track, "TrackPatners")?.length > 1 ? (
-              <View style={styles.positionView}>
-                <Text
-                  style={[styles.titleText, Typography.OnboardingType]}
-                  numberOfLines={2}
-                >
-                  {trackDetail?.localeStrings?.name}
-                </Text>
-                <Text style={[styles.descriptionText, Typography.Label]}>
-                  {LanguageTranslation("PATH_IN_PARTNERSHIP", language)}
-                </Text>
-              </View>
-            ) : (
-              <View style={styles.positionView}>
-                <Text
-                  style={[styles.titleText, Typography.OnboardingType]}
-                  numberOfLines={2}
-                >
-                  {trackDetail?.localeStrings?.name}
-                </Text>
-                <Text style={[styles.descriptionText, Typography.Label]}>
-                  {`${LanguageTranslation("WITH", language)} ${displayOwner}`}
-                </Text>
-              </View>
-            )}
+              </Text>
+            </View>
             <View>
               {data?.track?.partnerTrue?.nodes?.length > 0 ? (
                 <View

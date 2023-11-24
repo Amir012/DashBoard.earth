@@ -17,23 +17,15 @@ export const styles = StyleSheet.create({
   labelStyles: {
     color: Colors.lowContrastGround800,
   },
-  StatusBar: {
-    height: 40,
-  },
-  img: {
-    width: '100%',
-    height: 204,
-  },
-  imgOne: {
-    width: '100%',
-    height: 230,
-  },
   backButton: {
     position: 'absolute',
     justifyContent:'center',
     alignItems:'center',
     height:44,
     width:44,
+    borderRadius: 22,
+    left: 10,
+    zIndex: 1,
   },
   ItemTitle: {
     flex: 3,
@@ -85,7 +77,6 @@ export const styles = StyleSheet.create({
   positionView: {
     position: 'absolute',
     marginHorizontal: 26,
-    marginTop: 74,
   },
   descriptionText: {
     color: Colors.lightGreen,
