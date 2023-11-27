@@ -2,16 +2,9 @@ import React, { useEffect } from "react";
 import {
   View,
   Text,
-  FlatList,
-  TouchableOpacity,
-  Platform,
-  Pressable,
+  FlatList
 } from "react-native";
 import { styles } from "./styles";
-import { default as ProgressImage } from "react-native-image-progress";
-import { ActivityIndicator } from "react-native-paper";
-import Colors from "constants/Colors";
-import HalfSun from "assets/svg/halfSun.svg";
 import { useRecoilValue, useSetRecoilState } from "recoil";
 import Button from "components/Button";
 import {
@@ -21,13 +14,9 @@ import {
   TrackId,
   userActionState,
 } from "services/state";
-import RegularText from "components/RegularText";
-import Typography from "constants/Typography";
 import { LanguageTranslation } from "utils/LanguageData";
 import global from "services/global";
-import moment from "moment";
-import Good from "../../assets/svg/CheckCircle.svg";
-import Returnfinish from "../../assets/svg/Returnfinish.svg";
+import ProgramActionCard from "screens/ProgramsDetailView/components/ProgramActionCard";
 
 interface Props {
   navigation: any;
@@ -73,114 +62,6 @@ const TreeListComponent: React.FC<Props> = ({
     });
   };
 
-  const getStatusForAction = (useractionsData: any) => {
-    let index = 0;
-    if (
-      useractionsData?.length > 1 &&
-      useractionsData[0]?.complete === false &&
-      useractionsData[0]?.actionStarted === null
-    ) {
-      index = 1;
-    }
-    let actionData = useractionsData[index];
-    if (actionData) {
-      if (actionData?.action?.selfVerifiable === false) {
-        if (actionData?.complete === false) {
-          if (actionData?.actionStarted !== null) {
-            return (
-              <View style={styles.updateStatusUI}>
-                <RegularText
-                  style={[
-                    styles.programActionButtonText,
-                    Typography.GiloryEB_12_line_16,
-                    { color: Colors.white, paddingRight: 5 },
-                  ]}
-                >
-                  {LanguageTranslation("RETURN_AND_FINISH", language)}
-                </RegularText>
-                <Returnfinish />
-              </View>
-            );
-          }
-        } else {
-          return (
-            <View style={styles.updateStatusUI}>
-              <RegularText
-                style={[
-                  styles.programActionButtonText,
-                  Typography.GiloryEB_12_line_16,
-                  { color: Colors.white },
-                ]}
-              >
-                {LanguageTranslation("COMPLETED", language)}
-              </RegularText>
-              <Good />
-            </View>
-          );
-        }
-      } else {
-        if (actionData?.complete === false) {
-          if (actionData?.actionStarted !== null) {
-            return (
-              <View style={styles.updateStatusUI}>
-                <RegularText
-                  style={[
-                    styles.programActionButtonText,
-                    Typography.GiloryEB_12_line_16,
-                    { color: Colors.black, paddingRight: 5 },
-                  ]}
-                >
-                  {LanguageTranslation("RETURN_AND_FINISH", language)}
-                </RegularText>
-                <Returnfinish />
-              </View>
-            );
-          }
-        } else {
-          return (
-            <View style={styles.updateStatusUI}>
-              <RegularText
-                style={[
-                  styles.programActionButtonText,
-                  Typography.GiloryEB_12_line_16,
-                  { color: Colors.white },
-                ]}
-              >
-                {LanguageTranslation("COMPLETED", language)}
-              </RegularText>
-              <Good />
-            </View>
-          );
-        }
-      }
-    }
-  };
-
-  const getColorForAction = (useractionsData: any) => {
-    let index = 0;
-    if (
-      useractionsData?.length > 1 &&
-      useractionsData[0]?.complete === false &&
-      useractionsData[0]?.actionStarted === null
-    ) {
-      index = 1;
-    }
-    if (useractionsData?.length > 0) {
-      let actionData = useractionsData[index];
-      if (actionData) {
-        let colorIs = "transparent";
-        if (actionData?.complete === false) {
-          if (actionData?.actionStarted !== null) {
-            colorIs = Colors.accentCoral;
-          }
-        } else {
-          colorIs = Colors.newGreen;
-        }
-        return colorIs;
-      }
-    }
-  };
-
   const isempty = () => {
     if (home === false) {
       return (
@@ -219,13 +100,6 @@ const TreeListComponent: React.FC<Props> = ({
     }
   };
 
-  const getDateAndMonth = (item: any) => {
-    const date = moment(item?.action?.endDate).format("DD");
-    const mnth = moment(item?.action?.endDate).format("MMM");
-    return mnth + "\n" + date;
-  };
-  const PressableComponent =
-    Platform.OS === "android" ? Pressable : TouchableOpacity;
   return (
     <View>
       <FlatList
@@ -239,64 +113,11 @@ const TreeListComponent: React.FC<Props> = ({
         renderItem={({ item }: any) => (
           <>
             {item?.action ? (
-              <PressableComponent
-                style={styles.Card_container}
+              <ProgramActionCard
+                containerStyle={{ width: 273, marginHorizontal: 8 }}
+                action={item?.action}
                 onPress={() => handleNavigation(item)}
-              >
-                <View style={styles.morePathMainContainer}>
-                  <ProgressImage
-                    renderIndicator={() => (
-                      <ActivityIndicator color={Colors.boldGreenGround} />
-                    )}
-                    style={styles.morePathImage}
-                    source={{
-                      uri: item?.action?.photo?.url,
-                    }}
-                    borderTopLeftRadius={10}
-                    borderTopRightRadius={10}
-                  />
-                  <View
-                    style={{
-                      position: "absolute",
-                      top: 10,
-                      right: 10,
-                      borderRadius: 10,
-                      backgroundColor: getColorForAction(
-                        item?.action?.userActions?.nodes
-                      ),
-                    }}
-                  >
-                    {getStatusForAction(item?.action?.userActions?.nodes)}
-                  </View>
-                  {item?.tag === "event" && item?.action?.endDate ? (
-                    <View style={{ position: "absolute", top: -1, left: -1 }}>
-                      <HalfSun />
-                      <Text
-                        style={[styles.impactDate, Typography.HeadingMedium]}
-                      >
-                        {getDateAndMonth(item)}
-                      </Text>
-                    </View>
-                  ) : null}
-                  <Text style={styles.morePathTitle} numberOfLines={2}>
-                    {item?.action?.localeStrings?.title}
-                  </Text>
-                  <RegularText
-                    style={[
-                      Typography.gilroy_semibold,
-                      {
-                        marginTop: 6,
-                        paddingLeft: 18,
-                        paddingRight: 25,
-                        color: Colors.primaryGround900,
-                      },
-                    ]}
-                    numberOfLines={3}
-                  >
-                    {item?.action?.localeStrings?.discoveryDescription}
-                  </RegularText>
-                </View>
-              </PressableComponent>
+              />
             ) : null}
           </>
         )}

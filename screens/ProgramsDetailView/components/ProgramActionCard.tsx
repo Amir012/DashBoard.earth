@@ -1,5 +1,5 @@
 import React, { useState, useCallback } from "react";
-import { Image, View, TouchableOpacity } from "react-native";
+import { Image, View, Text, TouchableOpacity } from "react-native";
 import TitleText from "components/TitleText";
 import RegularText from "components/RegularText";
 import Colors from "constants/Colors";
@@ -9,45 +9,38 @@ import { ActivityIndicator } from "react-native-paper";
 import Typography from "constants/Typography";
 import { LanguageTranslation } from "utils/LanguageData";
 import { useRecoilValue } from "recoil";
+import HalfSun from "assets/svg/halfSun.svg";
 import { LanguageData } from "services/state";
 import { styles } from "./styles";
 import Good from "../../../assets/svg/CheckCircle.svg";
 import Returnfinish from "../../../assets/svg/Returnfinish.svg";
+import moment from "moment";
 interface Props {
   action?: any;
   onPress(action: Action): void;
-  disabled?: boolean;
-  trackName?: any;
-  data?: any;
-  goals?: object;
-  trackActions?: any;
-  BackgroundColor?: any;
   containerStyle?: any;
-  trackTitle?: string;
-  completors?: any;
-  screenName?: string;
+  event?: any;
 }
 
 const ProgramActionCard: React.FC<Props> = ({
-  completors,
-  screenName,
-  trackName,
-  data,
-  trackTitle,
   action,
-  BackgroundColor,
   onPress,
-  disabled,
   containerStyle,
+  event,
 }) => {
+  const [EndDate, setEndDate] = React.useState("");
+  const [EndMonth, setEndMonth] = React.useState("");
+
+  React.useEffect(() => {
+    const date = moment(action?.endDate).format("DD");
+    const mnth = moment(action?.endDate).format("MMM");
+    setEndDate(date);
+    setEndMonth(mnth);
+  }, []);
+
   const language = useRecoilValue(LanguageData);
-  let {
-    photo,
-    title,
-    userActions,
-    discoveryDescription,
-    callToAction,
-  } = action;
+  let { photo, title, userActions, discoveryDescription, callToAction } =
+    action;
   title = action?.localeStrings?.title;
   callToAction = action?.localeStrings?.callToAction;
   discoveryDescription = action?.localeStrings?.discoveryDescription;
@@ -120,56 +113,49 @@ const ProgramActionCard: React.FC<Props> = ({
     }
     let actionData = useractionsData[index];
     if (actionData) {
-
-        if (actionData?.complete === false) {
-          if (actionData?.actionStarted !== null) {
-            return (
-              <View style={styles.UpdateStatusbar}>
-                <RegularText
-                  style={[
-                    styles.programActionButtonText,
-                    Typography.GiloryEB_12_line_16,
-                    { color: Colors.black, paddingRight: 5 },
-                  ]}
-                >
-                  {LanguageTranslation("RETURN_AND_FINISH", language)}
-                </RegularText>
-                <Returnfinish />
-              </View>
-            );
-          }
-        } else {
+      if (actionData?.complete === false) {
+        if (actionData?.actionStarted !== null) {
           return (
             <View style={styles.UpdateStatusbar}>
               <RegularText
                 style={[
                   styles.programActionButtonText,
                   Typography.GiloryEB_12_line_16,
-                  { color: Colors.white },
+                  { color: Colors.black, paddingRight: 5 },
                 ]}
               >
-                {LanguageTranslation("COMPLETED", language)}
+                {LanguageTranslation("RETURN_AND_FINISH", language)}
               </RegularText>
-              <Good />
+              <Returnfinish />
             </View>
           );
         }
-      
+      } else {
+        return (
+          <View style={styles.UpdateStatusbar}>
+            <RegularText
+              style={[
+                styles.programActionButtonText,
+                Typography.GiloryEB_12_line_16,
+                { color: Colors.white },
+              ]}
+            >
+              {LanguageTranslation("COMPLETED", language)}
+            </RegularText>
+            <Good />
+          </View>
+        );
+      }
     }
   };
 
   return (
     <TouchableOpacity
-      disabled={disabled}
       onPress={handlePress}
       style={[styles.programActionContainer, containerStyle]}
     >
-      <View
-        style={[
-          styles.programActionSubContainer,
-        ]}
-      >
-        <View style={{borderRadius:10,flex:1 }}>
+      <View style={[styles.programActionSubContainer]}>
+        <View style={{ borderRadius: 10, flex: 1 }}>
           <View style={styles.programActionImageBackground}>
             <View
               style={[
@@ -200,6 +186,14 @@ const ProgramActionCard: React.FC<Props> = ({
               {getStatusForAction(userActions?.nodes)}
             </View>
           </View>
+          {action?.endDate && event ? (
+            <View style={{ position: "absolute", top: -1, left: -1 }}>
+              <HalfSun />
+              <Text style={[styles.impactDate, Typography.HeadingMedium]}>
+                {EndMonth} {EndDate}
+              </Text>
+            </View>
+          ) : null}
           <View style={styles.ActionCard_text_Container}>
             <TitleText
               style={[styles.programActionTitle, Typography.HeadingSmall]}

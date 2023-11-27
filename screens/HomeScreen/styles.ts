@@ -124,12 +124,19 @@ export const styles = StyleSheet.create({
     marginBottom: 12,
   },
   morePathTitle: {
+    ...Typography.HeadingSmall,
     paddingLeft:18,
     paddingRight:25,
     color: Colors.primaryGround900,
     marginBottom: 5,
     textTransform: "none",
-    ...Typography.HeadingSmall
+  },
+  cardSubtitle:{
+    ...Typography.gilroy_semibold,
+    marginTop: 6,
+    paddingLeft: 18,
+    paddingRight: 25,
+    color: Colors.primaryGround900,
   },
   morePathDescription: {
     width: 230,
