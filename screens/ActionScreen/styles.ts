@@ -141,7 +141,7 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 26,
     marginVertical: 26,
     marginBottom: 30,
-    backgroundColor: Colors.lightGreen,
+    backgroundColor: Colors.primaryGround900,
   },
   buttonCalender: {
     marginTop: 10,

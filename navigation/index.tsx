@@ -86,6 +86,7 @@ import SproutsHeader from "components/SproutsHeader";
 import MenuIconHeader from "components/MenuIconHeader";
 import CompostHeader from "components/CompostHeader";
 import Colors from "constants/Colors";
+import IndividualPartner from "screens/Partners/IndividualPartner";
 
 const Stack = createStackNavigator();
 const androidWriteKey = "EakT1zQn6Oz2PfaWa04q6ag2qhIy0sAx";
@@ -375,7 +376,14 @@ const RootNavigator = () => {
         }}
       />
       <Stack.Screen
-        name="PathPreviewScreen"
+        name="IndividualPartner"
+        component={IndividualPartner}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="PathPreview"
         component={PathPreviewScreen}
         options={{
           headerShown: false,

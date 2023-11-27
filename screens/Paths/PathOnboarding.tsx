@@ -81,7 +81,7 @@ const PathOnboarding: React.FC<Props> = ({ navigation, route }) => {
   useSetLocation();
 
   const handleNavigation = (item: any) => {
-    navigation.navigate("PathPreviewScreen", { param: item, GroupsData });
+    navigation.navigate("PathPreview", { param: item, GroupsData });
   };
 
   const [getProgramtracks, { data, loading }] = useLazyQuery(
@@ -276,7 +276,7 @@ const PathOnboarding: React.FC<Props> = ({ navigation, route }) => {
             (item: any) => item?.id == ParamsList?.trackId
           );
           if (ProgramData) {
-            navigation.navigate("PathPreviewScreen", {
+            navigation.navigate("PathPreview", {
               param: ProgramData,
               GroupsData,
               deepLink: true,
