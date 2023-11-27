@@ -1,8 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
-import { View, Text, ScrollView, TouchableOpacity } from "react-native";
+import { View, Text, ScrollView } from "react-native";
 import { styles } from "../Action/styles";
 import Modal from "react-native-modal";
-import BackArrow from "assets/svg/back-dark.svg";
 import { useLazyQuery } from "@apollo/client";
 import {
   FILTERD_TRACKS_ACTION_LIST,
@@ -16,7 +15,6 @@ import {
   MemberShipSource,
   ObjectArrayList,
   UserSavedLocationWithBound,
-  afterAuthDataState,
 } from "services/state";
 import { LanguageTranslation } from "utils/LanguageData";
 import TreeListComponent from "./../HomeScreen/TreeListComponent";
@@ -37,8 +35,6 @@ interface Props {
 const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
   const { Segment } = useSegment();
   const language = useRecoilValue(LanguageData);
-  const [AfterAuthActionNavigation, setAfterAuthActionNavigation] =
-    useState(false);
   const [tracksList, setTracksList] = useState([]);
   const [actionList, setActionList] = useState<any>([]);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
@@ -46,12 +42,12 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
   const [dataTagsList, setDataTagsList] = useState<any>([]);
   const setMemberShipSource = useSetRecoilState(MemberShipSource);
   const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
-  const authData = useRecoilValue(afterAuthDataState);
-  const [afterAuthTrack, setAfterAuthTrack] = useState(false);
+
+
   const [trackExist, setTrackExist] = useState(false);
   const [meTabModal, setmeTabModal] = useState(false);
   const [ViewAll, setViewAll] = useState(false);
-  const setAuthData = useSetRecoilState(afterAuthDataState);
+
   const userSavedLocationWithBound = useRecoilValue<any>(
     UserSavedLocationWithBound
   );
@@ -225,31 +221,20 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
     setViewAll(false);
     setmeTabModal(false);
   };
-  useFocusEffect(
-    React.useCallback(() => {
-      if (authData) {
-        if (authData?.actionId && actionList?.length > 0) {
-          actionList?.map((item: any) => {
-            if (item?.action?.id === authData?.actionId) {
-              setAfterAuthActionNavigation(true);
-            }
-          });
-        } else if (authData?.trackId && tracksList?.length > 0) {
-          tracksList?.map((item: any) => {
-            if (item?.id === authData?.trackId) {
-              setAfterAuthTrack(true);
-            }
-          });
-        } else if (authData?.screenName === "PathDiscoverScreen") {
-          setAuthData(null);
-        }
-      }
-    }, [actionList, tracksList])
-  );
 
+  const isempty = () => {
+    return (
+      <View style={styles.emptyListView}>
+        <Text style={styles.emptylisttext}>
+          It looks like we don’t have any paths that fit your search! Change
+          your filters to explore other options.
+        </Text>
+      </View>
+    );
+  };
   return (
     <View style={styles.morePathMain}>
-      <View style={{ marginTop: 35 }}>
+      <View>
         <ScrollView
           ref={scrollRef}
           style={{ flexGrow: 1 }}
@@ -276,29 +261,12 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
             tracksList={actionList}
             navigation={navigation}
             screen={"ActionFirstScreen"}
-            afterAuthActionNavigation={AfterAuthActionNavigation}
+
           />
           <View style={styles.Sction}>
             <Text style={styles.actions}>
               {LanguageTranslation("ACTIONS_PATHS", language)}
             </Text>
-            {/* <Text
-              style={styles.seeall}
-              onPress={() => {
-                if (anonymousUser) {
-                  setmeTabModal(true);
-                  setViewAll(true);
-                } else {
-                  navigation.navigate("PathDiscoverScreen", {
-                    switchTab: true,
-                  });
-                  global.modal_previous_screen = "PathDiscoverScreen";
-                  global.seeAll = true;
-                }
-              }}
-            >
-              {LanguageTranslation("HOME_VIEWALL_BUTTON", language)}
-            </Text> */}
           </View>
           <Text style={styles.details}>
             {LanguageTranslation("ACTIONS_PATHS_DESCRIPTION", language)}
@@ -309,7 +277,7 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
             actionList={tracksList}
             navigation={navigation}
             screen={"ActionFirstScreen"}
-            afterAuth={afterAuthTrack}
+            empty={isempty}
           />
         </ScrollView>
       </View>
