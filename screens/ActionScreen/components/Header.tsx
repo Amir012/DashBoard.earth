@@ -1,16 +1,12 @@
-import React, { useEffect, useState } from "react";
-import { StyleSheet, View, Image, TouchableOpacity } from "react-native";
+import React from "react";
+import { StyleSheet, View, TouchableOpacity } from "react-native";
 import TitleText from "components/TitleText";
 import Colors from "constants/Colors";
-import Unsave from "assets/svg/unsave1.svg";
-import SAVE from "assets/svg/SAVE1.svg";
-import { images } from "assets/images";
+
 import { LinearGradient } from "expo-linear-gradient";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { EvilIcons, FontAwesome, Ionicons,MaterialIcons } from "@expo/vector-icons";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import DefaultUserModal from "components/DefaultUserModal";
-
+import {  Ionicons } from "@expo/vector-icons";
+import BackWhite from "../../../assets/svg/New_Back_button.svg";
 interface Props {
   title: string;
   saveDisabled: boolean;
@@ -59,11 +55,7 @@ const Header: React.FC<Props> = ({
             // disabled={backDisable}
             onPress={onPressBack}
           >
-            <MaterialIcons
-              name="arrow-back-ios"
-              size={25}
-              color={Colors.Tagsblack}
-            />
+            <BackWhite />
           </TouchableOpacity>
         </View>
         <View style={styles.titleWrapper}>
@@ -149,7 +141,7 @@ const styles = StyleSheet.create({
     textAlign: "center",
   },
   buttonsWrapper: {
-    width: 80,
+    // width: 80,
     height: 50,
     flexDirection: "row",
   },
