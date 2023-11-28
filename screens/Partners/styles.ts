@@ -58,14 +58,6 @@ export const styles = StyleSheet.create({
     justifyContent:'center',
     alignItems:'center'
   },
-  morePathMainContainer: {
-    alignSelf:'center',
-    width: '85%',
-    borderRadius:11,
-    backgroundColor:Colors.partner_tab_color_white,
-    marginHorizontal: 26,
-    marginTop: 21,
-  },
   morePathSubContainer: {
     backgroundColor:Colors.partner_tab_color_white,
     borderTopLeftRadius:11,

@@ -1,9 +1,7 @@
 import {
   Text,
   View,
-  ImageBackground,
   TouchableOpacity,
-  FlatList,
   ScrollView,
   SafeAreaView,
 } from "react-native";
@@ -12,15 +10,12 @@ import { useSegment } from "hooks/useSegment";
 import React, { useEffect, useState } from "react";
 import Colors from "constants/Colors";
 import BackWhite from "../../assets/svg/New_Back_button.svg";
-import Typography from "constants/Typography";
 import Modal from "react-native-modal";
 import { styles } from "./styles";
 import Button from "components/Button";
 import { default as ProgressImage } from "react-native-image-progress";
 import { ActivityIndicator } from "react-native-paper";
-import TrackPatners from "../../components/TrackPatners";
-import WhoCompleted from "components/WhoCompleted";
-import { LanguageTranslation } from "utils/LanguageData";
+
 import {
   afterAuthDataState,
   hasBranchDeepLink,
@@ -39,11 +34,12 @@ import {
 import TitleText from "components/TitleText";
 import global from "services/global";
 import { useFocusEffect } from "@react-navigation/native";
+import Morepathdummy from "screens/Action/Morepathdummy";
 interface Props {
   navigation: any;
   route: any;
   programList: any;
-}
+  }
 
 const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
@@ -157,26 +153,6 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
     }
   }, [trackData, userJoinedData]);
 
-  const getPartnerUser = (item: any, String: string) => {
-    let array: any = [];
-    if (String === "TrackPatners") {
-      if (item?.owner?.profilePicture) {
-        array.push({ ...item?.owner, id: item?.ownerId });
-        item?.partnerTrue?.nodes?.map((a: any, index: any) => {
-          if (index < 3) array.push({ ...a.user, id: a.id });
-        });
-      } else {
-        item?.partnerTrue?.nodes?.map((a: any) =>
-          array.push({ ...a.user, id: a.id })
-        );
-      }
-    } else {
-      item?.userTracks?.nodes?.map((a: any) =>
-        array.push({ ...a.user, id: a.id })
-      );
-    }
-    return array;
-  };
 
   useEffect(() => {
     if (trackData) {
@@ -285,7 +261,7 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
     );
   };
 
-  const ListEmpty = () => {
+const ListEmpty = () => {
     return (
       <View style={styles.emptylist_Container}>
         <Text style={styles.emptylist_Heading}>
@@ -316,77 +292,13 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
             size="small"
           />
         ) : (
-          <FlatList
-            data={trackListUnique || []}
-            bounces={false}
-            ListHeaderComponent={HeaderList}
-            ListEmptyComponent={ListEmpty}
-            contentContainerStyle={{ paddingBottom: 24 }}
-            keyExtractor={(item: { id: string }) => item?.id}
-            showsVerticalScrollIndicator={false}
-            renderItem={({ item }: any) => (
-              <TouchableOpacity
-                onPress={() => navigateDetailPage(item)}
-                style={styles.morePathMainContainer}
-              >
-                <View style={styles.morePathSubContainer}>
-                  <View>
-                    <ProgressImage
-                      renderIndicator={() => (
-                        <ActivityIndicator color={Colors.primaryGround900} />
-                      )}
-                      style={styles.morePathImage}
-                      source={{ uri: item?.photo?.url }}
-                      borderTopLeftRadius={11}
-                      borderTopRightRadius={11}
-                    />
-                  </View>
-                  <View style={{ flexDirection: "column", }}>
-                    <View>
-                      <TrackPatners
-                        labelStyle={[
-                          {
-                            color: Colors.boldBlue,
-                            textTransform: "capitalize",
-                          },
-                          Typography.memberText,
-                        ]}
-                        completors={getPartnerUser(item, "TrackPatners")}
-                        members
-                        totalCount={item?.userTracks?.totalCount ?? 0}
-                      />
-                    </View>
-                    <View style={{marginTop:10,paddingHorizontal:24}}>
-                    <WhoCompleted
-                      labelStyle={[
-                        {
-                          color: Colors.primaryGround900,
-                          textTransform: "capitalize",
-                        },
-                        Typography.forget_passoword,
-                      ]}
-                      completors={getPartnerUser(item, "WhoCompleted")}
-                      members
-                      totalCount={item?.userTracks?.totalCount ?? 0}
-                    />
-                    </View>
-                  </View>
-
-                  <Text numberOfLines={2} style={styles.morePathTitle}>
-                    {item?.name}
-                  </Text>
-                  <Text style={styles.morePathDescription} numberOfLines={3}>
-                    {item?.localeStrings?.description}
-                  </Text>
-                </View>
-                <Button
-                  onPress={() => navigateDetailPage(item)}
-                  style={styles.morePathBtn}
-                  label={LanguageTranslation("Learn_more", language)}
-                />
-              </TouchableOpacity>
-            )}
-          />
+          <Morepathdummy
+          allTracksLoading={loadingTrack}
+          actionList={trackListUnique}
+          navigation={navigation}
+          header={HeaderList}
+          empty={ListEmpty}
+        />
         )}
       </ScrollView>
       <Modal isVisible={trackExist}>

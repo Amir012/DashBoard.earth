@@ -13,6 +13,15 @@ export const styles = StyleSheet.create({
     padding: 35,
     alignSelf: "center",
   },
+  track_container_2:{
+     paddingBottom: 14,
+     paddingHorizontal:0
+  },
+  Track_Container:{
+    paddingBottom: 14,
+    paddingLeft:20,
+  },
+  Learn_more:{position:"absolute",width:'100%',top:'84%'},
   InerContainerActionFirst: {
     display: "flex",
     flexDirection: "column",
@@ -72,7 +81,7 @@ export const styles = StyleSheet.create({
 
   morePathMain: {
     flex: 1,
-    backgroundColor: Colors.warmNeutralGround,
+    backgroundColor: Colors.white,
   },
   morePathScroll: {
     flex: 1,
@@ -93,29 +102,37 @@ export const styles = StyleSheet.create({
   },
   //changed
   morePathMainContainer: {
-    width: 320,
-    marginHorizontal: 10,
-    marginTop: 16,
-    backgroundColor: Colors.accentCoral,
-    borderRadius: 15,
+    alignSelf:'center',
+    width: '85%',
+    height:314,
+    borderRadius:11,
+    backgroundColor:Colors.partner_tab_color_white,
+    marginTop: 21,
+    marginBottom:20,
+  },
+  morePathMainContainer_2: {
+    alignSelf:'center',
+    width: 311,
+    borderRadius:11,
+    height:314,
+    backgroundColor:Colors.partner_tab_color_white,
+    marginTop: 12,
+    marginRight:16,
   },
   morePathSubContainer: {
-    backgroundColor: Colors.warmNaturalType,
-    height: 320,
+    backgroundColor: Colors.partner_tab_color_white,
     borderRadius: 15,
-    width: "99%",
+    width: "100%",
     alignSelf: "center",
     marginTop: 1,
   },
   morePathImage: {
-    width: "101%",
-    height: 140,
-    marginLeft: -1.8,
-    marginTop: -1,
+    width: "100%",
+    height: 106,
   },
   morePathTitle: {
     marginHorizontal: 26,
-    marginTop: 15,
+    marginTop: 13,
     ...Typography.HeadingSmall,
     color: Colors.primaryGround900,
   },
@@ -127,17 +144,20 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 26,
   },
   morePathDescription: {
-    ...Typography.BodyregularFontWeight,
+    ...Typography.Gilorymed_16_line17,
     marginHorizontal: 26,
     color: Colors.primaryGround900,
-    marginTop: 10,
-    marginBottom: 24,
+    marginTop: 5,
+    marginBottom: 15,
   },
   morePathBtn: {
-    backgroundColor: Colors.activeButtonColor,
-    marginVertical: 16,
-    height: 29,
-    width: "60%",
+    backgroundColor: Colors.partner_tab_color_white,
+    marginBottom:16,
+    borderWidth:1,
+    borderColor:Colors.primaryGround900,
+    justifyContent:'center',
+    height: 40,
+    marginHorizontal:24,
     alignSelf: "center",
   },
   morePathNewView: {
