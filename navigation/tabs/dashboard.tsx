@@ -123,13 +123,6 @@ const DashboardNavigator = ({ navigation }) => {
         }}
       />
       <DashboardStack.Screen
-        name="ActionScreenNew"
-        component={ActionScreen}
-        options={{
-          headerShown: false,
-        }}
-      />
-      <DashboardStack.Screen
         name='ProgramsLeaderDashBoard'
         component={ProgramLeaderDashboard}
         options={{
