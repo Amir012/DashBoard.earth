@@ -24,6 +24,11 @@ export default {
     fontFamily: "gilroy-medium",
     lineHeight: 14.4,
   },
+  gilorybold_12_line16: {
+    fontSize: 12,
+    fontFamily: "gilroy-bold",
+    lineHeight: 16,
+  },
     gilorysemi_12_line14: {
     fontSize: 12,
     fontFamily: "gilroy-semibold",
@@ -63,6 +68,21 @@ export default {
     fontSize: 32,
     fontFamily: "gilroy-extrabold",
     lineHeight: 35.2,
+  },
+  giloryExtraBold_32_line32: {
+    fontSize: 32,
+    fontFamily: "gilroy-extrabold",
+    lineHeight: 32,
+  },
+  giloryExtraBold_24_line17: {
+    fontSize: 24,
+    fontFamily: "gilroy-extrabold",
+    lineHeight: 17,
+  },
+  giloryExtraBold_14_line16: {
+    fontSize: 14,
+    fontFamily: "gilroy-extrabold",
+    lineHeight: 16,
   },
   Card_HeadingText: {
     fontSize: 16,
@@ -449,6 +469,11 @@ export default {
     fontFamily: "gilroy-medium",
     lineHeight: 16.8,
   },
+  gilorymedium_16_line_20: {
+    fontSize: 16,
+    fontFamily: "gilroy-medium",
+    lineHeight: 20,
+  },
   Gilorymed_16_line17: {
     fontSize: 16,
     fontFamily: "gilroy-medium",
@@ -610,6 +635,11 @@ export default {
     fontSize: 14,
     fontFamily: "gilroy-bold",
     lineHeight: 20,
+  },
+  giloryBold_21_line_22: {
+    fontSize: 21,
+    fontFamily: "gilroy-bold",
+    lineHeight: 22,
   },
   MeTabModal: {
     fontSize: 18,

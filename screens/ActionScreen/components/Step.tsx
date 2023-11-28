@@ -121,7 +121,7 @@ const Step: React.FC<Props> = ({
             backgroundColor: rejected
               ? Colors.milanoRed
               : isActive
-                ? Colors.newGroundGreen
+                ? Colors.newGreen
                 : Colors?.newGreen,
             borderRadius: 15,
             flex: 1,

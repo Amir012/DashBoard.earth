@@ -126,6 +126,7 @@ export const styles = StyleSheet.create({
   programActionContainer: {
     marginBottom: 25,
     marginTop: 25,
+    height:261,
     backgroundColor:Colors.partner_tab_color_white,
     borderRadius: 10,
   },

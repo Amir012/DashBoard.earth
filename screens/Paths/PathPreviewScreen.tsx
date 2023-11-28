@@ -111,8 +111,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
       if (alreadyEnroll) {
         setDisabledMe(false);
         setAlreadyEnrolled(true);
-        global.navigation_tap = "ActionFirstScreen";
-        navigation.navigate("ProgramsDetail", {
+        navigation.replace("ProgramsDetail", {
           ownerId: trackData?.track?.ownerId,
           trackId: trackData?.track?.id,
           trackItem: trackData,
@@ -173,7 +172,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
             }
             setLoading(false);
             setDisabledMe(false);
-            analytics.track("path_joined", {
+            const trackProps = {
               track_name: trackData?.track?.name,
               track_owner: trackData?.track?.owner?.displayName,
               membership_source:
@@ -182,19 +181,11 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
                   : getMemberShipSource,
               track_feed_order: TracksOrder?.track?.feedOrder,
               track_data_tags: TracksOrder?.track?.dataTags,
-            });
+            };
+            analytics.track("path_joined", trackProps);
             Segment?.cio?.track(loggedInUserId, {
               name: "path_joined",
-              data: {
-                track_name: trackData?.track?.name,
-                track_owner: trackData?.track?.owner?.displayName,
-                membership_source:
-                  ParamsList?.trackId && !hasBranchDeepLinkValue
-                    ? "deep_link"
-                    : getMemberShipSource,
-                track_feed_order: TracksOrder?.track?.feedOrder,
-                track_data_tags: TracksOrder?.track?.dataTags,
-              },
+              data: trackProps,
             });
             let dataIs = {
               track_name: trackData?.track?.name,
@@ -228,7 +219,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const navigateToPathDetail = () => {
-    navigation.navigate("ProgramsDetail", {
+    navigation.replace("ProgramsDetail", {
       ownerId: trackData?.track?.ownerId,
       trackId: trackData?.track?.id,
       trackItem: trackData,
