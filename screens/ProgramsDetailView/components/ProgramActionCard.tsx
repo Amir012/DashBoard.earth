@@ -73,30 +73,12 @@ const ProgramActionCard: React.FC<Props> = ({
     let actionData = useractionsData[index];
     if (actionData) {
       let colorIs = "transparent";
-      if (actionData?.action?.selfVerifiable === false) {
-        if (actionData?.complete === false) {
-          if (actionData?.actionStarted !== null) {
-            colorIs = Colors.accentCoral;
-          }
-        } else {
-          if (actionData?.verified === false) {
-            if (actionData?.rejected === false) {
-              colorIs = Colors.lightYellow;
-            } else {
-              colorIs = Colors.milanoRed;
-            }
-          } else {
-            colorIs = Colors.newGreen;
-          }
+      if (actionData?.complete === false) {
+        if (actionData?.actionStarted !== null) {
+          colorIs = Colors.accentCoral;
         }
       } else {
-        if (actionData?.complete === false) {
-          if (actionData?.actionStarted !== null) {
-            colorIs = Colors.accentCoral;
-          }
-        } else {
-          colorIs = Colors.newGreen;
-        }
+        colorIs = Colors.newGreen;
       }
       return colorIs;
     }

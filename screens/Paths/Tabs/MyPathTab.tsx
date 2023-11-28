@@ -11,13 +11,9 @@ import { ActivityIndicator } from "react-native-paper";
 import { styles } from "./styles";
 import AttentionBell from "assets/svg/attentionBell.svg";
 import Button from "components/Button";
-import { analytics } from "services/analytics";
-import { useSegment } from "hooks/useSegment";
 import { default as ProgressImage } from "react-native-image-progress";
 import {
   LanguageData,
-  LocaleLeaderGroupName,
-  LoggedInUserId,
   ObjectArrayList,
   ObjectTypeData,
   OwnerID,
@@ -38,22 +34,10 @@ interface Props {
 const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
   const [data, setData] = useState(PathData);
   const setObjectList = useSetRecoilState(ObjectArrayList);
-  const { Segment } = useSegment();
   const language = useRecoilValue(LanguageData);
-  const loggedInUserId = useRecoilValue(LoggedInUserId);
   const setOwnerId = useSetRecoilState(OwnerID);
   const getObjectTypeData = useRecoilValue(ObjectTypeData);
   const setTrackId = useSetRecoilState(TrackId);
-  const setLocaleLeaderGroupName = useSetRecoilState(LocaleLeaderGroupName);
-  const noActionTitle = LanguageTranslation(
-    "PATH_CARD_LOCAL_LEADER_HELP_RESIDENTS",
-    language
-  );
-  const viewDashboard = LanguageTranslation(
-    "PATH_CARD_LOCAL_LEADER_VIEW_DASHBOARD_BUTTON",
-    language
-  );
-
   useEffect(() => {
     if (PathData) {
       setData(PathData);
@@ -72,46 +56,6 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
         trackItem: item,
       });
     }
-  };
-  const getLocaleLeaderData = (item: any) => {
-    let isLeader;
-    item?.groupsByTrackGroupTrackIdAndGroupId?.nodes?.map((value: any) => {
-      isLeader = value?.groupMembershipsByEntityId?.nodes?.find(
-        (leader: any) => leader?.actor?.id === loggedInUserId
-      );
-    });
-    return isLeader;
-  };
-
-  const handleLeaderNavigation = (item: any) => {
-    let leaderData;
-    item?.groupsByTrackGroupTrackIdAndGroupId?.nodes?.map((value: any) => {
-      leaderData = {
-        ...value?.groupMembershipsByEntityId?.nodes[0],
-        groupName: value?.name,
-      };
-      setLocaleLeaderGroupName(value?.name);
-    });
-    let trackName = item?.localeStrings?.name;
-    let groupName = item?.groupsByTrackGroupTrackIdAndGroupId?.nodes[0]?.name;
-    let params = item;
-    analytics.track("local_leader_dashboard_opened", {
-      track_name: trackName,
-      group_name: groupName,
-    });
-    Segment?.cio?.track(loggedInUserId, {
-      name: "local_leader_dashboard_opened",
-      data: {
-        track_name: trackName,
-        group_name: groupName,
-      },
-    });
-    navigation.navigate("ProgramsLeaderDashBoard", {
-      params: params,
-      item: leaderData,
-      trackName,
-      groupName,
-    });
   };
 
   const getCareAction = (item: any) => {
@@ -198,7 +142,6 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
 
   const getIndexValue = (item: any) => {
     let count = 0;
-    let indexIs = 0;
     let indexValue: any = null;
     item?.trackActions?.nodes?.map((value: any, index: any) => {
       if (count === 0) {
@@ -218,9 +161,7 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
               undefined
           ) {
             indexValue = value;
-            indexIs = index;
           } else {
-            indexIs = index;
             indexValue = value;
           }
           count++;
@@ -270,7 +211,7 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
                   {item?.localeStrings?.name}
                 </Text>
                 <View style={{ marginHorizontal: 13 }}>
-                  {getLocaleLeaderData(item) ? (
+                  {getResident(item) ? (
                     <TouchableOpacity
                       style={[
                         styles.myPathSubContainer,
@@ -278,83 +219,48 @@ const MyPathTab: React.FC<Props> = ({ navigation, PathData, loading }) => {
                           backgroundColor: Colors.boldBlue,
                         },
                       ]}
-                      onPress={() => handleLeaderNavigation(item)}
+                      onPress={() =>
+                        getCareAction(item)
+                          ? NavigateToCareAction(item)
+                          : navigateToAction(item)
+                      }
                     >
                       <View style={styles.myPathRowView}>
-                        <Text style={styles.myPathNextText} numberOfLines={1}>
-                          {noActionTitle}
-                        </Text>
+                        {getCareAction(item) ? (
+                          <Text style={styles.myPathNextText} numberOfLines={1}>
+                            {`${LanguageTranslation(
+                              "MY_PATH_CARD_NEXT",
+                              language
+                            )}: ${getCareAction(item)?.localeStrings?.title}`}
+                          </Text>
+                        ) : (
+                          <Text style={styles.myPathNextText} numberOfLines={1}>
+                            {`${LanguageTranslation(
+                              "MY_PATH_CARD_NEXT",
+                              language
+                            )}: ${
+                              getResident(item)?.action?.localeStrings?.title
+                            }`}
+                          </Text>
+                        )}
+                        {getCareAction(item) ? <AttentionBell /> : null}
                       </View>
                       <Button
-                        onPress={() => handleLeaderNavigation(item)}
+                        onPress={() =>
+                          getCareAction(item)
+                            ? NavigateToCareAction(item)
+                            : navigateToAction(item)
+                        }
                         style={styles.myPathButton}
-                        label={viewDashboard ? viewDashboard : "VIEW DASHBOARD"}
+                        label={
+                          getCareAction(item)
+                            ? getCareAction(item)?.localeStrings?.callToAction
+                            : getResident(item)?.action?.localeStrings
+                                ?.callToAction
+                        }
                       />
                     </TouchableOpacity>
-                  ) : (
-                    <>
-                      {getResident(item) ? (
-                        <TouchableOpacity
-                          style={[
-                            styles.myPathSubContainer,
-                            {
-                              backgroundColor: Colors.boldBlue,
-                            },
-                          ]}
-                          onPress={() =>
-                            getCareAction(item)
-                              ? NavigateToCareAction(item)
-                              : navigateToAction(item)
-                          }
-                        >
-                          <View style={styles.myPathRowView}>
-                            {getCareAction(item) ? (
-                              <Text
-                                style={styles.myPathNextText}
-                                numberOfLines={1}
-                              >
-                                {`${LanguageTranslation(
-                                  "MY_PATH_CARD_NEXT",
-                                  language
-                                )}: ${
-                                  getCareAction(item)?.localeStrings?.title
-                                }`}
-                              </Text>
-                            ) : (
-                              <Text
-                                style={styles.myPathNextText}
-                                numberOfLines={1}
-                              >
-                                {`${LanguageTranslation(
-                                  "MY_PATH_CARD_NEXT",
-                                  language
-                                )}: ${
-                                  getResident(item)?.action?.localeStrings
-                                    ?.title
-                                }`}
-                              </Text>
-                            )}
-                            {getCareAction(item) ? <AttentionBell /> : null}
-                          </View>
-                          <Button
-                            onPress={() =>
-                              getCareAction(item)
-                                ? NavigateToCareAction(item)
-                                : navigateToAction(item)
-                            }
-                            style={styles.myPathButton}
-                            label={
-                              getCareAction(item)
-                                ? getCareAction(item)?.localeStrings
-                                    ?.callToAction
-                                : getResident(item)?.action?.localeStrings
-                                    ?.callToAction
-                            }
-                          />
-                        </TouchableOpacity>
-                      ) : null}
-                    </>
-                  )}
+                  ) : null}
                 </View>
               </TouchableOpacity>
             )}
