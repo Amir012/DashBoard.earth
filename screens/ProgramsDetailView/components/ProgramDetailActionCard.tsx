@@ -78,14 +78,6 @@ const ProgramDetailActionCard: React.FC<Props> = ({
     }
   };
 
-  const getCompletorUser = (item: any) => {
-    let array: any = [];
-    item?.action?.allUserActions?.nodes?.map((a: any) =>
-      array.push({ ...a.user, id: a.id })
-    );
-    return array;
-  };
-
   return (
     <FlatList
       ref={reference}
@@ -109,7 +101,6 @@ const ProgramDetailActionCard: React.FC<Props> = ({
         <View style={{ flexDirection: "row" }}>
           {item?.tag === "Event" ? (
             <ImpactActionCard
-              BackgroundColor={colorProps}
               EventData={item?.action}
               onPressEvent={() => navigateToAction(item)}
             />
@@ -117,25 +108,19 @@ const ProgramDetailActionCard: React.FC<Props> = ({
             <>
               {item?.tag === "care-action" ? (
                 <ProgramRecurringCard
-                  BackgroundColor={colorProps}
-                  TreesData={TreesData}
-                  trackTitle={data?.track?.owner?.displayName}
-                  action={item}
-                  trackName={trackDetail?.name}
-                  onPress={() => navigateToAction(item)}
-                  screenName={"ProgramDetail"}
+                BackgroundColor={colorProps}
+                TreesData={TreesData}
+                trackTitle={data?.track?.owner?.displayName}
+                action={item}
+                trackName={trackDetail?.name}
+                onPress={() => navigateToAction(item)}
+                screenName={"ProgramDetail"}
                 />
               ) : (
                 <ProgramActionCard
-                  BackgroundColor={colorProps}
-                  trackName={trackName}
-                  data={data}
-                  containerStyle={{ width: 277, marginHorizontal: 13 }}
-                  trackTitle={data?.track?.owner?.displayName}
-                  completors={getCompletorUser(item)}
+                  containerStyle={{ width: 273, marginHorizontal: 8 }}
                   action={item?.action}
                   onPress={() => navigateToAction(item)}
-                  screenName={"ProgramDetail"}
                 />
               )}
             </>
