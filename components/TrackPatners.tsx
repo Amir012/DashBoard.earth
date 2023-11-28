@@ -20,6 +20,7 @@ interface Props {
   members: any;
   imageStyle?: any;
   containerStyle?: any
+  Viewstyle:any;
 }
 
 function stringToColor(string: string) {
@@ -39,40 +40,45 @@ function stringToColor(string: string) {
   return color;
 }
 
-const TrackPatners: React.FC<Props> = ({ completors, totalCount, labelStyle, members, imageStyle, containerStyle }) => {
+const TrackPatners: React.FC<Props> = ({ completors, totalCount, labelStyle, members, imageStyle, containerStyle,Viewstyle }) => {
   const language = useRecoilState(LanguageData);
   const moreCompletorsCount = totalCount - 3;
+  function renderCompletor (c:any,i:any){
+    if (!c) return null;
+    return c.profilePicture?.url ? (
+      <Image
+        style={[styles.image, imageStyle, Viewstyle ? { right: i * 20 } : { right: i * 15 }]}
+        key={c?.id}
+        source={{ uri: c.profilePicture?.url }}
+      />
+    ) : (
+      <View
+        key={c.id}
+        style={[
+          styles.image,
+          styles.noAvatar,
+          imageStyle,
+          containerStyle,
+          Viewstyle ? { right: i * 20 } : { right: i * 15 },
+          {
+            backgroundColor: stringToColor(c?.displayName),
+          },
+        ]}
+      >
+        <TitleText style={styles.noAvatarText}>
+          {c?.displayName?.[0]?.toUpperCase()}
+        </TitleText>
+      </View>
+    );
+  }
+  
   return (
     <>
       {completors?.length > 0 ? (
-        <View style={styles.images}>
-          {completors?.slice(0, 4).map((c, i) => {
-            if (!c) return null;
-            return c.profilePicture?.url ? (
-              <Image
-                style={[styles.image, imageStyle, { right: i * 15 }]}
-                key={c?.id}
-                source={{ uri: c.profilePicture?.url }}
-              />
-            ) : (
-              <View
-                key={c.id}
-                style={[
-                  styles.image,
-                  styles.noAvatar,
-                  containerStyle,
-                  {
-                    right: i * 15,
-                    backgroundColor: stringToColor(c?.displayName),
-                  },
-                ]}
-              >
-                <TitleText style={styles.noAvatarText}>
-                  {c?.displayName?.[0]?.toUpperCase()}
-                </TitleText>
-              </View>
-            );
-          })}
+        <View style={Viewstyle ? Viewstyle : styles.images}>
+          {Viewstyle
+            ? [...completors].reverse().slice(0, 4).map((c, i) => renderCompletor(c, i))
+            : completors?.slice(0, 4).map((c, i) => renderCompletor(c, i))}
         </View>
       ) : null}
     </>
