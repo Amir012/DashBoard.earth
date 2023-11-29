@@ -6,7 +6,7 @@ import React, { useEffect, useState } from "react";
 import { View, ImageBackground, Text, StyleSheet } from "react-native";
 
 import { useRecoilValue } from "recoil";
-import { countValue } from "screens/ProgramsDetailView/ProgramRefectorFunction";
+import { countValue_Neighborhood } from "screens/ProgramsDetailView/ProgramRefectorFunction";
 import { analyticsService } from "services/analytics";
 import { LanguageData, LoggedInUserId } from "services/state";
 import { LanguageTranslation } from "utils/LanguageData";
@@ -49,7 +49,7 @@ const NeighborhoodImage = ({ impact, userActionWeek }: {
       />
       <View style={styles.cardContent}>
         <Text style={styles.cardValueText}>
-          {countValue(userActionWeek * impact.impactUnitValue)}
+          {countValue_Neighborhood(userActionWeek * impact.impactUnitValue)}
         </Text>
         <Text style={styles.cardDescriptionText}>
           {impact.description}
