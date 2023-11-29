@@ -1,9 +1,7 @@
 import React, { useEffect, useRef } from "react";
 import { View, Text, TouchableOpacity, ScrollView, Image, Dimensions, TextInput, Keyboard, BackHandler } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { LanguageData, LoggedInUserId } from "services/state";
-import { useRecoilValue } from "recoil";
-
+import { LanguageData, LoggedInUserId, setDefaultTabKey } from "services/state";
+import { useRecoilValue, useSetRecoilState } from "recoil";
 import { styles } from "./styles";
 import { LanguageTranslation } from "utils/LanguageData";
 import Checkbox from "../../../assets/svg/Checkbox.svg";
@@ -43,7 +41,17 @@ const Reward: React.FC<Props> = ({ navigation, route }) => {
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const scrollRef = useRef<ScrollView>(null);
   const textInput = useRef<TextInput>(null);
-  
+  const getDefaultTab = useRecoilValue(setDefaultTabKey);
+  const setDefaultTab = useSetRecoilState(setDefaultTabKey);
+  useEffect(() => {
+    if (getDefaultTab) {
+      setDefaultTab(false);
+      scrollRef.current?.scrollTo({
+        x: 0,
+        animated: true,
+      });
+    }
+  }, [getDefaultTab]);
   useFocusEffect(
     React.useCallback(() => {
       scrollRef.current?.scrollTo({

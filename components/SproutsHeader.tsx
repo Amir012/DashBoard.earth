@@ -1,8 +1,8 @@
 import Typography from "constants/Typography";
 import React, { useEffect } from "react";
 import { Text, StyleSheet, TouchableOpacity, View } from "react-native";
-import { useRecoilValue } from "recoil";
-import { LanguageData, LoggedInUserId } from "services/state";
+import { useRecoilValue, useSetRecoilState } from "recoil";
+import { LanguageData, LoggedInUserId, setDefaultTabKey } from "services/state";
 import Plant from "../assets/svg/PottedPlant.svg";
 import Streak from "../assets/svg/Streak.svg";
 import { LanguageTranslation } from "utils/LanguageData";
@@ -16,7 +16,7 @@ const SproutsHeader = () => {
   const { sproutsCount, currentStreak, updateSprouts } = useSprouts();
   const language = useRecoilValue(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
-  
+  const setDefaultTab = useSetRecoilState(setDefaultTabKey);
   const generateSproutString = (count: number) => {
     if (count === 0) {
       return `${count}`;
@@ -32,6 +32,7 @@ const SproutsHeader = () => {
       event: "clicked_sprouts",
       userId: loggedInUserId,
     });
+    setDefaultTab(true);
     navigation.navigate("Reward");
   };
   
@@ -40,6 +41,7 @@ const SproutsHeader = () => {
       event: "clicked_streaks",
       userId: loggedInUserId,
     });
+    setDefaultTab(true);
     navigation.navigate("Reward");
   }
 
