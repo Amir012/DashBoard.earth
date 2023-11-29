@@ -268,11 +268,9 @@ export const CREATE_USER_SETTINGS_AND_PROFILE_FOR_COMPOST = gql`
 
 
 export const FORGOT_PASWORD = gql`
-  mutation forgotPasswordMutation($email: String!) {
-    forgotPassword(input: { email: $email }) {
-      clientMutationId
-    }
-  }
+mutation forgotPasswordMutation($email: String!) {
+   forgotPassword(email: $email)
+   }
 `;
 export const SEND_EMAIL_VERIFICATION = gql`
   mutation sendVerificationEmailMutation($email: String!) {

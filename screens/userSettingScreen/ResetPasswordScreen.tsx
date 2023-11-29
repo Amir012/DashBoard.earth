@@ -1,5 +1,5 @@
 import React, { useState, useCallback } from 'react';
-import { View, Text, Image, ImageBackground } from 'react-native';
+import { View, Text, Image, ImageBackground, Alert } from 'react-native';
 import { styles } from './styles';
 import { useRecoilValue } from 'recoil';
 import { LanguageData, UserInfo } from 'services/state';
@@ -13,6 +13,7 @@ import { isEmailValid } from 'screens/Auth/helpers';
 import { useMutation } from '@apollo/client';
 import { FORGOT_PASWORD, LoginResponse } from 'modules/Auth';
 import LoadingButton from 'components/LoadinButton';
+import { apiClient2 } from 'services/api';
 
 interface Props {
   navigation: any
@@ -23,7 +24,7 @@ const ResetPasswordScreen: React.FC<Props> = ({ navigation }) => {
   const language = useRecoilValue(LanguageData);
   const [email, setEmail] = useState('');
   const [emailError, setEmailError] = useState<string | undefined>(undefined);
-  const [forgotPassword, { loading }] = useMutation<LoginResponse>(FORGOT_PASWORD);
+  const [forgotPassword, { loading }] = useMutation<LoginResponse>(FORGOT_PASWORD,{ client:apiClient2});
 
   const HandleResetPassword = useCallback(() => {
     if (!isEmailValid(email)) {
@@ -32,9 +33,15 @@ const ResetPasswordScreen: React.FC<Props> = ({ navigation }) => {
     }
     (async () => {
       await forgotPassword({ variables: { email } }).then((res) => {
-        alert('link in email goes to website for pasword update');
-        navigation.goBack();
-      });
+          if(res?.data?.forgotPassword==="EMAIL_NOT_FOUND"){
+            Alert.alert("EMAIL_NOT_FOUND")
+          }
+          else{
+            alert('link in email goes to website for pasword update');
+            navigation.goBack();
+          }
+        });
+
     })();
   }, [email]);
 
