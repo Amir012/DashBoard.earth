@@ -775,7 +775,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
   };
   return (
     <View
-      style={styles.main_container_fork3}
+      style={styles.main_container_CompostHome}
     >
       {loading ? (
         <ActivityIndicator

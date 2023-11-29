@@ -33,6 +33,7 @@ const NeighborhoodImage = ({ impact, userActionWeek }: {
 
     <View style={styles.card}>
       <ImageBackground
+        borderRadius={20}
         onLoadStart={() => {
           setLoading(true);
         }}

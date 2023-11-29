@@ -80,6 +80,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     paddingHorizontal: 40,
+    height:107,
   },
   headerText: {
     textAlign: "center",

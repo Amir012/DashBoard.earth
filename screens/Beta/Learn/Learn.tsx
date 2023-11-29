@@ -49,7 +49,7 @@ const Learn: React.FC<Props> = ({ navigation, route }) => {
   return (
     <SafeAreaView
       style={styles.containerScreen}
-      edges={["top", "left", "right"]}
+      edges={["left", "right"]}
     >
       <View style={styles.container}>
         <View style={styles.refreshStyle}>

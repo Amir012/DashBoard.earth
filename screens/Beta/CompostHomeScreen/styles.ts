@@ -108,6 +108,10 @@ export const styles = StyleSheet.create({
     backgroundColor: Colors.white,
     paddingTop: 30,
   },
+  main_container_CompostHome: {
+    flex: 1,
+    backgroundColor: Colors.white,
+  },
   main_Container: {
     flex: 1,
     backgroundColor: Colors.swapscreen,
