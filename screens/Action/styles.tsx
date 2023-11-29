@@ -21,7 +21,7 @@ export const styles = StyleSheet.create({
     paddingBottom: 14,
     paddingLeft:20,
   },
-  Learn_more:{position:"absolute",width:'100%',top:'84%'},
+  Learn_more:{position:"absolute",width:'100%',top:'82%'},
   InerContainerActionFirst: {
     display: "flex",
     flexDirection: "column",
@@ -133,6 +133,7 @@ export const styles = StyleSheet.create({
   morePathTitle: {
     marginHorizontal: 26,
     marginTop: 13,
+    height:50,
     ...Typography.HeadingSmall,
     color: Colors.primaryGround900,
   },

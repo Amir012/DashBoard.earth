@@ -5,10 +5,11 @@ import Typography from "constants/Typography";
 export const styles = StyleSheet.create({
   //localPartner
   conntainer: {
-    paddingTop: Platform.OS === "android" ? "7%" : "1%",
+    paddingTop: Platform.OS === "android" ? "8%" : "1%",
     backgroundColor: "#FFF",
     flex: 1,
   },
+  header:{height:45,backgroundColor:"white",width:"100%"},
   flatlistoutercontainer: {
     paddingHorizontal: 25,
   },
@@ -92,7 +93,7 @@ export const styles = StyleSheet.create({
     borderWidth:0.5,
     borderRadius: 64,
     justifyContent: "center",
-    marginTop:37,
+    marginTop:27,
     alignSelf:'center',
   },
   titleView: {
@@ -166,6 +167,7 @@ export const styles = StyleSheet.create({
     ...Typography.gilroysemi_28_line33,
     color: Colors.primaryGround900,
     alignSelf:'center',
+    textAlign:'center',
     marginTop: 12,
   },
   headerTitle: {
