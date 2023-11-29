@@ -7,7 +7,6 @@ export const styles = StyleSheet.create({
   containerScreen: {
     flex: 1,
     backgroundColor: Colors.white,
-    paddingTop: 10,
   },
   scrollView: {
     paddingTop: "8%",
