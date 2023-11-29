@@ -37,7 +37,6 @@ import OnboardingWelcome from "screens/OnboardingScreens/OnboardingGetStarted";
 import OnboardingScreenFirst from "screens/OnboardingScreens/OnboardingScreenFirst";
 import OnboardingScreenSecond from "screens/OnboardingScreens/OnboardingScreenSecond";
 import FormDownload from "screens/Profile/FormDownload";
-import LeaderActionScreen from "screens/ProgramLeader/LeaderActionScreen";
 import GardenRegisterScreen from "screens/ActionScreen/YardTreeFlow/GardenRegisterScreen";
 import CommitCareScreen from "screens/ActionScreen/YardTreeFlow/CommitCareScreen";
 import RegisterSuccessScreen from "screens/ActionScreen/components/SuccessScreen";
@@ -60,7 +59,6 @@ import OnboardingCityScreen from "screens/OnboardingScreens/OnboardingCityScreen
 import LAThankYouScreen from "screens/OnboardingScreens/LAThankyouScreen";
 import PathOnboarding from "screens/Paths/PathOnboarding";
 import HomeScren from "screens/HomeScreen/Homescreen";
-import ProgramLeaderActionScreen from "screens/ProgramLeader/ProgramLeaderActionScreen";
 import PledgeShareScreen from "screens/PledgeScreen/PledgeShareScreen";
 import PathPreviewScreen from "screens/Paths/PathPreviewScreen";
 import AppAutoUpdateScreen from "screens/OnboardingScreens/AppAutoUpdateScreen";
@@ -89,16 +87,10 @@ import Colors from "constants/Colors";
 import IndividualPartner from "screens/Partners/IndividualPartner";
 
 const Stack = createStackNavigator();
-const androidWriteKey = "EakT1zQn6Oz2PfaWa04q6ag2qhIy0sAx";
-const iosWriteKey = "xPnNRGz1HPwQGfGM3RP9Rpe7RO4GEnQU";
 
 const RootNavigator = () => {
   const { Segment } = useSegment();
   useEffect(() => {
-    // Segment.initialize({
-    //   androidWriteKey,
-    //   iosWriteKey,
-    // });
     AppState.addEventListener("change", handleChange);
     return () => {
       AppState.removeEventListener("change", handleChange);
@@ -596,23 +588,8 @@ const RootNavigator = () => {
         }}
       />
       <Stack.Screen
-        name="LeaderActionScreen"
-        component={LeaderActionScreen}
-        options={{
-          headerShown: false,
-          gestureEnabled: false,
-        }}
-      />
-      <Stack.Screen
         name="CommitCareScreen"
         component={CommitCareScreen}
-        options={{
-          headerShown: false,
-        }}
-      />
-      <Stack.Screen
-        name="ProgramLeaderActionScreen"
-        component={ProgramLeaderActionScreen}
         options={{
           headerShown: false,
         }}
@@ -644,12 +621,6 @@ const RootNavigator = () => {
         component={WebViewScreen}
         options={{
           headerShown: false,
-          // headerBackTitleVisible: false,
-          // headerTintColor: Colors.mainlyGreen,
-          // headerStyle: {
-          //   backgroundColor: Colors.lightGreen,
-          // },
-          // title: "",
         }}
       />
     </Stack.Navigator>
