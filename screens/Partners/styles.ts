@@ -102,6 +102,7 @@ export const styles = StyleSheet.create({
     justifyContent: "center",
     backgroundColor: Colors.white,
     alignItems: "center",
+    borderWidth:0.5
   },
   Individual_partner_Icon: {
     height: 60,
@@ -181,7 +182,7 @@ export const styles = StyleSheet.create({
   },
   individualDescription: {
     marginTop: 4,
-    paddingHorizontal:35,
+    width:290,
     alignSelf:'center',
   },
   individualTextTitle: {
