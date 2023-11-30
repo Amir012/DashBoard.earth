@@ -1,6 +1,6 @@
 import Colors from "constants/Colors";
 import Typography from "constants/Typography";
-import { Dimensions, Platform, StyleSheet } from "react-native";
+import { Dimensions, StyleSheet } from "react-native";
 let deviceWidth = Dimensions.get("window").width;
 
 export const styles = StyleSheet.create({
@@ -62,9 +62,8 @@ export const styles = StyleSheet.create({
     alignItems: "center",
   },
   actionList: {
-    paddingHorizontal: 15,
+    paddingHorizontal: 12,
     justifyContent:'center',
-    marginBottom: 10 
   },
   Card_container: {
     marginHorizontal: 10,
@@ -167,7 +166,6 @@ export const styles = StyleSheet.create({
   },
   explore: {
     paddingLeft: 20,
-    // fontWeight: "700",
     letterSpacing: 0.02,
     textAlign: "left",
     color: Colors.BottomGreen,
@@ -183,20 +181,20 @@ export const styles = StyleSheet.create({
     flexDirection: "row",
   },
   platormStyle: {
-    paddingRight: Platform.OS === "ios" ? 6 : 10,
-    marginBottom: 11,
+    paddingRight: 10,
+    marginBottom: 8,
   },
   tags: {
-    ...Typography.TagsText,
+    ...Typography.Gilorymed_16_line17,
     borderWidth: 1.5,
-    borderColor: Colors.BottomGreen,
+    borderColor: Colors.boldGreenGround,
     alignSelf: "center",
     color: Colors.black,
     borderRadius: 20,
-    padding: 12,
+    padding:12
   },
   selectedtags: {
-    ...Typography.TagsText,
+    ...Typography.Gilorymed_16_line17,
     backgroundColor: Colors.waterGreen,
     padding: 14,
     borderRadius: 20,

@@ -35,7 +35,7 @@ const PostCompostMessage = ({}) => {
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <Text style={styles.headerText}>
+        <Text style={styles.headerText} numberOfLines={2}>
           {LanguageTranslation("HOME_HEADER_AFTER_LOGGING", language)}
         </Text>
       </View>
