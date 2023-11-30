@@ -13,6 +13,7 @@ export const styles = StyleSheet.create({
     paddingTop: Platform?.OS === "android" ? "9%" : 15,
   },
   box_track_title:{
+    paddingHorizontal:16,
     ...Typography.giloryBold_21_line_22,
     textAlign:'center',
     color:Colors.primaryGround900,
@@ -33,6 +34,7 @@ export const styles = StyleSheet.create({
   },
   ImpactAction:{
     textAlign:'center',
+    paddingHorizontal:20,
     color:Colors.primaryGround900,
     textTransform:"uppercase",
     letterSpacing:0.24,
@@ -137,7 +139,7 @@ export const styles = StyleSheet.create({
     flex: 1,
   },
   containerView: {
-    backgroundColor: Colors.white,
+    backgroundColor:Colors.white,
     flex: 1,
   },
   ImageBackground: {
@@ -226,7 +228,7 @@ export const styles = StyleSheet.create({
     borderRadius:18,
     backgroundColor:Colors.partner_tab_color_white,
     shadowColor: "#000",
-    elevation: 8,
+    elevation: 2,
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.2,
     shadowRadius: 10,
