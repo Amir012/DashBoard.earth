@@ -121,7 +121,6 @@ export const styles = StyleSheet.create({
     borderRadius:11,
     backgroundColor:Colors.partner_tab_color_white,
     marginTop: 21,
-    marginBottom:20,
   },
   morePathMainContainer_2: {
     alignSelf:'center',

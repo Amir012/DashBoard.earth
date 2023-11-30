@@ -144,7 +144,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
           (item: any) => item?.actionId == ParamsList?.actionId
         );
         if (TrackactionIdData) {
-          navigation.navigate("ActionScreen", {
+          navigation.navigate("ActionScreenNew", {
             trackTitle: TrackactionIdData?.track?.name,
             id: ParamsList?.actionId,
             trackId: TrackactionIdData?.trackId,
@@ -415,7 +415,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
                           renderIndicator={() => (
                             <ActivityIndicator color={Colors.warmNaturalType} />
                           )}
-                          imageStyle={{height:40,width:40,marginLeft: 22,}}
+                          imageStyle={{height:40,width:40}}
                           borderRadius={100}
                           style={styles.animatedImage}
                           source={{
@@ -437,7 +437,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
                 </Text>
                 <Text
                   style={[styles.titleText, Typography.gilroy_semibold_32_38]}
-                  numberOfLines={2}
+                  numberOfLines={3}
                 >
                   {trackDetail?.localeStrings?.name}
                 </Text>
@@ -478,8 +478,8 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
                 {impactDataArray?.length > 0 ? (
                   <>
                     <View style={styles.infoView}>
-                    <Text style={styles.box_track_title}>{trackDetail?.localeStrings?.name}</Text>
-                      <Text style={styles.ImpactAction}>{LanguageTranslation("IMPACT_FROM_ACTIONS",language)||"qualifying info dolor sit amet"}</Text>    
+                    <Text style={styles.box_track_title} numberOfLines={1}>{trackDetail?.localeStrings?.name}</Text>
+                      <Text style={styles.ImpactAction} numberOfLines={1}>{LanguageTranslation("IMPACT_FROM_ACTIONS",language)}kasdkaj</Text>    
                       <FlatList
                         horizontal={true}
                         bounces={false}
@@ -516,7 +516,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
               {completeActionsData?.length > 0 && (
                 <View
                   style={{
-                    backgroundColor: Colors.white,
+                    backgroundColor: "#FFF",
                     marginTop: impactDataArray?.length > 0 ? 21 : 42,
                     marginBottom:18,
                   }}
