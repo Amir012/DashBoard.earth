@@ -479,7 +479,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
                   <>
                     <View style={styles.infoView}>
                     <Text style={styles.box_track_title} numberOfLines={1}>{trackDetail?.localeStrings?.name}</Text>
-                      <Text style={styles.ImpactAction} numberOfLines={1}>{LanguageTranslation("IMPACT_FROM_ACTIONS",language)}kasdkaj</Text>    
+                      <Text style={styles.ImpactAction} numberOfLines={1}>{LanguageTranslation("IMPACT_FROM_ACTIONS",language)}</Text>    
                       <FlatList
                         horizontal={true}
                         bounces={false}
