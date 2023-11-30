@@ -210,20 +210,6 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
     return (
       <View>
         <View style={{ marginTop: 8 }}>
-          <TouchableOpacity
-            style={styles.backButton}
-            onPress={() => {
-              if (!route?.params?.hasOwnProperty("path")) {
-                navigation.navigate("Partners", {
-                  screen: "LocalPartners",
-                });
-              } else {
-                navigation.goBack();
-              }
-            }}
-          >
-            <BackWhite />
-          </TouchableOpacity>
           {trackData?.organizationProfile?.organization?.profilePicture?.url ? (
             <ProgressImage
               renderIndicator={() => (
@@ -280,11 +266,28 @@ const ListEmpty = () => {
 
   return (
     <SafeAreaView style={styles.conntainer}>
+       <View style={styles.header}>
+         <TouchableOpacity
+            style={styles.backButton}
+            onPress={() => {
+              if (!route?.params?.hasOwnProperty("path")) {
+                navigation.navigate("Partners", {
+                  screen: "LocalPartners",
+                });
+              } else {
+                navigation.goBack();
+              }
+            }}
+          >
+            <BackWhite />
+          </TouchableOpacity>
+          </View>
       <ScrollView
         showsVerticalScrollIndicator={false}
         bounces={false}
         contentContainerStyle={{ flexGrow: 1 }}
       >
+       
         {loadingTrack && trackLoading ? (
           <ActivityIndicator
             style={[{ height: "100%" }]}

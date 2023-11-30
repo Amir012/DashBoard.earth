@@ -63,11 +63,12 @@ export const styles = StyleSheet.create({
     borderRadius: 80 / 2,
   },
   animatedImage: {
-    width: 64,
-    height: 64,
+    width: 40,
+    height: 40,
     borderRadius: 100,
     alignSelf: "flex-start",
     resizeMode: "cover",
+    borderWidth:0.5,
   },
   dataText: {
     color: Colors.warmNaturalType,

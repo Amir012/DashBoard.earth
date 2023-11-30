@@ -138,20 +138,6 @@ const Morepathdummy: React.FC<Props> = ({
                     totalCount={item?.userTracks?.totalCount ?? 0}
                   />
                 </View>
-                <View style={{paddingHorizontal:24}}>
-                <WhoCompleted
-                  labelStyle={[
-                    {
-                      color: Colors.primaryGround900,
-                      textTransform: "capitalize",
-                    },
-                    Typography.forget_passoword,
-                  ]}
-                  completors={getPartnerUser(item, "WhoCompleted")}
-                  members
-                  totalCount={item?.userTracks?.totalCount ?? 0}
-                />
-                </View>
               </View>
 
               <Text numberOfLines={2} style={styles.morePathTitle}>
