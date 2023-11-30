@@ -17,23 +17,27 @@ export const styles = StyleSheet.create({
      paddingBottom: 14,
      paddingHorizontal:0
   },
+  heading_text:{
+    paddingVertical:7,
+    paddingHorizontal:20,
+    ...Typography.giloryExtraBold_24_line17,
+    color:Colors.primaryGround900
+  },
   Track_Container:{
-    paddingBottom: 14,
+    paddingBottom: 24,
     paddingLeft:20,
   },
   Learn_more:{position:"absolute",width:'100%',top:'84%'},
   InerContainerActionFirst: {
     display: "flex",
     flexDirection: "column",
-    paddingVertical: 13,
-    paddingLeft: 24,
+    marginTop: 24,
+    paddingLeft: 20,
   },
   Sction: {
     display: "flex",
-    flexDirection: "row",
     justifyContent: "space-between",
-    marginTop: 30,
-    paddingLeft: 24,
+    paddingLeft: 20,
   },
   emptylisttext: {
     ...Typography.BodyregularEmptyState,
@@ -62,8 +66,17 @@ export const styles = StyleSheet.create({
   actions: {
     paddingBottom: 8,
     ...Typography.HomeScreen_heading,
-    // fontFamily:'Lato',
     color: Colors.BottomGreen,
+  },
+  actions_title: {
+    paddingTop:10,
+    paddingBottom: 8,
+    ...Typography.giloryExtraBold_24_line17,
+    color: Colors.primaryGround900,
+  },
+  action_description:{
+    ...Typography.gilorymedium_16_line_20,
+    
   },
   seeall: {
     color: Colors.BottomGreen,
@@ -104,7 +117,7 @@ export const styles = StyleSheet.create({
   morePathMainContainer: {
     alignSelf:'center',
     width: '85%',
-    height:314,
+    height:342,
     borderRadius:11,
     backgroundColor:Colors.partner_tab_color_white,
     marginTop: 21,
@@ -114,7 +127,7 @@ export const styles = StyleSheet.create({
     alignSelf:'center',
     width: 311,
     borderRadius:11,
-    height:314,
+    height:330,
     backgroundColor:Colors.partner_tab_color_white,
     marginTop: 12,
     marginRight:16,

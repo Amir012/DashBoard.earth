@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { View, Text, ScrollView } from "react-native";
+import { View, Text, ScrollView, Image, TouchableOpacity } from "react-native";
 import { styles } from "../Action/styles";
 import Modal from "react-native-modal";
 import { useLazyQuery } from "@apollo/client";
@@ -241,18 +241,22 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
           style={{ flexGrow: 1 }}
           showsVerticalScrollIndicator={false}
         >
-          <View>
+          <View style={{paddingTop:18}}>
+            <Text style={styles.heading_text}>What Interests you?</Text>
             <TagsComponent
               onPress={DataTags}
               dataTagsList={dataTagsList}
               navigation={navigation}
             />
           </View>
+          <TouchableOpacity style={{marginHorizontal:16}} onPress={()=>{navigation.navigate("Learn")}}>
+          <Image source={require('../../assets/images/Explore_learn_more.png')} style={{width:'100%',height:205,borderRadius:10}}/>
+          </TouchableOpacity>
           <View style={styles.InerContainerActionFirst}>
-            <Text style={styles.actions}>
+            <Text style={styles.actions_title}>
               {LanguageTranslation("ACTIONS_ACTIONS", language)}
             </Text>
-            <Text>
+            <Text style={styles.action_description}>
               {LanguageTranslation("ACTIONS_ACTIONS_DESCRIPTION", language)}
             </Text>
           </View>
@@ -262,25 +266,21 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
             tracksList={actionList}
             navigation={navigation}
             screen={"ActionFirstScreen"}
-
+          
           />
-          <ProgramDetailActionCard
-            // reference={ref}
-            trackName={actionList?.localeStrings?.name}
+        <ProgramDetailActionCard
             navigation={navigation}
-            trackDetail={actionList}
-            data={data}
-            setInRecoil={setObjectList}
+            data={actionList}
             TreesData={actionList}
           />
           <View style={styles.Sction}>
-            <Text style={styles.actions}>
+            <Text style={styles.actions_title}>
               {LanguageTranslation("ACTIONS_PATHS", language)}
             </Text>
-          </View>
-          <Text style={styles.details}>
+            <Text style={styles.action_description}>
             {LanguageTranslation("ACTIONS_PATHS_DESCRIPTION", language)}
           </Text>
+          </View>
           <MorePathdummy
             setTrackExist={setTrackExist}
             allTracksLoading={loadingState()}

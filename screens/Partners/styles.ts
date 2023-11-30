@@ -166,6 +166,7 @@ export const styles = StyleSheet.create({
     ...Typography.gilroysemi_28_line33,
     color: Colors.primaryGround900,
     alignSelf:'center',
+    textAlign:'center',
     marginTop: 12,
   },
   headerTitle: {

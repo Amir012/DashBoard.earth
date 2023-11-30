@@ -12,7 +12,7 @@ import CompostMoreInfo from 'screens/ImpactScreens/CompostMoreInfo';
 import DefaultCongratsScreen from 'screens/defaultScreen/defaultCongratsScreen';
 import GreatJobOverlay from 'screens/defaultScreen/GreatJobOverlay';
 import ActionFirstScreen from 'screens/Action/ActionFirstScreen';
-
+import Learn from 'screens/Beta/Learn/Learn';
 const ActionsStack = createStackNavigator<ActionsTabParamList>();
 
 function ActionsNavigator({ navigation, route, ...others }) {
@@ -110,6 +110,13 @@ function ActionsNavigator({ navigation, route, ...others }) {
           headerShown: false,
           cardStyleInterpolator: CardStyleInterpolators.forVerticalIOS,
         })}
+      />
+       <ActionsStack.Screen
+        name="Learn"
+        component={Learn}
+        options={{
+          headerShown: false,
+        }}
       />
       <ActionsStack.Screen
         name='ActionScreen'
