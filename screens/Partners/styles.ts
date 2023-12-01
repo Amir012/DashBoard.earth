@@ -6,10 +6,10 @@ export const styles = StyleSheet.create({
   //localPartner
   conntainer: {
     paddingTop: Platform.OS === "android" ? "8%" : "1%",
-    backgroundColor: "#FFF",
+    backgroundColor:Colors.fff_white,
     flex: 1,
   },
-  header:{height:45,backgroundColor:"white",width:"100%"},
+  header:{height:45,backgroundColor:Colors.white,width:"100%"},
   flatlistoutercontainer: {
     paddingHorizontal: 25,
   },

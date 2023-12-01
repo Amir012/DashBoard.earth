@@ -190,14 +190,18 @@ export const styles = StyleSheet.create({
     borderColor: Colors.boldGreenGround,
     alignSelf: "center",
     color: Colors.black,
-    borderRadius: 20,
-    padding:12
+    borderRadius: 18,
+    paddingTop: 8,
+    paddingBottom:8,
+    paddingHorizontal:12,
   },
   selectedtags: {
     ...Typography.Gilorymed_16_line17,
     backgroundColor: Colors.waterGreen,
-    padding: 14,
-    borderRadius: 20,
+    borderRadius: 18,
+    paddingTop: 9,
+    paddingBottom:9,
+    paddingHorizontal:12,
     overflow: "hidden",
   },
   socialImg: {

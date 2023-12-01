@@ -516,7 +516,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
               {completeActionsData?.length > 0 && (
                 <View
                   style={{
-                    backgroundColor: "#FFF",
+                    backgroundColor: Colors.fff_white,
                     marginTop: impactDataArray?.length > 0 ? 21 : 42,
                     marginBottom:18,
                   }}

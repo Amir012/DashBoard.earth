@@ -35,11 +35,11 @@ export const styles = StyleSheet.create({
   previewMain: {
     paddingTop: Platform.OS === "android" ? "7%" : "1%",
     flex: 1,
-    backgroundColor:Colors.new_screen_white,
+    backgroundColor:Colors.fff_white,
   },
   previewScroll: {
     flexGrow: 1,
-    backgroundColor: Colors.new_screen_white
+    backgroundColor: Colors.fff_white
   },
   previewHeaderImage: {
     height: 220,

@@ -2,7 +2,7 @@ import Colors from "constants/Colors";
 import Typography from "constants/Typography";
 import { color } from "native-base/lib/typescript/theme/styled-system";
 // import typography from "native-base/lib/typescript/theme/base/typography";
-import { Dimensions, StyleSheet } from "react-native";
+import { Dimensions, Platform, StyleSheet } from "react-native";
 let deviceWidth = Dimensions.get("window").width;
 export const styles = StyleSheet.create({
   emptyListView: {
@@ -13,10 +13,27 @@ export const styles = StyleSheet.create({
     padding: 35,
     alignSelf: "center",
   },
+  gradient: {
+    position: 'absolute',
+    width: '100%',
+    bottom: 0,
+    alignContent:'center',
+    alignItems: "center",
+    paddingVertical:15,
+    borderBottomRightRadius:10,
+    borderBottomLeftRadius:10
+  },
+  explore_image_text:{
+    paddingHorizontal:20,
+    color:Colors.fff_white,
+    textDecorationLine:'underline',
+    ...Typography.giloryBold_18_line17,
+  },
   track_container_2:{
      paddingBottom: 14,
      paddingHorizontal:0
   },
+  explore_image:{ width: "100%", height: 205, borderRadius: 10 },
   heading_text:{
     paddingVertical:7,
     paddingHorizontal:20,
@@ -76,7 +93,7 @@ export const styles = StyleSheet.create({
   },
   action_description:{
     ...Typography.gilorymedium_16_line_20,
-    
+    paddingRight:8,
   },
   seeall: {
     color: Colors.BottomGreen,

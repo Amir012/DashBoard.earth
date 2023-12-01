@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
-import { View, Text, ScrollView, Image, TouchableOpacity } from "react-native";
+import { View, Text, ScrollView, ImageBackground } from "react-native";
+import { TouchableOpacity } from "react-native-gesture-handler";
 import { styles } from "../Action/styles";
 import Modal from "react-native-modal";
 import { useLazyQuery } from "@apollo/client";
@@ -29,6 +30,8 @@ import Button from "components/Button";
 import DefaultUserModal from "components/DefaultUserModal";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import ProgramDetailActionCard from "screens/ProgramsDetailView/components/ProgramDetailActionCard";
+import { LinearGradient } from "expo-linear-gradient";
+import Colors from "constants/Colors";
 interface Props {
   navigation: any;
   route: any;
@@ -43,7 +46,6 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
   const [dataTagsList, setDataTagsList] = useState<any>([]);
   const setMemberShipSource = useSetRecoilState(MemberShipSource);
   const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
-
 
   const [trackExist, setTrackExist] = useState(false);
   const [meTabModal, setmeTabModal] = useState(false);
@@ -241,16 +243,45 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
           style={{ flexGrow: 1 }}
           showsVerticalScrollIndicator={false}
         >
-          <View style={{paddingTop:18}}>
-            <Text style={styles.heading_text}>What Interests you?</Text>
+          <View style={{ paddingTop: 18 }}>
+            <Text style={styles.heading_text}>
+              {LanguageTranslation("ACTIONS_INTREST_HEADER", language)}
+            </Text>
             <TagsComponent
               onPress={DataTags}
               dataTagsList={dataTagsList}
               navigation={navigation}
             />
           </View>
-          <TouchableOpacity style={{marginHorizontal:16}} onPress={()=>{navigation.navigate("Learn")}}>
-          <Image source={require('../../assets/images/Explore_learn_more.png')} style={{width:'100%',height:205,borderRadius:10}}/>
+
+          <TouchableOpacity
+            style={{ marginHorizontal: 16 }}
+            onPress={() => {
+              navigation.navigate("Learn");
+            }}
+          >
+            <ImageBackground
+              source={require("../../assets/images/Explore_learn_more.png")}
+              style={styles.explore_image}
+              style={{ height: 205 }}
+              resizeMode="cover"
+              borderRadius={10}
+            >
+              <LinearGradient
+                style={styles.gradient}
+                locations={[0, 0.7]}
+                colors={[
+                  Colors.explore_tab_linear_action_color2,
+                  Colors.explore_tab_linear_action_color,
+                ]}
+                start={{ x: 0, y: 1 }}
+                end={{ x: 1, y: 0.5 }}
+              >
+                <Text style={styles.explore_image_text} numberOfLines={1}>
+                  {LanguageTranslation("ACTIONS_ACTIONS", language)}
+                </Text>
+              </LinearGradient>
+            </ImageBackground>
           </TouchableOpacity>
           <View style={styles.InerContainerActionFirst}>
             <Text style={styles.actions_title}>
@@ -266,9 +297,8 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
             tracksList={actionList}
             navigation={navigation}
             screen={"ActionFirstScreen"}
-          
           />
-        <ProgramDetailActionCard
+          <ProgramDetailActionCard
             navigation={navigation}
             data={actionList}
             TreesData={actionList}
@@ -278,8 +308,8 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
               {LanguageTranslation("ACTIONS_PATHS", language)}
             </Text>
             <Text style={styles.action_description}>
-            {LanguageTranslation("ACTIONS_PATHS_DESCRIPTION", language)}
-          </Text>
+              {LanguageTranslation("ACTIONS_PATHS_DESCRIPTION", language)}
+            </Text>
           </View>
           <MorePathdummy
             setTrackExist={setTrackExist}
