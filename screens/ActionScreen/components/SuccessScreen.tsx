@@ -31,7 +31,7 @@ const RegisterSuccessScreen: React.FC<Props> = ({ navigation, route }) => {
       navigation.navigate("ActionScreenNew",{id:actionId})
     }
     else {
-      navigation.navigate('ActionScreen', { id: actionId });
+      navigation.navigate('ActionScreenNew', { id: actionId });
     }
   };
   return (

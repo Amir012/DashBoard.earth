@@ -383,7 +383,7 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
                 setFromYouTab(false);
                 navigation.navigate('TreeActionScreen', { id: actionId });
               } else {
-                navigation.navigate('ActionScreen', { id: actionId });
+                navigation.navigate('ActionScreenNew', { id: actionId });
               }
             } else {
               navigation.replace('RegisterSuccessScreen', {
@@ -397,7 +397,7 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
               setFromYouTab(false);
               navigation.navigate('TreeActionScreen', { id: actionId });
             } else {
-              navigation.navigate('ActionScreen', { id: actionId });
+              navigation.navigate('ActionScreenNew', { id: actionId });
             }
           }
         })
@@ -433,7 +433,7 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
                 setFromYouTab(false);
                 navigation.navigate('TreeActionScreen', { id: actionId });
               } else {
-                navigation.navigate('ActionScreen', { id: actionId });
+                navigation.navigate('ActionScreenNew', { id: actionId });
               }
             } else {
               navigation.replace('RegisterSuccessScreen', {
@@ -447,7 +447,7 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
               setFromYouTab(false);
               navigation.navigate('TreeActionScreen', { id: actionId });
             } else {
-              navigation.navigate('ActionScreen', { id: actionId });
+              navigation.navigate('ActionScreenNew', { id: actionId });
             }
           }
         })

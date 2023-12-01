@@ -54,7 +54,7 @@ const TreeListComponent: React.FC<Props> = ({
       global.previous_screen = "action_tab";
     }
     setActionDetailOpen(false);
-    navigation.navigate("ActionScreen", {
+    navigation.navigate("ActionScreenNew", {
       trackId: item?.trackId || item?.trackId,
       id: item?.action?.id || item?.actionId,
       screen: home,
@@ -91,7 +91,7 @@ const TreeListComponent: React.FC<Props> = ({
               )}
               labelStyle={styles.ActionExplorebtn}
               onPress={() => {
-                navigation.navigate("ActionFirstScreen");
+                navigation.navigate("ActionScreenNew");
               }}
             />
           </View>
