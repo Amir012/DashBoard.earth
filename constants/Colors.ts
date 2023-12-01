@@ -9,7 +9,7 @@ export default {
   singUpBackgroud2: "#4F6F6D",
   stepCheckboxInactive: "#5C6A6A",
   stepCheckboxInactiveBorder: "#677B7B",
-  new_screen_white:'#FFF',
+  fff_white:'#FFF',
   hint: "#CCE5E4",
   secondary: "#1E2D2C",
   partner_tab_color_white:"#F6F7F7",

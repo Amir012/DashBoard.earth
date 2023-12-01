@@ -25,7 +25,7 @@ export const styles = StyleSheet.create({
   },
   explore_image_text:{
     paddingHorizontal:20,
-    color:Colors.new_screen_white,
+    color:Colors.fff_white,
     textDecorationLine:'underline',
     ...Typography.giloryBold_18_line17,
   },

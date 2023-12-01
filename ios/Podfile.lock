@@ -19,12 +19,12 @@ PODS:
     - CustomerIOMessagingPush-DashboardEarth (= 2.8.5-modified)
   - CustomerIO-DashboardEarth/Tracking (2.8.5-modified):
     - CustomerIOTracking-DashboardEarth (= 2.8.5-modified)
-  - customerio-reactnative (3.2.1-modified):
+  - customerio-reactnative (3.2.2-modified):
     - CustomerIO-DashboardEarth/MessagingInApp (= 2.8.5-modified)
     - CustomerIO-DashboardEarth/Tracking (= 2.8.5-modified)
-    - customerio-reactnative/nopush (= 3.2.1-modified)
+    - customerio-reactnative/nopush (= 3.2.2-modified)
     - React-Core
-  - customerio-reactnative/nopush (3.2.1-modified):
+  - customerio-reactnative/nopush (3.2.2-modified):
     - CustomerIO-DashboardEarth/MessagingInApp (= 2.8.5-modified)
     - CustomerIO-DashboardEarth/MessagingPush (= 2.8.5-modified)
     - CustomerIO-DashboardEarth/Tracking (= 2.8.5-modified)
@@ -919,7 +919,7 @@ SPEC CHECKSUMS:
   boost: a7c83b31436843459a1961bfd74b96033dc77234
   BranchSDK: cb046c2714b03e573484ce9e349e2ddbad7016e8
   CustomerIO-DashboardEarth: a3c2f9c562f7833b9f14a629cdf4d5a43627d780
-  customerio-reactnative: 7ae9f88c436fd2ba51c0e2b658204d53c24f0a88
+  customerio-reactnative: 58ef58b426376371f2ff41e8cd40dd73e2293f3d
   CustomerIOCommon-DashboardEarth: 9782c9223a9d41c146b6da8bb51ba3dbc99fde47
   CustomerIOMessagingInApp-DashboardEarth: e6f45c21d8c432eced9285ced7176ff5bacec7e8
   CustomerIOMessagingPush-DashboardEarth: 3d39d97a1a638b1e1da49ece62d6ec2e46726d6d
@@ -1034,4 +1034,4 @@ SPEC CHECKSUMS:
 
 PODFILE CHECKSUM: 49fe73faa7c07fde1cfed420d5cbaab4e8c652b1
 
-COCOAPODS: 1.14.2
+COCOAPODS: 1.12.1

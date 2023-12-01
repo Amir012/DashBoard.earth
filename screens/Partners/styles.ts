@@ -6,7 +6,7 @@ export const styles = StyleSheet.create({
   //localPartner
   conntainer: {
     paddingTop: Platform.OS === "android" ? "8%" : "1%",
-    backgroundColor:Colors.new_screen_white,
+    backgroundColor:Colors.fff_white,
     flex: 1,
   },
   header:{height:45,backgroundColor:Colors.white,width:"100%"},
