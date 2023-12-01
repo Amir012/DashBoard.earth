@@ -22,6 +22,8 @@ export default {
   gradient_color_1:"#399E7F",
   gradient_search_field:"#1977F37D",
   login_gradient:'#6FA995D1',
+  explore_tab_linear_action_color:"#5FD9AC90",
+  explore_tab_linear_action_color2:"#456E64",
   Compost_color_gradient:"#2F586A17",
   login_gradient_2:'#6FB1EF',
   get_started_gradient_1:"#078F66",

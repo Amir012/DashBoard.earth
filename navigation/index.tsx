@@ -656,10 +656,10 @@ const Navigation = ({ colorScheme }: { colorScheme: ColorSchemeName }) => {
 };
 
 const styles = StyleSheet.create({
-  headerBackground: { flex: 1, backgroundColor: "#fff" },
+  headerBackground: { flex: 1, backgroundColor: Colors.new_screen_white },
   headerTitle: {
     width: "100%",
-    backgroundColor: "#fff",
+    backgroundColor: Colors.new_screen_white,
   },
 });
 
