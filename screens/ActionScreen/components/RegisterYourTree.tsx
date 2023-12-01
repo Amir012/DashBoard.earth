@@ -183,7 +183,7 @@ const RegisterYourTree: React.FC<Props> = ({ navigation, route }) => {
         INCOMPLETE_USER_ACTIONS,
       ],
     }).then((response) => {
-      navigation.navigate('ActionScreen', { id: actionId });
+      navigation.navigate('ActionScreenNew', { id: actionId });
     });
   };
 

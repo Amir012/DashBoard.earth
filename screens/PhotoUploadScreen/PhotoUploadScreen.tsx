@@ -144,7 +144,7 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
     setLoading(true);
     let treeIdIs: any = null;
     if (!trackId) {
-      handlePress(treeIdIs);
+            handlePress(treeIdIs);
     } else {
       await createTree({
         variables: {
@@ -423,7 +423,7 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
                 objectId: treeIdIs,
               });
             } else {
-              navigation.navigate("ActionScreen", {
+              navigation.navigate("ActionScreenNew", {
                 id: actionId,
                 objectId: treeIdIs,
               });
@@ -501,7 +501,7 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
                 navigation.navigate("ActionScreenNew", { id: actionId });
                 return;
               }
-              navigation.navigate("ActionScreen", { id: actionId });
+              navigation.navigate("ActionScreenNew", { id: actionId });
             }
           }
         })

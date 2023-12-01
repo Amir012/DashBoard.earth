@@ -118,20 +118,6 @@ function ActionsNavigator({ navigation, route, ...others }) {
           headerShown: false,
         }}
       />
-      <ActionsStack.Screen
-        name='ActionScreen'
-        component={ActionScreen}
-        options={() => ({
-          headerShown: false,
-        })}
-      />
-      <ActionsStack.Screen
-        name='HomeActionScreen'
-        component={ActionScreen}
-        options={() => ({
-          headerShown: false,
-        })}
-      />
     </ActionsStack.Navigator>
   );
 }

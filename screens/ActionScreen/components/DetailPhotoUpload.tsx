@@ -91,7 +91,7 @@ const DetailPhotoUpload: React.FC<Props> = ({ navigation, route }) => {
       if (fromYouTab) {
         navigation.navigate("TreeActionScreen", { id: actionId });
       } else {
-        navigation.navigate("ActionScreen", { id: actionId });
+        navigation.navigate("ActionScreenNew", { id: actionId });
       }
     } else {
       navigation.goBack();

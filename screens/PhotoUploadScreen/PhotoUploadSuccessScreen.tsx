@@ -43,7 +43,7 @@ const PhotoUploadSuccessScreen: React.FC<Props> = ({ navigation, route }) => {
               navigation.navigate("ActionScreenNew", { id: route?.params?.id });
               return;
             }
-            navigation.navigate('ActionScreen', { id: route?.params?.id })}}
+            navigation.navigate('ActionScreenNew', { id: route?.params?.id })}}
         />
       </ScrollView>
     </SafeAreaView>
