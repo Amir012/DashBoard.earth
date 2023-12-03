@@ -23,6 +23,17 @@ export const styles = StyleSheet.create({
     borderBottomRightRadius:10,
     borderBottomLeftRadius:10
   },
+  gradientforpathcard: {
+    position: 'absolute',
+    width: '100%',
+    // bottom: 0,
+    height:106,
+    alignContent:'center',
+    alignItems: "center",
+    paddingVertical:15,
+    borderTopLeftRadius:11,
+    borderTopRightRadius:11
+  },
   explore_image_text:{
     paddingHorizontal:20,
     color:Colors.fff_white,
@@ -44,7 +55,7 @@ export const styles = StyleSheet.create({
     paddingBottom: 24,
     paddingLeft:20,
   },
-  Learn_more:{position:"absolute",width:'100%',top:'82%'},
+  Learn_more:{position:"absolute",width:'100%',top:'85%'},
   InerContainerActionFirst: {
     display: "flex",
     flexDirection: "column",
@@ -134,7 +145,7 @@ export const styles = StyleSheet.create({
   morePathMainContainer: {
     alignSelf:'center',
     width: '85%',
-    height:342,
+    height:330,
     borderRadius:11,
     backgroundColor:Colors.partner_tab_color_white,
     marginTop: 21,
@@ -162,7 +173,6 @@ export const styles = StyleSheet.create({
   morePathTitle: {
     marginHorizontal: 26,
     marginTop: 13,
-    height:50,
     ...Typography.HeadingSmall,
     color: Colors.primaryGround900,
   },
@@ -177,7 +187,7 @@ export const styles = StyleSheet.create({
     ...Typography.Gilorymed_16_line17,
     marginHorizontal: 26,
     color: Colors.primaryGround900,
-    marginTop: 5,
+    marginTop: 10,
     marginBottom: 15,
   },
   morePathBtn: {

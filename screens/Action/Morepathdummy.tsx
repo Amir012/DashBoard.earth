@@ -17,6 +17,7 @@ import Typography from "constants/Typography";
 import { GET_USER_JOINED_TRACKS } from "modules/Program";
 import { useQuery } from "@apollo/client";
 import global from "services/global";
+import { LinearGradient } from "expo-linear-gradient";
 
 interface Props {
   navigation: any;
@@ -50,7 +51,7 @@ const Morepathdummy: React.FC<Props> = ({
         userJoinedData?.userTracks?.nodes?.map((item: any) => item?.trackId)
       ),
     ];
-   
+
     if(screen){
       global.navigation_tap = screen;
     }
@@ -97,66 +98,75 @@ const Morepathdummy: React.FC<Props> = ({
         />
       ) : (
         <FlatList
-        horizontal={screen?true:false}
-        data={actionList|| []}
-        bounces={false}
-        ListHeaderComponent={header}
-        ListEmptyComponent={empty}
-        contentContainerStyle={screen?styles.Track_Container:styles.track_container_2}
-        keyExtractor={(item: { id: string }) => item?.id}
-        showsVerticalScrollIndicator={false}
-        showsHorizontalScrollIndicator={false}
-        renderItem={({ item }: any) => (
-          <TouchableOpacity
-            onPress={() => handleNavigation(item)}
-            style={screen?[styles.morePathMainContainer_2]:[styles.morePathMainContainer,]}
-          >
-            <View style={styles.morePathSubContainer}>
-              <View>
-                <ProgressImage
-                  renderIndicator={() => (
-                    <ActivityIndicator color={Colors.primaryGround900} />
-                  )}
-                  style={styles.morePathImage}
-                  source={{ uri: item?.photo?.url }}
-                  borderTopLeftRadius={11}
-                  borderTopRightRadius={11}
+          horizontal={screen?true:false}
+          data={actionList|| []}
+          bounces={false}
+          ListHeaderComponent={header}
+          ListEmptyComponent={empty}
+          contentContainerStyle={
+            screen ? styles.Track_Container : styles.track_container_2
+          }
+          keyExtractor={(item: { id: string }) => item?.id}
+          showsVerticalScrollIndicator={false}
+          showsHorizontalScrollIndicator={false}
+          renderItem={({ item }: any) => (
+            <TouchableOpacity
+              onPress={() => handleNavigation(item)}
+              style={screen?[styles.morePathMainContainer_2]:[styles.morePathMainContainer,]}
+            >
+              <View style={styles.morePathSubContainer}>
+                <View>
+                  <ProgressImage
+                    renderIndicator={() => (
+                      <ActivityIndicator color={Colors.primaryGround900} />
+                    )}
+                    style={styles.morePathImage}
+                    source={{ uri: item?.photo?.url }}
+                    borderTopLeftRadius={11}
+                    borderTopRightRadius={11}
+                  />
+                  <LinearGradient
+                    style={styles.gradientforpathcard}
+                    locations={[0, 1]}
+                    colors={["#0c0c0b", "#00000020"]}
+                    start={{ x: 0, y: 0 }}
+                    end={{ x: 0, y: 1 }}
+                  ></LinearGradient>
+                </View>
+                <View style={{ flexDirection: "column" }}>
+                  <View>
+                    <TrackPatners
+                      labelStyle={[
+                        {
+                          color: Colors.boldBlue,
+                          textTransform: "capitalize",
+                        },
+                        Typography.memberText,
+                      ]}
+                      completors={getPartnerUser(item, "TrackPatners")}
+                      members
+                      totalCount={item?.userTracks?.totalCount ?? 0}
+                    />
+                  </View>
+                </View>
+                
+                <Text numberOfLines={2} style={styles.morePathTitle}>
+                  {item?.name}
+                </Text>
+                <Text style={styles.morePathDescription} numberOfLines={2}>
+                  {item?.localeStrings?.description}
+                </Text>
+              </View>
+              <View style={styles.Learn_more}>
+                <Button
+                  onPress={() => handleNavigation(item)}
+                  style={styles.morePathBtn}
+                  label={LanguageTranslation("Learn_more", language)}
                 />
               </View>
-              <View style={{ flexDirection: "column" }}>
-                <View>
-                  <TrackPatners
-                    labelStyle={[
-                      {
-                        color: Colors.boldBlue,
-                        textTransform: "capitalize",
-                      },
-                      Typography.memberText,
-                    ]}
-                    completors={getPartnerUser(item, "TrackPatners")}
-                    members
-                    totalCount={item?.userTracks?.totalCount ?? 0}
-                  />
-                </View>
-              </View>
-
-              <Text numberOfLines={2} style={styles.morePathTitle}>
-                {item?.name}
-              </Text>
-              <Text style={styles.morePathDescription} numberOfLines={2}>
-                {item?.localeStrings?.description}
-              </Text>
-            </View>
-            <View style={styles.Learn_more}>
-            <Button
-              onPress={() => handleNavigation(item)}
-              style={styles.morePathBtn}
-              label={LanguageTranslation("Learn_more", language)}
-            />
-            </View>
-          </TouchableOpacity>
-        )}
-      />
+            </TouchableOpacity>
+          )}
+        />
       )}
     </View>
   );
