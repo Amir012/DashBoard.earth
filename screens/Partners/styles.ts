@@ -95,7 +95,7 @@ export const styles = StyleSheet.create({
     borderWidth:0.5,
     borderRadius: 64,
     justifyContent: "center",
-    marginTop:27,
+    marginTop:15,
     alignSelf:'center',
   },
   titleView: {
