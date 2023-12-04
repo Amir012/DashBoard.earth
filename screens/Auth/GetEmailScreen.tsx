@@ -11,14 +11,14 @@ import {
   LocationTypeData,
   LoggedInUserEmail,
   LoggedInUserId,
+  NonCompostFlow,
   partnerTrackAvaiable,
 } from "services/state";
 import Input from "components/Input";
 import { TextInput } from "react-native-paper";
 import Button from "components/Button";
-import { useSegment } from "hooks/useSegment";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { ACCESS_TOKEN, storageService } from "services/storage";
+import { storageService } from "services/storage";
 import LogRocket from "@logrocket/react-native";
 import {
   CREATE_USER_SETTINGS_AND_PROFILE,
@@ -59,10 +59,11 @@ interface Props {
 const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
   const emailRef = useRef<HTMLButtonElement>(null);
+  const nonCompostFlow = useRecoilValue(NonCompostFlow);
   const [email, setEmail] = useState("");
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
-  const locationTypeData = useRecoilValue(LocationTypeData);
+  const locationTypeData: any = useRecoilValue(LocationTypeData);
   const [createUserLocation] = useMutation(CREATE_USER_LOCATION);
   const [firstNameError, setFirstNameError] = useState<string | undefined>(
     undefined
@@ -78,7 +79,6 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
   const client = useApolloClient();
   const credential = route?.params?.Social_SignUp_Data;
   const compostMVP = route?.params?.compsotMVP;
-  const { Segment } = useSegment();
   const setPartnerTrackAvaiable = useSetRecoilState(partnerTrackAvaiable);
   const ParamsList: any = useRecoilValue(BranchParamsList);
   const [socialRegister, { data: SocialResponse, error: SocialError }]: any =
@@ -349,7 +349,7 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
               userId,
               displayName: displayName || "",
               firstName: firstName || "",
-              lastName: lastName || ""
+              lastName: lastName || "",
             };
           }
           await userSettingMutation({
@@ -424,12 +424,18 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const getCompostTrackFun = (userId: any) => {
-    getCompostAndJoinedTrack({
-      variables: {
-        userId: userId,
-        datatag: ["compost-mvp"],
-      },
-    });
+    if (nonCompostFlow === true) {
+      navigation.navigate("CompostRoot", {
+        screen: "Explore",
+      });
+    } else {
+      getCompostAndJoinedTrack({
+        variables: {
+          userId: userId,
+          datatag: ["compost-mvp"],
+        },
+      });
+    }
   };
 
   const createTrackMembership = (trackId: any) => {
@@ -460,23 +466,23 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   useEffect(() => {
-    (async()=>{
-    if (compostTrack?.tracks?.nodes?.length > 0) {
-      const idExist = compostTrack?.userTracks?.nodes.find(
-        (item: any) => compostTrack?.tracks?.nodes[0]?.id === item?.trackId
-      );
+    (async () => {
+      if (compostTrack?.tracks?.nodes?.length > 0) {
+        const idExist = compostTrack?.userTracks?.nodes.find(
+          (item: any) => compostTrack?.tracks?.nodes[0]?.id === item?.trackId
+        );
         await storageService.setCompostMVP("true");
-     
-      if (!idExist) {
-        createTrackMembership(compostTrack?.tracks?.nodes[0]?.id);
-      } else {
-        navigation.reset({
-          index: 0,
-          routes: [{ name: "CompostRoot" }],
-        });
+
+        if (!idExist) {
+          createTrackMembership(compostTrack?.tracks?.nodes[0]?.id);
+        } else {
+          navigation.reset({
+            index: 0,
+            routes: [{ name: "CompostRoot" }],
+          });
+        }
       }
-    }
-  })();
+    })();
   }, [compostTrack]);
 
   return (

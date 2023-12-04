@@ -5,7 +5,7 @@ import { styles } from "../styles";
 import { LanguageTranslation } from "utils/LanguageData";
 import { useRecoilValue } from "recoil";
 import {
-  composttrack,
+  compostTrackData,
   LanguageData,
   LoggedInUserEmail,
   LoggedInUserId,
@@ -33,7 +33,7 @@ const YesForkScreen_3: React.FC<Props> = ({ navigation, route }) => {
   const opacity1 = useRef(new Animated.Value(0)).current;
   const opacity2 = useRef(new Animated.Value(0)).current;
   const opacity3 = useRef(new Animated.Value(0)).current;
-  const compostTrack = useRecoilValue(composttrack);
+  const compostTrack = useRecoilValue(compostTrackData);
   useEffect(() => {
     const animation1 = Animated.timing(opacity1, {
       toValue: text1 ? 0 : 1, // Toggle opacity based on text1 state
@@ -77,11 +77,13 @@ const YesForkScreen_3: React.FC<Props> = ({ navigation, route }) => {
     });
     setText3(!text3);
   };
+  console.log(JSON.stringify(compostTrack?.tracks?.nodes?.length));
   const handleNext = () => {
     analyticsService.track({
       event: "MVP_no_flow_arrow_3_clicked",
       userId: loggedInUserId,
     });
+
     if (compostTrack?.tracks?.nodes?.length > 0) {
       createTrackMembership(compostTrack?.tracks?.nodes[0]?.id);
     } else {

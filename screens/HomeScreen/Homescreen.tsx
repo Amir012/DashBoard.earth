@@ -52,7 +52,7 @@ import {
   partnerTrackAvaiable,
   UserSavedLocationWithBound,
   afterAuthDataState,
-  composttrack,
+  compostTrackData,
 } from "services/state";
 import * as Notifications from "expo-notifications";
 import { useSegment } from "hooks/useSegment";
@@ -88,7 +88,7 @@ interface Props {
 const HomeScreen: React.FC<Props> = ({ navigation }) => {
   const language = useRecoilValue(LanguageData);
   const setTrackTypeData = useSetRecoilState(TrackTypeData);
-  const setCompostTrackData = useSetRecoilState(composttrack);
+  const setCompostTrackData = useSetRecoilState(compostTrackData);
   const setLocationTypeData = useSetRecoilState(LocationTypeData);
   const setObjectTypeData = useSetRecoilState(ObjectTypeData);
   const [notificationModal, setNotificationModal] = useState(false);
@@ -1051,7 +1051,10 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
           routes: [{ name: "CompostRoot" }],
         });
       } else {
-        navigation.navigate("BetaWelcomeScreen");
+        navigation.reset({
+          index: 0,
+          routes: [{ name: "CompostRoot" }],
+        });
       }
     }
   };

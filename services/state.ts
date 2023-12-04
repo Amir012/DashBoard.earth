@@ -55,9 +55,13 @@ export const LoggedInUserId = atom({
   key: "userId",
   default: "",
 });
-export const composttrack = atom({
+export const compostTrackData = atom({
   key: "compostTrack",
   default: {},
+});
+export const compostTrackExist = atom({
+  key: "compostTrackExist",
+  default: false,
 });
 export const LoggedInUserEmail = atom({
   key: "userEmail",
@@ -82,6 +86,10 @@ export const LocaleLeaderGroupName = atom({
 export const UserSavedLocationWithBound = atom({
   key: "locationWithBound",
   default: {},
+});
+export const NonCompostFlow = atom({
+  key: "compostFlow",
+  default: false,
 });
 export const locationTypeID = atom({
   key: "locationTypeID",

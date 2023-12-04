@@ -31,9 +31,9 @@ import { LanguageTranslation } from "utils/LanguageData";
 import {
   BranchParamsList,
   LanguageData,
-  LocationTypeData,
   LoggedInUserEmail,
   LoggedInUserId,
+  NonCompostFlow,
   partnerTrackAvaiable,
   UserSavedLocationWithBound,
 } from "services/state";
@@ -57,7 +57,6 @@ import GoogleSvg from "assets/svg/google.svg";
 import FacebookSvg from "assets/svg/facebook.svg";
 import {
   GoogleSignin,
-  statusCodes,
 } from "@react-native-google-signin/google-signin";
 import {
   AccessToken,
@@ -69,7 +68,6 @@ import LoadingButton from "components/LoadinButton";
 import { CREATE_MEMBERSHIP_MUTATION, GET_ORGANIZATION } from "modules/Actions";
 import { actionItemAnalytics } from "../Auth/component/AnalyticsFunction";
 import global from "../../services/global";
-import { Ionicons } from "@expo/vector-icons";
 import LogRocket from "@logrocket/react-native";
 import { AppsFlyer } from "constants/AppsFlyer";
 import BetaInput from "components/BetaInput";
@@ -84,6 +82,7 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
   const [visible, setvisible] = useState(true);
   const language = useRecoilValue(LanguageData);
   const passwordRef = useRef<HTMLButtonElement>(null);
+  const nonCompostFlow = useRecoilValue(NonCompostFlow);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -101,7 +100,6 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
   const client = useApolloClient();
   const { Segment } = useSegment();
   const ParamsList: any = useRecoilValue(BranchParamsList);
-  const locationTypeData = useRecoilValue(LocationTypeData);
   const [userIdIs, setUserId] = useState("");
   const setUserIdRecoil = useSetRecoilState(LoggedInUserId);
   const setUserEmail = useSetRecoilState(LoggedInUserEmail);
@@ -338,8 +336,8 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
             navigation.navigate("GetEmailScreen", {
               locationData,
               Social_SignUp_Data: credential,
-              compsotMVP:  true,   
-              data: {},           
+              compsotMVP: true,
+              data: {},
             });
           }
         });
@@ -349,7 +347,7 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
         navigation.navigate("GetEmailScreen", {
           locationData,
           Social_SignUp_Data: credential,
-          ompsotMVP:  true, 
+          ompsotMVP: true,
           data: {},
         });
       }
@@ -528,7 +526,7 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
           $email: email,
           date: new Date().toDateString(),
         });
-        
+
         analyticsService.track({
           event: "onboarding_account_created",
           eventProperties: {
@@ -768,12 +766,18 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
   }, [loginResponseSimple, socialLoginResponse]);
 
   const getCompostTrackFun = (userId: any) => {
-    getCompostAndJoinedTrack({
-      variables: {
-        userId: userId,
-        datatag: ["compost-mvp"],
-      },
-    });
+    if (nonCompostFlow) {
+      navigation.navigate("CompostRoot", {
+        screen: "Explore",
+      });
+    } else {
+      getCompostAndJoinedTrack({
+        variables: {
+          userId: userId,
+          datatag: ["compost-mvp"],
+        },
+      });
+    }
   };
 
   const createTrackMembership = (trackId: any) => {

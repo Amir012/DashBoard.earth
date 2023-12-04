@@ -20,6 +20,8 @@ import {
   LanguageData,
   LoggedInUserEmail,
   LoggedInUserId,
+  NonCompostFlow,
+  compostTrackExist,
 } from "../../services/state";
 import BetaInput from "components/BetaInput";
 import { useLazyQuery, useMutation } from "@apollo/client";
@@ -49,6 +51,7 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
   const passwordRef = useRef<HTMLButtonElement>(null);
   const passwordConfirmRef = useRef<HTMLButtonElement>(null);
+  const setCompostTrack = useSetRecoilState(compostTrackExist);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [emailError, setEmailError] = useState<string | undefined>(undefined);
@@ -58,6 +61,7 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
   const [userId, setUserId] = useState("");
   const setUserID = useSetRecoilState(LoggedInUserId);
   const setUserEmail = useSetRecoilState(LoggedInUserEmail);
+  const nonCompostFlow = useRecoilValue(NonCompostFlow);
   const firstNameRef = useRef<HTMLButtonElement>(null);
   const lastNameRef = useRef<HTMLButtonElement>(null);
   const emailNameRef = useRef<HTMLButtonElement>(null);
@@ -216,12 +220,18 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
   }, [registerError]);
 
   const getCompostTrackFun = (userId: any) => {
-    getCompostAndJoinedTrack({
-      variables: {
-        userId: userId,
-        datatag: ["compost-mvp"],
-      },
-    });
+    if (nonCompostFlow === true) {
+      navigation.navigate('CompostRoot', {
+        screen: 'Explore',
+      });
+    } else {
+      getCompostAndJoinedTrack({
+        variables: {
+          userId: userId,
+          datatag: ["compost-mvp"],
+        },
+      });
+    }
   };
 
   const createTrackMembership = (trackId: any) => {
@@ -245,6 +255,7 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
         userId,
       });
 
+      setCompostTrack(true);
       navigation.reset({
         index: 0,
         routes: [{ name: "CompostRoot" }],

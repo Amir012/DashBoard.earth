@@ -399,21 +399,8 @@ const RootNavigator = () => {
         name="CompostRoot"
         component={CompostBottomTabNavigator}
         options={{
-          headerBackground: () => <View style={styles.headerBackground} />,
-          headerShadowVisible: false,
-          headerTitleContainerStyle: styles.headerTitle,
+          headerShown: false,
           gestureEnabled: false,
-          headerLeft: () => null,
-          headerRight: () => null,
-          headerStyle: {
-            backgroundColor: Colors.white,
-          },
-          headerTitle: () => (
-            <CompostHeader
-              leftAction={<MenuIconHeader />}
-              rightAction={<SproutsHeader />}
-            />
-          ),
         }}
       />
       <Stack.Screen

@@ -74,8 +74,9 @@ const UserInterests: React.FC<Props> = ({ navigation, route }) => {
           },
         });
       }
+
       await storageService.setClimateInterest(JSON.stringify(climate_interest));
-      navigation.navigate("NeighborhoodScreen");
+      navigation.navigate("BetaSocialSignUp");
       setSelectedItems([]);
     } catch {}
   };

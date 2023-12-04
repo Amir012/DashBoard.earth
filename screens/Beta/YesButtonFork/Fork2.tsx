@@ -5,7 +5,7 @@ import { styles } from "../styles";
 import { LanguageTranslation } from "utils/LanguageData";
 import { useRecoilValue } from "recoil";
 import {
-  composttrack,
+  compostTrackData,
   LanguageData,
   LoggedInUserEmail,
   LoggedInUserId,
@@ -25,7 +25,7 @@ const YesForkScreen_2: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
-  const compostTrack = useRecoilValue(composttrack);
+  const compostTrack = useRecoilValue(compostTrackData);
   const data = route?.params?.data;
   const handleNavigation = () => {
     if (data === "yes") {

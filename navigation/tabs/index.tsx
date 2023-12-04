@@ -23,7 +23,6 @@ import {
   LoggedInUserId,
   userActionState,
   hasBranchDeepLink,
-  partnerTrackAvaiable,
   afterAuthDataState,
 } from "../../services/state";
 import {
@@ -37,15 +36,12 @@ import { GET_USER_MEMBERSHIP } from "modules/Program";
 import PartnersNavigator from "./partners";
 import HomeScreen from "screens/HomeScreen/Homescreen";
 import { StyleSheet, Text, View } from "react-native";
-import { TouchableOpacity } from "react-native";
-import Typography from "constants/Typography";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import DefaultUserModal from "components/DefaultUserModal";
 const BottomTab = createBottomTabNavigator<BottomTabParamList>();
 
 export default function BottomTabNavigator({ navigation }) {
   const { Segment } = useSegment();
-  // const IsPartnerTrackAvaiable = useRecoilValue<any>(partnerTrackAvaiable);
   const IsPartnerTrackAvaiable = true;
   const language = useRecoilValue(LanguageData);
   const insets = useSafeAreaInsets();

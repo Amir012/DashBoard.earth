@@ -16,6 +16,7 @@ import {
   LocationTypeData,
   LoggedInUserEmail,
   LoggedInUserId,
+  NonCompostFlow,
   partnerTrackAvaiable,
   UserSavedLocationWithBound,
 } from "services/state";
@@ -58,8 +59,6 @@ import {
 } from "modules/Program";
 
 import { GoogleSignin } from "@react-native-google-signin/google-signin";
-import BackIcon from "../../assets/svg/BackIconBeta.svg";
-import ProgressBar from "../../assets/svg/ProgressBarBeta_5.svg";
 import {
   AccessToken,
   Profile,
@@ -94,6 +93,7 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
+  const nonCompostFlow = useRecoilValue(NonCompostFlow);
   const [defaultLanguage, setDefaultLanguage] = useState();
   const locationTypeData = useRecoilValue(LocationTypeData);
   const [signUpSuccessCalled, setSignUpSuccessCalled] = useState(false);
@@ -438,12 +438,18 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const getCompostTrackFun = (userId: any) => {
-    getCompostAndJoinedTrack({
-      variables: {
-        userId: userId,
-        datatag: ["compost-mvp"],
-      },
-    });
+    if (nonCompostFlow) {
+      navigation.navigate("CompostRoot", {
+        screen: "Explore",
+      });
+    } else {
+      getCompostAndJoinedTrack({
+        variables: {
+          userId: userId,
+          datatag: ["compost-mvp"],
+        },
+      });
+    }
   };
 
   useEffect(() => {
