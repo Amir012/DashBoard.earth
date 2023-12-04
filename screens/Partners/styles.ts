@@ -12,6 +12,7 @@ export const styles = StyleSheet.create({
   header:{height:45,backgroundColor:Colors.white,width:"100%"},
   flatlistoutercontainer: {
     paddingHorizontal: 25,
+    alignSelf:'center',
   },
   flatInercontainer: {
     backgroundColor: Colors.partner_tab_color_white,
@@ -20,6 +21,7 @@ export const styles = StyleSheet.create({
     flexDirection: "row",
     paddingVertical: 12,
     paddingHorizontal: 12,
+    alignSelf:'center',
     borderRadius: 10,
     borderColor:'#3C3C3C',
     borderWidth:0.25,
@@ -188,7 +190,7 @@ export const styles = StyleSheet.create({
     alignSelf:'center',
   },
   individualTextTitle: {
-    textAlign:'center',
+    textAlign:"left",
     color: Colors.primaryGround900,
     ...Typography.gilroy_semibold15_line20,
   },
