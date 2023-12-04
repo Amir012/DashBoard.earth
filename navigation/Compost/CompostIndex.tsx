@@ -80,7 +80,7 @@ export default function CompostBottomTabNavigator() {
             tabBarLabel: ({ focused }) => (
               <Text
                 style={[{ fontWeight: "700" }, styles.bottomSheetLabel]}
-              >{`${LanguageTranslation("NAVBAR_HOME_BUTTON", language) || "Home"
+              >{`${LanguageTranslation("NAVBAR_TRACK", language) || "Track"
                 }`}</Text>
             ),
             tabBarHideOnKeyboard: true,
@@ -105,7 +105,7 @@ export default function CompostBottomTabNavigator() {
             tabBarLabel: ({ focused }) => (
               <Text
                 style={[{ fontWeight: "700" }, styles.bottomSheetLabel]}
-              >{`${LanguageTranslation("", language) || "Rewards"}`}</Text>
+              >{`${LanguageTranslation("NAVBAR_REWARDS", language) || "Rewards"}`}</Text>
             ),
             tabBarHideOnKeyboard: true,
             headerShown: false,
@@ -138,7 +138,7 @@ export default function CompostBottomTabNavigator() {
                   { fontWeight: focused ? "700" : "400" },
                   styles.bottomSheetLabel,
                 ]}
-              >{`${LanguageTranslation("NAVBAR_EXPLORE_BUTTON", language) ||
+              >{`${LanguageTranslation("NAVBAR_EXPLORE", language) ||
                 "Explore"
                 }`}</Text>
             ),
