@@ -103,7 +103,7 @@ const ProgramActionCard: React.FC<Props> = ({
                 style={[
                   styles.programActionButtonText,
                   Typography.GiloryEB_12_line_16,
-                  { color: Colors.black, paddingRight: 5 },
+                  { color: Colors.white, paddingRight: 5 },
                 ]}
               >
                 {LanguageTranslation("RETURN_AND_FINISH", language)}
