@@ -238,7 +238,7 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
         <View style={styles.avtarImage}></View>
         {trackData?.organizationProfile?.localeStrings?.description ?
          <View style={styles.individualDescription}>
-         <Text style={styles.individualTextTitle}>
+         <Text style={styles.individualTextTitle} numberOfLines={3}>
            {trackData?.organizationProfile?.localeStrings?.description}
          </Text>
        </View>:null}
