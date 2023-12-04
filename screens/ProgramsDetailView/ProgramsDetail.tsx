@@ -472,6 +472,21 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
                     />
                   </View>
                 ) : null}
+              <View style={{paddingHorizontal:20}}>
+              <WhoCompleted
+                      labelStyle={[
+                        {
+                          color: Colors.primaryGround900,
+                          textTransform: "capitalize",
+                        },
+                        Typography.forget_passoword,
+                      ]}
+                      completors={getPartnerUser(TrackMemberData?.track, "WhoCompleted")}
+                      members
+                      trackstyle={true}
+                      totalCount={TrackMemberData?.track?.userTracks?.totalCount ?? "undefined"}
+                    />
+                </View>
               </View>
               <View style={{ marginTop: 20 }}>
                 {impactDataArray?.length > 0 ? (
