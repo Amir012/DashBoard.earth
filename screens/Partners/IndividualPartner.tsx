@@ -209,7 +209,7 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
   const HeaderList = () => {
     return (
       <View>
-        <View style={{ marginTop: 8 }}>
+        <View>
           {trackData?.organizationProfile?.organization?.profilePicture?.url ? (
             <ProgressImage
               renderIndicator={() => (

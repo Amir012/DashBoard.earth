@@ -14,7 +14,7 @@ import { ParamList } from "navigation/tabs/types";
 import { StackNavigationProp } from "@react-navigation/stack";
 import MarkDown from "components/MarkDown";
 import { useMutation } from "@apollo/client";
-import { COMPLETE_USER_ACTION } from "modules/Actions";
+import { ACTION_DETAILS, COMPLETE_USER_ACTION } from "modules/Actions";
 import { images } from "assets/images";
 import Screen from "components/Screen";
 import {
@@ -59,6 +59,7 @@ const MoreInfoActionDetail: React.FC<Props> = ({ navigation, route }) => {
         GET_All_Track_and_Action,
         FILTERD_TRACKS_ACTION_LIST,
         GET_ALL_ACTIONS,
+        ACTION_DETAILS,
       ],
     });
     actionItemAnalytics(

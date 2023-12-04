@@ -55,12 +55,12 @@ export const styles = StyleSheet.create({
     paddingBottom: 24,
     paddingLeft:20,
   },
-  Learn_more:{position:"absolute",width:'100%',top:'85%'},
+  Learn_more:{position:"absolute",width:'100%',top:'84%'},
   InerContainerActionFirst: {
     display: "flex",
     flexDirection: "column",
     marginTop: 24,
-    paddingLeft: 20,
+    paddingLeft: 24,
   },
   Sction: {
     display: "flex",
@@ -145,7 +145,6 @@ export const styles = StyleSheet.create({
   morePathMainContainer: {
     alignSelf:'center',
     width: '85%',
-    height:330,
     borderRadius:11,
     backgroundColor:Colors.partner_tab_color_white,
     marginTop: 21,
@@ -154,7 +153,7 @@ export const styles = StyleSheet.create({
     alignSelf:'center',
     width: 311,
     borderRadius:11,
-    height:330,
+    height:340,
     backgroundColor:Colors.partner_tab_color_white,
     marginTop: 12,
     marginRight:16,
@@ -171,7 +170,7 @@ export const styles = StyleSheet.create({
     height: 106,
   },
   morePathTitle: {
-    marginHorizontal: 26,
+    marginHorizontal: 24,
     marginTop: 13,
     ...Typography.HeadingSmall,
     color: Colors.primaryGround900,
@@ -185,7 +184,7 @@ export const styles = StyleSheet.create({
   },
   morePathDescription: {
     ...Typography.Gilorymed_16_line17,
-    marginHorizontal: 26,
+    marginHorizontal: 24,
     color: Colors.primaryGround900,
     marginTop: 10,
     marginBottom: 15,

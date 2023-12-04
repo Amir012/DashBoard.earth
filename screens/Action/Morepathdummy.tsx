@@ -11,7 +11,7 @@ import {
 import { ActivityIndicator } from "react-native-paper";
 import Colors from "constants/Colors";
 import { LanguageTranslation } from "utils/LanguageData";
-import WhoCompleted from "components/WhoCompleted";
+import WhoCompleted from "screens/ActionScreen/components/WhoCompleted";
 import TrackPatners from "components/TrackPatners";
 import Typography from "constants/Typography";
 import { GET_USER_JOINED_TRACKS } from "modules/Program";
@@ -149,7 +149,21 @@ const Morepathdummy: React.FC<Props> = ({
                     />
                   </View>
                 </View>
-                
+                <View style={{ paddingHorizontal: 24,marginTop:10 }}>
+                    <WhoCompleted
+                      labelStyle={[
+                        {
+                          color: Colors.primaryGround900,
+                          textTransform: "capitalize",
+                        },
+                        Typography.forget_passoword,
+                      ]}
+                      completors={getPartnerUser(item, "WhoCompleted")}
+                      members
+                      trackstyle={true}
+                      totalCount={item?.userTracks?.totalCount ?? "undefined"}
+                    />
+                </View>
                 <Text numberOfLines={2} style={styles.morePathTitle}>
                   {item?.name}
                 </Text>
@@ -157,7 +171,7 @@ const Morepathdummy: React.FC<Props> = ({
                   {item?.localeStrings?.description}
                 </Text>
               </View>
-              <View style={styles.Learn_more}>
+              <View style={screen?styles.Learn_more:null}>
                 <Button
                   onPress={() => handleNavigation(item)}
                   style={styles.morePathBtn}
