@@ -415,7 +415,6 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
                           renderIndicator={() => (
                             <ActivityIndicator color={Colors.warmNaturalType} />
                           )}
-                          imageStyle={{height:40,width:40}}
                           borderRadius={100}
                           style={styles.animatedImage}
                           source={{
