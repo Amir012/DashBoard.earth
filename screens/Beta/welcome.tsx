@@ -102,6 +102,7 @@ const BetaWelcomeScreen: React.FC<Props> = ({ navigation }) => {
         </View>
         {dictionary?.map((item) => (
           <View
+            key={item?.index}
             style={{
               flexDirection: "row",
               alignItems: "center",

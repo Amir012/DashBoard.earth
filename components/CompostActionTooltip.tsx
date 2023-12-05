@@ -1,15 +1,9 @@
 import React, { FC } from "react";
-import {
-  StyleSheet,
-  Touchable,
-  View,
-  TouchableWithoutFeedback,
-} from "react-native";
+import { StyleSheet, View } from "react-native";
 import CompostAction from "screens/Beta/CompostHomeScreen/Component/CompostAction";
 import { getCurrentDimensions } from "utils/layout";
 import CompostTooltip from "./CompostTooltip";
 import { TouchableOpacity } from "react-native-gesture-handler";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { useUserSettings } from "context/UserProvider";
 
 interface Props {
@@ -19,10 +13,9 @@ interface Props {
 const CompostActionTooltip: FC<Props> = ({ onTooltipClose }) => {
   const { isSmallScreen } = getCurrentDimensions();
   const { compostTooltipPosition, compostTooltipOffset } = useUserSettings();
-  console.log('isSmallScreen', isSmallScreen);
-  console.log('compostTooltipPosition', compostTooltipPosition)
 
-  return compostTooltipPosition !== undefined && compostTooltipOffset !== undefined ? (
+  return compostTooltipPosition !== undefined &&
+    compostTooltipOffset !== undefined ? (
     <View style={[StyleSheet.absoluteFill, styles.tooltipContainer]}>
       <View
         style={[
