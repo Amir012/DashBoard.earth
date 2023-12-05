@@ -70,6 +70,7 @@ export default {
 
   //  Sprint 12 figma
   primaryGround900: "#253837",
+  disablePrimaryGround900: "#929b9b",
   warmNeutralGround: "#FFFDF5",
   warmNaturalType: "#FAF6EA",
   betaInput:"#2538374D",

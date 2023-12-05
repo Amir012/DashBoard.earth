@@ -63,11 +63,11 @@ const Step: React.FC<Props> = ({
             <Duration
               icon={<Time />}
               iconStyle={{
-                tintColor: Colors.warmNaturalType
+                tintColor: Colors.fff_white
               }}
               style={styles.timeWrapper}
               duration={timeRequired}
-              textStyle={{ color: Colors.warmNaturalType }}
+              textStyle={{ color: Colors.fff_white }}
             />
           </TouchableOpacity>
         </View>
@@ -137,9 +137,9 @@ const Step: React.FC<Props> = ({
           <Duration
             icon={<Time />}
             iconStyle={{
-              tintColor: Colors.warmNaturalType
+              tintColor: Colors.fff_white
             }}
-            textStyle={{ color: Colors.warmNaturalType }}
+            textStyle={{ color: Colors.fff_white }}
             style={styles.timeWrapper}
             duration={timeRequired}
           />
