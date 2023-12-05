@@ -68,6 +68,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
   };
 
   const handleSignIn = async () => {
+    setNonCompostFlow(true);
     await storageService.setClimateInterest(JSON.stringify(["SURPRISE"]));
     navigation.navigate("CompostSignInScreen");
   };

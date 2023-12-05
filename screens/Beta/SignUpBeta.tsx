@@ -21,6 +21,7 @@ import {
   LoggedInUserEmail,
   LoggedInUserId,
   NonCompostFlow,
+  compostTrackData,
   compostTrackExist,
 } from "../../services/state";
 import BetaInput from "components/BetaInput";
@@ -41,7 +42,6 @@ import { analytics, analyticsService } from "services/analytics";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useUserSettings } from "context/UserProvider";
 import { ScrollView } from "react-native-gesture-handler";
-import { useSegment } from "hooks/useSegment";
 interface Props {
   navigation: any;
   route: any;
@@ -50,7 +50,6 @@ interface Props {
 const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
   const passwordRef = useRef<HTMLButtonElement>(null);
-  const passwordConfirmRef = useRef<HTMLButtonElement>(null);
   const setCompostTrack = useSetRecoilState(compostTrackExist);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -65,6 +64,7 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
   const firstNameRef = useRef<HTMLButtonElement>(null);
   const lastNameRef = useRef<HTMLButtonElement>(null);
   const emailNameRef = useRef<HTMLButtonElement>(null);
+  const setCompostTrackData = useSetRecoilState(compostTrackData);
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [loading, setLoading] = useState(false);
@@ -220,18 +220,12 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
   }, [registerError]);
 
   const getCompostTrackFun = (userId: any) => {
-    if (nonCompostFlow === true) {
-      navigation.navigate('CompostRoot', {
-        screen: 'Explore',
-      });
-    } else {
-      getCompostAndJoinedTrack({
-        variables: {
-          userId: userId,
-          datatag: ["compost-mvp"],
-        },
-      });
-    }
+    getCompostAndJoinedTrack({
+      variables: {
+        userId: userId,
+        datatag: ["compost-mvp"],
+      },
+    });
   };
 
   const createTrackMembership = (trackId: any) => {
@@ -265,12 +259,20 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     if (compostTrack?.tracks?.nodes?.length > 0) {
+      setCompostTrackData(compostTrack);
       const idExist = compostTrack?.userTracks?.nodes.find(
         (item: any) => compostTrack?.tracks?.nodes[0]?.id === item?.trackId
       );
       storageService.setCompostMVP("true");
       if (!idExist) {
-        createTrackMembership(compostTrack?.tracks?.nodes[0]?.id);
+        if (nonCompostFlow === true) {
+          setCompostTrack(false);
+          navigation.navigate("CompostRoot", {
+            screen: "Explore",
+          });
+        } else {
+          createTrackMembership(compostTrack?.tracks?.nodes[0]?.id);
+        }
       } else {
         navigation.reset({
           index: 0,

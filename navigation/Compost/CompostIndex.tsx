@@ -44,7 +44,7 @@ export default function CompostBottomTabNavigator() {
   const { showCompostTooltip, setFirstLaunchCompleted } = useUserSettings();
 
   const insets = useSafeAreaInsets();
-
+  
   const closeTooltip = () => {
     setFirstLaunchCompleted();
   }

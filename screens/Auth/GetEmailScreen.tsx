@@ -12,6 +12,8 @@ import {
   LoggedInUserEmail,
   LoggedInUserId,
   NonCompostFlow,
+  compostTrackData,
+  compostTrackExist,
   partnerTrackAvaiable,
 } from "services/state";
 import Input from "components/Input";
@@ -65,6 +67,7 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
   const [lastName, setLastName] = useState("");
   const locationTypeData: any = useRecoilValue(LocationTypeData);
   const [createUserLocation] = useMutation(CREATE_USER_LOCATION);
+  const setCompostTrack = useSetRecoilState(compostTrackExist);
   const [firstNameError, setFirstNameError] = useState<string | undefined>(
     undefined
   );
@@ -83,6 +86,7 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
   const ParamsList: any = useRecoilValue(BranchParamsList);
   const [socialRegister, { data: SocialResponse, error: SocialError }]: any =
     useMutation<LoginResponse>(SOCIAL_LOGIN_NEW);
+    const setCompostTrackData = useSetRecoilState(compostTrackData);
   const { data } = route?.params?.data;
   const [userAddress] = useLazyQuery(GET_USER_ADDRESS, {
     fetchPolicy: "network-only",
@@ -458,6 +462,7 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
         event: "enrolled_in_MVP",
         userId,
       });
+      setCompostTrack(true);
       navigation.reset({
         index: 0,
         routes: [{ name: "CompostRoot" }],
@@ -468,6 +473,7 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
   useEffect(() => {
     (async () => {
       if (compostTrack?.tracks?.nodes?.length > 0) {
+        setCompostTrackData(compostTrack);
         const idExist = compostTrack?.userTracks?.nodes.find(
           (item: any) => compostTrack?.tracks?.nodes[0]?.id === item?.trackId
         );
