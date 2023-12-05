@@ -15,7 +15,7 @@ const MarkDown = ({
 }) => {
   const dynamicStyles = {
     paragraph: {
-      marginTop: CustomStyle ? 8 : 15,
+      marginTop: CustomStyle ? 5 : 15,
     },
   };
   const combinedStyles = { ...styles, ...dynamicStyles };

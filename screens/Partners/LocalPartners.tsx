@@ -94,7 +94,7 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
         <Text style={styles.header_title}>
           {LanguageTranslation("LOCAL_PARTNER_PAGE_TITLE", language)}
         </Text>
-        <Text style={styles.header_detail}>
+        <Text style={styles.header_detail} numberOfLines={3}>
           {LanguageTranslation("LOCAL_PARTNER_PAGE_SUB_TITLE", language)}
         </Text>
       </View>

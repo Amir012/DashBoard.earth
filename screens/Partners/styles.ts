@@ -5,7 +5,7 @@ import Typography from "constants/Typography";
 export const styles = StyleSheet.create({
   //localPartner
   conntainer: {
-    paddingTop: Platform.OS === "android" ? "8%" : "1%",
+    paddingTop: "1%",
     backgroundColor:Colors.fff_white,
     flex: 1,
   },
@@ -52,6 +52,7 @@ export const styles = StyleSheet.create({
     textAlign:"center",
     color: Colors.primaryGround900,
     marginBottom: 25,
+    paddingHorizontal:15,
   },
   //IndividualPartner
   backButton: {

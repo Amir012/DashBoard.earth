@@ -6,11 +6,17 @@ export const styles = StyleSheet.create({
   container: {
     flex: 1,
   },
-  BackButton_Container: {
-    paddingLeft: 20,
+  BackButton_Container: { 
+    justifyContent:'center',
+    marginLeft: 20,
+    height:25,width:25,
+    backgroundColor:Colors.white,
+    borderRadius:20,
   },
+  image_style:{ height: 184, width: "100%" },
+  back_button:{position:'absolute',top:"5%"},
   scrollView:{
-    paddingTop: Platform?.OS === "android" ? "9%" : 15,
+    flexGrow:1,
   },
   box_track_title:{
     paddingHorizontal:16,
