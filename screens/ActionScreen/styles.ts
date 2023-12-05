@@ -43,7 +43,7 @@ export const styles = StyleSheet.create({
     marginBottom: 20,
     alignItems: "center",
   },
-  screen: {
+    screen: {
     flex: 1,
   },
   backButton: {
@@ -126,7 +126,7 @@ export const styles = StyleSheet.create({
     marginBottom: 10,
   },
   source: {
-    color: Colors.mainlyGreen,
+    color: Colors.primaryGround900,
     ...Typography.gilorymedium_12_line14,
     textAlign: "center",
     flexDirection: "row",

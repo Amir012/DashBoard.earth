@@ -23,6 +23,7 @@ import {
 import {
   ADD_GROUP_MEMBERSHIP,
   ADD_USER_TO_PROGRAM,
+  GET_All_Track_and_Action,
   GET_PATH_PREVIEW_TRACK,
   GET_SpacificTrackOrder,
   GET_USER_JOINED_TRACKS,
@@ -162,7 +163,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
             userId: loggedInUserId,
             joinedAt: new Date(),
           },
-          refetchQueries: [GET_USER_JOINED_TRACKS],
+          refetchQueries: [GET_USER_JOINED_TRACKS,GET_All_Track_and_Action],
         })
           .then((response) => {
             if (groupId) {

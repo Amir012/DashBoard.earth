@@ -171,7 +171,7 @@ const Morepathdummy: React.FC<Props> = ({
                   {item?.localeStrings?.description}
                 </Text>
               </View>
-              <View style={screen?styles.Learn_more:null}>
+              <View style={screen?styles.Learn_more:{}}>
                 <Button
                   onPress={() => handleNavigation(item)}
                   style={styles.morePathBtn}
