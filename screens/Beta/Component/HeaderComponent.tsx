@@ -4,12 +4,10 @@ import BackIcon from "../../../assets/svg/BackIconBeta.svg";
 import { styles } from "../styles";
 interface Props {
   onPressBack: any;
-  headerStyle: any;
   imageSource: any;
 }
 const CustomHeader: React.FC<Props> = ({
   onPressBack,
-  headerStyle,
   imageSource,
 }) => {
   return (

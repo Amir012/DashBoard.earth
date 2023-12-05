@@ -33,7 +33,7 @@ const CompostAction: React.FC<Props> = ({ onPressAction, isActive }) => {
         if (isActive) {
           setCompostTooltipOffset(event.nativeEvent.layout.y)
           event.target.measure((x, y, width, height, pageX, pageY) => {
-            setCompostTooltipPosition(pageY - 106);
+            setCompostTooltipPosition(pageY);
           });
         }
       }}
