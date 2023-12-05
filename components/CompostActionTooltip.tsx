@@ -11,7 +11,6 @@ interface Props {
 }
 
 const CompostActionTooltip: FC<Props> = ({ onTooltipClose }) => {
-  const { isSmallScreen } = getCurrentDimensions();
   const { compostTooltipPosition, compostTooltipOffset } = useUserSettings();
 
   return compostTooltipPosition !== undefined &&
@@ -32,9 +31,7 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose }) => {
           style={[
             styles.tooltip,
             {
-              top: isSmallScreen
-                ? compostTooltipPosition + compostTooltipOffset + 160
-                : compostTooltipPosition + compostTooltipOffset + 210,
+              top: compostTooltipPosition + compostTooltipOffset + 210,
             },
           ]}
         >
