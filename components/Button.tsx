@@ -32,7 +32,7 @@ const Button: React.FC<Props> = ({
     disabled={disabled}
     {...props}
   >
-    {!button_compost? (!!label && <TitleText style={[styles.label, labelStyle]}>{label ?? 'undefined'}</TitleText>):
+    {!button_compost? (label && <TitleText style={[styles.label, labelStyle]}>{label ?? 'undefined'}</TitleText>):
     <Text style={[styles.label, labelStyle]}>{label ?? 'undefined'}</Text>}
     
     {type === 'side' && <Arrow width={6} />}
@@ -77,8 +77,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   disabled: {
-    backgroundColor: Colors.primaryGround900,
-    opacity: 0.5,
+    backgroundColor: Colors.disablePrimaryGround900,
   },
 });
 

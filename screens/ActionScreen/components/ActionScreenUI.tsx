@@ -93,7 +93,7 @@ const ActionScreenUI = ({
       ? completedSteps.indexOf(step.id) > -1
       : result.complete;
   };
-
+  
   return (
     <ScrollView
       style={styles.screen}
@@ -154,7 +154,7 @@ const ActionScreenUI = ({
       })}
      <View style={styles.Source_View}>
      <RegularText style={styles.source}>
-        {LanguageTranslation("Source", language[0])}
+        {LanguageTranslation("SOURCE", language[0])}
         </RegularText>
         <TouchableOpacity onPress={handleOwnerLink}>
           <RegularText style={[styles.link, Typography.gilorysemi_12_line14]}>
@@ -175,10 +175,10 @@ const ActionScreenUI = ({
       ) : null}
       <View
         style={{
-          padding: 12,
+          padding: 8,
         }}
       />
-      <MarkDown description={data?.action?.localeStrings?.description} />
+      <MarkDown description={data?.action?.localeStrings?.description} CustomStyle={true} />
 
       <View
         style={{
@@ -288,8 +288,8 @@ const ActionScreenUI = ({
         <LoadingButton containerStyle={styles.button} />
       ) : (
         <Button
-          style={styles.button}
-          labelStyle={styles.buttonLabel}
+          style={styles.button}  
+        labelStyle={styles.buttonLabel}
           type="primary"
           label={data?.action?.localeStrings?.completedActionText || "OK"}
           onPress={handlePressComplete}

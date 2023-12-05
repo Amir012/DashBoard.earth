@@ -50,6 +50,7 @@ import { useSegment } from "hooks/useSegment";
 import AnonymousLogin from "screens/Auth/AnonymousLogin";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { RootStackParamList } from "./types";
+import CompostBottomTabNavigator from "./Compost/CompostIndex";
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -574,7 +575,7 @@ export const MainNavigation = ({ navigation }: Props) => {
     if (isUpdate) {
       navigation.replace("AppUpdateScreen");
     } else if (isLoggedIn) {
-      if (compostLogin === "true" && trackExist) {
+      if (compostLogin === "true") {
         compostNavigation();
       }
     } else if (signUpUser === "true") {

@@ -6,15 +6,23 @@ import Typography from "constants/Typography";
 
 const MarkDown = ({
   description,
+  CustomStyle,
   onLinkPress,
 }: {
   description: string;
   onLinkPress?: (url: string) => boolean;
+  CustomStyle:any;
 }) => {
+  const dynamicStyles = {
+    paragraph: {
+      marginTop: CustomStyle ? 8 : 15,
+    },
+  };
+  const combinedStyles = { ...styles, ...dynamicStyles };
   return description ? (
     <Markdown
       onLinkPress={onLinkPress}
-      style={styles}
+      style={combinedStyles}
       rules={{
         strong: (node, children) => {
           return (
@@ -60,7 +68,7 @@ const styles = StyleSheet.create({
     marginTop: 15,
   },
   paragraph: {
-    marginTop: 15,
+    marginTop:15,
   },
   strong: {
     ...Typography.giloryBold_20_line26,
