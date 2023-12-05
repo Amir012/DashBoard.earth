@@ -128,9 +128,9 @@ const Morepathdummy: React.FC<Props> = ({
                   <LinearGradient
                     style={styles.gradientforpathcard}
                     locations={[0, 1]}
-                    colors={["#0c0c0b", "#00000020"]}
-                    start={{ x: 0, y: 0 }}
-                    end={{ x: 0, y: 1 }}
+                    colors={["#0c0c0b99", "#00000010"]}
+                    start={{ x: 0, y: 0.01 }}
+                    end={{ x: 0, y: 0.7 }}
                   ></LinearGradient>
                 </View>
                 <View style={{ flexDirection: "column" }}>

@@ -452,7 +452,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
             </View>
             <View
               style={{
-                marginTop: data?.track?.partnerTrue?.nodes?.length > 0 ? 8 : 32,
+                marginTop: data?.track?.partnerTrue?.nodes?.length > 0 ? 8 : 8,
               }}
             >
               {TrackMemberData?.track?.userTracks?.totalCount > 0 ? (

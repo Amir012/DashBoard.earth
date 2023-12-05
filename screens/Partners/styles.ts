@@ -29,7 +29,7 @@ export const styles = StyleSheet.create({
     alignSelf:'center',
     borderRadius: 10,
     borderColor:'#3C3C3C',
-    borderWidth:0.25,
+    borderWidth:0.5,
   },
   descriptionText: {
     marginLeft: 16,
