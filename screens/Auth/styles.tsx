@@ -737,11 +737,11 @@ export const locationStyle = StyleSheet.create({
 
 export const userIntrestStyle = StyleSheet.create({
   container: {
-    backgroundColor: Colors.warmNeutralGround,
+    backgroundColor: Colors.fff_white,
     flex: 1,
-    paddingTop: Platform.OS === "ios" ? "5%" : "3%",
-    // paddingTop: 20,
   },
+  checkbox:{height:20,width:20,borderWidth:1,borderColor:"#25323850",position:"absolute",zIndex:1,right:"8%",top:'5%',borderRadius:2},
+  buttontext:{color:Colors.white,textTransform:"capitalize",...Typography.giloryBold_18_line18},
   back_button_view: { position: "absolute", start: 0 },
   back_button_touch: {
     height: 30,
@@ -757,8 +757,6 @@ export const userIntrestStyle = StyleSheet.create({
     marginLeft: 10,
   },
   header_view: {
-    marginHorizontal: "3%",
-    marginTop: "10%",
     flexDirection: "row",
     justifyContent: "center",
     alignItems: "center",
@@ -767,8 +765,8 @@ export const userIntrestStyle = StyleSheet.create({
     flexDirection: "column",
     alignSelf: "center",
     justifyContent: "center",
-    width: "98%",
-    height: "97%",
+    width: "100%%",
+    height: "100%",
     alignItems: "center",
     borderRadius: 14,
     backgroundColor: Colors.white,
@@ -781,7 +779,7 @@ export const userIntrestStyle = StyleSheet.create({
     height: "100%",
     alignItems: "center",
     borderRadius: 14,
-    backgroundColor: "#f9f6ea",
+    backgroundColor: Colors.fff_white,
   },
   gradient_view: {
     borderRadius: 14,
@@ -796,15 +794,13 @@ export const userIntrestStyle = StyleSheet.create({
     alignItems: "center",
   },
   IntesetClick: {
-    backgroundColor: "#f9f6ea",
+    backgroundColor:Colors.white,
     borderWidth: 2,
     borderColor: "transparent",
     borderRadius: 14,
   },
   IntersetView: {
     backgroundColor: Colors.white,
-    borderWidth: 1,
-    borderColor: "#D6D3C8",
     borderRadius: 14,
   },
   backButtonContainer: {
@@ -831,9 +827,9 @@ export const userIntrestStyle = StyleSheet.create({
   buttonContainer: {
     marginVertical: 20,
     marginTop: 40,
-    ...Typography.ButtonCopy,
-    backgroundColor: Colors.lightGreen,
-    width: "83%",
+    height:56,
+    backgroundColor: Colors.primaryGround900,
+    width: "90%",
     alignSelf: "center",
   },
   headerContainer: {
@@ -842,8 +838,11 @@ export const userIntrestStyle = StyleSheet.create({
     flexDirection: "row",
   },
   header_climate: {
-    height: 10,
-    width: 186,
+      paddingTop: Platform.OS === "ios" ? "10%" : "15%",
+      width: "100%",
+      paddingHorizontal: 18,
+      flexDirection: "row",
+      backgroundColor: "transparent",
   },
   headingContainer: {
     width: "99%",
@@ -853,7 +852,7 @@ export const userIntrestStyle = StyleSheet.create({
     paddingHorizontal: 16,
     ...Typography.OnboardingType,
     flex: 1,
-    color: Colors.mainlyGreen,
+    color: Colors.primaryGround900,
   },
   subHeading: {
     ...Typography.gilroy_medium2,
@@ -862,22 +861,24 @@ export const userIntrestStyle = StyleSheet.create({
   },
   listContainer: {
     width: "44%",
-    height: 120,
+    height: 110,
     marginHorizontal: 9,
     marginTop: 15,
     alignItems: "center",
     justifyContent: "center",
+    borderWidth:1,
+    borderColor:"#25383740"
   },
   userIntrestImage: {
-    height: 60,
-    width: 70,
+    height:50,
+    width: 65,
     resizeMode: "contain",
     marginBottom: 10,
   },
   userIntrestText: {
     textAlign: "center",
     paddingHorizontal: 10,
-    ...Typography.gilroy_semibold,
+    ...Typography.gilroysemibold_16_line17,
     color: Colors.mainlyGreen,
   },
 });

@@ -380,6 +380,11 @@ export default {
     fontFamily: "gilroy-semibold",
     lineHeight: 20,
   },
+  gilroysemibold_16_line17:{
+    fontSize: 16,
+    fontFamily: "gilroy-semibold",
+    lineHeight: 17,
+  },
   Beta_terms_condition:{
     fontSize: 12,
     fontFamily: "gilroy-medium",
