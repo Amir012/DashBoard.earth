@@ -29,7 +29,7 @@ export const styles = StyleSheet.create({
   Image_view_Container:{    
     marginLeft: 22,
     width: '65%',
-    marginTop:32,
+    marginTop:26,
     flexDirection: 'row',
     alignItems: 'center',
   },
@@ -101,7 +101,7 @@ export const styles = StyleSheet.create({
     color: Colors.primaryGround900,
   },
   projectDes: {
-    marginTop: 15,
+    marginTop: 6,
     paddingHorizontal: 21,
     color: Colors.primaryGround900,
   },
