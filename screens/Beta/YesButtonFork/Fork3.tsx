@@ -3,9 +3,10 @@ import React, { useEffect, useRef, useState } from "react";
 import { ScrollView } from "react-native-gesture-handler";
 import { styles } from "../styles";
 import { LanguageTranslation } from "utils/LanguageData";
-import { useRecoilValue } from "recoil";
+import { useRecoilValue, useSetRecoilState } from "recoil";
 import {
   compostTrackData,
+  compostTrackExist,
   LanguageData,
   LoggedInUserEmail,
   LoggedInUserId,
@@ -23,12 +24,12 @@ interface Props {
   navigation: any;
   route: any;
 }
-const YesForkScreen_3: React.FC<Props> = ({ navigation, route }) => {
+const YesForkScreen_3: React.FC<Props> = ({ navigation }) => {
   const language = useRecoilValue(LanguageData);
-  const data = route?.params?.data;
   const [text1, setText1] = useState(true);
   const [text2, setText2] = useState(true);
   const [text3, setText3] = useState(true);
+  const setCompostTrack = useSetRecoilState(compostTrackExist);
   const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
   const opacity1 = useRef(new Animated.Value(0)).current;
   const opacity2 = useRef(new Animated.Value(0)).current;
@@ -77,7 +78,7 @@ const YesForkScreen_3: React.FC<Props> = ({ navigation, route }) => {
     });
     setText3(!text3);
   };
-  console.log(JSON.stringify(compostTrack?.tracks?.nodes?.length));
+
   const handleNext = () => {
     analyticsService.track({
       event: "MVP_no_flow_arrow_3_clicked",
@@ -116,6 +117,7 @@ const YesForkScreen_3: React.FC<Props> = ({ navigation, route }) => {
         event: "enrolled_in_MVP",
         userId: loggedInUserId,
       });
+      setCompostTrack(true);
       navigation.reset({
         index: 0,
         routes: [{ name: "CompostRoot" }],

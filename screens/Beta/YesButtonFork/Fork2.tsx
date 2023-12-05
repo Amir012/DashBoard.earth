@@ -3,9 +3,10 @@ import React from "react";
 import { TouchableOpacity } from "react-native-gesture-handler";
 import { styles } from "../styles";
 import { LanguageTranslation } from "utils/LanguageData";
-import { useRecoilValue } from "recoil";
+import { useRecoilValue, useSetRecoilState } from "recoil";
 import {
   compostTrackData,
+  compostTrackExist,
   LanguageData,
   LoggedInUserEmail,
   LoggedInUserId,
@@ -16,7 +17,6 @@ import { useMutation } from "@apollo/client";
 import { ADD_USER_TO_PROGRAM, GET_USER_JOINED_TRACKS } from "modules/Program";
 import { storageService } from "services/storage";
 import CustomHeader from "../Component/HeaderComponent";
-import MarkDown from "components/MarkDown";
 interface Props {
   navigation: any;
   route: any;
@@ -24,6 +24,7 @@ interface Props {
 const YesForkScreen_2: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
+  const setCompostTrack = useSetRecoilState(compostTrackExist);
   const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
   const compostTrack = useRecoilValue(compostTrackData);
   const data = route?.params?.data;
@@ -58,7 +59,7 @@ const YesForkScreen_2: React.FC<Props> = ({ navigation, route }) => {
         joinedAt: new Date(),
       },
       refetchQueries: [GET_USER_JOINED_TRACKS],
-    }).then((response: any) => {
+    }).then(() => {
       analyticsService.setMxpanelUserProfile({
         enrolled_in_MVP: true,
       });
@@ -70,6 +71,8 @@ const YesForkScreen_2: React.FC<Props> = ({ navigation, route }) => {
         event: "enrolled_in_MVP",
         userId: loggedInUserId,
       });
+      
+      setCompostTrack(true);
       navigation.reset({
         index: 0,
         routes: [{ name: "CompostRoot" }],

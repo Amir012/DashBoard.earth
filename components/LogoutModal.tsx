@@ -6,7 +6,7 @@ import Modal from "react-native-modal";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { LanguageTranslation } from "utils/LanguageData";
 import { useRecoilValue, useResetRecoilState, useSetRecoilState } from "recoil";
-import { LanguageData, afterAuthDataState, LoggedInUserId, BranchParamsList, compostTrackData } from "services/state";
+import { LanguageData, afterAuthDataState, LoggedInUserId, BranchParamsList, compostTrackData, compostTrackExist } from "services/state";
 import { storageService } from "services/storage";
 import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
@@ -38,6 +38,7 @@ const LogoutModal: React.FC<Props> = ({
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const setAuthData: any = useSetRecoilState(afterAuthDataState);
   const BranchParams = useResetRecoilState(BranchParamsList);
+  const setCompostTrack = useSetRecoilState(compostTrackExist);
   const setCompostTrackData: any = useSetRecoilState(compostTrackData);
   const { reset } = useUserSettings();
   const { Segment } = useSegment();
@@ -83,6 +84,7 @@ const LogoutModal: React.FC<Props> = ({
     catch(error){}
     AsyncStorage.removeItem("pagination");
     AsyncStorage.removeItem("ADDRESS");
+    setCompostTrack(true);
     setCompostTrackData(null)
     reset();
     storageService.removeUserId();

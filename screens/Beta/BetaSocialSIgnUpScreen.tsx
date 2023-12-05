@@ -12,6 +12,8 @@ import Colors from "constants/Colors";
 import { LanguageTranslation } from "utils/LanguageData";
 import {
   BranchParamsList,
+  compostTrackData,
+  compostTrackExist,
   LanguageData,
   LocationTypeData,
   LoggedInUserEmail,
@@ -94,12 +96,14 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
   const nonCompostFlow = useRecoilValue(NonCompostFlow);
+  const setCompostTrackData = useSetRecoilState(compostTrackData);
   const [defaultLanguage, setDefaultLanguage] = useState();
   const locationTypeData = useRecoilValue(LocationTypeData);
   const [signUpSuccessCalled, setSignUpSuccessCalled] = useState(false);
   const setUserIdRecoil = useSetRecoilState(LoggedInUserId);
   const [createUserLocation] = useMutation(CREATE_USER_LOCATION);
   const setPartnerTrackAvaiable = useSetRecoilState(partnerTrackAvaiable);
+  const setCompostTrack = useSetRecoilState(compostTrackExist);
   const [createUserMembershipForComposttrack] =
     useMutation(ADD_USER_TO_PROGRAM);
   const setUserSavedLocationWithBound = useSetRecoilState(
@@ -377,6 +381,7 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
         event: "enrolled_in_MVP",
         userId,
       });
+      setCompostTrack(true);
 
       navigation.reset({
         index: 0,
@@ -438,18 +443,12 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const getCompostTrackFun = (userId: any) => {
-    if (nonCompostFlow) {
-      navigation.navigate("CompostRoot", {
-        screen: "Explore",
-      });
-    } else {
-      getCompostAndJoinedTrack({
-        variables: {
-          userId: userId,
-          datatag: ["compost-mvp"],
-        },
-      });
-    }
+    getCompostAndJoinedTrack({
+      variables: {
+        userId: userId,
+        datatag: ["compost-mvp"],
+      },
+    });
   };
 
   useEffect(() => {
@@ -479,12 +478,20 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
   useEffect(() => {
     (async () => {
       if (compostTrack?.tracks?.nodes?.length > 0) {
+        setCompostTrackData(compostTrack);
         const idExist = compostTrack?.userTracks?.nodes.find(
           (item: any) => compostTrack?.tracks?.nodes[0]?.id === item?.trackId
         );
         await storageService.setCompostMVP("true");
         if (!idExist) {
-          createTrackMembership(compostTrack?.tracks?.nodes[0]?.id);
+          if (nonCompostFlow) {
+            setCompostTrack(false);
+            navigation.navigate("CompostRoot", {
+              screen: "Explore",
+            });
+          } else {
+            createTrackMembership(compostTrack?.tracks?.nodes[0]?.id);
+          }
         } else {
           navigation.reset({
             index: 0,
