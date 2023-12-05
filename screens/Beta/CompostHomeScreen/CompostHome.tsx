@@ -602,7 +602,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
       let currentDate = moment(new Date()).format("MM/DD/YYYY");
       const actionCompletionDate = moment(
         compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.action
-          ?.userActions?.nodes[0]?.actionCompleteDate
+          ?.userActions?.nodes[0]?.actionCompleteDate, "MM/DD/YYYY"
       ).format("MM/DD/YYYY");
       setCompostComplete(true);
       if (

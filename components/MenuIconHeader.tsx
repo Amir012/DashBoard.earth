@@ -3,7 +3,7 @@ import PersonMenu from "../assets/svg/PersonMenu.svg";
 import { useNavigation } from "@react-navigation/native";
 
 const MenuIconHeader = () => {
-  const navigation = useNavigation();
+  const navigation = useNavigation<any>();
   
   return (
     <TouchableOpacity onPress={() => {

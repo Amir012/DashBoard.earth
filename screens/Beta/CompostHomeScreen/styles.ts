@@ -35,8 +35,6 @@ export const styles = StyleSheet.create({
     color: Colors.primaryGround900,
     textAlign: "center",
     letterSpacing: 0.25,
-    marginTop: 20,
-    width: "70%",
   },
   swap_description: {
     marginTop: 12,
@@ -88,7 +86,8 @@ export const styles = StyleSheet.create({
     borderRadius: 16,
   },
   subcontainer: { flexDirection: "row", paddingLeft: 15 },
-  sub_container_2: { flex: 1, paddingTop: 50, alignItems: "center" },
+  sub_container_2: { paddingTop: 20, flex: 1, alignItems: "center" },
+  subText1: {paddingTop: 20},
   inerContainer: {
     flexDirection: "row",
     justifyContent: "space-between",
@@ -115,7 +114,7 @@ export const styles = StyleSheet.create({
   main_Container: {
     flex: 1,
     backgroundColor: Colors.swapscreen,
-    paddingTop: Platform.OS === "ios" ? "5%" : "3%",
+    justifyContent: "center",
   },
   buttonSocialLoginStyleSignIn: {
     alignSelf: "center",

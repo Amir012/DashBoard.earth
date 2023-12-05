@@ -355,8 +355,8 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
             (dataTag: any) => dataTag === "event-action"
           );
           if (itemValue) {
-            const currentDate = moment().format("YYYY/MM/DD");
-            const endDateEvent = moment(item?.action?.endDate).format(
+            const currentDate = moment(new Date()).format("YYYY/MM/DD");
+            const endDateEvent = moment(item?.action?.endDate, "MM/DD/YYYY").format(
               "YYYY/MM/DD"
             );
             if (currentDate <= endDateEvent) {

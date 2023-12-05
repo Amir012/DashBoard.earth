@@ -11,17 +11,10 @@ const DashboardStack = createStackNavigator<DashboardTabParamList>();
 const RewardNavigator = ({ navigation }) => {
   const language = useRecoilState(LanguageData);
   return (
-    <DashboardStack.Navigator initialRouteName="Reward">
+    <DashboardStack.Navigator initialRouteName="RewardScreen">
       <DashboardStack.Screen
-        name="Reward"
+        name="RewardScreen"
         component={Reward}
-        options={{
-          headerShown: false,
-        }}
-      />
-      <DashboardStack.Screen
-        name="CompostHomeDrawer"
-        component={CompostSwap}
         options={{
           headerShown: false,
         }}
