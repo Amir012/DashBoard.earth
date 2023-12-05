@@ -265,7 +265,7 @@ const ListEmpty = () => {
   };
 
   return (
-    <SafeAreaView style={styles.IndividualPartner_conntainer}>
+    <SafeAreaView style={styles.individualPartnerContainer}>
        <View style={styles.header}>
          <TouchableOpacity
             style={styles.backButton}
