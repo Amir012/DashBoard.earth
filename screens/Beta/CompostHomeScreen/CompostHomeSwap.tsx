@@ -9,6 +9,7 @@ import { LinearGradient } from "expo-linear-gradient";
 import BackIcon from "../../../assets/svg/Close.svg";
 import { storageService } from "services/storage";
 import { analyticsService } from "services/analytics";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 interface Props {
   navigation: any;
@@ -32,8 +33,9 @@ const CompostSwap: React.FC<Props> = ({ navigation, route }) => {
       },
     });
   };
+
   return (
-    <View style={styles.main_Container}>
+    <SafeAreaView style={styles.main_Container}>
       <View style={styles.subcontainer}>
         <TouchableOpacity
           style={styles.back_button_touch}
@@ -47,10 +49,12 @@ const CompostSwap: React.FC<Props> = ({ navigation, route }) => {
           style={{ height: 80, width: 80 }}
           source={require("../../../assets/images/DBE_Logo.png")}
         />
-        <Text style={styles.title_text}>
-          {LanguageTranslation("MVP_SWITCH_TO_CORE_APP_HEADER", language) ||
-            "Swap your app experience"}
-        </Text>
+        <View style={styles.subText1}>
+          <Text style={styles.title_text}>
+            {LanguageTranslation("MVP_SWITCH_TO_CORE_APP_HEADER", language) ||
+              "Swap your app experience"}
+          </Text>
+        </View>
         <Text style={styles.swap_description}>
           {LanguageTranslation("MVP_SWITCH_TO_CORE_APP_BODY", language) ||
             "Thank you for checking out our newest composting experience. You can come back to log your composting or earn rewards at anytime."}
@@ -83,7 +87,7 @@ const CompostSwap: React.FC<Props> = ({ navigation, route }) => {
           </LinearGradient>
         </View>
       </View>
-    </View>
+    </SafeAreaView>
   );
 };
 export default CompostSwap;

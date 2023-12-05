@@ -23,13 +23,6 @@ const DashboardNavigator = ({ }) => {
           headerShown: false,
         }}
       />
-      <DashboardStack.Screen
-        name="CompostHomeDrawer"
-        component={CompostSwap}
-        options={{
-          headerShown: false,
-        }}
-      />
     </DashboardStack.Navigator>
   );
 };

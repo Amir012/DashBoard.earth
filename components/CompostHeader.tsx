@@ -19,7 +19,8 @@ const CompostHeader: React.FC<Props> = ({
   rightAction,
   containerStyle,
 }) => {
-  const navigation = useNavigation();
+  const navigation = useNavigation<any>();
+  
   return (
     <View style={[styles.container, containerStyle]}>
       <View style={styles.actionRow}>

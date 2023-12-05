@@ -74,13 +74,13 @@ const ProgramRecurringCard: React.FC<Props> = ({
   const dateDisplaying = (dateIs: any, intervalDate: any, title: string,) => {
      let display = LanguageTranslation("TODAY", language);
     let start = moment(dateIs).format("YYYY-MM-DD");
-    let end = moment();
+    let end = moment(new Date());
     let days = end.diff(start, "days");
     let interval = intervalDate - days;
     if (interval > 0) {
-      display = moment().add(interval, "days").format("MMM DD");
+      display = moment(new Date()).add(interval, "days").format("MMM DD");
     }
-    if (moment().add(interval, "days") < moment()) {
+    if (moment(new Date()).add(interval, "days") < moment()) {
       display = "Now";
     }
     return display;

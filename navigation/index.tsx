@@ -85,6 +85,7 @@ import MenuIconHeader from "components/MenuIconHeader";
 import CompostHeader from "components/CompostHeader";
 import Colors from "constants/Colors";
 import IndividualPartner from "screens/Partners/IndividualPartner";
+import CompostSwap from "screens/Beta/CompostHomeScreen/CompostHomeSwap";
 
 const Stack = createStackNavigator();
 
@@ -121,6 +122,7 @@ const RootNavigator = () => {
 
   return (
     <Stack.Navigator
+      initialRouteName="AppAutoUpdateScreen"
       screenOptions={{
         gestureEnabled: true,
         cardOverlayEnabled: true,
@@ -399,21 +401,9 @@ const RootNavigator = () => {
         name="CompostRoot"
         component={CompostBottomTabNavigator}
         options={{
-          headerBackground: () => <View style={styles.headerBackground} />,
-          headerShadowVisible: false,
-          headerTitleContainerStyle: styles.headerTitle,
+          headerShown: false,
           gestureEnabled: false,
-          headerLeft: () => null,
-          headerRight: () => null,
-          headerStyle: {
-            backgroundColor: Colors.white,
-          },
-          headerTitle: () => (
-            <CompostHeader
-              leftAction={<MenuIconHeader />}
-              rightAction={<SproutsHeader />}
-            />
-          ),
+          animationEnabled: false,
         }}
       />
       <Stack.Screen
@@ -623,21 +613,28 @@ const RootNavigator = () => {
           headerShown: false,
         }}
       />
+      <Stack.Screen
+        name="CompostHomeDrawer"
+        component={CompostSwap}
+        options={{
+          headerShown: false,
+        }}
+      />
     </Stack.Navigator>
   );
 };
 
 const Navigation = ({ colorScheme }: { colorScheme: ColorSchemeName }) => {
-  const [data, setData] = useState(null);
+  const [data, setData] = useState<Linking.ParsedURL | null>(null);
 
   useEffect(() => {
-    const getInitalUrl = async () => {
-      const initalUrl = await Linking.getInitialURL();
-      if (initalUrl) setData(Linking.parse(initalUrl));
+    const getInitialUrl = async () => {
+      const initialUrl = await Linking.getInitialURL();
+      if (initialUrl) setData(Linking.parse(initialUrl));
     };
     Linking.addEventListener("url", () => null);
     if (!data) {
-      getInitalUrl();
+      getInitialUrl();
     }
 
     return () => {
@@ -654,13 +651,5 @@ const Navigation = ({ colorScheme }: { colorScheme: ColorSchemeName }) => {
     </NavigationContainer>
   );
 };
-
-const styles = StyleSheet.create({
-  headerBackground: { flex: 1, backgroundColor: Colors.fff_white },
-  headerTitle: {
-    width: "100%",
-    backgroundColor: Colors.fff_white,
-  },
-});
 
 export default Navigation;

@@ -5,13 +5,11 @@ import Colors from "constants/Colors";
 import Modal from "react-native-modal";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { LanguageTranslation } from "utils/LanguageData";
-import { useRecoilState, useRecoilValue, useResetRecoilState, useSetRecoilState } from "recoil";
-import { LanguageData, afterAuthDataState, LoggedInUserId, LoggedInUserEmail, BranchParamsList, composttrack } from "services/state";
-import { ACCESS_TOKEN, storageService } from "services/storage";
+import { useRecoilValue, useResetRecoilState, useSetRecoilState } from "recoil";
+import { LanguageData, afterAuthDataState, LoggedInUserId, BranchParamsList, compostTrackData } from "services/state";
+import { storageService } from "services/storage";
 import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
-import global from "../services/global";
-import { Center } from "native-base";
 import { useApolloClient } from "@apollo/client";
 import { CustomerIO } from "customerio-reactnative";
 import * as Notifications from "expo-notifications";
@@ -38,9 +36,9 @@ const LogoutModal: React.FC<Props> = ({
   const language = useRecoilValue(LanguageData);
   const resetList = useResetRecoilState(LoggedInUserId);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
-  const setAuthData = useSetRecoilState(afterAuthDataState);
+  const setAuthData: any = useSetRecoilState(afterAuthDataState);
   const BranchParams = useResetRecoilState(BranchParamsList);
-  const setCompostTrackData = useSetRecoilState(composttrack);
+  const setCompostTrackData: any = useSetRecoilState(compostTrackData);
   const { reset } = useUserSettings();
   const { Segment } = useSegment();
   useEffect(() => {

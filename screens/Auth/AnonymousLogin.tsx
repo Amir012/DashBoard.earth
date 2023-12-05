@@ -5,8 +5,8 @@ import { TouchableOpacity } from "react-native-gesture-handler";
 import { styles } from "./styles";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { LanguageTranslation } from "utils/LanguageData";
-import { useRecoilValue } from "recoil";
-import { LanguageData } from "services/state";
+import { useRecoilValue, useSetRecoilState } from "recoil";
+import { LanguageData, NonCompostFlow } from "services/state";
 import { analytics, analyticsService } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
 import { LinearGradient } from "expo-linear-gradient";
@@ -19,6 +19,7 @@ interface Props {
   navigation: any;
 }
 const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
+  const setNonCompostFlow = useSetRecoilState(NonCompostFlow);
   const language = useRecoilValue(LanguageData);
   const { Segment } = useSegment();
 
@@ -62,20 +63,18 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
     Segment?.cio?.trackAnonymous({
       name: "get_started_clicked",
     });
+    setNonCompostFlow(true);
     navigation.navigate("UserInterests");
   };
 
   const handleSignIn = async () => {
-    analytics.track("onboarding_sign_in_clicked");
-    Segment?.cio?.trackAnonymous({
-      name: "onboarding_sign_in_clicked",
-    });
     await storageService.setClimateInterest(JSON.stringify(["SURPRISE"]));
-    navigation.navigate("SignIn");
+    navigation.navigate("CompostSignInScreen");
   };
 
   const handleJoinCompost = () => {
     analyticsService.track({ event: "splash_screen_MVP_CTA_clicked" });
+    setNonCompostFlow(false);
     navigation.navigate("BetaWelcomeScreen");
   };
 

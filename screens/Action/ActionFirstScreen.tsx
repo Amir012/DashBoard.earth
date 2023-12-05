@@ -14,6 +14,7 @@ import {
   LoggedInUserEmail,
   LoggedInUserId,
   MemberShipSource,
+  NonCompostFlow,
   ObjectArrayList,
   UserSavedLocationWithBound,
 } from "services/state";
@@ -140,8 +141,8 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
             (dataTag: any) => dataTag === "event-action"
           );
           if (itemValue) {
-            const currentDate = moment().format("YYYY/MM/DD");
-            const endDateEvent = moment(item?.action?.endDate).format(
+            const currentDate = moment(new Date()).format("YYYY/MM/DD");
+            const endDateEvent = moment(item?.action?.endDate, "YYYY/MM/DD").format(
               "YYYY/MM/DD"
             );
             if (currentDate <= endDateEvent) {

@@ -1,64 +1,36 @@
-import React from 'react';
+import React from "react";
 import {
   createStackNavigator,
   CardStyleInterpolators,
-} from '@react-navigation/stack';
-import ActionScreen from 'screens/ActionScreen';
-import { ActionsTabParamList } from './types';
-import NiceJobCongrats from 'screens/defaultScreen/NiceJobQuantitative';
-import NiceJobModal from 'screens/defaultScreen/niceJobModal';
-import CompostLogScreen from 'screens/ImpactScreens/CompostLogScreen';
-import CompostMoreInfo from 'screens/ImpactScreens/CompostMoreInfo';
-import DefaultCongratsScreen from 'screens/defaultScreen/defaultCongratsScreen';
-import GreatJobOverlay from 'screens/defaultScreen/GreatJobOverlay';
-import ActionFirstScreen from 'screens/Action/ActionFirstScreen';
-import Learn from 'screens/Beta/Learn/Learn';
+} from "@react-navigation/stack";
+import ActionScreen from "screens/ActionScreen";
+import { ActionsTabParamList } from "./types";
+import NiceJobCongrats from "screens/defaultScreen/NiceJobQuantitative";
+import NiceJobModal from "screens/defaultScreen/niceJobModal";
+import CompostLogScreen from "screens/ImpactScreens/CompostLogScreen";
+import CompostMoreInfo from "screens/ImpactScreens/CompostMoreInfo";
+import DefaultCongratsScreen from "screens/defaultScreen/defaultCongratsScreen";
+import GreatJobOverlay from "screens/defaultScreen/GreatJobOverlay";
+import ActionFirstScreen from "screens/Action/ActionFirstScreen";
+import Learn from "screens/Beta/Learn/Learn";
+import CompostSwap from "screens/Beta/CompostHomeScreen/CompostHomeSwap";
 const ActionsStack = createStackNavigator<ActionsTabParamList>();
 
 function ActionsNavigator({ navigation, route, ...others }) {
-
   return (
     <ActionsStack.Navigator
-      initialRouteName='ActionFirstScreen'
+      initialRouteName="ActionFirstScreen"
       screenOptions={{
         headerShown: false,
       }}
     >
-      {/* <ActionsStack.Screen name='ProgramDiscoveryList'>
-        {(props) => (
-          <PathDiscoverScreen
-            {...props}
-            route={route}
-            navigation={navigation}
-          />
-        )}
-      </ActionsStack.Screen> */}
-
-      {/* <ActionsStack.Screen
-        name='FormActionScreen'
-        component={FormActionScreen}
-        options={{
-          headerShown: false,
-        }}
-      /> */}
-      
       <ActionsStack.Screen
-        name='ActionFirstScreen'
+        name="ActionFirstScreen"
         component={ActionFirstScreen}
-        options={{
-          // headerShown: false,
-        }}
+        options={{}}
       />
-      {/* <ActionsStack.Screen
-        name='YardCongratsScreen'
-        component={YardCongratsScreen}
-        options={{
-          gestureEnabled: false,
-          headerShown: false,
-        }}
-      /> */}
       <ActionsStack.Screen
-        name='NiceJob'
+        name="NiceJob"
         component={NiceJobCongrats}
         options={() => ({
           headerShown: false,
@@ -73,30 +45,22 @@ function ActionsNavigator({ navigation, route, ...others }) {
         }}
       />
       <ActionsStack.Screen
-        name='GreatJobOverlay'
+        name="GreatJobOverlay"
         component={GreatJobOverlay}
         options={{
           headerShown: false,
         }}
       />
       <ActionsStack.Screen
-        name='CompostLogScreen'
+        name="CompostLogScreen"
         component={CompostLogScreen}
         options={{
           gestureEnabled: false,
           headerShown: false,
         }}
       />
-      {/* <ActionsStack.Screen
-        name='DefaultCongratsScreen'
-        component={DefaultCongratsScreen}
-        options={{
-          gestureEnabled: false,
-          headerShown: false,
-        }}
-      /> */}
       <ActionsStack.Screen
-        name='CompostMoreInfo'
+        name="CompostMoreInfo"
         component={CompostMoreInfo}
         options={{
           headerShown: false,
@@ -104,14 +68,14 @@ function ActionsNavigator({ navigation, route, ...others }) {
         }}
       />
       <ActionsStack.Screen
-        name='NiceJobModal'
+        name="NiceJobModal"
         component={NiceJobModal}
         options={() => ({
           headerShown: false,
           cardStyleInterpolator: CardStyleInterpolators.forVerticalIOS,
         })}
       />
-       <ActionsStack.Screen
+      <ActionsStack.Screen
         name="Learn"
         component={Learn}
         options={{
