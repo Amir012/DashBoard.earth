@@ -198,9 +198,11 @@ export const styles = StyleSheet.create({
   selectedtags: {
     ...Typography.Gilorymed_16_line17,
     backgroundColor: Colors.waterGreen,
+    borderWidth: 1.5,
+    borderColor:'transparent',
     borderRadius: 18,
-    paddingTop: 9,
-    paddingBottom:9,
+    paddingTop: 8,
+    paddingBottom:8,
     paddingHorizontal:12,
     overflow: "hidden",
   },

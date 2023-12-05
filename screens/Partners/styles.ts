@@ -9,6 +9,11 @@ export const styles = StyleSheet.create({
     backgroundColor:Colors.fff_white,
     flex: 1,
   },
+  IndividualPartner_conntainer: {
+    paddingTop: Platform.OS==="android"?"7%":"1%",
+    backgroundColor:Colors.fff_white,
+    flex: 1,
+  },
   header:{height:45,backgroundColor:Colors.white,width:"100%"},
   flatlistoutercontainer: {
     paddingHorizontal: 25,
