@@ -630,16 +630,16 @@ const Navigation = ({ colorScheme }: { colorScheme: ColorSchemeName }) => {
   useEffect(() => {
     const getInitialUrl = async () => {
       const initialUrl = await Linking.getInitialURL();
-      if (initialUrl) setData(Linking.parse(initialUrl));
+      if (initialUrl) {
+        const deepLinkData = Linking.parse(initialUrl);
+
+        setData(deepLinkData);
+      }    
     };
-    Linking.addEventListener("url", () => null);
+
     if (!data) {
       getInitialUrl();
     }
-
-    return () => {
-      Linking.removeEventListener("url", () => null);
-    };
   }, []);
 
   return (
