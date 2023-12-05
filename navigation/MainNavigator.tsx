@@ -570,7 +570,15 @@ export const MainNavigation = ({ navigation }: Props) => {
   };
 
   useEffect(() => {
-    if (isLoading) return;
+    if (
+      isLoading ||
+      loadings ||
+      loadingsLanguageData ||
+      availAbleTrackLoading ||
+      locationLoading ||
+      compostTrackLoading
+    )
+      return;
 
     if (isUpdate) {
       navigation.replace("AppUpdateScreen");
@@ -594,7 +602,14 @@ export const MainNavigation = ({ navigation }: Props) => {
     compostTrackLoading,
   ]);
 
-  if (isLoading) {
+  if (
+    isLoading ||
+    loadings ||
+    loadingsLanguageData ||
+    availAbleTrackLoading ||
+    locationLoading ||
+    compostTrackLoading
+  ) {
     return (
       <Screen style={{ backgroundColor: Colors.waterGreen }}>
         <ActivityIndicator
@@ -611,7 +626,7 @@ export const MainNavigation = ({ navigation }: Props) => {
       {!isLoggedIn ? (
         <AnonymousLogin {...{ navigation }} />
       ) : (
-        null
+        <CompostBottomTabNavigator />
       )}
     </Screen>
   );
