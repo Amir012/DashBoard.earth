@@ -13,7 +13,7 @@ export const styles = StyleSheet.create({
     backgroundColor:Colors.white,
     borderRadius:20,
   },
-  image_style:{ height: 184, width: "100%" },
+  image_style:{height: 200, width: "100%" },
   back_button:{position:'absolute',top:"5%"},
   scrollView:{
     flexGrow:1,
