@@ -4,18 +4,20 @@ import {
   Text,
   ScrollView,
   TouchableOpacity,
-  SafeAreaView,
+  ImageBackground,
+  Platform,
+  StatusBar,
 } from "react-native";
 import { default as ProgressImage } from "react-native-image-progress";
 import { styles } from "./styles";
 import * as React from "react";
 import { useQuery, useMutation, useLazyQuery } from "@apollo/client";
 import Colors from "../../constants/Colors";
-import BackWhite from "assets/svg/New_Back_button.svg";
 import { ActivityIndicator } from "react-native-paper";
 import Typography from "constants/Typography";
 import { LanguageTranslation } from "utils/LanguageData";
 import global from "services/global";
+import Backbutton from "../../assets/svg/BackButtonWhiteCircle.svg";
 import {
   BranchParamsList,
   hasBranchDeepLink,
@@ -171,8 +173,6 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
     }
   );
 
-
-
   React.useEffect(() => {
     setOwnerId(ownerId);
     setTrackId(trackId);
@@ -239,7 +239,6 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
     }
   }, [impactData]);
 
-
   useFocusEffect(
     React.useCallback(() => {
       setObjectList(null);
@@ -248,7 +247,6 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
       }, 600);
     }, [setGoodToKnowList])
   );
-
 
   React.useEffect(() => {
     if (trackData?.userTracks?.nodes?.length === 0) {
@@ -376,57 +374,67 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
 
   return (
     <View style={styles.containerView}>
+      <StatusBar barStyle="light-content" />
       {!loadingData ? (
-          <SafeAreaView >
-            <ScrollView
-              showsVerticalScrollIndicator={false}
-              alwaysBounceVertical={false}
-              bounces={false}
-              style={styles.scrollView}
+        <View style={{ flex: 1 }}>
+          <ProgressImage
+            renderIndicator={() => (
+              <ActivityIndicator color={Colors.primaryGround900} />
+            )}
+            style={styles.image_style}
+            source={{ uri: trackDetail?.photo?.url }}
+          />
+          <View style={styles.back_button}>
+            <TouchableOpacity
+              style={styles.BackButton_Container}
+              onPress={handleBack}
             >
-              <TouchableOpacity
-                style={styles.BackButton_Container}
-                onPress={handleBack}
-              >
-                <BackWhite width={17} color={Colors.black} />
-              </TouchableOpacity>
-              <View>
-                {data?.track?.partnerTrue?.nodes?.length > 0 ? (
-                  <View>
-                    <TrackPatners
-                      labelStyle={[
-                        { color: Colors.boldBlue, textTransform: "capitalize" },
-                        Typography.memberText,
-                      ]}
-                      imageStyle={{height:40,width:40}}
-                      Viewstyle={styles.Image_view_Container}
-                      completors={getPartnerUser(data?.track, "TrackPatners")}
-                      members
-                      totalCount={
-                        data?.track?.partnerTrue?.totalCount ?? "undefined"
-                      }
-                    />
-                  </View>
-                ) : (
-                  <>
-                    {trackDetail?.owner?.profilePicture?.url ? (
-                      <View style={styles.indicatorView}>
-                        <ProgressImage
-                          renderIndicator={() => (
-                            <ActivityIndicator color={Colors.warmNaturalType} />
-                          )}
-                          borderRadius={100}
-                          style={styles.animatedImage}
-                          source={{
-                            uri: trackDetail?.owner?.profilePicture?.url,
-                          }}
-                        />
-                      </View>
-                    ) : null}
-                  </>
-                )}
-                <View style={{marginTop:12,paddingHorizontal:20}}>
-                  <Text style={[styles.descriptionText, Typography.Label]}>
+              <Backbutton width={25} color={Colors.black} />
+            </TouchableOpacity>
+          </View>
+          <ScrollView
+            showsVerticalScrollIndicator={false}
+            alwaysBounceVertical={false}
+            bounces={false}
+            style={styles.scrollView}
+          >
+            <View>
+              {data?.track?.partnerTrue?.nodes?.length > 0 ? (
+                <View>
+                  <TrackPatners
+                    labelStyle={[
+                      { color: Colors.boldBlue, textTransform: "capitalize" },
+                      Typography.memberText,
+                    ]}
+                    imageStyle={{ height: 40, width: 40 }}
+                    Viewstyle={styles.Image_view_Container}
+                    completors={getPartnerUser(data?.track, "TrackPatners")}
+                    members
+                    totalCount={
+                      data?.track?.partnerTrue?.totalCount ?? "undefined"
+                    }
+                  />
+                </View>
+              ) : (
+                <>
+                  {trackDetail?.owner?.profilePicture?.url ? (
+                    <View style={styles.indicatorView}>
+                      <ProgressImage
+                        renderIndicator={() => (
+                          <ActivityIndicator color={Colors.warmNaturalType} />
+                        )}
+                        borderRadius={100}
+                        style={styles.animatedImage}
+                        source={{
+                          uri: trackDetail?.owner?.profilePicture?.url,
+                        }}
+                      />
+                    </View>
+                  ) : null}
+                </>
+              )}
+              <View style={{ marginTop: 12, paddingHorizontal: 20 }}>
+                <Text style={[styles.descriptionText, Typography.Label]}>
                   {getPartnerUser(data?.track, "TrackPatners")?.length > 1
                     ? LanguageTranslation("PATH_IN_PARTNERSHIP", language)
                     : `${LanguageTranslation(
@@ -441,125 +449,140 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
                   {trackDetail?.localeStrings?.name}
                 </Text>
               </View>
-              </View>
-              <View
-                style={{
-                  marginTop:
-                    data?.track?.partnerTrue?.nodes?.length > 0 ? 8 : 32,
-                }}
-              >
-                {TrackMemberData?.track?.userTracks?.totalCount > 0 ? (
-                  <View
-                    style={{
-                      marginHorizontal: 26,
-                      alignItems: "flex-start",
-                    }}
-                  >
-                    <WhoCompleted
-                      labelStyle={[
-                        { color: Colors.boldBlue, textTransform: "capitalize" },
-                        Typography.memberText,
-                      ]}
-                      completors={getPartnerUser(
-                        TrackMemberData,
-                        "WhoCompleted"
-                      )}
-                      members
-                      totalCount={
-                        TrackMemberData?.track?.userTracks?.totalCount ??
-                        "undefined"
-                      }
-                    />
-                  </View>
-                ) : null}
-              <View style={{paddingHorizontal:20}}>
-              <WhoCompleted
-                      labelStyle={[
-                        {
-                          color: Colors.primaryGround900,
-                          textTransform: "capitalize",
-                        },
-                        Typography.forget_passoword,
-                      ]}
-                      completors={getPartnerUser(TrackMemberData?.track, "WhoCompleted")}
-                      members
-                      trackstyle={true}
-                      totalCount={TrackMemberData?.track?.userTracks?.totalCount ?? "undefined"}
-                    />
-                </View>
-              </View>
-              <View style={{ marginTop: 20 }}>
-                {impactDataArray?.length > 0 ? (
-                  <>
-                    <View style={styles.infoView}>
-                    <Text style={styles.box_track_title} numberOfLines={1}>{trackDetail?.localeStrings?.name}</Text>
-                      <Text style={styles.ImpactAction} numberOfLines={1}>{LanguageTranslation("IMPACT_FROM_ACTIONS",language)}</Text>    
-                      <FlatList
-                        horizontal={true}
-                        bounces={false}
-                        scrollEnabled={false}
-                        contentContainerStyle={{paddingHorizontal:14,flex:1,justifyContent:'space-evenly'}}
-                        showsHorizontalScrollIndicator={false}
-                        data={impactDataArray}
-                        renderItem={({ item }: any) => (
-                          <View style={{marginTop:18,marginLeft:6}}>
-                          <Text
-                              style={styles.infoNumbers}
-                            >
-                              {countValue(item)}
-                            </Text>
-                            <Text
-                              style={[styles.infoDetail]}
-                              numberOfLines={3}
-                            >
-                              {item?.localeStrings?.description}
-                            </Text>
-                          </View>
-                        )}
-                        keyExtractor={(item: any) => item?.id}
-                      />
-                    </View>
-                  </>
-                ) : (
-                  <Text style={[styles.subHeadingOne, Typography.Label]}>
-                    {trackDetail?.localeStrings?.discoveryDescription}
-                  </Text>
-                )}
-              </View>
-
-              {completeActionsData?.length > 0 && (
+            </View>
+            <View
+              style={{
+                marginTop: data?.track?.partnerTrue?.nodes?.length > 0 ? 8 : 32,
+              }}
+            >
+              {TrackMemberData?.track?.userTracks?.totalCount > 0 ? (
                 <View
                   style={{
-                    backgroundColor: Colors.fff_white,
-                    marginTop: impactDataArray?.length > 0 ? 21 : 42,
-                    marginBottom:18,
+                    marginHorizontal: 26,
+                    alignItems: "flex-start",
                   }}
                 >
-                  <Text style={[styles.projectTitle, Typography.giloryExtraBold_24_line17]}>
-                    {LanguageTranslation("TAKE_ACTION", language)}
-                  </Text>
-                  <Text style={[styles.projectDes, Typography.gilorymedium_16_line_20]}>
-                    {trackDetail?.localeStrings?.description}
-                  </Text>
-                  <ProgramDetailActionCard
-                    reference={ref}
-                    trackName={trackDetail?.localeStrings?.name}
-                    navigation={navigation}
-                    completeActionsData={completeActionsData}
-                    trackId={trackId}
-                    ownerId={ownerId}
-                    setOwnerId={setOwnerId}
-                    setTrackId={setTrackId}
-                    trackDetail={trackDetail}
-                    data={data}
-                    setInRecoil={setObjectList}
-                    TreesData={TreesData}
-                    colorProps={colorProps}
+                  <WhoCompleted
+                    labelStyle={[
+                      { color: Colors.boldBlue, textTransform: "capitalize" },
+                      Typography.memberText,
+                    ]}
+                    completors={getPartnerUser(TrackMemberData, "WhoCompleted")}
+                    members
+                    totalCount={
+                      TrackMemberData?.track?.userTracks?.totalCount ??
+                      "undefined"
+                    }
                   />
                 </View>
+              ) : null}
+              <View style={{ paddingHorizontal: 20 }}>
+                <WhoCompleted
+                  labelStyle={[
+                    {
+                      color: Colors.primaryGround900,
+                      textTransform: "capitalize",
+                    },
+                    Typography.forget_passoword,
+                  ]}
+                  completors={getPartnerUser(
+                    TrackMemberData?.track,
+                    "WhoCompleted"
+                  )}
+                  members
+                  trackstyle={true}
+                  totalCount={
+                    TrackMemberData?.track?.userTracks?.totalCount ??
+                    "undefined"
+                  }
+                />
+              </View>
+            </View>
+            <View style={{ marginTop: 20 }}>
+              {impactDataArray?.length > 0 ? (
+                <>
+                  <View style={styles.infoView}>
+                    <Text style={styles.box_track_title} numberOfLines={1}>
+                      {trackDetail?.localeStrings?.name}
+                    </Text>
+                    <Text style={styles.ImpactAction} numberOfLines={1}>
+                      {LanguageTranslation("IMPACT_FROM_ACTIONS", language)}
+                    </Text>
+                    <FlatList
+                      horizontal={true}
+                      bounces={false}
+                      scrollEnabled={false}
+                      contentContainerStyle={{
+                        paddingHorizontal: 14,
+                        flex: 1,
+                        justifyContent: "space-evenly",
+                      }}
+                      showsHorizontalScrollIndicator={false}
+                      data={impactDataArray}
+                      renderItem={({ item }: any) => (
+                        <View style={{ marginTop: 18, marginLeft: 6 }}>
+                          <Text style={styles.infoNumbers}>
+                            {countValue(item)}
+                          </Text>
+                          <Text style={[styles.infoDetail]} numberOfLines={3}>
+                            {item?.localeStrings?.description}
+                          </Text>
+                        </View>
+                      )}
+                      keyExtractor={(item: any) => item?.id}
+                    />
+                  </View>
+                </>
+              ) : (
+                <Text style={[styles.subHeadingOne, Typography.Label]}>
+                  {trackDetail?.localeStrings?.discoveryDescription}
+                </Text>
               )}
-            </ScrollView>
-          </SafeAreaView>
+            </View>
+
+            {completeActionsData?.length > 0 && (
+              <View
+                style={{
+                  backgroundColor: Colors.fff_white,
+                  marginTop: impactDataArray?.length > 0 ? 21 : 42,
+                  marginBottom: 18,
+                }}
+              >
+                <Text
+                  style={[
+                    styles.projectTitle,
+                    Typography.giloryExtraBold_24_line17,
+                  ]}
+                >
+                  {LanguageTranslation("TAKE_ACTION", language)}
+                </Text>
+                <Text
+                  style={[
+                    styles.projectDes,
+                    Typography.gilorymedium_16_line_20,
+                  ]}
+                >
+                  {trackDetail?.localeStrings?.description}
+                </Text>
+                <ProgramDetailActionCard
+                  reference={ref}
+                  trackName={trackDetail?.localeStrings?.name}
+                  navigation={navigation}
+                  completeActionsData={completeActionsData}
+                  trackId={trackId}
+                  ownerId={ownerId}
+                  setOwnerId={setOwnerId}
+                  setTrackId={setTrackId}
+                  trackDetail={trackDetail}
+                  data={data}
+                  setInRecoil={setObjectList}
+                  TreesData={TreesData}
+                  colorProps={colorProps}
+                />
+              </View>
+            )}
+          </ScrollView>
+        </View>
       ) : (
         <ActivityIndicator
           style={{ flex: 1 }}
