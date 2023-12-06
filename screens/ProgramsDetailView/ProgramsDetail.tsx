@@ -377,13 +377,6 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
       <StatusBar barStyle="light-content" />
       {!loadingData ? (
         <View style={{ flex: 1 }}>
-          <ProgressImage
-            renderIndicator={() => (
-              <ActivityIndicator color={Colors.primaryGround900} />
-            )}
-            style={styles.image_style}
-            source={{ uri: trackDetail?.photo?.url }}
-          />
           <View style={styles.back_button}>
             <TouchableOpacity
               style={styles.BackButton_Container}
@@ -399,6 +392,13 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
             style={styles.scrollView}
           >
             <View>
+               <ProgressImage
+            renderIndicator={() => (
+              <ActivityIndicator color={Colors.primaryGround900} />
+            )}
+            style={styles.image_style}
+            source={{ uri: trackDetail?.photo?.url }}
+          />
               {data?.track?.partnerTrue?.nodes?.length > 0 ? (
                 <View>
                   <TrackPatners
@@ -498,7 +498,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
                 />
               </View>
             </View>
-
+            
               {impactDataArray?.length > 0 ? (
                 <>
                   <View style={styles.infoView}>
@@ -536,7 +536,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
               ) : (
                 <></>
               )}
-
+            
             {completeActionsData?.length > 0 && (
               <View
                 style={{
