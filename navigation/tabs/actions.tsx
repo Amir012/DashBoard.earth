@@ -75,13 +75,6 @@ function ActionsNavigator({ navigation, route, ...others }) {
           cardStyleInterpolator: CardStyleInterpolators.forVerticalIOS,
         })}
       />
-      <ActionsStack.Screen
-        name="Learn"
-        component={Learn}
-        options={{
-          headerShown: false,
-        }}
-      />
     </ActionsStack.Navigator>
   );
 }
