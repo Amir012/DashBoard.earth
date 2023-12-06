@@ -498,7 +498,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
                 />
               </View>
             </View>
-            <View style={{ marginTop: 20 }}>
+
               {impactDataArray?.length > 0 ? (
                 <>
                   <View style={styles.infoView}>
@@ -534,17 +534,14 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
                   </View>
                 </>
               ) : (
-                <Text style={[styles.subHeadingOne, Typography.Label]}>
-                  {trackDetail?.localeStrings?.discoveryDescription}
-                </Text>
+                <></>
               )}
-            </View>
 
             {completeActionsData?.length > 0 && (
               <View
                 style={{
                   backgroundColor: Colors.fff_white,
-                  marginTop: impactDataArray?.length > 0 ? 21 : 42,
+                  marginTop: impactDataArray?.length > 0 ? 21 : 2,
                   marginBottom: 18,
                 }}
               >
