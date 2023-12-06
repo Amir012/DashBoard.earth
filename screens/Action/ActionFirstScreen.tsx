@@ -278,7 +278,7 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
                 end={{ x: 1, y: 0.5 }}
               >
                 <Text style={styles.explore_image_text} numberOfLines={1}>
-                  {LanguageTranslation("ACTIONS_ACTIONS", language)}
+                  {LanguageTranslation("LEARN_ABOUT_COMPOSTING", language)}
                 </Text>
               </LinearGradient>
             </ImageBackground>
