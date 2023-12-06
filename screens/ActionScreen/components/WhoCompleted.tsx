@@ -49,7 +49,7 @@ const WhoCompleted: React.FC<Props> = ({ completors,trackstyle, totalCount, labe
             if (!c) return null;
             return c.profilePicture?.url ? (
               <Image
-                style={[trackstyle?styles.image2:styles.image, trackstyle?{ right: i * 8 }:{ right: i * 15 }]}
+                style={[trackstyle?styles.image2:styles.image, trackstyle?{ right: i * 8.4 }:{ right: i * 15 }]}
                 key={c?.id}
                 source={{ uri: c.profilePicture?.url }}
               />
@@ -74,7 +74,7 @@ const WhoCompleted: React.FC<Props> = ({ completors,trackstyle, totalCount, labe
             );
           })}
           {moreCompletorsCount ? (
-            <TitleText style={[trackstyle?styles.text_2:styles.text, { marginLeft: completors.length <= 1 ? 5 : completors.length === 2 ? -5 : -15 }, Typography.Timestamp, labelStyle]}>
+            <TitleText style={[trackstyle?styles.text_2:styles.text, { marginLeft: completors.length <= 1 ? 5 : completors.length === 2 ? -5 : -10 }, Typography.Timestamp, labelStyle]}>
               {moreCompletorsCount > 0 && `+${moreCompletorsCount} `}
               {members
                 ? LanguageTranslation('MEMBERS_CA', language[0])
@@ -110,8 +110,8 @@ const styles = StyleSheet.create({
     borderWidth: 0.5,
     borderColor: Colors.lightGround400,
     borderRadius: 15,
-    width: 20,
-    height: 20,
+    width: 19.042,
+    height: 19.8,
     resizeMode: 'cover',
   },
   text_2:{
