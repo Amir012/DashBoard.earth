@@ -11,6 +11,7 @@ import Colors from 'constants/Colors';
 import Duration from 'components/Duration';
 import { images } from 'assets/images';
 import Time from 'assets/svg/time.svg';
+import Time2 from '../../../assets/svg/clockIcon.svg'
 
 interface Props {
   title: string;
@@ -61,7 +62,7 @@ const Step: React.FC<Props> = ({
           >
             <TitleText style={styles.titleText}>{title}</TitleText>
             <Duration
-              icon={<Time />}
+              icon={true}
               iconStyle={{
                 tintColor: Colors.fff_white
               }}
@@ -135,7 +136,7 @@ const Step: React.FC<Props> = ({
         >
           <TitleText style={styles.titleText}>{title}</TitleText>
           <Duration
-            icon={<Time />}
+            icon={true}
             iconStyle={{
               tintColor: Colors.fff_white
             }}

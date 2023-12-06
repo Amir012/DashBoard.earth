@@ -4,7 +4,7 @@ import { View, StyleSheet, StyleProp, ViewStyle, Image, TextStyle, ImageStyle } 
 import { Duration } from 'modules/types';
 import TitleText from '../TitleText';
 import { images } from '../../assets/images';
-
+import Clock from "react-native-vector-icons/Fontisto";
 interface Props {
   duration: Partial<Duration>;
   style?: StyleProp<ViewStyle>;
@@ -18,7 +18,8 @@ const DurationComponent: React.FC<Props> = ({ iconStyle, duration, style, textSt
   const { seconds, minutes, hours } = duration;
   return (
     <View style={[styles.wrapper, style]}>
-      <Image style={[styles.icon,iconStyle]} source={images.clockIcon} />
+      {icon ? <Clock name="clock" style={{marginHorizontal:4}} size={13} color={Colors.white} />:
+       <Image style={[styles.icon,iconStyle]} source={images.clockIcon} />}
       {!!hours && <TitleText style={[styles.text,textStyle]}>{hours}H </TitleText>}
       {!!minutes && <TitleText style={[styles.text,textStyle]}>{minutes} MIN </TitleText>}
       {!!seconds && <TitleText style={[styles.text,textStyle]}>{seconds} S</TitleText>}
