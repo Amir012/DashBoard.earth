@@ -455,7 +455,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
                 marginTop: data?.track?.partnerTrue?.nodes?.length > 0 ? 8 : 8,
               }}
             >
-              {TrackMemberData?.track?.userTracks?.totalCount > 0 ? (
+              {TrackMemberData?.track?.userTracks?.totalCount > 0 && (
                 <View
                   style={{
                     marginHorizontal: 26,
@@ -475,7 +475,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
                     }
                   />
                 </View>
-              ) : null}
+              )}
               <View style={{ paddingHorizontal: 20 }}>
                 <WhoCompleted
                   labelStyle={[
