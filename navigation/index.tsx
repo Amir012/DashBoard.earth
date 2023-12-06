@@ -531,13 +531,6 @@ const RootNavigator = () => {
         }}
       />
       <Stack.Screen
-        name="ActionScreenNew"
-        component={ActionScreen}
-        options={{
-          headerShown: false,
-        }}
-      />
-      <Stack.Screen
         name="OnboardingScreenFirst"
         component={OnboardingScreenFirst}
         options={{
