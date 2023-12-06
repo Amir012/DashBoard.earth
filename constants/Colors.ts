@@ -54,6 +54,8 @@ export default {
   attentionNeeded: "#EB7B01",
   loProGreen: "#42807D",
   peach: "#FBCFA8",
+  checkboxColor_1:"#A0D8EC",
+  checkboxColor_2:"#8EC9C0",
   buttonColor: "#3B6B63",
   congrats: "#C7A720",
   motivateToStart: "#04E08C",

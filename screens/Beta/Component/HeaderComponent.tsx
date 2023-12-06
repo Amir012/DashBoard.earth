@@ -11,7 +11,7 @@ const CustomHeader: React.FC<Props> = ({
   imageSource,
 }) => {
   return (
-    <View style={[styles.welcome_compost_header]}>
+    <View style={[headerStyle?headerStyle:styles.welcome_compost_header]}>
       <View style={{ backgroundColor: "transparent" }}>
         <TouchableOpacity
           style={styles.back_button_touch}
