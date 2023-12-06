@@ -4,7 +4,12 @@ import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import Colors from "constants/Colors";
 import { useRecoilValue, useSetRecoilState } from "recoil";
 import { LanguageTranslation } from "utils/LanguageData";
-import { LanguageData, LoggedInUserId, compostTrackExist, setDefaultTabKey } from "services/state";
+import {
+  LanguageData,
+  LoggedInUserId,
+  compostTrackExist,
+  setDefaultTabKey,
+} from "services/state";
 import { StyleSheet, Text, View } from "react-native";
 import Typography from "constants/Typography";
 import { analyticsService } from "services/analytics";
@@ -26,6 +31,7 @@ import ExploreFocused from "../../assets/svg/ExploreFocused.svg";
 import CompostHeader from "components/CompostHeader";
 import MenuIconHeader from "components/MenuIconHeader";
 import SproutsHeader from "components/SproutsHeader";
+import { useNavigationState } from "@react-navigation/native";
 
 type BottomTabParamList = {
   Track: undefined;
@@ -42,12 +48,26 @@ export default function CompostBottomTabNavigator() {
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const isCompostTrackExist = useRecoilValue(compostTrackExist);
   const { showCompostTooltip, setFirstLaunchCompleted } = useUserSettings();
+  const isTrackScreen = useNavigationState((state) => {
+    const stateIndex = state.index;
+    const route = state.routes[stateIndex];
+
+    const subRouteIndex = route.state?.index;
+    if (subRouteIndex !== undefined) {
+      return (
+        route.name === "CompostRoot" &&
+        route.state?.routes[subRouteIndex].name === "Track"
+      );
+    }
+    
+    return false;
+  });
 
   const insets = useSafeAreaInsets();
-  
+
   const closeTooltip = () => {
     setFirstLaunchCompleted();
-  }
+  };
 
   return (
     <>
@@ -69,7 +89,7 @@ export default function CompostBottomTabNavigator() {
             textTransform: "uppercase",
           },
         }}
-        initialRouteName={isCompostTrackExist === true ? "Track": "Explore"}
+        initialRouteName={isCompostTrackExist === true ? "Track" : "Explore"}
       >
         <BottomTab.Screen
           name={"Track"}
@@ -78,9 +98,9 @@ export default function CompostBottomTabNavigator() {
             tabPress: (e) => {
               e.preventDefault();
               setDefaultTab(true);
-              if(isCompostTrackExist === false){
+              if (isCompostTrackExist === false) {
                 navigation.navigate("BetaWelcomeScreen");
-              }else{
+              } else {
                 navigation.navigate("Track");
               }
             },
@@ -89,8 +109,9 @@ export default function CompostBottomTabNavigator() {
             tabBarLabel: ({ focused }) => (
               <Text
                 style={[{ fontWeight: "700" }, styles.bottomSheetLabel]}
-              >{`${LanguageTranslation("NAVBAR_TRACK", language) || "Track"
-                }`}</Text>
+              >{`${
+                LanguageTranslation("NAVBAR_TRACK", language) || "Track"
+              }`}</Text>
             ),
             tabBarHideOnKeyboard: true,
             headerStyle: {
@@ -124,7 +145,9 @@ export default function CompostBottomTabNavigator() {
             tabBarLabel: ({ focused }) => (
               <Text
                 style={[{ fontWeight: "700" }, styles.bottomSheetLabel]}
-              >{`${LanguageTranslation("NAVBAR_REWARDS", language) || "Rewards"}`}</Text>
+              >{`${
+                LanguageTranslation("NAVBAR_REWARDS", language) || "Rewards"
+              }`}</Text>
             ),
             headerBackground: () => <View style={styles.headerBackground} />,
             headerTitleContainerStyle: styles.headerTitle,
@@ -164,9 +187,9 @@ export default function CompostBottomTabNavigator() {
                   { fontWeight: focused ? "700" : "400" },
                   styles.bottomSheetLabel,
                 ]}
-              >{`${LanguageTranslation("NAVBAR_EXPLORE", language) ||
-                "Explore"
-                }`}</Text>
+              >{`${
+                LanguageTranslation("NAVBAR_EXPLORE", language) || "Explore"
+              }`}</Text>
             ),
             headerBackground: () => <View style={styles.headerBackground} />,
             headerTitleContainerStyle: styles.headerTitle,
@@ -201,9 +224,10 @@ export default function CompostBottomTabNavigator() {
                   { fontWeight: focused ? "700" : "400" },
                   styles.bottomSheetLabel,
                 ]}
-              >{`${LanguageTranslation("NAVBAR_PARTNERS_BUTTON", language) ||
+              >{`${
+                LanguageTranslation("NAVBAR_PARTNERS_BUTTON", language) ||
                 "Partners"
-                }`}</Text>
+              }`}</Text>
             ),
             headerBackground: () => <View style={styles.headerBackground} />,
             headerTitleContainerStyle: styles.headerTitle,
@@ -220,12 +244,13 @@ export default function CompostBottomTabNavigator() {
           }}
         />
       </BottomTab.Navigator>
-      {showCompostTooltip ? <CompostActionTooltip onTooltipClose={closeTooltip} /> : null}
+      {showCompostTooltip && isTrackScreen ? (
+        <CompostActionTooltip onTooltipClose={closeTooltip} />
+      ) : null}
     </>
   );
 }
 const styles = StyleSheet.create({
-
   headerBackground: { flex: 1, backgroundColor: Colors.fff_white },
   headerTitle: {
     width: "100%",
