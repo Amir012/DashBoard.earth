@@ -227,6 +227,7 @@ export const styles = StyleSheet.create({
     marginTop: 20,
   },
   infoView: {
+    marginTop:20,
    marginHorizontal:20,
     borderColor:"3C3C3C",
     borderWidth:0.5,

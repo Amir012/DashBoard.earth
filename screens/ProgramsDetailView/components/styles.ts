@@ -125,7 +125,7 @@ export const styles = StyleSheet.create({
   // ProgramActionCard
   programActionContainer: {
     marginBottom: 25,
-    marginTop: 25,
+    marginTop: 16,
     height:261,
     backgroundColor:Colors.partner_tab_color_white,
     borderRadius: 10,
