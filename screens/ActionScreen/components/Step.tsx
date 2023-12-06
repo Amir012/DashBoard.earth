@@ -10,8 +10,6 @@ import TitleText from 'components/TitleText';
 import Colors from 'constants/Colors';
 import Duration from 'components/Duration';
 import { images } from 'assets/images';
-import Time from 'assets/svg/time.svg';
-import Time2 from '../../../assets/svg/clockIcon.svg'
 
 interface Props {
   title: string;
