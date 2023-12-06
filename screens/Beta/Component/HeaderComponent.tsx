@@ -5,10 +5,13 @@ import { styles } from "../styles";
 interface Props {
   onPressBack: any;
   imageSource: any;
+  headerStyle:any;
+
 }
 const CustomHeader: React.FC<Props> = ({
   onPressBack,
   imageSource,
+  headerStyle
 }) => {
   return (
     <View style={[headerStyle?headerStyle:styles.welcome_compost_header]}>
