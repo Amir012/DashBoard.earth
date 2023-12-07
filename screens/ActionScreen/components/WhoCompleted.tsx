@@ -74,7 +74,7 @@ const WhoCompleted: React.FC<Props> = ({ completors,trackstyle, totalCount, labe
             );
           })}
           {moreCompletorsCount ? (
-            <TitleText style={[trackstyle?styles.text_2:styles.text, { marginLeft: completors.length <= 1 ? 5 : completors.length === 2 ? -5 : -10 }, Typography.Timestamp, labelStyle]}>
+            <TitleText style={[trackstyle?styles.text_2:styles.text, { marginLeft: completors.length <= 1 ? 5 : completors.length === 2 ? -5 : -12 }, Typography.Timestamp, labelStyle]}>
               {moreCompletorsCount > 0 && `+${moreCompletorsCount} `}
               {members
                 ? LanguageTranslation('MEMBERS_CA', language[0])
