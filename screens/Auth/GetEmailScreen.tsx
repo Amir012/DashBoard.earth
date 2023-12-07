@@ -86,7 +86,7 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
   const ParamsList: any = useRecoilValue(BranchParamsList);
   const [socialRegister, { data: SocialResponse, error: SocialError }]: any =
     useMutation<LoginResponse>(SOCIAL_LOGIN_NEW);
-    const setCompostTrackData = useSetRecoilState(compostTrackData);
+  const setCompostTrackData = useSetRecoilState(compostTrackData);
   const { data } = route?.params?.data;
   const [userAddress] = useLazyQuery(GET_USER_ADDRESS, {
     fetchPolicy: "network-only",
@@ -428,18 +428,20 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const getCompostTrackFun = (userId: any) => {
-    if (nonCompostFlow === true) {
-      navigation.navigate("CompostRoot", {
-        screen: "Explore",
-      });
-    } else {
+    // if (nonCompostFlow === true) {
+    //   alert('if flow');
+    //   navigation.navigate("CompostRoot", {
+    //     screen: "Explore",
+    //   });
+    // } else {
+      // alert('else flow');
       getCompostAndJoinedTrack({
         variables: {
           userId: userId,
           datatag: ["compost-mvp"],
         },
       });
-    }
+    // }
   };
 
   const createTrackMembership = (trackId: any) => {
@@ -471,24 +473,28 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   useEffect(() => {
-    (async () => {
-      if (compostTrack?.tracks?.nodes?.length > 0) {
-        setCompostTrackData(compostTrack);
-        const idExist = compostTrack?.userTracks?.nodes.find(
-          (item: any) => compostTrack?.tracks?.nodes[0]?.id === item?.trackId
-        );
-        await storageService.setCompostMVP("true");
-
-        if (!idExist) {
-          createTrackMembership(compostTrack?.tracks?.nodes[0]?.id);
-        } else {
-          navigation.reset({
-            index: 0,
-            routes: [{ name: "CompostRoot" }],
+    if (compostTrack?.tracks?.nodes?.length > 0) {
+      setCompostTrackData(compostTrack);
+      const idExist = compostTrack?.userTracks?.nodes.find(
+        (item: any) => compostTrack?.tracks?.nodes[0]?.id === item?.trackId
+      );
+      storageService.setCompostMVP("true");
+      if (!idExist) {
+        if (nonCompostFlow === true) {
+          setCompostTrack(false);
+          navigation.navigate("CompostRoot", {
+            screen: "Explore",
           });
+        } else {
+          createTrackMembership(compostTrack?.tracks?.nodes[0]?.id);
         }
+      } else {
+        navigation.reset({
+          index: 0,
+          routes: [{ name: "CompostRoot" }],
+        });
       }
-    })();
+    }
   }, [compostTrack]);
 
   return (
