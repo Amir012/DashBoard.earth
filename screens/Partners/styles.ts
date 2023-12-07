@@ -10,7 +10,7 @@ export const styles = StyleSheet.create({
     flex: 1,
   },
   individualPartnerContainer: {
-    paddingTop: Platform.OS==="android"?"7%":"1%",
+    paddingTop: Platform.OS === "android" ? "13%" : "10%",
     backgroundColor:Colors.fff_white,
     flex: 1,
   },
