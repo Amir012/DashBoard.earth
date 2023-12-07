@@ -739,10 +739,15 @@ export const userIntrestStyle = StyleSheet.create({
   container: {
     backgroundColor: Colors.fff_white,
     flex: 1,
+    paddingTop: Platform.OS === "ios" ? "5%" : "3%",
+
   },
-  checkbox:{height:20,width:20,borderWidth:1,borderColor:"#25323850",position:"absolute",zIndex:1,right:"8%",top:'5%',borderRadius:2},
-  buttontext:{color:Colors.white,textTransform:"capitalize",...Typography.giloryBold_18_line18},
-  back_button_view: { position: "absolute", start: 0 },
+  buttontext: {
+    ...Typography.giloryBold_18_line18,
+    color: Colors.fff_white,
+    textTransform:"capitalize",
+  },
+  back_button_view: { position: "absolute", start: 10 },
   back_button_touch: {
     height: 30,
     width: 30,
@@ -757,16 +762,17 @@ export const userIntrestStyle = StyleSheet.create({
     marginLeft: 10,
   },
   header_view: {
+    paddingLeft:"4%" ,
+    marginTop: "7%",
     flexDirection: "row",
-    justifyContent: "center",
     alignItems: "center",
   },
   climate_selected: {
     flexDirection: "column",
     alignSelf: "center",
     justifyContent: "center",
-    width: "100%%",
-    height: "100%",
+    width: "98%",
+    height: "97%",
     alignItems: "center",
     borderRadius: 14,
     backgroundColor: Colors.white,
@@ -794,13 +800,15 @@ export const userIntrestStyle = StyleSheet.create({
     alignItems: "center",
   },
   IntesetClick: {
-    backgroundColor:Colors.white,
+    backgroundColor: Colors.fff_white,
     borderWidth: 2,
     borderColor: "transparent",
     borderRadius: 14,
   },
   IntersetView: {
-    backgroundColor: Colors.white,
+    backgroundColor: Colors.fff_white,
+    borderWidth: 1,
+    borderColor: Colors.border_color,
     borderRadius: 14,
   },
   backButtonContainer: {
@@ -838,36 +846,31 @@ export const userIntrestStyle = StyleSheet.create({
     flexDirection: "row",
   },
   header_climate: {
-      paddingTop: Platform.OS === "ios" ? "10%" : "15%",
-      width: "100%",
-      paddingHorizontal: 18,
-      flexDirection: "row",
-      backgroundColor: "transparent",
+    height: 10,
+    width: 186,
   },
   headingContainer: {
     width: "99%",
-    marginTop: 30,
+    marginTop: 10,
   },
   titleText: {
     paddingHorizontal: 16,
     ...Typography.OnboardingType,
     flex: 1,
-    color: Colors.primaryGround900,
+    color: Colors.mainlyGreen,
   },
   subHeading: {
-    ...Typography.gilroy_medium2,
+    ...Typography.Gilorymed_16_line17,
     marginVertical: 10,
     color: Colors.mainlyGreen,
   },
   listContainer: {
     width: "44%",
-    height: 110,
+    height: 120,
     marginHorizontal: 9,
     marginTop: 15,
     alignItems: "center",
     justifyContent: "center",
-    borderWidth:1,
-    borderColor:"#25383740"
   },
   userIntrestImage: {
     height:50,
@@ -877,9 +880,9 @@ export const userIntrestStyle = StyleSheet.create({
   },
   userIntrestText: {
     textAlign: "center",
-    paddingHorizontal: 10,
-    ...Typography.gilroysemibold_16_line17,
-    color: Colors.mainlyGreen,
+    paddingHorizontal: 15,
+    ...Typography.gilroysemibold_18_line17,
+    color: Colors.primaryGround900,
   },
 });
 

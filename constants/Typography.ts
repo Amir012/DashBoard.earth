@@ -19,6 +19,11 @@ export default {
     fontFamily: "gilroy-semibold",
     lineHeight: 20,
   },
+  gilroysemibold_18_line17:{
+    fontSize: 18,
+    fontFamily: "gilroy-semibold",
+    lineHeight: 17,
+  },
   giloryBold_18_line18: {
     fontSize: 18,
     fontFamily: "gilroy-bold",

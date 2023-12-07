@@ -25,7 +25,6 @@ import {
 import { LinearGradient } from "expo-linear-gradient";
 import { getClimateInterest } from "./constants/ClimateIntrestConstant";
 import { storageService } from "services/storage";
-import CustomHeader from "screens/Beta/Component/HeaderComponent";
 interface Props {
   navigation: any;
   route: any;
@@ -160,7 +159,7 @@ const UserInterests: React.FC<Props> = ({ navigation, route }) => {
     return (
       <>
         <View style={userIntrestStyle.headingContainer}>
-          <Text style={[userIntrestStyle.titleText, { paddingHorizontal: 20 }]}>
+          <Text style={[userIntrestStyle.titleText, { paddingHorizontal:"4%" }]}>
             {Dictionary
               ? LanguageTranslation(
                   "CLIMATE_SELECTORS_SETTINGS_HEADER",
@@ -169,7 +168,7 @@ const UserInterests: React.FC<Props> = ({ navigation, route }) => {
               : LanguageTranslation("CLIMATE_SELECTORS_HEADER", language)}
           </Text>
           <Text
-            style={[userIntrestStyle.subHeading, { paddingHorizontal: 20 }]}
+            style={[userIntrestStyle.subHeading, { paddingHorizontal: "4%" }]}
           >
             {Dictionary
               ? LanguageTranslation(
@@ -185,30 +184,31 @@ const UserInterests: React.FC<Props> = ({ navigation, route }) => {
 
   return (
     <View style={userIntrestStyle.container}>
-      <CustomHeader
-      headerStyle={userIntrestStyle.header_climate}
-        onPressBack={() => {
-          navigation.goBack();
-        }}
-        imageSource={require("../../assets/images/CompostProgressBar.png")}
-      />
+      <View style={userIntrestStyle.header_view}>
+          <TouchableOpacity
+            style={userIntrestStyle.back_button_touch}
+            onPress={() => navigation.goBack()}
+          >
+            <Ionicons name="chevron-back-outline" size={24} color="black" />
+          </TouchableOpacity>
+      </View>
       <FlatList
         data={getClimateInterest(language) || []}
         ListHeaderComponent={listHeader}
         ListFooterComponent={
-            <Button
-              onPress={handleSaveChnages}
-              style={userIntrestStyle.buttonContainer}
-              labelStyle={userIntrestStyle.buttontext}
-              label={
-                Dictionary
-                  ? LanguageTranslation(
-                      "CLIMATE_SELECTORS_SETTINGS_SAVE",
-                      language
-                    )
-                  : LanguageTranslation("CLIMATE_SELECTORS_NEXT", language)
-              }
-            />
+          <Button
+          onPress={handleSaveChnages}
+          style={userIntrestStyle.buttonContainer}
+          labelStyle={userIntrestStyle.buttontext}
+          label={
+            Dictionary
+              ? LanguageTranslation(
+                  "CLIMATE_SELECTORS_SETTINGS_SAVE",
+                  language
+                )
+              : LanguageTranslation("CLIMATE_SELECTORS_NEXT", language)
+          }
+        />
         }
         style={userIntrestStyle.main_view}
         keyExtractor={(item: { id: string }) => item.id}
@@ -227,36 +227,37 @@ const UserInterests: React.FC<Props> = ({ navigation, route }) => {
                 userIntrestStyle.listContainer,
               ]}
             >
-              {getSelected(item?.id) ? (
-                <LinearGradient
-                  style={userIntrestStyle.checkbox}
-                  locations={[0, 0.7, 1]}
-                  colors={
-                    getSelected(item?.id)
-                      ? [Colors.checkboxColor_1, Colors.checkboxColor_2]
-                      : ["", ""]
-                  }
-                  start={{ x: 0.7, y: 0 }}
-                  end={{ x: 0.3, y: 1 }}
-                ></LinearGradient>
-              ) : (
-                <View style={userIntrestStyle.checkbox}></View>
-              )}
-              <View
-                style={
+              <LinearGradient
+                style={userIntrestStyle.gradient_view}
+                locations={[0, 0.3, 1]}
+                colors={
                   getSelected(item?.id)
-                    ? userIntrestStyle?.climate_selected
-                    : userIntrestStyle?.climate_container
+                    ? [
+                        Colors.gradient_color_1,
+                        Colors.gradient_color_2,
+                        Colors.gradient_color_2,
+                      ]
+                    : ["", "", ""]
                 }
+                start={{ x: 0.4, y: 0.3 }}
+                end={{ x: 0.8, y: 1 }}
               >
-                <Image
-                  source={item?.image}
-                  style={userIntrestStyle.userIntrestImage}
-                />
-                <Text style={userIntrestStyle.userIntrestText}>
-                  {item?.name}
-                </Text>
-              </View>
+                <View
+                  style={
+                    getSelected(item?.id)
+                      ? userIntrestStyle?.climate_selected
+                      : userIntrestStyle?.climate_container
+                  }
+                >
+                  <Image
+                                      source={item?.image}
+                    style={userIntrestStyle.userIntrestImage}
+                  />
+                  <Text style={userIntrestStyle.userIntrestText} numberOfLines={2}>
+                    {item?.name}
+                  </Text>
+                </View>
+              </LinearGradient>
             </TouchableOpacity>
           </>
         )}
