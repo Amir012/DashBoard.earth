@@ -1,16 +1,15 @@
-import React from 'react';
+import React from "react";
 import {
   StyleSheet,
   View,
   Image,
   TouchableOpacity,
   Platform,
-} from 'react-native';
-import TitleText from 'components/TitleText';
-import Colors from 'constants/Colors';
-import Duration from 'components/Duration';
-import { images } from 'assets/images';
-
+} from "react-native";
+import TitleText from "components/TitleText";
+import Colors from "constants/Colors";
+import Duration from "components/Duration";
+import Icon from "react-native-vector-icons/Octicons";
 interface Props {
   title: string;
   onPressItem: () => void;
@@ -18,7 +17,6 @@ interface Props {
   isActive?: boolean;
   rejected?: boolean;
   stepData?: any;
-  // isRequired: boolean;
 }
 
 const Step: React.FC<Props> = ({
@@ -28,15 +26,14 @@ const Step: React.FC<Props> = ({
   isActive,
   rejected,
   stepData,
-  // isRequired,
 }) => {
   const getIsActive = (stepValue: any) => {
-    if (stepValue === 'more-info' || stepValue === 'webview') {
+    if (stepValue === "more-info" || stepValue === "webview") {
       return false;
     }
     return isActive;
-  }
-  if (Platform.OS !== 'android') {
+  };
+  if (Platform.OS !== "android") {
     return (
       <View style={styles.container}>
         <View
@@ -46,8 +43,8 @@ const Step: React.FC<Props> = ({
               backgroundColor: rejected
                 ? Colors.milanoRed
                 : isActive
-                  ? Colors?.newGreen
-                  : Colors.newGreen,
+                ? Colors?.newGreen
+                : Colors.newGreen,
               borderRadius: 15,
               flex: 1,
             })
@@ -62,7 +59,7 @@ const Step: React.FC<Props> = ({
             <Duration
               icon={true}
               iconStyle={{
-                tintColor: Colors.fff_white
+                tintColor: Colors.fff_white,
               }}
               style={styles.timeWrapper}
               duration={timeRequired}
@@ -79,33 +76,19 @@ const Step: React.FC<Props> = ({
             <>
               {rejected ? (
                 <Image
-                  source={require('../../../assets/images/XCircle.png')}
+                  source={require("../../../assets/images/XCircle.png")}
                   style={{
-                    width: '100%',
-                    height: '100%',
+                    width: "100%",
+                    height: "100%",
                     tintColor: Colors.milanoRed,
                   }}
                 />
               ) : (
-                <Image
-                  source={images.actionActive}
-                  style={{
-                    width: '100%',
-                    height: '100%',
-                    tintColor: Colors.boldGreenGround,
-                  }}
-                />
+                <Icon name={"check-circle"} size={34} color={Colors.newGreen} />
               )}
             </>
           ) : (
-            <Image
-              source={images.actionDeactive}
-              style={{
-                width: '100%',
-                height: '100%',
-                tintColor: Colors.newGreen,
-              }}
-            />
+            <Icon name={"circle"} size={34} color={Colors.newGreen} />
           )}
         </TouchableOpacity>
       </View>
@@ -120,8 +103,8 @@ const Step: React.FC<Props> = ({
             backgroundColor: rejected
               ? Colors.milanoRed
               : isActive
-                ? Colors.newGreen
-                : Colors?.newGreen,
+              ? Colors.newGreen
+              : Colors?.newGreen,
             borderRadius: 15,
             flex: 1,
           })
@@ -136,7 +119,7 @@ const Step: React.FC<Props> = ({
           <Duration
             icon={true}
             iconStyle={{
-              tintColor: Colors.fff_white
+              tintColor: Colors.fff_white,
             }}
             textStyle={{ color: Colors.fff_white }}
             style={styles.timeWrapper}
@@ -146,36 +129,22 @@ const Step: React.FC<Props> = ({
       </View>
       <View style={styles.checkboxWrapper}>
         {isActive || rejected ? (
-            <>
-              {rejected ? (
-                <Image
-                  source={require('../../../assets/images/XCircle.png')}
-                  style={{
-                    width: '100%',
-                    height: '100%',
-                    tintColor: Colors.milanoRed,
-                  }}
-                />
-              ) : (
-                <Image
-                  source={images.actionActive}
-                  style={{
-                    width: '100%',
-                    height: '100%',
-                    tintColor: Colors.boldGreenGround,
-                  }}
-                />
-              )}
-            </>
-          ) : (
-          <Image
-            source={images.actionDeactive}
-            style={{
-              width: '100%',
-              height: '100%',
-              tintColor: rejected ? Colors.milanoRed : Colors.boldGreenGround,
-            }}
-          />
+          <>
+            {rejected ? (
+              <Image
+                source={require("../../../assets/images/XCircle.png")}
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  tintColor: Colors.milanoRed,
+                }}
+              />
+            ) : (
+              <Icon name={"check-circle"} size={34} color={Colors.newGreen} />
+            )}
+          </>
+        ) : (
+          <Icon name={"circle"} size={34} color={Colors.newGreen} />
         )}
       </View>
     </View>
@@ -184,11 +153,11 @@ const Step: React.FC<Props> = ({
 
 const styles = StyleSheet.create({
   container: {
-    width: '100%',
-    flexDirection: 'row',
-    alignItems: 'center',
+    width: "100%",
+    flexDirection: "row",
+    alignItems: "center",
     marginBottom: 10,
-    alignSelf: 'center',
+    alignSelf: "center",
     marginTop: 5,
   },
   contentWrapper: {
@@ -222,9 +191,9 @@ const styles = StyleSheet.create({
     width: 34,
     height: 34,
     borderRadius: 31,
-    backgroundColor: 'transparent',
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: "transparent",
+    alignItems: "center",
+    justifyContent: "center",
     shadowColor: Colors.secondary,
     shadowOffset: {
       width: 1,
@@ -241,8 +210,8 @@ const styles = StyleSheet.create({
   checkboxCircle: {
     borderWidth: 3,
     borderColor: Colors.lowContrastGround800,
-    alignItems: 'center',
-    justifyContent: 'center',
+    alignItems: "center",
+    justifyContent: "center",
     width: 46,
     height: 46,
     backgroundColor: Colors.touchResponsiveItems,
