@@ -2,7 +2,7 @@ import React, { useEffect } from "react";
 import {
   View,
   Text,
-  FlatList
+  FlatList,
 } from "react-native";
 import { styles } from "./styles";
 import { useRecoilValue, useSetRecoilState } from "recoil";
@@ -17,6 +17,8 @@ import {
 import { LanguageTranslation } from "utils/LanguageData";
 import global from "services/global";
 import ProgramActionCard from "screens/ProgramsDetailView/components/ProgramActionCard";
+import Colors from "constants/Colors";
+import { ActivityIndicator } from "react-native-paper";
 
 interface Props {
   navigation: any;
@@ -102,6 +104,12 @@ const TreeListComponent: React.FC<Props> = ({
 
   return (
     <View>
+       {allActionLoading ? (
+        <ActivityIndicator
+          color={Colors.boldGreenGround}
+          style={{ height:200 }}
+        />
+      ) : (
       <FlatList
         horizontal
         data={tracksList || []}
@@ -122,6 +130,7 @@ const TreeListComponent: React.FC<Props> = ({
           </>
         )}
       />
+      )}
     </View>
   );
 };
