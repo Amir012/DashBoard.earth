@@ -49,7 +49,7 @@ const WhoCompleted: React.FC<Props> = ({ completors,trackstyle, totalCount, labe
             if (!c) return null;
             return c.profilePicture?.url ? (
               <Image
-                style={[trackstyle?styles.image2:styles.image, trackstyle?{ right: i * 8.4 }:{ right: i * 15 }]}
+                style={[trackstyle?styles.image2:styles.image, trackstyle?{ right: i * 10 }:{ right: i * 15 }]}
                 key={c?.id}
                 source={{ uri: c.profilePicture?.url }}
               />
@@ -61,7 +61,7 @@ const WhoCompleted: React.FC<Props> = ({ completors,trackstyle, totalCount, labe
                   styles.image,
                   styles.noAvatar,
                   trackstyle? {
-                    right: i * 8,
+                    right: i * 10,
                     backgroundColor: stringToColor(c?.displayName),
                   }:{ right: i * 15,
                     backgroundColor: stringToColor(c?.displayName),}

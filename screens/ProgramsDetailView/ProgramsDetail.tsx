@@ -463,12 +463,16 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
                   }}
                 >
                   <WhoCompleted
-                    labelStyle={[
-                      { color: Colors.boldBlue, textTransform: "capitalize" },
-                      Typography.memberText,
+                     labelStyle={[
+                      {
+                        color: Colors.primaryGround900,
+                        textTransform: "capitalize",
+                      },
+                      Typography.forget_passoword,
                     ]}
                     completors={getPartnerUser(TrackMemberData, "WhoCompleted")}
                     members
+                    trackstyle={true}
                     totalCount={
                       TrackMemberData?.track?.userTracks?.totalCount ??
                       "undefined"
