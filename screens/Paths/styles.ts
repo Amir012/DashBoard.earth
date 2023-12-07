@@ -33,9 +33,9 @@ export const styles = StyleSheet.create({
 // },
   // Path Preview Screen 
   previewMain: {
-    paddingTop: Platform.OS === "android" ? "7%" : "1%",
+    paddingTop: Platform.OS === "android" ? "13%" : "10%",
     flex: 1,
-    backgroundColor:Colors.fff_white,
+    backgroundColor:Colors.white,
   },
   previewScroll: {
     flexGrow: 1,

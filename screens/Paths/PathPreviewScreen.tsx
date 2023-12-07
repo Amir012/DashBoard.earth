@@ -280,7 +280,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
           size="small"
         />
       ) : (
-        <SafeAreaView style={styles.previewMain}>
+        <View style={styles.previewMain}>
           <ScrollView
             style={styles.previewScroll}
             showsVerticalScrollIndicator={false}
@@ -391,7 +391,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
               />
             )}
           </ScrollView>
-        </SafeAreaView>
+        </View>
       )}
     </View>
   );
