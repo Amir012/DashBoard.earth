@@ -5,6 +5,7 @@ import {
   TouchableOpacity,
   ScrollView,
   SafeAreaView,
+  BackHandler,
 } from "react-native";
 import React, { useEffect, useRef, useState } from "react";
 import { styles } from "./styles";
@@ -160,7 +161,17 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
 
   const scrollRef = useRef();
   useScrollToTop(scrollRef);
-
+  useFocusEffect(
+    React.useCallback(() => {
+      const onBackPress = () => {
+        return true;
+      };
+      BackHandler.addEventListener("hardwareBackPress", onBackPress);
+      return () => {
+        BackHandler.removeEventListener("hardwareBackPress", onBackPress);
+      };
+    }, [])
+  );
   useFocusEffect(
     React.useCallback(() => {
       scrollRef.current?.scrollTo({

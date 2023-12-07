@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { View, Text, ScrollView, ImageBackground } from "react-native";
+import { View, Text, ScrollView, ImageBackground, BackHandler } from "react-native";
 import { TouchableOpacity } from "react-native-gesture-handler";
 import { styles } from "../Action/styles";
 import Modal from "react-native-modal";
@@ -63,7 +63,17 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
   }, [anonymousUser]);
   const scrollRef = useRef();
   useScrollToTop(scrollRef);
-
+  useFocusEffect(
+    React.useCallback(() => {
+      const onBackPress = () => {
+        return true;
+      };
+      BackHandler.addEventListener("hardwareBackPress", onBackPress);
+      return () => {
+        BackHandler.removeEventListener("hardwareBackPress", onBackPress);
+      };
+    }, [])
+  );
   useFocusEffect(
     React.useCallback(() => {
       scrollRef.current?.scrollTo({

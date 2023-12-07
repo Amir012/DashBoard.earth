@@ -229,6 +229,7 @@ const styles = StyleSheet.create({
   titleText: {
     fontSize: 15,
     lineHeight: 17,
+    textTransform:'capitalize',
   },
   timeWrapper: {
     marginTop: 7,

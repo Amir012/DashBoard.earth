@@ -150,6 +150,7 @@ export const styles = StyleSheet.create({
   buttonLabel: {
     color: Colors.white,
     ...Typography.giloryBold_18_line18,
+    textTransform:"capitalize",
   },
   removeLink: {
     paddingVertical: 5,
