@@ -23,7 +23,7 @@ export const styles = StyleSheet.create({
     flexDirection: "row",
   },
   button: {
-    marginLeft:10,
+    marginLeft:"4%",
     width: 44,
     height: 44,
     marginTop: 5,
