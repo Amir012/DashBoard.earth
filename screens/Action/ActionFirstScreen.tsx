@@ -50,10 +50,12 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
   const [trackExist, setTrackExist] = useState(false);
   const [meTabModal, setmeTabModal] = useState(false);
   const [ViewAll, setViewAll] = useState(false);
+  const initialized = useRef(false)
 
   const userSavedLocationWithBound = useRecoilValue<any>(
     UserSavedLocationWithBound
   );
+
   const [anonymousUser, setanonymousUser] = useState<any>();
   useEffect(() => {
     (async () => {
@@ -61,8 +63,10 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
       setanonymousUser(userInfo);
     })();
   }, [anonymousUser]);
+
   const scrollRef = useRef();
   useScrollToTop(scrollRef);
+
   useFocusEffect(
     React.useCallback(() => {
       const onBackPress = () => {
@@ -74,6 +78,7 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
       };
     }, [])
   );
+
   useFocusEffect(
     React.useCallback(() => {
       scrollRef.current?.scrollTo({
@@ -84,6 +89,7 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
       setObjectList(null);
     }, [])
   );
+
   useEffect(() => {
     if (route?.params?.idValue) {
       setDataTagsList([route?.params?.idValue]);
@@ -105,32 +111,36 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
     } else {
       getAllTracks();
     }
-  }, [route]);
+  }, [route?.params?.idValue]);
 
   const getAllTracks = () => {
-    getTracksAndActionsWithoutDataTags({
-      variables: {
-        userId: loggedInUserId,
-        location: {
-          type: "Point",
-          coordinates: userSavedLocationWithBound?.userSettings?.nodes[0]
-            ?.location?.geojson?.coordinates || [0, 0],
+    if (!loading) {
+      getTracksAndActionsWithoutDataTags({
+        variables: {
+          userId: loggedInUserId,
+          location: {
+            type: "Point",
+            coordinates: userSavedLocationWithBound?.userSettings?.nodes[0]
+              ?.location?.geojson?.coordinates || [0, 0],
+          },
         },
-      },
-    });
+      });
+    }
   };
   const getTracksAndActions = (datagsIs: any) => {
-    getTracksAndActionsByDataTags({
-      variables: {
-        datatags: datagsIs,
-        userId: loggedInUserId,
-        location: {
-          type: "Point",
-          coordinates: userSavedLocationWithBound?.userSettings?.nodes[0]
-            ?.location?.geojson?.coordinates || [0, 0],
+    if (!trackActionLoading) {
+      getTracksAndActionsByDataTags({
+        variables: {
+          datatags: datagsIs,
+          userId: loggedInUserId,
+          location: {
+            type: "Point",
+            coordinates: userSavedLocationWithBound?.userSettings?.nodes[0]
+              ?.location?.geojson?.coordinates || [0, 0],
+          },
         },
-      },
-    });
+      });
+    }
   };
 
   const [getTracksAndActionsWithoutDataTags, { data, loading }] = useLazyQuery(
