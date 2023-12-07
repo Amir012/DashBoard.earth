@@ -191,7 +191,7 @@ const ActionScreenUI = ({
             <TitleText
               style={[
                 mdStyles.heading2,
-                { fontSize: 16, color: Colors.newGreen },
+                { fontSize: 16, color: Colors.newGreen,textTransform:"uppercase" },
                 styles.multiStepCountText,
               ]}
             >

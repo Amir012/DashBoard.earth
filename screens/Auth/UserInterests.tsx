@@ -160,22 +160,12 @@ const UserInterests: React.FC<Props> = ({ navigation, route }) => {
       <>
         <View style={userIntrestStyle.headingContainer}>
           <Text style={[userIntrestStyle.titleText, { paddingHorizontal:"4%" }]}>
-            {Dictionary
-              ? LanguageTranslation(
-                  "CLIMATE_SELECTORS_SETTINGS_HEADER",
-                  language
-                )
-              : LanguageTranslation("CLIMATE_SELECTORS_HEADER", language)}
+            {LanguageTranslation("CLIMATE_SELECTORS_HEADER", language)}
           </Text>
           <Text
             style={[userIntrestStyle.subHeading, { paddingHorizontal: "4%" }]}
           >
-            {Dictionary
-              ? LanguageTranslation(
-                  "CLIMATE_SELECTORS_SETTINGS_SUBHEADER",
-                  language
-                )
-              : LanguageTranslation("CLIMATE_SELECTORS_SUBHEADER", language)}
+         {LanguageTranslation("CLIMATE_SELECTORS_SUBHEADER", language)}
           </Text>
         </View>
       </>
@@ -201,12 +191,7 @@ const UserInterests: React.FC<Props> = ({ navigation, route }) => {
           style={userIntrestStyle.buttonContainer}
           labelStyle={userIntrestStyle.buttontext}
           label={
-            Dictionary
-              ? LanguageTranslation(
-                  "CLIMATE_SELECTORS_SETTINGS_SAVE",
-                  language
-                )
-              : LanguageTranslation("CLIMATE_SELECTORS_NEXT", language)
+           LanguageTranslation("CLIMATE_SELECTORS_CTA", language)
           }
         />
         }
