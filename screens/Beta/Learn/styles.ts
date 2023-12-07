@@ -10,6 +10,26 @@ export const styles = StyleSheet.create({
     alignItems: "center",
     width: "100%",
   },
+  wrapper: {
+    width: "100%",
+    height: 50,
+    backgroundColor:Colors.white
+  },
+  buttonsWrapperRight: {
+    justifyContent: "flex-end",
+  },
+  buttonsWrapper: {
+    height: 50,
+    flexDirection: "row",
+  },
+  button: {
+    marginLeft:10,
+    width: 44,
+    height: 44,
+    marginTop: 5,
+    alignItems: "center",
+    justifyContent: "center",
+  },
   padding: {
     paddingHorizontal: 15 
   },
@@ -19,5 +39,6 @@ export const styles = StyleSheet.create({
   },
   container: {
     flex: 1,
+    backgroundColor:Colors.white
   }
 });

@@ -1,17 +1,13 @@
 import React, { useState } from "react";
 import { View, TouchableOpacity } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { styles } from "./styles";
-import CompostHeader from "components/CompostHeader";
-import MenuIconHeader from "components/MenuIconHeader";
-import SproutsHeader from "components/SproutsHeader";
 import WebView from "react-native-webview";
 import Colors from "constants/Colors";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { ActivityIndicator } from "react-native-paper";
-import { analyticsService } from "services/analytics";
-import { useRecoilValue } from "recoil";
-import { LoggedInUserId } from "services/state";
+import Screen from "components/Screen";
+import Icon from "react-native-vector-icons/EvilIcons";
 
 interface Props {
   navigation: any;
@@ -20,7 +16,7 @@ interface Props {
 
 const Learn: React.FC<Props> = ({ navigation, route }) => {
   const [loading, setLoading] = useState(true);
-  const loggedInUserId = useRecoilValue(LoggedInUserId);
+  const insets = useSafeAreaInsets();
 
   let WebViewRef: WebView<{
     ref: unknown;
@@ -31,22 +27,30 @@ const Learn: React.FC<Props> = ({ navigation, route }) => {
     domStorageEnabled: true;
     allowFileAccess: false;
   }> | null;
-
-  const handleSprouts = () => {
-    analyticsService.track({
-      event: "clicked_sprouts",
-      userId: loggedInUserId,
-    });
-    navigation.navigate("Reward");
-  };
-  const handleStreak=()=>{
-    analyticsService.track({
-      event: "clicked_streaks",
-      userId: loggedInUserId,
-    });
-    navigation.navigate("Reward");
+  const handleBackNavigation=()=>{
+    navigation.navigate("Explore");
   }
   return (
+    <Screen style={styles.container}>
+      <View
+      style={[
+        styles.wrapper,
+        {
+          marginTop: insets.top,
+        },
+      ]}
+    >
+      <View style={styles.container}>
+        <View style={styles.buttonsWrapper}>
+          <TouchableOpacity
+            style={styles.button}
+            onPress={handleBackNavigation}
+          >
+            <Icon name={"close"} size={25}/>
+          </TouchableOpacity>
+        </View>
+      </View>
+    </View>
     <SafeAreaView
       style={styles.containerScreen}
       edges={["left", "right"]}
@@ -96,6 +100,7 @@ const Learn: React.FC<Props> = ({ navigation, route }) => {
         />
       </View>
     </SafeAreaView>
+    </Screen>
   );
 };
 export default Learn;

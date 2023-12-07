@@ -86,6 +86,7 @@ import CompostHeader from "components/CompostHeader";
 import Colors from "constants/Colors";
 import IndividualPartner from "screens/Partners/IndividualPartner";
 import CompostSwap from "screens/Beta/CompostHomeScreen/CompostHomeSwap";
+import Learn from "screens/Beta/Learn/Learn";
 
 const Stack = createStackNavigator();
 
@@ -527,6 +528,20 @@ const RootNavigator = () => {
         component={ProgramsDetail}
         options={{
           gestureEnabled: false,
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="ActionScreenNew"
+        component={ActionScreen}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="Learn"
+        component={Learn}
+        options={{
           headerShown: false,
         }}
       />
