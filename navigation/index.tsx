@@ -628,6 +628,28 @@ const RootNavigator = () => {
           headerShown: false,
         }}
       />
+      <Stack.Screen
+        name="ExploreActionScreen"
+        component={ActionScreen}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="ExplorePathScreen"
+        component={PathPreviewScreen}
+        options={{
+          headerShown: false,
+          gestureEnabled: false,
+        }}
+      />
+      <Stack.Screen
+        name="PartnerDetailScreen"
+        component={IndividualPartner}
+        options={{
+          headerShown: false,
+        }}
+      />
     </Stack.Navigator>
   );
 };
@@ -642,7 +664,7 @@ const Navigation = ({ colorScheme }: { colorScheme: ColorSchemeName }) => {
         const deepLinkData = Linking.parse(initialUrl);
 
         setData(deepLinkData);
-      }    
+      }
     };
 
     if (!data) {
