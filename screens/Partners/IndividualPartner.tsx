@@ -270,7 +270,11 @@ const ListEmpty = () => {
          <TouchableOpacity
             style={styles.backButton}
             onPress={() => {
-              if (!route?.params?.hasOwnProperty("path")) {
+              if (route?.name === "PartnerDetailScreen") {
+                navigation.replace("CompostRoot", {
+                  screen: "Partners",
+                });
+              } else if (!route?.params?.hasOwnProperty("path")) {
                 navigation.navigate("Partners", {
                   screen: "LocalPartners",
                 });

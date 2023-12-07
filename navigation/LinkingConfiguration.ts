@@ -18,9 +18,10 @@ export default {
     // Next, you would need to get the initial URL from your third-party integration
     // It depends on the third-party SDK you use
     // For example, to get the initial URL for branch.io:
-    const params = Branch.getFirstReferringParams();
-
-    return params?.link;
+    const params = await Branch.getFirstReferringParams();
+    if (params?.link) {
+      return params.link as string;
+    }
   },
 
   // Custom function to subscribe to incoming links
@@ -79,16 +80,17 @@ export default {
           },
         },
       },
-      IndividualPartner: {
+      PartnerDetailScreen: {
         path: "partners/partner_profile/:orgId",
       },
-      TreeActionScreen: {
+      ExploreActionScreen: {
         path: "actions/action_detail/:id/track/:trackId",
       },
-      PathPreview: {
+      ExplorePathScreen: {
         path: "actions/path/:trackId",
       },
       BetaWelcomeScreen: {
+        initialRouteName: 'CompostRoot',
         path: "compost_mvp/BetaWelcomeScreen",
       },
     },

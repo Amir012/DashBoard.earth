@@ -51,6 +51,9 @@ import AnonymousLogin from "screens/Auth/AnonymousLogin";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { RootStackParamList } from "./types";
 import CompostBottomTabNavigator from "./Compost/CompostIndex";
+import { useLinkTo } from "@react-navigation/native";
+import extractPathFromURL from '@react-navigation/native/src/extractPathFromURL';
+import * as LinkingExpo from "expo-linking";
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -87,7 +90,9 @@ export const MainNavigation = ({ navigation }: Props) => {
   );
   const setPartnerTrackAvailable = useSetRecoilState(partnerTrackAvaiable);
   const [createMembership] = useMutation(CREATE_MEMBERSHIP_MUTATION);
-
+  const [differedDeepLink, setDifferedDeepLink] = useState<string | undefined>();
+  const linkTo = useLinkTo();
+  
   const { data, loading } = useQuery(VERSION_CHECK, {
     fetchPolicy: "network-only",
   });
@@ -221,7 +226,7 @@ export const MainNavigation = ({ navigation }: Props) => {
       return;
     } else if (link?.indexOf("dashboard-earth://") > -1) {
       setPreviousScreen(link);
-      Linking.openURL(link);
+      setDifferedDeepLink(link);
       return;
     }
     parseDeepLink(link);
@@ -245,6 +250,7 @@ export const MainNavigation = ({ navigation }: Props) => {
       },
     });
   };
+
   const parseDeepLink = async (link: string) => {
     const branch_key =
       Constants?.manifest2?.extra?.expoClient?.extra?.branchApiKey ??
@@ -553,7 +559,13 @@ export const MainNavigation = ({ navigation }: Props) => {
   }, [data, loading]);
 
   const compostNavigation = () => {
-    if (trackExist) {
+    if (differedDeepLink) {
+      const path = extractPathFromURL([LinkingExpo.createURL("/")], differedDeepLink);
+      if (path) {
+        const pathWithSlash = path.startsWith('/') ? path : '/' + path;
+        linkTo(pathWithSlash);
+      }
+    } else if (trackExist) {
       navigation.navigate("CompostRoot", {
         screen: "Explore",
       });

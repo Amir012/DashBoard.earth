@@ -236,7 +236,12 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
       global.deepLinkBackClick = true;
       navigation.navigate("ActionFirstScreen");
     } else {
-      if (route?.params?.previousScreen) {
+      if (route?.name === "ExplorePathScreen") {
+        navigation.replace("CompostRoot", {
+          screen: "Explore",
+        });
+      }
+      else if (route?.params?.previousScreen) {
         navigation.pop();
       } else {
         navigation.navigate("ActionFirstScreen");
