@@ -565,15 +565,6 @@ export const MainNavigation = ({ navigation }: Props) => {
         const pathWithSlash = path.startsWith('/') ? path : '/' + path;
         linkTo(pathWithSlash);
       }
-    } else if (trackExist) {
-      navigation.navigate("CompostRoot", {
-        screen: "Explore",
-      });
-    } else {
-      navigation.reset({
-        index: 0,
-        routes: [{ name: "CompostRoot" }],
-      });
     }
   };
 
