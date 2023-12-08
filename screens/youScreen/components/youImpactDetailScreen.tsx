@@ -139,18 +139,6 @@ const YouImpactDetailScreen: React.FC<Props> = ({
     }
   };
 
-  const shareContentHandler = async () => {
-    try {
-      analytics.track("reffer_friend_clicked");
-      Segment?.cio?.track(loggedInUserId, {
-        name: "reffer_friend_clicked",
-      });
-      createDeepLLink();
-    } catch (error) {
-      console.log(error.message);
-    }
-  };
-
   const onScroll = useCallback(
     (event: NativeSyntheticEvent<NativeScrollEvent>) => {
       const slideSize = event.nativeEvent.layoutMeasurement.width;
@@ -196,20 +184,13 @@ const YouImpactDetailScreen: React.FC<Props> = ({
         )}
         {impactDataList?.length > 0 ? (
           <>
-            <View style={styles.versionThreeGifView}>
-              <Image
-                style={{ height: "100%", width: "100%", borderRadius: 15 }}
-                resizeMode="contain"
-                source={require("../../../assets/images/Gif.gif")}
-              />
-            </View>
             <View style={styles.listHeaderComponent}>
               <Text style={styles.versionThreeTitle}>
                 {LanguageTranslation("YOUR_IMPACTS", language)}
               </Text>
               <View style={{ paddingTop: 8 }}>
                 <Text style={styles.versionThreeDes}>
-                  {LanguageTranslation("YOUR_IMPACT_TEXT", language)}
+                  {LanguageTranslation("YOU_PAGE_YOUR_IMPACTS_DESCRIPTION", language)}
                 </Text>
               </View>
             </View>
@@ -228,7 +209,7 @@ const YouImpactDetailScreen: React.FC<Props> = ({
                         styles.impactView,
                         {
                           height: !item?.show ? 390 : undefined,
-                          backgroundColor: getColorForThirdIndex(index + 1),
+                          backgroundColor: "#F6F7F7",
                         },
                       ]}
                     >
@@ -450,7 +431,7 @@ const YouImpactDetailScreen: React.FC<Props> = ({
             marginTop: 20,
             backgroundColor: "#F6F7F7",
           }}
-          source={require("../../../assets/images/Bookmark.png")}
+          source={require("../../../assets/images/SettingGear.png")}
           title={LanguageTranslation("PROFILE_SETTINGS_TITLE", language) || "My Settings"} //its a hard code data
           description={LanguageTranslation("PROFILE_SETTINGS_SUBTITLE", language) || "See notifications, languages, or log out"}
           onPress={handleSettingNavigation}
