@@ -321,7 +321,7 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
             last_name: lastName,
             email: email,
           });
-          analyticsService.setMxpanelUserId(userId, {});
+          analyticsService.setMixpanelUserId(userId, {});
 
           analyticsService.track({
             event: "signed_in_successfully",
@@ -485,8 +485,8 @@ const SignUpSocialScreen: React.FC<Props> = ({ navigation, route }) => {
               last_name: lastName,
               email: email,
             });
-            analyticsService.setMxpanelUserId(userId, {});
-            analyticsService.setMxpanelUserProfile({
+            analyticsService.setMixpanelUserId(userId, {});
+            analyticsService.setMixpanelUserProfile({
               first_name: firstName,
               last_name: lastName,
               language_code: localStoreLanguage,

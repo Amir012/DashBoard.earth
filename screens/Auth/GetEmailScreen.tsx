@@ -264,7 +264,7 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
           email: userEmail,
         });
         analyticsService.setMxpanelUserId(userId, {});
-        analyticsService.setMxpanelUserProfile({
+        analyticsService.setMixpanelUserProfile({
           first_name: firstName,
           last_name: lastName,
           language_code: localStoreLanguage,
@@ -453,7 +453,7 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
       },
       refetchQueries: [GET_USER_JOINED_TRACKS],
     }).then((response: any) => {
-      analyticsService.setMxpanelUserProfile({
+      analyticsService.setMixpanelUserProfile({
         enrolled_in_MVP: true,
       });
       analyticsService.setCioUserProfile(userId, {

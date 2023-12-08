@@ -106,7 +106,7 @@ const YesForkScreen_3: React.FC<Props> = ({ navigation }) => {
       },
       refetchQueries: [GET_USER_JOINED_TRACKS],
     }).then((response: any) => {
-      analyticsService.setMxpanelUserProfile({
+      analyticsService.setMixpanelUserProfile({
         enrolled_in_MVP: true,
       });
       analyticsService.setCioUserProfile(loggedInUserId, {

@@ -520,8 +520,8 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
           email: email,
         });
 
-        analyticsService.setMxpanelUserId(userId, {});
-        analyticsService.setMxpanelUserProfile({
+        analyticsService.setMixpanelUserId(userId, {});
+        analyticsService.setMixpanelUserProfile({
           first_name: firstName,
           last_name: lastName,
           language_code: localStoreLanguage,
@@ -743,7 +743,7 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
             last_name: lastName,
             email: email,
           });
-          analyticsService.setMxpanelUserId(userId, {
+          analyticsService.setMixpanelUserId(userId, {
             language_code: localStoreLanguage ?? "",
             email,
             firstName,
@@ -785,7 +785,7 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
       },
       refetchQueries: [GET_USER_JOINED_TRACKS],
     }).then((response: any) => {
-      analyticsService.setMxpanelUserProfile({
+      analyticsService.setMixpanelUserProfile({
         enrolled_in_MVP: true,
       });
       analyticsService.setCioUserProfile(userIdIs, {
