@@ -38,7 +38,8 @@ import {
 import { useSegment } from "hooks/useSegment";
 import { analytics } from "services/analytics";
 import { Ionicons } from "@expo/vector-icons";
-import storage from "utils/keyValueStorage";
+import { analyticsService } from "services/analytics";
+
 interface Props {
   navigation: any;
   route: any;
@@ -96,6 +97,10 @@ const NeighborhoodScreen: React.FC<Props> = ({ navigation, route }) => {
     );
     if (filtered?.length === 1) {
       setSelectedNeighborhood(filtered[0]);
+      analyticsService.track({
+        event: "user_neighborhood",
+        userId: loggedInUserId,
+      });
     }
 
     const dataToRender: any = text ? filtered : LA;
@@ -129,6 +134,10 @@ const NeighborhoodScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const handleNeighborhoodPress = async (neighborhood: any) => {
     setSelectedNeighborhood(neighborhood);
+    analyticsService.track({
+      event: "user_neighborhood",
+      userId: loggedInUserId,
+    });
     setSaveCahnges(false);
     handleSearch(neighborhood?.neighborhood);
     // You can perform additional actions here if needed

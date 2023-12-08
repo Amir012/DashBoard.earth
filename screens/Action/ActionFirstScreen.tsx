@@ -32,6 +32,8 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import ProgramDetailActionCard from "screens/ProgramsDetailView/components/ProgramDetailActionCard";
 import { LinearGradient } from "expo-linear-gradient";
 import Colors from "constants/Colors";
+import { analyticsService } from "services/analytics";
+
 interface Props {
   navigation: any;
   route: any;
@@ -276,6 +278,10 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
           <TouchableOpacity
             style={{ marginHorizontal: 16 }}
             onPress={() => {
+              analyticsService.track({
+                event: "learn_more_compost",
+                userId: loggedInUserId,
+              });
               navigation.navigate("Learn");
             }}
           >
