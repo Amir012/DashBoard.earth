@@ -98,6 +98,10 @@ export default function CompostBottomTabNavigator() {
             tabPress: (e) => {
               e.preventDefault();
               setDefaultTab(true);
+              analyticsService.track({
+                event: "track_tab_tapped",
+                userId: loggedInUserId,
+              });
               if (isCompostTrackExist === false) {
                 navigation.navigate("BetaWelcomeScreen");
               } else {

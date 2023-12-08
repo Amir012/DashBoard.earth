@@ -9,6 +9,8 @@ import { LA } from "components/Neighborhood";
 import { TouchableOpacity } from "react-native-gesture-handler";
 import { Neighborhood } from "types/userTypes";
 import { useUserSettings } from "context/UserProvider";
+import { analyticsService } from "services/analytics";
+import { LoggedInUserId } from "../../../../services/state";
 
 const SelectNeighborhoodTab = React.forwardRef<TextInput>(({  }, ref) => {
   const languages = useRecoilValue(LanguageData);
@@ -17,7 +19,8 @@ const SelectNeighborhoodTab = React.forwardRef<TextInput>(({  }, ref) => {
   const { updateCurrentNeighborhood } = useUserSettings();
   const [keyboardHeight, setKeyboardHeight] = useState<number>(0);
   const [keyboardVisible, setKeyboardVisible] = useState<boolean>(false);
-
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
+  
   const handleSearch = (text: string) => {
     setSearchText(text);
     filterNeighborhoods(text);
@@ -57,6 +60,10 @@ const SelectNeighborhoodTab = React.forwardRef<TextInput>(({  }, ref) => {
 
   const onSelectNeighborhood = useCallback((selectedNeighborhood: Neighborhood) => {
     updateCurrentNeighborhood(selectedNeighborhood);
+    analyticsService.track({
+      event: "user_neighborhood",
+      userId: loggedInUserId,
+    });
   }, [updateCurrentNeighborhood]);
 
   return (
