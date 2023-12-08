@@ -510,8 +510,8 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
             email: userEmail,
           }
         );
-        analyticsService.setMxpanelUserId(userId, {});
-        analyticsService.setMxpanelUserProfile(
+        analyticsService.setMixpanelUserId(userId, {});
+        analyticsService.setMixpanelUserProfile(
           {
             language_code: localStoreLanguage ?? "",
             first_name: firstName,
@@ -732,7 +732,7 @@ const SignInScreen: React.FC<Props> = ({ navigation, route }) => {
 
         syncTimezone();
         if (sourceLogin) {
-          analyticsService.setMxpanelUserId(userId, {
+          analyticsService.setMixpanelUserId(userId, {
             userProperties: {
               language_code: localStoreLanguage ?? "",
               email,

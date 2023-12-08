@@ -16,7 +16,7 @@ const Fork: React.FC<Props> = ({ navigation }) => {
   const loggedInUserId = useRecoilValue(LoggedInUserId);
 
   const handleSomtimes = () => {
-    analyticsService.setMxpanelUserProfile({
+    analyticsService.setMixpanelUserProfile({
       composter: "sometimes",
     });
     if (loggedInUserId) {
@@ -33,7 +33,7 @@ const Fork: React.FC<Props> = ({ navigation }) => {
   };
 
   const handleNo = () => {
-    analyticsService.setMxpanelUserProfile({
+    analyticsService.setMixpanelUserProfile({
       composter: "no",
     });
     if (loggedInUserId) {
@@ -50,7 +50,7 @@ const Fork: React.FC<Props> = ({ navigation }) => {
   };
 
   const handleYes = () => {
-    analyticsService.setMxpanelUserProfile({
+    analyticsService.setMixpanelUserProfile({
       composter: "yes",
     });
     if (loggedInUserId) {

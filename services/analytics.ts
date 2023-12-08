@@ -52,11 +52,11 @@ class AnalyticsService {
       this.segment?.cio?.trackAnonymous(segmentPayload);
     }
   };
-  setMxpanelUserId = async (userId: string, userProperties: any) => {   
+  setMixpanelUserId = async (userId: string) => {   
     analytics.identify(userId);
     analytics.alias("create_alias", userId); 
   };
-  setMxpanelUserProfile = async (userProperties: any) => {   
+  setMixpanelUserProfile = async (userProperties: any) => {   
     analytics.getPeople().set({
       ...userProperties,
       date: new Date().toDateString()

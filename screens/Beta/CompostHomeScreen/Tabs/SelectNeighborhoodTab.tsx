@@ -60,8 +60,17 @@ const SelectNeighborhoodTab = React.forwardRef<TextInput>(({  }, ref) => {
 
   const onSelectNeighborhood = useCallback((selectedNeighborhood: Neighborhood) => {
     updateCurrentNeighborhood(selectedNeighborhood);
+    analyticsService.setMixpanelUserProfile({
+      neighborhood: selectedNeighborhood.neighborhood,
+    });
+    analyticsService.setCioUserProfile(loggedInUserId, {
+      neighborhood: selectedNeighborhood.neighborhood,
+    });
     analyticsService.track({
       event: "user_neighborhood",
+      eventProperties: {
+        neighborhood: selectedNeighborhood.neighborhood,
+      },
       userId: loggedInUserId,
     });
   }, [updateCurrentNeighborhood]);

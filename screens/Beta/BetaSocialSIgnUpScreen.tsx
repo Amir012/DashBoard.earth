@@ -321,8 +321,8 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
           email: email,
         });
 
-        analyticsService.setMxpanelUserId(userId, {});
-        analyticsService.setMxpanelUserProfile({
+        analyticsService.setMixpanelUserId(userId, {});
+        analyticsService.setMixpanelUserProfile({
           first_name: firstName,
           last_name: lastName,
           language_code: localStoreLanguage,
@@ -370,7 +370,7 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
       },
       refetchQueries: [GET_USER_JOINED_TRACKS],
     }).then((response: any) => {
-      analyticsService.setMxpanelUserProfile({
+      analyticsService.setMixpanelUserProfile({
         enrolled_in_MVP: true,
       });
       analyticsService.setCioUserProfile(userId, {
@@ -579,7 +579,7 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
                 neighborhood: neighborhood || "",
               },
             }).then(async (res: any) => {
-              analyticsService.setMxpanelUserId(userId, {});
+              analyticsService.setMixpanelUserId(userId, {});
               analyticsService.setCioUserProfile(userId, {
                 first_name: firstName,
                 last_name: lastName,

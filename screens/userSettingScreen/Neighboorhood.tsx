@@ -48,26 +48,27 @@ interface Props {
 const NeighborhoodScreen: React.FC<Props> = ({ navigation, route }) => {
   const [searchText, setSearchText] = useState("");
   const languages = useRecoilValue(LanguageData);
-  const [language, setLanguage] = useState("");
   const [saveCahnges, setSaveCahnges] = useState(true);
   const [selectedNeighborhood, setSelectedNeighborhood] = useState(null);
   const [dataRrender, setDataRender] = useState(null);
   const [emptyText, setEmptyText] = useState(false);
   const [accessToken, setAccessToken] = useState("");
   const loggedInUserId = useRecoilValue(LoggedInUserId);
-  const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
   const [createUserLocation] = useMutation(CREATE_USER_LOCATION);
   const locationTypeData = useRecoilValue(LocationTypeData);
   const [UpdateUserLocation] = useMutation<unknown>(UPDATE_USER_LOCATION);
   const [UpdateUserSetting] = useMutation<unknown>(
     UPDATE_USER_SETTINGS_NEIGHBORHOOD
   );
+
   const { Segment } = useSegment();
   let Dictionary = route?.params?.data === "meTab" ? true : false;
   const { data, loading } = useQuery(GET_USER_LOCATION, {
     fetchPolicy: "no-cache",
   });
+
   useEffect(() => {}, [data, !loading]);
+
   useEffect(() => {
     (async () => {
       const localStoreLanguage = await AsyncStorage.getItem("Language");
@@ -86,6 +87,7 @@ const NeighborhoodScreen: React.FC<Props> = ({ navigation, route }) => {
       }
     })();
   }, []);
+
   const handleBackNavigation = () => {
     navigation.goBack();
   };
@@ -111,12 +113,14 @@ const NeighborhoodScreen: React.FC<Props> = ({ navigation, route }) => {
       setEmptyText(false);
     }
   };
+
   useEffect(() => {
     (async () => {
       const token: any = await AsyncStorage.getItem(ACCESS_TOKEN);
       setAccessToken(token);
     })();
   }, [ACCESS_TOKEN]);
+
   useEffect(() => {
     if (
       searchText?.toLocaleLowerCase() ===
@@ -134,12 +138,9 @@ const NeighborhoodScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const handleNeighborhoodPress = async (neighborhood: any) => {
     setSelectedNeighborhood(neighborhood);
-    analyticsService.track({
-      event: "user_neighborhood",
-      userId: loggedInUserId,
-    });
     setSaveCahnges(false);
     handleSearch(neighborhood?.neighborhood);
+
     // You can perform additional actions here if needed
     if (accessToken === null) {
       let neighbourhood_name = neighborhood?.neighborhood;
@@ -152,38 +153,7 @@ const NeighborhoodScreen: React.FC<Props> = ({ navigation, route }) => {
         JSON.stringify(location)
       );
       handleSearch("");
-      if (loggedInUserId) {
-        Segment?.cio?.track(loggedInUserId, {
-          name: "user_neighborhood",
-          data: {
-            neighborhood: neighborhood?.neighborhood,
-          },
-        });
-        analytics.track("user_neighborhood", {
-          neighborhood: neighborhood?.neighborhood,
-        });
-        analytics.getPeople().set({
-          neighborhood: neighborhood?.neighborhood,
-        });
-        Segment?.cio?.identify(loggedInUserId, {
-          neighborhood: neighborhood?.neighborhood,
-          email: loggedInUserEmail,
-        });
-      } else {
-        Segment?.cio?.trackAnonymous({
-          name: "user_neighborhood",
-          data: {
-            neighborhood: neighborhood?.neighborhood,
-          },
-        });
-        analytics.track("user_neighborhood", {
-          neighborhood: neighborhood?.neighborhood,
-        });
-        analytics.getPeople().set({
-          neighborhood: neighborhood?.neighborhood,
-        });
-      }
-
+    
       navigation.navigate("SignUpSocialScreen", {
         data: {
           neighbourhood_name,
@@ -260,6 +230,39 @@ const NeighborhoodScreen: React.FC<Props> = ({ navigation, route }) => {
           });
         }
       }
+
+      if (loggedInUserId) {
+        analyticsService.track({
+          event: "user_neighborhood",
+          eventProperties: {
+            neighborhood: item?.neighborhood,
+          },
+          userId: loggedInUserId,
+        });
+        analyticsService.setMixpanelUserProfile({
+          neighborhood: item?.neighborhood,
+        });
+        analyticsService.setCioUserProfile(loggedInUserId, {
+          neighborhood: item?.neighborhood,
+        });
+      } else {
+        analyticsService.track({
+          event: "user_neighborhood",
+          eventProperties: {
+            neighborhood: item?.neighborhood,
+          },
+        });
+        Segment?.cio?.trackAnonymous({
+          name: "user_neighborhood",
+          data: {
+            neighborhood: item?.neighborhood,
+          },
+        });
+        analytics.getPeople().set({
+          neighborhood: item?.neighborhood,
+        });
+      }
+      
       setAccessToken(token);
       navigation.reset({
         index: 0,

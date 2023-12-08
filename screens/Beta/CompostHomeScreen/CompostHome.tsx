@@ -292,7 +292,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
         userId: loggedInUserId,
       });
 
-      analyticsService.setMxpanelUserProfile({
+      analyticsService.setMixpanelUserProfile({
         notifications_settings: "yes",
       });
       analyticsService.setCioUserProfile(loggedInUserId, {
@@ -308,7 +308,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
         userId: loggedInUserId,
       });
 
-      analyticsService.setMxpanelUserProfile({
+      analyticsService.setMixpanelUserProfile({
         notifications_settings: "no",
       });
       analyticsService.setCioUserProfile(loggedInUserId, {
@@ -327,7 +327,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
               push_token: token || "",
               email: loggedInUserEmail,
             });
-            analyticsService.setMxpanelUserProfile({
+            analyticsService.setMixpanelUserProfile({
               push_token: token || "",
             });
             if (token !== "") {
@@ -342,7 +342,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
               push_token: token || "",
               email: loggedInUserEmail,
             });
-            analyticsService.setMxpanelUserProfile({
+            analyticsService.setMixpanelUserProfile({
               push_token: token || "",
             });
           }
