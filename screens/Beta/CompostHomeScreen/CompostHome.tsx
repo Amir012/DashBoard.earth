@@ -49,9 +49,7 @@ import { apiClient2 } from "services/api";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import LogoutModal from "components/LogoutModal";
 import { useSegment } from "hooks/useSegment";
-import {
-  CustomerIO,
-} from "customerio-reactnative";
+import { CustomerIO } from "customerio-reactnative";
 import LogRocket from "@logrocket/react-native";
 import { CURRENT_USER_DISPLAY_NAME } from "modules/Auth";
 import { useSprouts } from "context/SproutsProvider";
@@ -63,7 +61,7 @@ import { useFocusEffect, useScrollToTop } from "@react-navigation/native";
 import CompostMemberAvatars from "components/CompostMemberAvatars";
 import Typography from "constants/Typography";
 import { storageService } from "services/storage";
-import { useNotifications  } from "context/NotificationsProvider";
+import { useNotifications } from "context/NotificationsProvider";
 import { useAppState } from "hooks/useAppState";
 
 interface Props {
@@ -133,14 +131,11 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
     }, [])
   );
 
-  const onAppStateChange = useCallback(
-    async (appState: string) => {
-      if (appState === "active") {
-        fetchStreak();
-      }
-    },
-    []
-  );
+  const onAppStateChange = useCallback(async (appState: string) => {
+    if (appState === "active") {
+      fetchStreak();
+    }
+  }, []);
 
   useAppState(onAppStateChange);
 
@@ -190,13 +185,11 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
     };
   }, []);
 
-  const [getCompostCount, { data: compostCount, loading: compostLoading }] = useLazyQuery(
-    GET_COMPOST_ACTION_COMPLETEION_COUNT,
-    {
+  const [getCompostCount, { data: compostCount, loading: compostLoading }] =
+    useLazyQuery(GET_COMPOST_ACTION_COMPLETEION_COUNT, {
       client: apiClient2,
       fetchPolicy: "no-cache",
-    }
-  );
+    });
   const { data: userData, loading: userDataLLoading } = useQuery(
     CURRENT_USER_DISPLAY_NAME,
     {
@@ -253,7 +246,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
 
   useEffect(() => {
     (async () => {
-      getCompostCount()
+      getCompostCount();
       let permission = await Notifications?.getPermissionsAsync();
       let asyncPermission = await AsyncStorage.getItem(
         "notification_permission"
@@ -369,10 +362,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
         }
       });
       compostCount?.getCurrentActionWeek?.forEach((item: any) => {
-        if (
-          indexCount <= 2 &&
-          item?.user?.profilePicture === null 
-        ) {
+        if (indexCount <= 2 && item?.user?.profilePicture === null) {
           filteredDataCount.push({ ...item.user });
           indexCount++;
         }
@@ -501,19 +491,22 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
     return text.length < 23 ? text : `${text?.substring(0, 22)}...`;
   }, []);
 
-  const renderTabs = useCallback(
-    (selectedItem: number, userNeighborhood: string) => {
-      const items = getTabs(userNeighborhood);
+  const renderTabs = (selectedItem: number, userNeighborhood: string) => {
+    const items = getTabs(userNeighborhood);
 
-      return (
-        <View
-          style={{
-            paddingEnd: 22,
-            paddingStart: 10,
-            flexDirection: "row",
-          }}
-        >
-          {items.map((item) => (
+    return (
+      <View
+        style={{
+          paddingEnd: 22,
+          paddingStart: 10,
+          flexDirection: "row",
+        }}
+      >
+        {items.map((item) => {
+          const title = item.translationText
+            ? LanguageTranslation(item.translationText, language)
+            : parseHeaderText(item?.text) ?? "Tab name missing";
+          return (
             <TouchableOpacity
               key={item.id}
               onPress={() => handleItemClick(item.id)}
@@ -531,17 +524,14 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
                   { opacity: selectedItem === item?.id ? 1 : 0.5 },
                 ]}
               >
-                {item.translationText
-                  ? LanguageTranslation(item.translationText, language)
-                  : parseHeaderText(item?.text) ?? "Tab name missing"}
+                {title}
               </Text>
             </TouchableOpacity>
-          ))}
-        </View>
-      );
-    },
-    [selectedItem]
-  );
+          );
+        })}
+      </View>
+    );
+  };
 
   const renderSelectedTab = (selectedIndex?: number) => {
     switch (selectedIndex) {
@@ -602,7 +592,8 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
       let currentDate = moment(new Date()).format("MM/DD/YYYY");
       const actionCompletionDate = moment(
         compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.action
-          ?.userActions?.nodes[0]?.actionCompleteDate, "MM/DD/YYYY"
+          ?.userActions?.nodes[0]?.actionCompleteDate,
+        "MM/DD/YYYY"
       ).format("MM/DD/YYYY");
       setCompostComplete(true);
       if (
@@ -637,7 +628,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
         actionId:
           compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.actionId,
       },
-    refetchQueries: [{ query: GET_COMPOST_ACTION_COMPLETEION_COUNT }],
+      refetchQueries: [{ query: GET_COMPOST_ACTION_COMPLETEION_COUNT }],
     });
     getCompostCount();
     if (createActionResult?.data?.createUserAction?.userAction?.id) {
@@ -774,9 +765,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
     }
   };
   return (
-    <View
-      style={styles.main_container_CompostHome}
-    >
+    <View style={styles.main_container_CompostHome}>
       {loading ? (
         <ActivityIndicator
           color={Colors.boldGreenGround}

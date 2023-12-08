@@ -65,6 +65,7 @@ const ProgramDetailActionCard: React.FC<Props> = ({
         trackId,
         dataTags,
         actionTitle,
+        from: "ProgramsDetail",
       });
     } else {
       navigation.navigate("ActionScreenNew", {
@@ -74,6 +75,7 @@ const ProgramDetailActionCard: React.FC<Props> = ({
         ownerId,
         dataTags,
         actionTitle,
+        from: "ProgramsDetail",
       });
     }
   };
