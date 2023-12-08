@@ -264,10 +264,7 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
           style={{ flexGrow: 1 }}
           showsVerticalScrollIndicator={false}
         >
-          <View style={{ paddingTop: 18 }}>
-            <Text style={styles.heading_text}>
-              {LanguageTranslation("ACTIONS_INTREST_HEADER", language)}
-            </Text>
+          <View style={{ paddingTop: 10, paddingBottom: 15 }}>
             <TagsComponent
               onPress={DataTags}
               dataTagsList={dataTagsList}

@@ -43,7 +43,6 @@ const styles = StyleSheet.create({
     row: {
         flexDirection: 'row',
         justifyContent: 'flex-start',
-        marginBottom: 8,
     },
 });
 

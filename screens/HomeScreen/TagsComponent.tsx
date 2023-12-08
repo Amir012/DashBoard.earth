@@ -51,7 +51,7 @@ const TagsComponent: React.FC<Props> = ({
         horizontal
         showsVerticalScrollIndicator={false}
         showsHorizontalScrollIndicator={false}
-        contentContainerStyle={{ paddingLeft: 20, marginTop: 10 }}
+        contentContainerStyle={{ paddingLeft: 20, marginTop: 5 }}
       >
         <ColumnedView data={data?.dataTags?.nodes} numColumns={numColumns} renderItem={(item) => {
           return <TouchableOpacity key={item?.name} onPress={() => handleCategory(item)}>
