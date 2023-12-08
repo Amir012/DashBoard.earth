@@ -36,6 +36,8 @@ import CustomNotificationPreferenceButton from "./components/CustomNotificationP
 import { CustomerIO } from "customerio-reactnative";
 import * as Notifications from "expo-notifications";
 import LogoutModal from "components/LogoutModal";
+import Colors from "constants/Colors";
+import Typography from "constants/Typography";
 
 interface Props {
   navigation: any;
@@ -134,12 +136,12 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
       uri: language == "es-mx" ? EsTermsURI : termsURI,
     });
   };
-  const handleClimateNaviigation=()=>{
-    navigation.navigate('UserInterests', { data: 'meTab' });
-  }
-  const handleNeigbhorhoodNavigation=()=>{
-    navigation.navigate("NeighborhoodScreen",{data:'meTab'})
-  }
+  const handleClimateNaviigation = () => {
+    navigation.navigate("UserInterests", { data: "meTab" });
+  };
+  const handleNeigbhorhoodNavigation = () => {
+    navigation.navigate("NeighborhoodScreen", { data: "meTab" });
+  };
   const handleResetPasswordNavigation = () => {
     navigation.navigate("ResetPasswordScreen");
   };
@@ -179,75 +181,98 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
         <Text style={styles.userSettingTitle}>
           {LanguageTranslation("SETTINGS_CAP", languages)}
         </Text>
-        <ImageBackground
-          style={styles.userSettingBackImg}
-          source={require("../../assets/images/YouBackground.png")}
-        >
-          <View style={{ marginTop: 40 }}>
-             <CustomLanguageButton
+        <View style={{ marginTop: 40 }}>
+          <CustomLanguageButton
             language={language}
             onPressEnglish={() => handleEnglish()}
             onPressSpanish={() => handleSpenish()}
           />
-          </View>
-          <CustomNotificationPreferenceButton
-            handlePopUp={handlePopUp}
-            onPressHandelNotNow={handleNotNow}
-            onPressHandlePopup={() => setHandlePopUp(true)}
-            onPressHandleGoToSetting={handleGoToSetting}
-          />
-          <SettingButton
-              title={LanguageTranslation("ACCOUNT_DETAILS", languages)}
-              onPress={handleUserDetail}
-              description={LanguageTranslation(
-                "ACCOUNT_DETAILS_SUBTITLE",
-                languages
-              )}
-            />
-            <SettingButton
-            onPress={handleClimateNaviigation}
-            title={LanguageTranslation("EDIT_CLIMATE_INTERESTS", languages)}
-            description={LanguageTranslation(
-              "EDIT_CLIMATE_INTERESTS_SUBTITLE",
-              languages
-            )}
-          />
-          <SettingButton
-            onPress={handleNeigbhorhoodNavigation}
-            title={LanguageTranslation("EDIT_NEIGHBORHOOD", languages)||"Edit"}
-            description={LanguageTranslation("EDIT_NEIGHBORHOOD_SUBTITLE", languages)}
-          />
-          <SettingButton
-            onPress={handleResetPasswordNavigation}
-            title={LanguageTranslation("RESET_PASSWORD", languages)}
-            description={LanguageTranslation(
-              "RESET_YOUR_PASSWORD_TEXT",
-              languages
-            )}
-          />
-          <SettingButton
-            onPress={handleFormDownload}
-            title={LanguageTranslation("FORMS_DOWNLOAD_CAP", languages)}
-            description={LanguageTranslation("FORM_DOWNLOAD_TEXT", languages)}
-          />
-          <Button
-            style={styles.settingLogoutBtn}
-            label={LanguageTranslation("LOGOUT", languages)}
-            // onPress={handleLogout}
-            onPress={()=>setmeTabModal(true)}
-          />
-          <TouchableOpacity style={[styles.deleteOpacity]} onPress={()=>{handleDeleteAccountNavigation()}}>
-            <Text style={styles.deleteText}>
-              {LanguageTranslation("DELETE_ACCOUNT", languages)}
+        </View>
+        <CustomNotificationPreferenceButton
+          handlePopUp={handlePopUp}
+          onPressHandelNotNow={handleNotNow}
+          onPressHandlePopup={() => setHandlePopUp(true)}
+          onPressHandleGoToSetting={handleGoToSetting}
+        />
+        <SettingButton
+          title={LanguageTranslation("ACCOUNT_DETAILS", languages)}
+          onPress={handleUserDetail}
+          description={LanguageTranslation(
+            "ACCOUNT_DETAILS_SUBTITLE",
+            languages
+          )}
+        />
+        <SettingButton
+          onPress={handleClimateNaviigation}
+          title={LanguageTranslation("EDIT_CLIMATE_INTERESTS", languages)}
+          description={LanguageTranslation(
+            "EDIT_CLIMATE_INTERESTS_SUBTITLE",
+            languages
+          )}
+        />
+        <SettingButton
+          onPress={handleNeigbhorhoodNavigation}
+          title={LanguageTranslation("EDIT_NEIGHBORHOOD", languages) || "Edit"}
+          description={LanguageTranslation(
+            "EDIT_NEIGHBORHOOD_SUBTITLE",
+            languages
+          )}
+        />
+        <SettingButton
+          onPress={handleResetPasswordNavigation}
+          title={LanguageTranslation("RESET_PASSWORD", languages)}
+          description={LanguageTranslation(
+            "RESET_YOUR_PASSWORD_TEXT",
+            languages
+          )}
+        />
+        <SettingButton
+          onPress={handleFormDownload}
+          title={LanguageTranslation("FORMS_DOWNLOAD_CAP", languages)}
+          description={LanguageTranslation("FORM_DOWNLOAD_TEXT", languages)}
+        />
+        <View style={{paddingHorizontal: 40, paddingVertical: 30}}>
+          <TouchableOpacity
+            style={{
+              width: "85%",
+              borderRadius: 30,
+              height: 45,
+              backgroundColor: Colors.primaryGround900,
+              alignSelf: "center",
+              justifyContent: "center",
+              alignItems: "center",
+            }}
+            onPress={() => setmeTabModal(true)}
+          >
+            <Text
+              style={{
+                color: "#FFF",
+                fontSize: 15,
+                fontWeight: '900',
+                fontFamily: 'gilroy-bold'
+              }}
+            >
+              {LanguageTranslation("LOGOUT", language) || "LOGOUT"}
             </Text>
           </TouchableOpacity>
-        </ImageBackground>
+        </View>
+
+        <TouchableOpacity
+          style={[styles.deleteOpacity]}
+          onPress={() => {
+            handleDeleteAccountNavigation();
+          }}
+        >
+          <Text style={styles.deleteText}>
+            {LanguageTranslation("DELETE_ACCOUNT", languages)}
+          </Text>
+        </TouchableOpacity>
         <LogoutModal
-        navigation={navigation}
-        hide={() => Close()}
-        isVisible={meTabModal}
-        // meTabClick={meTabScreen}
-      />
+          navigation={navigation}
+          hide={() => Close()}
+          isVisible={meTabModal}
+          // meTabClick={meTabScreen}
+        />
       </ScrollView>
     </View>
   );

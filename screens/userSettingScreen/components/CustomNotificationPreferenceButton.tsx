@@ -62,7 +62,7 @@ const CustomNotificationPreferenceButton: React.FC<Props> = ({
             {LanguageTranslation("NOTIFICATION_PREFERENCES", languages)}
           </Text>
           <Button
-            label={LanguageTranslation("APPBUILD_UPDATE_BUTTON", languages)}
+            label={LanguageTranslation("APPBUILD_UPDATE_BUTTON", languages) || "UPDATE"}
             style={styles.notificationBtn}
             onPress={onPressHandlePopup}
           />

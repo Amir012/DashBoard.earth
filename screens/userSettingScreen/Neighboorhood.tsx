@@ -376,14 +376,16 @@ const NeighborhoodScreen: React.FC<Props> = ({ navigation, route }) => {
         </View>
       </View>
       {emptyText === false && accessToken ? (
-        <View style={styles.buttonView}>
-          <Button
-            disabled={saveCahnges}
-            style={styles.Selector_button}
-            label={"save changes"}
-            labelStyle={{ color: "#000000" }}
-            onPress={() => handleNeighborhood(selectedNeighborhood)}
-          />
+        <View style={{paddingHorizontal: 28, width: '100%', alignItems: 'center'}}>
+          <View style={styles.buttonView}>
+            <Button
+              disabled={saveCahnges}
+              style={styles.Selector_button}
+              label={"save changes"}
+              labelStyle={{ color: "#FFF" }}
+              onPress={() => handleNeighborhood(selectedNeighborhood)}
+            />
+          </View>
         </View>
       ) : null}
     </View>

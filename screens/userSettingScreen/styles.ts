@@ -5,7 +5,7 @@ import Colors from 'constants/Colors';
 export const styles = StyleSheet.create({
   settingMain: {
     flex: 1,
-    backgroundColor: Colors.warmNaturalType,
+    backgroundColor: "#FFF",
     paddingTop: Platform.OS === 'ios' ? "5%" : "3%",
   },
   header_view:{
@@ -86,7 +86,7 @@ export const styles = StyleSheet.create({
   userSettingScroll: {
     flexGrow: 1,
     marginTop: 40,
-    backgroundColor: Colors.warmNaturalType,
+    backgroundColor: "#FFFFFF",
   },
   settingTermsContainer: {
     alignItems: 'center',
@@ -99,14 +99,14 @@ export const styles = StyleSheet.create({
   },
   settingLogoutBtn: {
     marginHorizontal: 26,
-    backgroundColor: Colors.lightGreen,
+    backgroundColor: "#253837",
     marginVertical: 26,
   },
 
   // Reset Password
   resetPasswordMain: {
     flex: 1,
-    backgroundColor: Colors.warmNaturalType,
+    backgroundColor: "#FFF",
   },
   resetPasswordScroll: {
     flexGrow: 1,
@@ -158,7 +158,7 @@ export const styles = StyleSheet.create({
   },
 
   resetPasswordBtn: {
-    backgroundColor: Colors.lightGreen,
+    backgroundColor: Colors.primaryGround900,
     marginHorizontal: 26,
     marginVertical: 26,
   },
@@ -250,7 +250,6 @@ export const styles = StyleSheet.create({
   neighborhood_scroll: {
     width: "93%",
     alignSelf:'center',
-    backgroundColor: Colors.warmNaturalType,
   },
   emptyComponent:{
     flex:1,
@@ -265,12 +264,12 @@ export const styles = StyleSheet.create({
     color:Colors.black,
     width:"85%",
     marginHorizontal: 26,
-    backgroundColor: Colors.lightGreen,
+    backgroundColor: Colors.primaryGround900,
     marginVertical: 26,
   },
   buttonView:{
     width:"100%",
-    backgroundColor:'#FAF6EA',
+    backgroundColor:'#FFF',
     position:'absolute',
     bottom:'0%'
   },
