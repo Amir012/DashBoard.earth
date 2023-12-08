@@ -489,6 +489,7 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
           createTrackMembership(compostTrack?.tracks?.nodes[0]?.id);
         }
       } else {
+        setCompostTrack(true);
         navigation.reset({
           index: 0,
           routes: [{ name: "CompostRoot" }],

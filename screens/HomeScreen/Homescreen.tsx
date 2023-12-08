@@ -80,6 +80,7 @@ import { useUserSettings } from "context/UserProvider";
 import HomeScreenShimer from "components/ShimerEffect/HomeScreenShimerShadow";
 import { useNotifications } from "context/NotificationsProvider";
 import useSetLocation from "hooks/useSetLocation";
+import { compostTrackExist } from "../../services/state";
 
 interface Props {
   navigation: any;
@@ -118,7 +119,7 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
   const [anonymousUser, setanonymousUser] = useState<any>();
   const [neighboorhoodName, setNeighboorhoodName] = useState<any>();
   const { reset } = useUserSettings();
-
+  const setCompostTrack = useSetRecoilState(compostTrackExist);
   const [createUserLocation] = useMutation(CREATE_USER_LOCATION);
   const [screenWidth, setScreenWidth] = useState(
     Dimensions.get("window").width
@@ -1045,15 +1046,15 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
         (item: any) => compostTrack?.tracks?.nodes[0]?.id === item?.trackId
       );
       if (idExist) {
+        setCompostTrack(true);
         storageService.setCompostMVP("true");
         navigation.reset({
           index: 0,
           routes: [{ name: "CompostRoot" }],
         });
       } else {
-        navigation.reset({
-          index: 0,
-          routes: [{ name: "CompostRoot" }],
+        navigation.navigate("CompostRoot", {
+          screen: "Explore",
         });
       }
     }
