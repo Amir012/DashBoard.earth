@@ -11,7 +11,12 @@ import {
 } from "react-native";
 import { styles } from "./styles";
 import { useRecoilState, useRecoilValue, useSetRecoilState } from "recoil";
-import { LanguageData, LoggedInUserId, UserInfo, afterAuthDataState } from "services/state";
+import {
+  LanguageData,
+  LoggedInUserId,
+  UserInfo,
+  afterAuthDataState,
+} from "services/state";
 import { LanguageTranslation } from "utils/LanguageData";
 import NoProgramCard from "./components/NoProgramCard";
 import VersionTwoCard from "./components/versionTwoCard";
@@ -51,15 +56,14 @@ const YouScreen: React.FC<Props> = ({ navigation, route }) => {
   const [filteredImpactdata1_3, setFilteredImpactdata1_3] = useState();
   const [UserImpacts, setUserImpacts] = useState();
   const setAuthData = useSetRecoilState(afterAuthDataState);
-  const authData=useRecoilValue(afterAuthDataState)
+  const authData = useRecoilValue(afterAuthDataState);
 
   const { data, refetch: refetchCurrentUser } = useQuery(CURRENT_USER_DATA, {
     fetchPolicy: "network-only",
   });
 
-  useEffect(()=>{
-  },[refetchCurrentUser])
-  
+  useEffect(() => {}, [refetchCurrentUser]);
+
   const [GetUserImpact] = useLazyQuery(GET_ALL_USER_IMPACTS, {
     fetchPolicy: "network-only",
     onCompleted(data) {
@@ -82,18 +86,18 @@ const YouScreen: React.FC<Props> = ({ navigation, route }) => {
     if (!TotalCountLoading && TotalCountData?.user?.userCharacteristic?.id) {
       try {
         await AsyncStorage.setItem(
-          'climateId',
+          "climateId",
           JSON.stringify(TotalCountData?.user?.userCharacteristic?.id)
         );
       } catch (error) {
-        console.error('Error saving data to AsyncStorage:', error);
+        console.error("Error saving data to AsyncStorage:", error);
       }
     }
   };
   useFocusEffect(
     React.useCallback(() => {
       setAuthData(null);
-    },[authData])
+    }, [authData])
   );
 
   const getImpactSeparatelist = (Tag1_1: any, tagStr: any) => {
@@ -369,52 +373,25 @@ const YouScreen: React.FC<Props> = ({ navigation, route }) => {
             source={require("../../assets/images/plusButton.png")}
           />
         </TouchableOpacity>
-        
+
         <View>
           {TotalCountLoading ? (
             <ActivityIndicator color={Colors.boldGreenGround} />
           ) : (
-            <>
-              {TotalCountData?.userTracks?.totalCount === 0 &&
-              TotalCountData?.user?.userSavedActions?.totalCount === 0 ? (
-                <NoProgramCard />
-              ) : TotalCountData?.userTracks?.totalCount > 0 ||
-                TotalCountData?.user?.userSavedActions?.totalCount > 0 ? (
-                <YouImpactDetailScreen
-                  currentUserData={data}
-                  impactData={filteredImpactdata}
-                  impactData1_1={filteredImpactdata1_1}
-                  impactData1_2={filteredImpactdata1_2}
-                  impactData1_3={filteredImpactdata1_3}
-                  navigation={navigation}
-                  totalSavedAction={
-                    TotalCountData?.user?.userSavedActions?.totalCount
-                  }
-                  handlePressMyPath={() => handlePressMyPath()}
-                  onPressSavedAction={() => handlePressSavedAction()}
-                  onPressAction={() => handlePressCompleteAction()}
-                />
-              ) : (
-                <>
-                  <CustomYouButton
-                    containerStyle={{
-                      marginTop: 39,
-                      backgroundColor: Colors.secondrySkyGround,
-                    }}
-                    source={require("../../assets/images/Bookmark.png")}
-                    title={"My Paths"}
-                    description={"See all the the paths you’ve joined "}
-                    onPress={() => {
-                      handlePressMyPath();
-                    }}
-                  />
-                  <VersionTwoCard
-                    onPressSavedAction={() => handlePressSavedAction()}
-                    onPressAction={() => handlePressCompleteAction()}
-                  />
-                </>
-              )}
-            </>
+            <YouImpactDetailScreen
+              currentUserData={data}
+              impactData={filteredImpactdata}
+              impactData1_1={filteredImpactdata1_1}
+              impactData1_2={filteredImpactdata1_2}
+              impactData1_3={filteredImpactdata1_3}
+              navigation={navigation}
+              totalSavedAction={
+                TotalCountData?.user?.userSavedActions?.totalCount
+              }
+              handlePressMyPath={() => handlePressMyPath()}
+              onPressSavedAction={() => handlePressSavedAction()}
+              onPressAction={() => handlePressCompleteAction()}
+            />
           )}
         </View>
       </ScrollView>
