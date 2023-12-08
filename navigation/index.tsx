@@ -84,6 +84,7 @@ import IndividualPartner from "screens/Partners/IndividualPartner";
 import CompostSwap from "screens/Beta/CompostHomeScreen/CompostHomeSwap";
 import Learn from "screens/Beta/Learn/Learn";
 import DashboardNavigator from "./tabs/dashboard";
+import ActionCompleted from "../screens/Action/ActionCompleted";
 
 const Stack = createStackNavigator();
 
@@ -650,6 +651,13 @@ const RootNavigator = () => {
       <Stack.Screen
         name="UserProfile"
         component={DashboardNavigator}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="ActionCompleted"
+        component={ActionCompleted}
         options={{
           headerShown: false,
         }}

@@ -47,7 +47,6 @@ import {
   HandlePressShare,
   HandlePressStep,
   IsCompletedAllRequiredSteps,
-  NavigationHandler,
   UserActionItemId,
 } from "./components/ActionsRefactorFunctions";
 import AudioAction from "./components/Audio";
@@ -596,15 +595,11 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
               const { userAction } =
                 result?.data?.updateUserAction ||
                 result?.data?.createUserAction;
-              NavigationHandler(
-                completeStepData,
-                userAction,
-                navigation,
-                data,
-                impactData,
-                trackId,
-                fromYouTab
-              );
+              navigation.navigate("ActionCompleted", {
+                from: route?.params?.from,
+                trackId: trackId,
+                ownerId: ownerId,
+              });
             }
           });
         } else {
@@ -634,15 +629,11 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     if (alreadyEnrolled !== true) {
       createTrackMembership();
     }
-    NavigationHandler(
-      completeStepData,
-      userAction,
-      navigation,
-      data,
-      impactData,
-      trackId,
-      fromYouTab
-    );
+    navigation.navigate("ActionCompleted", {
+      from: route?.params?.from,
+      trackId: trackId,
+      ownerId: ownerId,
+    });
     setLoader(false);
   };
 
