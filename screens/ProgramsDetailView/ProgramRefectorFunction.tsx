@@ -8,8 +8,10 @@ export const countValue = (item: any) => {
     value = value / 1000000;
     return Math.round(value * 10) / 10 + 'M';
   }
+  
   return Math.round(value * 10) / 10;
 };
+
 export const countValue_Neighborhood = (item: any, isTopCard: boolean = false) => {
   let value = item?.impactValue ?? item;
   if (value > 9999 && value < 999999) {
