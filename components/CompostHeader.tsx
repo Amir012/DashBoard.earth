@@ -20,23 +20,11 @@ const CompostHeader: React.FC<Props> = ({
   containerStyle,
 }) => {
   const navigation = useNavigation<any>();
-  
+
   return (
     <View style={[styles.container, containerStyle]}>
       <View style={styles.actionRow}>
-        <TouchableOpacity
-          style={styles.leftAction}
-          onPress={() => {
-            navigation.replace("Root", {
-              screen: "Home",
-              params: {
-                screen: "HomeScreen",
-              },
-            });
-          }}
-        >
-          {leftAction}
-        </TouchableOpacity>
+        <View style={styles.leftAction}>{leftAction}</View>
         <View style={styles.rightAction}>{rightAction}</View>
       </View>
     </View>

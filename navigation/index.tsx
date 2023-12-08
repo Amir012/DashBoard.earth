@@ -620,13 +620,6 @@ const RootNavigator = () => {
         }}
       />
       <Stack.Screen
-        name="CompostHomeDrawer"
-        component={CompostSwap}
-        options={{
-          headerShown: false,
-        }}
-      />
-      <Stack.Screen
         name="ExploreActionScreen"
         component={ActionScreen}
         options={{
