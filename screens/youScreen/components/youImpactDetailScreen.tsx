@@ -452,7 +452,7 @@ const YouImpactDetailScreen: React.FC<Props> = ({
           }}
           source={require("../../../assets/images/Bookmark.png")}
           title={LanguageTranslation("PROFILE_SETTINGS_TITLE", language) || "My Settings"} //its a hard code data
-          description={LanguageTranslation("PROFILE_SETTINGS_SUB_TITLE", language) || "See notifications, languages, or log out"}
+          description={LanguageTranslation("PROFILE_SETTINGS_SUBTITLE", language) || "See notifications, languages, or log out"}
           onPress={handleSettingNavigation}
         />
       </View>
