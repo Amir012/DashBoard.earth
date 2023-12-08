@@ -428,12 +428,12 @@ export const MainNavigation = ({ navigation }: Props) => {
   };
 
   useEffect(() => {
+    setCompostTrack(false);
     if (compostTrack?.tracks?.nodes?.length > 0) {
       const idExist = compostTrack?.userTracks?.nodes.find(
         (item: any) => compostTrack?.tracks?.nodes[0]?.id === item?.trackId
       );
       setCompostTrackData(compostTrack);
-      setCompostTrack(false);
       if (idExist) {
         setCompostTrack(true);
         setTrackExist(true);
