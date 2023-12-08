@@ -42,17 +42,24 @@
         <action android:name="android.intent.action.MAIN"/>
         <category android:name="android.intent.category.LAUNCHER"/>
       </intent-filter>
+
+      <intent-filter>
+        <action android:name="android.intent.action.VIEW"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+        <category android:name="android.intent.category.BROWSABLE"/>
+        <data android:scheme="dashboard-earth"/>
+      </intent-filter>
+
       <intent-filter android:autoVerify="true">
         <action android:name="android.intent.action.VIEW"/>
         <category android:name="android.intent.category.DEFAULT"/>
         <category android:name="android.intent.category.BROWSABLE"/>
-        <data android:scheme="https"/>
-        <data android:scheme="dashboard-earth"/>
-        <data android:host="dashboardearth.app.link"/>
-        <data android:host="dashboardearth-alternate.app.link"/>
-        <data android:host="dashboardearth.test-app.link"/>
-        <data android:host="dashboardearth-alternate.test-app.link"/>
+        <data android:scheme="https" android:host="dashboardearth.app.link"/>
+        <data android:scheme="https" android:host="dashboardearth-alternate.app.link"/>
+        <data android:scheme="https" android:host="dashboardearth.test-app.link"/>
+        <data android:scheme="https" android:host="dashboardearth-alternate.test-app.link"/>
       </intent-filter>
+      
       <intent-filter>
         <action android:name="android.intent.action.VIEW"/>
         <category android:name="android.intent.category.DEFAULT"/>
