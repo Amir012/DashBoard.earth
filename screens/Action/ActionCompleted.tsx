@@ -36,23 +36,25 @@ const ActionCompleted = ({ navigation, route }) => {
           </View>
         </View>
       </View>
-      <Button
-        onPress={() => {
-          if (route?.params?.from === "ProgramsDetail") {
-            navigation.navigate("ProgramsDetail", {
-              trackId: route?.params?.trackId,
-              ownerId: route?.params?.ownerId,
-              trackItem: route?.params?.item,
-            });
-          } else {
-            navigation.navigate("Explore");
-          }
-        }}
-        style={styles.button}
-        labelStyle={styles.buttonLabel}
-        type="primary"
-        label={LanguageTranslation("TAKE_ANOTHER_ACTION", language)}
-      />
+      <View style={{paddingBottom: 20}}>
+        <Button
+          onPress={() => {
+            if (route?.params?.from === "ProgramsDetail") {
+              navigation.navigate("ProgramsDetail", {
+                trackId: route?.params?.trackId,
+                ownerId: route?.params?.ownerId,
+                trackItem: route?.params?.item,
+              });
+            } else {
+              navigation.navigate("Explore");
+            }
+          }}
+          style={styles.button}
+          labelStyle={styles.buttonLabel}
+          type="primary"
+          label={LanguageTranslation("TAKE_ANOTHER_ACTION", language)}
+        />
+      </View>
     </SafeAreaView>
   );
 };
@@ -62,7 +64,7 @@ export default ActionCompleted;
 const styles = StyleSheet.create({
   buttonLabel: { ...Typography.ButtonCopy, color: "#FFF" },
   button: { marginHorizontal: 26, backgroundColor: "#253837", marginTop: 20 },
-  subtitle: { fontFamily: "gilroy-medium", fontSize: 16, fontWeight: "500" },
+  subtitle: { fontFamily: "gilroy-medium", fontSize: 16, fontWeight: "500", textAlign: 'center' },
   subtitleContainer: { paddingTop: 8 },
   completionTitle: {
     fontFamily: "gilroy-bold",
@@ -81,9 +83,9 @@ const styles = StyleSheet.create({
   body: { justifyContent: "center", alignItems: "center" },
   bodyContainer: {
     flex: 1,
-    justifyContent: "center",
+    paddingTop: 80,
     alignItems: "center",
     paddingHorizontal: 32,
   },
-  container: { flex: 1 },
+  container: { flex: 1, backgroundColor: "#FFF" },
 });
