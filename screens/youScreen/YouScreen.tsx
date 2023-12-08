@@ -35,9 +35,10 @@ import BackArrow from "assets/svg/back-dark.svg";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 interface Props {
   navigation: any;
+  route: any;
 }
 
-const YouScreen: React.FC<Props> = ({ navigation }) => {
+const YouScreen: React.FC<Props> = ({ navigation, route }) => {
   const setUserInfo = useSetRecoilState(UserInfo);
   const language = useRecoilState(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
@@ -51,9 +52,6 @@ const YouScreen: React.FC<Props> = ({ navigation }) => {
   const [UserImpacts, setUserImpacts] = useState();
   const setAuthData = useSetRecoilState(afterAuthDataState);
   const authData=useRecoilValue(afterAuthDataState)
-  const handleSettingNavigation = () => {
-    navigation.navigate("UserSettingScreen");
-  };
 
   const { data, refetch: refetchCurrentUser } = useQuery(CURRENT_USER_DATA, {
     fetchPolicy: "network-only",
@@ -68,12 +66,14 @@ const YouScreen: React.FC<Props> = ({ navigation }) => {
       setUserImpacts(data);
     },
   });
+
   const [
     ActionTotalCount,
     { data: TotalCountData, loading: TotalCountLoading },
   ] = useLazyQuery(GET_USER_ACTIONS_TOTAL_COUNT, {
     fetchPolicy: "network-only",
   });
+
   useEffect(() => {
     saveData();
   }, [TotalCountData]);
@@ -95,6 +95,7 @@ const YouScreen: React.FC<Props> = ({ navigation }) => {
       setAuthData(null);
     },[authData])
   );
+
   const getImpactSeparatelist = (Tag1_1: any, tagStr: any) => {
     let impactValue1_1: any = [];
     let lastDashIndex = 1;
@@ -302,7 +303,7 @@ const YouScreen: React.FC<Props> = ({ navigation }) => {
     });
   };
 
-  const scrollRef = useRef();
+  const scrollRef = useRef<ScrollView>();
   useScrollToTop(scrollRef);
 
   return (
@@ -324,18 +325,11 @@ const YouScreen: React.FC<Props> = ({ navigation }) => {
           <TouchableOpacity
             onPress={() => {
               setAuthData(null);
-              navigation.navigate("Home");
+              navigation.goBack();
             }}
             style={styles.backButton}
           >
             <BackArrow />
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            style={{ marginTop: Platform.OS === "ios" ? 10 : 30 }}
-            onPress={handleSettingNavigation}
-          >
-            <Setting />
           </TouchableOpacity>
         </View>
 
@@ -347,10 +341,6 @@ const YouScreen: React.FC<Props> = ({ navigation }) => {
             : null}
         </Text>
 
-        <Image
-          style={styles.youScreenBackImg}
-          source={require("../../assets/images/YouBackground.png")}
-        />
         <TouchableOpacity
           style={{ alignSelf: "center", width: 90, height: 90 }}
           onPress={handleProfilePicture}
@@ -379,7 +369,8 @@ const YouScreen: React.FC<Props> = ({ navigation }) => {
             source={require("../../assets/images/plusButton.png")}
           />
         </TouchableOpacity>
-        <View style={{ marginTop: 26 }}>
+        
+        <View>
           {TotalCountLoading ? (
             <ActivityIndicator color={Colors.boldGreenGround} />
           ) : (

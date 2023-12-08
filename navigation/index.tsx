@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { AppState, ColorSchemeName, View, StyleSheet } from "react-native";
+import { AppState, ColorSchemeName } from "react-native";
 import {
   NavigationContainer,
   DefaultTheme,
@@ -80,13 +80,10 @@ import CompostBottomTabNavigator from "./Compost/CompostIndex";
 import CompostSignInScreen from "screens/Beta/BetaSignIn";
 import { storageService } from "services/storage";
 import { callBranchWithoutVariable } from "utils/Branch";
-import SproutsHeader from "components/SproutsHeader";
-import MenuIconHeader from "components/MenuIconHeader";
-import CompostHeader from "components/CompostHeader";
-import Colors from "constants/Colors";
 import IndividualPartner from "screens/Partners/IndividualPartner";
 import CompostSwap from "screens/Beta/CompostHomeScreen/CompostHomeSwap";
 import Learn from "screens/Beta/Learn/Learn";
+import DashboardNavigator from "./tabs/dashboard";
 
 const Stack = createStackNavigator();
 
@@ -646,6 +643,13 @@ const RootNavigator = () => {
       <Stack.Screen
         name="PartnerDetailScreen"
         component={IndividualPartner}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="UserProfile"
+        component={DashboardNavigator}
         options={{
           headerShown: false,
         }}

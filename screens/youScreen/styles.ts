@@ -5,7 +5,7 @@ import Typography from 'constants/Typography';
 export const styles = StyleSheet.create({
   youScreenMain: {
     flex: 1,
-    backgroundColor: Colors.warmNaturalType,
+    backgroundColor: "#FFF"
   },
   plusButton: {
     height: 30,

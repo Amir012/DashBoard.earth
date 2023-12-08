@@ -50,7 +50,6 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
   const [trackExist, setTrackExist] = useState(false);
   const [meTabModal, setmeTabModal] = useState(false);
   const [ViewAll, setViewAll] = useState(false);
-  const initialized = useRef(false)
 
   const userSavedLocationWithBound = useRecoilValue<any>(
     UserSavedLocationWithBound

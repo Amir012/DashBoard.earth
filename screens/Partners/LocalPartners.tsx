@@ -1,5 +1,4 @@
 import {
-  FlatList,
   Text,
   View,
   TouchableOpacity,
@@ -36,9 +35,6 @@ interface Props {
 }
 import global from "services/global";
 import { useFocusEffect, useScrollToTop } from "@react-navigation/native";
-import CompostHeader from "components/CompostHeader";
-import MenuIconHeader from "components/MenuIconHeader";
-import SproutsHeader from "components/SproutsHeader";
 
 const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);

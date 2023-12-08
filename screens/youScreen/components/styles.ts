@@ -127,7 +127,6 @@ export const styles = StyleSheet.create({
   // Version Three
   versionThreeGifView: {
     height: 180,
-    marginHorizontal: 26,
     backgroundColor: Colors.warmNaturalType,
     borderRadius: 15,
   },
@@ -144,19 +143,18 @@ export const styles = StyleSheet.create({
     color: Colors.black,
   },
   versionThreeTitle: {
-    ...Typography.HeadingSmall,
-    color: Colors.mainlyGreen,
-    marginHorizontal: 26,
-    marginTop: 20,
+    fontFamily: 'gilroy-bold',
+    fontSize: 24,
+    fontWeight: '800',
+    color: '#22302F',
   },
   listHeaderComponent:{
-   width:width
   },
   versionThreeDes: {
-    ...Typography.Bodyregular,
-    color: Colors.mainlyGreen,
-    marginTop: 20,
-    marginHorizontal: 26,
+    color: "#22302F",
+    fontFamily: 'gilroy-medium',
+    fontSize: 16,
+    fontWeight: '500',
   },
   impactView: {
     width: 340,

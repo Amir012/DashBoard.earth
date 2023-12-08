@@ -7,7 +7,7 @@ const MenuIconHeader = () => {
   
   return (
     <TouchableOpacity onPress={() => {
-      navigation.navigate("CompostHomeDrawer");
+      navigation.navigate("UserProfile");
     }}>
       <PersonMenu />
     </TouchableOpacity>
