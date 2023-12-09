@@ -153,7 +153,7 @@ const NeighborhoodScreen: React.FC<Props> = ({ navigation, route }) => {
         JSON.stringify(location)
       );
       handleSearch("");
-    
+
       navigation.navigate("SignUpSocialScreen", {
         data: {
           neighbourhood_name,
@@ -262,7 +262,7 @@ const NeighborhoodScreen: React.FC<Props> = ({ navigation, route }) => {
           neighborhood: item?.neighborhood,
         });
       }
-      
+
       setAccessToken(token);
       navigation.reset({
         index: 0,
@@ -295,65 +295,46 @@ const NeighborhoodScreen: React.FC<Props> = ({ navigation, route }) => {
           </View>
         ) : null}
       </View>
-      <View>
+      <View style={{ alignItems: "center", width: "100%" }}>
         <Text style={styles.userNeightborhood}>
-          {LanguageTranslation("ONBOARDING_NEIGBORHOOD_HEADER", languages) ||
+          {LanguageTranslation("SETTINGS_EDIT_NEIGHBORHOOD", languages) ||
             "Join your neighborhood!"}
-        </Text>
-        <Text style={styles.userNeightborhood_text}>
-          {LanguageTranslation(
-            "ONBOARDING_NEIGHBORHOOD_SUBHEADER",
-            languages
-          ) ||
-            "Climate adaptation starts locally. We’ll guide you toward actions happening in your community."}
         </Text>
       </View>
 
       <View style={styles.container}>
         <View style={styles.input_field}>
-          <LinearGradient
-            style={styles.gradient}
-            locations={[0, 0.7, 1]}
-            colors={[
-              Colors.boldGreenGround,
-              Colors.gradient_search_field,
-              Colors.gradient_search_field,
-            ]}
-            start={{ x: 0, y: 0.5 }}
-            end={{ x: 0, y: 0 }}
-          >
-            <View style={styles.gradient_view}>
-              <View style={{ paddingHorizontal: 10 }}>
-                <Icon name="search" size={24} color={Colors.black} />
-              </View>
-              <TextInput
-                style={styles.searchInput}
-                placeholder={
-                  LanguageTranslation(
-                    "ONBOARDING_SEARCH_NEIGHBORHOOD",
-                    languages
-                  ) || "Search"
-                }
-                placeholderTextColor={"#253837"}
-                value={searchText}
-                onChangeText={handleSearch}
-              />
+          <View style={styles.gradient_view}>
+            <View style={{ paddingHorizontal: 10 }}>
+              <Icon name="search" size={24} color={Colors.black} />
             </View>
-          </LinearGradient>
+            <TextInput
+              style={styles.searchInput}
+              placeholder={
+                LanguageTranslation(
+                  "SETTINGS_CHANGE_YOUR_NEIGHBORHOOD",
+                  languages
+                ) || "Search"
+              }
+              placeholderTextColor={"#253837"}
+              value={searchText}
+              onChangeText={handleSearch}
+            />
+          </View>
         </View>
-        <View style={{ marginTop: 10, flex: 1 }}>
+        <View style={{ marginTop: 10, flex: 1, borderTopWidth: 0.5 }}>
           {emptyText === false ? (
             <>
               <FlatList
                 data={dataRrender}
                 renderItem={({ item }) => (
-                  <ScrollView
-                    style={styles.neighborhood_scroll}
-                    bounces={false}
-                    showsVerticalScrollIndicator={false}
-                  >
+                  <View style={styles.neighborhood_scroll}>
                     <TouchableOpacity
-                      style={{ flexDirection: "row", paddingVertical: 15 }}
+                      style={{
+                        flexDirection: "row",
+                        paddingVertical: 15,
+                        paddingHorizontal: 16,
+                      }}
                       onPress={() => handleNeighborhoodPress(item)}
                     >
                       <View style={{ paddingLeft: 20, paddingRight: 15 }}>
@@ -361,8 +342,7 @@ const NeighborhoodScreen: React.FC<Props> = ({ navigation, route }) => {
                       </View>
                       <Text style={styles.listItem}>{item?.neighborhood}</Text>
                     </TouchableOpacity>
-                    <View style={styles.scroll_view}></View>
-                  </ScrollView>
+                  </View>
                 )}
               />
             </>
@@ -376,7 +356,9 @@ const NeighborhoodScreen: React.FC<Props> = ({ navigation, route }) => {
         </View>
       </View>
       {emptyText === false && accessToken ? (
-        <View style={{paddingHorizontal: 28, width: '100%', alignItems: 'center'}}>
+        <View
+          style={{ paddingHorizontal: 28, width: "100%", alignItems: "center" }}
+        >
           <View style={styles.buttonView}>
             <Button
               disabled={saveCahnges}

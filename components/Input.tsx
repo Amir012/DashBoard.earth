@@ -48,14 +48,6 @@ const Input: React.FC<Props> = React.forwardRef<TextInput, Props>(
     ref
   ) => {
     const styles = StyleSheet.create({
-      container: {
-        marginHorizontal: 15,
-        borderWidth: 0.2,
-        borderRadius: 3.5,
-        height: 48,
-        flexDirection: "row",
-        justifyContent: "space-between",
-      },
       label: {
         color: Colors.progressBarCompleted,
       },
@@ -66,7 +58,6 @@ const Input: React.FC<Props> = React.forwardRef<TextInput, Props>(
       },
       input: {
         marginVertical: 8,
-        marginHorizontal: 15,
         height: 55,
       },
       inputValid: {},
@@ -97,7 +88,6 @@ const Input: React.FC<Props> = React.forwardRef<TextInput, Props>(
             colors: {
               primary: Colors.lightGreen,
               text: textColorProp ? textColorProp : Colors.primaryGround900,
-              background: Colors.warmNeutralGround,
               placeholder: colorProp ? Colors.primaryGround900 : Colors.boldBlue,
             },
           }}

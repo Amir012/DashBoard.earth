@@ -159,6 +159,7 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
       <Text style={styles.displayName}>{data?.displayName}</Text>
       <View style={styles.divider} />
       <Button
+        labelStyle={{ color: "#FFFF" }}
         onPress={OpenActionSheet}
         style={styles.change}
         label={LanguageTranslation("CHANGE_IMAGE", language[0])}

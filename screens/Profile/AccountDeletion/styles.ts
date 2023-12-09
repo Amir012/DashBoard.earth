@@ -6,7 +6,6 @@ export const styles = StyleSheet.create({
   // Account Delete Screen
   main: {
     flex: 1,
-    backgroundColor: Colors.warmNeutralGround,
   },
   backBtn: {
     marginHorizontal: 10,
@@ -29,12 +28,13 @@ export const styles = StyleSheet.create({
     marginTop: 40,
   },
   btn: {
-    ...Typography.ButtonCopy,
-    backgroundColor: Colors.lightGreen,
-    width: 175,
+    backgroundColor: Colors.primaryGround900,
+    width: 200,
     marginTop: 40,
+    marginHorizontal: 26,
+    marginBottom: 80,
     alignSelf: 'center',
-    height: 26,
+    height: 35,
   },
   loadingBtn: {
     ...Typography.ButtonCopy,

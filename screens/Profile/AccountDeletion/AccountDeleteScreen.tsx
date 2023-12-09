@@ -58,6 +58,7 @@ const AccountDeletionScreen: React.FC<Props> = ({ navigation }) => {
       />
       <Button
         style={styles.btn}
+        labelStyle={{ color: "#FFFF" }}
         onPress={handleSubmit}
         label={LanguageTranslation('DELETE_ACCOUNT', language)}
       />

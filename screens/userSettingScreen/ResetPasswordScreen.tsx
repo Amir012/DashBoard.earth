@@ -1,13 +1,11 @@
 import React, { useState, useCallback } from "react";
-import { View, Text, Image, ImageBackground, Alert } from "react-native";
+import { View, Text, Alert } from "react-native";
 import { styles } from "./styles";
 import { useRecoilValue } from "recoil";
 import { LanguageData, UserInfo } from "services/state";
 import { LanguageTranslation } from "utils/LanguageData";
 import CustomBackButton from "screens/youScreen/components/CustomBackButton";
 import Input from "components/Input";
-import { TextInput } from "react-native-paper";
-import Colors from "constants/Colors";
 import Button from "components/Button";
 import { isEmailValid } from "screens/Auth/helpers";
 import { useMutation } from "@apollo/client";
@@ -53,53 +51,63 @@ const ResetPasswordScreen: React.FC<Props> = ({ navigation }) => {
     navigation.goBack();
   };
   return (
-    <View style={styles.resetPasswordMain}>
+    <SafeAreaView style={styles.resetPasswordMain}>
       <CustomBackButton
         onPress={handleBackNavigation}
         onPressSetting={handleBackNavigation}
-        containerStyle={{ marginTop: 48 }}
-      />
-      <Text style={styles.resetPasswordTitle}>
-        {data?.getCurrentUser?.displayName
-          ? `${LanguageTranslation("HEY", language)} ${
-              data?.getCurrentUser?.displayName
-            }`
-          : null}
-      </Text>
-      <Text style={styles.resetPasswordHeading}>
-        {LanguageTranslation("RESET_YOUR_PASSWORD", language)}
-      </Text>
-      <Text style={styles.resetPasswordDes}>
-        {LanguageTranslation("RESET_YOUR_PASSWORD_TEXT", language)}
-      </Text>
-      <Input
-        right={<TextInput.Icon name={"email"} color={Colors.iconGray} />}
-        label={LanguageTranslation("ENTER_EMAIL", language)}
-        error={emailError}
-        errorStyle={{ marginLeft: 26 }}
-        inputStyle={styles.inputOne}
-        value={email}
-        onChangeText={setEmail}
-        autoFocus
-        returnKeyType="next"
-        textContentType="emailAddress"
-        keyboardType="email-address"
-        autoCapitalize="none"
-      />
+    />
+      <View
+        style={{
+          alignItems: "center",
+          paddingHorizontal: 35,
+          paddingBottom: 20,
+        }}
+      >
+        <Text style={styles.resetPasswordHeading}>
+          {LanguageTranslation("RESET_YOUR_PASSWORD", language)}
+        </Text>
+        <Text style={styles.resetPasswordDes}>
+          {LanguageTranslation("RESET_YOUR_PASSWORD_TEXT", language)}
+        </Text>
+      </View>
+      <View style={{paddingHorizontal: 25, paddingTop: 10}}>
+        <Text
+          style={{
+            fontFamily: "gilroy-bold",
+            fontSize: 20,
+            fontWeight: "900",
+            color: "#22302F",
+          }}
+        >
+          {LanguageTranslation("ENTER_EMAIL", language)}
+        </Text>
+        <Input
+          error={emailError}
+          colorProp={"rgba(37, 56, 55, 0.30)"}
+          value={email}
+          onChangeText={setEmail}
+          autoFocus
+          returnKeyType="next"
+          textContentType="emailAddress"
+          keyboardType="email-address"
+          autoCapitalize="none"
+        />
+      </View>
       {loading ? (
         <LoadingButton containerStyle={styles.loadingBtn} />
       ) : (
-      <View style={{width: '100%', paddingHorizontal: 22}}>
-        <Button
-          onPress={HandleResetPassword}
-          disabled={!email}
-          labelStyle={{ color: "#FFF" }}
-          label={LanguageTranslation("SEND_EMAIL", language)}
-          style={styles.resetPasswordBtn}
-        />
-      </View>
+        <View style={{ width: "100%", paddingHorizontal: 18 }}>
+          <Button
+            onPress={HandleResetPassword}
+            disabled={!email}
+            inputStyle={{ borderRadius: 4 }}
+            labelStyle={{ color: "#FFF" }}
+            label={LanguageTranslation("SEND_EMAIL", language)}
+            style={styles.resetPasswordBtn}
+          />
+        </View>
       )}
-    </View>
+    </SafeAreaView>
   );
 };
 export default ResetPasswordScreen;

@@ -91,7 +91,7 @@ export const styles = StyleSheet.create({
   },
   successBtn: {
     marginTop: 20,
-    backgroundColor: Colors.lightGreen,
+    backgroundColor: Colors.primaryGround900,
   },
 
   // Update User Location Style
@@ -183,7 +183,7 @@ export const styles = StyleSheet.create({
   },
   photoUploadButton: {
     margin: 26,
-    backgroundColor: Colors.lightGreen,
+    backgroundColor: Colors.primaryGround900,
     alignSelf: 'center',
   },
   photoUploadLoadingBtn: {
@@ -195,7 +195,6 @@ export const styles = StyleSheet.create({
 
   photoLocationContainer: {
     flex: 1,
-    backgroundColor: Colors.warmNeutralGround,
   },
   photoLocationIndicator: {
     height: 500,
