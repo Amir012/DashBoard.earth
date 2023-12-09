@@ -1,5 +1,5 @@
 import React from "react";
-import { View, Text, FlatList, TouchableOpacity } from "react-native";
+import { View, Text, FlatList, TouchableOpacity, Image } from "react-native";
 import { styles } from "./styles";
 import Button from "components/Button";
 import { default as ProgressImage } from "react-native-image-progress";
@@ -116,10 +116,7 @@ const Morepathdummy: React.FC<Props> = ({
             >
               <View style={styles.morePathSubContainer}>
                 <View>
-                  <ProgressImage
-                    renderIndicator={() => (
-                      <ActivityIndicator color={Colors.primaryGround900} />
-                    )}
+                  <Image
                     style={styles.morePathImage}
                     source={{ uri: item?.photo?.url }}
                     borderTopLeftRadius={11}
