@@ -555,6 +555,7 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
                   />
                 ) : (
                   <Button
+                    labelStyle={{ color: "#FFFF" }}
                     style={styles.photoUploadButton}
                     label={
                       route?.params?.paramValues?.stepData?.localeStrings

@@ -35,7 +35,7 @@ const PhotoUploadSuccessScreen: React.FC<Props> = ({ navigation, route }) => {
           source={require('../../assets/images/PhotoSuccessImg.png')}
         />
         <Button
-          labelStyle={styles.resubmitBtnText}
+          labelStyle={{ color: "#FFFF" }}
           label={LanguageTranslation('DONE', language[0])}
           style={styles.successBtn}
           onPress={() => {

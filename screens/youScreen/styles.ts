@@ -71,13 +71,10 @@ export const styles = StyleSheet.create({
   // Your Action
   yourActionMain: {
     flex: 1,
-    backgroundColor: Colors.secondrySkyGround,
- 
+    backgroundColor: "#FFF",
   },
   yourActionScroll: {
     flex: 1,
-    backgroundColor: Colors.waterGreen,
-    // marginBottom: 22,
     paddingVertical:60
   },
   yourActionBtn: {
@@ -89,7 +86,11 @@ export const styles = StyleSheet.create({
     alignSelf: 'center',
     marginHorizontal: 26,
     marginTop: 7,
-    ...Typography.HeadingMedium,
+    fontSize: 24,
+    fontWeight: '600',
+    lineHeight: 28,
+    fontFamily: 'gilroy-medium',
+    color: "#253837",
   },
   youScreenDes: {
     marginHorizontal: 26,
@@ -98,7 +99,6 @@ export const styles = StyleSheet.create({
   },
   yourActionScrollOne: {
     flex: 1,
-    backgroundColor: Colors.secondrySkyGround,
     marginBottom: 5,
   },
 });

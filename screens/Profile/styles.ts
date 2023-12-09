@@ -6,7 +6,6 @@ export const styles = StyleSheet.create({
   // Form Download Screen
   formMainView: {
     flex: 1,
-    backgroundColor: Colors.warmNaturalType,
   },
   formUserName: {
     ...Typography.HeadingMedium,
@@ -55,8 +54,8 @@ export const styles = StyleSheet.create({
   },
   formButton: {
     marginHorizontal: 26,
-    backgroundColor: Colors.lightGreen,
     marginTop: 22,
     marginBottom: 80,
+    backgroundColor: Colors.primaryGround900,
   },
 });

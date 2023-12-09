@@ -41,6 +41,7 @@ import {
 } from "modules/Actions";
 import { GET_PROGRAM_TRACKS } from "modules/Program";
 import { apiClient2 } from "services/api";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 interface Props {
   navigation: any;
@@ -50,11 +51,9 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
   const data = useRecoilValue<any>(UserInfo);
   const language = useRecoilState(LanguageData);
   const [screenLoading, setScreenLoading] = useState(true);
-  const [charactertistic_new] = useMutation(
-    CREATE_NEW_BACKEND_USER,{
-      client:apiClient2
-    }
-  );
+  const [charactertistic_new] = useMutation(CREATE_NEW_BACKEND_USER, {
+    client: apiClient2,
+  });
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [selectedAddress, setSelectedAddress] = useState<any>(undefined);
@@ -97,37 +96,6 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
     variables: { userId: loggedInUserId },
     fetchPolicy: "network-only",
   });
-  const createUserAddressFun = async () => {
-    (async () => {
-      let { status } = await Location.requestForegroundPermissionsAsync();
-      if (status === "granted") {
-        let keys = {
-          latitude: userData?.getCurrentUser?.userSetting?.location?.x,
-          longitude: userData?.getCurrentUser?.userSetting?.location?.y,
-        };
-        const place = await Location.reverseGeocodeAsync(keys);
-        let addressLineOne =
-          place[0]?.name + "," + place[0]?.city + "," + place[0]?.country;
-        await createUserAddress({
-          variables: {
-            addressLine3: addressLine3,
-            county: countyProvince,
-            city: cityNameIs,
-            state: stateName,
-            ownerId: loggedInUserId,
-            postCode: userData?.getCurrentUser?.userSetting?.zip?.toString(),
-            addressLine1: addressLine1 === "" ? addressLineOne : addressLine1,
-            other: apt,
-          },
-          refetchQueries: [GET_USER_ADDRESS],
-        });
-        getCityName(
-          userData?.getCurrentUser?.userSetting?.location?.x,
-          userData?.getCurrentUser?.userSetting?.location?.y
-        );
-      }
-    })();
-  };
 
   const getCityName = async (lat: any, lng: any) => {
     await fetch(
@@ -245,7 +213,10 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
         setUserAddressUpdateId(
           userAddressData?.user?.addressesByOwnerId?.nodes[0]?.id
         );
-        setZip(userAddressData?.user?.userSetting?.zip?.toString() || userAddressData?.user?.addressesByOwnerId?.nodes[0]?.postcode?.toString());
+        setZip(
+          userAddressData?.user?.userSetting?.zip?.toString() ||
+            userAddressData?.user?.addressesByOwnerId?.nodes[0]?.postcode?.toString()
+        );
         setApt(userAddressData?.user?.addressesByOwnerId?.nodes[0]?.other);
         getCityName(
           userData?.getCurrentUser?.userSetting?.location?.x,
@@ -300,16 +271,16 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
         refetchQueries: [GET_USER_ADDRESS],
       });
     }
-    const settingId=userData?.getCurrentUser?.userSetting?.id;
+    const settingId = userData?.getCurrentUser?.userSetting?.id;
     await charactertistic_new({
       variables: {
         userSettingId: settingId,
-        userId:userData?.getCurrentUser?.id,
-        firstName:firstName,
-        lastName:lastName,
-        displayName:lastName,
-        zip: parseInt(zipCode) || 0
-       },
+        userId: userData?.getCurrentUser?.id,
+        firstName: firstName,
+        lastName: lastName,
+        displayName: lastName,
+        zip: parseInt(zipCode) || 0,
+      },
     });
     await updateProfileData({
       variables: {
@@ -361,7 +332,7 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
     );
   };
   return (
-    <View style={styles.resetPasswordMain}>
+    <SafeAreaView style={styles.resetPasswordMain}>
       <KeyboardAvoidingView
         style={styles.resetPasswordMain}
         behavior={Platform.OS === "ios" ? "padding" : undefined}
@@ -383,165 +354,159 @@ const UserAccountDetails: React.FC<Props> = ({ navigation }) => {
               onPress={handleBackNavigation}
               onPressSetting={handleSettingNavigation}
             />
-            {userData?.getCurrentUser?.displayName && (
-              <Text style={styles.resetPasswordTitle}>{`${LanguageTranslation(
-                "HEY",
-                language[0]
-              )} ${userData?.getCurrentUser?.displayName}`}</Text>
-            )}
-            <View style={{ flex: 1 }}>
-              <ImageBackground
-                style={styles.detailBackImg}
-                source={require("../../assets/images/YouBackground.png")}
-              >
-                <Image
-                  style={styles.resetPasswordUserProfile}
-                  resizeMode="cover"
-                  source={
-                    data?.getCurrentUser?.profilePicture
-                      ? { uri: data?.getCurrentUser?.profilePicture?.url }
-                      : require("../../assets/images/confirmation.png")
-                  }
-                />
-                <Input
-                  label={"Enter First Name"}
-                  inputStyle={styles.inputTwo}
-                  value={
-                    firstName ||
-                    userData?.getCurrentUser?.userSetting?.firstName
-                  }
-                  onChangeText={(text) => setFirstName(text)}
-                  autoFocus
-                />
-                <Input
-                  label={"Enter Last Name"}
-                  inputStyle={styles.input}
-                  value={
-                    lastName
-                  }
-                  onChangeText={(text) => setLastName(text)}
-                />
-                <Input
-                  right={
-                    <TextInput.Icon name={"email"} color={Colors.iconGray} />
-                  }
-                  label={"Enter Email"}
-                  editable={false}
-                  inputStyle={styles.input}
-                  value={
-                    email ||
-                    userData?.getCurrentUser?.emailsByOwnerId?.nodes[0]?.email
-                  }
-                  onChangeText={setEmail}
-                  keyboardType="email-address"
-                  colorProp={"#D3D3D3"}
-                  outlineColor={"#D3D3D3"}
-                  textColorProp={Colors.suvaGray}
-                />
-                <View style={styles.InputRowView}>
-                  <TextInput
-                    mode="outlined"
-                    autoCapitalize="none"
-                    label={LanguageTranslation("APT", language[0])}
-                    value={apt}
-                    outlineColor={Colors.iconGray}
-                    activeOutlineColor={Colors.boldBlue}
-                    underlineColor="transparent"
-                    activeUnderlineColor="transparent"
-                    underlineColorAndroid="transparent"
-                    placeholderTextColor={Colors.primaryGround900}
-                    onChangeText={(text) => setApt(text)}
-                    style={styles.welcomeInputApt}
-                    theme={{
-                      colors: {
-                        primary: Colors.lightGreen,
-                        text: Colors.primaryGround900,
-                        background: Colors.warmNeutralGround,
-                        placeholder: Colors.boldBlue,
-                      },
-                    }}
-                  />
-                  <TextInput
-                    mode="outlined"
-                    autoCapitalize="none"
-                    label={LanguageTranslation("ZIP", language[0])}
-                    value={zipCode === "0" ? "" : zipCode}
-                    outlineColor={Colors.iconGray}
-                    activeOutlineColor={Colors.boldBlue}
-                    underlineColor="transparent"
-                    activeUnderlineColor="transparent"
-                    underlineColorAndroid="transparent"
-                    placeholderTextColor={Colors.primaryGround900}
-                    onChangeText={(text) => setZip(text)}
-                    style={styles.welcomeInputZip}
-                    theme={{
-                      colors: {
-                        primary: Colors.lightGreen,
-                        text: Colors.primaryGround900,
-                        background: Colors.warmNeutralGround,
-                        placeholder: Colors.boldBlue,
-                      },
-                    }}
-                  />
-                </View>
-                {zipError !== "" && (
-                  <Text style={styles.zipErrorText}>{zipError}</Text>
-                )}
-                <>
-                  {focus ? (
-                    <>
-                      <CustomLocationInput
-                        placeholder={LanguageTranslation(
-                          "STREET_ADDRESS",
-                          language
-                        )}
-                        onPress={(data: any, details: any) =>
-                          setUserLocation(data, details)
-                        }
-                        style={locationStyle}
-                        textInputProps={{
-                          clearButtonMode: false,
-                          autoFocus: true,
-                          onChangeText: (text: any) => {
-                            setZip(""), setZipError("");
-                          },
-                        }}
-                      />
-                    </>
-                  ) : (
-                    <Input
-                      label={
-                        LanguageTranslation("STREET_ADDRESS", language) ||
-                        "Street Address"
-                      }
-                      inputStyle={styles.input}
-                      value={
-                        userAddressData?.user?.addressesByOwnerId?.nodes[0]
-                          ?.addressLine1 === undefined ||
-                        selectedAddress === undefined
-                          ? LanguageTranslation("PROFILE_SETTING_ADD_ADDRESS", language) ||"Select Your Location"
-                          : selectedAddress
-                      }
-                      onFocus={() => setFocus(true)}
-                    />
-                  )}
-                </>
-              </ImageBackground>
-            </View>
-            {loading ? (
-              <LoadingButton containerStyle={styles.resetPasswordBtnOne} />
-            ) : (
-              <Button
-                disabled={!lastName || !firstName}
-                label={LanguageTranslation("DONE", language[0])}
-                style={styles.resetPasswordBtnOne}
-                onPress={() => updateProfile()}
+            <View>
+              <Input
+                colorProp={Colors.iconGray}
+                outlineColor={Colors.iconGray}
+                activeOutlineColor={Colors.iconGray}
+                label={"Enter First Name"}
+                inputStyle={styles.inputTwo}
+                value={
+                  firstName || userData?.getCurrentUser?.userSetting?.firstName
+                }
+                onChangeText={(text) => setFirstName(text)}
+                autoFocus
               />
-            )}
+              <Input
+                colorProp={Colors.iconGray}
+                label={"Enter Last Name"}
+                outlineColor={Colors.iconGray}
+                activeOutlineColor={Colors.iconGray}
+                inputStyle={styles.input}
+                value={lastName}
+                onChangeText={(text) => setLastName(text)}
+              />
+              <Input
+                right={
+                  <TextInput.Icon name={"email"} color={Colors.iconGray} />
+                }
+                label={"Enter Email"}
+                editable={false}
+                inputStyle={styles.input}
+                value={
+                  email ||
+                  userData?.getCurrentUser?.emailsByOwnerId?.nodes[0]?.email
+                }
+                onChangeText={setEmail}
+                keyboardType="email-address"
+                colorProp={"#D3D3D3"}
+                outlineColor={"#D3D3D3"}
+                textColorProp={Colors.suvaGray}
+              />
+              <View style={styles.InputRowView}>
+                <TextInput
+                  mode="outlined"
+                  autoCapitalize="none"
+                  label={LanguageTranslation("APT", language[0])}
+                  value={apt}
+                  outlineColor={Colors.iconGray}
+                  activeOutlineColor={Colors.iconGray}
+                  underlineColor="transparent"
+                  activeUnderlineColor="transparent"
+                  underlineColorAndroid="transparent"
+                  placeholderTextColor={Colors.primaryGround900}
+                  onChangeText={(text) => setApt(text)}
+                  style={styles.welcomeInputApt}
+                  theme={{
+                    colors: {
+                      primary: Colors.lightGreen,
+                      text: Colors.primaryGround900,
+                      placeholder: Colors.iconGray,
+                    },
+                  }}
+                />
+                <TextInput
+                  mode="outlined"
+                  autoCapitalize="none"
+                  label={LanguageTranslation("ZIP", language[0])}
+                  value={zipCode === "0" ? "" : zipCode}
+                  outlineColor={Colors.iconGray}
+                  activeOutlineColor={Colors.iconGray}
+                  underlineColor="transparent"
+                  activeUnderlineColor="transparent"
+                  underlineColorAndroid="transparent"
+                  placeholderTextColor={Colors.primaryGround900}
+                  onChangeText={(text) => setZip(text)}
+                  style={styles.welcomeInputZip}
+                  theme={{
+                    colors: {
+                      primary: Colors.lightGreen,
+                      text: Colors.primaryGround900,
+                      placeholder: Colors.iconGray,
+                    },
+                  }}
+                />
+              </View>
+              {zipError !== "" && (
+                <Text style={styles.zipErrorText}>{zipError}</Text>
+              )}
+              <>
+                {focus ? (
+                  <>
+                    <CustomLocationInput
+                      placeholder={LanguageTranslation(
+                        "STREET_ADDRESS",
+                        language
+                      )}
+                      onPress={(data: any, details: any) =>
+                        setUserLocation(data, details)
+                      }
+                      style={locationStyle}
+                      textInputProps={{
+                        clearButtonMode: false,
+                        autoFocus: true,
+                        onChangeText: (text: any) => {
+                          setZip(""), setZipError("");
+                        },
+                      }}
+                    />
+                  </>
+                ) : (
+                  <Input
+                    colorProp={Colors.iconGray}
+                    label={
+                      LanguageTranslation("STREET_ADDRESS", language) ||
+                      "Street Address"
+                    }
+                    inputStyle={styles.input}
+                    value={
+                      userAddressData?.user?.addressesByOwnerId?.nodes[0]
+                        ?.addressLine1 === undefined ||
+                      selectedAddress === undefined
+                        ? LanguageTranslation(
+                            "PROFILE_SETTING_ADD_ADDRESS",
+                            language
+                          ) || "Select Your Location"
+                        : selectedAddress
+                    }
+                    onFocus={() => setFocus(true)}
+                  />
+                )}
+              </>
+            </View>
           </ScrollView>
         )}
+        <View
+          style={{
+            position: "absolute",
+            bottom: 0,
+            width: "100%",
+          }}
+        >
+          {loading ? (
+            <LoadingButton containerStyle={styles.resetPasswordBtnOne} />
+          ) : (
+            <Button
+              disabled={!lastName || !firstName}
+              label={LanguageTranslation("DONE", language[0])}
+              labelStyle={{ color: "#FFF" }}
+              style={styles.resetPasswordBtnOne}
+              onPress={() => updateProfile()}
+            />
+          )}
+        </View>
       </KeyboardAvoidingView>
-    </View>
+    </SafeAreaView>
   );
 };
 export default UserAccountDetails;
