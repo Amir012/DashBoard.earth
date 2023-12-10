@@ -168,6 +168,8 @@ export const styles = StyleSheet.create({
   morePathImage: {
     width: "100%",
     height: 106,
+    borderTopLeftRadius:11,
+    borderTopRightRadius: 11,
   },
   morePathTitle: {
     marginHorizontal: 24,

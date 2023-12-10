@@ -23,6 +23,7 @@ import { UserProvider } from "context/UserProvider";
 import { SproutsProvider } from "context/SproutsProvider";
 import { Settings } from "react-native-fbsdk-next";
 import { NotificationsProvider } from "context/NotificationsProvider";
+import { ActionsProvider } from "./context/ActionsProvider";
 
 const tracking = () => {
   if (Platform.OS === "ios") {
@@ -76,10 +77,12 @@ export default function App() {
               <RecoilRoot>
                 <NotificationsProvider>
                   <UserProvider>
-                    <SproutsProvider>
-                      <StatusBar style={"dark"} />
-                      <Navigation colorScheme={colorScheme} />
-                    </SproutsProvider>
+                    <ActionsProvider>
+                      <SproutsProvider>
+                        <StatusBar style={"dark"} />
+                        <Navigation colorScheme={colorScheme} />
+                      </SproutsProvider>
+                    </ActionsProvider>
                   </UserProvider>
                 </NotificationsProvider>
               </RecoilRoot>

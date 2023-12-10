@@ -2,7 +2,6 @@ import React from "react";
 import { View, Text, FlatList, TouchableOpacity, Image } from "react-native";
 import { styles } from "./styles";
 import Button from "components/Button";
-import { default as ProgressImage } from "react-native-image-progress";
 import { useRecoilValue } from "recoil";
 import {
   LanguageData,
@@ -18,6 +17,7 @@ import { GET_USER_JOINED_TRACKS } from "modules/Program";
 import { useQuery } from "@apollo/client";
 import global from "services/global";
 import { LinearGradient } from "expo-linear-gradient";
+import FastImage from 'react-native-fast-image'
 
 interface Props {
   navigation: any;
@@ -116,11 +116,12 @@ const Morepathdummy: React.FC<Props> = ({
             >
               <View style={styles.morePathSubContainer}>
                 <View>
-                  <Image
-                    style={styles.morePathImage}
-                    source={{ uri: item?.photo?.url }}
-                    borderTopLeftRadius={11}
-                    borderTopRightRadius={11}
+                  <FastImage
+                      style={styles.morePathImage}
+                      source={{
+                        uri: item?.photo?.url
+                      }}
+                   
                   />
                   <LinearGradient
                     style={styles.gradientforpathcard}

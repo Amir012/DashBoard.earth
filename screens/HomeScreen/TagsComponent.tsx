@@ -14,13 +14,11 @@ import { DATA_TAGS } from "modules/Program";
 import ColumnedView from "components/ColumnedView";
 
 interface Props {
-  navigation: any;
   dataTagsList: any;
   onPress: any;
 }
 
 const TagsComponent: React.FC<Props> = ({
-  navigation,
   dataTagsList,
   onPress,
 }) => {

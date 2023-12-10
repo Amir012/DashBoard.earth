@@ -1,5 +1,5 @@
 import React, { useState, useCallback } from "react";
-import { Image, View, Text, TouchableOpacity } from "react-native";
+import { View, Text, TouchableOpacity } from "react-native";
 import TitleText from "components/TitleText";
 import RegularText from "components/RegularText";
 import Colors from "constants/Colors";
@@ -15,6 +15,8 @@ import { styles } from "./styles";
 import Good from "../../../assets/svg/CheckCircle.svg";
 import Returnfinish from "../../../assets/svg/Returnfinish.svg";
 import moment from "moment";
+import FastImage from 'react-native-fast-image'
+
 interface Props {
   action?: any;
   onPress(action: Action): void;
@@ -150,11 +152,13 @@ const ProgramActionCard: React.FC<Props> = ({
                 size="small"
               />
             </View>
-            <Image
-              style={styles.programActionImage}
-              source={{ uri: photo?.url }}
-              onLoadStart={handleImage}
-              onLoadEnd={handleImage}
+            <FastImage
+                style={styles.programActionImage}
+                source={{
+                    uri: photo?.url
+                }}
+                onLoadStart={handleImage}
+                onLoadEnd={handleImage}
             />
             <View
               style={{
