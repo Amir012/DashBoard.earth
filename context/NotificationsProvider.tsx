@@ -46,8 +46,6 @@ const NotificationsProvider: React.FC<PropsWithChildren> = ({ children }) => {
         });
     }, []);
 
-
-
     return (
         <NotificationsContext.Provider
             value={{
