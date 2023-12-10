@@ -48,22 +48,6 @@ export default function CompostBottomTabNavigator() {
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const isCompostTrackExist = useRecoilValue(compostTrackExist);
   const { showCompostTooltip, setFirstLaunchCompleted } = useUserSettings();
-  const isTrackScreen = useNavigationState((state) => {
-    const stateIndex = state.index;
-    const route = state.routes[stateIndex];
-
-    const subRouteIndex = route.state?.index;
-    if (subRouteIndex !== undefined) {
-      return (
-        route.name === "CompostRoot" &&
-        route.state?.routes[subRouteIndex].name === "Track"
-      );
-    } else if (route.params?.screen) {
-      return route.params?.screen === "Track";
-    }
-    
-    return false;
-  });
 
   const insets = useSafeAreaInsets();
 
@@ -250,7 +234,7 @@ export default function CompostBottomTabNavigator() {
           }}
         />
       </BottomTab.Navigator>
-      {showCompostTooltip && isTrackScreen ? (
+      {showCompostTooltip ? (
         <CompostActionTooltip onTooltipClose={closeTooltip} />
       ) : null}
     </>
