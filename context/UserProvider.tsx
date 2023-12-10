@@ -22,7 +22,8 @@ interface UserSettingsValue {
   isFirstLaunch: boolean;
   setFirstLaunchCompleted: () => void;
   showCompostTooltip: boolean;
-  checkCompostTooltip: () => void;
+  tryShowCompostTooltip: () => void;
+  tryHideCompostTooltip: () => void;
   compostTooltipOffset: number | undefined;
   compostTooltipPosition: number | undefined;
   setCompostTooltipOffset: (value: number | undefined) => void;
@@ -40,7 +41,8 @@ const UserSettingsContext = React.createContext<UserSettingsValue>({
   syncTimezone: () => {},
   isFirstLaunch: true,
   setFirstLaunchCompleted: () => {},
-  checkCompostTooltip: () => {},
+  tryShowCompostTooltip: () => {},
+  tryHideCompostTooltip: () => {},
   showCompostTooltip: false,
   compostTooltipOffset: undefined,
   compostTooltipPosition: undefined,
@@ -206,9 +208,15 @@ const UserProvider: React.FC<PropsWithChildren> = ({ children }) => {
     setCurrentNeighborhood("");
   }, []);
 
-  const checkCompostTooltip = useCallback(async () => {
+  const tryShowCompostTooltip = useCallback(async () => {
     if (isFirstLaunch) {
       setShowCompostTooltip(true);
+    }
+  }, [isFirstLaunch]);
+
+  const tryHideCompostTooltip = useCallback(async () => {
+    if (showCompostTooltip) { 
+      setShowCompostTooltip(false);
     }
   }, [isFirstLaunch]);
 
@@ -255,7 +263,8 @@ const UserProvider: React.FC<PropsWithChildren> = ({ children }) => {
         syncTimezone,
         isFirstLaunch,
         setFirstLaunchCompleted,
-        checkCompostTooltip,
+        tryShowCompostTooltip,
+        tryHideCompostTooltip,
         showCompostTooltip,
         compostTooltipOffset,
         compostTooltipPosition,

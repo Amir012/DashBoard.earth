@@ -57,7 +57,7 @@ import { useDelayedMountHook } from "utils/hooks";
 import CompostAction from "./Component/CompostAction";
 import PostCompostMessage from "./Component/PostCompostMessage";
 import { useUserSettings } from "context/UserProvider";
-import { useFocusEffect, useScrollToTop } from "@react-navigation/native";
+import { useFocusEffect, useIsFocused, useScrollToTop } from "@react-navigation/native";
 import CompostMemberAvatars from "components/CompostMemberAvatars";
 import Typography from "constants/Typography";
 import { storageService } from "services/storage";
@@ -83,17 +83,9 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
   const scrollRef = useRef<ScrollView>(null);
   const textInput = useRef<TextInput>(null);
   const { initCustomerIO } = useNotifications();
+  const isFocused = useIsFocused();
 
   useScrollToTop(scrollRef);
-
-  useEffect(() => {
-    if (getDefaultTab) {
-      setDefaultTab(false);
-      setSelectedItem(0);
-      scrollToItem(0);
-    }
-  }, [getDefaultTab]);
-
   const [createCompostUserActionWeek] = useMutation(
     CREATE_COMPOST_USER_ACTION_WEEK
   );
@@ -110,13 +102,31 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
   const [impactList, setImpactList] = useState(0);
   const { updateSprouts, fetchStreak, incrementStreak } = useSprouts();
   const {
-    checkCompostTooltip,
     currentNeighborhood,
     totalActionWeeks,
     updateImpact,
     getUserNeighborhoodData,
+    tryShowCompostTooltip,
+    tryHideCompostTooltip,
   } = useUserSettings();
   const appState = useRef(AppState.currentState);
+
+
+  useEffect(() => {
+    if (getDefaultTab) {
+      setDefaultTab(false);
+      setSelectedItem(0);
+      scrollToItem(0);
+    }
+  }, [getDefaultTab]);
+
+  useEffect(() => {
+    if (isFocused && !global.onBoardingNotification) {
+      tryShowCompostTooltip();
+    } else {
+      tryHideCompostTooltip();
+    }
+  }, [isFocused]);
 
   const [getCompostTrackList, { data: compostTrack }] = useLazyQuery(
     GET_COMPOST_TRACK_LIST,
@@ -220,13 +230,17 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
               pushDeviceToken(permission);
             }
 
-            checkCompostTooltip();
+            if (isFocused) {
+              tryShowCompostTooltip();
+            }
           } else {
             notificationPrompt();
           }
         }
       } else {
-        checkCompostTooltip();
+        if (isFocused) {
+          tryShowCompostTooltip();
+        }
       }
     })();
   });
@@ -274,7 +288,9 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
       pushDeviceToken(permission);
     } catch (error) {}
 
-    checkCompostTooltip();
+    if (isFocused) {
+      tryShowCompostTooltip();
+    }
   };
 
   const { Segment } = useSegment();
