@@ -1048,9 +1048,8 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
       if (idExist) {
         setCompostTrack(true);
         storageService.setCompostMVP("true");
-        navigation.reset({
-          index: 0,
-          routes: [{ name: "CompostRoot" }],
+        navigation.replace("CompostRoot", {
+          screen: "Track",
         });
       } else {
         navigation.navigate("CompostRoot", {

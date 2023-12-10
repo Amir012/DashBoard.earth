@@ -236,7 +236,7 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
         joinedAt: new Date(),
       },
       refetchQueries: [GET_USER_JOINED_TRACKS],
-    }).then((response: any) => {
+    }).then(() => {
       analyticsService.setMixpanelUserProfile({
         enrolled_in_MVP: true,
       });
@@ -250,9 +250,8 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
       });
 
       setCompostTrack(true);
-      navigation.reset({
-        index: 0,
-        routes: [{ name: "CompostRoot" }],
+      navigation.replace("CompostRoot", {
+        screen: "Track",
       });
     });
   };
@@ -275,9 +274,8 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
         }
       } else {
         setCompostTrack(true);
-        navigation.reset({
-          index: 0,
-          routes: [{ name: "CompostRoot" }],
+        navigation.replace("CompostRoot", {
+          screen: "Track",
         });
       }
     }

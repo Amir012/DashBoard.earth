@@ -58,6 +58,8 @@ export default function CompostBottomTabNavigator() {
         route.name === "CompostRoot" &&
         route.state?.routes[subRouteIndex].name === "Track"
       );
+    } else if (route.params?.screen) {
+      return route.params?.screen === "Track";
     }
     
     return false;
