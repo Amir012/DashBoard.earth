@@ -118,9 +118,8 @@ const YesForkScreen_3: React.FC<Props> = ({ navigation }) => {
         userId: loggedInUserId,
       });
       setCompostTrack(true);
-      navigation.reset({
-        index: 0,
-        routes: [{ name: "CompostRoot" }],
+      navigation.replace("CompostRoot", {
+        screen: "Track",
       });
     });
   };
