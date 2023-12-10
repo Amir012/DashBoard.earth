@@ -24,7 +24,6 @@ interface Props {
   allTracksLoading: any;
   actionList: any;
   screen: any;
-  setTrackExist: any;
   header:any;
   empty:any;
 }
@@ -33,7 +32,6 @@ const Morepathdummy: React.FC<Props> = ({
   allTracksLoading,
   actionList,
   screen,
-  setTrackExist,
   header,
   empty
 }) => {
@@ -43,7 +41,6 @@ const Morepathdummy: React.FC<Props> = ({
     variables: { userId: loggedInUserId },
     fetchPolicy: "no-cache",
   });
-
 
   const handleNavigation = (item: any) => {
     const trackIds = [

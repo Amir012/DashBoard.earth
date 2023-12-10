@@ -112,34 +112,30 @@ const ActionsProvider: React.FC<PropsWithChildren> = ({ children }) => {
   };
 
   const getAllTracks = () => {
-    if (!tracksActionsWithoutDatatagsLoading) {
-      getTracksAndActionsWithoutDataTags({
+    getTracksAndActionsWithoutDataTags({
         variables: {
-          userId: loggedInUserId,
-          location: {
+            userId: loggedInUserId,
+            location: {
             type: "Point",
             coordinates: userSavedLocationWithBound?.userSettings?.nodes[0]
-              ?.location?.geojson?.coordinates || [0, 0],
-          },
+                ?.location?.geojson?.coordinates || [0, 0],
+            },
         },
-      });
-    }
+    });
   };
 
   const getTracksAndActions = (dataTags: any) => {
-    if (!trackActionByDatatagsLoading) {
-      getTracksAndActionsByDataTags({
+    getTracksAndActionsByDataTags({
         variables: {
-          datatags: dataTags,
-          userId: loggedInUserId,
-          location: {
+            datatags: dataTags,
+            userId: loggedInUserId,
+            location: {
             type: "Point",
             coordinates: userSavedLocationWithBound?.userSettings?.nodes[0]
-              ?.location?.geojson?.coordinates || [0, 0],
-          },
+                ?.location?.geojson?.coordinates || [0, 0],
+            },
         },
-      });
-    }
+    });
   };
 
   const updateDataTags = (selectedDatatag?: string) => {
