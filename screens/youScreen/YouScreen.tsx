@@ -3,11 +3,9 @@ import {
   View,
   Text,
   Image,
-  Platform,
   TouchableOpacity,
   ScrollView,
   SafeAreaView,
-  ScrollViewBase,
 } from "react-native";
 import { styles } from "./styles";
 import { useRecoilState, useRecoilValue, useSetRecoilState } from "recoil";
@@ -18,8 +16,6 @@ import {
   afterAuthDataState,
 } from "services/state";
 import { LanguageTranslation } from "utils/LanguageData";
-import NoProgramCard from "./components/NoProgramCard";
-import VersionTwoCard from "./components/versionTwoCard";
 import { useLazyQuery, useQuery } from "@apollo/client";
 import { CURRENT_USER_DATA } from "modules/Auth";
 import { default as ProgressImage } from "react-native-image-progress";
@@ -29,13 +25,11 @@ import {
 } from "modules/Objects";
 import { ActivityIndicator } from "react-native-paper";
 import Colors from "constants/Colors";
-import Setting from "assets/svg/setting.svg";
 import TitleText from "components/TitleText";
 import YouImpactDetailScreen from "./components/youImpactDetailScreen";
 import { useFocusEffect, useScrollToTop } from "@react-navigation/native";
 import { useSegment } from "hooks/useSegment";
 import { analytics } from "services/analytics";
-import CustomYouButton from "./components/CustomYouButton";
 import BackArrow from "assets/svg/back-dark.svg";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 interface Props {
@@ -54,21 +48,18 @@ const YouScreen: React.FC<Props> = ({ navigation, route }) => {
   const [filteredImpactdata1_1, setFilteredImpactdata1_1] = useState();
   const [filteredImpactdata1_2, setFilteredImpactdata1_2] = useState();
   const [filteredImpactdata1_3, setFilteredImpactdata1_3] = useState();
-  const [UserImpacts, setUserImpacts] = useState();
   const setAuthData = useSetRecoilState(afterAuthDataState);
   const authData = useRecoilValue(afterAuthDataState);
 
-  const { data, refetch: refetchCurrentUser } = useQuery(CURRENT_USER_DATA, {
+  const { data: userImpactData } = useQuery(CURRENT_USER_DATA, {
     fetchPolicy: "network-only",
   });
 
-  useEffect(() => {}, [refetchCurrentUser]);
-
-  const [GetUserImpact] = useLazyQuery(GET_ALL_USER_IMPACTS, {
-    fetchPolicy: "network-only",
-    onCompleted(data) {
-      setUserImpacts(data);
+  const { data: userImpactDataIs, loading: userImpactLoading } = useQuery(GET_ALL_USER_IMPACTS, {
+    variables: {
+      userId: loggedInUserId,
     },
+    fetchPolicy: "network-only",
   });
 
   const [
@@ -111,7 +102,7 @@ const YouScreen: React.FC<Props> = ({ navigation, route }) => {
         }
       }
       const tagValue = value.substring(11, lastDashIndex);
-      UserImpacts?.userTracks?.nodes?.map((item: any) => {
+      userImpactDataIs?.userTracks?.nodes?.map((item: any) => {
         item?.track?.trackActions?.nodes?.map((trackActions: any) => {
           if (trackActions?.action?.actionImpacts?.nodes?.length > 0) {
             trackActions?.action?.actionImpacts?.nodes?.map(({ impact }) =>
@@ -134,11 +125,11 @@ const YouScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   useEffect(() => {
-    if (UserImpacts?.userTracks?.nodes?.length > 0) {
+    if (userImpactDataIs?.userTracks?.nodes?.length > 0 && !userImpactLoading) {
       let displayData: any = [];
       let actionAdded = false;
       let lastDashIndex = 1;
-      UserImpacts?.userTracks?.nodes?.map((item: any) => {
+      userImpactDataIs?.userTracks?.nodes?.map((item: any) => {
         item?.track?.trackActions?.nodes?.map((trackActions: any) => {
           if (trackActions?.action?.actionImpacts?.nodes?.length > 0) {
             actionAdded = false;
@@ -238,15 +229,13 @@ const YouScreen: React.FC<Props> = ({ navigation, route }) => {
       setFilteredImpactdata1_3(getImpactSeparatelist(Tag1_1, "3"));
       setFilteredImpactdata(finalImpactArray);
     }
-  }, [UserImpacts]);
+    else if(!userImpactLoading){
+      setFilteredImpactdata([])
+    }
+  }, [userImpactDataIs, userImpactLoading]);
 
   useFocusEffect(
     React.useCallback(() => {
-      GetUserImpact({
-        variables: {
-          userId: loggedInUserId,
-        },
-      });
       ActionTotalCount({
         variables: {
           first: 100,
@@ -254,23 +243,26 @@ const YouScreen: React.FC<Props> = ({ navigation, route }) => {
           userId: loggedInUserId,
         },
       });
-      if (data) {
-        setUserInfo(data);
-      }
-    }, [data])
+    }, [userImpactData])
   );
 
   useEffect(() => {
-    if (data?.getCurrentUser?.displayName) {
-      const array = data?.getCurrentUser?.displayName?.split(" ");
+    if (userImpactData) {
+      setUserInfo(userImpactData);
+    }
+  }, [userImpactData]);
+
+  useEffect(() => {
+    if (userImpactData?.getCurrentUser?.displayName) {
+      const array = userImpactData?.getCurrentUser?.displayName?.split(" ");
       setFirstLetter(array[0]?.charAt(0)?.toUpperCase());
       setSecondLetter(array[1]?.charAt(0)?.toUpperCase());
     }
-  }, [data]);
+  }, [userImpactData]);
 
   const handleProfilePicture = () => {
     navigation.navigate("userAvatarScreen", {
-      data,
+      userImpactData,
       loggedInUserId,
     });
   };
@@ -338,9 +330,9 @@ const YouScreen: React.FC<Props> = ({ navigation, route }) => {
         </View>
 
         <Text style={styles.youScreenUserName}>
-          {data?.getCurrentUser?.displayName
+          {userImpactData?.getCurrentUser?.displayName
             ? `${LanguageTranslation("HEY", language[0])} ${
-                data?.getCurrentUser?.displayName
+                userImpactData?.getCurrentUser?.displayName
               }`
             : null}
         </Text>
@@ -349,7 +341,7 @@ const YouScreen: React.FC<Props> = ({ navigation, route }) => {
           style={{ alignSelf: "center", width: 90, height: 90 }}
           onPress={handleProfilePicture}
         >
-          {data?.getCurrentUser?.profilePicture?.url ? (
+          {userImpactData?.getCurrentUser?.profilePicture?.url ? (
             <ProgressImage
               renderIndicator={() => (
                 <ActivityIndicator color={Colors.boldGreenGround} />
@@ -357,7 +349,9 @@ const YouScreen: React.FC<Props> = ({ navigation, route }) => {
               resizeMode="cover"
               style={styles.youScreenUserProfile}
               borderRadius={100}
-              source={{ uri: data?.getCurrentUser?.profilePicture?.url }}
+              source={{
+                uri: userImpactData?.getCurrentUser?.profilePicture?.url,
+              }}
             />
           ) : (
             <View style={styles.youScreenNameView}>
@@ -379,7 +373,7 @@ const YouScreen: React.FC<Props> = ({ navigation, route }) => {
             <ActivityIndicator color={Colors.boldGreenGround} />
           ) : (
             <YouImpactDetailScreen
-              currentUserData={data}
+              currentUserData={userImpactData}
               impactData={filteredImpactdata}
               impactData1_1={filteredImpactdata1_1}
               impactData1_2={filteredImpactdata1_2}
