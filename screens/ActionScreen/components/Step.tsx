@@ -10,6 +10,7 @@ import TitleText from "components/TitleText";
 import Colors from "constants/Colors";
 import Duration from "components/Duration";
 import Icon from "react-native-vector-icons/Octicons";
+import {toSentenceCase} from "../../../components/SentenseCase";
 interface Props {
   title: string;
   onPressItem: () => void;
@@ -55,7 +56,7 @@ const Step: React.FC<Props> = ({
             style={styles.contentContainer}
             onPress={onPressItem}
           >
-            <TitleText style={styles.titleText}>{title}</TitleText>
+            <TitleText style={styles.titleText}>{toSentenceCase(title)}</TitleText>
             <Duration
               icon={true}
               iconStyle={{
@@ -115,7 +116,7 @@ const Step: React.FC<Props> = ({
           style={styles.contentContainer}
           onPress={onPressItem}
         >
-          <TitleText style={styles.titleText}>{title}</TitleText>
+          <TitleText style={styles.titleText}>{toSentenceCase(title)}</TitleText>
           <Duration
             icon={true}
             iconStyle={{
@@ -229,7 +230,6 @@ const styles = StyleSheet.create({
   titleText: {
     fontSize: 15,
     lineHeight: 17,
-    textTransform:'capitalize',
   },
   timeWrapper: {
     marginTop: 7,

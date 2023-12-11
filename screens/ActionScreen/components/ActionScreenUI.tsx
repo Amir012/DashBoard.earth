@@ -8,6 +8,7 @@ import {
   ScrollView,
   Linking,
 } from "react-native";
+import {toSentenceCase} from "../../../components/SentenseCase";
 import { default as ProgressImage } from "react-native-image-progress";
 import Time from "assets/svg/clockTransparent.svg";
 import Typography from "constants/Typography";
@@ -54,7 +55,7 @@ const ActionScreenUI = ({
 }: any) => {
   const language = useRecoilState(LanguageData);
   const navigation = useNavigation();
-  const buttonEnabled = (isMultiSteps: any) => {
+    const buttonEnabled = (isMultiSteps: any) => {
     if (enableActionItems) {
       return true;
     }
@@ -289,9 +290,9 @@ const ActionScreenUI = ({
       ) : (
         <Button
           style={styles.button}  
-        labelStyle={styles.buttonLabel}
+          labelStyle={styles.buttonLabel}
           type="primary"
-          label={data?.action?.localeStrings?.completedActionText || "OK"}
+          label={toSentenceCase(data?.action?.localeStrings?.completedActionText)|| "OK"}
           onPress={handlePressComplete}
           button_compost={true}
           disabled={buttonEnabled(isCompletedAllRequiredSteps)}
