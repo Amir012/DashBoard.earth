@@ -34,7 +34,7 @@ const LogoutModal: React.FC<Props> = ({
   const [anonymousUser, setanonymousUser] = useState<any>();
   const client = useApolloClient();
   const language = useRecoilValue(LanguageData);
-  const resetList = useResetRecoilState(LoggedInUserId);
+  const resetList: any = useResetRecoilState(LoggedInUserId);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const setAuthData: any = useSetRecoilState(afterAuthDataState);
   const BranchParams = useResetRecoilState(BranchParamsList);
@@ -101,7 +101,7 @@ const LogoutModal: React.FC<Props> = ({
       BranchParams();
       // Bounds();
       analytics.reset();
-
+      
       navigation.reset({
         index: 0,
         routes: [{ name: "Loading" }],

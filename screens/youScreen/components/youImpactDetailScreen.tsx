@@ -280,7 +280,7 @@ const YouImpactDetailScreen: React.FC<Props> = ({
                         <VersionThreeCard
                           impactData={item}
                           styleProp={{
-                            backgroundColor: getColorForThirdIndex(index + 1),
+                            backgroundColor: Colors.partner_tab_color_white,
                           }}
                         />
                       )}
