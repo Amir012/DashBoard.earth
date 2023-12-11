@@ -145,15 +145,16 @@ const ActionsProvider: React.FC<PropsWithChildren> = ({ children }) => {
       updatedValues = updatedValues.filter(
         (item) => dataTagsList.indexOf(item) === -1
       );
+      analyticsService.track({
+        event: "filter_pressed_home_screen",
+        eventProperties: {
+          filter_name: selectedDatatag,
+          filter_screen: "action_tab",
+        },
+        userId: loggedInUserId,
+      });
     }
-    analyticsService.track({
-      event: "filter_pressed_home_screen",
-      eventProperties: {
-        filter_name: selectedDatatag,
-        filter_screen: "action_tab",
-      },
-      userId: loggedInUserId,
-    });
+   
     analyticsService.setMixpanelUserProfile({
       filter_name: selectedDatatag,
       filter_screen: "action_tab",
