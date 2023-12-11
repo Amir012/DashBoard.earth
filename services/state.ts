@@ -53,7 +53,7 @@ export const SelectedLanguageString = atom({
 
 export const LoggedInUserId = atom({
   key: "userId",
-  default: "",
+  default: {},
 });
 export const compostTrackData = atom({
   key: "compostTrack",
