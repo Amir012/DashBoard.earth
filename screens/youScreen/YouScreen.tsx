@@ -267,7 +267,7 @@ const YouScreen: React.FC<Props> = ({ navigation, route }) => {
     });
   };
   useEffect(() => {
-    if (filteredImpactdata) {
+    if (filteredImpactdata && loggedInUserId) {
       analytics.track("you_page_viewed", {
         num_impact_cards: filteredImpactdata?.length,
       });
