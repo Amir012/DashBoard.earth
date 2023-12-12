@@ -841,14 +841,14 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
             } else {
               navigation.reset({
                 index: 0,
-                routes: [{ name: "Root" }],
+                routes: [{ name: "CompostRoot" }],
               });
             }
           }
           else {
             navigation.reset({
               index: 0,
-              routes: [{ name: "Root" }],
+              routes: [{ name: "CompostRoot" }],
             });
           }
         }
