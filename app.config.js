@@ -16,7 +16,7 @@ export default () => ({
     // owner: 'saim30',
     owner: "dashboard",
     sdkVersion: "46.0.0",
-    version: "5.2.6",
+    version: "5.2.7",
     orientation: "portrait",
     icon: "./assets/images/icons.png",
     scheme: "dashboard-earth",
@@ -51,7 +51,7 @@ export default () => ({
     extra: {
       production: false,
       expoClient:{
-        version: "5.2.6",
+        version: "5.2.7",
       },
       zipCodeApiKey:
         "HLtYzSLRcvz7Q3XoZpPwFQvUxzysFiGXJ7Bo3Gmr4jRybNomzZ8UohC81ngIG84Z",
