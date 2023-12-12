@@ -8,20 +8,23 @@ import { storageService } from "services/storage";
 export default {
   prefixes: [Linking.createURL("/")],
   async getInitialURL() {
+    const user_Id = await storageService.getUserId();
+    let url:any=null
     // First, you may want to do the default deep link handling
     // Check if app was opened from a deep link
-    const url = await Linking.getInitialURL();
-
-    if (url != null) {
-      return url;
-    }
-
-    // Next, you would need to get the initial URL from your third-party integration
-    // It depends on the third-party SDK you use
-    // For example, to get the initial URL for branch.io:
-    const params = await Branch.getFirstReferringParams();
-    if (params?.link) {
-      return params.link as string;
+    if(user_Id){
+      url = await Linking.getInitialURL();
+      if (url != null) {
+        return url;
+      }
+  
+      // Next, you would need to get the initial URL from your third-party integration
+      // It depends on the third-party SDK you use
+      // For example, to get the initial URL for branch.io:
+      const params = await Branch.getFirstReferringParams();
+      if (params?.link) {
+        return params.link as string;
+      }
     }
   },
 
@@ -58,7 +61,7 @@ export default {
         // No link was opened.
         return;
       }
-
+      
       // A Branch link was opened
       const url = params.link;
 
@@ -96,7 +99,7 @@ export default {
         path: "actions/path/:trackId",
       },
       BetaWelcomeScreen: {
-        initialRouteName: 'CompostRoot',
+        
         path: "compost_mvp/BetaWelcomeScreen",
       },
     },
