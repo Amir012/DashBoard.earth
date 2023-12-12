@@ -73,6 +73,9 @@ import { AppsFlyer } from "constants/AppsFlyer";
 import BetaInput from "components/BetaInput";
 import { useUserSettings } from "context/UserProvider";
 import { callBranchWithoutVariable } from "utils/Branch";
+import * as LinkingExpo from "expo-linking";
+import extractPathFromURL from "@react-navigation/native/src/extractPathFromURL";
+import { useLinkTo } from "@react-navigation/native";
 interface Props {
   navigation: any;
   route: any;
@@ -109,6 +112,8 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
   const setUserSavedLocationWithBound = useSetRecoilState(
     UserSavedLocationWithBound
   );
+  const linkTo = useLinkTo();
+
 
   GoogleSignin.configure({
     webClientId:
@@ -823,10 +828,29 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
           }
         } else {
           setCompostTrack(true);
-          navigation.reset({
-            index: 0,
-            routes: [{ name: "CompostRoot" }],
-          });
+          if (ParamsList?.link && ParamsList?.link?.indexOf("dashboard-earth://") > -1) {
+            const path = extractPathFromURL(
+              [LinkingExpo.createURL("/")],
+              ParamsList?.link
+            );
+            if (path) {
+              const pathWithSlash = path.startsWith("/")
+                ? path
+                : "/" + path;
+              linkTo(pathWithSlash);
+            } else {
+              navigation.reset({
+                index: 0,
+                routes: [{ name: "Root" }],
+              });
+            }
+          }
+          else {
+            navigation.reset({
+              index: 0,
+              routes: [{ name: "Root" }],
+            });
+          }
         }
       }
     })();
