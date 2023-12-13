@@ -29,12 +29,16 @@ export const styles = StyleSheet.create({
   },
   btn: {
     backgroundColor: Colors.primaryGround900,
-    width: 200,
+    width: "80%",
     marginTop: 40,
     marginHorizontal: 26,
     marginBottom: 80,
     alignSelf: 'center',
-    height: 35,
+    height: 45,
+  },
+  button_text:{
+    color:Colors.white,
+    ...Typography.giloryBold_15_line16,
   },
   loadingBtn: {
     ...Typography.ButtonCopy,
