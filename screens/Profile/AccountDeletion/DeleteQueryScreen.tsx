@@ -87,13 +87,14 @@ const DeleteQueryScreen: React.FC<Props> = ({ navigation }) => {
         <LoadingButton containerStyle={styles.loadingBtn} />
       ) : (
         <Button
-          style={styles.btn}
-          onPress={handleSubmit}
-          label={LanguageTranslation(
-            "DELETE_ACCOUNT_CONFIRMATION_BUTTON",
-            language
-          )}
-        />
+        style={styles.btn}
+        onPress={handleSubmit}
+        label={LanguageTranslation(
+          "DELETE_ACCOUNT_CONFIRMATION_BUTTON",
+          language
+        )}
+        labelStyle={styles.button_text}
+      />
       )}
     </View>
   );
