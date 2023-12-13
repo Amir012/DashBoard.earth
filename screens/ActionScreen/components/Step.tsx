@@ -85,11 +85,15 @@ const Step: React.FC<Props> = ({
                   }}
                 />
               ) : (
+                <View style={styles.circleView}>
                 <Icon name={"check-circle"} size={34} color={Colors.newGreen} />
+              </View>
               )}
             </>
           ) : (
-            <Icon name={"circle"} size={34} color={Colors.newGreen} />
+            <View style={styles.circleView}>
+              <Icon name={"circle"} size={34} color={Colors.newGreen} />
+              </View>
           )}
         </TouchableOpacity>
       </View>
@@ -141,11 +145,15 @@ const Step: React.FC<Props> = ({
                 }}
               />
             ) : (
+              <View style={styles.circleView}>
               <Icon name={"check-circle"} size={34} color={Colors.newGreen} />
+              </View>
             )}
           </>
         ) : (
+          <View style={styles.circleView}>
           <Icon name={"circle"} size={34} color={Colors.newGreen} />
+          </View>
         )}
       </View>
     </View>
@@ -208,21 +216,7 @@ const styles = StyleSheet.create({
     shadowRadius: 0,
     elevation: 0,
   },
-  checkboxCircle: {
-    borderWidth: 3,
-    borderColor: Colors.lowContrastGround800,
-    alignItems: "center",
-    justifyContent: "center",
-    width: 46,
-    height: 46,
-    backgroundColor: Colors.touchResponsiveItems,
-    borderRadius: 23,
-  },
   checkboxIcon: {},
-  checkboxCircleInactive: {
-    borderColor: Colors.stepCheckboxInactiveBorder,
-    backgroundColor: Colors.stepCheckboxInactive,
-  },
   contentContainer: {
     paddingHorizontal: 20,
     paddingVertical: 14,
@@ -233,6 +227,12 @@ const styles = StyleSheet.create({
   },
   timeWrapper: {
     marginTop: 7,
+  },
+  circleView:{
+    height:38,
+    justifyContent:'center',
+    width:38,
+    alignItems:'center'
   },
 });
 
