@@ -39,16 +39,23 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const setObjectList = useSetRecoilState(ObjectArrayList);
   const setMemberShipSource = useSetRecoilState(MemberShipSource);
-
+  const [learnCompostingState, setLearnCompostingState] = useState(true);
   const [trackExist, setTrackExist] = useState(false);
   const [meTabModal, setmeTabModal] = useState(false);
   const [ViewAll, setViewAll] = useState(false);
   const { updateDataTags, tracksList, actionList, isLoading, dataTagsList } =
     useActions();
-
   const [anonymousUser, setanonymousUser] = useState<any>();
-  const scrollRef = useRef();
+  const scrollRef: any = useRef();
   useScrollToTop(scrollRef);
+
+  useEffect(() => {
+    setLearnCompostingState(
+      dataTagsList?.length === 0 ||
+        dataTagsList?.includes("explore-Zero Waste") ||
+        dataTagsList?.includes("explore-Compost")
+    );
+  }, [dataTagsList]);
 
   const updateUserInfo = async () => {
     const userInfo = await AsyncStorage.getItem("USER_INFO");
@@ -121,40 +128,41 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
               navigation={navigation}
             />
           </View>
-
-          <TouchableOpacity
-            style={{ marginHorizontal: 16 }}
-            onPress={() => {
-              analyticsService.track({
-                event: "learn_more_compost",
-                userId: loggedInUserId,
-              });
-              navigation.navigate("Learn");
-            }}
-          >
-            <ImageBackground
-              source={require("../../assets/images/Explore_learn_more.png")}
-              style={styles.explore_image}
-              style={{ height: 205 }}
-              resizeMode="cover"
-              borderRadius={10}
+          {learnCompostingState === true && (
+            <TouchableOpacity
+              style={{ marginHorizontal: 16 }}
+              onPress={() => {
+                analyticsService.track({
+                  event: "learn_more_compost",
+                  userId: loggedInUserId,
+                });
+                navigation.navigate("Learn");
+              }}
             >
-              <LinearGradient
-                style={styles.gradient}
-                locations={[0, 0.7]}
-                colors={[
-                  Colors.explore_tab_linear_action_color2,
-                  Colors.explore_tab_linear_action_color,
-                ]}
-                start={{ x: 0, y: 1 }}
-                end={{ x: 1, y: 0.5 }}
+              <ImageBackground
+                source={require("../../assets/images/Explore_learn_more.png")}
+                style={styles.explore_image}
+                style={{ height: 205 }}
+                resizeMode="cover"
+                borderRadius={10}
               >
-                <Text style={styles.explore_image_text} numberOfLines={1}>
-                  {LanguageTranslation("LEARN_ABOUT_COMPOSTING", language)}
-                </Text>
-              </LinearGradient>
-            </ImageBackground>
-          </TouchableOpacity>
+                <LinearGradient
+                  style={styles.gradient}
+                  locations={[0, 0.7]}
+                  colors={[
+                    Colors.explore_tab_linear_action_color2,
+                    Colors.explore_tab_linear_action_color,
+                  ]}
+                  start={{ x: 0, y: 1 }}
+                  end={{ x: 1, y: 0.5 }}
+                >
+                  <Text style={styles.explore_image_text} numberOfLines={1}>
+                    {LanguageTranslation("LEARN_ABOUT_COMPOSTING", language)}
+                  </Text>
+                </LinearGradient>
+              </ImageBackground>
+            </TouchableOpacity>
+          )}
           <View style={styles.InerContainerActionFirst}>
             <Text style={styles.actions_title}>
               {LanguageTranslation("ACTIONS_ACTIONS", language)}
@@ -184,7 +192,6 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
             </Text>
           </View>
           <MorePathdummy
-            setTrackExist={setTrackExist}
             allTracksLoading={isLoading}
             actionList={tracksList}
             navigation={navigation}
