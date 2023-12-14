@@ -14,6 +14,8 @@ import Colors from "constants/Colors";
 import { storageService } from "services/storage";
 import Config from "react-native-config";
 import BlurButton from "components/BlurButton";
+import * as Application from "expo-application";
+import Constants from "expo-constants";
 
 interface Props {
   navigation: any;
@@ -160,9 +162,11 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
               </Text>
             </TouchableOpacity>
             {Config.ENVIRONMENT === "staging" ? (
-              <View style={{backgroundColor: '#FFFF'}}>
+              <View style={{ backgroundColor: "#FFFF", alignItems: 'center' }}>
                 <Text style={{}}>
-                  Staging {new Date().toDateString()}
+                  Staging {Application.nativeApplicationVersion}{" "}
+                  {Application.nativeBuildVersion}{" "}
+                  {Constants.manifest?.releaseChannel}
                 </Text>
               </View>
             ) : null}
