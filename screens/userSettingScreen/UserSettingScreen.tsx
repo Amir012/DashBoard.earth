@@ -1,58 +1,39 @@
-import React, { useEffect, useState, useCallback } from "react";
+import React, { useEffect, useState} from "react";
 import {
   View,
   Text,
   TouchableOpacity,
-  ImageBackground,
   Linking,
 } from "react-native";
 import { ScrollView } from "react-native-gesture-handler";
 import { styles } from "./styles";
 import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
-import * as Updates from "expo-updates";
-import { termsURI, EsTermsURI } from "services/links";
-import { IS_LOGGED_IN } from "modules/Auth";
-import { useRecoilValue, useResetRecoilState, useSetRecoilState } from "recoil";
+import { useRecoilValue } from "recoil";
 import {
-  BranchParamsList,
   LanguageData,
   LoggedInUserEmail,
   LoggedInUserId,
-  UserSavedLocationWithBound,
-  afterAuthDataState,
 } from "services/state";
 import { LanguageTranslation } from "utils/LanguageData";
 import CustomBackButton from "screens/youScreen/components/CustomBackButton";
 import SettingButton from "./components/SettingButton";
-import { ACCESS_TOKEN } from "services/storage";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Localization from "expo-localization";
-import Button from "components/Button";
-import RegularText from "components/RegularText";
-import { useApolloClient } from "@apollo/client";
 import CustomLanguageButton from "./components/CustomLanguageButton";
 import CustomNotificationPreferenceButton from "./components/CustomNotificationPreferenceButton";
-import { CustomerIO } from "customerio-reactnative";
-import * as Notifications from "expo-notifications";
 import LogoutModal from "components/LogoutModal";
 import Colors from "constants/Colors";
-import Typography from "constants/Typography";
 
 interface Props {
   navigation: any;
 }
 
 const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
-  const resetList = useResetRecoilState(LoggedInUserId);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
-  const setAuthData = useSetRecoilState(afterAuthDataState);
   const { Segment } = useSegment();
-  const client = useApolloClient();
   const [handlePopUp, setHandlePopUp] = useState(false);
-  const BranchParams = useResetRecoilState(BranchParamsList);
-  const Bounds = useResetRecoilState(UserSavedLocationWithBound);
   const languages = useRecoilValue(LanguageData);
   const [language, setLanguage] = useState("");
   const [meTabModal, setmeTabModal] = useState(false);
@@ -130,11 +111,6 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
 
   const handleBackNavigation = () => {
     navigation.goBack();
-  };
-  const handleTermsLinkPress = () => {
-    navigation.navigate("WebView", {
-      uri: language == "es-mx" ? EsTermsURI : termsURI,
-    });
   };
   const handleClimateNaviigation = () => {
     navigation.navigate("UserInterests", { data: "meTab" });
@@ -245,12 +221,7 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
             onPress={() => setmeTabModal(true)}
           >
             <Text
-              style={{
-                color: "#FFF",
-                fontSize: 15,
-                fontWeight: '900',
-                fontFamily: 'gilroy-bold'
-              }}
+              style={styles.logout_text}
             >
               {LanguageTranslation("LOGOUT", language) || "LOGOUT"}
             </Text>

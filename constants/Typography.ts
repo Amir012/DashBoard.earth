@@ -99,6 +99,11 @@ export default {
     fontFamily: "gilroy-extrabold",
     lineHeight: 16,
   },
+  giloryExtraBold_20_line22: {
+    fontSize: 20,
+    fontFamily: "gilroy-extrabold",
+    lineHeight: 22,
+  },
   Card_HeadingText: {
     fontSize: 16,
     fontFamily: "gilroy-bold",
@@ -380,6 +385,21 @@ export default {
     fontFamily: "gilroy-semibold",
     lineHeight: 28.8,
   },
+  gilroyhavey_24_line28:{
+    fontSize: 24,
+    fontFamily: "Gilroy-Heavy",
+    lineHeight: 28.8,
+  },
+  gilroyhavey_15_line16:{
+    fontSize: 15,
+    fontFamily: "Gilroy-Heavy",
+    lineHeight: 16,
+  },
+  gilroyhavey_20_line22: {
+    fontSize: 20,
+    fontFamily: "Gilroy-Heavy",
+    lineHeight: 22,
+  },
   gilroy_semibold_1:{
     fontSize: 18,
     fontFamily: "gilroy-semibold",
@@ -493,6 +513,11 @@ export default {
     fontSize: 16,
     fontFamily: "gilroy-medium",
     lineHeight: 20,
+  },
+  gilorymedium_15_line_17: {
+    fontSize: 15,
+    fontFamily: "gilroy-medium",
+    lineHeight: 17,
   },
   Gilorymed_16_line17: {
     fontSize: 16,

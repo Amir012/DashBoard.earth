@@ -78,9 +78,9 @@ export const styles = StyleSheet.create({
   },
   progress_bar: { width: 186, height: 8 },
   userSettingTitle: {
-    ...Typography.HeadingMedium,
+    ...Typography.gilroysemi_24_line28,
     color: Colors.mainlyGreen,
-    marginTop: 18,
+    marginTop: 28,
     textAlign: "center",
     textTransform: "capitalize",
   },
@@ -218,11 +218,15 @@ export const styles = StyleSheet.create({
     marginTop: 5,
     marginHorizontal: 26,
   },
+  logout_text:{
+    ...Typography.gilroyhavey_15_line16,
+    color:Colors.fff_white,
+  },
   deleteOpacity: {
     alignSelf: "center",
   },
   deleteText: {
-    ...Typography.ButtonCopy,
+    ...Typography.gilroyhavey_15_line16,
     marginBottom: 30,
     textDecorationLine: "underline",
     color: Colors.primaryGround900,
