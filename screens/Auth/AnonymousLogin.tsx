@@ -166,7 +166,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
                 <Text style={{}}>
                   Staging {Application.nativeApplicationVersion}{" "}
                   {Application.nativeBuildVersion}{" "}
-                  {Updates.releaseChannel}
+                  {Updates.channel}
                 </Text>
               </View>
             ) : null}
