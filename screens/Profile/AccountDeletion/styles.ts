@@ -6,6 +6,7 @@ export const styles = StyleSheet.create({
   // Account Delete Screen
   main: {
     flex: 1,
+    backgroundColor:Colors.fff_white,
   },
   backBtn: {
     marginHorizontal: 10,
