@@ -15,12 +15,12 @@ export const styles = StyleSheet.create({
   },
   settingButtonTitle: {
     marginTop: 20,
-    ...Typography.HeadingSmall,
+    ...Typography.gilroyhavey_20_line22,
     color: Colors.mainlyGreen,
   },
   settingButtonDes: {
     marginTop: 7,
-    ...Typography.Bodyregular,
+    ...Typography.gilorymedium_15_line_17,
     color: Colors.primaryGround900,
     marginBottom: 20,
     marginRight: 10,
@@ -39,7 +39,7 @@ export const styles = StyleSheet.create({
     borderBottomWidth: 2,
   },
   languageBtnTitle: {
-    ...Typography.HeadingSmall,
+    ...Typography.gilroyhavey_24_line28,
     marginTop: 20,
     color: Colors.primaryGround900,
   },
@@ -79,6 +79,10 @@ export const styles = StyleSheet.create({
     width: 169,
     height: 35,
     marginVertical: 30,
+  },
+  notificationBtn_text:{
+    ...Typography.gilroyhavey_15_line16,
+    color:Colors.primaryGround900,
   },
   popUpModal: {
     marginTop: 7,
