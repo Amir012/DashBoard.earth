@@ -30,13 +30,14 @@ const DeleteConfirmationScreen: React.FC<Props> = ({ navigation }) => {
           {LanguageTranslation('COME_BACK_SOON_SUBTITLE', language)}
         </Text>
         <Image
-          resizeMode="cover"
+          resizeMode="contain"
           style={styles.img}
           source={require('../../../assets/images/confirmation.png')}
         />
         <Button
           style={styles.confirmationBtn}
           onPress={handleSubmit}
+          labelStyle={styles.button_text}
           label={LanguageTranslation('COME_BACK_SOON_BUTTON', language)}
         />
       </ScrollView>
