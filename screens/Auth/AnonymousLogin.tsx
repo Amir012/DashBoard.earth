@@ -15,7 +15,7 @@ import { storageService } from "services/storage";
 import Config from "react-native-config";
 import BlurButton from "components/BlurButton";
 import * as Application from "expo-application";
-import Constants from "expo-constants";
+import * as Updates from 'expo-updates';
 
 interface Props {
   navigation: any;
@@ -166,7 +166,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
                 <Text style={{}}>
                   Staging {Application.nativeApplicationVersion}{" "}
                   {Application.nativeBuildVersion}{" "}
-                  {Constants.manifest?.releaseChannel}
+                  {Updates.releaseChannel}
                 </Text>
               </View>
             ) : null}
