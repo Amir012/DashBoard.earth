@@ -149,6 +149,7 @@ export const styles = StyleSheet.create({
     color: '#22302F',
   },
   listHeaderComponent:{
+    paddingHorizontal: 26,
   },
   versionThreeDes: {
     color: "#22302F",
@@ -157,12 +158,9 @@ export const styles = StyleSheet.create({
     fontWeight: '500',
   },
   impactView: {
-    width: 340,
-    marginLeft: 26,
+    width: 290,
     paddingHorizontal: 10,
-    marginTop: 30,
     paddingTop: 5,
-    paddingBottom: 30,
     borderRadius: 16,
   },
   moreInfo: {
@@ -255,20 +253,26 @@ export const styles = StyleSheet.create({
     margin: 5,
   },
   impact1_2: {
-    ...Typography.LargeImpactNumber,
+    fontSize: 34,
+    fontFamily: "DelaGothicOne-Regular",
+    lineHeight: 40,
     marginHorizontal: 13,
     alignSelf: 'center',
     color: Colors.newGroundGreen,
   },
   youImpact1_2: {
-    ...Typography.LargeImpactNumber,
+    fontSize: 34,
+    fontFamily: "DelaGothicOne-Regular",
+    lineHeight: 40,
     marginHorizontal: 13,
     width: '40%',
     textAlign: 'center',
     color: Colors.newGroundGreen,
   },
   impact1_3: {
-    ...Typography.LargeImpactNumber,
+    fontSize: 34,
+    fontFamily: "DelaGothicOne-Regular",
+    lineHeight: 40,
     marginHorizontal: 13,
     alignSelf: 'center',
     color: Colors.newGroundGreen,

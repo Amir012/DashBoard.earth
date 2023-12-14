@@ -160,11 +160,7 @@ const YouImpactDetailScreen: React.FC<Props> = ({
 
   return (
     <View style={{ backgroundColor: "#FFF" }}>
-      <View
-        style={{
-          paddingHorizontal: 26,
-        }}
-      >
+      <View>
         {totalSavedAction > 0 && impactDataList?.length < 0 && (
           <View style={styles.listHeaderComponent}>
             <View>
@@ -190,203 +186,211 @@ const YouImpactDetailScreen: React.FC<Props> = ({
               </Text>
               <View style={{ paddingTop: 8 }}>
                 <Text style={styles.versionThreeDes}>
-                  {LanguageTranslation("YOU_PAGE_YOUR_IMPACTS_DESCRIPTION", language)}
+                  {LanguageTranslation(
+                    "YOU_PAGE_YOUR_IMPACTS_DESCRIPTION",
+                    language
+                  )}
                 </Text>
               </View>
             </View>
-            <View style={{ flexDirection: "row" }}>
+            <View style={{ paddingTop: 21 }}>
               <FlatList
                 ref={ref}
                 onScrollBeginDrag={handleSwipeAnalytics}
                 onScroll={onScroll}
-                data={impactDataList || []}
+                data={impactDataList}
                 horizontal={true}
+                ItemSeparatorComponent={() => (
+                  <View style={{ width: 20, backgroundColor: "#FFF" }} />
+                )}
+                ListHeaderComponent={() => (
+                  <View
+                    style={{
+                      width: 26,
+                    }}
+                  />
+                )}
+                ListFooterComponent={() => (
+                  <View style={styles.arrow_impact}>
+                    <TouchableOpacity onPress={moveTonextIndex}>
+                      {flatlistIndex !== impactDataList?.length - 1 && (
+                        <ArrowRight />
+                      )}
+                    </TouchableOpacity>
+                  </View>
+                )}
                 showsHorizontalScrollIndicator={false}
                 renderItem={({ item, index }) => (
-                  <>
-                    <View
-                      style={[
-                        styles.impactView,
-                        {
-                          height: !item?.show ? 390 : undefined,
-                          backgroundColor: "#F6F7F7",
-                        },
-                      ]}
-                    >
-                      <Text style={styles.impactThemeText}>
-                        {getImpactType(item)}
-                      </Text>
-                      <View style={styles.impactHorizontalBorder} />
-                      <Text style={styles.impactUnitText}>
-                        {getImpactUnitValue(item)}
-                      </Text>
-                      <Text style={styles.impectDes}>
-                        {getImpactDiscription(item, "discription")}
-                      </Text>
-                      <View style={styles.impactHorizontalBorderOne} />
-                      {getImpactUnitValue1_2(item, impactData1_2) > 0 ||
-                      getImpactUnitValue1_3(item, impactData1_3) > 0 ? (
-                        <View>
-                          <Text style={styles.impactThemeText}>
-                            {LanguageTranslation(
-                              "THATS_EQUIVALENT_TO",
-                              language
+                  <View
+                    style={[
+                      styles.impactView,
+                      {
+                        height: !item?.show ? 390 : undefined,
+                        backgroundColor: "#F6F7F7",
+                      },
+                    ]}
+                  >
+                    <Text style={styles.impactThemeText}>
+                      {getImpactType(item)}
+                    </Text>
+                    <View style={styles.impactHorizontalBorder} />
+                    <Text style={styles.impactUnitText}>
+                      {getImpactUnitValue(item)}
+                    </Text>
+                    <Text style={styles.impectDes}>
+                      {getImpactDiscription(item, "discription")}
+                    </Text>
+                    <View style={styles.impactHorizontalBorderOne} />
+                    {getImpactUnitValue1_2(item, impactData1_2) > 0 ||
+                    getImpactUnitValue1_3(item, impactData1_3) > 0 ? (
+                      <View>
+                        <Text style={styles.impactThemeText}>
+                          {LanguageTranslation("THATS_EQUIVALENT_TO", language)}
+                        </Text>
+                        <View style={styles.impactHorizontalBorderOne} />
+                        <View style={styles.impactRowView}>
+                          <View style={styles.BoxStyle}>
+                            {getImpactUnitValue1_2(item, impactData1_2) > 0 && (
+                              <>
+                                <TitleText style={[styles.impact1_2]}>
+                                  {getImpactUnitValue1_2(item, impactData1_2)}
+                                </TitleText>
+                                <TitleText
+                                  style={[
+                                    styles.smallTextTilte,
+                                    Typography.Label,
+                                  ]}
+                                  numberOfLines={2}
+                                >
+                                  {getImpactDiscription1_("2", item)}
+                                </TitleText>
+                              </>
                             )}
-                          </Text>
-                          <View style={styles.impactHorizontalBorderOne} />
-                          <View style={styles.impactRowView}>
-                            <View style={styles.BoxStyle}>
-                              {getImpactUnitValue1_2(item, impactData1_2) >
-                                0 && (
-                                <>
-                                  <TitleText style={[styles.impact1_2]}>
-                                    {getImpactUnitValue1_2(item, impactData1_2)}
-                                  </TitleText>
-                                  <TitleText
-                                    style={[
-                                      styles.smallTextTilte,
-                                      Typography.Label,
-                                    ]}
-                                    numberOfLines={2}
-                                  >
-                                    {getImpactDiscription1_("2", item)}
-                                  </TitleText>
-                                </>
-                              )}
-                            </View>
-                            <View style={styles.impactVerticalBorderOne} />
-                            <View style={styles.BoxStyle}>
-                              {getImpactUnitValue1_3(item, impactData1_3) >
-                                0 && (
-                                <>
-                                  <TitleText style={[styles.impact1_3]}>
-                                    {getImpactUnitValue1_3(item, impactData1_3)}
-                                  </TitleText>
-                                  <TitleText
-                                    style={[
-                                      styles.smallTextTilte,
-                                      Typography.Label,
-                                    ]}
-                                    numberOfLines={2}
-                                  >
-                                    {getImpactDiscription1_("3", item)}
-                                  </TitleText>
-                                </>
-                              )}
-                            </View>
+                          </View>
+                          <View style={styles.impactVerticalBorderOne} />
+                          <View style={styles.BoxStyle}>
+                            {getImpactUnitValue1_3(item, impactData1_3) > 0 && (
+                              <>
+                                <TitleText style={[styles.impact1_3]}>
+                                  {getImpactUnitValue1_3(item, impactData1_3)}
+                                </TitleText>
+                                <TitleText
+                                  style={[
+                                    styles.smallTextTilte,
+                                    Typography.Label,
+                                  ]}
+                                  numberOfLines={2}
+                                >
+                                  {getImpactDiscription1_("3", item)}
+                                </TitleText>
+                              </>
+                            )}
                           </View>
                         </View>
+                      </View>
+                    ) : (
+                      <VersionThreeCard
+                        impactData={item}
+                        styleProp={{
+                          backgroundColor: getColorForThirdIndex(index + 1),
+                        }}
+                      />
+                    )}
+                    <View style={styles.impactHorizontalBorderTwo} />
+                    <TouchableOpacity
+                      onPress={() => {
+                        setImpactDataList(
+                          setMoreInfofunc(
+                            index,
+                            item,
+                            impactData,
+                            analytics,
+                            Segment,
+                            loggedInUserId
+                          )
+                        );
+                      }}
+                      style={{
+                        flexDirection: "row",
+                        justifyContent: "center",
+                      }}
+                    >
+                      <Text style={styles.moreInfo}>
+                        {LanguageTranslation("MORE_INFO", language)}
+                      </Text>
+                      {!item?.show ? (
+                        <AntDesign
+                          style={styles.dropdownIcon}
+                          name="down"
+                          size={20}
+                        />
                       ) : (
-                        <VersionThreeCard
-                          impactData={item}
-                          styleProp={{
-                            backgroundColor: getColorForThirdIndex(index + 1),
-                          }}
+                        <AntDesign
+                          style={styles.dropdownIcon}
+                          name="up"
+                          size={20}
                         />
                       )}
-                      <View style={styles.impactHorizontalBorderTwo} />
-                      <TouchableOpacity
-                        onPress={() => {
-                          setImpactDataList(
-                            setMoreInfofunc(
-                              index,
-                              item,
-                              impactData,
-                              analytics,
-                              Segment,
-                              loggedInUserId
-                            )
-                          );
-                        }}
-                        style={{
-                          flexDirection: "row",
-                          justifyContent: "center",
-                        }}
-                      >
-                        <Text style={styles.moreInfo}>
-                          {LanguageTranslation("MORE_INFO", language)}
-                        </Text>
-                        {!item?.show ? (
-                          <AntDesign
-                            style={styles.dropdownIcon}
-                            name="down"
-                            size={20}
-                          />
-                        ) : (
-                          <AntDesign
-                            style={styles.dropdownIcon}
-                            name="up"
-                            size={20}
-                          />
-                        )}
-                      </TouchableOpacity>
-                      {item?.show ? (
-                        <>
-                          <Text style={styles.moreInfoDes}>
-                            {LanguageTranslation(
-                              "YOU_PAGE_IMPACT_MORE_INFO_TEXT",
-                              language
-                            )}
-                          </Text>
-                          {getIMpactTag1_1List(item, impactData1_1)?.map(
-                            (item) => {
-                              return (
-                                <View key={item?.id}>
-                                  {countValue(item?.impactUnitValue) !== 0 ? (
-                                    <>
-                                      <Text style={styles.actionName}>
-                                        {item?.actionTitle}
-                                      </Text>
-                                      <View style={styles.impactRowView1_1}>
-                                        <TitleText
-                                          style={[
-                                            styles.youImpact1_2,
-                                            { fontSize: 26 },
-                                          ]}
-                                        >
-                                          {countValue(item?.impactUnitValue)}
-                                        </TitleText>
-                                        <View
-                                          style={styles.impactVerticalBorderOne}
-                                        />
-                                        <TitleText
-                                          style={[
-                                            styles.smallTextTilte1_1,
-                                            Typography.Label,
-                                          ]}
-                                          numberOfLines={2}
-                                        >
-                                          {item?.impact?.description}
-                                        </TitleText>
-                                      </View>
-                                      <View style={styles.sourceImpact}>
-                                        <Arrow_Vector />
-                                        <Markdown style={mdStyles}>
-                                          {item?.impact?.richDescription || ""}
-                                        </Markdown>
-                                      </View>
-                                      <View
-                                        style={styles.impactHorizontalBorderOne}
-                                      />
-                                    </>
-                                  ) : null}
-                                </View>
-                              );
-                            }
+                    </TouchableOpacity>
+                    {item?.show ? (
+                      <>
+                        <Text style={styles.moreInfoDes}>
+                          {LanguageTranslation(
+                            "YOU_PAGE_IMPACT_MORE_INFO_TEXT",
+                            language
                           )}
-                        </>
-                      ) : null}
-                    </View>
-                  </>
+                        </Text>
+                        {getIMpactTag1_1List(item, impactData1_1)?.map(
+                          (item) => {
+                            return (
+                              <View key={item?.id}>
+                                {countValue(item?.impactUnitValue) !== 0 ? (
+                                  <>
+                                    <Text style={styles.actionName}>
+                                      {item?.actionTitle}
+                                    </Text>
+                                    <View style={styles.impactRowView1_1}>
+                                      <TitleText
+                                        style={[
+                                          styles.youImpact1_2,
+                                          { fontSize: 26 },
+                                        ]}
+                                      >
+                                        {countValue(item?.impactUnitValue)}
+                                      </TitleText>
+                                      <View
+                                        style={styles.impactVerticalBorderOne}
+                                      />
+                                      <TitleText
+                                        style={[
+                                          styles.smallTextTilte1_1,
+                                          Typography.Label,
+                                        ]}
+                                        numberOfLines={2}
+                                      >
+                                        {item?.impact?.description}
+                                      </TitleText>
+                                    </View>
+                                    <View style={styles.sourceImpact}>
+                                      <Arrow_Vector />
+                                      <Markdown style={mdStyles}>
+                                        {item?.impact?.richDescription || ""}
+                                      </Markdown>
+                                    </View>
+                                    <View
+                                      style={styles.impactHorizontalBorderOne}
+                                    />
+                                  </>
+                                ) : null}
+                              </View>
+                            );
+                          }
+                        )}
+                      </>
+                    ) : null}
+                  </View>
                 )}
               />
-              <View style={styles.arrow_impact}>
-                <TouchableOpacity onPress={moveTonextIndex}>
-                  {flatlistIndex !== impactDataList?.length - 1 && (
-                    <ArrowRight />
-                  )}
-                </TouchableOpacity>
-              </View>
             </View>
           </>
         ) : (
@@ -432,8 +436,14 @@ const YouImpactDetailScreen: React.FC<Props> = ({
             backgroundColor: "#F6F7F7",
           }}
           source={require("../../../assets/images/SettingGear.png")}
-          title={LanguageTranslation("PROFILE_SETTINGS_TITLE", language) || "My Settings"} //its a hard code data
-          description={LanguageTranslation("PROFILE_SETTINGS_SUBTITLE", language) || "See notifications, languages, or log out"}
+          title={
+            LanguageTranslation("PROFILE_SETTINGS_TITLE", language) ||
+            "My Settings"
+          } //its a hard code data
+          description={
+            LanguageTranslation("PROFILE_SETTINGS_SUBTITLE", language) ||
+            "See notifications, languages, or log out"
+          }
           onPress={handleSettingNavigation}
         />
       </View>
