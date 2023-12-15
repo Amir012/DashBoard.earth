@@ -6,6 +6,7 @@ export const styles = StyleSheet.create({
   settingButton: {
     alignItems: 'center',
     marginHorizontal: 26,
+    paddingBottom:10,
     flexDirection: 'row',
     borderBottomColor: Colors.lightBrume,
     borderBottomWidth: 2,
@@ -14,7 +15,7 @@ export const styles = StyleSheet.create({
     flex: 1,
   },
   settingButtonTitle: {
-    marginTop: 20,
+    marginTop: 35,
     ...Typography.gilroyhavey_20_line22,
     color: Colors.mainlyGreen,
   },

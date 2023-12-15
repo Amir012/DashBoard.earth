@@ -163,7 +163,7 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
               </ImageBackground>
             </TouchableOpacity>
           )}
-          <View style={styles.InerContainerActionFirst}>
+           <View style={[styles.InerContainerActionFirst,{marginTop: learnCompostingState?24:3}]}>
             <Text style={styles.actions_title}>
               {LanguageTranslation("ACTIONS_ACTIONS", language)}
             </Text>

@@ -59,7 +59,6 @@ export const styles = StyleSheet.create({
   InerContainerActionFirst: {
     display: "flex",
     flexDirection: "column",
-    marginTop: 24,
     paddingLeft: 24,
   },
   Sction: {
