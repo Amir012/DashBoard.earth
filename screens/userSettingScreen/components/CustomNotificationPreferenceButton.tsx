@@ -50,7 +50,7 @@ const CustomNotificationPreferenceButton: React.FC<Props> = ({
                 onPress={onPressHandleGoToSetting}
               >
                 <Text style={styles.popupBtnText}>
-                  {LanguageTranslation("GO_TO_SETTINGS", languages)}
+                  {/* {LanguageTranslation("GO_TO_SETTINGS", languages)} */}
                 </Text>
               </TouchableOpacity>
             </View>
