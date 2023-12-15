@@ -99,6 +99,7 @@ const ActionScreenUI = ({
     <ScrollView
       style={styles.screen}
       contentContainerStyle={styles.screenWrapper}
+      showsVerticalScrollIndicator={false}
     >
       <View style={styles.titleWrapper}>
         <TitleText style={[styles.title, Typography.gilorySB_32_line_38]}>
