@@ -19,11 +19,8 @@ import { sharingService } from "services/sharing";
 import { LanguageTranslation } from "utils/LanguageData";
 import { useImpacts } from "context/ImpactProvider";
 
-interface Props {
-  userActionWeek: number;
-}
 
-const ImpactTab: React.FC<Props> = () => {
+const ImpactTab: React.FC = () => {
   const [ActionModal, setActionModal] = useState(false);
   const [selectedImpact, setSelectedImpact] = useState("");
   const loggedInUserId = useRecoilValue(LoggedInUserId);
@@ -72,7 +69,9 @@ const ImpactTab: React.FC<Props> = () => {
             >
               <Image
                 source={{
-                  uri: impact?.image?.url,
+                  uri: impact?.pureImage
+                  ? impact?.pureImage?.url
+                  : impact?.image?.url,
                 }}
                 style={styles.image}
               />
