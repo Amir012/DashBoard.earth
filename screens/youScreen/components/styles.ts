@@ -106,18 +106,22 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   },
   yourActionCardTitle: {
-    ...Typography.HeadingSmall,
-    color: Colors.primaryGround900,
+    fontFamily: 'gilroy-bold',
+    fontSize: 20,
+    fontWeight: '900',
+    color: "#22302F",
   },
   yourActionCardDes: {
     ...Typography.Bodyregular,
     color: Colors.primaryGround900,
-    marginTop: 12,
+    marginTop: 4,
   },
   yourActionCardDate: {
-    marginTop: 9,
-    ...Typography.Timestamp,
-    color: Colors.primaryGround900,
+    marginTop: 4,
+    fontFamily: 'gilroy-bold',
+    fontWeight: '900',
+    fontSize: 12,
+    color: "#253837",
   },
   yourActionCardBorder: {
     borderBottomWidth: 1,

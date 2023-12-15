@@ -105,9 +105,7 @@ const YourActionScreen: React.FC<Props> = ({ navigation }) => {
             ItemSeparatorComponent={() => (
               <View
                 style={{
-                  borderBottomWidth: 1,
                   marginHorizontal: 26,
-                  borderBottomColor: Colors.primaryGround900,
                   marginTop: 20,
                 }}
               />

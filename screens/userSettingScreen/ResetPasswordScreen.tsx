@@ -73,10 +73,11 @@ const ResetPasswordScreen: React.FC<Props> = ({ navigation }) => {
       <View style={{paddingHorizontal: 25, paddingTop: 10}}>
         <Text
           style={{
-            fontFamily: "gilroy-bold",
+            fontFamily: "gilroy-extrabold",
             fontSize: 20,
             fontWeight: "900",
             color: "#22302F",
+            lineHeight: 22,
           }}
         >
           {LanguageTranslation("ENTER_EMAIL", language)}

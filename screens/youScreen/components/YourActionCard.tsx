@@ -29,7 +29,7 @@ const YourActionCard: React.FC<Props> = ({ data, onPress }) => {
   return (
     <View>
       <TouchableOpacity style={styles.yourActionCardContainer} onPress={handlePress}>
-        <View style={{ flex: 1, marginRight: 7 }}>
+        <View style={{ flex: 1, marginRight: 38 }}>
           <Text numberOfLines={1} style={styles.yourActionCardTitle}>
             {data?.action?.localeStrings?.title}
           </Text>
