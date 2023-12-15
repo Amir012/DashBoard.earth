@@ -17,33 +17,23 @@ import Share from "assets/svg/Share.svg";
 import { imageUrlToBase64 } from "utils/image";
 import { sharingService } from "services/sharing";
 import { LanguageTranslation } from "utils/LanguageData";
+import { useImpacts } from "context/ImpactProvider";
 
 interface Props {
   userActionWeek: number;
 }
 
-const ImpactTab: React.FC<Props> = ({ userActionWeek }) => {
-  const dataTags = getDataTags(userActionWeek);
+const ImpactTab: React.FC<Props> = () => {
   const [ActionModal, setActionModal] = useState(false);
   const [selectedImpact, setSelectedImpact] = useState("");
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const language = useRecoilValue(LanguageData);
-  const [impacts, setImpacts] = useState<any[]>([]);
-  const { data: impactData } = useQuery(GET_IMPACT_BY_TAG, {
-    variables: { tags: dataTags ?? [] },
-    fetchPolicy: "cache-and-network",
-  });
+  const {getUserImpacts, impacts } = useImpacts();
 
-    useEffect(() => {
-      const impacts = dataTags
-    ?.map((tag) => {
-      return impactData?.impacts?.nodes.filter((impact: any) => {
-        return impact?.dataTags?.includes(tag);
-      });
-    })
-    .flat();
-        setImpacts(impacts);
-    }, [impactData]);
+  useEffect(() => {
+    getUserImpacts();
+  }, [getUserImpacts]);
+
   const handleModalNavigation = (item: any) => {
     analyticsService.track({
       event: "clicked_impact_explanation",
@@ -55,7 +45,7 @@ const ImpactTab: React.FC<Props> = ({ userActionWeek }) => {
 
   const onShare = useCallback(
     async (impact: any) => {
-      if (impact) {
+      if (impact && impact?.image?.url) {
         const response = await imageUrlToBase64(impact?.image?.url);
         const description = LanguageTranslation("MVP_IMPACT_SHARE", language);
         sharingService.share(response, description, description);
@@ -65,7 +55,7 @@ const ImpactTab: React.FC<Props> = ({ userActionWeek }) => {
         userId: loggedInUserId,
       });
     },
-    [impactData]
+    []
   );
 
   return (
@@ -82,9 +72,7 @@ const ImpactTab: React.FC<Props> = ({ userActionWeek }) => {
             >
               <Image
                 source={{
-                  uri: impact?.pureImage
-                    ? impact?.pureImage?.url
-                    : impact?.image?.url,
+                  uri: impact?.image?.url,
                 }}
                 style={styles.image}
               />
