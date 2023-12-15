@@ -154,7 +154,8 @@ export const styles = StyleSheet.create({
     textAlign: "center",
     fontFamily: "gilroy-medium",
     fontSize: 15,
-    fontWeight: "500",
+    fontWeight: "600",
+    lineHeight: 20,
   },
   input: {
     marginTop: 6,
@@ -238,6 +239,7 @@ export const styles = StyleSheet.create({
     textAlign: "center",
     fontSize: 24,
     fontWeight: "600",
+    lineHeight: 28
   },
   userNeightborhood_text: {
     width: "100%",

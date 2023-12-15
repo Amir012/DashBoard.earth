@@ -322,7 +322,7 @@ const NeighborhoodScreen: React.FC<Props> = ({ navigation, route }) => {
             />
           </View>
         </View>
-        <View style={{ marginTop: 10, flex: 1, borderTopWidth: 0.5 }}>
+        <View style={{ marginTop: 18, flex: 1, borderTopWidth: 0.5 }}>
           {emptyText === false ? (
             <>
               <FlatList
