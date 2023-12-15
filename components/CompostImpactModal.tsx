@@ -1,5 +1,5 @@
 import { StyleSheet, Text, TouchableOpacity, View, Image } from "react-native";
-import React, { useCallback } from "react";
+import React, { useCallback, useEffect } from "react";
 import Typography from "constants/Typography";
 import Colors from "constants/Colors";
 import Modal from "react-native-modal";
@@ -17,6 +17,7 @@ import { sharingService } from "services/sharing";
 import { imageUrlToBase64 } from "utils/image";
 import { analyticsService } from "services/analytics";
 import { useSprouts } from "context/SproutsProvider";
+import { useImpacts } from "context/ImpactProvider";
 
 interface Props {
   isVisible: any;
@@ -31,17 +32,17 @@ const CompostImpactModal: React.FC<Props> = ({
   onButtonPress,
 }) => {
   const { currentStreak } = useSprouts();
-  const dataTags = getDataTags(userActionWeek);
   const language = useRecoilValue(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
-  const { data: impactData } = useQuery(GET_IMPACT_BY_TAG, {
-    variables: { tags: dataTags ?? [] },
-    fetchPolicy: "no-cache",
-  });
+  const {getUserImpacts, impacts } = useImpacts();
 
+  useEffect(() => {
+    getUserImpacts();
+  }, [getUserImpacts]);
+  
   const onSharePress = useCallback(async () => {
-    if (impactData && impactData?.impacts?.nodes?.length > 0) {
-      const impact = impactData?.impacts?.nodes[0];
+    if (impacts && impacts?.length > 0) {
+      const impact: any = impacts[0];
       const description = LanguageTranslation("MVP_IMPACT_SHARE", language);
       const response = await imageUrlToBase64(impact?.image?.url);
       sharingService.share(response, description, description);
@@ -50,7 +51,7 @@ const CompostImpactModal: React.FC<Props> = ({
       event: "clicked_social_media_share",
       userId: loggedInUserId,
     });
-  }, [impactData]);
+  }, [impacts]);
 
   return (
     <Modal
@@ -110,7 +111,7 @@ const CompostImpactModal: React.FC<Props> = ({
               {LanguageTranslation("REWARDS_SHEET_CTA", language)}
             </Text>
           </TouchableOpacity>
-          {impactData ? (
+          {impacts ? (
             <TouchableOpacity onPress={onSharePress} style={styles.share}>
               <ShareCircle />
             </TouchableOpacity>

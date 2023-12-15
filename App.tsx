@@ -11,7 +11,7 @@ import useCachedResources from "./hooks/useCachedResources";
 import useColorScheme from "./hooks/useColorScheme";
 import Navigation from "./navigation";
 import { NativeBaseProvider } from "native-base";
-import { requestTrackingPermissionsAsync } from 'expo-tracking-transparency';
+import { requestTrackingPermissionsAsync } from "expo-tracking-transparency";
 
 import {
   useFonts,
@@ -23,7 +23,8 @@ import { UserProvider } from "context/UserProvider";
 import { SproutsProvider } from "context/SproutsProvider";
 import { Settings } from "react-native-fbsdk-next";
 import { NotificationsProvider } from "context/NotificationsProvider";
-import { ActionsProvider } from "./context/ActionsProvider";
+import { ActionsProvider } from "context/ActionsProvider";
+import { ImpactProvider } from "context/ImpactProvider";
 
 const tracking = () => {
   if (Platform.OS === "ios") {
@@ -33,7 +34,7 @@ const tracking = () => {
       }
     });
   }
-}
+};
 
 tracking();
 
@@ -77,12 +78,14 @@ export default function App() {
               <RecoilRoot>
                 <NotificationsProvider>
                   <UserProvider>
-                    <ActionsProvider>
-                      <SproutsProvider>
-                        <StatusBar style={"dark"} />
-                        <Navigation colorScheme={colorScheme} />
-                      </SproutsProvider>
-                    </ActionsProvider>
+                    <ImpactProvider>
+                      <ActionsProvider>
+                        <SproutsProvider>
+                          <StatusBar style={"dark"} />
+                          <Navigation colorScheme={colorScheme} />
+                        </SproutsProvider>
+                      </ActionsProvider>
+                    </ImpactProvider>
                   </UserProvider>
                 </NotificationsProvider>
               </RecoilRoot>
