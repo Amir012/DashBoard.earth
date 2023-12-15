@@ -382,6 +382,7 @@ export const GET_USER_ACTION_WEEK_IMPACT = gql`
         dataTags
         image
         richDescription
+        pureImage
       }
     }
   }
