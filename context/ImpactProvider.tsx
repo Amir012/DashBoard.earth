@@ -13,6 +13,8 @@ const ImpactContext = React.createContext({
 });
 
 const ImpactProvider: React.FC<PropsWithChildren> = ({ children }) => {
+  const [impacts, setImpacts] = React.useState([]);
+
   const [
     getUserImpacts,
     { data: userImpacts, loading: actionWeekImpactLoading },
@@ -21,12 +23,21 @@ const ImpactProvider: React.FC<PropsWithChildren> = ({ children }) => {
     fetchPolicy: "cache-and-network",
   });
 
+  useEffect(() => {
+    if (userImpacts && 
+      userImpacts.getUserActionWeekImpact && 
+      userImpacts.getUserActionWeekImpact.length > 0 && 
+      userImpacts.getUserActionWeekImpact[0].impacts) {
+      setImpacts(userImpacts?.getUserActionWeekImpact?.[0].impacts ?? []);
+    }
+  }, [userImpacts]);
+
   return (
-    <ImpactContext.Provider
+    <ImpactContext.Provider 
       value={{
         getUserImpacts,
         actionWeekImpactLoading,
-        impacts: userImpacts?.getUserActionWeekImpact?.[0].impacts ?? [],
+        impacts: impacts,
       }}
     >
       {children}
