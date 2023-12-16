@@ -22,13 +22,11 @@ import { useImpacts } from "context/ImpactProvider";
 interface Props {
   isVisible: any;
   hide: any;
-  userActionWeek: number;
   onButtonPress: (value: any) => void;
 }
 const CompostImpactModal: React.FC<Props> = ({
   isVisible,
   hide,
-  userActionWeek,
   onButtonPress,
 }) => {
   const { currentStreak } = useSprouts();
@@ -80,7 +78,6 @@ const CompostImpactModal: React.FC<Props> = ({
         <View style={{ flexDirection: 'row' }}>
           {currentStreak ?
             <View style={styles.leftBadge}>
-
               <View style={styles.spout_view}>
                 <Streak />
                 <Text style={styles.sprout_text}>

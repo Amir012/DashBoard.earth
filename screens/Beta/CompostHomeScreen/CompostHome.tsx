@@ -555,7 +555,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
         if (impactList >= 0) {
           return (
             <View>
-              <ImpactTab userActionWeek={impactList} />
+              <ImpactTab />
             </View>
           );
         } else {
@@ -857,7 +857,6 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
         </View>
       )}
       <CompostImpactModal
-        userActionWeek={impactList}
         hide={closeCompostImpactModal}
         isVisible={meTabModal}
         onButtonPress={(value: any) => {
