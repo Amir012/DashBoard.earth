@@ -45,7 +45,7 @@ export const styles = StyleSheet.create({
     color: Colors.primaryGround900,
   },
   flexDirection: {
-    marginTop: 30,
+    marginTop: 15,
     width: 169,
     height: 35,
     alignItems: 'center',
@@ -55,7 +55,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   flexDirectionOne: {
-    marginTop: 20,
+    marginTop: 15,
     width: 169,
     height: 35,
     alignItems: 'center',
@@ -79,7 +79,8 @@ export const styles = StyleSheet.create({
     backgroundColor: Colors.lightGreen,
     width: 169,
     height: 35,
-    marginVertical: 30,
+    marginTop:15,
+    marginBottom: 30,
   },
   notificationBtn_text:{
     ...Typography.gilroyhavey_15_line16,

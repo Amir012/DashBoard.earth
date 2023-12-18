@@ -157,7 +157,7 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
         <Text style={styles.userSettingTitle}>
           {LanguageTranslation("SETTINGS_CAP", languages)}
         </Text>
-        <View style={{ marginTop: 40 }}>
+        <View style={{ marginTop: 20 }}>
           <CustomLanguageButton
             language={language}
             onPressEnglish={() => handleEnglish()}
