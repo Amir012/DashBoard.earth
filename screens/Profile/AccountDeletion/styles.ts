@@ -30,7 +30,9 @@ export const styles = StyleSheet.create({
     paddingLeft: 12,
     marginHorizontal: 23,
     marginTop: 40,
-    borderColor:Colors.primaryGround900
+    borderColor:Colors.primaryGround900,
+    opacity:0.6,
+    ...Typography.gilroy_medium2,
   },
   btn: {
     backgroundColor: Colors.primaryGround900,
@@ -94,7 +96,7 @@ export const styles = StyleSheet.create({
     ...Typography.gilroy_semibold15_line20,
     marginHorizontal: 30,
     color: Colors.primaryGround900,
-    marginTop: 20,
+    marginTop: 2,
     textAlign: 'center',
   },
   img: {
