@@ -646,6 +646,7 @@ const RootNavigator = () => {
         component={DashboardNavigator}
         options={{
           headerShown: false,
+          gestureEnabled:false,
         }}
       />
       <Stack.Screen

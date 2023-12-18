@@ -2,7 +2,6 @@ import React, { useCallback, useEffect, useState } from "react";
 import {
   Text,
   View,
-  Image,
   FlatList,
   TouchableOpacity,
   NativeSyntheticEvent,
@@ -28,7 +27,6 @@ import VersionThreeCard from "./versionThreeCard";
 import { useSegment } from "hooks/useSegment";
 import { analytics } from "services/analytics";
 import {
-  getColorForThirdIndex,
   getImpactDiscription,
   getImpactDiscription1_,
   getIMpactTag1_1List,
@@ -40,6 +38,7 @@ import {
 } from "../hooks/youScreenFun";
 import Button from "components/Button";
 import { useNavigation } from "@react-navigation/native";
+import { ScrollView } from "react-native-gesture-handler";
 
 interface Props {
   currentUserData: any;
@@ -193,9 +192,10 @@ const YouImpactDetailScreen: React.FC<Props> = ({
                 </Text>
               </View>
             </View>
-            <View style={{ paddingTop: 21 }}>
+            <ScrollView style={{ paddingTop: 21 }} horizontal showsHorizontalScrollIndicator={false}>
               <FlatList
                 ref={ref}
+                alwaysBounceHorizontal
                 onScrollBeginDrag={handleSwipeAnalytics}
                 onScroll={onScroll}
                 data={impactDataList}
@@ -292,7 +292,7 @@ const YouImpactDetailScreen: React.FC<Props> = ({
                       <VersionThreeCard
                         impactData={item}
                         styleProp={{
-                          backgroundColor: getColorForThirdIndex(index + 1),
+                          backgroundColor: Colors.partner_tab_color_white,
                         }}
                       />
                     )}
@@ -391,7 +391,7 @@ const YouImpactDetailScreen: React.FC<Props> = ({
                   </View>
                 )}
               />
-            </View>
+            </ScrollView>
           </>
         ) : (
           <View style={styles.listHeaderComponent}>
