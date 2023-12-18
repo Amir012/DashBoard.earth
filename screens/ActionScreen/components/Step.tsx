@@ -229,9 +229,9 @@ const styles = StyleSheet.create({
     marginTop: 7,
   },
   circleView:{
-    height:38,
+    height:40,
     justifyContent:'center',
-    width:38,
+    width:40,
     alignItems:'center'
   },
 });
