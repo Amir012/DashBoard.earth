@@ -1,18 +1,20 @@
-import { useLazyQuery } from "@apollo/client";
+import { useLazyQuery, useQuery } from "@apollo/client";
 import React, { PropsWithChildren, useEffect } from "react";
 import { useState } from "react";
-import { useRecoilValue } from "recoil";
+import { useRecoilValue, useSetRecoilState } from "recoil";
 import { analyticsService } from "services/analytics";
 import {
   LoggedInUserId,
   LoggedInUserEmail,
   UserSavedLocationWithBound,
+  ObjectTypeData,
 } from "services/state";
 import {
   FILTERD_TRACKS_ACTION_LIST,
   GET_All_Track_and_Action,
 } from "modules/Program";
 import moment from "moment";
+import { GET_OBJECT_TYPES } from "modules/Actions";
 
 const ActionsContext = React.createContext({
   updateDataTags: (dataTags: any) => {},
@@ -29,17 +31,23 @@ const ActionsProvider: React.FC<PropsWithChildren> = ({ children }) => {
   const userSavedLocationWithBound = useRecoilValue<any>(
     UserSavedLocationWithBound
   );
+  const setObjectTypeData = useSetRecoilState(ObjectTypeData);
   const [tracksList, setTracksList] = useState<any[]>([]);
   const [actionList, setActionList] = useState<any[]>([]);
   const [isLoading, setIsLoading] = useState(false);
-
+    console.log(ObjectTypeData)
   const [
     getTracksAndActionsByDataTags,
     { data: trackActionByDatatags, loading: trackActionByDatatagsLoading },
   ] = useLazyQuery(FILTERD_TRACKS_ACTION_LIST, {
     fetchPolicy: "network-only",
   });
-
+  const { data: objectTypeData, loading: objectTypeLoading } = useQuery(
+    GET_OBJECT_TYPES,
+    {
+      fetchPolicy: "network-only",
+    }
+  );
   const [
     getTracksAndActionsWithoutDataTags,
     {
@@ -49,13 +57,17 @@ const ActionsProvider: React.FC<PropsWithChildren> = ({ children }) => {
   ] = useLazyQuery(GET_All_Track_and_Action, {
     fetchPolicy: "network-only",
   });
-
+  useEffect(() => {
+    if (objectTypeData && !objectTypeLoading) {
+      var objectData = objectTypeData?.objectTypes?.nodes;
+      setObjectTypeData(objectData);
+    }
+  }, [objectTypeData, objectTypeLoading]);
   useEffect(() => {
     setIsLoading(
       trackActionByDatatagsLoading || tracksActionsWithoutDatatagsLoading
     );
   }, [trackActionByDatatagsLoading, tracksActionsWithoutDatatagsLoading]);
-
   useEffect(() => {
     if (
       dataTagsList?.length === 0 &&

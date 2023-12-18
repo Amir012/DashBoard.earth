@@ -86,13 +86,13 @@ const Step: React.FC<Props> = ({
                 />
               ) : (
                 <View style={styles.circleView}>
-                <Icon name={"check-circle"} size={34} color={Colors.newGreen} />
+                <Icon name={"check-circle"} height={34} width={34} color={Colors.newGreen} />
               </View>
               )}
             </>
           ) : (
             <View style={styles.circleView}>
-              <Icon name={"circle"} size={34} color={Colors.newGreen} />
+              <Icon name={"circle"} height={34} width={34} color={Colors.newGreen} />
               </View>
           )}
         </TouchableOpacity>
@@ -146,13 +146,13 @@ const Step: React.FC<Props> = ({
               />
             ) : (
               <View style={styles.circleView}>
-              <Icon name={"check-circle"} size={34} color={Colors.newGreen} />
+              <Icon name={"check-circle"} height={34} width={34} color={Colors.newGreen} />
               </View>
             )}
           </>
         ) : (
           <View style={styles.circleView}>
-          <Icon name={"circle"} size={34} color={Colors.newGreen} />
+          <Icon name={"circle"} height={34} width={34} color={Colors.newGreen} />
           </View>
         )}
       </View>
@@ -229,9 +229,9 @@ const styles = StyleSheet.create({
     marginTop: 7,
   },
   circleView:{
-    height:40,
+    height:41,
     justifyContent:'center',
-    width:40,
+    width:41,
     alignItems:'center'
   },
 });

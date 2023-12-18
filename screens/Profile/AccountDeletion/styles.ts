@@ -31,7 +31,8 @@ export const styles = StyleSheet.create({
     marginHorizontal: 23,
     marginTop: 40,
     borderColor:Colors.primaryGround900,
-    opacity:0.6,
+    opacity:0.7,
+    color:Colors.primaryGround900,
     ...Typography.gilroy_medium2,
   },
   btn: {

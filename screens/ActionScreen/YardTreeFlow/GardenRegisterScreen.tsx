@@ -39,6 +39,7 @@ import {
 import Typography from "constants/Typography";
 import { AddAttributes, CreateObject } from "modules/Objects";
 import {
+  ACTION_DETAILS,
   COMPLETE_USER_ACTION_WITH_OBJECT,
   GET_TRACK_NAME,
 } from "modules/Actions";
@@ -217,7 +218,7 @@ const GardenRegisterScreen: React.FC<Props> = ({ navigation, route }) => {
             objectId: treeIdIs,
             userActionItemId: userActionList[0]?.id,
           },
-          refetchQueries: [GET_PROGRAM_TRACK_ACTIONS, GET_PROGRAM_TRACKS],
+          refetchQueries: [GET_PROGRAM_TRACK_ACTIONS, GET_PROGRAM_TRACKS,ACTION_DETAILS],
         }).then((response) => {
           navigation.replace("RegisterSuccessScreen", {
             id: actionId,
