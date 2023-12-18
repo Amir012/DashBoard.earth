@@ -35,7 +35,7 @@ const ActionsProvider: React.FC<PropsWithChildren> = ({ children }) => {
   const [tracksList, setTracksList] = useState<any[]>([]);
   const [actionList, setActionList] = useState<any[]>([]);
   const [isLoading, setIsLoading] = useState(false);
-    console.log(ObjectTypeData)
+
   const [
     getTracksAndActionsByDataTags,
     { data: trackActionByDatatags, loading: trackActionByDatatagsLoading },
