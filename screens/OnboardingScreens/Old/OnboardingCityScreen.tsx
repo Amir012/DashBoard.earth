@@ -17,7 +17,7 @@ import { styles } from "./styles";
 import { useRecoilValue } from "recoil";
 import { TextInput } from "react-native-paper";
 import Input from "components/Input";
-import { isEmailValid, isNameValid } from "../Auth/helpers";
+import { isEmailValid, isNameValid } from "../../Auth/helpers";
 import Button from "components/Button";
 import Typography from "constants/Typography";
 import { useSegment } from "hooks/useSegment";
@@ -111,7 +111,7 @@ const OnboardingCityScreen: React.FC<Props> = ({ navigation, route }) => {
     <View style={styles.LaCityMain}>
       <Image
         style={styles.LaCityBackImg}
-        source={require("../../assets/images/OnboardingCityBackground.png")}
+        source={require("../../../assets/images/OnboardingCityBackground.png")}
       />
       <KeyboardAvoidingView
         style={{ flex: 1, marginTop: 52 }}

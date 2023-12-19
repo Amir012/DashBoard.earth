@@ -5,6 +5,7 @@ import { initializeApp } from "firebase/app";
 import LogRocket from "@logrocket/react-native";
 import appsFlyer from "react-native-appsflyer";
 import { Settings } from 'react-native-fbsdk-next';
+import Constants from "expo-constants";
 
 import App from './App';
 
@@ -48,7 +49,13 @@ appsFlyer.initSdk(
     }
 );
 
+let AppEntryPoint = App;
+
+if (Constants?.expoConfig?.extra?.storybookEnabled === 'true') {
+    AppEntryPoint = require('./.storybook').default;
+}
+
 // registerRootComponent calls AppRegistry.registerComponent('main', () => App);
 // It also ensures that whether you load the app in Expo Go or in a native build,
 // the environment is set up appropriately
-registerRootComponent(App);
+registerRootComponent(AppEntryPoint);

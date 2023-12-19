@@ -61,6 +61,7 @@ export default () => ({
         // projectId: '2a9746e9-10a8-4076-9a86-71542b091608',
         projectId: "995048cc-ae4b-48ea-b632-13f56cd92cac",
       },
+      storybookEnabled: process.env.STORYBOOK_ENABLED,
     },
     updates: {
       enabled: true,

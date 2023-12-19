@@ -1,16 +1,15 @@
 import { ScrollView, Text, TouchableOpacity, View, Image } from "react-native";
 import React, { useEffect, useState } from "react";
-import Takeaction from "../../assets/svg/Takeaction.svg";
-import Mobile from "../../assets/svg/Mobile.svg";
-import Flower from "../../assets/svg/flower.svg";
+import Takeaction from "../../../assets/svg/Takeaction.svg";
+import Mobile from "../../../assets/svg/Mobile.svg";
+import Flower from "../../../assets/svg/flower.svg";
 import { styles } from "./styles";
 import { LanguageTranslation } from "utils/LanguageData";
 import { LanguageData } from "services/state";
 import { useRecoilValue, useSetRecoilState } from "recoil";
 import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
-import Constants from "expo-constants";
-import Arrow from "../../assets/svg/Arrow.svg";
+import Arrow from "../../../assets/svg/Arrow.svg";
 import global from "services/global";
 import { useLazyQuery } from "@apollo/client";
 import { GET_LANGUAGE_VARIABLES } from "modules/Actions";
@@ -106,7 +105,7 @@ const OnboardingScreenFirst: React.FC<Props> = ({ navigation }) => {
         <TouchableOpacity style={styles.logo}>
           <Image
             style={{ height: 75, width: 75 }}
-            source={require("../../assets/images/DBE_Logo.png")}
+            source={require("../../../assets/images/DBE_Logo.png")}
           />
         </TouchableOpacity>
         <View>

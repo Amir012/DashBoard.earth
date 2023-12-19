@@ -6,7 +6,7 @@ import TitleText from 'components/TitleText';
 import Button from 'components/Button';
 import * as Linking from 'expo-linking';
 import Constants from 'expo-constants';
-import { styles } from './styles';
+import { styles } from './Old/styles';
 import Colors from 'constants/Colors';
 import { LanguageData } from 'services/state';
 import { useRecoilValue } from 'recoil';

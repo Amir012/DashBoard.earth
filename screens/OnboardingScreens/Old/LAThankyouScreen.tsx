@@ -40,7 +40,7 @@ const LAThankYouScreen: React.FC<Props> = ({ navigation, route }) => {
       <ImageBackground
         style={styles.LaThankyouImg}
         resizeMode="stretch"
-        source={require("../../assets/images/OnboardingThankyouBackground.png")}
+        source={require("../../../assets/images/OnboardingThankyouBackground.png")}
       >
         <TouchableOpacity
           style={styles.LaThankyouBackBtn}
