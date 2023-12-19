@@ -31,10 +31,10 @@
     "update-prod": "eas update --branch production-528",
     "update-candidate": "eas update --branch production-528-final",
     "update-dev-stage": "eas update --branch staging-528",
-    "update-dev-prod": "eas update --branch production-528-final"
+    "update-dev-prod": "eas update --branch production-528-final",
     "storybook-ios": "yarn stage:env && STORYBOOK_ENABLED='true' ENVFILE=.env.app expo run:ios",
     "storybook-generate": "sb-rn-get-stories",
-    "storybook-watch": "sb-rn-watcher",
+    "storybook-watch": "sb-rn-watcher"
   },
   "dependencies": {
     "@expo-google-fonts/lato": "^0.2.2",
