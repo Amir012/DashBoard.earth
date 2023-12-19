@@ -47,9 +47,7 @@ try {
 
 const getStories = () => {
   return {
-    "./stories/ButtonLinks.stories.tsx": require("../stories/ButtonLinks.stories.tsx"),
     "./stories/Buttons.stories.tsx": require("../stories/Buttons.stories.tsx"),
-    "./stories/OnboardingBackground.stories.tsx": require("../stories/OnboardingBackground.stories.tsx"),
     "./stories/OnboardingFirst.stories.tsx": require("../stories/OnboardingFirst.stories.tsx"),
   };
 };
