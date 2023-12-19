@@ -1,7 +1,7 @@
 import { Text, TouchableOpacity, View } from "react-native";
 import React from "react";
 import { styles } from "../styles";
-import Arrow from "../../../assets/svg/Arrow.svg";
+import Arrow from "../../../../assets/svg/Arrow.svg";
 
 interface Props {
   label: any;

@@ -25,6 +25,7 @@ import { Settings } from "react-native-fbsdk-next";
 import { NotificationsProvider } from "context/NotificationsProvider";
 import { ActionsProvider } from "context/ActionsProvider";
 import { ImpactProvider } from "context/ImpactProvider";
+import Constants from "expo-constants";
 
 const tracking = () => {
   if (Platform.OS === "ios") {

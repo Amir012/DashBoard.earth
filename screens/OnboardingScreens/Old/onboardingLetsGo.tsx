@@ -42,7 +42,7 @@ const OnboardingLetsGo: React.FC<Props> = ({ navigation, route }) => {
         <ImageBackground
           style={sharedStyles.letsGoBackImg}
           resizeMode='cover'
-          source={require('../../assets/images/OnboardingGo.png')}
+          source={require('../../../assets/images/OnboardingGo.png')}
         >
           <Button
             style={sharedStyles.letsGoButton}

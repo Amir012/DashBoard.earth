@@ -9,14 +9,14 @@ import {
 } from "react-native";
 import React from "react";
 import { styles } from "./styles";
-import BackBold from "../../assets/svg/BackBold.svg";
+import BackBold from "../../../assets/svg/BackBold.svg";
 import { LanguageTranslation } from "utils/LanguageData";
 import { LanguageData } from "services/state";
 import { useRecoilValue } from "recoil";
 import ContinueButton from "./components/ContinueButton";
 import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
-import Arrow from '../../assets/svg/Arrow.svg';
+import Arrow from '../../../assets/svg/Arrow.svg';
 interface Props {
   navigation: any;
 }
@@ -27,22 +27,22 @@ const OnboardingScreenSecond: React.FC<Props> = ({ navigation }) => {
     {
       id: "1",
       name: "TreePeople",
-      image: require("../../assets/images/NatureForAll.png"),
+      image: require("../../../assets/images/NatureForAll.png"),
     },
     {
       id: "2",
       name: "Surfrider Foundation",
-      image: require("../../assets/images/Group12.png"),
+      image: require("../../../assets/images/Group12.png"),
     },
     {
       id: "3",
       name: "City Plants",
-      image: require("../../assets/images/CityPlantslogo.png"),
+      image: require("../../../assets/images/CityPlantslogo.png"),
     },
     {
       id: "4",
       name: "Los Angeles Waterkeeper",
-      image: require("../../assets/images/WaterKeeper.png"),
+      image: require("../../../assets/images/WaterKeeper.png"),
     },
   ];
 
@@ -70,7 +70,7 @@ const OnboardingScreenSecond: React.FC<Props> = ({ navigation }) => {
         <ImageBackground
           resizeMode="cover"
           style={styles.BkgImage}
-          source={require("../../assets/images/cleaning.png")}
+          source={require("../../../assets/images/cleaning.png")}
         >
           <FlatList
             data={data}

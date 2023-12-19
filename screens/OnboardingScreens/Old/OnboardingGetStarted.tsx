@@ -14,7 +14,7 @@ import * as Localization from "expo-localization";
 import * as Notifications from "expo-notifications";
 import { useLazyQuery } from "@apollo/client";
 import { GET_LANGUAGE_VARIABLES } from "modules/Actions";
-import global from '../../services/global'
+import global from '../../../services/global'
 
 // Templorary solution for Android 13+ for setting the channel before we get notification permission.
 // This is because setNotificationChannelAsync resolves immediately after triggering the notification popup.
@@ -97,7 +97,7 @@ const OnboardingGetStarted: React.FC<Props> = ({ navigation }) => {
   return (
     <View style={styles.Container}>
       <ImageBackground
-        source={require("../../assets/images/Vector_Onboarding.png")}
+        source={require("../../../assets/images/Vector_Onboarding.png")}
         style={styles.background}
       >
         <View style={styles.LanguageModalContainer}>
