@@ -89,7 +89,7 @@ export const styles = StyleSheet.create({
     fontSize: 24,
     fontWeight: '600',
     lineHeight: 28,
-    fontFamily: 'gilroy-medium',
+    fontFamily: 'gilroy-semibold',
     color: "#253837",
   },
   youScreenDes: {

@@ -1,16 +1,16 @@
 import Colors from 'constants/Colors';
 import Typography from 'constants/Typography';
-import { StyleSheet,Dimensions } from 'react-native';
+import { StyleSheet, Dimensions } from 'react-native';
 
 const width = Dimensions.get('window').width;
 export const styles = StyleSheet.create({
   backButtonRowView: {
     flexDirection: 'row',
     marginHorizontal: 26,
-    paddingVertical:10,
+    paddingVertical: 10,
     alignItems: 'center',
     justifyContent: 'space-between',
-    
+
   },
   noProgramImage: {
     height: 209,
@@ -21,12 +21,12 @@ export const styles = StyleSheet.create({
   congratsBtn: {
     backgroundColor: Colors.activeButtonColor,
     marginTop: 30,
-    height:45,
-    width:"88%",
+    height: 45,
+    width: "88%",
     alignSelf: "center",
-    marginLeft:29,
-    marginRight:33,
-    borderRadius:20,
+    marginLeft: 29,
+    marginRight: 33,
+    borderRadius: 20,
   },
   congratsBtnText: {
     ...Typography.ButtonCopy,
@@ -46,9 +46,9 @@ export const styles = StyleSheet.create({
   },
   backButton: {
     width: 44,
-    justifyContent:'center',
-    alignItems:'center',
-    height:44,
+    justifyContent: 'center',
+    alignItems: 'center',
+    height: 44,
   },
   versionTwoTitle: {
     ...Typography.HeadingMedium,
@@ -78,7 +78,7 @@ export const styles = StyleSheet.create({
   youButtonContainer: {
     flex: 1,
     marginRight: 26,
-    
+
   },
   youButtonRow: {
     flexDirection: 'row',
@@ -105,10 +105,14 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
   },
+  yourActionContent: {
+    flex: 1, marginRight: 38
+  },
   yourActionCardTitle: {
-    fontFamily: 'gilroy-bold',
+    fontFamily: 'gilroy-extrabold',
     fontSize: 20,
     fontWeight: '900',
+    lineHeight: 22,
     color: "#22302F",
   },
   yourActionCardDes: {
@@ -152,7 +156,7 @@ export const styles = StyleSheet.create({
     fontWeight: '800',
     color: '#22302F',
   },
-  listHeaderComponent:{
+  listHeaderComponent: {
     paddingHorizontal: 26,
   },
   versionThreeDes: {

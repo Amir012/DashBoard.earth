@@ -84,7 +84,7 @@ const ResetPasswordScreen: React.FC<Props> = ({ navigation }) => {
         </Text>
         <Input
           error={emailError}
-          colorProp={"rgba(37, 56, 55, 0.30)"}
+          colorProp={"#989C9C"}
           value={email}
           onChangeText={setEmail}
           autoFocus
@@ -92,6 +92,8 @@ const ResetPasswordScreen: React.FC<Props> = ({ navigation }) => {
           textContentType="emailAddress"
           keyboardType="email-address"
           autoCapitalize="none"
+          textColorProp={"#525D5C"}
+          inputStyle={{ backgroundColor: '#FFF'}}
         />
       </View>
       {loading ? (
