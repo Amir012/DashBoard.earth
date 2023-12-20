@@ -88,7 +88,6 @@ const YouSavedScreen: React.FC<Props> = ({ navigation }) => {
             ItemSeparatorComponent={() => (
               <View
                 style={{
-                  borderBottomWidth: 1,
                   marginHorizontal: 26,
                   marginTop: 20,
                 }}
