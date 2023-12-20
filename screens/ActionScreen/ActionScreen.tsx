@@ -840,7 +840,8 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
         callFunction,
         completeMutation,
         data?.track?.name,
-        loggedInUserId
+        loggedInUserId,
+        route?.params?.from,
       );
       if (!oneStepComplete) {
         setStepClick(true);

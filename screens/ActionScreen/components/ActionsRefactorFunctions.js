@@ -265,7 +265,8 @@ export const HandlePressStep = async (
   callFunction,
   completeMutation,
   trackName,
-  loggedInUserId
+  loggedInUserId,
+  from
 ) => {
   const SelectedUserActionItem = userActionList.find(
     (item) => item?.actionItem?.id === step.id
@@ -318,6 +319,7 @@ export const HandlePressStep = async (
       trackId: trackId,
       url: url,
       trackName,
+      from
     });
   } else if (step?.itemType?.slug === "more-info") {
     navigation.navigate("MoreInfoActionDetail", {
@@ -327,6 +329,7 @@ export const HandlePressStep = async (
       actionId: id,
       link: tagLink,
       urlLink: url,
+      from
     });
   } else if (
     ["create-a-tree", "object-creation"].includes(step?.itemType?.slug)
@@ -339,6 +342,7 @@ export const HandlePressStep = async (
         link: tagLink,
         urlLink: url,
         trackId,
+        from
       });
     } else {
       const paramValues = {
@@ -347,6 +351,7 @@ export const HandlePressStep = async (
         actionId: id,
         trackId,
         userActionList,
+        from
       };
       photoUploadParam(paramValues);
       navigation.navigate("GardenRegisterScreen", { stepData: step });
@@ -360,6 +365,7 @@ export const HandlePressStep = async (
       impact: impactData,
       navigateToYou: true,
       trackId: trackId,
+      from
     });
   } else {
     if (
@@ -398,10 +404,11 @@ export const HandlePressStep = async (
           navigation.navigate("DetailPhotoUpload", {
             paramValues,
             userLocationSetup: true,
+            from
           });
         }
       } else {
-        navigation.navigate("DetailPhotoUpload", { paramValues });
+        navigation.navigate("DetailPhotoUpload", { paramValues, from });
       }
     } else if (step?.itemType?.name === "Form") {
       if (
@@ -422,6 +429,7 @@ export const HandlePressStep = async (
           ownerId: questionsData?.action?.ownerId,
           questionsList:
             questionsData?.action?.forms?.nodes[0]?.questions?.nodes,
+          from
         });
       }
     } else if (step?.itemType?.slug === "calendar-multi-step") {
