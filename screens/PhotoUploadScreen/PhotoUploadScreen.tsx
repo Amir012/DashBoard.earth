@@ -426,6 +426,7 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
               navigation.navigate("ActionScreenNew", {
                 id: actionId,
                 objectId: treeIdIs,
+                from: route?.params?.from
               });
             }
           }
@@ -477,7 +478,7 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
                   global.navigation_tap === "PathDiscoverScreen" ||
                   global.previous_screen === "path_detail"
                 ) {
-                  navigation.navigate("ActionScreenNew", { id: actionId });
+                  navigation.navigate("ActionScreenNew", { id: actionId, from: route?.params?.from });
                   return;
                 }
                 navigation.navigate("ActionScreen", { id: actionId });
@@ -498,10 +499,10 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
                 global.navigation_tap === "PathDiscoverScreen" ||
                 global.previous_screen === "path_detail"
               ) {
-                navigation.navigate("ActionScreenNew", { id: actionId });
+                navigation.navigate("ActionScreenNew", { id: actionId, from: route?.params?.from });
                 return;
               }
-              navigation.navigate("ActionScreenNew", { id: actionId });
+              navigation.navigate("ActionScreenNew", { id: actionId, from: route?.params?.from });
             }
           }
         })

@@ -70,6 +70,7 @@ const DetailPhotoUpload: React.FC<Props> = ({ navigation, route }) => {
       objectType,
       trackId,
       title,
+      from: route?.params?.from
     };
     photoUploadParam(paramsValues);
     await ImagePicker.requestMediaLibraryPermissionsAsync();
@@ -82,6 +83,7 @@ const DetailPhotoUpload: React.FC<Props> = ({ navigation, route }) => {
         stepDataObject,
         paramValues,
         simplePhotoUplloading,
+        from: route?.params?.from
       });
     }
   };
@@ -91,7 +93,7 @@ const DetailPhotoUpload: React.FC<Props> = ({ navigation, route }) => {
       if (fromYouTab) {
         navigation.navigate("TreeActionScreen", { id: actionId });
       } else {
-        navigation.navigate("ActionScreenNew", { id: actionId });
+        navigation.navigate("ActionScreenNew", { id: actionId, from: route?.params?.from  });
       }
     } else {
       navigation.goBack();
