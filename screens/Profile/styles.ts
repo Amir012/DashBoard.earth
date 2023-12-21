@@ -6,6 +6,7 @@ export const styles = StyleSheet.create({
   // Form Download Screen
   formMainView: {
     flex: 1,
+    backgroundColor:Colors.partner_tab_color_white,
   },
   formUserName: {
     ...Typography.HeadingMedium,
@@ -35,6 +36,7 @@ export const styles = StyleSheet.create({
   },
   formInner: {
     flex: 1,
+    backgroundColor:Colors.partner_tab_color_white,
   },
   formTitle: {
     ...Typography.HeadingSmall,
