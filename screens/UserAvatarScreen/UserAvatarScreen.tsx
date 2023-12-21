@@ -26,7 +26,7 @@ interface Props {
 const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
   const language = useRecoilState(LanguageData);
   const { loggedInUserId } = route.params;
-  const data = route?.params?.data?.getCurrentUser;
+  const data = route?.params?.userImpactData?.getCurrentUser;
   const [image, setImage] = useState(data?.profilePicture?.url);
   const [uploadingImage, setUploadingImage] = useState(false);
   const { showActionSheetWithOptions } = useActionSheet();
@@ -35,6 +35,7 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
     onCompleted: () => {
       setUploadingImage(false);
     },
+    refetchQueries: [{ query: CURRENT_USER_DATA }],
   });
 
   const saveImage = async (img: any) => {
