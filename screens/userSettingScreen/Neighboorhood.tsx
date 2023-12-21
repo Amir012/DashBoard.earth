@@ -39,6 +39,7 @@ import { useSegment } from "hooks/useSegment";
 import { analytics } from "services/analytics";
 import { Ionicons } from "@expo/vector-icons";
 import { analyticsService } from "services/analytics";
+import { useUserSettings } from "context/UserProvider";
 
 interface Props {
   navigation: any;
@@ -53,6 +54,7 @@ const NeighborhoodScreen: React.FC<Props> = ({ navigation, route }) => {
   const [dataRrender, setDataRender] = useState(null);
   const [emptyText, setEmptyText] = useState(false);
   const [accessToken, setAccessToken] = useState("");
+  const { updateCurrentNeighborhood } = useUserSettings();
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const [createUserLocation] = useMutation(CREATE_USER_LOCATION);
   const locationTypeData = useRecoilValue(LocationTypeData);
@@ -264,6 +266,7 @@ const NeighborhoodScreen: React.FC<Props> = ({ navigation, route }) => {
       }
 
       setAccessToken(token);
+      updateCurrentNeighborhood(item)
       navigation.reset({
         index: 0,
         routes: [{ name: "Loading" }],
