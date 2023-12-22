@@ -199,14 +199,14 @@ const FormDownload: React.FC = () => {
         onPressSetting={handlePressSetting}
       />
       <ScrollView
-        style={{ marginTop: 100, flexGrow: 1 }}
+        style={{flexGrow: 1 }}
         showsVerticalScrollIndicator={false}
       >
         <Text style={[styles.formHeader, { marginVertical: 15 }]}>
           {LanguageTranslation("ACTION_EXPORT", language)}
         </Text>
         <View style={styles.formInner}>
-          <View style={{ flex: 1, backgroundColor: Colors.warmNeutralGround }}>
+          <View style={{ flex: 1, backgroundColor: Colors.partner_tab_color_white }}>
             {formDataList?.length > 0 ? (
               formDataList?.map((item: any) => {
                 return (
@@ -238,7 +238,7 @@ const FormDownload: React.FC = () => {
                   <ActivityIndicator
                     style={{ flex: 1 }}
                     size={"small"}
-                    color={Colors.lightGreen}
+                    color={Colors.primaryGround900}
                   />
                 )}
               </>

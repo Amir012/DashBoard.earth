@@ -25,18 +25,15 @@ import Button from "components/Button";
 import Colors from "constants/Colors";
 import Location from "../../assets/svg/location.svg";
 import { LA } from "../../components/Neighborhood";
-import { LinearGradient } from "expo-linear-gradient";
 import { ACCESS_TOKEN, storageService } from "services/storage";
 
 import { useMutation, useQuery } from "@apollo/client";
 import { GET_USER_LOCATION, UPDATE_USER_LOCATION } from "modules/Auth";
 import {
   CREATE_USER_LOCATION,
-  UPDATE_USER_SETTINGS,
   UPDATE_USER_SETTINGS_NEIGHBORHOOD,
 } from "modules/Actions";
 import { useSegment } from "hooks/useSegment";
-import { analytics } from "services/analytics";
 import { Ionicons } from "@expo/vector-icons";
 import { analyticsService } from "services/analytics";
 import { useUserSettings } from "context/UserProvider";
@@ -63,7 +60,6 @@ const NeighborhoodScreen: React.FC<Props> = ({ navigation, route }) => {
     UPDATE_USER_SETTINGS_NEIGHBORHOOD
   );
 
-  const { Segment } = useSegment();
   let Dictionary = route?.params?.data === "meTab" ? true : false;
   const { data, loading } = useQuery(GET_USER_LOCATION, {
     fetchPolicy: "no-cache",
@@ -101,10 +97,6 @@ const NeighborhoodScreen: React.FC<Props> = ({ navigation, route }) => {
     );
     if (filtered?.length === 1) {
       setSelectedNeighborhood(filtered[0]);
-      analyticsService.track({
-        event: "user_neighborhood",
-        userId: loggedInUserId,
-      });
     }
 
     const dataToRender: any = text ? filtered : LA;
@@ -232,8 +224,6 @@ const NeighborhoodScreen: React.FC<Props> = ({ navigation, route }) => {
           });
         }
       }
-
-      if (loggedInUserId) {
         analyticsService.track({
           event: "user_neighborhood",
           eventProperties: {
@@ -247,23 +237,6 @@ const NeighborhoodScreen: React.FC<Props> = ({ navigation, route }) => {
         analyticsService.setCioUserProfile(loggedInUserId, {
           neighborhood: item?.neighborhood,
         });
-      } else {
-        analyticsService.track({
-          event: "user_neighborhood",
-          eventProperties: {
-            neighborhood: item?.neighborhood,
-          },
-        });
-        Segment?.cio?.trackAnonymous({
-          name: "user_neighborhood",
-          data: {
-            neighborhood: item?.neighborhood,
-          },
-        });
-        analytics.getPeople().set({
-          neighborhood: item?.neighborhood,
-        });
-      }
 
       setAccessToken(token);
       updateCurrentNeighborhood(item)
