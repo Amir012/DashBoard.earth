@@ -54,7 +54,6 @@ import {
   afterAuthDataState,
   compostTrackData,
 } from "services/state";
-import * as Notifications from "expo-notifications";
 import { useSegment } from "hooks/useSegment";
 import { analytics, analyticsService } from "services/analytics";
 import { LanguageTranslation } from "utils/LanguageData";
@@ -70,6 +69,7 @@ import { useFocusEffect, useScrollToTop } from "@react-navigation/native";
 import moment from "moment";
 import {
   CustomerIO,
+  PushPermissionStatus,
 } from "customerio-reactnative";
 import Constants from "expo-constants";
 import LogRocket from "@logrocket/react-native";
@@ -107,7 +107,7 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
   const [trackExist, setTrackExist] = useState(false);
   const [filterdstatus, setfilterdstatus] = useState([]);
   const setUserID = useSetRecoilState(LoggedInUserId);
-  const loggedInUserId = useRecoilValue(LoggedInUserId);
+  const loggedInUserId = useRecoilValue<string | undefined>(LoggedInUserId);
   const { Segment } = useSegment();
   const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
   const swiperRef = useRef(null);
@@ -712,17 +712,11 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
           return;
         } else {
           if (Platform.OS === "android") {
-            let permission = await Notifications.getPermissionsAsync();
-            if (permission.status !== "granted") {
-              // This will be meaningless until this issue is fixed by Expo team
-              // But we can leave it as it is because it will be fixed eventually/hopefully.
-              // https://github.com/expo/expo/issues/19735
-              permission = await Notifications.requestPermissionsAsync();
-            }
-            if (permission.status !== "granted") {
+            let permissionStatus = await CustomerIO.getPushPermissionStatus();
+            if (permissionStatus !== PushPermissionStatus.Granted) {
               setNotificationModal(true);
             } else {
-              pushDeviceToken(permission);
+              pushDeviceToken(permissionStatus);
             }
           } else {
             notificationPrompt();
@@ -768,7 +762,7 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
   }, []);
 
   const notificationPrompt = async () => {
-    let permission: any;
+    let permission: PushPermissionStatus;
     global.onBoardingNotification = false;
     try {
       permission = await Notifications?.requestPermissionsAsync();
@@ -782,40 +776,44 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
     } catch (error) {}
   };
 
-  const pushDeviceToken = async (permission: any) => {
+  const pushDeviceToken = async (permission: PushPermissionStatus) => {
     let token: any = "";
     let platform: any = Platform.OS;
-    if (permission?.status === "granted") {
-      analyticsService.track({
-        event: "notification_settings",
-        eventProperties: {
+    if (permission === PushPermissionStatus.Granted) {
+      if (loggedInUserId) {
+        analyticsService.track({
+          event: "notification_settings",
+          eventProperties: {
+            notifications_settings: "yes",
+          },
+          userId: loggedInUserId,
+        });
+
+        analyticsService.setCioUserProfile(loggedInUserId, {
           notifications_settings: "yes",
-        },
-        userId: loggedInUserId,
-      });
-
+          email: loggedInUserEmail,
+        });
+      }
       analyticsService.setMixpanelUserProfile({
         notifications_settings: "yes",
       });
-      analyticsService.setCioUserProfile(loggedInUserId, {
-        notifications_settings: "yes",
-        email: loggedInUserEmail,
-      });
-    } else if (permission?.status === "denied") {
-      analyticsService.track({
-        event: "notification_settings",
-        eventProperties: {
+    } else if (permission === PushPermissionStatus.Denied) {
+      if (loggedInUserId) {
+        analyticsService.track({
+          event: "notification_settings",
+          eventProperties: {
+            notifications_settings: "no",
+          },
+          userId: loggedInUserId,
+        });
+        analyticsService.setCioUserProfile(loggedInUserId, {
           notifications_settings: "no",
-        },
-        userId: loggedInUserId,
-      });
+          email: loggedInUserEmail,
+        });
+      }
 
       analyticsService.setMixpanelUserProfile({
         notifications_settings: "no",
-      });
-      analyticsService.setCioUserProfile(loggedInUserId, {
-        notifications_settings: "no",
-        email: loggedInUserEmail,
       });
     }
 

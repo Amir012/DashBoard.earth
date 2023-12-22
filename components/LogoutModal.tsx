@@ -12,7 +12,6 @@ import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
 import { useApolloClient } from "@apollo/client";
 import { CustomerIO } from "customerio-reactnative";
-import * as Notifications from "expo-notifications";
 import { IS_LOGGED_IN } from "modules/Auth";
 import { useUserSettings } from "context/UserProvider";
 interface Props {

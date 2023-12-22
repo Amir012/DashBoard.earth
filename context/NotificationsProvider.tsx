@@ -8,7 +8,6 @@ import {
     Region,
 } from "customerio-reactnative";
 import Config from "react-native-config";
-import * as Notifications from "expo-notifications";
 
 const NotificationsContext = React.createContext({
     initCustomerIO: () => { },
@@ -19,7 +18,6 @@ const NotificationsProvider: React.FC<PropsWithChildren> = ({ children }) => {
         const customerData = new CustomerioConfig();
         customerData.logLevel = CioLogLevel.debug;
         customerData.enableInApp = true;
-        customerData.autoTrackPushEvents = false;
 
         const env = new CustomerIOEnv();
         env.siteId = Config.CUSTOMER_SITEID;
@@ -28,23 +26,6 @@ const NotificationsProvider: React.FC<PropsWithChildren> = ({ children }) => {
 
         CustomerIO.initialize(env, customerData);
     };
-
-    useEffect(() => {
-        Notifications.addNotificationReceivedListener(notification => {
-            const payload = notification?.request?.trigger?.payload;
-            if (payload) {
-                CustomerIO.pushMessaging().trackNotificationReceived(payload);
-            }
-        });
-
-        // Receives response when user interacts with the push notification
-        Notifications.addNotificationResponseReceivedListener(response => {
-            const payload = response?.notification?.request?.trigger?.payload;
-            if (payload) {
-                CustomerIO.pushMessaging().trackNotificationResponseReceived(payload);
-            }
-        });
-    }, []);
 
     return (
         <NotificationsContext.Provider

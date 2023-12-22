@@ -11,20 +11,9 @@ import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Localization from "expo-localization";
-import * as Notifications from "expo-notifications";
 import { useLazyQuery } from "@apollo/client";
 import { GET_LANGUAGE_VARIABLES } from "modules/Actions";
 import global from '../../../services/global'
-
-// Templorary solution for Android 13+ for setting the channel before we get notification permission.
-// This is because setNotificationChannelAsync resolves immediately after triggering the notification popup.
-// https://github.com/expo/expo/issues/19735
-if (Platform.OS === 'android'){
-  Notifications.setNotificationChannelAsync('default', {
-    name: 'default',
-    importance: Notifications.AndroidImportance.MAX,
-  });
-}
 
 interface Props {
   navigation: any;

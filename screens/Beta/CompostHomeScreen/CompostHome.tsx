@@ -13,8 +13,6 @@ import {
   Keyboard,
   TextInput,
 } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-import * as Notifications from "expo-notifications";
 import { styles } from "./styles";
 import { useRecoilValue, useSetRecoilState } from "recoil";
 import { LanguageTranslation } from "utils/LanguageData";
@@ -49,7 +47,7 @@ import { apiClient2 } from "services/api";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import LogoutModal from "components/LogoutModal";
 import { useSegment } from "hooks/useSegment";
-import { CustomerIO } from "customerio-reactnative";
+import { CustomerIO, PushPermissionStatus } from "customerio-reactnative";
 import LogRocket from "@logrocket/react-native";
 import { CURRENT_USER_DISPLAY_NAME } from "modules/Auth";
 import { useSprouts } from "context/SproutsProvider";
@@ -85,7 +83,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
   const textInput = useRef<TextInput>(null);
   const { initCustomerIO } = useNotifications();
   const isFocused = useIsFocused();
-  const {getUserImpacts, impacts } = useImpacts();
+  const { getUserImpacts, impacts } = useImpacts();
 
   useScrollToTop(scrollRef);
   const [createCompostUserActionWeek] = useMutation(
@@ -222,14 +220,14 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
           return;
         } else {
           if (Platform.OS === "android") {
-            let permission = await Notifications.getPermissionsAsync();
-            if (permission.status !== "granted") {
-              permission = await Notifications.requestPermissionsAsync();
+            let permissionStatus = CustomerIO.getPushPermissionStatus();
+            if (permissionStatus !== PushPermissionStatus.Granted) {
+              permissionStatus = await CustomerIO.requestPushNotificationsPermission({ ios: { sound: true, badge: true } });
             }
-            if (permission.status !== "granted") {
+            if (permissionStatus !==  PushPermissionStatus.Granted) {
               setNotificationModal(true);
             } else {
-              pushDeviceToken(permission);
+              pushDeviceToken(permissionStatus);
             }
 
             if (isFocused) {
@@ -288,7 +286,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
         );
       }
       pushDeviceToken(permission);
-    } catch (error) {}
+    } catch (error) { }
 
     if (isFocused) {
       tryShowCompostTooltip();
@@ -365,7 +363,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
             });
           }
         }
-      } catch (error) {}
+      } catch (error) { }
     }
   };
 
@@ -779,7 +777,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
             });
           }
         },
-        () => {}
+        () => { }
       );
     }
   };
