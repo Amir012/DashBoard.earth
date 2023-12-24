@@ -1,8 +1,8 @@
 diff --git a/node_modules/react-native-config/react-native-config.podspec b/node_modules/react-native-config/react-native-config.podspec
-index c6f8492..9fc7e2b 100644
+index c6f8492..1430e6e 100644
 --- a/node_modules/react-native-config/react-native-config.podspec
 +++ b/node_modules/react-native-config/react-native-config.podspec
-@@ -17,40 +17,28 @@ Pod::Spec.new do |s|
+@@ -17,40 +17,29 @@ Pod::Spec.new do |s|
    s.tvos.deployment_target = '9.0'
  
    s.source       = { git: 'https://github.com/luggit/react-native-config.git', tag: "v#{s.version.to_s}" }
@@ -27,6 +27,7 @@ index c6f8492..9fc7e2b 100644
 +      name: 'Config codegen',
 +      script: %(
 +  set -ex
++  export ENVFILE=.env.app
 +  HOST_PATH="$SRCROOT/../.."
 +  "${PODS_TARGET_SRCROOT}/ios/ReactNativeConfig/BuildDotenvConfig.rb" "$HOST_PATH" "${PODS_TARGET_SRCROOT}/ios/ReactNativeConfig"
 +  ),

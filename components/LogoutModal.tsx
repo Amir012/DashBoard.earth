@@ -41,6 +41,8 @@ const LogoutModal: React.FC<Props> = ({
   const setCompostTrackData: any = useSetRecoilState(compostTrackData);
   const { reset } = useUserSettings();
   const { Segment } = useSegment();
+  const { deviceToken } = useUserSettings();
+
   useEffect(() => {
     (async () => {
       const userInfo = await AsyncStorage.getItem("USER_INFO");
@@ -74,9 +76,8 @@ const LogoutModal: React.FC<Props> = ({
     CustomerIO?.clearIdentify();
     try{
       if(!__DEV__){
-        let token = (await Notifications?.getDevicePushTokenAsync()).data;
-        if (token !== "") {
-          Segment?.cio?.deleteDevice(loggedInUserId, token);
+        if (deviceToken !== "" && loggedInUserId) {
+          Segment?.cio?.deleteDevice(loggedInUserId, deviceToken);
         }
       }
     }

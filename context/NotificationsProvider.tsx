@@ -8,12 +8,21 @@ import {
     Region,
 } from "customerio-reactnative";
 import Config from "react-native-config";
+import PushNotificationIOS from '@react-native-community/push-notification-ios';
 
-const NotificationsContext = React.createContext({
+interface NotificationsContextType {
+    initCustomerIO: () => void;
+    deviceToken: string | undefined;
+}
+
+const NotificationsContext = React.createContext<NotificationsContextType>({
     initCustomerIO: () => { },
+    deviceToken: undefined,
 });
 
 const NotificationsProvider: React.FC<PropsWithChildren> = ({ children }) => {
+    const [deviceToken, setDeviceToken] = React.useState<string | undefined>();
+
     const initCustomerIO = async () => {
         const customerData = new CustomerioConfig();
         customerData.logLevel = CioLogLevel.debug;
@@ -27,10 +36,23 @@ const NotificationsProvider: React.FC<PropsWithChildren> = ({ children }) => {
         CustomerIO.initialize(env, customerData);
     };
 
+    const handleTokenRegistration = (token: string) => {
+        setDeviceToken(token);
+    }
+
+    useEffect(() => {
+        PushNotificationIOS.addEventListener('register', handleTokenRegistration);
+
+        return () => {
+            PushNotificationIOS.removeEventListener('register');
+        }
+    }, []);
+
     return (
         <NotificationsContext.Provider
             value={{
                 initCustomerIO,
+                deviceToken,
             }}
         >
             {children}
