@@ -5,7 +5,6 @@ import {
   Image,
   TouchableOpacity,
   Animated,
-  Platform,
   Dimensions,
   BackHandler,
   AppState,
@@ -46,8 +45,6 @@ import SelectNeighborhoodTab from "./Tabs/SelectNeighborhoodTab";
 import { apiClient2 } from "services/api";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import LogoutModal from "components/LogoutModal";
-import { useSegment } from "hooks/useSegment";
-import { CustomerIO, PushPermissionStatus } from "customerio-reactnative";
 import LogRocket from "@logrocket/react-native";
 import { CURRENT_USER_DISPLAY_NAME } from "modules/Auth";
 import { useSprouts } from "context/SproutsProvider";
@@ -81,9 +78,9 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
   const setDefaultTab = useSetRecoilState(setDefaultTabKey);
   const scrollRef = useRef<ScrollView>(null);
   const textInput = useRef<TextInput>(null);
-  const { initCustomerIO, deviceToken } = useNotifications();
+  const { initCustomerIO, checkPushPermission } = useNotifications();
   const isFocused = useIsFocused();
-  const { getUserImpacts, impacts } = useImpacts();
+  const { getUserImpacts } = useImpacts();
 
   useScrollToTop(scrollRef);
   const [createCompostUserActionWeek] = useMutation(
@@ -210,39 +207,30 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
     initCustomerIO();
   }, []);
 
+  const handleNotificationPermissions = async () => {
+    const userInfo = await AsyncStorage.getItem("USER_INFO");
+    if (global.onBoardingNotification) {
+      if (userInfo === "defaultUser" && userInfo) {
+        return;
+      } else {
+        await checkPushPermission();
+        global.onBoardingNotification = false;
+      }
+
+      if (isFocused) {
+        tryShowCompostTooltip();
+      }
+    } else {
+      if (isFocused) {
+        tryShowCompostTooltip();
+      }
+    }
+  }
+
   // we need to delay requesting push permission a bit
   // otherwise it will freeze the screen transition
   useDelayedMountHook(() => {
-    (async () => {
-      const userInfo = await AsyncStorage.getItem("USER_INFO");
-      if (global.onBoardingNotification) {
-        if (userInfo === "defaultUser" && userInfo) {
-          return;
-        } else {
-          if (Platform.OS === "android") {
-            let permissionStatus = CustomerIO.getPushPermissionStatus();
-            if (permissionStatus !== PushPermissionStatus.Granted) {
-              permissionStatus = await CustomerIO.showPromptForPushNotifications({ ios: { sound: true, badge: true } });
-            }
-            if (permissionStatus !== PushPermissionStatus.Granted) {
-              setNotificationModal(true);
-            } else {
-              pushDeviceToken(permissionStatus);
-            }
-
-            if (isFocused) {
-              tryShowCompostTooltip();
-            }
-          } else {
-            notificationPrompt();
-          }
-        }
-      } else {
-        if (isFocused) {
-          tryShowCompostTooltip();
-        }
-      }
-    })();
+    handleNotificationPermissions();
   });
 
   useEffect(() => {
@@ -259,117 +247,17 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
   }, [userData]);
 
   useEffect(() => {
-    (async () => {
-      getCompostCount();
-      let permissionStatus = await CustomerIO.showPromptForPushNotifications({ ios: { sound: true, badge: true } });
-      let asyncPermission = await AsyncStorage.getItem(
-        "notification_permission"
-      );
-      if (permissionStatus === PushPermissionStatus && asyncPermission !== "granted") {
-        await AsyncStorage.setItem(
-          "notification_permission",
-          permissionStatus
-        );
-        pushDeviceToken(permissionStatus);
-      }
-    })();
+    getCompostCount();
+    checkPushPermission();
   }, []);
 
   const notificationPrompt = async () => {
-    let permission: any;
     try {
-      let permissionStatus = await CustomerIO.showPromptForPushNotifications({ ios: { sound: true, badge: true } });
-      if (permissionStatus !== PushPermissionStatus.Granted) {
-        await AsyncStorage.setItem(
-          "notification_permission",
-          permissionStatus
-        );
-      }
-      pushDeviceToken(permission);
-    } catch (error) { 
-      console.log(error);
-    }
+      checkPushPermission();
+    } catch (error) { }
 
     if (isFocused) {
       tryShowCompostTooltip();
-    }
-  };
-
-  const { Segment } = useSegment();
-
-  const pushDeviceToken = async (permission: any) => {
-    let token: any = "";
-    let platform: any = Platform.OS;
-    global.onBoardingNotification = false;
-
-    if (!loggedInUserId) return;
-
-    if (permission === PushPermissionStatus.Granted) {
-      analyticsService.track({
-        event: "notification_settings",
-        eventProperties: {
-          notifications_settings: "yes",
-        },
-        userId: loggedInUserId,
-      });
-
-      analyticsService.setCioUserProfile(loggedInUserId, {
-        notifications_settings: "yes",
-        email: loggedInUserEmail,
-      });
-
-      analyticsService.setMixpanelUserProfile({
-        notifications_settings: "yes",
-      });
-    } else if (permission === PushPermissionStatus.Denied) {
-      analyticsService.track({
-        event: "notification_settings",
-        eventProperties: {
-          notifications_settings: "no",
-        },
-        userId: loggedInUserId,
-      });
-      analyticsService.setCioUserProfile(loggedInUserId, {
-        notifications_settings: "no",
-        email: loggedInUserEmail,
-      });
-
-      analyticsService.setMixpanelUserProfile({
-        notifications_settings: "no",
-      });
-    }
-    if (!__DEV__) {
-      try {
-        if (token) {
-          if (permission === PushPermissionStatus.Granted) {
-            CustomerIO.identify(loggedInUserEmail, {});
-            analyticsService.setCioUserProfile(loggedInUserId, {
-              push_token: token || "",
-              email: loggedInUserEmail,
-            });
-            CustomerIO.registerDeviceToken(token);
-           
-            analyticsService.setMixpanelUserProfile({
-              push_token: token || "",
-            });
-            if (token !== "") {
-              if (token !== "") {
-                Segment?.cio?.addDevice(loggedInUserId, token, platform, {
-                  primary: true,
-                });
-              }
-            }
-          } else if (permission === PushPermissionStatus.Denied) {
-            analyticsService.setCioUserProfile(loggedInUserId, {
-              push_token: token || "",
-              email: loggedInUserEmail,
-            });
-            analyticsService.setMixpanelUserProfile({
-              push_token: token || "",
-            });
-          }
-        }
-      } catch (error) { }
     }
   };
 
