@@ -108,8 +108,6 @@ export const MainNavigation = ({ navigation }: Props) => {
       fetchPolicy: "no-cache",
     });
 
-  // const lastNotificationResponse: any =
-  //   Notifications.useLastNotificationResponse();
   const isLoading =
     loadings ||
     loadingsLanguageData ||
@@ -143,30 +141,6 @@ export const MainNavigation = ({ navigation }: Props) => {
       checkAppUpdates();
     });
   }, []);
-
-  // useEffect(() => {
-  //   Notifications.addNotificationResponseReceivedListener(
-  //     ({ notification }) => {
-  //       if (Platform.OS === "android") {
-  //         setActionDetailOpen(false);
-  //         setPreviousScreen(
-  //           notification?.request?.trigger?.remoteMessage?.data?.link
-  //         );
-  //         Linking.openURL(
-  //           notification?.request?.trigger?.remoteMessage?.data?.link
-  //         );
-  //       } else {
-  //         setActionDetailOpen(false);
-  //         setPreviousScreen(
-  //           notification?.request?.trigger?.payload?.CIO?.push?.link
-  //         );
-  //         Linking.openURL(
-  //           notification?.request?.trigger?.payload?.CIO?.push?.link
-  //         );
-  //       }
-  //     }
-  //   );
-  // }, []);
 
   useEffect(() => {
     if (compostDeepLink === true && languageData) {
