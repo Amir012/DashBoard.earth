@@ -11,36 +11,36 @@ PODS:
   - ASN1Decoder (1.9.0)
   - boost (1.76.0)
   - BranchSDK (2.2.1)
-  - CustomerIO-DashboardEarth (2.8.5-modified):
-    - CustomerIO-DashboardEarth/Tracking (= 2.8.5-modified)
-  - CustomerIO-DashboardEarth/MessagingInApp (2.8.5-modified):
-    - CustomerIOMessagingInApp-DashboardEarth (= 2.8.5-modified)
-  - CustomerIO-DashboardEarth/MessagingPush (2.8.5-modified):
-    - CustomerIOMessagingPush-DashboardEarth (= 2.8.5-modified)
-  - CustomerIO-DashboardEarth/Tracking (2.8.5-modified):
-    - CustomerIOTracking-DashboardEarth (= 2.8.5-modified)
-  - customerio-reactnative (3.2.2-modified):
-    - CustomerIO-DashboardEarth/MessagingInApp (= 2.8.5-modified)
-    - CustomerIO-DashboardEarth/Tracking (= 2.8.5-modified)
-    - customerio-reactnative/nopush (= 3.2.2-modified)
+  - CustomerIO-DashboardEarth (2.10.1-modified):
+    - CustomerIO-DashboardEarth/Tracking (= 2.10.1-modified)
+  - CustomerIO-DashboardEarth/MessagingInApp (2.10.1-modified):
+    - CustomerIOMessagingInApp-DashboardEarth (= 2.10.1-modified)
+  - CustomerIO-DashboardEarth/MessagingPush (2.10.1-modified):
+    - CustomerIOMessagingPush-DashboardEarth (= 2.10.1-modified)
+  - CustomerIO-DashboardEarth/Tracking (2.10.1-modified):
+    - CustomerIOTracking-DashboardEarth (= 2.10.1-modified)
+  - customerio-reactnative (3.3.2-modified):
+    - CustomerIO-DashboardEarth/MessagingInApp (= 2.10.1-modified)
+    - CustomerIO-DashboardEarth/Tracking (= 2.10.1-modified)
+    - customerio-reactnative/nopush (= 3.3.2-modified)
     - React-Core
-  - customerio-reactnative/nopush (3.2.2-modified):
-    - CustomerIO-DashboardEarth/MessagingInApp (= 2.8.5-modified)
-    - CustomerIO-DashboardEarth/MessagingPush (= 2.8.5-modified)
-    - CustomerIO-DashboardEarth/Tracking (= 2.8.5-modified)
+  - customerio-reactnative/nopush (3.3.2-modified):
+    - CustomerIO-DashboardEarth/MessagingInApp (= 2.10.1-modified)
+    - CustomerIO-DashboardEarth/MessagingPush (= 2.10.1-modified)
+    - CustomerIO-DashboardEarth/Tracking (= 2.10.1-modified)
     - React-Core
-  - CustomerIOCommon-DashboardEarth (2.8.5-modified)
-  - CustomerIOMessagingInApp-DashboardEarth (2.8.5-modified):
-    - CustomerIOTracking-DashboardEarth (= 2.8.5-modified)
-  - CustomerIOMessagingPush-DashboardEarth (2.8.5-modified):
-    - CustomerIOTracking-DashboardEarth (= 2.8.5-modified)
-  - CustomerIOMessagingPushAPN-DashboardEarth (2.8.5-modified):
-    - CustomerIOMessagingPush-DashboardEarth (= 2.8.5-modified)
-  - CustomerIOMessagingPushFCM-DashboardEarth (2.8.5-modified):
-    - CustomerIOMessagingPush-DashboardEarth (= 2.8.5-modified)
+  - CustomerIOCommon-DashboardEarth (2.10.1-modified)
+  - CustomerIOMessagingInApp-DashboardEarth (2.10.1-modified):
+    - CustomerIOTracking-DashboardEarth (= 2.10.1-modified)
+  - CustomerIOMessagingPush-DashboardEarth (2.10.1-modified):
+    - CustomerIOTracking-DashboardEarth (= 2.10.1-modified)
+  - CustomerIOMessagingPushAPN-DashboardEarth (2.10.1-modified):
+    - CustomerIOMessagingPush-DashboardEarth (= 2.10.1-modified)
+  - CustomerIOMessagingPushFCM-DashboardEarth (2.10.1-modified):
+    - CustomerIOMessagingPush-DashboardEarth (= 2.10.1-modified)
     - FirebaseMessaging (< 11, >= 8.7.0)
-  - CustomerIOTracking-DashboardEarth (2.8.5-modified):
-    - CustomerIOCommon-DashboardEarth (= 2.8.5-modified)
+  - CustomerIOTracking-DashboardEarth (2.10.1-modified):
+    - CustomerIOCommon-DashboardEarth (= 2.10.1-modified)
   - DoubleConversion (1.1.6)
   - EASClient (0.3.0):
     - ExpoModulesCore
@@ -949,14 +949,14 @@ SPEC CHECKSUMS:
   ASN1Decoder: 4f4bbcaf1d1b8be56daa3280e82863a607f5bda9
   boost: a7c83b31436843459a1961bfd74b96033dc77234
   BranchSDK: cb046c2714b03e573484ce9e349e2ddbad7016e8
-  CustomerIO-DashboardEarth: a3c2f9c562f7833b9f14a629cdf4d5a43627d780
-  customerio-reactnative: 58ef58b426376371f2ff41e8cd40dd73e2293f3d
-  CustomerIOCommon-DashboardEarth: 9782c9223a9d41c146b6da8bb51ba3dbc99fde47
-  CustomerIOMessagingInApp-DashboardEarth: e6f45c21d8c432eced9285ced7176ff5bacec7e8
-  CustomerIOMessagingPush-DashboardEarth: 3d39d97a1a638b1e1da49ece62d6ec2e46726d6d
-  CustomerIOMessagingPushAPN-DashboardEarth: 6b761c2ab6debdcf85c01ae42db1fc23f6233fad
-  CustomerIOMessagingPushFCM-DashboardEarth: bf9573e314027df08651cac52a6be260a5fa3f13
-  CustomerIOTracking-DashboardEarth: 0b42cc1a87a2c66d31d3a9013cb4547618dfecb0
+  CustomerIO-DashboardEarth: 42a9a1300f34f36db1beb1dfe3a4d2becf443fa1
+  customerio-reactnative: 4c529c33f6cef93277024d9d59d576f80091a42e
+  CustomerIOCommon-DashboardEarth: 07be6136cd9a915716588f3d58ebccba113313cf
+  CustomerIOMessagingInApp-DashboardEarth: b1f434b5743a0bae130c240375e1932af1415ef9
+  CustomerIOMessagingPush-DashboardEarth: c4685e95ff33e550444d3e575586fecd71620bfe
+  CustomerIOMessagingPushAPN-DashboardEarth: d7ee1b515df5499faa11a80b612ab6c84a5bb1a3
+  CustomerIOMessagingPushFCM-DashboardEarth: 198e5c6184fe7497a50b663b8485195b247caf71
+  CustomerIOTracking-DashboardEarth: 09c82408eea413f334c8e4d77d39f9c1d323eca4
   DoubleConversion: 5189b271737e1565bdce30deb4a08d647e3f5f54
   EASClient: a2581835cf9b97d0defd5d630fc6eb1bf77045e7
   EXAppleAuthentication: b9e9d8fa9b0cc5277b2121eb809cf0f57c2496a7

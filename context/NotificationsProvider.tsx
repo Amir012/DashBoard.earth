@@ -6,7 +6,8 @@ import {
     CustomerIOEnv,
     CustomerioConfig,
     Region,
-    PushPermissionStatus
+    PushPermissionStatus,
+    CustomerIOPushMessaging
 } from "customerio-reactnative";
 import Config from "react-native-config";
 import PushNotificationIOS from '@react-native-community/push-notification-ios';
@@ -26,6 +27,7 @@ interface NotificationsContextType {
     deviceToken: string | undefined;
     registerDeviceToken: () => void;
     checkPushPermission: () => void;
+    notificationPermission: PushPermissionStatus | null;
 }
 
 const NotificationsContext = React.createContext<NotificationsContextType>({
@@ -33,14 +35,28 @@ const NotificationsContext = React.createContext<NotificationsContextType>({
     deviceToken: undefined,
     registerDeviceToken: () => { },
     checkPushPermission: () => { },
+    notificationPermission: null,
 });
 
 const NotificationsProvider: React.FC<PropsWithChildren> = ({ children }) => {
+    const [notificationPermission, setNotificationPermission] = React.useState<PushPermissionStatus | null>();
     const [deviceToken, setDeviceToken] = React.useState<string | undefined>();
-    const [notificationPermission, setNotificationPermission] = React.useState<string | null>();
     const loggedInUserId = useRecoilValue(LoggedInUserId);
     const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
     const { Segment } = useSegment();
+
+    useEffect(() => {
+        PushNotificationIOS.addEventListener('register', handleTokenRegistration);
+
+        return () => {
+            PushNotificationIOS.removeEventListener('register');
+        }
+    }, []);
+
+    const handleTokenRegistration = (token: string) => {
+        console.log(`handleTokenRegistration: ${token}`);
+        setDeviceToken(token);
+    }
 
     const initCustomerIO = async () => {
         const customerData = new CustomerioConfig();
@@ -60,17 +76,25 @@ const NotificationsProvider: React.FC<PropsWithChildren> = ({ children }) => {
         setNotificationPermission(storedNotificationPermission);
     }
 
+    const checkDeviceToken = async () => {
+        try
+        {
+            const token = await CustomerIO.pushMessaging().getRegisteredDeviceToken();
+            console.log(`checkDeviceToken: ${token}`);
+            if (token) {
+                setDeviceToken(token);
+            }
+        }
+        catch (error)
+        {
+            console.log(`checkDeviceToken error: ${error}`);
+        }
+    };
+
     useEffect(() => {
         checkStoredNotificationPermission();
+        checkDeviceToken(); 
     }, []);
-
-    useEffect(() => {
-        console.log(`deviceToken: ${deviceToken} notificationPermission: ${notificationPermission}`);
-
-        if (deviceToken && notificationPermission === PushPermissionStatus.Granted) {
-            registerDeviceToken();
-        }
-    }, [deviceToken, notificationPermission]);
 
     const checkPushPermission = async () => {
         const storedNotificationPermission = await storageService.getNotificationPermission();
@@ -81,6 +105,8 @@ const NotificationsProvider: React.FC<PropsWithChildren> = ({ children }) => {
                 let permissionStatus = await CustomerIO.showPromptForPushNotifications({ ios: { sound: true, badge: true } });
                 storageService.setNotificationPermission(permissionStatus);
                 setNotificationPermission(permissionStatus);
+
+                registerDeviceToken();
             }
         } else {
             let permissionStatus = await CustomerIO.getPushPermissionStatus();
@@ -95,6 +121,15 @@ const NotificationsProvider: React.FC<PropsWithChildren> = ({ children }) => {
         let platform: any = Platform.OS;
 
         if (!loggedInUserId) return;
+
+        let token = deviceToken;
+
+        console.log(`token: ${token}`);
+
+        if (!deviceToken) {
+            token = await CustomerIO.pushMessaging().getRegisteredDeviceToken();
+            setDeviceToken(token);
+        }
 
         console.log(`permissionStatus: ${permissionStatus} deviceToken: ${deviceToken}`);
 
@@ -169,19 +204,6 @@ const NotificationsProvider: React.FC<PropsWithChildren> = ({ children }) => {
         }
     }
 
-    const handleTokenRegistration = (token: string) => {
-        console.log(`handleTokenRegistration: ${token}`);
-        setDeviceToken(token);
-    }
-
-    useEffect(() => {
-        PushNotificationIOS.addEventListener('register', handleTokenRegistration);
-
-        return () => {
-            PushNotificationIOS.removeEventListener('register');
-        }
-    }, []);
-
     return (
         <NotificationsContext.Provider
             value={{
@@ -189,6 +211,7 @@ const NotificationsProvider: React.FC<PropsWithChildren> = ({ children }) => {
                 deviceToken,
                 registerDeviceToken,
                 checkPushPermission,
+                notificationPermission
             }}
         >
             {children}
