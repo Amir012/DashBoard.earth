@@ -4,20 +4,14 @@ import { Text, TouchableOpacity } from "react-native";
 interface PrimaryButtonProps {
   title: string;
   onPress: () => void;
+  buttonStyle:any;
 }
 
-const PrimaryButton = ({ title, onPress }: PrimaryButtonProps) => {
+const PrimaryButton = ({ title, onPress,buttonStyle }: PrimaryButtonProps) => {
   return (
     <TouchableOpacity
       onPress={onPress}
-      style={{
-        backgroundColor: "#158377",
-        justifyContent: "center",
-        alignItems: "center",
-        width: "100%",
-        paddingVertical: 15,
-        borderRadius: 40,
-      }}
+      style={buttonStyle}
     >
       <Text
         style={{

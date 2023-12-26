@@ -54,6 +54,7 @@ import CompostBottomTabNavigator from "./Compost/CompostIndex";
 import { useLinkTo } from "@react-navigation/native";
 import extractPathFromURL from '@react-navigation/native/src/extractPathFromURL';
 import * as LinkingExpo from "expo-linking";
+import { OnboardingFirst } from "screens/OnboardingScreens/OnboardingFirst/OnboardingFirst";
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -627,7 +628,8 @@ export const MainNavigation = ({ navigation }: Props) => {
   return (
     <Screen>
       {!isLoggedIn ? (
-        <AnonymousLogin {...{ navigation }} />
+        
+        <OnboardingFirst {...{ navigation }} />
       ) : (
         <CompostBottomTabNavigator />
       )}

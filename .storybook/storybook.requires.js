@@ -48,7 +48,11 @@ try {
 const getStories = () => {
   return {
     "./stories/Buttons.stories.tsx": require("../stories/Buttons.stories.tsx"),
-    "./stories/OnboardingFirst.stories.tsx": require("../stories/OnboardingFirst.stories.tsx"),
+    "./stories/FirstScreen.stories.tsx": require("../screens/OnboardingScreens/OnboardingFirst/FirstScreen.stories"),
+    "./stories/SecondScreenComponent.stories.tsx": require("../screens/OnboardingScreens/OnBoardingSecondScreen/SecondScreenComponent.stories"),
+    "./stories/SecondScreen.stories.tsx": require("../screens/OnboardingScreens/OnBoardingSecondScreen/SecondScreen.stories"),
+    "./stories/OnboardingFirst.stories.tsx": require("../stories/OnboardingFirst.stories.tsx")
+    
   };
 };
 
