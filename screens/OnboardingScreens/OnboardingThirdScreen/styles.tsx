@@ -1,0 +1,21 @@
+import Colors from "constants/Colors";
+import Typography from "constants/Typography";
+import { StyleSheet, Platform } from "react-native";
+export const styles = StyleSheet.create({
+  main_conatiner_Fork_1: { backgroundColor: Colors.white, flex: 1 },
+  Description:{
+    ...Typography.gilroy_semibold_32_384,
+    color:Colors.primaryGround900,
+    paddingVertical:"1%",
+  },
+  LogoDefault: {
+    marginTop: Platform.OS === "ios" ? "7%" : "7%",
+    height: 80,
+    width: 80,
+    justifyContent: "center",
+    alignSelf: "center",
+  },
+  
+});
+
+export const verticalOffset = Platform.OS === "android" ? -150 : -225;

@@ -1,35 +1,47 @@
-import {  ScrollView,  View,  } from "react-native";
-import React from "react";
+import { View } from "react-native";
+import React, { useState } from "react";
 import { styles } from "./styles";
-import { LanguageTranslation } from "utils/LanguageData";
-import { useRecoilValue } from "recoil";
-import { LanguageData, } from "services/state";
 import CustomHeader from "../../Beta/Component/HeaderComponent";
 import { OnboardingBackground } from "../components/OnboardingBackground";
-import OnboardingHeading from "../components/OnboardingHeading";
+import { PrimaryButton } from "../components/PrimaryButton";
+import LottieView from "lottie-react-native";
+
 interface Props {
   navigation: any;
 }
 const OnboardingSecondScreen: React.FC<Props> = ({ navigation }) => {
-  const language = useRecoilValue(LanguageData);
+  const handleNavigation = () => {
+    navigation.navigate("Onboarding3");
+  };
+  const [isButtonVisible, setButtonVisibility] = useState(false);
 
+  const handleAnimationFinish = () => {
+    setButtonVisibility(true);
+  };
   return (
     <View style={styles.main_conatiner_Fork_1}>
       <CustomHeader
+        headerStyle={styles.Header_style}
         onPressBack={() => {
           navigation.goBack();
         }}
         imageSource={require("../../../assets/images/ProgressBarBeta_1.png")}
       />
-      <ScrollView>
-      <OnboardingHeading
-          description={LanguageTranslation("ONBOARDING_VENN_DIAGRAM_HEADER",language)||"Here’s what we know:"}
-          des_line={2}
-        />
-      </ScrollView>
-        <OnboardingBackground/>
+      <LottieView
+        style={styles.animation}
+        source={{
+          uri: "https://lottie.host/ca1ef4d0-4d54-445a-8b96-f0edc3ecebed/M3d1SO0z8J.json",
+        }}
+        autoPlay
+        loop={false}
+        onAnimationFinish={handleAnimationFinish}
+      />
+      <OnboardingBackground />
+      {isButtonVisible && (
+        <PrimaryButton svg={true} onPress={handleNavigation} />
+      )}
     </View>
   );
 };
 
-export {OnboardingSecondScreen};
+export { OnboardingSecondScreen };

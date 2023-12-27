@@ -1,5 +1,5 @@
 import React from "react";
-import { OnboardingFirst } from "../screens/OnboardingScreens/OnboardingFirst/OnboardingFirst";
+import { OnboardingFirst } from "../../screens/OnboardingScreens/OnboardingFirst/OnboardingFirst";
 import { ComponentMeta, Meta, StoryObj } from "@storybook/react-native";
 import { OnboardingBackground } from "screens/OnboardingScreens/components/OnboardingBackground";
 import { RecoilRoot } from "recoil";

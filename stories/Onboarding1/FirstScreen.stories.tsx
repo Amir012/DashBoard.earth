@@ -1,15 +1,14 @@
 import React from "react";
-import { PrimaryButton } from "../components/PrimaryButton";
+import { PrimaryButton } from "../../screens/OnboardingScreens/components/PrimaryButton";
 import {  ComponentMeta,  Story } from "@storybook/react-native";
-
 import Colors from "constants/Colors";
-import { OnboardingBackground } from "../components/OnboardingBackground";
-import { DashboardLogo } from "../components/Dashboard-logo";
+import { OnboardingBackground } from "../../screens/OnboardingScreens/components/OnboardingBackground";
+import { DashboardLogo } from "../../screens/OnboardingScreens/components/Dashboard-logo";
 import { action } from '@storybook/addon-actions';
-import { LinkPrimaryButton } from "../components/LinkPrimaryButton";
+import { LinkPrimaryButton } from "../../screens/OnboardingScreens/components/LinkPrimaryButton";
 
 export default {
-  title: "OnBoardingScreen/Component", // Title for the entire story file
+  title: "OnBoardingScreen/Component",
 } as ComponentMeta<any>;
 
 const Template1: Story<typeof PrimaryButton> = (args) =>{ const onClick = action('hello');
@@ -48,7 +47,6 @@ DashboardIcon.args = {
   },
 };
 
-// Define controls for width and height using addon-knobs
 DashboardIcon.argTypes = {
   LogoStyle: {
     width: {
@@ -67,14 +65,9 @@ DashboardIcon.argTypes = {
         step: 1,
       },
     },
-    // Add more style properties as needed
   },
 };
 
-
-//with helping knob 
-// import { text, boolean } from '@storybook/addon-knobs';
-//text('Label', 'Default Label')
 const Template2: Story<typeof LinkPrimaryButton> = (args) => {const onClick = action('login');
 return <LinkPrimaryButton text={args.title} first_text={args.des} onPress={onClick} />};
 export const Login = Template2.bind({});

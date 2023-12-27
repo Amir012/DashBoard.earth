@@ -3,7 +3,19 @@ import Typography from "constants/Typography";
 import { StyleSheet, Dimensions, Platform, PixelRatio } from "react-native";
 export const styles = StyleSheet.create({
   main_conatiner_Fork_1: { backgroundColor: Colors.white, flex: 1 },
-  
+  Header_style:{
+    paddingTop: Platform.OS === "ios" ? "15%" : "15%",
+    width: "100%",
+    paddingHorizontal: 18,
+    flexDirection: "row",
+    backgroundColor: "transparent",
+  },
+  animation:{
+    width: "100%",
+    flex:1,
+    zIndex:-1,
+    marginTop:-100,
+  }
 });
 
 export const verticalOffset = Platform.OS === "android" ? -150 : -225;
