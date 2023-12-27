@@ -56,6 +56,14 @@ export const styles = StyleSheet.create({
     ...Typography.Timestamp,
     color: Colors.white,
   },
+  logo:{
+    height: 80,
+    width: 80,
+    marginTop:19,
+    marginBottom:60, 
+    justifyContent: "center",
+  alignSelf: "center"
+},
   mainContainer: {
     flex: 1,
     backgroundColor: Colors.white,
@@ -88,6 +96,7 @@ export const styles = StyleSheet.create({
     flex: 1,
     marginTop: 50,
     marginBottom: 10,
+    zIndex:1
   },
   termsCondition_sub_view: {
     position: "absolute",
@@ -339,10 +348,13 @@ export const styles = StyleSheet.create({
     paddingLeft: 5,
   },
   logoContainer: {
+    height:100,
     justifyContent: "center",
-    alignSelf: "center",
-    marginTop: 40,
-    marginBottom: 30,
+    alignSelf:'center',
+    alignContent:'center',
+    alignItems:'center',
+    marginTop: 19,
+    backgroundColor:"red"
   },
   buttonSocialLoginStyleSignUp: {
     alignSelf: "center",
@@ -372,8 +384,8 @@ export const styles = StyleSheet.create({
     color: Colors.primaryGround900,
   },
   SignUp_Heading: {
-    paddingHorizontal: 20,
-    ...Typography.gilroy_semibold_2,
+    paddingHorizontal: 50,
+    ...Typography.gilorysemibold_32_line35,
     textAlign: "center",
     marginBottom: "7%",
     color: Colors.primaryGround900,
@@ -387,7 +399,7 @@ export const styles = StyleSheet.create({
   },
   LaSignupTermText1: {
     ...Typography.Beta_terms_condition,
-    color: Colors.primaryGround900,
+    color: Colors.white,
   },
   Main_Logo: {
     height: 65,
