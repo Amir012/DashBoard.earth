@@ -741,7 +741,6 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   }, [data]);
 
   const completeMutation = async (step: any) => {
-    console.log("completed");
     const SelectedUserActionItem =
       data?.userAction?.userActionItems?.nodes.find(
         (item: any) => item?.actionItem?.id === step.id

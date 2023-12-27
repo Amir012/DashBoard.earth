@@ -54,7 +54,6 @@ const NotificationsProvider: React.FC<PropsWithChildren> = ({ children }) => {
     }, []);
 
     const handleTokenRegistration = (token: string) => {
-        console.log(`handleTokenRegistration: ${token}`);
         setDeviceToken(token);
     }
 
@@ -80,7 +79,6 @@ const NotificationsProvider: React.FC<PropsWithChildren> = ({ children }) => {
         try
         {
             const token = await CustomerIO.pushMessaging().getRegisteredDeviceToken();
-            console.log(`checkDeviceToken: ${token}`);
             if (token) {
                 setDeviceToken(token);
             }
@@ -126,14 +124,10 @@ const NotificationsProvider: React.FC<PropsWithChildren> = ({ children }) => {
 
         let token = deviceToken;
 
-        console.log(`token: ${token}`);
-
         if (!deviceToken) {
             token = await CustomerIO.pushMessaging().getRegisteredDeviceToken();
             setDeviceToken(token);
         }
-
-        console.log(`permissionStatus: ${permissionStatus} deviceToken: ${deviceToken}`);
 
         if (permissionStatus === PushPermissionStatus.Granted) {
             analyticsService.track({
@@ -179,7 +173,6 @@ const NotificationsProvider: React.FC<PropsWithChildren> = ({ children }) => {
                             email: loggedInUserEmail,
                         });
 
-                        console.log(` CustomerIO.registerDeviceToken ${permissionStatus}`);
                         CustomerIO.registerDeviceToken(token);
 
                         analyticsService.setMixpanelUserProfile({
