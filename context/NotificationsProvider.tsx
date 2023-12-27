@@ -93,7 +93,9 @@ const NotificationsProvider: React.FC<PropsWithChildren> = ({ children }) => {
 
     useEffect(() => {
         checkStoredNotificationPermission();
-        checkDeviceToken(); 
+        if (loggedInUserId) {
+            checkDeviceToken(); 
+        }
     }, []);
 
     const checkPushPermission = async () => {
@@ -169,7 +171,7 @@ const NotificationsProvider: React.FC<PropsWithChildren> = ({ children }) => {
         }
         if (true) {
             try {
-                if (deviceToken) {
+                if (token) {
                     if (permissionStatus === PushPermissionStatus.Granted) {
                         CustomerIO.identify(loggedInUserEmail, {});
                         analyticsService.setCioUserProfile(loggedInUserId, {
@@ -178,25 +180,25 @@ const NotificationsProvider: React.FC<PropsWithChildren> = ({ children }) => {
                         });
 
                         console.log(` CustomerIO.registerDeviceToken ${permissionStatus}`);
-                        CustomerIO.registerDeviceToken(deviceToken);
+                        CustomerIO.registerDeviceToken(token);
 
                         analyticsService.setMixpanelUserProfile({
                             push_token: permissionStatus || "",
                         });
                         if (permissionStatus !== "") {
                             if (permissionStatus !== "") {
-                                Segment?.cio?.addDevice(loggedInUserId, deviceToken, platform, {
+                                Segment?.cio?.addDevice(loggedInUserId, token, platform, {
                                     primary: true,
                                 });
                             }
                         }
                     } else if (permissionStatus === PushPermissionStatus.Denied) {
                         analyticsService.setCioUserProfile(loggedInUserId, {
-                            push_token: deviceToken || "",
+                            push_token: token || "",
                             email: loggedInUserEmail,
                         });
                         analyticsService.setMixpanelUserProfile({
-                            push_token: deviceToken || "",
+                            push_token: token || "",
                         });
                     }
                 }
