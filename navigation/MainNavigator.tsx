@@ -277,69 +277,6 @@ export const MainNavigation = ({ navigation }: Props) => {
     }
     setUserId(userId);
     let ParamsList: any = await Branch.getLatestReferringParams();
-    // if (lastNotificationResponse && lastNotificationResponse?.notification) {
-    //   (async () => {
-    //     if (Platform.OS === "android") {
-    //       if (
-    //         lastNotificationResponse?.notification?.request?.trigger
-    //           ?.remoteMessage?.data?.link
-    //       ) {
-    //         setActionDetailOpen(false);
-    //         getBranchLink(
-    //           lastNotificationResponse?.notification?.request?.trigger
-    //             ?.remoteMessage?.data?.link
-    //         );
-    //       } else if (
-    //         lastNotificationResponse?.notification?.request?.trigger
-    //           ?.remoteMessage?.data?.actionId
-    //       ) {
-    //         ParamsList = {
-    //           trackId:
-    //             lastNotificationResponse?.notification?.request?.trigger
-    //               ?.remoteMessage?.data?.trackId,
-    //           actionId:
-    //             lastNotificationResponse?.notification?.request?.trigger
-    //               ?.remoteMessage?.data?.actionId,
-    //         };
-    //       } else {
-    //         ParamsList = {
-    //           trackId:
-    //             lastNotificationResponse?.notification?.request?.trigger
-    //               ?.remoteMessage?.data?.trackId,
-    //         };
-    //       }
-    //     } else {
-    //       if (
-    //         lastNotificationResponse?.notification?.request?.trigger?.payload
-    //           ?.CIO?.push?.link
-    //       ) {
-    //         getBranchLink(
-    //           lastNotificationResponse?.notification?.request?.trigger?.payload
-    //             ?.CIO?.push?.link
-    //         );
-    //       } else if (
-    //         lastNotificationResponse?.notification?.request?.trigger?.payload
-    //           ?.actionId
-    //       ) {
-    //         ParamsList = {
-    //           trackId:
-    //             lastNotificationResponse?.notification?.request?.trigger
-    //               ?.payload?.trackId,
-    //           actionId:
-    //             lastNotificationResponse?.notification?.request?.trigger
-    //               ?.payload?.actionId,
-    //         };
-    //       } else {
-    //         ParamsList = {
-    //           trackId:
-    //             lastNotificationResponse?.notification?.request?.trigger
-    //               ?.payload?.trackId,
-    //         };
-    //       }
-    //     }
-    //     SetBranchDeepLink(false);
-    //   })();
-    // }
     if (ParamsList?.link) {
       if (token && userId) {
         getBranchLink(ParamsList?.link);
