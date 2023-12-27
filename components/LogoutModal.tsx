@@ -12,9 +12,9 @@ import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
 import { useApolloClient } from "@apollo/client";
 import { CustomerIO } from "customerio-reactnative";
-import * as Notifications from "expo-notifications";
 import { IS_LOGGED_IN } from "modules/Auth";
 import { useUserSettings } from "context/UserProvider";
+import { useNotifications } from "context/NotificationsProvider";
 interface Props {
   isVisible: any;
   hide: any;
@@ -42,6 +42,8 @@ const LogoutModal: React.FC<Props> = ({
   const setCompostTrackData: any = useSetRecoilState(compostTrackData);
   const { reset } = useUserSettings();
   const { Segment } = useSegment();
+  const { deviceToken } = useNotifications();
+
   useEffect(() => {
     (async () => {
       const userInfo = await AsyncStorage.getItem("USER_INFO");
@@ -75,9 +77,8 @@ const LogoutModal: React.FC<Props> = ({
     CustomerIO?.clearIdentify();
     try{
       if(!__DEV__){
-        let token = (await Notifications?.getDevicePushTokenAsync()).data;
-        if (token !== "") {
-          Segment?.cio?.deleteDevice(loggedInUserId, token);
+        if (deviceToken && deviceToken !== "" && loggedInUserId) {
+          Segment?.cio?.deleteDevice(loggedInUserId, deviceToken);
         }
       }
     }

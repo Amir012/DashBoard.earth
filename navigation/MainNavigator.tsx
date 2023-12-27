@@ -41,7 +41,6 @@ import {
   GET_USER_LOCATION,
 } from "modules/Program";
 import Colors from "constants/Colors";
-import * as Notifications from "expo-notifications";
 import {
   branchLinkFollowed,
   branchLinkFollowedForCustomerIO,
@@ -54,14 +53,6 @@ import CompostBottomTabNavigator from "./Compost/CompostIndex";
 import { useLinkTo } from "@react-navigation/native";
 import extractPathFromURL from '@react-navigation/native/src/extractPathFromURL';
 import * as LinkingExpo from "expo-linking";
-
-Notifications.setNotificationHandler({
-  handleNotification: async () => ({
-    shouldShowAlert: true,
-    shouldPlaySound: true,
-    shouldSetBadge: true,
-  }),
-});
 
 type Props = NativeStackScreenProps<RootStackParamList, "Loading">;
 
@@ -117,8 +108,6 @@ export const MainNavigation = ({ navigation }: Props) => {
       fetchPolicy: "no-cache",
     });
 
-  const lastNotificationResponse: any =
-    Notifications.useLastNotificationResponse();
   const isLoading =
     loadings ||
     loadingsLanguageData ||
@@ -151,30 +140,6 @@ export const MainNavigation = ({ navigation }: Props) => {
     AppState.addEventListener("change", (nextAppState) => {
       checkAppUpdates();
     });
-  }, []);
-
-  useEffect(() => {
-    Notifications.addNotificationResponseReceivedListener(
-      ({ notification }) => {
-        if (Platform.OS === "android") {
-          setActionDetailOpen(false);
-          setPreviousScreen(
-            notification?.request?.trigger?.remoteMessage?.data?.link
-          );
-          Linking.openURL(
-            notification?.request?.trigger?.remoteMessage?.data?.link
-          );
-        } else {
-          setActionDetailOpen(false);
-          setPreviousScreen(
-            notification?.request?.trigger?.payload?.CIO?.push?.link
-          );
-          Linking.openURL(
-            notification?.request?.trigger?.payload?.CIO?.push?.link
-          );
-        }
-      }
-    );
   }, []);
 
   useEffect(() => {
@@ -312,69 +277,6 @@ export const MainNavigation = ({ navigation }: Props) => {
     }
     setUserId(userId);
     let ParamsList: any = await Branch.getLatestReferringParams();
-    if (lastNotificationResponse && lastNotificationResponse?.notification) {
-      (async () => {
-        if (Platform.OS === "android") {
-          if (
-            lastNotificationResponse?.notification?.request?.trigger
-              ?.remoteMessage?.data?.link
-          ) {
-            setActionDetailOpen(false);
-            getBranchLink(
-              lastNotificationResponse?.notification?.request?.trigger
-                ?.remoteMessage?.data?.link
-            );
-          } else if (
-            lastNotificationResponse?.notification?.request?.trigger
-              ?.remoteMessage?.data?.actionId
-          ) {
-            ParamsList = {
-              trackId:
-                lastNotificationResponse?.notification?.request?.trigger
-                  ?.remoteMessage?.data?.trackId,
-              actionId:
-                lastNotificationResponse?.notification?.request?.trigger
-                  ?.remoteMessage?.data?.actionId,
-            };
-          } else {
-            ParamsList = {
-              trackId:
-                lastNotificationResponse?.notification?.request?.trigger
-                  ?.remoteMessage?.data?.trackId,
-            };
-          }
-        } else {
-          if (
-            lastNotificationResponse?.notification?.request?.trigger?.payload
-              ?.CIO?.push?.link
-          ) {
-            getBranchLink(
-              lastNotificationResponse?.notification?.request?.trigger?.payload
-                ?.CIO?.push?.link
-            );
-          } else if (
-            lastNotificationResponse?.notification?.request?.trigger?.payload
-              ?.actionId
-          ) {
-            ParamsList = {
-              trackId:
-                lastNotificationResponse?.notification?.request?.trigger
-                  ?.payload?.trackId,
-              actionId:
-                lastNotificationResponse?.notification?.request?.trigger
-                  ?.payload?.actionId,
-            };
-          } else {
-            ParamsList = {
-              trackId:
-                lastNotificationResponse?.notification?.request?.trigger
-                  ?.payload?.trackId,
-            };
-          }
-        }
-        SetBranchDeepLink(false);
-      })();
-    }
     if (ParamsList?.link) {
       if (token && userId) {
         getBranchLink(ParamsList?.link);

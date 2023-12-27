@@ -8,6 +8,7 @@ export const Comptost_MVP = "COMPOST_MVP_LOGIN";
 export const COMPOST_FIRST_LAUNCH = "COMPOST_FIRST_LAUNCH";
 export const CLIMATE_INTEREST = "climiate-interest";
 const USER_NEIGHBORHOOD = "user-neighborhood";
+const NOTIFICATION_PERMISSION = "notification_permission";
 
 class StorageService {
   async setAccessToken(token: string) {
@@ -81,6 +82,14 @@ class StorageService {
 
   async removeUserNeighborhood() {
     await AsyncStorage.removeItem(USER_NEIGHBORHOOD);
+  }
+
+  async getNotificationPermission() {
+    return await AsyncStorage.getItem(NOTIFICATION_PERMISSION);
+  } 
+
+  async setNotificationPermission(permission: string) {
+    await AsyncStorage.setItem(NOTIFICATION_PERMISSION, permission);
   }
 
   async clear() {

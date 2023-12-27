@@ -54,7 +54,6 @@ import {
   afterAuthDataState,
   compostTrackData,
 } from "services/state";
-import * as Notifications from "expo-notifications";
 import { useSegment } from "hooks/useSegment";
 import { analytics, analyticsService } from "services/analytics";
 import { LanguageTranslation } from "utils/LanguageData";
@@ -70,6 +69,7 @@ import { useFocusEffect, useScrollToTop } from "@react-navigation/native";
 import moment from "moment";
 import {
   CustomerIO,
+  PushPermissionStatus,
 } from "customerio-reactnative";
 import Constants from "expo-constants";
 import LogRocket from "@logrocket/react-native";
@@ -107,7 +107,7 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
   const [trackExist, setTrackExist] = useState(false);
   const [filterdstatus, setfilterdstatus] = useState([]);
   const setUserID = useSetRecoilState(LoggedInUserId);
-  const loggedInUserId = useRecoilValue(LoggedInUserId);
+  const loggedInUserId = useRecoilValue<string | undefined>(LoggedInUserId);
   const { Segment } = useSegment();
   const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
   const swiperRef = useRef(null);
@@ -124,7 +124,7 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
   const [screenWidth, setScreenWidth] = useState(
     Dimensions.get("window").width
   );
-  const { initCustomerIO } = useNotifications();
+  const { initCustomerIO, deviceToken } = useNotifications();
 
   useSetLocation();
 
@@ -712,17 +712,11 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
           return;
         } else {
           if (Platform.OS === "android") {
-            let permission = await Notifications.getPermissionsAsync();
-            if (permission.status !== "granted") {
-              // This will be meaningless until this issue is fixed by Expo team
-              // But we can leave it as it is because it will be fixed eventually/hopefully.
-              // https://github.com/expo/expo/issues/19735
-              permission = await Notifications.requestPermissionsAsync();
-            }
-            if (permission.status !== "granted") {
+            let permissionStatus = await CustomerIO.getPushPermissionStatus();
+            if (permissionStatus !== PushPermissionStatus.Granted) {
               setNotificationModal(true);
             } else {
-              pushDeviceToken(permission);
+              pushDeviceToken(permissionStatus);
             }
           } else {
             notificationPrompt();
@@ -741,7 +735,7 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
   useEffect(() => {
     (async () => {
       if (!global.onBoardingNotification) {
-        if (userData && !userDataLLoading) {
+        if (userData && !userDataLLoading && loggedInUserId) {
           LogRocket.identify(loggedInUserId, {
             name: userData?.getCurrentUser?.userSetting?.firstName,
             email: loggedInUserEmail,
@@ -753,100 +747,103 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
 
   useEffect(() => {
     (async () => {
-      let permission = await Notifications?.getPermissionsAsync();
+      let permissionStatus = await CustomerIO.showPromptForPushNotifications({ ios: { sound: true, badge: true } });
       let asyncPermission = await AsyncStorage.getItem(
         "notification_permission"
       );
-      if (permission?.status === "granted" && asyncPermission !== "granted") {
+      if (permissionStatus === PushPermissionStatus.Granted && asyncPermission !== PushPermissionStatus.Granted) {
         await AsyncStorage.setItem(
           "notification_permission",
-          permission?.status
+          permissionStatus
         );
-        pushDeviceToken(permission);
+        pushDeviceToken(permissionStatus);
       }
     })();
   }, []);
 
   const notificationPrompt = async () => {
-    let permission: any;
+    let permission: PushPermissionStatus;
     global.onBoardingNotification = false;
     try {
-      permission = await Notifications?.requestPermissionsAsync();
-      if (permission?.status !== "granted") {
+      let permissionStatus = await CustomerIO.showPromptForPushNotifications({ ios: { sound: true, badge: true } });
+      if (permissionStatus !== PushPermissionStatus.Granted) {
         await AsyncStorage.setItem(
           "notification_permission",
-          permission?.status
+          permissionStatus
         );
       }
       pushDeviceToken(permission);
     } catch (error) {}
   };
 
-  const pushDeviceToken = async (permission: any) => {
+  const pushDeviceToken = async (permission: PushPermissionStatus) => {
     let token: any = "";
     let platform: any = Platform.OS;
-    if (permission?.status === "granted") {
-      analyticsService.track({
-        event: "notification_settings",
-        eventProperties: {
+    if (permission === PushPermissionStatus.Granted) {
+      if (loggedInUserId) {
+        analyticsService.track({
+          event: "notification_settings",
+          eventProperties: {
+            notifications_settings: "yes",
+          },
+          userId: loggedInUserId,
+        });
+
+        analyticsService.setCioUserProfile(loggedInUserId, {
           notifications_settings: "yes",
-        },
-        userId: loggedInUserId,
-      });
-
+          email: loggedInUserEmail,
+        });
+      }
       analyticsService.setMixpanelUserProfile({
         notifications_settings: "yes",
       });
-      analyticsService.setCioUserProfile(loggedInUserId, {
-        notifications_settings: "yes",
-        email: loggedInUserEmail,
-      });
-    } else if (permission?.status === "denied") {
-      analyticsService.track({
-        event: "notification_settings",
-        eventProperties: {
+    } else if (permission === PushPermissionStatus.Denied) {
+      if (loggedInUserId) {
+        analyticsService.track({
+          event: "notification_settings",
+          eventProperties: {
+            notifications_settings: "no",
+          },
+          userId: loggedInUserId,
+        });
+        analyticsService.setCioUserProfile(loggedInUserId, {
           notifications_settings: "no",
-        },
-        userId: loggedInUserId,
-      });
+          email: loggedInUserEmail,
+        });
+      }
 
       analyticsService.setMixpanelUserProfile({
         notifications_settings: "no",
-      });
-      analyticsService.setCioUserProfile(loggedInUserId, {
-        notifications_settings: "no",
-        email: loggedInUserEmail,
       });
     }
 
     if (!__DEV__) {
       try {
-        token = (await Notifications?.getDevicePushTokenAsync()).data;
-        if (token) {
+        if (deviceToken && loggedInUserId) {
           if (permission?.status === "granted") {
             CustomerIO.identify(loggedInUserEmail, {});
-            CustomerIO.registerDeviceToken(token);
+            CustomerIO.registerDeviceToken(deviceToken);
             analyticsService.setCioUserProfile(loggedInUserId, {
-              push_token: token || "",
+              push_token: deviceToken || "",
               email: loggedInUserEmail,
             });
             analyticsService.setMixpanelUserProfile({
-              push_token: token || "",
+              push_token: deviceToken || "",
             });
-            if (token !== "") {
-              if (token !== "") {
-                Segment?.cio?.addDevice(loggedInUserId, token, platform, {
+            if (deviceToken !== "") {
+              if (deviceToken !== "") {
+                Segment?.cio?.addDevice(loggedInUserId, deviceToken, platform, {
                   primary: true,
                 });
               }
             }
           } else if (permission?.status === "denied") {
             analyticsService.setCioUserProfile(loggedInUserId, {
-              push_token: token || "",
+              push_token: deviceToken || "",
               email: loggedInUserEmail,
             });
             analyticsService.setMixpanelUserProfile({
-              push_token: token || "",
+              push_token: deviceToken || "",
             });
           }
         }
