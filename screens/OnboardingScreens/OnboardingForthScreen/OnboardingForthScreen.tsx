@@ -34,7 +34,7 @@ const OnboardingForthScreen: React.FC<Props> = ({ navigation }) => {
           des_line={5}
         />
         <OnboardingHeading
-          container_style={{marginTop:20,paddingHorizontal:37}}
+          container_style={styles.Component_Container}
           des_style={styles.Description}
           description={LanguageTranslation(
             "ONBOARDING_VENN_DIAGRAM_HEADER",

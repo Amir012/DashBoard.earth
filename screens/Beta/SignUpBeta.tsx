@@ -15,7 +15,12 @@ import Typography from "constants/Typography";
 import { LanguageTranslation } from "utils/LanguageData";
 import { styles } from "./styles";
 import BackIcon from "../../assets/svg/BackIconBeta.svg";
-import { isEmailValid, isPasswordValid, isNameValid } from "../Auth/helpers";
+import {
+  isEmailValid,
+  isPasswordValid,
+  isNameValid,
+  isPasswordsMatch,
+} from "../Auth/helpers";
 import {
   LanguageData,
   LoggedInUserEmail,
@@ -48,15 +53,22 @@ interface Props {
 }
 
 const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
+  const [visible, setVisible] = useState(true);
+  const [CPVisible, setCPVisible] = useState(true);
   const language = useRecoilValue(LanguageData);
   const passwordRef = useRef<HTMLButtonElement>(null);
-  const setCompostTrack = useSetRecoilState(compostTrackExist);
+  const ConfirmpasswordRef = useRef<HTMLButtonElement>(null);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
   const [emailError, setEmailError] = useState<string | undefined>(undefined);
   const [passwordError, setPasswordError] = useState<string | undefined>(
     undefined
   );
+  const [passwordConfirmError, setPasswordConfirmError] = useState<
+    string | undefined
+  >(undefined);
+  const [passwordMatch, setPasswordMatch] = useState(true);
   const [userId, setUserId] = useState("");
   const setUserID = useSetRecoilState(LoggedInUserId);
   const setUserEmail = useSetRecoilState(LoggedInUserEmail);
@@ -75,18 +87,9 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
   const [lastNameError, setLastNameError] = useState<string | undefined>(
     undefined
   );
-  const [createUserMembershipForComposttrack] =
-    useMutation(ADD_USER_TO_PROGRAM);
 
   const [register, { data: registerResponse, error: registerError }] =
     useMutation<RegisterResponse>(REGISTER);
-
-  const [getCompostAndJoinedTrack, { data: compostTrack }] = useLazyQuery(
-    GET_USER_JOINED_AND_COMPOST_TRACK,
-    {
-      fetchPolicy: "no-cache",
-    }
-  );
 
   const [createUserSettings] = useMutation<unknown>(
     CREATE_USER_SETTINGS_AND_PROFILE_FOR_COMPOST
@@ -96,9 +99,13 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     const notFilled =
-      password?.length === 0 || email?.length === 0 || firstName?.length === 0;
+      password?.length === 0 ||
+      email?.length === 0 ||
+      firstName?.length === 0 ||
+      confirmPassword?.length === 0 ||
+      lastName?.length === 0;
     setDisable(notFilled);
-  }, [password, email, firstName]);
+  }, [password, email, firstName, lastName, confirmPassword]);
 
   const handleNext = useCallback(() => {
     if (!isNameValid(firstName)) {
@@ -117,6 +124,10 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
     }
     if (!isPasswordValid(password)) {
       setPasswordError("Password is to short");
+      return;
+    }
+    if (!isPasswordsMatch(password, confirmPassword)) {
+      setPasswordConfirmError("Passwords don't match");
       return;
     }
     setLoading(true);
@@ -162,13 +173,14 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
           }
         })();
       });
-  }, [email, password]);
+  }, [email, password, confirmPassword]);
 
   useEffect(() => {
     if (emailError) setEmailError(undefined);
     if (firstNameError) setFirstNameError(undefined);
     if (passwordError) setPasswordError(undefined);
-  }, [email, firstName, password]);
+    if (passwordConfirmError) setPasswordConfirmError(undefined);
+  }, [email, firstName, password, confirmPassword]);
 
   useEffect(() => {
     if (registerResponse) {
@@ -195,10 +207,8 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
               firstName,
               lastName,
             },
-          }).then(async (res: any) => {
-            await storageService.setCompostMVP("true");
-            getCompostTrackFun(userId);
           });
+          navigation.navigate("BetaWelcomeScreen");
         }
       })();
     }
@@ -218,68 +228,6 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
       setLoading(false);
     }
   }, [registerError]);
-
-  const getCompostTrackFun = (userId: any) => {
-    getCompostAndJoinedTrack({
-      variables: {
-        userId: userId,
-        datatag: ["compost-mvp"],
-      },
-    });
-  };
-
-  const createTrackMembership = (trackId: any) => {
-    createUserMembershipForComposttrack({
-      variables: {
-        trackId,
-        userId: userId,
-        joinedAt: new Date(),
-      },
-      refetchQueries: [GET_USER_JOINED_TRACKS],
-    }).then(() => {
-      analyticsService.setMixpanelUserProfile({
-        enrolled_in_MVP: true,
-      });
-      analyticsService.setCioUserProfile(userId, {
-        enrolled_in_MVP: true,
-        email: email,
-      });
-      analyticsService.track({
-        event: "enrolled_in_MVP",
-        userId,
-      });
-
-      setCompostTrack(true);
-      navigation.replace("CompostRoot", {
-        screen: "Track",
-      });
-    });
-  };
-
-  useEffect(() => {
-    if (compostTrack?.tracks?.nodes?.length > 0) {
-      setCompostTrackData(compostTrack);
-      const idExist = compostTrack?.userTracks?.nodes.find(
-        (item: any) => compostTrack?.tracks?.nodes[0]?.id === item?.trackId
-      );
-      storageService.setCompostMVP("true");
-      if (!idExist) {
-        if (nonCompostFlow === true) {
-          setCompostTrack(false);
-          navigation.navigate("CompostRoot", {
-            screen: "Explore",
-          });
-        } else {
-          createTrackMembership(compostTrack?.tracks?.nodes[0]?.id);
-        }
-      } else {
-        setCompostTrack(true);
-        navigation.replace("CompostRoot", {
-          screen: "Track",
-        });
-      }
-    }
-  }, [compostTrack]);
 
   return (
     <View style={styles.mainContainer}>
@@ -355,17 +303,53 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
             errorContainer={{ marginLeft: 11 }}
             inputStyle={styles.InputField}
             ref={passwordRef}
-            placeholder={LanguageTranslation("SIGN_UP_PASSWORD", language)}
-            error={passwordError}
-            outlineProp={Colors.primaryGround900}
-            colorProp={Colors.primaryGround900}
+            placeholder={LanguageTranslation("LOGIN_ENTER_PASSWORD", language)}
+            outlineProp={Colors.boldGreenGround}
+            colorProp={Colors.boldGreenGround}
             value={password}
-            onChangeText={setPassword}
+            onChangeText={(text) => {
+              setPassword(text);
+              setPasswordMatch(text === confirmPassword); // Check password match
+            }}
             returnKeyType="next"
-            onSubmitEditing={disable ? undefined : handleNext}
-            secureTextEntry={true}
+            onSubmitEditing={() => ConfirmpasswordRef?.current?.focus()}
+            secureTextEntry={visible}
             textContentType="password"
+            passwordIcon={true}
+            passwordIconfunction={() => setVisible(!visible)}
           />
+          {passwordError && (
+            <Text style={{ color: "red", paddingHorizontal: 25 }}>
+              {passwordError}
+            </Text>
+          )}
+          <BetaInput
+            errorContainer={{ marginLeft: 11 }}
+            inputStyle={styles.InputField}
+            placeholder={
+              LanguageTranslation("CONFIRM_PASSWORD", language) ||
+              "Confirm Password"
+            }
+            ref={ConfirmpasswordRef}
+            outlineProp={Colors.boldGreenGround}
+            colorProp={Colors.boldGreenGround}
+            value={confirmPassword}
+            onChangeText={(text) => {
+              setConfirmPassword(text);
+              setPasswordMatch(text === password); // Check password match
+            }}
+            returnKeyType="next"
+            onSubmitEditing={handleNext}
+            secureTextEntry={CPVisible}
+            textContentType="password"
+            passwordIcon={true}
+            passwordIconfunction={() => setCPVisible(!CPVisible)}
+          />
+          {passwordConfirmError && (
+            <Text style={{ color: "red", paddingHorizontal: 25 }}>
+              {LanguageTranslation("RETYPE_PASSWORD", language)}
+            </Text>
+          )}
           <View style={styles.viewStyle}></View>
           {loading ? (
             <LoadingButton containerStyle={styles.LaSignupButton} />
@@ -374,7 +358,10 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
               style={styles.LaSignupButton}
               labelStyle={[styles.LaSignupButtonText, Typography.ButtonCopy]}
               type="primary"
-              label={LanguageTranslation("SIGN_UP_WITH_EMAIL_CTA", language)}
+              label={
+                LanguageTranslation("SIGN_UP_WITH_EMAIL_CTA", language) ||
+                "Sign Up"
+              }
               onPress={handleNext}
               disabled={disable}
             />
