@@ -35,6 +35,7 @@ import {
   GET_USER_JOINED_AND_COMPOST_TRACK,
 } from "modules/Program";
 import {
+  CREATE_USER_SETTINGS_AND_PROFILE_FOR_COMPOST,
   REGISTER,
   RegisterResponse,
 } from "modules/Auth";
@@ -88,7 +89,7 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
     useMutation<RegisterResponse>(REGISTER);
 
     const [createUserSettings] = useMutation<unknown>(
-      CREATE_USER_SETTINGS_AND_PROFILE_FOR_COMPOST
+      CREATE_USER_SETTINGS_AND_PROFILE_FOR_COMPOST,
     );
   const [getCompostAndJoinedTrack, { data: compostTrack }] = useLazyQuery(
     GET_USER_JOINED_AND_COMPOST_TRACK,

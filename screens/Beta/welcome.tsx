@@ -43,6 +43,10 @@ const BetaWelcomeScreen: React.FC<Props> = ({ navigation }) => {
     },
   ];
   const handleClimateNavigation = () => {
+    analyticsService.track({
+      event: "clicked_explore_from_track_tab_onboarding",
+      userId: loggedInUserId,
+    });
     navigation.replace("CompostRoot", {
       screen: "Explore",
     });

@@ -9,12 +9,17 @@ import { OnboardingBackground } from "../components/OnboardingBackground";
 import OnboardingHeading from "../components/OnboardingHeading";
 import { PrimaryButton } from "../components/PrimaryButton";
 import { DashboardLogo } from "../components/Dashboard-logo";
+import { analyticsService } from "services/analytics";
 interface Props {
   navigation: any;
 }
 const OnboardingThirdScreen: React.FC<Props> = ({ navigation }) => {
   const language = useRecoilValue(LanguageData);
   const handleNavigation=()=>{
+    analyticsService.track({
+      event: "clicked_next_climate_anxiety_screen",
+      userId: "",
+    });
     navigation.navigate("Onboarding4")
   }
   return (
