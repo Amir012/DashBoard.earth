@@ -7,7 +7,7 @@ export const styles = StyleSheet.create({
     ...Typography.gilroy_semibold_32_384,
     color:Colors.primaryGround900,
     paddingVertical:"1%",
-
+    paddingRight:"10%",
   },
   container:{
     marginTop:40,

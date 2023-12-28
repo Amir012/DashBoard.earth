@@ -61,7 +61,6 @@ interface Props {
 const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
   const emailRef = useRef<HTMLButtonElement>(null);
-  const nonCompostFlow = useRecoilValue(NonCompostFlow);
   const [email, setEmail] = useState("");
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
@@ -81,7 +80,6 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
   const [errorMessage, setErrorMessage] = useState<any>("");
   const client = useApolloClient();
   const credential = route?.params?.Social_SignUp_Data;
-  const compostMVP = route?.params?.compsotMVP;
   const setPartnerTrackAvaiable = useSetRecoilState(partnerTrackAvaiable);
   const ParamsList: any = useRecoilValue(BranchParamsList);
   const [socialRegister, { data: SocialResponse, error: SocialError }]: any =
@@ -347,15 +345,6 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
             },
             neighborhood: neighborhood || "",
           };
-          if (compostMVP) {
-            userSettingMutation = createUserSettingsForCompost;
-            dataObj = {
-              userId,
-              displayName: displayName || "",
-              firstName: firstName || "",
-              lastName: lastName || "",
-            };
-          }
           await userSettingMutation({
             variables: dataObj,
           }).then(async (res: any) => {
@@ -394,14 +383,6 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
               name: firstName,
               email: userEmail,
             });
-            if (compostMVP) {
-              getCompostTrackFun(userId);
-            } else {
-              navigation.reset({
-                index: 0,
-                routes: [{ name: "Root" }],
-              });
-            }
           });
         } else {
           if (availAblePartnerTrack?.tracks?.totalCount > 0) {
@@ -413,28 +394,14 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
           } else {
             setPartnerTrackAvaiable(false);
           }
-          if (compostMVP) {
-            getCompostTrackFun(userId);
-          } else {
-            navigation.reset({
-              index: 0,
-              routes: [{ name: "Root" }],
-            });
-          }
         }
+        getCompostTrackFun(userId)
       }
     })();
     setLoading(false);
   };
 
   const getCompostTrackFun = (userId: any) => {
-    // if (nonCompostFlow === true) {
-    //   alert('if flow');
-    //   navigation.navigate("CompostRoot", {
-    //     screen: "Explore",
-    //   });
-    // } else {
-      // alert('else flow');
       getCompostAndJoinedTrack({
         variables: {
           userId: userId,
@@ -443,59 +410,29 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
       });
     // }
   };
-
-  const createTrackMembership = (trackId: any) => {
-    createUserMembershipForComposttrack({
-      variables: {
-        trackId,
-        userId: userId,
-        joinedAt: new Date(),
-      },
-      refetchQueries: [GET_USER_JOINED_TRACKS],
-    }).then((response: any) => {
-      analyticsService.setMixpanelUserProfile({
-        enrolled_in_MVP: true,
-      });
-      analyticsService.setCioUserProfile(userId, {
-        enrolled_in_MVP: true,
-        email: email,
-      });
-      analyticsService.track({
-        event: "enrolled_in_MVP",
-        userId,
-      });
-      setCompostTrack(true);
-      navigation.reset({
-        index: 0,
-        routes: [{ name: "CompostRoot" }],
-      });
-    });
-  };
-
   useEffect(() => {
-    if (compostTrack?.tracks?.nodes?.length > 0) {
-      setCompostTrackData(compostTrack);
-      const idExist = compostTrack?.userTracks?.nodes.find(
-        (item: any) => compostTrack?.tracks?.nodes[0]?.id === item?.trackId
-      );
-      storageService.setCompostMVP("true");
-      if (!idExist) {
-        if (nonCompostFlow === true) {
-          setCompostTrack(false);
-          navigation.navigate("CompostRoot", {
-            screen: "Explore",
-          });
-        } else {
-          createTrackMembership(compostTrack?.tracks?.nodes[0]?.id);
-        }
-      } else {
-        setCompostTrack(true);
-        navigation.reset({
-          index: 0,
-          routes: [{ name: "CompostRoot" }],
-        });
+    (async () => {
+      if (compostTrack?.tracks?.nodes?.length > 0) {
+        setCompostTrackData(compostTrack);
+        const idExist = compostTrack?.userTracks?.nodes.find(
+          (item: any) => compostTrack?.tracks?.nodes[0]?.id === item?.trackId
+        );
+        await storageService.setCompostMVP("true");
+        if (!idExist) {
+            navigation.reset({
+              index: 0,
+              routes: [{ name: "BetaWelcomeScreen" }],
+            });
+        } 
+          else {
+            setCompostTrack(true);
+            navigation.reset({
+              index: 0,
+              routes: [{ name: "CompostRoot" }],
+            });
+          }
       }
-    }
+    })();
   }, [compostTrack]);
 
   return (

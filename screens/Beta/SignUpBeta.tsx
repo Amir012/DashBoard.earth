@@ -32,12 +32,9 @@ import {
 import BetaInput from "components/BetaInput";
 import { useLazyQuery, useMutation } from "@apollo/client";
 import {
-  ADD_USER_TO_PROGRAM,
   GET_USER_JOINED_AND_COMPOST_TRACK,
-  GET_USER_JOINED_TRACKS,
 } from "modules/Program";
 import {
-  CREATE_USER_SETTINGS_AND_PROFILE_FOR_COMPOST,
   REGISTER,
   RegisterResponse,
 } from "modules/Auth";
@@ -65,20 +62,19 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
   const [passwordError, setPasswordError] = useState<string | undefined>(
     undefined
   );
+  const setCompostTrack = useSetRecoilState(compostTrackExist);
   const [passwordConfirmError, setPasswordConfirmError] = useState<
     string | undefined
   >(undefined);
-  const [passwordMatch, setPasswordMatch] = useState(true);
-  const [userId, setUserId] = useState("");
   const setUserID = useSetRecoilState(LoggedInUserId);
   const setUserEmail = useSetRecoilState(LoggedInUserEmail);
   const nonCompostFlow = useRecoilValue(NonCompostFlow);
   const firstNameRef = useRef<HTMLButtonElement>(null);
   const lastNameRef = useRef<HTMLButtonElement>(null);
   const emailNameRef = useRef<HTMLButtonElement>(null);
-  const setCompostTrackData = useSetRecoilState(compostTrackData);
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
+  const setCompostTrackData = useSetRecoilState(compostTrackData);
   const [loading, setLoading] = useState(false);
   const [disable, setDisable] = useState(false);
   const [firstNameError, setFirstNameError] = useState<string | undefined>(
@@ -91,8 +87,14 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
   const [register, { data: registerResponse, error: registerError }] =
     useMutation<RegisterResponse>(REGISTER);
 
-  const [createUserSettings] = useMutation<unknown>(
-    CREATE_USER_SETTINGS_AND_PROFILE_FOR_COMPOST
+    const [createUserSettings] = useMutation<unknown>(
+      CREATE_USER_SETTINGS_AND_PROFILE_FOR_COMPOST
+    );
+  const [getCompostAndJoinedTrack, { data: compostTrack }] = useLazyQuery(
+    GET_USER_JOINED_AND_COMPOST_TRACK,
+    {
+      fetchPolicy: "no-cache",
+    }
   );
 
   const { syncTimezone } = useUserSettings();
@@ -191,13 +193,12 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
           const { userId, accessToken } = registerResponse?.register?.apiToken;
           setLoading(true);
           setUserID(userId);
-          setUserId(userId);
           await storageService.setAccessToken(accessToken);
           await storageService.setUserId(userId);
           await AsyncStorage.setItem("USER_EMAIL", email);
-
+          
           syncTimezone();
-          const displayName = `${firstName} ${lastName
+const displayName = `${firstName} ${lastName
             .charAt(0)
             .toUpperCase()}`;
           await createUserSettings({
@@ -208,7 +209,8 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
               lastName,
             },
           });
-          navigation.navigate("BetaWelcomeScreen");
+          await storageService.setCompostMVP("true");
+          getCompostTrackFun(userId);
         }
       })();
     }
@@ -228,6 +230,36 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
       setLoading(false);
     }
   }, [registerError]);
+  const getCompostTrackFun = (userId: any) => {
+    getCompostAndJoinedTrack({
+      variables: {
+        userId: userId,
+        datatag: ["compost-mvp"],
+      },
+    });
+  };
+  useEffect(() => {
+    (async () => {
+      if (compostTrack?.tracks?.nodes?.length > 0) {
+        setCompostTrackData(compostTrack);
+        const idExist = compostTrack?.userTracks?.nodes.find(
+          (item: any) => compostTrack?.tracks?.nodes[0]?.id === item?.trackId
+        );
+        await storageService.setCompostMVP("true");
+        if (!idExist) {
+          navigation.reset({
+            index: 0,
+            routes: [{ name: "BetaWelcomeScreen" }],
+          });
+      } else {
+          navigation.reset({
+          index: 0,
+          routes: [{ name: "CompostRoot" }],
+        });
+        }
+      }
+    })();
+  }, [compostTrack]);
 
   return (
     <View style={styles.mainContainer}>
@@ -309,7 +341,6 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
             value={password}
             onChangeText={(text) => {
               setPassword(text);
-              setPasswordMatch(text === confirmPassword); // Check password match
             }}
             returnKeyType="next"
             onSubmitEditing={() => ConfirmpasswordRef?.current?.focus()}
@@ -336,7 +367,6 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
             value={confirmPassword}
             onChangeText={(text) => {
               setConfirmPassword(text);
-              setPasswordMatch(text === password); // Check password match
             }}
             returnKeyType="next"
             onSubmitEditing={handleNext}

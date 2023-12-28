@@ -80,7 +80,7 @@ const styles = StyleSheet.create({
     marginTop: "4%",
   },
   text_Container: {
-    marginTop:Platform?.OS==="ios"?"13%":'3%',
+    marginTop:Platform?.OS==="ios"?"13%":'10%',
     paddingHorizontal: 39,
   },
   Welcome_heading: {

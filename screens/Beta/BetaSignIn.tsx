@@ -120,15 +120,13 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
       "57421375169-gjocqlmc8gtmu70ra5ls3c2fmkehlnb5.apps.googleusercontent.com",
   });
 
-  const [getCompostAndJoinedTrack, { data: compostTrack }] = useLazyQuery(
+const [getCompostAndJoinedTrack, { data: compostTrack }] = useLazyQuery(
     GET_USER_JOINED_AND_COMPOST_TRACK,
     {
       fetchPolicy: "no-cache",
     }
   );
 
-  const [createUserMembershipForComposttrack] =
-    useMutation(ADD_USER_TO_PROGRAM);
 
   useEffect(() => {
     const notFilled = password?.length === 0 || email?.length === 0;
@@ -780,35 +778,6 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
       },
     });
   };
-
-  const createTrackMembership = (trackId: any) => {
-    createUserMembershipForComposttrack({
-      variables: {
-        trackId,
-        userId: userIdIs,
-        joinedAt: new Date(),
-      },
-      refetchQueries: [GET_USER_JOINED_TRACKS],
-    }).then((response: any) => {
-      analyticsService.setMixpanelUserProfile({
-        enrolled_in_MVP: true,
-      });
-      analyticsService.setCioUserProfile(userIdIs, {
-        enrolled_in_MVP: true,
-        email: email,
-      });
-      analyticsService.track({
-        event: "enrolled_in_MVP",
-        userId: userIdIs,
-      });
-      setCompostTrack(true);
-      navigation.reset({
-        index: 0,
-        routes: [{ name: "CompostRoot" }],
-      });
-    });
-  };
-
   useEffect(() => {
     (async () => {
       if (compostTrack?.tracks?.nodes?.length > 0) {
@@ -818,14 +787,10 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
         );
         await storageService.setCompostMVP("true");
         if (!idExist) {
-          if (nonCompostFlow) {
-            setCompostTrack(false);
-            navigation.navigate("CompostRoot", {
-              screen: "Explore",
+            navigation.reset({
+              index: 0,
+              routes: [{ name: "BetaWelcomeScreen" }],
             });
-          } else {
-            createTrackMembership(compostTrack?.tracks?.nodes[0]?.id);
-          }
         } else {
           setCompostTrack(true);
           if (ParamsList?.link && ParamsList?.link?.indexOf("dashboard-earth://") > -1) {

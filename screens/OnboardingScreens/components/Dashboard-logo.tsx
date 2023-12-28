@@ -17,7 +17,7 @@ const DashboardLogo = ({ LogoStyle }: LinkButtonProps) => {
 };
 const styles = StyleSheet.create({
   logo: {
-    marginTop: Platform.OS === "ios" ? "25%" : "10%",
+    marginTop: Platform.OS === "ios" ? "25%" : "19%",
     height: 80,
     width: 80,
     justifyContent: "center",
