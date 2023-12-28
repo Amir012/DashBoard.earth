@@ -196,7 +196,7 @@ export const styles = StyleSheet.create({
     justifyContent: "center",
     borderRadius: 50,
     backgroundColor: Colors.primaryGround900,
-    end: "1%",
+    end: "5%",
   },
   fork_button: {
     height: 56,

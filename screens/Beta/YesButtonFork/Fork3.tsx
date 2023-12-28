@@ -132,7 +132,7 @@ const YesForkScreen_3: React.FC<Props> = ({ navigation }) => {
         }}
         imageSource={require("../../../assets/images/ProgressBar_3.png")}
       />
-      <ScrollView style={styles.main_container_fork3}>
+      <ScrollView style={styles.main_container_fork3} showsVerticalScrollIndicator={false}>
         <View style={styles.text_main_container}>
           <Image
             style={styles.ForkImage}
@@ -230,12 +230,12 @@ const YesForkScreen_3: React.FC<Props> = ({ navigation }) => {
           ) : null}
         </View>
         <View style={[styles.Button_conatiner, { marginTop: 20 }]}></View>
-        <View style={styles.Next_button_fork3}>
+      </ScrollView>
+      <View style={styles.Next_button_fork3}>
           <TouchableOpacity style={styles.next_Icon} onPress={handleNext}>
             <NextIcon />
           </TouchableOpacity>
         </View>
-      </ScrollView>
     </View>
   );
 };

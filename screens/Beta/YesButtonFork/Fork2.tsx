@@ -98,7 +98,7 @@ const YesForkScreen_2: React.FC<Props> = ({ navigation, route }) => {
             source={require("../../../assets/images/Fork_Image3.png")}
           />
         </View>
-        <View style={{ flex: 1, marginTop: 10 }}>
+        <View style={{ flex: 1, marginTop: 10,marginBottom:30 }}>
           <Text style={[styles.fork_body_2, styles.main_text_fork2]}>
             {data === "yes"
               ? LanguageTranslation("ONBOARDING_YES_2_BODY_P1", language)
@@ -110,13 +110,12 @@ const YesForkScreen_2: React.FC<Props> = ({ navigation, route }) => {
               : LanguageTranslation("ONBOARDING_NO_BODY_2", language)}
           </Text>
         </View>
-        <View style={styles.Button_conatiner}></View>
-        <View style={styles.Next_button_fork3}>
+      </ScrollView>
+      <View style={styles.Next_button_fork3}>
           <TouchableOpacity style={styles.next_Icon} onPress={handleNavigation}>
             <NextIcon />
           </TouchableOpacity>
         </View>
-      </ScrollView>
     </View>
   );
 };
