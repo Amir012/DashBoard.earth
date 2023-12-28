@@ -1,6 +1,5 @@
 import { Image, ScrollView, Text, View } from "react-native";
 import React from "react";
-import { TouchableOpacity } from "react-native-gesture-handler";
 import { styles } from "../styles";
 import { LanguageTranslation } from "utils/LanguageData";
 import { useRecoilValue, useSetRecoilState } from "recoil";
@@ -11,12 +10,12 @@ import {
   LoggedInUserEmail,
   LoggedInUserId,
 } from "services/state";
-import NextIcon from "../../../assets/svg/NextIcon.svg";
 import { analyticsService } from "services/analytics";
 import { useMutation } from "@apollo/client";
 import { ADD_USER_TO_PROGRAM, GET_USER_JOINED_TRACKS } from "modules/Program";
 import { storageService } from "services/storage";
 import CustomHeader from "../Component/HeaderComponent";
+import { PrimaryButton } from "screens/OnboardingScreens/components/PrimaryButton";
 interface Props {
   navigation: any;
   route: any;
@@ -98,7 +97,7 @@ const YesForkScreen_2: React.FC<Props> = ({ navigation, route }) => {
             source={require("../../../assets/images/Fork_Image3.png")}
           />
         </View>
-        <View style={{ flex: 1, marginTop: 10,marginBottom:30 }}>
+        <View style={{ flex: 1, marginTop: 10,marginBottom:50 }}>
           <Text style={[styles.fork_body_2, styles.main_text_fork2]}>
             {data === "yes"
               ? LanguageTranslation("ONBOARDING_YES_2_BODY_P1", language)
@@ -111,11 +110,7 @@ const YesForkScreen_2: React.FC<Props> = ({ navigation, route }) => {
           </Text>
         </View>
       </ScrollView>
-      <View style={styles.Next_button_fork3}>
-          <TouchableOpacity style={styles.next_Icon} onPress={handleNavigation}>
-            <NextIcon />
-          </TouchableOpacity>
-        </View>
+         <PrimaryButton svg={true} onPress={handleNavigation} />
     </View>
   );
 };

@@ -41,9 +41,9 @@ const OnboardingSecondScreen: React.FC<Props> = ({ navigation }) => {
         onAnimationFinish={handleAnimationFinish}
       />
       <OnboardingBackground />
-      {/* {isButtonVisible && ( */}
+      {isButtonVisible && (
         <PrimaryButton svg={true} onPress={handleNavigation} />
-      {/* )} */}
+       )} 
     </View>
   );
 };
