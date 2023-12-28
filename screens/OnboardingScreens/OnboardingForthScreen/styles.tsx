@@ -23,6 +23,7 @@ export const styles = StyleSheet.create({
     justifyContent: "center",
     alignSelf: "center",
   },
+  Component_Container:{marginTop:20,paddingHorizontal:37}
   
 });
 

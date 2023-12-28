@@ -88,6 +88,7 @@ import ActionCompleted from "../screens/Action/ActionCompleted";
 import { OnboardingSecondScreen } from "screens/OnboardingScreens/OnBoardingSecondScreen/OnboardingSecondScreen";
 import { OnboardingThirdScreen } from "screens/OnboardingScreens/OnboardingThirdScreen/OnboardingThirdScreen";
 import { OnboardingForthScreen } from "screens/OnboardingScreens/OnboardingForthScreen/OnboardingForthScreen";
+import { OnboardingFirst } from "screens/OnboardingScreens/OnboardingFirst/OnboardingFirst";
 
 const Stack = createStackNavigator();
 
@@ -307,6 +308,13 @@ const RootNavigator = () => {
       <Stack.Screen
         name="AnonymousLogin"
         component={AnonymousLogin}
+        options={{
+          headerShown: false,
+        }}
+      />
+       <Stack.Screen
+        name="OnboardingScreen1"
+        component={OnboardingFirst}
         options={{
           headerShown: false,
         }}
