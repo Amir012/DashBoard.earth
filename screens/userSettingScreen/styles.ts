@@ -141,7 +141,7 @@ export const styles = StyleSheet.create({
     marginTop: -22,
   },
   resetPasswordHeading: {
-    marginTop: 80,
+    marginTop: 15,
     fontFamily: "gilroy-semibold",
     color: "#253837",
     fontSize: 24,

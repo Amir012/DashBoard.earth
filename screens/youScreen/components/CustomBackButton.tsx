@@ -22,7 +22,6 @@ const CustomBackButton: React.FC<Props> = ({
       <TouchableOpacity onPress={onPress} style={styles.backButton}>
         <BackBold width={18} />
       </TouchableOpacity>
-     
     </View>
   );
 };
