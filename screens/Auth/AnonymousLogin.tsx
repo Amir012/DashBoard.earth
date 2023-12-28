@@ -140,7 +140,7 @@ const AnonymousLogin: React.FC<Props> = ({ navigation }) => {
               <Text style={styles.Login}>
                 {LanguageTranslation("ENTRY_ALREADY_HAVE_AN_ACCOUNT", language)}
               </Text>
-              <TouchableOpacity onPress={() => handleSignIn()}>
+              <TouchableOpacity onPress={handleSignIn}>
                 <Text
                   style={[styles.Login, { textDecorationLine: "underline" }]}
                 >

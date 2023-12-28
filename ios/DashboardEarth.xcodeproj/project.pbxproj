@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 52;
+	objectVersion = 54;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -11,6 +11,7 @@
 		13B07FC11A68108700A75B9A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
 		14D78E76AEA644388671DC46 /* DelaGothicOne-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F208C9D53CF94DC5BCCA908B /* DelaGothicOne-Regular.ttf */; };
 		3614D6DB63D24EE1874371F6 /* Karla-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 965390AADF0F45CDA25157E9 /* Karla-Bold.ttf */; };
+		3A25EA2B7898A1BD6A3E55B9 /* libPods-DashboardEarth.a in Frameworks */ = {isa = PBXBuildFile; fileRef = BEFA842066E94F997F9E02E4 /* libPods-DashboardEarth.a */; };
 		3E461D99554A48A4959DE609 /* SplashScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */; };
 		444B943D121F4A769E644606 /* Gilroy-Bold.otf in Resources */ = {isa = PBXBuildFile; fileRef = DFBC90CD7CDD446A929FCF90 /* Gilroy-Bold.otf */; };
 		64464D3B96DD4A67A4312B7E /* Glory-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 8CEF2C8799CF415FADAF96AF /* Glory-Medium.ttf */; };
@@ -23,14 +24,48 @@
 		8448A4CD29878D670081637D /* FBSDKShareKit.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8448A4CC29878D670081637D /* FBSDKShareKit.xcframework */; };
 		AD9938EEE5B44207BEB0F176 /* Glory-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = CD3747A47E374ADB8EB8A05B /* Glory-SemiBold.ttf */; };
 		B18059E884C0ABDD17F3DC3D /* ExpoModulesProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAC715A2D49A985799AEE119 /* ExpoModulesProvider.swift */; };
-		B7A60F072AE8BEDB00DD5953 /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = B7A60F062AE8BEDB00DD5953 /* AppDelegate.m */; };
+		B7A60F072AE8BEDB00DD5953 /* AppDelegate.mm in Sources */ = {isa = PBXBuildFile; fileRef = B7A60F062AE8BEDB00DD5953 /* AppDelegate.mm */; };
 		B7A60F0E2AE9C7D300DD5953 /* MixpanelUtil.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7A60F0D2AE9C7D300DD5953 /* MixpanelUtil.swift */; };
 		BB2F792D24A3F905000567C9 /* Expo.plist in Resources */ = {isa = PBXBuildFile; fileRef = BB2F792C24A3F905000567C9 /* Expo.plist */; };
-		C7CF771A0BEE9440A75E212A /* libPods-DashboardEarth.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 40EBBA1363ABD874624EB1C4 /* libPods-DashboardEarth.a */; };
 		D1942E5790E745C095CA9E62 /* Glory-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = C6A5D57B75DD4CFE860092DD /* Glory-Regular.ttf */; };
+		D325D433128AD646D2F5557B /* libPods-NotificationServiceExtension.a in Frameworks */ = {isa = PBXBuildFile; fileRef = CDB25273FD15385066320435 /* libPods-NotificationServiceExtension.a */; };
 		EB4876E88C0D4B4F952C882C /* Karla-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 66C75BA0C5D24F5C83587C82 /* Karla-Regular.ttf */; };
+		EF31EE662B34A53A0098754F /* DashboardEarthPushNotificationsHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF31EE652B34A53A0098754F /* DashboardEarthPushNotificationsHandler.swift */; };
+		EF31EE692B34A9080098754F /* NotificationService.m in Sources */ = {isa = PBXBuildFile; fileRef = EF31EE682B34A9080098754F /* NotificationService.m */; };
+		EF31EE6B2B34A9470098754F /* NotificationServicePushHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF31EE6A2B34A9470098754F /* NotificationServicePushHandler.swift */; };
+		EF4ECB852B34F60D00D1A32F /* FBAEMKit.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8448A4C229878D670081637D /* FBAEMKit.xcframework */; };
+		EF4ECB882B34F61000D1A32F /* FBSDKCoreKit_Basics.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8448A4C429878D670081637D /* FBSDKCoreKit_Basics.xcframework */; };
+		EF4ECB8A2B34F61700D1A32F /* FBSDKCoreKit.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8448A4C629878D670081637D /* FBSDKCoreKit.xcframework */; };
+		EF4ECB8C2B34F61A00D1A32F /* FBSDKGamingServicesKit.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8448A4C829878D670081637D /* FBSDKGamingServicesKit.xcframework */; };
+		EF4ECB8E2B34F62B00D1A32F /* FBSDKLoginKit.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8448A4CA29878D670081637D /* FBSDKLoginKit.xcframework */; };
+		EF4ECB912B34F62F00D1A32F /* FBSDKShareKit.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8448A4CC29878D670081637D /* FBSDKShareKit.xcframework */; };
+		EF9F9F752B33C5FC00758A20 /* NotificationServiceExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = EF9F9F6E2B33C5FC00758A20 /* NotificationServiceExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		FAB8AA64297550DE0074C1BB /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = FAB8AA63297550DE0074C1BB /* GoogleService-Info.plist */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		EF9F9F732B33C5FC00758A20 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 83CBB9F71A601CBA00E9B192 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = EF9F9F6D2B33C5FC00758A20;
+			remoteInfo = NotificationServiceExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		EF9F9F762B33C5FC00758A20 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				EF9F9F752B33C5FC00758A20 /* NotificationServiceExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		008F07F21AC5B25A0029DE68 /* main.jsbundle */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = main.jsbundle; sourceTree = "<group>"; };
@@ -39,10 +74,11 @@
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = DashboardEarth/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = DashboardEarth/Info.plist; sourceTree = "<group>"; };
 		13B07FB71A68108700A75B9A /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = main.m; path = DashboardEarth/main.m; sourceTree = "<group>"; };
-		40EA52CC9120CBCDB1A86EFB /* Pods-DashboardEarth.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-DashboardEarth.debug.xcconfig"; path = "Target Support Files/Pods-DashboardEarth/Pods-DashboardEarth.debug.xcconfig"; sourceTree = "<group>"; };
-		40EBBA1363ABD874624EB1C4 /* libPods-DashboardEarth.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-DashboardEarth.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		1C93A47BE0B2FA651CF763DB /* Pods-NotificationServiceExtension.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-NotificationServiceExtension.release.xcconfig"; path = "Target Support Files/Pods-NotificationServiceExtension/Pods-NotificationServiceExtension.release.xcconfig"; sourceTree = "<group>"; };
 		660FCBB02BB64E1F9FF89BE4 /* GoogleService-Info.plist */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = text.plist.xml; name = "GoogleService-Info.plist"; path = "DashboardEarth/GoogleService-Info.plist"; sourceTree = "<group>"; };
 		66C75BA0C5D24F5C83587C82 /* Karla-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Karla-Regular.ttf"; path = "../assets/fonts/Karla-Regular.ttf"; sourceTree = "<group>"; };
+		675836F13588E08EE31636CD /* Pods-NotificationServiceExtension.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-NotificationServiceExtension.debug.xcconfig"; path = "Target Support Files/Pods-NotificationServiceExtension/Pods-NotificationServiceExtension.debug.xcconfig"; sourceTree = "<group>"; };
+		8435A0C0EDCEB8BD30D8A24E /* Pods-DashboardEarth.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-DashboardEarth.release.xcconfig"; path = "Target Support Files/Pods-DashboardEarth/Pods-DashboardEarth.release.xcconfig"; sourceTree = "<group>"; };
 		8448A4C229878D670081637D /* FBAEMKit.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = FBAEMKit.xcframework; path = Pods/FBAEMKit/XCFrameworks/FBAEMKit.xcframework; sourceTree = "<group>"; };
 		8448A4C429878D670081637D /* FBSDKCoreKit_Basics.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = FBSDKCoreKit_Basics.xcframework; path = Pods/FBSDKCoreKit_Basics/XCFrameworks/FBSDKCoreKit_Basics.xcframework; sourceTree = "<group>"; };
 		8448A4C629878D670081637D /* FBSDKCoreKit.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = FBSDKCoreKit.xcframework; path = Pods/FBSDKCoreKit/XCFrameworks/FBSDKCoreKit.xcframework; sourceTree = "<group>"; };
@@ -52,15 +88,25 @@
 		8CEF2C8799CF415FADAF96AF /* Glory-Medium.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Glory-Medium.ttf"; path = "../assets/fonts/Glory-Medium.ttf"; sourceTree = "<group>"; };
 		965390AADF0F45CDA25157E9 /* Karla-Bold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Karla-Bold.ttf"; path = "../assets/fonts/Karla-Bold.ttf"; sourceTree = "<group>"; };
 		AA286B85B6C04FC6940260E9 /* SplashScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = SplashScreen.storyboard; path = DashboardEarth/SplashScreen.storyboard; sourceTree = "<group>"; };
-		B7A60F062AE8BEDB00DD5953 /* AppDelegate.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = AppDelegate.m; path = DashboardEarth/AppDelegate.m; sourceTree = "<group>"; };
+		B7A60F062AE8BEDB00DD5953 /* AppDelegate.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = AppDelegate.mm; path = DashboardEarth/AppDelegate.mm; sourceTree = "<group>"; };
 		B7A60F0D2AE9C7D300DD5953 /* MixpanelUtil.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = MixpanelUtil.swift; path = DashboardEarth/MixpanelUtil.swift; sourceTree = "<group>"; };
 		BB2F792C24A3F905000567C9 /* Expo.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Expo.plist; sourceTree = "<group>"; };
+		BEFA842066E94F997F9E02E4 /* libPods-DashboardEarth.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-DashboardEarth.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		BFB06FE2115A4BEB8A57CC09 /* noop-file.swift */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 4; includeInIndex = 0; lastKnownFileType = sourcecode.swift; name = "noop-file.swift"; path = "DashboardEarth/noop-file.swift"; sourceTree = "<group>"; };
-		C0A69C9AEA90DD2DDC986D5C /* Pods-DashboardEarth.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-DashboardEarth.release.xcconfig"; path = "Target Support Files/Pods-DashboardEarth/Pods-DashboardEarth.release.xcconfig"; sourceTree = "<group>"; };
 		C6A5D57B75DD4CFE860092DD /* Glory-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Glory-Regular.ttf"; path = "../assets/fonts/Glory-Regular.ttf"; sourceTree = "<group>"; };
 		CD3747A47E374ADB8EB8A05B /* Glory-SemiBold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Glory-SemiBold.ttf"; path = "../assets/fonts/Glory-SemiBold.ttf"; sourceTree = "<group>"; };
+		CDB25273FD15385066320435 /* libPods-NotificationServiceExtension.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-NotificationServiceExtension.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		DE306A9C6DA9B7DECA5DED4F /* Pods-DashboardEarth.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-DashboardEarth.debug.xcconfig"; path = "Target Support Files/Pods-DashboardEarth/Pods-DashboardEarth.debug.xcconfig"; sourceTree = "<group>"; };
 		DFBC90CD7CDD446A929FCF90 /* Gilroy-Bold.otf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Gilroy-Bold.otf"; path = "../assets/fonts/Gilroy-Bold.otf"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
+		EF31EE652B34A53A0098754F /* DashboardEarthPushNotificationsHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardEarthPushNotificationsHandler.swift; sourceTree = "<group>"; };
+		EF31EE672B34A8F30098754F /* NotificationService.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = NotificationService.h; sourceTree = "<group>"; };
+		EF31EE682B34A9080098754F /* NotificationService.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = NotificationService.m; sourceTree = "<group>"; };
+		EF31EE6A2B34A9470098754F /* NotificationServicePushHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationServicePushHandler.swift; sourceTree = "<group>"; };
+		EF9F9F6E2B33C5FC00758A20 /* NotificationServiceExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = NotificationServiceExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		EF9F9F722B33C5FC00758A20 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		EFA1A22E2B3533C0002FA205 /* DashboardEarth-Bridging-Header.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = "DashboardEarth-Bridging-Header.h"; path = "DashboardEarth/DashboardEarth-Bridging-Header.h"; sourceTree = "<group>"; };
+		EFD4A3442B34DDAE007B11DA /* NotificationServiceExtension-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "NotificationServiceExtension-Bridging-Header.h"; sourceTree = "<group>"; };
 		F208C9D53CF94DC5BCCA908B /* DelaGothicOne-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "DelaGothicOne-Regular.ttf"; path = "../assets/fonts/DelaGothicOne-Regular.ttf"; sourceTree = "<group>"; };
 		FAB8AA63297550DE0074C1BB /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "GoogleService-Info.plist"; path = "../GoogleService-Info.plist"; sourceTree = "<group>"; };
 		FAC715A2D49A985799AEE119 /* ExpoModulesProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-DashboardEarth/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
@@ -77,7 +123,21 @@
 				8448A4C929878D670081637D /* FBSDKGamingServicesKit.xcframework in Frameworks */,
 				8448A4CB29878D670081637D /* FBSDKLoginKit.xcframework in Frameworks */,
 				8448A4CD29878D670081637D /* FBSDKShareKit.xcframework in Frameworks */,
-				C7CF771A0BEE9440A75E212A /* libPods-DashboardEarth.a in Frameworks */,
+				3A25EA2B7898A1BD6A3E55B9 /* libPods-DashboardEarth.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EF9F9F6B2B33C5FC00758A20 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EF4ECB912B34F62F00D1A32F /* FBSDKShareKit.xcframework in Frameworks */,
+				EF4ECB852B34F60D00D1A32F /* FBAEMKit.xcframework in Frameworks */,
+				EF4ECB8E2B34F62B00D1A32F /* FBSDKLoginKit.xcframework in Frameworks */,
+				EF4ECB882B34F61000D1A32F /* FBSDKCoreKit_Basics.xcframework in Frameworks */,
+				EF4ECB8C2B34F61A00D1A32F /* FBSDKGamingServicesKit.xcframework in Frameworks */,
+				EF4ECB8A2B34F61700D1A32F /* FBSDKCoreKit.xcframework in Frameworks */,
+				D325D433128AD646D2F5557B /* libPods-NotificationServiceExtension.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -87,10 +147,11 @@
 		13B07FAE1A68108700A75B9A /* DashboardEarth */ = {
 			isa = PBXGroup;
 			children = (
+				EFA1A22E2B3533C0002FA205 /* DashboardEarth-Bridging-Header.h */,
 				BB2F792B24A3F905000567C9 /* Supporting */,
 				008F07F21AC5B25A0029DE68 /* main.jsbundle */,
 				13B07FAF1A68108700A75B9A /* AppDelegate.h */,
-				B7A60F062AE8BEDB00DD5953 /* AppDelegate.m */,
+				B7A60F062AE8BEDB00DD5953 /* AppDelegate.mm */,
 				13B07FB51A68108700A75B9A /* Images.xcassets */,
 				13B07FB61A68108700A75B9A /* Info.plist */,
 				13B07FB71A68108700A75B9A /* main.m */,
@@ -98,6 +159,7 @@
 				BFB06FE2115A4BEB8A57CC09 /* noop-file.swift */,
 				660FCBB02BB64E1F9FF89BE4 /* GoogleService-Info.plist */,
 				B7A60F0D2AE9C7D300DD5953 /* MixpanelUtil.swift */,
+				EF31EE652B34A53A0098754F /* DashboardEarthPushNotificationsHandler.swift */,
 			);
 			name = DashboardEarth;
 			sourceTree = "<group>";
@@ -112,7 +174,8 @@
 				8448A4CA29878D670081637D /* FBSDKLoginKit.xcframework */,
 				8448A4CC29878D670081637D /* FBSDKShareKit.xcframework */,
 				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
-				40EBBA1363ABD874624EB1C4 /* libPods-DashboardEarth.a */,
+				BEFA842066E94F997F9E02E4 /* libPods-DashboardEarth.a */,
+				CDB25273FD15385066320435 /* libPods-NotificationServiceExtension.a */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -130,6 +193,7 @@
 				FAB8AA63297550DE0074C1BB /* GoogleService-Info.plist */,
 				13B07FAE1A68108700A75B9A /* DashboardEarth */,
 				832341AE1AAA6A7D00B99B32 /* Libraries */,
+				EF9F9F6F2B33C5FC00758A20 /* NotificationServiceExtension */,
 				83CBBA001A601CBA00E9B192 /* Products */,
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
 				D65327D7A22EEC0BE12398D9 /* Pods */,
@@ -145,6 +209,7 @@
 			isa = PBXGroup;
 			children = (
 				13B07F961A680F5B00A75B9A /* DashboardEarth.app */,
+				EF9F9F6E2B33C5FC00758A20 /* NotificationServiceExtension.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -183,8 +248,10 @@
 		D65327D7A22EEC0BE12398D9 /* Pods */ = {
 			isa = PBXGroup;
 			children = (
-				40EA52CC9120CBCDB1A86EFB /* Pods-DashboardEarth.debug.xcconfig */,
-				C0A69C9AEA90DD2DDC986D5C /* Pods-DashboardEarth.release.xcconfig */,
+				DE306A9C6DA9B7DECA5DED4F /* Pods-DashboardEarth.debug.xcconfig */,
+				8435A0C0EDCEB8BD30D8A24E /* Pods-DashboardEarth.release.xcconfig */,
+				675836F13588E08EE31636CD /* Pods-NotificationServiceExtension.debug.xcconfig */,
+				1C93A47BE0B2FA651CF763DB /* Pods-NotificationServiceExtension.release.xcconfig */,
 			);
 			path = Pods;
 			sourceTree = "<group>";
@@ -197,6 +264,18 @@
 			name = ExpoModulesProviders;
 			sourceTree = "<group>";
 		};
+		EF9F9F6F2B33C5FC00758A20 /* NotificationServiceExtension */ = {
+			isa = PBXGroup;
+			children = (
+				EF9F9F722B33C5FC00758A20 /* Info.plist */,
+				EF31EE672B34A8F30098754F /* NotificationService.h */,
+				EF31EE682B34A9080098754F /* NotificationService.m */,
+				EF31EE6A2B34A9470098754F /* NotificationServicePushHandler.swift */,
+				EFD4A3442B34DDAE007B11DA /* NotificationServiceExtension-Bridging-Header.h */,
+			);
+			path = NotificationServiceExtension;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -204,23 +283,43 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "DashboardEarth" */;
 			buildPhases = (
-				EBE403170C5674FBC8711BD6 /* [CP] Check Pods Manifest.lock */,
+				B2A7B64FE6677C1666A6953A /* [CP] Check Pods Manifest.lock */,
 				FD10A7F022414F080027D42C /* Start Packager */,
 				13B07F871A680F5B00A75B9A /* Sources */,
 				13B07F8C1A680F5B00A75B9A /* Frameworks */,
 				13B07F8E1A680F5B00A75B9A /* Resources */,
 				00DD1BFF1BD5951E006B06BC /* Bundle React Native code and images */,
-				CC5DAA64BC1A2F82FEC35018 /* [CP] Embed Pods Frameworks */,
-				42A4556E2B3D1E04CFECA538 /* [CP] Copy Pods Resources */,
+				EF9F9F762B33C5FC00758A20 /* Embed Foundation Extensions */,
+				6064D71E4FB4D5401E524EBE /* [CP] Embed Pods Frameworks */,
+				DFF25E21F4FCEFBF22A63624 /* [CP] Copy Pods Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				EF9F9F742B33C5FC00758A20 /* PBXTargetDependency */,
 			);
 			name = DashboardEarth;
 			productName = DashboardEarth;
 			productReference = 13B07F961A680F5B00A75B9A /* DashboardEarth.app */;
 			productType = "com.apple.product-type.application";
+		};
+		EF9F9F6D2B33C5FC00758A20 /* NotificationServiceExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = EF9F9F792B33C5FC00758A20 /* Build configuration list for PBXNativeTarget "NotificationServiceExtension" */;
+			buildPhases = (
+				86E0199C93341406D079CE0F /* [CP] Check Pods Manifest.lock */,
+				EF9F9F6A2B33C5FC00758A20 /* Sources */,
+				EF9F9F6B2B33C5FC00758A20 /* Frameworks */,
+				EF9F9F6C2B33C5FC00758A20 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = NotificationServiceExtension;
+			productName = NotificationServiceExtension;
+			productReference = EF9F9F6E2B33C5FC00758A20 /* NotificationServiceExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -228,10 +327,14 @@
 		83CBB9F71A601CBA00E9B192 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
+				LastSwiftUpdateCheck = 1510;
 				LastUpgradeCheck = 1340;
 				TargetAttributes = {
 					13B07F861A680F5B00A75B9A = {
 						LastSwiftMigration = 1250;
+					};
+					EF9F9F6D2B33C5FC00758A20 = {
+						CreatedOnToolsVersion = 15.1;
 					};
 				};
 			};
@@ -249,6 +352,7 @@
 			projectRoot = "";
 			targets = (
 				13B07F861A680F5B00A75B9A /* DashboardEarth */,
+				EF9F9F6D2B33C5FC00758A20 /* NotificationServiceExtension */,
 			);
 		};
 /* End PBXProject section */
@@ -272,6 +376,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		EF9F9F6C2B33C5FC00758A20 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
@@ -289,31 +400,7 @@
 			shellPath = /bin/sh;
 			shellScript = "export NODE_BINARY=/usr/local/bin/node\n\n# The project root by default is one level up from the ios directory\nexport PROJECT_ROOT=\"$PROJECT_DIR\"/..\n\n`node --print \"require('path').dirname(require.resolve('react-native/package.json')) + '/scripts/react-native-xcode.sh'\"`\n";
 		};
-		42A4556E2B3D1E04CFECA538 /* [CP] Copy Pods Resources */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-DashboardEarth/Pods-DashboardEarth-resources.sh",
-				"${PODS_CONFIGURATION_BUILD_DIR}/EXConstants/EXConstants.bundle",
-				"${PODS_CONFIGURATION_BUILD_DIR}/EXUpdates/EXUpdates.bundle",
-				"${PODS_CONFIGURATION_BUILD_DIR}/GoogleSignIn/GoogleSignIn.bundle",
-				"${PODS_CONFIGURATION_BUILD_DIR}/React-Core/AccessibilityResources.bundle",
-			);
-			name = "[CP] Copy Pods Resources";
-			outputPaths = (
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/EXConstants.bundle",
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/EXUpdates.bundle",
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GoogleSignIn.bundle",
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/AccessibilityResources.bundle",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-DashboardEarth/Pods-DashboardEarth-resources.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		CC5DAA64BC1A2F82FEC35018 /* [CP] Embed Pods Frameworks */ = {
+		6064D71E4FB4D5401E524EBE /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -343,7 +430,29 @@
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-DashboardEarth/Pods-DashboardEarth-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
-		EBE403170C5674FBC8711BD6 /* [CP] Check Pods Manifest.lock */ = {
+		86E0199C93341406D079CE0F /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-NotificationServiceExtension-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		B2A7B64FE6677C1666A6953A /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -363,6 +472,30 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		DFF25E21F4FCEFBF22A63624 /* [CP] Copy Pods Resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-DashboardEarth/Pods-DashboardEarth-resources.sh",
+				"${PODS_CONFIGURATION_BUILD_DIR}/EXConstants/EXConstants.bundle",
+				"${PODS_CONFIGURATION_BUILD_DIR}/EXUpdates/EXUpdates.bundle",
+				"${PODS_CONFIGURATION_BUILD_DIR}/GoogleSignIn/GoogleSignIn.bundle",
+				"${PODS_CONFIGURATION_BUILD_DIR}/React-Core/AccessibilityResources.bundle",
+			);
+			name = "[CP] Copy Pods Resources";
+			outputPaths = (
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/EXConstants.bundle",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/EXUpdates.bundle",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GoogleSignIn.bundle",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/AccessibilityResources.bundle",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-DashboardEarth/Pods-DashboardEarth-resources.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
 		FD10A7F022414F080027D42C /* Start Packager */ = {
@@ -392,20 +525,39 @@
 			buildActionMask = 2147483647;
 			files = (
 				B7A60F0E2AE9C7D300DD5953 /* MixpanelUtil.swift in Sources */,
+				EF31EE662B34A53A0098754F /* DashboardEarthPushNotificationsHandler.swift in Sources */,
 				13B07FC11A68108700A75B9A /* main.m in Sources */,
 				B18059E884C0ABDD17F3DC3D /* ExpoModulesProvider.swift in Sources */,
 				678AB10D39F94848B293DA66 /* noop-file.swift in Sources */,
-				B7A60F072AE8BEDB00DD5953 /* AppDelegate.m in Sources */,
+				B7A60F072AE8BEDB00DD5953 /* AppDelegate.mm in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EF9F9F6A2B33C5FC00758A20 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EF31EE692B34A9080098754F /* NotificationService.m in Sources */,
+				EF31EE6B2B34A9470098754F /* NotificationServicePushHandler.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		EF9F9F742B33C5FC00758A20 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = EF9F9F6D2B33C5FC00758A20 /* NotificationServiceExtension */;
+			targetProxy = EF9F9F732B33C5FC00758A20 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
 		13B07F941A680F5B00A75B9A /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 40EA52CC9120CBCDB1A86EFB /* Pods-DashboardEarth.debug.xcconfig */;
+			baseConfigurationReference = DE306A9C6DA9B7DECA5DED4F /* Pods-DashboardEarth.debug.xcconfig */;
 			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = DashboardEarth/DashboardEarth.entitlements;
@@ -418,7 +570,7 @@
 					"FB_SONARKIT_ENABLED=1",
 				);
 				INFOPLIST_FILE = DashboardEarth/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 13.2;
+				IPHONEOS_DEPLOYMENT_TARGET = 14;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -431,7 +583,7 @@
 				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_DEBUG";
 				PRODUCT_BUNDLE_IDENTIFIER = com.dbe.dashboardearth;
 				PRODUCT_NAME = DashboardEarth;
-				SWIFT_OBJC_BRIDGING_HEADER = "";
+				SWIFT_OBJC_BRIDGING_HEADER = "DashboardEarth/DashboardEarth-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
@@ -441,8 +593,9 @@
 		};
 		13B07F951A680F5B00A75B9A /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = C0A69C9AEA90DD2DDC986D5C /* Pods-DashboardEarth.release.xcconfig */;
+			baseConfigurationReference = 8435A0C0EDCEB8BD30D8A24E /* Pods-DashboardEarth.release.xcconfig */;
 			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = DashboardEarth/DashboardEarth.entitlements;
@@ -451,7 +604,7 @@
 				DEVELOPMENT_TEAM = C3R32795K7;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = DashboardEarth/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 13.2;
+				IPHONEOS_DEPLOYMENT_TARGET = 14;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -465,7 +618,7 @@
 				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_RELEASE";
 				PRODUCT_BUNDLE_IDENTIFIER = com.dbe.dashboardearth;
 				PRODUCT_NAME = DashboardEarth;
-				SWIFT_OBJC_BRIDGING_HEADER = "";
+				SWIFT_OBJC_BRIDGING_HEADER = "DashboardEarth/DashboardEarth-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
 				VERSIONING_SYSTEM = "apple-generic";
@@ -590,6 +743,94 @@
 			};
 			name = Release;
 		};
+		EF9F9F772B33C5FC00758A20 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 675836F13588E08EE31636CD /* Pods-NotificationServiceExtension.debug.xcconfig */;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = C3R32795K7;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = NotificationServiceExtension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = NotificationServiceExtension;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 14;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_DEBUG";
+				PRODUCT_BUNDLE_IDENTIFIER = com.dbe.dashboardearth.NotificationServiceExtension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "NotificationServiceExtension/NotificationServiceExtension-Bridging-Header.h";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		EF9F9F782B33C5FC00758A20 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 1C93A47BE0B2FA651CF763DB /* Pods-NotificationServiceExtension.release.xcconfig */;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = C3R32795K7;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = NotificationServiceExtension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = NotificationServiceExtension;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 14;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				MTL_FAST_MATH = YES;
+				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_RELEASE";
+				PRODUCT_BUNDLE_IDENTIFIER = com.dbe.dashboardearth.NotificationServiceExtension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "NotificationServiceExtension/NotificationServiceExtension-Bridging-Header.h";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -607,6 +848,15 @@
 			buildConfigurations = (
 				83CBBA201A601CBA00E9B192 /* Debug */,
 				83CBBA211A601CBA00E9B192 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		EF9F9F792B33C5FC00758A20 /* Build configuration list for PBXNativeTarget "NotificationServiceExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EF9F9F772B33C5FC00758A20 /* Debug */,
+				EF9F9F782B33C5FC00758A20 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

@@ -109,14 +109,18 @@ const RootNavigator = () => {
     (async () => {
       const userId: any = await storageService.getUserId();
       if (newState === "active") {
-        Segment?.cio?.track(userId, { name: "session_started" });
+        if (userId) {
+          Segment?.cio?.track(userId, { name: "session_started" });
+        }
         analytics.track("session_started");
         const eventName = "af_session_started";
         const eventValues = {};
         AppsFlyer(eventName, eventValues);
         callBranchWithoutVariable("session_started");
       } else if (newState === "background") {
-        Segment?.cio?.track(userId, { name: "session_ended" });
+        if (userId) {
+          Segment?.cio?.track(userId, { name: "session_ended" });
+        }
         analytics.track("session_ended");
       }
     })();

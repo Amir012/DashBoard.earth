@@ -65,8 +65,6 @@ export default {
       // A Branch link was opened
       const url = params.link;
 
-      console.log(`Linked to ${url} from Branch ${params?.["~referring_link"]}`)
-
       listener(url);
     });
 

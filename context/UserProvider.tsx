@@ -12,7 +12,6 @@ import { AppState } from "react-native";
 import React from "react";
 import { CURRENT_USER_NEIGHBORHOOD } from "modules/Program/queries";
 import { Neighborhood } from "types/userTypes";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useRecoilValue, useSetRecoilState } from "recoil";
 import { LocationTypeData } from "services/state";
 import { GET_TOTAL_ACTION_WEEKS } from "modules/Objects";
