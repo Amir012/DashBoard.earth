@@ -73,6 +73,8 @@ import { analytics, analyticsService } from "services/analytics";
 import { useUserSettings } from "context/UserProvider";
 import { callBranchWithoutVariable } from "utils/Branch";
 import CustomHeader from "./Component/HeaderComponent";
+import { DashboardLogo } from "screens/OnboardingScreens/components/Dashboard-logo";
+import { OnboardingBackground } from "screens/OnboardingScreens/components/OnboardingBackground";
 interface Props {
   navigation: any;
   route: any;
@@ -793,17 +795,10 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
         }}
         imageSource={require("../../assets/images/ProgressBar_4.png")}
       />
-      <ScrollView>
-        <View style={styles.logoContainer}>
-          <Image
-            source={require("../../assets/images/SignUp.gif")}
-            resizeMode={"contain"}
-            style={{ height: 184, width: 184 }}
-          />
-        </View>
-        <Text style={styles.SignUp_Heading}>
-          {LanguageTranslation("CREATE_AN_ACCOUNT_HEADER", language) ||
-            "Create an account to see your impact an earn rewards"}
+      <ScrollView style={{flexGrow:1,zIndex:1}}>
+        <DashboardLogo LogoStyle={styles.logo}/>
+        <Text style={styles.SignUp_Heading} numberOfLines={1}>
+          {LanguageTranslation("CREATE_AN_ACCOUNT_HEADER", language)||"Create an account"}
         </Text>
         {googleLoading ? (
           <CustomeLoadingButton
@@ -885,7 +880,9 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
             </Text>
           </TouchableOpacity>
         </View>
-        <View style={styles.termsCondition_view}>
+       
+      </ScrollView>
+      <View style={styles.termsCondition_view}>
           <View style={styles.termsCondition_sub_view}>
             <View style={{ flexDirection: "row" }}>
               <Text style={styles.LaSignupTermText1}>
@@ -911,7 +908,7 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
             </View>
           </View>
         </View>
-      </ScrollView>
+      <OnboardingBackground/>
     </View>
   );
 };
