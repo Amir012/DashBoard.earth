@@ -20,6 +20,7 @@ import { ADD_USER_TO_PROGRAM, GET_USER_JOINED_TRACKS } from "modules/Program";
 import { storageService } from "services/storage";
 import MarkDown from "components/MarkDown";
 import CustomHeader from "../Component/HeaderComponent";
+import { PrimaryButton } from "screens/OnboardingScreens/components/PrimaryButton";
 interface Props {
   navigation: any;
   route: any;
@@ -132,7 +133,7 @@ const YesForkScreen_3: React.FC<Props> = ({ navigation }) => {
         }}
         imageSource={require("../../../assets/images/ProgressBar_3.png")}
       />
-      <ScrollView style={styles.main_container_fork3}>
+      <ScrollView style={styles.main_container_fork3} showsVerticalScrollIndicator={false}>
         <View style={styles.text_main_container}>
           <Image
             style={styles.ForkImage}
@@ -230,12 +231,8 @@ const YesForkScreen_3: React.FC<Props> = ({ navigation }) => {
           ) : null}
         </View>
         <View style={[styles.Button_conatiner, { marginTop: 20 }]}></View>
-        <View style={styles.Next_button_fork3}>
-          <TouchableOpacity style={styles.next_Icon} onPress={handleNext}>
-            <NextIcon />
-          </TouchableOpacity>
-        </View>
       </ScrollView>
+      <PrimaryButton svg={true} onPress={handleNext} />
     </View>
   );
 };

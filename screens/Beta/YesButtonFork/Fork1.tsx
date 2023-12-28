@@ -1,14 +1,12 @@
 import { Image, ScrollView, Text, View } from "react-native";
 import React from "react";
-import { TouchableOpacity } from "react-native-gesture-handler";
 import { styles } from "../styles";
 import { LanguageTranslation } from "utils/LanguageData";
 import { useRecoilValue } from "recoil";
 import { LanguageData, LoggedInUserId } from "services/state";
-import NextIcon from "../../../assets/svg/NextIcon.svg";
 import { analyticsService } from "services/analytics";
 import CustomHeader from "../Component/HeaderComponent";
-import MarkDown from "components/MarkDown";
+import { PrimaryButton } from "screens/OnboardingScreens/components/PrimaryButton";
 interface Props {
   navigation: any;
   route: any;
@@ -67,12 +65,9 @@ const YesForkScreen_1: React.FC<Props> = ({ navigation, route }) => {
           </Text>
         </View>
         <View style={styles.Button_conatiner}></View>
-        <View style={styles.Next_button_fork3}>
-          <TouchableOpacity style={styles.next_Icon} onPress={handleNext}>
-            <NextIcon />
-          </TouchableOpacity>
-        </View>
+      
       </ScrollView>
+      <PrimaryButton svg={true} onPress={handleNext} />
     </View>
   );
 };
