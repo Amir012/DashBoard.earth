@@ -1,11 +1,10 @@
 import React, { useState, useCallback } from "react";
-import { View, Text, Alert } from "react-native";
+import { View, Text, Alert, TextInput } from "react-native";
 import { styles } from "./styles";
 import { useRecoilValue } from "recoil";
 import { LanguageData, UserInfo } from "services/state";
 import { LanguageTranslation } from "utils/LanguageData";
 import CustomBackButton from "screens/youScreen/components/CustomBackButton";
-import Input from "components/Input";
 import Button from "components/Button";
 import { isEmailValid } from "screens/Auth/helpers";
 import { useMutation } from "@apollo/client";
@@ -13,6 +12,8 @@ import { FORGOT_PASWORD, LoginResponse } from "modules/Auth";
 import LoadingButton from "components/LoadinButton";
 import { apiClient2 } from "services/api";
 import { SafeAreaView } from "react-native-safe-area-context";
+import RegularText from "components/RegularText";
+import Typography from "constants/Typography";
 
 interface Props {
   navigation: any;
@@ -55,7 +56,7 @@ const ResetPasswordScreen: React.FC<Props> = ({ navigation }) => {
       <CustomBackButton
         onPress={handleBackNavigation}
         onPressSetting={handleBackNavigation}
-    />
+      />
       <View
         style={{
           alignItems: "center",
@@ -70,7 +71,7 @@ const ResetPasswordScreen: React.FC<Props> = ({ navigation }) => {
           {LanguageTranslation("RESET_YOUR_PASSWORD_TEXT", language)}
         </Text>
       </View>
-      <View style={{paddingHorizontal: 25, paddingTop: 10}}>
+      <View style={{ paddingHorizontal: 25, paddingTop: 10 }}>
         <Text
           style={{
             fontFamily: "gilroy-extrabold",
@@ -82,19 +83,40 @@ const ResetPasswordScreen: React.FC<Props> = ({ navigation }) => {
         >
           {LanguageTranslation("ENTER_EMAIL", language)}
         </Text>
-        <Input
-          error={emailError}
-          colorProp={"#989C9C"}
-          value={email}
-          onChangeText={setEmail}
-          autoFocus
-          returnKeyType="next"
-          textContentType="emailAddress"
-          keyboardType="email-address"
-          autoCapitalize="none"
-          textColorProp={"#525D5C"}
-          inputStyle={{ backgroundColor: '#FFF'}}
-        />
+        <View style={{width: '100%', paddingTop: 15}}>
+          <TextInput
+            value={email}
+            returnKeyType="next"
+            textContentType="emailAddress"
+            keyboardType="email-address"
+            autoCapitalize="none"
+            style={{
+              color: '#525D5C',
+              fontFamily: 'gilroy-medium',
+              fontSize: 16,
+              fontWeight: '500',
+              lineHeight: 17,
+              borderWidth: 1,
+              borderRadius: 8,
+              height: 48,
+              padding: 15,
+              borderColor: 'rgba(37, 56, 55, 0.30)',
+            }}
+            onChangeText={setEmail}
+          />
+          {emailError && (
+            <View style={{marginTop: 8}}>
+              <RegularText
+                style={[{
+                  color: "red",
+                  marginLeft: 15,
+                }, Typography.Bodyregular]}
+              >
+                {emailError || "Email is not valid"}
+              </RegularText>
+            </View>
+          )}
+        </View>
       </View>
       {loading ? (
         <LoadingButton containerStyle={styles.loadingBtn} />
