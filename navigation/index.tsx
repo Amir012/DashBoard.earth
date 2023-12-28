@@ -85,6 +85,9 @@ import CompostSwap from "screens/Beta/CompostHomeScreen/CompostHomeSwap";
 import Learn from "screens/Beta/Learn/Learn";
 import DashboardNavigator from "./tabs/dashboard";
 import ActionCompleted from "../screens/Action/ActionCompleted";
+import { OnboardingSecondScreen } from "screens/OnboardingScreens/OnBoardingSecondScreen/OnboardingSecondScreen";
+import { OnboardingThirdScreen } from "screens/OnboardingScreens/OnboardingThirdScreen/OnboardingThirdScreen";
+import { OnboardingForthScreen } from "screens/OnboardingScreens/OnboardingForthScreen/OnboardingForthScreen";
 
 const Stack = createStackNavigator();
 
@@ -421,6 +424,30 @@ const RootNavigator = () => {
       <Stack.Screen
         name="Onboarding1"
         component={OnboardingFirstScreen}
+        options={{
+          gestureEnabled: false,
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="Onboarding2"
+        component={OnboardingSecondScreen}
+        options={{
+          gestureEnabled: false,
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="Onboarding3"
+        component={OnboardingThirdScreen}
+        options={{
+          gestureEnabled: false,
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="Onboarding4"
+        component={OnboardingForthScreen}
         options={{
           gestureEnabled: false,
           headerShown: false,
