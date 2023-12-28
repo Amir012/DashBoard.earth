@@ -7,14 +7,21 @@ export const styles = StyleSheet.create({
     ...Typography.gilroy_semibold_32_384,
     color:Colors.primaryGround900,
     paddingVertical:"1%",
+
+  },
+  container:{
+    marginTop:40,
+    paddingHorizontal:37,
+    zIndex:1,
   },
   LogoDefault: {
-    marginTop: Platform.OS === "ios" ? "7%" : "7%",
+    marginTop: Platform.OS === "ios" ? "5%" : "7%",
     height: 80,
     width: 80,
     justifyContent: "center",
     alignSelf: "center",
   },
+  scrollview:{flexGrow:1,marginBottom:30,zIndex:1},
   
 });
 

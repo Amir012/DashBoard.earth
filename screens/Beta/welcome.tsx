@@ -98,7 +98,7 @@ const BetaWelcomeScreen: React.FC<Props> = ({ navigation }) => {
           resizeMode="contain"
         />
         <View style={styles.textView}>
-          <Text style={stylxes.beta_welcome_header_2}>
+          <Text style={styles.beta_welcome_header_2}>
             {LanguageTranslation("COMPOST_INTRO_HEADER", language) ||
               "Log your compost and earn rewards!"}
           </Text>

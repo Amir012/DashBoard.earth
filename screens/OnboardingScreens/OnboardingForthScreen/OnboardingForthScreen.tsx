@@ -1,4 +1,4 @@
-import { ScrollView, View } from "react-native";
+import { View } from "react-native";
 import React from "react";
 import { styles } from "./styles";
 import { LanguageTranslation } from "utils/LanguageData";
@@ -9,6 +9,7 @@ import { OnboardingBackground } from "../components/OnboardingBackground";
 import OnboardingHeading from "../components/OnboardingHeading";
 import { PrimaryButton } from "../components/PrimaryButton";
 import { DashboardLogo } from "../components/Dashboard-logo";
+import { ScrollView } from "react-native-gesture-handler";
 interface Props {
   navigation: any;
 }
@@ -18,24 +19,27 @@ const OnboardingForthScreen: React.FC<Props> = ({ navigation }) => {
     navigation.navigate("BetaSocialSignUp");
   };
   return (
-    <View style={styles.main_conatiner_Fork_1}>
+    <View style={styles.main_conatiner_Fork_1} bounce={false}>
       <CustomHeader
         imageSource={require("../../../assets/images/ProgressBar_3.png")}
       />
-      <ScrollView style={{ flexGrow: 1 }} bounces>
+      <ScrollView style={{ flexGrow: 1, zIndex: 1 }} bounces={false}>
         <DashboardLogo LogoStyle={styles.LogoDefault} />
         <OnboardingHeading
-          container_style={styles.text_Container}
           des_style={styles.Description}
-          description={
-            LanguageTranslation("ONBOARDING_SCREEN_3_BODY_1", language)}
+          description={LanguageTranslation(
+            "ONBOARDING_SCREEN_3_BODY_1",
+            language
+          )}
           des_line={5}
         />
         <OnboardingHeading
-          container_style={styles.text_Container_1}
+          container_style={{marginTop:20,paddingHorizontal:37}}
           des_style={styles.Description}
-          description={
-            LanguageTranslation("ONBOARDING_VENN_DIAGRAM_HEADER", language)}
+          description={LanguageTranslation(
+            "ONBOARDING_VENN_DIAGRAM_HEADER",
+            language
+          )}
           des_line={2}
         />
       </ScrollView>

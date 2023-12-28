@@ -9,11 +9,11 @@ export const styles = StyleSheet.create({
     paddingVertical:"1%",
   },
   text_Container:{
-    marginTop:88,
+    marginTop:Platform?.OS==="ios"?80:40,
     paddingHorizontal:37,
   },
   text_Container_1:{
-    marginTop:40,
+    marginTop:Platform?.OS==="ios"?40:10,
     paddingHorizontal:37,
   },
   LogoDefault: {
