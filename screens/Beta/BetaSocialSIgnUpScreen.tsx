@@ -97,7 +97,6 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
-  const nonCompostFlow = useRecoilValue(NonCompostFlow);
   const setCompostTrackData = useSetRecoilState(compostTrackData);
   const [defaultLanguage, setDefaultLanguage] = useState();
   const locationTypeData = useRecoilValue(LocationTypeData);
@@ -105,9 +104,6 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
   const setUserIdRecoil = useSetRecoilState(LoggedInUserId);
   const [createUserLocation] = useMutation(CREATE_USER_LOCATION);
   const setPartnerTrackAvaiable = useSetRecoilState(partnerTrackAvaiable);
-  const setCompostTrack = useSetRecoilState(compostTrackExist);
-  const [createUserMembershipForComposttrack] =
-    useMutation(ADD_USER_TO_PROGRAM);
   const setUserSavedLocationWithBound = useSetRecoilState(
     UserSavedLocationWithBound
   );
@@ -363,33 +359,6 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
     }
   };
 
-  const createTrackMembership = (trackId: any) => {
-    createUserMembershipForComposttrack({
-      variables: {
-        trackId,
-        userId: userId,
-        joinedAt: new Date(),
-      },
-      refetchQueries: [GET_USER_JOINED_TRACKS],
-    }).then((response: any) => {
-      analyticsService.setMixpanelUserProfile({
-        enrolled_in_MVP: true,
-      });
-      analyticsService.setCioUserProfile(userId, {
-        enrolled_in_MVP: true,
-        email: email,
-      });
-      analyticsService.track({
-        event: "enrolled_in_MVP",
-        userId,
-      });
-      setCompostTrack(true);
-      navigation.reset({
-        index: 0,
-        routes: [{ name: "CompostRoot" }],
-      });
-    });
-  };
 
   const reloadingFalse = () => {
     setGoogleLoading(false);
@@ -485,19 +454,15 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
         );
         await storageService.setCompostMVP("true");
         if (!idExist) {
-          if (nonCompostFlow) {
-            setCompostTrack(false);
-            navigation.navigate("CompostRoot", {
-              screen: "Explore",
-            });
-          } else {
-            createTrackMembership(compostTrack?.tracks?.nodes[0]?.id);
-          }
-        } else {
-          setCompostTrack(true);
-          navigation.replace("CompostRoot", {
-            screen: "Track",
+          navigation.reset({
+            index: 0,
+            routes: [{ name: "BetaWelcomeScreen" }],
           });
+      } else {
+          navigation.reset({
+          index: 0,
+          routes: [{ name: "CompostRoot" }],
+        });
         }
       }
       reloadingFalse();

@@ -126,7 +126,7 @@ const BetaWelcomeScreen: React.FC<Props> = ({ navigation }) => {
             </View>
           </View>
         ))}
-        <View style={{ marginBottom: 100 }}></View>
+        <View style={{ marginBottom: 50 }}></View>
         <TouchableOpacity
           style={styles.Climate_button}
           onPress={handleGetStarted}
