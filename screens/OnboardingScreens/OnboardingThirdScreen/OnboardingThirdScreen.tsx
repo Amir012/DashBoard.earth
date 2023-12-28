@@ -22,7 +22,7 @@ const OnboardingThirdScreen: React.FC<Props> = ({ navigation }) => {
       <CustomHeader
         imageSource={require("../../../assets/images/VariableProgressBar_2.png")}
       />
-      <ScrollView>
+      <ScrollView style={styles.scrollview}>
       <DashboardLogo LogoStyle={styles.LogoDefault} />
         <OnboardingHeading
         des_style={styles.Description}
@@ -33,6 +33,7 @@ const OnboardingThirdScreen: React.FC<Props> = ({ navigation }) => {
           des_line={4}
         />
         <OnboardingHeading
+        container_style={styles.container}
         des_style={styles.Description}
           description={
             LanguageTranslation("ONBOARDING_VENN_DIAGRAM_HEADER", language) ||

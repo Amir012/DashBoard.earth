@@ -2,6 +2,7 @@ import Colors from 'constants/Colors';
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import Typography from 'constants/Typography';
+import { Platform } from 'react-native';
 interface Props {
   title:String;
   description:String;
@@ -24,8 +25,9 @@ const OnboardingHeading = ({ title, description, des_style,container_style,title
 };
 const styles = StyleSheet.create({
   text_Container:{
-    marginTop:'15%',
+    marginTop:Platform.OS==="ios"?'15%':'3%',
     paddingHorizontal:37,
+    zIndex:1,
   },
   Welcome_heading:{
     ...Typography.giloryBold_55_line60,

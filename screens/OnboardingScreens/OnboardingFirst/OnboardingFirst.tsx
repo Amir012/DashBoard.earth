@@ -30,6 +30,9 @@ const OnboardingFirst = ({ navigation }: Props) => {
     });
     navigation.navigate("OnboardingCityScreen", { key: "NonLA" });
   };
+  const handleSignIn=()=>{
+      navigation.navigate("CompostSignInScreen");
+  }
   return (
     <View style={styles.main_container}>
       <DashboardLogo />
@@ -48,9 +51,7 @@ const OnboardingFirst = ({ navigation }: Props) => {
         />
       </View>
       <LinkPrimaryButton
-        onPress={() => {
-          navigation.navigate("BetaSocialSignUp");
-        }}
+        onPress={handleSignIn}
         text={LanguageTranslation("ENTRY_LOG_IN", language)}
         first_text={LanguageTranslation(
           "ENTRY_ALREADY_HAVE_AN_ACCOUNT",
@@ -79,7 +80,7 @@ const styles = StyleSheet.create({
     marginTop: "4%",
   },
   text_Container: {
-    marginTop: "15%",
+    marginTop:Platform?.OS==="ios"?"13%":'3%',
     paddingHorizontal: 39,
   },
   Welcome_heading: {
