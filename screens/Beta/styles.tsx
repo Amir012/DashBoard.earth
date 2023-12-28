@@ -23,7 +23,7 @@ export const styles = StyleSheet.create({
   Button_conatiner: { height: 80, backgroundColor: "transparent" },
   LaSignupTitle: {
     paddingHorizontal: 25,
-    paddingTop: 50,
+    paddingTop: 15,
     paddingBottom: 15,
     ...Typography.HomeScreen_heading,
     color: Colors.primaryGround900,
@@ -514,7 +514,7 @@ export const styles = StyleSheet.create({
     flexDirection: "row",
   },
   welcome_compost_header: {
-    paddingTop: Platform.OS === "ios" ? "15%" : "15%",
+    paddingTop: Platform.OS === "ios" ? "15%" : "12%",
     width: "100%",
     paddingHorizontal: 18,
     paddingBottom: "3%",
@@ -528,8 +528,8 @@ export const styles = StyleSheet.create({
     alignSelf: "center",
   },
   textView: {
-    marginTop: 19,
-    paddingHorizontal: 20,
+    marginTop: 29,
+    paddingHorizontal: 24,
     marginBottom: 22,
   },
   beta_welcome_header: {
@@ -555,6 +555,21 @@ export const styles = StyleSheet.create({
     color: Colors.primaryGround900,
     justifyContent: "center",
   },
+  explore_climate:{
+    ...Typography.giloryMed_16_line22,
+    color:Colors.primaryGround900,
+    textDecorationLine:'underline',
+  },
+  climate_view:{
+    marginTop:11,
+    alignItems:'center'
+  },
+  description_container:{
+    flexDirection: "row",
+    alignItems: "center",
+    paddingHorizontal: 27,
+    paddingVertical: 21,
+  }
 });
 
 export const verticalOffset = Platform.OS === "android" ? -150 : -225;

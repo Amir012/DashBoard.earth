@@ -1,4 +1,11 @@
-import { Image, ScrollView, Text, View, TouchableOpacity } from "react-native";
+import {
+  Image,
+  ScrollView,
+  Text,
+  View,
+  TouchableOpacity,
+  Platform,
+} from "react-native";
 import React, { useEffect } from "react";
 import * as Localization from "expo-localization";
 import { styles } from "./styles";
@@ -8,10 +15,9 @@ import { useRecoilValue } from "recoil";
 import { LanguageData, LoggedInUserId } from "services/state";
 import { LinearGradient } from "expo-linear-gradient";
 import Colors from "constants/Colors";
-import {  analyticsService } from "services/analytics";
+import { analyticsService } from "services/analytics";
 import { storageService } from "services/storage";
 
-import CustomHeader from "./Component/HeaderComponent";
 interface Props {
   navigation: any;
 }
@@ -22,25 +28,25 @@ const BetaWelcomeScreen: React.FC<Props> = ({ navigation }) => {
   const dictionary = [
     {
       index: 1,
-      image: require("../../assets/images/Check.png"),
-      description: "WELCOME_LIST_1",
+      image: require("../../assets/images/SketchLogo.png"),
+      description: "COMPOST_INTRO_BULLET_1",
     },
     {
       index: 2,
       image: require("../../assets/images/SketchLogo.png"),
-      description: "WELCOME_LIST_2",
+      description: "COMPOST_INTRO_BULLET_2",
     },
     {
       index: 3,
-      image: require("../../assets/images/Leaf.png"),
-      description: "WELCOME_LIST_3",
-    },
-    {
-      index: 4,
-      image: require("../../assets/images/Wrench.png"),
-      description: "WELCOME_LIST_4",
+      image: require("../../assets/images/SketchLogo.png"),
+      description: "COMPOST_INTRO_BULLET_3",
     },
   ];
+  const handleClimateNavigation = () => {
+    navigation.replace("CompostRoot", {
+      screen: "Explore",
+    });
+  };
   useEffect(() => {
     let isMounted = true;
     AsyncStorage.getItem("Language").then(async (data) => {
@@ -72,20 +78,19 @@ const BetaWelcomeScreen: React.FC<Props> = ({ navigation }) => {
   const handleGetStarted = async () => {
     await storageService.setClimateInterest(JSON.stringify(["SURPRISE"]));
     analyticsService.track({
-      event: "MVP_welcome_screen_CTA_clicked",
+      event: "clicked_MVP_from_track_tab_onboarding",
       userId: loggedInUserId,
     });
     navigation.navigate("Fork");
   };
 
   return (
-    <View style={styles.main_conatiner_Fork_1}>
-      <CustomHeader
-        onPressBack={() => {
-          navigation.goBack();
-        }}
-        imageSource={require("../../assets/images/CompostProgressBar.png")}
-      />
+    <View
+      style={[
+        styles.main_conatiner_Fork_1,
+        { paddingTop: Platform.OS === "ios" ? "15%" : "15%" },
+      ]}
+    >
       <ScrollView>
         <Image
           source={require("../../assets/images/DustBin.gif")}
@@ -93,22 +98,15 @@ const BetaWelcomeScreen: React.FC<Props> = ({ navigation }) => {
           resizeMode="contain"
         />
         <View style={styles.textView}>
-          <Text style={styles.beta_welcome_header}>
-            {LanguageTranslation("WELCOME_HEADER", language)}
-          </Text>
-          <Text style={styles.beta_welcome_header_2}>
-            {LanguageTranslation("WELCOME_HEADER_DESCRIPTION", language)}
+          <Text style={stylxes.beta_welcome_header_2}>
+            {LanguageTranslation("COMPOST_INTRO_HEADER", language) ||
+              "Log your compost and earn rewards!"}
           </Text>
         </View>
         {dictionary?.map((item) => (
           <View
             key={item?.index}
-            style={{
-              flexDirection: "row",
-              alignItems: "center",
-              paddingHorizontal: 18,
-              paddingVertical: 10,
-            }}
+            style={styles.description_container}
           >
             <LinearGradient
               style={styles.button_getStaeted}
@@ -128,20 +126,27 @@ const BetaWelcomeScreen: React.FC<Props> = ({ navigation }) => {
             </View>
           </View>
         ))}
-        <View style={{marginBottom:80}}></View>
+        <View style={{ marginBottom: 100 }}></View>
+        <TouchableOpacity
+          style={styles.Climate_button}
+          onPress={handleGetStarted}
+        >
+          <Text style={styles.getStarted_text_beta}>
+            {LanguageTranslation("COMPOST_INTRO_CTA", language) ||
+              "Get started"}
+          </Text>
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={styles.climate_view}
+          onPress={handleClimateNavigation}
+        >
+          <Text style={styles.explore_climate}>
+            {LanguageTranslation("COMPOST_INTRO_OTHER_ACTIONS", language) ||
+              "Explore other climate actions"}
+          </Text>
+        </TouchableOpacity>
       </ScrollView>
-        <View style={styles.get_started}>
-          <TouchableOpacity
-            style={styles.Climate_button}
-            onPress={handleGetStarted}
-          >
-            <Text style={styles.getStarted_text_beta}>
-              {LanguageTranslation("WELCOME_CTA", language)}
-            </Text>
-          </TouchableOpacity>
-        </View>
     </View>
   );
 };
-
 export default BetaWelcomeScreen;
