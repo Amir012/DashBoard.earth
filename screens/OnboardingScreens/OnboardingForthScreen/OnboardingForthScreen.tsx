@@ -10,12 +10,16 @@ import OnboardingHeading from "../components/OnboardingHeading";
 import { PrimaryButton } from "../components/PrimaryButton";
 import { DashboardLogo } from "../components/Dashboard-logo";
 import { ScrollView } from "react-native-gesture-handler";
+import { analyticsService } from "services/analytics";
 interface Props {
   navigation: any;
 }
 const OnboardingForthScreen: React.FC<Props> = ({ navigation }) => {
   const language = useRecoilValue(LanguageData);
   const handleNavigation = () => {
+    analyticsService.track({
+      event: "clicked_next_app_overview_screen",
+    });
     navigation.navigate("BetaSocialSignUp");
   };
   return (

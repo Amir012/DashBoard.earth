@@ -755,6 +755,10 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
         hide={closeCompostImpactModal}
         isVisible={meTabModal}
         onButtonPress={(value: any) => {
+          analyticsService.track({
+            event: "MVP_nice_work_modal_left",
+            userId: loggedInUserId,
+          });
           setCompostComplete(value);
           setMeTabModal(false);
           handleItemClick(0);

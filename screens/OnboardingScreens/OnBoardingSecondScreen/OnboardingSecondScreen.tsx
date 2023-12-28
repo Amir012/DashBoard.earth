@@ -5,12 +5,16 @@ import CustomHeader from "../../Beta/Component/HeaderComponent";
 import { OnboardingBackground } from "../components/OnboardingBackground";
 import { PrimaryButton } from "../components/PrimaryButton";
 import LottieView from "lottie-react-native";
+import { analyticsService } from "services/analytics";
 
 interface Props {
   navigation: any;
 }
 const OnboardingSecondScreen: React.FC<Props> = ({ navigation }) => {
   const handleNavigation = () => {
+    analyticsService.track({
+      event: "clicked_next_venn_diagram_screen",
+    });
     navigation.navigate("Onboarding3");
   };
   const [isButtonVisible, setButtonVisibility] = useState(false);
