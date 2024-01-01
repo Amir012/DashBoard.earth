@@ -4,9 +4,9 @@ import BackIcon from "../../../assets/svg/BackIconBeta.svg";
 import { styles } from "../styles";
 import { useNavigation } from "@react-navigation/native";
 interface Props {
-  onPressBack: any;
-  imageSource: any;
-  headerStyle: any;
+  onPressBack?: any;
+  imageSource?: any;
+  headerStyle?: any;
 }
 const CustomHeader: React.FC<Props> = ({ onPressBack, imageSource, headerStyle }) => {
   const navigation = useNavigation<any>();

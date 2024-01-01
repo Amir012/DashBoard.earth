@@ -23,7 +23,7 @@ const OnboardingForthScreen: React.FC<Props> = ({ navigation }) => {
     navigation.navigate("BetaSocialSignUp");
   };
   return (
-    <View style={styles.main_conatiner_Fork_1} bounce={false}>
+    <View style={styles.main_conatiner_Fork_1}>
       <CustomHeader
         imageSource={require("../../../assets/images/ProgressBar_3.png")}
       />

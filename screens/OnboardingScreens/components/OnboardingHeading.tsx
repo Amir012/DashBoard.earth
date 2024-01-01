@@ -4,12 +4,12 @@ import { View, Text, StyleSheet } from 'react-native';
 import Typography from 'constants/Typography';
 import { Platform } from 'react-native';
 interface Props {
-  title:String;
-  description:String;
-  des_style:any;
-  container_style:any;
-  title_style:any;
-  des_line:any;
+  title?:String;
+  description?:String;
+  des_style?:any;
+  container_style?:any;
+  title_style?:any;
+  des_line?:any;
 }
 const OnboardingHeading = ({ title, description, des_style,container_style,title_style,des_line }: Props) => {
   return (
