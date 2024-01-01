@@ -4,10 +4,10 @@ import NextIcon from "../../../assets/svg/NextIcon.svg";
 import Colors from "constants/Colors";
 
 interface PrimaryButtonProps {
-  title: string;
-  onPress: () => void;
-  buttonStyle: any;
-  svg: any;
+  title?: string;
+  onPress?: () => void;
+  buttonStyle?: any;
+  svg?: any;
 }
 
 const PrimaryButton = ({
