@@ -57,7 +57,7 @@ const NeighborhoodImage = ({ impact, userActionWeek }: {
         </Text>
       </View>
       {
-        loading ? <View style={{ width: imageSize, height: imageSize, top: 0, left: 0, position: 'absolute' }}>
+        loading ? <View style={{ width: imageSize, height: imageSize, top: 12, left: 0, position: 'absolute' }}>
           <ShadowLoader height={imageSize} width={imageSize} />
         </View> : null
       }
@@ -92,7 +92,7 @@ const NeighborhoodTab: React.FC<Props> = ({ userActionWeek = 0 }) => {
       userId: loggedInUserId,
     });
   };
-  return (
+    return (
     <View style={styles.container}>
       {userActionWeek !== undefined ? (
         <View>
