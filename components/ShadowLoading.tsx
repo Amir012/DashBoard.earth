@@ -18,7 +18,7 @@ const ShadowLoader: React.FC<Props> = ({ props, height, width }) => (
       foregroundColor="#FFFDF5"
       {...props}
     >
-      <Rect x="0" y="0" rx="7" ry="10" width="100%" height="100%" />
+      <Rect x="0" y="0" rx="17" ry="15" width="100%" height="100%" />
     </ContentLoader>
   </View>
 );
