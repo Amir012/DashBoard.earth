@@ -100,12 +100,12 @@ const ActionsProvider: React.FC<PropsWithChildren> = ({ children }) => {
             (dataTag: any) => dataTag === "event-action"
           );
           if (itemValue) {
-            const currentDate = moment(new Date()).format("YYYY/MM/DD");
+            const currentDate = moment(new Date()).startOf("day");
             const endDateEvent = moment(
               item?.action?.endDate,
               "YYYY/MM/DD"
-            ).format("YYYY/MM/DD");
-            if (currentDate <= endDateEvent) {
+            );
+            if (currentDate.isSameOrBefore(endDateEvent)) {
               eventArray.push({ ...item, tag: "event" });
             } else {
               actionsArray.push({ ...item, tag: "action" });

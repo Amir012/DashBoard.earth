@@ -607,19 +607,23 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
   };
 
   useEffect(() => {
-    if (compostTrack?.tracks?.nodes?.length > 0) {
-      let currentDate = moment(new Date()).format("MM/DD/YYYY");
-      const actionCompletionDate = moment(
-        compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.action
-          ?.userActions?.nodes[0]?.actionCompleteDate,
-        "MM/DD/YYYY"
-      ).format("MM/DD/YYYY");
+    const tracksCount = compostTrack?.tracks?.nodes?.length ?? 0;
+    if (tracksCount > 0) {
+      let currentDate = moment(new Date()).startOf("day");
+      const firstTrack = compostTrack?.tracks?.nodes?.[0];
+      const firstTrackAction = firstTrack?.trackActions?.nodes?.[0];
+      const firstTrackActionUserAction = firstTrackAction?.action?.userActions?.nodes?.[0];
+
+      let actionCompletionDate = undefined;
+
+      if (firstTrackActionUserAction?.actionCompleteDate) {
+        actionCompletionDate = moment(firstTrackActionUserAction?.actionCompleteDate,
+          "MM/DD/YYYY"
+        );
+      }
+
       setCompostComplete(true);
-      if (
-        actionCompletionDate < currentDate ||
-        compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.action
-          ?.userActions?.nodes[0]?.actionCompleteDate === undefined
-      ) {
+      if (actionCompletionDate === undefined || actionCompletionDate.isBefore(currentDate)) {
         setCompostComplete(false);
       }
       setLoading(false);
