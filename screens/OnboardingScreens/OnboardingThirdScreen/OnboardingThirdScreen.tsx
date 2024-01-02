@@ -29,7 +29,8 @@ const OnboardingThirdScreen: React.FC<Props> = ({ navigation }) => {
       />
       <ScrollView style={styles.scrollview}>
       <DashboardLogo LogoStyle={styles.LogoDefault} />
-        <OnboardingHeading
+       <View style={{flex:1}}>
+       <OnboardingHeading
         des_style={styles.Description}
           description={
             LanguageTranslation("ONBOARDING_SCREEN_2_BODY_1", language) ||
@@ -41,11 +42,10 @@ const OnboardingThirdScreen: React.FC<Props> = ({ navigation }) => {
         container_style={styles.container}
         des_style={styles.Description}
           description={
-            LanguageTranslation("ONBOARDING_VENN_DIAGRAM_HEADER", language) ||
-            "That’s where we come in."
-          }
+            LanguageTranslation("ONBOARDING_VENN_DIAGRAM_HEADER", language)}
           des_line={2}
         />
+       </View>
       </ScrollView>
       <OnboardingBackground />
       <PrimaryButton svg={true} onPress={handleNavigation}/>

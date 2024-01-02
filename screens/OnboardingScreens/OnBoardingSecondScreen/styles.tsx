@@ -11,7 +11,8 @@ export const styles = StyleSheet.create({
     backgroundColor: "transparent",
   },
   animation:{
-    width: "100%",
+    width: "97%",
+    alignSelf:'center',
     flex:1,
     zIndex:-1,
     marginTop:-100,

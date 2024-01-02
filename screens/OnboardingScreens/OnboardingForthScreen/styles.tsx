@@ -17,13 +17,13 @@ export const styles = StyleSheet.create({
     paddingHorizontal:37,
   },
   LogoDefault: {
-    marginTop: Platform.OS === "ios" ? "7%" : "7%",
+    marginTop: Platform.OS === "ios" ? "5%" : "5%",
     height: 80,
     width: 80,
     justifyContent: "center",
     alignSelf: "center",
   },
-  Component_Container:{marginTop:20,paddingHorizontal:37}
+  Component_Container:{marginTop:50,paddingHorizontal:37}
   
 });
 
