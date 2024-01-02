@@ -41,7 +41,7 @@ const OnboardingForthScreen: React.FC<Props> = ({ navigation }) => {
           container_style={styles.Component_Container}
           des_style={styles.Description}
           description={LanguageTranslation(
-            "ONBOARDING_VENN_DIAGRAM_HEADER",
+            "ONBOARDING_SCREEN_3_BODY_2",
             language
           )}
           des_line={2}

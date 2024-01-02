@@ -8,7 +8,7 @@ import { compostTrackData, compostTrackExist, LanguageData, LoggedInUserId } fro
 import Button from "components/Button";
 import { useApolloClient, useMutation } from "@apollo/client";
 import { DELETE_USER } from "modules/Auth";
-import { ACCESS_TOKEN } from "services/storage";
+import { ACCESS_TOKEN, storageService } from "services/storage";
 import { useSegment } from "hooks/useSegment";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { analytics } from "services/analytics";
@@ -65,6 +65,7 @@ const DeleteQueryScreen: React.FC<Props> = ({ navigation }) => {
       .then(async(res) => {
         setLoading(false);
         await handleLogout();
+        storageService.removeUserId();
         navigation.navigate("DeleteConfirmationScreen");
       })
       .catch((err) => {
