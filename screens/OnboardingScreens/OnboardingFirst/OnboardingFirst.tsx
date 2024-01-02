@@ -10,7 +10,7 @@ import { LanguageTranslation } from "utils/LanguageData";
 import { useRecoilValue } from "recoil";
 import { LanguageData } from "services/state";
 import OnboardingHeading from "../components/OnboardingHeading";
-import { analytics } from "services/analytics";
+import { analytics, analyticsService } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
 import { TouchableOpacity } from "react-native-gesture-handler";
 interface Props {
@@ -21,6 +21,9 @@ const OnboardingFirst = ({ navigation }: Props) => {
   const language = useRecoilValue(LanguageData);
   const { Segment } = useSegment();
   const handleNavigation = () => {
+    analyticsService.track({
+      event: "get_started_clicked",
+    });
     navigation.navigate("Onboarding2");
   };
   const handleNonResident = () => {

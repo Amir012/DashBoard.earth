@@ -100,7 +100,7 @@ export const styles = StyleSheet.create({
   },
   termsCondition_sub_view: {
     position: "absolute",
-    bottom: "30%",
+    bottom: "10%",
     alignSelf: "center",
   },
   get_started: {
@@ -563,7 +563,7 @@ export const styles = StyleSheet.create({
     marginTop: "8%",
   },
   Login: {
-    ...Typography.NotAnLA,
+    ...Typography.giloryExtraBold_14_line20,
     color: Colors.primaryGround900,
     justifyContent: "center",
   },

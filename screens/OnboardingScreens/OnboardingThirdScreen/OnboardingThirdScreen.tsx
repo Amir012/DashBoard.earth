@@ -33,16 +33,14 @@ const OnboardingThirdScreen: React.FC<Props> = ({ navigation }) => {
        <OnboardingHeading
         des_style={styles.Description}
           description={
-            LanguageTranslation("ONBOARDING_SCREEN_2_BODY_1", language) ||
-            "In fact, 67% of Americans are feeling climate anxiety."
-          }
+            LanguageTranslation("ONBOARDING_SCREEN_2_BODY_1", language)}
           des_line={4}
         />
         <OnboardingHeading
         container_style={styles.container}
         des_style={styles.Description}
           description={
-            LanguageTranslation("ONBOARDING_VENN_DIAGRAM_HEADER", language)}
+            LanguageTranslation("ONBOARDING_SCREEN_2_BODY_2", language)}
           des_line={2}
         />
        </View>
