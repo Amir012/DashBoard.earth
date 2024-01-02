@@ -29,9 +29,9 @@ export const dateDisplaying = (dateIs, intervalDate, title) => {
   let days = end.diff(start, 'days');
   let interval = intervalDate - days;
   if (interval > 0) {
-    display = moment(new Date()).add(interval, 'days').format('MMM DD');
+    display = moment(new Date()).startOf("day").add(interval, 'days').format('MMM DD');
   }
-  if (moment(new Date()).add(interval, 'days') < moment(new Date())) {
+  if (moment(new Date()).startOf("day").add(interval, 'days') < moment(new Date()).startOf("day")) {
     display = "Now";
   }
   return display;

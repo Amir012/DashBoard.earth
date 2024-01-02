@@ -10,9 +10,9 @@ export const getTrackList = (OrgListValue) => {
     if (item?.action?.dataTags?.length > 0) {
       const itemValue = item?.action?.dataTags?.find((dataTag) => dataTag === 'event-action');
       if (itemValue) {
-        const currentDate = moment(new Date()).format('YYYY/MM/DD');
-        const endDateEvent = moment(item?.action?.endDate, "MM/DD/YYYY").format('YYYY/MM/DD');
-        if (currentDate <= endDateEvent) {
+        const currentDate =  moment(new Date()).startOf("day");
+        const endDateEvent = moment(item?.action?.endDate, "MM/DD/YYYY");
+        if (currentDate.isSameOrBefore(endDateEvent)) {
           array.push({ ...item, tag: 'Event' });
         }
       }
