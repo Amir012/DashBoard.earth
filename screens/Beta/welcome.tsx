@@ -1,6 +1,5 @@
 import {
   Image,
-  ScrollView,
   Text,
   View,
   TouchableOpacity,
@@ -17,6 +16,7 @@ import { LinearGradient } from "expo-linear-gradient";
 import Colors from "constants/Colors";
 import { analyticsService } from "services/analytics";
 import { storageService } from "services/storage";
+import { ScrollView } from "react-native-gesture-handler";
 
 interface Props {
   navigation: any;
@@ -92,10 +92,10 @@ const BetaWelcomeScreen: React.FC<Props> = ({ navigation }) => {
     <View
       style={[
         styles.main_conatiner_Fork_1,
-        { paddingTop: Platform.OS === "ios" ? "15%" : "15%" },
+        { paddingTop: Platform.OS === "ios" ? "11%" : "15%" },
       ]}
     >
-      <ScrollView>
+      <ScrollView bounces={false}>
         <Image
           source={require("../../assets/images/DustBin.gif")}
           style={styles.BinLogo}
@@ -130,7 +130,7 @@ const BetaWelcomeScreen: React.FC<Props> = ({ navigation }) => {
             </View>
           </View>
         ))}
-        <View style={{ marginBottom: 50 }}></View>
+        <View style={{ marginBottom: 96 }}></View>
         <TouchableOpacity
           style={styles.Climate_button}
           onPress={handleGetStarted}

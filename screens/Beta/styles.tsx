@@ -574,13 +574,14 @@ export const styles = StyleSheet.create({
   },
   climate_view:{
     marginTop:11,
-    alignItems:'center'
+    alignItems:'center',
+    marginBottom:10,
   },
   description_container:{
     flexDirection: "row",
     alignItems: "center",
     paddingHorizontal: 27,
-    paddingVertical: 21,
+    paddingTop: 21,
   }
 });
 
