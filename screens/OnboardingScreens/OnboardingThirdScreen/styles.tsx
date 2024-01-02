@@ -10,12 +10,12 @@ export const styles = StyleSheet.create({
     paddingRight:"10%",
   },
   container:{
-    marginTop:40,
+    marginTop:50,
     paddingHorizontal:37,
     zIndex:1,
   },
   LogoDefault: {
-    marginTop: Platform.OS === "ios" ? "5%" : "7%",
+    marginTop: Platform.OS === "ios" ? "5%" : "5%",
     height: 80,
     width: 80,
     justifyContent: "center",

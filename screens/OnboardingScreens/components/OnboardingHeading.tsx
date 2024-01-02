@@ -14,18 +14,18 @@ interface Props {
 const OnboardingHeading = ({ title, description, des_style,container_style,title_style,des_line }: Props) => {
   return (
     <View style={container_style?container_style:styles.text_Container}>
-      <Text style={title_style?title_style:styles.Welcome_heading} numberOfLines={2}>
+    {title &&  <Text style={title_style?title_style:styles.Welcome_heading} numberOfLines={2}>
         {title}
-      </Text>
-      <Text style={des_style?des_style:styles.Description} numberOfLines={des_line?des_line:4}>
+      </Text>}
+     {description && <Text style={des_style?des_style:styles.Description} numberOfLines={des_line?des_line:4}>
         {description}
-      </Text>
+      </Text>}
     </View>
   );
 };
 const styles = StyleSheet.create({
   text_Container:{
-    marginTop:Platform.OS==="ios"?'15%':'3%',
+    marginTop:Platform.OS==="ios"?'15%':'15%',
     paddingHorizontal:37,
     zIndex:1,
   },
