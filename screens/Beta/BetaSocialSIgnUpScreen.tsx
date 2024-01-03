@@ -6,6 +6,7 @@ import {
   Image,
   TouchableOpacity,
   ScrollView,
+  useWindowDimensions,
 } from "react-native";
 import LogRocket from "@logrocket/react-native";
 import Colors from "constants/Colors";
@@ -84,6 +85,11 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
     webClientId:
       "57421375169-gjocqlmc8gtmu70ra5ls3c2fmkehlnb5.apps.googleusercontent.com",
   });
+  const [isScreenHeightLessThan700, setIsScreenHeightLessThan700] = useState(false);
+  const { height: screenHeight } = useWindowDimensions();
+  useEffect(() => {
+    setIsScreenHeightLessThan700(screenHeight < 700);
+  }, [screenHeight]);
 
   const data = route?.params?.data;
   const language = useRecoilValue(LanguageData);
@@ -761,9 +767,9 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
         imageSource={require("../../assets/images/ProgressBar_4.png")}
       />
       <ScrollView style={{flexGrow:1,zIndex:1}}>
-        <DashboardLogo LogoStyle={styles.logo}/>
-        <Text style={styles.SignUp_Heading} numberOfLines={1}>
-          {LanguageTranslation("CREATE_AN_ACCOUNT_HEADER", language)||"Create an account"}
+        <DashboardLogo LogoStyle={isScreenHeightLessThan700?styles.smallresolutionLogo:styles.logo}/>
+        <Text style={isScreenHeightLessThan700?styles.smallresolutionText:styles.SignUp_Heading} numberOfLines={1}>
+          {LanguageTranslation("CREATE_AN_ACCOUNT_HEADER", language)}
         </Text>
         {googleLoading ? (
           <CustomeLoadingButton
@@ -833,7 +839,7 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
           label={LanguageTranslation("CREATE_AN_ACCOUNT_EMAIL", language)}
           onPress={handleNext}
         />
-        <View style={styles.notLaflow}>
+        <View style={isScreenHeightLessThan700?styles.smallresolutionLogin:styles.notLaflow}>
           <Text style={styles.Login}>
             {LanguageTranslation("ENTRY_ALREADY_HAVE_AN_ACCOUNT", language)}
           </Text>
