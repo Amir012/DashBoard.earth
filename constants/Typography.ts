@@ -400,6 +400,16 @@ export default {
     fontFamily: "gilroy-semibold",
     lineHeight: 28.6,
   },
+  gilroy_semibold_26_line_28:{
+    fontSize: 26,
+    fontFamily: "gilroy-semibold",
+    lineHeight: 28.6,
+  },
+  gilroy_semibold_22_line24:{
+    fontSize: 22,
+    fontFamily: "gilroy-semibold",
+    lineHeight: 24.20,
+  },
   gilroysemi_24_line28:{
     fontSize: 24,
     fontFamily: "gilroy-semibold",

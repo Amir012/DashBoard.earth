@@ -60,9 +60,17 @@ export const styles = StyleSheet.create({
     height: 80,
     width: 80,
     marginTop:19,
-    marginBottom:60, 
+    marginBottom:67, 
     justifyContent: "center",
-  alignSelf: "center"
+    alignSelf: "center"
+},
+smallresolutionLogo:{
+  height: 60,
+  width: 60,
+  marginTop:9,
+  marginBottom:25, 
+  justifyContent: "center",
+alignSelf: "center"
 },
   mainContainer: {
     flex: 1,
@@ -385,9 +393,16 @@ export const styles = StyleSheet.create({
   },
   SignUp_Heading: {
     paddingHorizontal: 50,
-    ...Typography.gilorysemibold_32_line35,
+    ...Typography.gilroy_semibold_26_line_28,
     textAlign: "center",
     marginBottom: "7%",
+    color: Colors.primaryGround900,
+  },
+  smallresolutionText:{
+    paddingHorizontal: 50,
+    ...Typography.gilroy_semibold_22_line24,
+    textAlign: "center",
+    marginBottom: "4%",
     color: Colors.primaryGround900,
   },
   buttonTextSocialApple: {
@@ -561,6 +576,14 @@ export const styles = StyleSheet.create({
     marginHorizontal: 26,
     marginBottom: 20,
     marginTop: "8%",
+  },
+  smallresolutionLogin:{
+    flexDirection: "row",
+    alignSelf: "center",
+    alignItems: "center",
+    marginHorizontal: 26,
+    marginBottom: 20,
+    marginTop: 13,
   },
   Login: {
     ...Typography.giloryExtraBold_14_line20,
