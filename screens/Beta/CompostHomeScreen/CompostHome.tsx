@@ -63,6 +63,7 @@ import Typography from "constants/Typography";
 import { storageService } from "services/storage";
 import { useNotifications } from "context/NotificationsProvider";
 import { useAppState } from "hooks/useAppState";
+import { useImpacts } from "context/ImpactProvider";
 
 interface Props {
   navigation: any;
@@ -84,6 +85,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
   const textInput = useRef<TextInput>(null);
   const { initCustomerIO } = useNotifications();
   const isFocused = useIsFocused();
+  const {getUserImpacts, impacts } = useImpacts();
 
   useScrollToTop(scrollRef);
   const [createCompostUserActionWeek] = useMutation(
@@ -487,6 +489,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
     handleItemClick(0);
     updateImpact();
     incrementStreak();
+    getUserImpacts();
   };
 
   const getTabs = useCallback((userNeighborhood: string) => {
