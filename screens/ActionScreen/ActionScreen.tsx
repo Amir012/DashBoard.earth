@@ -650,6 +650,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const handlePressBack = () => {
     // setbackDisable(true);
+    setActionDetailOpen(false);
     if (latest === true) {
       setSavedActionsTab(false);
       setActionsTab(true);
