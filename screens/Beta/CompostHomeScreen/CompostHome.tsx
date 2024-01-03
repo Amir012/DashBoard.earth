@@ -34,6 +34,10 @@ import {
   GET_COMPOST_TRACK_LIST,
   UPDATE_COMPOST_USER_ACTION,
 } from "modules/Actions";
+import {
+  GET_IMPACT_BY_TAG,
+  GET_USER_ACTION_WEEK_IMPACT,
+} from "modules/Objects";
 import moment from "moment";
 import { ActivityIndicator } from "react-native-paper";
 
@@ -90,8 +94,12 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
     CREATE_COMPOST_UPDATE_USER_ACTION_WEEK
   );
   const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
-  const [createCompostUserAction] = useMutation(CREATE_COMPOST_USER_ACTION);
-  const [updateCompostUserAction] = useMutation(UPDATE_COMPOST_USER_ACTION);
+  const [createCompostUserAction] = useMutation(CREATE_COMPOST_USER_ACTION,{
+    refetchQueries: [{ query: GET_COMPOST_ACTION_COMPLETEION_COUNT,GET_COMPOST_TRACK_LIST,GET_USER_ACTION_WEEK_IMPACT }],
+  });
+  const [updateCompostUserAction] = useMutation(UPDATE_COMPOST_USER_ACTION,{
+    refetchQueries: [{ query: GET_COMPOST_ACTION_COMPLETEION_COUNT,GET_COMPOST_TRACK_LIST,GET_USER_ACTION_WEEK_IMPACT }],
+  });
 
   const [actionHeight] = useState(new Animated.Value(233));
   const [actionWidth] = useState(new Animated.Value(233));
@@ -543,7 +551,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
         actionId:
           compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.actionId,
       },
-      refetchQueries: [{ query: GET_COMPOST_ACTION_COMPLETEION_COUNT }],
+      refetchQueries: [{ query: GET_COMPOST_ACTION_COMPLETEION_COUNT,GET_COMPOST_TRACK_LIST,GET_USER_ACTION_WEEK_IMPACT }],
     });
     getCompostCount();
     if (createActionResult?.data?.createUserAction?.userAction?.id) {
@@ -579,6 +587,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
         refetchQueries: [
           GET_COMPOST_TRACK_LIST,
           GET_COMPOST_ACTION_COMPLETEION_COUNT,
+          GET_USER_ACTION_WEEK_IMPACT
         ],
       });
       getCompostCount();
@@ -621,6 +630,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
           refetchQueries: [
             GET_COMPOST_TRACK_LIST,
             GET_COMPOST_ACTION_COMPLETEION_COUNT,
+            GET_USER_ACTION_WEEK_IMPACT
           ],
         });
         getCompostCount();
