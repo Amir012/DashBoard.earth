@@ -10,7 +10,7 @@ import {
   createStackNavigator,
   TransitionPresets,
 } from "@react-navigation/stack";
-import { analytics } from "services/analytics";
+import { analytics, analyticsService } from "services/analytics";
 import { PhotoUploadScreen } from "screens/PhotoUploadScreen";
 import SignUpScreen from "screens/Auth/SignUp";
 import SignInScreen from "screens/Auth/SignIn";
@@ -94,39 +94,63 @@ const Stack = createStackNavigator();
 
 const RootNavigator = () => {
   const { Segment } = useSegment();
-  useEffect(() => {
-    AppState.addEventListener("change", handleChange);
-    return () => {
-      AppState.removeEventListener("change", handleChange);
-    };
-  }, []);
 
-  let state = useRef(AppState.currentState);
-  useEffect(() => {
-    handleChange(state?.current);
-  }, [AppState]);
+  const [appState, setAppState] = useState(AppState.currentState);
 
-  const handleChange = (newState: any) => {
-    (async () => {
-      const userId: any = await storageService.getUserId();
-      if (newState === "active") {
-        if (userId) {
-          Segment?.cio?.track(userId, { name: "session_started" });
+  useEffect(() => {
+    const handleAppStateChange = async(nextAppState) => {
+      const userId: any = await storageService.getUserId(); 
+      if (appState.match(/inactive|background/) && nextAppState === 'active') {
+        if (nextAppState === "active") {
+          if (userId) {
+            Segment?.cio?.track(userId, { name: "session_started" });
+          }
+          else{
+            analyticsService.track({ event: "session_started" }); 
+          }
+          analytics.track("session_started");
+          const eventName = "af_session_started";
+          const eventValues = {};
+          AppsFlyer(eventName, eventValues);
+          callBranchWithoutVariable("session_started");
         }
-        analytics.track("session_started");
-        const eventName = "af_session_started";
-        const eventValues = {};
-        AppsFlyer(eventName, eventValues);
-        callBranchWithoutVariable("session_started");
-      } else if (newState === "background") {
-        if (userId) {
-          Segment?.cio?.track(userId, { name: "session_ended" });
+      } else if (appState === 'inactive'||appState==="active") {
+        if (nextAppState === "background") {
+          if (userId) {
+            Segment?.cio?.track(userId, { name: "session_ended" });
+          }
+          else
+          {
+            analyticsService.track({ event: "session_ended" }); 
+          }
         }
-        analytics.track("session_ended");
       }
-    })();
-  };
+      setAppState(nextAppState);
+    };
 
+    const appStateSubscription = AppState.addEventListener('change', handleAppStateChange);
+
+    return () => {
+      appStateSubscription.remove();
+    };
+  }, [appState]);
+  useEffect(()=>{
+    let firsttime=true;
+    if(firsttime){
+      firsttime=false;
+      handleAppOpen();
+      
+    }
+  },[])
+    const handleAppOpen=async()=>{
+      const userId: any = await storageService.getUserId();
+      if(userId){
+        Segment?.cio?.track(userId, { name: "app_open" });
+      }
+      else{    
+        analyticsService.track({ event: "app_open" }); 
+      }
+    }
   return (
     <Stack.Navigator
       initialRouteName="AppAutoUpdateScreen"
