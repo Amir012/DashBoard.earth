@@ -25,7 +25,7 @@ const OnboardingHeading = ({ title, description, des_style,container_style,title
 };
 const styles = StyleSheet.create({
   text_Container:{
-    marginTop:Platform.OS==="ios"?'15%':'15%',
+    marginTop:Platform.OS==="ios"?"20%":"20%",
     paddingHorizontal:37,
     zIndex:1,
   },
