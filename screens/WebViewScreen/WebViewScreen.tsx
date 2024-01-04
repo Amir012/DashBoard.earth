@@ -19,10 +19,10 @@ const WebViewScreen: React.FC<Props> = ({ route, navigation }) => {
     navigation.goBack();
   };
     const resetNavigation = () => {
-    navigation.reset({
-      index: 0,
-      routes: [{ name: "AnonymousLogin" }],
-    });
+      navigation.reset({
+        index: 0,
+        routes: [{ name: 'OnboardingScreen1' }],
+      });
   };
 
   return (

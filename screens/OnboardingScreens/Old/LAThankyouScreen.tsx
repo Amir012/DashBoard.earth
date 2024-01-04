@@ -22,7 +22,7 @@ const LAThankYouScreen: React.FC<Props> = ({ navigation, route }) => {
   const handleGoBack = () => {
     navigation.reset({
       index: 0,
-      routes: [{ name: "AnonymousLogin" }],
+      routes: [{ name: "OnboardingScreen1" }],
     });
   };
   const handleNext = () => {
