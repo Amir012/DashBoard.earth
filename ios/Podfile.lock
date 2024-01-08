@@ -228,6 +228,10 @@ PODS:
   - logrocket-react-native (1.16.0):
     - LogRocket (= 1.16.0)
     - React
+  - lottie-ios (4.3.4)
+  - lottie-react-native (6.5.0):
+    - lottie-ios (~> 4.3.3)
+    - React-Core
   - Mixpanel-swift (4.0.2):
     - Mixpanel-swift/Complete (= 4.0.2)
   - Mixpanel-swift/Complete (4.0.2)
@@ -668,6 +672,7 @@ DEPENDENCIES:
   - glog (from `../node_modules/react-native/third-party-podspecs/glog.podspec`)
   - GoogleUtilities
   - "logrocket-react-native (from `../node_modules/@logrocket/react-native`)"
+  - lottie-react-native (from `../node_modules/lottie-react-native`)
   - MixpanelReactNative (from `../node_modules/mixpanel-react-native`)
   - RCT-Folly (from `../node_modules/react-native/third-party-podspecs/RCT-Folly.podspec`)
   - RCTRequired (from `../node_modules/react-native/Libraries/RCTRequired`)
@@ -743,6 +748,7 @@ SPEC REPOS:
     - GTMSessionFetcher
     - libwebp
     - LogRocket
+    - lottie-ios
     - Mixpanel-swift
     - nanopb
     - PromisesObjC
@@ -846,6 +852,8 @@ EXTERNAL SOURCES:
     :podspec: "../node_modules/react-native/third-party-podspecs/glog.podspec"
   logrocket-react-native:
     :path: "../node_modules/@logrocket/react-native"
+  lottie-react-native:
+    :path: "../node_modules/lottie-react-native"
   MixpanelReactNative:
     :path: "../node_modules/mixpanel-react-native"
   RCT-Folly:
@@ -1014,6 +1022,8 @@ SPEC CHECKSUMS:
   libwebp: 1786c9f4ff8a279e4dac1e8f385004d5fc253009
   LogRocket: 21aa69d14f67655264db2fa3b5be1b40b8bdef03
   logrocket-react-native: 57b465a449f7037b1abb24f7c4152c3a51f7f23e
+  lottie-ios: 3d98679b41fa6fd6aff2352b3953dbd3df8a397e
+  lottie-react-native: 9a3b9fa5780b96b421dce9d7ad8f8532406a7a85
   Mixpanel-swift: 91fc28834402720682f4cce760e95571fbb388c3
   MixpanelReactNative: f509f0674e7f80a7a294ff5afa88ac1e8ec61640
   nanopb: d4d75c12cd1316f4a64e3c6963f879ecd4b5e0d5
