@@ -76,6 +76,8 @@ import { callBranchWithoutVariable } from "utils/Branch";
 import CustomHeader from "./Component/HeaderComponent";
 import { DashboardLogo } from "screens/OnboardingScreens/components/Dashboard-logo";
 import { OnboardingBackground } from "screens/OnboardingScreens/components/OnboardingBackground";
+import useScreenHeight from "components/UserscreenHeight";
+
 interface Props {
   navigation: any;
   route: any;
@@ -85,12 +87,7 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
     webClientId:
       "57421375169-gjocqlmc8gtmu70ra5ls3c2fmkehlnb5.apps.googleusercontent.com",
   });
-  const [isScreenHeightLessThan700, setIsScreenHeightLessThan700] = useState(false);
-  const { height: screenHeight } = useWindowDimensions();
-  useEffect(() => {
-    setIsScreenHeightLessThan700(screenHeight < 700);
-  }, [screenHeight]);
-
+  const isScreenHeightLessThan700 = useScreenHeight();
   const data = route?.params?.data;
   const language = useRecoilValue(LanguageData);
   const [loading, setLoading] = useState(false);
@@ -761,6 +758,7 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
   return (
     <View style={styles.main_conatiner_Fork_1}>
       <CustomHeader
+        headerStyle={isScreenHeightLessThan700?styles.SmalldeviceHeader:null}
         onPressBack={() => {
           navigation.goBack();
         }}

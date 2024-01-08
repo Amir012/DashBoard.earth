@@ -10,12 +10,26 @@ export const styles = StyleSheet.create({
     flexDirection: "row",
     backgroundColor: "transparent",
   },
+  SmalldeviceHeader:{
+    paddingTop: Platform.OS === "ios" ? "10%" : "10%",
+    width: "100%",
+    paddingHorizontal: 16,
+    flexDirection: "row",
+    backgroundColor: "transparent",
+  },
   animation:{
     width: "97%",
     alignSelf:'center',
     flex:1,
     zIndex:-1,
     marginTop:-100,
+  },
+  smallscreenanimation:{
+    width: "100%",
+    alignSelf:'center',
+    flex:1,
+    zIndex:-1,
+    marginTop:-120,
   }
 });
 

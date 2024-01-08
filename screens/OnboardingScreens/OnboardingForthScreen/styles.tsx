@@ -16,6 +16,18 @@ export const styles = StyleSheet.create({
     marginTop:Platform?.OS==="ios"?40:10,
     paddingHorizontal:37,
   },
+  SmalldeviceHeader: {
+    paddingTop: Platform.OS === "ios" ? "10%" : "10%",
+    width: "100%",
+    paddingHorizontal: 16,
+    flexDirection: "row",
+    backgroundColor: "transparent",
+  },
+  main_conatiner: {
+    marginTop: "9%",
+    paddingHorizontal: 17,
+    zIndex: 1,
+  },
   LogoDefault: {
     marginTop: Platform.OS === "ios" ? "5%" : "5%",
     height: 80,
@@ -23,7 +35,12 @@ export const styles = StyleSheet.create({
     justifyContent: "center",
     alignSelf: "center",
   },
-  Component_Container:{marginTop:50,paddingHorizontal:37}
+  Component_Container:{marginTop:50,paddingHorizontal:37},
+  smallScreenconatiner:{
+    marginTop: 60,
+    paddingHorizontal: 17,
+    zIndex: 1,
+  },
   
 });
 

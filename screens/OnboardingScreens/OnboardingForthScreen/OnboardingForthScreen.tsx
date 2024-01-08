@@ -11,11 +11,13 @@ import { PrimaryButton } from "../components/PrimaryButton";
 import { DashboardLogo } from "../components/Dashboard-logo";
 import { ScrollView } from "react-native-gesture-handler";
 import { analyticsService } from "services/analytics";
+import useScreenHeight from "components/UserscreenHeight";
 interface Props {
   navigation: any;
 }
 const OnboardingForthScreen: React.FC<Props> = ({ navigation }) => {
   const language = useRecoilValue(LanguageData);
+  const isScreenHeightLessThan700 = useScreenHeight();
   const handleNavigation = () => {
     analyticsService.track({
       event: "clicked_next_app_overview_screen",
@@ -25,11 +27,13 @@ const OnboardingForthScreen: React.FC<Props> = ({ navigation }) => {
   return (
     <View style={styles.main_conatiner_Fork_1}>
       <CustomHeader
+        headerStyle={isScreenHeightLessThan700?styles.SmalldeviceHeader:null}
         imageSource={require("../../../assets/images/ProgressBar_3.png")}
       />
       <ScrollView style={{ flexGrow: 1, zIndex: 1 }} bounces={false}>
         <DashboardLogo LogoStyle={styles.LogoDefault} />
         <OnboardingHeading
+          container_style={isScreenHeightLessThan700?styles.main_conatiner:null}
           des_style={styles.Description}
           description={LanguageTranslation(
             "ONBOARDING_SCREEN_3_BODY_1",
@@ -38,7 +42,7 @@ const OnboardingForthScreen: React.FC<Props> = ({ navigation }) => {
           des_line={5}
         />
         <OnboardingHeading
-          container_style={styles.Component_Container}
+         container_style={isScreenHeightLessThan700?styles.smallScreenconatiner:styles.Component_Container}
           des_style={styles.Description}
           description={LanguageTranslation(
             "ONBOARDING_SCREEN_3_BODY_2",

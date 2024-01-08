@@ -10,11 +10,13 @@ import OnboardingHeading from "../components/OnboardingHeading";
 import { PrimaryButton } from "../components/PrimaryButton";
 import { DashboardLogo } from "../components/Dashboard-logo";
 import { analyticsService } from "services/analytics";
+import useScreenHeight from "components/UserscreenHeight";
 interface Props {
   navigation: any;
 }
 const OnboardingThirdScreen: React.FC<Props> = ({ navigation }) => {
   const language = useRecoilValue(LanguageData);
+  const isScreenHeightLessThan700 = useScreenHeight();
   const handleNavigation=()=>{
     analyticsService.track({
       event: "clicked_next_climate_anxiety_screen",
@@ -25,19 +27,21 @@ const OnboardingThirdScreen: React.FC<Props> = ({ navigation }) => {
   return (
     <View style={styles.main_conatiner_Fork_1}>
       <CustomHeader
+       headerStyle={isScreenHeightLessThan700?styles.SmalldeviceHeader:null}
         imageSource={require("../../../assets/images/VariableProgressBar_2.png")}
       />
       <ScrollView style={styles.scrollview}>
       <DashboardLogo LogoStyle={styles.LogoDefault} />
        <View style={{flex:1}}>
        <OnboardingHeading
+       container_style={isScreenHeightLessThan700?styles.main_conatiner:null}
         des_style={styles.Description}
           description={
             LanguageTranslation("ONBOARDING_SCREEN_2_BODY_1", language)}
           des_line={4}
         />
         <OnboardingHeading
-        container_style={styles.container}
+        container_style={isScreenHeightLessThan700?styles.smallScreenconatiner:styles.container}
         des_style={styles.Description}
           description={
             LanguageTranslation("ONBOARDING_SCREEN_2_BODY_2", language)}
