@@ -256,7 +256,6 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
 
   useEffect(() => {
     getCompostCount();
-    checkPushPermission();
   }, []);
 
   const notificationPrompt = async () => {
