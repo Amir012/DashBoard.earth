@@ -6,11 +6,13 @@ import { OnboardingBackground } from "../components/OnboardingBackground";
 import { PrimaryButton } from "../components/PrimaryButton";
 import LottieView from "lottie-react-native";
 import { analyticsService } from "services/analytics";
+import useScreenHeight from "components/UserscreenHeight";
 
 interface Props {
   navigation: any;
 }
 const OnboardingSecondScreen: React.FC<Props> = ({ navigation }) => {
+  const isScreenHeightLessThan700 = useScreenHeight();
   const handleNavigation = () => {
     analyticsService.track({
       event: "clicked_next_venn_diagram_screen",
@@ -25,14 +27,14 @@ const OnboardingSecondScreen: React.FC<Props> = ({ navigation }) => {
   return (
     <View style={styles.main_conatiner_Fork_1}>
       <CustomHeader
-        headerStyle={styles.Header_style}
+        headerStyle={isScreenHeightLessThan700?styles.SmalldeviceHeader:styles.Header_style}
         onPressBack={() => {
           navigation.goBack();
         }}
         imageSource={require("../../../assets/images/ProgressBarBeta_1.png")}
       />
       <LottieView
-        style={styles.animation}
+        style={isScreenHeightLessThan700?styles.smallscreenanimation:styles.animation}
         source={{
           uri: "https://lottie.host/ca1ef4d0-4d54-445a-8b96-f0edc3ecebed/M3d1SO0z8J.json",
         }}

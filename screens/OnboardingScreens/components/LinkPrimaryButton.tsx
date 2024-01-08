@@ -7,11 +7,12 @@ interface LinkButtonProps {
   text: string;
   onPress: () => void;
   first_text: string;
+  button_conatiner:any;
 }
 
-const LinkPrimaryButton = ({ text, onPress, first_text }: LinkButtonProps) => {
+const LinkPrimaryButton = ({ text, onPress, first_text,button_conatiner }: LinkButtonProps) => {
   return (
-    <View style={styles.Login}>
+    <View style={button_conatiner?button_conatiner:styles.Login}>
     <Text style={styles.start_text}>
         {first_text}
     </Text>

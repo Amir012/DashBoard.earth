@@ -8,6 +8,13 @@ export const styles = StyleSheet.create({
     backgroundColor: Colors.white,
     paddingTop: Platform.OS === "ios" ? "5%" : "3%",
   },
+  SmalldeviceHeader: {
+    paddingTop: Platform.OS === "ios" ? "10%" : "10%",
+    width: "100%",
+    paddingHorizontal: 16,
+    flexDirection: "row",
+    backgroundColor: "transparent",
+  },
   main_container_fork: {
     flex: 1,
     paddingHorizontal: 20,
