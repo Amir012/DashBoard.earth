@@ -25,7 +25,8 @@ export const styles = StyleSheet.create({
   },
   main_conatiner: {
     marginTop: "9%",
-    paddingHorizontal: 17,
+    paddingLeft: 17,
+    paddingRight:"15%",
     zIndex: 1,
   },
   LogoDefault: {
