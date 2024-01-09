@@ -9,7 +9,6 @@ import YourActionScreen from 'screens/youScreen/YourActionScreen';
 import YouSavedScreen from 'screens/youScreen/YouSavedScreen';
 import UserSettingScreen from 'screens/userSettingScreen/UserSettingScreen';
 import ResetPasswordScreen from 'screens/userSettingScreen/ResetPasswordScreen';
-import UserAccountDetails from 'screens/userSettingScreen/UserAccountDetails';
 import PathPreviewScreen from 'screens/Paths/PathPreviewScreen';
 import ActionScreen from 'screens/ActionScreen';
 import DefaultCongratsScreen from 'screens/defaultScreen/defaultCongratsScreen';
@@ -50,13 +49,6 @@ const DashboardNavigator = ({ navigation }) => {
       <DashboardStack.Screen
         name="ResetPasswordScreen"
         component={ResetPasswordScreen}
-        options={{
-          headerShown: false,
-        }}
-      />
-      <DashboardStack.Screen
-        name="UserAccountDetails"
-        component={UserAccountDetails}
         options={{
           headerShown: false,
         }}
