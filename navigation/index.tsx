@@ -57,8 +57,6 @@ import CompostLogScreen from "screens/ImpactScreens/CompostLogScreen";
 import PledgeScreen from "screens/PledgeScreen/PledgeScreen";
 import OnboardingCityScreen from "screens/OnboardingScreens/Old/OnboardingCityScreen";
 import LAThankYouScreen from "screens/OnboardingScreens/Old/LAThankyouScreen";
-import PathOnboarding from "screens/Paths/PathOnboarding";
-import HomeScren from "screens/HomeScreen/Homescreen";
 import PledgeShareScreen from "screens/PledgeScreen/PledgeShareScreen";
 import PathPreviewScreen from "screens/Paths/PathPreviewScreen";
 import AppAutoUpdateScreen from "screens/OnboardingScreens/Old/AppAutoUpdateScreen";
@@ -555,22 +553,6 @@ const RootNavigator = () => {
       <Stack.Screen
         name="UserInterests"
         component={UserInterests}
-        options={{
-          headerShown: false,
-          gestureEnabled: false,
-        }}
-      />
-      <Stack.Screen
-        name="PathOnboarding"
-        component={PathOnboarding}
-        options={{
-          headerShown: false,
-          gestureEnabled: false,
-        }}
-      />
-      <Stack.Screen
-        name="HomeScreen"
-        component={HomeScren}
         options={{
           headerShown: false,
           gestureEnabled: false,
