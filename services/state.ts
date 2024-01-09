@@ -233,12 +233,3 @@ export const deepLinkModal = atom({
   key: "deepLinkModal",
   default: false,
 });
-export const afterAuthDataState = atom({
-  key: "afterAuthDataState",
-  default: {
-    orgId: "",
-    actionId: "",
-    trackId: "",
-    screenName: "",
-  },
-});

@@ -23,7 +23,6 @@ import {
   LoggedInUserId,
   userActionState,
   hasBranchDeepLink,
-  afterAuthDataState,
 } from "../../services/state";
 import {
   GET_ORGANIZATION,
@@ -36,7 +35,6 @@ import { GET_USER_MEMBERSHIP } from "modules/Program";
 import PartnersNavigator from "./partners";
 import { StyleSheet, Text, View } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import DefaultUserModal from "components/DefaultUserModal";
 const BottomTab = createBottomTabNavigator<BottomTabParamList>();
 
 export default function BottomTabNavigator({ navigation }) {
@@ -50,9 +48,6 @@ export default function BottomTabNavigator({ navigation }) {
   const setUserAction = useSetRecoilState(userActionState);
   const BranchParams = useRecoilValue<any>(BranchParamsList);
   const [anonymousUser, setanonymousUser] = useState<any>();
-  const [meTabModal, setmeTabModal] = useState(false);
-  const setAuthData = useSetRecoilState(afterAuthDataState);
-  const [meTabScreen, setmeTabScreen] = useState(false);
   const { data } = useQuery(GET_USER_MEMBERSHIP, {
     variables: { id: loggedInUserId },
     fetchPolicy: "network-only",
@@ -79,10 +74,6 @@ export default function BottomTabNavigator({ navigation }) {
     }
   }, [data]);
 
-  const Close = () => {
-    setmeTabModal(false);
-    setmeTabScreen(false);
-  };
 
   return (
     <>
@@ -117,7 +108,6 @@ export default function BottomTabNavigator({ navigation }) {
           component={"HomeScreen"}
           listeners={() => ({
             tabPress: () => {
-              setAuthData(null);
               global.modal_previous_screen = "home_tab";
               analytics.track("home_tab_tapped", {});
               Segment?.cio?.track(loggedInUserId, {
@@ -148,7 +138,6 @@ export default function BottomTabNavigator({ navigation }) {
           component={ActionsNavigator} //ActionScreen
           listeners={() => ({
             tabPress: () => {
-              setAuthData(null);
               global.modal_previous_screen = "Action_tab";
               if (global.partnerTabclicked) {
                 global.partnerTabclicked = false;
@@ -188,7 +177,6 @@ export default function BottomTabNavigator({ navigation }) {
             component={PartnersNavigator}
             listeners={{
               tabPress: () => {
-                setAuthData(null);
                 setUserAction(true);
                 hasBranchDeepLinkValue(true);
                 global.modal_previous_screen = "localPartner_tab";
@@ -225,12 +213,6 @@ export default function BottomTabNavigator({ navigation }) {
           component={DashboardNavigator}
           listeners={({ navigation }) => ({
             tabPress: (e) => {
-              setAuthData(null);
-              if (anonymousUser) {
-                setmeTabScreen(true);
-                e.preventDefault();
-                setmeTabModal(true);
-              } else {
                 if (global.meTabClicked) {
                   global.meTabClicked = false;
                   navigation.replace("MyDashboard");
@@ -248,7 +230,6 @@ export default function BottomTabNavigator({ navigation }) {
                 setUserAction(true);
                 hasBranchDeepLinkValue(true);
               }
-            },
           })}
           options={{
             tabBarLabel: ({ focused }) => (
@@ -268,12 +249,6 @@ export default function BottomTabNavigator({ navigation }) {
           }}
         />
       </BottomTab.Navigator>
-      <DefaultUserModal
-        navigation={navigation}
-        hide={() => Close()}
-        isVisible={meTabModal}
-        meTabClick={meTabScreen}
-      />
     </>
   );
 }

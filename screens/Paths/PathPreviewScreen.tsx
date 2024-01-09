@@ -39,7 +39,6 @@ import { ActivityIndicator } from "react-native-paper";
 import MarkDown from "components/MarkDown";
 import { LanguageTranslation } from "utils/LanguageData";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import DefaultUserModal from "components/DefaultUserModal";
 import { AppsFlyer } from "constants/AppsFlyer";
 import { callBranchWithoutVariable } from "utils/Branch";
 

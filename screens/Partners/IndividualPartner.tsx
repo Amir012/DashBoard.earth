@@ -3,7 +3,6 @@ import {
   View,
   TouchableOpacity,
   ScrollView,
-  SafeAreaView,
 } from "react-native";
 import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
@@ -17,7 +16,6 @@ import { default as ProgressImage } from "react-native-image-progress";
 import { ActivityIndicator } from "react-native-paper";
 
 import {
-  afterAuthDataState,
   hasBranchDeepLink,
   LanguageData,
   LoggedInUserId,
@@ -32,8 +30,6 @@ import {
   GET_USER_JOINED_TRACKS,
 } from "modules/Program";
 import TitleText from "components/TitleText";
-import global from "services/global";
-import { useFocusEffect } from "@react-navigation/native";
 import Morepathdummy from "screens/Action/Morepathdummy";
 interface Props {
   navigation: any;
@@ -47,10 +43,8 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
     UserSavedLocationWithBound
   );
   const loggedInUserId = useRecoilValue(LoggedInUserId);
-  const authData = useRecoilValue(afterAuthDataState);
   const { Segment } = useSegment();
   const SetBranchDeepLink = useSetRecoilState(hasBranchDeepLink);
-  const setAuthData = useSetRecoilState(afterAuthDataState);
   const [trackExist, setTrackExist] = useState(false);
   const deepLink = route?.params?.deepLink;
   const [loadingTrack, setLoadingTrack] = useState(true);
@@ -105,30 +99,6 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
       }
     }
   }, [trackListUnique, deepLink]);
-
-  const navigateDetailPage = (item: any) => {
-    const trackIds = [
-      ...new Set(
-        userJoinedData?.userTracks?.nodes?.map((item: any) => item?.trackId)
-      ),
-    ];
-    let data = trackIds?.find((trackID) => trackID === item?.id);
-    if (data) {
-      global.partnerTabclicked = true;
-      navigation.navigate("ProgramsDetail", {
-        trackId: item?.id,
-        ownerId: item?.ownerId,
-        trackItem: item,
-      });
-    } else {
-      navigation.navigate("PathPreview", {
-        org_Id: route?.params?.orgId,
-        trackId: item?.id,
-        previousScreen: true,
-        GroupsData,
-      });
-    }
-  };
 
   useEffect(() => {
     let array: any = [];
@@ -192,19 +162,6 @@ const IndividualPartner: React.FC<Props> = ({ navigation, route }) => {
     }
     return combinedText;
   };
-
-  useFocusEffect(
-    React.useCallback(() => {
-      if (authData && authData?.orgId && trackListUnique) {
-        trackListUnique?.map((item: any) => {
-          if (item?.id === authData?.trackId) {
-            navigateDetailPage(item);
-            setAuthData(null);
-          }
-        });
-      }
-    }, [trackListUnique, authData])
-  );
 
   const HeaderList = () => {
     return (
