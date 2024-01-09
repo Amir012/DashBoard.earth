@@ -112,9 +112,6 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
   const handleBackNavigation = () => {
     navigation.goBack();
   };
-  const handleClimateNaviigation = () => {
-    navigation.navigate("UserInterests", { data: "meTab" });
-  };
   const handleNeigbhorhoodNavigation = () => {
     navigation.navigate("NeighborhoodScreen", { data: "meTab" });
   };
@@ -134,9 +131,6 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
     Linking.openSettings();
     setHandlePopUp(false);
   };
-  // const handleUserDetail = () => {
-  //   navigation.navigate("UserAccountDetails");
-  // };
 
   const Close = () => {
     setmeTabModal(false);
@@ -170,22 +164,6 @@ const UserSettingScreen: React.FC<Props> = ({ navigation }) => {
           onPressHandlePopup={() => setHandlePopUp(true)}
           onPressHandleGoToSetting={handleGoToSetting}
         />
-        {/* <SettingButton
-          title={LanguageTranslation("ACCOUNT_DETAILS", languages)}
-          onPress={handleUserDetail}
-          description={LanguageTranslation(
-            "ACCOUNT_DETAILS_SUBTITLE",
-            languages
-          )}
-        /> */}
-        {/* <SettingButton
-          onPress={handleClimateNaviigation}
-          title={LanguageTranslation("EDIT_CLIMATE_INTERESTS", languages)}
-          description={LanguageTranslation(
-            "EDIT_CLIMATE_INTERESTS_SUBTITLE",
-            languages
-          )}
-        /> */}
         <SettingButton
           onPress={handleNeigbhorhoodNavigation}
           title={LanguageTranslation("EDIT_NEIGHBORHOOD", languages) || "Edit"}
