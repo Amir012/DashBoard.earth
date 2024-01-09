@@ -33,7 +33,6 @@ import { LanguageTranslation } from "utils/LanguageData";
 import { LanguageData } from "services/state";
 import { GET_USER_MEMBERSHIP } from "modules/Program";
 import PartnersNavigator from "./partners";
-import HomeScreen from "screens/HomeScreen/Homescreen";
 import { StyleSheet, Text, View } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 const BottomTab = createBottomTabNavigator<BottomTabParamList>();
@@ -106,7 +105,7 @@ export default function BottomTabNavigator({ navigation }) {
       >
         <BottomTab.Screen
           name={"Home"}
-          component={HomeScreen}
+          component={"HomeScreen"}
           listeners={() => ({
             tabPress: () => {
               global.modal_previous_screen = "home_tab";
