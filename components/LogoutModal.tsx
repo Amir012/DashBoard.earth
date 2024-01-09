@@ -6,7 +6,7 @@ import Modal from "react-native-modal";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { LanguageTranslation } from "utils/LanguageData";
 import { useRecoilValue, useResetRecoilState, useSetRecoilState } from "recoil";
-import { LanguageData, afterAuthDataState, LoggedInUserId, BranchParamsList, compostTrackData, compostTrackExist } from "services/state";
+import { LanguageData, LoggedInUserId, BranchParamsList, compostTrackData, compostTrackExist } from "services/state";
 import { storageService } from "services/storage";
 import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
@@ -36,7 +36,6 @@ const LogoutModal: React.FC<Props> = ({
   const language = useRecoilValue(LanguageData);
   const resetList: any = useResetRecoilState(LoggedInUserId);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
-  const setAuthData: any = useSetRecoilState(afterAuthDataState);
   const BranchParams = useResetRecoilState(BranchParamsList);
   const setCompostTrack = useSetRecoilState(compostTrackExist);
   const setCompostTrackData: any = useSetRecoilState(compostTrackData);
@@ -73,7 +72,6 @@ const LogoutModal: React.FC<Props> = ({
         data: { "logged in": false },
       });
     }
-    setAuthData(null);
     CustomerIO?.clearIdentify();
     try{
       if(!__DEV__){

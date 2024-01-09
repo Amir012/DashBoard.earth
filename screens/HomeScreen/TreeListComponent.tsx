@@ -9,7 +9,6 @@ import { useRecoilValue, useSetRecoilState } from "recoil";
 import Button from "components/Button";
 import {
   actionDetailOpen,
-  afterAuthDataState,
   LanguageData,
   TrackId,
   userActionState,
@@ -40,12 +39,6 @@ const TreeListComponent: React.FC<Props> = ({
   const language = useRecoilValue(LanguageData);
   const setActionDetailOpen = useSetRecoilState(actionDetailOpen);
   const setUserAction = useSetRecoilState(userActionState);
-  const authData = useRecoilValue(afterAuthDataState);
-  useEffect(() => {
-    if (afterAuthActionNavigation && authData) {
-      handleNavigation(authData);
-    }
-  });
   const handleNavigation = (item: any) => {
     setTrackId(item?.trackId);
     setUserAction(true);

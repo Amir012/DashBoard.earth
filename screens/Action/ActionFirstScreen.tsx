@@ -22,7 +22,6 @@ import TagsComponent from "./../HomeScreen/TagsComponent";
 import MorePathdummy from "./Morepathdummy";
 import { useFocusEffect, useScrollToTop } from "@react-navigation/native";
 import Button from "components/Button";
-import DefaultUserModal from "components/DefaultUserModal";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import ProgramDetailActionCard from "screens/ProgramsDetailView/components/ProgramDetailActionCard";
 import { LinearGradient } from "expo-linear-gradient";
@@ -41,8 +40,6 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
   const setMemberShipSource = useSetRecoilState(MemberShipSource);
   const [learnCompostingState, setLearnCompostingState] = useState(true);
   const [trackExist, setTrackExist] = useState(false);
-  const [meTabModal, setmeTabModal] = useState(false);
-  const [ViewAll, setViewAll] = useState(false);
   const { updateDataTags, tracksList, actionList, isLoading, dataTagsList } =
     useActions();
   const [anonymousUser, setanonymousUser] = useState<any>();
@@ -96,11 +93,6 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
       updateDataTags(undefined);
     }
   }, [route]);
-
-  const Close = () => {
-    setViewAll(false);
-    setmeTabModal(false);
-  };
 
   const isempty = () => {
     return (
@@ -200,12 +192,6 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
           />
         </ScrollView>
       </View>
-      <DefaultUserModal
-        navigation={navigation}
-        hide={() => Close()}
-        isVisible={meTabModal}
-        viewall={ViewAll}
-      />
       <Modal isVisible={trackExist}>
         <View style={styles.modalContainer}>
           <Text style={styles.modalTitle}>

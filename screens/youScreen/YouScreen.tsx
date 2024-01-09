@@ -13,7 +13,6 @@ import {
   LanguageData,
   LoggedInUserId,
   UserInfo,
-  afterAuthDataState,
 } from "services/state";
 import { LanguageTranslation } from "utils/LanguageData";
 import { useLazyQuery, useQuery } from "@apollo/client";
@@ -48,8 +47,6 @@ const YouScreen: React.FC<Props> = ({ navigation, route }) => {
   const [filteredImpactdata1_1, setFilteredImpactdata1_1] = useState();
   const [filteredImpactdata1_2, setFilteredImpactdata1_2] = useState();
   const [filteredImpactdata1_3, setFilteredImpactdata1_3] = useState();
-  const setAuthData = useSetRecoilState(afterAuthDataState);
-  const authData = useRecoilValue(afterAuthDataState);
 
   const { data: userImpactData } = useQuery(CURRENT_USER_DATA, {
     fetchPolicy: "network-only",
@@ -85,12 +82,7 @@ const YouScreen: React.FC<Props> = ({ navigation, route }) => {
       }
     }
   };
-  useFocusEffect(
-    React.useCallback(() => {
-      setAuthData(null);
-    }, [authData])
-  );
-
+ 
   const getImpactSeparatelist = (Tag1_1: any, tagStr: any) => {
     let impactValue1_1: any = [];
     let lastDashIndex = 1;
@@ -320,7 +312,6 @@ const YouScreen: React.FC<Props> = ({ navigation, route }) => {
         >
           <TouchableOpacity
             onPress={() => {
-              setAuthData(null);
               navigation.goBack();
             }}
             style={styles.backButton}

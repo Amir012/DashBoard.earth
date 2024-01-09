@@ -18,7 +18,6 @@ import { ActivityIndicator } from "react-native-paper";
 import Modal from "react-native-modal";
 
 import {
-  afterAuthDataState,
   hasBranchDeepLink,
   LanguageData,
   LoggedInUserId,
@@ -52,7 +51,6 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
   const ParamsList = route?.params?.ParamsList;
   const IsOrganizationJoin = useRecoilValue(organizationJoin);
   const setMemberShipSource = useSetRecoilState(MemberShipSource);
-  const authData = useRecoilValue(afterAuthDataState);
   const { data: localPartnerData } = useQuery(GET_LOCAL_PARTNERS_DATA, {
     variables: {
       userId: loggedInUserId,
@@ -64,20 +62,8 @@ const LocalPartners: React.FC<Props> = ({ navigation, route }) => {
     },
     fetchPolicy: "no-cache",
   });
-  useFocusEffect(
-    React.useCallback(() => {
-      if (authData && authData?.orgId && partnerList) {
-        partnerList?.map((item: any) => {
-          if (
-            item?.id === authData?.orgId ||
-            item?.organization?.id === authData?.orgId
-          ) {
-            HandleNext(item);
-          }
-        });
-      }
-    }, [partnerList, authData])
-  );
+
+
   const HandleNext = (item: any) => {
     global.navigation_tap = "LocalPartners";
     setMemberShipSource("partner_path");

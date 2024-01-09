@@ -51,7 +51,6 @@ import {
   organizationJoin,
   partnerTrackAvaiable,
   UserSavedLocationWithBound,
-  afterAuthDataState,
   compostTrackData,
 } from "services/state";
 import { useSegment } from "hooks/useSegment";
@@ -73,7 +72,6 @@ import {
 } from "customerio-reactnative";
 import Constants from "expo-constants";
 import LogRocket from "@logrocket/react-native";
-import DefaultUserModal from "components/DefaultUserModal";
 import LogoutModal from "components/LogoutModal";
 import { useDelayedMountHook } from "utils/hooks";
 import { useUserSettings } from "context/UserProvider";
@@ -113,8 +111,6 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
   const swiperRef = useRef(null);
   const resetList = useResetRecoilState(LoggedInUserId);
   const client = useApolloClient();
-  const authData = useRecoilValue(afterAuthDataState);
-  const setAuthData = useSetRecoilState(afterAuthDataState);
   const [anonymousDeepLink, setAnonymousDeepLink] = useState(false);
   const [anonymousUser, setanonymousUser] = useState<any>();
   const [neighboorhoodName, setNeighboorhoodName] = useState<any>();
@@ -987,35 +983,6 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
     allDefaultActionList,
   ]);
 
-  useEffect(() => {
-    if (authData?.screenName === "HomeScreen") {
-      (async () => {
-        const userInfo = await AsyncStorage.getItem("USER_INFO");
-        if (!userInfo && authData) {
-          if (
-            authData?.screenName === "HomeScreen" &&
-            filterdstatus?.length > 0
-          ) {
-            global.navigation_tap = authData?.screenName;
-            let actionNotAtHome = false;
-            filterdstatus?.map((item: any) => {
-              if (item?.action?.id === authData?.actionId) {
-                setAfterAuthActionNavigation(true);
-                actionNotAtHome = true;
-              }
-            });
-            if (!actionNotAtHome) {
-              setTrackExist(true);
-            }
-            setAuthData(null);
-          }
-        }
-      })();
-    }
-  }, [filterdstatus]);
-  useEffect(() => {
-    handleNavigation();
-  }, []);
   const { data: compostTrack, loading: compostTrachLoading } = useQuery(
     GET_USER_JOINED_AND_COMPOST_TRACK,
     {
@@ -1053,23 +1020,6 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
       }
     }
   };
-  const handleNavigation = useCallback(() => {
-    (async () => {
-      const userInfo = await AsyncStorage.getItem("USER_INFO");
-      if (!userInfo && authData) {
-        if (
-          authData?.screenName === "ActionFirstScreen" ||
-          authData?.screenName === "PathDiscoverScreen"
-        ) {
-          navigation.navigate("ActionFirstScreen");
-        } else if (authData?.orgId) {
-          navigation.navigate("LocalPartners");
-        } else if (authData?.screenName === "MyDashboard") {
-          navigation.navigate("MyDashboard");
-        }
-      }
-    })();
-  }, [authData]);
 
   const Close = () => {
     setNotificationModal(false);
@@ -1146,11 +1096,6 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
             </View>
           </ScrollView>
         </View>
-        <DefaultUserModal
-          navigation={navigation}
-          hide={() => Close()}
-          isVisible={anonymousDeepLink}
-        />
         <Modal isVisible={trackExist}>
           <View style={styles.modalContainer}>
             <Text style={styles.modalTitle}>
