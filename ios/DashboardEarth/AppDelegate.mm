@@ -7,6 +7,7 @@
 #import <React/RCTConvert.h>
 
 #import <React/RCTAppSetupUtils.h>
+#import <Firebase.h>
 
 #import "ExpoModulesCore-Swift.h"
 #import "DashboardEarth-Swift.h"
@@ -43,6 +44,8 @@ DashboardEarthPushNotificationsHandler* notificationHandler = [[DashboardEarthPu
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
+  [FIRApp configure];
+  
 //Custom Add For FB
   [[FBSDKApplicationDelegate sharedInstance] application:application
                        didFinishLaunchingWithOptions:launchOptions];
