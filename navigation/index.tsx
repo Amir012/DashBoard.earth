@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { AppState, ColorSchemeName } from "react-native";
 import {
   NavigationContainer,
@@ -77,9 +77,7 @@ import SignUpBeta from "screens/Beta/SignUpBeta";
 import CompostBottomTabNavigator from "./Compost/CompostIndex";
 import CompostSignInScreen from "screens/Beta/BetaSignIn";
 import { storageService } from "services/storage";
-import { callBranchWithoutVariable } from "utils/Branch";
 import IndividualPartner from "screens/Partners/IndividualPartner";
-import CompostSwap from "screens/Beta/CompostHomeScreen/CompostHomeSwap";
 import Learn from "screens/Beta/Learn/Learn";
 import DashboardNavigator from "./tabs/dashboard";
 import ActionCompleted from "../screens/Action/ActionCompleted";
@@ -110,7 +108,6 @@ const RootNavigator = () => {
           const eventName = "af_session_started";
           const eventValues = {};
           AppsFlyer(eventName, eventValues);
-          callBranchWithoutVariable("session_started");
         }
       } else if (appState === 'inactive'||appState==="active") {
         if (nextAppState === "background") {

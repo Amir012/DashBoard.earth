@@ -24,6 +24,7 @@
     "build-ios-dev": "yarn stage:env && ENVFILE=.env.app eas build --clear-cache -p ios --profile dev --local",
     "build-ios-stage": "yarn stage:env && ENVFILE=.env.app eas build --clear-cache -p ios --profile staging --local",
     "build-ios-prod": "yarn prod:env && ENVFILE=.env.app eas build --clear-cache -p ios --profile production --local",
+    "build-ios-storybook": "yarn stage:env && STORYBOOK_ENABLED='true' ENVFILE=.env.app eas build --clear-cache -p ios --profile production --local",
     "build-ios-candidate": "yarn prod:env && ENVFILE=.env.app eas build -p ios --profile candidate",
     "build-android-candidate": "yarn prod:env && eas build -p android --profile candidate",
     "update-dev": "eas update --branch dev-529",
