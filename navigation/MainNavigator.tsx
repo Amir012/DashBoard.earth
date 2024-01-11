@@ -293,7 +293,6 @@ export const MainNavigation = ({ navigation }: Props) => {
     }
     if (ParamsList?.userObject && global.friend_referer === false) {
       global.friend_referer = true;
-      callBranchWithoutVariable("branch_referer", ParamsList?.userObject);
     }
     if (
       !userId &&

@@ -40,7 +40,6 @@ import MarkDown from "components/MarkDown";
 import { LanguageTranslation } from "utils/LanguageData";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { AppsFlyer } from "constants/AppsFlyer";
-import { callBranchWithoutVariable } from "utils/Branch";
 
 interface Props {
   navigation: any;
@@ -190,7 +189,6 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
             let dataIs = {
               track_name: trackData?.track?.name,
             };
-            callBranchWithoutVariable("path_joined", dataIs);
             const eventName = "path_joined";
             const eventValues = { track_name: trackData?.track?.name };
             AppsFlyer(eventName, eventValues);
