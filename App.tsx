@@ -25,7 +25,7 @@ import { Settings } from "react-native-fbsdk-next";
 import { NotificationsProvider } from "context/NotificationsProvider";
 import { ActionsProvider } from "context/ActionsProvider";
 import { ImpactProvider } from "context/ImpactProvider";
-import Constants from "expo-constants";
+import { remoteConfigService } from "services/remoteConfig";
 
 const tracking = () => {
   if (Platform.OS === "ios") {
@@ -38,6 +38,8 @@ const tracking = () => {
 };
 
 tracking();
+
+remoteConfigService.init();
 
 export default function App() {
   const isLoadingComplete = useCachedResources();

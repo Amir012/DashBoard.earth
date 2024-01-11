@@ -29,6 +29,8 @@ target 'DashboardEarth' do
   pod "FirebaseCore", :modular_headers => true
   pod "FirebaseMessaging", :modular_headers => true
   pod "GoogleUtilities", :modular_headers => true
+  pod "FirebaseABTesting", :modular_headers => true
+  pod "FirebaseInstallations", :modular_headers => true
 
   pod 'react-native-appsflyer', :path => '../node_modules/react-native-appsflyer'
   pod 'CustomerIO-DashboardEarth', :path => '../node_modules/customerio-reactnative/Pods/'
