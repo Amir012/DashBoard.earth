@@ -144,18 +144,6 @@ export const ALL_TRACKS_BY_ACTION = gql`
   }
 `;
 
-export const GET_LOCAL_LEADER_INFO = gql`
-  query getLocalLeaderInfo($userId: UUID!) {
-    user(id: $userId){
-      displayName
-      id
-      userProfile{
-        localLeaderInfo
-      }
-    }
-  }
-`;
-
 export const ACTION_DETAILS = gql`
   query ActionDetail($trackId: UUID!, $actionId: UUID!, $userId: UUID!, $userActionId: UUID!) {
     track(id:$trackId){
