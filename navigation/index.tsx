@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from "react";
-import { AppState, ColorSchemeName } from "react-native";
+import React, { useEffect, useRef, useState } from "react";
+import { AppState, AppStateStatus, ColorSchemeName } from "react-native";
 import {
   NavigationContainer,
   DefaultTheme,
@@ -85,67 +85,69 @@ import { OnboardingSecondScreen } from "screens/OnboardingScreens/OnBoardingSeco
 import { OnboardingThirdScreen } from "screens/OnboardingScreens/OnboardingThirdScreen/OnboardingThirdScreen";
 import { OnboardingForthScreen } from "screens/OnboardingScreens/OnboardingForthScreen/OnboardingForthScreen";
 import { OnboardingFirst } from "screens/OnboardingScreens/OnboardingFirst/OnboardingFirst";
+import throttle from "lodash.throttle";
 
 const Stack = createStackNavigator();
 
 const RootNavigator = () => {
   const { Segment } = useSegment();
 
-  const [appState, setAppState] = useState(AppState.currentState);
+  const latestAppState = React.useRef(AppState.currentState);
+
+  const throtteledStateHandler = throttle(
+    async (nextAppState: AppStateStatus) => {
+      if (latestAppState.current === nextAppState) {
+        return;
+      }
+
+      const userId: any = await storageService.getUserId();
+
+      if (
+        latestAppState.current == "background" &&
+        nextAppState === "active"
+      ) {
+        analyticsService.track({ event: "session_started", userId });
+
+        const eventName = "af_session_started";
+        const eventValues = {};
+        AppsFlyer(eventName, eventValues);
+      } else if (
+        latestAppState.current.match(/inactive|active/) &&
+        nextAppState === "background"
+      ) {
+        analyticsService.track({ event: "session_ended", userId });
+      }
+
+      latestAppState.current = nextAppState;
+    },
+    800
+  );
 
   useEffect(() => {
-    const handleAppStateChange = async(nextAppState) => {
-      const userId: any = await storageService.getUserId(); 
-      if (appState.match(/inactive|background/) && nextAppState === 'active') {
-        if (nextAppState === "active") {
-          if (userId) {
-            Segment?.cio?.track(userId, { name: "session_started" });
-          }
-          else{
-            analyticsService.track({ event: "session_started" }); 
-          }
-          analytics.track("session_started");
-          const eventName = "af_session_started";
-          const eventValues = {};
-          AppsFlyer(eventName, eventValues);
-        }
-      } else if (appState === 'inactive'||appState==="active") {
-        if (nextAppState === "background") {
-          if (userId) {
-            Segment?.cio?.track(userId, { name: "session_ended" });
-          }
-          else
-          {
-            analyticsService.track({ event: "session_ended" }); 
-          }
-        }
-      }
-      setAppState(nextAppState);
-    };
-
-    const appStateSubscription = AppState.addEventListener('change', handleAppStateChange);
+    const appStateSubscription = AppState.addEventListener(
+      "change",
+      throtteledStateHandler
+    );
 
     return () => {
       appStateSubscription.remove();
     };
-  }, [appState]);
-  useEffect(()=>{
-    let firsttime=true;
-    if(firsttime){
-      firsttime=false;
+  }, []);
+  useEffect(() => {
+    let firsttime = true;
+    if (firsttime) {
+      firsttime = false;
       handleAppOpen();
-      
     }
-  },[])
-    const handleAppOpen=async()=>{
-      const userId: any = await storageService.getUserId();
-      if(userId){
-        Segment?.cio?.track(userId, { name: "app_open" });
-      }
-      else{    
-        analyticsService.track({ event: "app_open" }); 
-      }
+  }, []);
+  const handleAppOpen = async () => {
+    const userId: any = await storageService.getUserId();
+    if (userId) {
+      Segment?.cio?.track(userId, { name: "app_open" });
+    } else {
+      analyticsService.track({ event: "app_open" });
     }
+  };
   return (
     <Stack.Navigator
       initialRouteName="AppAutoUpdateScreen"
@@ -331,7 +333,7 @@ const RootNavigator = () => {
           headerShown: false,
         }}
       />
-       <Stack.Screen
+      <Stack.Screen
         name="OnboardingScreen1"
         component={OnboardingFirst}
         options={{
@@ -688,7 +690,7 @@ const RootNavigator = () => {
         component={DashboardNavigator}
         options={{
           headerShown: false,
-          gestureEnabled:false,
+          gestureEnabled: false,
         }}
       />
       <Stack.Screen
