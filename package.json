@@ -95,6 +95,7 @@
     "global": "^4.4.0",
     "hyphen": "^1.6.4",
     "lodash.get": "^4.4.2",
+    "lodash.throttle": "^4.1.1",
     "lottie-react-native": "^6.4.1",
     "mixpanel-react-native": "^2.1.0",
     "moment": "^2.29.4",
