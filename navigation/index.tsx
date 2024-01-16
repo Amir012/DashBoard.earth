@@ -142,7 +142,7 @@ const RootNavigator = () => {
   }, []);
   const handleAppOpen = async () => {
     const userId: any = await storageService.getUserId();
-    analyticsService.track({ event: "App_open", userId });
+    analyticsService.track({ event: "app_open", userId });
   };
   return (
     <Stack.Navigator

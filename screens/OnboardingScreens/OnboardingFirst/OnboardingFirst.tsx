@@ -21,7 +21,7 @@ interface Props {
 const OnboardingFirst = ({ navigation }: Props) => {
   const language = useRecoilValue(LanguageData);
   const isScreenHeightLessThan700 = useScreenHeight();
-  const experiment1Value = remoteConfigService.getBoolean("experiment_1");
+  const firstExperiment = remoteConfigService.getBoolean("experiment_1");
   const { Segment } = useSegment();
   const handleNavigation = () => {
     analyticsService.track({
@@ -58,7 +58,7 @@ const OnboardingFirst = ({ navigation }: Props) => {
         }
         des_line={isScreenHeightLessThan700 ? 3 : 4}
         title={LanguageTranslation("SPLASH_SCREEN_HEADER", language)}
-        description={experiment1Value?LanguageTranslation("SPLASH_SCREEN_BODY", language):LanguageTranslation("SPLASH_SCREENBODYB",language)}
+        description={firstExperiment?LanguageTranslation("SPLASH_SCREEN_BODY", language):LanguageTranslation("SPLASH_SCREENBODYB",language)}
       />
       <View style={{ zIndex: 1 }}>
         <PrimaryButton
@@ -84,12 +84,12 @@ const OnboardingFirst = ({ navigation }: Props) => {
       />
       <View style={styles.notLAContainer}>
         <TouchableOpacity style={styles.notLaFlow} onPress={handleNonResident}>
-          <Text style={[experiment1Value?styles.notLaText:styles.notLAText_2]}>
+          <Text style={[firstExperiment?styles.notLaText:styles.notLAText_2]}>
             {LanguageTranslation("ENTRY_NOT_AN_LA_RESIDENT", language)}
           </Text>
         </TouchableOpacity>
       </View>
-      {experiment1Value?
+      {firstExperiment?
       <OnboardingBackground />:null}
     </View>
   );
