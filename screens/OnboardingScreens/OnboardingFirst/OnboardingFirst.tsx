@@ -13,6 +13,7 @@ import { useSegment } from "hooks/useSegment";
 import { TouchableOpacity } from "react-native-gesture-handler";
 import styles from "./styles";
 import useScreenHeight from "components/UserscreenHeight";
+import { remoteConfigService } from "services/remoteConfig";
 interface Props {
   naviagtion: any;
 }
@@ -20,7 +21,7 @@ interface Props {
 const OnboardingFirst = ({ navigation }: Props) => {
   const language = useRecoilValue(LanguageData);
   const isScreenHeightLessThan700 = useScreenHeight();
-
+  const firstExperiment = remoteConfigService.getBoolean("experiment_1");
   const { Segment } = useSegment();
   const handleNavigation = () => {
     analyticsService.track({
@@ -57,7 +58,7 @@ const OnboardingFirst = ({ navigation }: Props) => {
         }
         des_line={isScreenHeightLessThan700 ? 3 : 4}
         title={LanguageTranslation("SPLASH_SCREEN_HEADER", language)}
-        description={LanguageTranslation("SPLASH_SCREEN_BODY", language)}
+        description={firstExperiment?LanguageTranslation("SPLASH_SCREEN_BODY", language):LanguageTranslation("SPLASH_SCREENBODYB",language)}
       />
       <View style={{ zIndex: 1 }}>
         <PrimaryButton
@@ -83,12 +84,13 @@ const OnboardingFirst = ({ navigation }: Props) => {
       />
       <View style={styles.notLAContainer}>
         <TouchableOpacity style={styles.notLaFlow} onPress={handleNonResident}>
-          <Text style={[styles.notLaText]}>
+          <Text style={[firstExperiment?styles.notLaText:styles.notLAText_2]}>
             {LanguageTranslation("ENTRY_NOT_AN_LA_RESIDENT", language)}
           </Text>
         </TouchableOpacity>
       </View>
-      <OnboardingBackground />
+      {firstExperiment?
+      <OnboardingBackground />:null}
     </View>
   );
 };

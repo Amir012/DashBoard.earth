@@ -88,6 +88,13 @@ const styles = StyleSheet.create({
       ...Typography.gilroyBold_16_line21,
       letterSpacing: 0.48,
     },
+    notLAText_2:{
+        color: Colors.primaryGround900,
+        opacity: 0.9,
+        textDecorationLine: "underline",
+        ...Typography.gilroyBold_16_line21,
+        letterSpacing: 0.48,
+    },
     notLaFlow: {
       textAlign: "center",
     },
