@@ -13,7 +13,6 @@ import { ParamList } from "navigation/tabs/types";
 import { StackNavigationProp } from "@react-navigation/stack";
 import { default as ProgressImage } from "react-native-image-progress";
 import Markdown from "react-native-markdown-display";
-import * as ImagePicker from "expo-image-picker";
 import BackArrow from "assets/svg/back-dark.svg";
 import { analytics } from "services/analytics";
 import { useSegment } from "../../../hooks/useSegment";
@@ -73,8 +72,6 @@ const DetailPhotoUpload: React.FC<Props> = ({ navigation, route }) => {
       from: route?.params?.from
     };
     photoUploadParam(paramsValues);
-    await ImagePicker.requestMediaLibraryPermissionsAsync();
-    await ImagePicker.requestCameraPermissionsAsync();
     if (route?.params?.userLocationSetup) {
       navigation.navigate("PhotoLocationUpdate", { paramValues });
     } else {

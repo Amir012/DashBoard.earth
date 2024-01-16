@@ -26,7 +26,7 @@ import * as mime from "react-native-mime-types";
 import BackBold from "assets/svg/BackBold.svg";
 import { useActionSheet } from "@expo/react-native-action-sheet";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import * as ImagePicker from "expo-image-picker";
+import ImagePicker from "react-native-image-crop-picker";
 import * as ImageManipulator from "expo-image-manipulator";
 import { ActivityIndicator } from "react-native-paper";
 import * as Location from "expo-location";
@@ -219,16 +219,14 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
       async (buttonIndex) => {
         callSegmentForPhoto("action item - photo upload completed");
         if (buttonIndex === 0) {
-          const { status } =
-            await ImagePicker.requestMediaLibraryPermissionsAsync();
-          if (status === "granted") {
-            let result: any = await ImagePicker.launchImageLibraryAsync({
-              mediaTypes: ImagePicker.MediaTypeOptions.All,
-              quality: 1,
-              exif: true,
-            });
-            if (!result?.cancelled) {
-              setImageForLoading(result?.uri);
+          const result = await ImagePicker.openPicker({
+            width: 300,
+            height: 400,
+            cropping: true,
+            includeExif:true,
+          });
+            if (result) {
+              setImageForLoading(result?.path|| result.sourceURL);
               callSegmentForPhoto(
                 "action item - verification photo location started"
               );
@@ -239,49 +237,25 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
               }
               setImageLoading(true);
               setDataForImage(result);
-            } else if (result?.cancelled) {
+            } else if (!result) {
               navigationGoBack();
             }
-          } else {
-            alert("Permission denied for library");
-            navigation.pop();
-          }
         } else if (buttonIndex === 1) {
-          const { status } = await ImagePicker.requestCameraPermissionsAsync();
-          if (status !== "granted") {
-            let result: any = await ImagePicker.launchCameraAsync({
-              mediaTypes: ImagePicker.MediaTypeOptions.All,
-              allowsEditing: true,
-              quality: 1,
-              exif: true,
-            });
-            if (!result?.cancelled) {
-              setImageForLoading(result?.uri);
+         let result = await ImagePicker.openCamera({
+            width: 300,
+            height: 400,
+            cropping: false,
+            includeExif:true,
+          });
+
+          if (result) {
+            
+              setImageForLoading(result?.path|| result.sourceURL);
               callSegmentForPhoto(
                 "action item - verification photo location started"
               );
               setImageLoading(true);
               setDataForImage(result);
-            } else if (result?.cancelled) {
-              navigationGoBack();
-            }
-          } else {
-            let result: any = await ImagePicker.launchCameraAsync({
-              mediaTypes: ImagePicker.MediaTypeOptions.All,
-              allowsEditing: true,
-              quality: 1,
-              exif: true,
-            });
-            if (!result?.cancelled) {
-              setImageForLoading(result?.uri);
-              callSegmentForPhoto(
-                "action item - verification photo location started"
-              );
-              setImageLoading(true);
-              setDataForImage(result);
-            } else if (result?.cancelled) {
-              navigationGoBack();
-            }
           }
         } else if (buttonIndex === 1 && __DEV__) {
           alert("Not Allowed on simulator");
@@ -301,18 +275,18 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
     if (result) {
       let manip;
       if (result?.height <= result?.width) {
-        manip = await ImageManipulator.manipulateAsync(result?.uri, [
+        manip = await ImageManipulator.manipulateAsync(result?.path, [
           { resize: { width: 1000 } },
         ]);
       } else {
-        manip = await ImageManipulator.manipulateAsync(result?.uri, [
+        manip = await ImageManipulator.manipulateAsync(result?.path, [
           { resize: { height: 1000 } },
         ]);
       }
       const fileValue = generateRNFile(manip?.uri, `picture-${Date.now()}`);
       setFile(fileValue);
       setImageData(result);
-      setImage(result?.uri);
+      setImage(result?.path);
       setLoading(false);
       if (simplePhotoUplloading) {
         setSpecificLoading(true);
