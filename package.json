@@ -1,6 +1,6 @@
 {
   "name": "Dashboard.Earth",
-  "version": "5.2.9",
+  "version": "5.3.0",
   "scripts": {
     "postinstall": "patch-package",
     "start": "expo start --dev-client",
@@ -27,12 +27,12 @@
     "build-ios-storybook": "yarn stage:env && STORYBOOK_ENABLED='true' ENVFILE=.env.app eas build --clear-cache -p ios --profile production --local",
     "build-ios-candidate": "yarn prod:env && ENVFILE=.env.app eas build -p ios --profile candidate",
     "build-android-candidate": "yarn prod:env && eas build -p android --profile candidate",
-    "update-dev": "eas update --branch dev-529",
-    "update-stage": "eas update --branch staging-529",
-    "update-prod": "eas update --branch production-529",
-    "update-candidate": "eas update --branch production-529-final",
-    "update-dev-stage": "eas update --branch staging-529",
-    "update-dev-prod": "eas update --branch production-529-final",
+    "update-dev": "eas update --branch dev-530",
+    "update-stage": "eas update --branch staging-530",
+    "update-prod": "eas update --branch production-530",
+    "update-candidate": "eas update --branch production-530-final",
+    "update-dev-stage": "eas update --branch staging-530",
+    "update-dev-prod": "eas update --branch production-530-final",
     "storybook-ios": "yarn stage:env && STORYBOOK_ENABLED='true' ENVFILE=.env.app expo run:ios",
     "storybook-generate": "sb-rn-get-stories",
     "storybook-watch": "sb-rn-watcher"
