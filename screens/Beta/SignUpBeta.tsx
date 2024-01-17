@@ -22,6 +22,7 @@ import {
   isPasswordsMatch,
 } from "../Auth/helpers";
 import {
+  BranchParamsList,
   LanguageData,
   LoggedInUserEmail,
   LoggedInUserId,
@@ -31,9 +32,7 @@ import {
 } from "../../services/state";
 import BetaInput from "components/BetaInput";
 import { useLazyQuery, useMutation } from "@apollo/client";
-import {
-  GET_USER_JOINED_AND_COMPOST_TRACK,
-} from "modules/Program";
+import { GET_USER_JOINED_AND_COMPOST_TRACK } from "modules/Program";
 import {
   CREATE_USER_SETTINGS_AND_PROFILE_FOR_COMPOST,
   REGISTER,
@@ -45,6 +44,10 @@ import { analytics, analyticsService } from "services/analytics";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useUserSettings } from "context/UserProvider";
 import { ScrollView } from "react-native-gesture-handler";
+import * as LinkingExpo from "expo-linking";
+import { useLinkTo } from "@react-navigation/native";
+import extractPathFromURL from "@react-navigation/native/src/extractPathFromURL";
+
 interface Props {
   navigation: any;
   route: any;
@@ -84,13 +87,15 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
   const [lastNameError, setLastNameError] = useState<string | undefined>(
     undefined
   );
+  const ParamsList: any = useRecoilValue(BranchParamsList);
+
 
   const [register, { data: registerResponse, error: registerError }] =
     useMutation<RegisterResponse>(REGISTER);
 
-    const [createUserSettings] = useMutation<unknown>(
-      CREATE_USER_SETTINGS_AND_PROFILE_FOR_COMPOST,
-    );
+  const [createUserSettings] = useMutation<unknown>(
+    CREATE_USER_SETTINGS_AND_PROFILE_FOR_COMPOST
+  );
   const [getCompostAndJoinedTrack, { data: compostTrack }] = useLazyQuery(
     GET_USER_JOINED_AND_COMPOST_TRACK,
     {
@@ -99,6 +104,7 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
   );
 
   const { syncTimezone } = useUserSettings();
+  const linkTo = useLinkTo();
 
   useEffect(() => {
     const notFilled =
@@ -197,9 +203,9 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
           await storageService.setAccessToken(accessToken);
           await storageService.setUserId(userId);
           await AsyncStorage.setItem("USER_EMAIL", email);
-          
+
           syncTimezone();
-const displayName = `${firstName} ${lastName
+          const displayName = `${firstName} ${lastName
             .charAt(0)
             .toUpperCase()}`;
           await createUserSettings({
@@ -248,15 +254,34 @@ const displayName = `${firstName} ${lastName
         );
         await storageService.setCompostMVP("true");
         if (!idExist) {
+          if (
+            ParamsList?.link &&
+            ParamsList?.link?.indexOf("dashboard-earth://") > -1
+          ) {
+            const path = extractPathFromURL(
+              [LinkingExpo.createURL("/")],
+              ParamsList?.link
+            );
+            if (path) {
+              const pathWithSlash = path.startsWith("/") ? path : "/" + path;
+              linkTo(pathWithSlash);
+            } else {
+              navigation.reset({
+                index: 0,
+                routes: [{ name: "BetaWelcomeScreen" }],
+              });
+            }
+          } else {
+            navigation.reset({
+              index: 0,
+              routes: [{ name: "BetaWelcomeScreen" }],
+            });
+          }
+        } else {
           navigation.reset({
             index: 0,
-            routes: [{ name: "BetaWelcomeScreen" }],
+            routes: [{ name: "CompostRoot" }],
           });
-      } else {
-          navigation.reset({
-          index: 0,
-          routes: [{ name: "CompostRoot" }],
-        });
         }
       }
     })();
