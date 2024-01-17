@@ -114,19 +114,17 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
   );
   const linkTo = useLinkTo();
 
-
   GoogleSignin.configure({
     webClientId:
       "57421375169-gjocqlmc8gtmu70ra5ls3c2fmkehlnb5.apps.googleusercontent.com",
   });
 
-const [getCompostAndJoinedTrack, { data: compostTrack }] = useLazyQuery(
+  const [getCompostAndJoinedTrack, { data: compostTrack }] = useLazyQuery(
     GET_USER_JOINED_AND_COMPOST_TRACK,
     {
       fetchPolicy: "no-cache",
     }
   );
-
 
   useEffect(() => {
     const notFilled = password?.length === 0 || email?.length === 0;
@@ -787,21 +785,41 @@ const [getCompostAndJoinedTrack, { data: compostTrack }] = useLazyQuery(
         );
         await storageService.setCompostMVP("true");
         if (!idExist) {
-            navigation.reset({
-              index: 0,
-              routes: [{ name: "BetaWelcomeScreen" }],
-            });
-        } else {
-          setCompostTrack(true);
-          if (ParamsList?.link && ParamsList?.link?.indexOf("dashboard-earth://") > -1) {
+          if (
+            ParamsList?.link &&
+            ParamsList?.link?.indexOf("dashboard-earth://") > -1
+          ) {
             const path = extractPathFromURL(
               [LinkingExpo.createURL("/")],
               ParamsList?.link
             );
             if (path) {
-              const pathWithSlash = path.startsWith("/")
-                ? path
-                : "/" + path;
+              const pathWithSlash = path.startsWith("/") ? path : "/" + path;
+              linkTo(pathWithSlash);
+            } else {
+              navigation.reset({
+                index: 0,
+                routes: [{ name: "BetaWelcomeScreen" }],
+              });
+            }
+          } else {
+            navigation.reset({
+              index: 0,
+              routes: [{ name: "BetaWelcomeScreen" }],
+            });
+          }
+        } else {
+          setCompostTrack(true);
+          if (
+            ParamsList?.link &&
+            ParamsList?.link?.indexOf("dashboard-earth://") > -1
+          ) {
+            const path = extractPathFromURL(
+              [LinkingExpo.createURL("/")],
+              ParamsList?.link
+            );
+            if (path) {
+              const pathWithSlash = path.startsWith("/") ? path : "/" + path;
               linkTo(pathWithSlash);
             } else {
               navigation.reset({
@@ -809,8 +827,7 @@ const [getCompostAndJoinedTrack, { data: compostTrack }] = useLazyQuery(
                 routes: [{ name: "CompostRoot" }],
               });
             }
-          }
-          else {
+          } else {
             navigation.reset({
               index: 0,
               routes: [{ name: "CompostRoot" }],

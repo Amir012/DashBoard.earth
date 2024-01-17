@@ -77,6 +77,9 @@ import CustomHeader from "./Component/HeaderComponent";
 import { DashboardLogo } from "screens/OnboardingScreens/components/Dashboard-logo";
 import { OnboardingBackground } from "screens/OnboardingScreens/components/OnboardingBackground";
 import useScreenHeight from "components/UserscreenHeight";
+import extractPathFromURL from "@react-navigation/native/src/extractPathFromURL";
+import * as LinkingExpo from "expo-linking";
+import { useLinkTo } from "@react-navigation/native";
 
 interface Props {
   navigation: any;
@@ -167,6 +170,7 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
     }
   );
   const { syncTimezone } = useUserSettings();
+  const linkTo = useLinkTo();
 
   useEffect(() => {
     global.onBoardingNotification = true;
@@ -457,10 +461,29 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
         );
         await storageService.setCompostMVP("true");
         if (!idExist) {
-          navigation.reset({
-            index: 0,
-            routes: [{ name: "BetaWelcomeScreen" }],
-          });
+          if (
+            ParamsList?.link &&
+            ParamsList?.link?.indexOf("dashboard-earth://") > -1
+          ) {
+            const path = extractPathFromURL(
+              [LinkingExpo.createURL("/")],
+              ParamsList?.link
+            );
+            if (path) {
+              const pathWithSlash = path.startsWith("/") ? path : "/" + path;
+              linkTo(pathWithSlash);
+            } else {
+              navigation.reset({
+                index: 0,
+                routes: [{ name: "BetaWelcomeScreen" }],
+              });
+            }
+          } else {
+            navigation.reset({
+              index: 0,
+              routes: [{ name: "BetaWelcomeScreen" }],
+            });
+          }
       } else {
           navigation.reset({
           index: 0,
