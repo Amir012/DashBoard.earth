@@ -4,10 +4,12 @@ import { OnboardingThirdScreen } from "../../screens/OnboardingScreens/Onboardin
 import { RecoilRoot } from "recoil";
 import { NavigationContainer } from "@react-navigation/native";
 export default {
-  title:"OnBoardingScreen3/Screen",
+  title: "OnBoardingScreen3/Screen",
 } as ComponentMeta<typeof OnboardingThirdScreen>;
 export const OnboardingScreen3 = () => (
- <NavigationContainer>
-   <RecoilRoot><OnboardingThirdScreen /></RecoilRoot>
- </NavigationContainer>
+  <NavigationContainer>
+    <RecoilRoot>
+      <OnboardingThirdScreen />
+    </RecoilRoot>
+  </NavigationContainer>
 );
