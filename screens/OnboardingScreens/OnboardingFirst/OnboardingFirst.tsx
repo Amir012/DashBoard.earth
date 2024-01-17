@@ -37,6 +37,7 @@ const OnboardingFirst = ({ navigation }: Props) => {
     navigation.navigate("OnboardingCityScreen", { key: "NonLA" });
   };
   const handleSignIn=()=>{
+    analyticsService.track({ event: "onboarding_sign_in_clicked",userId:'' });
     navigation.navigate("CompostSignInScreen");
   }
   return (
