@@ -23,7 +23,8 @@ export default {
       // For example, to get the initial URL for branch.io:
       const params = await Branch.getFirstReferringParams();
       if (params?.link) {
-        return params.link as string;
+        // return params.link as string;
+        return null;
       }
     }
   },
