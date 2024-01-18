@@ -46,7 +46,9 @@ const ActionCompleted = ({ navigation, route }) => {
                 trackItem: route?.params?.item,
               });
             } else {
-              navigation.navigate("Explore");
+              navigation.replace("CompostRoot", {
+                screen: "Explore",
+              });
             }
           }}
           style={styles.button}

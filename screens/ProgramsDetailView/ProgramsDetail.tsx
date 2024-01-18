@@ -311,7 +311,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
     global.meTabClicked = false;
     if (navigation.getState()?.index === 1 || global.moreTabClicked) {
       if (global.moreTabClicked) {
-        navigation.replace("Root", {
+                navigation.replace("Root", {
           screen: "Me",
           params: {
             screen: "PathDiscoverScreen",
@@ -320,7 +320,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
         global.meTabClicked = true;
       } else {
         if (global.navigation_tap === "ActionFirstScreen") {
-          global.meTabClicked = true;
+                    global.meTabClicked = true;
           navigation.navigate(global.navigation_tap);
         } else {
           navigation.goBack();
@@ -331,13 +331,13 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
     } else {
       // navigation.replace("PathDiscoverScreen");   //PathDiscoverScreen replace with Root
       if (global.navigation_tap === "ActionFirstScreen") {
-        global.meTabClicked = true;
+                global.meTabClicked = true;
         global.afterAuth = true;
         navigation.navigate(global.navigation_tap);
       } else if (global.navigation_tap === "LocalPartners") {
-        navigation.goBack();
+                navigation.goBack();
       } else if (global.navigation_tap === "HomeScreen") {
-        navigation.replace("Root", {
+                navigation.replace("Root", {
           screen: global.navigation_tap,
           params: {
             screen: "HomeScreen",
@@ -346,7 +346,9 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
       } else {
         global.meTabClicked = true;
         global.afterAuth = true;
-        navigation.navigate(global.navigation_tap);
+        navigation.replace("CompostRoot", {
+          screen: "Explore",
+        });
       }
     }
   };
