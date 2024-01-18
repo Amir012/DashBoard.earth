@@ -8,7 +8,7 @@ import { action } from "@storybook/addon-actions";
 import { LinkPrimaryButton } from "../../screens/OnboardingScreens/components/LinkPrimaryButton";
 
 export default {
-  title: "OnBoardingScreen/Component",
+  title: "Onboarding/Components",
 } as ComponentMeta<any>;
 
 const Template1: Story<typeof PrimaryButton> = (args) => {
