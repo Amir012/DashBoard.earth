@@ -782,7 +782,7 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
     <View style={styles.main_conatiner_Fork_1}>
       <CustomHeader
         headerStyle={isScreenHeightLessThan700?styles.SmalldeviceHeader:null}
-        onPressBack={() => {
+        onBackPress={() => {
           navigation.goBack();
         }}
         imageSource={require("../../assets/images/ProgressBar_4.png")}

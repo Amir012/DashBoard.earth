@@ -69,7 +69,7 @@ const Fork: React.FC<Props> = ({ navigation }) => {
   return (
     <View style={styles.main_conatiner_Fork_1}>
       <CustomHeader
-        onPressBack={() => {
+        onBackPress={() => {
           navigation.goBack();
         }}
         imageSource={require("../../assets/images/ProgressBarBeta_1.png")}

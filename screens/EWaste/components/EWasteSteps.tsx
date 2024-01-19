@@ -1,8 +1,19 @@
 import React from "react";
-import { View, Text, TouchableOpacity } from "react-native";
+import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
 import BackIcon from "../../../assets/svg/BackIconBeta.svg";
-import { LanguageTranslation } from "utils/LanguageData";
-import { useRecoilValue } from "recoil";
+import StepCard from "./StepCard";
+
+interface Props {
+  onBackPress: any;
+  headerText: string;
+  step1Title: string;
+  step1HeaderTitle: string;
+  step1Body: string;
+  step2Title: string;
+  step2HeaderTitle: string;
+  step3Title: string;
+  step3HeaderTitle: string;
+}
 
 const EWasteSteps = ({
   onBackPress,
@@ -14,145 +25,60 @@ const EWasteSteps = ({
   step2HeaderTitle,
   step3Title,
   step3HeaderTitle,
-}) => {
+}: Props) => {
   return (
-    <View style={{ flex: 1, paddingHorizontal: 21 }}>
-      <View style={{ backgroundColor: "transparent" }}>
-        <TouchableOpacity style={{}} onPress={onBackPress}>
+    <View style={styles.container}>
+      <View style={styles.backButton}>
+        <TouchableOpacity onPress={onBackPress}>
           <BackIcon />
         </TouchableOpacity>
       </View>
-      <View style={{ paddingTop: 31, alignItems: "center" }}>
-        <Text
-          style={{ fontFamily: "gilroy-bold", fontSize: 28, fontWeight: "700" }}
-        >
-          {headerText}
-        </Text>
+      <View style={styles.header}>
+        <Text style={styles.headerText}>{headerText}</Text>
       </View>
-      <View style={{ paddingTop: 30 }}>
-        <View
-          style={{
-            backgroundColor: "#EEEFEF",
-            borderRadius: 8,
-            width: "100%",
-            paddingHorizontal: 14,
-            paddingVertical: 12,
-          }}
-        >
-          <View>
-            <Text
-              style={{
-                color: "#253837",
-                fontSize: 14,
-                fontWeight: "600",
-                lineHeight: 16.8,
-              }}
-            >
-              {step1Title}
-            </Text>
-            <View style={{paddingTop: 4}}>
-              <Text
-                style={{
-                  color: "#253837",
-                  fontFamily: "gilroy-bold",
-                  fontSize: 18,
-                  fontWeight: "700",
-                  lineHeight: 21.6,
-                }}
-              >
-                {step1HeaderTitle}
-              </Text>
-            </View>
-            <View>
-              <Text style={{
-                color: "#253837",
-                fontFamily: "gilroy-medium",
-                fontSize: 14,
-                fontWeight: "500",
-                lineHeight: 16.8,
-              }}>
-                {step1Body}
-              </Text>
-            </View>
-          </View>
-        </View>
+      <View style={styles.step1}>
+        <StepCard
+          cardTitle={step1Title}
+          headerTitle={step1HeaderTitle}
+          body={step1Body}
+        />
       </View>
-      <View style={{ paddingTop: 14 }}>
-        <View
-          style={{
-            backgroundColor: "#EEEFEF",
-            borderRadius: 8,
-            width: "100%",
-            paddingHorizontal: 14,
-            paddingVertical: 12,
-          }}
-        >
-          <View>
-            <Text
-              style={{
-                color: "#253837",
-                fontSize: 14,
-                fontWeight: "600",
-                lineHeight: 16.8,
-              }}
-            >
-              {step2Title}
-            </Text>
-            <View style={{paddingTop: 4}}>
-              <Text
-                style={{
-                  color: "#253837",
-                  fontFamily: "gilroy-bold",
-                  fontSize: 18,
-                  fontWeight: "700",
-                  lineHeight: 21.6,
-                }}
-              >
-                {step2HeaderTitle}
-              </Text>
-            </View>
-          </View>
-        </View>
+      <View style={styles.step2}>
+        <StepCard cardTitle={step2Title} headerTitle={step2HeaderTitle} />
       </View>
-      <View style={{ paddingTop: 14 }}>
-        <View
-          style={{
-            backgroundColor: "#EEEFEF",
-            borderRadius: 8,
-            width: "100%",
-            paddingHorizontal: 14,
-            paddingVertical: 12,
-          }}
-        >
-          <View>
-            <Text
-              style={{
-                color: "#253837",
-                fontSize: 14,
-                fontWeight: "600",
-                lineHeight: 16.8,
-              }}
-            >
-              {step3Title}
-            </Text>
-            <View style={{paddingTop: 4}}>
-              <Text
-                style={{
-                  color: "#253837",
-                  fontFamily: "gilroy-bold",
-                  fontSize: 18,
-                  fontWeight: "700",
-                  lineHeight: 21.6,
-                }}
-              >
-                {step3HeaderTitle}
-              </Text>
-            </View>
-          </View>
-        </View>
+      <View style={styles.step3}>
+        <StepCard cardTitle={step3Title} headerTitle={step3HeaderTitle} />
       </View>
     </View>
   );
 };
+
+const styles = StyleSheet.create({
+  step3: {
+    paddingTop: 14,
+  },
+  step2: {
+    paddingTop: 14,
+  },
+  step1: {
+    paddingTop: 30,
+  },
+  headerText: {
+    fontFamily: "gilroy-bold",
+    fontSize: 28,
+    fontWeight: "700",
+  },
+  header: {
+    paddingTop: 31,
+    alignItems: "center",
+  },
+  backButton: {
+    backgroundColor: "transparent",
+  },
+  container: {
+    flex: 1,
+    paddingHorizontal: 21,
+  },
+});
 
 export default EWasteSteps;

@@ -80,7 +80,7 @@ const YesForkScreen_2: React.FC<Props> = ({ navigation, route }) => {
   return (
     <View style={styles.main_conatiner_Fork_1}>
       <CustomHeader
-        onPressBack={() => {
+        onBackPress={() => {
           navigation.goBack();
         }}
         imageSource={require("../../../assets/images/VariableProgressBar_2.png")}

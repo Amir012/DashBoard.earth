@@ -47,15 +47,12 @@ try {
 
 const getStories = () => {
   return {
-    "./stories/EWaste/EWasteSteps.stories.tsx": require("../stories/EWaste/EWasteSteps.stories.tsx"),
-    "./stories/Onboarding1/FirstScreen.stories.tsx": require("../stories/Onboarding1/FirstScreen.stories.tsx"),
-    "./stories/Onboarding1/OnboardingFirst.stories.tsx": require("../stories/Onboarding1/OnboardingFirst.stories.tsx"),
-    "./stories/Onboarding2/SecondScreen.stories.tsx": require("../stories/Onboarding2/SecondScreen.stories.tsx"),
-    "./stories/Onboarding2/SecondScreenComponent.stories.tsx": require("../stories/Onboarding2/SecondScreenComponent.stories.tsx"),
-    "./stories/Onboarding3/ThirdScreen.stories.tsx": require("../stories/Onboarding3/ThirdScreen.stories.tsx"),
-    "./stories/Onboarding3/ThirdScreenComponent.stories.tsx": require("../stories/Onboarding3/ThirdScreenComponent.stories.tsx"),
-    "./stories/Onboarding4/ForthScreen.stories.tsx": require("../stories/Onboarding4/ForthScreen.stories.tsx"),
-    "./stories/Onboarding4/ForthScreenComponent.stories.tsx": require("../stories/Onboarding4/ForthScreenComponent.stories.tsx"),
+    "./stories/EWaste/EWasteSteps.stories.tsx": require("../stories/EWaste/Screens/EWasteSteps.stories.tsx"),
+    "./stories/Onboarding/Components.stories.tsx": require("../stories/Onboarding/Components.stories.tsx"),
+    "./stories/Onboarding/Screens/OnboardingFirst.stories.tsx": require("../stories/Onboarding/Screens/OnboardingFirst.stories.tsx"),
+    "./stories/Onboarding/Screens/OnboardingSecond.stories.tsx": require("../stories/Onboarding/Screens/OnboardingSecond.stories.tsx"),
+    "./stories/Onboarding/Screens/OnboardingThird.stories.tsx": require("../stories/Onboarding/Screens/OnboardingThird.stories.tsx"),
+    "./stories/Onboarding/Screens/OnboardingForth.stories.tsx": require("../stories/Onboarding/Screens/OnboardingForth.stories.tsx"),
   };
 };
 
