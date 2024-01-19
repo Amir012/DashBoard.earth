@@ -39,7 +39,6 @@ const styles = StyleSheet.create({
     color:Colors.primaryGround900,
     paddingVertical:"8%",
   },
-  
 });
 
 export default OnboardingHeading;

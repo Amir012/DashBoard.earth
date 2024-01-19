@@ -21,10 +21,12 @@ import { storageService } from "services/storage";
 import MarkDown from "components/MarkDown";
 import CustomHeader from "../Component/HeaderComponent";
 import { PrimaryButton } from "screens/OnboardingScreens/components/PrimaryButton";
+
 interface Props {
   navigation: any;
   route: any;
 }
+
 const YesForkScreen_3: React.FC<Props> = ({ navigation }) => {
   const language = useRecoilValue(LanguageData);
   const [text1, setText1] = useState(true);
@@ -36,6 +38,7 @@ const YesForkScreen_3: React.FC<Props> = ({ navigation }) => {
   const opacity2 = useRef(new Animated.Value(0)).current;
   const opacity3 = useRef(new Animated.Value(0)).current;
   const compostTrack = useRecoilValue(compostTrackData);
+  
   useEffect(() => {
     const animation1 = Animated.timing(opacity1, {
       toValue: text1 ? 0 : 1, // Toggle opacity based on text1 state
@@ -128,7 +131,7 @@ const YesForkScreen_3: React.FC<Props> = ({ navigation }) => {
   return (
     <View style={styles.main_conatiner_Fork_1}>
       <CustomHeader
-        onPressBack={() => {
+        onBackPress={() => {
           navigation.goBack();
         }}
         imageSource={require("../../../assets/images/ProgressBar_3.png")}

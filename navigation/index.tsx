@@ -24,7 +24,6 @@ import MoreInfoActionDetail from "screens/ActionScreen/components/MoreInfoAction
 import DetailPhotoUpload from "screens/ActionScreen/components/DetailPhotoUpload";
 import RegisterYourTree from "screens/ActionScreen/components/RegisterYourTree";
 import GetEmailScreen from "screens/Auth/GetEmailScreen";
-import { OnboardingFirstScreen } from "screens/OnboardingScreens";
 import * as Linking from "expo-linking";
 import { useSegment } from "hooks/useSegment";
 import BottomTabNavigator from "./tabs";
@@ -81,10 +80,10 @@ import IndividualPartner from "screens/Partners/IndividualPartner";
 import Learn from "screens/Beta/Learn/Learn";
 import DashboardNavigator from "./tabs/dashboard";
 import ActionCompleted from "../screens/Action/ActionCompleted";
-import { OnboardingSecondScreen } from "screens/OnboardingScreens/OnBoardingSecondScreen/OnboardingSecondScreen";
-import { OnboardingThirdScreen } from "screens/OnboardingScreens/OnboardingThirdScreen/OnboardingThirdScreen";
-import { OnboardingForthScreen } from "screens/OnboardingScreens/OnboardingForthScreen/OnboardingForthScreen";
-import { OnboardingFirst } from "screens/OnboardingScreens/OnboardingFirst/OnboardingFirst";
+import { OnboardingSecondScreen } from "screens/OnboardingScreens/OnboardingSecondScreen";
+import { OnboardingThirdScreen } from "screens/OnboardingScreens/OnboardingThirdScreen";
+import { OnboardingForthScreen } from "screens/OnboardingScreens/OnboardingForthScreen";
+import { OnboardingFirstScreen } from "screens/OnboardingScreens/OnboardingFirstScreen";
 import throttle from "lodash.throttle";
 
 const Stack = createStackNavigator();
@@ -332,7 +331,7 @@ const RootNavigator = () => {
       />
       <Stack.Screen
         name="OnboardingScreen1"
-        component={OnboardingFirst}
+        component={OnboardingFirstScreen}
         options={{
           headerShown: false,
         }}

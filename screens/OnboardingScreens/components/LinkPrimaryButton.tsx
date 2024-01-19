@@ -7,7 +7,7 @@ interface LinkButtonProps {
   text: string;
   onPress: () => void;
   first_text: string;
-  button_conatiner:any;
+  button_conatiner?:any;
 }
 
 const LinkPrimaryButton = ({ text, onPress, first_text,button_conatiner }: LinkButtonProps) => {

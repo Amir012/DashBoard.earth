@@ -53,7 +53,7 @@ import CompostBottomTabNavigator from "./Compost/CompostIndex";
 import { useLinkTo } from "@react-navigation/native";
 import extractPathFromURL from '@react-navigation/native/src/extractPathFromURL';
 import * as LinkingExpo from "expo-linking";
-import { OnboardingFirst } from "screens/OnboardingScreens/OnboardingFirst/OnboardingFirst";
+import { OnboardingFirstScreen } from "screens/OnboardingScreens/OnboardingFirstScreen";
 
 type Props = NativeStackScreenProps<RootStackParamList, "Loading">;
 
@@ -530,7 +530,7 @@ export const MainNavigation = ({ navigation }: Props) => {
     <Screen>
       {!isLoggedIn ? (
         
-        <OnboardingFirst {...{ navigation }} />
+        <OnboardingFirstScreen {...{ navigation }} />
       ) : (
         <CompostBottomTabNavigator />
       )}

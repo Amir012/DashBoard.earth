@@ -3,23 +3,21 @@ import { View, TouchableOpacity, Image } from "react-native";
 import BackIcon from "../../../assets/svg/BackIconBeta.svg";
 import { styles } from "../styles";
 import { useNavigation } from "@react-navigation/native";
+
 interface Props {
-  onPressBack?: any;
+  onBackPress: any;
   imageSource?: any;
   headerStyle?: any;
 }
-const CustomHeader: React.FC<Props> = ({ onPressBack, imageSource, headerStyle }) => {
-  const navigation = useNavigation<any>();
-  const handleNavigation = () => {
-    navigation.goBack();
-  };
-  const handlePressBack = onPressBack || handleNavigation;
-    return (
+
+const CustomHeader: React.FC<Props> = ({ onBackPress, imageSource, headerStyle }) => {
+
+  return (
     <View style={[headerStyle?headerStyle:styles.welcome_compost_header]}>
       <View style={{ backgroundColor: "transparent" }}>
         <TouchableOpacity
           style={styles.back_button_touch}
-          onPress={handlePressBack}
+          onPress={onBackPress}
         >
           <BackIcon />
         </TouchableOpacity>

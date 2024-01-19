@@ -2,7 +2,7 @@ import React from "react";
 import { View, Image, StyleSheet, Platform } from "react-native";
 
 interface LinkButtonProps {
-  LogoStyle: any;
+  LogoStyle?: any;
 }
 
 const DashboardLogo = ({ LogoStyle }: LinkButtonProps) => {
@@ -10,7 +10,7 @@ const DashboardLogo = ({ LogoStyle }: LinkButtonProps) => {
     <View>
       <Image
         source={require("../../../assets/images/DBE_Logo.png")}
-        style={LogoStyle?LogoStyle:styles.logo}
+        style={LogoStyle ? LogoStyle : styles.logo}
       />
     </View>
   );
@@ -23,5 +23,5 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignSelf: "center",
   },
-})
+});
 export { DashboardLogo };
