@@ -5,7 +5,6 @@ import Button from "components/Button";
 import Back from "assets/svg/back.svg";
 import ProfilePicture from "components/ProfilePicture";
 import Screen from "components/Screen";
-import * as ImagePicker from "expo-image-picker";
 import { useActionSheet } from "@expo/react-native-action-sheet";
 import { ReactNativeFile } from "apollo-upload-client";
 import * as mime from "react-native-mime-types";
@@ -17,7 +16,7 @@ import { LanguageTranslation } from "utils/LanguageData";
 import { useRecoilState } from "recoil";
 import { LanguageData } from "services/state";
 import { styles } from "./styles";
-
+import ImagePicker from "react-native-image-crop-picker";
 interface Props {
   route: any;
   navigation: any;
@@ -80,44 +79,35 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
       },
       async (buttonIndex) => {
         if (buttonIndex === 0) {
-          const { status } =
-            await ImagePicker.requestMediaLibraryPermissionsAsync();
-          if (status === "granted") {
-            let result: any = await ImagePicker.launchImageLibraryAsync({
-              mediaTypes: ImagePicker.MediaTypeOptions.All,
-              allowsEditing: true,
-              aspect: [4, 3],
-              quality: 1,
-            });
-            if (result.type === "image" && !result.cancelled) {
-              setImage(result.uri);
-            } else {
-              setImage(result.uri);
-              Alert.alert(JSON.stringify("Invalid Image"));
-            }
-            await saveImage(result.uri);
+          try {
+            const image = await ImagePicker.openPicker({
+              width: 300,
+              height: 400,
+              cropping: true,
+            });   
+        
+            setImage(image.path || image.sourceURL);
+            await saveImage(image.path || image.sourceURL);
+        
+          } catch (error) {
+            console.error('Error picking image:', error);
+            Alert.alert(JSON.stringify("Invalid Image"));
           }
-        }
+        };
         if (buttonIndex === 1) {
-          const { status } = await ImagePicker.requestCameraPermissionsAsync();
-          if (status !== "granted") {
-            const result: any = await ImagePicker.launchCameraAsync({
-              mediaTypes: ImagePicker.MediaTypeOptions.All,
-              allowsEditing: true,
-              aspect: [4, 3],
-              quality: 1,
-            });
-            setImage(result.uri);
-            await saveImage(result.uri);
-          } else {
-            const result: any = await ImagePicker.launchCameraAsync({
-              mediaTypes: ImagePicker.MediaTypeOptions.All,
-              allowsEditing: true,
-              aspect: [4, 3],
-              quality: 1,
-            });
-            setImage(result.uri);
-            await saveImage(result.uri);
+          try{
+          const image = await ImagePicker.openCamera({
+            width: 300,
+            height: 400,
+            cropping: false,
+            includeExif:true,
+          });
+            console.log(image)
+            setImage(image.path || image.sourceURL);
+            await saveImage(image.path || image.sourceURL);
+        
+          } catch (error) {
+            console.error('Error picking image:', error);
           }
         }
       }
