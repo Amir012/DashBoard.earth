@@ -222,7 +222,7 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
           const result = await ImagePicker.openPicker({
             width: 300,
             height: 400,
-            cropping: true,
+            cropping: false,
             includeExif:true,
           });
             if (result) {
