@@ -108,7 +108,6 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
         
           } catch (error) {
             console.error('Error picking image:', error);
-            Alert.alert(JSON.stringify("Invalid Image"));
           }
         }
       }
