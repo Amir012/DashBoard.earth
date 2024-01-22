@@ -95,12 +95,12 @@ export const styles = StyleSheet.create({
     paddingRight: 40,
   },
   actionView: {
-    width: 253,
-    height: 253,
+    width: 158,
+    height: 158,
     justifyContent: "center",
     alignItems: "center",
     alignSelf: "center",
-    borderRadius: 150,
+    borderRadius: 38,
   },
   main_container_fork3: {
     flex: 1,
@@ -139,22 +139,36 @@ export const styles = StyleSheet.create({
   },
   featured: {
     width: "100%",
-    paddingVertical: 20,
+    paddingVertical: 16,
     paddingHorizontal: "10%",
-    paddingTop: "5%",
     alignSelf: "center",
     color: Colors.primaryGround900,
     textAlign: "center",
     ...Typography.gilroy_semibold28,
   },
+  featuredforsmallDevice:{
+    width: "100%",
+    paddingVertical: 16,
+    paddingHorizontal: "10%",
+    alignSelf: "center",
+    color: Colors.primaryGround900,
+    textAlign: "center",
+    ...Typography.gilroysemi_24_line28,
+  },
   gradient: {
     width: "100%",
     height: "100%",
-    borderRadius: 150,
+    borderRadius: 38,
   },
   graident_text: {
-    ...Typography.gilroyBold_16_line21,
+    ...Typography.gilroyBold_10_line14,
+    textAlign:'center',
     color: Colors.primaryGround900,
+  },
+  graident_text_2: {
+    ...Typography.gilroy_medium_8_10,
+    color: Colors.primaryGround900,
+    textAlign:'center'
   },
   weeklyLoggedText: {
     height: 40,
@@ -213,7 +227,7 @@ export const styles = StyleSheet.create({
     position: "absolute",
   },
   IconView: { justifyContent: "center", alignSelf: "center" },
-  addIcon: { height: 56, width: 56, alignSelf: "center" },
+  addIcon: { height: 37.97, width: 37.97, alignSelf: "center" },
   YourImpact_card_Text: {
     textAlign: "center",
     paddingHorizontal: 25,
