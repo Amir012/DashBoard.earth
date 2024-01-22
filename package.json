@@ -118,7 +118,7 @@
     "react-native-image-progress": "^1.2.0",
     "react-native-inappbrowser-reborn": "^3.7.0",
     "react-native-keyboard-aware-scroll-view": "^0.9.5",
-    "react-native-maps": "0.31.1",
+    "react-native-maps": "^1.9.1",
     "react-native-markdown-display": "^7.0.0-alpha.2",
     "react-native-markdown-renderer": "^3.2.8",
     "react-native-modal": "^13.0.1",
