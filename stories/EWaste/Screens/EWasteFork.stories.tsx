@@ -2,7 +2,7 @@ import { Meta, StoryObj } from "@storybook/react-native";
 import Fork from "screens/EWaste/components/Fork";
 
 export default {
-  title: "EWaste/Screensћ",
+  title: "EWaste/Screens",
 };
 
 export const ForkStory: StoryObj<typeof Fork> = {
