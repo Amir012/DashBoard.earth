@@ -20,6 +20,8 @@ export const Steps: StoryObj<typeof EWasteSteps> = {
       step2HeaderTitle={"Take a selfie when you drop off\nyour e-waste"}
       step3Title={"Step 3"}
       step3HeaderTitle={"Upload your photo to earn rewards"}
+      buttonText={"Upload Photo"}
+      ButtonOnpress={()=>{}}
     />
   ),
 };
