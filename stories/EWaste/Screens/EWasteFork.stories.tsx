@@ -2,10 +2,11 @@ import { Meta, StoryObj } from "@storybook/react-native";
 import Fork from "screens/EWaste/components/Fork";
 
 export default {
-  title: "EWaste/Screens/Fork",
+  title: "EWaste/Screensћ",
 };
 
 export const ForkStory: StoryObj<typeof Fork> = {
+  name: "Fork",
   render: () => (
     <Fork
       onBackPress={() => {}}
