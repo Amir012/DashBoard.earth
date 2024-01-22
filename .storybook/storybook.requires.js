@@ -48,6 +48,7 @@ try {
 const getStories = () => {
   return {
     "./stories/EWaste/EWasteSteps.stories.tsx": require("../stories/EWaste/Screens/EWasteSteps.stories.tsx"),
+    "./stories/EWaste/EWasteFork.stories.tsx": require("../stories/EWaste/Screens/EWasteFork.stories.tsx"),
     "./stories/Onboarding/Components.stories.tsx": require("../stories/Onboarding/Components.stories.tsx"),
     "./stories/Onboarding/Screens/OnboardingFirst.stories.tsx": require("../stories/Onboarding/Screens/OnboardingFirst.stories.tsx"),
     "./stories/Onboarding/Screens/OnboardingSecond.stories.tsx": require("../stories/Onboarding/Screens/OnboardingSecond.stories.tsx"),
