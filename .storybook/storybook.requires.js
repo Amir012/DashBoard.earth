@@ -55,6 +55,7 @@ const getStories = () => {
     "./stories/Onboarding/Screens/OnboardingThird.stories.tsx": require("../stories/Onboarding/Screens/OnboardingThird.stories.tsx"),
     "./stories/Onboarding/Screens/OnboardingForth.stories.tsx": require("../stories/Onboarding/Screens/OnboardingForth.stories.tsx"),
     "./stories/EWaste/Screens/Imageupload.stories.tsx": require("../stories/EWaste/Screens/Imageupload.stories.tsx"),
+    "./stories/Compost/CompostHome.stories": require("../stories/Compost/CompostHome.stories"),
   };
 };
 
