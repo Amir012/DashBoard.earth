@@ -6,6 +6,7 @@ export default {
 };
 
 export const Steps: StoryObj<typeof EWasteSteps> = {
+  name: "Steps",
   render: () => (
     <EWasteSteps
       onBackPress={() => {}}
