@@ -710,7 +710,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation,route }) => {
             ref={scrollRef}
           >
             <View style={{ height:isScreenHeightLessThan700?280: 310 }}>
-              {!compostComplete === false ? (
+              {compostComplete === false ? (
                 <TouchableOpacity style={{ height: "100%" }}>
                   <Text style={isScreenHeightLessThan700?styles.featuredforsmallDevice:styles.featured}>
                     {LanguageTranslation("TRACK_TAB_HEADER", language) ||
