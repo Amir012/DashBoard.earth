@@ -152,7 +152,7 @@ android {
         applicationId 'com.dbe.dashboardearth.v2'
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 530
+        versionCode 5300
         versionName "5.3.0"
         buildConfigField "boolean", "IS_NEW_ARCHITECTURE_ENABLED", isNewArchitectureEnabled().toString()
 
