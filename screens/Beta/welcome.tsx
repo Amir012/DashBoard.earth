@@ -15,8 +15,9 @@ import { LanguageData, LoggedInUserId } from "services/state";
 import { LinearGradient } from "expo-linear-gradient";
 import Colors from "constants/Colors";
 import { analyticsService } from "services/analytics";
-import { storageService } from "services/storage";
+import { FIREBASE_VERSION, storageService } from "services/storage";
 import { ScrollView } from "react-native-gesture-handler";
+import { remoteConfigService } from "services/remoteConfig";
 
 interface Props {
   navigation: any;
@@ -24,7 +25,7 @@ interface Props {
 const BetaWelcomeScreen: React.FC<Props> = ({ navigation }) => {
   const language = useRecoilValue(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
-
+  const secondExperiment = remoteConfigService.getString("Onboarding_1");
   const dictionary = [
     {
       index: 1,
@@ -87,7 +88,24 @@ const BetaWelcomeScreen: React.FC<Props> = ({ navigation }) => {
     });
     navigation.navigate("Fork");
   };
-
+  useEffect(() => {
+    const setFirebaseVersionAndUserProfile = async () => {
+      const currentFirebaseVersion = await storageService.getFirebaseVersion();
+  
+      if (!currentFirebaseVersion) {
+        // If currentFirebaseVersion is null, set the new version
+        await storageService.setFirebaseVersion(secondExperiment);
+  
+        // Call setCioUserProfile only if the value was null
+        analyticsService.setCioUserProfile(loggedInUserId, {
+          firebase_variable: secondExperiment || "",
+          email: loggedInUserId,
+        });
+      }
+    };
+  
+    setFirebaseVersionAndUserProfile();
+  }, [secondExperiment, loggedInUserId]);
   return (
     <View
       style={[

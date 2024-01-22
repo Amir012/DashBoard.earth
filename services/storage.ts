@@ -9,7 +9,7 @@ export const COMPOST_FIRST_LAUNCH = "COMPOST_FIRST_LAUNCH";
 export const CLIMATE_INTEREST = "climiate-interest";
 const USER_NEIGHBORHOOD = "user-neighborhood";
 const NOTIFICATION_PERMISSION = "notification_permission";
-
+export const FIREBASE_VERSION = "firebase_version";
 class StorageService {
   async setAccessToken(token: string) {
     await AsyncStorage.setItem(ACCESS_TOKEN, token);
@@ -91,7 +91,13 @@ class StorageService {
   async setNotificationPermission(permission: string) {
     await AsyncStorage.setItem(NOTIFICATION_PERMISSION, permission);
   }
+  async setFirebaseVersion(version: string) {
+    await AsyncStorage.setItem(FIREBASE_VERSION, version);
+  }
 
+  async getFirebaseVersion() {
+    return await AsyncStorage.getItem(FIREBASE_VERSION);
+  }
   async clear() {
     await AsyncStorage.clear();
   }
