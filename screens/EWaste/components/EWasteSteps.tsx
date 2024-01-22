@@ -2,7 +2,9 @@ import React from "react";
 import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
 import BackIcon from "../../../assets/svg/BackIconBeta.svg";
 import StepCard from "./StepCard";
-
+import Typography from "constants/Typography";
+import Colors from "constants/Colors";
+import Button from "components/Button";
 interface Props {
   onBackPress: any;
   headerText: string;
@@ -13,6 +15,8 @@ interface Props {
   step2HeaderTitle: string;
   step3Title: string;
   step3HeaderTitle: string;
+  buttonText?: string;
+  ButtonOnpress?:any;
 }
 
 const EWasteSteps = ({
@@ -25,6 +29,8 @@ const EWasteSteps = ({
   step2HeaderTitle,
   step3Title,
   step3HeaderTitle,
+  buttonText,
+  ButtonOnpress
 }: Props) => {
   return (
     <View style={styles.container}>
@@ -49,6 +55,14 @@ const EWasteSteps = ({
       <View style={styles.step3}>
         <StepCard cardTitle={step3Title} headerTitle={step3HeaderTitle} />
       </View>
+      <Button
+        style={[styles.Compost_button]}
+        type="primary"
+        labelStyle={styles.buttonTextCompost}
+        label={buttonText}
+        onPress={ButtonOnpress}
+        button_compost={true}
+      />
     </View>
   );
 };
@@ -78,6 +92,16 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     paddingHorizontal: 21,
+  },
+  Compost_button: {
+    marginTop: 34,
+    backgroundColor: Colors.primaryGround900,
+    height: 56,
+    marginBottom: 30,
+  },
+  buttonTextCompost: {
+    ...Typography.Actiontitles,
+    color: Colors.white,
   },
 });
 

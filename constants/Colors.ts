@@ -10,6 +10,7 @@ export default {
   stepCheckboxInactive: "#5C6A6A",
   stepCheckboxInactiveBorder: "#677B7B",
   fff_white:'#FFF',
+  box_color:'#D9D9D9',
   hint: "#CCE5E4",
   secondary: "#1E2D2C",
   partner_tab_color_white:"#F6F7F7",

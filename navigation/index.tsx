@@ -85,7 +85,7 @@ import { OnboardingThirdScreen } from "screens/OnboardingScreens/OnboardingThird
 import { OnboardingForthScreen } from "screens/OnboardingScreens/OnboardingForthScreen";
 import { OnboardingFirstScreen } from "screens/OnboardingScreens/OnboardingFirstScreen";
 import throttle from "lodash.throttle";
-
+import ImageUploadScreen from '../screens/EWaste/EWasteImageUpload'
 const Stack = createStackNavigator();
 
 const RootNavigator = () => {
@@ -512,6 +512,13 @@ const RootNavigator = () => {
       <Stack.Screen
         name="TreeActionScreen"
         component={ActionScreen}
+        options={{
+          headerShown: false,
+        }}
+      />
+        <Stack.Screen
+        name="ImageUploadScreen"
+        component={ImageUploadScreen}
         options={{
           headerShown: false,
         }}
