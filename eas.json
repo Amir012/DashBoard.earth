@@ -30,7 +30,7 @@
     },
     "candidate": {
       "env": {
-        "APP_ENV": "production",
+        "APP_ENV": "production"
       },
       "channel": "production-530-final",
       "ios": {
@@ -75,6 +75,20 @@
       "env": {
         "APP_ENV": "dev"
       },
+      "ios": {
+        "image": "macos-monterey-12.4-xcode-13.4",
+        "simulator": false
+      },
+      "android": {
+        "buildType": "apk",
+        "gradleCommand": ":app:assembleRelease"
+      }
+    },
+    "storybook": {
+      "env": {
+        "APP_ENV": "storybook"
+      },
+      "channel": "storybook-530",
       "ios": {
         "image": "macos-monterey-12.4-xcode-13.4",
         "simulator": false
