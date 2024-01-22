@@ -82,7 +82,7 @@ const BetaWelcomeScreen: React.FC<Props> = ({ navigation }) => {
   const handleGetStarted = async () => {
     await storageService.setClimateInterest(JSON.stringify(["SURPRISE"]));
     analyticsService.track({
-      event: "clicked_MVP_from_track_tab_onboarding",
+      event: "MVP_welcome_screen_CTA_clicked",
       userId: loggedInUserId,
     });
     navigation.navigate("Fork");
