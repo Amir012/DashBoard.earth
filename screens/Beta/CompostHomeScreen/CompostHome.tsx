@@ -63,13 +63,14 @@ import { storageService } from "services/storage";
 import { useNotifications } from "context/NotificationsProvider";
 import { useAppState } from "hooks/useAppState";
 import { useImpacts } from "context/ImpactProvider";
+import useScreenHeight from "components/UserscreenHeight";
 
 interface Props {
   navigation: any;
   route: any;
 }
 
-const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
+const CompostHomeScreen: React.FC<Props> = ({ navigation,route }) => {
   const language = useRecoilValue(LanguageData);
   const [selectedItem, setSelectedItem] = useState<number>(0);
   const [meTabModal, setMeTabModal] = useState(false);
@@ -105,6 +106,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
   const [actionWidth] = useState(new Animated.Value(233));
   const [filteredData, setFilteredData] = useState([]);
   const [impactList, setImpactList] = useState(0);
+  const isScreenHeightLessThan700 = useScreenHeight();
   const { updateSprouts, fetchStreak, incrementStreak } = useSprouts();
   const {
     currentNeighborhood,
@@ -528,7 +530,11 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
       setLoading(false);
     }
   }, [compostTrack]);
-
+  useEffect(()=>{
+    if(route?.params?.storybook){
+      setLoading(false);
+    }
+  },[])
   function getPreviousMonday() {
     var date = new Date();
     var day = date.getDay();
@@ -703,18 +709,28 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
             showsVerticalScrollIndicator={false}
             ref={scrollRef}
           >
-            <View style={{ height: 390 }}>
+            <View style={{ height:isScreenHeightLessThan700?280: 310 }}>
               {compostComplete === false ? (
                 <TouchableOpacity style={{ height: "100%" }}>
-                  <Text style={styles.featured}>
-                    {LanguageTranslation("HOME_HEADER", language) ||
+                  <Text style={isScreenHeightLessThan700?styles.featuredforsmallDevice:styles.featured}>
+                    {LanguageTranslation("TRACK_TAB_HEADER", language) ||
                       "Action for you in"}
                   </Text>
-                  <View>
+                  <View style={{flexDirection:'row',paddingHorizontal:27,marginTop:28}}>
                     <CompostAction
                       onPressAction={handleCompostedAction}
                       isActive={true}
+                      heading={LanguageTranslation("TRACK_COMPOST_BUTTON",LanguageData)||"Compost"}
+                      desc={LanguageTranslation("TRACK_COMPOST_SPROUT",LanguageData)||"+1 sprout"}
                     />
+                    <View style={{paddingLeft:20,}}> 
+                    <CompostAction
+                      onPressAction={handleCompostedAction}
+                      isActive={true}
+                      heading={LanguageTranslation("TRACK_EWASTE_BUTTON",LanguageData)||"Recycle e-waste"}
+                      desc={LanguageTranslation("TRACK_EWASTE_SPROUTS",LanguageData)||"Completed!"}
+                    />
+                    </View>
                   </View>
                 </TouchableOpacity>
               ) : (
@@ -735,7 +751,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation }) => {
                   ]}
                 />
                 <Text style={styles.component_text}>
-                  {LanguageTranslation("MVP_SOCIAL_PROOF_COUNTER", language)}
+                  {LanguageTranslation("MVP_SOCIAL_PROOF_COUNTER", language)||"Angelenos have been logged this week"}
                 </Text>
               </View>
             </View>

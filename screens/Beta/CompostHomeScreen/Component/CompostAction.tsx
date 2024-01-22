@@ -3,7 +3,6 @@ import React, { useState } from "react";
 import { Text, View, Image, TouchableOpacity, Animated } from "react-native";
 import { useRecoilValue } from "recoil";
 import { LanguageData } from "services/state";
-import { LanguageTranslation } from "utils/LanguageData";
 import { LinearGradient } from "expo-linear-gradient";
 import Colors from "constants/Colors";
 import { styles } from "../styles";
@@ -12,13 +11,15 @@ import { useUserSettings } from "context/UserProvider";
 interface Props {
   onPressAction?: () => void;
   isActive?: boolean;
+  heading?:any;
+  desc?:any;
 }
 
-const CompostAction: React.FC<Props> = ({ onPressAction, isActive }) => {
+const CompostAction: React.FC<Props> = ({ onPressAction, isActive,heading,desc }) => {
   const language = useRecoilValue(LanguageData);
   const { setCompostTooltipPosition, setCompostTooltipOffset } = useUserSettings();
-  const [actionHeight] = useState(new Animated.Value(233));
-  const [actionWidth] = useState(new Animated.Value(233));
+  const [actionHeight] = useState(new Animated.Value(158));
+  const [actionWidth] = useState(new Animated.Value(158));
   const [active, setActive] = useState(false);
 
   return (
@@ -69,7 +70,10 @@ const CompostAction: React.FC<Props> = ({ onPressAction, isActive }) => {
             source={require("../../../../assets/images/PlusCircle.png")}
           />
           <Text style={styles.graident_text}>
-            {LanguageTranslation("HOME_BUTTON", language)}
+            {heading}
+          </Text>
+          <Text style={styles.graident_text_2}>
+            {desc}
           </Text>
         </View>
       </TouchableOpacity>
