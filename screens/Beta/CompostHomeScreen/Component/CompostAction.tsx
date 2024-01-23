@@ -1,43 +1,29 @@
 import PressableComponent from "components/PressableComponent";
 import React, { useState } from "react";
 import { Text, View, Image, TouchableOpacity, Animated } from "react-native";
-import { useRecoilValue } from "recoil";
-import { LanguageData } from "services/state";
 import { LinearGradient } from "expo-linear-gradient";
 import Colors from "constants/Colors";
 import { styles } from "../styles";
-import { useUserSettings } from "context/UserProvider";
 
 interface Props {
   onPressAction?: () => void;
   isActive?: boolean;
-  heading?:any;
-  desc?:any;
+  titleText?: string;
+  descriptionText?: string;
 }
 
-const CompostAction: React.FC<Props> = ({ onPressAction, isActive,heading,desc }) => {
-  const language = useRecoilValue(LanguageData);
-  const { setCompostTooltipPosition, setCompostTooltipOffset } = useUserSettings();
+const CompostAction: React.FC<Props> = ({
+  onPressAction,
+  titleText,
+  descriptionText,
+}) => {
   const [actionHeight] = useState(new Animated.Value(158));
   const [actionWidth] = useState(new Animated.Value(158));
-  const [active, setActive] = useState(false);
 
   return (
     <PressableComponent
-      disabled={active}
       style={styles.actionView}
-      onPress={() => {
-        setActive(true);
-        onPressAction?.();
-      }}
-      onLayout={(event) => {
-        if (isActive) {
-          setCompostTooltipOffset(event.nativeEvent.layout.y)
-          event.target.measure((x, y, width, height, pageX, pageY) => {
-            setCompostTooltipPosition(pageY);
-          });
-        }
-      }}
+      onPress={onPressAction}
     >
       <Animated.View
         style={[
@@ -57,24 +43,16 @@ const CompostAction: React.FC<Props> = ({ onPressAction, isActive,heading,desc }
         ></LinearGradient>
       </Animated.View>
       <TouchableOpacity
-        disabled={active}
         style={styles.IconPress}
-        onPress={() => {
-          setActive(true);
-          onPressAction?.();
-        }}
+        onPress={onPressAction}
       >
         <View style={styles.IconView}>
           <Image
             style={styles.addIcon}
             source={require("../../../../assets/images/PlusCircle.png")}
           />
-          <Text style={styles.graident_text}>
-            {heading}
-          </Text>
-          <Text style={styles.graident_text_2}>
-            {desc}
-          </Text>
+          <Text style={styles.graident_text}>{titleText}</Text>
+          <Text style={styles.graident_text_2}>{descriptionText}</Text>
         </View>
       </TouchableOpacity>
     </PressableComponent>

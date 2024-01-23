@@ -56,7 +56,11 @@ import { useDelayedMountHook } from "utils/hooks";
 import CompostAction from "./Component/CompostAction";
 import PostCompostMessage from "./Component/PostCompostMessage";
 import { useUserSettings } from "context/UserProvider";
-import { useFocusEffect, useIsFocused, useScrollToTop } from "@react-navigation/native";
+import {
+  useFocusEffect,
+  useIsFocused,
+  useScrollToTop,
+} from "@react-navigation/native";
 import CompostMemberAvatars from "components/CompostMemberAvatars";
 import Typography from "constants/Typography";
 import { storageService } from "services/storage";
@@ -64,13 +68,14 @@ import { useNotifications } from "context/NotificationsProvider";
 import { useAppState } from "hooks/useAppState";
 import { useImpacts } from "context/ImpactProvider";
 import useScreenHeight from "components/UserscreenHeight";
+import CompostActions from "./Component/CompostActions";
 
 interface Props {
   navigation: any;
   route: any;
 }
 
-const CompostHomeScreen: React.FC<Props> = ({ navigation,route }) => {
+const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
   const [selectedItem, setSelectedItem] = useState<number>(0);
   const [meTabModal, setMeTabModal] = useState(false);
@@ -95,11 +100,23 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation,route }) => {
     CREATE_COMPOST_UPDATE_USER_ACTION_WEEK
   );
   const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
-  const [createCompostUserAction] = useMutation(CREATE_COMPOST_USER_ACTION,{
-    refetchQueries: [{ query: GET_COMPOST_ACTION_COMPLETEION_COUNT,GET_COMPOST_TRACK_LIST,GET_USER_ACTION_WEEK_IMPACT }],
+  const [createCompostUserAction] = useMutation(CREATE_COMPOST_USER_ACTION, {
+    refetchQueries: [
+      {
+        query: GET_COMPOST_ACTION_COMPLETEION_COUNT,
+        GET_COMPOST_TRACK_LIST,
+        GET_USER_ACTION_WEEK_IMPACT,
+      },
+    ],
   });
-  const [updateCompostUserAction] = useMutation(UPDATE_COMPOST_USER_ACTION,{
-    refetchQueries: [{ query: GET_COMPOST_ACTION_COMPLETEION_COUNT,GET_COMPOST_TRACK_LIST,GET_USER_ACTION_WEEK_IMPACT }],
+  const [updateCompostUserAction] = useMutation(UPDATE_COMPOST_USER_ACTION, {
+    refetchQueries: [
+      {
+        query: GET_COMPOST_ACTION_COMPLETEION_COUNT,
+        GET_COMPOST_TRACK_LIST,
+        GET_USER_ACTION_WEEK_IMPACT,
+      },
+    ],
   });
 
   const [actionHeight] = useState(new Animated.Value(233));
@@ -117,7 +134,6 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation,route }) => {
     tryHideCompostTooltip,
   } = useUserSettings();
   const appState = useRef(AppState.currentState);
-
 
   useEffect(() => {
     if (getDefaultTab) {
@@ -235,7 +251,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation,route }) => {
         tryShowCompostTooltip();
       }
     }
-  }
+  };
 
   // we need to delay requesting push permission a bit
   // otherwise it will freeze the screen transition
@@ -263,7 +279,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation,route }) => {
   const notificationPrompt = async () => {
     try {
       checkPushPermission();
-    } catch (error) { }
+    } catch (error) {}
 
     if (isFocused) {
       tryShowCompostTooltip();
@@ -513,28 +529,33 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation,route }) => {
       let currentDate = moment(new Date()).startOf("day");
       const firstTrack = compostTrack?.tracks?.nodes?.[0];
       const firstTrackAction = firstTrack?.trackActions?.nodes?.[0];
-      const firstTrackActionUserAction = firstTrackAction?.action?.userActions?.nodes?.[0];
+      const firstTrackActionUserAction =
+        firstTrackAction?.action?.userActions?.nodes?.[0];
 
       let actionCompletionDate = undefined;
 
       if (firstTrackActionUserAction?.actionCompleteDate) {
-        actionCompletionDate = moment(firstTrackActionUserAction?.actionCompleteDate,
+        actionCompletionDate = moment(
+          firstTrackActionUserAction?.actionCompleteDate,
           "MM/DD/YYYY"
         );
       }
 
       setCompostComplete(true);
-      if (actionCompletionDate === undefined || actionCompletionDate.isBefore(currentDate)) {
+      if (
+        actionCompletionDate === undefined ||
+        actionCompletionDate.isBefore(currentDate)
+      ) {
         setCompostComplete(false);
       }
       setLoading(false);
     }
   }, [compostTrack]);
-  useEffect(()=>{
-    if(route?.params?.storybook){
+  useEffect(() => {
+    if (route?.params?.storybook) {
       setLoading(false);
     }
-  },[])
+  }, []);
   function getPreviousMonday() {
     var date = new Date();
     var day = date.getDay();
@@ -556,7 +577,13 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation,route }) => {
         actionId:
           compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.actionId,
       },
-      refetchQueries: [{ query: GET_COMPOST_ACTION_COMPLETEION_COUNT,GET_COMPOST_TRACK_LIST,GET_USER_ACTION_WEEK_IMPACT }],
+      refetchQueries: [
+        {
+          query: GET_COMPOST_ACTION_COMPLETEION_COUNT,
+          GET_COMPOST_TRACK_LIST,
+          GET_USER_ACTION_WEEK_IMPACT,
+        },
+      ],
     });
     getCompostCount();
     if (createActionResult?.data?.createUserAction?.userAction?.id) {
@@ -592,7 +619,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation,route }) => {
         refetchQueries: [
           GET_COMPOST_TRACK_LIST,
           GET_COMPOST_ACTION_COMPLETEION_COUNT,
-          GET_USER_ACTION_WEEK_IMPACT
+          GET_USER_ACTION_WEEK_IMPACT,
         ],
       });
       getCompostCount();
@@ -635,7 +662,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation,route }) => {
           refetchQueries: [
             GET_COMPOST_TRACK_LIST,
             GET_COMPOST_ACTION_COMPLETEION_COUNT,
-            GET_USER_ACTION_WEEK_IMPACT
+            GET_USER_ACTION_WEEK_IMPACT,
           ],
         });
         getCompostCount();
@@ -690,7 +717,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation,route }) => {
             });
           }
         },
-        () => { }
+        () => {}
       );
     }
   };
@@ -709,29 +736,47 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation,route }) => {
             showsVerticalScrollIndicator={false}
             ref={scrollRef}
           >
-            <View style={{ height:isScreenHeightLessThan700?280: 310 }}>
+            <View style={{ height: isScreenHeightLessThan700 ? 280 : 310 }}>
               {compostComplete === false ? (
                 <TouchableOpacity style={{ height: "100%" }}>
-                  <Text style={isScreenHeightLessThan700?styles.featuredforsmallDevice:styles.featured}>
+                  <Text
+                    style={
+                      isScreenHeightLessThan700
+                        ? styles.featuredforsmallDevice
+                        : styles.featured
+                    }
+                  >
                     {LanguageTranslation("TRACK_TAB_HEADER", language) ||
                       "Action for you in"}
                   </Text>
-                  <View style={{flexDirection:'row',paddingHorizontal:27,marginTop:28}}>
-                    <CompostAction
-                      onPressAction={handleCompostedAction}
-                      isActive={true}
-                      heading={LanguageTranslation("TRACK_COMPOST_BUTTON",LanguageData)||"Compost"}
-                      desc={LanguageTranslation("TRACK_COMPOST_SPROUT",LanguageData)||"+1 sprout"}
-                    />
-                    <View style={{paddingLeft:20,}}> 
-                    <CompostAction
-                      onPressAction={handleCompostedAction}
-                      isActive={true}
-                      heading={LanguageTranslation("TRACK_EWASTE_BUTTON",LanguageData)||"Recycle e-waste"}
-                      desc={LanguageTranslation("TRACK_EWASTE_SPROUTS",LanguageData)||"Completed!"}
-                    />
-                    </View>
-                  </View>
+                  <CompostActions
+                    onPressCompostAction={handleCompostedAction}
+                    onPressEWasteAction={handleCompostedAction}
+                    titleCompostText={
+                      LanguageTranslation(
+                        "TRACK_COMPOST_BUTTON",
+                        LanguageData
+                      ) || "Compost"
+                    }
+                    descriptionCompostText={
+                      LanguageTranslation(
+                        "TRACK_COMPOST_SPROUT",
+                        LanguageData
+                      ) || "+1 sprout"
+                    }
+                    titleEWasteText={
+                      LanguageTranslation(
+                        "TRACK_EWASTE_BUTTON",
+                        LanguageData
+                      ) || "Recycle e-waste"
+                    }
+                    descriptionEWasteText={
+                      LanguageTranslation(
+                        "TRACK_EWASTE_SPROUTS",
+                        LanguageData
+                      ) || "Completed!"
+                    }
+                  />
                 </TouchableOpacity>
               ) : (
                 <PostCompostMessage />
@@ -751,7 +796,8 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation,route }) => {
                   ]}
                 />
                 <Text style={styles.component_text}>
-                  {LanguageTranslation("MVP_SOCIAL_PROOF_COUNTER", language)||"Angelenos have been logged this week"}
+                  {LanguageTranslation("MVP_SOCIAL_PROOF_COUNTER", language) ||
+                    "Angelenos have been logged this week"}
                 </Text>
               </View>
             </View>

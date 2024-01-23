@@ -548,7 +548,6 @@ alignSelf: "center"
     flexDirection: "row",
   },
   welcome_compost_header: {
-    paddingTop: Platform.OS === "ios" ? "15%" : "12%",
     width: "100%",
     paddingHorizontal: 18,
     paddingBottom: "3%",
