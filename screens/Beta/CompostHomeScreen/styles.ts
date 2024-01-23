@@ -16,6 +16,7 @@ export const styles = StyleSheet.create({
     height: 32,
     width: 32,
   },
+  circleImage: { opacity: 0.5, height: 158, width: 158 },
   ImageContainer: {
     backgroundColor: Colors.white,
     height: 78,

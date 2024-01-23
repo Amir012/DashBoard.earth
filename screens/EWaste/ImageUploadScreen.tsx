@@ -6,6 +6,7 @@ import { LanguageTranslation } from "utils/LanguageData";
 import ImageUpload from "./components/ImageUpload";
 import { useActionSheet } from "@expo/react-native-action-sheet";
 import ImagePicker from "react-native-image-crop-picker";
+import { Platform } from "react-native";
 
 const ImageUploadScreen = ({}) => {
   const languagevalue = useRecoilState(LanguageData);
@@ -64,12 +65,13 @@ const ImageUploadScreen = ({}) => {
   };
   return (
       <ImageUpload
+      headerstyle={{ marginTop: Platform.OS === "ios" ? "15%" : "3%",paddingHorizontal:20, }}
         onBackPress={() => {
           navigation.goBack();
         }}
         onFileUploadPress={handleImage}
         imageSource={{ uri: image }}
-        buttonText={LanguageTranslation("EWASTE_PHOTO_UPLOAD_BUTTON", language)}
+        buttonText={LanguageTranslation("EWASTE_PHOTO_UPLOAD_CTA", language)}
         descriptionText={LanguageTranslation("EWASTE_PHOTO_UPLOAD_BODY", language)}
         titleText={LanguageTranslation("EWASTE_PHOTO_UPLOAD_HEADER", language)}
       />

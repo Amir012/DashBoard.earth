@@ -20,6 +20,7 @@ interface ImageUploadProps {
   imageSource?: ImageSourcePropType;
   descriptionText?: string;
   buttonText: string;
+  headerstyle?:any;
 }
 
 const ImageUpload: React.FC<ImageUploadProps> = ({
@@ -29,16 +30,17 @@ const ImageUpload: React.FC<ImageUploadProps> = ({
   imageSource,
   descriptionText,
   buttonText,
+  headerstyle,
 }) => {
   return (
     <View style={{ backgroundColor: Colors.white, flex: 1 }}>
-      <CustomHeader onBackPress={onBackPress} />
+      <CustomHeader headerStyle={headerstyle} onBackPress={onBackPress} />
       <Text style={styles.Heading}>{titleText}</Text>
       {descriptionText ? (
         <Text style={styles.description}>{descriptionText}</Text>
       ) : null}
       <View style={styles.boxForImage}>
-        {imageSource ? (
+        {imageSource?.uri ? (
           <Image source={imageSource} style={imageUploadStyle.image} />
         ) : (
           <TouchableOpacity
@@ -53,7 +55,7 @@ const ImageUpload: React.FC<ImageUploadProps> = ({
       <Button
         style={[styles.Compost_button]}
         type="primary"
-        disabled={!imageSource}
+        disabled={!imageSource?.uri}
         labelStyle={styles.buttonTextCompost}
         label={buttonText}
         onPress={() => {}}

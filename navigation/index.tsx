@@ -86,6 +86,7 @@ import { OnboardingForthScreen } from "screens/OnboardingScreens/OnboardingForth
 import { OnboardingFirstScreen } from "screens/OnboardingScreens/OnboardingFirstScreen";
 import throttle from "lodash.throttle";
 import ImageUploadScreen from '../screens/EWaste/ImageUploadScreen'
+import EWasteActionScreen from "screens/EWaste/EWasteActionScreen";
 const Stack = createStackNavigator();
 
 const RootNavigator = () => {
@@ -579,6 +580,13 @@ const RootNavigator = () => {
       <Stack.Screen
         name="ActionScreenNew"
         component={ActionScreen}
+        options={{
+          headerShown: false,
+        }}
+      />
+            <Stack.Screen
+        name="EWasteActionScreen"
+        component={EWasteActionScreen}
         options={{
           headerShown: false,
         }}
