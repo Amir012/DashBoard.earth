@@ -85,7 +85,7 @@ import { OnboardingThirdScreen } from "screens/OnboardingScreens/OnboardingThird
 import { OnboardingForthScreen } from "screens/OnboardingScreens/OnboardingForthScreen";
 import { OnboardingFirstScreen } from "screens/OnboardingScreens/OnboardingFirstScreen";
 import throttle from "lodash.throttle";
-import ImageUploadScreen from '../screens/EWaste/EWasteImageUpload'
+import ImageUploadScreen from '../screens/EWaste/ImageUploadScreen'
 const Stack = createStackNavigator();
 
 const RootNavigator = () => {

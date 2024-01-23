@@ -1,18 +1,34 @@
-import { Meta, StoryObj } from "@storybook/react-native";
-import ImageUploadScreen from "../../../screens/EWaste/EWasteImageUpload";
-import { RecoilRoot } from "recoil";
-import { NavigationContainer } from "@react-navigation/native";
+import { StoryObj } from "@storybook/react-native";
+import ImageUpload from "../../../screens/EWaste/components/ImageUpload";
 
 export default {
   title: "EWaste/Screens",
 };
 
-export const ImageUpload: StoryObj<typeof ImageUploadScreen> = {
+export const ImageUploadInitalStory: StoryObj<typeof ImageUpload> = {
+  name: "Image Upload Inital",
   render: () => (
-    <NavigationContainer>
-      <RecoilRoot>
-        <ImageUploadScreen />
-      </RecoilRoot>
-    </NavigationContainer>
+    <ImageUpload
+      onBackPress={() => {}}
+      onFileUploadPress={() => {}}
+      buttonText="Verify and complete"
+      titleText="Upload your selfie at a collection site"
+      descriptionText="We're going to use your photo to verify that you've dropped off e-waste. Your photo won't be shared."
+      imageSource={undefined}
+    />
+  ),
+};
+
+export const ImageUploadStory: StoryObj<typeof ImageUpload> = {
+  name: "Image Upload Uploaded",
+  render: () => (
+    <ImageUpload
+      onBackPress={() => {}}
+      onFileUploadPress={() => {}}
+      buttonText="Upload Photo"
+      titleText="Upload your selfie at a collection site"
+      descriptionText="We're going to use your photo to verify that you've dropped off e-waste. Your photo won't be shared."
+      imageSource={require("../../../assets/images/testUpload.png")}
+    />
   ),
 };

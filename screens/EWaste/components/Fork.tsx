@@ -1,3 +1,4 @@
+import ChoiceButton from "components/ChoiceButton";
 import Colors from "constants/Colors";
 import React from "react";
 import { ScrollView, View, Image, Text, TouchableOpacity, StyleSheet } from "react-native";
@@ -61,37 +62,27 @@ const Fork: React.FC<Props> = ({
         <View
           style={styles.buttonsContainer}
         >
-          <TouchableOpacity
-            onPress={onNoButtonPress}
-            style={styles.leftButton}
-          >
-            <Text
-              style={styles.buttonText}
-            >
-              {noButtonText}
-            </Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            onPress={onYesPress}
-            style={styles.rightButton}
-          >
-            <Text
-              style={styles.buttonText}
-            >
-              {yesButtonText}
-            </Text>
-          </TouchableOpacity>
+          <View style={{ width: '100%', flexDirection: 'row'}}>
+            <View style={{flex: 1, paddingRight: 4}}>
+              <ChoiceButton
+                onPress={onNoButtonPress}
+                  titleText={noButtonText}
+              />
+            </View>
+            <View style={{flex: 1, paddingLeft: 4}}>
+              <ChoiceButton
+                onPress={onYesPress}
+                  titleText={yesButtonText}
+              />
+            </View>
+          </View>
+          <View style={{flexDirection: 'row', paddingTop: 20}}>
+            <ChoiceButton
+              onPress={onNoSurePress}
+                titleText={notSureButtonText}
+            />
+          </View>
         </View>
-        <TouchableOpacity
-          onPress={onNoSurePress}
-          style={styles.fullButton}
-        >
-          <Text
-            style={styles.buttonText}
-          >
-            {notSureButtonText}
-          </Text>
-        </TouchableOpacity>
       </ScrollView>
     </View>
   );
@@ -135,9 +126,6 @@ const styles = StyleSheet.create({
     marginTop: 30,
     marginBottom: 20,
     height: 56,
-    width: "100%",
-    flexDirection: "row",
-    justifyContent: "space-between",
   },
   bodyText: {
     color: "#253837",

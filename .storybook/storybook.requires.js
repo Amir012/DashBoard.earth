@@ -47,15 +47,18 @@ try {
 
 const getStories = () => {
   return {
-    "./stories/EWaste/EWasteSteps.stories.tsx": require("../stories/EWaste/Screens/EWasteSteps.stories.tsx"),
-    "./stories/EWaste/EWasteFork.stories.tsx": require("../stories/EWaste/Screens/EWasteFork.stories.tsx"),
+    "./stories/Shared/Components.stories.tsx": require("../stories/Shared/Components.stories.tsx"),
+    "./stories/EWaste/Steps.stories.tsx": require("../stories/EWaste/Screens/Steps.stories.tsx"),
+    "./stories/EWaste/Fork.stories.tsx": require("../stories/EWaste/Screens/Fork.stories.tsx"),
+    "./stories/EWaste/ForkNext.stories.tsx": require("../stories/EWaste/Screens/ForkNext.stories.tsx"),
+    "./stories/EWaste/Screens/ImageUpload.stories.tsx": require("../stories/EWaste/Screens/ImageUpload.stories.tsx"),
     "./stories/Onboarding/Components.stories.tsx": require("../stories/Onboarding/Components.stories.tsx"),
     "./stories/Onboarding/Screens/OnboardingFirst.stories.tsx": require("../stories/Onboarding/Screens/OnboardingFirst.stories.tsx"),
     "./stories/Onboarding/Screens/OnboardingSecond.stories.tsx": require("../stories/Onboarding/Screens/OnboardingSecond.stories.tsx"),
     "./stories/Onboarding/Screens/OnboardingThird.stories.tsx": require("../stories/Onboarding/Screens/OnboardingThird.stories.tsx"),
     "./stories/Onboarding/Screens/OnboardingForth.stories.tsx": require("../stories/Onboarding/Screens/OnboardingForth.stories.tsx"),
-    "./stories/EWaste/Screens/Imageupload.stories.tsx": require("../stories/EWaste/Screens/Imageupload.stories.tsx"),
-    "./stories/Compost/CompostHome.stories": require("../stories/Compost/CompostHome.stories"),
+    "./stories/Tracking/Screens/Home.stories": require("../stories/Tracking/Screens/Home.stories.tsx"),
+    "./stories/Tracking/Components.stories": require("../stories/Tracking/Components.stories.tsx"),
   };
 };
 

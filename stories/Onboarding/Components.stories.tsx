@@ -32,26 +32,26 @@ export const PrimaryButtonStory: StoryObj<typeof PrimaryButton> = {
   ),
 };
 
-export const OnboardingBackgroundStory: StoryObj<typeof PrimaryButton> = {
+export const OnboardingBackgroundStory: StoryObj<typeof OnboardingBackground> = {
   name: "Onboarding Background",
   render: () => <OnboardingBackground />,
 };
 
-export const DashboardLogoStory: StoryObj<typeof PrimaryButton> = {
+export const DashboardLogoStory: StoryObj<typeof DashboardLogo> = {
   name: "Dashboard Logo",
   render: () => <View style={{flex: 1, justifyContent: 'center', alignItems: 'center'}}>
       <DashboardLogo LogoStyle={{ width: 100, height: 100}} />
     </View>,
 };
 
-export const LinkPrimaryButtonStory: StoryObj<typeof PrimaryButton> = {
+export const LinkPrimaryButtonStory: StoryObj<typeof LinkPrimaryButton> = {
   name: "Link Primary Button",
   render: () => (
     <LinkPrimaryButton first_text="Link Text" onPress={() => {}} text="Link Text" />
   ),
 };
 
-export const CustomHeaderStory: StoryObj<typeof PrimaryButton> = {
+export const CustomHeaderStory: StoryObj<typeof CustomHeader> = {
   name: "Header",
   render: () => (
     <CustomHeader onBackPress={() => {}} imageSource={require("../../assets/images/ProgressBar_3.png")} />

@@ -1,0 +1,75 @@
+import React from "react";
+import {
+  View,
+  TouchableOpacity,
+  Text,
+  Image,
+  StyleSheet,
+  ImageSourcePropType,
+} from "react-native";
+import FileUpload from "../../../assets/svg/FileArrowUp.svg";
+import { styles } from "../styles";
+import Button from "../../../components/Button";
+import CustomHeader from "screens/Beta/Component/HeaderComponent";
+import Colors from "constants/Colors";
+
+interface ImageUploadProps {
+  titleText: string;
+  onBackPress: () => void;
+  onFileUploadPress: () => void;
+  imageSource?: ImageSourcePropType;
+  descriptionText?: string;
+  buttonText: string;
+}
+
+const ImageUpload: React.FC<ImageUploadProps> = ({
+  onBackPress,
+  onFileUploadPress,
+  titleText,
+  imageSource,
+  descriptionText,
+  buttonText,
+}) => {
+  return (
+    <View style={{ backgroundColor: Colors.white, flex: 1 }}>
+      <CustomHeader onBackPress={onBackPress} />
+      <Text style={styles.Heading}>{titleText}</Text>
+      {descriptionText ? (
+        <Text style={styles.description}>{descriptionText}</Text>
+      ) : null}
+      <View style={styles.boxForImage}>
+        {imageSource ? (
+          <Image source={imageSource} style={imageUploadStyle.image} />
+        ) : (
+          <TouchableOpacity
+            style={imageUploadStyle.button}
+            onPress={onFileUploadPress}
+          >
+            <FileUpload />
+            <Text style={styles.uploadPhoto}>Upload your Photo</Text>
+          </TouchableOpacity>
+        )}
+      </View>
+      <Button
+        style={[styles.Compost_button]}
+        type="primary"
+        disabled={!imageSource}
+        labelStyle={styles.buttonTextCompost}
+        label={buttonText}
+        onPress={() => {}}
+        button_compost={true}
+      />
+    </View>
+  );
+};
+
+export default ImageUpload;
+
+const imageUploadStyle = StyleSheet.create({
+  image: {
+    height: "100%",
+    width: "100%",
+    borderRadius: 15,
+  },
+  button: { flex: 1, justifyContent: "center", alignItems: "center" },
+});

@@ -10,10 +10,13 @@ interface Props {
   headerStyle?: any;
 }
 
-const CustomHeader: React.FC<Props> = ({ onBackPress, imageSource, headerStyle }) => {
-
+const CustomHeader: React.FC<Props> = ({
+  onBackPress,
+  imageSource,
+  headerStyle,
+}) => {
   return (
-    <View style={[headerStyle?headerStyle:styles.welcome_compost_header]}>
+    <View style={[headerStyle ? headerStyle : styles.welcome_compost_header]}>
       <View style={{ backgroundColor: "transparent" }}>
         <TouchableOpacity
           style={styles.back_button_touch}
