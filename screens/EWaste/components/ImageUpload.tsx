@@ -17,6 +17,7 @@ interface ImageUploadProps {
   titleText: string;
   onBackPress: () => void;
   onFileUploadPress: () => void;
+  OnCTAPress: () => void;
   imageSource?: ImageSourcePropType;
   descriptionText?: string;
   buttonText: string;
@@ -26,6 +27,7 @@ interface ImageUploadProps {
 const ImageUpload: React.FC<ImageUploadProps> = ({
   onBackPress,
   onFileUploadPress,
+  OnCTAPress,
   titleText,
   imageSource,
   descriptionText,
@@ -58,7 +60,7 @@ const ImageUpload: React.FC<ImageUploadProps> = ({
         disabled={!imageSource?.uri}
         labelStyle={styles.buttonTextCompost}
         label={buttonText}
-        onPress={() => {}}
+        onPress={OnCTAPress}
         button_compost={true}
       />
     </View>

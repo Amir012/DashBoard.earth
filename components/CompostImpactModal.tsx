@@ -3,35 +3,42 @@ import React, { useCallback, useEffect } from "react";
 import Typography from "constants/Typography";
 import Colors from "constants/Colors";
 import Modal from "react-native-modal";
-import { LanguageTranslation } from "utils/LanguageData";
-import { useRecoilValue } from "recoil";
-import { LanguageData, LoggedInUserId } from "services/state";
 import ShareCircle from "assets/svg/ShareCircle.svg";
-
-import Plant from "../assets/svg/PottedPlant.svg";
-import Streak from "../assets/svg/Streak.svg";
-import { useQuery } from "@apollo/client";
-import { GET_IMPACT_BY_TAG } from "modules/Objects";
-import { getDataTags } from "utils/impact";
 import { sharingService } from "services/sharing";
 import { imageUrlToBase64 } from "utils/image";
 import { analyticsService } from "services/analytics";
 import { useSprouts } from "context/SproutsProvider";
 import { useImpacts } from "context/ImpactProvider";
+import StreakCounter from "./StreakComponent";
+import Button from "./Button";
 
 interface Props {
   isVisible: any;
   hide: any;
+  eWasteCompleteion?:boolean,
   onButtonPress: (value: any) => void;
+  streakText?:any;
+  rewardText?:any;
+  header?:any;
+  description?:any;
+  buttonText?:any;
+  shareText?:any;
+  userId?:any;
 }
 const CompostImpactModal: React.FC<Props> = ({
   isVisible,
   hide,
+  eWasteCompleteion,
+  streakText,
   onButtonPress,
+  rewardText,
+  header,
+  description,
+  buttonText,
+  shareText,
+  userId,
 }) => {
   const { currentStreak } = useSprouts();
-  const language = useRecoilValue(LanguageData);
-  const loggedInUserId = useRecoilValue(LoggedInUserId);
   const {getUserImpacts, impacts } = useImpacts();
 
   useEffect(() => {
@@ -41,13 +48,13 @@ const CompostImpactModal: React.FC<Props> = ({
   const onSharePress = useCallback(async () => {
     if (impacts && impacts?.length > 0) {
       const impact: any = impacts[0];
-      const description = LanguageTranslation("MVP_IMPACT_SHARE", language);
+      const description = shareText;
       const response = await imageUrlToBase64(impact?.image?.url);
       sharingService.share(response, description, description);
     }
     analyticsService.track({
       event: "clicked_social_media_share",
-      userId: loggedInUserId,
+      userId: userId,
     });
   }, [impacts]);
 
@@ -72,43 +79,25 @@ const CompostImpactModal: React.FC<Props> = ({
         </View>
         <View>
           <Text style={styles.textHeading}>
-            {LanguageTranslation("REWARDS_SHEET_HEADER", language)}
+            {header}
           </Text>
         </View>
-        <View style={{ flexDirection: 'row' }}>
-          {currentStreak ?
-            <View style={styles.leftBadge}>
-              <View style={styles.spout_view}>
-                <Streak />
-                <Text style={styles.sprout_text}>
-                  {`${currentStreak} ${LanguageTranslation("MVP_STREAK_COUNTER", language)}`}
-                </Text>
-              </View>
-            </View>
-            : null}
-          <View style={styles.spout_view}>
-            <Plant />
-            <Text style={styles.sprout_text}>
-              {LanguageTranslation("REWARDS_SHEET_POINT_EARNED", language)}
-            </Text>
-          </View>
-        </View>
-
+            <StreakCounter currentStreak={currentStreak} streakText={streakText} reward={rewardText}/>
         <View>
           <Text style={styles.text}>
-            {LanguageTranslation("REWARDS_SHEET_BODY", language)}
+            {description}
           </Text>
         </View>
         <View style={styles.actions}>
-          <TouchableOpacity
-            style={styles.button_view}
-            onPress={() => onButtonPress(true)}
-          >
-            <Text style={styles.modal_button}>
-              {LanguageTranslation("REWARDS_SHEET_CTA", language)}
-            </Text>
-          </TouchableOpacity>
-          {impacts ? (
+           <Button
+        style={[styles.button_view]}
+        type="primary"
+        labelStyle={styles.modal_button}
+        label={buttonText}
+        onPress={() => onButtonPress(true)}
+        button_compost={true}
+      />
+          {impacts && !eWasteCompleteion ? (
             <TouchableOpacity onPress={onSharePress} style={styles.share}>
               <ShareCircle />
             </TouchableOpacity>
@@ -156,20 +145,6 @@ const styles = StyleSheet.create({
     ...Typography.gilroy_medium,
     color: Colors.primaryGround900,
   },
-  badges: { flexDirection: 'row' },
-  leftBadge: {
-    paddingRight: 4,
-  },
-  spout_view: {
-    flexDirection: "row",
-    paddingHorizontal: 10,
-    height: 34,
-    borderWidth: 1.24,
-    borderRadius: 100,
-    justifyContent: "center",
-    borderColor: "#EEEFEF",
-    alignItems: "center",
-  },
   button_view: {
     flex: 1,
     ...Typography.gilroy_medium,
@@ -182,10 +157,5 @@ const styles = StyleSheet.create({
   modal_button: {
     color: Colors.white,
     ...Typography.Actiontitles,
-  },
-  sprout_text: {
-    ...Typography.sprout_Text,
-    color: Colors.primaryGround900,
-    paddingLeft: 10,
   },
 });

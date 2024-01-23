@@ -16,6 +16,7 @@ import { styles } from "./styles";
 import { useRecoilValue, useSetRecoilState } from "recoil";
 import { LanguageTranslation } from "utils/LanguageData";
 import {
+  EWasteCompletion,
   LanguageData,
   LoggedInUserEmail,
   LoggedInUserId,
@@ -85,6 +86,8 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const scrollTabsRef = useRef<ScrollView>(null);
   const [notificationModal, setNotificationModal] = useState(false);
   const getDefaultTab = useRecoilValue(setDefaultTabKey);
+  const EWasteActionCompletion = useRecoilValue(EWasteCompletion);
+  const setEWasteCompletion=useSetRecoilState(EWasteCompletion)
   const setDefaultTab = useSetRecoilState(setDefaultTabKey);
   const scrollRef = useRef<ScrollView>(null);
   const textInput = useRef<TextInput>(null);
@@ -721,9 +724,22 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       );
     }
   };
-  const handleNavigation=()=>{
-    navigation.navigate("EWasteActionScreen")
-  }
+  const handleNavigation = () => {
+    navigation.navigate("EWasteActionScreen");
+  };
+  const handleCompostModal = (value?: any) => {
+    analyticsService.track({
+      event: "MVP_nice_work_modal_left",
+      userId: loggedInUserId,
+    });
+    setCompostComplete(value);
+    setMeTabModal(false);
+    handleItemClick(0);
+    scrollRef.current?.scrollTo({
+      y: 0,
+      animated: true,
+    });
+  };
   return (
     <View style={styles.main_container_CompostHome}>
       {loading ? (
@@ -740,37 +756,32 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
             ref={scrollRef}
           >
             <View style={{ height: isScreenHeightLessThan700 ? 280 : 310 }}>
-                  <CompostActions
-                  CompostActionHeading={LanguageTranslation("TRACK_TAB_HEADER", language)}
-                    onPressCompostAction={handleCompostedAction}
-                    compostComplete={compostComplete}
-                    onPressEWasteAction={handleNavigation}
-                    EWasteComplete={false}
-                    titleCompostText={
-                      LanguageTranslation(
-                        "TRACK_COMPOST_BUTTON",
-                        LanguageData
-                      ) || "Compost"
-                    }
-                    descriptionCompostText={
-                      LanguageTranslation(
-                        "TRACK_COMPOST_SPROUT",
-                        LanguageData
-                      ) || "+1 sprout"
-                    }
-                    titleEWasteText={
-                      LanguageTranslation(
-                        "TRACK_EWASTE_BUTTON",
-                        LanguageData
-                      ) || "Recycle e-waste"
-                    }
-                    descriptionEWasteText={
-                      LanguageTranslation(
-                        "TRACK_EWASTE_SPROUTS",
-                        LanguageData
-                      ) || "Completed!"
-                    }
-                  />
+              <CompostActions
+                CompostActionHeading={LanguageTranslation(
+                  "TRACK_TAB_HEADER",
+                  language
+                )}
+                onPressCompostAction={handleCompostedAction}
+                compostComplete={compostComplete}
+                onPressEWasteAction={handleNavigation}
+                EWasteComplete={false}
+                titleCompostText={
+                  LanguageTranslation("TRACK_COMPOST_BUTTON", LanguageData) ||
+                  "Compost"
+                }
+                descriptionCompostText={
+                  LanguageTranslation("TRACK_COMPOST_SPROUT", LanguageData) ||
+                  "+1 sprout"
+                }
+                titleEWasteText={
+                  LanguageTranslation("TRACK_EWASTE_BUTTON", LanguageData) ||
+                  "Recycle e-waste"
+                }
+                descriptionEWasteText={
+                  LanguageTranslation("TRACK_EWASTE_SPROUTS", LanguageData) ||
+                  "Completed!"
+                }
+              />
               <View style={styles.weeklyLoggedText}>
                 <CompostMemberAvatars
                   members={filteredData}
@@ -818,20 +829,22 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       )}
       <CompostImpactModal
         hide={closeCompostImpactModal}
-        isVisible={meTabModal}
+        isVisible={meTabModal || EWasteActionCompletion}
         onButtonPress={(value: any) => {
-          analyticsService.track({
-            event: "MVP_nice_work_modal_left",
-            userId: loggedInUserId,
-          });
-          setCompostComplete(value);
-          setMeTabModal(false);
-          handleItemClick(0);
-          scrollRef.current?.scrollTo({
-            y: 0,
-            animated: true,
-          });
+          if (EWasteActionCompletion) {
+            setEWasteCompletion(false);
+          } else {
+            handleCompostModal(value);
+          }
         }}
+        userId={loggedInUserId}
+        shareText={LanguageTranslation("MVP_IMPACT_SHARE",LanguageData)}
+        header={LanguageTranslation(EWasteActionCompletion?"EWASTE_NICE_WORK":"REWARDS_SHEET_HEADER", language)}
+        description={LanguageTranslation(EWasteActionCompletion?"EWASTE_NICE_WORK_BODY":"REWARDS_SHEET_BODY", language)}
+        buttonText={LanguageTranslation(EWasteActionCompletion?"EWASTE_NICE_WORK_CTA":"REWARDS_SHEET_CTA", language)}
+        streakText={LanguageTranslation("MVP_STREAK_COUNTER", LanguageData)}
+        rewardText={LanguageTranslation("REWARDS_SHEET_POINT_EARNED", language)}
+        eWasteCompleteion={EWasteActionCompletion}
       />
       <LogoutModal
         navigation={navigation}

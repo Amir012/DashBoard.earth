@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import { useRecoilState, useRecoilValue } from "recoil";
-import { LanguageData } from "services/state";
+import { useRecoilState, useRecoilValue, useSetRecoilState } from "recoil";
+import { EWasteCompletion, LanguageData,  } from "services/state";
 import { useNavigation } from "@react-navigation/native";
 import { LanguageTranslation } from "utils/LanguageData";
 import ImageUpload from "./components/ImageUpload";
@@ -14,7 +14,7 @@ const ImageUploadScreen = ({}) => {
   const navigation = useNavigation();
   const { showActionSheetWithOptions } = useActionSheet();
   const [image, setImage] = useState<string | undefined>();
-
+  const setEWasteCompletion=useSetRecoilState(EWasteCompletion)
   const handleImage = () => {
     const options = [
       `${LanguageTranslation("LIBRARY", languagevalue[0])}`,
@@ -63,18 +63,36 @@ const ImageUploadScreen = ({}) => {
       }
     );
   };
+  const handleEWasteCompleteion = () => {
+    setEWasteCompletion(true);
+    navigation.reset({
+      index: 0,
+      routes: [
+        {
+          name: "CompostRoot",
+        },
+      ],
+    });
+  };
   return (
-      <ImageUpload
-      headerstyle={{ marginTop: Platform.OS === "ios" ? "15%" : "3%",paddingHorizontal:20, }}
-        onBackPress={() => {
-          navigation.goBack();
-        }}
-        onFileUploadPress={handleImage}
-        imageSource={{ uri: image }}
-        buttonText={LanguageTranslation("EWASTE_PHOTO_UPLOAD_CTA", language)}
-        descriptionText={LanguageTranslation("EWASTE_PHOTO_UPLOAD_BODY", language)}
-        titleText={LanguageTranslation("EWASTE_PHOTO_UPLOAD_HEADER", language)}
-      />
+    <ImageUpload
+      headerstyle={{
+        marginTop: Platform.OS === "ios" ? "15%" : "3%",
+        paddingHorizontal: 20,
+      }}
+      onBackPress={() => {
+        navigation.goBack();
+      }}
+      onFileUploadPress={handleImage}
+      imageSource={{ uri: image }}
+      buttonText={LanguageTranslation("EWASTE_PHOTO_UPLOAD_CTA", language)}
+      descriptionText={LanguageTranslation(
+        "EWASTE_PHOTO_UPLOAD_BODY",
+        language
+      )}
+      titleText={LanguageTranslation("EWASTE_PHOTO_UPLOAD_HEADER", language)}
+      OnCTAPress={handleEWasteCompleteion}
+    />
   );
 };
 
