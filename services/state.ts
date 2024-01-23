@@ -15,7 +15,10 @@ export const ProgramJoin = atom({
   key: "ProgramJoin",
   default: false,
 });
-
+export const EWasteCompletion = atom({
+  key: "EWaste",
+  default: false,
+});
 export const newStateSavedTab = atom({
   key: "SavedTab",
   default: false,

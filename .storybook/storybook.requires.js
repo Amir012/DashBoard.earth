@@ -59,6 +59,7 @@ const getStories = () => {
     "./stories/Onboarding/Screens/OnboardingForth.stories.tsx": require("../stories/Onboarding/Screens/OnboardingForth.stories.tsx"),
     "./stories/Tracking/Screens/Home.stories": require("../stories/Tracking/Screens/Home.stories.tsx"),
     "./stories/Tracking/Components.stories": require("../stories/Tracking/Components.stories.tsx"),
+    "./stories/Tracking/Screens/ImpactModal.stories": require("../stories/Tracking/Screens/ImpactModal.stories"),
   };
 };
 
