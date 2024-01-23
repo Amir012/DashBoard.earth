@@ -721,6 +721,9 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       );
     }
   };
+  const handleNavigation=()=>{
+    navigation.navigate("EWasteActionScreen")
+  }
   return (
     <View style={styles.main_container_CompostHome}>
       {loading ? (
@@ -737,21 +740,12 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
             ref={scrollRef}
           >
             <View style={{ height: isScreenHeightLessThan700 ? 280 : 310 }}>
-              {compostComplete === false ? (
-                <TouchableOpacity style={{ height: "100%" }}>
-                  <Text
-                    style={
-                      isScreenHeightLessThan700
-                        ? styles.featuredforsmallDevice
-                        : styles.featured
-                    }
-                  >
-                    {LanguageTranslation("TRACK_TAB_HEADER", language) ||
-                      "Action for you in"}
-                  </Text>
                   <CompostActions
+                  CompostActionHeading={LanguageTranslation("TRACK_TAB_HEADER", language)}
                     onPressCompostAction={handleCompostedAction}
-                    onPressEWasteAction={handleCompostedAction}
+                    compostComplete={compostComplete}
+                    onPressEWasteAction={handleNavigation}
+                    EWasteComplete={false}
                     titleCompostText={
                       LanguageTranslation(
                         "TRACK_COMPOST_BUTTON",
@@ -777,10 +771,6 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
                       ) || "Completed!"
                     }
                   />
-                </TouchableOpacity>
-              ) : (
-                <PostCompostMessage />
-              )}
               <View style={styles.weeklyLoggedText}>
                 <CompostMemberAvatars
                   members={filteredData}

@@ -1,10 +1,11 @@
 import React from "react";
-import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
+import { View, Text, TouchableOpacity, StyleSheet, Platform } from "react-native";
 import BackIcon from "../../../assets/svg/BackIconBeta.svg";
 import StepCard from "./StepCard";
 import Typography from "constants/Typography";
 import Colors from "constants/Colors";
 import Button from "components/Button";
+import CustomHeader from "screens/Beta/Component/HeaderComponent";
 interface Props {
   onBackPress: any;
   headerText: string;
@@ -17,9 +18,11 @@ interface Props {
   step3HeaderTitle: string;
   buttonText?: string;
   ButtonOnpress?:any;
+  headerstyle?:any;
 }
 
 const EWasteSteps = ({
+  headerstyle,
   onBackPress,
   headerText,
   step1Title,
@@ -34,11 +37,10 @@ const EWasteSteps = ({
 }: Props) => {
   return (
     <View style={styles.container}>
-      <View style={styles.backButton}>
-        <TouchableOpacity onPress={onBackPress}>
-          <BackIcon />
-        </TouchableOpacity>
-      </View>
+          <CustomHeader
+           headerStyle={headerstyle}
+        onBackPress={onBackPress}
+      />
       <View style={styles.header}>
         <Text style={styles.headerText}>{headerText}</Text>
       </View>
