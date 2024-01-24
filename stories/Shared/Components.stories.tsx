@@ -4,10 +4,11 @@ import { OnboardingBackground } from "../../screens/OnboardingScreens/components
 import { View } from "react-native";
 import ChoiceButton from "components/ChoiceButton";
 import NextButton from "components/NextButton";
-import Button from "components/Button";
+import PrimaryButton from "components/PrimaryButton";
 import Typography from "constants/Typography";
 import Colors from "constants/Colors";
 import StreakCounter from "components/StreakComponent";
+
 // import StreakCounter from "components/StreakComponent";
 export default {
   title: "Shared/Components",
@@ -37,26 +38,13 @@ export const NextButtondStory: StoryObj<typeof OnboardingBackground> = {
     </View>
   ),
 };
-export const CustomButton: StoryObj<typeof Button> = {
-  name: "Custom Button",
+export const PrimaryButtonStory: StoryObj<typeof PrimaryButton> = {
+  name: "Primary Button",
   render: () => (
     <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
-      <Button
-        style={{
-          flex: 1,
-          ...Typography.gilroy_medium,
-          backgroundColor: Colors.primaryGround900,
-          maxHeight: 56,
-          width: "90%",
-          borderRadius: 100,
-          alignItems: "center",
-          justifyContent: "center",
-        }}
-        labelStyle={{
-          color: Colors.white,
-          ...Typography.Actiontitles,
-        }}
-        label={"Done"}
+      <PrimaryButton
+        onPress={() => {}}
+        titleText={"Button"}
       />
     </View>
   ),
