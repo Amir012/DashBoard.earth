@@ -3,9 +3,9 @@ import { createStackNavigator } from '@react-navigation/stack';
 import { DashboardTabParamList } from '../../tabs/types';
 import { useRecoilState } from 'recoil';
 import { LanguageData } from 'services/state';
-import CompostHomeScreen from 'screens/Beta/CompostHomeScreen/CompostHome';
-import CompostSwap from 'screens/Beta/CompostHomeScreen/CompostHomeSwap';
-import Reward from 'screens/Beta/Reward/Reward';
+import CompostHomeScreen from 'screens/Compost/CompostHomeScreen/CompostHome';
+import CompostSwap from 'screens/Compost/CompostHomeScreen/CompostHomeSwap';
+import Reward from 'screens/Compost/Reward/Reward';
 const DashboardStack = createStackNavigator<DashboardTabParamList>();
 
 const RewardNavigator = ({ navigation }) => {

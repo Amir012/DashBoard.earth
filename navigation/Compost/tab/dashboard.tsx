@@ -2,7 +2,7 @@ import React from 'react';
 import { createStackNavigator } from '@react-navigation/stack';
 import { useRecoilState } from 'recoil';
 import { LanguageData } from 'services/state';
-import CompostHomeScreen from 'screens/Beta/CompostHomeScreen/CompostHome';
+import CompostHomeScreen from 'screens/Compost/CompostHomeScreen/CompostHome';
 
 type DashboardNavigatorProps = {
   CompostHome: undefined;

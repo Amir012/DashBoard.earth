@@ -1,6 +1,6 @@
 import { View } from "react-native";
 import React, { useEffect, useRef, useState } from "react";
-import CustomHeader from "../../Beta/Component/HeaderComponent";
+import CustomHeader from "../../Compost/Component/HeaderComponent";
 import { OnboardingBackground } from "./OnboardingBackground";
 import { PrimaryButton } from "./PrimaryButton";
 import LottieView from "lottie-react-native";

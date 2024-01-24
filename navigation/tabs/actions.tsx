@@ -12,8 +12,8 @@ import CompostMoreInfo from "screens/ImpactScreens/CompostMoreInfo";
 import DefaultCongratsScreen from "screens/defaultScreen/defaultCongratsScreen";
 import GreatJobOverlay from "screens/defaultScreen/GreatJobOverlay";
 import ActionFirstScreen from "screens/Action/ActionFirstScreen";
-import Learn from "screens/Beta/Learn/Learn";
-import CompostSwap from "screens/Beta/CompostHomeScreen/CompostHomeSwap";
+import Learn from "screens/Compost/Learn/Learn";
+import CompostSwap from "screens/Compost/CompostHomeScreen/CompostHomeSwap";
 const ActionsStack = createStackNavigator<ActionsTabParamList>();
 
 function ActionsNavigator({ navigation, route, ...others }) {

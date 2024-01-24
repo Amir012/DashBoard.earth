@@ -10,7 +10,7 @@ import StepCard from "./StepCard";
 import Typography from "constants/Typography";
 import Colors from "constants/Colors";
 import Button from "components/Button";
-import CustomHeader from "screens/Beta/Component/HeaderComponent";
+import CustomHeader from "screens/Compost/Component/HeaderComponent";
 interface Props {
   onBackPress: any;
   headerText: string;

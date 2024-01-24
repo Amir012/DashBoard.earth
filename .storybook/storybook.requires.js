@@ -58,6 +58,8 @@ const getStories = () => {
     "./stories/Onboarding/Screens/OnboardingThird.stories.tsx": require("../stories/Onboarding/Screens/OnboardingThird.stories.tsx"),
     "./stories/Onboarding/Screens/OnboardingForth.stories.tsx": require("../stories/Onboarding/Screens/OnboardingForth.stories.tsx"),
     "./stories/Onboarding/Screens/OnboardingFifth.stories.tsx": require("../stories/Onboarding/Screens/OnboardingFifth.stories.tsx"),
+    "./stories/Compost/Screens/Fork.stories.tsx": require("../stories/Compost/Screens/Fork.stories.tsx"),
+    "./stories/Compost/Screens/ForkNext.stories.tsx": require("../stories/Compost/Screens/ForkNext.stories.tsx"),
     "./stories/Tracking/Screens/Home.stories": require("../stories/Tracking/Screens/Home.stories.tsx"),
     "./stories/Tracking/Components.stories": require("../stories/Tracking/Components.stories.tsx"),
     "./stories/Tracking/Screens/ImpactModal.stories": require("../stories/Tracking/Screens/ImpactModal.stories"),

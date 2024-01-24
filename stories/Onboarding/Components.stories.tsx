@@ -5,7 +5,7 @@ import Colors from "constants/Colors";
 import { OnboardingBackground } from "../../screens/OnboardingScreens/components/OnboardingBackground";
 import { DashboardLogo } from "../../screens/OnboardingScreens/components/Dashboard-logo";
 import { LinkPrimaryButton } from "../../screens/OnboardingScreens/components/LinkPrimaryButton";
-import CustomHeader from "screens/Beta/Component/HeaderComponent";
+import CustomHeader from "screens/Compost/Component/HeaderComponent";
 import { View } from "react-native";
 
 export default {
