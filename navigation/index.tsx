@@ -87,6 +87,7 @@ import { OnboardingFirstScreen } from "screens/OnboardingScreens/OnboardingFirst
 import throttle from "lodash.throttle";
 import ImageUploadScreen from '../screens/EWaste/ImageUploadScreen'
 import EWasteActionScreen from "screens/EWaste/EWasteActionScreen";
+import FullScreenMap from "screens/EWaste/components/MapScreen";
 const Stack = createStackNavigator();
 
 const RootNavigator = () => {
@@ -587,6 +588,13 @@ const RootNavigator = () => {
             <Stack.Screen
         name="EWasteActionScreen"
         component={EWasteActionScreen}
+        options={{
+          headerShown: false,
+        }}
+      />
+        <Stack.Screen
+        name="FullScreenMap"
+        component={FullScreenMap}
         options={{
           headerShown: false,
         }}

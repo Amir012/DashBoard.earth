@@ -13,9 +13,12 @@ const EWasteActionScreen = ({}: Props) => {
   const handleNavigation = () => {
     navigation.navigate("ImageUploadScreen");
   };
+  const openFullScreenMap = () => {
+    navigation.navigate("FullScreenMap");
+  };
   return (
     <EWasteSteps
-      headerstyle={{ marginTop: Platform.OS === "ios" ? "15%" : "3%" }}
+      headerstyle={{ marginTop: Platform.OS === "ios" ? "15%" : "13%" }}
       onBackPress={() => {
         navigation.goBack();
       }}
@@ -29,6 +32,7 @@ const EWasteActionScreen = ({}: Props) => {
       step3HeaderTitle={LanguageTranslation("EWASTE_STEP_3_HEADER", language)}
       buttonText={LanguageTranslation("EWASTE_CTA", language)}
       ButtonOnpress={handleNavigation}
+      OnMapPress={openFullScreenMap}
     />
   );
 };

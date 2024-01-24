@@ -1,21 +1,34 @@
 import React, { useState } from "react";
 import { useRecoilState, useRecoilValue, useSetRecoilState } from "recoil";
-import { EWasteCompletion, LanguageData,  } from "services/state";
+import { EWasteCompletion, LanguageData } from "services/state";
 import { useNavigation } from "@react-navigation/native";
 import { LanguageTranslation } from "utils/LanguageData";
 import ImageUpload from "./components/ImageUpload";
 import { useActionSheet } from "@expo/react-native-action-sheet";
 import ImagePicker from "react-native-image-crop-picker";
 import { Platform } from "react-native";
-
+import * as Location from "expo-location";
 const ImageUploadScreen = ({}) => {
   const languagevalue = useRecoilState(LanguageData);
   const language = useRecoilValue(LanguageData);
   const navigation = useNavigation();
   const { showActionSheetWithOptions } = useActionSheet();
   const [image, setImage] = useState<string | undefined>();
-  const setEWasteCompletion=useSetRecoilState(EWasteCompletion)
-  const handleImage = () => {
+  const setEWasteCompletion = useSetRecoilState(EWasteCompletion);
+  const handleImage = async () => {
+    let latitudeValue, longitudeValue, location;
+    let { status } = await Location.requestForegroundPermissionsAsync();
+    if (status === "granted") {
+      location = await Location.getCurrentPositionAsync();
+    }
+    if (location?.coords?.latitude && location?.coords?.longitude) {
+      latitudeValue = location?.coords?.latitude;
+      longitudeValue = location?.coords?.longitude;
+    }
+    let locationData = {
+      type: "Point",
+      coordinates: [latitudeValue, longitudeValue],
+    };
     const options = [
       `${LanguageTranslation("LIBRARY", languagevalue[0])}`,
       `${LanguageTranslation("CAMERA", languagevalue[0])}`,
@@ -41,8 +54,12 @@ const ImageUploadScreen = ({}) => {
 
             setImage(image.path || image.sourceURL);
           } catch (error) {
-            alert("Permission denied for library");
-            console.error("Error picking image:", error);
+            if (error?.code === "E_PICKER_CANCELLED") {
+              console.log(error?.Error);
+            } else {
+              alert("Permission denied for library");
+              console.error("Error picking image:", error);
+            }
           }
         }
         if (buttonIndex === 1) {
@@ -77,7 +94,7 @@ const ImageUploadScreen = ({}) => {
   return (
     <ImageUpload
       headerstyle={{
-        marginTop: Platform.OS === "ios" ? "15%" : "3%",
+        marginTop: Platform.OS === "ios" ? "15%" : "13%",
         paddingHorizontal: 20,
       }}
       onBackPress={() => {

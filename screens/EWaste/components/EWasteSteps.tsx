@@ -1,5 +1,10 @@
 import React from "react";
-import { View, Text, TouchableOpacity, StyleSheet, Platform } from "react-native";
+import {
+  View,
+  Text,
+  StyleSheet,
+  ScrollView,
+} from "react-native";
 import BackIcon from "../../../assets/svg/BackIconBeta.svg";
 import StepCard from "./StepCard";
 import Typography from "constants/Typography";
@@ -17,8 +22,9 @@ interface Props {
   step3Title: string;
   step3HeaderTitle: string;
   buttonText?: string;
-  ButtonOnpress?:any;
-  headerstyle?:any;
+  ButtonOnpress?: any;
+  headerstyle?: any;
+  OnMapPress?: () => void;
 }
 
 const EWasteSteps = ({
@@ -33,30 +39,36 @@ const EWasteSteps = ({
   step3Title,
   step3HeaderTitle,
   buttonText,
-  ButtonOnpress
+  ButtonOnpress,
+  OnMapPress,
 }: Props) => {
   return (
     <View style={styles.container}>
-          <CustomHeader
-           headerStyle={headerstyle}
-        onBackPress={onBackPress}
-      />
-      <View style={styles.header}>
-        <Text style={styles.headerText}>{headerText}</Text>
-      </View>
-      <View style={styles.step1}>
-        <StepCard
-          cardTitle={step1Title}
-          headerTitle={step1HeaderTitle}
-          body={step1Body}
-        />
-      </View>
-      <View style={styles.step2}>
-        <StepCard cardTitle={step2Title} headerTitle={step2HeaderTitle} />
-      </View>
-      <View style={styles.step3}>
-        <StepCard cardTitle={step3Title} headerTitle={step3HeaderTitle} />
-      </View>
+      <CustomHeader headerStyle={headerstyle} onBackPress={onBackPress} />
+      <ScrollView
+        style={{ flexGrow: 1, marginBottom: 100 }}
+        bounces={false}
+        showsVerticalScrollIndicator={false}
+      >
+        <View style={styles.header}>
+          <Text style={styles.headerText}>{headerText}</Text>
+        </View>
+        <View style={styles.step1}>
+          <StepCard
+            cardTitle={step1Title}
+            headerTitle={step1HeaderTitle}
+            body={step1Body}
+            OnMapPress={OnMapPress}
+            map={true}
+          />
+        </View>
+        <View style={styles.step2}>
+          <StepCard cardTitle={step2Title} headerTitle={step2HeaderTitle} />
+        </View>
+        <View style={styles.step3}>
+          <StepCard cardTitle={step3Title} headerTitle={step3HeaderTitle} />
+        </View>
+      </ScrollView>
       <Button
         style={[styles.Compost_button]}
         type="primary"
@@ -94,11 +106,17 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     paddingHorizontal: 21,
+    backgroundColor: Colors.fff_white,
   },
   Compost_button: {
+    position: "absolute",
+    bottom: "1%",
+    alignSelf: "center",
     marginTop: 34,
+    marginHorizontal: 22,
     backgroundColor: Colors.primaryGround900,
     height: 56,
+    width: "100%",
     marginBottom: 30,
   },
   buttonTextCompost: {
