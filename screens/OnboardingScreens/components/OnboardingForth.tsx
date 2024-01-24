@@ -1,6 +1,6 @@
 import { View } from "react-native";
 import React from "react";
-import CustomHeader from "../../Beta/Component/HeaderComponent";
+import CustomHeader from "../../Compost/Component/HeaderComponent";
 import { OnboardingBackground } from "./OnboardingBackground";
 import OnboardingHeading from "./OnboardingHeading";
 import { PrimaryButton } from "./PrimaryButton";

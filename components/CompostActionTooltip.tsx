@@ -1,6 +1,6 @@
 import React, { FC } from "react";
 import { StyleSheet, View } from "react-native";
-import CompostAction from "screens/Beta/CompostHomeScreen/Component/CompostAction";
+import CompostAction from "screens/Compost/CompostHomeScreen/Component/CompostAction";
 import { getCurrentDimensions } from "utils/layout";
 import CompostTooltip from "./CompostTooltip";
 import { TouchableOpacity } from "react-native-gesture-handler";

@@ -7,14 +7,17 @@ import {
   Image,
   Text,
   StyleSheet,
+  ImageSourcePropType,
 } from "react-native";
-import CustomHeader from "screens/Beta/Component/HeaderComponent";
+import CustomHeader, { Progress } from "screens/Compost/Component/HeaderComponent";
 
 interface Props {
   onBackPress: () => void;
   onNextPress: () => void;
   bodyText1: string;
-  bodyText2: string;
+  bodyText2?: string;
+  headerImageSource: ImageSourcePropType;
+  headerProgress?: Progress;
 }
 
 const ForkNext: React.FC<Props> = ({
@@ -22,15 +25,17 @@ const ForkNext: React.FC<Props> = ({
   onNextPress,
   bodyText1,
   bodyText2,
+  headerImageSource,
+  headerProgress,
 }) => {
   return (
     <View style={styles.container}>
-      <CustomHeader onBackPress={onBackPress} />
+      <CustomHeader onBackPress={onBackPress} headerProgress={headerProgress} />
       <ScrollView style={styles.content} bounces={false}>
         <View>
           <Image
             style={styles.headerImage}
-            source={require("../../../assets/images/EWaste-fork1.png")}
+            source={headerImageSource}
             resizeMode={"stretch"}
           />
         </View>

@@ -1,16 +1,25 @@
 import ChoiceButton from "components/ChoiceButton";
 import Colors from "constants/Colors";
 import React from "react";
-import { ScrollView, View, Image, Text, TouchableOpacity, StyleSheet } from "react-native";
-import CustomHeader from "screens/Beta/Component/HeaderComponent";
+import {
+  ScrollView,
+  View,
+  Image,
+  Text,
+  StyleSheet,
+  ImageSourcePropType,
+} from "react-native";
+import CustomHeader, { Progress } from "screens/Compost/Component/HeaderComponent";
 
 interface Props {
   onBackPress: () => void;
   titleText: string;
+  headerImageSource: ImageSourcePropType;
   bodyText: string;
   noButtonText: string;
   yesButtonText: string;
   notSureButtonText: string;
+  headerProgress?: Progress;
   onYesPress: () => void;
   onNoButtonPress: () => void;
   onNoSurePress: () => void;
@@ -19,67 +28,49 @@ interface Props {
 const Fork: React.FC<Props> = ({
   onBackPress,
   titleText,
+  headerImageSource,
   bodyText,
   noButtonText,
   yesButtonText,
   notSureButtonText,
+  headerProgress,
   onYesPress,
   onNoButtonPress,
   onNoSurePress,
 }) => {
   return (
-    <View
-      style={styles.container}
-    >
-      <CustomHeader
-        onBackPress={onBackPress}
-      />
-      <ScrollView
-        style={styles.content}
-        bounces={false}
-      >
+    <View style={styles.container}>
+      <CustomHeader onBackPress={onBackPress} headerProgress={headerProgress} />
+      <ScrollView style={styles.content} bounces={false}>
         <View>
           <Image
             style={styles.headerImage}
-            source={require("../../../assets/images/EWaste-fork.png")}
+            source={headerImageSource}
             resizeMode={"stretch"}
           />
         </View>
         <View style={styles.title}>
-          <Text
-            style={styles.titleText}
-          >
-            {titleText}
-          </Text>
+          <Text style={styles.titleText}>{titleText}</Text>
           <View style={styles.body}>
-            <Text
-              style={styles.bodyText}
-            >
-              {bodyText}
-            </Text>
+            <Text style={styles.bodyText}>{bodyText}</Text>
           </View>
         </View>
-        <View
-          style={styles.buttonsContainer}
-        >
-          <View style={{ width: '100%', flexDirection: 'row'}}>
-            <View style={{flex: 1, paddingRight: 4}}>
+        <View style={styles.buttonsContainer}>
+          <View style={{ width: "100%", flexDirection: "row" }}>
+            <View style={{ flex: 1, paddingRight: 4 }}>
               <ChoiceButton
                 onPress={onNoButtonPress}
-                  titleText={noButtonText}
+                titleText={noButtonText}
               />
             </View>
-            <View style={{flex: 1, paddingLeft: 4}}>
-              <ChoiceButton
-                onPress={onYesPress}
-                  titleText={yesButtonText}
-              />
+            <View style={{ flex: 1, paddingLeft: 4 }}>
+              <ChoiceButton onPress={onYesPress} titleText={yesButtonText} />
             </View>
           </View>
-          <View style={{flexDirection: 'row', paddingTop: 20}}>
+          <View style={{ flexDirection: "row", paddingTop: 20 }}>
             <ChoiceButton
               onPress={onNoSurePress}
-                titleText={notSureButtonText}
+              titleText={notSureButtonText}
             />
           </View>
         </View>
@@ -145,7 +136,7 @@ const styles = StyleSheet.create({
     fontFamily: "gilroy-medium",
   },
   title: {
-    marginTop: 10,
+    marginTop: 40,
   },
   headerImage: {
     height: 183,
@@ -161,4 +152,4 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.white,
     flex: 1,
   },
-})
+});

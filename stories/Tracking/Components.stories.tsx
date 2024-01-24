@@ -2,9 +2,9 @@ import React from "react";
 import { PrimaryButton } from "../../screens/OnboardingScreens/components/PrimaryButton";
 import { ComponentMeta, Story, StoryObj } from "@storybook/react-native";
 import Colors from "constants/Colors";
-import CompostAction from "screens/Beta/CompostHomeScreen/Component/CompostAction";
+import CompostAction from "screens/Compost/CompostHomeScreen/Component/CompostAction";
 import { View } from "react-native";
-import CompostActions from "screens/Beta/CompostHomeScreen/Component/CompostActions";
+import CompostActions from "screens/Compost/CompostHomeScreen/Component/CompostActions";
 
 export default {
   title: "Tracking/Components",

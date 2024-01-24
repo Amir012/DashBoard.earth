@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { View, TouchableOpacity } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
-import { styles } from "../../Beta/Learn/styles";
+import { styles } from "../../Compost/Learn/styles";
 import WebView from "react-native-webview";
 import Colors from "constants/Colors";
 import { ActivityIndicator } from "react-native-paper";

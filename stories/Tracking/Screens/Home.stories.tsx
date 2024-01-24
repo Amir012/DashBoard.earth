@@ -1,9 +1,9 @@
 import React from "react";
 import { createStackNavigator } from "@react-navigation/stack";
-import CompostHomeScreen from "screens/Beta/CompostHomeScreen/CompostHome";
+import CompostHomeScreen from "screens/Compost/CompostHomeScreen/CompostHome";
 import { View } from "react-native";
 import { StoryObj } from "@storybook/react-native";
-import CompostActions from "screens/Beta/CompostHomeScreen/Component/CompostActions";
+import CompostActions from "screens/Compost/CompostHomeScreen/Component/CompostActions";
 
 export default {
   title: "Tracking/Screens",

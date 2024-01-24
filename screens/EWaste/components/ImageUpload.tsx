@@ -11,7 +11,7 @@ import {
 import FileUpload from "../../../assets/svg/FileArrowUp.svg";
 import { styles } from "../styles";
 import Button from "../../../components/Button";
-import CustomHeader from "screens/Beta/Component/HeaderComponent";
+import CustomHeader from "screens/Compost/Component/HeaderComponent";
 import Colors from "constants/Colors";
 
 interface ImageUploadProps {

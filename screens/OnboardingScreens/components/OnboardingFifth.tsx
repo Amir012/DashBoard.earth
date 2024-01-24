@@ -1,6 +1,6 @@
 import { View, Text } from "react-native";
 import React from "react";
-import CustomHeader from "../../Beta/Component/HeaderComponent";
+import CustomHeader from "../../Compost/Component/HeaderComponent";
 import { OnboardingBackground } from "./OnboardingBackground";
 import PrimaryButton from "components/PrimaryButton";
 import { ScrollView } from "react-native-gesture-handler";
