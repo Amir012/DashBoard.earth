@@ -13,7 +13,7 @@ interface Props {
   descriptionEWasteText: string;
   compostComplete?: boolean;
   EWasteComplete?: boolean;
-  CompostActionHeading?:string;
+  CompostActionHeading?: string;
 }
 
 const CompostActions: React.FC<Props> = ({
@@ -29,42 +29,42 @@ const CompostActions: React.FC<Props> = ({
 }) => {
   const isScreenHeightLessThan700 = useScreenHeight();
   return (
-            <View style={{ height: "100%" }}>
-                  <Text
-                    style={
-                      isScreenHeightLessThan700
-                        ? styles.featuredforsmallDevice
-                        : styles.featured
-                    }
-                  >
-                    {CompostActionHeading}
-                  </Text>
-    <View style={styles.container}>
-      {compostComplete ? (
-        <ImageBackground
-          source={require("../../../../assets/images/PostCompostCircle.png")}
-          style={styles.circleImage}
-        />
-      ) : (
-        <CompostAction
-          onPressAction={onPressCompostAction}
-          titleText={titleCompostText}
-          descriptionText={descriptionCompostText}
-        />
-      )}
-      {EWasteComplete ? (
-        <ImageBackground
-          source={require("../../../../assets/images/PostEWaste.png")}
-          style={styles.circleImage}
-        />
-      ) : (
-        <CompostAction
-          onPressAction={onPressEWasteAction}
-          titleText={titleEWasteText}
-          descriptionText={descriptionEWasteText}
-        />
-      )}
-    </View>
+    <View style={{ height: "100%" }}>
+      <Text
+        style={
+          isScreenHeightLessThan700
+            ? styles.featuredforsmallDevice
+            : styles.featured
+        }
+      >
+        {CompostActionHeading}
+      </Text>
+      <View style={styles.container}>
+        {compostComplete ? (
+          <ImageBackground
+            source={require("../../../../assets/images/PostCompostCircle.png")}
+            style={styles.circleImage}
+          />
+        ) : (
+          <CompostAction
+            onPressAction={onPressCompostAction}
+            titleText={titleCompostText}
+            descriptionText={descriptionCompostText}
+          />
+        )}
+        {EWasteComplete ? (
+          <ImageBackground
+            source={require("../../../../assets/images/PostEWaste.png")}
+            style={styles.circleImage}
+          />
+        ) : (
+          <CompostAction
+            onPressAction={onPressEWasteAction}
+            titleText={titleEWasteText}
+            descriptionText={descriptionEWasteText}
+          />
+        )}
+      </View>
     </View>
   );
 };
@@ -74,13 +74,12 @@ export default CompostActions;
 const styles = StyleSheet.create({
   container: {
     flexDirection: "row",
-    paddingHorizontal: 20,
     width: "100%",
     marginTop: 28,
-    justifyContent: "space-between",
+    justifyContent:"space-evenly",
   },
   circleImage: { opacity: 0.5, height: 158, width: 158 },
-  featuredforsmallDevice:{
+  featuredforsmallDevice: {
     width: "100%",
     paddingVertical: 16,
     paddingHorizontal: "10%",

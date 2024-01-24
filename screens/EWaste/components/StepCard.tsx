@@ -1,12 +1,15 @@
-import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
-
+import { View, Text, StyleSheet, TouchableOpacity, Image } from "react-native";
 interface Props {
   cardTitle: string;
   headerTitle: string;
   body?: string;
+  map?:boolean;
+  OnMapPress?:()=>void;
 }
 
-const StepCard = ({ cardTitle, headerTitle, body }: Props) => {
+const StepCard = ({ cardTitle, headerTitle, body,map,OnMapPress }: Props) => {
+
+  
   return (
     <View style={styles.container}>
       <View>
@@ -19,6 +22,11 @@ const StepCard = ({ cardTitle, headerTitle, body }: Props) => {
             <Text style={styles.bodyText}>{body}</Text>
           </View>
         ) : null}
+       {map && (
+          <TouchableOpacity style={{marginTop:14,marginBottom:5}} onPress={OnMapPress}>
+            <Image source={require('../../../assets/images/MapImage.png')} style={{ height: 140, width: '100%', borderRadius: 17 }}/>
+          </TouchableOpacity>
+        )}
       </View>
     </View>
   );

@@ -6,6 +6,7 @@ import {
   Image,
   StyleSheet,
   ImageSourcePropType,
+  ScrollView,
 } from "react-native";
 import FileUpload from "../../../assets/svg/FileArrowUp.svg";
 import { styles } from "../styles";
@@ -21,7 +22,7 @@ interface ImageUploadProps {
   imageSource?: ImageSourcePropType;
   descriptionText?: string;
   buttonText: string;
-  headerstyle?:any;
+  headerstyle?: any;
 }
 
 const ImageUpload: React.FC<ImageUploadProps> = ({
@@ -37,23 +38,29 @@ const ImageUpload: React.FC<ImageUploadProps> = ({
   return (
     <View style={{ backgroundColor: Colors.white, flex: 1 }}>
       <CustomHeader headerStyle={headerstyle} onBackPress={onBackPress} />
-      <Text style={styles.Heading}>{titleText}</Text>
-      {descriptionText ? (
-        <Text style={styles.description}>{descriptionText}</Text>
-      ) : null}
-      <View style={styles.boxForImage}>
-        {imageSource?.uri ? (
-          <Image source={imageSource} style={imageUploadStyle.image} />
-        ) : (
-          <TouchableOpacity
-            style={imageUploadStyle.button}
-            onPress={onFileUploadPress}
-          >
-            <FileUpload />
-            <Text style={styles.uploadPhoto}>Upload your Photo</Text>
-          </TouchableOpacity>
-        )}
-      </View>
+      <ScrollView
+        style={{ flexGrow: 1, marginBottom: 100 }}
+        showsVerticalScrollIndicator={false}
+        bounces={false}
+      >
+        <Text style={styles.Heading}>{titleText}</Text>
+        {descriptionText ? (
+          <Text style={styles.description}>{descriptionText}</Text>
+        ) : null}
+        <View style={styles.boxForImage}>
+          {imageSource?.uri ? (
+            <Image source={imageSource} style={imageUploadStyle.image} />
+          ) : (
+            <TouchableOpacity
+              style={imageUploadStyle.button}
+              onPress={onFileUploadPress}
+            >
+              <FileUpload />
+              <Text style={styles.uploadPhoto}>Upload your Photo</Text>
+            </TouchableOpacity>
+          )}
+        </View>
+      </ScrollView>
       <Button
         style={[styles.Compost_button]}
         type="primary"
