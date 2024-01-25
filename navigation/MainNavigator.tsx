@@ -185,7 +185,9 @@ export const MainNavigation = ({ navigation }: Props) => {
           storageService.setCompostMVP("true");
           Linking.openURL(link);
         } else {
-          navigation.navigate("BetaWelcomeScreen");
+          navigation.replace("CompostRoot", {
+            screen: "Track",
+          });
         }
       }
       return;
