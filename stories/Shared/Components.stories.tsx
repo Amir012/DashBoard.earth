@@ -1,12 +1,10 @@
-import React from "react";
+import React, { useState } from "react";
 import { ComponentMeta, StoryObj } from "@storybook/react-native";
 import { OnboardingBackground } from "../../screens/OnboardingScreens/components/OnboardingBackground";
 import { View } from "react-native";
 import ChoiceButton from "components/ChoiceButton";
 import NextButton from "components/NextButton";
 import PrimaryButton from "components/PrimaryButton";
-import Typography from "constants/Typography";
-import Colors from "constants/Colors";
 import StreakCounter from "components/StreakComponent";
 
 // import StreakCounter from "components/StreakComponent";
@@ -40,14 +38,22 @@ export const NextButtondStory: StoryObj<typeof OnboardingBackground> = {
 };
 export const PrimaryButtonStory: StoryObj<typeof PrimaryButton> = {
   name: "Primary Button",
-  render: () => (
-    <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
-      <PrimaryButton
-        onPress={() => {}}
-        titleText={"Button"}
-      />
-    </View>
-  ),
+  render: () => {
+    const [modalVisible, setModalVisible] = useState(false);
+    const handleButtonPress = () => {
+      setModalVisible(true);
+    };
+
+    return(
+      <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
+        <PrimaryButton
+          onPress={handleButtonPress}
+          titleText={"Button"}
+          disable={modalVisible}
+        />
+      </View>
+    )
+  },
 };
 export const Sprout: StoryObj<typeof StreakCounter> = {
   name: "Sprout",
