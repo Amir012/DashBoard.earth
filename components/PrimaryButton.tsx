@@ -6,9 +6,10 @@ import { FC } from "react";
 interface Props {
   titleText: string;
   onPress: () => void;
+  disable?:any
 }
 
-const PrimaryButton: FC<Props> = ({ titleText, onPress }) => {
+const PrimaryButton: FC<Props> = ({ titleText, onPress,disable }) => {
   return (
     <Button
       onPress={onPress}
@@ -26,6 +27,7 @@ const PrimaryButton: FC<Props> = ({ titleText, onPress }) => {
         color: Colors.white,
         ...Typography.Actiontitles,
       }}
+      disabled={disable}
       label={titleText}
     />
   );

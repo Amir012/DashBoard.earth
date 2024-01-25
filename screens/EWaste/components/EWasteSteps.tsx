@@ -51,13 +51,13 @@ const EWasteSteps = ({
         showsVerticalScrollIndicator={false}
       >
         <View style={styles.header}>
-          <Text style={styles.headerText}>{headerText}</Text>
+          <Text style={styles.headerText} numberOfLines={2}>{headerText}</Text>
         </View>
         <View style={styles.step1}>
           <StepCard
             cardTitle={step1Title}
             headerTitle={step1HeaderTitle}
-            body={step1Body}
+            MarkDownText={step1Body}
             OnMapPress={OnMapPress}
             map={true}
           />
@@ -84,6 +84,7 @@ const EWasteSteps = ({
 const styles = StyleSheet.create({
   step3: {
     paddingTop: 14,
+    marginBottom:30,
   },
   step2: {
     paddingTop: 14,
@@ -92,6 +93,8 @@ const styles = StyleSheet.create({
     paddingTop: 30,
   },
   headerText: {
+    paddingHorizontal:"8%",
+    textAlign:'center',
     fontFamily: "gilroy-bold",
     fontSize: 28,
     fontWeight: "700",

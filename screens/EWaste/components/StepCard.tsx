@@ -1,13 +1,15 @@
 import { View, Text, StyleSheet, TouchableOpacity, Image } from "react-native";
+import MarkDown from "components/MarkDown";
 interface Props {
   cardTitle: string;
   headerTitle: string;
   body?: string;
   map?:boolean;
   OnMapPress?:()=>void;
+  MarkDownText?:any;
 }
 
-const StepCard = ({ cardTitle, headerTitle, body,map,OnMapPress }: Props) => {
+const StepCard = ({ cardTitle, headerTitle, body,map,OnMapPress,MarkDownText }: Props) => {
 
   
   return (
@@ -17,14 +19,17 @@ const StepCard = ({ cardTitle, headerTitle, body,map,OnMapPress }: Props) => {
         <View style={styles.header}>
           <Text style={styles.headerTitleText}>{headerTitle}</Text>
         </View>
+        {MarkDownText?(
+          <MarkDown description={MarkDownText} />
+        ):null}
         {body ? (
           <View>
             <Text style={styles.bodyText}>{body}</Text>
           </View>
         ) : null}
        {map && (
-          <TouchableOpacity style={{marginTop:14,marginBottom:5}} onPress={OnMapPress}>
-            <Image source={require('../../../assets/images/MapImage.png')} style={{ height: 140, width: '100%', borderRadius: 17 }}/>
+          <TouchableOpacity style={{marginTop:5,marginBottom:5,height:160}} onPress={OnMapPress}>
+            <Image source={require('../../../assets/images/MapImage.png')} style={{ height: 160, width: '100%', borderRadius: 17 }}/>
           </TouchableOpacity>
         )}
       </View>
