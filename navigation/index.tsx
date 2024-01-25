@@ -94,6 +94,8 @@ import CompostOnboardingYes2Screen from "screens/OnboardingScreens/CompostOnboar
 import CompostOnboardingYes1Screen from "screens/OnboardingScreens/CompostOnboardingYes1Screen";
 import CompostOnboardingNo2Screen from "screens/OnboardingScreens/CompostOnboardingNo2Screen";
 import CompostOnboardingNo3Screen from "screens/OnboardingScreens/CompostOnboardingNo3Screen";
+import { OnboardingFifth } from "screens/OnboardingScreens/components/OnboardingFifth";
+import { OnboardingFifthScreen } from "screens/OnboardingScreens/OnboardingFifthScreen";
 const Stack = createStackNavigator();
 
 const RootNavigator = () => {
@@ -481,6 +483,14 @@ const RootNavigator = () => {
       <Stack.Screen
         name="Onboarding4"
         component={OnboardingForthScreen}
+        options={{
+          gestureEnabled: false,
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="Onboarding5"
+        component={OnboardingFifthScreen}
         options={{
           gestureEnabled: false,
           headerShown: false,

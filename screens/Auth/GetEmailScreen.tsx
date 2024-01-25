@@ -417,16 +417,14 @@ const GetEmailScreen: React.FC<Props> = ({ navigation, route }) => {
         );
         await storageService.setCompostMVP("true");
         if (!idExist) {
-            navigation.reset({
-              index: 0,
-              routes: [{ name: "BetaWelcomeScreen" }],
-            });
+          navigation.replace("CompostRoot", {
+            screen: "Track",
+          });
         } 
           else {
             setCompostTrack(true);
-            navigation.reset({
-              index: 0,
-              routes: [{ name: "CompostRoot" }],
+            navigation.replace("CompostRoot", {
+              screen: "Track",
             });
           }
       }

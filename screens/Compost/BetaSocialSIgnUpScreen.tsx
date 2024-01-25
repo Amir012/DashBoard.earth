@@ -467,21 +467,18 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
               const pathWithSlash = path.startsWith("/") ? path : "/" + path;
               linkTo(pathWithSlash);
             } else {
-              navigation.reset({
-                index: 0,
-                routes: [{ name: "BetaWelcomeScreen" }],
+              navigation.replace("CompostRoot", {
+                screen: "Track",
               });
             }
           } else {
-            navigation.reset({
-              index: 0,
-              routes: [{ name: "BetaWelcomeScreen" }],
+            navigation.replace("CompostRoot", {
+              screen: "Track",
             });
           }
         } else {
-          navigation.reset({
-            index: 0,
-            routes: [{ name: "CompostRoot" }],
+          navigation.replace("CompostRoot", {
+            screen: "Track",
           });
         }
       }
