@@ -43,11 +43,9 @@ import { useRecoilValue, useSetRecoilState } from "recoil";
 import CustomeLoadingButton from "components/CustomeLoadingButton";
 import { styles } from "./styles";
 import {
-  ADD_USER_TO_PROGRAM,
   AVAILABLE_PATH,
   GET_USER_EMAIL,
   GET_USER_JOINED_AND_COMPOST_TRACK,
-  GET_USER_JOINED_TRACKS,
   GET_USER_LOCATION,
 } from "modules/Program";
 import CustomForgotButton from "../Auth/component/CustomForgotButton";

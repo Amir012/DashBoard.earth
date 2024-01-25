@@ -1,6 +1,6 @@
 import React, { FC } from "react";
 import { StyleSheet, View } from "react-native";
-import CompostAction from "screens/Compost/CompostHomeScreen/Component/CompostAction";
+import TrackingAction from "screens/Compost/CompostHomeScreen/Component/TrackingAction";
 import { getCurrentDimensions } from "utils/layout";
 import CompostTooltip from "./CompostTooltip";
 import { TouchableOpacity } from "react-native-gesture-handler";
@@ -24,7 +24,7 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose }) => {
           },
         ]}
       >
-        <CompostAction isActive={false} />
+        <TrackingAction isActive={false} />
       </View>
       <TouchableOpacity style={styles.touchable} onPress={onTooltipClose}>
         <View

@@ -15,6 +15,7 @@ export const ImageUploadInitalStory: StoryObj<typeof ImageUpload> = {
       titleText="Upload your selfie at a collection site"
       descriptionText="We're going to use your photo to verify that you've dropped off e-waste. Your photo won't be shared."
       imageSource={undefined}
+      OnCTAPress={() => {}}
     />
   ),
 };
@@ -29,6 +30,7 @@ export const ImageUploadStory: StoryObj<typeof ImageUpload> = {
       titleText="Upload your selfie at a collection site"
       descriptionText="We're going to use your photo to verify that you've dropped off e-waste. Your photo won't be shared."
       imageSource={require("../../../assets/images/testUpload.png")}
+      OnCTAPress={() => {}}
     />
   ),
 };

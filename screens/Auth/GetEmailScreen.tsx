@@ -11,7 +11,6 @@ import {
   LocationTypeData,
   LoggedInUserEmail,
   LoggedInUserId,
-  NonCompostFlow,
   compostTrackData,
   compostTrackExist,
   partnerTrackAvaiable,
@@ -36,7 +35,6 @@ import {
   ADD_USER_TO_PROGRAM,
   AVAILABLE_PATH,
   GET_USER_JOINED_AND_COMPOST_TRACK,
-  GET_USER_JOINED_TRACKS,
   GET_USER_LOCATION,
 } from "modules/Program";
 import { analytics } from "services/analytics";

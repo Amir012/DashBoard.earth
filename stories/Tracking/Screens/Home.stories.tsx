@@ -3,7 +3,7 @@ import { createStackNavigator } from "@react-navigation/stack";
 import CompostHomeScreen from "screens/Compost/CompostHomeScreen/CompostHome";
 import { View } from "react-native";
 import { StoryObj } from "@storybook/react-native";
-import CompostActions from "screens/Compost/CompostHomeScreen/Component/CompostActions";
+import TrackingActions from "screens/Compost/CompostHomeScreen/Component/TrackingActions";
 
 export default {
   title: "Tracking/Screens",
@@ -12,10 +12,10 @@ export default {
 export const HomeStory: StoryObj<typeof CompostHomeScreen> = {
   name: "Home (under construction)",
   render: () => (
-    <CompostActions
+    <TrackingActions
       CompostActionHeading={"This week’s prize is $100 to REI"}
       onPressCompostAction={()=>{}}
-      compostComplete={false}
+      trackingComplete={false}
       onPressEWasteAction={()=>{}}
       EWasteComplete={false}
       titleCompostText={"Compost"}
@@ -28,10 +28,10 @@ export const HomeStory: StoryObj<typeof CompostHomeScreen> = {
 export const HomeStoryComplete: StoryObj<typeof CompostHomeScreen> = {
   name: "Home Completeion (under construction)",
   render: () => (
-    <CompostActions
+    <TrackingActions
     CompostActionHeading={"This week’s prize is $100 to REI"}
     onPressCompostAction={()=>{}}
-    compostComplete={true}
+    trackingComplete={true}
     onPressEWasteAction={()=>{}}
     EWasteComplete={true}
     titleCompostText={"Compost"}

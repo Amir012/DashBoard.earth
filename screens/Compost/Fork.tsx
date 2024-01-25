@@ -7,7 +7,8 @@ import { LanguageData, LoggedInUserId } from "services/state";
 import BackIcon from "../../assets/svg/BackIconBeta.svg";
 import ProgressBar from "../../assets/svg/ProgressBarBeta_1.svg";
 import { analyticsService } from "services/analytics";
-import CustomHeader from "./Component/HeaderComponent";
+import CustomHeader, { Progress } from "./Component/HeaderComponent";
+import { SafeAreaView } from "react-native-safe-area-context";
 interface Props {
   navigation: any;
 }
@@ -67,12 +68,12 @@ const Fork: React.FC<Props> = ({ navigation }) => {
   };
 
   return (
-    <View style={styles.main_conatiner_Fork_1}>
+    <SafeAreaView style={styles.main_conatiner_Fork_1}>
       <CustomHeader
         onBackPress={() => {
           navigation.goBack();
         }}
-        imageSource={require("../../assets/images/ProgressBarBeta_1.png")}
+        headerProgress={Progress.firstStep}
       />
       <ScrollView style={styles.main_container_fork} bounces={false}>
         <View style={styles.text_main_container}>
@@ -114,7 +115,7 @@ const Fork: React.FC<Props> = ({ navigation }) => {
           </Text>
         </TouchableOpacity>
       </ScrollView>
-    </View>
+    </SafeAreaView>
   );
 };
 

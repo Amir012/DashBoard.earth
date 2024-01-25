@@ -46,7 +46,6 @@ export default function CompostBottomTabNavigator() {
   const language = useRecoilValue(LanguageData);
   const setDefaultTab = useSetRecoilState(setDefaultTabKey);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
-  const isCompostTrackExist = useRecoilValue(compostTrackExist);
   const { showCompostTooltip, setFirstLaunchCompleted } = useUserSettings();
 
   const insets = useSafeAreaInsets();
@@ -75,7 +74,7 @@ export default function CompostBottomTabNavigator() {
             textTransform: "uppercase",
           },
         }}
-        initialRouteName={isCompostTrackExist === true ? "Track" : "Explore"}
+        initialRouteName= "Track"
       >
         <BottomTab.Screen
           name={"Track"}
@@ -88,11 +87,8 @@ export default function CompostBottomTabNavigator() {
                 event: "track_tab_tapped",
                 userId: loggedInUserId,
               });
-              if (isCompostTrackExist === false) {
-                navigation.navigate("BetaWelcomeScreen");
-              } else {
-                navigation.navigate("Track");
-              }
+
+              navigation.navigate("Track");
             },
           })}
           options={{

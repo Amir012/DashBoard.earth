@@ -18,6 +18,7 @@ import { analyticsService } from "services/analytics";
 import { FIREBASE_VERSION, storageService } from "services/storage";
 import { ScrollView } from "react-native-gesture-handler";
 import { remoteConfigService } from "services/remoteConfig";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 interface Props {
   navigation: any;
@@ -52,6 +53,7 @@ const BetaWelcomeScreen: React.FC<Props> = ({ navigation }) => {
       screen: "Explore",
     });
   };
+
   useEffect(() => {
     let isMounted = true;
     AsyncStorage.getItem("Language").then(async (data) => {
@@ -86,8 +88,9 @@ const BetaWelcomeScreen: React.FC<Props> = ({ navigation }) => {
       event: "MVP_welcome_screen_CTA_clicked",
       userId: loggedInUserId,
     });
-    navigation.navigate("Fork");
+    navigation.navigate("CompostOnboardingForkScreen");
   };
+  
   useEffect(() => {
     const setFirebaseVersionAndUserProfile = async () => {
       const currentFirebaseVersion = await storageService.getFirebaseVersion();
@@ -106,8 +109,9 @@ const BetaWelcomeScreen: React.FC<Props> = ({ navigation }) => {
   
     setFirebaseVersionAndUserProfile();
   }, [secondExperiment, loggedInUserId]);
+
   return (
-    <View
+    <SafeAreaView
       style={[
         styles.main_conatiner_Fork_1,
         { paddingTop: Platform.OS === "ios" ? "11%" : "15%" },
@@ -168,7 +172,7 @@ const BetaWelcomeScreen: React.FC<Props> = ({ navigation }) => {
           </Text>
         </TouchableOpacity>
       </ScrollView>
-    </View>
+    </SafeAreaView>
   );
 };
 export default BetaWelcomeScreen;

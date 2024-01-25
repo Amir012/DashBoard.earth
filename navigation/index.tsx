@@ -88,6 +88,12 @@ import throttle from "lodash.throttle";
 import ImageUploadScreen from '../screens/EWaste/ImageUploadScreen'
 import EWasteActionScreen from "screens/EWaste/EWasteActionScreen";
 import FullScreenMap from "screens/EWaste/components/MapScreen";
+import CompostOnboardingForkScreen from "screens/OnboardingScreens/CompostOnboardingForkScreen";
+import CompostOnboardingNo1Screen from "screens/OnboardingScreens/CompostOnboardingNo1Screen";
+import CompostOnboardingYes2Screen from "screens/OnboardingScreens/CompostOnboardingYes2Screen";
+import CompostOnboardingYes1Screen from "screens/OnboardingScreens/CompostOnboardingYes1Screen";
+import CompostOnboardingNo2Screen from "screens/OnboardingScreens/CompostOnboardingNo2Screen";
+import CompostOnboardingNo3Screen from "screens/OnboardingScreens/CompostOnboardingNo3Screen";
 const Stack = createStackNavigator();
 
 const RootNavigator = () => {
@@ -715,6 +721,48 @@ const RootNavigator = () => {
       <Stack.Screen
         name="ActionCompleted"
         component={ActionCompleted}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="CompostOnboardingForkScreen"
+        component={CompostOnboardingForkScreen}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="CompostOnboardingNo1Screen"
+        component={CompostOnboardingNo1Screen}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="CompostOnboardingNo2Screen"
+        component={CompostOnboardingNo2Screen}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="CompostOnboardingNo3Screen"
+        component={CompostOnboardingNo3Screen}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="CompostOnboardingYes1Screen"
+        component={CompostOnboardingYes1Screen}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="CompostOnboardingYes2Screen"
+        component={CompostOnboardingYes2Screen}
         options={{
           headerShown: false,
         }}

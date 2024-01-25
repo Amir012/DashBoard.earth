@@ -1,6 +1,6 @@
 import { View } from "react-native";
 import React, { useEffect, useRef, useState } from "react";
-import CustomHeader from "../../Compost/Component/HeaderComponent";
+import CustomHeader, { Progress } from "../../Compost/Component/HeaderComponent";
 import { OnboardingBackground } from "./OnboardingBackground";
 import { PrimaryButton } from "./PrimaryButton";
 import LottieView from "lottie-react-native";
@@ -40,7 +40,7 @@ const OnboardingSecond: React.FC<Props> = ({
             : styles.Header_style
         }
         onBackPress={onBackPress}
-        imageSource={require("../../../assets/images/ProgressBarBeta_1.png")}
+        headerProgress={Progress.firstStep}
       />
       <LottieView
         ref={animationRef}

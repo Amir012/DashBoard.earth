@@ -19,8 +19,9 @@ import { useMutation } from "@apollo/client";
 import { ADD_USER_TO_PROGRAM, GET_USER_JOINED_TRACKS } from "modules/Program";
 import { storageService } from "services/storage";
 import MarkDown from "components/MarkDown";
-import CustomHeader from "../Component/HeaderComponent";
+import CustomHeader, { Progress } from "../Component/HeaderComponent";
 import { PrimaryButton } from "screens/OnboardingScreens/components/PrimaryButton";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 interface Props {
   navigation: any;
@@ -109,7 +110,7 @@ const YesForkScreen_3: React.FC<Props> = ({ navigation }) => {
         joinedAt: new Date(),
       },
       refetchQueries: [GET_USER_JOINED_TRACKS],
-    }).then((response: any) => {
+    }).then(() => {
       analyticsService.setMixpanelUserProfile({
         enrolled_in_MVP: true,
       });
@@ -129,12 +130,12 @@ const YesForkScreen_3: React.FC<Props> = ({ navigation }) => {
   };
 
   return (
-    <View style={styles.main_conatiner_Fork_1}>
+    <SafeAreaView style={styles.main_conatiner_Fork_1}>
       <CustomHeader
         onBackPress={() => {
           navigation.goBack();
         }}
-        imageSource={require("../../../assets/images/ProgressBar_3.png")}
+        headerProgress={Progress.thirdStep}
       />
       <ScrollView style={styles.main_container_fork3} showsVerticalScrollIndicator={false}>
         <View style={styles.text_main_container}>
@@ -236,7 +237,7 @@ const YesForkScreen_3: React.FC<Props> = ({ navigation }) => {
         <View style={[styles.Button_conatiner, { marginTop: 20 }]}></View>
       </ScrollView>
       <PrimaryButton svg={true} onPress={handleNext} />
-    </View>
+    </SafeAreaView>
   );
 };
 
