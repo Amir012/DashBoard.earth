@@ -1,6 +1,6 @@
 import { View } from "react-native";
 import React from "react";
-import CustomHeader from "../../Compost/Component/HeaderComponent";
+import CustomHeader, { Progress } from "../../Compost/Component/HeaderComponent";
 import { OnboardingBackground } from "./OnboardingBackground";
 import OnboardingHeading from "./OnboardingHeading";
 import { PrimaryButton } from "./PrimaryButton";
@@ -33,7 +33,7 @@ const OnboardingForth: React.FC<Props> = ({
         headerStyle={
           isScreenHeightLessThan700 ? styles.SmalldeviceHeader : null
         }
-        imageSource={require("../../../assets/images/ProgressBar_3.png")}
+        headerProgress={Progress.thirdStep}
       />
       <ScrollView style={{ flexGrow: 1, zIndex: 1 }} bounces={false}>
         <DashboardLogo LogoStyle={styles.LogoDefault} />

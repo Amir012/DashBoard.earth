@@ -20,6 +20,7 @@ import {
   LanguageData,
   LoggedInUserEmail,
   LoggedInUserId,
+  compostTrackExist,
   setDefaultTabKey,
 } from "services/state";
 import Colors from "constants/Colors";
@@ -54,7 +55,7 @@ import LogRocket from "@logrocket/react-native";
 import { CURRENT_USER_DISPLAY_NAME } from "modules/Auth";
 import { useSprouts } from "context/SproutsProvider";
 import { useDelayedMountHook } from "utils/hooks";
-import CompostAction from "./Component/CompostAction";
+import TrackingAction from "./Component/TrackingAction";
 import PostCompostMessage from "./Component/PostCompostMessage";
 import { useUserSettings } from "context/UserProvider";
 import {
@@ -69,7 +70,7 @@ import { useNotifications } from "context/NotificationsProvider";
 import { useAppState } from "hooks/useAppState";
 import { useImpacts } from "context/ImpactProvider";
 import useScreenHeight from "components/UserscreenHeight";
-import CompostActions from "./Component/CompostActions";
+import TrackingActions from "./Component/TrackingActions";
 
 interface Props {
   navigation: any;
@@ -94,6 +95,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const { initCustomerIO, checkPushPermission } = useNotifications();
   const isFocused = useIsFocused();
   const { getUserImpacts } = useImpacts();
+  const isCompostTrackExist = useRecoilValue(compostTrackExist);
 
   useScrollToTop(scrollRef);
   const [createCompostUserActionWeek] = useMutation(
@@ -133,8 +135,6 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     totalActionWeeks,
     updateImpact,
     getUserNeighborhoodData,
-    tryShowCompostTooltip,
-    tryHideCompostTooltip,
   } = useUserSettings();
   const appState = useRef(AppState.currentState);
 
@@ -148,9 +148,9 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     if (isFocused && !global.onBoardingNotification) {
-      tryShowCompostTooltip();
+      //tryShowCompostTooltip();
     } else {
-      tryHideCompostTooltip();
+      //tryHideCompostTooltip();
     }
   }, [isFocused]);
 
@@ -247,11 +247,11 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       }
 
       if (isFocused) {
-        tryShowCompostTooltip();
+        //tryShowCompostTooltip();
       }
     } else {
       if (isFocused) {
-        tryShowCompostTooltip();
+        //tryShowCompostTooltip();
       }
     }
   };
@@ -285,7 +285,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     } catch (error) {}
 
     if (isFocused) {
-      tryShowCompostTooltip();
+      //tryShowCompostTooltip();
     }
   };
 
@@ -397,19 +397,24 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const handleCompostedAction = async () => {
-    await createAndUpdateCompostAction();
-    analyticsService.track({
-      event: "MVP_homescreen_log_action_clicked",
-      userId: loggedInUserId,
-    });
-
-    updateSprouts();
-
-    setMeTabModal(true);
-    handleItemClick(0);
-    updateImpact();
-    incrementStreak();
-    getUserImpacts();
+    if (isCompostTrackExist) {
+      await createAndUpdateCompostAction();
+      analyticsService.track({
+        event: "MVP_homescreen_log_action_clicked",
+        userId: loggedInUserId,
+      });
+  
+      updateSprouts();
+  
+      setMeTabModal(true);
+      handleItemClick(0);
+      updateImpact();
+      incrementStreak();
+      getUserImpacts();
+    }
+    else {
+      navigation.navigate("CompostOnboardingForkScreen");
+    }
   };
 
   const getTabs = useCallback((userNeighborhood: string) => {
@@ -727,6 +732,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const handleNavigation = () => {
     navigation.navigate("EWasteActionScreen");
   };
+
   const handleCompostModal = (value?: any) => {
     analyticsService.track({
       event: "MVP_nice_work_modal_left",
@@ -740,6 +746,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       animated: true,
     });
   };
+
   return (
     <View style={styles.main_container_CompostHome}>
       {loading ? (
@@ -756,13 +763,13 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
             ref={scrollRef}
           >
             <View style={{ height: isScreenHeightLessThan700 ? 280 : 310 }}>
-              <CompostActions
+              <TrackingActions
                 CompostActionHeading={LanguageTranslation(
                   "TRACK_TAB_HEADER",
                   language
                 )}
                 onPressCompostAction={handleCompostedAction}
-                compostComplete={compostComplete}
+                trackingComplete={compostComplete}
                 onPressEWasteAction={handleNavigation}
                 EWasteComplete={false}
                 titleCompostText={

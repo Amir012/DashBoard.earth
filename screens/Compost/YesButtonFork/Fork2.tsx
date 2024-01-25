@@ -14,12 +14,15 @@ import { analyticsService } from "services/analytics";
 import { useMutation } from "@apollo/client";
 import { ADD_USER_TO_PROGRAM, GET_USER_JOINED_TRACKS } from "modules/Program";
 import { storageService } from "services/storage";
-import CustomHeader from "../Component/HeaderComponent";
+import CustomHeader, { Progress } from "../Component/HeaderComponent";
 import { PrimaryButton } from "screens/OnboardingScreens/components/PrimaryButton";
+import { SafeAreaView } from "react-native-safe-area-context";
+
 interface Props {
   navigation: any;
   route: any;
 }
+
 const YesForkScreen_2: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
@@ -70,7 +73,7 @@ const YesForkScreen_2: React.FC<Props> = ({ navigation, route }) => {
         event: "enrolled_in_MVP",
         userId: loggedInUserId,
       });
-      
+
       setCompostTrack(true);
       navigation.replace("CompostRoot", {
         screen: "Track",
@@ -78,12 +81,12 @@ const YesForkScreen_2: React.FC<Props> = ({ navigation, route }) => {
     });
   };
   return (
-    <View style={styles.main_conatiner_Fork_1}>
+    <SafeAreaView style={styles.main_conatiner_Fork_1}>
       <CustomHeader
         onBackPress={() => {
           navigation.goBack();
         }}
-        imageSource={require("../../../assets/images/VariableProgressBar_2.png")}
+        headerProgress={Progress.secondStep}
       />
       <ScrollView
         showsVerticalScrollIndicator={false}
@@ -97,7 +100,7 @@ const YesForkScreen_2: React.FC<Props> = ({ navigation, route }) => {
             source={require("../../../assets/images/Fork_Image3.png")}
           />
         </View>
-        <View style={{ flex: 1, marginTop: 10,marginBottom:50 }}>
+        <View style={{ flex: 1, marginTop: 10, marginBottom: 50 }}>
           <Text style={[styles.fork_body_2, styles.main_text_fork2]}>
             {data === "yes"
               ? LanguageTranslation("ONBOARDING_YES_2_BODY_P1", language)
@@ -110,8 +113,8 @@ const YesForkScreen_2: React.FC<Props> = ({ navigation, route }) => {
           </Text>
         </View>
       </ScrollView>
-         <PrimaryButton svg={true} onPress={handleNavigation} />
-    </View>
+      <PrimaryButton svg={true} onPress={handleNavigation} />
+    </SafeAreaView>
   );
 };
 

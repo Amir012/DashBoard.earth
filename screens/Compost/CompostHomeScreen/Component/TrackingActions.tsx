@@ -1,9 +1,10 @@
 import React from "react";
 import { View, StyleSheet, ImageBackground, Text } from "react-native";
-import CompostAction from "./CompostAction";
+import TrackingAction from "./TrackingAction";
 import useScreenHeight from "components/UserscreenHeight";
 import Colors from "constants/Colors";
 import Typography from "constants/Typography";
+
 interface Props {
   onPressCompostAction: () => void;
   onPressEWasteAction: () => void;
@@ -11,19 +12,19 @@ interface Props {
   descriptionCompostText: string;
   titleEWasteText: string;
   descriptionEWasteText: string;
-  compostComplete?: boolean;
+  trackingComplete?: boolean;
   EWasteComplete?: boolean;
   CompostActionHeading?: string;
 }
 
-const CompostActions: React.FC<Props> = ({
+const TrackingActions: React.FC<Props> = ({
   onPressCompostAction,
   onPressEWasteAction,
   titleCompostText,
   descriptionCompostText,
   titleEWasteText,
   descriptionEWasteText,
-  compostComplete,
+  trackingComplete,
   EWasteComplete,
   CompostActionHeading,
 }) => {
@@ -40,13 +41,13 @@ const CompostActions: React.FC<Props> = ({
         {CompostActionHeading}
       </Text>
       <View style={styles.container}>
-        {compostComplete ? (
+        {trackingComplete ? (
           <ImageBackground
             source={require("../../../../assets/images/PostCompostCircle.png")}
             style={styles.circleImage}
           />
         ) : (
-          <CompostAction
+          <TrackingAction
             onPressAction={onPressCompostAction}
             titleText={titleCompostText}
             descriptionText={descriptionCompostText}
@@ -58,7 +59,7 @@ const CompostActions: React.FC<Props> = ({
             style={styles.circleImage}
           />
         ) : (
-          <CompostAction
+          <TrackingAction
             onPressAction={onPressEWasteAction}
             titleText={titleEWasteText}
             descriptionText={descriptionEWasteText}
@@ -69,7 +70,7 @@ const CompostActions: React.FC<Props> = ({
   );
 };
 
-export default CompostActions;
+export default TrackingActions;
 
 const styles = StyleSheet.create({
   container: {

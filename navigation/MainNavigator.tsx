@@ -20,7 +20,7 @@ import {
   UserSavedLocationWithBound,
 } from "../services/state";
 import global from "../services/global";
-import Branch, { callBranchWithoutVariable } from "../utils/Branch";
+import Branch from "../utils/Branch";
 import { GET_EMAIL, VERSION_CHECK } from "modules/Auth";
 import { analytics } from "services/analytics";
 import {
@@ -46,7 +46,6 @@ import {
   branchLinkFollowedForCustomerIO,
 } from "screens/Auth/component/AnalyticsFunction";
 import { useSegment } from "hooks/useSegment";
-import AnonymousLogin from "screens/Auth/AnonymousLogin";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { RootStackParamList } from "./types";
 import CompostBottomTabNavigator from "./Compost/CompostIndex";

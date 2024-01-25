@@ -12,7 +12,7 @@ interface Props {
   descriptionText?: string;
 }
 
-const CompostAction: React.FC<Props> = ({
+const TrackingAction: React.FC<Props> = ({
   onPressAction,
   titleText,
   descriptionText,
@@ -59,4 +59,4 @@ const CompostAction: React.FC<Props> = ({
   );
 };
 
-export default CompostAction;
+export default TrackingAction;

@@ -1,0 +1,50 @@
+import { LanguageData } from "services/state";
+import Fork from "../Compost/Component/Fork";
+import { Progress } from "../Compost/Component/HeaderComponent";
+import { LanguageTranslation } from "utils/LanguageData";
+import { useRecoilValue } from "recoil";
+import { SafeAreaView } from "react-native-safe-area-context";
+import Colors from "constants/Colors";
+
+interface Props {
+  navigation: any;
+}
+
+const CompostOnboardingForkScreen: React.FC<Props> = ({ navigation }) => {
+  const language = useRecoilValue(LanguageData);
+
+  const onBackPress = () => {
+    navigation.goBack();
+  };
+
+  const onNavigateYes = () => {
+    navigation.navigate("CompostOnboardingYes1Screen");
+  };
+
+  const onNavigateNo = () => {
+    navigation.navigate("CompostOnboardingNo1Screen");
+  };
+
+  return (
+    <SafeAreaView
+      style={{ flex: 1, backgroundColor: Colors.white }}
+      edges={["top"]}
+    >
+      <Fork
+        onBackPress={onBackPress}
+        titleText={LanguageTranslation("FORK_HEADER", language)}
+        bodyText={LanguageTranslation("FORK_BODY", language)}
+        noButtonText={LanguageTranslation("FORK_ANSWER_1", language)}
+        yesButtonText={LanguageTranslation("FORK_ANSWER_2", language)}
+        notSureButtonText={LanguageTranslation("FORK_ANSWER_3", language)}
+        onYesPress={onNavigateYes}
+        onNoButtonPress={onNavigateNo}
+        onNoSurePress={onNavigateNo}
+        headerProgress={Progress.firstStep}
+        headerImageSource={require("../../assets/images/Fork_Image.png")}
+      />
+    </SafeAreaView>
+  );
+};
+
+export default CompostOnboardingForkScreen;

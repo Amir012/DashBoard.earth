@@ -1,6 +1,8 @@
 import { ScrollView, View } from "react-native";
 import React from "react";
-import CustomHeader from "../../Compost/Component/HeaderComponent";
+import CustomHeader, {
+  Progress,
+} from "../../Compost/Component/HeaderComponent";
 import { OnboardingBackground } from "./OnboardingBackground";
 import OnboardingHeading from "./OnboardingHeading";
 import { PrimaryButton } from "./PrimaryButton";
@@ -24,7 +26,7 @@ const OnboardingThird: React.FC<Props> = ({
   onNextPress,
 }) => {
   const isScreenHeightLessThan700 = useScreenHeight();
-  
+
   return (
     <View style={styles.main_conatiner_Fork_1}>
       <CustomHeader
@@ -32,7 +34,7 @@ const OnboardingThird: React.FC<Props> = ({
         headerStyle={
           isScreenHeightLessThan700 ? styles.SmalldeviceHeader : null
         }
-        imageSource={require("../../../assets/images/VariableProgressBar_2.png")}
+        headerProgress={Progress.secondStep}
       />
       <ScrollView style={styles.scrollview}>
         <DashboardLogo LogoStyle={styles.LogoDefault} />
@@ -76,7 +78,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 37,
     zIndex: 1,
   },
-  smallScreenconatiner:{
+  smallScreenconatiner: {
     marginTop: 60,
     paddingHorizontal: 17,
     zIndex: 1,

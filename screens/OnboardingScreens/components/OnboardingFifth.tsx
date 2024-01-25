@@ -1,6 +1,6 @@
 import { View, Text } from "react-native";
 import React from "react";
-import CustomHeader from "../../Compost/Component/HeaderComponent";
+import CustomHeader, { Progress } from "../../Compost/Component/HeaderComponent";
 import { OnboardingBackground } from "./OnboardingBackground";
 import PrimaryButton from "components/PrimaryButton";
 import { ScrollView } from "react-native-gesture-handler";
@@ -38,7 +38,7 @@ const OnboardingFifth: React.FC<Props> = ({
         headerStyle={
           isScreenHeightLessThan700 ? styles.smallDeviceHeader : null
         }
-        imageSource={require("../../../assets/images/ProgressBar_4.png")}
+        headerProgress={Progress.fourthStep}
       />
       <ScrollView
         style={styles.content}

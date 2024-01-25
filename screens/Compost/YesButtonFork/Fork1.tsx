@@ -5,8 +5,9 @@ import { LanguageTranslation } from "utils/LanguageData";
 import { useRecoilValue } from "recoil";
 import { LanguageData, LoggedInUserId } from "services/state";
 import { analyticsService } from "services/analytics";
-import CustomHeader from "../Component/HeaderComponent";
+import CustomHeader, { Progress } from "../Component/HeaderComponent";
 import { PrimaryButton } from "screens/OnboardingScreens/components/PrimaryButton";
+import { SafeAreaView } from "react-native-safe-area-context";
 interface Props {
   navigation: any;
   route: any;
@@ -33,12 +34,12 @@ const YesForkScreen_1: React.FC<Props> = ({ navigation, route }) => {
   };
 
   return (
-    <View style={[styles.main_conatiner_Fork_1]}>
+    <SafeAreaView style={[styles.main_conatiner_Fork_1]}>
       <CustomHeader
         onBackPress={() => {
           navigation.goBack();
         }}
-        imageSource={require("../../../assets/images/ProgressBarBeta_1.png")}
+        headerProgress={Progress.firstStep}
       />
 
       <ScrollView
@@ -68,7 +69,7 @@ const YesForkScreen_1: React.FC<Props> = ({ navigation, route }) => {
       
       </ScrollView>
       <PrimaryButton svg={true} onPress={handleNext} />
-    </View>
+    </SafeAreaView>
   );
 };
 

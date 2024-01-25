@@ -3,10 +3,8 @@ import {
   Text,
   View,
   Platform,
-  Image,
   TouchableOpacity,
   ScrollView,
-  useWindowDimensions,
 } from "react-native";
 import LogRocket from "@logrocket/react-native";
 import Colors from "constants/Colors";
@@ -14,12 +12,10 @@ import { LanguageTranslation } from "utils/LanguageData";
 import {
   BranchParamsList,
   compostTrackData,
-  compostTrackExist,
   LanguageData,
   LocationTypeData,
   LoggedInUserEmail,
   LoggedInUserId,
-  NonCompostFlow,
   partnerTrackAvaiable,
   UserSavedLocationWithBound,
 } from "services/state";
@@ -53,11 +49,9 @@ import {
 import { ACCESS_TOKEN, storageService } from "services/storage";
 import CustomeLoadingButton from "components/CustomeLoadingButton";
 import {
-  ADD_USER_TO_PROGRAM,
   AVAILABLE_PATH,
   GET_USER_EMAIL,
   GET_USER_JOINED_AND_COMPOST_TRACK,
-  GET_USER_JOINED_TRACKS,
   GET_USER_LOCATION,
 } from "modules/Program";
 
@@ -73,13 +67,14 @@ import { AppsFlyer } from "constants/AppsFlyer";
 import { analytics, analyticsService } from "services/analytics";
 import { useUserSettings } from "context/UserProvider";
 import { callBranchWithoutVariable } from "utils/Branch";
-import CustomHeader from "./Component/HeaderComponent";
+import CustomHeader, { Progress } from "./Component/HeaderComponent";
 import { DashboardLogo } from "screens/OnboardingScreens/components/Dashboard-logo";
 import { OnboardingBackground } from "screens/OnboardingScreens/components/OnboardingBackground";
 import useScreenHeight from "components/UserscreenHeight";
 import extractPathFromURL from "@react-navigation/native/src/extractPathFromURL";
 import * as LinkingExpo from "expo-linking";
 import { useLinkTo } from "@react-navigation/native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 interface Props {
   navigation: any;
@@ -366,7 +361,6 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
     }
   };
 
-
   const reloadingFalse = () => {
     setGoogleLoading(false);
     setFaceBookLoading(false);
@@ -484,11 +478,11 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
               routes: [{ name: "BetaWelcomeScreen" }],
             });
           }
-      } else {
+        } else {
           navigation.reset({
-          index: 0,
-          routes: [{ name: "CompostRoot" }],
-        });
+            index: 0,
+            routes: [{ name: "CompostRoot" }],
+          });
         }
       }
       reloadingFalse();
@@ -779,102 +773,129 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
     });
   };
   return (
-    <View style={styles.main_conatiner_Fork_1}>
-      <CustomHeader
-        headerStyle={isScreenHeightLessThan700?styles.SmalldeviceHeader:null}
-        onBackPress={() => {
-          navigation.goBack();
-        }}
-        imageSource={require("../../assets/images/ProgressBar_4.png")}
-      />
-      <ScrollView style={{flexGrow:1,zIndex:1}}>
-        <DashboardLogo LogoStyle={isScreenHeightLessThan700?styles.smallresolutionLogo:styles.logo}/>
-        <Text style={isScreenHeightLessThan700?styles.smallresolutionText:styles.SignUp_Heading} numberOfLines={1}>
-          {LanguageTranslation("CREATE_AN_ACCOUNT_HEADER", language)}
-        </Text>
-        {googleLoading ? (
-          <CustomeLoadingButton
-            indicatorColor={Colors.primaryGround900}
-            containerStyle={styles.buttonSocialLoginStyleSignUp}
-          />
-        ) : (
-          <ButtonSocialLogin
-            style={styles.buttonSocialLoginStyleSignUp}
-            type="primary"
-            SocialSvg={GoogleSvg}
-            gradient={true}
-            labelStyle={styles.buttonTextSocial}
-            label={LanguageTranslation("CREATE_AN_ACCOUNT_GOOGLE", language)}
-            onPress={googleLogin}
-            disabled={false}
-          />
-        )}
-        {faceBookLoading ? (
-          <CustomeLoadingButton
-            indicatorColor={Colors.primaryGround900}
-            containerStyle={styles.buttonSocialLoginStyleSignUp}
-          />
-        ) : (
-          <ButtonSocialLogin
-            style={styles.buttonSocialLoginStyleSignUp}
-            type="primary"
-            SocialSvg={FacebookSvg}
-            gradient={true}
-            labelStyle={styles.buttonTextSocial}
-            label={
-              LanguageTranslation("CREATE_AN_ACCOUNT_FACEBOOK", language) ||
-              "Login With Facebook"
-            }
-            onPress={facebookLogin}
-            disabled={false}
-          />
-        )}
-        {Platform.OS === "ios" ? (
-          <>
-            {loading ? (
-              <CustomeLoadingButton
-                indicatorColor={Colors.primaryGround900}
-                containerStyle={styles.buttonSocialLoginStyleSignUp}
-              />
-            ) : (
-              <ButtonSocialLogin
-                style={styles.buttonSocialLoginStyleSignUp}
-                type="primary"
-                gradient={true}
-                SocialSvg={AppleSvg}
-                labelStyle={styles.buttonTextSocialApple}
-                label={LanguageTranslation("CREATE_AN_ACCOUNT_APPLE", language)}
-                onPress={appleLogin}
-                disabled={false}
-              />
-            )}
-          </>
-        ) : null}
-
-        <ButtonSocialLogin
-          style={styles.buttonSocialLoginStyleSignUp}
-          type="primary"
-          SocialSvg={SignUp}
-          gradient={true}
-          labelStyle={[styles.buttonTextSocial]}
-          label={LanguageTranslation("CREATE_AN_ACCOUNT_EMAIL", language)}
-          onPress={handleNext}
+    <SafeAreaView
+      style={{ flex: 1, backgroundColor: Colors.white }}
+      edges={["top"]}
+    >
+      <View style={styles.main_conatiner_Fork_1}>
+        <CustomHeader
+          headerStyle={
+            isScreenHeightLessThan700 ? styles.SmalldeviceHeader : null
+          }
+          onBackPress={() => {
+            navigation.goBack();
+          }}
+          headerProgress={Progress.fourthStep}
         />
-        <View style={isScreenHeightLessThan700?styles.smallresolutionLogin:styles.notLaflow}>
-          <Text style={styles.Login}>
-            {LanguageTranslation("ENTRY_ALREADY_HAVE_AN_ACCOUNT", language)}
-          </Text>
-          <TouchableOpacity
-            onPress={() => navigation.navigate("CompostSignInScreen")}
+        <ScrollView style={{ flexGrow: 1, zIndex: 1 }}>
+          <DashboardLogo
+            LogoStyle={
+              isScreenHeightLessThan700
+                ? styles.smallresolutionLogo
+                : styles.logo
+            }
+          />
+          <Text
+            style={
+              isScreenHeightLessThan700
+                ? styles.smallresolutionText
+                : styles.SignUp_Heading
+            }
+            numberOfLines={1}
           >
-            <Text style={[styles.Login, { textDecorationLine: "underline" }]}>
-              {LanguageTranslation("ENTRY_LOG_IN", language) || "Login"}
+            {LanguageTranslation("CREATE_AN_ACCOUNT_HEADER", language)}
+          </Text>
+          {googleLoading ? (
+            <CustomeLoadingButton
+              indicatorColor={Colors.primaryGround900}
+              containerStyle={styles.buttonSocialLoginStyleSignUp}
+            />
+          ) : (
+            <ButtonSocialLogin
+              style={styles.buttonSocialLoginStyleSignUp}
+              type="primary"
+              SocialSvg={GoogleSvg}
+              gradient={true}
+              labelStyle={styles.buttonTextSocial}
+              label={LanguageTranslation("CREATE_AN_ACCOUNT_GOOGLE", language)}
+              onPress={googleLogin}
+              disabled={false}
+            />
+          )}
+          {faceBookLoading ? (
+            <CustomeLoadingButton
+              indicatorColor={Colors.primaryGround900}
+              containerStyle={styles.buttonSocialLoginStyleSignUp}
+            />
+          ) : (
+            <ButtonSocialLogin
+              style={styles.buttonSocialLoginStyleSignUp}
+              type="primary"
+              SocialSvg={FacebookSvg}
+              gradient={true}
+              labelStyle={styles.buttonTextSocial}
+              label={
+                LanguageTranslation("CREATE_AN_ACCOUNT_FACEBOOK", language) ||
+                "Login With Facebook"
+              }
+              onPress={facebookLogin}
+              disabled={false}
+            />
+          )}
+          {Platform.OS === "ios" ? (
+            <>
+              {loading ? (
+                <CustomeLoadingButton
+                  indicatorColor={Colors.primaryGround900}
+                  containerStyle={styles.buttonSocialLoginStyleSignUp}
+                />
+              ) : (
+                <ButtonSocialLogin
+                  style={styles.buttonSocialLoginStyleSignUp}
+                  type="primary"
+                  gradient={true}
+                  SocialSvg={AppleSvg}
+                  labelStyle={styles.buttonTextSocialApple}
+                  label={LanguageTranslation(
+                    "CREATE_AN_ACCOUNT_APPLE",
+                    language
+                  )}
+                  onPress={appleLogin}
+                  disabled={false}
+                />
+              )}
+            </>
+          ) : null}
+
+          <ButtonSocialLogin
+            style={styles.buttonSocialLoginStyleSignUp}
+            type="primary"
+            SocialSvg={SignUp}
+            gradient={true}
+            labelStyle={[styles.buttonTextSocial]}
+            label={LanguageTranslation("CREATE_AN_ACCOUNT_EMAIL", language)}
+            onPress={handleNext}
+          />
+          <View
+            style={
+              isScreenHeightLessThan700
+                ? styles.smallresolutionLogin
+                : styles.notLaflow
+            }
+          >
+            <Text style={styles.Login}>
+              {LanguageTranslation("ENTRY_ALREADY_HAVE_AN_ACCOUNT", language)}
             </Text>
-          </TouchableOpacity>
-        </View>
-       
-      </ScrollView>
-      <View style={styles.termsCondition_view}>
+            <TouchableOpacity
+              onPress={() => navigation.navigate("CompostSignInScreen")}
+            >
+              <Text style={[styles.Login, { textDecorationLine: "underline" }]}>
+                {LanguageTranslation("ENTRY_LOG_IN", language) || "Login"}
+              </Text>
+            </TouchableOpacity>
+          </View>
+        </ScrollView>
+        <View style={styles.termsCondition_view}>
           <View style={styles.termsCondition_sub_view}>
             <View style={{ flexDirection: "row" }}>
               <Text style={styles.LaSignupTermText1}>
@@ -900,8 +921,9 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
             </View>
           </View>
         </View>
-      <OnboardingBackground/>
-    </View>
+        <OnboardingBackground />
+      </View>
+    </SafeAreaView>
   );
 };
 
