@@ -16,12 +16,15 @@ import { useMutation } from "@apollo/client";
 import ForkLast from "screens/Compost/Component/ForkLast";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Colors from "constants/Colors";
+import { remoteConfigService } from "services/remoteConfig";
+import setFirebaseVersionAndUserProfile from "./components/FirebaseTesting";
 
 interface Props {
   navigation: any;
 }
 
 const CompostOnboardingNo3Screen: React.FC<Props> = ({ navigation }) => {
+  const secondExperiment = remoteConfigService.getString("Varients");
   const language = useRecoilValue(LanguageData);
   const setCompostTrack = useSetRecoilState(compostTrackExist);
   const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
@@ -62,6 +65,7 @@ const CompostOnboardingNo3Screen: React.FC<Props> = ({ navigation }) => {
         enrolled_in_MVP: true,
       });
       if (loggedInUserId) {
+        setFirebaseVersionAndUserProfile(loggedInUserId,secondExperiment);
         analyticsService.setCioUserProfile(loggedInUserId, {
           enrolled_in_MVP: true,
           email: loggedInUserEmail,
