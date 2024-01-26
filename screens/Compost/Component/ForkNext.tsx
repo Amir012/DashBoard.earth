@@ -14,6 +14,7 @@ import CustomHeader, { Progress } from "screens/Compost/Component/HeaderComponen
 interface Props {
   onBackPress: () => void;
   onNextPress: () => void;
+  titleText?: string;
   bodyText1: string;
   bodyText2?: string;
   headerImageSource: ImageSourcePropType;
@@ -23,6 +24,7 @@ interface Props {
 const ForkNext: React.FC<Props> = ({
   onBackPress,
   onNextPress,
+  titleText,
   bodyText1,
   bodyText2,
   headerImageSource,
@@ -40,6 +42,7 @@ const ForkNext: React.FC<Props> = ({
           />
         </View>
         <View style={styles.title}>
+          {titleText ? <Text style={styles.titleText}>{titleText}</Text> : null}
           <View style={styles.body}>
             <Text style={styles.bodyText}>{bodyText1}</Text>
           </View>

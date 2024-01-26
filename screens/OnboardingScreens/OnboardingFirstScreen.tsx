@@ -6,6 +6,8 @@ import { analytics, analyticsService } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
 import { remoteConfigService } from "services/remoteConfig";
 import { OnboardingFirst } from "./components/OnboardingFirst";
+import { SafeAreaView } from "react-native-safe-area-context";
+import Colors from "constants/Colors";
 
 interface Props {
   navigation: any;
@@ -38,28 +40,36 @@ const OnboardingFirstScreen = ({ navigation }: Props) => {
   };
 
   return (
-    <OnboardingFirst
-      firstExperiment={firstExperiment}
-      onboardingTitle={LanguageTranslation("SPLASH_SCREEN_HEADER", language)}
-      buttonCTA={LanguageTranslation("SPLASH_SCREEN_CTA", language)}
-      onCTAPress={handleNavigation}
-      onNonResidentPress={handleNonResident}
-      nonResidentText={LanguageTranslation(
-        "ENTRY_NOT_AN_LA_RESIDENT",
-        language
-      )}
-      signInButtonText={LanguageTranslation("ENTRY_LOG_IN", language)}
-      alreadyHaveAnAccountText={LanguageTranslation(
-        "ENTRY_ALREADY_HAVE_AN_ACCOUNT",
-        language
-      )}
-      onSignInPress={handleSignIn}
-      onboardingDescripton={
-        firstExperiment
-          ? LanguageTranslation("SPLASH_SCREEN_BODY", language)
-          : LanguageTranslation("SPLASH_SCREENBODYB", language)
-      }
-    />
+    <SafeAreaView
+      style={{ flex: 1, backgroundColor: Colors.white }}
+      edges={["top"]}
+    >
+      <OnboardingFirst
+        firstExperiment={firstExperiment}
+        onboardingTitle={
+          LanguageTranslation("SPLASH_SCREEN_HEADER", language) || "Welcome!"
+        }
+        buttonCTA={LanguageTranslation("SPLASH_SCREEN_CTA", language)}
+        onCTAPress={handleNavigation}
+        onNonResidentPress={handleNonResident}
+        nonResidentText={LanguageTranslation(
+          "ENTRY_NOT_AN_LA_RESIDENT",
+          language
+        )}
+        signInButtonText={LanguageTranslation("ENTRY_LOG_IN", language)}
+        alreadyHaveAnAccountText={LanguageTranslation(
+          "ENTRY_ALREADY_HAVE_AN_ACCOUNT",
+          language
+        )}
+        onSignInPress={handleSignIn}
+        onboardingDescripton={
+          (firstExperiment
+            ? LanguageTranslation("SPLASH_SCREEN_BODY", language)
+            : LanguageTranslation("SPLASH_SCREENBODYB", language)) ||
+          "We’re on a mission to get you paid to adapt to climate change."
+        }
+      />
+    </SafeAreaView>
   );
 };
 

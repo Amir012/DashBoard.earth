@@ -36,7 +36,7 @@ const CompostOnboardingYes2Screen: React.FC<Props> = ({ navigation }) => {
 
   const onNavigateNext = () => {
     analyticsService.track({
-      event: "MVP_no_flow_arrow_3_clicked",
+      event: "MVP_yes_flow_arrow_2_clicked",
       userId: loggedInUserId,
     });
 

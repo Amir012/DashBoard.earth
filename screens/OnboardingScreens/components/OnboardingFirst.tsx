@@ -43,22 +43,14 @@ const OnboardingFirst = ({
         LogoStyle={isScreenHeightLessThan700 ? styles.logostyle : null}
       />
       <OnboardingHeading
-        container_style={
-          isScreenHeightLessThan700
-            ? styles.smallDeviceTextContainer
-            : styles.text_Container
-        }
+        container_style={styles.text_Container}
         title_style={styles.Welcome_heading}
-        des_style={
-          isScreenHeightLessThan700
-            ? styles.Descriptionforsmalldevice
-            : styles.Description
-        }
-        des_line={isScreenHeightLessThan700 ? 3 : 4}
+        des_style={styles.Description}
+        des_line={4}
         title={onboardingTitle}
         description={onboardingDescripton}
       />
-      <View style={{ zIndex: 1 }}>
+      <View style={{ paddingTop: 40, }}>
         <PrimaryButton
           onPress={onCTAPress}
           buttonStyle={
@@ -70,9 +62,7 @@ const OnboardingFirst = ({
         />
       </View>
       <LinkPrimaryButton
-        button_conatiner={
-          isScreenHeightLessThan700 ? styles.button_container : null
-        }
+        button_conatiner={styles.button_container}
         onPress={onSignInPress}
         text={signInButtonText}
         first_text={alreadyHaveAnAccountText}
@@ -120,10 +110,13 @@ const styles = StyleSheet.create({
   text_Container: {
     marginTop: Platform?.OS === "ios" ? "13%" : "10%",
     paddingHorizontal: 39,
+    alignItems: "center",
+    width: "100%",
   },
   smallDeviceTextContainer: {
     marginTop: "8%",
     paddingLeft: 20,
+    alignItems: "center",
   },
   Welcome_heading: {
     ...Typography.giloryBold_55_line60,
@@ -131,15 +124,17 @@ const styles = StyleSheet.create({
     color: Colors.primaryGround900,
   },
   Description: {
-    ...Typography.gilroy_semibold_32_384,
-    color: Colors.primaryGround900,
-    paddingVertical: 32,
-    paddingRight: 30,
+    paddingTop: 60,
+    color: "#253837",
+    fontFamily: "gilroy-semibold",
+    fontSize: 24,
+    textAlign: "center",
+    lineHeight: 28.8,
   },
   Descriptionforsmalldevice: {
     ...Typography.gilroy_semibold_32_384,
     color: Colors.primaryGround900,
-    paddingVertical: 32,
+    textAlign: "center",
   },
   get_started: {
     backgroundColor: Colors.compost_green,
@@ -152,7 +147,7 @@ const styles = StyleSheet.create({
     borderRadius: 40,
     marginTop: 10,
   },
-  smallScreenget_started:{
+  smallScreenget_started: {
     backgroundColor: Colors.compost_green,
     justifyContent: "center",
     alignItems: "center",
@@ -177,12 +172,12 @@ const styles = StyleSheet.create({
     ...Typography.gilroyBold_16_line21,
     letterSpacing: 0.48,
   },
-  notLAText_2:{
-      color: Colors.primaryGround900,
-      opacity: 0.9,
-      textDecorationLine: "underline",
-      ...Typography.gilroyBold_16_line21,
-      letterSpacing: 0.48,
+  notLAText_2: {
+    color: Colors.primaryGround900,
+    opacity: 0.9,
+    textDecorationLine: "underline",
+    ...Typography.gilroyBold_16_line21,
+    letterSpacing: 0.48,
   },
   notLaFlow: {
     textAlign: "center",
