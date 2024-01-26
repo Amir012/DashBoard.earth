@@ -95,7 +95,7 @@ const CompostOnboardingNo3Screen: React.FC<Props> = ({ navigation }) => {
         headerText1={LanguageTranslation("ONBOARDING_NO_3_HEADER", language)}
         list1Text={LanguageTranslation("ONBOARDING_NO_3_LIST_1", language)}
         list2Text={LanguageTranslation("ONBOARDING_NO_3_LIST_2", language)}
-        list3Text={LanguageTranslation("ONBOARDING_NO_3_ANSWER_2", language)}
+        list3Text={LanguageTranslation("ONBOARDING_NO_3_LIST_3", language)}
         answerText1={LanguageTranslation("ONBOARDING_NO_3_ANSWER_1", language)}
         answerText2={LanguageTranslation("ONBOARDING_NO_3_ANSWER_2", language)}
         answer3Text={LanguageTranslation("ONBOARDING_NO_3_ANSWER_3", language)}

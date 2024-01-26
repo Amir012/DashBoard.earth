@@ -1,10 +1,11 @@
-import { LanguageData } from "services/state";
+import { LanguageData, LoggedInUserId } from "services/state";
 import Fork from "../Compost/Component/Fork";
 import { Progress } from "../Compost/Component/HeaderComponent";
 import { LanguageTranslation } from "utils/LanguageData";
 import { useRecoilValue } from "recoil";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Colors from "constants/Colors";
+import { analyticsService } from "services/analytics";
 
 interface Props {
   navigation: any;
@@ -12,16 +13,25 @@ interface Props {
 
 const CompostOnboardingForkScreen: React.FC<Props> = ({ navigation }) => {
   const language = useRecoilValue(LanguageData);
-
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
+  
   const onBackPress = () => {
     navigation.goBack();
   };
 
   const onNavigateYes = () => {
+    analyticsService.track({
+      event: "MVP_yes_flow_arrow_1_clicked",
+      userId: loggedInUserId,
+    });
     navigation.navigate("CompostOnboardingYes1Screen");
   };
 
   const onNavigateNo = () => {
+    analyticsService.track({
+      event: "MVP_no_flow_arrow_1_clicked",
+      userId: loggedInUserId,
+    });
     navigation.navigate("CompostOnboardingNo1Screen");
   };
 

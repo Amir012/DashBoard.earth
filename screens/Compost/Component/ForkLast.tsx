@@ -1,6 +1,6 @@
 import NextButton from "components/NextButton";
 import Colors from "constants/Colors";
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   ScrollView,
   View,
@@ -11,13 +11,9 @@ import {
   TouchableOpacity,
   Animated,
 } from "react-native";
-import { useRecoilValue } from "recoil";
 import CustomHeader, {
   Progress,
 } from "screens/Compost/Component/HeaderComponent";
-import {
-  LoggedInUserId,
-} from "services/state";
 import Plus from "../../../assets/svg/Plus.svg";
 import Minus from "../../../assets/svg/Minus.svg";
 import MarkDown from "components/MarkDown";
@@ -63,6 +59,26 @@ const ForkLast: React.FC<Props> = ({
   const [text2, setText2] = useState(true);
   const [text3, setText3] = useState(true);
 
+  useEffect(() => {
+    const animation1 = Animated.timing(opacity1, {
+      toValue: text1 ? 0 : 1, // Toggle opacity based on text1 state
+      duration: 700, // Duration in milliseconds
+      useNativeDriver: false, // Set to true for better performance on real devices
+    });
+    const animation2 = Animated.timing(opacity2, {
+      toValue: text2 ? 0 : 1,
+      duration: 700,
+      useNativeDriver: false,
+    });
+
+    const animation3 = Animated.timing(opacity3, {
+      toValue: text3 ? 0 : 1,
+      duration: 700,
+      useNativeDriver: false,
+    });
+    Animated.parallel([animation1, animation2, animation3]).start();
+  }, [text1, text2, text3]);
+  
   const handleText1 = () => {
     onText1Press?.();
     setText1(!text1);

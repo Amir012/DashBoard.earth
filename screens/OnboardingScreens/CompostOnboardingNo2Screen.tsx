@@ -2,9 +2,10 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import ForkNext from "../Compost/Component/ForkNext";
 import { Progress } from "../Compost/Component/HeaderComponent";
 import { useRecoilValue } from "recoil";
-import { LanguageData } from "services/state";
+import { LanguageData, LoggedInUserId } from "services/state";
 import { LanguageTranslation } from "utils/LanguageData";
 import Colors from "constants/Colors";
+import { analyticsService } from "services/analytics";
 
 interface Props {
   navigation: any;
@@ -12,12 +13,17 @@ interface Props {
 
 const CompostOnboardingNo2Screen: React.FC<Props> = ({ navigation }) => {
   const language = useRecoilValue(LanguageData);
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
 
   const onBackPress = () => {
     navigation.goBack();
   };
 
   const onNavigateNext = () => {
+    analyticsService.track({
+      event: "MVP_no_flow_arrow_2_clicked",
+      userId: loggedInUserId,
+    });
     navigation.navigate("CompostOnboardingNo3Screen");
   };
 
