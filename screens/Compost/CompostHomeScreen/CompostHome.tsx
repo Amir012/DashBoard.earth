@@ -55,8 +55,6 @@ import LogRocket from "@logrocket/react-native";
 import { CURRENT_USER_DISPLAY_NAME } from "modules/Auth";
 import { useSprouts } from "context/SproutsProvider";
 import { useDelayedMountHook } from "utils/hooks";
-import TrackingAction from "./Component/TrackingAction";
-import PostCompostMessage from "./Component/PostCompostMessage";
 import { useUserSettings } from "context/UserProvider";
 import {
   useFocusEffect,
@@ -83,6 +81,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const [meTabModal, setMeTabModal] = useState(false);
   const [loading, setLoading] = useState(true);
   const [compostComplete, setCompostComplete] = useState(false);
+  const [EWasteComplete, setEWasteComplete] = useState(false);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const scrollTabsRef = useRef<ScrollView>(null);
   const [notificationModal, setNotificationModal] = useState(false);
@@ -177,6 +176,13 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     if (compostTrack?.tracks?.nodes?.length > 0) {
+      const result = compostTrack?.tracks?.nodes[0]?.trackActions?.nodes.find(
+        (item) => item?.dataTags && item?.dataTags?.includes("E-waste MVP")
+      );
+      if(result?.action?.userActions?.nodes?.length > 0 &&
+        result?.action?.userActions?.nodes[0]?.complete === true){
+          setEWasteComplete(true);
+      }
       setImpactList(
         parseInt(
           compostTrack?.tracks?.nodes[0]?.trackActions?.nodes[0]?.action
@@ -226,7 +232,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       client: apiClient2,
       fetchPolicy: "no-cache",
     });
-  const { data: userData, loading: userDataLLoading } = useQuery(
+      const { data: userData, loading: userDataLLoading } = useQuery(
     CURRENT_USER_DISPLAY_NAME,
     {
       fetchPolicy: "no-cache",
@@ -730,7 +736,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   };
   const handleNavigation = () => {
-    navigation.navigate("EWasteActionScreen");
+    navigation.navigate("EWasteActionScreen", {trackData: compostTrack?.tracks?.nodes[0]});
   };
 
   const handleCompostModal = (value?: any) => {
@@ -771,7 +777,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
                 onPressCompostAction={handleCompostedAction}
                 trackingComplete={compostComplete}
                 onPressEWasteAction={handleNavigation}
-                EWasteComplete={false}
+                EWasteComplete={EWasteComplete}
                 titleCompostText={
                   LanguageTranslation("TRACK_COMPOST_BUTTON", LanguageData) ||
                   "Compost"

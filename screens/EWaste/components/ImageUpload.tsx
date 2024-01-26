@@ -13,6 +13,7 @@ import { styles } from "../styles";
 import Button from "../../../components/Button";
 import CustomHeader from "screens/Compost/Component/HeaderComponent";
 import Colors from "constants/Colors";
+import LoadingButton from "components/LoadinButton";
 
 interface ImageUploadProps {
   titleText: string;
@@ -22,6 +23,7 @@ interface ImageUploadProps {
   descriptionText?: string;
   buttonText: string;
   headerstyle?: any;
+  loading?: any;
 }
 
 const ImageUpload: React.FC<ImageUploadProps> = ({
@@ -32,6 +34,7 @@ const ImageUpload: React.FC<ImageUploadProps> = ({
   descriptionText,
   buttonText,
   headerstyle,
+  loading
 }) => {
   return (
     <View style={{ backgroundColor: Colors.white, flex: 1 }}>
@@ -49,6 +52,9 @@ const ImageUpload: React.FC<ImageUploadProps> = ({
             <Image source={imageSource} style={imageUploadStyle.image} />
         </View>
       </ScrollView>
+      {loading ?
+      <LoadingButton containerStyle={styles.Compost_button} />
+      :
       <Button
         style={[styles.Compost_button]}
         type="primary"
@@ -56,7 +62,7 @@ const ImageUpload: React.FC<ImageUploadProps> = ({
         label={buttonText}
         onPress={OnCTAPress}
         button_compost={true}
-      />
+      />}
     </View>
   );
 };

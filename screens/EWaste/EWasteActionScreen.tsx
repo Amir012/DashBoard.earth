@@ -1,6 +1,6 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { LanguageTranslation } from "utils/LanguageData";
-import { LanguageData } from "services/state";
+import { LanguageData, LoggedInUserId } from "services/state";
 import { useNavigation } from "@react-navigation/native";
 import EWasteSteps from "./components/EWasteSteps";
 import { useRecoilState, useRecoilValue } from "recoil";
@@ -8,16 +8,64 @@ import ImagePicker from "react-native-image-crop-picker";
 import { Platform } from "react-native";
 import * as Location from "expo-location";
 import { useActionSheet } from "@expo/react-native-action-sheet";
+import { useMutation } from "@apollo/client";
+import * as mime from 'react-native-mime-types';
+import { ReactNativeFile } from 'apollo-upload-client';
+import {
+  CREATE_COMPOST_USER_ACTION,
+  GET_COMPOST_TRACK_LIST,
+} from "modules/Actions";
 interface Props {}
 
-const EWasteActionScreen = ({}: Props) => {
+const EWasteActionScreen = ({ route }: Props) => {
   const languagevalue = useRecoilState(LanguageData);
   const language = useRecoilValue(LanguageData);
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
   const navigation = useNavigation();
-  const [loading,setLoading]=useState(false)
+  const [loading, setLoading] = useState(false);
   const { showActionSheetWithOptions } = useActionSheet();
+  const [userAction, setUserAction] = useState("");
 
-  const handleNavigation =async () => {
+  const [createEWasteUserAction] = useMutation(CREATE_COMPOST_USER_ACTION, {
+    refetchQueries: [
+      {
+        GET_COMPOST_TRACK_LIST,
+      },
+    ],
+  });
+
+  useEffect(() => {
+    createUserAction();
+  }, []);
+
+  const createUserAction = async () => {
+    if (route?.params?.trackData?.trackActions?.nodes?.length > 0) {
+      const result = route?.params?.trackData?.trackActions?.nodes.find(
+        (item) => item?.dataTags && item?.dataTags?.includes("E-waste MVP")
+      );
+      if (result) {
+        if (
+          result?.action?.userActions?.nodes?.length <= 0 ||
+          result?.action?.userActions?.nodes[0]?.complete === true
+        ) {
+          await createEWasteUserAction({
+            variables: {
+              trackId: result?.trackId,
+              userId: loggedInUserId,
+              actionId: result?.action?.id,
+            },
+            refetchQueries: [GET_COMPOST_TRACK_LIST],
+          }).then((item: any) => {
+            setUserAction(item?.data?.createUserAction?.userAction);
+          });
+        } else {
+          setUserAction(result?.action?.userActions?.nodes[0]);
+        }
+      }
+    }
+  };
+
+  const handleNavigation = async () => {
     let latitudeValue, longitudeValue, location;
     let { status } = await Location.requestForegroundPermissionsAsync();
     if (status === "granted") {
@@ -55,7 +103,7 @@ const EWasteActionScreen = ({}: Props) => {
               cropping: false,
               exif: true,
             });
-            setDataForImage(image,locationData)
+            setDataForImage(image, locationData);
           } catch (error) {
             if (error?.code === "E_PICKER_CANCELLED") {
               setLoading(false);
@@ -75,39 +123,52 @@ const EWasteActionScreen = ({}: Props) => {
               cropping: false,
               includeExif: true,
             });
-            setDataForImage(image,locationData)
-            
+            setDataForImage(image, locationData);
           } catch (error) {
             if (error?.code === "E_PICKER_CANCELLED") {
               setLoading(false);
               console.log(error?.Error);
             } else {
-            console.error("Error picking image:", error);
+              console.error("Error picking image:", error);
             }
           }
         }
       }
     );
   };
+
+  const generateRNFile = (uri: any, name: any) => {
+    return uri
+      ? new ReactNativeFile({
+        uri,
+        type: mime.lookup(uri) || 'image',
+        name,
+      })
+      : null;
+  };
+
   const setDataForImage = async (result: any, locationData: any) => {
-    
+    setLoading(false);
     if (result) {
       let location = locationData;
       let latitude, longitude;
       latitude = location?.coordinates[0] || null;
-      longitude =  location?.coordinates[1] || null;
-        navigation.navigate('ImageUploadScreen', {
-          params: result,
-          location: {
-            type: 'Point',
-            coordinates: [latitude, longitude],
-          },
-        });
-      }
-    };
+      const files = generateRNFile(result?.sourceURL, `picture-${Date.now()}`);
+      navigation.navigate("ImageUploadScreen", {
+        userAction: userAction,
+        params: result,
+        file: files,
+        location: {
+          type: "Point",
+          coordinates: [latitude, longitude],
+        },
+      });
+    }
+  };
   const openFullScreenMap = () => {
     navigation.navigate("FullScreenMap");
   };
+
   return (
     <EWasteSteps
       headerstyle={{ marginTop: Platform.OS === "ios" ? "15%" : "13%" }}

@@ -63,9 +63,12 @@ query getCompostTrackAndUserTracks($userId: UUID!,$datatag: [String]) {
     totalCount
     nodes {
       id
-      trackActions(first: 1){
+      trackActions(first: 2, orderBy: TRACK_ORDER_ASC){
         nodes{
           actionId
+          trackId
+          trackOrder
+          dataTags
           action{
             selfVerifiable
             name
@@ -83,6 +86,15 @@ query getCompostTrackAndUserTracks($userId: UUID!,$datatag: [String]) {
             }
             userActions(condition: {userId: $userId}, orderBy: UPDATED_AT_DESC, first: 1){
               nodes{
+                id
+                userActionItems{
+                  nodes{
+                    id
+                  }
+                }
+                action{
+                  id
+                }
                 complete
                 updatedBy
                 updatedAt
