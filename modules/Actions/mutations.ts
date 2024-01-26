@@ -119,6 +119,11 @@ export const CREATE_COMPOST_USER_ACTION = gql`
       }
     ) {
       userAction {
+        userActionItems{
+          nodes{
+            id
+          }
+        }
         id
       }
     }
