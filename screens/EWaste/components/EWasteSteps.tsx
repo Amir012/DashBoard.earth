@@ -11,6 +11,7 @@ import Typography from "constants/Typography";
 import Colors from "constants/Colors";
 import Button from "components/Button";
 import CustomHeader from "screens/Compost/Component/HeaderComponent";
+import LoadingButton from "components/LoadinButton";
 interface Props {
   onBackPress: any;
   headerText: string;
@@ -24,6 +25,7 @@ interface Props {
   buttonText?: string;
   ButtonOnpress?: any;
   headerstyle?: any;
+  loading?:boolean;
   OnMapPress?: () => void;
 }
 
@@ -32,6 +34,7 @@ const EWasteSteps = ({
   onBackPress,
   headerText,
   step1Title,
+  loading,
   step1HeaderTitle,
   step1Body,
   step2Title,
@@ -69,14 +72,16 @@ const EWasteSteps = ({
           <StepCard cardTitle={step3Title} headerTitle={step3HeaderTitle} />
         </View>
       </ScrollView>
-      <Button
+     {loading ?
+      <LoadingButton containerStyle={styles.Compost_button} />
+      : <Button
         style={[styles.Compost_button]}
         type="primary"
         labelStyle={styles.buttonTextCompost}
         label={buttonText}
         onPress={ButtonOnpress}
         button_compost={true}
-      />
+      />}
     </View>
   );
 };

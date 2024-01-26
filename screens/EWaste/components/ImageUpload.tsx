@@ -17,7 +17,6 @@ import Colors from "constants/Colors";
 interface ImageUploadProps {
   titleText: string;
   onBackPress: () => void;
-  onFileUploadPress: () => void;
   OnCTAPress: () => void;
   imageSource?: ImageSourcePropType;
   descriptionText?: string;
@@ -27,7 +26,6 @@ interface ImageUploadProps {
 
 const ImageUpload: React.FC<ImageUploadProps> = ({
   onBackPress,
-  onFileUploadPress,
   OnCTAPress,
   titleText,
   imageSource,
@@ -48,23 +46,12 @@ const ImageUpload: React.FC<ImageUploadProps> = ({
           <Text style={styles.description}>{descriptionText}</Text>
         ) : null}
         <View style={styles.boxForImage}>
-          {imageSource?.uri ? (
             <Image source={imageSource} style={imageUploadStyle.image} />
-          ) : (
-            <TouchableOpacity
-              style={imageUploadStyle.button}
-              onPress={onFileUploadPress}
-            >
-              <FileUpload />
-              <Text style={styles.uploadPhoto}>Upload your Photo</Text>
-            </TouchableOpacity>
-          )}
         </View>
       </ScrollView>
       <Button
         style={[styles.Compost_button]}
         type="primary"
-        disabled={!imageSource?.uri}
         labelStyle={styles.buttonTextCompost}
         label={buttonText}
         onPress={OnCTAPress}
