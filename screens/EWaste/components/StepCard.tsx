@@ -1,5 +1,8 @@
-import { View, Text, StyleSheet, TouchableOpacity, Image } from "react-native";
+import { View, Text, StyleSheet, TouchableOpacity, Image, Linking } from "react-native";
 import MarkDown from "components/MarkDown";
+import { analyticsService } from "services/analytics";
+import { LoggedInUserId } from "services/state";
+import { useRecoilValue } from "recoil";
 interface Props {
   cardTitle: string;
   headerTitle: string;
@@ -10,7 +13,17 @@ interface Props {
 }
 
 const StepCard = ({ cardTitle, headerTitle, body,map,OnMapPress,MarkDownText }: Props) => {
-
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
+  const handleLinkPress = (url) => {
+    analyticsService.track({
+      event: "clicked_faq_ewaste",
+      userId: loggedInUserId,
+    });
+    if (!url.startsWith('http://') && !url.startsWith('https://')) {
+      url = 'http://' + url;
+    }
+    Linking.openURL(url);
+  };
   
   return (
     <View style={styles.container}>
@@ -20,7 +33,7 @@ const StepCard = ({ cardTitle, headerTitle, body,map,OnMapPress,MarkDownText }: 
           <Text style={styles.headerTitleText}>{headerTitle}</Text>
         </View>
         {MarkDownText?(
-          <MarkDown description={MarkDownText} />
+          <MarkDown description={MarkDownText} onLinkPress={(url) => handleLinkPress(url)}/>
         ):null}
         {body ? (
           <View>

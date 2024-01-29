@@ -8,6 +8,7 @@ import { Platform } from "react-native";
 import { COMPLETE_ACTION, COMPLETE_USER_ACTION, GET_COMPOST_TRACK_LIST } from "modules/Actions";
 import { useMutation } from "@apollo/client";
 import moment from "moment";
+import { analyticsService } from "services/analytics";
 interface props {
   route?: any;
 }
@@ -50,6 +51,10 @@ const ImageUploadScreen = ({ route }: props) => {
       }).then(async (item: any) => {
         setEWasteCompletion(true);
         setLoading(false);
+        analyticsService.track({
+          event: "photo_submitted_ewaste",
+          userId: loggedInUserId,
+        });
         navigation.reset({
           index: 0,
           routes: [

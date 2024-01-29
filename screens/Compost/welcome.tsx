@@ -45,10 +45,6 @@ const BetaWelcomeScreen: React.FC<Props> = ({ navigation }) => {
     },
   ];
   const handleClimateNavigation = () => {
-    analyticsService.track({
-      event: "clicked_explore_from_track_tab_onboarding",
-      userId: loggedInUserId,
-    });
     navigation.replace("CompostRoot", {
       screen: "Explore",
     });
@@ -84,10 +80,6 @@ const BetaWelcomeScreen: React.FC<Props> = ({ navigation }) => {
 
   const handleGetStarted = async () => {
     await storageService.setClimateInterest(JSON.stringify(["SURPRISE"]));
-    analyticsService.track({
-      event: "MVP_welcome_screen_CTA_clicked",
-      userId: loggedInUserId,
-    });
     navigation.navigate("CompostOnboardingForkScreen");
   };
   

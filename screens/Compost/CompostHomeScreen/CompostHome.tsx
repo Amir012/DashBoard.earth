@@ -412,6 +412,10 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const handleCompostedAction = async () => {
+    analyticsService.track({
+      event: "clicked_compost_action",
+      userId: loggedInUserId,
+    });
     if (isCompostTrackExist) {
       await createAndUpdateCompostAction();
       analyticsService.track({
@@ -864,6 +868,11 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
         isVisible={meTabModal || EWasteActionCompletion}
         onButtonPress={(value: any) => {
           if (EWasteActionCompletion) {
+            analyticsService.track({
+              event: "closed_ewaste_nice_work_modal",
+              userId: loggedInUserId,
+            });
+            
             setEWasteCompletion(false);
           } else {
             handleCompostModal(value);

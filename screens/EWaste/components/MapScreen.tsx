@@ -7,6 +7,9 @@ import Colors from "constants/Colors";
 import { ActivityIndicator } from "react-native-paper";
 import Screen from "components/Screen";
 import Icon from "react-native-vector-icons/EvilIcons";
+import { analyticsService } from "services/analytics";
+import { useRecoilValue } from "recoil";
+import { LoggedInUserId } from "services/state";
 
 interface Props {
   navigation: any;
@@ -15,6 +18,7 @@ interface Props {
 
 const FullScreenMap: React.FC<Props> = ({ navigation, route }) => {
   const [loading, setLoading] = useState(true);
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
   const insets = useSafeAreaInsets();
 
   let WebViewRef: WebView<{
@@ -27,6 +31,11 @@ const FullScreenMap: React.FC<Props> = ({ navigation, route }) => {
     allowFileAccess: false;
   }> | null;
   const handleBackNavigation=()=>{
+    analyticsService.track({
+      event: "clicked_x_map_ewaste",
+      userId: loggedInUserId,
+    });
+    
     navigation.goBack();
   }
   return (
