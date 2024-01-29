@@ -8,6 +8,7 @@ import ImagePicker from "react-native-image-crop-picker";
 import { Platform } from "react-native";
 import * as Location from "expo-location";
 import { useActionSheet } from "@expo/react-native-action-sheet";
+import * as Permissions from 'expo-permissions';
 import { useMutation } from "@apollo/client";
 import * as mime from "react-native-mime-types";
 import { ReactNativeFile } from "apollo-upload-client";
@@ -56,18 +57,10 @@ const EWasteActionScreen = ({ route }: Props) => {
   };
 
   const handleNavigation = async () => {
-    let latitudeValue, longitudeValue, location;
-    let { status } = await Location.requestForegroundPermissionsAsync();
-    if (status === "granted") {
-      location = await Location.getCurrentPositionAsync();
-    }
-    if (location?.coords?.latitude && location?.coords?.longitude) {
-      latitudeValue = location?.coords?.latitude;
-      longitudeValue = location?.coords?.longitude;
-    }
+    setLoading(true);
     let locationData = {
       type: "Point",
-      coordinates: [latitudeValue, longitudeValue],
+      coordinates: [null, null],
     };
     const options = [
       `${LanguageTranslation("LIBRARY", languagevalue[0])}`,
@@ -85,7 +78,6 @@ const EWasteActionScreen = ({ route }: Props) => {
       },
       async (buttonIndex) => {
         if (buttonIndex === 0) {
-          setLoading(true);
           try {
             const image = await ImagePicker.openPicker({
               width: 300,
@@ -123,6 +115,9 @@ const EWasteActionScreen = ({ route }: Props) => {
             }
           }
         }
+        else{
+          setLoading(false)
+        }
       }
     );
   };
@@ -140,7 +135,7 @@ const EWasteActionScreen = ({ route }: Props) => {
   const setDataForImage = async (result: any, locationData: any) => {
     setLoading(false);
     if (result) {
-      let location = locationData;
+      let location = locationData||null;
       let latitude, longitude;
       latitude = location?.coordinates[0] || null;
       const files = generateRNFile(result?.sourceURL, `picture-${Date.now()}`);
