@@ -336,7 +336,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
     data: InCompleteuserActionsData,
     loading: InCompleteuserActionsLoading,
   } = useQuery(INCOMPLETE_USER_ACTIONS, {
-    variables: { actionId: id, userId: loggedInUserId },
+    variables: { actionId: id, userId: loggedInUserId },fetchPolicy:"network-only"
   });
 
   useEffect(() => {
@@ -676,6 +676,11 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
           screen: "HomeScreen",
         });
       } else if (route?.name === "ExploreActionScreen") {
+        navigation.replace("CompostRoot", {
+          screen: "Explore",
+        });
+      } 
+      else if (route?.name === "TreeActionScreen") {
         navigation.replace("CompostRoot", {
           screen: "Explore",
         });
