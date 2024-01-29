@@ -31,7 +31,7 @@ const ForkNext: React.FC<Props> = ({
   headerProgress,
 }) => {
   return (
-    <View style={styles.container}>
+    <ScrollView style={styles.container}>
       <CustomHeader onBackPress={onBackPress} headerProgress={headerProgress} />
       <ScrollView style={styles.content} bounces={false}>
         <View>
@@ -58,7 +58,7 @@ const ForkNext: React.FC<Props> = ({
         >
           <NextButton onPress={onNextPress} />
         </View>
-    </View>
+    </ScrollView>
   );
 };
 
