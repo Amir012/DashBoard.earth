@@ -6,9 +6,7 @@ import EWasteSteps from "./components/EWasteSteps";
 import { useRecoilState, useRecoilValue } from "recoil";
 import ImagePicker from "react-native-image-crop-picker";
 import { Platform } from "react-native";
-import * as Location from "expo-location";
 import { useActionSheet } from "@expo/react-native-action-sheet";
-import * as Permissions from 'expo-permissions';
 import { useMutation } from "@apollo/client";
 import * as mime from "react-native-mime-types";
 import { ReactNativeFile } from "apollo-upload-client";
@@ -16,6 +14,7 @@ import {
   CREATE_COMPOST_USER_ACTION,
   GET_COMPOST_TRACK_LIST,
 } from "modules/Actions";
+import { analyticsService } from "services/analytics";
 interface Props {}
 
 const EWasteActionScreen = ({ route }: Props) => {
@@ -133,6 +132,10 @@ const EWasteActionScreen = ({ route }: Props) => {
   };
 
   const setDataForImage = async (result: any, locationData: any) => {
+    analyticsService.track({
+      event: "clicked_upload_ewaste_screen",
+      userId: loggedInUserId,
+    });
     setLoading(false);
     if (result) {
       let location = locationData||null;
@@ -151,6 +154,10 @@ const EWasteActionScreen = ({ route }: Props) => {
     }
   };
   const openFullScreenMap = () => {
+    analyticsService.track({
+      event: "clicked_map_ewaste",
+      userId: loggedInUserId,
+    });
     navigation.navigate("FullScreenMap");
   };
 
