@@ -885,7 +885,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
           EWasteActionCompletion ? "EWASTE_NICE_WORK_CTA" : "REWARDS_SHEET_CTA",
           language
         )}
-        streakText={LanguageTranslation("MVP_STREAK_COUNTER", LanguageData)}
+        streakText={LanguageTranslation("MVP_STREAK_COUNTER", language)}
         rewardText={LanguageTranslation("REWARDS_SHEET_POINT_EARNED", language)}
         eWasteCompleteion={EWasteActionCompletion}
       />
