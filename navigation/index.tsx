@@ -96,6 +96,9 @@ import CompostOnboardingNo2Screen from "screens/OnboardingScreens/CompostOnboard
 import CompostOnboardingNo3Screen from "screens/OnboardingScreens/CompostOnboardingNo3Screen";
 import { OnboardingFifth } from "screens/OnboardingScreens/components/OnboardingFifth";
 import { OnboardingFifthScreen } from "screens/OnboardingScreens/OnboardingFifthScreen";
+import EWasteOnboardingForkScreen from "screens/OnboardingScreens/EWasteOnboardingForkScreen";
+import EWasteOnboardingNoScreen from "screens/OnboardingScreens/EWasteOnboardingNoScreen";
+import EWasteOnboardingYesScreen from "screens/OnboardingScreens/EWasteOnboardingYesScreen";
 const Stack = createStackNavigator();
 
 const RootNavigator = () => {
@@ -773,6 +776,27 @@ const RootNavigator = () => {
       <Stack.Screen
         name="CompostOnboardingYes2Screen"
         component={CompostOnboardingYes2Screen}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="EWasteOnboardingForkScreen"
+        component={EWasteOnboardingForkScreen}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="EWasteOnboardingNoScreen"
+        component={EWasteOnboardingNoScreen}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="EWasteOnboardingYesScreen"
+        component={EWasteOnboardingYesScreen}
         options={{
           headerShown: false,
         }}
