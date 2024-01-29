@@ -9,8 +9,8 @@ import { Platform } from "react-native";
 import * as Location from "expo-location";
 import { useActionSheet } from "@expo/react-native-action-sheet";
 import { useMutation } from "@apollo/client";
-import * as mime from 'react-native-mime-types';
-import { ReactNativeFile } from 'apollo-upload-client';
+import * as mime from "react-native-mime-types";
+import { ReactNativeFile } from "apollo-upload-client";
 import {
   CREATE_COMPOST_USER_ACTION,
   GET_COMPOST_TRACK_LIST,
@@ -39,29 +39,19 @@ const EWasteActionScreen = ({ route }: Props) => {
   }, []);
 
   const createUserAction = async () => {
-    if (route?.params?.trackData?.trackActions?.nodes?.length > 0) {
-      const result = route?.params?.trackData?.trackActions?.nodes.find(
-        (item) => item?.dataTags && item?.dataTags?.includes("E-waste MVP")
-      );
-      if (result) {
-        if (
-          result?.action?.userActions?.nodes?.length <= 0 ||
-          result?.action?.userActions?.nodes[0]?.complete === true
-        ) {
-          await createEWasteUserAction({
-            variables: {
-              trackId: result?.trackId,
-              userId: loggedInUserId,
-              actionId: result?.action?.id,
-            },
-            refetchQueries: [GET_COMPOST_TRACK_LIST],
-          }).then((item: any) => {
-            setUserAction(item?.data?.createUserAction?.userAction);
-          });
-        } else {
-          setUserAction(result?.action?.userActions?.nodes[0]);
-        }
-      }
+    if (route?.params?.trackId && route?.params?.actionId) {
+      await createEWasteUserAction({
+        variables: {
+          trackId: route?.params?.trackId,
+          userId: loggedInUserId,
+          actionId: route?.params?.actionId,
+        },
+        refetchQueries: [GET_COMPOST_TRACK_LIST],
+      }).then((item: any) => {
+        setUserAction(item?.data?.createUserAction?.userAction);
+      });
+    } else if (route?.params?.userAction) {
+      setUserAction(route?.params?.userAction);
     }
   };
 
@@ -140,10 +130,10 @@ const EWasteActionScreen = ({ route }: Props) => {
   const generateRNFile = (uri: any, name: any) => {
     return uri
       ? new ReactNativeFile({
-        uri,
-        type: mime.lookup(uri) || 'image',
-        name,
-      })
+          uri,
+          type: mime.lookup(uri) || "image",
+          name,
+        })
       : null;
   };
 

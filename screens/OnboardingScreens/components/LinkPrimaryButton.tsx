@@ -7,23 +7,29 @@ interface LinkButtonProps {
   text: string;
   onPress: () => void;
   first_text: string;
-  button_conatiner?:any;
+  button_conatiner?: any;
 }
 
-const LinkPrimaryButton = ({ text, onPress, first_text,button_conatiner }: LinkButtonProps) => {
+const LinkPrimaryButton = ({
+  text,
+  onPress,
+  first_text,
+  button_conatiner,
+}: LinkButtonProps) => {
   return (
-    <View style={button_conatiner?button_conatiner:styles.Login}>
-    <Text style={styles.start_text}>
-        {first_text}
-    </Text>
-    <TouchableOpacity onPress={onPress}>
-      <Text
-        style={[styles.start_text, { textDecorationLine: "underline",marginLeft:2, }]}
-      >
-         {text}
-      </Text>
-    </TouchableOpacity>
-  </View>
+    <View style={button_conatiner ? button_conatiner : styles.Login}>
+      <Text style={styles.start_text}>{first_text}</Text>
+      <TouchableOpacity onPress={onPress}>
+        <Text
+          style={[
+            styles.start_text,
+            { textDecorationLine: "underline", marginLeft: 2 },
+          ]}
+        >
+          {text}
+        </Text>
+      </TouchableOpacity>
+    </View>
   );
 };
 
@@ -33,7 +39,7 @@ const styles = StyleSheet.create({
     ...Typography.gilorybold_14_line20,
     textDecorationLine: "underline",
     marginLeft: 2,
-    flex:1
+    flex: 1,
   },
   Login: {
     flexDirection: "row",
@@ -42,7 +48,7 @@ const styles = StyleSheet.create({
     marginHorizontal: 26,
     marginBottom: 20,
     marginTop: "4%",
-    zIndex:1,
+    zIndex: 1,
   },
   start_text: {
     color: Colors.primaryGround900,

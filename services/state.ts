@@ -54,7 +54,7 @@ export const SelectedLanguageString = atom({
   default: "",
 });
 
-export const LoggedInUserId = atom({
+export const LoggedInUserId = atom<string | undefined>({
   key: "userId",
   default: undefined,
 });

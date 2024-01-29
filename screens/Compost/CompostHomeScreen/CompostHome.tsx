@@ -69,6 +69,7 @@ import { useAppState } from "hooks/useAppState";
 import { useImpacts } from "context/ImpactProvider";
 import useScreenHeight from "components/UserscreenHeight";
 import TrackingActions from "./Component/TrackingActions";
+import useTrackActions from "hooks/useTrackActions";
 
 interface Props {
   navigation: any;
@@ -87,7 +88,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const [notificationModal, setNotificationModal] = useState(false);
   const getDefaultTab = useRecoilValue(setDefaultTabKey);
   const EWasteActionCompletion = useRecoilValue(EWasteCompletion);
-  const setEWasteCompletion=useSetRecoilState(EWasteCompletion)
+  const setEWasteCompletion = useSetRecoilState(EWasteCompletion);
   const setDefaultTab = useSetRecoilState(setDefaultTabKey);
   const scrollRef = useRef<ScrollView>(null);
   const textInput = useRef<TextInput>(null);
@@ -136,6 +137,13 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     getUserNeighborhoodData,
   } = useUserSettings();
   const appState = useRef(AppState.currentState);
+  const {
+    loadMVPCompostTrack,
+    mvpTrackData,
+    ewasteAction,
+    eWasteUserActionExist,
+    eWasteUserAction,
+  } = useTrackActions();
 
   useEffect(() => {
     if (getDefaultTab) {
@@ -159,7 +167,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       fetchPolicy: "network-only",
     }
   );
-
+  
   useFocusEffect(
     React.useCallback(() => {
       fetchStreak();
@@ -199,6 +207,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
         datatag: "compost-mvp",
       },
     });
+    loadMVPCompostTrack(loggedInUserId);
   };
 
   useEffect(() => {
@@ -409,16 +418,15 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
         event: "MVP_homescreen_log_action_clicked",
         userId: loggedInUserId,
       });
-  
+
       updateSprouts();
-  
+
       setMeTabModal(true);
       handleItemClick(0);
       updateImpact();
       incrementStreak();
       getUserImpacts();
-    }
-    else {
+    } else {
       navigation.navigate("CompostOnboardingForkScreen");
     }
   };
@@ -735,8 +743,19 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       );
     }
   };
-  const handleNavigation = () => {
-    navigation.navigate("EWasteActionScreen", {trackData: compostTrack?.tracks?.nodes[0]});
+  const handleEWasteAction = () => {
+    if (eWasteUserActionExist) {
+      navigation.navigate("EWasteActionScreen", {
+        trackId: mvpTrackData?.tracks?.nodes[0]?.id,
+        actionId: ewasteAction?.actionId,
+        userActionid: eWasteUserAction?.id,
+        userActionExists: eWasteUserActionExist,
+        userAction: eWasteUserAction,
+      });
+    }
+    else {
+      navigation.navigate("EWasteOnboardingForkScreen");
+    }
   };
 
   const handleCompostModal = (value?: any) => {
@@ -776,7 +795,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
                 )}
                 onPressCompostAction={handleCompostedAction}
                 trackingComplete={compostComplete}
-                onPressEWasteAction={handleNavigation}
+                onPressEWasteAction={handleEWasteAction}
                 EWasteComplete={EWasteComplete}
                 titleCompostText={
                   LanguageTranslation("TRACK_COMPOST_BUTTON", LanguageData) ||
@@ -851,10 +870,21 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
           }
         }}
         userId={loggedInUserId}
-        shareText={LanguageTranslation("MVP_IMPACT_SHARE",LanguageData)}
-        header={LanguageTranslation(EWasteActionCompletion?"EWASTE_NICE_WORK":"REWARDS_SHEET_HEADER", language)}
-        description={LanguageTranslation(EWasteActionCompletion?"EWASTE_NICE_WORK_BODY":"REWARDS_SHEET_BODY", language)}
-        buttonText={LanguageTranslation(EWasteActionCompletion?"EWASTE_NICE_WORK_CTA":"REWARDS_SHEET_CTA", language)}
+        shareText={LanguageTranslation("MVP_IMPACT_SHARE", LanguageData)}
+        header={LanguageTranslation(
+          EWasteActionCompletion ? "EWASTE_NICE_WORK" : "REWARDS_SHEET_HEADER",
+          language
+        )}
+        description={LanguageTranslation(
+          EWasteActionCompletion
+            ? "EWASTE_NICE_WORK_BODY"
+            : "REWARDS_SHEET_BODY",
+          language
+        )}
+        buttonText={LanguageTranslation(
+          EWasteActionCompletion ? "EWASTE_NICE_WORK_CTA" : "REWARDS_SHEET_CTA",
+          language
+        )}
         streakText={LanguageTranslation("MVP_STREAK_COUNTER", LanguageData)}
         rewardText={LanguageTranslation("REWARDS_SHEET_POINT_EARNED", language)}
         eWasteCompleteion={EWasteActionCompletion}

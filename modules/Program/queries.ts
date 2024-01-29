@@ -1249,6 +1249,14 @@ export const GET_USER_JOINED_AND_COMPOST_TRACK = gql`
       totalCount
       nodes {
         id
+        trackActions {
+          nodes {
+            actionId
+            action {
+              id
+            }
+          }
+        }
       }
     }
   }
@@ -2289,12 +2297,9 @@ export const CURRENT_USER_NEIGHBORHOOD = gql`
       id
       userSetting {
         id
-        user
-        {
-          userLocations
-          {
-            nodes
-            {
+        user {
+          userLocations {
+            nodes {
               id
             }
           }
