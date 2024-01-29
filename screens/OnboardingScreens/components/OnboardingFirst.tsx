@@ -50,7 +50,7 @@ const OnboardingFirst = ({
         title={onboardingTitle}
         description={onboardingDescripton}
       />
-      <View style={{ paddingTop: 40, }}>
+      <View style={{ paddingTop: 40, zIndex: 1 }}>
         <PrimaryButton
           onPress={onCTAPress}
           buttonStyle={

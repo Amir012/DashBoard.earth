@@ -5,7 +5,6 @@ import { analyticsService } from "services/analytics";
 import { storageService } from "services/storage";
 
 const setFirebaseVersionAndUserProfile = async (loggedInUserId: string, secondExperiment: string) => {
-  alert(loggedInUserId + '' + secondExperiment);
   const currentFirebaseVersion = await storageService.getFirebaseVersion();
 
   if (!currentFirebaseVersion) {

@@ -40,36 +40,31 @@ const OnboardingFirstScreen = ({ navigation }: Props) => {
   };
 
   return (
-    <SafeAreaView
-      style={{ flex: 1, backgroundColor: Colors.white }}
-      edges={["top"]}
-    >
-      <OnboardingFirst
-        firstExperiment={firstExperiment}
-        onboardingTitle={
-          LanguageTranslation("SPLASH_SCREEN_HEADER", language) || "Welcome!"
-        }
-        buttonCTA={LanguageTranslation("SPLASH_SCREEN_CTA", language)}
-        onCTAPress={handleNavigation}
-        onNonResidentPress={handleNonResident}
-        nonResidentText={LanguageTranslation(
-          "ENTRY_NOT_AN_LA_RESIDENT",
-          language
-        )}
-        signInButtonText={LanguageTranslation("ENTRY_LOG_IN", language)}
-        alreadyHaveAnAccountText={LanguageTranslation(
-          "ENTRY_ALREADY_HAVE_AN_ACCOUNT",
-          language
-        )}
-        onSignInPress={handleSignIn}
-        onboardingDescripton={
-          (firstExperiment
-            ? LanguageTranslation("SPLASH_SCREEN_BODY", language)
-            : LanguageTranslation("SPLASH_SCREENBODYB", language)) ||
-          "We’re on a mission to get you paid to adapt to climate change."
-        }
-      />
-    </SafeAreaView>
+    <OnboardingFirst
+      firstExperiment={firstExperiment}
+      onboardingTitle={
+        LanguageTranslation("SPLASH_SCREEN_HEADER", language) || "Welcome!"
+      }
+      buttonCTA={LanguageTranslation("SPLASH_SCREEN_CTA", language)}
+      onCTAPress={handleNavigation}
+      onNonResidentPress={handleNonResident}
+      nonResidentText={LanguageTranslation(
+        "ENTRY_NOT_AN_LA_RESIDENT",
+        language
+      )}
+      signInButtonText={LanguageTranslation("ENTRY_LOG_IN", language)}
+      alreadyHaveAnAccountText={LanguageTranslation(
+        "ENTRY_ALREADY_HAVE_AN_ACCOUNT",
+        language
+      )}
+      onSignInPress={handleSignIn}
+      onboardingDescripton={
+        (firstExperiment
+          ? LanguageTranslation("SPLASH_SCREEN_BODY", language)
+          : LanguageTranslation("SPLASH_SCREENBODYB", language)) ||
+        "We’re on a mission to get you paid to adapt to climate change."
+      }
+    />
   );
 };
 

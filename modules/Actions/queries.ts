@@ -1,4 +1,4 @@
-import { gql } from '@apollo/client';
+import { gql } from "@apollo/client";
 
 export const CALENDAR_TASK = gql`
   query getCalendarActionItem($actionId: UUID!) {
@@ -22,86 +22,93 @@ export const CALENDAR_TASK = gql`
     }
   }
 `;
-export const GET_COMPOST_ACTION_COMPLETEION_COUNT=gql`
-query getCurrentActionWeek{
-  getCurrentActionWeek{
-    id
-    userId
-    actionId
-    trackId 
-    actionWeeks
-    lastActionCompletionWeek 
-    neighbourhood 
-    state
-    createdAt 
-    updatedAt 
-    createdBy 
-    updatedBy 
-    ownerId 
-    user{
-      displayName
-      profilePicture
-    }
-  }
-}`;
-
-export const GET_COMPOST_TRACK_ID = gql`
-query getCompostTrackAndUserTracks($userId: UUID!,$datatag: [String]) {
-  tracks(first: 1, filter: { dataTags: { contains: $datatag } }) {
-    totalCount
-    nodes {
+export const GET_COMPOST_ACTION_COMPLETEION_COUNT = gql`
+  query getCurrentActionWeek {
+    getCurrentActionWeek {
       id
+      userId
+      actionId
+      trackId
+      actionWeeks
+      lastActionCompletionWeek
+      neighbourhood
+      state
+      createdAt
+      updatedAt
+      createdBy
+      updatedBy
+      ownerId
+      user {
+        displayName
+        profilePicture
+      }
     }
   }
-}
 `;
 
+export const GET_COMPOST_TRACK_ID = gql`
+  query getCompostTrackAndUserTracks($userId: UUID!, $datatag: [String]) {
+    tracks(first: 1, filter: { dataTags: { contains: $datatag } }) {
+      totalCount
+      nodes {
+        id
+      }
+    }
+  }
+`;
 
 export const GET_COMPOST_TRACK_LIST = gql`
-query getCompostTrackAndUserTracks($userId: UUID!,$datatag: [String]) {
-  tracks(first: 1, filter: { dataTags: { contains: $datatag } }) {
-    totalCount
-    nodes {
-      id
-      trackActions(first: 2, orderBy: TRACK_ORDER_ASC){
-        nodes{
-          actionId
-          trackId
-          trackOrder
-          dataTags
-          action{
-            selfVerifiable
-            name
+  query getCompostTrackAndUserTracks($userId: UUID!, $datatag: [String]) {
+    tracks(first: 1, filter: { dataTags: { contains: $datatag } }) {
+      totalCount
+      nodes {
+        id
+        trackActions(first: 2, orderBy: TRACK_ORDER_ASC) {
+          nodes {
             id
-            userActionWeeks(condition: {userId: $userId}){
-              nodes{
-                id
-                actionWeeks
-                lastActionCompletionWeek
-                action{
-                  name
+            actionId
+            trackId
+            trackOrder
+            dataTags
+            action {
+              selfVerifiable
+              name
+              id
+              dataTags
+              userActionWeeks(condition: { userId: $userId }) {
+                nodes {
                   id
-                }
-              }
-            }
-            userActions(condition: {userId: $userId}, orderBy: UPDATED_AT_DESC, first: 1){
-              nodes{
-                id
-                userActionItems{
-                  nodes{
+                  actionWeeks
+                  lastActionCompletionWeek
+                  action {
+                    name
                     id
                   }
                 }
-                action{
+              }
+              userActions(
+                condition: { userId: $userId }
+                orderBy: UPDATED_AT_DESC
+                first: 1
+              ) {
+                nodes {
                   id
-                }
-                complete
-                updatedBy
-                updatedAt
-                actionCompleteDate
-                action{
-                  name
-                  id
+                  userActionItems {
+                    nodes {
+                      id
+                    }
+                  }
+                  action {
+                    id
+                  }
+                  complete
+                  updatedBy
+                  updatedAt
+                  actionCompleteDate
+                  action {
+                    name
+                    id
+                  }
                 }
               }
             }
@@ -110,7 +117,6 @@ query getCompostTrackAndUserTracks($userId: UUID!,$datatag: [String]) {
       }
     }
   }
-}
 `;
 
 export const IMPACT_DETAILS = gql`
@@ -157,8 +163,13 @@ export const ALL_TRACKS_BY_ACTION = gql`
 `;
 
 export const ACTION_DETAILS = gql`
-  query ActionDetail($trackId: UUID!, $actionId: UUID!, $userId: UUID!, $userActionId: UUID!) {
-    track(id:$trackId){
+  query ActionDetail(
+    $trackId: UUID!
+    $actionId: UUID!
+    $userId: UUID!
+    $userActionId: UUID!
+  ) {
+    track(id: $trackId) {
       name
       owner {
         displayName
@@ -169,7 +180,7 @@ export const ACTION_DETAILS = gql`
       objectType {
         name
       }
-      trackActions(condition:{actionId: $actionId}) {
+      trackActions(condition: { actionId: $actionId }) {
         nodes {
           featuredOrder
           trackOrder
@@ -181,7 +192,7 @@ export const ACTION_DETAILS = gql`
       }
       isRecurring
       url
-      owner{
+      owner {
         displayName
       }
       objectType {
@@ -195,22 +206,22 @@ export const ACTION_DETAILS = gql`
           }
         }
       }
-      actionImpacts{
-        nodes{
-          impact{
+      actionImpacts {
+        nodes {
+          impact {
             dataTags
             name
             type
-            unit{
+            unit {
               name
             }
             unitValue
             description
             impactType
-            impactObjectType{
+            impactObjectType {
               name
             }
-            impactUnit{
+            impactUnit {
               name
             }
           }
@@ -258,7 +269,11 @@ export const ACTION_DETAILS = gql`
       completedActionText
       alreadyCompletedActionText
       description
-      userActions(first: 3,orderBy:UPDATED_AT_DESC, condition: { verified: true }) {
+      userActions(
+        first: 3
+        orderBy: UPDATED_AT_DESC
+        condition: { verified: true }
+      ) {
         nodes {
           id
           user {
@@ -271,7 +286,11 @@ export const ACTION_DETAILS = gql`
         }
         totalCount
       }
-      actionStatusUserActions: userActions(orderBy:UPDATED_AT_DESC, first: 2,condition:{userId:$userId}) {
+      actionStatusUserActions: userActions(
+        orderBy: UPDATED_AT_DESC
+        first: 2
+        condition: { userId: $userId }
+      ) {
         nodes {
           id
           actionStarted
@@ -280,11 +299,11 @@ export const ACTION_DETAILS = gql`
           complete
           verified
           rejected
-          userActionVerifications{
-            nodes{
+          userActionVerifications {
+            nodes {
               id
-              user{
-                userProfile{
+              user {
+                userProfile {
                   id
                   localLeaderInfo
                 }
@@ -293,7 +312,7 @@ export const ACTION_DETAILS = gql`
               notes
             }
           }
-          action{
+          action {
             selfVerifiable
           }
         }
@@ -316,7 +335,7 @@ export const ACTION_DETAILS = gql`
           website
         }
       }
-      actionItems(orderBy: ITEM_ORDER_ASC,condition: {isActive: true}) {
+      actionItems(orderBy: ITEM_ORDER_ASC, condition: { isActive: true }) {
         nodes {
           url
           isActive
@@ -576,7 +595,7 @@ export const ACTION_QUESTIONS = gql`
               pageDescription
               pageCta
               questionOrder
-              localeStrings{
+              localeStrings {
                 pageTitle
                 pageDescription
                 pageCta
@@ -599,9 +618,9 @@ export const ACTION_QUESTIONS = gql`
                 isPrivate
                 template {
                   name
-                  userQuestionTemplateAnswers{
+                  userQuestionTemplateAnswers {
                     totalCount
-                    nodes{
+                    nodes {
                       answer
                     }
                   }
@@ -688,7 +707,7 @@ export const GET_COMPLETED_ACTION_TOTAL = gql`
       filter: { complete: { equalTo: true } }
     ) {
       totalCount
-      nodes{
+      nodes {
         id
       }
     }
@@ -715,6 +734,38 @@ export const GET_LANGUAGE_VARIABLES = gql`
         langCode
         name
         translated
+      }
+    }
+  }
+`;
+
+export const GET_USER_ACTIONS = gql`
+  query GetUserActions($userId: UUID!, $trackId: UUID!) {
+    userActions(condition: { trackId: $trackId, userId: $userId }) {
+      totalCount
+      nodes {
+        id
+        track {
+          dataTags
+        }
+        complete
+        actionId
+      }
+    }
+  }
+`;
+
+export const GET_ACTIONS = gql`
+  query GetUserActions($trackId: UUID!) {
+    userActions(condition: { trackId: $trackId }) {
+      totalCount
+      nodes {
+        id
+        track {
+          dataTags
+        }
+        complete
+        actionId
       }
     }
   }
@@ -758,13 +809,14 @@ export const GET_TRACK_NAME = gql`
     track(id: $trackId) {
       name
       dataTags
-      owner{
+      owner {
         displayName
       }
     }
     trackActions {
       nodes {
         action {
+          dataTags
           title
           id
         }
@@ -774,37 +826,37 @@ export const GET_TRACK_NAME = gql`
 `;
 
 export const GET_ACTION_NAME = gql`
-query getActionDetailInfo($actionId: UUID!) {
-  action(id: $actionId) {
-    id
-    title
-    name
-    localeStrings{
+  query getActionDetailInfo($actionId: UUID!) {
+    action(id: $actionId) {
+      id
       title
-    }
-    objectType {
       name
-      objectTypeAttributes(
-        orderBy: ATTR_ORDER_ASC
-        filter: { attrOrder: { greaterThan: 0 } }
-      ) {
-        nodes {
-          label
+      localeStrings {
+        title
+      }
+      objectType {
+        name
+        objectTypeAttributes(
+          orderBy: ATTR_ORDER_ASC
+          filter: { attrOrder: { greaterThan: 0 } }
+        ) {
+          nodes {
+            label
+          }
         }
       }
-    }
-    localeStrings {
-      title
+      localeStrings {
+        title
+      }
     }
   }
-}
 `;
 
 export const GET_USER_TRACKS = gql`
   query getUserTrack($userId: UUID!) {
     userTracks(condition: { userId: $userId }) {
       nodes {
-        track{
+        track {
           name
         }
         trackId
@@ -815,33 +867,38 @@ export const GET_USER_TRACKS = gql`
 `;
 
 export const GET_USER_NAME = gql`
-query getUserName($userId:UUID!){
-  user(id:$userId){
-    id
-    userProfile{
-      localLeaderInfo
-    }
-    displayName
-  }
-}
-`
-export const FilterCompare=gql`
-query FilteredTrackbyDataTags($dataTags: [String]) {
-
-  tracks(filter: 
-
-    {
-
-      dataTags: {overlaps: $dataTags}
-
-    }) {
-    totalCount
-    nodes {
+  query getUserName($userId: UUID!) {
+    user(id: $userId) {
       id
-      name
-      dataTags 
+      userProfile {
+        localLeaderInfo
+      }
+      displayName
     }
-
   }
+`;
+export const FilterCompare = gql`
+  query FilteredTrackbyDataTags($dataTags: [String]) {
+    tracks(filter: { dataTags: { overlaps: $dataTags } }) {
+      totalCount
+      nodes {
+        id
+        name
+        dataTags
+      }
+    }
+  }
+`;
 
-}`
+export const GET_TRACK_ACTIONS = gql`
+  query getTrackInfo($trackId: UUID!) {
+    track(id: $trackId) {
+      trackActions {
+        nodes {
+          actionId
+          dataTags
+        }
+      }
+    }
+  }
+`;
