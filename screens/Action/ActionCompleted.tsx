@@ -46,11 +46,11 @@ const ActionCompleted = ({ navigation, route }) => {
                 trackItem: route?.params?.item,
               });
             } else {
-              navigation.replace("CompostRoot", {
-                screen: "Explore",
-              });
-            }
-          }}
+              navigation.reset({
+                index: 0,
+                routes: [{ name: "CompostRoot" }],
+            })
+            }}}
           style={styles.button}
           labelStyle={styles.buttonLabel}
           type="primary"
