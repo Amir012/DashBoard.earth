@@ -1,11 +1,24 @@
 import { useLazyQuery } from "@apollo/client";
-import { GET_USER_JOINED_AND_COMPOST_TRACK } from "modules/Program";
-import { GET_TRACK_ACTIONS, GET_USER_ACTIONS } from "modules/Actions";
+import {
+  GET_COMPOST_TRACK,
+  GET_TRACK_ACTIONS,
+  GET_USER_ACTIONS,
+} from "modules/Actions";
 import { useEffect, useState } from "react";
 import { useRecoilValue } from "recoil";
 import { LoggedInUserId } from "services/state";
 
-const useTrackActions = () => {
+const useTrackActions = (): {
+  isLoading: boolean;
+  mvpTrackExists: boolean;
+  mvpTrackData: any;
+  eWasteUserActionExist: boolean;
+  eWasteUserAction: any;
+  mvpUserActionExist: boolean;
+  mvpCompostAction: any;
+  ewasteAction: any;
+  loadMVPCompostTrack: (userId: String) => void;
+} => {
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const [isLoading, setIsLoading] = useState(false);
   const [mvpTrackExists, setMVPTrackExists] = useState(false);
@@ -17,10 +30,10 @@ const useTrackActions = () => {
   const [ewasteAction, setEWasteAction] = useState();
 
   const [
-    getCompostTrack,
+    getCompostTrackList,
     { data: compostTrack, loading: compostTrackLoading },
-  ] = useLazyQuery(GET_USER_JOINED_AND_COMPOST_TRACK, {
-    fetchPolicy: "no-cache",
+  ] = useLazyQuery(GET_COMPOST_TRACK, {
+    fetchPolicy: "network-only",
   });
 
   const [getUserActions, { data: userActions, loading: useActionsLoading }] =
@@ -57,19 +70,14 @@ const useTrackActions = () => {
       );
       if (idExist) {
         setMVPTrackExists(true);
+        if (loggedInUserId) {
+          const mvpTrackId = compostTrack?.tracks?.nodes[0]?.id;
+          loadUserActions(mvpTrackId, loggedInUserId);
+          getTrackActions({ variables: { trackId: mvpTrackId } });
+        }
       }
     }
   }, [compostTrack]);
-
-  useEffect(() => {
-    if (loggedInUserId && compostTrack?.tracks?.nodes?.length > 0) {
-      const mvpTrackId = compostTrack?.tracks?.nodes[0]?.id;
-      if (mvpTrackExists) {
-        loadUserActions(mvpTrackId, loggedInUserId);
-        getTrackActions({ variables: { trackId: mvpTrackId } });
-      }
-    }
-  }, [loggedInUserId, compostTrack]);
 
   useEffect(() => {
     setEWasteUserActionExist(false);
@@ -110,7 +118,7 @@ const useTrackActions = () => {
   }, [trackActions]);
 
   const loadMVPCompostTrack = (userId: String) => {
-    getCompostTrack({
+    getCompostTrackList({
       variables: {
         userId: userId,
         datatag: ["compost-mvp"],

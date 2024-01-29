@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { LanguageTranslation } from "utils/LanguageData";
-import { LanguageData, LoggedInUserId } from "services/state";
+import { LanguageData, LoggedInUserId, trackingState } from "services/state";
 import { useNavigation } from "@react-navigation/native";
 import EWasteSteps from "./components/EWasteSteps";
 import { useRecoilState, useRecoilValue } from "recoil";
@@ -15,16 +15,19 @@ import {
   GET_COMPOST_TRACK_LIST,
 } from "modules/Actions";
 import { analyticsService } from "services/analytics";
-interface Props {}
+interface Props {
+  route: any;
+}
 
 const EWasteActionScreen = ({ route }: Props) => {
   const languagevalue = useRecoilState(LanguageData);
   const language = useRecoilValue(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
-  const navigation = useNavigation();
+  const navigation = useNavigation<any>();
   const [loading, setLoading] = useState(false);
   const { showActionSheetWithOptions } = useActionSheet();
-  const [userAction, setUserAction] = useState("");
+  const [currentUserAction, setCurrentUserAction] = useState();
+  const trackingStateData = useRecoilValue(trackingState);
 
   const [createEWasteUserAction] = useMutation(CREATE_COMPOST_USER_ACTION, {
     refetchQueries: [
@@ -39,19 +42,28 @@ const EWasteActionScreen = ({ route }: Props) => {
   }, []);
 
   const createUserAction = async () => {
-    if (route?.params?.trackId && route?.params?.actionId) {
-      await createEWasteUserAction({
+    if (!trackingStateData) {
+      return;
+    }
+
+    if (
+      (!trackingStateData.userActionExists ||
+        trackingStateData.userAction?.complete == true) &&
+      trackingStateData.trackId &&
+      trackingStateData.actionId
+    ) {
+      const result = await createEWasteUserAction({
         variables: {
-          trackId: route?.params?.trackId,
+          trackId: trackingStateData.trackId,
           userId: loggedInUserId,
-          actionId: route?.params?.actionId,
+          actionId: trackingStateData.actionId,
         },
         refetchQueries: [GET_COMPOST_TRACK_LIST],
-      }).then((item: any) => {
-        setUserAction(item?.data?.createUserAction?.userAction);
       });
-    } else if (route?.params?.userAction) {
-      setUserAction(route?.params?.userAction);
+
+      setCurrentUserAction(result?.data?.createUserAction?.userAction);
+    } else if (trackingStateData.userAction) {
+      setCurrentUserAction(trackingStateData.userAction);
     }
   };
 
@@ -113,9 +125,8 @@ const EWasteActionScreen = ({ route }: Props) => {
               console.error("Error picking image:", error);
             }
           }
-        }
-        else{
-          setLoading(false)
+        } else {
+          setLoading(false);
         }
       }
     );
@@ -138,12 +149,12 @@ const EWasteActionScreen = ({ route }: Props) => {
     });
     setLoading(false);
     if (result) {
-      let location = locationData||null;
+      let location = locationData || null;
       let latitude, longitude;
       latitude = location?.coordinates[0] || null;
       const files = generateRNFile(result?.sourceURL, `picture-${Date.now()}`);
       navigation.navigate("ImageUploadScreen", {
-        userAction: userAction,
+        userAction: currentUserAction,
         params: result,
         file: files,
         location: {
