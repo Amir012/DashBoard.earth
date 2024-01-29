@@ -902,3 +902,79 @@ export const GET_TRACK_ACTIONS = gql`
     }
   }
 `;
+
+export const GET_COMPOST_TRACK = gql`
+  query getCompostTrackAndUserTracks($userId: UUID!, $datatag: [String]) {
+    userTracks(
+      condition: { userId: $userId }
+      filter: { joinedAt: { isNull: false } }
+      orderBy: UPDATED_BY_ASC
+    ) {
+      totalCount
+      nodes {
+        trackId
+        user {
+          displayName
+          profilePicture
+        }
+      }
+    }
+    tracks(first: 1, filter: { dataTags: { contains: $datatag } }) {
+      totalCount
+      nodes {
+        id
+        trackActions(first: 2, orderBy: TRACK_ORDER_ASC) {
+          nodes {
+            id
+            actionId
+            trackId
+            trackOrder
+            dataTags
+            action {
+              selfVerifiable
+              name
+              id
+              dataTags
+              userActionWeeks(condition: { userId: $userId }) {
+                nodes {
+                  id
+                  actionWeeks
+                  lastActionCompletionWeek
+                  action {
+                    name
+                    id
+                  }
+                }
+              }
+              userActions(
+                condition: { userId: $userId }
+                orderBy: UPDATED_AT_DESC
+                first: 1
+              ) {
+                nodes {
+                  id
+                  userActionItems {
+                    nodes {
+                      id
+                    }
+                  }
+                  action {
+                    id
+                  }
+                  complete
+                  updatedBy
+                  updatedAt
+                  actionCompleteDate
+                  action {
+                    name
+                    id
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+`;

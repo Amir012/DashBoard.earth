@@ -19,6 +19,16 @@ export const EWasteCompletion = atom({
   key: "EWaste",
   default: false,
 });
+export const trackingState = atom<{
+  trackId: string;
+  actionId: string;
+  userActionid: string;
+  userActionExists: boolean;
+  userAction: any;
+} | undefined>({
+  key: "trackingState",
+  default: undefined,
+});
 export const newStateSavedTab = atom({
   key: "SavedTab",
   default: false,
