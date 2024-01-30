@@ -82,7 +82,7 @@ const CompostImpactModal: React.FC<Props> = ({
             {header}
           </Text>
         </View>
-            <StreakCounter currentStreak={currentStreak} streakText={streakText} reward={rewardText}/>
+            <StreakCounter currentStreak={currentStreak} EwasteActionState={eWasteCompleteion} streakText={streakText} reward={rewardText}/>
         <View>
           <Text style={styles.text}>
             {description}

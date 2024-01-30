@@ -99,6 +99,7 @@ import { OnboardingFifthScreen } from "screens/OnboardingScreens/OnboardingFifth
 import EWasteOnboardingForkScreen from "screens/OnboardingScreens/EWasteOnboardingForkScreen";
 import EWasteOnboardingNoScreen from "screens/OnboardingScreens/EWasteOnboardingNoScreen";
 import EWasteOnboardingYesScreen from "screens/OnboardingScreens/EWasteOnboardingYesScreen";
+import WebViewEWaste from "screens/EWaste/components/WebView";
 const Stack = createStackNavigator();
 
 const RootNavigator = () => {
@@ -621,6 +622,13 @@ const RootNavigator = () => {
       <Stack.Screen
         name="Learn"
         component={Learn}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="WebViewEWaste"
+        component={WebViewEWaste}
         options={{
           headerShown: false,
         }}

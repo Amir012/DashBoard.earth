@@ -17,7 +17,7 @@ const EWasteOnboardingYesScreen: React.FC<Props> = ({ navigation }) => {
   };
 
   const onNavigateNext = () => {
-    navigation.navigate("EWasteActionScreen");
+    navigation.navigate("EWasteActionScreen", {onboardingFlow: true});
   };
 
   return (
@@ -28,8 +28,8 @@ const EWasteOnboardingYesScreen: React.FC<Props> = ({ navigation }) => {
       <ForkNext
         onBackPress={onBackPress}
         onNextPress={onNavigateNext}
-        titleText={LanguageTranslation("EWASTE_ONBOARDING_YES_BODY_1", language)}
-        bodyText1={LanguageTranslation("EWASTE_ONBOARDING_YES_BODY_2", language)}
+        bodyText1={LanguageTranslation("EWASTE_ONBOARDING_YES_BODY_1", language)}
+        bodyText2={LanguageTranslation("EWASTE_ONBOARDING_YES_BODY_2", language)}
         headerImageSource={require("../../assets/images/EWaste-fork1.png")}
       />
     </SafeAreaView>

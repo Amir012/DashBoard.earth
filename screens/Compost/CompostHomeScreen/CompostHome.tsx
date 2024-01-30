@@ -145,6 +145,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     ewasteAction,
     eWasteUserActionExist,
     eWasteUserAction,
+    mvpTrackExists
   } = useTrackActions();
 
   useEffect(() => {
@@ -423,6 +424,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       updateImpact();
       incrementStreak();
       getUserImpacts();
+      callCompostTrack();
     } else {
       navigation.navigate("CompostOnboardingForkScreen");
     }
@@ -576,6 +578,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       setLoading(false);
     }
   }, []);
+
   function getPreviousMonday() {
     var date = new Date();
     var day = date.getDay();
@@ -735,13 +738,25 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       );
     }
   };
+
   const handleEWasteAction = () => {
     setTrackingState({
+      trackId: mvpTrackData?.tracks?.nodes[0]?.id,
+      actionId: ewasteAction?.actionId,
+      userActionid: eWasteUserAction?.id,
+      userActionExists: eWasteUserActionExist,
+      userAction: eWasteUserAction,
       mvpTrackId: mvpTrackData?.tracks?.nodes[0]?.id,
       eWasteActionId: ewasteAction?.actionId,
       eWasteUserActionid: eWasteUserAction?.id,
       eWasteUserActionExists: eWasteUserActionExist,
       eWasteUserAction: eWasteUserAction,
+      trackId: mvpTrackData?.tracks?.nodes[0]?.id,
+      actionId: ewasteAction?.actionId,
+      userActionid: eWasteUserAction?.id,
+      userActionExists: eWasteUserActionExist,
+      userAction: eWasteUserAction,
+      mvpTrackExists: mvpTrackExists
     });
 
     if (eWasteUserActionExist) {
@@ -791,21 +806,12 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
                 onPressEWasteAction={handleEWasteAction}
                 EWasteComplete={EWasteComplete}
                 titleCompostText={
-                  LanguageTranslation("TRACK_COMPOST_BUTTON", LanguageData) ||
-                  "Compost"
+                  LanguageTranslation("TRACK_COMPOST_BUTTON", language)
                 }
-                descriptionCompostText={
-                  LanguageTranslation("TRACK_COMPOST_SPROUT", LanguageData) ||
-                  "+1 sprout"
-                }
-                titleEWasteText={
-                  LanguageTranslation("TRACK_EWASTE_BUTTON", LanguageData) ||
-                  "Recycle e-waste"
-                }
+                descriptionCompostText={LanguageTranslation("TRACK_COMPOST_SPROUT", language)}
+                titleEWasteText={LanguageTranslation("TRACK_EWASTE_BUTTON", language)}
                 descriptionEWasteText={
-                  LanguageTranslation("TRACK_EWASTE_SPROUTS", LanguageData) ||
-                  "Completed!"
-                }
+                  LanguageTranslation("TRACK_EWASTE_SPROUTS", language)}
               />
               <View style={styles.weeklyLoggedText}>
                 <CompostMemberAvatars
@@ -868,7 +874,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
           }
         }}
         userId={loggedInUserId}
-        shareText={LanguageTranslation("MVP_IMPACT_SHARE", LanguageData)}
+        shareText={LanguageTranslation("MVP_IMPACT_SHARE", language)}
         header={LanguageTranslation(
           EWasteActionCompletion ? "EWASTE_NICE_WORK" : "REWARDS_SHEET_HEADER",
           language

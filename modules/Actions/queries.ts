@@ -747,6 +747,11 @@ export const GET_USER_ACTIONS = gql`
         id
         track {
           dataTags
+          trackActions{
+            nodes{
+              dataTags
+            }
+          }
         }
         complete
         actionId
@@ -923,7 +928,7 @@ export const GET_COMPOST_TRACK = gql`
       totalCount
       nodes {
         id
-        trackActions(first: 2, orderBy: TRACK_ORDER_ASC) {
+        trackActions(orderBy: TRACK_ORDER_ASC) {
           nodes {
             id
             actionId

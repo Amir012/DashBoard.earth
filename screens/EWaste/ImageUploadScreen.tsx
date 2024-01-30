@@ -5,7 +5,7 @@ import { useNavigation } from "@react-navigation/native";
 import { LanguageTranslation } from "utils/LanguageData";
 import ImageUpload from "./components/ImageUpload";
 import { Platform } from "react-native";
-import { COMPLETE_ACTION, COMPLETE_USER_ACTION, GET_COMPOST_TRACK_LIST } from "modules/Actions";
+import { COMPLETE_ACTION, COMPLETE_ACTION_WITH_DATE, COMPLETE_USER_ACTION, GET_COMPOST_TRACK_LIST } from "modules/Actions";
 import { useMutation } from "@apollo/client";
 import moment from "moment";
 import { analyticsService } from "services/analytics";
@@ -19,7 +19,7 @@ const ImageUploadScreen = ({ route }: props) => {
   const [loading, setLoading] = useState(false);
   const setEWasteCompletion = useSetRecoilState(EWasteCompletion);
   const [completeActionItem] = useMutation(COMPLETE_USER_ACTION);
-  const [completeUserAction] = useMutation(COMPLETE_ACTION);
+  const [completeUserAction] = useMutation(COMPLETE_ACTION_WITH_DATE);
 
   const handleEWasteCompleteion = async () => {
     setLoading(true);
@@ -28,7 +28,7 @@ const ImageUploadScreen = ({ route }: props) => {
     let substr = orignalDate.substring(0, 10);
     let date = substr.split(":").join("-");
 
-    let locationData = route?.param?.location || {
+    let locationData = route?.params?.location || {
       type: "Point",
       coordinates: [0, 0],
     };
@@ -36,16 +36,16 @@ const ImageUploadScreen = ({ route }: props) => {
       variables: {
         userActionItemId:
           route?.params?.userAction?.userActionItems?.nodes[0]?.id,
-        image: route?.param?.file,
+        image: route?.params?.file,
         location: locationData,
         DateTime: date,
       },
     }).then(async (item: any) => {
+      let dateIs = moment(new Date()).format("MM/DD/YYYY");
       await completeUserAction({
         variables: {
-          userActionId:
-            route?.params?.userAction?.id,
-          userId: loggedInUserId,
+          userActionId: route?.params?.userAction?.id,
+          actionCompleteDate: dateIs,
         },
         refetchQueries: [GET_COMPOST_TRACK_LIST],
       }).then(async (item: any) => {
@@ -77,7 +77,7 @@ const ImageUploadScreen = ({ route }: props) => {
         navigation.goBack();
       }}
       loading={loading}
-      imageSource={{ uri: Platform.OS==="android"? route?.params?.params?.path :route?.params?.params?.sourceURL }}
+      imageSource={{ uri: route?.params?.params?.path }}
       buttonText={LanguageTranslation("EWASTE_PHOTO_UPLOAD_CTA", language)}
       descriptionText={LanguageTranslation(
         "EWASTE_PHOTO_UPLOAD_BODY",
