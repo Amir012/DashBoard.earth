@@ -68,6 +68,10 @@ const EWasteActionScreen = ({ route }: Props) => {
   };
 
   const handleNavigation = async () => {
+    analyticsService.track({
+      event: "clicked_upload_ewaste_screen",
+      userId: loggedInUserId,
+    });
     setLoading(true);
     let locationData = {
       type: "Point",
@@ -144,10 +148,6 @@ const EWasteActionScreen = ({ route }: Props) => {
   };
 
   const setDataForImage = async (result: any, locationData: any) => {
-    analyticsService.track({
-      event: "clicked_upload_ewaste_screen",
-      userId: loggedInUserId,
-    });
     setLoading(false);
     if (result) {
       let location = locationData || null;
@@ -172,7 +172,16 @@ const EWasteActionScreen = ({ route }: Props) => {
     });
     navigation.navigate("FullScreenMap");
   };
-
+  const handleLinkPress = (url) => {
+    analyticsService.track({
+      event: "clicked_faq_ewaste",
+      userId: loggedInUserId,
+    });
+    if (!url.startsWith('http://') && !url.startsWith('https://')) {
+      url = 'http://' + url;
+    }
+    navigation.navigate("WebViewEWaste",{url})
+  };
   return (
     <EWasteSteps
       headerstyle={{ marginTop: Platform.OS === "ios" ? "15%" : "13%" }}
@@ -191,6 +200,7 @@ const EWasteActionScreen = ({ route }: Props) => {
       buttonText={LanguageTranslation("EWASTE_CTA", language)}
       ButtonOnpress={handleNavigation}
       OnMapPress={openFullScreenMap}
+      OnLinkPress={handleLinkPress}
     />
   );
 };
