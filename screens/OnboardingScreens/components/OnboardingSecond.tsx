@@ -49,7 +49,7 @@ const OnboardingSecond: React.FC<Props> = ({
             ? styles.smallscreenanimation
             : styles.animation
         }
-        source={require("../../../assets/lottie/onboardingDiagram.json")}
+        source={require("../../../assets/lottie/VennDiagram.json")}
         loop={false}
         onAnimationFinish={handleAnimationFinish}
       />
