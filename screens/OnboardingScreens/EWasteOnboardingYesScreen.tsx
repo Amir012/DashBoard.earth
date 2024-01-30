@@ -17,7 +17,7 @@ const EWasteOnboardingYesScreen: React.FC<Props> = ({ navigation }) => {
   };
 
   const onNavigateNext = () => {
-    navigation.navigate("EWasteActionScreen");
+    navigation.navigate("EWasteActionScreen", {onboardingFlow: true});
   };
 
   return (

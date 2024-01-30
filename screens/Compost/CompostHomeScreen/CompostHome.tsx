@@ -145,6 +145,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     ewasteAction,
     eWasteUserActionExist,
     eWasteUserAction,
+    mvpTrackExists
   } = useTrackActions();
 
   useEffect(() => {
@@ -576,6 +577,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       setLoading(false);
     }
   }, []);
+
   function getPreviousMonday() {
     var date = new Date();
     var day = date.getDay();
@@ -735,6 +737,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       );
     }
   };
+
   const handleEWasteAction = () => {
     setTrackingState({
       trackId: mvpTrackData?.tracks?.nodes[0]?.id,
@@ -742,6 +745,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       userActionid: eWasteUserAction?.id,
       userActionExists: eWasteUserActionExist,
       userAction: eWasteUserAction,
+      mvpTrackExists: mvpTrackExists
     });
 
     if (eWasteUserActionExist) {

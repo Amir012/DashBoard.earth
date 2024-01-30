@@ -28,7 +28,7 @@ const ImageUploadScreen = ({ route }: props) => {
     let substr = orignalDate.substring(0, 10);
     let date = substr.split(":").join("-");
 
-    let locationData = route?.param?.location || {
+    let locationData = route?.params?.location || {
       type: "Point",
       coordinates: [0, 0],
     };
@@ -36,7 +36,7 @@ const ImageUploadScreen = ({ route }: props) => {
       variables: {
         userActionItemId:
           route?.params?.userAction?.userActionItems?.nodes[0]?.id,
-        image: route?.param?.file,
+        image: route?.params?.file,
         location: locationData,
         DateTime: date,
       },

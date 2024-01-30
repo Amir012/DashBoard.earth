@@ -25,6 +25,7 @@ export const trackingState = atom<{
   userActionid: string;
   userActionExists: boolean;
   userAction: any;
+  mvpTrackExists?: any;
 } | undefined>({
   key: "trackingState",
   default: undefined,

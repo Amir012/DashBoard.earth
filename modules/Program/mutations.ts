@@ -7,6 +7,17 @@ export const ADD_USER_TO_PROGRAM = gql`
     ) {
       userTrack {
         id
+        track{
+          id
+          trackActions{
+            nodes{
+              dataTags
+              action{
+                id
+              }
+            }
+          }
+        }
       }
     }
   }
