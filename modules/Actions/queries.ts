@@ -745,10 +745,12 @@ export const GET_USER_ACTIONS = gql`
       totalCount
       nodes {
         id
+        actionId
         track {
           dataTags
           trackActions{
             nodes{
+              actionId
               dataTags
             }
           }

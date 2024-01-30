@@ -740,7 +740,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const handleEWasteAction = () => {
-    setTrackingState({
+        setTrackingState({
       trackId: mvpTrackData?.tracks?.nodes[0]?.id,
       actionId: ewasteAction?.actionId,
       userActionid: eWasteUserAction?.id,
