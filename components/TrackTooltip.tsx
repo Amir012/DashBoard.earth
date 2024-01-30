@@ -2,9 +2,8 @@ import React from "react";
 
 import Colors from "constants/Colors";
 import { View, StyleSheet, Text, TouchableOpacity } from "react-native";
-import { LanguageTranslation } from "utils/LanguageData";
-import TooltipFrameLeft from "../assets/svg/TooltipFrameLeft.svg";
-import TooltipFrameRight from "../assets/svg/TooltipFrameRight.svg";
+import TooltipTopArrow from "assets/svg/TooltipTopArrow.svg";
+import TooltipTopArrow1 from "assets/svg/TooltipTopArrow1.svg";
 
 export enum TooltipArrowPosition {
   LEFT = "left",
@@ -26,16 +25,13 @@ const TrackTooltip = ({
   body,
   buttonText,
 }: Props) => {
+  const arrowPositionStyle =
+    arrowPosition === TooltipArrowPosition.LEFT
+      ? { top: 0, left: 18 }
+      : { top: 0, right: 18 };
+
   return (
-    <View>
-      {arrowPosition === TooltipArrowPosition.LEFT ? (
-        <View style={{width: 241, height: 223, borderWidth: 1}}>
-            <TooltipFrameLeft width={241} height={223} />
-        </View>
-      ) : null}
-      {arrowPosition === TooltipArrowPosition.RIGHT ? (
-        <TooltipFrameRight  width={241} height={223} style={{borderWidth: 1}} />
-      ) : null}
+    <View style={{ paddingTop: 23 }}>
       <View style={styles.tooltipContainer}>
         <View style={styles.compostActionToolTip}>
           <View>
@@ -56,23 +52,32 @@ const TrackTooltip = ({
           </View>
         </View>
       </View>
+      <View style={[{ position: "absolute" }, arrowPositionStyle]}>
+        <TooltipTopArrow1 />
+        <View
+          style={{
+            position: "absolute",
+            bottom: 0,
+            width: 53,
+            height: 2,
+            backgroundColor: Colors.white,
+          }}
+        />
+      </View>
     </View>
   );
 };
 
 const styles = StyleSheet.create({
-  container: {
-    alignItems: "center",
-  },
   tooltipContainer: {
-    position: "absolute",
-    top: 8,
     width: 240,
+    backgroundColor: "#FFF",
     borderRadius: 10,
+    borderColor: "#9B9B9B",
+    borderWidth: 1,
   },
   arrowContainer: { flexDirection: "row", width: 240 },
   compostActionToolTip: {
-    flex: 1,
     justifyContent: "center",
     alignItems: "center",
     paddingHorizontal: 17,
