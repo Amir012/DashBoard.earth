@@ -77,7 +77,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     width: "100%",
     marginTop: 28,
-    justifyContent:"space-evenly",
+    justifyContent: "space-evenly",
   },
   circleImage: { opacity: 0.5, height: 158, width: 158 },
   featuredforsmallDevice: {

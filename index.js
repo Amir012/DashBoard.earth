@@ -13,6 +13,8 @@ TextInput.defaultProps = TextInput.defaultProps || {}; TextInput.defaultProps.al
 
 let AppEntryPoint = App;
 
+console.log(Constants?.expoConfig?.extra?.storybookEnabled);
+
 if (Constants?.expoConfig?.extra?.storybookEnabled === 'true') {
     AppEntryPoint = require('./.storybook').default;
 } else {
@@ -58,4 +60,4 @@ if (Constants?.expoConfig?.extra?.storybookEnabled === 'true') {
 // registerRootComponent calls AppRegistry.registerComponent('main', () => App);
 // It also ensures that whether you load the app in Expo Go or in a native build,
 // the environment is set up appropriately
-registerRootComponent(App);
+registerRootComponent(AppEntryPoint);

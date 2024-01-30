@@ -15,7 +15,7 @@ import Typography from "constants/Typography";
 import { analyticsService } from "services/analytics";
 import DashboardNavigator from "./tab/dashboard";
 import RewardNavigator from "./tab/Reward";
-import CompostActionTooltip from "components/CompostActionTooltip";
+import CompostActionTooltip, { TooltipStep } from "components/CompostActionTooltip";
 import { useUserSettings } from "context/UserProvider";
 import ActionsNavigator from "navigation/tabs/actions";
 import global from "../../services/global";
@@ -230,8 +230,8 @@ export default function CompostBottomTabNavigator() {
           }}
         />
       </BottomTab.Navigator>
-      {showCompostTooltip ? (
-        <CompostActionTooltip onTooltipClose={closeTooltip} />
+      {true ? (
+        <CompostActionTooltip onTooltipClose={closeTooltip} step={TooltipStep.SPROUTS} />
       ) : null}
     </>
   );

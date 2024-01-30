@@ -20,11 +20,11 @@ export const EWasteCompletion = atom({
   default: false,
 });
 export const trackingState = atom<{
-  trackId: string;
-  actionId: string;
-  userActionid: string;
-  userActionExists: boolean;
-  userAction: any;
+  mvpTrackId: string;
+  eWasteActionId: string;
+  eWasteUserActionid: string;
+  eWasteUserActionExists: boolean;
+  eWasteUserAction: any;
 } | undefined>({
   key: "trackingState",
   default: undefined,

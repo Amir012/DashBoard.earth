@@ -47,23 +47,23 @@ const EWasteActionScreen = ({ route }: Props) => {
     }
 
     if (
-      (!trackingStateData.userActionExists ||
-        trackingStateData.userAction?.complete == true) &&
-      trackingStateData.trackId &&
-      trackingStateData.actionId
+      (!trackingStateData.eWasteUserActionExists ||
+        trackingStateData.eWasteUserAction?.complete == true) &&
+      trackingStateData.mvpTrackId &&
+      trackingStateData.eWasteActionId
     ) {
       const result = await createEWasteUserAction({
         variables: {
-          trackId: trackingStateData.trackId,
+          trackId: trackingStateData.mvpTrackId,
           userId: loggedInUserId,
-          actionId: trackingStateData.actionId,
+          actionId: trackingStateData.eWasteActionId,
         },
         refetchQueries: [GET_COMPOST_TRACK_LIST],
       });
 
       setCurrentUserAction(result?.data?.createUserAction?.userAction);
-    } else if (trackingStateData.userAction) {
-      setCurrentUserAction(trackingStateData.userAction);
+    } else if (trackingStateData.eWasteUserAction) {
+      setCurrentUserAction(trackingStateData.eWasteUserAction);
     }
   };
 
