@@ -10,15 +10,17 @@ interface Props {
   currentStreak: any;
   streakText?: any;
   reward?: any;
+  EwasteActionState?: boolean;
 }
 const StreakCounter: React.FC<Props> = ({
   currentStreak,
   streakText,
   reward,
+  EwasteActionState,
 }) => {
   return (
     <View style={{ flexDirection: "row" }}>
-      {currentStreak ? (
+      {!EwasteActionState && currentStreak && (
         <View style={styles.leftBadge}>
           <View style={styles.spout_view}>
             <Streak />
@@ -27,7 +29,7 @@ const StreakCounter: React.FC<Props> = ({
             </Text>
           </View>
         </View>
-      ) : null}
+      )}
       <View style={styles.spout_view}>
         <Plant />
         <Text style={styles.sprout_text}>{reward}</Text>
