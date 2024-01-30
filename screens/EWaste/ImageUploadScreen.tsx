@@ -5,7 +5,7 @@ import { useNavigation } from "@react-navigation/native";
 import { LanguageTranslation } from "utils/LanguageData";
 import ImageUpload from "./components/ImageUpload";
 import { Platform } from "react-native";
-import { COMPLETE_ACTION, COMPLETE_USER_ACTION, GET_COMPOST_TRACK_LIST } from "modules/Actions";
+import { COMPLETE_ACTION, COMPLETE_ACTION_WITH_DATE, COMPLETE_USER_ACTION, GET_COMPOST_TRACK_LIST } from "modules/Actions";
 import { useMutation } from "@apollo/client";
 import moment from "moment";
 import { analyticsService } from "services/analytics";
@@ -19,7 +19,7 @@ const ImageUploadScreen = ({ route }: props) => {
   const [loading, setLoading] = useState(false);
   const setEWasteCompletion = useSetRecoilState(EWasteCompletion);
   const [completeActionItem] = useMutation(COMPLETE_USER_ACTION);
-  const [completeUserAction] = useMutation(COMPLETE_ACTION);
+  const [completeUserAction] = useMutation(COMPLETE_ACTION_WITH_DATE);
 
   const handleEWasteCompleteion = async () => {
     setLoading(true);
@@ -41,11 +41,11 @@ const ImageUploadScreen = ({ route }: props) => {
         DateTime: date,
       },
     }).then(async (item: any) => {
+      let dateIs = moment(new Date()).format("MM/DD/YYYY");
       await completeUserAction({
         variables: {
-          userActionId:
-            route?.params?.userAction?.id,
-          userId: loggedInUserId,
+          userActionId: route?.params?.userAction?.id,
+          actionCompleteDate: dateIs,
         },
         refetchQueries: [GET_COMPOST_TRACK_LIST],
       }).then(async (item: any) => {

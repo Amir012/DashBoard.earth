@@ -59,6 +59,14 @@ export const COMPLETE_ACTION = gql`
   }
 `;
 
+export const COMPLETE_ACTION_WITH_DATE = gql`
+  mutation completeUserActions($userActionId: UUID!, $actionCompleteDate: String) {
+    updateUserAction(input: { id: $userActionId, patch: { complete: true, actionCompleteDate: $actionCompleteDate } }) {
+      clientMutationId
+    }
+  }
+`;
+
 export const CREATE_COMPOST_UPDATE_USER_ACTION_WEEK = gql`
   mutation updateUserActionsWeek(
     $userActionWeekId: UUID!
