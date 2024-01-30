@@ -423,6 +423,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       updateImpact();
       incrementStreak();
       getUserImpacts();
+      callCompostTrack();
     } else {
       navigation.navigate("CompostOnboardingForkScreen");
     }
