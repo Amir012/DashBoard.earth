@@ -95,6 +95,7 @@ const EWasteActionScreen = ({ route }: Props) => {
               height: 400,
               cropping: false,
               exif: true,
+              mediaType: 'photo',
             });
             setDataForImage(image, locationData);
           } catch (error) {
