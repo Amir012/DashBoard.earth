@@ -31,9 +31,9 @@ const ForkNext: React.FC<Props> = ({
   headerProgress,
 }) => {
   return (
-    <ScrollView style={styles.container}>
+    <View style={styles.container}>
       <CustomHeader onBackPress={onBackPress} headerProgress={headerProgress} />
-      <ScrollView style={styles.content} bounces={false}>
+      <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
         <View>
           <Image
             style={styles.headerImage}
@@ -58,7 +58,7 @@ const ForkNext: React.FC<Props> = ({
         >
           <NextButton onPress={onNextPress} />
         </View>
-    </ScrollView>
+    </View>
   );
 };
 
@@ -67,6 +67,7 @@ export default ForkNext;
 const styles = StyleSheet.create({
   additionalContent: {
     paddingTop: 30,
+    paddingBottom:100,
   },
   nextAction: {
     position: "absolute",
@@ -142,7 +143,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
   },
   content: {
-    flex: 1,
+    flexGrow: 1,
     paddingTop: 20,
     paddingHorizontal: 20,
     backgroundColor: Colors.white,
