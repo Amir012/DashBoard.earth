@@ -5,7 +5,7 @@ import Colors from "constants/Colors";
 import TrackingAction from "screens/Compost/CompostHomeScreen/Component/TrackingAction";
 import { View } from "react-native";
 import TrackingActions from "screens/Compost/CompostHomeScreen/Component/TrackingActions";
-import TrackTooltip from "components/TrackTooltip";
+import TrackTooltip, { TooltipArrowPosition } from "components/TrackTooltip";
 
 export default {
   title: "Tracking/Components",
@@ -49,6 +49,7 @@ export const TrackButtonsStory: StoryObj<typeof PrimaryButton> = {
             body="For every positive climate action you track in the app you’ll earn sprouts. One sprout is one entry in our weekly giveaway!"
             buttonText="Start earning"
             onClose={() => {}}
+            arrowPosition={TooltipArrowPosition.RIGHT}
         />
       </View>
     ),

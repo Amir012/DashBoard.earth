@@ -3,8 +3,8 @@ import React from "react";
 import Colors from "constants/Colors";
 import { View, StyleSheet, Text, TouchableOpacity } from "react-native";
 import { LanguageTranslation } from "utils/LanguageData";
-import TooltipFrameLeft from '../assets/svg/TooltipFrameLeft.svg';
-import TooltipFrameRight from '../assets/svg/TooltipFrameRight.svg';
+import TooltipFrameLeft from "../assets/svg/TooltipFrameLeft.svg";
+import TooltipFrameRight from "../assets/svg/TooltipFrameRight.svg";
 
 export enum TooltipArrowPosition {
   LEFT = "left",
@@ -27,11 +27,15 @@ const TrackTooltip = ({
   buttonText,
 }: Props) => {
   return (
-    <View style={styles.container}>
-      <View>
-        { arrowPosition === TooltipArrowPosition.LEFT ? <TooltipFrameLeft /> : null }
-        { arrowPosition === TooltipArrowPosition.RIGHT ? <TooltipFrameRight /> : null }
-      </View>
+    <View>
+      {arrowPosition === TooltipArrowPosition.LEFT ? (
+        <View style={{width: 241, height: 223, borderWidth: 1}}>
+            <TooltipFrameLeft width={241} height={223} />
+        </View>
+      ) : null}
+      {arrowPosition === TooltipArrowPosition.RIGHT ? (
+        <TooltipFrameRight  width={241} height={223} style={{borderWidth: 1}} />
+      ) : null}
       <View style={styles.tooltipContainer}>
         <View style={styles.compostActionToolTip}>
           <View>
@@ -62,7 +66,7 @@ const styles = StyleSheet.create({
   },
   tooltipContainer: {
     position: "absolute",
-    top: 19,
+    top: 8,
     width: 240,
     borderRadius: 10,
   },

@@ -116,9 +116,9 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose, step }) => {
         {step === TooltipStep.SPROUTS && (
             <View style={{ position: "absolute", right: 10, top: -10, zIndex: 1 }}>
               <TrackTooltip
-                title={LanguageTranslation("TOOLTIP_SPROUTS_HEADER", language)}
-                body={LanguageTranslation("TOOLTIP_SPROUTS_BODY", language)}
-                buttonText={LanguageTranslation("TOOLTIP_SPROUTS_CTA", language)}
+                title={LanguageTranslation("TOOLTIP_SPROUTS_HEADER", language) || "Earn sprouts, get rewarded"}
+                body={LanguageTranslation("TOOLTIP_SPROUTS_BODY", language) || "For every positive climate action you track in the app you’ll earn sprouts. One sprout is one entry in our weekly giveaway!"}
+                buttonText={LanguageTranslation("TOOLTIP_SPROUTS_CTA", language) || "Next"}
                 onClose={() => {}}
                 arrowPosition={TooltipArrowPosition.RIGHT}
               />
@@ -128,11 +128,11 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose, step }) => {
           {step === TooltipStep.COMPOST && (
             <View style={{ position: "absolute", right: 40, bottom: 70, zIndex: 1 }}>
               <TrackTooltip
-                title={LanguageTranslation("TOOLTIP_COMPOST_HEADER", language)}
-                body={LanguageTranslation("TOOLTIP_COMPOST_BODY", language)}
-                buttonText={LanguageTranslation("TOOLTIP_COMPOST_CTA", language)}
+                title={LanguageTranslation("TOOLTIP_COMPOST_HEADER", language) || "Log your compost"}
+                body={LanguageTranslation("TOOLTIP_COMPOST_BODY", language) || "Watch your impact grow and earn a sprout every time you compost. New to composting? We’ll help you get started."}
+                buttonText={LanguageTranslation("TOOLTIP_COMPOST_CTA", language) || "Next"}
                 onClose={() => {}}
-                arrowPosition={TooltipArrowPosition.RIGHT}
+                arrowPosition={TooltipArrowPosition.LEFT}
               />
             </View>
           )}
@@ -140,11 +140,11 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose, step }) => {
           {step === TooltipStep.E_WASTE && (
             <View style={{ position: "absolute", left: 40, bottom: 70, zIndex: 1 }}>
               <TrackTooltip
-                 title={LanguageTranslation("TOOLTIP_EWASTE_HEADER", language)}
-                 body={LanguageTranslation("TOOLTIP_EWASTE_BODY", language)}
-                 buttonText={LanguageTranslation("TOOLTIP_EWASTE_CTA", language)}
+                 title={LanguageTranslation("TOOLTIP_EWASTE_HEADER", language) || "Recycle your e-waste"}
+                 body={LanguageTranslation("TOOLTIP_EWASTE_BODY", language) || "Earn 20 sprouts toward our weekly raffle when you recycle your e-waste. Not sure how? We can help."}
+                 buttonText={LanguageTranslation("TOOLTIP_EWASTE_CTA", language) || "Next"}
                 onClose={() => {}}
-                arrowPosition={TooltipArrowPosition.LEFT}
+                arrowPosition={TooltipArrowPosition.RIGHT}
               />
             </View>
           )}

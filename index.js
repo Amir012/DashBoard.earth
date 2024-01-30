@@ -13,8 +13,6 @@ TextInput.defaultProps = TextInput.defaultProps || {}; TextInput.defaultProps.al
 
 let AppEntryPoint = App;
 
-console.log(Constants?.expoConfig?.extra?.storybookEnabled);
-
 if (Constants?.expoConfig?.extra?.storybookEnabled === 'true') {
     AppEntryPoint = require('./.storybook').default;
 } else {

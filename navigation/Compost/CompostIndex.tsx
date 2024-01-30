@@ -231,7 +231,7 @@ export default function CompostBottomTabNavigator() {
         />
       </BottomTab.Navigator>
       {true ? (
-        <CompostActionTooltip onTooltipClose={closeTooltip} step={TooltipStep.SPROUTS} />
+        <CompostActionTooltip onTooltipClose={closeTooltip} step={TooltipStep.COMPOST} />
       ) : null}
     </>
   );
