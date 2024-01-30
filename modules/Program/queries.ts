@@ -1251,6 +1251,7 @@ export const GET_USER_JOINED_AND_COMPOST_TRACK = gql`
         id
         trackActions {
           nodes {
+            dataTags
             actionId
             action {
               id

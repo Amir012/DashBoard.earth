@@ -80,15 +80,16 @@ const useTrackActions = (): {
   }, [compostTrack]);
 
   useEffect(() => {
-    setEWasteUserActionExist(false);
     setMVPUserActionExist(false);
     setEWasteUserAction(undefined);
     if (userActions?.userActions?.nodes?.length > 0) {
-      const eWasteAction = userActions?.userActions?.nodes?.find((item: any) =>
-        item?.track?.dataTags?.includes("E-waste MVP")
-      );
-      if (eWasteAction) {
-        setEWasteUserAction(eWasteAction);
+      const actionWithEwasteMVP = userActions?.userActions?.nodes?.find((action: any) => {
+        return action?.track?.trackActions?.nodes?.some((trackAction: any) => {
+          return trackAction?.dataTags?.includes("E-waste MVP");
+        });
+      });
+      if (actionWithEwasteMVP) {
+        setEWasteUserAction(actionWithEwasteMVP);
         setEWasteUserActionExist(true);
       }
       const compostAction = userActions?.userActions?.nodes?.find((item: any) =>
