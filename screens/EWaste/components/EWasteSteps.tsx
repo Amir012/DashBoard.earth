@@ -5,7 +5,6 @@ import {
   StyleSheet,
   ScrollView,
 } from "react-native";
-import BackIcon from "../../../assets/svg/BackIconBeta.svg";
 import StepCard from "./StepCard";
 import Typography from "constants/Typography";
 import Colors from "constants/Colors";
@@ -27,6 +26,7 @@ interface Props {
   headerstyle?: any;
   loading?:boolean;
   OnMapPress?: () => void;
+  OnLinkPress?: (url: string) => void;
 }
 
 const EWasteSteps = ({
@@ -44,6 +44,7 @@ const EWasteSteps = ({
   buttonText,
   ButtonOnpress,
   OnMapPress,
+  OnLinkPress,
 }: Props) => {
   return (
     <View style={styles.container}>
@@ -63,6 +64,7 @@ const EWasteSteps = ({
             MarkDownText={step1Body}
             OnMapPress={OnMapPress}
             map={true}
+            OnLinkPress={OnLinkPress}
           />
         </View>
         <View style={styles.step2}>
