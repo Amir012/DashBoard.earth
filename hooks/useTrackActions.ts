@@ -96,8 +96,6 @@ const useTrackActions = (): {
         eWastActionId === action?.actionId
       );
 
-      console.log(JSON.stringify(actionWithEwasteMVPExist, null,2), "testing");
-
       if (actionWithEwasteMVPExist) {
         const actionWithEwasteMVP = userActions?.userActions?.nodes?.find((action: any) => {
           return action?.track?.trackActions?.nodes?.some((trackAction: any) => {
