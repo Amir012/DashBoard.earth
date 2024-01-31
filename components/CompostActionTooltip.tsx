@@ -1,58 +1,221 @@
-import React, { FC } from "react";
-import { StyleSheet, View } from "react-native";
+import React, { FC, useState } from "react";
+import { StyleSheet, View, Text } from "react-native";
 import TrackingAction from "screens/Compost/CompostHomeScreen/Component/TrackingAction";
-import { getCurrentDimensions } from "utils/layout";
-import CompostTooltip from "./CompostTooltip";
-import { TouchableOpacity } from "react-native-gesture-handler";
-import { useUserSettings } from "context/UserProvider";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import useScreenHeight from "./UserscreenHeight";
+import TrackTooltip, { TooltipArrowPosition } from "./TrackTooltip";
+import { LanguageTranslation } from "utils/LanguageData";
+import { useRecoilValue } from "recoil";
+import { LanguageData } from "services/state";
+import Typography from "constants/Typography";
+
+export enum TooltipStep {
+  SPROUTS = "sprouts",
+  COMPOST = "compost",
+  E_WASTE = "e-waste",
+}
 
 interface Props {
   onTooltipClose: () => void;
 }
 
 const CompostActionTooltip: FC<Props> = ({ onTooltipClose }) => {
-  const { compostTooltipPosition, compostTooltipOffset } = useUserSettings();
+  const insets = useSafeAreaInsets();
+  const isScreenHeightLessThan700 = useScreenHeight();
+  const language = useRecoilValue(LanguageData);
+  const [currentStep, setCurrentStep] = useState<TooltipStep>(TooltipStep.SPROUTS);
 
-  return compostTooltipPosition !== undefined &&
-    compostTooltipOffset !== undefined ? (
-    <View style={[StyleSheet.absoluteFill, styles.tooltipContainer]}>
+  const onCloseSprotsTooltip = () => {
+    setCurrentStep(TooltipStep.COMPOST);
+  }
+
+  const onCloseCompostTooltip = () => {
+    setCurrentStep(TooltipStep.E_WASTE);
+  }
+
+  const onCloseEWasteTooltip = () => {
+    onTooltipClose();
+  }
+
+  return (
+    <View style={StyleSheet.absoluteFill}>
       <View
-        style={[
-          styles.fakeCompostAction,
-          {
-            top: compostTooltipPosition + compostTooltipOffset,
-          },
-        ]}
+        style={{
+          height: insets.top + 45,
+          backgroundColor:
+            currentStep === TooltipStep.SPROUTS
+              ? "transparent"
+              : "rgba(128, 128, 128, 0.5)",
+        }}
+      ></View>
+      <View
+        style={{
+          height: isScreenHeightLessThan700 ? 280 : 310,
+          backgroundColor: "rgba(128, 128, 128, 0.5)",
+          zIndex: 1,
+        }}
       >
-        <TrackingAction isActive={false} />
-      </View>
-      <TouchableOpacity style={styles.touchable} onPress={onTooltipClose}>
-        <View
-          style={[
-            styles.tooltip,
-            {
-              top: compostTooltipPosition + compostTooltipOffset + 210,
-            },
-          ]}
+        <Text
+          style={
+            isScreenHeightLessThan700
+              ? styles.textSmall
+              : styles.textLarge
+          }
         >
-          <CompostTooltip onClose={onTooltipClose} />
+          {LanguageTranslation("TRACK_TAB_HEADER", language)}
+        </Text>
+        <View
+          style={{
+            height: isScreenHeightLessThan700 ? 280 : 310,
+            zIndex: 1,
+          }}
+        >
+          <View
+            style={styles.actions}
+          >
+            <TrackingAction
+              onPressAction={() => {}}
+              titleText={
+                LanguageTranslation("TRACK_COMPOST_BUTTON", LanguageData) ||
+                "Compost"
+              }
+              descriptionText={
+                LanguageTranslation("TRACK_COMPOST_SPROUT", LanguageData) ||
+                "+1 sprout"
+              }
+            />
+            <TrackingAction
+              onPressAction={() => {}}
+              titleText={
+                LanguageTranslation("TRACK_EWASTE_BUTTON", LanguageData) ||
+                "Recycle e-waste"
+              }
+              descriptionText={
+                LanguageTranslation("TRACK_EWASTE_SPROUTS", LanguageData) ||
+                "Completed!"
+              }
+            />
+          </View>
         </View>
-      </TouchableOpacity>
+        {currentStep === TooltipStep.SPROUTS && (
+          <View
+            style={styles.tooltipSprouts}
+          >
+            <TrackTooltip
+              title={
+                LanguageTranslation("TOOLTIP_SPROUTS_HEADER", language) ||
+                "Earn sprouts, get rewarded"
+              }
+              body={
+                LanguageTranslation("TOOLTIP_SPROUTS_BODY", language) ||
+                "For every positive climate action you track in the app you’ll earn sprouts. One sprout is one entry in our weekly giveaway!"
+              }
+              buttonText={
+                LanguageTranslation("TOOLTIP_SPROUTS_CTA", language) || "Next"
+              }
+              onClose={onCloseSprotsTooltip}
+              arrowPosition={TooltipArrowPosition.RIGHT}
+            />
+          </View>
+        )}
+
+        {currentStep === TooltipStep.COMPOST && (
+          <View
+            style={styles.tooltipCompost}
+          >
+            <TrackTooltip
+              title={
+                LanguageTranslation("TOOLTIP_COMPOST_HEADER", language) ||
+                "Log your compost"
+              }
+              body={
+                LanguageTranslation("TOOLTIP_COMPOST_BODY", language) ||
+                "Watch your impact grow and earn a sprout every time you compost. New to composting? We’ll help you get started."
+              }
+              buttonText={
+                LanguageTranslation("TOOLTIP_COMPOST_CTA", language) || "Next"
+              }
+              onClose={onCloseCompostTooltip}
+              arrowPosition={TooltipArrowPosition.LEFT}
+            />
+          </View>
+        )}
+
+        {currentStep === TooltipStep.E_WASTE && (
+          <View
+            style={styles.tooltipEWaste}
+          >
+            <TrackTooltip
+              title={
+                LanguageTranslation("TOOLTIP_EWASTE_HEADER", language) ||
+                "Recycle your e-waste"
+              }
+              body={
+                LanguageTranslation("TOOLTIP_EWASTE_BODY", language) ||
+                "Earn 20 sprouts toward our weekly raffle when you recycle your e-waste. Not sure how? We can help."
+              }
+              buttonText={
+                LanguageTranslation("TOOLTIP_EWASTE_CTA", language) || "Next"
+              }
+              onClose={onCloseEWasteTooltip}
+              arrowPosition={TooltipArrowPosition.RIGHT}
+            />
+          </View>
+        )}
+      </View>
+      <View
+        style={styles.footer}
+      ></View>
     </View>
-  ) : null;
+  );
 };
 
 const styles = StyleSheet.create({
-  tooltipContainer: {
-    backgroundColor: "rgba(128, 128, 128, 0.5)",
+  footer: {
+    flex: 1,
+    backgroundColor: "rgba(128,128,128,0.5)",
   },
-  fakeCompostAction: {
+  tooltipEWaste: {
     position: "absolute",
-    width: "100%",
+    right: 45,
+    top: 280,
+    zIndex: 1,
   },
-  touchable: {
+  tooltipCompost: {
+    position: "absolute",
+    left: 45,
+    top: 280,
+    zIndex: 1,
+  },
+  tooltipSprouts: {
+    position: "absolute",
+    right: 10,
+    top: -10,
+    zIndex: 1,
+  },
+  actions: {
+    flexDirection: "row",
     width: "100%",
-    height: "100%",
+    marginTop: 28,
+    justifyContent: "space-evenly",
+  },
+  textLarge: {
+    opacity: 0,
+    width: "100%",
+    paddingVertical: 16,
+    paddingHorizontal: "10%",
+    alignSelf: "center",
+    textAlign: "center",
+    ...Typography.gilroy_semibold28,
+  },
+  textSmall: {
+    opacity: 0,
+    width: "100%",
+    paddingVertical: 16,
+    paddingHorizontal: "10%",
+    alignSelf: "center",
+    textAlign: "center",
+    ...Typography.gilroysemi_24_line28,
   },
   tooltip: {
     position: "absolute",

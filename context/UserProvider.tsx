@@ -23,10 +23,6 @@ interface UserSettingsValue {
   showCompostTooltip: boolean;
   tryShowCompostTooltip: () => void;
   tryHideCompostTooltip: () => void;
-  compostTooltipOffset: number | undefined;
-  compostTooltipPosition: number | undefined;
-  setCompostTooltipOffset: (value: number | undefined) => void;
-  setCompostTooltipPosition: (value: number | undefined) => void;
   updateCurrentNeighborhood: (value: Neighborhood) => void;
   currentNeighborhood: string;
   reset: () => void;
@@ -43,10 +39,6 @@ const UserSettingsContext = React.createContext<UserSettingsValue>({
   tryShowCompostTooltip: () => {},
   tryHideCompostTooltip: () => {},
   showCompostTooltip: false,
-  compostTooltipOffset: undefined,
-  compostTooltipPosition: undefined,
-  setCompostTooltipOffset: () => {},
-  setCompostTooltipPosition: () => {},
   updateCurrentNeighborhood: () => {},
   currentNeighborhood: "",
   reset: () => {},
@@ -63,12 +55,6 @@ const UserProvider: React.FC<PropsWithChildren> = ({ children }) => {
   const [totalActionWeeks, setTotalActionWeeks] = React.useState<
     number | undefined
   >(undefined);
-  const [compostTooltipOffset, setCompostTooltipOffset] = React.useState<
-    number | undefined
-  >();
-  const [compostTooltipPosition, setCompostTooltipPosition] = React.useState<
-    number | undefined
-  >();
   const [currentNeighborhood, setCurrentNeighborhood] =
     React.useState<string>("");
   const locationTypeData = useRecoilValue(LocationTypeData);
@@ -265,10 +251,6 @@ const UserProvider: React.FC<PropsWithChildren> = ({ children }) => {
         tryShowCompostTooltip,
         tryHideCompostTooltip,
         showCompostTooltip,
-        compostTooltipOffset,
-        compostTooltipPosition,
-        setCompostTooltipOffset,
-        setCompostTooltipPosition,
         updateCurrentNeighborhood,
         currentNeighborhood,
         reset,

@@ -1,6 +1,11 @@
 import React, { useEffect, useState } from "react";
 import { LanguageTranslation } from "utils/LanguageData";
-import { LanguageData, LoggedInUserId, compostTrackData, trackingState } from "services/state";
+import {
+  LanguageData,
+  LoggedInUserId,
+  compostTrackData,
+  trackingState,
+} from "services/state";
 import { useNavigation } from "@react-navigation/native";
 import EWasteSteps from "./components/EWasteSteps";
 import { useRecoilState, useRecoilValue, useSetRecoilState } from "recoil";
@@ -35,7 +40,8 @@ const EWasteActionScreen = ({ route }: Props) => {
   const trackingStateData = useRecoilValue(trackingState);
   const setTrackingState = useSetRecoilState(trackingState);
 
-  const [createUserMembershipForComposttrack] = useMutation(ADD_USER_TO_PROGRAM);
+  const [createUserMembershipForComposttrack] =
+    useMutation(ADD_USER_TO_PROGRAM);
   const [createEWasteUserAction] = useMutation(CREATE_COMPOST_USER_ACTION, {
     refetchQueries: [
       {
@@ -47,10 +53,10 @@ const EWasteActionScreen = ({ route }: Props) => {
   useEffect(() => {
     if (!trackingStateData?.mvpTrackExists) {
       createTrackMembership(compostTrack?.tracks?.nodes[0]?.id);
-    } else if(trackingStateData?.mvpTrackExists && !userActionCreated) {
+    } else if (trackingStateData?.mvpTrackExists && !userActionCreated) {
       createUserAction();
     }
-  }, [trackingStateData])
+  }, [trackingStateData]);
 
   const createTrackMembership = async (trackId: any) => {
     createUserMembershipForComposttrack({
@@ -65,10 +71,11 @@ const EWasteActionScreen = ({ route }: Props) => {
     });
   };
 
-  const createUserActionAfterTrack = async (item) => {
-    const eWasteAction = item?.data?.createUserTrack?.userTrack?.track?.trackActions?.nodes?.find(
-      (item: any) => item?.dataTags?.includes("E-waste MVP")
-    );
+  const createUserActionAfterTrack = async (item: any) => {
+    const eWasteAction =
+      item?.data?.createUserTrack?.userTrack?.track?.trackActions?.nodes?.find(
+        (item: any) => item?.dataTags?.includes("E-waste MVP")
+      );
 
     const result = await createEWasteUserAction({
       variables: {
@@ -76,16 +83,20 @@ const EWasteActionScreen = ({ route }: Props) => {
         userId: loggedInUserId,
         actionId: eWasteAction?.action?.id,
       },
-      refetchQueries: [GET_COMPOST_TRACK_LIST, GET_COMPOST_TRACK, GET_USER_ACTIONS],
-    })
+      refetchQueries: [
+        GET_COMPOST_TRACK_LIST,
+        GET_COMPOST_TRACK,
+        GET_USER_ACTIONS,
+      ],
+    });
     setUserActionCreated(true);
     setTrackingState({
-      trackId: item?.data?.createUserTrack?.userTrack?.id,
-      actionId:  eWasteAction?.action?.id,
-      userActionid: result?.data?.createUserAction?.userAction?.id,
-      userActionExists: true,
-      userAction: result?.data?.createUserAction?.userAction,
-      mvpTrackExists: true
+      mvpTrackId: item?.data?.createUserTrack?.userTrack?.id,
+      eWasteActionId: eWasteAction?.action?.id,
+      eWasteUserActionid: result?.data?.createUserAction?.userAction?.id,
+      eWasteUserActionExists: true,
+      eWasteUserAction: result?.data?.createUserAction?.userAction,
+      mvpTrackExists: true,
     });
 
     setCurrentUserAction(result?.data?.createUserAction?.userAction);
@@ -97,25 +108,29 @@ const EWasteActionScreen = ({ route }: Props) => {
     }
 
     if (
-      !trackingStateData.userActionExists ||
-      trackingStateData.userAction?.complete == true
+      !trackingStateData.eWasteUserActionExists ||
+      trackingStateData.eWasteUserAction?.complete == true
     ) {
-      let actionId = trackingStateData.actionId;
-      if(!actionId){
-       let dataIs = compostTrack?.tracks?.nodes[0]?.trackActions?.nodes?.find(
+      let actionId = trackingStateData.eWasteActionId;
+      if (!actionId) {
+        let dataIs = compostTrack?.tracks?.nodes[0]?.trackActions?.nodes?.find(
           (item: any) => item?.dataTags?.includes("E-waste MVP")
         );
-        actionId = dataIs?.action?.id
+        actionId = dataIs?.action?.id;
       }
 
       const result = await createEWasteUserAction({
         variables: {
-          trackId: trackingStateData.trackId,
+          trackId: trackingStateData.mvpTrackId,
           userId: loggedInUserId,
           actionId: actionId,
         },
-        refetchQueries: [GET_COMPOST_TRACK_LIST, GET_COMPOST_TRACK, GET_USER_ACTIONS],
-      })
+        refetchQueries: [
+          GET_COMPOST_TRACK_LIST,
+          GET_COMPOST_TRACK,
+          GET_USER_ACTIONS,
+        ],
+      });
       setUserActionCreated(true);
       setTrackingState({
         trackId: trackingStateData.trackId,
@@ -123,12 +138,12 @@ const EWasteActionScreen = ({ route }: Props) => {
         userActionid: result?.data?.createUserAction?.userAction?.id,
         userActionExists: true,
         userAction: result?.data?.createUserAction?.userAction,
-        mvpTrackExists: true
+        mvpTrackExists: true,
       });
 
       setCurrentUserAction(result?.data?.createUserAction?.userAction);
-    } else if (trackingStateData.userAction) {
-      setCurrentUserAction(trackingStateData.userAction);
+    } else if (trackingStateData.eWasteUserAction) {
+      setCurrentUserAction(trackingStateData.eWasteUserAction);
     }
   };
 
@@ -164,7 +179,7 @@ const EWasteActionScreen = ({ route }: Props) => {
               height: 400,
               cropping: false,
               exif: true,
-              mediaType: 'photo',
+              mediaType: "photo",
             });
             setDataForImage(image, locationData);
           } catch (error) {
@@ -205,10 +220,10 @@ const EWasteActionScreen = ({ route }: Props) => {
   const generateRNFile = (uri: any, name: any) => {
     return uri
       ? new ReactNativeFile({
-        uri,
-        type: mime.lookup(uri) || "image",
-        name,
-      })
+          uri,
+          type: mime.lookup(uri) || "image",
+          name,
+        })
       : null;
   };
 
@@ -218,7 +233,7 @@ const EWasteActionScreen = ({ route }: Props) => {
       let location = locationData || null;
       let latitude, longitude;
       latitude = location?.coordinates[0] || null;
-      longitude=location?.coordinates[1] || null;
+      longitude = location?.coordinates[1] || null;
       const files = generateRNFile(result?.sourceURL, `picture-${Date.now()}`);
       navigation.navigate("ImageUploadScreen", {
         userAction: currentUserAction,
@@ -243,21 +258,21 @@ const EWasteActionScreen = ({ route }: Props) => {
       event: "clicked_faq_ewaste",
       userId: loggedInUserId,
     });
-    if (!url.startsWith('http://') && !url.startsWith('https://')) {
-      url = 'http://' + url;
+    if (!url.startsWith("http://") && !url.startsWith("https://")) {
+      url = "http://" + url;
     }
-    navigation.navigate("WebViewEWaste", { url })
+    navigation.navigate("WebViewEWaste", { url });
   };
   return (
     <EWasteSteps
       headerstyle={{ marginTop: Platform.OS === "ios" ? "15%" : "13%" }}
       onBackPress={() => {
-        if(route?.params?.onboardingFlow && userActionCreated){
+        if (route?.params?.onboardingFlow && userActionCreated) {
           navigation.reset({
             index: 0,
             routes: [{ name: "CompostRoot" }],
-        })
-        }else{
+          });
+        } else {
           navigation.goBack();
         }
       }}

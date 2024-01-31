@@ -98,6 +98,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const { getUserImpacts } = useImpacts();
   const isCompostTrackExist = useRecoilValue(compostTrackExist);
   const setTrackingState = useSetRecoilState(trackingState);
+  const { tryShowCompostTooltip, tryHideCompostTooltip } = useUserSettings();
 
   useScrollToTop(scrollRef);
   const [createCompostUserActionWeek] = useMutation(
@@ -158,9 +159,9 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     if (isFocused && !global.onBoardingNotification) {
-      //tryShowCompostTooltip();
+      tryShowCompostTooltip();
     } else {
-      //tryHideCompostTooltip();
+      tryHideCompostTooltip();
     }
   }, [isFocused]);
 
@@ -256,11 +257,11 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       }
 
       if (isFocused) {
-        //tryShowCompostTooltip();
+        tryShowCompostTooltip();
       }
     } else {
       if (isFocused) {
-        //tryShowCompostTooltip();
+        tryShowCompostTooltip();
       }
     }
   };
@@ -294,7 +295,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     } catch (error) {}
 
     if (isFocused) {
-      //tryShowCompostTooltip();
+      tryShowCompostTooltip();
     }
   };
 
@@ -647,6 +648,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       );
       let currentDate = new Date();
       const timeDifferenceMs =
+
         currentDate.getTime() - lastActionWeekDate.getTime();
       const daysDifference = Math.floor(
         timeDifferenceMs / (1000 * 60 * 60 * 24)
@@ -741,11 +743,11 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
 
   const handleEWasteAction = () => {
         setTrackingState({
-      trackId: mvpTrackData?.tracks?.nodes[0]?.id,
-      actionId: ewasteAction?.actionId,
-      userActionid: eWasteUserAction?.id,
-      userActionExists: eWasteUserActionExist,
-      userAction: eWasteUserAction,
+      mvpTrackId: mvpTrackData?.tracks?.nodes[0]?.id,
+      eWasteActionId: ewasteAction?.actionId,
+      eWasteUserActionid: eWasteUserAction?.id,
+      eWasteUserAction: eWasteUserAction,
+      eWasteUserActionExists: eWasteUserActionExist,
       mvpTrackExists: mvpTrackExists
     });
 
