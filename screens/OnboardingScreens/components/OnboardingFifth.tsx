@@ -5,7 +5,7 @@ import { OnboardingBackground } from "./OnboardingBackground";
 import PrimaryButton from "components/PrimaryButton";
 import { ScrollView } from "react-native-gesture-handler";
 import useScreenHeight from "components/UserscreenHeight";
-import DiamondSVG from "../../../assets/svg/diamond.svg";
+import DiamondCircleSVG from "../../../assets/svg/DiamondCircle.svg";
 
 import Colors from "constants/Colors";
 import { StyleSheet, Platform } from "react-native";
@@ -57,7 +57,7 @@ const OnboardingFifth: React.FC<Props> = ({
           style={styles.item}
         >
           <View style={styles.itemIcon}>
-            <DiamondSVG />
+            <DiamondCircleSVG />
           </View>
           <View style={styles.description}>
             <Text
@@ -71,7 +71,7 @@ const OnboardingFifth: React.FC<Props> = ({
           style={styles.item}
         >
           <View style={styles.itemIcon}>
-            <DiamondSVG />
+            <DiamondCircleSVG />
           </View>
           <View style={styles.description}>
             <Text
@@ -85,7 +85,7 @@ const OnboardingFifth: React.FC<Props> = ({
           style={styles.item}
         >
           <View style={styles.itemIcon}>
-            <DiamondSVG />
+            <DiamondCircleSVG />
           </View>
           <View style={styles.description}>
             <Text
