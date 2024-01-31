@@ -234,7 +234,7 @@ const EWasteActionScreen = ({ route }: Props) => {
       let latitude, longitude;
       latitude = location?.coordinates[0] || null;
       longitude = location?.coordinates[1] || null;
-      const files = generateRNFile(result?.sourceURL, `picture-${Date.now()}`);
+      const files = generateRNFile(Platform?.OS==="android"?result?.path:result?.sourceURL, `picture-${Date.now()}`);
       navigation.navigate("ImageUploadScreen", {
         userAction: currentUserAction,
         params: result,
