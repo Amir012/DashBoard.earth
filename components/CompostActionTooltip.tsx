@@ -82,22 +82,22 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose, step }) => {
             <TrackingAction
               onPressAction={() => {}}
               titleText={
-                LanguageTranslation("TRACK_COMPOST_BUTTON", LanguageData) ||
+                LanguageTranslation("TRACK_COMPOST_BUTTON", language) ||
                 "Compost"
               }
               descriptionText={
-                LanguageTranslation("TRACK_COMPOST_SPROUT", LanguageData) ||
+                LanguageTranslation("TRACK_COMPOST_SPROUT", language) ||
                 "+1 sprout"
               }
             />
             <TrackingAction
               onPressAction={() => {}}
               titleText={
-                LanguageTranslation("TRACK_EWASTE_BUTTON", LanguageData) ||
+                LanguageTranslation("TRACK_EWASTE_BUTTON", language) ||
                 "Recycle e-waste"
               }
               descriptionText={
-                LanguageTranslation("TRACK_EWASTE_SPROUTS", LanguageData) ||
+                LanguageTranslation("TRACK_EWASTE_SPROUTS", language) ||
                 "Completed!"
               }
             />
@@ -114,7 +114,7 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose, step }) => {
               }
               body={
                 LanguageTranslation("TOOLTIP_SPROUTS_BODY", language) ||
-                "For every positive climate action you track in the app you’ll earn sprouts. One sprout is one entry in our weekly giveaway!"
+                "For every positive climate action you track in the app you'll earn sprouts. One sprout is one entry in our weekly giveaway!"
               }
               buttonText={
                 LanguageTranslation("TOOLTIP_SPROUTS_CTA", language) || "Next"
@@ -136,7 +136,7 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose, step }) => {
               }
               body={
                 LanguageTranslation("LOG_COMPOST_TOOLTIP_BODY", language) ||
-                "Watch your impact grow and earn a sprout every time you compost. New to composting? We’ll help you get started."
+                "Watch your impact grow and earn a sprout every time you compost. New to composting? We'll help you get started."
               }
               buttonText={
                 LanguageTranslation("LOG_COMPOST_TOOLTIP_CTA", language) || "Next"
@@ -177,11 +177,11 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose, step }) => {
             <TrackTooltip
               title={
                 LanguageTranslation("TOOLTIP_COMPOST1_HEADER", language) ||
-                "It’s easy to log your compost!"
+                "It's easy to log your compost!"
               }
               body={
                 LanguageTranslation("TOOLTIP_COMPOST1_BODY", language) ||
-                "Every day, tap this button if you’ve kept your food scraps out of the trash, used your green bin, or dropped off your scraps for composting."
+                "Every day, tap this button if you've kept your food scraps out of the trash, used your green bin, or dropped off your scraps for composting."
               }
               buttonText={
                 LanguageTranslation("TOOLTIP_COMPOST1_CTA", language) || "Next"
