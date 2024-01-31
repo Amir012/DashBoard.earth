@@ -882,7 +882,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
           language
         )}
         streakText={LanguageTranslation("MVP_STREAK_COUNTER", language)}
-        rewardText={LanguageTranslation("REWARDS_SHEET_POINT_EARNED", language)}
+        rewardText={LanguageTranslation(EWasteActionCompletion?"EWASTE_SPROUT_VALUE":"COMPOST_SPROUT_VALUE", language)}
         eWasteCompleteion={EWasteActionCompletion}
       />
       <LogoutModal
