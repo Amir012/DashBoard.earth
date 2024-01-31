@@ -15,6 +15,7 @@ import { useActionSheet } from "@expo/react-native-action-sheet";
 import { useMutation } from "@apollo/client";
 import * as mime from "react-native-mime-types";
 import { ReactNativeFile } from "apollo-upload-client";
+import * as ImageManipulator from "expo-image-manipulator";
 import {
   CREATE_COMPOST_USER_ACTION,
   GET_COMPOST_TRACK,
@@ -39,7 +40,7 @@ const EWasteActionScreen = ({ route }: Props) => {
   const [currentUserAction, setCurrentUserAction] = useState();
   const trackingStateData = useRecoilValue(trackingState);
   const setTrackingState = useSetRecoilState(trackingState);
-
+  const [EWasteLoading, setEWasteLoading] = useState(false);
   const [createUserMembershipForComposttrack] =
     useMutation(ADD_USER_TO_PROGRAM);
   const [createEWasteUserAction] = useMutation(CREATE_COMPOST_USER_ACTION, {
@@ -52,8 +53,10 @@ const EWasteActionScreen = ({ route }: Props) => {
 
   useEffect(() => {
     if (!trackingStateData?.mvpTrackExists) {
+      setEWasteLoading(true);
       createTrackMembership(compostTrack?.tracks?.nodes[0]?.id);
     } else if (trackingStateData?.mvpTrackExists && !userActionCreated) {
+      setEWasteLoading(true);
       createUserAction();
     }
   }, [trackingStateData]);
@@ -100,6 +103,7 @@ const EWasteActionScreen = ({ route }: Props) => {
     });
 
     setCurrentUserAction(result?.data?.createUserAction?.userAction);
+    setEWasteLoading(false);
   };
 
   const createUserAction = async () => {
@@ -140,9 +144,10 @@ const EWasteActionScreen = ({ route }: Props) => {
         userAction: result?.data?.createUserAction?.userAction,
         mvpTrackExists: true,
       });
-
+      setEWasteLoading(false);
       setCurrentUserAction(result?.data?.createUserAction?.userAction);
     } else if (trackingStateData.eWasteUserAction) {
+      setEWasteLoading(false);
       setCurrentUserAction(trackingStateData.eWasteUserAction);
     }
   };
@@ -181,7 +186,7 @@ const EWasteActionScreen = ({ route }: Props) => {
               exif: true,
               mediaType: "photo",
             });
-            setDataForImage(image, locationData);
+            setDataForImage(image, "Library", locationData);
           } catch (error) {
             if (error?.code === "E_PICKER_CANCELLED") {
               setLoading(false);
@@ -201,7 +206,7 @@ const EWasteActionScreen = ({ route }: Props) => {
               cropping: false,
               includeExif: true,
             });
-            setDataForImage(image, locationData);
+            setDataForImage(image, "Camera", locationData);
           } catch (error) {
             if (error?.code === "E_PICKER_CANCELLED") {
               setLoading(false);
@@ -227,14 +232,49 @@ const EWasteActionScreen = ({ route }: Props) => {
       : null;
   };
 
-  const setDataForImage = async (result: any, locationData: any) => {
-    setLoading(false);
+  const setDataForImage = async (
+    result: any,
+    comingFrom: any,
+    locationData: any
+  ) => {
+
     if (result) {
       let location = locationData || null;
       let latitude, longitude;
       latitude = location?.coordinates[0] || null;
       longitude = location?.coordinates[1] || null;
-      const files = generateRNFile(Platform?.OS==="android"?result?.path:result?.sourceURL, `picture-${Date.now()}`);
+      let manip;
+      if (result?.height <= result?.width) {
+        let uri = result?.path;
+        if (comingFrom === "Camera") {
+          manip = await ImageManipulator.manipulateAsync(uri, [
+            { resize: { width: 1000,height: 1000 } },
+          ]);
+        } else if (comingFrom === "Library") {
+          if (Platform?.OS === "ios") {
+            uri = result?.sourceURL;
+          }
+          manip = await ImageManipulator.manipulateAsync(uri, [
+            { resize: { width: 1000,height: 1000 } },
+          ]);
+        }
+      } else {
+        let uri = result?.path;
+        if (comingFrom === "Camera") {
+          manip = await ImageManipulator.manipulateAsync(uri, [
+            { resize: { height: 1000,width:1000 } },
+          ]);
+        } else if (comingFrom === "Library") {
+          if (Platform?.OS === "ios") {
+            uri = result?.sourceURL;
+          }
+          manip = await ImageManipulator.manipulateAsync(uri, [
+            { resize: { height: 1000 ,width:1000} },
+          ]);
+        }
+      }
+
+      const files = generateRNFile(manip?.uri, `picture-${Date.now()}`);
       navigation.navigate("ImageUploadScreen", {
         userAction: currentUserAction,
         params: result,
@@ -244,6 +284,7 @@ const EWasteActionScreen = ({ route }: Props) => {
           coordinates: [latitude, longitude],
         },
       });
+      setLoading(false);
     }
   };
   const openFullScreenMap = () => {
@@ -276,6 +317,7 @@ const EWasteActionScreen = ({ route }: Props) => {
           navigation.goBack();
         }
       }}
+      EWasteLoading={EWasteLoading}
       loading={loading}
       headerText={LanguageTranslation("EWASTE_HEADER", language)}
       step1Title={LanguageTranslation("EWASTE_STEP_1", language)}

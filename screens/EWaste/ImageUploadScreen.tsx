@@ -77,7 +77,7 @@ const ImageUploadScreen = ({ route }: props) => {
         navigation.goBack();
       }}
       loading={loading}
-      imageSource={{ uri: route?.params?.params?.path }}
+      imageSource={{ uri: route?.params?.file?.uri }}
       buttonText={LanguageTranslation("EWASTE_PHOTO_UPLOAD_CTA", language)}
       descriptionText={LanguageTranslation(
         "EWASTE_PHOTO_UPLOAD_BODY",

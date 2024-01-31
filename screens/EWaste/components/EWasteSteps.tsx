@@ -11,6 +11,7 @@ import Colors from "constants/Colors";
 import Button from "components/Button";
 import CustomHeader from "screens/Compost/Component/HeaderComponent";
 import LoadingButton from "components/LoadinButton";
+import { ActivityIndicator } from "react-native-paper";
 interface Props {
   onBackPress: any;
   headerText: string;
@@ -27,6 +28,7 @@ interface Props {
   loading?:boolean;
   OnMapPress?: () => void;
   OnLinkPress?: (url: string) => void;
+  EWasteLoading?:boolean
 }
 
 const EWasteSteps = ({
@@ -45,46 +47,61 @@ const EWasteSteps = ({
   ButtonOnpress,
   OnMapPress,
   OnLinkPress,
+  EWasteLoading
 }: Props) => {
   return (
     <View style={styles.container}>
-      <CustomHeader headerStyle={headerstyle} onBackPress={onBackPress} />
-      <ScrollView
-        style={{ flexGrow: 1, marginBottom: 100 }}
-        bounces={false}
-        showsVerticalScrollIndicator={false}
-      >
-        <View style={styles.header}>
-          <Text style={styles.headerText} numberOfLines={2}>{headerText}</Text>
-        </View>
-        <View style={styles.step1}>
-          <StepCard
-            cardTitle={step1Title}
-            headerTitle={step1HeaderTitle}
-            MarkDownText={step1Body}
-            OnMapPress={OnMapPress}
-            map={true}
-            OnLinkPress={OnLinkPress}
+    {EWasteLoading ? (
+      <ActivityIndicator
+        color={Colors.boldGreenGround}
+        size="small"
+        style={{ flex: 1 }}
+      />
+    ) : (
+      <>
+        <CustomHeader headerStyle={headerstyle} onBackPress={onBackPress} />
+        <ScrollView
+          style={{ flexGrow: 1, marginBottom: 100 }}
+          bounces={false}
+          showsVerticalScrollIndicator={false}
+        >
+          <View style={styles.header}>
+            <Text style={styles.headerText} numberOfLines={2}>
+              {headerText}
+            </Text>
+          </View>
+          <View style={styles.step1}>
+            <StepCard
+              cardTitle={step1Title}
+              headerTitle={step1HeaderTitle}
+              MarkDownText={step1Body}
+              OnMapPress={OnMapPress}
+              map={true}
+              OnLinkPress={OnLinkPress}
+            />
+          </View>
+          <View style={styles.step2}>
+            <StepCard cardTitle={step2Title} headerTitle={step2HeaderTitle} />
+          </View>
+          <View style={styles.step3}>
+            <StepCard cardTitle={step3Title} headerTitle={step3HeaderTitle} />
+          </View>
+        </ScrollView>
+        {loading ? (
+          <LoadingButton containerStyle={styles.Compost_button} />
+        ) : (
+          <Button
+            style={[styles.Compost_button]}
+            type="primary"
+            labelStyle={styles.buttonTextCompost}
+            label={buttonText}
+            onPress={ButtonOnpress}
+            button_compost={true}
           />
-        </View>
-        <View style={styles.step2}>
-          <StepCard cardTitle={step2Title} headerTitle={step2HeaderTitle} />
-        </View>
-        <View style={styles.step3}>
-          <StepCard cardTitle={step3Title} headerTitle={step3HeaderTitle} />
-        </View>
-      </ScrollView>
-     {loading ?
-      <LoadingButton containerStyle={styles.Compost_button} />
-      : <Button
-        style={[styles.Compost_button]}
-        type="primary"
-        labelStyle={styles.buttonTextCompost}
-        label={buttonText}
-        onPress={ButtonOnpress}
-        button_compost={true}
-      />}
-    </View>
+        )}
+      </>
+    )}
+  </View>  
   );
 };
 
