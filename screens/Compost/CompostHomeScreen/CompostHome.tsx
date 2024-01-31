@@ -419,7 +419,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       });
 
       updateSprouts();
-
+      getUserNeighborhoodData();
       setMeTabModal(true);
       handleItemClick(0);
       updateImpact();
