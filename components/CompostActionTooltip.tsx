@@ -13,17 +13,19 @@ export enum TooltipStep {
   SPROUTS = "sprouts",
   COMPOST = "compost",
   E_WASTE = "e-waste",
+  COMPOST_ONBOARDING = "compost_onboarding",
 }
 
 interface Props {
   onTooltipClose: () => void;
+  step: TooltipStep;
 }
 
-const CompostActionTooltip: FC<Props> = ({ onTooltipClose }) => {
+const CompostActionTooltip: FC<Props> = ({ onTooltipClose, step }) => {
   const insets = useSafeAreaInsets();
   const isScreenHeightLessThan700 = useScreenHeight();
   const language = useRecoilValue(LanguageData);
-  const [currentStep, setCurrentStep] = useState<TooltipStep>(TooltipStep.SPROUTS);
+  const [currentStep, setCurrentStep] = useState<TooltipStep>(step);
 
   const onCloseSprotsTooltip = () => {
     setCurrentStep(TooltipStep.COMPOST);
@@ -34,6 +36,10 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose }) => {
   }
 
   const onCloseEWasteTooltip = () => {
+    onTooltipClose();
+  }
+
+  const onCloseCompostOnboardingTooltip = () => {
     onTooltipClose();
   }
 
@@ -159,6 +165,29 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose }) => {
               }
               onClose={onCloseEWasteTooltip}
               arrowPosition={TooltipArrowPosition.RIGHT}
+            />
+          </View>
+        )}
+
+
+        {currentStep === TooltipStep.COMPOST_ONBOARDING && (
+          <View
+            style={styles.tooltipCompost}
+          >
+            <TrackTooltip
+              title={
+                LanguageTranslation("TOOLTIP_COMPOST1_HEADER", language) ||
+                "It’s easy to log your compost!"
+              }
+              body={
+                LanguageTranslation("TOOLTIP_COMPOST1_BODY", language) ||
+                "Every day, tap this button if you’ve kept your food scraps out of the trash, used your green bin, or dropped off your scraps for composting."
+              }
+              buttonText={
+                LanguageTranslation("TOOLTIP_COMPOST1_CTA", language) || "Next"
+              }
+              onClose={onCloseCompostOnboardingTooltip}
+              arrowPosition={TooltipArrowPosition.LEFT}
             />
           </View>
         )}

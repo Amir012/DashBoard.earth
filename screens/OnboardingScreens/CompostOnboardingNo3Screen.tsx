@@ -18,6 +18,8 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import Colors from "constants/Colors";
 import { remoteConfigService } from "services/remoteConfig";
 import setFirebaseVersionAndUserProfile from "./components/FirebaseTesting";
+import { TooltipStep } from "components/CompostActionTooltip";
+import { useUserSettings } from "context/UserProvider";
 
 interface Props {
   navigation: any;
@@ -30,6 +32,7 @@ const CompostOnboardingNo3Screen: React.FC<Props> = ({ navigation }) => {
   const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
   const compostTrack = useRecoilValue(compostTrackData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
+  const { requestShowTooltip } = useUserSettings();
 
   const onBackPress = () => {
     navigation.goBack();
@@ -81,6 +84,8 @@ const CompostOnboardingNo3Screen: React.FC<Props> = ({ navigation }) => {
         screen: "Track",
       });
     });
+
+    requestShowTooltip(TooltipStep.COMPOST_ONBOARDING);
   };
 
   return (
@@ -106,3 +111,7 @@ const CompostOnboardingNo3Screen: React.FC<Props> = ({ navigation }) => {
 };
 
 export default CompostOnboardingNo3Screen;
+function requestShowTooltip(COMPOST_ONBOARDING: TooltipStep) {
+  throw new Error("Function not implemented.");
+}
+
