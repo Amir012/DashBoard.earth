@@ -21,7 +21,7 @@ const CompostOnboardingForkScreen: React.FC<Props> = ({ navigation }) => {
 
   const onNavigateYes = () => {
     analyticsService.track({
-      event: "MVP_yes_flow_arrow_1_clicked",
+      event: "MVP_question_screen_yes_clicked",
       userId: loggedInUserId,
     });
     navigation.navigate("CompostOnboardingYes1Screen");
@@ -29,11 +29,19 @@ const CompostOnboardingForkScreen: React.FC<Props> = ({ navigation }) => {
 
   const onNavigateNo = () => {
     analyticsService.track({
-      event: "MVP_no_flow_arrow_1_clicked",
+      event: "MVP_question_screen_no_clicked",
       userId: loggedInUserId,
     });
     navigation.navigate("CompostOnboardingNo1Screen");
   };
+
+  const onNavigateNotSure = () => {
+    analyticsService.track({
+      event: "MVP_question_screen_sometimes_clicked",
+      userId: loggedInUserId,
+    });
+    navigation.navigate("CompostOnboardingNo1Screen");
+  }
 
   return (
     <SafeAreaView
@@ -49,7 +57,7 @@ const CompostOnboardingForkScreen: React.FC<Props> = ({ navigation }) => {
         notSureButtonText={LanguageTranslation("FORK_ANSWER_3", language)}
         onYesPress={onNavigateYes}
         onNoButtonPress={onNavigateNo}
-        onNoSurePress={onNavigateNo}
+        onNoSurePress={onNavigateNotSure}
         headerProgress={Progress.firstStep}
         headerImageSource={require("../../assets/images/Fork_Image.png")}
       />

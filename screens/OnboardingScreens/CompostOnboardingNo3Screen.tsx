@@ -119,6 +119,33 @@ const CompostOnboardingNo3Screen: React.FC<Props> = ({ navigation }) => {
     requestShowTooltip(TooltipStep.COMPOST_ONBOARDING);
   };
 
+  const onText1Press = (expanded: boolean) => {
+    if (expanded) {
+      analyticsService.track({
+        event: "MVP_no_flow_get_started_1_expanded",
+        userId: loggedInUserId,
+      });
+    }
+  }
+
+  const onText2Press = (expanded: boolean) => {
+    if (expanded) {
+      analyticsService.track({
+        event: "MVP_no_flow_get_started_2_expanded",
+        userId: loggedInUserId,
+      });
+    }
+  }
+
+  const onText3Press = (expanded: boolean) => {
+    if (expanded) {
+      analyticsService.track({
+        event: "# MVP_no_flow_get_started_3_expanded",
+        userId: loggedInUserId,
+      });
+    }
+  }
+
   return (
     <SafeAreaView
       style={{ flex: 1, backgroundColor: Colors.white }}
@@ -136,6 +163,9 @@ const CompostOnboardingNo3Screen: React.FC<Props> = ({ navigation }) => {
         answerText2={LanguageTranslation("ONBOARDING_NO_3_ANSWER_2", language)}
         answer3Text={LanguageTranslation("ONBOARDING_NO_3_ANSWER_3", language)}
         headerProgress={Progress.fourthStep}
+        onText1Press={onText1Press}
+        onText2Press={onText2Press}
+        onText3Press={onText3Press}
       />
     </SafeAreaView>
   );

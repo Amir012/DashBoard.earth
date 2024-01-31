@@ -6,8 +6,9 @@ import useScreenHeight from "./UserscreenHeight";
 import TrackTooltip, { TooltipArrowPosition } from "./TrackTooltip";
 import { LanguageTranslation } from "utils/LanguageData";
 import { useRecoilValue } from "recoil";
-import { LanguageData } from "services/state";
+import { LanguageData, LoggedInUserId } from "services/state";
 import Typography from "constants/Typography";
+import { analyticsService } from "services/analytics";
 
 export enum TooltipStep {
   SPROUTS = "sprouts",
@@ -26,16 +27,29 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose, step }) => {
   const isScreenHeightLessThan700 = useScreenHeight();
   const language = useRecoilValue(LanguageData);
   const [currentStep, setCurrentStep] = useState<TooltipStep>(step);
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
 
   const onCloseSprotsTooltip = () => {
+    analyticsService.track({
+      event: "clicked_tooltip_1",
+      userId: loggedInUserId,
+    });
     setCurrentStep(TooltipStep.COMPOST);
   }
 
   const onCloseCompostTooltip = () => {
+    analyticsService.track({
+      event: "clicked_tooltip_2",
+      userId: loggedInUserId,
+    });
     setCurrentStep(TooltipStep.E_WASTE);
   }
 
   const onCloseEWasteTooltip = () => {
+    analyticsService.track({
+      event: "clicked_tooltip_3",
+      userId: loggedInUserId,
+    });
     onTooltipClose();
   }
 
