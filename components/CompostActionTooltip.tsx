@@ -169,7 +169,6 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose, step }) => {
           </View>
         )}
 
-
         {currentStep === TooltipStep.COMPOST_ONBOARDING && (
           <View
             style={styles.tooltipCompost}

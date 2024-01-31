@@ -741,7 +741,21 @@ export const GET_LANGUAGE_VARIABLES = gql`
 
 export const GET_USER_ACTIONS = gql`
   query GetUserActions($userId: UUID!, $trackId: UUID!) {
-    userActions(condition: { trackId: $trackId, userId: $userId }) {
+    userActionWeeks(
+      condition: { userId: $userId, trackId: $trackId }
+      orderBy: UPDATED_AT_DESC
+    ) {
+      nodes {
+        id
+        actionWeeks
+        lastActionCompletionWeek
+        action {
+          name
+          id
+        }
+      }
+    }
+    userActions(condition: { trackId: $trackId, userId: $userId } orderBy: UPDATED_AT_DESC) {
       totalCount
       nodes {
         id

@@ -8,6 +8,7 @@ import {
   LanguageData,
   LoggedInUserEmail,
   LoggedInUserId,
+  trackingState,
 } from "services/state";
 import { ADD_USER_TO_PROGRAM, GET_USER_JOINED_TRACKS } from "modules/Program";
 import { storageService } from "services/storage";
@@ -19,6 +20,10 @@ import { remoteConfigService } from "services/remoteConfig";
 import setFirebaseVersionAndUserProfile from "./components/FirebaseTesting";
 import { useUserSettings } from "context/UserProvider";
 import { TooltipStep } from "components/CompostActionTooltip";
+import { CREATE_COMPOST_USER_ACTION, GET_COMPOST_ACTION_COMPLETEION_COUNT, GET_COMPOST_TRACK_LIST } from "modules/Actions";
+import {
+  GET_USER_ACTION_WEEK_IMPACT,
+} from "modules/Objects";
 
 interface Props {
   navigation: any;
@@ -32,26 +37,51 @@ const CompostOnboardingYes2Screen: React.FC<Props> = ({ navigation }) => {
   const compostTrack = useRecoilValue(compostTrackData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const { requestShowTooltip } = useUserSettings();
+  const trackingStateData = useRecoilValue(trackingState);
+
+  const [createUserMembershipForComposttrack] = useMutation(ADD_USER_TO_PROGRAM);
+  const [createCompostUserAction] = useMutation(CREATE_COMPOST_USER_ACTION);
 
   const onBackPress = () => {
     navigation.goBack();
   };
 
-  const onNavigateNext = () => {
+  const createUserAction = async (trackId: any, actionId: any) => {
+    await createCompostUserAction({
+      variables: {
+        trackId: trackId,
+        userId: loggedInUserId,
+        actionId: actionId,
+      },
+      refetchQueries: [
+        GET_COMPOST_ACTION_COMPLETEION_COUNT,
+        GET_COMPOST_TRACK_LIST,
+        GET_USER_ACTION_WEEK_IMPACT,
+      ],
+    });
+
+    setCompostTrack(true);
+    navigation.replace("CompostRoot", {
+      screen: "Track",
+    });
+  }
+
+  const onNavigateNext = async () => {
     analyticsService.track({
       event: "MVP_yes_flow_arrow_2_clicked",
       userId: loggedInUserId,
     });
 
     if (compostTrack?.tracks?.nodes?.length > 0) {
-      createTrackMembership(compostTrack?.tracks?.nodes[0]?.id);
+      if (trackingStateData?.mvpTrackExists) {
+        createUserAction(trackingStateData?.mvpTrackId, trackingStateData?.mvpCompostAction?.actionId);
+      } else {
+        createTrackMembership(compostTrack?.tracks?.nodes[0]?.id);
+      }
     } else {
       navigation.navigate("BetaSocialSignUp");
     }
   };
-
-  const [createUserMembershipForComposttrack] =
-    useMutation(ADD_USER_TO_PROGRAM);
 
   const createTrackMembership = async (trackId: any) => {
     await storageService.setCompostMVP("true");
@@ -62,12 +92,12 @@ const CompostOnboardingYes2Screen: React.FC<Props> = ({ navigation }) => {
         joinedAt: new Date(),
       },
       refetchQueries: [GET_USER_JOINED_TRACKS],
-    }).then(() => {
+    }).then((item) => {
       analyticsService.setMixpanelUserProfile({
         enrolled_in_MVP: true,
       });
       if (loggedInUserId) {
-        setFirebaseVersionAndUserProfile(loggedInUserId,secondExperiment);
+        setFirebaseVersionAndUserProfile(loggedInUserId, secondExperiment);
         analyticsService.setCioUserProfile(loggedInUserId, {
           enrolled_in_MVP: true,
           email: loggedInUserEmail,
@@ -77,10 +107,12 @@ const CompostOnboardingYes2Screen: React.FC<Props> = ({ navigation }) => {
           userId: loggedInUserId,
         });
       }
-      setCompostTrack(true);
-      navigation.replace("CompostRoot", {
-        screen: "Track",
-      });
+
+      const compostAction =
+        item?.data?.createUserTrack?.userTrack?.track?.trackActions?.nodes?.find(
+          (item: any) => item?.dataTags?.includes("compost-mvp")
+        );
+      createUserAction(item?.data?.createUserTrack?.userTrack?.track?.id, compostAction?.action?.id);
     });
 
     requestShowTooltip(TooltipStep.COMPOST_ONBOARDING);

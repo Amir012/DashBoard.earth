@@ -146,7 +146,11 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     ewasteAction,
     eWasteUserActionExist,
     eWasteUserAction,
-    mvpTrackExists
+    mvpTrackExists,
+    compostUserAction,
+    compostUserActionExist,
+    compostUserActionWeek,
+    mvpCompostAction
   } = useTrackActions();
 
   useEffect(() => {
@@ -292,7 +296,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const notificationPrompt = async () => {
     try {
       checkPushPermission();
-    } catch (error) {}
+    } catch (error) { }
 
     if (isFocused) {
       tryShowTrackingTooltip();
@@ -411,7 +415,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       event: "clicked_compost_action",
       userId: loggedInUserId,
     });
-    if (isCompostTrackExist) {
+    if (compostUserActionExist) {
       await createAndUpdateCompostAction();
       analyticsService.track({
         event: "MVP_homescreen_log_action_clicked",
@@ -427,6 +431,12 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       getUserImpacts();
       callCompostTrack();
     } else {
+      setTrackingState({
+        mvpTrackId: mvpTrackData?.tracks?.nodes[0]?.id,
+        mvpCompostAction: mvpCompostAction,
+        compostUserAction: compostUserAction,
+        mvpTrackExists: mvpTrackExists
+      });
       navigation.navigate("CompostOnboardingForkScreen");
     }
   };
@@ -549,7 +559,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     const tracksCount = mvpTrackData?.tracks?.nodes?.length ?? 0;
     if (tracksCount > 0) {
       let currentDate = moment(new Date()).startOf("day");
-      const firstTrack =  mvpTrackData?.tracks?.nodes?.[0];
+      const firstTrack = mvpTrackData?.tracks?.nodes?.[0];
       const firstTrackAction = firstTrack?.trackActions?.nodes?.[0];
       const firstTrackActionUserAction =
         firstTrackAction?.action?.userActions?.nodes?.[0];
@@ -594,25 +604,10 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   }
 
   const createAndUpdateCompostAction = async () => {
-    const trackAction = mvpTrackData?.tracks?.nodes[0]?.trackActions?.nodes[0];
-    const createActionResult = await createCompostUserAction({
-      variables: {
-        trackId: mvpTrackData?.tracks?.nodes[0]?.id,
-        userId: loggedInUserId,
-        actionId: trackAction?.actionId,
-      },
-      refetchQueries: [
-        {
-          query: GET_COMPOST_ACTION_COMPLETEION_COUNT,
-          GET_COMPOST_TRACK_LIST,
-          GET_USER_ACTION_WEEK_IMPACT,
-        },
-      ],
-    });
     getCompostCount();
-    if (createActionResult?.data?.createUserAction?.userAction?.id) {
+    if (compostUserAction?.id) {
       let dateIs = moment(new Date()).format("MM/DD/YYYY");
-      if (trackAction?.action?.userActionWeeks?.nodes?.length <= 0) {
+      if (compostUserActionWeek?.length <= 0) {
         let dayIs = new Date().getDay();
         dateIs = moment(getPreviousMonday()).format("MM/DD/YYYY");
         if (dayIs == 1) {
@@ -624,7 +619,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
             userId: loggedInUserId,
             actionWeeks: 1,
             lastActionCompletionWeek: dateIs,
-            actionId: trackAction?.actionId,
+            actionId: compostUserAction?.actionId,
           },
         });
         getCompostCount();
@@ -632,8 +627,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       dateIs = moment(new Date()).format("MM/DD/YYYY");
       await updateCompostUserAction({
         variables: {
-          userActionId:
-            createActionResult?.data?.createUserAction?.userAction?.id,
+          userActionId: compostUserAction?.id,
           actionCompleteDate: dateIs,
         },
         refetchQueries: [
@@ -644,7 +638,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       });
       getCompostCount();
       let lastActionWeekDate = new Date(
-        trackAction?.action?.userActionWeeks?.nodes[0]?.lastActionCompletionWeek
+        compostUserActionWeek?.lastActionCompletionWeek
       );
       let currentDate = new Date();
       const timeDifferenceMs =
@@ -668,13 +662,12 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
         } else {
           actionWeekIs =
             parseInt(
-              trackAction?.action?.userActionWeeks?.nodes[0]?.actionWeeks
+              compostUserActionWeek?.actionWeeks
             ) + 1;
         }
         await updateCompostUserActionWeek({
           variables: {
-            userActionWeekId:
-              trackAction?.action?.userActionWeeks?.nodes[0]?.id,
+            userActionWeekId: compostUserActionWeek?.id,
             actionWeek: actionWeekIs,
             lastActionCompletionWeek: dateForMonday,
           },
@@ -736,13 +729,13 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
             });
           }
         },
-        () => {}
+        () => { }
       );
     }
   };
 
   const handleEWasteAction = () => {
-        setTrackingState({
+    setTrackingState({
       mvpTrackId: mvpTrackData?.tracks?.nodes[0]?.id,
       eWasteActionId: ewasteAction?.actionId,
       eWasteUserActionid: eWasteUserAction?.id,
@@ -886,7 +879,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
           language
         )}
         streakText={LanguageTranslation("MVP_STREAK_COUNTER", language)}
-        rewardText={LanguageTranslation(EWasteActionCompletion?"EWASTE_SPROUT_VALUE":"COMPOST_SPROUT_VALUE", language)}
+        rewardText={LanguageTranslation(EWasteActionCompletion ? "EWASTE_SPROUT_VALUE" : "COMPOST_SPROUT_VALUE", language)}
         eWasteCompleteion={EWasteActionCompletion}
       />
       <LogoutModal
