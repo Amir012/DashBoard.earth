@@ -1,9 +1,10 @@
 import React from "react";
-import { View, StyleSheet, ImageBackground, Text } from "react-native";
+import { View, StyleSheet, ImageBackground, Text, Image } from "react-native";
 import TrackingAction from "./TrackingAction";
 import useScreenHeight from "components/UserscreenHeight";
 import Colors from "constants/Colors";
 import Typography from "constants/Typography";
+import CircleImageView from "./CompleteionImageForTrack";
 
 interface Props {
   onPressCompostAction: () => void;
@@ -15,6 +16,10 @@ interface Props {
   trackingComplete?: boolean;
   EWasteComplete?: boolean;
   CompostActionHeading?: string;
+  CompostCompleteionText?:String;
+  CompostCompleteionText2?:String;
+  EWasteCompleteionText?:String;
+  EWasteCompleteionText2?:String;
 }
 
 const TrackingActions: React.FC<Props> = ({
@@ -27,6 +32,10 @@ const TrackingActions: React.FC<Props> = ({
   trackingComplete,
   EWasteComplete,
   CompostActionHeading,
+  CompostCompleteionText,
+  CompostCompleteionText2,
+  EWasteCompleteionText,
+  EWasteCompleteionText2,
 }) => {
   const isScreenHeightLessThan700 = useScreenHeight();
   return (
@@ -42,10 +51,10 @@ const TrackingActions: React.FC<Props> = ({
       </Text>
       <View style={styles.container}>
         {trackingComplete ? (
-          <ImageBackground
-            source={require("../../../../assets/images/PostCompostCircle.png")}
-            style={styles.circleImage}
-          />
+          <CircleImageView
+          completionHeading={CompostCompleteionText}
+          completionText={CompostCompleteionText2}
+        />
         ) : (
           <TrackingAction
             onPressAction={onPressCompostAction}
@@ -54,10 +63,10 @@ const TrackingActions: React.FC<Props> = ({
           />
         )}
         {EWasteComplete ? (
-          <ImageBackground
-            source={require("../../../../assets/images/PostEWaste.png")}
-            style={styles.circleImage}
-          />
+           <CircleImageView
+           completionHeading={EWasteCompleteionText}
+           completionText={EWasteCompleteionText2}
+         />
         ) : (
           <TrackingAction
             onPressAction={onPressEWasteAction}

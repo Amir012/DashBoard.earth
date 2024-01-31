@@ -34,6 +34,11 @@ export default {
     fontFamily: "gilroy-medium",
     lineHeight: 10.4,
   },
+  gilroy_medium_9_12:{
+    fontSize: 9.85,
+    fontFamily: "gilroy-medium",
+    lineHeight: 12.81,
+  },
   giloryBold_15_line16: {
     fontSize: 15,
     fontFamily: "gilroy-bold",
