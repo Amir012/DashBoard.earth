@@ -67,13 +67,13 @@ const Fork: React.FC<Props> = ({
               <ChoiceButton onPress={onYesPress} titleText={yesButtonText} />
             </View>
           </View>
-          <View style={{ flexDirection: "row", paddingTop: 20 }}>
+        </View>
+        <View style={{ width:'100%',flexDirection: "row"}}>
             <ChoiceButton
               onPress={onNoSurePress}
               titleText={notSureButtonText}
             />
           </View>
-        </View>
       </ScrollView>
     </View>
   );
