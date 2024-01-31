@@ -31,9 +31,9 @@ interface Props {
   answerText2?: string;
   list3Text: string;
   answer3Text?: string;
-  onText1Press?: () => void;
-  onText2Press?: () => void;
-  onText3Press?: () => void;
+  onText1Press?: (text1: boolean) => void;
+  onText2Press?: (text2: boolean) => void;
+  onText3Press?: (text3: boolean) => void;
 }
 
 const ForkLast: React.FC<Props> = ({
@@ -80,17 +80,17 @@ const ForkLast: React.FC<Props> = ({
   }, [text1, text2, text3]);
   
   const handleText1 = () => {
-    onText1Press?.();
+    onText1Press?.(text1);
     setText1(!text1);
   };
 
   const handleText2 = () => {
-    onText2Press?.();
+    onText2Press?.(text2);
     setText2(!text2);
   };
 
   const handleText3 = () => {
-    onText3Press?.();
+    onText3Press?.(text3);
     setText3(!text3);
   };
 

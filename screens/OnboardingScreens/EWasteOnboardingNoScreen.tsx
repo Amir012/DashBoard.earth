@@ -4,6 +4,7 @@ import { useRecoilValue } from "recoil";
 import { LanguageData, LoggedInUserId } from "services/state";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Colors } from "react-native-paper";
+import { analyticsService } from "services/analytics";
 
 interface Props {
   navigation: any;
@@ -11,12 +12,17 @@ interface Props {
 
 const EWasteOnboardingNoScreen: React.FC<Props> = ({ navigation }) => {
   const language = useRecoilValue(LanguageData);
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
 
   const onBackPress = () => {
     navigation.goBack();
   };
 
   const onNavigateNext = () => {
+    analyticsService.track({
+      event: "clicked_next_ewaste_LAonboarding",
+      userId: loggedInUserId,
+    });
     navigation.replace("CompostRoot", {
       screen: "Track",
     });

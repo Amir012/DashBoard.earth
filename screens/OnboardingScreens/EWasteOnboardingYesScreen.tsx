@@ -1,9 +1,10 @@
 import { LanguageTranslation } from "utils/LanguageData";
 import ForkNext from "../Compost/Component/ForkNext";
 import { useRecoilValue } from "recoil";
-import { LanguageData } from "services/state";
+import { LanguageData, LoggedInUserId } from "services/state";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Colors } from "react-native-paper";
+import { analyticsService } from "services/analytics";
 
 interface Props {
   navigation: any;
@@ -11,12 +12,18 @@ interface Props {
 
 const EWasteOnboardingYesScreen: React.FC<Props> = ({ navigation }) => {
   const language = useRecoilValue(LanguageData);
+  const loggedInUserId = useRecoilValue(LoggedInUserId);
 
   const onBackPress = () => {
     navigation.goBack();
   };
 
   const onNavigateNext = () => {
+    analyticsService.track({
+      event: "clicked_next_ewaste_LAonboarding",
+      userId: loggedInUserId,
+    });
+
     navigation.navigate("EWasteActionScreen", {onboardingFlow: true});
   };
 

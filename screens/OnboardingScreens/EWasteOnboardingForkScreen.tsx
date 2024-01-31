@@ -19,7 +19,7 @@ const EWasteOnboardingForkScreen: React.FC<Props> = ({ navigation }) => {
 
   const onNavigateYes = () => {
     analyticsService.track({
-      event: "clicked_next_ewaste_LAonboarding",
+      event: "clicked_ewaste_fork_yes",
       userId: loggedInUserId,
     });
     
@@ -27,6 +27,10 @@ const EWasteOnboardingForkScreen: React.FC<Props> = ({ navigation }) => {
   };
 
   const onNavigateNo = () => {
+    analyticsService.track({
+      event: "clicked_ewaste_fork_no",
+      userId: loggedInUserId,
+    });
     navigation.navigate("EWasteOnboardingNoScreen");
   };
 

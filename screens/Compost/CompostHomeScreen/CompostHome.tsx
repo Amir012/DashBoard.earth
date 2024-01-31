@@ -415,6 +415,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       event: "clicked_compost_action",
       userId: loggedInUserId,
     });
+
     if (compostUserActionExist) {
       await createAndUpdateCompostAction();
       analyticsService.track({
@@ -735,6 +736,11 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const handleEWasteAction = () => {
+    analyticsService.track({
+      event: "clicked_ewaste_action",
+      userId: loggedInUserId,
+    });
+    
     setTrackingState({
       mvpTrackId: mvpTrackData?.tracks?.nodes[0]?.id,
       eWasteActionId: ewasteAction?.actionId,
