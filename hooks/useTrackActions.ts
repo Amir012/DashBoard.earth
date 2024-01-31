@@ -82,13 +82,26 @@ const useTrackActions = (): {
   useEffect(() => {
     setMVPUserActionExist(false);
     setEWasteUserAction(undefined);
+    let eWastActionId = '';
     if (userActions?.userActions?.nodes?.length > 0) {
-      const actionWithEwasteMVP = userActions?.userActions?.nodes?.find((action: any) => {
+      userActions?.userActions?.nodes?.find((action: any) => {
         return action?.track?.trackActions?.nodes?.some((trackAction: any) => {
-          return trackAction?.dataTags?.includes("E-waste MVP");
+          if(trackAction?.dataTags?.includes("E-waste MVP")){
+            eWastActionId = trackAction?.actionId
+          }
         });
       });
-      if (actionWithEwasteMVP) {
+
+      const actionWithEwasteMVPExist = userActions?.userActions?.nodes?.find((action: any) =>
+        eWastActionId === action?.actionId
+      );
+
+      if (actionWithEwasteMVPExist) {
+        const actionWithEwasteMVP = userActions?.userActions?.nodes?.find((action: any) => {
+          return action?.track?.trackActions?.nodes?.some((trackAction: any) => {
+            return trackAction?.dataTags?.includes("E-waste MVP");
+          });
+        });
         setEWasteUserAction(actionWithEwasteMVP);
         setEWasteUserActionExist(true);
       }
