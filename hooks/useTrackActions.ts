@@ -14,6 +14,9 @@ const useTrackActions = (): {
   mvpTrackData: any;
   eWasteUserActionExist: boolean;
   eWasteUserAction: any;
+  compostUserActionExist: boolean;
+  compostUserAction: any;
+  compostUserActionWeek: any;
   mvpUserActionExist: boolean;
   mvpCompostAction: any;
   ewasteAction: any;
@@ -25,6 +28,9 @@ const useTrackActions = (): {
   const [mvpTrackData, setMVPTrackData] = useState<any>();
   const [eWasteUserActionExist, setEWasteUserActionExist] = useState(false);
   const [eWasteUserAction, setEWasteUserAction] = useState();
+  const [compostUserActionExist, setCompostUserActionExist] = useState(false);
+  const [compostUserAction, setCompostUserAction] = useState();
+  const [compostUserActionWeek, setCompostUserActionWeek] = useState();
   const [mvpUserActionExist, setMVPUserActionExist] = useState(false);
   const [mvpCompostAction, setMVPCompostAction] = useState();
   const [ewasteAction, setEWasteAction] = useState();
@@ -83,27 +89,49 @@ const useTrackActions = (): {
     setMVPUserActionExist(false);
     setEWasteUserAction(undefined);
     let eWastActionId = '';
+    let compostActionId = '';
     if (userActions?.userActions?.nodes?.length > 0) {
-      userActions?.userActions?.nodes?.find((action: any) => {
-        return action?.track?.trackActions?.nodes?.some((trackAction: any) => {
-          if(trackAction?.dataTags?.includes("E-waste MVP")){
+      userActions?.userActions?.nodes?.map((action: any) => {
+        return action?.track?.trackActions?.nodes?.map((trackAction: any) => {
+          if (trackAction?.dataTags?.includes("E-waste MVP")) {
             eWastActionId = trackAction?.actionId
+          }
+          if (trackAction?.dataTags?.includes("compost-mvp")) {
+            compostActionId = trackAction?.actionId
           }
         });
       });
 
-      const actionWithEwasteMVPExist = userActions?.userActions?.nodes?.find((action: any) =>
-        eWastActionId === action?.actionId
-      );
+      if (eWastActionId !== '') {
+        const actionWithEwasteMVPExist = userActions?.userActions?.nodes?.find((action: any) =>
+          eWastActionId === action?.actionId
+        );
 
-      if (actionWithEwasteMVPExist) {
-        const actionWithEwasteMVP = userActions?.userActions?.nodes?.find((action: any) => {
-          return action?.track?.trackActions?.nodes?.some((trackAction: any) => {
-            return trackAction?.dataTags?.includes("E-waste MVP");
+        if (actionWithEwasteMVPExist) {
+          const actionWithEwasteMVP = userActions?.userActions?.nodes?.find((action: any) => {
+            return action?.track?.trackActions?.nodes?.some((trackAction: any) => {
+              return trackAction?.dataTags?.includes("E-waste MVP");
+            });
           });
-        });
-        setEWasteUserAction(actionWithEwasteMVP);
-        setEWasteUserActionExist(true);
+          setEWasteUserAction(actionWithEwasteMVP);
+          setEWasteUserActionExist(true);
+        }
+      }
+      if (compostActionId !== '') {
+        const actionWithCompostMVPExist = userActions?.userActions?.nodes?.find((action: any) =>
+        compostActionId === action?.actionId
+        );
+
+        if (!actionWithCompostMVPExist?.complete) {
+          const actionWithCompostMVP = userActions?.userActions?.nodes?.find((action: any) => {
+            return action?.track?.trackActions?.nodes?.some((trackAction: any) => {
+              return trackAction?.dataTags?.includes("compost-mvp");
+            });
+          });
+          setCompostUserActionWeek(userActions?.userActionWeeks?.nodes);
+          setCompostUserAction(actionWithCompostMVP);
+          setCompostUserActionExist(true);
+        }
       }
       const compostAction = userActions?.userActions?.nodes?.find((item: any) =>
         item?.track?.dataTags?.includes("compost-mvp")
@@ -148,7 +176,10 @@ const useTrackActions = (): {
     eWasteUserAction,
     mvpUserActionExist,
     mvpCompostAction,
+    compostUserAction,
+    compostUserActionExist,
     ewasteAction,
+    compostUserActionWeek,
     loadMVPCompostTrack,
   };
 };
