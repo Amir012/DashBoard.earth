@@ -98,7 +98,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const { getUserImpacts } = useImpacts();
   const isCompostTrackExist = useRecoilValue(compostTrackExist);
   const setTrackingState = useSetRecoilState(trackingState);
-  const { tryShowCompostTooltip, tryHideCompostTooltip } = useUserSettings();
+  const { tryShowTrackingTooltip, tryHideTrackingTooltip } = useUserSettings();
 
   useScrollToTop(scrollRef);
   const [createCompostUserActionWeek] = useMutation(
@@ -159,9 +159,9 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
 
   useEffect(() => {
     if (isFocused && !global.onBoardingNotification) {
-      tryShowCompostTooltip();
+      tryShowTrackingTooltip();
     } else {
-      tryHideCompostTooltip();
+      tryHideTrackingTooltip();
     }
   }, [isFocused]);
 
@@ -257,11 +257,11 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       }
 
       if (isFocused) {
-        tryShowCompostTooltip();
+        tryShowTrackingTooltip();
       }
     } else {
       if (isFocused) {
-        tryShowCompostTooltip();
+        tryShowTrackingTooltip();
       }
     }
   };
@@ -295,7 +295,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     } catch (error) {}
 
     if (isFocused) {
-      tryShowCompostTooltip();
+      tryShowTrackingTooltip();
     }
   };
 

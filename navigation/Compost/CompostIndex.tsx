@@ -46,7 +46,7 @@ export default function CompostBottomTabNavigator() {
   const language = useRecoilValue(LanguageData);
   const setDefaultTab = useSetRecoilState(setDefaultTabKey);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
-  const { showCompostTooltip, setFirstLaunchCompleted } = useUserSettings();
+  const { showTrackingTooltip, tooltipStep, setFirstLaunchCompleted } = useUserSettings();
 
   const insets = useSafeAreaInsets();
 
@@ -230,8 +230,8 @@ export default function CompostBottomTabNavigator() {
           }}
         />
       </BottomTab.Navigator>
-      {showCompostTooltip ? (
-        <CompostActionTooltip onTooltipClose={closeTooltip} />
+      {showTrackingTooltip && tooltipStep !== undefined ? (
+        <CompostActionTooltip onTooltipClose={closeTooltip} step={tooltipStep} />
       ) : null}
     </>
   );

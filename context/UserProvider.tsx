@@ -5,7 +5,13 @@ import {
   USER_LOCATION_TYPE,
 } from "modules/Actions";
 import { CURRENT_USER_DATA } from "modules/Auth";
-import { PropsWithChildren, useCallback, useEffect, useRef } from "react";
+import {
+  PropsWithChildren,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { useAppState } from "hooks/useAppState";
 import { storageService } from "services/storage";
 import { AppState } from "react-native";
@@ -15,14 +21,16 @@ import { Neighborhood } from "types/userTypes";
 import { useRecoilValue, useSetRecoilState } from "recoil";
 import { LocationTypeData } from "services/state";
 import { GET_TOTAL_ACTION_WEEKS } from "modules/Objects";
+import { TooltipStep } from "components/CompostActionTooltip";
 
 interface UserSettingsValue {
   syncTimezone: () => void;
-  isFirstLaunch: boolean;
+  showTrackingTooltip: boolean,
+  tooltipStep: TooltipStep | undefined;
+  requestShowTooltip: (step: TooltipStep) => void;
+  tryShowTrackingTooltip: () => void;
+  tryHideTrackingTooltip: () => void;
   setFirstLaunchCompleted: () => void;
-  showCompostTooltip: boolean;
-  tryShowCompostTooltip: () => void;
-  tryHideCompostTooltip: () => void;
   updateCurrentNeighborhood: (value: Neighborhood) => void;
   currentNeighborhood: string;
   reset: () => void;
@@ -34,11 +42,12 @@ interface UserSettingsValue {
 
 const UserSettingsContext = React.createContext<UserSettingsValue>({
   syncTimezone: () => {},
-  isFirstLaunch: true,
+  showTrackingTooltip: false,
+  tooltipStep: undefined,
+  requestShowTooltip: () => {},
+  tryShowTrackingTooltip: () => {},
+  tryHideTrackingTooltip: () => {},
   setFirstLaunchCompleted: () => {},
-  tryShowCompostTooltip: () => {},
-  tryHideCompostTooltip: () => {},
-  showCompostTooltip: false,
   updateCurrentNeighborhood: () => {},
   currentNeighborhood: "",
   reset: () => {},
@@ -49,14 +58,13 @@ const UserSettingsContext = React.createContext<UserSettingsValue>({
 });
 
 const UserProvider: React.FC<PropsWithChildren> = ({ children }) => {
-  const [isFirstLaunch, setIsFirstLaunch] = React.useState<boolean>(true);
-  const [showCompostTooltip, setShowCompostTooltip] =
-    React.useState<boolean>(false);
-  const [totalActionWeeks, setTotalActionWeeks] = React.useState<
-    number | undefined
-  >(undefined);
-  const [currentNeighborhood, setCurrentNeighborhood] =
-    React.useState<string>("");
+  const [shouldShowTooltip, setShouldShowTooltip] = useState<boolean>(true);
+  const [showTrackingTooltip, setShowTrackingTooltip] = useState<boolean>(false);
+  const [tooltipStep, setTooltipStep] = useState<TooltipStep | undefined>();
+  const [totalActionWeeks, setTotalActionWeeks] = useState<number | undefined>(
+    undefined
+  );
+  const [currentNeighborhood, setCurrentNeighborhood] = useState<string>("");
   const locationTypeData = useRecoilValue(LocationTypeData);
   const setLocationTypeData = useSetRecoilState(LocationTypeData);
 
@@ -179,31 +187,40 @@ const UserProvider: React.FC<PropsWithChildren> = ({ children }) => {
   const setFirstLaunchSetting = useCallback(async () => {
     const storedValue = await storageService.getCompostFirstLaunch();
     if (storedValue !== null && storedValue !== undefined) {
-      setIsFirstLaunch(storedValue);
+      setShouldShowTooltip(storedValue);
+      setTooltipStep(TooltipStep.SPROUTS);
     }
   }, []);
 
   const setFirstLaunchCompleted = useCallback(async () => {
     await storageService.setCompostFirstLaunch(false);
-    setIsFirstLaunch(false);
-    setShowCompostTooltip(false);
+    setShouldShowTooltip(false);
+    setTooltipStep(undefined);
   }, []);
 
   const reset = useCallback(async () => {
     setCurrentNeighborhood("");
   }, []);
 
-  const tryShowCompostTooltip = useCallback(async () => {
-    if (isFirstLaunch) {
-      setShowCompostTooltip(true);
+  const tryShowTrackingTooltip = useCallback((step?: TooltipStep) => {
+    if (shouldShowTooltip) {
+      if (step) {
+        setTooltipStep(step);
+      }
+      setShowTrackingTooltip(true);
     }
-  }, [isFirstLaunch]);
+  }, [shouldShowTooltip]);
 
-  const tryHideCompostTooltip = useCallback(async () => {
-    if (showCompostTooltip) { 
-      setShowCompostTooltip(false);
+  const tryHideTrackingTooltip = useCallback(() => {
+    if (showTrackingTooltip) {
+      setShowTrackingTooltip(false);
     }
-  }, [isFirstLaunch]);
+  }, [shouldShowTooltip]);
+
+  const requestShowTooltip = useCallback((step: TooltipStep) => {
+    setTooltipStep(step);
+    setShouldShowTooltip(true);
+  }, []);
 
   const syncTimezone = useCallback(async () => {
     const userId = await storageService.getUserId();
@@ -246,11 +263,12 @@ const UserProvider: React.FC<PropsWithChildren> = ({ children }) => {
     <UserSettingsContext.Provider
       value={{
         syncTimezone,
-        isFirstLaunch,
         setFirstLaunchCompleted,
-        tryShowCompostTooltip,
-        tryHideCompostTooltip,
-        showCompostTooltip,
+        tryShowTrackingTooltip,
+        tryHideTrackingTooltip,
+        requestShowTooltip,
+        showTrackingTooltip,
+        tooltipStep,
         updateCurrentNeighborhood,
         currentNeighborhood,
         reset,
