@@ -75,6 +75,8 @@ const CompostOnboardingYes2Screen: React.FC<Props> = ({ navigation }) => {
       userId: loggedInUserId,
     });
 
+    requestShowTooltip(TooltipStep.COMPOST_ONBOARDING);
+
     if (compostTrack?.tracks?.nodes?.length > 0) {
       setLoading(true);
       if (trackingStateData?.mvpTrackExists) {
@@ -118,8 +120,6 @@ const CompostOnboardingYes2Screen: React.FC<Props> = ({ navigation }) => {
         );
       createUserAction(item?.data?.createUserTrack?.userTrack?.track?.id, compostAction?.action?.id);
     });
-
-    requestShowTooltip(TooltipStep.COMPOST_ONBOARDING);
   };
 
   return (

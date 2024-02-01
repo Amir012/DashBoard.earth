@@ -67,10 +67,6 @@ import { AppsFlyer } from "constants/AppsFlyer";
 import UserInterests from "screens/Auth/UserInterests";
 import NeighborhoodScreen from "screens/userSettingScreen/Neighboorhood";
 import BetaWelcomeScreen from "screens/Compost/welcome";
-import Fork from "screens/Compost/Fork";
-import YesForkScreen_1 from "screens/Compost/YesButtonFork/Fork1";
-import YesForkScreen_2 from "screens/Compost/YesButtonFork/Fork2";
-import YesForkScreen_3 from "screens/Compost/YesButtonFork/Fork3";
 import BetaSocialSignUp from "screens/Compost/BetaSocialSIgnUpScreen";
 import SignUpBeta from "screens/Compost/SignUpBeta";
 import CompostBottomTabNavigator from "./Compost/CompostIndex";
@@ -94,17 +90,15 @@ import CompostOnboardingYes2Screen from "screens/OnboardingScreens/CompostOnboar
 import CompostOnboardingYes1Screen from "screens/OnboardingScreens/CompostOnboardingYes1Screen";
 import CompostOnboardingNo2Screen from "screens/OnboardingScreens/CompostOnboardingNo2Screen";
 import CompostOnboardingNo3Screen from "screens/OnboardingScreens/CompostOnboardingNo3Screen";
-import { OnboardingFifth } from "screens/OnboardingScreens/components/OnboardingFifth";
 import { OnboardingFifthScreen } from "screens/OnboardingScreens/OnboardingFifthScreen";
 import EWasteOnboardingForkScreen from "screens/OnboardingScreens/EWasteOnboardingForkScreen";
 import EWasteOnboardingNoScreen from "screens/OnboardingScreens/EWasteOnboardingNoScreen";
 import EWasteOnboardingYesScreen from "screens/OnboardingScreens/EWasteOnboardingYesScreen";
 import WebViewEWaste from "screens/EWaste/components/WebView";
+
 const Stack = createStackNavigator();
 
 const RootNavigator = () => {
-  const { Segment } = useSegment();
-
   const latestAppState = React.useRef(AppState.currentState);
 
   const throtteledStateHandler = throttle(
@@ -358,36 +352,8 @@ const RootNavigator = () => {
         }}
       />
       <Stack.Screen
-        name="Fork"
-        component={Fork}
-        options={{
-          headerShown: false,
-        }}
-      />
-      <Stack.Screen
-        name="YesForkScreen_1"
-        component={YesForkScreen_1}
-        options={{
-          headerShown: false,
-        }}
-      />
-      <Stack.Screen
         name="SignUpBeta"
         component={SignUpBeta}
-        options={{
-          headerShown: false,
-        }}
-      />
-      <Stack.Screen
-        name="YesForkScreen_2"
-        component={YesForkScreen_2}
-        options={{
-          headerShown: false,
-        }}
-      />
-      <Stack.Screen
-        name="YesForkScreen_3"
-        component={YesForkScreen_3}
         options={{
           headerShown: false,
         }}
