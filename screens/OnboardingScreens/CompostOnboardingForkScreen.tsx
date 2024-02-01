@@ -1,4 +1,4 @@
-import { LanguageData, LoggedInUserId } from "services/state";
+import { LanguageData, LoggedInUserEmail, LoggedInUserId } from "services/state";
 import Fork from "../Compost/Component/Fork";
 import { Progress } from "../Compost/Component/HeaderComponent";
 import { LanguageTranslation } from "utils/LanguageData";
@@ -14,7 +14,7 @@ interface Props {
 const CompostOnboardingForkScreen: React.FC<Props> = ({ navigation }) => {
   const language = useRecoilValue(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
-  
+  const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
   const onBackPress = () => {
     navigation.goBack();
   };
@@ -24,14 +24,25 @@ const CompostOnboardingForkScreen: React.FC<Props> = ({ navigation }) => {
       event: "MVP_question_screen_yes_clicked",
       userId: loggedInUserId,
     });
+    ComposterAnalytics("Yes")
     navigation.navigate("CompostOnboardingYes1Screen");
   };
-
+  const ComposterAnalytics=(Composter:any)=>{
+    analyticsService.setCioUserProfile(loggedInUserId, {
+      Composter: Composter || '',
+      email: loggedInUserId,
+    });
+    analyticsService.setMixpanelUserProfile({
+        Composter: Composter || '',
+        email: loggedInUserId,
+      });
+  }
   const onNavigateNo = () => {
     analyticsService.track({
       event: "MVP_question_screen_no_clicked",
       userId: loggedInUserId,
     });
+    ComposterAnalytics("No")
     navigation.navigate("CompostOnboardingNo1Screen");
   };
 
@@ -40,6 +51,7 @@ const CompostOnboardingForkScreen: React.FC<Props> = ({ navigation }) => {
       event: "MVP_question_screen_sometimes_clicked",
       userId: loggedInUserId,
     });
+    ComposterAnalytics("Sometimes")
     navigation.navigate("CompostOnboardingNo1Screen");
   }
 

@@ -140,7 +140,7 @@ const CompostOnboardingNo3Screen: React.FC<Props> = ({ navigation }) => {
   const onText3Press = (expanded: boolean) => {
     if (expanded) {
       analyticsService.track({
-        event: "# MVP_no_flow_get_started_3_expanded",
+        event: "MVP_no_flow_get_started_3_expanded",
         userId: loggedInUserId,
       });
     }
