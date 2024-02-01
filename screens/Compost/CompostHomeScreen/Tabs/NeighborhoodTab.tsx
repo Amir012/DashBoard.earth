@@ -20,9 +20,12 @@ const MVP_NEIGHBORHOOD_1_TAG = "cmvp-nabiuorhood-1";
 const MVP_NEIGHBORHOOD_2_TAG = "cmvp-nabiuorhood-2";
 const tags = [MVP_NEIGHBORHOOD_1_TAG, MVP_NEIGHBORHOOD_2_TAG];
 
-const NeighborhoodImage = ({ impact, userActionWeek }: {
-  impact: any,
-  userActionWeek: number
+const NeighborhoodImage = ({
+  impact,
+  userActionWeek,
+}: {
+  impact: any;
+  userActionWeek: number;
 }) => {
   const [loading, setLoading] = useState(true);
   const { width } = getCurrentDimensions();
@@ -30,7 +33,6 @@ const NeighborhoodImage = ({ impact, userActionWeek }: {
   const imageSize = width - 32;
 
   return (
-
     <View style={styles.card}>
       <ImageBackground
         borderRadius={20}
@@ -52,18 +54,24 @@ const NeighborhoodImage = ({ impact, userActionWeek }: {
         <Text style={styles.cardValueText}>
           {countValue_Neighborhood(userActionWeek * impact.impactUnitValue)}
         </Text>
-        <Text style={styles.cardDescriptionText}>
-          {impact.description}
-        </Text>
+        <Text style={styles.cardDescriptionText}>{impact.description}</Text>
       </View>
-      {
-        loading ? <View style={{ width: imageSize, height: imageSize, top: 12, left: 0, position: 'absolute' }}>
+      {loading ? (
+        <View
+          style={{
+            width: imageSize,
+            height: imageSize,
+            top: 12,
+            left: 0,
+            position: "absolute",
+          }}
+        >
           <ShadowLoader height={imageSize} width={imageSize} />
-        </View> : null
-      }
+        </View>
+      ) : null}
     </View>
   );
-}
+};
 
 const NeighborhoodTab: React.FC<Props> = ({ userActionWeek = 0 }) => {
   const language = useRecoilValue(LanguageData);
@@ -77,8 +85,8 @@ const NeighborhoodTab: React.FC<Props> = ({ userActionWeek = 0 }) => {
   useEffect(() => {
     if (impactData?.impacts?.nodes) {
       const updatedImpacts = tags.map((tag) => {
-        const impact = impactData.impacts.nodes.find(
-          (impact: any) => impact?.dataTags?.includes(tag)
+        const impact = impactData.impacts.nodes.find((impact: any) =>
+          impact?.dataTags?.includes(tag)
         );
         return impact;
       });
@@ -92,14 +100,18 @@ const NeighborhoodTab: React.FC<Props> = ({ userActionWeek = 0 }) => {
       userId: loggedInUserId,
     });
   };
-    return (
+  return (
     <View style={styles.container}>
       {userActionWeek !== undefined ? (
         <View>
-          {impacts?.map((impact: any) => {
+          {impacts?.map((impact: any, index: number) => {
             if (impact?.image?.url) {
               return (
-                <NeighborhoodImage impact={impact} userActionWeek={userActionWeek} />
+                <NeighborhoodImage
+                  key={`neighborhood-image-${index}`}
+                  impact={impact}
+                  userActionWeek={userActionWeek}
+                />
               );
             }
 
