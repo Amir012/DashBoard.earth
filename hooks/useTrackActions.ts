@@ -133,13 +133,8 @@ const useTrackActions = (): {
           );
 
           if (actionWithCompostMVPExist) {
-            const actionWithCompostMVP = userActions?.userActions?.nodes?.find((action: any) => {
-              return action?.track?.trackActions?.nodes?.some((trackAction: any) => {
-                return trackAction?.dataTags?.includes("compost-mvp");
-              });
-            });
             setCompostUserActionWeek([...userActions?.userActionWeeks?.nodes]);
-            setCompostUserAction(actionWithCompostMVP);
+            setCompostUserAction(actionWithCompostMVPExist);
             setCompostUserActionExist(true);
           }
         }
