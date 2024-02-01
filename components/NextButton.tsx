@@ -2,19 +2,27 @@ import React, { FC } from "react";
 import { TouchableOpacity, View, StyleSheet } from "react-native";
 import NextIcon from "../assets/svg/NextIcon.svg";
 import Colors from "constants/Colors";
+import { ActivityIndicator } from "react-native-paper";
 
 interface Props {
   onPress: () => void;
+  loading?: any;
 }
 
-const NextButton: FC<Props> = ({ onPress }) => {
+const NextButton: FC<Props> = ({ onPress, loading }) => {
   return (
-    <View
-      style={styles.container}
-    >
-      <TouchableOpacity style={styles.icon} onPress={onPress}>
-        <NextIcon />
-      </TouchableOpacity>
+    <View style={styles.container}>
+      {loading ? (
+        <ActivityIndicator
+          style={styles.icon}
+          color={Colors.white}
+          size="small"
+        />
+      ) : (
+        <TouchableOpacity style={styles.icon} onPress={onPress}>
+          <NextIcon />
+        </TouchableOpacity>
+      )}
     </View>
   );
 };
@@ -36,4 +44,4 @@ const styles = StyleSheet.create({
     borderRadius: 50,
     backgroundColor: Colors.primaryGround900,
   },
-})
+});

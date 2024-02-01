@@ -24,6 +24,7 @@ import { CREATE_COMPOST_USER_ACTION, GET_COMPOST_ACTION_COMPLETEION_COUNT, GET_C
 import {
   GET_USER_ACTION_WEEK_IMPACT,
 } from "modules/Objects";
+import { useState } from "react";
 
 interface Props {
   navigation: any;
@@ -38,6 +39,7 @@ const CompostOnboardingYes2Screen: React.FC<Props> = ({ navigation }) => {
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const { requestShowTooltip } = useUserSettings();
   const trackingStateData = useRecoilValue(trackingState);
+  const [loading, setLoading] = useState(false);
 
   const [createUserMembershipForComposttrack] = useMutation(ADD_USER_TO_PROGRAM);
   const [createCompostUserAction] = useMutation(CREATE_COMPOST_USER_ACTION);
@@ -61,6 +63,7 @@ const CompostOnboardingYes2Screen: React.FC<Props> = ({ navigation }) => {
     });
 
     setCompostTrack(true);
+    setLoading(false);
     navigation.replace("CompostRoot", {
       screen: "Track",
     });
@@ -73,6 +76,7 @@ const CompostOnboardingYes2Screen: React.FC<Props> = ({ navigation }) => {
     });
 
     if (compostTrack?.tracks?.nodes?.length > 0) {
+      setLoading(true);
       if (trackingStateData?.mvpTrackExists) {
         createUserAction(trackingStateData?.mvpTrackId, trackingStateData?.mvpCompostAction?.actionId);
       } else {
@@ -124,6 +128,7 @@ const CompostOnboardingYes2Screen: React.FC<Props> = ({ navigation }) => {
       edges={["top"]}
     >
       <ForkNext
+        loading={loading}
         onBackPress={onBackPress}
         onNextPress={onNavigateNext}
         bodyText1={LanguageTranslation("ONBOARDING_YES_2_BODY_P1", language)}

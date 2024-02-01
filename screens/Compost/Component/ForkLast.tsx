@@ -27,6 +27,7 @@ interface Props {
   headerText1: string;
   list1Text: string;
   answerText1?: string;
+  loading?: any;
   list2Text: string;
   answerText2?: string;
   list3Text: string;
@@ -40,6 +41,7 @@ const ForkLast: React.FC<Props> = ({
   onBackPress,
   onNextPress,
   headerText1,
+  loading,
   list1Text,
   answerText1,
   list2Text,
@@ -176,7 +178,7 @@ const ForkLast: React.FC<Props> = ({
         <View style={[styles.Button_conatiner, { marginTop: 20 }]}></View>
       </ScrollView>
       <View style={localStyle.nextAction}>
-        <NextButton onPress={onNextPress} />
+        <NextButton loading={loading} onPress={onNextPress} />
       </View>
     </View>
   );

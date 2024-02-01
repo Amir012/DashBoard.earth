@@ -23,14 +23,15 @@ const useTrackActions = (): {
   loadMVPCompostTrack: (userId: String) => void;
 } => {
   const loggedInUserId = useRecoilValue(LoggedInUserId);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+  const [calLoading, setCalLoading] = useState(true);
   const [mvpTrackExists, setMVPTrackExists] = useState(false);
   const [mvpTrackData, setMVPTrackData] = useState<any>();
   const [eWasteUserActionExist, setEWasteUserActionExist] = useState(false);
   const [eWasteUserAction, setEWasteUserAction] = useState();
   const [compostUserActionExist, setCompostUserActionExist] = useState(false);
-  const [compostUserAction, setCompostUserAction] = useState();
-  const [compostUserActionWeek, setCompostUserActionWeek] = useState();
+  const [compostUserAction, setCompostUserAction] = useState(null);
+  const [compostUserActionWeek, setCompostUserActionWeek] = useState<any>([]);
   const [mvpUserActionExist, setMVPUserActionExist] = useState(false);
   const [mvpCompostAction, setMVPCompostAction] = useState();
   const [ewasteAction, setEWasteAction] = useState();
@@ -42,7 +43,7 @@ const useTrackActions = (): {
     fetchPolicy: "network-only",
   });
 
-  const [getUserActions, { data: userActions, loading: useActionsLoading }] =
+  const [getUserActions, { data: userActions, loading: useActionsLoading, error: errrorfbdj }] =
     useLazyQuery(GET_USER_ACTIONS, {
       fetchPolicy: "no-cache",
     });
@@ -55,13 +56,16 @@ const useTrackActions = (): {
   });
 
   useEffect(() => {
-    setIsLoading(
-      compostTrackLoading || useActionsLoading || trackActionsLoading
-    );
-  }, [compostTrackLoading, useActionsLoading, trackActionsLoading]);
+    if(calLoading || compostTrackLoading || useActionsLoading || trackActionsLoading){
+      setIsLoading(true);
+    }else{
+      setIsLoading(false);
+    }
+  }, [compostTrackLoading, useActionsLoading, trackActionsLoading, calLoading]);
 
   const loadUserActions = async (trackId: String, userId: String) => {
     if (userId) {
+      setCalLoading(true);
       getUserActions({ variables: { userId, trackId } });
     }
   };
@@ -81,64 +85,72 @@ const useTrackActions = (): {
           loadUserActions(mvpTrackId, loggedInUserId);
           getTrackActions({ variables: { trackId: mvpTrackId } });
         }
+      }else{
+        setMVPTrackExists(false);
+        setCalLoading(false);
       }
     }
   }, [compostTrack]);
 
   useEffect(() => {
-    setMVPUserActionExist(false);
-    setEWasteUserAction(undefined);
-    let eWastActionId = '';
-    let compostActionId = '';
-    if (userActions?.userActions?.nodes?.length > 0) {
-      userActions?.userActions?.nodes?.map((action: any) => {
-        return action?.track?.trackActions?.nodes?.map((trackAction: any) => {
-          if (trackAction?.dataTags?.includes("E-waste MVP")) {
-            eWastActionId = trackAction?.actionId
-          }
-          if (trackAction?.dataTags?.includes("compost-mvp")) {
-            compostActionId = trackAction?.actionId
-          }
+    if(userActions){
+      setMVPUserActionExist(false);
+      setEWasteUserAction(undefined);
+      let eWastActionId = '';
+      let compostActionId = '';
+      if (userActions?.userActions?.nodes?.length > 0) {
+        setCalLoading(true);
+        userActions?.userActions?.nodes?.map((action: any) => {
+          return action?.track?.trackActions?.nodes?.map((trackAction: any) => {
+            if (trackAction?.dataTags?.includes("E-waste MVP")) {
+              eWastActionId = trackAction?.actionId
+            }
+            if (trackAction?.dataTags?.includes("compost-mvp")) {
+              compostActionId = trackAction?.actionId
+            }
+          });
         });
-      });
 
-      if (eWastActionId !== '') {
-        const actionWithEwasteMVPExist = userActions?.userActions?.nodes?.find((action: any) =>
-          eWastActionId === action?.actionId
-        );
+        if (eWastActionId !== '') {
+          const actionWithEwasteMVPExist = userActions?.userActions?.nodes?.find((action: any) =>
+            eWastActionId === action?.actionId
+          );
 
-        if (actionWithEwasteMVPExist) {
-          const actionWithEwasteMVP = userActions?.userActions?.nodes?.find((action: any) => {
-            return action?.track?.trackActions?.nodes?.some((trackAction: any) => {
-              return trackAction?.dataTags?.includes("E-waste MVP");
+          if (actionWithEwasteMVPExist) {
+            const actionWithEwasteMVP = userActions?.userActions?.nodes?.find((action: any) => {
+              return action?.track?.trackActions?.nodes?.some((trackAction: any) => {
+                return trackAction?.dataTags?.includes("E-waste MVP");
+              });
             });
-          });
-          setEWasteUserAction(actionWithEwasteMVP);
-          setEWasteUserActionExist(true);
+            setEWasteUserAction(actionWithEwasteMVP);
+            setEWasteUserActionExist(true);
+          }
+        }
+
+        if (compostActionId !== '') {
+          const actionWithCompostMVPExist = userActions?.userActions?.nodes?.find((action: any) =>
+          compostActionId === action?.actionId
+          );
+
+          if (actionWithCompostMVPExist) {
+            const actionWithCompostMVP = userActions?.userActions?.nodes?.find((action: any) => {
+              return action?.track?.trackActions?.nodes?.some((trackAction: any) => {
+                return trackAction?.dataTags?.includes("compost-mvp");
+              });
+            });
+            setCompostUserActionWeek([...userActions?.userActionWeeks?.nodes]);
+            setCompostUserAction(actionWithCompostMVP);
+            setCompostUserActionExist(true);
+          }
+        }
+        const compostAction = userActions?.userActions?.nodes?.find((item: any) =>
+          item?.track?.dataTags?.includes("compost-mvp")
+        );
+        if (compostAction) {
+          setMVPUserActionExist(true);
         }
       }
-      if (compostActionId !== '') {
-        const actionWithCompostMVPExist = userActions?.userActions?.nodes?.find((action: any) =>
-        compostActionId === action?.actionId
-        );
-
-        if (!actionWithCompostMVPExist?.complete) {
-          const actionWithCompostMVP = userActions?.userActions?.nodes?.find((action: any) => {
-            return action?.track?.trackActions?.nodes?.some((trackAction: any) => {
-              return trackAction?.dataTags?.includes("compost-mvp");
-            });
-          });
-          setCompostUserActionWeek(userActions?.userActionWeeks?.nodes);
-          setCompostUserAction(actionWithCompostMVP);
-          setCompostUserActionExist(true);
-        }
-      }
-      const compostAction = userActions?.userActions?.nodes?.find((item: any) =>
-        item?.track?.dataTags?.includes("compost-mvp")
-      );
-      if (compostAction) {
-        setMVPUserActionExist(true);
-      }
+      setCalLoading(false);
     }
   }, [userActions]);
 

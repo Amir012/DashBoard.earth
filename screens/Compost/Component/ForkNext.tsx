@@ -14,6 +14,7 @@ import CustomHeader, { Progress } from "screens/Compost/Component/HeaderComponen
 interface Props {
   onBackPress: () => void;
   onNextPress: () => void;
+  loading?: any;
   titleText?: string;
   bodyText1: string;
   bodyText2?: string;
@@ -27,6 +28,7 @@ const ForkNext: React.FC<Props> = ({
   titleText,
   bodyText1,
   bodyText2,
+  loading,
   headerImageSource,
   headerProgress,
 }) => {
@@ -56,7 +58,7 @@ const ForkNext: React.FC<Props> = ({
       <View
           style={styles.nextAction}
         >
-          <NextButton onPress={onNextPress} />
+          <NextButton loading={loading} onPress={onNextPress} />
         </View>
     </View>
   );
