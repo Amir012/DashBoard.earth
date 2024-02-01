@@ -6,21 +6,25 @@ import { StyleSheet } from "react-native";
 import Typography from "constants/Typography";
 import Colors from "constants/Colors";
 import Plant from "../assets/svg/PottedPlant.svg";
+
 interface Props {
   currentStreak: any;
   streakText?: any;
   reward?: any;
-  EwasteActionState?: boolean;
+  eWasteCompleted?: boolean;
 }
+
 const StreakCounter: React.FC<Props> = ({
   currentStreak,
   streakText,
   reward,
-  EwasteActionState,
+  eWasteCompleted,
 }) => {
+  const hasStreak = !eWasteCompleted && currentStreak;
+  
   return (
     <View style={{ flexDirection: "row" }}>
-      {!EwasteActionState && currentStreak && (
+      {hasStreak && (
         <View style={styles.leftBadge}>
           <View style={styles.spout_view}>
             <Streak />

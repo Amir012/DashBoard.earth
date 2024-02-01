@@ -15,15 +15,15 @@ import Button from "./Button";
 interface Props {
   isVisible: any;
   hide: any;
-  eWasteCompleteion?:boolean,
+  eWasteCompleteion?: boolean;
   onButtonPress: (value: any) => void;
-  streakText?:any;
-  rewardText?:any;
-  header?:any;
-  description?:any;
-  buttonText?:any;
-  shareText?:any;
-  userId?:any;
+  streakText?: any;
+  rewardText?: any;
+  header?: any;
+  description?: any;
+  buttonText?: any;
+  shareText?: any;
+  userId?: any;
 }
 const CompostImpactModal: React.FC<Props> = ({
   isVisible,
@@ -39,12 +39,12 @@ const CompostImpactModal: React.FC<Props> = ({
   userId,
 }) => {
   const { currentStreak } = useSprouts();
-  const {getUserImpacts, impacts } = useImpacts();
+  const { getUserImpacts, impacts } = useImpacts();
 
   useEffect(() => {
     getUserImpacts();
   }, [getUserImpacts]);
-  
+
   const onSharePress = useCallback(async () => {
     if (impacts && impacts?.length > 0) {
       const impact: any = impacts[0];
@@ -78,25 +78,26 @@ const CompostImpactModal: React.FC<Props> = ({
           />
         </View>
         <View>
-          <Text style={styles.textHeading}>
-            {header}
-          </Text>
+          <Text style={styles.textHeading}>{header}</Text>
         </View>
-            <StreakCounter currentStreak={currentStreak} EwasteActionState={eWasteCompleteion} streakText={streakText} reward={rewardText}/>
+        <StreakCounter
+          currentStreak={currentStreak}
+          eWasteCompleted={eWasteCompleteion}
+          streakText={streakText}
+          reward={rewardText}
+        />
         <View>
-          <Text style={styles.text}>
-            {description}
-          </Text>
+          <Text style={styles.text}>{description}</Text>
         </View>
         <View style={styles.actions}>
-           <Button
-        style={[styles.button_view]}
-        type="primary"
-        labelStyle={styles.modal_button}
-        label={buttonText}
-        onPress={() => onButtonPress(true)}
-        button_compost={true}
-      />
+          <Button
+            style={[styles.button_view]}
+            type="primary"
+            labelStyle={styles.modal_button}
+            label={buttonText}
+            onPress={() => onButtonPress(true)}
+            button_compost={true}
+          />
           {impacts && !eWasteCompleteion ? (
             <TouchableOpacity onPress={onSharePress} style={styles.share}>
               <ShareCircle />
