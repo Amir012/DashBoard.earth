@@ -5,10 +5,11 @@ import { useNavigation } from "@react-navigation/native";
 import { LanguageTranslation } from "utils/LanguageData";
 import ImageUpload from "./components/ImageUpload";
 import { Platform } from "react-native";
-import { COMPLETE_ACTION, COMPLETE_ACTION_WITH_DATE, COMPLETE_USER_ACTION, GET_COMPOST_TRACK_LIST } from "modules/Actions";
+import { COMPLETE_ACTION_WITH_DATE, COMPLETE_USER_ACTION, FETCH_STREAK, GET_COMPOST_TRACK_LIST, INCREMENT_STREAK } from "modules/Actions";
 import { useMutation } from "@apollo/client";
 import moment from "moment";
 import { analyticsService } from "services/analytics";
+import { GET_USER_ACTION_COUNT } from "modules/Objects";
 interface props {
   route?: any;
 }
@@ -47,7 +48,12 @@ const ImageUploadScreen = ({ route }: props) => {
           userActionId: route?.params?.userAction?.id,
           actionCompleteDate: dateIs,
         },
-        refetchQueries: [GET_COMPOST_TRACK_LIST],
+        refetchQueries: [
+          GET_COMPOST_TRACK_LIST,
+          GET_USER_ACTION_COUNT,
+          INCREMENT_STREAK,
+          FETCH_STREAK
+        ],
       }).then(async (item: any) => {
         setEWasteCompletion(true);
         setLoading(false);
