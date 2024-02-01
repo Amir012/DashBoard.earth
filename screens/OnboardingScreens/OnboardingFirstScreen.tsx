@@ -38,7 +38,7 @@ const OnboardingFirstScreen = ({ navigation }: Props) => {
   return (
     <OnboardingFirst
       onboardingTitle={
-        LanguageTranslation("SPLASH_SCREEN_HEADER", language) || "Welcome!"
+        LanguageTranslation("SPLASH_SCREEN_HEADER", language)
       }
       buttonCTA={LanguageTranslation("SPLASH_SCREEN_CTA", language)}
       onCTAPress={handleNavigation}
