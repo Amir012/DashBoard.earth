@@ -145,15 +145,15 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose, step }) => {
           >
             <TrackTooltip
               title={
-                LanguageTranslation("LOG_COMPOST_TOOLTIP_HEADER", language) ||
+                LanguageTranslation("TOOLTIP_COMPOST_HEADER", language) ||
                 "Log your compost"
               }
               body={
-                LanguageTranslation("LOG_COMPOST_TOOLTIP_BODY", language) ||
+                LanguageTranslation("TOOLTIP_COMPOST_BODY", language) ||
                 "Watch your impact grow and earn a sprout every time you compost. New to composting? We'll help you get started."
               }
               buttonText={
-                LanguageTranslation("LOG_COMPOST_TOOLTIP_CTA", language) || "Next"
+                LanguageTranslation("TOOLTIP_COMPOST_CTA", language) || "Next"
               }
               onClose={onCloseCompostTooltip}
               arrowPosition={TooltipArrowPosition.LEFT}
@@ -197,7 +197,7 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose, step }) => {
                 "Every day, tap this button if you've kept your food scraps out of the trash, used your green bin, or dropped off your scraps for composting."
               }
               buttonText={
-                LanguageTranslation("TOOLTIP_COMPOST1_CTS", language) || "Next"
+                LanguageTranslation("TOOLTIP_COMPOST1_CTA", language) || "Next"
               }
               onClose={onCloseCompostOnboardingTooltip}
               arrowPosition={TooltipArrowPosition.LEFT}
