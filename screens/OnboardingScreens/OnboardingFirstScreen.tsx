@@ -4,10 +4,7 @@ import { useRecoilValue } from "recoil";
 import { LanguageData } from "services/state";
 import { analytics, analyticsService } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
-import { remoteConfigService } from "services/remoteConfig";
 import { OnboardingFirst } from "./components/OnboardingFirst";
-import { SafeAreaView } from "react-native-safe-area-context";
-import Colors from "constants/Colors";
 
 interface Props {
   navigation: any;
@@ -15,7 +12,6 @@ interface Props {
 
 const OnboardingFirstScreen = ({ navigation }: Props) => {
   const language = useRecoilValue(LanguageData);
-  const firstExperiment = remoteConfigService.getBoolean("experiment_1");
 
   const { Segment } = useSegment();
 
@@ -41,7 +37,6 @@ const OnboardingFirstScreen = ({ navigation }: Props) => {
 
   return (
     <OnboardingFirst
-      firstExperiment={firstExperiment}
       onboardingTitle={
         LanguageTranslation("SPLASH_SCREEN_HEADER", language) || "Welcome!"
       }
@@ -58,12 +53,7 @@ const OnboardingFirstScreen = ({ navigation }: Props) => {
         language
       )}
       onSignInPress={handleSignIn}
-      onboardingDescripton={
-        (firstExperiment
-          ? LanguageTranslation("SPLASH_SCREEN_BODY", language)
-          : LanguageTranslation("SPLASH_SCREENBODYB", language)) ||
-        "We’re on a mission to get you paid to adapt to climate change."
-      }
+      onboardingDescripton={LanguageTranslation("SPLASH_SCREEN_BODY", language)}
     />
   );
 };

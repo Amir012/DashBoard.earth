@@ -11,7 +11,6 @@ import Colors from "constants/Colors";
 import Typography from "constants/Typography";
 
 interface Props {
-  firstExperiment: boolean;
   onboardingTitle: string;
   buttonCTA: string;
   onCTAPress: () => void;
@@ -24,7 +23,6 @@ interface Props {
 }
 
 const OnboardingFirst = ({
-  firstExperiment,
   onboardingTitle,
   buttonCTA,
   onCTAPress,
@@ -44,13 +42,11 @@ const OnboardingFirst = ({
       />
       <OnboardingHeading
         container_style={styles.text_Container}
-        title_style={styles.Welcome_heading}
-        des_style={styles.Description}
         des_line={4}
         title={onboardingTitle}
         description={onboardingDescripton}
       />
-      <View style={{ paddingTop: 40, zIndex: 1 }}>
+      <View style={{ paddingTop: 20, zIndex: 1 }}>
         <PrimaryButton
           onPress={onCTAPress}
           buttonStyle={
@@ -70,13 +66,13 @@ const OnboardingFirst = ({
       <View style={styles.notLAContainer}>
         <TouchableOpacity onPress={onNonResidentPress}>
           <Text
-            style={[firstExperiment ? styles.notLaText : styles.notLAText_2]}
+            style={styles.notLaText}
           >
             {nonResidentText}
           </Text>
         </TouchableOpacity>
       </View>
-      {firstExperiment ? <OnboardingBackground /> : null}
+      <OnboardingBackground />
     </View>
   );
 };
@@ -110,7 +106,6 @@ const styles = StyleSheet.create({
   text_Container: {
     marginTop: Platform?.OS === "ios" ? "13%" : "10%",
     paddingHorizontal: 39,
-    alignItems: "center",
     width: "100%",
   },
   smallDeviceTextContainer: {
@@ -124,11 +119,10 @@ const styles = StyleSheet.create({
     color: Colors.primaryGround900,
   },
   Description: {
-    paddingTop: 60,
+    paddingTop: 40,
     color: "#253837",
     fontFamily: "gilroy-semibold",
     fontSize: 24,
-    textAlign: "center",
     lineHeight: 28.8,
   },
   Descriptionforsmalldevice: {
@@ -152,7 +146,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     alignSelf: "center",
-    width: "96%",
+    width: "90%",
     height: 60,
     paddingVertical: 15,
     borderRadius: 40,
