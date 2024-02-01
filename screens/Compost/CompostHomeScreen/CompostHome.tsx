@@ -417,7 +417,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       userId: loggedInUserId,
     });
 
-    if (compostUserAction && !compostUserAction?.complete) {
+    if (compostUserAction && (!compostUserAction?.complete || compostUserAction?.complete)) {
       await createAndUpdateCompostAction();
       analyticsService.track({
         event: "MVP_homescreen_log_action_clicked",
@@ -557,12 +557,9 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   };
 
-  console.log(JSON.stringify(compostUserAction, null,2), "compostUserAction")
-  console.log(JSON.stringify(!compostUserAction?.complete, null,2), "!compostUserAction?.complete")
-
   useEffect(() => {
-    if(!isLoading){
-      if(!mvpTrackExists || !compostUserAction){
+    if (!isLoading) {
+      if (!mvpTrackExists || !compostUserAction) {
         setLoading(false);
         return
       } else if (compostUserAction) {
@@ -606,8 +603,24 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   }
 
   const createAndUpdateCompostAction = async () => {
-    getCompostCount();
-    if (compostUserAction?.id) {
+    let compostId = compostUserAction?.id;
+    if (compostUserAction?.complete) {
+      const createActionResult = await createCompostUserAction({
+        variables: {
+          trackId: compostUserAction?.track?.id,
+          userId: loggedInUserId,
+          actionId: compostUserAction?.actionId,
+        },
+        refetchQueries: [
+          GET_COMPOST_ACTION_COMPLETEION_COUNT,
+          GET_COMPOST_TRACK_LIST,
+          GET_USER_ACTION_WEEK_IMPACT,
+        ],
+      });
+      compostId = createActionResult?.data?.createUserAction?.userAction?.id
+    }
+
+    if (compostId) {
       let dateIs = moment(new Date()).format("MM/DD/YYYY");
       if (compostUserActionWeek?.length <= 0) {
         let dayIs = new Date().getDay();
@@ -629,7 +642,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       dateIs = moment(new Date()).format("MM/DD/YYYY");
       await updateCompostUserAction({
         variables: {
-          userActionId: compostUserAction?.id,
+          userActionId: compostId,
           actionCompleteDate: dateIs,
         },
         refetchQueries: [
@@ -638,7 +651,6 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
           GET_USER_ACTION_WEEK_IMPACT,
         ],
       });
-      getCompostCount();
       let lastActionWeekDate = new Date(
         compostUserActionWeek?.lastActionCompletionWeek
       );
@@ -679,9 +691,9 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
             GET_USER_ACTION_WEEK_IMPACT,
           ],
         });
-        getCompostCount();
       }
     }
+    getCompostCount();
   };
 
   useFocusEffect(
@@ -741,7 +753,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       event: "clicked_ewaste_action",
       userId: loggedInUserId,
     });
-    
+
     setTrackingState({
       mvpTrackId: mvpTrackData?.tracks?.nodes[0]?.id,
       eWasteActionId: ewasteAction?.actionId,
@@ -793,10 +805,10 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
                   "TRACK_TAB_HEADER",
                   language
                 )}
-                CompostCompleteionText={LanguageTranslation("TRACK_COMPOST_BUTTON_COMPLETED",language)}
-                CompostCompleteionText2={LanguageTranslation("TRACK_COMPOST_SPROUTS_COMPLETED",language)}
-                EWasteCompleteionText={LanguageTranslation("TRACK_EWASTE_BUTTON_COMPLETED",language)}
-                EWasteCompleteionText2={LanguageTranslation("TRACK_EWASTE_SPROUTS_COMPLETED",language)}
+                CompostCompleteionText={LanguageTranslation("TRACK_COMPOST_BUTTON_COMPLETED", language)}
+                CompostCompleteionText2={LanguageTranslation("TRACK_COMPOST_SPROUTS_COMPLETED", language)}
+                EWasteCompleteionText={LanguageTranslation("TRACK_EWASTE_BUTTON_COMPLETED", language)}
+                EWasteCompleteionText2={LanguageTranslation("TRACK_EWASTE_SPROUTS_COMPLETED", language)}
                 onPressCompostAction={handleCompostedAction}
                 trackingComplete={compostComplete}
                 onPressEWasteAction={handleEWasteAction}
