@@ -33,12 +33,15 @@ import {
   CREATE_COMPOST_UPDATE_USER_ACTION_WEEK,
   CREATE_COMPOST_USER_ACTION,
   CREATE_COMPOST_USER_ACTION_WEEK,
+  FETCH_STREAK,
   GET_COMPOST_ACTION_COMPLETEION_COUNT,
   GET_COMPOST_TRACK_LIST,
+  INCREMENT_STREAK,
   UPDATE_COMPOST_USER_ACTION,
 } from "modules/Actions";
 import {
   GET_IMPACT_BY_TAG,
+  GET_USER_ACTION_COUNT,
   GET_USER_ACTION_WEEK_IMPACT,
 } from "modules/Objects";
 import moment from "moment";
@@ -96,7 +99,6 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const { initCustomerIO, checkPushPermission } = useNotifications();
   const isFocused = useIsFocused();
   const { getUserImpacts } = useImpacts();
-  const isCompostTrackExist = useRecoilValue(compostTrackExist);
   const setTrackingState = useSetRecoilState(trackingState);
   const { tryShowTrackingTooltip, tryHideTrackingTooltip } = useUserSettings();
 
@@ -108,24 +110,8 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     CREATE_COMPOST_UPDATE_USER_ACTION_WEEK
   );
   const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
-  const [createCompostUserAction] = useMutation(CREATE_COMPOST_USER_ACTION, {
-    refetchQueries: [
-      {
-        query: GET_COMPOST_ACTION_COMPLETEION_COUNT,
-        GET_COMPOST_TRACK_LIST,
-        GET_USER_ACTION_WEEK_IMPACT,
-      },
-    ],
-  });
-  const [updateCompostUserAction] = useMutation(UPDATE_COMPOST_USER_ACTION, {
-    refetchQueries: [
-      {
-        query: GET_COMPOST_ACTION_COMPLETEION_COUNT,
-        GET_COMPOST_TRACK_LIST,
-        GET_USER_ACTION_WEEK_IMPACT,
-      },
-    ],
-  });
+  const [createCompostUserAction] = useMutation(CREATE_COMPOST_USER_ACTION);
+  const [updateCompostUserAction] = useMutation(UPDATE_COMPOST_USER_ACTION);
 
   const [actionHeight] = useState(new Animated.Value(233));
   const [actionWidth] = useState(new Animated.Value(233));
@@ -649,6 +635,9 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
           GET_COMPOST_TRACK_LIST,
           GET_COMPOST_ACTION_COMPLETEION_COUNT,
           GET_USER_ACTION_WEEK_IMPACT,
+          GET_USER_ACTION_COUNT,
+          INCREMENT_STREAK,
+          FETCH_STREAK
         ],
       });
       let actionWeekIs = compostUserActionWeek?.lastActionCompletionWeek || compostUserActionWeek[0]?.lastActionCompletionWeek
