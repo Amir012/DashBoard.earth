@@ -51,8 +51,8 @@ const TrackingAction: React.FC<Props> = ({
             style={styles.addIcon}
             source={require("../../../../assets/images/PlusCircle.png")}
           />
-          <Text style={styles.graident_text}>{titleText}</Text>
-          <Text style={styles.graident_text_2}>{descriptionText}</Text>
+          <Text style={styles.graident_text} numberOfLines={2}>{titleText}</Text>
+          <Text style={styles.graident_text_2} numberOfLines={1}>{descriptionText}</Text>
         </View>
       </TouchableOpacity>
     </PressableComponent>
