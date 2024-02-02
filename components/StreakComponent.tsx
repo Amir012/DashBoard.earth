@@ -24,7 +24,7 @@ const StreakCounter: React.FC<Props> = ({
   
   return (
     <View style={{ flexDirection: "row" }}>
-      {hasStreak && (
+      {parseInt(hasStreak) > 0 && (
         <View style={styles.leftBadge}>
           <View style={styles.spout_view}>
             <Streak />
