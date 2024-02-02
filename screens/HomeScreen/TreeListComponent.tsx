@@ -49,7 +49,7 @@ const TreeListComponent: React.FC<Props> = ({
       global.previous_screen = "action_tab";
     }
     setActionDetailOpen(false);
-    navigation.navigate("TreeActionScreen", {
+    navigation.navigate("ActionScreenNew", {
       trackId: item?.trackId || item?.trackId,
       id: item?.action?.id || item?.actionId,
       screen: home,
