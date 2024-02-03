@@ -162,12 +162,12 @@ export const styles = StyleSheet.create({
     borderRadius: 38,
   },
   graident_text: {
-    ...Typography.gilroyBold_10_line14,
+    ...Typography.gilorybold_14_line18,
     textAlign:'center',
     color: Colors.primaryGround900,
   },
   graident_text_2: {
-    ...Typography.gilroy_medium_8_10,
+    ...Typography.gilroy_medium_12_15,
     color: Colors.primaryGround900,
     textAlign:'center'
   },
@@ -227,7 +227,7 @@ export const styles = StyleSheet.create({
     alignSelf: "center",
     position: "absolute",
   },
-  IconView: { justifyContent: "center", alignSelf: "center" },
+  IconView: { justifyContent: "center", alignSelf: "center",width:74 },
   addIcon: { height: 37.97, width: 37.97, alignSelf: "center" },
   YourImpact_card_Text: {
     textAlign: "center",
