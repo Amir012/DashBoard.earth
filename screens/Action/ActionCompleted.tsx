@@ -46,10 +46,7 @@ const ActionCompleted = ({ navigation, route }) => {
                 trackItem: route?.params?.item,
               });
             } else {
-              navigation.reset({
-                index: 0,
-                routes: [{ name: "CompostRoot" }],
-            })
+              navigation.navigate("Explore")
             }}}
           style={styles.button}
           labelStyle={styles.buttonLabel}
