@@ -6,11 +6,11 @@ import {
   ScrollView,
 } from "react-native";
 import StepCard from "./StepCard";
-import Typography from "constants/Typography";
-import Colors from "constants/Colors";
-import Button from "components/Button";
-import CustomHeader from "screens/Compost/Component/HeaderComponent";
-import LoadingButton from "components/LoadinButton";
+import Typography from '../../../constants/Typography'
+import Colors from "../../../constants/Colors";
+import Button from "../../../components/Button";
+import CustomHeader from "../../../screens/Compost/Component/HeaderComponent";
+import LoadingButton from "../../../components/LoadinButton";
 import { ActivityIndicator } from "react-native-paper";
 interface Props {
   onBackPress: any;
@@ -26,9 +26,11 @@ interface Props {
   ButtonOnpress?: any;
   headerstyle?: any;
   loading?:boolean;
+  mapHeading?:string;
   OnMapPress?: () => void;
   OnLinkPress?: (url: string) => void;
-  EWasteLoading?:boolean
+  EWasteLoading?:boolean,
+  urlheading?:any;
 }
 
 const EWasteSteps = ({
@@ -37,6 +39,7 @@ const EWasteSteps = ({
   headerText,
   step1Title,
   loading,
+  urlheading,
   step1HeaderTitle,
   step1Body,
   step2Title,
@@ -47,7 +50,8 @@ const EWasteSteps = ({
   ButtonOnpress,
   OnMapPress,
   OnLinkPress,
-  EWasteLoading
+  EWasteLoading,
+  mapHeading
 }: Props) => {
   return (
     <View style={styles.container}>
@@ -75,9 +79,13 @@ const EWasteSteps = ({
               cardTitle={step1Title}
               headerTitle={step1HeaderTitle}
               MarkDownText={step1Body}
+              OnLinkPress={OnLinkPress}
+              url={urlheading}
+            />
+             <StepCard
+              mapHeading={mapHeading}
               OnMapPress={OnMapPress}
               map={true}
-              OnLinkPress={OnLinkPress}
             />
           </View>
           <View style={styles.step2}>
@@ -114,7 +122,7 @@ const styles = StyleSheet.create({
     paddingTop: 14,
   },
   step1: {
-    paddingTop: 30,
+    paddingTop: 24,
   },
   headerText: {
     paddingHorizontal:"8%",
@@ -124,7 +132,7 @@ const styles = StyleSheet.create({
     fontWeight: "700",
   },
   header: {
-    paddingTop: 31,
+    paddingTop: 29,
     alignItems: "center",
   },
   backButton: {

@@ -295,15 +295,20 @@ const EWasteActionScreen = ({ route }: Props) => {
     navigation.navigate("FullScreenMap");
   };
   const handleLinkPress = (url) => {
+    let link = "";
     analyticsService.track({
       event: "clicked_faq_ewaste",
       userId: loggedInUserId,
     });
-    if (!url.startsWith("http://") && !url.startsWith("https://")) {
-      url = "http://" + url;
+  
+    if (!url) {
+      link = "http://" +  "www.dashboard.earth/ewaste-faq";
+    } else if (typeof url === 'string' && !url.startsWith("http://") && !url.startsWith("https://")) {
+      link = "http://" + url;
     }
-    navigation.navigate("WebViewEWaste", { url });
-  };
+  
+    navigation.navigate("WebViewEWaste", { url: link });
+  };  
   return (
     <EWasteSteps
       headerstyle={{ marginTop: Platform.OS === "ios" ? "15%" : "13%" }}
@@ -323,6 +328,8 @@ const EWasteActionScreen = ({ route }: Props) => {
       step1Title={LanguageTranslation("EWASTE_STEP_1", language)}
       step1HeaderTitle={LanguageTranslation("EWASTE_STEP_1_HEADER", language)}
       step1Body={LanguageTranslation("EWASTE_STEP_1_BODY", language)}
+      mapHeading={LanguageTranslation("EWASTE_GET_DIRECTIONS", language)}
+      urlheading={LanguageTranslation("EWASTE_STEP_1_INFO", language)}
       step2Title={LanguageTranslation("EWASTE_STEP_2", language)}
       step2HeaderTitle={LanguageTranslation("EWASTE_STEP_2_HEADER", language)}
       step3Title={LanguageTranslation("EWASTE_STEP_3", language)}
