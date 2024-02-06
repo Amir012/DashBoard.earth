@@ -10,10 +10,10 @@ export const styles = StyleSheet.create({
       color:Colors.primaryGround900,
     },
     description:{
-      alignSelf:'center',
       textAlign:'center',
+      alignContent:'center',
       marginTop:18,
-      paddingHorizontal:18,
+      paddingHorizontal:36,
       ...Typography.dropdownText_deading,
     },
     boxForImage:{
