@@ -46,7 +46,7 @@ const ImageUpload: React.FC<ImageUploadProps> = ({
       >
         <Text style={styles.Heading}>{titleText}</Text>
         {descriptionText ? (
-          <Text style={styles.description}>{descriptionText}</Text>
+          <Text style={styles.description} numberOfLines={3}>{descriptionText}</Text>
         ) : null}
         <View style={styles.boxForImage}>
             <Image source={imageSource} style={imageUploadStyle.image} />
