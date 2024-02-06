@@ -52,7 +52,7 @@ const EWasteActionScreen = ({ route }: Props) => {
   });
 
   useEffect(() => {
-    if (!trackingStateData?.mvpTrackExists) {
+    if (trackingStateData?.mvpTrackExists == false) {
       setEWasteLoading(true);
       createTrackMembership(compostTrack?.tracks?.nodes[0]?.id);
     } else if (trackingStateData?.mvpTrackExists && !userActionCreated) {
@@ -225,10 +225,10 @@ const EWasteActionScreen = ({ route }: Props) => {
   const generateRNFile = (uri: any, name: any) => {
     return uri
       ? new ReactNativeFile({
-          uri,
-          type: mime.lookup(uri) || "image",
-          name,
-        })
+        uri,
+        type: mime.lookup(uri) || "image",
+        name,
+      })
       : null;
   };
 
@@ -300,15 +300,15 @@ const EWasteActionScreen = ({ route }: Props) => {
       event: "clicked_faq_ewaste",
       userId: loggedInUserId,
     });
-  
+
     if (!url) {
       link = "http://" +  "www.dashboard.earth/ewaste-faq";
     } else if (typeof url === 'string' && !url.startsWith("http://") && !url.startsWith("https://")) {
       link = "http://" + url;
     }
-  
+
     navigation.navigate("WebViewEWaste", { url: link });
-  };  
+  };
   return (
     <EWasteSteps
       headerstyle={{ marginTop: Platform.OS === "ios" ? "15%" : "13%" }}
