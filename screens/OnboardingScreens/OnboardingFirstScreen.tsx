@@ -4,13 +4,18 @@ import { useRecoilValue } from "recoil";
 import { LanguageData } from "services/state";
 import { analytics, analyticsService } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
-import { OnboardingFirst } from "./components/OnboardingFirst";
+import { OnboardingFirstDefault } from "./components/OnBoardingFirstVarients/OnboardingFirst_Default";
+import { remoteConfigService } from "services/remoteConfig";
+import { OnboardingFirstVarient_A } from "./components/OnBoardingFirstVarients/OnboardingFirstVarient_A";
+import { OnboardingFirstVarient_B } from "./components/OnBoardingFirstVarients/OnboardingFirstVarient_B";
+import { OnboardingFirstVarient_C } from "./components/OnBoardingFirstVarients/OnboardingFirstVarient_C";
 
 interface Props {
   navigation: any;
 }
 
 const OnboardingFirstScreen = ({ navigation }: Props) => {
+  const secondExperiment = remoteConfigService.getString("SPLASHSCREEN");
   const language = useRecoilValue(LanguageData);
 
   const { Segment } = useSegment();
@@ -18,6 +23,9 @@ const OnboardingFirstScreen = ({ navigation }: Props) => {
   const handleNavigation = () => {
     analyticsService.track({
       event: "get_started_clicked",
+      eventProperties: {
+        varient:secondExperiment,
+      },
     });
     navigation.navigate("Onboarding2");
   };
@@ -34,27 +42,75 @@ const OnboardingFirstScreen = ({ navigation }: Props) => {
     analyticsService.track({ event: "onboarding_sign_in_clicked", userId: "" });
     navigation.navigate("CompostSignInScreen");
   };
+  let renderedComponent;
 
+  if (secondExperiment === "D") {
+    renderedComponent = (
+      <OnboardingFirstDefault
+        buttonCTA={LanguageTranslation("SPLASH_SCREEN_CTA_DD", language)}
+        onCTAPress={handleNavigation}
+        onNonResidentPress={handleNonResident}
+        nonResidentText={LanguageTranslation("SPLASH_SCREEN_NOT_AN_LA_RESIDENT_AA", language)}
+        signInButtonText={LanguageTranslation("SPLASH_SCREEN_LOG_IN_AA", language)}
+        alreadyHaveAnAccountText={LanguageTranslation("SPLASH_SCREEN_ALREADY_HAVE_AN_ACCOUNT_AA", language)}
+        onSignInPress={handleSignIn}
+        onboardingDescripton={LanguageTranslation("SPLASH_SCREEN_BODY_DD", language)}
+      />
+    );
+  } else if (secondExperiment === "A") {
+    renderedComponent = (
+      <OnboardingFirstVarient_A
+        buttonCTA={LanguageTranslation("SPLASH_SCREEN_CTA_AA", language)}
+        onCTAPress={handleNavigation}
+        onNonResidentPress={handleNonResident}
+        nonResidentText={LanguageTranslation("SPLASH_SCREEN_NOT_AN_LA_RESIDENT_AA", language)}
+        signInButtonText={LanguageTranslation("SPLASH_SCREEN_LOG_IN_AA", language)}
+        alreadyHaveAnAccountText={LanguageTranslation("SPLASH_SCREEN_ALREADY_HAVE_AN_ACCOUNT_AA", language)}
+        onSignInPress={handleSignIn}
+        onboardingDescripton={LanguageTranslation("SPLASH_SCREEN_BODY_AA", language)}
+      />
+    );
+  } else if (secondExperiment === "B") {
+    renderedComponent = (
+      <OnboardingFirstVarient_B
+        buttonCTA={LanguageTranslation("SPLASH_SCREEN_CTA_BB", language)}
+        onCTAPress={handleNavigation}
+        onNonResidentPress={handleNonResident}
+        nonResidentText={LanguageTranslation("SPLASH_SCREEN_NOT_AN_LA_RESIDENT_AA", language)}
+        signInButtonText={LanguageTranslation("SPLASH_SCREEN_LOG_IN_AA", language)}
+        alreadyHaveAnAccountText={LanguageTranslation("SPLASH_SCREEN_ALREADY_HAVE_AN_ACCOUNT_AA", language)}
+        onSignInPress={handleSignIn}
+        onboardingDescripton={LanguageTranslation("SPLASH_SCREEN_BODY_BB", language)}
+      />
+    );
+  } else if (secondExperiment === "C") {
+    renderedComponent = (
+      <OnboardingFirstVarient_C
+        // onboardingTitle={LanguageTranslation("SPLASH_SCREEN_HEADER", language)}
+        buttonCTA={LanguageTranslation("SPLASH_SCREEN_CTA_CC", language)}
+        onCTAPress={handleNavigation}
+        onNonResidentPress={handleNonResident}
+        nonResidentText={LanguageTranslation("SPLASH_SCREEN_NOT_AN_LA_RESIDENT_AA", language)}
+        signInButtonText={LanguageTranslation("SPLASH_SCREEN_LOG_IN_AA", language)}
+        alreadyHaveAnAccountText={LanguageTranslation("SPLASH_SCREEN_ALREADY_HAVE_AN_ACCOUNT_AA", language)}
+        onSignInPress={handleSignIn}
+        onboardingDescripton={LanguageTranslation("SPLASH_SCREEN_BODY_CC", language)}
+      />
+    );
+  } else {
+    <OnboardingFirstDefault
+    buttonCTA={LanguageTranslation("SPLASH_SCREEN_CTA_DD", language)}
+    onCTAPress={handleNavigation}
+    onNonResidentPress={handleNonResident}
+    nonResidentText={LanguageTranslation("SPLASH_SCREEN_NOT_AN_LA_RESIDENT_AA", language)}
+    signInButtonText={LanguageTranslation("SPLASH_SCREEN_LOG_IN_AA", language)}
+    alreadyHaveAnAccountText={LanguageTranslation("SPLASH_SCREEN_ALREADY_HAVE_AN_ACCOUNT_AA", language)}
+    onSignInPress={handleSignIn}
+    onboardingDescripton={LanguageTranslation("SPLASH_SCREEN_BODY_DD", language)}
+  />
+  }
   return (
-    <OnboardingFirst
-      onboardingTitle={
-        LanguageTranslation("SPLASH_SCREEN_HEADER", language)
-      }
-      buttonCTA={LanguageTranslation("SPLASH_SCREEN_CTA", language)}
-      onCTAPress={handleNavigation}
-      onNonResidentPress={handleNonResident}
-      nonResidentText={LanguageTranslation(
-        "ENTRY_NOT_AN_LA_RESIDENT",
-        language
-      )}
-      signInButtonText={LanguageTranslation("ENTRY_LOG_IN", language)}
-      alreadyHaveAnAccountText={LanguageTranslation(
-        "ENTRY_ALREADY_HAVE_AN_ACCOUNT",
-        language
-      )}
-      onSignInPress={handleSignIn}
-      onboardingDescripton={LanguageTranslation("SPLASH_SCREEN_BODY", language)}
-    />
+  <>{renderedComponent}</>
   );
 };
 
