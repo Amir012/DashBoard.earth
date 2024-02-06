@@ -23,9 +23,6 @@ const OnboardingFirstScreen = ({ navigation }: Props) => {
   const handleNavigation = () => {
     analyticsService.track({
       event: "get_started_clicked",
-      eventProperties: {
-        varient:secondExperiment,
-      },
     });
     navigation.navigate("Onboarding2");
   };
@@ -98,15 +95,15 @@ const OnboardingFirstScreen = ({ navigation }: Props) => {
       />
     );
   } else {
-    <OnboardingFirstDefault
-    buttonCTA={LanguageTranslation("SPLASH_SCREEN_CTA_DD", language)}
+    <OnboardingFirstVarient_B
+    buttonCTA={LanguageTranslation("SPLASH_SCREEN_CTA_BB", language)}
     onCTAPress={handleNavigation}
     onNonResidentPress={handleNonResident}
     nonResidentText={LanguageTranslation("SPLASH_SCREEN_NOT_AN_LA_RESIDENT_AA", language)}
     signInButtonText={LanguageTranslation("SPLASH_SCREEN_LOG_IN_AA", language)}
     alreadyHaveAnAccountText={LanguageTranslation("SPLASH_SCREEN_ALREADY_HAVE_AN_ACCOUNT_AA", language)}
     onSignInPress={handleSignIn}
-    onboardingDescripton={LanguageTranslation("SPLASH_SCREEN_BODY_DD", language)}
+    onboardingDescripton={LanguageTranslation("SPLASH_SCREEN_BODY_BB", language)}
   />
   }
   return (
