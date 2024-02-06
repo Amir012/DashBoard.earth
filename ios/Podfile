@@ -26,6 +26,9 @@ target 'DashboardEarth' do
     :app_path => "#{Dir.pwd}/.."
   )
 
+  rn_maps_path = '../node_modules/react-native-maps'
+  pod 'react-native-google-maps', :path => rn_maps_path
+
   pod "FirebaseCore", :modular_headers => true
   pod "FirebaseMessaging", :modular_headers => true
   pod "GoogleUtilities", :modular_headers => true
