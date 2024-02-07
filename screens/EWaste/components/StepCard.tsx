@@ -65,7 +65,7 @@ const StepCard = ({
         {url?
           (<View style={styles.url}>
             <TouchableOpacity onPress={()=>OnLinkPress()}>
-            <Text style={[styles.urlText]}>{"hello"}</Text>
+            <Text style={[styles.urlText]}>{url}</Text>
             </TouchableOpacity>
             
           </View>):null}
