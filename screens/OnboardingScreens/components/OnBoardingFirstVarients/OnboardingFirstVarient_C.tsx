@@ -22,7 +22,7 @@ interface Props {
   onboardingDescripton: string;
 }
 
-const OnboardingFirst = ({
+const OnboardingFirstVarient_C = ({
   onboardingTitle,
   buttonCTA,
   onCTAPress,
@@ -42,8 +42,9 @@ const OnboardingFirst = ({
       />
       <OnboardingHeading
         container_style={styles.text_Container}
-        des_line={4}
+        des_line={3}
         title={onboardingTitle}
+        des_style={isScreenHeightLessThan700?styles.smallDeviceDes:styles.Description}
         description={onboardingDescripton}
       />
       <View style={{ paddingTop: 20, zIndex: 1 }}>
@@ -105,7 +106,7 @@ const styles = StyleSheet.create({
   },
   text_Container: {
     marginTop: Platform?.OS === "ios" ? "13%" : "10%",
-    paddingHorizontal: 39,
+    paddingHorizontal: 32,
     width: "100%",
   },
   smallDeviceTextContainer: {
@@ -119,11 +120,18 @@ const styles = StyleSheet.create({
     color: Colors.primaryGround900,
   },
   Description: {
-    paddingTop: 40,
+    textAlign:'center',
+    marginTop: "20%",
     color: "#253837",
-    fontFamily: "gilroy-semibold",
-    fontSize: 24,
-    lineHeight: 28.8,
+    marginBottom:98,
+    ...Typography.gilroy_bold_32_384,
+  },
+  smallDeviceDes:{
+    textAlign:'center',
+    marginTop: "10%",
+    color: "#253837",
+    marginBottom:"12%",
+    ...Typography.gilroy_bold_32_384,
   },
   Descriptionforsmalldevice: {
     ...Typography.gilroy_semibold_32_384,
@@ -155,7 +163,7 @@ const styles = StyleSheet.create({
   notLAContainer: {
     position: "absolute",
     flex: 1,
-    bottom: 22,
+    bottom: 32,
     zIndex: 1,
     alignSelf: "center",
   },
@@ -178,4 +186,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export { OnboardingFirst };
+export { OnboardingFirstVarient_C };

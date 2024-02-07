@@ -1,16 +1,14 @@
 import { StoryObj } from "@storybook/react-native";
-import { OnboardingFirst } from "screens/OnboardingScreens/components/OnboardingFirst";
+import { OnboardingFirstDefault } from "screens/OnboardingScreens/components/OnBoardingFirstVarients/OnboardingFirst_Default";
 
 export default {
   title: "Onboarding/Screens",
 };
 
-export const OnboardingFirstStory: StoryObj<typeof OnboardingFirst> = {
+export const OnboardingFirstStory: StoryObj<typeof OnboardingFirstDefault> = {
   name: "Onboarding First",
   render: () => (
-    <OnboardingFirst
-      firstExperiment={true}
-      onboardingTitle={"Welcome!"}
+    <OnboardingFirstDefault
       buttonCTA={"GET STARTED"}
       onCTAPress={() => {}}
       onNonResidentPress={() => {}}
@@ -18,7 +16,7 @@ export const OnboardingFirstStory: StoryObj<typeof OnboardingFirst> = {
       signInButtonText={"Log in"}
       alreadyHaveAnAccountText={""}
       onSignInPress={() => {}}
-      onboardingDescripton={"We’re on a mission to get you paid to adapt to climate change."}
+      onboardingDescripton={"Take climate action. Earn rewards!"}
     />
   ),
 };
