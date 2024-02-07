@@ -4,7 +4,7 @@ import Colors from "constants/Colors";
 import { View, StyleSheet, Text, TouchableOpacity } from "react-native";
 import TooltipTopArrow from "assets/svg/TooltipTopArrow.svg";
 import TooltipTopArrow1 from "assets/svg/TooltipTopArrow1.svg";
-
+import Typography from "constants/Typography";
 export enum TooltipArrowPosition {
   LEFT = "left",
   RIGHT = "right",
@@ -97,7 +97,7 @@ const styles = StyleSheet.create({
   compostActionToolTipBody: {
     paddingTop: 8,
   },
-  compostActionToolTipBodyText: { textAlign: "center" },
+  compostActionToolTipBodyText: { textAlign: "center",...Typography.gilorymedium_14_line18,color:Colors.primaryGround900 },
   compostActionToolTipAction: { paddingTop: 12 },
   compostActionToolTipButton: {
     paddingVertical: 8,
@@ -110,9 +110,7 @@ const styles = StyleSheet.create({
   },
   compostActionToolTipButtonText: {
     color: Colors.white,
-    fontSize: 12,
-    fontWeight: "600",
-    lineHeight: 18,
+    ...Typography.gilorysemi_12_line18,
     paddingLeft: 5,
   },
 });
