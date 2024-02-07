@@ -47,7 +47,11 @@ DashboardEarthPushNotificationsHandler* notificationHandler = [[DashboardEarthPu
 {
   [FIRApp configure];
   
-  [GMSServices provideAPIKey:[RNCConfig envFor:@"GOOGLE_API_KEY"]];
+  NSString *plistPath = [[NSBundle mainBundle] pathForResource:@"GoogleService-Info" ofType:@"plist"];
+  NSDictionary *plistContent = [NSDictionary dictionaryWithContentsOfFile:plistPath];
+  id value = [plistContent objectForKey:@"API_KEY"];
+
+  [GMSServices provideAPIKey:value];
   
 //Custom Add For FB
   [[FBSDKApplicationDelegate sharedInstance] application:application

@@ -1,10 +1,17 @@
-import { View } from "react-native";
 import EWasteMap from "./components/EWasteMap";
 
-const EWasteMapScreen = () => {
-    return (
-            <EWasteMap />
-    );
+interface EWasteMapScreenProps {
+  navigation: any;
 }
+
+const EWasteMapScreen = ({ navigation }: EWasteMapScreenProps) => {
+  return (
+    <EWasteMap
+      onBackPress={() => {
+        navigation.goBack();
+      }}
+    />
+  );
+};
 
 export default EWasteMapScreen;
