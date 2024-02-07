@@ -94,6 +94,11 @@ export default {
     fontFamily: "gilroy-semibold",
     lineHeight: 14.4,
   },
+  gilorysemi_12_line18: {
+    fontSize: 12,
+    fontFamily: "gilroy-semibold",
+    lineHeight: 18,
+  },
   gilory_24_line28: {
     fontSize: 24,
     fontFamily: "gilroy-bold",
@@ -706,7 +711,7 @@ export default {
     lineHeight: 31,
   },
   //Sprint 33
-  gilorysemi_15_line133: {
+  gilorysemi_15_line20: {
     fontFamily: "gilroy-semibold",
     fontSize: 15,
     lineHeight: 20,
