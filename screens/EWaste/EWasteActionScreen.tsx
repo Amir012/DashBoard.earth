@@ -144,11 +144,11 @@ const EWasteActionScreen = ({ route }: Props) => {
         userAction: result?.data?.createUserAction?.userAction,
         mvpTrackExists: true,
       });
-      setEWasteLoading(false);
       setCurrentUserAction(result?.data?.createUserAction?.userAction);
-    } else if (trackingStateData.eWasteUserAction) {
       setEWasteLoading(false);
+    } else if (trackingStateData.eWasteUserAction) {
       setCurrentUserAction(trackingStateData.eWasteUserAction);
+      setEWasteLoading(false);
     }
   };
 

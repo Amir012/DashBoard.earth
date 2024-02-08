@@ -759,6 +759,7 @@ export const GET_USER_ACTIONS = gql`
       totalCount
       nodes {
         id
+        actionCompleteDate
         actionId
         track {
           dataTags

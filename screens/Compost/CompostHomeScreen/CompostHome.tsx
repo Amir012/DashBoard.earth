@@ -150,7 +150,8 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     compostUserAction,
     compostUserActionExist,
     compostUserActionWeek,
-    mvpCompostAction
+    mvpCompostAction,
+    isLoading
   } = useTrackActions();
 
   useEffect(() => {
@@ -416,7 +417,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       userId: loggedInUserId,
     });
 
-    if (compostUserActionExist) {
+    if (compostUserAction && !compostUserAction?.complete) {
       await createAndUpdateCompostAction();
       analyticsService.track({
         event: "MVP_homescreen_log_action_clicked",
@@ -556,34 +557,35 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   };
 
+  console.log(JSON.stringify(compostUserAction, null,2), "compostUserAction")
+  console.log(JSON.stringify(!compostUserAction?.complete, null,2), "!compostUserAction?.complete")
+
   useEffect(() => {
-    const tracksCount = mvpTrackData?.tracks?.nodes?.length ?? 0;
-    if (tracksCount > 0) {
-      let currentDate = moment(new Date()).startOf("day");
-      const firstTrack = mvpTrackData?.tracks?.nodes?.[0];
-      const firstTrackAction = firstTrack?.trackActions?.nodes?.[0];
-      const firstTrackActionUserAction =
-        firstTrackAction?.action?.userActions?.nodes?.[0];
-
-      let actionCompletionDate = undefined;
-
-      if (firstTrackActionUserAction?.actionCompleteDate) {
-        actionCompletionDate = moment(
-          firstTrackActionUserAction?.actionCompleteDate,
-          "MM/DD/YYYY"
-        );
+    if(!isLoading){
+      if(!mvpTrackExists || !compostUserAction){
+        setLoading(false);
+        return
+      } else if (compostUserAction) {
+        let currentDate = moment(new Date()).startOf("day");
+        const firstTrackActionUserAction = compostUserAction;
+        let actionCompletionDate = undefined;
+        if (compostUserAction?.actionCompleteDate) {
+          actionCompletionDate = moment(
+            firstTrackActionUserAction?.actionCompleteDate,
+            "MM/DD/YYYY"
+          );
+        }
+        setCompostComplete(true);
+        if (
+          actionCompletionDate === undefined ||
+          actionCompletionDate.isBefore(currentDate)
+        ) {
+          setCompostComplete(false);
+        }
+        setLoading(false);
       }
-
-      setCompostComplete(true);
-      if (
-        actionCompletionDate === undefined ||
-        actionCompletionDate.isBefore(currentDate)
-      ) {
-        setCompostComplete(false);
-      }
-      setLoading(false);
     }
-  }, [mvpTrackData]);
+  }, [compostUserAction, isLoading]);
 
   useEffect(() => {
     if (route?.params?.storybook) {
@@ -600,7 +602,6 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     } else {
       prevMonday.setDate(date.getDate() - (day - 1));
     }
-
     return prevMonday;
   }
 

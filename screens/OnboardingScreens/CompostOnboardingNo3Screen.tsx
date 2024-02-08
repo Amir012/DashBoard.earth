@@ -23,6 +23,7 @@ import { TooltipStep } from "components/CompostActionTooltip";
 import { useUserSettings } from "context/UserProvider";
 import { CREATE_COMPOST_USER_ACTION, GET_COMPOST_ACTION_COMPLETEION_COUNT, GET_COMPOST_TRACK_LIST } from "modules/Actions";
 import { GET_USER_ACTION_WEEK_IMPACT } from "modules/Objects";
+import { useState } from "react";
 
 interface Props {
   navigation: any;
@@ -36,6 +37,7 @@ const CompostOnboardingNo3Screen: React.FC<Props> = ({ navigation }) => {
   const compostTrack = useRecoilValue(compostTrackData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const { requestShowTooltip } = useUserSettings();
+  const [loading, setLoading] = useState(false);
   const trackingStateData = useRecoilValue(trackingState);
   const onBackPress = () => {
     navigation.goBack();
@@ -58,6 +60,7 @@ const CompostOnboardingNo3Screen: React.FC<Props> = ({ navigation }) => {
     });
 
     setCompostTrack(true);
+    setLoading(false);
     navigation.replace("CompostRoot", {
       screen: "Track",
     });
@@ -71,6 +74,7 @@ const CompostOnboardingNo3Screen: React.FC<Props> = ({ navigation }) => {
     });
 
     if (compostTrack?.tracks?.nodes?.length > 0) {
+      setLoading(true);
       if (trackingStateData?.mvpTrackExists) {
         createUserAction(trackingStateData?.mvpTrackId, trackingStateData?.mvpCompostAction?.actionId);
       } else {
@@ -140,7 +144,7 @@ const CompostOnboardingNo3Screen: React.FC<Props> = ({ navigation }) => {
   const onText3Press = (expanded: boolean) => {
     if (expanded) {
       analyticsService.track({
-        event: "MVP_no_flow_get_started_3_expanded",
+        event: "# MVP_no_flow_get_started_3_expanded",
         userId: loggedInUserId,
       });
     }
@@ -155,6 +159,7 @@ const CompostOnboardingNo3Screen: React.FC<Props> = ({ navigation }) => {
         headerImageSource={require("../../assets/images/Fork_Image4.png")}
         onBackPress={onBackPress}
         onNextPress={onNavigateNext}
+        loading={loading}
         headerText1={LanguageTranslation("ONBOARDING_NO_3_HEADER", language)}
         list1Text={LanguageTranslation("ONBOARDING_NO_3_LIST_1", language)}
         list2Text={LanguageTranslation("ONBOARDING_NO_3_LIST_2", language)}
@@ -172,7 +177,4 @@ const CompostOnboardingNo3Screen: React.FC<Props> = ({ navigation }) => {
 };
 
 export default CompostOnboardingNo3Screen;
-function requestShowTooltip(COMPOST_ONBOARDING: TooltipStep) {
-  throw new Error("Function not implemented.");
-}
 
