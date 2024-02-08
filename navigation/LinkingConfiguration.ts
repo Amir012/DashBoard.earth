@@ -1,5 +1,6 @@
 import * as Linking from "expo-linking";
 import Branch from "react-native-branch";
+import { branchLinkFollowed } from "screens/Auth/component/AnalyticsFunction";
 import { storageService } from "services/storage";
 
 // npx uri-scheme open exp://192.168.13.26:19000/--/Root/discover/ActionScreen/dc4dcb63-76ed-4f1b-fad7-2027d7f8b106 --ios
@@ -40,6 +41,10 @@ export default {
     // Next, you would need to subscribe to incoming links from your third-party integration
     // For example, to get to subscribe to incoming links from branch.io:
     const unsubscribe = Branch.subscribe(async ({ error, params, uri }) => {
+      if (params?.["+clicked_branch_link"]) {
+        branchLinkFollowed(params);
+      }
+
       const user_Id = await storageService.getUserId();
 
       if (!user_Id) {

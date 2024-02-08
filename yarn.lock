@@ -13587,10 +13587,10 @@ react-native-appsflyer@6.10.2:
   resolved "https://registry.yarnpkg.com/react-native-appsflyer/-/react-native-appsflyer-6.10.2.tgz#4e6b40c926be0219422aac37cbdad6a489512733"
   integrity sha512-2DJlWor/PlPusysj2qGsQvs2TL4JFm5k5meNUKsnskATlATffpbqnAEupLxLpPtLR9Z+Kr08XhNE2BK4X3uvfw==
 
-react-native-branch@^5.9.2:
-  version "5.9.2"
-  resolved "https://registry.yarnpkg.com/react-native-branch/-/react-native-branch-5.9.2.tgz#72c7e2fb2f13d48fa52bf4d9d7876eb0e251f5b2"
-  integrity sha512-gOiFtlQNAvnNKBWB0yfZssDSgg6KJ4LyBvTD399+dW4i/iWW6xOiWDwS15huXQ1QLCsjyseiKxy90UBYOKJsPw==
+react-native-branch@^6.0.0:
+  version "6.0.0"
+  resolved "https://registry.yarnpkg.com/react-native-branch/-/react-native-branch-6.0.0.tgz#a0919623a6b6ae8cfbb87613060ee1fa3026fcf0"
+  integrity sha512-6OWRgwZJpAMGpmF+rTAlN8VdPz7TJspPaIztqEQAzCOXv/1+NomW2ov81piGfeMj5y5ASM9M3oB1Gp7EqITWGQ==
 
 react-native-btr@^2.2.0:
   version "2.2.0"
