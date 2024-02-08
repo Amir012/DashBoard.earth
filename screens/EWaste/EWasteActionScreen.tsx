@@ -52,7 +52,7 @@ const EWasteActionScreen = ({ route }: Props) => {
   });
 
   useEffect(() => {
-    if (!trackingStateData?.mvpTrackExists) {
+    if (trackingStateData?.mvpTrackExists == false) {
       setEWasteLoading(true);
       createTrackMembership(compostTrack?.tracks?.nodes[0]?.id);
     } else if (trackingStateData?.mvpTrackExists && !userActionCreated) {
@@ -225,10 +225,10 @@ const EWasteActionScreen = ({ route }: Props) => {
   const generateRNFile = (uri: any, name: any) => {
     return uri
       ? new ReactNativeFile({
-          uri,
-          type: mime.lookup(uri) || "image",
-          name,
-        })
+        uri,
+        type: mime.lookup(uri) || "image",
+        name,
+      })
       : null;
   };
 

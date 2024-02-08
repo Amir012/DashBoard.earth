@@ -302,7 +302,6 @@ export const MainNavigation = ({ navigation }: Props) => {
     ) {
       global.pathLinkFollowed = true;
       global.pathLinkFollowedForCustomerIO = true;
-      branchLinkFollowed(ParamsList);
     }
 
     if (ParamsList?.data?.orgId || ParamsList?.orgId) {
@@ -405,7 +404,6 @@ export const MainNavigation = ({ navigation }: Props) => {
     ) {
       global.pathLinkFollowedForCustomerIO = false;
       global.pathLinkFollowed = true;
-      branchLinkFollowed(ParamsList);
       branchLinkFollowedForCustomerIO(
         ParamsList,
         userId,

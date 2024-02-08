@@ -96,10 +96,13 @@ import EWasteOnboardingNoScreen from "screens/OnboardingScreens/EWasteOnboarding
 import EWasteOnboardingYesScreen from "screens/OnboardingScreens/EWasteOnboardingYesScreen";
 import WebViewEWaste from "screens/EWaste/components/WebView";
 import EWasteMapScreen from "screens/EWaste/EWasteMapScreen";
+import { remoteConfigService } from "services/remoteConfig";
 
 const Stack = createStackNavigator();
 
 const RootNavigator = () => {
+  const secondExperiment = remoteConfigService.getString("SPLASHSCREEN");
+
   const latestAppState = React.useRef(AppState.currentState);
 
   const throtteledStateHandler = throttle(
@@ -152,6 +155,9 @@ const RootNavigator = () => {
     const userId: any = await storageService.getUserId();
     analyticsService.track({ event: "session_started", userId });
     analyticsService.track({ event: "app_open", userId });
+    analyticsService.track({ event: "firebase_varient", eventProperties: {
+      varient:secondExperiment,
+    }, userId });
   };
   return (
     <Stack.Navigator

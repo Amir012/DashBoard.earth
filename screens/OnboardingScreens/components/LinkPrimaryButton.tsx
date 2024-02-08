@@ -8,6 +8,7 @@ interface LinkButtonProps {
   onPress: () => void;
   first_text: string;
   button_conatiner?: any;
+  textStyle:any;
 }
 
 const LinkPrimaryButton = ({
@@ -15,14 +16,15 @@ const LinkPrimaryButton = ({
   onPress,
   first_text,
   button_conatiner,
+  textStyle
 }: LinkButtonProps) => {
   return (
     <View style={button_conatiner ? button_conatiner : styles.Login}>
-      <Text style={styles.start_text}>{first_text}</Text>
+      <Text style={textStyle?textStyle:styles.start_text}>{first_text}</Text>
       <TouchableOpacity onPress={onPress}>
         <Text
           style={[
-            styles.start_text,
+            textStyle?textStyle:styles.start_text,
             { textDecorationLine: "underline", marginLeft: 2 },
           ]}
         >

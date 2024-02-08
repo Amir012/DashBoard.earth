@@ -69,6 +69,18 @@ DashboardEarthPushNotificationsHandler* notificationHandler = [[DashboardEarthPu
   bridge.surfacePresenter = _bridgeAdapter.surfacePresenter;
 #endif
 
+  // Uncomment this line to use the test key instead of the live one.
+  // [RNBranch useTestInstance];
+  
+  NSString *apiKey = [RNCConfig envFor:@"MIXPANEL_API_KEY"];
+  MixpanelUtil* util = [[MixpanelUtil alloc] init];
+  [util initializeMixpanelWithToken:apiKey];
+  
+  NSString* distinctId = [util getDistinctID];
+  [RNBranch.branch checkPasteboardOnInstall];
+  [RNBranch.branch setRequestMetadataKey:@"$mixpanel_distinct_id" value:distinctId];
+  [RNBranch initSessionWithLaunchOptions:launchOptions isReferrable:YES];
+
   UIView *rootView = [self.reactDelegate createRootViewWithBridge:bridge moduleName:@"main" initialProperties:nil];
 
   rootView.backgroundColor = [UIColor whiteColor];
@@ -79,17 +91,6 @@ DashboardEarthPushNotificationsHandler* notificationHandler = [[DashboardEarthPu
   [self.window makeKeyAndVisible];
 
   [super application:application didFinishLaunchingWithOptions:launchOptions];
-
-  // Uncomment this line to use the test key instead of the live one.
-  // [RNBranch useTestInstance];
-  
-  NSString *apiKey = [RNCConfig envFor:@"MIXPANEL_API_KEY"];
-  MixpanelUtil* util = [[MixpanelUtil alloc] init];
-  [util initializeMixpanelWithToken:apiKey];
-  
-  NSString* distinctId = [util getDistinctID];
-  [[Branch getInstance] setRequestMetadataKey:@"$mixpanel_distinct_id" value:distinctId];
-  [RNBranch initSessionWithLaunchOptions:launchOptions isReferrable:YES];
 
   [notificationHandler setupCustomerIOClickHandling:self];
   

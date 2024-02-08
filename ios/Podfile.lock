@@ -10,7 +10,7 @@ PODS:
   - AppsFlyerFramework/Main (6.10.1)
   - ASN1Decoder (1.9.0)
   - boost (1.76.0)
-  - BranchSDK (2.2.1)
+  - BranchSDK (3.0.0)
   - CustomerIO-DashboardEarth (2.10.1-modified):
     - CustomerIO-DashboardEarth/Tracking (= 2.10.1-modified)
   - CustomerIO-DashboardEarth/MessagingInApp (2.10.1-modified):
@@ -497,8 +497,8 @@ PODS:
     - React
   - react-native-blur (4.3.2):
     - React-Core
-  - react-native-branch (5.9.2):
-    - BranchSDK (= 2.2.1)
+  - react-native-branch (6.0.0):
+    - BranchSDK (= 3.0.0)
     - React-Core
   - react-native-config (1.5.1):
     - react-native-config/App (= 1.5.1)
@@ -1037,7 +1037,7 @@ SPEC CHECKSUMS:
   AppsFlyerFramework: 88a6eed37ad52bcee4ad74232efa8e22809d06c9
   ASN1Decoder: 4f4bbcaf1d1b8be56daa3280e82863a607f5bda9
   boost: a7c83b31436843459a1961bfd74b96033dc77234
-  BranchSDK: cb046c2714b03e573484ce9e349e2ddbad7016e8
+  BranchSDK: e9c0332b2655cf0357d93db479d07152b059e434
   CustomerIO-DashboardEarth: 42a9a1300f34f36db1beb1dfe3a4d2becf443fa1
   customerio-reactnative: 4c529c33f6cef93277024d9d59d576f80091a42e
   CustomerIOCommon-DashboardEarth: 07be6136cd9a915716588f3d58ebccba113313cf
@@ -1131,7 +1131,7 @@ SPEC CHECKSUMS:
   React-logger: 96d904c5bc87c2660d48e6a36fb2edf65f9cfb11
   react-native-appsflyer: 3c466bf329ee1bb556ed774af2b2cc5685c7325a
   react-native-blur: cfdad7b3c01d725ab62a8a729f42ea463998afa2
-  react-native-branch: 021b9c261f732d0950e9a304284779d48bf81109
+  react-native-branch: 1f580cc94b3511ccec071a3adc9d2b9924946b85
   react-native-config: f9f79d5def238112f8e202d1529330308cf03699
   react-native-fbsdk-next: 9c40664b1501be29572795c2e4c8e347f39f556f
   react-native-google-maps: 8007277310c0d0f7266f7987e511fb3f5505f3f2
