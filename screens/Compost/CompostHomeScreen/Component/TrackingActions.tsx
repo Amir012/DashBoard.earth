@@ -16,10 +16,10 @@ interface Props {
   trackingComplete?: boolean;
   EWasteComplete?: boolean;
   CompostActionHeading?: string;
-  CompostCompleteionText?:String;
-  CompostCompleteionText2?:String;
-  EWasteCompleteionText?:String;
-  EWasteCompleteionText2?:String;
+  CompostCompleteionText?: String;
+  CompostCompleteionText2?: String;
+  EWasteCompleteionText?: String;
+  EWasteCompleteionText2?: String;
 }
 
 const TrackingActions: React.FC<Props> = ({
@@ -50,30 +50,38 @@ const TrackingActions: React.FC<Props> = ({
         {CompostActionHeading}
       </Text>
       <View style={styles.container}>
-        {trackingComplete ? (
-          <CircleImageView
-          completionHeading={CompostCompleteionText}
-          completionText={CompostCompleteionText2}
-        />
-        ) : (
-          <TrackingAction
-            onPressAction={onPressCompostAction}
-            titleText={titleCompostText}
-            descriptionText={descriptionCompostText}
-          />
-        )}
-        {EWasteComplete ? (
-           <CircleImageView
-           completionHeading={EWasteCompleteionText}
-           completionText={EWasteCompleteionText2}
-         />
-        ) : (
-          <TrackingAction
-            onPressAction={onPressEWasteAction}
-            titleText={titleEWasteText}
-            descriptionText={descriptionEWasteText}
-          />
-        )}
+        <View
+          style={styles.action}
+        >
+          {trackingComplete ? (
+            <CircleImageView
+              completionHeading={CompostCompleteionText}
+              completionText={CompostCompleteionText2}
+            />
+          ) : (
+            <TrackingAction
+              onPressAction={onPressCompostAction}
+              titleText={titleCompostText}
+              descriptionText={descriptionCompostText}
+            />
+          )}
+        </View>
+        <View
+          style={styles.action}
+        >
+          {EWasteComplete ? (
+            <CircleImageView
+              completionHeading={EWasteCompleteionText}
+              completionText={EWasteCompleteionText2}
+            />
+          ) : (
+            <TrackingAction
+              onPressAction={onPressEWasteAction}
+              titleText={titleEWasteText}
+              descriptionText={descriptionEWasteText}
+            />
+          )}
+        </View>
       </View>
     </View>
   );
@@ -82,11 +90,15 @@ const TrackingActions: React.FC<Props> = ({
 export default TrackingActions;
 
 const styles = StyleSheet.create({
+  action: {
+    flex: 1,
+    flexDirection: "row",
+    justifyContent: "center",
+  },
   container: {
     flexDirection: "row",
     width: "100%",
     marginTop: 28,
-    justifyContent: "space-evenly",
   },
   circleImage: { opacity: 0.5, height: 158, width: 158 },
   featuredforsmallDevice: {
