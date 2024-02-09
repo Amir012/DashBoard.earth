@@ -112,7 +112,7 @@ const EWasteActionScreen = ({ route }: Props) => {
     }
 
     if (
-      !trackingStateData.eWasteUserActionExists ||
+      (trackingStateData.eWasteUserActionExists && !trackingStateData.eWasteUserActionExists) ||
       trackingStateData.eWasteUserAction?.complete == true
     ) {
       let actionId = trackingStateData.eWasteActionId;
@@ -146,8 +146,8 @@ const EWasteActionScreen = ({ route }: Props) => {
       });
       setCurrentUserAction(result?.data?.createUserAction?.userAction);
       setEWasteLoading(false);
-    } else if (trackingStateData.eWasteUserAction) {
-      setCurrentUserAction(trackingStateData.eWasteUserAction);
+    } else if (trackingStateData?.eWasteUserAction) {
+      setCurrentUserAction(trackingStateData?.eWasteUserAction);
       setEWasteLoading(false);
     }
   };
