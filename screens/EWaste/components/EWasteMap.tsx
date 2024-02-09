@@ -1,5 +1,5 @@
 import Colors from "constants/Colors";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   Dimensions,
   View,
@@ -13,12 +13,17 @@ import {
 import MapView, { Callout, Marker, PROVIDER_GOOGLE } from "react-native-maps";
 import { SafeAreaView } from "react-native-safe-area-context";
 import CustomHeader from "screens/Compost/Component/HeaderComponent";
+import Close from "../../../assets/svg/Close.svg";
 
 interface MarkerInterface {
   latitude: number;
   longitude: number;
   title?: string;
   description?: string;
+  address?: string;
+  website?: string;
+  phone?: string;
+  hours?: string;
   id?: string;
 }
 
@@ -34,71 +39,78 @@ const markers: Array<MarkerInterface> = [
     latitude: 34.2568681,
     longitude: -118.5052373,
     title: "Nicole Bernson SAFE Center - LA Sanitation & Environment",
-    description: "10241 Balboa Blvd, Northridge, CA 91325",
+    address: "10241 Balboa Blvd, Northridge, CA 91325",
+    description: "Waste management service",
+    website: "https://www.lacitysan.org/safecenters",
+    phone: "8007732489",
+    hours: "Saturday - Sunday 9:00am - 3:00pm",
     id: "1",
   },
   {
     latitude: 34.2376305,
     longitude: -118.3740217,
     title: "Randall Street SAFE Center - LA Sanitation & Environment",
-    description: "11025 Randall St, Sun Valley, CA 91352",
+    description: "Recycling center",
+    address: "11025 Randall St, Sun Valley, CA 91352",
+    website: "http://lacitysan.org/safecenters",
+    phone: "8007732489",
+    hours: "Saturday - Sunday 9:00am - 3:00pm",
     id: "2",
   },
   {
     latitude: 34.139127,
     longitude: -118.276488,
     title: "Los Angeles-Glendale SAFE Center - LA Sanitation & Environment",
-    description: "4600 Colorado Blvd, Los Angeles, CA 90039",
+    address: "10241 Balboa Blvd, Northridge, CA 91325",
+    description: "Government office",
+    website: "http://www.lacitysan.org/safecenters",
+    phone: "8007732489",
+    hours: "Saturday - Sunday 9:00am - 3:00pm",
     id: "3",
   },
   {
     latitude: 34.0683371,
     longitude: -118.4506912,
     title: "UCLA SAFE Center - LA Sanitation & Environment",
-    description: "550 Charles E Young Drive West, Los Angeles, CA 90095",
+    address: "550 Charles E Young Drive West, Los Angeles, CA 90095",
+    description: "Waste management service",
+    website: "http://www.lacitysan.org/safecenters",
+    phone: "8007732489",
+    hours: "Saturday - Sunday 9:00am - 3:00pm",
     id: "4",
   },
   {
     latitude: 34.0804204,
     longitude: -118.4944445,
     title: "Washington Boulevard SAFE Center - LA Sanitation & Environment",
-    description: "2649 E Washington Blvd, Los Angeles, CA 90021",
+    address: "2649 E Washington Blvd, Los Angeles, CA 90021",
+    description: "Waste management service",
+    website: "https://www.lacitysan.org/safecenters",
+    phone: "8007732489",
+    hours: "Saturday - Sunday 9:00am - 3:00pm",
     id: "5",
   },
   {
     latitude: 33.9860991,
     longitude: -118.1460413,
     title: "Homeboy Electronics Recycling",
-    description: "6433 Canning St, Commerce, CA 90040",
+    address: "2649 E Washington Blvd, Los Angeles, CA 90021",
+    description: "Waste management service",
+    website: "https://www.lacitysan.org/safecenters",
+    phone: "8007732489",
+    hours: "Saturday - Sunday 9:00am - 3:00pm",
     id: "6",
   },
   {
-    latitude: 33.9860991,
-    longitude: -118.1460413,
-    title: "Homeboy Electronics Recycling",
-    description: "6433 Canning St, Commerce, CA 90040",
-    id: "7",
-  },
-  {
-    latitude: 34.0804204,
-    longitude: -118.4944445,
+    latitude: 33.9305386,
+    longitude: -118.4360115,
     title: "Hyperion SAFE Center",
-    description: "7660 W Imperial Hwy B, Playa Del Rey, CA 90293",
+    address: "7660 W Imperial Hwy B, Playa Del Rey, CA 90293",
+    description: "Waste management service",
+    website: "https://www.lacitysan.org/safecenters",
+    phone: "8007732489",
+    hours: "Saturday - Sunday 9:00am - 3:00pm",
     id: "8",
-  },
-  {
-    latitude: 33.9305386,
-    longitude: -118.4360115,
-    title: "Hyperion SAFE Center",
-    description: "7660 W Imperial Hwy B, Playa Del Rey, CA 90293",
-    id: "9",
-  },
-  {
-    latitude: 33.9305386,
-    longitude: -118.4360115,
-    title: "Gaffey Street SAFE Center - LA Sanitation & Environment",
-    description: "1400 N Gaffey St, San Pedro, CA 90731",
-    id: "10",
   },
 ];
 
@@ -117,18 +129,17 @@ const initalRegion: MapRegion = {
   longitudeDelta: LONGITUDE_DELTA,
 };
 
-interface EWasteMapProps {
-  onBackPress: () => void;
-}
-
-const EWasteMap = ({ onBackPress }: EWasteMapProps) => {
+const EWasteMap = () => {
   const [region, setRegion] = useState<MapRegion>(initalRegion);
+  const [selectedMarker, setSelectedMarker] =
+    useState<MarkerInterface | null>();
   const onMarkerPress = (marker: MarkerInterface) => {
     setRegion({
       ...region,
       latitude: marker.latitude,
       longitude: marker.longitude,
     });
+    setSelectedMarker(marker);
   };
 
   const openGoogleMaps = (lat: number, lng: number) => {
@@ -147,11 +158,11 @@ const EWasteMap = ({ onBackPress }: EWasteMapProps) => {
   };
 
   return (
-    <SafeAreaView style={{ backgroundColor: Colors.white, flex: 1 }}>
-      <CustomHeader onBackPress={onBackPress} />
+    <View style={{flex: 1}}>
       <View style={{ flex: 1 }}>
         <MapView
           onMapReady={() => {}}
+          onPress={() => {}}
           provider={PROVIDER_GOOGLE}
           style={{ ...StyleSheet.absoluteFillObject }}
           region={region}
@@ -166,13 +177,11 @@ const EWasteMap = ({ onBackPress }: EWasteMapProps) => {
                       latitude: marker.latitude,
                       longitude: marker.longitude,
                     }}
-                    title={marker.title}
-                    description={marker.description}
+                    pinColor={selectedMarker?.id === marker.id ? "blue" : "red"}
                     onPress={(event) => {
                       onMarkerPress(marker);
                     }}
-                  >
-                  </Marker>
+                  ></Marker>
                 );
               })
             : null}
@@ -190,7 +199,104 @@ const EWasteMap = ({ onBackPress }: EWasteMapProps) => {
           LA County e-waste sites
         </Text>
       </View>
-    </SafeAreaView>
+      {selectedMarker && (
+        <View
+          style={{
+            position: "absolute",
+            height: 270,
+            bottom: 0,
+            left: 0,
+            right: 0,
+            borderTopLeftRadius: 8,
+            borderTopRightRadius: 8,
+            backgroundColor: Colors.white,
+          }}
+        >
+          <View style={{ paddingTop: 8, paddingLeft: 4 }}>
+            <Pressable onPress={() => setSelectedMarker(null)}>
+              <Close />
+            </Pressable>
+          </View>
+          <View style={{ paddingHorizontal: 8, paddingTop: 8 }}>
+            <View
+              style={{
+                justifyContent: "center",
+                paddingTop: 10,
+                paddingHorizontal: 10,
+              }}
+            >
+              <Text
+                style={{
+                  fontFamily: "gilroy-semibold",
+                  fontSize: 19,
+                  color: Colors.black,
+                }}
+              >
+                {selectedMarker.title}
+              </Text>
+            </View>
+            <View
+              style={{
+                justifyContent: "center",
+                paddingTop: 10,
+                paddingHorizontal: 10,
+              }}
+            >
+              <Text
+                style={{
+                  fontFamily: "gilroy-semibold",
+                  fontSize: 19,
+                  color: "#737373",
+                }}
+              >
+                {selectedMarker.address}
+              </Text>
+            </View>
+            <View
+              style={{
+                paddingTop: 20,
+              }}
+            >
+              <Pressable
+                onPress={() =>
+                  openGoogleMaps(
+                    selectedMarker.latitude,
+                    selectedMarker.longitude
+                  )
+                }
+              >
+                <Text
+                  style={{
+                    fontFamily: "gilroy-semibold",
+                    fontSize: 19,
+                    color: "#2B7BFF",
+                    textAlign: "center",
+                    padding: 10,
+                  }}
+                >
+                  Get Directions
+                </Text>
+              </Pressable>
+              <Pressable
+                onPress={() => Linking.openURL(`tel:${selectedMarker.phone}`)}
+              >
+                <Text
+                  style={{
+                    fontFamily: "gilroy-semibold",
+                    fontSize: 19,
+                    color: "#2B7BFF",
+                    textAlign: "center",
+                    padding: 10,
+                  }}
+                >
+                  Call
+                </Text>
+              </Pressable>
+            </View>
+          </View>
+        </View>
+      )}
+    </View>
   );
 };
 

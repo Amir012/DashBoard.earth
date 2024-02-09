@@ -51,6 +51,7 @@ const getStories = () => {
     "./stories/EWaste/Steps.stories.tsx": require("../stories/EWaste/Screens/Steps.stories.tsx"),
     "./stories/EWaste/Fork.stories.tsx": require("../stories/EWaste/Screens/Fork.stories.tsx"),
     "./stories/EWaste/ForkNext.stories.tsx": require("../stories/EWaste/Screens/ForkNext.stories.tsx"),
+    "./stories/EWaste/Map.stories.tsx": require("../stories/EWaste/Screens/Map.stories.tsx"),
     "./stories/EWaste/Screens/ImageUpload.stories.tsx": require("../stories/EWaste/Screens/Imageupload.stories.tsx"),
     "./stories/Onboarding/Components.stories.tsx": require("../stories/Onboarding/Components.stories.tsx"),
     "./stories/Onboarding/Screens/OnboardingFirst.stories.tsx": require("../stories/Onboarding/Screens/OnboardingFirst.stories.tsx"),
