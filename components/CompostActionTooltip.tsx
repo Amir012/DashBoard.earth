@@ -35,7 +35,7 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose, step }) => {
       userId: loggedInUserId,
     });
     setCurrentStep(TooltipStep.COMPOST);
-  }
+  };
 
   const onCloseCompostTooltip = () => {
     analyticsService.track({
@@ -43,7 +43,7 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose, step }) => {
       userId: loggedInUserId,
     });
     setCurrentStep(TooltipStep.E_WASTE);
-  }
+  };
 
   const onCloseEWasteTooltip = () => {
     analyticsService.track({
@@ -51,11 +51,11 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose, step }) => {
       userId: loggedInUserId,
     });
     onTooltipClose();
-  }
+  };
 
   const onCloseCompostOnboardingTooltip = () => {
     onTooltipClose();
-  }
+  };
 
   return (
     <View style={StyleSheet.absoluteFill}>
@@ -70,57 +70,85 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose, step }) => {
       ></View>
       <View
         style={{
-          height: isScreenHeightLessThan700 ? 280 : 310,
-          backgroundColor: "rgba(128, 128, 128, 0.5)",
           zIndex: 1,
         }}
       >
-        <Text
-          style={
-            isScreenHeightLessThan700
-              ? styles.textSmall
-              : styles.textLarge
-          }
-        >
-          {LanguageTranslation("TRACK_TAB_HEADER", language)}
-        </Text>
+        <View>
+          <Text
+            style={[
+              isScreenHeightLessThan700 ? styles.textSmall : styles.textLarge,
+            ]}
+          >
+            {LanguageTranslation("TRACK_TAB_HEADER", language)}
+          </Text>
+          <View
+            style={[
+              StyleSheet.absoluteFill,
+              { backgroundColor: "rgba(128, 128, 128, 0.5)", zIndex: 1 },
+            ]}
+          />
+        </View>
+
         <View
-          style={{
-            height: isScreenHeightLessThan700 ? 280 : 310,
-            zIndex: 1,
-          }}
+          style={styles.actionContainer}
         >
           <View
             style={styles.actions}
           >
-            <TrackingAction
-              onPressAction={() => {}}
-              titleText={
-                LanguageTranslation("TRACK_COMPOST_BUTTON", language) ||
-                "Compost"
-              }
-              descriptionText={
-                LanguageTranslation("TRACK_COMPOST_SPROUT", language) ||
-                "+1 sprout"
-              }
-            />
-            <TrackingAction
-              onPressAction={() => {}}
-              titleText={
-                LanguageTranslation("TRACK_EWASTE_BUTTON", language) ||
-                "Recycle e-waste"
-              }
-              descriptionText={
-                LanguageTranslation("TRACK_EWASTE_SPROUTS", language) ||
-                "Completed!"
-              }
+            <View
+              style={{
+                flex: 1,
+                flexDirection: "row",
+                justifyContent: "center",
+                zIndex:
+                  currentStep === TooltipStep.COMPOST ||
+                  currentStep === TooltipStep.COMPOST_ONBOARDING
+                    ? 2
+                    : 1,
+              }}
+            >
+              <TrackingAction
+                onPressAction={() => {}}
+                titleText={
+                  LanguageTranslation("TRACK_COMPOST_BUTTON", language) ||
+                  "Compost"
+                }
+                descriptionText={
+                  LanguageTranslation("TRACK_COMPOST_SPROUT", language) ||
+                  "+1 sprout"
+                }
+              />
+            </View>
+            <View
+              style={{
+                flex: 1,
+                flexDirection: "row",
+                justifyContent: "center",
+                zIndex: currentStep === TooltipStep.E_WASTE ? 2 : 1,
+              }}
+            >
+              <TrackingAction
+                onPressAction={() => {}}
+                titleText={
+                  LanguageTranslation("TRACK_EWASTE_BUTTON", language) ||
+                  "Recycle e-waste"
+                }
+                descriptionText={
+                  LanguageTranslation("TRACK_EWASTE_SPROUTS", language) ||
+                  "Completed!"
+                }
+              />
+            </View>
+            <View
+              style={[
+                StyleSheet.absoluteFill,
+                { backgroundColor: "rgba(128, 128, 128, 0.5)", zIndex: 1 },
+              ]}
             />
           </View>
         </View>
         {currentStep === TooltipStep.SPROUTS && (
-          <View
-            style={styles.tooltipSprouts}
-          >
+          <View style={styles.tooltipSprouts}>
             <TrackTooltip
               title={
                 LanguageTranslation("TOOLTIP_SPROUTS_HEADER", language) ||
@@ -140,9 +168,7 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose, step }) => {
         )}
 
         {currentStep === TooltipStep.COMPOST && (
-          <View
-            style={styles.tooltipCompost}
-          >
+          <View style={styles.tooltipCompost}>
             <TrackTooltip
               title={
                 LanguageTranslation("TOOLTIP_COMPOST_HEADER", language) ||
@@ -162,9 +188,7 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose, step }) => {
         )}
 
         {currentStep === TooltipStep.E_WASTE && (
-          <View
-            style={styles.tooltipEWaste}
-          >
+          <View style={styles.tooltipEWaste}>
             <TrackTooltip
               title={
                 LanguageTranslation("TOOLTIP_EWASTE_HEADER", language) ||
@@ -184,9 +208,7 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose, step }) => {
         )}
 
         {currentStep === TooltipStep.COMPOST_ONBOARDING && (
-          <View
-            style={styles.tooltipCompost}
-          >
+          <View style={styles.tooltipCompost}>
             <TrackTooltip
               title={
                 LanguageTranslation("TOOLTIP_COMPOST1_HEADER", language) ||
@@ -205,14 +227,22 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose, step }) => {
           </View>
         )}
       </View>
-      <View
-        style={styles.footer}
-      ></View>
+      <View style={styles.footer}></View>
     </View>
   );
 };
 
 const styles = StyleSheet.create({
+  actions: {
+    flexDirection: "row",
+    width: "100%",
+    paddingTop: 28,
+  },
+  actionContainer: {
+    flexDirection: "row",
+    width: "100%",
+    zIndex: 1,
+  },
   footer: {
     flex: 1,
     backgroundColor: "rgba(128,128,128,0.5)",
@@ -227,19 +257,13 @@ const styles = StyleSheet.create({
     position: "absolute",
     left: 45,
     top: 280,
-    zIndex: 1,
+    zIndex: 2,
   },
   tooltipSprouts: {
     position: "absolute",
     right: 10,
     top: -10,
     zIndex: 1,
-  },
-  actions: {
-    flexDirection: "row",
-    width: "100%",
-    marginTop: 28,
-    justifyContent: "space-evenly",
   },
   textLarge: {
     opacity: 0,
