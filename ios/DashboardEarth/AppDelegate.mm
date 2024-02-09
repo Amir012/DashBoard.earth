@@ -1,4 +1,5 @@
 #import "AppDelegate.h"
+#import <GoogleMaps/GoogleMaps.h>
 
 #import <React/RCTBridge.h>
 #import <React/RCTBundleURLProvider.h>
@@ -45,6 +46,12 @@ DashboardEarthPushNotificationsHandler* notificationHandler = [[DashboardEarthPu
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
   [FIRApp configure];
+  
+  NSString *plistPath = [[NSBundle mainBundle] pathForResource:@"GoogleService-Info" ofType:@"plist"];
+  NSDictionary *plistContent = [NSDictionary dictionaryWithContentsOfFile:plistPath];
+  id value = [plistContent objectForKey:@"API_KEY"];
+
+  [GMSServices provideAPIKey:value];
   
 //Custom Add For FB
   [[FBSDKApplicationDelegate sharedInstance] application:application

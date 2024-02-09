@@ -237,7 +237,6 @@ const EWasteActionScreen = ({ route }: Props) => {
     comingFrom: any,
     locationData: any
   ) => {
-
     if (result) {
       let location = locationData || null;
       let latitude, longitude;
@@ -248,28 +247,28 @@ const EWasteActionScreen = ({ route }: Props) => {
         let uri = result?.path;
         if (comingFrom === "Camera") {
           manip = await ImageManipulator.manipulateAsync(uri, [
-            { resize: { width: 1000,height: 1000 } },
+            { resize: { width: 1000, height: 1000 } },
           ]);
         } else if (comingFrom === "Library") {
           if (Platform?.OS === "ios") {
             uri = result?.sourceURL;
           }
           manip = await ImageManipulator.manipulateAsync(uri, [
-            { resize: { width: 1000,height: 1000 } },
+            { resize: { width: 1000, height: 1000 } },
           ]);
         }
       } else {
         let uri = result?.path;
         if (comingFrom === "Camera") {
           manip = await ImageManipulator.manipulateAsync(uri, [
-            { resize: { height: 1000,width:1000 } },
+            { resize: { height: 1000, width: 1000 } },
           ]);
         } else if (comingFrom === "Library") {
           if (Platform?.OS === "ios") {
             uri = result?.sourceURL;
           }
           manip = await ImageManipulator.manipulateAsync(uri, [
-            { resize: { height: 1000 ,width:1000} },
+            { resize: { height: 1000, width: 1000 } },
           ]);
         }
       }
@@ -292,9 +291,10 @@ const EWasteActionScreen = ({ route }: Props) => {
       event: "clicked_map_ewaste",
       userId: loggedInUserId,
     });
-    navigation.navigate("FullScreenMap");
+    navigation.navigate("EWasteMapScreen");
   };
-  const handleLinkPress = (url) => {
+
+  const handleLinkPress = (url: string) => {
     let link = "";
     analyticsService.track({
       event: "clicked_faq_ewaste",
@@ -302,8 +302,12 @@ const EWasteActionScreen = ({ route }: Props) => {
     });
 
     if (!url) {
-      link = "http://" +  "www.dashboard.earth/ewaste-faq";
-    } else if (typeof url === 'string' && !url.startsWith("http://") && !url.startsWith("https://")) {
+      link = "http://" + "www.dashboard.earth/ewaste-faq";
+    } else if (
+      typeof url === "string" &&
+      !url.startsWith("http://") &&
+      !url.startsWith("https://")
+    ) {
       link = "http://" + url;
     }
 

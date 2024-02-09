@@ -95,6 +95,7 @@ import EWasteOnboardingForkScreen from "screens/OnboardingScreens/EWasteOnboardi
 import EWasteOnboardingNoScreen from "screens/OnboardingScreens/EWasteOnboardingNoScreen";
 import EWasteOnboardingYesScreen from "screens/OnboardingScreens/EWasteOnboardingYesScreen";
 import WebViewEWaste from "screens/EWaste/components/WebView";
+import EWasteMapScreen from "screens/EWaste/EWasteMapScreen";
 import { remoteConfigService } from "services/remoteConfig";
 
 const Stack = createStackNavigator();
@@ -777,6 +778,13 @@ const RootNavigator = () => {
       <Stack.Screen
         name="EWasteOnboardingYesScreen"
         component={EWasteOnboardingYesScreen}
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="EWasteMapScreen"
+        component={EWasteMapScreen}
         options={{
           headerShown: false,
         }}
