@@ -1,4 +1,7 @@
+import { SafeAreaView } from "react-native-safe-area-context";
 import EWasteMap from "./components/EWasteMap";
+import CustomHeader from "screens/Compost/Component/HeaderComponent";
+import Colors from "constants/Colors";
 
 interface EWasteMapScreenProps {
   navigation: any;
@@ -6,11 +9,14 @@ interface EWasteMapScreenProps {
 
 const EWasteMapScreen = ({ navigation }: EWasteMapScreenProps) => {
   return (
-    <EWasteMap
-      onBackPress={() => {
-        navigation.goBack();
-      }}
-    />
+    <SafeAreaView style={{ backgroundColor: Colors.white, flex: 1 }}>
+      <CustomHeader
+        onBackPress={() => {
+          navigation.goBack();
+        }}
+      />
+      <EWasteMap />
+    </SafeAreaView>
   );
 };
 

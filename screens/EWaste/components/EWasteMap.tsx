@@ -203,7 +203,7 @@ const EWasteMap = () => {
         <View
           style={{
             position: "absolute",
-            height: 270,
+            height: 230,
             bottom: 0,
             left: 0,
             right: 0,
