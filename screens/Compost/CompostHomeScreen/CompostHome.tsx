@@ -403,7 +403,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       userId: loggedInUserId,
     });
 
-    if (compostUserAction && (!compostUserAction?.complete || compostUserAction?.complete)) {
+    if (compostUserAction && compostUserAction?.complete == false) {
       await createAndUpdateCompostAction();
       analyticsService.track({
         event: "MVP_homescreen_log_action_clicked",
@@ -771,6 +771,14 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     });
   };
 
+  const closeEWasteModal=()=>{
+    analyticsService.track({
+      event: "closed_ewaste_nice_work_modal",
+      userId: loggedInUserId,
+    });
+    setEWasteCompletion(false);
+  }
+
   return (
     <View style={styles.main_container_CompostHome}>
       {loading ? (
@@ -854,39 +862,32 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
         </View>
       )}
       <CompostImpactModal
+        hide={closeEWasteModal}
+        isVisible={EWasteActionCompletion}
+        onButtonPress={() => {
+          closeEWasteModal()
+        }}
+        userId={loggedInUserId}
+        header={LanguageTranslation("EWASTE_NICE_WORK", language)}
+        description={LanguageTranslation("EWASTE_NICE_WORK_BODY", language)}
+        buttonText={LanguageTranslation("EWASTE_NICE_WORK_CTA", language)}
+        streakText={LanguageTranslation("MVP_STREAK_COUNTER", language)}
+        rewardText={LanguageTranslation("EWASTE_SPROUT_VALUE", language)}
+        eWasteCompleteion={EWasteActionCompletion}
+      />
+      <CompostImpactModal
         hide={closeCompostImpactModal}
-        isVisible={meTabModal || EWasteActionCompletion}
+        isVisible={meTabModal}
         onButtonPress={(value: any) => {
-          if (EWasteActionCompletion) {
-            analyticsService.track({
-              event: "closed_ewaste_nice_work_modal",
-              userId: loggedInUserId,
-            });
-
-            setEWasteCompletion(false);
-          } else {
-            handleCompostModal(value);
-          }
+          handleCompostModal(value);
         }}
         userId={loggedInUserId}
         shareText={LanguageTranslation("MVP_IMPACT_SHARE", language)}
-        header={LanguageTranslation(
-          EWasteActionCompletion ? "EWASTE_NICE_WORK" : "REWARDS_SHEET_HEADER",
-          language
-        )}
-        description={LanguageTranslation(
-          EWasteActionCompletion
-            ? "EWASTE_NICE_WORK_BODY"
-            : "REWARDS_SHEET_BODY",
-          language
-        )}
-        buttonText={LanguageTranslation(
-          EWasteActionCompletion ? "EWASTE_NICE_WORK_CTA" : "REWARDS_SHEET_CTA",
-          language
-        )}
+        header={LanguageTranslation("REWARDS_SHEET_HEADER", language)}
+        description={LanguageTranslation("REWARDS_SHEET_BODY", language)}
+        buttonText={LanguageTranslation("REWARDS_SHEET_CTA", language)}
         streakText={LanguageTranslation("MVP_STREAK_COUNTER", language)}
-        rewardText={LanguageTranslation(EWasteActionCompletion ? "EWASTE_SPROUT_VALUE" : "COMPOST_SPROUT_VALUE", language)}
-        eWasteCompleteion={EWasteActionCompletion}
+        rewardText={LanguageTranslation("COMPOST_SPROUT_VALUE", language)}
       />
       <LogoutModal
         navigation={navigation}
