@@ -46,7 +46,7 @@ const StepCard = ({
       <View style={styles.container}>
         <View>
           <Text style={styles.title}>{cardTitle}</Text>
-          <View style={styles.header}>
+          <View style={MarkDownText?styles.header:styles.withoutmarkdownheading}>
             <Text style={styles.headerTitleText}>{headerTitle}</Text>
           </View>
           {MarkDownText ? (
@@ -100,6 +100,11 @@ const styles = StyleSheet.create({
   header: {
     paddingTop: 4,
     paddingHorizontal:12,
+  },
+  withoutmarkdownheading: {
+    paddingTop: 4,
+    paddingHorizontal:12,
+    paddingBottom:12,
   },
   title: {
     color: "#253837",
