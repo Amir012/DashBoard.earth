@@ -158,6 +158,9 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
 
   useFocusEffect(
     React.useCallback(() => {
+      scrollRef.current?.scrollTo({
+        y: 0,
+      });
       fetchStreak();
     }, [])
   );
