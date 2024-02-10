@@ -1,5 +1,5 @@
 import React, { FC, useState } from "react";
-import { StyleSheet, View, Text } from "react-native";
+import { StyleSheet, View, Text, Platform } from "react-native";
 import TrackingAction from "screens/Compost/CompostHomeScreen/Component/TrackingAction";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import useScreenHeight from "./UserscreenHeight";
@@ -57,11 +57,13 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose, step }) => {
     onTooltipClose();
   };
 
+  const topMargin = Platform.select({ ios: 44, android: 56 }) ?? 0;
+
   return (
     <View style={StyleSheet.absoluteFill}>
       <View
         style={{
-          height: insets.top + 45,
+          height: insets.top + topMargin,
           backgroundColor:
             currentStep === TooltipStep.SPROUTS
               ? "transparent"
