@@ -59,6 +59,7 @@ const OnboardingFirstVarient_B = ({
         />
       </View>
       <LinkPrimaryButton
+        textStyle={styles.login_text}
         button_conatiner={styles.button_container}
         onPress={onSignInPress}
         text={signInButtonText}
@@ -87,6 +88,10 @@ const styles = StyleSheet.create({
     marginHorizontal: 26,
     marginBottom: 20,
     marginTop: "4%",
+  },
+  login_text:{
+    color: Colors.primaryGround900,
+    ...Typography.gilorybold_16_line20,
   },
   logostyle: {
     marginTop: "13%",
@@ -168,15 +173,7 @@ const styles = StyleSheet.create({
     alignSelf: "center",
   },
   notLaText: {
-    color: Colors.white,
-    opacity: 0.9,
-    textDecorationLine: "underline",
-    ...Typography.gilroyBold_16_line21,
-    letterSpacing: 0.48,
-  },
-  notLAText_2: {
-    color: Colors.primaryGround900,
-    opacity: 0.9,
+    color: Colors.warmNeutralGround,
     textDecorationLine: "underline",
     ...Typography.gilroyBold_16_line21,
     letterSpacing: 0.48,
