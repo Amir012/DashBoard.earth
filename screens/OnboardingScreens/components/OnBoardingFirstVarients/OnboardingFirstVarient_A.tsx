@@ -3,9 +3,7 @@ import { Text, View, TouchableOpacity, ImageBackground } from "react-native";
 import { DashboardLogo } from "screens/OnboardingScreens/components/Dashboard-logo";
 import useScreenHeight from "components/UserscreenHeight";
 import OnboardingHeading from "screens/OnboardingScreens/components/OnboardingHeading";
-import { PrimaryButton } from "screens/OnboardingScreens/components/PrimaryButton";
 import { LinkPrimaryButton } from "screens/OnboardingScreens/components/LinkPrimaryButton";
-import { OnboardingBackground } from "screens/OnboardingScreens/components/OnboardingBackground";
 import { Platform, StyleSheet } from "react-native";
 import Colors from "constants/Colors";
 import Typography from "constants/Typography";
@@ -141,7 +139,7 @@ const styles = StyleSheet.create({
   },
   text_Container: {
     marginTop: Platform?.OS === "ios" ? "13%" : "10%",
-    paddingHorizontal: '6%',
+    paddingHorizontal: '7%',
     width: "100%",
   },
   smallDeviceTextContainer: {
@@ -163,7 +161,7 @@ const styles = StyleSheet.create({
   },
   LoginText: {
     color: Colors.warmNaturalType,
-    ...Typography.gilorybold_14_line20,
+    ...Typography.giloryExtraBold_14_line20,
   },
   Description: {
     textAlign:'center',
@@ -215,17 +213,9 @@ const styles = StyleSheet.create({
     alignSelf: "center",
   },
   notLaText: {
-    color: Colors.white,
-    opacity: 0.9,
+    color: Colors.warmNeutralGround,
     textDecorationLine: "underline",
-    ...Typography.gilroyBold_16_line21,
-    letterSpacing: 0.48,
-  },
-  notLAText_2: {
-    color: Colors.primaryGround900,
-    opacity: 0.9,
-    textDecorationLine: "underline",
-    ...Typography.gilroyBold_16_line21,
+    ...Typography.giloryExtraBold_16_line20,
     letterSpacing: 0.48,
   },
   notLaFlow: {
