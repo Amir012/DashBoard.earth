@@ -111,7 +111,7 @@ const styles = StyleSheet.create({
   },
   text_Container: {
     marginTop: Platform?.OS === "ios" ? "13%" : "10%",
-    paddingHorizontal: 29,
+    paddingHorizontal: '8%',
     width: "100%",
   },
   smallDeviceTextContainer: {
@@ -168,7 +168,7 @@ const styles = StyleSheet.create({
   notLAContainer: {
     position: "absolute",
     flex: 1,
-    bottom: 32,
+    bottom: 40,
     zIndex: 1,
     alignSelf: "center",
   },
