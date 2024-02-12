@@ -5,7 +5,13 @@ import { useNavigation } from "@react-navigation/native";
 import { LanguageTranslation } from "utils/LanguageData";
 import ImageUpload from "./components/ImageUpload";
 import { Platform } from "react-native";
-import { COMPLETE_ACTION_WITH_DATE, COMPLETE_USER_ACTION, FETCH_STREAK, GET_COMPOST_TRACK_LIST, INCREMENT_STREAK } from "modules/Actions";
+import {
+  COMPLETE_ACTION_WITH_DATE,
+  COMPLETE_USER_ACTION,
+  FETCH_STREAK,
+  GET_COMPOST_TRACK_LIST,
+  INCREMENT_STREAK,
+} from "modules/Actions";
 import { useMutation } from "@apollo/client";
 import moment from "moment";
 import { analyticsService } from "services/analytics";
@@ -33,17 +39,23 @@ const ImageUploadScreen = ({ route }: props) => {
       type: "Point",
       coordinates: [0, 0],
     };
-    await completeActionItem({
-      variables: {
-        userActionItemId:
-          route?.params?.userAction?.userActionItems?.nodes[0]?.id,
-        image: route?.params?.file,
-        location: locationData,
-        DateTime: date,
-      },
-    }).then(async (item: any) => {
-      let dateIs = moment(new Date()).format("MM/DD/YYYY");
-      await completeUserAction({
+    try {
+      const result = await completeActionItem({
+        variables: {
+          userActionItemId:
+            route?.params?.userAction?.userActionItems?.nodes[0]?.id,
+          image: route?.params?.file,
+          location: locationData,
+          DateTime: date,
+        },
+      });
+    } catch (error) {
+      console.log("ImageUploadError completeActionItem", error);
+    }
+
+    let dateIs = moment(new Date()).format("MM/DD/YYYY");
+    try {
+      const result = await completeUserAction({
         variables: {
           userActionId: route?.params?.userAction?.id,
           actionCompleteDate: dateIs,
@@ -52,24 +64,26 @@ const ImageUploadScreen = ({ route }: props) => {
           GET_COMPOST_TRACK_LIST,
           GET_USER_ACTION_COUNT,
           INCREMENT_STREAK,
-          FETCH_STREAK
+          FETCH_STREAK,
         ],
-      }).then(async (item: any) => {
-        setEWasteCompletion(true);
-        setLoading(false);
-        analyticsService.track({
-          event: "photo_submitted_ewaste",
-          userId: loggedInUserId,
-        });
-        navigation.reset({
-          index: 0,
-          routes: [
-            {
-              name: "CompostRoot",
-            },
-          ],
-        });
       });
+    } catch (error) {
+      console.log("ImageUploadError completeUserAction", error);
+    }
+
+    setEWasteCompletion(true);
+    setLoading(false);
+    analyticsService.track({
+      event: "photo_submitted_ewaste",
+      userId: loggedInUserId,
+    });
+    navigation.reset({
+      index: 0,
+      routes: [
+        {
+          name: "CompostRoot",
+        },
+      ],
     });
   };
 
