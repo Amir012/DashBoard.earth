@@ -58,9 +58,9 @@ const styles = StyleSheet.create({
   },
   buttonText: {
     color: "#FFF",
-    fontSize: 15,
+    fontSize: 18,
     fontFamily: "gilroy-bold",
-    lineHeight: 16,
+    lineHeight: 20,
     textTransform: "uppercase",
   },
 });
