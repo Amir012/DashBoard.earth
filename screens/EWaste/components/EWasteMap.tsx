@@ -94,11 +94,11 @@ const markers: Array<MarkerInterface> = [
     latitude: 33.9860991,
     longitude: -118.1460413,
     title: "Homeboy Electronics Recycling",
-    address: "2649 E Washington Blvd, Los Angeles, CA 90021",
+    address: "6433 Canning St, Commerce, CA 90040",
     description: "Waste management service",
-    website: "https://www.lacitysan.org/safecenters",
-    phone: "8007732489",
-    hours: "Saturday - Sunday 9:00am - 3:00pm",
+    website: "http://www.homeboyrecycling.com/",
+    phone: "3232223322",
+    hours: "Wednesday - Friday 10:00am - 3:00pm",
     id: "6",
   },
   {
@@ -111,6 +111,17 @@ const markers: Array<MarkerInterface> = [
     phone: "8007732489",
     hours: "Saturday - Sunday 9:00am - 3:00pm",
     id: "8",
+  },
+  {
+    latitude: 33.7576801,
+    longitude: -118.2921837,
+    title: "Gaffey Street SAFE Center - LA Sanitation & Environment",
+    address: "1400 N Gaffey St, San Pedro, CA 90731",
+    description: "Waste management service",
+    website: "https://www.lacitysan.org/safecenters",
+    phone: "8007732489",
+    hours: "Saturday - Sunday 9:00am - 3:00pm",
+    id: "9",
   },
 ];
 
@@ -142,9 +153,12 @@ const EWasteMap = () => {
     setSelectedMarker(marker);
   };
 
-  const openGoogleMaps = (lat: number, lng: number) => {
-    const scheme = Platform.OS === "ios" ? "maps:" : "geo:";
-    const url = `${scheme}//maps.google.com/maps?daddr=${lat},${lng}&amp;ll=`;
+  const openGoogleMaps = (address: string) => {
+    const encodedAddress = encodeURIComponent(address);
+    const url = Platform.select({
+      ios: `comgooglemaps://?daddr=${encodedAddress}`,
+      android: `geo:0,0?q=${encodedAddress}`,
+    }) ?? "";
 
     Linking.canOpenURL(url)
       .then((supported) => {
@@ -203,7 +217,7 @@ const EWasteMap = () => {
         <View
           style={{
             position: "absolute",
-            height: 250,
+            height: 270,
             bottom: 0,
             left: 0,
             right: 0,
@@ -276,10 +290,7 @@ const EWasteMap = () => {
             >
               <Pressable
                 onPress={() =>
-                  openGoogleMaps(
-                    selectedMarker.latitude,
-                    selectedMarker.longitude
-                  )
+                  openGoogleMaps(selectedMarker.address || "")
                 }
               >
                 <Text
