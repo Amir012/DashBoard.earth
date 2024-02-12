@@ -771,6 +771,11 @@ export const GET_USER_ACTIONS = gql`
             }
           }
         }
+        userActionItems{
+          nodes{
+            id
+          }
+        }
         complete
         actionId
       }
