@@ -62,16 +62,16 @@ const EWasteActionScreen = ({ route }: Props) => {
   }, [trackingStateData]);
 
   const createTrackMembership = async (trackId: any) => {
-    createUserMembershipForComposttrack({
+    const result = createUserMembershipForComposttrack({
       variables: {
         trackId,
         userId: loggedInUserId,
         joinedAt: new Date(),
       },
       refetchQueries: [GET_USER_JOINED_TRACKS, GET_USER_ACTIONS],
-    }).then((item) => {
-      createUserActionAfterTrack(item);
     });
+
+    createUserActionAfterTrack(result);
   };
 
   const createUserActionAfterTrack = async (item: any) => {
@@ -112,7 +112,7 @@ const EWasteActionScreen = ({ route }: Props) => {
     }
 
     if (
-      (trackingStateData.eWasteUserActionExists && !trackingStateData.eWasteUserActionExists) ||
+      !trackingStateData.eWasteUserActionExists ||
       trackingStateData.eWasteUserAction?.complete == true
     ) {
       let actionId = trackingStateData.eWasteActionId;
@@ -225,10 +225,10 @@ const EWasteActionScreen = ({ route }: Props) => {
   const generateRNFile = (uri: any, name: any) => {
     return uri
       ? new ReactNativeFile({
-        uri,
-        type: mime.lookup(uri) || "image",
-        name,
-      })
+          uri,
+          type: mime.lookup(uri) || "image",
+          name,
+        })
       : null;
   };
 

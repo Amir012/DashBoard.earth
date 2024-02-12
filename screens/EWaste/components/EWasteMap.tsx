@@ -203,7 +203,7 @@ const EWasteMap = () => {
         <View
           style={{
             position: "absolute",
-            height: 230,
+            height: 250,
             bottom: 0,
             left: 0,
             right: 0,
@@ -254,6 +254,23 @@ const EWasteMap = () => {
             </View>
             <View
               style={{
+                justifyContent: "center",
+                paddingTop: 10,
+                paddingHorizontal: 10,
+              }}
+            >
+              <Text
+                style={{
+                  fontFamily: "gilroy-semibold",
+                  fontSize: 16,
+                  color: "#737373",
+                }}
+              >
+                Hours: {selectedMarker.hours}
+              </Text>
+            </View>
+            <View
+              style={{
                 paddingTop: 20,
               }}
             >
@@ -289,7 +306,7 @@ const EWasteMap = () => {
                     padding: 10,
                   }}
                 >
-                  Call
+                  Call {selectedMarker.phone}
                 </Text>
               </Pressable>
             </View>
