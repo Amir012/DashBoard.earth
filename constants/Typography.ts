@@ -124,6 +124,11 @@ export default {
     fontFamily: "gilroy-bold",
     lineHeight: 20,
   },
+  gilorybold_16_line20: {
+    fontSize: 16,
+    fontFamily: "gilroy-bold",
+    lineHeight: 20,
+  },
   gilorybold_32_line35: {
     fontSize: 32,
     fontFamily: "gilroy-bold",
@@ -136,6 +141,11 @@ export default {
   },
   giloryExtraBold_14_line20: {
     fontSize: 14,
+    fontFamily: "gilroy-extrabold",
+    lineHeight: 20,
+  },
+  giloryExtraBold_16_line20: {
+    fontSize: 16,
     fontFamily: "gilroy-extrabold",
     lineHeight: 20,
   },
