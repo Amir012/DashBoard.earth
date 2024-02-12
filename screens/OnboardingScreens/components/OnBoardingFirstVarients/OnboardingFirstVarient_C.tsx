@@ -110,7 +110,7 @@ const styles = StyleSheet.create({
     zIndex: 1,
   },
   text_Container: {
-    marginTop: Platform?.OS === "ios" ? "13%" : "10%",
+    marginTop: Platform?.OS === "ios" ? "8%" : "10%",
     paddingHorizontal: 32,
     width: "100%",
   },
@@ -129,14 +129,14 @@ const styles = StyleSheet.create({
     marginTop: "20%",
     color: "#253837",
     marginBottom:98,
-    ...Typography.gilroy_bold_32_384,
+    ...Typography.gilroy_bold_32_48,
   },
   smallDeviceDes:{
     textAlign:'center',
     marginTop: "10%",
     color: "#253837",
     marginBottom:"12%",
-    ...Typography.gilroy_bold_32_384,
+    ...Typography.gilroy_bold_32_48,
   },
   Descriptionforsmalldevice: {
     ...Typography.gilroy_semibold_32_384,
@@ -168,7 +168,7 @@ const styles = StyleSheet.create({
   notLAContainer: {
     position: "absolute",
     flex: 1,
-    bottom: 32,
+    bottom: 40,
     zIndex: 1,
     alignSelf: "center",
   },
