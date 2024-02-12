@@ -208,7 +208,7 @@ const styles = StyleSheet.create({
   notLAContainer: {
     position: "absolute",
     flex: 1,
-    bottom: 32,
+    bottom: 40,
     zIndex: 1,
     alignSelf: "center",
   },
