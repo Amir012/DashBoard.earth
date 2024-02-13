@@ -165,6 +165,12 @@ const EWasteMap = () => {
         if (supported) {
           return Linking.openURL(url);
         } else {
+          if (Platform.OS === "ios") {
+            const scheme = "maps:0,0?q=";
+            const url = `${scheme}${encodedAddress}`;
+            return Linking.openURL(url);
+          }
+          
           Alert.alert("Can't open this URL");
         }
       })
