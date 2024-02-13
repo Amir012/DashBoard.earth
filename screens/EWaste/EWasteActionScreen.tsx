@@ -62,16 +62,18 @@ const EWasteActionScreen = ({ route }: Props) => {
   }, [trackingStateData]);
 
   const createTrackMembership = async (trackId: any) => {
-    const result = createUserMembershipForComposttrack({
+     await createUserMembershipForComposttrack({
       variables: {
         trackId,
         userId: loggedInUserId,
         joinedAt: new Date(),
       },
       refetchQueries: [GET_USER_JOINED_TRACKS, GET_USER_ACTIONS],
+    }).then((res)=>{
+      createUserActionAfterTrack(res)
+      }).catch((error)=>{
+      console.log(JSON?.stringify(error))
     });
-
-    createUserActionAfterTrack(result);
   };
 
   const createUserActionAfterTrack = async (item: any) => {
