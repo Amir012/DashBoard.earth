@@ -4,6 +4,6 @@
 #import <UserNotifications/UserNotifications.h>
 #import <Expo/Expo.h>
 
-@interface AppDelegate : EXAppDelegateWrapperr<UIApplicationDelegate, RCTBridgeDelegate>
+@interface AppDelegate : EXAppDelegateWrapper<UIApplicationDelegate, RCTBridgeDelegate>
 
 @end
