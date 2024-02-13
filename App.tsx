@@ -12,6 +12,7 @@ import useColorScheme from "./hooks/useColorScheme";
 import Navigation from "./navigation";
 import { NativeBaseProvider } from "native-base";
 import { requestTrackingPermissionsAsync } from "expo-tracking-transparency";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
 
 import {
   useFonts,
@@ -73,32 +74,34 @@ export default function App() {
   LogBox.ignoreLogs(["VirtualizedLists should never be nested"]);
 
   return (
-    <SafeAreaProvider>
-      <NativeBaseProvider>
-        <ActionSheetProvider>
-          <Host>
-            <ApolloProvider client={apiClient}>
-              <RecoilRoot>
-                <NotificationsProvider>
-                  <UserProvider>
-                    <ImpactProvider>
-                      <ActionsProvider>
-                        <SproutsProvider>
-                          <StatusBar style={"dark"} />
-                          <Navigation colorScheme={colorScheme} />
-                        </SproutsProvider>
-                      </ActionsProvider>
-                    </ImpactProvider>
-                  </UserProvider>
-                </NotificationsProvider>
-              </RecoilRoot>
-            </ApolloProvider>
-            <ApolloProvider client={apiClient2}>
-              {/* Any components that need to use apiClient2 */}
-            </ApolloProvider>
-          </Host>
-        </ActionSheetProvider>
-      </NativeBaseProvider>
-    </SafeAreaProvider>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <SafeAreaProvider>
+        <NativeBaseProvider>
+          <ActionSheetProvider>
+            <Host>
+              <ApolloProvider client={apiClient}>
+                <RecoilRoot>
+                  <NotificationsProvider>
+                    <UserProvider>
+                      <ImpactProvider>
+                        <ActionsProvider>
+                          <SproutsProvider>
+                            <StatusBar style={"dark"} />
+                            <Navigation colorScheme={colorScheme} />
+                          </SproutsProvider>
+                        </ActionsProvider>
+                      </ImpactProvider>
+                    </UserProvider>
+                  </NotificationsProvider>
+                </RecoilRoot>
+              </ApolloProvider>
+              <ApolloProvider client={apiClient2}>
+                {/* Any components that need to use apiClient2 */}
+              </ApolloProvider>
+            </Host>
+          </ActionSheetProvider>
+        </NativeBaseProvider>
+      </SafeAreaProvider>
+    </GestureHandlerRootView>
   );
 }
