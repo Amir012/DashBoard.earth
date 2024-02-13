@@ -165,6 +165,7 @@ export const styles = StyleSheet.create({
     ...Typography.gilorybold_14_line18,
     textAlign:'center',
     color: Colors.primaryGround900,
+    width:76,
   },
   graident_text_2: {
     ...Typography.gilroy_medium_12_15,
