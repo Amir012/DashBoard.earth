@@ -51,7 +51,6 @@ allprojects {
     }
     repositories {
         maven { url "https://storage.googleapis.com/logrocket-maven/" }
-        mavenLocal()
         maven {
             // All of React Native (JS, Obj-C sources, Android binaries) is installed from npm
             url(
@@ -76,25 +75,11 @@ allprojects {
                     )
             )
         }
-        maven {
-            // expo-camera bundles a custom com.google.android:cameraview
-            url "$rootDir/../node_modules/expo-camera/android/maven"
-        }
-        maven {
-            url(
-                    new File(
-                            providers.exec {
-                                workingDir(rootDir)
-                                commandLine("node", "--print", "require.resolve('expo-camera/package.json')")
-                            }.standardOutput.asText.get().trim(),
-                            "../android/maven"
-                    )
-            )
-        }
+        google()
+        mavenCentral()
+        maven { url 'https://jitpack.io' }
     }
-    google()
-    mavenCentral()
-    maven { url 'https://jitpack.io' }
+    
 }
 
 apply plugin: "com.facebook.react.rootproject"
