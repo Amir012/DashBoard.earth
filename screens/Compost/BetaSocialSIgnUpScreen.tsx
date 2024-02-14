@@ -782,7 +782,7 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
           onBackPress={() => {
             navigation.goBack();
           }}
-          headerProgress={Progress.fourthStep}
+          headerProgress={Progress.fifthStep}
         />
         <ScrollView style={{ flexGrow: 1, zIndex: 1 }}>
           <DashboardLogo
