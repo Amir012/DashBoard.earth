@@ -1,0 +1,147 @@
+diff --git a/node_modules/expo-updates/ios/EXUpdates.podspec b/node_modules/expo-updates/ios/EXUpdates.podspec
+index f149588..a2c063d 100644
+--- a/node_modules/expo-updates/ios/EXUpdates.podspec
++++ b/node_modules/expo-updates/ios/EXUpdates.podspec
+@@ -21,7 +21,7 @@ Pod::Spec.new do |s|
+   s.dependency 'EXManifests'
+   s.dependency 'EASClient'
+   s.dependency 'ReachabilitySwift'
+-  s.dependency 'sqlite3', '~> 3.42.0'
++  #s.dependency 'sqlite3', '~> 3.42.0'
+ 
+   unless defined?(install_modules_dependencies)
+     # `install_modules_dependencies` is defined from react_native_pods.rb.
+diff --git a/node_modules/expo-updates/ios/EXUpdates/Database/.DS_Store b/node_modules/expo-updates/ios/EXUpdates/Database/.DS_Store
+new file mode 100644
+index 0000000..3f253e6
+Binary files /dev/null and b/node_modules/expo-updates/ios/EXUpdates/Database/.DS_Store differ
+diff --git a/node_modules/expo-updates/ios/EXUpdates/Database/Migrations/UpdatesDatabaseMigration.swift b/node_modules/expo-updates/ios/EXUpdates/Database/Migrations/UpdatesDatabaseMigration.swift
+index 84ced53..e739f2c 100644
+--- a/node_modules/expo-updates/ios/EXUpdates/Database/Migrations/UpdatesDatabaseMigration.swift
++++ b/node_modules/expo-updates/ios/EXUpdates/Database/Migrations/UpdatesDatabaseMigration.swift
+@@ -1,7 +1,7 @@
+ //  Copyright © 2021 650 Industries. All rights reserved.
+ 
+ import Foundation
+-import sqlite3
++import SQLite3
+ 
+ internal enum UpdatesDatabaseMigrationError: Error {
+   case foreignKeysError
+diff --git a/node_modules/expo-updates/ios/EXUpdates/Database/Migrations/UpdatesDatabaseMigration4To5.swift b/node_modules/expo-updates/ios/EXUpdates/Database/Migrations/UpdatesDatabaseMigration4To5.swift
+index 1b3a2cf..8397b8a 100644
+--- a/node_modules/expo-updates/ios/EXUpdates/Database/Migrations/UpdatesDatabaseMigration4To5.swift
++++ b/node_modules/expo-updates/ios/EXUpdates/Database/Migrations/UpdatesDatabaseMigration4To5.swift
+@@ -3,7 +3,7 @@
+ // swiftlint:disable line_length
+ 
+ import Foundation
+-import sqlite3
++import SQLite3
+ 
+ internal final class UpdatesDatabaseMigration4To5: UpdatesDatabaseMigration {
+   private(set) var filename: String = "expo-v4.db"
+diff --git a/node_modules/expo-updates/ios/EXUpdates/Database/Migrations/UpdatesDatabaseMigration5To6.swift b/node_modules/expo-updates/ios/EXUpdates/Database/Migrations/UpdatesDatabaseMigration5To6.swift
+index ea13154..f06c7e7 100644
+--- a/node_modules/expo-updates/ios/EXUpdates/Database/Migrations/UpdatesDatabaseMigration5To6.swift
++++ b/node_modules/expo-updates/ios/EXUpdates/Database/Migrations/UpdatesDatabaseMigration5To6.swift
+@@ -3,7 +3,7 @@
+ // swiftlint:disable line_length
+ 
+ import Foundation
+-import sqlite3
++import SQLite3
+ 
+ internal final class UpdatesDatabaseMigration5To6: UpdatesDatabaseMigration {
+   private(set) var filename: String = "expo-v5.db"
+diff --git a/node_modules/expo-updates/ios/EXUpdates/Database/Migrations/UpdatesDatabaseMigration6To7.swift b/node_modules/expo-updates/ios/EXUpdates/Database/Migrations/UpdatesDatabaseMigration6To7.swift
+index 566fca7..73ac124 100644
+--- a/node_modules/expo-updates/ios/EXUpdates/Database/Migrations/UpdatesDatabaseMigration6To7.swift
++++ b/node_modules/expo-updates/ios/EXUpdates/Database/Migrations/UpdatesDatabaseMigration6To7.swift
+@@ -3,7 +3,7 @@
+ // swiftlint:disable line_length
+ 
+ import Foundation
+-import sqlite3
++import SQLite3
+ 
+ internal final class UpdatesDatabaseMigration6To7: UpdatesDatabaseMigration {
+   private(set) var filename: String = "expo-v6.db"
+diff --git a/node_modules/expo-updates/ios/EXUpdates/Database/Migrations/UpdatesDatabaseMigration7To8.swift b/node_modules/expo-updates/ios/EXUpdates/Database/Migrations/UpdatesDatabaseMigration7To8.swift
+index a20457b..0f6b663 100644
+--- a/node_modules/expo-updates/ios/EXUpdates/Database/Migrations/UpdatesDatabaseMigration7To8.swift
++++ b/node_modules/expo-updates/ios/EXUpdates/Database/Migrations/UpdatesDatabaseMigration7To8.swift
+@@ -1,7 +1,7 @@
+ //  Copyright © 2021 650 Industries. All rights reserved.
+ 
+ import Foundation
+-import sqlite3
++import SQLite3
+ 
+ internal final class UpdatesDatabaseMigration7To8: UpdatesDatabaseMigration {
+   private(set) var filename: String = "expo-v7.db"
+diff --git a/node_modules/expo-updates/ios/EXUpdates/Database/Migrations/UpdatesDatabaseMigration8To9.swift b/node_modules/expo-updates/ios/EXUpdates/Database/Migrations/UpdatesDatabaseMigration8To9.swift
+index 90e74a2..76fa2b1 100644
+--- a/node_modules/expo-updates/ios/EXUpdates/Database/Migrations/UpdatesDatabaseMigration8To9.swift
++++ b/node_modules/expo-updates/ios/EXUpdates/Database/Migrations/UpdatesDatabaseMigration8To9.swift
+@@ -1,7 +1,7 @@
+ //  Copyright © 2021 650 Industries. All rights reserved.
+ 
+ import Foundation
+-import sqlite3
++import SQLite3
+ 
+ internal final class UpdatesDatabaseMigration8To9: UpdatesDatabaseMigration {
+   private(set) var filename: String = "expo-v8.db"
+diff --git a/node_modules/expo-updates/ios/EXUpdates/Database/Migrations/UpdatesDatabaseMigration9To10.swift b/node_modules/expo-updates/ios/EXUpdates/Database/Migrations/UpdatesDatabaseMigration9To10.swift
+index d75d34e..cae55da 100644
+--- a/node_modules/expo-updates/ios/EXUpdates/Database/Migrations/UpdatesDatabaseMigration9To10.swift
++++ b/node_modules/expo-updates/ios/EXUpdates/Database/Migrations/UpdatesDatabaseMigration9To10.swift
+@@ -3,7 +3,7 @@
+ // swiftlint:disable line_length
+ 
+ import Foundation
+-import sqlite3
++import SQLite3
+ 
+ internal final class UpdatesDatabaseMigration9To10: UpdatesDatabaseMigration {
+   private(set) var filename: String = "expo-v9.db"
+diff --git a/node_modules/expo-updates/ios/EXUpdates/Database/UpdatesDatabase.swift b/node_modules/expo-updates/ios/EXUpdates/Database/UpdatesDatabase.swift
+index 01d1445..f3ed0a8 100644
+--- a/node_modules/expo-updates/ios/EXUpdates/Database/UpdatesDatabase.swift
++++ b/node_modules/expo-updates/ios/EXUpdates/Database/UpdatesDatabase.swift
+@@ -10,7 +10,7 @@
+ // swiftlint:disable file_length
+ 
+ import Foundation
+-import sqlite3
++import SQLite3
+ import EXManifests
+ 
+ internal enum UpdatesDatabaseError: Error {
+diff --git a/node_modules/expo-updates/ios/EXUpdates/Database/UpdatesDatabaseInitialization.swift b/node_modules/expo-updates/ios/EXUpdates/Database/UpdatesDatabaseInitialization.swift
+index 1417cc0..666501d 100644
+--- a/node_modules/expo-updates/ios/EXUpdates/Database/UpdatesDatabaseInitialization.swift
++++ b/node_modules/expo-updates/ios/EXUpdates/Database/UpdatesDatabaseInitialization.swift
+@@ -6,7 +6,7 @@
+ // swiftlint:disable force_unwrapping
+ 
+ import Foundation
+-import sqlite3
++import SQLite3
+ 
+ enum UpdatesDatabaseInitializationError: Error {
+   case migrateAndRemoveOldDatabaseFailure
+diff --git a/node_modules/expo-updates/ios/EXUpdates/Database/UpdatesDatabaseUtils.swift b/node_modules/expo-updates/ios/EXUpdates/Database/UpdatesDatabaseUtils.swift
+index b2ee665..48b847a 100644
+--- a/node_modules/expo-updates/ios/EXUpdates/Database/UpdatesDatabaseUtils.swift
++++ b/node_modules/expo-updates/ios/EXUpdates/Database/UpdatesDatabaseUtils.swift
+@@ -8,7 +8,7 @@
+ // swiftlint:disable force_unwrapping
+ 
+ import Foundation
+-import sqlite3
++import SQLite3
+ 
+ internal struct UpdatesDatabaseUtilsErrorInfo {
+   let code: Int

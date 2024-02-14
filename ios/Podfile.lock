@@ -126,7 +126,6 @@ PODS:
     - RCT-Folly (= 2022.05.16.00)
     - ReachabilitySwift
     - React-Core
-    - sqlite3 (= 3.39.2)
   - EXUpdatesInterface (0.15.3)
   - FBAEMKit (16.3.1):
     - FBSDKCoreKit_Basics (= 16.3.1)
@@ -1431,9 +1430,6 @@ PODS:
     - libwebp (~> 1.0)
     - SDWebImage/Core (~> 5.10)
   - SocketRocket (0.6.1)
-  - sqlite3 (3.39.2):
-    - sqlite3/common (= 3.39.2)
-  - sqlite3/common (3.39.2)
   - TOCropViewController (2.6.1)
   - Yoga (1.14.0)
 
@@ -1562,7 +1558,6 @@ DEPENDENCIES:
   - RNScreens (from `../node_modules/react-native-screens`)
   - RNShare (from `../node_modules/react-native-share`)
   - RNSVG (from `../node_modules/react-native-svg`)
-  - sqlite3 (= 3.39.2)
   - Yoga (from `../node_modules/react-native/ReactCommon/yoga`)
 
 SPEC REPOS:
@@ -1603,7 +1598,6 @@ SPEC REPOS:
     - SDWebImage
     - SDWebImageWebPCoder
     - SocketRocket
-    - sqlite3
     - TOCropViewController
 
 EXTERNAL SOURCES:
@@ -1886,7 +1880,7 @@ SPEC CHECKSUMS:
   ExpoWebBrowser: e31c97230ea93b51a2a74c6c2381b0d4fca5698c
   EXSplashScreen: 39244885abfb1b12765aae89edb90f8c88db6bbd
   EXStructuredHeaders: 5b0f47259db047dc1fdfa84752e292c2bfa68ecd
-  EXUpdates: aeaac831234ad6698442eabdeb2dc60ad959a419
+  EXUpdates: 36f53c4d3516565e5bdf20dcf418d31fd86a6e7b
   EXUpdatesInterface: 3e444e2093e25b7ca0999a7d8c16e8392dee70c3
   FBAEMKit: 6c7b5eb77c96861bb59e040842c6e55bf39512ce
   FBLazyVector: 84f6edbe225f38aebd9deaf1540a4160b1f087d7
@@ -1993,10 +1987,9 @@ SPEC CHECKSUMS:
   SDWebImage: a7f831e1a65eb5e285e3fb046a23fcfbf08e696d
   SDWebImageWebPCoder: 908b83b6adda48effe7667cd2b7f78c897e5111d
   SocketRocket: f32cd54efbe0f095c4d7594881e52619cfe80b17
-  sqlite3: d115522c740c457b805c018b0296b5ba003da280
   TOCropViewController: edfd4f25713d56905ad1e0b9f5be3fbe0f59c863
   Yoga: 1b901a6d6eeba4e8a2e8f308f708691cdb5db312
 
-PODFILE CHECKSUM: aff6382395725b66cc9c514800af3a3d519ea57b
+PODFILE CHECKSUM: d887f3478eeed0b502658f55067095f558604afc
 
 COCOAPODS: 1.14.3
