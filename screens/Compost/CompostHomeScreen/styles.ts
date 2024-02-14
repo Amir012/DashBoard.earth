@@ -12,9 +12,19 @@ export const styles = StyleSheet.create({
     shadowRadius: Platform.OS === "ios" ? 4 : 1,
     borderRadius: 38,
   },
+  CompostContainer:{
+    paddingEnd: 22,
+    paddingStart: 10,
+    flexDirection: "row",
+  },
   back_button_touch: {
     height: 32,
     width: 32,
+  },
+  scrollChildView:{
+    paddingEnd: 22,
+    paddingStart: 10,
+    flexDirection: "row",
   },
   circleImage: { opacity: 0.5, height: 158, width: 158 },
   ImageContainer: {
