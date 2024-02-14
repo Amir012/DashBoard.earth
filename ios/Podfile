@@ -50,6 +50,7 @@ target 'DashboardEarth' do
   pod "GoogleUtilities", :modular_headers => true
   pod "FirebaseABTesting", :modular_headers => true
   pod "FirebaseInstallations", :modular_headers => true
+  pod "sqlite3", "3.39.2", :modular_headers => true
 
   pod 'react-native-appsflyer', :path => '../node_modules/react-native-appsflyer'
   pod 'CustomerIO-DashboardEarth', :path => '../node_modules/customerio-reactnative/Pods/'
@@ -59,11 +60,6 @@ target 'DashboardEarth' do
   pod 'CustomerIOMessagingPushAPN-DashboardEarth', :path => '../node_modules/customerio-reactnative/Pods/'
   pod 'CustomerIOMessagingPushFCM-DashboardEarth', :path => '../node_modules/customerio-reactnative/Pods/'
   pod 'CustomerIOTracking-DashboardEarth', :path => '../node_modules/customerio-reactnative/Pods/'
-
-  pod "SDWebImage", :modular_headers => true
-  pod "SDWebImageWebPCoder", :modular_headers => true
-  pod "SDWebImageAVIFCoder", :modular_headers => true
-  pod "SDWebImageSVGCoder", :modular_headers => true
 
   post_install do |installer|
     react_native_post_install(
@@ -78,7 +74,7 @@ target 'DashboardEarth' do
             # Needed for building for simulator on M1 Macs
             config.build_settings['ONLY_ACTIVE_ARCH'] = 'NO'
             #config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] ||= ['$(inherited)', '_LIBCPP_ENABLE_CXX17_REMOVED_UNARY_BINARY_FUNCTION']
-            #config.build_settings['APPLICATION_EXTENSION_API_ONLY'] ||= 'NO'
+            config.build_settings['APPLICATION_EXTENSION_API_ONLY'] ||= 'NO'
             #config.build_settings['BUILD_LIBRARY_FOR_DISTRIBUTION'] = 'YES'
         end
     end

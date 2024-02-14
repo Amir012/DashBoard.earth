@@ -10,36 +10,36 @@ PODS:
   - AppsFlyerFramework/Main (6.12.2)
   - boost (1.83.0)
   - BranchSDK (3.0.0)
-  - CustomerIO-DashboardEarth (2.10.1-modified):
-    - CustomerIO-DashboardEarth/Tracking (= 2.10.1-modified)
-  - CustomerIO-DashboardEarth/MessagingInApp (2.10.1-modified):
-    - CustomerIOMessagingInApp-DashboardEarth (= 2.10.1-modified)
-  - CustomerIO-DashboardEarth/MessagingPush (2.10.1-modified):
-    - CustomerIOMessagingPush-DashboardEarth (= 2.10.1-modified)
-  - CustomerIO-DashboardEarth/Tracking (2.10.1-modified):
-    - CustomerIOTracking-DashboardEarth (= 2.10.1-modified)
-  - customerio-reactnative (3.3.2-modified):
-    - CustomerIO-DashboardEarth/MessagingInApp (= 2.10.1-modified)
-    - CustomerIO-DashboardEarth/Tracking (= 2.10.1-modified)
-    - customerio-reactnative/nopush (= 3.3.2-modified)
+  - CustomerIO-DashboardEarth (2.11.0-modified):
+    - CustomerIO-DashboardEarth/Tracking (= 2.11.0-modified)
+  - CustomerIO-DashboardEarth/MessagingInApp (2.11.0-modified):
+    - CustomerIOMessagingInApp-DashboardEarth (= 2.11.0-modified)
+  - CustomerIO-DashboardEarth/MessagingPush (2.11.0-modified):
+    - CustomerIOMessagingPush-DashboardEarth (= 2.11.0-modified)
+  - CustomerIO-DashboardEarth/Tracking (2.11.0-modified):
+    - CustomerIOTracking-DashboardEarth (= 2.11.0-modified)
+  - customerio-reactnative (3.4.0-modififed):
+    - CustomerIO-DashboardEarth/MessagingInApp (= 2.11.0-modified)
+    - CustomerIO-DashboardEarth/Tracking (= 2.11.0-modified)
+    - customerio-reactnative/nopush (= 3.4.0-modififed)
     - React-Core
-  - customerio-reactnative/nopush (3.3.2-modified):
-    - CustomerIO-DashboardEarth/MessagingInApp (= 2.10.1-modified)
-    - CustomerIO-DashboardEarth/MessagingPush (= 2.10.1-modified)
-    - CustomerIO-DashboardEarth/Tracking (= 2.10.1-modified)
+  - customerio-reactnative/nopush (3.4.0-modififed):
+    - CustomerIO-DashboardEarth/MessagingInApp (= 2.11.0-modified)
+    - CustomerIO-DashboardEarth/MessagingPush (= 2.11.0-modified)
+    - CustomerIO-DashboardEarth/Tracking (= 2.11.0-modified)
     - React-Core
-  - CustomerIOCommon-DashboardEarth (2.10.1-modified)
-  - CustomerIOMessagingInApp-DashboardEarth (2.10.1-modified):
-    - CustomerIOTracking-DashboardEarth (= 2.10.1-modified)
-  - CustomerIOMessagingPush-DashboardEarth (2.10.1-modified):
-    - CustomerIOTracking-DashboardEarth (= 2.10.1-modified)
-  - CustomerIOMessagingPushAPN-DashboardEarth (2.10.1-modified):
-    - CustomerIOMessagingPush-DashboardEarth (= 2.10.1-modified)
-  - CustomerIOMessagingPushFCM-DashboardEarth (2.10.1-modified):
-    - CustomerIOMessagingPush-DashboardEarth (= 2.10.1-modified)
+  - CustomerIOCommon-DashboardEarth (2.11.0-modified)
+  - CustomerIOMessagingInApp-DashboardEarth (2.11.0-modified):
+    - CustomerIOTracking-DashboardEarth (= 2.11.0-modified)
+  - CustomerIOMessagingPush-DashboardEarth (2.11.0-modified):
+    - CustomerIOTracking-DashboardEarth (= 2.11.0-modified)
+  - CustomerIOMessagingPushAPN-DashboardEarth (2.11.0-modified):
+    - CustomerIOMessagingPush-DashboardEarth (= 2.11.0-modified)
+  - CustomerIOMessagingPushFCM-DashboardEarth (2.11.0-modified):
+    - CustomerIOMessagingPush-DashboardEarth (= 2.11.0-modified)
     - FirebaseMessaging (< 11, >= 8.7.0)
-  - CustomerIOTracking-DashboardEarth (2.10.1-modified):
-    - CustomerIOCommon-DashboardEarth (= 2.10.1-modified)
+  - CustomerIOTracking-DashboardEarth (2.11.0-modified):
+    - CustomerIOCommon-DashboardEarth (= 2.11.0-modified)
   - DoubleConversion (1.1.6)
   - EASClient (0.11.2):
     - ExpoModulesCore
@@ -126,7 +126,7 @@ PODS:
     - RCT-Folly (= 2022.05.16.00)
     - ReachabilitySwift
     - React-Core
-    - sqlite3 (~> 3.42.0)
+    - sqlite3 (= 3.39.2)
   - EXUpdatesInterface (0.15.3)
   - FBAEMKit (16.3.1):
     - FBSDKCoreKit_Basics (= 16.3.1)
@@ -259,7 +259,6 @@ PODS:
   - hermes-engine (0.73.4):
     - hermes-engine/Pre-built (= 0.73.4)
   - hermes-engine/Pre-built (0.73.4)
-  - libavif/core (0.11.1)
   - libevent (2.1.12)
   - libwebp (1.3.2):
     - libwebp/demux (= 1.3.2)
@@ -1428,18 +1427,13 @@ PODS:
   - SDWebImage (5.11.1):
     - SDWebImage/Core (= 5.11.1)
   - SDWebImage/Core (5.11.1)
-  - SDWebImageAVIFCoder (0.11.0):
-    - libavif/core (>= 0.11.0)
-    - SDWebImage (~> 5.10)
-  - SDWebImageSVGCoder (1.7.0):
-    - SDWebImage/Core (~> 5.6)
   - SDWebImageWebPCoder (0.8.5):
     - libwebp (~> 1.0)
     - SDWebImage/Core (~> 5.10)
   - SocketRocket (0.6.1)
-  - sqlite3 (3.42.0):
-    - sqlite3/common (= 3.42.0)
-  - sqlite3/common (3.42.0)
+  - sqlite3 (3.39.2):
+    - sqlite3/common (= 3.39.2)
+  - sqlite3/common (3.39.2)
   - TOCropViewController (2.6.1)
   - Yoga (1.14.0)
 
@@ -1568,10 +1562,7 @@ DEPENDENCIES:
   - RNScreens (from `../node_modules/react-native-screens`)
   - RNShare (from `../node_modules/react-native-share`)
   - RNSVG (from `../node_modules/react-native-svg`)
-  - SDWebImage
-  - SDWebImageAVIFCoder
-  - SDWebImageSVGCoder
-  - SDWebImageWebPCoder
+  - sqlite3 (= 3.39.2)
   - Yoga (from `../node_modules/react-native/ReactCommon/yoga`)
 
 SPEC REPOS:
@@ -1601,7 +1592,6 @@ SPEC REPOS:
     - GoogleUtilities
     - GTMAppAuth
     - GTMSessionFetcher
-    - libavif
     - libevent
     - libwebp
     - LogRocket
@@ -1611,8 +1601,6 @@ SPEC REPOS:
     - PromisesObjC
     - ReachabilitySwift
     - SDWebImage
-    - SDWebImageAVIFCoder
-    - SDWebImageSVGCoder
     - SDWebImageWebPCoder
     - SocketRocket
     - sqlite3
@@ -1858,14 +1846,14 @@ SPEC CHECKSUMS:
   AppsFlyerFramework: 6eb4d89d2eb9a6632317f1055b359d9fd85fd5ff
   boost: d3f49c53809116a5d38da093a8aa78bf551aed09
   BranchSDK: e9c0332b2655cf0357d93db479d07152b059e434
-  CustomerIO-DashboardEarth: 42a9a1300f34f36db1beb1dfe3a4d2becf443fa1
-  customerio-reactnative: 4c529c33f6cef93277024d9d59d576f80091a42e
-  CustomerIOCommon-DashboardEarth: 07be6136cd9a915716588f3d58ebccba113313cf
-  CustomerIOMessagingInApp-DashboardEarth: b1f434b5743a0bae130c240375e1932af1415ef9
-  CustomerIOMessagingPush-DashboardEarth: c4685e95ff33e550444d3e575586fecd71620bfe
-  CustomerIOMessagingPushAPN-DashboardEarth: d7ee1b515df5499faa11a80b612ab6c84a5bb1a3
-  CustomerIOMessagingPushFCM-DashboardEarth: 198e5c6184fe7497a50b663b8485195b247caf71
-  CustomerIOTracking-DashboardEarth: 09c82408eea413f334c8e4d77d39f9c1d323eca4
+  CustomerIO-DashboardEarth: b4eb1627aa86613cbefc9b145b1d3fed5b073108
+  customerio-reactnative: bb267e6f0fea2b61e1104e62560966f886dbdad2
+  CustomerIOCommon-DashboardEarth: b6dffb77da3e776525ce30e561fedf33d005de26
+  CustomerIOMessagingInApp-DashboardEarth: a238f451798f35526b39b518060eecf4512e3224
+  CustomerIOMessagingPush-DashboardEarth: 807f90748bcf3de7bed4cf94d93591a0d4560b8d
+  CustomerIOMessagingPushAPN-DashboardEarth: 87c53bda8008cc925ce5a3abf046a6a105b6b15b
+  CustomerIOMessagingPushFCM-DashboardEarth: 82cdb2a28328a680b018a6cba6cccae4ef97ea39
+  CustomerIOTracking-DashboardEarth: a2f4af7831cb1077f75054c150317bba7c9d2eaa
   DoubleConversion: fea03f2699887d960129cc54bba7e52542b6f953
   EASClient: a42ee8bf36c93b3128352faf2ae49405ab4f80bd
   EXApplication: 137189a3f149b4e8e546884629392c3efc94cbd3
@@ -1898,7 +1886,7 @@ SPEC CHECKSUMS:
   ExpoWebBrowser: e31c97230ea93b51a2a74c6c2381b0d4fca5698c
   EXSplashScreen: 39244885abfb1b12765aae89edb90f8c88db6bbd
   EXStructuredHeaders: 5b0f47259db047dc1fdfa84752e292c2bfa68ecd
-  EXUpdates: e52390093256c26c23261271d76bcf2fd8b5e02e
+  EXUpdates: aeaac831234ad6698442eabdeb2dc60ad959a419
   EXUpdatesInterface: 3e444e2093e25b7ca0999a7d8c16e8392dee70c3
   FBAEMKit: 6c7b5eb77c96861bb59e040842c6e55bf39512ce
   FBLazyVector: 84f6edbe225f38aebd9deaf1540a4160b1f087d7
@@ -1926,7 +1914,6 @@ SPEC CHECKSUMS:
   GTMAppAuth: 99fb010047ba3973b7026e45393f51f27ab965ae
   GTMSessionFetcher: 8a1b34ad97ebe6f909fb8b9b77fba99943007556
   hermes-engine: b2669ce35fc4ac14f523b307aff8896799829fe2
-  libavif: 84bbb62fb232c3018d6f1bab79beea87e35de7b7
   libevent: 4049cae6c81cdb3654a443be001fb9bdceff7913
   libwebp: 1786c9f4ff8a279e4dac1e8f385004d5fc253009
   LogRocket: cdd0200c1439b7936c2dd12a2204a70b1f23b9c7
@@ -2004,14 +1991,12 @@ SPEC CHECKSUMS:
   RNShare: 859ff710211285676b0bcedd156c12437ea1d564
   RNSVG: ba3e7232f45e34b7b47e74472386cf4e1a676d0a
   SDWebImage: a7f831e1a65eb5e285e3fb046a23fcfbf08e696d
-  SDWebImageAVIFCoder: 00310d246aab3232ce77f1d8f0076f8c4b021d90
-  SDWebImageSVGCoder: 15a300a97ec1c8ac958f009c02220ac0402e936c
   SDWebImageWebPCoder: 908b83b6adda48effe7667cd2b7f78c897e5111d
   SocketRocket: f32cd54efbe0f095c4d7594881e52619cfe80b17
-  sqlite3: f163dbbb7aa3339ad8fc622782c2d9d7b72f7e9c
+  sqlite3: d115522c740c457b805c018b0296b5ba003da280
   TOCropViewController: edfd4f25713d56905ad1e0b9f5be3fbe0f59c863
   Yoga: 1b901a6d6eeba4e8a2e8f308f708691cdb5db312
 
-PODFILE CHECKSUM: 4fb3438cffc9bd013e14b2ddff33dba343aaed76
+PODFILE CHECKSUM: aff6382395725b66cc9c514800af3a3d519ea57b
 
 COCOAPODS: 1.14.3
