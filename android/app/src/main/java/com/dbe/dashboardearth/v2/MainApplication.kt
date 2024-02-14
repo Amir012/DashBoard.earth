@@ -13,6 +13,7 @@ import com.facebook.react.defaults.DefaultReactNativeHost
 import com.facebook.soloader.SoLoader
 import com.mixpanel.android.mpmetrics.MixpanelAPI
 import io.branch.rnbranch.RNBranchModule
+import com.facebook.react.flipper.ReactNativeFlipper
 
 import expo.modules.ReactNativeHostWrapper
 import expo.modules.ApplicationLifecycleDispatcher
@@ -62,9 +63,5 @@ class MainApplication : Application(), ReactApplication {
   override fun onConfigurationChanged(newConfig: Configuration) {
     super.onConfigurationChanged(newConfig)
     ApplicationLifecycleDispatcher.onConfigurationChanged(this, newConfig)
-  }
-
-  companion object {
-    private const val USE_DEV_CLIENT = false
   }
 }
