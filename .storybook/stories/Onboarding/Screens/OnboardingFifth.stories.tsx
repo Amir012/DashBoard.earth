@@ -1,11 +1,11 @@
-import { StoryObj } from "@storybook/react-native";
-import { OnboardingFifth } from "screens/OnboardingScreens/components/OnboardingFifth";
+import React from "react";
+import { OnboardingFifth } from "../../../../screens/OnboardingScreens/components/OnboardingFifth";
 
 export default {
   title: "Onboarding/Screens",
 };
 
-export const OnboardingFifthStory: StoryObj<typeof OnboardingFifth> = {
+export const OnboardingFifthStory = {
   name: "Onboarding Fifth",
   render: () => (
     <OnboardingFifth

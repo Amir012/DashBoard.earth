@@ -1,15 +1,11 @@
 import React from "react";
-import { createStackNavigator } from "@react-navigation/stack";
-import CompostHomeScreen from "screens/Compost/CompostHomeScreen/CompostHome";
-import { View } from "react-native";
-import { StoryObj } from "@storybook/react-native";
-import TrackingActions from "screens/Compost/CompostHomeScreen/Component/TrackingActions";
+import TrackingActions from "../../../../screens/Compost/CompostHomeScreen/Component/TrackingActions";
 
 export default {
   title: "Tracking/Screens",
 };
 
-export const HomeStory: StoryObj<typeof CompostHomeScreen> = {
+export const HomeStory = {
   name: "Home (under construction)",
   render: () => (
     <TrackingActions
@@ -25,7 +21,7 @@ export const HomeStory: StoryObj<typeof CompostHomeScreen> = {
     />
   ),
 };
-export const HomeStoryComplete: StoryObj<typeof CompostHomeScreen> = {
+export const HomeStoryComplete = {
   name: "Home Completeion (under construction)",
   render: () => (
     <TrackingActions

@@ -4,8 +4,8 @@ import {
   Text,
   TouchableOpacity,
   Linking,
+  ScrollView,
 } from "react-native";
-import { ScrollView } from "react-native-gesture-handler";
 import { styles } from "./styles";
 import { analytics } from "services/analytics";
 import { useSegment } from "hooks/useSegment";

@@ -1,12 +1,11 @@
 import React, { PropsWithRef, useCallback, useEffect, useState } from "react";
-import { View, Text, TextInput, FlatList, StyleSheet, Keyboard } from "react-native";
+import { View, Text, TextInput, FlatList, StyleSheet, Keyboard, TouchableOpacity } from "react-native";
 import MagnifyingGlass from "../../../../assets/svg/MagnifyingGlass.svg";
 
 import { useRecoilValue } from "recoil";
 import { LanguageTranslation } from "utils/LanguageData";
 import { LanguageData } from "services/state";
 import { LA } from "components/Neighborhood";
-import { TouchableOpacity } from "react-native-gesture-handler";
 import { Neighborhood } from "types/userTypes";
 import { useUserSettings } from "context/UserProvider";
 import { analyticsService } from "services/analytics";

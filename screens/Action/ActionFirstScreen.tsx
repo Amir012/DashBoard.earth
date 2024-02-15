@@ -5,8 +5,8 @@ import {
   ScrollView,
   ImageBackground,
   BackHandler,
+  TouchableOpacity,
 } from "react-native";
-import { TouchableOpacity } from "react-native-gesture-handler";
 import { styles } from "../Action/styles";
 import Modal from "react-native-modal";
 import { useRecoilValue, useSetRecoilState } from "recoil";
@@ -133,8 +133,7 @@ const ActionFirstScreen: React.FC<Props> = ({ navigation, route }) => {
             >
               <ImageBackground
                 source={require("../../assets/images/Explore_learn_more.png")}
-                style={styles.explore_image}
-                style={{ height: 205 }}
+                style={[styles.explore_image, { height: 205 }]}
                 resizeMode="cover"
                 borderRadius={10}
               >

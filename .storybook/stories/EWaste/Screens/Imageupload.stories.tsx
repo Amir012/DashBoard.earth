@@ -1,11 +1,11 @@
-import { StoryObj } from "@storybook/react-native";
-import ImageUpload from "../../../screens/EWaste/components/ImageUpload";
+import React from "react";
+import ImageUpload from "../../../../screens/EWaste/components/ImageUpload";
 
 export default {
   title: "EWaste/Screens",
 };
 
-export const ImageUploadInitalStory: StoryObj<typeof ImageUpload> = {
+export const ImageUploadInitalStory = {
   name: "Image Upload Inital",
   render: () => (
     <ImageUpload
@@ -19,14 +19,14 @@ export const ImageUploadInitalStory: StoryObj<typeof ImageUpload> = {
   ),
 };
 
-export const ImageUploadStory: StoryObj<typeof ImageUpload> = {
+export const ImageUploadStory = {
   render: () => (
     <ImageUpload
       onBackPress={() => {}}
       buttonText="Upload Photo"
       titleText="Upload your selfie at a collection site"
       descriptionText="We're going to use your photo to verify that you've dropped off e-waste. Your photo won't be shared."
-      imageSource={require("../../../assets/images/testUpload.png")}
+      imageSource={require("../../../../assets/images/testUpload.png")}
       OnCTAPress={() => {}}
     />
   ),

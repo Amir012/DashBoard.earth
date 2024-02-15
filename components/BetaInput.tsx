@@ -7,13 +7,11 @@ import {
   TextInputProps,
   TextStyle,
   TextInput,
+  TouchableOpacity,
 } from "react-native";
 import Colors from "constants/Colors";
 import RegularText from "./RegularText";
 import Typography from "constants/Typography";
-import { Icon } from "native-base";
-import { TouchableOpacity } from "react-native-gesture-handler";
-import BackIcon from "../assets/svg/BackIconBeta.svg";
 import { Ionicons } from "@expo/vector-icons";
 
 interface Props extends TextInputProps {

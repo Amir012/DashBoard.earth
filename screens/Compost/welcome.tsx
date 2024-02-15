@@ -4,6 +4,7 @@ import {
   View,
   TouchableOpacity,
   Platform,
+  ScrollView,
 } from "react-native";
 import React, { useEffect } from "react";
 import * as Localization from "expo-localization";
@@ -16,7 +17,6 @@ import { LinearGradient } from "expo-linear-gradient";
 import Colors from "constants/Colors";
 import { analyticsService } from "services/analytics";
 import { FIREBASE_VERSION, storageService } from "services/storage";
-import { ScrollView } from "react-native-gesture-handler";
 import { remoteConfigService } from "services/remoteConfig";
 import { SafeAreaView } from "react-native-safe-area-context";
 

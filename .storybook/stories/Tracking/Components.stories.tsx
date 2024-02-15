@@ -1,17 +1,14 @@
 import React from "react";
-import { PrimaryButton } from "../../screens/OnboardingScreens/components/PrimaryButton";
-import { ComponentMeta, Story, StoryObj } from "@storybook/react-native";
-import Colors from "constants/Colors";
-import TrackingAction from "screens/Compost/CompostHomeScreen/Component/TrackingAction";
 import { View } from "react-native";
-import TrackingActions from "screens/Compost/CompostHomeScreen/Component/TrackingActions";
-import TrackTooltip, { TooltipArrowPosition } from "components/TrackTooltip";
+import TrackingAction from "../../../screens/Compost/CompostHomeScreen/Component/TrackingAction";
+import TrackingActions from "../../../screens/Compost/CompostHomeScreen/Component/TrackingActions";
+import TrackTooltip, { TooltipArrowPosition } from "../../../components/TrackTooltip";
 
 export default {
   title: "Tracking/Components",
-} as ComponentMeta<any>;
+};
 
-export const TrackButtonStory: StoryObj<typeof PrimaryButton> = {
+export const TrackButtonStory = {
   name: "Track button",
   render: () => (
     <View style={{flex: 1, justifyContent: 'center', alignItems: 'center'}}>
@@ -24,7 +21,7 @@ export const TrackButtonStory: StoryObj<typeof PrimaryButton> = {
   ),
 };
 
-export const TrackButtonsStory: StoryObj<typeof PrimaryButton> = {
+export const TrackButtonsStory = {
     name: "Track buttons",
     render: () => (
       <View style={{flex: 1, justifyContent: 'center', alignItems: 'center'}}>
@@ -40,7 +37,7 @@ export const TrackButtonsStory: StoryObj<typeof PrimaryButton> = {
     ),
   };
 
-  export const TrackTooltipLeftStory: StoryObj<typeof PrimaryButton> = {
+  export const TrackTooltipLeftStory = {
     name: "Track tooltip left",
     render: () => (
       <View style={{flex: 1, justifyContent: 'center', alignItems: 'center'}}>
@@ -55,7 +52,7 @@ export const TrackButtonsStory: StoryObj<typeof PrimaryButton> = {
     ),
   };
   
-  export const TrackTooltipRightStory: StoryObj<typeof PrimaryButton> = {
+  export const TrackTooltipRightStory = {
     name: "Track tooltip right",
     render: () => (
       <View style={{flex: 1, justifyContent: 'center', alignItems: 'center'}}>

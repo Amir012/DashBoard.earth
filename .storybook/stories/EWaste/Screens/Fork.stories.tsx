@@ -1,11 +1,12 @@
-import { StoryObj } from "@storybook/react-native";
-import Fork from "screens/Compost/Component/Fork";
+
+import React from "react";
+import Fork from "../../../../screens/Compost/Component/Fork";
 
 export default {
   title: "EWaste/Screens",
 };
 
-export const ForkStory: StoryObj<typeof Fork> = {
+export const ForkStory = {
   name: "Fork",
   render: () => (
     <Fork
@@ -18,7 +19,7 @@ export const ForkStory: StoryObj<typeof Fork> = {
       onYesPress={() => {}}
       onNoButtonPress={() => {}}
       onNoSurePress={() => {}}
-      headerImageSource={require("../../../assets/images/EWaste-fork.png")}
+      headerImageSource={require("../../../../assets/images/EWaste-fork.png")}
     />
   ),
 };

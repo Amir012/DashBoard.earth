@@ -1,14 +1,15 @@
-import { StoryObj } from "@storybook/react-native";
-import { OnboardingFirstDefault } from "screens/OnboardingScreens/components/OnBoardingFirstVarients/OnboardingFirst_Default";
+import React from "react";
+import { OnboardingFirstDefault } from "../../../../screens/OnboardingScreens/components/OnBoardingFirstVarients/OnboardingFirst_Default";
 
 export default {
   title: "Onboarding/Screens",
 };
 
-export const OnboardingFirstStory: StoryObj<typeof OnboardingFirstDefault> = {
+export const OnboardingFirstStory = {
   name: "Onboarding First",
   render: () => (
     <OnboardingFirstDefault
+      onboardingTitle={"Welcome to Climate Action Rewards!"}
       buttonCTA={"GET STARTED"}
       onCTAPress={() => {}}
       onNonResidentPress={() => {}}
