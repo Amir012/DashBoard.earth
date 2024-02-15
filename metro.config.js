@@ -2,13 +2,19 @@
 // expo v41: 
 // remove the @ (see: https://blog.expo.io/expo-sdk-41-12cc5232f2ef)
 const { getDefaultConfig } = require("expo/metro-config");
+const path = require("path");
+const defaultConfig = getDefaultConfig(__dirname);
+defaultConfig.resolver.nodeModulesPaths = [
+  ...defaultConfig.resolver.nodeModulesPaths,
+  path.resolve(__dirname, "modules"),
+];
 
 module.exports = (async () => {
   const {
     transformer,
     resolver: { sourceExts, assetExts, ...resolver },
     ...config
-  } = await getDefaultConfig(__dirname);
+  } = defaultConfig;
   return {
     ...config,
     transformer: {
