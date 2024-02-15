@@ -797,7 +797,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
             showsVerticalScrollIndicator={false}
             ref={scrollRef}
           >
-            <View style={{ height: isScreenHeightLessThan700 ? 280 : 310 }}>
+            <View style={{ height: isScreenHeightLessThan700 ? 295 : 310 }}>
               <TrackingActions
                 CompostActionHeading={LanguageTranslation(
                   "TRACK_TAB_HEADER",
