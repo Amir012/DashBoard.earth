@@ -25,7 +25,6 @@ import {
   trackingState,
 } from "services/state";
 import Colors from "constants/Colors";
-import CompostImpactModal from "components/CompostImpactModal";
 import { analyticsService } from "services/analytics";
 import global from "../../../services/global";
 import { useLazyQuery, useMutation, useQuery } from "@apollo/client";
@@ -74,6 +73,7 @@ import { useImpacts } from "context/ImpactProvider";
 import useScreenHeight from "components/UserscreenHeight";
 import TrackingActions from "./Component/TrackingActions";
 import useTrackActions from "hooks/useTrackActions";
+import CompleteionModal from "../Component/CompleteionModal";
 
 interface Props {
   navigation: any;
@@ -393,10 +393,6 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   };
 
-  const closeCompostImpactModal = () => {
-    setMeTabModal(false);
-  };
-
   const closeNotificationModal = () => {
     setNotificationModal(false);
   };
@@ -458,11 +454,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
 
     return (
       <View
-        style={{
-          paddingEnd: 22,
-          paddingStart: 10,
-          flexDirection: "row",
-        }}
+        style={styles.CompostContainer}
       >
         {items.map((item) => {
           const title = item.translationText
@@ -852,11 +844,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
                 ref={scrollTabsRef}
               >
                 <View
-                  style={{
-                    paddingEnd: 22,
-                    paddingStart: 10,
-                    flexDirection: "row",
-                  }}
+                  style={styles.scrollChildView}
                 >
                   {renderTabs(selectedItem, currentNeighborhood)}
                 </View>
@@ -869,33 +857,12 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
           </ScrollView>
         </View>
       )}
-      <CompostImpactModal
-        hide={closeEWasteModal}
-        isVisible={EWasteActionCompletion}
-        onButtonPress={() => {
-          closeEWasteModal()
-        }}
-        userId={loggedInUserId}
-        header={LanguageTranslation("EWASTE_NICE_WORK", language)}
-        description={LanguageTranslation("EWASTE_NICE_WORK_BODY", language)}
-        buttonText={LanguageTranslation("EWASTE_NICE_WORK_CTA", language)}
-        streakText={LanguageTranslation("MVP_STREAK_COUNTER", language)}
-        rewardText={LanguageTranslation("EWASTE_SPROUT_VALUE", language)}
-        eWasteCompleteion={EWasteActionCompletion}
-      />
-      <CompostImpactModal
-        hide={closeCompostImpactModal}
-        isVisible={meTabModal}
-        onButtonPress={(value: any) => {
-          handleCompostModal(value);
-        }}
-        userId={loggedInUserId}
-        shareText={LanguageTranslation("MVP_IMPACT_SHARE", language)}
-        header={LanguageTranslation("REWARDS_SHEET_HEADER", language)}
-        description={LanguageTranslation("REWARDS_SHEET_BODY", language)}
-        buttonText={LanguageTranslation("REWARDS_SHEET_CTA", language)}
-        streakText={LanguageTranslation("MVP_STREAK_COUNTER", language)}
-        rewardText={LanguageTranslation("COMPOST_SPROUT_VALUE", language)}
+    <CompleteionModal
+      loggedInUserId={loggedInUserId}
+       closeEWasteModal={closeEWasteModal}
+       EWasteActionCompletion={EWasteActionCompletion}
+        meTabModal={meTabModal} 
+        handleCompostModal={handleCompostModal}
       />
       <LogoutModal
         navigation={navigation}
