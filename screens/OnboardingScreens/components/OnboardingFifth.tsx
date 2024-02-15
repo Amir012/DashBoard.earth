@@ -1,9 +1,8 @@
-import { View, Text } from "react-native";
+import { View, Text, ScrollView } from "react-native";
 import React from "react";
 import CustomHeader, { Progress } from "../../Compost/Component/HeaderComponent";
 import { OnboardingBackground } from "./OnboardingBackground";
 import PrimaryButton from "components/PrimaryButton";
-import { ScrollView } from "react-native-gesture-handler";
 import useScreenHeight from "components/UserscreenHeight";
 import DiamondCircleSVG from "../../../assets/svg/DiamondCircle.svg";
 

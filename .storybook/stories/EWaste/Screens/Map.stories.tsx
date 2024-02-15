@@ -1,19 +1,19 @@
-import { StoryObj } from "@storybook/react-native";
+import React from "react";
 import { View } from "react-native";
-import EWasteMap from "screens/EWaste/components/EWasteMap";
+import EWasteMap from "../../../../screens/EWaste/components/EWasteMap";
 
 export default {
   title: "EWaste/Screens",
 };
 
-export const MapStory: StoryObj<typeof EWasteMap> = {
+export const MapStory = {
   name: "Map",
   render: () => (
     <View style={{
       flex: 1,
       backgroundColor: "white",
     }}>
-      <EWasteMap onBackPress={() => {}} />
+      <EWasteMap />
     </View>
   ),
 };

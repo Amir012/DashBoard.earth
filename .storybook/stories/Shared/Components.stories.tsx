@@ -1,18 +1,16 @@
 import React, { useState } from "react";
-import { ComponentMeta, StoryObj } from "@storybook/react-native";
-import { OnboardingBackground } from "../../screens/OnboardingScreens/components/OnboardingBackground";
 import { View } from "react-native";
-import ChoiceButton from "components/ChoiceButton";
-import NextButton from "components/NextButton";
-import PrimaryButton from "components/PrimaryButton";
-import StreakCounter from "components/StreakComponent";
+import ChoiceButton from "../../../components/ChoiceButton";
+import NextButton from "../../../components/NextButton";
+import PrimaryButton from "../../../components/PrimaryButton";
+import StreakCounter from "../../../components/StreakComponent";
 
 // import StreakCounter from "components/StreakComponent";
 export default {
   title: "Shared/Components",
-} as ComponentMeta<any>;
+};
 
-export const ChoiceButtonStory: StoryObj<typeof ChoiceButton> = {
+export const ChoiceButtonStory = {
   name: "Choice Button",
   render: () => (
     <View
@@ -28,7 +26,7 @@ export const ChoiceButtonStory: StoryObj<typeof ChoiceButton> = {
   ),
 };
 
-export const NextButtondStory: StoryObj<typeof OnboardingBackground> = {
+export const NextButtondStory = {
   name: "Next Button",
   render: () => (
     <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
@@ -36,7 +34,7 @@ export const NextButtondStory: StoryObj<typeof OnboardingBackground> = {
     </View>
   ),
 };
-export const PrimaryButtonStory: StoryObj<typeof PrimaryButton> = {
+export const PrimaryButtonStory = {
   name: "Primary Button",
   render: () => {
     const [modalVisible, setModalVisible] = useState(false);
@@ -55,7 +53,7 @@ export const PrimaryButtonStory: StoryObj<typeof PrimaryButton> = {
     )
   },
 };
-export const Sprout: StoryObj<typeof StreakCounter> = {
+export const Sprout = {
   name: "Sprout",
   render: () => (
     <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>

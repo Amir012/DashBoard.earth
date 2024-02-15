@@ -1,7 +1,6 @@
-import { Image, ImageBackground, Text, View } from "react-native";
+import { Image, ImageBackground, Text, TouchableOpacity, View } from "react-native";
 import React, { useEffect } from "react";
 import * as Localization from "expo-localization";
-import { TouchableOpacity } from "react-native-gesture-handler";
 import { styles } from "./styles";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { LanguageTranslation } from "utils/LanguageData";

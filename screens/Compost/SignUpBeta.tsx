@@ -6,6 +6,7 @@ import {
   Alert,
   KeyboardAvoidingView,
   Platform,
+  ScrollView,
 } from "react-native";
 import Colors from "constants/Colors";
 import Button from "components/Button";
@@ -15,7 +16,7 @@ import Typography from "constants/Typography";
 import { LanguageTranslation } from "utils/LanguageData";
 import { styles } from "./styles";
 import BackIcon from "../../assets/svg/BackIconBeta.svg";
-import {
+import {  
   isEmailValid,
   isPasswordValid,
   isNameValid,
@@ -28,7 +29,6 @@ import {
   LoggedInUserId,
   NonCompostFlow,
   compostTrackData,
-  compostTrackExist,
 } from "../../services/state";
 import BetaInput from "components/BetaInput";
 import { useLazyQuery, useMutation } from "@apollo/client";
@@ -43,7 +43,6 @@ import LoadingButton from "components/LoadinButton";
 import { analytics, analyticsService } from "services/analytics";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useUserSettings } from "context/UserProvider";
-import { ScrollView } from "react-native-gesture-handler";
 import * as LinkingExpo from "expo-linking";
 import { useLinkTo } from "@react-navigation/native";
 import extractPathFromURL from "@react-navigation/native/src/extractPathFromURL";
@@ -66,7 +65,6 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
   const [passwordError, setPasswordError] = useState<string | undefined>(
     undefined
   );
-  const setCompostTrack = useSetRecoilState(compostTrackExist);
   const [passwordConfirmError, setPasswordConfirmError] = useState<
     string | undefined
   >(undefined);

@@ -8,6 +8,7 @@ import {
   NativeScrollEvent,
   Platform,
   Share,
+  ScrollView,
 } from "react-native";
 import Constants from "expo-constants";
 import { mdStyles, styles } from "./styles";
@@ -38,7 +39,6 @@ import {
 } from "../hooks/youScreenFun";
 import Button from "components/Button";
 import { useNavigation } from "@react-navigation/native";
-import { ScrollView } from "react-native-gesture-handler";
 
 interface Props {
   currentUserData: any;

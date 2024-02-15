@@ -1,11 +1,11 @@
-import { Meta, StoryObj } from "@storybook/react-native";
-import EWasteSteps from "screens/EWaste/components/EWasteSteps";
+import React from "react";
+import EWasteSteps from "../../../../screens/EWaste/components/EWasteSteps";
 
 export default {
   title: "EWaste/Screens",
 };
 
-export const Steps: StoryObj<typeof EWasteSteps> = {
+export const Steps = {
   name: "Steps",
   render: () => (
     <EWasteSteps

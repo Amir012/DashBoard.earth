@@ -1,12 +1,12 @@
-import { StoryObj } from "@storybook/react-native";
-import { Progress } from "screens/Compost/Component/HeaderComponent";
-import Fork from "screens/Compost/Component/Fork";
+import React from "react";
+import { Progress } from "../../../../screens/Compost/Component/HeaderComponent";
+import Fork from "../../../../screens/Compost/Component/Fork";
 
 export default {
   title: "Compost/Screens",
 };
 
-export const ForkStory: StoryObj<typeof Fork> = {
+export const ForkStory = {
   name: "Fork",
   render: () => (
     <Fork
@@ -20,7 +20,7 @@ export const ForkStory: StoryObj<typeof Fork> = {
       onNoButtonPress={() => {}}
       onNoSurePress={() => {}}
       headerProgress={Progress.firstStep}
-      headerImageSource={require("../../../assets/images/Fork_Image.png")}
+      headerImageSource={require("../../../../assets/images/Fork_Image.png")}
     />
   ),
 };

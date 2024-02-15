@@ -7,7 +7,6 @@ import {
   FlatList,
   Image,
 } from "react-native";
-import { ScrollView } from "react-native-gesture-handler";
 import { styles } from "./styles";
 import Icon from "react-native-vector-icons/EvilIcons";
 import { useRecoilValue } from "recoil";

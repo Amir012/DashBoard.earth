@@ -1,6 +1,5 @@
-import { Platform, View, StyleSheet } from "react-native";
+import { Platform, View, StyleSheet, TouchableOpacity } from "react-native";
 import React, { useEffect, useState } from "react";
-import { TouchableOpacity } from "react-native-gesture-handler";
 import { BlurView } from "@react-native-community/blur";
 import { useIsFocused } from "@react-navigation/native";
 

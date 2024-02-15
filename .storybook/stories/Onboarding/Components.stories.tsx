@@ -1,20 +1,19 @@
 import React from "react";
-import { PrimaryButton } from "../../screens/OnboardingScreens/components/PrimaryButton";
-import { ComponentMeta, Story, StoryObj } from "@storybook/react-native";
-import Colors from "constants/Colors";
-import { OnboardingBackground } from "../../screens/OnboardingScreens/components/OnboardingBackground";
-import { DashboardLogo } from "../../screens/OnboardingScreens/components/Dashboard-logo";
-import { LinkPrimaryButton } from "../../screens/OnboardingScreens/components/LinkPrimaryButton";
+import { PrimaryButton } from "../../../screens/OnboardingScreens/components/PrimaryButton";
+import Colors from "../../../constants/Colors";
+import { OnboardingBackground } from "../../../screens/OnboardingScreens/components/OnboardingBackground";
+import { DashboardLogo } from "../../../screens/OnboardingScreens/components/Dashboard-logo";
+import { LinkPrimaryButton } from "../../../screens/OnboardingScreens/components/LinkPrimaryButton";
 import CustomHeader, {
   Progress,
-} from "screens/Compost/Component/HeaderComponent";
+} from "../../../screens/Compost/Component/HeaderComponent";
 import { View } from "react-native";
 
 export default {
   title: "Onboarding/Components",
-} as ComponentMeta<any>;
+};
 
-export const PrimaryButtonStory: StoryObj<typeof PrimaryButton> = {
+export const PrimaryButtonStory = {
   name: "Primary Button",
   render: () => (
     <PrimaryButton
@@ -34,13 +33,13 @@ export const PrimaryButtonStory: StoryObj<typeof PrimaryButton> = {
   ),
 };
 
-export const OnboardingBackgroundStory: StoryObj<typeof OnboardingBackground> =
+export const OnboardingBackgroundStory =
   {
     name: "Onboarding Background",
     render: () => <OnboardingBackground />,
   };
 
-export const DashboardLogoStory: StoryObj<typeof DashboardLogo> = {
+export const DashboardLogoStory = {
   name: "Dashboard Logo",
   render: () => (
     <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
@@ -49,7 +48,7 @@ export const DashboardLogoStory: StoryObj<typeof DashboardLogo> = {
   ),
 };
 
-export const LinkPrimaryButtonStory: StoryObj<typeof LinkPrimaryButton> = {
+export const LinkPrimaryButtonStory = {
   name: "Link Primary Button",
   render: () => (
     <LinkPrimaryButton
@@ -60,7 +59,7 @@ export const LinkPrimaryButtonStory: StoryObj<typeof LinkPrimaryButton> = {
   ),
 };
 
-export const CustomHeaderStory: StoryObj<typeof CustomHeader> = {
+export const CustomHeaderStory = {
   name: "Header",
   render: () => (
     <CustomHeader onBackPress={() => {}} headerProgress={Progress.thirdStep} />
