@@ -40,7 +40,7 @@ const ImageUploadScreen = ({ route }: props) => {
       coordinates: [0, 0],
     };
     try {
-      const result = await completeActionItem({
+      await completeActionItem({
         variables: {
           userActionItemId:
             route?.params?.userAction?.userActionItems?.nodes[0]?.id,
@@ -49,13 +49,9 @@ const ImageUploadScreen = ({ route }: props) => {
           DateTime: date,
         },
       });
-    } catch (error) {
-      console.log("ImageUploadError completeActionItem", error);
-    }
 
-    let dateIs = moment(new Date()).format("MM/DD/YYYY");
-    try {
-      const result = await completeUserAction({
+      let dateIs = moment(new Date()).format("MM/DD/YYYY");
+      await completeUserAction({
         variables: {
           userActionId: route?.params?.userAction?.id,
           actionCompleteDate: dateIs,
@@ -68,7 +64,8 @@ const ImageUploadScreen = ({ route }: props) => {
         ],
       });
     } catch (error) {
-      console.log("ImageUploadError completeUserAction", error);
+      console.log("ImageUploadError completeActionItem", error);
+      alert("Something went wrong, please try again");
     }
 
     setEWasteCompletion(true);
