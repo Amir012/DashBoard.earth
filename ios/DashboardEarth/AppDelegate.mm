@@ -60,7 +60,7 @@ DashboardEarthPushNotificationsHandler* notificationHandler = [[DashboardEarthPu
 
   [notificationHandler setupCustomerIOClickHandling:self];
   
-  return YES;
+  return [super application:application didFinishLaunchingWithOptions:launchOptions];
 }
 
 - (NSURL *)sourceURLForBridge:(RCTBridge *)bridge
