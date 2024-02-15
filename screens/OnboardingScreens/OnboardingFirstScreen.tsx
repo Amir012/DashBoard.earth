@@ -95,6 +95,7 @@ const OnboardingFirstScreen = ({ navigation }: Props) => {
       />
     );
   } else {
+    renderedComponent = (
     <OnboardingFirstVarient_B
     buttonCTA={LanguageTranslation("SPLASH_SCREEN_CTA_BB", language)}
     onCTAPress={handleNavigation}
@@ -105,6 +106,7 @@ const OnboardingFirstScreen = ({ navigation }: Props) => {
     onSignInPress={handleSignIn}
     onboardingDescripton={LanguageTranslation("SPLASH_SCREEN_BODY_BB", language)}
   />
+    );
   }
   return (
   <>{renderedComponent}</>

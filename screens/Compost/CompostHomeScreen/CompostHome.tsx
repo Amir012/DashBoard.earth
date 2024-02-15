@@ -406,7 +406,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       userId: loggedInUserId,
     });
 
-    if (compostUserAction && compostUserAction?.complete == false) {
+    if (compostUserAction && (!compostUserAction?.complete || compostUserAction?.complete)) {
       await createAndUpdateCompostAction();
       analyticsService.track({
         event: "MVP_homescreen_log_action_clicked",
