@@ -2,13 +2,13 @@ import React from "react";
 import { View } from "react-native";
 import { AppState } from "react-native";
 import { ProgressBar } from "react-native-paper";
-import SplashImage from "assets/svg/splash_image.svg";
+import SplashImage from "../assets/svg/splash_image.svg";
 import * as Updates from "expo-updates";
 import "./storybook.requires";
 import { loadFonts, useFonts } from "../utils/resources";
 import { fetchUpdateAsync, reloadAsync } from "expo-updates";
 import { ActivityIndicator } from "react-native-paper";
-import Colors from "constants/Colors";
+import Colors from "../constants/Colors";
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { view } from './storybook.requires';
 

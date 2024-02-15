@@ -18,7 +18,6 @@
 #import <BranchSDK/Branch.h>
 #import "RNCConfig.h"
 #import <RNCPushNotificationIOS.h>
-
 #import <ExpoModulesCore-Swift.h>
 
 
