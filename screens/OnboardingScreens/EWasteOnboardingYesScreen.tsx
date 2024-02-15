@@ -3,7 +3,7 @@ import ForkNext from "../Compost/Component/ForkNext";
 import { useRecoilValue } from "recoil";
 import { LanguageData, LoggedInUserId } from "services/state";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { Colors } from "react-native-paper";
+import Colors from "constants/Colors";
 import { analyticsService } from "services/analytics";
 
 interface Props {

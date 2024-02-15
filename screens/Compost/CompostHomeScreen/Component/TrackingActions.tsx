@@ -20,6 +20,7 @@ interface Props {
   CompostCompleteionText2?: String;
   EWasteCompleteionText?: String;
   EWasteCompleteionText2?: String;
+  CompostLoading?:boolean;
 }
 
 const TrackingActions: React.FC<Props> = ({
@@ -36,6 +37,7 @@ const TrackingActions: React.FC<Props> = ({
   CompostCompleteionText2,
   EWasteCompleteionText,
   EWasteCompleteionText2,
+  CompostLoading
 }) => {
   const isScreenHeightLessThan700 = useScreenHeight();
   return (
@@ -60,6 +62,7 @@ const TrackingActions: React.FC<Props> = ({
             />
           ) : (
             <TrackingAction
+              CompostLoading={CompostLoading}
               onPressAction={onPressCompostAction}
               titleText={titleCompostText}
               descriptionText={descriptionCompostText}

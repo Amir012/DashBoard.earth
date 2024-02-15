@@ -5,8 +5,8 @@ import { LanguageData } from "services/state";
 import { analyticsService } from "services/analytics";
 import { OnboardingForth } from "./components/OnboardingForth";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { Colors } from "react-native-paper";
 import { OnboardingFifth } from "./components/OnboardingFifth";
+import Colors from "constants/Colors";
 
 interface Props {
   navigation: any;
