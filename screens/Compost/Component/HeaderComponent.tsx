@@ -9,6 +9,7 @@ export enum Progress {
   secondStep,
   thirdStep,
   fourthStep,
+  fifthStep,
 }
 
 interface Props {
@@ -36,6 +37,9 @@ const CustomHeader: React.FC<Props> = ({
         return require("../../../assets/images/ProgressBar-3.png");
       case Progress.fourthStep:
         return require("../../../assets/images/ProgressBar-4.png");
+      case Progress.fifthStep:
+        return require("../../../assets/images/ProgressBar-5.png");
+        
       default:
         return undefined;
     }
@@ -61,7 +65,7 @@ const CustomHeader: React.FC<Props> = ({
       >
         <Image
           source={getProgressImage()}
-          style={{ width: "97%" }}
+          style={{ width: "96%" }}
           resizeMode="contain"
         />
       </View>
