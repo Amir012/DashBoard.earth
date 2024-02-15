@@ -1,5 +1,5 @@
 import React from "react";
-import { Text, View, TouchableOpacity, ImageBackground } from "react-native";
+import { Text, View, TouchableOpacity, ImageBackground, Pressable } from "react-native";
 import { DashboardLogo } from "screens/OnboardingScreens/components/Dashboard-logo";
 import useScreenHeight from "components/UserscreenHeight";
 import OnboardingHeading from "screens/OnboardingScreens/components/OnboardingHeading";
@@ -62,7 +62,7 @@ const OnboardingFirstVarient_A = ({
               start={{ x: 0, y: 1 }}
               end={{ x: 1, y: 0.5 }}
             >
-              <TouchableOpacity
+              <Pressable
                 style={[styles.beta_button_1, { backgroundColor: "#FFFFFF" }]}
                 onPress={onCTAPress}
               >
@@ -71,7 +71,7 @@ const OnboardingFirstVarient_A = ({
                     {buttonCTA}
                   </Text>
                 </View>
-              </TouchableOpacity>
+              </Pressable>
             </LinearGradient>
       </View>
       <LinkPrimaryButton
