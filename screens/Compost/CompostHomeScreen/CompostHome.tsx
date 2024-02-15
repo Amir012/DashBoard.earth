@@ -90,6 +90,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const scrollTabsRef = useRef<ScrollView>(null);
   const [notificationModal, setNotificationModal] = useState(false);
+  const [CompostLoading, setCompostLoading] = useState(false);
   const getDefaultTab = useRecoilValue(setDefaultTabKey);
   const EWasteActionCompletion = useRecoilValue(EWasteCompletion);
   const setEWasteCompletion = useSetRecoilState(EWasteCompletion);
@@ -401,6 +402,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const handleCompostedAction = async () => {
+    setCompostLoading(true)
     analyticsService.track({
       event: "clicked_compost_action",
       userId: loggedInUserId,
@@ -428,6 +430,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
         compostUserAction: compostUserAction,
         mvpTrackExists: mvpTrackExists
       });
+      setCompostLoading(false)
       navigation.navigate("CompostOnboardingForkScreen");
     }
   };
@@ -761,6 +764,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   };
 
   const handleCompostModal = (value?: any) => {
+    setCompostLoading(false)
     analyticsService.track({
       event: "MVP_nice_work_modal_left",
       userId: loggedInUserId,
@@ -799,6 +803,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
           >
             <View style={{ height: isScreenHeightLessThan700 ? 295 : 310 }}>
               <TrackingActions
+              CompostLoading={CompostLoading}
                 CompostActionHeading={LanguageTranslation(
                   "TRACK_TAB_HEADER",
                   language
