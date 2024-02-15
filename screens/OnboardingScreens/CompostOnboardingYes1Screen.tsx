@@ -4,8 +4,8 @@ import { Progress } from "../Compost/Component/HeaderComponent";
 import { useRecoilValue } from "recoil";
 import { LanguageData, LoggedInUserId } from "services/state";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { Colors } from "react-native-paper";
 import { analyticsService } from "services/analytics";
+import Colors from "constants/Colors";
 
 interface Props {
   navigation: any;
