@@ -109,6 +109,7 @@ const styles = StyleSheet.create({
   title: {
     color: "#253837",
     fontSize: 14,
+    fontFamily: "gilroy-semibold",
     fontWeight: "600",
     lineHeight: 16.8,
     paddingHorizontal:12,
