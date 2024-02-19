@@ -72,6 +72,9 @@ const ImageUploadScreen = ({ route }: props) => {
     setLoading(false);
     analyticsService.track({
       event: "photo_submitted_ewaste",
+      eventProperties: {
+        user_action_item_id: route?.params?.userAction?.userActionItems?.nodes[0]?.id||"",
+      },
       userId: loggedInUserId,
     });
     navigation.reset({
