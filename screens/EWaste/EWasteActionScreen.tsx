@@ -249,28 +249,28 @@ const EWasteActionScreen = ({ route }: Props) => {
         let uri = result?.path;
         if (comingFrom === "Camera") {
           manip = await ImageManipulator.manipulateAsync(uri, [
-            { resize: { width: 1000, height: 1000 } },
+            { resize: { width: 1000, height: 500 } },
           ]);
         } else if (comingFrom === "Library") {
           if (Platform?.OS === "ios") {
             uri = result?.sourceURL;
           }
           manip = await ImageManipulator.manipulateAsync(uri, [
-            { resize: { width: 1000, height: 1000 } },
+            { resize: { width: 1000, height: 500 } },
           ]);
         }
       } else {
         let uri = result?.path;
         if (comingFrom === "Camera") {
           manip = await ImageManipulator.manipulateAsync(uri, [
-            { resize: { height: 1000, width: 1000 } },
+            { resize: { height: 500, width: 1000 } },
           ]);
         } else if (comingFrom === "Library") {
           if (Platform?.OS === "ios") {
             uri = result?.sourceURL;
           }
           manip = await ImageManipulator.manipulateAsync(uri, [
-            { resize: { height: 1000, width: 1000 } },
+            { resize: { height: 500, width: 1000 } },
           ]);
         }
       }
