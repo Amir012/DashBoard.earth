@@ -19,6 +19,22 @@ export default {
     fontFamily: "gilroy-bold",
     lineHeight: 17,
   },
+
+  giloryRegular_16_line20: {
+    fontSize: 16,
+    fontFamily: "gilroy-light",
+    lineHeight: 20.8,
+  },
+  giloryMedium_16_line20: {
+    fontSize: 16,
+    fontFamily: "gilroy-medium",
+    lineHeight: 20.8,
+  },
+  giloryMedium_16_line21: {
+    fontSize: 16,
+    fontFamily: "gilroy-medium",
+    lineHeight: 21.3,
+  },
   gilorymedium_14_line18: {
     fontSize: 14,
     fontFamily: "gilroy-medium",
@@ -63,6 +79,11 @@ export default {
     fontSize: 30,
     fontFamily: "gilroy-semibold",
     lineHeight: 36,
+  },
+  gilroy_semibold16_line20:{
+    fontSize: 16,
+    fontFamily: "gilroy-semibold",
+    lineHeight: 20.8,
   },
   gilroysemibold_18_line17:{
     fontSize: 18,
@@ -283,6 +304,11 @@ export default {
     fontSize: 20,
     fontFamily: "gilroy-medium",
     lineHeight: 24,
+  },
+  gilroy_medium24_line:{
+    fontSize: 24,
+    fontFamily: "gilroy-medium",
+    lineHeight: 21.03,
   },
   NotLA: {
     fontSize: 16,
@@ -714,6 +740,11 @@ export default {
     fontSize: 12,
     fontFamily: "gilroy-bold",
     lineHeight: 20,
+  },
+  gilory_bold_24_31: {
+    fontSize: 24,
+    fontFamily: "gilroy-bold",
+    lineHeight: 31.2,
   },
   loadMoreButton: {
     fontSize: 15,

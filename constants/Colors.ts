@@ -36,6 +36,7 @@ export default {
   gradeintColor:'#A1D7F1',
   compost_green:'#158377',
   swapscreen:"#F2F2F2",
+  new_gradient:"#89C6B4BF",
   // Defined by figma
   border_color:'#D6D3C8',
   login_button_Color:'#25383752',
