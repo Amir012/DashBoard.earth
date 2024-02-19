@@ -8,6 +8,7 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { ActivityIndicator } from "react-native-paper";
 import Screen from "components/Screen";
 import Icon from "react-native-vector-icons/EvilIcons";
+import { convertRemToAbsolute } from "native-base/lib/typescript/theme/tools";
 
 interface Props {
   navigation: any;
@@ -17,7 +18,7 @@ interface Props {
 const Learn: React.FC<Props> = ({ navigation, route }) => {
   const [loading, setLoading] = useState(true);
   const insets = useSafeAreaInsets();
-
+  const decodedUrl =route?.params?.params? decodeURIComponent(route?.params?.params).trim():null;
   let WebViewRef: WebView<{
     ref: unknown;
     source: { uri: string };
@@ -28,7 +29,12 @@ const Learn: React.FC<Props> = ({ navigation, route }) => {
     allowFileAccess: false;
   }> | null;
   const handleBackNavigation=()=>{
-    navigation.navigate("Explore");
+    if(route?.params?.params){
+      navigation.navigate("Reward");
+    }
+    else{
+      navigation.navigate("Explore");
+    } 
   }
   return (
     <Screen style={styles.container}>
@@ -91,7 +97,7 @@ const Learn: React.FC<Props> = ({ navigation, route }) => {
         <WebView
           onLoad={() => setLoading(false)}
           ref={(WEBVIEW_REF) => (WebViewRef = WEBVIEW_REF)}
-          source={{ uri: "https://www.dashboard.earth/mvp/learn" }}
+          source={{ uri: decodedUrl ||"https://www.dashboard.earth/mvp/learn" }}
           mediaPlaybackRequiresUserAction={true}
           allowsInlineMediaPlayback={true}
           allowsFullscreenVideo={true}
