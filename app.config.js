@@ -15,7 +15,7 @@ export default () => ({
     // owner:"usmanzulfi1997",
     // owner: 'saim30',
     owner: "dashboard",
-    sdkVersion: "46.0.0",
+    sdkVersion: "50.0.6",
     version: "5.3.2",
     orientation: "portrait",
     icon: "./assets/images/icons.png",
@@ -147,7 +147,7 @@ export default () => ({
         },
       },
     },
-    runtimeVersion: "exposdk:46.0.0",
+    runtimeVersion: "exposdk:50.0.6",
     // runtimeVersion: {
     //   policy: "sdkVersion"
     // }
