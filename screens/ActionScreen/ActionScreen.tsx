@@ -89,10 +89,11 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
   const ParamsList = useRecoilValue<any>(BranchParamsList);
   const setBranchParams = useSetRecoilState(BranchParamsList);
   const language = useRecoilValue(LanguageData);
-  let trackId: any = useRecoilValue(TrackId);
+  let trackId = useRecoilValue(TrackId);
+  const setTrackId = useSetRecoilState(TrackId);
   const { Segment } = useSegment();
   if (route?.params?.trackId) {
-    trackId = route?.params?.trackId;
+  setTrackId(route?.params?.trackId)
   }
   let id: any;
   let objectId: any;
@@ -192,7 +193,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
       fetchPolicy: "no-cache",
     }
   );
-
+    console.log(error)
   const { data: calendarData } = useQuery(CALENDAR_TASK, {
     variables: { actionId: id },
     fetchPolicy: "network-only",
