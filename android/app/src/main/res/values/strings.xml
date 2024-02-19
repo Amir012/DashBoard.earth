@@ -6,5 +6,5 @@
   <string name="facebook_app_id">502763768214419</string>
   <string name="facebook_client_token">6a09f0ce6765a7be2361556c64d5b13e</string>
   <string name="fb_login_protocol_scheme">fb502763768214419</string>
-  <string name="expo_runtime_version">exposdk:46.0.0</string>
+  <string name="expo_runtime_version">exposdk:50.0.6</string>
 </resources>
