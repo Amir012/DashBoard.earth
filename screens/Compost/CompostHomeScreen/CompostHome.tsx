@@ -651,9 +651,8 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
           GET_USER_ACTION_WEEK_IMPACT,
         ],
       });
-      let lastActionWeekDate = new Date(
-        compostUserActionWeek?.lastActionCompletionWeek
-      );
+      let actionWeekIs = compostUserActionWeek?.lastActionCompletionWeek || compostUserActionWeek[0]?.lastActionCompletionWeek
+      let lastActionWeekDate = new Date(actionWeekIs);
       let currentDate = new Date();
       const timeDifferenceMs =
 
@@ -661,6 +660,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       const daysDifference = Math.floor(
         timeDifferenceMs / (1000 * 60 * 60 * 24)
       );
+
       if (daysDifference >= 7) {
         let dayIs = new Date().getDay();
         let dateForMonday = moment(getPreviousMonday()).format("MM/DD/YYYY");
@@ -668,20 +668,18 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
           dateForMonday = moment(new Date()).format("MM/DD/YYYY");
         }
         let actionWeekIs = 0;
+        let actionWeeks = compostUserActionWeek?.actionWeeks || compostUserActionWeek[0]?.actionWeeks
         if (
-          mvpTrackData?.tracks?.nodes[0]?.trackActions?.nodes[0]?.action
-            ?.userActionWeeks?.nodes[0]?.actionWeeks === null
+          actionWeeks === null
         ) {
           actionWeekIs = 1;
         } else {
-          actionWeekIs =
-            parseInt(
-              compostUserActionWeek?.actionWeeks
-            ) + 1;
+          actionWeekIs = parseInt(actionWeeks) + 1;
         }
+
         await updateCompostUserActionWeek({
           variables: {
-            userActionWeekId: compostUserActionWeek?.id,
+            userActionWeekId: compostUserActionWeek?.id || compostUserActionWeek[0]?.id,
             actionWeek: actionWeekIs,
             lastActionCompletionWeek: dateForMonday,
           },
