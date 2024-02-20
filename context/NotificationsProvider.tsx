@@ -7,7 +7,6 @@ import {
     CustomerioConfig,
     Region,
     PushPermissionStatus,
-    CustomerIOPushMessaging
 } from "customerio-reactnative";
 import Config from "react-native-config";
 import PushNotificationIOS from '@react-native-community/push-notification-ios';
@@ -19,7 +18,6 @@ import {
 import { useRecoilValue } from "recoil";
 import { analyticsService } from "services/analytics";
 import { useSegment } from "hooks/useSegment";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import { storageService } from "services/storage";
 
 interface NotificationsContextType {
