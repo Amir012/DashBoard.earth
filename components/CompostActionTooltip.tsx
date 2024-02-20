@@ -1,7 +1,6 @@
 import React, { FC, useState } from "react";
 import { StyleSheet, View, Text, Platform } from "react-native";
 import TrackingAction from "screens/Compost/CompostHomeScreen/Component/TrackingAction";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import useScreenHeight from "./UserscreenHeight";
 import TrackTooltip, { TooltipArrowPosition } from "./TrackTooltip";
 import { LanguageTranslation } from "utils/LanguageData";
@@ -9,6 +8,11 @@ import { useRecoilValue } from "recoil";
 import { LanguageData, LoggedInUserId } from "services/state";
 import Typography from "constants/Typography";
 import { analyticsService } from "services/analytics";
+import { getDefaultHeaderHeight } from "@react-navigation/elements";
+import {
+  useSafeAreaFrame,
+  useSafeAreaInsets,
+} from "react-native-safe-area-context";
 
 export enum TooltipStep {
   SPROUTS = "sprouts",
@@ -28,6 +32,8 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose, step }) => {
   const language = useRecoilValue(LanguageData);
   const [currentStep, setCurrentStep] = useState<TooltipStep>(step);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
+  const frame = useSafeAreaFrame();
+  const defaultHeaderHeight = getDefaultHeaderHeight(frame, false, insets.top);
 
   const onCloseSprotsTooltip = () => {
     analyticsService.track({
@@ -57,13 +63,11 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose, step }) => {
     onTooltipClose();
   };
 
-  const topMargin = Platform.select({ ios: 44, android: 56 }) ?? 0;
-
   return (
     <View style={StyleSheet.absoluteFill}>
       <View
         style={{
-          height: insets.top + topMargin,
+          height: defaultHeaderHeight,
           backgroundColor:
             currentStep === TooltipStep.SPROUTS
               ? "transparent"
@@ -91,12 +95,8 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose, step }) => {
           />
         </View>
 
-        <View
-          style={styles.actionContainer}
-        >
-          <View
-            style={styles.actions}
-          >
+        <View style={styles.actionContainer}>
+          <View style={styles.actions}>
             <View
               style={{
                 flex: 1,
@@ -110,6 +110,7 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose, step }) => {
               }}
             >
               <TrackingAction
+                isInsideTooltip={true}
                 onPressAction={() => {}}
                 titleText={
                   LanguageTranslation("TRACK_COMPOST_BUTTON", language) ||
@@ -130,6 +131,7 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose, step }) => {
               }}
             >
               <TrackingAction
+                isInsideTooltip={true}
                 onPressAction={() => {}}
                 titleText={
                   LanguageTranslation("TRACK_EWASTE_BUTTON", language) ||
