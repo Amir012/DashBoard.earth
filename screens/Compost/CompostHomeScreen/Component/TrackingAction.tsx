@@ -1,6 +1,6 @@
 import PressableComponent from "components/PressableComponent";
 import React, { useState } from "react";
-import { Text, View, Image, TouchableOpacity, Animated } from "react-native";
+import { Text, View, Image, TouchableOpacity, Animated, Platform } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import Colors from "constants/Colors";
 import { styles } from "../styles";
@@ -12,6 +12,7 @@ interface Props {
   titleText?: string;
   descriptionText?: string;
   CompostLoading?: boolean;
+  isInsideTooltip?: boolean;
 }
 
 const TrackingAction: React.FC<Props> = ({
@@ -19,6 +20,7 @@ const TrackingAction: React.FC<Props> = ({
   titleText,
   descriptionText,
   CompostLoading,
+  isInsideTooltip = false,
 }) => {
   const [actionHeight] = useState(new Animated.Value(158));
   const [actionWidth] = useState(new Animated.Value(158));
@@ -36,6 +38,13 @@ const TrackingAction: React.FC<Props> = ({
             width: actionWidth,
             height: actionHeight,
           },
+          !isInsideTooltip && {
+            elevation: 60,
+            shadowColor: "#000",
+            shadowOffset: { width: 0, height: 5 },
+            shadowOpacity: Platform.OS === "ios" ? 0.22 : 0.1,
+            shadowRadius: Platform.OS === "ios" ? 4 : 1,
+          }
         ]}
       >
         <LinearGradient

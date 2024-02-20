@@ -5,11 +5,6 @@ import { Platform, StyleSheet } from "react-native";
 export const styles = StyleSheet.create({
   animatedView: {
     alignSelf: "center",
-    elevation: 60,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 5 },
-    shadowOpacity: Platform.OS === "ios" ? 0.22 : 0.1,
-    shadowRadius: Platform.OS === "ios" ? 4 : 1,
     borderRadius: 38,
   },
   CompostContainer:{

@@ -59,7 +59,7 @@
     "add": "^2.0.6",
     "apollo-upload-client": "17.0.0",
     "axios": "^1.6.7",
-    "customerio-reactnative": "dashboardearth/customerio-reactnative#4fd7d4bf2adde7a8931db66ffe77d94735ed507d",
+    "customerio-reactnative": "dashboardearth/customerio-reactnative#0a22fc14a74076e8495a1fc454d80e1bfb3de2ba",
     "deprecated-react-native-prop-types": "^5.0.0",
     "eas-cli": "^7.2.0",
     "expo": "^50.0.7",
