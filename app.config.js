@@ -15,7 +15,7 @@ export default () => ({
     // owner:"usmanzulfi1997",
     // owner: 'saim30',
     owner: "dashboard",
-    sdkVersion: "50.0.6",
+    sdkVersion: "50.0.7",
     jsEngine: "hermes",
     version: "5.3.2",
     orientation: "portrait",
