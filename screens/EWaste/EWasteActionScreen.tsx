@@ -8,14 +8,9 @@ import {
 } from "services/state";
 import { useNavigation } from "@react-navigation/native";
 import EWasteSteps from "./components/EWasteSteps";
-import { useRecoilState, useRecoilValue, useSetRecoilState } from "recoil";
-import ImagePicker from "react-native-image-crop-picker";
+import { useRecoilValue, useSetRecoilState } from "recoil";
 import { Platform } from "react-native";
-import { useActionSheet } from "@expo/react-native-action-sheet";
 import { useMutation } from "@apollo/client";
-import * as mime from "react-native-mime-types";
-import { ReactNativeFile } from "apollo-upload-client";
-import * as ImageManipulator from "expo-image-manipulator";
 import {
   CREATE_COMPOST_USER_ACTION,
   GET_COMPOST_TRACK,
@@ -29,14 +24,12 @@ interface Props {
 }
 
 const EWasteActionScreen = ({ route }: Props) => {
-  const languagevalue = useRecoilState(LanguageData);
   const language = useRecoilValue(LanguageData);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const navigation = useNavigation<any>();
   const [userActionCreated, setUserActionCreated] = useState(false);
   const compostTrack = useRecoilValue(compostTrackData);
   const [loading, setLoading] = useState(false);
-  const { showActionSheetWithOptions } = useActionSheet();
   const [currentUserAction, setCurrentUserAction] = useState();
   const trackingStateData = useRecoilValue(trackingState);
   const setTrackingState = useSetRecoilState(trackingState);
@@ -155,138 +148,9 @@ const EWasteActionScreen = ({ route }: Props) => {
   };
 
   const handleNavigation = async () => {
-    analyticsService.track({
-      event: "clicked_upload_ewaste_screen",
-      userId: loggedInUserId,
+    navigation.navigate("ImageUploadScreen", {
+      userAction: currentUserAction,
     });
-    setLoading(true);
-    let locationData = {
-      type: "Point",
-      coordinates: [null, null],
-    };
-    const options = [
-      `${LanguageTranslation("LIBRARY", languagevalue[0])}`,
-      `${LanguageTranslation("CAMERA", languagevalue[0])}`,
-      `${LanguageTranslation("cancel", languagevalue[0])}`,
-    ];
-    const destructiveButtonIndex = 0;
-    const cancelButtonIndex = 2;
-
-    showActionSheetWithOptions(
-      {
-        options,
-        cancelButtonIndex,
-        destructiveButtonIndex,
-      },
-      async (buttonIndex) => {
-        if (buttonIndex === 0) {
-          try {
-            const image = await ImagePicker.openPicker({
-              width: 300,
-              height: 400,
-              cropping: false,
-              exif: true,
-              mediaType: "photo",
-            });
-            setDataForImage(image, "Library", locationData);
-          } catch (error) {
-            if (error?.code === "E_PICKER_CANCELLED") {
-              setLoading(false);
-              console.log(error?.Error);
-            } else {
-              alert("Permission denied for library");
-              console.error("Error picking image:", error);
-            }
-          }
-        }
-        if (buttonIndex === 1) {
-          setLoading(true);
-          try {
-            const image = await ImagePicker.openCamera({
-              width: 300,
-              height: 400,
-              cropping: false,
-              includeExif: true,
-            });
-            setDataForImage(image, "Camera", locationData);
-          } catch (error) {
-            if (error?.code === "E_PICKER_CANCELLED") {
-              setLoading(false);
-              console.log(error?.Error);
-            } else {
-              console.error("Error picking image:", error);
-            }
-          }
-        } else {
-          setLoading(false);
-        }
-      }
-    );
-  };
-
-  const generateRNFile = (uri: any, name: any) => {
-    return uri
-      ? new ReactNativeFile({
-          uri,
-          type: mime.lookup(uri) || "image",
-          name,
-        })
-      : null;
-  };
-
-  const setDataForImage = async (
-    result: any,
-    comingFrom: any,
-    locationData: any
-  ) => {
-    if (result) {
-      let location = locationData || null;
-      let latitude, longitude;
-      latitude = location?.coordinates[0] || null;
-      longitude = location?.coordinates[1] || null;
-      let manip;
-      if (result?.height <= result?.width) {
-        let uri = result?.path;
-        if (comingFrom === "Camera") {
-          manip = await ImageManipulator.manipulateAsync(uri, [
-            { resize: { width: 1000, height: 500 } },
-          ]);
-        } else if (comingFrom === "Library") {
-          if (Platform?.OS === "ios") {
-            uri = result?.sourceURL;
-          }
-          manip = await ImageManipulator.manipulateAsync(uri, [
-            { resize: { width: 1000, height: 500 } },
-          ]);
-        }
-      } else {
-        let uri = result?.path;
-        if (comingFrom === "Camera") {
-          manip = await ImageManipulator.manipulateAsync(uri, [
-            { resize: { height: 500, width: 1000 } },
-          ]);
-        } else if (comingFrom === "Library") {
-          if (Platform?.OS === "ios") {
-            uri = result?.sourceURL;
-          }
-          manip = await ImageManipulator.manipulateAsync(uri, [
-            { resize: { height: 500, width: 1000 } },
-          ]);
-        }
-      }
-
-      const files = generateRNFile(manip?.uri, `picture-${Date.now()}`);
-      navigation.navigate("ImageUploadScreen", {
-        userAction: currentUserAction,
-        params: result,
-        file: files,
-        location: {
-          type: "Point",
-          coordinates: [latitude, longitude],
-        },
-      });
-      setLoading(false);
-    }
   };
   const openFullScreenMap = () => {
     analyticsService.track({

@@ -8,7 +8,6 @@ import {
   ImageSourcePropType,
   ScrollView,
 } from "react-native";
-import FileUpload from "../../../assets/svg/FileArrowUp.svg";
 import { styles } from "../styles";
 import Button from "../../../components/Button";
 import CustomHeader from "screens/Compost/Component/HeaderComponent";
@@ -19,6 +18,7 @@ interface ImageUploadProps {
   titleText: string;
   onBackPress: () => void;
   OnCTAPress: () => void;
+  OnCameraCTA:() => void;
   imageSource?: ImageSourcePropType;
   descriptionText?: string;
   buttonText: string;
@@ -29,13 +29,14 @@ interface ImageUploadProps {
 const ImageUpload: React.FC<ImageUploadProps> = ({
   onBackPress,
   OnCTAPress,
+  OnCameraCTA,
   titleText,
   imageSource,
   descriptionText,
   buttonText,
   headerstyle,
   loading
-}) => {
+}) => {  
   return (
     <View style={{ backgroundColor: Colors.white, flex: 1 }}>
       <CustomHeader headerStyle={headerstyle} onBackPress={onBackPress} />
@@ -48,9 +49,14 @@ const ImageUpload: React.FC<ImageUploadProps> = ({
         {descriptionText ? (
           <Text style={styles.description} numberOfLines={3}>{descriptionText}</Text>
         ) : null}
-        <View style={styles.boxForImage}>
-            <Image source={imageSource} style={imageUploadStyle.image} />
-        </View>
+       {imageSource?.uri? (<View style={styles.boxForImage}>
+            <Image source={imageSource?.uri} style={imageUploadStyle.image} />
+        </View>):
+       ( <View style={styles.CameraImage}>
+        <TouchableOpacity onPress={OnCameraCTA}>
+        <Image source={require("../../../assets/images/Camera.png")} style={imageUploadStyle.image} />
+        </TouchableOpacity>
+         </View>)}
       </ScrollView>
       {loading ?
       <LoadingButton containerStyle={styles.Compost_button} />
@@ -58,6 +64,7 @@ const ImageUpload: React.FC<ImageUploadProps> = ({
       <Button
         style={[styles.Compost_button]}
         type="primary"
+        disabled={!imageSource?.uri}
         labelStyle={styles.buttonTextCompost}
         label={buttonText}
         onPress={OnCTAPress}

@@ -25,6 +25,12 @@ export const styles = StyleSheet.create({
       borderRadius:15,
       borderColor:"#3C3C3C",
     },
+    CameraImage:{
+      width:190,
+      height:149,
+      marginTop:'10%',
+      alignSelf:'center',
+    },
     uploadPhoto:{
       marginTop:8,
       width:91,

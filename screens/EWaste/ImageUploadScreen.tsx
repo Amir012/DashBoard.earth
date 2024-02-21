@@ -1,10 +1,12 @@
 import React, { useState } from "react";
-import { useRecoilValue, useSetRecoilState } from "recoil";
+import { useRecoilState, useRecoilValue, useSetRecoilState } from "recoil";
 import { EWasteCompletion, LanguageData, LoggedInUserId } from "services/state";
 import { useNavigation } from "@react-navigation/native";
 import { LanguageTranslation } from "utils/LanguageData";
 import ImageUpload from "./components/ImageUpload";
-import { Platform } from "react-native";
+import { Platform, View } from "react-native";
+import ImagePicker from "react-native-image-crop-picker";
+import Colors from "constants/Colors";
 import {
   COMPLETE_ACTION_WITH_DATE,
   COMPLETE_USER_ACTION,
@@ -16,6 +18,11 @@ import { useMutation } from "@apollo/client";
 import moment from "moment";
 import { analyticsService } from "services/analytics";
 import { GET_USER_ACTION_COUNT } from "modules/Objects";
+import { useActionSheet } from "@expo/react-native-action-sheet";
+import * as mime from "react-native-mime-types";
+import { ReactNativeFile } from "apollo-upload-client";
+import * as ImageManipulator from "expo-image-manipulator";
+import { ActivityIndicator } from "react-native-paper";
 interface props {
   route?: any;
 }
@@ -27,7 +34,11 @@ const ImageUploadScreen = ({ route }: props) => {
   const setEWasteCompletion = useSetRecoilState(EWasteCompletion);
   const [completeActionItem] = useMutation(COMPLETE_USER_ACTION);
   const [completeUserAction] = useMutation(COMPLETE_ACTION_WITH_DATE);
-
+  const languagevalue = useRecoilState(LanguageData);
+  const [Image, setImage] = useState(null);
+  const [location, setlocation] = useState("");
+  const { showActionSheetWithOptions } = useActionSheet();
+  const [ImageLoading, setImageLoading] = useState(false);
   const handleEWasteCompleteion = async () => {
     setLoading(true);
     let d = new Date();
@@ -35,7 +46,7 @@ const ImageUploadScreen = ({ route }: props) => {
     let substr = orignalDate.substring(0, 10);
     let date = substr.split(":").join("-");
 
-    let locationData = route?.params?.location || {
+    let locationData = location || {
       type: "Point",
       coordinates: [0, 0],
     };
@@ -44,7 +55,7 @@ const ImageUploadScreen = ({ route }: props) => {
         variables: {
           userActionItemId:
             route?.params?.userAction?.userActionItems?.nodes[0]?.id,
-          image: route?.params?.file,
+          image: Image,
           location: locationData,
           DateTime: date,
         },
@@ -73,7 +84,8 @@ const ImageUploadScreen = ({ route }: props) => {
     analyticsService.track({
       event: "photo_submitted_ewaste",
       eventProperties: {
-        user_action_item_id: route?.params?.userAction?.userActionItems?.nodes[0]?.id||"",
+        user_action_item_id:
+          route?.params?.userAction?.userActionItems?.nodes[0]?.id || "",
       },
       userId: loggedInUserId,
     });
@@ -87,25 +99,168 @@ const ImageUploadScreen = ({ route }: props) => {
     });
   };
 
+  const handleImageUpload = async () => {
+    analyticsService.track({
+      event: "clicked_upload_ewaste_screen",
+      userId: loggedInUserId,
+    });
+    setImageLoading(true);
+    let locationData = {
+      type: "Point",
+      coordinates: [null, null],
+    };
+    const options = [
+      `${LanguageTranslation("LIBRARY", languagevalue[0])}`,
+      `${LanguageTranslation("CAMERA", languagevalue[0])}`,
+      `${LanguageTranslation("cancel", languagevalue[0])}`,
+    ];
+    const destructiveButtonIndex = 0;
+    const cancelButtonIndex = 2;
+
+    showActionSheetWithOptions(
+      {
+        options,
+        cancelButtonIndex,
+        destructiveButtonIndex,
+      },
+      async (buttonIndex) => {
+        if (buttonIndex === 0) {
+          try {
+            const image = await ImagePicker.openPicker({
+              width: 300,
+              height: 400,
+              cropping: false,
+              exif: true,
+              mediaType: "photo",
+            });
+            setDataForImage(image, "Library", locationData);
+          } catch (error) {
+            if (error?.code === "E_PICKER_CANCELLED") {
+              setImageLoading(false);
+              console.log(error?.Error);
+            } else {
+              alert("Permission denied for library");
+              console.error("Error picking image:", error);
+            }
+          }
+        }
+        if (buttonIndex === 1) {
+          setImageLoading(true);
+          try {
+            const image = await ImagePicker.openCamera({
+              width: 300,
+              height: 400,
+              cropping: false,
+              includeExif: true,
+            });
+            setDataForImage(image, "Camera", locationData);
+          } catch (error) {
+            if (error?.code === "E_PICKER_CANCELLED") {
+              setImageLoading(false);
+              console.log(error?.Error);
+            } else {
+              console.error("Error picking image:", error);
+            }
+          }
+        } else {
+          setImageLoading(false);
+        }
+      }
+    );
+  };
+  const generateRNFile = (uri: any, name: any) => {
+    return uri
+      ? new ReactNativeFile({
+          uri,
+          type: mime.lookup(uri) || "image",
+          name,
+        })
+      : null;
+  };
+  const setDataForImage = async (
+    result: any,
+    comingFrom: any,
+    locationData: any
+  ) => {
+    if (result) {
+      let location = locationData || null;
+      let latitude, longitude;
+      latitude = location?.coordinates[0] || null;
+      longitude = location?.coordinates[1] || null;
+      let manip;
+      if (result?.height <= result?.width) {
+        let uri = result?.path;
+        if (comingFrom === "Camera") {
+          manip = await ImageManipulator.manipulateAsync(uri, [
+            { resize: { width: 1000, height: 500 } },
+          ]);
+        } else if (comingFrom === "Library") {
+          if (Platform?.OS === "ios") {
+            uri = result?.sourceURL;
+          }
+          manip = await ImageManipulator.manipulateAsync(uri, [
+            { resize: { width: 1000, height: 500 } },
+          ]);
+        }
+      } else {
+        let uri = result?.path;
+        if (comingFrom === "Camera") {
+          manip = await ImageManipulator.manipulateAsync(uri, [
+            { resize: { height: 500, width: 1000 } },
+          ]);
+        } else if (comingFrom === "Library") {
+          if (Platform?.OS === "ios") {
+            uri = result?.sourceURL;
+          }
+          manip = await ImageManipulator.manipulateAsync(uri, [
+            { resize: { height: 500, width: 1000 } },
+          ]);
+        }
+      }
+
+      const files = generateRNFile(manip?.uri, `picture-${Date.now()}`);
+      setlocation({
+        type: "Point",
+        coordinates: [latitude, longitude],
+      });
+      setImage(files);
+      setImageLoading(false);
+    }
+  };
+
   return (
-    <ImageUpload
-      headerstyle={{
-        marginTop: Platform.OS === "ios" ? "15%" : "13%",
-        paddingHorizontal: 20,
-      }}
-      onBackPress={() => {
-        navigation.goBack();
-      }}
-      loading={loading}
-      imageSource={{ uri: route?.params?.file?.uri }}
-      buttonText={LanguageTranslation("EWASTE_PHOTO_UPLOAD_CTA", language)}
-      descriptionText={LanguageTranslation(
-        "EWASTE_PHOTO_UPLOAD_BODY",
-        language
+    <View style={{flex:1,backgroundColor:Colors.fff_white}}>
+      {ImageLoading ? (
+        <ActivityIndicator
+          color={Colors.primaryGround900}
+          size="small"
+          style={{ flex: 1 }}
+        />
+      ) : (
+        <ImageUpload
+          headerstyle={{
+            marginTop: Platform.OS === "ios" ? "15%" : "13%",
+            paddingHorizontal: 20,
+          }}
+          onBackPress={() => {
+            navigation.goBack();
+          }}
+          loading={loading}
+          imageSource={{ uri: Image }}
+          OnCameraCTA={handleImageUpload}
+          buttonText={LanguageTranslation("EWASTE_PHOTO_UPLOAD_CTA", language)}
+          descriptionText={LanguageTranslation(
+            "EWASTE_PHOTO_UPLOAD_BODY",
+            language
+          )}
+          titleText={LanguageTranslation(
+            "EWASTE_PHOTO_UPLOAD_HEADER",
+            language
+          )}
+          OnCTAPress={handleEWasteCompleteion}
+        />
       )}
-      titleText={LanguageTranslation("EWASTE_PHOTO_UPLOAD_HEADER", language)}
-      OnCTAPress={handleEWasteCompleteion}
-    />
+    </View>
   );
 };
 
