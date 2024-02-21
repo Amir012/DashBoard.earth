@@ -6,6 +6,7 @@ import LogRocket from "@logrocket/react-native";
 import appsFlyer from "react-native-appsflyer";
 import { Settings } from 'react-native-fbsdk-next';
 import Constants from "expo-constants";
+import Config from "react-native-config";
 
 import App from './App';
 
@@ -23,13 +24,12 @@ if (Constants?.expoConfig?.extra?.storybookEnabled === 'true') {
     });
     
     const firebaseConfig = {
-        apiKey:
-            "AAAADV6UpsE:APA91bHop9TZ22aekZa35-buVMCD92nNmRzBJsoAORiHDWwR438WD3QEfJvFq7s8hIqYawezWr8YotFg3GeROcjdHBr16cqdo2IoLkdyfGczWGKty31dO54e5xfD5NpIPQjYu20mHJ0C",
-        authDomain: "dashboard-earth-c28ea.firebaseapp.com",
-        databaseURL: "https://dashboard-earth-c28ea.firebaseio.com",
-        projectId: "dashboard-earth-c28ea",
-        storageBucket: "dashboard-earth-c28ea.appspot.com",
-        messagingSenderId: 57421375169,
+        apiKey: Config.FIREBASE_KEY,
+        authDomain: Config.FIREBASE_AUTH_DOMAIN,
+        databaseURL: Config.FIREBASE_DATABASE_URL,
+        projectId: Config.FIREBASE_PROJECT_ID,
+        storageBucket: Config.FIREBASE_STORAGE_BUCKET,
+        messagingSenderId: Config.FIREBASE_MESSAGING_SENDER_ID,
     };
     
     initializeApp(firebaseConfig);
@@ -39,9 +39,9 @@ if (Constants?.expoConfig?.extra?.storybookEnabled === 'true') {
     
     appsFlyer.initSdk(
         {
-            devKey: "bpxnejQNSSoSFkTYZjCTiW",
+            devKey: Config.APPSFLYER_DEV_KEY,
             isDebug: false,
-            appId: "id1444355623",
+            appId: Config.APPSFLYER_APP_ID,
             onInstallConversionDataListener: true, //Optional
             onDeepLinkListener: true, //Optional
             timeToWaitForATTUserAuthorization: 10, //for iOS 14.5
