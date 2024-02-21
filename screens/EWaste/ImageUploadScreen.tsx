@@ -139,6 +139,7 @@ const ImageUploadScreen = ({ route }: props) => {
               setImageLoading(false);
               console.log(error?.Error);
             } else {
+              setImageLoading(false);
               alert("Permission denied for library");
               console.error("Error picking image:", error);
             }
@@ -156,11 +157,12 @@ const ImageUploadScreen = ({ route }: props) => {
             setDataForImage(image, "Camera", locationData);
           } catch (error) {
             if (error?.code === "E_PICKER_CANCELLED") {
-              setImageLoading(false);
               console.log(error?.Error);
             } else {
+              alert("Permission denied for library");
               console.error("Error picking image:", error);
             }
+            setImageLoading(false);
           }
         } else {
           setImageLoading(false);
@@ -229,7 +231,7 @@ const ImageUploadScreen = ({ route }: props) => {
   };
 
   return (
-    <View style={{flex:1,backgroundColor:Colors.fff_white}}>
+    <View style={{ flex: 1, backgroundColor: Colors.fff_white }}>
       {ImageLoading ? (
         <ActivityIndicator
           color={Colors.primaryGround900}
