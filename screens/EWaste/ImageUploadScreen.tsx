@@ -127,8 +127,6 @@ const ImageUploadScreen = ({ route }: props) => {
         if (buttonIndex === 0) {
           try {
             const image = await ImagePicker.openPicker({
-              width: 300,
-              height: 400,
               cropping: false,
               exif: true,
               mediaType: "photo",
@@ -208,14 +206,14 @@ const ImageUploadScreen = ({ route }: props) => {
         let uri = result?.path;
         if (comingFrom === "Camera") {
           manip = await ImageManipulator.manipulateAsync(uri, [
-            { resize: { height: 500, width: 1000 } },
+            { resize: { height: 1000, width: 500 } },
           ]);
         } else if (comingFrom === "Library") {
           if (Platform?.OS === "ios") {
             uri = result?.sourceURL;
           }
           manip = await ImageManipulator.manipulateAsync(uri, [
-            { resize: { height: 500, width: 1000 } },
+            { resize: { height: 1000, width: 500 } },
           ]);
         }
       }
