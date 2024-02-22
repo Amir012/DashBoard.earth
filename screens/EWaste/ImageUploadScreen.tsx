@@ -208,14 +208,14 @@ const ImageUploadScreen = ({ route }: props) => {
         let uri = result?.path;
         if (comingFrom === "Camera") {
           manip = await ImageManipulator.manipulateAsync(uri, [
-            { resize: { height: 500, width: 1000 } },
+            { resize: { height: 1000, width: 500 } },
           ]);
         } else if (comingFrom === "Library") {
           if (Platform?.OS === "ios") {
             uri = result?.sourceURL;
           }
           manip = await ImageManipulator.manipulateAsync(uri, [
-            { resize: { height: 500, width: 1000 } },
+            { resize: { height: 1000, width: 500 } },
           ]);
         }
       }
