@@ -67,7 +67,7 @@ export const styles = StyleSheet.create({
     width: "100%",
     height: "100%",
   },
-  title: { justifyContent: "center", flex: 1 },
+  title: { justifyContent: "center", flex: 1,marginTop:20 },
   date: {
     alignSelf: "center",
     marginTop: 4,
