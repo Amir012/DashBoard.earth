@@ -10,13 +10,15 @@ interface Props {
     EWasteActionCompletion?:any;
     meTabModal?:any;
     handleCompostModal?:()=>void;
+    loading?:boolean;
   }
-const CompleteionModal: React.FC<Props> = ({ loggedInUserId, closeEWasteModal, EWasteActionCompletion, meTabModal, handleCompostModal }) => {
+const CompleteionModal: React.FC<Props> = ({ loggedInUserId,loading, closeEWasteModal, EWasteActionCompletion, meTabModal, handleCompostModal }) => {
     const language = useRecoilValue(LanguageData);
     return (
     <>
       {EWasteActionCompletion &&
       <CompostImpactModal
+        loading={loading}
         hide={closeEWasteModal}
         isVisible={EWasteActionCompletion}
         onButtonPress={() => {

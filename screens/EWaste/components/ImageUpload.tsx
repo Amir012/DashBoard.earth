@@ -7,36 +7,37 @@ import {
   StyleSheet,
   ImageSourcePropType,
   ScrollView,
+  ImageBackground,
 } from "react-native";
 import { styles } from "../styles";
 import Button from "../../../components/Button";
 import CustomHeader from "screens/Compost/Component/HeaderComponent";
 import Colors from "constants/Colors";
-import LoadingButton from "components/LoadinButton";
-
+import { Ionicons } from "@expo/vector-icons";
+import { ActivityIndicator } from "react-native-paper";
 interface ImageUploadProps {
   titleText: string;
   onBackPress: () => void;
   OnCTAPress: () => void;
-  OnCameraCTA:() => void;
+  OnCameraCTA: () => void;
+  ImageLoading?: any;
   imageSource?: ImageSourcePropType;
   descriptionText?: string;
   buttonText: string;
   headerstyle?: any;
-  loading?: any;
 }
 
 const ImageUpload: React.FC<ImageUploadProps> = ({
   onBackPress,
   OnCTAPress,
   OnCameraCTA,
+  ImageLoading,
   titleText,
   imageSource,
   descriptionText,
   buttonText,
   headerstyle,
-  loading
-}) => {  
+}) => {
   return (
     <View style={{ backgroundColor: Colors.white, flex: 1 }}>
       <CustomHeader headerStyle={headerstyle} onBackPress={onBackPress} />
@@ -47,29 +48,48 @@ const ImageUpload: React.FC<ImageUploadProps> = ({
       >
         <Text style={styles.Heading}>{titleText}</Text>
         {descriptionText ? (
-          <Text style={styles.description} numberOfLines={3}>{descriptionText}</Text>
+          <Text style={styles.description} numberOfLines={3}>
+            {descriptionText}
+          </Text>
         ) : null}
-       {imageSource?.uri? (<View style={styles.boxForImage}>
+        {imageSource?.uri ? (
+          <View style={styles.boxForImage}>
             <Image source={imageSource?.uri} style={imageUploadStyle.image} />
-        </View>):
-       ( <View style={styles.CameraImage}>
-        <TouchableOpacity onPress={OnCameraCTA}>
-        <Image source={require("../../../assets/images/Camera.png")} style={imageUploadStyle.image} />
-        </TouchableOpacity>
-         </View>)}
+          </View>
+        ) : (
+          <View style={styles.CameraImage}>
+            <ImageBackground
+              source={require("../../../assets/images/Camera.png")}
+              style={imageUploadStyle.image}
+            >
+              {ImageLoading ? (
+                <ActivityIndicator
+                  color={Colors.primaryGround900}
+                  size="small"
+                  style={{ flex: 1, marginTop: 13, }}
+                />
+              ) : (
+                <TouchableOpacity onPress={OnCameraCTA} style={{ flex: 1 }}>
+                  <View
+                    style={styles.icon}
+                  >
+                    <Ionicons name="add-circle" size={35} color="black" />
+                  </View>
+                </TouchableOpacity>
+              )}
+            </ImageBackground>
+          </View>
+        )}
       </ScrollView>
-      {loading ?
-      <LoadingButton containerStyle={styles.Compost_button} />
-      :
-      <Button
-        style={[styles.Compost_button]}
-        type="primary"
-        disabled={!imageSource?.uri}
-        labelStyle={styles.buttonTextCompost}
-        label={buttonText}
-        onPress={OnCTAPress}
-        button_compost={true}
-      />}
+        <Button
+          style={[styles.Compost_button]}
+          type="primary"
+          disabled={!imageSource?.uri}
+          labelStyle={styles.buttonTextCompost}
+          label={buttonText}
+          onPress={OnCTAPress}
+          button_compost={true}
+        />
     </View>
   );
 };

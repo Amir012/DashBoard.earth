@@ -11,6 +11,7 @@ import { useSprouts } from "context/SproutsProvider";
 import { useImpacts } from "context/ImpactProvider";
 import StreakCounter from "./StreakComponent";
 import Button from "./Button";
+import { ActivityIndicator } from "react-native-paper";
 
 interface Props {
   isVisible: any;
@@ -24,6 +25,7 @@ interface Props {
   buttonText?: any;
   shareText?: any;
   userId?: any;
+  loading?: boolean;
 }
 const CompostImpactModal: React.FC<Props> = ({
   isVisible,
@@ -31,6 +33,7 @@ const CompostImpactModal: React.FC<Props> = ({
   eWasteCompleteion,
   streakText,
   onButtonPress,
+  loading,
   rewardText,
   header,
   description,
@@ -90,14 +93,22 @@ const CompostImpactModal: React.FC<Props> = ({
           <Text style={styles.text}>{description}</Text>
         </View>
         <View style={styles.actions}>
-          <Button
-            style={[styles.button_view]}
-            type="primary"
-            labelStyle={styles.modal_button}
-            label={buttonText}
-            onPress={() => onButtonPress(true)}
-            button_compost={true}
-          />
+          {loading ? (
+            <ActivityIndicator
+              color={Colors.primaryGround900}
+              size="small"
+              style={{ flex: 1 }}
+            />
+          ) : (
+            <Button
+              style={[styles.button_view]}
+              type="primary"
+              labelStyle={styles.modal_button}
+              label={buttonText}
+              onPress={() => onButtonPress(true)}
+              button_compost={true}
+            />
+          )}
           {impacts && !eWasteCompleteion ? (
             <TouchableOpacity onPress={onSharePress} style={styles.share}>
               <ShareCircle />
