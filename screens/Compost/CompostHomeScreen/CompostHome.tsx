@@ -16,11 +16,11 @@ import { styles } from "./styles";
 import { useRecoilValue, useSetRecoilState } from "recoil";
 import { LanguageTranslation } from "utils/LanguageData";
 import {
-  EWasteCompletion,
+EWasteCompletion,
   LanguageData,
   LoggedInUserEmail,
   LoggedInUserId,
-  compostTrackExist,
+compostTrackExist,
   setDefaultTabKey,
   trackingState,
 } from "services/state";
@@ -92,8 +92,6 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const [notificationModal, setNotificationModal] = useState(false);
   const [CompostLoading, setCompostLoading] = useState(false);
   const getDefaultTab = useRecoilValue(setDefaultTabKey);
-  const EWasteActionCompletion = useRecoilValue(EWasteCompletion);
-  const setEWasteCompletion = useSetRecoilState(EWasteCompletion);
   const setDefaultTab = useSetRecoilState(setDefaultTabKey);
   const scrollRef = useRef<ScrollView>(null);
   const textInput = useRef<TextInput>(null);
@@ -770,14 +768,6 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     });
   };
 
-  const closeEWasteModal=()=>{
-    analyticsService.track({
-      event: "closed_ewaste_nice_work_modal",
-      userId: loggedInUserId,
-    });
-    setEWasteCompletion(false);
-  }
-
   return (
     <View style={styles.main_container_CompostHome}>
       {loading ? (
@@ -857,10 +847,8 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
           </ScrollView>
         </View>
       )}
-    <CompleteionModal
-      loggedInUserId={loggedInUserId}
-       closeEWasteModal={closeEWasteModal}
-       EWasteActionCompletion={EWasteActionCompletion}
+      <CompleteionModal
+        loggedInUserId={loggedInUserId}
         meTabModal={meTabModal} 
         handleCompostModal={handleCompostModal}
       />

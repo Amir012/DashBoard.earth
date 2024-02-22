@@ -16,6 +16,12 @@ export const styles = StyleSheet.create({
       paddingHorizontal:36,
       ...Typography.dropdownText_deading,
     },
+    icon:{
+      flex: 1,
+      justifyContent: "center",
+      alignSelf: "center",
+      marginTop: 13,
+    },
     boxForImage:{
       width:320,
       height:320,
@@ -28,7 +34,7 @@ export const styles = StyleSheet.create({
     CameraImage:{
       width:190,
       height:149,
-      marginTop:'10%',
+      marginTop:'15%',
       alignSelf:'center',
     },
     uploadPhoto:{
