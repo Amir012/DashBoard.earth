@@ -53,7 +53,6 @@
         <action android:name="android.intent.action.VIEW"/>
         <category android:name="android.intent.category.DEFAULT"/>
         <category android:name="android.intent.category.BROWSABLE"/>
-        <data android:scheme="https" android:host="dashboardearth.onelink.me" />
         <data android:scheme="https" android:host="dashboardearth.app.link"/>
         <data android:scheme="https" android:host="dashboardearth-alternate.app.link"/>
         <data android:scheme="https" android:host="dashboardearth.test-app.link"/>

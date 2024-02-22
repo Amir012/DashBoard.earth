@@ -79,9 +79,6 @@ DashboardEarthPushNotificationsHandler* notificationHandler = [[DashboardEarthPu
 // Linking API
 - (BOOL)application:(UIApplication *)application openURL:(NSURL *)url options:(NSDictionary<UIApplicationOpenURLOptionsKey,id> *)options {
   [RNBranch application:application openURL:url options:options];
-  
-  [[AppsFlyerAttribution shared] handleOpenUrl:url options:options];
-  
   if ([[FBSDKApplicationDelegate sharedInstance] application:application openURL:url options:options]) {
     return YES;
   }
@@ -97,7 +94,6 @@ DashboardEarthPushNotificationsHandler* notificationHandler = [[DashboardEarthPu
 - (BOOL)application:(UIApplication *)application continueUserActivity:(nonnull NSUserActivity *)userActivity restorationHandler:(nonnull void (^)(NSArray<id<UIUserActivityRestoring>> * _Nullable))restorationHandler {
   BOOL result = [RCTLinkingManager application:application continueUserActivity:userActivity restorationHandler:restorationHandler];
   
-  [[AppsFlyerAttribution shared] continueUserActivity:userActivity restorationHandler:restorationHandler];
   [RNBranch continueUserActivity:userActivity];
   
   return [super application:application continueUserActivity:userActivity restorationHandler:restorationHandler] || result;

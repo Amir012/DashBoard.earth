@@ -289,7 +289,7 @@ const SignUpScreen: React.FC<Props> = ({ navigation, route }) => {
               );
               event.logEvent();
             }
-            analyticsService.setMixpanelUserId(userId, {});
+            analyticsService.setMixpanelUserId(userId);
             analyticsService.setMixpanelUserProfile({
               first_name: firstName,
               last_name: lastName,
