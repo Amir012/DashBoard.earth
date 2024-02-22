@@ -22,7 +22,7 @@ export default {
 
   giloryRegular_16_line20: {
     fontSize: 16,
-    fontFamily: "gilroy-light",
+    fontFamily: "gilroy-medium",
     lineHeight: 20.8,
   },
   giloryMedium_16_line20: {
