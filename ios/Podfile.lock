@@ -5,9 +5,9 @@ PODS:
   - AppAuth/Core (1.6.2)
   - AppAuth/ExternalUserAgent (1.6.2):
     - AppAuth/Core
-  - AppsFlyerFramework (6.12.2):
-    - AppsFlyerFramework/Main (= 6.12.2)
-  - AppsFlyerFramework/Main (6.12.2)
+  - AppsFlyerFramework (6.13.0):
+    - AppsFlyerFramework/Main (= 6.13.0)
+  - AppsFlyerFramework/Main (6.13.0)
   - boost (1.83.0)
   - BranchSDK (3.0.0)
   - CustomerIO-DashboardEarth (2.11.0-modified):
@@ -18,12 +18,12 @@ PODS:
     - CustomerIOMessagingPush-DashboardEarth (= 2.11.0-modified)
   - CustomerIO-DashboardEarth/Tracking (2.11.0-modified):
     - CustomerIOTracking-DashboardEarth (= 2.11.0-modified)
-  - customerio-reactnative (3.4.0-modififed):
+  - customerio-reactnative (3.4.0-modififed-1):
     - CustomerIO-DashboardEarth/MessagingInApp (= 2.11.0-modified)
     - CustomerIO-DashboardEarth/Tracking (= 2.11.0-modified)
-    - customerio-reactnative/nopush (= 3.4.0-modififed)
+    - customerio-reactnative/nopush (= 3.4.0-modififed-1)
     - React-Core
-  - customerio-reactnative/nopush (3.4.0-modififed):
+  - customerio-reactnative/nopush (3.4.0-modififed-1):
     - CustomerIO-DashboardEarth/MessagingInApp (= 2.11.0-modified)
     - CustomerIO-DashboardEarth/MessagingPush (= 2.11.0-modified)
     - CustomerIO-DashboardEarth/Tracking (= 2.11.0-modified)
@@ -1163,8 +1163,8 @@ PODS:
   - React-Mapbuffer (0.73.4):
     - glog
     - React-debug
-  - react-native-appsflyer (6.12.2):
-    - AppsFlyerFramework (= 6.12.2)
+  - react-native-appsflyer (6.13.0):
+    - AppsFlyerFramework (= 6.13.0)
     - React
   - react-native-blur (4.4.0):
     - glog
@@ -1832,11 +1832,11 @@ EXTERNAL SOURCES:
 
 SPEC CHECKSUMS:
   AppAuth: 3bb1d1cd9340bd09f5ed189fb00b1cc28e1e8570
-  AppsFlyerFramework: 6eb4d89d2eb9a6632317f1055b359d9fd85fd5ff
+  AppsFlyerFramework: cb54b4f27d2da2b3e2b286800476ce3b2007c75f
   boost: d3f49c53809116a5d38da093a8aa78bf551aed09
   BranchSDK: e9c0332b2655cf0357d93db479d07152b059e434
   CustomerIO-DashboardEarth: b4eb1627aa86613cbefc9b145b1d3fed5b073108
-  customerio-reactnative: bb267e6f0fea2b61e1104e62560966f886dbdad2
+  customerio-reactnative: ba4118d79628ace5fecac1b97203b9c5de70dc84
   CustomerIOCommon-DashboardEarth: b6dffb77da3e776525ce30e561fedf33d005de26
   CustomerIOMessagingInApp-DashboardEarth: a238f451798f35526b39b518060eecf4512e3224
   CustomerIOMessagingPush-DashboardEarth: 807f90748bcf3de7bed4cf94d93591a0d4560b8d
@@ -1934,7 +1934,7 @@ SPEC CHECKSUMS:
   React-jsinspector: 9ac353eccf6ab54d1e0a33862ba91221d1e88460
   React-logger: 0a57b68dd2aec7ff738195f081f0520724b35dab
   React-Mapbuffer: 63913773ed7f96b814a2521e13e6d010282096ad
-  react-native-appsflyer: 202a3a36d7fabe9f36198b45f952b1a91f9b27a0
+  react-native-appsflyer: c8a9afac66f178f0ca634159abeb204b2430717e
   react-native-blur: 27113acc008facbc8accae5fb3a78b8424f64cfd
   react-native-branch: 1f580cc94b3511ccec071a3adc9d2b9924946b85
   react-native-config: cfdc2f5ebdd64bb42a89c170436e3d42646566a5

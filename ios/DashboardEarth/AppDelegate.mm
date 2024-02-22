@@ -19,7 +19,7 @@
 #import "RNCConfig.h"
 #import <RNCPushNotificationIOS.h>
 #import <ExpoModulesCore-Swift.h>
-
+#import <RNAppsFlyer.h>
 
 @implementation AppDelegate
 
@@ -79,7 +79,6 @@ DashboardEarthPushNotificationsHandler* notificationHandler = [[DashboardEarthPu
 // Linking API
 - (BOOL)application:(UIApplication *)application openURL:(NSURL *)url options:(NSDictionary<UIApplicationOpenURLOptionsKey,id> *)options {
   [RNBranch application:application openURL:url options:options];
-  
   if ([[FBSDKApplicationDelegate sharedInstance] application:application openURL:url options:options]) {
     return YES;
   }
@@ -103,6 +102,7 @@ DashboardEarthPushNotificationsHandler* notificationHandler = [[DashboardEarthPu
 // Explicitly define remote notification delegates to ensure compatibility with some third-party libraries
 - (void)application:(UIApplication *)application didRegisterForRemoteNotificationsWithDeviceToken:(NSData *)deviceToken
 {
+  [[AppsFlyerLib shared] registerUninstall:deviceToken];
   [notificationHandler application:application deviceToken:deviceToken];
 }
 

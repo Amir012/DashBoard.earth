@@ -3,6 +3,7 @@ import { Mixpanel } from "mixpanel-react-native";
 import { useSegment } from "hooks/useSegment";
 import Branch from '../utils/Branch';
 import Config from 'react-native-config';
+import appsFlyer from "react-native-appsflyer";
 
 const trackAutomaticEvents = true;
 const mixpanelId = Config.MIXPANEL_API_KEY;
@@ -28,6 +29,7 @@ class AnalyticsService {
     console.log("distinctId", distinctId);
     console.log("mixpanleId", mixpanelId);
     Branch.setRequestMetadata('$mixpanel_distinct_id', distinctId);
+    appsFlyer.setCustomerUserId(distinctId);
   };
 
   track = ({
