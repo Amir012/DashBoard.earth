@@ -127,6 +127,8 @@ const ImageUploadScreen = ({ route }: props) => {
         if (buttonIndex === 0) {
           try {
             const image = await ImagePicker.openPicker({
+              width: 300,
+              height: 400,
               cropping: false,
               exif: true,
               mediaType: "photo",
