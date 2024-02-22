@@ -37,22 +37,25 @@ if (Constants?.expoConfig?.extra?.storybookEnabled === 'true') {
     Settings.setAppID('502763768214419');
     Settings.initializeSDK();
     
-    appsFlyer.initSdk(
-        {
-            devKey: Config.APPSFLYER_DEV_KEY,
-            isDebug: false,
-            appId: Config.APPSFLYER_APP_ID,
-            onInstallConversionDataListener: true, //Optional
-            onDeepLinkListener: true, //Optional
-            timeToWaitForATTUserAuthorization: 10, //for iOS 14.5
-        },
-        (result) => {
-            console.log(result);
-        },
-        (error) => {
-            console.error(error);
-        }
-    );
+    if (Config.APPSFLYER_DEV_KEY) {
+        appsFlyer.initSdk(
+            {
+                devKey: Config.APPSFLYER_DEV_KEY,
+                isDebug: false,
+                appId: Config.APPSFLYER_APP_ID,
+                onInstallConversionDataListener: true, //Optional
+                onDeepLinkListener: true, //Optional
+                timeToWaitForATTUserAuthorization: 10, //for iOS 14.5
+            },
+            (result) => {
+                console.log(result);
+            },
+            (error) => {
+                console.error(error);
+            }
+        );
+    }
+   
 }    
 
 // registerRootComponent calls AppRegistry.registerComponent('main', () => App);
