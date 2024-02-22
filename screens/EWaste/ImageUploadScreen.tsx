@@ -159,7 +159,7 @@ const ImageUploadScreen = ({ route }: props) => {
             if (error?.code === "E_PICKER_CANCELLED") {
               console.log(error?.Error);
             } else {
-              alert("Permission denied for library");
+              alert("Permission denied for Camera");
               console.error("Error picking image:", error);
             }
             setImageLoading(false);
