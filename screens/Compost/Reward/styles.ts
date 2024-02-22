@@ -57,17 +57,17 @@ export const styles = StyleSheet.create({
     paddingTop: 30,
   },
   containerHeaderImage: {
+    width: "87%",
     flexDirection: "row",
-    width: "100%",
     height: 129,
-    justifyContent: "space-evenly",
+    justifyContent: "space-between",
     marginBottom: 30,
   },
   imageHeader: {
     width: "100%",
     height: "100%",
   },
-  title: { justifyContent: "center", flex: 1 },
+  title: { justifyContent: "center", flex: 1,marginTop:20,paddingLeft:'5%'  },
   date: {
     alignSelf: "center",
     marginTop: 4,

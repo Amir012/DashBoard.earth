@@ -22,7 +22,7 @@ import { useActionSheet } from "@expo/react-native-action-sheet";
 import * as mime from "react-native-mime-types";
 import { ReactNativeFile } from "apollo-upload-client";
 import * as ImageManipulator from "expo-image-manipulator";
-import { ActivityIndicator } from "react-native-paper";
+import CompleteionModal from "screens/Compost/Component/CompleteionModal";
 interface props {
   route?: any;
 }
@@ -39,6 +39,7 @@ const ImageUploadScreen = ({ route }: props) => {
   const [location, setlocation] = useState("");
   const { showActionSheetWithOptions } = useActionSheet();
   const [ImageLoading, setImageLoading] = useState(false);
+  const [modal,setModal]=useState(false);
   const handleEWasteCompleteion = async () => {
     setLoading(true);
     let d = new Date();
@@ -77,10 +78,10 @@ const ImageUploadScreen = ({ route }: props) => {
     } catch (error) {
       console.log("ImageUploadError completeActionItem", error);
       alert("Something went wrong, please try again");
+      setLoading(false);
     }
 
     setEWasteCompletion(true);
-    setLoading(false);
     analyticsService.track({
       event: "photo_submitted_ewaste",
       eventProperties: {
@@ -159,7 +160,7 @@ const ImageUploadScreen = ({ route }: props) => {
             if (error?.code === "E_PICKER_CANCELLED") {
               console.log(error?.Error);
             } else {
-              alert("Permission denied for library");
+              alert("Permission denied for Camera");
               console.error("Error picking image:", error);
             }
             setImageLoading(false);
@@ -208,14 +209,14 @@ const ImageUploadScreen = ({ route }: props) => {
         let uri = result?.path;
         if (comingFrom === "Camera") {
           manip = await ImageManipulator.manipulateAsync(uri, [
-            { resize: { height: 500, width: 1000 } },
+            { resize: { height: 1000, width: 500 } },
           ]);
         } else if (comingFrom === "Library") {
           if (Platform?.OS === "ios") {
             uri = result?.sourceURL;
           }
           manip = await ImageManipulator.manipulateAsync(uri, [
-            { resize: { height: 500, width: 1000 } },
+            { resize: { height: 1000, width: 500 } },
           ]);
         }
       }
@@ -232,36 +233,31 @@ const ImageUploadScreen = ({ route }: props) => {
 
   return (
     <View style={{ flex: 1, backgroundColor: Colors.fff_white }}>
-      {ImageLoading ? (
-        <ActivityIndicator
-          color={Colors.primaryGround900}
-          size="small"
-          style={{ flex: 1 }}
-        />
-      ) : (
-        <ImageUpload
-          headerstyle={{
-            marginTop: Platform.OS === "ios" ? "15%" : "13%",
-            paddingHorizontal: 20,
-          }}
-          onBackPress={() => {
-            navigation.goBack();
-          }}
-          loading={loading}
-          imageSource={{ uri: Image }}
-          OnCameraCTA={handleImageUpload}
-          buttonText={LanguageTranslation("EWASTE_PHOTO_UPLOAD_CTA", language)}
-          descriptionText={LanguageTranslation(
-            "EWASTE_PHOTO_UPLOAD_BODY",
-            language
-          )}
-          titleText={LanguageTranslation(
-            "EWASTE_PHOTO_UPLOAD_HEADER",
-            language
-          )}
-          OnCTAPress={handleEWasteCompleteion}
-        />
-      )}
+      <ImageUpload
+        headerstyle={{
+          marginTop: Platform.OS === "ios" ? "15%" : "13%",
+          paddingHorizontal: 20,
+        }}
+        onBackPress={() => {
+          navigation.goBack();
+        }}
+        imageSource={{ uri: Image }}
+        OnCameraCTA={handleImageUpload}
+        buttonText={LanguageTranslation("EWASTE_PHOTO_UPLOAD_CTA", language)}
+        descriptionText={LanguageTranslation(
+          "EWASTE_PHOTO_UPLOAD_BODY",
+          language
+        )}
+        titleText={LanguageTranslation("EWASTE_PHOTO_UPLOAD_HEADER", language)}
+        OnCTAPress={()=>{setModal(true)}}
+        ImageLoading={ImageLoading}
+      />
+      <CompleteionModal
+        loggedInUserId={loggedInUserId}
+        closeEWasteModal={handleEWasteCompleteion}
+        EWasteActionCompletion={modal}
+        loading={loading}
+      />
     </View>
   );
 };

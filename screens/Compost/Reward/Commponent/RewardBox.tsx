@@ -1,14 +1,10 @@
-import React, { useRef } from "react";
+import React from "react";
 import {
   View,
-  ScrollView,
   Animated,
   Text,
 } from "react-native";
-import { LanguageData, LoggedInUserId } from "services/state";
-import { useRecoilValue } from "recoil";
 import { styles } from "../styles";
-import { LanguageTranslation } from "utils/LanguageData";
 import PressableComponent from "components/PressableComponent";
 import { LinearGradient } from "expo-linear-gradient";
 import Colors from "constants/Colors";
@@ -22,7 +18,6 @@ interface Props {
 }
 
 const RewardBox: React.FC<Props> = ({  dateText,heading,or,endText,Onpress }) => {
-  const language = useRecoilValue(LanguageData);
 
   return (
     <PressableComponent style={styles.actionView} onPress={Onpress}>
