@@ -770,7 +770,7 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
 
   return (
     <View style={styles.main_container_CompostHome}>
-      {loading ? (
+      {loading || CompostLoading ? (
         <ActivityIndicator
           color={Colors.boldGreenGround}
           size="small"
