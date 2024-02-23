@@ -151,23 +151,10 @@ const RootNavigator = () => {
       handleAppOpen();
     }
   }, []);
-  useEffect(()=>{
-    if(secondExperiment?.length > 0){
-      handleVarient();
-    }
-  },[secondExperiment])
   const handleAppOpen = async () => {
     const userId: any = await storageService.getUserId();
     analyticsService.track({ event: "session_started", userId });
     analyticsService.track({ event: "app_open", userId });
-  };
-  const handleVarient = async () => {
-      const userId = await storageService.getUserId();
-        analyticsService.track({
-          event: "firebase_varient",
-          eventProperties: { varient:secondExperiment},
-          userId,
-        });
   };
   return (
     <Stack.Navigator

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { LanguageTranslation } from "utils/LanguageData";
 import { useRecoilValue } from "recoil";
 import { LanguageData } from "services/state";
@@ -9,6 +9,7 @@ import { remoteConfigService } from "services/remoteConfig";
 import { OnboardingFirstVarient_A } from "./components/OnBoardingFirstVarients/OnboardingFirstVarient_A";
 import { OnboardingFirstVarient_B } from "./components/OnBoardingFirstVarients/OnboardingFirstVarient_B";
 import { OnboardingFirstVarient_C } from "./components/OnBoardingFirstVarients/OnboardingFirstVarient_C";
+import { storageService } from "services/storage";
 
 interface Props {
   navigation: any;
@@ -26,6 +27,20 @@ const OnboardingFirstScreen = ({ navigation }: Props) => {
     });
     navigation.navigate("Onboarding2");
   };
+  useEffect(()=>{
+    if(secondExperiment?.length > 0){
+      handleVarient();
+    }
+  },[secondExperiment])
+
+  const handleVarient = async () => {
+    const userId = await storageService.getUserId();
+      analyticsService.track({
+        event: "firebase_varient",
+        eventProperties: { varient:secondExperiment},
+        userId,
+      });
+};
 
   const handleNonResident = () => {
     analytics.track("onboarding_not_an_LA_resident_clicked");
