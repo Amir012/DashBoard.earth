@@ -195,28 +195,28 @@ const ImageUploadScreen = ({ route }: props) => {
         let uri = result?.path;
         if (comingFrom === "Camera") {
           manip = await ImageManipulator.manipulateAsync(uri, [
-            { resize: { width: 1000, height: 500 } },
+            { resize: { width: 1080, height: 720 } },
           ]);
         } else if (comingFrom === "Library") {
           if (Platform?.OS === "ios") {
             uri = result?.sourceURL;
           }
           manip = await ImageManipulator.manipulateAsync(uri, [
-            { resize: { width: 1000, height: 500 } },
+            { resize: { width: 1080, height: 720 } },
           ]);
         }
       } else {
         let uri = result?.path;
         if (comingFrom === "Camera") {
           manip = await ImageManipulator.manipulateAsync(uri, [
-            { resize: { height: 1000, width: 500 } },
+            { resize: { height: 1080, width: 720 } },
           ]);
         } else if (comingFrom === "Library") {
           if (Platform?.OS === "ios") {
             uri = result?.sourceURL;
           }
           manip = await ImageManipulator.manipulateAsync(uri, [
-            { resize: { height: 1000, width: 500 } },
+            { resize: { height: 1080, width: 720 } },
           ]);
         }
       }

@@ -54,7 +54,7 @@ const ImageUpload: React.FC<ImageUploadProps> = ({
         ) : null}
         {imageSource?.uri ? (
           <View style={styles.boxForImage}>
-            <Image source={imageSource?.uri} style={imageUploadStyle.image} />
+            <Image source={imageSource?.uri} style={imageUploadStyle.image} resizeMethod="resize"/>
           </View>
         ) : (
           <View style={styles.CameraImage}>
