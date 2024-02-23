@@ -57,17 +57,17 @@ export const styles = StyleSheet.create({
     paddingTop: 30,
   },
   containerHeaderImage: {
-    width: "87%",
     flexDirection: "row",
+    width: "85%",
     height: 129,
-    justifyContent: "space-between",
+    justifyContent: "space-evenly",
     marginBottom: 30,
   },
   imageHeader: {
     width: "100%",
     height: "100%",
   },
-  title: { justifyContent: "center", flex: 1,marginTop:20,paddingLeft:'5%'  },
+  title: { justifyContent: "center", flex: 1 },
   date: {
     alignSelf: "center",
     marginTop: 4,
@@ -88,6 +88,7 @@ export const styles = StyleSheet.create({
 
    },
   textTitle: {
+    alignSelf:'center',
     fontSize: 32.04,
     fontFamily: "gilroy-semibold",
     fontWeight: "600",

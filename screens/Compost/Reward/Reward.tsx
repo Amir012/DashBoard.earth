@@ -122,7 +122,7 @@ const Reward: React.FC<Props> = ({ navigation, route }) => {
         <ScrollView showsVerticalScrollIndicator={false} ref={scrollRef}>
           <View style={styles.containerContent}>
             <View style={styles.containerHeaderImage}>
-              <View style={{ height: 129, width: 140 }}>
+              <View style={{ height: 129, width: 130 }}>
                 <Image
                   source={require("../../../assets/images/recycled-bag.gif")}
                   style={styles.imageHeader}
