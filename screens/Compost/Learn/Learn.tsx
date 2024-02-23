@@ -7,7 +7,7 @@ import Colors from "constants/Colors";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { ActivityIndicator } from "react-native-paper";
 import Screen from "components/Screen";
-import Icon from "react-native-vector-icons/EvilIcons";
+import { AntDesign } from '@expo/vector-icons';
 import { convertRemToAbsolute } from "native-base/lib/typescript/theme/tools";
 
 interface Props {
@@ -52,7 +52,7 @@ const Learn: React.FC<Props> = ({ navigation, route }) => {
             style={styles.button}
             onPress={handleBackNavigation}
           >
-            <Icon name={"close"} size={25}/>
+            <AntDesign name="close" size={24} color={Colors.primaryGround900} />
           </TouchableOpacity>
         </View>
       </View>
