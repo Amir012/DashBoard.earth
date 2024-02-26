@@ -1,5 +1,5 @@
-import React, { FC, useState } from "react";
-import { StyleSheet, View, Text, Platform } from "react-native";
+import React, { FC, useEffect, useState } from "react";
+import { StyleSheet, View, Text, Platform, Dimensions } from "react-native";
 import TrackingAction from "screens/Compost/CompostHomeScreen/Component/TrackingAction";
 import useScreenHeight from "./UserscreenHeight";
 import TrackTooltip, { TooltipArrowPosition } from "./TrackTooltip";
@@ -235,12 +235,13 @@ const CompostActionTooltip: FC<Props> = ({ onTooltipClose, step }) => {
     </View>
   );
 };
-
+const screenDimensions = Dimensions.get('window');
+const isTallScreen = screenDimensions.height > 850;
 const styles = StyleSheet.create({
   actions: {
     flexDirection: "row",
     width: "100%",
-    paddingTop: "5.5%",
+    paddingTop: isTallScreen ? 23 : 28,
   },
   actionContainer: {
     flexDirection: "row",
