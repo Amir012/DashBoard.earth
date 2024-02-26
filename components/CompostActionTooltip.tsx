@@ -240,7 +240,7 @@ const styles = StyleSheet.create({
   actions: {
     flexDirection: "row",
     width: "100%",
-    paddingTop: 28,
+    paddingTop: "5.5%",
   },
   actionContainer: {
     flexDirection: "row",
