@@ -261,8 +261,15 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
               ParamsList?.link
             );
             if (path) {
+              if(path==="compost_mvp"){
+                navigation.replace("CompostRoot", {
+                  screen: "Track",
+                });
+              }
+              else{
               const pathWithSlash = path.startsWith("/") ? path : "/" + path;
               linkTo(pathWithSlash);
+              }
             } else {
               navigation.replace("CompostRoot", {
                 screen: "Track",
