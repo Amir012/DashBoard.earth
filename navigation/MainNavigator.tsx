@@ -145,7 +145,7 @@ export const MainNavigation = ({ navigation }: Props) => {
   useEffect(() => {
     if (compostDeepLink === true && languageData) {
       setLanguageData(languageData);
-      Linking.openURL("dashboard-earth://");
+      Linking.openURL("dashboard-earth://compost_mvp/BetaWelcomeScreen");
     }
   }, [compostDeepLink, languageData]);
 

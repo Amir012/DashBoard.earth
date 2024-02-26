@@ -103,7 +103,7 @@ export default {
         path: "actions/path/:trackId",
       },
       BetaWelcomeScreen: {
-        path: "compost_mvp/BetaWelcomeScreen",
+        path: "compost_mvp/OnboardingFirstScreen",
       },
     },
   },
