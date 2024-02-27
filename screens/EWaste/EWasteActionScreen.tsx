@@ -13,8 +13,6 @@ import { Platform } from "react-native";
 import { useMutation } from "@apollo/client";
 import {
   CREATE_COMPOST_USER_ACTION,
-  GET_COMPOST_TRACK,
-  GET_COMPOST_TRACK_LIST,
   GET_USER_ACTIONS,
 } from "modules/Actions";
 import { analyticsService } from "services/analytics";
@@ -36,13 +34,7 @@ const EWasteActionScreen = ({ route }: Props) => {
   const [EWasteLoading, setEWasteLoading] = useState(false);
   const [createUserMembershipForComposttrack] =
     useMutation(ADD_USER_TO_PROGRAM);
-  const [createEWasteUserAction] = useMutation(CREATE_COMPOST_USER_ACTION, {
-    refetchQueries: [
-      {
-        GET_COMPOST_TRACK_LIST,
-      },
-    ],
-  });
+  const [createEWasteUserAction] = useMutation(CREATE_COMPOST_USER_ACTION);
 
   useEffect(() => {
     if (trackingStateData?.mvpTrackExists == false) {
@@ -82,8 +74,6 @@ const EWasteActionScreen = ({ route }: Props) => {
         actionId: eWasteAction?.action?.id,
       },
       refetchQueries: [
-        GET_COMPOST_TRACK_LIST,
-        GET_COMPOST_TRACK,
         GET_USER_ACTIONS,
       ],
     });
@@ -125,8 +115,6 @@ const EWasteActionScreen = ({ route }: Props) => {
           actionId: actionId,
         },
         refetchQueries: [
-          GET_COMPOST_TRACK_LIST,
-          GET_COMPOST_TRACK,
           GET_USER_ACTIONS,
         ],
       });

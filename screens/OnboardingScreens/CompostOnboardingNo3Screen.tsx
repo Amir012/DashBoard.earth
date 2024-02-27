@@ -13,7 +13,7 @@ import {
 import { ADD_USER_TO_PROGRAM, GET_USER_JOINED_TRACKS } from "modules/Program";
 import { analyticsService } from "services/analytics";
 import { LanguageTranslation } from "utils/LanguageData";
-import { useMutation } from "@apollo/client";
+import { useLazyQuery, useMutation } from "@apollo/client";
 import ForkLast from "screens/Compost/Component/ForkLast";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Colors from "constants/Colors";
@@ -21,9 +21,13 @@ import { remoteConfigService } from "services/remoteConfig";
 import setFirebaseVersionAndUserProfile from "./components/FirebaseTesting";
 import { TooltipStep } from "components/CompostActionTooltip";
 import { useUserSettings } from "context/UserProvider";
-import { CREATE_COMPOST_USER_ACTION, GET_COMPOST_ACTION_COMPLETEION_COUNT, GET_COMPOST_TRACK_LIST } from "modules/Actions";
-import { GET_USER_ACTION_WEEK_IMPACT } from "modules/Objects";
+import {
+  CREATE_COMPOST_USER_ACTION,
+  GET_COMPOST_ACTION_COMPLETEION_COUNT,
+} from "modules/Actions";
 import { useState } from "react";
+import { apiClient2 } from "services/api";
+import { useImpacts } from "context/ImpactProvider";
 
 interface Props {
   navigation: any;
@@ -39,11 +43,17 @@ const CompostOnboardingNo3Screen: React.FC<Props> = ({ navigation }) => {
   const { requestShowTooltip } = useUserSettings();
   const [loading, setLoading] = useState(false);
   const trackingStateData = useRecoilValue(trackingState);
+  const { getUserImpacts } = useImpacts();
   const onBackPress = () => {
     navigation.goBack();
   };
 
   const [createCompostUserAction] = useMutation(CREATE_COMPOST_USER_ACTION);
+  const [getCompostCount] =
+    useLazyQuery(GET_COMPOST_ACTION_COMPLETEION_COUNT, {
+      client: apiClient2,
+      fetchPolicy: "no-cache",
+    });
 
   const createUserAction = async (trackId: any, actionId: any) => {
     await createCompostUserAction({
@@ -52,20 +62,16 @@ const CompostOnboardingNo3Screen: React.FC<Props> = ({ navigation }) => {
         userId: loggedInUserId,
         actionId: actionId,
       },
-      refetchQueries: [
-        GET_COMPOST_ACTION_COMPLETEION_COUNT,
-        GET_COMPOST_TRACK_LIST,
-        GET_USER_ACTION_WEEK_IMPACT,
-      ],
     });
 
+    getUserImpacts();
+    getCompostCount();
     setCompostTrack(true);
     setLoading(false);
     navigation.replace("CompostRoot", {
       screen: "Track",
     });
-  }
-
+  };
 
   const onNavigateNext = () => {
     analyticsService.track({
@@ -76,7 +82,10 @@ const CompostOnboardingNo3Screen: React.FC<Props> = ({ navigation }) => {
     if (compostTrack?.tracks?.nodes?.length > 0) {
       setLoading(true);
       if (trackingStateData?.mvpTrackExists) {
-        createUserAction(trackingStateData?.mvpTrackId, trackingStateData?.mvpCompostAction?.actionId);
+        createUserAction(
+          trackingStateData?.mvpTrackId,
+          trackingStateData?.mvpCompostAction?.actionId
+        );
       } else {
         createTrackMembership(compostTrack?.tracks?.nodes[0]?.id);
       }
@@ -116,8 +125,10 @@ const CompostOnboardingNo3Screen: React.FC<Props> = ({ navigation }) => {
         item?.data?.createUserTrack?.userTrack?.track?.trackActions?.nodes?.find(
           (item: any) => item?.dataTags?.includes("compost-mvp")
         );
-      createUserAction(item?.data?.createUserTrack?.userTrack?.track?.id, compostAction?.action?.id);
-
+      createUserAction(
+        item?.data?.createUserTrack?.userTrack?.track?.id,
+        compostAction?.action?.id
+      );
     });
 
     requestShowTooltip(TooltipStep.COMPOST_ONBOARDING);
@@ -130,7 +141,7 @@ const CompostOnboardingNo3Screen: React.FC<Props> = ({ navigation }) => {
         userId: loggedInUserId,
       });
     }
-  }
+  };
 
   const onText2Press = (expanded: boolean) => {
     if (expanded) {
@@ -139,7 +150,7 @@ const CompostOnboardingNo3Screen: React.FC<Props> = ({ navigation }) => {
         userId: loggedInUserId,
       });
     }
-  }
+  };
 
   const onText3Press = (expanded: boolean) => {
     if (expanded) {
@@ -148,7 +159,7 @@ const CompostOnboardingNo3Screen: React.FC<Props> = ({ navigation }) => {
         userId: loggedInUserId,
       });
     }
-  }
+  };
 
   return (
     <SafeAreaView
@@ -177,4 +188,3 @@ const CompostOnboardingNo3Screen: React.FC<Props> = ({ navigation }) => {
 };
 
 export default CompostOnboardingNo3Screen;
-

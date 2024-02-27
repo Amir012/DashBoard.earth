@@ -32,16 +32,11 @@ import {
   CREATE_COMPOST_UPDATE_USER_ACTION_WEEK,
   CREATE_COMPOST_USER_ACTION,
   CREATE_COMPOST_USER_ACTION_WEEK,
-  FETCH_STREAK,
   GET_COMPOST_ACTION_COMPLETEION_COUNT,
-  GET_COMPOST_TRACK_LIST,
-  INCREMENT_STREAK,
   UPDATE_COMPOST_USER_ACTION,
 } from "modules/Actions";
 import {
-  GET_IMPACT_BY_TAG,
   GET_USER_ACTION_COUNT,
-  GET_USER_ACTION_WEEK_IMPACT,
 } from "modules/Objects";
 import moment from "moment";
 import { ActivityIndicator } from "react-native-paper";
@@ -229,12 +224,14 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
       client: apiClient2,
       fetchPolicy: "no-cache",
     });
+
   const { data: userData, loading: userDataLLoading } = useQuery(
     CURRENT_USER_DISPLAY_NAME,
     {
       fetchPolicy: "no-cache",
     }
   );
+
   useEffect(() => {
     initCustomerIO();
   }, []);
@@ -594,13 +591,11 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
           userId: loggedInUserId,
           actionId: compostUserAction?.actionId,
         },
-        refetchQueries: [
-          GET_COMPOST_ACTION_COMPLETEION_COUNT,
-          GET_COMPOST_TRACK_LIST,
-          GET_USER_ACTION_WEEK_IMPACT,
-        ],
       });
       compostId = createActionResult?.data?.createUserAction?.userAction?.id;
+
+      getUserImpacts();
+      getCompostCount();
     }
     if (compostId) {
       let dateIs = moment(new Date()).format("MM/DD/YYYY");
@@ -628,14 +623,12 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
           actionCompleteDate: dateIs,
         },
         refetchQueries: [
-          GET_COMPOST_TRACK_LIST,
-          GET_COMPOST_ACTION_COMPLETEION_COUNT,
-          GET_USER_ACTION_WEEK_IMPACT,
           GET_USER_ACTION_COUNT,
-          INCREMENT_STREAK,
-          FETCH_STREAK,
         ],
       });
+
+      getUserImpacts();
+      getCompostCount();
       let actionWeekIs =
         compostUserActionWeek?.lastActionCompletionWeek ||
         compostUserActionWeek[0]?.lastActionCompletionWeek;
@@ -675,14 +668,10 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
             actionWeek: actionWeekIs,
             lastActionCompletionWeek: dateForMonday,
           },
-          refetchQueries: [
-            GET_COMPOST_TRACK_LIST,
-            GET_COMPOST_ACTION_COMPLETEION_COUNT,
-            GET_USER_ACTION_WEEK_IMPACT,
-          ],
         });
       }
     }
+    getUserImpacts();
     getCompostCount();
   };
 

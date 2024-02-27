@@ -10,8 +10,6 @@ import Colors from "constants/Colors";
 import {
   COMPLETE_ACTION_WITH_DATE,
   COMPLETE_USER_ACTION,
-  FETCH_STREAK,
-  GET_COMPOST_TRACK_LIST,
   INCREMENT_STREAK,
 } from "modules/Actions";
 import { useMutation } from "@apollo/client";
@@ -69,18 +67,17 @@ const ImageUploadScreen = ({ route }: props) => {
           actionCompleteDate: dateIs,
         },
         refetchQueries: [
-          GET_COMPOST_TRACK_LIST,
           GET_USER_ACTION_COUNT,
           INCREMENT_STREAK,
-          FETCH_STREAK,
         ],
       });
+
     } catch (error) {
       console.log("ImageUploadError completeActionItem", error);
       alert("Something went wrong, please try again");
       setLoading(false);
     }
-
+    
     setEWasteCompletion(true);
     analyticsService.track({
       event: "photo_submitted_ewaste",
