@@ -1,4 +1,4 @@
-import { useMutation } from "@apollo/client";
+import { useLazyQuery, useMutation } from "@apollo/client";
 import ForkNext from "../Compost/Component/ForkNext";
 import { Progress } from "../Compost/Component/HeaderComponent";
 import { useRecoilValue, useSetRecoilState } from "recoil";
@@ -20,11 +20,13 @@ import { remoteConfigService } from "services/remoteConfig";
 import setFirebaseVersionAndUserProfile from "./components/FirebaseTesting";
 import { useUserSettings } from "context/UserProvider";
 import { TooltipStep } from "components/CompostActionTooltip";
-import { CREATE_COMPOST_USER_ACTION, GET_COMPOST_ACTION_COMPLETEION_COUNT, GET_COMPOST_TRACK_LIST } from "modules/Actions";
 import {
-  GET_USER_ACTION_WEEK_IMPACT,
-} from "modules/Objects";
+  CREATE_COMPOST_USER_ACTION,
+  GET_COMPOST_ACTION_COMPLETEION_COUNT,
+} from "modules/Actions";
 import { useState } from "react";
+import { apiClient2 } from "services/api";
+import { useImpacts } from "context/ImpactProvider";
 
 interface Props {
   navigation: any;
@@ -40,9 +42,15 @@ const CompostOnboardingYes2Screen: React.FC<Props> = ({ navigation }) => {
   const { requestShowTooltip } = useUserSettings();
   const trackingStateData = useRecoilValue(trackingState);
   const [loading, setLoading] = useState(false);
+  const { getUserImpacts } = useImpacts();
 
-  const [createUserMembershipForComposttrack] = useMutation(ADD_USER_TO_PROGRAM);
+  const [createUserMembershipForComposttrack] =
+    useMutation(ADD_USER_TO_PROGRAM);
   const [createCompostUserAction] = useMutation(CREATE_COMPOST_USER_ACTION);
+  const [getCompostCount] = useLazyQuery(GET_COMPOST_ACTION_COMPLETEION_COUNT, {
+    client: apiClient2,
+    fetchPolicy: "no-cache",
+  });
 
   const onBackPress = () => {
     navigation.goBack();
@@ -55,19 +63,16 @@ const CompostOnboardingYes2Screen: React.FC<Props> = ({ navigation }) => {
         userId: loggedInUserId,
         actionId: actionId,
       },
-      refetchQueries: [
-        GET_COMPOST_ACTION_COMPLETEION_COUNT,
-        GET_COMPOST_TRACK_LIST,
-        GET_USER_ACTION_WEEK_IMPACT,
-      ],
     });
 
+    getUserImpacts();
+    getCompostCount();
     setCompostTrack(true);
     setLoading(false);
     navigation.replace("CompostRoot", {
       screen: "Track",
     });
-  }
+  };
 
   const onNavigateNext = async () => {
     analyticsService.track({
@@ -80,7 +85,10 @@ const CompostOnboardingYes2Screen: React.FC<Props> = ({ navigation }) => {
     if (compostTrack?.tracks?.nodes?.length > 0) {
       setLoading(true);
       if (trackingStateData?.mvpTrackExists) {
-        createUserAction(trackingStateData?.mvpTrackId, trackingStateData?.mvpCompostAction?.actionId);
+        createUserAction(
+          trackingStateData?.mvpTrackId,
+          trackingStateData?.mvpCompostAction?.actionId
+        );
       } else {
         createTrackMembership(compostTrack?.tracks?.nodes[0]?.id);
       }
@@ -118,7 +126,10 @@ const CompostOnboardingYes2Screen: React.FC<Props> = ({ navigation }) => {
         item?.data?.createUserTrack?.userTrack?.track?.trackActions?.nodes?.find(
           (item: any) => item?.dataTags?.includes("compost-mvp")
         );
-      createUserAction(item?.data?.createUserTrack?.userTrack?.track?.id, compostAction?.action?.id);
+      createUserAction(
+        item?.data?.createUserTrack?.userTrack?.track?.id,
+        compostAction?.action?.id
+      );
     });
   };
 
