@@ -1,5 +1,6 @@
-import { useLazyQuery } from "@apollo/client";
+import { useLazyQuery, useMutation } from "@apollo/client";
 import {
+  CREATE_COMPOST_USER_ACTION_WEEK,
   GET_COMPOST_TRACK,
   GET_TRACK_ACTIONS,
   GET_USER_ACTIONS,
@@ -20,7 +21,8 @@ const useTrackActions = (): {
   mvpUserActionExist: boolean;
   mvpCompostAction: any;
   ewasteAction: any;
-  loadMVPCompostTrack: (userId: String) => void;
+  loadMVPCompostTrack: (userId: String) => Promise<void>;
+  createCompostUserActionWeek: (variables: any) => Promise<void>;
 } => {
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const [isLoading, setIsLoading] = useState(true);
@@ -36,6 +38,10 @@ const useTrackActions = (): {
   const [mvpCompostAction, setMVPCompostAction] = useState();
   const [ewasteAction, setEWasteAction] = useState();
 
+  const [createCompostUserActionWeek, { data: resultCompostUserActionWeek }] = useMutation(
+    CREATE_COMPOST_USER_ACTION_WEEK
+  );
+  
   const [
     getCompostTrackList,
     { data: compostTrack, loading: compostTrackLoading },
@@ -166,14 +172,26 @@ const useTrackActions = (): {
     }
   }, [trackActions]);
 
-  const loadMVPCompostTrack = (userId: String) => {
-    getCompostTrackList({
+  useEffect(() => {
+    if (resultCompostUserActionWeek) {
+      setCompostUserActionWeek([resultCompostUserActionWeek?.createUserActionWeek?.userActionWeek]);
+    }
+  }, [resultCompostUserActionWeek]);
+
+  const loadMVPCompostTrack = async (userId: String) => {
+    await getCompostTrackList({
       variables: {
         userId: userId,
         datatag: ["compost-mvp"],
       },
     });
   };
+
+  const createUserActionWeek = async (variables: any) => {
+    const result = await createCompostUserActionWeek({
+      variables,
+    });
+  }
 
   return {
     isLoading,
@@ -188,6 +206,7 @@ const useTrackActions = (): {
     ewasteAction,
     compostUserActionWeek,
     loadMVPCompostTrack,
+    createCompostUserActionWeek: createUserActionWeek,
   };
 };
 

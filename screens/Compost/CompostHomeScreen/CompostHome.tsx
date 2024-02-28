@@ -35,9 +35,7 @@ import {
   GET_COMPOST_ACTION_COMPLETEION_COUNT,
   UPDATE_COMPOST_USER_ACTION,
 } from "modules/Actions";
-import {
-  GET_USER_ACTION_COUNT,
-} from "modules/Objects";
+import { GET_USER_ACTION_COUNT } from "modules/Objects";
 import moment from "moment";
 import { ActivityIndicator } from "react-native-paper";
 
@@ -97,15 +95,18 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const { tryShowTrackingTooltip, tryHideTrackingTooltip } = useUserSettings();
 
   useScrollToTop(scrollRef);
-  const [createCompostUserActionWeek] = useMutation(
-    CREATE_COMPOST_USER_ACTION_WEEK
-  );
   const [updateCompostUserActionWeek] = useMutation(
     CREATE_COMPOST_UPDATE_USER_ACTION_WEEK
   );
   const loggedInUserEmail = useRecoilValue(LoggedInUserEmail);
   const [createCompostUserAction] = useMutation(CREATE_COMPOST_USER_ACTION);
-  const [updateCompostUserAction] = useMutation(UPDATE_COMPOST_USER_ACTION);
+  const [
+    updateCompostUserAction,
+    {
+      data: resultUpdateCompostUserAction,
+      error: errorUpdateCompostUserAction,
+    },
+  ] = useMutation(UPDATE_COMPOST_USER_ACTION);
 
   const [actionHeight] = useState(new Animated.Value(233));
   const [actionWidth] = useState(new Animated.Value(233));
@@ -128,10 +129,10 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     eWasteUserAction,
     mvpTrackExists,
     compostUserAction,
-    compostUserActionExist,
     compostUserActionWeek,
     mvpCompostAction,
     isLoading,
+    createCompostUserActionWeek,
   } = useTrackActions();
 
   useEffect(() => {
@@ -187,9 +188,9 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     }
   }, [mvpTrackData]);
 
-  const callCompostTrack = () => {
+  const callCompostTrack = async () => {
     if (loggedInUserId) {
-      loadMVPCompostTrack(loggedInUserId);
+      await loadMVPCompostTrack(loggedInUserId);
     }
   };
 
@@ -614,64 +615,69 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
             actionId: compostUserAction?.actionId,
           },
         });
+        await createCompostUserActionWeek({
+          trackId: mvpTrackData?.tracks?.nodes[0]?.id,
+          userId: loggedInUserId,
+          actionWeeks: 1,
+          lastActionCompletionWeek: dateIs,
+          actionId: compostUserAction?.actionId,
+        });
         getCompostCount();
       }
       dateIs = moment(new Date()).format("MM/DD/YYYY");
+
       await updateCompostUserAction({
         variables: {
           userActionId: compostId,
           actionCompleteDate: dateIs,
         },
-        refetchQueries: [
-          GET_USER_ACTION_COUNT,
-        ],
       });
 
-      getUserImpacts();
-      getCompostCount();
-      let actionWeekIs =
-        compostUserActionWeek?.lastActionCompletionWeek ||
-        compostUserActionWeek[0]?.lastActionCompletionWeek;
-      let dateArray = actionWeekIs.split("/");
-      let month = parseInt(dateArray[0]) - 1;
-      let day = parseInt(dateArray[1]);
-      let year = parseInt(dateArray[2]);
 
-      let lastActionWeekDate = new Date(year, month, day);
-      let currentDate = new Date();
-      const timeDifferenceMs =
-        currentDate.getTime() - lastActionWeekDate.getTime();
-      const daysDifference = Math.floor(
-        timeDifferenceMs / (1000 * 60 * 60 * 24)
-      );
+      if (compostUserActionWeek) {
+        let actionWeekIs =
+          compostUserActionWeek?.lastActionCompletionWeek ||
+          compostUserActionWeek[0]?.lastActionCompletionWeek;
+        let dateArray = actionWeekIs.split("/");
+        let month = parseInt(dateArray[0]) - 1;
+        let day = parseInt(dateArray[1]);
+        let year = parseInt(dateArray[2]);
 
-      if (daysDifference >= 7) {
-        let dayIs = new Date().getDay();
-        let dateForMonday = moment(getPreviousMonday()).format("MM/DD/YYYY");
-        if (dayIs == 1) {
-          dateForMonday = moment(new Date()).format("MM/DD/YYYY");
+        let lastActionWeekDate = new Date(year, month, day);
+        let currentDate = new Date();
+        const timeDifferenceMs =
+          currentDate.getTime() - lastActionWeekDate.getTime();
+        const daysDifference = Math.floor(
+          timeDifferenceMs / (1000 * 60 * 60 * 24)
+        );
+
+        if (daysDifference >= 7) {
+          let dayIs = new Date().getDay();
+          let dateForMonday = moment(getPreviousMonday()).format("MM/DD/YYYY");
+          if (dayIs == 1) {
+            dateForMonday = moment(new Date()).format("MM/DD/YYYY");
+          }
+          let actionWeekIs = 0;
+          let actionWeeks =
+            compostUserActionWeek?.actionWeeks ||
+            compostUserActionWeek[0]?.actionWeeks;
+          if (actionWeeks === null) {
+            actionWeekIs = 1;
+          } else {
+            actionWeekIs = parseInt(actionWeeks) + 1;
+          }
+
+          await updateCompostUserActionWeek({
+            variables: {
+              userActionWeekId:
+                compostUserActionWeek?.id || compostUserActionWeek[0]?.id,
+              actionWeek: actionWeekIs,
+              lastActionCompletionWeek: dateForMonday,
+            },
+          });
         }
-        let actionWeekIs = 0;
-        let actionWeeks =
-          compostUserActionWeek?.actionWeeks ||
-          compostUserActionWeek[0]?.actionWeeks;
-        if (actionWeeks === null) {
-          actionWeekIs = 1;
-        } else {
-          actionWeekIs = parseInt(actionWeeks) + 1;
-        }
-
-        await updateCompostUserActionWeek({
-          variables: {
-            userActionWeekId:
-              compostUserActionWeek?.id || compostUserActionWeek[0]?.id,
-            actionWeek: actionWeekIs,
-            lastActionCompletionWeek: dateForMonday,
-          },
-        });
       }
     }
-    getUserImpacts();
     getCompostCount();
   };
 
