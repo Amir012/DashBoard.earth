@@ -188,9 +188,9 @@ const useTrackActions = (): {
   };
 
   const createUserActionWeek = async (variables: any) => {
-    const result = await createCompostUserActionWeek({
+    await createCompostUserActionWeek(
       variables,
-    });
+    );
   }
 
   return {
