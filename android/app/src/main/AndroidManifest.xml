@@ -38,6 +38,12 @@
     <meta-data android:name="io.branch.sdk.BranchKey" android:value="key_live_ad7AnrH3Y90rNGVaviWH2nnbyqgLNvZH"/>
     <meta-data android:name="io.branch.sdk.BranchKey.test" android:value="key_test_mhWDgvN3W58yIOJkAcXU4ojmuwjQJDY0"/>
     <meta-data android:name="io.branch.sdk.TestMode" android:value="false"/>
+    <meta-data android:name="io.branch.sdk.BranchDebugMode" android:value="false"/>
+    <receiver android:name="io.branch.referral.InstallListener" android:exported="true">
+      <intent-filter>
+        <action android:name="com.android.vending.INSTALL_REFERRER" />
+      </intent-filter>
+    </receiver>
     <activity android:name=".MainActivity" android:label="@string/app_name" android:configChanges="keyboard|keyboardHidden|orientation|screenSize|uiMode" android:launchMode="singleTask" android:windowSoftInputMode="adjustResize" android:theme="@style/Theme.App.SplashScreen" android:exported="true" android:screenOrientation="portrait">
       <intent-filter>
         <action android:name="android.intent.action.MAIN"/>
