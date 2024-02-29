@@ -51,8 +51,16 @@ const AppAutoUpdateScreen = ({ navigation }) => {
 
   const getUpdates = async () => {
     try {
-      await fetchUpdateAsync();
-      await reloadAsync();
+      await fetchUpdateAsync().then((res)=>{
+        // alert("success"+JSON?.stringify(res))
+      }).catch((error)=>{
+        // alert(JSON?.stringify(error))
+      });
+      await reloadAsync().then((res)=>{
+        // alert("success"+JSON?.stringify(res))
+      }).catch((error)=>{
+        // alert(JSON?.stringify(error))
+      });
     } catch (e) {
       await reloadAsync();
     }
@@ -88,4 +96,3 @@ const AppAutoUpdateScreen = ({ navigation }) => {
 };
 
 export default AppAutoUpdateScreen;
-
