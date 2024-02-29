@@ -4,8 +4,8 @@ import { Platform, StyleSheet } from "react-native";
 
 export const styles = StyleSheet.create({
   animatedView: {
-    alignSelf: "center",
-    borderRadius: 38,
+    width:'100%',
+    borderRadius: 8,
   },
   CompostContainer:{
     paddingEnd: 22,
@@ -101,12 +101,13 @@ export const styles = StyleSheet.create({
     paddingRight: 40,
   },
   actionView: {
-    width: 158,
-    height: 158,
+    width: "100%",
+    paddingHorizontal:14,
+    height: 63,
     justifyContent: "center",
     alignItems: "center",
     alignSelf: "center",
-    borderRadius: 38,
+    borderRadius: 8,
   },
   main_container_fork3: {
     flex: 1,
@@ -164,22 +165,20 @@ export const styles = StyleSheet.create({
   gradient: {
     width: "100%",
     height: "100%",
-    borderRadius: 38,
+    borderRadius: 8,
   },
   graident_text: {
     ...Typography.gilorybold_14_line18,
     textAlign:'center',
     color: Colors.primaryGround900,
-    width:76,
   },
   graident_text_2: {
     ...Typography.gilroy_medium_12_15,
     color: Colors.primaryGround900,
-    textAlign:'center'
+    textAlign:'left'
   },
   weeklyLoggedText: {
     height: 40,
-    marginTop: 10,
     borderRadius: 200,
     backgroundColor: "#EEEFEF",
     paddingLeft: 8,
@@ -209,7 +208,7 @@ export const styles = StyleSheet.create({
     color: Colors.primaryGround900,
   },
   scrollView: {
-    marginTop: 85,
+    marginTop: 65,
     paddingHorizontal: 5,
     flexDirection: "row",
   },
@@ -232,9 +231,10 @@ export const styles = StyleSheet.create({
   IconPress: {
     alignSelf: "center",
     position: "absolute",
+    width:'100%',
   },
-  IconView: { justifyContent: "center", alignSelf: "center",width:74 },
-  addIcon: { height: 37.97, width: 37.97, alignSelf: "center" },
+  IconView: { flex:1,flexDirection:'row',paddingHorizontal:12,justifyContent:'space-between' },
+  addIcon: { height: 37.97, width: 37.97 },
   YourImpact_card_Text: {
     textAlign: "center",
     paddingHorizontal: 25,

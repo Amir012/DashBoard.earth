@@ -1,6 +1,6 @@
 import PressableComponent from "components/PressableComponent";
 import React, { useState } from "react";
-import { Text, View, Image, TouchableOpacity, Animated, Platform } from "react-native";
+import { Text, View, Image, TouchableOpacity, Animated } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import Colors from "constants/Colors";
 import { styles } from "../styles";
@@ -22,8 +22,7 @@ const TrackingAction: React.FC<Props> = ({
   CompostLoading,
   isInsideTooltip = false,
 }) => {
-  const [actionHeight] = useState(new Animated.Value(158));
-  const [actionWidth] = useState(new Animated.Value(158));
+  const [actionHeight] = useState(new Animated.Value(63));
 
   return (
     <PressableComponent
@@ -35,24 +34,17 @@ const TrackingAction: React.FC<Props> = ({
         style={[
           styles.animatedView,
           {
-            width: actionWidth,
+            width: "100%",
             height: actionHeight,
           },
-          !isInsideTooltip && {
-            elevation: 60,
-            shadowColor: "#000",
-            shadowOffset: { width: 0, height: 5 },
-            shadowOpacity: Platform.OS === "ios" ? 0.22 : 0.1,
-            shadowRadius: Platform.OS === "ios" ? 4 : 1,
-          }
         ]}
       >
         <LinearGradient
           style={styles.gradient}
           locations={[0, 0.7]}
           colors={[Colors.login_gradient, Colors.gradeintColor]}
-          start={{ x: 0.5, y: 0.9 }}
-          end={{ x: 0.5, y: 0.1 }}
+          start={{ x: 0, y: 1 }}
+          end={{ x: 1.3, y: 0.1 }}
         ></LinearGradient>
       </Animated.View>
       <TouchableOpacity
@@ -70,16 +62,18 @@ const TrackingAction: React.FC<Props> = ({
           </View>
         ) : (
           <View style={styles.IconView}>
-            <Image
-              style={styles.addIcon}
-              source={require("../../../../assets/images/PlusCircle.png")}
-            />
+            <View style={{flexDirection:'column'}}>
             <Text style={styles.graident_text} numberOfLines={2}>
               {titleText}
             </Text>
             <Text style={styles.graident_text_2} numberOfLines={1}>
               {descriptionText}
             </Text>
+            </View>
+            <Image
+              style={styles.addIcon}
+              source={require("../../../../assets/images/ArrowCircleRight.png")}
+            />
           </View>
         )}
       </TouchableOpacity>

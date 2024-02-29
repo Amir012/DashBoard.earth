@@ -1,5 +1,5 @@
 import React from "react";
-import { View, StyleSheet, ImageBackground, Text, Image } from "react-native";
+import { View, StyleSheet, Text } from "react-native";
 import TrackingAction from "./TrackingAction";
 import useScreenHeight from "components/UserscreenHeight";
 import Colors from "constants/Colors";
@@ -21,6 +21,13 @@ interface Props {
   EWasteCompleteionText?: String;
   EWasteCompleteionText2?: String;
   CompostLoading?:boolean;
+  DailyAction?:any;
+  OneTimeActionText?:any;
+  ElectricityCompletion?:boolean,
+  Electricitytitle?:String;
+  Electricitydesc?:String;
+  ElectricityCompletionTitle?:String;
+  ElectricityCompletiondesc?:String;
 }
 
 const TrackingActions: React.FC<Props> = ({
@@ -37,7 +44,14 @@ const TrackingActions: React.FC<Props> = ({
   CompostCompleteionText2,
   EWasteCompleteionText,
   EWasteCompleteionText2,
-  CompostLoading
+  CompostLoading,
+  DailyAction,
+  OneTimeActionText,
+  ElectricityCompletion,
+  Electricitytitle,
+  Electricitydesc,
+  ElectricityCompletionTitle,
+  ElectricityCompletiondesc
 }) => {
   const isScreenHeightLessThan700 = useScreenHeight();
   return (
@@ -55,13 +69,14 @@ const TrackingActions: React.FC<Props> = ({
         <View
           style={styles.action}
         >
+           <Text style={[styles.dailyActionText,{paddingBottom:7}]}>{DailyAction||"Daily actions"}</Text>
           {trackingComplete ? (
             <CircleImageView
               completionHeading={CompostCompleteionText}
               completionText={CompostCompleteionText2}
             />
           ) : (
-            <TrackingAction
+             <TrackingAction
               CompostLoading={CompostLoading}
               onPressAction={onPressCompostAction}
               titleText={titleCompostText}
@@ -70,20 +85,42 @@ const TrackingActions: React.FC<Props> = ({
           )}
         </View>
         <View
-          style={styles.action}
+          style={[styles.action]}
         >
+           <Text style={[styles.dailyActionText,{paddingTop:10,paddingBottom:5}]}>{OneTimeActionText||"One time actions"}</Text>
           {EWasteComplete ? (
             <CircleImageView
               completionHeading={EWasteCompleteionText}
               completionText={EWasteCompleteionText2}
+              EWasteComplete={EWasteComplete}
             />
           ) : (
+            <View style={{flex:1}}>
             <TrackingAction
               onPressAction={onPressEWasteAction}
               titleText={titleEWasteText}
               descriptionText={descriptionEWasteText}
             />
+           </View>
           )}
+        </View>
+        <View style={[styles.action]}>
+        {
+            ElectricityCompletion?(
+              <CircleImageView
+                completionHeading={ElectricityCompletionTitle}
+                completionText={ElectricityCompletiondesc}
+              />
+            ) : (
+              <View style={{paddingTop:11}}>
+              <TrackingAction
+                onPressAction={onPressEWasteAction}
+                titleText={Electricitytitle}
+                descriptionText={Electricitydesc}
+              />
+             </View>
+            )
+          }
         </View>
       </View>
     </View>
@@ -95,11 +132,10 @@ export default TrackingActions;
 const styles = StyleSheet.create({
   action: {
     flex: 1,
-    flexDirection: "row",
+    flexDirection: "column",
     justifyContent: "center",
   },
   container: {
-    flexDirection: "row",
     width: "100%",
     marginTop: 28,
   },
@@ -122,4 +158,9 @@ const styles = StyleSheet.create({
     textAlign: "center",
     ...Typography.gilroy_semibold28,
   },
+  dailyActionText:{
+    paddingHorizontal:19,
+    ...Typography.giloryRegular_16_line20,
+    color:Colors.primaryGround900,
+  }
 });
