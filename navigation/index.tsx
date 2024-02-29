@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { AppState, AppStateStatus, ColorSchemeName } from "react-native";
 import {
   NavigationContainer,
@@ -10,7 +10,7 @@ import {
   createStackNavigator,
   TransitionPresets,
 } from "@react-navigation/stack";
-import { analytics, analyticsService } from "services/analytics";
+import { analyticsService } from "services/analytics";
 import { PhotoUploadScreen } from "screens/PhotoUploadScreen";
 import SignUpScreen from "screens/Auth/SignUp";
 import SignInScreen from "screens/Auth/SignIn";
@@ -25,10 +25,9 @@ import DetailPhotoUpload from "screens/ActionScreen/components/DetailPhotoUpload
 import RegisterYourTree from "screens/ActionScreen/components/RegisterYourTree";
 import GetEmailScreen from "screens/Auth/GetEmailScreen";
 import * as Linking from "expo-linking";
-import { useSegment } from "hooks/useSegment";
 import BottomTabNavigator from "./tabs";
 import LinkingConfiguration from "./LinkingConfiguration";
-import { MainNavigation } from "./MainNavigator";
+import MainNavigation from "./MainNavigator";
 import ProgramCongrats from "screens/Paths/ProgramCongrats";
 import WelcomeScreen from "screens/Auth/WelcomeScreen";
 import OnboardingLetsGo from "screens/OnboardingScreens/Old/onboardingLetsGo";
@@ -178,6 +177,7 @@ const RootNavigator = () => {
         component={MainNavigation}
         options={{
           headerShown: false,
+          cardStyleInterpolator: CardStyleInterpolators.forNoAnimation,
         }}
       />
       <Stack.Screen
