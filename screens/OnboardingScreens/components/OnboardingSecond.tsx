@@ -1,6 +1,8 @@
 import { View } from "react-native";
 import React, { useEffect, useRef, useState } from "react";
-import CustomHeader, { Progress } from "../../Compost/Component/HeaderComponent";
+import CustomHeader, {
+  Progress,
+} from "../../Compost/Component/HeaderComponent";
 import { OnboardingBackground } from "./OnboardingBackground";
 import { PrimaryButton } from "./PrimaryButton";
 import LottieView from "lottie-react-native";
@@ -13,10 +15,7 @@ interface Props {
   onNextPress: () => void;
 }
 
-const OnboardingSecond: React.FC<Props> = ({
-  onBackPress,
-  onNextPress,
-}) => {
+const OnboardingSecond: React.FC<Props> = ({ onBackPress, onNextPress }) => {
   const animationRef = useRef<LottieView>(null);
 
   const isScreenHeightLessThan700 = useScreenHeight();
@@ -34,11 +33,6 @@ const OnboardingSecond: React.FC<Props> = ({
   return (
     <View style={styles.main_conatiner_Fork_1}>
       <CustomHeader
-        headerStyle={
-          isScreenHeightLessThan700
-            ? styles.SmalldeviceHeader
-            : styles.Header_style
-        }
         onBackPress={onBackPress}
         headerProgress={Progress.firstStep}
       />
@@ -65,34 +59,34 @@ const OnboardingSecond: React.FC<Props> = ({
 
 const styles = StyleSheet.create({
   main_conatiner_Fork_1: { backgroundColor: Colors.white, flex: 1 },
-  Header_style:{
+  Header_style: {
     paddingTop: Platform.OS === "ios" ? "15%" : "15%",
     width: "100%",
     paddingHorizontal: 18,
     flexDirection: "row",
     backgroundColor: "transparent",
   },
-  SmalldeviceHeader:{
+  SmalldeviceHeader: {
     paddingTop: Platform.OS === "ios" ? "10%" : "10%",
     width: "100%",
     paddingHorizontal: 16,
     flexDirection: "row",
     backgroundColor: "transparent",
   },
-  animation:{
+  animation: {
     width: "97%",
-    alignSelf:'center',
-    flex:1,
-    zIndex:-1,
-    marginTop:-100,
+    alignSelf: "center",
+    flex: 1,
+    zIndex: -1,
+    marginTop: -100,
   },
-  smallscreenanimation:{
+  smallscreenanimation: {
     width: "100%",
-    alignSelf:'center',
-    flex:1,
-    zIndex:-1,
-    marginTop:-120,
-  }
+    alignSelf: "center",
+    flex: 1,
+    zIndex: -1,
+    marginTop: -120,
+  },
 });
 
 export { OnboardingSecond };
