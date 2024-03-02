@@ -34,9 +34,6 @@ const OnboardingFifth: React.FC<Props> = ({
     <View style={styles.container}>
       <CustomHeader
         onBackPress={onBackPress}
-        headerStyle={
-          isScreenHeightLessThan700 ? styles.smallDeviceHeader : null
-        }
         headerProgress={Progress.fourthStep}
       />
       <ScrollView
