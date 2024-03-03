@@ -262,7 +262,7 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
             );
             if (path) {
               if(path==="compost_mvp"){
-                navigation.replace("CompostRoot", {
+                navigation.replace("TrackingRoot", {
                   screen: "Track",
                 });
               }
@@ -271,17 +271,17 @@ const SignUpBeta: React.FC<Props> = ({ navigation, route }) => {
               linkTo(pathWithSlash);
               }
             } else {
-              navigation.replace("CompostRoot", {
+              navigation.replace("TrackingRoot", {
                 screen: "Track",
               });
             }
           } else {
-            navigation.replace("CompostRoot", {
+            navigation.replace("TrackingRoot", {
               screen: "Track",
             });
           }
         } else {
-          navigation.replace("CompostRoot", {
+          navigation.replace("TrackingRoot", {
             screen: "Track",
           });
         }

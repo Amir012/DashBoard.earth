@@ -67,7 +67,7 @@ import { AppsFlyer } from "constants/AppsFlyer";
 import { analytics, analyticsService } from "services/analytics";
 import { useUserSettings } from "context/UserProvider";
 import { callBranchWithoutVariable } from "utils/Branch";
-import CustomHeader, { Progress } from "./Component/HeaderComponent";
+import CustomHeader, { Progress } from "./components/HeaderComponent";
 import { DashboardLogo } from "screens/OnboardingScreens/components/Dashboard-logo";
 import { OnboardingBackground } from "screens/OnboardingScreens/components/OnboardingBackground";
 import useScreenHeight from "components/UserscreenHeight";
@@ -465,7 +465,7 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
             );
             if (path) {
               if(path==="compost_mvp"){
-                navigation.replace("CompostRoot", {
+                navigation.replace("TrackingRoot", {
                   screen: "Track",
                 });
               }
@@ -474,17 +474,17 @@ const BetaSocialSignUp: React.FC<Props> = ({ navigation, route }) => {
               linkTo(pathWithSlash);
             }
            } else {
-              navigation.replace("CompostRoot", {
+              navigation.replace("TrackingRoot", {
                 screen: "Track",
               });
             }
           } else {
-            navigation.replace("CompostRoot", {
+            navigation.replace("TrackingRoot", {
               screen: "Track",
             });
           }
         } else {
-          navigation.replace("CompostRoot", {
+          navigation.replace("TrackingRoot", {
             screen: "Track",
           });
         }

@@ -2,10 +2,10 @@ import React from 'react';
 import { createStackNavigator } from '@react-navigation/stack';
 import { useRecoilState } from 'recoil';
 import { LanguageData } from 'services/state';
-import CompostHomeScreen from 'screens/Compost/CompostHomeScreen/CompostHome';
+import TrackingHomeScreen from 'screens/Tracking/HomeScreen/TrackingHome';
 
 type DashboardNavigatorProps = {
-  CompostHome: undefined;
+  TrackingHome: undefined;
 };
 
 const DashboardStack = createStackNavigator<DashboardNavigatorProps>();
@@ -13,10 +13,10 @@ const DashboardStack = createStackNavigator<DashboardNavigatorProps>();
 const DashboardNavigator = ({ }) => {
   const language = useRecoilState(LanguageData);
   return (
-    <DashboardStack.Navigator initialRouteName="CompostHome">
+    <DashboardStack.Navigator initialRouteName="TrackingHome">
       <DashboardStack.Screen
-        name="CompostHome"
-        component={CompostHomeScreen}
+        name="TrackingHome"
+        component={TrackingHomeScreen}
         options={{
           headerShown: false,
         }}
