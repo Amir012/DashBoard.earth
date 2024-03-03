@@ -1,7 +1,7 @@
 import React from "react";
 import { View } from "react-native";
-import TrackingAction from "../../../screens/Compost/CompostHomeScreen/Component/TrackingAction";
-import TrackingActions from "../../../screens/Compost/CompostHomeScreen/Component/TrackingActions";
+import TrackingAction from "../../../screens/Tracking/HomeScreen/components/TrackingAction";
+import TrackingActions from "../../../screens/Tracking/HomeScreen/components/TrackingActions";
 import TrackTooltip, { TooltipArrowPosition } from "../../../components/TrackTooltip";
 
 export default {
@@ -63,6 +63,24 @@ export const TrackButtonsStory = {
             onClose={() => {}}
             arrowPosition={TooltipArrowPosition.RIGHT}
         />
+      </View>
+    ),
+  };
+
+  export const TrackStackButtontActiveStory = {
+    name: "Track stack button active",
+    render: () => (
+      <View style={{flex: 1, justifyContent: 'center', alignItems: 'center'}}>
+        
+      </View>
+    ),
+  };
+  
+  export const TrackStackButtontCompletedStory = {
+    name: "Track stack button completed",
+    render: () => (
+      <View style={{flex: 1, justifyContent: 'center', alignItems: 'center'}}>
+        
       </View>
     ),
   };

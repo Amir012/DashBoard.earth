@@ -65,14 +65,14 @@ import AnonymousLogin from "screens/Auth/AnonymousLogin";
 import { AppsFlyer } from "constants/AppsFlyer";
 import UserInterests from "screens/Auth/UserInterests";
 import NeighborhoodScreen from "screens/userSettingScreen/Neighboorhood";
-import BetaWelcomeScreen from "screens/Compost/welcome";
-import BetaSocialSignUp from "screens/Compost/BetaSocialSIgnUpScreen";
-import SignUpBeta from "screens/Compost/SignUpBeta";
-import CompostBottomTabNavigator from "./Compost/CompostIndex";
-import CompostSignInScreen from "screens/Compost/BetaSignIn";
+import BetaWelcomeScreen from "screens/Tracking/welcome";
+import BetaSocialSignUp from "screens/Tracking/BetaSocialSIgnUpScreen";
+import SignUpBeta from "screens/Tracking/SignUpBeta";
+import TrackingBottomTabNavigator from "./Tracking/TrackingBottomTabNavigator";
+import CompostSignInScreen from "screens/Tracking/BetaSignIn";
 import { storageService } from "services/storage";
 import IndividualPartner from "screens/Partners/IndividualPartner";
-import Learn from "screens/Compost/Learn/Learn";
+import Learn from "screens/Tracking/Learn/Learn";
 import DashboardNavigator from "./tabs/dashboard";
 import ActionCompleted from "../screens/Action/ActionCompleted";
 import { OnboardingSecondScreen } from "screens/OnboardingScreens/OnboardingSecondScreen";
@@ -413,8 +413,8 @@ const RootNavigator = () => {
         }}
       />
       <Stack.Screen
-        name="CompostRoot"
-        component={CompostBottomTabNavigator}
+        name="TrackingRoot"
+        component={TrackingBottomTabNavigator}
         options={{
           headerShown: false,
           gestureEnabled: false,

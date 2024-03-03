@@ -58,161 +58,135 @@ const OnboardingFirstScreen = ({ navigation }: Props) => {
   };
   let renderedComponent;
 
-  console.log("secondExperiment", secondExperiment);
   if (secondExperiment === "D") {
     renderedComponent = (
-      <SafeAreaView
-        style={{ flex: 1, backgroundColor: Colors.white }}
-        edges={["top"]}
-      >
-        <OnboardingFirstDefault
-          onboardingTitle=""
-          buttonCTA={LanguageTranslation("SPLASH_SCREEN_CTA_DD", language)}
-          onCTAPress={handleNavigation}
-          onNonResidentPress={handleNonResident}
-          nonResidentText={LanguageTranslation(
-            "SPLASH_SCREEN_NOT_AN_LA_RESIDENT_AA",
-            language
-          )}
-          signInButtonText={LanguageTranslation(
-            "SPLASH_SCREEN_LOG_IN_AA",
-            language
-          )}
-          alreadyHaveAnAccountText={LanguageTranslation(
-            "SPLASH_SCREEN_ALREADY_HAVE_AN_ACCOUNT_AA",
-            language
-          )}
-          onSignInPress={handleSignIn}
-          onboardingDescripton={LanguageTranslation(
-            "SPLASH_SCREEN_BODY_DD",
-            language
-          )}
-        />
-      </SafeAreaView>
+      <OnboardingFirstDefault
+        onboardingTitle=""
+        buttonCTA={LanguageTranslation("SPLASH_SCREEN_CTA_DD", language)}
+        onCTAPress={handleNavigation}
+        onNonResidentPress={handleNonResident}
+        nonResidentText={LanguageTranslation(
+          "SPLASH_SCREEN_NOT_AN_LA_RESIDENT_AA",
+          language
+        )}
+        signInButtonText={LanguageTranslation(
+          "SPLASH_SCREEN_LOG_IN_AA",
+          language
+        )}
+        alreadyHaveAnAccountText={LanguageTranslation(
+          "SPLASH_SCREEN_ALREADY_HAVE_AN_ACCOUNT_AA",
+          language
+        )}
+        onSignInPress={handleSignIn}
+        onboardingDescripton={LanguageTranslation(
+          "SPLASH_SCREEN_BODY_DD",
+          language
+        )}
+      />
     );
   } else if (secondExperiment === "A") {
     renderedComponent = (
-      <SafeAreaView
-        style={{ flex: 1, backgroundColor: Colors.white }}
-        edges={["top"]}
-      >
-        <OnboardingFirstVarient_A
-          onboardingTitle=""
-          buttonCTA={LanguageTranslation("SPLASH_SCREEN_CTA_AA", language)}
-          onCTAPress={handleNavigation}
-          onNonResidentPress={handleNonResident}
-          nonResidentText={LanguageTranslation(
-            "SPLASH_SCREEN_NOT_AN_LA_RESIDENT_AA",
-            language
-          )}
-          signInButtonText={LanguageTranslation(
-            "SPLASH_SCREEN_LOG_IN_AA",
-            language
-          )}
-          alreadyHaveAnAccountText={LanguageTranslation(
-            "SPLASH_SCREEN_ALREADY_HAVE_AN_ACCOUNT_AA",
-            language
-          )}
-          onSignInPress={handleSignIn}
-          onboardingDescripton={LanguageTranslation(
-            "SPLASH_SCREEN_BODY_AA",
-            language
-          )}
-        />
-      </SafeAreaView>
+      <OnboardingFirstVarient_A
+        onboardingTitle=""
+        buttonCTA={LanguageTranslation("SPLASH_SCREEN_CTA_AA", language)}
+        onCTAPress={handleNavigation}
+        onNonResidentPress={handleNonResident}
+        nonResidentText={LanguageTranslation(
+          "SPLASH_SCREEN_NOT_AN_LA_RESIDENT_AA",
+          language
+        )}
+        signInButtonText={LanguageTranslation(
+          "SPLASH_SCREEN_LOG_IN_AA",
+          language
+        )}
+        alreadyHaveAnAccountText={LanguageTranslation(
+          "SPLASH_SCREEN_ALREADY_HAVE_AN_ACCOUNT_AA",
+          language
+        )}
+        onSignInPress={handleSignIn}
+        onboardingDescripton={LanguageTranslation(
+          "SPLASH_SCREEN_BODY_AA",
+          language
+        )}
+      />
     );
   } else if (secondExperiment === "B") {
     renderedComponent = (
-      <SafeAreaView
-        style={{ flex: 1, backgroundColor: Colors.white }}
-        edges={["top"]}
-      >
-        <OnboardingFirstVarient_B
-          onboardingTitle=""
-          buttonCTA={LanguageTranslation("SPLASH_SCREEN_CTA_BB", language)}
-          onCTAPress={handleNavigation}
-          onNonResidentPress={handleNonResident}
-          nonResidentText={LanguageTranslation(
-            "SPLASH_SCREEN_NOT_AN_LA_RESIDENT_AA",
-            language
-          )}
-          signInButtonText={LanguageTranslation(
-            "SPLASH_SCREEN_LOG_IN_AA",
-            language
-          )}
-          alreadyHaveAnAccountText={LanguageTranslation(
-            "SPLASH_SCREEN_ALREADY_HAVE_AN_ACCOUNT_AA",
-            language
-          )}
-          onSignInPress={handleSignIn}
-          onboardingDescripton={LanguageTranslation(
-            "SPLASH_SCREEN_BODY_BB",
-            language
-          )}
-        />
-      </SafeAreaView>
+      <OnboardingFirstVarient_B
+        onboardingTitle=""
+        buttonCTA={LanguageTranslation("SPLASH_SCREEN_CTA_BB", language)}
+        onCTAPress={handleNavigation}
+        onNonResidentPress={handleNonResident}
+        nonResidentText={LanguageTranslation(
+          "SPLASH_SCREEN_NOT_AN_LA_RESIDENT_AA",
+          language
+        )}
+        signInButtonText={LanguageTranslation(
+          "SPLASH_SCREEN_LOG_IN_AA",
+          language
+        )}
+        alreadyHaveAnAccountText={LanguageTranslation(
+          "SPLASH_SCREEN_ALREADY_HAVE_AN_ACCOUNT_AA",
+          language
+        )}
+        onSignInPress={handleSignIn}
+        onboardingDescripton={LanguageTranslation(
+          "SPLASH_SCREEN_BODY_BB",
+          language
+        )}
+      />
     );
   } else if (secondExperiment === "C") {
     renderedComponent = (
-      <SafeAreaView
-        style={{ flex: 1, backgroundColor: Colors.white }}
-        edges={["top"]}
-      >
-        <OnboardingFirstVarient_C
-          onboardingTitle=""
-          buttonCTA={LanguageTranslation("SPLASH_SCREEN_CTA_CC", language)}
-          onCTAPress={handleNavigation}
-          onNonResidentPress={handleNonResident}
-          nonResidentText={LanguageTranslation(
-            "SPLASH_SCREEN_NOT_AN_LA_RESIDENT_AA",
-            language
-          )}
-          signInButtonText={LanguageTranslation(
-            "SPLASH_SCREEN_LOG_IN_AA",
-            language
-          )}
-          alreadyHaveAnAccountText={LanguageTranslation(
-            "SPLASH_SCREEN_ALREADY_HAVE_AN_ACCOUNT_AA",
-            language
-          )}
-          onSignInPress={handleSignIn}
-          onboardingDescripton={LanguageTranslation(
-            "SPLASH_SCREEN_BODY_CC",
-            language
-          )}
-        />
-      </SafeAreaView>
+      <OnboardingFirstVarient_C
+        onboardingTitle=""
+        buttonCTA={LanguageTranslation("SPLASH_SCREEN_CTA_CC", language)}
+        onCTAPress={handleNavigation}
+        onNonResidentPress={handleNonResident}
+        nonResidentText={LanguageTranslation(
+          "SPLASH_SCREEN_NOT_AN_LA_RESIDENT_AA",
+          language
+        )}
+        signInButtonText={LanguageTranslation(
+          "SPLASH_SCREEN_LOG_IN_AA",
+          language
+        )}
+        alreadyHaveAnAccountText={LanguageTranslation(
+          "SPLASH_SCREEN_ALREADY_HAVE_AN_ACCOUNT_AA",
+          language
+        )}
+        onSignInPress={handleSignIn}
+        onboardingDescripton={LanguageTranslation(
+          "SPLASH_SCREEN_BODY_CC",
+          language
+        )}
+      />
     );
   } else {
     renderedComponent = (
-      <SafeAreaView
-        style={{ flex: 1, backgroundColor: Colors.white }}
-        edges={["top"]}
-      >
-        <OnboardingFirstVarient_B
-          onboardingTitle=""
-          buttonCTA={LanguageTranslation("SPLASH_SCREEN_CTA_BB", language)}
-          onCTAPress={handleNavigation}
-          onNonResidentPress={handleNonResident}
-          nonResidentText={LanguageTranslation(
-            "SPLASH_SCREEN_NOT_AN_LA_RESIDENT_AA",
-            language
-          )}
-          signInButtonText={LanguageTranslation(
-            "SPLASH_SCREEN_LOG_IN_AA",
-            language
-          )}
-          alreadyHaveAnAccountText={LanguageTranslation(
-            "SPLASH_SCREEN_ALREADY_HAVE_AN_ACCOUNT_AA",
-            language
-          )}
-          onSignInPress={handleSignIn}
-          onboardingDescripton={LanguageTranslation(
-            "SPLASH_SCREEN_BODY_BB",
-            language
-          )}
-        />
-      </SafeAreaView>
+      <OnboardingFirstVarient_B
+        onboardingTitle=""
+        buttonCTA={LanguageTranslation("SPLASH_SCREEN_CTA_BB", language)}
+        onCTAPress={handleNavigation}
+        onNonResidentPress={handleNonResident}
+        nonResidentText={LanguageTranslation(
+          "SPLASH_SCREEN_NOT_AN_LA_RESIDENT_AA",
+          language
+        )}
+        signInButtonText={LanguageTranslation(
+          "SPLASH_SCREEN_LOG_IN_AA",
+          language
+        )}
+        alreadyHaveAnAccountText={LanguageTranslation(
+          "SPLASH_SCREEN_ALREADY_HAVE_AN_ACCOUNT_AA",
+          language
+        )}
+        onSignInPress={handleSignIn}
+        onboardingDescripton={LanguageTranslation(
+          "SPLASH_SCREEN_BODY_BB",
+          language
+        )}
+      />
     );
   }
   return <>{renderedComponent}</>;

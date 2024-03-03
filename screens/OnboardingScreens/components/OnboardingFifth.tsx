@@ -1,6 +1,6 @@
 import { View, Text, ScrollView } from "react-native";
 import React from "react";
-import CustomHeader, { Progress } from "../../Compost/Component/HeaderComponent";
+import CustomHeader, { Progress } from "../../Tracking/components/HeaderComponent";
 import { OnboardingBackground } from "./OnboardingBackground";
 import PrimaryButton from "components/PrimaryButton";
 import useScreenHeight from "components/UserscreenHeight";

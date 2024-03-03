@@ -1,6 +1,6 @@
 import { useLazyQuery, useMutation } from "@apollo/client";
-import ForkNext from "../Compost/Component/ForkNext";
-import { Progress } from "../Compost/Component/HeaderComponent";
+import ForkNext from "../Tracking/components/ForkNext";
+import { Progress } from "../Tracking/components/HeaderComponent";
 import { useRecoilValue, useSetRecoilState } from "recoil";
 import {
   compostTrackData,
@@ -69,7 +69,7 @@ const CompostOnboardingYes2Screen: React.FC<Props> = ({ navigation }) => {
     getCompostCount();
     setCompostTrack(true);
     setLoading(false);
-    navigation.replace("CompostRoot", {
+    navigation.replace("TrackingRoot", {
       screen: "Track",
     });
   };

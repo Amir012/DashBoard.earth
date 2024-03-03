@@ -1,5 +1,5 @@
 import { LanguageTranslation } from "utils/LanguageData";
-import ForkNext from "../Compost/Component/ForkNext";
+import ForkNext from "../Tracking/components/ForkNext";
 import { useRecoilValue } from "recoil";
 import { LanguageData, LoggedInUserId } from "services/state";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -23,7 +23,7 @@ const EWasteOnboardingNoScreen: React.FC<Props> = ({ navigation }) => {
       event: "clicked_next_ewaste_LAonboarding",
       userId: loggedInUserId,
     });
-    navigation.replace("CompostRoot", {
+    navigation.replace("TrackingRoot", {
       screen: "Track",
     });
   };

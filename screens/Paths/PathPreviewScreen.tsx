@@ -234,7 +234,7 @@ const PathPreviewScreen: React.FC<Props> = ({ navigation, route }) => {
       navigation.navigate("ActionFirstScreen");
     } else {
       if (route?.name === "ExplorePathScreen") {
-        navigation.replace("CompostRoot", {
+        navigation.replace("TrackingRoot", {
           screen: "Explore",
         });
       }
