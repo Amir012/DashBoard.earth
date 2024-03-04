@@ -150,9 +150,9 @@ const OnboardingCityScreen: React.FC<Props> = ({ navigation, route }) => {
             textInputProps={{
               clearButtonMode: false,
               onChangeText: (text: any) => {
-                setEmail("");
-                setFirstName("");
-                setLastName("");
+                setEmail((prevEmail) => prevEmail);
+                setFirstName((prevFirstName) => prevFirstName);
+                setLastName((prevLastName) => prevLastName);
               },
             }}
           />
