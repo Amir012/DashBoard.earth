@@ -1,6 +1,6 @@
 import { LanguageTranslation } from "utils/LanguageData";
-import ForkNext from "../Compost/Component/ForkNext";
-import { Progress } from "../Compost/Component/HeaderComponent";
+import ForkNext from "../Tracking/components/ForkNext";
+import { Progress } from "../Tracking/components/HeaderComponent";
 import { useRecoilValue } from "recoil";
 import { LanguageData, LoggedInUserId } from "services/state";
 import { SafeAreaView } from "react-native-safe-area-context";

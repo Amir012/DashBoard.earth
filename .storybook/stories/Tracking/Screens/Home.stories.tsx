@@ -1,5 +1,5 @@
 import React from "react";
-import TrackingActions from "../../../../screens/Compost/CompostHomeScreen/Component/TrackingActions";
+import TrackingActions from "../../../../screens/Tracking/HomeScreen/components/TrackingActions";
 
 export default {
   title: "Tracking/Screens",

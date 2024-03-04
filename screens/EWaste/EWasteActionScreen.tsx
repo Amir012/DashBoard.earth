@@ -174,7 +174,7 @@ const EWasteActionScreen = ({ route }: Props) => {
         if (route?.params?.onboardingFlow && userActionCreated) {
           navigation.reset({
             index: 0,
-            routes: [{ name: "CompostRoot" }],
+            routes: [{ name: "TrackingRoot" }],
           });
         } else {
           navigation.goBack();

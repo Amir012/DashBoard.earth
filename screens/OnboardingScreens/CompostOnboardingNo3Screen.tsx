@@ -1,5 +1,5 @@
-import ForkNext from "../Compost/Component/ForkNext";
-import { Progress } from "../Compost/Component/HeaderComponent";
+import ForkNext from "../Tracking/components/ForkNext";
+import { Progress } from "../Tracking/components/HeaderComponent";
 import { storageService } from "services/storage";
 import { useRecoilValue, useSetRecoilState } from "recoil";
 import {
@@ -14,7 +14,7 @@ import { ADD_USER_TO_PROGRAM, GET_USER_JOINED_TRACKS } from "modules/Program";
 import { analyticsService } from "services/analytics";
 import { LanguageTranslation } from "utils/LanguageData";
 import { useLazyQuery, useMutation } from "@apollo/client";
-import ForkLast from "screens/Compost/Component/ForkLast";
+import ForkLast from "screens/Tracking/components/ForkLast";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Colors from "constants/Colors";
 import { remoteConfigService } from "services/remoteConfig";
@@ -68,7 +68,7 @@ const CompostOnboardingNo3Screen: React.FC<Props> = ({ navigation }) => {
     getCompostCount();
     setCompostTrack(true);
     setLoading(false);
-    navigation.replace("CompostRoot", {
+    navigation.replace("TrackingRoot", {
       screen: "Track",
     });
   };

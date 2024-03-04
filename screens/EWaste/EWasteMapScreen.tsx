@@ -1,6 +1,6 @@
 import { SafeAreaView } from "react-native-safe-area-context";
 import EWasteMap from "./components/EWasteMap";
-import CustomHeader from "screens/Compost/Component/HeaderComponent";
+import CustomHeader from "screens/Tracking/components/HeaderComponent";
 import Colors from "constants/Colors";
 
 interface EWasteMapScreenProps {

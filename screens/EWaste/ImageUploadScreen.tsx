@@ -20,7 +20,7 @@ import { useActionSheet } from "@expo/react-native-action-sheet";
 import * as mime from "react-native-mime-types";
 import { ReactNativeFile } from "apollo-upload-client";
 import * as ImageManipulator from "expo-image-manipulator";
-import CompleteionModal from "screens/Compost/Component/CompleteionModal";
+import CompleteionModal from "screens/Tracking/components/CompletionModal";
 interface props {
   route?: any;
 }
@@ -91,7 +91,7 @@ const ImageUploadScreen = ({ route }: props) => {
       index: 0,
       routes: [
         {
-          name: "CompostRoot",
+          name: "TrackingRoot",
         },
       ],
     });

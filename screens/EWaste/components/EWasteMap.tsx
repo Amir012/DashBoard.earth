@@ -10,9 +10,7 @@ import {
   Alert,
   Pressable,
 } from "react-native";
-import MapView, { Callout, Marker, PROVIDER_GOOGLE } from "react-native-maps";
-import { SafeAreaView } from "react-native-safe-area-context";
-import CustomHeader from "screens/Compost/Component/HeaderComponent";
+import MapView, { Marker, PROVIDER_GOOGLE } from "react-native-maps";
 import Close from "../../../assets/svg/Close.svg";
 
 interface MarkerInterface {

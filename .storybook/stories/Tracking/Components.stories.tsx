@@ -1,9 +1,17 @@
 import React from "react";
 import { View } from "react-native";
-import TrackingAction from "../../../screens/Compost/CompostHomeScreen/Component/TrackingAction";
-import TrackingActions from "../../../screens/Compost/CompostHomeScreen/Component/TrackingActions";
-import TrackTooltip, { TooltipArrowPosition } from "../../../components/TrackTooltip";
-
+import TrackingAction from "../../../screens/Tracking/HomeScreen/components/TrackingAction";
+import TrackingActions from "../../../screens/Tracking/HomeScreen/components/TrackingActions";
+import TrackTooltip, {
+  TooltipArrowPosition,
+} from "../../../components/TrackTooltip";
+import TrackStackButton from "../../../screens/Tracking/HomeScreen/components/TrackStackButton";
+import TrackButtonsSection, {
+  SectionSeparator,
+} from "../../../screens/Tracking/HomeScreen/components/TrackButtonsSection";
+import CompostHeader from "../../../components/CompostHeader";
+import MenuIconHeader from "../../../components/MenuIconHeader";
+import SproutsHeader from "../../../components/SproutsHeader";
 export default {
   title: "Tracking/Components",
 };
@@ -11,7 +19,7 @@ export default {
 export const TrackButtonStory = {
   name: "Track button",
   render: () => (
-    <View style={{flex: 1, justifyContent: 'center', alignItems: 'center'}}>
+    <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
       <TrackingAction
         titleText="Compost"
         descriptionText="+1 sprout"
@@ -22,50 +30,135 @@ export const TrackButtonStory = {
 };
 
 export const TrackButtonsStory = {
-    name: "Track buttons",
-    render: () => (
-      <View style={{flex: 1, justifyContent: 'center', alignItems: 'center'}}>
-        <TrackingActions
-            titleCompostText="Compost"
-            descriptionCompostText="+1 sprout"
-            onPressCompostAction={() => {}}
-            titleEWasteText="E-Waste"
-            descriptionEWasteText="+1 sprout"
-            onPressEWasteAction={() => {}}
-        />
-      </View>
-    ),
-  };
+  name: "Track buttons",
+  render: () => (
+    <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
+          <TrackingActions
+          titleCompostText="Compost"
+          descriptionCompostText="+1 sprout"
+          onPressCompostAction={() => {}}
+          titleEWasteText="E-Waste"
+          descriptionEWasteText="+1 sprout"
+          onPressEWasteAction={() => {}}
+      />
+    </View>
+  ),
+};
+export const Header = {
+  name: "Compost Header",
+  render: () => (
+    <View style={{ flex: 1, paddingHorizontal: 15 }}>
+      <CompostHeader
+        leftAction={<MenuIconHeader />}
+        rightAction={
+          <SproutsHeader
+            SingleSproutCount={"Sprouts"}
+            MultipleSproutCount={""}
+          />
+        }
+      />
+    </View>
+  ),
+};
 
-  export const TrackTooltipLeftStory = {
-    name: "Track tooltip left",
-    render: () => (
-      <View style={{flex: 1, justifyContent: 'center', alignItems: 'center'}}>
-        <TrackTooltip
-            title="Earn sprouts, get rewarded"
-            body="For every positive climate action you track in the app you’ll earn sprouts. One sprout is one entry in our weekly giveaway!"
-            buttonText="Start earning"
-            onClose={() => {}}
-            arrowPosition={TooltipArrowPosition.LEFT}
-        />
-      </View>
-    ),
-  };
-  
-  export const TrackTooltipRightStory = {
-    name: "Track tooltip right",
-    render: () => (
-      <View style={{flex: 1, justifyContent: 'center', alignItems: 'center'}}>
-        <TrackTooltip
-            title="Earn sprouts, get rewarded"
-            body="For every positive climate action you track in the app you’ll earn sprouts. One sprout is one entry in our weekly giveaway!"
-            buttonText="Start earning"
-            onClose={() => {}}
-            arrowPosition={TooltipArrowPosition.RIGHT}
-        />
-      </View>
-    ),
-  };
-  
+export const TrackTooltipLeftStory = {
+  name: "Track tooltip left",
+  render: () => (
+    <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
+      <TrackTooltip
+        title="Earn sprouts, get rewarded"
+        body="For every positive climate action you track in the app you’ll earn sprouts. One sprout is one entry in our weekly giveaway!"
+        buttonText="Start earning"
+        onClose={() => {}}
+        arrowPosition={TooltipArrowPosition.LEFT}
+      />
+    </View>
+  ),
+};
 
-  
+export const TrackTooltipRightStory = {
+  name: "Track tooltip right",
+  render: () => (
+    <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
+      <TrackTooltip
+        title="Earn sprouts, get rewarded"
+        body="For every positive climate action you track in the app you’ll earn sprouts. One sprout is one entry in our weekly giveaway!"
+        buttonText="Start earning"
+        onClose={() => {}}
+        arrowPosition={TooltipArrowPosition.RIGHT}
+      />
+    </View>
+  ),
+};
+
+export const TrackStackButtontActiveStory = {
+  name: "Track stack button active",
+  render: () => (
+    <View
+      style={{
+        flex: 1,
+        justifyContent: "center",
+        alignItems: "center",
+        paddingHorizontal: 15,
+      }}
+    >
+      <TrackStackButton
+        completed={false}
+        titleText="Compost"
+        subTitleText="+1 sprout daily"
+        onPress={() => {}}
+      />
+    </View>
+  ),
+};
+
+export const TrackStackButtontCompletedStory = {
+  name: "Track stack button completed",
+  render: () => (
+    <View
+      style={{
+        flex: 1,
+        justifyContent: "center",
+        alignItems: "center",
+        paddingHorizontal: 15,
+      }}
+    >
+      <TrackStackButton
+        titleText="Compost"
+        subTitleText="+1 sprout daily"
+        completed={true}
+        onPress={() => {}}
+      />
+    </View>
+  ),
+};
+
+export const TrackStackButtontsSectionStory = {
+  name: "Track stack buttons section",
+  render: () => (
+    <View
+      style={{
+        flex: 1,
+        justifyContent: "center",
+        alignItems: "center",
+        paddingHorizontal: 15,
+      }}
+    >
+      <TrackButtonsSection titleText={"Daily actions"}>
+        <TrackStackButton
+          titleText="Compost"
+          subTitleText="+1 sprout daily"
+          completed={true}
+          onPress={() => {}}
+        />
+        <SectionSeparator />
+        <TrackStackButton
+          completed={false}
+          titleText="Compost"
+          subTitleText="+1 sprout daily"
+          onPress={() => {}}
+        />
+      </TrackButtonsSection>
+    </View>
+  ),
+};

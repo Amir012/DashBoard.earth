@@ -42,13 +42,12 @@ import {
 } from "modules/Program";
 import Colors from "constants/Colors";
 import {
-  branchLinkFollowed,
   branchLinkFollowedForCustomerIO,
 } from "screens/Auth/component/AnalyticsFunction";
 import { useSegment } from "hooks/useSegment";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { RootStackParamList } from "./types";
-import CompostBottomTabNavigator from "./Compost/CompostIndex";
+import CompostBottomTabNavigator from "./Tracking/TrackingBottomTabNavigator";
 import { useLinkTo } from "@react-navigation/native";
 import extractPathFromURL from '@react-navigation/native/src/extractPathFromURL';
 import * as LinkingExpo from "expo-linking";
@@ -56,7 +55,7 @@ import { OnboardingFirstScreen } from "screens/OnboardingScreens/OnboardingFirst
 
 type Props = NativeStackScreenProps<RootStackParamList, "Loading">;
 
-export const MainNavigation = ({ navigation }: Props) => {
+const MainNavigation = ({ navigation }: Props) => {
   const [isLoggedIn, setLoggedIn] = useState(null);
   const [isUpdate, setUpdate] = useState(false);
   const [loadings, setLoading] = useState(true);
@@ -185,7 +184,7 @@ export const MainNavigation = ({ navigation }: Props) => {
           storageService.setCompostMVP("true");
           Linking.openURL(link);
         } else {
-          navigation.replace("CompostRoot", {
+          navigation.replace("TrackingRoot", {
             screen: "Track",
           });
         }
@@ -515,7 +514,7 @@ export const MainNavigation = ({ navigation }: Props) => {
     compostTrackLoading
   ) {
     return (
-      <Screen style={{ backgroundColor: Colors.waterGreen }}>
+      <Screen>
         <ActivityIndicator
           color={Colors.boldGreenGround}
           size="small"
@@ -536,3 +535,5 @@ export const MainNavigation = ({ navigation }: Props) => {
     </Screen>
   );
 };
+
+export default MainNavigation;

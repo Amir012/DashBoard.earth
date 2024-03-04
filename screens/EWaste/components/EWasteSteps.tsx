@@ -9,7 +9,7 @@ import StepCard from "./StepCard";
 import Typography from '../../../constants/Typography'
 import Colors from "../../../constants/Colors";
 import Button from "../../../components/Button";
-import CustomHeader from "../../../screens/Compost/Component/HeaderComponent";
+import CustomHeader from "../../Tracking/components/HeaderComponent";
 import LoadingButton from "../../../components/LoadinButton";
 import { ActivityIndicator } from "react-native-paper";
 interface Props {
