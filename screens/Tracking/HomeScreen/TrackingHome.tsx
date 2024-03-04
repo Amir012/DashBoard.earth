@@ -3,7 +3,6 @@ import {
   View,
   Text,
   Image,
-  TouchableOpacity,
   Animated,
   Dimensions,
   BackHandler,
@@ -11,6 +10,7 @@ import {
   ScrollView,
   Keyboard,
   TextInput,
+  TouchableOpacity,
 } from "react-native";
 import { styles } from "./styles";
 import { useRecoilValue, useSetRecoilState } from "recoil";
@@ -57,8 +57,6 @@ import {
   useIsFocused,
   useScrollToTop,
 } from "@react-navigation/native";
-import CompostMemberAvatars from "components/CompostMemberAvatars";
-import Typography from "constants/Typography";
 import { storageService } from "services/storage";
 import { useNotifications } from "context/NotificationsProvider";
 import { useAppState } from "hooks/useAppState";
@@ -67,6 +65,8 @@ import useScreenHeight from "components/UserscreenHeight";
 import TrackingActions from "./components/TrackingActions";
 import useTrackActions from "hooks/useTrackActions";
 import CompleteionModal from "../components/CompletionModal";
+import { RenderTabs } from "../HomeScreen/components/ImpactTab";
+import WeeklyLoggedText from "../HomeScreen/components/SocialProof";
 
 interface Props {
   navigation: any;
@@ -80,6 +80,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const [loading, setLoading] = useState(true);
   const [compostComplete, setCompostComplete] = useState(false);
   const [EWasteComplete, setEWasteComplete] = useState(false);
+  const [OHMComplete, setOHMComplete] = useState(false);
   const loggedInUserId = useRecoilValue(LoggedInUserId);
   const scrollTabsRef = useRef<ScrollView>(null);
   const [notificationModal, setNotificationModal] = useState(false);
@@ -425,12 +426,12 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const getTabs = useCallback((userNeighborhood: string) => {
     const neighborhoodTab = userNeighborhood
       ? { id: 1, text: userNeighborhood }
-      : { id: 1, translationText: "HOME_NEIGHBORHOOD_TAB" };
+      : { id: 1, translationText: LanguageTranslation("HOME_NEIGHBORHOOD_TAB",language) };
 
     return [
-      { id: 0, translationText: "HOME_YOUR_IMPACT_TAB" },
+      { id: 0, translationText: LanguageTranslation("HOME_YOUR_IMPACT_TAB",language) },
       neighborhoodTab,
-      { id: 2, translationText: "HOME_LA_TAB" },
+      { id: 2, translationText: LanguageTranslation("HOME_LA_TAB",language) },
     ];
   }, []);
 
@@ -772,7 +773,7 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
             <View style={{flex:1}}>
               <TrackingActions
                 CompostLoading={CompostLoading}
-                ElectricityCompletion={false}
+                ElectricityCompletion={OHMComplete}
                 DailyAction={LanguageTranslation("DAILY_ACTIONS_HEADER",language)}
                 OneTimeActionText={LanguageTranslation("ONE_TIME_ACTIONS_HEADER",language)}
                 CompostActionHeading={LanguageTranslation(
@@ -826,25 +827,12 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
                   language
                 )}
               />
-              <View style={styles.weeklyLoggedText}>
-                <CompostMemberAvatars
-                  members={filteredData}
-                  totalMembers={compostCount?.getCurrentActionWeek?.length}
-                  imageSize={24}
-                  imageRadius={30}
-                  descriptionStyle={[
-                    Typography.Beta_terms_condition,
-                    {
-                      color: Colors.primaryGround900,
-                      opacity: 0.6,
-                    },
-                  ]}
+              <WeeklyLoggedText
+                filteredData={filteredData}
+                compostCount={compostCount?.getCurrentActionWeek?.length}
+                Description={LanguageTranslation("MVP_SOCIAL_PROOF_COUNTER", language) ||
+                "Angelenos have been logged this week"}
                 />
-                <Text style={styles.component_text}>
-                  {LanguageTranslation("MVP_SOCIAL_PROOF_COUNTER", language) ||
-                    "Angelenos have been logged this week"}
-                </Text>
-              </View>
             </View>
             <View>
               <ScrollView
