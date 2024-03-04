@@ -3,7 +3,6 @@ import {
   createStackNavigator,
   CardStyleInterpolators,
 } from "@react-navigation/stack";
-import ActionScreen from "screens/ActionScreen";
 import { ActionsTabParamList } from "./types";
 import NiceJobCongrats from "screens/defaultScreen/NiceJobQuantitative";
 import NiceJobModal from "screens/defaultScreen/niceJobModal";
@@ -12,8 +11,7 @@ import CompostMoreInfo from "screens/ImpactScreens/CompostMoreInfo";
 import DefaultCongratsScreen from "screens/defaultScreen/defaultCongratsScreen";
 import GreatJobOverlay from "screens/defaultScreen/GreatJobOverlay";
 import ActionFirstScreen from "screens/Action/ActionFirstScreen";
-import Learn from "screens/Compost/Learn/Learn";
-import CompostSwap from "screens/Compost/CompostHomeScreen/CompostHomeSwap";
+
 const ActionsStack = createStackNavigator<ActionsTabParamList>();
 
 function ActionsNavigator({ navigation, route, ...others }) {

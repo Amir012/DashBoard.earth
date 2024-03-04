@@ -228,7 +228,7 @@ const ListEmpty = () => {
             style={styles.backButton}
             onPress={() => {
               if (route?.name === "PartnerDetailScreen") {
-                navigation.replace("CompostRoot", {
+                navigation.replace("TrackingRoot", {
                   screen: "Partners",
                 });
               } else if (!route?.params?.hasOwnProperty("path")) {

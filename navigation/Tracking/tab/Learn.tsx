@@ -1,9 +1,8 @@
 import React from 'react';
 import { createStackNavigator } from '@react-navigation/stack';
 import { DashboardTabParamList } from '../../tabs/types';
-import WebViewScreen from 'screens/WebViewScreen';
-import Learn from 'screens/Compost/Learn/Learn';
-import CompostSwap from 'screens/Compost/CompostHomeScreen/CompostHomeSwap';
+import Learn from 'screens/Tracking/Learn/Learn';
+
 const DashboardStack = createStackNavigator<DashboardTabParamList>();
 
 const LearnNavigator = ({ navigation }) => {

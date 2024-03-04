@@ -1,6 +1,6 @@
 
 import React from "react";
-import Fork from "../../../../screens/Compost/Component/Fork";
+import Fork from "../../../../screens/Tracking/components/Fork";
 
 export default {
   title: "EWaste/Screens",

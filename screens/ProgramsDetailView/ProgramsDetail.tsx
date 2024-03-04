@@ -346,7 +346,7 @@ const ProgramsDetail: React.FC<Props> = ({ navigation, route }) => {
       } else {
         global.meTabClicked = true;
         global.afterAuth = true;
-        navigation.replace("CompostRoot", {
+        navigation.replace("TrackingRoot", {
           screen: "Explore",
         });
       }

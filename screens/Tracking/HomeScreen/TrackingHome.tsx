@@ -64,16 +64,16 @@ import { useNotifications } from "context/NotificationsProvider";
 import { useAppState } from "hooks/useAppState";
 import { useImpacts } from "context/ImpactProvider";
 import useScreenHeight from "components/UserscreenHeight";
-import TrackingActions from "./Component/TrackingActions";
+import TrackingActions from "./components/TrackingActions";
 import useTrackActions from "hooks/useTrackActions";
-import CompleteionModal from "../Component/CompleteionModal";
+import CompleteionModal from "../components/CompletionModal";
 
 interface Props {
   navigation: any;
   route: any;
 }
 
-const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
+const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
   const language = useRecoilValue(LanguageData);
   const [selectedItem, setSelectedItem] = useState<number>(0);
   const [meTabModal, setMeTabModal] = useState(false);
@@ -868,4 +868,4 @@ const CompostHomeScreen: React.FC<Props> = ({ navigation, route }) => {
     </View>
   );
 };
-export default CompostHomeScreen;
+export default TrackingHomeScreen;

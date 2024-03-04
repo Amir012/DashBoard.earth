@@ -1,6 +1,6 @@
 import React from "react";
-import { Progress } from "../../../../screens/Compost/Component/HeaderComponent";
-import Fork from "../../../../screens/Compost/Component/Fork";
+import { Progress } from "../../../../screens/Tracking/components/HeaderComponent";
+import Fork from "../../../../screens/Tracking/components/Fork";
 
 export default {
   title: "Compost/Screens",

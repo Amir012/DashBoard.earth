@@ -2,7 +2,7 @@ import { View } from "react-native";
 import React, { useEffect, useRef, useState } from "react";
 import CustomHeader, {
   Progress,
-} from "../../Compost/Component/HeaderComponent";
+} from "../../Tracking/components/HeaderComponent";
 import { OnboardingBackground } from "./OnboardingBackground";
 import { PrimaryButton } from "./PrimaryButton";
 import LottieView from "lottie-react-native";

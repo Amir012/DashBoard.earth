@@ -6,7 +6,7 @@ import { DashboardLogo } from "../../../screens/OnboardingScreens/components/Das
 import { LinkPrimaryButton } from "../../../screens/OnboardingScreens/components/LinkPrimaryButton";
 import CustomHeader, {
   Progress,
-} from "../../../screens/Compost/Component/HeaderComponent";
+} from "../../../screens/Tracking/components/HeaderComponent";
 import { View } from "react-native";
 
 export default {

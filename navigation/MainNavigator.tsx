@@ -47,7 +47,7 @@ import {
 import { useSegment } from "hooks/useSegment";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { RootStackParamList } from "./types";
-import CompostBottomTabNavigator from "./Compost/CompostIndex";
+import CompostBottomTabNavigator from "./Tracking/TrackingBottomTabNavigator";
 import { useLinkTo } from "@react-navigation/native";
 import extractPathFromURL from '@react-navigation/native/src/extractPathFromURL';
 import * as LinkingExpo from "expo-linking";
@@ -184,7 +184,7 @@ const MainNavigation = ({ navigation }: Props) => {
           storageService.setCompostMVP("true");
           Linking.openURL(link);
         } else {
-          navigation.replace("CompostRoot", {
+          navigation.replace("TrackingRoot", {
             screen: "Track",
           });
         }

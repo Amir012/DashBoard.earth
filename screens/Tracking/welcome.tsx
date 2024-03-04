@@ -16,7 +16,7 @@ import { LanguageData, LoggedInUserId } from "services/state";
 import { LinearGradient } from "expo-linear-gradient";
 import Colors from "constants/Colors";
 import { analyticsService } from "services/analytics";
-import { FIREBASE_VERSION, storageService } from "services/storage";
+import { storageService } from "services/storage";
 import { remoteConfigService } from "services/remoteConfig";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -45,7 +45,7 @@ const BetaWelcomeScreen: React.FC<Props> = ({ navigation }) => {
     },
   ];
   const handleClimateNavigation = () => {
-    navigation.replace("CompostRoot", {
+    navigation.replace("TrackingRoot", {
       screen: "Explore",
     });
   };

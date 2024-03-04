@@ -677,7 +677,7 @@ const ActionScreen: React.FC<Props> = ({ navigation, route }) => {
           screen: "HomeScreen",
         });
       } else if (route?.name === "ExploreActionScreen") {
-        navigation.replace("CompostRoot", {
+        navigation.replace("TrackingRoot", {
           screen: "Explore",
         });
       } 
