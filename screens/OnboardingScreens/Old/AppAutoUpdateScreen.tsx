@@ -37,10 +37,8 @@ const AppAutoUpdateScreen = ({ navigation }) => {
         } else {
           navigation.replace("Loading");
         }
-      } catch (error) {
-      }
-    }
-    else {
+      } catch (error) {}
+    } else {
       navigation.replace("Loading");
     }
   };
@@ -51,16 +49,8 @@ const AppAutoUpdateScreen = ({ navigation }) => {
 
   const getUpdates = async () => {
     try {
-      await fetchUpdateAsync().then((res)=>{
-        // alert("success"+JSON?.stringify(res))
-      }).catch((error)=>{
-        // alert(JSON?.stringify(error))
-      });
-      await reloadAsync().then((res)=>{
-        // alert("success"+JSON?.stringify(res))
-      }).catch((error)=>{
-        // alert(JSON?.stringify(error))
-      });
+      await fetchUpdateAsync();
+      await reloadAsync();
     } catch (e) {
       await reloadAsync();
     }
@@ -71,15 +61,17 @@ const AppAutoUpdateScreen = ({ navigation }) => {
         style={{
           height: "100%",
           width: "100%",
-          justifyContent: 'center',
-          alignItems: 'center',
+          justifyContent: "center",
+          alignItems: "center",
           position: "absolute",
           borderRadius: 30,
         }}
       >
         <SplashImage />
       </View>
-      <View style={{ position: "absolute", bottom: "10%", alignSelf: 'center' }}>
+      <View
+        style={{ position: "absolute", bottom: "10%", alignSelf: "center" }}
+      >
         <ProgressBar
           progress={progress}
           color={Colors.BottomGreen} // You can change the color as needed
