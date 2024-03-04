@@ -1,49 +1,28 @@
 import Typography from "constants/Typography";
 import React, { useEffect } from "react";
 import { Text, StyleSheet, TouchableOpacity, View } from "react-native";
-import { useRecoilValue, useSetRecoilState } from "recoil";
-import { LanguageData, LoggedInUserId, setDefaultTabKey } from "services/state";
 import Plant from "../assets/svg/PottedPlant.svg";
 import Streak from "../assets/svg/Streak.svg";
-import { LanguageTranslation } from "utils/LanguageData";
 import { useSprouts } from "context/SproutsProvider";
-import { useNavigation } from "@react-navigation/native";
-import { analyticsService } from "services/analytics";
+interface props{
+  SingleSproutCount?:String;
+  MultipleSproutCount?:String;
+  StreakCount?:String;
+  OnpresStreak?:()=>void;
+  OnpressSprout?:()=>void;
+}
 
-
-const SproutsHeader = () => {
-  const navigation = useNavigation();
+const SproutsHeader:React.FC<props> = ({SingleSproutCount,MultipleSproutCount,StreakCount,OnpresStreak,OnpressSprout}) => {
   const { sproutsCount, currentStreak, updateSprouts } = useSprouts();
-  const language = useRecoilValue(LanguageData);
-  const loggedInUserId = useRecoilValue(LoggedInUserId);
-  const setDefaultTab = useSetRecoilState(setDefaultTabKey);
   const generateSproutString = (count: number) => {
     if (count === 0) {
       return `${count}`;
     } else if (count === 1) {
-      return `1 ${LanguageTranslation("HOME_POINT_COUNTER_SINGLE", language)}`;
+      return `1 ${SingleSproutCount}`;
     } else {
-      return `${count} ${LanguageTranslation("HOME_POINT_COUNTER_MULTIPLE", language)}`;
+      return `${count} ${MultipleSproutCount}`;
     }
   };
-
-  const handleSprouts = () => {
-    analyticsService.track({
-      event: "clicked_sprouts",
-      userId: loggedInUserId,
-    });
-    setDefaultTab(true);
-    navigation.navigate("Reward");
-  };
-  
-  const handleStreak=()=>{
-    analyticsService.track({
-      event: "clicked_streaks",
-      userId: loggedInUserId,
-    });
-    setDefaultTab(true);
-    navigation.navigate("Reward");
-  }
 
   useEffect(() => {
     updateSprouts();
@@ -52,16 +31,16 @@ const SproutsHeader = () => {
   return (
     <View style={styles.container} >
       {
-        currentStreak ? <TouchableOpacity style={styles.streak} onPress={handleStreak}>
+        currentStreak ? <TouchableOpacity style={styles.streak} onPress={OnpresStreak}>
           <Streak />
           <View style={{ paddingLeft: 8 }}>
             <Text style={styles.counterText}>
-              {`${currentStreak} ${LanguageTranslation("MVP_STREAK_COUNTER", language)}`}
+              {`${currentStreak} ${StreakCount}`}
             </Text>
           </View>
         </TouchableOpacity> : null
       }
-      <TouchableOpacity style={styles.counter} onPress={handleSprouts}>
+      <TouchableOpacity style={styles.counter} onPress={OnpressSprout}>
         <Plant />
         <View style={styles.value}>
           <Text style={styles.counterText}>
