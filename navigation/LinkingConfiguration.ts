@@ -82,10 +82,10 @@ export default {
   },
   config: {
     screens: {
-      CompostRoot: {
+      TrackingRoot: {
         path: "",
         screens: {
-          CompostHome: {
+          TrackingHome: {
             path: "compost_mvp/CompostHome",
           },
           ActionFirstScreen: {

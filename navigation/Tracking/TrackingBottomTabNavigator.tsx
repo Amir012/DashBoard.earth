@@ -7,7 +7,6 @@ import { LanguageTranslation } from "utils/LanguageData";
 import {
   LanguageData,
   LoggedInUserId,
-  compostTrackExist,
   setDefaultTabKey,
 } from "services/state";
 import { StyleSheet, Text, View } from "react-native";
@@ -15,7 +14,7 @@ import Typography from "constants/Typography";
 import { analyticsService } from "services/analytics";
 import DashboardNavigator from "./tab/dashboard";
 import RewardNavigator from "./tab/Reward";
-import CompostActionTooltip, { TooltipStep } from "components/CompostActionTooltip";
+import CompostActionTooltip from "components/CompostActionTooltip";
 import { useUserSettings } from "context/UserProvider";
 import ActionsNavigator from "navigation/tabs/actions";
 import global from "../../services/global";
@@ -31,7 +30,6 @@ import ExploreFocused from "../../assets/svg/ExploreFocused.svg";
 import CompostHeader from "components/CompostHeader";
 import MenuIconHeader from "components/MenuIconHeader";
 import SproutsHeader from "components/SproutsHeader";
-import { useNavigationState } from "@react-navigation/native";
 
 type BottomTabParamList = {
   Track: undefined;
@@ -42,7 +40,7 @@ type BottomTabParamList = {
 
 const BottomTab = createBottomTabNavigator<BottomTabParamList>();
 
-export default function CompostBottomTabNavigator() {
+export default function TrackingBottomTabNavigator() {
   const language = useRecoilValue(LanguageData);
   const setDefaultTab = useSetRecoilState(setDefaultTabKey);
   const loggedInUserId = useRecoilValue(LoggedInUserId);

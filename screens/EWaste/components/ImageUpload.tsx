@@ -11,7 +11,7 @@ import {
 } from "react-native";
 import { styles } from "../styles";
 import Button from "../../../components/Button";
-import CustomHeader from "screens/Compost/Component/HeaderComponent";
+import CustomHeader from "screens/Tracking/components/HeaderComponent";
 import Colors from "constants/Colors";
 import { Ionicons } from "@expo/vector-icons";
 import { ActivityIndicator } from "react-native-paper";

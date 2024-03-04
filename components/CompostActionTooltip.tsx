@@ -1,6 +1,6 @@
 import React, { FC, useEffect, useState } from "react";
 import { StyleSheet, View, Text, Platform, Dimensions } from "react-native";
-import TrackingAction from "screens/Compost/CompostHomeScreen/Component/TrackingAction";
+import TrackingAction from "screens/Tracking/HomeScreen/components/TrackingAction";
 import useScreenHeight from "./UserscreenHeight";
 import TrackTooltip, { TooltipArrowPosition } from "./TrackTooltip";
 import { LanguageTranslation } from "utils/LanguageData";

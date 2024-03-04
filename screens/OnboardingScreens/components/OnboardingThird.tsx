@@ -2,7 +2,7 @@ import { ScrollView, View } from "react-native";
 import React from "react";
 import CustomHeader, {
   Progress,
-} from "../../Compost/Component/HeaderComponent";
+} from "../../Tracking/components/HeaderComponent";
 import { OnboardingBackground } from "./OnboardingBackground";
 import OnboardingHeading from "./OnboardingHeading";
 import { PrimaryButton } from "./PrimaryButton";
@@ -31,9 +31,6 @@ const OnboardingThird: React.FC<Props> = ({
     <View style={styles.main_conatiner_Fork_1}>
       <CustomHeader
         onBackPress={onBackPress}
-        headerStyle={
-          isScreenHeightLessThan700 ? styles.SmalldeviceHeader : null
-        }
         headerProgress={Progress.secondStep}
       />
       <ScrollView style={styles.scrollview}>

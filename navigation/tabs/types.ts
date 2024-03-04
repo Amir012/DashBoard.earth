@@ -15,6 +15,7 @@ export type DashboardTabParamList = {
   MyDashboard: undefined;
   Settings: undefined;
   EditProfile: undefined;
+  RewardScreen: undefined;
 };
 
 export type CommunityParamList = {

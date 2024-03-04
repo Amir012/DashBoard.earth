@@ -102,7 +102,6 @@ const PhotoUploadScreen: React.FC<Props> = ({ route, navigation }) => {
             cropping: false,
             includeExif:true,
           });
-            console.log(image)
             setImage(image.path || image.sourceURL);
             await saveImage(image.path || image.sourceURL);
         

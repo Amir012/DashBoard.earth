@@ -1,5 +1,5 @@
 import React from "react";
-import ForkNext from "../../../../screens/Compost/Component/ForkNext";
+import ForkNext from "../../../../screens/Tracking/components/ForkNext";
 
 export default {
   title: "EWaste/Screens",

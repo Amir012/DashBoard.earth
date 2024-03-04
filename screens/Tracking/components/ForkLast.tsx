@@ -13,7 +13,7 @@ import {
 } from "react-native";
 import CustomHeader, {
   Progress,
-} from "screens/Compost/Component/HeaderComponent";
+} from "screens/Tracking/components/HeaderComponent";
 import Plus from "../../../assets/svg/Plus.svg";
 import Minus from "../../../assets/svg/Minus.svg";
 import MarkDown from "components/MarkDown";

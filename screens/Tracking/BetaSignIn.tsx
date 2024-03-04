@@ -795,12 +795,12 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
               const pathWithSlash = path.startsWith("/") ? path : "/" + path;
               linkTo(pathWithSlash);
             } else {
-              navigation.replace("CompostRoot", {
+              navigation.replace("TrackingRoot", {
                 screen: "Track",
               });
             }
           } else {
-            navigation.replace("CompostRoot", {
+            navigation.replace("TrackingRoot", {
               screen: "Track",
             });
           }
@@ -816,7 +816,7 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
             );
             if (path) {
               if(path==="compost_mvp"){
-                navigation.replace("CompostRoot", {
+                navigation.replace("TrackingRoot", {
                   screen: "Track",
                 });
               }
@@ -827,13 +827,13 @@ const CompostSignInScreen: React.FC<Props> = ({ navigation, route }) => {
             } else {
               navigation.reset({
                 index: 0,
-                routes: [{ name: "CompostRoot" }],
+                routes: [{ name: "TrackingRoot" }],
               });
             }
           } else {
             navigation.reset({
               index: 0,
-              routes: [{ name: "CompostRoot" }],
+              routes: [{ name: "TrackingRoot" }],
             });
           }
         }

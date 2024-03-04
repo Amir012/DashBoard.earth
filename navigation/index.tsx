@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { AppState, AppStateStatus, ColorSchemeName } from "react-native";
 import {
   NavigationContainer,
@@ -10,7 +10,7 @@ import {
   createStackNavigator,
   TransitionPresets,
 } from "@react-navigation/stack";
-import { analytics, analyticsService } from "services/analytics";
+import { analyticsService } from "services/analytics";
 import { PhotoUploadScreen } from "screens/PhotoUploadScreen";
 import SignUpScreen from "screens/Auth/SignUp";
 import SignInScreen from "screens/Auth/SignIn";
@@ -25,10 +25,9 @@ import DetailPhotoUpload from "screens/ActionScreen/components/DetailPhotoUpload
 import RegisterYourTree from "screens/ActionScreen/components/RegisterYourTree";
 import GetEmailScreen from "screens/Auth/GetEmailScreen";
 import * as Linking from "expo-linking";
-import { useSegment } from "hooks/useSegment";
 import BottomTabNavigator from "./tabs";
 import LinkingConfiguration from "./LinkingConfiguration";
-import { MainNavigation } from "./MainNavigator";
+import MainNavigation from "./MainNavigator";
 import ProgramCongrats from "screens/Paths/ProgramCongrats";
 import WelcomeScreen from "screens/Auth/WelcomeScreen";
 import OnboardingLetsGo from "screens/OnboardingScreens/Old/onboardingLetsGo";
@@ -66,14 +65,14 @@ import AnonymousLogin from "screens/Auth/AnonymousLogin";
 import { AppsFlyer } from "constants/AppsFlyer";
 import UserInterests from "screens/Auth/UserInterests";
 import NeighborhoodScreen from "screens/userSettingScreen/Neighboorhood";
-import BetaWelcomeScreen from "screens/Compost/welcome";
-import BetaSocialSignUp from "screens/Compost/BetaSocialSIgnUpScreen";
-import SignUpBeta from "screens/Compost/SignUpBeta";
-import CompostBottomTabNavigator from "./Compost/CompostIndex";
-import CompostSignInScreen from "screens/Compost/BetaSignIn";
+import BetaWelcomeScreen from "screens/Tracking/welcome";
+import BetaSocialSignUp from "screens/Tracking/BetaSocialSIgnUpScreen";
+import SignUpBeta from "screens/Tracking/SignUpBeta";
+import TrackingBottomTabNavigator from "./Tracking/TrackingBottomTabNavigator";
+import CompostSignInScreen from "screens/Tracking/BetaSignIn";
 import { storageService } from "services/storage";
 import IndividualPartner from "screens/Partners/IndividualPartner";
-import Learn from "screens/Compost/Learn/Learn";
+import Learn from "screens/Tracking/Learn/Learn";
 import DashboardNavigator from "./tabs/dashboard";
 import ActionCompleted from "../screens/Action/ActionCompleted";
 import { OnboardingSecondScreen } from "screens/OnboardingScreens/OnboardingSecondScreen";
@@ -178,6 +177,7 @@ const RootNavigator = () => {
         component={MainNavigation}
         options={{
           headerShown: false,
+          cardStyleInterpolator: CardStyleInterpolators.forNoAnimation,
         }}
       />
       <Stack.Screen
@@ -413,8 +413,8 @@ const RootNavigator = () => {
         }}
       />
       <Stack.Screen
-        name="CompostRoot"
-        component={CompostBottomTabNavigator}
+        name="TrackingRoot"
+        component={TrackingBottomTabNavigator}
         options={{
           headerShown: false,
           gestureEnabled: false,
