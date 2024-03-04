@@ -769,9 +769,12 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
             showsVerticalScrollIndicator={false}
             ref={scrollRef}
           >
-            <View style={{ height: isScreenHeightLessThan700 ? 295 : 310 }}>
+            <View style={{flex:1}}>
               <TrackingActions
                 CompostLoading={CompostLoading}
+                ElectricityCompletion={false}
+                DailyAction={LanguageTranslation("DAILY_ACTIONS_HEADER",language)}
+                OneTimeActionText={LanguageTranslation("ONE_TIME_ACTIONS_HEADER",language)}
                 CompostActionHeading={LanguageTranslation(
                   "TRACK_TAB_HEADER",
                   language
@@ -800,6 +803,16 @@ const TrackingHomeScreen: React.FC<Props> = ({ navigation, route }) => {
                   "TRACK_COMPOST_BUTTON",
                   language
                 )}
+                ElectricityCompletionTitle={LanguageTranslation(
+                  "TRACK_OHMCONNECT_BUTTON",
+                  language
+                )}
+                ElectricityCompletiondesc={LanguageTranslation(
+                  "TRACK_OHMCONNECT_COMPLETED",
+                  language
+                )}
+                Electricitytitle={LanguageTranslation("TRACK_OHMCONNECT_BUTTON",language)}
+                Electricitydesc={LanguageTranslation("TRACK_OHMCONNECT_SPROUTS",language)}
                 descriptionCompostText={LanguageTranslation(
                   "TRACK_COMPOST_SPROUT",
                   language
