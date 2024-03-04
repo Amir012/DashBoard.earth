@@ -4,9 +4,7 @@ import {
   StyleSheet,
   StyleProp,
   ViewStyle,
-  TouchableOpacity,
 } from "react-native";
-import { useNavigation } from "@react-navigation/native";
 
 interface Props {
   rightAction?: React.ReactNode;
@@ -19,7 +17,6 @@ const CompostHeader: React.FC<Props> = ({
   rightAction,
   containerStyle,
 }) => {
-  const navigation = useNavigation<any>();
 
   return (
     <View style={[styles.container, containerStyle]}>

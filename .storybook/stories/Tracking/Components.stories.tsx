@@ -6,8 +6,12 @@ import TrackTooltip, {
   TooltipArrowPosition,
 } from "../../../components/TrackTooltip";
 import TrackStackButton from "../../../screens/Tracking/HomeScreen/components/TrackStackButton";
-import TrackButtonsSection, { SectionSeparator } from "../../../screens/Tracking/HomeScreen/components/TrackButtonsSection";
-
+import TrackButtonsSection, {
+  SectionSeparator,
+} from "../../../screens/Tracking/HomeScreen/components/TrackButtonsSection";
+import CompostHeader from "../../../components/CompostHeader";
+import MenuIconHeader from "../../../components/MenuIconHeader";
+import SproutsHeader from "../../../components/SproutsHeader";
 export default {
   title: "Tracking/Components",
 };
@@ -29,13 +33,29 @@ export const TrackButtonsStory = {
   name: "Track buttons",
   render: () => (
     <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
-      <TrackingActions
-        titleCompostText="Compost"
-        descriptionCompostText="+1 sprout"
-        onPressCompostAction={() => {}}
-        titleEWasteText="E-Waste"
-        descriptionEWasteText="+1 sprout"
-        onPressEWasteAction={() => {}}
+          <TrackingActions
+          titleCompostText="Compost"
+          descriptionCompostText="+1 sprout"
+          onPressCompostAction={() => {}}
+          titleEWasteText="E-Waste"
+          descriptionEWasteText="+1 sprout"
+          onPressEWasteAction={() => {}}
+      />
+    </View>
+  ),
+};
+export const Header = {
+  name: "Compost Header",
+  render: () => (
+    <View style={{ flex: 1, paddingHorizontal: 15 }}>
+      <CompostHeader
+        leftAction={<MenuIconHeader />}
+        rightAction={
+          <SproutsHeader
+            SingleSproutCount={"Sprouts"}
+            MultipleSproutCount={""}
+          />
+        }
       />
     </View>
   ),

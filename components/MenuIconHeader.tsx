@@ -1,14 +1,13 @@
 import { TouchableOpacity } from "react-native";
 import PersonMenu from "../assets/svg/PersonMenu.svg";
-import { useNavigation } from "@react-navigation/native";
-
-const MenuIconHeader = () => {
-  const navigation = useNavigation<any>();
+import React from "react";
+interface Props{
+  onPress?:()=>void;
+}
+const MenuIconHeader:React.FC<Props> = ({onPress}) => {
   
   return (
-    <TouchableOpacity onPress={() => {
-      navigation.navigate("UserProfile");
-    }}>
+    <TouchableOpacity onPress={() => {onPress}}>
       <PersonMenu />
     </TouchableOpacity>
   );
