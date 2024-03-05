@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { View } from "react-native";
+import { ScrollView, View } from "react-native";
 import TrackingAction from "../../../screens/Tracking/HomeScreen/components/TrackingAction";
 import TrackingActions from "../../../screens/Tracking/HomeScreen/components/TrackingActions";
 import TrackTooltip, {
@@ -34,16 +34,19 @@ export const TrackButtonStory = {
 export const TrackButtonsStory = {
   name: "Track buttons",
   render: () => (
-    <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
+    <ScrollView style={{flexGrow:1}}>
           <TrackingActions
+          CompostActionHeading="Win $100 at REI"
           titleCompostText="Compost"
           descriptionCompostText="+1 sprout"
           onPressCompostAction={() => {}}
           titleEWasteText="E-Waste"
-          descriptionEWasteText="+1 sprout"
+          descriptionEWasteText="+20 sprout"
           onPressEWasteAction={() => {}}
+          Electricitytitle={"Lower your energy bill"}
+          Electricitydesc={"+20 sprout"}
       />
-    </View>
+    </ScrollView>
   ),
 };
 export const SocialProof = {
