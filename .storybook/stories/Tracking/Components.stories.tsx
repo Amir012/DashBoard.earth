@@ -12,6 +12,7 @@ import TrackButtonsSection, {
 import CompostHeader from "../../../components/CompostHeader";
 import MenuIconHeader from "../../../components/MenuIconHeader";
 import SproutsHeader from "../../../components/SproutsHeader";
+import WeeklyLoggedText from "../../../screens/Tracking/HomeScreen/components/SocialProof";
 export default {
   title: "Tracking/Components",
 };
@@ -40,6 +41,17 @@ export const TrackButtonsStory = {
           titleEWasteText="E-Waste"
           descriptionEWasteText="+1 sprout"
           onPressEWasteAction={() => {}}
+      />
+    </View>
+  ),
+};
+export const SocialProof = {
+  name: "Social Proof",
+  render: () => (
+    <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
+      <WeeklyLoggedText
+        compostCount={26}
+        Description={"Angelenos have been logged this week"}
       />
     </View>
   ),
