@@ -1,13 +1,14 @@
-import { View, Image } from "react-native"
-import CustomHeader from "../../Tracking/components/HeaderComponent";
+import OhmOnboarding from "./OhmOnboarding";
 
-const OhmOnboarding3 = ({onBackPress}) => {
-    return <View style={{ flex: 1 }}>
-    <CustomHeader onBackPress={onBackPress} />
-    <View>
-      <Image source={require("../../../assets/images/Ohm2.png")} />
-    </View>
-  </View>;
-}
+const OhmOnboarding3 = ({ onBackPress, onNextPress }) => {
+  <OhmOnboarding
+    imageSource={require("../../../assets/images/Ohm3.png")}
+    onBackPress={onBackPress}
+    titleText="Let’s get started."
+    bodyText="Utility providers pay OhmConnect for those savings, and then OhmConnect passes along those payments to participants like you!"
+    continueText="Continue"
+    onNextPress={onNextPress}
+  />;
+};
 
 export default OhmOnboarding3;

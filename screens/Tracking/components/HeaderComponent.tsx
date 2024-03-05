@@ -1,8 +1,7 @@
-import React, { useCallback } from "react";
+  import React, { useCallback } from "react";
 import { View, TouchableOpacity, Image } from "react-native";
 import BackIcon from "../../../assets/svg/BackIconBeta.svg";
 import { styles } from "../styles";
-import { useNavigation } from "@react-navigation/native";
 
 export enum Progress {
   firstStep,
