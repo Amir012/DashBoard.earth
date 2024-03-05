@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { View } from "react-native";
 import TrackingAction from "../../../screens/Tracking/HomeScreen/components/TrackingAction";
 import TrackingActions from "../../../screens/Tracking/HomeScreen/components/TrackingActions";
@@ -13,6 +13,7 @@ import CompostHeader from "../../../components/CompostHeader";
 import MenuIconHeader from "../../../components/MenuIconHeader";
 import SproutsHeader from "../../../components/SproutsHeader";
 import WeeklyLoggedText from "../../../screens/Tracking/HomeScreen/components/SocialProof";
+import {RenderTabs} from '../../../screens/Tracking/HomeScreen/components/ImpactTab'
 export default {
   title: "Tracking/Components",
 };
@@ -56,6 +57,30 @@ export const SocialProof = {
     </View>
   ),
 };
+export const ImpactTab = {
+  name: "Impact Tab",
+  render: () => {
+    const [selectedItemId, setSelectedItemId] = useState(0);
+
+    const handleItemClick = (itemId:any) => {
+      setSelectedItemId(itemId)
+      // Handle item click logic here
+    };
+
+    return (
+      <View style={{}}>
+        <RenderTabs
+          selectedItem={selectedItemId}
+          neighborhoodText={"Impact Tab"}
+          LAText={"LA Country"}
+          ImpactText={"Your Impact"}
+          handleItemClick={handleItemClick}
+        />
+      </View>
+    );
+  },
+};
+
 export const Header = {
   name: "Compost Header",
   render: () => (
