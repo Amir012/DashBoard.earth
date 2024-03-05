@@ -1,7 +1,12 @@
 import OhmOnboarding from "./OhmOnboarding";
 
-const OhmOnboarding3 = ({ onBackPress, onNextPress }) => {
-  <OhmOnboarding
+interface OhmOnboarding3Props {
+  onBackPress: () => void;
+  onNextPress: () => void;
+}
+
+const OhmOnboarding3 = ({ onBackPress, onNextPress }: OhmOnboarding3Props) => {
+  return <OhmOnboarding
     imageSource={require("../../../assets/images/Ohm3.png")}
     onBackPress={onBackPress}
     titleText="Let’s get started."

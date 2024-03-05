@@ -1,5 +1,5 @@
 import React from "react";
-import { View } from "react-native";
+import OhmOnboarding2  from "../../../screens/OhmConnected/components/OhmOnboarding2";
 
 export default {
   title: "OhmConnect/Screens",
@@ -7,5 +7,8 @@ export default {
 
 export const OhmOnboarding2Story = {
   name: "Onboarding 2",
-  render: () => <View />,
+  render: () => <OhmOnboarding2
+    onBackPress={() => {}}
+    onNextPress={() => {}}
+   />,
 };
